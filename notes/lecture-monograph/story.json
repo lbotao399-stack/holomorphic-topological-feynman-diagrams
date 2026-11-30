@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ward_bv_resistor",
+    "claim": "Derive the master (H,T) projective Schwinger resistor-network differential form Omega_Gamma from Ward identities, right-placed BV antifields, and Costello's codifferential heat-kernel parametrix D* K_t.",
+    "files": ["sec3_ward_bmhv_cs"],
+    "all": ["Ward", "D\\^\\*", "\\\\Omega_\\\\Gamma", "\\\\rho_n\\(M\\)"],
+    "window": 85
+  },
+  {
+    "id": "dlaman_theta_t2_vanishing",
+    "claim": "Establish generalized D-Laman ultraviolet admissibility, closed two-loop theta(n_1,n_2,n_3) kernels, Pfaffian bulk loop vanishing for T >= 2, and Ohm/Segre network locality.",
+    "files": ["sec6_schwinger_periods_k5"],
+    "all": ["Laman", "\\\\mathcal\\{G\\}_\\{\\\\mathrm\\{YD\\}_0\\}", "\\\\rho_n\\(M\\)\\\\wedge\\\\rho_n\\(M\\)", "Segre"],
+    "window": 180
+  },
+  {
+    "id": "wheel_span_stabilization",
+    "claim": "Prove relative algebraic de Rham fixed-core stabilization and the exact odd-zeta span of n-spoke wheels for q >= max(3, n-1) without assuming rational linear independence of odd zeta values.",
+    "files": ["sec6_schwinger_periods_k5"],
+    "all": ["\\\\mathrm\\{dR\\}", "\\\\zeta\\(2j-1\\)", "L_\\{21\\}"],
+    "window": 90
+  },
+  {
+    "id": "k5_sixloop_and_t1_prism",
+    "claim": "Close non-planar K_5 periods through guarded q = 9 weights, evaluate all three six-loop C^2 K_5 subdivisions by reciprocal conductance reduction, and establish three-terminal T = 1 locality and five-loop C^3 double-zeta periods.",
+    "files": ["sec6_schwinger_periods_k5"],
+    "all": ["K_5", "K_\\{\\\\mathrm\\{path\\+edge\\}\\}", "K_\\{\\\\mathrm\\{prism\\}\\}", "\\\\zeta\\(3\\)\\^2"],
+    "window": 180
+  },
+  {
+    "id": "forest_cube_and_k33e",
+    "claim": "Construct post-order sourced forest elimination, compact spanning-tree cube series with augmented determinant drop, and complete the five-loop K_{3,3}+e and K_5-e product-forest evaluations.",
+    "files": ["sec7_forests_quartic_jets"],
+    "all": ["\\\\widetilde\\{U\\}\\^\\{2n\\+1\\}", "1187\\s*-\\s*816\\\\zeta\\(3\\)", "M_\\{e,\\+\\\\dot\\{a\\}\\}"],
+    "window": 170
+  },
+  {
+    "id": "open_color_zeta3_and_simplex_jets",
+    "claim": "Prove universal representation-commutator cancellation of zeta(3) across all open-color pure-matter superpotentials of degree >= 3 and reduce arbitrary simultaneous input derivative jets via a closed six-current form on K_4.",
+    "files": ["sec7_forests_quartic_jets"],
+    "all": ["\\[t_A,\\s*t_B\\]", "J_\\{WA\\}", "\\\\omega_\\{F_q\\}"],
+    "window": 170
+  },
+  {
+    "id": "cs3_winding_and_aksz",
+    "claim": "Derive the finite gauge transformation of CS_3 with exact integer Wess-Zumino winding number N_W[g], right-placed-antifield superconnection equivalence, and the -3 F_D restriction of CS_5.",
+    "files": ["sec8_cs_gauge_twists"],
+    "all": ["N_W\\[g\\]", "\\\\theta_g", "F_D\\[\\\\mathcal\\{A\\}\\]", "\\\\mathrm\\{CS\\}_3\\[\\\\mathcal\\{A\\}\\]"],
+    "window": 160
+  },
+  {
+    "id": "fived_cs_vogel_and_classification",
+    "claim": "Prove Casimir tensor expansion, semisimple X_2 splitting, and Vogel's dimension and 8 n_4 - 3 d_g formulas, classifying all-order semisimple 5D Chern-Simons quantization alongside 9D sl_{2,3} and 10D Green-Schwarz factorization.",
+    "files": ["sec8_cs_gauge_twists"],
+    "all": ["C_2\\(V\\\\otimes W\\)", "8n_4\\s*-\\s*3d_\\{\\\\fg\\}", "\\\\fsl_\\{N_u\\}", "i_4"],
+    "window": 190
+  },
+  {
+    "id": "esw_oneloop_and_multiloop_gauge",
+    "claim": "Prove the (-1)^H / H! polygon anomaly match across all fourteen holomorphic gauge twists and determine multi-loop supercharges across 3D, 4D, 6D, and 8D twisted gauge theories.",
+    "files": ["sec8_cs_gauge_twists"],
+    "all": ["\\(-1\\)\\^H", "I\\^\\{\\\\mathrm\\{phys\\}\\}_\\{d\\+2\\}", "\\\\varepsilon_2\\s*=\\s*-1", "\\\\Aut"],
+    "window": 230
+  },
+  {
+    "id": "sugra_11d_bcov_and_holography",
+    "claim": "Derive minimal twisted 11D supergravity's two-loop -63 g / (256 pi^10) obstruction, four-loop Kodaira-Spencer and delayed genus-four BCOV invariants, and all-order finite-N and nonplanar N=4 twisted holography.",
+    "files": ["sec9_sugra_bcov_holo"],
+    "all": ["E\\(5\\|10\\)", "63g", "64012032000", "\\\\sinh\\(x/2\\)"],
+    "window": 360
+  }
+]

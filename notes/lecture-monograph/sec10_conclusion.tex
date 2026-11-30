@@ -1,59 +1,146 @@
 % ============================================================================
-\section{Turnkey Operational Recipe, Post-\texttt{9e833c8} Evaluation, and Five-Paper Roadmap}
+\section{Practitioner Lookup Workflow, Master Cross-Dimensional Reference Table, and Open Problems}
 \label{sec:conclusion}
 % ============================================================================
 
-We conclude with a turnkey practitioner recipe for evaluating multi-loop holomorphic and holomorphic--topological Feynman diagrams, anomalies $O_n$, and loop-corrected supercharges $Q_n$, followed by a critical scientific assessment of the remaining scaling walls beyond the \texttt{9e833c8} (\texttt{80/100}) milestone~\cite{Repo9e833c8} and the five-paper publication roadmap of the program.
+This closing reference chapter synthesizes the theorems and background cards of Sections~\ref{sec:summary-ledger}--\ref{sec:sugra-bcov-holo} into three practitioner tools: (1)~a four-step operational recipe for evaluating multi-loop $(H,T)$ Feynman amplitudes, effective supercharges $Q_n$, and quantum master equation obstructions $O_n$ (Figure~\ref{fig:practitioner-workflow}); (2)~a cross-dimensional lookup directory indexing every twisted gauge, Chern--Simons, and supergravity model from two to eleven dimensions; and (3)~four open mathematical and physical problems at the frontier of multi-loop holomorphic--topological quantum field theory.
 
 \subsection{Operational Four-Step Recipe for \texorpdfstring{$(H,T)$}{(H,T)} Feynman Diagrams, \texorpdfstring{$Q_n$}{Q\_n}, and \texorpdfstring{$O_n$}{O\_n}}
 \label{subsec:operational-recipe}
 
 \begin{summaryblock}{Operational Four-Step Recipe for Multi-Loop Twisted Amplitudes, Anomalies, and Supercharges}
-Given a supersymmetric gauge, Chern--Simons, or supergravity twist on $X = \RR^T\times\C^H$ ($D := H+T$):
+Given a supersymmetric gauge, Chern--Simons, or supergravity twist on $X = \RR^T\times\C^H$ ($D = H+T$):
 \begin{itemize}[leftmargin=*]
-  \item \textbf{Step~1 (Pure-spinor twist class and universal selection gates).} Read off $(H,T)$ and the BV target class (CS, $BF$, $U\sslash\fg$, BCOV, or $11\mathrm{D}$ $E(5|10)$) from Background Card~6.4 (\S\ref{subsec:esw-taxonomy}). Apply the zero-cost vanishing gates before generating graphs: if $T \ge 2$ ($\rho_n(M)^{\wedge T} = 0$), bulk loops vanish for all $n \ge 1$; if $T = 1$, odd loop orders vanish ($O_{2m+1} = Q_{2m+1} = 0$); in $BF$ and $U\sslash\fg$, bulk QME obstructions terminate at one loop ($O_{n\ge 2} = 0$, $O_1 = -I^{\mathrm{phys}}_{d+2}$); and on $\C^{2|3}$, $Q_n\mathcal{O} = 0$ whenever $2J_L(\mathcal{O}) < 2n-1$.
+  \item \textbf{Step~1 (Pure-spinor twist class and universal selection gates).} Read off $(H,T)$ and the BV target class (Chern--Simons, $BF$, $U\sslash\fg$, BCOV, or $11\mathrm{D}$ $E(5|10)$) from Background Card~6.4 (\S\ref{subsec:esw-taxonomy}). Apply the universal vanishing gates prior to graph generation:
+  \begin{equation}
+  \label{eq:recipe-vanishing-gates}
+  \begin{aligned}
+  T \ge 2 &\implies I_\Gamma = 0\ (n\ge 1), &\qquad
+  T = 1 &\implies O_{2m+1} = Q_{2m+1} = 0,\\
+  2J_L(\mathcal{O}) < 2n-1 &\implies Q_n^{\C^{2|3}}\mathcal{O} = 0, &\qquad
+  BF,\,U\sslash\fg &\implies O_{n\ge 2} = 0,\ O_1 = -I^{\mathrm{phys}}_{d+2}.
+  \end{aligned}
+  \end{equation}
 
-  \item \textbf{Step~2 (Admissible $D$-Laman / product-forest enumeration and IEC network setup).} Enumerate connected $n$-loop graphs obeying $|I| = Dn+1$, $|V| = (D-1)n+2$, and $(D-1)|I_S| \le D|V_S|-D-1$ (or marked product forests on $\C^2$ with $|E| = 2n+1$ and cycle-free $\Gamma\setminus\{A,B\}$). Form the grounded conductance Laplacian $\Lambda^{uv}(t)$, Symanzik resistance matrix $M_{rs}(t)$, Ohm currents $y^e{}_{\mathsf{a}}(t;\lambda)$, and projective $(|I|-1)$-form $\Omega_\Gamma$~\eqref{eq:sec3-omega-gamma-derived}.
+  \item \textbf{Step~2 (Admissible $D$-Laman / product-forest enumeration and network setup).} Enumerate connected $n$-loop graphs satisfying $|I| = Dn+1$, $|V| = (D-1)n+2$, and $(D-1)|I_S| \le D|V_S|-D-1$ (or marked product forests on $\C^2$ with $|E| = 2n+1$ and acyclic $\Gamma\setminus\{A,B\}$). Construct the grounded conductance Laplacian $\Lambda^{uv}(t)$, Symanzik cycle-resistance matrix $M_{rs}(t)$, Ohm currents $y^e{}_{\mathsf{a}}(t;\lambda)$, and projective $(|I|-1)$-form $\Omega_\Gamma$~\eqref{eq:sec3-omega-gamma-derived}.
 
-  \item \textbf{Step~3 (Exact Kron / Ohm reduction and period or cube-series evaluation).} Eliminate series/parallel chains, unsourced stars $\mathrm{Y}_0$ (class $\mathrm{B}\supsetneq\mathrm{SP}$), or post-order forest leaves ($\le 3$ retained neighbors; $3$-terminal Markov contact $\langle\xi^2\rangle = \frac{1}{2G}$ at $T=1$; reciprocal inversion $35 \to 15$ on $6$-loop $K_5$). Evaluate the reduced core via closed $\theta(n_1,n_2,n_3)$ determinants~\eqref{eq:theta-closed-both}, fixed-core IBP / parametric annihilators ($W_n$ odd zetas, $K_5$ through $q=9$, $5{,}054$ $T=1$ half-integer periods, $200/200$ five-loop forests incl.\ $K_{3,3}+e$), or $\tau_\Gamma n!$ MST midpoint cube series with $(2n+1)\times(2n+1)$ determinant drop~\eqref{eq:augmented-det-drop}.
+  \item \textbf{Step~3 (Kron / Ohm reduction and period or cube-series evaluation).} Eliminate series/parallel chains, unsourced trivalent stars ($\mathcal{G}_{\mathrm{YD}_0}\supsetneq\mathcal{G}_{\mathrm{SP}}$), or post-order forest leaves using three-terminal Markov truncation at $T=1$ and reciprocal conductance reduction on six-loop $K_5$. Evaluate the remaining irreducible core via closed theta determinants~\eqref{eq:theta-closed-both}, fixed-core integration-by-parts and parametric annihilators~\eqref{eq:k33e-1187-exact}, or the spanning-tree midpoint cube series with augmented determinant drop~\eqref{eq:augmented-det-drop}.
 
-  \item \textbf{Step~4 (Lie--Vogel, open-color commutator, and $\eta_v$-cohomology assembly).} Contract color and kinematic factors: in open-color gauge-matter products, apply $[t_A,t_B] - \ii C^C{}_{AB}t_C \equiv 0$ and closed $6$-current Stokes reduction~\eqref{eq:closed-6current-form} to cancel $\zeta(3)$ across all $\deg\Wb \ge 3$ and input derivative jets; in CS/SUGRA QME obstructions, project onto $\eta_v$-invariant local cochains $V_{\mathrm{ht}}$ and evaluate Vogel ladder traces $m_k,n_k$ or Chevalley invariants ($5\mathrm{D}$ $\bigoplus_{\substack{u\\\mathrm{ideals}}}\fsl_{N_u}$ \& $i_4$, $9\mathrm{D}$ $\fsl_{2,3}$, $10\mathrm{D}$ GS, $11\mathrm{D}$ $-\frac{63g}{256\pi^{10}}$); in local operator rings, retain untouched spectator colors and compute the spectral-sequence page $E_{r+1} = H(E_r, d_r)$.
+  \item \textbf{Step~4 (Lie--Vogel, open-color commutator, and $\eta_v$-cohomology assembly).} Contract color and kinematic tensors across each sector:
+  \[
+  [t_A,t_B] - \ii C^C{}_{AB}t_C = 0\quad (\text{open }\Wb),\qquad
+  n_k = \Tr_{\fg\otimes\fg}(P_{\mathrm{ex}}\Omega_{\mathrm{ad}}^k)\quad (\mathrm{CS}),\qquad
+  E_{r+1} = H(E_r, d_r),
+  \]
+  projecting CS/SUGRA obstructions onto interior-contraction-invariant cochains $V_{\mathrm{ht}}$ while retaining Kronecker spectator colors in composed multi-loop supercharges.
 \end{itemize}
 \end{summaryblock}
 
-\subsection{Critical Scientific Assessment and Open Frontiers Beyond \texttt{9e833c8}}
-\label{subsec:open-frontiers}
+Figure~\ref{fig:practitioner-workflow} illustrates the four geometric stages of the practitioner recipe from $(H,T)$ selection gates~\eqref{eq:recipe-vanishing-gates} through electrical core reduction and Vogel color contraction.
 
-Commits \texttt{446559e..9e833c8}~\cite{Repo9e833c8} resolved five major bottlenecks from earlier snapshots: (i)~evaluating the $17$-period five-loop $K_{3,3}+e$ forest residual to $\frac{1187-816\zeta(3)}{435456000}$ and completing all $200/200$ five-loop $\C^2$ product forests; (ii)~proving representation-commutator $\zeta(3)$ cancellation across all open-color $\deg\Wb \ge 3$ products, the $324$-matching $4$-loop $\ghb^2$ product, and arbitrary simultaneous input jets; (iii)~proving fixed-core de~Rham stabilization, the sharp $W_n$ span for $q \ge \max(3,n-1)$, $73$ guarded $q=9$ $K_5$ orbits, $5{,}054$ $T=1$ half-integer periods, $3$-terminal Markov locality, and $92$ five-loop $\C^3$ polynomials; (iv)~establishing the $14$-twist $O_1 = -I^{\mathrm{phys}}_{d+2}$ match and $9\mathrm{D}$ HT CS $\fsl_2,\fsl_3$-sole quantization; and (v)~fixing $\eps_2 = -1$, all $55$ \texttt{tadpole(5,0)} moments, $30{,}272$-monomial $\GL(2)$ $J_w=20$ cohomology, and unique rational $6\mathrm{D}$ $\mathcal{N}=(1,0)$ rank-$5$ weights via the spectator-color audit. Four sharp frontiers remain open:
-\begin{enumerate}[label=(\arabic*),leftmargin=*]
-  \item \textbf{Budzik--Gaiotto $k=2$ meson wall at $\mathcal{O}_0$ and unmarked $5$-loop bulk graphs:} At level $24$ ($\SU(2)$ fortuitous class $\mathcal{O}_0$), $\dim V_{T,-5} = 1.06\times 10^{12}$ ($\ge 60\,\mathrm{TB}$ RAM vs.\ $153$ $\SU(2)$ cochains) requires homological perturbation transfer---contracting acyclic free pairs onto free cohomology $H^\bullet(Q_{\mathrm{free}})$ prior to assembling the cubic boundary differential. Among unmarked bulk graphs, $12$ $D=2$ five-loop graphs ($6$ $Z_5$, $3$ $K_{3,3}+e$, $3$ $V_7$) and $318$ higher-core \texttt{bulk3(3,5)} graphs await auxiliary-edge / parametric-annihilator closure.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88]
+  % Stage 1: (H,T) cone
+  \begin{scope}[shift={(-6.15,0)}]
+    \draw[rounded corners=2.5pt, draw=NavyBlue!70!black, fill=white, line width=0.5pt] (-1.65,-1.25) rectangle (1.65,1.25);
+    \node[font=\tiny\bfseries, text=NavyBlue!85!black] at (0,0.98) {(1) $(H,T)$ Gates};
+    \draw[->, line width=0.65pt, NavyBlue!80!black] (-0.95,-0.55)--(0.95,-0.55) node[right=-1pt, font=\tiny] {$\C^H$};
+    \draw[->, line width=0.65pt, BrickRed!80!black] (-0.55,-0.85)--(-0.55,0.45) node[right=1.5pt, font=\tiny] {$\RR^T$};
+    \filldraw[PineGreen!80!black] (0.35,0.12) circle (0.055cm) node[right=2pt, font=\tiny] {$T\le 1$};
+  \end{scope}
+  \draw[-{Stealth[length=1.8mm,width=1.3mm]}, line width=0.65pt, NavyBlue!80!black] (-4.42,0)--(-3.78,0);
 
-  \item \textbf{Unrestricted $8\mathrm{D}$ order-$3$ rank, $6\mathrm{D}$ $(Q^2)_{\hbar^5}$, and global $11\mathrm{D}$ $\SL_5$ invariants:} Extending the $8\mathrm{D}$ $\fso_5$ order-$3$ functional system from rank $2/12$ to full rank $12/12$, certifying $6\mathrm{D}$ $\mathcal{N}=(1,1)$ $(Q^2)_{\hbar^5}=0$, and compressing global $\SL_5$-invariant $11\mathrm{D}$ targets ($\dim = 1.82\times 10^8$).
+  % Stage 2: D-Laman resistor network
+  \begin{scope}[shift={(-2.05,0)}]
+    \draw[rounded corners=2.5pt, draw=RoyalBlue!70!black, fill=white, line width=0.5pt] (-1.65,-1.25) rectangle (1.65,1.25);
+    \node[font=\tiny\bfseries, text=RoyalBlue!85!black] at (0,0.98) {(2) $D$-Laman $\Omega_\Gamma$};
+    \coordinate (na) at (-0.95,-0.15); \coordinate (nb) at (0.95,-0.15);
+    \draw[prop] (na) .. controls (-0.35,0.45) and (0.35,0.45) .. (nb);
+    \draw[prop] (na) -- node[iecres, scale=0.55] {} (nb);
+    \draw[prop] (na) .. controls (-0.35,-0.75) and (0.35,-0.75) .. (nb);
+    \filldraw[v0] (na) circle (0.05cm); \filldraw[v0] (nb) circle (0.05cm);
+  \end{scope}
+  \draw[-{Stealth[length=1.8mm,width=1.3mm]}, line width=0.65pt, RoyalBlue!80!black] (-0.32,0)--(0.32,0);
 
-  \item \textbf{Higher-order central extensions and $9\mathrm{D}$ $\fsl_3$ at $\hbar^4$:} Testing $\hbar^{\ge 3}$ lifts of $\fso_5\oplus\C\mathbf{1}$ and $G_2..E_8$ in $5\mathrm{D}$ CS and order-$\hbar^4$ QME closure of $9\mathrm{D}$ HT CS on $\fsl_3$.
+  % Stage 3: Y-Delta & Core Periods
+  \begin{scope}[shift={(2.05,0)}]
+    \draw[rounded corners=2.5pt, draw=PineGreen!70!black, fill=white, line width=0.5pt] (-1.65,-1.25) rectangle (1.65,1.25);
+    \node[font=\tiny\bfseries, text=PineGreen!85!black] at (0,0.98) {(3) $\mathcal{G}_{\mathrm{YD}_0}$ \& Periods};
+    \coordinate (yc) at (-0.75,-0.15);
+    \draw[prop] (yc)--++(0,0.52); \draw[prop] (yc)--++(-0.45,-0.38); \draw[prop] (yc)--++(0.45,-0.38);
+    \filldraw[v0] (yc) circle (0.048cm);
+    \draw[->, line width=0.55pt, PineGreen!80!black] (-0.15,-0.15)--(0.28,-0.15);
+    \draw[prop, PineGreen!85!black] (0.85,0.38)--(0.45,-0.52)--(1.25,-0.52)--cycle;
+  \end{scope}
+  \draw[-{Stealth[length=1.8mm,width=1.3mm]}, line width=0.65pt, PineGreen!80!black] (3.78,0)--(4.42,0);
 
-  \item \textbf{Independent punctured-fivefold bulk $Q_{n\ge 1}$ reproduction and $11\mathrm{D}$ $C_3\wedge X_8(R)$:} Deriving positive-loop $Q_{n\ge 1}$ coefficients directly from regulated bulk BCOV integrals in $N F_{\mathrm{BM}}$ flux, solving the $1$-loop determinant-brane gauge counterterm $R_1$, and testing twisted $C_3\wedge X_8(R)$ Green--Schwarz cancellation against $-\frac{63g}{256\pi^{10}}$ in $11\mathrm{D}$ supergravity (Table~\ref{tab:scorecard}).
-\end{enumerate}
+  % Stage 4: Vogel Color & Q_n / O_n
+  \begin{scope}[shift={(6.15,0)}]
+    \draw[rounded corners=2.5pt, draw=Plum!70!black, fill=white, line width=0.5pt] (-1.65,-1.25) rectangle (1.65,1.25);
+    \node[font=\tiny\bfseries, text=Plum!85!black] at (0,0.98) {(4) Vogel \& $O_n, Q_n$};
+    \draw[prop, line width=0.9pt] (-1.05,0.32)--(1.05,0.32);
+    \draw[prop, line width=0.9pt] (-1.05,-0.48)--(1.05,-0.48);
+    \foreach \xx in {-0.68,-0.22,0.22,0.68} {
+      \draw[cprop] (\xx,0.32)--(\xx,-0.48);
+      \filldraw[v0] (\xx,0.32) circle (0.042cm); \filldraw[v0] (\xx,-0.48) circle (0.042cm);
+    }
+  \end{scope}
+\end{tikzpicture}
+\caption{Visual four-stage practitioner workflow: (1)~$(H,T)$ selection gates~\eqref{eq:recipe-vanishing-gates}; (2)~$D$-Laman resistor network $\Omega_\Gamma$~\eqref{eq:sec3-omega-gamma-derived}; (3)~Kron $\mathrm{Y}$--$\Delta$ reduction and core periods~\eqref{eq:k33e-1187-exact}; (4)~Vogel split-Casimir ladder contraction~\eqref{eq:mk-nk-traces} and cohomological assembly.}
+\label{fig:practitioner-workflow}
+\end{figure}
+
+\subsection{Cross-Dimensional Master Quick-Reference Lookup Table}
+\label{subsec:master-lookup}
+
+Table~\ref{tab:scorecard} provides a single-page cross-dimensional index of every twisted gauge, Chern--Simons, and gravitational theory treated in Sections~\ref{sec:ward-bv-primer}--\ref{sec:sugra-bcov-holo}.
 
 \begin{table}[H]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.4pt}
-\renewcommand{\arraystretch}{1.16}
-\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}lc>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xll@{}}
 \toprule
-\textbf{Paper Track} & \textbf{Status} & \textbf{Verified Scope Through Commit \texttt{9e833c8} (\texttt{80/100})} & \textbf{Immediate Next Action} \\
+\textbf{Twisted Theory Family} & \textbf{$(H,T)$} & \textbf{BV Target \& Propagator} & \textbf{Loop Survival \& Principal Law} & \textbf{Period Arena} & \textbf{Handbook Ref.} \\
 \midrule
-\textbf{Paper I} ($5\mathrm{D}/9\mathrm{D}$ CS) & \textbf{Submission-ready} & $5\mathrm{D}$ $\bigoplus\fsl_{N_u}$, $N=2$, $50$-graph $i_4$, $\fg\oplus\C\mathbf{1}$ (\fivedpdf) $+ 9\mathrm{D}$ $\fsl_{2,3}$ contrast & Submit to \emph{CMP} / \emph{JHEP}; optional $\hbar^4$ check on $9\mathrm{D}$ $\fsl_3$ \\
-\textbf{Paper II} (Networks \& Forests) & \textbf{Submission-ready} & $W_n$ span, $K_5$ ($q\le 9$, $6$-loop), $5{,}054$ $T=1$ periods, $200/200$ $5$-loop forests ($K_{3,3}+e$), open-color $\Wb$ \& $6$-current jets & Submit \texttt{notes/methods-paper/} to \emph{CMP} / \emph{CNTP} \\
-\textbf{Paper III} ($11\mathrm{D}$ Twisted SUGRA) & \textbf{Submission-ready} & $12$-vertex $1008\pi \mapsto -\frac{63g}{256\pi^{10}}$, rank-$80\to 83$ $\{I_1,I_1\}$ elimination, $T^{2r}\times\C^{5-r}$ routing, Koszul $g$-torsion & Submit \texttt{notes/twisted-sugra-bulk-tests/}; optional $C_3\wedge X_8$ note \\
-\textbf{Paper IV} (ESW \& $3\mathrm{D}$--$8\mathrm{D}$ Twists) & \textbf{Near-ready} & $14$-twist $O_1=-I^{\mathrm{phys}}_{d+2}$, $3\mathrm{D}$ $\eps_2=-1$ \& $J_w=20$, $6\mathrm{D}$ $(1,1)$ $Q_4$ \& $(1,0)$ rank-$5$ weights, $\C^3$ $\fso_8$ GS, twistor OPEs & Add $3$-loop Kodaira--Spencer closed exchange for $\fso_8$ \\
-\textbf{Paper V} (BCOV \& $\mathcal{N}=4$ Holo) & \textbf{Strong draft} & $4$-loop KS $D_4$, delayed $g=4$ BCOV $\frac{31}{64012032000}$ \& cubic Ward targets, Bessel $I_0$, $\frac{\sinh(x/2)}{x/2}$, $k=2$ mesons, $\det M$, $2J_L\ge 2n-1$ & Punctured bulk $Q_{n\ge 1}$ match; HPL transfer at $\mathcal{O}_0$; $1$-loop brane $R_1$ \\
+$3\mathrm{D}$ topological CS & $(0,3)$ & $\fg[1]$, Hodge $\dd^*$ & Bulk $n\ge 2$ vanish ($T=3$); $N_W[g]\in\ZZ$, level $k\in\ZZ$ & $\QQ$ & \S\ref{subsec:cs-aksz-lecture}, Prop.~\ref{prop:cs3-large-gauge-nw} \\
+$3\mathrm{D}$ $\mathcal{N}=2$ HT gauge-matter & $(1,1)$ & $T^*[-1](\cR\sslash\fg)$ & $O_{n\ge 2}=0$; $Q_{2m+1}=0$; bitriangle $\eps_2=-1$; $J_w=20$ & $\QQ[\pi]$ & \S\ref{subsec:3d-ht-complete}, Thm.~\ref{thm:3d-n2-complete} \\
+$4\mathrm{D}$ $\mathcal{N}=1$ holomorphic YM--matter & $(2,0)$ & $T^*[-1](V\sslash\fg)$ & $O_1 = -I^{\mathrm{phys}}_6$, $O_{n\ge 2}=0$; open $\Wb$ $\zeta(3)$-free ($\QQ$); $6$-current jets & $\mathcal{MZV}\subset\RR$ & \S\S\ref{sec:schwinger-periods-k5}--\ref{sec:forests-quartic-jets}, Thm.~\ref{thm:universal-quartic} \\
+$4\mathrm{D}$ $\mathcal{N}=4$ super-hCS \& holography & $(2,0)$ & $\C^{2|3}\otimes\fg$ / BCOV & $2J_L\ge 2n-1$ ($\SO(13)$ $d_3=Q_1^3$); Bessel $I_0$; $\frac{\sinh(x/2)}{x/2}$; $k=2$ mesons & $\QQ$ (protected) & \S\ref{subsec:holography-allorder}, Thm.~\ref{thm:holography-allorder} \\
+$5\mathrm{D}$ HT Chern--Simons & $(2,1)$ & $\fg[1]$ on $\RR\times\C^2$ & $O_{2m+1}=0$; $8n_4-3d_{\fg}$ selects $\bigoplus\fsl_{N_u}$; $4$-loop $i_4(\fsl_N)$ ($N\ge 4$) & $\QQ[\pi^{-2}]$ & \S\ref{subsec:5d-cs-flagship}, Thm.~\ref{thm:5d-cs-allorders} \\
+$6\mathrm{D}$ hCS, $\mathcal{N}=(1,1),(1,0)$ & $(3,0)$ & $\fg[1]$ / $U\sslash\fg$ & $\C^3$ $\fso_8$ GS factorizes; $(1,1)$ $Q_4$ closes; $(1,0)$ $\kappa=(\frac{1}{2},\frac{1}{2},1,\frac{1}{2},\frac{1}{2})$ & $\mathcal{MZV}\subset\RR$ & \S\ref{subsec:6d-8d-twistor}, Thm.~\ref{thm:6d-8d-twistor} \\
+$6\mathrm{D}$ Kodaira--Spencer gravity & $(3,0)$ & $\mathrm{PV}^{1,\bullet}_{\mathrm{div}=0}(\C^3)$ & $\C^3\times K3/T^4$ kills $n\ge 2$; minimal $\C^3$ $4$-loop $D_4>0$~\eqref{eq:ks-D4-value} & $\QQ+\QQ\zeta_3+\QQ\zeta_5$ & \S\ref{subsec:ks-type1-bcov}, Thm.~\ref{thm:ks-bcov}(1) \\
+$8\mathrm{D}$ $\mathcal{N}=1$ holomorphic gauge & $(4,0)$ & $\Omega^{0,\bullet}(\C^4)$ octonionic & $O_1 = -I^{\mathrm{phys}}_{10}$; $\fso_5$ $(Q^2)_{\hbar^2}=0$ with $\kappa_2=(-\frac{1}{2},-1,-\frac{1}{6})$ & $\mathcal{MZV}\subset\RR$ & \S\ref{subsec:esw-taxonomy}, Thm.~\ref{thm:6d-8d-twistor}(3) \\
+$9\mathrm{D}$ HT Chern--Simons & $(4,1)$ & $\fg[1]$ on $\RR\times\C^4$ & $O_{2m+1}=0$; $O_2=0$ iff $\fg\cong\fsl_2$ or $\fsl_3$ ($24n_6=5d_{\fg}$) & $\QQ[\pi^{-4}]$ & \S\ref{subsec:9d-10d-cs}, Thm.~\ref{thm:9d-10d-cs}(1) \\
+$10\mathrm{D}$ hCS \& Type~I open-closed & $(5,0)$ & $\fg[1]\ltimes\mathrm{PV}(\C^5)$ & Pure $\fg$ obstructed $\forall\fg$; $\fso_N$ GS $1$-loop $+\,2$-loop hexagon $\implies \SO(32)$ & $\mathcal{MZV}\subset\RR$ & \S\S\ref{subsec:9d-10d-cs}, \ref{subsec:ks-type1-bcov} \\
+$10\mathrm{D}$ minimal BCOV (Type~IIB) & $(5,0)$ & $\mathrm{PV}^{\bullet,\bullet}(\C^5)[[u]]$ & Ax--Schanuel $Q_g\phi>0$; donor fusion kills $g\le 3$, $g=4$ gives $\frac{31}{64012032000}$ & $\QQ[(2\pi\ii)^{-20}]$ & \S\ref{subsec:ks-type1-bcov}, Thm.~\ref{thm:ks-bcov}(3) \\
+$11\mathrm{D}$ minimal twisted SUGRA & $(5,1)$ & $E(5|10)$~\eqref{eq:11d-twisted-action} & $O_{2m+1}=0$; $2$-loop $1008\pi \implies O_2 = -\frac{63g}{256\pi^{10}}$; Koszul $g$-torsion & $\QQ[\pi^{-10}]$ & \S\ref{subsec:11d-two-loop}, Thm.~\ref{thm:11d-obstruction} \\
+$T\ge 2$ topological-sector twists & $(H,\ge 2)$ & Any $(H,T\ge 2)$ BV & All bulk $n\ge 1$ loops vanish identically via $\rho_n(M)^{\wedge T}=0$ & $0$ ($n\ge 1$) & \S\ref{sec:schwinger-periods-k5}, Thm.~\ref{thm:ohm-locality}(1) \\
 \bottomrule
 \end{tabularx}
-\caption{Post-\texttt{9e833c8} readiness scorecard and five-paper publication roadmap of \texttt{holomorphic-topological-feynman-diagrams}.}
+\caption{Master cross-dimensional reference directory of twisted gauge, Chern--Simons, and gravitational field theories from $3\mathrm{D}$ to $11\mathrm{D}$, indexing $(H,T)$ signature, BV target, multi-loop selection laws, period ring, and primary theorem.}
 \label{tab:scorecard}
 \end{table}
 
+\subsection{Open Mathematical and Physical Problems}
+\label{subsec:open-frontiers}
+
+Four well-defined mathematical and physical problems mark the current frontier of the subject:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+  \item \textbf{Budzik--Gaiotto $k=2$ meson cohomology at the fortuitous class $\mathcal{O}_0$ and higher-core five-loop bulk periods:} At level $24$ in $\SU(2)$ four-dimensional $\mathcal{N}=4$ super-Yang--Mills, evaluating the $k=2$ meson differential on the fortuitous class $\mathcal{O}_0$ requires contracting acyclic free pairs onto free BRST cohomology $H^\bullet(Q_{\mathrm{free}})$ prior to assembling the cubic boundary differential. In parallel, composite-free five-loop bulk diagrams on $\C^2$ ($Z_5$, $K_{3,3}+e$, and $V_7$ topologies) and higher-core five-loop bulk diagrams on $\C^3$ invite systematic closure via parametric annihilators~\cite{BBKP18} and auxiliary-edge period relations.
+
+  \item \textbf{Higher-order supercharge closure in eight and six dimensions and global $\SL_5(\C)$ invariants in eleven dimensions:} Extending the eight-dimensional octonionic order-three functional test on $\fso_5$ to a complete twelve-dimensional dual basis, establishing five-loop nilpotency
+  \[
+  (Q_\hbar^2)_{\hbar^5} = 0
+  \]
+  in six-dimensional $\mathcal{N}=(1,1)$ gauge theory, and constructing a compressed $\SL_5(\C)$-invariant polynomial basis for higher-loop targets in minimal twisted eleven-dimensional supergravity.
+
+  \item \textbf{Higher-order central extensions in $5\mathrm{D}$ CS and order-$\hbar^4$ rigidity of $9\mathrm{D}$ $\fsl_3$ CS:} Determining whether centrally extended $\fso_5\oplus\C\mathbf{1}$ and exceptional $\fg\oplus\C\mathbf{1}$ deformations of $5\mathrm{D}$ Chern--Simons lift unobstructedly to $\mathcal{O}(\hbar^3)$, and testing whether $\fsl_3$ in $9\mathrm{D}$ holomorphic--topological Chern--Simons survives four-loop QME constraints at $\mathcal{O}(\hbar^4)$ or leaves $\fsl_2$ as the unique all-loop unobstructed simple algebra.
+
+  \item \textbf{Punctured-fivefold bulk reproduction of $Q_{n\ge 1}$ and $11\mathrm{D}$ $C_3\wedge X_8(R)$ Green--Schwarz cancellation:} Computing positive-loop $Q_{n\ge 1}$ coefficients directly from regulated bulk BCOV integrals on $\C^5\setminus\C^2$ in $N F_{\mathrm{BM}}$ flux, solving the one-loop determinant-brane gauge counterterm $R_1$, and testing whether the twisted eleven-dimensional $C_3\wedge X_8(R)$ M-theory correction cancels the two-loop obstruction $-\frac{63g}{256\pi^{10}}$ of Theorem~\ref{thm:11d-obstruction}.
+\end{enumerate}
+
 \section*{Acknowledgments}
-This pedagogically oriented lecture monograph grew out of an effort to make perturbative holomorphic and holomorphic--topological quantum field theory completely self-contained and accessible to readers trained in standard physical quantum field theory, uniting Chern--Simons/AKSZ gauge theory, Lie--Vogel representation theory, Schwinger electrical-network and algebraic de~Rham period geometry, and twisted supergravity/holography within one standardized mathematical convention system.
+This reference handbook grew out of an effort to make multi-loop holomorphic and holomorphic--topological quantum field theory self-contained and directly usable by researchers trained in standard quantum field theory, uniting Chern--Simons and AKSZ gauge theory, Lie--Vogel representation theory, Schwinger electrical-network and algebraic de~Rham period geometry, and twisted supergravity and holography within a single coherent framework.
