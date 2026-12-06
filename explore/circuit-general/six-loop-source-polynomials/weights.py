@@ -30,10 +30,10 @@ def shape_plan(allocation):
     return reciprocal_plan(SeriesReduction(graph, [[0, 0] for _ in range(graph.nv)]))
 
 
-def orbit_codes(powers):
-    """Minimum base-eight encoding under all 120 vertex permutations."""
+def orbit_codes(powers, radix=8):
+    """Minimum positional encoding under all 120 vertex permutations."""
     edge_id = {edge: i for i, edge in enumerate(EDGES)}
-    positional = np.array([8**j for j in range(10)], dtype=np.int64)
+    positional = np.array([radix**j for j in range(10)], dtype=np.int64)
     permutations_as_weights = []
     for perm in permutations(range(5)):
         image = [edge_id[tuple(sorted((perm[u], perm[v])))] for u, v in EDGES]
@@ -100,19 +100,19 @@ class NewtonGrid:
         self.factorials = np.prod(fac[lower.dig], axis=1)
         self.scale = lcm(*map(int, np.unique(self.factorials)))
 
-    def upwards(self, data, matrix):
+    def upwards(self, data, matrix, prime=None):
         for groups in self.lines:
             after = np.empty_like(data)
             for k, lower_rows in enumerate(groups):
-                result = np.zeros(len(lower_rows[-1]), dtype=object)
+                result = np.zeros(len(lower_rows[-1]), dtype=data.dtype)
                 for j, rows in enumerate(lower_rows):
                     if matrix[k][j]:
                         result += matrix[k][j] * data[rows]
                 after[lower_rows[-1]] = result
-            data = after
+            data = after if prime is None else after % prime
         return data
 
-    def downwards(self, data, matrix):
+    def downwards(self, data, matrix, prime=None):
         for groups in self.lines:
             after = np.zeros_like(data)
             for k, lower_rows in enumerate(groups):
@@ -120,10 +120,11 @@ class NewtonGrid:
                 for j, rows in enumerate(lower_rows):
                     if matrix[k][j]:
                         after[rows] += matrix[k][j] * values
-            data = after
+            data = after if prime is None else after % prime
         return data
 
-    def weights(self, moments):
+    def weights(self, moments, prime=None):
+        """Integer weights scaled by self.scale, or unscaled weights modulo prime."""
         # Monomials -> unnormalized Newton moments -> evaluation weights.
         falling = [[1]]
         for k in range(1, self.lower.deg + 1):
@@ -131,10 +132,16 @@ class NewtonGrid:
             falling.append([a - k*b for a, b in zip([0] + previous, previous + [0])])
         differences = [[(-1)**(k-j) * comb(k, j) for j in range(k+1)]
                        for k in range(self.lower.deg + 1)]
-        transformed = self.upwards(moments, falling) * (self.scale // self.factorials)
-        return self.downwards(transformed, differences)
+        transformed = self.upwards(moments, falling, prime)
+        if prime is None:
+            transformed *= self.scale // self.factorials
+        else:
+            factors, index = np.unique(self.factorials, return_inverse=True)
+            inverses = np.array([pow(int(d), -1, prime) for d in factors], dtype=np.int64)
+            transformed = (transformed * inverses[index]) % prime
+        return self.downwards(transformed, differences, prime)
 
-    def check_moments(self, weights, moments):
+    def check_moments(self, weights, moments, prime=None):
         # Independently sum binomial moments at grid points, then expand
         # each power in binom(x-1,j) by its ordinary finite differences.
         degree = self.lower.deg
@@ -147,8 +154,9 @@ class NewtonGrid:
                 differences.append(values[0])
                 values = [y-x for x, y in zip(values, values[1:])]
             powers.append(differences)
-        recovered = self.upwards(self.downwards(weights, binomial), powers)
-        if not np.array_equal(recovered, self.scale * moments):
+        recovered = self.upwards(self.downwards(weights, binomial, prime), powers, prime)
+        expected = self.scale * moments if prime is None else moments % prime
+        if not np.array_equal(recovered, expected):
             raise ArithmeticError("An exact monomial moment failed.")
 
 

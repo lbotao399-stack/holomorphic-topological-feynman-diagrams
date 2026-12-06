@@ -36,9 +36,9 @@ extern "C" int htk_core_samples(
     const std::int64_t *interior_sources, const int *block_chains,
     const std::int64_t *lift, word determinant_factor,
     int node_count, const std::int64_t *nodes, const std::int64_t *weights,
-    int threads, std::int64_t *output) {
+    int threads, int columns, std::int64_t *output) {
     if (n < 1 || n > 6 || H < 1 || m < 1 || blocks < 0 || gauge < 0 || gauge >= m
-        || prime <= 5 || prime >= (word(1) << 31) || node_count < 1 || threads < 1)
+        || prime <= 5 || prime >= (word(1) << 31) || node_count < 1 || threads < 1 || (columns != 1 && columns != blocks + 1))
         return 1;
     const int dimension = m - 1;
     const int components = (blocks + 1) * H;
@@ -60,6 +60,7 @@ extern "C" int htk_core_samples(
 
         #pragma omp for schedule(static)
         for (std::size_t point = 0; point < count; ++point) {
+            auto *result = output + point * columns;
             const std::int64_t *g = conductances + point * m;
             bool singular = false;
             input_prefix[0] = 1;
@@ -69,7 +70,7 @@ extern "C" int htk_core_samples(
                 input_prefix[c + 1] = mul(input_prefix[c], g[c], prime);
                 reciprocal_factor = mul(reciprocal_factor, power(g[c], n - 1, prime), prime);
             }
-            if (singular) { output[point] = -1; continue; }
+            if (singular) { std::fill(result, result + columns, -1); continue; }
             word inverse_product = power(input_prefix[m], prime - 2, prime);
             for (int c = m - 1; c >= 0; --c) {
                 resistance[c] = mul(inverse_product, input_prefix[c], prime);
@@ -118,7 +119,7 @@ extern "C" int htk_core_samples(
                             mul(factor, augmented[column * width + j], prime), prime);
                 }
             }
-            if (singular || !U) { output[point] = -1; continue; }
+            if (singular || !U) { std::fill(result, result + columns, -1); continue; }
 
             for (int c = 0; c < m; ++c) {
                 for (int k = 0; k <= blocks; ++k) {
@@ -200,12 +201,17 @@ extern "C" int htk_core_samples(
                     }
                 }
             }
-            word integral = 0;
-            for (int node = 0; node < node_count; ++node)
-                integral = add(integral, mul(weights[node], determinants[node], prime), prime);
             reciprocal_factor = mul(reciprocal_factor, power(U, n, prime), prime);
             reciprocal_factor = mul(reciprocal_factor, g[gauge], prime);
-            output[point] = mul(reciprocal_factor, integral, prime);
+            std::fill(result, result + columns, 0);
+            for (int node = 0; node < node_count; ++node) {
+                word term = mul(weights[node], determinants[node], prime);
+                result[0] = add(result[0], term, prime);
+                for (int j = 1; j < columns; ++j)
+                    result[j] = add(result[j], mul(term, nodes[node * blocks + j - 1], prime), prime);
+            }
+            for (int j = 0; j < columns; ++j)
+                result[j] = mul(reciprocal_factor, result[j], prime);
         }
     }
     return 0;

@@ -22,6 +22,7 @@ raises on singular modular core points or bad coefficient denominators.
 """
 import ctypes
 from fractions import Fraction
+from functools import lru_cache
 import hashlib
 from itertools import accumulate, product
 from numbers import Rational
@@ -91,6 +92,28 @@ def _gauss(loops, prime):
             (high, _mod(Fraction(5, 18), prime)))
 
 
+@lru_cache(maxsize=128)
+def fraction_rule(prime):
+    """Four-point Gauss-Legendre on [0,1] in a splitting prime field."""
+    if not 7 < prime < 2**31 or not isprime(prime):
+        return ()
+    root30 = sqrt_mod(30, prime)
+    if root30 is None:
+        return ()
+    rule = []
+    for sign in (-1, 1):
+        square = (15+sign*2*int(root30))*pow(35,-1,prime) % prime
+        root = sqrt_mod(square, prime)
+        if root is None:
+            return ()
+        weight = (18-sign*int(root30))*pow(72,-1,prime) % prime
+        rule.extend((((1+s*int(root))*pow(2,-1,prime) % prime), weight) for s in (-1,1))
+    if any(sum(w*pow(x,k,prime) for x,w in rule) % prime != pow(k+1,-1,prime)
+           for k in range(8)):
+        raise ArithmeticError("Four-point rule failed its moment equations")
+    return tuple(rule)
+
+
 _LIBRARY = None
 
 
@@ -116,7 +139,7 @@ def _library():
         ctypes.c_size_t, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
         i64_pointer, ctypes.c_uint64, i64_pointer, i64_pointer, i64_pointer,
         ctypes.POINTER(ctypes.c_int), i64_pointer, ctypes.c_uint64, ctypes.c_int,
-        i64_pointer, i64_pointer, ctypes.c_int, i64_pointer]
+        i64_pointer, i64_pointer, ctypes.c_int, ctypes.c_int, i64_pointer]
     library.htk_core_samples.restype = ctypes.c_int
     _LIBRARY = library
     return library
@@ -130,7 +153,7 @@ class CoreSampler:
     until a valid supported graph and a valid splitting prime are supplied.
     """
 
-    def __init__(self, reduction, *, threads=4, max_nodes=100000):
+    def __init__(self, reduction, *, threads=4, max_nodes=100000, fraction_moments=False):
         if not isinstance(reduction, SeriesReduction):
             raise TypeError("reduction must be a SeriesReduction")
         if not 1 <= reduction.n <= 6:
@@ -146,7 +169,10 @@ class CoreSampler:
         self.block_chains = tuple(i for i, _ in self.interiors)
         self.dimensions = tuple(chain.length-1 for chain in reduction.chains if chain.length > 1)
         self.has_intervals = 1 in self.dimensions
-        self.gauss_order = (reduction.n + 1) // 2
+        if fraction_moments and (not self.dimensions or any(d != 1 for d in self.dimensions)):
+            raise ValueError("Fraction moments require length-two interval chains")
+        self.fraction_moments = fraction_moments
+        self.gauss_order = 4 if fraction_moments else (reduction.n + 1) // 2
         self.simplex_rules = {d: simplex_rule(d, reduction.n-1, max_nodes=max_nodes)
                               for d in set(self.dimensions) if d > 1}
         self.node_count = 1
@@ -156,10 +182,15 @@ class CoreSampler:
                 raise ValueError("tensor cubature rule exceeds max_nodes")
         self._cache = {}
 
+    def accepts_prime(self, prime):
+        if self.fraction_moments:
+            return bool(fraction_rule(prime))
+        return splitting_prime(prime, self.reduction.n if self.has_intervals else 1)
+
     def _data(self, prime):
         if prime in self._cache:
             return self._cache[prime]
-        if not splitting_prime(prime, self.reduction.n if self.has_intervals else 1):
+        if not self.accepts_prime(prime):
             raise ValueError("need a prime 5 < p < 2**31 over which the Gauss rule splits")
         reduction = self.reduction
         H, n, m, dimension = reduction.H, reduction.n, len(reduction.chains), reduction.determinant_size
@@ -177,7 +208,8 @@ class CoreSampler:
         factor = _mod(reduction.determinant_factor, prime)
         rules = {}
         if self.has_intervals:
-            rules[1] = [((x,), w) for x,w in _gauss(n, prime)]
+            rule = fraction_rule(prime) if self.fraction_moments else _gauss(n, prime)
+            rules[1] = [((x,), w) for x,w in rule]
         for d, rule in self.simplex_rules.items():
             rules[d] = [(tuple(_mod(x, prime) for x in accumulate(block[0][:-1])), _mod(w, prime))
                         for block,w in rule.nodes]
@@ -198,6 +230,8 @@ class CoreSampler:
     def samples(self, points, prime):
         """Return reciprocal core numerator values, with no series Jacobian.
 
+        With fraction_moments, return the bare value and its integrals weighted
+        by each interval fraction, in the order of the chain interiors.
         Rows must contain exact nonzero conductances in chain order. A zero
         period-matrix determinant at a modular sample raises
         ``SingularSampleError`` with all failing row indices.
@@ -205,7 +239,7 @@ class CoreSampler:
         if not isinstance(prime, (int, np.integer)):
             raise TypeError("prime must be an integer")
         prime = int(prime)
-        if not splitting_prime(prime, self.reduction.n if self.has_intervals else 1):
+        if not self.accepts_prime(prime):
             raise ValueError("need a prime 5 < p < 2**31 over which the Gauss rule splits")
         raw = np.asarray(points)
         if raw.ndim != 2 or raw.shape[1] != len(self.reduction.chains):
@@ -216,7 +250,9 @@ class CoreSampler:
             values = np.ascontiguousarray([_mod(x, prime) for x in raw.flat], dtype=np.int64).reshape(raw.shape)
         if np.any(values == 0):
             raise ValueError("conductances must be nonzero modulo the prime")
-        output = np.empty(len(values), dtype=np.int64)
+        columns = 1+len(self.interiors) if self.fraction_moments else 1
+        shape = (len(values), columns) if self.fraction_moments else len(values)
+        output = np.empty(shape, dtype=np.int64)
         if not len(values):
             return output
         if self.reduction.zero:
@@ -232,10 +268,10 @@ class CoreSampler:
             len(self.block_chains), self.reduction.gauge, pointer(values), prime,
             pointer(cycles), pointer(last_flow), pointer(source),
             block_chains.ctypes.data_as(ctypes.POINTER(ctypes.c_int)), pointer(lift), factor,
-            self.node_count, pointer(nodes), pointer(weights), self.threads, pointer(output))
+            self.node_count, pointer(nodes), pointer(weights), self.threads, columns, pointer(output))
         if result:
             raise RuntimeError("compiled sampler rejected validated arguments")
-        failed = np.flatnonzero(output < 0)
+        failed = np.flatnonzero((output[:, 0] if self.fraction_moments else output) < 0)
         if len(failed):
             raise SingularSampleError(failed)
         return output

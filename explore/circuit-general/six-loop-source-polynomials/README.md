@@ -104,6 +104,58 @@ Along any ray $p\mapsto t p$, choose a source frame with $p$ along its first axi
 
 Cramer's rule gives $x=\det(p,\lambda_6)/\det(\lambda_5,\lambda_6)$ and $y=\det(\lambda_5,p)/\det(\lambda_5,\lambda_6)$. Multiplication by the sixth determinant power clears every denominator and leaves at least one factor of $\det(\lambda_5,\lambda_6)$ in each term. The polynomial therefore extends to dependent bivalent sources, where it vanishes for every $p$.
 
+## All thirteen first currents
+
+The positive current moment on oriented edge $e$ is the integral of $D_\Gamma y_e^a$ in the same projective measure as the bare kernel. The free index $a$ belongs to the two-dimensional holomorphic current space. The displacement derivative at zero has the opposite sign. Each row below gives both components on all 13 original edges. The second column uses the eight original sources stored in each case. The last column gives coefficients for *every* balanced source assignment supported on vertices $5,6,7$.
+
+| Subdivided edges | All eight vertices sourced | Bivalent-source coefficients |
+|---|---|---|
+| $01,23,34$ | [26 components](two_edge_path_plus_disjoint_edge.currents.json) | [26 coefficients](two_edge_path_plus_disjoint_edge.bivalent-currents.json) |
+| $01,02,12$ | [26 components](triangle.currents.json) | [26 coefficients](triangle.bivalent-currents.json) |
+| $01,12,23$ | [26 components](three_edge_path.currents.json) | [26 coefficients](three_edge_path.bivalent-currents.json) |
+
+For the last column, multiply the two entries on edge $e$ by $\lambda_5^a,\lambda_6^a$, respectively, add and multiply by $\det(\lambda_5,\lambda_6)^6$. The determinant comes from the six pairs of rows in the original density. The remaining current transforms as a vector. Polynomiality extends this formula to dependent sources.
+
+For the triangle the bare kernel vanishes throughout this source family. The current on $0\to3$ is
+
+$$
+\det(\lambda_5,\lambda_6)^6(\lambda_5^a-\lambda_6^a)
+\left(\frac{23123}{1536288768000}-\frac{89}{7112448000}\zeta(3)\right).
+$$
+
+The scalar in parentheses lies strictly between $95412359741/10^{22}$ and $95412359742/10^{22}$. The currents on $1\to3$ and $2\to3$ have vector factors $\lambda_7^a-\lambda_5^a$ and $\lambda_6^a-\lambda_7^a$, respectively. Exchanging vertices 3 and 4 negates each of these three currents. The other seven edges have zero current. The signed sums vanish at every vertex. [Exact coefficients and enclosure](bivalent_current_controls.json)
+
+### Integration at arbitrary balanced sources
+
+Use the same reciprocal polynomial as in the bare calculation, before integrating its three fractions. Besides its bare moment $Q$, integrate it with the first fraction $x_j$ on split chain $j$ for each $j=1,2,3$. These four polynomials have the same conductance support. The additional factor raises the separate interval degree from five to six on one chain. The resulting three interval denominators divide $420\cdot60^2=1512000$ for integral sources. Since $0\le x_j\le1$, the earlier coefficient-norm bound still applies before clearing this denominator. The [evaluator](first_currents.py) reproduces each of the four polynomials by integer reconstruction past twice its proven coefficient bound. A four-point Gauss rule integrates degrees zero through seven at each splitting prime.
+
+In the spanning-tree formula for $Uy_e^a$, fix the core tree $\tau$. Every segment of a chain in $\tau$ survives. A chain outside $\tau$ omits one segment and contributes its total resistance $R_c$ after summing over the choice. On a split chain the first and second segments are omitted with respective weights $x_j,1-x_j$. Connecting the bivalent vertex to the opposite endpoint moves its source between the two ends. For fixed $\tau$ each source travels along the unique path in that tree, so the conditional original-edge flow is affine in the three fractions. Its constant and linear coefficients are obtained from the zero corner and the three unit corners. The four other corners independently verify the affine identity.
+
+For a supported bare exponent $\beta$ the core tree therefore uses the scalar period with powers
+
+$$
+\alpha_c'=5-\beta_c+L_c+\mathbf1_{c\notin\tau},
+\qquad I_9(K_5;\alpha').
+$$
+
+For any proper nonempty edge set $F$ with cycle rank $h(F)$, $|F\setminus\tau|\ge h(F)$. Thus its level-nine convergence margin is at least its strictly positive level-eight margin. Multiply each of the four polynomial coefficients by its corresponding conditional-flow coefficient and this period. Summing over the 125 trees and 518,124 supported exponents integrates each current with all original sources retained. Summing the unweighted moment over the same trees gives the level-eight bare kernel by the Kirchhoff identity. [Scalar certificate](../k5-boundary/README.md#complete-level-nine-table)
+
+### Independent insertion check
+
+The [second integration](check_first_currents.py) grounds core vertex 4, computes the potential differences from the three-by-three cofactors of the vertex Laplacian and inserts the current before interpolation. Its reciprocal numerator has total degree $60-(35+6)=19$ and degree at most six on one edge. The original rank bound with one insertion gives $\deg_F\le7\operatorname{rank}_{\rm gr}(F)-|F|$. In particular a triangle has bound 11, a triangle and its disjoint edge have bound 17, and a four-vertex clique has bound 15. With the last conductance set to one these bounds give 3,331,023 nodes containing 2,431,520 homogeneous monomials. This integration assigns the unshifted level-nine power $6-\beta_c+L_c$ directly to each supported monomial.
+
+For each of six source assignments the check recovers every monomial moment on that grid in all three channels modulo 1999999913. This prime is absent from all integer reconstructions. Every one of the 468 integrated channel entries agrees. At one nonuniform point per assignment, 343 uncompressed original determinants and grounded original current evaluations also check the numerator. [Eight-source records](first_current_controls.json) · [Bivalent-source records](bivalent_current_controls.json)
+
+To replay one shape or evaluate eight balanced rational source pairs from a JSON file, run
+
+~~~sh
+python3 first_currents.py triangle
+python3 first_currents.py triangle --bivalent
+python3 first_currents.py triangle sources.json
+python3 check_first_currents.py
+python3 check_first_currents.py --bivalent
+~~~
+
 ## Replay
 
 From the repository root, with NumPy, SymPy, NetworkX and an OpenMP-capable GNU `g++` on the executable path, run
