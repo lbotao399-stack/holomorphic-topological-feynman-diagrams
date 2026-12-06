@@ -87,7 +87,7 @@ def matching_words(tree, pattern):
 
 def assignments(inner, outer, pattern):
     size = len(pattern)
-    width = 2 * inner.order + 2
+    width = len(inner.spokes) + len(inner.outputs) - 1
     for v in inner.outputs:
         for j in range(len(outer.spokes)):
             left, right = inner.rooted(("s", v)), outer.rooted(("d", j))
