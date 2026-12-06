@@ -192,7 +192,7 @@ Checks [chk `check_fk5.log`, `check_B_rational.log`]:
 - SP graph #5 against `htk.kernel_exact`: 1432537/86400, match.
 - B-class source patterns (bivalent vertices plus extra vertices chosen so that S, P, Y0 reduce the graph; 3 sources) must give rational kernels. #32 (K5−e) = 7533/128000; #45 (W5) = −9/1600; #42, #64, #69, #56, #63 = 0. All rational, with every ζ part cancelling.
 
-Coverage: 58/70.
+The original integration covers 58/70. At the recorded sources, the complete density and all current moments of graph 50 also vanish. This brings coverage to 59/70. [Exact fixed-source classification](source_rank/README.md)
 
 | # | core | gen class | K(λ;0) |
 |---|---|---|---|
@@ -258,11 +258,11 @@ Coverage: 58/70.
 - Full table with core-vector counts and timings: `d2_kernels.md` (110–360 s per graph).
 - Period field [chk]: K4 → Q+Qζ₃; W4, prism, K33, K5−e → Q+Qζ₃+Qζ₅; W5 → +ζ₇; K4⊕K4, V7_1 → Q+Qζ₃+Qζ₃².
 
-Still lacking a route [open], 12 graphs:
+The remaining eleven fixed-source kernels are open.
 
 | graphs | core |
 |---|---|
-| 49, 50, 51, 53, 54, 58 | Z5 |
+| 49, 51, 53, 54, 58 | Z5 |
 | 57, 61, 65 | K33+e |
 | 66 | V7_0 |
 | 68 | V7_2 |
@@ -273,6 +273,7 @@ Still lacking a route [open], 12 graphs:
 - The graphical engine takes 130–210 s per Z5 orbit at q=7, i.e. about 9·10⁴ orbits × 170 s ≈ 4·10³ h for graph 49.
 
 ### 4.2 D=3, n=5
+The [complete SP twistor integration](../five-loop-twistor-sp/README.md) and [18 non-SP fixed-source zeros](source_rank/README.md) bring the twistor total to 103/555. The table and timings below describe the original run.
 - **SP graphs** (`htk.kernel_exact`; sources in [−3,3]³, seed 1000·idx+7): bulk3 3/3 (e.g. 1/75600000, −1419857/2419200000, 1/774144); twistor 77/85 exact (4 of them zero), 0.1–18 s each. 8 hit the 300 s limit: tree #31, 33, 44, 46, 47, 48 and unicyclic #120, 121 [chk `d3_sp_*.jsonl`]. Period field Q [src htk spred].
 - **Non-SP:** [open]. The whole-graph lower set has 4,855,374,080 points (compare 8,209,410 at D=2, n=5 and 4,384,432 at D=3, n=4) [chk]. The skeleton-level numerator would need 1,829,850 points for 10 core edges and 34,219,650 for 12. The assembly route (`assembly/numerator.py`) also interpolates the whole graph.
 - **q=8 periods available:** K4, W4, W5 (wheel), prism/K33 (`assembly/tables`), K5−e (dual prism), V8_0 (2-sum). This covers all 470 non-SP twistor graphs and 66 non-SP bulk3 graphs. V8_1–V8_4 at q=8 [open]; 341 bulk3 graphs need them.
@@ -297,5 +298,5 @@ Still lacking a route [open], 12 graphs:
 - Five-loop tables at q ≥ 6 (q ≥ 5 for V7/V8): too large in exact Python.
 - Relations alone leave 2 free q=3 parameters for Z5; the q=2 literature value fixes one, and the q=4 V7_3, V8_2, V8_4 levels fix the other [chk].
 - `rec5` recursion without a table is insufficient.
-- D=2: the 12 graphs listed in §4.1. D=3: all non-SP kernels (numerator size) and V8_1–V8_4 at q=8.
+- D=2: the eleven graphs listed in §4.1. D=3: 452 fixed-source twistor kernels, 318 supported-source bulk3 bare polynomials and 341 bulk3 first-current tensors are open. [Bulk3 progress](../five-loop-prism-currents/README.md)
 - Timings: Z5 q=3..4 joint 494 s; non-planar q=3..4 765 s; K33+e q=5 273 s; Z5 q=5 308 s; V q=4 951 s; peak memory ≤ 1.6 GB.

@@ -34,4 +34,4 @@ python3 explore/circuit-general/five-loop-twistor-sp/twistor.py --workers 2
 python3 explore/circuit-general/five-loop-twistor-sp/direct_controls.py
 ```
 
-These results use one fixed source assignment per graph. The remaining 470 unicyclic topologies in this twistor census require a non-series-parallel calculation.
+These results use one fixed source assignment per graph. The follow-up calculation proves that 18 of the 470 non-series-parallel kernels vanish with every current insertion, leaving 452 open. [Fixed-source certificates](../fiveloop/source_rank/README.md)
