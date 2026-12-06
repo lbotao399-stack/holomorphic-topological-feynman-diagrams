@@ -3,7 +3,6 @@
 Tags: [chk] exact (script, log here); [drv]; [src]; [open]. ESW = arXiv:2002.10517 Part II, local text `~/Desktop/研究项目_Git/qcohomology_project/09_logs/taxonomy_notion_import/generated/` ("file l.line"). CONV = `code/htk/CONVENTIONS.md`.
 
 ## open (newest first)
-- C4 UV step for $\kappa\ne0$ (§5.1 iv): weights $c^{j/2}$, $j\ge1$, exact [chk]; integrability at subgraph faces of $\mathbb{RP}^{N-1}_{>0}$ argued, not proven.
 - Overall constant $N^{(H)}$ of $\omega_1$ fixed only at $H=3$ (project convention) and $H=5$ (Gwilliam–Williams convention).
 - Twisted 6d Green–Schwarz exchange (tensor multiplet) not computed; only the factorization condition.
 - Components of $O_1$ with matter or $B$ legs not computed; only $H+1$ gauge legs.
@@ -94,7 +93,7 @@ Traces [chk casimirs.log; sl(2..5), so(3..8), sp(2,4,6), $k=2..6$], $p_j=\mathrm
 
 (iii) $\varphi_c:t\to ct$: $\varphi_c^*\mathcal T_\Gamma[\kappa]=\mathcal T_\Gamma[\sqrt c\,\kappa]$ $\Rightarrow$ $\mathcal T=\sum_j\mathcal T^{(j)}$, $\varphi_c^*\mathcal T^{(j)}=c^{j/2}\mathcal T^{(j)}$, $\mathcal T^{(0)}=\rho_n$, $j\equiv n\ (2)$ [drv; chk c4_s4.log].
 
-(iv) Weight $s>0$ contributes $\varepsilon^s\to0$ on the UV face; only $\rho_n$ enters [drv; integrability open].
+(iv) On $\max s=1$ the actual marked scale is $r=\varepsilon/\min s$. A term with $j$ means has weight $r^{j/2}$ before the exponential. In each ordered sector the integration margin for every proper prefix $A$ is at least $(|A|-(H+T)\ell(A))/2\ge1/2$, where $\ell(A)$ is its cycle rank. Dominated convergence leaves only $\rho_n$ per real direction. For Fourier sources the same estimate controls $L=\infty$ [chk]. [Corner proof and replay](../../circuit-general/bulk-fourier/README.md#absolute-convergence-at-every-corner)
 
 ### 5.2 (S3) $T\ge2$, $n\ge1$
 $$\rho_n\wedge\rho_n=U^{-1}\mathrm{Pf}(A)^2=U^{-1}\det A=(-\tfrac12)^n\det(X\wedge X),\quad X=M^{-1}dM$$

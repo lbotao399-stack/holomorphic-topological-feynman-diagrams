@@ -212,7 +212,7 @@ certificates and scalar tables, see the `--help` options of
 `cached_half_tables.py`. `compact_tables.py` compresses all original
 relation rows without discarding any equation.
 
-Remaining scope: defect kernels, nonzero topological momentum, and
-efficient finite scalar closure for every dimension and insertion order.
+The subsequent [bulk Fourier calculation](../bulk-fourier/README.md) gives the external-momentum local limit and certified finite-cutoff integrals. Defect kernels and
+efficient finite scalar closure for every dimension and insertion order remain open.
 The general evaluator supplies a convergent exact series when finite
 closure has not been established.
