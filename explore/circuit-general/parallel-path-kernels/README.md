@@ -8,7 +8,7 @@ $$
 \mathbb Q\pi^{n/2}+\mathbb Q\pi^{n/2+2}.
 $$
 
-The same equality holds at each fixed finite current order. All formulas use the [original oriented kernel and projective measure](../../../code/htk/CONVENTIONS.md).
+The same equality holds at each fixed finite current order. The [higher-dimensional calculation](higher-dimensions.md) extends it to every positive holomorphic dimension and evaluates a 19-edge six-loop kernel. All formulas use the [original oriented kernel and projective measure](../../../code/htk/CONVENTIONS.md).
 
 ## Original sources and signs
 
