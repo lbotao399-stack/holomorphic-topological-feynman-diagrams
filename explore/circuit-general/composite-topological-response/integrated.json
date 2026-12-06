@@ -1,0 +1,806 @@
+{
+  "edges": [
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ]
+  ],
+  "interior": [
+    0,
+    1,
+    3
+  ],
+  "interior_controls": [
+    {
+      "interior": [
+        0,
+        1,
+        3
+      ],
+      "times": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sources": [
+        1,
+        2,
+        0,
+        3,
+        0
+      ],
+      "U": "117",
+      "orders_zero_one_two": [
+        "17047/205718292",
+        "-2101/11868363",
+        "-5/3651804"
+      ],
+      "total_times_sqrt_U": "-17/177957"
+    },
+    {
+      "interior": [
+        0,
+        1,
+        2
+      ],
+      "times": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sources": [
+        1,
+        2,
+        0,
+        3,
+        0
+      ],
+      "U": "117",
+      "orders_zero_one_two": [
+        "-523/5338710",
+        "1/410670",
+        "0"
+      ],
+      "total_times_sqrt_U": "-17/177957"
+    },
+    {
+      "interior": [
+        0,
+        3
+      ],
+      "times": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sources": [
+        1,
+        2,
+        0,
+        3,
+        0
+      ],
+      "U": "117",
+      "orders_zero_one_two": [
+        "89/533871",
+        "-140/533871",
+        "0"
+      ],
+      "total_times_sqrt_U": "-17/177957"
+    },
+    {
+      "interior": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "times": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sources": [
+        1,
+        2,
+        0,
+        3,
+        0
+      ],
+      "U": "117",
+      "orders_zero_one_two": [
+        "-1453/258393564",
+        "-8/4969107",
+        "-5/56628"
+      ],
+      "total_times_sqrt_U": "-17/177957"
+    }
+  ],
+  "conductance_nodes": 512,
+  "all_source_coefficients": 1204,
+  "constraint_rank": 1199,
+  "integrated_rank": 5,
+  "polynomial_sha256": "6f76a79dc2720d5187e7571d6249df7adb10fbed4c13b057fcd299e83e848492",
+  "nonzero_channel_entries": [
+    0,
+    176,
+    176,
+    120,
+    176,
+    176,
+    120,
+    176,
+    176,
+    120
+  ],
+  "samples": [
+    {
+      "sources": [
+        2,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      "target_sha256": "2f9a224193b1f90932fddc3f2e02db28d2f098303e31be04dfd4c621a9ed595c",
+      "targets": [
+        {
+          "pole": "9/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 2196,
+            "sha256": "be26ea4ede66a1898e1ca765827a00498aa1713c446c59edc28f892f48a7fe8a"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 347,
+          "numerator": {
+            "terms": 16719,
+            "sha256": "0dca7a38c31fef871c4b47fb56c336f19321b2c728c46f4c97e329c7b7406dcd"
+          },
+          "value": {
+            "sqrtpi^4": "70319/4725",
+            "sqrtpi^8": "-95/63"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 351,
+          "numerator": {
+            "terms": 16214,
+            "sha256": "4c5d08ee7613e98727aa28db639e5a632126181d65e7c4e4032fbb783c8fdb28"
+          },
+          "value": {
+            "sqrtpi^4": "-4151/270",
+            "sqrtpi^8": "3923/2520"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 351,
+          "numerator": {
+            "terms": 16876,
+            "sha256": "c6cbb96c9ced6de8710082e621b1f54f777b04578071f747e313cdd829b35ee5"
+          },
+          "value": {
+            "sqrtpi^4": "1549/3150",
+            "sqrtpi^8": "-41/840"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 16108,
+            "sha256": "1fe748936b5cc06b35254e1f249962dc1875936589b407314821852e8d2f2656"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 16626,
+            "sha256": "5138fc98c052e5c303a6ae76d684723a6e919f609532452dab2eb9ee806a1880"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 16132,
+            "sha256": "0d0b649e306711ba4856add739cdf3678433facfc5314a0cef01531397ee02dd"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 347,
+          "numerator": {
+            "terms": 16719,
+            "sha256": "04a802ae279e77f89013d86318fb779cb0cc6457a585435386a8778638bdad70"
+          },
+          "value": {
+            "sqrtpi^4": "-70319/4725",
+            "sqrtpi^8": "95/63"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 351,
+          "numerator": {
+            "terms": 16214,
+            "sha256": "a74edf2ce642a762d499444a9fe92cf628c45f9ab87edb09f0ada00abd86e743"
+          },
+          "value": {
+            "sqrtpi^4": "4151/270",
+            "sqrtpi^8": "-3923/2520"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 351,
+          "numerator": {
+            "terms": 16876,
+            "sha256": "bda8a865c38a090288dbacb7fcd333482f9cbdfdfbc368a2442fc9c126eaf349"
+          },
+          "value": {
+            "sqrtpi^4": "-1549/3150",
+            "sqrtpi^8": "41/840"
+          }
+        }
+      ]
+    },
+    {
+      "sources": [
+        0,
+        2,
+        2,
+        2,
+        3
+      ],
+      "target_sha256": "426ca88b11d92ebc3655c52ae6784223d5e7d33390543a67cc066c8cdf107855",
+      "targets": [
+        {
+          "pole": "9/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 2108,
+            "sha256": "453c1669ae0ea4b23fdfeb4ddc59bc0bd1fd5db636bf9a66e8571850b7791403"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 13852,
+            "sha256": "beb3bdbc7243e06def4ddf2a91014a191d68a4ebd6a9e2500250715aa2a9d418"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 13864,
+            "sha256": "2cc91faecfed8b5903dcf170adecd4c1109c4b5c79fb0cd4f2e55a966985aeac"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 13876,
+            "sha256": "24802b22f1d459045bfc36110464d232b7095da543573d0f375a5ee419b25819"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 15848,
+            "sha256": "b8f3df475055c65bafc2369cf71b4ad00a36e102c04cc8d3fc7a6c200049bb80"
+          },
+          "value": {
+            "sqrtpi^4": "-1196596/4725",
+            "sqrtpi^8": "8087/315"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 352,
+          "numerator": {
+            "terms": 15894,
+            "sha256": "7a0eee68cbf0d3a1f3b48e926887c07b8f9037c2e4730022e73a0e97644b01e1"
+          },
+          "value": {
+            "sqrtpi^4": "964711/5670",
+            "sqrtpi^8": "-260513/15120"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 15896,
+            "sha256": "3b5e668d7bc2fffe22f3cee8353cd1ba78ad70736a87453034c3e1fd9840d70b"
+          },
+          "value": {
+            "sqrtpi^4": "2356021/28350",
+            "sqrtpi^8": "-127663/15120"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 15848,
+            "sha256": "e8bf745a32ca99a67c462cfbe7f2e0ab2ad46386effced9f12ff2aad45a59737"
+          },
+          "value": {
+            "sqrtpi^4": "1196596/4725",
+            "sqrtpi^8": "-8087/315"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 352,
+          "numerator": {
+            "terms": 15894,
+            "sha256": "1e4d38e4f98d0c64d6dc7a4781201360e73dc17a4492f7afb502aa12e0a5c124"
+          },
+          "value": {
+            "sqrtpi^4": "-964711/5670",
+            "sqrtpi^8": "260513/15120"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 15896,
+            "sha256": "8afcd00320b6516e442df2fa8a614656b8609e5472cafe53ec2bd3f7c0a57a15"
+          },
+          "value": {
+            "sqrtpi^4": "-2356021/28350",
+            "sqrtpi^8": "127663/15120"
+          }
+        }
+      ]
+    },
+    {
+      "sources": [
+        2,
+        -1,
+        2,
+        -1,
+        2
+      ],
+      "target_sha256": "e81f48b2e61cb8edccd65a060850cc70deaaedb1696bdd0687ee6e7da44fca9c",
+      "targets": [
+        {
+          "pole": "9/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 2230,
+            "sha256": "03a8e3b93736919eefba5d4d91384d656db211d9b126564710f248eba4ab26d3"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 352,
+          "numerator": {
+            "terms": 16768,
+            "sha256": "34e9397c9dfddc8e83b8f212f13d427d3b63c8090b1635ab126b814a050329d8"
+          },
+          "value": {
+            "sqrtpi^4": "77867/1575",
+            "sqrtpi^8": "-841/168"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 16839,
+            "sha256": "eb80551d738679b89fd68adc724b33c58f662d8a507ef6826c2cca5a3789be13"
+          },
+          "value": {
+            "sqrtpi^4": "-102689/3150",
+            "sqrtpi^8": "791/240"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 16927,
+            "sha256": "7f6648bf177a1df742b56816014f7bd0768521ffc50f5d76c5e0ea0c27e6ec08"
+          },
+          "value": {
+            "sqrtpi^4": "-10609/630",
+            "sqrtpi^8": "2873/1680"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 16862,
+            "sha256": "ccc3c00c8bcc1e8b3eb5b4358efae01a841723aa5fd31926101fbe53d914bf88"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 16786,
+            "sha256": "c40ac22bb4d920b1cf3c80c2203943948b16ac7e0bce6bfdd9b0928cead83d65"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 16608,
+            "sha256": "70a50bc2bd9d1659b8a79aade6cef00e1b7233ebd7ee03ffed9c241e529b3139"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 352,
+          "numerator": {
+            "terms": 16768,
+            "sha256": "84fbce3cb2ad7f520e90b8aa60d3b6ec69501e6a3f7119a27ea1612438acb96f"
+          },
+          "value": {
+            "sqrtpi^4": "-77867/1575",
+            "sqrtpi^8": "841/168"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 16839,
+            "sha256": "fdb2eacc3e6b94807e886350cd5d339952a5f8a001b1c8549b51f57a11a779c8"
+          },
+          "value": {
+            "sqrtpi^4": "102689/3150",
+            "sqrtpi^8": "-791/240"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 16927,
+            "sha256": "d83c2caece1610ca0481104d1173ad32cf8b39d3889de58c91d63dd1c838a43b"
+          },
+          "value": {
+            "sqrtpi^4": "10609/630",
+            "sqrtpi^8": "-2873/1680"
+          }
+        }
+      ]
+    }
+  ],
+  "extra": [
+    {
+      "sources": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "target_sha256": "c5a068a1e4d1b5e45523a95cb6a18e96752afe29e13f40b4eec33615ae88404c",
+      "targets": [
+        {
+          "pole": "9/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 2474,
+            "sha256": "b89b5343e5a553e6490e5f12374789227c58e1d8cd26b1c16febb2e7beadc086"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 17448,
+            "sha256": "b3ec5793e2bdcad58fd62aef24bfa1b270ec3bb011153bebf89f134a77f23b6d"
+          },
+          "value": {
+            "sqrtpi^4": "-253282/315",
+            "sqrtpi^8": "10249/126"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 17439,
+            "sha256": "48e794703571173532c42aa000ad51b29ddb67894391e87f92a4fc874c7e4a32"
+          },
+          "value": {
+            "sqrtpi^4": "8830117/9450",
+            "sqrtpi^8": "-59603/630"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 17416,
+            "sha256": "6d04cc7bfbc9a6888f8acbc51b49ed7e37ba9815f82f0c4d6ea57c9ab0acf340"
+          },
+          "value": {
+            "sqrtpi^4": "-175951/1350",
+            "sqrtpi^8": "199/15"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 352,
+          "numerator": {
+            "terms": 17437,
+            "sha256": "57f40478d424e6f66abb4301db77f63397ff798fabe84637652dddd912e9347b"
+          },
+          "value": {
+            "sqrtpi^4": "25084/945",
+            "sqrtpi^8": "-158/63"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 17444,
+            "sha256": "00958916c0c585e366d70a15ace08d50c3f2b801331ac01ff2908f6d72ccc43d"
+          },
+          "value": {
+            "sqrtpi^4": "-247247/675",
+            "sqrtpi^8": "741/20"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 17422,
+            "sha256": "0d780e9f129baa168320b5e1f9ba74751369c0517a0f56691130417dd747b3c3"
+          },
+          "value": {
+            "sqrtpi^4": "535103/1575",
+            "sqrtpi^8": "-43523/1260"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 352,
+          "numerator": {
+            "terms": 17431,
+            "sha256": "bbd129d9e1d1b918a0bb584ee4cf26b6b7a901eb3fd3a4a1ade5f040acb01638"
+          },
+          "value": {
+            "sqrtpi^4": "104966/135",
+            "sqrtpi^8": "-473/6"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 17414,
+            "sha256": "c32a6cd577028266398fd5cae4d736491220a397b0604b69888573c0a5e41c5a"
+          },
+          "value": {
+            "sqrtpi^4": "-1789553/3150",
+            "sqrtpi^8": "72523/1260"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 353,
+          "numerator": {
+            "terms": 17419,
+            "sha256": "58fbec0cb31d3982314061b86dbbd347bb1422bbf09d1a0c3f180e153f41ff17"
+          },
+          "value": {
+            "sqrtpi^4": "-1978961/9450",
+            "sqrtpi^8": "26807/1260"
+          }
+        }
+      ]
+    },
+    {
+      "sources": [
+        1,
+        0,
+        -1,
+        1,
+        0
+      ],
+      "target_sha256": "a42fae54764cc648c2cefcc1da2eb85a2f74e2d2f89c4c1fef7a1dcfb893a4e4",
+      "targets": [
+        {
+          "pole": "9/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 896,
+            "sha256": "2d84b05689be8367e7200d0efc1a7b209a01f092bfffee2596a2bdc36bbeeb1f"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 343,
+          "numerator": {
+            "terms": 7769,
+            "sha256": "f275d7de3ba6667737b6097846f79475dd4e1eddaffcc7b3e91d345995c94159"
+          },
+          "value": {
+            "sqrtpi^4": "-2243/4725",
+            "sqrtpi^8": "121/2520"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 343,
+          "numerator": {
+            "terms": 6618,
+            "sha256": "d06db4040a81bf3f193bf5b4dc45be4822c35445f7f22405aa2d8bfed2eeb195"
+          },
+          "value": {
+            "sqrtpi^4": "2243/4725",
+            "sqrtpi^8": "-121/2520"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 9194,
+            "sha256": "b17af8a1b154cd30618a353a5a827cbda2a0044dd3ad6edfdc49375db554a3e2"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 343,
+          "numerator": {
+            "terms": 6618,
+            "sha256": "06e04179a49bd6442d343a7bffc3b48a7c13161f34215450956376a1b08e6b3e"
+          },
+          "value": {
+            "sqrtpi^4": "2243/4725",
+            "sqrtpi^8": "-121/2520"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 5968,
+            "sha256": "1e31f0a7ec618022eabbc8d6be40340dfd56863298a786e7de973f3e6639285a"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 343,
+          "numerator": {
+            "terms": 6618,
+            "sha256": "131d3f68d26532365adc9cae944a690100cc2278eded8feba385e1dfa347b567"
+          },
+          "value": {
+            "sqrtpi^4": "-2243/4725",
+            "sqrtpi^8": "121/2520"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 0,
+          "numerator": {
+            "terms": 9194,
+            "sha256": "76509f015830436fb6c50e23fcd68d1f8788955a11a0ede01204146fd609a075"
+          },
+          "value": {}
+        },
+        {
+          "pole": "11/2",
+          "orbits": 343,
+          "numerator": {
+            "terms": 6618,
+            "sha256": "3575ebd69cb6bf31bc785a1dff863b419c42ff43c765ee02ee734460a8d29bd4"
+          },
+          "value": {
+            "sqrtpi^4": "-2243/4725",
+            "sqrtpi^8": "121/2520"
+          }
+        },
+        {
+          "pole": "11/2",
+          "orbits": 343,
+          "numerator": {
+            "terms": 7769,
+            "sha256": "3ff2240d961b77901ac092ec917684ea2213dd6aef1923eb428f6a4711bee5da"
+          },
+          "value": {
+            "sqrtpi^4": "2243/4725",
+            "sqrtpi^8": "-121/2520"
+          }
+        }
+      ]
+    }
+  ],
+  "convergent_scalar_orbits": 403
+}

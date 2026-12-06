@@ -8,7 +8,7 @@ Starting point: Li–Liu–Chang, *Holomorphic Feynman diagrams in four dimensio
 
 Status tags in all reports: [chk] exact check (script and log in the folder), [drv] derived, [src] taken from a source, [open]. Nothing here is peer-reviewed.
 
-**Recorded research score: 87 / 100.** At spin five, the three-dimensional $\mathrm{GL}(2)$ theory with one fundamental chiral has eight perturbative gauge-invariant classes. The two-loop maps and the comparison with every nonzero classical Chern–Simons form are computed in the [three-dimensional paper](notes/3d-supercharge/README.md). [Research rubric and change log](SCORE.md)
+**Recorded research score: 87.5 / 100.** At spin five, the three-dimensional $\mathrm{GL}(2)$ theory with one fundamental chiral has eight perturbative gauge-invariant classes. The two-loop maps and the comparison with every nonzero classical Chern–Simons form are computed in the [three-dimensional paper](notes/3d-supercharge/README.md). [Research rubric and change log](SCORE.md)
 
 ## Most important results
 
@@ -18,6 +18,8 @@ Status tags in all reports: [chk] exact check (script and log in the folder), [d
 - **5d Chern–Simons companion lecture monograph & 50-graph atlas:** [Five-Dimensional Holomorphic–Topological Chern–Simons Lecture Monograph](notes/5d-cs-lecture-monograph/README.md) — [PDF](notes/5d-cs-lecture-monograph/fived_cs_monograph.pdf) · [LaTeX](notes/5d-cs-lecture-monograph/fived_cs_monograph.tex) · [50-Graph Atlas](notes/5d-cs-lecture-monograph/atlas_50_graphs.tex).
 
 ### New exact calculations and evaluator
+
+- **Integrated sourced networks.** Gluing terminal responses retains the Gaussian contractions within each eliminated subnetwork. On the four-loop $K_{3,3}$ the two-contact term survives partial integration, and the full projective integral gives all ten original source polynomials. [Derivation, partial integrals and full replay](explore/circuit-general/composite-topological-response/README.md)
 
 - **Finite wheel periods for every twistor current.** The spanning-tree expansion integrates any finite current word at arbitrary balanced rational sources on all 555 five-loop twistor graphs. A direct calculation on graph 437 gives the coefficient $52698132517/798336$ of $\zeta(7)$. [Formula, four exact kernels and replay](explore/circuit-general/twistor-wheel-periods/README.md)
 
