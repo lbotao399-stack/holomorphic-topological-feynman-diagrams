@@ -8,7 +8,7 @@ Starting point: Li–Liu–Chang, *Holomorphic Feynman diagrams in four dimensio
 
 Status tags in all reports: [chk] exact check (script and log in the folder), [drv] derived, [src] taken from a source, [open]. Nothing here is peer-reviewed.
 
-**Recorded research score: 87.5 / 100.** At spin five, the three-dimensional $\mathrm{GL}(2)$ theory with one fundamental chiral has eight perturbative gauge-invariant classes. The two-loop maps and the comparison with every nonzero classical Chern–Simons form are computed in the [three-dimensional paper](notes/3d-supercharge/README.md). [Research rubric and change log](SCORE.md)
+**Recorded research score: 91.5 / 100.** At spin five, the three-dimensional $\mathrm{GL}(2)$ theory with one fundamental chiral has eight perturbative gauge-invariant classes. The two-loop maps and the comparison with every nonzero classical Chern–Simons form are computed in the [three-dimensional paper](notes/3d-supercharge/README.md). The [finite-rank giant-graviton calculation](explore/twisted-holography-N4/finiteN_k2/threshold/README.md) constructs the level-24 threshold state and proves surjectivity onto all 1,757 classes in its charge sector. [Research rubric and change log](SCORE.md)
 
 ## Most important results
 

@@ -188,7 +188,7 @@ $$\lim_{k\to\infty}H_\bullet\big(\mathfrak{gl}'_{k|k}[A^!]\,\big|\,\mathfrak b_{
 - [drv, chk to level 11] $E_r^{U(N)}=E_r^{SU(N)}\otimes\mathrm{Sym}(V_1)$ and $d_r^{U(N)}=d_r^{SU(N)}\otimes1$.
 - Limits:
   - $k=1$ fails from level 16: a spurious ghost-number $-3$ class in $(8,0,0;0,0)$.
-  - The $SU(2)$ fortuitous $\mathcal O_0$ (level 24) needs $k\ge2$; P39, X40 and $\mathcal O_1$ need $k\ge3$. None is tested.
+  - The level-24 $SU(2)$ threshold has a [preimage at every $k\ge1$](finiteN_k2/threshold/README.md). The index onset estimates below concern sector-wide excess. The brane preimages of P39, X40 and $\mathcal O_1$ remain open.
 - [drv] Criterion in BG language: a class is fortuitous iff every representative needs an antifield ($u,\bar u$) tail, i.e. it closes only through $\Delta_{BV}$.
 
 **Finite $N$ at $k=2$** (`finiteN_k2/REPORT.txt`; tools `bg_fast`, `bg_sizes`, `native/bgk.cpp`; ranks mod $p=2^{31}-1$ and $p'=2^{31}-19$).
@@ -211,13 +211,13 @@ $$\lim_{k\to\infty}H_\bullet\big(\mathfrak{gl}'_{k|k}[A^!]\,\big|\,\mathfrak b_{
   - $N=2$: $H=\mathbb C[\mathrm{Tr}X,\mathrm{Tr}X^2]_n$ for $n=5,6,7$, over $g=-2n..0$.
 - Onset rule. The first class of $H^{BG}_k$ outside $E_1^{U(N)}$ sits at the onset of $G_N^{(k+1)}$, at level $2(k+1)(N+k+1)$.
   - [chk] for $(k,N)=(1,0),(1,1),(1,2),(2,0)$; no excess below the onset at $(2,1)$, $(2,2)$ where computed.
-  - $(k,N)=(2,2)$: $30>24$ $\Rightarrow$ [conj] $\mathcal O_0\otimes1\in H^{BG}_{k=2}$.
+  - At $(k,N)=(2,2)$ the predicted index onset is 30. Independently, the level-24 inclusion $\mathcal O_0\otimes1\in H^{BG}_{k=2}$ is proved by the [explicit threshold cycle](finiteN_k2/threshold/README.md).
 - [chk] $\mathcal O_0$ sector $(4,4,4;0,0)$, $g=-5$:
   - $\dim V_T$: $9.39\cdot10^8$ ($k=1$); $1.055\cdot10^{12}$ ($k=2$, $\det^N$-isotypic part $3.42\cdot10^{10}$); $>2.3\cdot10^{14}$ ($k=3$, [conj]);
   - gauge cochains: $\dim C^{U(2)}_{Y=7}=1821$, $\dim C^{SU(2)}_{Y=7}=153$;
-  - not computed (storage $\ge6\cdot10^{13}$ B).
+  - the full meson complex was too large for dense enumeration. Its [integration map is surjective](finiteN_k2/threshold/README.md) in every ghost degree here; its kernel dimension remains open.
 - [chk] Strict $HA^!$ model ($\mathbb C[x]$ commutative, $HC_{\ge1}$ as spectators): $E_2\ne H^{BG}$ from level 8. At $(2,1,1;0,0)$: $E_2=\{2:5,3:12,4:6\}$, $H=\{2:3,3:10,4:6\}$ $\Rightarrow$ $d_{r\ge2}\ne0$.
-- Not done: $\mathcal O_0$; the antifield-tail criterion; 100 of the 105 $k=1$-failing representatives at levels 16–20.
+- At the time of the count, open items included the threshold state and the antifield-tail criterion. The [subsequent calculation](finiteN_k2/threshold/README.md) constructs the threshold preimage. Other untested cases include 100 of the 105 $k=1$-failing representatives at levels 16–20.
 
 **Bulk symmetry algebra $\mathfrak g=\ker\varphi_*|_{t^0}$** (`symmetry/REPORT.txt`; tool `symmetry.py`, tests pass).
 - [drv, chk] Dictionary to polyvectors:
