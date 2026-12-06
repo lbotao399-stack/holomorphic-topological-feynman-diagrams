@@ -19,6 +19,8 @@ Status tags in all reports: [chk] exact check (script and log in the folder), [d
 
 ### New exact calculations and evaluator
 
+- **Five-loop twistor currents.** Exact polynomial quadrature gives all 28 nonzero class-B bare kernels and every original first-current component at the recorded sources. Two independent quadratures agree on each bare value. [Derivation and all 1,344 components](explore/circuit-general/five-loop-twistor-polynomial/README.md)
+
 - **Three-dimensional gauge-invariant local operators.** Of 16 spin-five classical classes, two-loop maps of ranks 3 and 1 leave two classes at charge one and six at charge two. Dual-field counting excludes higher differentials at this spin. Including constant ghosts gives 32 absolute classes. [Paper and exact checks](notes/3d-supercharge/README.md)
 
 - **Holomorphic Chern–Simons anomaly.** Direct integration of all five rooted two-loop graphs gives $Q_2O_1=-Q_0O_3$ for arbitrary external momenta in the general linear and orthogonal families. The five-point coefficients at the stated probes are $-1/(1728\pi^9)$ for $\mathfrak{sl}_2$ and $-1/(61440\pi^9)$ for $\mathfrak{so}_8$. [Graph coefficients and exact checks](explore/physics/anomalies/q2-insertion/README.md)
