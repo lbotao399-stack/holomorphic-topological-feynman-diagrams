@@ -1,0 +1,66 @@
+{
+  "geometries": 7,
+  "implicit_charts": 13,
+  "monomials_per_geometry": 20,
+  "bulk_brane_comparisons": 140,
+  "ideal_tests": 56,
+  "matrix_factorization_dimension": 8,
+  "direct_action_checks": [
+    {
+      "mixed": [
+        "w1 - w3**2/2",
+        "w2"
+      ],
+      "scalar": "w1",
+      "per_unit_flux": "1/12"
+    },
+    {
+      "mixed": [
+        "w1 - w3**2/2",
+        "w2"
+      ],
+      "scalar": "w3**2/2",
+      "per_unit_flux": "1/12"
+    },
+    {
+      "mixed": [
+        "w1 - w3**2/2",
+        "w2"
+      ],
+      "scalar": "w1 - w3**2/2",
+      "per_unit_flux": "0"
+    },
+    {
+      "mixed": [
+        "w1 - w3**2/2",
+        "-w1*w3/3 + w2"
+      ],
+      "scalar": "w2",
+      "per_unit_flux": "0"
+    },
+    {
+      "mixed": [
+        "w1*w3/3 + w1 + w2 + 2*w3",
+        "2*w1 + w2*w3/2 - w2 + w3"
+      ],
+      "scalar": "w1 + w2**2 + w3",
+      "per_unit_flux": "23/12"
+    },
+    {
+      "mixed": [
+        "2*w1 + 3*w2**2 + w3",
+        "w1*w2 + w1 - 2*w2 + 4*w3"
+      ],
+      "scalar": "w1*w3 + 1",
+      "per_unit_flux": "-4/3"
+    },
+    {
+      "mixed": [
+        "w2 - w3**2/2",
+        "-w1**2/2 + w3"
+      ],
+      "scalar": "w2",
+      "per_unit_flux": "0"
+    }
+  ]
+}
