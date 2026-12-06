@@ -4,8 +4,7 @@ Tags: [chk] exact (script, `.log` here); [drv]; [src]; [open]. Arithmetic mod $P
 
 ## open (newest first)
 - 6d (1,0), $\mathfrak{sl}_2$ + 16 fund, order 2 on $O=\xi^2\varphi$: tree composition not finished in 24 min (U block 64); unicyclic compositions vanish on all tests, necessity untested.
-- 8d order 3: 12 graphs, 9 slots ($9!$ rows), 3 block-triangular densities; $\sigma_4(3)$ undetermined.
-- Closed formula for $\sigma_H(n)$: $H=2,3$ all $+$; $H=4$: $(+,-)$.
+- Closed formula for $\sigma_H(n)$. At $H=4$ the first three signs are $(+,-,-)$. [Rational weights and Ward identity on independent input jets](../8d-order-three/README.md)
 - 6d (1,0) $Q_3$: 14/18 unicyclic $n=3$ graphs non-SP, no exact evaluator without python-flint.
 - 10d: no consistent $Q_1$ (hexagon anomaly); $Q_2$ only as kernels.
 - Scans cut for time: 4d N=2 $N_f=3,4$ at $k\le4$, $|d|\le2$; 2d (4,4) $k=5$; 2d (8,8).

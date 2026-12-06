@@ -98,8 +98,9 @@ compositions consume all four original inputs and are unaffected by this
 specific omission; their existing values remain declared inputs to the
 thirty-composition sum. The resulting system has rank two and augmented
 rank two. Exactly one of all 4,096 sign assignments survives: all twelve
-signs are minus. **The twelve unrestricted weights are not uniquely
-determined by a rank-two system.**
+signs are minus. The subsequent rational calculation uses twelve independent
+rows, fixes all twelve weights and proves the Ward identity on independent
+holomorphic jets. [Order-three minor and insertion proof](../8d-order-three/README.md)
 
 `safe_integer_contraction.py` accelerates the exact colors without a
 floating contraction. Before every tensor step, the product of maximum

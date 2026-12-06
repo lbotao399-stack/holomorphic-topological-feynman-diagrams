@@ -86,7 +86,6 @@ class Chart:
         # (source slot, sign, barycentric factors). A factor is a block and its support.
         left, right = [], []
         self.currents = {}
-        self.constant = 1
         if n == 1:
             cycles, variable, self.columns = [(1,)], (), ()
         elif n == 2:
@@ -101,10 +100,9 @@ class Chart:
             assert vs[2][0] == vs[3][0] == vs[4][-1] and vs[4][-1] != g.root
             cycles = [(1, 0, -1), (-1, 0, 0), (0, 1, 1), (0, -1, 0), (0, 0, 1)]
             variable = (0, 1, 2, 2)
-            for i in (0, 2):
-                self.constant *= simplex_moment(tuple(4 - l for l in lengths[i:i + 2]))
             triangle = len(blocks)
             blocks.append((sum(lengths[:2]) - 5, sum(lengths[2:4]) - 5, lengths[4] - 1))
+            blocks.extend(tuple(4 - l for l in lengths[i:i + 2]) for i in (0, 2))
         else:
             raise ValueError("The C^4 charts cover orders one through three.")
         assert all(k >= 0 for block in blocks for k in block)
@@ -135,6 +133,8 @@ class Chart:
                         right.append((slot, 1, head))
                 else:
                     right.append((slot, 1, tail))
+                if n == 3 and c < 4:
+                    self.currents.setdefault(es[-1], []).append((slot, 1, head))
         omit = averages[-1]
         permutation = fixed_positions + averages[:-1]
         self.orientation = (sign(edge_order) * (-1) ** omit * sign(permutation)
@@ -149,6 +149,10 @@ class Chart:
                 return [(v, s, f + ((triangle, support),)) for v, s, f in terms]
             self.columns = (weighted(left, (1, 2)) + weighted(right, (1,)),
                             weighted(left, (0,)) + weighted(right, (0, 2)), left, right)
+            for c, (_, es) in enumerate(self.chains[:4]):
+                split = (triangle + 1 + c // 2, (c % 2,))
+                self.currents.setdefault(es[-1], []).extend(
+                    (v, s, f + (split,)) for v, s, f in self.columns[c // 2])
         self.partitions = []
         choices = [[(r, s) for r, s in enumerate(cycle) if s] for _, cycle in fixed]
         for assignment in product(*choices):
@@ -164,14 +168,18 @@ class Chart:
         by_block = [[] for block in self.blocks]
         for c, support in factors:
             by_block[c].append(support)
-        return self.constant * prod(linear_moment(base, tuple(sorted(f)))
-                                    for base, f in zip(self.blocks, by_block, strict=True))
+        return prod(linear_moment(base, tuple(sorted(f)))
+                    for base, f in zip(self.blocks, by_block, strict=True))
 
-    def terms(self, spoke=-1, degree=0, measure=None):
+    def terms(self, spoke=-1, degree=0, measure=None, *, marked_edges=()):
         """Keys consist of sorted four-brackets and ordered marked source slots."""
-        if degree and spoke not in self.currents:
+        if degree:
+            if marked_edges:
+                raise ValueError("Use an edge word or one repeated spoke.")
+            marked_edges = (spoke,) * degree
+        if any(edge not in self.currents for edge in marked_edges):
             raise ValueError("No current chart for the requested edge.")
-        factors = self.columns + (tuple(self.currents[spoke]),) * degree if degree else self.columns
+        factors = self.columns + tuple(self.currents[e] for e in marked_edges)
         moments = {}
         coefficients = Counter()
         for selection in product(*factors):

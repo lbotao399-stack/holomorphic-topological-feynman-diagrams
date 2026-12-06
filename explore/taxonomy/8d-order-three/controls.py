@@ -24,7 +24,6 @@ def point(g, sources, times):
     rs = [sum(times[i] for i in es) for vs, es in charts.chains]
     x = [tuple(times[i] / r for i in es) for r, (vs, es) in zip(rs, charts.chains, strict=True)]
     lengths = list(map(len, x))
-    beta = 1
     if g.order == 1:
         scale, jac = rs[0], 1
     elif g.order == 2:
@@ -37,11 +36,11 @@ def point(g, sources, times):
         scale = a + b + rs[4]
         x.append((a/scale, b/scale, rs[4]/scale))
         w = (a/rs[0], a/rs[1], b/rs[2], b/rs[3])
-        beta = prod(wi ** (4 - l) for wi, l in zip(w, lengths[:4], strict=True))
+        x.extend((w[:2], w[2:]))
         jac = a*b / (scale * prod(w)) ** 2
     jac *= prod((r / scale) ** (l - 1) for r, l in zip(rs, lengths, strict=True))
-    base = beta * prod(xi ** exponent for block, exps in zip(x, charts.blocks, strict=True)
-                       for xi, exponent in zip(block, exps, strict=True))
+    base = prod(xi ** exponent for block, exps in zip(x, charts.blocks, strict=True)
+                for xi, exponent in zip(block, exps, strict=True))
 
     def measure(factors):
         return base * prod(sum(x[c][j] for j in support) for c, support in factors)
@@ -52,11 +51,12 @@ def point(g, sources, times):
                * brute.density(g.graph, point_times, lam).rational() * jac)
     actual = value(charts.terms(measure=measure), sources)
     assert density == actual, (g.name, density, actual)
-    if g.order < 3:
-        currents = brute.currents(g.graph, point_times, lam)
-        for edge in g.spokes:
-            terms = charts.terms(edge, 1, measure)
-            assert [value(terms, sources, (i,)) for i in range(4)] == [density * y for y in currents[edge]]
+    currents = brute.currents(g.graph, point_times, lam)
+    for edge in g.spokes:
+        coefficients = charts.currents[edge]
+        predicted = [sum(s * sources[v][i] * prod(sum(x[c][j] for j in support) for c, support in fs)
+                         for v, s, fs in coefficients) for i in range(4)]
+        assert predicted == currents[edge]
     return actual
 
 

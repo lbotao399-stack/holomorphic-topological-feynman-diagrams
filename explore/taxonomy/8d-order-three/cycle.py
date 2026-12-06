@@ -8,11 +8,11 @@ import sys
 from kernels import ROOT, graphs, sign
 from wick import GraphAlg
 
-sys.path.insert(0, str(ROOT / "explore/physics/6d-nilpotency/matrix_cycle"))
-from colours import CubicTree, assignments
+sys.path.append(str(ROOT / "explore/physics/6d-nilpotency/matrix_cycle"))
+from matrix_words import OrderedTree, assignments
 
 
-class ColourTree(CubicTree):
+class ColourTree(OrderedTree):
     def __init__(self, diagram):
         self.diagram, self.order, self.name = diagram, diagram.order, diagram.name
         g = diagram.graph
@@ -66,7 +66,7 @@ def trees(order):
 
 
 @cache
-def histories(inner, outer, pattern, gamma):
+def histories(inner, outer, pattern, gamma, jet_inputs=()):
     """Map the kinematic arguments to their signed integer multiplicities."""
     inputs = tuple(i for i, ch in enumerate(pattern) if ch == "d")
     outputs = tuple(i for i, ch in enumerate(pattern) if ch == "s")
@@ -91,7 +91,12 @@ def histories(inner, outer, pattern, gamma):
                  + tuple(imap["s", u] for u in inner.outputs if u != v))
         ext_sign = sign(tuple(pos for pos in final if pos != gamma_pos))
         mapping = tuple(outputs.index(pos) for pos in final)
-        result[v, j, mapping] += color * first_sign * second_sign * ext_sign
+        key = (v, j, mapping)
+        if jet_inputs:
+            bindings = {pos: (side, leaf[1]) for side, slots in (("i", imap), ("o", omap))
+                        for leaf, pos in slots.items() if leaf[0] == "d"}
+            key += (tuple(bindings[inputs[k]] for k in jet_inputs),)
+        result[key] += color * first_sign * second_sign * ext_sign
         count += 1
     return count, {k: v for k, v in result.items() if v}
 

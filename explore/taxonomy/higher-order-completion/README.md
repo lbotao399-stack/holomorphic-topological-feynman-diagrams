@@ -260,10 +260,8 @@ older six- and eight-dimensional evidence are documented in
 [`SPECTATOR_AUDIT.md`](SPECTATOR_AUDIT.md). Earlier affected functional
 values are not used as evidence for this rank-five result.
 
-The result fixes all five weights from the stated exact functional
-equations. It does not claim universal order-two nilpotency on every
-operator, full eight-dimensional rank at order three, six-dimensional
-order-five nilpotency, or a ten-dimensional third-order supercharge.
+The result fixes all five six-dimensional weights from the stated exact
+functional equations.
 
 The [corrected eight-dimensional replay](SPECTATOR_AUDIT.md#completed-corrected-eight-dimensional-replay)
 also passes. All twelve second-order functional residuals vanish at rank
@@ -271,8 +269,10 @@ three. All eighteen potentially affected third-order compositions are
 freshly recomputed with exact integer colors; their complete values agree
 with the historical data. The full thirty-composition functional system
 has rank two, and only the all-minus assignment survives the 4,096-sign
-scan. Kernel arithmetic in this audit is modulo 2147483647; unrestricted
-twelve-weight uniqueness and universal rational nilpotency remain open.
+scan. Kernel arithmetic in this audit is modulo 2147483647. The subsequent
+rational matrix has rank twelve, and the heat-kernel insertion identity
+extends the order-three result to independent holomorphic input jets.
+[Rational matrices, proof and replays](../8d-order-three/README.md)
 
 ## Replay
 
