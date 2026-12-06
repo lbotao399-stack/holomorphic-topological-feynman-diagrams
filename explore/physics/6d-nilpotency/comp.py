@@ -233,16 +233,17 @@ def colour_values(ops, bindings, O_cols, slots, slot_funcs, func, f):
                     idx.append(nm(('int', k, leg[1])))
             operands.append(f)
             subs.append(idx)
-    for tag, vec in O_cols.items():
-        if ('col', tag) in names:
-            operands.append(vec)
-            subs.append([nm(('col', tag))])
     outsub = []
     slot_ops = []
     for s, tag in enumerate(slots):
         fi = nm(('fun', s))
         slot_ops.append((s, [fi, nm(('col', tag))]))
         outsub.append(fi)
+    # A surviving original letter is first named by its final slot.
+    for tag, vec in O_cols.items():
+        if ('col', tag) in names:
+            operands.append(vec)
+            subs.append([nm(('col', tag))])
     if len(names) > 52:
         raise ValueError('too many indices')
     letters = [chr(65 + i) if i < 26 else chr(97 + i - 26) for i in range(len(names))]

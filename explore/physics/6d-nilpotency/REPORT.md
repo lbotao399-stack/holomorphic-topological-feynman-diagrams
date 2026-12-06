@@ -1,5 +1,7 @@
 # hCS on C^{3|2}: Q_4 and (Q²)_{ħ⁴} = 0
 
+**December continuation.** The [matrix-cycle calculation](matrix_cycle/README.md) checks the six-dimensional order-five coefficient over the rationals with one arbitrary external momentum, gives a nonzero fourth-order real su(2) test, and resolves the auxiliary fourth-order spectator control. Sections 6 and 8 below record the limits of the original calculation.
+
 All arithmetic is modulo p₁ = 2³¹−1 or p₂ = 2147483629; the denominators (factorials ≤ 599!, spred rationals) are invertible.
 
 ## 1. Operator

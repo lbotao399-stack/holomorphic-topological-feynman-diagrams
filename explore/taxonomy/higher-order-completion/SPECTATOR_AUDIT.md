@@ -134,7 +134,16 @@ python3 explore/taxonomy/higher-order-completion/b4_bounded_integer_probe.py \
   --save /tmp/corrected_8d_G1_G23.json
 ```
 
-The inherited scripts remain unchanged as records of the earlier
-calculations. Use the corrected drivers here for composed-color
-calculations involving original spectators. The six-dimensional
-auxiliary `b^4 c` comparison still needs its own corrected replay.
+For the eight-dimensional tests above, use the corrected drivers here
+when an original color survives into the final functional.
+
+## Six-dimensional auxiliary fourth-order replay, 6 December 2026
+
+The six-dimensional color evaluator now binds original input colors after it has named every final slot. For two successive classical brackets, the [direct regression](../../physics/6d-nilpotency/matrix_cycle/controls.py) gives spectator factors 0, 1 and 2 when the original spectator vector is multiplied by 0, 1 and 2.
+
+For the recorded `b,b,b,b,c` to seven-ghost functional, the only possible original spectator has type `c`. The exact component calculation gives zero for all 17,376 possible such bindings across the 44 graph pairs, before inserting a color or momentum. The corrected normal entry point at the historical seed 7 reproduces all 44 stored nonzero residues, their zero weighted sum and the rank-one equation modulo 2147483647. The earlier qualification of this auxiliary comparison is resolved. [Recorded functional](../../physics/6d-nilpotency/nilp4_so5_bbbbc_c7_F1.log)
+
+~~~sh
+cd explore/physics/6d-nilpotency
+python run_nilp.py 4 so5 b,b,b,b,c c,c,c,c,c,c,c 1 7 --chunk 64
+~~~
