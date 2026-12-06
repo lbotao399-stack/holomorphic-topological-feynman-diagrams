@@ -1,4 +1,5 @@
 """Isolated, read-only scalar lookup for the general bulk dispatcher."""
+from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
 import json
@@ -11,8 +12,10 @@ sys.path[:0] = [str(ROOT / "explore/circuit-general/fiveloop"),
 import per5
 import cores
 import gutil
+import half_wheel
 import prop
 import laurent
+import vac
 
 
 class MissingPeriod(Exception):
@@ -63,6 +66,16 @@ def evaluate(request):
     edges = tuple(tuple(map(int, edge)) for edge in request["edges"])
     q = Fraction(request["q"])
     integer = q.denominator == 1
+    if q.denominator == 2:
+        degrees = Counter(v for edge in edges for v in edge)
+        order = vac.wheel_form(edges, range(len(edges)), sorted(degrees), degrees)
+        if order is not None and len(order[0]) % 2 == 0:
+            value, orbits, groups = half_wheel.integrate_polynomial(order, request["coefficients"], q)
+            return {"coefficients": {"sqrtpi^%d" % (2*k): str(v) for k, v in value.items()},
+                    "stats": {"wheel_spokes": len(order[0]), "radial_histograms": groups,
+                              "weighted_scalar_orbits": orbits,
+                              "weighted_scalar_terms": len(request["coefficients"]),
+                              "read_only_tables": True, "pole": str(q)}}
     # The inherited helper is explicitly for simple graphs: on parallel
     # edges it repeats the last edge index and is not a permutation.
     # Keeping every labelled scalar term is exact for multigraphs.

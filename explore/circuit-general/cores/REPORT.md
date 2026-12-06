@@ -22,6 +22,9 @@ Cores $n\le4$: $K_4=W_3$, $W_4$, prism, $K_{3,3}$ [src `explore/nonSP/verify/pri
 ## 1. Exact method
 
 ### 1.1 Wheels $W_n$, $n\ge3$
+
+The [half-integer reduction](../half-integer-wheels/README.md) gives both summation lattices, the sharp period span and arbitrary original currents on wheel subdivisions.
+
 Radial–angular residue algorithm, integer powers, integer $q$ [src `explore/nonSP/verify/full_ward/README.md` §"Arbitrary integer powers on an n-spoke wheel"]; Fraction port `wheel.py` [chk `wheel_selftest.log`: radial masters $n\le10$; $(5,5,4,5,5;3,2,2,2,2;q=7)$: $-\frac{45001}{43545600}-\frac{116849}{29937600}\zeta_3+\frac{50837}{2993760}\zeta_5-\frac{7}{594}\zeta_7$].
 
 ### 1.2 Momentum-space triangle rule, $d=2q-2\epsilon$
