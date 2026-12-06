@@ -170,33 +170,37 @@ def x_relations(b, q):
     relations whose terms are all convergent."""
     out = []
     for x, x1, c in itertools.permutations(range(V), 3):
-        others = [i for i in range(V) if i not in (x, x1, c)]
-        items = [(F(b[EIDX[x, c]] - b[EIDX[x, x1]]), tuple(b))]
-        ok = True
-        for i in others:
-            w = b[EIDX[x, i]]
-            if w == 0:
-                continue
-            t1 = list(b)
-            t1[EIDX[x, x1]] -= 1
-            t1[EIDX[x, i]] += 1
-            t1[EIDX[x1, c]] += 1
-            t1[EIDX[i, c]] -= 1
-            t2 = list(b)
-            t2[EIDX[x, i]] += 1
-            t2[EIDX[x1, i]] -= 1
-            t2[EIDX[x1, c]] += 1
-            t2[EIDX[x, c]] -= 1
-            for t, s in ((t1, -1), (t2, 1)):
-                if not convergent(t, q):
-                    ok = False
-                    break
-                items.append((F(s * w), tuple(t)))
-            if not ok:
-                break
-        if ok:
+        items = x_relation(b, q, x, x1, c)
+        if items is not None:
             out.append(items)
     return out
+
+
+def x_relation(b, q, x, x1, c):
+    """One ordered vertex relation, or None if a nonzero summand diverges."""
+    if len({x, x1, c}) != 3 or any(i not in range(V) for i in (x, x1, c)):
+        raise ValueError("Expected three distinct vertices.")
+    items = [(F(b[EIDX[x, c]] - b[EIDX[x, x1]]), tuple(b))]
+    for i in range(V):
+        if i in (x, x1, c):
+            continue
+        w = b[EIDX[x, i]]
+        if w == 0:
+            continue
+        t1 = list(b)
+        t1[EIDX[x, x1]] -= 1
+        t1[EIDX[x, i]] += 1
+        t1[EIDX[x1, c]] += 1
+        t1[EIDX[i, c]] -= 1
+        t2 = list(b)
+        t2[EIDX[x, i]] += 1
+        t2[EIDX[x1, i]] -= 1
+        t2[EIDX[x1, c]] += 1
+        t2[EIDX[x, c]] -= 1
+        if not convergent(t1, q) or not convergent(t2, q):
+            return None
+        items.extend(((F(-w), tuple(t1)), (F(w), tuple(t2))))
+    return items
 
 
 # ---------------- (DS) dimension shift in K6 form ----------------

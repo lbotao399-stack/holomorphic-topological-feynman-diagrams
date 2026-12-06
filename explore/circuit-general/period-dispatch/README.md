@@ -3,8 +3,7 @@
 `k5_bridge.py` exposes the tracked `../k5/tables/K5_q*.json` certificates in
 the same `I_q` normalization as `per5.period`. It does not construct tables
 or solve new relations. `per5.lower` and `per5.value` now use this bridge for
-complete five-vertex cores at levels three through nine. At level nine,
-unlisted orbits retain the preceding graph-reduction fallback.
+complete five-vertex cores at levels three through nine. Every strictly convergent positive integer orbit is available at these levels.
 
 | q | Available weighted K5 orbits |
 |---|---:|
@@ -14,11 +13,11 @@ unlisted orbits retain the preceding graph-reduction fallback.
 | 6 | 2,107 |
 | 7 | 10,512 |
 | 8 | 41,428 |
-| 9 (partial) | 1,874 |
-| Total | 56,265 |
+| 9 | 136,940 |
+| Total | 191,331 |
 
-At level nine, 1,801 new orbits come from the six-frame deletion check.
-The table includes all 73 prior interior values.
+The level-nine replay uses 100,753 prism seeds and 268,033 integration-by-parts relations.
+It reproduces the earlier 1,874-row table and all 41,428 level-eight dimension identities.
 [Derivation and reproduction](../k5-boundary/README.md)
 
 These are existing certificates, including the generic orbits. Their

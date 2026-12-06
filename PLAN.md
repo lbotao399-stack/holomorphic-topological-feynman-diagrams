@@ -11,7 +11,7 @@ Status tags on every statement:
 - **[drv]** derived here by counting; no independent check yet.
 - **[open]** not established.
 
-**6 December 2026 [chk].** The [complete five-vertex boundary reduction](explore/circuit-general/k5-boundary/README.md) reduces every convergent positive-integer input to two planar three-loop cuts. Two direct finite parts resolve the previous termwise obstructions. The public scalar table contains 1,874 level-nine orbits. The stronger all-level span of three constants remains open.
+**6 December 2026 [chk].** The [complete five-vertex boundary reduction](explore/circuit-general/k5-boundary/README.md) reduces every convergent positive-integer input to two planar three-loop cuts. Two direct finite parts resolve the previous termwise obstructions. The public scalar table covers all 136,940 level-nine orbits, with 41,428 independent dimension checks. The stronger all-level span of three constants remains open.
 
 **6 December 2026 [chk].** In the [curved D3 linking calculation](explore/twisted-holography-N4/curved-linking/README.md), a genus-one difference with unit Laurent flux measures the second derivative of the regular D3 scalar in the volume parameter. The planar and one-handle boundary supercharge comparison remains open.
 

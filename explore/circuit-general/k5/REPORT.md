@@ -2,6 +2,8 @@
 
 Tags: [chk] means an exact check, with script and log in `P/explore/circuit-general/k5/`. [drv] means derived here. [src] gives a source location. [open] means not settled. Paths below are relative to `k5/`. K5 edge order is 01,02,03,04,12,13,14,23,24,34. K6 has vertices 0..5 and edges (i<j) in lexicographic order. Every value is exact (Fractions, or modular arithmetic followed by CRT and rational reconstruction, then an exact Fraction check of every row). Numerics are used only as cross-checks.
 
+The [level-nine calculation](../k5-boundary/README.md#complete-level-nine-table) gives all 136,940 scalar orbits, including 32,415 generic orbits, and evaluates all 368,787 completed classes. Its independent dimension replay has 5,178,500 terms.
+
 ## 0. Family
 
 $$J_q(\beta):=\Pi(K_6;\beta)=\frac{\Gamma(q)\,I_q(K_6-c;\,q-\beta)}{\prod_{e\in K_6-c}\Gamma(\beta_e)}\quad\forall c,\qquad I_q(K_5;\alpha)=\frac{\prod_{e\in K_5}\Gamma(q-\alpha_e)}{\Gamma(q)}\,J_q(\hat\beta)$$

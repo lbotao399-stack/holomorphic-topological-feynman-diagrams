@@ -81,14 +81,49 @@ This follows by the same Schwinger and projective scale integrations as for the 
 | 8 | 102 | 32,095 | 332 | 13,260 |
 | 9 | 443 | 200,470 | 1,849 | 57,590 |
 
-Every one of the 380 lower-level scalar orbits agrees with its independent upward table. Each level-nine determinant term was evaluated in all six frames. Among them 7,461 have one completed deletion, 1,125 have two and 205 have three. The 1,849 scalar orbits overlap the previous 73 interior orbits in 48 cases, giving 1,801 new orbits and a partial public table of 1,874. [Counts and fingerprint](guarded_checks.json) · [Public scalar table](../k5/tables/K5_q9.json)
+Every one of the 380 lower-level scalar orbits agrees with its independent upward table. Each level-nine determinant term was evaluated in all six frames. Among them 7,461 have one completed deletion, 1,125 have two and 205 have three. The 1,849 scalar orbits overlap the previous 73 interior orbits in 48 cases, giving 1,801 new orbits and a historical subset of 1,874. [Counts and fingerprint](guarded_checks.json) · [Public scalar table](../k5/tables/K5_q9.json)
+
+## Complete level-nine table
+
+There are **136,940** strictly convergent positive scalar orbits at $q=9$, including **32,415 generic**, **36,302 T1** and **68,223 T2** in the [original classification](../k5/REPORT.md). The first row in lexicographic edge order gives
+
+$$
+I_9(K_5;1,1,2,2,8,8,8,8,8,8)
+=\frac{38077192419989129}{4160782080000}
++\frac{10074606113}{411600}\zeta(3)-\frac{3385210}{91}\zeta(5).
+$$
+
+Complete the finite powers to six vertices with incident sums 18. Of the 368,787 convergent completed orbits, 100,753 have a frame with exactly one missing finite edge and nine positive powers. Deleting that edge gives their values from the level-nine prism. All 229,834 such frames were evaluated. Each subsequent line of the [witness file](q9_witnesses.txt.gz) specifies the target row, center row and three ordered vertices in the original vertex identity (X). Row numbers refer to the zero-based [completed representatives](q9_classes.txt.gz). Each summand with nonzero coefficient passes the strict pair and triangle tests before collecting its orbit. The collected target coefficient is nonzero and every other surviving value is already known. The 268,033 successive divisions include 50,624 pivots away from the center. This calculation uses only the prism as input for every physical period.
+
+The only completed class left by these divisions has weight $-3$ on two disjoint triangles and $8$ on their nine cross edges. It has no positive scalar frame. In the [odd-level integral](../k5/check_aux_odd.py), each of the three positions has measure $d\mu=\pi^{-q}|x|^{-2(q-1)}|x-e|^{-2(q-1)}d^{2q}x$, with $e$ a unit vector. Write $t=x\cdot e$ and $r^2=|x-te|^2$. A Feynman parameter $u$ centers the Gaussian at $ue$. The longitudinal even moment of degree $2s$ supplies $(1/2)_s$ and the transverse moment supplies $(q-1/2)_k$, where $(z)_s$ is the rising factorial. The scale integral and then the $u$ integral give
+
+$$
+\int t^j r^{2k}\,d\mu =
+\sum_{\substack{0\le s\le\lfloor j/2\rfloor\\\mathrm{even\ Gaussian\ moments}}}
+\binom{j}{2s}
+\frac{(1/2)_s(q-1/2)_k\,\Gamma(q-2-s-k)}{\Gamma(q-1)^2}
+B(1+k+j-s,1+k+s).
+$$
+
+Here $B$ is the Euler beta integral. Each position in the numerator $\prod_{0\le i<j<3}|x_i-x_j|^{q-3}$ has degree at most $2(q-3)$, so $q-2-s-k\ge1$. The two beta arguments are positive. The transverse sphere pairings of the three distances and these finite moments give the isolated $J_9=620267173/19365303992832000000000$. This also reproduces the three earlier odd levels exactly. [Moment calculation](odd_auxiliary.py)
+
+Independently enumerate positive scalar powers of total weight 54 with every triangle sum greater than 9 and every four-vertex clique sum greater than 27. Burnside's lemma counts the orbits by averaging the number of assignments fixed by a vertex permutation. In cycle types $1^5,1^3 2,1^2 3,1 2^2,1 4,2 3,5$ this gives
+
+$$
+\frac{16049810+10(31148)+20(35)+15(4686)+30(14)+20(5)+24(0)}{120}
+=136940 .
+$$
+
+Every representative from this enumeration gives one exact scalar row. The historical 1,874 rows reproduce their original byte fingerprint. Multiplying the level-nine integrand by its Kirchhoff polynomial raises the six complementary powers for each of the 125 spanning trees. All 41,428 such sums reproduce the corresponding level-eight period in each of the three channels. [Replay record](q9_checks.json) · [Full scalar table](../k5/tables/K5_q9.json)
 
 ## Reproduction
 
-From the repository root with Python, NumPy, NetworkX, SymPy and python-flint installed, run
+From the repository root with Python, NumPy, NetworkX, SymPy, python-flint and C/C++17 compilers available, run
 
 ~~~sh
 python3 explore/circuit-general/k5-boundary/verify_guarded.py
+python3 explore/circuit-general/k5-boundary/verify_q9.py --enumerate
+python3 explore/circuit-general/k5-boundary/odd_auxiliary.py
 python3 explore/circuit-general/k5-boundary/verify_ibp.py --form /path/to/form --forcer /path/to/forcer
 python3 explore/circuit-general/period-dispatch/test_k5_bridge.py
 ~~~

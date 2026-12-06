@@ -14,7 +14,7 @@ static int EI[6][6];
 static int ED[15][2];
 static int PM[720][15];
 static int NP = 0;
-static int q, lo, hi;
+static int q, lo, hi, orbits_only;
 static int b[15];
 static int TRI[20][3];
 
@@ -105,6 +105,16 @@ static void rec(int v);
 static void fill(int v, int i, int n, int rem) {
     int k = ord[vstart[v] + i];
     int l = (k == 0) ? lo : vmin;
+    if (orbits_only && i > 0) {
+        /* In a lexicographic minimum, columns tied in all preceding rows
+           occur in nondecreasing order in this row. Every orbit retains
+           its minimum. Labelled multiplicities require the unpruned mode. */
+        int j = v + i + 1;
+        int tied = 1;
+        for (int u = 0; u < v; u++)
+            if (b[EI[u][j-1]] != b[EI[u][j]]) tied = 0;
+        if (tied && b[EI[v][j-1]] > l) l = b[EI[v][j-1]];
+    }
     if (i == n - 1) {
         if (rem >= l && rem <= hi) {
             b[k] = rem;
@@ -114,9 +124,9 @@ static void fill(int v, int i, int n, int rem) {
         return;
     }
     int left = n - i - 1;
-    int lmin = (k == 0) ? lo : vmin;
+    int lmin = l;
     int a0 = rem - hi * left; if (a0 < lmin) a0 = lmin;
-    int a1 = rem - lmin * left; if (a1 > hi) a1 = hi;
+    int a1 = rem - ((k == 0) ? lo : vmin) * left; if (a1 > hi) a1 = hi;
     /* for k == 0 the remaining edges must be >= b[0] */
     for (int x = a0; x <= a1; x++) {
         b[k] = x;
@@ -142,7 +152,10 @@ static void rec(int v) {
 }
 
 int main(int argc, char **argv) {
+    if (argc != 2 && !(argc == 3 && strcmp(argv[2], "--orbits") == 0)) return 2;
+    orbits_only = (argc == 3);
     q = atoi(argv[1]);
+    if (q < 2 || q > 65) return 2; /* signed-byte keys include 4-2q */
     lo = 4 - 2 * q; hi = q - 1;
     int k = 0;
     for (int i = 0; i < 6; i++) for (int j = i + 1; j < 6; j++) { EI[i][j] = EI[j][i] = k; ED[k][0] = i; ED[k][1] = j; k++; }
@@ -165,7 +178,8 @@ int main(int argc, char **argv) {
     rec(0);
     for (size_t i = 0; i < HCAP; i++) if (H[i].used) {
         for (int j = 0; j < 15; j++) printf("%d ", H[i].k[j]);
-        printf("%lld\n", (long long)H[i].cnt);
+        if (orbits_only) putchar('\n');
+        else printf("%lld\n", (long long)H[i].cnt);
     }
     fprintf(stderr, "q=%d classes %zu\n", q, HN);
     return 0;

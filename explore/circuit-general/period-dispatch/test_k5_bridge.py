@@ -130,8 +130,11 @@ class K5BridgeChecks(unittest.TestCase):
             self.assertFalse(unknown)
             nine = {"1": F(46688753, 205958712960000), "z3": F(19423, 19262880000), "z5": -F(1, 720720)}
             self.assertEqual(per5.period(bridge.E5, [5] * 6 + [6] * 4, 9), nine)
+            formerly_missing = {"1": F(-566061280079630233,65906788147200000),
+                                "z3": F(-5186861,225792), "z5": F(4313575,123552)}
+            self.assertEqual(per5.period(bridge.E5, (6, 3, 8, 6, 1, 8, 8, 3, 4, 7), 9), formerly_missing)
             with self.assertRaises(per5.UnknownCore):
-                per5.period(bridge.E5, (6, 3, 8, 6, 1, 8, 8, 3, 4, 7), 9)
+                per5.period(bridge.E5, (6,) * 10, 10)
 
     def test_bulk_orbit_contraction(self):
         lookup = bridge.K5Lookup(bridge.E5, 4)
@@ -158,7 +161,7 @@ class K5BridgeChecks(unittest.TestCase):
         with self.assertRaises(bridge.K5NotConvergent):
             bridge.k5_period(bridge.E5, (0, 2) + (2,) * 8, 3)
         with self.assertRaises(bridge.K5Unavailable):
-            bridge.k5_period(bridge.E5, (6, 3, 8, 6, 1, 8, 8, 3, 4, 7), 9)
+            bridge.k5_period(bridge.E5, (6,) * 10, 10)
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(bridge.K5Unavailable):
                 bridge.k5_period(bridge.E5, (1, 1) + (2,) * 8, 3, table_directory=directory)
@@ -179,9 +182,9 @@ class K5BridgeChecks(unittest.TestCase):
     def test_tracked_inventory(self):
         records = bridge.inventory()
         self.assertEqual({row["q"]: row["orbits"] for row in records},
-                         {3: 2, 4: 30, 5: 312, 6: 2107, 7: 10512, 8: 41428, 9: 1874})
-        self.assertEqual(records[-1]["coverage"], "partial")
-        self.assertEqual(sum(row["orbits"] for row in records), 56265)
+                         {3: 2, 4: 30, 5: 312, 6: 2107, 7: 10512, 8: 41428, 9: 136940})
+        self.assertEqual(records[-1]["coverage"], "complete")
+        self.assertEqual(sum(row["orbits"] for row in records), 191331)
 
 
 if __name__ == "__main__":

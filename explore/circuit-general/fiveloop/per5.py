@@ -7,7 +7,7 @@ Hook `lower` (this file) for the remaining 2-connected simple graphs:
   2-vertex cut {u,v}, sides A, B:  I(G) = Gamma(q) I(A+e_uv(s_B)) I(B+e_uv(s_A)) / (Gamma(s_A) Gamma(s_B)),
         s_X = sum_X a - q h(X)                                   (2-sum factorization)
   K5-e (triangular bipyramid) = planar dual of the prism:  I_q(K5-e; a) = I_q(prism; q - a o pi)
-  K5: read-only q=3..8 tables and partial q=9 table via ../period-dispatch/k5_bridge.py
+  K5: read-only q=3..9 tables via ../period-dispatch/k5_bridge.py
   prism, K33: tables (fiveloop/tables, assembly/tables, cores/tables; built with msys if absent)
   five-loop cores Z5, K33+e, V7_*, V8_*: tables built here (build5.py) when present.
 Values: dict label -> Fraction, labels '1', 'z3', 'z5', 'z7', products 'z3*z3', ...
@@ -36,7 +36,8 @@ K33 = ((0, 3), (0, 4), (0, 5), (1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5))
 FOUR = {'prism': PRISM, 'K33': K33}
 
 # five-loop 3-connected cores (skel5.py, skel5.json) other than W5 and K5-e
-_sk = json.load(open(os.path.join(HERE, 'skel5.json')))
+with open(os.path.join(HERE, 'skel5.json')) as stream:
+    _sk = json.load(stream)
 SKEL = {r['name']: tuple(tuple(e) for e in r['edges']) for r in _sk}
 FIVE_TABLED = ['Z5', 'K33+e', 'V7_0', 'V7_2', 'V7_3', 'V8_1', 'V8_2', 'V8_3', 'V8_4']
 
@@ -86,7 +87,8 @@ def _load(name, q):
     for d in TABLES_IN:
         path = os.path.join(d, '%s_q%d.json' % (name, q))
         if os.path.exists(path):
-            raw = json.load(open(path))
+            with open(path) as stream:
+                raw = json.load(stream)
             return {tuple(r): {k: F(v) for k, v in val.items()} for r, val in raw['values']}, raw
     return None, None
 

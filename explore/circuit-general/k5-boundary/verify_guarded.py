@@ -74,11 +74,21 @@ def main():
     table, report = reconstruct()
     content = json.dumps(table, separators=(",", ":"))+"\n"
     report["public_table_sha256"] = sha256(content.encode()).hexdigest()
-    for target, data in ((TABLE, content), (REPORT, json.dumps(report, indent=2)+"\n")):
-        if args.write:
-            target.write_text(data)
-        elif target.read_text() != data:
-            raise ArithmeticError(f"Replay differs from {target.name}.")
+    # The deletion calculation certifies a subset of the current public table.
+    # Its original serialization and fingerprint remain independently reproducible.
+    public = json.loads(TABLE.read_bytes())
+    if public["edges"] != list(map(list, E5)) or public["q"] != 9 or public["core"] != "K5":
+        raise ArithmeticError("Invalid public table header.")
+    rows = {tuple(row[0]): row for row in public["values"]}
+    if any(rows.get(tuple(row[0])) != row for row in table["values"]):
+        raise ArithmeticError("Guarded replay disagrees with the public table.")
+    if report["public_table_sha256"] != "215fef2d1fb14a58ac0b7b6f7beac518f407642170bc4341f42aebe244d0d64c":
+        raise ArithmeticError("Guarded table fingerprint changed.")
+    record = json.dumps(report, indent=2)+"\n"
+    if args.write:
+        REPORT.write_text(record)
+    elif REPORT.read_text() != record:
+        raise ArithmeticError(f"Replay differs from {REPORT.name}.")
     print(report["published_level_nine"])
 
 

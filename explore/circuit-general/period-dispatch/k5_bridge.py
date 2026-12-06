@@ -3,7 +3,7 @@
 The K5 table format is [powers, kind, value], unlike per5's [powers, value].
 This module never constructs a table, runs a solver, or substitutes zero for
 an unavailable or divergent period.  Its default files are the tracked
-``k5/tables/K5_q*.json`` certificates, including the partial level-nine table.
+``k5/tables/K5_q*.json`` certificates through level nine.
 """
 from collections import Counter
 from fractions import Fraction
