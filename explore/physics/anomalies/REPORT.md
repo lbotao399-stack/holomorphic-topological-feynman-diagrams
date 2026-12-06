@@ -1,7 +1,7 @@
 # B5: multi-loop obstruction classes of holomorphic Chern–Simons theory on C^3
 
 Tags: [chk] means an exact check, with script and log in `/Users/libotao/Desktop/holomorphic-twist-program/explore/physics/anomalies/` (file names below are relative to it). [drv] means derived here. [src] means taken from a source (location given). [open] means not done.
-No existing file was edited. Nothing was committed or downloaded. All arithmetic is exact (Fractions, sympy, int64 contractions).
+The original tables use exact fractions, SymPy and bounded integer contractions. The [two-loop insertion](q2-insertion/README.md) includes its own portable replay commands.
 
 ## 0. Theory, sources, expectation
 
@@ -78,7 +78,7 @@ Checks on the gl(t) formula:
 - gl(1) (abelian): T_1 = T_3 = 0 [chk].
 - so6 = sl4: the explicit so6 contraction equals the gl(t) formula at t = 4, for n = 1 and n = 3 [chk table_n3.log].
 
-so(N) (explicit contraction, N = 5..9, degree ≤ 3 in N) [chk assemble_soN.log, table_n3.log]:
+so(N), from explicit contractions at N = 5..9 and a subsequent [formal-rank contraction of all nine graphs](q2-insertion/orthogonal.json) [chk]:
 $$T_1=\tfrac{N-8}{48}\mathrm{tr}x^4+\tfrac1{16}(\mathrm{tr}x^2)^2,\qquad T_3=\tfrac{(N-8)(N-5)(N+4)}{829440}\mathrm{tr}x^4-\tfrac{N^2-11N+36}{276480}(\mathrm{tr}x^2)^2$$
 - sp(2n): substitute N → −2n and tr x^4 → −tr x^4. This reproduces sp4 = (0, −1/2880) and sp6 = (77/207360, −23/46080) [chk assemble_classical.log, assemble_sp6.log].
 - so8 fitted with Pf x included: the tr x^4 and Pf coefficients are both 0 [chk assemble_classical.log].
@@ -126,11 +126,11 @@ hCS weights vanish on central legs [src anomaly-structure (b2)], so reachable cl
 - The only realization found is g⊗Λ[θ_1,θ_2]: the handle element is 0, so W_Γ = 0 for n ≥ 1 [drv; src six-d-Q3 §1].
 - Str_ad x^4 ≢ 0 for gl(m|n), psl, osp and D(2,1;α) [drv].
 
-**(b) Pure hCS (T_1 ≠ 0).** [O_3] is undefined. dω_3 ≠ 0 whenever T_3 ≠ 0 (lemma), consistent with dO_3 = −Q_2O_1. Q_2O_1 itself was not computed [open].
+**(b) Pure hCS (T_1 ≠ 0).** Direct integration at all five inequivalent two-loop roots gives $Q_2O_1=-Q_0O_3$ for the general linear and orthogonal families. Both sides are nonzero on the $\mathfrak{sl}_2$ and $\mathfrak{so}_8$ five-wave probes. Thus $O_3$ on these probes fails to be a classical cocycle. [Exact insertion and independent matrix contractions](q2-insertion/README.md)
 
 **(c) Green–Schwarz mechanism (type I KS).** In the open-string sector:
 $$T_1^{\rm irr}=0\Rightarrow T_3^{\rm irr}=0:\ \ so(N)\propto(N-8)(N-5)(N+4),\ \ sl(t)\propto t(t^2-6),\ \ so8:\ \mathrm{tr}x^4,\mathrm{Pf}\to0\quad[\mathrm{chk}]$$
-So the three-loop hCS obstruction has GS-factorized colour exactly when the one-loop obstruction does (so8, psl(N|N), and trivially sl2, sl3 and the exceptional algebras).
+For $\mathfrak{so}_8$ both quartics factor through the squared trace. The converse implication from three loops to one fails for $\mathfrak{so}_5$. There $T_3=-(\operatorname{tr}x^2)^2/46080$, while the coefficient of the independent $\operatorname{tr}x^4$ in $T_1$ is $-1/16$. [Rank-five Cartan test](q2-insertion/orthogonal.json)
 
 Sub-blob colours for so8 (Sym parts) [chk theta_sym.log]:
 - box: −3(tr x^2)^2; θ(1,3,3): 9(tr x^2)^2; θ(2,2,3): 0; tree: 0.
@@ -169,10 +169,10 @@ The orientation rule of anomaly-structure (c3) agrees with the nilpotency-fixed 
 
 ## 9. Not done / failed
 
-- Q_2O_1 and the identity dO_3 = −Q_2O_1 [open].
+- The direct insertion and Ward identity are checked in the general linear and orthogonal families. A formal computation for other color families remains open. [Replay](q2-insertion/README.md)
 - Three-loop KS-exchange graphs; the full class of the GS-cancelled theories [open].
 - Secondary targets (KS on C^3, twistor type I) were not attempted.
-- so(N) with N ≥ 10 and the so8, prism-core and K33-core four-loop alternations were stopped: the int64 einsum takes about 4 s per contraction. The so(N) polynomials rest on N = 5..9 plus the sp4, sp6 and so6 = sl4 cross-checks.
+- so(N) with N ≥ 10 and the so8, prism-core and K33-core four-loop alternations were stopped: the int64 einsum takes about 4 s per contraction. The all-rank three-loop orthogonal contraction is now available in the [nine-graph replay](q2-insertion/orthogonal.json).
 - One WebFetch of arXiv:2110.15257 returned a PDF binary, saved automatically by the tool and not read; the ar5iv HTML was used instead.
 - arXiv:1810.06534 was read at abstract level only.
 
