@@ -42,6 +42,48 @@ displacement, with arbitrary conserved holomorphic momenta.
 Their derivation by successive path integration and their original
 orientation certificates are given in \cite{RepoOriginal}.
 
+\paragraph{Position-space normalization.}
+Put a heat kernel on edge $j$ and $D^*K_{t_e}$ on each other edge.
+Ground one trivalent vertex. With $B$ the resulting oriented
+edge--vertex incidence matrix, the Gaussian on the other five vertices
+has matrix $\Lambda=B^{\mathsf T}\operatorname{diag}(1/t_e)B$ and
+Kirchhoff polynomial $U(t)=\det(\Lambda)\prod_e t_e$.
+Each propagator omits one of $d\tau,d\bar z_1,d\bar z_2$.
+Exactly two propagators omit each direction. For the two real
+omissions on distinct edges $e,f$, the Gaussian moment is
+\[
+ \left\langle\frac{\tau_e}{2t_e}\frac{\tau_f}{2t_f}\right\rangle
+ =\frac{(B\Lambda^{-1}B^{\mathsf T})_{ef}}{2t_et_f}.
+\]
+For either holomorphic coordinate the mean of $\bar z_e/t_e$ is
+four times the current on $e$ sourced by the external momentum
+in that coordinate. The covariance of two antiholomorphic
+coordinates is zero. After the position integration, the coefficient
+on the positively oriented face $t_j=\varepsilon$ is
+\begin{equation}\label{eq:marked-position}
+ \frac{4^4}{2\cdot4^2(4\pi)^5}\,
+ \frac{t_j[p_0p_1][p_2p_3]}{U(t)^{7/2}}
+ \begin{cases}
+  +1,&(1,3,3),\\
+  -1,&(2,2,3).
+ \end{cases}
+\end{equation}
+Indeed, the five surviving edges in each direction supply the
+corresponding five-row minor of $B$. The signed products of the
+three minors and the Gaussian moments give
+\eqref{eq:marked-position} as a polynomial identity on each of
+the seven faces of each graph. The four means give $4^4$, the
+real covariance gives $1/2$, and seven heat densities integrated
+over five relative vertices give $4^{-2}(4\pi)^{-5}$.
+At fixed $L$ the face has $t_j=\varepsilon$ and
+$1\le t_e/\varepsilon\le L/\varepsilon$ for $e\ne j$.
+As $\varepsilon/L\to0$ the seven minimum-time charts cover the
+positive projective domain once up to ties of measure zero.
+Integrating their sum gives, in the order displayed,
+$1/(1280\pi^4)$ and $-1/(1920\pi^4)$ times the momentum product.
+The face integral and all fourteen identities are reproduced in the
+accompanying heat-contact certificate.
+
 Let $W_{133}$ and $W_{223}$ denote the color contractions of the
 six classical cubic tensors at the vertices, with $\kappa^{-1}$
 on the seven edges, including the external-field ordering sign.
@@ -64,6 +106,41 @@ With $\nu=-U/(64\pi^5)$, the automorphism factors and
 In particular the relative coefficients are $-3$ and $2$;
 the scalar $U$ is common to the two graphs.
 
+\begin{proposition}[Real leading coupling]\label{prop:real-sign}
+With the normalized heat kernel \eqref{eq:heat} and the common
+ordering of the four external fields, $\epsilon U=1$.
+\end{proposition}
+\begin{proof}
+In the ordered basis $d\tau,d\bar z_1,d\bar z_2$, the coefficient
+$A_S$ of the exterior monomial with direction set $S$ has parity
+$1-|S|$ modulo two. In the product of the tail and head superfields,
+moving $A_T$ on the head past the tail form contributes
+$(-1)^{|S|(1-|T|)}$. The ordered edge differences contribute
+$(-1)^{|T|}$ times the sign for sorting the concatenated lists
+$S,T$. At each vertex retain the coefficient of the ordered
+three-form. Successive left derivatives contract the coefficient
+variables in edge order and leave the four external slots in order.
+
+For a surviving cubic the three coefficient parities add to
+$3-3=0$ modulo two. Moving the coefficients past forms on other
+vertices therefore contributes even parity. In the target order
+(edge pairs followed by external fields), the within-pair signs
+above cancel against those in the component covariance, and the
+within-external signs reproduce the external product. The parity
+of either the coefficient pair or its form on edge $e$ is its
+spatial degree $k_e$ modulo two. Exactly the heat edge has $k_e=1$.
+Thus every crossing between different pairs has even parity.
+The external coefficient parity is $4-3=1$. Moving it past the
+single odd edge gives the residual sign $-1$ on the tree and both
+thetas. The accompanying certificate enumerates all
+surviving component assignments for every heat mark. A second
+calculation integrates an external top form and three ghosts
+directly with $\Lambda^{-1}$. The tree heat integral is one.
+Both graphs and the tree contain one heat edge, and each theta
+has six additional even propagators. A common contraction convention
+therefore gives $U/\epsilon=1$. Since $\epsilon^2=1$, the claimed
+product follows.
+\end{proof}
 \subsection{Full color tensors for traceless matrices}
 
 For $\g=\fsl_N$ with $\kappa=\tr$, the original contractions have

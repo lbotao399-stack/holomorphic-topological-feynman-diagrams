@@ -14,6 +14,7 @@ check: check-new check-inherited
 
 check-new:
 	mkdir -p verification
+	$(PYTHON) checks/heat_contacts/verify.py
 	$(PYTHON) verify_lie_classification.py > lie_classification_checks.json
 	$(PYTHON) checks/central_extension_exact.py > verification/central_extension_exact.json
 	$(PYTHON) checks/cyclic_polynomial_referee.py > verification/cyclic_polynomial_referee.txt

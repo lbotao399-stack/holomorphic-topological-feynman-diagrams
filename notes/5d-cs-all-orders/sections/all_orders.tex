@@ -3,9 +3,7 @@
 
 The order of a counterterm is its exponent of $\hbar$; it need not equal
 the geometric loop number of a graph containing that counterterm.
-Throughout this section the coefficients are complex, and the two sign
-conventions $\epsilon,U\in\{1,-1\}$ are retained.  No choice of either
-sign is needed for the existence theorem.
+The cohomology in this section has complex coefficients.
 
 \subsection{The local contact stays in the required space}
 
@@ -81,13 +79,37 @@ in the normalized kernel gives
     &=r^{-2}(u_1u_2)^{-1}P_\varepsilon^L.
   \label{eq:regulated-covariance-all-orders}
 \end{align}
-These identities hold at positive cutoffs.  Continuity of pullback
-on test forms passes them through the distributional boundary
-restriction supplied by the compactified graph theorem.  Thus the
-local obstruction has the prescribed rotation and dilation
-characters.  Together with the exterior-form argument, this gives
-the required statement at cochain level; exactness
-in a larger space of local functionals alone would not prove it.
+At positive cutoffs, each vertex supplies $\Omega$ with character
+$r^2u_1u_2$. For undifferentiated vertices the product of this
+factor and the edge factors is $(r^2u_1u_2)^{1-n}$. Changing
+variables gives the inverse character on the pulled-back test fields
+and rescales both cutoffs. Inserting vertices of orders $k$ supplies
+their prescribed derivative characters, so $n$ in the test-field
+character is replaced by the total order $w=n+\sum_{\rm vertices} k$.
+
+Simultaneous contraction along any of the three real and
+antiholomorphic coordinate vectors annihilates every edge
+differential, since it is a difference of endpoint forms. The
+graded Leibniz rule on the external product therefore gives zero
+after integration. This applies to the effective graph with all
+propagators and to each placement of a heat kernel. For the local
+limit, both pullback and contraction are continuous on compactly
+supported test forms. Applying them to each test before taking the
+two distributional limits passes the identities first to positive
+scale and then to the contact of Lemma~\ref{lem:full-wedge-contacts}.
+
+After exterior saturation, let $k_\tau,k_i,\bar k_i$ count the
+real, holomorphic and antiholomorphic derivatives in a local
+monomial, with $i=1,2$ labelling the two coordinates. The remaining
+integral against $\Omega$ contributes $(r^2u_1u_2)^{-1}$ on
+pulled-back fields. Matching the dilation and the two rotations gives
+\begin{equation}\label{eq:contact-jet-weights}
+ k_\tau+k_1+k_2+\bar k_1+\bar k_2=2w,\qquad
+ k_1-\bar k_1=k_2-\bar k_2=w.
+\end{equation}
+Hence $k_\tau+2\bar k_1+2\bar k_2=0$. All three counts vanish
+and $k_1=k_2=w$. This excludes every transverse jet in the local
+cochain itself.
 
 \subsection{The degree-four cohomology at every momentum degree}
 
@@ -222,9 +244,9 @@ of binary forms of degree $2w-4$.  This proves all assertions.
 \begin{theorem}[All-order traceless quantization]
 \label{thm:all-orders-traceless}
 Take the defining trace form on $\fsl_N$ and the flat heat-kernel
-scheme.  For each of the two complex solutions of
+scheme. For each of the two roots of
 \begin{equation}
- a^2=\epsilon U\frac{N^2}{256\pi^4},
+ a^2=\frac{N^2}{256\pi^4},
  \label{eq:all-order-leading-root}
 \end{equation}
 the first-order cubic $J_1=aF_D$ has a formal local quantization

@@ -30,8 +30,7 @@ manuscript and its calculations remain available separately.
    The two leading couplings are related by $X\mapsto-X^{\mathsf T}$;
    they coincide after specialization to $N=2$.
 
-3. **Exact counterterms through order four.** For the defining trace form
-   and $\epsilon U=1$,
+3. **Exact counterterms through order four.** The tree and thetas have a common component sign, so $\epsilon U=1$. For the defining trace form,
    $$
    a=\pm\frac{N}{16\pi^2},\qquad
    i_2=\frac{3N^2+10}{1280\pi^4}[p_0p_1]^2f,
@@ -93,8 +92,7 @@ complete fourth-order assembly.
   specified equivariant sector and heat-kernel scheme.
 - The central-field result is proved through order $\hbar^2$. Its
   all-order extension remains an open problem.
-- The two-loop existence theorem retains the tree and loop signs
-  $\epsilon,U$. The evaluated fourth-order formula fixes $\epsilon U=1$.
+- For the split real traceless matrices of size $N\ge3$, the two leading couplings are real. The two-loop [position integral and component calibration](checks/heat_contacts/README.md) determine the relative sign. At $N=2$ the leading cubic vanishes.
 - The full fourth-order cochain replay uses the previously integrated
   exact kernel tables. The external master-integral reduction was not
   rerun for this version.
@@ -108,7 +106,7 @@ make
 make check
 ```
 
-Requirements: Python 3.10 or later, NumPy, SymPy, and a working
+Requirements: Python 3.10 or later, NumPy, SymPy, python-flint, and a working
 LaTeX installation with `latexmk`, `pdflatex`, Latin Modern, AMS packages,
 `mathtools`, `booktabs`, `microtype`, `hyperref`, and `bookmark`.
 The checks use exact integers, rational numbers, or explicitly identified
@@ -116,6 +114,7 @@ finite fields; they do not use floating-point tolerances.
 
 | Command from this directory | Evidence |
 |---|---|
+| `python3 checks/heat_contacts/verify.py` | Fourteen symbolic face integrals, 60,160 component signs, 29,403 exterior contraction equations and an original-Laplacian control. [Internal referee report](verification/heat_contact_review.md) |
 | `python3 verify_lie_classification.py` | 32 root systems, 14 complete Weyl sums, 25 polynomial bidegrees, 27 color triples |
 | `python3 checks/central_extension_exact.py` | Original $\mathfrak{so}(5)$ graph identities, 351,384 bracket entries, 87,846 complete equation entries |
 | `python3 checks/cyclic_polynomial_referee.py` | Independent polygon matrices in momentum degrees 2–5 over two specified prime fields |
