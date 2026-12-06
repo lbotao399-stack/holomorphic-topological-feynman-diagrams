@@ -24,6 +24,7 @@ from .forest_cubes import _integer, _rational
 from .forest_periods import (_PeriodWorker, _stop_process, MissingForestPeriod,
                              ForestPeriodBudgetExceeded)
 from .graph import Graph
+from .parallel_paths import find_paths, integrate_paths, odd_source_symmetry
 from .series import series_chains
 from .simplex import PiNumber
 from .spred import sp_reduce, NotSeriesParallel
@@ -139,6 +140,15 @@ def _check_admissible(graph, dimension):
     A bridgeless graph of at most five loops has at most twelve chains
     unless it is a polygon (one chain), irrespective of dimension.
     """
+    if dimension == 2:
+        paths = find_paths(graph)
+        if paths:
+            # Each removed degree-two vertex has distinct old neighbours.
+            # On a set of at least three vertices its two edges add at most
+            # two to the Laman bound 2|V|-3. Pairs carry at most one edge.
+            if paths.parent.nv == 2 and paths.parent.ne == 1:
+                return True
+            return _check_admissible(paths.parent, dimension)
     cycles = graph.fundamental_cycles()
     if any(all(not row[e] for row in cycles) for e in range(graph.ne)):
         raise ValueError("a positive-loop admissible tight graph cannot have a bridge")
@@ -190,6 +200,27 @@ def evaluate_bulk(graph, sources=None, *, H=None, T=0, word=(), route="auto",
         saved = _saved_source_polynomial(graph, lam, word, H, T)
         if saved is not None:
             return saved
+        if H == T == 1 and graph.loops >= 6:
+            sources = [row[0] for row in lam]
+            sources.append(-sum(sources))
+            swap = odd_source_symmetry(graph, sources, word)
+            if swap is not None:
+                return _value({}, "odd source-preserving transposition", vertices=swap,
+                              original_current_slots=word)
+            paths = find_paths(graph)
+            if paths:
+                def parent_coefficients(parent, rows, marked):
+                    value = evaluate_bulk(parent, rows, H=1, T=1, word=marked,
+                                          period_timeout=period_timeout,
+                                          polynomial_options=polynomial_options,
+                                          series_options=series_options)
+                    return value.coefficients if isinstance(value, BulkKernelValue) else None
+                integrated = integrate_paths(graph, paths, sources, word, parent_coefficients)
+                if integrated is not None:
+                    coefficients, calls = integrated
+                    return _value(coefficients, "integrated parallel paths",
+                                  paths=paths.paths, parent_loops=paths.parent.loops,
+                                  parent_integrals=calls, original_current_slots=word)
         try:
             reduction = sp_reduce(graph, D=H+T)
         except NotSeriesParallel:
