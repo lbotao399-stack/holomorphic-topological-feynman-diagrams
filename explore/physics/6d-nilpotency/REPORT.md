@@ -104,7 +104,7 @@ E(Γa, Γb) = ⟨Φ, Q̂_{Γa} Q̂_{Γb} O⟩ [`run_nilp.py`]; residual = Σ κ�
 ## 6. Q_5 and order 5
 
 - [chk test_kern5.log] 49/49 kernels assembled; κ = σ/|Aut| = `wick_weight`.
-- [open] order-5 identity: O = b⁶, 8 final letters (8! assignments per functional set); Q̂_0Q̂_5 ≈ 2.5×10⁵ histories, Q̂_5Q̂_0 ≈ 1.5×10⁶; colour tensor 8⁸ entries per history; 15 coordinates exceed the 12-coordinate int64 key packing at 5 bits.
+- The fifth-order heat calculation identifies the 49 signed graph operators on all finite holomorphic jets. Its exact replay checks 784 facets and 2,058 source-to-spoke coefficients. [Proof and certificate](../../six-d-Q3/README.md#the-fifth-order-ward-identity-on-arbitrary-input-jets)
 
 ## 7. 10d (hCS on C⁵)
 

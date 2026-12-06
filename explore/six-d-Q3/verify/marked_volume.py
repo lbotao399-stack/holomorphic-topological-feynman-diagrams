@@ -12,7 +12,11 @@ def parity(items):
 
 
 def marked(edges,root,t,lam):
+    """Antiholomorphic exterior coefficients and oriented cotree facets in odd dimension."""
     edges_count=len(edges)
+    dim=len(lam[0])
+    loops=edges_count-root
+    assert dim % 2 and edges_count == dim*loops+1 and len(lam)==root
     b=sp.Matrix([[int(i==v)-int(j==v) for v in range(root)] for i,j in edges])
     inv_t=sp.diag(*[1/sp.Integer(x) for x in t])
     laplace=b.T*inv_t*b
@@ -24,26 +28,26 @@ def marked(edges,root,t,lam):
     sigma=parity(tree+cotree)*b[tree,:].det()
     # Differentiate t*y=B*phi with lambda held fixed.
     response=inv_t*b*inverse*b.T*inv_t-inv_t
-    jac=sp.Matrix([[response[c,e]*currents[e,k] for e in range(edges_count)] for c in cotree for k in range(3)])
+    jac=sp.Matrix([[response[c,e]*currents[e,k] for e in range(edges_count)] for c in cotree for k in range(dim)])
     raw=[];chart=[]
     for j in range(edges_count):
         rows=[];factor=sp.Integer(1)
         for e in range(edges_count):
-            diff=[[b[e,v]*int(s==k) for v in range(root) for k in range(3)] for s in range(3)]
+            diff=[[b[e,v]*int(s==k) for v in range(root) for k in range(dim)] for s in range(dim)]
             if e==j:
                 rows.extend(diff)
             else:
-                a=next((i for i in range(3) if currents[e,i]),None)
+                a=next((i for i in range(dim) if currents[e,i]),None)
                 if a is None:
                     factor=0;break
-                factor*=(-1)**a/currents[e,a]
+                factor*=(-1)**a/currents[e,a]**(dim-2)
                 rows.extend([[currents[e,a]*x-currents[e,s]*y for x,y in zip(diff[s],diff[a])]
-                             for s in range(3) if s!=a])
+                             for s in range(dim) if s!=a])
         exterior=factor*sp.Matrix(rows).det(method='domain-ge') if factor else 0
         raw.append(exterior)
         facet=sigma*(-1)**j*jac[:,[e for e in range(edges_count) if e!=j]].det(method='domain-ge')
         chart.append(facet)
-        assert (-1)**(root*(root-1)//2)*exterior/u**3==facet
+        assert (-1)**loops*exterior/u**dim==facet
     return raw,chart
 
 
