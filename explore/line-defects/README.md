@@ -1,5 +1,7 @@
 # Schwinger currents with fixed defect vertices
 
+In four-dimensional Chern–Simons theory the [cubic Wilson-line calculation](wilson-cubic/README.md) evaluates the interaction touching three straight lines, including the transverse Fourier response and collision of a parallel pair.
+
 The ordered twistor defect OPE coefficient at arbitrary loop and jet order is given by the [ordered interval integral and exact recurrence](higher_f/README.md).
 
 For each complex coordinate, split the graph incidence matrix $B$ into columns $B_I,B_D$ for integrated and fixed vertex coordinates. On a straight complex line the normal coordinates of each defect vertex are fixed at zero. Its tangent coordinate can be either fixed or integrated as prescribed by the observable. Choose $t_e>0$ so the scalar Gaussian on edge $e$ is $\exp(-|Z_{e(0)}-Z_{e(1)}|^2/t_e)$, and write $L=B^{\mathsf T}t^{-1}B$. Each integrated connected component must meet a fixed vertex, or one translation mode must first be removed. At fixed boundary positions $Z_D$, completing the square gives
