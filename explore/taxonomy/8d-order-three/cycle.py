@@ -16,24 +16,7 @@ class ColourTree(OrderedTree):
     def __init__(self, diagram):
         self.diagram, self.order, self.name = diagram, diagram.order, diagram.name
         g = diagram.graph
-        self.ga = GraphAlg(g.root, g.edges)
-        self.spokes = diagram.spokes
-        self.outputs = tuple(range(len(self.ga.outputs)))
-        self.legs, self.parents = {}, {}
-        for v, ordered in self.ga.legs.items():
-            row = []
-            for item in ordered:
-                if item[0] == "out":
-                    leaf = ("s", self.ga.outputs.index(item[1:]))
-                elif item[1] in self.spokes:
-                    leaf = ("d", self.spokes.index(item[1]))
-                else:
-                    a, b = g.edges[item[1]]
-                    leaf = ("v", b if a == v else a)
-                if leaf[0] != "v":
-                    self.parents[leaf] = v
-                row.append(leaf)
-            self.legs[v] = tuple(row)
+        super().__init__(GraphAlg(g.root, g.edges))
 
     @cache
     def parity_data(self, even_leaf):

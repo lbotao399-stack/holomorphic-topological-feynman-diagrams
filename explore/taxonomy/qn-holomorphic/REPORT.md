@@ -6,7 +6,7 @@ Tags: [chk] exact (script, `.log` here); [drv]; [src]; [open]. Arithmetic mod $P
 - 6d (1,0), $\mathfrak{sl}_2$ + 16 fund, order 2 on $O=\xi^2\varphi$: tree composition not finished in 24 min (U block 64); unicyclic compositions vanish on all tests, necessity untested.
 - Closed formula for $\sigma_H(n)$. At $H=4$ the first three signs are $(+,-,-)$. [Rational weights and Ward identity on independent input jets](../8d-order-three/README.md)
 - 6d (1,0) $Q_3$: 14/18 unicyclic $n=3$ graphs non-SP, no exact evaluator without python-flint.
-- 10d: no consistent $Q_1$ (hexagon anomaly); $Q_2$ only as kernels.
+- 10d: the bare operator has a one-loop hexagon obstruction and a nonzero three-loop square on a single ghost. [All 871 third-order terms and both curvature calculations](../10d-order-three/README.md)
 - Scans cut for time: 4d N=2 $N_f=3,4$ at $k\le4$, $|d|\le2$; 2d (4,4) $k=5$; 2d (8,8).
 
 ## 1. Engine

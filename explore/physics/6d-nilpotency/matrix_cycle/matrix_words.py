@@ -4,6 +4,27 @@ from functools import cache
 
 
 class OrderedTree:
+    def __init__(self, ga):
+        """Read the cyclic order of the three legs from a labelled Wick graph."""
+        self.ga = ga
+        self.spokes = tuple(ga.spokes)
+        self.outputs = tuple(range(len(ga.outputs)))
+        self.legs, self.parents = {}, {}
+        for v, ordered in ga.legs.items():
+            row = []
+            for item in ordered:
+                if item[0] == "out":
+                    leaf = ("s", ga.outputs.index(item[1:]))
+                elif item[1] in self.spokes:
+                    leaf = ("d", self.spokes.index(item[1]))
+                else:
+                    u, w = ga.edges[item[1]]
+                    leaf = ("v", w if u == v else u)
+                if leaf[0] != "v":
+                    self.parents[leaf] = v
+                row.append(leaf)
+            self.legs[v] = tuple(row)
+
     @cache
     def rooted(self, leaf):
         def children(v, parent):
