@@ -12,7 +12,9 @@ sys.path[:0] = [str(ROOT / "explore/circuit-general/fiveloop"),
 import per5
 import cores
 import gutil
+import halfq
 import half_wheel
+import odd_three_point
 import prop
 import laurent
 import vac
@@ -26,6 +28,37 @@ old_five_table = per5.table
 per5.table = lambda name, q, build=True, verbose=False: old_five_table(name, q, build=False, verbose=False)
 
 
+class ThreePointPeriods:
+    """On-demand scalar values in the legacy core lookup's label convention."""
+    evaluations = 0
+
+    def __init__(self, name, q):
+        self.name = name
+        self.q = q
+
+    def __getitem__(self, powers):
+        values = odd_three_point.integrate(self.name, powers, self.q)
+        ThreePointPeriods.evaluations += 1
+        return {(("sqrtpi", 4+4*i),): v for i, v in enumerate(values) if v}
+
+
+original_wheel_cut = halfq.wheel_value
+
+
+def half_wheel_value(spokes, rims, q):
+    if (len(spokes) == 3 and Fraction(q).denominator == 2 and
+            sum(Fraction(a).denominator == 2 for a in (*spokes, *rims)) == 1):
+        values = odd_three_point.tetrahedron(spokes, rims, q)
+        ThreePointPeriods.evaluations += 1
+        return {(("sqrtpi", 2+4*i),): v for i, v in enumerate(values) if v}
+    return original_wheel_cut(spokes, rims, q)
+
+
+# Series/parallel reductions inside the historical scalar classifier use
+# this callback. Keep the independent momentum reducer intact on disk.
+halfq.wheel_value = half_wheel_value
+
+
 @lru_cache(maxsize=None)
 def read_core_table(name, q, verbose=False):
     filename = name + "_q" + cores.qname(q) + ".json"
@@ -33,6 +66,8 @@ def read_core_table(name, q, verbose=False):
                ROOT / "explore/circuit-general/cores/tables" / filename)
     path = next((path for path in choices if path.is_file()), None)
     if path is None:
+        if name in cores.FAMILIES and Fraction(q).denominator == 2:
+            return ThreePointPeriods(name, q)
         raise MissingPeriod(filename)
     data = json.loads(path.read_text())
     return {tuple(a): {cores.dec(k, Fraction(q).denominator != 1): Fraction(v)
@@ -66,6 +101,7 @@ def evaluate(request):
     edges = tuple(tuple(map(int, edge)) for edge in request["edges"])
     q = Fraction(request["q"])
     integer = q.denominator == 1
+    before = ThreePointPeriods.evaluations
     if q.denominator == 2:
         degrees = Counter(v for edge in edges for v in edge)
         order = vac.wheel_form(edges, range(len(edges)), sorted(degrees), degrees)
@@ -76,6 +112,17 @@ def evaluate(request):
                               "weighted_scalar_orbits": orbits,
                               "weighted_scalar_terms": len(request["coefficients"]),
                               "read_only_tables": True, "pole": str(q)}}
+        # The four-loop primitive cores have fast tables at low poles.
+        # Higher-loop three-terminal graphs have a direct star integral.
+        loops = len(edges)-len(degrees)+1
+        if loops > 4:
+            order = odd_three_point.terminal_order(edges)
+            if order is not None:
+                values, orbits = odd_three_point.integrate_network(order, request["coefficients"], q)
+                return {"coefficients": {"sqrtpi^%d" % (loops+4*i): str(v)
+                                         for i, v in enumerate(values) if v},
+                        "stats": {"weighted_scalar_orbits": orbits, "three_point_periods": orbits,
+                                  "read_only_tables": True, "pole": str(q)}}
     # The inherited helper is explicitly for simple graphs: on parallel
     # edges it repeats the last edge index and is not a permutation.
     # Keeping every labelled scalar term is exact for multigraphs.
@@ -104,8 +151,10 @@ def evaluate(request):
             label = label if isinstance(label, str) else cores.enc(label)
             value[label] = value.get(label, Fraction(0)) + coefficient*scalar
         periods += 1
-    return {"coefficients": {k: str(v) for k, v in value.items() if v},
-            "stats": {"weighted_scalar_orbits": periods, "read_only_tables": True, "pole": str(q)}}
+    stats = {"weighted_scalar_orbits": periods, "read_only_tables": True, "pole": str(q)}
+    if ThreePointPeriods.evaluations != before:
+        stats["three_point_periods"] = ThreePointPeriods.evaluations - before
+    return {"coefficients": {k: str(v) for k, v in value.items() if v}, "stats": stats}
 
 
 for line in sys.stdin:

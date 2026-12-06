@@ -216,3 +216,5 @@ The subsequent [bulk Fourier calculation](../bulk-fourier/README.md) gives the e
 efficient finite scalar closure for every dimension and insertion order remain open.
 The general evaluator supplies a convergent exact series when finite
 closure has not been established.
+
+The [three-point period formula](../three-point-periods/README.md) now reduces the four-loop prism and K33 at every half-integer pole, including arbitrary finite original holomorphic-current words. The historical missing-table prism fixture at pole 13/2 now returns the explicit mixed integral recorded there.
