@@ -23,6 +23,8 @@ A problem is admitted when
 
 ## 2. Pipeline
 
+**6 December 2026 [chk].** The [six-loop source polynomials](explore/circuit-general/six-loop-source-polynomials/README.md) integrate all seven independent source vectors on every admissible six-loop $K_5$ subdivision on $\mathbb C^2$. Nine exact columns reproduce all 6,154,506 prescribed moments and the three earlier fixed-source kernels. The triangle response with opposite sources at its two untouched vertices has explicit cubic and quintic coefficients. A3 is now 3.5/5. Other six-loop cores remain open.
+
 **6 December 2026 [chk].** The [five-loop prism calculation](explore/circuit-general/five-loop-prism-currents/README.md) completes the 32 missing first-current tensors for the reduced prism family. In the bulk3 census, all original currents are known on 69 graphs. The 341 remaining current tensors have irreducible eight-vertex cores.
 
 **6 December 2026 [chk].** In four-dimensional Chern–Simons theory the two ordered exchanges between straight Wilson lines have angular fractions $(\pi-\theta)/(2\pi)$ and $\theta/(2\pi)$. The calculation includes the arbitrary-momentum single exchange, exterior cancellations at order two and the all-order abelian crossing. [Calculation and exact checks](explore/line-defects/4d-cs-crossing/README.md)
