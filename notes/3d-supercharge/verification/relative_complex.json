@@ -1,0 +1,380 @@
+{
+  "theory": "GL(2) + one fundamental, r=1/2, W=0",
+  "Jw": 20,
+  "source_archive_sha256": "bb5ad9fe3a24b7b372008e00d35cba8c0f3e29fb0918ebfe010e1932848e6b26",
+  "relative_condition": "all four constant ghost contractions and all four constant matrix-unit Lie actions vanish",
+  "degrees": [
+    {
+      "Rw": 0,
+      "horizontal": 70,
+      "invariant": 18,
+      "Q0_rank": 18,
+      "H0": 0,
+      "d2_rank": 0,
+      "E3": 0
+    },
+    {
+      "Rw": 4,
+      "horizontal": 472,
+      "invariant": 115,
+      "Q0_rank": 92,
+      "H0": 5,
+      "d2_rank": 3,
+      "E3": 2
+    },
+    {
+      "Rw": 8,
+      "horizontal": 866,
+      "invariant": 196,
+      "Q0_rank": 94,
+      "H0": 10,
+      "d2_rank": 1,
+      "E3": 6
+    },
+    {
+      "Rw": 12,
+      "horizontal": 584,
+      "invariant": 125,
+      "Q0_rank": 30,
+      "H0": 1,
+      "d2_rank": 0,
+      "E3": 0
+    },
+    {
+      "Rw": 16,
+      "horizontal": 138,
+      "invariant": 32,
+      "Q0_rank": 2,
+      "H0": 0,
+      "d2_rank": 0,
+      "E3": 0
+    },
+    {
+      "Rw": 20,
+      "horizontal": 6,
+      "invariant": 2,
+      "Q0_rank": 0,
+      "H0": 0,
+      "d2_rank": 0,
+      "E3": 0
+    },
+    {
+      "Rw": 24,
+      "horizontal": 0,
+      "invariant": 0,
+      "Q0_rank": 0,
+      "H0": 0,
+      "d2_rank": 0,
+      "E3": 0
+    },
+    {
+      "Rw": 28,
+      "horizontal": 0,
+      "invariant": 0,
+      "Q0_rank": 0,
+      "H0": 0,
+      "d2_rank": 0,
+      "E3": 0
+    },
+    {
+      "Rw": 32,
+      "horizontal": 0,
+      "invariant": 0,
+      "Q0_rank": 0,
+      "H0": 0,
+      "d2_rank": 0,
+      "E3": 0
+    },
+    {
+      "Rw": 36,
+      "horizontal": 0,
+      "invariant": 0,
+      "Q0_rank": 0,
+      "H0": 0,
+      "d2_rank": 0,
+      "E3": 0
+    }
+  ],
+  "relative_two_loop_on_classical_cohomology": [
+    {
+      "Rw": 4,
+      "antifields": 0,
+      "source_dimension": 1,
+      "target_dimension": 0,
+      "E3_dimension": 1,
+      "d2_columns": [
+        []
+      ]
+    },
+    {
+      "Rw": 4,
+      "antifields": 1,
+      "source_dimension": 1,
+      "target_dimension": 0,
+      "E3_dimension": 1,
+      "d2_columns": [
+        []
+      ]
+    },
+    {
+      "Rw": 4,
+      "antifields": 2,
+      "source_dimension": 1,
+      "target_dimension": 2,
+      "E3_dimension": 0,
+      "d2_columns": [
+        [
+          [
+            0,
+            "-1/2"
+          ],
+          [
+            1,
+            "-1/2"
+          ]
+        ]
+      ]
+    },
+    {
+      "Rw": 4,
+      "antifields": 3,
+      "source_dimension": 1,
+      "target_dimension": 3,
+      "E3_dimension": 0,
+      "d2_columns": [
+        [
+          [
+            0,
+            "1"
+          ],
+          [
+            1,
+            "-1/6"
+          ],
+          [
+            2,
+            "-1/3"
+          ]
+        ]
+      ]
+    },
+    {
+      "Rw": 4,
+      "antifields": 4,
+      "source_dimension": 1,
+      "target_dimension": 3,
+      "E3_dimension": 0,
+      "d2_columns": [
+        [
+          [
+            0,
+            "7/8"
+          ],
+          [
+            1,
+            "-1/4"
+          ],
+          [
+            2,
+            "-1/2"
+          ]
+        ]
+      ]
+    },
+    {
+      "Rw": 8,
+      "antifields": 0,
+      "source_dimension": 2,
+      "target_dimension": 0,
+      "E3_dimension": 1,
+      "d2_columns": [
+        [],
+        []
+      ]
+    },
+    {
+      "Rw": 8,
+      "antifields": 1,
+      "source_dimension": 3,
+      "target_dimension": 0,
+      "E3_dimension": 2,
+      "d2_columns": [
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "Rw": 8,
+      "antifields": 2,
+      "source_dimension": 3,
+      "target_dimension": 0,
+      "E3_dimension": 2,
+      "d2_columns": [
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "Rw": 8,
+      "antifields": 3,
+      "source_dimension": 2,
+      "target_dimension": 1,
+      "E3_dimension": 1,
+      "d2_columns": [
+        [
+          [
+            0,
+            "4"
+          ]
+        ],
+        [
+          [
+            0,
+            "-5"
+          ]
+        ]
+      ]
+    },
+    {
+      "Rw": 12,
+      "antifields": 1,
+      "source_dimension": 1,
+      "target_dimension": 0,
+      "E3_dimension": 0,
+      "d2_columns": [
+        []
+      ]
+    }
+  ],
+  "direct_Cartan_action_identity_horizontal_columns": 2136,
+  "complete_relative_cochains_Q0_and_Q2_checked": 488,
+  "nonzero_relative_commutator_compositions_cancelled": 259,
+  "relative_d2_square_zero": true,
+  "associated_graded_absolute_classical_products_checked": 64,
+  "absolute_ghost_factors": [
+    0,
+    1,
+    3,
+    4
+  ],
+  "nonzero_level_full_relative_controls": {
+    "s1=1/2,s2=0": {
+      "outgoing_Q0_ranks": [
+        18,
+        95,
+        95,
+        30,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cohomology_dimensions": [
+        0,
+        2,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "s1=0,s2=1": {
+      "outgoing_Q0_ranks": [
+        18,
+        95,
+        95,
+        30,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cohomology_dimensions": [
+        0,
+        2,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "s1=1,s2=-1/2": {
+      "outgoing_Q0_ranks": [
+        18,
+        95,
+        95,
+        30,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cohomology_dimensions": [
+        0,
+        2,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "s1=1,s2=1": {
+      "outgoing_Q0_ranks": [
+        18,
+        95,
+        95,
+        30,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cohomology_dimensions": [
+        0,
+        2,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "all_nonzero_invariant_forms_cohomology": [
+    0,
+    2,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

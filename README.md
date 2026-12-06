@@ -8,7 +8,7 @@ Starting point: Li–Liu–Chang, *Holomorphic Feynman diagrams in four dimensio
 
 Status tags in all reports: [chk] exact check (script and log in the folder), [drv] derived, [src] taken from a source, [open]. Nothing here is peer-reviewed.
 
-**Recorded research score: 81.5 / 100.** All three admissible six-loop $K_5$ subdivisions on $\mathbb C^2$ now have finite bare kernels for arbitrary balanced vertex sources. Other six-loop cores remain open. [Research rubric and change log](SCORE.md)
+**Recorded research score: 86.5 / 100.** At spin five, the three-dimensional $\mathrm{GL}(2)$ theory with one fundamental chiral has eight perturbative gauge-invariant classes. The two-loop maps and the comparison with every nonzero classical Chern–Simons form are computed in the [three-dimensional paper](notes/3d-supercharge/README.md). [Research rubric and change log](SCORE.md)
 
 ## Most important results
 
@@ -18,6 +18,8 @@ Status tags in all reports: [chk] exact check (script and log in the folder), [d
 - **5d Chern–Simons companion lecture monograph & 50-graph atlas:** [Five-Dimensional Holomorphic–Topological Chern–Simons Lecture Monograph](notes/5d-cs-lecture-monograph/README.md) — [PDF](notes/5d-cs-lecture-monograph/fived_cs_monograph.pdf) · [LaTeX](notes/5d-cs-lecture-monograph/fived_cs_monograph.tex) · [50-Graph Atlas](notes/5d-cs-lecture-monograph/atlas_50_graphs.tex).
 
 ### New exact calculations and evaluator
+
+- **Three-dimensional gauge-invariant local operators.** Of 16 spin-five classical classes, two-loop maps of ranks 3 and 1 leave two classes at charge one and six at charge two. Dual-field counting excludes higher differentials at this spin. Including constant ghosts gives 32 absolute classes. [Paper and exact checks](notes/3d-supercharge/README.md)
 
 - **Holomorphic Chern–Simons anomaly.** Direct integration of all five rooted two-loop graphs gives $Q_2O_1=-Q_0O_3$ for arbitrary external momenta in the general linear and orthogonal families. The five-point coefficients at the stated probes are $-1/(1728\pi^9)$ for $\mathfrak{sl}_2$ and $-1/(61440\pi^9)$ for $\mathfrak{so}_8$. [Graph coefficients and exact checks](explore/physics/anomalies/q2-insertion/README.md)
 

@@ -1,0 +1,381 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,float}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{bookmark}
+\numberwithin{equation}{section}
+\newtheorem{proposition}{Proposition}[section]
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\title{Two-loop lifts of local operators in three-dimensional\texorpdfstring{\\}{ }holomorphic--topological gauge theory}
+\author{Holomorphic--Topological Feynman Diagrams Project}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the spin-five spectrum of perturbative gauge-invariant local operators in the holomorphic--topological twist of three-dimensional $\mathcal N=2$ gauge theory with complexified group $\mathrm{GL}(2)$ and one fundamental chiral multiplet. At zero Chern--Simons level, two loops pair eight of the sixteen classical classes. The number of dual fields excludes every later differential at this spin. The eight surviving classes have the same graded dimensions as classical cohomology at every nonzero invariant Chern--Simons form. The calculation fixes the two-loop orientation, evaluates every holomorphic derivative of its kernel, and checks the four-loop normalization by a direct tadpole integral.
+\end{abstract}
+
+\section{Local operators and their first quantum differential}
+On a complex line times a real line, the holomorphic--topological twist retains holomorphic derivatives of local operators. Two closed operators define the same class when their difference is the supercharge of another operator. Costello, Dimofte and Gaiotto give the classical gauge and matter transformations in \cite[Sec.~3.3]{CDG}. Gaiotto, Kulp and Wu express their perturbative deformation as a sum of rooted graphs in \cite[Secs.~3 and 4.5]{GKW}. We use this construction in the sector of local polynomials in the fields and their derivatives, at zero monopole charge.
+
+Let $z$ be the holomorphic coordinate and $\partial=\partial_z$. The generators are the odd gauge ghost $c$, its even dual field $B$, the even chiral field $\phi$ in the matter representation $V$, and its odd dual $\psi$. Their jets are $\partial^j c,\partial^j B,\partial^j\phi,\partial^j\psi$ for integers $j\geq0$. Products use the usual sign for interchanging two odd factors.
+Write $f_{AB}{}^C$ for the Lie bracket and $\rho_A{}^i{}_j$ for the representation, with upper and lower Lie slots paired canonically. The interaction at zero superpotential, with invariant symmetric Chern--Simons form $k_{AB}$, is
+\begin{equation}\label{eq:interaction}
+ I=\tfrac{1}{2} B_A f_{BC}{}^A c^B c^C
+       +\psi_i c^A\rho_A{}^i{}_j\phi^j
+       +\tfrac{1}{2} k_{AB}c^A\partial c^B .
+\end{equation}
+The two elementary contractions are $\eta(c^A,B_B)=\delta^A{}_B$ and $\eta(\phi^i,\psi_j)=\delta^i{}_j$, with the symmetric edge pairing of the ordered graph. The single-edge contraction gives the odd derivation $Q_0$,
+\begin{equation}\label{eq:classical}
+\begin{aligned}
+ Q_0 c^A&=\tfrac{1}{2} f_{BC}{}^A c^B c^C,&
+ Q_0\phi^i&=c^A\rho_A{}^i{}_j\phi^j,\\
+ Q_0\psi_i&=-c^A\psi_j\rho_A{}^j{}_i,&
+ Q_0 B_A&=k_{AB}\partial c^B+f_{AB}{}^C c^B B_C
+                           -\psi_i\rho_A{}^i{}_j\phi^j .
+\end{aligned}
+\end{equation}
+It commutes with $\partial$. The Jacobi and representation identities cancel the two successive gauge actions. Invariance of $k$ cancels the terms in $Q_0^2 B$ linear in $k$. Thus the classical classes are $H(Q_0)=\ker Q_0/\operatorname{im}Q_0$.
+
+At zero external topological momentum a graph with $n$ loops contains a joint centered Gaussian moment of degree $n$ in the real currents. Simultaneous reversal of these currents multiplies the integrand by $(-1)^n$, so every odd-loop integral vanishes. Write $\widehat Q_2$ and $\widehat Q_4$ for the rational two- and four-loop Wick operators with their common factors $N_2$ and $N_4$ removed. In the source convention fixed below, the formal loop parameter is $\hbar$ and
+\begin{equation}\label{eq:normalization}
+ Q=Q_0+N_2\widehat Q_2+N_4\widehat Q_4
+                   \pmod{\hbar^6},\qquad
+ N_2=\frac{\hbar^2}{16\pi^2},\qquad N_4=N_2^2.
+\end{equation}
+The absolute Lie-algebra complex contains all four kinds of jets. For a reductive gauge group the relative complex of gauge-invariant operators uses positive ghost jets and takes ordinary invariants under constant gauge transformations, as in \cite[Sec.~6.2.1]{CDG}. We compute both at spin five. All levels in the calculation are formal couplings of the perturbative local theory.
+
+The induced map $d_2[O]=[\widehat Q_2O]$ on $H(Q_0)$ is the first possible quantum differential. A pair linked by a nonzero matrix element of $d_2$ can disappear from the next page $E_3=\ker d_2/\operatorname{im}d_2$. At spin five the gauge-invariant calculation has sixteen classical classes. A differential of rank four removes eight dimensions. We exhibit a lifted product whose image distinguishes the two diagonal gauge fields, and compare the surviving spectrum with the classical Chern--Simons deformation. The absolute complex provides a separate calculation of the constant-ghost multiplicities.
+
+\section{The ordered two-loop integral}\label{sec:integral}
+Use the heat parameter $t>0$ and the real coordinate $u$. The edge variables in the normalized propagator of \cite[Sec.~3.2]{GKW} are $Y=\bar z/t$ and $s=u/\sqrt{t}$. Contracting the form along increasing heat time gives
+\begin{equation}\label{eq:heat}
+ \mathcal P=\frac{1}{\sqrt\pi} e^{-s^2-zY}\,dY\wedge ds,
+ \qquad
+ -\int_0^\infty\iota_{\partial_t}\mathcal P\,dt
+ =\frac{2\bar z\,du-u\,d\bar z}{4(u^2+|z|^2)^{3/2}} .
+\end{equation}
+Here $\iota$ contracts a form with the indicated vector. The oriented volume $dz/(2\pi i)$ precedes the ordered propagators. Orient each integrated vertex so that its normalized Gaussian integrates to one. This fixes the sign at zero loops.
+
+The unique simple two-loop graph has four vertices and five edges. Figure~\ref{fig:two} displays its two inequivalent choices of the vertex carrying the operator. Its other three vertices carry copies of $I$.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.93,interaction/.style={circle,fill=black,inner sep=1.8pt},operator/.style={rectangle,fill=white,draw,thick,inner sep=2.7pt},line width=.65pt]
+\begin{scope}
+\coordinate (a) at (-1.55,0); \coordinate (b) at (0,.85); \coordinate (c) at (1.55,0); \coordinate (o) at (0,-.85);
+\draw (a)--(b)--(c)--(o)--(a) (b)--(o);
+\foreach \n in {a,b,c}\node[interaction] at (\n){};
+\node[operator] at (o){}; \node[left] at (a){$0$}; \node[above] at (b){$1$}; \node[right] at (c){$2$}; \node[below] at (o){$O$};
+\end{scope}
+\begin{scope}[shift={(6,0)}]
+\coordinate (a) at (-1.55,0); \coordinate (b) at (0,.85); \coordinate (c) at (0,-.85); \coordinate (o) at (1.55,0);
+\draw (a)--(b)--(o)--(c)--(a) (b)--(c);
+\foreach \n in {a,b,c}\node[interaction] at (\n){};
+\node[operator] at (o){}; \node[left] at (a){$0$}; \node[above] at (b){$1$}; \node[below] at (c){$2$}; \node[right] at (o){$O$};
+\end{scope}
+\end{tikzpicture}
+\caption{The fan (left) differentiates three letters of $O$ and the tadpole (right) differentiates two. A dot carries the interaction \eqref{eq:interaction}, a square the operator, and a line the propagator \eqref{eq:heat}. The edge orientations and the source signs in \eqref{eq:densities} are specified below.}\label{fig:two}
+\end{figure}
+
+Ground vertex $3$ at $O$. In the tadpole take the ordered edges
+$(0,1),(1,2),(1,3),(2,0),(3,2)$ with times $t_0,\ldots,t_4$.
+The source at vertex $v$ is $\lambda_v$, with $\lambda_3=-(\lambda_0+\lambda_1+\lambda_2)$. The three paths between vertices $1$ and $2$ have resistances $A=t_0+t_3$, $t_1$ and $C=t_2+t_4$. The spanning-tree polynomial is
+\begin{equation}\label{eq:U}
+ U=A t_1+A C+t_1 C .
+\end{equation}
+For an edge $e=(v,w)$, $u_e=u_v-u_w$ and $\bar z_e=\bar z_v-\bar z_w$. The scaled edge forms are
+\begin{equation}\label{eq:edgeforms}
+ t_e^{7/2}dY_e\wedge ds_e
+ =(t_e\,d\bar z_e-\bar z_e\,dt_e)
+   \wedge(t_e\,du_e-\tfrac{1}{2}u_e\,dt_e).
+\end{equation}
+Let $L$ be the grounded Laplacian, the incidence matrix with its grounded column removed, transposed and multiplied by the diagonal conductances $1/t_e$ and by the incidence matrix. The holomorphic Gaussian has antiholomorphic mean $L^{-1}\lambda$ and zero connected antiholomorphic covariance. The real covariance is $L^{-1}/2$. Moving the three leading holomorphic volumes into their vertex blocks has sign $(-1)^{2+4}=1$.
+
+Expand \eqref{eq:edgeforms} in vertex order, each $d\bar z_v$ immediately before $du_v$, followed by $dt_0,\ldots,dt_4$. In the cofactor omitting $dt_e$ there are two factors of $\bar z$ and two of $u$. Substitution of the two means and one covariance gives
+\begin{equation}\label{eq:cofactor}
+ -\frac{(-1)^e t_e}{8U}
+ \left(\prod_{j=0}^{4}t_j\right)^2
+ \lambda_0(\lambda_0+\lambda_1+\lambda_2),
+ \qquad 0\leq e\leq4 .
+\end{equation}
+This identity in all five times can be checked by the ten-row determinant of \eqref{eq:edgeforms}. The five cofactors and the coefficient of every monomial are supplied with the calculation. Multiplying by the Gaussian factor $1/[\pi (\prod_{j=0}^{4}t_j)^2 U^{3/2}]$ yields the position-space form. For the projective form $\omega=\iota_E(dt_0\wedge\cdots\wedge dt_4)$, contraction with $E$ replaces $dt_e$ by $t_e$. In the circuit convention $K$ of the graph kernels the two forms are
+\begin{equation}\label{eq:densities}
+ \Omega^{\rm GKW}=-\frac{\lambda_0(\lambda_0+\lambda_1+\lambda_2)}
+                    {8\pi U^{5/2}}\,\omega,\qquad
+ \Omega^{\rm htk}=\frac{\lambda_0(\lambda_0+\lambda_1+\lambda_2)}
+                    {2U^{5/2}}\,\omega .
+\end{equation}
+The ratio is $-1/(4\pi)$. With loop parameter $\pm\hbar/(2\pi i)$ in the ordered bracket and $K/\pi$ in the rational two-loop operator, this gives $N_2$ in \eqref{eq:normalization}. The sign here refers to the weight $e^{S_{\rm CDG}/\hbar}$ of the graph comparison, equivalently $e^{-S/\hbar}$ with $S=-S_{\rm CDG}$.
+
+\subsection{A finite integral for every holomorphic jet}
+The current $y_e$ is the voltage drop along $e$ divided by $t_e$, with net outgoing current $\lambda_v$ at each vertex. Each derivative on a contracted letter contributes $-y_e$ at the tail and $+y_e$ at the head. The numerator $U y_e$ is a sum over spanning trees containing $e$. Each tree contributes its oriented flow through $e$ times the product of the two omitted times. The flow is the total source on the tail side of the cut tree. This follows by expanding the grounded Laplacian solution by Cramer's rule.
+
+\begin{proposition}\label{prop:moment}
+Every finite two-loop current moment is $\pi$ times a polynomial with rational coefficients in the three independent sources. Its coefficients are finite products and sums of beta integrals.
+\end{proposition}
+\begin{proof}
+Fix the projective scale $t_1=1$. Write $t_0=Ax$, $t_3=A(1-x)$, $t_2=Cy$, $t_4=C(1-y)$, where $0<x,y<1$. The positive measure acquires the Jacobian $AC$. For a word of $m$ currents, expand the product of their $m$ tree numerators in the original times. A complementary edge pair uses two different paths. Consequently the powers $i$ and $j$ of $A$ and $C$ satisfy $0\leq i,j\leq m$ and $i+j\geq m$. The split factors integrate as $\int_0^1 x^p(1-x)^q\,dx=p!q!/(p+q+1)!$ for nonnegative integers $p,q$.
+
+For real $h,r,s$ satisfying $r+1<h$, $s+1<h$, and $r+s+2>h$ in the present nonnegative range, set $C=Av/(1+A)$. Euler's beta integral, with $\Gamma$ the gamma function, gives
+\begin{equation}\label{eq:beta}
+\begin{aligned}
+ \int_0^\infty\!\!\int_0^\infty
+ \frac{A^r C^s\,dC\,dA}{(A+C+AC)^h}
+ &=\int_0^\infty\frac{v^s\,dv}{(1+v)^h}
+   \int_0^\infty\frac{A^{r+s+1-h}\,dA}{(1+A)^{s+1}}\\
+ &=\frac{\Gamma(h-r-1)\Gamma(h-s-1)\Gamma(r+s+2-h)}{\Gamma(h)} .
+\end{aligned}
+\end{equation}
+Insert $r=1+i$, $s=1+j$, $h=m+5/2$. The three numerator arguments become $m-i+1/2$, $m-j+1/2$, and $i+j-m+3/2$. Each is a positive half-integer, so every monomial converges absolutely and its integral lies in $\pi\mathbb Q$. The $m=0$ integral is $2\pi/3$. Permuting the marked vertex or the edge order changes the oriented source prefactor according to \eqref{eq:densities} and preserves the calculation.
+\end{proof}
+The tadpole integral in the ordered position convention is therefore $-\lambda_0(\lambda_0+\lambda_1+\lambda_2)/12$. For the fan in lexicographic edge order the circuit kernel is $\pi\lambda_0\lambda_2/3$. As an independent check, series--parallel integration gives the same polynomials for all $6\binom{9}{5}=756$ labelled moments through degree four.
+
+\section{Wick contractions and a lifted class}\label{sec:wick}
+At two loops the ordered product has three copies of $I$ followed by $O$. Move the five contracted pairs to the front in edge order, assigning a minus sign for each interchange of odd letters. Pair by $\eta$ and leave the other fields in place. Each $\lambda_v$ differentiates the surviving fields at $v$. Dividing the labelled sum by $3!$ implements the exponential of the interaction. The reflection symmetry gives a factor $1/2$ for patterns on each rooted graph of Figure~\ref{fig:two}.
+
+The two orientations of the matter loop in the tadpole add. On two undifferentiated $B$ fields their contribution is
+\begin{equation}\label{eq:color}
+ \widehat Q_2^{\rm tad}(B_A B_B)
+ =\tfrac{1}{3} \operatorname{tr}_{V}\!\left(
+ \rho_A\rho_B\rho_C+\rho_B\rho_A\rho_C\right)\partial^2 c^C .
+\end{equation}
+The factor $1/3$ is the bare tadpole moment divided by $\pi$, after summing the two assignments of the input fields against the reflection. Dual representations contribute opposite symmetric cubic traces. For one abelian chiral field of charge $+1$, \eqref{eq:color} gives $\widehat Q_2(B^2)=2\partial^2c/3$.
+
+At zero level $Q_0 B=-\psi\phi$, $Q_0\phi=c\phi$, $Q_0\psi=-c\psi$ and $Q_0 c=0$. Acting on the following spin-three operator gives
+\begin{equation}\label{eq:cocycle}
+ O=-\tfrac{1}{2} B^2\partial c+B\partial\phi\,\psi,\qquad
+ Q_0O=-B\partial c\,\phi\psi+B\partial c\,\phi\psi=0 .
+\end{equation}
+In the first term the tadpole contracts both $B$ fields. In the second the fan contracts three letters and the derivative contributes a first current moment. The separate Wick coefficients are
+\begin{equation}\label{eq:abelian}
+\begin{aligned}
+ \widehat Q_2(B^2\partial c)&=-\tfrac{2}{3}\,\partial c\,\partial^2c,&
+ \widehat Q_2(B\partial\phi\,\psi)&=\tfrac{1}{6}\,\partial c\,\partial^2c,\\
+ \widehat Q_2 O&=\left(\tfrac{1}{3}+\tfrac{1}{6}\right)\partial c\,\partial^2c
+                 =\tfrac{1}{2}\,\partial c\,\partial^2c .
+\end{aligned}
+\end{equation}
+Set the matter jets to zero. All $Q_0$ boundaries then vanish in this abelian algebra, whereas both $-B^2\partial c/2$ and $\partial c\,\partial^2c$ survive. Equation~\eqref{eq:abelian} therefore pairs two nonzero classical classes. The coefficient in the physical supercharge is $\hbar^2/(32\pi^2)$.
+
+\section{The complete spin-five differential}\label{sec:cohomology}
+Take $\mathrm{GL}(2)$ with one defining chiral multiplet of $R$-charge $1/2$, zero superpotential and $k=0$. Use the four matrix units for the Lie algebra and the two defining basis vectors for matter. For the twisted spin $J$ and charge $R$, the integer weights $J_w=4J$ and $R_w=4R$ of a single jet of order $j$ are
+\begin{equation}\label{eq:weights}
+\begin{array}{c|rrrr}
+     &\partial^j c&\partial^j B&\partial^j\phi&\partial^j\psi\\ \hline
+ J_w &4j&4+4j&1+4j&3+4j\\
+ R_w &4&0&2&2
+\end{array}
+\end{equation}
+Keep every monomial of $J_w=20$ with weight zero for both diagonal Lie generators. This is the neutral Cartan subcomplex. Its differential includes the off-diagonal ghosts, gauge fields, and both matter colors. To see why this computes the full absolute cohomology, let $H$ be a constant diagonal Lie element and let $\iota_H$ differentiate the undifferentiated ghost in direction $H$. Equation~\eqref{eq:classical} gives $\{Q_0,\iota_H\}=\mathcal L_H$, the infinitesimal constant gauge transformation. On a space of nonzero weight $w$ choose $H$ with $w(H)\ne0$. The operator $\iota_H/w(H)$ contracts that space. The two-loop contractions preserve the Cartan weights. At zero level the number of $B$ and $\psi$ factors is preserved by $Q_0$ and decreases by two under $\widehat Q_2$.
+
+\begin{proposition}\label{prop:spin5}
+At spin five the induced two-loop map on the neutral Cartan subcomplex has total rank sixteen. The graded dimensions on its third page are those in Table~\ref{tab:ranks}.
+\end{proposition}
+\begin{table}[H]\centering
+\begin{tabular}{r r r r r r}
+\toprule
+ $R$ & cochains & rank $Q_0$ & $\dim H(Q_0)$ & outgoing rank $d_2$ & $\dim E_3$\\
+\midrule
+0 &70&70&0&0&0\\
+1 &716&641&5&3&2\\
+2 &2872&2216&15&4&8\\
+3 &6272&4045&11&1&6\\
+4 &8364&4313&6&3&2\\
+5 &7042&2714&15&4&8\\
+6 &3672&947&11&1&6\\
+7 &1100&152&1&0&0\\
+8 &158&6&0&0&0\\
+9 &6&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\caption{Outgoing ranks over the rationals at $J=5$. Subtracting the incoming and outgoing ranks of either differential gives the cohomology dimension in that degree, as in \eqref{eq:quotient}.}\label{tab:ranks}
+\end{table}
+\begin{proof}
+Enumerate commuting even jets with arbitrary multiplicity and odd jets with multiplicity zero or one. The bound \eqref{eq:weights} makes the enumeration finite, including the four odd undifferentiated ghosts. As a separate dimension count, attach to each letter the monomial $w$ recording its spin, charge and two Cartan weights. Take the coefficient of spin five and both Cartan weights zero in the product of $(1-w)^{-1}$ for even letters and $(1+w)$ for odd letters. This gives the ten cochain dimensions in Table~\ref{tab:ranks}.
+
+Apply \eqref{eq:classical} by the graded Leibniz rule and row-reduce the resulting columns over the rationals. In degree $R$, append a basis of cycles to the incoming boundary columns and retain the independent additions. This gives a representative for every class. The finite matrices give $Q_0^2=0$ on all $30\,272$ columns. For each representative apply the two- and three-letter Wick rules in Section~\ref{sec:wick}, including all its derivative assignments. Reduce the result modulo boundaries and retain a preimage of the discarded boundary. The resulting outgoing ranks are $3,4,1,3,4,1$ in successive degrees $1$ through $6$.
+
+The graded commutator of a derivation with a differential operator of order at most three again has order at most three. Here it vanishes on constants and single letters by the $B,\psi$ count. Graded Leibniz expansion reduces its action on every longer monomial to its action on submonomials of at most three letters. All $178$ pairs and $2\,248$ triples occurring in this space with at least two $B$ or $\psi$ factors give zero, with $1\,372$ nonzero opposite compositions. All other submonomials have too few such factors for the two-loop operator. This proves descent on the full complex. Matrix multiplication on its $64$ classical representatives gives $d_2^2=0$. Finally
+\begin{equation}\label{eq:quotient}
+ \dim E_3^R=\dim H^R(Q_0)-\operatorname{rank}d_2^{R-1}
+                         -\operatorname{rank}d_2^R,\qquad
+ \dim E_3=64-2\cdot16=32 .
+\end{equation}
+The full sparse columns, all representatives and their boundary preimages are included in the accompanying calculation.
+\end{proof}
+
+\subsection{A spin-five lift on the diagonal fields}\label{sec:detector}
+Write $c$ as its defining matrix and use the trace pairing for $B$, so that $B^i{}_j$ is the value of the dual field on the matrix unit $E_{ji}$. Two invariant odd cocycles of spin two and three are, respectively,
+\begin{equation}\label{eq:twofactors}
+\begin{aligned}
+ &-\operatorname{tr}(B\partial c)+\psi\,\partial\phi ,\\
+ &-\tfrac{1}{2}\operatorname{tr}(B^2\partial c)
+ +\psi B\partial\phi+
+ \tfrac{1}{2}\psi\bigl(\partial B-\partial\operatorname{tr}(B)\,\mathbf 1\bigr)\phi .
+\end{aligned}
+\end{equation}
+Here $\mathbf 1$ is the identity on the defining representation. Direct application of \eqref{eq:classical} annihilates each line. Let $O$ be their product in the displayed order. The two-loop images of the two factors are zero and $\tfrac{1}{2}\partial\operatorname{tr}(c)\,\partial^2\operatorname{tr}(c)$, respectively. Since the fan differentiates three letters, its action on the product requires contractions between both factors. Summing those contractions gives
+\begin{equation}\label{eq:relativearrow}
+ d_2[O]=
+ -\tfrac{1}{2}\Big[
+ \big(-\operatorname{tr}(B\partial c)+\psi\,\partial\phi\big)
+ \partial\operatorname{tr}(c)\,\partial^2\operatorname{tr}(c)\Big].
+\end{equation}
+The $124$ monomials in the full Wick image differ from this representative by the classical differential of an invariant polynomial. An explicit primitive, including its rational coefficients, accompanies the calculation.
+
+Set the matter and off-diagonal jets to zero. All classical boundaries vanish under this restriction at $k=0$, by \eqref{eq:classical}. Equation~\eqref{eq:relativearrow} restricts to
+\begin{equation}\label{eq:cartan}
+ \tfrac{1}{2}(B^1{}_1-B^2{}_2)
+ (\partial c^1{}_1)(\partial c^2{}_2)\,\partial^2\operatorname{tr}(c) .
+\end{equation}
+Choosing $B^1{}_1=-B^2{}_2$ leaves this polynomial nonzero. A representative built from the trace gauge jets alone would lose its linear $B$ term on that same restriction. The image couples the traceless diagonal $B$ to the trace of the second ghost jet. In the absolute complex, multiplication of the input by $\operatorname{tr}c$ gives the rank-one arrow at $R=3$, and multiplication in the order $(\operatorname{tr}c^3)(\operatorname{tr}c)$ gives the corresponding arrow at $R=6$. Direct Wick evaluation with both factors included fixes their signs.
+
+\subsection{Gauge invariance and the perturbative spectrum}\label{sec:relative}
+Remove the four undifferentiated ghosts, then take constant $\mathrm{GL}(2)$ invariants. Algebraically the first condition is $\iota_X O=0$ for each constant $X$, with $\iota_X$ defined as above. On the remaining neutral monomials the two diagonal generators already act by zero. Requiring the two off-diagonal matrix units to annihilate a polynomial imposes the rest of constant gauge invariance. The resulting relative spaces and differentials are given in Table~\ref{tab:relative}.
+\begin{table}[H]\centering
+\begin{tabular}{r r r r r r r}
+\toprule
+$R$ & neutral, no constant ghosts & invariant & rank $Q_0$ & $\dim H$ & rank $d_2$ & $\dim E_3$\\
+\midrule
+0&70&18&18&0&0&0\\
+1&472&115&92&5&3&2\\
+2&866&196&94&10&1&6\\
+3&584&125&30&1&0&0\\
+4&138&32&2&0&0&0\\
+5&6&2&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\caption{Relative complex of gauge-invariant spin-five operators. The third column is the simultaneous kernel of the two off-diagonal actions on the second column. The last column uses \eqref{eq:quotient}.}\label{tab:relative}
+\end{table}
+On all $2\,136$ neutral monomials without constant ghosts, the direct constant Lie actions agree with $\iota_X Q_0$. The $488$ invariant cochains are preserved by both $Q_0$ and $\widehat Q_2$ and their graded commutator vanishes on every column. At $R=1$ there is one two-loop pair starting at each of the dual-field counts $2,3,4$. At $R=2$ the remaining pair starts at count $3$, with the product in \eqref{eq:relativearrow} as source. In particular the spin-five differential on the physical sector is
+\begin{equation}\label{eq:relative}
+ \mathbb C^5\ \xrightarrow{\ \mathrm{rank}\ 3\ }\
+ \mathbb C^{10}\ \xrightarrow{\ \mathrm{rank}\ 1\ }\ \mathbb C ,
+ \qquad (\dim E_3^1,\dim E_3^2,\dim E_3^3)=(2,6,0).
+\end{equation}
+Absolute cohomology includes four multiples of the relative basis, by $1$, $\operatorname{tr}c$, $\operatorname{tr}(c^3)$ and their ordered product. The two odd generators have degrees one and three, respectively. Direct multiplication by the two odd traces and applying $\widehat Q_2$ agree with the graded signs in the quotient on every classical basis vector. Consequently multiplying the charge-counting polynomial $2x+6x^2$ by $(1+x)(1+x^3)$ reproduces the last column of Table~\ref{tab:ranks}. Here a coefficient of $x^R$ counts classes at charge $R$.
+
+\begin{proposition}\label{prop:collapse}
+At zero level and spin five, over formal Laurent series in the loop parameter $\hbar$, the perturbative cohomology has dimension eight in the relative complex and thirty-two in the absolute complex, with the gradings in Tables~\ref{tab:relative} and~\ref{tab:ranks}.
+\end{proposition}
+\begin{proof}
+At zero superpotential and level every interaction vertex contains exactly one dual field, $B$ or $\psi$, and every contracted edge consumes one. In a connected graph on $V$ vertices with $n$ loops there are $V+n-1$ edges. Without an operator insertion this exceeds the supply of dual fields for $n\geq2$. At one loop the real current has zero centered first moment. The classical interaction equation follows from the Jacobi identity and the representation identity in \eqref{eq:classical}. These exhaust the interaction anomaly in the ordered bracket of \cite[Secs.~4.1, 4.5, Eq.~(4.44)]{GKW}. Its quadratic identity therefore makes the interacting supercharge square to zero in this perturbative jet algebra.
+
+With one vertex marked by $O$, the other $V-1$ vertices supply $V-1$ dual fields. Thus the $n$-loop operator lowers the dual-field count by exactly $n$. Its color contractions are equivariant. To check preservation of positive ghost jets, consider an interaction vertex with a surviving field in any contributing positive-loop graph. Its valence is two, since the cubic vertex leaves one field. Removing a vertex of valence zero or one from a tight graph with $2V-3$ edges would exceed the bound $2(V-1)-3$ on its remaining vertices. If its holomorphic source vanishes, the two adjacent edges carry the same oriented current along their common series path. Redistributing their resistances at fixed sum leaves the cycle Gram matrix, whose entries are signed cycle overlaps weighted by the times, unchanged. The holomorphic cycle one-forms pair to zero with that redistribution as well, since on each cycle the two oriented current coefficients agree. The Gaussian real form is pulled back from the cycle Gram matrix. Consequently the projective top form annihilates this nonradial tangent and vanishes. Holomorphic current insertions multiply the same form. The integrated kernel therefore has a factor of the bivalent-vertex source. Its surviving field carries at least one holomorphic derivative. This proves that the full positive-loop differential preserves the relative complex.
+
+The finite reduction by dual-field count gives the largest surviving count on $E_3$ as three in both complexes. If $x$ is a homogeneous representative of such a survivor, write $\widehat Q_2 x=Q_0 w$ with $w$ of count two lower, taking $w=0$ when the image vanishes. Then $\widehat Q_2 w=0$, and orders four and higher annihilate both $x$ and $w$. Hence
+\begin{equation}\label{eq:lift}
+ Q(x-N_2 w)=0 .
+\end{equation}
+Conversely an induced differential at order $n$ lowers the count by $n$, since every intermediate inverse of $Q_0$ on boundaries preserves the count. After $d_2$, an even order of at least four has no possible source of sufficient count. All odd orders vanish, and fixed spin bounds the count. The filtered calculation therefore terminates. The archived absolute representatives include all thirty-two cochain corrections in \eqref{eq:lift}.
+
+Over the power-series ring $\mathbb C[[\hbar]]$ the incoming pairs also contribute torsion. To compute it, split off the classical unit pivots, then divide the remaining differential by $\hbar^2$ and split its unit pivots. Their number in each degree is the corresponding rank of $d_2$. The rest has zero rank over the Laurent field by the preceding argument, so its entries vanish in the power-series ring. Each removed two-loop pair therefore contributes $\mathbb C[[\hbar]]/(\hbar^2)$ in its target degree. In the relative complex the multiplicities are three at $R=2$ and one at $R=3$.
+\end{proof}
+
+\section{Classical Chern--Simons forms at spin five}\label{sec:levels}
+Every invariant symmetric form on $\mathfrak{gl}_2$ has the expression
+\begin{equation}\label{eq:level}
+ k(X,Y)=s_1\operatorname{tr}(XY)+s_2\operatorname{tr}(X)\operatorname{tr}(Y)
+\end{equation}
+for matrices $X,Y$ and scalars $s_1,s_2$. Indeed the center is orthogonal to the commutator algebra and the invariant form on $\mathfrak{sl}_2$ is unique up to scale. At spin five every nonzero form gives the same absolute classical graded dimensions as zero-level $E_3$. This includes forms with a kernel on either simple or central directions.
+
+\begin{proof}
+Write $D=Q_0(0)$ for the zero-level differential and $\delta=Q_0(k)-D$. Its extra term sends $B_A$ to $k_{AB}\partial c^B$ and vanishes on the other generators. The identities $D\delta+\delta D=\delta^2=0$ follow from the invariance of $k$ and the elementary action of $\delta$. Denote the number of $B$ and $\psi$ factors by $a$. Conjugation by multiplication by $v^a$, inverse on the left, sends $D+\delta$ to $D+v\delta$ for $v\ne0$.
+
+Split the zero-level vector space into boundaries, representatives of cohomology, and a complementary space $L$ on which $D$ is injective. Let $i$ include the representatives, $p$ project onto their coordinates and $h$ send $D l$ back to $l\in L$, vanishing on the other summands. Then $Dh+hD=1-ip$. The identities
+\begin{equation}\label{eq:transfer}
+ i_k=(1+h\delta)^{-1}i,\qquad
+ T=p\delta i_k,\qquad
+ (D+\delta)i_k=i_k T
+\end{equation}
+reduce the new differential to the $64$ classical representatives. Indeed $h$ preserves $a$ and $\delta$ lowers it. The geometric series for the inverse terminates. Applying $D+\delta$ to $i_k=i-h\delta i_k$ gives the last identity after multiplication by $1+h\delta$. The new vectors $(D+\delta)L$, $i_kH(D)$ and $L$ are triangular in $a$ with the original basis on the diagonal. The first and last sets therefore form contractible pairs at every level.
+
+For $s_1\ne0$ take $s_1=1$ and $t=s_2/s_1$. Each entry of $T$ lowering $a$ by $j$ is a polynomial of degree at most $j$ in $t$. Here $j\leq4$, so five rational evaluations at $t=0,1,2,3,4$ recover every coefficient. Over $\mathbb Q[t]$, the six nonzero matrices in degrees $R=1,\ldots,6$ have respectively $3,4,1,3,4,1$ nonzero Smith factors, all equal to $1$. Smith factors are the diagonal entries after invertible polynomial row and column operations. Consequently the ranks hold at every value of $t$. For example, two entries in the last nonzero degree generate the unit ideal:
+\begin{equation}\label{eq:bezout}
+ 3\frac{(2t+1)^2}{3}
+ +\frac{3(t+1)}{2}\left(-\frac{8t}{3}\right)=1 .
+\end{equation}
+The other degrees likewise admit polynomial combinations of maximal minors equal to one. The complete matrices and the minor identities accompany the calculation.
+
+At $s_1=0$, take $s_2=1$. Direct rational elimination of the full Wick differential gives its outgoing ranks in successive degrees $R=0,\ldots,9$:
+\begin{equation}\label{eq:levelranks}
+ (70,644,2220,4046,4316,2718,948,152,6,0).
+\end{equation}
+These give $(0,2,8,6,2,8,6,0,0,0)$ classes degree by degree, just as on the finite chart.
+\end{proof}
+For the relative comparison, multiply a relative cochain by each of the four ghost factors in Section~\ref{sec:relative}. All four factors are $Q_0(k)$-closed and $Q_0(k)$ is a derivation, so this is a chain map from four shifted copies of the relative complex. Filter by dual-field count. The associated graded differential is $D$, where the four products of each of the sixteen relative classes give a full independent absolute basis. A chain map inducing an isomorphism here is a quasi-isomorphism on the full finite filtration, by induction on its filtration steps. Dividing the absolute graded dimension by $(1+x)(1+x^3)$ therefore gives
+\begin{equation}\label{eq:levelphysical}
+ \sum_{\substack{0\leq R\leq5\\\mathrm{charges}}}
+       x^R\dim H^R_{\rm rel}(Q_0(k))=
+ \begin{cases}
+ 5x+10x^2+x^3,&(s_1,s_2)=(0,0),\\
+ 2x+6x^2,&(s_1,s_2)\ne(0,0).
+ \end{cases}
+\end{equation}
+The equalities concern dimensions at this spin. Changing the form on the center or on the traceless ideal can change the classical differential while preserving this entire spectrum.
+
+\section{The four-loop consistency condition}
+At fourth order the square in \eqref{eq:normalization} contains $\widehat Q_2^2$ and the anticommutator of $Q_0$ with $\widehat Q_4$. With cubic interactions at zero level, the undifferentiated input receives a fan and a five-cycle tadpole as in Figure~\ref{fig:four}.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.92,interaction/.style={circle,fill=black,inner sep=1.7pt},operator/.style={rectangle,fill=white,draw,thick,inner sep=2.7pt},line width=.65pt]
+\begin{scope}
+\foreach \k/\x/\y in {0/-1.8/0,1/-1.1/.84,2/0/1.12,3/1.1/.84,4/1.8/0}
+{\coordinate (p\k) at (\x,\y);\node[interaction] at (p\k){};\node[above] at (p\k){\scriptsize $\k$};}
+\coordinate (o) at (0,-.68); \draw (p0)--(p1)--(p2)--(p3)--(p4);
+\foreach \k in {0,...,4}\draw (o)--(p\k);
+\node[operator] at (o){};\node[below] at (o){$O$};
+\end{scope}
+\begin{scope}[shift={(6,0)}]
+\foreach \k/\ang in {0/90,1/162,2/234,3/306,4/18}
+{\coordinate (p\k) at (\ang:1.25); \node[interaction] at (p\k){};\node at (\ang:1.57){\scriptsize $\k$};}
+\coordinate (o) at (0,0); \draw (p0)--(p1)--(p2)--(p3)--(p4)--(p0);
+\foreach \k in {1,...,4}\draw (o)--(p\k);
+\node[operator] at (o){};\node[above] at (o){$O$};
+\end{scope}
+\end{tikzpicture}
+\caption{Four-loop rooted contractions. Each line contributes \eqref{eq:heat}. On the fan the uncontracted interaction fields carry the endpoint sources, and on the tadpole the surviving field is at vertex $0$. Their bare kernels enter \eqref{eq:fourkernels}.}\label{fig:four}
+\end{figure}
+Let $a,b$ be the endpoint sources on the fan and $\lambda_0$ the source on the five-cycle, balanced by $-\lambda_0$ at $O$. The circuit integrals are
+\begin{equation}\label{eq:fourkernels}
+ K_{\rm fan(4)}=\frac{\pi^2 a^2 b^2}{180},\qquad
+ K_{(5,0)}=\frac{\pi^2\lambda_0^4}{630}.
+\end{equation}
+For the tadpole the nine times belong to edges $(0,1)$, $(0,4)$, $(1,2)$, $(1,5)$, $(2,3)$, $(2,5)$, $(3,4)$, $(3,5)$ and $(4,5)$, with $O=5$. In the chart omitting the last time differential, select four of the other eight edges for the real Gaussian, leaving four holomorphic currents. The two cycle minors vanish except for sixteen partitions. On the real edges $i,j,k,l$, Wick contraction gives the three pairings $(ij)(kl),(ik)(jl),(il)(jk)$. Summing the three pairings with the signed minors and the four current numerators gives a polynomial divisible by $4t_8 U^3$. The remaining polynomial has $55$ terms and the projective density $D$ has denominator $U^{9/2}$. Here $U$ is the spanning-tree polynomial of the nine-edge graph.
+
+For $\lambda_0=1$, integration of the four currents directed into the root gives
+\begin{equation}\label{eq:moments}
+\begin{aligned}
+ \int D\,(y_{15},y_{25},y_{35},y_{45})
+ &=\frac{\pi^2}{18900}(8,7,7,8),\\
+ \left(\int D\,y_{i5}y_{j5}\right)_{1\leq i,j\leq4}
+ &=\frac{\pi^2}{2910600}
+ \begin{pmatrix}
+ 470&246&243&273\\246&370&219&243\\
+ 243&219&370&246\\273&243&246&470
+ \end{pmatrix}.
+\end{aligned}
+\end{equation}
+Each additional current inserts its tree numerator and increases the pole order by one. The three denominators have powers $9/2,11/2,13/2$. The $6\,089$ scalar periods entering all nine edges reduce to the bare value, nine first moments and forty-five second moments. For example the first row of the matrix sums to $1232\pi^2/2910600=8\pi^2/18900$, since the four incoming currents sum to one. At general source the first and second lines acquire factors $\lambda_0^5$ and $\lambda_0^6$.
+
+An independent normalization check uses $40$ undifferentiated $B^4 X$ inputs in $\mathrm{GL}(2)$, where $X$ is the fifth elementary field. Give the fan its magnitude in \eqref{eq:fourkernels} and give the tadpole unit rational kernel $\lambda_0^4$. Call the resulting operators $\widehat Q_4^{\rm fan}$ and $\widehat T_{5,0}$. The $270$ component equations for the two unknown coefficients $u,v$ have the unique solution
+\begin{equation}\label{eq:fourward}
+ \widehat Q_2^{\,2}+u\{Q_0,\widehat Q_4^{\rm fan}\}
+      +v\{Q_0,\widehat T_{5,0}\}=0,\qquad
+ (u,v)=(1,1/630).
+\end{equation}
+This fixes the sign in $N_4$ and agrees with the direct tadpole integral. At spin five the degree bound in Proposition~\ref{prop:collapse} excludes a four-loop differential on the surviving classes. Equation~\eqref{eq:fourward} checks the four-loop action on cochains before passage to cohomology.
+
+\begin{thebibliography}{9}
+\bibitem{CDG} K.~Costello, T.~Dimofte and D.~Gaiotto,
+\emph{Boundary Chiral Algebras and Holomorphic Twists},
+\href{https://arxiv.org/abs/2005.00083}{arXiv:2005.00083} (2020).
+\bibitem{GKW} D.~Gaiotto, J.~Kulp and J.~Wu,
+\emph{Higher Operations in Perturbation Theory},
+JHEP \textbf{05} (2025) 230,
+\href{https://arxiv.org/abs/2403.13049}{arXiv:2403.13049}.
+\end{thebibliography}
+\end{document}
