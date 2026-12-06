@@ -3,7 +3,7 @@
 The K5 table format is [powers, kind, value], unlike per5's [powers, value].
 This module never constructs a table, runs a solver, or substitutes zero for
 an unavailable or divergent period.  Its default files are the tracked
-``k5/tables/K5_q{3,...,8}.json`` certificates.
+``k5/tables/K5_q*.json`` certificates, including the partial level-nine table.
 """
 from collections import Counter
 from fractions import Fraction
@@ -182,6 +182,9 @@ def _table(q, directory):
     provenance = dict(q=q, file=str(path), sha256=hashlib.sha256(data).hexdigest(),
                       orbits=len(values), kinds=dict(sorted(kinds.items())),
                       index="exact weighted vertex signatures")
+    if "coverage" in raw:
+        provenance["coverage"] = raw["coverage"]
+        provenance["region"] = raw["region"]
     return values, provenance
 
 

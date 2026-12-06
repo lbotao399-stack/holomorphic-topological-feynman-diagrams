@@ -7,7 +7,7 @@ Hook `lower` (this file) for the remaining 2-connected simple graphs:
   2-vertex cut {u,v}, sides A, B:  I(G) = Gamma(q) I(A+e_uv(s_B)) I(B+e_uv(s_A)) / (Gamma(s_A) Gamma(s_B)),
         s_X = sum_X a - q h(X)                                   (2-sum factorization)
   K5-e (triangular bipyramid) = planar dual of the prism:  I_q(K5-e; a) = I_q(prism; q - a o pi)
-  K5: read-only q=3..8 tables via ../period-dispatch/k5_bridge.py (six-loop core)
+  K5: read-only q=3..8 tables and partial q=9 table via ../period-dispatch/k5_bridge.py
   prism, K33: tables (fiveloop/tables, assembly/tables, cores/tables; built with msys if absent)
   five-loop cores Z5, K33+e, V7_*, V8_*: tables built here (build5.py) when present.
 Values: dict label -> Fraction, labels '1', 'z3', 'z5', 'z7', products 'z3*z3', ...
@@ -241,7 +241,7 @@ def k5e_dual(edges, pw, q):
     return value(list(PRISM), ppw, q)
 
 
-def _k5_bridge_value(edges, pw, q):
+def _k5_bridge_value(edges, pw, q, *, partial=False):
     bridge_path = os.path.abspath(os.path.join(HERE, '..', 'period-dispatch'))
     if bridge_path not in sys.path:
         sys.path.insert(0, bridge_path)
@@ -251,7 +251,7 @@ def _k5_bridge_value(edges, pw, q):
     except K5NotConvergent:
         return None
     except K5Unavailable as error:
-        if STRICT[0]:
+        if STRICT[0] and not partial:
             raise UnknownCore(str(error)) from error
         return None
 
@@ -264,8 +264,10 @@ def _is_k5(edges):
 def lower(edges, pw, q):
     """hook for msys.classify: value of a reduced (2-connected, simple, min degree 3, no wheel) graph"""
     edges = [tuple(e) for e in edges]
-    if q in (3, 4, 5, 6, 7, 8) and _is_k5(edges):
-        return _k5_bridge_value(edges, pw, q)
+    if q in (3, 4, 5, 6, 7, 8, 9) and _is_k5(edges):
+        result = _k5_bridge_value(edges, pw, q, partial=(q == 9))
+        if q != 9 or result is not None:
+            return result
     cut = two_cut(edges)
     if cut is not None:
         u, v, side = cut

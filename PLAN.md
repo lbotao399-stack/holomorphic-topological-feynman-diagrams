@@ -11,6 +11,8 @@ Status tags on every statement:
 - **[drv]** derived here by counting; no independent check yet.
 - **[open]** not established.
 
+**6 December 2026 [chk].** The [complete five-vertex boundary reduction](explore/circuit-general/k5-boundary/README.md) reduces every convergent positive-integer input to two planar three-loop cuts. Two direct finite parts resolve the previous termwise obstructions. The public scalar table contains 1,874 level-nine orbits. The stronger all-level span of three constants remains open.
+
 ## 1. Admission rule
 
 A problem is admitted when
