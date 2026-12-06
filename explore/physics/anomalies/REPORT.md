@@ -126,7 +126,7 @@ hCS weights vanish on central legs [src anomaly-structure (b2)], so reachable cl
 - The only realization found is g⊗Λ[θ_1,θ_2]: the handle element is 0, so W_Γ = 0 for n ≥ 1 [drv; src six-d-Q3 §1].
 - Str_ad x^4 ≢ 0 for gl(m|n), psl, osp and D(2,1;α) [drv].
 
-**(b) Pure hCS (T_1 ≠ 0).** Direct integration at all five inequivalent two-loop roots gives $Q_2O_1=-Q_0O_3$ for the general linear and orthogonal families. Both sides are nonzero on the $\mathfrak{sl}_2$ and $\mathfrak{so}_8$ five-wave probes. Thus $O_3$ on these probes fails to be a classical cocycle. [Exact insertion and independent matrix contractions](q2-insertion/README.md)
+**(b) Pure hCS (T_1 ≠ 0).** Direct integration at all five inequivalent two-loop roots gives $Q_2O_1=-Q_0O_3$ for every finite-dimensional metric Lie algebra in characteristic zero. The universal quartic reduces to two graph colors. For example, $T_3=-C_A^2 T_1/432000$ for $E_8$, where $C_A$ is the adjoint quadratic index in the supplied form. Both sides are nonzero on the $\mathfrak{sl}_2$ and $\mathfrak{so}_8$ five-wave probes. Thus $O_3$ on these probes fails to be a classical cocycle. [Exact insertion and independent matrix contractions](q2-insertion/README.md)
 
 **(c) Green–Schwarz mechanism (type I KS).** In the open-string sector:
 $$T_1^{\rm irr}=0\Rightarrow T_3^{\rm irr}=0:\ \ so(N)\propto(N-8)(N-5)(N+4),\ \ sl(t)\propto t(t^2-6),\ \ so8:\ \mathrm{tr}x^4,\mathrm{Pf}\to0\quad[\mathrm{chk}]$$
@@ -169,7 +169,7 @@ The orientation rule of anomaly-structure (c3) agrees with the nilpotency-fixed 
 
 ## 9. Not done / failed
 
-- The direct insertion and Ward identity are checked in the general linear and orthogonal families. A formal computation for other color families remains open. [Replay](q2-insertion/README.md)
+- The pure gauge insertion is complete for arbitrary metric Lie algebras. Closed-field exchanges still enter the coupled theory. [Universal Jacobi reduction and exceptional quartics](q2-insertion/README.md#universal-color-identity)
 - Three-loop KS-exchange graphs; the full class of the GS-cancelled theories [open].
 - Secondary targets (KS on C^3, twistor type I) were not attempted.
 - so(N) with N ≥ 10 and the so8, prism-core and K33-core four-loop alternations were stopped: the int64 einsum takes about 4 s per contraction. The all-rank three-loop orthogonal contraction is now available in the [nine-graph replay](q2-insertion/orthogonal.json).
