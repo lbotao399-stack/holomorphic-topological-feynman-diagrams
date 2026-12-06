@@ -148,7 +148,7 @@ $$I^\star_N={\rm jump}(\theta P^N)=\tfrac12I_N+I_{N+1}=2^{-N}\quad (N\le6),\qqua
 
 ## 6. Stretch (b): Poisson sigma model on the upper half plane, heat-kernel gauge with images
 
-Option (a), 4d Chern–Simons, was not done.
+Option (a) is evaluated for straight Wilson lines at separated spectral parameters in the [four-dimensional Chern–Simons crossing calculation](../../line-defects/4d-cs-crossing/README.md).
 
 $$\frac{d\phi(p,h)}{2\pi}=\int_0^\infty dt\,\big[\psi(h-p;t)-\psi(h-\bar p;t)\big],\quad \psi(Z;t)=\frac{e^{-|Z|^2/t}}{2\pi t^2}(Z^1dZ^2-Z^2dZ^1),\quad \phi(p,h)=\arg(h-p)-\arg(h-\bar p)$$
 [drv; $\phi$: src BK Def. 1 / Kontsevich §6.2; images: src GKW l.2394–2397, sign $-$ at the tail]
@@ -176,7 +176,7 @@ Wedge (tree): $J_\tau=\frac{(t_Lt_R)^{-1/2}}{2\pi^{3/2}R^{3/2}}e^{-1/R}$ with $R
 
 ## 7. Not done, open, suggested edits elsewhere
 
-- [open] Option (a), 4d CS with two Wilson lines. In task 4, the weights other than the wedge and the product graph come from floating-point quadrature, not exact arithmetic.
+- [chk] The [two-line crossing](../../line-defects/4d-cs-crossing/README.md) includes the two ordered exchanges and all connected graphs through second order in the stated prescription. [open] Higher nonabelian orders and analytic evaluation of the other Poisson sigma model weights in §6.
 - [open] The holomorphic factor $\rho_\Gamma[\lambda;z]$ of GKW (3.52) was not compared with $U^{-1}\prod_r\psi_r$; only $\alpha_\Gamma$ is fixed.
 - [open] The star–triangle move at $\kappa=0$ has no top-form local factor, so there is no local proof of §3 for star–triangle-reducible non-SP graphs; 3.2 and 3.3 cover them.
 - [open] Graph enumeration: $D=4$, $n=4$ and $n\ge5$ were not enumerated; the skeleton enumerator handles at most 6 skeleton vertices.

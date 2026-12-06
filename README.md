@@ -8,7 +8,7 @@ Starting point: Li–Liu–Chang, *Holomorphic Feynman diagrams in four dimensio
 
 Status tags in all reports: [chk] exact check (script and log in the folder), [drv] derived, [src] taken from a source, [open]. Nothing here is peer-reviewed.
 
-**Recorded score: 80 / 100.** The [existing rubric and change log](SCORE.md) assign the latest five points to completed calculations, exact algorithms and checked identities. No new article points are included. Defects, the remaining five-loop cases and unrestricted all-pole K5 numerical closure remain open.
+**Recorded research score: 80.5 / 100.** The latest half point is for the straight Wilson-line crossing in four-dimensional Chern–Simons theory. The remaining five-loop cases, general defect kernels and unrestricted all-pole K5 reduction are open. [Research rubric and change log](SCORE.md)
 
 ## Most important results
 
@@ -18,6 +18,8 @@ Status tags in all reports: [chk] exact check (script and log in the folder), [d
 - **5d Chern–Simons companion lecture monograph & 50-graph atlas:** [Five-Dimensional Holomorphic–Topological Chern–Simons Lecture Monograph](notes/5d-cs-lecture-monograph/README.md) — [PDF](notes/5d-cs-lecture-monograph/fived_cs_monograph.pdf) · [LaTeX](notes/5d-cs-lecture-monograph/fived_cs_monograph.tex) · [50-Graph Atlas](notes/5d-cs-lecture-monograph/atlas_50_graphs.tex).
 
 ### New exact calculations and evaluator
+
+- **Two Wilson lines in four-dimensional Chern–Simons theory.** For separated lines crossing at angle $\theta$, the two order-$\hbar^2$ exchange weights are $(\pi-\theta)/(2\pi z^2)$ and $\theta/(2\pi z^2)$, where $z$ is the spectral separation. The calculation also gives the single exchange at arbitrary topological Fourier momentum and the abelian crossing to all orders. [Derivation and replay](explore/line-defects/4d-cs-crossing/README.md)
 
 - **Complete topological four-loop cores:** [Prism and K33](explore/circuit-general/topological-completion/README.md), with all five independent original sources and all nine original first currents. The 5,054 new half-integer scalar periods satisfy all 55,074 original relation rows and 785 independent dimension-shift identities. The bare K33 kernel vanishes identically while its first-current kernels are nonzero. Absolute convergence is checked before any symmetry cancellation.
 - **Five-loop kernels in three holomorphic dimensions:** [92 complete supported-source bare polynomials and 37 complete current tensors](explore/circuit-general/five-loop-completion/README.md), including 89 new non-series-parallel bare results, all 592 original current vectors and 1,776 source coefficients. Exact answers include a nonzero zeta(3)-squared contribution. The unresolved indices remain explicit.
