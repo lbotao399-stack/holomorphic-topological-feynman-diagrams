@@ -1,4 +1,4 @@
-"""Compiled exact sampling after interval-chain integration.
+"""Compiled exact sampling after integration over every series-chain simplex.
 
 ``CoreSampler(reduction).samples(points, prime)`` takes rows of CORE
 CONDUCTANCES, in ``reduction.chains`` order, and returns the reciprocal
@@ -8,10 +8,11 @@ series-integrated bare numerator
       * integral_chain_fractions D(t(R=1/g, x)) dx.
 
 There is NO series-coordinate Jacobian in this numerator. A gauge coordinate
-need not equal one. All original sources are retained. T=0, n<=6, and chains
-of length one or two are supported. Every interval has degree at most n-1;
-the Gauss rule therefore needs ceil(n/2) nodes, exactly in a splitting prime
-field. Six loops with three interval chains need 27 determinant evaluations
+need not equal one. All original sources are retained. At T=0 and n<=6 each
+chain has total fraction degree at most n-1. Intervals use ceil(n/2) Gauss
+nodes in a splitting prime field. Longer chains use the rational simplex
+rule in htk.dirichlet, with the ordinary simplex volume.
+Six loops with three interval chains need 27 determinant evaluations
 per core point. The core solve and affine determinant coefficients are reused
 at these nodes; determinant pivots are batch-inverted.
 
@@ -22,10 +23,11 @@ raises on singular modular core points or bad coefficient denominators.
 import ctypes
 from fractions import Fraction
 import hashlib
-from itertools import product
+from itertools import accumulate, product
 from numbers import Rational
 from pathlib import Path
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -37,6 +39,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "code"))
 from htk.series import SeriesReduction
+from htk.dirichlet import simplex_rule
 
 __all__ = ["CoreSampler", "SingularSampleError", "splitting_prime"]
 
@@ -100,8 +103,12 @@ def _library():
     target = Path(tempfile.gettempdir()) / ("htk-core-sample-" + digest + ".so")
     if not target.exists():
         temporary = target.with_name(target.name + "." + str(os.getpid()) + ".tmp")
-        subprocess.run(["g++", "-O3", "-std=c++17", "-fPIC", "-shared", "-fopenmp",
-                        str(source), "-o", str(temporary)], check=True, capture_output=True, text=True)
+        compiler = os.environ.get("CXX") or shutil.which("g++-15") or "g++"
+        flags = [compiler, "-O3", "-std=c++17", "-fPIC", "-shared"]
+        if "clang" not in subprocess.check_output([compiler, "--version"], text=True).lower():
+            flags.append("-fopenmp")
+        subprocess.run(flags + [str(source), "-o", str(temporary)], check=True,
+                       capture_output=True, text=True)
         os.replace(temporary, target)
     library = ctypes.CDLL(str(target))
     i64_pointer = ctypes.POINTER(ctypes.c_int64)
@@ -127,26 +134,32 @@ class CoreSampler:
         if not isinstance(reduction, SeriesReduction):
             raise TypeError("reduction must be a SeriesReduction")
         if not 1 <= reduction.n <= 6:
-            raise ValueError("compiled interval sampler currently supports loops 1 through 6")
-        if any(chain.length not in (1, 2) for chain in reduction.chains):
-            raise ValueError("compiled interval sampler requires every chain to have length one or two")
+            raise ValueError("compiled chain sampler currently supports loops 1 through 6")
         if not isinstance(threads, int) or threads < 1:
             raise ValueError("threads must be a positive integer")
         if not isinstance(max_nodes, int) or max_nodes < 1:
             raise ValueError("max_nodes must be a positive integer")
         self.reduction = reduction
         self.threads = threads
-        self.block_chains = tuple(i for i, chain in enumerate(reduction.chains) if chain.length == 2)
+        self.interiors = tuple((i, v) for i, chain in enumerate(reduction.chains)
+                               for v in chain.vertices[1:-1])
+        self.block_chains = tuple(i for i, _ in self.interiors)
+        self.dimensions = tuple(chain.length-1 for chain in reduction.chains if chain.length > 1)
+        self.has_intervals = 1 in self.dimensions
         self.gauss_order = (reduction.n + 1) // 2
-        self.node_count = self.gauss_order ** len(self.block_chains)
-        if self.node_count > max_nodes:
-            raise ValueError("tensor Gauss rule exceeds max_nodes")
+        self.simplex_rules = {d: simplex_rule(d, reduction.n-1, max_nodes=max_nodes)
+                              for d in set(self.dimensions) if d > 1}
+        self.node_count = 1
+        for d in self.dimensions:
+            self.node_count *= self.gauss_order if d == 1 else len(self.simplex_rules[d])
+            if self.node_count > max_nodes:
+                raise ValueError("tensor cubature rule exceeds max_nodes")
         self._cache = {}
 
     def _data(self, prime):
         if prime in self._cache:
             return self._cache[prime]
-        if not splitting_prime(prime, self.reduction.n if self.block_chains else 1):
+        if not splitting_prime(prime, self.reduction.n if self.has_intervals else 1):
             raise ValueError("need a prime 5 < p < 2**31 over which the Gauss rule splits")
         reduction = self.reduction
         H, n, m, dimension = reduction.H, reduction.n, len(reduction.chains), reduction.determinant_size
@@ -157,16 +170,20 @@ class CoreSampler:
         cycles = array(value for column in reduction.core_cycles for value in column)
         last_flow = array(chain.signs[-1] * reduction.y0[chain.edges[-1]][i]
                           for chain in reduction.chains for i in range(H))
-        source = array(reduction.full_sources[reduction.chains[c].vertices[1]][i]
-                       for c in self.block_chains for i in range(H))
+        source = array(reduction.full_sources[v][i] for _, v in self.interiors for i in range(H))
         lift = array(sum(reduction.elimination_rows[row][i * n + r]
                          * reduction.core_cycles[c][r] for r in range(n))
                      for c in range(m) for row in range(dimension) for i in range(H))
         factor = _mod(reduction.determinant_factor, prime)
-        gauss = _gauss(n if self.block_chains else 1, prime)
+        rules = {}
+        if self.has_intervals:
+            rules[1] = [((x,), w) for x,w in _gauss(n, prime)]
+        for d, rule in self.simplex_rules.items():
+            rules[d] = [(tuple(_mod(x, prime) for x in accumulate(block[0][:-1])), _mod(w, prime))
+                        for block,w in rule.nodes]
         node_rows, node_weights = [], []
-        for entries in product(gauss, repeat=len(self.block_chains)):
-            node_rows.extend(entry[0] for entry in entries)
+        for entries in product(*(rules[d] for d in self.dimensions)):
+            node_rows.extend(x for point, _ in entries for x in point)
             weight = 1
             for _, part in entries:
                 weight = weight * part % prime
@@ -188,7 +205,7 @@ class CoreSampler:
         if not isinstance(prime, (int, np.integer)):
             raise TypeError("prime must be an integer")
         prime = int(prime)
-        if not splitting_prime(prime, self.reduction.n if self.block_chains else 1):
+        if not splitting_prime(prime, self.reduction.n if self.has_intervals else 1):
             raise ValueError("need a prime 5 < p < 2**31 over which the Gauss rule splits")
         raw = np.asarray(points)
         if raw.ndim != 2 or raw.shape[1] != len(self.reduction.chains):

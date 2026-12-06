@@ -125,10 +125,21 @@ class CoreSamplerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sampler.samples([[0] + good[1:]], 2147483629)
         with self.assertRaises(ValueError):
-            CoreSampler(SeriesReduction(theta(1, 3, 3)[0], [[1, 2, 3]] * 5))
-        with self.assertRaises(ValueError):
             CoreSampler(SeriesReduction(fan(7), [[1, 2]] * (fan(7).nv - 1)))
         self.assertEqual(sampler.samples(np.empty((0, len(good)), dtype=np.int64), 2147483629).shape, (0,))
+
+    def test_triangle_and_longer_chain_simplices(self):
+        for graph in (theta(1, 3, 3)[0], theta(2, 3, 4)[0]):
+            h = (graph.ne-1)//graph.loops
+            reduction = SeriesReduction(graph, rational_sources(graph, h, 811))
+            self.assertFalse(reduction.zero)
+            point = [F(3, 2), 2, F(5, 3)]
+            expected = rational_reciprocal(reduction, point)
+            sampler = CoreSampler(reduction)
+            # Gauss order one needs no square root. Both the ordered prefixes
+            # and the simplex volumes enter the independent rational control.
+            for prime in (101, 103):
+                self.assertEqual(int(sampler.samples([point], prime)[0]), _mod(expected, prime))
 
     def test_rational_denominator_and_zero_sources(self):
         prime = 2147483629

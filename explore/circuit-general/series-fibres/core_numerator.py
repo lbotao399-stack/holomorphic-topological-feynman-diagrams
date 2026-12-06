@@ -6,7 +6,7 @@ after clearing the proved Dirichlet denominator.  The Chinese remainder
 modulus must exceed twice a proved coefficient bound; stabilization is not
 used as a certificate.
 
-The compiled sampler currently supports bare T=0 kernels with interval
+The compiled sampler supports bare T=0 kernels with series-chain simplex
 fibres and at most six loops.  The graph, every source, and its orientations
 are supplied explicitly.  Missing period data raises an error.
 """
@@ -83,7 +83,7 @@ def _fingerprint(reduction, plan):
     files = [HERE / name for name in ("core_numerator.py", "core_sample.py", "core_sample.cpp", "reciprocal.py")]
     files.append(HERE.parent / "assembly" / "numerator.py")
     files.extend(ROOT / "code" / "htk" / name for name in
-                 ("series.py", "treeflow.py", "graph.py", "linalg.py", "brute.py"))
+                 ("series.py", "dirichlet.py", "treeflow.py", "graph.py", "linalg.py", "brute.py"))
     payload = dict(version=1, vertices=reduction.G.nv, edges=reduction.G.edges,
                    sources=[[str(x) for x in row] for row in reduction.full_sources],
                    gauge=plan.gauge, points=plan.lower_set.M,

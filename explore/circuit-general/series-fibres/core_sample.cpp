@@ -44,8 +44,9 @@ extern "C" int htk_core_samples(
     const int components = (blocks + 1) * H;
     const int width = n + components;
     const std::size_t square = std::size_t(dimension) * dimension;
-    std::vector<int> chain_block(m, -1);
-    for (int b = 0; b < blocks; ++b) chain_block[block_chains[b]] = b;
+    // Each internal vertex contributes a distinct prefix fraction of its chain.
+    std::vector<std::vector<int>> chain_blocks(m);
+    for (int b = 0; b < blocks; ++b) chain_blocks[block_chains[b]].push_back(b);
 
     #pragma omp parallel num_threads(threads)
     {
@@ -87,8 +88,7 @@ extern "C" int htk_core_samples(
                     for (int i = 0; i < H; ++i)
                         augmented[r * width + n + i] = sub(augmented[r * width + n + i],
                             mul(factor, last_flow[c * H + i], prime), prime);
-                    int b = chain_block[c];
-                    if (b >= 0)
+                    for (int b : chain_blocks[c])
                         for (int i = 0; i < H; ++i)
                             augmented[r * width + n + (b + 1) * H + i] =
                                 mul(factor, interior_sources[b * H + i], prime);
@@ -127,7 +127,7 @@ extern "C" int htk_core_samples(
                         for (int r = 0; r < n; ++r)
                             value = add(value, mul(cycles[c * n + r],
                                 augmented[r * width + n + k * H + i], prime), prime);
-                        if (k && chain_block[c] == k - 1)
+                        if (k && block_chains[k - 1] == c)
                             value = sub(value, interior_sources[(k - 1) * H + i], prime);
                         means[c * components + k * H + i] = value;
                     }
