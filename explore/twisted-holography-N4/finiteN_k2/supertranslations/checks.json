@@ -1,0 +1,277 @@
+{
+  "boundary": [
+    {
+      "directions": [],
+      "weight": [
+        4,
+        4,
+        4
+      ],
+      "component_terms": 81,
+      "scalar_free_terms": 0
+    },
+    {
+      "directions": [
+        1
+      ],
+      "weight": [
+        5,
+        4,
+        4
+      ],
+      "component_terms": 159,
+      "scalar_free_terms": 0
+    },
+    {
+      "directions": [
+        2
+      ],
+      "weight": [
+        4,
+        5,
+        4
+      ],
+      "component_terms": 159,
+      "scalar_free_terms": 0
+    },
+    {
+      "directions": [
+        3
+      ],
+      "weight": [
+        4,
+        4,
+        5
+      ],
+      "component_terms": 159,
+      "scalar_free_terms": 0
+    },
+    {
+      "directions": [
+        1,
+        2
+      ],
+      "weight": [
+        5,
+        5,
+        4
+      ],
+      "component_terms": 272,
+      "scalar_free_terms": 3
+    },
+    {
+      "directions": [
+        1,
+        3
+      ],
+      "weight": [
+        5,
+        4,
+        5
+      ],
+      "component_terms": 272,
+      "scalar_free_terms": 3
+    },
+    {
+      "directions": [
+        2,
+        3
+      ],
+      "weight": [
+        4,
+        5,
+        5
+      ],
+      "component_terms": 272,
+      "scalar_free_terms": 3
+    },
+    {
+      "directions": [
+        1,
+        2,
+        3
+      ],
+      "weight": [
+        5,
+        5,
+        5
+      ],
+      "component_terms": 406,
+      "scalar_free_terms": 19
+    }
+  ],
+  "top_scalar_free_coefficient": {
+    "variables": [
+      [
+        [
+          1,
+          2
+        ],
+        0,
+        0
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        0,
+        1
+      ],
+      [
+        [
+          1,
+          3
+        ],
+        0,
+        0
+      ],
+      [
+        [
+          1,
+          3
+        ],
+        0,
+        1
+      ],
+      [
+        [
+          2,
+          3
+        ],
+        0,
+        0
+      ],
+      [
+        [
+          2,
+          3
+        ],
+        1,
+        0
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        1,
+        0
+      ]
+    ],
+    "coefficient": 32
+  },
+  "odd_length_ranks": {
+    "3": {
+      "weights": 47,
+      "cochains": 56,
+      "incoming": 8,
+      "outgoing": 48
+    },
+    "5": {
+      "weights": 171,
+      "cochains": 840,
+      "incoming": 168,
+      "outgoing": 672
+    }
+  },
+  "operator_checks": {
+    "differential_on_generators": 2005,
+    "relative_actions": 19965,
+    "odd_anticommutators": 2406,
+    "mixed_commutators": 2406,
+    "even_commutators": 401,
+    "differential_on_products": 160
+  },
+  "jet_specialization": {
+    "letter_cutoff": 18,
+    "differential_on_letters": 300,
+    "taylor_derivatives": 420,
+    "specialized_trace_polynomials": 80
+  },
+  "brane": {
+    "projections": [
+      {
+        "directions": [
+          1
+        ],
+        "antifield_zero_terms": 53,
+        "berezin_terms": 159
+      },
+      {
+        "directions": [
+          2
+        ],
+        "antifield_zero_terms": 53,
+        "berezin_terms": 159
+      },
+      {
+        "directions": [
+          3
+        ],
+        "antifield_zero_terms": 53,
+        "berezin_terms": 159
+      },
+      {
+        "directions": [
+          1,
+          2
+        ],
+        "antifield_zero_terms": 90,
+        "berezin_terms": 272
+      },
+      {
+        "directions": [
+          1,
+          3
+        ],
+        "antifield_zero_terms": 90,
+        "berezin_terms": 272
+      },
+      {
+        "directions": [
+          2,
+          3
+        ],
+        "antifield_zero_terms": 90,
+        "berezin_terms": 272
+      },
+      {
+        "directions": [
+          1,
+          2,
+          3
+        ],
+        "antifield_zero_terms": 117,
+        "berezin_terms": 406
+      }
+    ],
+    "full_descendants": {
+      "1": {
+        "terms_by_antifield_degree": {
+          "0": 53,
+          "1": 4043,
+          "2": 18872,
+          "3": 22536,
+          "4": 5224
+        },
+        "relation_terms": 24542,
+        "d_before_quotient": 55409,
+        "residual": 0
+      },
+      "z1": {
+        "terms_by_antifield_degree": {
+          "0": 165,
+          "1": 10887,
+          "2": 41532,
+          "3": 36630,
+          "4": 5664
+        },
+        "relation_terms": 40872,
+        "d_before_quotient": 94071,
+        "residual": 0
+      }
+    }
+  }
+}
