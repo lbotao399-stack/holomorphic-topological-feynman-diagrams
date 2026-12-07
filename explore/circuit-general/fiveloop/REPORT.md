@@ -258,7 +258,7 @@ The original integration covers 58/70. At the recorded sources, the complete den
 - Full table with core-vector counts and timings: `d2_kernels.md` (110–360 s per graph).
 - Period field [chk]: K4 → Q+Qζ₃; W4, prism, K33, K5−e → Q+Qζ₃+Qζ₅; W5 → +ζ₇; K4⊕K4, V7_1 → Q+Qζ₃+Qζ₃².
 
-The remaining eleven fixed-source kernels are open.
+For the remaining eleven fixed-source kernels, [two original resistance integrations](two-resistances/README.md) give all 605 pair marginals in either order. The reduced expression takes both signs on every graph. Seven kernels have ordinary multiple-zeta upper bounds and four have alternating Euler-sum upper bounds, at every finite insertion order. Eight projective integrations remain for each historical bare value.
 
 | graphs | core |
 |---|---|
