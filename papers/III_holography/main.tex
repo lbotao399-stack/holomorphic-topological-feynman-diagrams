@@ -1,0 +1,1111 @@
+\ifdefined\pdfoutput\pdfoutput=1\fi
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,left=2.05cm,right=2.05cm,top=2.00cm,bottom=2.00cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\let\Bbbk\relax
+\IfFileExists{newpxtext.sty}{\usepackage{newpxtext}\usepackage{newpxmath}}{\usepackage{mathpazo}}
+\usepackage{microtype}
+\usepackage{booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{etoolbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{url}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=PineGreen!80!black,urlcolor=RoyalBlue]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3.5pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf}
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2.5em}
+\setcounter{tocdepth}{1}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}{Open problem}
+
+% status tags and certificate paths
+\newcommand{\st}[1]{\textup{[\textsf{#1}]}}
+\newcommand{\cert}[1]{\path{#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\bQ}{\mathbf Q}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+
+% Pointers into the Supplementary Material (xr-hyper, prefix S:).
+\makeatletter
+\newcommand{\compref}[2]{\@ifundefined{r@#1:#2}{\textup{#1:\detokenize{#2}}\PackageWarning{companion}{Unresolved pointer #1:#2}}{\ref{#1:#2}}}
+\makeatother
+\newcommand{\Sref}[1]{\compref{S}{#1}}
+
+% Links to the repository.
+\newcommand{\ghlink}[2]{\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/#1}{#2}}
+\makeatletter
+\newcommand{\ghkey}[2]{\@ifundefined{ghpath@#1}{#2\PackageWarning{ghkey}{Unknown repository key #1}}{\begingroup\edef\x{\endgroup\noexpand\ghlink{\csname ghpath@#1\endcsname}}\x{#2}}}
+\makeatother
+\input{repo_links}
+%% ---- END SHARED PREAMBLE
+\externaldocument[S:]{supplement}
+
+\hypersetup{pdftitle={Exact Feynman diagrams of twisted supersymmetric theories, III: Twisted holography, branes and line defects}}
+
+\title{\vspace{-1.0em}\textbf{Exact Feynman diagrams of twisted supersymmetric\\ theories, III: Twisted holography, branes\\ and line defects}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\begin{abstract}
+\noindent We ask which exact statements about the twisted holographic dual of $\mathcal N=4$ Yang--Mills theory, its branes and its line defects follow from explicit Feynman diagrams and finite complexes. For the holomorphic twist of four-dimensional $\mathcal N=4$ $U(N)$ and $SU(N)$ Yang--Mills theory with all-loop supercharge $\bQ=Q_0+\sum_{n\ge1}\hbar^nQ_n$, we prove the colour power $N^{n+2-r-b-2h}$ of every $Q_n$ fan and a closed all-rank formula for $Q_n$ on determinant sources, and we show by exact computation that a genus-one redefinition moves the one-handle/planar ratio $6/N^2$ of the two-loop single-trace fan to any value. At rank two and tree level we construct an $8{,}610$-term cycle of the Budzik--Gaiotto relative giant-graviton complex with Berezin integral $-(2!)^k\cO_0/16$ for every flavour number $k\ge1$, lift all threshold supertranslates, and argue surjectivity of integration for $k$ at least the maximal letter number. In twisted eleven-dimensional supergravity the further-twist symbol is a Koszul complex that admits no uniform translation-invariant local contraction, and the $C\wedge X_8$ curvature class has zero projection on the two-loop detector. Two Wilson lines of four-dimensional Chern--Simons theory crossing at angle $\theta$ have order-$\hbar^2$ exchange weights $(\pi-\theta)/(2\pi z^2)$ and $\theta/(2\pi z^2)$.
+\end{abstract}
+
+{\small\tableofcontents}
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+\paragraph{Setting.}
+Costello and Li conjectured that the twist of type IIB supergravity on $AdS_5\times S^5$ is BCOV (Kodaira--Spencer) theory on $\C^5\setminus\C^2$ with the flux sourced by $N$ D3 branes on $\C^2$, and that the dual boundary theory is the holomorphic twist of $\mathcal N=4$ Yang--Mills theory \cite[\S9]{CostelloLi2016}. Costello and Gaiotto developed the further-twisted version of this correspondence into a quantitative holographic dictionary \cite{CostelloGaiotto2018}; Costello and Paquette computed quantum corrections in twisted holography through Koszul duality and coupled bulk--defect diagrams \cite{CostelloPaquette2020,CostelloPaquette2022}. Giant gravitons enter as determinant operators \cite{BudzikGaiotto2021}; the giant-graviton expansion of the index \cite{GaiottoLee2021,Murthy2022} is categorified by the Budzik--Gaiotto relative complex $C_\bullet(\mathfrak{gl}'_{k|k}[A^!]\,|\,\mathfrak b_{k|k};\Ber^N)$ with its integration map to the finite-$N$ cohomology, conjectured to be an isomorphism as $k\to\infty$ \cite[(7),(120)]{BudzikGaiotto2026}. That construction is tree level; loop corrections are deferred there \cite[\S1.2]{BudzikGaiotto2026}.
+
+On the boundary, the classical $Q$-cohomology is the $1/16$-BPS problem of Chang--Yin \cite{ChangYin2013}. Its finite-$N$ non-graviton (fortuitous) classes were found and interpreted in \cite{ChangLin2022,ChangLin2024,ChangFengLinTao2023}; for $SU(2)$ the threshold class $\cO_0$ at level $24$ and the primaries $\cO_n$ at level $24+12n$ are explicit \cite{ChoiKimLeePark2022,ChoiKimLeeLeePark2023}. The loop corrections $Q_n$ to the holomorphic-twist supercharge were computed to all orders by Li--Liu--Chang \cite{LiLiuChang2026} (see also \cite{PaperII}); scheme dependence of individual $Q_n$ is discussed in \cite{BudzikKulp2025}. Companion papers: sourced circuits and finite period spaces of holomorphic graph kernels \cite{PaperI}; quantum supercharges, anomalies and all-order quantization \cite{PaperII}.
+
+On the bulk side the twist of eleven-dimensional supergravity is the theory of \cite{RaghavendranSaberiWilliams2021}, with the further twist and its symmetries of \cite{HahnerPaquetteRaghavendran2025}; the type IIB vertices use the flat prescription announced in \cite{LiWang2026}. Line defects are the Wilson lines of four-dimensional Chern--Simons theory on $\R^2\times\C$ in the conventions of Costello, Witten and Yamazaki \cite{CWY1,CWY2}.
+
+\paragraph{Question.}
+Which exact statements about the bulk dual and its defects can be extracted at finite $N$ from (a) the all-loop $Q_n$, (b) the tree-level giant-graviton complex, (c) the local twisted supergravity complexes, and (d) the Feynman diagrams of straight Wilson lines, and which comparisons remain open?
+
+\paragraph{Obstacle.}
+Individual $Q_n$ are scheme dependent \cite{BudzikKulp2025}; the fan sources used below are not $Q_0$-closed; the relative complex is tree level, with integration conjectured to be an isomorphism only as $k\to\infty$. A comparison therefore has to separate cochain coefficients from cohomology classes. In eleven dimensions the further-twist complex has singular momentum fibres. For Wilson lines at a finite crossing angle the single exchange is independent of $\theta$, the ordered double exchanges are not.
+
+\paragraph{Strategy.}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item Input: the fan presentation of $Q_n$ \cite{LiLiuChang2026}. Operation: Euler characteristic of the ribbon graph of a fan. Output: the colour power $N^{n+2-r-b-2h}$ and the separation of boundary order $n$ from bulk genus $h$ (Section~\ref{sec:ribbon}).
+\item Input: the two-loop single-trace fan. Operation: a genus-one conjugation $\bQ\mapsto e^{\hbar^2S}\bQ e^{-\hbar^2S}$. Output: the coefficient $6$ in $N^2+6$ is a cochain coefficient, and the scheme-independent genus-one $1\to1$ comparison on cohomology is $0=0$ (Section~\ref{sec:ribbon}).
+\item Input: determinant sources, Berezin integration. Operation: isolation of a single $Q_n$ by Berezin degree. Output: the all-order, all-rank determinant response (Section~\ref{sec:det}).
+\item Input: the rank-two boundary cohomology at level $24$. Operation: exact column elimination against $\Delta_{\mathrm{BV}}$ in the relative complex. Output: the cycle $\Xi$ with $\int\Xi=-2!\,\cO_0/16$, then all $k$, all supertranslates, and the stable lift (Sections~\ref{sec:threshold}--\ref{sec:stable}).
+\item Input: the linear further-twist differential and the strict divergence-free eleven-dimensional complex. Operation: Koszul cohomology, characteristic classes, weight and determinant-character counting. Output: the locality obstruction, a closed curvature cocycle, and its zero projection on the two-loop detector (Sections~\ref{sec:sugra}--\ref{sec:curv}).
+\item Input: the component propagator of four-dimensional Chern--Simons theory. Operation: ordered exchange integrals as probabilities of relative orderings. Output: the crossing at order $\hbar^2$ for every angle, the cubic trace, and the three-line cubic vertex (Section~\ref{sec:lines}).
+\end{enumerate}
+
+\paragraph{Results.}
+Table~\ref{tab:results} lists the results with status and section. Status tags:
+\st{P} proved in this paper;
+\st{P+C} proved, and every finite instance used is reproduced by a replayed exact certificate;
+\st{C} established by exact finite computation (replayed);
+\st{A} argument whose general step is proved by a construction given here, with partial certificates; the general case not expanded;
+\st{D} derived, conditional on stated conventions or inherited inputs; stated as a remark;
+\st{S} imported from the cited source or repository note;
+\st{O} open.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Status & Section\\
+\midrule
+Ribbon genus law $N^{n+2-r-b-2h}$ for every connected $Q_n$ fan & \st{P+C} & \ref{sec:ribbon}\\
+Single-trace fan polynomials $N^2+6,\dots$; one-handle formula & \st{C}, $n\le9$ & \ref{sec:ribbon}\\
+Scheme dependence of the one-handle coefficient $6$ & \st{C} & \ref{sec:ribbon}\\
+Genus-one $1\to1$ part on cohomology vanishes, boundary and bulk & \st{D} & \ref{sec:ribbon}\\
+Protected-product detector of each $Q_n$; bulk primary-tree zero & \st{P+C} & \ref{sec:ribbon}\\
+All-order determinant response, rank thresholds & \st{P+C} & \ref{sec:det}\\
+Input-spin selection $2J_L<2n-1\Rightarrow Q_n\cO=0$ & \st{P} & \ref{sec:det}\\
+Level-24 $SU(2)$ and $U(2)$ cohomology in $(4,4,4;0,0)$ & \st{C} & \ref{sec:threshold}\\
+Relative cycle for $\cO_0$, Berezin image, all $k\ge1$; surjectivity at level 24 & \st{P+C} & \ref{sec:threshold}\\
+Lifted supertranslations; eight components, all bidegrees & \st{P+C} & \ref{sec:supertr}\\
+$Q\cO_n=0$ for all $n$; level-36 rank $65\to66$ & \st{P+C} & \ref{sec:stable}\\
+Surjectivity for $k\ge L$; lift of $\cO_n$ for $k\ge12+6n$ & \st{A} & \ref{sec:stable}\\
+Flux bracket $N/4$ kernel (classical bulk) & \st{C} & \ref{sec:bulk}\\
+Curved-D3 genus-one linking $N/12$ & \st{D} & \ref{sec:bulk}\\
+Further-twist Koszul complex; no uniform local contraction & \st{P+C} & \ref{sec:sugra}\\
+Genus-four first scalar response $31/64012032000$ & \st{D} & \ref{sec:sugra}\\
+Period-free Ward combinations; Moyal form of strict Jacobi & \st{C}, \st{P} & \ref{sec:sugra}\\
+Compact-momentum routing rank; sharp support, $K_{166}=-\pi/158400$ & \st{P+C} & \ref{sec:sugra}\\
+$\int C\wedge X_8=-24\int C$ on $K3\times K3$; flux checks $24,16,0$ & \st{P} & \ref{sec:curv}\\
+Five-field curvature cocycle, closure at every power of $g$ & \st{P+C} & \ref{sec:curv}\\
+Zero projection on the two-loop detector; lift to all arities & \st{P} & \ref{sec:curv}\\
+Two-line crossing at $\hbar^2$; Fourier kernel; abelian exponential & \st{P+C} & \ref{sec:lines}\\
+Cubic trace of the crossing; parallel limits & \st{P+C} & \ref{sec:lines}\\
+Spectral shift $u=z-N\theta\hbar/(2\pi)$; cubic crossing matrix & \st{D} & \ref{sec:lines}\\
+Three-line cubic vertex cancels the order dependence & \st{P+C} & \ref{sec:lines}\\
+Normalized bulk $Q_n$; relative injectivity; nonlinear 11d primitive & \st{O} & \ref{sec:open}\\
+\bottomrule
+\end{tabular}
+\caption{Results. Certificates and replay commands: Appendix~\ref{app:cert}.}
+\label{tab:results}
+\end{table}
+
+All finite-$N$ results of Sections~\ref{sec:threshold}--\ref{sec:stable} are tree level ($Q_0$ only). All $Q_n$ statements use the fan presentation of \cite{LiLiuChang2026} and inherit its assumption that twisting commutes with quantization of composite operators \cite[App.~B]{LiLiuChang2026}. The three calculations given in full are the scheme dependence of the one-handle coefficient (Proposition~\ref{prop:gauge}), the relative brane cycle (Theorem~\ref{thm:chain}) and the two-line crossing (Proposition~\ref{prop:crossing}). Long derivations are in the Supplementary Material, cited as Section~S.$n$.
+
+%======================================================================
+\section{Setup and conventions}\label{sec:setup}
+
+\paragraph{Boundary letters.}
+Let $C$ be the $\mathfrak{gl}_N$-valued odd superfield on $\C^{2|3}$ (coordinates $z_1,z_2,\theta^1,\theta^2,\theta^3$), and $X_{m,n,S}$ the coefficient of $z_1^mz_2^n\theta^S$, $S\subseteq\{1,2,3\}$ ordered increasingly. Classically
+\begin{equation}
+Q_0C=C^2 .
+\end{equation}
+$X_{m,n,S}$ has parity $|S|+1$ and charge $(\mathbf 1_{1\in S},\mathbf 1_{2\in S},\mathbf 1_{3\in S};m,n)$. The derivative-free letters are
+\begin{equation}
+\begin{gathered}
+X=X_{0,0,\{1\}},\quad Y=X_{0,0,\{2\}},\quad Z=X_{0,0,\{3\}},\\
+\beta_1=X_{0,0,\{2,3\}},\quad \beta_2=-X_{0,0,\{1,3\}},\quad \beta_3=X_{0,0,\{1,2\}},\quad f=X_{0,0,\{1,2,3\}},
+\end{gathered}
+\end{equation}
+with
+\begin{equation}
+\begin{gathered}
+Q_0\beta_1=[Y,Z],\quad Q_0\beta_2=[Z,X],\quad Q_0\beta_3=[X,Y],\\
+Q_0f=-\textstyle\sum_m[\phi^m,\beta_m],\qquad (\phi^1,\phi^2,\phi^3)=(X,Y,Z).
+\end{gathered}
+\end{equation}
+In the $\sigma_i/2$ basis of $\mathfrak{su}(2)$ the components of $\phi^m$, $\beta_m$, $f$ are the letters $\phi^m$, $\ii\psi_m$, $f$ of \cite{ChoiKimLeePark2022,ChoiKimLeeLeePark2023}. The relative complex removes the constant ghost $c=X_{0,0,\varnothing}$. $\ell$ denotes the number of letters (length); $Q_0$ raises $\ell$ by one and preserves charge. The sectors $(4,4,4;0,0)$ and $(6,6,6;0,0)$ are the levels $24$ and $36$ of \cite{ChoiKimLeePark2022,ChoiKimLeeLeePark2023}.
+
+\paragraph{Loop supercharges.}
+In the component notation of \cite{LiLiuChang2026} ($\gamma^I$ scalars, $\beta_I$, $b$, ghost $c$, coupling $g$, spinor derivatives $\partial_{+\dot a}$, $\tr(t_At_B)=\tau\delta_{AB}$)
+\begin{equation}
+\bQ=Q_0+\sum_{n\ge1}\hbar^nQ_n,\qquad \sum_{a=0}^nQ_aQ_{n-a}=0 .
+\end{equation}
+$Q_n$ is a fan: $n+1$ input letters (spokes) are differentiated, the colour factor is the adjoint chain $\tr\bigl([t_{A_1},[t_{A_2},\dots,[t_{A_{n+1}},D]\dots]]E\bigr)$, and the outputs are two differentiated ghosts carrying colours $D,E$ \cite{LiLiuChang2026}. The labelled-spoke normalization is $1/\bigl((32\pi^2)^n(n!)^3(n+1)\bigr)$.
+
+\paragraph{Bulk.}
+Tangent coordinates $z_1,z_2$, normal coordinates $w_1,w_2,w_3$,
+\begin{equation}
+P=\partial_{z_1}\wedge\partial_{z_2},\qquad F=\frac{P}{w_1w_2w_3},\qquad D=\bar\partial+t\,\partial_\Omega+N\{F,-\},
+\end{equation}
+$t$ the descendant level, $\partial_\Omega$ the holomorphic divergence, $\{-,-\}$ the Schouten bracket \cite[\S9.1]{CostelloLi2016}.
+
+\paragraph{Giant-graviton complex.}
+Following \cite[\S4]{BudzikGaiotto2026}: auxiliary odd $\psi,\bar\psi$ ($k$ flavours), even antifields $u,\bar u$; chains are graded polynomials in traces $T_w=\tr W_w$ and mesons
+\begin{equation}
+M_w=\bar\psi W_w\psi,\quad P_w=\bar\psi W_wu,\quad MM_w=\bar uW_w\psi,\quad R_w=\bar uW_wu,
+\end{equation}
+with differential $Q_0+\Delta_{\mathrm{BV}}$, $\Delta_{\mathrm{BV}}=\tr\partial_{\bar\psi}\partial_u+\tr\partial_{\bar u}\partial_\psi$. The relative complex drops the empty $P_\varnothing,MM_\varnothing,R_\varnothing$, imposes $\#M-\#R=N$ per flavour, and quotients by $D_r=\{R_\varnothing,-\}$. Integration fixes $\int e^{\bar\psi B\psi}=(\det B)^N$ and sets $u=\bar u=0$; it is a chain map to the gauge-theory complex \cite[\S4.5]{BudzikGaiotto2026}. Implementation: \ghkey{bg-complex}{\cert{code/holography/bg_complex.py}}.
+
+%======================================================================
+\section{Boundary supercharges and bulk topology}\label{sec:ribbon}
+
+\begin{proposition}[Ribbon genus law]\st{P+C}\label{prop:ribbon}
+Let a connected $Q_n$ fan touch $r$ input traces and produce $b$ nonempty output traces, with ribbon genus $h$. With unnormalized fundamental traces every colour term carries
+\begin{equation}
+N^{f},\qquad f=n+2-r-b-2h,\qquad \hbar^nN^f=(\hbar N)^nN^{2-r-b-2h},
+\end{equation}
+hence $r\le n+1$, $n\ge r+b+2h-2$, $0\le h\le\lfloor(n+1-r)/2\rfloor$.
+\end{proposition}
+\begin{proof}
+Fundamental completeness $\sum_A(t_A)^i{}_j(t_A)^k{}_l=\tau\delta^i_l\delta^k_j$ holds for $U(N)$ and computes the $SU(N)$ fan, since the central generator has zero commutator. With $m=n+1$ spokes:
+\begin{equation}
+\#\text{vertices}=r+m,\qquad \#\text{edges}=m+(m-1)=2m-1,\qquad (r+m)-(2m-1)+(f+b)=2-2h .
+\end{equation}
+$m=n+1$ gives $f=n+2-r-b-2h\ge0$. Each empty face gives $\tr\mathbf 1=N$.
+\end{proof}
+Maximal joining $r=n+1$, $b=1$ forces $h=0$; a one-trace to one-trace genus-$h$ fan first occurs at $n=2h$. Boundary order $n$ and bulk genus $h$ are independent indices. Certificate: \ghkey{ribbon-dict}{\cert{boundary_bulk_all_orders/matching/ribbon_dictionary.py}}.
+
+\begin{proposition}[Single-trace spectator fan]\st{C}\label{prop:handles}
+For $n\ge2$ apply $Q_n$ to $\tr(\beta_1\beta_2\beta_3b^{n-2}\gamma^I)$ with traceless external colours $D,E,F$. The colour factor is a polynomial in $N$ times $\tr(DEF)+(-1)^{n+1}\tr(DFE)$; the coefficient of $N^{n-2h}$ is the genus-$h$ term. For $2\le n\le9$:
+\begin{equation}
+\begin{aligned}
+&N^2+6,\quad N^3+12N,\quad N^4+36N^2+120,\quad N^5+63N^3+360N,\\
+&N^6+127N^4+1996N^2+5040,\quad N^7+199N^5+4960N^3+20160N,\\
+&N^8+331N^6+16732N^4+169632N^2+362880,\\
+&N^9+480N^7+35759N^5+545760N^3+1814400N,
+\end{aligned}
+\end{equation}
+and the one-handle coefficient equals
+\begin{equation}
+B_{n,1}=\binom{n+2}{4}+n(n-1)+\binom n3+2+(-1)^n(n-1),\qquad 2\le n\le 9 .
+\end{equation}
+\end{proposition}
+Both are verified by direct enumeration of the ribbon permutations and by an independent reduction to at most $4h$ moved gaps (\ghkey{fan-handles}{\cert{code/fan_trace_handles.py}}). For general $n$ the formula for $B_{n,1}$ is not proved here. Multi-trace terms contain $\tr D$, $\tr E$ or $\tr F$ and vanish on traceless matrices; the direct $SU(N)$ contraction gives $(N^2+6)\tr([D,E]F)$ at $N=2,3,4$ (\ghkey{six-ribbon}{\cert{six-over-N2/color_ribbon.py}}).
+
+\subsection{The one-handle coefficient and its scheme dependence}\label{sec:six}
+
+At $n=2$, $I$ arbitrary \st{D; colour factor C}:
+\begin{equation}\label{eq:colour6}
+\sum_{\sigma\in S_3}\tr(t_At_Bt_Ct_F)C_{\sigma(A)DR}C_{\sigma(B)RS}C_{\sigma(C)SE}=-\tau^3(N^2+6)C_{DEF},
+\end{equation}
+\begin{equation}\label{eq:Q2tensor}
+Q_2\tr(\beta_1\beta_2\beta_3\gamma^I)=\frac{\ii g^2\tau^3(N^2+6)}{48(32\pi^2)^2}C_{DEF}(\gamma^I)^F(\partial_{+\dot a}\partial_{+\dot b}c^D)(\partial_+{}^{\dot a}\partial_+{}^{\dot b}c^E).
+\end{equation}
+One-handle/planar ratio: $6/N^2$. $SU(2)$ component $(D,E,F)=(1,2,3)$: $-5/4$ (\ghkey{two-loop-trace}{\cert{code/two_loop_trace.py}}). In the ribbon decomposition $(h,f)$ of Proposition~\ref{prop:ribbon} with $r=b=1$, the two terms of $N^2+6$ are $(0,2)$ with coefficient $1$ and $(1,0)$ with coefficient $6$; there is no $N^1$ term at $n=2$. The cochain $\tr(\beta_1\beta_2\beta_3\gamma^I)$ is not $Q_0$-closed, so \eqref{eq:Q2tensor} is an off-shell Ward coefficient, not a lifting.
+
+\begin{proposition}[Scheme dependence of the one-handle coefficient]\st{C}\label{prop:gauge}
+Let $P_H=H(\partial_c,\partial_\gamma)\tr(c\gamma)$, $Q_0c=-gcc$, $Q_0\gamma=-g[c,\gamma]$, plane waves $c=\varepsilon_+De^{px}+\varepsilon_-Ee^{qx}$, $\gamma=Fe^{sx}$. Then
+\begin{equation}\label{eq:QPH}
+Q_0P_H\big|_{\varepsilon_+\varepsilon_-}=g\tr([D,E]F)\bigl[H(p,q+s)+H(q,p+s)-H(p+q,s)\bigr].
+\end{equation}
+$\bQ\mapsto e^{\hbar^2S}\bQ e^{-\hbar^2S}$ gives $Q_2\mapsto Q_2+[Q_0,S]$. With $K(p,s)=[ps]^2$, $S(\tr(\beta_1\beta_2\beta_3\gamma^I))=(\alpha/g)P_K$, $S=0$ on the rest of a basis, $S(Q_0\tr(\beta_1\beta_2\beta_3\gamma^I))=0$, the constant-scalar two-ghost coefficient of \eqref{eq:Q2tensor}, written $\kappa_2(N^2+6)[pq]^2\tr([D,E]F)$ with $[pq]=p_{+\dot a}q_+{}^{\dot a}$ on the plane waves above, becomes
+\begin{equation}\label{eq:shift}
+\kappa_2(N^2+6)[pq]^2\;\mapsto\;\kappa_2(N^2+6)[pq]^2+2\alpha[pq]^2,\qquad \alpha=\kappa_2\bigl(\tfrac y2-3\bigr)\ \Rightarrow\ N^2+y .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\cO=\tr(\beta_1\beta_2\beta_3\gamma^I)$. Since $S(Q_0\cO)=0$, $[Q_0,S]\cO=Q_0S\cO=(\alpha/g)Q_0P_K$. A constant scalar is $s=0$. By \eqref{eq:QPH} with $H=K$:
+\begin{equation}
+K(p,q)+K(q,p)-K(p+q,0)=[pq]^2+[qp]^2-0=2[pq]^2,
+\end{equation}
+so
+\begin{equation}
+[Q_0,S]\cO\big|_{s=0,\ \varepsilon_+\varepsilon_-}=\frac{\alpha}{g}\,g\tr([D,E]F)\,2[pq]^2=2\alpha[pq]^2\tr([D,E]F),
+\end{equation}
+which is \eqref{eq:shift}. With $\alpha=\kappa_2(y/2-3)$,
+\begin{equation}
+\kappa_2(N^2+6)+2\kappa_2\bigl(\tfrac y2-3\bigr)=\kappa_2(N^2+y).
+\end{equation}
+In particular $\alpha=-3\kappa_2$ gives $N^2$ and $\alpha=-\kappa_2N^2/2$ gives $6$. Equation \eqref{eq:QPH} is checked for $H=[ps]^2$ and for a random $H$ of degree $\le4$, and $S(Q_0\cO)=0$ on the five-letter image, in \ghkey{six-gauge}{\cert{six-over-N2/gauge_shift.py}}.
+\end{proof}
+$S$ is a genus-one ($N^0$, order $\hbar^2$) redefinition; it also adds an $s$-dependent term.
+
+\begin{remark}\st{D}\label{rem:invariant}
+In the $1\to1$ channel at order $\hbar^2N^0$: $[Q_0,Q_2^{(h=1)}]=-B_{21}B_{12}$, $B_{12},B_{21}$ the split/join parts of $Q_1$. On single-graviton representatives $\iota$ with $Q_k\iota=0$: $\pi\bigl(Q_2^{(1)}+B_{21}hB_{12}\bigr)\iota=0$; two structures agreeing through $\hbar^1$ differ by a closed $X=[Q_0,S]$ with $\pi X\iota=0$. Bulk: $q_{\mathrm{out}}=l-p+2n+2+b+\sum_vs_v\notin\{0,2\}$ at genus $\ge1$ with one input (checked for $n\le4$, $b\le4$, $\sum s\le3$, \ghkey{six-dict}{\cert{six-over-N2/dictionary_counts.py}}). The genus-one $1\to1$ comparison on cohomology is $0=0$. In a fixed dictionary, bulk term $\nu_{\mathrm{in}}\nu_{\mathrm{out}}\lambda^{2h-2+e}\Phi^fA_{h,f}$, boundary term $\mu\hbar^nN^fb_h$ with $b_0=1$, $b_1=6$, $\hbar=c\lambda$, $\Phi=\kappa\lambda N$, the cochain-level match is $A_{1,0}/A_{0,2}=6\kappa^2$, independent of $c,\nu,\mu,e,\tau,g$ \st{C}; $\kappa$, $A_{1,0}$ and $A_{0,2}$ are not evaluated \st{O}.
+\end{remark}
+
+\subsection{Protected detectors}
+
+\begin{proposition}[Protected-product detector]\st{P+C}\label{prop:detector}
+Let $G_1=\tr(\beta_1\gamma^2)$, $G_2=\tr(\beta_2\gamma^3)$, $G_3=\tr(\beta_3\gamma^1)$, $G_4=\tr(b\gamma^1-\ii g\beta_2\beta_3)$, components of $\tr(dC)^2$, so $Q_kG_i=0$ for all $k$. For $n\ge2$ let $\cO^{(n)}_0=G_1G_2G_3G_4^{n-2}$. Set $\beta=b=0$, $\gamma^I=X$ constant, and
+\begin{equation}
+c(x)=\varepsilon_+D\bigl(e^{-p_{+\dot a}x^{+\dot a}/2}-1\bigr)+\varepsilon_-E\bigl(e^{-q_{+\dot a}x^{+\dot a}/2}-1\bigr).
+\end{equation}
+Then the $\varepsilon_+\varepsilon_-$ coefficient at the origin is
+\begin{equation}
+\bQ\cO^{(n)}_0\longmapsto-\frac{\hbar^n(\ii g\tau)^n}{(32\pi^2)^n(n!)^2}\bigl(p_{+\dot a}q_+{}^{\dot a}\bigr)^n\Tr\bigl(\ad_X^{\,n+1}(D)E\bigr),
+\end{equation}
+and every order other than $n$ gives zero.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Consider $Q_{n'}$. Choose $j$ factors $-\ii g\beta_2\beta_3$ from $G_4$ and $a$ differentiated scalars. Survival at $\beta=b=0$ requires
+\begin{equation}
+n'+1=n+1+j+a,\qquad \text{Berezin degree}=3+2j+2a=3\ \Rightarrow\ j=a=0,\ n'=n .
+\end{equation}
+$(n+1)!$ assignments times $1/((n!)^3(n+1))$ give $1/(n!)^2$; the two endpoint assignments are equal.
+\end{proof}
+At $N\ge2$, $X=\mathrm{diag}(\tfrac12,-\tfrac12,0,\dots)$, $D=E_{12}$, $E=E_{21}$, $\tau=\tfrac12$, $p\cdot q=1$, the value is $-(\ii g\hbar)^n/\bigl((64\pi^2)^n(n!)^2\bigr)\neq0$. Hence $Q_n$ has differential order exactly $n+1$ relative to the ordinary product. The marked-product completion of $\cO_0^{(n)}$ is closed and non-exact (its constant-Cartan evaluation is $(\Tr X^2)^{n+1}\chi_1\chi_2\chi_3v^{n-2}\ne0$), so this detects required quantum dressing, not lifting. Generating function: for $X$ traceless diagonal, $D=E_{12}$, $E=E_{21}$, $\Delta=X_{11}-X_{22}$, $\Delta[p,q]=p_{+\dot a}q_+{}^{\dot a}$,
+\begin{equation}
+\bQ\Bigl(\frac{G_1G_2G_3}{1-uG_4}\Bigr)\Big|_{\varepsilon_+\varepsilon_-}
+=-\frac{\Delta}{u^2}\Bigl[I_0\bigl(2\sqrt{x}\bigr)-1-x\Bigr],\quad x=\frac{\ii g\tau\hbar u\Delta[p,q]}{32\pi^2}.
+\end{equation}
+Certificates: \ghkey{join}{\cert{boundary/all_order_join.py}}, \ghkey{resum}{\cert{resummation/all_order_response.py}}.
+
+\begin{proposition}[Bulk primary-tree zero]\st{P+C}\label{prop:tree}
+The linear bulk fields of the four inputs $G_i$ are closed level-zero classes of the bulk differential $D$ of Section~\ref{sec:setup} of the form $P\wedge V_i$; e.g.\ for $G_1$
+\begin{equation}
+P\wedge\Bigl(\frac{2\partial_{w_3}}{w_1w_2^3w_3}-\frac{\partial_{w_2}}{w_1w_2^2w_3^2}\Bigr).
+\end{equation}
+Every rooted tree of local primary bulk vertices with these fields attached directly vanishes, since $(P\wedge V_1)\wedge(P\wedge V_2)=0$ at the vertex furthest from the root. The protected output channel at charges $(n-1,1,1;n,n)$ has Laurent representative $(-1)^n(n-1)!\,z_1^{n-1}z_2^{n-1}/(w_1^nw_2^2w_3^2)$.
+\end{proposition}
+The statement does not cover bulk-to-boundary kernels or sewing graphs with cycles. Certificate: \ghkey{tree}{\cert{bulk/primary_tree_test.py}}.
+
+%======================================================================
+\section{Determinant sources at all orders}\label{sec:det}
+
+Let $\tr(t_At_B)=\tfrac12\delta_{AB}$, $\eta_{1,2,3}$ odd and $v$ even source parameters. At $\beta=b=0$, $\gamma^2=\gamma^3=0$,
+\begin{equation}
+m\mathbf 1+\gamma^1=\mathrm{diag}(\mu_1,\dots,\mu_N),\qquad m=\tfrac1N\textstyle\sum_i\mu_i,
+\end{equation}
+ghost probes $c=\epsilon_+E_{ab}(e^{-p x/2}-1)+\epsilon_-E_{ba}(e^{-qx/2}-1)$, $a\ne b$, and $e_j$ the elementary symmetric polynomials of the $N-2$ eigenvalues other than $\mu_a,\mu_b$ ($e_j=0$ outside $0\le j\le N-2$).
+
+\begin{theorem}[All-order determinant response]\st{P+C}\label{thm:det}
+For every $n\ge2$ and $N$,
+\begin{equation}\label{eq:det}
+\begin{aligned}
+&[\eta_1\eta_2\eta_3v^{n-2}\epsilon_+\epsilon_-]\,\bQ\det\Bigl(m\mathbf 1+\gamma^1+\textstyle\sum_I\eta_I\beta_I+vb\Bigr)\\
+&=-\frac{(\ii g\hbar)^n(p_{+\dot a}q_+{}^{\dot a})^n}{(64\pi^2)^n(n!)^2(n-2)!}
+\Bigl[n!\bigl((-1)^n\mu_b-\mu_a\bigr)e_{N-n-2}-\bigl(1+(-1)^{n+1}\bigr)(n+1)(n-1)!\,e_{N-n-1}\Bigr].
+\end{aligned}
+\end{equation}
+Only $Q_n$ contributes.
+\end{theorem}
+\begin{proof}
+Isolation: the three $\beta$ and $n-2$ copies of $b$ must be differentiated; odd degree $3$; an extra scalar adds $2$ and exceeds the Berezin degree; so $n+1$ spokes. Colour: a $k$-th derivative of a diagonal determinant selects $k$ rows and the same columns. Summing column permutations and nested commutators,
+\begin{equation}
+\begin{array}{c|cccc}
+\{a,b\}\cap\text{selected} & \varnothing & \{a\} & \{b\} & \{a,b\}\\\hline
+\text{weight} & 0 & (-1)^{k-1}(k-1)! & -(k-1)! & -[1+(-1)^k]k(k-2)!
+\end{array}
+\end{equation}
+With $k=n+1$, the complementary diagonal products give $e_{N-n-2}$, $e_{N-n-1}$. Normalization:
+\begin{equation}
+\frac{2(n+1)!}{2(32\pi^2)^n(n!)^3(n+1)}=\frac1{(32\pi^2)^n(n!)^2},
+\end{equation}
+phase and trace factor $-(\ii g/2)^n$, repeated even source $1/(n-2)!$. Second proof: $\det=\int d\bar\psi d\psi\,e^{\bar\psi(\cdot)\psi}$, the Grassmann identity $\bigl((\psi\bar\psi)^2\bigr)=(\bar\psi\psi)(\psi\bar\psi)$ and Gaussian integration (\ghkey{grassmann}{\cert{quantum_bulk_effects/branes/GRASSMANN_PROOF.md}}).
+\end{proof}
+
+\begin{corollary}\st{P+C}\label{cor:det}
+(i) First nonzero rank: $N=n+2$ for even $n\ge2$; $N=n+1$ for odd $n\ge3$.
+(ii) At $N=4$, $\mu=(3,5,7,9)$, $(a,b)=(1,2)$, $p\cdot q=1$: $e=(1,16,63)$, colour brackets $4$ ($n=2$) and $-16$ ($n=3$),
+\begin{equation}
+[\eta_1\eta_2\eta_3\epsilon_+\epsilon_-]\bQ\det(\cdots)=\frac{\hbar^2g^2}{4096\pi^4},\qquad
+[\eta_1\eta_2\eta_3v\,\epsilon_+\epsilon_-]\bQ\det(\cdots)=-\frac{\ii\hbar^3g^3}{589824\pi^6}.
+\end{equation}
+(iii) $n=1$: $[\epsilon_+\epsilon_-]\bQ\Tr\bigl(\mathrm{adj}(m\mathbf 1)\beta_1\bigr)=-\hbar g^2Nm^{N-2}/(32\pi^2)$.
+\end{corollary}
+\begin{proof}
+(i) For even $n$ the second term vanishes and $e_{N-n-2}\ne0$ needs $N\ge n+2$; for odd $n$ the second term survives with $e_{N-n-1}$, $N\ge n+1$. (ii) $n=2$: $2!(\mu_2-\mu_1)e_0=4$; $n=3$: $-2\cdot4\cdot2!\,e_0=-16$; insert in \eqref{eq:det}.
+\end{proof}
+
+\begin{remark}[Scope]\st{D}
+The source $\det(m+\gamma^1+\dots)$ is not $Q_0$-closed: $Q_0\Tr(\mathrm{adj}(m+\gamma^1)\beta_1)=-\Tr(\mathrm{adj}(m+\gamma^1)[\gamma^2,\gamma^3])$, equal to $2$ at $\gamma^1=\mathrm{diag}(1,-1)$, $\gamma^2=E_{12}$, $\gamma^3=E_{21}$. Theorem~\ref{thm:det} gives off-shell source Ward coefficients. Berezin integration intertwines $\bQ+\Delta_{\mathrm{aux}}$ with $\bQ$ on the absolute complex; on the gauged auxiliary complex the one-loop contact
+\begin{equation}
+Q_1(c^Ab^B)=-\frac{g^2}{64\pi^2}C_{ARD}C_{BRE}(\partial_{+\dot a}c^D)(\partial_+{}^{\dot a}c^E)
+\end{equation}
+has a nonzero contraction with the classical auxiliary gauge action, so that action needs a quantum correction (\ghkey{aux-gauge}{\cert{quantum_bulk_effects/branes/auxiliary_gauge_check.py}}).
+\end{remark}
+
+\begin{proposition}[Input-spin selection]\st{P}\label{prop:spin}
+$2J_L(\cO)<2n-1\Rightarrow Q_n\cO=0$, with $2J_L=q_1+q_2+q_3+n_++n_--\ell$ for charge $(q_1,q_2,q_3;n_+,n_-)$ and $\ell$ letters.
+\end{proposition}
+\begin{proof}
+The $n+1$ contracted letters have combined odd degree $\ge3n$, so their $2J_L\ge3n-(n+1)=2n-1$; spectators have $2J_L\ge0$.
+\end{proof}
+Saturation: $2J_L(\beta_1\beta_2\beta_3b^{n-2})=2n-1$. For the $SO(13)$ three-loop source chain $(7-j,5-j,5-j;j,j)_{16-j}$ of \cite{LiLiuChang2026}: $2J_L=1$, so $Q_{n\ge2}$ vanishes on the whole chain and its $d_3$ is $[Q_1\cO_2]$.
+
+%======================================================================
+\section{The threshold state and its relative brane lift}\label{sec:threshold}
+
+Rank two, tree level, sector $(4,4,4;0,0)$. Centred pairings
+\begin{equation}
+(mX)=\tr(\beta_mX)-\tfrac12\tr(\beta_m)\tr(X),\quad\text{same for }Y,Z.
+\end{equation}
+Each off-diagonal pair and every difference of two diagonal pairs is $Q_0$-closed in the free trace algebra by cyclicity.
+
+\begin{proposition}[Boundary cohomology]\st{C}\label{prop:bdry}
+Exact rational ranks of $Q_0$ on $SU(2)$ invariants in $(4,4,4;0,0)$:
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$\ell$ & cochains & incoming & outgoing & $H_{SU(2)}$ & $H_{U(2)}$\\
+\midrule
+4&1&0&1&0&1\\ 5&6&1&5&0&9\\ 6&53&5&47&1&53\\ 7&153&47&105&\textbf{1}&\textbf{183}\\ 8&232&105&123&4&348\\
+9&226&123&103&0&449\\ 10&147&103&40&4&412\\ 11&54&40&14&0&239\\ 12&15&14&0&1&63\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\sum H_{U(2)}=1757$. Products of the $17$ closed quadratic graviton combinations, tensored with the free central letters, span all but one dimension, at $\ell=7$ ($182$ of $183$). The threshold operator raises the $\ell=7$ boundary rank from $47$ to $48$.
+\end{proposition}
+Cochains are spanned by products of quadratic traces and at most one cubic trace (invariant theory of the three-dimensional adjoint); an independent Cartan-weight count gives the same singlet dimensions. Certificate: \ghkey{threshold-boundary}{\cert{finiteN_k2/threshold/boundary.py}}, ranks in \ghkey{threshold-ranks}{\cert{boundary_ranks.json}}.
+
+\begin{proposition}[Threshold representative]\st{C}\label{prop:O0}
+\begin{equation}
+\bigl((1X)-(2Y)\bigr)(3X)\,\tr(\beta_2\beta_1^2)+\text{cyclic}=-\tfrac1{16}\cO_0,
+\end{equation}
+with $\cO_0$ the representative (2.3) of \cite{ChoiKimLeePark2022} of the threshold non-graviton class of \cite{ChangLin2022}; cyclic rotates the three scalar--fermion pairs. At rank two
+\begin{equation}\label{eq:Qcubic}
+Q_0\tr(\beta_2\beta_1^2)=-2\bigl[(1Z)\bigl((1X)-(2Y)\bigr)+(1Y)(2Z)\bigr].
+\end{equation}
+\end{proposition}
+The right side of \eqref{eq:Qcubic} is closed in the free trace algebra; the equality requires the rank-two identity. $\tr(\beta_2\beta_1^2)$ is independent of the central fermions since $\tr\beta_1^2=0$. Equation \eqref{eq:Qcubic} reduces the brane calculation to charge $(1,2,3;0,0)$.
+
+\begin{theorem}[Relative brane cycle]\st{P+C}\label{thm:chain}
+$k=1$, $M_0=\bar\psi\psi$, $C_0=M_0^2\tr(\beta_2\beta_1^2)$. There exist chains $C_1,C_2,C_3$ (antifield number $a$, $3+a$ physical letters, $3-a$ fermions) and $U$ with
+\begin{equation}\label{eq:chain}
+\begin{aligned}
+Q_0C_0+\Delta_{\mathrm{BV}}C_1&=-2M_0^2\bigl[(1Z)\bigl((1X)-(2Y)\bigr)+(1Y)(2Z)\bigr],\\
+Q_0C_1+\Delta_{\mathrm{BV}}C_2&=0,\\
+Q_0C_2+\Delta_{\mathrm{BV}}C_3+D_rU&=0,\qquad Q_0C_3=0,
+\end{aligned}
+\end{equation}
+with $1,61,184,118,144$ nonzero rational coefficients in $C_0,C_1,C_2,C_3,U$. Let
+\begin{equation}
+\Xi=\bigl((1X)-(2Y)\bigr)(3X)\,(C_0+C_1+C_2+C_3)+\text{cyclic}.
+\end{equation}
+Then $\Xi$ has $24,1374,4380,2832$ terms at antifield degrees $0,1,2,3$ ($8{,}610$ in total), and
+\begin{equation}\label{eq:closure}
+(Q_0+\Delta_{\mathrm{BV}})\,\Xi=-D_r\bigl(\bigl((1X)-(2Y)\bigr)(3X)\,U+\text{cyclic}\bigr),
+\end{equation}
+so $\Xi$ is a cycle of the relative complex. Its Berezin integral is
+\begin{equation}\label{eq:BerXi}
+\int\Xi=-\frac{2!}{16}\cO_0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{Construction.} At step $a=1,2,3$ split $Q_0C_{a-1}$ by its letter multiset. In each block the columns are the $\Delta_{\mathrm{BV}}$-images of all meson monomials with $\#M-\#R=2$ and antifield number $a$; at $a=3$ adjoin the $D_r$-images at charge three and antifield number one. Exact elimination over $\Q$ gives $C_a$ (and $U$ at $a=3$) solving \eqref{eq:chain}. Each step trades one fermion for one scalar, so $C_3$ consists of scalar words and $Q_0C_3=0$; the search terminates. The coefficients are in \ghkey{threshold-primitive}{\cert{primitive.json}}; the column layout is in Section~\Sref{supp:threshold}.
+
+\emph{Closure.} Write $\Pi=\bigl((1X)-(2Y)\bigr)(3X)$ and $\Pi',\Pi''$ for its cyclic images. $\Pi$ is even, independent of the auxiliary fields and $Q_0$-closed, so $(Q_0+\Delta_{\mathrm{BV}})(\Pi\,C)=\Pi\,(Q_0+\Delta_{\mathrm{BV}})C$ for every chain $C$. Summing \eqref{eq:chain},
+\begin{equation}
+(Q_0+\Delta_{\mathrm{BV}})\sum_{a=0}^3C_a=-2M_0^2\bigl[(1Z)\bigl((1X)-(2Y)\bigr)+(1Y)(2Z)\bigr]-D_rU .
+\end{equation}
+Multiplying by $\Pi$ and adding the cyclic images, the first term on the right becomes
+\begin{equation}
+-2M_0^2\Bigl(\Pi\bigl[(1Z)\bigl((1X)-(2Y)\bigr)+(1Y)(2Z)\bigr]+\text{cyclic}\Bigr)=0
+\end{equation}
+by graded commutativity of the four odd pairings; this is also verified by expanding the four odd traces. This gives \eqref{eq:closure}; $D_r$ commutes with multiplication by $\Pi$.
+
+\emph{Integration.} Berezin integration sets $u=\bar u=0$ and kills every term of positive antifield degree, so $\int\Xi=\int\bigl(\Pi\,C_0+\text{cyclic}\bigr)$. With $\int e^{\bar\psi\psi}=1$ in the determinant convention, $\int M_0^2=2!$. By Proposition~\ref{prop:O0},
+\begin{equation}
+\int\Xi=2!\,\Bigl(\Pi\tr(\beta_2\beta_1^2)+\text{cyclic}\Bigr)=-\frac{2!}{16}\cO_0 .
+\end{equation}
+\end{proof}
+Checks \st{C}: \ghkey{threshold-reconstruct}{\cert{reconstruct.py}} recovers every coefficient from the smaller charge sector ($61$, $184$, $118$ terms; $144$ relation terms); \ghkey{threshold-brane}{\cert{brane.py}} assembles the cycle, $7{,}944$ terms before coinvariants, residual $0$, at $k=1,2,3$; \ghkey{threshold-contractions}{\cert{check_contractions.py}} recomputes all $7{,}944$ relative terms by direct endpoint differentiation (two flavours, $66{,}360$ terms before collection) and all $624$ component coefficients of the Berezin image in general $2\times2$ matrices ($81$ on traceless matrices). Adjoining $\int\Xi$ raises the $\ell=7$ boundary rank from $47$ to $48$.
+
+\begin{corollary}[All flavour numbers]\st{P+C}\label{cor:allk}
+For $k\ge2$, $\Xi_k=\Xi\cdot\prod_{r=2}^k(M_\varnothing^{rr})^2$ is a relative cycle and $\int\Xi_k=-(2!)^k\cO_0/16$. Hence $[\cO_0]$ is in the image of integration and $\Xi_k$ is non-exact for every $k\ge1$.
+\end{corollary}
+\begin{proof}
+The new factors are closed; contractions between flavour $r\ge2$ and flavour $1$ carry a zero Kronecker delta; the same multiplication maps $U$ to a preimage under the first diagonal $R_\varnothing$. Integration annihilates relative boundaries and $\int\Xi_k\ne0$.
+\end{proof}
+
+\begin{corollary}[Surjectivity in the level-24 derivative-free sector]\st{P+C}\label{cor:surj24}
+For every $k\ge1$ the integration map is surjective onto the $1{,}757$-dimensional $U(2)$ cohomology in $(4,4,4;0,0)$.
+\end{corollary}
+\begin{proof}
+Every central or graviton product lifts as its closed centred trace polynomial times $\prod_r(M_\varnothing^{rr})^2$; the remaining class is $\cO_0$ times central monomials, lifted by $\Xi_k$ times the same monomials. Proposition~\ref{prop:bdry}.
+\end{proof}
+At $k=2$ the unreduced charge space has dimension $1{,}055{,}399{,}098{,}872$ at ghost number $-5$; the construction avoids it.
+
+%======================================================================
+\section{Supertranslations}\label{sec:supertr}
+
+Odd translation $L_i$ ($i\notin S$) and even translations on letters:
+\begin{equation}
+\begin{gathered}
+L_iX_{m,n,S}=(-1)^{\#\{j\in S:j>i\}}X_{m,n,S\cup\{i\}},\\
+L_{z_1}X_{m,n,S}=(m+1)X_{m+1,n,S},\qquad L_{z_2}X_{m,n,S}=(n+1)X_{m,n+1,S},
+\end{gathered}
+\end{equation}
+extended by the graded Leibniz rule, auxiliary endpoints fixed. $h=|L|$, $A=Lc$.
+
+\begin{proposition}[Lifted translations]\st{P+C}\label{prop:lift}
+With
+\begin{equation}
+J_L=\sum_{r=1}^k\bigl(MM_A^{rr}+(-1)^hP_A^{rr}\bigr),\qquad \widehat L=L+J_L\cdot,
+\end{equation}
+one has $[Q_{\mathrm{rel}}+\Delta_{\mathrm{BV}},\widehat L]=0$, $\widehat L$ descends to the relative quotient, the five $\widehat L$ satisfy the graded translation relations, and $\int\widehat Lv=L\int v$.
+\end{proposition}
+\begin{proof}
+$[Q_0,L]=0$ before setting $c=0$ and $Q_0W=Q_{\mathrm{rel}}W+[c,W]$ give
+\begin{equation}
+[Q_{\mathrm{rel}},L]W=(-1)^h[A,W].
+\end{equation}
+$\Delta MM^{rr}_A=(-1)^{h+1}\tr A$, $\Delta P^{rr}_A=\tr A$, so $\Delta J_L=0$. On a meson $e_LWe_R$ with left endpoint parity $\ell$,
+\begin{equation}
+[\Delta,J_L\cdot](e_LWe_R)=-(-1)^{h+(1+h)\ell}e_L[A,W]e_R=-[Q_{\mathrm{rel}},L](e_LWe_R);
+\end{equation}
+on a closed trace the commutator vanishes by graded cyclicity. $\Delta$ is second order, so its cross-term with the multiplier is a derivation; $[\Delta,L]=0$, $Q_{\mathrm{rel}}J_L=0$. Descent and relations: Section~\Sref{supp:supertr}. Integration sets $u=\bar u=0$, killing $J_L$.
+\end{proof}
+Checks \st{C}: full one-flavour chains $\widehat L_1\Xi$ (terms $53,4043,18872,22536,5224$; $55{,}409$ differential terms; residual $0$) and $\widehat L_{z_1}\Xi$ (terms $165,10887,41532,36630,5664$; $94{,}071$; residual $0$); $2005$, $19965$, $2406$, $2406$, $401$, $160$ operator identities (\ghkey{supertr-verify}{\cert{finiteN_k2/supertranslations/verify.py}}).
+
+\begin{proposition}[Non-exactness and indecomposability]\st{P+C}\label{prop:indec}
+For $I\subseteq\{1,2,3\}$, $p,q\ge0$, the classes $L_{z_1}^pL_{z_2}^qL_I\cO_0$ are nonzero, pairwise independent, not sums of products of positive-length classes (rank two, $SU(2)$ and centred $U(2)$), and each is the Berezin image of $\widehat L_{z_1}^p\widehat L_{z_2}^q\widehat L_I\Xi_k$, $k\ge1$, up to $-(2!)^k/16$.
+\end{proposition}
+\begin{proof}
+(a) Triple translate. $L_{123}\cO_0$ has $406$ nonzero matrix-entry monomials, $19$ scalar-free; one coefficient is $32$. Every $Q_{\mathrm{rel}}$-image contains a scalar, so $L_{123}\cO_0$ is not exact; if $L_I\cO_0$ were exact, so would be $L_{123}\cO_0$.
+(b) Products. Traceless colour has no length-one invariant; exact ranks (cochains $-$ incoming $-$ outgoing)
+\begin{equation}
+\ell=3:\ 56-8-48=0,\qquad \ell=5:\ 840-168-672=0 .
+\end{equation}
+Every split of $7$ into positive lengths has an odd part $<7$, so it has zero cohomology.
+(c) Jets. $E(X_{m,n,S})=\frac{|S|^{m+n}}{m!\,n!}X_{0,0,S}$, jets of $c$ to zero. $E$ is evaluation at $\theta^i\mapsto e^{z_1+z_2}\theta^i$; splits $S=S_1\sqcup S_2$ in $C^2$ add $|S|$, so $EQ_{\mathrm{rel}}=Q_{\mathrm{rel}}E$, and $E$ preserves products and length. Every term of $L_I\cO_0$ has total subset size $12+|I|$, hence
+\begin{equation}
+E\bigl(L_{z_1}^pL_{z_2}^qL_I\cO_0\bigr)=(12+|I|)^{p+q}L_I\cO_0 .
+\end{equation}
+Exactness or decomposition on the left implies it on the right. Distinct $(I,p,q)$ have distinct charges.
+\end{proof}
+Checks \st{C}: matrix-entry counts $81,159^{\times3},272^{\times3},406$; scalar-free counts $0,0,3,19$; $300$ letter identities, $420$ Taylor identities, $80$ specialized trace polynomials (\ghkey{supertr-jets}{\cert{supertranslations/jet_checks.py}}, \ghkey{supertr-boundary}{\cert{boundary_checks.py}}).
+
+%======================================================================
+\section{Stable lift of higher primaries}\label{sec:stable}
+
+In the notation of \cite[(3.19),(3.30)]{ChoiKimLeeLeePark2023}, $\cO_1=(f\cdot f)\cO_0+f\cdot\xi+\chi$ and for $n\ge1$
+\begin{equation}
+\cO_n=(f\cdot f)^n\cO_0+n(f\cdot f)^{n-1}f\cdot\xi+\frac{2n^2+n}{3}(f\cdot f)^{n-1}\chi .
+\end{equation}
+
+\begin{proposition}\st{P+C}\label{prop:On}
+In rank-two matrix entries
+\begin{equation}
+Q_0\cO_0=0,\quad Q_0\cO_1=0,\quad Q_0\bigl((f\cdot f)\chi\bigr)=0,\quad 3Q_0\bigl((f\cdot f)(f\cdot\xi)\bigr)+2(f\cdot f)Q_0\chi=0,
+\end{equation}
+hence $Q_0\cO_n=0$ for all $n$. The scalar-free part of $\cO_n$ is $\frac{2n^2+n}3(f\cdot f)^{n-1}\chi\ne0$; in $\chi$ the coefficient of the product of the nine fermion entries is $-7680=-120\cdot4^3$. $\cO_n$ has charges $(4+2n)^{\times3}$ and $7+2n$ letters.
+\end{proposition}
+Since every $Q_0$-image contains a scalar, $\cO_n$ is non-exact. Level 36 \st{C}: in $SU(2)$, $(6,6,6;0,0)$, $\ell=9$,
+\begin{equation}
+\operatorname{rk}(\text{boundaries})=62,\qquad \operatorname{rk}(+\text{products})=65,\qquad \operatorname{rk}(+\cO_1)=66,
+\end{equation}
+with $94$ candidate products (lengths $2+7$; lengths $1,3,5$ have zero cohomology). Centred $U(2)$ representative of $\cO_1$: $633$ trace products, $3{,}908$ component terms; its first formal obstruction has $7{,}222$ trace products, all vanishing on general $2\times2$ matrices (\ghkey{stable-matrix}{\cert{stable-lift/matrix_check.py}}, \ghkey{stable-products}{\cert{products.py}}, \ghkey{stable-primary}{\cert{primary.py}}).
+
+\paragraph{Polarized differential.}
+For $s$ matrix slots, replace slot $i$ by a dyad $v_i\bar v_i$; a multilinear trace word is a permutation $\sigma$ of slots. With $m=\bar\psi\psi$ ($k\times k$) and vacuum $(\det m)^N$, row-to-column connections are
+\begin{equation}
+x_{ij}=\bar v_iv_j,\qquad y_{ij}=(\bar v_i\psi)m^{-1}(\bar\psi v_j),\qquad h_{ij}=(\bar v_iu)(\bar\psi v_j).
+\end{equation}
+$\Delta=\Delta_1+\Delta_2$ acts on a selected $h$ at row $i$ (sign $(-1)^{\#\{j<i:\,j\text{ carries }h\}}$) by
+\begin{equation}
+\Delta_1:\ h\to x,\ \sigma\mapsto\sigma\Bigl(k-\sum_{j\ne i,\ j\in\{y,h\}}(ij)\Bigr),\qquad
+\Delta_2:\ h\to y,\ \sigma\mapsto\sigma\Bigl(N+\sum_{j\in\{y\}}(ij)\Bigr).
+\end{equation}
+
+\paragraph{Finite inverse.}
+For the active rows $A$ ($y$ or $h$), $G^-_A(k)=\sum_{\pi\in S_A}\sgn(\pi)k^{\#\mathrm{cyc}(\pi)}\pi$, $G^+_A(N)=\sum_{\pi\in S_A}N^{\#\mathrm{cyc}(\pi)}\pi$, $J_i=\sum_{j\in A}(ij)$:
+\begin{equation}
+G^-_{A\cup\{i\}}(k)=G^-_A(k)(k-J_i),\qquad G^+_{A\cup\{i\}}(N)=G^+_A(N)(N+J_i).
+\end{equation}
+$J_i$ is a difference of two commuting nested central sums of transpositions, with integer eigenvalues in $[-r,r]$, $r=|A|\le s-1$. For $k\ge s$, with $p_r(t)=\prod_{v=-r}^r(t-v)$,
+\begin{equation}
+(k-J_i)^{-1}=\frac{p_r(k)-p_r(t)}{(k-t)\,p_r(k)}\Big|_{t=J_i}.
+\end{equation}
+This defines $S$ with $\Delta_1S+S\Delta_1=1-\mathrm{pr}_{\text{all }y}$, preserving regular polynomial chains (Section~\Sref{supp:stable}).
+
+\begin{theorem}[Stable surjectivity]\st{A}\label{thm:stable}
+Tree level, physical rank $N$, fixed charge sector with maximal letter number $L$. For every $k\ge L$ the relative integration map with $k$ auxiliary flavours is surjective on cohomology, with lifts built from traces, $M$ and $P$ only. In particular $\cO_n$ ($N=2$, level $24+12n$) lifts for $k\ge12+6n$; for $\cO_1$ at $k=18$, $\int=18!\,19!\,\cO_1$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Let $H$ be the sum of corrections eliminating the lowest $y$-degree part by $\Delta S$ ($\le s$ steps). On a pure-$x$ input at antifield degree zero the terminal action is
+\begin{equation}
+(-1)^sG^+_{\{1..s\}}(N)\bigl(G^-_{\{1..s\}}(k)\bigr)^{-1}.
+\end{equation}
+$\Tr(P^*_\sigma P_\pi)=N^{\#\mathrm{cyc}(\sigma^{-1}\pi)}$ is the matrix of $G^+(N)$, so its kernel is exactly the rank-$N$ trace identities; a physically zero residual therefore satisfies $\Delta Hv=v$. For a physical cycle with trace representative times $(\det m)^N$ as $C_0$,
+\begin{equation}
+C_{j+1}=-HQ_0C_j,\qquad \Delta C_{j+1}=-Q_0C_j,\qquad \Xi=\sum_{0\le j\le L-s_0}(-HQ_0)^jC_0 .
+\end{equation}
+$Q_0$ raises length, $H$ preserves it, so the sum is finite. Integration kills $j>0$ and
+\begin{equation}
+\int(\det m)^N=\prod_{j=0}^{k-1}\frac{(N+j)!}{j!}\ne0 .
+\end{equation}
+For $\cO_n$: charges $4+2n$, each letter consumes at least one unit, $L=12+6n$. The derivation of the polarized differential, regularity of the localized chains and order-independence of the terminal product are in Section~\Sref{supp:stable}.
+\end{proof}
+
+\paragraph{Computed and not computed.}
+\st{C}: the polarized homotopy identities and Gram kernel for $s\le4$, $k=s$, ranks $1,2,3$ ($240$ operator identities, $99$ Gram entries); $40$ comparisons with the native meson differential; native trace identities up to the $4{,}500$-term rank-two minor preimage at $k=3$; fully expanded lifts at $k=3$ (terms $1,42$) and $k=4$ (terms $1,84,192$), residual $0$; all $324$ inverse values at $k=18$; the $7{,}222$-term input identity for $\cO_1$ (\ghkey{stable-verify}{\cert{stable-lift/verify.py}}).
+Not computed: the level-36 columns $j=0,\dots,9$ at $k=18$; any expanded lift of $\cO_n$, $n\ge1$. Injectivity is not addressed.
+
+%======================================================================
+\section{Bulk-side computations}\label{sec:bulk}
+
+\begin{proposition}[Twice-derived flux bracket]\st{C}\label{prop:flux}
+With $z_1=x^{+\dot+}$, $z_2=x^{+\dot-}$, $\epsilon^{\dot+\dot-}=-1$,
+\begin{equation}
+\{\{NF,\phi\},\psi\}=-\frac N{w_1w_2w_3}\bigl(\partial_{z_1}\phi\,\partial_{z_2}\psi-\partial_{z_2}\phi\,\partial_{z_1}\psi\bigr),
+\end{equation}
+\begin{equation}
+\{\{NF,e^{-p_{+\dot a}x^{+\dot a}/2}\},e^{-q_{+\dot a}x^{+\dot a}/2}\}=\frac N4\bigl(p_{+\dot a}q_+{}^{\dot a}\bigr)\frac{e^{-(p+q)_{+\dot a}x^{+\dot a}/2}}{w_1w_2w_3}.
+\end{equation}
+\end{proposition}
+Classical; no boundary coefficient inserted. The inputs are not $D$-cocycles and are not identified with physical composite sources (\ghkey{flux-kernel}{\cert{quantum_bulk_effects/bulk/flux_derived_kernel.py}}).
+
+\begin{remark}[Curved D3 linking]\st{D}\label{rem:curved}
+For $B=z_1b_1(w)+z_2b_2(w)$ with independent $db_1,db_2$ at $0$, $v$ defined by $\iota_v(dw_1dw_2dw_3)=db_1\wedge db_2$, $s$ the volume parameter on $b_1=b_2=0$, and $\mathcal M_r$ the level-$r$ genus-one linking measurement,
+\begin{equation}
+\mathcal M_2(B^4,P;NF)-\mathcal M_1(B^4;NPF)=-\frac N{12}\Res v^iv^j(\partial_iP)(\partial_jF)=\frac N{12}\frac{d^2}{ds^2}P(w(s))\Big|_{s=0}.
+\end{equation}
+Conditional on the componentwise puncture prescription and the matched-graph hypotheses of \ghkey{curved}{\cert{curved-linking/README.md}}; defect counterterms and the quantum Ward completion are not included. For $b_1=w_1-w_3^2/2$, $b_2=w_2$, $P=w_1$: value $N/12$, matched by the explicit factorization $D_s^2=B\mathbf 1$ on the eight-dimensional exterior algebra (\ghkey{curved-check}{\cert{curved-linking/check.py}}).
+\end{remark}
+
+%======================================================================
+\section{Twisted supergravity bulk tests}\label{sec:sugra}
+
+Three local tests of the bulk side: the eleven-dimensional further twist, the first flat type IIB scalar response that survives all donor fusions, and Ward identities from which unknown higher-genus binary coefficients drop out. Inherited inputs (period tables, the flat vertex prescription \cite{LiWang2026}, the anomaly pairing) are marked \st{S}; source: \ghkey{sugra-tests}{\cert{notes/twisted-sugra-bulk-tests/README.md}}.
+
+\subsection{Eleven dimensions: the further-twist symbol}
+
+The further twist of \cite{RaghavendranSaberiWilliams2021,HahnerPaquetteRaghavendran2025} uses the constant two-form $dz_1\wedge dz_2$ on $\C^5$. In the strict field-strength model retain a vector polarization $X$ and a two-form polarization $F$ at holomorphic momentum $p$, with $p(X)=0$, $p\wedge F=0$. With $\Omega=dz_1\wedge\cdots\wedge dz_5$, $\iota_{\alpha^\sharp}\Omega=\alpha$ for a four-form $\alpha$, and cubic coupling $g$,
+\begin{equation}\label{eq:delta11}
+\delta X=-p\wedge\iota_X(dz_1\wedge dz_2),\qquad \delta F=g\,(dz_1\wedge dz_2\wedge F)^\sharp .
+\end{equation}
+
+\begin{proposition}[Fibrewise cohomology]\st{C}\label{prop:strata}
+Even and odd cohomology dimensions of \eqref{eq:delta11} on the momentum strata ($p|_{\C^3}$ the restriction to the three transverse directions; $g\ne0$):
+\begin{equation}
+\begin{array}{c|cc}
+\text{stratum}&\text{even}&\text{odd}\\ \hline
+p|_{\C^3}\ne0&0&0\\
+p|_{\C^3}=0,\ p\ne0&4&4\\
+p=0&2&7
+\end{array}
+\end{equation}
+For $p|_{\C^3}\ne0$ both maps have rank two on four-dimensional spaces; at nonzero planar momentum both vanish; at $p=0$ the two-form map has rank three.
+\end{proposition}
+
+\begin{proposition}[Polynomial cohomology]\st{P+C}\label{prop:koszul}
+On a chart $p=dz_1+q_3dz_3+q_4dz_4+q_5dz_5$, over $R=\C[g,q_3,q_4,q_5]$, \eqref{eq:delta11} is the free complex
+\begin{equation}
+0\to R\xrightarrow{\ q\ }R^3\xrightarrow{\ g\,q\wedge\ }R^3\xrightarrow{\ q\cdot\ }R\to0
+\end{equation}
+of parities even, odd, even, odd, and
+\begin{equation}
+H^{\mathrm{even}}=\frac{\ker(q\cdot)}{g\,\ker(q\cdot)},\qquad H^{\mathrm{odd}}=R/(q_3,q_4,q_5).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Without the factor $g$ the sequence is the Koszul complex of the regular sequence $q_3,q_4,q_5$, exact except at the right end, where its cokernel is $R/(q_3,q_4,q_5)$. Scaling the middle arrow by $g$ leaves the outer kernels and images unchanged and replaces $\operatorname{im}(q\wedge)=\ker(q\cdot)$ by $g\ker(q\cdot)$ at the third term.
+\end{proof}
+$H^{\mathrm{even}}$ is annihilated by $g$; at $g=1$ only $H^{\mathrm{odd}}$, supported at $q=0$, remains. The fibre at $q=0$ keeps all arrows zero and the exterior dimensions $1,3,3,1$: four even and four odd modes, as in Proposition~\ref{prop:strata}.
+
+\begin{proposition}[No uniform local contraction]\st{P}\label{prop:locality}
+On $q_3=t$, $q_4=q_5=0$: $H^{\mathrm{even}}=(\C[g,t]/(gt))^2$, $H^{\mathrm{odd}}=(\C[g,t]/t)^2$. No matrix $h$ of constant-coefficient finite-order differential operators satisfies $\delta h+h\delta=\mathrm{id}$ on the full normal complex.
+\end{proposition}
+\begin{proof}
+At fixed $g\ne0$, $t\ne0$ each pair is contractible with inverse using $t^{-1}$ (two pairs also $g^{-1}$). A uniform $h$ has polynomial momentum entries. At $t=0$ the left side of $\delta h+h\delta=\mathrm{id}$ vanishes and the right side is the identity.
+\end{proof}
+The anomaly pairing $-63g/(256\pi^{10})$ and the vanishing of its restriction to the residual Hamiltonian inputs are inherited \st{S} (\ghkey{current-complex}{\cert{sugra-11d-qme/collaboration/current_complex}}). Proposition~\ref{prop:locality} shows that this restriction supplies no translation-invariant finite-jet primitive; a primitive for the particular nonlinear density must be tested in the full local complex with total derivatives and the formal coupling (Open problem~\ref{prob:11d}). Details: \ghkey{further-twist}{\cert{sugra-11d-qme/developments_2026_11/REPORT.md}}.
+
+\subsection{Type IIB: a scalar response beginning at genus four}
+
+Minimal fivefold scalar descendants $A_k$, $0\le k\le4$; three scalar insertions with planar momenta $e_1,e_2,-e_1-e_2$ and total descendant level four. Coefficients per distinct permutation of the levels:
+\begin{equation}\label{eq:polar}
+\begin{array}{c|rrrr}
+\text{levels}&(4,0,0)&(3,1,0)&(2,2,0)&(2,1,1)\\ \hline
+C_{k_1,k_2,k_3}&2&-1&1&0\\
+\text{permutations}&3&6&3&3
+\end{array}
+\end{equation}
+Hard momenta $e_1-4e_3-4e_4-4e_5$, $e_2$, $-e_1-e_2$; primary scalar $e^{z_3}+e^{z_4}+e^{z_5}$ and primary vector $e^{z_4}\partial_{z_3}$; the coefficient linear in each hard wave and in the vector.
+
+\begin{proposition}[Donor cancellation]\st{P+C}\label{prop:donor}
+For every $\ell_1+\ell_2+\ell_3=3$,
+\begin{equation}
+C_{\ell_1+1,\ell_2,\ell_3}+C_{\ell_1,\ell_2+1,\ell_3}+C_{\ell_1,\ell_2,\ell_3+1}=0,
+\end{equation}
+so every nonempty set of donors (primary insertions absorbed into one of the three descendant insertions in the string-equation expansion) cancels, including labelled multinomial multiplicities, and
+\begin{equation}
+3\cdot2\cdot\frac{4!}{4!}-6\cdot\frac{4!}{3!\,1!}+3\cdot\frac{4!}{2!\,2!}=6-24+18=0 .
+\end{equation}
+Symmetric three-insertion polarizations with $0\le k_j\le4$ obeying the donor identity exist only at total levels $0,2,3,4,6$, one dimension each \st{C}.
+\end{proposition}
+
+\begin{remark}[First nonzero response]\st{D}\label{rem:genus4}
+After donor cancellation, retaining the three hard marks forgets $2g+4$ primary marks at genus $g$. At fixed curve and hard marks the forgotten momenta enter only the three transverse Abel maps; each Jacobian has complex dimension $g$, so the combined vertical rank is $\le3g$. Since $2g+4-3g=4-g>0$ for $g=1,2,3$, the required vertical top-degree coefficient vanishes. With the inherited planar genus-four periods \st{S}
+\begin{equation}
+V_{4;(4,0,0)}=\tfrac{731}{1024192512000},\quad V_{4;(3,1,0)}=\tfrac{1493}{438939648000},\quad V_{4;(2,2,0)}=\tfrac{157}{29262643200},\quad V_{4;(2,1,1)}=\tfrac{433}{37623398400},
+\end{equation}
+\begin{equation}
+6V_{4;(4,0,0)}-6V_{4;(3,1,0)}+3V_{4;(2,2,0)}=-\frac{31}{1024192512000}.
+\end{equation}
+Transverse fibre $(4!)^3=13824$, scalar multiplicities $(3,3,4)$ giving the divisor $3!\,3!\,4!=864$, root-vector pairing $1$, sign $-(-1)^4=-1$:
+\begin{equation}
+Q_0\phi(0)=Q_1\phi(0)=Q_2\phi(0)=Q_3\phi(0)=0,\qquad (2\pi\ii)^{20}Q_4\phi(0)=\frac{31}{64012032000}.
+\end{equation}
+Conditional on the flat vertex prescription of \cite{LiWang2026} and the inherited periods. The level-six polarization kills lower genera; its genus-six period is not evaluated. A boundary image requires the punctured D3 background and the bulk-to-boundary map (Open problem~\ref{prob:transfer}). Certificate: \ghkey{delayed}{\cert{twisted-holography-N4/developments_2026_11/REPORT.md}}.
+\end{remark}
+
+\subsection{Ward identities without unknown higher-genus periods}
+
+In a fixed normal cubic background $B$ the positive-genus primary tangent operations are binary \st{S}. With $q_g$ their coefficients times $(-1)^g(2\pi\ii)^{5g}$ and $\hbar$ the genus variable, the multiplier of the planar determinant $s$ is
+\begin{equation}
+\mathcal F(s)=\sum_{g\ge0}q_g\hbar^gs^{2g+1},\qquad q_0=1,\quad q_1=0,\quad q_2=\frac{s(B)}{51840},
+\end{equation}
+$s(B)$ the degree-four invariant of the normal cubic. $J^{(1)}_g,J^{(2)}_g$: genus-$g$ coefficients of the cyclic Jacobiator on $(p,q,r)=((1,0),(0,1),(1,2))$ and $((1,0),(0,1),(2,3))$.
+
+\begin{proposition}[Period-free combinations]\st{C}\label{prop:ward}
+With every ordered genus split,
+\begin{equation}
+J_4^{(1)}=17640q_4-780q_2^2,\qquad J_4^{(2)}=408240q_4-26280q_2^2,
+\end{equation}
+\begin{equation}
+7J_4^{(2)}-162J_4^{(1)}=-57600q_2^2=-\frac{s(B)^2}{46656},
+\end{equation}
+\begin{equation}
+32J_5^{(2)}-1389J_5^{(1)}=-5040000q_2q_3,\qquad 13J_6^{(2)}-1038J_6^{(1)}=4838400q_2q_4-20180160q_3^2 .
+\end{equation}
+\end{proposition}
+On $s(B)=0$ the genus-six right side is $-20180160q_3^2$, independent of $q_6$ and $q_4$. Choosing the higher-genus coefficients of the isolated binary cannot cancel these targets; other contributions of the complete Ward identity must.
+
+\begin{proposition}[Strict Jacobi forces Moyal coefficients]\st{P}\label{prop:moyal}
+Let $a,b,c$ be the cyclic pairwise determinants of three planar momenta and $\mathcal F$ an odd formal series with $\mathcal F'(0)=1$. Strict Jacobi for the alternating determinant-only binary,
+\begin{equation}
+\mathcal F(a)\mathcal F(b-c)+\mathcal F(b)\mathcal F(c-a)+\mathcal F(c)\mathcal F(a-b)=0,
+\end{equation}
+holds iff
+\begin{equation}
+\mathcal F(a)=\sum_{g\ge0}\frac{(6q_1\hbar)^g}{(2g+1)!}a^{2g+1},\qquad q_g=\frac{(6q_1)^g}{(2g+1)!}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\partial_c$ at $c=0$, with $\mathcal F(0)=0$, $\mathcal F'(0)=1$ and $\mathcal F$ odd: $\mathcal F(a-b)=\mathcal F(a)\mathcal F'(b)-\mathcal F(b)\mathcal F'(a)$. Two derivatives in $b$ at $b=0$: $\mathcal F''(a)=\mathcal F'''(0)\mathcal F(a)$. With $\mathcal F'''(0)=6q_1\hbar$ the odd solution with $\mathcal F'(0)=1$ is the displayed series; it satisfies the identity by the addition formula of $\sinh$.
+\end{proof}
+The inherited flat binary has $q_1=0$, so strict Jacobi in this isolated class would force $q_g=0$ for all $g>0$; Proposition~\ref{prop:ward} quantifies the required completion. Certificate: \ghkey{ward}{\cert{iib-bcov/developments_2026_11/REPORT.md}}, \ghkey{cross-sector}{\cert{checks/cross_sector_checks.py}}.
+
+\subsection{Compact directions: support and routing}\label{sec:compact}
+
+For the eleven-dimensional theta graph, a two-loop holomorphic graph kernel \cite{PaperI,PaperII}, the three paths $A,B,C$ carry momentum columns $(p_i,0)$, $(p_i,p_i)$, $(0,p_i)$ in two copies of the five-dimensional holomorphic cotangent space. On $r$ compact directions let $\mathcal A,\mathcal B,\mathcal C$ be the spans of the compact covectors on the three paths.
+
+\begin{proposition}[Routing rank and sharp support]\st{P+C}\label{prop:compact}
+(i) The compact rank is $\dim\mathcal A+\dim\mathcal B+\dim\mathcal C-\dim(\mathcal A\cap\mathcal B\cap\mathcal C)$.
+(ii) A nonzero full determinant needs at least $2r$ slots with compact momentum, the covectors within each path independent and $\mathcal A\cap\mathcal B\cap\mathcal C=0$.
+(iii) On the shape $(1,6,6)$ with $(p_i)_{B}=(e_1,\dots,e_5)$, $(p_i)_C=(-e_1,\dots,-e_5)$ the bound is attained for every $1\le r\le5$, with
+\begin{equation}
+D_\theta=\det\begin{pmatrix}\mathbf 1_5&0\\\mathbf 1_5&-\mathbf 1_5\end{pmatrix}=-1,\qquad
+K_{166}=\frac{D_\theta}2\frac{\Gamma(11/2)\Gamma(1/2)^2}{\Gamma(13/2)(5!)^2}=-\frac{\pi}{158400}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+(i) The map $(a,b,c)\mapsto(a+b,b+c)$ on $\mathcal A\oplus\mathcal B\oplus\mathcal C$ has kernel $\{(-b,b,-b):b\in\mathcal A\cap\mathcal B\cap\mathcal C\}$; rank--nullity. (ii) The noncompact columns span at most $2(5-r)$ dimensions, so the compact rank must be $2r$; by (i) this needs $\dim\mathcal A+\dim\mathcal B+\dim\mathcal C\ge2r$ with equality conditions as stated. (iii) Momentum conservation holds; any $r$ of the five directions compact give $2r$ compact slots and compact rank $2r$. $\Gamma(11/2)/\Gamma(13/2)=2/11$, $\Gamma(1/2)^2=\pi$, $(5!)^2=14400$: $K_{166}=-\tfrac12\cdot\tfrac2{11}\cdot\tfrac{\pi}{14400}=-\pi/158400$.
+\end{proof}
+The complete supergravity coefficient at these inputs (polarizations, vertex contractions, all five theta shapes) is not computed. Certificate: \ghkey{compact-check}{\cert{checks/compact_momentum_rank.py}} ($120$ rational examples, two constructions); \ghkey{compact}{\cert{compact_momenta.md}}.
+
+%======================================================================
+\section{The eleven-dimensional curvature coupling}\label{sec:curv}
+
+Source: \ghkey{curv}{\cert{sugra-11d-qme/curvature-coupling/README.md}}, \ghkey{curv-density}{\cert{density.md}}.
+
+\subsection{Membrane charge on a product of K3 surfaces}
+
+Spacetime $\R\times E\times S_1\times S_2$, $E$ elliptic, $S_i$ K3; $C$ along $\R\times E$ is the surviving component $\gamma^{1;1}$ \cite{RaghavendranSaberiWilliams2021}.
+
+\begin{proposition}\st{P}\label{prop:X8}
+For $c_1=0$,
+\begin{equation}
+p_1=-2c_2,\qquad p_2=c_2^2+2c_4,\qquad X_8=\frac{p_1^2-4p_2}{192}=-\frac{c_4}{24},
+\end{equation}
+and on $S_1\times S_2$
+\begin{equation}
+\int p_1^2=2(-48)^2=4608,\qquad \int p_2=(-48)^2=2304,\qquad \int C\wedge X_8=-24\int_{\R\times E}C .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$p_1^2-4p_2=4c_2^2-4c_2^2-8c_4=-8c_4$. By Whitney, $c_2=c_2(S_1)+c_2(S_2)$, $c_4=c_2(S_1)c_2(S_2)$, $\int_{S_i}c_2=24$: $\int c_4=576$, $\int p_1^2=4\cdot2\cdot576=4608$, $\int p_2=2\cdot576+2\cdot576=2304$, $\int X_8=-576/24=-24$.
+\end{proof}
+Reduction on either circle of a product flat $E$ gives the same coefficient for the type IIA two-form \cite{VafaWitten1995,HauptLukasStelle2008}.
+
+\begin{proposition}[Flux checks]\st{P}\label{prop:flux3}
+On Kummer resolutions \cite{Nikulin1975} let $u$ be the difference of two exceptional curves on $S_1$ and $v$ the sum of $r$ such differences on disjoint pairs on $S_2$, $r=0,1,3$. Then $[T_3G_{\mathrm{flux}}/(2\pi)]=u\smile v$ is permitted by shifted flux quantization ($c_2/2$ integral), and
+\begin{equation}
+\int_{S_1}u^2=-4,\qquad\int_{S_2}v^2=-4r,\qquad \tfrac12\int_{S_1\times S_2}(u\smile v)^2=8r,
+\end{equation}
+so $24-8r=24,16,0$ membranes wrap $E$ \cite[(2.11),(3.3)--(3.6)]{HauptLukasStelle2008}.
+\end{proposition}
+The exceptional curves are disjoint with self-intersection $-2$; translations by two-torsion points permute them transitively, so an averaged K\"ahler class gives equal areas and $u,v$ are primitive $(1,1)$ classes. This is a cohomological source equation.
+
+\subsection{The flat fourth Chern form and its five-field completion}
+
+Strict quotient $\nu=0$, $D_aX^a=0$; five conserving momenta $p_1,\dots,p_5$; vector waves $u_i^a$ with $p_{ia}u_i^a=0$; potential waves $c_{ia}$; $\det$ of five covectors against $\Omega^{-1}$. A vector wave supplies the rank-one curvature $-u_i^ap_{ib}$ and the exterior factor $p_i$.
+
+\begin{proposition}[Fourth Chern symbol]\st{P+C}\label{prop:c4}
+For four vector waves and one marked potential the polarized fourth Chern polynomial is
+\begin{equation}\label{eq:c4sym}
+\det(c_5,p_1,p_2,p_3,p_4)\,\det\bigl(p_{ia}u_j^a\bigr)_{1\le i,j\le4},
+\end{equation}
+with common factor $-(\ii/(2\pi))^4/24$ for $X_8$.
+\end{proposition}
+\begin{proof}
+The coefficient of $t_1t_2t_3t_4$ in the fourth elementary symmetric polynomial of $\sum_it_iu_i^ap_{ib}$ is the $4\times4$ minor by Cauchy--Binet; the four curvature signs multiply to $+1$. Independent check: $c_4=(\ii/2\pi)^4\bigl((\tr R^2)^2-2\tr R^4\bigr)/8$ for traceless $R$ \st{C}.
+\end{proof}
+
+On the quotient
+\begin{equation}
+QX^a=-X^bD_bX^a+\frac g2\bigl((\partial\gamma)\wedge(\partial\gamma)\bigr)^{\sharp a},\qquad Q\gamma=\partial\beta'-\mathcal L_X\gamma,\qquad \beta'=\beta+X^a\gamma_a \quad\text{\ghkey{cohomology-11d}{(strict differential)}}.
+\end{equation}
+Add, in the sector with vectors in slots $1,2$ and potentials in $3,4,5$,
+\begin{equation}\label{eq:V2}
+g\sum_{k\in\{3,4,5\}}(p_k\wedge c_k)(u_1,u_2)\prod_{i\in\{3,4,5\}\setminus\{k\}}\det(p_1,p_2,p_3,p_4,c_i),
+\end{equation}
+and in the five-potential sector ($30$ terms; pairs unordered internally)
+\begin{equation}\label{eq:V3}
+\frac{g^2}5\sum_{\{i,j\}\sqcup\{k,l\}\sqcup\{m\}=\{1,\dots,5\}}\det(p_1,p_2,p_3,p_4,c_i)\det(p_1,p_2,p_3,p_4,c_j)\det(p_k,c_k,p_l,c_l,c_m).
+\end{equation}
+
+\begin{proposition}[Closure]\st{P+C}\label{prop:closure}
+\eqref{eq:c4sym}$+$\eqref{eq:V2}$+$\eqref{eq:V3} is closed under the strict tree differential at every power of $g$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Fusing vectors $i,j$ gives momentum $p_i+p_j$ and polarization $p_j(u_i)u_j-p_i(u_j)u_i$; the Lie derivative of the potential in slot $j$ gives $p_j(u_i)c_j+c_j(u_i)p_i$; fusing two potentials gives $g(p_i\wedge c_i\wedge p_j\wedge c_j)^\sharp$. On the open set where the first five momenta are independent a frame change takes them to the coordinate covectors; the frame identities below run over a basis of all polarizations, and multilinearity proves the identities there. Each vector with its independent momentum satisfies the irreducible equation $p_{ia}u_i^a=0$, the dependent last momentum belongs to a potential, so the polynomial identities extend to every conserving degenerate frame. The five-potential term has no vector for a further two-form fusion. Frame example and signed control values: Section~\Sref{supp:curv}.
+\end{proof}
+Checks \st{C}: exhaustive frame identities on six inputs:
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule
+vectors among six inputs & independent components & with nonzero cancellation\\
+\midrule
+5 & $4^5\cdot5=5120$ & 360\\
+3 & $4^3\cdot5^3=8000$ & 204\\
+1 & $4\cdot5^5=12500$ & 552\\
+\bottomrule
+\end{tabular}
+\end{center}
+and $256+400+625=1281$ zero components for the exact shift $c_i=p_i$ (\ghkey{curv-verify}{\cert{curvature-coupling/verify.py}}).
+
+\begin{proposition}[Non-exactness]\st{P}\label{prop:nonexact}
+The leading vertex \eqref{eq:c4sym} is a nonzero class among translation-invariant full-wedge holomorphic local cochains at $g=0$; the completed cocycle is non-exact over formal nonnegative powers of $g$.
+\end{proposition}
+\begin{proof}
+A primitive needs three vectors and one potential; setting $\beta'=0$ commutes with the $g=0$ differential. An invariant primitive needs one inverse volume (seven derivatives, one potential covector, three vector polarizations). Four conserving momenta span at most three directions and the marked covector at most one more, so every five-covector determinant vanishes; the invariant tensor theorem reduces the other contractions to evaluations, and averaging over $SU(5)$ supplies an invariant primitive if one exists. The leading symbol is nonzero on each of the nine transverse permutation-matrix tests.
+\end{proof}
+
+\subsection{Self-bracket and the two-loop detector}
+
+The two-loop detector is the closed ten-input sector (nine vectors, one potential) on which the order-$g\hbar^2$ obstruction $-63g/(256\pi^{10})$ is measured \st{S} (\ghkey{current-complex}{\cert{current_complex/README.md}}).
+
+Varying \eqref{eq:c4sym} in its potential gives the vector current $(p_1\wedge p_2\wedge p_3\wedge p_4)^{\sharp a}\det(p_{ib}u_j^b)_{1\le i,j\le4}$. Its self-composition on seven vectors and one potential, in the frame of Section~\Sref{supp:curv}, receives a contribution only from inner slots $\{3,4,6,7\}$ among $35$ unshuffles and equals $+1$ in units of the squared characteristic-form factor \st{C}. This is a cochain value.
+
+\begin{proposition}[Zero projection]\st{P}\label{prop:zeroproj}
+Let $w=\#\gamma+\#\beta$. A connected one-loop graph with one insertion of the five-field deformation and $v$ ordinary vertices, $m$ of them cubic potential vertices, has surviving weight
+\begin{equation}
+w_{\mathrm{insertion}}+v+2m-(v+1)=w_{\mathrm{insertion}}+2m-1,\qquad w_{\mathrm{insertion}}\in\{1,3,5\},
+\end{equation}
+which is even. The measured two-loop defect (nine vectors, one potential) has $w=1$, so single-insertion sewing and the self-bracket ($5+5-2=8$ inputs) have zero projection on it. For any lift preserving weight parity and determinant characters, a self-bracket reaches $w=1$ only from two $w=1$ terms, of character $\det^{-2}$; the measured sector has excess $23+1-9=15$ covectors, character $\det^{-3}$.
+\end{proposition}
+\begin{proof}
+Each internal edge consumes one letter of weight $w$; ordinary vertices have weight one, a cubic potential vertex weight three; a one-loop graph with $v$ ordinary vertices and one insertion has $v+1$ internal edges. Canonical BV pairings contract a vector against a covector or two scalar slots, so characters multiply in brackets; five excess covectors give $\det^{-1}$ per $w=1$ term.
+\end{proof}
+
+\begin{proposition}[Lift through density and divergence]\st{P}\label{prop:density}
+In the flat translation-invariant full-wedge local potential theory the five-field cocycle lifts to every field arity; at order $g^s$ its coefficients have $8+s$ holomorphic derivatives, weight $w=1+2s$ and character $\det^{-(1+s)}$. Its projection on the measured order-$g\hbar^2$ obstruction is zero for every overall coefficient; hence no multiple of this class cancels $-63g/(256\pi^{10})$ \st{S}.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Coordinates $\rho=1-\nu$, $X^a=\mu^a/\rho$. On a vector slot of momentum $p$, $h(T_a(p)X^a)=\frac{\nu}{d+4}\partial T_a/\partial p_a$ ($T$ of degree $d$), $h(f\nu)=0$, satisfies $dh+hd=1-P$ with $P$ the trace-free projection, by $\partial_{p_a}(p_af)=(5+d-1)f$. The tensor homotopy $H=h_1+P_1h_2+\cdots$ and $h_{\mathrm{lin}}=H(1+d_\gamma H+Hd_\gamma)^{-1}$ (a finite geometric series, no momentum inverted) contract the kernel of restriction; recursive correction $-h_{\mathrm{lin}}e$ of the arity-$(n+1)$ error gives the lift. Weight and character are preserved; the parity argument of Proposition~\ref{prop:zeroproj} applies at each $s$. Full proof: Section~\Sref{supp:density}.
+\end{proof}
+Explicit six-field coefficient for the formerly excluded longitudinal vector in the Ward frame: $-2$ \st{C}; the constant-density six-field coefficient equals twice the five-potential coefficient at every momentum and polarization \st{P} (\ghkey{curv-density-lift}{\cert{density_lift.py}}). The complete supersymmetric image of the physical higher-derivative action is open.
+
+%======================================================================
+\section{Wilson lines in four-dimensional Chern--Simons theory}\label{sec:lines}
+
+On $\R^2\times\C$ the first oriented line runs along $(s,0)$ at $z_1$, the second along $(t\cos\theta,t\sin\theta)$ at $z_2$, $0<\theta<\pi$, $z=z_1-z_2\ne0$; flat gauge, ordinary path-ordered exponentials, geometric spectral parameters \cite[\S\S3.6, 4, (8.26)]{CWY1}. A finite line counterterm translating a spectral parameter translates the formulas. $c_{\rho,\rho'}$ is the inverse invariant form acting in the two line representations \cite[(4.12)]{CWY1}; $t_{A,\rho}$, $t^A_{\rho'}$ dual generators; products along both lines in increasing endpoint order. Source: \ghkey{cs}{\cert{line-defects/4d-cs-crossing/README.md}}.
+
+\subsection{The crossing at order \texorpdfstring{$\hbar^2$}{hbar squared}}
+
+The component of \cite[(4.4)--(4.6)]{CWY1} coupling the two tangents, colour and $\hbar$ stripped, is
+\begin{equation}\label{eq:exch}
+\frac{\bar z\sin\theta}{\pi}\frac{ds\,dt}{(s^2-2st\cos\theta+t^2+|z|^2)^2}.
+\end{equation}
+
+\begin{proposition}[One exchange]\st{P+C}\label{prop:one}
+\begin{equation}
+I_1=\hbar c_{\rho,\rho'}\int\eqref{eq:exch}=\frac{\hbar c_{\rho,\rho'}}{z}\quad(0<\theta<\pi).
+\end{equation}
+With Fourier weight $e^{\ii ks+\ii\ell t}$ and $|p|^2=k^2+(k\cos\theta+\ell)^2/\sin^2\theta>0$,
+\begin{equation}
+\hbar c_{\rho,\rho'}\,\bar z\int_0^\infty e^{-|z|^2u-|p|^2/(4u)}du=\frac{\hbar c_{\rho,\rho'}}{z}\,|z|\,|p|\,K_1(|z|\,|p|).
+\end{equation}
+\end{proposition}
+\begin{proof}
+$(x,y)=(s-t\cos\theta,-t\sin\theta)$ has $|\partial(x,y)/\partial(s,t)|=\sin\theta$ and $s^2-2st\cos\theta+t^2=x^2+y^2$, so
+\begin{equation}
+I_1=\hbar c_{\rho,\rho'}\,\frac{\bar z}{\pi}\int\frac{dx\,dy}{(x^2+y^2+|z|^2)^2}=\hbar c_{\rho,\rho'}\,2\bar z\int_0^\infty\frac{r\,dr}{(r^2+|z|^2)^2}=\frac{\hbar c_{\rho,\rho'}\bar z}{|z|^2}=\frac{\hbar c_{\rho,\rho'}}z .
+\end{equation}
+For the transform insert $(r^2+|z|^2)^{-2}=\int_0^\infty u\,e^{-u(r^2+|z|^2)}du$; the Gaussian in $(x,y)$ gives $(\pi/u)e^{-|p|^2/(4u)}$, and $\int_0^\infty e^{-au-b/u}du=2\sqrt{b/a}\,K_1(2\sqrt{ab})$ with $a=|z|^2$, $b=|p|^2/4$ gives $|p|K_1(|z||p|)/|z|$; times $\bar z$ this is $|z||p|K_1(|z||p|)/z$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.5,>=Stealth]
+\def\th{55}
+\fill[black!10] (0,0) -- (1.5,0) arc (0:{-(180-\th)}:1.5) -- cycle;
+\fill[MidnightBlue!20] (0,0) -- (1.5,0) arc (0:\th:1.5) -- cycle;
+\draw[->] (-1.8,0) -- (1.9,0) node[right] {\small $d_x$};
+\draw[->] (0,-1.7) -- (0,1.7) node[above] {\small $d_y$};
+\draw[thick,->] (0,0) -- (1.6,0);
+\draw[thick,->] (0,0) -- ({1.6*cos(\th)},{1.6*sin(\th)}) node[above right] {\small $(\cos\theta,\sin\theta)$};
+\draw[thick,->] (0,0) -- ({-1.6*cos(\th)},{-1.6*sin(\th)}) node[below left] {\small $(-\cos\theta,-\sin\theta)$};
+\draw (0.42,0) arc (0:\th:0.42); \node at ({0.6*cos(\th/2)},{0.6*sin(\th/2)}) {\small$\theta$};
+\node[anchor=west] at (2.2,0.75) {\small $\Delta t<0$: opening $\theta$};
+\node[anchor=west] at (2.2,-0.75) {\small $\Delta t>0$: opening $\pi-\theta$};
+\end{tikzpicture}
+\caption{Difference $d=(x_2-x_1,y_2-y_1)=\Delta s\,(1,0)+\Delta t\,(-\cos\theta,-\sin\theta)$ of two exchanges in the relative plane, $\Delta s=s_2-s_1>0$. For $\Delta t>0$ it lies in the grey cone of opening $\pi-\theta$, for $\Delta t<0$ in the blue cone of opening $\theta$. The law of $d$ is rotation invariant.}
+\label{fig:cones}
+\end{figure}
+
+\begin{proposition}[Two orderings]\st{P+C}\label{prop:crossing}
+The two ordered exchange integrals at fixed $s_2>s_1$, including both propagators, are
+\begin{equation}\label{eq:weights}
+\frac{\pi-\theta}{2\pi z^2}\quad(t_2>t_1),\qquad \frac{\theta}{2\pi z^2}\quad(t_2<t_1),
+\end{equation}
+and the complete order-$\hbar^2$ coefficient of the vacuum-normalized crossing is
+\begin{equation}\label{eq:R2}
+[\hbar^2]R=\frac1{2\pi z^2}\Bigl[(\pi-\theta)\,t_{A,\rho}t_{B,\rho}\otimes t^A_{\rho'}t^B_{\rho'}+\theta\,t_{A,\rho}t_{B,\rho}\otimes t^B_{\rho'}t^A_{\rho'}\Bigr].
+\end{equation}
+For $\mathfrak{sl}_N$ in the defining representation with the trace pairing, $c=c_{\rho,\rho'}=P-I/N$ and
+\begin{equation}\label{eq:R2sl}
+[\hbar^2]R=\frac{c^2}{2z^2}+\frac{N\theta}{2\pi z^2}\,c .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Weights.} $z$ times \eqref{eq:exch} is the probability density $|z|^2/\{\pi(x^2+y^2+|z|^2)^2\}$ in the relative plane (total mass $1$ by Proposition~\ref{prop:one}). Two exchanges are independent copies $(x_1,y_1)$, $(x_2,y_2)$; their difference has a rotation-invariant law. By $d=\Delta s\,(1,0)+\Delta t\,(-\cos\theta,-\sin\theta)$, $s_2>s_1$ and $t_2>t_1$ select the cone spanned by $(1,0)$ and $(-\cos\theta,-\sin\theta)$, of opening $\pi-\theta$; $s_2>s_1$, $t_2<t_1$ select the cone spanned by $(1,0)$ and $(\cos\theta,\sin\theta)$, of opening $\theta$ (Figure~\ref{fig:cones}). Rotation invariance gives the fractions $(\pi-\theta)/(2\pi)$ and $\theta/(2\pi)$ of the total mass $1/z^2$. Equivalently, the density of the difference per unit area is
+\begin{equation}
+\frac{2|z|^4}{\pi}\int_0^1\frac{u(1-u)\,du}{[|z|^2+u(1-u)r^2]^3},
+\end{equation}
+since integrating the translated common point gives $\pi/(3[|z|^2+u(1-u)r^2]^3)$; its integral against $r\,dr$ is $1/(2\pi)$ per angular direction. All scalar ordering integrals are absolutely convergent.
+
+\emph{Exhaustion.} With $m$ line endpoints and $v$ cubic bulk vertices there are $(m+3v)/2$ propagators at order $\hbar^{(m+v)/2}$; a crossing needs an endpoint on each line. At order two: $(m,v)=(4,0),(3,1),(2,2)$.
+$(4,0)$: same-line exchange vanishes on two parallel tangents; the two Wick pairings connecting the lines are the two ordered integrals, path ordering fixing the simplex on each line.
+$(3,1)$: two endpoints on the same straight line attach to the cubic vertex; with that line on the $x$-axis at $z_1$, contracting \cite[(4.5)]{CWY1} with its tangent gives for both legs the same bulk one-form $-y\,d\bar z+2(\bar z_{\mathrm{bulk}}-\bar z_1)\,dy$ up to scalar denominators, whose exterior square vanishes.
+$(2,2)$: the connected tadpole-free graph has two edges between the same bulk vertices; in the form Feynman rule \cite[(8.26)]{CWY1} their product is $\pm\mathcal P\wedge\mathcal P=0$, $\mathcal P$ the propagator form, since $\mathcal P$ lies in the exterior algebra of $dx,dy,d\bar z$. A tadpole contracts the antisymmetric cubic colour tensor with the symmetric inverse form. Vacuum components cancel in the normalized crossing. Both exterior zeros persist for every smooth radial cutoff of the propagator numerator.
+
+\emph{Colour.} $c=t_A\otimes t^A$, so $t_At_B\otimes t^At^B=c^2$. For $\mathfrak{gl}_N$ the trace-dual of $E_{ij}$ is $E_{ji}$; equal orders give the identity and opposite orders $N$ times the permutation; removing the scalar generator subtracts the same single-trace terms from both, so $t_At_B\otimes(t^Bt^A-t^At^B)=Nc$. Hence $[\hbar^2]R=\frac1{2\pi z^2}\bigl[\pi c^2+\theta Nc\bigr]$, which is \eqref{eq:R2sl}.
+\end{proof}
+The coefficient of $\theta$ carries the dual Coxeter number of $\mathfrak{sl}_N$ in the normalization of \cite[\S3.6]{CWY1}. Certificate: \ghkey{cs-verify}{\cert{4d-cs-crossing/verify.py}} (conditional Gaussian angle weights, Fourier transform, both exterior cancellations, ordered colours in independent trace-dual bases of $\mathfrak{sl}_2$ to $\mathfrak{sl}_5$).
+
+\begin{proposition}[Abelian crossing]\st{P+C}\label{prop:abelian}
+For an abelian gauge algebra at zero Fourier momentum, $[\hbar^n]R=c_{\rho,\rho'}^n/(n!\,z^n)$, i.e.\ $R=\exp(\hbar c_{\rho,\rho'}/z)$.
+\end{proposition}
+\begin{proof}
+The bulk action is Gaussian. Sorting the endpoints on the first line divides the unrestricted product integral by $n!$; the $n!$ pairings on the other line partition its relative orders, each with the same colour; self-contractions vanish. Abelian order chambers are checked through order seven.
+\end{proof}
+
+\subsection{Order \texorpdfstring{$\hbar^3$}{hbar cubed}: the cubic trace}
+
+Write $\Tr$ for the trace over $V\otimes V$, $V=\C^N$. Let $H(\theta)/z^3$ be the integral of the graph with two cubic vertices joined by a propagator, each attached once to each line, before symmetry factor and colour, and $p(\theta)$ the probability that the relative permutation of the two endpoint rankings of three exchanges is odd.
+
+\begin{proposition}[Cubic trace]\st{P+C}\label{prop:cubic}
+\begin{equation}
+H(\theta)=\frac1\pi\Bigl[\frac{\cos\theta}{\sin^3\theta}\Bigl(\theta(\pi-\theta)-\sin^2\theta-2\bigl(\tfrac\pi2-\theta\bigr)\sin\theta\cos\theta\Bigr)-\bigl(\tfrac\pi2-\theta\bigr)\Bigr],\qquad p(\theta)=6H(\theta)-1+\frac{3\theta}{\pi},
+\end{equation}
+and
+\begin{equation}\label{eq:cubictrace}
+z^3[\hbar^3]\Tr R=\frac{\Tr(c^3)}6+N(N^2-1)\Bigl(\frac{p(\theta)}6-H(\theta)\Bigr)=-\frac{N^2-1}{3N}+N(N^2-1)\Bigl(\frac{\theta}{2\pi}-\frac16\Bigr).
+\end{equation}
+$H(0^+)=1/6$, $H(\pi/2)=0$, $H(\pi^-)=-1/6$; $H\ne0$ for $0<\theta<\pi/2$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+The bulk graph reduces, after Schwinger parametrization of the five propagators and Gaussian integration, to $H(\theta)=\frac{\cos\theta}{4\pi}\int_0^\pi J(\sin\theta\sin\phi)\,d\phi$ with $J(k)=8\int_0^1t^2dt/(1+kt)-2/(1+k)$, $0\le J\le2/3$. The inversion probabilities follow from the gap law of three rotation-invariant points; $p''=6H''$ with $p(0)=0$, $p'(0^+)=3/\pi$, $H'(0^+)=0$. Colour: even relative permutations give $\Tr(c^3)=-2(N^2-1)/N$; an odd ordering adds $N\Tr(c^2)=N(N^2-1)$; the bulk graph has symmetry factor $1/2$ and colour $-2N(N^2-1)$. Exhaustion at order three leaves only the three exchanges and the two-vertex graph. Full derivation: Section~\Sref{supp:cubic}.
+\end{proof}
+At $N=3$, $\theta=\pi/3$ the trace is $-8/9$; the exchange and two-vertex terms each contain $H(\pi/3)$ and these cancel. Right angle: $(N^2-1)(N^2-4)/(12N)$. Certificate: \ghkey{cs-cubic-py}{\cert{4d-cs-crossing/cubic_trace.py}}.
+
+\begin{remark}[Determinant fusion and the cubic matrix]\st{D}\label{rem:fusion}
+At $\theta=0$ write $R=AI+BP$. Yang--Baxter for $U=B/A$ gives $1/U(u+v)=1/U(u)+1/U(v)$, and the single exchange fixes $U(z)=\hbar/z$. Assuming that rotating a line shifts its spectral coordinate linearly in the turning angle, translation and joint scaling of $z,\hbar$ make the shift linear in $\hbar$, and matching $N\theta c/(2\pi)$ in \eqref{eq:R2sl} gives
+\begin{equation}
+u=z-\frac{N\theta}{2\pi}\hbar,\qquad R(z,\theta)=A(u)\Bigl(I+\frac\hbar uP\Bigr),\qquad A(\infty)=1 .
+\end{equation}
+The determinant vertex \cite[\S\S4, 6]{CWY2} with turning angle $2\pi/N$ between legs gives spectral spacing $\hbar$ in the trace pairing (\cite[(4.3)]{CWY2} prints $2\hbar$; the relative unit is fixed here by the coefficient of $P$), and
+\begin{gather}
+\prod_{j=0}^{N-1}A(u+j\hbar)=\frac{u+(N-1)\hbar}{u+N\hbar},\\
+[x]\log A=-\frac1N,\qquad [x^2]\log A=\frac12,\qquad [x^3]\log A=-\frac{N^2+1}{6N},\qquad x=\frac\hbar u .
+\end{gather}
+With $\alpha=N\theta/(2\pi)$,
+\begin{equation}
+z^3[\hbar^3]R(z,\theta)=\alpha^2c+\alpha c^2+\frac{c^3}6+\frac P3-\frac{N^2+1}{6N}I,
+\end{equation}
+whose trace equals \eqref{eq:cubictrace} at every angle \st{C}. Scalar determinant and unitarity are checked through order $14$ at ranks $2$ to $9$; $5558$ integer matrix columns of the alternating determinant at ranks $2$ to $5$ (\ghkey{cs-fusion-py}{\cert{4d-cs-crossing/fusion.py}}; derivation in Section~\Sref{supp:fusion}).
+\end{remark}
+
+\begin{proposition}[Nearly parallel exchanges]\st{P+C}\label{prop:parallel}
+Let $L$ be the sum of exchange-only diagrams, $x=\hbar/z$, $t_2$ the transpose in the second factor, $(P^{t_2})^2=NP^{t_2}$. Coefficientwise
+\begin{equation}
+L(z,0^+)=e^{xc},\qquad L(z,\pi^-)=e^{-x/N}\Bigl(I+\frac{e^{Nx}-1}{N}P\Bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+In the coordinates $x_1\sin\theta-y_1\cos\theta$, $-y_1$ of the two endpoints, independent copies have almost surely distinct $y_1$; at $\theta\downarrow0$ the two rankings agree, at $\theta\uparrow\pi$ they are opposite. The ordering indicators are bounded by one in a fixed product probability measure, so the limits pass through every finite exchange integral. At order $n$ the ordered chamber has mass $1/n!$. At $\theta\to0$ the colour is $c^n$. At $\theta\to\pi$ the second colour word is reversed, so the colour is $\bigl((c^{t_2})^n\bigr)^{t_2}$ with $c^{t_2}=P^{t_2}-I/N$; summing, $e^{xc^{t_2}}=e^{-x/N}\bigl(I+\frac{e^{Nx}-1}NP^{t_2}\bigr)$, and $(P^{t_2})^{t_2}=P$.
+\end{proof}
+Hence $z^3[\hbar^3](R-L)(z,0^+)=P/3-(N^2+1)I/(6N)$ in Remark~\ref{rem:fusion}, with eigenvalues on $\mathrm{Sym}^2V$ and $\wedge^2V$ differing by $2/3$; the traced part comes from the single interacting topology of Proposition~\ref{prop:cubic}.
+
+\subsection{A cubic bulk vertex on three Wilson lines}
+
+Three straight lines with oriented unit tangents $v_i$, normals $n_i$ ($v_i$ rotated by $\pi/2$), signed distances $b_i=n_i\cdot X-c_i$, spectral coordinates $z_i$, pairwise transverse, distinct $z_i$. Integrating \cite[(4.5)]{CWY1} along line $i$ gives \cite[(5.4)]{CWY1}
+\begin{equation}
+P'_i=\frac{2(\bar z-\bar z_i)\,db_i-b_i\,d\bar z}{4(b_i^2+|z-z_i|^2)^{3/2}},\qquad m_i=\frac{b_i}{\sqrt{b_i^2+|z-z_i|^2}},\qquad P'_i=\frac{dm_i}{2(z-z_i)}\pmod{dz}.
+\end{equation}
+$c_{ij}$: quadratic colour on factors $i,j$; cubic colour $[c_{12},c_{13}]$ in cyclic order. $s_{ij}$: coordinate of the intersection with line $j$ on line $i$; $\sigma_{ij}=\sgn\det(v_i,v_j)$; $p_i$ the probability that the $ij$ endpoint precedes the $ik$ endpoint on line $i$. Source: \ghkey{wc}{\cert{line-defects/wilson-cubic/README.md}}.
+
+\begin{proposition}[Three-line cancellation]\st{P+C}\label{prop:three}
+With $F(z)=\int_{\R^2}m_i\,d_Xm_j\wedge d_Xm_k$ (independent of the cyclic triple, $|F|\le4$),
+\begin{equation}
+\frac{\ii}{2\pi}\int dz\wedge P'_1\wedge P'_2\wedge P'_3=-\frac18\sum_{\text{cyclic }(i,j,k)}\frac{F(z_i)}{(z_i-z_j)(z_i-z_k)},\qquad F(z_i)=4\sigma_{ij}\sigma_{ik}(2p_i-1),
+\end{equation}
+and for each line $i$, with common factor $\hbar^2\sigma_{ij}\sigma_{ik}/[(z_i-z_j)(z_i-z_k)]$,
+\begin{equation}
+-\bigl(p_i-\tfrac12\bigr)[c_{ij},c_{ik}]+p_ic_{ij}c_{ik}+(1-p_i)c_{ik}c_{ij}=\tfrac12\bigl(c_{ij}c_{ik}+c_{ik}c_{ij}\bigr).
+\end{equation}
+The dependence on the offsets cancels between the cubic graph and the ordered two-propagator graphs; these exhaust order $\hbar^2$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Differentiation in $\bar z$ and integration by parts in $X$ give the coefficient of $dx\wedge dy\wedge d\bar z$; residues at $z_i$ with the stated integrability bounds give the cyclic sum. At $z=z_i$, $m_i=\sgn(b_i)$, and the sign identity $\sgn\det(n_j,n_k)\sgn(b_i)=\sigma_{ij}\sigma_{ik}\sgn(s_{ik}+b_k/(n_k\cdot v_i)-s_{ij}-b_j/(n_j\cdot v_i))$ turns $F(z_i)$ into $4\sigma_{ij}\sigma_{ik}(2p_i-1)$. The colour identity is linear in $p_i$. Full proof: Section~\Sref{supp:three}.
+\end{proof}
+Check \st{C}: tangents $(1,0),(0,1),(3/5,4/5)$, offsets $(0,0,1)$, spectral parameters $(0,1,2)$; the cubic scalar lies in $[-75669,-75555]/10^6$ (residue formula) and $[-75692,-75533]/10^6$ (direct four-dimensional Feynman-parameter integral), both by outward-rounded interval arithmetic; concurrent lines give zero in both (\ghkey{wc-three}{\cert{wilson-cubic/three_lines.py}}).
+
+%======================================================================
+\section{Open problems}\label{sec:open}
+
+\begin{problem}[Normalized punctured bulk supercharge]\st{O}
+Construct independently (bulk action, source functional, external kernels, contact prescription) maps $\mathcal I=\sum_b\hbar^b\mathcal I_b$ and $\bQ_{\mathrm{bulk}}=\sum_a\hbar^aQ_{\mathrm{bulk},a}$ with
+\begin{equation}
+\sum_{a+b=n}Q_{\mathrm{bulk},a}\mathcal I_b=\sum_{a+b=n}\mathcal I_bQ_a\qquad(n\ge0),
+\end{equation}
+and reproduce: (a) $Q_1\Tr(\gamma^1\beta_1)=\frac{g^2N}{64\pi^2}\Tr\bigl((\partial_{+\dot a}c)(\partial_+{}^{\dot a}c)\bigr)$; (b) the $N^0$ part of the order-$\hbar$ equation $Q_{\mathrm{bulk},0}\mathcal I_1+Q_{\mathrm{bulk},1}\mathcal I_0=\mathcal I_0Q_1+\mathcal I_1Q_0$ (bulk split/join $B_{12},B_{21}$ at genus 0 and zero flux), using the quantized BCOV vertices \cite{LiWang2026}; with bulk protection of single gravitons this fixes the genus-one term of \eqref{eq:Q2tensor} up to the gauge of Proposition~\ref{prop:gauge}, whose raw coefficient $6$ is not an invariant target; (c) $\kappa$ and a cochain-level dictionary $\mathcal I_0$. Proposition~\ref{prop:flux} supplies a classical kernel in the output channel of (a); Proposition~\ref{prop:tree} shows bare primary trees cannot supply Proposition~\ref{prop:detector}. Defining $\mathcal I_n$ from the boundary answer is reconstruction, not a test. Whether $\mathrm{Str}(\beta_1\beta_2\beta_3\gamma^I)$ sourced by $w_I\partial_{w_1}\wedge\partial_{w_2}\wedge\partial_{w_3}$ gives the same $N^2+6$ is not computed.
+\end{problem}
+
+\begin{problem}[Relative injectivity]\st{O}
+Determine the kernel of integration on the full relative complex, including $MM$ and $R$, in $(4,4,4;0,0)$ at finite $k$, and in general as $k\to\infty$ \cite[(120)]{BudzikGaiotto2026}. Theorem~\ref{thm:chain} and Theorem~\ref{thm:stable} determine only the image.
+\end{problem}
+
+\begin{problem}[Expanded level-36 lift]\st{O}
+Expand the columns $j=0,\dots,9$ of the $\cO_1$ lift at $k=18$ and check closure; or find a lift at smaller $k$.
+\end{problem}
+
+\begin{problem}[Quantum giant-graviton complex]\st{O}
+Construct the gauged auxiliary differential including the $Q_1$ correction of the remark in Section~\ref{sec:det}, prove nilpotence, and derive Theorem~\ref{thm:det} from it rather than from the boundary fan.
+\end{problem}
+
+\begin{problem}[Genus-one Ward coefficient at finite rank]\st{O}
+Compute $[Q_1\cO_0]$ and $[Q_1\cO_n]$ in the rank-two classical cohomology, and a brane-side operation on $\Xi_k$ intertwined with $Q_1$ by integration.
+\end{problem}
+
+\begin{problem}[Nonlinear eleven-dimensional primitive]\st{O}\label{prob:11d}
+Solve the further-twisted nonlinear local primitive equation for the actual eleven-dimensional two-loop density, retaining the normal complex and the formal cubic coupling; identify the twisted image of the physical supersymmetric higher-derivative action.
+\end{problem}
+
+\begin{problem}[Transfer of the genus-four response]\st{O}\label{prob:transfer}
+Transport the genus-four scalar coefficient of Remark~\ref{rem:genus4} through the punctured D3 background and identify its boundary image or its cancellation; evaluate the Ward contributions complementary to the isolated binary on the two momentum inputs of Proposition~\ref{prop:ward}.
+\end{problem}
+
+\begin{problem}[Spectral shift from diagrams]\st{O}
+Derive the spectral shift $u=z-N\theta\hbar/(2\pi)$ and the cubic crossing matrix of Remark~\ref{rem:fusion} at order $\hbar^3$ directly from the component propagator, without the determinant vertex.
+\end{problem}
+
+%======================================================================
+\section{Conclusion}\label{sec:concl}
+
+Proved: the colour power $N^{n+2-r-b-2h}$ of every $Q_n$ fan; an exact all-order, all-rank $Q_n$ response of determinant sources; at tree level and rank two, an explicit $8{,}610$-term relative brane cycle with Berezin image $-(2!)^k\cO_0/16$ for all $k\ge1$, surjectivity of integration in the level-24 derivative-free sector and brane lifts of all threshold supertranslates; the Koszul form of the eleven-dimensional further twist and the absence of a uniform local contraction; the zero projection of the $C\wedge X_8$ curvature class on the two-loop detector; the two-line crossing at order $\hbar^2$, its cubic trace, and the three-line offset cancellation. Argued with partial certificates: surjectivity for $k\ge L$ and the lifts of $\cO_n$. Computed: the one-handle coefficient $6$ is gauge-dependent. Conditional: the genus-four response $31/64012032000$, the curved-D3 linking $N/12$, the spectral shift. Open: the normalized bulk $Q_n$ (one-loop $g^2N/64\pi^2$, genus-zero split/join at order $\hbar$), relative injectivity, and the nonlinear eleven-dimensional primitive.
+
+\appendix
+\section{Certificates}\label{app:cert}
+
+Paths relative to \path{explore/twisted-holography-N4/} (first block), the repository root (second block). Python~3; \path{quantum_bulk_effects} uses SymPy~1.14.0; \path{wilson-cubic/three_lines.py} uses SymPy and python-flint. The first block was replayed on 2026-12-07 (\ghkey{th-checks}{\path{notes/twisted-holography-paper/CHECKS.md}}); the second block reproduces the commands recorded in the cited source notes.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.50\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\toprule
+Command & Result\\
+\midrule
+\texttt{python3} \path{boundary_bulk_all_orders/run_checks.py} & 4 certificates byte-identical (Props.~\ref{prop:ribbon}, \ref{prop:detector}, \ref{prop:tree})\\
+\texttt{python3} \path{code/fan_trace_handles.py} & polynomials $n=2..9$ (Prop.~\ref{prop:handles})\\
+\texttt{python3} \path{code/two_loop_trace.py} & handle coefficients $1,6$; $-5/4$\\
+\texttt{python3} \path{six-over-N2/gauge_shift.py} & \texttt{ALL\_OK} (Prop.~\ref{prop:gauge})\\
+\texttt{python3} \path{six-over-N2/dictionary_counts.py} & \texttt{ALL\_OK} (Rem.~\ref{rem:invariant})\\
+\texttt{python3} \path{quantum_bulk_effects/run_checks.py} & 5 certificates byte-identical (Thm.~\ref{thm:det}, Prop.~\ref{prop:flux})\\
+\texttt{python3} \path{finiteN_k2/threshold/boundary.py} & table of Prop.~\ref{prop:bdry}; $47\to48$\\
+\texttt{python3} \path{finiteN_k2/threshold/reconstruct.py} & $61,184,118$; $144$ relation terms\\
+\texttt{python3} \path{finiteN_k2/threshold/brane.py} & $8610$ terms, residual $0$, $k=1,2,3$\\
+\texttt{python3} \path{finiteN_k2/threshold/check_contractions.py} & $7944$ terms, residual $0$; $624$ Berezin coefficients\\
+\texttt{python3} \path{finiteN_k2/supertranslations/verify.py} & matches \path{checks.json}; residuals $0$\\
+\texttt{python3} \path{finiteN_k2/stable-lift/verify.py} & matches \path{checks.json}; ranks $62,65,66$\\
+\texttt{python3} \path{curved-linking/check.py} & 140 coefficients, 13 charts, 7 determinants\\
+\texttt{python3} \path{independent_bulk_reconstruction/source_residue.py} & 6 lifts, 486 residues\\
+\midrule
+\texttt{python} \path{notes/twisted-sugra-bulk-tests/run_checks.py} & five certificates, byte-for-byte (Sec.~\ref{sec:sugra})\\
+\texttt{python3} \path{explore/sugra-11d-qme/curvature-coupling/verify.py --check} & Props.~\ref{prop:c4}--\ref{prop:closure}, self-composition $+1$\\
+\texttt{python3} \path{explore/sugra-11d-qme/curvature-coupling/density_lift.py --check} & six-field coefficient $-2$ (Prop.~\ref{prop:density})\\
+\texttt{python3} \path{explore/line-defects/4d-cs-crossing/verify.py} & Props.~\ref{prop:one}--\ref{prop:abelian}\\
+\texttt{python3} \path{explore/line-defects/4d-cs-crossing/cubic_trace.py} & Prop.~\ref{prop:cubic}\\
+\texttt{python3} \path{explore/line-defects/4d-cs-crossing/fusion.py} & Rem.~\ref{rem:fusion}, Prop.~\ref{prop:parallel}\\
+\texttt{python3} \path{explore/line-defects/wilson-cubic/three_lines.py} & Prop.~\ref{prop:three}, interval enclosures\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bibliographystyle{unsrturl}
+\bibliography{references,../companions}
+
+\end{document}

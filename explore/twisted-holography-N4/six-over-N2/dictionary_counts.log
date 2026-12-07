@@ -1,0 +1,18 @@
+(a) n, h, f=n-2h, bulk genus, flux order
+   n=2 h=0 f=2  ->  bulk genus 0, flux order 2
+   n=2 h=1 f=0  ->  bulk genus 1, flux order 0
+   n=3 h=0 f=3  ->  bulk genus 0, flux order 3
+   n=3 h=1 f=1  ->  bulk genus 1, flux order 1
+   n=4 h=0 f=4  ->  bulk genus 0, flux order 4
+   n=4 h=1 f=2  ->  bulk genus 1, flux order 2
+   n=4 h=2 f=0  ->  bulk genus 2, flux order 0
+   n=5 h=0 f=5  ->  bulk genus 0, flux order 5
+   n=5 h=1 f=3  ->  bulk genus 1, flux order 3
+   n=5 h=2 f=1  ->  bulk genus 2, flux order 1
+(b) required A_10/A_02 = 6*kappa**2
+    lambda-power of each required A (must agree for a uniform external normalization): {(0, 2): 2 - e, (1, 0): 2 - e}
+    ratio independent of c, nu, mu, e: True
+(c) genus>=1 one-input/one-output rooted primary operations, all flux orders b<=4, s_sum<=3:
+    cases with q_out in {0,2}: []
+    genus 0, (l,p)=(0,1): q_out=2 iff b+s=1 -> [(0, 1), (1, 0)]
+ALL_OK

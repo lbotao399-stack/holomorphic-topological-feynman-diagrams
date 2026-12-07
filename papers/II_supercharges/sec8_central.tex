@@ -1,0 +1,54 @@
+\section{Five dimensions: cancellation by a central field}\label{sec:central}
+
+Extend a simple $\g$ by a central $\mathbf 1$, $\kappa(X,\mathbf1)=0$, $\kappa(\mathbf1,\mathbf1)=\ell\ne0$, and take the symmetric invariant cubic
+\begin{equation}\label{eq:central-cubic}
+\begin{gathered}
+T(X,Y,\mathbf1)=\chi\kappa(X,Y),\quad T(\mathbf1,\mathbf1,\mathbf1)=\gamma,\quad T(X,Y,Z)=0,\quad T(X,\mathbf1,\mathbf1)=0,\\
+j=[p_0p_1]T(X_0,X_1,X_2).
+\end{gathered}
+\end{equation}
+\begin{proposition}[the central square]\label{prop:central-square}
+$dj=0$. With $G_{kk}=\alt([p_0p_1][p_2p_3]\kappa(X_0,X_1)\kappa(X_2,X_3))$, $X_i\in\g$, the values of $\frac12\{j,j\}$ by number of central inputs are
+\begin{equation}\label{eq:central-square}
+0:\ \frac{\chi^2}{8\ell}G_{kk};\qquad 1:\ 0;\qquad 2:\ \chi\Bigl(\frac\gamma\ell-\chi\Bigr)[p_0p_1][p_2p_3]\kappa(X_0,X_1)\ \ \text{at }(X_2,X_3)=(\mathbf1,\mathbf1);\qquad 3:\ 0;\qquad 4:\ 0 .
+\end{equation}
+For $\chi\ne0$ the two-central row forces $\gamma=\ell\chi$.
+\end{proposition}
+\begin{proof}
+$dj$ on three simple and one central input is $-\chi\kappa([X_0,X_1],X_2)([p_0p_3]+[p_1p_3]+[p_2p_3])=0$. The bracket is the sum of the three pair partitions with signs $+,-,+$; for four simple inputs the contracted field is central with inverse pairing $\ell^{-1}$, and $G_{kk}$ is eight times the three pairings. For $(X_0,X_1,\mathbf1,\mathbf1)$ the pairings give $\chi\gamma\kappa(X_0,X_1)/\ell$ and twice $\chi^2\kappa(X_0,X_1)$; the Pl\"ucker identity $[p_0p_1][p_2p_3]-[p_0p_2][p_1p_3]+[p_0p_3][p_1p_2]=0$ gives the row and kills the four-central row. On $X_0=X_1=X$, $\kappa(X,X)\ne0$, all classical boundaries and bare diagrams vanish, so the two-central row must vanish.
+\end{proof}
+\begin{theorem}[two-loop central cancellation]\label{thm:central}
+Killing form on $\g$. If $F_{133}+F_{223}=\frac12\beta$ and $F_{223}=x\beta+aG_{kk}$ as cochains, then $\g\oplus\CC\mathbf1$ has a solution of the complete local master equation through order $\hbar^2$ with
+\begin{equation}\label{eq:central-solution}
+\boxed{\quad\gamma=\ell\chi,\qquad \chi^2=\frac{\epsilon U\ell a}{384\pi^4},\qquad i_2=\frac{\epsilon U}{\pi^4}\Bigl(\frac1{10240}-\frac{x}{3072}\Bigr)[p_0p_1]^2\kappa(X_0,[X_1,X_2]).\quad}
+\end{equation}
+\end{theorem}
+\begin{proof}
+A central external field kills every bare graph, so
+$o_2=-\frac{U}{64\pi^4}[(\frac{x}{48}-\frac1{160})\beta+\frac{a}{48}G_{kk}]$. The cubic cancels the two-central row; the $G_{kk}$ coefficient of $\frac12\{j,j\}+\epsilon o_2$ is $\frac{\chi^2}{8\ell}-\frac{\epsilon Ua}{3072\pi^4}=0$; the rest is $di_2$. One-loop contacts with $j$ vanish (Lemma~\ref{lem:contacts}).
+\end{proof}
+\begin{corollary}[$\fso_5\oplus\CC$]\label{cor:so5}
+For $\fso_5$, Killing form, $F_{223}=-\beta-\frac1{18}G_{kk}$, so
+\begin{equation}
+\chi^2=-\frac{\epsilon U\ell}{6912\pi^4},\qquad \gamma=\ell\chi,\qquad i_2=\frac{13\epsilon U}{30720\pi^4}[p_0p_1]^2\kappa(X_0,[X_1,X_2]),
+\end{equation}
+and at $\ell=1$, $\epsilon U=1$: $\chi=\gamma=\pm\mathrm i/(48\sqrt3\,\pi^2)$. Certificate: integral arithmetic on the basis $E_{ij}-E_{ji}$, $\kappa=-6\delta$, without graph-engine imports, \ghkey{central-check}{exact replay}; Appendix~\ref{app:certificates}.
+\end{corollary}
+\begin{table}[H]\centering\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$\g$ & $(x,a)$ & $\chi^2\pi^4/(\epsilon U\ell)$ & coefficient of $[p_0p_1]^2f$ in $\pi^4 i_2/(\epsilon U)$\\
+\midrule
+$G_2$ & $(-\frac7{24},-\frac5{96})$ & $-\frac5{36864}$ & $\frac{71}{368640}$\\
+$F_4$ & $(\frac4{27},-\frac5{324})$ & $-\frac5{124416}$ & $\frac{41}{829440}$\\
+$E_6$ & $(\frac5{24},-\frac1{96})$ & $-\frac1{36864}$ & $\frac{11}{368640}$\\
+$E_7$ & $(\frac7{27},-\frac1{162})$ & $-\frac1{62208}$ & $\frac{11}{829440}$\\
+$E_8$ & $(\frac{22}{75},-\frac1{300})$ & $-\frac1{115200}$ & $\frac1{460800}$\\
+\bottomrule
+\end{tabular}
+\caption{Theorem~\ref{thm:central} for the exceptional algebras, $\gamma=\ell\chi$; $(x,a)$ for the classical algebras in Supplementary Section~\Sref{supp:xa}. In Vogel's parameters $a=3v_1v_2v_3/(16t_V^3)$, $x=-3-4(\dim\g-1)a$.}\label{tab:central}
+\end{table}
+\begin{remark}
+This is a two-loop cancellation for a reductive algebra whose simple factor is obstructed alone; it is not an all-order quantization (Open problem~\ref{prob:central}).
+\end{remark}

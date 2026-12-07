@@ -1,0 +1,152 @@
+\section{Higher dimensions}\label{sec:higher}
+
+\subsection{The local differential on \texorpdfstring{$\CC^{3|2}$}{C(3|2)}}\label{sec:6d}
+Superfield $\mathcal C=c+\theta_1g_1+\theta_2g_2+\theta_1\theta_2b$ on $\CC^{3|2}$, cubic interaction without odd derivatives, $\widehat Q_0c=\frac12fcc$, $\widehat Q_0g_i=fcg_i$, $\widehat Q_0b=fcb+fg_1g_2$, $\widehat Q_0=-\mathrm iQ_0$, and
+\begin{equation}\label{eq:6d-Qn}
+Q_n=\frac{\mathrm i}{(8\pi^3)^n}\sum_{\Gamma}\kappa_\Gamma\,\widehat Q_\Gamma,\qquad Q_1=\frac{\mathrm i}{16\pi^3}\widehat Q_{\rm box},\qquad Q_2=\frac{\mathrm i}{128\pi^6}(\widehat Q_A+\widehat Q_B),
+\end{equation}
+$A,B$ the two-loop graphs with chains $[1,3,3]$, $[2,2,3]$ \cite{LLC}.
+
+\paragraph{Bulk master equation.} Heat edge and propagator carry the odd delta $(\theta_1-\theta'_1)(\theta_2-\theta'_2)$; around a cycle the differences sum to zero, so the product vanishes before the bosonic integral, also with a heat edge and for a tadpole; the tree collision is Jacobi. With the quadratic identities of the heat kernels \cite{Wang} the faces with the insertion give $\mathbf Q^2\mathcal O=0$ on holomorphic jets; the effective insertion differential is conjugate to $\dbar+\hbar\Delta_L$. A positive-loop rooted graph has $2n+1$ cubic vertices; deleting the insertion leaves a tree with $n+1$ marked vertices.
+
+\begin{result}[order three]\label{res:6d-three}
+With the five three-loop rooted classes $\Gamma_1,\dots,\Gamma_5$ ($|\Aut|=2,2,1,8,2$; $13230$ labelled graphs),
+\begin{equation}\label{eq:6d-kappa3}
+\kappa=\bigl(-\tfrac12,\tfrac12,-1,\tfrac18,-\tfrac12\bigr),\qquad Q_0Q_3+Q_3Q_0+Q_1Q_2+Q_2Q_1=0 .
+\end{equation}
+The $5\times5$ minor of the probes on four $b$ fields in $\fso_5$ has determinant $6$ modulo $101$; on $20$ equations ($\fso_5$, five operators) rank $5$, augmented rank $5$, residual $0$; the same $\kappa$ in $\fso_6$. \ghkey{sixd-rank}{rank replay}, \ghkey{sixd-verify}{verification}.
+\end{result}
+\paragraph{Ordered Wick weights.} Source order at a vertex: incoming ends in edge order, output, outgoing ends; words in vertex order followed by one odd test letter per spoke. Removing a letter in position $j$ contributes $(-1)^{j-1}$ (tail, then head, per edge); divide by $(-1)^{n(n+1)/2}$. The slot assignments cancel the cubic factorial and leave $1/|\Aut(\Gamma,r)|$:
+\begin{equation}\label{eq:6d-wick}
+\kappa_\Gamma=\sigma_\Gamma/|\Aut(\Gamma,r)|,
+\end{equation}
+reproducing all eight independently fixed weights of the box, $A$, $B$ and $\Gamma_1,\dots,\Gamma_5$. Automorphism orders $1,2,4,8$ occur $3,9,1,2$ times at four loops; $1,2,4,8,16$ occur $12,25,7,4,1$ times at five loops. \ghkey{sixd-wick}{Wick-weight replay}.
+\begin{remark}\label{rem:6d-signs}
+In the independent verification the sign rule \eqref{eq:6d-wick} is confirmed as a labelling-consistent rule on $48$ relabellings ($96$ comparisons); the term-by-term relation between the inputs $bbbc$ and $g_1g_2bb$ is explained by the odd-translation argument below, which the verification lists as not derived.
+\end{remark}
+
+\begin{result}[the fifth-order Ward identity]\label{res:6d-five}
+For every polynomial $\mathcal O$ in the holomorphic jets of $c,g_1,g_2,b$ and every finite-dimensional complex metric Lie algebra,
+\begin{equation}\label{eq:6d-five}
+(Q_0Q_5+Q_1Q_4+Q_2Q_3+Q_3Q_2+Q_4Q_1+Q_5Q_0)\mathcal O=0,
+\end{equation}
+$Q_5$ the sum of the $49$ ordered five-loop operators with weights \eqref{eq:6d-wick} and $\mathrm i/(8\pi^3)^5$. The six terms come from $49,15,10,10,15,49$ ordered graph pairs. The marked form ($11$ vertices, $16$ edges, $33$-row incidence minor complementary to a $15$-column cycle minor) equals $\sigma_T(-1)^j$ times the cotree current minor; the replay compares all $784$ heat marks and all $49\cdot6\cdot7=2058$ source-to-spoke coefficients. \ghkey{sixd-fifth}{fifth-order replay}, \ghkey{sixd-periods}{periods}.
+\end{result}
+
+\begin{result}[a matrix element at every loop]\label{res:6d-matrix}
+In $\fsl_{2n+3}$ with the trace pairing, on the cyclic matrix units with $n$ inputs $b$, one $c$ and $n+2$ output ghosts of momenta $A,B,\dots,B,C$, $\Delta=\det(A,B,C)$, the coefficient of $Q_n$ is
+\begin{equation}\label{eq:6d-matrix}
+\frac{\mathrm i}{(8\pi^3)^n}\,\frac{(-1)^{n(n-1)/2}2^{n+1}\Delta^n}{(n+2)!(n!)^2((n+1)!)^2}.
+\end{equation}
+At four and five loops on coordinate covectors: $1/186624000$ and $1/587865600000$ in units $\mathrm i/(8\pi^3)^n$. With the last middle momentum $-A-(n-1)B-C$ (zero total momentum) the scalar integral is multiplied by $(-1)^{n-1}(n-1)(3n-2)/4$, from $\mathbb E[\beta_{n-1}/\alpha_{n-1}]=(3n^2-n-2)/4$. \ghkey{sixd-matrix}{matrix-unit replay}.
+\end{result}
+Only path-shaped color trees contribute, marks alternate along the path, and the box-by-box density divided by $\Delta^n$ is $\prod_{j=1}^nw_j^{j-1}(1-w_j)^2(1-s_{1j})^{n-j}$ with box integrals $2(j-1)!/(j+2)!$ and $1/[(n-j+1)(n-j+2)]$. The four-corner box ladder gives
+\begin{equation}\label{eq:6d-ladder}
+\frac{\mathcal I}{\Delta^n}=\frac{(-1)^{n-1}2^{n+1}}{(n+2)!(n!)^2((n+1)!)^2},
+\end{equation}
+\ghkey{sixd-ladder}{ladder replay}. For fixed $\fsl_2$ ($n$ inputs $\tr(Hb)$, then $\tr(Hc)$) a linear combination of input jets of degree $n^2(n+3)/2$ has a strictly positive coefficient at every $n\ge1$; integrated values $2/3$ $(\partial_1b,c)$, $1/270$ $(\partial_1b,\partial_2b,c)$, $499/29767500$ $(\partial_1b,\partial_2b,\partial_2^2b,c)$, and $1/45$ at one loop modulo total holomorphic derivatives, \ghkey{sixd-sltwo}{$\fsl_2$ jet replay}.
+
+\paragraph{Pure-ghost components.} With $m$ input slots and loop order $n$, a pure-ghost output has input odd degree $(n,n)$, vanishes for $m\le n$, and for $m>n$ the number of $SL_2$-invariant flavor tensors is
+\begin{equation}
+\binom{m-1}{n}^2-\binom{m-1}{n+1}\binom{m-1}{n-1}=\frac{1}{n+1}\binom{m-1}{n}\binom{m}{n}.
+\end{equation}
+
+\paragraph{Rooted graphs at every order.} Marked vertices weight $+1$, unmarked $-1$; the subgraph bound orients the tree uniquely. Unlabelled counts for $n=1,\dots,8$: $1,2,5,15,49,180,694,2823$; with $x=t(1-t)(1-t/2)$,
+\begin{equation}\label{eq:6d-count}
+\sum_{\Gamma,\ b_1=n}\frac{1}{|\Aut\Gamma|}=\frac{[t^{\,n-1}](1-t)^{-n-3}(1-t/2)^{-n}}{n(n+1)},\qquad n\ge1,
+\end{equation}
+first values $1/2,1,21/8,8,429/16,96$. Every such graph is series--parallel, so every kernel and jet is a terminating rational simplex integral (\cite{PaperI}, \ghkey{sixd-trees}{rooted-tree count}). The eleventh four-loop graph gives $-37/19906560$; all $49$ five-loop kernels are nonzero, graphs $5$ and $23$ at $23/5225472000$ and $-7033/80621568000$.
+
+\begin{result}[order two on $\CC^3$ with matter]\label{res:6d-unicyclic}
+For the six-dimensional $(1,0)$ theory with $\fsl_2$ and sixteen fundamental cotangent hypermultiplets, with the one-loop weight $\frac12$, the eight exact equations $\sum_\Gamma\kappa_\Gamma\langle\Phi,\{Q_0,\widehat Q_\Gamma\}O\rangle=-\frac14\langle\Phi,\widehat Q_{1.1}^{\,2}O\rangle$ have rank five, augmented rank five, and the unique solution
+\begin{equation}
+(\kappa_{\rm G2.1},\kappa_{\rm G2.2},\kappa_{\rm G2.3u},\kappa_{\rm G2.4u},\kappa_{\rm G2.5u})=\bigl(\tfrac12,\tfrac12,1,\tfrac12,\tfrac12\bigr),\qquad |\Aut|=(2,2,1,2,2);
+\end{equation}
+the two tree columns alone have rank two and augmented rank three. \ghkey{unicyclic}{unicyclic weights}.
+\end{result}
+
+\subsection{The odd cotangent theory on \texorpdfstring{$\CC^4$}{C4}}\label{sec:8d}
+$\g\otimes\Lambda[\theta]$, one odd coordinate, fields $c,\gamma$; the diagonal kernel $\int d\theta'(\theta'-\theta)F(\theta')=F(\theta)$ kills every internal cycle, so the bulk terms reduce to Jacobi. The weights: pentagon $\frac12$; order two $(-\frac12,-1,-\frac16)$ (determinant $423428702054177/32400$); order three, in the original graph order,
+\begin{equation}\label{eq:8d-kappa}
+\kappa=\bigl(-\tfrac12,-1,-\tfrac12,-1,-1,-\tfrac12,-\tfrac12,-1,-\tfrac12,-\tfrac12,-\tfrac18,-1\bigr)=-1/|\Aut\Gamma| .
+\end{equation}
+\begin{result}\label{res:8d}
+For every finite-dimensional complex Lie algebra with nondegenerate invariant form, $(Q^2)_{\hbar^3}=(Q_0Q_3+Q_1Q_2+Q_2Q_1+Q_3Q_0)\mathcal O=0$ on every polynomial in $c,\gamma$ and their holomorphic jets. The twelve integer rows on $\fsl_{13}$ matrix units have determinant $4346636964906063768108537426950861611823923200$, rank $12$, augmented rank $12$; the coefficients on the $55$ cyclic words reduce to zero by Pl\"ucker relations. \ghkey{eightd-rank}{rank certificate}, \ghkey{eightd-ward}{Ward reductions}.
+\end{result}
+On a functional with four consecutive input colors the surviving terms are $\frac{143333}{41472000}$, $\frac{91}{69120}$, $-\frac{10211}{207360}$, $\frac{283489}{13824000}$ with weights $-\frac12,-\frac14,-\frac14,-\frac12$; an order-three row with derivatives on slots $0$ and $2$ reads
+\begin{equation}
+-\frac{1431795544733}{304819200000}-\frac{105870889}{45158400}+\frac{824169551}{1016064000}+\frac{1899173180183}{304819200000}=0 .
+\end{equation}
+
+\subsection{Holomorphic Chern--Simons theory on \texorpdfstring{$\CC^5$}{C5} at order three}\label{sec:10d}
+At three loops: $16$ edges, $13$ cubic vertices, one insertion; a single component after removing it, with $b$ internal cycles:
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+$b$ & spokes & outputs & rooted classes & $\sum1/|\Aut|$\\
+\midrule
+0 & 4 & 11 & 28 & $155/8$\\ 1 & 3 & 10 & 249 & $869/4$\\ 2 & 2 & 9 & 594 & $4345/8$\\
+\bottomrule
+\end{tabular}
+\caption{The $871$ third-order rooted graphs on $\CC^5$; cotree sign $(-1)^{5n+\binom n2\binom52}=(-1)^n$.}\label{tab:10d}
+\end{table}
+\begin{result}[curvature]\label{res:10d}
+In bare holomorphic Chern--Simons theory on $\CC^5$, on the single ghost component paired with $T_3$ ($[T_1,T_2]=T_3$ and cyclic), $(Q^2)_{\hbar^3}c=Q_3Q_0c$, and on nine output ghosts (momenta $e_1,e_1,e_1,e_2,e_2,e_2,e_3,e_4,e_5$ with colors $T_1,T_2,T_3,T_1,T_2,T_3,T_3,T_3,T_3$, insertion momentum $(-3,-3,-1,-1,-1)$), with the common loop factor stripped,
+\begin{equation}\label{eq:10d-curv}
+\frac{9251460773}{3017710080000}-\frac{60131}{23284800}\zeta(3)<-\frac{61138807}{7544275200000}<0 .
+\end{equation}
+Two integrations agree graph by graph on all $83$ rows; graph $31$ alone gives
+\[
+-\frac{261165931}{1257379200000}+\frac{37}{215600}\zeta(3).
+\] \ghkey{tend-curv}{curvature rows}, \ghkey{tend-rooted}{rooted inventory}.
+\end{result}
+Other matrix elements: on fifteen cyclic matrix units the two contributing assignments give $9932153/145800000$ each, $9932153/72900000$ in $Q_3$; on sixteen units the four terms of $(Q^2)_{\hbar^3}$ are
+\begin{equation}
+-\frac{1036774639}{2721600000}+\frac{15620203}{30240000}-\frac{137943049}{362880000}+\frac{1331058473}{5443200000}=0,
+\end{equation}
+\ghkey{tend-matrix}{matrix element}. At one loop the two compositions give $-2/15$ and $0$: the bare obstruction occurs in degree one. The result concerns the bare open theory.
+
+\subsection{Holomorphic Chern--Simons theory on \texorpdfstring{$\CC^3$}{C3}: the insertion of the one-loop anomaly}\label{sec:hcs}
+On $\CC^3$ the one-loop vertex on four waves has coefficient $24\Delta T_1/(8\pi^3)$, $T_1(X,X,X,X)=\Tr_{\rm ad}((\operatorname{ad}X)^4)/48$; $\omega_3=-3\Delta^3T_3/(64\pi^9)$ with $T_3$ the symmetric three-loop quartic \ghkey{anomaly-report}{(anomaly calculation)}. $Q_2$ on $O_1$: five cubics, seven edges, the thetas $(1,3,3)$, $(2,2,3)$. For five waves $x_ie^{p_i\cdot z}$, $\sum p_i=0$,
+\begin{equation}\label{eq:q2o1}
+\begin{gathered}
+(Q_2O_1)(x_0e^{p_0\cdot z},\ldots,x_4e^{p_4\cdot z})\\=\frac{3}{64\pi^9}\sum_{0\le i<j\le4}(-1)^{i+j-1}\det(p_i+p_j,p_k,p_l)^3\,T_3([x_i,x_j],x_k,x_l,x_m),\qquad k<l<m .
+\end{gathered}
+\end{equation}
+\begin{result}\label{res:hcs}
+$Q_2O_1+Q_0O_3=0$ for every finite-dimensional metric Lie algebra in characteristic zero.
+\end{result}
+\begin{proof}[Evidence]
+The five root orbits with momenta $e_1,e_2,e_3,(u,v,w)$:
+\begin{table}[H]\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+paths & root orbit & $|\Aut|$ & Wick sign & integrated scalar\\
+\midrule
+$(1,3,3)$ & $\{0,5\}$ & 2 & $-1$ & $[(3w+1)(u^2-3uv+v^2)+(v-3u)(w^2+3w+1)]/5760$\\
+$(1,3,3)$ & $\{1,2,3,4\}$ & 1 & $+1$ & $(-2u-5v+7w)/8640$\\
+$(2,2,3)$ & $\{0,5\}$ & 2 & $-1$ & $-(u-v)[(3w+1)(u+v)+7w^2+18w+6]/8640$\\
+$(2,2,3)$ & $\{1,2\}$ & 2 & $+1$ & $(v-w)/4320$\\
+$(2,2,3)$ & $\{3,4\}$ & 2 & $+1$ & $(-u-v+2w)/8640$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent The cubic degree in $(u,v,w)$ is fixed by $20$ interpolation nodes. Formal $\fgl_N$ and $\fso_N$ contractions cancel in every coefficient; the Jacobi elimination of the five-leg identity gives zero in every remaining coordinate. \ghkey{qtwo-ward}{Ward certificate}, \ghkey{qtwo-jacobi}{Jacobi elimination}.
+\end{proof}
+For $\fso_N$, with the $\zeta(3)$ coefficient cancelling identically,
+\begin{equation}
+\begin{gathered}
+T_3(X,X,X,X)=\frac{(N-8)(N-5)(N+4)}{829440}\tr(X^4)-\frac{N^2-11N+36}{276480}(\tr X^2)^2,\\
+T_3=\frac{5\Sym W_1-2\Sym W_0}{414720};
+\end{gathered}
+\end{equation}
+at $N=5$, $T_1=-\frac{\tr X^4}{16}+\frac{(\tr X^2)^2}{16}$, $T_3=-\frac{(\tr X^2)^2}{46080}$. Five-point matrix elements at $(u,v,w)=(1,2,3)$, units $24/(8\pi^3)^3$: graph contributions $\frac5{162},-\frac1{54},-\frac7{486},-\frac1{243},-\frac1{162}$ (sum $-\frac1{81}$) for $\fsl_2$ and $\frac1{2880},-\frac1{4320},-\frac7{25920},-\frac1{12960},-\frac1{8640}$ (sum $-\frac1{2880}$) for $\fso_8$; physical coefficients
+\begin{equation}
+-\frac{1}{1728\pi^9}\ (\fsl_2),\qquad -\frac{1}{61440\pi^9}\ (\fso_8),
+\end{equation}
+\ghkey{qtwo-matrix}{matrix controls}. If $T_1=c\,\kappa(X,X)^2$ then $T_3=-\frac{c}{90}T_1$; for the exceptional algebras $c=5C_A^2/[96(\dim\g+2)]$ and
+\begin{equation}
+\frac{T_3}{C_A^2T_1}=-\frac1{27648}\ (G_2),\quad -\frac1{93312}\ (F_4),\quad -\frac1{138240}\ (E_6),\quad -\frac1{233280}\ (E_7),\quad -\frac1{432000}\ (E_8).
+\end{equation}
+Cancellation in the open--closed theory requires in addition the Kodaira--Spencer exchange graphs \cite{PaperIII}.

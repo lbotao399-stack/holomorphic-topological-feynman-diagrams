@@ -1,0 +1,76 @@
+\section{Introduction}\label{sec:intro}
+
+In a holomorphic or holomorphic--topological twist on $\RR^T\times\CC^H$ the BV interaction $I$ deforms the classical supercharge $Q_0$ of local operators by graphs: a local operator $O$ sits at a root vertex, copies of $I$ at the other vertices, and each edge carries the regularized propagator \cite{GKW,LLC}. The result is a series
+\begin{equation}\label{eq:intro-Q}
+Q=Q_0+\sum_{n\ge1}Q_n,\qquad Q_n=c_n\sum_{\Gamma\ \text{rooted},\ b_1(\Gamma)=n}\kappa_\Gamma\,\widehat Q_\Gamma ,
+\end{equation}
+with $\widehat Q_\Gamma$ the ordered Wick contraction of $\Gamma$ against a rational Kirchhoff integral $K_\Gamma$, $\kappa_\Gamma$ a signed symmetry weight and $c_n$ the heat-kernel normalization. The same graphs without a root give the anomaly of the bulk master equation. References \cite{GKW,LLC} give the expansion and its quadratic identities; the integrals, normalizations and weights entering it are evaluated here. Three questions are computed.
+\begin{enumerate}[label=(\roman*)]
+\item The normalization: $c_n$, the sign of $K_\Gamma$ and $\kappa_\Gamma$.
+\item The square: $(Q^2)_{\hbar^n}=\sum_{k+l=n}Q_kQ_l$ on local operators, and the anomaly $O_n$ of the master equation when it does not vanish.
+\item The consequences: the cohomology of $Q$ (three dimensions), the counterterms cancelling $O_n$ (five dimensions), and the graph weights fixed by $Q^2=0$ (six, eight and ten dimensions).
+\end{enumerate}
+
+\paragraph{Strategy.}
+\begin{enumerate}[label=\arabic*.]
+\item The Kirchhoff kernel $K_\Gamma$ on $\RR^T\times\CC^H$ is a projective integral over the edge Schwinger parameters of a power of the Kirchhoff polynomial, a Pfaffian form of the period matrix and the source forms of the Kirchhoff currents (Section~\ref{sec:setup}); for the theta graphs its value at zero displacement is a gamma-function product times a $2H\times2H$ source determinant, Theorem~\ref{thm:theta-closed}. Kirchhoff currents and periods are the subject of the companion paper \cite{PaperI}.
+\item The heat kernel fixes $c_n$: $N_2=\hbar^2/16\pi^2$ and $N_4=N_2^2$ at $(H,T)=(1,1)$, $-1/(64\pi^5)$ per two-loop contact at $(2,1)$, $\mathrm i/(8\pi^3)^n$ on $\CC^{3|2}$, Table~\ref{tab:normalizations}.
+\item In three dimensions the two-loop integral \eqref{eq:3d-densities} and its Wick contraction \eqref{eq:3d-abelian} give $d_2$ on the gauge-invariant spin-five complex of $\mathrm{GL}(2)$ with one fundamental chiral multiplet; the dual-field count terminates the spectral sequence, Proposition~\ref{prop:3d-collapse}.
+\item In five dimensions the two theta graphs give the anomaly $o_2$ \eqref{eq:o2}; a detector $\varpi$ shows $[o_2]\ne0$ for simple $\g\ne\fsl_2$ (Theorem~\ref{thm:bare-anomaly}); the invariant cubic tensors decide whether a first-order counterterm cancels it (Theorem~\ref{thm:uniform-no-go}); the degree-four cohomology of the formal trace complex vanishes in the invariant sector (Proposition~\ref{prop:all-order-h4}) and gives the all-order quantization of $\fsl_N$ (Theorem~\ref{thm:all-orders}).
+\item On $\CC^{3|2}$, $\CC^4$, $\CC^5$ and $\CC^3$ the Ward identities $(Q^2)_{\hbar^n}=0$ are evaluated on finite functionals and fix or test the weights $\kappa_\Gamma$ (Section~\ref{sec:higher}).
+\end{enumerate}
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=0.96cm,y=1cm,font=\footnotesize,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=2.5pt,minimum height=0.8cm},
+  ex/.style={draw,dashed,rounded corners=2pt,align=center,inner sep=2.5pt,minimum height=0.8cm},
+  cite/.style={align=center,inner sep=1.5pt,text=black!70},
+  pf/.style={-{Latex[length=1.6mm]},line width=.55pt},
+  ck/.style={-{Latex[length=1.6mm]},dashed,line width=.55pt},
+  ct/.style={-{Latex[length=1.6mm]},dotted,line width=.7pt}]
+\node[cite] (lit1) at (0,4.5) {\cite{WW,GKW}};
+\node[box] (K) at (0,3) {$K_\Gamma$, theta forms\\ Thm.~\ref{thm:theta-closed}};
+\node[box] (N) at (3.5,3) {$c_n$, $N_2$, $-\frac1{64\pi^5}$\\ Prop.~\ref{prop:raw}, Tab.~\ref{tab:normalizations}};
+\node[box] (d2) at (6.8,4.5) {$d_2$ at spin five\\ Prop.~\ref{prop:3d-spin5}};
+\node[box] (E3) at (10.2,4.5) {$E_3=E_\infty$\\ Prop.~\ref{prop:3d-collapse}};
+\node[box] (W4) at (13.6,4.5) {$(u,v)=(1,\frac1{630})$\\ \eqref{eq:3d-fourward}};
+\node[box] (HD) at (10.2,3) {Ward identities on $\CC^{3|2},\CC^4,\CC^5,\CC^3$\\ Sec.~\ref{sec:higher}};
+\node[cite] (lit2) at (0,1.5) {\cite{Williams,GW18}};
+\node[box] (LC) at (0,0.2) {local cohomology\\ Thm.~\ref{thm:local-cohomology}};
+\node[box] (o2) at (3.5,1.5) {$o_2$\\ \eqref{eq:o2}};
+\node[box] (nz) at (6.8,1.5) {$[o_2]\ne0$, $\g\ne\fsl_2$\\ Thm.~\ref{thm:bare-anomaly}};
+\node[box] (ng) at (10.2,1.5) {simple $\g\not\cong\fsl_N$ obstructed\\ Thm.~\ref{thm:uniform-no-go}};
+\node[box] (CE) at (13.6,1.5) {central field\\ Thm.~\ref{thm:central}};
+\node[box] (H4) at (3.5,-1.2) {$H^4_{\rm inv}=0$\\ Prop.~\ref{prop:all-order-h4}};
+\node[box] (AO) at (6.8,-1.2) {$\fsl_N$ to all orders\\ Thm.~\ref{thm:all-orders}};
+\node[ex] (i4) at (10.2,-1.2) {$i_4$ with $\pi^2$\\ Thm.~\ref{thm:i4}};
+\node[ex] (so5) at (13.6,-1.2) {$\fso_5\oplus\CC$\\ Cor.~\ref{cor:so5}};
+\draw[ct] (lit1)--(K); \draw[ct] (lit2)--(LC);
+\draw[pf] (K)--(N); \draw[pf] (N.north east)--(d2.south west); \draw[pf] (d2)--(E3);
+\draw[ck] (W4.north)--++(0,0.35)-|(N.north);
+\draw[ck] (N.east)--(HD.west);
+\draw[pf] (N.south)--(o2.north); \draw[pf] (LC.east)--(o2.south west); \draw[pf] (o2)--(nz); \draw[pf] (nz)--(ng);
+\draw[pf] (LC.south east)--(H4.west); \draw[pf] (H4)--(AO); \draw[pf] (o2.south east)--(AO.north west); \draw[ck] (AO)--(i4);
+\draw[pf] (nz.south)--++(0,-0.3)-|(CE.south); \draw[ck] (CE)--(so5);
+\end{tikzpicture}
+\caption{Argument map. Solid: proof in the text; dashed arrow: exact evaluation or certificate (check); dashed box: example; dotted: cited input.}\label{fig:map}
+\end{figure}
+Figure~\ref{fig:map} gives the dependencies. Three calculations are written in full: the three-dimensional two-loop differential (Sections~\ref{sec:3d-integral}--\ref{sec:3d-spin5}), the five-dimensional two-loop anomaly (Section~\ref{sec:two-loop}) and the all-order cohomology (Section~\ref{sec:all-orders}). The remaining evaluations are stated with their values and linked to the repository computations; long data are in the Supplementary Material, cited as Supplementary Section S.$n$. Holomorphic Chern--Simons theory on $\CC^3$ (Section~\ref{sec:hcs}) is the open-string sector of the twisted holography of the companion paper \cite{PaperIII}.
+
+\begin{table}[H]\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$(H,T)$ & theory & computed & section\\
+\midrule
+$(1,1)$ & 3d $\mathcal N=2$, $\mathrm{GL}(2)+1$ fundamental & $Q_2$, $d_2$ at spin five, $Q_4$ normalization & \ref{sec:3d}\\
+$(2,1)$ & commutative Chern--Simons on $\RR\times\CC^2$ & $o_2$, classification, $i_2,i_3,i_4$, all orders & \ref{sec:5d-setting}--\ref{sec:central}\\
+$(3,0)$ & cubic theory on $\CC^{3|2}$ & $Q_3$ weights, order-five Ward identity & \ref{sec:6d}\\
+$(4,0)$ & odd cotangent theory on $\CC^4$ & $Q_3$ weights, $(Q^2)_{\hbar^3}=0$ & \ref{sec:8d}\\
+$(5,0)$ & holomorphic Chern--Simons on $\CC^5$ & $(Q^2)_{\hbar^3}\ne0$ & \ref{sec:10d}\\
+$(3,0)$ & holomorphic Chern--Simons on $\CC^3$ & $Q_2O_1+Q_0O_3=0$ & \ref{sec:hcs}\\
+\bottomrule
+\end{tabular}
+\caption{Theories, orders and sections.}\label{tab:map}
+\end{table}
+
+\paragraph{Status of statements.} Theorem, Proposition, Lemma, Corollary: proved in the text, or established by an exact certificate recomputed independently of the first computation. Computational result: an exact evaluation with a replay script, not independently recomputed. Remark: a derivation without independent check. Open problem: not done.

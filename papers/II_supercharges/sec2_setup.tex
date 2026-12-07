@@ -1,0 +1,144 @@
+\section{Rooted graphs, Kirchhoff kernels and heat normalization}\label{sec:setup}
+
+\subsection{Network variables and the reduced kernel}\label{sec:kernel}
+
+Graph $\Gamma=(V,I)$, edges $e=(e(0),e(1))$ oriented and totally ordered, $n=|I|-|V|+1$, root $v_*$ with $\lambda_{v_*}=-\sum_{v\ne v_*}\lambda_v$, $\lambda_v\in\CC^H$; $B_{ev}=\delta_{v,e(0)}-\delta_{v,e(1)}$ ($v\ne v_*$); cycle matrix $C\in\ZZ^{n\times|I|}$; $D=H+T$ \cite{LLC,GKW}:
+\begin{gather}
+B^{\mathsf T}y=\lambda,\qquad \sum_eC_{re}t_ey_e=0,\qquad M=C\,t\,C^{\mathsf T},\qquad \Kir=\det M,\qquad \psi^i_r=\sum_eC_{re}y^i_e\,dt_e,\notag\\
+\rho_n(M)=(\det M)^{-1/2}\Pf\bigl(-\tfrac12\,dM\,M^{-1}dM\bigr),\qquad \rho_{2k+1}=0,\label{eq:rho}\\
+K_\Gamma(\lambda;z)=\int_{\RPp{|I|-1}}e^{-\sum_ey_e\cdot z_e}\,\Kir^{-H}\rho_n(M)^T\wedge\prod_{i=1}^H\prod_{r=1}^n\psi^i_r .\label{eq:K}
+\end{gather}
+$y_e$ is the Kirchhoff current of the sources $\lambda$ at resistances $t$. $\RPp{|I|-1}$ is oriented by $\iota_E\prod_edt_e$ in the edge order, $E=\sum_et_e\partial_{t_e}$; the factors are ordered $\rho_n$, then $i=1,\dots,H$ (outer), $r=1,\dots,n$ (inner). Degree count:
+\begin{equation}\label{eq:tight}
+n(H+T)=|I|-1,\qquad |I|=Dn+1,\qquad |V|=(D-1)n+2 .
+\end{equation}
+At $n=2$:
+\begin{equation}\label{eq:rho2}
+\rho_2=-\frac{M_{11}\,dM_{12}\,dM_{22}-M_{12}\,dM_{11}\,dM_{22}+M_{22}\,dM_{11}\,dM_{12}}{2(\det M)^{3/2}} .
+\end{equation}
+$-\partial/\partial z^i_e$ inserts $y^i_e$: a holomorphic derivative on a contracted letter is a current insertion, with $-y_e$ at the tail and $+y_e$ at the head. Fundamental cycles of a spanning tree $T$ have $(C_T)_{rc_r}=+1$ on the chord $c_r$, $\sigma_T=\varepsilon_T\det B_T$; the positive basis has $\det\binom{B^{\mathsf T}}{C}>0$, and $K_\htk$ denotes $K_\Gamma$ in the positive basis.
+
+\begin{proposition}[transformation rules]\label{prop:rules}
+$C\to AC$, $|\det A|=1$: $K_\Gamma\to(\det A)^{D}K_\Gamma$. For $K_\htk$: reversal of $k$ edges with $z_e\to-z_e$ gives $(-1)^{Dk}$; a permutation $\pi$ of the edge order gives $\sgn(\pi)^{D+1}$; a relabelling $\pi$ of the vertices (root last) gives $\sgn(\pi)^D$. At $T=0$, with the fundamental cycles of $T$ and chords $c_r$,
+\begin{equation}
+K_\htk=\sigma_T^{\,H}\,\epsilon(n,H)\int e^{-\sum y\cdot z}\bigwedge_rd^Hy_{c_r},\qquad \epsilon(n,H)=(-1)^{nH+\binom n2\binom H2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$C\to AC$: $M\to AMA^{\mathsf T}$, $\prod_r\psi^i_r\to\det A\prod_r\psi^i_r$, $\rho_n\to\det A\,\rho_n$. Exact certificates in \ghkey{flagship}{the two-loop manuscript}.
+\end{proof}
+
+\subsection{Two-loop theta kernels on \texorpdfstring{$\RR^T\times\CC^H$}{R^T x C^H}}\label{sec:theta}
+
+$\theta(p,q,r)$: trivalent vertices $N$ and $N'=v_*$; paths $P\in\{A,B,C\}$ with $n_P=p,q,r$ edges $P_1,\dots,P_{n_P}$ oriented $N\to N'$; edge order $(A_1..A_p,B_1..B_q,C_1..C_r)$; interior vertex $P_k$ between $P_k$ and $P_{k+1}$ with source $\lambda^P_k$; $\Lambda_P=(\lambda^P_1,\dots,\lambda^P_{n_P-1})\in\CC^{H\times(n_P-1)}$. Tightness: $p+q+r=2D+1$, $n_P\le D$. Cycle matrix $C_3$ with rows $A-B$, $B-C$.
+\begin{gather}
+R_P=\sum_jt_{P_j},\qquad \sigma^P_k=\sum_{j>k}\frac{t_{P_j}}{R_P},\qquad \Kir=R_AR_B+R_BR_C+R_CR_A,\qquad L=\lambda_N+\sum_{P,k}\sigma^P_k\lambda^P_k,\notag\\
+D_\theta=\det\begin{pmatrix}\Lambda_A&\Lambda_B&0\\0&\Lambda_B&\Lambda_C\end{pmatrix}\ (T=1),\qquad
+Q(v)=\det\begin{pmatrix}v&0&\Lambda_A&\Lambda_B&0\\0&v&0&\Lambda_B&\Lambda_C\end{pmatrix}\ (T=0).
+\end{gather}
+
+\begin{theorem}[densities and closed forms]\label{thm:theta-closed}
+In the basis $C_3$ and edge order $A,B,C$ the projective density is
+\begin{equation}
+T=1:\ (-1)^{\frac{H(H+1)}2}\,\frac{D_\theta}{2\,\Kir^{H+3/2}},\qquad
+T=0:\ (-1)^{\frac{H(H+1)}2+1}\,\frac{R_AR_BR_C\,Q(L(t))}{\Kir^{H+2}},
+\end{equation}
+and at zero displacement
+\begin{align}
+T=1:&\quad K[C_3](\lambda;0)=(-1)^{\frac{H(H+1)}2}\,\frac{D_\theta}2\,\frac{\prod_P\Gamma(H+\frac32-n_P)}{\Gamma(H+\frac32)\prod_P(n_P-1)!},\label{eq:T1}\\
+T=0:&\quad K[C_3](\lambda;0)=(-1)^{\frac{H(H+1)}2+1}\,c_0\,Q(\bar L),\qquad c_0=\frac{\prod_P(H-n_P)!}{(H+1)!\prod_P(n_P-1)!},\label{eq:T0}
+\end{align}
+$\bar L=\sum_v\mu_v\lambda_v$, $\mu_N=1$, $\mu_{N'}=0$, $\mu_{P_k}=(n_P-k)/n_P$. $K_\htk=(-1)^{(q+1)D}K[C_3]$. At $T=1$ the density depends on $t$ only through $\Kir$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+$\phi^i_P=\sum_jy^i_{P_j}dt_{P_j}=V^i\,d\log R_P+R_P\,d\hat m^i_P$ with $V=L/\sum_PR_P^{-1}$, $\psi_1=\phi_A-\phi_B$, $\psi_2=\phi_B-\phi_C$; $\rho_2=\Omega_R/(2\Kir^{3/2})$ with $\Omega_R=R_A\,dR_BdR_C-R_B\,dR_AdR_C+R_C\,dR_AdR_B$ from \eqref{eq:rho2}; $\Omega_R\wedge d\log(R_A/R_B)=\Omega_R\wedge d\log(R_B/R_C)=0$ leaves the fibre term $\prod_PR_P^{n_P-1}D_\theta\,d\sigma$. The fibre integrals are beta integrals; at $T=0$ the polarization of $Q$ vanishes on ${\rm span}(\Lambda_P)^{\times2}$, so $\langle Q(L)\rangle=Q(\langle L\rangle)$. Exact certificates in \ghkey{flagship}{the two-loop manuscript}: pointwise densities on $32$ graphs, $343$ basis signs, exact table values.
+\end{proof}
+
+With $c_1=K[C_3]/(\pi(-1)^{H(H+1)/2}D_\theta)$ and $\sgn_\htk$ the sign of $K_\htk$ relative to $c_1\pi D_\theta$, resp.\ $c_0Q(\bar L)$:
+\begin{table}[H]\centering\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{12.0cm}l@{}}
+\toprule
+$T=1$, $H$ & $(p,q,r)$: $c_1$ & $\sgn_\htk$\\
+\midrule
+0 & $(111)$: $1$ & $+$\\
+1 & $(122)$: $\frac13$ & $-$\\
+2 & $(133)$: $\frac1{20}$;\ \ $(223)$: $\frac1{30}$ & $-,+$\\
+3 & $(144)$: $\frac1{252}$;\ \ $(234)$: $\frac1{420}$;\ \ $(333)$: $\frac1{840}$ & $+,+,+$\\
+4 & $(155)$: $\frac1{5184}$;\ \ $(245)$: $\frac1{9072}$;\ \ $(335)$: $\frac1{10080}$;\ \ $(344)$: $\frac1{22680}$ & $+,-,+,-$\\
+5 & $(166)$: $\frac1{158400}$;\ \ $(256)$: $\frac1{285120}$;\ \ $(346)$: $\frac1{332640}$;\ \ $(355)$: $\frac1{798336}$;\ \ $(445)$: $\frac1{997920}$ & $-,-,-,-,-$\\
+\midrule
+$T=0$, $H$ & $(p,q,r)$: $c_0$ & $\sgn_\htk$\\
+\midrule
+1 & $(111)$: $\frac12$ & $+$\\
+2 & $(122)$: $\frac16$ & $+$\\
+3 & $(133)$: $\frac1{48}$;\ \ $(223)$: $\frac1{48}$ & $-,+$\\
+4 & $(144)$: $\frac1{720}$;\ \ $(234)$: $\frac1{720}$;\ \ $(333)$: $\frac1{960}$ & $-,-,-$\\
+5 & $(155)$: $\frac1{17280}$;\ \ $(245)$: $\frac1{17280}$;\ \ $(335)$: $\frac1{17280}$;\ \ $(344)$: $\frac1{25920}$ & $+,-,+,-$\\
+6 & $(166)$: $\frac1{604800}$;\ \ $(256)$: $\frac1{604800}$;\ \ $(346)$: $\frac1{604800}$;\ \ $(355)$: $\frac1{967680}$;\ \ $(445)$: $\frac1{1088640}$ & $+,+,+,+,+$\\
+\bottomrule
+\end{tabular}
+\caption{Two-loop theta coefficients \eqref{eq:T1}, \eqref{eq:T0}. At $T=1$, $K_\htk=s\,c_1\pi D_\theta$ with $s=(-1)^{\lceil H/2\rceil+(H+1)(q+1)}$.}\label{tab:theta}
+\end{table}
+\noindent Examples, with vertex names for sources:
+\begin{gather}
+(H,T)=(1,1):\ K_\htk(\theta_{122})=-\tfrac\pi3\lambda_{B_1}\lambda_{C_1};\notag\\
+(2,1):\ K_\htk(\theta_{133})=-\tfrac\pi{20}[B_1B_2][C_1C_2],\quad K_\htk(\theta_{223})=+\tfrac\pi{30}[A_1B_1][C_1C_2];\notag\\
+(3,1):\ K_\htk(\theta_{333})=\tfrac{\pi}{840}\bigl([A_1A_2B_1][B_2C_1C_2]-[A_1A_2B_2][B_1C_1C_2]\bigr);\notag\\
+(2,0):\ K_\htk(\theta_{122})=-\tfrac16[\bar LB_1][\bar LC_1],\quad \bar L=N+\tfrac12B_1+\tfrac12C_1 .\label{eq:theta-examples}
+\end{gather}
+$[u_1\cdots u_H]=\det(u_1,\dots,u_H)$. The $(2,1)$ values are the five-dimensional kernels \eqref{eq:theta-kernels}; the $(1,1)$ value is the three-dimensional fan of Section~\ref{sec:3d-integral}.
+
+\subsection{Heat normalization}\label{sec:normalization}
+
+\paragraph{$\RR\times\CC^2$.} $D^*=-\iota_{\partial_\tau}\partial_\tau-4\sum_i\iota_{\partial_{\zb_i}}\partial_{z_i}$, $[D,D^*]=-\Delta_{\RR^5}$ \cite{WW}:
+\begin{gather}
+[K_t]_\Omega=\frac{e^{-(\tau^2+|z|^2)/4t}}{4\,(4\pi t)^{5/2}}\,d\tau\,d^2\zb,\qquad \int\Omega\wedge[K_t]_\Omega=1,\notag\\
+[P]_\Omega=\frac{3}{16\pi^2r^5}\Bigl[\frac\tau2\,d\zb_1\wedge d\zb_2-d\tau\wedge(\zb_1d\zb_2-\zb_2d\zb_1)\Bigr],\notag\\
+\Theta_e=[K_{t_e}]_\Omega-dt_e\wedge[D^*K_{t_e}]_\Omega=\frac1{4\pi^{5/2}}\,e^{-\eta_e^2-y_e\cdot\Delta_e}\,d\eta_e\wedge dy^1_e\wedge dy^2_e,\notag\\ y_e=\frac{\zb_{e(0)}-\zb_{e(1)}}{4t_e},\quad \eta_e=\frac{\tau_{e(0)}-\tau_{e(1)}}{2\sqrt{t_e}} .\label{eq:5d-edge}
+\end{gather}
+\begin{proposition}[raw two-loop integral]\label{prop:raw}
+For $\theta(1,3,3)$, $\theta(2,2,3)$ and their versions rooted at a trivalent vertex, the regularized position integral of the vertex volumes, plane waves $e^{\lambda_v\cdot z_v}$ and $D\bigwedge_e[P_e]_\Omega$ at the UV boundary is $G_\Gamma(\lambda)=-\frac{1}{64\pi^5}K_{\Gamma,\htk}(\lambda;0)$.
+\end{proposition}
+\begin{proof}
+$\bigwedge_eP_e=(-1)^N\Pi_*(\bigwedge_e\Theta_e)$, $D\bigwedge_e\Theta_e=-d_t\bigwedge_e\Theta_e$; the holomorphic Gaussian gives $(4\pi)^{2(|V|-1)}(\prod_et_e/\Kir)^2G(4\Lambda^{-1}\lambda)$, $\Lambda=B^{\mathsf T}t^{-1}B$; the constants combine to
+\[
+(4\pi^{5/2})^{-|I|}(4(4\pi)^{5/2})^{|V|-1}4^{2n}\prod_e \frac{t_e^{5/2}}{2\sqrt{t_e}(4t_e)^2}=(8\pi^{5/2})^{-n}.
+\] Pointwise at every heat mark: exact certificates in \ghkey{flagship}{the two-loop manuscript}.
+\end{proof}
+\begin{remark}\label{rem:general-n}
+The chain gives $G_\Gamma=(-1)^{n(n-1)/2}(8\pi^{5/2})^{-n}K_{\Gamma,\htk}$ for every tight graph at $(2,1)$; the pointwise identity is computed only at $n=2$. The four-loop factor \eqref{eq:four-heat} uses this exponent.
+\end{remark}
+
+\paragraph{$\RR\times\CC$.} The normalized propagator of \cite[Sec.~3.2]{GKW} in the ordered integral of \cite{GKW} gives, for the two-loop tadpole, the projective forms \eqref{eq:3d-densities}: $\Omega^{\rm GKW}/\Omega^{\htk}=-1/(4\pi)$, orientation sign $\epsilon_2=-1$, and
+\begin{equation}\label{eq:N2}
+Q=Q_0+N_2\widehat Q_2+N_4\widehat Q_4\pmod{\hbar^6},\qquad N_2=\frac{\hbar^2}{16\pi^2},\qquad N_4=N_2^2 ,
+\end{equation}
+with $\widehat Q_n$ rational. The derivation is Section~\ref{sec:3d-integral}; $N_4$ is fixed independently by the four-loop Ward identity \eqref{eq:3d-fourward}.
+
+\begin{remark}[GKW eq.~(109)]\label{rem:gkw109}
+The printed bitriangle form of \cite{GKW}, HTML v1 equation (109), has prefactor $-\pi^2/4$ and equals $-2\pi^3$ times the direct pushforward $\omega^{\rm dir}=-\lambda_1(\lambda_1+\lambda_2+\lambda_3)\,\iota_E(dt^5)/(8\pi\Kir^{5/2})$. In the same section $\alpha_{\rm bitri}\propto1/(8\pi)$ and $\rho$ is rational, so $\omega=\alpha\wedge\rho\propto\pi^{-1}$; the prefactor is a misprint for $+1/(8\pi)$. Adopting $-\pi^2/4$ would give $N_2\to-\pi\hbar^2/8$, in contradiction with $|N_4|=\hbar^4/256\pi^4$. \ghkey{gkw109}{Report and replay}.
+\end{remark}
+
+\paragraph{$\CC^{3|2}$.} In the real orientation $\Omega\wedge d^3\bar x=8\,d^6x_E$ the ordered scalar Gaussian with all vertex volumes in front is $+\mathcal I_\Gamma/(8\pi^3)^n$; gathering the $2n+1$ vertex volumes before the odd cubic words contributes $(-1)^{\binom{2n+1}2}=(-1)^n$, and with $\mathrm i^{2n+1}$ from the vertices the coefficient of the ordered fibre contraction is
+\begin{equation}\label{eq:6d-norm}
+\mathrm i^{2n+1}(-1)^n/(8\pi^3)^n=\mathrm i/(8\pi^3)^n .
+\end{equation}
+The box with its stabilizer has $\mathrm i/(16\pi^3)$. At heat mark $j$ the cotree Jacobian supplies $(-1)^{3n}\Kir^3\sigma_T^3$ and the facet orientation $(-1)^j$, the real Gaussian divides by $\Kir^3$ with sign $(-1)^{\binom{2n+1}2}=(-1)^n$, and the signs multiply to $+1$; checked on all $68$ marked facets through three loops, \ghkey{sixd}{report}. This corrects the scalar sign $(-1)^n$ of the source normalization.
+
+\begin{table}[H]\centering\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llll@{}}
+\toprule
+space & edge form & loop factor & reference\\
+\midrule
+$\RR\times\CC$ & $\pi^{-1/2}e^{-s^2-zY}dY\wedge ds$ \cite{GKW} & $N_2=\hbar^2/16\pi^2$, $N_4=N_2^2$ & \eqref{eq:N2}, \eqref{eq:3d-densities}\\
+$\RR\times\CC^2$ & $\Theta_e$ \eqref{eq:5d-edge} & $-1/(64\pi^5)$ at $n=2$; $(8\pi^{5/2})^{-n}$ & Prop.~\ref{prop:raw}, Rem.~\ref{rem:general-n}\\
+$\CC^{3|2}$ & odd delta $(\theta_1-\theta'_1)(\theta_2-\theta'_2)$ & $\mathrm i/(8\pi^3)^n$ & \eqref{eq:6d-norm}\\
+\bottomrule
+\end{tabular}
+\caption{Heat-kernel normalizations.}\label{tab:normalizations}
+\end{table}
+
+\subsection{Odd loop orders}\label{sec:odd}
+At $T=1$, $\rho_{2k+1}=0$ in \eqref{eq:rho}. Equivalently, at zero external topological momentum an $n$-loop graph contains a centered Gaussian moment of degree $n$ in the real currents, and reversing them multiplies the integrand by $(-1)^n$. In five dimensions the reflection of the real relative coordinates changes a total-collapse contact by $(-1)^n$ (Lemma~\ref{lem:contacts}). Hence $Q_{2k+1}=0$ in Sections~\ref{sec:3d}--\ref{sec:central}.

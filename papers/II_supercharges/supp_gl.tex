@@ -1,0 +1,45 @@
+\section{\texorpdfstring{$\fgl_N$: brackets of $H^3$ classes and order $\hbar^3$}{gl(N): brackets of H3 classes and order hbar3}}\label{supp:gl}
+
+Notation of Supplementary Section~\ref{supp:marked}; $F_{223}=F_0+NF_1$, $[F_{223}]=N[F_1]+[F_0]$ in $H^4_{(2,2)}$ of formal $\fgl_N$ with basis $\{[F_1],[F_0],[z_8],[z_9]\}$.
+
+\begin{theorem}[brackets of $H^3$ classes]\label{supp:thm-quad}
+Formal $\fgl_N$, exact cochain identities ($\beta=d\,\uf$, $\uf:=[p_1p_2]^2\tr(1[23])$, $F_{223}=F_0+NF_1$):
+\begin{gather}
+\tfrac12\{D,D\}=\tfrac12\beta,\quad\{D,S_1\}=-\tfrac1{12}F_1,\quad\{D,S_0\}=\tfrac1{24}F_0+\beta,\\
+\tfrac12\{S_1,S_1\}=\tfrac1{48}F_0-\tfrac N{48}F_1+\tfrac12\beta,\quad\{S_1,S_0\}=\tfrac N{48}F_0+\tfrac N2\beta,\quad\{S_0,S_0\}=0;\\
+J=aD+bS_1+cS_0:\quad \tfrac12\{j,j\}=\lambda F_{223}+\mu F_1+k_\beta\beta,\\
+\lambda=\frac{2ac+b^2+Nbc}{48},\qquad \mu=-\frac{(2a+Nb)(2b+Nc)}{48},\qquad k_\beta=\frac{a^2+2ac+b^2+Nbc}2;\\
+J=\alpha\,\pi^*D_{\fsl}+\chi M_1+\gamma S_0\ (a=\alpha,\ b=\chi-\tfrac{2\alpha}N,\ c=\gamma-\tfrac{3\chi}N+\tfrac{4\alpha}{N^2}):\\ \lambda=\frac{4\alpha^2-2N^2\chi^2+N^3\chi\gamma}{48N^2},\qquad \mu=-\frac{N\chi(N\gamma-\chi)}{48}.
+\end{gather}
+Classes in the basis $\{[F_{223}],[F_1],[z_8],[z_9]\}$: $q[J]=\lambda[F_{223}]+\mu[F_1]$. Formal $\fsl_N$: $\{D,D\}=\frac1{6N}[F_1]$, $q[aD]=\frac{a^2}{12N^2}[F_{223}]$, with
+\begin{equation}
+\tfrac12\{D,D\}_{\fsl}=\frac{F_{223}}{12N^2}+d\eta_N,\qquad \eta_N=\frac{N^2+4}{2N^2}\,\uf,\qquad \big[\alt([p_1p_2][p_3p_4]\tr12\tr34)\big]=-\frac{[F_{223}]}{6N}.
+\end{equation}
+Fixed $N$ ($x_0,x_1,x_2$ the coefficients of $D,S_1,S_0$): $\fsl_3,\fsl_4,\fsl_5$: $q=\frac{x_0^2}{108},\frac{x_0^2}{192},\frac{x_0^2}{300}[F_{223}]$; $\fgl_N$, $N=3,4,5$: $\frac{2x_0x_2+x_1^2+Nx_1x_2}{48}[F_{223}]-\frac{(2x_0+Nx_1)(2x_1+Nx_2)}{48}[F_1]$; $\fgl_2$ ($J=x_0D+x_1S_1$): $q=-\frac{x_1(x_0+x_1)}{12}[F_1]$, $[F_1]\ne0$, $[F_{223}]=0$; $\fgl_1$: $q=0$.
+\end{theorem}
+$\lambda$ refers to the complement $\{[F_1],[z_8],[z_9]\}$ of $[F_{223}]$. Family $s\,j_M+t\,\pi^*D_{\fsl}$: $(\alpha,\chi,\gamma)=(\frac s2+t,\frac sN,\frac s{N^2})$, $2a+Nb=s$, $2b+Nc=0$, $\lambda=\frac{t(s+t)}{12N^2}$.
+\par\noindent Certificates C38, C46 of \ghkey{flagship}{\texttt{flagship.tex}}.\par
+
+\begin{theorem}[order $\hbar^3$, $\fgl_N$, $SL_2$-invariant $I_2$]\label{supp:thm-o3gl}
+$j=aD+bS_1+cS_0$. (i) $C^3_{\rm inv}(2,2)=\mathbb C\uf$, $d\uf=\beta\neq0$ $\Rightarrow$ $(H^3_{(2,2)})^{SL_2}=0$; an $SL_2$-invariant solution of the order-$\hbar^2$ equation is
+\begin{equation}
+i_2=k_2\,\uf,\qquad k_2=\frac{a^2+2ac+b^2+Nbc}2-\frac{\epsilon\pi\nu N^2}{40}\qquad(\text{Theorem~\ref{supp:thm-quad}, }o'=\tfrac1{48}F_{223}-\tfrac{N^2}{40}\beta).
+\end{equation}
+(ii) $H^4_{\rm inv}(3,3)=1$ ($\dim C^3_{\rm inv}=3$, $\dim C^4_{\rm inv}=11$, ranks $2,8$), quadruple-trace, $\mathsf C$-even. Primitives: $\{D,\uf\}=d(\frac13\Dthree)$, $\{S_1,\uf\}=d(\frac13S_{1,3})$, $\{S_0,\uf\}=0$, $\theta'(d)=d(-\frac{N^2}{60}\Dthree+\frac N{30}S_{1,3})$, $dS_{0,3}=0$.
+(iii) $[O_3]=0$ for all $(a,b,c)$, in particular for every $j$ solving the order-$\hbar^2$ equation (Proposition~\ref{prop:gl}) and for $s\,j_M+t\,\pi^*D_{\fsl}$;
+\begin{equation}
+i_3=\frac{k_2}3(a\Dthree+bS_{1,3})+\epsilon\pi\nu\,a\Big(-\frac{N^2}{60}\Dthree+\frac N{30}S_{1,3}\Big)+z\,S_{0,3},\qquad z\text{ free}.
+\end{equation}
+\end{theorem}
+Computed with formal $N$ (trace basis, faithful for $N\ge5$); the identities $O_3=d(\cdot)$ are identities of trace-basis cochains with coefficients polynomial in $N$ and hold at every $N$.
+\par\noindent Certificate C46 of \ghkey{flagship}{\texttt{flagship.tex}}.\par
+
+\begin{proposition}[$\fgl_N$, non-invariant $I_2$]\label{supp:prop-o3glgen}
+Formal $N$ (faithful for $N\ge5$): $H^3_{(2,2)}=Z^3_{(2,2)}=\mathbb Ch_1\oplus\mathbb Ch_2$ ($\dim C^3=8$, ${\rm rank}\,d_3=6$), $h_1$ of type $\tr\cdot\tr$, $h_2$ of type $\tr\cdot\tr\cdot\tr$, both $\mathsf C$-odd and not $SL_2$-invariant. $H^4_{(3,3)}$: $\dim C^3=17$, $\dim C^4=101$, ${\rm rank}\,d_3=13$, ${\rm rank}\,d_4=79$, $\dim H^4_{(3,3)}=9$, $\mathsf C$-even. With classes $e_1,u,v,w\in H^4_{(3,3)}$ (linearly independent):
+\begin{gather}
+[\{D,h_1\}]=-3e_1,\quad[\{S_1,h_1\}]=-\tfrac{3N}2e_1-2v,\quad[\{S_0,h_1\}]=-Nv,\\ [\{D,h_2\}]=2u,\quad[\{S_1,h_2\}]=Nu+2w,\quad[\{S_0,h_2\}]=Nw;\\
+i_2=k_2\uf+y_1h_1+y_2h_2:\notag\\ [O_3]=\epsilon\Big(y_1\big[-\tfrac32(2a+Nb)e_1-(2b+Nc)v\big]+y_2\big[(2a+Nb)u+(2b+Nc)w\big]\Big),
+\end{gather}
+$=\epsilon(y_1[-\frac32N\chi e_1-(N\gamma-\chi)v]+y_2[N\chi u+(N\gamma-\chi)w])$; $[O_3]=0\iff y=0$ or $\chi=\gamma=0$; for $s\,j_M+t\,\pi^*D_{\fsl}$: $[O_3]=\epsilon s(-\frac32y_1e_1+y_2u)$. $N=3,4$ not computed.
+\end{proposition}
+\par\noindent Certificate C47 of \ghkey{flagship}{\texttt{flagship.tex}}.\par

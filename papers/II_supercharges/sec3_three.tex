@@ -1,0 +1,198 @@
+\section{Three dimensions: the two-loop differential of \texorpdfstring{$\mathrm{GL}(2)$}{GL(2)} with one fundamental}\label{sec:3d}
+
+\subsection{Local operators and \texorpdfstring{$Q_0$}{Q0}}\label{sec:3d-classical}
+On $\CC\times\RR$, $z$ holomorphic, $\partial=\partial_z$. Generators: odd ghost $c$, even dual $B$, even chiral $\phi\in V$, odd dual $\psi$, and their jets $\partial^jc,\partial^jB,\partial^j\phi,\partial^j\psi$ \cite[Sec.~3.3]{CDG}. With $f_{AB}{}^C$, $\rho_A{}^i{}_j$ and an invariant symmetric Chern--Simons form $k_{AB}$, at zero superpotential,
+\begin{equation}\label{eq:3d-interaction}
+I=\tfrac{1}{2} B_A f_{BC}{}^A c^B c^C+\psi_i c^A\rho_A{}^i{}_j\phi^j+\tfrac{1}{2} k_{AB}c^A\partial c^B ,
+\end{equation}
+$\eta(c^A,B_B)=\delta^A{}_B$, $\eta(\phi^i,\psi_j)=\delta^i{}_j$. The single-edge contraction is the odd derivation
+\begin{equation}\label{eq:3d-Q0}
+\begin{gathered}
+Q_0 c^A=\tfrac{1}{2} f_{BC}{}^A c^B c^C,\quad Q_0\phi^i=c^A\rho_A{}^i{}_j\phi^j,\quad Q_0\psi_i=-c^A\psi_j\rho_A{}^j{}_i,\\ Q_0 B_A=k_{AB}\partial c^B+f_{AB}{}^C c^B B_C-\psi_i\rho_A{}^i{}_j\phi^j ,
+\end{gathered}
+\end{equation}
+$[Q_0,\partial]=0$, $Q_0^2=0$ by Jacobi, the representation identity and invariance of $k$. With $\widehat Q_2,\widehat Q_4$ rational, $Q$ is \eqref{eq:N2} \cite[Secs.~3, 4.5]{GKW}; $d_2[O]=[\widehat Q_2O]$ on $H(Q_0)$ and $E_3=\ker d_2/\operatorname{im}d_2$. The relative complex uses positive ghost jets and constant gauge invariants \cite[Sec.~6.2.1]{CDG}; the absolute complex all jets.
+
+\subsection{The ordered two-loop integral}\label{sec:3d-integral}
+Heat parameter $t$, real coordinate $u$, $Y=\bar z/t$, $s=u/\sqrt t$ \cite[Sec.~3.2]{GKW}:
+\begin{equation}\label{eq:3d-heat}
+\mathcal P=\frac{1}{\sqrt\pi} e^{-s^2-zY}\,dY\wedge ds,\qquad -\int_0^\infty\iota_{\partial_t}\mathcal P\,dt=\frac{2\bar z\,du-u\,d\bar z}{4(u^2+|z|^2)^{3/2}} .
+\end{equation}
+The volume $dz/(2\pi\mathrm i)$ precedes the ordered propagators; each integrated vertex is oriented so that its normalized Gaussian integrates to one. The two-loop graph has four vertices and five edges, Figure~\ref{fig:3d-two}.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.9,interaction/.style={circle,fill=black,inner sep=1.8pt},operator/.style={rectangle,fill=white,draw,thick,inner sep=2.7pt},line width=.65pt]
+\begin{scope}
+\coordinate (a) at (-1.55,0); \coordinate (b) at (0,.85); \coordinate (c) at (1.55,0); \coordinate (o) at (0,-.85);
+\draw (a)--(b)--(c)--(o)--(a) (b)--(o);
+\foreach \n in {a,b,c}\node[interaction] at (\n){};
+\node[operator] at (o){}; \node[left] at (a){$0$}; \node[above] at (b){$1$}; \node[right] at (c){$2$}; \node[below] at (o){$O$};
+\end{scope}
+\begin{scope}[shift={(6,0)}]
+\coordinate (a) at (-1.55,0); \coordinate (b) at (0,.85); \coordinate (c) at (0,-.85); \coordinate (o) at (1.55,0);
+\draw (a)--(b)--(o)--(c)--(a) (b)--(c);
+\foreach \n in {a,b,c}\node[interaction] at (\n){};
+\node[operator] at (o){}; \node[left] at (a){$0$}; \node[above] at (b){$1$}; \node[below] at (c){$2$}; \node[right] at (o){$O$};
+\end{scope}
+\end{tikzpicture}
+\caption{Fan (left), differentiating three letters of $O$, and tadpole (right), differentiating two. Dots: $I$ \eqref{eq:3d-interaction}; square: $O$; lines: \eqref{eq:3d-heat}.}\label{fig:3d-two}
+\end{figure}
+Tadpole: root $3=O$, ordered edges $(0,1),(1,2),(1,3),(2,0),(3,2)$ with times $t_0,\dots,t_4$, sources $\lambda_v$, $\lambda_3=-(\lambda_0+\lambda_1+\lambda_2)$. With $A=t_0+t_3$, $C=t_2+t_4$,
+\begin{equation}\label{eq:3d-U}
+\Kir=A t_1+A C+t_1 C,\qquad
+t_e^{7/2}dY_e\wedge ds_e=(t_e\,d\bar z_e-\bar z_e\,dt_e)\wedge(t_e\,du_e-\tfrac{1}{2}u_e\,dt_e).
+\end{equation}
+$L$ the grounded Laplacian: antiholomorphic mean $L^{-1}\lambda$, zero connected antiholomorphic covariance, real covariance $L^{-1}/2$; moving the three holomorphic volumes into their vertex blocks has sign $(-1)^{2+4}=1$. In the cofactor omitting $dt_e$ two $\bar z$ and two $u$ survive:
+\begin{equation}\label{eq:3d-cofactor}
+-\frac{(-1)^e t_e}{8\Kir}\Bigl(\prod_{j=0}^{4}t_j\Bigr)^2\lambda_0(\lambda_0+\lambda_1+\lambda_2),\qquad 0\leq e\leq4 .
+\end{equation}
+With the Gaussian factor $1/[\pi(\prod_jt_j)^2\Kir^{3/2}]$ and $\omega=\iota_E(dt_0\wedge\cdots\wedge dt_4)$:
+\begin{equation}\label{eq:3d-densities}
+\Omega^{\rm GKW}=-\frac{\lambda_0(\lambda_0+\lambda_1+\lambda_2)}{8\pi\Kir^{5/2}}\,\omega,\qquad
+\Omega^{\htk}=\frac{\lambda_0(\lambda_0+\lambda_1+\lambda_2)}{2\Kir^{5/2}}\,\omega,\qquad \frac{\Omega^{\rm GKW}}{\Omega^\htk}=-\frac1{4\pi}.
+\end{equation}
+With loop parameter $\pm\hbar/(2\pi\mathrm i)$ in the ordered bracket and $K/\pi$ in $\widehat Q_2$ this gives $N_2$ in \eqref{eq:N2}, for the weight $e^{S_{\rm CDG}/\hbar}$. The five cofactors are polynomial identities in all times and sources, \ghkey{eps2}{sign replay}; the single edge gives $I_0=K_0=1$.
+
+\begin{proposition}\label{prop:3d-moment}
+Every finite two-loop current moment is $\pi$ times a polynomial with rational coefficients in the three independent sources.
+\end{proposition}
+\begin{proof}
+The current $y_e$ times $\Kir$ is a sum over spanning trees containing $e$ of the oriented flow through $e$ times the two omitted times. Fix $t_1=1$, $t_0=Ax$, $t_3=A(1-x)$, $t_2=Cy$, $t_4=C(1-y)$, Jacobian $AC$. For $m$ currents the powers $i,j$ of $A,C$ satisfy $0\le i,j\le m$, $i+j\ge m$; $\int_0^1x^p(1-x)^qdx=p!q!/(p+q+1)!$. With $C=Av/(1+A)$,
+\begin{equation}\label{eq:3d-beta}
+\int_0^\infty\!\!\int_0^\infty\frac{A^r C^s\,dC\,dA}{(A+C+AC)^h}=\frac{\Gamma(h-r-1)\Gamma(h-s-1)\Gamma(r+s+2-h)}{\Gamma(h)} .
+\end{equation}
+At $r=1+i$, $s=1+j$, $h=m+5/2$ the arguments $m-i+\frac12$, $m-j+\frac12$, $i+j-m+\frac32$ are positive half-integers, so each monomial lies in $\pi\QQ$. $m=0$: $2\pi/3$.
+\end{proof}
+Tadpole: $-\lambda_0(\lambda_0+\lambda_1+\lambda_2)/12$ in the ordered position convention. Fan, lexicographic edge order: $\pi\lambda_0\lambda_2/3$ (magnitude $c_1\pi=\pi/3$ of Table~\ref{tab:theta}). Series--parallel integration reproduces every labelled moment through degree four, \ghkey{bitriangle}{moment replay}.
+
+\subsection{Wick contraction and a lifted class}\label{sec:3d-wick}
+Three copies of $I$ followed by $O$; the five contracted pairs move to the front in edge order with a sign for each interchange of odd letters; $\lambda_v$ differentiates the surviving fields at $v$; division by $3!$; reflection gives $\frac12$ per rooted graph. The two matter-loop orientations of the tadpole add:
+\begin{equation}\label{eq:3d-color}
+\widehat Q_2^{\rm tad}(B_A B_B)=\tfrac{1}{3}\tr_{V}\bigl(\rho_A\rho_B\rho_C+\rho_B\rho_A\rho_C\bigr)\partial^2 c^C .
+\end{equation}
+One abelian chiral of charge $+1$: $\widehat Q_2(B^2)=2\partial^2c/3$. At zero level $Q_0B=-\psi\phi$, $Q_0\phi=c\phi$, $Q_0\psi=-c\psi$, $Q_0c=0$, and
+\begin{equation}\label{eq:3d-cocycle}
+O=-\tfrac{1}{2} B^2\partial c+B\partial\phi\,\psi,\qquad Q_0O=-B\partial c\,\phi\psi+B\partial c\,\phi\psi=0 .
+\end{equation}
+Tadpole on $B^2$, fan with one first current moment on $B\partial\phi\,\psi$:
+\begin{equation}\label{eq:3d-abelian}
+\widehat Q_2(B^2\partial c)=-\tfrac{2}{3}\,\partial c\,\partial^2c,\qquad
+\widehat Q_2(B\partial\phi\,\psi)=\tfrac{1}{6}\,\partial c\,\partial^2c,\qquad
+\widehat Q_2 O=\bigl(\tfrac{1}{3}+\tfrac{1}{6}\bigr)\partial c\,\partial^2c=\tfrac{1}{2}\,\partial c\,\partial^2c .
+\end{equation}
+At zero matter jets all $Q_0$ boundaries vanish while $-B^2\partial c/2$ and $\partial c\,\partial^2c$ survive: $d_2$ pairs two classical classes, $Q(-\tfrac12B^2\partial c+B\partial\phi\,\psi)=\tfrac12N_2\,\partial c\,\partial^2c$, coefficient $\hbar^2/(32\pi^2)$.
+
+\subsection{The spin-five differential}\label{sec:3d-spin5}
+$\mathrm{GL}(2)$, one defining chiral of $R$-charge $\frac12$, $W=0$, $k=0$. Integer weights $J_w=4J$, $R_w=4R$:
+\begin{equation}\label{eq:3d-weights}
+\begin{array}{c|rrrr}
+ &\partial^j c&\partial^j B&\partial^j\phi&\partial^j\psi\\ \hline
+J_w &4j&4+4j&1+4j&3+4j\\
+R_w &4&0&2&2
+\end{array}
+\end{equation}
+Neutral Cartan subcomplex at $J_w=20$: $\{Q_0,\iota_H\}=\mathcal L_H$ contracts every nonzero Cartan weight, so it computes the absolute cohomology; $\widehat Q_2$ preserves Cartan weights and lowers the number of $B,\psi$ by two.
+
+\begin{proposition}\label{prop:3d-spin5}
+At spin five the induced two-loop map on the neutral Cartan subcomplex has total rank sixteen, with the dimensions of Table~\ref{tab:3d-ranks}.
+\end{proposition}
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$R$ & cochains & $\rank Q_0$ & $\dim H(Q_0)$ & $\rank d_2$ (out) & $\dim E_3$\\
+\midrule
+0 &70&70&0&0&0\\ 1 &716&641&5&3&2\\ 2 &2872&2216&15&4&8\\ 3 &6272&4045&11&1&6\\ 4 &8364&4313&6&3&2\\
+5 &7042&2714&15&4&8\\ 6 &3672&947&11&1&6\\ 7 &1100&152&1&0&0\\ 8 &158&6&0&0&0\\ 9 &6&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\caption{Absolute neutral complex at $J=5$, ranks over $\QQ$; $30\,272$ monomials, $64$ classical representatives.}\label{tab:3d-ranks}
+\end{table}
+\begin{proof}
+Enumeration of jets at $J_w=20$ and the generating function $\prod(1-w)^{-1}\prod(1+w)$ give the cochain column. Row reduction of \eqref{eq:3d-Q0} over $\QQ$ gives $Q_0^2=0$ on all $30\,272$ columns and representatives. The Wick rules of Section~\ref{sec:3d-wick} on every representative, modulo boundaries, give outgoing ranks $3,4,1,3,4,1$ in degrees $1,\dots,6$. Descent: the graded commutator $[Q_0,\widehat Q_2]$ is a differential operator of order at most three vanishing on constants and generators; it vanishes on every pair and triple of letters with at least two $B$ or $\psi$, the opposite compositions cancelling. $d_2^2=0$ on the $64$ representatives, and
+\begin{equation}\label{eq:3d-quotient}
+\dim E_3^R=\dim H^R(Q_0)-\rank d_2^{R-1}-\rank d_2^R,\qquad \dim E_3=64-2\cdot16=32 .
+\end{equation}
+Data: \ghkey{gl2-jw20}{spin-five columns}, independent replay \ghkey{gl2-verify}{cohomology replay}.
+\end{proof}
+
+\paragraph{A lift on the diagonal fields.} With $B^i{}_j$ the value of the dual field on $E_{ji}$, two invariant odd cocycles of spin two and three:
+\begin{equation}\label{eq:3d-twofactors}
+-\tr(B\partial c)+\psi\,\partial\phi,\qquad
+-\tfrac{1}{2}\tr(B^2\partial c)+\psi B\partial\phi+\tfrac{1}{2}\psi\bigl(\partial B-\partial\tr(B)\,\mathbf 1\bigr)\phi .
+\end{equation}
+Their two-loop images are $0$ and $\tfrac{1}{2}\partial\tr(c)\,\partial^2\tr(c)$. For their product $O$ the fan contracts across both factors:
+\begin{equation}\label{eq:3d-arrow}
+d_2[O]=-\tfrac{1}{2}\Bigl[\bigl(-\tr(B\partial c)+\psi\,\partial\phi\bigr)\partial\tr(c)\,\partial^2\tr(c)\Bigr];
+\end{equation}
+the $124$ monomials of the full image differ from this by an explicit $Q_0$-boundary. At zero matter and off-diagonal jets all classical boundaries vanish and \eqref{eq:3d-arrow} restricts to
+\begin{equation}\label{eq:3d-cartan}
+\tfrac{1}{2}(B^1{}_1-B^2{}_2)(\partial c^1{}_1)(\partial c^2{}_2)\,\partial^2\tr(c),
+\end{equation}
+nonzero at $B^1{}_1=-B^2{}_2$: the image couples the traceless diagonal $B$ to the trace of the second ghost jet. Multiplication by $\tr c$ and by $(\tr c^3)(\tr c)$ gives the rank-one arrows at $R=3$ and $R=6$. \ghkey{spin-five}{lifted-product witness}.
+
+\paragraph{Gauge invariance.} Remove the undifferentiated ghosts and take constant $\mathrm{GL}(2)$ invariants:
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$R$ & neutral, no constant ghosts & invariant & $\rank Q_0$ & $\dim H$ & $\rank d_2$ & $\dim E_3$\\
+\midrule
+0&70&18&18&0&0&0\\ 1&472&115&92&5&3&2\\ 2&866&196&94&10&1&6\\ 3&584&125&30&1&0&0\\ 4&138&32&2&0&0&0\\ 5&6&2&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\caption{Relative complex of gauge-invariant spin-five operators, $488$ invariant cochains.}\label{tab:3d-relative}
+\end{table}
+\begin{equation}\label{eq:3d-relative}
+\CC^5\ \xrightarrow{\ \rank 3\ }\ \CC^{10}\ \xrightarrow{\ \rank 1\ }\ \CC ,\qquad (\dim E_3^1,\dim E_3^2,\dim E_3^3)=(2,6,0).
+\end{equation}
+The absolute classes are the relative ones times $1$, $\tr c$, $\tr(c^3)$ and their product: $(2x+6x^2)(1+x)(1+x^3)$ reproduces the last column of Table~\ref{tab:3d-ranks}. \ghkey{relative}{relative complex}.
+
+\begin{proposition}\label{prop:3d-collapse}
+At zero level and spin five, over $\CC((\hbar))$, the perturbative cohomology has dimension eight (relative) and thirty-two (absolute), graded as in Tables~\ref{tab:3d-relative} and~\ref{tab:3d-ranks}. Over $\CC[[\hbar]]$ the relative complex has in addition $(\CC[[\hbar]]/(\hbar^2))^{3}$ at $R=2$ and $\CC[[\hbar]]/(\hbar^2)$ at $R=3$.
+\end{proposition}
+\begin{proof}
+Every vertex of $I$ contains one dual field $B$ or $\psi$ and every edge consumes one; a connected $n$-loop graph on $V$ vertices has $V+n-1$ edges, so without insertion $n\ge2$ is impossible, $n=1$ vanishes by \S\ref{sec:odd}, and the tree identity is Jacobi: $Q^2=0$ \cite[Secs.~4.1, 4.5, Eq.~(4.44)]{GKW}. With $O$ at the root, $Q_n$ lowers the dual-field count by $n$. On a bivalent interaction vertex of zero source the two edges carry equal currents; redistributing their resistances is a nonradial tangent annihilated by the projective form, so the kernel is divisible by the bivalent source and $Q_n$ preserves positive ghost jets. The largest count on $E_3$ is three. For a survivor $x$ write $\widehat Q_2x=Q_0w$; then $\widehat Q_2w=0$, orders $\ge4$ annihilate $x,w$, and
+\begin{equation}\label{eq:3d-lift}
+Q(x-N_2 w)=0 .
+\end{equation}
+An induced differential at order $n$ lowers the count by $n$; after $d_2$ no even order $\ge4$ has a source, odd orders vanish. Over $\CC[[\hbar]]$ split off the unit pivots of $Q_0$, divide by $\hbar^2$ and split the unit pivots of $d_2$: each removed pair leaves $\CC[[\hbar]]/(\hbar^2)$. \ghkey{closed-lifts}{All $32$ corrections}.
+\end{proof}
+
+\paragraph{Chern--Simons forms.} $k(X,Y)=s_1\tr(XY)+s_2\tr(X)\tr(Y)$ exhausts the invariant forms on $\fgl_2$. Transfer to the $64$ classical representatives, $i_k=(1+h\delta)^{-1}i$, $T=p\delta i_k$, with $\delta B_A=k_{AB}\partial c^B$, and Smith forms over $\QQ[s_2/s_1]$ give
+\begin{equation}\label{eq:3d-level}
+\sum_{R}x^R\dim H^R_{\rm rel}(Q_0(k))=\begin{cases}5x+10x^2+x^3,&(s_1,s_2)=(0,0),\\ 2x+6x^2,&(s_1,s_2)\ne(0,0);\end{cases}
+\end{equation}
+at $s_1=0$ the outgoing ranks are $(70,644,2220,4046,4316,2718,948,152,6,0)$. Every nonzero classical level has the graded dimensions of zero-level $E_3$. Proof: Supplementary Section~\Sref{supp:3d-level}; \ghkey{level}{level comparison}.
+
+\subsection{The four-loop consistency condition}\label{sec:3d-four}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.85,interaction/.style={circle,fill=black,inner sep=1.7pt},operator/.style={rectangle,fill=white,draw,thick,inner sep=2.7pt},line width=.65pt]
+\begin{scope}
+\foreach \k/\x/\y in {0/-1.8/0,1/-1.1/.84,2/0/1.12,3/1.1/.84,4/1.8/0}
+{\coordinate (p\k) at (\x,\y);\node[interaction] at (p\k){};\node[above] at (p\k){\scriptsize $\k$};}
+\coordinate (o) at (0,-.68); \draw (p0)--(p1)--(p2)--(p3)--(p4);
+\foreach \k in {0,...,4}\draw (o)--(p\k);
+\node[operator] at (o){};\node[below] at (o){$O$};
+\end{scope}
+\begin{scope}[shift={(6,0)}]
+\foreach \k/\ang in {0/90,1/162,2/234,3/306,4/18}
+{\coordinate (p\k) at (\ang:1.25); \node[interaction] at (p\k){};\node at (\ang:1.57){\scriptsize $\k$};}
+\coordinate (o) at (0,0); \draw (p0)--(p1)--(p2)--(p3)--(p4)--(p0);
+\foreach \k in {1,...,4}\draw (o)--(p\k);
+\node[operator] at (o){};\node[above] at (o){$O$};
+\end{scope}
+\end{tikzpicture}
+\caption{Four-loop fan (left) and five-cycle tadpole (right) on an undifferentiated input.}\label{fig:3d-four}
+\end{figure}
+Endpoint sources $a,b$ on the fan of Figure~\ref{fig:3d-four}, $\lambda_0$ on the five-cycle balanced by $-\lambda_0$ at $O$:
+\begin{equation}\label{eq:3d-fourkernels}
+K_{\rm fan(4)}=\frac{\pi^2 a^2 b^2}{180},\qquad K_{(5,0)}=\frac{\pi^2\lambda_0^4}{630}.
+\end{equation}
+The tadpole density: sixteen nonzero wedge partitions, exact division by $4t_8\Kir^3$, a $55$-term numerator over $\Kir^{9/2}$. At $\lambda_0=1$, with the four root currents in the order $(1,5),(2,5),(3,5),(4,5)$,
+\begin{equation}\label{eq:3d-moments}
+\int D\,(y_{i5})_i=\frac{\pi^2}{18900}(8,7,7,8),\qquad
+\Bigl(\int D\,y_{i5}y_{j5}\Bigr)_{i,j}=\frac{\pi^2}{2910600}\begin{pmatrix}470&246&243&273\\246&370&219&243\\243&219&370&246\\273&243&246&470\end{pmatrix};
+\end{equation}
+the first row sums to $1232\pi^2/2910600=8\pi^2/18900$; at general source multiply by $\lambda_0^5$, $\lambda_0^6$; all $55$ original-edge moments in \ghkey{tadpole}{tadpole moments}. With the fan at the magnitude \eqref{eq:3d-fourkernels} and the tadpole at unit kernel $\lambda_0^4$, the $270$ component equations on $40$ inputs $B^4X$ in $\mathrm{GL}(2)$ have the unique solution
+\begin{equation}\label{eq:3d-fourward}
+\widehat Q_2^{\,2}+u\{Q_0,\widehat Q_4^{\rm fan}\}+v\{Q_0,\widehat T_{5,0}\}=0,\qquad (u,v)=(1,\tfrac1{630}),
+\end{equation}
+which fixes the sign of $N_4=N_2^2$ and agrees with the direct tadpole integral. On one ordered five-letter input two components read $\frac4{15}-\frac4{15}u=0$, $\frac4{315}-8v=0$, \ghkey{four-rows}{four-loop rows}.

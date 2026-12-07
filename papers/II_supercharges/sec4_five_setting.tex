@@ -1,0 +1,63 @@
+\section{Five dimensions: the theory and its local cochain complex}\label{sec:5d-setting}
+
+\subsection{Action, locality and the quantized sector}
+Coordinates $(\tau,z_1,z_2)$ on $\RR\times\CC^2$, $\Omega=dz_1\wedge dz_2$, $\kappa$ a nondegenerate invariant symmetric form \cite{WW,CostelloOmega}:
+\begin{equation}\label{eq:classical}
+\begin{gathered}
+A\in\Omega^\bullet(\RR)\otimes\Omega^{0,\bullet}(\CC^2)\otimes\g[1],\quad \mathcal DA=d\tau\,\partial_\tau A+\dbar A,\\
+S_{\mathrm{cl}}(A)=\int\Omega\wedge\Bigl(\frac12\kappa(A,\mathcal DA)+\frac16\kappa(A,[A,A])\Bigr),\quad
+\omega(A,B)=\int\Omega\wedge\kappa(A,B).
+\end{gathered}
+\end{equation}
+$\Vht$: constant-coefficient local functionals from finitely many holomorphic derivatives on each superfield, the ordinary exterior product and integration of its degree-three component against $\Omega$, modulo constant-coefficient total derivatives.
+
+\begin{definition}\label{def:quantization}
+A local formal quantization is an interaction $I+\sum_{k\ge1}\hbar^k I_k$, $I=\frac16\int\Omega\wedge\kappa(A,[A,A])$, $I_k\in\Vht$, $\operatorname{gh}(I_k)=0$, whose heat-kernel effective interactions solve the quantum master equation at every positive scale as formal power series. It is equivariant if $S/\hbar$ is invariant under $A\mapsto\phi_g^*A$, $\hbar\mapsto(\det g)^{-1}\hbar$, $g\in U(2)$.
+\end{definition}
+All superfield factors have degree one and the integral lowers degree by three: a ghost-number-zero element of $\Vht$ is cubic, a ghost-number-one obstruction is quartic. Equivariance of the order-$k$ cubic, $I_k(\phi_g^*A)=(\det g)^{k-1}I_k(A)$, is holomorphic bidegree $(k,k)$ and $SL_2(\CC)$-invariance.
+
+\subsection{Taylor cochains}
+$\Cg$: finite-jet Chevalley--Eilenberg cochains of $\g[[z_1,z_2]]$ modulo the two holomorphic total derivatives; an $r$-cochain is an alternating multilinear function of $X_ie^{p_i\cdot z}$, polynomial in the momenta, with $\sum_{i=0}^{r-1}p_i=0$:
+\begin{equation}\label{eq:CE}
+[pq]=p_1q_2-p_2q_1,\qquad (d w)(x_0,\ldots,x_r)=\sum_{i<j}(-1)^{i+j}w([x_i,x_j],x_0,\ldots,\widehat{x_i},\ldots,\widehat{x_j},\ldots,x_r),
+\end{equation}
+$\alt w=\sum_\sigma\sgn(\sigma)w(x_{\sigma(0)},\ldots)$ without $1/r!$. $w\mapsto F_w=\frac1{r!}\int\Omega\wedge w(A,\ldots,A)$ is an isomorphism $C^{0,r}_{\g}\to\Vht^{\,r-3}$. The bracket of cochains of arities $m,n$:
+\begin{equation}\label{eq:cochain-bracket}
+\{a,b\}=\frac1{(m-1)!(n-1)!}\alt\bigl(a(x_1,\ldots,x_{m-1},X_e)\kappa^{ee'}b(X_{e'},x_m,\ldots,x_{m+n-2})\bigr),\qquad \{s_0,w\}=-dw,
+\end{equation}
+$s_0(X,Y,Z)=\kappa(X,[Y,Z])$. Signs: $\{F_a,F_b\}=\epsilon F_{\{a,b\}}$, $\epsilon=\pm1$; $U=\pm1$ the common Wick sign of the two-loop heat integrals. For $J_1=F_j$, $I_2=F_{i_2}$, with $o_2$ the two-loop cochain without $\hbar^2$:
+\begin{equation}\label{eq:first-two-equations}
+dj=0,\qquad \epsilon\Bigl(-d i_2+\frac12\{j,j\}\Bigr)+o_2=0 .
+\end{equation}
+The one-loop local term vanishes, including graphs with holomorphically differentiated vertices.
+
+\subsection{Why \texorpdfstring{$\Vht$}{V\_ht}}
+$V$: translation-invariant local functionals (constant-coefficient densities modulo constant-coefficient total derivatives); $\eta_v$, $v\in\{\tau,\bar1,\bar2\}$, the odd translations $\iota_{\partial/\partial x_v}$ on jets, $[Q,\eta_v]=-D_v$; $\Veta=\{F:\eta_vF=0\}$; $\psi_S(\phi)=\int d^2z\wedge dx_{U\smallsetminus S}\wedge\Phi(A)$.
+\begin{theorem}[local cohomology]\label{thm:local-cohomology}
+For a finite-dimensional Lie algebra $\g$:
+\begin{enumerate}[label=(\arabic*)]
+\item $H^g(V)=\bigoplus_{S\subseteq\{\tau,\bar1,\bar2\}}\psi_SH^{g+|S|}(\Cg)$; every class has a representative with holomorphic derivatives only.
+\item $\Veta\cap V_{w=0}=\Vht$, $\psi_U:\Cg\to\Vht$ is a bijective chain map of degree $-3$, and $\Vht\subset\Veta$ is a quasi-isomorphism: $H^g(\Veta)=H^{g+3}(\Cg)$.
+\item For $\g$ reductive with connected group $G$: $H(\Cg)=H((\Cg)^G)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Williams' local cochains \cite{Williams} and the Koszul model of \cite{GW18}; freeness of the jet complex over $\CC[P]$ and over the odd translations (shearing); the inclusion $\g[[z]]\to L_0$ is a quasi-isomorphism; Reynolds projection for (3). Full proof: Supplementary Section~\Sref{supp:local}; exact certificates in \ghkey{flagship}{the two-loop manuscript}.
+\end{proof}
+\begin{corollary}\label{cor:obstruction-classes}
+For a closed $\eta$-invariant $O_n\in V^1$: $O_n=\psi_U(o)+\sum_{w\ne0}O_n^{(w)}$ with $O_n^{(w)}$ exact, $o$ is fixed by the evaluation on holomorphic plane waves, and $[O_n]=0$ in $H^1(V)$ iff $[o]=0$ in $H^4(\Cg)$ iff $[o]=0$ in $H^4((\Cg)^G)$.
+\end{corollary}
+\begin{remark}\label{rem:eta}
+The heat-kernel scheme with vertices in $\Vht$ is $\eta$-equivariant at the kernel level ($[D^*,\iota_v]=0$, $[\mathcal D,\iota_v]=\partial_v$); the passage to the effective interaction $I[L]$ and to $O=\lim_{L\to0}O[L]$ is derived, not written out with cutoffs. The translation-invariant classes outside $\Veta$, $G_\epsilon=\int d^2z\wedge(d\zb_1\wedge\kappa(\partial_{z_2}A,A)-d\zb_2\wedge\kappa(\partial_{z_1}A,A))$ and $T_\lambda=\int d\tau\,d^2z\,d^2\zb\,\lambda(A_\tau)$, have the $U(1)^2$ character of $I_1$ but dilation characters $r^{-2}$, $r^{-4}$.
+\end{remark}
+
+\subsection{Heat normalization and covariance}
+With \eqref{eq:5d-edge}, $P_\varepsilon^L=\int_\varepsilon^L D^*K_t\,dt$. The common normalized scalar factor of a two-loop contact is $-1/(64\pi^5)$ (Proposition~\ref{prop:raw}). For $r>0$, $|u_1|=|u_2|=1$ and $\phi_{r,u}(\tau,z_1,z_2)=(r\tau,ru_1z_1,ru_2z_2)$:
+\begin{equation}\label{eq:covariance}
+\begin{gathered}
+\phi_{r,u}^*[K_{r^2t}]_\Omega=r^{-2}(u_1u_2)^{-1}[K_t]_\Omega,\qquad
+\phi_{r,u}^*[D^*K_{r^2t}]_\Omega=r^{-4}(u_1u_2)^{-1}[D^*K_t]_\Omega,\\
+\phi_{r,u}^*P_{r^2\varepsilon}^{r^2L}=r^{-2}(u_1u_2)^{-1}P_\varepsilon^L .
+\end{gathered}
+\end{equation}
+These are finite-cutoff identities; their use for a limiting contact rests on the continuity of the decorated graph distributions \cite[Props.~3.18, 3.21--3.23]{WW}.

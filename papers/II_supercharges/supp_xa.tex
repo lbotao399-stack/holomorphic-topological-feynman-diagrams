@@ -1,0 +1,49 @@
+\section{\texorpdfstring{Simple Lie algebras: $(x,a)$ and invariant dimensions}{Simple Lie algebras: (x,a) and invariant dimensions}}\label{supp:xa}
+
+$\beta=d([q_0q_1]^2f)$, $G_{kk}=\alt([p_0p_1][p_2p_3]\kappa_{01}\kappa_{23})$, $\mathcal N=\hbar^2\nu$.
+
+\begin{theorem}[classes for the computed simple algebras]\label{supp:thm-simple}
+$\kappa$ the Killing form; $\mathcal L=\{\fsl_3,..,\fsl_7,\ \fso_5=\fsp_4,\ \fso_7,\fsp_6,\fso_8,\fso_9,\fsp_8,\fso_{10},\fso_{11},\fsp_{10},\fso_{12},\ G_2,F_4,E_6,E_7,E_8\}$ (and $\fso_6=\fsl_4$). For $\g\in\mathcal L$:
+\begin{equation}
+F_{133}+F_{223}=\tfrac12\beta,\qquad F_{133},\ F_{223},\ -3F_{133}\pm2F_{223},\ G_{kk}\notin\mathbb C\beta,\qquad dG_{kk}=0,\qquad F_{223}=x\beta+a\,G_{kk},
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}l@{\quad}l@{\qquad}l@{\quad}l@{\qquad}l@{\quad}l@{}}
+$\fsl_3$ & $(-\frac23,-\frac1{12})$ & $\fsl_4$ & $(-\frac38,-\frac3{64})$ & $\fsl_5$ & $(-\frac6{25},-\frac3{100})$\\
+$\fsl_6$ & $(-\frac16,-\frac1{48})$ & $\fso_5=\fsp_4$ & $(-1,-\frac1{18})$ & $\fso_7$ & $(-\frac3{25},-\frac9{250})$\\
+$\fsp_6$ & $(-\frac{21}{32},-\frac{15}{512})$ & $\fso_8$ & $(0,-\frac1{36})$ & $\fso_9$ & $(\frac3{49},-\frac{15}{686})$\\
+$\fsp_8$ & $(-\frac{12}{25},-\frac9{500})$ & $\fso_{10}$ & $(\frac3{32},-\frac9{512})$ & $G_2$ & $(-\frac7{24},-\frac5{96})$\\
+$F_4$ & $(\frac4{27},-\frac5{324})$ & $E_6$ & $(\frac5{24},-\frac1{96})$ & $E_7$ & $(\frac7{27},-\frac1{162})$\\
+$E_8$ & $(\frac{22}{75},-\frac1{300})$ & & & &
+\end{tabular}
+\end{center}
+(pairs $(x,a)$). For $\fsl_2$: $F_{133}=\frac72\beta$, $F_{223}=-3\beta$, $-3F_{133}+2F_{223}=-\frac{33}2\beta$. Hence, for $\g\in\mathcal L$, $[F_{133}]=-[F_{223}]$ and
+\begin{equation}
+O_2=\frac{\pi\mathcal N}{48}F_{223}-\frac{\pi\mathcal N}{160}\beta,\qquad [O_2]=\frac{\pi\mathcal N}{48}[F_{223}]=\frac{\pi\mathcal N}{48}\,a\,[G_{kk}]\neq0;\qquad \fsl_2:\ [O_2]=0 .
+\end{equation}
+For $\kappa={\rm Killing}/r$: $F_{133}+F_{223}=\frac{r^2}2\beta_\kappa$; values $\frac{r^2}{2}$ in trace forms: $\fso_5$ $\frac92$ ($\tr_5$), $\fsp_4$ $18$ ($\tr_4$), $\fso_6$ $8$ ($\tr_6$), $\fso_7$ $\frac{25}2$ ($\tr_7$), $\fsp_6$ $32$ ($\tr_6$), $\fso_8$ $18$ ($\tr_8$), $G_2$ $8$ ($\tr_7$), $\fsl_3,\fsl_4,\fsl_5$ $18,32,50$ ($\tr_N$). Under $\kappa\to c\kappa$: $W,F,\omega,O_2\to c^{-1}(\cdot)$, $\beta\to c\beta$.
+\end{theorem}
+\par\noindent Certificates C16, C18, C20 of \ghkey{flagship}{\texttt{flagship.tex}}.\par
+
+\begin{proposition}[invariant dimensions]\label{supp:prop-inv}
+Weyl-formula dimensions of invariants:
+{\small
+\begin{longtable}{@{}lrrrrrrrr@{}}
+\toprule
+ & $S^2$ & $\Lambda^2$ & $S^3$ & $\Lambda^3$ & $T^3$ & $S^4$ & $\Lambda^4$ & $T^4$\\
+\midrule
+$\fsl_2$ & 1&0&0&1&1&1&0&3\\
+$\fsl_3$ & 1&0&1&1&2&1&0&8\\
+$\fsl_4=\fso_6$ & 1&0&1&1&2&2&0&9\\
+$\fsl_5$ & 1&0&1&1&2&2&0&9\\
+$\fso_5=\fsp_4$ & 1&0&0&1&1&2&0&6\\
+$\fso_7$ & 1&0&0&1&1&2&0&6\\
+$\fsp_6$ & 1&0&0&1&1&2&0&6\\
+$\fso_8$ & 1&0&0&1&1&3&0&7\\
+$G_2$ & 1&0&0&1&1&1&0&5\\
+$F_4$ & 1&0&0&1&1&1&0&5\\
+\bottomrule
+\end{longtable}}
+Further: $\dim(S^3\g^*)^\g=0$, $\dim(\Lambda^3\g^*)^\g=\dim(\g^{*\otimes3})^\g=1$ for $\fso_N$ ($5\le N\le40$, $N\ne6$), $\fsp_N$ ($N$ even, $4\le N\le40$), $G_2,F_4,E_6,E_7,E_8$; $\dim(S^3\g^*)^\g=\dim(\Lambda^3\g^*)^\g=1$, $\dim(\g^{*\otimes3})^\g=2$ for $\fsl_N$, $3\le N\le30$. Over the table: $[O_2]\neq0\iff\dim(\g^{\otimes4})^\g>3$; for $\fsl_2$: $C^4_{\rm inv}=\mathbb C\beta$.
+\end{proposition}
+\par\noindent Certificates C17, C19 of \ghkey{flagship}{\texttt{flagship.tex}}.\par

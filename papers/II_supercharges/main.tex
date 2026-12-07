@@ -1,0 +1,125 @@
+\ifdefined\pdfoutput\pdfoutput=1\fi
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,left=2.05cm,right=2.05cm,top=2.00cm,bottom=2.00cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\let\Bbbk\relax
+\IfFileExists{newpxtext.sty}{\usepackage{newpxtext}\usepackage{newpxmath}}{\usepackage{mathpazo}}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=PineGreen!80!black,urlcolor=RoyalBlue]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3.5pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf,aboveskip=4.5pt,belowskip=2.5pt}
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2.2em}
+\setlength{\parskip}{2.6pt plus 0.8pt minus 0.4pt}
+\setlength{\intextsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setcounter{tocdepth}{1}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{5.5pt plus 1.5pt minus 2pt}%
+  \setlength{\belowdisplayskip}{5.5pt plus 1.5pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}%
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{result}[theorem]{Computational result}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Open problem}
+
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\fsl}{\mathfrak{sl}}
+\newcommand{\fgl}{\mathfrak{gl}}
+\newcommand{\fso}{\mathfrak{so}}
+\newcommand{\fsp}{\mathfrak{sp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\zb}{\bar z}
+\newcommand{\Vht}{V_{\mathrm{ht}}}
+\newcommand{\Veta}{V^{\eta}}
+\newcommand{\Cg}{C^0_{\g}}
+\newcommand{\uf}{[p_0p_1]^2f}
+\newcommand{\Dthree}{D_3}
+\newcommand{\Kir}{\mathcal U}
+\newcommand{\htk}{\mathrm{htk}}
+\newcommand{\RPp}[1]{\mathbb{RP}^{#1}_{>0}}
+
+% ---- Pointers into the companion papers (xr-hyper) and into the Supplementary Material.
+\makeatletter
+\newcommand{\compref}[2]{\@ifundefined{r@#1:#2}{\textup{#1:\detokenize{#2}}\PackageWarning{companion}{Unresolved pointer #1:#2}}{\ref{#1:#2}}}
+\makeatother
+\newcommand{\Sref}[1]{\compref{S}{#1}}
+
+% ---- Links to the repository.
+\newcommand{\ghlink}[2]{\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/#1}{#2}}
+\makeatletter
+\newcommand{\ghkey}[2]{\@ifundefined{ghpath@#1}{#2\PackageWarning{ghkey}{Unknown repository key #1}}{\begingroup\edef\x{\endgroup\noexpand\ghlink{\csname ghpath@#1\endcsname}}\x{#2}}}
+\makeatother
+\input{repo_links}
+%% ---- END SHARED PREAMBLE
+\IfFileExists{supplement.aux}{\externaldocument[S:]{supplement}}{}
+
+\hypersetup{
+  pdftitle={Exact Feynman diagrams of twisted supersymmetric theories, II: Quantum supercharges, anomalies and all-order quantization},
+  pdfauthor={Holomorphic-Topological Feynman Diagrams Project}
+}
+
+\title{\vspace{-1.0em}\textbf{Exact Feynman diagrams of twisted supersymmetric theories, II:\\ Quantum supercharges, anomalies and all-order quantization}}
+\author{Holomorphic--Topological Feynman Diagrams Project}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\input{sec0_abstract}
+{\small\tableofcontents}
+\input{sec1_intro}
+\input{sec2_setup}
+\input{sec3_three}
+\input{sec4_five_setting}
+\input{sec5_five_anomaly}
+\input{sec6_five_classification}
+\input{sec7_five_allorders}
+\input{sec8_central}
+\input{sec9_higher}
+\input{sec10_open}
+\appendix
+\input{appendix_certificates}
+
+{\footnotesize
+\bibliographystyle{plainnat}
+\bibliography{refs,companions}}
+\end{document}

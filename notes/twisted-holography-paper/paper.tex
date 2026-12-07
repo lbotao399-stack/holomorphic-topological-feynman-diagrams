@@ -1,0 +1,565 @@
+% Build (from this directory): latexmk -pdf -interaction=nonstopmode paper.tex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{microtype}
+\emergencystretch=2em
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{problem}{Open problem}
+
+\newcommand{\st}[1]{\textup{[\textsf{#1}]}}
+\newcommand{\cert}[1]{\path{#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\bQ}{\mathbf Q}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+
+\title{Brane sources, ribbon genus and giant-graviton lifts\\ in twisted holography of four-dimensional $\mathcal N=4$ Yang--Mills theory}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the holomorphic twist of four-dimensional $\mathcal N=4$ $U(N)$ and $SU(N)$ Yang--Mills theory, with the all-loop supercharge $\bQ=Q_0+\sum_{n\ge1}\hbar^nQ_n$ of Li--Liu--Chang, we prove \st{P}: (i) a closed formula for every $Q_n$ on the determinant source $\det(m+\gamma^1+\eta_I\beta_I+vb)$ at every rank, with first nonzero rank $N=n+2$ ($n$ even) and $N=n+1$ ($n$ odd); (ii) the exact colour power $N^{n+2-r-b-2h}$ of every connected $Q_n$ fan. By exact enumeration \st{C} the two-loop single-trace fan has colour polynomial $N^2+6$, i.e.\ one-handle/planar ratio $6/N^2$ on a non-closed cochain; a genus-one redefinition moves it to any value \st{C}, and the scheme-independent genus-one $1\to1$ part vanishes on cohomology \st{D}. At tree level and rank two we construct an explicit $8{,}610$-term cycle in the Budzik--Gaiotto relative giant-graviton complex whose Berezin integral is $-(2!)^k\cO_0/16$, where $\cO_0$ is the level-24 threshold non-graviton operator, for every number $k\ge1$ of auxiliary flavours \st{P+C}; the integration map is surjective on the full $1{,}757$-dimensional derivative-free level-24 $U(2)$ cohomology. Odd and even superfield translations lift to the relative complex, giving brane representatives of all eight threshold components at every holomorphic bidegree, each non-exact and product-indecomposable. A finite permutation homotopy gives lifts of every fixed-charge tree-level class once $k$ is at least the maximal letter number of the sector, in particular of the primaries $\cO_n$ at level $24+12n$ for $k\ge12+6n$; this last statement is proved by argument, with the level-36 input identities checked but the level-36 chain not expanded. Every claim carries a status tag and a replayable certificate. The normalized punctured-bulk comparison and injectivity of the relative integration map are open.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{Setting.}
+Costello and Li conjectured that the twist of type IIB supergravity on $AdS_5\times S^5$ is BCOV (Kodaira--Spencer) theory on $\C^5\setminus\C^2$ with the flux sourced by $N$ D3 branes on $\C^2$, and that the dual boundary theory is the holomorphic twist of $\mathcal N=4$ Yang--Mills theory \cite[\S9]{CostelloLi2016}. Costello and Gaiotto developed the further-twisted version of this correspondence into a quantitative holographic dictionary \cite{CostelloGaiotto2018}; Costello and Paquette computed quantum corrections in twisted holography through Koszul duality and coupled bulk--defect diagrams \cite{CostelloPaquette2020,CostelloPaquette2022}. Giant gravitons enter as determinant operators \cite{BudzikGaiotto2021}; the giant-graviton expansion of the index \cite{GaiottoLee2021,Murthy2022} is categorified by the Budzik--Gaiotto relative complex $C_\bullet(\mathfrak{gl}'_{k|k}[A^!]\,|\,\mathfrak b_{k|k};\Ber^N)$ with its integration map to the finite-$N$ cohomology, conjectured to be an isomorphism as $k\to\infty$ \cite[(7),(120)]{BudzikGaiotto2026}. That construction is tree level; loop corrections are deferred there \cite[\S1.2]{BudzikGaiotto2026}.
+
+On the boundary, the classical $Q$-cohomology is the $1/16$-BPS problem of Chang--Yin \cite{ChangYin2013}. Its finite-$N$ non-graviton (fortuitous) classes were found and interpreted in \cite{ChangLin2022,ChangLin2024,ChangFengLinTao2023}; for $SU(2)$ the threshold class $\cO_0$ at level $24$ and the primaries $\cO_n$ at level $24+12n$ are explicit \cite{ChoiKimLeePark2022,ChoiKimLeeLeePark2023}. The loop corrections $Q_n$ to the holomorphic-twist supercharge were computed to all orders by Li--Liu--Chang \cite{LiLiuChang2026}; scheme dependence of individual $Q_n$ is discussed in \cite{BudzikKulp2025}.
+
+\paragraph{Question.}
+Which exact statements about the bulk dual can be extracted at finite $N$ from (a) the all-loop $Q_n$ and (b) the tree-level giant-graviton complex, and which comparisons remain open?
+
+\paragraph{Results.}
+Table~\ref{tab:results} lists the results with status and certificate. Status tags:
+\st{P} proved in this paper;
+\st{P+C} proved, and every finite instance used is reproduced by a replayed exact certificate;
+\st{C} established by exact finite computation (replayed);
+\st{A} argument whose general step is proved by a construction given here, with partial certificates; the general case not expanded;
+\st{D} derived, conditional on stated conventions;
+\st{S} imported from the cited source;
+\st{O} open.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Status & Section\\
+\midrule
+Ribbon genus law $N^{n+2-r-b-2h}$ for every connected $Q_n$ fan & \st{P+C} & \ref{sec:ribbon}\\
+Single-trace fan polynomials $N^2+6,\dots$; one-handle formula & \st{C}, $n\le9$ & \ref{sec:ribbon}\\
+Gauge dependence of the one-handle coefficient $6$ & \st{C} & \ref{sec:ribbon}\\
+Genus-one $1\to1$ part on cohomology vanishes, boundary and bulk & \st{D} & \ref{sec:ribbon}\\
+Protected-product detector of each $Q_n$; bulk primary-tree zero & \st{P+C} & \ref{sec:ribbon}\\
+All-order determinant response, rank thresholds & \st{P+C} (two proofs) & \ref{sec:det}\\
+Input-spin selection $2J_L<2n-1\Rightarrow Q_n\cO=0$ & \st{P} & \ref{sec:det}\\
+Level-24 $SU(2)$ and $U(2)$ cohomology in $(4,4,4;0,0)$ & \st{C} & \ref{sec:threshold}\\
+Explicit relative cycle for $\cO_0$, Berezin image, all $k\ge1$ & \st{P+C} & \ref{sec:threshold}\\
+Surjectivity of integration in $(4,4,4;0,0)$ & \st{P+C} & \ref{sec:threshold}\\
+Lifted supertranslations; eight components, all bidegrees & \st{P+C} & \ref{sec:supertr}\\
+$Q\cO_n=0$ for all $n$; level-36 rank $65\to66$ & \st{P+C} & \ref{sec:stable}\\
+Surjectivity for $k\ge L$; lift of $\cO_n$ for $k\ge12+6n$ & \st{A} & \ref{sec:stable}\\
+Flux bracket $N/4$ kernel (classical bulk) & \st{C} & \ref{sec:bulk}\\
+Curved-D3 genus-one linking $N/12$ & \st{D} & \ref{sec:bulk}\\
+Normalized bulk $Q_n$; relative injectivity & \st{O} & \ref{sec:open}\\
+\bottomrule
+\end{tabular}
+\caption{Results. Certificates and replay commands: Appendix~\ref{app:cert}.}
+\label{tab:results}
+\end{table}
+
+All finite-$N$ results of Sections~\ref{sec:threshold}--\ref{sec:stable} are tree level ($Q_0$ only). All $Q_n$ statements use the fan presentation of \cite{LiLiuChang2026} and inherit its assumption that twisting commutes with quantization of composite operators \cite[App.~B]{LiLiuChang2026}.
+
+\section{Setup and conventions}\label{sec:setup}
+
+\paragraph{Boundary letters.}
+Let $C$ be the $\mathfrak{gl}_N$-valued odd superfield on $\C^{2|3}$ (coordinates $z_1,z_2,\theta^1,\theta^2,\theta^3$), and $X_{m,n,S}$ the coefficient of $z_1^mz_2^n\theta^S$, $S\subseteq\{1,2,3\}$ ordered increasingly. Classically
+\begin{equation}
+Q_0C=C^2 .
+\end{equation}
+$X_{m,n,S}$ has parity $|S|+1$ and charge $(\mathbf 1_{1\in S},\mathbf 1_{2\in S},\mathbf 1_{3\in S};m,n)$. The derivative-free letters are
+\begin{equation}
+\begin{gathered}
+X=X_{0,0,\{1\}},\quad Y=X_{0,0,\{2\}},\quad Z=X_{0,0,\{3\}},\\
+\beta_1=X_{0,0,\{2,3\}},\quad \beta_2=-X_{0,0,\{1,3\}},\quad \beta_3=X_{0,0,\{1,2\}},\quad f=X_{0,0,\{1,2,3\}},
+\end{gathered}
+\end{equation}
+with
+\begin{equation}
+\begin{gathered}
+Q_0\beta_1=[Y,Z],\quad Q_0\beta_2=[Z,X],\quad Q_0\beta_3=[X,Y],\\
+Q_0f=-\textstyle\sum_m[\phi^m,\beta_m],\qquad (\phi^1,\phi^2,\phi^3)=(X,Y,Z).
+\end{gathered}
+\end{equation}
+In the $\sigma_i/2$ basis of $\mathfrak{su}(2)$ the components of $\phi^m$, $\beta_m$, $f$ are the letters $\phi^m$, $\mathrm i\psi_m$, $f$ of \cite{ChoiKimLeePark2022,ChoiKimLeeLeePark2023}. The relative complex removes the constant ghost $c=X_{0,0,\varnothing}$. $\ell$ denotes the number of letters (length); $Q_0$ raises $\ell$ by one and preserves charge. The sectors $(4,4,4;0,0)$ and $(6,6,6;0,0)$ are the levels $24$ and $36$ of \cite{ChoiKimLeePark2022,ChoiKimLeeLeePark2023}.
+
+\paragraph{Loop supercharges.}
+In the component notation of \cite{LiLiuChang2026} ($\gamma^I$ scalars, $\beta_I$, $b$, ghost $c$, coupling $g$, spinor derivatives $\partial_{+\dot a}$, $\tr(t_At_B)=\tau\delta_{AB}$)
+\begin{equation}
+\bQ=Q_0+\sum_{n\ge1}\hbar^nQ_n,\qquad \sum_{a=0}^nQ_aQ_{n-a}=0 .
+\end{equation}
+$Q_n$ is a fan: $n+1$ input letters (spokes) are differentiated, the colour factor is the adjoint chain $\tr\bigl([t_{A_1},[t_{A_2},\dots,[t_{A_{n+1}},D]\dots]]E\bigr)$, and the outputs are two differentiated ghosts carrying colours $D,E$ \cite{LiLiuChang2026}. The labelled-spoke normalization is $1/\bigl((32\pi^2)^n(n!)^3(n+1)\bigr)$.
+
+\paragraph{Bulk.}
+Tangent coordinates $z_1,z_2$, normal coordinates $w_1,w_2,w_3$,
+\begin{equation}
+P=\partial_{z_1}\wedge\partial_{z_2},\qquad F=\frac{P}{w_1w_2w_3},\qquad D=\bar\partial+t\,\partial_\Omega+N\{F,-\},
+\end{equation}
+$t$ the descendant level, $\partial_\Omega$ the holomorphic divergence, $\{-,-\}$ the Schouten bracket \cite[\S9.1]{CostelloLi2016}.
+
+\paragraph{Giant-graviton complex.}
+Following \cite[\S4]{BudzikGaiotto2026}: auxiliary odd $\psi,\bar\psi$ ($k$ flavours), even antifields $u,\bar u$; chains are graded polynomials in traces $T_w=\tr W_w$ and mesons
+\begin{equation}
+M_w=\bar\psi W_w\psi,\quad P_w=\bar\psi W_wu,\quad MM_w=\bar uW_w\psi,\quad R_w=\bar uW_wu,
+\end{equation}
+with differential $Q_0+\Delta_{\mathrm{BV}}$, $\Delta_{\mathrm{BV}}=\tr\partial_{\bar\psi}\partial_u+\tr\partial_{\bar u}\partial_\psi$. The relative complex drops the empty $P_\varnothing,MM_\varnothing,R_\varnothing$, imposes $\#M-\#R=N$ per flavour, and quotients by $D_r=\{R_\varnothing,-\}$. Integration fixes $\int e^{\bar\psi B\psi}=(\det B)^N$ and sets $u=\bar u=0$; it is a chain map to the gauge-theory complex \cite[\S4.5]{BudzikGaiotto2026}. Implementation: \cert{code/holography/bg_complex.py}.
+
+\section{Boundary supercharges and bulk topology}\label{sec:ribbon}
+
+\begin{proposition}[Ribbon genus law]\st{P+C}\label{prop:ribbon}
+Let a connected $Q_n$ fan touch $r$ input traces and produce $b$ nonempty output traces, with ribbon genus $h$. With unnormalized fundamental traces every colour term carries
+\begin{equation}
+N^{f},\qquad f=n+2-r-b-2h,\qquad \hbar^nN^f=(\hbar N)^nN^{2-r-b-2h},
+\end{equation}
+hence $r\le n+1$, $n\ge r+b+2h-2$, $0\le h\le\lfloor(n+1-r)/2\rfloor$.
+\end{proposition}
+\begin{proof}
+Fundamental completeness $\sum_A(t_A)^i{}_j(t_A)^k{}_l=\tau\delta^i_l\delta^k_j$ holds for $U(N)$ and computes the $SU(N)$ fan, since the central generator has zero commutator. With $m=n+1$ spokes:
+\begin{equation}
+\#\text{vertices}=r+m,\qquad \#\text{edges}=m+(m-1)=2m-1,\qquad (r+m)-(2m-1)+(f+b)=2-2h .
+\end{equation}
+$m=n+1$ gives $f=n+2-r-b-2h\ge0$. Each empty face gives $\tr\mathbf 1=N$.
+\end{proof}
+Consequences: maximal joining $r=n+1$, $b=1$ forces $h=0$; a one-trace to one-trace genus-$h$ fan first occurs at $n=2h$. Boundary order $n$ and bulk genus $h$ are independent indices. Certificate: \cert{boundary_bulk_all_orders/matching/ribbon_dictionary.py}.
+
+\begin{proposition}[Single-trace spectator fan]\st{C}\label{prop:handles}
+For $n\ge2$ apply $Q_n$ to $\tr(\beta_1\beta_2\beta_3b^{n-2}\gamma^I)$ with traceless external colours $D,E,F$. The colour factor is a polynomial in $N$ times $\tr(DEF)+(-1)^{n+1}\tr(DFE)$; the coefficient of $N^{n-2h}$ is the genus-$h$ term. For $2\le n\le9$:
+\begin{equation}
+\begin{aligned}
+&N^2+6,\quad N^3+12N,\quad N^4+36N^2+120,\quad N^5+63N^3+360N,\\
+&N^6+127N^4+1996N^2+5040,\quad N^7+199N^5+4960N^3+20160N,\\
+&N^8+331N^6+16732N^4+169632N^2+362880,\\
+&N^9+480N^7+35759N^5+545760N^3+1814400N,
+\end{aligned}
+\end{equation}
+and the one-handle coefficient equals
+\begin{equation}
+B_{n,1}=\binom{n+2}{4}+n(n-1)+\binom n3+2+(-1)^n(n-1),\qquad 2\le n\le 9 .
+\end{equation}
+\end{proposition}
+Both are verified by direct enumeration of the ribbon permutations and by an independent reduction to at most $4h$ moved gaps (\cert{code/fan_trace_handles.py}). For general $n$ the formula for $B_{n,1}$ is not proved here.
+
+At $n=2$, $I$ arbitrary \st{D; colour factor C}:
+\begin{equation}
+\sum_{\sigma\in S_3}\tr(t_At_Bt_Ct_F)C_{\sigma(A)DR}C_{\sigma(B)RS}C_{\sigma(C)SE}=-\tau^3(N^2+6)C_{DEF},
+\end{equation}
+\begin{equation}\label{eq:Q2tensor}
+Q_2\tr(\beta_1\beta_2\beta_3\gamma^I)=\frac{\mathrm ig^2\tau^3(N^2+6)}{48(32\pi^2)^2}C_{DEF}(\gamma^I)^F(\partial_{+\dot a}\partial_{+\dot b}c^D)(\partial_+{}^{\dot a}\partial_+{}^{\dot b}c^E).
+\end{equation}
+One-handle/planar ratio: $6/N^2$. $SU(2)$ component $(D,E,F)=(1,2,3)$: $-5/4$ (\cert{code/two_loop_trace.py}). The cochain $\tr(\beta_1\beta_2\beta_3\gamma^I)$ is not $Q_0$-closed, so \eqref{eq:Q2tensor} is an off-shell Ward coefficient, not a lifting.
+
+\begin{proposition}[Scheme dependence of the one-handle coefficient]\st{C}\label{prop:gauge}
+Let $P_H=H(\partial_c,\partial_\gamma)\tr(c\gamma)$, $Q_0c=-gcc$, $Q_0\gamma=-g[c,\gamma]$, plane waves $c=\varepsilon_+De^{px}+\varepsilon_-Ee^{qx}$, $\gamma=Fe^{sx}$. Then
+\begin{equation}
+Q_0P_H\big|_{\varepsilon_+\varepsilon_-}=g\tr([D,E]F)\bigl[H(p,q+s)+H(q,p+s)-H(p+q,s)\bigr].
+\end{equation}
+$\bQ\mapsto e^{\hbar^2S}\bQ e^{-\hbar^2S}$ gives $Q_2\mapsto Q_2+[Q_0,S]$. With $K(p,s)=[ps]^2$, $S(\tr(\beta_1\beta_2\beta_3\gamma^I))=(\alpha/g)P_K$, $S=0$ on the rest of a basis, $S(Q_0\tr(\beta_1\beta_2\beta_3\gamma^I))=0$, the constant-scalar two-ghost coefficient of \eqref{eq:Q2tensor} becomes
+\begin{equation}
+\kappa_2(N^2+6)[pq]^2\;\mapsto\;\kappa_2(N^2+6)[pq]^2+2\alpha[pq]^2,\qquad \alpha=\kappa_2\bigl(\tfrac y2-3\bigr)\ \Rightarrow\ N^2+y .
+\end{equation}
+\end{proposition}
+Certificate: \cert{explore/twisted-holography-N4/six-over-N2/gauge_shift.py} ($H=[ps]^2$ and a random $H$ of degree $\le4$). $S$ is a genus-one ($N^0$, order $\hbar^2$) redefinition; it also adds an $s$-dependent term.
+
+\begin{remark}\st{D}\label{rem:invariant}
+In the $1\to1$ channel at order $\hbar^2N^0$: $[Q_0,Q_2^{(h=1)}]=-B_{21}B_{12}$, $B_{12},B_{21}$ the split/join parts of $Q_1$. On single-graviton representatives $\iota$ with $Q_k\iota=0$: $\pi\bigl(Q_2^{(1)}+B_{21}hB_{12}\bigr)\iota=0$. Bulk: $q_{\mathrm{out}}=l-p+2n+2+b+\sum_vs_v\notin\{0,2\}$ at genus $\ge1$ with one input (checked for $n\le4$, $b\le4$, $\sum s\le3$, \cert{explore/twisted-holography-N4/six-over-N2/dictionary_counts.py}). The genus-one $1\to1$ comparison on cohomology is $0=0$; in a fixed dictionary $\hbar=c\lambda$, $\Phi=\kappa\lambda N$ the cochain-level match is $A_{1,0}/A_{0,2}=6\kappa^2$.
+\end{remark}
+
+\begin{proposition}[Protected-product detector]\st{P+C}\label{prop:detector}
+Let $G_1=\tr(\beta_1\gamma^2)$, $G_2=\tr(\beta_2\gamma^3)$, $G_3=\tr(\beta_3\gamma^1)$, $G_4=\tr(b\gamma^1-\mathrm ig\beta_2\beta_3)$, components of $\tr(dC)^2$, so $Q_kG_i=0$ for all $k$. For $n\ge2$ let $\cO^{(n)}_0=G_1G_2G_3G_4^{n-2}$. Set $\beta=b=0$, $\gamma^I=X$ constant, and
+\begin{equation}
+c(x)=\varepsilon_+D\bigl(e^{-p_{+\dot a}x^{+\dot a}/2}-1\bigr)+\varepsilon_-E\bigl(e^{-q_{+\dot a}x^{+\dot a}/2}-1\bigr).
+\end{equation}
+Then the $\varepsilon_+\varepsilon_-$ coefficient at the origin is
+\begin{equation}
+\bQ\cO^{(n)}_0\longmapsto-\frac{\hbar^n(\mathrm ig\tau)^n}{(32\pi^2)^n(n!)^2}\bigl(p_{+\dot a}q_+{}^{\dot a}\bigr)^n\Tr\bigl(\ad_X^{\,n+1}(D)E\bigr),
+\end{equation}
+and every order other than $n$ gives zero.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Consider $Q_{n'}$. Choose $j$ factors $-\mathrm ig\beta_2\beta_3$ from $G_4$ and $a$ differentiated scalars. Survival at $\beta=b=0$ requires
+\begin{equation}
+n'+1=n+1+j+a,\qquad \text{Berezin degree}=3+2j+2a=3\ \Rightarrow\ j=a=0,\ n'=n .
+\end{equation}
+$(n+1)!$ assignments times $1/((n!)^3(n+1))$ give $1/(n!)^2$; the two endpoint assignments are equal.
+\end{proof}
+At $N\ge2$, $X=\mathrm{diag}(\tfrac12,-\tfrac12,0,\dots)$, $D=E_{12}$, $E=E_{21}$, $\tau=\tfrac12$, $p\cdot q=1$, the value is
+\begin{equation}
+-\frac{(\mathrm ig\hbar)^n}{(64\pi^2)^n(n!)^2}\neq0 .
+\end{equation}
+ Hence $Q_n$ has differential order exactly $n+1$ relative to the ordinary product. The marked-product completion of $\cO_0^{(n)}$ is closed and non-exact (its constant-Cartan evaluation is $(\Tr X^2)^{n+1}\chi_1\chi_2\chi_3v^{n-2}\ne0$), so this detects required quantum dressing, not lifting. Generating function: for $X$ traceless diagonal, $D=E_{12}$, $E=E_{21}$, $\Delta=X_{11}-X_{22}$, $\Delta[p,q]=p_{+\dot a}q_+{}^{\dot a}$,
+\begin{equation}
+\bQ\Bigl(\frac{G_1G_2G_3}{1-uG_4}\Bigr)\Big|_{\varepsilon_+\varepsilon_-}
+=-\frac{\Delta}{u^2}\Bigl[I_0\bigl(2\sqrt{x}\bigr)-1-x\Bigr],\quad x=\frac{\mathrm ig\tau\hbar u\Delta[p,q]}{32\pi^2}.
+\end{equation}
+Certificates: \cert{boundary_bulk_all_orders/boundary/all_order_join.py}, \cert{.../resummation/all_order_response.py}.
+
+\begin{proposition}[Bulk primary-tree zero]\st{P+C}\label{prop:tree}
+The linear bulk fields of the four inputs $G_i$ are $D$-closed level-zero classes of the form $P\wedge V_i$; e.g.\ for $G_1$
+\begin{equation}
+P\wedge\Bigl(\frac{2\partial_{w_3}}{w_1w_2^3w_3}-\frac{\partial_{w_2}}{w_1w_2^2w_3^2}\Bigr).
+\end{equation}
+Every rooted tree of local primary bulk vertices with these fields attached directly vanishes, since $(P\wedge V_1)\wedge(P\wedge V_2)=0$ at the vertex furthest from the root. The protected output channel at charges $(n-1,1,1;n,n)$ has Laurent representative $(-1)^n(n-1)!\,z_1^{n-1}z_2^{n-1}/(w_1^nw_2^2w_3^2)$.
+\end{proposition}
+The statement does not cover bulk-to-boundary kernels or sewing graphs with cycles. Certificate: \cert{boundary_bulk_all_orders/bulk/primary_tree_test.py}.
+
+\section{Determinant sources at all orders}\label{sec:det}
+
+Let $\tr(t_At_B)=\tfrac12\delta_{AB}$, $\eta_{1,2,3}$ odd and $v$ even source parameters. At $\beta=b=0$, $\gamma^2=\gamma^3=0$,
+\begin{equation}
+m\mathbf 1+\gamma^1=\mathrm{diag}(\mu_1,\dots,\mu_N),\qquad m=\tfrac1N\textstyle\sum_i\mu_i,
+\end{equation}
+ghost probes $c=\epsilon_+E_{ab}(e^{-p x/2}-1)+\epsilon_-E_{ba}(e^{-qx/2}-1)$, $a\ne b$, and $e_j$ the elementary symmetric polynomials of the $N-2$ eigenvalues other than $\mu_a,\mu_b$ ($e_j=0$ outside $0\le j\le N-2$).
+
+\begin{theorem}[All-order determinant response]\st{P+C}\label{thm:det}
+For every $n\ge2$ and $N$,
+\begin{equation}\label{eq:det}
+\begin{aligned}
+&[\eta_1\eta_2\eta_3v^{n-2}\epsilon_+\epsilon_-]\,\bQ\det\Bigl(m\mathbf 1+\gamma^1+\textstyle\sum_I\eta_I\beta_I+vb\Bigr)\\
+&=-\frac{(\mathrm ig\hbar)^n(p_{+\dot a}q_+{}^{\dot a})^n}{(64\pi^2)^n(n!)^2(n-2)!}
+\Bigl[n!\bigl((-1)^n\mu_b-\mu_a\bigr)e_{N-n-2}-\bigl(1+(-1)^{n+1}\bigr)(n+1)(n-1)!\,e_{N-n-1}\Bigr].
+\end{aligned}
+\end{equation}
+Only $Q_n$ contributes.
+\end{theorem}
+\begin{proof}[Proof]
+Isolation: the three $\beta$ and $n-2$ copies of $b$ must be differentiated; odd degree $3$; an extra scalar adds $2$ and exceeds the Berezin degree; so $n+1$ spokes. Colour: a $k$-th derivative of a diagonal determinant selects $k$ rows and the same columns. Summing column permutations and nested commutators,
+\begin{equation}
+\begin{array}{c|cccc}
+\{a,b\}\cap\text{selected} & \varnothing & \{a\} & \{b\} & \{a,b\}\\\hline
+\text{weight} & 0 & (-1)^{k-1}(k-1)! & -(k-1)! & -[1+(-1)^k]k(k-2)!
+\end{array}
+\end{equation}
+With $k=n+1$, the complementary diagonal products give $e_{N-n-2}$, $e_{N-n-1}$. Normalization:
+\begin{equation}
+\frac{2(n+1)!}{2(32\pi^2)^n(n!)^3(n+1)}=\frac1{(32\pi^2)^n(n!)^2},
+\end{equation}
+phase and trace factor $-(\mathrm ig/2)^n$, repeated even source $1/(n-2)!$. Second proof: $\det=\int d\bar\psi d\psi\,e^{\bar\psi(\cdot)\psi}$, the Grassmann identity $\bigl((\psi\bar\psi)^2\bigr)=(\bar\psi\psi)(\psi\bar\psi)$ and Gaussian integration (\cert{quantum_bulk_effects/branes/GRASSMANN_PROOF.md}).
+\end{proof}
+
+\begin{corollary}\st{P+C}\label{cor:det}
+(i) First nonzero rank: $N=n+2$ for even $n\ge2$; $N=n+1$ for odd $n\ge3$.
+(ii) At $N=4$, $\mu=(3,5,7,9)$, $(a,b)=(1,2)$, $p\cdot q=1$: $e=(1,16,63)$, colour brackets $4$ ($n=2$) and $-16$ ($n=3$),
+\begin{equation}
+[\eta_1\eta_2\eta_3\epsilon_+\epsilon_-]\bQ\det(\cdots)=\frac{\hbar^2g^2}{4096\pi^4},\qquad
+[\eta_1\eta_2\eta_3v\,\epsilon_+\epsilon_-]\bQ\det(\cdots)=-\frac{\mathrm i\hbar^3g^3}{589824\pi^6}.
+\end{equation}
+(iii) $n=1$: $[\epsilon_+\epsilon_-]\bQ\Tr\bigl(\mathrm{adj}(m\mathbf 1)\beta_1\bigr)=-\hbar g^2Nm^{N-2}/(32\pi^2)$.
+\end{corollary}
+\begin{proof}
+(i) For even $n$ the second term vanishes and $e_{N-n-2}\ne0$ needs $N\ge n+2$; for odd $n$ the second term survives with $e_{N-n-1}$, $N\ge n+1$. (ii) $n=2$: $2!(\mu_2-\mu_1)e_0=4$; $n=3$: $-2\cdot4\cdot2!\,e_0=-16$; insert in \eqref{eq:det}.
+\end{proof}
+
+\begin{remark}[Scope]\st{D}
+The source $\det(m+\gamma^1+\dots)$ is not $Q_0$-closed: $Q_0\Tr(\mathrm{adj}(m+\gamma^1)\beta_1)=-\Tr(\mathrm{adj}(m+\gamma^1)[\gamma^2,\gamma^3])$, equal to $2$ at $\gamma^1=\mathrm{diag}(1,-1)$, $\gamma^2=E_{12}$, $\gamma^3=E_{21}$. Theorem~\ref{thm:det} gives off-shell source Ward coefficients. Berezin integration intertwines $\bQ+\Delta_{\mathrm{aux}}$ with $\bQ$ on the absolute complex; on the gauged auxiliary complex the one-loop contact
+\begin{equation}
+Q_1(c^Ab^B)=-\frac{g^2}{64\pi^2}C_{ARD}C_{BRE}(\partial_{+\dot a}c^D)(\partial_+{}^{\dot a}c^E)
+\end{equation}
+has a nonzero contraction with the classical auxiliary gauge action, so that action needs a quantum correction (\cert{quantum_bulk_effects/branes/auxiliary_gauge_check.py}).
+\end{remark}
+
+\begin{proposition}[Input-spin selection]\st{P}\label{prop:spin}
+$2J_L(\cO)<2n-1\Rightarrow Q_n\cO=0$, with $2J_L=q_1+q_2+q_3+n_++n_--\ell$ for charge $(q_1,q_2,q_3;n_+,n_-)$ and $\ell$ letters.
+\end{proposition}
+\begin{proof}
+The $n+1$ contracted letters have combined odd degree $\ge3n$, so their $2J_L\ge3n-(n+1)=2n-1$; spectators have $2J_L\ge0$.
+\end{proof}
+Saturation: $2J_L(\beta_1\beta_2\beta_3b^{n-2})=2n-1$. For the $SO(13)$ three-loop source chain $(7-j,5-j,5-j;j,j)_{16-j}$ of \cite{LiLiuChang2026}: $2J_L=1$, so $Q_{n\ge2}$ vanishes on the whole chain and its $d_3$ is $[Q_1\cO_2]$.
+
+\section{The threshold state and its relative brane lift}\label{sec:threshold}
+
+Rank two, tree level, sector $(4,4,4;0,0)$. Centred pairings
+\begin{equation}
+(mX)=\tr(\beta_mX)-\tfrac12\tr(\beta_m)\tr(X),\quad\text{same for }Y,Z.
+\end{equation}
+
+\begin{proposition}[Boundary cohomology]\st{C}\label{prop:bdry}
+Exact rational ranks of $Q_0$ on $SU(2)$ invariants in $(4,4,4;0,0)$:
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$\ell$ & cochains & incoming & outgoing & $H_{SU(2)}$ & $H_{U(2)}$\\
+\midrule
+4&1&0&1&0&1\\ 5&6&1&5&0&9\\ 6&53&5&47&1&53\\ 7&153&47&105&\textbf{1}&\textbf{183}\\ 8&232&105&123&4&348\\
+9&226&123&103&0&449\\ 10&147&103&40&4&412\\ 11&54&40&14&0&239\\ 12&15&14&0&1&63\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\sum H_{U(2)}=1757$. Products of the $17$ closed quadratic graviton combinations, tensored with the free central letters, span all but one dimension, at $\ell=7$ ($182$ of $183$). The threshold operator raises the $\ell=7$ boundary rank from $47$ to $48$.
+\end{proposition}
+Cochains are spanned by products of quadratic traces and at most one cubic trace (invariant theory of the three-dimensional adjoint); an independent Cartan-weight count gives the same singlet dimensions. Certificate: \cert{finiteN_k2/threshold/boundary.py}.
+
+\begin{proposition}[Threshold representative]\st{C}\label{prop:O0}
+\begin{equation}
+\bigl((1X)-(2Y)\bigr)(3X)\,\tr(\beta_2\beta_1^2)+\text{cyclic}=-\tfrac1{16}\cO_0,
+\end{equation}
+with $\cO_0$ the representative (2.3) of \cite{ChoiKimLeePark2022} of the threshold non-graviton class of \cite{ChangLin2022}; cyclic rotates the three scalar--fermion pairs. At rank two
+\begin{equation}\label{eq:Qcubic}
+Q_0\tr(\beta_2\beta_1^2)=-2\bigl[(1Z)\bigl((1X)-(2Y)\bigr)+(1Y)(2Z)\bigr].
+\end{equation}
+\end{proposition}
+The right side of \eqref{eq:Qcubic} is closed in the free trace algebra; the equality requires the rank-two identity. $\tr(\beta_2\beta_1^2)$ is independent of the central fermions since $\tr\beta_1^2=0$.
+
+\begin{theorem}[Relative brane cycle]\st{P+C}\label{thm:chain}
+$k=1$, $M_0=\bar\psi\psi$, $C_0=M_0^2\tr(\beta_2\beta_1^2)$. There exist chains $C_1,C_2,C_3$ (antifield number $a$, $3+a$ physical letters, $3-a$ fermions) and $U$ with
+\begin{equation}
+\begin{aligned}
+Q_0C_0+\Delta_{\mathrm{BV}}C_1&=-2M_0^2\bigl[(1Z)\bigl((1X)-(2Y)\bigr)+(1Y)(2Z)\bigr],\\
+Q_0C_1+\Delta_{\mathrm{BV}}C_2&=0,\\
+Q_0C_2+\Delta_{\mathrm{BV}}C_3+D_rU&=0,\qquad Q_0C_3=0,
+\end{aligned}
+\end{equation}
+with $1,61,184,118,144$ nonzero rational coefficients in $C_0,C_1,C_2,C_3,U$. Let
+\begin{equation}
+\Xi=\bigl((1X)-(2Y)\bigr)(3X)\,(C_0+C_1+C_2+C_3)+\text{cyclic}.
+\end{equation}
+Then $\Xi$ has $24,1374,4380,2832$ terms at antifield degrees $0,1,2,3$ ($8{,}610$ in total), and
+\begin{equation}
+(Q_0+\Delta_{\mathrm{BV}})\,\Xi=-D_r\bigl(\bigl((1X)-(2Y)\bigr)(3X)\,U+\text{cyclic}\bigr),
+\end{equation}
+so $\Xi$ is a cycle of the relative complex. Its Berezin integral is
+\begin{equation}
+\int\Xi=-\frac{2!}{16}\cO_0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Construction: at step $a$, split $Q_0C_{a-1}$ by letter multiset; in each block eliminate exactly over $\Q$ against $\Delta_{\mathrm{BV}}$ of all meson monomials with $\#M-\#R=2$ and antifield number $a$, adjoining $D_r$-images at $a=3$. The search terminates on scalar words. Closure: the prefactor is even, auxiliary-free and $Q_0$-closed; the sum of its products with the right side of the first equation vanishes by graded commutativity. Integration kills positive antifield degree and $\int M_0^2=2!$; apply Proposition~\ref{prop:O0}.
+\end{proof}
+Checks \st{C}: \cert{reconstruct.py} recovers every coefficient from the smaller charge sector; \cert{brane.py} assembles the cycle, $7{,}944$ terms before coinvariants, residual $0$, at $k=1,2,3$; \cert{check_contractions.py} recomputes all $7{,}944$ relative terms by direct endpoint differentiation (two flavours, $66{,}360$ terms before collection) and all $624$ component coefficients of the Berezin image in general $2\times2$ matrices ($81$ on traceless matrices).
+
+\begin{corollary}[All flavour numbers]\st{P+C}\label{cor:allk}
+For $k\ge2$, $\Xi_k=\Xi\cdot\prod_{r=2}^k(M_\varnothing^{rr})^2$ is a relative cycle and $\int\Xi_k=-(2!)^k\cO_0/16$. Hence $[\cO_0]$ is in the image of integration and $\Xi_k$ is non-exact for every $k\ge1$.
+\end{corollary}
+\begin{proof}
+The new factors are closed; contractions between flavour $r\ge2$ and flavour $1$ carry a zero Kronecker delta; the same multiplication maps $U$ to a preimage under the first diagonal $R_\varnothing$. Integration annihilates relative boundaries and $\int\Xi_k\ne0$.
+\end{proof}
+
+\begin{corollary}[Surjectivity in the level-24 derivative-free sector]\st{P+C}
+For every $k\ge1$ the integration map is surjective onto the $1{,}757$-dimensional $U(2)$ cohomology in $(4,4,4;0,0)$.
+\end{corollary}
+\begin{proof}
+Every central or graviton product lifts as its closed centred trace polynomial times $\prod_r(M_\varnothing^{rr})^2$; the remaining class is $\cO_0$ times central monomials, lifted by $\Xi_k$ times the same monomials. Proposition~\ref{prop:bdry}.
+\end{proof}
+
+\section{Supertranslations}\label{sec:supertr}
+
+Odd translation $L_i$ ($i\notin S$) and even translations on letters:
+\begin{equation}
+\begin{gathered}
+L_iX_{m,n,S}=(-1)^{\#\{j\in S:j>i\}}X_{m,n,S\cup\{i\}},\\
+L_{z_1}X_{m,n,S}=(m+1)X_{m+1,n,S},\qquad L_{z_2}X_{m,n,S}=(n+1)X_{m,n+1,S},
+\end{gathered}
+\end{equation}
+extended by the graded Leibniz rule, auxiliary endpoints fixed. $h=|L|$, $A=Lc$.
+
+\begin{proposition}[Lifted translations]\st{P+C}\label{prop:lift}
+With
+\begin{equation}
+J_L=\sum_{r=1}^k\bigl(MM_A^{rr}+(-1)^hP_A^{rr}\bigr),\qquad \widehat L=L+J_L\cdot,
+\end{equation}
+one has $[Q_{\mathrm{rel}}+\Delta_{\mathrm{BV}},\widehat L]=0$, $\widehat L$ descends to the relative quotient, the five $\widehat L$ satisfy the graded translation relations, and $\int\widehat Lv=L\int v$.
+\end{proposition}
+\begin{proof}
+$[Q_0,L]=0$ before setting $c=0$ and $Q_0W=Q_{\mathrm{rel}}W+[c,W]$ give
+\begin{equation}
+[Q_{\mathrm{rel}},L]W=(-1)^h[A,W].
+\end{equation}
+$\Delta MM^{rr}_A=(-1)^{h+1}\tr A$, $\Delta P^{rr}_A=\tr A$, so $\Delta J_L=0$. On a meson $e_LWe_R$ with left endpoint parity $\ell$,
+\begin{equation}
+[\Delta,J_L\cdot](e_LWe_R)=-(-1)^{h+(1+h)\ell}e_L[A,W]e_R=-[Q_{\mathrm{rel}},L](e_LWe_R);
+\end{equation}
+on a closed trace the commutator vanishes by graded cyclicity. $\Delta$ is second order, so its cross-term with the multiplier is a derivation; $[\Delta,L]=0$, $Q_{\mathrm{rel}}J_L=0$. Descent: empty $P,MM$ actions give flavour commutators with vanishing diagonal trace; under $R_\varnothing$ the two insertions cancel. Relations: the multiplier part of $[\widehat L,\widehat L']$ is $LJ_{L'}-(-1)^{hh'}L'J_L=0$ by $[L,L']c=0$. Integration sets $u=\bar u=0$, killing $J_L$.
+\end{proof}
+Checks \st{C}: full one-flavour chains $\widehat L_1\Xi$ (terms $53,4043,18872,22536,5224$; $55{,}409$ differential terms; residual $0$) and $\widehat L_{z_1}\Xi$ (terms $165,10887,41532,36630,5664$; $94{,}071$; residual $0$); $2005$, $19965$, $2406$, $2406$, $401$, $160$ operator identities (\cert{finiteN_k2/supertranslations/verify.py}).
+
+\begin{proposition}[Non-exactness and indecomposability]\st{P+C}\label{prop:indec}
+For $I\subseteq\{1,2,3\}$, $p,q\ge0$, the classes $L_{z_1}^pL_{z_2}^qL_I\cO_0$ are nonzero, pairwise independent, not sums of products of positive-length classes (rank two, $SU(2)$ and centred $U(2)$), and each is the Berezin image of $\widehat L_{z_1}^p\widehat L_{z_2}^q\widehat L_I\Xi_k$, $k\ge1$, up to $-(2!)^k/16$.
+\end{proposition}
+\begin{proof}
+(a) Triple translate. $L_{123}\cO_0$ has $406$ nonzero matrix-entry monomials, $19$ scalar-free; one coefficient is $32$. Every $Q_{\mathrm{rel}}$-image contains a scalar, so $L_{123}\cO_0$ is not exact; if $L_I\cO_0$ were exact, so would be $L_{123}\cO_0$.
+(b) Products. Traceless colour has no length-one invariant; exact ranks
+\begin{equation}
+\ell=3:\ 56-8-48=0,\qquad \ell=5:\ 840-168-672=0 .
+\end{equation}
+Every split of $7$ into positive lengths has an odd part $<7$, so it has zero cohomology.
+(c) Jets. $E(X_{m,n,S})=\frac{|S|^{m+n}}{m!\,n!}X_{0,0,S}$, jets of $c$ to zero. $E$ is evaluation at $\theta^i\mapsto e^{z_1+z_2}\theta^i$; splits $S=S_1\sqcup S_2$ in $C^2$ add $|S|$, so $EQ_{\mathrm{rel}}=Q_{\mathrm{rel}}E$, and $E$ preserves products and length. Every term of $L_I\cO_0$ has total subset size $12+|I|$, hence
+\begin{equation}
+E\bigl(L_{z_1}^pL_{z_2}^qL_I\cO_0\bigr)=(12+|I|)^{p+q}L_I\cO_0 .
+\end{equation}
+Exactness or decomposition on the left implies it on the right. Distinct $(I,p,q)$ have distinct charges.
+\end{proof}
+Checks \st{C}: matrix-entry counts $81,159^{\times3},272^{\times3},406$; scalar-free counts $0,0,3,19$; $300$ letter identities, $420$ Taylor identities, $80$ specialized trace polynomials (\cert{supertranslations/jet_checks.py}).
+
+\section{Stable lift of higher primaries}\label{sec:stable}
+
+In the notation of \cite[(3.19),(3.30)]{ChoiKimLeeLeePark2023}, $\cO_1=(f\cdot f)\cO_0+f\cdot\xi+\chi$ and for $n\ge1$
+\begin{equation}
+\cO_n=(f\cdot f)^n\cO_0+n(f\cdot f)^{n-1}f\cdot\xi+\frac{2n^2+n}{3}(f\cdot f)^{n-1}\chi .
+\end{equation}
+
+\begin{proposition}\st{P+C}\label{prop:On}
+In rank-two matrix entries
+\begin{equation}
+Q_0\cO_0=0,\quad Q_0\cO_1=0,\quad Q_0\bigl((f\cdot f)\chi\bigr)=0,\quad 3Q_0\bigl((f\cdot f)(f\cdot\xi)\bigr)+2(f\cdot f)Q_0\chi=0,
+\end{equation}
+hence $Q_0\cO_n=0$ for all $n$. The scalar-free part of $\cO_n$ is $\frac{2n^2+n}3(f\cdot f)^{n-1}\chi\ne0$; in $\chi$ the coefficient of the product of the nine fermion entries is $-7680=-120\cdot4^3$. $\cO_n$ has charges $(4+2n)^{\times3}$ and $7+2n$ letters.
+\end{proposition}
+Since every $Q_0$-image contains a scalar, $\cO_n$ is non-exact. Level 36 \st{C}: in $SU(2)$, $(6,6,6;0,0)$, $\ell=9$,
+\begin{equation}
+\operatorname{rk}(\text{boundaries})=62,\qquad \operatorname{rk}(+\text{products})=65,\qquad \operatorname{rk}(+\cO_1)=66,
+\end{equation}
+with $94$ candidate products (lengths $2+7$; lengths $1,3,5$ have zero cohomology). Centred $U(2)$ representative of $\cO_1$: $633$ trace products, $3{,}908$ component terms; its first formal obstruction has $7{,}222$ trace products, all vanishing on general $2\times2$ matrices (\cert{stable-lift/matrix_check.py}, \cert{products.py}, \cert{primary.py}).
+
+\paragraph{Polarized differential.}
+For $s$ matrix slots, replace slot $i$ by a dyad $v_i\bar v_i$; a multilinear trace word is a permutation $\sigma$ of slots. With $m=\bar\psi\psi$ ($k\times k$) and vacuum $(\det m)^N$, row-to-column connections are
+\begin{equation}
+x_{ij}=\bar v_iv_j,\qquad y_{ij}=(\bar v_i\psi)m^{-1}(\bar\psi v_j),\qquad h_{ij}=(\bar v_iu)(\bar\psi v_j).
+\end{equation}
+$\Delta=\Delta_1+\Delta_2$ acts on a selected $h$ at row $i$ (sign $(-1)^{\#\{j<i:\,j\text{ carries }h\}}$) by
+\begin{equation}
+\Delta_1:\ h\to x,\ \sigma\mapsto\sigma\Bigl(k-\sum_{j\ne i,\ j\in\{y,h\}}(ij)\Bigr),\qquad
+\Delta_2:\ h\to y,\ \sigma\mapsto\sigma\Bigl(N+\sum_{j\in\{y\}}(ij)\Bigr).
+\end{equation}
+
+\paragraph{Finite inverse.}
+For the active rows $A$ ($y$ or $h$), $G^-_A(k)=\sum_{\pi\in S_A}\operatorname{sgn}(\pi)k^{\#\mathrm{cyc}(\pi)}\pi$, $G^+_A(N)=\sum_{\pi\in S_A}N^{\#\mathrm{cyc}(\pi)}\pi$, $J_i=\sum_{j\in A}(ij)$:
+\begin{equation}
+G^-_{A\cup\{i\}}(k)=G^-_A(k)(k-J_i),\qquad G^+_{A\cup\{i\}}(N)=G^+_A(N)(N+J_i).
+\end{equation}
+$J_i$ is a difference of two commuting nested central sums of transpositions, with integer eigenvalues in $[-r,r]$, $r=|A|\le s-1$. For $k\ge s$, with $p_r(t)=\prod_{v=-r}^r(t-v)$,
+\begin{equation}
+(k-J_i)^{-1}=\frac{p_r(k)-p_r(t)}{(k-t)\,p_r(k)}\Big|_{t=J_i}.
+\end{equation}
+This defines $S$ with $\Delta_1S+S\Delta_1=1-\mathrm{pr}_{\text{all }y}$, preserving regular polynomial chains.
+
+\begin{theorem}[Stable surjectivity]\st{A}\label{thm:stable}
+Tree level, physical rank $N$, fixed charge sector with maximal letter number $L$. For every $k\ge L$ the relative integration map with $k$ auxiliary flavours is surjective on cohomology, with lifts built from traces, $M$ and $P$ only. In particular $\cO_n$ ($N=2$, level $24+12n$) lifts for $k\ge12+6n$; for $\cO_1$ at $k=18$, $\int=18!\,19!\,\cO_1$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Let $H$ be the sum of corrections eliminating the lowest $y$-degree part by $\Delta S$ ($\le s$ steps). On a pure-$x$ input at antifield degree zero the terminal action is
+\begin{equation}
+(-1)^sG^+_{\{1..s\}}(N)\bigl(G^-_{\{1..s\}}(k)\bigr)^{-1}.
+\end{equation}
+$\Tr(P^*_\sigma P_\pi)=N^{\#\mathrm{cyc}(\sigma^{-1}\pi)}$ is the matrix of $G^+(N)$, so its kernel is exactly the rank-$N$ trace identities; a physically zero residual therefore satisfies $\Delta Hv=v$. For a physical cycle with trace representative times $(\det m)^N$ as $C_0$,
+\begin{equation}
+C_{j+1}=-HQ_0C_j,\qquad \Delta C_{j+1}=-Q_0C_j,\qquad \Xi=\sum_{0\le j\le L-s_0}(-HQ_0)^jC_0 .
+\end{equation}
+$Q_0$ raises length, $H$ preserves it, so the sum is finite. Integration kills $j>0$ and
+\begin{equation}
+\int(\det m)^N=\prod_{j=0}^{k-1}\frac{(N+j)!}{j!}\ne0 .
+\end{equation}
+For $\cO_n$: charges $4+2n$, each letter consumes at least one unit, $L=12+6n$.
+\end{proof}
+
+\paragraph{What is computed and what is not.}
+\st{C}: the polarized homotopy identities and Gram kernel for $s\le4$, $k=s$, ranks $1,2,3$ ($240$ operator identities, $99$ Gram entries); $40$ comparisons with the native meson differential; native trace identities up to the $4{,}500$-term rank-two minor preimage at $k=3$; fully expanded lifts at $k=3$ (terms $1,42$) and $k=4$ (terms $1,84,192$), residual $0$; all $324$ inverse values at $k=18$; the $7{,}222$-term input identity for $\cO_1$ (\cert{stable-lift/verify.py}).
+Not computed: the level-36 columns $j=0,\dots,9$ at $k=18$; any expanded lift of $\cO_n$, $n\ge1$. The regularity of the localized chains before integration and the order-independence of the terminal product are proved in the source note, not certified. Injectivity is not addressed.
+
+\section{Bulk-side computations}\label{sec:bulk}
+
+\begin{proposition}[Twice-derived flux bracket]\st{C}\label{prop:flux}
+With $z_1=x^{+\dot+}$, $z_2=x^{+\dot-}$, $\epsilon^{\dot+\dot-}=-1$,
+\begin{equation}
+\{\{NF,\phi\},\psi\}=-\frac N{w_1w_2w_3}\bigl(\partial_{z_1}\phi\,\partial_{z_2}\psi-\partial_{z_2}\phi\,\partial_{z_1}\psi\bigr),
+\end{equation}
+\begin{equation}
+\{\{NF,e^{-p_{+\dot a}x^{+\dot a}/2}\},e^{-q_{+\dot a}x^{+\dot a}/2}\}=\frac N4\bigl(p_{+\dot a}q_+{}^{\dot a}\bigr)\frac{e^{-(p+q)_{+\dot a}x^{+\dot a}/2}}{w_1w_2w_3}.
+\end{equation}
+\end{proposition}
+Classical; no boundary coefficient inserted. The inputs are not $D$-cocycles and are not identified with physical composite sources (\cert{quantum_bulk_effects/bulk/flux_derived_kernel.py}).
+
+\begin{proposition}[Curved D3 linking]\st{D}\label{prop:curved}
+For $B=z_1b_1(w)+z_2b_2(w)$ with independent $db_1,db_2$ at $0$, $v$ defined by $\iota_v(dw_1dw_2dw_3)=db_1\wedge db_2$, $s$ the volume parameter on $b_1=b_2=0$, and $\mathcal M_r$ the level-$r$ genus-one linking measurement,
+\begin{equation}
+\mathcal M_2(B^4,P;NF)-\mathcal M_1(B^4;NPF)=-\frac N{12}\operatorname{Res}v^iv^j(\partial_iP)(\partial_jF)=\frac N{12}\frac{d^2}{ds^2}P(w(s))\Big|_{s=0}.
+\end{equation}
+\end{proposition}
+Conditional on the componentwise puncture prescription and the matched-graph hypotheses of the source note; defect counterterms and the quantum Ward completion are not included. For $b_1=w_1-w_3^2/2$, $b_2=w_2$, $P=w_1$: value $N/12$, matched by the explicit factorization $D_s^2=B\mathbf 1$ on the eight-dimensional exterior algebra (\cert{curved-linking/check.py}).
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}[Normalized punctured bulk supercharge]\st{O}
+Construct independently (bulk action, source functional, external kernels, contact prescription) maps $\mathcal I=\sum_b\hbar^b\mathcal I_b$ and $\bQ_{\mathrm{bulk}}=\sum_a\hbar^aQ_{\mathrm{bulk},a}$ with
+\begin{equation}
+\sum_{a+b=n}Q_{\mathrm{bulk},a}\mathcal I_b=\sum_{a+b=n}\mathcal I_bQ_a\qquad(n\ge0),
+\end{equation}
+and reproduce: (a) $Q_1\Tr(\gamma^1\beta_1)=\frac{g^2N}{64\pi^2}\Tr\bigl((\partial_{+\dot a}c)(\partial_+{}^{\dot a}c)\bigr)$; (b) the $N^0$ part of the order-$\hbar$ equation $Q_{\mathrm{bulk},0}\mathcal I_1+Q_{\mathrm{bulk},1}\mathcal I_0=\mathcal I_0Q_1+\mathcal I_1Q_0$ (bulk split/join $B_{12},B_{21}$ at genus 0 and zero flux), using the quantized BCOV vertices (exact quantization announced in \cite{LiWang2026}); with bulk protection of single gravitons this fixes the genus-one term of \eqref{eq:Q2tensor} up to the gauge of Proposition~\ref{prop:gauge}, whose raw coefficient $6$ is not an invariant target; (c) $\kappa$ and a cochain-level dictionary $\mathcal I_0$. Proposition~\ref{prop:flux} supplies a classical kernel in the output channel of (a); Proposition~\ref{prop:tree} shows bare primary trees cannot supply Proposition~\ref{prop:detector}. Defining $\mathcal I_n$ from the boundary answer is reconstruction, not a test.
+\end{problem}
+
+\begin{problem}[Relative injectivity]\st{O}
+Determine the kernel of integration on the full relative complex, including $MM$ and $R$, in $(4,4,4;0,0)$ at finite $k$, and in general as $k\to\infty$ \cite[(120)]{BudzikGaiotto2026}. Theorem~\ref{thm:chain} and Theorem~\ref{thm:stable} determine only the image.
+\end{problem}
+
+\begin{problem}[Expanded level-36 lift]\st{O}
+Expand the columns $j=0,\dots,9$ of the $\cO_1$ lift at $k=18$ and check closure; or find a lift at smaller $k$.
+\end{problem}
+
+\begin{problem}[Quantum giant-graviton complex]\st{O}
+Construct the gauged auxiliary differential including the $Q_1$ correction of the remark in Section~\ref{sec:det}, prove nilpotence, and derive Theorem~\ref{thm:det} from it rather than from the boundary fan.
+\end{problem}
+
+\begin{problem}[Genus-one Ward coefficient at finite rank]\st{O}
+Compute $[Q_1\cO_0]$ and $[Q_1\cO_n]$ in the rank-two classical cohomology, and a brane-side operation on $\Xi_k$ intertwined with $Q_1$ by integration.
+\end{problem}
+
+\section{Conclusion}
+
+Proved: the colour power $N^{n+2-r-b-2h}$ of every $Q_n$ fan; an exact all-order, all-rank $Q_n$ response of determinant sources; an explicit $8{,}610$-term relative brane cycle with Berezin image $-(2!)^k\cO_0/16$ for all $k\ge1$; surjectivity of integration in the level-24 derivative-free sector; brane lifts of all threshold supertranslates. Argued with partial certificates: surjectivity for $k\ge L$ and the lifts of $\cO_n$. Computed: the one-handle coefficient $6$ is gauge-dependent. Open: the normalized bulk $Q_n$ (one-loop $g^2N/64\pi^2$, genus-zero split/join at order $\hbar$) and relative injectivity.
+
+\appendix
+\section{Certificates}\label{app:cert}
+
+Paths are relative to \path{explore/twisted-holography-N4/} of the repository; run from that directory with Python~3 (standard library; \path{quantum_bulk_effects} additionally uses SymPy~1.14.0). No certificate below uses python-flint. Each was replayed on 2026-12-07; outputs are recorded in \path{CHECKS.md}.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.47\textwidth}p{0.45\textwidth}@{}}
+\toprule
+Command & Result\\
+\midrule
+\texttt{python3} \path{boundary_bulk_all_orders/run_checks.py} & 4 certificates byte-identical (Props.~\ref{prop:ribbon}, \ref{prop:detector}, \ref{prop:tree})\\
+\texttt{python3} \path{code/fan_trace_handles.py} & polynomials $n=2..9$ (Prop.~\ref{prop:handles})\\
+\texttt{python3} \path{code/two_loop_trace.py} & handle coefficients $1,6$; $-5/4$\\
+\texttt{python3} \path{quantum_bulk_effects/run_checks.py} & 5 certificates byte-identical (Thm.~\ref{thm:det}, Prop.~\ref{prop:flux})\\
+\texttt{python3} \path{finiteN_k2/threshold/boundary.py} & table of Prop.~\ref{prop:bdry}; $47\to48$\\
+\texttt{python3} \path{finiteN_k2/threshold/reconstruct.py} & $61,184,118$; $144$ relation terms\\
+\texttt{python3} \path{finiteN_k2/threshold/brane.py} & $8610$ terms, residual $0$, $k=1,2,3$\\
+\texttt{python3} \path{finiteN_k2/threshold/check_contractions.py} & $7944$ terms, residual $0$; $624$ Berezin coefficients\\
+\texttt{python3} \path{finiteN_k2/supertranslations/verify.py} & matches \path{checks.json}; residuals $0$\\
+\texttt{python3} \path{finiteN_k2/stable-lift/verify.py} & matches \path{checks.json}; ranks $62,65,66$\\
+\texttt{python3} \path{curved-linking/check.py} & 140 coefficients, 13 charts, 7 determinants\\
+\texttt{python3} \path{independent_bulk_reconstruction/source_residue.py} & 6 lifts, 486 residues\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bibliographystyle{unsrturl}
+\bibliography{references}
+
+\end{document}

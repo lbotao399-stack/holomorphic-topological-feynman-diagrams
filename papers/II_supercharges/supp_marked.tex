@@ -1,0 +1,79 @@
+\section{Marked theta kernels and color factors}\label{supp:marked}
+
+Notation ($\fgl_N$, $\fsl_N$, $\kappa=\tr$; arguments $1,2,3,\ldots$ with momenta $p_1,p_2,p_3,\ldots$, so $[p_1p_2]$ here is $[p_0p_1]$ of \eqref{eq:marked-theta}; $j=aD$; $\theta'(d)|_{\fsl_N}$ below is $\Theta(D)$ of \eqref{eq:marked-theta}): $f=\tr(1[23])$, $d=\tr(1\{23\})$, $s_1=\tr1\tr23+\tr2\tr13+\tr3\tr12$, $s_0=\tr1\tr2\tr3$, $D=[p_1p_2]d$, $S_1=[p_1p_2]s_1$, $S_0=[p_1p_2]s_0$, $\uf=[p_1p_2]^2f$, $\Dthree=[p_1p_2]^3d$, $S_{1,3}=[p_1p_2]^3s_1$, $S_{0,3}=[p_1p_2]^3s_0$; $\pi\nu=-U/(64\pi^4)$; $b_{ij}=[p_ip_j]$. $\mathsf C:X\mapsto-X^{\mathsf T}$ (automorphism of $\fgl_N$, $\fsl_N$ preserving $\kappa=\tr$), on $k$-cochains $\tau\mapsto(-1)^k\tau^{\rm rev}$; $\mathsf C$ commutes with $d$ and the bracket.
+
+\begin{proposition}[vertex and derivative rules]\label{supp:prop-rules}
+(i) $F_D=\frac13\int\Omega\,d_{abc}\partial_{z_1}A^a\partial_{z_2}A^bA^c$ has Taylor cochain $\alt(\frac13p_1^1p_2^2d)=D$. Summing the $3!$ assignments to the local order $(h_1,h_2,h_3)$ with Koszul signs: $\frac13d_{h_1h_2h_3}\sum_s\sgn(s)q^1_{h_{s1}}q^2_{h_{s2}}=[q_{h_1}q_{h_2}]d_{h_1h_2h_3}$ on $\sum q=0$; the $J_1$ vertex factor is $a[q_{h_1}q_{h_2}]d_{h_1h_2h_3}$, $q$ the momentum into the vertex: $q_{x_v}=p_v$, $q_{(e,0)}=-y_e$, $q_{(e,1)}=+y_e$, and the Wick sign is $\sigma_G$ of the same graph with $f$ at that vertex.
+(ii) $\partial/\partial z^i_{e(0)}\Theta_e=-y^i_e\Theta_e$, $\partial/\partial z^i_{e(1)}\Theta_e=+y^i_e\Theta_e$ ($dy_e$, $d\eta_e$ independent of $z$); by the holomorphic Gaussian integral $\zb\to4\Lambda^{-1}\lambda$ in polynomials, so $y_e$ becomes the Kirchhoff current of $B^{\mathsf T}y=\lambda$, $ty=B\varphi$: factor $1$, sign $-1$ at the tail, $+1$ at the head. Conservation: $\sum_hq_h=\lambda_v-\sum_{e(0)=v}y_e+\sum_{e(1)=v}y_e=0$.
+\end{proposition}
+\par\noindent Certificates C39, C40 of \ghkey{flagship}{\texttt{flagship.tex}}.\par
+
+\begin{gather}
+w_{G,v}=U\hbar^3\sigma_G\int_X\Omega\,\big[G^{(v)}_GC^{(v)}_GA^4\big],\qquad G^{(v)}_G=-\frac{K^{(v)}_G}{64\pi^5},\qquad \sigma_GC^{(v)}_G=a\,[q_{h_1}q_{h_2}]\,W^{(v,d)}_G,\\
+W^{(v,T)}_G=\sgn(L\to L')\prod_{u\neq v}f(L'_u)\,T(L'_v)\prod_e\kappa^{-1}_{(e,0)(e,1)},\qquad K^{(v)}_G(\lambda;0)=K_{G,\htk}(\lambda;0)\big[\text{insertion }[q_{h_1}q_{h_2}]\big],\\
+\theta=a\,\pi\nu\,\theta'(d),\qquad \theta'(T):=\sum_G|\Aut G|^{-1}\sum_{v\in V(G)}\alt\big(K^{(v)}_G/\pi\,W^{(v,T)}_G\big),\quad T\in\{d,s_1,s_0\}.
+\end{gather}
+
+\begin{proposition}[$J_1$-vertex kernels]\label{supp:prop-kernels}
+$K^{(v)}_G(\lambda;0)$ in the engine labelling, local order $L'$, $b_{ij}=[p_ip_j]$, $p_4=-p_1-p_2-p_3$, $[p_3p_4]=b_{13}+b_{23}$; $(h_1,h_2)$ the first two entries of $L'_v$:
+{\small
+\begin{longtable}{@{}lll@{}}
+\toprule
+$v$ & $L'_v$ & $K^{(v)}/\pi$\\
+\midrule
+\multicolumn{3}{@{}l}{$\theta(1,3,3)$, $K/\pi=-b_{12}(b_{13}+b_{23})/20$}\\
+0 & $(e_0,0),(e_1,0),(e_4,0)$ & $b_{12}(b_{13}+b_{23})(b_{12}-2b_{13}-b_{23})/252$\\
+1 & $x_1,(e_1,1),(e_2,0)$ & $b_{12}(b_{13}+b_{23})(7b_{12}-b_{13})/420$\\
+2 & $x_2,(e_2,1),(e_3,0)$ & $b_{12}(b_{13}+b_{23})(8b_{12}-b_{23})/420$\\
+3 & $x_3,(e_4,1),(e_5,0)$ & $b_{12}(b_{13}+b_{23})(8b_{13}+7b_{23})/420$\\
+4 & $x_4,(e_5,1),(e_6,0)$ & $-b_{12}(b_{13}+b_{23})(b_{12}-7b_{13}-8b_{23})/420$\\
+5 & $(e_0,1),(e_3,1),(e_6,1)$ & $-b_{12}(b_{13}+b_{23})(2b_{12}-b_{13}-2b_{23})/252$\\
+\multicolumn{3}{@{}l}{$\theta(2,2,3)$, $K/\pi=b_{12}(b_{13}+b_{23})/30$}\\
+0 & $(e_0,0),(e_2,0),(e_4,0)$ & $b_{12}(b_{13}+b_{23})(5b_{12}-2b_{13}+2b_{23})/840$\\
+1 & $x_1,(e_0,1),(e_1,0)$ & $b_{12}(b_{13}+b_{23})(b_{12}+2b_{13})/420$\\
+2 & $x_2,(e_2,1),(e_3,0)$ & $-b_{12}(b_{13}+b_{23})(b_{12}-2b_{23})/420$\\
+3 & $x_3,(e_4,1),(e_5,0)$ & $-b_{12}(b_{13}+b_{23})^2/84$\\
+4 & $x_4,(e_5,1),(e_6,0)$ & $-b_{12}(b_{13}+b_{23})^2/84$\\
+5 & $(e_1,1),(e_3,1),(e_6,1)$ & $b_{12}(b_{13}+b_{23})(9b_{12}+2b_{13}-2b_{23})/840$\\
+\bottomrule
+\end{longtable}}
+Pair independence: $[q_{h_1}q_{h_2}]=[q_{h_2}q_{h_3}]=[q_{h_3}q_{h_1}]$ modulo $\sum p=0$ in all $12$ cases. In another local order the kernels change by the uniform sign $\sgn(L'\to L'')$, compensated by $W^{(v,T)}$.
+\end{proposition}
+\par\noindent Certificate C41 of \ghkey{flagship}{\texttt{flagship.tex}}.\par
+
+\subsection{\texorpdfstring{Color factors and $\Theta(J_1)$}{Color factors and Theta(J1)}}
+
+\begin{proposition}[color factors and $\theta'$]\label{supp:prop-theta}
+$\sgn(L\to L')=-1$ for both graphs. $\fsl_N$: $W^{(v,d)}_{133}=N^2(\tr(1342)-\tr(1243))$ ($v=0,1,2$), $N^2(\tr(1243)-\tr(1342))$ ($v=3,4,5$); $W^{(v,d)}_{223}=0$ ($v=0..5$). $\fgl_N$: additional terms containing the trace of a single $X$. $\theta'(s_1)=\theta'(s_0)=0$. By pieces, $|\Aut G|^{-1}\alt(K^{(v)}/\pi\,W^{(v,d)})=d(x\Dthree+yS_{1,3})$:
+\begin{gather}
+\theta(1,3,3):\ v=0,5:\ (x,y)=(-\tfrac{N^2}{504},\tfrac N{252});\quad v=1,2,3,4:\ (-\tfrac{N^2}{315},\tfrac{13N}{2520});\quad\text{total }(-\tfrac{N^2}{60},\tfrac N{35}),\notag\\
+\theta(2,2,3):\ v=1,2:\ (0,\tfrac N{420});\quad v=0,3,4,5:\ (0,0);\quad\text{total }(0,\tfrac N{210}),\notag\\
+\theta'(d)=d\Big(-\frac{N^2}{60}\Dthree+\frac N{30}S_{1,3}\Big)\ (\fgl_N),\qquad \theta'(d)|_{\fsl_N}=-\frac{N^2}{60}\,d\Dthree,\\
+d\Dthree(x_0..x_3)=\sum_{i<j}(-1)^{i+j}[p_kp_l]^3\tr\big([X_i,X_j]\{X_k,X_l\}\big),\qquad\{k<l\}=\{0,1,2,3\}\setminus\{i,j\},\notag\\
+\Theta(J_1)|_{\fsl_N}=-\frac{a\pi\nu N^2}{60}\,d\Dthree=\frac{aUN^2}{3840\pi^4}\sum_{i<j}(-1)^{i+j}[p_kp_l]^3\tr\big([X_i,X_j]\{X_k,X_l\}\big).\notag
+\end{gather}
+The piece values are constant on $\Aut$-orbits ($\{0,5\},\{1,2,3,4\}$ for $\theta(1,3,3)$; $\{0,5\},\{1,2\},\{3,4\}$ for $\theta(2,2,3)$). $\mathsf C(\theta')=-\theta'$.
+\end{proposition}
+Internal $\fsl_N$ propagators: the $\mathfrak u(1)$ part of $\kappa^{-1}_{\fsl}=\kappa^{-1}_{\fgl}-\frac1N\mathbf1\otimes\mathbf1$ meets an $f$ at the other end, $f(\mathbf1,\cdot,\cdot)=0$.
+\par\noindent Certificates C42, C43 of \ghkey{flagship}{\texttt{flagship.tex}}.\par
+
+
+\subsection{\texorpdfstring{Order $\hbar^3$ for $\fsl_N$}{Order hbar3 for sl(N)}}
+
+\begin{theorem}[order $\hbar^3$, $\fsl_N$, $N\ge3$]\label{supp:thm-o3sl}
+(i) Weight $(3,3)$, $G$-invariant cochains: $\dim C^2=0$, $\dim C^3=6$, $\dim C^4=39$ ($N\ge4$; $\fsl_3$: $35$), ${\rm rank}\,d_3=6$, ${\rm rank}\,d_4=32$ ($\fsl_3$: $28$); $H^3_{(3,3)}=0$, $H^4_{(3,3)}=\mathbb C[h]$, $h$ double-trace, $\mathsf C$-even; $\dim H^4$ at $(3,3),(4,2),(5,1),(6,0)$: $1,1,0,0$, so $H^4$ of total degree $6$ is the spin-$1$ $SL_2$-module and $(H^4_{(3,3)})^{SL_2}=0$; $\mathsf C$-odd part: $\dim C^3=3$, $\dim C^4=13$, ranks $3,10$, $H^4_-=0$. At $(2,2)$: $H^3=0$, $H^4=1$ ($\fsl_3$: $\dim C^4=14$).
+(ii) Primitives:
+\begin{equation}
+\begin{gathered}\theta'=d\Big(-\frac{N^2}{60}\Dthree\Big),\qquad \{D,\uf\}=d\Big(\frac13\Dthree\Big),\qquad \{D,\iota\}=d\Big(-\frac{3N^2+10}{60}\Dthree\Big),\\ \{D,\iota\}\pm\theta'=d\Big(\mp\frac{N^2}{60}-\frac{3N^2+10}{60}\Big)\Dthree .\end{gathered}
+\end{equation}
+(iii) $o_3=a\epsilon^2\pi\nu\{D,\iota\}+a\pi\nu\theta'=a\pi\nu(\{D,\iota\}+\theta')=a\pi\nu\,d\xi$, $\xi=-\frac{2N^2+5}{30}\Dthree$; $[O_3]=-\frac{aU}{64\pi^4}([\{D,\iota\}]+[\theta'])=0$, independently of $U$, $\epsilon$, the sign of $a$ and the relative sign of $\theta$ and $\{j,i_2\}$.
+(iv) $d\,i_3=\{j,i_2\}+\epsilon\theta=a\epsilon\pi\nu\,d\xi$:
+\begin{equation}
+\begin{gathered}
+i_3=a\epsilon\pi\nu\,\xi=a\,\epsilon U\,\frac{2N^2+5}{1920\pi^4}\,\Dthree,\\ I_3=a\,\epsilon U\,\frac{2N^2+5}{1920\pi^4}\,\frac13\int dz_1dz_2\,d_{abc}\big(\partial_{z_1}^3A^a\partial_{z_2}^3A^b-3\partial_{z_1}^2\partial_{z_2}A^a\,\partial_{z_1}\partial_{z_2}^2A^b\big)A^c,
+\end{gathered}
+\end{equation}
+unique ($H^3_{(3,3)}=0$, $C^2_{(3,3)}=0$; in general up to $Q$-exact terms).
+\end{theorem}
+Symmetry form: $j$ is $\mathsf C$-odd, $i_2$ $\mathsf C$-even, $\theta'$ $\mathsf C$-odd, so $o_3$ is $\mathsf C$-odd; $H^4_{(3,3)}$ is $\mathsf C$-even $\Rightarrow$ $[O_3]=0$, without using $SL_2$; with $SL_2$, also $(H^4_{(3,3)})^{SL_2}=0$. The kernel values enter only through closedness. Coefficients: $N=3,4,5$: $i_2=\epsilon U\frac{37}{1280\pi^4}\uf,\frac{29}{640\pi^4}\uf,\frac{17}{256\pi^4}\uf$; $i_3/a=\epsilon U\frac{23}{1920\pi^4},\frac{37}{1920\pi^4},\frac{11}{384\pi^4}$ times $\Dthree$. The formal identities have coefficients Laurent polynomial in $N$ and hold at each $N\ge3$; $\fsl_3,\fsl_4,\fsl_5$ computed also in faithful coordinates.
+\par\noindent Certificates C43, C45 of \ghkey{flagship}{\texttt{flagship.tex}}.\par

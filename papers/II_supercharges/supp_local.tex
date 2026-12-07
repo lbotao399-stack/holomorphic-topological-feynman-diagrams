@@ -1,0 +1,101 @@
+\section{Local cohomology}\label{supp:local}
+
+Proof of Theorem~\ref{thm:local-cohomology}: item (1) is (A1), (A3); item (2) is (B1), (B2); item (3) is Theorem~\ref{supp:thm-C}.
+ef{thm:local-cohomology}: item (1) is (A1), (A3); item (2) is (B1), (B2); item (3) is Theorem~
+ef{supp:thm-C}.
+
+\subsection{Jets, translation invariants, weights}\label{supp:jets}
+
+$U=\{\tau,\bar1,\bar2\}$, $x_\tau=\tau$, $x_{\bar i}=\zb_i$; $\Lambda=\Lambda[dx_v:v\in U]$, $dx_T$ ($T\subseteq U$) ordered $\tau<\bar1<\bar2$; $L=\Omega^*(\mathbb R)\otimes\Omega^{0,*}(\mathbb C^2)\otimes\g$, $d_L=\sum_{v\in U}dx_v\partial_v$, $\mathcal E=L[1]$. Jets at $0$: $L_0=\mathbb C[[\tau,z,\zb]]\otimes\Lambda\otimes\g$, coordinates $c^a_{T,\alpha}$, $\alpha\in\mathbb N^5$ (orders in $\tau,z_1,z_2,\zb_1,\zb_2$), ${\rm gh}(c^a_{T,\alpha})=1-|T|$, superfield $A^a=\sum_Tc^a_{T,0}dx_T$; $M=C^*_{\rm red}(L_0)$.
+\begin{gather}
+Qc^a_{T,\alpha}=\partial^\alpha\big[(d_LA^a+\tfrac12f^a{}_{bc}A^bA^c)_T\big],\qquad D_uc^a_{T,\alpha}=c^a_{T,\alpha+e_u},\qquad \eta_vc^a_{T,\alpha}=(\iota_{\partial/\partial x_v}A^a)_{T,\alpha},\label{supp:eq-jetops}\\
+Q^2=0,\qquad[Q,D_u]=0,\qquad Q\eta_v+\eta_vQ=-D_v,\qquad \eta_v\eta_w+\eta_w\eta_v=0 .\label{supp:eq-jetid}
+\end{gather}
+\begin{gather}
+V:=M\Big/\sum_uD_uM\quad(\text{translation-invariant local functionals }\textstyle\int d{\rm vol}\,m),\notag\\
+C_\g:=C^*_{\rm red}(\g[[z_1,z_2]])\ (\text{polynomials in }c^a_{\emptyset,(0,\alpha_1,\alpha_2,0,0)}),\qquad \Cg:=C_\g/(D_{z_1}C_\g+D_{z_2}C_\g),\notag\\
+\Cg=\{\text{alternating }k\text{-cochains of }\g[[z_1,z_2]]\text{, polynomial in }p_1..p_k,\ \text{restricted to }\textstyle\sum_jp_j=0\},\label{supp:eq-C0}\\
+\psi_S(\phi):=\int d^2z\wedge dx_{U\smallsetminus S}\wedge\Phi(A),\qquad \Phi(A):=\phi|_{c^a_\alpha\to\partial^\alpha A^a},\qquad {\rm gh}\,\psi_S(\phi)=\deg\phi-|S|,\notag\\
+\Vht:=\psi_U(\Cg)=\Big\{\int\Omega\,P(\partial_z^{(1)},..,\partial_z^{(k)})\,W(A,..,A)\Big\},\notag\\
+\Veta:=\{F\in V:\ \eta_vF=0\text{ in }V,\ v\in U\},\qquad \eta_U:=\eta_\tau\eta_{\bar1}\eta_{\bar2}.\notag
+\end{gather}
+$V$ (constant-coefficient densities modulo constant-coefficient total derivatives) is the definition of translation-invariant local functionals used throughout.
+
+Weights. $\Gamma=\mathbb R_{>0}\times(\mathbb C^\times)^2\ni\gamma=(r,l_1,l_2)$: $(\tau,z_1,z_2)\mapsto(r\tau,l_1z_1,l_2z_2)$. For a monomial $F=\int d{\rm vol}\prod_jc_{T_j,\alpha_j}$:
+\begin{equation}
+\begin{gathered}
+F(\gamma^*A)=r^{w_\tau}\,l_1^{a-1}l_2^{b-1}\,\bar l_1^{\,w_{\bar1}}\bar l_2^{\,w_{\bar2}}\,F(A),\\
+w_v=\sum_j\big(\alpha_{j,v}+[v\in T_j]\big)-1\ (v\in U),\qquad (a,b)=\Big(\sum_j\alpha_{j,z_1},\sum_j\alpha_{j,z_2}\Big).
+\end{gathered}\label{supp:eq-weights}
+\end{equation}
+$w_v\ge-1$; $\psi_S(\phi)$ with $\phi$ of bidegree $(a,b)$ has $w=-1_{U\smallsetminus S}$. $V_{w,(a,b)}$: span of the monomials of weight $w$ and bidegree $(a,b)$.
+
+\subsection{Cohomology}
+
+\begin{theorem}[translation-invariant local cohomology]\label{supp:thm-A}
+$\g$ a finite-dimensional Lie algebra.
+(A1) $H^g(V)=\bigoplus_{S\subseteq U}\psi_SH^{g+|S|}(\Cg)$, each $\psi_S$ injective on cohomology.
+(A2) $H(V_{w,(a,b)})=\psi_SH(\Cg)_{(a,b)}$ for $w=-1_{U\smallsetminus S}$; $H(V_{w,(a,b)})=0$ for $w\notin\{0,-1\}^3$.
+(A3) Every class of $H(V)$ has a representative $\psi_S(\phi)$ (holomorphic derivatives only).
+\end{theorem}
+
+\begin{theorem}[$\eta$-invariant local cohomology]\label{supp:thm-B}
+$\mathfrak t=\mathbb C^{5|3}={\rm span}\{D_u\}\oplus{\rm span}\{\eta_v\}$, $[Q,\eta_v]=-D_v$.
+(B1) $\Veta=\eta_UV$, $\Veta\subset\bigoplus_{w\ge0}V_w$, $\Veta\cap V_{w=0}=\Vht$.
+(B2) $\psi_U:\Cg\to\Vht$ is bijective, lowers the degree by $3$ and is a chain map; $\Vht\subset\Veta$ is a quasi-isomorphism:
+\begin{equation}
+H^g(\Veta)=H^{g+3}(\Cg)=H^{g+3}\big(\mathbb C\,d^2z\otimes^{\mathbb L}_{\mathbb C[\partial_{z_1},\partial_{z_2}]}C^*_{\rm red}(\g[[z_1,z_2]])\big).
+\end{equation}
+(B3) $H(\Veta)\to H(V)$ is injective with image $\psi_UH(\Cg)=H(V_{w=0})$.
+(B4) Imposing only $\eta_{\bar1},\eta_{\bar2}$: $H^g(V^{\eta_{\bar1},\eta_{\bar2}})=H^{g+3}(\Cg)\oplus H^{g+2}(\Cg)=H^{g+2}\big(\mathbb C\,d\tau\,d^2z\otimes^{\mathbb L}_{\mathbb C[\partial_\tau,\partial_z]}C^*_{\rm red}(\g[[z]])\big)$, $\partial_\tau$ acting by $0$.
+\end{theorem}
+
+\begin{theorem}[invariants]\label{supp:thm-C}
+$\g$ reductive, $G$ connected reductive, ${\rm Lie}\,G=\g$, acting by ${\rm Ad}$: $\Cg=\bigoplus_{(a,b)}\Cg{}_{,(a,b)}$, $\dim C^{0,n}_{\g,(a,b)}<\infty$, $H(\Cg)=H((\Cg)^G)$, $H(V)=H(V)^G$, $H(\Veta)=H(\Veta)^G$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorems~\ref{supp:thm-A}--\ref{supp:thm-C}]
+P1 (cited). Williams 1809.02661 \cite{Williams} Def.~2.5: $C^*_{\rm loc}(L)={\rm Dens}_X\otimes_{D_X}C^*_{\rm Lie,red}(JL)$; Prop.~2.8: a BV theory $(\mathcal E,\omega,S)$ is a local $L_\infty$ algebra $L=\mathcal E[1]$ with $(-3)$-shifted pairing, and $\{S_{\rm cl},\cdot\}$ is the CE differential of $JL$, at jets \eqref{supp:eq-jetops} up to one global sign. Williams eq.~(12): a translation-invariant local functional is $\sum\int F(D_1\varphi,..,D_k\varphi)\,d^dx$ with constant-coefficient $D_i$; modulo constant-coefficient total derivatives this is $V$. Gwilliam--Williams 1810.06534 \cite{GW18} Def.~1.14, Lemma~A.7: the translation-invariant de Rham model is $\mathbb C[d\tau,dz,d\zb]\otimes C^*_{\rm red}(L_0)$ with differential $Q+\sum_udx_uD_u$, i.e.\ the Koszul complex $K(D;M)$ of $(D_u)$ on $M$, whose top-form quotient is $V$ (the proof of Lemma~A.7, translation-invariant sections of a trivial bundle are fixed by their value at $0$, applies with the factor $\mathbb R$).
+
+P2. $M^{(k)}=(\mathbb C[p_1..p_k]\otimes W^{\otimes k})^{S_k,\pm}$, $p_j\in\mathbb C^5$, $W={\rm span}\{c^a_T\}$, $D_u=$ multiplication by $P_u=\sum_jp_{j,u}$; $U_0=\{\sum_jc_jp_j:\sum_jc_j=0\}$ is $S_k$-stable, $\mathbb C[p_1..p_k]=\mathbb C[P]\otimes{\rm Sym}(U_0)$, $S_k$ trivial on $\mathbb C[P]$ $\Rightarrow$ $M^{(k)}=\mathbb C[P_1..P_5]\otimes({\rm Sym}(U_0)\otimes W^{\otimes k})^{S_k,\pm}$ is free over $\mathbb C[P]$ $\Rightarrow$ $K(D;M)\to V$ and $K(D_z;C_\g)\to\Cg$ are quasi-isomorphisms, and $M^{(k)}/(P)$ is \eqref{supp:eq-C0}.
+
+P3. ${\rm cost}(c^a_{T,\alpha})=(\alpha_\tau+[\tau\in T],\alpha_{\bar1}+[\bar1\in T],\alpha_{\bar2}+[\bar2\in T],\alpha_{z_1},\alpha_{z_2})$; monomials of $V_{w,(a,b)}$ have total cost $(w+1,a,b)$; the cost-$0$ generators $c^a_{\emptyset,0}$ are odd $\Rightarrow$ arity $\le\dim\g+|w+1|+a+b$, $\dim M_{w,(a,b)}<\infty$. $Q:(w,(a,b),g)\to(w,(a,b),g+1)$; $D_u$ raises $(w,a,b)$ by $e_u$; $\eta_v:(w,g)\to(w+e_v,g-1)$.
+
+P4. $i:\g[[z]]\to L_0$ ($\tau$-, $\zb$-independent $0$-forms), $\pi:L_0\to\g[[z]]$ ($x_U=0$, $dx_U=0$): dg Lie maps, $\pi i={\rm id}$, $D_zi=iD_z$, $D_vi=0$, $\iota_vi=0$. $L_0=\mathbb C[[z]]\otimes(\bigotimes_{v\in U}B_v)\otimes\g$, $B_v=\mathbb C[[x_v]]\oplus\mathbb C[[x_v]]dx_v$, weight-$n$ part $\mathbb Cx_v^n\oplus\mathbb Cx_v^{n-1}dx_v$, $d\,x_v^n=n\,x_v^{n-1}dx_v$ $\Rightarrow$ $H(B_v)=\mathbb C$, $H(L_0)=i(\g[[z]])$ (K\"unneth on finite-dimensional weight parts). $i^*:M\to C_\g$ is a quasi-isomorphism: in each slice (P3) the arity filtration is finite, $Q=Q_1+Q_2$, ${\rm gr}\,i^*={\rm Sym}^k((i^\vee)[-1])$ (characteristic $0$). $i^*D_z=D_zi^*$, $i^*D_v=0$, $i^*\eta_v=0$.
+
+P5. $K(D;M)\to K(D;C_\g)$ (by $i^*$) is a quasi-isomorphism (iterated mapping cones). On $C_\g$: $D_v=0$ ($v\in U$), $K(D;C_\g)=\Lambda[\varepsilon_\tau,\varepsilon_{\bar1},\varepsilon_{\bar2}]\otimes K(D_z;C_\g)\simeq\Lambda[\varepsilon_U]\otimes\Cg$, $\deg\varepsilon=-1$. With P1, P2:
+\begin{equation}
+H^g(V)=H^g(K(D;M))=\bigoplus_{S\subseteq U}\varepsilon_S\otimes H^{g+|S|}(\Cg).\label{supp:eq-A-sum}
+\end{equation}
+
+P6. $D_0:=Q+\sum_iD_{z_i}\partial/\partial\varepsilon_{z_i}$, $\mathbf D:=D_0+\sum_{v\in U}D_v\partial/\partial\varepsilon_v$, $\Theta:=-\sum_{v\in U}\eta_v\partial/\partial\varepsilon_v$:
+\begin{equation}
+[Q,\eta_v\partial_{\varepsilon_v}]=-D_v\partial_{\varepsilon_v},\qquad [D_{z_i}\partial_{\varepsilon_{z_i}},\eta_v\partial_{\varepsilon_v}]=0,\qquad [[D_0,\Theta],\Theta]=0\ \Longrightarrow\ e^{-\Theta}D_0e^{\Theta}=\mathbf D .
+\end{equation}
+$\phi\in Z^n(\Cg)$, $\Phi$ a Koszul cycle of $K(D_z;C_\g)$ with $\varepsilon_z^0$-component $\phi$, $y=\varepsilon_S\otimes\pi^*\Phi$ ($D_0y=0$): $\kappa_S:=e^{-\Theta}y$ satisfies $\mathbf D\kappa_S=0$, $i^*\kappa_S=\varepsilon_S\otimes\Phi$, augmentation $\pm\eta_S\pi^*\phi=\pm\psi_S(\phi)$ ($\eta_vA=\iota_vA$ on superfields, $[\Phi(A)]_{dx_\emptyset}=\pi^*\phi$) $\Rightarrow$ (A1), (A3). Chain map: $Q\Phi(A)=d_L\Phi(A)+(Q_{\rm hol}\phi)(A)$, $[d_L\Phi(A)]_{dx_S}=\sum_{v\in S}\pm D_v[\Phi(A)]_{dx_{S-v}}$, $Q_{\rm hol}\phi\in D_zC_\g$ for $\phi$ closed in $\Cg$, $\psi_SD_z=D_z\psi_S$ $\Rightarrow$ $Q\psi_S(\phi)\in DM$.
+
+P7. $\gamma\in\Gamma$ preserves orientation; $S_{\rm cl}(\gamma^*A)=(l_1l_2)^{-1}S_{\rm cl}(A)$, $\omega(\gamma^*a,\gamma^*b)=(l_1l_2)^{-1}\omega(a,b)$ $\Rightarrow$ $Q$ preserves the characters \eqref{supp:eq-weights}; the characters $r^{w_\tau}l^{(a-1,b-1)}\bar l^{(w_{\bar1},w_{\bar2})}$ are pairwise distinct $\Rightarrow$ $V=\bigoplus_{w,(a,b)}V_{w,(a,b)}$ as complexes; with (A1) and P3: (A2).
+
+P8. (a) For fixed $(a,\alpha)$: ${\rm span}\{c^a_{T,\alpha}\}_T=\Lambda[\eta]c^a_{\emptyset,\alpha}$, free of rank $1$; tensor powers with the derivation action are free (shearing isomorphism $h\otimes n\mapsto\sum h_{(1)}\otimes h_{(2)}n$ of the Hopf algebra $\Lambda[\eta]$, $\eta$ primitive); $S_k$-(sign-)invariants are direct summands, free over the local algebra $\Lambda[\eta]$; $\otimes\,\mathbb C[p]/(P)$: free. Hence $\Veta=\bigcap_v\ker\eta_v=\eta_UV$, $\ker(\eta_U|_V)=\sum_v\eta_vV$, $\eta_U:V/\sum_v\eta_vV\to\Veta$ bijective of degree $-3$; $w\ge-1$ $\Rightarrow$ $\Veta\subset\bigoplus_{w\ge0}V_w$; $\Veta\cap V_0=\eta_UV_{-1_U}$, $V_{-1_U}=\Cg$, $\eta_U=\pm\psi_U$ on it (P6) $\Rightarrow$ (B1).
+(b) $V/\sum_v\eta_vV=\mathbb C\otimes_{U(\mathfrak t)}M$, $U(\mathfrak t)=\mathbb C[D_\tau,D_z,D_{\zb}]\otimes\Lambda[\eta_U]$, $d\eta_v=-D_v$. $M^{(k)}$ with $Q_1$ is K-projective over $U(\mathfrak t)$ ($L_0^\vee[-1]=U(\mathfrak t)\otimes{\rm span}\{c^a_{\emptyset,0}\}$, $Q_1c^a_{\emptyset,0}=0$; tensor powers by shearing; $S_k$ direct summand). $p:U(\mathfrak t)\to\mathbb C[D_z]$ ($D_v,\eta_v\to0$) is a quasi-isomorphism of dg algebras ($\mathbb C[D_v]\oplus\mathbb C[D_v]\eta_v$, $d(f\eta_v)=-fD_v$: $H=\mathbb C$). ${\rm gr}_k$: $\mathbb C\otimes_{U(\mathfrak t)}M^{(k)}\xrightarrow{i^*}\mathbb C\otimes^{\mathbb L}_{U(\mathfrak t)}C_\g^{(k)}=\mathbb C\otimes^{\mathbb L}_{\mathbb C[D_z]}C^{(k)}_\g=\Cg{}^{(k)}$, quasi-isomorphisms $\Rightarrow$ $\rho:V/\sum_v\eta_vV\to\Cg$ is a quasi-isomorphism.
+(c) $H^g(\Veta)=H^{g+3}(V/\sum_v\eta_vV)=H^{g+3}(\Cg)$; $\rho\circ\eta_U^{-1}\circ\psi_U=\pm{\rm id}$ $\Rightarrow$ (B2). (d) (A1) $\Rightarrow$ (B3). (e) $\mathfrak t'={\rm span}\{D_u\}\oplus{\rm span}\{\eta_{\bar1},\eta_{\bar2}\}$: $V^{\eta_{\bar1},\eta_{\bar2}}=\eta_{\bar1}\eta_{\bar2}V\cong\mathbb C\otimes_{U(\mathfrak t')}M$ (degree $-2$), $U(\mathfrak t')\simeq\mathbb C[D_\tau,D_z]$, $i^*$ is $\mathbb C[D_\tau,D_z]$-linear with $D_\tau\to0$, $\mathbb C\otimes^{\mathbb L}_{\mathbb C[D_\tau]}\mathbb C=\mathbb C\oplus\mathbb C[1]$ $\Rightarrow$ (B4).
+
+P9. $X\in\g\subset\g[[z]]$ (momentum $0$), $\iota_X:=X^a\partial/\partial c^a_{\emptyset,0}$: $\iota_XD_u=D_u\iota_X$, $\iota_X\eta_v=\eta_v\iota_X$; $L_X:=Q\iota_X+\iota_XQ$ is the coadjoint action of $X$. $C^{0,n}_{\g,(a,b)}$ is a finite-dimensional $G$-module, $Q_{\rm hol}$ is $G$-equivariant, $G$ reductive: $\Cg=(\Cg)^G\oplus C'$, $H(C')$ is a sum of nontrivial isotypic parts on which $\g$ acts by $L_X=[Q,\iota_X]$, i.e.\ by $0$ $\Rightarrow$ $H(C')=0$. The same on $V$ and $\Veta$.
+\end{proof}
+\par\noindent Certificates C26, C27, C28, C33 of \ghkey{flagship}{\texttt{flagship.tex}}.\par
+
+\paragraph{Sources.} Williams \cite{Williams} Def.~2.28 (translation invariance together with $\eta^iI=0$), Lemma~2.29 (proof: one spectral-sequence argument), Cor.~2.30 ($(\mathrm{Def}\,\mathcal E_V)^{\mathbb C^{2d|d}}\simeq\mathbb C\,d^dz\otimes^{\mathbb L}_{\mathbb C[\partial_z]}\mathcal O_{\rm red}(V_0[[z]])[d]$, flatness over $U(\mathbb C^{2d|d})$ asserted) are the $T=0$ statements on $\mathbb C^d$ corresponding to (B1), (B2); P8 proves the flatness and adds the factor $B_\tau$ and $\eta_\tau$; shift $[d]\leftrightarrow[H+T]=[3]$. Gwilliam--Williams \cite{GW18} Lemma~A.8 ($\mathbb C[dz][2d]\otimes C^\#_{\rm red}(\g[[z]])$, $T=0$) corresponds to $\Veta\cap V_{w=0}=\Vht$; in the model $V$, $\Veta$ has in addition a positive-weight part, nonzero at the cochain level and acyclic. Costello \cite{CostelloOmega} App.~B, first sentence of the proof of Lemma~B.0.2 (every holomorphically translation-invariant Lagrangian on $\mathbb R\times\mathbb C^2$ is equivalent to $\int dz_1dz_2\,\Phi(\alpha\wedge D_1\alpha\wedge\dots)$, $D_i\in\mathbb C[\partial_{z_1},\partial_{z_2}]$, no $\partial_t,\partial_{\zb},dt,d\zb$): stated there without proof, for $\fgl_N$ uniformly in $N$; it is (B2), here for every finite-dimensional $\g$ at $e=0$. Costello's complex $\mathbb C[dz_1,dz_2][5]$ has no $dt$ factor, i.e.\ it corresponds to imposing $\eta_\tau$ as well; with $\eta_{\bar1},\eta_{\bar2}$ only, (B4) has the additional summand $H^{g+2}(\Cg)$.
+
+\subsection{Classes outside the cochain model}
+
+\begin{proposition}[translation invariance alone]\label{supp:prop-outside}
+For every $\g$ with $\kappa\neq0$ there are closed, non-exact ghost-number-$0$ elements of $V$ outside $\Veta$:
+\begin{gather}
+\phi_i:=\kappa(\partial_{z_i}c,c),\quad d\phi_i(x_0,x_1,x_2)=f(X_0,X_1,X_2)(p_0+p_1+p_2)^i=0,\quad [\phi_i]\neq0\in H^2(\Cg)_{e_i},\\
+G_\epsilon:=\int d^2z\wedge\big(d\zb_1\wedge\kappa(\partial_{z_2}A,A)-d\zb_2\wedge\kappa(\partial_{z_1}A,A)\big)\notag\\ =\pm\psi_{\{\tau,\bar2\}}(\phi_2)\pm\psi_{\{\tau,\bar1\}}(\phi_1),\quad w=(0,-1,0),(0,0,-1),\\
+G_c(\phi_g^*A)=G_{c'}(A),\quad c'=\det(g)^{-1}g\,c\,g^{\mathsf T}\ (g\in U(2)),\qquad g\,\epsilon\,g^{\mathsf T}=\det(g)\,\epsilon\ \Rightarrow\ G_\epsilon\ U(2)\text{-invariant},\\
+T_\lambda:=\int d\tau\,d^2z\,d^2\zb\,\lambda(A_\tau)=\psi_{\{\tau\}}(\lambda(c)),\quad \lambda\in(\g/[\g,\g])^*,\quad w=(0,-1,-1),\ U(2)\text{-invariant}.
+\end{gather}
+Hence the identification ``translation-invariant local functionals of ghost number $g$ $\leftrightarrow$ $H^{g+3}(\Cg)$'' fails without the $\eta$-conditions (Theorem~\ref{supp:thm-A}: $H^g(V)=H^{g+3}\oplus3H^{g+2}\oplus3H^{g+1}\oplus H^g$ of $\Cg$), and ghost-number-$0$ classes of arity $1$ ($T_\lambda$) and $2$ ($G_\epsilon$) exist in $V$.
+\end{proposition}
+\par\noindent Certificate C29 of \ghkey{flagship}{\texttt{flagship.tex}}.\par

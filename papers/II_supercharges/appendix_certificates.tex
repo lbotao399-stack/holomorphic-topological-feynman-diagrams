@@ -1,0 +1,35 @@
+\section{Certificates}\label{app:certificates}
+
+All paths are relative to the repository root; the exact arithmetic uses integers, rationals, Laurent polynomials in $N$, or stated prime fields.
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+statement & check & script\\
+\midrule\endhead
+Prop.~\ref{prop:rules}, Thm.~\ref{thm:theta-closed}, Prop.~\ref{prop:raw} & 138 engine checks; densities on 32 graphs; $-1/(64\pi^5)$ at every heat mark & \ghkey{flagship}{\texttt{notes/flagship/flagship.tex}}, App.~A, C1--C9; \ghkey{arith}{\texttt{arith\_check.py}}\\
+Thm.~\ref{thm:local-cohomology} & jets, Koszul and shearing steps & \ghkey{flagship}{\texttt{flagship.tex}}, C26--C28, C33\\
+$[F_{223}]\ne0$ for $N\ge3$, Sec.~\ref{sec:two-loop} & formal and fixed-rank trace complexes & \ghkey{flagship}{\texttt{flagship.tex}}, C15\\
+Prop.~\ref{prop:gl}, Supp.~\Sref{supp:gl} & formal $\fgl_N$ bracket identities & \ghkey{flagship}{\texttt{flagship.tex}}, C38, C46, C47\\
+\eqref{eq:3d-densities}, $\epsilon_2$, $N_2$ & five cofactors as polynomial identities & \ghkey{eps2}{\texttt{epsilon2\_sign.py}}\\
+Rem.~\ref{rem:gkw109} & printed vs direct pushforward & \ghkey{gkw109}{\texttt{gkw-eq109/REPORT.md}}\\
+Prop.~\ref{prop:3d-moment} & 756 labelled moments & \ghkey{bitriangle}{\texttt{bitriangle.py}}\\
+Prop.~\ref{prop:3d-spin5} & 30\,272 columns, 64 representatives; descent on 178 pairs and 2\,248 triples & \ghkey{gl2-jw20}{\texttt{gl2\_jw20.json}}, \ghkey{gl2-verify}{\texttt{verify\_cohomology.py}}\\
+\eqref{eq:3d-arrow}, Tab.~\ref{tab:3d-relative}, Prop.~\ref{prop:3d-collapse} & 488 invariant cochains, 32 lifts & \ghkey{spin-five}{\texttt{spin\_five\_witness.py}}, \ghkey{relative}{\texttt{relative\_complex.json}}, \ghkey{closed-lifts}{\texttt{closed\_lifts.json}}\\
+\eqref{eq:3d-level} & Smith forms, minor identities & \ghkey{level}{\texttt{level\_comparison.json}}\\
+\eqref{eq:3d-moments}, \eqref{eq:3d-fourward} & 55 moments, 6\,089 periods; 270 equations & \ghkey{tadpole}{\texttt{tadpole\_all\_edges.json}}, \ghkey{four-rows}{\texttt{four\_loop\_rows.py}}\\
+\eqref{eq:marked-position}, Prop.~\ref{prop:real-sign} & 14 face integrals, 60\,160 signs, 29\,403 contraction equations; $64$, $29\,952$, $30\,144$ component assignments & \ghkey{heat-contacts}{\texttt{heat\_contacts/verify.py}}\\
+Prop.~\ref{prop:uniform-cubic}, Lem.~\ref{lem:f-channel} & 32 root systems, 14 Weyl sums, 25 bidegrees, 27 color triples & \ghkey{lie-check}{\texttt{verify\_lie\_classification.py}}\\
+\eqref{eq:vogel-detector}, \eqref{eq:i3}, Thm.~\ref{thm:i4} & gamma constants, Vogel substitutions, assembly, 50 graph records & \ghkey{coeff-check}{\texttt{paper\_coefficients.py}}\\
+Prop.~\ref{prop:all-order-h4} & cyclic cohomology, degrees 2--5, two primes & \ghkey{cyclic-check}{\texttt{cyclic\_polynomial\_referee.py}}\\
+Tab.~\ref{tab:bare4} & 50 graphs, census & \ghkey{census-check}{\texttt{four\_loop\_census.py}}, \ghkey{four-graphs}{\texttt{four-loop-graphs.json}}\\
+Thm.~\ref{thm:i4} & 300 rational and 300 $\pi^2$ coordinates & \ghkey{four-point}{\texttt{verify\_four\_point.py}}\\
+Cor.~\ref{cor:so5} & $60\,000$ entries per graph identity, 351\,384 bracket and 87\,846 equation entries & \ghkey{central-check}{\texttt{central\_extension\_exact.py}}\\
+Res.~\ref{res:6d-three}, \ref{res:6d-five} & rank 5; 784 heat marks, 2058 coefficients & \ghkey{sixd-rank}{\texttt{v\_rank.py}}, \ghkey{sixd-fifth}{\texttt{fifth\_order.py}}\\
+Res.~\ref{res:6d-matrix}, \eqref{eq:6d-count} & matrix units through three loops, densities through ten & \ghkey{sixd-matrix}{\texttt{matrix\_unit\_channel.py}}, \ghkey{sixd-trees}{\texttt{rooted\_trees.py}}\\
+Res.~\ref{res:6d-unicyclic} & rank five, eight residuals zero; $74\,458$ kernel integrals, $4\,344$ color contractions & \ghkey{unicyclic}{\texttt{unicyclic\_weights.json}}\\
+Res.~\ref{res:8d} & rank 12; $970\,940$ terms, $1\,043\,666$ reductions & \ghkey{eightd-rank}{\texttt{rank.json}}, \ghkey{eightd-ward}{\texttt{ward.json}}\\
+Res.~\ref{res:10d} & 83 rows from $7\,099$ weighted integrals, two integrations & \ghkey{tend-curv}{\texttt{curvature.json}}\\
+Res.~\ref{res:hcs} & formal $\fgl_N$, $\fso_N$; Jacobi elimination on $27\,705$ graph classes, $82\,855$ equations, rank $24\,446$ & \ghkey{qtwo-ward}{\texttt{ward.json}}, \ghkey{qtwo-jacobi}{\texttt{jacobi\_ward.json}}, \ghkey{qtwo-orth}{\texttt{orthogonal.json}}\\
+\bottomrule
+\end{longtable}}

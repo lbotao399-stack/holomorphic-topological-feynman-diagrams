@@ -1,0 +1,109 @@
+\section{Five dimensions: the gauge-algebra restriction and the first counterterms}\label{sec:lie}
+
+\subsection{Invariant cubic tensors at every rank}
+\begin{proposition}[invariant cubic tensors]\label{prop:uniform-cubic}
+For a complex simple Lie algebra
+\begin{equation}\label{eq:uniform-cubic}
+\dim(\g^{*\otimes3})^{\g}=\begin{cases}2,&\g=\fsl_N,\ N\ge3,\\ 1,&\text{every other simple }\g,\end{cases}
+\end{equation}
+the alternating part is spanned by $f$, and for $\fsl_N$, $N\ge3$, the second tensor is $\tr(X\{Y,Z\})$.
+\end{proposition}
+\begin{proof}
+With $\theta$ the highest root, $\rho$ the Weyl vector and $m_\g$ the adjoint weight multiplicity, the Weyl character formula gives
+\begin{equation}\label{eq:adjoint-weyl-sum}
+\dim(\g^{*\otimes3})^{\g}=\dim\operatorname{Hom}_{\g}(\g,\g\otimes\g)=\sum_{w\in W}\det(w)\,m_{\g}\bigl(\theta+\rho-w(\theta+\rho)\bigr).
+\end{equation}
+$m_\g(0)=\rank\g$ and only $w=1$ gives weight zero. If $\alpha=\theta+\rho-w(\theta+\rho)$ is a root then $2(\theta+\rho,\alpha)=(\alpha,\alpha)$, $\langle\theta+\rho,\alpha^\vee\rangle=1$, so $\alpha$ is simple with $\langle\theta,\alpha^\vee\rangle=0$, contributing $-1$ with $w=s_\alpha$:
+\begin{equation}\label{eq:highest-root-support}
+\dim(\g^{*\otimes3})^{\g}=\#\{i:\langle\theta,\alpha_i^\vee\rangle\ne0\}.
+\end{equation}
+$\theta=\omega_1+\omega_r$ in $A_r$, $r\ge2$; $2\omega$ in $A_1$, $C_r$; one fundamental weight in $B_r$ ($r\ge3$), $D_r$ ($r\ge4$) and the exceptional types \cite{UrichukWalton}. $32$ root systems, $14$ complete Weyl sums: \ghkey{lie-check}{root-system replay}.
+\end{proof}
+
+\begin{lemma}[polynomial cocycles in the alternating channel]\label{lem:f-channel}
+If $\g$ is simple and $(\g^{*\otimes3})^{\g}=\CC f$, then $H^3(\Cg)_{(0,0)}=\CC[s_0]$ and $H^3(\Cg)_{(a,b)}=0$ for $a+b>0$, without rotation or dilation equivariance.
+\end{lemma}
+\begin{proof}
+Invariant representatives suffice (the constant $X\in\g$ acts by $d\iota_X+\iota_Xd$). Write $P(p,q)f(X,Y,Z)$, $p+q+r=0$; alternation is $P(p,q)=P(q,p)=P(p,-p-q)$; the three bracket contractions $\kappa([X_1,X_i],[X_j,X_k])$ have only the Jacobi relation, so $d(Pf)=0$ iff
+\begin{equation}\label{eq:P-cocycle}
+P(p,q)+P(p+q,r)=P(q,r)+P(p,q+r).
+\end{equation}
+At $q=0$, $P(p,0)=P(0,0)$; differentiating in $r$, $D_2P(p,q)[u]=D_2P(p+q,0)[u]-D_2P(q,0)[u]$, the one-form $D_2P(v,0)$ is closed, $H(v)=\int_0^1D_2P(tv,0)[v]\,dt$, and
+\begin{equation}\label{eq:P-primitive}
+P(p,q)=P(0,0)+H(p+q)-H(p)-H(q),\qquad H(v)+H(-v)=0 .
+\end{equation}
+The alternating two-cochain $-H(p)\kappa(X,Y)$ has differential $[H(p+q)-H(p)-H(q)]f$ and removes every positive-degree term; $s_0$ is not exact. Checked in all $25$ bidegrees $\le(4,4)$.
+\end{proof}
+
+\begin{theorem}[uniform two-loop obstruction]\label{thm:uniform-no-go}
+For a complex simple $\g\notin\{\fsl_N\}_{N\ge2}$ and any nondegenerate invariant form there is no solution in $\Vht$ of the master equation through order $\hbar^2$, for any closed first-order counterterm, without adjoint invariance or $U(2)$-equivariance.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:uniform-cubic} and Lemma~\ref{lem:f-channel} every closed $j$ is cohomologous to $cs_0$; $\{s_0,s_0\}=0$, so $[\frac12\{j,j\}]=0$, and \eqref{eq:first-two-equations} requires $[o_2]=0$, contradicting Theorem~\ref{thm:bare-anomaly}.
+\end{proof}
+
+\begin{corollary}[semisimple classification]\label{cor:semisimple}
+Under the hypotheses of Theorem~\ref{thm:all-orders}, a semisimple theory admits an all-order $U(2)$-equivariant quantization with counterterms in $\Vht$ iff $\g=\bigoplus_i\fsl_{N_i}$, $N_i\ge2$. A non-type-$A$ simple ideal obstructs at order $\hbar^2$ without equivariance.
+\end{corollary}
+\begin{proof}
+$\kappa(\g_i,\g_j)=0$ ($i\ne j$) and $(\g^{*\otimes3})^{\g}=\bigoplus_i(\g_i^{*\otimes3})^{\g_i}$: a distribution of three factors over several ideals contains an ideal occurring once, and $(\g_i^*)^{\g_i}=0$. The inverse form is block diagonal and bare two-loop graphs have all colors in one ideal, so the order-two equation on four arguments of a non-type-$A$ ideal is that of Theorem~\ref{thm:uniform-no-go}. Conversely sum the quantizations of Theorem~\ref{thm:all-orders}; for $\kappa=c\tr$ on a factor replace $S(\hbar)$ by $cS(\hbar/c)$: a connected graph contributes $c^{|V|-|E|}$, its $\hbar^n$ coefficient scales by $c^{1-n}$, and each coefficient of the master equation is preserved.
+\end{proof}
+\begin{remark}
+For a reductive algebra a mixed cubic (the form on a simple ideal times a functional on the center) can contract through the center into the four-simple-argument equation; the splitting fails, Section~\ref{sec:central}.
+\end{remark}
+
+\subsection{The forced first-order interaction and \texorpdfstring{$i_2$, $i_3$}{i2, i3}}
+$\g=\fsl_N$, $\kappa=\tr$, $\{X_1,X_2\}=X_1X_2+X_2X_1$,
+\begin{equation}
+D(X_0e^{p_0z},X_1e^{p_1z},X_2e^{p_2z})=[p_0p_1]\tr(X_0\{X_1,X_2\}),\qquad p_0+p_1+p_2=0 .
+\end{equation}
+At first order the only invariant equivariant cubic is $j=aD$; $dD=0$; the traceless completeness relation gives
+\begin{equation}\label{eq:DD}
+\frac12\{D,D\}=\frac{F_{223}}{12N^2}+\frac{N^2+4}{2N^2}\,\beta .
+\end{equation}
+Then \eqref{eq:first-two-equations} is
+\begin{equation}\label{eq:order-two-assembly}
+d i_2=\Bigl(\frac{a^2}{12N^2}+\frac{\epsilon\pi\nu}{48}\Bigr)F_{223}+\Bigl(\frac{a^2(N^2+4)}{2N^2}-\frac{\epsilon\pi\nu N^2}{40}\Bigr)\beta .
+\end{equation}
+For $N\ge3$ the first coefficient vanishes:
+\begin{equation}\label{eq:first-two-counterterms}
+a^2=-\frac{\epsilon\pi\nu N^2}{4}=\frac{\epsilon U N^2}{256\pi^4},\qquad
+i_2=\frac{\epsilon U(3N^2+10)}{1280\pi^4}[p_0p_1]^2\tr(X_0[X_1,X_2]),
+\end{equation}
+equalities of cochains. By Proposition~\ref{prop:real-sign}, $a=\pm N/(16\pi^2)$ for the real trace on $\fsl_N(\RR)$.
+
+At order $\hbar^3$ the sources are $di_3$, the tree $\{j,i_2\}$ and the theta graphs with one $j$ vertex, $\Theta(D)$ (sum over both thetas and marked vertices with automorphism factors, $\pi\nu$ removed); bare three-loop and one-loop graphs vanish:
+\begin{equation}\label{eq:marked-theta}
+\{D,[p_0p_1]^2f\}=\frac13d\bigl([p_0p_1]^3\tr(X_0\{X_1,X_2\})\bigr),\qquad
+\Theta(D)=-\frac{N^2}{60}d\bigl([p_0p_1]^3\tr(X_0\{X_1,X_2\})\bigr),
+\end{equation}
+$d i_3=\{j,i_2\}+\epsilon\pi\nu\,a\,\Theta(D)$, and
+\begin{equation}\label{eq:i3}
+i_3=\frac{a\epsilon U}{\pi^4}\Bigl(\frac{3N^2+10}{3840}+\frac{N^2}{3840}\Bigr)[p_0p_1]^3\tr(X_0\{X_1,X_2\})=\frac{a\epsilon U(2N^2+5)}{1920\pi^4}[p_0p_1]^3\tr(X_0\{X_1,X_2\}).
+\end{equation}
+The twelve marked-vertex kernels and their color factors are in Supplementary Section~\Sref{supp:marked}. At $N=3,4,5$: $i_2=\epsilon U\frac{37}{1280\pi^4},\frac{29}{640\pi^4},\frac{17}{256\pi^4}$ times $[p_0p_1]^2f$; $i_3/a=\epsilon U\frac{23}{1920\pi^4},\frac{37}{1920\pi^4},\frac{11}{384\pi^4}$ times $D_3=[p_0p_1]^3\tr(X_0\{X_1,X_2\})$.
+
+\paragraph{Rank two and the two branches.} On traceless $2\times2$ matrices $X_1X_2+X_2X_1=\tr(X_1X_2)\mathbf1_2$, so
+\begin{equation}\label{eq:rank-two}
+j=0,\qquad i_2=\frac{11\epsilon U}{640\pi^4}[p_0p_1]^2\tr(X_0[X_1,X_2]),\qquad i_3=0 ;
+\end{equation}
+the bare anomaly is exact there. $X\mapsto-X^{\mathsf T}$ preserves $\tr$, fixes $f$ and reverses $\tr(X\{Y,Z\})$: by the uniqueness of Theorem~\ref{thm:all-orders} it exchanges the two roots $a$, fixing even-order and reversing odd-order counterterms.
+
+\subsection{\texorpdfstring{$\fgl_N$}{gl(N)} and the Moyal cochain}\label{sec:gl}
+Formal $\fgl_N$, $\kappa=\tr$, $N\ge3$: $H^3_{(1,1)}$ has basis $D$, $S_1=[p_1p_2](\tr1\tr23+\tr2\tr13+\tr3\tr12)$, $S_0=[p_1p_2]\tr1\tr2\tr3$; $\pi X=X-\tr X/N$, $M_1=S_1-\frac3NS_0$. For $j=\alpha\,\pi^*D_{\fsl}+\chi M_1+\gamma S_0$, with $c_O=[o_2]/[F_{223}]=-U/(3072\pi^4)$,
+\begin{equation}\label{eq:gl-quad}
+q[j]=\Bigl[\tfrac12\{j,j\}\Bigr]=\lambda[F_{223}]+\mu[F_1],\qquad \lambda=\frac{4\alpha^2-2N^2\chi^2+N^3\chi\gamma}{48N^2},\qquad \mu=-\frac{N\chi(N\gamma-\chi)}{48}.
+\end{equation}
+\begin{proposition}[$\fgl_N$ through order $\hbar^3$]\label{prop:gl}
+For $\fgl_N$, $N\ge3$, $\kappa=\tr$, $U(2)$-equivariant: the order-$\hbar^2$ equation is solvable iff $j=\alpha\,\pi^*D_{\fsl}+\chi M_1+\gamma S_0$ up to exact terms with $\chi(N\gamma-\chi)=0$ and $\frac{\alpha^2}{12N^2}-\frac{\chi^2}{48}=-\epsilon c_O$; then $i_2=k_2[p_0p_1]^2f$, $k_2=\frac{a^2+2ac+b^2+Nbc}2-\frac{\epsilon\pi\nu N^2}{40}$ ($j=aD+bS_1+cS_0$), $[O_3]=0$, and
+\begin{equation}
+i_3=\frac{k_2}3(aD_3+bS_{1,3})+\epsilon\pi\nu\,a\Bigl(-\frac{N^2}{60}D_3+\frac N{30}S_{1,3}\Bigr)+z\,S_{0,3},\qquad z\text{ free},
+\end{equation}
+$S_{k,3}=[p_0p_1]^3s_k$. For $\fsl_2,\fgl_1,\fgl_2$, $[O_2]=0$ and $J_1=0$ solves through order $\hbar^3$.
+\end{proposition}
+\begin{proof}
+Exact bracket identities in the formal trace basis, faithful for $N\ge5$, with coefficients polynomial in $N$: exact certificates in \ghkey{flagship}{the two-loop manuscript}; Supplementary Section~\Sref{supp:gl}.
+\end{proof}
+\begin{remark}[Moyal]\label{rem:moyal}
+In Costello's normalization $f*_eg=fg+\frac e2\epsilon^{ij}\partial_if\partial_jg+O(e^2)$ \cite{CostelloOmega} the cubic cochain of $\frac16\int\Omega\,\kappa(A,[A,A]_*)$ for $\fgl_N$ is $s_0+e\,j_M+e^2i_M+O(e^3)$ with $j_M=\frac12D$, $i_M=\frac18[p_1p_2]^2\tr(1[23])$, $\frac12\{j_M,j_M\}=d\,i_M$. Since $j_M=\frac12\pi^*D_{\fsl}+\frac1NM_1+\frac1{N^2}S_0$, $q[s\,j_M]=0$: the order-$e$ Moyal term alone does not cancel $[O_2]$; for $s\,j_M+t\,\pi^*D_{\fsl}$, $\lambda=t(s+t)/(12N^2)$.
+\end{remark}

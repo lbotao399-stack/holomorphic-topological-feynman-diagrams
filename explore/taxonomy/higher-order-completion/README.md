@@ -76,6 +76,10 @@ integral directly. Changing the path-integral convention changes the
 corresponding physical normalization, as described in the existing
 three-dimensional supercharge report.
 
+Equation 109 is a misprint, $-\pi^2/4\to+1/(8\pi)$: it equals $-2\pi^3$ times the
+direct pushforward, while the same paper's $\alpha_{\rm bitri}=1/(8\pi)$ and rational
+$\rho$ force $\omega=\alpha\wedge\rho\propto\pi^{-1}$ ([gkw-eq109](gkw-eq109/REPORT.md)).
+
 ## Complete \(J_w=20\) differential for \(\mathrm{GL}(2)+1F\)
 
 The theory has \(r=1/2\), zero superpotential and zero Chern--Simons form.

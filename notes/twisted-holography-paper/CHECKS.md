@@ -1,0 +1,29 @@
+# Certificate replays for `paper.tex`
+
+Build: `latexmk -pdf -interaction=nonstopmode paper.tex` (in this directory). Result: 13 pages, 0 undefined references or citations, 0 overfull boxes, 0 BibTeX warnings.
+
+Replay environment: 2026-12-07, Python 3.13.2, SymPy 1.14.0, no python-flint (none of the cited certificates imports it). Repository HEAD `c865ffb`, exported with `git archive` into a scratch copy (repository not modified). Commands run from `explore/twisted-holography-N4/`; `finiteN_k2/threshold/*.py` were also run from their own directory.
+
+| Command | Wall time | Output | Paper |
+|---|---:|---|---|
+| `python3 boundary_bulk_all_orders/run_checks.py` | 9.2 s | `PASS boundary/all_order_join.py`, `PASS matching/ribbon_dictionary.py`, `PASS bulk/primary_tree_test.py`, `PASS resummation/all_order_response.py`, `PASS all 4 exact certificates`; regenerated JSON byte-identical to committed | Props. 3.1, 3.3, 3.4 |
+| `python3 code/fan_trace_handles.py` | 1.6 s | `2 [1, 6]`, `3 [1, 12]`, `4 [1, 36, 120]`, `5 [1, 63, 360]`, `6 [1, 127, 1996, 5040]`, `7 [1, 199, 4960, 20160]`, `8 [1, 331, 16732, 169632, 362880]`, `9 [1, 480, 35759, 545760, 1814400]`; asserts one-handle formula for 2 ≤ n ≤ 9 | Prop. 3.2 |
+| `python3 code/two_loop_trace.py` | 0.02 s | `Two-loop handle coefficients 1,6. Cubic trace vanishes. SU(2) component −5/4.` | (11)–(12) |
+| `python3 quantum_bulk_effects/run_checks.py` | 3.2 s | `PASS` for `branes/determinant_color.py`, `branes/determinant_grassmann_check.py`, `branes/auxiliary_gauge_check.py`, `bulk/flux_derived_kernel.py`, `spectrum/verify.py`; `PASS 5 independent exact calculations` (byte-for-byte) | Thm. 4.1, Cor. 4.2, Rem. 4.3, Prop. 8.1 |
+| `python3 finiteN_k2/threshold/boundary.py` | 5.6 s | SU(2) rows (ℓ, cochains, in, out, H): (4,1,0,1,0) (5,6,1,5,0) (6,53,5,47,1) (7,153,47,105,1) (8,232,105,123,4) (9,226,123,103,0) (10,147,103,40,4) (11,54,40,14,0) (12,15,14,0,1); U(2) H: 1,9,53,183,348,449,412,239,63; `threshold_component_monomials 81`, `threshold_boundary_rank 47`, `rank_with_threshold 48`, `quadratic_graviton_cycles 17`, `threshold_U2_graviton_ranks [1,9,53,182,348,449,412,239,63]` | Prop. 5.1 |
+| `python3 finiteN_k2/threshold/reconstruct.py` | 36.7 s | `Antifield degree 1: 61 terms, 0 relation terms.` `Antifield degree 2: 184 terms, 0 relation terms.` `Antifield degree 3: 118 terms, 144 relation terms.` | Thm. 5.3 |
+| `python3 finiteN_k2/threshold/brane.py` | 2.4 s | antifield degrees `{0: 24, 1: 1374, 2: 4380, 3: 2832}`; for flavours 1, 2, 3: `cycle_terms 8610`, `relation_terms 3456`, `d_before_coinvariants 7944`, `residual_after_coinvariants 0` | Thm. 5.3, Cor. 5.4 |
+| `python3 finiteN_k2/threshold/check_contractions.py` | 1.3 s | `primitive_and_relation_monomials 508`, `full_U2_Berezin_component_monomials 624`, `two_flavour_d_terms_before_collecting_across_monomials 66360`, `two_flavour_formal_terms_before_relative_relation 7944`, `two_flavour_residual 0` | Thm. 5.3 |
+| `python3 finiteN_k2/supertranslations/verify.py` | 12.8 s | exit 0 (output equals committed `checks.json`); `Eight independent matrix-entry calculations: [81, 159, 159, 159, 272, 272, 272, 406]`; operator identities `{differential_on_generators 2005, relative_actions 19965, odd_anticommutators 2406, mixed_commutators 2406, even_commutators 401, differential_on_products 160}`; jets `{letter_cutoff 18, differential_on_letters 300, taylor_derivatives 420, specialized_trace_polynomials 80}`; `1`: terms `{0: 53, 1: 4043, 2: 18872, 3: 22536, 4: 5224}`, relation 24542, d 55409, residual 0; `z1`: terms `{0: 165, 1: 10887, 2: 41532, 3: 36630, 4: 5664}`, relation 40872, d 94071, residual 0. Committed JSON: odd-length ranks ℓ=3 (56, 8, 48), ℓ=5 (840, 168, 672); top scalar-free coefficient 32 | Props. 6.1, 6.2 |
+| `python3 finiteN_k2/stable-lift/verify.py` | 6.9 s | exit 0 (output equals committed `checks.json`); polarized `homotopy_and_square 240`, `gram_entries 99`; `level_36_inverse_values 324`; native trace identities residual 0 (largest: k=3, rank 2, `preimage_terms 4500`, `delta_terms 126`); `native_operator_comparisons 40`; expanded lifts k=3 `[1, 42]`, k=4 `[1, 84, 192]`, residual 0; primary trace terms `[1, 33, 60, 12]`, component terms `[2, 117, 54, 1]`, `level_36_components 289`, `scalar_free_coefficient -7680`, `all_order_residuals [0,0,0,0]`; products `incoming 62`, `candidates 94`, `with_products 65`, `with_primary 66`; general matrices `centered_trace_terms 633`, `general_matrix_terms 3908`, `first_formal_residual 7222`, `projected_residual 0`, `classical_square 0` | Prop. 7.1, Sec. 7 checks |
+| `python3 curved-linking/check.py` | 0.6 s | `140 source coefficients, 13 implicit charts, 56 ideal checks, 7 full action determinants, 8-dimensional brane factorization` | Prop. 8.2 |
+| `python3 independent_bulk_reconstruction/source_residue.py` | 0.05 s | `PASS 6 full Cech source lifts and 486 exact Cartan residue checks` | Appendix A |
+
+Not replayed / not certified (stated in the paper):
+
+- Level-36 lift columns j = 0..9 at k = 18 (never expanded in the repository).
+- Regularity of the localized chains and order-independence of the terminal product in Thm. 7.2 (proved in `finiteN_k2/stable-lift/README.md`, no certificate).
+- One-handle formula B_{n,1} for n > 9.
+- Prop. 8.2 conventions (componentwise puncture prescription, matched-graph hypotheses).
+
+Reference verification (arXiv abstract pages fetched 2026-12-07; title and authors matched): 1606.00365, 1812.09257, 2001.02177, 2201.02595, 2106.14859, 2611.18539, 2109.02545, 2202.06897, 1305.6314, 2209.06728, 2402.10129, 2306.04673, 2209.12696, 2304.10155, 2611.24160 (v2 of 23 Nov 2026), 2512.07771, 2610.21927. Content checks: Costello–Li §9.1 conjecture (BCOV on C^5 \ C^2) from the PDF text; Budzik–Gaiotto (7), (120), §4.5 integration chain map, §1.2 tree-level scope from the HTML; Choi–Kim–Lee–Park (2.3) seven-letter level-24 operator from the HTML.

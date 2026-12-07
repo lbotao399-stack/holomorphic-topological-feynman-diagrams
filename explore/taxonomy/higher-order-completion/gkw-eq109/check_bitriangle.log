@@ -1,0 +1,41 @@
+banana (H,T)=(0,1) N=1: 0-form = 1   GKW I_1 (sec:exampleH0T1): 1
+banana (H,T)=(0,1) N=3: omega = c*iota_E, c = 1/(8*pi*(t0*t1 + t0*t2 + t1*t2)**(3/2))
+  integral over RP^2_> with iota_E orientation (float, 30 digits) = 0.24999999999999999618   GKW I_3=2^{1-3} (sec:exampleH0T1): 1/4
+banana (H,T)=(1,0) N=1: integral over RP^0_> with iota_E orientation = 1   GKW eq:INH1T0 residue: 1   ratio: 1
+banana (H,T)=(1,0) N=2: integral over RP^1_> with iota_E orientation = -lambda   GKW eq:INH1T0 residue: lambda   ratio: -1
+banana (H,T)=(1,0) N=3: integral over RP^2_> with iota_E orientation = lambda**2/2   GKW eq:INH1T0 residue: lambda**2/2   ratio: 1
+calP = dt B + K;  int_0^oo B dt:  T:  -1/2 (u>0; GKW sec:exampleH0T1 P=+sign(u)/2)   H:  -1/x (GKW eq:INH1T0 P=+1/x)
+Gamma_A (H,T)=(0,2): direct/printed = {-1}
+Gamma_C (H,T)=(1,1), dVol=dx/(2 pi i): direct/printed = {-1}
+bitriangle alpha (H,T)=(0,1): direct/printed(GKW alpha_bitriangle, HTML eq.106) = {1}
+alpha^2 = {}
+bitriangle rho (H,T)=(1,0) components (no pi): [('0b10001', -(-lambda1*t1*t3 - lambda1*t1*t4 - lambda1*t2*t3 - lambda1*t3*t4 + lambda2*t1*t2 - lambda3*t1*t4)*(lambda1*t0*t1 + lambda1*t0*t2 + lambda1*t1*t2 + lambda1*t2*t3 + lambda2*t0*t2 + lambda2*t1*t2 + lambda2*t2*t3 + lambda3*t0*t1 + lambda3*t0*t2 + lambda3*t1*t2 + lambda3*t1*t3 + lambda3*t2*t3)/(t0*t1 + t0*t2 + t0*t4 + t1*t2 + t1*t3 + t1*t4 + t2*t3 + t3*t4)**3), ('0b10010', (-lambda1*t0*t4 + lambda1*t2*t3 + lambda2*t0*t2 + lambda2*t2*t3 - lambda3*t0*t4 - lambda3*t3*t4)*(lambda1*t0*t1 + lambda1*t0*t2 + lambda1*t1*t2 + lambda1*t2*t3 + lambda2*t0*t2 + lambda2*t1*t2 + lambda2*t2*t3 + lambda3*t0*t1 + lambda3*t0*t2 + lambda3*t1*t2 + lambda3*t1*t3 + lambda3*t2*t3)/(t0*t1 + t0*t2 + t0*t4 + t1*t2 + t1*t3 + t1*t4 + t2*t3 + t3*t4)**3), ('0b101', (-lambda1*t1*t3 - lambda1*t1*t4 - lambda1*t2*t3 - lambda1*t3*t4 + lambda2*t1*t2 - lambda3*t1*t4)*(lambda1*t0*t4 + lambda1*t1*t3 + lambda1*t1*t4 + lambda1*t3*t4 + lambda2*t0*t1 + lambda2*t0*t4 + lambda2*t1*t3 + lambda2*t1*t4 + lambda2*t3*t4 + lambda3*t0*t4 + lambda3*t1*t4 + lambda3*t3*t4)/(t0*t1 + t0*t2 + t0*t4 + t1*t2 + t1*t3 + t1*t4 + t2*t3 + t3*t4)**3), ('0b1010', (lambda1*t0*t1 + lambda1*t0*t2 + lambda1*t0*t4 + lambda1*t1*t2 + lambda2*t1*t2 - lambda3*t1*t4)*(-lambda1*t0*t4 + lambda1*t2*t3 + lambda2*t0*t2 + lambda2*t2*t3 - lambda3*t0*t4 - lambda3*t3*t4)/(t0*t1 + t0*t2 + t0*t4 + t1*t2 + t1*t3 + t1*t4 + t2*t3 + t3*t4)**3), ('0b11', -(-lambda1*t0*t4 + lambda1*t2*t3 + lambda2*t0*t2 + lambda2*t2*t3 - lambda3*t0*t4 - lambda3*t3*t4)*(-lambda1*t1*t3 - lambda1*t1*t4 - lambda1*t2*t3 - lambda1*t3*t4 + lambda2*t1*t2 - lambda3*t1*t4)/(t0*t1 + t0*t2 + t0*t4 + t1*t2 + t1*t3 + t1*t4 + t2*t3 + t3*t4)**3), ('0b110', -(-lambda1*t0*t4 + lambda1*t2*t3 + lambda2*t0*t2 + lambda2*t2*t3 - lambda3*t0*t4 - lambda3*t3*t4)*(lambda1*t0*t4 + lambda1*t1*t3 + lambda1*t1*t4 + lambda1*t3*t4 + lambda2*t0*t1 + lambda2*t0*t4 + lambda2*t1*t3 + lambda2*t1*t4 + lambda2*t3*t4 + lambda3*t0*t4 + lambda3*t1*t4 + lambda3*t3*t4)/(t0*t1 + t0*t2 + t0*t4 + t1*t2 + t1*t3 + t1*t4 + t2*t3 + t3*t4)**3), ('0b1100', -(lambda1*t0*t1 + lambda1*t0*t2 + lambda1*t0*t4 + lambda1*t1*t2 + lambda2*t1*t2 - lambda3*t1*t4)*(lambda1*t0*t4 + lambda1*t1*t3 + lambda1*t1*t4 + lambda1*t3*t4 + lambda2*t0*t1 + lambda2*t0*t4 + lambda2*t1*t3 + lambda2*t1*t4 + lambda2*t3*t4 + lambda3*t0*t4 + lambda3*t1*t4 + lambda3*t3*t4)/(t0*t1 + t0*t2 + t0*t4 + t1*t2 + t1*t3 + t1*t4 + t2*t3 + t3*t4)**3), ('0b11000', -(lambda1*t0*t1 + lambda1*t0*t2 + lambda1*t0*t4 + lambda1*t1*t2 + lambda2*t1*t2 - lambda3*t1*t4)*(lambda1*t0*t1 + lambda1*t0*t2 + lambda1*t1*t2 + lambda1*t2*t3 + lambda2*t0*t2 + lambda2*t1*t2 + lambda2*t2*t3 + lambda3*t0*t1 + lambda3*t0*t2 + lambda3*t1*t2 + lambda3*t1*t3 + lambda3*t2*t3)/(t0*t1 + t0*t2 + t0*t4 + t1*t2 + t1*t3 + t1*t4 + t2*t3 + t3*t4)**3)]
+bitriangle (H,T)=(1,1) at t=(t12,t23,t24,t31,t43)=('1', '1', '1', '1', '1'):
+  direct omega = c*iota_E, c*U^{5/2} = -lambda1*(lambda1 + lambda2 + lambda3)/(8*pi) ; equals -l1(l1+l2+l3)/(8 pi U^{5/2}): True
+  GKW dVol_t * prod t = c*iota_E, c = -1
+  direct omega/(alpha wedge rho) = {1}
+  printed eq.109 omega = c*iota_E, c*U^{5/2} = pi**2*lambda1*(lambda1 + lambda2 + lambda3)/4
+  printed(eq.109)/direct = {-2*pi**3}
+  direct/K_htk = -1/(4*pi)    printed/K_htk = pi**2/2
+bitriangle (H,T)=(1,1) at t=(t12,t23,t24,t31,t43)=('2', '3', '5', '7', '11'):
+  direct omega = c*iota_E, c*U^{5/2} = -lambda1*(lambda1 + lambda2 + lambda3)/(8*pi) ; equals -l1(l1+l2+l3)/(8 pi U^{5/2}): True
+  GKW dVol_t * prod t = c*iota_E, c = -1
+  direct omega/(alpha wedge rho) = {1}
+  printed eq.109 omega = c*iota_E, c*U^{5/2} = pi**2*lambda1*(lambda1 + lambda2 + lambda3)/4
+  printed(eq.109)/direct = {-2*pi**3}
+  direct/K_htk = -1/(4*pi)    printed/K_htk = pi**2/2
+bitriangle (H,T)=(1,1) at t=(t12,t23,t24,t31,t43)=('1/3', '4', '5/2', '1', '7'):
+  direct omega = c*iota_E, c*U^{5/2} = -lambda1*(lambda1 + lambda2 + lambda3)/(8*pi) ; equals -l1(l1+l2+l3)/(8 pi U^{5/2}): True
+  GKW dVol_t * prod t = c*iota_E, c = -1
+  direct omega/(alpha wedge rho) = {1}
+  printed eq.109 omega = c*iota_E, c*U^{5/2} = pi**2*lambda1*(lambda1 + lambda2 + lambda3)/4
+  printed(eq.109)/direct = {-2*pi**3}
+  direct/K_htk = -1/(4*pi)    printed/K_htk = pi**2/2
+bitriangle (H,T)=(1,1) at t=(t12,t23,t24,t31,t43)=('13', '1/2', '3', '9/4', '6'):
+  direct omega = c*iota_E, c*U^{5/2} = -lambda1*(lambda1 + lambda2 + lambda3)/(8*pi) ; equals -l1(l1+l2+l3)/(8 pi U^{5/2}): True
+  GKW dVol_t * prod t = c*iota_E, c = -1
+  direct omega/(alpha wedge rho) = {1}
+  printed eq.109 omega = c*iota_E, c*U^{5/2} = pi**2*lambda1*(lambda1 + lambda2 + lambda3)/4
+  printed(eq.109)/direct = {-2*pi**3}
+  direct/K_htk = -1/(4*pi)    printed/K_htk = pi**2/2
+rescaling: |alpha ratio|=1 => c_T^5=1 => c_T=1 (real); |Gamma_C ratio|=1 => |c_H|=1; then |c_H^3 c_T^5| = 1 != 2 pi^3 = |printed(eq.109)/direct|

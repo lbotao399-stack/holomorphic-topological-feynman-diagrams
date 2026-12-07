@@ -1,0 +1,25 @@
+\section{Chern--Simons forms at spin five}\label{supp:3d-level}
+
+Every invariant symmetric form on $\fgl_2$ is $k(X,Y)=s_1\tr(XY)+s_2\tr(X)\tr(Y)$: the center is orthogonal to $[\fgl_2,\fgl_2]$ and the invariant form on $\fsl_2$ is unique up to scale.
+
+\begin{proposition}\label{supp:prop-level}
+At spin five every nonzero $k$ gives the absolute classical graded dimensions of zero-level $E_3$, and \eqref{eq:3d-level} holds.
+\end{proposition}
+\begin{proof}
+$D=Q_0(0)$, $\delta=Q_0(k)-D$, $\delta B_A=k_{AB}\partial c^B$, $\delta=0$ on the other generators; $D\delta+\delta D=\delta^2=0$ by invariance of $k$. With $a$ the number of $B$ and $\psi$ factors, conjugation by $v^a$ sends $D+\delta$ to $D+v\delta$, $v\ne0$.
+
+Split the zero-level space into boundaries, representatives $i$ of $H(D)$ and a complement $L$ on which $D$ is injective; $p$ the projection onto representatives, $h(Dl)=l$ on $L$, $h=0$ on the other summands; $Dh+hD=1-ip$. Then
+\begin{equation}\label{supp:eq-transfer}
+i_k=(1+h\delta)^{-1}i,\qquad T=p\,\delta\, i_k,\qquad (D+\delta)i_k=i_kT
+\end{equation}
+reduce $D+\delta$ to the $64$ classical representatives: $h$ preserves $a$, $\delta$ lowers it, the series terminates; $(D+\delta)L$, $i_kH(D)$ and $L$ are triangular in $a$ with the original basis on the diagonal, so the first and last sets form contractible pairs at every level.
+
+$s_1\ne0$: $s_1=1$, $t=s_2/s_1$. An entry of $T$ lowering $a$ by $j\le4$ is a polynomial of degree $\le j$ in $t$; evaluations at $t=0,1,2,3,4$ fix it. Over $\QQ[t]$ the six nonzero matrices in $R=1,\ldots,6$ have $3,4,1,3,4,1$ nonzero Smith factors, all equal to $1$, so the ranks hold at every $t$. In the last nonzero degree
+\begin{equation}
+3\cdot\frac{(2t+1)^2}{3}+\frac{3(t+1)}{2}\Bigl(-\frac{8t}{3}\Bigr)=1 .
+\end{equation}
+$s_1=0$, $s_2=1$: rational elimination of the full Wick differential gives outgoing ranks $(70,644,2220,4046,4316,2718,948,152,6,0)$ in $R=0,\ldots,9$, hence $(0,2,8,6,2,8,6,0,0,0)$ classes.
+
+Relative complex: multiplication by $1,\tr c,\tr(c^3),\tr c\,\tr(c^3)$ is a chain map from four shifted copies of the relative complex ($Q_0(k)$ is a derivation, the factors are closed). Filtered by dual-field count, the associated graded differential is $D$, where the four products of the sixteen relative classes form an absolute basis; by induction over the finite filtration the map is a quasi-isomorphism. Division of the absolute graded dimension by $(1+x)(1+x^3)$ gives \eqref{eq:3d-level}.
+\end{proof}
+Smith forms and minor identities: \ghkey{level}{\texttt{level\_comparison.json}}.

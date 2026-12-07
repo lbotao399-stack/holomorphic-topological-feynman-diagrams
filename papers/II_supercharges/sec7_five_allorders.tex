@@ -1,0 +1,154 @@
+\section{Five dimensions: all orders and the fourth-order coefficient}\label{sec:all-orders}
+
+The order of a counterterm is its exponent of $\hbar$. Cohomology has complex coefficients. The formal invariant trace algebra for traceless matrices: distinct products of cyclic trace words are independent and a one-letter trace is zero; in degree four it agrees with the invariants of $\fsl_N$ for $N\ge5$. The differential inserts a commutator and preserves the number of traces.
+
+\subsection{The degree-four cohomology at every momentum degree}
+\begin{proposition}[the obstruction module]\label{prop:all-order-h4}
+For $w\ge2$ the formal trace complex satisfies
+\begin{equation}\label{eq:all-order-cohomology}
+H^3(C^0_{\fsl_N})_{\deg=2w}=0,\qquad H^4(C^0_{\fsl_N})_{\deg=2w}\cong\Sym^{2w-4}(\CC^2),
+\end{equation}
+represented by two-trace cochains: for $\tr(X_0X_1)\tr(X_2X_3)$ and $P=p_0+p_1=-p_2-p_3$ the coefficient is
+\begin{equation}\label{eq:all-order-double-trace}
+[p_0P][p_2P]h(P),\qquad h\ \text{homogeneous of degree }2w-4 .
+\end{equation}
+Consequently
+\begin{equation}\label{eq:all-order-invariant-vanishing}
+\dim H^4(C^0_{\fsl_N})_{\deg=2w}=2w-3,\qquad \dim\bigl(H^4(C^0_{\fsl_N})_{\deg=2w}\bigr)^{SL_2}=\begin{cases}1,&w=2,\\0,&w\ge3.\end{cases}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{One trace.} A trace word of arity $k$ is a closed polygon: $p_i=x_{i+1}-x_i$, $x_k=x_0$. Its coefficient is a translation-invariant polynomial in $x_0,\dots,x_{k-1}$, cyclic with sign $(-1)^{k-1}$; the CE differential adds two adjacent sides, i.e.\ deletes the intervening vertex. With $j=k-1$, before cyclicity this is the additive bar differential on $j$ increments; at fixed polynomial degree $m$ it is the graded dual of the reduced bar complex of a polynomial algebra on two generators, and the Koszul resolution gives
+\begin{equation}\label{eq:ordinary-bar}
+HH^j_m=\begin{cases}\Lambda^j(\CC^2),&m=j,\ 0\le j\le2,\\0,&\text{otherwise}.\end{cases}
+\end{equation}
+The cyclic bicomplex (rotation, faces and zero-side insertion preserve $m$; the complex without its last face is contracted by a duplicated final vertex; the cyclic norm identifies invariants and coinvariants) gives the exact sequence
+\begin{equation}\label{eq:polygon-cyclic}
+HC^{j-2}_m\longrightarrow HC^j_m\longrightarrow HH^j_m .
+\end{equation}
+For $m>2$, $HH^j_m=0$ and induction from negative degrees gives $HC^j_m=0$; the one-trace summand in arity $k$ is $HC^{k-1}_m$. Deleting one-letter traces does not change arities three and four, whose maps involve arities two to five.
+
+\emph{Two traces.} At arity four only $(01)(23)$ remains: coefficient $F(r,q,P)$ on momenta $(r,P-r,q,-P-q)$. Alternation:
+\begin{equation}\label{eq:pair-exchanges}
+F(P-r,q,P)=-F(r,q,P),\qquad F(r,-P-q,P)=-F(r,q,P),\qquad F(q,r,-P)=F(r,q,P).
+\end{equation}
+The coefficient of an oriented three-letter trace times a two-letter trace in $dF$ is $F(r,q,P)+F(s,q,P)+F(P-r-s,q,P)=0$, i.e.\ with \eqref{eq:pair-exchanges}
+\begin{equation}\label{eq:pair-additivity}
+F(r+s,q,P)=F(r,q,P)+F(s,q,P).
+\end{equation}
+So $F$ is linear in $r$ and annihilates $P$; the two coordinates of $P$ are coprime, so $F$ is a polynomial multiple of $[rP]$; likewise in $q$:
+\begin{equation}
+F(r,q,P)=[rP][qP]h(P),\qquad h(-P)=h(P).
+\end{equation}
+These satisfy $dF=0$, and there is no arity-three two-trace word on traceless matrices, so they are not boundaries. Their $SL_2$ module is that of binary forms of degree $2w-4$. Bounded check: cyclic cohomology dimensions $(1,0)$ at momentum degree two and $(0,0)$ at degrees three to five over the fields with $1000003$ and $1000033$ elements, \ghkey{cyclic-check}{cyclic-complex replay}.
+\end{proof}
+
+\subsection{Induction and specialization}
+\begin{theorem}[all-order traceless quantization]\label{thm:all-orders}
+Take the defining trace form on $\fsl_N$ and the flat heat-kernel scheme. For each root of
+\begin{equation}\label{eq:all-order-leading-root}
+a^2=\frac{N^2}{256\pi^4}
+\end{equation}
+the first-order cubic $J_1=aF_D$ has a formal local quantization
+\begin{equation}\label{eq:all-order-action}
+S_{\mathrm{cl}}+\hbar J_1+\sum_{w\ge2}\hbar^w I_w,\qquad I_w\in\Vht,
+\end{equation}
+with the prescribed $U(2)$ characters. In the formal trace algebra each $I_w$ is the unique invariant cubic solving the order-$w$ equation. The identities specialize to every integer $N\ge2$; at $N=2$, $J_1=0$ and the conclusion is existence.
+\end{theorem}
+\begin{proof}
+Orders one and two: \eqref{eq:first-two-counterterms}. Suppose the equations below order $w\ge3$ are solved. With $Q$ the free differential, $\Delta_L$ the heat-regularized contraction and $S[L]$ the effective interaction,
+\begin{equation}\label{eq:bianchi}
+O[L]=QS[L]+\hbar\Delta_LS[L]+\tfrac12\{S[L],S[L]\}_L,\qquad \bigl(Q+\hbar\Delta_L+\{S[L],-\}_L\bigr)O[L]=0 ;
+\end{equation}
+at the first unsolved order the lower curvatures vanish and the local obstruction is classically closed \cite{CostelloBV}; the boundary factorization \cite[Prop.~3.22]{WW} identifies the local equation with the effective one. By Lemma~\ref{lem:contacts} the obstruction lies in $\Vht$, so its Taylor cochain is in $C^{0,4}_{\fsl_N}$, of momentum degree $2w$ by \eqref{eq:contact-jet-weights}, and $SL_2$-invariant. By \eqref{eq:all-order-invariant-vanishing} its invariant class vanishes; complete reducibility gives an invariant primitive, i.e.\ $I_w$.
+
+Uniqueness: the invariant polynomials of two independent momenta are generated by their determinant, so the order-$w$ cubic is a multiple of
+\begin{equation}\label{eq:all-order-cubic-shape}
+[p_0p_1]^w\begin{cases}\tr\bigl(X_0[X_1,X_2]\bigr),&w\text{ even},\\ \tr\bigl(X_0\{X_1,X_2\}\bigr),&w\text{ odd};\end{cases}
+\end{equation}
+there is no invariant two-cochain of positive degree, and with $H^3_{\deg=2w}=0$ the differential is injective on invariant cubics for $w\ge2$.
+
+Specialization: fix $a/N$. The traceless completeness identity
+\begin{equation}\label{eq:completeness}
+\sum_b\tr(XT_b)\tr(T^bY)=\tr(XY)-\frac1N\tr(X)\tr(Y)
+\end{equation}
+puts every graph in $\CC[N,N^{-1}]$; the formal differential has rational coefficients independent of $N$, so solving on its image introduces only rational denominators, and the identity holds over $\CC[N,N^{-1}]$. Evaluation at $N\ge2$ commutes with the differential, contractions and graph composition. At $N=2$ every odd-order cubic of \eqref{eq:all-order-cubic-shape} vanishes.
+\end{proof}
+\begin{remark}
+Uniqueness fixes the scheme, the root and the full-wedge equivariant representatives; it does not identify arbitrary field redefinitions or schemes. The series need not converge in $\hbar$.
+\end{remark}
+
+\paragraph{Extraction.} For $N\ge4$ evaluate the order-$w$ equation on $(X_0,X_1,X_2,X_3)=(E_{12},E_{23},E_{34},E_{41})$, $(p_0,p_1,p_2,p_3)=((1,0),(0,1),(1,1),(-2,-2))$. The differential of the unscaled cubic \eqref{eq:all-order-cubic-shape} is
+\begin{equation}\label{eq:extraction}
+-[p_2p_3]^w+[p_1p_2]^w+[p_3p_0]^w-[p_0p_1]^w=2^w+(-1)^w-1=\begin{cases}2^w,&w\text{ even},\\2^w-2,&w\text{ odd},\end{cases}
+\end{equation}
+nonzero for $w\ge2$; dividing the evaluated right-hand side by it gives $i_w$.
+
+\subsection{The fourth-order coefficient}
+$\epsilon U=1$; $(\epsilon\pi\nu)^2=1/(4096\pi^8)$. Order $\hbar^4$: trees, marked thetas, bare four-loop graphs. On the inputs of \eqref{eq:extraction} the differential of the unscaled fourth-order cubic is $16$, and
+\begin{equation}
+\{D,[p_0p_1]^3\tr(X_0\{X_1,X_2\})\}=10,\qquad \frac12\{[p_0p_1]^2f,[p_0p_1]^2f\}=-4 .
+\end{equation}
+\begin{table}[H]\centering\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+theta graph & one $[p_0p_1]^2f$ vertex & two $D$ vertices\\
+\midrule
+$(1,3,3)$ & $-\dfrac{499N^2}{2835}-\dfrac{256}{105}$ & $\dfrac{431N^2}{11340}+\dfrac{718}{2835}$\\
+$(2,2,3)$ & $-\dfrac{34}{27}$ & $\dfrac5{63}$\\
+\bottomrule
+\end{tabular}
+\caption{Marked theta graphs at order four on the extraction inputs, summed over marked vertices with automorphism factors, coupling and $\pi\nu$ removed.}\label{tab:marked4}
+\end{table}
+\noindent Trees and marked thetas contribute $(\epsilon\pi\nu)^2(21221N^4+85304N^2+192480)/3628800$ to the primitive coefficient. A tight cubic four-loop graph has ten vertices, thirteen edges and four external fields; suppressing the four bivalent vertices leaves a biconnected loopless cubic multigraph on six vertices; there are exactly fifty classes, $3,8,28,11$ in the four core types (\ghkey{four-graphs}{graph list}, \ghkey{census-check}{independent census}). Core sums divided by $\pi^2$ before the heat normalization:
+\begin{table}[H]\centering\small
+\renewcommand{\arraystretch}{2.0}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+graphs & coefficient of $1$ & of $N^2$ & of $N^4$\\
+\midrule
+$0$--$2$ & $0$ & $0$ & $\frac1{10500}$\\
+$3$--$10$ & $\frac{101}{945}-\frac{1241\pi^2}{45360}$ & $\frac{73903}{1020600}-\frac{37\pi^2}{3402}$ & $\frac{34259}{20412000}-\frac{11\pi^2}{829440}$\\
+$11$--$38$ & $\frac{9796575\pi^2-96791482}{12247200}$ & $\frac{88921725\pi^2-884922356}{734832000}$ & $\frac{144949856-14698125\pi^2}{653184000}$\\
+$39$--$49$ & $\frac{93253402-9461505\pi^2}{12247200}$ & $\frac{734213669-74453325\pi^2}{183708000}$ & $0$\\
+\bottomrule
+\end{tabular}
+\caption{The fifty bare four-loop graphs on the extraction inputs.}\label{tab:bare4}
+\end{table}
+\noindent Their sum is
+\begin{equation}\label{eq:four-bare-sum}
+-\frac{172}{945}+N^2\Bigl(\frac{139229}{48600}-\frac{35701\pi^2}{120960}\Bigr)+N^4\Bigl(\frac{760981}{3402000}-\frac{130727\pi^2}{5806080}\Bigr),
+\end{equation}
+with common heat factor (Remark~\ref{rem:general-n})
+\begin{equation}\label{eq:four-heat}
+\frac1{(8\pi^{5/2})^4}=\frac{(\epsilon\pi\nu)^2}{\pi^2},
+\end{equation}
+contributing $(\epsilon\pi\nu)^2/16$ times \eqref{eq:four-bare-sum}.
+
+\begin{theorem}[fourth-order counterterm]\label{thm:i4}
+In the stated scheme and Wick convention, with the integrated four-loop kernels behind Table~\ref{tab:bare4},
+\begin{equation}\label{eq:i4}
+\boxed{\ i_4=\frac{1}{4096\pi^8}\Bigl[\frac1{24}+N^2\Bigl(\frac{1102559}{5443200}-\frac{35701\pi^2}{1935360}\Bigr)+N^4\Bigl(\frac{4216}{212625}-\frac{130727\pi^2}{92897280}\Bigr)\Bigr][p_0p_1]^4\tr(X_0[X_1,X_2]).\ }
+\end{equation}
+The order-four equation holds for arbitrary traceless colors and conserved momenta, specializes to every $N\ge2$, and $i_4$ is the same for both roots $a$.
+\end{theorem}
+\begin{proof}
+Add $(\epsilon\pi\nu)^2(21221N^4+85304N^2+192480)/3628800$ and $\frac1{16}$ of \eqref{eq:four-bare-sum}: $\frac{192480}{3628800}-\frac{172}{16\cdot945}=\frac1{24}$, and the $N^2$, $N^4$ parts give the two parentheses. Theorem~\ref{thm:all-orders} supplies closedness and uniqueness, so one evaluation fixes the coefficient. Full-cochain check: rational and $\pi^2$ parts agree with $di_4$ in every nonzero coordinate with its Laurent polynomial in $N$, \ghkey{four-point}{four-point replay}.
+\end{proof}
+\begin{corollary}
+The coefficient of $(\epsilon\pi\nu)^2[p_0p_1]^4f$ in $i_4$ is positive and transcendental for every integer $N\ge2$: by $\pi^2<10$,
+\begin{equation}
+\frac{1102559}{5443200}-\frac{35701\pi^2}{1935360}>\frac{787747}{43545600}>0,\qquad \frac{4216}{212625}-\frac{130727\pi^2}{92897280}>\frac{2864617}{497664000}>0,
+\end{equation}
+and the multiplier $\frac{35701N^2}{1935360}+\frac{130727N^4}{92897280}$ of $\pi^2$ is nonzero.
+\end{corollary}
+\begin{remark}
+The coefficient belongs to this scheme and representative. The integrated four-loop kernels are inherited from \ghkey{higher-orders}{the higher-order calculation}; the census, assembly and full identity are rechecked here, the external master-integral reduction is not rerun.
+\end{remark}
+
+\paragraph{Through order four.} For $\fsl_N$, $\kappa=\tr$, $\epsilon U=1$, with $F_w=\frac1{3!}w(A,A,A)$:
+\begin{equation}\label{eq:S-through-four}
+S=S_{\rm cl}+\hbar\,aF_D+\hbar^2\frac{3N^2+10}{1280\pi^4}F_{[p_0p_1]^2f}+\hbar^3a\frac{2N^2+5}{1920\pi^4}F_{D_3}+\hbar^4F_{i_4}+O(\hbar^5),\qquad a=\pm\frac N{16\pi^2}.
+\end{equation}

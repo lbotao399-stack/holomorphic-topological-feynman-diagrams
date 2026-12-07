@@ -1,0 +1,202 @@
+[
+ {
+  "id": "current-area",
+  "role": "identity",
+  "label": "networks:current-area",
+  "depends_on": [],
+  "claim": "the projective Schwinger form of a tight graph equals, up to the sign (-1)^binom(n,2), the wedge of the chord current areas, independently of the spanning tree",
+  "files": ["networks"],
+  "window": 60,
+  "all": ["current-area", "U_\\\\Gamma\\^\\{-2\\}", "binom n2", "spanning tree"]
+ },
+ {
+  "id": "sourced-elimination",
+  "role": "proposition",
+  "label": "networks:kron-theorem",
+  "depends_on": ["current-area"],
+  "claim": "on every marked product forest, sourced Schur elimination terminates at the marked resistor, transfers every source with coefficients summing to one, and reconstructs every original current by reverse substitution",
+  "files": ["networks"],
+  "window": 60,
+  "all": ["Terminating sourced elimination", "Schur", "source", "reverse"]
+ },
+ {
+  "id": "transfer-differentials",
+  "role": "identity",
+  "label": "networks:full-derivative",
+  "depends_on": ["sourced-elimination"],
+  "claim": "the transferred sources depend on the resistances; freezing them changes the area form, and the derivative of the reconstructed original currents includes every transfer differential",
+  "files": ["networks"],
+  "window": 50,
+  "all": ["transferred source", "Freezing", "area form", "B_e\\\\Lambda\\^\\{-1\\}B_f"]
+ },
+ {
+  "id": "chain-reduction",
+  "role": "identity",
+  "label": "networks:chain-factor",
+  "depends_on": ["sourced-elimination"],
+  "claim": "a series chain retains every original current and endpoint source, leaves the Kirchhoff polynomial of the core, and pushes a numerator monomial forward by a factorial ratio",
+  "files": ["networks"],
+  "window": 60,
+  "all": ["series", "U_\\{\\\\rm core\\}", "alpha_\\{\\\\rm path\\}"]
+ },
+ {
+  "id": "cube-atlas",
+  "role": "proposition",
+  "label": "networks:atlas",
+  "depends_on": ["current-area"],
+  "claim": "minimum-spanning-tree cubes cover the positive projective space once, with reduced Kirchhoff polynomial between 1 and the number of spanning trees and pole-free currents on every closed cube",
+  "files": ["networks"],
+  "window": 60,
+  "all": ["Complete compact atlas", "minimum-spanning-tree", "1\\\\le\\\\widetilde U\\\\le\\\\tau_\\\\Gamma"]
+ },
+ {
+  "id": "rational-series",
+  "role": "theorem",
+  "label": "networks:rational-series",
+  "depends_on": ["cube-atlas"],
+  "claim": "every finite current moment on a product forest is a convergent series of rational coefficients with an explicit rational tail bound B_K, so every requested width has a sufficient order",
+  "files": ["networks"],
+  "window": 80,
+  "all": ["Complete rational series", "product forest", "B_K", "tolerance"]
+ },
+ {
+  "id": "triangle-fork-controls",
+  "role": "example",
+  "label": "networks:fork-values",
+  "depends_on": ["rational-series", "sourced-elimination"],
+  "claim": "the triangle series sums to -1/2 with B_18 = 87/262144, and the three-loop fork has zero bare value but seven complete first-current spinors over 8640",
+  "files": ["networks"],
+  "window": 120,
+  "all": ["87\\}\\{262144", "bare integral vanishes", "8640"]
+ },
+ {
+  "id": "de-rham-finiteness",
+  "role": "citation",
+  "label": "periods:relative-presentation",
+  "depends_on": [],
+  "claim": "algebraic de Rham comparison (Grothendieck) on the smooth affine sector variety and its face intersections identifies the boundary-vanishing differential complex with relative cohomology; imported, not proved",
+  "files": ["periods"],
+  "window": 40,
+  "all": ["grothendieck1966", "de Rham", "smooth affine"]
+ },
+ {
+  "id": "gegenbauer-xspace",
+  "role": "citation",
+  "label": "periods:wheel-upper-proposition",
+  "depends_on": [],
+  "claim": "the angular step of the wheel reduction is the Gegenbauer x-space technique of Chetyrkin, Kataev and Tkachov",
+  "files": ["periods"],
+  "window": 40,
+  "all": ["Gegenbauer", "chetyrkin1980"]
+ },
+ {
+  "id": "integer-convergence",
+  "role": "proposition",
+  "label": "periods:integer-convergence",
+  "depends_on": [],
+  "claim": "on an ordered Hepp sector the Kirchhoff polynomial factors with a sector polynomial bounded below by one, and the scalar period converges exactly under the strict power-counting inequalities",
+  "files": ["periods"],
+  "window": 80,
+  "all": ["Greedy cotree factorization", "Integer convergence", "h\\(S\\)"]
+ },
+ {
+  "id": "finite-span",
+  "role": "theorem",
+  "label": "periods:finite-span",
+  "depends_on": ["integer-convergence", "relative-presentation"],
+  "claim": "for a fixed connected graph, all absolutely convergent normalized periods at all positive integer pole orders span a finite-dimensional rational space; the levels are nested by multiplication with the Kirchhoff polynomial and stabilize at an existential threshold",
+  "files": ["periods"],
+  "window": 60,
+  "all": ["finite dimensional", "stabiliz", "existential", "dimension-shift"]
+ },
+ {
+  "id": "relative-presentation",
+  "role": "lemma",
+  "label": "periods:relative-presentation",
+  "depends_on": ["integer-convergence", "de-rham-finiteness"],
+  "claim": "the top relative algebraic de Rham group of a sector is the quotient of A_sigma by the derivatives of x_i(1-x_i)A_sigma, finite dimensional by algebraic de Rham finiteness (external input)",
+  "files": ["periods"],
+  "window": 60,
+  "all": ["Relative presentation", "x_i\\(1-x_i\\)", "finite dimensional"]
+ },
+ {
+  "id": "wheel-upper",
+  "role": "proposition",
+  "label": "periods:wheel-upper-proposition",
+  "depends_on": ["integer-convergence", "gegenbauer-xspace"],
+  "claim": "every convergent positive-integer wheel monomial lies in Q plus the odd zeta values zeta(2j-1), 2<=j<=n-1, by the Gegenbauer x-space reduction",
+  "files": ["periods"],
+  "window": 60,
+  "all": ["Wheel upper inclusion", "zeta\\(2j-1\\)", "Gegenbauer"]
+ },
+ {
+  "id": "wheel-span",
+  "role": "theorem",
+  "label": "periods:wheel-span",
+  "depends_on": ["wheel-upper", "finite-span", "k4-direction"],
+  "claim": "for every n>=3 and integer q>=max(3,n-1) the full wheel scalar span equals Q plus sum_{j=2}^{n-1} Q zeta(2j-1); the threshold is sufficient and no arithmetic independence is assumed",
+  "files": ["periods"],
+  "window": 60,
+  "all": ["Complete wheel scalar span", "max\\(3,n-1\\)", "K_4"]
+ },
+ {
+  "id": "k4-direction",
+  "role": "lemma",
+  "label": "periods:k4-rational",
+  "depends_on": ["integer-convergence"],
+  "claim": "the six-power K_4 family has value R_q + 12((q-2)!)^2/(2q-2)! zeta(3) with R_q nonzero for every q>=3",
+  "files": ["periods"],
+  "window": 40,
+  "all": ["Uniform rational direction", "R_q\\\\ne0", "zeta\\(3\\)"]
+ },
+ {
+  "id": "classical-q2",
+  "role": "check",
+  "label": "periods:classical-level",
+  "depends_on": ["wheel-span"],
+  "claim": "at q=2 the wheel span reduces to Broadhurst's wheel period, and one and two dimension shifts reproduce binom(2n-2,n-1) zeta(2n-3)",
+  "files": ["periods"],
+  "window": 80,
+  "all": ["Feynman period", "broadhurst1985", "binom\\{2n-2\\}\\{n-1\\}"]
+ },
+ {
+  "id": "five-loop-polynomial",
+  "role": "theorem",
+  "label": "currents:complete",
+  "depends_on": ["sourced-elimination", "transfer-differentials", "finite-span"],
+  "claim": "for the five-loop quartic forest with free sources lambda_1, lambda_2, lambda_5, the bare kernel and all eleven first-current spinors are homogeneous source polynomials with coefficients in Q + Q zeta(3) + Q zeta(5), extending to degenerate frames",
+  "files": ["currents"],
+  "window": 60,
+  "all": ["Complete supported-source polynomial", "468", "1,334", "degenerate"]
+ },
+ {
+  "id": "five-loop-controls",
+  "role": "check",
+  "label": "currents:barezero",
+  "depends_on": ["five-loop-polynomial"],
+  "claim": "at lambda_5=0 the bare kernel vanishes identically while the current on edge 01 is nonzero; fresh and degenerate source assignments and the earlier physical-quartic value are reproduced",
+  "files": ["currents"],
+  "window": 120,
+  "all": ["K=0", "nonzero covariant polynomial", "3327759589"]
+ },
+ {
+  "id": "certificate-soundness",
+  "role": "proposition",
+  "label": "implementation:certificate",
+  "depends_on": ["relative-presentation"],
+  "claim": "a verified boundary-primitive identity on a cube with positive denominator implies the exact integral identity; a search failure proves neither a nonzero period nor independence",
+  "files": ["implementation"],
+  "window": 60,
+  "all": ["Soundness of a returned target certificate", "Fubini", "search failure"]
+ },
+ {
+  "id": "physical-assembly-open",
+  "role": "remark",
+  "label": "discussion:homogeneous",
+  "depends_on": ["five-loop-polynomial"],
+  "claim": "a rational differential can admit period-valued closed corrections, so rational supercharge kernels alone do not imply zeta cancellation in an assembled product",
+  "files": ["discussion"],
+  "window": 60,
+  "all": ["rational", "D z=0", "supercharge", "zeta"]
+ }
+]

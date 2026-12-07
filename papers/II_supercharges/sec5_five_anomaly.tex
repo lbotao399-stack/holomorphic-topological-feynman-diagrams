@@ -1,0 +1,113 @@
+\section{Five dimensions: the exact two-loop anomaly}\label{sec:two-loop}
+
+\subsection{Local contacts}
+\begin{lemma}[closure of $\Vht$ under contacts]\label{lem:contacts}
+For the flat heat kernel on $\RR\times\CC^2$ every total-collapse contact of vertices in $\Vht$, with arbitrary finite holomorphic derivatives, lies in $\Vht$. A contact of odd geometric loop number vanishes. A connected cubic graph contributes only if
+\begin{equation}\label{eq:contact-tight}
+2|E|=3|V|-4,\qquad |E|=3n+1,\qquad |V|=2n+2 ,
+\end{equation}
+and then it has four external fields.
+\end{lemma}
+\begin{proof}
+Integration by parts moves vertex derivatives to holomorphic derivatives on kernels and test fields: the decorated graphs of \cite[Props.~3.18, 3.21--3.23]{WW}, continuous on compactly supported test forms. A nonzero contact is supported on the diagonal and differentiates its test form only holomorphically. After extracting $|E|-1$ Schwinger differentials the spatial exterior degree is $3|E|-(|E|-1)=2|E|+1=3(|V|-1)$; these differentials are coordinate differences and saturate the relative real and antiholomorphic directions, leaving the diagonal pullback of the external exterior product, of arity $3|V|-2|E|=4$. Self-loops vanish. Reflection of the real relative coordinates multiplies the contact by $(-1)^n$.
+\end{proof}
+With $k_\tau,k_i,\bar k_i$ the real, holomorphic and antiholomorphic derivative counts of a contact of total order $w=n+\sum_{\rm vertices}k$, matching \eqref{eq:covariance} gives
+\begin{equation}\label{eq:contact-jet-weights}
+k_\tau+k_1+k_2+\bar k_1+\bar k_2=2w,\qquad k_1-\bar k_1=k_2-\bar k_2=w,\qquad\Rightarrow\ k_\tau=\bar k_1=\bar k_2=0,\ k_1=k_2=w .
+\end{equation}
+
+\subsection{The two theta integrals}
+At two loops the graphs are the theta graphs with path lengths $(1,3,3)$ and $(2,2,3)$; the four external fields sit at the bivalent vertices; $|\Aut|=4$ for both. Integrating the path Schwinger parameters at $(H,T)=(2,1)$ gives $\frac12\prod_P\Gamma(\frac72-n_P)/(\Gamma(\frac72)\prod_P(n_P-1)!)$ times the oriented determinant (Theorem~\ref{thm:theta-closed}):
+\begin{equation}\label{eq:theta-kernels}
+\begin{gathered}
+K_{133}=-\frac12\frac{\Gamma(\frac52)\Gamma(\frac12)^2}{4\Gamma(\frac72)}[p_0p_1][p_2p_3]=-\frac{\pi}{20}[p_0p_1][p_2p_3],\\
+K_{223}=\frac12\frac{\Gamma(\frac32)^2\Gamma(\frac12)}{2\Gamma(\frac72)}[p_0p_1][p_2p_3]=\frac{\pi}{30}[p_0p_1][p_2p_3].
+\end{gathered}
+\end{equation}
+
+\paragraph{Position-space normalization.} Heat kernel on edge $j$, $D^*K_{t_e}$ on the others, one trivalent vertex grounded, $\Lambda=B^{\mathsf T}\operatorname{diag}(1/t_e)B$, $\Kir(t)=\det(\Lambda)\prod_et_e$. Each propagator omits one of $d\tau,d\zb_1,d\zb_2$, and exactly two propagators omit each direction. For the two real omissions on edges $e,f$:
+\begin{equation}
+\Bigl\langle\frac{\tau_e}{2t_e}\frac{\tau_f}{2t_f}\Bigr\rangle=\frac{(B\Lambda^{-1}B^{\mathsf T})_{ef}}{2t_et_f};
+\end{equation}
+the mean of $\zb_e/t_e$ is four times the current on $e$; antiholomorphic covariances vanish. On the face $t_j=\varepsilon$ the coefficient is
+\begin{equation}\label{eq:marked-position}
+\frac{4^4}{2\cdot4^2(4\pi)^5}\,\frac{t_j[p_0p_1][p_2p_3]}{\Kir(t)^{7/2}}\begin{cases}+1,&(1,3,3),\\-1,&(2,2,3),\end{cases}
+\end{equation}
+as a polynomial identity on each of the seven faces of each graph: $4^4$ from the four means, $\frac12$ from the real covariance, $4^{-2}(4\pi)^{-5}$ from seven heat densities over five relative vertices. The seven minimum-time charts cover the positive projective domain as $\varepsilon/L\to0$; their sum integrates to $1/(1280\pi^4)$ and $-1/(1920\pi^4)$ times the momentum product. \ghkey{heat-contacts}{face identities and component signs}.
+
+$W_{133},W_{223}$: color contractions of the six cubic tensors with $\kappa^{-1}$ on the seven edges, including the external ordering sign;
+\begin{equation}\label{eq:theta-cochains}
+F_{133}=\alt\bigl([p_0p_1][p_2p_3]W_{133}\bigr),\qquad F_{223}=\alt\bigl([p_0p_1][p_2p_3]W_{223}\bigr).
+\end{equation}
+With $\nu=-U/(64\pi^5)$ and the automorphism factors,
+\begin{equation}\label{eq:o2}
+\boxed{\quad o_2=\frac{\pi\nu}{240}(-3F_{133}+2F_{223})=-\frac{U}{15360\pi^4}(-3F_{133}+2F_{223}).\quad}
+\end{equation}
+
+\begin{proposition}[real leading coupling]\label{prop:real-sign}
+With \eqref{eq:5d-edge} and the common ordering of the four external fields, $\epsilon U=1$.
+\end{proposition}
+\begin{proof}
+In the ordered basis $d\tau,d\zb_1,d\zb_2$ the coefficient $A_S$ of the monomial with direction set $S$ has parity $1-|S|$. Moving $A_T$ on the head past the tail form gives $(-1)^{|S|(1-|T|)}$; the ordered edge differences give $(-1)^{|T|}$ times the sorting sign of $S,T$. At each vertex retain the coefficient of the ordered three-form; left derivatives contract the coefficients in edge order. A surviving cubic has coefficient parity $3-3=0$, so moves past other vertices are even. Within pairs the signs cancel against the component covariance; within the external block they reproduce the external product. The parity of a pair on edge $e$ is its spatial degree $k_e$; only the heat edge has $k_e=1$. The external coefficient parity is $4-3=1$; moving it past the odd edge gives $-1$ on the tree and both thetas. The tree heat integral is one, each theta has one heat edge and six even propagators: $U/\epsilon=1$, and $\epsilon^2=1$. All surviving component assignments of the tree and both thetas are enumerated in \ghkey{heat-contacts}{contact replay}.
+\end{proof}
+
+\subsection{Color tensors for traceless matrices}
+For $\g=\fsl_N$, $\kappa=\tr$, with no condition on external matrices or momenta:
+\begin{align}
+W_{133}&=2\tr(X_0X_1X_2X_3)+(2+N^2)\tr(X_0X_1X_3X_2)-4\tr(X_0X_2X_1X_3)+(2+N^2)\tr(X_0X_2X_3X_1)\notag\\
+&\quad-4\tr(X_0X_3X_1X_2)+2\tr(X_0X_3X_2X_1)+6N\tr(X_0X_1)\tr(X_2X_3),\notag\\
+W_{223}&=-2\tr(X_0X_1X_2X_3)-2\tr(X_0X_1X_3X_2)+4\tr(X_0X_2X_1X_3)-2\tr(X_0X_2X_3X_1)\notag\\
+&\quad+4\tr(X_0X_3X_1X_2)-2\tr(X_0X_3X_2X_1)-4N\tr(X_0X_1)\tr(X_2X_3)\notag\\
+&\quad+2N\tr(X_0X_2)\tr(X_1X_3)+2N\tr(X_0X_3)\tr(X_1X_2).\label{eq:complete-theta-colors}
+\end{align}
+With $f(X_0,X_1,X_2)=\kappa(X_0,[X_1,X_2])$ and $\beta=d\bigl([p_0p_1]^2f\bigr)$, full alternation gives
+\begin{equation}\label{eq:sl-theta-boundary}
+F_{133}+F_{223}=2N^2\beta,\qquad o_2=\pi\nu\Bigl(\frac{F_{223}}{48}-\frac{N^2\beta}{40}\Bigr),\qquad [o_2]=-\frac{U}{3072\pi^4}[F_{223}].
+\end{equation}
+Write $F_{223}=F_0+NF_1$ with $F_0,F_1$ independent of $N$. In the formal $\fsl_N$ trace complex at bidegree $(2,2)$: $\dim C^3=3$, $\dim C^4=15$, $\rank d_3=3$, $\rank d_4=11$, $H^4_{(2,2)}=\CC[F_1]$, $[F_{223}]=N[F_1]=-[F_{133}]$; at fixed rank $(\dim C^4,Z^4,B^4,H^4)$ is $(5,2,2,0)$ for $\fsl_2$, $(14,4,3,1)$ for $\fsl_3$, $(15,4,3,1)$ for $\fsl_4,\fsl_5$, so $[F_{223}]\ne0$ exactly for $N\ge3$ (exact certificates in \ghkey{flagship}{the two-loop manuscript}).
+
+\subsection{A detector for every simple Lie algebra}
+Killing form. For an invariant four-cochain of momentum degree four take the coefficient of $[p_0p_1][p_0p_2]$; $\ell_{kk}$ is its contraction with $\kappa(X_0,X_1)\kappa(X_2,X_3)$ and $\ell_{ff}$ with $\kappa([X_0,X_1],[X_2,X_3])$. Then
+\begin{equation}\label{eq:detector}
+\ell_{kk}(\beta)=2\dim\g,\qquad \ell_{ff}(\beta)=\dim\g,\qquad \varpi=(\dim\g)\ell_{kk}-2(\dim\g)\ell_{ff},\qquad \varpi(\beta)=0 .
+\end{equation}
+An invariant exact cochain has an invariant primitive (complete reducibility for the adjoint group and $SL_2$); a cubic invariant primitive of degree four is $[p_0p_1]^2$ times an invariant alternating tensor, a multiple of $f$. So the invariant boundaries are $\CC\beta$ and $\varpi$ annihilates them. With $\Omega_{\mathrm{ad}}=\sum_b\operatorname{ad}(e_b)\otimes\operatorname{ad}(e^b)$, $P$ the exchange and $n_4=\Tr_{\g\otimes\g}(P\Omega_{\mathrm{ad}}^4)$, contraction of the theta networks gives
+\begin{equation}\label{eq:universal-detector}
+\begin{gathered}
+\ell_{kk}(F_{223})=-6\dim\g,\qquad \ell_{ff}(F_{223})=-8n_4,\\ \varpi(F_{223})=2\dim\g(8n_4-3\dim\g),\qquad \varpi(F_{133})=-\varpi(F_{223}).
+\end{gathered}
+\end{equation}
+On the pairings $(01)(23),(02)(13),(03)(12)$, $W_{223}$ has metric contractions $(-\dim\g/2,\dim\g/4,\dim\g/4)$ and bracket contractions $(0,n_4,n_4)$; alternation applies $(8,-4,-4)$ and $(0,-4,-4)$. In Vogel's parameters $(v_1,v_2,v_3)$, $t_V=v_1+v_2+v_3$ \cite{MSV}:
+\begin{equation}\label{eq:vogel-detector}
+\begin{gathered}
+n_4=\dim\g\Bigl[\frac{3t_V(v_1^2+v_2^2+v_3^2)-(v_1^3+v_2^3+v_3^3)}{16t_V^3}-\frac18\Bigr],\\
+8n_4-3\dim\g=-\frac{3\dim\g\,(t_V+v_1)(t_V+v_2)(t_V+v_3)}{2t_V^3}.
+\end{gathered}
+\end{equation}
+\begin{table}[H]\centering\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}lll@{\qquad}lll@{}}
+\toprule
+$\g$ & $(v_1,v_2,v_3)$ & $8n_4-3\dim\g$ & $\g$ & $(v_1,v_2,v_3)$ & $8n_4-3\dim\g$\\
+\midrule
+$\fsl_N$ & $(-2,2,N)$ & $-\dfrac{3(N^2-1)(N^2-4)}{N^2}$ & $G_2$ & $(-2,\frac{10}{3},\frac83)$ & $-\dfrac{385}{12}$\\
+$\fso_N$ & $(-2,4,N-4)$ & $-\dfrac{3N(N-1)(N-3)(N-4)(N+2)}{2(N-2)^3}$ & $F_4$ & $(-2,5,6)$ & $-\dfrac{12740}{81}$\\
+$\fsp_N$ & $(-2,1,\frac{N+4}{2})$ & $-\dfrac{3N(N-2)(N+1)(N+3)(N+4)}{2(N+2)^3}$ & $E_6$ & $(-2,6,8)$ & $-\dfrac{975}{4}$\\
+ & & & $E_7$ & $(-2,8,12)$ & $-\dfrac{34580}{81}$\\
+ & & & $E_8$ & $(-2,12,20)$ & $-\dfrac{12152}{15}$\\
+\bottomrule
+\end{tabular}
+\caption{The detector \eqref{eq:vogel-detector}. For $\fsp_N$, $N$ is the even dimension of the defining representation. The zeros in the simple families are $\fsl_2=\fso_3=\fsp_2$; $\fso_4$ is not simple.}\label{tab:vogel}
+\end{table}
+
+\begin{theorem}[nontriviality of the bare anomaly]\label{thm:bare-anomaly}
+The bare two-loop anomaly is a nonzero cohomology class for every complex simple $\g\ne\fsl_2$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:o2} and \eqref{eq:universal-detector},
+\begin{equation}
+\varpi(o_2)=\frac{\pi\nu}{24}\dim\g\,(8n_4-3\dim\g),
+\end{equation}
+nonzero by Table~\ref{tab:vogel}, while $\varpi$ vanishes on invariant boundaries. For $\fsl_2$ in Killing normalization $F_{133}=\frac72\beta$, $F_{223}=-3\beta$, and $o_2$ is exact. Rescaling $\kappa$ by $c$ multiplies each six-vertex, seven-edge theta by $c^{-1}$.
+\end{proof}
+Closedness of $o_2$ follows from the graph cochains or from the first unsolved coefficient of the regularized master equation, since the one-loop contact vanishes. \ghkey{lie-check}{Weyl sums and detector}, \ghkey{coeff-check}{Vogel substitutions}.
