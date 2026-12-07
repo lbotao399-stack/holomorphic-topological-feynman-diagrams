@@ -2,6 +2,8 @@
 
 On $\mathbb R^2\times\mathbb C$, let the first oriented line run along $(s,0)$ at $z_1$ and the second along $(t\cos\theta,t\sin\theta)$ at $z_2$, with $0<\theta<\pi$ and $z=z_1-z_2\ne0$. We compute the vacuum-normalized crossing at these geometric spectral parameters in the flat gauge of Costello, Witten and Yamazaki. The Wilson couplings are the ordinary path-ordered exponentials. A finite line counterterm translating a spectral parameter would translate the formulas too. [Source, §§3.6, 4 and eq. (8.26)](https://arxiv.org/pdf/1709.09993)
 
+At cubic order the two-vertex graph and the ordered exchanges have separate finite-angle integrations. Their sum gives the double trace. The determinant vertex fixes the complete crossing in the defining representation as a formal series. [Two-vertex integral and exchange probabilities](cubic-trace.md) · [Determinant and both color channels](fusion.md)
+
 ## One exchange, including topological Fourier momentum
 
 In eqs. (4.4)–(4.6) the component coupling the two tangents, with the color and $\hbar$ stripped, gives the measure
