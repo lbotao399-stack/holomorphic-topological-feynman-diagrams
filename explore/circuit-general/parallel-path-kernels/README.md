@@ -153,7 +153,7 @@ $$
 =-\frac{85189773383843180839784744315}{90168533857074962408335017130694444710658048}.
 $$
 
-More generally its bare source polynomial is alternating in $\lambda_4,\lambda_5,\lambda_6$. Each transposition exchanges three edge pairs. It is therefore divisible by all three pairwise differences. Generic values of this primitive-core polynomial remain open.
+More generally its bare source polynomial is alternating in $\lambda_4,\lambda_5,\lambda_6$. Each transposition exchanges three edge pairs. It is therefore divisible by all three pairwise differences. The [complete physical polynomial](../subdivided-bipartite/README.md) evaluates both channels at arbitrary balanced sources.
 
 ## Exact checks
 

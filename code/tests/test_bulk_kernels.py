@@ -30,6 +30,20 @@ def pi_bounds(terms=24):
 
 
 class BulkKernelChecks(unittest.TestCase):
+    def test_subdivided_bipartite_source_polynomial(self):
+        core = [(i, j) for i in range(3) for j in range(3, 7)]
+        graph = Graph(8, [(0, 7), (7, 3), *core[1:]])
+        sources = [[x] for x in (-4, 1, 0, 2, -1, 0, 1, 1)]
+        expected = {"sqrtpi^6": Fraction(-8329369, 5613300), "sqrtpi^10": Fraction(6929, 46200)}
+        self.assertEqual(evaluate_bulk(graph, sources[:-1], T=1).coefficients, expected)
+        permutation = [7, 4, 3, 2, 1, 0, 5, 6]
+        relabeled = graph.relabel(permutation).reverse_edges({0, 3})
+        relabeled = relabeled.permute_edges([1, 0, *range(2, 13)])
+        moved = {new: sources[old] for old, new in enumerate(permutation)}
+        value = evaluate_bulk(relabeled, moved, T=1)
+        self.assertEqual(value.evidence["core"], "K34")
+        self.assertEqual(value.coefficients, {k: -v for k, v in expected.items()})
+
     def test_repeated_and_mixed_dipole_currents(self):
         graph, _ = theta(1, 2, 2)
         strength = Fraction(-3, 2)

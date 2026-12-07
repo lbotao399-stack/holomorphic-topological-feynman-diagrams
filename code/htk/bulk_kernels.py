@@ -74,14 +74,22 @@ class _BulkPeriodWorker(_PeriodWorker):
 
 
 def _saved_source_polynomial(graph, sources, word, H, T):
-    if (H, T, graph.nv, graph.ne) != (1, 1, 6, 9) or len(word) > 1:
+    if (H, T) != (1, 1):
+        return None
+    directory = Path(__file__).resolve().parents[2] / "explore/circuit-general"
+    if (graph.nv, graph.ne) == (6, 9) and len(word) <= 1:
+        banks = [(name, directory / "topological-completion" / (name+"_complete_polynomials.json"))
+                 for name in ("prism", "K33")]
+    elif (graph.nv, graph.ne) == (8, 13) and not word:
+        if sorted(graph.degree(v) for v in range(8)) != [2,3,3,3,3,4,4,4]:
+            return None
+        banks = [("K34", directory / "subdivided-bipartite" / "bare.json")]
+    else:
         return None
     import networkx as nx
     if len(set(tuple(sorted(e)) for e in graph.edges)) != graph.ne:
         return None
-    root = Path(__file__).resolve().parents[2]
-    for name in ("prism", "K33"):
-        path = root / "explore/circuit-general/topological-completion" / (name+"_complete_polynomials.json")
+    for name, path in banks:
         if not path.exists():
             continue
         data = json.loads(path.read_text())
@@ -94,7 +102,7 @@ def _saved_source_polynomial(graph, sources, word, H, T):
         edge_map = [indices[tuple(sorted((mapping[a], mapping[b])))] for a, b in graph.edges]
         orientation = (-1)**sum(a > b for i, a in enumerate(edge_map) for b in edge_map[i+1:])
         full = [row[0] for row in sources] + [-sum(row[0] for row in sources)]
-        canonical_source = [Fraction(0)]*6
+        canonical_source = [Fraction(0)]*graph.nv
         for old, new in mapping.items():
             canonical_source[new] = full[old]
         output = 0
@@ -104,9 +112,15 @@ def _saved_source_polynomial(graph, sources, word, H, T):
             a, b = graph.edges[edge]
             if (mapping[a], mapping[b]) != canonical[edge_map[edge]]:
                 orientation *= -1
+        if name == "K34":
+            rows = data["bare_polynomial"]
+            independent = [canonical_source[i] for i in data["source_vertices"]]
+        else:
+            rows = data["bare_and_all_nine_current_polynomials"][output]
+            independent = canonical_source[:-1]
         coefficients = {}
-        for exponent, label, scalar in data["bare_and_all_nine_current_polynomials"][output]:
-            coefficient = orientation*Fraction(scalar)*prod(x**p for x, p in zip(canonical_source[:5], exponent))
+        for exponent, label, scalar in rows:
+            coefficient = orientation*Fraction(scalar)*prod(x**p for x, p in zip(independent, exponent))
             coefficients[label] = coefficients.get(label, Fraction(0)) + coefficient
         return _value(coefficients, "complete source polynomial", core=name,
                       all_original_sources_retained=True, all_original_current_slots_retained=True)
@@ -224,9 +238,6 @@ def evaluate_bulk(graph, sources=None, *, H=None, T=0, word=(), route="auto",
     reduced_word, factor = word, Fraction(1)
     dipole_evidence = {}
     if route == "auto":
-        saved = _saved_source_polynomial(graph, lam, word, H, T)
-        if saved is not None:
-            return saved
         if H == T == 1 and graph.loops >= 6:
             sources = [row[0] for row in lam]
             sources.append(-sum(sources))
@@ -248,6 +259,9 @@ def evaluate_bulk(graph, sources=None, *, H=None, T=0, word=(), route="auto",
                     return _value(coefficients, "integrated parallel paths",
                                   paths=paths.paths, parent_loops=paths.parent.loops,
                                   parent_integrals=calls, original_current_slots=word)
+        saved = _saved_source_polynomial(graph, lam, word, H, T)
+        if saved is not None:
+            return saved
         if T == 0:
             reduced_word, factor = _dipole_word(graph, lam, word)
             if reduced_word != word:
