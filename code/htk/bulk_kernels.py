@@ -9,7 +9,7 @@ routes.  Zero topological source is required; defects are outside this API.
 from collections import Counter
 from dataclasses import dataclass
 from fractions import Fraction
-from math import factorial, prod
+from math import comb, factorial, prod
 from pathlib import Path
 from types import MappingProxyType, SimpleNamespace
 import json
@@ -165,6 +165,31 @@ def _check_admissible(graph, dimension):
     return True
 
 
+def _dipole_word(graph, lam, word):
+    """Integrate repeated marks in an edge's own dipole source component."""
+    if not word:
+        return word, Fraction(1)
+    full = [*lam, [-sum(column) for column in zip(*lam)]]
+    dimension = len(lam[0])
+    counts = Counter(word)
+    for (edge, component), count in counts.most_common():
+        tail, head = graph.edges[edge]
+        strength = full[tail][component]
+        if not strength or any(row[component] != strength * (int(v == tail) - int(v == head))
+                               for v, row in enumerate(full)):
+            continue
+        if any(e != edge and j != component for e, j in counts):
+            continue
+        reduced = tuple(slot for slot in word if slot != (edge, component))
+        direct = sum(e == edge for e, _ in reduced)
+        # Other direct components transform with c/D, and dipole currents
+        # on other edges with 1/D, where D=1+(c-1)y_e/strength.
+        top = comb(dimension + direct + count - 1, count)
+        bottom = comb(graph.loops + dimension + len(word) - 1, count)
+        return reduced, strength**count * Fraction(top, bottom)
+    return word, Fraction(1)
+
+
 def evaluate_bulk(graph, sources=None, *, H=None, T=0, word=(), route="auto",
                   period_timeout=180, polynomial_options=None, series_options=None):
     """Evaluate the full bulk kernel or an original holomorphic-current word.
@@ -196,6 +221,8 @@ def evaluate_bulk(graph, sources=None, *, H=None, T=0, word=(), route="auto",
     if T >= 2 or (T == 1 and graph.loops % 2):
         return _value({}, "exact bulk vanishing", reason="rho squared" if T >= 2 else "odd Gaussian moment",
                       original_current_slots=word, zero_topological_momentum=True)
+    reduced_word, factor = word, Fraction(1)
+    dipole_evidence = {}
     if route == "auto":
         saved = _saved_source_polynomial(graph, lam, word, H, T)
         if saved is not None:
@@ -221,23 +248,30 @@ def evaluate_bulk(graph, sources=None, *, H=None, T=0, word=(), route="auto",
                     return _value(coefficients, "integrated parallel paths",
                                   paths=paths.paths, parent_loops=paths.parent.loops,
                                   parent_integrals=calls, original_current_slots=word)
+        if T == 0:
+            reduced_word, factor = _dipole_word(graph, lam, word)
+            if reduced_word != word:
+                dipole_evidence = dict(original_current_slots=word, reduced_word=reduced_word,
+                                       dipole_moment_factor=factor)
         try:
             reduction = sp_reduce(graph, D=H+T)
         except NotSeriesParallel:
             reduction = None
         if reduction is not None:
-            result = reduction.integrate(lam, T=T, powers=dict(Counter(word)), check=2)
+            result = reduction.integrate(lam, T=T, powers=dict(Counter(reduced_word)), check=2)
             if isinstance(result, PiNumber):
-                coefficients = {"1" if not k else "pi^%d" % k: v for k, v in result.c.items()}
+                coefficients = {"1" if not k else "pi^%d" % k: factor * v for k, v in result.c.items()}
             else:
-                coefficients = {"1": rational(result)}
+                coefficients = {"1": factor * rational(result)}
             return _value(coefficients, "series-parallel", independent_density_controls=2,
-                          all_original_current_slots_retained=True)
+                          all_original_current_slots_retained=True, **dipole_evidence)
     density = BulkPolynomial(graph, lam, H=H, T=T, **(polynomial_options or {}))
     if not density.numerator:
         return _value({}, "exact zero polynomial", complete_polynomial_circuit_identities=True)
     density.check_at(tuple(Fraction(e+2, e+1) for e in range(graph.ne)))
-    edges, coefficients, power, chains = _scalar_components(density, word)
+    edges, coefficients, power, chains = _scalar_components(density, reduced_word)
+    if factor != 1:
+        coefficients = {powers: factor * value for powers, value in coefficients.items()}
     if not coefficients:
         return _value({}, "exact series-fibre cancellation", complete_original_current_word=word)
     if any(a == b for a, b in edges):
@@ -253,7 +287,8 @@ def evaluate_bulk(graph, sources=None, *, H=None, T=0, word=(), route="auto",
         try:
             value, stats = worker.integrate(edges, str(power), coefficients)
             return _value(value, "exact scalar periods", **stats,
-                          full_graph_density_control=True, all_source_fibres_integrated=True)
+                          full_graph_density_control=True, all_source_fibres_integrated=True,
+                          **dipole_evidence)
         except (MissingForestPeriod, ForestPeriodBudgetExceeded) as error:
             reason = str(error)
         finally:

@@ -10,6 +10,8 @@ In two holomorphic dimensions, the admissible six-loop graphs with $K_5$ core su
 
 The [manifest](weights.json) gives each column's positive denominator, hash, node constraints and chain lengths. The three [earlier exact values](../series-fibres/CORE_RESULTS.md) provide independent checks at a single source assignment. The new coefficients are independent of every source.
 
+The [higher-current calculation](dipole.md) integrates finite words at arbitrary balanced sources and proves the sharp period span at each order on each shape. For an edge driven by a dipole in one source component, rescaling its conductance gives every repeated moment as a rational multiple of the bare integral. Three complete second moments have separate monomial integrations.
+
 ## Reading the polynomial
 
 Order the ten core edges lexicographically on vertices $0,1,2,3,4$. Assign vertices $5,6,7$ to the three subdivided edges in that order. Orient each path from smaller to larger core vertex and list its segments in traversal order. This gives 13 original edges. For the index $h$ of a stored coefficient, read nine digits $h_j$ between zero and five. Their sum is at most 15. Retain the rows obeying every subset bound in `node_constraints`, in increasing order of $\sum_{\substack{0\le j<9\\\mathrm{digit\ positions}}}6^j h_j$. The conductance of core edge $01$ is one and those of the remaining edges in order are $1+h_j$. There are 683,834 such nodes.

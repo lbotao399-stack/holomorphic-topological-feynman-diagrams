@@ -4,7 +4,7 @@ from fractions import Fraction
 import gzip
 from hashlib import sha256
 import json
-from math import lcm
+from math import comb, lcm
 from pathlib import Path
 
 import numpy as np
@@ -95,8 +95,27 @@ def main():
     parser.add_argument("shape", choices=FAMILY)
     parser.add_argument("sources", type=Path, help="JSON array of eight balanced two-component sources.")
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--dipole", nargs=3, type=int, metavar=("EDGE", "COMPONENT", "ORDER"),
+                        help="Integrate a power of the original edge current in its dipole component.")
     args = parser.parse_args()
-    print(json.dumps(evaluate(args.shape, json.loads(args.sources.read_text()), args.threads), indent=2))
+    sources = rational_sources(json.loads(args.sources.read_text()))
+    if args.dipole is not None:
+        edge, component, order = args.dipole
+        graph = graph_for(FAMILY[args.shape][0])
+        if edge not in range(graph.ne) or component not in (0, 1) or order < 0:
+            parser.error("Expected an original edge, a zero-based source component and a nonnegative order.")
+        tail, head = graph.edges[edge]
+        strength = sources[tail][component]
+        if any(r[component] != strength*(int(i == tail)-int(i == head)) for i, r in enumerate(sources)):
+            parser.error("The selected component must have opposite sources at the two ends of the edge only.")
+    bare = evaluate(args.shape, sources, args.threads)
+    if args.dipole is None:
+        print(json.dumps(bare, indent=2))
+    else:
+        factor = strength**order * Fraction(order+1, comb(order+7, 7))
+        channels = {key: str(factor*Fraction(value)) for key, value in bare["channels"].items()}
+        print(json.dumps(dict(channels=channels, edge=edge, component=component, order=order,
+                              factor=str(factor), bare=bare), indent=2))
 
 
 if __name__ == "__main__":

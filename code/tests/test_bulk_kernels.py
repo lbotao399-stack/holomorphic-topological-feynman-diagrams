@@ -1,4 +1,5 @@
 """Exact controls for the general bulk dispatcher and half-integer series."""
+from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 from math import prod
@@ -29,6 +30,30 @@ def pi_bounds(terms=24):
 
 
 class BulkKernelChecks(unittest.TestCase):
+    def test_repeated_and_mixed_dipole_currents(self):
+        graph, _ = theta(1, 2, 2)
+        strength = Fraction(-3, 2)
+        sources = [[strength, 2], [0, -1], [0, 3], [-strength, -4]]
+        reduction = sp_reduce(graph, D=2)
+        for marks in (((0, 0),)*4, ((0, 0),)*3 + ((0, 1), (1, 0)), ((0, 0), (1, 1))):
+            result = evaluate_bulk(graph, sources, word=marks)
+            direct = reduction.integrate(sources[:-1], powers=dict(Counter(marks)))
+            self.assertEqual(dict(result.coefficients), {"1": direct})
+            self.assertEqual("dipole_moment_factor" in result.evidence, (1, 1) not in marks)
+        high = evaluate_bulk(graph, sources, word=((0, 0),)*100)
+        self.assertEqual(high.evidence["reduced_word"], ())
+        self.assertEqual(high.evidence["dipole_moment_factor"], strength**100 * Fraction(6, 102*103))
+
+    def test_dipole_on_non_series_parallel_graph(self):
+        graph = Graph(5, [(0,4), (4,1), (0,2), (0,3), (1,2), (1,3), (2,3)])
+        sources = [[1,2], [0,-1], [-1,3], [0,-6], [0,2]]
+        marks = ((2, 0), (2, 0))
+        reduced = evaluate_bulk(graph, sources, word=marks)
+        direct = evaluate_bulk(graph, sources, word=marks, route="periods")
+        self.assertEqual(dict(direct.coefficients), {"1": Fraction(-107, 1440)})
+        self.assertEqual(reduced.coefficients, direct.coefficients)
+        self.assertEqual(reduced.evidence["dipole_moment_factor"], Fraction(1, 5))
+
     def test_half_integer_series_encloses_pi_with_a_narrow_rational_interval(self):
         density = BulkPolynomial(banana(3), [[]], H=0, T=1)
         series = ExactBulkSeries(density)
