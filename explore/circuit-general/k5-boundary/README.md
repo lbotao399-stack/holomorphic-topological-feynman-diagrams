@@ -1,6 +1,6 @@
 # Boundary integrals for the complete five-vertex graph
 
-Every strictly convergent positive-integer scalar period $I_q(K_5;\alpha)$ reduces to two cuts of the triangular prism. The rational coefficient of each cut has at most a simple pole at every dimension. The complete result is a finite rational combination of multiple zeta values at every integer $q$. The sharper span $\mathbb Q+\mathbb Q\zeta(3)+\mathbb Q\zeta(5)$ is verified for the individual values tabulated below. Its unrestricted proof is open.
+Every strictly convergent positive-integer scalar period $I_q(K_5;\alpha)$ reduces to two cuts of the triangular prism. The rational coefficient of each cut has at most a simple pole at every dimension. The complete result is a finite rational combination of multiple zeta values at every integer $q$. Lowering the dimension before deleting the first edge gives the [unrestricted three-constant theorem](four_dimensions.md). The scalar span is exactly $\mathbb Q+\mathbb Q\zeta(3)+\mathbb Q\zeta(5)$ at every integer $q\ge4$.
 
 ## Removing the first edge
 

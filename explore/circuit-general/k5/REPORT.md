@@ -178,7 +178,7 @@ No masters remain for q ≥ 4, so no two-variable method was needed. Gegenbauer,
 - Every-4th-row subsampling at q=7 lost one rank; the full rows closed it (`fix_rows.py`) [chk].
 - The Python sparse elimination at q=6 was too slow and was killed; it was replaced by C. The mpmath quadrature for κ₅ was too slow and was replaced by exact G-functions.
 - Modes A and B at q=8 were not run (about 1.3 h per mode) [open].
-- The origin of the extra input relation in §3 is [open], as is closure for q ≥ 9.
+- The [uniform derivation](../k5-uniform/DERIVATION.md) identifies the extra input in §3. The [four-dimensional reduction](../k5-boundary/four_dimensions.md) proves the three-constant scalar span at all integer levels from four. Completeness of the specific (X), (DS) relation system at all levels remains open.
 - (L) syzygies, planar duality and (Y) to K33+e were not used; they were not needed.
 - The D=2, n=6 kernel was not evaluated (§8).
 - Nothing was committed or installed, and no existing files were edited.

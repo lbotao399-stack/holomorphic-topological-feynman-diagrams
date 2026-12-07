@@ -3,7 +3,7 @@
 Updated 27 November 2026. Scope: the product-forest and scalar-core work in
 this repository, not its separate physical-theory and holography projects.
 
-The repository's [100-point rubric](../../SCORE.md) now records **75 / 100**.
+The 27 November snapshot of the [100-point rubric](../../SCORE.md) recorded **75 / 100**.
 The accepted changes from 69.5 are C3, 3.5 to 4, for uniform integer-pole
 period statements, and D2, 0 to 5, for the complete methods draft. The
 [acceptance audit](../../notes/methods-paper/ACCEPTANCE.md) and
@@ -25,6 +25,7 @@ pipeline in [PLAN.md](../../PLAN.md) continue to govern the calculations.
 | Explicit all-loop wheel scalar span | Every $n\ge3$, every integer $q\ge\max(3,n-1)$, full convergent scalar span exactly $\mathbb Q+\sum_{j=2}^{n-1}\mathbb Q\zeta(2j-1)$ | [Constructive wheel proof and exact certificate](core-period-closure/README.md) |
 | Complete relative target certificates | General relation generator and bounded exact search; every successful specified target carries all boundary primitives; no numerical master independence claim | [Production engine and independent certificate replay](core-sector-reduction/README.md) |
 | Complete methods draft | 35-page manuscript and 13-page complete coefficient supplement; normalization, derivations, exact controls, provenance, reproducible build and final internal review | [Methods paper and replay](../../notes/methods-paper/README.md) |
+| Integer scalar periods of the prism, $K_{3,3}$ and $K_5$ | Every convergent positive-integer power assignment lies in $\mathbb Q+\mathbb Q\zeta(3)+\mathbb Q\zeta(5)$. Equality of spans holds from levels 3, 4 and 4 respectively | [Four-dimensional reduction and exact replays](k5-boundary/four_dimensions.md) |
 | Six-loop $K_5$ bare examples | All three recorded admissible subdivision shapes at specified balanced source assignments; complete core integration | [Complete reciprocal reconstructions](series-fibres/CORE_RESULTS.md) |
 
 The stabilization theorem uses fixed relative cohomology and the complete
@@ -40,7 +41,6 @@ span a proper subspace of the full scalar space.
 | Extend the new full supported-source first-current result to other irreducible forests | Complete covariant tensor, all original edges and free spinor indices, every source coefficient, explicit degenerate-source extension, independent fresh-source checks for each additional family |
 | Current insertion on the existing `forest-finite-jets` topology | Its suppressed core is $K_{3,3}$ plus an edge, not $K_5$ minus an edge; the first-current level-eight scalar family needs a complete new reduction or witness |
 | Numerical stable basis of a general core | An explicit spanning proof or completed relative-cohomology calculation; finite tables or a rank plateau do not certify saturation |
-| Prism, $K_{3,3}$ and $K_5$ three-zeta closure at all integer powers | Uniform reduction to the stated constants, including boundary values and exceptional powers; the general finite-span theorem alone does not close this gate |
 | Scalable execution on large cores | Complete target identities with declared memory/time bounds and reproducible nonzero higher-loop targets; no residual dropped at a resource limit |
 | Additional interacting products | Every Wick/color/coupling contribution in the stated theory and input family, followed by a complete independent contraction check |
 | General $T=1$ current/contact transfer | Full topological contact terms and convergence control; no inference from the purely holomorphic integer-power theorem |
