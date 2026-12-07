@@ -34,7 +34,7 @@ __all__ = ['ForestReduction', 'ForestCurrentTensor', 'ForestReductionBudgetExcee
 
 _ROOT = Path(__file__).resolve().parents[2]
 _CERTIFICATE = 'explore/circuit-general/forest-finite-jets/source_certificate.json'
-_CERTIFICATE_SHA256 = 'cca48d6331144f7604fda126240100d464e5034ff01ba16f133fb4d735232b55'
+_CERTIFICATE_SHA256 = '1d520e095b86d3422da03ba711ce63229b0f86bd826b6e1a37b1c0f1d4034364'
 _CERTIFICATE_CACHE = None
 
 
