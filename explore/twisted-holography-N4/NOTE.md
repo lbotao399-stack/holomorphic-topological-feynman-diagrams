@@ -188,7 +188,7 @@ $$\lim_{k\to\infty}H_\bullet\big(\mathfrak{gl}'_{k|k}[A^!]\,\big|\,\mathfrak b_{
 - [drv, chk to level 11] $E_r^{U(N)}=E_r^{SU(N)}\otimes\mathrm{Sym}(V_1)$ and $d_r^{U(N)}=d_r^{SU(N)}\otimes1$.
 - Limits:
   - $k=1$ fails from level 16: a spurious ghost-number $-3$ class in $(8,0,0;0,0)$.
-  - The level-24 $SU(2)$ threshold has a [preimage at every $k\ge1$](finiteN_k2/threshold/README.md). The index onset estimates below concern sector-wide excess. The brane preimages of P39, X40 and $\mathcal O_1$ remain open.
+  - The level-24 $SU(2)$ threshold has a [preimage at every $k\ge1$](finiteN_k2/threshold/README.md). The index onset estimates below concern sector-wide excess. The [stable-flavour construction](finiteN_k2/stable-lift/README.md) gives preimages of $O_1$, P39 and X40 for $k\ge18,18,19$, respectively, by their total charge bounds. The smallest possible flavour numbers for these classes remain open.
 - [drv] Criterion in BG language: a class is fortuitous iff every representative needs an antifield ($u,\bar u$) tail, i.e. it closes only through $\Delta_{BV}$.
 
 **Finite $N$ at $k=2$** (`finiteN_k2/REPORT.txt`; tools `bg_fast`, `bg_sizes`, `native/bgk.cpp`; ranks mod $p=2^{31}-1$ and $p'=2^{31}-19$).
