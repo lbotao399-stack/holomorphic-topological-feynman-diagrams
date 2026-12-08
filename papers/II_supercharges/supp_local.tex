@@ -1,8 +1,6 @@
 \section{Local cohomology}\label{supp:local}
 
 Proof of Theorem~\ref{thm:local-cohomology}: item (1) is (A1), (A3); item (2) is (B1), (B2); item (3) is Theorem~\ref{supp:thm-C}.
-ef{thm:local-cohomology}: item (1) is (A1), (A3); item (2) is (B1), (B2); item (3) is Theorem~
-ef{supp:thm-C}.
 
 \subsection{Jets, translation invariants, weights}\label{supp:jets}
 
@@ -99,3 +97,60 @@ T_\lambda:=\int d\tau\,d^2z\,d^2\zb\,\lambda(A_\tau)=\psi_{\{\tau\}}(\lambda(c))
 Hence the identification ``translation-invariant local functionals of ghost number $g$ $\leftrightarrow$ $H^{g+3}(\Cg)$'' fails without the $\eta$-conditions (Theorem~\ref{supp:thm-A}: $H^g(V)=H^{g+3}\oplus3H^{g+2}\oplus3H^{g+1}\oplus H^g$ of $\Cg$), and ghost-number-$0$ classes of arity $1$ ($T_\lambda$) and $2$ ($G_\epsilon$) exist in $V$.
 \end{proposition}
 \par\noindent Certificate C29 of \ghkey{flagship}{\texttt{flagship.tex}}.\par
+
+\subsection{Arbitrary translation-invariant counterterms}\label{supp:arbitrary}
+$\Gamma_0=\{(r,ru_1,ru_2):r>0,|u_i|=1\}\subset\Gamma$, $\det:=r^2u_1u_2$. By \eqref{supp:eq-weights} a monomial of weight $w$ and bidegree $(a,b)$ has $\Gamma_0$-character
+\begin{equation}\label{supp:eq-gamma0}
+\chi_{w,(a,b)}=r^{\,w_\tau+w_{\bar1}+w_{\bar2}+a+b-2}\,u_1^{\,a-1-w_{\bar1}}u_2^{\,b-1-w_{\bar2}},\qquad
+\delta(w):=w_\tau+2w_{\bar1}+2w_{\bar2},
+\end{equation}
+$\delta$ = (exponent of $r$) $-$ (exponent of $u_1$) $-$ (exponent of $u_2$). $V^{[\chi]}$: the $\chi$-isotypic part of $V$.
+
+\begin{lemma}[$\Gamma_0$-sectors]\label{supp:lem-sectors}
+\begin{enumerate}[label=(\roman*)]
+\item $V=\bigoplus_\chi V^{[\chi]}$ as complexes; $\{V^{[\chi]},V^{[\chi']}\}\subset V^{[\chi\chi'\det]}$; $\delta$ is additive under $\{\,,\}$.
+\item $V^{[\det^{n-1}]}=\bigoplus_{\delta(w)=0}V_{w,(n+w_{\bar1},\,n+w_{\bar2})}$ and $H(V^{[\det^{n-1}]})=\psi_UH(\Cg)_{(n,n)}$.
+\item $\delta(-1_{U\smallsetminus S})=-[\tau\notin S]-2[\bar1\notin S]-2[\bar2\notin S]$; $\psi_S(\phi)$ has $\delta=0$ iff $S=U$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) P7 restricted to $\Gamma_0$; $\omega(\gamma^*a,\gamma^*b)=(l_1l_2)^{-1}\omega(a,b)$ and $l_1l_2=\det$ on $\Gamma_0$, one contraction per bracket. (ii) $\chi_{w,(a,b)}=\det^{n-1}$ iff $a=n+w_{\bar1}$, $b=n+w_{\bar2}$, $\delta(w)=0$. By (A2) only $w\in\{0,-1\}^3$ carry cohomology, and $\delta(w)=0$ on $\{0,-1\}^3$ only at $w=0$; $H(V_{0,(n,n)})=\psi_UH(\Cg)_{(n,n)}$. (iii) $\psi_S(\phi)$ has $w=-1_{U\smallsetminus S}$. Enumeration: \ghlink{explore/five-d-cs-costello/locality_check.py}{\texttt{locality\_check.py}}.
+\end{proof}
+
+\begin{lemma}[evaluation]\label{supp:lem-ev}
+$k$: number of derivatives $\partial_\tau,\partial_{\zb_1},\partial_{\zb_2}$ of a monomial; $V_0^{(k)}$ the span of the weight-$0$ monomials with $k$ such derivatives.
+\begin{enumerate}[label=(\roman*)]
+\item $V_0=\bigoplus_kV_0^{(k)}$, $V_0^{(0)}=\Vht$.
+\item $\mathrm{ev}:=\psi_U^{-1}\circ\mathrm{pr}_0:V_0\to\Cg$ is a chain map, $\mathrm{ev}\circ\psi_U=\mathrm{id}$.
+\item For closed $X\in V_0$: $[X]=\psi_U[\mathrm{ev}\,X]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $D_v$ ($v\in U$) raises $k$ by one, $D_{z_i}$ preserves it: the relations $\sum_uD_uM$ are $k$-homogeneous. A weight-$0$ monomial with $k=0$ has each $v\in U$ in exactly one $T_j$: it is $\int d^2z\wedge\Phi(A)$ at full wedge, i.e.\ $\psi_U(\phi)$ (B1). (ii) $Q=Q_D+Q_{\rm CE}$, $Q_Dc_{T,\alpha}=\partial^\alpha(d_LA)_T=\sum_{v\in T}\pm c_{T-v,\alpha+e_v}$ raises $k$ by one, $Q_{\rm CE}$ preserves $k$: $\mathrm{pr}_0Q=Q_{\rm CE}\,\mathrm{pr}_0$. $Q\psi_U=\psi_Ud$ (B2) and $Q_D\psi_U(\phi)\in\sum_vD_vM$ (P6) give $Q_{\rm CE}\psi_U=\psi_Ud$. (iii) $[X]=\psi_U[x]$ by (A2); $[\mathrm{ev}X]=\mathrm{ev}_*\psi_U[x]=[x]$.
+\end{proof}
+
+\begin{lemma}[sectors of the local obstruction]\label{supp:lem-obstruction-sector}
+Let $I=I_0+\sum_{k\ge1}\hbar^kI_k$, $I_k\in V^0$ arbitrary. Attach a formal parameter $s_{k,\chi}$ to each component $I_k^{[\chi]}$. The order-$\hbar^n$ local obstruction is $O_n=\sum_ms^mO_{n,m}$ with
+\begin{equation}
+O_{n,m}\in V^{[\chi_{n,m}]},\qquad \chi_{n,m}=\det^{\,n-1}\prod_{k,\chi}\bigl(\chi\det^{1-k}\bigr)^{m_{k,\chi}} .
+\end{equation}
+In particular $s^m$ with $\chi_{n,m}=\det^{n-1}$ requires $\prod(\chi\det^{1-k})^{m_{k,\chi}}=1$.
+\end{lemma}
+\begin{proof}
+A connected graph with vertices $I_{k_v}^{[\chi_v]}$, $E$ edges and $L$ loops, $\sum_vk_v+L=n$, $E-|V|=L-1$: by \eqref{eq:covariance} its regulated value satisfies $W_{r^2\varepsilon}^{r^2L'}(\phi_{r,u}^*A)=\prod_v\chi_v\det^{E}\,W_\varepsilon^{L'}(A)$, and $\prod_v\chi_v\det^E=\chi_{n,m}$ ($s_0$ has $\chi=\det^{-1}$; check L3). The counterterms of the coefficient of $s^m\hbar^n$ are fixed by the singular part of the same coefficient, and the limit $O_{n,m}=\lim_{L'\to0}O_{n,m}[L']$ is local. Covariance gives $\phi_{r,u}^*O_{n,m}=\chi_{n,m}(O_{n,m}+\log r\,Y)$ with $Y$ local, the $\log r$ term from logarithmic counterterms. $\Gamma_0$ acts diagonalizably on $V$ (P7); comparing isotypic components, $O_{n,m}\in V^{[\chi_{n,m}]}$ and $Y=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local-no-go}]
+\emph{Order $\hbar$.} The bare one-loop contact vanishes ($h_1$ odd, \cite[Prop.~3.23]{WW}): $QI_1=0$.
+\emph{Reduction of $I_1$.} By (i) of Lemma~\ref{supp:lem-sectors} and P7 each component $I_1^{w,(a,b)}$ is closed; by (A2), (A3) it is $\psi_S(\phi)+QK$ with $w=-1_{U\smallsetminus S}$, or exact. Proposition~\ref{prop:uniform-cubic}, Lemma~\ref{lem:f-channel}: $H^3(\Cg)=\CC[s_0]$, bidegree $(0,0)$. Quantizations whose order-$\hbar$ terms differ by a $Q$-exact local functional are homotopic and have the same order-$\hbar^2$ obstruction class \cite[§§12--13]{CostelloBV}. Hence $I_1=c\,\psi_U(s_0)+\sum_{S\ne U}\psi_S(\phi_S)$ without loss.
+\emph{Order $\hbar^2$, sector $\det^1$.} Characters: $\chi(\psi_U(s_0))=\det^{-1}$; $\delta(\psi_S\phi)<0$ for $S\ne U$ (Lemma~\ref{supp:lem-sectors}(iii)), and $\delta$ is additive over vertices. With Lemma~\ref{supp:lem-obstruction-sector}: a one-loop graph with one $I_1$-vertex $\psi_S(\phi_{(a,b)})$ lies in $\det^1$ iff $S=U$, $(a,b)=(1,1)$; a tree $\{\psi_S\phi_{(a,b)},\psi_{S'}\phi'_{(a',b')}\}$ lies in $\det^1$ iff $S=S'=U$, $(a+a',b+b')=(2,2)$ (checks L1, L2). Neither occurs. The $\det^1$-component of the order-$\hbar^2$ equation is
+\begin{equation}
+O_2^{\rm bare}-\epsilon\,Q\,I_2^{[\det^1]}=0 .
+\end{equation}
+By Lemma~\ref{supp:lem-sectors}(ii) and Lemma~\ref{supp:lem-ev}(iii), $[O_2^{\rm bare}]=\psi_U[\mathrm{ev}\,O_2^{{\rm bare},(0)}]=\psi_U[o_2]$: \eqref{eq:o2} is the coefficient of the derivative-free full-wedge monomials of the theta contacts. Theorem~\ref{thm:bare-anomaly}: $[o_2]\ne0$.
+\end{proof}
+
+\begin{remark}[scope]\label{supp:rem-scope}
+Not upgraded: uniqueness in Theorem~\ref{thm:all-orders} and higher-order statements when $I_k$ has components of weight $w\ne0$ with $\delta(w)=0$ (e.g.\ $(0,\pm1,\mp1)$, $(2,-1,0)$, $(2,0,-1)$, check L4): these sectors are acyclic, but propagators preserve only $\delta$ and the $u$-characters, not $w$, and such vertices can feed $V_0$ at order $\ge3$. $G_\epsilon$ has $\chi=r^{-2}$ and $\delta=-2$, $T_\lambda$ has $\chi=r^{-4}$ and $\delta=-4$ (check L6).
+\end{remark}
+\par\noindent Certificate: \ghlink{explore/five-d-cs-costello/locality_check.py}{\texttt{locality\_check.py}}.\par

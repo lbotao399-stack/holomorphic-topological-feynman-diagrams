@@ -1,0 +1,38 @@
+theta_s1_s0_zero: True
+dD=dS1=dS0=dS03=0: True
+bracket_symmetric_on_(1,1): True
+E22_zero_mod_relation: True
+E22_equals_q_times_fixed_cochain: True
+X_equals_half{piD,piD}-d(y f): True
+y: 1/2 + 2/N**2
+E33_zero_identically: True
+E33_zero_mod_relation: True
+k2 = e^2/8 + kappa2 h^2 on branch: True
+J3_sl = alpha(e^2/24 - c h^2 (2N^2+5)/30): True
+J3 trace S13 coefficient = (2/N)(e k2/6): True
+branch t(e,h) solves relation: True
+t Costello branch series: N**6*e*x**6/(8388608*pi**12) - N**4*e*x**4/(65536*pi**8) + N**2*e*x**2/(256*pi**4)
+k2 on branch: (3*N**2*h**2 + 160*pi**4*e**2 + 10*h**2)/(1280*pi**4)
+J3 D3 coeff series (Costello branch, through h^6): -11*N**6*h**6/(1006632960*pi**12*e**3) + 9*N**4*h**4/(2621440*pi**8*e) - N**4*h**6/(25165824*pi**12*e**3) + 7*N**2*e*h**2/(10240*pi**4) + N**2*h**4/(98304*pi**8*e) + e**3/48 + e*h**2/(768*pi**4)
+J3 S13 coeff series (Costello branch, through h^6): 11*N**5*h**6/(503316480*pi**12*e**3) - 9*N**3*h**4/(1310720*pi**8*e) + N**3*h**6/(12582912*pi**12*e**3) - 3*N*e*h**2/(5120*pi**4) - N*h**4/(49152*pi**8*e)
+e->0+ limits: {'t': 'N*hp/(16*pi**2)', 'k2': 'hp**2*(3*N**2 + 10)/(1280*pi**4)', 'D3': 'N*hp**3*(2*N**2 + 5)/(30720*pi**6)', 'S13': 'hp**3*(-2*N**2 - 5)/(15360*pi**6)'}
+e->0+: t = +N h/(16 pi^2): True
+e->0+: k2 = (3N^2+10)h^2/(1280 pi^4): True
+e->0+: sl J3 = a(2N^2+5)h^2/(1920 pi^4): True
+row e^-1 matches: True
+row e^0 matches: True
+row e^1 D3 matches: True
+row e^1 S13 matches: True
+branch even in h: True
+e_eff = 2 alpha(e=0) in hbar_comb units: 4*N*hbar_comb
+branch points e = +- i N hbar/(8 pi^2) = +- 4 i N hbar_comb: True
+k2 shift by free directions: lambda1/8 + lambda2/4
+comb: 4 alpha^2 = e^2 + 16 N^2 hc^2: True
+comb: k2 = e^2/8 + (4/5)(3N^2+10) hc^2: True
+comb: J3_sl = alpha(e^2/24 + (8/15)(2N^2+5) hc^2): True
+comb: pole t = 4 N^2 hc^2/e + O(hc^4/e^3): True
+comb: J3 D3 series: 18*N**4*hc**4/(5*e) + 7*N**2*e*hc**2/10 + 32*N**2*hc**4/(3*e) + e**3/48 + 4*e*hc**2/3
+comb: J3 D3 series check: True
+J3 D3 coefficient of hbar^4/e = N^2(27N^2+80)/(7864320 pi^8): True
+ALL_PASS
+GUARD: exit 0, wall 2s, peak RSS 63MB

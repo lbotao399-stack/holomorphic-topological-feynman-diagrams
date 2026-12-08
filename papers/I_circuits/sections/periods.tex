@@ -296,34 +296,47 @@ not assert that every numerical identity between periods is cohomological.
 \subsection{Finite span and stabilization of the full scalar levels}
 \label{periods:stabilization}
 
-\begin{theorem}[Fixed core finite span and eventual stabilization]
-\label{periods:finite-span}
-For a fixed connected graph $G$, the rational span of every absolutely
-convergent form \eqref{periods:polynomial-form}, at all positive integer
-pole orders, is finite dimensional.  Moreover,
+Let $P^G\to\mathbb P^{N-1}$ be the iterated blow-up along the linear spaces
+$L_\gamma=\{t_e=0,\ e\in\gamma\}$ of the bridgeless subgraphs $\gamma$, let
+$Y_G$ be the strict transform of $\{U_G=0\}$ and $D$ the total transform of the
+coordinate simplex.  The graph motive of Bloch, Esnault and
+Kreimer~\cite{bloch2006}, in the form of~\cite[Definition~6.4]{brown2015}, is
 \begin{equation}
- \mathcal P_q(G)\subseteq\mathcal P_{q+1}(G),
- \qquad
- \mathcal P_q(G)=\bigcup_{r\ge1}\mathcal P_r(G)
- \quad\text{for all sufficiently large }q.
+ \mathrm{mot}_G=H^{N-1}\bigl(P^G\setminus Y_G,\;D\setminus(D\cap Y_G)\bigr).
+ \label{periods:graph-motive}
+\end{equation}
+Write $\mathrm{Per}(\mathrm{mot}_G)\subset\mathbb R$ for the $\Q$-span of the
+integrals $\int_{\sigma_G}\omega$ over the strict transform $\sigma_G$ of the
+positive simplex, $[\omega]$ running over the rational de Rham realization of
+\eqref{periods:graph-motive}.  It is finite dimensional.
+
+\begin{theorem}[Fixed core finite span; Bloch--Esnault--Kreimer, Brown]
+\label{periods:finite-span}
+For a fixed connected graph $G$ and every positive integer $q$,
+\begin{equation}
+ \mathcal P_q(G)\subseteq\mathcal P_{q+1}(G)\subseteq
+ \mathcal P_\infty(G):=\bigcup_{r\ge1}\mathcal P_r(G)\subseteq
+ \mathrm{Per}(\mathrm{mot}_G).
  \label{periods:stabilization-equation}
 \end{equation}
-The eventual threshold is existential; the assertion includes no
-numerical basis or arithmetic-independence claim.
+In particular $\mathcal P_\infty(G)$, which also contains every absolutely
+convergent form \eqref{periods:polynomial-form}, is finite dimensional over
+$\Q$, and $\mathcal P_q(G)=\mathcal P_\infty(G)$ for all sufficiently large $q$.
 \end{theorem}
 
 \begin{proof}
-Proposition~\ref{periods:integer-convergence} puts every input into the
-finite direct sum, over all edge orderings, of the fixed spaces
-\eqref{periods:relative-quotient}.  Integration over each cube is a
-rational linear functional on its relative cohomology.  Choose a rational
-basis of each finite-dimensional group and regular top-form representatives.
-Their cube integrals form a finite spanning list for all the original
-periods.  Integration need not be injective, so this list need not be
-numerically independent.  The artificial internal sector faces may
-also make the direct sum larger than the original graph-family image.
-
-For nesting, multiply the numerator by the complete Kirchhoff polynomial:
+By Proposition~\ref{periods:integer-convergence} every surviving monomial
+$t^{\alpha-1}$ of a convergent numerator satisfies
+$\sum_{e\in\gamma}(\alpha_e-1)\ge qh_\gamma-|\gamma|+1$ for every subgraph
+$\gamma$ with $h_\gamma>0$.  This is hypothesis (6.15) of
+\cite[Lemma~6.12]{brown2015} with $A=q$, $B=0$.  That lemma shows that the
+pull-back of \eqref{periods:polynomial-form} to $P^G$ has no pole along $D$
+and defines a class in the de Rham realization of
+\eqref{periods:graph-motive}; its integral over $\sigma_G$ is a period of
+$\mathrm{mot}_G$ \cite[Definition~7.3]{brown2015}.  The motive does not depend
+on $q$, which gives the last inclusion of
+\eqref{periods:stabilization-equation}.  For nesting, multiply the
+numerator by the complete Kirchhoff polynomial:
 \begin{equation}
  I_q(G;\alpha)=
  \sum_{T\text{ spanning tree}}
@@ -331,34 +344,201 @@ For nesting, multiply the numerator by the complete Kirchhoff polynomial:
  \label{periods:dimension-shift}
 \end{equation}
 where $\mathbf1_{E\setminus T}$ adds one on exactly the cotree edges.
-Every summand converges separately.  Its positive integrand is the old
-positive integrand multiplied by
+Every summand converges separately: its positive integrand is the old one
+multiplied by
 \begin{equation}
  0\le \frac{\prod_{e\notin T}t_e}{U_G(t)}\le1.
  \label{periods:dominated-shift}
 \end{equation}
-Equivalently, \eqref{periods:cotree-bound} preserves every strict
-inequality in \eqref{periods:power-counting}.  This proves nesting.
-Finally, choose a finite basis of the union from actual scalar periods.
-Each of its finitely many elements occurs at a finite pole order.  The
-maximum of these orders is a sufficient threshold by nesting.
+A finite basis of
+$\mathcal P_\infty(G)$ chosen among actual scalar periods occurs at a finite
+level, which is a sufficient threshold.
 \end{proof}
 
-\begin{example}[A plateau does not locate the threshold]
-\label{periods:plateau}
-For the cycle with $N$ edges, including the two-edge cycle of parallel
-edges, one has $h_G=1$ and $U_G=\sum_e t_e$.  There are no positive
-integer weights with sum $q<N$.  In the unit-sum gauge, however,
+Lemma~\ref{periods:relative-presentation} gives an independent elementary
+proof, sector by sector, together with the explicit relative relations
+\eqref{periods:complete-relation} and the checkable certificate
+\eqref{periods:target-certificate}; the direct sum over sectors is larger than
+$\mathrm{mot}_G$.  What is specific to this section is the convergence
+criterion for signed numerators (Proposition~\ref{periods:integer-convergence}),
+the explicit boundary relations, the level nesting with its dominated
+summands \eqref{periods:dimension-shift}--\eqref{periods:dominated-shift},
+the level-shifted minor monotonicity
+(Proposition~\ref{periods:minor-monotone}), and the exact spans and thresholds
+of Table~\ref{periods:tower-table}.
+
+\begin{table}[ht]\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\caption{Exact ranks of $\mathcal P_q(G)$ over $\mathbb Q$ in the fixed basis $1,\zeta_3,\zeta_5,\zeta_3^2,\zeta_7,\zeta_3\zeta_5,\zeta_9,\zeta_3^3$ (coefficient vectors from complete exact tables; no numerical fitting). $q_*$: first level whose span equals the span at the highest computed level; ``thm'' marks graphs with $\mathcal P_\infty$ determined by a theorem. $w$: maximal weight; $w_{\max}=\min(2h-3,2|V|-5)$. Ranks in parentheses are lower bounds from incomplete tables.}
+\label{periods:tower-table}
+\begin{tabular}{@{}l c >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{4.1cm} c c@{}}
+\toprule
+$G$ & $(|V|,|E|,h)$ & $q$: rank & span at top level & $q_*$ & $w/w_{\max}$\\
+\midrule
+$K_4=W_3$ & $(4,6,3)$ & 2{:}1 3{:}2 4{:}2 5{:}2 6{:}2 7{:}2 & $\langle 1,\,\zeta_3\rangle$ & 3\,(thm) & 3/3\\
+$W_4$ & $(5,8,4)$ & 2{:}1 3{:}3 4{:}3 5{:}3 6{:}3 7{:}3 & $\langle 1,\,\zeta_3,\,\zeta_5\rangle$ & 3\,(thm) & 5/5\\
+$\mathrm{prism}$ & $(6,9,4)$ & 2{:}0 3{:}3 4{:}3 5{:}3 6{:}3 7{:}3 8{:}3 9{:}3 & $\langle 1,\,\zeta_3,\,\zeta_5\rangle$ & 3\,(thm) & 5/5\\
+$K_{3,3}$ & $(6,9,4)$ & 2{:}0 3{:}2 4{:}3 5{:}3 6{:}3 7{:}3 8{:}3 9{:}3 & $\langle 1,\,\zeta_3,\,\zeta_5\rangle$ & 4\,(thm) & 5/5\\
+$W_5$ & $(6,10,5)$ & 2{:}1 3{:}4 4{:}4 5{:}4 & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_7\rangle$ & 3\,(thm) & 7/7\\
+$K_5\!-\!e$ & $(5,9,5)$ & 2{:}0 3{:}3 4{:}3 & $\langle 1,\,\zeta_3,\,\zeta_5\rangle$ & 3\,(thm) & 5/5\\
+$Z_5$ & $(6,10,5)$ & 2{:}1 3{:}5 4{:}5 5{:}5 & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7\rangle$ & 3 & 7/7\\
+$K_{3,3}\!+\!e$ & $(6,10,5)$ & 2{:}1 3{:}4 4{:}4 5{:}4 & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2\rangle$ & 3 & 6/7\\
+$K_4\oplus_2K_4$ & $(6,10,5)$ & 2{:}1 3{:}3 4{:}3 & $\langle 1,\,\zeta_3,\,\zeta_3^2\rangle$ & 3\,(thm) & 6/7\\
+$V_7^{(0)}$ & $(7,11,5)$ & 2{:}0 3{:}5 4{:}5 & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7\rangle$ & 3 & 7/7\\
+$V_7^{(1)}$ & $(7,11,5)$ & 2{:}0 3{:}3 4{:}3 & $\langle 1,\,\zeta_3,\,\zeta_3^2\rangle$ & 3\,(thm) & 6/7\\
+$V_7^{(2)}$ & $(7,11,5)$ & 2{:}0 3{:}5 4{:}5 & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7\rangle$ & 3 & 7/7\\
+$V_7^{(3)}$ & $(7,11,5)$ & 2{:}0 3{:}5 4{:}5 & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7\rangle$ & 3 & 7/7\\
+$V_8^{(0)}$ & $(8,12,5)$ & 2{:}0 3{:}0 4{:}3 & $\langle 1,\,\zeta_3,\,\zeta_3^2\rangle$ & 4\,(thm) & 6/7\\
+$V_8^{(1)}$ & $(8,12,5)$ & 2{:}0 3{:}5 4{:}5 & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7\rangle$ & 3 & 7/7\\
+$V_8^{(2)}$ & $(8,12,5)$ & 2{:}0 3{:}4 4{:}5 & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7\rangle$ & 4 & 7/7\\
+$V_8^{(3)}\,(\text{cube})$ & $(8,12,5)$ & 2{:}0 3{:}4 4{:}5 & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7\rangle$ & 4 & 7/7\\
+$V_8^{(4)}\,(\text{Wagner})$ & $(8,12,5)$ & 2{:}0 3{:}4 4{:}5 & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7\rangle$ & 4 & 7/7\\
+$W_6$ & $(7,12,6)$ & 2{:}1 3{:}5 4{:}5 & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_7,\,\zeta_9\rangle$ & 3\,(thm) & 9/9\\
+$K_5$ & $(5,10,6)$ & 2{:}0 3{:}2 4{:}3 5{:}3 6{:}3 7{:}3 8{:}3 9{:}3 & $\langle 1,\,\zeta_3,\,\zeta_5\rangle$ & 4\,(thm) & 5/5\\
+$\mathrm{K_5\text{-core }146}$ & $(6,11,6)$ & 2{:}0 3{:}(5) & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7\rangle$ & -- & 7/7\\
+$\mathrm{K_5\text{-core }338}$ & $(7,12,6)$ & 2{:}(0) 3{:}(7) & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7,\,\zeta_3\zeta_5,\,\zeta_9+\tfrac{72}{1063}\zeta_3^3\rangle$ & -- & 9/9\\
+$\mathrm{K_5\text{-core }358}$ & $(7,12,6)$ & 2{:}(0) 3{:}(5) & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7\rangle$ & -- & 7/9\\
+$\mathrm{K_5\text{-core }583}$ & $(8,13,6)$ & 2{:}0 3{:}(7) & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7,\,\zeta_3\zeta_5,\,\zeta_9+\tfrac{72}{1063}\zeta_3^3\rangle$ & -- & 9/9\\
+$\mathrm{K_5\text{-core }588}$ & $(8,13,6)$ & 2{:}0 3{:}(7) & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7,\,\zeta_3\zeta_5,\,\zeta_9+\tfrac{72}{1063}\zeta_3^3\rangle$ & -- & 9/9\\
+$\mathrm{K_5\text{-core }591}$ & $(8,13,6)$ & 2{:}0 3{:}(7) & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7,\,\zeta_3\zeta_5,\,\zeta_9+\tfrac{72}{1063}\zeta_3^3\rangle$ & -- & 9/9\\
+$\mathrm{K_5\text{-core }601}$ & $(8,13,6)$ & 2{:}0 3{:}(7) & $\langle 1,\,\zeta_3,\,\zeta_5,\,\zeta_3^2,\,\zeta_7,\,\zeta_3\zeta_5,\,\zeta_9+\tfrac{72}{1063}\zeta_3^3\rangle$ & -- & 9/9\\
+$\mathrm{K_5\text{-core }603}$ & $(8,13,6)$ & 2{:}0 3{:}(1) & $\langle \zeta_3-\tfrac{5}{3}\zeta_5+\tfrac{1}{2}\zeta_3^2\rangle$ & -- & 6/9\\
+$\mathrm{K_5\text{-core }594}$ & $(8,13,6)$ & 2{:}0 3{:}(0) & $\langle \rangle$ & -- & --/9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{proposition}[Minor monotonicity with a level shift]
+\label{periods:minor-monotone}
+Let $e$ be an edge of $G$ that is neither a bridge nor a self-loop, and
+let $q\ge2$.  For every convergent $\beta$ on $G/e$, respectively $G\setminus e$, at level $q-1$,
+\begin{align}
+ I_{q-1}(G/e;\beta)
+ &=(q-1)\sum_{C\ \text{cotree},\ C\ni e}
+   I_q\bigl(G;\beta\oplus0_e+\mathbf 1_C\bigr),
+ \label{periods:contract-identity}\\
+ I_{q-1}(G\setminus e;\beta)
+ &=(q-1)\sum_{T\ \text{tree},\ T\ni e}
+   I_q\bigl(G;\beta\oplus(q-1)_e+\mathbf 1_{E\setminus T}\bigr),
+ \label{periods:delete-identity}
+\end{align}
+and every summand converges.  Hence
+$\mathcal P_{q-1}(G/e)+\mathcal P_{q-1}(G\setminus e)\subseteq\mathcal P_q(G)$.
+If $G'$ is a $2$-connected minor of a $2$-connected graph $G$, then
 \begin{equation}
- I_q(G;\alpha)=\frac{\prod_e(\alpha_e-1)!}{(q-1)!},
+ \mathcal P_q(G')\subseteq\mathcal P_{q+|E(G)|-|E(G')|}(G)\quad(q\ge1),
  \qquad
- I_N(G;1,\ldots,1)=\frac1{(N-1)!}.
+ \mathcal P_\infty(G')\subseteq\mathcal P_\infty(G).
+ \label{periods:minor-inclusion}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $U_G=t_eU_{G\setminus e}+U_{G/e}$ with $U_{G\setminus e}=\partial_{t_e}U_G\ne0$
+and $U_{G/e}=U_G|_{t_e=0}\ne0$.  Fix a chart $t_g=1$, $g\ne e$, and
+$F=\prod_{f\ne e}t_f^{\beta_f-1}$.  For $q\ge2$,
+\begin{align*}
+ \int_0^\infty\partial_{t_e}\bigl(F\,U_G^{1-q}\bigr)dt_e
+ &=-F\,U_{G/e}^{1-q},&
+ \partial_{t_e}\bigl(F\,U_G^{1-q}\bigr)&=(1-q)F\,U_{G\setminus e}U_G^{-q},\\
+ \int_0^\infty\partial_{t_e}\bigl(t_e^{q-1}F\,U_G^{1-q}\bigr)dt_e
+ &=F\,U_{G\setminus e}^{1-q},&
+ \partial_{t_e}\bigl(t_e^{q-1}F\,U_G^{1-q}\bigr)&=(q-1)t_e^{q-2}F\,U_{G/e}U_G^{-q}.
+\end{align*}
+The integrands on the right are nonnegative.  Expand
+$U_{G\setminus e}=\sum_{C\ni e}\prod_{f\in C\setminus e}t_f$ and
+$U_{G/e}=\sum_{T\ni e}\prod_{f\notin T}t_f$, and integrate over the remaining
+chart variables.  By Tonelli's theorem both sides agree in $[0,\infty]$; the
+left sides are the finite integrals $I_{q-1}(G/e;\beta)$, $I_{q-1}(G\setminus e;\beta)$
+(homogeneity: $\sum\beta=(q-1)h_{G/e}$, resp.\ $(q-1)(h_G-1)$).  Hence every
+nonnegative summand is finite, which gives
+\eqref{periods:contract-identity}, \eqref{periods:delete-identity}.
+$U_G$ is the cotree polynomial of the cycle matroid, so $I_q$ depends only on
+the matroid, and $\mathcal P_q=0$ for a disconnected matroid: summing
+\eqref{periods:power-counting} over $S=E_1$ and $S=E_2$ contradicts
+$\sum\alpha=qh$.  For a connected minor $N$ of a connected matroid $M$ and
+$e\in E(M)\setminus E(N)$, one of $M\setminus e$, $M/e$ is connected and has
+$N$ as a minor~\cite{brylawski1972,seymour1977}.  Induction on
+$|E(G)|-|E(G')|$ with the two identities and the nesting
+\eqref{periods:dimension-shift} gives \eqref{periods:minor-inclusion}.
+\end{proof}
+
+Relation~\eqref{periods:contract-identity} is the boundary relation (B) of the
+regulator-free tables.  A fixed-level inclusion is false:
+$\mathcal P_2(K_4)=\Q\zeta(3)\not\subseteq\mathcal P_2(\mathrm{prism})=0$.
+The proposition is the elementary period-level counterpart of Brown's
+small-graphs principle~\cite[Conjecture~1, \S8.4]{brown2015}, which concerns
+motivic Galois conjugates rather than the scalar spans themselves.
+
+\begin{conjecture}[Level-three threshold for wheels]
+\label{periods:wheel-q3}
+For every $n\ge3$,
+$\mathcal P_3(W_n)=\Q+\sum_{j=2}^{n-1}\Q\,\zeta(2j-1)$; equivalently the
+sufficient threshold $\max(3,n-1)$ of Theorem~\ref{periods:wheel-span} can be
+replaced by $3$.  Verified for $3\le n\le10$ by exact rank; the star--triangle
+lift $W_n\to W_{n-1}$ holds on all admissible configurations checked
+($14\,978$ exact equalities, $4\le n\le10$).
+\end{conjecture}
+
+\begin{conjecture}[Stable level through five loops]
+\label{periods:level-four}
+For every $2$-connected simple graph $G$ of minimum degree at least three with $h_G\le5$ (the four-loop cores and the fourteen five-loop skeletons) and every $q\ge4$,
+$\mathcal P_q(G)=\mathcal P_4(G)$.  Proved for $K_4,W_4,W_5$, the prism,
+$K_{3,3}$, $K_5\!-\!e$ and the $2$-sums $K_4\oplus_2K_4$, $V_7^{(1)}$, $V_8^{(0)}$,
+whose values are products of $K_4$ values; observed for
+$Z_5$ and $K_{3,3}\!+\!e$ ($q\le5$) and $V_7^{(0,2,3)}$, $V_8^{(1\ldots4)}$ ($q\le4$).
+\end{conjecture}
+
+\begin{conjecture}[Weight bound]
+\label{periods:weight-bound}
+Every element of $\mathcal P_\infty(G)$ is a $\Q$-linear combination of
+multiple zeta values of weight at most $\min(2h_G-3,\,2|V_G|-5)$.
+\end{conjecture}
+
+The bound is invariant under planar duality
+($h_{G^*}=|V_G|-1$, $|V_{G^*}|=h_G+1$).  All tabulated values satisfy it and
+contain only products of odd single zeta values.  It is attained by every
+$3$-connected core with complete tables except $K_{3,3}\!+\!e$ (weight $6<7$); for a
+$2$-sum $G=A\oplus_2B$ the factorization
+$I_q(G;\alpha)=\Gamma(q)\,I_q(A;\alpha_A,s_B)\,I_q(B;\alpha_B,s_A)/(\Gamma(s_A)\Gamma(s_B))$,
+$s_X=\sum_{X}\alpha-qh_X$, $s_A+s_B=q$, gives the sharper bound
+$(2h_A-3)+(2h_B-3)=2h_G-4$.  In the six-loop $K_5$-core tables the weight-nine part of every
+value is a rational multiple of $1063\zeta(9)+72\zeta(3)^3=9P_{6,2}$.
+
+\begin{example}[The tower of $K_{3,3}$]
+\label{periods:plateau}
+Order the edges of $K_{3,3}$ as $(03,04,05,13,14,15,23,24,25)$; $N=9$, $h=4$.
+At $q\le2$ convergence forces $\alpha_e<q$, so $\sum\alpha\le N<qh$ fails for
+$q=2$ and $\mathcal P_q=0$.  At $q=3$ there are three convergent orbits:
+\begin{align*}
+ I_3(K_{3,3};1,1,1,1,1,2,1,2,2)&=-\tfrac76\zeta(3)+\tfrac53\zeta(5),\\
+ I_3(K_{3,3};1,1,1,1,1,2,2,2,1)&=\tfrac53\zeta(3)-\tfrac53\zeta(5),\\
+ I_3(K_{3,3};1,1,2,1,2,1,2,1,1)&=-2\zeta(3)+\tfrac52\zeta(5),
+\end{align*}
+the first two with determinant $-5/6$.  At $q=4$,
+\[
+ I_4(K_{3,3};1,1,1,1,2,3,1,3,3)=\tfrac{1063}{1440}+\tfrac{239}{120}\zeta(3)-3\zeta(5)
+\]
+with two further rows gives determinant $-67/38880$.  With
+Theorem~\ref{periods:three-constant},
+\begin{equation}
+ 0=\mathcal P_2\subsetneq\mathcal P_3=\Q\zeta(3)+\Q\zeta(5)
+ \subseteq\mathcal P_4=\mathcal P_5=\cdots=\Q+\Q\zeta(3)+\Q\zeta(5).
+ \label{periods:k33-tower}
+\end{equation}
+The second inclusion is strict unless $1\in\Q\zeta(3)+\Q\zeta(5)$; this
+holds if $1,\zeta(3),\zeta(5)$ are $\Q$-linearly independent, which is not
+known.  The threshold is therefore located by the upper bound
+\eqref{periods:three-constant-upper}, not by the equality
+$\mathcal P_4=\mathcal P_5$.  For the $N$-cycle, $\mathcal P_q=0$ for $q<N$
+and $\mathcal P_q=\Q$ for $q\ge N$ by
+\begin{equation}
+ I_q(G;\alpha)=\frac{\prod_e(\alpha_e-1)!}{(q-1)!}
  \label{periods:cycle-moments}
 \end{equation}
-Thus the full scalar spaces are zero at every $q<N$ and equal to
-$\mathbb Q$ at every $q\ge N$.  Arbitrarily many consecutive equal
-levels can precede a strict increase.  Finite dimension bounds the
-number of strict increases, not the location of the final increase.
+(unit-sum gauge, $U_G=\sum_et_e$): arbitrarily long zero plateaus precede the
+increase.  Finite dimension bounds the number of increases, not the position
+of the last one.
 \end{example}
 
 There is a constructive route to the finite relative space, though its
@@ -1007,3 +1187,137 @@ $\zeta(3)^2$, $\zeta(3)$, $\zeta(5)$ and rational coefficients of the
 individual orbits cancel.  The replay is
 \path{notes/methods-paper/checks/classical_wheels.py}; it uses only
 rational arithmetic.
+
+\subsection{The prism, \texorpdfstring{$K_{3,3}$}{K33} and \texorpdfstring{$K_5$}{K5} at every pole order}
+\label{periods:three-constant-section}
+
+For a planar $G$ with dual $G^*$ (edges identified), the spanning trees of
+$G^*$ are the complements of those of $G$, so
+$U_{G^*}(t)=\bigl(\prod_et_e\bigr)U_G(t^{-1})$.  The positive projective map
+$t_e\mapsto t_e^{-1}$ preserves $\Omega_G/\prod_et_e$ up to orientation, hence
+\begin{equation}
+ I_q(G^*;\alpha)=I_q(G;q-\alpha),\qquad
+ \mathcal P_q(G^*)=\mathcal P_q(G).
+ \label{periods:planar-duality}
+\end{equation}
+The triangular prism and $K_5\!-\!e$ are dual.
+
+\begin{theorem}[Three-constant span; imported]
+\label{periods:three-constant}
+For $G\in\{\mathrm{prism},\,K_5\!-\!e,\,K_{3,3},\,K_5\}$ and every integer
+$q\ge1$,
+\begin{equation}
+ \mathcal P_q(G)\subseteq\Q+\Q\zeta(3)+\Q\zeta(5),
+ \label{periods:three-constant-upper}
+\end{equation}
+with equality for $q\ge3,3,4,4$ respectively.  Moreover
+$\mathcal P_q(G)=0$ for $q\le2$, and
+$\mathcal P_3(K_{3,3})=\mathcal P_3(K_5)=\Q\zeta(3)+\Q\zeta(5)$.
+\end{theorem}
+
+The proof is in \path{explore/circuit-general/k5-boundary/four_dimensions.md}.
+It uses three external inputs.
+\begin{enumerate}
+\item[(E1)] Integration by parts reduces every dimensionally regularized
+massless three-loop propagator integral with integer line powers and a scalar
+polynomial numerator to master integrals with coefficients in
+$\Q(\epsilon)$~\cite{chetyrkin1981}; the reduction is algorithmic
+\cite{ruijl2020}.
+\item[(E2)] In the $G$-scheme the pole and constant coefficients of the
+three-loop masters contain no irrational constants other than $\zeta(3)$,
+$\zeta(4)$ and $\zeta(5)$, the coefficient of $\zeta(4)$ being $3/2$ times
+that of $\zeta(3)/\epsilon$~\cite{baikov2010,baikov2018}.
+\item[(E3)] $\zeta(3)\notin\Q$~\cite{apery1979}.
+\end{enumerate}
+The internal steps are: the position-space normalization with
+$\beta_e=q-\alpha_e$; the exact Gram lowering
+$\int_{d+2}F=\tfrac{8}{(d-1)(d-2)(d-3)}\int_d(\det S)F$ from $d=2q$ to
+$d=4-2\epsilon$ with coefficients regular at $\epsilon=0$; for $K_5$, a
+regular first deletion to two routings of the planar three-loop propagator;
+for the prism and $K_{3,3}$, a cut at unit momentum.  The finite part of the
+resulting regular combination of three-loop cuts has residue
+$r+b\zeta(3)$, $r,b\in\Q$, which vanishes; (E3) gives $b=0$, so the
+$\zeta(4)$ term cancels.  Equality: the rows
+\begin{align*}
+ I_3(\mathrm{prism};1,1,2,1,1,2,1,1,2)&=\tfrac16+\tfrac53\zeta(3)-\tfrac53\zeta(5),\\
+ I_3(\mathrm{prism};1,1,2,1,1,2,2,1,1)&=\tfrac53\zeta(3)-\tfrac53\zeta(5),\\
+ I_3(\mathrm{prism};1,1,2,1,2,1,1,1,2)&=-\tfrac16+\tfrac12\zeta(3)
+\end{align*}
+in the edge order $(01,02,12,34,35,45,03,14,25)$ have coefficient determinant
+$5/36$; three level-four rows of $K_{3,3}$ and of $K_5$ have determinants
+$-67/38880$ and $-1/3240$ (Table~\ref{periods:tower-table}).  Nesting
+\eqref{periods:dimension-shift} and duality \eqref{periods:planar-duality}
+finish the proof.  No independence of $1,\zeta(3),\zeta(5)$ is assumed.
+
+\begin{corollary}[Holomorphic kernels with three-constant cores]
+\label{periods:three-constant-kernels}
+Let $\Gamma$ be a graph of Section~\ref{networks:section} with loop number
+$n$, rational balanced sources, and a word of $m$ original currents.  If the
+series--parallel reduction of $\Gamma$ ends in a banana, $K_4$, $W_4$, the
+prism, $K_{3,3}$, $K_5\!-\!e$ or $K_5$, then every source coefficient of the
+integrated kernel, with all free current indices, lies in
+$\Q+\Q\zeta(3)+\Q\zeta(5)$, in $\Q+\Q\zeta(3)$ for $K_4$, and in $\Q$ for a
+banana.
+\end{corollary}
+
+\begin{proof}
+By \eqref{networks:scalar-numerator} the coefficient is a rational
+combination of forms $P/U_\Gamma^{q}$ with $q=n+2+m$, and
+Proposition~\ref{periods:integer-convergence} makes every surviving monomial
+convergent.  A series path contributes the rational factor
+\eqref{networks:chain-factor}.  A parallel pair of a convergent monomial
+satisfies $0<a,b<q<a+b$ (apply \eqref{periods:power-counting} to the pair
+and to the complements of its edges), so \eqref{periods:parallel-beta} is a
+convergent beta integral with rational value and new power $a+b-q\ge1$.  By
+Tonelli each reduced monomial converges on the final core.  The banana is
+rational; $K_4$, $W_4$ are covered by
+Proposition~\ref{periods:wheel-upper-proposition}; the remaining cores by
+Theorem~\ref{periods:three-constant}.
+\end{proof}
+
+The corollary gives the period channels of Theorem~\ref{currents:complete}
+a priori; the coefficients themselves still require the tables.  It does not
+cover cores with five or more loops other than $K_5\!-\!e$ and $K_5$:
+$\mathcal P_q(W_5)\ni\zeta(7)$, and $\zeta(3)^2\in\mathcal P_q$ for
+$Z_5$, $K_{3,3}\!+\!e$ and the $V_7$, $V_8$ skeletons at every tabulated
+$q\ge3$ (Table~\ref{periods:tower-table}).
+
+\subsection{Regulator-free relation tables}
+\label{periods:relation-tables}
+
+The prism and $K_{3,3}$ tables used in Section~\ref{currents:family} are
+solutions of a rational linear system in the unknowns $I_q(G;\alpha)$,
+$\alpha$ a convergent orbit.  A relation is admitted only if every term in it
+converges; no regulator is used.  With $p(\alpha)=I_q(\alpha)/\prod_e\Gamma(\alpha_e)$:
+\begin{itemize}
+\item[(T)] triangle rule on the unit-momentum cut, at $\epsilon=0$: for a triangle $ABC$
+with cubic $A,B$, edges $L_1=AB$, $L_2=BC$, $L_3=AC$ and third edges $L_4$, $L_5$ at
+$B$, $A$,
+\begin{multline*}(2q-2\alpha_1-\alpha_2-\alpha_3)p(\alpha)=\alpha_2\bigl[p(\alpha-e_1+e_2)-p(\alpha+e_2-e_4)\bigr]\\
++\alpha_3\bigl[p(\alpha-e_1+e_3)-p(\alpha+e_3-e_5)\bigr];\end{multline*}
+\item[(D)] the diamond rule~\cite{ruijl2015} at the period level ($K_{3,3}$);
+\item[(I)] for $b\ge1$, $\sum b=h(q-1)$, $b_i<q-1$:
+$\sum_{C\not\ni i}I_q(b+\mathbf 1_C)=\frac{q-1-b_i}{b_i}\sum_{C\ni i}I_q(b+\mathbf 1_C)$;
+\item[(B)] the contraction identity \eqref{periods:contract-identity};
+\item[(S)] the star--triangle map \eqref{periods:star-map} at a vertex with
+$\sum_{e\ni v}\alpha_e=q$.
+\end{itemize}
+Boundary terms are wheel periods (Proposition~\ref{periods:wheel-upper-proposition})
+and series--parallel reductions of $K_4$.  Exact elimination over $\Q$ of all rows
+determines every unknown, and every redundant row is satisfied exactly:
+\begin{center}\small
+\begin{tabular}{lccccccc}
+ $q$ & 3 & 4 & 5 & 6 & 7 & 8 & 9\\\hline
+ prism orbits & 6 & 106 & 951 & 5416 & 22789 & 77322 & 223549\\
+ $K_{3,3}$ orbits & 3 & 35 & 279 & 1476 & 5988 & 19807 & 56407
+\end{tabular}
+\end{center}
+Since each admitted row is an identity between convergent periods and the
+solution is unique, the tables are proved values, given the boundary data.
+Independent checks: FORM/FORCER~\cite{ruijl2020} at $q=6$ on $1481$ prism
+monomials; the dimension relation \eqref{periods:dimension-shift}, not used
+in the solution, on all orbits for $q=6\to7\to8\to9$; and graphical functions
+in $D=2q$~\cite{borinsky2022} on the dual $K_5\!-\!e$ via
+\eqref{periods:planar-duality}, which uses neither the prism graph nor the
+relations above, on $40$ and $30$ randomly drawn orbits with all three
+channels nonzero at $q=7$ and $q=8$, with no mismatch.

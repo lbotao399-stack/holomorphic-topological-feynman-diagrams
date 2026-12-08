@@ -42,6 +42,19 @@ For a complex simple $\g\notin\{\fsl_N\}_{N\ge2}$ and any nondegenerate invarian
 By Proposition~\ref{prop:uniform-cubic} and Lemma~\ref{lem:f-channel} every closed $j$ is cohomologous to $cs_0$; $\{s_0,s_0\}=0$, so $[\frac12\{j,j\}]=0$, and \eqref{eq:first-two-equations} requires $[o_2]=0$, contradicting Theorem~\ref{thm:bare-anomaly}.
 \end{proof}
 
+\begin{theorem}[no-go for arbitrary translation-invariant counterterms]\label{thm:local-no-go}
+For a complex simple $\g\notin\{\fsl_N\}_{N\ge2}$ and any nondegenerate invariant form there are no $I_1,I_2\in V^0$ (arbitrary translation-invariant local functionals, no $\eta$-invariance, no adjoint, $U(2)$ or dilation equivariance) such that $I_0+\hbar I_1+\hbar^2I_2$ solves the quantum master equation through order $\hbar^2$.
+\end{theorem}
+\begin{proof}
+Supplementary Section~\Sref{supp:arbitrary}: the $\Gamma_0$-character $\det^1$ component of the order-$\hbar^2$ equation contains only the bare theta contacts and $Q I_2$, and its class is $\psi_U[o_2]\ne0$.
+\end{proof}
+\begin{corollary}\label{cor:semisimple-local}
+Corollary~\ref{cor:semisimple} holds with ``counterterms in $\Vht$'' replaced by ``translation-invariant local counterterms'' in the obstruction direction: a non-type-$A$ simple ideal obstructs at order $\hbar^2$.
+\end{corollary}
+\begin{proof}
+$\kappa^{-1}$ is block diagonal, invariant cubic cochains split over ideals, and Lemmas \Sref{supp:lem-sectors}--\Sref{supp:lem-obstruction-sector} are compatible with the splitting; on four arguments of a non-type-$A$ ideal the $\det^1$ equation is that of Theorem~\ref{thm:local-no-go}.
+\end{proof}
+
 \begin{corollary}[semisimple classification]\label{cor:semisimple}
 Under the hypotheses of Theorem~\ref{thm:all-orders}, a semisimple theory admits an all-order $U(2)$-equivariant quantization with counterterms in $\Vht$ iff $\g=\bigoplus_i\fsl_{N_i}$, $N_i\ge2$. A non-type-$A$ simple ideal obstructs at order $\hbar^2$ without equivariance.
 \end{corollary}
@@ -87,7 +100,26 @@ The twelve marked-vertex kernels and their color factors are in Supplementary Se
 \begin{equation}\label{eq:rank-two}
 j=0,\qquad i_2=\frac{11\epsilon U}{640\pi^4}[p_0p_1]^2\tr(X_0[X_1,X_2]),\qquad i_3=0 ;
 \end{equation}
-the bare anomaly is exact there. $X\mapsto-X^{\mathsf T}$ preserves $\tr$, fixes $f$ and reverses $\tr(X\{Y,Z\})$: by the uniqueness of Theorem~\ref{thm:all-orders} it exchanges the two roots $a$, fixing even-order and reversing odd-order counterterms.
+the bare anomaly is exact there. 
+
+\begin{theorem}[charge conjugation]\label{thm:C-breaking}
+$\mathsf C(X)=-X^{\mathsf T}$ on $\fgl_N$, $\fsl_N$, $\kappa=\tr$; $\mathsf C\tr(X_{i_1}\cdots X_{i_k})=(-1)^k\tr(X_{i_k}\cdots X_{i_1})$ on cochains.
+\begin{enumerate}[label=(\roman*)]
+\item $\mathsf Cf=f$, $\mathsf CD=-D$, $\mathsf CS_1=-S_1$, $\mathsf CS_0=-S_0$ at every momentum degree; $\mathsf C$ commutes with $d$, $\{\,,\}$, the heat-kernel graphs and $\psi_S$; $\mathsf Co'=o'$, $\mathsf C\theta'(d)=-\theta'(d)$.
+\item The $\mathsf C$-even invariant cubic cochains are $P(p)f$; $H^3(\Cg)^{\mathsf C}=\CC[s_0]$, concentrated in bidegree $(0,0)$.
+\item For $N\ge3$ there is no $\mathsf C$-invariant local quantization through order $\hbar^2$, with counterterms arbitrary translation-invariant local functionals (no equivariance).
+\item Under the hypotheses of Theorem~\ref{thm:all-orders}, $\mathsf C^*S_a=S_{-a}$: $\mathsf C$ fixes $I_{2k}$, reverses $I_{2k+1}$. On \eqref{eq:branch}, $\mathsf C^*J_w(e,t)=J_w(-e,-t)$, $(e,\alpha)\mapsto(-e,-\alpha)$.
+\item $\fgl_N^{\mathsf C}=\fso_N$; for $N$ even, $\mathsf C_J=\operatorname{Ad}_J\circ\mathsf C$ ($J$ symplectic) has $\fgl_N^{\mathsf C_J}=\fsp_N$ and $\mathsf C_J^*D=-D$. The $\mathsf C$-, $\mathsf C_J$-projected theories are those of $\fso_N$, $\fsp_N$: obstructed at order $\hbar^2$ (Theorems~\ref{thm:uniform-no-go}, \ref{thm:local-no-go}) except $\fso_3\cong\fsp_2\cong\fsl_2$, $\fso_4\cong\fsl_2^2$, $\fso_6\cong\fsl_4$; for $\fso_6$ the cubic of Theorem~\ref{thm:all-orders} is odd under the outer automorphism of $D_3=A_3$, realized by $O(6)\smallsetminus SO(6)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $\mathsf C$ is an automorphism with $\tr(\mathsf CX\,\mathsf CY)=\tr(XY)$; $\tr(X^{\mathsf T}Y^{\mathsf T}Z^{\mathsf T})=\tr(XZY)$ gives the parities; graphs are contractions of $f$ with $\kappa^{-1}$, $\theta'(d)$ has one $D$ vertex. Checked on the cochains, \ghlink{explore/five-d-cs-costello/locality_check.py}{\texttt{locality\_check.py}}.
+(ii) An invariant cubic is $\sum_\sigma P_\sigma\tr(X_{\sigma})+\sum Q\,\tr\cdot\tr+R\,\tr\tr\tr$; $\mathsf C$ maps $\tr(X_0X_1X_2)\mapsto-\tr(X_0X_2X_1)$ and negates every term with a one-letter trace, so $\mathsf C$-even means $P_{(012)}=-P_{(021)}$, $Q=R=0$. The proof of Lemma~\ref{lem:f-channel} uses only this form and the primitive $-H(p)\kappa(X,Y)$, which is $\mathsf C$-even; Reynolds for $\mathbb Z/2\times G$. Formal $\fgl_N$, eight bidegrees with $a+b\le4$: \ghlink{explore/five-d-cs-costello/locality_check.py}{\texttt{locality\_check.py}}.
+(iii) Averaging over $\mathsf C$, the reduction of Theorem~\ref{thm:local-no-go} is $\mathsf C$-equivariant; by (ii) the $\psi_U$-part of $I_1$ is $c\,\psi_U(s_0)$ up to homotopy, $\{s_0,s_0\}=0$, and the $\det^1$ equation demands $[o_2]=0$, false for $N\ge3$ (Section~\ref{sec:two-loop}, Supplementary Theorem~\Sref{supp:thm-quad}).
+(iv) $\mathsf C$ preserves \eqref{eq:all-order-leading-root} and maps $aD\mapsto-aD$; uniqueness in Theorem~\ref{thm:all-orders} and \eqref{eq:all-order-cubic-shape}. $\mathsf Cj_M=-j_M$, $\mathsf C\pi^*D_{\fsl}=-\pi^*D_{\fsl}$, $t^2+et$ invariant under $(e,t)\mapsto(-e,-t)$.
+(v) $D$ is $\operatorname{Ad}$-invariant. Fixed points of $X\mapsto-X^{\mathsf T}$, $X\mapsto-JX^{\mathsf T}J^{-1}$. Low-rank isomorphisms; $\operatorname{Out}(\fsl_4)=\mathbb Z/2$ is $\mathsf C$ and corresponds under $\fsl_4\cong\fso_6$ to conjugation by $O(6)\smallsetminus SO(6)$.
+\end{proof}
+
 
 \subsection{\texorpdfstring{$\fgl_N$}{gl(N)} and the Moyal cochain}\label{sec:gl}
 Formal $\fgl_N$, $\kappa=\tr$, $N\ge3$: $H^3_{(1,1)}$ has basis $D$, $S_1=[p_1p_2](\tr1\tr23+\tr2\tr13+\tr3\tr12)$, $S_0=[p_1p_2]\tr1\tr2\tr3$; $\pi X=X-\tr X/N$, $M_1=S_1-\frac3NS_0$. For $j=\alpha\,\pi^*D_{\fsl}+\chi M_1+\gamma S_0$, with $c_O=[o_2]/[F_{223}]=-U/(3072\pi^4)$,
@@ -106,4 +138,64 @@ Exact bracket identities in the formal trace basis, faithful for $N\ge5$, with c
 \end{proof}
 \begin{remark}[Moyal]\label{rem:moyal}
 In Costello's normalization $f*_eg=fg+\frac e2\epsilon^{ij}\partial_if\partial_jg+O(e^2)$ \cite{CostelloOmega} the cubic cochain of $\frac16\int\Omega\,\kappa(A,[A,A]_*)$ for $\fgl_N$ is $s_0+e\,j_M+e^2i_M+O(e^3)$ with $j_M=\frac12D$, $i_M=\frac18[p_1p_2]^2\tr(1[23])$, $\frac12\{j_M,j_M\}=d\,i_M$. Since $j_M=\frac12\pi^*D_{\fsl}+\frac1NM_1+\frac1{N^2}S_0$, $q[s\,j_M]=0$: the order-$e$ Moyal term alone does not cancel $[O_2]$; for $s\,j_M+t\,\pi^*D_{\fsl}$, $\lambda=t(s+t)/(12N^2)$.
+\end{remark}
+
+\subsection{The Moyal family and Costello's quantization}\label{sec:costello-branch}
+$\epsilon U=1$, $\epsilon\pi\nu=-\frac1{64\pi^4}$. $e$: Moyal parameter of Remark~\ref{rem:moyal}. Bidegree-$(w,w)$ cubic $J_w$ of the two-parameter interaction $S_{\rm cl}+\sum_{w\ge1}F_{J_w}$, coefficients functions of $(e,\hbar)$; $s_e=s_0+e\,j_M+e^2i_M+\frac{e^3}{48}D_3+O(e^4)$ the classical Moyal cubic. $D_3=[p_0p_1]^3\tr(X_0\{X_1,X_2\})$, $S_{k,3}=[p_0p_1]^3s_k$, $\pi^*D_3=D_3-\frac2NS_{1,3}+\frac4{N^2}S_{0,3}$, $o'=\frac1{48}F_{223}-\frac{N^2}{40}\beta$. Equations at bidegrees $(1,1),(2,2),(3,3)$ (all loop orders; odd-loop contacts vanish, a two-loop contact at bidegree $(3,3)$ has one bidegree-one vertex):
+\begin{equation}\label{eq:two-param-eqs}
+dJ_1=0,\qquad \tfrac12\{J_1,J_1\}-dJ_2+\epsilon\pi\nu\,\hbar^2o'=0,\qquad \{J_1,J_2\}-dJ_3+\epsilon\pi\nu\,\hbar^2a\,\theta'(d)=0,
+\end{equation}
+$a$ the coefficient of $D$ in $J_1$, $\theta'(s_1)=\theta'(s_0)=0$ (Supplementary Section~\Sref{supp:gl}).
+
+\begin{theorem}[two-parameter quantization through bidegree $(3,3)$]\label{thm:two-param}
+$\fgl_N$, $N\ge3$, $\kappa=\tr$. Put
+\begin{gather}
+J_1=e\,j_M+t\,\pi^*D_{\fsl},\qquad J_2=k_2\,\uf,\qquad k_2=\tfrac12\bigl(\tfrac e2+t\bigr)^2+\frac{2t(e+t)}{N^2}+\frac{N^2\hbar^2}{2560\pi^4},\notag\\
+J_3=\frac{k_2}3\Bigl(\bigl(\tfrac e2+t\bigr)D_3-\frac{2t}NS_{1,3}\Bigr)+\frac{(\frac e2+t)\hbar^2}{64\pi^4}\Bigl(\frac{N^2}{60}D_3-\frac N{30}S_{1,3}\Bigr)+z\,S_{0,3}.
+\end{gather}
+Then, as cochain identities in the formal $\fgl_N$ trace basis, for all $e,t,\hbar,z$:
+\begin{gather}
+dJ_1=0,\qquad dS_{0,3}=0,\notag\\
+\tfrac12\{J_1,J_1\}-dJ_2+\epsilon\pi\nu\,\hbar^2o'=\Bigl(t^2+et-\frac{N^2\hbar^2}{256\pi^4}\Bigr)\frac{F_{223}}{12N^2},\label{eq:two-param-22}\\
+\{J_1,J_2\}-dJ_3+\epsilon\pi\nu\,\hbar^2\bigl(\tfrac e2+t\bigr)\theta'(d)=0.\label{eq:two-param-33}
+\end{gather}
+Hence \eqref{eq:two-param-eqs} holds through bidegree $(3,3)$ iff
+\begin{equation}\label{eq:branch}
+t^2+e\,t=\frac{N^2\hbar^2}{256\pi^4}\qquad\Longleftrightarrow\qquad \alpha^2=\frac14\Bigl(e^2+\Bigl(\frac{N\hbar}{8\pi^2}\Bigr)^2\Bigr),\quad \alpha:=\frac e2+t,
+\end{equation}
+and then
+\begin{gather}
+J_1=\alpha\,\pi^*D_{\fsl}+e\Bigl(\frac1NM_1+\frac1{N^2}S_0\Bigr),\qquad
+J_2=\Bigl(\frac{e^2}8+\frac{(3N^2+10)\hbar^2}{1280\pi^4}\Bigr)\uf,\notag\\
+J_3=\alpha\Bigl(\frac{e^2}{24}+\frac{(2N^2+5)\hbar^2}{1920\pi^4}\Bigr)\pi^*D_3+\frac e6\Bigl(\frac{e^2}8+\frac{(3N^2+10)\hbar^2}{1280\pi^4}\Bigr)\bigl(D_3-\pi^*D_3\bigr)+z'S_{0,3}.\label{eq:branch-closed}
+\end{gather}
+\end{theorem}
+\begin{proof}
+$J_1=aD+bS_1+cS_0$ with $(a,b,c)=(\frac e2+t,-\frac{2t}N,\frac{4t}{N^2})$, $2a+Nb=e$, $2b+Nc=0$. Supplementary Theorem~\Sref{supp:thm-quad}: $\frac12\{J_1,J_1\}=\lambda F_{223}+\mu F_1+k_\beta\beta$ with $\lambda=\frac{t(e+t)}{12N^2}$, $\mu=0$, $k_\beta=\frac12(a^2+2ac+b^2+Nbc)=\frac12(\frac e2+t)^2+\frac{2t(e+t)}{N^2}$; $\epsilon\pi\nu\hbar^2o'=-\frac{\hbar^2}{64\pi^4}(\frac{F_{223}}{48}-\frac{N^2}{40}\beta)$; $d\uf=\beta$: \eqref{eq:two-param-22}. Supplementary Theorem~\Sref{supp:thm-o3gl}(ii),(iii) with these $(a,b,c,k_2)$: \eqref{eq:two-param-33}. $[F_{223}]\ne0$ for $N\ge3$: \eqref{eq:branch}. On \eqref{eq:branch}, $\frac{2t(e+t)}{N^2}=\frac{\hbar^2}{128\pi^4}$, $\frac12\alpha^2=\frac{e^2}8+\frac{N^2\hbar^2}{512\pi^4}$, so $k_2=\frac{e^2}8+\hbar^2\frac{5N^2+20+N^2}{2560\pi^4}$; the $\pi^*D_3$ coefficient of $J_3$ is $\frac{k_2}3\alpha+\frac{N^2\hbar^2\alpha}{3840\pi^4}$. All identities re-verified on the full cochains, \ghlink{explore/five-d-cs-costello/branch_check.py}{\texttt{branch\_check.py}}.
+\end{proof}
+
+\begin{corollary}[one branch, two ends]\label{cor:branch}
+(i) $J_1,J_2,J_3$ depend on $\hbar$ through $\hbar^2$ and $\alpha$; the trace components are those of $s_e$ dressed analytically, the $\fsl_N$ components of odd bidegree are $\alpha$ times polynomials in $(e^2,\hbar^2)$.
+(ii) $e=0$: $\alpha=\pm\frac{N\hbar}{16\pi^2}$, $J_1,J_2,J_3$ are $\hbar aF_D,\hbar^2I_2,\hbar^3I_3$ of \eqref{eq:S-through-four}.
+(iii) $\hbar=0$, root $t=0$: $J_w$ is the bidegree-$(w,w)$ part of $s_e$.
+(iv) $|\hbar|<\frac{8\pi^2}N|e|$, root with $t(e,0)=0$, $x=\frac{N\hbar}{8\pi^2e}$:
+\begin{gather}
+t=\frac e2\bigl(\sqrt{1+x^2}-1\bigr)=\frac{N^2\hbar^2}{256\pi^4e}-\frac{N^4\hbar^4}{65536\pi^8e^3}+\frac{N^6\hbar^6}{8388608\pi^{12}e^5}-\cdots,\notag\\
+[J_3]_{D_3}=\frac{e^3}{48}+\frac{(21N^2+40)\,e\hbar^2}{30720\pi^4}+\frac{N^2(27N^2+80)\,\hbar^4}{7864320\pi^8\,e}+O\Bigl(\frac{\hbar^6}{e^3}\Bigr),\label{eq:costello-series}
+\end{gather}
+every coefficient of $\hbar^{2k+1}e^{-r}$ zero; $z'=\frac{e\hbar^2}{2560\pi^4}+O(\hbar^4e^{-1})$ is fixed at bidegree $(4,4)$. The terms $\hbar^{2k}e^{-r}$, $r\le2k$, lie in the base ring of \cite[Thms.~9.0.2--9.0.3]{CostelloOmega}; the $\hbar^2e^{-1}$ term $t\,\pi^*D_{\fsl}$ is the forced pole counterterm, the $\hbar^2e^0,\hbar^2e^1$ terms agree with the \ghlink{deepen/moyal/README.md}{Laurent solution}.
+(v) $\alpha=\frac{\operatorname{sgn}e}2\sqrt{e^2+(N\hbar/8\pi^2)^2}$ on the branch of (iv) is homogeneous of degree one, real-analytic for $(e,\hbar)\ne(0,0)$, with branch points $e=\pm\frac{\mathrm iN\hbar}{8\pi^2}$; $\lim_{e\to0^\pm}\alpha=\pm\frac{N|\hbar|}{16\pi^2}$. The two commutative quantizations of Theorem~\ref{thm:all-orders} are the limits $e\to0^\pm$ of the resummed noncommutative branch; the commutative $\fsl_N$ cubic is the $\fsl_N$ projection of a Moyal cubic with $e_{\rm eff}=2\alpha|_{e=0}=\pm\frac{N\hbar}{8\pi^2}$.
+(vi) $\{j_M,\pi^*D_{\fsl}\}=\frac{F_{223}}{12N^2}+(\frac12+\frac2{N^2})\beta$: $[F_{223}]$ is a coboundary of $d+e\{j_M,-\}$ after inverting $e$, the mechanism of \cite[App.~B]{CostelloOmega}.
+\end{corollary}
+\begin{proof}
+(i)--(v) from \eqref{eq:branch-closed} and $t=\alpha-\frac e2$. (vi) is the $et$ coefficient of \eqref{eq:two-param-22}. Series, limits and comparisons: \ghlink{explore/five-d-cs-costello/branch_check.py}{\texttt{branch\_check.py}}; $z'$: \ghlink{deepen/moyal/solve_laurent.py}{\texttt{solve\_laurent.py}}.
+\end{proof}
+
+\begin{remark}[normalization and $f_2$]\label{rem:costello-normalization}
+The action $\hbar^{-1}\int dz_1dz_2\,\Tr(\frac12A*_c dA+\frac13A*_cA*_cA)$ and $[z_1,z_2]_*=c$ of \cite[§§5,7]{Costello1705} coincide with \eqref{eq:classical} and Remark~\ref{rem:moyal} at $\kappa=\tr$: $\hbar=\hbar_{\rm QFT}$, $e=c$. \cite[Prop.~9.3.1, Lemma~11.0.1, Thm.~16.0.1]{Costello1705}: $\hbar_{\rm QFT}=2^5\pi^2\hbar_{\rm comb}+f_2(\kappa)\hbar_{\rm comb}^2+\cdots$, the leading factor up to a sign. In $\hbar_{\rm comb}$:
+\begin{gather}
+4\alpha^2=e^2+16N^2\hbar_{\rm comb}^2,\qquad e_{\rm eff}=\pm4N\hbar_{\rm comb},\qquad t\,\pi^*D_{\fsl}=\frac{\hbar_{\rm comb}^2}e\bigl(4N^2D-8NS_1+16S_0\bigr)+O\Bigl(\frac{\hbar_{\rm comb}^4}{e^3}\Bigr),\notag\\
+k_2=\frac{e^2}8+\frac45(3N^2+10)\hbar_{\rm comb}^2,\qquad [J_3]_{\pi^*D_3}=\alpha\Bigl(\frac{e^2}{24}+\frac8{15}(2N^2+5)\hbar_{\rm comb}^2\Bigr).
+\end{gather}
+$i_2$ does not determine $f_2(\kappa)$: the order-$\hbar^2$ bulk ambiguities $\hbar^2e^{-2}s_e$, $\hbar^2e^{-1}\partial_es_e$ \cite[Thm.~7.0.2]{Costello1705} shift $k_2$ by $\frac{\lambda_1}8+\frac{\lambda_2}4$ and are $\kappa$-independent reparametrizations of $(\hbar,c)$ \cite[§1.7, Thm.~16.0.1]{Costello1705}; the $\kappa$-linear part of $f_2$ is not fixed by bulk local counterterms. The multi-trace part $-8NS_1+16S_0$ of the forced pole counterterm couples to the generator lifting $\kappa$.
 \end{remark}

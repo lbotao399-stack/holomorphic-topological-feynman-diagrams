@@ -1,0 +1,20 @@
+L0 delta(psi_S)=0 iff S=U: True
+L0 delta(psi_S) values: {'0': -5, 'tau': -4, '1b': -3, '2b': -3, '1btau': -2, '2btau': -2, '1b2b': -1, '1b2btau': 0}
+L1 one-loop with one psi_S vertex in det^1 iff S=U,(1,1): True
+L2 tree bracket in det^1 iff S=S2=U,(a+a2,b+b2)=(2,2): True
+L3 graph of s0 vertices has char det^{E-V}=det^{L-1}: True
+L4 {w>=-1, delta=0} cap {0,-1}^3 = {0}: True
+L4 smallest delta=0 weights: [(0, -1, 1), (0, 0, 0), (0, 1, -1), (2, -1, 0), (2, 0, -1)]
+L5 det^{n-1} sector description: True
+L6 G_eps char: [(-2, 0, 0), (-2, 0, 0)]
+L6 T_lambda char: (-4, 0, 0)
+L6 I_1 (V_ht, (1,1)) char: (0, 0, 0)
+C parities of cubic cochains [p0p1]^n T: {'f_0': 1, 'd_0': -1, 's1_0': -1, 's0_0': -1, 'f_1': 1, 'd_1': -1, 's1_1': -1, 's0_1': -1, 'f_2': 1, 'd_2': -1, 's1_2': -1, 's0_2': -1, 'f_3': 1, 'd_3': -1, 's1_3': -1, 's0_3': -1}
+C parity of bare two-loop o': 1
+C parity of marked theta'(d): -1
+C d = d C on D, [p0p1]^2 f: True
+C{a,b} = {Ca,Cb} (D,D),(D,S1),(D,f2): True
+C-even H^3 of formal gl_N (N=7 evaluation) by bidegree: {'(0, 0)': {'dim C3+': 1, 'rank d3': 0, 'dim C2+': 0, 'rank d2': 0, 'dim H3+': 1}, '(1, 0)': {'dim C3+': 0, 'rank d3': 0, 'dim C2+': 2, 'rank d2': 0, 'dim H3+': 0}, '(1, 1)': {'dim C3+': 1, 'rank d3': 1, 'dim C2+': 0, 'rank d2': 0, 'dim H3+': 0}, '(2, 0)': {'dim C3+': 1, 'rank d3': 1, 'dim C2+': 0, 'rank d2': 0, 'dim H3+': 0}, '(2, 1)': {'dim C3+': 1, 'rank d3': 0, 'dim C2+': 2, 'rank d2': 1, 'dim H3+': 0}, '(2, 2)': {'dim C3+': 2, 'rank d3': 2, 'dim C2+': 0, 'rank d2': 0, 'dim H3+': 0}, '(3, 0)': {'dim C3+': 1, 'rank d3': 0, 'dim C2+': 2, 'rank d2': 1, 'dim H3+': 0}, '(3, 1)': {'dim C3+': 1, 'rank d3': 1, 'dim C2+': 0, 'rank d2': 0, 'dim H3+': 0}}
+C-even H^3 = C s0 at (0,0), 0 elsewhere (checked bidegrees): True
+ALL_PASS
+GUARD: exit 0, wall 1s, peak RSS 14MB

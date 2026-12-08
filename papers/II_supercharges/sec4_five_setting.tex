@@ -16,6 +16,35 @@ A local formal quantization is an interaction $I+\sum_{k\ge1}\hbar^k I_k$, $I=\f
 \end{definition}
 All superfield factors have degree one and the integral lowers degree by three: a ghost-number-zero element of $\Vht$ is cubic, a ghost-number-one obstruction is quartic. Equivariance of the order-$k$ cubic, $I_k(\phi_g^*A)=(\det g)^{k-1}I_k(A)$, is holomorphic bidegree $(k,k)$ and $SL_2(\CC)$-invariance.
 
+\subsection{Supersymmetric origin}\label{sec:origin}
+\begin{proposition}[the minimal twist of 5d $\mathcal N=2$ SYM]\label{prop:twist-BF}
+\begin{enumerate}[label=(\roman*)]
+\item \cite[Thm.~9.4]{ESW}: the minimal (rank-one, holomorphic--topological) twist of 5d $\mathcal N=2$ SYM on $\CC^2\times\RR$ is perturbatively equivalent to $T^*[-1]\operatorname{Map}(\CC^2\times\RR_{\rm dR},\g/\g)$, $\g/\g=B(\g[\varepsilon])$, $|\varepsilon|=1$ \cite[proof of Prop.~1.63]{ESW}; equivalently Chern--Simons theory for $\g\otimes\CC[\varepsilon_1,\varepsilon_2]$, $\varepsilon_i$ odd, $\varepsilon_1\varepsilon_2\mapsto1$ \cite[Prop.~2.22(d), Table~5]{Yoo}. Fields $\mathcal A\in\Omega^{0,\bullet}(\CC^2)\otimes\Omega^\bullet(\RR)\otimes\g[\varepsilon][1]$, $\mathcal B\in\Omega^{2,\bullet}(\CC^2)\otimes\Omega^\bullet(\RR)\otimes\g[\varepsilon]^\vee$ (shifted), action $\int\langle\mathcal B,(\dbar+d_\tau)\mathcal A+\frac12[\mathcal A,\mathcal A]\rangle$. It is not \eqref{eq:classical}.
+\item Every connected graph of this theory has $L\le1$: each vertex carries one $\mathcal B$, each propagator consumes one, so $N^{\rm ext}_{\mathcal B}=|V|-|E|=1-L\ge0$.
+\item One-loop local contacts vanish \cite[Props.~3.21, 3.23]{WW}. Hence $I_0$ solves the quantum master equation to all orders for every $\g$ with a nondegenerate invariant form, in particular for every $ADE$ type.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(ii) $L=|E|-|V|+1$. (iii) The order-$\hbar$ obstruction is the one-loop contact; by (ii) no graph contributes at order $\hbar^n$, $n\ge2$, with $I_k=0$ for $k\ge1$.
+\end{proof}
+5d $\mathcal N=2$ SYM of every $ADE$ type, the reduction of the $(2,0)$ theory on a circle \cite{Douglas,LPS}, therefore has a quantizable minimal twist; Theorems~\ref{thm:uniform-no-go} and \ref{thm:local-no-go} concern a different theory. The dimensionful coupling of 5d SYM ($g_5^2\propto R_6$ \cite[eq.~(1.1)]{Douglas}) and its six-loop divergence \cite{BernD5} do not enter: \eqref{eq:classical} has $\hbar\mapsto(\det g)^{-1}\hbar$, every higher-derivative counterterm allowed by this character is in $\Vht$, and Theorem~\ref{thm:local-no-go} admits every translation-invariant local counterterm.
+
+\begin{proposition}[origin of \eqref{eq:classical}]\label{prop:origin}
+\cite[§§8.1, 8.4]{CostelloOmega}: the holomorphic--topological twist of 7d maximally supersymmetric gauge theory with Lie algebra $\g$ on $\RR^3\times\CC^2$, in an $\Omega$-background in one plane of $\RR^3$ with parameter identified with $\hbar$, gives \eqref{eq:classical}. \cite[Prop.~6.0.2, Thm.~8.4.1]{CostelloOmega}: M-theory on $TN_k\times\RR^2_\delta\times\RR\times\CC^2$ with $\Omega$-parameter $e$ on $TN_k$ (the $C$-field $-eV^\flat\wedge dz_1dz_2$, $V$ the circle action of $TN_k$; in IIA, $k$ D6 branes with $B$-field $-r^2e\,dz_1dz_2$) gives the Moyal theory with $\g=\fgl_k$, $\hbar=\delta$, $c=e$.
+\end{proposition}
+
+\begin{corollary}[$D$, $E$ and the $\Omega$-background]\label{cor:DE-origin}
+\begin{enumerate}[label=(\roman*)]
+\item The background of \cite[Prop.~6.0.2]{CostelloOmega} uses the triholomorphic circle action $V$ of the transverse hyperk\"ahler fibre. For $\CC^2/\Gamma$, $\Gamma\subset SU(2)$, the centralizer of $\Gamma$ in $SU(2)$ is $U(1)$ for $\Gamma$ cyclic ($A$) and $\{\pm1\}$ for $\Gamma$ binary dihedral, tetrahedral, octahedral, icosahedral ($D$, $E$). In the $D$-type orientifold $(-1)^{F_L}\Omega I_3$ \cite{Sen} the circle generator is reversed, $V\mapsto-V$, so the background $-eV^\flat\wedge dz_1dz_2$ is invariant only at $e=0$.
+\item For $\g$ of type $D$ or $E$, Proposition~\ref{prop:origin} yields the classical theory \eqref{eq:classical} with $e=0$; by Theorem~\ref{thm:local-no-go} it has no translation-invariant local quantization through order $\hbar^2=\delta^2$. The $\Omega$-localized twisted 7d theory of type $D$, $E$ is therefore not a perturbative local five-dimensional theory beyond order $\delta$.
+\item For $\fgl_k$ the obstruction is removed for $e\neq0$ by the pole counterterm of Corollary~\ref{cor:branch}, and the commutative quantizations of Theorem~\ref{thm:all-orders} are its $e\to0^\pm$ limits.
+\item $D$ in \eqref{eq:DD} is the restriction of the five-dimensional Chern--Simons form: $\int_{\RR\times\CC^2}\Tr(\mathcal A\,d\mathcal A\,d\mathcal A+\frac32\mathcal A^3d\mathcal A+\frac35\mathcal A^5)=-3F_D$ on $\mathcal A\in\Omega^{0,\bullet}(\CC^2)\otimes\Omega^\bullet(\RR)\otimes\fsl_N$; the cubic Chern--Simons term of 5d gauge theory exists exactly for $SU(N)$, $N\ge3$ \cite[§2.2, eqs.~(2.14)--(2.16)]{IMS}, the class of Theorem~\ref{thm:all-orders}, and is $\mathsf C$-odd (Theorem~\ref{thm:C-breaking}).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) A triholomorphic isometry of $\CC^2/\Gamma$ lifts to $SU(2)$ commuting with $\Gamma$; the centralizers are as stated since a non-abelian $\Gamma\subset SU(2)$ is not contained in a maximal torus. $V\mapsto-V$ under the $D$-type identification and $\CC^2$ fixed: \cite[eqs.~(12), (15)]{Sen}, \cite[Prop.~6.0.2]{CostelloOmega}. (ii) Proposition~\ref{prop:origin} and Theorem~\ref{thm:local-no-go}. (iii) Theorem~\ref{thm:two-param}, Corollary~\ref{cor:branch}. (iv) Only $\partial$ supplies $dz_1dz_2$; $\mathcal A^3d\mathcal A$, $\mathcal A^5$ contain at most one $\partial$; $\Tr(\mathcal A\,\partial\mathcal A\,\partial\mathcal A)=-dz_1dz_2\,d_{abc}\mathcal A^a\partial_{z_1}\mathcal A^b\partial_{z_2}\mathcal A^c$, \ghlink{notes/interpretation/cs_restriction_check.py}{exact Grassmann check}.
+\end{proof}
+
 \subsection{Taylor cochains}
 $\Cg$: finite-jet Chevalley--Eilenberg cochains of $\g[[z_1,z_2]]$ modulo the two holomorphic total derivatives; an $r$-cochain is an alternating multilinear function of $X_ie^{p_i\cdot z}$, polynomial in the momenta, with $\sum_{i=0}^{r-1}p_i=0$:
 \begin{equation}\label{eq:CE}
@@ -45,10 +74,10 @@ For a finite-dimensional Lie algebra $\g$:
 Williams' local cochains \cite{Williams} and the Koszul model of \cite{GW18}; freeness of the jet complex over $\CC[P]$ and over the odd translations (shearing); the inclusion $\g[[z]]\to L_0$ is a quasi-isomorphism; Reynolds projection for (3). Full proof: Supplementary Section~\Sref{supp:local}; exact certificates in \ghkey{flagship}{the two-loop manuscript}.
 \end{proof}
 \begin{corollary}\label{cor:obstruction-classes}
-For a closed $\eta$-invariant $O_n\in V^1$: $O_n=\psi_U(o)+\sum_{w\ne0}O_n^{(w)}$ with $O_n^{(w)}$ exact, $o$ is fixed by the evaluation on holomorphic plane waves, and $[O_n]=0$ in $H^1(V)$ iff $[o]=0$ in $H^4(\Cg)$ iff $[o]=0$ in $H^4((\Cg)^G)$.
+For a closed $O_n\in V^1$ of $\Gamma_0$-character $\det^{n-1}$ (Supplementary Lemmas~\Sref{supp:lem-sectors}, \Sref{supp:lem-ev}; no $\eta$-invariance): $O_n=\psi_U(o)+\sum_{w\ne0}O_n^{(w)}$ with $O_n^{(w)}$ exact, $o=\mathrm{ev}\,O_n^{(0)}$, the derivative-free full-wedge part of the weight-$0$ component, and $[O_n]=0$ in $H^1(V)$ iff $[o]=0$ in $H^4(\Cg)$ iff $[o]=0$ in $H^4((\Cg)^G)$.
 \end{corollary}
 \begin{remark}\label{rem:eta}
-The heat-kernel scheme with vertices in $\Vht$ is $\eta$-equivariant at the kernel level ($[D^*,\iota_v]=0$, $[\mathcal D,\iota_v]=\partial_v$); the passage to the effective interaction $I[L]$ and to $O=\lim_{L\to0}O[L]$ is derived, not written out with cutoffs. The translation-invariant classes outside $\Veta$, $G_\epsilon=\int d^2z\wedge(d\zb_1\wedge\kappa(\partial_{z_2}A,A)-d\zb_2\wedge\kappa(\partial_{z_1}A,A))$ and $T_\lambda=\int d\tau\,d^2z\,d^2\zb\,\lambda(A_\tau)$, have the $U(1)^2$ character of $I_1$ but dilation characters $r^{-2}$, $r^{-4}$.
+The heat-kernel scheme with vertices in $\Vht$ is $\eta$-equivariant at the kernel level ($[D^*,\iota_v]=0$, $[\mathcal D,\iota_v]=\partial_v$); it is not used: the obstruction classes are located by $\Gamma_0$-characters alone (Supplementary Section~\Sref{supp:arbitrary}). The translation-invariant classes outside $\Veta$, $G_\epsilon=\int d^2z\wedge(d\zb_1\wedge\kappa(\partial_{z_2}A,A)-d\zb_2\wedge\kappa(\partial_{z_1}A,A))$ and $T_\lambda=\int d\tau\,d^2z\,d^2\zb\,\lambda(A_\tau)$, have the $U(1)^2$ character of $I_1$ but dilation characters $r^{-2}$, $r^{-4}$.
 \end{remark}
 
 \subsection{Heat normalization and covariance}

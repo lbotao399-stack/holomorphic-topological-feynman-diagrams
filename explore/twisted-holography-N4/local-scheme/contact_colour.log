@@ -1,0 +1,40 @@
+(0) sum_sigma tr(ABCF) CCC -> coef(DEF)-coef(DFE) [C = tr([t,t]t)]: 2*N^2 + 12*N^0 | multi-trace: {}
+
+(1) S_A = C_{XYG} C_{ZWD} [c^D g^G] d_{g^k,W} d_{b_k,Z} d_{b_j,Y} d_{b_i,X},  (i,j,k) cyclic perm of (1,2,3), k = I
+   I=1  pairs (b2 b3)(b1 g1):  {"(('D',), ('G',))": '1*N^1', "(('D', 'G'),)": '-1*N^2'}
+   I=2  pairs (b1 b3)(b2 g2):  0
+   I=3  pairs (b1 b2)(b3 g3):  {"(('D',), ('G',))": '-1*N^1', "(('D', 'G'),)": '1*N^2'}
+   single-trace part: I=1,3 planar N^2 only (multi-trace tr D tr G vanishes for SU(N)); I=2 crossed: 0
+
+(2) S_A' with tensor tr(t_{pi(X,Y,Z,W)} t_D t_G): contraction with tr(XYZW) (O letters b1 b2 b3 g -> X Y Z W)
+   structure (('D', 'G'),)  N^1  : 40 tensors, e.g. ['XYZW|DG', 'XYZW|GD', 'XYWZ|DG']
+   structure (('D', 'G'),)  N^3  : 8 tensors, e.g. ['XWZY|DG', 'XWZY|GD', 'YXWZ|DG']
+
+(3) S_B = sum_{a,b} C_{XYD} C_{ZWE} [X^{DE}] d_{g^b,W} d_{b_b,Z} d_{g^a,Y} d_{b_a,X} on Q_0 O; spectator g^I -> F
+   I=1: coefficient of X^{DE} g^F tr(DEF) [antisym] = -2*N^2 + -12*N^0 | multi-trace: {}
+   I=2: coefficient of X^{DE} g^F tr(DEF) [antisym] = -2*N^2 + -12*N^0 | multi-trace: {}
+   I=3: coefficient of X^{DE} g^F tr(DEF) [antisym] = -2*N^2 + -12*N^0 | multi-trace: {}
+
+   ribbon resolution of S_B on Q_0 O, I=1, by word and pairing:
+     word 0 [g2 g3 b2 b3 g1] coef +1, pairs (b2 g2)(b3 g3): -2*N^0
+     word 0 [g2 g3 b2 b3 g1] coef +1, pairs (b3 g3)(b2 g2): -2*N^0
+     word 1 [g3 g2 b2 b3 g1] coef -1, pairs (b2 g2)(b3 g3): 0
+     word 1 [g3 g2 b2 b3 g1] coef -1, pairs (b3 g3)(b2 g2): 0
+     word 2 [b1 g3 g1 b3 g1] coef -1, pairs (b1 g1)(b3 g3): -2*N^0
+     word 2 [b1 g3 g1 b3 g1] coef -1, pairs (b3 g3)(b1 g1): -2*N^0
+     word 3 [b1 g1 g3 b3 g1] coef +1, pairs (b1 g1)(b3 g3): -2*N^2
+     word 3 [b1 g1 g3 b3 g1] coef +1, pairs (b3 g3)(b1 g1): -2*N^2
+     word 4 [b1 b2 g1 g2 g1] coef +1, pairs (b1 g1)(b2 g2): -2*N^0
+     word 4 [b1 b2 g1 g2 g1] coef +1, pairs (b2 g2)(b1 g1): -2*N^0
+     word 5 [b1 b2 g2 g1 g1] coef -1, pairs (b1 g1)(b2 g2): 1*N^2
+     word 5 [b1 b2 g2 g1 g1] coef -1, pairs (b2 g2)(b1 g1): 1*N^2
+
+(4) S_1 = C_{XYD} [c^D] d_{g^a,Y} d_{b_a,X} summed over a;  S_1 S_1 Q_0 O
+   I=1: coefficient of c^D c^E g^F tr(DEF) [antisym] = -2*N^2 + -12*N^0 | multi: {}
+   I=2: coefficient of c^D c^E g^F tr(DEF) [antisym] = -2*N^2 + -12*N^0 | multi: {}
+   I=3: coefficient of c^D c^E g^F tr(DEF) [antisym] = -2*N^2 + -12*N^0 | multi: {}
+
+(3),(4): S_B Q_0 O and S_1 S_1 Q_0 O are proportional to (N^2+6), the Q_2 O polynomial, for I = 1,2,3: True
+
+ALL_OK
+GUARD: exit 0, wall 1s, peak RSS 14MB

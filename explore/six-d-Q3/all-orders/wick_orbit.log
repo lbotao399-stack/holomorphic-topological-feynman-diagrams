@@ -1,0 +1,17 @@
+n=1 exhaustive: 1 classes, 3 labelled graphs = sum N!/|Aut|, kappa = sigma/|Aut| [0s]
+n=2 exhaustive: 2 classes, 120 labelled graphs = sum N!/|Aut|, kappa = sigma/|Aut| [0s]
+n=3 exhaustive: 5 classes, 13230 labelled graphs = sum N!/|Aut|, kappa = sigma/|Aut| [0s]
+n=4 exhaustive: 15 classes, 2903040 labelled graphs = sum N!/|Aut|, kappa = sigma/|Aut| [133s]
+n=5 sampled: 49 classes x 200 random labellings, sigma constant on orbits [134s]
+n=6 sampled: 180 classes x 200 random labellings, sigma constant on orbits [135s]
+n=7 sampled: 694 classes x 200 random labellings, sigma constant on orbits [143s]
+n=1: classes 1, sum 1/|Aut| = 1/2, sum kappa = -1/2, |Aut| multiplicities [(2, 1)], sigma=+1/-1: 0/1
+n=2: classes 2, sum 1/|Aut| = 1, sum kappa = 0, |Aut| multiplicities [(2, 2)], sigma=+1/-1: 1/1
+n=3: classes 5, sum 1/|Aut| = 21/8, sum kappa = 3/8, |Aut| multiplicities [(1, 1), (2, 3), (8, 1)], sigma=+1/-1: 2/3
+n=4: classes 15, sum 1/|Aut| = 8, sum kappa = 1/4, |Aut| multiplicities [(1, 3), (2, 9), (4, 1), (8, 2)], sigma=+1/-1: 7/8
+n=5: classes 49, sum 1/|Aut| = 429/16, sum kappa = -37/16, |Aut| multiplicities [(1, 12), (2, 25), (4, 7), (8, 4), (16, 1)], sigma=+1/-1: 24/25
+n=6: classes 180, sum 1/|Aut| = 96, sum kappa = -11/8, |Aut| multiplicities [(1, 42), (2, 88), (4, 32), (8, 14), (16, 4)], sigma=+1/-1: 90/90
+n=7: classes 694, sum 1/|Aut| = 46189/128, sum kappa = 1941/128, |Aut| multiplicities [(1, 159), (2, 313), (4, 152), (8, 49), (16, 19), (32, 1), (128, 1)], sigma=+1/-1: 352/342
+stored-weight comparisons: {'n<=3 independently fixed weights': 8, 'five_loop_periods.jsonl weights': 49, 'fifth_order.json weights (n=1..5)': 72}
+total 143s
+GUARD: exit 0, wall 145s, peak RSS 1289MB

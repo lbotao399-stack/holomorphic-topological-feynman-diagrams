@@ -1,0 +1,11 @@
+[F, w1 d/dw1] = {((0, 0, -1, -1, -1), 3): Fraction(1, 1)}  (= F): True
+[F, w_j d/dw_i], i != j: all without scalar part (tangent bivector only): True
+monomial kernel -(ad-bc) z^(a+c-1,b+d-1) f, 256 cases: True
+bulk {{NF,phi_p},phi_q} / (f phi_{p+q}) = -N*(p1*q2 - p2*q1)/4  = (N/4)[pq]: True
+boundary: eps1 eps2 coefficient of tr(d_a c d^a c) = -2*trDE*(p1*q2 - p2*q1)  = 2[pq] tr(DE): True
+dz1dz2 eps1eps2 coefficient of tr(dC)^2 / that of tr(d_a c d^a c) = 1/4
+kappa (I_0: phi <-> g c) = c/(8*pi**2) ;  kappa (phi <-> c) = c*g**2/(8*pi**2)
+A_{1,0}/A_{0,2} = 6 kappa^2 = 3*c**2/(32*pi**4) (same I_0; boundary 6 from Q_2 tr(b1b2b3g^I))
+Q_0 tr(g^i b_i) = tr(g^i [g^j,g^k]) = tr(g1[g2,g3]) for (i,j,k) cyclic; K = sum_i tr(g^i b_i): Q_0 K = 3 tr(g1[g2,g3]) != 0
+ALL_OK
+GUARD: exit 0, wall 1s, peak RSS 14MB
