@@ -977,30 +977,30 @@ than the full scalar space.  Theorem~\ref{periods:ws-span} makes no claim on the
 
 For $D=2q=4$ and $|E|=2h_G$, the Feynman period of a primitive
 logarithmically divergent graph \cite{broadhurst1995,schnetz2010} is
-\begin{equation}
- P(G)=I_2(G;1,\ldots,1).
- \label{periods:classical-period}
-\end{equation}
+the already defined scalar integral $I_2(G;1,\ldots,1)$.
+We keep this notation so that $P$ continues to denote a polynomial
+numerator in \eqref{periods:polynomial-form}.
 For wheels \cite{broadhurst1985} and zigzags
 \cite{broadhurst1995,brownschnetz2015},
 \begin{equation}
- P(W_n)=\binom{2n-2}{n-1}\zeta(2n-3),\qquad
- P(Z_n)=\frac{4(2n-2)!}{n!(n-1)!}
+ I_2(W_n;\mathbf1)=\binom{2n-2}{n-1}\zeta(2n-3),\qquad
+ I_2(Z_n;\mathbf1)=\frac{4(2n-2)!}{n!(n-1)!}
  \Bigl(1-\frac{1-(-1)^n}{2^{2n-3}}\Bigr)\zeta(2n-3),
  \label{periods:classical-values}
 \end{equation}
-with $Z_3=W_3$, $Z_4=W_4$ and $P(Z_5)=\tfrac{441}8\zeta(7)$.
+Here $\mathbf1$ means that every edge index is one;
+$Z_3=W_3$, $Z_4=W_4$ and $I_2(Z_5;\mathbf1)=\tfrac{441}8\zeta(7)$.
 At $q=2$ convergence gives $1\le\alpha_e<2$, so $\alpha=\mathbf 1$.
 Then $b_i=\beta_i=1$, $d_i=0$, all drifts
 \eqref{periods:radial-drift} vanish, $N_0=n$, $P_*(w)=w^{-n}$,
 $M_2(s)=s^2$, and \eqref{periods:wheel-residue-sum} reduces to the row
 $q'=2$ of \eqref{periods:radial-master}:
 \begin{equation}
- \mathcal P_2(W_n)=\Q\,P(W_n)=\Q\,\zeta(2n-3)
+ \mathcal P_2(W_n)=\Q\,I_2(W_n;\mathbf1)=\Q\,\zeta(2n-3)
  \subseteq\mathcal P_q(W_n)\qquad(q\ge2).
  \label{periods:classical-level}
 \end{equation}
-In the triangular matrix \eqref{periods:radial-diagonal}, $P(W_n)$ is
+In the triangular matrix \eqref{periods:radial-diagonal}, $I_2(W_n;\mathbf1)$ is
 the entry $q'=2$, of weight $2n-3$; the entries of weights
 $2n-2q'+1\le 2n-5$ have $q'\ge3$.
 

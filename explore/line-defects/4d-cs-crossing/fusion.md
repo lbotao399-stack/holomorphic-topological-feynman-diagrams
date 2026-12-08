@@ -1,4 +1,6 @@
-# The fundamental crossing from the determinant vertex
+# The quantum fundamental crossing from the determinant vertex
+
+**Continuation and scope.** This note computes the crossing of quantum lines subject to the Yang–Baxter equation and the determinant-intertwiner condition. It does not identify that matrix with the ordinary path-ordered exponential. The [subsequent original-graph calculation](individual-bulk/README.md) evaluates every ordinary cubic graph and finds the nonzero difference displayed below. The quantum line's derivative couplings, described in [CWY I, §§8.1–8.2.1](https://arxiv.org/pdf/1709.09993), have not been independently integrated here.
 
 Let $P$ exchange the two copies of $V=\mathbb C^N$, $N\ge2$, and let $I$ act identically on $V\otimes V$. The inverse trace pairing acts by $c=P-I/N$. We use the geometric separation $z$ and the oriented angle $\theta$ of the [straight-line calculation](README.md).
 
@@ -13,9 +15,9 @@ $$
 
 For the defining $\mathfrak{sl}_N$ line the alternating tensor on $N$ copies of $V$ couples to the trivial line. A crossing of this tensor therefore acts as the identity. Between successive legs of the determinant vertex the turning angle is $2\pi/N$, giving spectral spacing $\hbar$ in the present trace pairing. CWY II (4.3) prints $2\hbar$ for the spacing. The following fusion calculation fixes the relative unit directly from the coefficient of $P$. [CWY I, (3.23)–(3.31) and §3.6](https://arxiv.org/abs/1709.09993) · [CWY II, determinant vertex and uniqueness, §§4 and 6](https://arxiv.org/abs/1802.01579)
 
-In the determinant product the $j$th auxiliary line, $0\le j<N$, has argument $u+j\hbar$. Two adjacent auxiliary arguments differ by $-\hbar$. Their bare crossing is $I-P$. By Yang–Baxter, the antisymmetrization of the outputs of the product kills an input symmetric in any adjacent pair. Indeed insert $(I-P)/2$ on that output pair, commute it across the other factors, then use Yang–Baxter to move $I-P$ to the inputs. The product consequently factors through $\bigwedge^N V$ and its action on the remaining $V$ is scalar by $\mathfrak{sl}_N$ invariance.
+In the determinant product the $j$th auxiliary line, $0\le j<N$, has argument $u+j\hbar$. Two adjacent auxiliary arguments differ by $-\hbar$. Their crossing after removing its scalar factor is $I-P$. By Yang–Baxter, the antisymmetrization of the outputs of the product kills an input symmetric in any adjacent pair. Indeed insert $(I-P)/2$ on that output pair, commute it across the other factors, then use Yang–Baxter to move $I-P$ to the inputs. The product consequently factors through $\bigwedge^N V$ and its action on the remaining $V$ is scalar by $\mathfrak{sl}_N$ invariance.
 
-Use the standard basis with labels $0,\ldots,N-1$, and let $E_{ik}$ take the $k$th basis vector to the $i$th and kill the others. The block of a bare crossing with input $i$ and output $k$ is $\delta^k{}_i I+\hbar E_{ik}/(u+j\hbar)$. Contract outputs with the alternating tensor, take ordered inputs $0,\ldots,N-1$, and act on the last basis vector of the remaining $V$. The last block kills this vector unless its output is $N-1$. All preceding outputs are then forced to equal their inputs, since an off-diagonal block kills the last vector. The bare determinant is $1+\hbar/[u+(N-1)\hbar]$. Restoring the scalar factors gives
+Use the standard basis with labels $0,\ldots,N-1$, and let $E_{ik}$ take the $k$th basis vector to the $i$th and kill the others. The block of a crossing with its scalar factor removed, input $i$ and output $k$, is $\delta^k{}_i I+\hbar E_{ik}/(u+j\hbar)$. Contract outputs with the alternating tensor, take ordered inputs $0,\ldots,N-1$, and act on the last basis vector of the remaining $V$. The last block kills this vector unless its output is $N-1$. All preceding outputs are then forced to equal their inputs, since an off-diagonal block kills the last vector. The resulting determinant contraction is $1+\hbar/[u+(N-1)\hbar]$. Restoring the scalar factors gives
 
 $$
 \prod_{j=0}^{N-1}A(u+j\hbar)=\frac{u+(N-1)\hbar}{u+N\hbar},
@@ -31,7 +33,7 @@ $$
 [x^3]\log A=-\frac{N^2+1}{6N}.
 $$
 
-Here $[x^j]$ extracts the indicated coefficient. Adding $\log(I+xP)$ gives the complete cubic crossing, with $\alpha=N\theta/(2\pi)$ the shift in units of $\hbar$,
+Here $[x^j]$ extracts the indicated coefficient. Adding $\log(I+xP)$ gives the complete cubic quantum crossing under the stated assumptions, with $\alpha=N\theta/(2\pi)$ the shift in units of $\hbar$,
 
 $$
 z^3[\hbar^3]R(z,\theta)=
@@ -39,7 +41,14 @@ z^3[\hbar^3]R(z,\theta)=
 +\frac{P}{3}-\frac{N^2+1}{6N}I .
 $$
 
-The [original-propagator calculation](cubic-trace.md) recovers the trace of this matrix at every angle. Together with the independently fixed ratio $B/A$ and the direct lower orders, that trace also determines the entire cubic matrix without using the determinant to fix its scalar.
+The [original-propagator calculation](cubic-trace.md) recovers the trace of this matrix at every angle. Combining that trace with the ratio $B/A$ imposed by the quantum Yang–Baxter condition also determines the quantum cubic matrix. The ratio is not an independently integrated identity for the ordinary line. The [full ordinary calculation](individual-bulk/remaining_topologies.md) gives instead
+
+$$
+z^3[\hbar^3](R-R_{\rm bare})=
+\left(\frac{N^2}{36}+\frac{N^2}{12\pi^2}+\frac16\right)c.
+$$
+
+Since $\operatorname{Tr}c=0$, the earlier full trace cannot detect this difference. The same ordinary calculation supplies a nonzero order-$\hbar^4$ Yang–Baxter defect, so the additional quantum-line terms cannot be dropped.
 
 ## The nearly parallel exchanges
 
@@ -52,7 +61,7 @@ L(z,0^+)=e^{xc},\qquad
 L(z,\pi^-)=e^{-x/N}\left(I+\frac{e^{Nx}-1}{N}P\right).
 $$
 
-In particular $z^3[\hbar^3](R-L)(z,0^+)=P/3-(N^2+1)I/(6N)$. Its eigenvalues on $\operatorname{Sym}^2V$ and $\bigwedge^2 V$ differ by $2/3$. The traced part comes from a single interacting topology with its own finite-angle integral.
+In particular $z^3[\hbar^3](R-L)(z,0^+)=P/3-(N^2+1)I/(6N)$ for the conditional quantum crossing. Its eigenvalues on $\operatorname{Sym}^2V$ and $\bigwedge^2 V$ differ by $2/3$. The traced part comes from a single interacting topology with its own finite-angle integral. The complete ordinary interacting contribution is obtained by subtracting the displayed quantum-minus-ordinary term; the individual ordinary chambers are given in [the two-vertex calculation](individual-bulk/two_vertex.md).
 
 Run the unprojected determinant contraction, formal scalar identities, spectral shift and ordered-color checks from the repository root.
 

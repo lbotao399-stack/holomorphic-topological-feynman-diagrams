@@ -90,15 +90,23 @@ first-current spinor of one physical quartic five-loop forest as
 complete polynomials in the three free source spinors of
 \eqref{currents:sources}. The formulas retain all directions of these
 sources and extend polynomially to parallel or zero sources.
+\item Section~\ref{assembly:physical} carries one physical operator
+through the entire graph calculation in the three-dimensional
+holomorphic--topological theory.  Original Gaussian integration fixes
+the signs and normalization; the complete tadpole and derivative-fan
+contractions give the nonzero quantum image
+\eqref{assembly:physical-answer}.  Counting dual fields proves that no
+higher loop can change this operator's image.
 \end{enumerate}
 
 These statements have different scopes. A complete sourced network
 reduction is not, by itself, a finite zeta evaluation. A finite scalar
 period space need not be a field or an algebra, and its dimension need
 not equal the number of displayed zeta generators. A graph's geometric
-kernel is not the full Wick, colour and coupling sum of an interacting
-observable. We attach none of those additional claims to the results
-below.
+kernel requires a further Wick, colour and coupling sum to define an
+interacting observable.  Section~\ref{assembly:physical} performs that
+sum for the stated three-dimensional operator; the five-loop forest
+results retain their geometric scope.
 
 \subsection{Normalization and relation to dimensions}
 
@@ -112,6 +120,8 @@ respect to the original edge displacement. A scalar core period uses
 the positive projective measure, without dividing by edge gamma
 factors. Section~\ref{periods:normalization} states that scalar
 normalization before any graph transformation.
+The physical example uses $H=T=1$ and fixes its propagator and loop
+normalization directly in \eqref{assembly:propagator}--\eqref{assembly:coupling}.
 
 The fixed-core theorem is not confined to $H=2$. It applies to any
 dimension or finite insertion order that reduces, after its stated
@@ -124,15 +134,18 @@ by changing a dimension label.
 \subsection{Exact data and provenance}
 
 All numerical assertions below are equalities of rational numbers or
-specified rational linear combinations of constants. The existing
-source calculations are pinned to repository commit
+specified rational linear combinations of constants. The original
+methods source calculations are pinned to repository commit
 \texttt{75a9218178da47e7926df75ef29ee86f4616e421}; the manifest
 \path{notes/methods-paper/verification/checks.json} records the exact
 files and hashes used. The supplement is
 generated from the complete source certificate, and a second parser
 compares every printed coefficient with that certificate. This
-manuscript develops and unifies those repository results; the tables
-are not represented as new calculations performed during drafting.
+manuscript develops those repository results.  The separate assembly
+certificate in Section~\ref{assembly:physical} records a fresh calculation
+from Gaussian forms and field slots, followed by a comparison with the
+previous two-loop tables.  The final physical coefficient was already
+present in the source calculation for \cite{PaperII}.
 
 The software reviews accompanying this draft are internal reviews by
 separate artificial-intelligence agents, with their roles recorded in

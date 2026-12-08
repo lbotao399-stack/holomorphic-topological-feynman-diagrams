@@ -1,0 +1,192 @@
+\section{The original ordered two-vertex bulk integral}
+\label{supp:ordered-bulk}
+
+We retain the parameters and original five-propagator normalization
+of Section~\ref{supp:cubic}: $f=\lambda(1-\lambda)$,
+$g=\mu(1-\mu)$, $C=k+Af+Bg$, and
+$D=C+AB(\lambda-\mu)^2/(A+B)$.
+The relative real position is $R=U-V$, the tangent directions are
+$u_1=(1,0)$ and $u_2=(\cos\theta,\sin\theta)$, and their
+counterclockwise normals are $n_1,n_2$.
+The real precision matrix is
+\begin{equation}
+G=kI+Af\,n_1n_1^{\mathsf T}+Bg\,n_2n_2^{\mathsf T},\qquad
+\det G=kC+ABfg\sin^2\theta.
+\end{equation}
+
+\subsection{Keep both endpoint signs}
+
+Call the two endpoint differences $S_1,S_2$ within this derivation.
+After their common tangent coordinates are integrated,
+$S_i=u_i\cdot R$ plus independent centered noise, with variances
+$1/(2Af)$ and $1/(2Bg)$. Their signs are precisely the two original
+ordering inequalities. The numerator factors are
+$d_i=n_i\cdot R$; they are independent of the common tangent
+coordinate. Since the covariance of $R$ is $G^{-1}/2$, direct
+inversion gives all the needed covariances:
+\begin{align}
+\operatorname{var}S_1&=\frac{C(k+Af)}{2Af\det G},&
+\operatorname{var}S_2&=\frac{C(k+Bg)}{2Bg\det G},\\
+\operatorname{cov}(S_1,S_2)&=\frac{C\cos\theta}{2\det G},&
+\operatorname{cov}(d_1,d_2)&=\frac{k\cos\theta}{2\det G},\\
+\operatorname{cov}(d_1,S_1)&=\frac{Bg\sin\theta\cos\theta}{2\det G},&
+\operatorname{cov}(d_2,S_2)&=-\frac{Af\sin\theta\cos\theta}{2\det G},\\
+\operatorname{cov}(d_1,S_2)&=\frac{(k+Bg)\sin\theta}{2\det G},&
+\operatorname{cov}(d_2,S_1)&=-\frac{(k+Af)\sin\theta}{2\det G}.
+\end{align}
+Twice integrating a centered Gaussian by parts evaluates the sign
+moment. The sign derivatives are $2\delta(S_i)$ and
+$2\delta'(S_i)$; their Gaussian integrals give the density at zero
+and its conditional derivative. Inserting the covariances yields
+\begin{align}
+&\int e^{-R^{\mathsf T}GR}d_1d_2\,
+\mathbb E[\sgn S_1\sgn S_2\mid R],d^2R\notag\\
+&\quad=\frac{k\cos\theta}{(\det G)^{3/2}}
+\arcsin\!\left(\cos\theta
+\sqrt{\frac{ABfg}{(k+Af)(k+Bg)}}\right)
+-\frac{\sin^2\theta\sqrt{ABfg}}{C\det G}.
+\label{supp:eq:signed-gaussian}
+\end{align}
+Without the signs the integral is
+$\pi k\cos\theta/[2(\det G)^{3/2}]$.
+The terms with just one sign vanish under simultaneous reversal.
+Each same-order chamber is one quarter of their sum, and each
+opposite-order chamber is one quarter of their difference.
+
+Before this final real moment, the spectral integrations give the
+original common factor
+\begin{equation}\label{supp:eq:common-bulk-factor}
+\frac{\bar z^3}{4\pi^2}\int
+\frac{(AB)^{5/2}\sqrt{fg}\,kC^2}{(A+B)^3D^3}
+e^{-|z|^2ABC/((A+B)D)}
+\left[\int e^{-R^{\mathsf T}GR}d_1d_2\,d^2R\right]
+dA\,dB\,dk\,d\lambda\,d\mu.
+\end{equation}
+The unsigned moment reproduces exactly $H(\theta)/z^3$ from
+Section~\ref{supp:cubic}. This fixes the normalization before any
+ordered moment or comparison with a complete crossing is taken.
+
+\subsection{The complete signed integral}
+
+Write $S(\theta)/z^3$ for the integral with both endpoint signs
+inserted in \eqref{supp:eq:common-bulk-factor}. Set
+$A=rx$, $B=r(1-x)$, $k=r\kappa$, followed by
+$q=xf/[xf+(1-x)g]$ and $t=\kappa/[xf+(1-x)g]$.
+The scale integral $\int_0^\infty r^2e^{-br}dr=2/b^3$ cancels
+$D^3$, and the two remaining line shares integrate to one:
+\begin{align}
+S(\theta)=\frac1{2\pi^2}\int_0^1dq\int_0^\infty dt
+\bigg[&\frac{t^2\cos\theta}{(t+1)\sqrt{q(1-q)}}
+\frac{\arcsin\!\left(\cos\theta\sqrt{
+q(1-q)/[(t+q)(t+1-q)]}\right)}
+{[t(t+1)+q(1-q)\sin^2\theta]^{3/2}}\notag\\
+&-\frac{t\sin^2\theta}
+{(t+1)^2[t(t+1)+q(1-q)\sin^2\theta]}\bigg].
+\label{supp:eq:signed-bulk-double}
+\end{align}
+This is the original bulk integral with its ordering indicators.
+For its correlation change of variables use
+\begin{equation}
+\rho^2=\frac{q(1-q)}{(t+q)(t+1-q)},\qquad
+u=2t+1=\sqrt{1+4q(1-q)(\rho^{-2}-1)},\qquad
+\left|\frac{\partial t}{\partial\rho}\right|
+=\frac{2q(1-q)}{u\rho^3}.
+\end{equation}
+The marginal weight has the elementary evaluation
+\begin{align}
+\int_0^1\frac{4(u-1)}{\rho u(u+1)^2}\,dq
+&=\frac{4\rho}{(1-\rho^2)^2}
+\left[-(1+\rho^2)\log\rho-(1-\rho^2)\right]\notag\\
+&=\frac{1-\rho^2}{2}\,f_\rho(\rho).
+\label{supp:eq:bulk-rho-marginal}
+\end{align}
+For a direct primitive, on half the symmetric interval substitute
+$2q-1=\sin\phi/\sqrt{1-\rho^2}$, so $u=\cos\phi/\rho$ and
+$0\le\phi\le\arccos\rho$. The required two integrals are
+\begin{align}
+\int_0^{\arccos\rho}\frac{d\phi}{\cos\phi+\rho}
+&=-\frac{\log\rho}{\sqrt{1-\rho^2}},\\
+\int_0^{\arccos\rho}\frac{d\phi}{(\cos\phi+\rho)^2}
+&=\frac1{2\rho\sqrt{1-\rho^2}}
++\frac{\rho\log\rho}{(1-\rho^2)^{3/2}}.
+\end{align}
+Partial fractions of $(u-1)/[u(u+1)^2]$ give
+\eqref{supp:eq:bulk-rho-marginal}. The signed integral becomes
+\begin{equation}\label{supp:eq:signed-rho}
+S(\theta)=\frac1{4\pi^2}\mathbb E\left[
+\frac{(1-\rho^2)^2\cos\theta}{\rho}
+\frac{\arcsin(\rho\cos\theta)}{(1-\rho^2\cos^2\theta)^{3/2}}
+-\frac{(1-\rho^2)\sin^2\theta}{1-\rho^2\cos^2\theta}
+\right].
+\end{equation}
+For every fixed transverse angle its denominators have a positive
+lower bound and the apparent singularity at $\rho=0$ is removable.
+This gives an integrable bound after the Gaussian contractions and
+justifies exhaustion of the original positive Schwinger cutoffs.
+
+\subsection{Summation, endpoint limits and independent controls}
+
+The recurrence \eqref{eq:rho-recurrence} gives, for $j\ge1$,
+\begin{equation}
+\mathbb E[\rho^{2j-2}]-2\mathbb E[\rho^{2j}]
++\mathbb E[\rho^{2j+2}]=\frac2{j^2}\mathbb E[\rho^{2j}].
+\end{equation}
+Insert the exact inverse-sine-square series from
+Section~\ref{supp:angular-chambers}, using
+\begin{equation}
+\frac12\frac{d^2}{dx^2}(\arcsin x)^2
+=\frac1{1-x^2}+\frac{x\arcsin x}{(1-x^2)^{3/2}}.
+\end{equation}
+The rational terms in \eqref{supp:eq:signed-rho} combine to constant
+coefficient $\mathbb E[\rho^2]-1$. At every positive even power,
+the moment second difference gives four times the corresponding
+inverse-sine-square coefficient. Therefore
+\begin{align}
+S(\theta)
+&=\frac1{12}-\frac1{\pi^2}
++\frac1{\pi^2}\mathbb E[(\arcsin(\rho\cos\theta))^2]\notag\\
+&=\frac7{18}-\frac\theta\pi+\frac{\theta^2}{\pi^2}
+-\frac1{3\pi^2}-\frac{p_0(\theta)+p_0(\pi-\theta)}3.
+\end{align}
+The first equality follows directly from the original bulk measure;
+the second uses the already evaluated expectation
+\eqref{supp:eq:square-expectation}. This proves the two chamber
+formulas and their reflection rule.
+
+At $\theta=\pi/2$ the first term of
+\eqref{supp:eq:signed-bulk-double} vanishes. An independent elementary
+evaluation is
+\begin{align}
+\int_0^1dq\int_0^\infty
+\frac{t\,dt}{(t+q)(t+1-q)(t+1)^2}
+&=\int_0^\infty
+\frac{2t\log((t+1)/t)}{(2t+1)(t+1)^2}\,dt\notag\\
+&=2\int_0^1\frac{-v\log v}{1+v}\,dv
+=2-\frac{\pi^2}6.
+\end{align}
+The original coefficient is $-1/(8\pi^2)$ for the same-order
+chamber, giving $1/48-1/(4\pi^2)$ exactly.
+Bounded convergence with
+$\mathbb E[(\arcsin\rho)^2]=2/3-\pi^2/36$ gives
+$S(0^+)=S(\pi^-)=1/18-1/(3\pi^2)$, hence
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Angle limit & $z^3$ times same-order integral & $z^3$ times opposite-order integral\\
+\midrule
+$0^+$ & $1/18-1/(12\pi^2)$ & $1/36+1/(12\pi^2)$\\
+$\pi^-$ & $-1/36-1/(12\pi^2)$ & $-1/18+1/(12\pi^2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The original positive correlation series gives separate rigorous
+enclosures of $S(\pi/3)$ and $S(\pi/4)$ and their reflected values.
+For example
+\begin{equation}
+-\frac{10273797891369222193070}{10^{24}}
+<S(\pi/3)<
+-\frac{10273797891369222193069}{10^{24}}.
+\end{equation}
+The full symbolic-rank colours and independent complete matrix
+contractions at ranks two, three and four are checked in
+\ghlink{explore/line-defects/4d-cs-crossing/individual-bulk/verify_two_vertex.py}{the ordered bulk replay}.

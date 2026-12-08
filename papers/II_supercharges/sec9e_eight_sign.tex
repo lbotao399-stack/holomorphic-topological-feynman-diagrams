@@ -1,0 +1,184 @@
+\subsubsection*{All orders on \texorpdfstring{$\CC^{4|1}$}{C(4|1)}}
+
+The four-dimensional holomorphic volume changes the parity calculation in the
+previous proof.  We give that calculation explicitly, including the heat mark:
+it fixes the normalization of every rooted operator from the classical and
+one-loop conventions.
+The fields are $\mathcal C=c+\theta\gamma$ in
+$\g\otimes\Lambda[\theta]$, with $c$ odd and $\gamma$ even.
+The bosonic propagator has form degree three; multiplying it by the odd
+diagonal $\theta-\theta'$ makes the full propagator even.  The full heat
+contraction is odd.  The degree equality gives
+$N=3n+1$ interaction vertices and $E=4n+1$ edges at order $n$.
+Write $R_n^{(8)}$ for the rooted graphs surviving the odd-diagonal and
+sparsity conditions, with ordered Wick operator $\widehat Q^{(8)}_\Gamma$
+including the native kernel
+$I_\Gamma=(-1)^{n(n+1)/2}K_\Gamma$.
+At order zero $\widehat Q^{(8)}_0=Q_0$ includes the cubic factor $1/2$.
+
+\begin{theorem}[eight-dimensional normalization]\label{thm:8d-all}
+For every finite-dimensional complex Lie algebra with nondegenerate invariant
+form and every polynomial $\mathcal O$ in the holomorphic jets of $c,\gamma$,
+the positive-pentagon normalization is
+\begin{equation}\label{eq:8d-all}
+Q_n=\sum_{\Gamma\in R_n^{(8)}}
+\frac{(-1)^{n(n-1)/2}}{|\Aut(\Gamma,r)|}
+\widehat Q^{(8)}_\Gamma,
+\qquad \sum_{a+b=n}Q_aQ_b\mathcal O=0.
+\end{equation}
+Thus $\epsilon_n=(-1)^{n(n-1)/2}$ at every order, including
+$\epsilon_0=\epsilon_1=1$.  The quadratic identity uses the analytic
+Schwinger-boundary theorem of \cite[Theorem~7, equation~(4.8)]{Wang} and
+the face factorization of Lemma~\ref{lem:6d-faces} with four holomorphic
+coordinates.
+\end{theorem}
+
+\begin{proof}
+\emph{The marked exterior form.}
+Use the incidence, cycle, and Jacobian notation of
+\eqref{eq:6d-currents}--\eqref{eq:6d-Ej} with four coordinates:
+$Y_{s,\mu}=y_{c_s,\mu}$, $\mu=1,\ldots,4$, and
+$J_{(s,\mu),e}=\partial_{t_e}Y_{s,\mu}$.
+Let $\mathcal E_j$ be the coefficient of
+$\bigwedge_v d^4\bar x_v$ in the original edge-ordered product with
+$\iota_{y_e}d^4\bar y_e$ for $e\ne j$ and $d^4\bar y_j$ at the heat mark.
+The complementary minors of $B\otimes1_4$ and $C_T\otimes1_4$ have
+constant $\varepsilon_T^{16}(\det B_T)^4=1$.
+If coordinate $\mu_e$ is omitted from edge $e\ne j$, its contraction
+sign and the retained rows after it give total exponent
+\begin{equation}
+\sum_{e\ne j}\left(\mu_e-1+4-\mu_e+3(E-1-e)
+                         +\mathbf1_{e<j}\right)
+=3\binom E2+4j\equiv0\pmod2.
+\end{equation}
+Differentiating $C_T(t\circ y)=0$ at fixed original sources therefore gives
+\begin{equation}\label{eq:8d-marked}
+\begin{split}
+\mathcal E_j
+ &=\det[(C_T)_{se}y_{e,\mu}]_{(s,\mu),e\ne j},\\
+(C_T)_{se}y_{e,\mu}
+ &=-\sum_{s'}(M_T)_{ss'}J_{(s',\mu),e},\qquad
+\mathcal E_j=U^4\det J^{(\widehat j)}.
+\end{split}
+\end{equation}
+The last equality uses $\det[-M_T\otimes1_4]=U^4$.
+
+\emph{The form and operator signs.}
+Every component edge derivative is odd, while each non-heat bosonic form
+has degree three.  Gathering all forms before the edge derivatives in
+the original word, with the heat derivative in slot $j$, gives
+\begin{equation}
+(-1)^{\sum_{e\ne j}e}=(-1)^{\binom E2-j}=(-1)^j.
+\end{equation}
+The remaining derivatives have the native Wick order, so their field and
+color Koszul signs are already included in $\widehat Q^{(8)}_\Gamma$.
+Consequently the signed heat face is
+$(-1)^jU^{-4}\mathcal E_j=(-1)^j\det J^{(\widehat j)}$.
+Writing $D(t)$ for the coefficient of the projective volume form,
+homogeneity of the currents gives:
+\begin{equation}\label{eq:8d-face}
+\bigwedge_{s=1}^n d^4Y_s
+=D(t)\,\iota_{\sum_e t_e\partial_{t_e}}\bigwedge_e dt_e,
+\qquad (-1)^j\det J^{(\widehat j)}=t_jD(t).
+\end{equation}
+Reordering the coordinate and cotree blocks gives
+$(-1)^{\binom42\binom n2}=1$, so this is the oriented integrand of
+$K_\Gamma$.  In particular, the unsigned marked identity by itself
+would omit the heat-slot sign.
+
+\emph{The Gaussian multiplier.}
+Retain the heat normalization $k$, the real-volume conversion $c_\Omega$,
+and the single-heat integral $A_0$ of the preceding proof.  In four
+complex dimensions they obey
+\begin{equation}
+\begin{gathered}
+K_t=kt^{-4}e^{-|y|^2/4t}d^4\bar y,
+\qquad P_t=kt^{-5}e^{-|y|^2/4t}\iota_{\bar y}d^4\bar y,\\
+\Omega_v\wedge d^4\bar x_v=c_\Omega d^8x_v,
+\qquad c_\Omega=16,\qquad A_0=kc_\Omega(4\pi)^4.
+\end{gathered}
+\end{equation}
+Completing the square, as in Lemma~\ref{lem:6d-gauss}, gives
+\begin{equation}
+\int\prod_vd^8x_v\,
+e^{-\bar x^{\mathsf T}Lx/4+\lambda^{\mathsf T}x}f(\bar x)
+=(4\pi)^{4N}(\det L)^{-4}f(4L^{-1}\lambda).
+\end{equation}
+Thus $\bar y^{\rm cl}=4t\circ y$.  All vertex volumes are even, and the
+remaining scalar multiplier is exactly
+\begin{equation}\label{eq:8d-gaussian}
+k^{4n+1}4^{4n}(4\pi)^{4(3n+1)}c_\Omega^{3n+1}
+=A_0\left(\frac{A_0^4}{16\pi^4}\right)^n.
+\end{equation}
+
+\emph{Slots and graph symmetry.}
+The cubic vertex is even.  Its degree-two and degree-three vertices have
+six slot assignments, cancelling $1/6$; the degree-one classical vertex
+has three assignments and retains $1/2$.
+Vertex-label permutations and exchanges of full propagators are even.
+Edge reversal exchanges an even and an odd field derivative and preserves
+the bosonic propagator.  The labelled orbit therefore has
+$N!/|\Aut(\Gamma,r)|$ elements, and the expansion factor $1/N!$ leaves
+$1/|\Aut(\Gamma,r)|$.
+At order zero left differentiation of the full cubic gives
+$\partial_{\phi^A}(V_{BCD}\phi^B\phi^C\phi^D/6)
+=V_{ABC}\phi^B\phi^C/2$, so the heat operator is exactly $A_0Q_0$.
+
+\emph{Normalization and composition.}
+Combining the preceding calculations with the native $I_\Gamma$ gives
+\begin{equation}\label{eq:8d-heat}
+Q_n^{\rm heat}
+=A_0\left(\frac{A_0^4}{16\pi^4}\right)^n
+(-1)^{n(n+1)/2}
+\sum_{\Gamma\in R_n^{(8)}}
+\frac{\widehat Q^{(8)}_\Gamma}{|\Aut(\Gamma,r)|}.
+\end{equation}
+The one-loop native kernel is $I_\Gamma=-K_\Gamma$.
+Choosing the positive pentagon therefore fixes the negative of this
+geometric loop factor at every order.  It follows that
+\begin{equation}\label{eq:8d-common}
+Q_n^{\rm heat}
+=A_0\left(-\frac{A_0^4}{16\pi^4}\right)^nQ_n,
+\qquad
+Q_a^{\rm heat}Q_b^{\rm heat}
+=A_0^2\left(-\frac{A_0^4}{16\pi^4}\right)^nQ_aQ_b
+\quad(a+b=n).
+\end{equation}
+This proves the coefficient in \eqref{eq:8d-all} and makes the
+composition multiplier independent of the split.  The sign
+$\epsilon_n$ alone is not a geometric sequence; the complete heat
+multiplier in \eqref{eq:8d-common} has the required composition law.
+
+\emph{The quadratic identity.}
+At four holomorphic coordinates the edge-shuffle sign in
+\cite[Theorem~7, equation~(4.8)]{Wang} is $(-1)^\sigma$.
+The same shuffle of odd component edge derivatives contributes another
+$(-1)^\sigma$.  Their product is one.  The composition convention
+immediately preceding that equation has exponent containing the inner
+edge number minus one, which equals $4b$ and is even.
+Pure-interaction collisions with $k$ vertices satisfy
+$3|I|=4k-5$, hence $k\equiv2\pmod3$.
+For $k=2$ the sum is Jacobi; for $k\ge5$ there is an internal cycle
+and its odd diagonal is zero.
+Only rooted faces remain.  Their $3n+2$ interaction labels give
+\begin{equation}
+\frac1{(3n+2)!}\binom{3n+2}{3b+1}
+=\frac1{(3a+1)!(3b+1)!},\qquad a+b=n.
+\end{equation}
+The face argument consequently gives
+$\sum_{a+b=n}Q_a^{\rm heat}Q_b^{\rm heat}=0$;
+\eqref{eq:8d-common} proves \eqref{eq:8d-all}.
+Multiplication by any finite word of original holomorphic currents
+preserves the marked identity, parity, and Gaussian multiplier, so the
+same statement holds for every finite holomorphic jet insertion.
+\end{proof}
+
+The finite sign checks cover all $79$ rooted graphs at orders one through
+four, all $1259$ heat marks, and $18210$ parity identities.
+Deleting the heat-slot sign fails the designated negative controls.
+At order four the $63$ rooted symmetry weights comprise $35$ copies of
+$1$, $25$ of $1/2$, one of $1/4$ and two of $1/8$; their sum is $48$.
+These finite checks test the calculation above; the all-order analytic
+step retains its stated dependence on the cited boundary theorem.
+The full derivation and finite records are available in the
+\ghkey{eightd-all-sign}{all-order sign calculation}.

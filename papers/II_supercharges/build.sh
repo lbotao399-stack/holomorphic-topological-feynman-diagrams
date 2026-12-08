@@ -1,24 +1,67 @@
-#!/bin/zsh
-# Build Paper II and its Supplementary Material, one TeX process at a time.
-#   preamble_common.tex = preamble of main.tex up to the marker line (shared with the supplement);
-#   main resolves Supplementary Section S.x through xr-hyper (prefix S:), the supplement resolves
-#   main-text labels through mainlabels.aux; ../companions.bib is found through BIBINPUTS.
+#!/usr/bin/env bash
+set -euo pipefail
 cd "$(dirname "$0")"
-export PATH="/Library/TeX/texbin:$PATH"
-export BIBINPUTS=".:..:${BIBINPUTS}"
-sed -n '1,/^%% ---- END SHARED PREAMBLE/p' main.tex | grep -v 'END SHARED PREAMBLE' > preamble_common.tex
-labels() { grep '^\\newlabel' main.aux > mainlabels.aux 2>/dev/null || : > mainlabels.aux; }
-run() { pdflatex -interaction=nonstopmode -halt-on-error "$1" > /dev/null 2>&1; echo "pdflatex $1: exit $?"; }
-bib() { bibtex "$1" > "$1.bibtex.out" 2>&1; echo "bibtex $1: exit $?"; }
-[ -f main.aux ] || run main.tex
-labels; run supplement.tex; bib supplement; run supplement.tex
-run main.tex; bib main; run main.tex; run main.tex
-labels; run supplement.tex; run supplement.tex
-run main.tex
-for f in main supplement; do
-  echo "== $f"
-  grep -nE "^! " $f.log | head -20
-  echo "errors: $(grep -c '^! ' $f.log)   Overfull: $(grep -c Overfull $f.log)   undefined references: $(grep -oE "(Reference|Citation) .[^']*' on page" $f.log | sort -u | wc -l | tr -d ' ')   multiply defined: $(grep -c 'multiply defined' $f.log)   unresolved pointers: $(grep -c 'Unresolved pointer' $f.log)   unknown keys: $(grep -c 'Unknown repository key' $f.log)"
-  grep -E "^Warning|error" $f.blg 2>/dev/null | head -5
-  /opt/homebrew/bin/pdfinfo $f.pdf 2>/dev/null | grep Pages
+export BIBINPUTS=".:..:${BIBINPUTS:-}"
+for required in pdflatex bibtex pdfinfo python3; do
+  command -v "$required" >/dev/null || { printf 'Missing executable: %s\n' "$required"; exit 1; }
 done
+python3 - <<'PYPREAMBLE'
+from pathlib import Path
+s=Path('main.tex').read_text()
+Path('preamble_common.tex').write_text(s.split('%% ---- END SHARED PREAMBLE')[0])
+PYPREAMBLE
+labels() { python3 - <<'PYLABELS'
+from pathlib import Path
+p=Path('main.aux')
+Path('mainlabels.aux').write_text(''.join(s+'\n' for s in p.read_text().splitlines() if s.startswith('\\newlabel')) if p.exists() else '')
+PYLABELS
+}
+run_tex() {
+  if ! pdflatex -halt-on-error -interaction=nonstopmode -file-line-error "$1.tex" >/dev/null 2>&1; then
+    tail -65 "$1.log"
+    return 1
+  fi
+}
+run_bib() {
+  if ! bibtex "$1" >"$1.bibtex.out" 2>&1; then
+    cat "$1.blg"
+    return 1
+  fi
+}
+run_tex main
+labels
+run_tex supplement
+run_bib supplement
+run_tex supplement
+run_tex main
+run_bib main
+run_tex main
+run_tex main
+labels
+run_tex supplement
+run_tex supplement
+run_tex main
+python3 - <<'PYBUILD'
+import json,re,subprocess
+from pathlib import Path
+results={}
+for name in ('main','supplement'):
+    log=Path(name+'.log').read_text()
+    result={
+        'errors':len(re.findall(r'^! |^[^\n:]+:[0-9]+: ',log,re.M)),
+        'overfull':log.count('Overfull'),
+        'undefined':len(re.findall(r'LaTeX Warning: (?:Reference|Citation).*?undefined',log)),
+        'multiply_defined':log.count('multiply defined'),
+        'unresolved_pointers':log.count('Unresolved pointer'),
+        'unknown_repository_keys':log.count('Unknown repository key'),
+        'missing_characters':log.count('Missing character:')}
+    info=subprocess.check_output(['pdfinfo',name+'.pdf'],text=True)
+    result['pages']=int(re.search(r'^Pages:\s*(\d+)',info,re.M).group(1))
+    results[name]=result
+    assert not any(v for k,v in result.items() if k!='pages'),(name,result)
+    assert 'Warning--' not in Path(name+'.blg').read_text(),name
+assert results['main']['pages']<=50,results
+Path('verification').mkdir(exist_ok=True)
+Path('verification/build.json').write_text(json.dumps(results,indent=2)+'\n')
+print(json.dumps(results,indent=2))
+PYBUILD

@@ -1,0 +1,151 @@
+\section{The six individual angular exchange integrals}
+\label{supp:angular-chambers}
+
+This section derives the function $p_0$ in
+Proposition~\ref{prop:six-exchanges} from the original exchange measure.
+The calculation uses no determinant or fusion input.
+
+\subsection{The conditional triangle angle}
+
+The three original parameters $t_1,t_2,t_3$ are independent unit-rate
+exponentials. Set $u=t_2/(t_1+t_2)$ and $v=t_3/(t_1+t_3)$.
+The Jacobian from $(t_1,u,v)$ is
+$t_1^2/[(1-u)^2(1-v)^2]$. Integrating $t_1$ gives
+\begin{equation}
+\frac{2(1-u)(1-v)}{(1-uv)^3}\,du\,dv,\qquad \rho^2=uv.
+\end{equation}
+The substitution $v=\rho^2/u$, $\rho^2<u<1$, then gives exactly
+the density \eqref{eq:rho-density}. Its normalization follows from
+the original exponential probability measure.
+
+For $|h|<1$, positive-quadrant polar coordinates give
+\begin{align}
+\int_0^\infty\!\int_0^\infty
+e^{-(r^2+t^2-2hrt)/2}\,dr\,dt
+&=\int_0^{\pi/2}\frac{d\phi}{1-h\sin2\phi}
+=\frac{\pi/2+\arcsin h}{\sqrt{1-h^2}},\\
+\int_0^\infty\!\int_0^\infty
+rt\,e^{-(r^2+t^2-2hrt)/2}\,dr\,dt
+&=\frac1{1-h^2}
++\frac{h\arccos(-h)}{(1-h^2)^{3/2}}.
+\end{align}
+The second is the derivative of the first in $h$.
+Taking $h=\rho\cos\beta$, the normalized angle density and its
+cumulative integral are
+\begin{align}
+f_\beta(\beta\mid\rho)
+&=\frac{1-\rho^2}{\pi}
+\left[\frac1{1-\rho^2\cos^2\beta}
++\frac{\rho\cos\beta\arccos(-\rho\cos\beta)}
+{(1-\rho^2\cos^2\beta)^{3/2}}\right],\\
+\Pr(\beta\le b\mid\rho)
+&=\frac1\pi\left[b+
+\frac{\rho\sin b\arccos(-\rho\cos b)}
+{\sqrt{1-\rho^2\cos^2b}}\right].
+\end{align}
+The cumulative integral is the derivative of
+$[b^2-\arccos(-\rho\cos b)^2]/(2\pi)$. Integrating the tail gives
+\eqref{eq:angle-stop-loss}. The three angular gaps then give
+\begin{equation}\label{supp:eq:p0-moments}
+\begin{aligned}
+p_0(\theta)=\frac3{2\pi^2}\bigg[&
+(\pi-\theta)^2+\mathbb E[(\arccos\rho)^2]-\frac{\pi^2}4\\
+&-\pi\mathbb E[\arcsin(\rho\cos\theta)]
+-\mathbb E[(\arcsin(\rho\cos\theta))^2]\bigg].
+\end{aligned}
+\end{equation}
+
+\subsection{Complete moment summation}
+
+Expanding the positive denominator of the two-share density and
+integrating its two beta factors yields, for $a>0$,
+\begin{equation}
+\mathbb E[\rho^{2a}]
+=\sum_{m=0}^\infty
+\frac{(m+1)(m+2)}{(m+a+1)^2(m+a+2)^2}.
+\end{equation}
+With $j=m+a+1$, the partial fraction identity is
+\begin{equation}
+\frac{(j-a)(j-a+1)}{j^2(j+1)^2}
+=\frac{a(a+1)}{(j+1)^2}+\frac{a(a-1)}{j^2}
++(2a^2-1)\left(\frac1{j+1}-\frac1j\right).
+\end{equation}
+It proves \eqref{eq:rho-recurrence} and the complete integer and
+half-integer moments
+\begin{align}
+\mathbb E[\rho^{2n}]
+&=2n^2\left(\frac{\pi^2}6-\sum_{j=1}^n\frac1{j^2}\right)-2n+1,
+&&n\ge1,\\
+\mathbb E[\rho^{2n+1}]
+&=\frac{(2n+1)^2}{2}
+\left(\frac{\pi^2}2-4\sum_{j=0}^n\frac1{(2j+1)^2}\right)-2n,
+&&n\ge0.
+\end{align}
+For $-\pi/2<\phi<\pi/2$, multiply the recurrence by the
+convergent Taylor coefficients of the inverse sine and its square.
+The resulting equations are
+\begin{align}
+&\sin\phi\cos\phi\,\frac d{d\phi}
+\mathbb E[\arcsin(\rho\sin\phi)]
+-(1+2\sin^2\phi)\mathbb E[\arcsin(\rho\sin\phi)]\notag\\
+&\hspace{3em}=-(2\sin^2\phi-1)\phi-\sin\phi\cos\phi,\\
+&\sin\phi\cos\phi\,\frac d{d\phi}
+\mathbb E[(\arcsin(\rho\sin\phi))^2]
+-(1+2\sin^2\phi)\mathbb E[(\arcsin(\rho\sin\phi))^2]\notag\\
+&\hspace{3em}=\left(\frac{\pi^2}3-2\right)\sin^2\phi
+-(2\sin^2\phi-1)\phi^2-2\phi\sin\phi\cos\phi.
+\end{align}
+The first expectation is odd with derivative $\pi^2/4-2$ at zero.
+The second is even and vanishes there. The homogeneous solution
+$\sin\phi/\cos^3\phi$ is odd with nonzero derivative at zero, so
+these conditions determine the analytic solutions uniquely:
+\begin{align}
+\mathbb E[\arcsin(\rho\sin\phi)]
+&=\left(\frac{\pi^2}4-\phi^2\right)
+\frac{\sin\phi}{\cos^3\phi}
+-\tan\phi-\phi(1+2\tan^2\phi),\\
+\mathbb E[(\arcsin(\rho\sin\phi))^2]
+&=\frac{\pi^2/6-2\phi^2}{\cos^2\phi}
++\left(\frac{\pi^2\phi}6-\frac{2\phi^3}3\right)
+\frac{\sin\phi}{\cos^3\phi}\notag\\
+&\quad-\frac{\pi^2}6-2\phi\tan\phi+\phi^2.
+\label{supp:eq:square-expectation}
+\end{align}
+Their limits at $\phi=\pi/2$ are $\pi/6$ and
+$2/3-\pi^2/36$, respectively; bounded convergence extends the
+expectations to both endpoints. Hence
+$\mathbb E[(\arccos\rho)^2]=\pi^2/18+2/3$.
+Putting $\phi=\pi/2-\theta$ in \eqref{supp:eq:p0-moments} now
+gives \eqref{eq:pzero} at every transverse angle.
+
+\subsection{Independent rational controls}
+
+For $|k|<1$ the original positive series are
+\begin{align}
+\mathbb E[\arcsin(k\rho)]
+&=\sum_{n\ge0}\frac{\binom{2n}{n}}{4^n(2n+1)}
+k^{2n+1}\mathbb E[\rho^{2n+1}],\\
+\mathbb E[(\arcsin(k\rho))^2]
+&=\frac12\sum_{n\ge1}
+\frac{4^n k^{2n}\mathbb E[\rho^{2n}]}{n^2\binom{2n}{n}}.
+\end{align}
+The moments lie between zero and one. The coefficient bounds therefore
+give geometric tails at $k^2=1/4$ and $1/2$. The replay uses 96 terms,
+Machin's arctangent identity for rational bounds on $\pi$, and integer
+square-root bounds for the required radicals. It encloses the original
+conditional-angle integral at $\theta=\pi/3,2\pi/3,\pi/4,3\pi/4$,
+and the independently evaluated elementary values lie inside.
+Every interval has width less than $10^{-27}$. In particular,
+\begin{align}
+\frac{175474084311}{500000000000}
+&<p_0(\pi/3)<\frac{350948168623}{1000000000000},\\
+\frac{78552041409}{1000000000000}
+&<p_0(2\pi/3)<\frac{7855204141}{100000000000}.
+\end{align}
+These coarser displayed intervals also follow from the separate
+reviewer implementation using 20 terms. They are controls on the
+original measure, not evaluations of the final elementary formula.
+Full derivation and replay:
+\ghlink{explore/line-defects/4d-cs-crossing/angular-exchanges.md}{angular chambers};
+independent replay:
+\ghlink{notes/reviews/verify_angular_exchange_measure.py}{original-measure review}.

@@ -1,0 +1,70 @@
+\subsection{The quantum-line distinction and the Yang--Baxter defect}
+
+The matrix $R$ in Remark~\ref{rem:fusion} is the quantum crossing
+characterized by Yang--Baxter and determinant fusion. It is not the
+ordinary exponential $R_{\mathrm{bare}}$ merely because their full
+traces agree. Comparing the two complete matrices gives
+\begin{equation}\label{eq:quantum-line-residual}
+\boxed{z^3[\hbar^3](R-R_{\mathrm{bare}})
+=\left(\frac{N^2}{36}+\frac{N^2}{12\pi^2}+\frac16\right)c.}
+\end{equation}
+The trace of $c$ is zero, so Proposition~\ref{prop:cubic} could not
+detect this difference. The original ordinary graph sum is now fixed
+independently, rather than reconstructed from a fusion constraint.
+
+The distinction has a direct gauge-theoretic meaning.
+Classical representation lines can require new couplings to
+holomorphic derivatives of the connection to define quantum lines
+\cite[Sections~8.1 and~8.2.1, equations~(8.1)--(8.2), (8.9)--(8.11)]{CWY1}.
+Those terms begin at order $\hbar^2$ and are absent from the ordinary
+coupling used in Theorem~\ref{thm:bare-crossing}.
+
+\begin{corollary}[Nonzero defect of the ordinary crossing]\st{P+C}
+\label{cor:bare-ybe}
+Use the framed coordinate $u=z-N\theta\hbar/(2\pi)$.
+For $R_{\mathrm{bare}}=AI+BP$, the ratio $B/A$ through cubic order is
+\begin{equation}
+\frac BA=\frac\hbar u
+-\left(\frac{N^2}{36}+\frac{N^2}{12\pi^2}+\frac16\right)
+\frac{\hbar^3}{u^3}\pmod{\hbar^4}.
+\end{equation}
+For spectral differences $u,v,u+v$, the coefficient of $\hbar^4$ in
+the Yang--Baxter difference of the three ordinary matrices is
+\begin{equation}\label{eq:bare-ybe-defect}
+-\left(\frac{N^2}{36}+\frac{N^2}{12\pi^2}+\frac16\right)
+\frac{u^2+uv+v^2}{u^2v^2(u+v)^2}
+\left(P_{12}P_{23}-P_{23}P_{12}\right).
+\end{equation}
+This full tensor is nonzero at generic noncoincident spectral
+differences for $N\ge2$.
+\end{corollary}
+\begin{proof}
+Divide the $P$ coefficient by the $I$ coefficient using the original
+orders one and two and \eqref{eq:bare-cubic}. In the variable $z$ the
+cubic ratio has coefficient
+$N^2\theta^2/(4\pi^2)-N^2/36-N^2/(12\pi^2)-1/6$.
+Changing to $u$ gives the displayed ratio.
+Writing this ratio temporarily as $U$, the permutation algebra gives
+the exact scalar Yang--Baxter difference
+$U(u)U(v)-U(u+v)(U(u)+U(v))$, multiplied by
+$P_{12}P_{23}-P_{23}P_{12}$. Its order-two term is zero and its
+order-four term is \eqref{eq:bare-ybe-defect}. Unknown fourth-order
+terms in $U$ first enter that quadratic relation at order five.
+The common scalar factors equal one at order zero and do not change
+the first nonzero difference.
+\end{proof}
+
+A linear order-$\hbar^2$ coupling to $\partial_z^2A$ on either line
+can already contribute at the required order, because
+\begin{equation}
+\partial_{z_1}^2\frac1{z_1-z_2}
++\partial_{z_2}^2\frac1{z_1-z_2}
+=\frac4{(z_1-z_2)^3}.
+\end{equation}
+If identical corrections of this form supply
+\eqref{eq:quantum-line-residual}, each line's coefficient would be
+$\hbar^2(N^2/144+N^2/(48\pi^2)+1/24)$.
+This is a necessary matching value, not an independent original
+gauge-variation calculation. Deriving the prescribed quantum-line
+couplings is the remaining physical gate; no ordinary bulk graph or
+normalization is adjusted to impose the match.

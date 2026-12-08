@@ -1,0 +1,299 @@
+\subsection{All six individual exchange chambers}
+
+The trace in Proposition~\ref{prop:cubic} combines several different
+ordered integrals. We now evaluate each one, keeping its complete colour
+operator. Let $p_0(\theta)$ be the probability that the three endpoint
+rankings agree after the first line has been sorted.
+
+\begin{proposition}[Six cubic exchange integrals]\st{P+C}
+\label{prop:six-exchanges}
+For $0<\theta<\pi$,
+\begin{equation}\label{eq:pzero}
+\begin{aligned}
+p_0(\theta)={}&\frac13+\frac1{\pi^2}
++\frac{3\theta^2-6\pi\theta+2\pi^2}{\pi^2\sin^2\theta}
++\frac{3(\pi-\theta)\cos\theta}{\pi^2\sin\theta}\\
+&-\frac{\theta(\pi-\theta)(2\pi-\theta)\cos\theta}
+{\pi^2\sin^3\theta}.
+\end{aligned}
+\end{equation}
+The six scalar integrals and their full defining-representation colours
+are in Table~\ref{tab:six-exchanges}. Each scalar entry is $z^3$ times
+its integral; multiply it by the colour and by $\hbar^3/z^3$ to obtain
+that graph's contribution.
+\end{proposition}
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Second-line order & Scalar entry & Full colour\\
+\midrule
+$123$ & $\dfrac{p_0(\theta)}6$
+& $(1+3/N^2)P-(3/N+1/N^3)I$\\[3pt]
+$132$ & $\dfrac{2-3\theta/\pi-2p_0(\theta)+p_0(\pi-\theta)}{12}$
+& $(-1+3/N^2)P+(N-2/N-1/N^3)I$\\[3pt]
+$213$ & $\dfrac{2-3\theta/\pi-2p_0(\theta)+p_0(\pi-\theta)}{12}$
+& $(-1+3/N^2)P+(N-2/N-1/N^3)I$\\[3pt]
+$231$ & $\dfrac{3\theta/\pi-1+p_0(\theta)-2p_0(\pi-\theta)}{12}$
+& $(-1+3/N^2)P-(1/N+1/N^3)I$\\[3pt]
+$312$ & $\dfrac{3\theta/\pi-1+p_0(\theta)-2p_0(\pi-\theta)}{12}$
+& $(-1+3/N^2)P-(1/N+1/N^3)I$\\[3pt]
+$321$ & $\dfrac{p_0(\pi-\theta)}6$
+& $(N^2-3+3/N^2)P-I/N^3$\\[2pt]
+\bottomrule
+\end{tabular}
+\caption{Every ordered three-exchange graph. The first line has order
+$123$. Sorting it contributes $1/3!$, already included in the scalar
+column. No trace or colour channel has been removed.}
+\label{tab:six-exchanges}
+\end{table}
+
+\begin{proof}
+At $|z|=1$ each exchange has radial density
+$1/[\pi(1+|X|^2)^2]$. Its exact exponential mixture is
+$\int_0^\infty e^{-t}(t/\pi)e^{-t|X|^2}\,dt$.
+Conditional on the three positive parameters, the two differences
+from the first sampled point are isotropic Gaussians with correlation
+\begin{equation}
+\rho=\sqrt{\frac{t_2t_3}{(t_1+t_2)(t_1+t_3)}},\qquad
+f_\rho(\rho)=\frac{4\rho}{(1-\rho^2)^3}
+\left[-(1+\rho^2)\log\rho^2-2(1-\rho^2)\right].
+\label{eq:rho-density}
+\end{equation}
+If $\beta$ is the angle at the first point, its conditional positive
+part has the exactly integrated value
+\begin{equation}
+\mathbb E[(\beta-\theta)_+\mid\rho]
+=\frac{(\pi-\theta)^2+(\arccos\rho)^2
+-\bigl(\arccos(-\rho\cos\theta)\bigr)^2}{2\pi}.
+\label{eq:angle-stop-loss}
+\end{equation}
+The three pairwise ties cut the circle of directions modulo $\pi$
+into the triangle's three angles. Rotation invariance therefore gives
+$p_0(\theta)=3\mathbb E[(\beta-\theta)_+]/\pi$.
+The moments of \eqref{eq:rho-density} obey
+\begin{equation}
+(a+1)^2\mathbb E[\rho^{2a}]
+-a^2\mathbb E[\rho^{2a+2}]=1.
+\label{eq:rho-recurrence}
+\end{equation}
+Summing the convergent inverse-sine series in
+\eqref{eq:angle-stop-loss} gives \eqref{eq:pzero}; all elementary
+primitives, endpoint values and convergence bounds are derived in
+Section~\Sref{supp:angular-chambers}.
+
+Reversing the second ranking gives probability $p_0(\pi-\theta)$
+for three inversions. Each pair inverts with probability $\theta/\pi$.
+Total probability one and expected inversion count $3\theta/\pi$
+fix the one- and two-inversion probabilities. Reversing both endpoint
+coordinates pairs $132$ with $213$ and $231$ with $312$, giving the
+scalar column, including the first-line factor $1/6$.
+For the colour column, expand every ordered product with
+$\sum_at_a\otimes t^a=P-I/N$. Matrix-unit completeness gives each
+displayed coefficient at symbolic rank. Independent complete matrix
+contractions at ranks two, three and four give the same operators.
+\end{proof}
+
+The limits are $p_0(0^+)=1$, $p_0(\pi^-)=0$ and
+$p_0(\pi/2)=1/12+1/\pi^2$. Thus only $123$ survives at the parallel
+endpoint and only $321$ at the antiparallel endpoint. Independent
+rational bounds from the original positive correlation series verify
+\eqref{eq:pzero} at $\pi/3,2\pi/3,\pi/4,3\pi/4$; their widths
+are less than $10^{-27}$. The odd-permutation sum gives exactly
+$6H(\theta)-1+3\theta/\pi$, recovering the earlier trace calculation.
+
+\subsection{The two individual interacting chambers}
+
+Let the two bulk vertices be $U,V$. Their orders on the two lines
+either agree or disagree, as in Figure~\ref{fig:two-bulk-orders}.
+The unrestricted graph has symmetry factor $1/2$. The two labeled
+chambers of either type are exchanged by $U\leftrightarrow V$;
+their multiplicity cancels that factor. The formulas below therefore
+give the complete contribution of each order type.
+
+\begin{proposition}[Two ordered bulk integrals]\st{P+C}
+\label{prop:ordered-bulk}
+Before colour and $\hbar^3$, the two integrals are
+\begin{equation}\label{eq:ordered-bulk}
+\begin{aligned}
+\text{same order}={}&\frac1{4z^3}\left[
+H(\theta)+\frac7{18}-\frac\theta\pi+\frac{\theta^2}{\pi^2}
+-\frac1{3\pi^2}-\frac{p_0(\theta)+p_0(\pi-\theta)}3\right],\\
+\text{opposite order}={}&\frac1{4z^3}\left[
+H(\theta)-\frac7{18}+\frac\theta\pi-\frac{\theta^2}{\pi^2}
++\frac1{3\pi^2}+\frac{p_0(\theta)+p_0(\pi-\theta)}3\right].
+\end{aligned}
+\end{equation}
+Their full colour operators are, respectively,
+\begin{equation}\label{eq:ordered-bulk-colours}
+2P-2NI,\qquad (2-N^2)P-NI.
+\end{equation}
+\end{proposition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.85,>=Stealth,
+ vertex/.style={circle,fill=black,inner sep=2pt}]
+\begin{scope}
+\draw[thick,->] (-2,-1.4)--(-2,1.5);
+\draw[thick,->] (2,-1.4)--(2,1.5);
+\node[vertex,label=above:$U$] (u) at (-.3,.65){};
+\node[vertex,label=below:$V$] (v) at (.3,-.65){};
+\draw (u)--(-2,.8) (u)--(2,.8) (u)--(v)
+      (v)--(-2,-.8) (v)--(2,-.8);
+\node at (0,-1.85){same order};
+\end{scope}
+\begin{scope}[shift={(6.5,0)}]
+\draw[thick,->] (-2,-1.4)--(-2,1.5);
+\draw[thick,->] (2,-1.4)--(2,1.5);
+\node[vertex,label=above:$U$] (u) at (-.3,.65){};
+\node[vertex,label=below:$V$] (v) at (.3,-.65){};
+\draw (u)--(-2,.8) (u)--(2,-.8) (u)--(v)
+      (v)--(-2,-.8) (v)--(2,.8);
+\node at (0,-1.85){opposite order};
+\end{scope}
+\end{tikzpicture}
+\caption{The two inequivalent endpoint orderings of the interacting
+bulk tree. Arrows give increasing line parameters. These are ordering
+diagrams; the geometric crossing angle remains the arbitrary
+$0<\theta<\pi$ in \eqref{eq:ordered-bulk}.}
+\label{fig:two-bulk-orders}
+\end{figure}
+
+\begin{proof}
+Keep each endpoint-order indicator before the tangent Gaussian
+integrals in Section~\Sref{supp:cubic}. The line-contracted propagator
+numerator depends only on its normal coordinate and spectral
+separation, so the endpoint tangent enters only its Gaussian
+denominator. With the original parameters $A\lambda,A(1-\lambda)$
+and $B\mu,B(1-\mu)$, the two endpoint differences are the corresponding
+tangent contractions of $U-V$ plus independent centered noises of variances
+$1/[2A\lambda(1-\lambda)]$ and
+$1/[2B\mu(1-\mu)]$. Keeping these noises retains the complete
+ordered integrals.
+
+The unrestricted Gaussian moment is the earlier $H(\theta)$.
+Its signed counterpart, obtained by inserting the product of the two
+endpoint signs, reduces from the same original Schwinger integral to
+\begin{equation}
+\frac1{12}-\frac1{\pi^2}
++\frac1{\pi^2}\mathbb E[(\arcsin(\rho\cos\theta))^2],
+\label{eq:signed-bulk-moment}
+\end{equation}
+with exactly the density \eqref{eq:rho-density}.
+The two one-sign moments vanish by simultaneous reversal. Each chamber
+is therefore one quarter of the sum or difference of the unrestricted
+and signed moments. The original Gaussian sign contraction, the two
+Schwinger changes of variables and the correlation marginal are
+computed in Section~\Sref{supp:ordered-bulk}. Applying the moment
+recurrence \eqref{eq:rho-recurrence} gives \eqref{eq:ordered-bulk}.
+
+The internal colour contraction is
+$\tr([t_a,t_b][t_d,t_e])$.
+In the same order its four trace words contract to
+$P,NI,NI,P$, with signs $+,-,-,+$; in the opposite order they give
+$P,N^2P,NI,P$ with those signs. The scalar generator commutes, so full
+matrix units may be used without changing the traceless answer.
+This proves \eqref{eq:ordered-bulk-colours} at every rank.
+\end{proof}
+
+At $\theta=\pi/2$ the two scalar integrals are
+\begin{equation}
+\frac1{z^3}\left(\frac1{48}-\frac1{4\pi^2}\right),\qquad
+\frac1{z^3}\left(\frac1{4\pi^2}-\frac1{48}\right),
+\end{equation}
+and the full interacting contribution is
+\begin{equation}
+\frac{N^2}{z^3}\left(\frac1{48}-\frac1{4\pi^2}\right)c.
+\label{eq:right-angle-bulk}
+\end{equation}
+An independent perpendicular integration gives
+$\int_0^1dq\int_0^\infty t\,dt/[(t+q)(t+1-q)(t+1)^2]
+=2-\pi^2/6$, verifying the normalization in
+\eqref{eq:right-angle-bulk} without the general-angle series.
+Both colours have full trace $-2N(N^2-1)$, so their traced sum is
+exactly $-N(N^2-1)H(\theta)/z^3$.
+
+\subsection{Remaining bulk graphs and the full ordinary matrix}
+
+\begin{proposition}[Complete remaining propagator zeros]\st{P+C}
+\label{prop:remaining-bulk}
+The cubic bulk triangle and the four-vertex bulk graph vanish as
+complete colour-valued amplitudes, including their ghost contractions,
+at every positive heat cutoff and on every ordered Wilson chamber.
+\end{proposition}
+\begin{proof}
+The full propagator numerator in \cite[(4.5)]{CWY1} is
+\begin{equation}\label{eq:full-bulk-numerator}
+x\,dy\wedge d\bar z+y\,d\bar z\wedge dx
++2\bar z\,dx\wedge dy.
+\end{equation}
+Its differentials are endpoint differences, as in
+\cite[(8.26), Section~8.5.1]{CWY1}. The field-degree convention in
+that section gives a common graded bracket tensor for the full form.
+Its endpoint degrees $(1,1)$ are gauge propagators; $(0,2)$ and $(2,0)$
+are the oriented ghost contractions. Thus retaining the entire form
+retains their relative Wick signs and multiplicities.
+
+Contraction of \eqref{eq:full-bulk-numerator} with
+$x\partial_x+y\partial_y+2\bar z\partial_{\bar z}$ gives zero.
+All internal edges share the corresponding weighted relative vector
+field on bulk configuration space. For three vertices there are six
+independent relative partial differentials. The triangle product has
+degree six and a common nonzero vector in its kernel, so it is zero.
+The polynomial identity extends to total coincidence. In a triangle
+with one external gauge leg at each vertex there are exactly three
+compatible internal field assignments: the gauge loop and the two
+oriented ghost loops. Each is nonzero separately; their symbolic
+exterior coefficients cancel exactly.
+
+For four vertices there are nine relative partial differentials.
+The five internal propagators of $K_4$ with one edge removed have
+degree ten, so their product is zero. In both cases finite heat
+cutoffs multiply each numerator by a radial scalar and preserve the
+identity. These vanishings precede every colour contraction and
+every Wilson ordering integral.
+
+Finally $m+v=6$ at cubic order. Same-line propagators, repeated
+same-line attachments at a vertex, tadpoles and parallel bulk edges
+vanish by the identities already used in
+Proposition~\ref{prop:crossing}; vacuum factors cancel. The remaining
+cases are the six exchanges, the two-vertex tree, the triangle and
+$K_4$ with one edge removed. This exhausts the ordinary graph list.
+\end{proof}
+
+\begin{theorem}[Complete ordinary cubic crossing]\st{P+C}
+\label{thm:bare-crossing}
+For the ordinary path-ordered Wilson exponentials with no additional
+holomorphic-derivative coupling, the complete untraced coefficient is
+\begin{equation}\label{eq:bare-cubic}
+\begin{aligned}
+z^3[\hbar^3]R_{\mathrm{bare}}={}&
+\left[\frac{N^2\theta^2}{4\pi^2}-\frac\theta\pi+\frac13
++\frac1{2N^2}-\frac{N^2}{36}-\frac{N^2}{12\pi^2}\right]P\\
+&+\left[-\frac{N\theta^2}{4\pi^2}+\frac{N\theta}{2\pi}
++\frac\theta{2\pi N}-\frac1{2N}-\frac1{6N^3}
+-\frac{5N}{36}+\frac{N}{12\pi^2}\right]I.
+\end{aligned}
+\end{equation}
+Its full trace is \eqref{eq:cubictrace}.
+\end{theorem}
+\begin{proof}
+Multiply each of the six scalar entries in Table~\ref{tab:six-exchanges}
+by its complete colour, and add the two products of
+\eqref{eq:ordered-bulk} and \eqref{eq:ordered-bulk-colours}.
+Substitute \eqref{eq:pzero} and the elementary $H(\theta)$ of
+Proposition~\ref{prop:cubic}. All inverse trigonometric and singular
+trigonometric terms cancel, giving both coefficients in
+\eqref{eq:bare-cubic}. Proposition~\ref{prop:remaining-bulk} supplies
+the complete topology exhaustion. No fusion or Yang--Baxter identity
+enters this assembly. Taking $\Tr P=N$ and $\Tr I=N^2$ gives the
+previous trace independently.
+\end{proof}
+
+The original integration and assembly are replayed by
+\ghlink{explore/line-defects/4d-cs-crossing/angular_exchanges.py}{the six-chamber replay},
+\ghlink{explore/line-defects/4d-cs-crossing/individual-bulk/verify_two_vertex.py}{the two-vertex replay},
+and \ghlink{explore/line-defects/4d-cs-crossing/individual-bulk/verify_remaining_topologies.py}{the complete bulk-form replay}.

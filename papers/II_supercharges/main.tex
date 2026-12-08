@@ -5,8 +5,14 @@
 \usepackage[utf8]{inputenc}
 \usepackage[a4paper,left=2.05cm,right=2.05cm,top=2.00cm,bottom=2.00cm,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
 \let\Bbbk\relax
 \IfFileExists{newpxtext.sty}{\usepackage{newpxtext}\usepackage{newpxmath}}{\usepackage{mathpazo}}
+\ifdefined\pdfmapfile
+  \pdfmapfile{+ps2pk35.map}
+  \pdfmapfile{+upl.map}
+  \pdfmapfile{+pazo.map}
+\fi
 \usepackage{microtype}
 \usepackage{booktabs,array,tabularx,longtable}
 \usepackage[dvipsnames]{xcolor}
@@ -84,7 +90,7 @@
 \newcommand{\Sref}[1]{\compref{S}{#1}}
 
 % ---- Links to the repository.
-\newcommand{\ghlink}[2]{\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/#1}{#2}}
+\newcommand{\ghlink}[2]{\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/research/complete-five-loop-kernels-20261207/#1}{#2}}
 \makeatletter
 \newcommand{\ghkey}[2]{\@ifundefined{ghpath@#1}{#2\PackageWarning{ghkey}{Unknown repository key #1}}{\begingroup\edef\x{\endgroup\noexpand\ghlink{\csname ghpath@#1\endcsname}}\x{#2}}}
 \makeatother
@@ -99,7 +105,7 @@
 
 \title{\vspace{-1.0em}\textbf{Exact Feynman diagrams of twisted supersymmetric theories, II:\\ Quantum supercharges, anomalies and all-order quantization}}
 \author{Holomorphic--Topological Feynman Diagrams Project}
-\date{7 December 2026}
+\date{9 December 2026}
 
 \begin{document}
 \maketitle
@@ -116,6 +122,7 @@
 \input{sec8_central}
 \input{sec9_higher}
 \input{sec10_open}
+\input{sec11_conclusion}
 \appendix
 \input{appendix_certificates}
 

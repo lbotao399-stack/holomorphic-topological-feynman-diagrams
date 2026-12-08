@@ -1,0 +1,40 @@
+{
+  "status": "pending",
+  "certified_order_five_numerical_value": false,
+  "completed": [
+    "all graph and color support",
+    "zero-source circuit identity",
+    "all input component signs",
+    "symbolic local cofactor and currents",
+    "exact local moments",
+    "full fourth-order numerical calibration"
+  ],
+  "pending": [
+    "two fifth-order antisymmetric path integrals"
+  ],
+  "resume_command": "python -u explore/physics/6d-nilpotency/matrix_cycle/order_five_su2/calculate.py --order 5 --write",
+  "scope": "one specified soft-ghost physical functional; no unrestricted nilpotency or relative-weight claim",
+  "score_change": 0,
+  "run_state": "stopped before the fifth-order numerical certificate completed",
+  "independent_replay": {
+    "date": "2026-12-08",
+    "reviewer": "parent integration session",
+    "support.py": {
+      "color_checks": 4116,
+      "component_signs": 240,
+      "zero_compositions": 146,
+      "pending_compositions": 2
+    },
+    "zero_source.py": {
+      "rank_checks": 938,
+      "response_coefficients": 131976
+    },
+    "local_check.py": {
+      "exact_moments": 8000
+    },
+    "lie_colors.py": {
+      "matrix_comparisons": 8232
+    },
+    "all_exit_codes": 0
+  }
+}

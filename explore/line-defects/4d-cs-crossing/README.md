@@ -2,7 +2,15 @@
 
 On $\mathbb R^2\times\mathbb C$, let the first oriented line run along $(s,0)$ at $z_1$ and the second along $(t\cos\theta,t\sin\theta)$ at $z_2$, with $0<\theta<\pi$ and $z=z_1-z_2\ne0$. We compute the vacuum-normalized crossing at these geometric spectral parameters in the flat gauge of Costello, Witten and Yamazaki. The Wilson couplings are the ordinary path-ordered exponentials. A finite line counterterm translating a spectral parameter would translate the formulas too. [Source, §§3.6, 4 and eq. (8.26)](https://arxiv.org/pdf/1709.09993)
 
-At cubic order the two-vertex graph and the ordered exchanges have separate finite-angle integrations. Their sum gives the double trace. The determinant vertex fixes the complete crossing in the defining representation as a formal series. [Two-vertex integral and exchange probabilities](cubic-trace.md) · [Determinant and both color channels](fusion.md)
+At cubic order, all six exchange chambers, both ordered two-vertex chambers and every remaining ordinary bulk topology have now been evaluated with their complete color operators. Their sum gives the ordinary path-ordered crossing. The determinant vertex instead fixes a quantum crossing under the Yang–Baxter and determinant-intertwiner assumptions. The two matrices have the same full trace but differ at cubic order by the nonzero, angle-independent term
+
+$$
+z^3[\hbar^3](R-R_{\rm bare})=
+\left(\frac{N^2}{36}+\frac{N^2}{12\pi^2}+\frac16\right)
+\left(P-\frac IN\right).
+$$
+
+Here $P$ exchanges the two defining representations and $I$ is their identity. The [complete ordinary calculation](individual-bulk/README.md) proves this distinction without inferring any individual graph from fusion. The independent derivation of the quantum line's higher holomorphic-derivative couplings remains open. [Original cubic trace](cubic-trace.md) · [Conditional quantum determinant calculation](fusion.md) · [CWY I, §§8.1–8.2.1](https://arxiv.org/pdf/1709.09993)
 
 ## One exchange, including topological Fourier momentum
 
@@ -103,4 +111,4 @@ python3 explore/line-defects/4d-cs-crossing/verify.py
 
 ## Complete individual cubic exchanges
 
-The [arbitrary-angle calculation](angular-exchanges.md) now evaluates each of the six original three-exchange ordering chambers for every transverse angle, with its complete color tensor. It includes the closed source-measure derivation, independent exact series enclosures, and the earlier perpendicular case. Run `python3 explore/line-defects/4d-cs-crossing/angular_exchanges.py` from the repository root. Individual interacting bulk graphs remain open.
+The [arbitrary-angle calculation](angular-exchanges.md) evaluates each of the six original three-exchange ordering chambers for every transverse angle, with its complete color tensor. It includes the closed source-measure derivation, independent exact series enclosures, and the earlier perpendicular case. Run `python3 explore/line-defects/4d-cs-crossing/angular_exchanges.py` from the repository root. The [individual interacting calculation](individual-bulk/two_vertex.md) now completes both two-vertex chambers; the [remaining-topology proof](individual-bulk/remaining_topologies.md) includes the full gauge/ghost cancellations and assembles the ordinary cubic matrix.

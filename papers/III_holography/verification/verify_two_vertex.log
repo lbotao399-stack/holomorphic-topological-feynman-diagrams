@@ -1,0 +1,11 @@
+Original endpoint noises, all eight covariances, signed Gaussian moment and perpendicular factorization passed.
+Scale/line-share changes, signed rho Jacobian and complete original-bulk correlation marginal passed.
+All-order moment second differences, complete signed bulk sum and both angular chamber formulas passed.
+Separate perpendicular original integral: both integrations give 2-pi^2/6, with the correct 1/(8*pi^2) factor.
+Both full bulk colors derived at symbolic rank and independently checked entry by entry at ranks 2,3,4.
+Independent signed bulk enclosure at theta=1/3*pi: -10273797891369222193070/1000000000000000000000000 < S < -10273797891369222193069/1000000000000000000000000.
+Independent signed bulk enclosure at theta=1/4*pi: -1626585884871029808849/1000000000000000000000000 < S < -1626585884871029808848/1000000000000000000000000.
+Independent original-measure bulk summations pass at two acute angles and both reflected angles.
+Independent old trace exactly recovered; perpendicular untraced term is N^2*(1/48-1/(4*pi^2))*c/z^3.
+Nonzero fusion comparison residual retained: (N^2/36+N^2/(12*pi^2)+1/6)*c/z^3.
+Two individual ordered bulk graph integrals passed; remaining topologies have a separate replay.

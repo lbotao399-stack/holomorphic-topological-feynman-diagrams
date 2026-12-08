@@ -1,5 +1,7 @@
 # Two cubic vertices between straight Wilson lines
 
+**Continuation and scope.** The full-trace calculation below remains unchanged. The later [individual exchange](angular-exchanges.md) and [individual bulk](individual-bulk/README.md) calculations retain all matrix coefficients and complete every ordinary cubic topology. They show that determinant fusion and the ordinary crossing have equal full traces but differ by $z^{-3}(N^2/36+N^2/(12\pi^2)+1/6)(P-I/N)$ at order $\hbar^3$. Thus the trace agreement below does not identify the two matrices; the [fusion note](fusion.md) has been qualified accordingly.
+
 We evaluate the order-$\hbar^3$ coefficient of the trace over both defining $\mathfrak{sl}_N$ lines. The Wilson couplings, trace pairing, geometric separation $z=z_1-z_2$ and angle $0<\theta<\pi$ are those of the [original crossing](README.md). Write $H(\theta)/z^3$ for the integral of the graph with two cubic vertices joined by a propagator, each vertex attached once to each straight line. This number precedes its symmetry factor and color. The closed expression is
 
 $$
@@ -160,7 +162,7 @@ z^3[\hbar^3]\operatorname{Tr}R
 \end{aligned}
 $$
 
-At $N=3$ and $\theta=\pi/3$ this trace is $-8/9$. Both the exchange and two-vertex terms contain a nonzero contribution involving $H(\pi/3)$, and these contributions cancel. The right-angle value is $(N^2-1)(N^2-4)/(12N)$. The [determinant calculation](fusion.md) gives both eigenchannels and recovers this trace at every angle.
+At $N=3$ and $\theta=\pi/3$ this trace is $-8/9$. Both the exchange and two-vertex terms contain a nonzero contribution involving $H(\pi/3)$, and these contributions cancel. The right-angle value is $(N^2-1)(N^2-4)/(12N)$. The [determinant calculation](fusion.md) gives both channels of the conditional quantum crossing and recovers this trace at every angle. The ordinary matrix is now given independently by the [complete original-graph assembly](individual-bulk/remaining_topologies.md).
 
 ~~~sh
 python3 explore/line-defects/4d-cs-crossing/cubic_trace.py

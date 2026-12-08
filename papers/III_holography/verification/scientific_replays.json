@@ -1,0 +1,35 @@
+[
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-u",
+      "explore/line-defects/4d-cs-crossing/angular_exchanges.py"
+    ],
+    "exit_code": 0,
+    "source_sha256": "472e50d5bd9cc96fc4a47e5d8dfa61c4bfd16931312be4f0414744e587769af4",
+    "log": "verification/angular_exchanges.log",
+    "log_sha256": "54397618050611756be27b8625cc452b0a415910c98edf829d4e8159d474b3ba"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-u",
+      "explore/line-defects/4d-cs-crossing/individual-bulk/verify_two_vertex.py"
+    ],
+    "exit_code": 0,
+    "source_sha256": "5ac97cd0cd5ee164a6ce8566fe6be79b8b85d77f079c4d6a7858250fb68bd5b9",
+    "log": "verification/verify_two_vertex.log",
+    "log_sha256": "caa7da9f91bcfa87eac4914f993becec80bd8288f6f10fb3ce963ea4f1108fad"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-u",
+      "explore/line-defects/4d-cs-crossing/individual-bulk/verify_remaining_topologies.py"
+    ],
+    "exit_code": 0,
+    "source_sha256": "17d37fe1c3cc5ef74ee741e2560c673d03217e90ef1167095ac67eecf9db3489",
+    "log": "verification/verify_remaining_topologies.log",
+    "log_sha256": "61f8620c987feff5339d2de0d31f0d201fa65af5827057df669e43e2b76f366a"
+  }
+]

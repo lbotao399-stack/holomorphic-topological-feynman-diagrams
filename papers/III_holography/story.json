@@ -1,114 +1,290 @@
 [
- {
-  "id": "ribbon-genus-law",
-  "claim": "every connected Q_n fan carries the colour power N^(n+2-r-b-2h), so boundary loop order n and bulk genus h are independent indices",
-  "files": ["main"],
-  "window": 40,
-  "all": ["Ribbon genus law", "n\\+2-r-b-2h", "genus"]
- },
- {
-  "id": "six-over-n2-scheme",
-  "claim": "the one-handle coefficient 6 in N^2+6 of the two-loop single-trace fan is moved to any value y by a genus-one redefinition S, so it is not an invariant target",
-  "files": ["main"],
-  "window": 60,
-  "all": ["N\\^2\\+6", "e\\^\\{\\\\hbar\\^2S\\}", "N\\^2\\+y", "2\\\\alpha\\[pq\\]\\^2"]
- },
- {
-  "id": "genus-one-invariant",
-  "claim": "the scheme-independent genus-one one-to-one comparison on cohomology is 0=0",
-  "files": ["main"],
-  "window": 30,
-  "all": ["1\\\\to1", "cohomology is \\$0=0\\$", "B_\\{21\\}"]
- },
- {
-  "id": "determinant-all-orders",
-  "claim": "only Q_n contributes to the determinant source response at Berezin degree three, giving a closed all-rank formula with first nonzero rank n+2 (even n) or n+1 (odd n)",
-  "files": ["main"],
-  "window": 60,
-  "all": ["All-order determinant response", "Only \\$Q_n\\$ contributes", "N=n\\+2", "N=n\\+1"]
- },
- {
-  "id": "relative-brane-cycle",
-  "claim": "an explicit 8,610-term cycle of the relative giant-graviton complex has Berezin integral -2! O_0/16, and -(2!)^k O_0/16 at every flavour number",
-  "files": ["main"],
-  "window": 80,
-  "all": ["Relative brane cycle", "8\\{,\\}610", "D_r", "-\\\\frac\\{2!\\}\\{16\\}\\\\cO_0"]
- },
- {
-  "id": "surjectivity-level24",
-  "claim": "integration is surjective onto the 1,757-dimensional U(2) cohomology of the level-24 derivative-free sector for every k",
-  "files": ["main"],
-  "window": 30,
-  "all": ["surjective", "1\\{,\\}757", "\\(4,4,4;0,0\\)"]
- },
- {
-  "id": "supertranslation-lifts",
-  "claim": "odd and even superfield translations lift to the relative complex and give brane representatives of all eight threshold components at every bidegree, non-exact and indecomposable",
-  "files": ["main"],
-  "window": 60,
-  "all": ["Lifted translations", "J_L", "Non-exactness and indecomposability", "12\\+\\|I\\|"]
- },
- {
-  "id": "stable-lift-argued",
-  "claim": "a finite permutation homotopy gives lifts of every fixed-charge tree-level class once k is at least the maximal letter number; argued, level-36 chain not expanded",
-  "files": ["main"],
-  "window": 60,
-  "all": ["Stable surjectivity", "\\\\st\\{A\\}", "k\\\\ge12\\+6n", "Not computed"]
- },
- {
-  "id": "further-twist-locality",
-  "claim": "the eleven-dimensional further-twist symbol is a Koszul complex in normal momentum whose cohomology at t=0 forbids a uniform translation-invariant local contraction",
-  "files": ["main"],
-  "window": 50,
-  "all": ["Koszul", "R/\\(q_3,q_4,q_5\\)", "No uniform local contraction", "\\\\mathrm\\{id\\}"]
- },
- {
-  "id": "genus-four-conditional",
-  "claim": "an admissible three-scalar polarization cancels every donor fusion and has its first scalar response at genus four, conditional on the flat vertex prescription",
-  "files": ["main"],
-  "window": 50,
-  "all": ["Donor cancellation", "6-24\\+18=0", "31\\}\\{64012032000", "Conditional on the flat vertex prescription"]
- },
- {
-  "id": "ward-period-free",
-  "claim": "explicit combinations of Jacobiator coefficients eliminate the unknown q_4, q_5, q_6, and strict Jacobi forces Moyal-type coefficients",
-  "files": ["main"],
-  "window": 50,
-  "all": ["7J_4\\^\\{\\(2\\)\\}-162J_4\\^\\{\\(1\\)\\}", "46656", "Moyal", "6q_1"]
- },
- {
-  "id": "curvature-zero-projection",
-  "claim": "the C wedge X_8 coupling gives 24 membranes on K3 x K3, its flat fourth Chern vertex closes with five-field terms, and the completed class has zero projection on the ten-input two-loop detector",
-  "files": ["main"],
-  "window": 120,
-  "all": ["-24\\\\int", "Cauchy--Binet", "Zero projection", "\\\\det\\^\\{-3\\}"]
- },
- {
-  "id": "crossing-weights",
-  "claim": "two straight Wilson lines crossing at angle theta have ordered order-hbar^2 exchange weights (pi-theta)/(2 pi z^2) and theta/(2 pi z^2), giving c^2/(2z^2) + N theta c/(2 pi z^2) for sl_N",
-  "files": ["main"],
-  "window": 60,
-  "all": ["\\\\frac\\{\\\\pi-\\\\theta\\}\\{2\\\\pi z\\^2\\}", "\\\\frac\\{\\\\theta\\}\\{2\\\\pi z\\^2\\}", "rotation-invariant", "\\\\frac\\{N\\\\theta\\}\\{2\\\\pi z\\^2\\}"]
- },
- {
-  "id": "cubic-trace",
-  "claim": "the order-hbar^3 trace of the crossing combines a two-vertex bulk integral H(theta) and the odd-ordering probability p = 6H - 1 + 3 theta/pi into -(N^2-1)/(3N) + N(N^2-1)(theta/(2 pi) - 1/6)",
-  "files": ["main"],
-  "window": 40,
-  "all": ["Cubic trace", "6H\\(\\\\theta\\)-1\\+\\\\frac\\{3\\\\theta\\}\\{\\\\pi\\}", "-\\\\frac\\{N\\^2-1\\}\\{3N\\}"]
- },
- {
-  "id": "three-line-cancellation",
-  "claim": "the cubic bulk vertex on three lines cancels the offset dependence of the ordered two-propagator graphs, leaving the symmetrized product",
-  "files": ["main"],
-  "window": 40,
-  "all": ["Three-line cancellation", "2p_i-1", "\\\\tfrac12\\\\bigl\\(c_\\{ij\\}c_\\{ik\\}\\+c_\\{ik\\}c_\\{ij\\}\\\\bigr\\)"]
- },
- {
-  "id": "open-normalized-bulk",
-  "claim": "the normalized punctured bulk supercharge and the injectivity of relative integration remain open",
-  "files": ["main"],
-  "window": 60,
-  "all": ["Normalized punctured bulk supercharge", "Relative injectivity", "\\\\st\\{O\\}"]
- }
+  {
+    "id": "ribbon-genus-law",
+    "claim": "every connected Q_n fan carries the colour power N^(n+2-r-b-2h), so boundary loop order n and bulk genus h are independent indices",
+    "files": [
+      "main"
+    ],
+    "window": 40,
+    "all": [
+      "Ribbon genus law",
+      "n\\+2-r-b-2h",
+      "genus"
+    ]
+  },
+  {
+    "id": "six-over-n2-scheme",
+    "claim": "N^2+6 is invariant under connected local redefinitions of the twisted theory; a four-letter contact outside that class can change it.",
+    "files": [
+      "main"
+    ],
+    "window": 60,
+    "all": [
+      "N\\^2\\+6",
+      "connected local",
+      "four-letter"
+    ]
+  },
+  {
+    "id": "genus-one-invariant",
+    "claim": "the scheme-independent genus-one one-to-one comparison on cohomology is 0=0",
+    "files": [
+      "main"
+    ],
+    "window": 30,
+    "all": [
+      "1\\\\to1",
+      "cohomology is \\$0=0\\$",
+      "B_\\{21\\}"
+    ]
+  },
+  {
+    "id": "determinant-all-orders",
+    "claim": "only Q_n contributes to the determinant source response at Berezin degree three, giving a closed all-rank formula with first nonzero rank n+2 (even n) or n+1 (odd n)",
+    "files": [
+      "main"
+    ],
+    "window": 60,
+    "all": [
+      "All-order determinant response",
+      "Only \\$Q_n\\$ contributes",
+      "N=n\\+2",
+      "N=n\\+1"
+    ]
+  },
+  {
+    "id": "relative-brane-cycle",
+    "claim": "an explicit 8,610-term cycle of the relative giant-graviton complex has Berezin integral -2! O_0/16, and -(2!)^k O_0/16 at every flavour number",
+    "files": [
+      "main"
+    ],
+    "window": 80,
+    "all": [
+      "Relative brane cycle",
+      "8\\{,\\}610",
+      "D_r",
+      "-\\\\frac\\{2!\\}\\{16\\}\\\\cO_0"
+    ]
+  },
+  {
+    "id": "surjectivity-level24",
+    "claim": "integration is surjective onto the 1,757-dimensional U(2) cohomology of the level-24 derivative-free sector for every k",
+    "files": [
+      "main"
+    ],
+    "window": 30,
+    "all": [
+      "surjective",
+      "1\\{,\\}757",
+      "\\(4,4,4;0,0\\)"
+    ]
+  },
+  {
+    "id": "supertranslation-lifts",
+    "claim": "odd and even superfield translations lift to the relative complex and give brane representatives of all eight threshold components at every bidegree, non-exact and indecomposable",
+    "files": [
+      "main"
+    ],
+    "window": 60,
+    "all": [
+      "Lifted translations",
+      "J_L",
+      "Non-exactness and indecomposability",
+      "12\\+\\|I\\|"
+    ]
+  },
+  {
+    "id": "stable-lift-proved",
+    "claim": "Jucys--Murphy factorization and the Weingarten inverse prove stable surjectivity and the one-sided quasi-isomorphism for k at least the maximal letter number; exact finite certificates verify the stated instances.",
+    "files": [
+      "main"
+    ],
+    "window": 60,
+    "all": [
+      "Stable surjectivity",
+      "Jucys",
+      "quasi-isomorphism",
+      "k\\\\ge12\\+6n"
+    ]
+  },
+  {
+    "id": "further-twist-locality",
+    "claim": "the eleven-dimensional further-twist symbol is a Koszul complex in normal momentum whose cohomology at t=0 forbids a uniform translation-invariant local contraction",
+    "files": [
+      "main"
+    ],
+    "window": 50,
+    "all": [
+      "Koszul",
+      "R/\\(q_3,q_4,q_5\\)",
+      "No uniform local contraction",
+      "\\\\mathrm\\{id\\}"
+    ]
+  },
+  {
+    "id": "genus-four-conditional",
+    "claim": "an admissible three-scalar polarization cancels every donor fusion and has its first scalar response at genus four, conditional on the flat vertex prescription",
+    "files": [
+      "main"
+    ],
+    "window": 50,
+    "all": [
+      "Donor cancellation",
+      "6-24\\+18=0",
+      "31\\}\\{64012032000",
+      "Conditional on the flat vertex prescription"
+    ]
+  },
+  {
+    "id": "ward-period-free",
+    "claim": "explicit combinations of Jacobiator coefficients eliminate the unknown q_4, q_5, q_6, and strict Jacobi forces Moyal-type coefficients",
+    "files": [
+      "main"
+    ],
+    "window": 50,
+    "all": [
+      "7J_4\\^\\{\\(2\\)\\}-162J_4\\^\\{\\(1\\)\\}",
+      "46656",
+      "Moyal",
+      "6q_1"
+    ]
+  },
+  {
+    "id": "curvature-zero-projection",
+    "claim": "the C wedge X_8 coupling gives 24 membranes on K3 x K3, its flat fourth Chern vertex closes with five-field terms, and the completed class has zero projection on the ten-input two-loop detector",
+    "files": [
+      "main"
+    ],
+    "window": 120,
+    "all": [
+      "-24\\\\int",
+      "Cauchy--Binet",
+      "Zero projection",
+      "\\\\det\\^\\{-3\\}"
+    ]
+  },
+  {
+    "id": "crossing-weights",
+    "claim": "two straight Wilson lines crossing at angle theta have ordered order-hbar^2 exchange weights (pi-theta)/(2 pi z^2) and theta/(2 pi z^2), giving c^2/(2z^2) + N theta c/(2 pi z^2) for sl_N",
+    "files": [
+      "main"
+    ],
+    "window": 60,
+    "all": [
+      "\\\\frac\\{\\\\pi-\\\\theta\\}\\{2\\\\pi z\\^2\\}",
+      "\\\\frac\\{\\\\theta\\}\\{2\\\\pi z\\^2\\}",
+      "rotation-invariant",
+      "\\\\frac\\{N\\\\theta\\}\\{2\\\\pi z\\^2\\}"
+    ]
+  },
+  {
+    "id": "cubic-trace",
+    "claim": "the order-hbar^3 trace of the crossing combines a two-vertex bulk integral H(theta) and the odd-ordering probability p = 6H - 1 + 3 theta/pi into -(N^2-1)/(3N) + N(N^2-1)(theta/(2 pi) - 1/6)",
+    "files": [
+      "main"
+    ],
+    "window": 40,
+    "all": [
+      "Cubic trace",
+      "6H\\(\\\\theta\\)-1\\+\\\\frac\\{3\\\\theta\\}\\{\\\\pi\\}",
+      "-\\\\frac\\{N\\^2-1\\}\\{3N\\}"
+    ]
+  },
+  {
+    "id": "three-line-cancellation",
+    "claim": "the cubic bulk vertex on three lines cancels the offset dependence of the ordered two-propagator graphs, leaving the symmetrized product",
+    "files": [
+      "main"
+    ],
+    "window": 40,
+    "all": [
+      "Three-line cancellation",
+      "2p_i-1",
+      "\\\\tfrac12\\\\bigl\\(c_\\{ij\\}c_\\{ik\\}\\+c_\\{ik\\}c_\\{ij\\}\\\\bigr\\)"
+    ]
+  },
+  {
+    "id": "open-normalized-bulk",
+    "claim": "the normalized punctured bulk supercharge and the injectivity of relative integration remain open",
+    "files": [
+      "main"
+    ],
+    "window": 60,
+    "all": [
+      "Normalized punctured bulk supercharge",
+      "Relative injectivity",
+      "\\\\st\\{O\\}"
+    ]
+  },
+  {
+    "id": "six-individual-exchanges",
+    "claim": "All six ordered cubic exchange integrals at every transverse angle are evaluated from the original radial measure, with their full colour operators and independent original-measure rational bounds.",
+    "files": [
+      "sections/ordered_crossing",
+      "sections/angular_chambers_supplement"
+    ],
+    "window": 160,
+    "all": [
+      "Six cubic exchange integrals",
+      "p_0",
+      "Full colour",
+      "1/3!"
+    ]
+  },
+  {
+    "id": "two-individual-bulk-chambers",
+    "claim": "The same-order and opposite-order two-vertex bulk integrals are derived from original endpoint signs and Schwinger measures, with full symbolic-rank colours and an independent perpendicular integral.",
+    "files": [
+      "sections/ordered_crossing",
+      "sections/ordered_bulk_supplement"
+    ],
+    "window": 180,
+    "all": [
+      "Two ordered bulk integrals",
+      "same order",
+      "opposite order",
+      "2P-2NI"
+    ]
+  },
+  {
+    "id": "remaining-bulk-ghost-cancellation",
+    "claim": "The triangle and four-vertex bulk products vanish with all ghost contractions retained; gauge-only controls are nonzero. This exhausts the remaining ordinary cubic topologies.",
+    "files": [
+      "sections/ordered_crossing"
+    ],
+    "window": 100,
+    "all": [
+      "Complete remaining propagator zeros",
+      "ghost",
+      "degree ten",
+      "exhausts"
+    ]
+  },
+  {
+    "id": "full-bare-matrix",
+    "claim": "All ordinary cubic graphs give the complete untraced bare matrix; its full trace agrees with the earlier result without using fusion.",
+    "files": [
+      "sections/ordered_crossing"
+    ],
+    "window": 80,
+    "all": [
+      "Complete ordinary cubic crossing",
+      "No fusion",
+      "previous trace"
+    ]
+  },
+  {
+    "id": "quantum-line-gate",
+    "claim": "The ordinary cubic crossing differs from determinant fusion by (N^2/36+N^2/(12 pi^2)+1/6)c/z^3 and has an independent fourth-order Yang--Baxter defect. Quantum line couplings remain uncomputed; a matching value is only a constraint.",
+    "files": [
+      "sections/quantum_line_gate"
+    ],
+    "window": 140,
+    "all": [
+      "quantum-line-residual",
+      "Nonzero defect",
+      "necessary matching value",
+      "remaining physical gate"
+    ]
+  }
 ]
