@@ -60,3 +60,7 @@ The historical `research-writing` review used profile `article --with visuals --
 That review's N.4 item concerned the inherited reuse of $P,F,D,H$. The current revision adds an explicit scope-of-notation paragraph in Section 2 and retains a mathematical-type definition at each sector's first use. The exact inventory and changed locations are recorded in [verification/2026-12-08-revision-review.md](verification/2026-12-08-revision-review.md). The scalar Schwinger denominators in the supplement are locally defined, and no new symbol alias is needed to distinguish them from the bulk differential. This is a concrete editorial repair; any new writing-score decision requires the independent review.
 
 Independent scientific reviews are [the original-measure angular review](../../notes/reviews/2026-12-08-angular-exchanges-review.md) and [the complete ordinary cubic review](../../notes/reviews/2026-12-09-cubic-bare-crossing-review.md). The present revision does not claim that the open quantum-line coupling calculation or the other bulk/brane audit gates have been closed.
+
+## Published evidence links
+
+Repository links in both PDFs are pinned to source commit `7f0118cf6d4a30dffc396972bbde41ba34cf0b69`, which contains all new calculations. The [link rebuild receipt](verification/link-rebuild.json) verifies all 67 repository targets and exact text and rendered-pixel equality on all 51 pages with the reviewed PDF pair. The current hashes are in `verification/render-check.json`. This hyperlink correction changes no mathematical claim or score.

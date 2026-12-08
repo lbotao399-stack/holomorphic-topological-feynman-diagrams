@@ -191,3 +191,14 @@ source audits do not certify every inherited citation or replace the stated
 analytic inputs. The uncomputed quantum-line couplings, direct higher-order
 physical-color compositions and coupled anomaly questions remain open.
 Consequently neither D1 nor D3 receives full marks.
+
+## Post-review repository-link correction
+
+After the review above, the integrator changed Paper III's repository hyperlink base from `main` to the published source commit `7f0118cf6d4a30dffc396972bbde41ba34cf0b69`. The mathematical source and all displayed content are unchanged. The original review-time hashes remain recorded above.
+
+The [link rebuild receipt](../../papers/III_holography/verification/link-rebuild.json) records exact equality of extracted text and rendered RGB pixels on all 35 main and 16 supplement pages, and verifies all 67 repository link targets against that published commit. The updated build retains the same page counts and diagnostics. This is an integrator verification of a hyperlink-only correction, not a new independent mathematical review or score award.
+
+The current PDF hashes are:
+
+- Main: `679afa1f028c37f0e616b3b32e16995b0aee656de2f3b95abd020148380b2168`.
+- Supplement: `55f828e47a11657c531310a59ecf647f7fed62605238ad19c62e4548eaceb90a`.

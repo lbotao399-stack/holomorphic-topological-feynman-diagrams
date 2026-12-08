@@ -3,7 +3,7 @@
   "method": "Poppler renders at 72 dpi for whole-document contact sheets and 110 dpi for detailed page inspections. All final pages were inspected in contact sheets.",
   "main": {
     "pages": 35,
-    "sha256": "510263c66378b96d4d4fd76befbfb2c59474de9890821877af7367b1626eaf69",
+    "sha256": "679afa1f028c37f0e616b3b32e16995b0aee656de2f3b95abd020148380b2168",
     "contact_sheet_pages": [
       1,
       2,
@@ -54,7 +54,7 @@
   },
   "supplement": {
     "pages": 16,
-    "sha256": "ad801abc747d774ffadada222fe6b1df3a1f68b85600e1832b327c5ffe23d8f8",
+    "sha256": "55f828e47a11657c531310a59ecf647f7fed62605238ad19c62e4548eaceb90a",
     "contact_sheet_pages": [
       1,
       2,
@@ -101,5 +101,11 @@
     "Replaced the quantum fusion supplement's ambiguous bare terminology with scalar factor removed."
   ],
   "artifact_policy": "The PDF pair and this hash/page/observation receipt are the retained deliverables. Derived PNG page images are scratch artifacts outside the repository.",
-  "scope": "Visual and TeX-build inspection only. Mathematical acceptance is documented by independent scientific reviews; this record does not claim external referee approval or closure of the quantum-line coupling calculation."
+  "scope": "Visual and TeX-build inspection only. Mathematical acceptance is documented by independent scientific reviews; this record does not claim external referee approval or closure of the quantum-line coupling calculation.",
+  "link_rebuild": {
+    "date": "2026-12-09",
+    "source_commit": "7f0118cf6d4a30dffc396972bbde41ba34cf0b69",
+    "receipt": "link-rebuild.json",
+    "text_and_pixels": "All 51 pages exactly equal to the already visually inspected pair; only hyperlink targets and PDF metadata changed."
+  }
 }
