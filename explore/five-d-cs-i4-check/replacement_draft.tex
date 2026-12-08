@@ -1,0 +1,35 @@
+% Replacement text for papers/II_supercharges (not applied; for the author).
+% repo_links.tex additions:
+%   \@namedef{ghpath@i4-heat}{explore/five-d-cs-i4-check/heat_constant.py}
+%   \@namedef{ghpath@i4-facets}{explore/five-d-cs-i4-check/raw_four_ext.py}
+%   \@namedef{ghpath@i4-periods}{explore/five-d-cs-i4-check/cyclic_threepoint.py}
+%   \@namedef{ghpath@i4-numerators}{explore/five-d-cs-i4-check/numerator_check.py}
+
+% ---------------- sec2_setup.tex: replaces Remark rem:general-n ----------------
+\begin{remark}\label{rem:general-n}
+For a tight graph at $(2,1)$, $N=3n+1$, $|V|-1=2n+1$. In the constant of Proposition~\ref{prop:raw} each edge gives $t_e^{5/2}t_e^{-1/2}t_e^{-2}=1$, and
+\[
+(4\pi^{5/2})^{-N}\bigl(4(4\pi)^{5/2}\bigr)^{|V|-1}4^{2n}32^{-N}=2^{-7(N-|V|+1)+4n}\pi^{-\frac52(N-|V|+1)}=(8\pi^{5/2})^{-n},
+\]
+by $N-|V|+1=n$; $\varsigma^{\rm ext}s_1s_2=(-1)^{\binom{3n+1}2}(-1)^{2n}=(-1)^{n(n-1)/2}$. Hence $G_\Gamma=(-1)^{n(n-1)/2}(8\pi^{5/2})^{-n}K_{\Gamma,\htk}$. Exact pointwise identity $\Phi_j=(-1)^{n(n-1)/2}(8\pi^{5/2})^{-n}D_\htk(t)(-1)^jt_j$ on every facet $j$: $n=2$, four graphs; $n=4$, all fifty four-loop graphs, thirteen facets, three rational points each ($1911$ nonzero values, ratio $1/(4096\pi^{10})$); $n=6$, a subdivided Petersen graph, nineteen facets, ratio $-1/(262144\pi^{15})$; odd $n$: both sides vanish. \ghkey{i4-heat}{pointwise replay}.
+\end{remark}
+
+% ---------------- sec7_five_allorders.tex: Theorem thm:i4 ----------------
+\begin{theorem}[fourth-order counterterm]\label{thm:i4}
+In the stated scheme and Wick convention,
+\begin{equation}\label{eq:i4}
+\boxed{\ i_4=\frac{1}{4096\pi^8}\Bigl[\frac1{24}+N^2\Bigl(\frac{1102559}{5443200}-\frac{35701\pi^2}{1935360}\Bigr)+N^4\Bigl(\frac{4216}{212625}-\frac{130727\pi^2}{92897280}\Bigr)\Bigr][p_0p_1]^4\tr(X_0[X_1,X_2]).\ }
+\end{equation}
+The order-four equation holds for arbitrary traceless colors and conserved momenta, specializes to every $N\ge2$, and $i_4$ is the same for both roots $a$.
+\end{theorem}
+\begin{proof}
+Add $(\epsilon\pi\nu)^2(21221N^4+85304N^2+192480)/3628800$ and $\frac1{16}$ of \eqref{eq:four-bare-sum}: $\frac{192480}{3628800}-\frac{172}{16\cdot945}=\frac1{24}$, and the $N^2$, $N^4$ parts give the two parentheses. Heat factor \eqref{eq:four-heat}: Remark~\ref{rem:general-n}; position wedge $=$ cycle Pfaffian on all $13$ facets at five points per graph, \ghkey{i4-facets}{facet replay}. Table~\ref{tab:bare4}: every period $\int\prod_et_e^{\alpha_e-1}U^{-11/2}\Omega$ by three-point position integrals and gamma factors, without master reduction, all four rows and the $117$ individual prism and $K_{3,3}$ values, \ghkey{i4-periods}{period replay}; the cyclic numerators equal the fibre integrals of the pointwise densities on all fifty graphs, \ghkey{i4-numerators}{numerator replay}. Theorem~\ref{thm:all-orders} supplies closedness and uniqueness, so one evaluation fixes the coefficient. Full-cochain check: rational and $\pi^2$ parts agree with $di_4$ in every nonzero coordinate with its Laurent polynomial in $N$, \ghkey{four-point}{four-point replay}.
+\end{proof}
+
+% ---------------- sec7_five_allorders.tex: replaces the Remark after the Corollary ----------------
+\begin{remark}
+The coefficient belongs to this scheme and representative. The four-loop periods are computed twice, by the master reduction of \ghkey{higher-orders}{the higher-order calculation} and by three-point position integrals; the values agree graph by graph.
+\end{remark}
+
+% ---------------- sec10_open.tex ----------------
+% delete "; the raw normalization $(8\pi^{5/2})^{-n}$ pointwise at $n\ge3$ (Remark~\ref{rem:general-n})" 

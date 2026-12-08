@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/explore/five-d-cs-i4-check/bare_independent.py", line 159, in <module>
+    main()
+    ~~~~^^
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/explore/five-d-cs-i4-check/bare_independent.py", line 130, in main
+    v, stats = kernel_threepoint(G, moms)
+               ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/explore/five-d-cs-i4-check/bare_independent.py", line 69, in kernel_threepoint
+    dens = BulkPolynomial(G, lam, H=2, T=1, **BUDGET)
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py", line 160, in __init__
+    self._build_density()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py", line 306, in _build_density
+    self._build_from_linear_minor()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py", line 402, in _build_from_linear_minor
+    mixed = self._bounded(self._linear_minor(plus) + self._linear_minor(minus)
+                          ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py", line 364, in _linear_minor
+    numerator = module.numerator(proxy, sources, flow, edge_times=self.times,
+                                 determinant=lambda matrix, context: self.determinant(matrix))
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/explore/nonSP/verify/k4_periods/current_minor.py", line 150, in numerator
+    top = sign*det*(determinant or polynomial_det)(matrix,ctx)
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py", line 365, in <lambda>
+    determinant=lambda matrix, context: self.determinant(matrix))
+                                        ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py", line 235, in determinant
+    numerator = self._bounded(pivot * entry - row[0] * top)
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py", line 166, in _bounded
+    raise BulkPolynomialBudgetExceeded("complete polynomial exceeds max_terms")
+htk.topological_polynomial.BulkPolynomialBudgetExceeded: complete polynomial exceeds max_terms
+GUARD: exit 1, wall 443s, peak RSS 810MB

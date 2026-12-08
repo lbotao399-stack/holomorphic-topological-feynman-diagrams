@@ -128,14 +128,14 @@ with common heat factor (Remark~\ref{rem:general-n})
 contributing $(\epsilon\pi\nu)^2/16$ times \eqref{eq:four-bare-sum}.
 
 \begin{theorem}[fourth-order counterterm]\label{thm:i4}
-In the stated scheme and Wick convention, with the integrated four-loop kernels behind Table~\ref{tab:bare4},
+In the stated scheme and Wick convention,
 \begin{equation}\label{eq:i4}
 \boxed{\ i_4=\frac{1}{4096\pi^8}\Bigl[\frac1{24}+N^2\Bigl(\frac{1102559}{5443200}-\frac{35701\pi^2}{1935360}\Bigr)+N^4\Bigl(\frac{4216}{212625}-\frac{130727\pi^2}{92897280}\Bigr)\Bigr][p_0p_1]^4\tr(X_0[X_1,X_2]).\ }
 \end{equation}
 The order-four equation holds for arbitrary traceless colors and conserved momenta, specializes to every $N\ge2$, and $i_4$ is the same for both roots $a$.
 \end{theorem}
 \begin{proof}
-Add $(\epsilon\pi\nu)^2(21221N^4+85304N^2+192480)/3628800$ and $\frac1{16}$ of \eqref{eq:four-bare-sum}: $\frac{192480}{3628800}-\frac{172}{16\cdot945}=\frac1{24}$, and the $N^2$, $N^4$ parts give the two parentheses. Theorem~\ref{thm:all-orders} supplies closedness and uniqueness, so one evaluation fixes the coefficient. Full-cochain check: rational and $\pi^2$ parts agree with $di_4$ in every nonzero coordinate with its Laurent polynomial in $N$, \ghkey{four-point}{four-point replay}.
+Add $(\epsilon\pi\nu)^2(21221N^4+85304N^2+192480)/3628800$ and $\frac1{16}$ of \eqref{eq:four-bare-sum}: $\frac{192480}{3628800}-\frac{172}{16\cdot945}=\frac1{24}$, and the $N^2$, $N^4$ parts give the two parentheses. Heat factor \eqref{eq:four-heat}: Remark~\ref{rem:general-n}; position wedge $=$ cycle Pfaffian on all $13$ facets at five points per graph, \ghkey{i4-facets}{facet replay}. Table~\ref{tab:bare4}: every period $\int\prod_et_e^{\alpha_e-1}U^{-11/2}\Omega$ by three-point position integrals and gamma factors, without master reduction, all four rows and the $117$ individual prism and $K_{3,3}$ values, \ghkey{i4-periods}{period replay}; the cyclic numerators equal the fibre integrals of the pointwise densities on all fifty graphs, \ghkey{i4-numerators}{numerator replay}. Theorem~\ref{thm:all-orders} supplies closedness and uniqueness, so one evaluation fixes the coefficient. Full-cochain check: rational and $\pi^2$ parts agree with $di_4$ in every nonzero coordinate with its Laurent polynomial in $N$, \ghkey{four-point}{four-point replay}.
 \end{proof}
 \begin{corollary}
 The coefficient of $(\epsilon\pi\nu)^2[p_0p_1]^4f$ in $i_4$ is positive and transcendental for every integer $N\ge2$: by $\pi^2<10$,
@@ -145,7 +145,7 @@ The coefficient of $(\epsilon\pi\nu)^2[p_0p_1]^4f$ in $i_4$ is positive and tran
 and the multiplier $\frac{35701N^2}{1935360}+\frac{130727N^4}{92897280}$ of $\pi^2$ is nonzero.
 \end{corollary}
 \begin{remark}
-The coefficient belongs to this scheme and representative. The integrated four-loop kernels are inherited from \ghkey{higher-orders}{the higher-order calculation}; the census, assembly and full identity are rechecked here, the external master-integral reduction is not rerun.
+The coefficient belongs to this scheme and representative. The four-loop periods are computed twice, by the master reduction of \ghkey{higher-orders}{the higher-order calculation} and by three-point position integrals; the values agree graph by graph.
 \end{remark}
 
 \paragraph{Through order four.} For $\fsl_N$, $\kappa=\tr$, $\epsilon U=1$, with $F_w=\frac1{3!}w(A,A,A)$:

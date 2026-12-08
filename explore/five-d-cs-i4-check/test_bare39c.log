@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/explore/five-d-cs-i4-check/bare_independent.py", line 164, in <module>
+    main()
+    ~~~~^^
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/explore/five-d-cs-i4-check/bare_independent.py", line 135, in main
+    v, stats = kernel_threepoint(G, moms)
+               ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/explore/five-d-cs-i4-check/bare_independent.py", line 69, in kernel_threepoint
+    dens = BulkPolynomial(G, lam, H=2, T=1, **BUDGET)
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py", line 160, in __init__
+    self._build_density()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py", line 326, in _build_density
+    hol = self._holomorphic_minor(holomorphic)
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py", line 293, in _holomorphic_minor
+    return self.determinant([[self.cycles[r][e] * self.current_numerators[e][a]
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              for e in edges]
+                              ^^^^^^^^^^^^^^^
+                             for a in range(self.H) for r in range(self.graph.loops)])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py", line 235, in determinant
+    numerator = self._bounded(pivot * entry - row[0] * top)
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py", line 166, in _bounded
+    raise BulkPolynomialBudgetExceeded("complete polynomial exceeds max_terms")
+htk.topological_polynomial.BulkPolynomialBudgetExceeded: complete polynomial exceeds max_terms
+GUARD: exit 1, wall 17s, peak RSS 664MB

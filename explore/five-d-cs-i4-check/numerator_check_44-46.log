@@ -1,0 +1,13 @@
+{"graph": 44, "R": ["3", "7", "2/5", "2/3", "10", "9/2", "1", "7/4", "1"], "N^0": "1", "N^2": "1", "N^4": "0=0"}
+elapsed 65.0s
+{"graph": 45, "R": ["3", "11/2", "5", "1", "6", "4/5", "8/3", "12", "1/3"], "N^0": "1", "N^2": "1", "N^4": "0=0"}
+elapsed 102.5s
+Traceback (most recent call last):
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/explore/five-d-cs-i4-check/numerator_check.py", line 157, in <module>
+    res += check_graph(g, rng, a.points)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/explore/five-d-cs-i4-check/numerator_check.py", line 135, in check_graph
+    rhs = prod(r ** hh for r, hh in zip(R, h)) * P_R / (e['denominator'] * Uref ** 5)
+                                                                           ~~~~~^^~~
+TypeError: unsupported operand type(s) for ** or pow(): 'NoneType' and 'int'
+GUARD: exit 1, wall 104s, peak RSS 79MB
