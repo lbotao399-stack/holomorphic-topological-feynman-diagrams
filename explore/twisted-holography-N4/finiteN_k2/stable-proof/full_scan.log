@@ -1,0 +1,119 @@
+k=1 N=0 par=0 H={} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=0 par=00 H={} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=0 par=000 H={} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=0 par=0000 H={-3: 4} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=0 par=00000 H={-3: 50} (0.1s)
+GUARD: exit 0, wall 2s, peak RSS 13MB
+k=1 N=0 par=000000 H={-3: 468} (35.5s)
+GUARD: exit 0, wall 35s, peak RSS 521MB
+GUARD: killed, RSS 3645328KB > 3000MB
+GUARD: exit 137, wall 258s, peak RSS 3559MB
+k=1 N=1 par=0 H={0: 1} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 16MB
+k=1 N=1 par=00 H={0: 1} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=1 par=000 H={0: 1} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=1 par=0000 H={0: 1} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=1 par=00000 H={0: 1} (0.3s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=1 par=000000 H={-3: 25, 0: 1} (124.1s)
+GUARD: exit 0, wall 124s, peak RSS 939MB
+GUARD: killed, RSS 4214112KB > 3000MB
+GUARD: exit 137, wall 264s, peak RSS 4115MB
+k=1 N=2 par=0 H={0: 1} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 15MB
+k=1 N=2 par=00 H={0: 2} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=2 par=000 H={0: 5} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 15MB
+k=1 N=2 par=0000 H={0: 14} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=2 par=00000 H={0: 42} (0.4s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=2 par=000000 H={0: 132} (138.5s)
+GUARD: exit 0, wall 140s, peak RSS 739MB
+GUARD: killed, wall > 600s
+GUARD: exit 137, wall 602s, peak RSS 1875MB
+k=1 N=3 par=0 H={0: 1} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=3 par=00 H={0: 2} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=3 par=000 H={0: 6} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=3 par=0000 H={0: 23} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=3 par=00000 H={0: 103} (0.4s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+# (1,2) s=7 stopped by operator: k=1 s=7 exceeds the 3000 MB cap (see (1,0),(1,1)); orphaned kernels of the two killed runs removed; scan resumed with guard2.sh
+k=1 N=3 par=0 H={0: 1} (0.0s)
+GUARD: exit 0, wall 0s, peak RSS 14MB
+k=1 N=3 par=00 H={0: 2} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 15MB
+k=1 N=3 par=000 H={0: 6} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=3 par=0000 H={0: 23} (0.0s)
+GUARD: exit 0, wall 0s, peak RSS 14MB
+k=1 N=3 par=00000 H={0: 103} (0.4s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=1 N=3 par=000000 H={0: 513} (143.0s)
+GUARD: exit 0, wall 143s, peak RSS 1045MB
+k=2 N=0 par=0 H={} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=2 N=0 par=00 H={} (0.0s)
+GUARD: exit 0, wall 0s, peak RSS 14MB
+k=2 N=0 par=000 H={} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=2 N=0 par=0000 H={} (0.3s)
+GUARD: exit 0, wall 0s, peak RSS 14MB
+k=2 N=0 par=00000 H={} (40.4s)
+GUARD: exit 0, wall 41s, peak RSS 351MB
+GUARD: killed, RSS 2577248KB > 2400MB
+GUARD: exit 137, wall 12s, peak RSS 2516MB
+k=2 N=1 par=0 H={0: 1} (0.0s)
+GUARD: exit 0, wall 0s, peak RSS 13MB
+k=2 N=1 par=00 H={0: 1} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=2 N=1 par=000 H={0: 1} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=2 N=1 par=0000 H={0: 1} (2.1s)
+GUARD: exit 0, wall 2s, peak RSS 74MB
+k=2 N=1 par=00000 H={0: 1} (434.4s)
+GUARD: exit 0, wall 434s, peak RSS 1235MB
+GUARD: killed, RSS 2595536KB > 2400MB
+GUARD: exit 137, wall 10s, peak RSS 2534MB
+k=2 N=2 par=0 H={0: 1} (0.0s)
+GUARD: exit 0, wall 0s, peak RSS 14MB
+k=2 N=2 par=00 H={0: 2} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=2 N=2 par=000 H={0: 5} (0.1s)
+GUARD: exit 0, wall 1s, peak RSS 15MB
+k=2 N=2 par=0000 H={0: 14} (6.7s)
+GUARD: exit 0, wall 7s, peak RSS 124MB
+GUARD: killed, wall > 600s
+GUARD: exit 137, wall 601s, peak RSS 2304MB
+k=3 N=0 par=0 H={} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=3 N=0 par=00 H={} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 15MB
+k=3 N=0 par=000 H={} (0.1s)
+GUARD: exit 0, wall 0s, peak RSS 14MB
+k=3 N=0 par=0000 H={} (16.7s)
+GUARD: exit 0, wall 17s, peak RSS 237MB
+GUARD: killed, RSS 2839200KB > 2400MB
+GUARD: exit 137, wall 9s, peak RSS 2772MB
+k=3 N=1 par=0 H={0: 1} (0.0s)
+GUARD: exit 0, wall 1s, peak RSS 14MB
+k=3 N=1 par=00 H={0: 1} (0.0s)
+GUARD: exit 0, wall 0s, peak RSS 15MB
+k=3 N=1 par=000 H={0: 1} (2.5s)
+GUARD: exit 0, wall 3s, peak RSS 98MB
+GUARD: killed, RSS 2517472KB > 2400MB
+GUARD: exit 137, wall 4s, peak RSS 2458MB
+SCAN2_DONE
+# scan ended: (3,1) s=4 exceeded 2400 MB; no further runs

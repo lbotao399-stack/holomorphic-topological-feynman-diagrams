@@ -1,0 +1,48 @@
+% paper_replacements.tex -- exact replacement text for papers/III_holography (not applied; for the caller).
+% New bib keys (metadata in refs_verified.json): Jucys1974, Murphy1981, Collins2003, CollinsSniady2006,
+% Procesi1976, Razmyslov1974, Howe1989.
+
+%======================================================================
+% (1) main.tex, Sec. 7: replace from "\paragraph{Finite inverse.}" through the end of the proof of
+%     Theorem thm:stable (the "Proof sketch") by:
+%======================================================================
+\paragraph{Finite inverse.}
+$J^A_i=\sum_{j\in A}(ij)$ are Jucys--Murphy elements; $G^\pm_A(t)=\sum_{\pi\in S_A}(\pm1)^{|A|-\#\mathrm{cyc}(\pi)}t^{\#\mathrm{cyc}(\pi)}\pi=\prod(t\pm J)$ (Jucys \cite{Jucys1974}), acting on $V_\lambda$ by $\prod_{\square}(t\pm c(\square))$ \cite{Murphy1981}; $G^+(N)^{-1}$ is the Weingarten function \cite{Collins2003,CollinsSniady2006} and $\ker(\cdot G^+_{[s]}(N))=\bigoplus_{\ell(\lambda)>N}$ is the space of rank-$N$ multilinear trace identities \cite{Procesi1976,Razmyslov1974}. With $\Psi(\sigma,\mu)=(\sigma G^-_{A(\mu)}(k),\mu)$, $\Psi\Delta_1=d\Psi$, $d$ the bare $h\to x$ change; for $k\ge s$ (stable range of $(GL_N,GL_k)$ Howe duality \cite{Howe1989}: diagrams are a basis, $G^-_A(k)$ invertible) $S=\Psi^{-1}s_0\Psi$ gives $\Delta_1S+S\Delta_1=1-\mathrm{pr}_{\text{all }y}$, with $(k-J^A_i)^{-1}$ a polynomial in the polynomial operator $e_i\Delta^{(i)}_1$ (regularity).
+
+\begin{theorem}[Stable surjectivity]\st{P+C}\label{thm:stable}
+Tree level, physical rank $N$, charge sector with maximal letter number $L$, $k\ge L$. Integration $\int:R_N(k)\to C_N$ is surjective on $Q_0$-cohomology; every class has a lift $\Xi$ built from traces, $M$ and $P$ with $\int\Xi=Z_k(N)\,c$, $Z_k(N)=\prod_{j=0}^{k-1}(N+j)!/j!$, and the one-sided subcomplex is quasi-isomorphic to $(C_N,Q_0)$ through $\int$. In particular $\cO_n$ ($N=2$, level $24+12n$) lifts for $k\ge12+6n$; for $\cO_1$ at $k=18$, $\int\Xi=18!\,19!\,\cO_1$.
+\end{theorem}
+\begin{proof}
+For a $\Delta$-cycle $v$ on $s\le k$ slots, eliminating the lowest $y$-degree by $\Delta S$ gives $v=\Delta Hv+t(v)$ with $t(v)$ all-$y$, $t(v)=0$ at positive antifield number, and on pure-$x$ input
+\begin{equation}
+t(\rho,x^s)=(-1)^s\bigl(\rho\,G^+_{[s]}(N)\,G^-_{[s]}(k)^{-1},y^s\bigr),
+\end{equation}
+the same along every elimination order (Jucys--Murphy elements commute). A physical cycle $c$ with trace representative $\tilde c$ gives $C_0=(\det m)^N\tilde c$; $Q_0\tilde c$ is a rank-$N$ identity, so $t(Q_0C_0)=0$. $C_{j+1}=-HQ_0C_j$ solves $\Delta C_{j+1}=-Q_0C_j$; the sum terminates at $j=L-\ell_{\min}$; $\int\Xi=\int C_0$; Lemma (vacuum) by the Cayley identity. Full proof: Section~\Sref{supp:stable}.
+\end{proof}
+
+%======================================================================
+% (2) main.tex, Sec. 7: replace the paragraph "\paragraph{Computed and not computed.}" by:
+%======================================================================
+\paragraph{Computed and not computed.}
+\st{C}: every algebraic step in exact arithmetic for $s\le6$ (Jucys factorization in every order, central characters, Weingarten inverses, Gram ranks, homotopy identity on all $3^s$ mark patterns, terminal term along all $s!$ orders for $s\le5$, regularity by divisibility in $\Z[m_{ab}]$), $4788$ native operator identities, complete lifts including $\tr(\beta_2\beta_1^2)$ at $(k,N)=(6,1)$ and rank identities at $N=2,3$ (\ghkey{stable-proof}{\cert{finiteN_k2/stable-proof/}}). The one-sided complex is computed clean for $s\le N+k$ and unclean at $s=N+k+1$ in every computed case; the bound $k\ge L$ is an artefact of the one-sided route: the full relative complex is clean below $(k+1)(N+k+1)$ letters in every computed case (Section~\ref{sec:inj}). Not computed: the expanded level-36 columns; a $k=1$ lift of $\cO_1$ ($\dim V_{T,-9}=2.6\times10^{13}$).
+
+%======================================================================
+% (3) supplement.tex: replace the body of Section S.3 (label supp:stable) by the body of stable_proof.tex
+%     (from "\subsection*{Conventions}" to the end), with \subsection* -> \paragraph.
+%======================================================================
+
+%======================================================================
+% (4) main.tex, Open problems: replace "Relative injectivity" and "Expanded level-36 lift" by:
+%======================================================================
+\begin{problem}[Onset of the kernel of integration]\st{O}
+Prove Conjecture~\ref{conj:onset}: $\int:R_N(k)\to C_N$ is a quasi-isomorphism below letter number $(k+1)(N+k+1)$, with first kernel $V_\lambda\otimes V_\lambda$, $\lambda$ the $(k+1)\times(N+k+1)$ rectangle, at ghost number $1-(k+1)^2$; identify the kernel beyond it with the $(k+1)$-giant-graviton term of the index \cite[(120)]{BudzikGaiotto2026}. Verified in every computed multilinear sector (Proposition~\ref{prop:clean}); onset $x^{(k+1)(N+k+1)}$, one class at $g=1-(k+1)^2$, in the one-matrix sectors for $(k,N)=(1,0),(1,1),(1,2),(1,3),(1,4),(2,0)$, none through $x^8$ for $(2,1)$; for $U(2)$ it implies $H^{\mathrm{BG}}_{k=2}=E_1^{U(2)}$ in $(4,4,4;0,0)$.
+\end{problem}
+
+\begin{problem}[Level-36 lift at small $k$]\st{O}
+Expand the $\cO_1$ lift at $k=18$, or construct one at $k=3$ (predicted by Conjecture~\ref{conj:onset}, $\ell\le18<24$). At $k=1$ the one-sided route fails ($H^1\ne0$ from $N+2$ letters) and the two-sided charge space has $\dim V_{T,-9}=2.6\times10^{13}$.
+\end{problem}
+
+%======================================================================
+% (5) main.tex, Conclusion: replace "Argued with partial certificates: surjectivity for $k\ge L$ and the lifts of $\cO_n$."
+%======================================================================
+Proved, with exact certificates: surjectivity for $k\ge L$, the one-sided stable quasi-isomorphism, and the lifts of $\cO_n$ for $k\ge12+6n$. Computed: cleanliness of integration below $(k+1)(N+k+1)$ letters in all tested multilinear sectors.

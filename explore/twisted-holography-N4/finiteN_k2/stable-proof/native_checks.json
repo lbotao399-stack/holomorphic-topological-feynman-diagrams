@@ -1,0 +1,225 @@
+{
+ "cayley_vacuum": [
+  {
+   "k": 1,
+   "N": 1,
+   "value": 1
+  },
+  {
+   "k": 1,
+   "N": 2,
+   "value": 2
+  },
+  {
+   "k": 1,
+   "N": 3,
+   "value": 6
+  },
+  {
+   "k": 2,
+   "N": 1,
+   "value": 2
+  },
+  {
+   "k": 2,
+   "N": 2,
+   "value": 12
+  },
+  {
+   "k": 2,
+   "N": 3,
+   "value": 144
+  },
+  {
+   "k": 3,
+   "N": 1,
+   "value": 6
+  },
+  {
+   "k": 3,
+   "N": 2,
+   "value": 144
+  }
+ ],
+ "minor_primitive": [
+  {
+   "flavours": 1,
+   "physical_rank": 1,
+   "preimage_terms": 3,
+   "residual": 0
+  },
+  {
+   "flavours": 2,
+   "physical_rank": 1,
+   "preimage_terms": 20,
+   "residual": 0
+  },
+  {
+   "flavours": 3,
+   "physical_rank": 1,
+   "preimage_terms": 126,
+   "residual": 0
+  },
+  {
+   "flavours": 1,
+   "physical_rank": 2,
+   "preimage_terms": 10,
+   "residual": 0
+  },
+  {
+   "flavours": 2,
+   "physical_rank": 2,
+   "preimage_terms": 176,
+   "residual": 0
+  },
+  {
+   "flavours": 1,
+   "physical_rank": 3,
+   "preimage_terms": 41,
+   "residual": 0
+  },
+  {
+   "flavours": 2,
+   "physical_rank": 3,
+   "preimage_terms": 1432,
+   "residual": 0
+  }
+ ],
+ "operator_comparisons": [
+  {
+   "flavours": 1,
+   "physical_rank": 1,
+   "operator_identities": 396
+  },
+  {
+   "flavours": 1,
+   "physical_rank": 2,
+   "operator_identities": 828
+  },
+  {
+   "flavours": 2,
+   "physical_rank": 1,
+   "operator_identities": 396
+  },
+  {
+   "flavours": 2,
+   "physical_rank": 2,
+   "operator_identities": 828
+  },
+  {
+   "flavours": 3,
+   "physical_rank": 1,
+   "operator_identities": 396
+  },
+  {
+   "flavours": 1,
+   "physical_rank": 3,
+   "operator_identities": 972
+  },
+  {
+   "flavours": 2,
+   "physical_rank": 3,
+   "operator_identities": 972
+  }
+ ],
+ "stable_lifts": [
+  {
+   "control": "tr(b1 b0 b0) at N=2, k=6",
+   "terminal_nonzero": true
+  },
+  {
+   "flavours": 3,
+   "physical_rank": 1,
+   "seed": "{((5, 2),): 1}",
+   "terms_per_antifield_degree": [
+    1,
+    42
+   ],
+   "residual": 0,
+   "seconds": 0.0
+  },
+  {
+   "flavours": 4,
+   "physical_rank": 1,
+   "seed": "{((5, 7),): 1}",
+   "terms_per_antifield_degree": [
+    1,
+    84,
+    192
+   ],
+   "residual": 0,
+   "seconds": 0.0
+  },
+  {
+   "flavours": 3,
+   "physical_rank": 1,
+   "seed": "{((7, 0),): 1}",
+   "terms_per_antifield_degree": [
+    1,
+    42
+   ],
+   "residual": 0,
+   "seconds": 0.0
+  },
+  {
+   "flavours": 4,
+   "physical_rank": 1,
+   "seed": "{((6, 5),): 1}",
+   "terms_per_antifield_degree": [
+    1,
+    84,
+    192
+   ],
+   "residual": 0,
+   "seconds": 0.0
+  },
+  {
+   "flavours": 5,
+   "physical_rank": 1,
+   "seed": "{((14, 0),): 1}",
+   "terms_per_antifield_degree": [
+    1,
+    84,
+    192
+   ],
+   "residual": 0,
+   "seconds": 0.0
+  },
+  {
+   "flavours": 6,
+   "physical_rank": 1,
+   "seed": "{((6, 7, 7),): -1}",
+   "terms_per_antifield_degree": [
+    1,
+    528,
+    4242,
+    6073
+   ],
+   "residual": 0,
+   "seconds": 24.6
+  },
+  {
+   "flavours": 6,
+   "physical_rank": 2,
+   "seed": "{((7,), (0,), (1,)): 1, ((7,), (0, 1)): -1, ((7, 0), (1,)): -1, ((7, 0, 1),): 1, ((7, 1, 0),): 1, ((7, 1), (0,)): -1}",
+   "terms_per_antifield_degree": [
+    6,
+    248
+   ],
+   "residual": 0,
+   "seconds": 0.0
+  },
+  {
+   "flavours": 7,
+   "physical_rank": 3,
+   "seed": "{((7,), (0,), (1,), (2,)): 1, ((7,), (0,), (1, 2)): -1, ((7,), (0, 1), (2,)): -1, ((7,), (0, 1, 2)): 1, ((7,), (0, 2, 1)): 1, ((7,), (0, 2), (1,)): -1, ((7, 0), (1,), (2,)): -1, ((7, 0), (1, 2)): 1, ((7, 0, 1), (2,)): 1, ((7, 0, 1, 2),): -1, ((7, 0, 2, 1),): -1, ((7, 0, 2), (1,)): 1, ((7, 1, 0), (2,)): 1, ((7, 1, 2, 0),): -1, ((7, 1), (0,), (2,)): -1, ((7, 1, 2), (0,)): 1, ((7, 1), (0, 2)): 1, ((7, 1, 0, 2),): -1, ((7, 2, 1, 0),): -1, ((7, 2, 0), (1,)): 1, ((7, 2, 1), (0,)): 1, ((7, 2), (0,), (1,)): -1, ((7, 2, 0, 1),): -1, ((7, 2), (0, 1)): 1}",
+   "terms_per_antifield_degree": [
+    24,
+    1820
+   ],
+   "residual": 0,
+   "seconds": 0.4
+  }
+ ],
+ "seconds": 27.4
+}

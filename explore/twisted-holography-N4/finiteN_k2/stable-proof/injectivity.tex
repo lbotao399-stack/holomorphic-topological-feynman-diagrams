@@ -1,0 +1,60 @@
+% injectivity.tex -- fragment for Paper III (new Sec. 7.x / replaces "Injectivity is not addressed") and Open problem 2.
+% Data: full_scan.log (multilinear_bg.py), onesided_scan.log (onesided.py), injectivity_runs.log (onematrix.py),
+%       finiteN_k2/REPORT.txt D4-D6 (c5_k2_sector.py, c9_onematrix_N.py, c1_onematrix.py).
+% Ranks over F_p, p = 2^31-1 (p' = 2^31-19 where marked). H_Q <= H_{F_p} degreewise.
+
+\subsection{Injectivity}\label{sec:inj}
+$R_N(k)$ the relative complex \cite[§4.5]{BudzikGaiotto2026}, $\int:R_N(k)\to C_N$. Multilinear sector $\mathrm{ml}_s$: $s$ distinct letters, $Q_0=0$ on them; $H(\mathrm{ml}_s)$ = $\Delta_{\mathrm{BV}}$-cohomology of the relative complex. Physical side: $\dim(C_N)_{\mathrm{ml}_s}=\sum_{\lambda\vdash s,\ \ell(\lambda)\le N}f_\lambda^2$, ghost number $0$. $\mathrm{ml}_s$ is \emph{clean} if $H(\mathrm{ml}_s)\xrightarrow{\int}(C_N)_{\mathrm{ml}_s}$ is an isomorphism.
+
+\begin{proposition}[Reduction]\st{P}\label{prop:red}
+If $\mathrm{ml}_s$ is clean for all $s\le L$, then $\int:R_N(k)\to C_N$ is a quasi-isomorphism in every charge sector with at most $L$ letters (injective and surjective on cohomology).
+\end{proposition}
+\begin{proof}
+$Q_0=0$ part: the relative complex and $\int$ are natural in the super vector space $V$ of letters (words are $V^{\otimes n}$, cyclic words their graded $\Z_n$-coinvariants; $\Delta_{\mathrm{BV}}$, $\rho(\mathfrak b_{k|k})$, $\int$ do not act on letters). Hence the letter-content-$\mu$ part is $(\mathrm{ml}_{|\mu|})^{S_\mu}$ (Koszul-twisted), independently of letter parities; invariants of a finite group are exact, so $H_\Delta$ of the sector $=\bigoplus_\mu H(\mathrm{ml}_{|\mu|})^{S_\mu}\cong(C_N)_\mu$. Letter-number filtration: $Q_0$ raises $\ell$ by one, $\Delta_{\mathrm{BV}}$, $\int$ preserve it; $0\le\ell\le L$; $E_1(\int)$ is an isomorphism; comparison theorem.
+\end{proof}
+$H_{\Q}\le H_{\F_p}$ degreewise and $H^0_\Q\ge\dim(C_N)_{\mathrm{ml}_s}$ ($\int$ onto at ghost number $0$, Theorem~\ref{thm:stable}): cleanliness mod $p$ implies cleanliness over $\Q$.
+
+\begin{proposition}[Clean range]\st{C}\label{prop:clean}
+$H(\mathrm{ml}_s)$, $\{g:\dim\}$, even letters ($=$ any parities by Proposition~\ref{prop:red}):
+\begin{center}\small
+\begin{tabular}{c|cccccc|c}
+$(k,N)$ & $s=1$ & 2 & 3 & 4 & 5 & 6 & $(k+1)(N+k+1)$\\\hline
+$(1,0)$ & $0$ & $0$ & $0$ & $\{-3:4\}$ & $\{-3:50\}$ & $\{-3:468\}$ & 4\\
+$(1,1)$ & $1$ & $1$ & $1$ & $1$ & $1$ & $\{0:1,\ -3:25\}$ & 6\\
+$(1,2)$ & $1$ & $2$ & $5$ & $14$ & $42$ & $132$ & 8\\
+$(1,3)$ & $1$ & $2$ & $6$ & $23$ & $103$ & $513$ & 10\\
+$(2,0)$ & $0$ & $0$ & $0$ & $0$ & $0$ & -- & 9\\
+$(2,1)$ & $1$ & $1$ & $1$ & $1$ & $1$ & -- & 12\\
+$(2,2)$ & $1$ & $2$ & $5$ & $14$ & -- & -- & 15\\
+$(3,0)$ & $0$ & $0$ & $0$ & $0$ & -- & -- & 16\\
+$(3,1)$ & $1$ & $1$ & $1$ & -- & -- & -- & 20
+\end{tabular}
+\end{center}
+Integer $=$ $H^0$ only, equal to $\sum_{\ell(\lambda)\le N}f_\lambda^2$; $0$ $=$ acyclic; -- $=$ beyond $3\,$GB/$1200\,$s. Clean for $s<(k+1)(N+k+1)$ in every computed case; failure at $s=(k+1)(N+k+1)$ for $(k,N)=(1,0),(1,1)$: ghost number $1-(k+1)^2=-3$, dimension $f_\lambda^2$, $\lambda$ the $(k+1)\times(N+k+1)$ rectangle ($f_{(2,2)}^2=4$, $f_{(3,3)}^2=25$). $(1,0)$: $4,50,468=\sum_{\lambda\vdash s,\ \lambda\supseteq(2,2)}f_\lambda^2$ for $s=4,5,6$.
+\end{proposition}
+
+\begin{corollary}\st{P+C}
+$\int:R_N(k)\to C_N$ is a quasi-isomorphism in every charge sector with $\ell\le L$ letters, $(k,N;L)=(1,0;3),(1,1;5),(1,2;6),(1,3;6),(2,0;5),(2,1;5),(2,2;4),(3,0;4),(3,1;3)$. For $N=2$, $k=1$: all derivative-free sectors of level $\le13$.
+\end{corollary}
+
+\paragraph{One-matrix sectors $x^n$ (one even letter, $Q_0=0$).} \st{C} [\texttt{onematrix.py}, injectivity\_runs.log] $H^0=\#\{\lambda\vdash n,\ \ell(\lambda)\le N\}=\dim(C_N)_{x^n}$ in every run; spurious classes:
+\begin{center}\small
+\begin{tabular}{c|l|c}
+$(k,N)$ & $n$: $\dim H^{1-(k+1)^2}$ & $(k+1)(N+k+1)$\\\hline
+$(1,0)$ & $4{:}1,\ 5{:}2,\ 6{:}5,\ 7{:}8,\ 8{:}14$ & 4\\
+$(1,1)$ & $4,5{:}0,\ 6{:}1,\ 7{:}2$ & 6\\
+$(1,2)$ & $6,7{:}0,\ 8{:}1,\ 9{:}2$ & 8\\
+$(1,3)$ & $4..9{:}0,\ 10{:}1,\ 11{:}2$ & 10\\
+$(1,4)$ & $10,11{:}0,\ 12{:}1$ & 12\\
+$(2,0)$ & $4..8{:}0,\ 9{:}1$ & 9\\
+$(2,1)$ & $6,7,8{:}0$ & 12
+\end{tabular}
+\end{center}
+No other ghost numbers occur. $(1,3)$, $(1,4)$ are new; $(2,2)$, $n=8$ (D4.3) exceeded $1150\,$s. Onset $x^{(k+1)(N+k+1)}$ with one class at $g=1-(k+1)^2$ in all seven $(k,N)$; the multiplicity $1$ is that of $V_\lambda\otimes V_\lambda$ in $\mathrm{Sym}^n$ ($(V_\lambda\otimes V_\lambda)^{S_n}=\C$).
+
+\paragraph{$U(2)$ data (\cert{finiteN_k2/REPORT.txt} D4--D6).} \st{C} $k=1$: $H^{\mathrm{BG}}=E_1^{U(2)}$ in all computed sectors of levels $14$--$15$ ($\ell\le7<8$); excess at $\Theta=8$, level $16$ ($\ell=8$) and levels $17$--$20$, $\chi(\text{excess})=-[\text{index residual}]$; $k=2$: $H^{\mathrm{BG}}=E_1^{U(2)}$ in $(8,0,0;0,0)$ (all $g$), $(9,0,0;0,0)$, $(7,1,0;0,0)$, $(7,0,0;1,0)$, $(10,0,0;0,0)$ at the $k=1$ excess ghost numbers. HA$^!$ strict model: $E_2\ne H^{\mathrm{BG}}$ from level $8$.
+
+\begin{conjecture}[Onset]\st{O}\label{conj:onset}
+$\int:R_N(k)\to C_N$ is a quasi-isomorphism in every sector whose letter number is $<(k+1)(N+k+1)$; in the multilinear sector $s=(k+1)(N+k+1)$ the kernel is $V_\lambda\otimes V_\lambda$, $\lambda$ the $(k+1)\times(N+k+1)$ rectangle, at ghost number $1-(k+1)^2$. Derivative-free $\mathcal N=4$ letters have level $\ge2$: no kernel below level $2(k+1)(N+k+1)$.
+\end{conjecture}
+For $N=2$: $k=1$ onset at $\ell=8$ (level $16$, observed); $k=2$ at $\ell=15$, so $(4,4,4;0,0)$ ($\ell\le12$) and $\cO_0$ would satisfy $H^{\mathrm{BG}}_{k=2}=E_1^{U(2)}$; $\cO_1$ ($\ell\le18$) would lift for $k\ge3$.

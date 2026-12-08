@@ -1,0 +1,102 @@
+{
+ "444_dims": {
+  "4": 1,
+  "5": 6,
+  "6": 53,
+  "7": 153,
+  "8": 232,
+  "9": 226,
+  "10": 147,
+  "11": 54,
+  "12": 15
+ },
+ "444_Q0_ranks": {
+  "4": 1,
+  "5": 5,
+  "6": 47,
+  "7": 105,
+  "8": 123,
+  "9": 103,
+  "10": 40,
+  "11": 14,
+  "12": 0
+ },
+ "444_H": {
+  "4": 0,
+  "5": 0,
+  "6": 1,
+  "7": 1,
+  "8": 4,
+  "9": 0,
+  "10": 4,
+  "11": 0,
+  "12": 1
+ },
+ "Q0_trace_vs_component_l7": 153,
+ "anticommutator": {
+  "(1, 1, 1)": {
+   "tested": 4,
+   "Q1_nonzero": 3,
+   "variant_failures": {
+    "eps_only": 0,
+    "parity_only": 0,
+    "flip_S2": 0
+   }
+  },
+  "(2, 1, 1)": {
+   "tested": 6,
+   "Q1_nonzero": 2,
+   "variant_failures": {
+    "eps_only": 0,
+    "parity_only": 0,
+    "flip_S2": 0
+   }
+  },
+  "(2, 2, 1)": {
+   "tested": 13,
+   "Q1_nonzero": 8,
+   "variant_failures": {
+    "eps_only": 0,
+    "parity_only": 0,
+    "flip_S2": 0
+   }
+  },
+  "(2, 2, 2)": {
+   "tested": 31,
+   "Q1_nonzero": 22,
+   "variant_failures": {
+    "eps_only": 9,
+    "parity_only": 9,
+    "flip_S2": 9
+   }
+  },
+  "(3, 2, 2)": {
+   "tested": 52,
+   "Q1_nonzero": 49,
+   "variant_failures": {
+    "eps_only": 23,
+    "parity_only": 20,
+    "flip_S2": 23
+   }
+  },
+  "(3, 3, 2)": {
+   "tested": 96,
+   "Q1_nonzero": 90,
+   "variant_failures": {
+    "eps_only": 61,
+    "parity_only": 50,
+    "flip_S2": 61
+   }
+  },
+  "(3, 3, 3)": {
+   "tested": 197,
+   "Q1_nonzero": 192,
+   "variant_failures": {
+    "eps_only": 140,
+    "parity_only": 123,
+    "flip_S2": 140
+   }
+  }
+ },
+ "seconds": 24.7
+}
