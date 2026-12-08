@@ -1,0 +1,108 @@
+% induced_level.tex -- insert for Paper II, Section 3 (after eq. (3d-level), before Sec. 3d-four).
+% Data: explore/physics/3d-induced-level/{ilevel.py,d2level.py,summarize.py,summary.log,runs/}.
+% Tags: [chk] exact over Q; [chk mod p] two primes 2^31-1, 2^31-19; [drv] derived; [open].
+
+\subsection{Zero-level page and induced Chern--Simons forms}\label{sec:3d-induced}
+
+\paragraph{Grading.} Absolute complex, gauge-neutral (U(1) charge, resp.\ $\mathrm{GL}(2)$ Cartan weight, zero), fixed $J_w=4J$ and flavour charges $f$ (one $\mathrm U(1)$ per chiral), all $r=\tfrac12$, $W=0$:
+\begin{equation}\label{eq:3d-series}
+P_{J,f}(E;x)=\sum_R x^R\dim E^R_{J,f},\qquad a=N_B+N_\psi,\qquad
+d_{2m}:E^{R,a}_{2m}\to E^{R+1,a-2m}_{2m}.
+\end{equation}
+$Q_n$ lowers $a$ by $n$ (proof of Proposition~\ref{prop:3d-collapse}), $Q_{\rm odd}=0$; with $\deg\hbar=1$ the $\hbar$-adic spectral sequence is bigraded by $(R,a)$ [drv].
+\begin{equation}\label{eq:3d-rankformula}
+\rank d_2\big|_{H^{R,a}}=\rank\begin{pmatrix}D_{R,a}&0\\ \widehat Q_2&D_{R,a-2}\end{pmatrix}-\rank D_{R,a}-\rank D_{R,a-2},\qquad D=Q_0(0).
+\end{equation}
+$H(Q_0(k))$, $k\neq0$: quotient by the dg ideal $(\partial^jB_P,\;Q_0(k)\partial^jB_P)$, $k_{PC}$ invertible; $\partial^{j+1}c^C=(k_{PC})^{-1}\partial^j(\psi\rho_P\phi)+\dots$; Koszul acyclicity of $(\partial^jB_P,Q_0(k)\partial^jB_P)$ makes the quotient a quasi-isomorphism [drv]; agrees with the full complex where both were run [chk].
+
+\paragraph{Rescaling.} $\mathrm U(1)$, charges $q_i$, level $\kappa$; $c'=\lambda c$, $B'=\lambda^{-1}B$, $\eta(c',B')=\eta(c,B)$:
+\begin{equation}\label{eq:3d-rescale}
+Q_0B'=\tfrac{\kappa}{\lambda^2}\partial c'-\sum_i\tfrac{q_i}{\lambda}\psi_i\phi^i,\qquad (q_i,\kappa)\simeq(q_i/\lambda,\kappa/\lambda^2),\qquad \widehat Q_2\mapsto\widehat Q_2 .
+\end{equation}
+$\widehat Q_2$ is built from $I$ and $\eta$ only. Hence $q=2\simeq q=1$ at $\kappa=0$, and $P(H(Q_0(\kappa)))$ is constant on $\kappa\neq0$ [drv; chk: identical tables]. The quantization $\kappa+\tfrac12\sum_iq_i^2\in\ZZ$ \cite[(2.12)]{AHISS}, \cite[(2.1)]{IS13} is not invariant under \eqref{eq:3d-rescale}: perturbative $d_2$ does not see the parity anomaly.
+
+\begin{proposition}\label{prop:3d-induced-data}
+For the theories and spins of Table~\ref{tab:3d-induced}, $E_3$ at $k=0$ and $H(Q_0(k))$ at $k\neq0$ have the stated relation; where ``no room'' is entered, $E_3^{R,a}$ and $E_3^{R+1,a-2m}$, $m\ge2$, are never both nonzero, so $E_3=E_\infty$.
+\end{proposition}
+\begin{table}[H]\centering\small
+\begin{tabular}{llcccl}
+\toprule
+theory & $J$ & $\kappa+\frac12\sum q^2\in\ZZ$ & $d^V\neq0$ & $d_2\neq0$ & $P(E_3)$ vs $P(H(Q_0(k)))$\\
+\midrule
+$\mathrm U(1)$, $q=1$ & $\le8$ & no & yes & yes & $=$, no room [chk]\\
+$\mathrm U(1)$, $q=2$ & $\le6$ & yes & yes & yes & $=$, no room [chk]\\
+$\mathrm{GL}(2)+\mathbf 2$ & $\le6$ & no & yes & yes & $=$ for $k$ nondegenerate, no room [chk mod $p$]\\
+$\mathrm{GL}(2)+2\cdot\mathbf 2$ & $\le5$ & yes & yes & yes & $=$ [chk mod $p$]\\
+$\mathrm U(1)$, $(1,2),(1,-2),(1,3)$ & $\le6$ & no, no, yes & yes & $J=6$ & $\neq$; difference $x^2+2x^3+x^4$ $=$ room of $d_4$ [chk]\\
+$\mathrm U(1)$, $(1,1)$ & $\le8$ & yes & yes & no & $\neq$ at $J=6,7,8$ [chk]\\
+$\mathrm U(1)$, $(1,-1)$ & $\le6$ & yes & no & no & $\neq$ at $J=\frac72,\frac92$ [chk]\\
+$\mathrm{GL}(2)+\mathbf 2+\bar{\mathbf 2}$ & $\le4$ & yes & no & no & $\neq$ at $J=3,4$ [chk mod $p$]\\
+$\mathrm U(1)$, $(1,1,1)$ & $\le6$ & no & yes & no & $H(Q_0(0))=H(Q_0(k))$ (uninformative)\\
+\bottomrule
+\end{tabular}
+\caption{$d^V_{abc}=\tr_V\rho_{(a}\rho_b\rho_{c)}$, the tadpole tensor of \eqref{eq:3d-color}.}\label{tab:3d-induced}
+\end{table}
+Witnesses ($R=1,2,\dots$):
+\begin{equation}\label{eq:3d-witness}
+\begin{aligned}
+&\mathrm U(1)\,(1,-1),\ J=\tfrac72,\ f=(-1,-1): && P(E_\infty)=3x+5x^2+2x^3,\quad P(H(Q_0(k)))=2x+3x^2+x^3;\\
+&\mathrm U(1)\,(1,1),\ J=6,\ f=(1,-1): && P(E_\infty)=x+14x^2+16x^3+3x^4,\quad P(H(Q_0(k)))=x+13x^2+14x^3+2x^4;\\
+&\mathrm{GL}(2)+\mathbf2+\bar{\mathbf2},\ J=3,\ f=(2,2): && P(E_\infty)=5x^2+11x^3+7x^4+6x^5+11x^6+7x^7+x^8,\\
+& && P(H(Q_0(k)))=2x^2+4x^3+2x^4+2x^5+4x^6+2x^7 .
+\end{aligned}
+\end{equation}
+
+\paragraph{Spin six.} $\mathrm{GL}(2)+\mathbf2$, $J_w=24$, $100\,424$ monomials:
+\begin{equation}\label{eq:3d-spin6}
+P(H(Q_0))=6x+22x^2+21x^3+11x^4+22x^5+21x^6+5x^7,\qquad \rank d_2^{\rm out}=(4,9,5,4,9,5),
+\end{equation}
+\begin{equation}\label{eq:3d-spin6b}
+P(E_3)=2x+9x^2+7x^3+2x^4+9x^5+7x^6=(1+x)(1+x^3)(2x+7x^2),\qquad a\le3\ \text{on }E_3 .
+\end{equation}
+$k(X,Y)=s_1\tr XY+s_2\tr X\tr Y$:
+\begin{equation}\label{eq:3d-spin6level}
+\frac{P(H(Q_0(k)))}{(1+x)(1+x^3)}=\begin{cases}2x+7x^2,& s_1(s_1+2s_2)\neq0\quad[(s_1,s_2)=(1,0),(1,1),(1,2)],\\ 2x+8x^2+x^3,& s_1=0\ \text{or}\ s_1+2s_2=0 .\end{cases}
+\end{equation}
+At $J=5$ all five forms give $2x+6x^2$ \eqref{eq:3d-level}; at $J=6$ the degenerate forms (level on the centre only, or on $\fsl_2$ only) are excluded [chk mod $p$].
+
+\paragraph{Nonzero bare level.} $\widehat Q_2$ has no Chern--Simons vertex, $\{Q_0(k),\widehat Q_2\}=0$ on every monomial [chk]. $d_2=0$ on $H(Q_0(k))$, $k\neq0$, for $\mathrm U(1)$ with $q=1$, $(1,1)$, $(1,-1)$, $(1,2)$ at $J\le6$ [chk] and $\mathrm{GL}(2)+\mathbf2$ at $J\le4$, $k=\tfrac12\tr XY$ [chk, chk mod $p$]:
+\begin{equation}\label{eq:3d-halflevel}
+P\bigl(E_3(\mathrm U(1)_{1/2}+\Phi)\bigr)=P\bigl(H(Q_0(\tfrac12))\bigr)=P\bigl(E_\infty(\mathrm U(1)_0+\Phi)\bigr),\qquad J\le6 .
+\end{equation}
+
+\begin{conjecture}[status: false as stated]\label{conj:3d-induced}
+$P(E_\infty(T,0))=P(H(Q_0(T,k_{\rm eff})))$ with $k_{\rm eff}=\tfrac12\sum_f\tr_{V_f}(XY)$, the one-loop level for equal-sign real masses \cite[(2.11)]{AHISS}, \cite[(2.6)]{IS13}.
+\end{conjecture}
+Counterexamples \eqref{eq:3d-witness}: $k_{\rm eff}=1$ for $(1,\pm1)$, $k_{\rm eff}=\tr XY$ for $\mathbf2+\bar{\mathbf 2}$, while $E_\infty=H(Q_0(0))$ there. The Coulomb-branch jump $\sum_iq_i|q_i|$ \cite[(2.7)]{IS13} ($=2$ for $(1,1)$) and $\sum_iq_i^3$ ($=2$) fail on $(1,1)$.
+
+\paragraph{What the data fix.} By \eqref{eq:3d-rescale} and \eqref{eq:3d-spin6level} only the class of $k_{\rm eff}$ is visible:
+\begin{equation}\label{eq:3d-keff}
+k_{\rm eff}\ \begin{cases}\text{nondegenerate on }\fsl_2\oplus\mathfrak u(1)\ (\text{e.g. }\tfrac12\tr_{\mathbf 2}XY),& \mathrm U(1)_q,\ \mathrm{GL}(2)+\mathbf2,\ \mathrm{GL}(2)+2\cdot\mathbf2,\\ 0,& \mathrm U(1)\,(1,\pm1),\ \mathrm{GL}(2)+\mathbf2+\bar{\mathbf2},\\ \text{undetermined}\ (d_4),& \mathrm U(1)\,(1,2),(1,-2),(1,3).\end{cases}
+\end{equation}
+Status: [open] for the mechanism; $d^V\neq0$ is necessary in all tested cases, not sufficient ($(1,1)$).
+
+\paragraph{Fourth order.} First room for $d_4$: $\mathrm U(1)\,(1,2)$, $J=6$, $f=0$:
+\begin{equation}\label{eq:3d-d4room}
+d_4:E_3^{2,4}\to E_3^{3,0},\quad E_3^{3,4}\to E_3^{4,0},\qquad \dim=(1\to3),\ (1\to1),\qquad \rank d_4\le1,\ 1 .
+\end{equation}
+$P(E_3)-P(H(Q_0(k)))=x^2+2x^3+x^4$ at $J=6,7,8$ [chk]; equality of $P(E_\infty)$ and $P(H(Q_0(k)))$ $\Leftrightarrow$ both ranks equal one. $\widehat Q_4$ with jets is not built [open]. $\mathrm{GL}(2)+\mathbf2$: $a\le3$ on $E_3$ at $J\le6$, no room. $\mathrm U(1)_q$: $a\le1$ on $E_3$ at $J\le6$, $a\le3$ at $J=7,8$; no pair with $\Delta R=1$, $\Delta a\ge4$ at $J\le8$ [chk].
+
+\paragraph{Parity anomaly.} $\mathrm U(2)_k$ with one $\mathbf 2$ requires $k\in\ZZ+\tfrac12$ \cite[(2.12)--(2.13)]{AHISS}; $k=0$ is not gauge invariant beyond perturbation theory. The computation of Sections~\ref{sec:3d-spin5}--\ref{sec:3d-four} is perturbative and invariant under \eqref{eq:3d-rescale}; $\mathrm U(1)$ with $q=2$ ($k=0$ allowed) gives identical $d_2$ and $E_3$. For the consistent theories $k=\pm\tfrac12$: $E_2=H(Q_0(k))$, $d_2=0$ in the tested range, and \eqref{eq:3d-halflevel} identifies their $E_3$ dimensions with those of $E_\infty$ at $k=0$.
+
+\paragraph{Non-formality.} In the flat-target 2d B-model Kontsevich formality kills the higher operations on bulk operators; whether a chiral analogue holds is left open in \cite[Sec.~1.4.1]{CDG}. Here $d_2\neq0$:
+\begin{equation}\label{eq:3d-nonformal}
+\dim_{\CC((\hbar))}H(Q)<\dim H(Q_0),\qquad \text{e.g. } \mathrm U(1)_0+\Phi,\ J=3:\ 2x+2x^2<3x+4x^2+x^3,
+\end{equation}
+so $(C,Q_0+\hbar^2Q_2+\dots)$ is not quasi-isomorphic over $\CC((\hbar))$ to $(H(Q_0)((\hbar)),0)$: the perturbative HT bulk complex is not formal.
+
+% ---------------- bibliography entries to add to refs.bib ----------------
+% @article{AHISS, author={Aharony, O. and Hanany, A. and Intriligator, K. and Seiberg, N. and Strassler, M. J.},
+%   title={Aspects of {$N=2$} supersymmetric gauge theories in three dimensions}, journal={Nucl. Phys. B},
+%   volume={499}, pages={67--99}, year={1997}, eprint={hep-th/9703110}}
+% @article{IS13, author={Intriligator, Kenneth and Seiberg, Nathan},
+%   title={Aspects of 3d {$N=2$} {C}hern--{S}imons-matter theories}, journal={JHEP}, volume={07}, pages={079},
+%   year={2013}, doi={10.1007/JHEP07(2013)079}, eprint={1305.1633}}
+% @article{CDFKS12, author={Closset, Cyril and Dumitrescu, Thomas T. and Festuccia, Guido and Komargodski, Zohar and Seiberg, Nathan},
+%   title={Comments on {C}hern--{S}imons contact terms in three dimensions}, journal={JHEP}, volume={09}, pages={091},
+%   year={2012}, eprint={1206.5218}}
+% Redlich, Phys. Rev. Lett. 52 (1984) 18; Phys. Rev. D 29 (1984) 2366 (as cited in AHISS ref. [9]; not checked against the original).
