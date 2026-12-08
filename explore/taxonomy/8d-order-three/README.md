@@ -106,3 +106,14 @@ python ward.py
 python markings.py
 python jets.py
 ~~~
+
+## Weights at every order
+
+The [all-order sign calculation](all-orders-sign/REPORT.md) now derives
+
+$$
+\epsilon_n=(-1)^{n(n-1)/2},\qquad
+\kappa_\Gamma=\frac{(-1)^{n(n-1)/2}}{|\operatorname{Aut}(\Gamma,r)|}.
+$$
+
+The proof computes the original marked exterior determinant, graded edge order, Gaussian normalization and classical slot factor. Its independent exact replay covers every rooted class through order four: 1,259 nonzero marked identities, 18,210 physical parity comparisons and all 63 fourth-order weights. At order four those weights sum to $35+25/2+1/4+2/8=48$. The analytic all-order quadratic consequence retains its [drv] status; direct evaluation of every higher-order kernel is not claimed. [Proof](all-orders-sign/PROOF.md) · [Complete certificate](all-orders-sign/checks.json) · [Independent review](../../../notes/reviews/2026-12-08-eight-dimensional-sign-review.md)

@@ -100,3 +100,7 @@ The replay checks the angular weights by a conditional Gaussian integral, the Fo
 ~~~sh
 python3 explore/line-defects/4d-cs-crossing/verify.py
 ~~~
+
+## Complete individual cubic exchanges
+
+The [arbitrary-angle calculation](angular-exchanges.md) now evaluates each of the six original three-exchange ordering chambers for every transverse angle, with its complete color tensor. It includes the closed source-measure derivation, independent exact series enclosures, and the earlier perpendicular case. Run `python3 explore/line-defects/4d-cs-crossing/angular_exchanges.py` from the repository root. Individual interacting bulk graphs remain open.
