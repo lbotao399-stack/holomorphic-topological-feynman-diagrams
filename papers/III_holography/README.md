@@ -12,7 +12,7 @@ Status tags in the text: [P] proved here; [P+C] proved, finite instances replaye
 
 | file | content | pages |
 |---|---|---|
-| `main.tex` | preamble, §1–13, App. A, bibliography | 1–28 |
+| `main.tex` | preamble, §1–13, App. A, bibliography | 1–31 |
 | | §1 introduction; §2 setup | 1–4 |
 | | §3 ribbon genus law; colour polynomial $N^2+6$, invariance under connected local redefinitions (core calculation 1) | 4–7 |
 | | §4 determinant sources at all orders | 7–8 |
@@ -31,7 +31,7 @@ Status tags in the text: [P] proved here; [P+C] proved, finite instances replaye
 sh build.sh
 ```
 
-main 28 pp, supplement 11 pp; 0 errors, 0 undefined, 0 Overfull.
+main 31 pp, supplement 11 pp; 0 errors, 0 undefined, 0 Overfull.
 
 ## Review
 

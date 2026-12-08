@@ -1,0 +1,4 @@
+n=7 [trDEF]G B: 1 199 4960 20160   (trDFE = (-1)^(n+1) trDEF; multitrace has tr of one letter; per-sigma = Definition 1 on 5040 sigmas)
+n=8 [trDEF]G B: 1 331 16732 169632 362880   (trDFE = (-1)^(n+1) trDEF; multitrace has tr of one letter; per-sigma = Definition 1 on 40320 sigmas)
+GUARD: exit 0, wall 13s, peak RSS 31MB
+./guard.sh logs/physical_wick.log 1200 3000 python3 physical_wick.py 8  12.05s user 0.12s system 98% cpu 12.297 total

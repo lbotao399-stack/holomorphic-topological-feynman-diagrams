@@ -1,0 +1,173 @@
+% handles.tex -- replaces, in papers/III_holography/main.tex, the block from
+% "\begin{proposition}[Single-trace spectator fan]" through
+% "For general $n$ the formula for $B_{n,1}$ is not proved here."
+% The two sentences that follow there ("Multi-trace terms ..." and "the direct $SU(N)$ contraction ...") are kept.
+% New repository keys (repo_links.tex):
+%   \@namedef{ghpath@hp-enum}{explore/twisted-holography-N4/handle-polynomials/fan_enum.c}
+%   \@namedef{ghpath@hp-wick}{explore/twisted-holography-N4/handle-polynomials/physical_wick.py}
+%   \@namedef{ghpath@hp-gaps}{explore/twisted-holography-N4/handle-polynomials/reduce_handles.py}
+%   \@namedef{ghpath@hp-hook}{explore/twisted-holography-N4/handle-polynomials/hook_weingarten.py}
+%   \@namedef{ghpath@hp-closed}{explore/twisted-holography-N4/handle-polynomials/closed_form.py}
+
+\begin{proposition}[Single-trace spectator fan]\st{P+C}\label{prop:handles}
+For $n\ge2$ apply $Q_n$ to $\tr(\beta_1\beta_2\beta_3b^{n-2}\gamma^I)$ with traceless external colours $D,E,F$. The colour factor is a polynomial in $N$ times $\tr(DEF)+(-1)^{n+1}\tr(DFE)$; the coefficient of $N^{n-2h}$ is the genus-$h$ term. For $2\le n\le9$:
+\begin{equation}
+\begin{aligned}
+&N^2+6,\quad N^3+12N,\quad N^4+36N^2+120,\quad N^5+63N^3+360N,\\
+&N^6+127N^4+1996N^2+5040,\quad N^7+199N^5+4960N^3+20160N,\\
+&N^8+331N^6+16732N^4+169632N^2+362880,\\
+&N^9+480N^7+35759N^5+545760N^3+1814400N,
+\end{aligned}
+\end{equation}
+and for all $n\ge2$ the one-handle coefficient equals
+\begin{equation}
+B_{n,1}=\binom{n+2}{4}+n(n-1)+\binom n3+2+(-1)^n(n-1)=\binom{n+3}{4}+1-\bigl(1-(-1)^n\bigr)(n-1).
+\end{equation}
+\end{proposition}
+Both are verified by direct enumeration of the ribbon permutations and by an independent reduction to at most $4h$ moved gaps (\ghkey{fan-handles}{\cert{code/fan_trace_handles.py}}), by enumeration for $n\le13$ (\ghkey{hp-enum}{\cert{handle-polynomials/fan_enum.c}}) and by direct Wick contraction for $n\le8$ (\ghkey{hp-wick}{\cert{handle-polynomials/physical_wick.py}}). Proof: Proposition~\ref{prop:B1all}, Theorem~\ref{thm:fanclosed}.
+
+\begin{definition}[Ribbon permutation model]\label{def:fanmodel}
+$m=n+1$, gaps $g\in\{0,\dots,m-1\}$, $c(g)=g+1\bmod m$, $C_m$ the $(m-1)!$ $m$-cycles. For $\sigma\in C_m$: $\pi=\sigma c$, $\kappa=\#\mathrm{cyc}(\pi)$, $p=m-1$, $L=\#\{\pi^d(p)\}$, $k_d=m-1-\pi^d(p)$,
+\begin{equation}
+w(\sigma)=L+\sum_{d=1}^{L-1}d\,(-1)^{k_d}\binom m{k_d},\qquad P_n(N)=\sum_{\sigma\in C_m}w(\sigma)N^{\kappa-1},\qquad B_{n,h}=\sum_{m-\kappa=2h}w(\sigma).
+\end{equation}
+\end{definition}
+
+\begin{lemma}\st{P+C}\label{lem:fanmodel}
+With $\sum_A(t_A)^i{}_j(t_A)^k{}_l=\delta^i_l\delta^k_j$ and
+\begin{equation}
+G(D,E,F)=\sum_{s\in S_m}\tr(t_{A_{s(1)}}\cdots t_{A_{s(m)}}F)\,\tr([t_{A_1},[t_{A_2},\dots,[t_{A_m},D]\dots]]E),
+\end{equation}
+\begin{equation}
+G=P_n(N)\bigl(\tr(DEF)+(-1)^{n+1}\tr(DFE)\bigr)+(\text{terms containing }\tr D,\ \tr E\text{ or }\tr F).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$X$ complex Gaussian, $Y=X^\dagger$, $\langle X_{ab}Y_{cd}\rangle=\delta_{ad}\delta_{bc}$, $s_k=(-1)^{m-k}\binom mk$:
+\begin{equation}
+G=\bigl\langle\tr(X^mF)\,\tr(\ad_Y^m(D)E)\bigr\rangle,\qquad \ad_Y^m(D)=\sum_{k=0}^ms_kY^kDY^{m-k}.
+\end{equation}
+$\tr(Y^kDY^{m-k}E)=\tr(Y_1O_1\cdots Y_mO_m)$: $O_k=D$, $O_m=E$ ($1\le k\le m-1$); $O_m=DE$ ($k=m$); $O_m=ED$ ($k=0$). Contraction $X_a$--$Y_{\tau(a)}$; gap $g$ of the $Y$-word carries $O_{g+1}$; index loops $=$ cycles of $\pi=\sigma c$,
+\begin{equation}
+\sigma(g)=\tau\bigl(\tau^{-1}(g+1)+1\bigr)-1\in C_m,\qquad F\text{ in gap }\tau(1)-1\text{ before }O_{\tau(1)} .
+\end{equation}
+$\tau\mapsto\sigma$ is $m$-to-one; the $m$ preimages put $F$ once in every gap. $E$ in gap $p$, $D$ in gap $k-1$, $k_d=m-k$, $s_k=(-1)^{k_d}\binom m{k_d}$. Coefficient of $\tr(DEF)$: $k=m$: $F$ in any gap of the face of $p$, $L$; $1\le k\le m-1$, $D$ in $\pi^d(p)$: $F$ in $\pi^j(p)$, $1\le j\le d$, $d$; $k=0$: $0$; empty faces $N^{\kappa-1}$. Transposition: $\ad_Y(D)^T=-\ad_{Y^T}(D^T)$, $G(D,E,F)=(-1)^mG(D^T,E^T,F^T)$, $[\tr DFE]G=(-1)^{n+1}[\tr DEF]G$. Per-$\sigma$ check $n\le8$: \ghkey{hp-wick}{\cert{handle-polynomials/physical_wick.py}}.
+\end{proof}
+
+\begin{lemma}[Moved gaps]\st{P}\label{lem:gaps}
+$S=\{g:\pi(g)\ne g\}$, $M=|S|$, $c_S$ the cyclic successor in $S$.
+(a) $\sigma\in C_m\iff\pi|_Sc_S^{-1}$ is an $M$-cycle.
+(b) Let $K_{M,h}$, $X_{M,h}=\sum(L-1)$, $\delta^{M,h}_j=\sum_{\pi^d(M-1)=M-2-j}d$ be the data of Definition~\ref{def:fanmodel} on $M$ gaps restricted to fixed-point-free $\pi$ with $M-\kappa=2h$. For $m\ge4h-1$,
+\begin{equation}
+B_{n,h}=\sum_{M=2h+1}^{4h}\Bigl[K_{M,h}\tbinom mM+X_{M,h}\tbinom{m-1}{M-1}-\sum_j\delta^{M,h}_j\Bigl((-1)^j\tbinom{m-1}{M-2-j}+(-1)^{m+M-j}\tbinom{m-1}j\Bigr)\Bigr].
+\end{equation}
+\end{lemma}
+\begin{proof}
+(a) $\sigma=\pi c^{-1}$; $g-1\notin S\Rightarrow\sigma(g)=g-1$; $s\in S$, $s'=c_S(s)$:
+\begin{equation}
+\sigma:\ s'\mapsto s'-1\mapsto\cdots\mapsto s+1\mapsto\pi(s),\qquad \text{first return to }S:\ \pi c_S^{-1}.
+\end{equation}
+(b) $\sum_{\text{cycles}}(\ell-1)=2h$, $\ell\ge2$ $\Rightarrow$ $2h+1\le M\le4h$. $p\notin S$: $w=1$. $\sum_S\bigl(1+(L-1)[p\in S]\bigr)=K\binom mM+X\binom{m-1}{M-1}$. $p\in S$, $x=\pi^d(p)$ the $(j+1)$-th element of $S$ below $p$, $k=m-1-x$, $o=M-2-j$: $\#S=\binom{k-1}j\binom{m-1-k}o$, $f(k)=\binom{k-1}j\binom{m-1-k}o$ of degree $M-2<m$,
+\begin{equation}
+\sum_{k=1}^{m-1}(-1)^k\binom mkf(k)=-f(0)-(-1)^mf(m)=-(-1)^j\binom{m-1}o-(-1)^{m+o}\binom{m-1}j .
+\end{equation}
+\end{proof}
+
+\begin{proposition}\st{P+C}\label{prop:B1all}
+For all $n\ge2$, $B_{n,1}=\binom{n+2}4+n(n-1)+\binom n3+2+(-1)^n(n-1)$.
+\end{proposition}
+\begin{proof}
+$h=1$: $M=3$: $\pi=c^{-1}$, $K=1$, $X=2$, $\delta=(1,2)$; $M=4$: $\pi=(02)(13)$, $K=1$, $X=1$, $\delta=(0,1,0)$ ($(01)(23)$, $(03)(12)$ give $\sigma\notin C_4$). Lemma~\ref{lem:gaps}, $m=n+1\ge3$:
+\begin{align}
+B_{n,1}&=\tbinom m3+2\tbinom{m-1}2-\bigl[(m-1)-(-1)^m\bigr]-2\bigl[-1+(-1)^m(m-1)\bigr]\nonumber\\
+&\quad+\tbinom m4+\tbinom{m-1}3+(m-1)\bigl(1+(-1)^m\bigr)\nonumber\\
+&=\tbinom{n+1}4+\tbinom{n+1}3+\tbinom n3+2\tbinom n2+2+(-1)^n(n-1)\nonumber\\
+&=\tbinom{n+2}4+n(n-1)+\tbinom n3+2+(-1)^n(n-1).
+\end{align}
+Certificate: \ghkey{hp-gaps}{\cert{handle-polynomials/reduce_handles.py}} ($h\le3$, $n\le40$).
+\end{proof}
+
+\begin{theorem}[All genera]\st{P+C}\label{thm:fanclosed}
+$N^{\overline k}=N(N+1)\cdots(N+k-1)$, $N^{\underline k}=N(N-1)\cdots(N-k+1)$, $\Delta_k=(N^{\overline k}-N^{\underline k})/k!=\binom{N+k-1}k-\binom Nk$. For all $n\ge0$:
+\begin{align}
+n\ \text{even}:&\quad (N^2-1)P_n(N)=(n+1)!\,\bigl(\Delta_{n+3}-1\bigr),\\
+n\ \text{odd}:&\quad (N^2-1)(N^2-4)P_n(N)=(n+1)!\,\bigl(N^2\Delta_{n+3}-2N\Delta_{n+2}-N(N^2-2)\bigr).
+\end{align}
+Hook form, $m=n+1$, $A_r=N^{\overline{m-r}}(N-1)^{\underline r}$, $b_1=(-1)^r\binom{m-1}r$, $b_2=(-1)^r\binom{m-2}r$:
+\begin{align}
+&P_n=\sum_{r=0}^{m-1}A_r\Psi_{m,r},\qquad m\ \text{odd}:\ \Psi_{m,r}=\frac{N^2+(m-1-2r)N-mb_1}{mN(N^2-1)},\nonumber\\
+&m\ \text{even}:\ \Psi_{m,r}=\frac{N^3+(m-1-2r-2b_1)N^2+(2b_2-2m-(m-2r)b_1)N+2mb_1}{m(N^2-1)(N^2-4)}.
+\end{align}
+\end{theorem}
+\begin{proof}
+$n=0$: $P_0=1$. $m\ge2$, $V=\C^N$, $P_\sigma$ on $V^{\otimes m}$, $Z=\sum_{\sigma\in C_m}P_\sigma$, $F_i=F$ on factor $i$, $\tr(Y^{\otimes m}B)=\tr(\ad_Y^m(D)E)$.
+(i) Lemma~\ref{lem:fanmodel}, $\langle\tr(X^{\otimes m}A)\tr(Y^{\otimes m}B)\rangle=\sum_\tau\tr(AP_\tau^{-1}BP_\tau)$, $\tr(X^mF)=\tr(X^{\otimes m}F_1P_c)$:
+\begin{equation}
+G=\sum_{i=1}^m\tr\bigl(F_iZB\bigr)=\sum_{k=0}^ms_k\sum_{i=1}^m\langle\!\langle  w_{k,i}\rangle\!\rangle ,\qquad w_{k,i}=\prod_{j=1}^m\bigl(F^{\delta_{ij}}RO_j\bigr),
+\end{equation}
+$\langle\!\langle  w\rangle\!\rangle =\tr(ZT_w)$ for $\tr(w(Y))=\tr(Y^{\otimes m}T_w)$, $R\mapsto Y$.
+(ii) Central characters, $\chi^\lambda(c)=0$ unless $\lambda=h_r=(m-r,1^r)$, $f^{h_r}=\binom{m-1}r$, $\dim S_{h_r}V=A_r/(m\,r!\,(m-1-r)!)$:
+\begin{equation}
+Z=\sum_{r=0}^{m-1}(-1)^rr!\,(m-1-r)!\,e_{h_r},\qquad
+\tr(ZP_h)=\frac1m\sum_{r=0}^{m-1}A_r\hat\chi_r(\mu(h)),\quad \sum_r\hat\chi_r(\mu)y^r=\frac{\prod_a(1-y^{\mu_a})}{1-y}.
+\end{equation}
+(iii) $w=Y_1R^{e_1}\cdots Y_gR^{e_g}$, $e_a\ge1$: $GL(N)$-invariance, $\langle\!\langle  w\rangle\!\rangle =\sum_{\rho\in S_g}c_\rho\prod\tr(\cdots)$ with $Y_a$ followed by $Y_{\rho(a)+1}$, $\sum_\rho N^{\kappa(\pi\rho)}c_\rho=\tr(ZP_{h_\pi})$, $\mu(h_\pi)=\bigl(\sum_{a\in C}e_a\bigr)_{C\in\mathrm{cyc}(\pi)}$. $\mathrm{Wg}(1^3)=\frac{N^2-2}{N(N^2-1)(N^2-4)}$, $\mathrm{Wg}(21)=\frac{-1}{(N^2-1)(N^2-4)}$, $\mathrm{Wg}(3)=\frac2{N(N^2-1)(N^2-4)}$; $\mathrm{Wg}(1^2)=\frac1{N^2-1}$, $\mathrm{Wg}(2)=\frac{-1}{N(N^2-1)}$. $S_1=\sum_a[r\ge e_a]$, $S_2=\sum_a[r\ge m-e_a]$, $\hat\chi_r(e)=1-S_1+S_2$:
+\begin{align}
+m[\tr DEF]\langle\!\langle (F,D,E)\rangle\!\rangle &=\sum_rA_r\Bigl(\tfrac1{N(N+1)(N+2)}-\tfrac{S_1}{N(N-1)(N+2)}+\tfrac{S_2}{N(N+1)(N-2)}\Bigr),\nonumber\\
+m[\tr DEF]\langle\!\langle (D,F,E)\rangle\!\rangle &=\sum_rA_r\Bigl(\tfrac1{N(N+1)(N+2)}+\tfrac{S_1}{N(N^2-1)(N+2)}+\tfrac{S_2}{N(N^2-1)(N-2)}\Bigr),\nonumber\\
+m[\tr DEF]\langle\!\langle (Y,Y')^{(e,m-e)}\rangle\!\rangle &=\sum_rA_r\Bigl(\tfrac{1-[r\ge e]-[r\ge m-e]}{N^2-1}-\tfrac1{N(N^2-1)}\Bigr),\quad (Y,Y')\in\{(D,EF),(F,DE)\},\nonumber\\
+m[\tr DEF]\langle\!\langle  DEF\,R^m\rangle\!\rangle &=\sum_rA_r\,\tfrac1N;\qquad (DF,E),\ k=0:\ 0 .
+\end{align}
+(iv) Runs of $w_{k,i}$: $(F,D,E)=(k-j,m-k,j)$, $1\le j<k$; $(D,EF)=(m-k,k)$, $i=1$; $(D,F,E)=(l,m-k-l,k)$, $1\le l<m-k$; $k=m$: $(F,DE)=(m-j,j)$, $1\le j<m$, and $DEF\,R^m$. With $\Sigma'=\sum_{k=1}^{m-1}s_k$, $x_+=\max(x,0)$:
+\begin{equation}
+\textstyle\sum_jS_1=2\min(r,k-1)+(k-1)[k\ge m-r],\ \ \sum_jS_2=2(k+r-m)_++(k-1)[k\le r],
+\end{equation}
+\begin{equation}
+\textstyle\sum_lS_1=2\min(r,m-k-1)+(m-k-1)[k\le r],\ \ \sum_lS_2=2(r-k)_++(m-k-1)[k\ge m-r],
+\end{equation}
+\begin{equation}
+\textstyle\sum_{k=0}^ms_k(k-a)_+=(-1)^{m-1-a}\binom{m-2}{a-1},\ \ \sum_{k=0}^ms_k[k\ge a]=(-1)^{m-a}\binom{m-1}{a-1},\ \ \sum_{k=0}^ms_kq(k)\big|_{\deg q<m}=0,
+\end{equation}
+\begin{align}
+&\Sigma'(k-1)=(-1)^m-m+1,\quad \Sigma'(m-k-1)=1-(-1)^m(m-1),\quad \Sigma'1=-(-1)^m-1,\nonumber\\
+&\Sigma'2\min(r,k-1)=2(-1)^m-2r-2(-1)^{m-r}\tbinom{m-2}r,\quad \Sigma'2(k+r-m)_+=-2(-1)^r\tbinom{m-2}{r-1}-2r,\nonumber\\
+&\Sigma'(k-1)[k\ge m-r]=-(-1)^r\tbinom{m-2}{r-1}+(m-r-1)b_1-(m-1),\nonumber\\
+&\Sigma'(k-1)[k\le r]=(-1)^m-(-1)^{m-r}\tbinom{m-2}r+(-1)^{m-r}r\tbinom{m-1}r,\nonumber\\
+&\Sigma'2\min(r,m-k-1)=2-2r(-1)^m-2b_2,\quad \Sigma'2(r-k)_+=-2r(-1)^m-2(-1)^{m-r}\tbinom{m-2}{r-1},\nonumber\\
+&\Sigma'(m-k-1)[k\le r]=-(-1)^m(m-1)+(m-r-2)(-1)^{m-r}\tbinom{m-1}r+(-1)^{m-r}\tbinom{m-2}r,\nonumber\\
+&\Sigma'(m-k-1)[k\ge m-r]=(r-1)b_1+1+(-1)^r\tbinom{m-2}{r-1},\nonumber\\
+&\Sigma'[k\ge m-r]=b_1-1,\quad \Sigma'[k\le r]=-(-1)^m+(-1)^{m-r}\tbinom{m-1}r,\nonumber\\
+&\textstyle\sum_{j=1}^{m-1}\bigl(1-[r\ge j]-[r\ge m-j]\bigr)=m-1-2r .
+\end{align}
+Sum of (iii) over (iv) $\Rightarrow$ $\Psi_{m,r}$. (v) $(m+1)A_r=B_r-B_{r+1}$, $B_r=N^{\overline{m+1-r}}(N-1)^{\underline r}$; $(-1)^r(N-1)^{\underline r}=(1-N)^{\overline r}$, $\sum_r\binom{\nu}rx^{\overline{\nu-r}}y^{\overline r}=(x+y)^{\overline\nu}$, $\sum_r\binom\nu rx^{\overline{\nu+1-r}}y^{\overline r}=x(x+y+1)^{\overline\nu}$:
+\begin{align}
+&\textstyle\sum_rA_r=\frac{N^{\overline{m+1}}-N^{\underline{m+1}}}{m+1},\quad \sum_rrA_r=\frac1{m+1}\Bigl(\frac{N^{\overline{m+2}}-N^{\underline{m+2}}}{m+2}-N^{\overline{m+1}}-mN^{\underline{m+1}}\Bigr),\nonumber\\
+&\textstyle\sum_rA_rb_1=N\,m!,\quad \sum_rrA_rb_1=\frac{(m-1)N(1-N)}2m!,\quad \sum_rA_rb_2=\frac{N(N+1)}2m!,
+\end{align}
+\begin{align}
+m\ \text{odd}:&\ (m+1)(m+2)(N^2-1)P_n=(N+m+1)N^{\overline{m+1}}-(N-m-1)N^{\underline{m+1}}-(m+2)!,\nonumber\\
+m\ \text{even}:&\ (m+1)(m+2)(N^2-1)(N^2-4)P_n=N^2\bigl(N^{\overline{m+2}}-N^{\underline{m+2}}\bigr)\nonumber\\
+&\qquad-2(m+2)N\bigl(N^{\overline{m+1}}-N^{\underline{m+1}}\bigr)-(m+2)!\,N(N^2-2).
+\end{align}
+Certificates: \ghkey{hp-hook}{\cert{handle-polynomials/hook_weingarten.py}} ((i)--(iii) for $m\le12$; (iv)--(v) for $m\le40$), \ghkey{hp-closed}{\cert{handle-polynomials/closed_form.py}} ($=$ Definition~\ref{def:fanmodel} for $n\le13$).
+\end{proof}
+
+\begin{corollary}\st{P+C}\label{cor:fanclosed}
+$c(k,j)$ unsigned Stirling numbers of the first kind, $U_m(N)=\sum_{\sigma\in C_m}N^{\kappa(\sigma c)}=\frac{N^{\overline{m+1}}-N^{\underline{m+1}}}{m(m+1)}$.
+\begin{align}
+n\ \text{even}:&\ B_{n,h}=\frac2{(n+2)(n+3)}\sum_{t=0}^hc(n+3,n+2-2h+2t),\nonumber\\
+n\ \text{odd}:&\ B_{n,h}=\sum_{t=0}^h\frac{4^{t+1}-1}3\Bigl(\frac{2\,c(n+3,n+2-2h+2t)}{(n+2)(n+3)}-\frac{4\,c(n+2,n+3-2h+2t)}{n+2}\Bigr);\\
+&B_{n,1}=\tbinom{n+3}4+1\ (n\ \text{even}),\qquad B_{n,1}=\tbinom{n+3}4-2n+3\ (n\ \text{odd});\\
+&[N^0]P_n=(n+1)!\ (n\ \text{even}),\qquad [N^1]P_n=\tfrac{(n+1)!}2\ (n\ \text{odd});\\
+&(N^2-1)P_n=U_{n+2}-(n+1)!\ (n\ \text{even}),\nonumber\\
+&(N^2-1)(N^2-4)P_n=N^2U_{n+2}-2(n+1)NU_{n+1}-(n+1)!\,N(N^2-2)\ (n\ \text{odd});
+\end{align}
+with $\mathcal E(x)=(1-x)^{-N}-(1+x)^N$ (cf.\ \cite{HarerZagier1986}),
+\begin{align}
+\sum_{n\ \text{even}}\frac{(N^2-1)P_n}{(n+1)!}x^{n+3}&=\tfrac12\bigl(\mathcal E(x)-\mathcal E(-x)\bigr)-\frac{x^3}{1-x^2},\nonumber\\
+\sum_{n\ \text{odd}}\frac{(N^2-1)(N^2-4)P_n}{(n+1)!}x^{n+3}&=\tfrac12\bigl((N^2-2Nx)\mathcal E(x)+(N^2+2Nx)\mathcal E(-x)\bigr)-N^3x^2-\frac{N(N^2-2)x^4}{1-x^2}.
+\end{align}
+\end{corollary}
+\begin{proof}
+$N^{\overline k}-N^{\underline k}=2\sum_{j\equiv k+1\,(2)}c(k,j)N^j$; polynomial part of the expansion at $N=\infty$, $\frac1{N^2-1}=\sum_{t\ge0}N^{-2-2t}$, $\frac1{(N^2-1)(N^2-4)}=\sum_{t\ge0}\frac{4^{t+1}-1}3N^{-4-2t}$; $c(k,k-1)=\binom k2$, $c(k,k-3)=\binom k2\binom k4$. $N=0$: $\Delta_k(0)=0$. $U_m=\frac1m\sum_rA_r$ by (ii) at $h=c$, $(n+1)!\Delta_{n+3}=U_{n+2}$, $(n+1)!\Delta_{n+2}=(n+1)U_{n+1}$. $\sum_k\Delta_kx^k=\mathcal E(x)$. Certificate: \ghkey{hp-closed}{\cert{handle-polynomials/closed_form.py}} ($n\le40$).
+\end{proof}
