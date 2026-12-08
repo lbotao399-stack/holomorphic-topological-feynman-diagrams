@@ -123,6 +123,8 @@ conditions arising in the product-forest classification of~\cite{li2026}.
 The following network argument permits arbitrary balanced sources at all
 vertices; it does not impose a cubic source-support restriction.
 
+Elimination of one vertex is the star--mesh transform \cite{rosen1924}; iterated, it is Kron reduction, the Schur complement of the weighted Laplacian \cite{kron1939,dorfler2013}.
+
 \begin{proposition}[Terminating sourced elimination]
 \label{networks:kron-theorem}
 Choose a root in each interaction tree and remove descendants before
@@ -695,7 +697,7 @@ current word on every valid product forest by an exact infinite series
 with finite specification and a finite order-to-error rule.  The chain
 reduction \eqref{networks:chain-factor} can instead terminate in a finite
 period expression when the required scalar values are known.  Theorem
-\ref{periods:wheel-span} supplies such a uniform classification for wheel
+\ref{periods:ws-span} supplies such a uniform classification for wheel
 cores.  The finite census and source-polynomial calculations of
 Sections~\ref{implementation:certificates} and~\ref{currents:family}
 have their separately stated topological, source, and derivative

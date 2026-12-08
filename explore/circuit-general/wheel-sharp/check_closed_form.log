@@ -1,0 +1,9 @@
+[1] sigma series: Lagrange == sqrt recursion (deg<=16): True | 1/sigma = sum (-1)^(i+j)C(i+j,i)^2 x^i y^j: True
+[2] F_{a,b}(s): left residues == finite triple-binomial form, 216 cases, failures 0
+[3] kappa_{a,b} = binom(2N-2,N-1) for 1<=a,b<=11, failures 0
+[4] closed form == wheel.period for 1<=b<=a<=22 and radial N<=44: 292 cases, failures 0
+[5] IBP relation (*) for 1<=a,b<=11, a+b>=4: 118 cases, failures 0
+[6] Phi(2,2) = {0: Fraction(1, 2)}  Phi(3,3) = {0: Fraction(1, 2)}  Phi(3,1) = {0: Fraction(-1, 6), 3: Fraction(1, 2)}  Phi(3,2) = {0: Fraction(-1, 6), 3: Fraction(1, 2)}
+    K4 at q=3, spokes (2,1,1) rims (1,2,2): {0: Fraction(-1, 6), 3: Fraction(1, 2)}
+total time 1.4 s
+GUARD: exit 0, wall 2s, peak RSS 20MB

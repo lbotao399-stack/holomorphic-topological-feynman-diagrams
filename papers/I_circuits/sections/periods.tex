@@ -17,7 +17,7 @@ below makes the required relative relations explicit.
 
 Let $G=(V,E)$ be a fixed connected graph, let $N=|E|\ge2$ be its number
 of labeled edges, and let $h_G=|E|-|V|+1$ be its loop number.  Multiple
-edges remain distinct.  Its resistance Kirchhoff polynomial is
+edges remain distinct.  $U_G$ is the first Symanzik polynomial \cite{bogner2010}. Its resistance Kirchhoff polynomial is
 \begin{equation}
  U_G(t)=\sum_{T\text{ spanning tree of }G}\prod_{e\notin T}t_e.
  \label{periods:kirchhoff}
@@ -470,16 +470,6 @@ The proposition is the elementary period-level counterpart of Brown's
 small-graphs principle~\cite[Conjecture~1, \S8.4]{brown2015}, which concerns
 motivic Galois conjugates rather than the scalar spans themselves.
 
-\begin{conjecture}[Level-three threshold for wheels]
-\label{periods:wheel-q3}
-For every $n\ge3$,
-$\mathcal P_3(W_n)=\Q+\sum_{j=2}^{n-1}\Q\,\zeta(2j-1)$; equivalently the
-sufficient threshold $\max(3,n-1)$ of Theorem~\ref{periods:wheel-span} can be
-replaced by $3$.  Verified for $3\le n\le10$ by exact rank; the star--triangle
-lift $W_n\to W_{n-1}$ holds on all admissible configurations checked
-($14\,978$ exact equalities, $4\le n\le10$).
-\end{conjecture}
-
 \begin{conjecture}[Stable level through five loops]
 \label{periods:level-four}
 For every $2$-connected simple graph $G$ of minimum degree at least three with $h_G\le5$ (the four-loop cores and the fourteen five-loop skeletons) and every $q\ge4$,
@@ -724,9 +714,9 @@ For each link $i$, form the integers
 $c_i-d_i,c_i-d_i+2,\ldots,c_i+d_i$.  They have one common parity by
 \eqref{periods:radial-drift}.  Subtract the common minimum and divide
 by two; let $N_j$ be the number of resulting occurrences of $j$, and let
-$L$ be the largest occupied integer.  Gap positivity for every contiguous
-rim segment and its complement implies
-$|c_i-c_j|<\beta_i+\beta_j$.  Therefore
+$L$ be the largest occupied integer.  By \eqref{periods:ws-margin} for both orders of $(i,j)$ and
+$\mu(S_{ij})>0$, $(c_i+d_i)-(c_j-d_j)<2(q-1)$
+(Proposition~\ref{periods:ws-criterion}).  Therefore
 \begin{equation}
  \max_i(c_i+d_i)-\min_i(c_i-d_i)<2(q-1),
  \qquad 0\le L\le q-2.
@@ -789,6 +779,120 @@ are therefore exactly among $3,5,\ldots,2n-3$, proving
 \eqref{periods:wheel-upper-space}.
 \end{proof}
 
+\subsection{Convergence and the integer-index wheel formula}
+\label{periods:ws-closed}
+
+For $1\le i\ne j\le n$ let $S_{ij}$ be the fan of the cyclic rim interval
+$i+1,\ldots,j$: the spokes $0k$, $k=i+1,\ldots,j$, and the rim edges
+$k(k+1)$, $k=i+1,\ldots,j-1$.  Its cycle rank is $h(S_{ij})=j-i-1$
+(indices mod $n$).  Write
+$\mu(S)=\sum_{e\in S}\alpha_e-q\,h(S)$ for the margin in
+\eqref{periods:power-counting}.
+
+\begin{proposition}[Wheel convergence criterion]
+\label{periods:ws-criterion}
+Let $n\ge3$, $q\ge2$, and let $\alpha=(a_i;\rho_i)$ be positive integers
+with $\sum_i(a_i+\rho_i)=nq$.  Then
+\begin{equation}
+ 2\mu(S_{ij})=2q+c_j-c_i-\rho_i-\rho_j
+ =2(q-1)-\bigl[(c_i+d_i)-(c_j-d_j)\bigr],
+ \label{periods:ws-margin}
+\end{equation}
+and $I_q(W_n;\alpha)$ converges if and only if
+\begin{equation}
+ a_i\le q-1,\qquad \rho_i\le q-1,\qquad
+ \sum_{i=1}^n\rho_i>q,\qquad L\le q-2 .
+ \label{periods:ws-criterion-eq}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Summing \eqref{periods:radial-drift} over $k=i+1,\ldots,j$ gives
+$c_j-c_i=2\sum_{k=i+1}^{j}a_k+\rho_i+\rho_j
++2\sum_{k=i+1}^{j-1}\rho_k-2q(j-i)$.  Hence
+$2\mu(S_{ij})=2\sum_{k=i+1}^{j}a_k+2\sum_{k=i+1}^{j-1}\rho_k-2q(j-i-1)
+=c_j-c_i-\rho_i-\rho_j+2q$, and $d_k=\rho_k-1$ gives the second form.
+
+Necessity.  $\mu(E\setminus e)=nq-\alpha_e-q(n-1)=q-\alpha_e$, so
+$\alpha_e\le q-1$.  The rim cycle has $\mu=\sum_i\rho_i-q$.  By
+\eqref{periods:ws-margin}, $\mu(S_{ij})>0$ for all ordered $i\ne j$ means
+$(c_i+d_i)-(c_j-d_j)<2(q-1)$, and for $i=j$ the same inequality is
+$2d_i<2(q-1)$, i.e.\ $\rho_i\le q-1$.  Thus
+$\max_i(c_i+d_i)-\min_j(c_j-d_j)<2(q-1)$.  All nodes have one parity, so
+this difference is $2L$ and $L\le q-2$.
+
+Sufficiency.  Margins and cycle ranks are additive over connected
+components, so let $S\ne\varnothing$ be connected with vertex set $V(S)$.
+Adding to $S$ an edge $e$ with both ends in $V(S)$ raises $h$ by one and
+changes $\mu$ by $\alpha_e-q<0$.  Hence $\mu(S)$ is at least the margin of
+the induced subgraph on $V(S)$, or, if $V(S)$ is all vertices, at least
+$\min_e\mu(E\setminus e)=\min_e(q-\alpha_e)>0$.  For a proper vertex set
+without the hub the induced subgraph is a rim path ($\mu=\sum\alpha>0$)
+or the rim cycle ($\mu=\sum_i\rho_i-q>0$).  With the hub, the rim
+vertices split into maximal cyclic intervals; the induced fans meet only
+at the hub, so their margins add, and each is
+$\mu(S_{ij})>0$ by \eqref{periods:ws-margin} and $L\le q-2$.
+\end{proof}
+
+The inequality $|c_i-c_j|<\beta_i+\beta_j$ used for
+\eqref{periods:residue-strip} is \eqref{periods:ws-margin} for the two
+orders of $(i,j)$:
+$(c_i+d_i)-(c_j-d_j)<2(q-1)\iff c_i-c_j<\beta_i+\beta_j$.
+
+\begin{theorem}[Integer-index wheel periods]
+\label{periods:ws-integer-index}
+Let $n\ge3$, $q\ge2$ and $\alpha$ satisfy \eqref{periods:ws-criterion-eq}.
+Let $B_{h,u}$ be the principal coefficients
+\begin{equation}
+ M_q(s)F(s)=\sum_{h=-L}^{L}\sum_{u=1}^{2n-1}\frac{B_{h,u}}{(s-h)^u},
+ \label{periods:ws-laurent}
+\end{equation}
+with $F$ from \eqref{periods:convolution-residues}, and
+$H^{(u)}_m=\sum_{k=1}^{m}k^{-u}$.  Then $\sum_hB_{h,u}=0$ for $u=1$ and
+for every even $u$, and
+\begin{equation}
+ \begin{aligned}
+ I_q(W_n;\alpha)&=\Bigl(\prod_{i=1}^{n}(b_i-1)!\,d_i!\Bigr)
+ \Bigl[\sum_{\substack{u=3\\u\ \mathrm{odd}}}^{2n-3}
+ \Bigl(\sum_{h=-L}^{L}B_{h,u}\Bigr)\zeta(u)
+ -\sum_{h=-L}^{L}\sum_{u\ge1}B_{h,u}\,H^{(u)}_{q-2-h}\Bigr]\\
+ &\in\Q+\sum_{j=2}^{n-1}\Q\,\zeta(2j-1).
+ \end{aligned}
+ \label{periods:ws-integer-formula}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Convergence is Proposition~\ref{periods:ws-criterion}; it supplies
+$L\le q-2$ in \eqref{periods:residue-strip}.  The rest of the proof of
+Proposition~\ref{periods:wheel-upper-proposition} gives
+\eqref{periods:wheel-residue-sum}, the absence of a polynomial part, the
+vanishing of $\sum_hB_{h,1}$ and of $\sum_hB_{h,u}$ for even $u$, and
+$u\le 2n-3$ for nonzero $\sum_hB_{h,u}$.  For $u\ge2$ and $h\le q-2$,
+$\sum_{s\ge q-1}(s-h)^{-u}=\zeta(u)-H^{(u)}_{q-2-h}$.  For $u=1$,
+$\sum_{s=q-1}^{K}\sum_hB_{h,1}(s-h)^{-1}
+=\sum_hB_{h,1}(H^{(1)}_{K-h}-H^{(1)}_{q-2-h})
+\to-\sum_hB_{h,1}H^{(1)}_{q-2-h}$.
+\end{proof}
+
+\begin{theorem}[Half-integer orders]
+\label{periods:ws-half}
+Let $q\in\tfrac12+\Z$, $n\ge3$, and let $\alpha$ be positive integers with
+$\sum_e\alpha_e=nq$; then $n$ is even and $q\ge\tfrac52$.  With the nodes
+of \eqref{periods:radial-drift} halved into $\tfrac12\Z$ and $L$ the
+largest halved node, $I_q(W_n;\alpha)$ converges if and only if
+$\alpha_e\le q-\tfrac12$, $\sum_i\rho_i>q$ and $L<q-1$, and then
+\begin{equation}
+ I_q(W_n;\alpha)\in\pi^{n/2}\bigl(\Q+\Q\pi^2+\cdots+\Q\pi^{n-2}\bigr).
+\end{equation}
+For every half-integer $q\ge n-\tfrac12$ these periods span the whole
+displayed space.
+\end{theorem}
+
+\noindent The proof is that of Theorem~\ref{periods:ws-integer-index} on the
+two summation lattices $\Z$ and $\tfrac12+\Z$, with the sharpness witnesses
+of \path{explore/circuit-general/half-integer-wheels/}.
+
 \subsection{Radial periods and the odd-zeta directions}
 \label{periods:radial}
 
@@ -827,7 +931,7 @@ combinations, not arithmetic independence of their numerical values.
 \subsection{Exact star--triangle and parallel normalizations}
 \label{periods:star-parallel}
 
-We next construct a nonzero rational direction at the same pole level.
+These two normalizations are used in Sections~\ref{periods:three-constant-section} and \ref{periods:relation-tables}.
 The normalization of the graph operations matters.  The star--triangle
 map below is the uniqueness relation \cite{kazakov1983}: in position
 powers $q-a_i$ the vertex condition is $\sum_i(q-a_i)=2q=D$.  At a trivalent
@@ -862,265 +966,11 @@ therefore an ordinary convergent beta integral, and the new edge has a
 positive integer power.  Positive changes of variables and these finite
 fibers permit convergence to be checked on the final reduced graph.
 
-\subsection{A nonzero rational coefficient for every pole order}
-\label{periods:k4-direction}
-
-On $K_4=W_3$, take spoke powers $(q-1,1,1)$ and cyclic rim powers
-$(1,q-1,q-1)$, with $q\ge3$.  The three heavy edges form a path, as do
-the complementary light edges.  Every triangle has power sum $q+1$ or
-$2q-1$; every four-cycle has power sum greater than $q$; and removing
-one edge leaves sum greater than $2q$.  These cover all potentially
-nontrivial inequalities \eqref{periods:power-counting}, so the period
-converges.
-
-\begin{lemma}[Uniform rational direction on $K_4$]
-\label{periods:k4-rational}
-There is a rational number $R_q$ such that
-\begin{equation}
- I_q(K_4;q-1,1,1;1,q-1,q-1)
- =R_q+\frac{12((q-2)!)^2}{(2q-2)!}\zeta(3),
- \qquad R_q\ne0\quad(q\ge3).
- \label{periods:k4-value}
-\end{equation}
-In fact $R_3=-1/6$, and $R_q>0$ for every $q\ge4$.
-\end{lemma}
-
-\begin{proof}
-Put $r=q-2$.  The occupied multiplicities in
-\eqref{periods:univariate-function} are $(2,\ldots,2,3)$ at
-$0,\ldots,r$, and the factorial prefactor in
-\eqref{periods:wheel-residue-sum} is $(r!)^4$.  Thus
-\begin{equation}
- \begin{aligned}
- P_*(w)&=\frac1{(w-r)^3\prod_{j=0}^{r-1}(w-j)^2},\\
- A_{r,3}&=\frac1{(r!)^2},\\
- A_{j,2}&=-\frac1{(j!)^2((r-j)!)^2(r-j)}\quad(j<r).
- \end{aligned}
- \label{periods:k4-principal}
-\end{equation}
-Only the order-five pole at shift zero and the order-four poles at
-nonzero shifts can contribute to $\zeta(3)$ after multiplication by
-$M_q$.  Including $(r!)^4$, the first contribution is
-$12(-1)^r(r!)^2/(2r+2)!$.  For paired shifts $k,-k$, $1\le k\le r$,
-the relevant derivative is
-\begin{equation}
- M_q'(k)=\frac{2(-1)^{r-k}k(r-k)!(r+k)!}{(2r+2)!}.
- \label{periods:multiplicity-derivative}
-\end{equation}
-Together with \eqref{periods:k4-principal} and the binomial factor three
-in \eqref{periods:convolution-residues}, the paired contribution is
-\begin{equation}
- \frac{12(r!)^2}{(2r+2)!}
- (-1)^{r-k}\binom rk\binom{r+k}{k}.
- \label{periods:paired-k4-contribution}
-\end{equation}
-The sum, including $k=0$, equals the coefficient in
-\eqref{periods:k4-value}.  If $[x^r]$ denotes extraction of the
-coefficient of $x^r$, the required identity is
-\begin{equation}
- \sum_{k=0}^r(-1)^{r-k}\binom rk\binom{r+k}{k}
- =[x^r](1+x)^r((1+x)-1)^r=1.
- \label{periods:binomial-one}
-\end{equation}
-The upper inclusion already proved for $n=3$ leaves only a rational
-coefficient $R_q$.
-
-We specify the finite calculation needed below.  Define
-$H_a^{(u)}=\sum_{k=1}^{a}k^{-u}$, with $H_0^{(u)}=0$.
-The remaining principal coefficients are explicitly
-\begin{align}
- A_{r,2}&=-\frac{2H_r^{(1)}}{(r!)^2},&
- A_{r,1}&=\frac{2(H_r^{(1)})^2+H_r^{(2)}}{(r!)^2},\notag\\
- A_{j,1}&=A_{j,2}\left(-\frac3{j-r}
- -2\sum_{\substack{0\le l<r\\l\ne j}}\frac1{j-l}\right)
- &&(0\le j<r).
- \label{periods:k4-lower-principal}
-\end{align}
-These follow by logarithmic differentiation of
-\eqref{periods:principal-coefficients}.  Form $F(s)$ by
-\eqref{periods:convolution-residues} using these complete coefficients.
-Its product with
-$M_q(s)$ has poles of order at most three:
-\begin{equation}
- M_q(s)F(s)=\sum_{h=-r}^{r}\sum_{u=1}^{3}\frac{B_{h,u}}{(s-h)^u},
- \qquad
- B_{h,u}=\left.\frac1{(3-u)!}
- \left(\frac{d}{ds}\right)^{3-u}
- \bigl[(s-h)^3M_q(s)F(s)\bigr]\right|_{s=h}.
- \label{periods:k4-finite-residues}
-\end{equation}
-The complete rational coefficient is the finite expression
-\begin{equation}
- R_q=-(r!)^4\sum_{h=-r}^{r}\sum_{u=1}^{3}B_{h,u}H_{r-h}^{(u)}.
- \label{periods:k4-rational-algorithm}
-\end{equation}
-All quantities in this formula are rational.  Its exact evaluation gives
-\begin{equation}
- R_3=-\frac16,\qquad R_4=\frac7{360},\qquad
- R_5=\frac{1459}{60480},\qquad R_q>0\quad(6\le q\le20).
- \label{periods:k4-finite-base}
-\end{equation}
-The complete fractions for $3\le q\le20$, the source digests, and their
-rational-arithmetic replay are part of the wheel certificate in
-Appendix~\ref{app:certificates}.  Equations
-\eqref{periods:principal-coefficients},
-\eqref{periods:k4-finite-residues}, and
-\eqref{periods:k4-rational-algorithm} specify every finite operation;
-the finite check is used only for this bounded base range.
-
-For a uniform proof beyond it, work on the six-variable unit simplex.
-The polynomial $U_{K_4}$ contains sixteen of the twenty square-free
-triple products.  Their complete sum is the third elementary symmetric
-polynomial.  Averaging two variables with their sum fixed increases
-this sum, since its only varying term is their product times the sum
-of the other four variables.  Its maximum is therefore attained at
-six equal variables, and
-\begin{equation}
- U_{K_4}(t)\le\frac5{54},\qquad
- I_q(K_4;q-1,1,1;1,q-1,q-1)
- \ge\left(\frac{54}{5}\right)^q
- \frac{((q-2)!)^3}{(3q-1)!}.
- \label{periods:k4-integral-lower}
-\end{equation}
-After division by the positive zeta coefficient in
-\eqref{periods:k4-value}, the lower bound is
-\begin{equation}
- \left(\frac{54}{5}\right)^q
- \frac{(q-2)!(2q-2)!}{12(3q-1)!}.
- \label{periods:lower-ratio}
-\end{equation}
-At $q=21$ it equals
-\begin{equation}
- \frac{2778146948724569113512799974260736}
- {2099879042434213173389434814453125}>\frac54,
- \label{periods:q21-ratio}
-\end{equation}
-because four times the numerator minus five times the denominator is
-\[
- 613192582727210587104025824777319>0.
-\]
-The ratio of
-\eqref{periods:lower-ratio} at $q+1$ to its value at $q$ is
-\begin{equation}
- \frac{36(q-1)(2q-1)}{5(3q+1)(3q+2)}>1\quad(q\ge6),
- \label{periods:ratio-growth}
-\end{equation}
-as the numerator minus denominator is
-$27(q-6)^2+171(q-6)+80$.  Finally,
-\begin{equation}
- \zeta(3)<1+\frac18+\int_2^{\infty}x^{-3}\,dx=\frac54.
- \label{periods:zeta3-bound}
-\end{equation}
-Equations \eqref{periods:k4-value}--\eqref{periods:zeta3-bound} imply
-$R_q>0$ for every $q\ge21$.  Together with the exact finite base range,
-this proves the lemma at every integer order.
-\end{proof}
-
-\subsection{The wheel space at a uniform sufficient threshold}
-\label{periods:wheel-threshold}
-
-\begin{theorem}[Complete wheel scalar span]
-\label{periods:wheel-span}
-For every $n\ge3$ and every integer $q\ge\max(3,n-1)$,
-\begin{equation}
- \boxed{
- \mathcal P_q(W_n)=
- \mathbb Q+\sum_{j=2}^{n-1}\mathbb Q\,\zeta(2j-1).}
- \label{periods:wheel-space}
-\end{equation}
-The threshold is sufficient; optimality and arithmetic independence are
-not asserted.
-\end{theorem}
-
-\begin{proof}
-Let first $n\ge4$ and $q=n-1$.  Give the spokes the powers
-\begin{equation}
- (q-1,q-1,\underbrace{q-2,\ldots,q-2}_{n-3},q-1)
- \label{periods:embedded-spokes}
-\end{equation}
-and the cyclic rim the powers $(1,\ldots,1,q-1)$.  Their sum is $nq$.
-Eliminate rim vertices $3,4,\ldots,n-1$ in that order by
-\eqref{periods:star-map}, combining every resulting parallel pair by
-\eqref{periods:parallel-beta}.  At step $k$, vertex $k+2$ has incident
-powers $(q-k-1,k,1)$, whose sum is $q$.  The two nontrivial parallel
-factors are
-\begin{equation}
- \frac1k,\qquad
- \begin{cases}
- 1/[k(k+1)],&1\le k\le q-3,\\
- 1/(q-2),&k=q-2.
- \end{cases}
- \label{periods:embedding-factors}
-\end{equation}
-Indeed, the first merge combines powers $q-k$ and $q-1$ into
-$q-k-1$.  The second combines $q-2$ and $q-k$ at an intermediate
-vertex, or $q-1$ and $q-k$ at the final vertex.  Formula
-\eqref{periods:parallel-beta} gives exactly
-\eqref{periods:embedding-factors}.  Their complete product is
-$1/((q-2)!)^3$.
-
-The remaining vertices are $0,1,2,n$, with powers
-\begin{equation}
- \alpha_{01}=q-1,\qquad
- \alpha_{02}=\alpha_{0n}=\alpha_{12}=1,\qquad
- \alpha_{2n}=\alpha_{1n}=q-1.
- \label{periods:final-k4}
-\end{equation}
-This is the $K_4$ of Lemma~\ref{periods:k4-rational}.  All beta fibers
-and the final graph converge, so the original positive integral
-converges as well.  Its value is
-\begin{equation}
- \frac{R_q}{((q-2)!)^3}
- +\frac{12}{(q-2)!(2q-2)!}\zeta(3),
- \qquad R_q\ne0.
- \label{periods:embedded-k4-value}
-\end{equation}
-
-For every $2\le q'<n$, multiply the numerator of the radial form
-\eqref{periods:radial-master} by $U_{W_n}^{n-1-q'}$ and raise its
-denominator to the same order.  Every resulting monomial converges by
-\eqref{periods:dominated-shift}.  The triangular coefficients
-\eqref{periods:radial-diagonal} therefore put every displayed odd zeta
-value into $\mathcal P_{n-1}(W_n)$.  Subtract the zeta term from
-\eqref{periods:embedded-k4-value} and divide by its nonzero rational
-coefficient to obtain $1$ at the same level.
-
-For $n=3$, use $q=3$ and spoke powers $(2,1,2)$ with rim powers
-$(1,1,2)$.  The middle rim vertex is a unique star with powers $(1,1,1)$.
-The star--triangle transformation and its parallel factors reduce it
-to the one-loop triangle with powers $(1,1,1)$, whose period is $1/2$
-by \eqref{periods:cycle-moments}.  The radial value at $q'=2$ is
-$6\zeta(3)$ and lifts to $q=3$ by one multiplication by $U$.
-This supplies both directions for $W_3$.
-
-The upper inclusion is Proposition~\ref{periods:wheel-upper-proposition}.
-Nesting \eqref{periods:dimension-shift} extends equality from the
-indicated starting level to every larger integer $q$.
-\end{proof}
-
-As an additional normalized control, at $q=n$ give the first and last
-spokes power $q-1$, all other spokes power $q-2$, the open rim path
-power one, and the closing rim edge power $q-1$.  Eliminating vertices
-$2,\ldots,n-1$ gives the same factor $1/((q-2)!)^3$, followed by a
-one-loop triangle with powers $(1,1,q-2)$.  Its exact wheel period is
-\begin{equation}
- \frac{1}{(n-1)(n-2)((n-2)!)^3}.
- \label{periods:rational-wheel-control}
-\end{equation}
-The accompanying wheel certificate checks this independent graph
-reduction, the embedded $K_4$ construction, and complete radial coefficient
-matrices through twelve loops.  These finite controls audit the formulas;
-the all-order statements follow from the preceding proofs and the
-explicit bounded base verification in
-\eqref{periods:k4-finite-base}.
-
 For a wheel core obtained after the complete network and series-chain
 reduction, the rational factorial coefficients preserve
 \eqref{periods:wheel-upper-space} coefficientwise in all retained source
 spinors.  A specified source support or insertion family can span less
-than the full scalar space.  Theorem~\ref{periods:wheel-span} does not
-claim an all-order three-zeta closure for the triangular prism,
-$K_{3,3}$, or $K_5$, nor a wheel threshold $q=3$ independent of $n$.
+than the full scalar space.  Theorem~\ref{periods:ws-span} makes no claim on the source-restricted subspaces.
 
 \subsection{Classical four-dimensional periods as the level \texorpdfstring{$q=2$}{q=2}}
 \label{periods:classical}
@@ -1188,6 +1038,254 @@ individual orbits cancel.  The replay is
 \path{notes/methods-paper/checks/classical_wheels.py}; it uses only
 rational arithmetic.
 
+\subsection{The sharp threshold}
+\label{periods:ws-sharp}
+
+At $q=3$ every edge power lies in $\{1,2\}$, $d_i\in\{0,1\}$,
+$b_i\in\{1,2\}$, the prefactor in \eqref{periods:wheel-residue-sum} is one,
+$M_3(s)=s^2(s^2-1)/12$, and $L\le1$.  For integers $N_0\ge1$, $N_1\ge0$
+with $N=N_0+N_1\ge4$ put
+\begin{equation}
+ \begin{aligned}
+ \Phi(N_0,N_1)&=\sum_{s=2}^{\infty}M_3(s)F_{N_0,N_1}(s),\\
+ F_{N_0,N_1}(s)&=\sum_{w_*\in\{0,1\}}\operatorname*{Res}_{w=w_*}
+ \frac{1}{w^{N_0}(w-1)^{N_1}(s-w)^{N_0}(s+1-w)^{N_1}},
+ \end{aligned}
+ \label{periods:ws-phi}
+\end{equation}
+the value of \eqref{periods:wheel-residue-sum} for the multiplicities
+$(N_0,N_1)$.  It is symmetric, $\Phi(N_0,N_1)=\Phi(N_1,N_0)$.
+
+\begin{lemma}[Multiplicities at $q=3$]
+\label{periods:ws-histograms}
+For $n\ge3$,
+\begin{equation}
+ \begin{gathered}
+ \mathcal P_3(W_n)=\Span_\Q\{\Phi(N_0,N_1):(N_0,N_1)\in T_n\}
+ +[n\ge4]\,\Q\,\Phi(n,0),\\
+ T_n=\{(N_0,N_1):1\le N_0,N_1\le n,\ N_0+N_1\ge n+1\}.
+ \end{gathered}
+ \label{periods:ws-tn}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{periods:ws-criterion-eq}, $a_i,\rho_i\in\{1,2\}$,
+$\sum_i\rho_i\ge4$, and all doubled nodes lie in $\{m,m+2\}$.  An edge with
+$\rho_i=2$ has $c_i=m+1$ and occupies both nodes; an edge with $\rho_i=1$
+has $c_i\in\{m,m+2\}$.  Let $k$, $A$, $B$ count the edges with
+$c_i=m+1$, $m$, $m+2$.  Then $(N_0,N_1)=(k+A,k+B)$ and $k+A+B=n$.  By
+\eqref{periods:radial-drift}, $c_i-c_{i-1}=2a_i+\rho_{i-1}+\rho_i-6$ with
+$a_i\in\{1,2\}$ realizes exactly the transitions
+$m+2\to m$, $m\to m$, $m+2\to m+2$, $m+1\to m+1$ and $m+1\leftrightarrow
+m,m+2$; the transition $m\to m+2$ is impossible.  If $k=0$ the cyclic
+sequence is constant, $a_i=2$, $\rho_i=1$, and $(N_0,N_1)=(n,0)$, $n\ge4$.
+If $k\ge1$, the cyclic order $(m+1)^k(m+2)^Bm^A$ realizes every
+$(k,A,B)$ with $\sum_i\rho_i=n+k\ge4$.  The map
+$(k,A,B)\mapsto(k+A,k+B)$ is a bijection onto $T_n$ with inverse
+$k=N_0+N_1-n$, $A=n-N_1$, $B=n-N_0$, and $n+k\ge4$ holds on $T_n$.
+\end{proof}
+
+\begin{theorem}[Closed form at $q=3$]
+\label{periods:ws-phi-closed}
+Let $\sigma(x,y)=\sqrt{(1+x+y)^2-4xy}\in\Q[[x,y]]$, $\sigma(0,0)=1$, and
+\begin{equation}
+ g_0(\sigma)=-\frac{(2\sigma-1)(\sigma+1)}{12},\qquad
+ g_w(\sigma)=\frac{\sigma(\sigma^2-1)}{6}
+ \bigl[(\sigma-1)^{w-1}-\sigma^{w-1}\bigr]\quad(w\ge3\ \text{odd}).
+ \label{periods:ws-g}
+\end{equation}
+For $N_0,N_1\ge1$ and $N=N_0+N_1\ge4$,
+\begin{equation}
+ \Phi(N_0,N_1)=[x^{N_0-1}y^{N_1-1}]\Bigl(g_0(\sigma)
+ +\sum_{\substack{w=3\\w\ \mathrm{odd}}}^{2N-5}g_w(\sigma)\,\zeta(w)\Bigr)
+ +\frac{1}{12}\binom{2N-2}{N-1}\zeta(2N-5),
+ \label{periods:ws-phi-formula}
+\end{equation}
+and $\Phi(N,0)=\frac1{12}\binom{2N-2}{N-1}\bigl(\zeta(2N-5)-\zeta(2N-3)\bigr)$.
+The coefficients are finite sums:
+\begin{equation}
+ \begin{aligned}
+ [x^iy^k]\sigma^j&=\sum_{l=0}^{i}\sum_{m=0}^{k}
+ \frac{(j+1)!\,(-1)^{i+k-l-m}}{l!\,m!\,(j+1-l-m)!}
+ \binom{i+k-l}{i-l}\binom{i+k-m}{k-m}\quad(j\ge0),\\
+ \frac1\sigma&=\sum_{i,k\ge0}(-1)^{i+k}\binom{i+k}{i}^2x^iy^k .
+ \end{aligned}
+ \label{periods:ws-sigma-coefficients}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Generating function.}  Fix $s\ge2$ and put $p=\sqrt{s^2-4x}$,
+$r=\sqrt{s^2-4y}$.  Summing the geometric series in \eqref{periods:ws-phi}
+under fixed circles $|w|=\tfrac12$, $|w-1|=\tfrac12$ gives the residues of
+$[(w(s-w)-x)((w-1)(s+1-w)-y)]^{-1}$ at $w_0=(s-p)/2$ and
+$w_1=1+(s-r)/2$.  Since $(w_0-1)(s+1-w_0)-y=\frac14(r-p-2)(r+p+2)$ and
+$w_1(s-w_1)-x=\frac14(p-r+2)(p+r-2)$,
+\begin{equation}
+ \begin{aligned}
+ \sum_{N_0,N_1\ge1}x^{N_0-1}y^{N_1-1}F_{N_0,N_1}(s)
+ &=\frac{4}{r(p-r+2)(p+r-2)}-\frac{4}{p(p-r+2)(p+r+2)}\\
+ &=\frac{2}{pr}\Bigl(\frac1{p+r-2}+\frac1{p+r+2}\Bigr).
+ \end{aligned}
+ \label{periods:ws-gf}
+\end{equation}
+Both sides are coefficientwise rational in $s$, so
+\eqref{periods:ws-gf} holds for all $s$; on circles avoiding $0,\pm1$ the
+series converges for small $|x|,|y|$, with $p=s\sqrt{1-4x/s^2}$ odd in $s$.
+For $s$ near $\pm1$ the only singularities are simple poles where
+$p+r=\pm2$.  Then $p-r=\pm2(y-x)$, $s^2=p^2+4x=\sigma^2$, the poles are
+$s=\pm\sigma$, and since $\partial_s(p+r)=s(p+r)/(pr)$ both residues of
+\eqref{periods:ws-gf} equal $1/\sigma$.  The homogeneous leading term
+$4/(pr(p+r))=s^{-3}(1/\hat r-1/\hat p)/(\hat y-\hat x)$, with
+$\hat p=\sqrt{1-4\hat x}$, $\hat x=x/s^2$, $\hat y=y/s^2$, gives
+$F_{N_0,N_1}(s)=\binom{2N-2}{N-1}s^{1-2N}+O(s^{-1-2N})$.
+
+\emph{Zeta coefficients.}  $f=M_3F_{N_0,N_1}$ is odd, $O(s^{5-2N})$, with
+poles in $\{0,\pm1\}$.  Expanding
+$\sum_{s\ge2}(s-h)^{-u}$ as in Theorem~\ref{periods:ws-integer-index},
+the coefficient of $\zeta(u)$ is $\sum_{h}\operatorname{Res}_h[(s-h)^{u-1}f]$.
+The residue theorem for $s^{u-1}f$ rewrites it as
+\[
+ \sum_{h=\pm1}\operatorname*{Res}_{s=h}\bigl[((s-h)^{u-1}-s^{u-1})f\bigr]
+ +[s^{-u}]f|_{s=\infty},
+\]
+where the last term is $0$ for $u<2N-5$ and
+$\frac1{12}\binom{2N-2}{N-1}$ for $u=2N-5$.  By the residues $1/\sigma$ at
+$s=\pm\sigma$, the generating function of the first term is
+$2\bigl((\sigma-1)^{u-1}-\sigma^{u-1}\bigr)M_3(\sigma)/\sigma=g_u(\sigma)$.
+Weights $u>2N-5$ do not occur, since $2\max(N_0,N_1)-3\le2N-5$.
+
+\emph{Rational part.}  With principal parts $\mathrm{PP}_h$ of $f$,
+$f=\mathrm{PP}_0+\mathrm{PP}_1+\mathrm{PP}_{-1}$ and
+$\sum_{s\ge2}f(s)=\sum_{t\ge1}[\mathrm{PP}_0(t)+\mathrm{PP}_1(t+1)
++\mathrm{PP}_{-1}(t-1)]-\mathrm{PP}_0(1)-\mathrm{PP}_{-1}(0)
+-\mathrm{PP}_{-1}(1)$.  The first sum is
+$\sum_{u\ge3}(\sum_hB_{h,u})\zeta(u)$, so the rational part is
+$-\mathrm{PP}_0(1)-\mathrm{PP}_{-1}(0)-\mathrm{PP}_{-1}(1)
+=-[f-\mathrm{PP}_1](1)-\mathrm{PP}_{-1}(0)$, the equality by the residue
+theorem for $f(s)/(1-s)=O(s^{-2})$.  Contour integrals over $|s\mp1|=\tfrac12$ give
+the generating functions
+$M_3(\sigma)/(\sigma(\sigma-1))=\sigma(\sigma+1)/12$ and
+$M_3(\sigma)/\sigma^2=(\sigma^2-1)/12$, whose negative sum is
+$g_0(\sigma)$.
+
+\emph{Radial and coefficients.}  For $N_1=0$, $F=\binom{2N-2}{N-1}s^{1-2N}$
+by \eqref{periods:radial-convolution}.  The substitution $x=u(1+v)$,
+$y=v(1+u)$ gives $\sigma=1+u+v$ and Jacobian $\sigma$, whence
+$[x^iy^k]\sigma^j=[u^iv^k](1+u+v)^{j+1}(1+u)^{-k-1}(1+v)^{-i-1}$, which is
+\eqref{periods:ws-sigma-coefficients}; for $j=-1$ the diagonal sums are
+Legendre values.
+\end{proof}
+
+\begin{lemma}[Even-polynomial lemma]
+\label{periods:ws-even}
+Let $n\ge3$ and $f\in\Q[\sigma]$ with $\deg f\le2n-2$.  If
+$[x^iy^k]f(\sigma)=0$ for all $0\le i,k\le n-1$ with $i+k\ge n-1$, then
+$f\in\Q[\sigma^2]$ and $\deg f\le n-2$.
+\end{lemma}
+
+\begin{proof}
+Put $\omega=\sigma^2-1=2(x+y)+(x-y)^2$ and
+$G(t)=f(\sqrt{1+t})=\sum_m\Lambda_mt^m\in\Q[[t]]$, so $f(\sigma)=G(\omega)$.
+With $S=x+y$, $D=x-y$, the homogeneous part of degree $M$ of $G(\omega)$ is
+\[
+ \sum_{k=0}^{\lfloor M/2\rfloor}\Lambda_{M-k}\binom{M-k}{k}
+ (2S)^{M-2k}D^{2k}.
+\]
+At $M=n-1$ every monomial lies in the box, so this part vanishes; the
+$S^{M-2k}D^{2k}$ are independent, hence $\Lambda_m=0$ for
+$\lceil\frac{n-1}2\rceil\le m\le n-1$.  For $n\le M\le2n-2$, assume
+$\Lambda_m=0$ for $\lceil\frac{n-1}2\rceil\le m<M$.  Then the degree-$M$ part
+is $\Lambda_M(2S)^M$, whose coefficient of $x^{n-1}y^{M-n+1}$ is
+$2^M\binom{M}{n-1}\Lambda_M$, a box monomial; so $\Lambda_M=0$.  Thus
+$G(t)=G_<(t)+O(t^{2n-1})$, $\deg G_<\le\lceil\frac{n-1}2\rceil-1$.
+
+Write $f(\sigma)=E(\sigma^2)+\sigma O(\sigma^2)$, $\deg E\le n-1$,
+$\deg O\le n-2$, and $\Pi=G_<-E(1+t)$.  Then
+$\sqrt{1+t}\,O(1+t)=\Pi(t)+O(t^{2n-1})$, so the polynomial
+$(1+t)O(1+t)^2-\Pi(t)^2$, of degree $\le2n-2$, is $O(t^{2n-1})$ and
+vanishes.  The root $t=-1$ has odd multiplicity on the left unless $O=0$;
+hence $O=0$, $\Pi=0$, $G=E(1+t)=G_<$, and $\deg f=2\deg E\le n-2$.
+\end{proof}
+
+\begin{theorem}[Sharp wheel span]
+\label{periods:ws-span}
+For every $n\ge3$,
+\begin{equation}
+ \mathcal P_2(W_n)=\Q\,\zeta(2n-3),\qquad
+ \mathcal P_q(W_n)=\Q+\sum_{j=2}^{n-1}\Q\,\zeta(2j-1)\quad(q\ge3).
+ \label{periods:ws-span-eq}
+\end{equation}
+The second space is strictly larger than the first by Ap\'ery's
+irrationality of $\zeta(3)$~\cite{apery1979}.  No further arithmetic
+independence is used or claimed.
+\end{theorem}
+
+\begin{proof}
+The first equality is \eqref{periods:classical-level}.  By nesting
+\eqref{periods:dimension-shift} and
+Theorem~\ref{periods:ws-integer-index},
+$\mathcal P_3(W_n)\subseteq\mathcal P_q(W_n)\subseteq V_n
+:=\Q+\sum_{j=2}^{n-1}\Q\zeta(2j-1)$ for $q\ge3$.  It remains to show
+$V_n\subseteq\mathcal P_3(W_n)$.
+
+Let $\mathcal W_n=\{0,3,5,\ldots,2n-3\}$ and identify a formal
+combination $\sum_{w\in\mathcal W_n}v_w\zeta(w)$, $\zeta(0):=1$, with
+$v\in\Q^{\mathcal W_n}$; it suffices that the vectors of the following
+elements of $\mathcal P_3(W_n)$ span $\Q^{\mathcal W_n}$:
+(i) $\zeta(2n-3)=\binom{2n-2}{n-1}^{-1}P(W_n)$, which lies in
+$\mathcal P_3(W_n)$ by \eqref{periods:classical-level};
+(ii) $\Phi(N_0,N_1)$, $(N_0,N_1)\in T_n$, by
+Lemma~\ref{periods:ws-histograms}.  Their vectors lie in
+$\Q^{\mathcal W_n}$ by Proposition~\ref{periods:wheel-upper-proposition}.
+
+Let $\theta\in(\Q^{\mathcal W_n})^*$ vanish on all of them.  By (i),
+$\theta_{2n-3}=0$.  For $(N_0,N_1)\in T_n$ one has $N\ge n+1$, so in
+\eqref{periods:ws-phi-formula} the extra term has weight $2N-5\ge2n-3$ and
+is not seen by $\theta$.  Hence
+\[
+ 0=\theta(\Phi(N_0,N_1))=[x^{N_0-1}y^{N_1-1}]\,g_\theta(\sigma),
+ \qquad g_\theta=\sum_{w\in\mathcal W_n,\ w\le2n-5}\theta_wg_w,
+\]
+for all $0\le N_0-1,N_1-1\le n-1$ with $(N_0-1)+(N_1-1)\ge n-1$.  Since
+$\deg g_w=w+1\le2n-4$ and $\deg g_0=2$, Lemma~\ref{periods:ws-even} gives
+$g_\theta\in\Q[\sigma^2]$.  The odd part of $g_0$ is $-\sigma/12$; for
+$w\ge3$ the odd part of $g_w$ has degree $w$ with leading coefficient
+$(w-1)(w-2)/12\ne0$.  If $\theta\ne0$, the largest $w$ with $\theta_w\ne0$
+gives a nonzero odd coefficient of $g_\theta$.  Therefore $\theta=0$.
+
+If $V_n=\Q\zeta(2n-3)$, then $1=c\,\zeta(2n-3)$ and
+$\zeta(3)=c'\zeta(2n-3)$ with $c\ne0$, so $\zeta(3)=c'/c\in\Q$,
+contradicting~\cite{apery1979}.
+\end{proof}
+
+\begin{remark}
+\label{periods:ws-remarks}
+(a) The $q=3$ monomials are the $L_{2n}-2$ cotree shifts
+$\mathbf1+\mathbf1_{E\setminus T}$ of \eqref{periods:dimension-shift} and,
+for $n\ge4$, the radial monomial; $L_{2n}$ is the Lucas number (checked
+for $n\le11$).  The star--triangle map at a rim vertex with powers
+$(1,1,1)$ and neighbouring spokes $2$ sends $W_n$ to $W_{n-1}$ and replaces
+the level sequence $\cdots(m+2)\,m\cdots$ by $\cdots(m+1)\cdots$; it
+preserves $(N_0,N_1)$.
+
+(b) The residue form of \eqref{periods:ws-phi} and
+$\oint\partial_w[\cdots]\,dw=0$ give, for $N_0,N_1\ge1$ and
+$N_0+N_1\ge4$,
+\begin{multline*}
+ N_0\Phi(N_0{+}1,N_1)-N_1\Phi(N_0,N_1{+}1)\\
+ =(N_0-N_1)\Phi(N_0,N_1)-N_0\Phi(N_0{+}1,N_1{-}1)
+ +N_1\Phi(N_0{-}1,N_1{+}1).
+\end{multline*}
+It does not determine the span by itself.
+
+(c) Examples: $\Phi(2,2)=\Phi(3,3)=\frac12$,
+$\Phi(3,1)=\Phi(3,2)=-\frac16+\frac12\zeta(3)$; the latter is
+$I_3(K_4;2,1,1;1,2,2)$, with rational part $-\frac16$.  For $N\ge5$ the rational part of
+$\Phi(N_0,N_1)$ is $-\frac1{12}[x^{N_0-1}y^{N_1-1}]\sigma$.
+\end{remark}
+
 \subsection{The prism, \texorpdfstring{$K_{3,3}$}{K33} and \texorpdfstring{$K_5$}{K5} at every pole order}
 \label{periods:three-constant-section}
 
@@ -1226,7 +1324,7 @@ $\Q(\epsilon)$~\cite{chetyrkin1981}; the reduction is algorithmic
 \item[(E2)] In the $G$-scheme the pole and constant coefficients of the
 three-loop masters contain no irrational constants other than $\zeta(3)$,
 $\zeta(4)$ and $\zeta(5)$, the coefficient of $\zeta(4)$ being $3/2$ times
-that of $\zeta(3)/\epsilon$~\cite{baikov2010,baikov2018}.
+that of $\zeta(3)/\epsilon$~\cite{baikov2010,baikov2018,lee2012}.
 \item[(E3)] $\zeta(3)\notin\Q$~\cite{apery1979}.
 \end{enumerate}
 The internal steps are: the position-space normalization with

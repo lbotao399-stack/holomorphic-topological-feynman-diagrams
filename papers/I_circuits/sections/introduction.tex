@@ -42,7 +42,7 @@ and the finiteness and counting of master integrals
 family, with relations whose coefficients are rational functions of the
 dimension. Here no regulator is introduced: $D=2q$ runs over all positive
 integers, and the object is the $\Q$-span of the absolutely convergent
-values at all $q$ together. Nesting in $q$ is the parametric form of
+values at all $q$ together. Divergent integrals are traded for finite integrals in $D+2k$ with raised propagator powers \cite{vonmanteuffel2015}; here $D=2q$ itself varies. Nesting in $q$ is the parametric form of
 Tarasov's dimension shift \cite{tarasov1996}. We give a sectorwise proof
 adapted to varying \emph{all positive integer pole orders} and all
 convergent polynomial numerators on one fixed core. It keeps the
@@ -76,10 +76,15 @@ a finite truncation remains accompanied by its remainder.
 span and eventual stabilization for a fixed normalized core at
 positive integer denominator powers. It does not compute a general
 stabilization threshold or a minimal numerical period basis.
-\item Theorem~\ref{periods:wheel-span} computes the full stable scalar
-span for every wheel, with the explicit sufficient threshold
-$q\ge\max(3,n-1)$. No arithmetic independence of real zeta values is
-assumed.
+\item Theorem~\ref{periods:ws-span} computes the full scalar span of every
+wheel at every integer denominator power: $\mathcal P_2(W_n)=\Q\zeta(2n-3)$
+and $\mathcal P_q(W_n)=\Q+\sum_{j=2}^{n-1}\Q\zeta(2j-1)$ for all $q\ge3$, so
+the threshold $q=3$ is sharp. Theorem~\ref{periods:ws-integer-index} gives
+the exact convergence criterion and a finite closed formula for every
+integer-index wheel. Only the irrationality of $\zeta(3)$ is used. The radial wheel values \eqref{periods:radial-master} at $q'\ge3$ coincide,
+up to normalization, with the $D$-dimensional wheel sums of
+\cite{isaev2003,borinsky2022,borinskyschnetz2022recursive}; the $4$d case is
+\cite{broadhurst1985}.
 \item Section~\ref{currents:family} gives the bare kernel and every
 first-current spinor of one physical quartic five-loop forest as
 complete polynomials in the three free source spinors of

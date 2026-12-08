@@ -1,4 +1,4 @@
-\begin{thebibliography}{35}
+\begin{thebibliography}{43}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -43,13 +43,29 @@ Spencer Bloch, H{\'e}l{\`e}ne Esnault, and Dirk Kreimer.
 \newblock \doi{10.1007/s00220-006-0040-2}.
 \newblock URL \url{https://arxiv.org/abs/math/0510011}.
 
-\bibitem[Borinsky and Schnetz(2022)]{borinsky2022}
+\bibitem[Bogner and Weinzierl(2010)]{bogner2010}
+Christian Bogner and Stefan Weinzierl.
+\newblock {Feynman} graph polynomials.
+\newblock \emph{International Journal of Modern Physics A}, 25:\penalty0
+  2585--2618, 2010.
+\newblock \doi{10.1142/S0217751X10049438}.
+\newblock URL \url{https://arxiv.org/abs/1002.3458}.
+
+\bibitem[Borinsky and Schnetz(2022{\natexlab{a}})]{borinsky2022}
 Michael Borinsky and Oliver Schnetz.
 \newblock Graphical functions in even dimensions.
 \newblock \emph{Communications in Number Theory and Physics}, 16\penalty0
-  (3):\penalty0 515--614, 2022.
+  (3):\penalty0 515--614, 2022{\natexlab{a}}.
 \newblock \doi{10.4310/CNTP.2022.v16.n3.a3}.
 \newblock URL \url{https://arxiv.org/abs/2105.05015}.
+
+\bibitem[Borinsky and
+  Schnetz(2022{\natexlab{b}})]{borinskyschnetz2022recursive}
+Michael Borinsky and Oliver Schnetz.
+\newblock Recursive computation of {Feynman} periods.
+\newblock \emph{Journal of High Energy Physics}, 08:\penalty0 291,
+  2022{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2206.10460}.
 
 \bibitem[Broadhurst and Kreimer(1995)]{broadhurst1995}
 D.~J. Broadhurst and D.~Kreimer.
@@ -109,6 +125,14 @@ K.~G. Chetyrkin, A.~L. Kataev, and F.~V. Tkachov.
 \newblock \emph{Nuclear Physics B}, 174:\penalty0 345--377, 1980.
 \newblock \doi{10.1016/0550-3213(80)90289-8}.
 
+\bibitem[D{\"o}rfler and Bullo(2013)]{dorfler2013}
+Florian D{\"o}rfler and Francesco Bullo.
+\newblock Kron reduction of graphs with applications to electrical networks.
+\newblock \emph{IEEE Transactions on Circuits and Systems I: Regular Papers},
+  60\penalty0 (1):\penalty0 150--163, 2013.
+\newblock \doi{10.1109/TCSI.2012.2215780}.
+\newblock URL \url{https://arxiv.org/abs/1102.2950}.
+
 \bibitem[Gaiotto et~al.(2024)Gaiotto, Kulp, and Wu]{gaiotto2024}
 Davide Gaiotto, Justin Kulp, and Jingxiang Wu.
 \newblock Higher operations in perturbation theory, 2024.
@@ -130,12 +154,24 @@ Zhengping Gui, Minghao Wang, and Brian~R. Williams.
 \newblock URL \url{https://arxiv.org/abs/2510.26608v2}.
 \newblock arXiv:2510.26608, version 2.
 
+\bibitem[Isaev(2003)]{isaev2003}
+A.~P. Isaev.
+\newblock Multi-loop {Feynman} integrals and conformal quantum mechanics.
+\newblock \emph{Nuclear Physics B}, 662:\penalty0 461--475, 2003.
+\newblock \doi{10.1016/S0550-3213(03)00393-6}.
+\newblock URL \url{https://arxiv.org/abs/hep-th/0303056}.
+
 \bibitem[Kazakov(1983)]{kazakov1983}
 D.~I. Kazakov.
 \newblock The method of uniqueness, a new powerful technique for multiloop
   calculations.
 \newblock \emph{Physics Letters B}, 133:\penalty0 406--410, 1983.
 \newblock \doi{10.1016/0370-2693(83)90816-X}.
+
+\bibitem[Kron(1939)]{kron1939}
+Gabriel Kron.
+\newblock \emph{Tensor Analysis of Networks}.
+\newblock John Wiley \& Sons, New York, 1939.
 
 \bibitem[Laporta(2000)]{laporta2000}
 S.~Laporta.
@@ -145,6 +181,14 @@ S.~Laporta.
   5087--5159, 2000.
 \newblock \doi{10.1016/S0217-751X(00)00215-7}.
 \newblock URL \url{https://arxiv.org/abs/hep-ph/0102033}.
+
+\bibitem[Lee et~al.(2012)Lee, Smirnov, and Smirnov]{lee2012}
+R.~N. Lee, A.~V. Smirnov, and V.~A. Smirnov.
+\newblock Master integrals for four-loop massless propagators up to
+  transcendentality weight twelve.
+\newblock \emph{Nuclear Physics B}, 856:\penalty0 95--110, 2012.
+\newblock \doi{10.1016/j.nuclphysb.2011.11.005}.
+\newblock URL \url{https://arxiv.org/abs/1108.0732}.
 
 \bibitem[Lee and Pomeransky(2013)]{lee2013}
 Roman~N. Lee and Andrei~A. Pomeransky.
@@ -192,6 +236,13 @@ Paper II.
   Quantum supercharges, anomalies and all-order quantization, 2026.
 \newblock Companion paper,
   \url{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/tree/main/papers/II_supercharges}.
+
+\bibitem[Rosen(1924)]{rosen1924}
+A.~Rosen.
+\newblock A new network theorem.
+\newblock \emph{Journal of the Institution of Electrical Engineers},
+  62\penalty0 (335):\penalty0 916--918, 1924.
+\newblock \doi{10.1049/jiee-1.1924.0120}.
 
 \bibitem[Ruijl et~al.(2015)Ruijl, Ueda, and Vermaseren]{ruijl2015}
 B.~Ruijl, T.~Ueda, and J.~A.~M. Vermaseren.
@@ -247,6 +298,15 @@ F.~V. Tkachov.
   functions.
 \newblock \emph{Physics Letters B}, 100:\penalty0 65--68, 1981.
 \newblock \doi{10.1016/0370-2693(81)90288-4}.
+
+\bibitem[von Manteuffel et~al.(2015)von Manteuffel, Panzer, and
+  Schabinger]{vonmanteuffel2015}
+Andreas von Manteuffel, Erik Panzer, and Robert~M. Schabinger.
+\newblock A quasi-finite basis for multi-loop {Feynman} integrals.
+\newblock \emph{Journal of High Energy Physics}, 2015\penalty0 (02):\penalty0
+  120, 2015.
+\newblock \doi{10.1007/JHEP02(2015)120}.
+\newblock URL \url{https://arxiv.org/abs/1411.7392}.
 
 \bibitem[Walther(2000)]{walther2000}
 Uli Walther.
