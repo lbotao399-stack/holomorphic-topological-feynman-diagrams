@@ -1,0 +1,16 @@
+S_0..S_3 = [(d - 1)*(d + 2)/2, -(d + 2)*(a + b + c), (3*d - 4)*(a + b + c)**2, (d - 8)*(a + b + c)**3]
+S3-e1 S2+e2 S1-e3 S0 = -(d + 2)*(4*a**3 + 14*a**2*b + 14*a**2*c + 14*a*b**2 + a*b*c*d + 29*a*b*c + 14*a*c**2 + 4*b**3 + 14*b**2*c + 14*b*c**2 + 4*c**3)/2
+dim g = -(a + 2*b + 2*c)*(2*a + b + 2*c)*(2*a + 2*b + c)/(a*b*c)
+dim Y2(a) = -(a - 2*b - 2*c)*(a + b + c)*(a + b + 2*c)*(a + 2*b + c)*(2*a + b + 2*c)*(2*a + 2*b + c)/(a**2*b*c*(a - b)*(a - c))
+dim X2 = (a + b + 2*c)*(a + 2*b + c)*(a + 2*b + 2*c)*(2*a + b + c)*(2*a + b + 2*c)*(2*a + 2*b + c)/(a**2*b**2*c**2)
+n4 (Killing) = -3*d*(a**2*b + a**2*c + a*b**2 + 4*a*b*c + a*c**2 + b**2*c + b*c**2)/(16*(a + b + c)**3)
+sl_N: t=N, dim=N**2 - 1, n4=3*(N - 1)*(N + 1)/(2*N**2), 8n4-3dim=-3*(N - 2)*(N - 1)*(N + 1)*(N + 2)/N**2  [= tab:vogel]
+so_N: t=N - 2, dim=N*(N - 1)/2, n4=-3*N*(N - 1)*(N**2 - 14*N + 32)/(16*(N - 2)**3), 8n4-3dim=-3*N*(N - 4)*(N - 3)*(N - 1)*(N + 2)/(2*(N - 2)**3)  [= tab:vogel]
+sp_N: t=N/2 + 1, dim=N*(N + 1)/2, n4=3*N*(N + 1)*(N**2 + 14*N + 32)/(16*(N + 2)**3), 8n4-3dim=-3*N*(N - 2)*(N + 1)*(N + 3)*(N + 4)/(2*(N + 2)**3)  [= tab:vogel]
+G2: t=4, dim=14, n4=119/96, 8n4-3dim=-385/12  [= tab:vogel]
+F4: t=9, dim=52, n4=-13/81, 8n4-3dim=-12740/81  [= tab:vogel]
+E6: t=12, dim=78, n4=-39/32, 8n4-3dim=-975/4  [= tab:vogel]
+E7: t=18, dim=133, n4=-2261/648, 8n4-3dim=-34580/81  [= tab:vogel]
+E8: t=30, dim=248, n4=-124/15, 8n4-3dim=-12152/15  [= tab:vogel]
+ALL SYMBOLIC IDENTITIES OK
+GUARD: exit 0, wall 1s, peak RSS 15MB

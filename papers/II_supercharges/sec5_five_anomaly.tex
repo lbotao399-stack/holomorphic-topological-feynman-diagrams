@@ -77,7 +77,40 @@ An invariant exact cochain has an invariant primitive (complete reducibility for
 \ell_{kk}(F_{223})=-6\dim\g,\qquad \ell_{ff}(F_{223})=-8n_4,\\ \varpi(F_{223})=2\dim\g(8n_4-3\dim\g),\qquad \varpi(F_{133})=-\varpi(F_{223}).
 \end{gathered}
 \end{equation}
-On the pairings $(01)(23),(02)(13),(03)(12)$, $W_{223}$ has metric contractions $(-\dim\g/2,\dim\g/4,\dim\g/4)$ and bracket contractions $(0,n_4,n_4)$; alternation applies $(8,-4,-4)$ and $(0,-4,-4)$. Universal Lie algebra \cite{Vogel}; universal dimension formula in Vogel's parameters \cite{LandsbergManivel}. In Vogel's parameters $(v_1,v_2,v_3)$, $t_V=v_1+v_2+v_3$ \cite{MSV}:
+On the pairings $(01)(23),(02)(13),(03)(12)$, $W_{223}$ has metric contractions $(-\dim\g/2,\dim\g/4,\dim\g/4)$ and bracket contractions $(0,n_4,n_4)$; alternation applies $(8,-4,-4)$ and $(0,-4,-4)$. 
+Derivation (\ghkey{vogel-n4}{replay}): $d=\dim\g$, $A_b=\operatorname{ad}(e_b)$, $\Omega=\Omega_{\mathrm{ad}}$, $C_R$ the Casimir of $\kappa$ on $R$, $C_\g=1$ ($\kappa$ the Killing form). On $\g\otimes\g$ and on irreducible $R\subset\g\otimes\g$:
+\begin{equation}
+C_{\g\otimes\g}=C_\g\otimes1+1\otimes C_\g+2\Omega,\qquad \Omega|_R=\tfrac12C_R-1,\qquad \Tr_{\g\otimes\g}(P\,X\otimes Y)=\Tr_\g(XY).
+\end{equation}
+With
+\begin{gather*}
+\Tr_\g(A_aA_b)=\kappa(e_a,e_b),\qquad \Tr_\g(A_aA_bA_c)=\tfrac12\kappa(e_a,[e_b,e_c]),\\ \sum_bA_bA_aA^b=\tfrac12C_\g A_a,\qquad \sum_{b,c}\kappa([e_b,e_c],[e^b,e^c])=-d:
+\end{gather*}
+\begin{equation}\label{eq:vogel-traces}
+\Tr\Omega=0,\qquad \Tr P\Omega=d,\qquad \Tr\Omega^2=d,\qquad \Tr P\Omega^2=\tfrac d2,\qquad \Tr\Omega^3=-\tfrac d4 .
+\end{equation}
+$\Lambda^2\g=\g\oplus X_2$, $\Omega|_\g=-\frac12$:
+\begin{equation}
+\Tr_{X_2}\Omega=\tfrac12(\Tr\Omega-\Tr P\Omega)+\tfrac d2=0,\qquad \Tr_{X_2}\Omega^2=\tfrac12(\Tr\Omega^2-\Tr P\Omega^2)-\tfrac d4=0;
+\end{equation}
+$\Omega$ is real symmetric in a $(-\kappa)$-orthonormal basis of the compact form, so $\Omega|_{X_2}=0$.
+Input \cite{Vogel,LandsbergManivel,MSV}: $S^2\g=\CC\oplus Y_2(v_1)\oplus Y_2(v_2)\oplus Y_2(v_3)$, $C_{Y_2(v_i)}=2-v_i/t_V$, $t_V=v_1+v_2+v_3$.
+With $\hat\Omega=2t_V\Omega$, $y_i=\dim Y_2(v_i)$, $S_k=\sum_iy_iv_i^k$, $\sigma_2=v_1v_2+v_2v_3+v_3v_1$, $\sigma_3=v_1v_2v_3$:
+\begin{gather}
+\hat\Omega|_{\CC}=-2t_V,\qquad \hat\Omega|_{Y_2(v_i)}=-v_i,\qquad \hat\Omega|_\g=-t_V,\qquad \hat\Omega|_{X_2}=0,\notag\\
+S_0=\tfrac{d(d+1)}2-1=\tfrac{(d-1)(d+2)}2,\qquad S_k=(-1)^k\bigl(\Tr\hat\Omega^k-(-t_V)^kd-(-2t_V)^k\bigr)\ \ (k\ge1):\notag\\
+S_1=-t_V(d+2),\qquad S_2=t_V^2(3d-4),\qquad S_3=t_V^3(d-8).
+\end{gather}
+\begin{gather}
+0=\sum_iy_i\prod_j(v_i-v_j)=S_3-t_VS_2+\sigma_2S_1-\sigma_3S_0=-(d+2)\Bigl(2t_V^3+\sigma_2t_V+\tfrac12\sigma_3(d-1)\Bigr),\notag\\
+\sigma_3\,d=\sigma_3-2\sigma_2t_V-4t_V^3=(v_1-2t_V)(v_2-2t_V)(v_3-2t_V).\label{eq:vogel-dim}
+\end{gather}
+$v_i^4=t_Vv_i^3-\sigma_2v_i^2+\sigma_3v_i$:
+\begin{align}
+(2t_V)^4n_4&=\Tr P\hat\Omega^4=\Tr_{S^2\g}\hat\Omega^4-\Tr_{\Lambda^2\g}\hat\Omega^4=16t_V^4+t_VS_3-\sigma_2S_2+\sigma_3S_1-t_V^4d\notag\\
+&=8t_V^4+4\sigma_2t_V^2-2\sigma_3t_V-d(3\sigma_2t_V^2+\sigma_3t_V)\overset{\eqref{eq:vogel-dim}}{=}-3d\,t_V(t_V\sigma_2+\sigma_3).
+\end{align}
+With $3t_V(v_1^2+v_2^2+v_3^2)-(v_1^3+v_2^3+v_3^3)=2t_V^3-3t_V\sigma_2-3\sigma_3$ and $(t_V+v_1)(t_V+v_2)(t_V+v_3)=2t_V^3+t_V\sigma_2+\sigma_3$:
 \begin{equation}\label{eq:vogel-detector}
 \begin{gathered}
 n_4=\dim\g\Bigl[\frac{3t_V(v_1^2+v_2^2+v_3^2)-(v_1^3+v_2^3+v_3^3)}{16t_V^3}-\frac18\Bigr],\\
