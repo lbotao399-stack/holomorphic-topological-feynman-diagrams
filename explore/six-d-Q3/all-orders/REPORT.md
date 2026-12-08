@@ -15,7 +15,7 @@ $$(-1)^{\binom{2n+1}{2}}(-1)^{\sum(p-1)}(-1)^{n(n+1)/2}\,i^{2n+1}(8\pi^3)^{-n}\ 
 $$\sum_\Gamma|\mathrm{Aut}|^{-1}=\tfrac12,\ 1,\ \tfrac{21}8,\ 8,\ \tfrac{429}{16},\ 96,\ \tfrac{46189}{128}\quad(n=1..7)$$
 Agreement: 8 fitted weights; all 49 in `five_loop_periods.jsonl`; 72 in `fifth_order.json`; unique mod-$p$ solution of [order_five_general](../../physics/6d-nilpotency/matrix_cycle/order_five_general/REPORT.md). Weights through $n=7$: `weights_n7.json`.
 
-## 2. All-order theorem [drv; lemmas chk through n = 6]
+## 2. All-order theorem [drv; lemmas chk through n = 6; adversarial check: not refuted]
 
 - Graphs: a cycle avoiding the root vanishes (odd deltas); component bound ⇒ rooted classes $R_n$, $|R_n|=1,2,5,15,49$.
 - Marked form: $(-1)^nU^{-3}\mathcal E_j=\sigma_T(-1)^j\det[\partial y_{c,\mu}/\partial t_e]_{(c,\mu),e\ne j}$; `marked_order6.py`: 180 graphs, 3420 heat marks, 10080 source-to-spoke coefficients at $n=6$ (all 784 heat marks $n\le5$ earlier).
@@ -23,6 +23,12 @@ Agreement: 8 fitted weights; all 49 in `five_loop_periods.jsonl`; 72 in `fifth_o
 $$\sum_{a+b=n}Q_aQ_b\mathcal O=0\qquad\forall n,\ \forall\text{ metric Lie algebras},\ \forall\text{ jets}.$$
 
 $\mathbb C^{4|1}$: same steps, $N=3n+2$, $r\equiv1\pmod3$; weights $c_n^{(8)}/|\mathrm{Aut}(\Gamma,r)|$, $\epsilon_n=(+,-,-)$ for $n=1,2,3$ [chk, existing fits]; $\epsilon_{n\ge4}$ [open] (even-$d$ marked-form lemma; $(-1)^{n(n-1)/2}$ fits $n\le3$).
+
+Gap closure (`all_orders_gaps.tex`, merged into `all_orders.tex`): subgraph bound by the antiholomorphic Euler field + heat-edge degree count (= Wang 2401.08113 Prop. 5, $d=3$); $R_0$ (degree 1, slot factor $\tfrac12$); marked-form lemma proved (Jacobi complementary minors, cotree Jacobian, Gaussian evaluation at the classical currents); common constant derived for all $n\ge0$:
+$$Q^{\rm heat}_n=-A_0(8\pi^3A_1)^nQ_n\quad(c_\Omega=8,\ A_0=1:\ Q^{\rm heat}_n=-Q_n)$$
+so the order-2, 3, 5 Ward fits are checks of $c_0c_n=c_ac_b$, not inputs; application of Wang Thm 7 ($d=3$, Laman, sign $+1$): odd-delta $\theta$-factorization, face currents, coefficient count; $\{I^k\}$: $k$ odd no term, $k=2$ Jacobi, $k\ge4$ even $b_1\ge1$. [cited, not re-proved] Wang Prop. 9 dictionary; $\widehat Q_0=\tfrac12R_0$ rederived on the $c$ component only.
+
+`verify_enum_rooted.py` (classes $1,2,5,15,49,180$ from the definitions), `verify_marked.py` (all 4467 heat marks $n\le6$; exact Grassmann $n\le3$, cross-product factorization mod $2^{61}-1$ $n\le6$; negative control without $(-1)^j$ fails) [chk].
 
 ## 3. Exact order-three certificate [chk]
 
@@ -38,4 +44,7 @@ rank 5, augmented rank 5, solution $(-\tfrac12,\tfrac12,-1,\tfrac18,-\tfrac12)$.
 | `./guard.sh wick_orbit.log 1200 3000 python3 wick_orbit.py 4 7 200 20261207` | 145 s | 1.3 GB |
 | `./guard.sh marked_order6.log 1200 3000 python3 marked_order6.py 20261207 6` | 203 s | 92 MB |
 
-python-flint on `PYTHONPATH`.
+| `./guard.sh verify_enum_rooted.log 1200 3000 python3 -I verify_enum_rooted.py 6` | 22 s | 49 MB |
+| `./guard.sh verify_marked.log 1200 3000 python3 -I verify_marked.py 20261208 6 3` | 48 s | 106 MB |
+
+python-flint on `PYTHONPATH`. Replayed 2026-12-08 (verify_enum_rooted, verify_marked): logs equal up to timing.

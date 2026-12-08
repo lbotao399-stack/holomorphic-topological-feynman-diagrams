@@ -22,9 +22,10 @@ The $5\times5$ minor of the probes on four $b$ fields in $\fso_5$ has determinan
 \end{equation}
 reproducing all eight independently fixed weights of the box, $A$, $B$ and $\Gamma_1,\dots,\Gamma_5$. Automorphism orders $1,2,4,8$ occur $3,9,1,2$ times at four loops; $1,2,4,8,16$ occur $12,25,7,4,1$ times at five loops. \ghkey{sixd-wick}{Wick-weight replay}.
 \begin{remark}\label{rem:6d-signs}
-In the independent verification the sign rule \eqref{eq:6d-wick} is confirmed as a labelling-consistent rule on $48$ relabellings ($96$ comparisons); the term-by-term relation between the inputs $bbbc$ and $g_1g_2bb$ is explained by the odd-translation argument below, which the verification lists as not derived.
+In the independent verification the sign rule \eqref{eq:6d-wick} is confirmed as a labelling-consistent rule on $48$ relabellings ($96$ comparisons); the rule is derived for every $n$ in Lemmas~\ref{lem:6d-wick} and \ref{lem:6d-n0}.
 \end{remark}
 
+Results~\ref{res:6d-three} and \ref{res:6d-five} are the orders three and five of Theorem~\ref{thm:6d-all}, computed independently of it.
 \begin{result}[the fifth-order Ward identity]\label{res:6d-five}
 For every polynomial $\mathcal O$ in the holomorphic jets of $c,g_1,g_2,b$ and every finite-dimensional complex metric Lie algebra,
 \begin{equation}\label{eq:6d-five}
@@ -64,6 +65,282 @@ For the six-dimensional $(1,0)$ theory with $\fsl_2$ and sixteen fundamental cot
 \end{equation}
 the two tree columns alone have rank two and augmented rank three. \ghkey{unicyclic}{unicyclic weights}.
 \end{result}
+
+\subsubsection*{All orders on \texorpdfstring{$\CC^{3|2}$}{C(3|2)}}
+
+$\mathcal C=c+\theta_1g_1+\theta_2g_2+\theta_1\theta_2b$ odd, $V(\mathcal C_1,\mathcal C_2,\mathcal C_3)=f_{abc}\mathcal C_1^a\mathcal C_2^b\mathcal C_3^c$, $\Omega_v=dz_v^1dz_v^2dz_v^3$,
+\begin{equation}\label{eq:6d-heat-def}
+I=\frac{\mathrm i}{6}\int_{\CC^{3|2}}\Omega\,V(\mathcal C,\mathcal C,\mathcal C),\qquad
+P_\varepsilon=P^{\rm bos}_\varepsilon(x,x')\prod_{a=1,2}(\theta_a-\theta'_a)\,\kappa^{-1},\qquad
+K_\varepsilon=K^{\rm bos}_\varepsilon(x,x')\prod_{a=1,2}(\theta_a-\theta'_a)\,\kappa^{-1},
+\end{equation}
+$P^{\rm bos}$ a $(0,2)$-form, $K^{\rm bos}$ a $(0,3)$-form: $P_\varepsilon$ even, $K_\varepsilon$ odd. For an oriented edge $e=(t(e),h(e))$,
+\begin{equation}\label{eq:6d-Delta}
+\Delta_e=P_{\varepsilon}(x_{t(e)},x_{h(e)})\,\frac{\partial_L}{\partial\mathcal C_{h(e)}}\frac{\partial_L}{\partial\mathcal C_{t(e)}},\qquad
+P_\varepsilon(x',x)=-P_\varepsilon(x,x')\ \Rightarrow\ \Delta_{\bar e}=\Delta_e,\qquad [\Delta_e,\Delta_{e'}]=0 ,
+\end{equation}
+and $\Delta^K_e$ the same with $K_\varepsilon$. The heat differential is the higher-bracket series of \cite{LLC} on $\CC^{3|2}$:
+\begin{equation}\label{eq:6d-Qheat}
+\mathbf Q^{\rm heat}O=\sum_{s\ge1}\frac{1}{s!}\{I^{s},O\},\qquad
+\{I^s,O\}=\lim_{\varepsilon\downarrow0}\sum_{G}\sum_{j}\int\prod_{v\le s}d^2\theta_v\,
+\Delta^K_{e_j}\prod_{e\ne e_j}\Delta_e\,(I_1\cdots I_sO)\Big|_{H(\dbar)} ,
+\end{equation}
+$G$ connected on $\{1,\dots,s\}\cup\{r\}$, $x_r=0$. Form degree: $2(|I|-1)+3=3s$, hence $s=2n+1$, $|I|=3n+1$, $b_1=n$, weight $\hbar^n$:
+\begin{equation}
+Q^{\rm heat}_n=\frac{1}{(2n+1)!}\{I^{2n+1},\,\cdot\,\}.
+\end{equation}
+
+Schwinger form of \eqref{eq:6d-heat-def}, $y=x-x'$, $\bar\partial P_t=-\partial_tK_t$:
+\begin{gather}
+K_t=k\,t^{-3}e^{-|y|^2/4t}\,d^3\bar y,\qquad
+P_t=k\,t^{-4}e^{-|y|^2/4t}\,\iota_{\bar y}d^3\bar y,\notag\\
+P^{\rm bos}_\varepsilon=\int_\varepsilon^\infty dt\,P_t,\qquad
+A_0:=\int_{\CC^3}\Omega\wedge K_t(x,0)=k\,c_\Omega(4\pi)^3,\label{eq:6d-schwinger}
+\end{gather}
+$\Omega_v\wedge d^3\bar x_v=c_\Omega\,d^6x_v$. A holomorphic derivative on an end multiplies $P_t,K_t$ by a polynomial in $\bar y/t$.
+
+\begin{lemma}[subgraph bound]\label{lem:6d-subgraph}
+Let $G$ be a graph of \eqref{eq:6d-Qheat} or of $\{I^k\}$, $S$ a vertex set, $|S|\ge2$, $I_S$ the edges of $G$ inside $S$. The integrand of $G$ vanishes at every $t$ unless
+\begin{equation}\label{eq:6d-subgraph}
+2|I_S|\le3|S|-4 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$s_0\in S$ ($s_0=r$ if $r\in S$), $W_S=\operatorname{span}\{d\bar x_{v,\mu}-d\bar x_{s_0,\mu}\}_{v\in S}$, $\dim W_S=3(|S|-1)$, $E_S=\sum_{v\in S}(\bar x_v-\bar x_{s_0})\cdot\partial_{\bar x_v}\ne0$ off the diagonals of $S$. Outputs and inputs are holomorphic $0$-form jets.
+(a) Heat edge $\notin I_S$. For $e\in I_S$: $d\bar y_e(E_S)=\bar y_e$, $\iota_{E_S}P_{t_e}\propto\iota_{\bar y_e}\iota_{\bar y_e}d^3\bar y_e=0$. Hence
+\begin{equation}
+\omega_S=\textstyle\bigwedge_{e\in I_S}P_{t_e}\in\Lambda^{2|I_S|}W_S^*,\quad\iota_{E_S}\omega_S=0\ \Rightarrow\ \omega_S\in\Lambda^{2|I_S|}\bigl(E_S^{\perp}\bigr),\quad\dim E_S^\perp=3|S|-4 .
+\end{equation}
+(b) Heat edge $\in I_S$: $K\wedge\omega'_S\in\Lambda^{2|I_S|+1}W_S^*$, $2|I_S|+1\le3|S|-3$, parity: \eqref{eq:6d-subgraph}.
+\eqref{eq:6d-subgraph} is \cite[Prop.~5]{Wang} at $d=3$: vanishing if $3|\Gamma'_0|<2|\Gamma'_1|+4$.
+\end{proof}
+
+\begin{lemma}[graphs]\label{lem:6d-graphs}
+$n=0$: $R_0=\{\Gamma_0\}$, one vertex, one spoke, degree $1$, $|\Aut(\Gamma_0,r)|=1$.
+$n\ge1$: a graph $G$ with $\{I^{2n+1},O\}_G\ne0$ is a rooted class $\Gamma\in R_n$: $G\setminus r$ a tree on $2n+1$ vertices, $n+1$ marked vertices each with one spoke, every vertex of degree $2$ or $3$, \eqref{eq:6d-subgraph} for every $S$.
+\end{lemma}
+\begin{proof}
+Cycle $e_1,\dots,e_m$ avoiding $r$: $\sum_k\pm(\theta_{a,t(e_k)}-\theta_{a,h(e_k)})=0$ $\Rightarrow$ $\prod_k(\theta_{a,t(e_k)}-\theta_{a,h(e_k)})=0$ ($a=1,2$), at every $t$, heat edge, double edge and tadpole included. Components $i$ of $G\setminus r$, $k_i$ vertices, $s_i$ spokes, Lemma~\ref{lem:6d-subgraph} on $S_i\cup\{r\}$: $2(k_i-1+s_i)\le3(k_i+1)-4$; $\sum s_i=n+p$, $\sum k_i=2n+1$ $\Rightarrow$ $2(n+p)\le2n+1+p$ $\Rightarrow$ $p=1$. $n=0$: $E=1$. $n\ge1$: $\deg\le3$ (cubic vertex); $S=\{v,r\}$ with two spokes: $4\le2$ false; unmarked leaf $v$, $S=V(G)\setminus\{v\}$: $|S|=2n+1$, $|I_S|=3n$, $6n\le6n-1$ false; $\deg0$ excluded by connectedness.
+\end{proof}
+
+\begin{lemma}[ordered odd Wick theorem]\label{lem:6d-wick}
+For $n\ge0$,
+\begin{equation}\label{eq:6d-wick-derived}
+Q^{\rm heat}_n=-\frac{\mathrm i}{(8\pi^3)^n}\sum_{\Gamma\in R_n}\frac{\sigma_\Gamma}{|\Aut(\Gamma,r)|}\,\widehat Q_\Gamma\quad(c_\Omega=8,\ A_0=1),
+\end{equation}
+$\sigma_\Gamma$ the sign of \eqref{eq:6d-wick}, $\widehat Q_\Gamma$ the ordered colour tensor of the listed representative times its S2 kernel, outputs in vertex order, left derivatives printed in spoke order.
+\end{lemma}
+\begin{proof}
+(a) Expansion. $N=2n+1$, $E=3n+1$. With $\partial_P=\tfrac12P^{\alpha\beta}\partial_\alpha\partial_\beta$ and \eqref{eq:6d-Delta},
+\begin{equation}
+\frac{1}{N!}\frac{1}{E!}\partial_P^{\,E}\bigl(I^{N}O\bigr)=\frac{1}{N!}\sum_{\{p_1,\dots,p_E\}}\prod_{k}\Delta_{p_k}\bigl(I_1\cdots I_NO\bigr),
+\end{equation}
+sum over sets of $E$ unordered letter pairs $=$ labelled graphs $G$ on $\{1,\dots,N\}\cup\{r\}$ $\times$ slot assignments $\tau_v:\mathrm{legs}(v)\hookrightarrow\{1,2,3\}$ $\times$ spoke letters of $O$. One factor $\Delta_e\to\Delta^K_e$ per heat mark; $\Delta^K$ odd, all other factors even.
+
+(b) Slots. $\tau\in S_3$:
+\begin{equation}
+V(\mathcal C_{\tau1},\mathcal C_{\tau2},\mathcal C_{\tau3})=\sgn(\tau)_{\rm odd\ letters}\,\sgn(\tau)_{f}\,V(\mathcal C_1,\mathcal C_2,\mathcal C_3)=V(\mathcal C_1,\mathcal C_2,\mathcal C_3).
+\end{equation}
+$\deg v\in\{2,3\}$: $3!/(3-\deg v)!=6$ equal assignments; $\prod_v\frac16\cdot6=1$.
+
+(c) Labels. $I_v=\frac{\mathrm i}{6}\int\Omega_vV(\mathcal C_v,\mathcal C_v,\mathcal C_v)$ even $\Rightarrow$ $I_{\pi(1)}\cdots I_{\pi(N)}=I_1\cdots I_N$, $\pi\in S_N$; renaming $x_v,\theta_v$: $T_{\pi G}=T_G$. Edge order: $[\Delta_e,\Delta_{e'}]=0$. Orientation: $\Delta_{\bar e}=\Delta_e$. Orbit--stabilizer, $G$ simple:
+\begin{equation}
+\#\{G\cong\Gamma\ \text{labelled}\}=\frac{N!}{|\Aut(\Gamma,r)|}\quad\Rightarrow\quad
+Q^{\rm heat}_n=\sum_{\Gamma\in R_n}\frac{1}{|\Aut(\Gamma,r)|}\,T_\Gamma .
+\end{equation}
+
+(d) Sign of $T_\Gamma$ on the listed representative, slots in source order $w_v$ (incoming ends in edge order, output, outgoing ends), test letters $X_1\cdots X_{n+1}$ for the spokes:
+\begin{gather}
+(\Omega_0w_0)\cdots(\Omega_{N-1}w_{N-1})=(-1)^{\binom N2}\,\Omega_0\cdots\Omega_{N-1}\,w_0\cdots w_{N-1},\qquad(-1)^{\binom{2n+1}2}=(-1)^n,\\
+\prod_e\frac{\partial_L}{\partial\mathcal C_{h(e)}}\frac{\partial_L}{\partial\mathcal C_{t(e)}}\bigl(w_0\cdots w_{N-1}X_1\cdots X_{n+1}\bigr)=(-1)^{\sum_e(p_{t(e)}-1)+(p_{h(e)}-1)}\prod_{v\ \rm output}\mathcal C_v,\\
+\partial_{X_1}\cdots\partial_{X_{n+1}}(X_1\cdots X_{n+1})=(-1)^{n(n+1)/2},\qquad
+\sigma_\Gamma=(-1)^{\sum_e(p_{t(e)}-1)+(p_{h(e)}-1)+n(n+1)/2},
+\end{gather}
+$p$ the position at removal (tail, then head). Colour: $\prod_vf_{w_v}$ contracted by $\kappa^{-1}$ along the edges $=$ ordered colour tensor. Forms: $\bigwedge_v\Omega_v\wedge\bigwedge_{e\ne e_j}P_e\wedge K_{e_j}$ integrated $=(8\pi^3)^{-n}\times$ S2 integrand (Lemma~\ref{lem:6d-marked}); constants and signs: Lemma~\ref{lem:6d-n0}.
+Input jets: displaced derivatives $\delta/\delta X(x_r+z_e)$ \cite{LLC}, parity unchanged, $-\partial/\partial z_e^\mu$ inserts $y_{e,\mu}$; (a)--(d) unchanged.
+\end{proof}
+
+\begin{lemma}[marked form]\label{lem:6d-marked}
+$\Gamma\in R_n$, heat mark $e_j$ ($j$ from $0$), times $t$, $B$ grounded incidence matrix, $C_T$ fundamental cycles, $\sigma_T=\varepsilon_T\det B_T$, $U=\det(C_TtC_T^{\mathsf T})$, $\mathcal E_j$ the exterior coefficient of the marked antiholomorphic form ($3N$ rows of $B\otimes1_3$, three at $e_j$, two at $e\ne e_j$):
+\begin{equation}\label{eq:6d-marked}
+(-1)^n\,U^{-3}\,\mathcal E_j=\sigma_T(-1)^j\det\Bigl[\frac{\partial y_{c,\mu}}{\partial t_e}\Bigr]_{(c,\mu),\,e\ne e_j},\qquad
+\sum_e(C_T)_{re}y_{e,\mu}\,dt_e=-\sum_sM_{rs}\,dy_{c_s,\mu},
+\end{equation}
+$(-1)^{3n}$ from the $3n$ cotree rows, $(-1)^{\binom{2n+1}2}=(-1)^n$ from the real vertex measures, product $+1$; Gaussian position integral $(8\pi^3)^{-n}U^{-3}$. Hence $\sum_j(\text{marked form})_j=(8\pi^3)^{-n}\,\varepsilon_T\det B_T\bigwedge_{c\notin T}d^3y_c$, the S2 integrand of $\widehat Q_\Gamma$.
+\end{lemma}
+Notation for Lemma~\ref{lem:6d-marked}. Vertices $v=0,\dots,N-1$, $x_r=0$; ordered oriented edges $e=0,\dots,E-1$; $B_{ev}=\delta_{v,t(e)}-\delta_{v,h(e)}$ ($E\times N$); $L=B^{\mathsf T}t^{-1}B$; sources $\lambda_v\in\CC^3$; currents
+\begin{equation}\label{eq:6d-currents}
+y=t^{-1}BL^{-1}\lambda\in\CC^{E\times3};
+\end{equation}
+$T$ a spanning tree of $G$, cotree $c_1<\dots<c_n$, $B_T$ the $N\times N$ tree rows, $C_T=[-B_{\rm cot}B_T^{-1}\,|\,1_n]$ in (tree, cotree) columns, $C_TB=0$; $\varepsilon_T$ the sign of (tree increasing, cotree increasing) against edge order, $\sigma_T=\varepsilon_T\det B_T$, $\det B_T=\pm1$; $M_T=C_T\,{\rm diag}(t)\,C_T^{\mathsf T}$; $Y_{s,\mu}=y_{c_s,\mu}$; $J_{(s,\mu),e}=\partial Y_{s,\mu}/\partial t_e$ at fixed $\lambda$, rows $s$-major; $d\bar y_{e,\mu}=\sum_vB_{ev}\,d\bar x_{v,\mu}$;
+\begin{equation}\label{eq:6d-Ej}
+\omega_e=\iota_{y_e}\bigl(d\bar y_{e,1}d\bar y_{e,2}d\bar y_{e,3}\bigr)\ (e\ne j),\quad
+\omega_j=d\bar y_{j,1}d\bar y_{j,2}d\bar y_{j,3},\quad
+\omega_0\wedge\cdots\wedge\omega_{E-1}=\mathcal E_j\bigwedge_{v}d\bar x_{v,1}d\bar x_{v,2}d\bar x_{v,3}.
+\end{equation}
+
+\begin{proof}[Proof of Lemma~\ref{lem:6d-marked}]
+$E=3n+1$, $N=2n+1$, $\mathsf M=B\otimes1_3$ (rows $(e,\nu)$, columns $(v,\nu)$), $\mathsf K=C_T\otimes1_3$ (rows $(s,\nu)$); $\mathsf K\mathsf M=0$, ${\rm rk}\,\mathsf M=3N$, ${\rm rk}\,\mathsf K=3n=3E-3N$.
+
+1. $\iota_y d^3\bar y=\sum_\mu(-1)^{\mu-1}y_\mu\bigwedge_{\nu\ne\mu}d\bar y_\nu$. For $\mu:\{e\ne j\}\to\{1,2,3\}$ let $R_\mu$ be the rows with $(e,\mu_e)$, $e\ne j$, deleted; $|R_\mu|=3E-(E-1)=3N$:
+\begin{equation}
+\mathcal E_j=\sum_\mu\prod_{e\ne j}(-1)^{\mu_e-1}y_{e,\mu_e}\,\det\mathsf M[R_\mu,:].
+\end{equation}
+2. Complementary minors (Jacobi): $\det\mathsf M[R,:]=\kappa\,\sgn(R,R^c)\det\mathsf K[:,R^c]$ for all $R$, $\kappa$ independent of $R$. $R=T\otimes\{1,2,3\}$: $\det\mathsf M[R,:]=(\det B_T)^3$, $\det\mathsf K[:,R^c]=\det1_{3n}=1$, $\sgn(R,R^c)=\varepsilon_T^9=\varepsilon_T$:
+\begin{equation}
+\kappa=\varepsilon_T(\det B_T)^3=\sigma_T .
+\end{equation}
+3. Rows of $R_\mu$ after the deleted row $(e,\mu_e)$: $3-\mu_e$ in block $e$, $2$ per later $e'\ne j$, $3$ in block $j$ if $j>e$:
+\begin{equation}
+\sgn(R_\mu,R_\mu^c)=\prod_{e\ne j}(-1)^{\mu_e-1}\,(-1)^{\#\{e<j\}}=\prod_{e\ne j}(-1)^{\mu_e-1}\,(-1)^{j}
+\ \Rightarrow\
+\mathcal E_j=\sigma_T(-1)^j\sum_\mu\prod_{e\ne j}y_{e,\mu_e}\det\mathsf K[:,R_\mu^c].
+\end{equation}
+4. $\mathsf K[:,R_\mu^c]_{(s,\nu),e}=(C_T)_{se}\delta_{\nu\mu_e}$; multilinearity in the columns $e\ne j$:
+\begin{equation}
+\mathcal E_j=\sigma_T(-1)^j\det A^{(\hat\jmath)},\qquad A_{(s,\nu),e}=(C_T)_{se}\,y_{e,\nu}.
+\end{equation}
+5. $t\circ y=BL^{-1}\lambda$ $\Rightarrow$ $\sum_e(C_T)_{se}t_ey_{e,\nu}=0$; $B^{\mathsf T}y=\lambda$ $\Rightarrow$ $y=y^0+C_T^{\mathsf T}Y$, $y^0_T=B_T^{-\mathsf T}\lambda$, $y^0_{\rm cot}=0$, $t$-independent. $\partial_{t_e}$:
+\begin{equation}
+(C_T)_{se}y_{e,\nu}+\sum_{s'}(M_T)_{ss'}J_{(s',\nu),e}=0\ \Rightarrow\ A=-(M_T\otimes1_3)J,\qquad
+\det A^{(\hat\jmath)}=(-1)^{3n}(\det M_T)^3\det J^{(\hat\jmath)} .
+\end{equation}
+6. Cauchy--Binet, $C_T$ totally unimodular, matrix-tree:
+\begin{equation}
+\det M_T=\sum_{T'}\prod_{e\notin T'}t_e=\det L\prod_et_e=U .
+\end{equation}
+1--6: $\mathcal E_j=(-1)^{3n}\sigma_T(-1)^jU^3\det J^{(\hat\jmath)}$, $(-1)^{3n}=(-1)^n$: \eqref{eq:6d-marked}.
+\end{proof}
+
+\begin{lemma}[Gaussian]\label{lem:6d-gauss}
+$f$ a polynomial in $\bar x$:
+\begin{equation}
+\int_{(\CC^3)^N}\prod_vd^6x_v\,e^{-\sum_e|y_e|^2/4t_e+\sum_v\lambda_v\cdot x_v}f(\bar x)=(4\pi)^{3N}(\det L)^{-3}f(\bar x^{\rm cl}),\qquad
+\bar x^{\rm cl}=4L^{-1}\lambda,\quad\bar y^{\rm cl}_e=4t_ey_e .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\sum_e|y_e|^2/t_e=\sum_{v,w}L_{vw}\,x_v\cdot\bar x_w$;
+$-\tfrac14\bar x^{\mathsf T}Lx+\lambda^{\mathsf T}x+\mu^{\mathsf T}\bar x=-\tfrac14(\bar x-4L^{-1}\lambda)^{\mathsf T}L(x-4L^{-1}\mu)+4\mu^{\mathsf T}L^{-1}\lambda$; generating function $(4\pi)^{3N}(\det L)^{-3}e^{4\mu^{\mathsf T}L^{-1}\lambda}$; $\partial_\mu$ at $\mu=0$.
+\end{proof}
+
+\begin{corollary}[facet sum]\label{cor:6d-facets}
+$\Gamma\in R_n$, $n\ge0$, outputs $e^{\lambda_v\cdot x_v}$, input jets $\phi(y)$ (polynomial, $-\partial/\partial z_e^\mu\mapsto y_{e,\mu}$), $\Delta$ the projective simplex of $t$ oriented by $(-1)^j\bigwedge_{e\ne j}dt_e$ on $\{t_j=\min\}$:
+\begin{equation}\label{eq:6d-facets}
+\sum_j\int_{t_j=\varepsilon\le t_e}\Bigl(\bigwedge_v\Omega_v\Bigr)\wedge\bigwedge_{e\ne j}P_{t_e}dt_e\wedge K_{t_j}\;e^{\lambda\cdot x}\phi
+=A_0A_1^n\int_\Delta\phi(y)\,\sigma_T\bigwedge_{s}d^3Y_s,\qquad A_1=\frac{A_0^3}{\pi^3c_\Omega}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:6d-gauss} at $\bar y^{\rm cl}=4t\circ y$: $P_{t_e}\to4k\,t_e^{-3}\iota_{y_e}d^3\bar y_e$, $K_{t_j}\to k\,t_j^{-3}d^3\bar y_j$, $\phi(\bar y/4t)=\phi(y)$; $P$ even:
+$\bigwedge_{e\ne j}P\wedge K=\prod_e t_e^{-3}\,k^E4^{E-1}\,\mathcal E_j\bigwedge_vd^3\bar x_v$;
+$\bigwedge_v\Omega_v\wedge\bigwedge_vd^3\bar x_v=(-1)^{9\binom N2}\prod_v(\Omega_v\wedge d^3\bar x_v)=(-1)^nc_\Omega^N\prod_vd^6x_v$;
+$\prod_et_e^{-3}(\det L)^{-3}=U^{-3}$; Lemma~\ref{lem:6d-marked}:
+\begin{equation}
+k^E4^{E-1}(4\pi)^{3N}c_\Omega^N\,(-1)^nU^{-3}\mathcal E_j=A_0A_1^n\,\sigma_T(-1)^j\det J^{(\hat\jmath)} .
+\end{equation}
+$\bigwedge_{s,\mu}dY_{s,\mu}=\sum_j\det J^{(\hat\jmath)}\bigwedge_{e\ne j}dt_e$ ($3n=E-1$); on $\{t_j=\varepsilon\}$ only the $j$-term. $Y$, $\phi(y)$ homogeneous of degree $0$ in $t$ $\Rightarrow$ $\iota_{t\cdot\partial_t}dY=0$, the integrand is basic; $\partial\{t\ge\varepsilon\}\to\Delta$ radially, degree $1$; $\varepsilon$-independent. $n=0$: $T=\{e_0\}$, $\sigma_T=1$, $\det J^{(\hat0)}=1$, $U=1$, $\Delta=\mathrm{pt}$, value $A_0$.
+\end{proof}
+
+\begin{lemma}[$n=0$ and the common constant]\label{lem:6d-n0}
+$R_0O=f_{abc}\kappa^{cd}\,\mathcal C^a\mathcal C^b\,\partial_LO/\partial\mathcal C^d$ (source order $o,o,s$), $\widehat Q_0:=\tfrac12R_0$ ($\widehat Q_0c=\tfrac12fcc$, Section~\ref{sec:6d}). For every $n\ge0$,
+\begin{equation}\label{eq:6d-common}
+Q^{\rm heat}_n=-A_0\,(8\pi^3A_1)^n\,Q_n,\qquad Q_n\ \text{as in \eqref{eq:6d-all}};\qquad c_\Omega=8,\ A_0=1:\ Q^{\rm heat}_n=-Q_n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:6d-wick}(a),(c),(d) at all $n\ge0$; (b): $\deg v=1$ at $n=0$, $\tfrac16\cdot\tfrac{3!}{2!}=\tfrac12$; $\deg v\in\{2,3\}$ at $n\ge1$, $\tfrac16\cdot6=1$. Factors of $T_\Gamma$:
+\begin{equation}
+\mathrm i^{N}=\mathrm i(-1)^n,\quad(-1)^{\binom N2}=(-1)^n,\quad(-1)^N=-1,\quad\sigma_\Gamma,\quad A_0A_1^n\ \text{(Corollary~\ref{cor:6d-facets})},
+\end{equation}
+each valid at $n=0$; $\sigma_{\Gamma_0}$: word $(o,o,s)X_1$, removals at positions $3,3$, $(-1)^{2+2}=+1$, $(-1)^{0}=1$. Hence
+\begin{equation}
+T_{\Gamma_0}=-\mathrm iA_0\cdot\tfrac12R_0=-A_0\,\mathrm i\widehat Q_0,\qquad
+T_\Gamma=-A_0A_1^n\,\mathrm i\,\sigma_\Gamma\widehat Q_\Gamma\ (n\ge1),
+\end{equation}
+Lemma~\ref{lem:6d-wick}(c) ($|\Aut(\Gamma_0,r)|=1$): \eqref{eq:6d-common}. $c_\Omega=8$, $A_0=1$: $8\pi^3A_1=1$.
+\end{proof}
+\begin{corollary}\label{cor:6d-common}
+$\sum_{a+b=n}Q_aQ_b=A_0^{-2}(8\pi^3A_1)^{-n}\sum_{a+b=n}Q^{\rm heat}_aQ^{\rm heat}_b$. The exact Ward fits at orders $2,3,5$ (Remark~\ref{rem:6d-all-checks}(ii)) are checks of $c_0c_n=c_ac_b$, not inputs.
+\end{corollary}
+
+\begin{lemma}[odd deltas]\label{lem:6d-theta}
+$\delta(\theta,\theta')=\prod_{a=1,2}(\theta_a-\theta'_a)$, $\int d^2\theta\,\theta_1\theta_2=1$, $\theta^\varnothing=1,\theta^1,\theta^2,\theta^{12}=\theta_1\theta_2$, $\partial_\varnothing=1,\partial_1,\partial_2,\partial_{12}=\partial_2\partial_1$ (left):
+\begin{equation}
+\int d^2\theta'\,\delta(\theta,\theta')F(\theta')=F(\theta),\qquad
+\delta(\theta_w,\theta_v)=\sum_\alpha\theta_v^\alpha\,\bigl(\partial^{\theta_r}_\alpha\delta(\theta_w,\theta_r)\bigr)\big|_{\theta_r=0}.
+\end{equation}
+For a composite graph $G$ and a vertex set $S\ni r$: the $\theta$-factor of $G$ equals the outer $\theta$-factor of $G/S$ composed with the inner one of $S$, the outer edge $(w,v)$, $v\in S\setminus r$, acting on the component $\theta_v^\alpha$ of the inner output letter $\mathcal C(x_v,\theta_v)$ by $\partial_\alpha^{\theta_r}\delta(\theta_w,\theta_r)|_{\theta_r=0}$. Same for $S\not\ni r$.
+\end{lemma}
+\begin{proof}
+Translation invariance of $d^2\theta'$, $\int d^2\theta'\,\theta'_1\theta'_2F(\theta')=F(0)$; Taylor expansion in $\theta_v$ with left derivatives. The two contractions are the same linear substitution of the letter $\mathcal C(x_v,\theta_v)$.
+\end{proof}
+
+\begin{lemma}[faces]\label{lem:6d-faces}
+$G$ a composite graph ($N=2n+2$ interaction vertices, root, $3n+2$ edges), $S$ a vertex set, $t_e=\delta s_e$ ($e\in I_S$), $\delta\to0$:
+\begin{equation}
+y^G_e\to y^{G/S}_e\ (e\notin I_S),\qquad y^G_e\to y^S_e\bigl[s;\lambda^S\bigr]\ (e\in I_S),\qquad
+\lambda^S_v=\lambda_v+\sum_{e\notin I_S,\,e\ni v}\pm y^{G/S}_e .
+\end{equation}
+The face term is nonzero only if $3b_1(S)=|I_S|-1\Leftrightarrow2|I_S|=3|S|-4$, and then equals $T_{G/S}\circ\bigl(T_S\big|_{H(\bar\partial)}\bigr)$: no $\bar\partial$-jets and no form-valued letters of the inner output enter.
+\end{lemma}
+\begin{proof}
+$\delta\to0$: $S$ equipotential (grounded if $r\in S$), currents outside $I_S$ those of $G/S$; inside, Kirchhoff on $S$ with injected currents. $T\supset$ a spanning tree of $S$: $\bigwedge_c d^3y_c=(\text{outer})\wedge(\text{inner in }s)$. Inner degree $3b_1(S)$ against $\dim=|I_S|-1$: $>$ excluded by Lemma~\ref{lem:6d-subgraph} on $G$; $<$ zero; $=$ is \eqref{eq:6d-subgraph} with equality ($b_1(S)=|I_S|-|S|+1$). After Lemma~\ref{lem:6d-gauss} the integrand depends on $\bar x$ only through $\bar x^{\rm cl}$: the inner kernel is a polynomial in the holomorphic sources $\lambda^S$, the outer currents entering as holomorphic momenta of the contracted letters, i.e.\ holomorphic jets.
+\end{proof}
+
+\begin{lemma}[quadratic identity]\label{lem:6d-quadratic}
+For $n\ge0$, $N=2n+2$,
+\begin{equation}\label{eq:6d-quadratic}
+0=\sum_{r=1}^{N-1}\frac1{N!}\binom Nr\{I^{N-r},\{I^r,O\}\}-\sum_{k=2}^N\frac1{N!}\binom Nk\{I^{N-k},\{I^k\},O\}
+=\sum_{a+b=n}Q^{\rm heat}_aQ^{\rm heat}_bO .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each labelled connected $G$ on $\{1,\dots,N\}\cup\{r\}$ without self-loop, $\Phi=\bigwedge_v\Omega_v\otimes$(holomorphic polynomial in $x_v$)$\cdot\chi$, $\chi\equiv1$ near the diagonals (the boundary operators are local): \cite[Thm.~7]{Wang} at $d=3$,
+\begin{equation}
+\sum_{\Gamma'\in{\rm Laman}(G)}(-1)^{4\sigma(\Gamma',G/\Gamma')}\,O_{\Gamma'}\circ O_{G\setminus\Gamma'}(\Phi)=0,\qquad
+{\rm Laman}:\ 3|\Gamma'_0|\ge2|\Gamma'_1|+4\ \forall\text{ subgraphs},\ 3|\Gamma'_0|=2|\Gamma'_1|+4 .
+\end{equation}
+Dictionary: $O_{\Gamma'}$ $=$ heat-marked graph term of \eqref{eq:6d-Qheat} (\cite[Prop.~9]{Wang}: $\bar\partial W$ is the Schwinger boundary integral $=\sum_j$ heat marks); Laman $=$ Lemma~\ref{lem:6d-subgraph} with equality; $\Gamma'$ not vertex-induced $\Rightarrow$ $G/\Gamma'$ has a self-loop $\Rightarrow$ $\delta(\theta,\theta)=0$; $\theta$-factor: Lemma~\ref{lem:6d-theta}; projection: Lemma~\ref{lem:6d-faces}. $T_{\pi G}=T_G$ (Lemma~\ref{lem:6d-wick}(c), also for $G$): labels of $S\setminus r$ first; odd factors outside the ordered Wick words are the $N$ volumes $\Omega_v$ and the two heat forms; their reordering sign depends only on $|S\setminus r|$, $N-|S\setminus r|$ mod $2$. Counting, $|S\setminus r|=m$:
+\begin{equation}
+\begin{gathered}
+(G,S)\ \leftrightarrow\ \bigl(\text{label set of }S\setminus r\bigr)\times(\text{inner labelled})\times(\text{outer labelled})\times(\text{attachments}),\\
+\frac1{N!}\binom Nm=\frac1{m!\,(N-m)!}.
+\end{gathered}
+\end{equation}
+$S\ni r$: $|I_S|=(3m-1)/2$, $m$ odd, $m=2b+1$, $N-m=2a+1$, one sign: $\sum_{a+b=n}Q^{\rm heat}_aQ^{\rm heat}_bO$. $S\not\ni r$, $|S|=k$: $|I_S|=(3k-4)/2$; $k$ odd: no term; $k=2$: $\{I,I\}\propto f_{e[ab}f^e{}_{c]d}=0$ after the sum over slots and labelled $G$; $k\ge4$ even: $b_1(S)=(k-2)/2\ge1$, a cycle avoiding $r$, $0$ (Lemma~\ref{lem:6d-graphs}).
+\end{proof}
+
+\begin{theorem}[$Q^2=0$ on $\CC^{3|2}$ at every order]\label{thm:6d-all}
+For every finite-dimensional complex Lie algebra with nondegenerate invariant form, every polynomial $\mathcal O$ in the holomorphic jets of $c,g_1,g_2,b$ and every $n\ge0$,
+\begin{equation}\label{eq:6d-all}
+\sum_{a+b=n}Q_aQ_b\,\mathcal O=0,\qquad
+Q_n=\frac{\mathrm i}{(8\pi^3)^n}\sum_{\Gamma\in R_n}\frac{\sigma_\Gamma}{|\Aut(\Gamma,r)|}\,\widehat Q_\Gamma,\quad Q_0=\mathrm i\widehat Q_0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:6d-n0}, Corollary~\ref{cor:6d-common}, Lemma~\ref{lem:6d-quadratic}. Jets: Corollary~\ref{cor:6d-facets}.
+\end{proof}
+
+\begin{remark}[checks]\label{rem:6d-all-checks}
+(i) $\sigma_\Gamma$ constant on every labelled representative: all $\sum_\Gamma N!/|\Aut|=3,120,13230,2903040$ labelled graphs at $n=1,\dots,4$, $200$ random labellings per class at $n=5,6,7$ ($49,180,694$ classes), random slot orders, label-induced edge order and orientation, random contraction order, vertex volumes $\Omega_v$ in the word; $|\Aut(\Gamma,r)|$ from orbit size ($n\le4$) and VF2 ($n\le7$); $\sum_\Gamma1/|\Aut|=\frac12,1,\frac{21}8,8,\frac{429}{16},96,\frac{46189}{128}$. (ii) $\kappa_\Gamma=\sigma_\Gamma/|\Aut(\Gamma,r)|$ equals the eight independently fitted weights ($n\le3$), the $49$ stored five-loop weights and the unique mod-$p$ solution of the $55$ order-five equations (rank $49$, augmented rank $49$). (iii) \eqref{eq:6d-marked} at all $784$ heat marks through $n=5$ and all $3420$ heat marks and $10080$ source-to-spoke coefficients at $n=6$ ($180$ graphs), with $\sum_{\rm spokes}y=1$ and the series--parallel currents equal to the grounded solve. \ghkey{sixd-allorders}{all-order replay}.
+(iv) Independent replay: \texttt{verify\_enum\_rooted.py} ($R_n$ from the definitions, every vertex subset: classes $1,2,5,15,49,180$, $\sum1/|\Aut|=\frac12,1,\frac{21}8,8,\frac{429}{16},96$, $n\le6$); \texttt{verify\_marked.py} (\eqref{eq:6d-marked} at all $4467$ heat marks, $n\le6$, random labelling, orientation, edge order and spanning tree; exact Grassmann expansion $n\le3$, $\iota_y\mathrm{vol}=(u\cdot dy)\wedge(w\cdot dy)$, $u\times w=y$, modulo $2^{61}-1$, $n\le6$; without $(-1)^j$ every graph fails).
+\end{remark}
+
+\subsubsection*{All orders on \texorpdfstring{$\CC^{4|1}$}{C(4|1)}}
+
+$\g\otimes\Lambda[\theta]$, $\mathcal C=c+\theta\gamma$ odd, $P_\varepsilon=P^{\rm bos}_\varepsilon(\theta-\theta')$ with $P^{\rm bos}$ a $(0,3)$-form: even; $K_\varepsilon$ odd; $\Omega_v$ even. Form degree $3(|I|-1)+4=4s$: $s=3n+1$, $|I|=4n+1$. Lemma~\ref{lem:6d-graphs} with $3|I_S|\le4|V_S|-5$; Lemma~\ref{lem:6d-wick} (a)--(c) verbatim.
+
+\begin{theorem}\label{thm:8d-all}
+For every finite-dimensional complex Lie algebra with nondegenerate invariant form, every polynomial $\mathcal O$ in the holomorphic jets of $c,\gamma$ and every $n\ge0$: $\sum_{a+b=n}Q^{\rm heat}_aQ^{\rm heat}_b\mathcal O=0$, and
+\begin{equation}\label{eq:8d-all}
+Q^{\rm heat}_n=c^{(8)}_n\sum_{\Gamma\in R^{(8)}_n}\frac{1}{|\Aut(\Gamma,r)|}\,\widehat Q^{(8)}_\Gamma,\qquad c^{(8)}_n\ \text{independent of }\Gamma,
+\end{equation}
+$\widehat Q^{(8)}_\Gamma$ the ordered Wick contraction of the listed representative (Koszul sign included) against $I_\Gamma=(-1)^{n(n+1)/2}K_\Gamma$. In the normalization of \eqref{eq:8d-kappa}: $c^{(8)}_n/|c^{(8)}_n|=\epsilon_n$, $(\epsilon_1,\epsilon_2,\epsilon_3)=(+,-,-)$.
+\end{theorem}
+\begin{proof}
+As Theorem~\ref{thm:6d-all}: odd-delta cycle vanishing, Jacobi, quadratic identity with $N=3n+2$, $\{I^r,\mathcal O\}=0$ unless $r\equiv1\ (3)$; $\frac1{N!}\binom N{3b+1}=\frac1{(3a+1)!(3b+1)!}$. Weights: Lemma~\ref{lem:6d-wick} (a)--(c); the sign of $T_\Gamma/\widehat Q^{(8)}_\Gamma$ is the product of $n$-dependent factors only. $\epsilon_{1,2,3}$: the exact systems of \eqref{eq:8d-kappa}.
+\end{proof}
 
 \subsection{The odd cotangent theory on \texorpdfstring{$\CC^4$}{C4}}\label{sec:8d}
 $\g\otimes\Lambda[\theta]$, one odd coordinate, fields $c,\gamma$; the diagonal kernel $\int d\theta'(\theta'-\theta)F(\theta')=F(\theta)$ kills every internal cycle, so the bulk terms reduce to Jacobi. The weights: pentagon $\frac12$; order two $(-\frac12,-1,-\frac16)$ (determinant $423428702054177/32400$); order three, in the original graph order,
