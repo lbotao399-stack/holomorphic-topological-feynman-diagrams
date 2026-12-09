@@ -1,16 +1,15 @@
-\subsection{The quantum-line distinction and the Yang--Baxter defect}
+\subsection{The original quantum-line coupling and the Yang--Baxter defect}
 
-The matrix $R$ in Remark~\ref{rem:fusion} is the quantum crossing
-characterized by Yang--Baxter and determinant fusion. It is not the
-ordinary exponential $R_{\mathrm{bare}}$ merely because their full
-traces agree. Comparing the two complete matrices gives
+The ordinary exponential and the quantum crossing have the same full
+cubic trace. Their complete matrices differ by
 \begin{equation}\label{eq:quantum-line-residual}
 \boxed{z^3[\hbar^3](R-R_{\mathrm{bare}})
 =\left(\frac{N^2}{36}+\frac{N^2}{12\pi^2}+\frac16\right)c.}
 \end{equation}
-The trace of $c$ is zero, so Proposition~\ref{prop:cubic} could not
-detect this difference. The original ordinary graph sum is now fixed
-independently, rather than reconstructed from a fusion constraint.
+The trace of $c$ is zero, so Proposition~\ref{prop:cubic} does not
+detect this difference. The original Ward calculation below derives
+the required quantum-line coupling and evaluates its crossing graph.
+The comparison with Remark~\ref{rem:fusion} is then a check.
 
 The distinction has a direct gauge-theoretic meaning.
 Classical representation lines can require new couplings to
@@ -54,17 +53,113 @@ The common scalar factors equal one at order zero and do not change
 the first nonzero difference.
 \end{proof}
 
-A linear order-$\hbar^2$ coupling to $\partial_z^2A$ on either line
-can already contribute at the required order, because
+\begin{theorem}[The defining quantum line in the span prescription]\st{P+C}
+\label{thm:quantum-line-coupling}
+Use the trace pairing of $\mathfrak{sl}_N$, the full form propagator
+of \cite[(4.5)]{CWY1}, and the span cutoff
+$p_{\max}-p_{\min}\ge\epsilon>0$ on ordered line points.
+Restrict bulk Schwinger parameters first to compact positive
+intervals, remove those cutoffs at fixed $\epsilon$, and then take
+the local line limit. Set the first-derivative coupling to zero,
+fixing the constant spectral translation. The defining quantum
+connection through order $\hbar^2$ is
+\begin{equation}\label{eq:quantum-line-connection}
+\boxed{A+\hbar^2\left(\frac{N^2}{144}
++\frac{N^2}{48\pi^2}+\frac1{24}\right)\partial_z^2A.}
+\end{equation}
+It cancels the complete original two-loop local Ward variation.
+Its single-exchange insertion supplies exactly
+\eqref{eq:quantum-line-residual}. The resulting full cubic coefficient is
+\begin{align}\label{eq:quantum-cubic-complete}
+z^3[\hbar^3]R={}&
+\left(\frac{N^2\theta^2}{4\pi^2}-\frac\theta\pi
++\frac12+\frac1{2N^2}\right)P\notag\\
+&+\left(-\frac{N\theta^2}{4\pi^2}
++\frac{N\theta}{2\pi}+\frac\theta{2\pi N}
+-\frac N6-\frac2{3N}-\frac1{6N^3}\right)I.
+\end{align}
+In the framed coordinate of Corollary~\ref{cor:bare-ybe},
+the full ratio is $B/A=\hbar/u\pmod{\hbar^4}$, and the
+three-line Yang--Baxter difference vanishes through order $\hbar^4$.
+\end{theorem}
+\begin{proof}
+Scaling, holomorphic rotation and the Ward cocycle equation reduce
+the two-loop local bilinear to one holomorphic derivative on each
+external input. Evaluate it on $c=z t_a$ and
+$A=z\delta(x)\,dx\,t_b$, as in \cite[Section~8.5.4]{CWY1}.
+Retain all six ordered colors of the three-vertex chain.
+The three reflected scalar pairs in Appendix~E of that reference
+have, separately, the values
+\begin{equation}\label{eq:quantum-line-three-scalars}
+\frac1{36}+\frac1{12\pi^2},\qquad
+\frac1{36}-\frac1{24\pi^2},\qquad
+\frac1{36}-\frac1{24\pi^2}.
+\end{equation}
+The first is the domain with the central bulk attachment at the
+middle line point. The sum is $1/12$. Each individual ordered
+color receives half its reflected-pair scalar: the factor two in
+\cite[(8.33)--(8.34)]{CWY1} counts the reflected domains.
+Section~\ref{S:supp:quantum-line} gives both the Feynman-parameter
+and radial evaluations, without determining a scalar from fusion.
+
+The two middle colors sum to $(N^2+2)[t_a,t_b]$ and each
+outer pair sums to $2[t_a,t_b]$. Their full weighted coefficient is
+\begin{equation}\label{eq:quantum-line-Ward-coefficient}
+\frac{N^2+2}{2}\left(\frac1{36}+\frac1{12\pi^2}\right)
++2\left(\frac1{36}-\frac1{24\pi^2}\right)
+=\frac{N^2}{72}+\frac{N^2}{24\pi^2}+\frac1{12}.
+\end{equation}
+The four outer color words individually contain trace terms; the
+reflected pairing cancels them. They have been retained before
+taking the sum.
+
+This is the entire variation in the stated prescription. The
+regulated adjacent-point faces vanish because each outer
+convolution is a scalar multiple of $x\,dy-y\,dx$, whose wedge
+with the coincident full propagator is zero. A same-line pair and
+a parallel pair also vanish as complete forms. The triangle
+vanishes only after its gauge and both ghost sectors are included.
+The remaining four-cycle types have zero full Gaussian moment at
+every positive Schwinger parameter; the proof retains both
+endpoint orders and every external placement. The five-vertex
+graphs have a degree-twelve internal form in twelve relative
+partial differentials with a common nonzero kernel, hence zero.
+The complete contact and graph exhaustion appears in
+Section~\ref{S:supp:quantum-line}.
+
+For $\delta A=dc+[A,c]$, a coupling
+$A+\hbar^2\gamma\partial_z^2A$, with its matching endpoint
+ghost, changes the classical Ward variation by
+\begin{align}
+\hbar^2\gamma\{\partial_z^2[A,c]
+-[\partial_z^2A,c]-[A,\partial_z^2c]\}
+&=-2\hbar^2\gamma[\partial_zc,\partial_zA].
+\end{align}
+Cancellation of \eqref{eq:quantum-line-Ward-coefficient} gives
+\eqref{eq:quantum-line-connection}. The two possible insertions
+in the original exchange satisfy
 \begin{equation}
 \partial_{z_1}^2\frac1{z_1-z_2}
 +\partial_{z_2}^2\frac1{z_1-z_2}
 =\frac4{(z_1-z_2)^3}.
 \end{equation}
-If identical corrections of this form supply
-\eqref{eq:quantum-line-residual}, each line's coefficient would be
-$\hbar^2(N^2/144+N^2/(48\pi^2)+1/24)$.
-This is a necessary matching value, not an independent original
-gauge-variation calculation. Deriving the prescribed quantum-line
-couplings is the remaining physical gate; no ordinary bulk graph or
-normalization is adjusted to impose the match.
+Multiplying by $\gamma c$ yields the residual
+\eqref{eq:quantum-line-residual}; adding it to
+\eqref{eq:bare-cubic} gives \eqref{eq:quantum-cubic-complete}.
+The lower coefficients are unchanged. Dividing the complete $P$
+coefficient by the complete $I$ coefficient and using
+$z=u+N\theta\hbar/(2\pi)$ gives the asserted ratio.
+The full six-element permutation algebra then gives zero at each
+order through four. An unknown fourth-order two-line matrix occurs
+linearly and identically on both sides at that order. Omitting
+\eqref{eq:quantum-line-connection} recovers precisely
+\eqref{eq:bare-ybe-defect}.
+\end{proof}
+
+The finite derivative coefficient depends on the specified line
+prescription. In particular, replacing all six ordered colors by
+their average, as permitted modulo counterterms in
+\cite[Section~8.4.1]{CWY1}, changes its finite commutator term.
+The calculation fixes the original ordered prescription and its
+first-derivative translation. Higher quantum couplings, crossings
+from fourth order onward and other defect families remain open.

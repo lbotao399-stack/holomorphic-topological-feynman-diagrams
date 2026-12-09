@@ -227,6 +227,8 @@ $\Delta Q_0C_j=-Q_0\Delta C_j=Q_0^2C_{j-1}=0$ and $a(Q_0C_j)=j\ge1$, so Proposit
 \paragraph{Checks \st{C}.} Exact rational arithmetic:
 Lemma~\ref{lem:JM}(i) every order, $n\le6$, $t\in[-1,n]$; $p_r(J)=0$, $r\le5$; central characters $\prod(t\pm c)$ against Murnaghan--Nakayama, $n\le6$; Weingarten $G^+(N)\mathrm{Wg}(N)=1$, $G^-(N)\varepsilon\mathrm{Wg}(N)=1$, $n\le5$, $N\in[n,n+2]$; Gram ranks $=\sum_{\ell\le N}f^2$; Lemma~\ref{lem:Dd} squares and Lemma~\ref{lem:conj} on all $3^n$ mark patterns, $n\le6$, $k\in\{n,n+2\}$; \eqref{eq:term} by the averaged homotopy ($n\le6$, $N\le3$, $k\in\{n,n+1\}$) and along every one of the $n!$ single-row orders ($n\le5$); Lemma~\ref{lem:reg} by explicit divisibility by $(\det m)^{|Y|-N}$ in $\Z[m_{ab}]$ for $(k,N,n)\in\{(2,1,2),(3,1,3),(3,2,3),(3,1,2)\}$ (non-regular control detected) [\texttt{diagram\_checks.py}]. Gram entries ($30651$) and ranks, $N\le2$, $n\le5$ and $N=3$, $n\le4$. Lemma~\ref{lem:Dd} and polarized $Q_0$ against the native \texttt{bg\_complex\_k} differential, $4788$ operator identities, $(k,N)\in\{(1,1),(1,2),(1,3),(2,1),(2,2),(2,3),(3,1)\}$, all $S_3$ slot permutations and mark patterns with $\#y\le N$; minor primitive $\Delta\,\Pi=\mathrm{Alt}_{N+1}$, same $(k,N)$; Lemma~\ref{lem:vac} for $k\le3$, $N\le3$, $(k,N)\ne(3,3)$; complete lifts $\Delta C_{j+1}=-Q_0C_j$, $Q_0C_{\rm last}=0$, residual $0$: six $N=1$ seeds up to $\tr(\beta_2\beta_1^2)$ at $k=6$ (columns $1,528,4242,6073$), the rank identities $\mathrm{Alt}_3(\beta_1,\gamma_1,\gamma_2)$ at $(k,N)=(6,2)$ and $\mathrm{Alt}_4(\beta_1,\gamma_1,\gamma_2,\gamma_3)$ at $(7,3)$; control: $\tr(\beta_2\beta_1^2)$ at $N=2$ (no rank-$2$ cycle) gives $t(Q_0C_0)\ne0$ [\texttt{native\_checks.py}].
 
+\input{sections/one_flavour_supplement}
+
 \section{Curvature coupling: frames and controls}\label{supp:curv}
 
 Source: \ghkey{curv}{\cert{sugra-11d-qme/curvature-coupling/README.md}}; data \ghkey{curv-checks}{\cert{checks.json}}.
@@ -338,7 +340,7 @@ Even relative permutations: $\Tr(c^3)=-2(N^2-1)/N$; an odd ordering exchanges tw
 
 \section{Determinant fusion}\label{supp:fusion}
 
-Source: \ghkey{cs-fusion}{\cert{4d-cs-crossing/fusion.md}}. Status \st{D}: uses the quantum-line assumption, the framed spectral shift and the determinant vertex of \cite{CWY2}. This is a calculation of the quantum crossing $R$, not an evaluation of the ordinary exponential $R_{\mathrm{bare}}$; their full cubic difference is \eqref{eq:quantum-line-residual}.
+Source: \ghkey{cs-fusion}{\cert{4d-cs-crossing/fusion.md}}. Status \st{D}: uses the quantum-line assumption, the framed spectral shift and the determinant vertex of \cite{CWY2}. This is a calculation of the quantum crossing $R$, not an evaluation of the ordinary exponential $R_{\mathrm{bare}}$; their full cubic difference is \eqref{eq:quantum-line-residual}, independently derived from the Ward integrals in Theorem~\ref{thm:quantum-line-coupling}. The all-order fusion statement retains its stated assumptions.
 
 For the defining $\mathfrak{sl}_N$ line the alternating tensor on $N$ copies of $V$ couples to the trivial line; its crossing acts as the identity. In the determinant product the $j$-th auxiliary line, $0\le j<N$, has argument $u+j\hbar$; adjacent arguments differ by $-\hbar$ and their crossing with its scalar factor removed is $I-P$. By Yang--Baxter the antisymmetrization of the outputs kills an input symmetric in an adjacent pair (insert $(I-P)/2$ on that output pair, commute it across, move $I-P$ to the inputs); the product factors through $\wedge^NV$ and acts on the remaining $V$ by a scalar. With $E_{ik}$ the matrix units, the block with scalar factor removed, input $i$ and output $k$ is $\delta^k{}_iI+\hbar E_{ik}/(u+j\hbar)$. Contracting outputs with the alternating tensor, inputs $0,\dots,N-1$, acting on the last basis vector: the last block kills it unless its output is $N-1$, forcing all preceding outputs equal to inputs; the resulting determinant contraction is $1+\hbar/[u+(N-1)\hbar]$. Restoring scalars,
 \begin{equation}
@@ -347,6 +349,8 @@ For the defining $\mathfrak{sl}_N$ line the alternating tensor on $N$ copies of 
 The first determines each coefficient of $\log A$ from lower orders (diagonal coefficient $N$). With $x=\hbar/u$ the logarithm of the second has right side $-\log(1-x^2/(1+Nx)^2)$; matching $x^2,x^3,x^4$ gives $[x]\log A=-1/N$, $[x^2]\log A=1/2$, $[x^3]\log A=-(N^2+1)/(6N)$. Adding $\log(I+xP)$ gives the conditional quantum crossing of Remark~\ref{rem:fusion}. Replay: \ghkey{cs-fusion-py}{\cert{fusion.py}} ($5558$ integer matrix columns at ranks $2$--$5$; scalar determinant and unitarity through order $14$ at ranks $2$--$9$; $96$ framed cubic channels; matrix-unit colours of all cubic chambers at ranks $2$--$6$; both endpoint ladders through order six).
 
 %======================================================================
+\input{sections/quantum_line_supplement}
+
 \section{The three-line cubic vertex}\label{supp:three}
 
 Source: \ghkey{wc}{\cert{line-defects/wilson-cubic/README.md}}.

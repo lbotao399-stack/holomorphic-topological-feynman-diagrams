@@ -1,25 +1,13 @@
 {
   "date": "2026-12-09",
-  "source_commit": "7f0118cf6d4a30dffc396972bbde41ba34cf0b69",
-  "change": "Repository evidence hyperlink targets only; all page text and rendered pixels compared with the reviewed PDF pair.",
-  "method": "PyMuPDF text extraction and RGB page rendering at 72 dpi; exact byte comparisons on every page.",
-  "artifacts": {
-    "main": {
-      "pages": 35,
-      "previous_sha256": "510263c66378b96d4d4fd76befbfb2c59474de9890821877af7367b1626eaf69",
-      "sha256": "679afa1f028c37f0e616b3b32e16995b0aee656de2f3b95abd020148380b2168",
-      "equal_text_pages": 35,
-      "equal_rendered_pages": 35
-    },
-    "supplement": {
-      "pages": 16,
-      "previous_sha256": "ad801abc747d774ffadada222fe6b1df3a1f68b85600e1832b327c5ffe23d8f8",
-      "sha256": "55f828e47a11657c531310a59ecf647f7fed62605238ad19c62e4548eaceb90a",
-      "equal_text_pages": 16,
-      "equal_rendered_pages": 16
-    }
+  "pinned_source_commit": "ac00010d1c08cc81faa20b59c215b131e59d9cc9",
+  "unique_targets": 70,
+  "link_counts": {
+    "main": 77,
+    "supplement": 24
   },
-  "verified_repository_targets": [
+  "all_targets_present_in_pinned_commit": true,
+  "targets": [
     "code/holography/bg_complex.py",
     "explore/iib-bcov/developments_2026_11/REPORT.md",
     "explore/line-defects/4d-cs-crossing/README.md",
@@ -51,6 +39,9 @@
     "explore/twisted-holography-N4/curved-linking/README.md",
     "explore/twisted-holography-N4/curved-linking/check.py",
     "explore/twisted-holography-N4/developments_2026_11/REPORT.md",
+    "explore/twisted-holography-N4/finiteN_k2/determinant-sector/all_partitions.md",
+    "explore/twisted-holography-N4/finiteN_k2/determinant-sector/all_partitions_check.py",
+    "explore/twisted-holography-N4/finiteN_k2/determinant-sector/rectangles.md",
     "explore/twisted-holography-N4/finiteN_k2/stable-lift/matrix_check.py",
     "explore/twisted-holography-N4/finiteN_k2/stable-lift/primary.py",
     "explore/twisted-holography-N4/finiteN_k2/stable-lift/products.py",
@@ -87,5 +78,10 @@
     "notes/twisted-sugra-bulk-tests/checks/compact_momentum_rank.py",
     "notes/twisted-sugra-bulk-tests/checks/cross_sector_checks.py",
     "notes/twisted-sugra-bulk-tests/compact_momenta.md"
-  ]
+  ],
+  "pdf_sha256": {
+    "main.pdf": "e59d5e13406d282d88ab838be6df8241c449b1c7f482ebc8387bf57692394d97",
+    "supplement.pdf": "8764dae5f92ca376a472575673a8b91ea9f7c95bc8e61df1db2071a267f97204"
+  },
+  "scope": "This revision changes the mathematical text and pagination. Its rendering is checked in render-check.json; no pixel-equality claim to the previous revision is made."
 }

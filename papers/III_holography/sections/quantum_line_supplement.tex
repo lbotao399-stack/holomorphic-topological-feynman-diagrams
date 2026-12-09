@@ -1,0 +1,391 @@
+\section{The original two-loop quantum Wilson coupling}
+\label{supp:quantum-line}
+
+This section derives Theorem~\ref{thm:quantum-line-coupling} from
+the original gauge variation. The bulk vertex is $i/(2\pi)$ and
+the propagator is
+\begin{equation}\label{eq:quantum-line-full-propagator}
+\frac{x\,dy\wedge d\bar z+y\,d\bar z\wedge dx
++2\bar z\,dx\wedge dy}
+{2\pi(x^2+y^2+|z|^2)^2},
+\end{equation}
+with the orientation of \cite[(4.5), (8.26), (8.34)]{CWY1}.
+Its complete form includes the gauge and ghost contractions.
+Use the span cutoff $p_{\max}-p_{\min}\ge\epsilon>0$ and
+first restrict all positive bulk Schwinger parameters to compact
+intervals. Remove those intervals at fixed $\epsilon$, then take
+the local line limit. The coefficient of $\hbar\partial_zA$
+is zero, fixing the constant spectral translation.
+
+\subsection{Boundary normalization and three distinct scalar integrals}
+
+The Ward cocycle has one holomorphic derivative on each external
+input. Scaling and holomorphic rotation exclude other derivative
+types; equivariance and the cocycle equation kill a term with one
+degree-zero holomorphic input, since
+$[\mathfrak g,\mathfrak g]=\mathfrak g$.
+Thus the test $c=zt_a$, $A=z\delta(x)\,dx\,t_b$ retains its
+whole color operator. The surviving tree has three bulk vertices,
+one line attachment at each vertex, and the external inputs at
+the two ends. Its automorphism factor $1/2$ is canceled by the
+two choices of external gauge variation, exactly as in
+\cite[(8.31)--(8.32)]{CWY1}. The six line orderings form three
+reflected pairs. The factor two in that reference's
+equations~(8.33)--(8.34) counts each pair, so each of its two
+distinct color words receives half the printed scalar.
+
+Integrate the common translation against $\delta(x)$ and put
+the outer line points at $0,\epsilon$. The middle point is
+$p\in[0,\epsilon]$. The complete outer convolutions are
+\begin{align}
+\int P(0,v_1)\wedge z_1dz_1\wedge P(v_1,v)
+&=\frac1i\frac{x\,dy-y\,dx}{x^2+y^2+|z|^2},\label{eq:quantum-left-convolution}\\
+\int P(v,v_3)\wedge z_3dz_3\wedge P(v_3,\epsilon)
+&=-\frac1i\frac{(x-\epsilon)\,dy-y\,dx}
+{(x-\epsilon)^2+y^2+|z|^2}.
+\end{align}
+Substitution into the original central propagator, with
+$dz\wedge d\bar z=-2i\,d\Re z\,d\Im z$, gives the positive
+middle-attachment scalar
+\begin{equation}\label{eq:quantum-original-positive-integral}
+\frac1{4\pi^4}\int_0^\epsilon dp\int_{\R^4}
+\frac{\epsilon y^2\,dx\,dy\,d\Re z\,d\Im z}
+{(x^2+y^2+|z|^2)
+ ((x-p)^2+y^2+|z|^2)^2
+ ((x-\epsilon)^2+y^2+|z|^2)}.
+\end{equation}
+The other two scalars have the squared denominator at $0$ or
+$\epsilon$. Numerator, measure and denominator have scaling
+degrees $3,5,8$, so each value is independent of $\epsilon$.
+Set $\epsilon=1$ for the computation.
+
+Feynman parameters $\alpha,\beta,\gamma>0$ with
+$\alpha+\beta+\gamma=1$ correspond to $0,p,1$.
+The original normalization follows from
+\begin{equation}
+\frac{\Gamma(4)}{\Gamma(1)\Gamma(2)\Gamma(1)}=6,
+\qquad
+\int_{\R^4}\frac{y^2\,d^4x}{(x^2+\Delta)^4}
+=\frac{\pi^2}{12\Delta}.
+\end{equation}
+The middle scalar is therefore
+\begin{equation}
+\frac1{8\pi^2}\int_0^1dp
+\int_{\alpha+\beta+\gamma=1}
+\frac{\beta\,d\alpha\,d\beta}
+{\alpha\beta p^2+\alpha\gamma+\beta\gamma(1-p)^2}.
+\end{equation}
+For the two outer scalars replace the numerator by $\alpha$ or
+$\gamma$. With $\alpha=ts$, $\gamma=t(1-s)$,
+$\beta=1-t$, the Jacobian is $t$ and the denominator is
+$t\{s(1-s)+(1-t)(p-1+s)^2\}$.
+Integrate $p$, put $s=\sin^2\phi$ and $1-t=a^2$. The result is
+\begin{equation}
+\frac1{\pi^2}\int_0^1 a^2da
+\int_0^{\pi/2}\arctan(a\tan\phi)\,d\phi.
+\end{equation}
+The inner derivative and endpoint are
+\begin{equation}
+\int_0^{\pi/2}\frac{\tan\phi}{1+a^2\tan^2\phi}\,d\phi
+=-\frac{\log a}{1-a^2},\qquad
+\int_0^{\pi/2}\arctan(\tan\phi)\,d\phi=\frac{\pi^2}{8}.
+\end{equation}
+An integration by parts gives
+\begin{align}
+\frac1{3\pi^2}\left\{\frac{\pi^2}{8}
++\int_0^1\frac{a^3\log a}{1-a^2}\,da\right\}
+&=\frac1{3\pi^2}\left\{\frac{\pi^2}{8}
++\frac14-\frac{\pi^2}{24}\right\}\notag\\
+&=\frac1{36}+\frac1{12\pi^2}.
+\end{align}
+For the sum of all three scalars the numerator is one, replacing
+$a^2$ by one. Its value is
+\begin{equation}
+\frac1{\pi^2}\left\{\frac{\pi^2}{8}
++\int_0^1\frac{a\log a}{1-a^2}\,da\right\}
+=\frac1{\pi^2}\left(\frac{\pi^2}{8}-\frac{\pi^2}{24}\right)
+=\frac1{12}.
+\end{equation}
+Reflection exchanges the two outer scalars, hence each equals
+$1/36-1/(24\pi^2)$. All original integrands are positive and
+the resulting integrals finite. Tonelli's theorem applies to
+these parameter changes; the portions where $p$ tends to either
+endpoint have integral tending to zero, without an extra corner
+measure.
+
+\subsection{Independent radial evaluation}
+
+For positive $a,b,c$, direct partial fractions give
+\begin{align}
+\int_0^\infty\frac{r^4\,dr}
+{(r^2+a^2)(r^2+b^2)(r^2+c^2)}
+&=\frac{\pi(ab+ac+bc)}{2(a+b)(a+c)(b+c)},\\
+\int_0^\infty\frac{r^4\,dr}
+{(r^2+a^2)(r^2+b^2)^2(r^2+c^2)}
+&=\frac\pi4\frac{b(a+c)+2ac}
+{(a+c)(a+b)^2(b+c)^2}.
+\end{align}
+The second identity also follows by applying
+$-(2b)^{-1}\partial_b$ to the first. Integrate the angular
+variables in $(y,\Re z,\Im z)$ and take
+$a=|x|$, $b=|x-p|$, $c=|x-1|$.
+Reflection pairs the four regions cut by $0,p,1$. The required
+rational integrals are
+\begin{align}
+\int_0^1dx\int_0^xdp\,
+\frac{3x-p-2x^2}{(2x-p)^2(1-p)^2}
+&=\int_0^1\left(\frac12-
+\frac{\log(2-2x)}{2x-1}\right)dx
+=\frac12+\frac{\pi^2}{8},\\
+\int_1^\infty dx\int_0^1dp\,
+\frac{(x-p)(2x-1)+2x(x-1)}
+{(2x-1)(2x-p)^2(2x-p-1)^2}
+&=\int_1^\infty
+\frac{\log\{(2x-1)^2/[4x(x-1)]\}}{2x-1}\,dx
+=\frac{\pi^2}{24}.
+\end{align}
+For the first logarithm put $t=2-2x$ and split at $t=1$.
+For the second put $t=(2x-1)^{-1}$, leaving
+$-\frac12\int_0^1\log(1-t^2)\,dt/t$.
+Restoring the original angular and propagator factors gives
+\begin{equation}
+\frac2{12\pi^2}
+\left(\frac12+\frac{\pi^2}{8}+\frac{\pi^2}{24}\right)
+=\frac1{36}+\frac1{12\pi^2}.
+\end{equation}
+An additional rational enclosure checks the original positive
+series
+\begin{equation}
+\frac1{3\pi^2}\sum_{k=0}^\infty
+\left(\frac1{(2k+1)^2}-\frac1{(2k+4)^2}\right).
+\end{equation}
+After $n$ terms its omitted sum lies between
+$3/[2(2n+1)(2n+4)]$ and that value plus
+$(2n+1)^{-2}-(2n+4)^{-2}$. The certificate uses 64 terms
+and rational alternating-series bounds on both arctangents in
+$\pi=16\arctan(1/5)-4\arctan(1/239)$.
+
+\subsection{All six original colors and their universal finite term}
+
+For traceless external matrices $t_a,t_b$, the original chain color is
+\begin{equation}
+\sum_{c,d,e}
+\operatorname{Tr}\bigl([[t_a,t_c],t_d][t_b,t_e]\bigr)
+\,t^{\sigma(c)}t^{\sigma(d)}t^{\sigma(e)}.
+\end{equation}
+The scalar generator vanishes in each internal commutator slot, so
+trace-dual matrix units give the complete $\mathfrak{sl}_N$
+contraction. Expansion of the eight trace words yields
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+line word&complete color operator\\
+\midrule
+$cde$&$(N^2+1)t_at_b-t_bt_a$\\
+$edc$&$t_at_b-(N^2+1)t_bt_a$\\
+$ced$&$[t_a,t_b]-N\operatorname{Tr}(t_at_b)I$\\
+$dce$&$[t_a,t_b]-N\operatorname{Tr}(t_at_b)I$\\
+$dec$&$[t_a,t_b]+N\operatorname{Tr}(t_at_b)I$\\
+$ecd$&$[t_a,t_b]+N\operatorname{Tr}(t_at_b)I$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle pair is $cde,edc$; the outer pairs are $ced,dec$
+and $dce,ecd$. Weighted by their individual half-scalars, they
+give exactly \eqref{eq:quantum-line-Ward-coefficient}.
+
+For a general simple Lie algebra and representation $\rho$, retain
+the same six products in the enveloping algebra. If $Q_{ab}$
+denotes precisely the six-word average of
+\cite[(8.24)--(8.25)]{CWY1}, the unsymmetrized original anomaly is
+\begin{equation}\label{eq:quantum-line-universal-finite}
+\hbar^2\left(\frac1{12}Q_{ab}
++\frac{(h^\vee)^2}{24\pi^2}\rho([t_a,t_b])\right).
+\end{equation}
+Here the pairing is normalized by
+$\sum_c\operatorname{ad}(t_c)\operatorname{ad}(t^c)
+=2h^\vee\operatorname{id}_{\mathfrak g}$.
+Indeed the exact associative identity
+\begin{equation}
+2(cde+edc)-(ced+dce+dec+ecd)
+=[c,[d,e]]+[e,[d,c]]
+\end{equation}
+reduces the weighted sum minus $Q_{ab}/12$ to $1/(48\pi^2)$
+times the two nested commutators. The adjoint Casimir gives
+\begin{equation}
+\sum_c\operatorname{ad}(t_c)\operatorname{ad}(x)
+\operatorname{ad}(t^c)=h^\vee\operatorname{ad}(x).
+\end{equation}
+Applying this identity to the two internal contractions shows
+that each nested term is $(h^\vee)^2\rho([t_a,t_b])$.
+In the defining representation the table gives
+$Q_{ab}=(N^2+6)[t_a,t_b]/6$.
+The additional term in \eqref{eq:quantum-line-universal-finite}
+is a finite derivative counterterm. The $Q_{ab}$ term retains
+the representation-dependent obstruction; the identity does not
+assert that every representation quantizes.
+
+\subsection{Regulated contacts and exhaustion of the remaining graphs}
+
+Retain the two positive Schwinger parameters $\alpha,\beta$
+of an outer convolution. Expanding its full exterior numerator
+and integrating the Gaussian gives
+\begin{equation}\label{eq:quantum-line-regulated-convolution}
+-i\frac{\alpha\beta}{(\alpha+\beta)^3}
+\exp\!\left[-\frac{\alpha\beta}{\alpha+\beta}
+(x^2+y^2+|z|^2)\right]
+(x\,dy-y\,dx)\,d\alpha\,d\beta.
+\end{equation}
+The Gaussian mean is $\beta(x,y,z)/(\alpha+\beta)$ and its
+complex covariance is $1/(\alpha+\beta)$. The three partial
+form coefficients before their common scalar factor are
+$2y/(\alpha+\beta)$, $-2x/(\alpha+\beta)$ and zero.
+Integrating scale and share of $\alpha,\beta$ gives
+\eqref{eq:quantum-left-convolution}.
+
+If the middle line point meets an outer point, the outer one-form
+wedges with the propagator from the same point. Its entire numerator is
+\begin{equation}
+(x\,dy-y\,dx)\wedge
+\{x\,dy\wedge d\bar z+y\,d\bar z\wedge dx
++2\bar z\,dx\wedge dy\}=0.
+\end{equation}
+If the two outer points meet, their one-forms are equal and
+their exterior square is zero. These identities hold before
+either positive parameter is integrated and for either endpoint
+ordering. They therefore hold on every compact heat interval.
+The bulk delta contacts of the Ward chain vanish as well:
+an outer-edge contraction sets its external $z$ to zero;
+an internal contraction gives two propagators from the same
+bulk point to the same straight line; a central-line contraction
+gives the same-line subgraph of \cite[Section~8.3.4]{CWY1}.
+The complete pullback of a same-line pair is zero, retaining
+both line differentials and all bulk form degrees.
+
+With two external fields at order $\hbar^2$, the number of
+bulk vertices $v$ and line attachments $m$ obey $v+m=6$.
+Tadpoles vanish by the alternating color tensor; a parallel
+pair has zero exterior product; components without a line
+attachment cancel in the normalized expectation.
+The remaining possibilities are exhausted as follows.
+\begin{itemize}
+\item For $v=2,m=4$, a vertex has two same-line attachments.
+\item For $v=3,m=3$, the only surviving tree is the Ward chain
+  just integrated; the other attachments contain a same-line pair.
+\item For $v=4,m=2$, after parallel pairs are removed, the internal
+  graph contains a triangle or is a four-cycle.
+\item For $v=5,m=1$, the six internal two-forms have degree twelve
+  in twelve relative partial differentials. Each is annihilated
+  by the common vector with coordinate weights $(1,1,2)$ on
+  $(x,y,\bar z)$. Their top product is consequently zero.
+\end{itemize}
+The triangle likewise has degree six in six relative partial
+differentials and the same common kernel. This uses its full
+gauge-plus-ghost numerator. The gauge sector alone is nonzero;
+the two ghost orientations cancel it coefficient by coefficient.
+One-loop derivative vertices are absent because their coupling
+has been set to zero.
+
+\subsection{Both four-cycle types as complete Gaussian identities}
+
+The common Wilson translation must be retained on the span face.
+Write the two line points as $p,p+\epsilon$ and translate all
+bulk horizontal coordinates by $p$. Every propagator then
+contains no $dp$. The external field at vertex $a$ is
+$z_a\delta(x_a+p)(dx_a+dp)$. Only its $dp$ term supplies
+the common translation differential, and its integral is
+exactly $z_a$. The ghost contributes $z_b$. Thus the boundary
+integrand consists of six full fixed-endpoint two-forms times
+$z_a z_b$. The reversed endpoint order is treated in the
+same way. Rescale to $\epsilon=1$.
+
+Number the bulk vertices $0,1,2,3$ cyclically, and attach the
+line points to $0,j$, with $j=3$ or $j=2$. These are respectively
+the adjacent and opposite types. In the edge order
+$(01),(12),(23),(30),(0\text{--line }0),(j\text{--line }1)$
+and exterior order $dx_0\,dy_0\,d\bar z_0\cdots
+dx_3\,dy_3\,d\bar z_3$, the exact top coefficient is
+\begin{equation}\label{eq:quantum-line-cycle-polynomial}
+4(y_0\bar z_j-y_j\bar z_0)
+\det\begin{pmatrix}
+1&x_0&y_0&\bar z_0\\
+1&x_1&y_1&\bar z_1\\
+1&x_2&y_2&\bar z_2\\
+1&x_3&y_3&\bar z_3
+\end{pmatrix}.
+\end{equation}
+Let $M$ be the positive Gaussian precision matrix and let
+$\alpha,\beta$ be the two line-edge Schwinger parameters.
+The cycle Laplacian annihilates the constant vector, hence
+\begin{equation}
+M\mathbf1=\alpha e_0+\beta e_j,\quad
+\mathbb Ex=\beta M^{-1}e_j,\quad
+\mathbb E(yy^{\mathsf T})=\tfrac12M^{-1},\quad
+\mathbb E(z\bar z^{\mathsf T})=M^{-1}.
+\end{equation}
+Multiply \eqref{eq:quantum-line-cycle-polynomial} by the two
+external holomorphic factors $z_a z_b$. All Wick contractions
+give determinants with first three columns
+\begin{equation}
+(\mathbf1,\ \beta M^{-1}e_j,\ M^{-1}e_0),
+\qquad
+(\mathbf1,\ \beta M^{-1}e_j,\ M^{-1}e_j).
+\end{equation}
+They vanish because
+$\mathbf1=\alpha M^{-1}e_0+\beta M^{-1}e_j$.
+For reversed endpoint order the mean is $\alpha M^{-1}e_0$,
+and the same dependence proves zero. The proof covers every
+external pair $a,b$ and every positive parameter.
+
+Contracting an internal cycle edge gives a full triangle,
+already zero. Contracting a line edge leaves five two-forms
+in nine relative bulk partial differentials and one relative
+line differential. Their common weighted Euler kernel makes
+that degree-ten product zero. No bulk delta term remains.
+
+\subsection{Ward cancellation, crossing and exact replay}
+
+The variation of the linear derivative coupling is
+\begin{equation}
+\hbar^2\gamma\bigl(\partial_z^2[A,c]
+-[\partial_z^2A,c]-[A,\partial_z^2c]\bigr)
+=-2\hbar^2\gamma[\partial_zc,\partial_zA].
+\end{equation}
+The original coefficient
+$N^2/72+N^2/(24\pi^2)+1/12$ therefore fixes
+$\gamma=N^2/144+N^2/(48\pi^2)+1/24$.
+In the convention where the second-derivative connection is
+$\rho_{a,2}/2$, this states
+\begin{equation}
+\rho_{a,0}=t_a,\qquad\rho_{a,1}=0,\qquad
+\rho_{a,2}=\hbar^2
+\left(\frac{N^2}{72}+\frac{N^2}{24\pi^2}+\frac1{12}\right)t_a.
+\end{equation}
+Insert the new coupling on either end of the original exchange:
+\begin{equation}
+\gamma(\partial_{z_1}^2+\partial_{z_2}^2)
+\frac{c}{z_1-z_2}
+=\frac{c}{z^3}\left(\frac{N^2}{36}
++\frac{N^2}{12\pi^2}+\frac16\right).
+\end{equation}
+Its trace is zero. Adding it to the ordinary coefficient gives
+\eqref{eq:quantum-cubic-complete}; determinant fusion is checked
+only after this derivation. In the framed coordinate,
+$B/A=\hbar/u\pmod{\hbar^4}$, so the six permutation
+coefficients of the three-line difference all vanish through
+order four. The omitted-coupling control gives exactly
+\eqref{eq:bare-ybe-defect}. An arbitrary fourth-order two-line
+matrix cancels linearly between the two products at that order.
+
+The exact replay is
+\cert{explore/line-defects/4d-cs-crossing/quantum-line/verify.py},
+with its full receipt in \cert{checks.json} and \cert{verify.log}.
+It checks the independent scalar reductions and rational bounds,
+all six arbitrary-rank colors and $29{,}334$ finite matrix
+entries at ranks two, three and four, the regulated contacts,
+all graph attachment types, both complete four-cycle polynomials,
+$64$ generic Wick moments and $192$ moments using independently
+inverted positive grounded matrices. The final calculation
+multiplies the entire permutation algebra. Dropping the gauge
+ghosts or the derivative coupling supplies a nonzero negative
+control in each corresponding test.

@@ -410,7 +410,7 @@ The minimum letter number of a negative class in ghost degree
 For \(j\ge1\), this is minimized uniquely at \(j=1\). Therefore
 the full one-flavour integration map is injective below
 \(2N+4\) letters; at that letter number its kernel consists
-precisely of the two Specht representations of partition
+precisely of the tensor product of the two Specht modules of partition
 \((2^{N+2})\), in ghost degree \(-3\). Its multilinear dimension
 is
 

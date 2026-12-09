@@ -274,17 +274,31 @@
     ]
   },
   {
-    "id": "quantum-line-gate",
-    "claim": "The ordinary cubic crossing differs from determinant fusion by (N^2/36+N^2/(12 pi^2)+1/6)c/z^3 and has an independent fourth-order Yang--Baxter defect. Quantum line couplings remain uncomputed; a matching value is only a constraint.",
+    "id": "original-quantum-line-coupling",
+    "claim": "The original two-loop Ward integrals in the span prescription yield the defining-line second-derivative coupling, its complete cubic exchange correction and Yang--Baxter cancellation through fourth order.",
     "files": [
-      "sections/quantum_line_gate"
+      "sections/quantum_line_gate",
+      "sections/quantum_line_supplement"
     ],
     "window": 140,
     "all": [
-      "quantum-line-residual",
-      "Nonzero defect",
-      "necessary matching value",
-      "remaining physical gate"
+      "quantum-line-connection",
+      "quantum-line-Ward-coefficient",
+      "span"
+    ]
+  },
+  {
+    "id": "complete-one-flavour-cohomology",
+    "claim": "Every one-flavour auxiliary cohomology group is a stated rectangular ideal; the exact first kernel occurs at 2N+4 letters and ghost minus three. Only the bounded clean range is transferred to a nonzero physical Q_0.",
+    "files": [
+      "sections/one_flavour_cohomology",
+      "sections/one_flavour_supplement"
+    ],
+    "window": 100,
+    "all": [
+      "one-flavour-cohomology",
+      "2N\\+4",
+      "physical"
     ]
   }
 ]
