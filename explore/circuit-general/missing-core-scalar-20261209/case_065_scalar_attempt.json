@@ -1,0 +1,55 @@
+{
+  "index": 65,
+  "status": "timeout",
+  "complete_original_kernel_evaluated": false,
+  "cut": 8,
+  "q": 7,
+  "original_nonzero_terms": 231639,
+  "nonzero_scalar_orbits": 19979,
+  "timeout_seconds": 180,
+  "last_completed_forcer_stage": "diamondS-Md384-1",
+  "last_stage_cpu_seconds": "4.69",
+  "last_stage_terms": 19979,
+  "last_stage_bytes": 2251564,
+  "input_sha256": "a2d8fa2906751f1cac4afb0775f2d7358e73b2db6d1580d7311358daf18f4712",
+  "log_sha256": "df34b0ef082ec20db895850444d1f033e46ec2842898ccf7e542658a6986511a",
+  "source_polynomial_sha256": "4dd2792e4d30c470d06a9a3256cb47329f27c84d73132f853402b9e3aed619a7",
+  "individual_benchmarks": [
+    {
+      "cut": 8,
+      "powers": [
+        4,
+        3,
+        4,
+        3,
+        2,
+        3,
+        3,
+        5,
+        5,
+        3
+      ],
+      "status": "timeout",
+      "timeout_seconds": 180,
+      "basis_masters": 5
+    },
+    {
+      "cut": 0,
+      "powers": [
+        4,
+        3,
+        4,
+        3,
+        2,
+        3,
+        3,
+        5,
+        5,
+        3
+      ],
+      "status": "timeout",
+      "timeout_seconds": 180,
+      "basis_masters": 8
+    }
+  ]
+}
