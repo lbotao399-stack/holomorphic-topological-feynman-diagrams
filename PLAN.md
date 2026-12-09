@@ -1,5 +1,7 @@
 # Holomorphic twist program: plan
 
+**9 December 2026: reviewed continuation [chk].** The [complete one-flavour auxiliary cohomology](explore/twisted-holography-N4/finiteN_k2/determinant-sector/all_partitions.md) proves every partition multiplicity and the exact 2N+4 onset; its explicit cycles and all-width rectangular subcomplexes have original-polynomial controls. The [second-order quantum defining line](explore/line-defects/4d-cs-crossing/quantum-line/README.md) is now obtained from the six original Ward orderings, including regulated contacts and all remaining topologies, and restores the complete cubic Yang--Baxter crossing. The [all-index K5 Laurent certificate](explore/circuit-general/k5-boundary/uniform-certificate/README.md) and actual FORM/FORCER replay complete C2 in its original integer scope. The normalized punctured bulk, higher auxiliary flavours, higher quantum-line orders and unfinished five-loop census retain their original gates. The recorded score is 91.0625; the target 95 has not yet been reached.
+
 2026-11-18
 
 Status tags on every statement:
