@@ -1,0 +1,37 @@
+native {'q': 1, 'k': 1, 'N': 0, 'original_delta_columns': 4, 'original_odd_relation_columns': 5, 'original_even_columns': 0}
+native {'q': 1, 'k': 1, 'N': 1, 'original_delta_columns': 5, 'original_odd_relation_columns': 5, 'original_even_columns': 0}
+native {'q': 1, 'k': 1, 'N': 2, 'original_delta_columns': 5, 'original_odd_relation_columns': 5, 'original_even_columns': 0}
+native {'q': 1, 'k': 2, 'N': 0, 'original_delta_columns': 9, 'original_odd_relation_columns': 52, 'original_even_columns': 36}
+native {'q': 1, 'k': 2, 'N': 1, 'original_delta_columns': 26, 'original_odd_relation_columns': 120, 'original_even_columns': 104}
+native {'q': 1, 'k': 2, 'N': 2, 'original_delta_columns': 43, 'original_odd_relation_columns': 188, 'original_even_columns': 172}
+native {'q': 1, 'k': 3, 'N': 0, 'original_delta_columns': 16, 'original_odd_relation_columns': 225, 'original_even_columns': 192}
+native {'q': 1, 'k': 3, 'N': 1, 'original_delta_columns': 159, 'original_odd_relation_columns': 1926, 'original_even_columns': 1908}
+native {'q': 2, 'k': 1, 'N': 0, 'original_delta_columns': 25, 'original_odd_relation_columns': 33, 'original_even_columns': 0}
+native {'q': 2, 'k': 1, 'N': 1, 'original_delta_columns': 33, 'original_odd_relation_columns': 34, 'original_even_columns': 0}
+native {'q': 2, 'k': 1, 'N': 2, 'original_delta_columns': 34, 'original_odd_relation_columns': 34, 'original_even_columns': 0}
+native {'q': 2, 'k': 2, 'N': 0, 'original_delta_columns': 130, 'original_odd_relation_columns': 844, 'original_even_columns': 520}
+native {'q': 2, 'k': 2, 'N': 1, 'original_delta_columns': 420, 'original_odd_relation_columns': 2064, 'original_even_columns': 1680}
+operators {'q': 1, 'k': 1, 'complete_degree_at_most_two_monomials': 26, 'signed_superalgebra_identities': 26, 'differential_and_relative_identities': 130, 'relative_symmetry_identities': 156, 'physical_adjoint_pairings': 40, 'wrong_plus_sign_control_failures': 21}
+operators {'q': 1, 'k': 2, 'complete_degree_at_most_two_monomials': 101, 'signed_superalgebra_identities': 101, 'differential_and_relative_identities': 1111, 'relative_symmetry_identities': 2424, 'physical_adjoint_pairings': 352, 'wrong_plus_sign_control_failures': 100}
+operators {'q': 2, 'k': 1, 'complete_degree_at_most_two_monomials': 101, 'signed_superalgebra_identities': 1616, 'differential_and_relative_identities': 1414, 'relative_symmetry_identities': 2424, 'physical_adjoint_pairings': 704, 'wrong_plus_sign_control_failures': 460}
+operators {'q': 2, 'k': 2, 'complete_degree_at_most_two_monomials': 317, 'signed_superalgebra_identities': 5072, 'differential_and_relative_identities': 6340, 'relative_symmetry_identities': 30432, 'physical_adjoint_pairings': 4688, 'wrong_plus_sign_control_failures': 1640}
+endpoint 1 1 0 (1,) (1,) {'-1': 1}
+endpoint 1 2 0 (1,) (1,) {'-1': 1}
+endpoint 1 2 1 (1,) (1,) {}
+endpoint 1 2 2 (1,) (1,) {}
+endpoint 2 1 0 (1, 1) (2, 0) {'-2': 1}
+endpoint 2 1 1 (1, 1) (1, 1) {'-1': 1}
+endpoint 2 2 0 (1, 1) (2, 0) {'-2': 1}
+endpoint 2 2 1 (1, 1) (1, 1) {'-1': 1}
+endpoint 2 2 1 (2, 1) (2, 1) {}
+endpoint 2 2 2 (1, 1) (1, 1) {}
+endpoint 2 2 0 (2, 1) (2, 1) {'-3': 1}
+endpoint 2 2 0 (2, 2) (2, 2) {'-4': 1}
+endpoint 3 1 1 (1, 1, 1) (2, 1, 0) {'-2': 1}
+endpoint 3 2 1 (1, 1, 1) (2, 1, 0) {'-2': 1}
+full 2 1 0 (2, 2) (2, 2) {'-3': 1}
+full 2 2 0 (2, 2) (2, 2) {}
+full 2 2 1 (2, 1) (2, 1) {}
+full 2 2 1 (2, 0) (2, 0) {'0': 1}
+full 3 2 1 (1, 1, 1) (2, 1, 0) {}
+{"original_delta_columns": 909, "original_even_columns": 4612, "original_odd_relation_columns": 5535, "original_weight_monomials_in_complete_complexes": 18778, "signed_superalgebra_identities": 6815}
