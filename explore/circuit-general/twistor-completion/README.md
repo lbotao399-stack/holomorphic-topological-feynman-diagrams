@@ -10,6 +10,20 @@ original density and scalar-period checks have passed. The rational fibre
 routine is independent of the finite-field reconstruction; the two points use
 that same rational routine.
 
+## Frozen recovery checkpoint
+
+This checkpoint contains **258/555** original historical values: all 85
+series-parallel and 159 tetrahedral values, nine W4 values and five W5
+values. It adds the complete original polynomials for graphs 247 and 435
+to the preceding 256-value checkpoint. The remaining 182 W4 and 115 W5
+values are not counted here. No score increment is assigned to this partial
+census.
+
+The new graph 247 and 435 records contain 276328 and 387632 complete
+coefficient slots, respectively. Their full rational-fibre, original-density
+and scalar-period checks pass before their records are written. The frozen
+`census.json` and `census.log` audit exactly the case files in this checkpoint.
+
 ## Exact arithmetic
 
 `VectorSampler` applies the original `CoreSampler` formulas to eight independent
@@ -150,6 +164,35 @@ The archived full-polynomial controls give:
 | 245 | 104 | 81 | 4 | 3 |
 | 437 | 125 | 99 | 5 | 4 |
 
+## Joint fraction-degree denominator
+
+The optional `--total-degree-denominator` certificate uses the same total
+fraction-degree bound of nine and degree-four bound on each chain simplex.
+After the last barycentric coordinate of each simplex is eliminated, the
+original numerator still has integer coefficients. The exact least common
+multiple of every allowed product moment therefore clears the complete
+integrated polynomial.
+
+| Positive simplex dimensions | Original product denominator | Joint denominator |
+|---|---:|---:|
+| 1,1,1,1,1,1 | 46656000000 | 259200 |
+| 2,1,1,1,1 | 4665600000 | 1555200 |
+| 2,2,1,1 | 466560000 | 3110400 |
+| 2,2,2 | 46656000 | 15552000 |
+
+The original Hadamard bound is recomputed with this denominator using exact
+integer square roots and ceiling. The strict reconstruction criterion is
+unchanged. Earlier certificates are accepted unchanged; the new schema
+retains every earlier denominator and height field for independent replay.
+
+[`denominator_proof.md`](denominator_proof.md) gives the argument.
+[`denominator_controls.json`](denominator_controls.json) independently
+enumerates all 12460 allowed monomials using recursive beta integrals,
+checks all 1188012 coefficient slots in five complete older polynomials,
+and checks ten original grounded-Laplacian numerators. Altered denominator,
+bound and moment-digest certificates are rejected. The same controls have
+a nonwriting replay in [`denominator_controls.log`](denominator_controls.log).
+
 ## Independent controls
 
 `controls.json` records 16,580 vector products compared with unrestricted Python
@@ -194,6 +237,7 @@ requires that instruction set. The pinned Python dependencies are listed in
 python explore/circuit-general/twistor-completion/controls.py
 python explore/circuit-general/twistor-completion/height_controls.py
 python explore/circuit-general/twistor-completion/cubature_controls.py
+python explore/circuit-general/twistor-completion/denominator_controls.py
 python explore/circuit-general/twistor-completion/complete.py --family K4
 ```
 
@@ -201,7 +245,7 @@ The last command checks every archived entry of the requested family. To
 reconstruct every remaining entry, retaining checked prime checkpoints:
 
 ```bash
-python explore/circuit-general/twistor-completion/complete.py --family all --recompute --resume --threads 6 --unimodular-height
+python explore/circuit-general/twistor-completion/complete.py --family all --recompute --resume --threads 6 --total-degree-denominator
 ```
 
 `--resume` skips completed case files. Without it, reconstruction reuses only

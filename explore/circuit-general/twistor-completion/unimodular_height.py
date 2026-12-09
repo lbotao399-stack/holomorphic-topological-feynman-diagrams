@@ -113,6 +113,10 @@ def coefficient_certificate(reduction):
 
 
 def verify_certificate(reduction, certificate):
+    if "joint_fraction_certificate" in certificate:
+        from joint_denominator import verify_certificate as verify_joint
+        verify_joint(reduction, certificate, verify_certificate)
+        return
     base = original_certificate(reduction)
     if "left_integer_basis" not in certificate:
         if certificate != base:

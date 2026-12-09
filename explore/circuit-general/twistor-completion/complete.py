@@ -99,14 +99,17 @@ def census():
 
 
 def case(index, graph, sources, *, recompute=False, threads=6, checkpoint=None,
-         unimodular_height=False):
+         unimodular_height=False, total_degree_denominator=False):
     reduction = SeriesReduction(graph, sources)
     target = HERE / "cases" / f"case_{index:03}.json"
     packed = target.with_suffix(".txt.gz")
     target.parent.mkdir(exist_ok=True)
     started = time.monotonic()
     if recompute:
-        if unimodular_height:
+        if total_degree_denominator:
+            from joint_denominator import coefficient_certificate as improved_certificate
+            certificate = improved_certificate(reduction)
+        elif unimodular_height:
             from unimodular_height import coefficient_certificate as improved_certificate
             certificate = improved_certificate(reduction)
         else:
@@ -142,6 +145,7 @@ if __name__ == "__main__":
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--threads", type=int, default=6)
     parser.add_argument("--unimodular-height", action="store_true")
+    parser.add_argument("--total-degree-denominator", action="store_true")
     parser.add_argument("--checkpoint", type=Path,
                         default=Path(tempfile.gettempdir()) / "htk-twistor-completion")
     args = parser.parse_args()
@@ -154,4 +158,5 @@ if __name__ == "__main__":
             continue
         print("Beginning", index, rows[index]["core"], flush=True)
         case(index, *cases[index], recompute=args.recompute, threads=args.threads,
-             checkpoint=args.checkpoint, unimodular_height=args.unimodular_height)
+             checkpoint=args.checkpoint, unimodular_height=args.unimodular_height,
+             total_degree_denominator=args.total_degree_denominator)

@@ -1,0 +1,368 @@
+{
+  "schema": "joint_fraction_denominator_independent_controls_v1",
+  "moment_domains": [
+    {
+      "schema": "joint_fraction_degree_v1",
+      "simplex_dimensions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "total_fraction_degree": 9,
+      "degree_per_simplex": 4,
+      "complete_monomial_count": 3745,
+      "complete_moment_sha256": "4e8afd399db7763599aa788ec61c5a05a63eea687aae07c7acad12d48519a783",
+      "joint_moment_denominator": 259200,
+      "previous_fields": {
+        "moment_denominator": 46656000000,
+        "denominator": 46656000000,
+        "coefficient_bound": "318093940064805328845902070636",
+        "coefficient_bound_bits": 99,
+        "crt_modulus_must_exceed": "636187880129610657691804141272"
+      }
+    },
+    {
+      "schema": "joint_fraction_degree_v1",
+      "simplex_dimensions": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "total_fraction_degree": 9,
+      "degree_per_simplex": 4,
+      "complete_monomial_count": 3325,
+      "complete_moment_sha256": "f2e81a5ba812a56fc8c705e8d38e3081a9dbadd0b5bfb3b69624d9fae171d5e6",
+      "joint_moment_denominator": 1555200,
+      "previous_fields": {
+        "moment_denominator": 4665600000,
+        "denominator": 4665600000,
+        "coefficient_bound": "2084102111096151940288569",
+        "coefficient_bound_bits": 81,
+        "crt_modulus_must_exceed": "4168204222192303880577138"
+      }
+    },
+    {
+      "schema": "joint_fraction_degree_v1",
+      "simplex_dimensions": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "total_fraction_degree": 9,
+      "degree_per_simplex": 4,
+      "complete_monomial_count": 2905,
+      "complete_moment_sha256": "0566adb22bd0987ac83d024321be8052bb29f6f31ab476c4f97ecdd69af9b372",
+      "joint_moment_denominator": 3110400,
+      "previous_fields": {
+        "moment_denominator": 466560000,
+        "denominator": 466560000,
+        "coefficient_bound": "72154376347039631790799",
+        "coefficient_bound_bits": 76,
+        "crt_modulus_must_exceed": "144308752694079263581598"
+      }
+    },
+    {
+      "schema": "joint_fraction_degree_v1",
+      "simplex_dimensions": [
+        2,
+        2,
+        2
+      ],
+      "total_fraction_degree": 9,
+      "degree_per_simplex": 4,
+      "complete_monomial_count": 2485,
+      "complete_moment_sha256": "0c33d8abbfed9a6b78abf37b0ed7d38ee459f51c387b6332610b10b14611be23",
+      "joint_moment_denominator": 15552000
+    }
+  ],
+  "complete_monomials_checked": 12460,
+  "full_archived_polynomials": [
+    {
+      "index": 56,
+      "coefficient_slots": 174684,
+      "nonzero_coefficients": 21175,
+      "original_denominator": 466560000,
+      "joint_denominator": 3110400,
+      "exact_integer_divisor": 150,
+      "original_integer_sha256": "73b69f9df7be9a45c584fab1060d5d03c75f69e083da949539417e2e140aabcb",
+      "new_maximum_integer_coefficient": "7627626144000",
+      "new_coefficient_bound_bits": 75,
+      "original_grounded_density_controls": [
+        {
+          "resistances": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "complete_numerator": "60472150282352354604055491096120960"
+        },
+        {
+          "resistances": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            2,
+            3
+          ],
+          "complete_numerator": "-585612686781776129869907763200"
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "coefficient_slots": 174684,
+      "nonzero_coefficients": 22560,
+      "original_denominator": 466560000,
+      "joint_denominator": 3110400,
+      "exact_integer_divisor": 150,
+      "original_integer_sha256": "cea68b10ec15c1f3c69544e8ee6a1484d4df7ef4f72a1bb6b0f81bfcaabc0493",
+      "new_maximum_integer_coefficient": "160314001200",
+      "new_coefficient_bound_bits": 69,
+      "original_grounded_density_controls": [
+        {
+          "resistances": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "complete_numerator": "2464565410057462556541078732480000"
+        },
+        {
+          "resistances": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            2,
+            3
+          ],
+          "complete_numerator": "418204372199421099829017600"
+        }
+      ]
+    },
+    {
+      "index": 83,
+      "coefficient_slots": 174684,
+      "nonzero_coefficients": 18131,
+      "original_denominator": 46656000000,
+      "joint_denominator": 259200,
+      "exact_integer_divisor": 180000,
+      "original_integer_sha256": "255b17d15802addd3ac959c058ae5b13bdbfc0dea08a872263df8963ee785098",
+      "new_maximum_integer_coefficient": "31707855000",
+      "new_coefficient_bound_bits": 68,
+      "original_grounded_density_controls": [
+        {
+          "resistances": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "complete_numerator": "-12748344358576062300292167749280000"
+        },
+        {
+          "resistances": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            2,
+            3
+          ],
+          "complete_numerator": "-701083609571308596461830144"
+        }
+      ]
+    },
+    {
+      "index": 245,
+      "coefficient_slots": 276328,
+      "nonzero_coefficients": 67686,
+      "original_denominator": 4665600000,
+      "joint_denominator": 1555200,
+      "exact_integer_divisor": 3000,
+      "original_integer_sha256": "3e2d701a261be54e4073615cdb5d331e40744ad2b41293649324e7bb1c3a6a26",
+      "new_maximum_integer_coefficient": "256828255200",
+      "new_coefficient_bound_bits": 70,
+      "original_grounded_density_controls": [
+        {
+          "resistances": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "complete_numerator": "-6283329723404669142396166876033536"
+        },
+        {
+          "resistances": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            2,
+            3
+          ],
+          "complete_numerator": "-10109443470301598895381676032"
+        }
+      ]
+    },
+    {
+      "index": 437,
+      "coefficient_slots": 387632,
+      "nonzero_coefficients": 142480,
+      "original_denominator": 46656000000,
+      "joint_denominator": 259200,
+      "exact_integer_divisor": 180000,
+      "original_integer_sha256": "bdbd97d01deafecf541abddaccbf6efd0f684dde94420100589b0dbcd4bf09f0",
+      "new_maximum_integer_coefficient": "318417610863600",
+      "new_coefficient_bound_bits": 81,
+      "original_grounded_density_controls": [
+        {
+          "resistances": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "complete_numerator": "848212835326400552666842205667360000"
+        },
+        {
+          "resistances": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            2,
+            3
+          ],
+          "complete_numerator": "-4249570985224286630505442255872"
+        }
+      ]
+    }
+  ],
+  "complete_archived_coefficients_checked": 1188012,
+  "altered_certificates_rejected": [
+    "moment_denominator",
+    "coefficient_bound",
+    "moment_digest"
+  ]
+}
