@@ -1,0 +1,232 @@
+# Sixth-order original tree and two-loop contributions in five-dimensional Chern–Simons theory
+
+This calculation completes the **two-loop contribution at formal order
+$\hbar^6$**, retaining every differentiated vertex, every original color
+contraction and the complete alternating momentum polynomials. It also gives
+all three tree coefficients, including the coefficient multiplying the
+still uncomputed fifth-order cubic.
+
+The full sixth-order counterterm remains open: its fourth-loop decorated
+integrals and its bare six-loop integrals have not been evaluated here.
+The all-order existence theorem does not assign their numerical values.
+
+The conventions, $i_j$, $a$, $f$, $D$, $N$, $p_j$, $\epsilon$ and $\nu$
+are those of [the original higher-order calculation](../../../deepen/o3/higher_orders/README.md)
+and [the manuscript](../../../notes/5d-cs-all-orders/README.md).
+In particular, the inverse pairing is the defining trace on
+$\mathfrak{sl}_N$, and $\epsilon\pi\nu=-1/(64\pi^4)$.
+The two possible signs of $a$ satisfy
+
+\[
+\frac{a^2}{\epsilon\pi\nu}=-\frac{N^2}{4}.
+\]
+
+## 1. Original diagrams and their finite list of decorations
+
+A cubic contact diagram with four external fields and geometric loop number
+$\ell$ has $2\ell+2$ vertices and $3\ell+1$ edges. At formal order six the
+sum of the vertex counterterm orders is $6-\ell$. Odd geometric loop
+numbers vanish by the odd topological Gaussian moment. The complete list is
+therefore:
+
+| Geometric loops | Vertices | Edges | Vertex counterterm orders |
+|---:|---:|---:|---|
+| 0 | 2 | 1 | $(1,5)$, $(2,4)$, $(3,3)$, and the differential of $i_6$ |
+| 2 | 6 | 7 | $(4)$, $(3,1)$, $(2,2)$, $(2,1,1)$, $(1,1,1,1)$ |
+| 4 | 10 | 13 | $(2)$ or $(1,1)$ |
+| 6 | 14 | 19 | all vertices classical |
+
+The two-loop sector has the two original cores $(1,3,3)$ and $(2,2,3)$.
+For each core, every weak composition of four among its six original
+vertices is included:
+
+\[
+\binom{4+6-1}{6-1}=126.
+\]
+
+The numbers of placements for the five types in the order displayed in the
+table are respectively $6,30,15,60,15$. A placement carries its original
+vertex coupling once; there is no extra factorial for repeated counterterm
+orders. The original theta automorphism and four-input normalization
+remain in the common factor used by the established theta integration.
+
+## 2. Exact integration before the coefficient detector
+
+For either theta shape, the current at every vertex is computed with the
+original three incoming momenta and original local slot order. Each
+order-$j$ vertex contributes the $j$th power of the corresponding
+holomorphic determinant. It has the commutator tensor for even $j$ and
+the symmetric cubic tensor for odd $j$.
+
+The determinant polynomial is expanded over the original conductance
+simplex and each of the original segment simplices. Their conductance
+Dirichlet parameters are
+
+\[
+(1,3,3):\quad(5/2,1/2,1/2),
+\qquad
+(2,2,3):\quad(3/2,3/2,1/2).
+\]
+
+Every parameter is positive. The added vertex factors are polynomials, so
+all integrated monomials and the full differentiated kernels are absolutely
+integrable on these compact simplices. The normalized beta moments are
+rational, including the half-integer conductance parameters.
+
+`calculate.py` independently evaluates each such moment by successively
+resolving the simplex into ordinary beta integrals. It agrees with the
+original direct Dirichlet formula on all **1,162** moments for $(1,3,3)$ and
+all **1,946** moments for $(2,2,3)$. The integrations are performed before
+alternating the four external fields and before applying the scalar
+detector. The archive retains all **1,548** nonzero trace/rank/momentum
+entries in the five combined alternating polynomials, as well as every
+individual shape polynomial.
+
+The color calculation contracts the original matrix traces with the full
+inverse trace pairing. For arbitrary matrices on an internal edge the two
+contractions are exactly
+
+\[
+\sum_{a,b}\operatorname{tr}(A T_a)\kappa^{ab}
+                   \operatorname{tr}(T_b B)
+ =\operatorname{tr}(AB)-\frac1N\operatorname{tr}(A)\operatorname{tr}(B),
+\]
+
+\[
+\sum_{a,b}\operatorname{tr}(A T_a B T_b)\kappa^{ab}
+ =\operatorname{tr}(A)\operatorname{tr}(B)-\frac1N\operatorname{tr}(AB).
+\]
+
+Here $T_a$ and $\kappa^{ab}$ are the actual traceless basis and inverse
+pairing used in the original color contraction. The second term is retained
+on every edge. In particular the $1/N^2$ coefficient in the four odd-vertex
+channel below survives.
+
+## 3. Complete theta coefficient table
+
+Use the established cyclic matrix-unit detector with
+
+\[
+(E_{12},E_{23},E_{34},E_{41}),\qquad
+(p_0,p_1,p_2,p_3)=((1,0),(0,1),(1,1),(-2,-2)).
+\]
+
+This detector is available at $N\ge4$ and fixes the coefficient in the
+formal trace algebra. The complete polynomials in the archive specialize
+to the lower ranks with their full trace relations. Each following entry
+removes only the common factor $\epsilon\pi\nu$ and the product of the
+listed vertex couplings. All original assignments, input alternations and
+theta symmetry factors have already been summed.
+
+| Vertex orders | Core $(1,3,3)$ | Core $(2,2,3)$ |
+|---|---|---|
+| $(4)$ | $-\dfrac{550057N^2}{2702700}-\dfrac{631468}{225225}$ | $-\dfrac{1728469}{1351350}$ |
+| $(3,1)$ | $\dfrac{339809N^2}{5405400}+\dfrac{500803}{1351350}$ | $\dfrac{159703}{675675}$ |
+| $(2,2)$ | $-\dfrac{4685N^2}{58968}-\dfrac{83177}{61425}$ | $-\dfrac{162391}{300300}$ |
+| $(2,1,1)$ | $\dfrac{163993N^2}{5405400}+\dfrac{65137}{1351350}$ | $-\dfrac{4033}{135135}$ |
+| $(1,1,1,1)$ | $-\dfrac{4337N^2}{2948400}+\dfrac{110389}{4054050}+\dfrac{514529}{2027025N^2}$ | $\dfrac{17219}{1081080}+\dfrac{3299}{135135N^2}$ |
+
+Their sums are
+
+| Vertex orders | Sum of both theta cores |
+|---|---|
+| $(4)$ | $-\dfrac{550057N^2}{2702700}-\dfrac{5517277}{1351350}$ |
+| $(3,1)$ | $\dfrac{339809N^2}{5405400}+\dfrac{21031}{34650}$ |
+| $(2,2)$ | $-\dfrac{4685N^2}{58968}-\dfrac{5121307}{2702700}$ |
+| $(2,1,1)$ | $\dfrac{163993N^2}{5405400}+\dfrac{8269}{450450}$ |
+| $(1,1,1,1)$ | $-\dfrac{4337N^2}{2948400}+\dfrac{699841}{16216200}+\dfrac{51274}{184275N^2}$ |
+
+## 4. Tree coefficients and the known part of the sixth-order equation
+
+The literal original matrix contraction gives
+
+\[
+\left\{[p_0p_1]D,[p_0p_1]^5D\right\}=34,
+\qquad
+\left\{[p_0p_1]^2f,[p_0p_1]^4f\right\}=-20,
+\]
+
+\[
+\frac12\left\{[p_0p_1]^3D,[p_0p_1]^3D\right\}=8
+\]
+
+on the same detector. Thus the first tree contribution is $34a$ times the
+coefficient of $[p_0p_1]^5D$ in $i_5$. The other two tree contributions use
+the already integrated $i_2,i_3,i_4$.
+
+The differential of the unscaled sixth-order cubic gives
+
+\[
+-[p_2p_3]^6+[p_1p_2]^6+[p_3p_0]^6-[p_0p_1]^6
+=0+1+64-1=64.
+\]
+
+After substituting the full established $i_2,i_3,i_4$, the **known two tree
+terms plus all two-loop decorations**, evaluated on this detector and
+divided by $64(\epsilon\pi\nu)^3$, equal
+
+\[
+\begin{aligned}
+&-\frac{283373}{79833600}\\
+&\quad+N^2\left(
+ \frac{7358737835377}{470762772480000}
+ -\frac{285473157323\pi^2}{167382319104000}\right)\\
+&\quad+N^4\left(
+ \frac{6354158815339}{672518246400000}
+ -\frac{7521234879553\pi^2}{8034351316992000}\right)\\
+&\quad+N^6\left(
+ \frac{1723672947107}{2353813862400000}
+ -\frac{988040287261\pi^2}{16068702633984000}\right).
+\end{aligned}
+\]
+
+This is a calculated part of the original coefficient equation. In
+particular, it is not asserted to be a separately closed four-cochain.
+To obtain the complete $i_6$ coefficient, add the $34a\,i_5$ tree
+coefficient, all order-two decorations on the four-loop graphs and the
+bare six-loop contacts before dividing the whole detector value by $64$.
+There are $10+\binom{10}{2}=55$ original vertex placements on each of the
+50 four-loop graph classes, hence **2,750** four-loop decorated placements
+still to integrate. Computing $i_5$ itself also requires the single
+order-one decoration of the four-loop graphs. None of these terms is
+silently set to zero.
+
+## 5. Independent-method exact controls
+
+[`verify.py`](verify.py) checks the calculation by a second implementation:
+
+- **186 original matrix contractions** in complete traceless bases at
+  $N=2,3,4$, covering all 31 even-cardinality parity patterns on both
+  theta cores at each rank.
+- **125 nonzero failures** when the scalar term of the inverse trace
+  pairing is omitted.
+- **12 original vertex determinants** from a separate exact solution of
+  the grounded graph Laplacian, with all seven independent heat times
+  retained in the test input.
+- The three tree coefficients **34, −20, 8**, computed directly from
+  matrix traces and all six two-by-two input shuffles.
+- All ten complete shape/decoration polynomials satisfy the original
+  alternating-input identities.
+- The degree-two calculation reproduces all four already established
+  fourth-order theta entries separately, fixing the inherited absolute
+  normalization and signs.
+
+The checks do not infer the new degree-four moments from lower-order
+interpolation. The new coefficients come from the complete integrated
+polynomials and the exact beta integrals above.
+
+## Replay
+
+From the repository root, with Python, SymPy, NumPy and python-flint:
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python explore/five-d-cs-costello/order-six/calculate.py --degree 2
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python explore/five-d-cs-costello/order-six/calculate.py --degree 4
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python explore/five-d-cs-costello/order-six/verify.py
+```
+
+These commands are read-only and require exact equality with the committed
+coefficient files and receipt. `--write` regenerates the corresponding
+file. The receipt records the hashes of every local calculation file and
+the four inherited algebra/geometry implementations used by the replay.
+No B2 completion or change of the original score gate is claimed here.
