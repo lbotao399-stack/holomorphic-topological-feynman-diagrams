@@ -13,7 +13,7 @@ import numpy as np
 from flint import fmpz_mat
 
 from complete import HERE, input_cases, SeriesReduction, reconstruct, coefficient_certificate, inspect
-from fast_sample import CoreSampler, VectorSampler, SingularSampleError, supported
+from fast_sample import CoreSampler, VectorSampler, SingularSampleError, supported, instruction_set
 
 
 def determinant_library():
@@ -56,12 +56,15 @@ extern "C" void determinants_test(int count,int dimension,const word* input,word
         for(int j=0;j<8 && group*8+j<count;++j)out[group*8+j]=values[j];}
 }
 """
-    digest = sha256(source.encode()).hexdigest()
+    backend = instruction_set()
+    digest = sha256(source.encode() + (HERE / "avx2_compat.h").read_bytes()
+                    + backend.encode()).hexdigest()
     target = Path(tempfile.gettempdir()) / ("htk_vector_controls_" + digest[:20])
     target.with_suffix(".cpp").write_text(source)
     if not target.with_suffix(".so").exists():
-        subprocess.run(["g++", "-O3", "-std=c++17", "-fPIC", "-shared", "-mavx512f",
-                        "-mavx512dq", "-Wno-ignored-attributes", str(target.with_suffix(".cpp")),
+        flags = ["-mavx512f", "-mavx512dq"] if backend == "avx512" else ["-mavx2"]
+        subprocess.run(["g++", "-O3", "-std=c++17", "-fPIC", "-shared", *flags,
+                        "-I", str(HERE), "-Wno-ignored-attributes", str(target.with_suffix(".cpp")),
                         "-o", str(target.with_suffix(".so"))], check=True, capture_output=True, text=True)
     library = ctypes.CDLL(str(target.with_suffix(".so")))
     pointer = ctypes.POINTER(ctypes.c_uint64)
@@ -76,7 +79,7 @@ def pointer(array):
 
 def arithmetic_controls():
     if not supported():
-        raise RuntimeError("These optional vector implementation controls require AVX-512.")
+        raise RuntimeError("These optional vector implementation controls require AVX2 or AVX-512.")
     library = determinant_library()
     generator = random.Random(186927)
     products = determinants = 0

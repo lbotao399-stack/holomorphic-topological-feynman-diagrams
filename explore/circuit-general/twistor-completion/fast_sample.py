@@ -1,4 +1,4 @@
-"""Optional exact integer AVX-512 sampler, retaining the scalar fallback."""
+"""Optional exact integer AVX-512/AVX2 sampler, retaining the scalar fallback."""
 import ctypes
 from functools import lru_cache
 import hashlib
@@ -20,22 +20,35 @@ from product_cubature import compressed_rule
 @lru_cache(maxsize=1)
 def supported():
     cpu = Path("/proc/cpuinfo")
-    return cpu.exists() and all(flag in cpu.read_text() for flag in ("avx512f", "avx512dq"))
+    return cpu.exists() and "avx2" in cpu.read_text()
+
+
+@lru_cache(maxsize=1)
+def instruction_set():
+    cpu = Path("/proc/cpuinfo")
+    flags = cpu.read_text() if cpu.exists() else ""
+    if all(flag in flags for flag in ("avx512f", "avx512dq")):
+        return "avx512"
+    if "avx2" in flags:
+        return "avx2"
+    raise RuntimeError("AVX2 or AVX-512 integer instructions are required.")
 
 
 @lru_cache(maxsize=1)
 def library():
-    paths = [HERE / name for name in ("fast_sample.cpp", "vector_field.h", "vector_nodes.inc",
+    paths = [HERE / name for name in ("fast_sample.cpp", "vector_field.h", "avx2_compat.h", "vector_nodes.inc",
                                      "vector_determinants.inc", "vector_sum.inc")]
-    digest = hashlib.sha256(b"".join(path.read_bytes() for path in paths)).hexdigest()[:24]
+    backend = instruction_set()
+    digest = hashlib.sha256(backend.encode() + b"".join(path.read_bytes() for path in paths)).hexdigest()[:24]
     target = Path(tempfile.gettempdir()) / ("htk_twistor_vector_" + digest + ".so")
     if not target.exists():
         compiler = shutil.which("g++") or shutil.which("clang++")
         if not compiler:
             raise RuntimeError("A C++17 compiler is required.")
         temporary = target.with_suffix("." + str(os.getpid()) + ".tmp.so")
+        flags = ["-mavx512f", "-mavx512dq"] if backend == "avx512" else ["-mavx2"]
         command = [compiler, "-O3", "-std=c++17", "-fPIC", "-shared", "-fopenmp",
-                   "-mavx512f", "-mavx512dq", "-Wno-ignored-attributes",
+                   *flags, "-Wno-ignored-attributes",
                    str(paths[0]), "-o", str(temporary)]
         subprocess.run(command, check=True, capture_output=True, text=True)
         os.replace(temporary, target)

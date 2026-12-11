@@ -174,6 +174,68 @@ original numerator and only writes a completed-kernel record after the
 full reduction, dimension transport, and regulator cancellation succeed.
 A timeout produces no completed-kernel record.
 
+## Original graph 49 and the recursive scalar route
+
+The original graph 49 now has its complete historical-source polynomial in
+[`case_049_polynomial.json.gz`](case_049_polynomial.json.gz). All 453,858
+interpolation slots are reconstructed with a strict 74-bit coefficient bound
+and the same three distinct 31-bit primes. There are 175,671 nonzero integer
+coefficients. Its two core automorphisms combine the full scalar contraction
+into 133,557 orbits; no orbit is omitted. The denominator level is seven.
+
+[`case_049_checks.json`](case_049_checks.json) independently integrates the
+original chain fibre by the separate thirteen-node rational rule at two
+conductance points. The reciprocal numerators are exactly
+
+\[
+-8998768152,\qquad -108305358573988.
+\]
+
+The conductance vectors are respectively `(1,1,1,1,1,1,1,1,1,1)` and
+`(1,2,3,1,2,3,1,2,3,1)`. Original grounded-Laplacian density checks and
+new original-sampler comparisons at each of the three reconstruction primes
+also pass. [`case_065_extended_checks.json`](case_065_extended_checks.json)
+applies these additional modular and support checks to the unchanged graph
+65 archive. Neither polynomial is an evaluated kernel.
+
+[`complete_cases.py`](complete_cases.py) retains the eleven original graph
+indices, all historical source components, the strict coefficient certificate
+and every scalar orbit. It supports the original FORCER choices
+`DIAMONDSMETHOD=1` and `TRIANGLESMETHOD=1`. Their recursive rules sort after
+each recurrence step, allowing equal intermediate terms to combine before
+the next step. Default options in `four_loop.py` remain unchanged.
+
+The pinned FORCER revision contains a one-line error in `triangleS1`: its
+loop flag is named by the `doloop` macro, but its final preprocessor test
+uses the unrelated bare dollar variable. The exact correction is retained
+as [`forcer-triangleS1.patch`](forcer-triangleS1.patch). It changes only
+that variable reference, without changing an integration-by-parts identity.
+Apply it to a separate copy of the pinned dependency:
+
+```sh
+git -C /absolute/path/to/forcer-recursive apply /absolute/path/to/forcer-triangleS1.patch
+```
+
+[`verify_recursive.py`](verify_recursive.py) reverses precisely that one
+line in memory and verifies that the recovered source hash is the original
+pinned hash. It then rediscovers all six ordinary basis rows and every Gram
+insertion, reduces both complete reference scalar numerators afresh, and
+compares their entire rational master vectors with the original default
+reduction. Both vectors agree before any dimension transport or Laurent
+expansion. The exact level-three and level-seven values above are then
+reproduced, including complete cancellation of all regulator poles.
+[`recursive_verification.json`](recursive_verification.json) and its
+[successful replay log](recursive_verification.log) record these checks.
+
+```sh
+python explore/circuit-general/missing-core-scalar-20261209/verify_recursive.py \
+  --form /absolute/path/to/form \
+  --forcer /absolute/path/to/forcer-recursive
+```
+
+This verifies the recursive implementation. A complete original kernel still
+requires its full scalar reduction and finite evaluation to finish.
+
 ## Reproduction
 
 The tested external dependencies are

@@ -1,0 +1,11 @@
+--- a/forcer/forcer-aux.h
++++ b/forcer/forcer-aux.h
+@@ -1569,7 +1569,7 @@
+     ModuleOption maximum, $`doloop';
+     ModuleOption local, $`a1', $`a2', $`E';
+     .sort:triangleS-`Z'-`nloop++';
+-    #if `$doloop'
++    #if `$`doloop''
+       #redefine loop "0"
+     #endif
+   #enddo

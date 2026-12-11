@@ -95,7 +95,8 @@ def valuation(value):
 
 
 class FourLoopCut:
-    def __init__(self, edges, cut, folder, executable, forcer, timeout=180):
+    def __init__(self, edges, cut, folder, executable, forcer, timeout=180,
+                 diamond_method=None, triangle_method=None):
         self.edges = tuple(tuple(edge) for edge in edges)
         if (not self.edges or any(len(edge) != 2 for edge in self.edges)
                 or any(not isinstance(vertex, int) or isinstance(vertex, bool) or vertex < 0
@@ -114,6 +115,12 @@ class FourLoopCut:
         self.executable = Path(executable).resolve()
         self.forcer = Path(forcer).resolve()
         self.timeout = timeout
+        if diamond_method not in (None, 1, 2, 3):
+            raise ValueError("FORCER's diamond method must be 1, 2 or 3.")
+        self.diamond_method = diamond_method
+        if triangle_method not in (None, 1, 2, 3):
+            raise ValueError("FORCER's triangle method must be 1, 2 or 3.")
+        self.triangle_method = triangle_method
         self.timings = {}
         source_digest = sha256()
         for path in sorted([self.forcer / "forcer.h"] + [path for path in (self.forcer / "forcer").iterdir()
@@ -162,7 +169,11 @@ class FourLoopCut:
 
     def run(self, name, terms, options="", statistics=False):
         expression = "\n+".join(f"tag^{i + 2}*({term})" for i, term in terms)
-        source = ("#-\n" + ("" if statistics else "Off Statistics;\n") + "#include- forcer.h\nS tag;\nL F=" + self.vertices
+        configuration = ("" if self.diamond_method is None else
+                         f'#define DIAMONDSMETHOD "{self.diamond_method}"\n')
+        configuration += ("" if self.triangle_method is None else
+                          f'#define TRIANGLESMETHOD "{self.triangle_method}"\n')
+        source = ("#-\n" + ("" if statistics else "Off Statistics;\n") + configuration + "#include- forcer.h\nS tag;\nL F=" + self.vertices
                   + "*(" + expression + ");\n#call Forcer(" + options + ")\n"
                   + f'#write <{name}.out> "%E",F\n.end\n')
         job, result = self.folder / (name + ".frm"), self.folder / (name + ".out")

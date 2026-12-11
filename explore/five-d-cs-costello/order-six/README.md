@@ -1,14 +1,59 @@
-# Sixth-order original tree and two-loop contributions in five-dimensional Chern–Simons theory
+# Sixth-order original contributions in five-dimensional Chern–Simons theory
+
+## Current complete sectors
+
+The [complete fifth-order cubic](../order-five/README.md) fixes all three
+sixth-order trees. Both theta sectors below are completely integrated.
+The [series-parallel calculation](series-parallel/README.md) now adds all
+165 original sixth-order placements on the three corresponding four-loop
+graphs, with every physical color and all 24 external permutations.
+The [complete six-loop census](census/README.md) contains 4,420 original
+graphs and their full physical color tensors: 4,373 tensors are nonzero
+and 47 vanish identically.
+
+The full sixth-order coefficient remains open. The unevaluated sectors are
+the other **47 four-loop graphs**, with **2,585 vertex placements**, and
+the **4,373 bare six-loop scalar graphs with nonzero physical color**.
+The census and the integrated partial sectors do not assign those values.
+
+[`current_checkpoint.py`](current_checkpoint.py) reconstructs the complete
+tree contribution from the original lower-order archive, checks it against
+the fifth-order assembly, and adds the full theta and series-parallel
+contributions. Their determining value divided by
+\(64(\epsilon\pi\nu)^3\) is
+
+\[
+\begin{aligned}
+&-\frac{396031}{111767040}\\
+&+N^2\left(\frac{976882381591}{67251824640000}
+ -\frac{285473157323\pi^2}{167382319104000}\right)\\
+&+N^4\left(\frac{59911066050763}{4707627724800000}
+ -\frac{10761623776753\pi^2}{8034351316992000}\right)\\
+&+N^6\left(-\frac{3172974557083}{2353813862400000}
+ +\frac{2015144547389\pi^2}{16068702633984000}\right).
+\end{aligned}
+\]
+
+This is the complete sum of the stated integrated sectors, not the full
+coefficient of \(i_6/(\epsilon\pi\nu)^3\). The original tree/theta archive
+below and the fifth-order assembly remain unchanged. The new exact sum,
+remaining counts and source hashes are in
+[`current_checkpoint.json`](current_checkpoint.json).
+
+```sh
+python explore/five-d-cs-costello/order-six/current_checkpoint.py
+```
+
+## Original tree and theta calculation
 
 This calculation completes the **two-loop contribution at formal order
 $\hbar^6$**, retaining every differentiated vertex, every original color
 contraction and the complete alternating momentum polynomials. It also gives
 all three tree coefficients, including the coefficient multiplying the
-still uncomputed fifth-order cubic.
+fifth-order cubic that was uncomputed at this archive's original checkpoint.
 
-The full sixth-order counterterm remains open: its fourth-loop decorated
-integrals and its bare six-loop integrals have not been evaluated here.
-The all-order existence theorem does not assign their numerical values.
+The full sixth-order counterterm remains open with the remainder stated
+above. The all-order existence theorem does not assign its numerical value.
 
 The conventions, $i_j$, $a$, $f$, $D$, $N$, $p_j$, $\epsilon$ and $\nu$
 are those of [the original higher-order calculation](../../../deepen/o3/higher_orders/README.md)
@@ -187,9 +232,10 @@ coefficient, all order-two decorations on the four-loop graphs and the
 bare six-loop contacts before dividing the whole detector value by $64$.
 There are $10+\binom{10}{2}=55$ original vertex placements on each of the
 50 four-loop graph classes, hence **2,750** four-loop decorated placements
-still to integrate. Computing $i_5$ itself also requires the single
-order-one decoration of the four-loop graphs. None of these terms is
-silently set to zero.
+in the original sector. The later calculation at the top of this page
+integrates all 165 series-parallel placements, leaving 2,585. The completed
+fifth-order calculation separately supplies its single order-one decorations
+and the previously missing tree. No remaining term is set to zero.
 
 ## 5. Independent-method exact controls
 
