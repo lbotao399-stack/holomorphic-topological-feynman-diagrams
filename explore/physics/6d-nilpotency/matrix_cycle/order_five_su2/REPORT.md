@@ -246,8 +246,15 @@ equalities against direct integration, recorded in
 Both implementations reproduce the entire fourth-order archive, including
 both scalar placements, all 44 compositions and the counts of conditional
 moments and current transfers. The complete fifth-order triangle replay
-is a separate calculation; its completion and exact archive comparison
-are recorded in `STATUS.json`.
+also finishes both placements. Its independent local integrations use
+3,498 and 3,216 exact triangle matrices, respectively. The entire
+[order5_triangle_integrated.json](order5_triangle_integrated.json) archive
+is byte-for-byte identical to the full $w$-first archive: both nonzero
+scalars, all 148 ordered compositions, every color and component check,
+and every moment and current-transfer count agree. Both archive hashes
+are `7b858bc2a8005abd277ab6a3d7026ee71193c142de1f15d039b44d0a20c3333f`.
+The source-pinned comparison is recorded in
+[integration_order_comparison.json](integration_order_comparison.json).
 
 ## Reproduction
 

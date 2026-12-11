@@ -236,6 +236,24 @@ python explore/circuit-general/missing-core-scalar-20261209/verify_recursive.py 
 This verifies the recursive implementation. A complete original kernel still
 requires its full scalar reduction and finite evaluation to finish.
 
+The graph-65 added-edge cut has five masters, whereas the zigzag control
+above has six. [`verify_nonplanar.py`](verify_nonplanar.py) therefore also
+calibrates this different complete master space against all eighteen
+archived level-three periods of `K33+e`. It rediscovers the ordinary basis
+and every Gram insertion, then independently reduces and transports each
+period. Every complete value agrees with the earlier regulator-free
+period table. The unit-power level-two control also gives exactly
+
+\[
+I_2(K_{3,3}+e;1,1,1,1,1,1,1,1,1,1)=36\zeta(3)^2.
+\]
+
+The complete five-master basis, all eighteen results and source hashes are
+in [`nonplanar_verification.json`](nonplanar_verification.json), with the
+[successful replay log](nonplanar_verification.log). This validates the
+scalar family and dimension-transport normalization used in the original
+graph-65 calculation; it does not evaluate its level-seven numerator.
+
 ## Complete rational batching and recoverable reductions
 
 [`batch_scalar.py`](batch_scalar.py) partitions the entire ordered scalar

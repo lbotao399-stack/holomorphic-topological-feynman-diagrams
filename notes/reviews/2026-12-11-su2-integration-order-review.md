@@ -115,9 +115,17 @@ Q_5Q_0=
 
 The reviewer independently checked the arithmetic of every archived
 composition and their zero sum, the two placement records, and their
-720/120 permutation counts. The complete fifth-order triangle-order
-integration was still running when this review was filed; no completed
-independent fifth-order replay is asserted here.
+720/120 permutation counts. After the separate complete fifth-order
+triangle-order integration finished both placements, the reviewer
+compared the two full archives byte for byte. They are identical,
+including all 49 graph rows, all 148 compositions and all retained
+placement statistics. Every source and archive hash in the separate
+`integration_order_comparison.json` receipt was also checked.
+Their common SHA256 is
+`7b858bc2a8005abd277ab6a3d7026ee71193c142de1f15d039b44d0a20c3333f`.
+The reviewer ran the bounded 4,032-polynomial transfer comparison
+and the full archive comparison; the separate full scalar integrations
+were run by the implementing agent.
 
 ## Scope
 

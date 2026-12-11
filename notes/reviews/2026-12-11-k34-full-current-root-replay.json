@@ -1,0 +1,23 @@
+{
+  "checks_sha256": "fbd3ea990bcc30ea8a142bfc62f0ffae057ed0645904bdeb8eaee828da8a98bb",
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python explore/circuit-general/subdivided-bipartite/all-first-currents/calculate.py",
+  "complete_independent_coefficients": 166,
+  "core_conservation_coefficient_positions": 5544,
+  "date": "2026-12-11",
+  "exit_code": 0,
+  "independent_assembly_receipt": "notes/reviews/2026-12-11-k34-full-current-independent-assembly.json",
+  "log_path": "notes/reviews/2026-12-11-k34-full-current-root-replay.log",
+  "log_sha256": "b9b9f7d72ba7e1482c761921110e835de669840c6cddd2c585b617cdfb65e0ca",
+  "mode": "Complete default read-only recomputation; no --write option and no cached scalar coefficients.",
+  "ordinary_terminal_moments": 500510,
+  "original_conservation_coefficient_positions": 24024,
+  "original_edges": 13,
+  "original_grounded_rational_controls": 332,
+  "raised_terminal_moments": 690757,
+  "scope": "Complete thirteen-edge first-current tensor at every balanced original source; not an unrestricted higher-current or primitive-core completion.",
+  "separately_integrated_original03_coefficients": 17,
+  "source_after_sha256": "44ad852555ca47a2fe9addc5c80fa347c0abeaf99d099dc3c3de8e5aee290bf9",
+  "source_before_sha256": "44ad852555ca47a2fe9addc5c80fa347c0abeaf99d099dc3c3de8e5aee290bf9",
+  "status": "pass",
+  "values_sha256": "ea07b0b3896f31a95e92647b2c7708e97304c9489bbc44e194084eabd0afe277"
+}
