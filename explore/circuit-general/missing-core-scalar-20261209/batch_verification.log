@@ -1,0 +1,28 @@
+complete scalar batch 1/7; original orbits 11/74
+complete scalar batch 2/7; original orbits 22/74
+complete scalar batch 3/7; original orbits 33/74
+complete scalar batch 4/7; original orbits 44/74
+complete scalar batch 5/7; original orbits 55/74
+complete scalar batch 6/7; original orbits 66/74
+complete scalar batch 7/7; original orbits 74/74
+{
+  "complete_batches": 7,
+  "complete_master_coefficient_pole_order": 3,
+  "complete_unsplit_master_vector_equal": true,
+  "full_original_kernels_added": 0,
+  "independent_scalar_table_combination_equal": true,
+  "original_scalar_periods": 74,
+  "pass": true,
+  "source_sha256": {
+    "fiveloop/tables/Z5_q3.json": "edb733859a1b558494cfee5122ac3cc7abed76e50ff1f29045d06b0b1ccf6084",
+    "missing-core-scalar-20261209/batch_scalar.py": "83da1f20bbd9971119bca24028474d8698c8544c748d0b8a928910c27ec3a878",
+    "missing-core-scalar-20261209/four_loop.py": "8a24a9b0a1328455fcf5323abd812eedc56b5496f8edf25ee2ea47879cc75180",
+    "missing-core-scalar-20261209/verify_batches.py": "d797214cb9d4aeb580470afc9222701a0d473d5e33aebb2fc17539eaadb7e9de"
+  },
+  "toolchain": {
+    "forcer_sources_sha256": "5ad76e0e6bc34768906cf8c5047a1d99db927c7f767b0d7d4518833a6aac6fbf",
+    "form_executable_sha256": "b477a005e0e8bd97a08941d10c271d11b51ace3a9a9ffaa4e055fcdb567e4a58",
+    "form_version": "FORM 5.0.2 (Sep 16 2026, v5.0.2)"
+  },
+  "value": "-27*z3**2/2 + 1229*z3/3 + 1000*z5/3 - 12495*z7/16 - 92/3"
+}

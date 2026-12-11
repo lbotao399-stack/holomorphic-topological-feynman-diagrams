@@ -1,0 +1,65 @@
+{
+  "fresh_full_74_period_replay": {
+    "complete_batches": 7,
+    "complete_master_coefficient_pole_order": 3,
+    "complete_unsplit_master_vector_equal": true,
+    "full_original_kernels_added": 0,
+    "independent_scalar_table_combination_equal": true,
+    "original_scalar_periods": 74,
+    "pass": true,
+    "source_sha256": {
+      "fiveloop/tables/Z5_q3.json": "edb733859a1b558494cfee5122ac3cc7abed76e50ff1f29045d06b0b1ccf6084",
+      "missing-core-scalar-20261209/batch-form.set": "fc1ea4c7097223eb0d1dddaa20ae9141665b799e88109f612ce457f3c734cd90",
+      "missing-core-scalar-20261209/batch_scalar.py": "060ea8cc4f095bae84253161315fa9d17e5574061c7f135ae0eb07260624a7b4",
+      "missing-core-scalar-20261209/four_loop.py": "8a24a9b0a1328455fcf5323abd812eedc56b5496f8edf25ee2ea47879cc75180",
+      "missing-core-scalar-20261209/verify_batches.py": "af72967738a35a98a2c698ecffdb3e0963c877f6e9ece33d3c535ef2700dea91"
+    },
+    "toolchain": {
+      "checkpoint_driver_sha256": {
+        "batch_scalar.py": "060ea8cc4f095bae84253161315fa9d17e5574061c7f135ae0eb07260624a7b4",
+        "complete_cases.py": "dd0559fcb16c9424defaa53b0309ae5502e9247defd280198f4c2876439e7520",
+        "four_loop.py": "8a24a9b0a1328455fcf5323abd812eedc56b5496f8edf25ee2ea47879cc75180",
+        "original.py": "3a9bea686dc952c1f1223c607ef277bacb552e5c2c08476c15bd498e872c47a9",
+        "resume_scalar.py": "708b1b91534f2dec7c955a8e5b69fe9d7ecf33404e9c04fb190c68acb2d9d62a"
+      },
+      "forcer_sources_sha256": "5ad76e0e6bc34768906cf8c5047a1d99db927c7f767b0d7d4518833a6aac6fbf",
+      "form_executable_sha256": "b477a005e0e8bd97a08941d10c271d11b51ace3a9a9ffaa4e055fcdb567e4a58",
+      "form_setup_sha256": "fc1ea4c7097223eb0d1dddaa20ae9141665b799e88109f612ce457f3c734cd90",
+      "form_version": "FORM 5.0.2 (Sep 16 2026, v5.0.2)"
+    },
+    "value": "-27*z3**2/2 + 1229*z3/3 + 1000*z5/3 - 12495*z7/16 - 92/3"
+  },
+  "full_original_kernels_added": 0,
+  "native_recovery_and_identity_controls": {
+    "checkpoint_saved_before_interruption": true,
+    "control_FORM_source_sha256": "dcf6a3422ba8d18d2c27e39e4031595b3ab639bb1d5565091a46db34e6f60001",
+    "control_checkpoint_interval": "every module; production interval unchanged at 60 seconds",
+    "exact_polynomial_check": "(1-x^2)^8",
+    "forced_interruption_exit_code": -9,
+    "native_result_sha256": "8713f8dacd777c6d464c934815cbee317917a1cf07ecc5881edc2207870220a5",
+    "rejected_before_subprocess": [
+      "missing_active_identity",
+      "changed_complete_FORM_input",
+      "mismatched_active_source_hash",
+      "changed_buffer_provenance",
+      "changed_executable_provenance"
+    ],
+    "resumed_output_equals_uninterrupted_bytes": true,
+    "resumed_with_identical_input_and_executable": true,
+    "saved_native_files": [
+      "FORMrecv.tmp"
+    ],
+    "successful_recovery_removes_native_files": true
+  },
+  "pass": true,
+  "reference_documentation": "https://form-dev.github.io/form-docs/v5.0.2/manual/",
+  "source_sha256_before_and_after": {
+    "explore/circuit-general/missing-core-scalar-20261209/batch-form.set": "fc1ea4c7097223eb0d1dddaa20ae9141665b799e88109f612ce457f3c734cd90",
+    "explore/circuit-general/missing-core-scalar-20261209/batch_scalar.py": "060ea8cc4f095bae84253161315fa9d17e5574061c7f135ae0eb07260624a7b4",
+    "explore/circuit-general/missing-core-scalar-20261209/complete_cases.py": "dd0559fcb16c9424defaa53b0309ae5502e9247defd280198f4c2876439e7520",
+    "explore/circuit-general/missing-core-scalar-20261209/four_loop.py": "8a24a9b0a1328455fcf5323abd812eedc56b5496f8edf25ee2ea47879cc75180",
+    "explore/circuit-general/missing-core-scalar-20261209/original.py": "3a9bea686dc952c1f1223c607ef277bacb552e5c2c08476c15bd498e872c47a9",
+    "explore/circuit-general/missing-core-scalar-20261209/resume_scalar.py": "708b1b91534f2dec7c955a8e5b69fe9d7ecf33404e9c04fb190c68acb2d9d62a",
+    "explore/circuit-general/missing-core-scalar-20261209/verify_batches.py": "af72967738a35a98a2c698ecffdb3e0963c877f6e9ece33d3c535ef2700dea91"
+  }
+}

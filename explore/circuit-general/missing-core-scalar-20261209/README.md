@@ -236,6 +236,74 @@ python explore/circuit-general/missing-core-scalar-20261209/verify_recursive.py 
 This verifies the recursive implementation. A complete original kernel still
 requires its full scalar reduction and finite evaluation to finish.
 
+## Complete rational batching and recoverable reductions
+
+[`batch_scalar.py`](batch_scalar.py) partitions the entire ordered scalar
+orbit list into consecutive disjoint batches. Every completed batch stores
+its full rational master vector, before any Laurent expansion. The vectors
+are added as exact rational functions, and dimension transport and finite
+evaluation occur only after every original orbit has been included. A
+partial checkpoint never writes a completed-kernel value.
+
+The fresh [`verify_batches.py`](verify_batches.py) calculation includes all
+74 scalar periods of the independently checked level-three zigzag table.
+Seven batches and the complete unsplit reduction give identical rational
+master vectors. Their finite value is
+
+\[
+-\frac{27}{2}\zeta(3)^2+\frac{1229}{3}\zeta(3)
++\frac{1000}{3}\zeta(5)-\frac{12495}{16}\zeta(7)-\frac{92}{3}.
+\]
+
+The reference-table combination gives the same value independently. The
+combined master coefficients have pole order three. The exact output and
+source hashes are in [`batch_verification.json`](batch_verification.json).
+An independent replay also checks partial completion, zero-new-batch
+recovery, rejection of a changed denominator, and regeneration of an
+intentionally corrupted cached output.
+
+[`batch-form.set`](batch-form.set) reduces the in-memory sorting, scratch
+and hide buffers. FORM's external sorting remains exact. No polynomial
+degree, rational-function degree, regulator order or term-size cutoff is
+introduced. The setup file is hashed with every result and a different
+setup in the same work directory is rejected.
+
+[`resume_scalar.py`](resume_scalar.py) additionally enables native FORM
+checkpoints at completed modules, with a minimum interval of sixty
+seconds. A long individual module can therefore run for longer than sixty
+seconds between saves. Restart the identical command and work directory
+to resume with FORM's `-R` option. Recovery requires the same generated
+FORM input, executable, FORCER source tree, setup and Python drivers.
+Successful completion removes the native recovery files and writes the
+ordinary hash-bound result manifest. The
+[official FORM checkpoint specification](https://form-dev.github.io/form-docs/stable/manual/)
+describes this module-level recovery mechanism.
+
+An independent calculation reran all 74 reference periods through this
+driver. A separate actual FORM process was killed after writing a native
+checkpoint, recovered with unchanged input, and reproduced its complete
+uninterrupted polynomial byte-for-byte. Five incompatible recovery
+identities were rejected before execution. The
+[batch review](../../../notes/reviews/2026-12-11-batch-scalar-independent-review.md)
+and [native-recovery review](../../../notes/reviews/2026-12-11-native-checkpoint-independent-review.md)
+retain the fresh checks. These implementation checks add no original
+kernel value or score.
+
+For example, the complete graph-65 aggregate can be run as one batch:
+
+```sh
+python explore/circuit-general/missing-core-scalar-20261209/resume_scalar.py \
+  --index 65 \
+  --polynomial /absolute/path/to/case_065_polynomial.json.gz \
+  --form /absolute/path/to/form \
+  --forcer /absolute/path/to/forcer-recursive \
+  --workdir /absolute/path/to/scalar65-full-checkpoint \
+  --cut 8 --batch-size 19979 --timeout 3600
+```
+
+The run retains all 19,979 orbits. A timeout retains any successfully saved
+native module but supplies no completed integral.
+
 ## Reproduction
 
 The tested external dependencies are

@@ -1,18 +1,30 @@
-# Fifth-order physical-color control: pending numerical integral
+# Complete fifth-order physical-color functional
 
-**The fifth-order numerical matrix element is not yet certified.**
-The completed results below are the exact support, color and component
-calculations, the original-circuit zero-source identity, the symbolic
-local integration formula and the fourth-order calibration. The pending
-fifth-order values are explicitly null in
-[order5_support.json](order5_support.json). No new B4 score or unrestricted
-physical-color Ward identity is claimed.
+The two original fifth-order path integrals are now evaluated exactly.
+For the fully specified observable and eight ghost waves below,
 
-The optional long run was stopped before a fifth-order numerical
-certificate was completed. Its partial runtime log is not part of this
-checkpoint. The four bounded verification commands below were independently
-replayed in the parent integration session on 2026-12-08; every archive
-comparison and stated count passed.
+$$
+Q_0Q_5=\frac{5354719408911241855561}{10452908777472000000000},
+\qquad
+Q_5Q_0=-\frac{5354719408911241855561}{10452908777472000000000}.
+$$
+
+Every one of the 148 ordered compositions is recorded in
+[order5_w_integrated.json](order5_w_integrated.json). The other 146
+compositions vanish by the previously established original-source and
+physical-color identities. The complete sum is zero.
+
+The earlier [order5_support.json](order5_support.json) remains an unchanged
+pre-integration support certificate: its two null numerical entries are
+superseded by the full numerical archive above. Its four bounded checks
+were independently replayed on 2026-12-08. The present calculation retains
+that observable, every original source, every original current and all
+720 source permutations and 120 input-jet permutations per placement.
+
+This is the specified physical-color functional. It does not determine
+the 49 relative graph weights, prove unrestricted fifth-order physical
+nilpotency, or resolve the ten-dimensional anomaly-class gate. No score
+change is assigned in this calculation directory.
 
 ## The fully specified matrix element
 
@@ -104,7 +116,7 @@ zero-source certificate; its rooted weight is $1/2$.
 Therefore 96 classical/nonpath pairs and all 50 positive-loop pairs
 vanish. The remaining two ordered compositions are
 $Q_0Q_{\mathrm{G5.28}}$ and $Q_{\mathrm{G5.28}}Q_0$.
-Their scalar integrations are the pending part.
+Their scalar integrations are given completely below.
 
 The original-circuit check uses no path chart.
 [zero_source.json](zero_source.json) records 72 rooted graphs through
@@ -184,7 +196,60 @@ permutations are included. [order4.json](order4.json) agrees exactly with
 the earlier independent permutation-by-permutation integration. The
 new run took 66.3 seconds.
 
-## Reproduction and pending checkpoint
+## The two complete fifth-order scalar integrals
+
+The complete scalar at both original placements is retained:
+
+| Original input-spoke slot | Original output vertex | Complete antisymmetrized scalar |
+|---:|---:|---:|
+| 1 | 10 | $-5354719408911241855561/10452908777472000000000$ |
+| 5 | 2 | $-5354719408911241855561/10452908777472000000000$ |
+
+In the following display, the subscripts list the original input-spoke
+slot and output vertex. Combining the rooted factor, the component sign
+and the physical color gives, separately at each placement,
+
+$$
+(Q_0Q_5)_{(1,10)}=(Q_0Q_5)_{(5,2)}
+=\frac{5354719408911241855561}{20905817554944000000000},
+$$
+
+$$
+(Q_5Q_0)_{(1,10)}=(Q_5Q_0)_{(5,2)}
+=-\frac{5354719408911241855561}{20905817554944000000000}.
+$$
+
+The two calculations use respectively 16,284 and 16,387 distinct complete
+conditional moments, and 64,560 and 48,012 distinct current transfers.
+Both sums include all 720 source permutations and all 120 jet permutations.
+All 4,116 physical color comparisons and all 240 input-component signs are
+checked during the complete calculation. Its archive SHA-256 is
+`7b858bc2a8005abd277ab6a3d7026ee71193c142de1f15d039b44d0a20c3333f`.
+
+The new [suffix_w_integrated.py](suffix_w_integrated.py) changes only the
+order of exact polynomial integration. The conditional suffix does not
+depend on the local variable $w$, so its local coefficient is integrated
+over $0<w<1$ before multiplying that suffix. Every term of the original
+finite recurrence remains present. The unchanged `calculate.py` performs
+the original physical assembly and all 148 composition entries.
+
+The second implementation
+[suffix_triangle_integrated.py](suffix_triangle_integrated.py) also
+performs the local triangular integral before multiplication by its
+remaining source coefficient. For each homogeneous degree of the full
+suffix, it translates by the next source and retains every resulting
+degree. The denominators are exactly those obtained by the elementary
+monomial moments above. Its transfer formula passes 4,032 exact polynomial
+equalities against direct integration, recorded in
+[triangle_transfer_checks.json](triangle_transfer_checks.json).
+
+Both implementations reproduce the entire fourth-order archive, including
+both scalar placements, all 44 compositions and the counts of conditional
+moments and current transfers. The complete fifth-order triangle replay
+is a separate calculation; its completion and exact archive comparison
+are recorded in `STATUS.json`.
+
+## Reproduction
 
 The completed, short checks are:
 
@@ -197,15 +262,14 @@ The completed numerical calibration is:
 
     python explore/physics/6d-nilpotency/matrix_cycle/order_five_su2/calculate.py --order 4
 
-To compute and archive the still-pending fifth-order integrals:
+Replay the complete fifth-order result with its exact local $w$ integral:
 
-    python -u explore/physics/6d-nilpotency/matrix_cycle/order_five_su2/calculate.py --order 5 --write
+    PYTHONPATH=code python -u explore/physics/6d-nilpotency/matrix_cycle/order_five_su2/complete_w_integrated.py --order 5
 
-After that command completes, the same command without the final flag
-replays its exact archive. Until completion, the null entries in the
-support certificate must not be replaced by a claimed numerical result.
+The independent triangle integration uses:
 
-Even a completed soft-ghost cancellation would test gauge covariance on
-this specified functional. It would not determine all 49 relative
-weights, prove unrestricted physical-color fifth-order nilpotency, or
-resolve the ten-dimensional anomaly-class gate.
+    PYTHONPATH=code python -u explore/physics/6d-nilpotency/matrix_cycle/order_five_su2/complete_triangle_integrated.py --order 5
+
+Each wrapper compares the entire numerical archive by default. The
+`--write` option is reserved for generating its own archive. The unchanged
+original recurrence is also available in `calculate.py`.

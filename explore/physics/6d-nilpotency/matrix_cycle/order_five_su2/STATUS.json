@@ -1,21 +1,23 @@
 {
-  "status": "pending",
-  "certified_order_five_numerical_value": false,
+  "status": "complete specified fifth-order physical functional",
+  "certified_order_five_numerical_value": true,
   "completed": [
     "all graph and color support",
     "zero-source circuit identity",
     "all input component signs",
     "symbolic local cofactor and currents",
     "exact local moments",
-    "full fourth-order numerical calibration"
+    "full fourth-order numerical calibration",
+    "two complete fifth-order antisymmetric path integrals",
+    "all 148 original ordered composition values",
+    "full fourth-order replay by two integration orders",
+    "4032 independently replayed exact triangle polynomial identities",
+    "independent proof and full-archive arithmetic review"
   ],
-  "pending": [
-    "two fifth-order antisymmetric path integrals"
-  ],
-  "resume_command": "python -u explore/physics/6d-nilpotency/matrix_cycle/order_five_su2/calculate.py --order 5 --write",
+  "pending": [],
   "scope": "one specified soft-ghost physical functional; no unrestricted nilpotency or relative-weight claim",
   "score_change": 0,
-  "run_state": "stopped before the fifth-order numerical certificate completed",
+  "run_state": "both exact scalar placements and all 148 compositions completed",
   "independent_replay": {
     "date": "2026-12-08",
     "reviewer": "parent integration session",
@@ -36,5 +38,13 @@
       "matrix_comparisons": 8232
     },
     "all_exit_codes": 0
-  }
+  },
+  "replay_command": "PYTHONPATH=code python -u explore/physics/6d-nilpotency/matrix_cycle/order_five_su2/complete_w_integrated.py --order 5",
+  "complete_numerical_archive": "order5_w_integrated.json",
+  "complete_numerical_archive_sha256": "7b858bc2a8005abd277ab6a3d7026ee71193c142de1f15d039b44d0a20c3333f",
+  "weighted_Q0_Q5": "5354719408911241855561/10452908777472000000000",
+  "weighted_Q5_Q0": "-5354719408911241855561/10452908777472000000000",
+  "residual": "0",
+  "independent_integration_order_review": "../../../../../notes/reviews/2026-12-11-su2-integration-order-review.md",
+  "full_fifth_order_triangle_replay": "running; no completed second-integration equality claimed yet"
 }
