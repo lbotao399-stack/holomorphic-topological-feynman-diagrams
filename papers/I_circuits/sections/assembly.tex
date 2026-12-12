@@ -1,0 +1,309 @@
+\section{A complete physical assembly in three dimensions}
+\label{assembly:physical}
+
+We now assemble a physical local operator, including its original
+derivative insertion.  The theory has one holomorphic and one real
+topological direction, gauge group $\mathrm U(1)$, one chiral field of
+charge $+1$, zero Chern--Simons level and zero superpotential.  We work
+in its perturbative zero-monopole sector.  This example tests the step
+from geometric kernels to an interacting differential independently of
+the two-holomorphic-dimensional forest family above.
+
+\subsection{Fields, contractions and the required graphs}
+
+Write $\partial=\partial_z$.  The ghost $c$ and dual matter field $\psi$
+are odd; the gauge dual $B$ and matter field $\phi$ are even.  The
+interaction and the symmetric edge pairings are
+\begin{equation}
+ I=\psi c\phi,\qquad \eta(c,B)=\eta(B,c)=1,\qquad
+ \eta(\phi,\psi)=\eta(\psi,\phi)=1.
+ \label{assembly:interaction}
+\end{equation}
+All other pairings vanish.  These are the abelian specialization of
+the holomorphic twist of \cite[Section~3.3, equations~(81) and~(83)]{costello2020},
+with the field and tree-sign convention fixed by the next equation.
+The single-edge contraction gives the odd derivation
+\begin{equation}
+ Q_0c=0,\quad Q_0B=-\psi\phi,\quad
+ Q_0\phi=c\phi,\quad Q_0\psi=-c\psi,\qquad [Q_0,\partial]=0.
+ \label{assembly:classical}
+\end{equation}
+The cancellation $Q_0^2=0$ follows by the graded Leibniz rule.
+
+At two loops the ordered product is $I_0I_1I_2O$, with insertion
+vertex $3$ grounded.  Its five edges form $K_4$ with one edge removed.
+Order the remaining edges lexicographically and orient each from its
+smaller endpoint to its larger endpoint.  If the removed edge joins
+two interaction vertices, the insertion has degree three; this is the
+fan.  If it meets vertex $3$, the insertion has degree two; this is the
+tadpole.  Figure~\ref{assembly:graphs} displays one representative of
+each.  The two-vertex admissibility bound allows at most one edge
+between any two vertices, so the six choices of removed edge exhaust
+the labelled graphs.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.8,line width=.7pt,
+ bulk/.style={circle,fill=black,inner sep=2pt},
+ root/.style={rectangle,draw,fill=white,inner sep=3pt}]
+\begin{scope}
+\coordinate (0) at (-1.7,0); \coordinate (1) at (0,1);
+\coordinate (2) at (1.7,0); \coordinate (3) at (0,-1);
+\draw (0)--(1)--(2)--(3)--(0) (1)--(3);
+\foreach \v in {0,1,2}\node[bulk] at (\v){};
+\node[root] at (3){};
+\node[left] at (0){$0$};\node[above] at (1){$1$};
+\node[right] at (2){$2$};\node[below] at (3){$O$};
+\node at (0,-2){fan: removed edge $(0,2)$};
+\end{scope}
+\begin{scope}[shift={(7,0)}]
+\coordinate (0) at (-1.7,0); \coordinate (1) at (0,1);
+\coordinate (2) at (0,-1); \coordinate (3) at (1.7,0);
+\draw (0)--(1)--(2)--(0) (1)--(3)--(2);
+\foreach \v in {0,1,2}\node[bulk] at (\v){};
+\node[root] at (3){};
+\node[left] at (0){$0$};\node[above] at (1){$1$};
+\node[below] at (2){$2$};\node[right] at (3){$O$};
+\node at (0,-2){tadpole: removed edge $(0,3)$};
+\end{scope}
+\end{tikzpicture}
+\caption{Every dot contributes the ordered interaction $\psi c\phi$;
+the square contributes the entire local operator.  The five propagators
+are ordered by their endpoint pairs.  Each graph has a reflection of
+order two; the explicit labelled sum below divides by $3!$ and retains
+every assignment of the insertion's letters.}
+\label{assembly:graphs}
+\end{figure}
+
+\subsection{Original Gaussian form and absolute normalization}
+
+For real coordinate $u$ and heat time $t>0$, use the normalized
+Schwinger form of \cite[Section~3.4, equations~(3.13)--(3.14), and
+Appendix~B]{gaiotto2024},
+\begin{equation}
+ \mathcal P=\frac{e^{-u^2/t-z\bar z/t}}{\sqrt\pi}
+ d(\bar z/t)\wedge d(u/\sqrt t).
+ \label{assembly:propagator}
+\end{equation}
+At each integrated vertex the holomorphic volume $dz/(2\pi i)$ is
+oriented to give a positive normalized Gaussian.  This convention
+also fixes the tree operator \eqref{assembly:classical}.
+The original edge variables are $\bar z_e=\bar z_v-\bar z_w$ and
+$u_e=u_v-u_w$ for $e=(v,w)$.  Before integrating positions,
+\begin{equation}
+ t_e^{7/2}d(\bar z_e/t_e)\wedge d(u_e/\sqrt{t_e})
+ =(t_e d\bar z_e-\bar z_e dt_e)
+   \wedge(t_e du_e-u_e dt_e/2).
+ \label{assembly:edge-form}
+\end{equation}
+Let $L$ be the grounded weighted Laplacian and let $U$ be the
+spanning-tree polynomial.  The determinant identity is
+$\det L=U/\prod_e t_e$.  The antiholomorphic mean is
+$L^{-1}\lambda$, its connected antiholomorphic covariance is zero,
+and the real covariance is $L^{-1}/2$.
+Thus each nonzero marked term of the ten-form has two
+antiholomorphic means and one real covariance.
+
+For the tadpole with edges
+$(0,1),(0,2),(1,2),(1,3),(2,3)$, let
+$A=t_0+t_1$ and $C=t_3+t_4$.  Then
+$U=A t_2+AC+t_2 C$ and
+$\lambda_3=-\lambda_0-\lambda_1-\lambda_2$.
+In vertex-major order
+$d\bar z_0,du_0,d\bar z_1,du_1,d\bar z_2,du_2$, followed by
+the remaining $dt$'s, the cofactor at heat mark $j$ is
+\begin{equation}
+ \frac{(-1)^j t_j(\prod_e t_e)^2}{8U}\lambda_0\lambda_3,
+ \qquad j=0,1,2,3,4.
+ \label{assembly:cofactor}
+\end{equation}
+The unmarked edge supplies either
+$-t_e\bar z_e\,dt_e\wedge du_e$ or
+$-t_eu_e\,d\bar z_e\wedge dt_e/2$.
+Choosing the two edges of the first kind and taking the determinant
+of the ten differential covectors gives \eqref{assembly:cofactor}
+directly.  The Gaussian normalization left after the three position
+integrals is $1/[\pi(\prod_e t_e)^2U^{3/2}]$.
+For $\omega=\sum_j(-1)^jt_j\,dt_0\wedge\cdots\widehat{dt_j}
+\cdots\wedge dt_4$, the position form and circuit form are therefore
+\begin{equation}
+ \Omega^{\rm GKW}=\frac{\lambda_0\lambda_3}{8\pi U^{5/2}}\omega,
+ \qquad
+ \Omega^{\rm htk}=-\frac{\lambda_0\lambda_3}{2U^{5/2}}\omega,
+ \qquad
+ \Omega^{\rm GKW}=-\frac{\Omega^{\rm htk}}{4\pi}.
+ \label{assembly:normalization}
+\end{equation}
+All thirty marked cofactors of the six labelled graphs obey the
+corresponding identity in the original five times and three free sources.
+No orientation sign is fitted to the desired operator coefficient.
+
+We write $\widehat Q_2$ for the labelled Wick sum formed from $K/\pi$.
+In the loop convention $\hbar/(2\pi i)$, the conversion is
+\begin{equation}
+ \left(\frac{\hbar}{2\pi i}\right)^2
+ \left(-\frac{K}{4\pi}\right)
+ =\frac{\hbar^2}{16\pi^2}\frac K\pi.
+ \label{assembly:coupling}
+\end{equation}
+Both the propagator normalization and the loop coupling are now fixed.
+
+\subsection{Every required integral, including the derivative}
+
+Set the resistance of the one-edge path to one.  Split the two other
+paths into $Ax,A(1-x)$ and $Cy,C(1-y)$, with $0<x,y<1$.
+The measure is $AC\,dA\,dC\,dx\,dy$ and $U=A+C+AC$.
+Substitution $C=Av/(1+A)$ gives the exact integral
+\begin{align}
+ \int_0^\infty\!\!\int_0^\infty
+ \frac{A^rC^s\,dC\,dA}{(A+C+AC)^h}
+ &=\int_0^\infty\frac{v^s\,dv}{(1+v)^h}
+   \int_0^\infty\frac{A^{r+s+1-h}\,dA}{(1+A)^{s+1}}\notag\\
+ &=\frac{\Gamma(h-r-1)\Gamma(h-s-1)
+             \Gamma(r+s+2-h)}{\Gamma(h)}.
+ \label{assembly:beta}
+\end{align}
+The three numerator arguments must be positive.  For the bare graph
+$r=s=1,h=5/2$, this is $2\pi/3$.
+For a word of $m$ original currents, the tree-current formula
+\eqref{networks:tree-current} supplies $m$ cotree monomials.
+Each uses edges of two different paths, so their total powers
+$i,j$ on the two split paths satisfy $i,j\le m$ and $i+j\ge m$.
+Then $r=1+i,s=1+j,h=m+5/2$ gives the positive arguments
+$m-i+1/2,m-j+1/2,i+j-m+3/2$.
+The split integrals are
+$\int_0^1x^a(1-x)^b dx=a!b!/(a+b+1)!$.
+This proves absolute convergence and supplies every finite current moment.
+
+The six complete bare kernels, with the stated edge order, are
+\begin{equation}
+\begin{array}{c|rrrrrr}
+ \text{removed edge}&01&02&03&12&13&23\\ \hline
+ K/\pi&-\lambda_0\lambda_1/3&\lambda_0\lambda_2/3&
+ -\lambda_0\lambda_3/3&\lambda_1\lambda_2/3&
+ -\lambda_1\lambda_3/3&\lambda_2\lambda_3/3
+\end{array}
+\label{assembly:bare-kernels}
+\end{equation}
+A derivative on the input $\phi$ contributes the original current
+$+y_{e}$ because the insertion is the head of every spoke.
+All six required first-current integrals are listed in
+Table~\ref{assembly:currents}.  The three free sources are retained
+until they differentiate the actual surviving fields.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{c c l r}
+\toprule
+removed edge & differentiated spoke $e$ & $30\int y_e\Omega^{\rm htk}/\pi$ & Wick sign\\
+\midrule
+$01$&$13$&$-\lambda_0\lambda_1(\lambda_0+6\lambda_1+2\lambda_2)$&$-1$\\
+$01$&$03$&$-\lambda_0\lambda_1(6\lambda_0+\lambda_1+2\lambda_2)$&$+1$\\
+$02$&$23$&$\lambda_0\lambda_2(\lambda_0+2\lambda_1+6\lambda_2)$&$+1$\\
+$02$&$03$&$\lambda_0\lambda_2(6\lambda_0+2\lambda_1+\lambda_2)$&$-1$\\
+$12$&$13$&$\lambda_1\lambda_2(2\lambda_0+6\lambda_1+\lambda_2)$&$-1$\\
+$12$&$23$&$\lambda_1\lambda_2(2\lambda_0+\lambda_1+6\lambda_2)$&$+1$\\
+\bottomrule
+\end{tabular}
+\caption{The complete derivative fan integrals for $B\partial\phi\,\psi$.
+The sign moves the contracted pairs to the front of
+$(\psi c\phi)_0(\psi c\phi)_1(\psi c\phi)_2
+(B\partial\phi\,\psi)_3$ in original edge order.
+After differentiating survivors and dividing by $3!$, each row is
+$\partial c\,\partial^2c/36$.}
+\label{assembly:currents}
+\end{table}
+
+\subsection{Complete Wick sum and an exact lifted operator}
+
+For each ordered edge, move its tail and head letters to the front of
+the full word, multiply by the pairing in
+\eqref{assembly:interaction}, and preserve the order of the surviving
+letters.  The sign counts interchanges of odd letters only.
+The factor $1/3!$ is the coefficient of three interaction insertions
+in the interacting bracket \cite[equation~(4.44)]{gaiotto2024}.
+It already implements the reflection symmetry; no second symmetry
+factor is inserted.  Every representation coefficient is one for the
+chosen charge-$+1$ field.
+
+For $B^2$, the removed edges are $03,13,23$.
+Each has two matter-cycle orientations and two assignments of the
+two $B$ slots, giving four contractions.  The respective Wick signs
+are $+1,+1,-1$; the surviving source squares in
+\eqref{assembly:bare-kernels} have coefficients $+1/3,+1/3,-1/3$.
+Every one of the twelve contractions therefore contributes
+$\partial^2c/18$.  With a spectator $\partial c$, putting the
+surviving $\partial^2c$ after it supplies a minus sign.
+For $B\partial\phi\,\psi$, the six contractions are precisely the
+six rows of Table~\ref{assembly:currents}.  For example the first row,
+whose survivors are $c_0c_1$, gives before the Wick sign
+\begin{equation}
+ -\frac{\partial^2c\,\partial c+6\partial c\,\partial^2c}{30}
+ =-\frac16\partial c\,\partial^2c.
+\end{equation}
+Multiplication by its sign $-1$ and by $1/3!$ gives $1/36$.
+The next row gives $(6-1)/30$ before its positive Wick sign,
+and the other four rows give the same $1/36$.
+The resulting complete operators are
+\begin{align}
+ \widehat Q_2(B^2)&=12\cdot\frac1{18}\partial^2c
+                  =\frac23\partial^2c,\notag\\
+ \widehat Q_2(B^2\partial c)&=-12\cdot\frac1{18}
+                      \partial c\,\partial^2c
+                  =-\frac23\partial c\,\partial^2c,\notag\\
+ \widehat Q_2(B\partial\phi\,\psi)&=6\cdot\frac1{36}
+                      \partial c\,\partial^2c
+                  =\frac16\partial c\,\partial^2c.
+ \label{assembly:complete-images}
+\end{align}
+All other compatible assignments have been exhausted; the displayed
+images retain every resulting field and derivative.
+
+Consider the operator
+\begin{equation}
+ O=-\frac12 B^2\partial c+B\partial\phi\,\psi.
+ \label{assembly:cocycle}
+\end{equation}
+Its two classical images are
+$-B\partial c\,\phi\psi$ and $+B\partial c\,\phi\psi$, so $Q_0O=0$.
+Equations~\eqref{assembly:coupling} and
+\eqref{assembly:complete-images} give
+\begin{equation}
+ \widehat Q_2O=\left(\frac13+\frac16\right)
+                  \partial c\,\partial^2c
+             =\frac12\partial c\,\partial^2c,
+ \qquad
+ \boxed{QO=\frac{\hbar^2}{32\pi^2}\partial c\,\partial^2c.}
+ \label{assembly:physical-answer}
+\end{equation}
+This last equality is exact in the perturbative local theory.
+An $n$-loop graph has $n+1$ cubic interactions and $2n+1$ contractions.
+Each contraction consumes one of the dual fields $B,\psi$; the
+interactions supply $n+1$ such fields.  Hence it consumes $n$ dual
+fields from the insertion.  Each term of \eqref{assembly:cocycle}
+has two, so every order $n>2$ vanishes.  At one loop, reversal of the
+centered real Gaussian changes its odd real-current numerator's sign,
+so that order also vanishes.
+
+The image in \eqref{assembly:physical-answer} is closed under $Q_0$.
+Every monomial in a $Q_0$ boundary contains a matter field, by
+\eqref{assembly:classical}; the term $B^2\partial c$ and the full
+image $\partial c\,\partial^2c$ contain none.  Thus both classical
+classes are nonzero in the full polynomial jet algebra.
+The higher-operation identity supplies descent of the quantum
+differential \cite[Sections~4.1 and~4.5]{gaiotto2024}; on every
+monomial with at most three letters and total derivative order at
+most two, all $169$ direct identities
+$Q_0^2=0$ and $Q_0\widehat Q_2+\widehat Q_2Q_0=0$ also hold.
+
+The independent calculation in
+\ghlink{explore/circuit-general/physical-assembly/README.md}{the complete
+assembly certificate} starts with the original Gaussian forms and
+field slots.  It retains all thirty contraction records used in
+\eqref{assembly:complete-images}.  Only after their evaluation does a
+separate comparison read the previous kernel table: all $126$ complete
+source polynomials through second current order agree.
+The final physical coefficient was previously obtained in the
+three-dimensional calculation underlying \cite{PaperII}; the new
+calculation here supplies an independent full assembly within the
+methods manuscript.

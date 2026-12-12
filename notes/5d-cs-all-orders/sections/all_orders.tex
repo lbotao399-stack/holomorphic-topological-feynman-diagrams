@@ -23,13 +23,18 @@ derivatives.  A contact of odd geometric loop number vanishes.
 \end{lemma}
 
 \begin{proof}
-An integration by parts expresses every derivative at a vertex as a
-finite sum of holomorphic derivatives on incident kernels and external
-test fields.  These are the decorated graphs of
-Wang--Williams~\cite[Propositions 3.18, 3.21--3.23]{WW}.  Their
-compactified graph distributions are continuous on compactly supported
-smooth test forms.  A nonzero total-collapse contact is supported on
-the diagonal and differentiates its test form only holomorphically.
+Fix the graph, its finite vertex decorations, a finite upper heat scale
+$L>0$, and compactly supported smooth external test forms.
+Integration by parts expresses every vertex derivative as a finite sum
+of holomorphic derivatives on incident kernels and external tests.
+Proposition~3.18 and Corollary~3.19 of Wang--Williams~\cite{WW} give
+the continuous extension of these decorated graph distributions to
+the compactified Schwinger space.  Their Proposition~3.21 then states
+that a non-Laman total face is zero, while a surviving total face is
+a constant-coefficient holomorphic differential operator on the test
+form, restricted to the full diagonal.  Its order is at most the
+total order of the edge derivatives plus $|E|-1$, so it depends on finitely
+many test jets.  These statements apply to the actual local functional.
 
 It remains to check its exterior structure.  Write $|V|$ and $|E|$ for
 the numbers of vertices and internal edges of a connected collapsing
@@ -48,13 +53,30 @@ exterior degree is
   3|E|-(|E|-1)=2|E|+1=3(|V|-1).
   \label{eq:relative-form-saturation}
 \end{equation}
-All these differentials are differences between vertex coordinates.
-They therefore saturate the relative real and antiholomorphic
-directions.  Only the diagonal pullback of the external exterior
-product remains.  No contraction of an external form index and no
-additional background form is required.  The resulting local vertex
-is precisely a full exterior product of holomorphic jets.  For cubic
-inputs its external arity is
+Here is the exterior argument explicitly.  Choose the last vertex as
+base.  The independent relative one-forms are
+\[
+ d(\tau_v-\tau_{|V|}),\quad
+ d(\bar z_{v,1}-\bar z_{|V|,1}),\quad
+ d(\bar z_{v,2}-\bar z_{|V|,2}),\qquad v<|V|.
+\]
+Every edge differential is their linear combination.  By
+\eqref{eq:relative-form-saturation}, its spatial product is a scalar
+multiple of the ordered product of all these relative one-forms.
+For an external one-form use, for example,
+\[
+ d\bar z_{v,i}
+ =d(\bar z_{v,i}-\bar z_{|V|,i})+d\bar z_{|V|,i}.
+\]
+The first summand wedges to zero against that full relative product;
+the second is its diagonal pullback.  The identical argument applies
+to $d\tau_v$ and to every factor of every external exterior degree.
+Thus the surviving external tensor is exactly the full exterior
+product on the diagonal.  Holomorphic differentiation acts only on
+coefficients and commutes with these constant exterior identities.
+The local vertex is therefore a full exterior product of holomorphic
+jets, at every finite decoration order.  For cubic inputs its external
+arity is
 \begin{equation}
   3|V|-2|E|=4.
 \end{equation}
@@ -62,7 +84,8 @@ Self-loops give zero: their differential factors are coordinate
 differences, whose diagonal pullback remains zero after holomorphic
 differentiation.  Finally, reflection of the real relative coordinates
 changes the contact by $(-1)^n$.  Its local holomorphic test data are
-unchanged.  This proves the odd-loop assertion.
+unchanged.  This is the reflection argument of
+\cite[Proposition~3.23]{WW} and proves the odd-loop assertion.
 \end{proof}
 
 The regulated characters also record covariance and the limiting
@@ -97,6 +120,9 @@ limit, both pullback and contraction are continuous on compactly
 supported test forms. Applying them to each test before taking the
 two distributional limits passes the identities first to positive
 scale and then to the contact of Lemma~\ref{lem:full-wedge-contacts}.
+The upper scale remains finite throughout this argument.  No limit
+at infinite heat time or uniform statement for noncompact test support
+is required.
 
 After exterior saturation, let $k_\tau,k_i,\bar k_i$ count the
 real, holomorphic and antiholomorphic derivatives in a local
@@ -110,6 +136,20 @@ pulled-back fields. Matching the dilation and the two rotations gives
 Hence $k_\tau+2\bar k_1+2\bar k_2=0$. All three counts vanish
 and $k_1=k_2=w$. This excludes every transverse jet in the local
 cochain itself.
+
+For fixed total order $w$, the same argument is a finite construction.
+The counterterm orders are nonnegative, so $0\le n\le w$ and
+\eqref{eq:contact-tight-degree} gives
+\[
+ |V|\le2w+2,\qquad |E|\le3w+1.
+\]
+There are finitely many graphs, assignments of vertex orders and
+finite derivative decorations at this order.  The preceding
+cochain identities may therefore be summed before the next step of
+the formal induction.  Proper collision faces factor through the
+contracted graph by \cite[Proposition~3.22]{WW}; those carrying a
+previously solved local equation cancel at the corresponding lower
+order.  The total face supplies the next local obstruction.
 
 \subsection{The degree-four cohomology at every momentum degree}
 
@@ -279,7 +319,13 @@ interaction, its curvature satisfies
 \end{gather}
 At the first unsolved order the lower curvatures vanish.  Passing to
 the local contact, or equivalently applying the local obstruction
-construction of~\cite{CostelloBV}, gives classical closedness.
+construction of~\cite[Proposition~12.0.3(3), Lemmas~12.0.4
+and~14.4.2]{CostelloBV}, gives classical closedness.
+The first pinpoint makes the obstruction depend only on the germ
+of the gauge-fixing and interaction data; the last states the
+closedness and counterterm equation on an arbitrary open set.
+Thus their use here is local on the flat coordinate patch and does
+not assume a compact five-manifold or an infrared limit.
 The compactified boundary factorization of~\cite[Proposition
 3.22]{WW} identifies this local equation with the effective master
 equation at positive scale.

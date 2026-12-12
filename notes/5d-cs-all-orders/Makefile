@@ -7,8 +7,8 @@ export OPENBLAS_NUM_THREADS := 1
 
 all: paper.pdf
 
-paper.pdf: paper.tex $(wildcard sections/*.tex)
-	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -file-line-error -latexoption=-no-shell-escape paper.tex
+paper.pdf: paper.tex $(wildcard sections/*.tex) build.sh
+	bash build.sh
 
 check: check-new check-inherited
 

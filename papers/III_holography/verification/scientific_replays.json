@@ -1,0 +1,83 @@
+[
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-u",
+      "explore/line-defects/4d-cs-crossing/angular_exchanges.py"
+    ],
+    "exit_code": 0,
+    "source_sha256": "472e50d5bd9cc96fc4a47e5d8dfa61c4bfd16931312be4f0414744e587769af4",
+    "log": "verification/angular_exchanges.log",
+    "log_sha256": "54397618050611756be27b8625cc452b0a415910c98edf829d4e8159d474b3ba"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-u",
+      "explore/line-defects/4d-cs-crossing/individual-bulk/verify_two_vertex.py"
+    ],
+    "exit_code": 0,
+    "source_sha256": "5ac97cd0cd5ee164a6ce8566fe6be79b8b85d77f079c4d6a7858250fb68bd5b9",
+    "log": "verification/verify_two_vertex.log",
+    "log_sha256": "caa7da9f91bcfa87eac4914f993becec80bd8288f6f10fb3ce963ea4f1108fad"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-u",
+      "explore/line-defects/4d-cs-crossing/individual-bulk/verify_remaining_topologies.py"
+    ],
+    "exit_code": 0,
+    "source_sha256": "17d37fe1c3cc5ef74ee741e2560c673d03217e90ef1167095ac67eecf9db3489",
+    "log": "verification/verify_remaining_topologies.log",
+    "log_sha256": "61f8620c987feff5339d2de0d31f0d201fa65af5827057df669e43e2b76f366a"
+  },
+  {
+    "command": [
+      "python3",
+      "explore/line-defects/4d-cs-crossing/quantum-line/verify.py"
+    ],
+    "date": "2026-12-09",
+    "exit_code": 0,
+    "source_sha256": "f1fc2330024eb0c4634e099154b642ef8ae4109fc1f5d90216f4075346e09d90",
+    "log": "verification/quantum_line.log",
+    "log_sha256": "8ecac42cfdcdae97d6e9155c21b5ad6fc36a3202414349ebdb11ec360f922ac1",
+    "receipt": "Completed original-complex replay; log copied into the manuscript verification directory."
+  },
+  {
+    "command": [
+      "python3",
+      "explore/twisted-holography-N4/finiteN_k2/determinant-sector/all_partitions_check.py"
+    ],
+    "date": "2026-12-09",
+    "exit_code": 0,
+    "source_sha256": "5663515d3f54d3a18a2b61d96622bd91a1a6616d070ba1163bf7914da4d7187a",
+    "log": "verification/one_flavour_all_partitions.log",
+    "log_sha256": "8c4f7ae4f4dea56becf31de3d2fa2380ae4cfcb32dd1c729d248b7a153609a1a",
+    "receipt": "Completed original-complex replay; log copied into the manuscript verification directory."
+  },
+  {
+    "command": [
+      "python3",
+      "explore/twisted-holography-N4/finiteN_k2/determinant-sector/native_check.py"
+    ],
+    "date": "2026-12-09",
+    "exit_code": 0,
+    "source_sha256": "4b66b04e25931892bdf385f7bec5b219d8d9ee469b9b9957f95f6c656fda7df6",
+    "log": "verification/one_flavour_native.log",
+    "log_sha256": "9739346ddf08a7fef23c54774c535f8c12ed96b861a7fcf37d5784714aa5123a",
+    "receipt": "Completed original-complex replay; log copied into the manuscript verification directory."
+  },
+  {
+    "command": [
+      "python3",
+      "explore/twisted-holography-N4/finiteN_k2/determinant-sector/verify.py"
+    ],
+    "date": "2026-12-09",
+    "exit_code": 0,
+    "source_sha256": "0319cd79685b84be80870519ec7655ee21e171fac119ead9f5be565b35e312f5",
+    "log": "verification/one_flavour_rectangles.log",
+    "log_sha256": "e984c62a2802655eae197fb624ca5664a233075e620966b439116bf422cd4665",
+    "receipt": "Completed original-complex replay; log copied into the manuscript verification directory."
+  }
+]

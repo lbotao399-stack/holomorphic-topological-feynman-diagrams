@@ -1,4 +1,4 @@
-# Anomalies and All-Order Quantization of Five-Dimensional Chern–Simons Theory
+# Anomalies and All-Order Quantization of Commutative Five-Dimensional Chern–Simons Theory
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Verification outputs](verification/)
 
@@ -86,6 +86,18 @@ four-loop periods are integrated into the paper with their normalization
 and provenance stated. Independent checks cover both new results and the
 complete fourth-order assembly.
 
+The December 9 source and proof revision makes the local-contact argument
+explicit: the internal spatial forms saturate every relative exterior
+direction, so each external form contributes its full diagonal pullback.
+It also states the finite graph and derivative bounds at each formal order,
+the compact-support and finite-upper-scale hypotheses, and the exact local
+obstruction results used in the induction. Section 2.1 distinguishes the
+single-field action obtained from the seven-dimensional Omega deformation,
+the cotangent BF twist in five dimensions, and the Laurent coefficient ring
+of the noncommutative construction. These are proof and scope clarifications;
+the counterterms and classification statements are unchanged. See the
+[primary-source audit](verification/source-claim-audit.md).
+
 ## Scope
 
 - The all-order theorem concerns formal local perturbation theory in the
@@ -106,8 +118,12 @@ make
 make check
 ```
 
-Requirements: Python 3.10 or later, NumPy, SymPy, python-flint, and a working
-LaTeX installation with `latexmk`, `pdflatex`, Latin Modern, AMS packages,
+`bash build.sh` is the portable paper-only build used by `make`. It performs
+three LaTeX passes, checks the final diagnostics and the 50-page limit, and
+records the PDF hash. `latexmk` is optional and is used only by `make clean`.
+
+Requirements: Python 3.10 or later, NumPy, SymPy, python-flint, `pdfinfo`, and a working
+LaTeX installation with `pdflatex`, Latin Modern, AMS packages,
 `mathtools`, `booktabs`, `microtype`, `hyperref`, and `bookmark`.
 The checks use exact integers, rational numbers, or explicitly identified
 finite fields; they do not use floating-point tolerances.
@@ -130,6 +146,10 @@ The source revision and SHA-256 hashes of inherited inputs are in
 [`verification/manifest.json`](verification/manifest.json).
 Outputs of the checks and the document build are in [`verification/`](verification/).
 
+The source author field remains unassigned, as in the supplied manuscript.
+External referee review and publication of a Reader edition remain open;
+the internal source and render checks do not constitute either of them.
+
 ## Files
 
 | Path | Purpose |
@@ -138,4 +158,7 @@ Outputs of the checks and the document build are in [`verification/`](verificati
 | `paper.pdf` | Compiled paper |
 | `checks/`, `verify_lie_classification.py` | Independent exact certificates |
 | `lie_classification_checks.json`, `verification/` | Recorded results and provenance |
-| `Makefile` | Paper build and certificate commands |
+| `Makefile`, `build.sh` | Portable paper build and certificate commands |
+| `verification/source-claim-audit.md` | Primary-source pinpoints and exact proof scope |
+| `verification/source-claim-build.json` | Current build diagnostics, page count and PDF hash |
+| `verification/source-claim-render.json` | Render inspection and exact heat-contact replay receipt |

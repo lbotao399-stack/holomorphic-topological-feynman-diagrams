@@ -1,0 +1,58 @@
+{
+  "basis_and_every_gram_insertion_equal": true,
+  "basis_masters": 6,
+  "complete_original_kernels_added": 0,
+  "diamond_method": 1,
+  "only_dependency_change": "triangleS1 loop test expands its existing doloop macro",
+  "pass": true,
+  "pinned_upstream_source_sha256": "83db600006e207ee8e5d0f30d8493e1f038d58ce0faa485320dd3ad18c217f37",
+  "scalar_periods": [
+    {
+      "complete_master_pole_order": 3,
+      "complete_rational_master_vector_equal": true,
+      "powers": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "q": 3,
+      "value": "-73*z3/2 - 65*z5/2 + 147*z7/2 + 25/6"
+    },
+    {
+      "complete_master_pole_order": 3,
+      "complete_rational_master_vector_equal": true,
+      "powers": [
+        4,
+        3,
+        3,
+        4,
+        3,
+        4,
+        3,
+        3,
+        4,
+        4
+      ],
+      "q": 7,
+      "value": "-687732763*z3/997920 - 11385931*z5/18480 + 550599*z7/400 + 109885461859/1385683200"
+    }
+  ],
+  "source_sha256": {
+    "four_loop.py": "8a24a9b0a1328455fcf5323abd812eedc56b5496f8edf25ee2ea47879cc75180",
+    "verify_recursive.py": "b252e646021aaa6df3c533c184ba62f942a599c375ca23e3ced0d5c8c444f378",
+    "z5_reduction.json": "1c50cf75c2843922f7909560c166c0439fcdb052de0b2cf166c34eea3399d385"
+  },
+  "toolchain": {
+    "forcer_sources_sha256": "5ad76e0e6bc34768906cf8c5047a1d99db927c7f767b0d7d4518833a6aac6fbf",
+    "form_executable_sha256": "b477a005e0e8bd97a08941d10c271d11b51ace3a9a9ffaa4e055fcdb567e4a58",
+    "form_version": "FORM 5.0.2 (Sep 16 2026, v5.0.2)"
+  },
+  "triangle_method": 1
+}

@@ -1,0 +1,26 @@
+{
+  "cause": "The process reported SIGKILL. No more specific operating-system diagnosis was captured.",
+  "complete_original_kernel_evaluated": false,
+  "cut": 0,
+  "error": "Command '['/workspace/scratch/3309fbe4d210/dependencies/form-5.0.2-x86_64-linux/form', '-q', 'complete_original.frm']' died with <Signals.SIGKILL: 9>.",
+  "error_type": "CalledProcessError",
+  "form_input_sha256": "86f054af7c8819eaf3b1f19f24ad7ad50d039b3c0784cb7a71b4d87b72945d41",
+  "index": 49,
+  "last_output_bytes": 467987832,
+  "last_output_terms": 539185,
+  "last_recorded_stage": "Main bebe loop, pass 5",
+  "original_polynomial_sha256": "99f682122f73957391165bcad9c1fa67e101d78abcb38936dbe0ba0d311fae23",
+  "reduction_options": {
+    "diamond_method": 1,
+    "triangle_method": 1
+  },
+  "runtime_log_sha256": "e6c757dac5fc20f070b8181ce0de1f614bd49f56cb9b642b8e2c004624ec03a5",
+  "signal": 9,
+  "status": "external process termination; complete original kernel unresolved",
+  "timeout_seconds": 3600,
+  "toolchain": {
+    "forcer_sources_sha256": "5ad76e0e6bc34768906cf8c5047a1d99db927c7f767b0d7d4518833a6aac6fbf",
+    "form_executable_sha256": "b477a005e0e8bd97a08941d10c271d11b51ace3a9a9ffaa4e055fcdb567e4a58",
+    "form_version": "FORM 5.0.2 (Sep 16 2026, v5.0.2)"
+  }
+}

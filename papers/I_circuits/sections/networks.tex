@@ -334,15 +334,33 @@ of time degree $n^2-1$.  Start with the $\psi$-row representation
 Clearing one factor $U_\Gamma$ from each of its $2n$ rows gives denominator
 $t_gU_\Gamma^{2n+2}$ and polynomial entries
 $(C_T)_{re}(U_\Gamma y_{e,+\dot a})$, with column $g$ omitted.
-At a simple zero of any irreducible factor
-of the multiaffine $U_\Gamma$, the cycle matrix $M$ has corank one.
-Its adjugate makes the two source blocks proportional there; subtracting
-one block from the other supplies at least $n$ factors of that
-irreducible polynomial.  Changing the omitted edge in
-\eqref{networks:density-cofactor} removes the apparent factor $1/t_g$.
-Since a multiaffine polynomial has no repeated nonconstant factor, the
-division is exact and the $n$ cancelled factors leave denominator
-$U_\Gamma^{n+2}$.  Homogeneity then gives the asserted degree.
+To justify the factor count, fix an irreducible factor of $U_\Gamma$
+and allow denominators relatively prime to that factor.  Its exponent
+in $\det M=U_\Gamma$ is one: a repeated nonconstant factor would give
+degree at least two in one of the individual times, contradicting
+multiaffinity.  Reducing $M$ modulo this factor therefore gives corank
+exactly one; corank at least two would force every determinant term,
+after invertible row and column operations, to contain two factors.
+The adjugate has rank one in the resulting residue field.
+In $U_\Gamma y=U_\Gamma y^T-C_T^{\mathsf T}
+\operatorname{adj}(M)C_Tt y^T$, both holomorphic source components
+are consequently multiples of the same edge vector modulo the factor.
+Thus the two $n$-row source blocks in the cleared determinant are
+proportional.  Subtract a multiple of one block from the other; each
+of the resulting $n$ rows is divisible by the factor.  This proves
+divisibility of the determinant by its $n$th power.  If one source
+multiple vanishes, either exchange the two blocks or note that all
+rows of that block are already divisible.  These operations use only
+denominators relatively prime to the selected factor, so the
+divisibility holds in the original polynomial ring.
+Applying this argument to every distinct irreducible factor removes
+$U_\Gamma^n$.  Finally the cofactor identity for two distinct omitted
+edges says that $t_h$ times the numerator for $g$ equals $t_g$ times
+the numerator for $h$.  Since $t_g,t_h$ are relatively prime, the
+first numerator is divisible by $t_g$.  The remaining denominator
+is $U_\Gamma^{n+2}$, with no omitted-edge pole.
+Projective homogeneity gives time degree
+$(n+2)n-(2n+1)=n^2-1$.
 A word of degree $m$ therefore gives the complete scalar reduction
 \begin{equation}
  \frac{P(t)\prod_{j=1}^m(U_\Gamma y_{e_j,+\dot a_j})}

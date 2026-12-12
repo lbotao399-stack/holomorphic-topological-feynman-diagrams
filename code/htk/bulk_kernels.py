@@ -4,7 +4,9 @@ Routes: exact bulk vanishing, complete current/source polynomials when
 available, series-parallel integration, general polynomial numerator plus
 read-only scalar periods, and a complete convergent rational series.
 Sources and finite original holomorphic-current words are retained in all
-routes.  Zero topological source is required; defects are outside this API.
+routes.  Balanced topological Fourier momenta are accepted for the local
+kernel and for complete finite or unbounded heat-boundary enclosures.
+Defects are outside this API.
 """
 from collections import Counter
 from dataclasses import dataclass
@@ -28,7 +30,7 @@ from .parallel_paths import find_paths, integrate_paths, odd_source_symmetry
 from .series import series_chains
 from .simplex import PiNumber
 from .spred import sp_reduce, NotSeriesParallel
-from .topological_polynomial import BulkPolynomial, rational, source_vectors
+from .topological_polynomial import BulkPolynomial, BulkPolynomialBudgetExceeded, rational, source_vectors
 
 __all__ = ["evaluate_bulk", "BulkKernelValue"]
 
@@ -204,20 +206,42 @@ def _dipole_word(graph, lam, word):
     return word, Fraction(1)
 
 
+def _complete_integral(graph, sources, H, T, word, reason):
+    """Original integral without a global numerator or automatic size limit."""
+    if T == 0:
+        from .holomorphic_cubes import HolomorphicCubes
+        return HolomorphicCubes(graph, sources, H=H).series(word, reason=reason)
+    if T == 1:
+        from .bulk_fourier_boundary import ExactLocalFourierKernel
+        return ExactLocalFourierKernel(graph, sources, H=H, word=word, reason=reason)
+    raise ArithmeticError("a proved local zero reached the nonzero integral fallback")
+
+
 def evaluate_bulk(graph, sources=None, *, H=None, T=0, word=(), route="auto",
-                  period_timeout=180, polynomial_options=None, series_options=None):
+                  period_timeout=180, polynomial_options=None, series_options=None,
+                  momenta=None, boundary_cutoffs=None, fourier_options=None):
     """Evaluate the full bulk kernel or an original holomorphic-current word.
 
-    A finite answer is a BulkKernelValue.  Missing finite period data returns
-    an ExactBulkSeries with an explicit reason; ``terms`` and ``interval``
-    compute its rational coefficients and rigorous remainders.  ``route``
-    may force ``series`` for an independent integral control.  All sources
+    A finite answer is a BulkKernelValue. Missing finite period data or a
+    global-polynomial limit returns a complete integral with an explicit
+    reason. Its ``interval`` and ``enclose`` use rational bounds. ``route``
+    may force ``circuit`` without constructing a global numerator. ``series``
+    also selects this complete route unless explicit legacy ``series_options``
+    are supplied. All sources
     must be exact rationals; full and non-root source conventions are those
     of htk.brute.sources.  No dimension, source, or current is silently cut.
+
+    ``momenta`` supplies balanced rational Fourier momenta in T real
+    coordinates.  The local ultraviolet value equals the zero-momentum
+    value.  ``boundary_cutoffs=(epsilon,L)`` instead returns the complete
+    phase-stripped Fourier boundary as a convergent exact interval object;
+    L=None includes the infinite tail.  ``fourier_options`` selects its
+    original-circuit or polynomial evaluation.  Existing calls retain
+    their previous return types.
     """
     T = _integer(T, "topological dimension")
-    if route not in ("auto", "periods", "series"):
-        raise ValueError("route must be auto, periods, or series")
+    if route not in ("auto", "periods", "series", "circuit"):
+        raise ValueError("route must be auto, periods, series, or circuit")
     lam = source_vectors(graph, sources, H=H)
     inferred = len(lam[0]) if lam else 0
     H = inferred if H is None else _integer(H, "holomorphic dimension")
@@ -228,13 +252,35 @@ def evaluate_bulk(graph, sources=None, *, H=None, T=0, word=(), route="auto",
     word = tuple((_integer(e, "original edge"), _integer(a, "spinor index")) for e, a in word)
     if any(e >= graph.ne or a >= H for e, a in word):
         raise ValueError("current slot outside the original graph/source vectors")
+    if momenta is not None or boundary_cutoffs is not None:
+        if T < 1:
+            raise ValueError("topological Fourier data require T >= 1")
+        real = source_vectors(graph, {} if momenta is None else momenta, H=T)
+    if boundary_cutoffs is not None:
+        if route != "auto":
+            raise ValueError("use fourier_options.method for a heat-boundary route")
+        from .bulk_fourier_boundary import ExactFourierBoundary
+        options = dict(fourier_options or {})
+        if polynomial_options is not None:
+            if "polynomial_options" in options:
+                raise ValueError("polynomial_options was supplied twice")
+            options["polynomial_options"] = polynomial_options
+        return ExactFourierBoundary(graph, lam, real, H=H, T=T, word=word,
+                                    cutoffs=boundary_cutoffs, **options)
+    if fourier_options is not None:
+        raise ValueError("fourier_options requires boundary_cutoffs")
     if graph.loops == 0:
         current = brute.currents(graph, [1], lam)
         return _value({"1": prod(current[e][a] for e, a in word)}, "single edge")
     _check_admissible(graph, H+T)
     if T >= 2 or (T == 1 and graph.loops % 2):
         return _value({}, "exact bulk vanishing", reason="rho squared" if T >= 2 else "odd Gaussian moment",
-                      original_current_slots=word, zero_topological_momentum=True)
+                      original_current_slots=word,
+                      zero_topological_momentum=momenta is None or not any(value for row in real for value in row),
+                      evaluated_at_zero_topological_momentum=True,
+                      local_fourier_independence=momenta is not None)
+    if route == "circuit" or (route == "series" and series_options is None):
+        return _complete_integral(graph, lam, H, T, word, "complete original integral explicitly requested")
     reduced_word, factor = word, Fraction(1)
     dipole_evidence = {}
     if route == "auto":
@@ -279,11 +325,14 @@ def evaluate_bulk(graph, sources=None, *, H=None, T=0, word=(), route="auto",
                 coefficients = {"1": factor * rational(result)}
             return _value(coefficients, "series-parallel", independent_density_controls=2,
                           all_original_current_slots_retained=True, **dipole_evidence)
-    density = BulkPolynomial(graph, lam, H=H, T=T, **(polynomial_options or {}))
-    if not density.numerator:
-        return _value({}, "exact zero polynomial", complete_polynomial_circuit_identities=True)
-    density.check_at(tuple(Fraction(e+2, e+1) for e in range(graph.ne)))
-    edges, coefficients, power, chains = _scalar_components(density, reduced_word)
+    try:
+        density = BulkPolynomial(graph, lam, H=H, T=T, **(polynomial_options or {}))
+        if not density.numerator:
+            return _value({}, "exact zero polynomial", complete_polynomial_circuit_identities=True)
+        density.check_at(tuple(Fraction(e+2, e+1) for e in range(graph.ne)))
+        edges, coefficients, power, chains = _scalar_components(density, reduced_word)
+    except BulkPolynomialBudgetExceeded as error:
+        return _complete_integral(graph, lam, H, T, word, str(error))
     if factor != 1:
         coefficients = {powers: factor * value for powers, value in coefficients.items()}
     if not coefficients:
@@ -307,6 +356,8 @@ def evaluate_bulk(graph, sources=None, *, H=None, T=0, word=(), route="auto",
             reason = str(error)
         finally:
             worker.close()
+    if series_options is None:
+        return _complete_integral(graph, lam, H, T, word, reason)
     core = Graph(1+max(v for edge in edges for v in edge), edges)
     from flint import fmpq_mpoly_ctx
     context = fmpq_mpoly_ctx.get(tuple("t%d" % e for e in range(core.ne)))

@@ -1,0 +1,237 @@
+{
+  "complete_original_kernels_added": 0,
+  "graph_49_full_aggregate": {
+    "all_original_terms": 175671,
+    "all_proper_edge_faces_convergent": true,
+    "core_automorphisms": 2,
+    "denominator": 43200,
+    "scalar_orbits": 133557
+  },
+  "independent_checks": {
+    "49": {
+      "coefficient_slots": 453858,
+      "density_controls": [
+        {
+          "complete_numerator": "-51246036971593352723654443008",
+          "resistances": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "complete_numerator": "-108763872589752687193227264",
+          "resistances": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "independent_exact_fibres": [
+        {
+          "conductances": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_equality": true,
+          "integrated_fibre_value": "-1124846019/78435646250000",
+          "rational_cubature_nodes": 13,
+          "reciprocal_numerator": "-8998768152"
+        },
+        {
+          "conductances": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1
+          ],
+          "exact_equality": true,
+          "integrated_fibre_value": "-532943593202951451/786975290718454701056",
+          "rational_cubature_nodes": 13,
+          "reciprocal_numerator": "-108305358573988"
+        }
+      ],
+      "index": 49,
+      "modular_controls": [
+        [
+          2147483647,
+          130921730
+        ],
+        [
+          2147483629,
+          1194292519
+        ],
+        [
+          2147483587,
+          96337575
+        ]
+      ],
+      "nonzero_coefficients": 175671
+    },
+    "65": {
+      "coefficient_slots": 431300,
+      "density_controls": [
+        {
+          "complete_numerator": "30711677305690188343572480000",
+          "resistances": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "complete_numerator": "180483314863100588867584000",
+          "resistances": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "independent_exact_fibres": [
+        {
+          "conductances": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_equality": true,
+          "integrated_fibre_value": "-161576/8303765625",
+          "rational_cubature_nodes": 13,
+          "reciprocal_numerator": "-15901502040"
+        },
+        {
+          "conductances": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1
+          ],
+          "exact_equality": true,
+          "integrated_fibre_value": "449617279181745659904/473565954509747950671971",
+          "rational_cubature_nodes": 13,
+          "reciprocal_numerator": "401535778876016/3"
+        }
+      ],
+      "index": 65,
+      "modular_controls": [
+        [
+          2147483647,
+          2064336099
+        ],
+        [
+          2147483629,
+          1757606603
+        ],
+        [
+          2147483587,
+          1757607708
+        ]
+      ],
+      "nonzero_coefficients": 231639
+    }
+  },
+  "independent_fresh_reconstruction": {
+    "all_coefficients_and_metadata_equal": true,
+    "coefficient_bound": "14170546502344027363764",
+    "index": 49,
+    "modulus": "9903519940736477367306812281",
+    "nonzero_coefficients": 175671,
+    "primes": [
+      2147483647,
+      2147483629,
+      2147483587
+    ]
+  },
+  "independent_fresh_recursive_reduction": {
+    "basis_masters": 6,
+    "every_gram_insertion_equal": true,
+    "fresh_temporary_directory": true,
+    "full_archived_receipt_equal": true,
+    "full_rational_master_vectors_equal": [
+      3,
+      7
+    ],
+    "receipt_sha256": "4fcc6a1e5ee564b95cc6a6f4c7707b9b93792fc653ecc5d39d2d377f539e3eee",
+    "remaining_regulator_poles": 0,
+    "replay_log": [
+      "PASS complete recursive scalar at q=3: -73*z3/2 - 65*z5/2 + 147*z7/2 + 25/6",
+      "PASS complete recursive scalar at q=7: -687732763*z3/997920 - 11385931*z5/18480 + 550599*z7/400 + 109885461859/1385683200",
+      "PASS pinned recursive reduction and complete scalar controls"
+    ],
+    "source_patch_reversed_to_pinned_upstream_sha256": "83db600006e207ee8e5d0f30d8493e1f038d58ce0faa485320dd3ad18c217f37"
+  },
+  "pass": true,
+  "source_sha256": {
+    "case_049_checks.json": "b67f0416af7b67e085080bc4f24a2a4fad6255f7806336b7d9bce623a31fc91f",
+    "case_049_polynomial.json.gz": "99f682122f73957391165bcad9c1fa67e101d78abcb38936dbe0ba0d311fae23",
+    "case_065_extended_checks.json": "259870ba9a121fb6472a6665fb72a397679e69597508b7ca7aa220355ff61d6e",
+    "case_065_polynomial.json.gz": "4dd2792e4d30c470d06a9a3256cb47329f27c84d73132f853402b9e3aed619a7",
+    "complete_cases.py": "dd0559fcb16c9424defaa53b0309ae5502e9247defd280198f4c2876439e7520",
+    "forcer-triangleS1.patch": "3868bf11c410699c3a102325bef65e4ffd44d8efb8b9b5a9a7788ca442ab599d",
+    "four_loop.py": "8a24a9b0a1328455fcf5323abd812eedc56b5496f8edf25ee2ea47879cc75180",
+    "original.py": "3a9bea686dc952c1f1223c607ef277bacb552e5c2c08476c15bd498e872c47a9",
+    "recursive_verification.json": "4fcc6a1e5ee564b95cc6a6f4c7707b9b93792fc653ecc5d39d2d377f539e3eee",
+    "verify_recursive.py": "b252e646021aaa6df3c533c184ba62f942a599c375ca23e3ced0d5c8c444f378"
+  }
+}

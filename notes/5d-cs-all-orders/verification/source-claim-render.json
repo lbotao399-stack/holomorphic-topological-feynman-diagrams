@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-09",
+  "method": "All pages rendered to contact sheets; revised proof, physical-origin and bibliography pages inspected at full-page resolution.",
+  "pages": 27,
+  "pdf_sha256": "329192b371be9ab085d9fac08e2fe618278e53a700ca6c164d82e9853c7b4274",
+  "contact_sheet_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "full_page_pages": [
+    3,
+    4,
+    14,
+    15,
+    18,
+    26,
+    27
+  ],
+  "observations": {
+    "clipping": false,
+    "missing_symbols": false,
+    "overlapping_displays": false,
+    "bibliography_links_legible": true
+  },
+  "heat_contact_replay": {
+    "command": "python3 checks/heat_contacts/verify.py",
+    "exit_code": 0,
+    "certificate": "verification/heat_contacts.json",
+    "comparison": "equal",
+    "signed_component_terms": 60160,
+    "contraction_equations": 29403,
+    "symbolic_marked_integrals": 14,
+    "original_grounded_laplacian_probe": "equal"
+  },
+  "author_field": "preserved empty",
+  "remaining": [
+    "Author assignment",
+    "External referee review",
+    "Hosted Reader publication"
+  ],
+  "scope": "Internal source, build and visual checks. No external referee approval or new scientific score is claimed.",
+  "refinement": "The final source paragraph states the actual formal subring and the allowed term delta/e; the revised paragraph was inspected again at full-page resolution."
+}

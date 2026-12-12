@@ -1,0 +1,30 @@
+  prime 2147483647, 20.77s, 31 bits
+  prime 2147483629, 21.12s, 62 bits
+  prime 2147483587, 22.31s, 93 bits
+Both independent rational chain-fibre integrations agree.
+{
+  "arithmetic": {
+    "full_integer_products": 16580,
+    "independent_integer_determinants": 1206,
+    "arithmetic_output_sha256": "9eb67480cd83e8d414eafebdad4b6d02c5e3cb0acecc866e14abf5b040078220",
+    "singular_and_permuted_lanes": true,
+    "padding_tested": true
+  },
+  "circuit": {
+    "complete_census_graphs": 555,
+    "independent_scalar_residues": 4995,
+    "source_complete_residue_sha256": "2395221e7993e6588c18fbcd3cf310065978e64143a0de472a69419d3d09e14e",
+    "singular_core_rejected": true,
+    "zero_conductance_rejected": true
+  },
+  "complete_archived_kernel": {
+    "index": 58,
+    "all_coefficient_slots": 174684,
+    "integer_sha256": "cea68b10ec15c1f3c69544e8ee6a1484d4df7ef4f72a1bb6b0f81bfcaabc0493",
+    "all_original_certificate_fields_equal": true,
+    "channels": {
+      "0": "290848156241/4938071040000",
+      "3": "-37390357/762048000"
+    }
+  }
+}

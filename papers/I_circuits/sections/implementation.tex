@@ -156,13 +156,17 @@ Jacobian factors.
 This paper and its supplement build from the repository root by
 running
 \begin{center}
-\texttt{zsh papers/I\_circuits/build.sh}
+\texttt{bash papers/I\_circuits/build.sh}
 \end{center}
 The exact data and manuscript controls replay by
 \begin{center}
 \texttt{python3 notes/methods-paper/run\_checks.py}
 \end{center}
-The methods-manuscript build \texttt{python3 notes/methods-paper/build.py}
+The physical assembly has its own independent replay:
+\begin{center}
+\small\texttt{python3 explore/circuit-general/physical-assembly/verify.py --symbolic --compare}
+\end{center}
+The original methods-manuscript build \texttt{python3 notes/methods-paper/build.py}
 records source hashes, page counts, PDF hashes, compiler version and
 unresolved-reference/overflow checks. The directory
 \path{notes/methods-paper/verification/} records the independent

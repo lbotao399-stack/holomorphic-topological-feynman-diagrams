@@ -1,0 +1,136 @@
+\subsubsection*{Every fourth-order rooted kernel}
+
+The sign theorem fixes how the geometric kernels enter the supercharge.
+At fourth order those kernels admit a complete evaluation for arbitrary
+sources and every finite holomorphic jet insertion. Each rooted graph has
+thirteen bulk vertices, seventeen edges, four cycles and five spokes.
+Ten bulk vertices have degree two and three have degree three.
+Suppressing the degree-two vertices gives Figure~\ref{fig:8d-core}.
+The complete rooted sparsity enumeration gives $63$ isomorphism classes.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.8,every node/.style={font=\small}]
+\node[circle,fill,inner sep=1.7pt] (left) at (-2.7,1.9) {};
+\node[circle,fill,inner sep=1.7pt] (middle) at (0,1.9) {};
+\node[circle,fill,inner sep=1.7pt] (right) at (2.7,1.9) {};
+\node[circle,draw,fill=white,inner sep=2.5pt,label=below:insertion] (root) at (0,0) {};
+\draw (left)--(middle)--(right);
+\draw (root)--(middle);
+\draw (root) to[bend left=20] (left);
+\draw (root) to[bend left=58] (left);
+\draw (root) to[bend right=20] (right);
+\draw (root) to[bend right=58] (right);
+\end{tikzpicture}
+\caption{The reduced fourth-order rooted graph on $\CC^{4|1}$.
+Each drawn chain consists of original propagators and their degree-two
+interaction vertices. Distributing the ten such vertices and imposing
+rooted sparsity gives the $63$ classes. The two parallel pairs, the two
+outer series chains, and the final three parallel chains give the ratio
+charts used in \eqref{eq:8d-four-moments}.}\label{fig:8d-core}
+\end{figure}
+
+\begin{theorem}[complete fourth-order integration]\label{thm:8d-four}
+For every one of these $63$ graphs, arbitrary balanced complex sources,
+and every finite word of original holomorphic currents, the kernel is
+the finite rational factorial sum \eqref{eq:8d-four-moments}.
+A word of length $s$ gives a homogeneous source polynomial of degree
+$16+s$. All these integrals are absolutely convergent in the positive
+projective Schwinger domain.
+\end{theorem}
+\begin{proof}
+Every graph reduces by series and parallel moves. At a move with chains
+directed from $p$ to $q$, use the original resistances
+$R_i=\sum_jt_{i,j}$, ratios $x_{i,j}=t_{i,j}/R_i$, and parallel shares
+$w_i=t^{\rm red}/R_i$, with $\sum_jx_{i,j}=\sum_iw_i=1$.
+The transferred source and the source passed before edge $j$ are
+\begin{equation}
+\widehat m_i=\sum_k\left(\sum_{j>k}x_{i,j}\right)\lambda_{i,k},
+\qquad Q_{i,j}=\sum_{k<j}\lambda_{i,k}.
+\end{equation}
+Conservation and equal voltage give the original current, retaining its
+original holomorphic index $a$,
+\begin{equation}\label{eq:8d-current-reconstruction}
+y_{i,j}^{a}=w_i y^{{\rm red},a}-\widehat m_i^{a}+Q_{i,j}^{a}.
+\end{equation}
+An oppositely oriented original edge has the corresponding minus sign.
+Transfer the sources forward and reconstruct the currents backward,
+ending with $t=1$ on the final edge. All seventeen currents are
+polynomials in sixteen independent barycentric ratios
+$\xi_1,\ldots,\xi_{16}$ on a product of simplices. The first coordinate
+of each simplex is $1-\sum\xi_j$. Each original-source coefficient is
+multiaffine in the ratios. The complete archive obeys identically
+\begin{equation}
+B^{\mathsf T}y^a=\lambda^a,\qquad C_Tt y^a=0
+\end{equation}
+after clearing positive resistance denominators. Invertibility of
+$B^{\mathsf T}t^{-1}B$ identifies these as the original currents for
+every source.
+
+For the original ordered cotree $c_1,\ldots,c_4$, the density is
+$\operatorname{orientation}\det[
+\partial y_{c_r}^{a}/\partial\xi_j]_{(r,a),j}$.
+The orientation is the sign of
+$\det[t;\partial_{\xi_1}t;\ldots;\partial_{\xi_{16}}t]$;
+each local change has nonzero Jacobian of fixed sign.
+The native cotree convention contributes
+$(-1)^{16+\binom42\binom42}=1$.
+For integration choose a cotree edge on each nonreference chain of each
+move. Conservation on the tree left after deleting later cotree edges
+expresses a reduced current as transferred sources plus a constant
+signed sum of later loop currents. Thus its differential in
+\eqref{eq:8d-current-reconstruction} differs from the reduced block
+row by $w_i$ times later loop rows. Subtracting them in reverse move
+order is unit triangular and preserves the determinant. The change
+between integral cotree bases has determinant $\pm1$ to the fourth
+power. The block calculation therefore retains the full original
+density and orientation for arbitrary sources.
+
+For nonnegative integers $\alpha_j$ and a simplex block with independent
+coordinates indexed by $b$, successive beta integration gives
+\begin{equation}\label{eq:8d-simplex}
+\int_{\Delta^{|b|}}\prod_{j\in b}\xi_j^{\alpha_j}\prod_{j\in b}d\xi_j
+=\frac{\prod_{j\in b}\alpha_j!}
+ {\left(|b|+\sum_{j\in b}\alpha_j\right)!}.
+\end{equation}
+The square brackets below extract the indicated polynomial coefficient.
+The complete evaluated original-current word is
+\begin{equation}\label{eq:8d-four-moments}
+\begin{split}
+&\left.
+ \prod_{k=1}^{s}\left(-\frac{\partial}{\partial z_{e_k}^{a_k}}\right)
+ K_\Gamma(\lambda;z)\right|_{z=0}\\
+&=\operatorname{orientation}
+ \sum_{\alpha_1=0}^{15+s}\cdots\sum_{\alpha_{16}=0}^{15+s}
+ [\xi_1^{\alpha_1}\cdots\xi_{16}^{\alpha_{16}}]
+ \left(
+ \det\left[\frac{\partial y_{c_r}^{a}}{\partial\xi_j}\right]
+ \prod_{k=1}^{s}y_{e_k}^{a_k}\right)
+ \prod_{\text{simplex blocks }b}
+ \frac{\prod_{j\in b}\alpha_j!}
+ {\left(|b|+\sum_{j\in b}\alpha_j\right)!}.
+\end{split}
+\end{equation}
+The $j$th Jacobian column is independent of $\xi_j$, and the other
+fifteen columns have degree at most one in it. The inserted word adds
+at most $s$, proving the finite bounds. Each determinant row is linear
+in the original sources, proving degree $16+s$. The integrand is
+polynomial on the compact product of simplex closures, proving absolute
+convergence before cancellation.
+\end{proof}
+
+The \ghkey{eightd-four-charts}{chart archive} gives all source
+polynomials, graph labels, orientations and simplex blocks. The
+\ghkey{eightd-four-data}{evaluated archive} gives all $63$ bare kernels
+and all $4284$ original first-current components at its specified sources.
+The all-source determinant calculation has $52416$ coefficient identities.
+For example, the first and thirteenth source assignments give
+\begin{equation}
+K_{\Gamma_1}=-\frac{25795295861}{34836480000},\qquad
+K_{\Gamma_{13}}=-\frac{1501601084527}{22574039040000}.
+\end{equation}
+Separate expansions of the original sixteen-row Jacobian reproduce these
+values and all first currents; further nonzero-source checks at entries
+$41$ and $63$ include mixed second and repeated third currents.
+The \ghkey{eightd-four}{complete calculation} specifies every source
+and edge. Since $I_\Gamma=K_\Gamma$ and $\epsilon_4=1$, these kernels
+enter the fourth-order operator with weight $1/|\Aut(\Gamma,r)|$.

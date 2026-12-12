@@ -1,0 +1,42 @@
+\section{Certificates and reproduction}\label{supp:certificates}
+
+Paths relative to \path{explore/twisted-holography-N4/} (first block), the repository root (second block). Python~3; \path{quantum_bulk_effects} uses SymPy~1.14.0; \path{wilson-cubic/three_lines.py} uses SymPy and python-flint. The first block was replayed on 2026-12-07 (\ghkey{th-checks}{\path{notes/twisted-holography-paper/CHECKS.md}}); the second block reproduces the commands recorded in the cited source notes.
+
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.50\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\toprule
+Command & Result\\
+\midrule
+\texttt{python3} \path{boundary_bulk_all_orders/run_checks.py} & 4 certificates byte-identical (Props.~\ref{prop:ribbon}, \ref{prop:detector}, \ref{prop:tree})\\
+\texttt{python3} \path{code/fan_trace_handles.py} & polynomials $n=2..9$ (Prop.~\ref{prop:handles})\\
+\texttt{python3} \path{code/two_loop_trace.py} & handle coefficients $1,6$; $-5/4$\\
+\texttt{python3} \path{six-over-N2/gauge_shift.py} & \texttt{ALL\_OK} (Rem.~\ref{rem:outside-G})\\
+\texttt{python3} \path{local-scheme/selection_rule.py}, \path{contact_colour.py}, \path{str_fan.py}, \path{kappa_n1.py} & \texttt{ALL\_OK} (Prop.~\ref{prop:gauge}, Rems.~\ref{rem:outside-G}, \ref{rem:invariant})\\
+\texttt{python3} \path{six-over-N2/dictionary_counts.py} & \texttt{ALL\_OK} (Rem.~\ref{rem:invariant})\\
+\texttt{python3} \path{quantum_bulk_effects/run_checks.py} & 5 certificates byte-identical (Thm.~\ref{thm:det}, Prop.~\ref{prop:flux})\\
+\texttt{python3} \path{finiteN_k2/threshold/boundary.py} & table of Prop.~\ref{prop:bdry}; $47\to48$\\
+\texttt{python3} \path{finiteN_k2/threshold/reconstruct.py} & $61,184,118$; $144$ relation terms\\
+\texttt{python3} \path{finiteN_k2/threshold/brane.py} & $8610$ terms, residual $0$, $k=1,2,3$\\
+\texttt{python3} \path{finiteN_k2/threshold/check_contractions.py} & $7944$ terms, residual $0$; $624$ Berezin coefficients\\
+\texttt{python3} \path{finiteN_k2/supertranslations/verify.py} & matches \path{checks.json}; residuals $0$\\
+\texttt{python3} \path{finiteN_k2/stable-lift/verify.py} & matches \path{checks.json}; ranks $62,65,66$\\
+\texttt{python3} \path{curved-linking/check.py} & 140 coefficients, 13 charts, 7 determinants\\
+\texttt{python3} \path{independent_bulk_reconstruction/source_residue.py} & 6 lifts, 486 residues\\
+\midrule
+\texttt{python} \path{notes/twisted-sugra-bulk-tests/run_checks.py} & five certificates, byte-for-byte (Sec.~\ref{sec:sugra})\\
+\texttt{python3} \path{explore/sugra-11d-qme/curvature-coupling/verify.py --check} & Props.~\ref{prop:c4}--\ref{prop:closure}, self-composition $+1$\\
+\texttt{python3} \path{explore/sugra-11d-qme/curvature-coupling/density_lift.py --check} & six-field coefficient $-2$ (Prop.~\ref{prop:density})\\
+\texttt{python3} \path{explore/line-defects/4d-cs-crossing/verify.py} & Props.~\ref{prop:one}--\ref{prop:abelian}\\
+\texttt{python3} \path{explore/line-defects/4d-cs-crossing/cubic_trace.py} & Prop.~\ref{prop:cubic}\\
+\texttt{python3} \path{explore/line-defects/4d-cs-crossing/fusion.py} & Rem.~\ref{rem:fusion}, Prop.~\ref{prop:parallel}\\
+\texttt{python3} \path{explore/line-defects/wilson-cubic/three_lines.py} & Prop.~\ref{prop:three}, interval enclosures\\
+\texttt{python3} \path{explore/line-defects/4d-cs-crossing/angular_exchanges.py} & Prop.~\ref{prop:six-exchanges}, all six colours and original-series bounds\\
+\texttt{python3} \path{explore/line-defects/4d-cs-crossing/individual-bulk/verify_two_vertex.py} & Prop.~\ref{prop:ordered-bulk}, both original ordered integrals\\
+\texttt{python3} \path{explore/line-defects/4d-cs-crossing/individual-bulk/verify_remaining_topologies.py} & Prop.~\ref{prop:remaining-bulk}, Thm.~\ref{thm:bare-crossing}, Cor.~\ref{cor:bare-ybe}\\
+\texttt{python3} \path{explore/line-defects/4d-cs-crossing/quantum-line/verify.py} & Thm.~\ref{thm:quantum-line-coupling}; three scalar pairs, six colours, all contacts and two-loop graph types, full cubic matrix and six Yang--Baxter coefficients\\
+\texttt{python3} \path{explore/twisted-holography-N4/finiteN_k2/determinant-sector/all_partitions_check.py} & Thm.~\ref{thm:one-flavour}; $216$ original hook pairs, $129$ highest-weight complexes, eight one-matrix tables\\
+\texttt{python3} \path{explore/twisted-holography-N4/finiteN_k2/determinant-sector/native_check.py} & $11399$ original differential and $12395$ relative-relation identities, with sign and omission controls\\
+\texttt{python3} \path{explore/twisted-holography-N4/finiteN_k2/determinant-sector/verify.py} & $1040$ rectangular complexes, their cycles and non-exactness; $129$ original relative primitives\\
+\bottomrule
+\end{longtable}
+\endgroup

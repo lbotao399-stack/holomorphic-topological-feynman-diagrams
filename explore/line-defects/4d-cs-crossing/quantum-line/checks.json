@@ -1,0 +1,105 @@
+{
+  "all_graph_types": {
+    "five_vertex_degree": 12,
+    "labeled_graph_attachment_counts": {
+      "five-vertex Euler kernel": 330,
+      "four-cycle adjacent": 12,
+      "four-cycle opposite": 6,
+      "full triangle": 36,
+      "same-line pair": 27,
+      "three-vertex Ward chain": 3,
+      "vacuum factor": 5
+    },
+    "original_edge_common_kernel_checks": 10,
+    "relative_partial_dimension": 12
+  },
+  "complete_crossing": {
+    "YBE_through_order": 4,
+    "cubic_identity_coefficient": "-N*theta**2/(4*pi**2) + N*theta/(2*pi) - N/6 + theta/(2*pi*N) - 2/(3*N) - 1/(6*N**3)",
+    "cubic_swap_coefficient": "N**2*theta**2/(4*pi**2) - theta/pi + 1/2 + 1/(2*N**2)",
+    "framed_ratio_through_cubic": "h/u",
+    "gamma": "N**2/(48*pi**2) + N**2/144 + 1/24",
+    "omitted_coupling_negative_control": "(-N**2/36 - N**2/(12*pi**2) - 1/6)*(u**2 + u*v + v**2)/(u**2*v**2*(u + v)**2)",
+    "permutation_coefficients_checked": 6
+  },
+  "contact_faces": {
+    "adjacent_both_orders": true,
+    "full_same_line_pair": true,
+    "full_triangle_zero": true,
+    "gauge_only_triangle_coefficients": 27,
+    "regulated_convolution": true
+  },
+  "four_cycle": {
+    "all_external_vertex_pairs": true,
+    "both_endpoint_orders": true,
+    "generic_full_moments": 64,
+    "independent_grounded_moments": 192,
+    "types": {
+      "2": {
+        "orientation_coefficient": 4,
+        "original_numerator_monomials": 46
+      },
+      "3": {
+        "orientation_coefficient": 4,
+        "original_numerator_monomials": 46
+      }
+    }
+  },
+  "ordered_colors": {
+    "Ward_coefficient": "N**2/(24*pi**2) + N**2/72 + 1/12",
+    "arbitrary_rank_words": 6,
+    "finite_matrix_entries": 29334,
+    "finite_ranks": [
+      2,
+      3,
+      4
+    ],
+    "full_gl_colors": {
+      "CDE": {
+        "AB": "N**2 + 1",
+        "BA": "-1",
+        "traceA_B": "-N",
+        "traceA_traceB_I": "1",
+        "traceB_A": "-N"
+      },
+      "CED": {
+        "AB": "1",
+        "BA": "-1",
+        "traceAB_I": "-N",
+        "traceA_traceB_I": "1"
+      },
+      "DCE": {
+        "AB": "1",
+        "BA": "-1",
+        "traceAB_I": "-N",
+        "traceA_traceB_I": "1"
+      },
+      "DEC": {
+        "AB": "1",
+        "BA": "-1",
+        "traceAB_I": "N",
+        "traceA_traceB_I": "-1"
+      },
+      "ECD": {
+        "AB": "1",
+        "BA": "-1",
+        "traceAB_I": "N",
+        "traceA_traceB_I": "-1"
+      },
+      "EDC": {
+        "AB": "1",
+        "BA": "-N**2 - 1",
+        "traceA_B": "N",
+        "traceA_traceB_I": "-1",
+        "traceB_A": "N"
+      }
+    }
+  },
+  "scalar_integrals": {
+    "Machin_terms_each": 48,
+    "each_outer": "1/36 - 1/(24*pi**2)",
+    "middle": "1/(12*pi**2) + 1/36",
+    "positive_series_terms": 64,
+    "rational_series_interval_contains_exact_result": true
+  }
+}

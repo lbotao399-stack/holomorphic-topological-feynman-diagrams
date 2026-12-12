@@ -298,10 +298,12 @@ For $n\ge0$, $N=2n+2$,
 \begin{proof}
 Each labelled connected $G$ on $\{1,\dots,N\}\cup\{r\}$ without self-loop, $\Phi=\bigwedge_v\Omega_v\otimes$(holomorphic polynomial in $x_v$)$\cdot\chi$, $\chi\equiv1$ near the diagonals (the boundary operators are local): \cite[Thm.~7]{Wang} at $d=3$,
 \begin{equation}
-\sum_{\Gamma'\in{\rm Laman}(G)}(-1)^{4\sigma(\Gamma',G/\Gamma')}\,O_{\Gamma'}\circ O_{G\setminus\Gamma'}(\Phi)=0,\qquad
-{\rm Laman}:\ 3|\Gamma'_0|\ge2|\Gamma'_1|+4\ \forall\text{ subgraphs},\ 3|\Gamma'_0|=2|\Gamma'_1|+4 .
+\begin{gathered}
+\sum_{\Gamma'\in{\rm Laman}(G)}(-1)^{4\sigma(\Gamma',G/\Gamma')}\,O_{\Gamma'}\circ O_{G\setminus\Gamma'}(\Phi)=0,\\
+{\rm Laman}:\ 3|\Gamma'_0|\ge2|\Gamma'_1|+4\ \forall\text{ subgraphs},\quad 3|\Gamma'_0|=2|\Gamma'_1|+4 .
+\end{gathered}
 \end{equation}
-Dictionary: $O_{\Gamma'}$ $=$ heat-marked graph term of \eqref{eq:6d-Qheat} (\cite[Prop.~9]{Wang}: $\bar\partial W$ is the Schwinger boundary integral $=\sum_j$ heat marks); Laman $=$ Lemma~\ref{lem:6d-subgraph} with equality; $\Gamma'$ not vertex-induced $\Rightarrow$ $G/\Gamma'$ has a self-loop $\Rightarrow$ $\delta(\theta,\theta)=0$; $\theta$-factor: Lemma~\ref{lem:6d-theta}; projection: Lemma~\ref{lem:6d-faces}. $T_{\pi G}=T_G$ (Lemma~\ref{lem:6d-wick}(c), also for $G$): labels of $S\setminus r$ first; odd factors outside the ordered Wick words are the $N$ volumes $\Omega_v$ and the two heat forms; their reordering sign depends only on $|S\setminus r|$, $N-|S\setminus r|$ mod $2$. Counting, $|S\setminus r|=m$:
+Dictionary: $O_{\Gamma'}$ $=$ heat-marked graph term of \eqref{eq:6d-Qheat} (\cite[Prop.~9]{Wang}: $\bar\partial W$ is the Schwinger boundary integral $=\sum_j$ heat marks); Laman $=$ Lemma~\ref{lem:6d-subgraph} with equality; $\Gamma'$ not vertex-induced $\Rightarrow$ $G/\Gamma'$ has a self-loop $\Rightarrow$ $\delta(\theta,\theta)=0$; $\theta$-factor: Lemma~\ref{lem:6d-theta}; holomorphic face identification: Lemma~\ref{lem:6d-faces}. $T_{\pi G}=T_G$ (Lemma~\ref{lem:6d-wick}(c), also for $G$): labels of $S\setminus r$ first; odd factors outside the ordered Wick words are the $N$ volumes $\Omega_v$ and the two heat forms; their reordering sign depends only on $|S\setminus r|$, $N-|S\setminus r|$ mod $2$. Counting, $|S\setminus r|=m$:
 \begin{equation}
 \begin{gathered}
 (G,S)\ \leftrightarrow\ \bigl(\text{label set of }S\setminus r\bigr)\times(\text{inner labelled})\times(\text{outer labelled})\times(\text{attachments}),\\
@@ -327,20 +329,7 @@ Lemma~\ref{lem:6d-n0}, Corollary~\ref{cor:6d-common}, Lemma~\ref{lem:6d-quadrati
 (iv) Independent replay: \texttt{verify\_enum\_rooted.py} ($R_n$ from the definitions, every vertex subset: classes $1,2,5,15,49,180$, $\sum1/|\Aut|=\frac12,1,\frac{21}8,8,\frac{429}{16},96$, $n\le6$); \texttt{verify\_marked.py} (\eqref{eq:6d-marked} at all $4467$ heat marks, $n\le6$, random labelling, orientation, edge order and spanning tree; exact Grassmann expansion $n\le3$, $\iota_y\mathrm{vol}=(u\cdot dy)\wedge(w\cdot dy)$, $u\times w=y$, modulo $2^{61}-1$, $n\le6$; without $(-1)^j$ every graph fails).
 \end{remark}
 
-\subsubsection*{All orders on \texorpdfstring{$\CC^{4|1}$}{C(4|1)}}
-
-$\g\otimes\Lambda[\theta]$, $\mathcal C=c+\theta\gamma$ odd, $P_\varepsilon=P^{\rm bos}_\varepsilon(\theta-\theta')$ with $P^{\rm bos}$ a $(0,3)$-form: even; $K_\varepsilon$ odd; $\Omega_v$ even. Form degree $3(|I|-1)+4=4s$: $s=3n+1$, $|I|=4n+1$. Lemma~\ref{lem:6d-graphs} with $3|I_S|\le4|V_S|-5$; Lemma~\ref{lem:6d-wick} (a)--(c) verbatim.
-
-\begin{theorem}\label{thm:8d-all}
-For every finite-dimensional complex Lie algebra with nondegenerate invariant form, every polynomial $\mathcal O$ in the holomorphic jets of $c,\gamma$ and every $n\ge0$: $\sum_{a+b=n}Q^{\rm heat}_aQ^{\rm heat}_b\mathcal O=0$, and
-\begin{equation}\label{eq:8d-all}
-Q^{\rm heat}_n=c^{(8)}_n\sum_{\Gamma\in R^{(8)}_n}\frac{1}{|\Aut(\Gamma,r)|}\,\widehat Q^{(8)}_\Gamma,\qquad c^{(8)}_n\ \text{independent of }\Gamma,
-\end{equation}
-$\widehat Q^{(8)}_\Gamma$ the ordered Wick contraction of the listed representative (Koszul sign included) against $I_\Gamma=(-1)^{n(n+1)/2}K_\Gamma$. In the normalization of \eqref{eq:8d-kappa}: $c^{(8)}_n/|c^{(8)}_n|=\epsilon_n$, $(\epsilon_1,\epsilon_2,\epsilon_3)=(+,-,-)$.
-\end{theorem}
-\begin{proof}
-As Theorem~\ref{thm:6d-all}: odd-delta cycle vanishing, Jacobi, quadratic identity with $N=3n+2$, $\{I^r,\mathcal O\}=0$ unless $r\equiv1\ (3)$; $\frac1{N!}\binom N{3b+1}=\frac1{(3a+1)!(3b+1)!}$. Weights: Lemma~\ref{lem:6d-wick} (a)--(c); the sign of $T_\Gamma/\widehat Q^{(8)}_\Gamma$ is the product of $n$-dependent factors only. $\epsilon_{1,2,3}$: the exact systems of \eqref{eq:8d-kappa}.
-\end{proof}
+\input{sec9e_eight_sign}
 
 \subsection{The odd cotangent theory on \texorpdfstring{$\CC^4$}{C4}}\label{sec:8d}
 $\g\otimes\Lambda[\theta]$, one odd coordinate, fields $c,\gamma$; the diagonal kernel $\int d\theta'(\theta'-\theta)F(\theta')=F(\theta)$ kills every internal cycle, so the bulk terms reduce to Jacobi. The weights: pentagon $\frac12$; order two $(-\frac12,-1,-\frac16)$ (determinant $423428702054177/32400$); order three, in the original graph order,
@@ -354,6 +343,8 @@ On a functional with four consecutive input colors the surviving terms are $\fra
 \begin{equation}
 -\frac{1431795544733}{304819200000}-\frac{105870889}{45158400}+\frac{824169551}{1016064000}+\frac{1899173180183}{304819200000}=0 .
 \end{equation}
+
+\input{sec9f_eight_four}
 
 \subsection{Holomorphic Chern--Simons theory on \texorpdfstring{$\CC^5$}{C5} at order three}\label{sec:10d}
 At three loops: $16$ edges, $13$ cubic vertices, one insertion; a single component after removing it, with $b$ internal cycles:
