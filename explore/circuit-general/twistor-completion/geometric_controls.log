@@ -1,0 +1,47 @@
+Direct finite-field power-sum and remainder controls agree.
+All 120 original W5 graphs have the identical complete canonical support.
+  prime 2147483647, 35.85s, 31 bits, 168530/387632 samples, complete proved-support geometric interpolation
+  prime 2147483629, 34.04s, 62 bits, 168530/387632 samples, complete proved-support geometric interpolation
+  prime 2147483587, 35.90s, 93 bits, 168530/387632 samples, complete proved-support geometric interpolation
+  geometric circuit poles [0] ; using complete positive grid
+{
+  "schema": "complete_proved_support_interpolation_controls_v1",
+  "algebra": {
+    "prime_fields": 3,
+    "node_counts": [
+      1,
+      2,
+      3,
+      7,
+      31,
+      32,
+      33,
+      71
+    ],
+    "direct_power_sum_coefficients": 540,
+    "direct_polynomial_evaluations": 540,
+    "duplicate_and_order_boundary_rejections": 4
+  },
+  "full_original_polynomial": {
+    "index": 435,
+    "all_coefficient_slots_equal": true,
+    "original_archive_slots": 387632,
+    "nonzero_coefficients": 118780,
+    "integer_sha256": "4e8bd036d5e2bdd09facbe727370c89cfe1421222a0ff4b3f8662971f465cae0",
+    "primes": [
+      2147483647,
+      2147483629,
+      2147483587
+    ],
+    "checkpoint_cache_used": false,
+    "fallback_control": {
+      "injected_pole_rows": [
+        0
+      ],
+      "complete_positive_grid_slots": 387632,
+      "expected_nonzero_coefficient": 123,
+      "full_array_equal": true,
+      "scope": "Explicit error-injection control, not a claimed physical pole."
+    }
+  }
+}
