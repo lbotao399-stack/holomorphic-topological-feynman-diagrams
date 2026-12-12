@@ -1,0 +1,221 @@
+\subsection{The original comparison at every auxiliary flavour number}
+\label{sec:general-flavour}
+
+Let $N\ge0$ be the physical rank and $k\ge1$ the auxiliary flavour
+number. As in Section~\ref{sec:one-flavour}, use a generic $q\times q$
+matrix $X$ to polarize the external left and right slots, and write
+$\lambda,\mu$ for their Schur partitions. A prime transposes a partition,
+and $S_\lambda$ denotes its Schur functor. The ideal
+$I_{(N+1)\times1}\subset\Q[X]$ consists of the $(N+1)$-row minors.
+All statements below concern the original relative meson differential
+and its original Berezin integration map.
+
+\begin{theorem}[Arbitrary-flavour polynomial comparison]\st{P+C}
+\label{thm:general-flavour}
+For $N>0$, let $F$ be the minimal Lascoux free resolution of
+$\Q[X]/I_{(N+1)\times1}$, with its polynomial term in ghost degree
+zero. Its strand numbered $s$ has linear complex
+$\mathrm X^{(N+s)\times s}_\bullet$.
+The original relative complex with $k$ flavours admits a finite
+polynomial elimination whose result is chain-isomorphic to the
+subcomplex $F_{\le k}$ retaining exactly the strands $0\le s\le k$.
+The comparison intertwines the normalized original Berezin map,
+including all nonlinear connecting maps.
+
+For $N=0$, the corresponding model is the subcomplex of the ordinary
+Koszul resolution retaining the exterior Schur summands whose
+partitions have at most $k$ diagonal boxes.
+
+For every $N\ge0$, in every degree,
+\begin{equation}\label{eq:general-flavour-width}
+\dim H^g_{\lambda,\mu}=
+\begin{cases}
+1,&g=0,\quad\lambda=\mu,\quad\lambda_{N+1}=0,\\
+0,&\text{otherwise},
+\end{cases}
+\qquad
+\text{if }\min(\lambda_1,\mu_1)\le k.
+\end{equation}
+The degree-zero identification is the actual Berezin integration map.
+\end{theorem}
+\begin{proof}
+Section~\Sref{supp:general-flavour} gives the complete original-operator
+argument, including all parameter boundaries. Its main steps also
+identify why the polynomial model represents the physical comparison.
+
+The original even character equations and odd quotient have positive
+dual $\bigcap\ker R_{ad}^{\dagger}$. Let $h$ be the positive adjoint
+of the empty-meson endpoint differential $\Delta_1$ and put
+$\kappa(\lambda)=\sum_i\lambda_i(\lambda_i+1-2i)$. Direct
+differentiation on this relative space gives
+\begin{equation}\label{eq:general-flavour-laplacian}
+\Delta_1h+h\Delta_1
+ =\bigl(\kappa(\lambda)+\kappa(\mu)+2NL\bigr)\,1,
+\end{equation}
+where $L=|\lambda|=|\mu|$ is the endpoint letter number.
+The nonzero-scalar blocks are contractible. At scalar zero the
+relative multiplicity space itself is the endpoint cohomology.
+The literal induced terms and their split Casimir block in
+\cite[Proposition~4.1 and Theorem~5.1]{ChengKwonLam2008}
+calculate this actual space. With $r=\deg m$, its non-vacuum
+summands occur once each in
+\begin{equation}\label{eq:general-flavour-endpoints}
+\begin{aligned}
+\lambda&=(s+\alpha_1,\ldots,s+\alpha_s,s^N,\beta),\\
+\mu&=(s+\beta'_1,\ldots,s+\beta'_s,s^N,\alpha'),\\
+L&=Ns+s^2+|\alpha|+|\beta|,\qquad r=N(k-s),\\
+g&=-s^2-|\alpha|-|\beta|.
+\end{aligned}
+\end{equation}
+Here $s^N$ denotes $N$ rows of length $s$,
+$1\le s\le\min(k,q-N)$, $\alpha$ has at most $s$ rows,
+$\beta$ has at most $s$ columns, and
+$\alpha_1,\beta'_1\le q-N-s$. The remaining endpoint summand
+is $(\det m)^N$ in ghost degree zero. The complete shifted-weight
+calculation and the direction of the original differential are in
+Sections~\Sref{supp:gf-2}--\Sref{supp:gf-5}.
+
+Restriction to the one-sided endpoint space is injective when
+$\mu_1\le k$: a nonzero component of least positive right-antifield
+degree would generate a proper submodule of the relevant simple
+covariant tensor module. Its adjoint is the actual one-sided inclusion
+into the original relative quotient. The complete endpoint
+multiplicities give surjectivity as well. The original polynomial
+homotopy of Section~\Sref{supp:stable} applies on each such width:
+every branching content is at most $k-1$, so each $k-J_i$ has a
+polynomial inverse with nonzero rational denominator.
+The determinant vacuum has exact integral
+\begin{equation}
+\int(\det m)^N=\prod_{j=0}^{k-1}\frac{(N+j)!}{j!}.
+\end{equation}
+This proves \eqref{eq:general-flavour-width}; transposing the two
+external sides proves the other width bound.
+
+For $N>0$, the actual endpoint cohomology carries the odd multiplication
+$\sum_a(b_{ia}\alpha_{aj}+\beta_{ia}c_{aj})$ and its original symmetry
+contraction. Their anticommutator is the difference of the two external
+matrix-unit actions. This identifies the full simple module of
+\cite[Theorem~4.4]{AkinWeyman1997}. The positive adjoint of that
+multiplication is exactly the physical plus-sign coefficient of
+$X_{ij}$ in $\Delta_0$. Thus the induced linear maps are the
+Akin--Weyman complexes, with degree $i$ in strand $s$ at ghost
+degree $-s^2-i$. These maps are derived in
+Section~\Sref{supp:gf-8}.
+
+Finite polynomial elimination of the remaining endpoint pairs gives
+a minimal model $P$ with precisely these generators and the original
+Berezin augmentation. Exactness of $F$ lifts that augmentation to
+a homogeneous equivariant map $P\to F$. Between strands $s,t$,
+its coefficient degree is $N(s-t)$; a differential coefficient has
+degree $1+N(s-t)$. Neither map increases strand number, because
+the only possible constant exception for the differential is
+excluded by minimality. The comparison lands in $F_{\le k}$.
+Its constant diagonal on each entire linear strand is scalar
+\cite[Lemma~3.3]{RaicuWeyman2017}.
+
+Every diagonal scalar is nonzero. After canceling the lower-strand
+units in its mapping cone, the minimum remaining internal degree
+is $s(N+s)$ and contains exactly two copies of the rectangle
+$(s^{N+s})$. A zero strand scalar would leave cone cohomology
+there. Its width is $s\le k$, contradicting the already proved
+original width comparison. The resulting triangular polynomial
+map has a finite polynomial inverse. This proves $P\cong F_{\le k}$
+and includes every nonlinear connecting map.
+
+At $N=0$, the endpoint degree $r$ is zero. The actual odd products
+give exactly the Schur summands with at most $k$ diagonal boxes;
+their positive Gram factors identify the physical linear differential
+with the restricted Koszul differential. A term involving two or
+more matrix contractions would raise $r$ and hence cannot occur.
+This proves the zero-rank statement.
+\end{proof}
+
+\begin{corollary}[First kernel, boundary case and physical range]\st{P+C}
+\label{cor:general-flavour-range}
+For every $N\ge0,k\ge1$, the first auxiliary Berezin kernel occurs
+at exactly
+\begin{equation}\label{eq:general-flavour-onset}
+L=(k+1)(N+k+1),\qquad
+g=1-(k+1)^2,\qquad
+\lambda=\mu=((k+1)^{N+k+1}).
+\end{equation}
+It is present in the polarized $q\times q$ model exactly when
+$q\ge N+k+1$. In the multilinear sector it is
+$V_\lambda\otimes V_\lambda$, of dimension
+\begin{equation}\label{eq:general-flavour-onset-dimension}
+\left(
+((k+1)(N+k+1))!\,
+\prod_{j=0}^{N+k}\frac{j!}{(k+1+j)!}
+\right)^2.
+\end{equation}
+Its one-matrix multiplicity is one.
+In every letter degree,
+\begin{equation}
+H^0=\Q[X]/I_{(N+1)\times1},\qquad
+H^g=0\quad\bigl(1-(k+1)^2<g<0\bigr).
+\end{equation}
+If $q\le N+k$, auxiliary integration is a quasi-isomorphism in
+every degree. If $q=N+k+1$, its entire negative cohomology is
+\begin{equation}
+H^{1-(k+1)^2}=(\det X)^{k+1}\Q[X],
+\qquad H^g=0\quad(g<0,\ g\ne1-(k+1)^2).
+\end{equation}
+For the original full classical differential $Q_0+\Delta$,
+integration is a quasi-isomorphism in every fixed charge sector
+whose maximum letter number is strictly less than
+$(k+1)(N+k+1)$.
+\end{corollary}
+\begin{proof}
+For $N>0$, the quotient $F/F_{\le k}$ begins with its unique
+strand-$k+1$ rectangle at the internal degree displayed in
+\eqref{eq:general-flavour-onset}. The long exact sequence raises
+its ghost degree by one in $F_{\le k}$. The hook product gives
+\eqref{eq:general-flavour-onset-dimension}. At $q=N+k+1$ the
+quotient is a single free rectangle without decorations.
+The zero-rank Koszul quotient has the same first square and the
+same boundary argument. Finally the bounded letter filtration
+and exact signed finite permutation invariants transfer the
+auxiliary comparison to $Q_0+\Delta$, as in
+Proposition~\ref{prop:red}. The full calculation, including zero
+rank, is in Section~\Sref{supp:gf-10}.
+\end{proof}
+
+At $N=2$, the first three auxiliary thresholds are
+\begin{center}
+\begin{tabular}{c|r|r|r}
+$k$ & letters & ghost degree & multilinear kernel dimension\\\hline
+1 & 8 & $-3$ & $196$\\
+2 & 15 & $-8$ & $36\,072\,036$\\
+3 & 24 & $-15$ & $19\,664\,397\,929\,878\,416$
+\end{tabular}
+\end{center}
+The level-24 threshold sector has at most twelve letters and is
+therefore clean at $k=2$. The level-36 primary has at most eighteen
+letters and admits a classical lift at $k=3$.
+The theorem proves existence; the complete expanded descent remains
+the separate problem stated in Section~\ref{sec:open}.
+
+\paragraph{Original stabilization.}
+In the full coinvariant presentation of the same relative quotient,
+the original map adjoining one flavour is
+$f\mapsto m_{k+1,k+1}^{\,N}f$.
+It commutes with the original differential and is nonzero on every
+retained endpoint Schur summand, including at $N=0$. Relative to the
+two determinant vacua its scalar is exactly
+\begin{equation}
+\frac{N!\,k!}{(N+k)!}.
+\end{equation}
+Section~\Sref{supp:gf-11} proves nonvanishing for the actual map.
+An added strand can make an old negative full-cohomology class a
+boundary, so endpoint nonvanishing does not assert injectivity of
+all negative full cohomology.
+
+\paragraph{Scope and exact controls.}
+The complete proof and fresh original-operator receipts are
+\ghkey{general-flavour-proof}{\cert{recovered_comparison.md}} and
+\ghkey{general-flavour-replay}{\cert{verify.py}}. The complete adjoint-normalized nonlinear preimage is replayed by \ghkey{general-flavour-nonlinear}{\cert{near-rank-comparison/verify.py}}; its coefficient is $-36$ in that declared adjoint normalization.
+The proof determines the whole polynomial comparison model.
+A closed ideal-by-ideal list of every later negative group at
+unrestricted $q$, its survival under nonzero $Q_0$, quantum brane
+corrections and the normalized punctured-bulk comparison remain
+separate calculations.

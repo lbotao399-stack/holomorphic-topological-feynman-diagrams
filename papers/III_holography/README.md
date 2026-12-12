@@ -2,11 +2,35 @@
 
 *Exact Feynman diagrams of twisted supersymmetric theories, III: Twisted holography, branes and line defects.*
 
-Paper III of the series in [`../SPLIT_PLAN.md`](../SPLIT_PLAN.md). The current manuscript is **38 pages** and its supplement is **27 pages**.
+Paper III of the series in [`../SPLIT_PLAN.md`](../SPLIT_PLAN.md). The current manuscript is **41 pages** and its supplement is **39 pages**.
 
 ## Current revision
 
-The revision of 9 December 2026 integrates two independently reviewed calculations.
+The revision of 12 December 2026 integrates the complete arbitrary-flavour proof into the manuscript and supplement. The earlier one-flavour and quantum Wilson-line derivations are retained.
+
+### Arbitrary auxiliary flavour number
+
+Section 7.3 proves the original-operator comparison for every physical rank and every positive auxiliary flavour number. At positive rank, finite polynomial elimination identifies the resulting model with precisely the first auxiliary-flavour-number strands of the minimal determinantal resolution. The proof includes the original relative Hom space, actual physical linear maps and every nonlinear connecting map. Zero physical rank is treated separately using the original operators.
+
+The first auxiliary kernel occurs exactly at
+
+$$
+L=(k+1)(N+k+1),\qquad g=1-(k+1)^2,
+$$
+
+with rectangular partition $((k+1)^{N+k+1})$. Here $N$ is the physical rank, $k$ the auxiliary flavour number, $L$ the number of letters and $g$ the ghost degree. The complete polynomial comparison, the near-boundary module and the original inter-flavour stabilization are proved. For the full classical physical differential, the comparison is a quasi-isomorphism in every bounded charge sector whose maximum letter number is strictly below this onset.
+
+At physical rank two the exact first thresholds are:
+
+| Auxiliary flavours | Letters | Ghost degree | Complete multilinear kernel dimension |
+|---:|---:|---:|---:|
+| 1 | 8 | -3 | 196 |
+| 2 | 15 | -8 | 36,072,036 |
+| 3 | 24 | -15 | 19,664,397,929,878,416 |
+
+Supplement S.5 contains all twelve mathematical sections, all 77 display formulas and all 31 numbered equations of the independently reviewed original proof. The source transcription is reproducible and is checked separately from the mathematical argument. Physical survival at or beyond the onset, later negative groups at unrestricted matrix size, the quantum brane differential and the normalized punctured-bulk comparison remain open.
+
+The level-36 status now records the complete first descent column at three flavours: 174,084 rational terms with all 7,222 original endpoint coefficients replayed. Its complete next classical residual has 2,773,396 coefficients. Later columns, terminal closure and the final normalized representative remain open; the first-column calculation receives no new B1 score credit.
 
 ### Complete one-flavour auxiliary cohomology
 
@@ -23,7 +47,7 @@ $$
 \left(\frac{(2N+4)!}{(N+2)!(N+3)!}\right)^2.
 $$
 
-The supplement derives the original endpoint complex, every nonzero hook map, the delayed augmentation and the exact one-matrix generating functions. The only external homological input is stated precisely with its source. Signed permutation invariants and a bounded letter filtration transfer the clean range to the full classical physical differential; survival of auxiliary negative classes beyond that range is not asserted. Higher auxiliary flavours, quantum brane corrections and the normalized punctured-bulk comparison remain open.
+The supplement derives the original endpoint complex, every nonzero hook map, the delayed augmentation and the exact one-matrix generating functions. The only external homological input is stated precisely with its source. Signed permutation invariants and a bounded letter filtration transfer the clean range to the full classical physical differential; survival of auxiliary negative classes beyond that range is not asserted. The arbitrary-flavour classical comparison is now proved in Section 7.3. Quantum brane corrections and the normalized punctured-bulk comparison remain open.
 
 ### Original quantum Wilson-line correction
 
@@ -51,6 +75,8 @@ The earlier brane, ribbon-genus and supergravity results retain their previous s
 |---|---|
 | [main.pdf](main.pdf), [main.tex](main.tex) | Thirteen sections, certificate appendix and bibliography; 38 pages. |
 | [supplement.pdf](supplement.pdf), [supplement.tex](supplement.tex) | Thirteen sections of complete derivations and reproduction commands; 27 pages. |
+| [sections/general_flavour_cohomology.tex](sections/general_flavour_cohomology.tex) | Arbitrary-flavour comparison, exact onset, boundary module and original stabilization. |
+| [sections/general_flavour_supplement.tex](sections/general_flavour_supplement.tex) | Full original-operator proof, all nonlinear maps and the separate zero-rank case. |
 | [sections/one_flavour_cohomology.tex](sections/one_flavour_cohomology.tex) | Full theorem, exact onset, physical clean range and one-matrix generating functions. |
 | [sections/one_flavour_supplement.tex](sections/one_flavour_supplement.tex) | Original operators, endpoint calculation, actual hook maps and nonzero augmentation. |
 | [sections/ordered_crossing.tex](sections/ordered_crossing.tex) | All ordinary cubic chambers and remaining-topology cancellations. |
@@ -59,7 +85,7 @@ The earlier brane, ribbon-genus and supergravity results retain their previous s
 | [sections/angular_chambers_supplement.tex](sections/angular_chambers_supplement.tex) | Original angular measure, exact moments and independent rational bounds. |
 | [sections/ordered_bulk_supplement.tex](sections/ordered_bulk_supplement.tex) | Ordered Schwinger integrals and full Gaussian contractions. |
 | [sections/certificates_supplement.tex](sections/certificates_supplement.tex) | Original replay commands and inherited inputs. |
-| [references.bib](references.bib) | Bibliography with precise CWY and Akin–Weyman theorem pointers. |
+| [references.bib](references.bib) | Bibliography with precise CWY, Cheng–Kwon–Lam, Akin–Weyman and Raicu–Weyman theorem pointers. |
 | [build.sh](build.sh), [story.json](story.json) | Portable serial build and statement inventory. |
 
 ## Build and verification
@@ -70,14 +96,14 @@ The final build has zero errors, overfull boxes, undefined citations/references,
 
 [Scientific replay receipts](verification/scientific_replays.json) retain commands, exit codes and source/log hashes. They include the original angular and bulk checks, the full quantum-line verifier, the native endpoint identities, the rectangular complexes and the complete one-flavour checks. [Primary-source receipts](verification/primary_sources.json) record the exact mathematical inputs and their versions.
 
-All 65 pages have been rendered and visually inspected, with detailed inspection of the new proof and Ward formulas. The final PDF hashes, page inventory and observations are recorded in [verification/render-check.json](verification/render-check.json).
+All 80 pages have been rendered and inspected in full-page contact sheets, with separate full-resolution inspection of the new nonlinear-map, onset and zero-rank proof pages. The final PDF hashes, page inventory and observations are recorded in [verification/render-check.json](verification/render-check.json).
 
 ## Review status
 
 The historical `research-writing` review recorded editorial 1000/1000, strict reader 95/100, task 100/100 and decision REVISE. These historical numbers have not been recalculated or relabelled. Its N.4 notation-scope repair remains documented in [verification/2026-12-08-revision-review.md](verification/2026-12-08-revision-review.md).
 
-The current [independent manuscript review](../../notes/reviews/2026-12-09-one-flavour-and-quantum-line-manuscript.md) accepts the precise new scientific scope, proof integration and render verification. Underlying independent reviews remain with the [cohomology proof](../../explore/twisted-holography-N4/finiteN_k2/determinant-sector/all_partitions.md) and [quantum-line calculation](../../notes/reviews/2026-12-09-quantum-line-review.md). These are internal agent reviews, not external referee approval. This integration adds no score beyond the already credited scientific results.
+The [12 December independent manuscript review](../../notes/reviews/2026-12-12-general-flavour-manuscript-review.md) assesses the complete arbitrary-flavour proof integration. The earlier [one-flavour and quantum-line manuscript review](../../notes/reviews/2026-12-09-one-flavour-and-quantum-line-manuscript.md) remains the evidence for those earlier revisions. Underlying independent reviews remain with the [cohomology proof](../../explore/twisted-holography-N4/finiteN_k2/determinant-sector/all_partitions.md) and [quantum-line calculation](../../notes/reviews/2026-12-09-quantum-line-review.md). These are internal agent reviews, not external referee approval. The arbitrary-flavour scientific result retains its existing B6 credit. Any bounded manuscript credit is recorded separately in the canonical score ledger and does not count as external review.
 
 ## Published evidence links
 
-Repository links in both PDFs are pinned to scientific checkpoint `ac00010d1c08cc81faa20b59c215b131e59d9cc9`. The [link receipt](verification/link-rebuild.json) verifies all 70 distinct used repository targets against that exact tree. The earlier link-only rebuild receipt is preserved as [verification/link-rebuild-2026-12-08.json](verification/link-rebuild-2026-12-08.json); its historical pixel-equality statement does not describe this mathematical revision.
+Repository links in both PDFs are pinned to scientific checkpoint `ba61f025473508c58ea62c32408cdbfb8a766ecf`. The [link receipt](verification/link-rebuild.json) verifies all 75 distinct used repository targets against that exact tree. The earlier link-only rebuild receipt is preserved as [verification/link-rebuild-2026-12-08.json](verification/link-rebuild-2026-12-08.json); its historical pixel-equality statement does not describe this mathematical revision.

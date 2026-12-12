@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-12",
+  "status": "PASS",
+  "scope": "Independent transcription, exact hook arithmetic and source-link audit; mathematical assessment is in the accompanying review, PDF build/layout are separately reviewed.",
+  "source_matches_previously_reviewed_proof": true,
+  "complete_mathematical_sections": 12,
+  "complete_numbered_equations": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "complete_display_math_blocks": 77,
+  "original_inline_formulas_retained_in_order": 287,
+  "primary_bibliography_keys": [
+    "AkinWeyman1997",
+    "ChengKwonLam2008",
+    "RaicuWeyman2017"
+  ],
+  "checked_original_source_links": {
+    "general-flavour-nonlinear": {
+      "file": "explore/twisted-holography-N4/finiteN_k2/near-rank-comparison/verify.py",
+      "sha256": "27a5168af7b33eaa96db084581fd863b1b1458057bf8a02a4d81b088c6612ef7"
+    },
+    "general-flavour-proof": {
+      "file": "explore/twisted-holography-N4/finiteN_k2/determinant-sector/general-flavour-endpoint/recovered_comparison.md",
+      "sha256": "f8f6668fff5be98568a375e1f9be7c42dc5c5a17a3f61bdf7e5136e1900c6511"
+    },
+    "general-flavour-replay": {
+      "file": "explore/twisted-holography-N4/finiteN_k2/determinant-sector/general-flavour-endpoint/verify.py",
+      "sha256": "0d30a6e6726127d58095c02803e9a73d2efc577f8f9f562776edd9c8df2c9b48"
+    },
+    "general-flavour-review": {
+      "file": "notes/reviews/2026-12-09-general-flavour-recovery-review.md",
+      "sha256": "5e7e987f764a908edc399b15e1503d6596f6c982ab8f0aa38e0e09ddeda0ef7d"
+    }
+  },
+  "exact_rank_two_thresholds": [
+    {
+      "N": 2,
+      "k": 1,
+      "letters": 8,
+      "ghost_degree": -3,
+      "specht_dimension": 14,
+      "complete_kernel_dimension": 196
+    },
+    {
+      "N": 2,
+      "k": 2,
+      "letters": 15,
+      "ghost_degree": -8,
+      "specht_dimension": 6006,
+      "complete_kernel_dimension": 36072036
+    },
+    {
+      "N": 2,
+      "k": 3,
+      "letters": 24,
+      "ghost_degree": -15,
+      "specht_dimension": 140229804,
+      "complete_kernel_dimension": 19664397929878416
+    }
+  ],
+  "source_sha256": {
+    "explore/twisted-holography-N4/finiteN_k2/determinant-sector/general-flavour-endpoint/recovered_comparison.md": "f8f6668fff5be98568a375e1f9be7c42dc5c5a17a3f61bdf7e5136e1900c6511",
+    "papers/III_holography/sections/general_flavour_supplement.tex": "603b99522fec4502d73617c9add6143459e2cbd7c425f485c3db2ed6a452ef0f",
+    "papers/III_holography/sections/general_flavour_cohomology.tex": "f1daccb5a2d3677ba50e40b1f8fd1ef721994c9942b59fa4d89d902686247030",
+    "papers/III_holography/main.tex": "2d3b49d3159e7453e4205af78751d7beebbb2296753b5a17b4311520cb0b515a",
+    "papers/III_holography/supplement.tex": "c9d5a9c65d4fe6564526068d3519799b3f54b0fb2c866e17c51f0936bd4469eb",
+    "papers/III_holography/references.bib": "bcc63d815d71b7210336d157cfd276a8e3f63fde5a8635252410866923b83011",
+    "papers/III_holography/repo_links.tex": "4ac729dad659efc83baad490ff7323bf8a84970e381220fcecf0d3e398b766a4"
+  },
+  "new_B6_scientific_credit": "0",
+  "external_referee_approval": false
+}
