@@ -1,0 +1,27 @@
+{
+  "pinned_commit": "b43f9f899523fc2b2935c645619a8fcd8eaf8b56",
+  "scope": "Independent full default replays of the two A5 evaluator verifiers; this is not a replay of every repository scientific result.",
+  "replays": [
+    {
+      "command": "python explore/circuit-general/holomorphic-cube-api/verify.py",
+      "exit_code": 0,
+      "default_read_only_replay": true,
+      "sha256": {
+        "explore/circuit-general/holomorphic-cube-api/verify.py": "733f7460d443066648468795bacb808974aa07212970cfa2eb9404df04804f3b",
+        "explore/circuit-general/holomorphic-cube-api/checks.json": "d31dbe304c32993d9fdf5c8f995cb3d709f4dd725bd31acca62fbc9a05ae70f2",
+        "notes/reviews/2026-12-12-holomorphic-replay.log": "8277a1bcf18449fdeca668618785c4b00655ed3ce90db6a729b8327e61bb4a0e"
+      }
+    },
+    {
+      "command": "python explore/circuit-general/bulk-fourier-api/verify.py",
+      "exit_code": 0,
+      "default_read_only_replay": true,
+      "sha256": {
+        "explore/circuit-general/bulk-fourier-api/verify.py": "a7d1c90e08270c26090a86fe3186f04aa7668563fa1639a7d47fb475a7e4f378",
+        "explore/circuit-general/bulk-fourier-api/checks.json": "bad173e0ed2bbb5b89f8eb02f223f82f8b9db67656d107af573f1171f1a1a6bd",
+        "notes/reviews/2026-12-12-fourier-replay.log": "56169931c5db97d9f45c01d16f3606e98b401e90b825e4a196b28d63a4d8b1f2"
+      }
+    }
+  ],
+  "score_increment": "0"
+}

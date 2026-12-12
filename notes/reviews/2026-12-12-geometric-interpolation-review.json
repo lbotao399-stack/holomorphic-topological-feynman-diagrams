@@ -1,0 +1,81 @@
+{
+  "source_sha256": "70eb1709d5dc92796ca9b27a2befe30d848926c83e58b6b0aef3446a2968152e",
+  "controls": [
+    {
+      "prime": 101,
+      "dimensions": 1,
+      "complete_support_size": 3,
+      "full_basis_vectors_and_controls": 5,
+      "all_equal": true
+    },
+    {
+      "prime": 101,
+      "dimensions": 2,
+      "complete_support_size": 8,
+      "full_basis_vectors_and_controls": 10,
+      "all_equal": true
+    },
+    {
+      "prime": 101,
+      "dimensions": 3,
+      "complete_support_size": 17,
+      "full_basis_vectors_and_controls": 19,
+      "all_equal": true
+    },
+    {
+      "prime": 1009,
+      "dimensions": 1,
+      "complete_support_size": 3,
+      "full_basis_vectors_and_controls": 5,
+      "all_equal": true
+    },
+    {
+      "prime": 1009,
+      "dimensions": 2,
+      "complete_support_size": 8,
+      "full_basis_vectors_and_controls": 10,
+      "all_equal": true
+    },
+    {
+      "prime": 1009,
+      "dimensions": 3,
+      "complete_support_size": 17,
+      "full_basis_vectors_and_controls": 19,
+      "all_equal": true
+    },
+    {
+      "prime": 65537,
+      "dimensions": 1,
+      "complete_support_size": 3,
+      "full_basis_vectors_and_controls": 5,
+      "all_equal": true
+    },
+    {
+      "prime": 65537,
+      "dimensions": 2,
+      "complete_support_size": 8,
+      "full_basis_vectors_and_controls": 10,
+      "all_equal": true
+    },
+    {
+      "prime": 65537,
+      "dimensions": 3,
+      "complete_support_size": 17,
+      "full_basis_vectors_and_controls": 19,
+      "all_equal": true
+    }
+  ],
+  "coefficient_comparisons_with_independent_gauss_elimination": 1254,
+  "independent_multivariate_monomial_values": 1086,
+  "complete_multivariate_polynomial_samples": 1254,
+  "rejected_invalid_inputs": [
+    "duplicate support codes",
+    "primitive-root order alias",
+    "negative exponent",
+    "composite modulus",
+    "empty support",
+    "duplicate interpolation nodes"
+  ],
+  "scope": "complete finite polynomial spaces and exact linear algebra; physical graph control is separate",
+  "all_checks_passed": true
+}

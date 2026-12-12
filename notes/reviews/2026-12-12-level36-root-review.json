@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-12",
+  "reviewer": "root, independent execution of the completed archives and native controls",
+  "scope": "complete first level-36 endpoint column and complete next residual archive",
+  "commands": [
+    {
+      "command": "python explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/factor_first.py",
+      "exit_code": 0,
+      "result": "all 174084 coefficients, all 28 multiplicity blocks and all 7222 original residual coefficients passed"
+    },
+    {
+      "command": "python explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/conversion_checks.py",
+      "exit_code": 0,
+      "result": "all original native endpoint, classical, centring, empty-path and two-inverse boundary controls passed"
+    },
+    {
+      "command": "python explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/coefficient_archive.py",
+      "exit_code": 0,
+      "result": "all 2773396 coefficient records in twelve chunks passed count, byte-hash and ordered-record checks"
+    }
+  ],
+  "first_column_sign": "negative of the archived positive endpoint primitive",
+  "ordered_next_residual_sha256": "b58ca22fdc36d75e02caa6c1238b42c179f4c94b9b28b15ed6feb4b388039ae9",
+  "full_next_differential_independently_recomputed_by_root": false,
+  "complete_level36_lift": false,
+  "new_score_credit": "0",
+  "sha256": {
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/README.md": "b01f870e6824c0af562fc1001a2aeef7b182c59b6f273252f4403772955b29bf",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/artifact-checks.json": "a9bfd7ef266160517b427262bbd4d3ed04cc179108e9d5efa28a79cc47c2bf23",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/canonical_homotopy.py": "386f0281254d3a742ea5fae7d67caebcdb804cdf9bcee2e35ec34ce426895167",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/coefficient_archive.py": "a39abcd733b3b68487d4a51e086e86a8648f1858566634ac7550fdeca07e8a42",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/conversion-checks.json": "ae938ea746eb3353084356bdf66b57eb0a9eaceb30df08c65bfaeb5701750e30",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/conversion_checks.py": "64a46c29648f74adc178d2d44a6209169d5af46e85358d8d23e225e10f2f6d26",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/expand.py": "320196af21897d609830a073f4e08cb7846df284809c06512972ef73a54df447",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/factor_first.py": "f34f32805321730e7177b6530ad6180a78003b3f0c7bd4e854609aadb05ce765",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/first-endpoint-checks.json": "45f27366336b35974a30225fd41d068c99946f08a6d16bee0adadf3b2181c65d",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/first-endpoint-polarized.json.gz": "439e90cad5676f6c577f2fc2ef2d466c63a356e5c7aa9a6e4ba28004eee9c6fe",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next-classical-000.json.gz": "8630def5b38e27a983e1beb2266ea46757a4ac0c550f78735b7492e50f943f80",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next-classical-001.json.gz": "969a3eb67ef8b986d06be9059a639ce9ec702197e91968a2f3cffed4ee903aae",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next-classical-002.json.gz": "1abcda930a398397aabae32c5e3207edc09c70a906392568c08c0b8dc8bf13dd",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next-classical-003.json.gz": "2143878f720c29b7ed5f487025f569e41222c1a18d870d5f89985a0b7ad5469e",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next-classical-004.json.gz": "454ea7c19aeca0e67c16f77d993bb0af8a034eac59fb39faae9a2448d498e2eb",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next-classical-005.json.gz": "dbfe9966583d3ee20d37a2ec179670732b18cbaf7e489cbf7fc98cf177398406",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next-classical-006.json.gz": "0990d42ca9cf81081f90e7121ae4f875ab58ba461364d37abad0ec4cf6a50fe8",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next-classical-007.json.gz": "8b30bbc5c292035169c58a84179258dcf945350a79dca36934b4bee23fa5dab2",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next-classical-008.json.gz": "3d8a517d3894e76964027d93ec6bffe133314bdca17e62b3fbb6fd32daf1e16a",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next-classical-009.json.gz": "dd88c8df21a92b5ad0618e9348ccbd8ab0b8efe70e212c1207470a37aea7ef04",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next-classical-010.json.gz": "701fd508cc306b914cfb7195bbfca66e1912aea37ded48a6e33cb108e4c37cdf",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next-classical-011.json.gz": "7171dea2e85149db2f97b124f43154ab7e7d2cddfe9849f9825f6b5379c35e7e",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next-classical-checks.json": "b6a2f4e1008b3020a997f80d8948e62a06e3e6519c712e7c84ec3a3b64342ace",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next-classical-manifest.json": "d3f2d44d9152b6270e7cce53f0a56ee8b20813c2155dd313d3281c69bddd6f9c",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/next_classical.py": "6a1abd59ec8860c2f38078f499aedf5bcce46cfefe0a2b7b81424964dbf55d62",
+    "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/original_words.py": "588d3ba0ea34c84ee0cee75587701663df1fe0dcf5c39aa21c0f57d36dedcd90"
+  }
+}
