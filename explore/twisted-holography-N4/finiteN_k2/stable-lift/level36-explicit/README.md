@@ -1,9 +1,9 @@
-# Level 36: complete first endpoint column
+# Level 36: the first column and partial second column
 
 This directory contains the complete first endpoint column for the published
-level-36 seed, at physical rank 2 and auxiliary flavour number 3. It does not
-contain the second or subsequent columns, a terminal closure, or the final
-Berezin normalization. **No B1 score increase is claimed.**
+level-36 seed, at physical rank 2 and auxiliary flavour number 3. The [second-column calculation](second-column.md) solves a subset of
+the forty original multiplicity blocks. The complete descent, terminal
+closure and final Berezin normalization remain open. **No B1 score increase is claimed.**
 
 ## Complete coefficients
 
