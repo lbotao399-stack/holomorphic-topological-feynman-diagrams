@@ -1388,8 +1388,8 @@ def verify_additional_stars():
     require([q["index"] for q in w["rows"]]==[253,261,266,273,275,276,277,278]
             and sum(q["original"]["terms"] for q in w["rows"])==373563
             and sum(q["terminals"]["terms"] for q in w["rows"])==13979382, "All V8_2 double stars")
-    require([q["index"] for q in v["rows"]]==[324,329,332,342,358,369,381]
-            and v["bounds"]["distinct_magnitudes"]==7, "Further Wagner graphs")
+    require([q["index"] for q in v["rows"]]==[324,329,331,332,338,341,342,343,351,356,358,369,381,387]
+            and v["bounds"]["distinct_magnitudes"]==14, "Further Wagner graphs")
     files = []
     for q in v["rows"]+[w["rows"][3]]:
         i = q["index"]
@@ -1534,6 +1534,26 @@ def verify_compact_comparison():
         for e in (".md",".py",".json")]+[REV/"2026-12-13-compact-boundary.md"]
 
 
+def verify_signed_wagner():
+    base = ROOT/"explore/circuit-general/bulk3-angular/wagner"
+    p = read(base/"401.json")
+    q = read(REV/"2026-12-13-wagner-signed.json")["row"]
+    r = q["terminal"]
+    require(q["original"]["calls"]==500 and q["original"]["digest"]==p["scalar_sha256"]
+            and p["scalar_terms"]==q["original"]["terms"]==318226 and r["stream"]==p["terminal_sha256"]
+            and p["terminal_terms"]==r["terms"]==6516590 and r["lower_pair"]==-1 and r["triple_margin"]==1
+            and p["sectors"]==r["counts"] and p["sectors"]["moment"]==2586, "Signed anchor terminals")
+    require(p["endpoint_terms"]==r["endpoints"]["count"]==1867216
+            and p["endpoint_sha256"]==r["endpoints"]["digest"]
+            and p["endpoint_plane_sha256"]==q["endpoints"]["digest"]
+            and p["products_sha256"]==q["products"]["digest"]
+            and p["two_point"]==q["direct"]["channels"] and q["direct"]["canonical"]==343
+            and p["plane_rows"]==q["endpoints"]["rows"]+q["products"]["rows"]==49366
+            and p["channels"]==q["channels"], "Signed anchor integral")
+    return [base/f for f in ("401.json","signed.py","signed_check.json","signed_check.py","signed.md")]+[
+        REV/("2026-12-13-wagner-signed"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1579,6 +1599,7 @@ def assessment():
     evidence += verify_density_recursion()
     evidence += verify_ordered_links()
     evidence += verify_compact_comparison()
+    evidence += verify_signed_wagner()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
                   "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(15,16), "A4": Fraction(15,64)}

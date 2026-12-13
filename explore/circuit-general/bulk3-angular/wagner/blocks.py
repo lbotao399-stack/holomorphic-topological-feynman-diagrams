@@ -54,7 +54,7 @@ def signblock(a, b, c, d, h):
         perm(v, r)
         for v, r in ((a, rho), (b, rho), (n, rho), (c, rho), (d, indices(rho)))
     )
-    check(min(n) >= 0 and min(a[1:] + b) > 0, (a, b, n))
+    check(min(n) >= -1 and min(a[1:] + b) > 0, (a, b, n))
     if not neg and a > b:
         a, b = b, a
     return (neg, h, n, d), c, a
@@ -63,7 +63,7 @@ def signblock(a, b, c, d, h):
 def keys(neg, h, n):
     for a in product(
         *(
-            range(max(-7 if neg and i == 0 else 0, s - 7), min(7, s) + 1)
+            range(max(-8 if neg and i == 0 else 0, s - 7), min(7, s) + 1)
             for i, s in enumerate(n)
         )
     ):
@@ -334,11 +334,11 @@ def update(n, k, sgn):
     return tuple(t + sgn * int(x in (i, j)) for x, t in enumerate(n))
 
 
-def admissible(n, d, neg):
+def admissible(n, d, neg, minimum=0):
     c = exterior(n, d)
     return (
         max(n) < 14
-        and min(n) >= (0 if neg else 1)
+        and min(n) >= (minimum if neg else 1)
         and min(n[1:]) >= 1
         and max(d) < 8
         and all(c[i] + c[j] + w < 16 for (i, j), w in zip(pairs, d))
@@ -350,8 +350,15 @@ def options(neg, n, d):
         N = update(n, k, -1)
         return len(rows(neg, 2, N)[0])
 
+    # An ordinary block has the original minimum 0. The signed extension
+    # can preserve a single -1 but cannot decrease it to -2.
+    minimum = min(0, n[0])
     for k in sorted(
-        (k for k in range(6) if admissible(update(n, k, -1), adjust(d, k, 1), neg)),
+        (
+            k
+            for k in range(6)
+            if admissible(update(n, k, -1), adjust(d, k, 1), neg, minimum)
+        ),
         key=score,
     ):
         yield k
@@ -362,6 +369,8 @@ def order(neg, n):
 
 
 def phase(neg, n):
+    if neg and n[0] == -1:
+        return 8 if sorted(n[1:]) == [10, 10, 11] else 7
     return DB.get((neg, order(neg, n)), (-1, None))[0]
 
 
@@ -426,7 +435,7 @@ def condensed(neg, n, d, k, stage):
     """Auxiliary h=2 equations and h=1 daughters still active at this stage."""
     dn = update(n, k, -1)
     dd = adjust(d, k, 1)
-    if not admissible(dn, dd, neg):
+    if not admissible(dn, dd, neg, min(0, n[0])):
         return
     _, aux = rows(neg, 2, dn, True)
     columns = set()
@@ -476,6 +485,8 @@ def condensed(neg, n, d, k, stage):
 def lift(key, rhs):
     neg, h, n, d = key
     stage, parent = DB.get((neg, n), (-1, None))
+    if neg and n[0] == -1:
+        stage = phase(neg, n)
     cand = list(options(neg, n, d))
     cand.sort(key=lambda k: order(neg, update(n, k, -1)) != parent)
     counts = []
@@ -506,7 +517,7 @@ class Full(Flow):
 
     def low(self):
         """Send the h=1 residuals to earlier stages and to strict boundaries."""
-        pending = [defaultdict(dict) for _ in range(17)]
+        pending = [defaultdict(dict) for _ in range(19)]
 
         def queue(a, b, c, d, h, w):
             check(valid(a, b, c, d, h), (a, b, c, d, h))
