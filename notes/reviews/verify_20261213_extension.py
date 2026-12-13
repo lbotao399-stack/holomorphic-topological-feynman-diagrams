@@ -1726,6 +1726,28 @@ def verify_k5_three():
         REV/("2026-12-13-k5-three"+e) for e in (".md",".py",".cpp",".json")]
 
 
+def verify_tensor_six():
+    base = ROOT/"explore/five-d-cs-costello/order-six/tensor"
+    p,q,r = (read(base/(x+".json")) for x in ("components","rank","even"))
+    a,b = (read(REV/("2026-12-13-"+x+".json")) for x in ("tensor","tensor-odd"))
+    require(p["independent_determined_coordinates"]==20 and p["add_unknown_to_column_zero"]==[2,4,6]
+            and len(p["rows"])==7 and all(len(v)==4 for v in p["rows"])
+            and a["coefficient_tests"]==3528 and a["signs"]["positive_count"]==23
+            and Fraction(a["signs"]["smallest_lower_bound"])>0, "Combined sixth-order coordinates")
+    w = q["witness"]
+    require([w["prime"],w["color_momentum_rank"],w["determinant"]]==[1000000007,23,612815597]
+            and len(w["graphs"])==23 and a["wick"]==dict(prime=1000003,rank=23,minor=307281,assignments=1104)
+            and [[q["colors"][k]["records"]]+q["colors"][k]["ranks"]
+                 for k in ("six","four_square","four_pair","four")]==a["dimensions"], "Sixth-order rank")
+    require(r["bounds_h_even_odd"][:3]==b["permutations"]["first_three"]==[[1,2,1],[2,8,4],[3,23,12]]
+            and sum(x[1] for x in r["theta_by_odd_count"])==128 and b["fifth_word_comparisons"]==1260
+            and b["support_after_stripping_one_odd_factor"]==[[[],210],[[2],230],[[2,4],24],[[4],36]],
+            "Marked fifth-order reconstruction")
+    return [base/"README.md",base.parent/"README.md",base/"even.md"]+[
+        base/(name+e) for name in ("rank","components","even") for e in (".py",".json")]+[
+        REV/("2026-12-13-"+name+e) for name in ("tensor","tensor-odd") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1778,8 +1800,9 @@ def assessment():
     evidence += verify_physical_eight()
     evidence += verify_five_spokes()
     evidence += verify_k5_three()
+    evidence += verify_tensor_six()
     increments = {"B1": Fraction(1,4), "A1": Fraction(1,4), "A2": Fraction(3,4),
-                  "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(5,16),
+                  "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(5,16),
                   "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(1), "A4": Fraction(15,64)}
     for row, increment in increments.items():
         scores[row] += increment
