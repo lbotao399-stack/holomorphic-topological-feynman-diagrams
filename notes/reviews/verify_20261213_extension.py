@@ -895,6 +895,46 @@ def verify_parallel():
             REV/("2026-12-13-wagner"+ext) for ext in (".py",".md",".json")]
 
 
+def verify_two_links():
+    folder = ROOT/"explore/five-d-cs-costello/order-six/links"
+    prior,local,sides,data = [read(folder/(n+".json")) for n in ("parallel","local","sides","cuts")]
+    test = read(REV/"2026-12-13-linked-cores.json")
+    require(len(local["forms"])==len(sides["profiles"])==len(test["orbit_counts"])==19
+            and set(local["forms"])==set(sides["profiles"])==set(test["orbit_counts"])
+            and sides["periods"]==49357 and sides["base_settings"]==7218
+            and sum(sum(x.values()) for x in test["orbit_counts"].values())==1178287,
+            "Linked integrations")
+    require(prior["remaining_sha256"]==data["sparse_sha256"]
+            and len(data["original_graphs"])==69 and not set(prior["original_graphs"]) & set(data["original_graphs"])
+            and set(map(str,data["original_graphs"]))==set(local["geometry"])==set(test["grounded"])
+            and data["assignments"]==test["assignments"]==1656 and test["orientation_choices"]==1130496
+            and data["signed_automorphism_checks"]==2328 and test["local_charts"]==76
+            and test["original_charts"]==138 and test["source_monomials"]==923
+            and sum(len(d["polynomial"]) for d in data["details"].values())==923,
+            "Original two-link checks")
+    for k,d in data["details"].items():
+        require(d["orientation"]==test["grounded"][k]["orientation"]
+                and len(data["original_geometric"][k])==24, "Linked graph "+k)
+    for j in ("0","2","4","6"):
+        values = list(map(Fraction,data["after_64"][j]))
+        require(data["after_64"][j]==test["normalized"][j]
+                and [str(64*x) for x in values]==data["before_64"][j]
+                and [str(Fraction(a)+b) for a,b in zip(prior["finite_channels"][j],values,strict=True)]
+                    ==data["finite_channels"][j]
+                and test["all_finite_through_cuts_times_ten_to_23"][j][1]<0, "Linked rank "+j)
+    bounds = test["bounds_times_ten_to_23"]
+    require(bounds["0"][1]<0 and bounds["6"][1]<0 and min(bounds["2"][0],bounds["4"][0])>0
+            and all(sign*sum(v[sign<0]*n**int(k) for k,v in bounds.items())>0
+                    for n,sign in ((0,-1),(1,1),(19,1),(20,-1))), "Linked sign changes")
+    require(data["removed_sparse"]==dict(coefficients=1126,representatives=472)
+            and data["remaining_outside_mixed"]==dict(coefficients=95336,graphs=4051,representatives=37244)
+            and data["pending_including_mixed"]==dict(graphs=4054,representatives=37252)
+            and not data["full_i6_computed"], "Remaining sixth-order stream")
+    return [p.with_suffix(ext) for p in (folder/"cuts",folder/"local",folder/"sides",
+            REV/"2026-12-13-linked-cores") for ext in (".py",".md",".json")
+            if p.name!="sides" or ext!=".md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -917,8 +957,9 @@ def assessment():
     evidence += verify_square_chains()
     evidence += verify_one_flavour()
     evidence += verify_parallel()
+    evidence += verify_two_links()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
-                  "B4": Fraction(1,16), "B2": Fraction(11,64), "A3": Fraction(1,4),
+                  "B4": Fraction(1,16), "B2": Fraction(3,16), "A3": Fraction(1,4),
                   "B5": Fraction(1,4), "B6": Fraction(1,2)}
     for row, increment in increments.items():
         scores[row] += increment
