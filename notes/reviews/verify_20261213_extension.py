@@ -1347,6 +1347,40 @@ def verify_fixed_slots():
             REV/("2026-12-13-wagner-eight-shapes"+ext) for ext in (".py",".json")]
 
 
+def verify_central_product():
+    base = ROOT/"explore/sugra-11d-qme/curvature-coupling/even-weights"
+    support = base/"support"
+    x,y = read(support/"result.json"),read(REV/"2026-12-13-origin-support.json")
+    z = read(base/"cone.json")
+    require(z["integer_pairing_of_bracket"]==30 and z["support_coefficients"][-1]==26026
+            and y["candidate_profiles"]==139 and len(x["profiles"])==y["positive_profiles"]==75
+            and (x["prime"],y["prime"])==(104729,1000003), "Cone and support profiles")
+    require(all(d["dimension"]==d["incoming"]+d["outgoing"] for d in x["degrees"])
+            and sum(d["dimension"] for d in x["degrees"])==y["sum_dimensions"]==1448
+            and sum(r[1] for r in y["ranks"])==724 and sum(sum(r[2:]) for r in y["ranks"])==723
+            and y["residual_b_degree_dimension"]==[[3,-2,1],[4,-3,1]], "Support exactness")
+    ranks = {d["q"]:d["incoming"] for d in x["degrees"]}
+    require(all(ranks[q]==v for q,v,*rest in y["ranks"]), "Support differential replay")
+    return [base/f for f in ("cone.md","cone.py","cone.json","physical.md","README.md")]+[
+        support/f for f in ("README.md","check.py","rank.cpp","result.json")]+[
+        REV/"2026-12-13-cone.md"]+[REV/("2026-12-13-origin-support"+ext) for ext in (".md",".json",".py")]
+
+
+def verify_mass_eight():
+    base = ROOT/"explore/sugra-11d-qme/curvature-coupling/even-weights"
+    x,y = read(base/"engineering.json"),read(REV/"2026-12-13-engineering.json")
+    require([(r["exterior"],len(r["profiles"])) for r in x["absolute"]]==
+            [(r["exterior"],r["count"]) for r in y["rows"]]
+            and [t["count"] for t in y["rows"]]==[6,5,8,13,18], "Mass and charge comparison")
+    t = y["jets"]
+    require(t["product_boundary"]==360 and t["fifth"]==-15
+            and t["cycles"]["1230"]==[64,0] and t["cycles"]["1032"]==[0,128]
+            and x["witnesses"]==dict(alternating_fifth=30,quadratic_trace=-2),
+            "Translation and trace transgression")
+    return [base.parent/"README.md"]+[base/("engineering"+ext) for ext in (".md",".json",".py")]+[
+        REV/("2026-12-13-engineering"+ext) for ext in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1384,9 +1418,11 @@ def assessment():
     evidence += verify_constant_rank()
     evidence += verify_persistence()
     evidence += verify_fixed_slots()
+    evidence += verify_central_product()
+    evidence += verify_mass_eight()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
-                  "B5": Fraction(5,16), "B6": Fraction(5,8), "C4": Fraction(3,8), "A4": Fraction(15,64)}
+                  "B5": Fraction(11,32), "B6": Fraction(5,8), "C4": Fraction(1,2), "A4": Fraction(15,64)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
