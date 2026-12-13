@@ -1,6 +1,6 @@
 # Manuscript Writing & Quantitative Scoring Suite (`article-write-and-score`)
 
-This directory houses the self-contained 24-axis 1000-point manuscript scoring engine (`scripts/score_article.py`) and 100-point article-agnostic strict reader/handbook audit (`scripts/strict_audit.py`), together with the bidirectional notation ledger (`references/zettelkasten-notation-ledger.md`), comment evolution log (`references/comment-evolution-log.md`), skill specification (`SKILL.md`), and the story specification (`story.json`) for the 63-page program reference handbook in `notes/lecture-monograph/`.
+This directory houses the self-contained 24-axis 1000-point manuscript scoring engine (`scripts/score_article.py`) and 100-point article-agnostic strict reader/handbook audit (`scripts/strict_audit.py`), together with the bidirectional notation ledger (`references/zettelkasten-notation-ledger.md`), comment evolution log (`references/comment-evolution-log.md`), skill specification (`SKILL.md`), and the story specification (`story.json`) for the 64-page program reference handbook in `notes/lecture-monograph/`.
 
 ## Replay on the Program Reference Handbook
 

@@ -274,8 +274,10 @@ Splitting internal currents into harmonic terminal extensions plus interior Diri
 When Kron reduction terminates on a $3$-connected core $G = (V,E)$ ($|E| \ge 2$, loop number $h_G = |E|-|V|+1$), expanding rational current numerators produces unnormalized integer-pole Schwinger periods
 \begin{equation}
 \label{eq:unnorm-period-def}
-I_q(G;\alpha) := \int_{\mathbb{RP}^{|E|-1}_{>0}}\left(\prod_{\substack{e\in E\\\mathrm{edges}}}t_e^{\alpha_e-1}\right)U_G(t)^{-q}\,\Omega_G,\qquad
+\begin{gathered}
+I_q(G;\alpha) := \int_{\mathbb{RP}^{|E|-1}_{>0}}\left(\prod_{\substack{e\in E\\\mathrm{edges}}}t_e^{\alpha_e-1}\right)U_G(t)^{-q}\,\Omega_G,\\
 \mathcal{V}_{q,\mathrm{per}}(G) := \Span_{\QQ}\Bigl\{I_q(G;\alpha) : \sum_{\substack{e\in S\\\mathrm{subset}}}\alpha_e > q\,h(S)\Bigr\},
+\end{gathered}
 \end{equation}
 summed over positive integer multi-indices $\alpha \in \ZZ_{>0}^{|E|}$ with $\sum_{\substack{e\in E\\\mathrm{edges}}}\alpha_e = q h_G$ and $\varnothing\neq S\subsetneq E$.
 

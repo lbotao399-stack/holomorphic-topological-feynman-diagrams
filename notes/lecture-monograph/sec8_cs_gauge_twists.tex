@@ -1,4 +1,5 @@
 % ============================================================================
+\clearpage
 \section{Commutative \texorpdfstring{$5\mathrm{D}$}{5D}, \texorpdfstring{$9\mathrm{D}$}{9D}, and \texorpdfstring{$10\mathrm{D}$}{10D} Chern--Simons Quantization and Multi-Loop \texorpdfstring{$2\mathrm{D}$--$8\mathrm{D}$}{2D--8D} Gauge Cohomology}
 \label{sec:cs-gauge-twists}
 % ============================================================================
@@ -16,9 +17,11 @@ Topological quantum field theories divide into \emph{cohomological (Witten-type)
   Let $\fg$ have basis $T_A$ indexed by uppercase Lie-algebra slots $A, B, C, E$ ($[T_B, T_C] = f^A{}_{BC}T_A$, $f_{ABC} = \kappa_{AE}f^E{}_{BC}$), and let $A = A^A T_A \in \Omega^1(M;\fg)$ be a connection $1$-form with $[A, A]^A = f^A{}_{BC}A^B\wedge A^C$ and curvature $F^A = \dd A^A + \frac{1}{2}[A,A]^A$. Denoting the exterior covariant derivative by $\dd_\nabla$ to avoid visual collision between connection $A$ and Lie slot $A$, its action on $\eta = \eta^A T_A \in \Omega^p(M;\fg)$ and infinitesimal gauge variation read
   \begin{equation}
   \label{eq:covariant-d-nabla}
+\begin{gathered}
   (\dd_\nabla\eta)^A := \dd\eta^A + f^A{}_{BC}A^B\wedge\eta^C,\qquad
-  (\dd_\nabla F)^A = 0,\qquad
+  (\dd_\nabla F)^A = 0,\\
   \delta_\epsilon A^A = -(\dd_\nabla\epsilon)^A = -\bigl(\dd\epsilon^A + f^A{}_{BC}A^B\epsilon^C\bigr).
+\end{gathered}
   \end{equation}
   For any $\ad$-invariant symmetric polynomial $P \in (\Sym^{k+1}\fg^*)^{\fg}$ ($k \ge 1$), along the linear connection path $sA$ ($s \in [0,1]$) the curvature $F_s^A = s\,\dd A^A + \frac{s^2}{2}[A, A]^A$ satisfies $\partial_s F_s = \dd A + s[A,A]$ and $\partial_s P(F_s^{\wedge(k+1)}) = (k+1)\dd P(A, F_s^{\wedge k})$, integrating over $s \in [0,1]$ to the \emph{Chern--Simons $(2k+1)$-form}:
   \begin{equation}
@@ -38,7 +41,9 @@ Topological quantum field theories divide into \emph{cohomological (Witten-type)
   and integrating $3\int_0^1(s^2, s^3, \frac{s^4}{4})\,\dd s = (1, \frac{3}{4}, \frac{3}{20})$ produces the exact coefficients
   \begin{equation}
   \label{eq:cs5-explicit}
-  \mathrm{CS}_5[A] = \frac{1}{2}d_{ABC}\!\left(A^A\wedge\dd A^B\wedge\dd A^C + \frac{3}{4}[A,A]^A\wedge A^B\wedge\dd A^C + \frac{3}{20}[A,A]^A\wedge[A,A]^B\wedge A^C\right).
+\begin{aligned}
+  \mathrm{CS}_5[A] &= \frac{1}{2}d_{ABC}\!\Bigl(A^A\wedge\dd A^B\wedge\dd A^C + \frac{3}{4}[A,A]^A\wedge A^B\wedge\dd A^C\\ &\qquad {}+ \frac{3}{20}[A,A]^A\wedge[A,A]^B\wedge A^C\Bigr).
+\end{aligned}
   \end{equation}
 
   \item \textbf{Position-space definition of the $5\mathrm{D}$ cubic counterterm functional $F_D[\mathcal{A}]$.}
@@ -508,15 +513,20 @@ Let $\fg$ be a finite-dimensional complex simple Lie algebra.
 \begin{proofpart}{Part (1): Minimal-polynomial trace proof of Vogel's dimension formula}
 From $C_2^{\mathrm{Kill}}(\C) = 0$ and $C_2^{\mathrm{Kill}}|_{Y_2(v_s)} = (2 - \frac{v_s}{t_V})\id$, Proposition~\ref{prop:casimir-x2-semisimple}(1) gives $\Omega_{\mathrm{ad}}|_{\C} = -1$ and $\Omega_{\mathrm{ad}}|_{Y_2(v_s)} = -\frac{v_s}{2t_V}\id = \lambda_s\id$ with elementary symmetric sums $\sigma_1 = \lambda_1+\lambda_2+\lambda_3 = -\frac{1}{2}$, $\sigma_2 = \lambda_1\lambda_2+\lambda_2\lambda_3+\lambda_3\lambda_1$, and $\sigma_3 = \lambda_1\lambda_2\lambda_3$. Setting $(\Sym^2\fg)_\circ := \bigoplus_{\substack{s\in\{1,2,3\}\\\mathrm{branches}}}Y_2(v_s)$ of dimension $S_0 := \frac{1}{2}(d_{\fg}-1)(d_{\fg}+2)$ and power traces $S_k = \Tr_{(\Sym^2\fg)_\circ}(\Omega_{\mathrm{ad}}^k) = m_k - d_{\fg}(-\frac{1}{2})^k - (-1)^k$, direct evaluation from $\kappa^{\mathrm{Kill}}_{AB} = \Tr_{\fg}(\ad T_A\ad T_B)$ and $\Tr_{\fg}(\ad T_A\ad T_C\ad T_E) = +\frac{1}{2}f_{ACE}$ gives
 \[
-m_1 = 0,\quad m_2 = d_{\fg},\quad m_3 = -\tfrac{1}{4}d_{\fg}
+\begin{gathered}
+m_1 = 0,\quad m_2 = d_{\fg},\quad m_3 = -\tfrac{1}{4}d_{\fg}\\
 \quad\Longrightarrow\quad
 S_1 = \tfrac{1}{2}(d_{\fg}+2),\quad S_2 = \tfrac{3}{4}d_{\fg}-1,\quad S_3 = -\tfrac{1}{8}d_{\fg}+1.
+\end{gathered}
 \]
 Tracing $(\Omega_{\mathrm{ad}}^3 - \sigma_1\Omega_{\mathrm{ad}}^2 + \sigma_2\Omega_{\mathrm{ad}} - \sigma_3\id)|_{(\Sym^2\fg)_\circ} = 0$ yields
 \[
 0 = S_3 + \tfrac{1}{2}S_2 + \sigma_2 S_1 - \sigma_3 S_0 = \tfrac{1}{2}(d_{\fg}+2)\Bigl[\tfrac{1}{2} + \sigma_2 - \sigma_3(d_{\fg}-1)\Bigr],
 \]
-and dividing by $\frac{1}{2}(d_{\fg}+2) > 0$ with $\frac{1}{2} = 1 + \sigma_1$ gives $d_{\fg} = \frac{1+\sigma_1+\sigma_2+\sigma_3}{\sigma_3} = \frac{(v_1-2t_V)(v_2-2t_V)(v_3-2t_V)}{v_1 v_2 v_3}$.
+and dividing by $\frac{1}{2}(d_{\fg}+2) > 0$ with $\frac{1}{2} = 1 + \sigma_1$ gives
+\[
+d_{\fg} = \frac{1+\sigma_1+\sigma_2+\sigma_3}{\sigma_3} = \frac{(v_1-2t_V)(v_2-2t_V)(v_3-2t_V)}{v_1 v_2 v_3}.
+\]
 \end{proofpart}
 \begin{proofpart}{Parts (2) and (3): Four-rung M\"obius trace $8n_4 - 3d_{\fg}$ and $\fso_{32}$ divisibility}
 Tracing $\Omega_{\mathrm{ad}}^4 + \frac{1}{2}\Omega_{\mathrm{ad}}^3 + \sigma_2\Omega_{\mathrm{ad}}^2 - \sigma_3\Omega_{\mathrm{ad}} = 0$ on $(\Sym^2\fg)_\circ$ with $\sigma_2 = \sigma_3(d_{\fg}-1) - \frac{1}{2}$ yields $1 + S_4 = \frac{7}{16}d_{\fg} - \frac{3}{4}d_{\fg}(d_{\fg}-3)\sigma_3$. Subtracting $\Tr_{\Lambda^2\fg}(\Omega_{\mathrm{ad}}^4) = \frac{1}{16}d_{\fg}$ gives
@@ -535,9 +545,9 @@ Evaluating~\eqref{eq:vogel-dim-and-eigen} and~\eqref{eq:vogel-8n4-proof-eq} on s
 \[
 \begin{aligned}
 \fsl_2\ (-2,2,2;2):\quad & d_{\fg} = 3,\quad \dim X_2 = 0,\quad n_4 = \tfrac{9}{8},\quad 8n_4 - 3d_{\fg} = 0;\\
-\fsl_N\ (-2,2,N;N):\quad & d_{\fg} = N^2 - 1,\quad \dim X_2 = \tfrac{1}{2}(N^2-1)(N^2-4),\quad 8n_4 - 3d_{\fg} = -\tfrac{3(N^2-1)(N^2-4)}{N^2};\\
+\fsl_N\ (-2,2,N;N):\quad & d_{\fg} = N^2 - 1,\quad \dim X_2 = \tfrac{1}{2}(N^2-1)(N^2-4),\\ & 8n_4 - 3d_{\fg} = -\tfrac{3(N^2-1)(N^2-4)}{N^2};\\
 \fso_8\ (-2,4,4;6):\quad & d_{\fg} = 28,\quad \dim X_2 = 350,\quad 8n_4 - 3d_{\fg} = -\tfrac{700}{9};\\
-E_8\ (-2,12,20;30):\quad & d_{\fg} = 248,\quad \dim Y_2 = (27{,}000,3{,}875,0),\quad n_4 = -\tfrac{124}{15},\quad 8n_4 - 3d_{\fg} = -\tfrac{12152}{15}.
+E_8\ (-2,12,20;30):\quad & d_{\fg} = 248,\quad \dim Y_2 = (27{,}000,3{,}875,0),\quad n_4 = -\tfrac{124}{15},\\ & 8n_4 - 3d_{\fg} = -\tfrac{12152}{15}.
 \end{aligned}
 \]
 \end{example}
@@ -648,9 +658,9 @@ Across dimensions $2 \le d \le 10$, Elliott, Safronov, and Williams~\cite{ESW} c
 Five universal selection laws govern all loop orders~\cite{HTCode}:
 \[
 \begin{aligned}
-\text{\textbf{(S1)} } BF,\ U\sslash\fg:&\ \ b_1(\Gamma_{\mathrm{bulk}})\le 1 \implies O_{n\ge 2}=0; &\qquad
+\text{\textbf{(S1)} } BF,\ U\sslash\fg:&\ \ b_1(\Gamma_{\mathrm{bulk}})\le 1 \implies O_{n\ge 2}=0;\\
 \text{\textbf{(S2)} } n=1:&\ \ |V| = D+1\ \text{polygon};\\
-\text{\textbf{(S3)} } T \ge 2:&\ \ \rho_n(M)^{\wedge 2}=0 \implies O_{n\ge 1}=Q_{n\ge 1}=0; &\qquad
+\text{\textbf{(S3)} } T \ge 2:&\ \ \rho_n(M)^{\wedge 2}=0 \implies O_{n\ge 1}=Q_{n\ge 1}=0;\\
 \text{\textbf{(S4)} } T = 1:&\ \ O_{\mathrm{odd}}=Q_{\mathrm{odd}}=0,
 \end{aligned}
 \]
@@ -706,8 +716,10 @@ On $\C^H$ ($T = 0$, $H \ge 1$), let $\Gamma_{\mathrm{poly}(H+1)}$ be the directe
   \item Summing Berezinian matter and gauge loops matches minus the physical $(d+2)$-form chiral gauge anomaly polynomial across every ESW holomorphic twist (Table~\ref{tab:esw-14-oneloop}):
   \begin{equation}
   \label{eq:SH-equals-minus-Iphys}
-  \mathcal{S}_H(x) := \sum_{\substack{V\\\mathrm{pairs}}}\Str_V\rho_V(x)^{H+1} + \frac{1}{2}\sum_{\substack{V\\\mathrm{self-paired}}}\Str_V\rho_V(x)^{H+1} = -I^{\mathrm{phys}}_{d+2}(x)\quad
+\begin{gathered}
+  \mathcal{S}_H(x) := \sum_{\substack{V\\\mathrm{pairs}}}\Str_V\rho_V(x)^{H+1} + \frac{1}{2}\sum_{\substack{V\\\mathrm{self-paired}}}\Str_V\rho_V(x)^{H+1} = -I^{\mathrm{phys}}_{d+2}(x)\\
   \bigl([O_1] = 0 \iff \mathcal{S}_H = 0\bigr).
+\end{gathered}
   \end{equation}
 \end{enumerate}
 \end{theorem}

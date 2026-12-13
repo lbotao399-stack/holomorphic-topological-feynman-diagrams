@@ -100,8 +100,10 @@ On $\C^2$ ($H=2, T=0$, Figure~\ref{fig:comb-fan-ear}):
 
   \item \emph{Bounded-state reverse spoke transfer on $\Gamma_{\mathrm{fan},n}$ and $k$-ear bundles:} On the $n$-loop endpoint fan $\Gamma_{\mathrm{fan},n}$~\cite{LLC}, sequential spoke integration from $n$ down to $1$ evolves degree-$\le m$ Taylor jets inside a state space of loop-independent dimension, while $k$ parallel two-edge ears over an irreducible core reduce to a bounded polynomial basis of core periods:
   \[
-  \dim\mathcal{S}_{\mathrm{fan}}(m) = \binom{m+3}{3}\quad \bigl(165\text{ at }m=8,\text{ closing }n=128\bigr),\qquad
+\begin{gathered}
+  \dim\mathcal{S}_{\mathrm{fan}}(m) = \binom{m+3}{3}\quad \bigl(165\text{ at }m=8,\text{ closing }n=128\bigr),\\
   N_{\mathrm{ear}}(m,k,q) \le \binom{m+k+q+2}{2}.
+\end{gathered}
   \]
 \end{enumerate}
 \end{proposition}
@@ -380,7 +382,9 @@ In $4\mathrm{D}$ $\mathcal{N}=1$ twisted gauge--matter theory~\eqref{eq:sum-Ihol
   \item \emph{Open-color three-loop quartic and arbitrary-degree pure-$\Wb$ rationality:} On $A = \beta^{1 i_1}(\partial_{+\dot{a}}\beta^{2 i_2})\gamma_5$ and $B = \ghb_A\beta^{3 i_3}$ ($\gamma_5$ neutral spectator, vanishing at $\hbar^{\ge 4}$ by field counting), the commutator-triple Wick matchings on the three $K_4$-wheels $G_1,G_2,G_3$ concentrate the entire $\zeta(3)$ contribution into the representation commutator identity
   \begin{equation}
   \label{eq:universal-commutator-zeta3}
-  \mathcal{T}_{\zeta(3)} = \zeta(3)\Bigl[S^{(1)}_{+\dot{a}}(\lambda)\bigl([t_A,t_B] - \ii C^C{}_{AB}t_C\bigr)^{i_1}{}_{j_1}\Wb^{j_1 i_2 i_3 i_4} + S^{(2)}_{+\dot{a}}(\lambda)\bigl([t_A,t_B] - \ii C^C{}_{AB}t_C\bigr)^{i_2}{}_{j_2}\Wb^{i_1 j_2 i_3 i_4}\Bigr] = 0,
+\begin{aligned}
+  \mathcal{T}_{\zeta(3)} &= \zeta(3)\Bigl[S^{(1)}_{+\dot{a}}(\lambda)\bigl([t_A,t_B] - \ii C^C{}_{AB}t_C\bigr)^{i_1}{}_{j_1}\Wb^{j_1 i_2 i_3 i_4}\\ &\qquad {}+ S^{(2)}_{+\dot{a}}(\lambda)\bigl([t_A,t_B] - \ii C^C{}_{AB}t_C\bigr)^{i_2}{}_{j_2}\Wb^{i_1 j_2 i_3 i_4}\Bigr] = 0,
+\end{aligned}
   \end{equation}
   leaving a purely rational tensor for every pure-matter superpotential of arbitrary degree $\deg\Wb \ge 3$.
 
@@ -492,8 +496,8 @@ In linear coordinates $(z_1,\dots,z_6)$ encoding the six components $(J_{WA,\dot
 Shrinking $t_e \to 0$ on $S \subsetneq E(K_4)$ factors $K_4$ into $K_4|_S$ (loop number $h(S)$) and $K_4/S$ (loop number $3-h(S)$), retaining rank $6$ along $\partial(\mathrm{Time}^5)\times\Delta^1$ precisely when $K_4|_S$ is bridgeless with $|S| - 2h(S) \in \{0,1\}$:
 \[
 \begin{aligned}
-\text{SP faces (rank }6\text{):}&\quad 6\ (|S|{=}1,\ h{=}0) + 4\ (|S|{=}3\text{ triangles}) + 6\ (|S|{=}5\text{ diamonds}) = 16,\\
-\text{Null faces (rank }<6\text{):}&\quad 15\ (|S|{=}2) + 16\ (|S|{=}3\text{ trees}) + 15\ (|S|{=}4\text{ bridged or }C_4) = 46.
+\text{SP faces (rank }6\text{):}&\; 6\ (|S|{=}1,\ h{=}0) + 4\ (|S|{=}3\text{ triangles}) + 6\ (|S|{=}5\text{ diamonds}) = 16,\\
+\text{Null faces (rank }<6\text{):}&\; 15\ (|S|{=}2) + 16\ (|S|{=}3\text{ trees}) + 15\ (|S|{=}4\text{ bridged or }C_4) = 46.
 \end{aligned}
 \]
 \end{proofpart}

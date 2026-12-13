@@ -2,7 +2,7 @@
 
 [Read the handbook PDF](holomorphic_twist_monograph.pdf) · [Main LaTeX source](holomorphic_twist_monograph.tex) · [Story checklist](story.json)
 
-This 63-page publication-grade reference handbook synthesizes the perturbative Feynman-diagram, period, Chern–Simons, gauge-twist, twisted-supergravity, BCOV, and twisted-holography results of this repository with stripped heat-kernel Feynman rules, master period and cross-dimensional lookup tables, and complete mathematical proofs.
+This 64-page publication-grade reference handbook synthesizes the perturbative Feynman-diagram, period, Chern–Simons, gauge-twist, twisted-supergravity, BCOV, and twisted-holography results of this repository with stripped heat-kernel Feynman rules, master period and cross-dimensional lookup tables, and complete mathematical proofs.
 
 ## Handbook Organization & Proximity Principle (`就近原则` / Background Cards)
 
@@ -22,3 +22,5 @@ latexmk -pdf -interaction=nonstopmode holomorphic_twist_monograph.tex
 python3 ../../writing_score/scripts/score_article.py holomorphic_twist_monograph.tex --signature euclidean --missing-bg bv,costello,twist,sdr
 python3 ../../writing_score/scripts/strict_audit.py holomorphic_twist_monograph.tex --story story.json --math-files sec3_ward_bmhv_cs --skip-files appendix_conventions,appendix_periods_errata,references_bib
 ```
+
+The checked 64-page build uses the Palatino fallback in the distributed source. The [reader audit](reader-check.log) and [article checklist](article-check.log) are automated editorial checks. Neither confers independent mathematical review or points in the research ledger.
