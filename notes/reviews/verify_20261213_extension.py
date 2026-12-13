@@ -275,6 +275,33 @@ def verify_tetrahedra():
                     ("original","local","base","period","currents","README")] + [REV/"2026-12-13-k4-six.md"]
 
 
+def verify_ten_d():
+    base = ROOT / "explore/taxonomy/10d-order-three"
+    files = [base / name for name in ("ce/detector.json", "sl2/insertion.json",
+                                     "sl2/cohomology/witnesses.json")]
+    direct, ward, minors = map(read, files)
+    require(len(direct["graphs"]) == 83 and sum(r["groups"] for r in direct["graphs"]) == 2421
+            and [str(sum(Fraction(r["value"][i]) for r in direct["graphs"])) for i in range(2)]
+            == direct["total"] == ["1/4320","0"], "Integrated third-order test")
+    for case, terms, result in (("sl8_cycle", [1,1,1,-64,1], "-1/72"),
+                                ("sl5_block", [12,-32,32,4,4,-108,-32], "-1/36")):
+        data = direct[case]
+        require(data["pairs"] == 55 and all(sum(c)==0 for c in zip(*data["momenta"]))
+                and [4320*Fraction(t["term"]) for t in data["nonzero"]] == terms
+                and data["value"] == result == str(Fraction(sum(terms),4320)), case)
+    require(ward["theta"]["dimension"]==0 and len(ward["theta"]["rows"])==22
+            and len(ward["graphs"])==17 and sum(len(r["scalar_controls"]) for r in ward["graphs"])==34
+            and sum(Fraction(r["unit_pairing_insertion"]) for r in ward["graphs"])/15
+            == -Fraction(ward["Q2_O1"]) == Fraction(ward["Q0_O3"]) == Fraction(1850472337,19440000),
+            "Anomalous integrated Ward identity")
+    from flint import fmpz_mat
+    require([(r["arity"],len(r["values"])) for r in minors] == [(9,13),(10,9)]
+            and all(int(fmpz_mat(r["values"]).det()) == int(r["determinant"]) != 0 for r in minors),
+            "Classical invariant cochain minors")
+    return files + [base / name for name in ("ce/README.md","sl2/README.md","sl2/cohomology/README.md")] + [
+        REV / "2026-12-13-ten-d-check.py", REV / "2026-12-13-ten-d.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -284,8 +311,8 @@ def assessment():
     require(len(scores) == 18 and before == Fraction(baseline["after_total"]) == Fraction(187, 2),
             "Earlier ledger")
     evidence = [BASE] + verify_lift() + verify_currents() + verify_three_stars() + verify_plane()
-    evidence += verify_span() + verify_six_d() + verify_tetrahedra()
-    increments = {"B1": Fraction(1, 4), "A2": 2 * Fraction(1, 16) + 3 * Fraction(1, 8), "B4": Fraction(1,32), "B2": Fraction(1,32)}
+    evidence += verify_span() + verify_six_d() + verify_tetrahedra() + verify_ten_d()
+    increments = {"B1": Fraction(1, 4), "A2": 2 * Fraction(1, 16) + 3 * Fraction(1, 8), "B4": Fraction(1,16), "B2": Fraction(1,32)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

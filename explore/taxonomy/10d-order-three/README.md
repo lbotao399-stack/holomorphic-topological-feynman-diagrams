@@ -10,6 +10,19 @@ $$
 
 Here $\zeta(3)$ is the sum of the inverse cubes of the positive integers. The strict bound uses its first six terms. Two integrations agree graph by graph in both coefficients. The result concerns the bare open theory in the specified heat prescription. [All 83 contributions](curvature.json) · [Rooted-operator convention](../qn-holomorphic/REPORT.md)
 
+## Classical differential of the integrated term
+
+The [integrated third-order term](ce/README.md) fails the classical
+cocycle condition. On balanced eleven-wave inputs its differential
+is $-1/36$ for every $\mathfrak{sl}_N$ with $N\ge5$ in the defining
+trace metric. On the [three-dimensional simple algebra](sl2/README.md)
+with cyclic bracket and identity metric it is $1850472337/19440000$
+on the indicated test. This calculation includes the one-loop anomaly.
+Independently the [degree-ten cohomology](sl2/cohomology/README.md)
+of the invariant three-determinant sector for this latter algebra
+has dimension $22-13-9=0$. The bare term fails closure, so it cannot
+be removed as a classical coboundary.
+
 ## Rooted graphs and signs
 
 At three loops the five-dimensional sparsity equality gives 16 edges, 13 cubic vertices and one local insertion. For a connected component of the graph after removing the insertion, let $v$ be its number of vertices and $e$ its edge count including its spokes. Applying sparsity to that component together with the insertion gives $4e\le5v-1$. Summing and using $4\cdot16=5\cdot13-1$ forces a single component. If $b$ is its number of independent cycles, it has $12+b$ internal edges, $4-b$ spokes, and $39-2(12+b)-(4-b)=11-b$ outputs. The insertion has degree at least two by sparsity on its complement.
