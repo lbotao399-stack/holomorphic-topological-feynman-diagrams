@@ -1,0 +1,100 @@
+"""Reconcile the explicit level-36 archive with the 93.5 research ledger."""
+from fractions import Fraction
+from math import factorial
+import json
+import re
+
+from verify_20261213_ledger import (
+    ROOT, REV, digest, read, require, verify_census, verify_physical_terms,
+)
+
+LIFT = ROOT / "explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit"
+BASE = REV / "2026-12-13-research-score.json"
+
+
+def verify_lift():
+    gram = REV / "2026-12-13-colour-gram.log"
+    paths = [LIFT / "verified-coherent.json", LIFT / "pure-seed.json",
+             REV / "2026-12-13-colour-words.json", REV / "2026-12-13-colour-vacuum.json",
+             REV / "2026-12-13-characters.json"]
+    data, seed, words, vacuum, chars = map(read, paths)
+    for index in (data["sha256"], vacuum["input_sha256"],
+                  {"pure-seed-correction.gz": seed["sha256"],
+                   "prefix-inverse.txt": seed["prefix_table_sha256"],
+                   "coloured-inverse.txt.gz": chars["source_sha256"]}):
+        for name, value in index.items():
+            require(digest(LIFT / name) == value, name)
+    require(len(data["stored"]) == 10 and data["stored"] == words["stored_sizes"]
+            and data["full"] == words["before_stabilizers"]
+            and sum(data["stored"]) == words["number_of_signed_records"] == 15211619
+            and sum(data["full"]) == 20924487, "Word orbits")
+    splits = data["physical_incidences_by_column"]
+    deletion = words["deletions_per_endpoint"]
+    require(splits == words["physical_splits"] == deletion[1:] + [0]
+            and sum(splits) == 127113300 and splits[-1] == data["terminal_splits"] == 0
+            and data["endpoint_h_to_x_by_column"] == data["endpoint_h_to_y_by_column"] == deletion
+            and deletion == [j * n for j, n in enumerate(data["full"])], "Physical endpoints")
+    lines = gram.read_text().splitlines()
+    require(lines[0] == "vacuum_convolution 30 10886400" and len(lines) == 11, "Gram base")
+    counts = []
+    for j, (line, t, c) in enumerate(zip(lines[1:], data["inverse_tables"], chars["columns"], strict=True)):
+        key, *numbers = line.split()
+        column, classes, size, choices, recoloured = map(int, numbers)
+        require(key == "column" and column == t["column"] == c["column"] == j
+                and classes == c["marked_classes"] == t["classes"]
+                and size == t["multiplicities"] == c["population"] == factorial(9 + j)
+                and choices == j * classes and c["word_records"] == data["stored"][j]
+                and t["summands"] == c["summands_before_correction"] == size * data["stored"][j],
+                f"Permutation coefficients in column {j}")
+        counts.append((classes, choices, recoloured))
+    require([sum(row) for row in zip(*counts)] == [263433, 2144151, 229019]
+            and sum(c["character_identities"] for c in chars["columns"]) == chars["characters"] == 1530,
+            "Endpoint and ordinary class checks")
+    require(vacuum["determinant_vacuum"] == data["vacuum"] == factorial(18) * factorial(19)
+            and vacuum["traceless_odd_top_coefficient"] == -7680
+            and vacuum["ordinary_edge_residual_by_source"] == vacuum["ten_inverse_component_residual"] == 0,
+            "Normalized primary")
+    total = sum(c["summands"] for c in data["inverse_tables"])
+    require(total == chars["summands_before_correction"]
+            and seed["pure_seed_terms"] == vacuum["integral_seed_weights"] == 633
+            and seed["prefix_homotopy_terms"] == 9 * 633 and seed["prefix_table_identities"] == 187
+            and seed["stored_correction_terms"] == 118044 and seed["second_column_change"] == 0
+            and seed["corrected_endpoint_terms"] == vacuum["ten_inverse_trace_products"] == 7222
+            and total - data["inverse_tables"][0]["summands"] + 633 + seed["uncollected_correction"]
+            == seed["uncollected_corrected_total"] == 3524041247232241753941, "Pure-seed correction")
+    return paths + [gram, LIFT / "coherent-lift.md", REV / "2026-12-13-colour-gram.md",
+                    REV / "2026-12-13-characters.md"]
+
+
+def assessment():
+    baseline = read(BASE)
+    for name, expected in baseline["evidence_sha256"].items():
+        require(digest(ROOT / name) == expected, name)
+    scores = {k: Fraction(v) for k, v in baseline["row_scores"].items()}
+    before = sum(scores.values())
+    require(len(scores) == 18 and before == Fraction(baseline["after_total"]) == Fraction(187, 2),
+            "Earlier ledger")
+    evidence = [BASE] + verify_lift()
+    increments = {"B1": Fraction(1, 4)}
+    for row, increment in increments.items():
+        scores[row] += increment
+    text = (ROOT / "SCORE.md").read_text()
+    rows = re.findall(r"^\| ([ABCD][1-6]) \| [^|]+ \| (\d+) \| ([\d.]+)", text, re.M)
+    require(len(rows) == 18 and sum(int(n) for _, n, _ in rows) == 100
+            and all(0 <= Fraction(value) <= int(n) for _, n, value in rows)
+            and {key: Fraction(v) for key, _, v in rows} == scores, "Ledger rows")
+    total = sum(scores.values())
+    require(Fraction(re.search(r"^\| \| total \| 100 \| ([\d.]+)", text, re.M)[1]) == total
+            and Fraction(re.search(r"Recorded research score ([\d.]+)", (ROOT / "README.md").read_text())[1])
+            == total, "Total differs from sum")
+    return dict(date="2026-12-13", baseline_commit="22c1d5ec5fffca4159ff3bcefab573ba4588b8f9",
+                before_total=str(before), increments={k: str(v) for k, v in increments.items()},
+                row_scores={k: str(v) for k, v in scores.items()}, after_total=str(total),
+                total_maximum="100", remaining_gap=str(100 - total), external_referee_approval=False,
+                evidence_sha256={str(p.relative_to(ROOT)): digest(p) for p in evidence})
+
+
+if __name__ == "__main__":
+    verify_physical_terms()
+    verify_census()
+    print(json.dumps(assessment(), indent=2))

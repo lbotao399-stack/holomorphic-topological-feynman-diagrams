@@ -298,5 +298,5 @@ The [complete SP twistor integration](../five-loop-twistor-sp/README.md) and [18
 - Five-loop tables at q ≥ 6 (q ≥ 5 for V7/V8): too large in exact Python.
 - Relations alone leave 2 free q=3 parameters for Z5; the q=2 literature value fixes one, and the q=4 V7_3, V8_2, V8_4 levels fix the other [chk].
 - `rec5` recursion without a table is insufficient.
-- D=2: the eleven graphs listed in §4.1. The [historical twistor table](../twistor-completion/kernels.csv) is complete. The [bulk3 star calculation](../bulk3-star/README.md) leaves 299 supported-source bare polynomials and 330 first-current tensors open. [Bulk3 progress](../five-loop-prism-currents/README.md)
+- D=2: the eleven graphs listed in §4.1. The [historical twistor table](../twistor-completion/kernels.csv) is complete. The [bulk3 star calculation](../bulk3-star/README.md) leaves 299 supported-source bare polynomials and 323 first-current tensors open. [Bulk3 progress](../five-loop-prism-currents/README.md)
 - Timings: Z5 q=3..4 joint 494 s; non-planar q=3..4 765 s; K33+e q=5 273 s; Z5 q=5 308 s; V q=4 951 s; peak memory ≤ 1.6 GB.

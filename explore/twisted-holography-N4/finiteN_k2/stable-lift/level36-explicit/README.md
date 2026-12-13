@@ -1,14 +1,19 @@
 # Level 36 descent and explicit coefficient archives
 
-This directory contains the complete first endpoint column for the published
-level-36 seed, at physical rank 2 and auxiliary flavour number 3. The [second-column calculation](second-column.md) solves a subset of
-the forty original multiplicity blocks. At nine auxiliary flavours the
-[uniform theorem](uniform-lift.md) gives one-sided primitives through
-all nine columns with at most six inverse entries. It proves formal
-closure at maximum charge and identifies the vacuum integral. The
-complete coefficient expansion at a single flavour number and its
-direct normalized replay remain open.
-[Independent review](../../../../../notes/reviews/2026-12-13-level36.md)
+The [eighteen-flavour construction](coherent-lift.md) gives all ten
+columns for the original 633-term primary at rank two. Its factored
+coefficients, endpoint checks and normalized Berezin integral are
+reproducible from this directory.
+[Independent endpoint and vacuum review](../../../../../notes/reviews/2026-12-13-colour-gram.md)
+· [Character check](../../../../../notes/reviews/2026-12-13-characters.md)
+
+## Smaller auxiliary flavour numbers
+
+The earlier three-flavour calculation below supplies the first endpoint
+column and part of the [second column](second-column.md). At nine
+flavours the [uniform theorem](uniform-lift.md) establishes formal
+closure with at most six inverse entries.
+[Earlier review](../../../../../notes/reviews/2026-12-13-level36.md)
 
 A [termwise determinant bound](two-inverse-bound.md) gives one-sided
 representatives through the third column with at most two inverse entries
@@ -17,9 +22,9 @@ test. Fifteen of them have explicit expanded representatives.
 The [cubic connecting map](fourth-column.md) has nonzero coefficients
 at three and four auxiliary flavours. At four flavours, all four linear
 maps also contribute, giving a polynomial construction through column
-four. The expanded archives stay at three flavours.
+four. The smaller-flavour coefficient files below use three flavours.
 
-## Complete coefficients
+## Complete first column at three flavours
 
 `first-endpoint-polarized.json.gz` stores all 174,084 nonzero rational
 coefficients. The format is the existing decorated-word format of
