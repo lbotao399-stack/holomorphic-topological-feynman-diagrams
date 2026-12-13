@@ -133,6 +133,67 @@ def verify_three_stars():
                     REV / "2026-12-13-diagonal.md"]
 
 
+def verify_plane():
+    from csv import DictReader
+    base = ROOT / "explore/circuit-general/zigzag-angular"
+    local = ["z5.json", "z5_controls.json", "original_z5.json", "original_v7.json",
+             "historical.json", "identities.json", "diagonal.json", "boundary_words_extended.json"]
+    audits = ["zigzag", "zigzag-ordinary", "zigzag-v7", "v7-planes", "v7-census", "v7-controls"]
+    files = [base / name for name in local] + [REV / f"2026-12-13-{name}.json" for name in audits]
+    (z5, tests, inputs, seven, census, poisson, diagonal, words,
+     review, ordinary, inverted, reflected, complete, small) = map(read, files)
+    inputs.update(seven)
+    kernels = z5["cases"][:]
+    for i, check in zip((66,67,68), small, strict=True):
+        controls = base / f"control{i}.json"
+        kernel = base / f"case_{i}.json"
+        files.extend((kernel, controls))
+        require(read(controls)==check and check["index"]==i, "Level-three seven-vertex controls")
+        kernels.append(read(kernel))
+    require([r["index"] for r in kernels]==[49,51,53,54,58,66,67,68]
+            and sum(r["scalar_terms"] for r in kernels)==3698162
+            and sum(r["plane_rows"] for r in kernels)==98129
+            and sum(len(r["simple_poles"]) for r in kernels)==989, "Historical plane totals")
+    for r, chart in zip(kernels, review["cases"]+reflected, strict=True):
+        i = r["index"]
+        raw = inputs[str(i)]
+        row = census["cases"][i]
+        require(i==chart["index"]==row["index"]==raw["index"]
+                and r["scalar_terms"]==raw["nonzero_coefficients"]==chart["scalar_terms"]
+                and r["plane_sha256"]==chart["plane_sha256"]
+                and r["record_sha256"]==raw["record_sha256"]
+                and r["plane_rows"]==chart.get("direct_rows",chart.get("plane_rows"))
+                and r["diagonal_terms"]==0 and r["channels"]==chart["channels"]==row["channels"]
+                and row["edges"]==raw["original_edges"]
+                and row["sources"]==[list(map(int,s)) for s in raw["sources"]]
+                and int(raw["modulus"]) > 2*int(raw["coefficient_bound"]), f"Plane kernel {i}")
+    require(inverted["plane_sha256"]==kernels[6]["plane_sha256"]
+            and inverted["channels"]==kernels[6]["channels"] and inverted["index"]==67
+            and inverted["tangents"][0]["channels"]=={"z7":"-21"}
+            and inverted["endpoints"]["9"]["words"]==1023, "Logarithmic primitive")
+    require([tests[k]["orbits"] for k in ("2","3","4")]==[1,74,1956]
+            and tests["3"]["determinant"]=="18865/128"
+            and sum(r["orbits"] for r in small)==181 and words["binary_words"]==511
+            and sum(t["powers"] for t in poisson.values())==6405
+            and sum(t["negative_laurent_coefficients"] for t in diagonal["path_tests"])==33728
+            and ordinary["total"]==ordinary["both_primitives"]==972, "Plane controls")
+    require(census["covered"]==len(census["cases"])==70
+            and census["ordered_channels"]==review["ordered_channels"]==complete["labels"]
+            and census["determinant"]==review["determinant"] and Fraction(complete["determinant"])
+            and sorted(census["increasing_nonzero_magnitudes"])==sorted(complete["positive"]+complete["negative"])
+            and complete["separated_magnitudes"]==66 and complete["duplicates"]==census["duplicate_indices"]
+            and census["zero_indices"]==complete["zero"]==[11,23,29,50], "All original two-dimensional cases")
+    table = base / "historical.csv"
+    with table.open() as stream:
+        for i,(r,line) in enumerate(zip(census["cases"],DictReader(stream),strict=True)):
+            sign = int(i in complete["positive"])-int(i in complete["negative"])
+            require(i==r["index"]==int(line["index"]) and r["sign"]==sign==int(line["sign"])
+                    and all(line[k]==r["channels"].get(k,"0") for k in complete["labels"]), f"Table row {i}")
+    return files + [table, base / "README.md", base / "spectrum.md", base / "diagonal.md",
+                    base / "integration.md", base / "original_v7.md", base / "identities.md",
+                    REV / "2026-12-13-v7.md", REV / "2026-12-13-zigzag.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -141,8 +202,8 @@ def assessment():
     before = sum(scores.values())
     require(len(scores) == 18 and before == Fraction(baseline["after_total"]) == Fraction(187, 2),
             "Earlier ledger")
-    evidence = [BASE] + verify_lift() + verify_currents() + verify_three_stars()
-    increments = {"B1": Fraction(1, 4), "A2": Fraction(1, 16) + Fraction(1, 8)}
+    evidence = [BASE] + verify_lift() + verify_currents() + verify_three_stars() + verify_plane()
+    increments = {"B1": Fraction(1, 4), "A2": Fraction(1, 16) + 3 * Fraction(1, 8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

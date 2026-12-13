@@ -1,3 +1,5 @@
+This early table records the original runs. The [completed table](../zigzag-angular/historical.csv) and [integration proofs](../zigzag-angular/README.md) cover all 70 original inputs.
+
 | # | core | gen class | $K(\lambda;0)$ | core vectors | s |
 |---|---|---|---|---|---|
 | 0 | SP | SP | $-\frac{12399}{1600}$ | — | 0.0 |
