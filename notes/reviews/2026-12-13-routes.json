@@ -1,0 +1,186 @@
+{
+  "routes": {
+    "counts": {
+      "0": 114,
+      "1": 207,
+      "2": 172,
+      "3": 62
+    },
+    "reductions": {
+      "K4 to edge": 29,
+      "W4 to K4": 74,
+      "W5 to W4": 55,
+      "W5 to K4": 3
+    },
+    "star_counts": {
+      "3": 118,
+      "2": 242,
+      "1": 151,
+      "0": 28,
+      "4": 16
+    },
+    "minimum_search_states": 604623,
+    "connected_vertex_deletions": 6660,
+    "trees": 18668,
+    "original_currents": 54064,
+    "full_resistance_derivatives": 865024
+  },
+  "convergence": {
+    "3": {
+      "trees": 16,
+      "proper_subsets": 62,
+      "full_rank": 6,
+      "largest_saturating_rank": 5
+    },
+    "4": {
+      "trees": 45,
+      "proper_subsets": 254,
+      "full_rank": 8,
+      "largest_saturating_rank": 7
+    },
+    "5": {
+      "trees": 121,
+      "proper_subsets": 1022,
+      "full_rank": 10,
+      "largest_saturating_rank": 9
+    }
+  },
+  "dipole": {
+    "shift_order": [
+      0,
+      1,
+      -1,
+      2
+    ],
+    "determinant": "-680862342320472980061954015530327364966856740870203/10115692056411980199588129669120000000000",
+    "shifts": [
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3
+    ],
+    "quintic_coefficients": [
+      "15660878620668229/237027409920000",
+      "82025059807/489888000",
+      "-240181909/1524096",
+      "-86579/840"
+    ],
+    "original_cofactors": 224,
+    "sha256": {
+      "-3": "224c8f768691ff47db80b759389292f5002876b3bec29efd108576f8e6b254e9",
+      "-2": "15dd780427f4df91f184126e6e397db37835c769009e0b1079cfb19596b650f3",
+      "-1": "14420fb81cccc39870c6c3605e94da1db2ad8dd5bb95482aee89cfd15022b7d2",
+      "0": "4e8bd036d5e2bdd09facbe727370c89cfe1421222a0ff4b3f8662971f465cae0",
+      "1": "435acd4776686526559afb243b0ff84f5746e3f7b079c5aa798397adbafc2cfe",
+      "2": "16135c54f2f48679cfdd304c1ddf0ac276884ff0c53b563aebbf88c048774bad",
+      "3": "3321c94106ee48ddc2fd07722260691f6a855ec54585776a48ae9c2cb1949376"
+    }
+  },
+  "arithmetic": {
+    "rows_mod_three": [
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "annihilator_content": "12013619941857383949269514176733184060337219582590097",
+    "primitive_minors_mod_three": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "four_by_initial_and_step_mod_seven": [
+      [
+        2,
+        2,
+        3,
+        6,
+        2,
+        1,
+        5
+      ],
+      [
+        2,
+        3,
+        1,
+        2,
+        5,
+        1,
+        5
+      ],
+      [
+        1,
+        1,
+        1,
+        4,
+        6,
+        0,
+        2
+      ],
+      [
+        5,
+        4,
+        0,
+        1,
+        2,
+        2,
+        2
+      ],
+      [
+        5,
+        5,
+        2,
+        0,
+        4,
+        3,
+        3
+      ],
+      [
+        1,
+        5,
+        3,
+        2,
+        1,
+        6,
+        1
+      ],
+      [
+        1,
+        2,
+        6,
+        5,
+        0,
+        3,
+        4
+      ]
+    ],
+    "five_nonzero_obstructions": 49
+  }
+}

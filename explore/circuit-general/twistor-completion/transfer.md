@@ -129,3 +129,8 @@ every dipole from an allowed vertex to the hub. It checks current balance
 and reconstructs a consistent original potential around every cycle.
 The sample points test the implementation. The polynomial and convergence
 arguments above do not depend on sampling.
+
+The [independent check](../../../notes/reviews/2026-12-13-routes.md)
+also verifies that marking a vertex detects a genuinely nonzero linear
+form on the balanced source space. It compares all 865,024 resistance
+derivatives with the grounded Laplacian and checks every proper edge face.

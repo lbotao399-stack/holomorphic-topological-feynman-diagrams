@@ -13,6 +13,7 @@ $$
  =\mathbb Q+\mathbb Q\zeta(3)+\mathbb Q\zeta(5)+\mathbb Q\zeta(7).
 $$
 For $h=1$ the first **four** values suffice, for every rational $a$.
+Even **any four distinct integers** work, with no spacing condition.
 At each fixed finite insertion order the same equality holds for the
 span of the original current moments at these sources. No independence
 of the real zeta values is needed.
@@ -92,6 +93,15 @@ If the reduced denominator of $a$ is divisible by seven, $P$ reduces
 to a nonzero constant and the first minor again suffices. This proves
 the rank claims. A rational left inverse of each evaluation matrix
 recovers all four periods as actual real numbers.
+
+There is also a short proof for arbitrary four distinct rational
+shifts whose reduced denominators are prime to three. The two **integer**
+rows of $L$ reduce modulo three to twice the fourth and fifth coefficient
+functionals, numbering from zero. The product $P$ of primitive root
+factors has unit leading coefficient. On $P,xP$ the determinant therefore
+reduces to $4([x^4]P)^2\ne0$. The
+[independent verification](../../../../notes/reviews/2026-12-13-routes.md)
+checks the reductions and the original current convention.
 
 ## All fixed current orders
 
