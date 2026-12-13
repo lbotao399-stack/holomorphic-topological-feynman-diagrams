@@ -709,6 +709,56 @@ def verify_diamonds():
                     for n in ("diamonds","other-diamonds") for ext in ("md","py","json")]
 
 
+def verify_high_four():
+    from hashlib import sha256
+    import gzip
+    base = ROOT / "explore/circuit-general/high-four"
+    census, periods = base/"census",base/"lifts"
+    counts, masks = [read(census/(s+".json")) for s in ("counts","masks")]
+    check, frames, direct, primitive, support = [read(REV/("2026-12-13-"+s+".json")) for s in
+        ("high-four","lifts","four-periods","primitive","all-supports")]
+    values, extra = [read(periods/(s+".json")) for s in ("results","coverage")]
+    def stream(name):
+        return gzip.decompress(name.read_bytes())
+    require(sha256(stream(census/"catalogue.json.gz")).hexdigest()==counts["catalogue_uncompressed_sha256"]
+            and check["skeleton_counts"]==[1,4,17], "Four-loop skeletons")
+    for d,n,r,t in (("4",1798,8753,66375),("5",10605,85138,451124)):
+        require(counts[d]["unrooted"]==check[d]["comparison"]["records"]==frames[d]["count"]==n
+                and counts[d]["rooted"]==support[d]["roots"]==r
+                and support[d]["supports"]==masks[d]["orbits"]==t
+                and direct["coverage"][d]["zero"]==support[d]["direct"]==frames["supplement"][d]["count"]
+                and support[d]["positive"]+support[d]["negative"]==n,"Four-loop support "+d)
+        for sign in ("positive","negative"):
+            require(support[d][sign]==frames["supplement"]["after_replacements"]["signs"][d][sign]
+                    ==extra[d+" "+sign],"Four-loop signs")
+    require(values["frames_sha256"]==direct["frames"]==support["frames"]==
+            sha256(stream(periods/"frames.jsonl.gz")).hexdigest(), "Signed source frames")
+    raw = stream(periods/"values.jsonl.gz")
+    require(values["values_sha256"]==direct["integrals"]==support["initial_integrals"]==
+            primitive["values_sha256"]==sha256(raw).hexdigest() and direct["checked_integrals"]==21,
+            "Four-loop values")
+    triples = {(d,i):list(map(Fraction,row)) for d,i,*row in map(json.loads,raw.splitlines())}
+    missing = {k for k,v in triples.items() if not any(v)}
+    second = periods/"supplement.jsonl"
+    require(len(triples)==12403 and len(missing)==170 and digest(second)==support["supplement"],
+            "Supplement targets")
+    for d,i,*_,row in map(json.loads,second.read_text().splitlines()):
+        missing.remove((d,i))
+        triples[d,i]=list(map(Fraction,row))
+    require(not missing and all(any(v) for v in triples.values())
+            and len({min(tuple(v),tuple(-x for x in v)) for v in triples.values()})==
+            frames["supplement"]["after_replacements"]["absolute_values"]==11797
+            and primitive["totals"]["terms"]==values["totals"]["scalar_terms"]==2075901
+            and primitive["totals"]["distinct_powers"]==values["totals"]["distinct_scalar_requests"]==554237
+            and primitive["totals"]["inequalities"]==23512666
+            and extra["scalar_terms"]==sum(support[d]["scalar_weights"] for d in ("4","5"))==42855,
+            "Nonzero witnesses and scalar replay")
+    files = [base/"README.md"] + [p for folder in (census,periods) for p in sorted(folder.iterdir())
+            if p.suffix in (".json",".jsonl",".md",".gz",".py")]
+    return files+[REV/("2026-12-13-"+s+"."+ext) for s in
+                  ("high-four","lifts","four-periods","primitive","all-supports") for ext in ("md","py","json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -727,7 +777,8 @@ def assessment():
     evidence += verify_even_arms() + verify_further_contacts()
     evidence += verify_quantum_brane()
     evidence += verify_diamonds()
-    increments = {"B1": Fraction(1,4), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
+    evidence += verify_high_four()
+    increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
                   "B4": Fraction(1,16), "B2": Fraction(5,32), "A3": Fraction(1,8),
                   "B5": Fraction(1,4), "B6": Fraction(1,4)}
     for row, increment in increments.items():

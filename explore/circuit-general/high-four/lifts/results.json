@@ -1,0 +1,53 @@
+{
+  "coverage": {
+    "4 from 3": {
+      "negative": 835,
+      "positive": 883,
+      "z3": 1279,
+      "z5": 539,
+      "zero": 33
+    },
+    "4 from 4": {
+      "negative": 24,
+      "positive": 21,
+      "z3": 32,
+      "z5": 11,
+      "zero": 2
+    },
+    "5 from 3": {
+      "negative": 5007,
+      "positive": 5048,
+      "z3": 7817,
+      "z5": 3646,
+      "zero": 127
+    },
+    "5 from 4": {
+      "negative": 193,
+      "positive": 201,
+      "z3": 244,
+      "z5": 67,
+      "zero": 8
+    },
+    "5 from 5": {
+      "negative": 9,
+      "positive": 12,
+      "z3": 5,
+      "z5": 2
+    }
+  },
+  "frames_sha256": "c26ec03d8f39f97e0f7caad5984ad864ecd8e5ed8e3cab1b6d362c35c9a41897",
+  "parents": {
+    "3": 170,
+    "4": 47,
+    "5": 21
+  },
+  "totals": {
+    "distinct_nonzero_up_to_sign": 11663,
+    "distinct_scalar_requests": 554237,
+    "expanded_terms": 69746114,
+    "parent_terms": 8347331,
+    "parents": 238,
+    "scalar_terms": 2075901
+  },
+  "values_sha256": "1195c61a283734ad907ebc035176bbd0b6801881c33bf9bf20735aa5b4fbaa90"
+}
