@@ -63,7 +63,16 @@ def main():
         full = 'first_current_coefficients' in previous
         if args.bare and full and args.write:
             parser.error('Refusing to overwrite a complete current tensor with just its bare value')
-        result = solve(i, (args.write or full) and not args.bare, previous.get('cycle_tree'))
+        # The integer route on large wheels partitions by unchanged
+        # powers. It rechecks the archived bare polynomial and transfer.
+        if i in W5 and previous and (args.write or full) and not args.bare:
+            from compact_w5 import solve_compact
+            result = solve_compact(previous)
+        elif i == 243 and not args.bare:
+            from case243 import calculate
+            result = calculate()
+        else:
+            result = solve(i, (args.write or full) and not args.bare, previous.get('cycle_tree'))
         if args.write:
             if previous:
                 check(previous['original']==result['original'] and

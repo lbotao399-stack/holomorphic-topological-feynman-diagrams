@@ -1,8 +1,6 @@
 {
   "allowed_star_routes": 22,
-  "without_direct_record": [
-    243
-  ],
+  "without_direct_record": [],
   "checked_bare": [
     78,
     83,
@@ -22,6 +20,7 @@
     153,
     218,
     242,
+    243,
     317,
     318,
     319
@@ -49,29 +48,37 @@
   ],
   "previous_signed_zero_controls": [
     125,
-    242
+    242,
+    243
   ],
   "new_first_currents": [
+    78,
     83,
     85,
     94,
+    99,
+    110,
     114,
     128,
+    132,
     145,
     147,
+    153,
     218,
     242,
+    243,
     317,
+    318,
     319
   ],
-  "first_current_entries": 528,
-  "independent_first_current_integrals": 121,
-  "checked_source_and_symmetry_rows": 616,
-  "monomials_in_negative_perimeter_groups": 13236632,
+  "first_current_entries": 864,
+  "independent_first_current_integrals": 207,
+  "checked_source_and_symmetry_rows": 1015,
+  "monomials_in_negative_perimeter_groups": 58778225,
   "complete_bare_count": 111,
-  "complete_first_current_count": 80,
+  "complete_first_current_count": 87,
   "bare_remaining": 299,
-  "first_current_remaining": 330,
+  "first_current_remaining": 323,
   "interval_denominator": 1208925819614629174706176,
   "bare_numerator_intervals": {
     "78": [
@@ -146,6 +153,10 @@
       0,
       0
     ],
+    "243": [
+      0,
+      0
+    ],
     "317": [
       -13716197318597,
       -13716197318596
@@ -159,7 +170,7 @@
       17595784650653
     ]
   },
-  "separated_nonzero_current_entries": 515,
+  "separated_nonzero_current_entries": 841,
   "current_witnesses_on_bare_zeros": {
     "242": {
       "edge": 0,
@@ -168,29 +179,38 @@
         2449914480197,
         2449914480198
       ]
+    },
+    "243": {
+      "edge": 0,
+      "source_position": 0,
+      "interval": [
+        -829405796474,
+        -829405796473
+      ]
     }
   },
   "sha256": {
-    "graph_078.json": "7a0853bc0fa79b3c4e3f17a12a2c8cb2c18c3d6c27ddd27a6095948f6058cfed",
+    "graph_078.json": "8f304088af002f9b11a8f172d66b79cc0bd8dc2452ca433fa4b0a6084085f606",
     "graph_083.json": "e2ff7f1af5ce5b827b31d2c3168ffa78e9e36da1f3355c6476625e1cc28f6c26",
     "graph_085.json": "43e0b75bb09a678fae988340926da496bd11082c6bd97df664fbde6f5c72c2d7",
     "graph_094.json": "c662b5b80b69c8734a73f1fa2db7fa2c10c6cce7e0872346a75b83ff18278b7b",
-    "graph_099.json": "6388ca89baf0f93f2b21e01dd0447d4aad42bb630e35d5316412a76ddf683fc6",
+    "graph_099.json": "996a549397087040e485a50807f9c78db9657af0a05594496885d80f68299e00",
     "graph_104.json": "37c08097f2992b41addf5d2c99a7306680b5ff8e20eaa42d4a40e1577fcf5c70",
-    "graph_110.json": "1f30c77b92469ebe73747a767ee6683af431077d08a05620578d28d9207a8fc6",
+    "graph_110.json": "1b61bcf16372bc867e633d8f876848afbb6fd559c38813cf3085955b563c6c67",
     "graph_114.json": "1e3368555d254166fdd61f7379ea70607142b502a332626dc10570d6baca20b5",
     "graph_119.json": "4b66ec00b58e18b27535698953cad6cbe9a44cea740ef963b609da1b299f7865",
     "graph_125.json": "cfc3858567e63814cd02b1f2cd53ecb737836abcc86282dfc39eda32ce921366",
     "graph_128.json": "8c666a796772f34c6bc470126227b9d29ddf3d738374d815b82eda3bf9dcfd95",
-    "graph_132.json": "e138cc99e124dbfa4704786f4b53fc3446bdbdaba34bb28f829c25147ea9960b",
+    "graph_132.json": "e7c5585b60d8945a6820a2d84b639e762047ddbe44cdc97a9f361fabd3914176",
     "graph_137.json": "87afdb5b2f2177525a05990d2a38d77bdad61393df8da40a35fd5326096d42f6",
     "graph_145.json": "4c0e75097a7989d9bdfc9242508ce0e8e3f99697bcbe61ec8cd9be746c7850bd",
     "graph_147.json": "1b7d5c3463502497615e47643660d6d564bbc428df9bdc578a32c5148f2f80a7",
-    "graph_153.json": "7066c975f87a028fa890933f6b0535398ed744540b0609265115ed29c42c312a",
+    "graph_153.json": "6028dff58fe477cabe6075b6c5f17e69b81d92b5219fe3ef8046abf1ca0246bb",
     "graph_218.json": "01495c4e13d204e78b662c098d93eb2ec394e5cbb2aeba83106af2504df214d5",
     "graph_242.json": "eddc292aab19c8fc71634e5fd253782ad36959134f66d42064377043c8cdaa45",
+    "graph_243.json": "90278cf197e159c97706794d235cb5249b5c0eda78470054225a12c563bdbf6c",
     "graph_317.json": "f84f2d13428e2372678b164694eeee3de81f30c8494706d78442f989227f80a5",
-    "graph_318.json": "7524b033894c220c7b74dface01feb2b85d722f11938d900d1c1c77f7e196c00",
+    "graph_318.json": "f10cca3da84f7633704f6426eb8e385451fbccdc5f63de5feebe211e2d2cc1c7",
     "graph_319.json": "3757a725e4e208e9af05037aa18c57ee15333e142a3d6291890bfed19b615c8a"
   }
 }

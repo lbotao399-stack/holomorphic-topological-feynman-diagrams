@@ -1,32 +1,34 @@
 # Five-loop bulk3 on eight-vertex cores
 
-The [audit](summary.json) adds **19 bare polynomials and 11 complete
+The [audit](summary.json) adds **19 bare polynomials and 18 complete
 first-current tensors** to the [92 bare results](../five-loop-completion/README.md)
 and [69 first-current tensors](../five-loop-prism-currents/README.md).
-This gives 111 bare and 80 first-current evaluations among 410 graphs.
-The remaining counts are 299 and 330 respectively. Original indices start
+This gives 111 bare and 87 first-current evaluations among 410 graphs.
+The remaining counts are 299 and 323 respectively. Original indices start
 at zero in the [census](../fiveloop/enum_d3.json).
 
 | Terminal | New bare results | Previously known bare zeros checked directly | New complete first currents |
 |---|---|---|---|
 | Four-spoke wheel | 114, 128, 147 | | 114, 128, 147 |
-| Five-spoke wheel | 78, 83, 99, 104, 110, 119, 132, 137 | 125 | 83 |
-| Dual prism | 85, 94, 145, 153 | | 85, 94, 145 |
-| Complete graph on five vertices | 218, 317, 318, 319 | 242 | 218, 242, 317, 319 |
+| Five-spoke wheel | 78, 83, 99, 104, 110, 119, 132, 137 | 125 | 78, 83, 99, 110, 132 |
+| Dual prism | 85, 94, 145, 153 | | 85, 94, 145, 153 |
+| Complete graph on five vertices | 218, 317, 318, 319 | 242, 243 | 218, 242, 243, 317, 318, 319 |
 
 Among the previous 341 first-current gaps [audit.py](audit.py) exhausts
 sets of nonadjacent original star centers touching no source chain. After
 suppressing the four bivalent vertices, eliminating these centers and
 merging parallel edges, 22 graphs reach at least one of the four terminals
 in the table. Each terminal requires two or three stars by vertex count.
-The 21 entries above have direct calculations. Graph 243 reaches the
-complete graph but exceeded the sparse determinant budget. Its earlier
-bare symmetry zero is unchanged. Other sequences of graph moves fall
-outside this count.
+These 22 bare values have all been evaluated directly. This count covers
+only the stated class of moves.
 
 Each complete current file gives all 48 entries in the original oriented
-edge and source order. The 121 independent current integrals give 528
-entries satisfying 616 original source and symmetry equations.
+edge and source order. The 207 independent current integrals give 864
+entries satisfying 1,015 original source and symmetry equations.
+A [different spanning tree](case243.md) computes every entry of graph 243
+within the determinant budget, including 41 nonzero entries at a zero
+bare kernel. The [integer wheel calculation](compact_w5.md) partitions
+the large first-current polynomials by two unchanged powers.
 
 ## Reading an answer
 
@@ -218,8 +220,8 @@ complements and finds 75 tree pairs.
 ## Certified signs
 
 The 19 new bare multipliers are nonzero and pairwise distinct even in
-absolute value. Of the 528 first-current entries, 515 are nonzero and
-the other 13 vanish coefficient by coefficient. For example, on
+absolute value. Of the 864 first-current entries, 841 are nonzero and
+the other 23 vanish coefficient by coefficient. For example, on
 [graph 242](graph_242.json) the bare answer is zero. The coefficient of
 $\lambda_8^a$ on edge 0, before the common determinant power, satisfies
 
@@ -268,30 +270,12 @@ python -B solve.py
 
 ## Continuing the calculation
 
-The next ten candidate first-current calculations with existing bare
-records are listed below in increasing order of the number of terms
-after series reduction. Run one process at a time to release the period
-table and polynomial caches between graphs. The shell stops on any
-failed graph, leaving previously completed files intact. Each successful
-write replaces that graph's bare-only file with the full answer and its
-original bare calculation. The alternative bare record is unchanged.
+The remaining first-current cases on these terminals are 104, 119, 125, 137. Run the following commands one at a time for the large polynomials.
 
-```bash
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-for i in 78 318 132 153 99 110 119 137 125 104
-do
-    python -B solve.py --write "$i" || break
-done
+~~~sh
+python -B compact_w5.py --write 104
+python -B compact_w5.py --write 119
+python -B compact_w5.py --write 125
+python -B compact_w5.py --write 137
 python -B audit.py > summary.tmp && mv summary.tmp summary.json
-```
-
-The current batches after the three four-spoke cases ran with a Linux
-virtual-memory limit of 2,100,000 KiB per process. This limit was not used
-for the larger bare runs. Graph 104 alone has 1,930,318 terms in its
-original numerator. Allow several GiB for those runs and monitor memory
-when extending them to first currents. The sparse determinant explicitly
-stops a cycle-tree attempt above 1,500,000 active terms, while the
-original engine caps complete polynomial outputs at 2,000,000 terms.
-An exhausted budget leaves the corresponding result open. For graph 243
-a different cycle basis or a larger determinant budget is needed before
-attempting its first currents.
+~~~
