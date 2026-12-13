@@ -1,5 +1,7 @@
 # Two straight Wilson lines in four-dimensional Chern–Simons theory
 
+**Quantum defining lines.** The [jet recursion](fourth/variation/higher.md) and [two translated bends](bending/README.md) now determine the ordered quantum crossing to every order, including its scalar normalization. The [first six orders and scalar recurrence](bending/crossing.json) use the same geometric spectral parameter as the ordinary calculations below. The two prescriptions already differ at order three.
+
 On $\mathbb R^2\times\mathbb C$, let the first oriented line run along $(s,0)$ at $z_1$ and the second along $(t\cos\theta,t\sin\theta)$ at $z_2$, with $0<\theta<\pi$ and $z=z_1-z_2\ne0$. We compute the vacuum-normalized crossing at these geometric spectral parameters in the flat gauge of Costello, Witten and Yamazaki. The Wilson couplings are the ordinary path-ordered exponentials. A finite line counterterm translating a spectral parameter would translate the formulas too. [Source, §§3.6, 4 and eq. (8.26)](https://arxiv.org/pdf/1709.09993)
 
 At cubic order, all six exchange chambers, both ordered two-vertex chambers and every remaining ordinary bulk topology have now been evaluated with their complete color operators. Their sum gives the ordinary path-ordered crossing. The determinant vertex instead fixes a quantum crossing under the Yang–Baxter and determinant-intertwiner assumptions. The two matrices have the same full trace but differ at cubic order by the nonzero, angle-independent term

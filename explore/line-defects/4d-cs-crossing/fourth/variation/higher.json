@@ -1,0 +1,153 @@
+{
+  "bulk_orbit_sizes": {
+    "1": [
+      3
+    ],
+    "2": [
+      180,
+      180
+    ]
+  },
+  "all_orbit_representatives": [
+    {
+      "assignments": 6,
+      "independent": 6,
+      "nonzero_wick_summands": 0
+    },
+    {
+      "assignments": 35,
+      "independent": 35,
+      "nonzero_wick_summands": 108
+    },
+    {
+      "assignments": 35,
+      "independent": 35,
+      "nonzero_wick_summands": 124
+    }
+  ],
+  "higher_loop_samples": {
+    "4": {
+      "assignments": 1,
+      "independent": 1,
+      "nonzero_wick_summands": 24,
+      "first_nontrivial_A": [
+        0,
+        5,
+        8,
+        10,
+        12
+      ]
+    },
+    "6": {
+      "assignments": 1,
+      "independent": 1,
+      "nonzero_wick_summands": 136,
+      "first_nontrivial_A": [
+        0,
+        5,
+        9,
+        12,
+        14,
+        16,
+        18
+      ]
+    }
+  },
+  "cocycles": {
+    "2": {
+      "input_pairs": 1,
+      "ordered_triples": 0,
+      "nullities_bracket_jordan_trace": [
+        1,
+        0,
+        0
+      ]
+    },
+    "4": {
+      "input_pairs": 3,
+      "ordered_triples": 3,
+      "nullities_bracket_jordan_trace": [
+        1,
+        0,
+        0
+      ]
+    },
+    "6": {
+      "input_pairs": 5,
+      "ordered_triples": 10,
+      "nullities_bracket_jordan_trace": [
+        1,
+        0,
+        0
+      ]
+    },
+    "8": {
+      "input_pairs": 7,
+      "ordered_triples": 21,
+      "nullities_bracket_jordan_trace": [
+        1,
+        0,
+        0
+      ]
+    },
+    "10": {
+      "input_pairs": 9,
+      "ordered_triples": 36,
+      "nullities_bracket_jordan_trace": [
+        1,
+        0,
+        0
+      ]
+    },
+    "12": {
+      "input_pairs": 11,
+      "ordered_triples": 55,
+      "nullities_bracket_jordan_trace": [
+        1,
+        0,
+        0
+      ]
+    },
+    "14": {
+      "input_pairs": 13,
+      "ordered_triples": 78,
+      "nullities_bracket_jordan_trace": [
+        1,
+        0,
+        0
+      ]
+    },
+    "16": {
+      "input_pairs": 15,
+      "ordered_triples": 105,
+      "nullities_bracket_jordan_trace": [
+        1,
+        0,
+        0
+      ]
+    },
+    "18": {
+      "input_pairs": 17,
+      "ordered_triples": 136,
+      "nullities_bracket_jordan_trace": [
+        1,
+        0,
+        0
+      ]
+    },
+    "20": {
+      "input_pairs": 19,
+      "ordered_triples": 171,
+      "nullities_bracket_jordan_trace": [
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "transport_through": 25,
+  "fifth_variation_P_I": [
+    "N**4*x**4/16 - N**4/256 - N**2*x**3/2 + 3*N**2*x**2/4 - N**2*x/3 + N**2/24 + 3*x**2/4 - 4*x/3 + 23/48 - x/(3*N**2) + 1/(6*N**2)",
+    "-N**3*x**4/16 + N**3*x**3/4 - N**3*x**2/4 + 9*N**3/256 + N*x**3/4 - N*x**2 + 13*N*x/12 - 31*N/96 - x**2/(4*N) + 5*x/(6*N) - 17/(48*N) + x/(12*N**3) - 1/(24*N**3)"
+  ]
+}

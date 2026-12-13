@@ -1,5 +1,7 @@
 # The quantum fundamental crossing from the determinant vertex
 
+**Subsequent result.** The [all-order quantum jet construction](fourth/variation/higher.md) and the [two bend identities](bending/README.md) now give the tensor ratio and the determinant product from the original ordered integrals. The calculation below is the earlier conditional comparison.
+
 **Continuation and scope.** This note computes the crossing of quantum lines subject to the Yang–Baxter equation and the determinant-intertwiner condition. It does not identify that matrix with the ordinary path-ordered exponential. The [subsequent original-graph calculation](individual-bulk/README.md) evaluates every ordinary cubic graph and finds the nonzero difference displayed below. The quantum line's derivative couplings, described in [CWY I, §§8.1–8.2.1](https://arxiv.org/pdf/1709.09993), have not been independently integrated here.
 
 Let $P$ exchange the two copies of $V=\mathbb C^N$, $N\ge2$, and let $I$ act identically on $V\otimes V$. The inverse trace pairing acts by $c=P-I/N$. We use the geometric separation $z$ and the oriented angle $\theta$ of the [straight-line calculation](README.md).

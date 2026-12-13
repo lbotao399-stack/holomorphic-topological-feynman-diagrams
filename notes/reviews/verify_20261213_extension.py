@@ -1212,6 +1212,32 @@ def verify_variation():
         if p.name!="variation" or ext!=".md"]
 
 
+def verify_bending():
+    base = ROOT/"explore/line-defects/4d-cs-crossing"
+    h = read(base/"fourth/variation/higher.json")
+    a = read(base/"bending/crossing.json")
+    heat = read(REV/"2026-12-13-bend-limits.json")
+    s = read(REV/"2026-12-13-bend-signs.json")
+    b = read(REV/"2026-12-13-bending-scalar.json")
+    require(h["transport_through"]==25 and set(map(int,h["cocycles"]))==set(range(2,21,2))
+            and h["bulk_orbit_sizes"]=={"1":[3],"2":[180,180]}
+            and set(h["higher_loop_samples"])=={"4","6"}, "Higher link calculations")
+    require([sum(t["subsets"] for t in heat[k]) for k in ("rounded","three")]==[1750,7382]
+            and sum(t["curved_UV"] for t in heat["rounded"])==72
+            and all(t["min_IR"]>=1 for v in heat.values() for t in v), "Bend sectors")
+    require(a["order"]==12 and a["return_coefficients_checked"]==52
+            and s["identity_coefficients"]==a["scalar"] and s["jet_orders"]==14
+            and s["matrix_units"]=={"2":16,"3":81,"4":256}
+            and b["degree_in_inverse_spectral_variable"]==b["rank_two_perpendicular_parity_checks"]==160
+            and b["crossing_graph_record_match"] and b["framed_graph_rows"]==5
+            and b["fifth_angular_channels"]==2 and set(a["perpendicular_P_I"])=={"5","6"},
+            "Bend identities and scalar")
+    return [base/"bending/README.md",base/"bending/crossing.json",base/"bending/crossing.py"] + [
+        p.with_suffix(ext) for p in (base/"fourth/variation/higher",REV/"2026-12-13-bend-limits",
+            REV/"2026-12-13-bend-signs",REV/"2026-12-13-bending-scalar")
+        for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1244,9 +1270,10 @@ def assessment():
     evidence += verify_angular_tables()
     evidence += verify_wagner_320()
     evidence += verify_variation()
+    evidence += verify_bending()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(23,32),
                   "B4": Fraction(1,16), "B2": Fraction(7,32), "A3": Fraction(1,4),
-                  "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(7,32)}
+                  "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(15,64)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
