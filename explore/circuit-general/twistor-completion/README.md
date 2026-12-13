@@ -12,17 +12,31 @@ that same rational routine.
 
 ## Historical coverage
 
-The [verified census](census.json) includes **466 of 555** historical
-values. All 85 series-parallel graphs, 159 tetrahedral graphs and 191
-four-spoke graphs are complete, as are 31 of 120 five-spoke graphs.
-The remaining 89 are excluded from this checkpoint. The 330 newly
-tabulated cases relative to the starting 136 account for 101,807,215
-integer coefficients of which 8,817,276 are nonzero.
+The [verified census](census.json) covers **555 of 555** original
+values. The [CSV](kernels.csv) lists the rational coefficients of
+$1,\zeta(3),\zeta(5),\zeta(7)$. The [full table](kernels.json)
+also gives the ordered edges, balanced sources and individual certificates.
 
-The [four-spoke verification](../../../notes/reviews/2026-12-13-w4-review.md)
-reintegrates all 186 nonzero cases, checks the other five zeros and
-reconstructs the last pair on independent positive grids. The earlier
-412-case replay below is a historical checkpoint.
+| Family | Previously known | Additional evaluations | Total |
+|---|---:|---:|---:|
+| Series-parallel | 85 | 0 | 85 |
+| Tetrahedron | 41 | 118 | 159 |
+| Four-spoke wheel | 6 | 185 | 191 |
+| Five-spoke wheel | 4 | 116 | 120 |
+| Total | 136 | 419 | 555 |
+
+The [sign certificates](separation.md) give 252 positive and 281
+negative integrals, with all 533 absolute values distinct. The other
+22 have zero density. The [independent review](../../../notes/reviews/2026-12-13-historical.md)
+derives both orders separately and certifies exactly 926,849,433
+nonsingular four-row coefficient matrices at the historical sources.
+
+Changing one balanced pair of entries on each of the 22 zero graphs
+makes [every value nonzero](generic/README.md). This separate source
+assignment gives [1,059,721,980 four-graph sets](generic/minors.md)
+spanning the entire four-period space, including at every fixed
+insertion order as the edge words vary. All 22 historical zeros
+remain zero in the original table.
 
 The [polynomial transfer theorem](transfer.md) reduces 161 of the 555
 period bounds with any number of original currents on the allowed support.
@@ -229,22 +243,40 @@ Each new case additionally records:
 - Up to 31 independent original scalar-period evaluations.
 - The exact rational coefficients of the final zeta channels.
 
-## Complete mathematical replay checkpoint
+## Complete mathematical replay
 
-The independent read-only runner [`replay_all.py`](replay_all.py) re-evaluates
-every original rational-fibre, density, modular and complete scalar-period
-check and compares the entire case receipt. Its [412-value publication
-checkpoint](replay_checkpoint_412.json) contains 261 of the required 419 new case
-replays, covering 79,082,204 coefficient slots.
-The replay receipt was captured before the immutable case files were selected.
-All 58 implementation/input hashes and every selected
-case/archive hash were verified again after the full frozen census audit.
-The receipt explicitly has `complete: false`; the ongoing full replay and
-the 555-value census are not yet complete. No score increment is assigned.
-The earlier [350-value replay checkpoint](replay_checkpoint_350.json) is
-retained as recovery history.
+For the 419 additions the [read-only replay](replay_all.py) checks the
+archived polynomials, rational fibres, original densities and the
+scalar contractions. Three workers ran the case checks. After matching
+their implementation and input hashes, the merged [receipt](full_replay.json)
+passed a second validation of all hashes and coverage. All 419 case
+receipts agreed, including 136,306,463 integer slots
+and 12,694,037 nonzero scalar terms. The replay reads
+the reconstructed integers and does not rerun the modular interpolation.
 
-## Replay
+An [independent scalar implementation](../../../notes/reviews/verify_20261213_scalar.py)
+also reconstructs the original sources and chains, decodes the
+reciprocal support by vertex partitions, integrates all nonzero terms
+and checks all four rational coefficients.
+[Scalar receipt](../../../notes/reviews/2026-12-13-scalar.json).
+The [four-spoke verification](../../../notes/reviews/2026-12-13-w4-review.md)
+additionally covers the earlier four-spoke values and two independent
+grid reconstructions. The [350](replay_checkpoint_350.json) and
+[412](replay_checkpoint_412.json) checkpoints document earlier partial runs.
+
+Run the following from the repository root. The first command replays
+all 419 additions serially.
+
+~~~sh
+python explore/circuit-general/twistor-completion/replay_all.py
+python explore/circuit-general/twistor-completion/census.py
+python explore/circuit-general/twistor-completion/table.py
+python explore/circuit-general/twistor-completion/separation.py
+python notes/reviews/verify_20261213_scalar.py | diff - notes/reviews/2026-12-13-scalar.json
+python notes/reviews/verify_20261213_historical.py
+~~~
+
+## Reconstruction and controls
 
 Run from the repository root with Python, NumPy, SymPy, NetworkX,
 `python-flint` and a C++17 compiler. The accelerated implementation additionally
@@ -261,8 +293,15 @@ python explore/circuit-general/twistor-completion/denominator_controls.py
 python explore/circuit-general/twistor-completion/complete.py --family K4
 ```
 
-The last command checks every archived entry of the requested family. To
-reconstruct every remaining entry, retaining checked prime checkpoints:
+The last command checks every archived entry of the requested family.
+The [geometric interpolation driver](complete_geometric.py) fills
+missing cases in a working copy and skips completed files.
+
+~~~sh
+python explore/circuit-general/twistor-completion/complete_geometric.py --family all --threads 5
+~~~
+
+The following alternative also retains checked prime checkpoints.
 
 ```bash
 python explore/circuit-general/twistor-completion/complete.py --family all --recompute --resume --threads 6 --total-degree-denominator

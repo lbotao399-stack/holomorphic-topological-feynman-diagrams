@@ -273,7 +273,7 @@ For the remaining eleven fixed-source kernels, [two original resistance integrat
 - The graphical engine takes 130–210 s per Z5 orbit at q=7, i.e. about 9·10⁴ orbits × 170 s ≈ 4·10³ h for graph 49.
 
 ### 4.2 D=3, n=5
-The [complete SP twistor integration](../five-loop-twistor-sp/README.md) and [18 non-SP fixed-source zeros](source_rank/README.md) bring the twistor total to 103/555. The table and timings below describe the original run.
+The [complete SP twistor integration](../five-loop-twistor-sp/README.md) and [18 non-SP fixed-source zeros](source_rank/README.md) brought the early twistor total to 103/555. The [complete evaluation](../twistor-completion/README.md) now gives all 555 values at the original sources, including 22 exact zeros. The table and timings below describe the original run.
 - **SP graphs** (`htk.kernel_exact`; sources in [−3,3]³, seed 1000·idx+7): bulk3 3/3 (e.g. 1/75600000, −1419857/2419200000, 1/774144); twistor 77/85 exact (4 of them zero), 0.1–18 s each. 8 hit the 300 s limit: tree #31, 33, 44, 46, 47, 48 and unicyclic #120, 121 [chk `d3_sp_*.jsonl`]. Period field Q [src htk spred].
 - **Non-SP:** [open]. The whole-graph lower set has 4,855,374,080 points (compare 8,209,410 at D=2, n=5 and 4,384,432 at D=3, n=4) [chk]. The skeleton-level numerator would need 1,829,850 points for 10 core edges and 34,219,650 for 12. The assembly route (`assembly/numerator.py`) also interpolates the whole graph.
 - **q=8 periods available:** K4, W4, W5 (wheel), prism/K33 (`assembly/tables`), K5−e (dual prism), V8_0 (2-sum). This covers all 470 non-SP twistor graphs and 66 non-SP bulk3 graphs. V8_1–V8_4 at q=8 [open]; 341 bulk3 graphs need them.
@@ -298,5 +298,5 @@ The [complete SP twistor integration](../five-loop-twistor-sp/README.md) and [18
 - Five-loop tables at q ≥ 6 (q ≥ 5 for V7/V8): too large in exact Python.
 - Relations alone leave 2 free q=3 parameters for Z5; the q=2 literature value fixes one, and the q=4 V7_3, V8_2, V8_4 levels fix the other [chk].
 - `rec5` recursion without a table is insufficient.
-- D=2: the eleven graphs listed in §4.1. D=3: 452 fixed-source twistor kernels, 318 supported-source bulk3 bare polynomials and 341 bulk3 first-current tensors are open. [Bulk3 progress](../five-loop-prism-currents/README.md)
+- D=2: the eleven graphs listed in §4.1. The [historical twistor table](../twistor-completion/kernels.csv) is complete. The [bulk3 star calculation](../bulk3-star/README.md) leaves 299 supported-source bare polynomials and 330 first-current tensors open. [Bulk3 progress](../five-loop-prism-currents/README.md)
 - Timings: Z5 q=3..4 joint 494 s; non-planar q=3..4 765 s; K33+e q=5 273 s; Z5 q=5 308 s; V q=4 951 s; peak memory ≤ 1.6 GB.

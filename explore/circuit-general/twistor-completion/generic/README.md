@@ -98,6 +98,12 @@ The multiplier is a nonzero integer. These two edges per graph already
 give the lower inclusion. The transfer bound gives the upper inclusion
 for all original edges, with repetitions allowed.
 
+## All original rows
+
+Keeping the other 533 source assignments fixed gives a single
+555-row table in which [every square minor allowed by the support
+is nonzero](minors.md). The original historical table is unchanged.
+
 ## Verification
 
 The [series-parallel calculation](sp_witnesses.py) reuses the original
