@@ -1,0 +1,51 @@
+{
+  "graphs": {
+    "59": {
+      "scalar_requests": 433,
+      "auxiliary_dimensions": {
+        "4": 423,
+        "2": 10
+      },
+      "positive_terms": 31219,
+      "distinct_integrands": 19684
+    },
+    "286": {
+      "scalar_requests": 640,
+      "auxiliary_dimensions": {
+        "4": 640
+      },
+      "positive_terms": 3289,
+      "distinct_integrands": 2055
+    },
+    "383": {
+      "scalar_requests": 405,
+      "auxiliary_dimensions": {
+        "4": 405
+      },
+      "positive_terms": 2141,
+      "distinct_integrands": 1575
+    }
+  },
+  "independent_side_moments": 255,
+  "rational_primitive_derivatives": 16,
+  "ordinary_controls": 712,
+  "singularities": {
+    "nonzero_minors": 50,
+    "one_star_factors": [
+      "x",
+      "x + 1",
+      "x + y",
+      "x - 1",
+      "x - y",
+      "x**2 + 1",
+      "x*y + 1",
+      "x*y - 1",
+      "y",
+      "y + 1",
+      "y - 1",
+      "y**2 + 1"
+    ],
+    "letter_pairs": 36,
+    "two_star_minors": 21
+  }
+}

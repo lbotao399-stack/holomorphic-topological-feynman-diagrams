@@ -11,6 +11,10 @@ integrates the first three original bare six-loop contacts at arbitrary
 balanced sources. It also evaluates every finite original holomorphic
 current word on those three graphs. The [tetrahedral calculation](k4/README.md)
 does the same for all twelve contacts with four terminal vertices.
+The [six-vertex calculation](six-core/README.md) integrates 44
+further original contacts in two channels. For the nine others
+it gives exact rational series and proves noncancellation of their
+combined colour polynomial.
 
 The [complete six-loop census](census/README.md) contains 4,420 graphs.
 Of these, 47 have identically zero color. A further two cancel under
@@ -22,11 +26,14 @@ leaves $42{,}139-40=42{,}099$ source representatives. The
 [parallel-pair identity](bubbles/README.md) expresses 196 of the
 remaining graphs through others in the sum. The
 [updated detector](k4/verified.json) requires
-**41,410 integrals on 4,160 graphs**. The [current formula](bubbles/words.md)
+**41,410 integrals on 4,160 graphs** at that stage. Adding the
+[44 single-arm graphs](six-core/assembly.json) leaves **41,246
+integrals on 4,138 graphs** pending finite evaluation. Eight of
+these on three graphs have the [mixed series](six-core/two_series.md). The [current formula](bubbles/words.md)
 also applies to words on all internal edges of the pair.
 The full sixth-order coefficient remains open.
 
-The following table gives the complete sum so far, divided by
+The following table gives the sum through the tetrahedral graphs, divided by
 \(64(\epsilon\pi\nu)^3\), where 64 is the differential of the
 unscaled sixth-order cubic on this input.
 
@@ -42,7 +49,10 @@ unexpanded coupling channels, four separate core totals and source
 hashes. The [tetrahedral replay](k4/verify_assembly.py) adds the new
 [physical terms](k4/assembly.json) and independently reconstructs
 the whole table from the lower orders and original graph results.
-No remaining bare scalar is assigned a value.
+The [new finite channels](six-core/assembly.json) add the single-arm
+terms to this table. At power $j$ the two-arm addition in the same
+normalization is $D_j/(64\pi)$ in the notation of the
+[physical inequality](six-core/two.md#a-signed-physical-inequality).
 
 ## Earlier checkpoint through the three series-parallel four-loop graphs
 

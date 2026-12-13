@@ -1,0 +1,56 @@
+{
+  "weights": [
+    57,
+    -576,
+    64512,
+    -266240
+  ],
+  "cases": [
+    {
+      "base": 59,
+      "monomials": 1228,
+      "average_over": 4,
+      "transfer": "-c*f*i + c*g*h + d*e*f + d*e*g + d*e*h + d*e*i + d*f*g + d*g*h + e*f*h + e*g*h + f*g*h",
+      "positive": "263*a^2*b^2*c*f + 263*a^2*b^2*c*g + 263*a^2*b^2*c*h + 263*a^2*b^2*c*i + 263*a^2*b^2*d*f + 263*a^2*b^2*d*g + 263*a^2*b^2*d*h + 263*a^2*b^2*d*i + 263*a^2*b^2*e*f + 263*a^2*b^2*e*g + 263*a^2*b^2*e*h + 263*a^2*b^2*e*i + 263*a^2*b^2*f*g + 263*a^2*b^2*f*h + 263*a^2*b^2*f*i + 315*a^2*b*c*e*f + 315*a^2*b*c*e*g + 315*a^2*b*c*e*h + 315*a^2*b*c*e*i + 315*a^2*b*c*f*g + 315*a^2*b*c*h*i + 315*a^2*b*d*f*i + 315*a^2*b*d*h*i + 315*a^2*b*e*h*i + 315*a^2*b*f*h*i + 630*a^2*c*e*h*i + 315*a*b^2*c*d*f + 315*a*b^2*c*d*g + 315*a*b^2*c*d*h + 315*a*b^2*c*d*i + 315*a*b^2*c*f*h + 315*a*b^2*c*g*i + 315*a*b^2*d*g*i + 315*a*b^2*e*f*i + 315*a*b^2*e*g*i + 315*a*b^2*f*g*i + 630*b^2*c*d*g*i",
+      "histogram": {
+        "263": 15,
+        "315": 20,
+        "630": 2
+      },
+      "factor": "16/175",
+      "min_transfer": "206/27",
+      "lower_bound": "8137103/3926667756324803051520"
+    },
+    {
+      "base": 286,
+      "monomials": 827,
+      "average_over": 2,
+      "transfer": "c*e*f + c*e*g + c*f*g + c*f*h + c*f*i - d*e*i + f*h*i",
+      "positive": "263*a^2*b^2*c*e + 263*a^2*b^2*c*g + 263*a^2*b^2*c*h + 263*a^2*b^2*c*i + 263*a^2*b^2*d*e + 263*a^2*b^2*d*g + 263*a^2*b^2*d*h + 263*a^2*b^2*d*i + 263*a^2*b^2*e*f + 263*a^2*b^2*e*g + 263*a^2*b^2*e*i + 263*a^2*b^2*f*g + 263*a^2*b^2*f*h + 263*a^2*b^2*f*i + 263*a^2*b^2*g*h + 263*a^2*b^2*h*i + 315*a^2*b*c*e*h + 315*a^2*b*c*e*i + 315*a^2*b*d*e*f + 315*a^2*b*d*e*g + 315*a^2*b*d*e*h + 315*a^2*b*d*f*g + 315*a^2*b*d*f*h + 315*a^2*b*d*f*i + 630*a^2*b*d*g*h + 315*a^2*b*e*f*h + 315*a^2*b*e*g*h + 315*a^2*b*e*h*i + 315*a^2*b*f*g*h + 630*a^2*d*e*f*h + 630*a^2*d*e*g*h + 630*a^2*d*f*g*h + 315*a*b^2*c*d*e + 315*a*b^2*c*d*g + 315*a*b^2*c*d*h + 315*a*b^2*c*d*i + 315*a*b^2*c*g*h + 315*a*b^2*c*g*i + 630*a*b^2*d*g*h + 315*a*b^2*d*g*i + 315*a*b^2*d*h*i + 315*a*b^2*e*f*i + 315*a*b^2*e*g*i + 315*a*b^2*f*g*i + 315*a*b^2*g*h*i + 630*b^2*c*d*g*h + 630*b^2*c*d*g*i + 630*b^2*d*g*h*i",
+      "histogram": {
+        "263": 16,
+        "315": 24,
+        "630": 8
+      },
+      "factor": "32/175",
+      "min_transfer": "98/27",
+      "lower_bound": "720643/525893003079214694400"
+    },
+    {
+      "base": 383,
+      "monomials": 1129,
+      "average_over": 4,
+      "transfer": "c*e*g + c*e*h + c*e*i + c*f*i + c*g*i + c*h*i + d*e*h + e*g*h + e*h*i + g*h*i",
+      "positive": "263*a^2*b^2*c*e + 263*a^2*b^2*c*f + 263*a^2*b^2*c*g + 263*a^2*b^2*c*h + 263*a^2*b^2*d*e + 263*a^2*b^2*d*f + 263*a^2*b^2*d*g + 263*a^2*b^2*d*h + 263*a^2*b^2*e*g + 263*a^2*b^2*e*i + 263*a^2*b^2*f*g + 263*a^2*b^2*f*i + 263*a^2*b^2*g*h + 263*a^2*b^2*g*i + 263*a^2*b^2*h*i + 315*a^2*b*c*e*f + 315*a^2*b*d*e*f + 315*a^2*b*d*e*g + 315*a^2*b*d*e*i + 630*a^2*b*d*f*g + 315*a^2*b*d*f*i + 315*a^2*b*d*g*i + 315*a^2*b*d*h*i + 315*a^2*b*e*f*g + 315*a^2*b*e*f*i + 315*a^2*b*f*g*i + 630*a^2*d*e*f*g + 630*a^2*d*e*f*i + 630*a^2*d*f*g*i + 315*a*b^2*c*d*e + 315*a*b^2*c*d*f + 315*a*b^2*c*d*g + 315*a*b^2*c*d*h + 315*a*b^2*c*f*g + 315*a*b^2*c*f*h + 630*a*b^2*d*f*g + 315*a*b^2*d*f*h + 315*a*b^2*d*g*h + 315*a*b^2*f*g*h + 315*a*b^2*f*h*i + 630*b^2*c*d*f*g + 630*b^2*c*d*f*h + 630*b^2*d*f*g*h",
+      "histogram": {
+        "263": 15,
+        "315": 20,
+        "630": 8
+      },
+      "factor": "1984/33075",
+      "min_transfer": "10",
+      "lower_bound": "157945/50901248693099298816"
+    }
+  ],
+  "lower_bound": "2698734427/412300114414104320409600"
+}

@@ -483,6 +483,63 @@ def verify_minimal():
         REV / ("2026-12-13-"+n+suffix) for n in ("transverse","closed-stokes") for suffix in (".py",".md")]
 
 
+def verify_six_vertex():
+    base = ROOT / "explore/five-d-cs-costello/order-six/six-core"
+    files = [base / (n+".json") for n in ("classification","single","single_mixed","single_currents",
+                                        "two","two_sign","two_series","mixed","assembly")]
+    files += [REV / ("2026-12-13-"+n+".json") for n in ("single-arm","two-arm","two-series","mixed")]
+    files.append(base.parent / "k4/verified.json")
+    census,same,separate,lift,powers,sign,series,mixed,assembly,sr,tr,hr,mr,prior = map(read,files)
+    require((census["graphs"],census["before"],census["after"],census["after_graphs"])==(53,247,172,25)
+            and assembly["assignments"]==1272 and assembly["surviving"]==dict(single=164,double=8)
+            and sum(assembly["signed_automorphisms"].values())==4032,"Six-vertex inputs")
+    data = same | separate
+    require(len(same)==6 and len(separate)==38 and sorted(map(int,data))==list(range(11,55))
+            and sum(sr["controls"].values())==5723 and list(k for k,v in data.items() if not v["polynomial"])==["54"]
+            and lift==dict(trees=3372,incidence=47208,cycle_voltages=176,
+                           subset_inequalities=1719720,original_currents=5016), "Nested-arm checks")
+    for key,record in data.items():
+        other = sr["graphs"][key]
+        require(len(record["values"])==24 and len(record["grounded"])==3
+                and all(x["sign"]==other["sign"] for x in record["grounded"])
+                and other["terms"]==record["terms"] and other["unique"]==record["scalar_powers"]
+                and other["coefficients"]==2*len(record["polynomial"]), "Single arm "+key)
+    require(sum(r["terms"] for r in data.values())==2*651210 and
+            sr["channels"]==assembly["single_before_divisor"],"Single-arm colour sum")
+    previous = prior["checkpoint"]["known_detector_divided_by_64_epsilon_pi_nu_cubed"]
+    require(assembly["finite_channels"]==
+            {k:[str(Fraction(a)+Fraction(b)/64) for a,b in zip(previous[k],v,strict=True)]
+             for k,v in sr["channels"].items()} and assembly["full_i6_computed"] is False
+            and assembly["pending_finite_evaluations"]==dict(graphs=4138,representatives=41246)
+            and assembly["outside_six_vertex_formulas"]==dict(graphs=4135,representatives=41238),
+            "Six-vertex finite channels")
+    require(sign["weights"]==[57,-576,64512,-266240]
+            and sum(Fraction(r["lower_bound"]) for r in sign["cases"])==Fraction(sign["lower_bound"])>0
+            and sum(Fraction(r["lower_bound_over_10_to_10"],10**10) for r in tr["groups"].values())
+            ==Fraction(tr["lower_bound"])==Fraction(83891,1250000000)>Fraction(1,15000),
+            "Nonzero combined physical polynomial")
+    for row,n in zip(sign["cases"],(433,640,405),strict=True):
+        k = str(row["base"])
+        review, case, hull = tr["groups"][k], powers[k], hr["bases"][k]
+        require(n==len(case["rows"])==review["orbits"]==series[k]["powers"]==hull["powers"]
+                ==mixed["graphs"][k]["scalar_requests"]==mr[k]["active_rows"]
+                and review["raw_powers"]==case["raw_powers"] and review["raw_margin"]==case["raw_twice_min_margin"]==1
+                and review["content"]==row["factor"] and review["positive_terms"]==sum(row["histogram"].values())
+                and review["weighted_terms"]==row["monomials"] and case["rank"]==2
+                and hull["first_two_sha256"]==series[k]["sha256"]
+                and hull["first_three_moments"][:2]==series[k]["first"],"Two-arm checks "+k)
+    require(hr["series"]["polynomial_coefficients"]==861 and Fraction(hr["series"]["tail_512"])<Fraction(1,2**113)
+            and mixed["independent_side_moments"]==255 and mixed["ordinary_controls"]==712
+            and mr["59"]["single_active_rows_zero_based"]==list(range(119,129))
+            and mr["single_star"]["moving_factors"]==mixed["singularities"]["one_star_factors"],
+            "Mixed scalar checks")
+    files += [base / (n+".md") for n in ("README","classification","single","two","two_series","mixed")]
+    files += [base / (n+".py") for n in ("classify","assembly","single","single_base","single_chart",
+             "single_mixed","single_mixed_base","single_currents","single_sign","two","two_sign","two_series","mixed")]
+    return files + [REV / ("2026-12-13-"+n+suffix) for n in
+                    ("single-arm","two-arm","two-series","mixed") for suffix in (".py",".md")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -495,8 +552,9 @@ def assessment():
     evidence += verify_span() + verify_six_d() + verify_tetrahedra() + verify_ten_d()
     evidence += verify_towers() + verify_bulk_angular()
     evidence += verify_continuations() + verify_exchange() + verify_minimal()
+    evidence += verify_six_vertex()
     increments = {"B1": Fraction(1,4), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
-                  "B4": Fraction(1,16), "B2": Fraction(1,32), "A3": Fraction(1,16),
+                  "B4": Fraction(1,16), "B2": Fraction(3,32), "A3": Fraction(1,16),
                   "B5": Fraction(3,16)}
     for row, increment in increments.items():
         scores[row] += increment
