@@ -84,7 +84,7 @@ def save(path, data):
     tmp.replace(path)
 
 
-def checkpoint(source, archive, number):
+def checkpoint(source, archive, number, cascade=False):
     row, rec = json.loads(source.read_text())
     index = row["index"]
     check(row["scalar_sha256"] == digest(rec), "Source digest")
@@ -100,17 +100,24 @@ def checkpoint(source, archive, number):
         pair=chart[2:],
         denominator=rec["denominator"],
     )
-    targets = blocks.reduce(seeds(rec, chart), proof)
+    if cascade or len(rec["core_edges"]) == 12:
+        from cascade import batches
+
+        targets = batches(seeds(rec, chart), proof)
+    else:
+        targets = blocks.reduce(seeds(rec, chart), proof).items()
     handle = archive / f"{index}.terms.jsonl"
     tmp = handle.with_suffix(".tmp")
     code = sha256()
     with tmp.open("wb") as out:
-        for key, w in targets.items():
+        count = 0
+        for key, w in targets:
+            count += 1
             raw = (json.dumps([*key, str(w)], separators=(",", ":")) + "\n").encode()
             out.write(raw)
             code.update(raw)
     tmp.replace(handle)
-    proof.update(terminal_terms=len(targets), terminal_sha256=code.hexdigest())
+    proof.update(terminal_terms=count, terminal_sha256=code.hexdigest())
     save(archive / f"{index}.reduced.json", proof)
     return proof
 
@@ -145,18 +152,23 @@ def prepare(proof, archive):
     return proof
 
 
-def path(proof, archive):
+def path(proof, archive, fast=False):
     index = proof["index"]
     pairs = json.loads((archive / f"{index}.path.json").read_text())
     check(digest(pairs) == proof["endpoint_sha256"], "Endpoint digest")
     weights = {(h, tuple(a), tuple(b)): Q(c) for h, a, b, c in pairs}
     check(len(weights) == len(pairs), "Repeated pair")
     details = {}
-    plane = endpoint_ext.plane(weights, details)
+    if fast:
+        import symmetric
+
+        plane = endpoint_ext.plane(weights, details, aggregate=symmetric.plane)
+    else:
+        plane = endpoint_ext.plane(weights, details)
     return plane, details
 
 
-def finish(proof, archive, plane, details):
+def finish(proof, archive, plane, details, use_summed=False):
     index = proof["index"]
     products = json.loads((archive / f"{index}.products.json").read_text())
     check(digest(sorted(products)) == proof["products_sha256"], "Product digest")
@@ -168,7 +180,12 @@ def finish(proof, archive, plane, details):
     plane = products + plane
     save(archive / f"{index}.plane.json", plane)
     receipt = {}
-    value = integrate(plane, tangent=True, receipt=receipt)
+    if use_summed or "cascade" in proof:
+        from summed import evaluate
+
+        value = evaluate(plane, receipt)
+    else:
+        value = integrate(plane, tangent=True, receipt=receipt)
     check(receipt["diagonal_terms"] == 0, "Residual diagonal")
     answer = Counter({k: Q(v) for k, v in value.items()})
     answer.update({k: Q(v) for k, v in proof["two_point"].items()})
@@ -207,6 +224,21 @@ def main():
         choices=("reduced", "prepared"),
         help="Use an existing intermediate, checking its digest",
     )
+    p.add_argument(
+        "--cascade",
+        action="store_true",
+        help="Use the three-pass reduction on 11 edges as well (automatic on 12 edges)",
+    )
+    p.add_argument(
+        "--summed",
+        action="store_true",
+        help="Collect rational poles over a common denominator (automatic with the cascade)",
+    )
+    p.add_argument(
+        "--fast",
+        action="store_true",
+        help="Multiply in squared distances and use the common-denominator collector",
+    )
     args = p.parse_args()
     arc = args.archive or args.scalar.parent
     arc.mkdir(parents=True, exist_ok=True)
@@ -223,7 +255,7 @@ def main():
         )
         del row, rec
     else:
-        proof = checkpoint(args.scalar, arc, args.placement)
+        proof = checkpoint(args.scalar, arc, args.placement, args.cascade)
     print(
         "Reduced", proof["index"], proof["terminal_terms"], file=sys.stderr, flush=True
     )
@@ -236,7 +268,12 @@ def main():
     print("Prepared", proof["index"], proof["sectors"], file=sys.stderr, flush=True)
     if args.stop == "prepared":
         return
-    proof = finish(proof, arc, *path(proof, arc))
+    proof = finish(
+        proof,
+        arc,
+        *path(proof, arc, fast=args.fast),
+        use_summed=args.summed or args.fast,
+    )
     print(json.dumps(proof, sort_keys=True, indent=1))
 
 

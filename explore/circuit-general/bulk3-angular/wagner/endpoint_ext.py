@@ -172,7 +172,7 @@ def contact_rows(contacts):
     return list(m.rows(total * Q(-1, factorial(14)), (14, 14, 12)))
 
 
-def plane(weights, proof, reverse=False):
+def plane(weights, proof, reverse=False, *, aggregate=prior.plane):
     """Input values contain all original Gamma numerators and rational denominator.
 
     No Gamma(8) divisor is included. It cancels with the angular measure.
@@ -267,7 +267,7 @@ def plane(weights, proof, reverse=False):
     if not result:
         proof["groups"] = {}
         return extra
-    rows = prior.plane(result, 1, proof)
+    rows = aggregate(result, 1, proof)
     if not extra:
         return rows
     out = Counter()

@@ -1238,6 +1238,32 @@ def verify_bending():
         for ext in (".md",".py",".json")]
 
 
+def verify_double_stars():
+    base = ROOT/"explore/circuit-general/bulk3-angular/wagner"
+    larger = read(REV/"2026-12-13-wagner-cascade.json")
+    smaller = read(REV/"2026-12-13-double-star.json")
+    targets = {a["index"]:a for a in smaller["rows"]+[larger["row"]]}
+    require(larger["spectator"]["equations"]==286 and larger["spectator"]["least_margin"]>0
+            and len(larger["master"]["fourier"]["relations"])==8, "Fourier and spectator checks")
+    for i,terms,pairs in ((253,775882,333252),(261,57794,17180),(337,2212626,508540)):
+        a,b = read(base/f"{i}.json"),targets[i]
+        stream = larger["stream"] if i==337 else b["terminal_sha256"]
+        require(a["index"]==i and a["terminal_sha256"]==stream
+                and a["terminal_terms"]==terms==b["terminals"]["terms"]
+                and a["scalar_sha256"]==b["original"]["digest"]
+                and a["endpoint_terms"]==pairs==b["terminals"]["pairs"]
+                and a["sectors"]==b["terminals"]["counts"] and b["terminals"]["triple_margin"]>0
+                and a["channels"]==b["channels"], "Two-star integration")
+        if i==337:
+            require([r["residual"] for r in a["cascade"]]==[65,6,0],"Lowering sequence")
+        else:
+            require(b["symmetry"]["fixed_source"]=={253:9,261:10}[i], "Source involution")
+    return [base/s for s in ("253.json","261.json","337.json","pair.md","cascade.py","cascade.md",
+            "spectator_test.py","spectator_test.json","summed.py","symmetric.md","symmetric.py")] + [
+            REV/("2026-12-13-"+name+ext) for name in ("double-star","wagner-cascade")
+            for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1271,6 +1297,7 @@ def assessment():
     evidence += verify_wagner_320()
     evidence += verify_variation()
     evidence += verify_bending()
+    evidence += verify_double_stars()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(23,32),
                   "B4": Fraction(1,16), "B2": Fraction(7,32), "A3": Fraction(1,4),
                   "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(15,64)}

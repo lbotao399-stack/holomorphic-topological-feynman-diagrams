@@ -21,6 +21,13 @@ choice of pivots need not work for arbitrary powers or current words.
 [Terminal integrals](terminal.py) · [Endpoint proof](endpoint_ext.md) ·
 [Assembly](calculate.py) · [Independent checks](../../../../notes/reviews/2026-12-13-wagner-bare.md)
 
+The [second calculation](cascade.md) evaluates the 12-edge chart
+at index [337](337.json) with an additional divergence in the
+isolated variable. Both charts admit [optional multiplication in
+squared distances](symmetric.md) via `--fast`.
+
+The same method with a different integration graph determines [253 and 261](pair.md), including an all-order reflection identity on the original currents.
+
 ## Position integral and four anchors
 
 Start with the [signed current minor and resistance changes](../README.md).
