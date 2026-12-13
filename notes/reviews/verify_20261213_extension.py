@@ -759,6 +759,43 @@ def verify_high_four():
                   ("high-four","lifts","four-periods","primitive","all-supports") for ext in ("md","py","json")]
 
 
+def verify_square_chains():
+    base = ROOT/"explore/five-d-cs-costello/order-six/diamonds/chain"
+    inputs = ("verified","arms","split","sharp","count","filtration")
+    short,arms,split,sharp,counts,filt = [read(base/(s+".json")) for s in inputs]
+    independent = read(REV/"2026-12-13-diamond-chain.json")
+    probe = read(REV/"2026-12-13-chain-rank.json")
+    require([r["s"] for r in short["cases"]]==list(range(2,9)) and len(independent["words"])==5
+            and len(independent["signed_densities"])==4 and independent["distinct_signed_square_sums"]==436,
+            "Chain signs and integrated words")
+    for row in short["cases"][:2]:
+        other=independent["integrals"][str(row["s"])]
+        require(row["tree_count"]==other["trees"] and row["current_entries"]==3*len(other["first"]),
+                "Chain tree count or currents")
+    require(arms["ordered_cases"]==60 and len(split["cases"])==14 and sharp["square_powers"]==64
+            and sharp["oriented_cases"]==probe["cases"]==180 and probe["terminals"]==2360
+            and probe["ranks"]=={str(i):36 for i in range(2,7)}
+            and sum(probe["squares"].values())==72 and len(sharp["transfer_cross_checks"])==4,
+            "Sharp chain ranks")
+    require(sum(row["all"] for row in filt["checks"])==1914
+            and sum(row["c_zero"] for row in filt["checks"])==776
+            and probe["filtration"]["scalar_settings"]==5074
+            and all((x["shifts"],x["all"],x["all"]-x["nonzero_pi"])==
+                    (y["masks"],y["cases"],y["vanishing"])
+                    for x,y in zip(filt["checks"],probe["filtration"]["counts"],strict=True)),
+            "Shifted square filtration")
+    require(len(counts)==10 and counts[1]["original_indices"]==[6,10,55,56,57,58,418,422],
+            "Chains at sixth order")
+    for H,row in enumerate(counts,1):
+        L=2*H+2
+        require(row["loops"]==L and row["graphs"]==2*H*H==sum(row["by_automorphism_order"].values())
+                and row["by_dimension"]=={str(s+1):2+4*(H-s) for s in range(1,H+1)}
+                and row["subsets"]==2*H*H*(2**(2*L+2)-2*L-3), "Chain count")
+    return [p for p in sorted(base.iterdir()) if p.suffix in (".md",".py",".json")]+[
+            REV/("2026-12-13-"+s+"."+ext) for s in ("diamond-chain","chain-rank")
+            for ext in ("md","py","json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -778,8 +815,9 @@ def assessment():
     evidence += verify_quantum_brane()
     evidence += verify_diamonds()
     evidence += verify_high_four()
+    evidence += verify_square_chains()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
-                  "B4": Fraction(1,16), "B2": Fraction(5,32), "A3": Fraction(1,8),
+                  "B4": Fraction(1,16), "B2": Fraction(5,32), "A3": Fraction(1,4),
                   "B5": Fraction(1,4), "B6": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
