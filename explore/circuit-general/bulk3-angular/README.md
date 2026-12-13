@@ -42,8 +42,13 @@ every ordered direction list in the unit frame. The
 [other 139 graphs](residual.md) admit a separate all-order
 reduction with alternating sums of weight at most ten. These
 bounds use the original source support. After counting the four
-new bare polynomials and this one tensor, the explicit tables
-have 115 of 410 bare and 92 of 410 first-current entries.
+new bare polynomials and both tensors, including
+[all 48 entries on graph 286](direct_286.md), the explicit tables
+have 115 of 410 bare and 93 of 410 first-current entries. The four
+graphs attain the five-generator span for every nonsingular rational
+source frame. The [second review](../../../notes/reviews/2026-12-13-cube-currents.md)
+gives the ranks for each direction and the single-edge construction
+when the frame is allowed to vary.
 The [independent review](../../../notes/reviews/2026-12-13-bulk3-angular.md)
 checks the sign, the cubatures on the original graphs and the
 separate Euler integrations.

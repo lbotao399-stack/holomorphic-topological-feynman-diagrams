@@ -136,9 +136,11 @@ Sub-blob colours for so8 (Sym parts) [chk theta_sym.log]:
 - box: −3(tr x^2)^2; θ(1,3,3): 9(tr x^2)^2; θ(2,2,3): 0; tree: 0.
 - In formal gl(t): W_θ(1,3,3) = −t·W_box.
 
-Consequences:
-- KS-exchange graphs with only bilinear couplings (eq. 17) give only (tr x^2)^2 for so8 [drv].
-- Couplings with three or more open fields (eqs. 16, 19) can give single traces [src]. Their three-loop contribution, and the cancellation of the remainder −T_1/1440, are [open].
+In the flat type-I prescription, the [integrated exchange calculation](ks-exchange/README.md)
+excludes higher-valence interactions on these four open inputs by degree.
+After calibrating the propagator and disk product at one loop, the
+pure contribution, the one-closed-edge thetas and the two-closed-edge
+boxes give $(1-13+12)/960=0$ in the stated units [chk].
 
 **(d) gl(N|N).** The genuine class receives
 $$\omega_3\supset\frac{\Delta^3\prod_i\mathrm{str}\,x_i}{368640\,\pi^9}\quad[\mathrm{chk\ table\_n3.log}]$$
@@ -170,8 +172,7 @@ The orientation rule of anomaly-structure (c3) agrees with the nilpotency-fixed 
 ## 9. Not done / failed
 
 - The pure gauge insertion is complete for arbitrary metric Lie algebras. Closed-field exchanges still enter the coupled theory. [Universal Jacobi reduction and exceptional quartics](q2-insertion/README.md#universal-color-identity)
-- Three-loop KS-exchange graphs; the full class of the GS-cancelled theories [open].
-- Secondary targets (KS on C^3, twistor type I) were not attempted.
+- The four-open type-I exchange at string order three on the flat threefold is complete. General closed and descendant insertions, the full coupled class and twistor type I remain open.
 - so(N) with N ≥ 10 and the so8, prism-core and K33-core four-loop alternations were stopped: the int64 einsum takes about 4 s per contraction. The all-rank three-loop orthogonal contraction is now available in the [nine-graph replay](q2-insertion/orthogonal.json).
 - One WebFetch of arXiv:2110.15257 returned a PDF binary, saved automatically by the tool and not read; the ar5iv HTML was used instead.
 - arXiv:1810.06534 was read at abstract level only.

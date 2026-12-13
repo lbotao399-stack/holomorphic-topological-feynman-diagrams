@@ -1,0 +1,351 @@
+{
+  "inventory": {
+    "133 order 3": 7,
+    "223 order 3": 7,
+    "box order 2": 4,
+    "box order 3": 2,
+    "tree order 1": 1
+  },
+  "graphs": {
+    "tree": {
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "external_vertices": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "divisor": 8,
+      "invariant": "metric_square",
+      "heat_sign": 1,
+      "markings": [
+        {
+          "closed_edges": [
+            0
+          ],
+          "kernel": "-4",
+          "orientation": 1,
+          "tensor": 1,
+          "polarized": "-12",
+          "marked_edges": 1,
+          "nonzero_marked_edges": 1
+        }
+      ],
+      "polarized": "-12"
+    },
+    "box": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "external_vertices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "divisor": 8,
+      "invariant": "metric_square",
+      "heat_sign": 1,
+      "markings": [
+        {
+          "closed_edges": [
+            0,
+            2
+          ],
+          "kernel": "-2/15",
+          "orientation": -1,
+          "tensor": 1,
+          "polarized": "2/5",
+          "marked_edges": 4,
+          "nonzero_marked_edges": 4
+        },
+        {
+          "closed_edges": [
+            1,
+            3
+          ],
+          "kernel": "-2/15",
+          "orientation": -1,
+          "tensor": 1,
+          "polarized": "2/5",
+          "marked_edges": 4,
+          "nonzero_marked_edges": 4
+        }
+      ],
+      "polarized": "4/5"
+    },
+    "133": {
+      "edges": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "external_vertices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "divisor": 4,
+      "invariant": "adjoint_quartic",
+      "heat_sign": -1,
+      "markings": [
+        {
+          "closed_edges": [
+            0
+          ],
+          "kernel": "-1/720",
+          "orientation": -1,
+          "tensor": 1,
+          "polarized": "1/120",
+          "marked_edges": 7,
+          "nonzero_marked_edges": 7
+        },
+        {
+          "closed_edges": [
+            1
+          ],
+          "kernel": "-1/1440",
+          "orientation": -1,
+          "tensor": 0,
+          "polarized": "0",
+          "marked_edges": 7,
+          "nonzero_marked_edges": 7
+        },
+        {
+          "closed_edges": [
+            2
+          ],
+          "kernel": "-1/1080",
+          "orientation": 1,
+          "tensor": -1,
+          "polarized": "1/180",
+          "marked_edges": 7,
+          "nonzero_marked_edges": 7
+        },
+        {
+          "closed_edges": [
+            3
+          ],
+          "kernel": "-1/1440",
+          "orientation": 1,
+          "tensor": 0,
+          "polarized": "0",
+          "marked_edges": 7,
+          "nonzero_marked_edges": 7
+        },
+        {
+          "closed_edges": [
+            4
+          ],
+          "kernel": "-1/1440",
+          "orientation": 1,
+          "tensor": 0,
+          "polarized": "0",
+          "marked_edges": 7,
+          "nonzero_marked_edges": 7
+        },
+        {
+          "closed_edges": [
+            5
+          ],
+          "kernel": "-1/1080",
+          "orientation": 1,
+          "tensor": -1,
+          "polarized": "1/180",
+          "marked_edges": 7,
+          "nonzero_marked_edges": 7
+        },
+        {
+          "closed_edges": [
+            6
+          ],
+          "kernel": "-1/1440",
+          "orientation": -1,
+          "tensor": 0,
+          "polarized": "0",
+          "marked_edges": 7,
+          "nonzero_marked_edges": 7
+        }
+      ],
+      "polarized": "7/360"
+    },
+    "223": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "external_vertices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "divisor": 4,
+      "invariant": "adjoint_quartic",
+      "heat_sign": -1,
+      "markings": [
+        {
+          "closed_edges": [
+            0
+          ],
+          "kernel": "1/2160",
+          "orientation": 1,
+          "tensor": 1,
+          "polarized": "1/360",
+          "marked_edges": 7,
+          "nonzero_marked_edges": 7
+        },
+        {
+          "closed_edges": [
+            1
+          ],
+          "kernel": "1/2160",
+          "orientation": -1,
+          "tensor": -1,
+          "polarized": "1/360",
+          "marked_edges": 7,
+          "nonzero_marked_edges": 7
+        },
+        {
+          "closed_edges": [
+            2
+          ],
+          "kernel": "1/2160",
+          "orientation": -1,
+          "tensor": -1,
+          "polarized": "1/360",
+          "marked_edges": 7,
+          "nonzero_marked_edges": 7
+        },
+        {
+          "closed_edges": [
+            3
+          ],
+          "kernel": "1/2160",
+          "orientation": 1,
+          "tensor": 1,
+          "polarized": "1/360",
+          "marked_edges": 7,
+          "nonzero_marked_edges": 7
+        },
+        {
+          "closed_edges": [
+            4
+          ],
+          "kernel": "0",
+          "orientation": 1,
+          "tensor": 0,
+          "polarized": "0",
+          "marked_edges": 7,
+          "nonzero_marked_edges": 7
+        },
+        {
+          "closed_edges": [
+            5
+          ],
+          "kernel": "1/1080",
+          "orientation": 1,
+          "tensor": 1,
+          "polarized": "1/180",
+          "marked_edges": 7,
+          "nonzero_marked_edges": 7
+        },
+        {
+          "closed_edges": [
+            6
+          ],
+          "kernel": "0",
+          "orientation": -1,
+          "tensor": 0,
+          "polarized": "0",
+          "marked_edges": 7,
+          "nonzero_marked_edges": 7
+        }
+      ],
+      "polarized": "1/60"
+    }
+  },
+  "effective_so8": "1/8",
+  "so8_open_theta_box": [
+    "1/960",
+    "-13/960",
+    "1/80"
+  ],
+  "general_open_theta_box": [
+    "4/15",
+    "-52/15",
+    "16/5"
+  ]
+}

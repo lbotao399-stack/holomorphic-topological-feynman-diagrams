@@ -12,8 +12,10 @@ offset. Set $Z=T_2 z$ and $N=UZ\Phi$ as in the [core calculation](README.md).
 **Claim.** All three unsplit bare kernels are nonzero polynomials
 at every order in this family. For even $h$ the same holds for
 all three split bare kernels. For odd $h$ all three split graphs
-have nonzero first-current polynomials. In particular the first
-current statement does not require a bare vanishing hypothesis.
+have nonzero first-current polynomials. For this last parity the
+Bernstein argument below treats the bare polynomial of placement
+4, and [the other two sign proofs](exceptional.md) treat placements
+3 and 5. Consequently all six bare polynomials are nonzero.
 
 ## The quadratic coefficient
 

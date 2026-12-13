@@ -381,6 +381,77 @@ def verify_bulk_angular():
         REV/"2026-12-13-bulk3-angular.md"]
 
 
+def verify_continuations():
+    """Extra tests under previously credited A2, A3 and B4 results."""
+    bulk = ROOT / "explore/circuit-general/bulk3-angular"
+    towers = ROOT / "explore/five-d-cs-costello/order-six/k4/towers"
+    ten = ROOT / "explore/taxonomy/10d-order-three/small-matrices"
+    paths = [bulk / "direct_286.json", REV / "2026-12-13-cube-currents.json", ten / "results.json"]
+    current, review, matrices = map(read, paths)
+    require(current["rank"] == 43 and current["equations"] == 148
+            and current["independent_slots"] == [17,34,35,46,47]
+            and current["dipole_multiplier"] == "3/8"
+            and len(current["exact_checks"]["signs"]) == 49
+            and all(current["exact_checks"]["signs"])
+            and sum(c["scalar_terms"] for c in current["integrations"][1:]) == 97275,
+            "Second cube")
+    for row, inv in zip(current["integrations"], review["original"]["integrals"], strict=True):
+        require(row["slot"] == inv["slot"] and row["scalar_terms"] == inv["convergence"]["tuples"]
+                and inv["convergence"]["minimum"] > 0 and inv["euler"]["powers"][-1] == 0,
+                "Cube integral")
+    require(len(review["support"]) == 7 and all(s["all"] == 5 for s in review["support"].values())
+            and Fraction(review["single_edge"]["determinant"])
+            and set(review["single_edge"]["edges"]) == {"14","15"}, "Common sources")
+    require([r["N"] for r in matrices] == [2,3,4]
+            and [r["Q0_O3"] for r in matrices] == [
+                "-118430229568/151875","-5090733036967/5670000","-8678471455177/8505000"],
+            "Small matrix witnesses")
+    for row in matrices:
+        require(len(row["theta_roots"]) == 17
+                and sum(Fraction(row[key]) for key in ("Q0_O3","Q1_O2","Q2_O1")) == 0,
+                "Small matrix insertions")
+    return paths + [bulk / n for n in ("direct_286.md","direct_286.py","sharp_286.py","sharp_286.json")] + [
+        REV / "verify_20261213_cube_currents.py", REV / "2026-12-13-cube-currents.md",
+        ten / "README.md", ten / "replay.py", towers / "exceptional.md", towers / "exceptional.py"]
+
+
+def verify_exchange():
+    base = ROOT / "explore/physics/anomalies/ks-exchange"
+    files = [base / "exchange.json", REV / "2026-12-13-closed.json"]
+    data, check = map(read,files)
+    require(data["inventory"] == {"133 order 3":7,"223 order 3":7,"box order 2":4,
+                                  "box order 3":2,"tree order 1":1}, "Closed graph inventory")
+    records = {(row["graph"],tuple(row["closed"])):row for row in check["mixed"]}
+    require(len(records)==len(check["mixed"])==17 and len(check["ordinary_open"])==9
+            and sum(row["marks"] for row in check["heat"].values()) +
+            sum(row["heat"]["marks"] for row in check["ordinary_open"]) == 109, "Heat lines")
+    marks = 0
+    raw = {}
+    for name, graph in data["graphs"].items():
+        factor = 3 if name in ("133","223") else 1
+        raw[name] = 0
+        for row in graph["markings"]:
+            other = records.pop((name,tuple(row["closed_edges"])))
+            marks += row["marked_edges"]
+            value = Fraction(24,graph["divisor"])*row["orientation"]*Fraction(row["kernel"])
+            value *= Fraction(other["raw_colour"])
+            require(other["integral"]==row["kernel"] and other["wick"]==row["orientation"]
+                    and other["divisor"]==graph["divisor"] and value==Fraction(other["polarized"])
+                    ==factor*Fraction(row["polarized"]), "Closed marking "+name)
+            raw[name] += value
+        require(raw[name]==Fraction(check["raw_sums"][name])
+                ==factor*Fraction(graph["polarized"]), "Exchange total "+name)
+    require(not records and marks==107 and raw["tree"]==-12 and raw["box"]==Fraction(4,5)
+            and raw["133"]==Fraction(7,120) and raw["223"]==Fraction(1,20), "Exchange signs")
+    pair = -Fraction(check["open_box"])/raw["tree"]
+    terms = [Fraction(24,23040),-pair*(raw["133"]+raw["223"]),pair**2*raw["box"]]
+    require(str(pair)==check["effective_pair"]==data["effective_so8"]=="1/8" and not sum(terms)
+            and list(map(str,terms))==check["order_three"]==data["so8_open_theta_box"]
+            and [str(256*x) for x in terms]==data["general_open_theta_box"], "Calibrated third order")
+    return files + [base / "README.md",base / "exchange.py",REV / "2026-12-13-closed.py",
+                    REV / "2026-12-13-closed.md",REV / "2026-12-13-exchange-scope.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -392,8 +463,10 @@ def assessment():
     evidence = [BASE] + verify_lift() + verify_currents() + verify_three_stars() + verify_plane()
     evidence += verify_span() + verify_six_d() + verify_tetrahedra() + verify_ten_d()
     evidence += verify_towers() + verify_bulk_angular()
+    evidence += verify_continuations() + verify_exchange()
     increments = {"B1": Fraction(1,4), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
-                  "B4": Fraction(1,16), "B2": Fraction(1,32), "A3": Fraction(1,16)}
+                  "B4": Fraction(1,16), "B2": Fraction(1,32), "A3": Fraction(1,16),
+                  "B5": Fraction(1,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

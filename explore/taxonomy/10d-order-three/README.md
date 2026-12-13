@@ -10,6 +10,12 @@ $$
 
 Here $\zeta(3)$ is the sum of the inverse cubes of the positive integers. The strict bound uses its first six terms. Two integrations agree graph by graph in both coefficients. The result concerns the bare open theory in the specified heat prescription. [All 83 contributions](curvature.json) · [Rooted-operator convention](../qn-holomorphic/REPORT.md)
 
+The [small-matrix calculation](small-matrices/README.md) evaluates
+both Ward insertions for the defining trace at ranks three and four.
+Together with [the cyclic case](sl2/README.md) and the
+[larger matrices](ce/README.md), the bare third-order anomaly
+fails the classical cocycle test for every $\mathfrak{sl}_N$ with $N\ge2$.
+
 ## Classical differential of the integrated term
 
 The [integrated third-order term](ce/README.md) fails the classical

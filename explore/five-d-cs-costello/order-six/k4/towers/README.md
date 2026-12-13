@@ -21,13 +21,25 @@ hold for every **even** loop order $L\ge4$.
   loop orders the first nonzero insertion length is one or two,
   with two required exactly when both terminal pairs are split.
 * [Separated pairs](separated.md). The other six graphs have
-  nonzero first-current polynomials at every loop order.
-  At multiples of four loops all six bare polynomials are nonzero.
-  Thus the **exact number of bare zeros is $2L-6$ at every multiple
-  of four**. All $2L$ graphs have a nonzero current product of length
-  at most two. A signed sum at an injected vertex, divided by its
-  nonzero injection, equals one, extending a witness to every
-  larger length.
+  nonzero bare and first-current polynomials at every even loop
+  order from four. The [two exceptional signs](exceptional.md)
+  follow from a voltage integral and a rectangle inequality.
+
+Here are the numbers of graphs by the **least length of a
+nonzero current word**, with length zero denoting the bare kernel.
+
+| Loop order | Zero | One | Two |
+|---|---:|---:|---:|
+| $L\equiv 0\pmod 4$ | $6$ | $(3L-8)/2$ | $(L-4)/2$ |
+| $L\equiv 2\pmod 4$ | $2L$ | $0$ | $0$ |
+
+Indeed each depth pair $k>n\ge1$ with $k+n=L-3$ gives exactly
+one doubly split graph. There are $(L-4)/2$ such pairs. The
+one-arm cases with the other two sources on an ordinary chain
+cannot have two split terminals. The length-one count follows by
+subtraction. A signed sum at an injected vertex, divided by its
+nonzero injection, equals one, extending a witness to every
+larger length.
 
 These are statements about individual graphs in the given family.
 They do not assert noncancellation after the physical color sum.
