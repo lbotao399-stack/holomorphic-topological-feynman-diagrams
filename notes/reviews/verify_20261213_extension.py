@@ -1,4 +1,4 @@
-"""Reconcile the explicit level-36 lift and the five-loop rank theorem with the 93.5 research ledger."""
+"""Reconcile the December 13 results with the 93.5 research ledger."""
 from fractions import Fraction
 from math import factorial
 import json
@@ -240,6 +240,41 @@ def verify_six_d():
     return files + [base / "README.md", REV / "2026-12-13-six-d.md"]
 
 
+def verify_tetrahedra():
+    base = ROOT / "explore/five-d-cs-costello/order-six/k4"
+    files = [base / f"{name}.json" for name in ("kernels", "assembly", "verified", "period_checks")]
+    files += [REV / "2026-12-13-k4-six.json", base.parent / "quadratic/assembly.json"]
+    data, added, physical, periods, review, old = map(read, files)
+    ids = list(range(3,11)) + list(range(55,59))
+    require(review["census"]["tetrahedra"] == sorted(map(int, data)) == ids
+            and list(review["census"]["terminal_sizes"].values()) == [3,12,53,358,3994]
+            and review["distinct_position_integrals"] == 496, "Tetrahedral census")
+    for key, row in data.items():
+        second = review["graphs"][key]
+        require(all(row[name] == second[name] for name in
+                    ("terms","tetrahedral_powers","polynomial","pole"))
+                and len(second["samples"]) == 4 and len(second["vanishing_at_last_chart"]) == 2
+                and set(row["values"]) == set(second["positive"]+second["negative"]+second["zero"])
+                and set(second["zero"]) == {p for p,pair in row["values"].items()
+                                            if not any(map(Fraction,pair))}, "Original graph "+key)
+    require(sum(row["terms"] for row in data.values()) == 21460
+            and sum(len(row["polynomial"]) for row in data.values()) == 26
+            and sum(row["orbits"] for row in periods) == 56189
+            and sum(row["marked_checks"] for row in periods) == 204774
+            and sum(row["position_controls"] for row in periods) == 1210, "Scalar integrations")
+    cp = physical["checkpoint"]
+    total = "known_detector_divided_by_64_epsilon_pi_nu_cubed"
+    require(physical["assignments"] == 288 and physical["after_exchange"] == 24
+            and physical["signed_automorphisms"] == 1512 and physical["exchanges"] == 192
+            and physical["tetrahedral_before_divisor"] == added
+            and cp[total] == {k:[str(Fraction(x)+Fraction(y)/64)
+                                 for x,y in zip(old[total][k],pair,strict=True)] for k,pair in added.items()}
+            and cp["remaining_after_exchange"] == dict(graphs=4160,representatives=41410)
+            and cp["full_i6_computed"] is False, "Physical checkpoint")
+    return files + [base / f"{name}.md" for name in
+                    ("original","local","base","period","currents","README")] + [REV/"2026-12-13-k4-six.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -249,8 +284,8 @@ def assessment():
     require(len(scores) == 18 and before == Fraction(baseline["after_total"]) == Fraction(187, 2),
             "Earlier ledger")
     evidence = [BASE] + verify_lift() + verify_currents() + verify_three_stars() + verify_plane()
-    evidence += verify_span() + verify_six_d()
-    increments = {"B1": Fraction(1, 4), "A2": 2 * Fraction(1, 16) + 3 * Fraction(1, 8), "B4": Fraction(1,32)}
+    evidence += verify_span() + verify_six_d() + verify_tetrahedra()
+    increments = {"B1": Fraction(1, 4), "A2": 2 * Fraction(1, 16) + 3 * Fraction(1, 8), "B4": Fraction(1,32), "B2": Fraction(1,32)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

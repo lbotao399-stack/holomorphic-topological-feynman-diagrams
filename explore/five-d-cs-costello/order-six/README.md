@@ -9,17 +9,20 @@ decorations on the 47 remaining graphs and rechecks the three older
 series-parallel graphs. The [nested ladder calculation](ladders/README.md)
 integrates the first three original bare six-loop contacts at arbitrary
 balanced sources. It also evaluates every finite original holomorphic
-current word on those three graphs.
+current word on those three graphs. The [tetrahedral calculation](k4/README.md)
+does the same for all twelve contacts with four terminal vertices.
 
 The [complete six-loop census](census/README.md) contains 4,420 graphs.
 Of these, 47 have identically zero color. A further two cancel under
 the [source exchange](quadratic/README.md#two-bare-six-loop-zeros-on-this-input)
-on this input. After the three solved ladders, the **remaining 4,368
-six-loop graphs** require 42,139 source representatives by the
-[independent automorphism calculation](../../../notes/reviews/2026-12-13-six-loop-orbits.md).
-The [parallel-pair identity](bubbles/README.md) then expresses 203
-graphs through others already present. The remaining sum needs
-**41,434 integrals on 4,165 graphs**. The [current formula](bubbles/words.md)
+on this input. With the three ladders and twelve tetrahedral graphs
+integrated, **4,356 six-loop graphs** remain. The
+[independent automorphism calculation](../../../notes/reviews/2026-12-13-six-loop-orbits.md)
+leaves $42{,}139-40=42{,}099$ source representatives. The
+[parallel-pair identity](bubbles/README.md) expresses 196 of the
+remaining graphs through others in the sum. The
+[updated detector](k4/verified.json) requires
+**41,410 integrals on 4,160 graphs**. The [current formula](bubbles/words.md)
 also applies to words on all internal edges of the pair.
 The full sixth-order coefficient remains open.
 
@@ -29,16 +32,17 @@ unscaled sixth-order cubic on this input.
 
 | Power of \(N\) | Rational coefficient | Coefficient of \(\pi^2\) |
 |---:|---:|---:|
-| 0 | \(\frac{329651094452783}{508540032000000}\) | \(- \frac{2998089548227}{45546209280000}\) |
-| 2 | \(\frac{752145044479435561}{274611617280000000}\) | \(- \frac{1072325038248923}{3862668902400000}\) |
-| 4 | \(\frac{1120845881280043157}{4943009111040000000}\) | \(- \frac{18491560294826023}{803435131699200000}\) |
-| 6 | \(\frac{2649061548864701}{1581762915532800000}\) | \(- \frac{23294002943581}{128549621071872000}\) |
+| 0 | \(\frac{2966817619169447}{4576860288000000}\) | \(-\frac{146904341276243}{2231764254720000}\) |
+| 2 | \(\frac{752145013961841961}{274611617280000000}\) | \(-\frac{21884183726027}{78829977600000}\) |
+| 4 | \(\frac{1120849012338173357}{4943009111040000000}\) | \(-\frac{18491645060858023}{803435131699200000}\) |
+| 6 | \(\frac{529809362192377}{316352583106560000}\) | \(-\frac{3327720077083}{18364231581696000}\) |
 
-[The exact assembly](quadratic/assembly.json) includes all unexpanded
-coupling channels, four separate core totals and the source hashes.
-[Its replay](quadratic/assemble.py) recovers the result both from the
-original complete tree and theta archive and from the earlier checkpoint
-below. No remaining bare scalar is assigned a value.
+The [preceding assembly](quadratic/assembly.json) includes all
+unexpanded coupling channels, four separate core totals and source
+hashes. The [tetrahedral replay](k4/verify_assembly.py) adds the new
+[physical terms](k4/assembly.json) and independently reconstructs
+the whole table from the lower orders and original graph results.
+No remaining bare scalar is assigned a value.
 
 ## Earlier checkpoint through the three series-parallel four-loop graphs
 
@@ -259,7 +263,7 @@ bare six-loop contacts before dividing the whole detector value by $64$.
 There are $10+\binom{10}{2}=55$ original vertex placements on each of the
 50 four-loop graph classes, hence **2,750** four-loop decorated placements
 in the original sector. The subsequent calculations at the top of this page
-integrate the entire four-loop sector and three bare six-loop ladders. The completed
+integrate the entire four-loop sector and fifteen bare six-loop graphs. The completed
 fifth-order calculation separately supplies its single order-one decorations
 and the previously missing tree. No remaining term is set to zero.
 
