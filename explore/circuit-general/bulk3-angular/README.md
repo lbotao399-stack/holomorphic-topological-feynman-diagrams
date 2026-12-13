@@ -35,6 +35,8 @@ counts describe the three target tests, without excluding other routes.
 
 ## Physical values and residual graphs
 
+**All 180 angular bare values are now evaluated.** The [first-family table](path_bare.md) adds 117 results. The [other two families and combined ordering](more_bare.md) add 51 and prove separation of all 172 nonzero absolute values. Together with the earlier eight signed zeros this completes the bare part of the displayed list. The historical tables now have 283 of 410 bare entries and 93 of 410 first-current tensors at this stage. The [common slot proof](../../../notes/reviews/2026-12-13-more-bare.support.md) treats the sharp span in every nonsingular rational frame.
+
 The [four integrated bare kernels](direct_rank.md) and
 [complete first-current tensor on graph 307](direct_307.md)
 realize all five generators at every positive word length and
@@ -44,7 +46,7 @@ reduction with alternating sums of [weight at most eight](star-triangle/weight-e
 bounds use the original source support. After counting the four
 new bare polynomials and both tensors, including
 [all 48 entries on graph 286](direct_286.md), the explicit tables
-have 115 of 410 bare and 93 of 410 first-current entries. The four
+had 115 of 410 bare and 93 of 410 first-current entries before the two new tables. The four
 graphs attain the five-generator span for every nonsingular rational
 source frame. The [second review](../../../notes/reviews/2026-12-13-cube-currents.md)
 gives the ranks for each direction and the single-edge construction

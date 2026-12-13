@@ -1097,6 +1097,72 @@ def verify_identity():
         for ext in (".md",".py",".json")]
 
 
+def verify_angular_tables():
+    base = ROOT/"explore/circuit-general/bulk3-angular"
+    route = read(base/"routes.json")["routes"]
+    evidence = []
+    indices = set()
+    signs = {}
+    for name,count,scalar,plane,det in [("path",117,13726101,1551702,279700),
+                                        ("more",51,6194358,828810,81000)]:
+        src = base/(name+"_bare")
+        proof = REV/("2026-12-13-"+name+"-bare")
+        table = read(src.with_suffix(".json"))
+        check = read(proof.with_suffix(".json"))
+        rows = {str(r["index"]):r for r in table["rows"]}
+        require(len(rows)==len(table["rows"])==count and not indices.intersection(rows)
+                and sum(r["scalar_terms"] for r in rows.values())==check["counts"]["scalar_terms"]==scalar
+                and sum(r["plane_rows"] for r in rows.values())==check["counts"]["plane_terms"]==plane
+                and check["counts"]["determinants"]==det and table["check"]["row_rank"]==5
+                and all(Fraction(t["pair"]["determinant"]) for t in table["families"].values())
+                and all(r["diagonal_terms"]==0 for r in rows.values())
+                and {i:r["channels"] for i,r in rows.items()}==check["channels"],
+                "Angular bare table")
+        indices.update(rows)
+        signs.update(zip(rows, table["check"]["signs"], strict=True))
+        evidence.extend(src.with_suffix(ext) for ext in (".md",".csv",".json"))
+        evidence.extend(proof.with_suffix(ext) for ext in (".md",".py",".json"))
+        if name=="path":
+            end = base/"path-end"
+            require(check["minimum_convergence_margin"]>0 and len(check["periods"]["controls"])==9
+                    and check["periods"]["fixed_support"]["determinant"]
+                    ==table["families"]["V8_1"]["pair"]["determinant"], "Path rank")
+            euler = read(end/"euler.json")
+            for j,n in enumerate(("certificate","reversed")):
+                s = read(end/(n+".json"))
+                require(s["scalar_sha256"]==rows["163"]["scalar_sha256"]
+                        and s["plane_sha256"]==euler[j]["plane_sha256"]
+                        and s["reversed"]==bool(j) and euler[j]["channels"]==rows["163"]["channels"],
+                        "Dual endpoint integration")
+            evidence.extend(p for p in sorted(end.iterdir()) if p.suffix in (".py",".md",".json"))
+        else:
+            require(check["minimum_margin"]>0 and check["counts"]["euler_orders"]==346
+                    and check["counts"]["euler_coefficients"]==18833, "Euler checks")
+    direct = {"236","286","288","307"}
+    require(len(indices)==168 and not direct.intersection(indices)
+            and indices|direct=={str(i) for i,r in route.items() if r["bare_gap"]},
+            "Angular census")
+    order = read(base/"angular_values.json")
+    cells = order["increasing_magnitude"]
+    require({str(i) for i,s,a in cells}==indices|direct and len(cells)==172
+            and all(signs.get(str(i),s)==s for i,s,a in cells)
+            and sorted(order["zeros"])==sorted(int(i) for i,r in route.items() if not r["bare_gap"])
+            and sum(s==1 for i,s,a in cells)==92 and sum(s==-1 for i,s,a in cells)==80
+            and order["denominator"]==str(2**180), "Angular signs")
+    gaps = sorted((int(b)-int(a)-1,i,j) for (i,_,a),(j,_,b) in zip(cells,cells[1:]))
+    require(list(gaps[0])==order["minimum_gap"]==[795008016614432193981349311247778199113,184,288]
+            and gaps[1][0]>gaps[0][0]+2, "Nearest pair")
+    support = read(REV/"2026-12-13-more-bare.support.json")
+    for n,result in support["upper"].items():
+        require(len(result["slots"])==int(n) and len(result["tests"])==3
+                and all(sorted(j for row in test for j in row["frames"])==list(range(68))
+                        and all(row["rank"]==5 and Fraction(row["determinant"]) for row in test)
+                        for test in result["tests"].values()), "Common slots")
+    return evidence + [base/x for x in ("path_bare.py","path_minor.py","path_table.py",
+            "angular_values.py","angular_values.json")] + [
+            REV/("2026-12-13-more-bare.support"+ext) for ext in (".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1126,7 +1192,8 @@ def assessment():
     evidence += verify_repeated()
     evidence += verify_swap()
     evidence += verify_identity()
-    increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
+    evidence += verify_angular_tables()
+    increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(23,32),
                   "B4": Fraction(1,16), "B2": Fraction(7,32), "A3": Fraction(1,4),
                   "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(3,16)}
     for row, increment in increments.items():
