@@ -1,6 +1,6 @@
 # Level 36, second descent column
 
-The [coefficient replay](second-column-checks.json) covers **ten of the
+The [coefficient replay](second-column-checks.json) covers **fifteen of the
 forty** physical multiplicity blocks of the second descent equation.
 For each listed block the archived solution satisfies
 \(\Delta C_2=-Q C_1\) at rank two and three auxiliary flavours.
@@ -16,6 +16,12 @@ clears the denominators term by term.
 | 1 | 31, 37 | 8,597 | 29,728 | 38,370 | 76,695 | 518 |
 | 2 | 32, 39 | 7,037 | 26,514 | 35,870 | 69,421 | 716 |
 | 3 | — | 13,062 | 42,691 | 51,066 | 106,819 | 4,557 |
+| 5 | 21 | 14,940 | 49,180 | 60,354 | 124,474 | 5,112 |
+| 10 | 15 | 16,235 | 54,129 | 66,628 | 136,992 | 5,072 |
+| 24 | — | 16,480 | 54,300 | 67,354 | 138,134 | 5,554 |
+
+Including the relabelled copies gives 1,398,593 second-column coefficients
+and 35,933 nonzero target coefficients across these fifteen blocks.
 
 The gzip files contain every coefficient of the stored representatives,
 in the trace-word format of `original_words.py`. Tokens 100 and 101 mean

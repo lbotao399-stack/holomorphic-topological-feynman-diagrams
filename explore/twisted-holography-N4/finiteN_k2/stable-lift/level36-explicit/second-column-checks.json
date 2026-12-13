@@ -4,7 +4,12 @@
     1,
     2,
     3,
+    5,
+    10,
+    15,
     20,
+    21,
+    24,
     29,
     31,
     32,
@@ -173,6 +178,101 @@
           ],
           "terms": 106819,
           "endpoint_terms": 4557
+        }
+      ]
+    },
+    {
+      "file": "second-column-05.json.gz",
+      "sha256": "bd89603fbde6ebfbebf4c719dd1949e8a9d58e28ef0ce49d00ba015660a05ad2",
+      "representative": 5,
+      "alternating_terms": 3354,
+      "precursor_terms": 5880,
+      "by_inverse_degree": {
+        "0": 14940,
+        "1": 49180,
+        "2": 60354
+      },
+      "raw_endpoint_terms": 40106,
+      "orbit": [
+        {
+          "block": 5,
+          "action": [
+            1,
+            2,
+            3
+          ],
+          "terms": 124474,
+          "endpoint_terms": 5112
+        },
+        {
+          "block": 21,
+          "action": [
+            2,
+            1,
+            3
+          ],
+          "terms": 124474,
+          "endpoint_terms": 5112
+        }
+      ]
+    },
+    {
+      "file": "second-column-10.json.gz",
+      "sha256": "bc83b7e9004b11d3ef76820b68c0486eaa3c72ab7d9dd01539f12d6fd1bfc47b",
+      "representative": 10,
+      "alternating_terms": 3707,
+      "precursor_terms": 5880,
+      "by_inverse_degree": {
+        "0": 16235,
+        "1": 54129,
+        "2": 66628
+      },
+      "raw_endpoint_terms": 41993,
+      "orbit": [
+        {
+          "block": 10,
+          "action": [
+            1,
+            2,
+            3
+          ],
+          "terms": 136992,
+          "endpoint_terms": 5072
+        },
+        {
+          "block": 15,
+          "action": [
+            1,
+            3,
+            2
+          ],
+          "terms": 136992,
+          "endpoint_terms": 5072
+        }
+      ]
+    },
+    {
+      "file": "second-column-24.json.gz",
+      "sha256": "50d753d76fe4661ce32f3fec3c42b361e48e42d5bf0a46812ef8928be3fe7c9b",
+      "representative": 24,
+      "alternating_terms": 3755,
+      "precursor_terms": 2940,
+      "by_inverse_degree": {
+        "0": 16480,
+        "1": 54300,
+        "2": 67354
+      },
+      "raw_endpoint_terms": 43606,
+      "orbit": [
+        {
+          "block": 24,
+          "action": [
+            1,
+            2,
+            3
+          ],
+          "terms": 138134,
+          "endpoint_terms": 5554
         }
       ]
     }
