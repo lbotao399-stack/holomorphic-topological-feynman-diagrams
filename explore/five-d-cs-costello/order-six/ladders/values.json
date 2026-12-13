@@ -1,0 +1,100 @@
+{
+  "detector_divided_by_epsilon_pi_nu_cubed": {
+    "0": "-32/17364375",
+    "2": "-11/104186250",
+    "4": "-1/46305000",
+    "6": "-1/185220000"
+  },
+  "geometric_factor": "pi^3 [p0 p1]^3 [p2 p3]^3",
+  "graphs": [
+    {
+      "alternating_rank_weights": {
+        "0": 6144,
+        "2": 512,
+        "4": 128,
+        "6": 32
+      },
+      "automorphism_order": 4,
+      "geometric_multiplier": "-1/1481760000",
+      "graph": 0,
+      "normalized_detector": {
+        "0": "-2/1929375",
+        "2": "-1/11576250",
+        "4": "-1/46305000",
+        "6": "-1/185220000"
+      },
+      "original_orientation": -1,
+      "shapes": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "alternating_rank_weights": {
+        "0": -6144
+      },
+      "automorphism_order": 4,
+      "geometric_multiplier": "1/2222640000",
+      "graph": 1,
+      "normalized_detector": {
+        "0": "-4/5788125"
+      },
+      "original_orientation": -1,
+      "shapes": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "alternating_rank_weights": {
+        "0": 6144,
+        "2": 1024
+      },
+      "automorphism_order": 16,
+      "geometric_multiplier": "-1/3333960000",
+      "graph": 2,
+      "normalized_detector": {
+        "0": "-2/17364375",
+        "2": "-1/52093125"
+      },
+      "original_orientation": -1,
+      "shapes": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  ],
+  "input_sha256": {
+    "explore/five-d-cs-costello/order-six/census/graphs_10.json": "0f612bb548bb436abaa54cd618f1d7cb2760e6ea823fdc09188359b6649740ac",
+    "explore/five-d-cs-costello/order-six/census/six_loop_colors.json": "8c6d7d9a646c48b3ae2eb47be9bbbabd3b2f04d193c99b9cedd09f0f79352e7a",
+    "explore/five-d-cs-costello/order-six/ladders/calculate.py": "43cfad49212b01adb5da90ad9ac48ef4958f92d94ee711121b17f009e78035a4",
+    "explore/five-d-cs-costello/order-six/ladders/euler.py": "d2e343bfc4e3897c649cd7b1c849a13a8b192462b4069fc2cb9cdecd6fdd5640",
+    "explore/ht-families/verify/vcore.py": "5d5c747a9d512ea66edc45a4b82173a368c07420306cfbb070e9878c61d0061a"
+  },
+  "original_density_comparisons": 6,
+  "reduced_vertex_counts": {
+    "2": 3,
+    "4": 12,
+    "6": 53,
+    "8": 358,
+    "10": 3994
+  }
+}

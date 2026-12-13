@@ -1,0 +1,256 @@
+{
+  "before_vertex_couplings": {
+    "pair": {
+      "0": [
+        "-187417244841897881/643620978000000",
+        "101749113643579/3448811520000"
+      ],
+      "2": [
+        "2333130963873581/33434856000000",
+        "-11523560920889/1630347264000"
+      ],
+      "4": [
+        "5610186713218397/1235752277760000",
+        "-599984725849/1304277811200"
+      ],
+      "6": [
+        "0",
+        "0"
+      ]
+    },
+    "square": {
+      "0": [
+        "-36828466122887/441441000000",
+        "2998089548227/355829760000"
+      ],
+      "2": [
+        "-10420865499454289/58510998000000",
+        "1617367907082163/89669099520000"
+      ],
+      "4": [
+        "-5471976248185757/617876138880000",
+        "585301469209/652138905600"
+      ],
+      "6": [
+        "0",
+        "0"
+      ]
+    }
+  },
+  "counts": {
+    "graphs": 50,
+    "labelled_nonzero_terms": 10217910,
+    "off_grid_comparisons": 2124,
+    "placements": 2750,
+    "primitive_cyclic_inequalities": 522375583,
+    "primitive_worker_controls": 471,
+    "weighted_scalar_orbits": 2847874
+  },
+  "four_loop_by_first_graph": {
+    "0": {
+      "0": [
+        "16/40425",
+        "0"
+      ],
+      "2": [
+        "1381/21829500",
+        "0"
+      ],
+      "4": [
+        "31751/327442500",
+        "0"
+      ],
+      "6": [
+        "-159689/10478160000",
+        "0"
+      ]
+    },
+    "11": {
+      "0": [
+        "6748259830531651/214540326000000",
+        "-190396132054321/59779399680000"
+      ],
+      "2": [
+        "1506838873508510153/12872419560000000",
+        "-42530269279509013/3586763980800000"
+      ],
+      "4": [
+        "222037851545127763/9654314670000000",
+        "-1393080624926999/597793996800000"
+      ],
+      "6": [
+        "4787797849190519/24715045555200000",
+        "-45050407959649/2295528947712000"
+      ]
+    },
+    "3": {
+      "0": [
+        "934126931/148986337500",
+        "829356023/83026944000"
+      ],
+      "2": [
+        "17204808583043/321810489000000",
+        "-7195150013/14944849920000"
+      ],
+      "4": [
+        "-64743469156679/2574483912000000",
+        "1499112488101/478235197440000"
+      ],
+      "6": [
+        "-51565591507/196151155200000",
+        "501287873/255058771968000"
+      ]
+    },
+    "39": {
+      "0": [
+        "61528038619/6001128000",
+        "-62040526333307/59779399680000"
+      ],
+      "2": [
+        "36847062988552853/643620978000000",
+        "-6934414323460297/1195587993600000"
+      ],
+      "4": [
+        "-34115297366267987/3677834160000000",
+        "749202762127213/797058662400000"
+      ],
+      "6": [
+        "0",
+        "0"
+      ]
+    }
+  },
+  "four_loop_divided_by_epsilon_pi_nu_cubed": {
+    "0": [
+      "36828466122887/882882000000",
+      "-2998089548227/711659520000"
+    ],
+    "2": [
+      "204042649088269903/1170219960000000",
+      "-1979226221434157/112086374400000"
+    ],
+    "4": [
+      "1057946752766566007/77234517360000000",
+      "-92144962524607/66421555200000"
+    ],
+    "6": [
+      "4780923923022557/24715045555200000",
+      "-511885186009/26085556224000"
+    ]
+  },
+  "full_i6_computed": false,
+  "input_sha256": {
+    "code/htk/_bulk_period_worker.py": "904c0fafde3a84c96d19a09a7ed43c2b6e85df199a31d30a3c9be8f9658bb195",
+    "deepen/o3/higher_orders/four-loop-graphs.json": "5aff1df8cf85ac7dc85a8c1be2e9a4ddbd4926ddd5e257d335448f1aea796f54",
+    "deepen/o3/higher_orders/four_loop_reduction/chain_moments.py": "aea1b53590612859fb19b742c256ab7088e743b33252ed78d9de30600d28fd32",
+    "deepen/o3/higher_orders/four_loop_reduction/reconstruct.py": "555d278b7e85435e5bfdc65b89e979346af13f29e682bc84a6e8ffdf4aa5afcc",
+    "deepen/o3/higher_orders/four_loop_reduction/reconstruct_cores.py": "e0d5f1f58cea4eef1cf02416143af13676c0ed9655e91ea2456456c9936e66dc",
+    "explore/circuit-general/cores/odd_three_point.py": "7b1d21d048f4b3dc5471498a3d61d52a3d4f801d3e7f127cb7abc94e6f45d16e",
+    "explore/five-d-cs-costello/order-five/marked_inputs.py": "6216bf39d618a9289caec7a5beeeae1f5b6c31e35a82860db4c4164302d1752c",
+    "explore/five-d-cs-costello/order-five/reconstruct_marked.py": "d82544f1191c4a38e50e3704b2fb3f02808f60e28fb5de9f75ec29c25aaaf505",
+    "explore/five-d-cs-costello/order-six/census/four_loop_quadratic_colors.json": "c38e293830c001b718902ef8b42a77c3ce7a4f9695cd27e6f4e85df86d3ece6e",
+    "explore/five-d-cs-costello/order-six/current_checkpoint.json": "4fb2ed80956411b915a7a1e8adddb9587092084841431ce7f987d2e3eac9ea64",
+    "explore/five-d-cs-costello/order-six/ladders/values.json": "4098bb190bd7edf6ed59fea2630f6283dd74da5d45b6205e26e6dc9bd6db8a8d",
+    "explore/five-d-cs-costello/order-six/quadratic/assemble.py": "f93a364aebc0f90ca1acbc22dd818fec7231e122afaad5a203398b08d817bf24",
+    "explore/five-d-cs-costello/order-six/quadratic/bare_detector.json": "675a33a22fa3b4dc511b2b2e7da01a32c38e9cfab3dd154cbb776425002b0bcb",
+    "explore/five-d-cs-costello/order-six/quadratic/calculate.py": "07a29c0001b047f795db347a12a180624f396c1383e927aee7e6d5bfa948218c",
+    "explore/five-d-cs-costello/order-six/quadratic/graph00.json": "b59ef01248013931a2d809020f16052d94602fed68545ab54760a8900e1fbe88",
+    "explore/five-d-cs-costello/order-six/quadratic/graph01.json": "97134eddd006b46e6c7d531a72cd7180fcfc7607160203f77b3aef02a7647477",
+    "explore/five-d-cs-costello/order-six/quadratic/graph02.json": "f54978670a69adfaaf8126b18c6197e370e5881fc9a21bae33801aaed60cdcb4",
+    "explore/five-d-cs-costello/order-six/quadratic/graph03.json": "b875bdf6599fc6d1cf0c8f5ce3cf7ab5458f1fc610ea50417f776ba6ae30c4d1",
+    "explore/five-d-cs-costello/order-six/quadratic/graph04.json": "95f481bc282e3a0fb25e3ec541cc0e8ccbe0b131b6f8f8e8906c62a8b855f708",
+    "explore/five-d-cs-costello/order-six/quadratic/graph05.json": "acd43b4ce60db65b98d5e8e2394bdcee3831e7b17b3185595f8913d38ede1b63",
+    "explore/five-d-cs-costello/order-six/quadratic/graph06.json": "0605c4d5957f5fd7686226bd7b88b4a2d40840b9f9ea80b0a6588a2c76a2b572",
+    "explore/five-d-cs-costello/order-six/quadratic/graph07.json": "37aa48b0b8b03bc0c29235ade5a6627cae18680d10a98580e0474180c62d66c4",
+    "explore/five-d-cs-costello/order-six/quadratic/graph08.json": "fc3779db68f2fbabba7534630922b40187e91f209945935165ea17f5f48900a5",
+    "explore/five-d-cs-costello/order-six/quadratic/graph09.json": "353e5790740843fb9e92e4064c69b9041605a02ab755ba5a3db6ab0936ab1a58",
+    "explore/five-d-cs-costello/order-six/quadratic/graph10.json": "ae2accaf295f87ae2fad4ec528915fa39da0864a224a204e911ada93653eb6b8",
+    "explore/five-d-cs-costello/order-six/quadratic/graph11.json": "8eaf850319cf98fa74d5efcdeeeb6c31572715ab46d7ea2d454610c41ce1deed",
+    "explore/five-d-cs-costello/order-six/quadratic/graph12.json": "5fbf3a68cb064f3be01e582077122523789467c091bcfa4aa586bf65c6497497",
+    "explore/five-d-cs-costello/order-six/quadratic/graph13.json": "9ca3d4bcc7fbad239443e9f46f4eeeceb187e86e4da2cf7cacf65d418e96cf0a",
+    "explore/five-d-cs-costello/order-six/quadratic/graph14.json": "773084fbd22a936a1f907a03728215c2145d9b4ba2408c4e6c27ed0c94400a4e",
+    "explore/five-d-cs-costello/order-six/quadratic/graph15.json": "fa995489794e76ce6f638098bf17a39ac053cf1ce14269338e653cbecdacd45a",
+    "explore/five-d-cs-costello/order-six/quadratic/graph16.json": "2a457549ecf220dcd79375675df5bbed63048ec0b41978d97df6e47af335cc07",
+    "explore/five-d-cs-costello/order-six/quadratic/graph17.json": "68adfb337473751349580a40d8b15dd9c291870de59f4620067ad5f07b3dd098",
+    "explore/five-d-cs-costello/order-six/quadratic/graph18.json": "b7617970a13cec9d19731274f54966d7f31f71cf08bf4d89f2404514057c3db2",
+    "explore/five-d-cs-costello/order-six/quadratic/graph19.json": "689b8a62dad822c3640bf7e4da1ad565031cde9c30c4c067532686dbc1943a01",
+    "explore/five-d-cs-costello/order-six/quadratic/graph20.json": "ef37aa57b301ba51c4ed12fb7d98f3e409c385ec549f89d283b4455b953f8399",
+    "explore/five-d-cs-costello/order-six/quadratic/graph21.json": "11c8c8e1337e446292ee0e52b36a0c6152c68411af6010b97e60936c48aa5b5d",
+    "explore/five-d-cs-costello/order-six/quadratic/graph22.json": "9e8ae44f0dcb33e93970a22203d9729547001fe080371b57a681ed22feebcd73",
+    "explore/five-d-cs-costello/order-six/quadratic/graph23.json": "51cc50e00bab2d08ccb2572bfad30e767c83bf09c33af2392c29af7402346d5a",
+    "explore/five-d-cs-costello/order-six/quadratic/graph24.json": "7c3c9811c7f78a8ba1cd8f6cc76a7db07f92d556b179a3f7cceac2b48d369544",
+    "explore/five-d-cs-costello/order-six/quadratic/graph25.json": "6433b75add6e13236cb9b54771563fa16bf756a0b23279c7a6d10415a06ed8f2",
+    "explore/five-d-cs-costello/order-six/quadratic/graph26.json": "0e838b27b26534eee89ef871bad85057eec60fe2cb8b90f3f82e25a484eb0a95",
+    "explore/five-d-cs-costello/order-six/quadratic/graph27.json": "5146f94eb2cad6f0dd53ae1bdbb876af16b4ab5cb271af656575ebc3dd24932e",
+    "explore/five-d-cs-costello/order-six/quadratic/graph28.json": "f4bd1999ee081755367468b2cf0aec3aa9725cf286044243d7cc797e82e430f2",
+    "explore/five-d-cs-costello/order-six/quadratic/graph29.json": "1fd7264af4f80f7a88d6828ae810a245450647f71bea68f669958bc7796d896d",
+    "explore/five-d-cs-costello/order-six/quadratic/graph30.json": "34ed3f30fb2abf091cded3ddeb79940ef420d8bd23b6a70b4f7603e69702bf1b",
+    "explore/five-d-cs-costello/order-six/quadratic/graph31.json": "f083d3528d7a6ee9ac3ce3996a4443d97f2d09bedc091e0cf6ab7c63806f2a93",
+    "explore/five-d-cs-costello/order-six/quadratic/graph32.json": "7e2d8dcf110d51efa77f929ce96c820cc99c355796fca23dc5e851b9ac1515df",
+    "explore/five-d-cs-costello/order-six/quadratic/graph33.json": "990a00cc7f0df6ed9cc742c5207301b06ba9bb0fe12e9044a5a637aa3da76795",
+    "explore/five-d-cs-costello/order-six/quadratic/graph34.json": "73e6f04945099703a98b65f2290006a8c5616f1742d95a6350891cef8f3ab388",
+    "explore/five-d-cs-costello/order-six/quadratic/graph35.json": "09e4c7bf4afd0a8fd2fb5d811246c8ecb501826f08c907a14ef9cf5599ee955c",
+    "explore/five-d-cs-costello/order-six/quadratic/graph36.json": "dcf868df9d30efd8bb0d786740ef678a4d83311ebbb813a7c30a0f05844ca5da",
+    "explore/five-d-cs-costello/order-six/quadratic/graph37.json": "c8f0b894aaf0d8fe52670ed05ed77bf62cd625cb2773a36d4d39be035acedd79",
+    "explore/five-d-cs-costello/order-six/quadratic/graph38.json": "3b4770a70adcc19df1f7861054dfae9c99ff6f88dcd405b31b5aba7be8f510c4",
+    "explore/five-d-cs-costello/order-six/quadratic/graph39.json": "0728a874271a5472253239fc29e7eb74c7c86de004542869f948bafe7a70207d",
+    "explore/five-d-cs-costello/order-six/quadratic/graph40.json": "eb2171aed99983b44722d6692110558e217fa43e13696803a86f3d4e290b694f",
+    "explore/five-d-cs-costello/order-six/quadratic/graph41.json": "aff7feb8aa451feab9b280f2e0d66f0d8594b2499504deeb7c3f1c4b41a3dfc6",
+    "explore/five-d-cs-costello/order-six/quadratic/graph42.json": "1f6691cacc4ea39a94ea0fe1a068fa720afce7572b9491a5a4e028aa059ba3a8",
+    "explore/five-d-cs-costello/order-six/quadratic/graph43.json": "69faaa885d7d6a51155ba89034129f4d17205108de7d16533326eb773db69c17",
+    "explore/five-d-cs-costello/order-six/quadratic/graph44.json": "22fafddfc2415323ba5bb2a75374ac506783abf20993db0ca6e3257d7130c8fa",
+    "explore/five-d-cs-costello/order-six/quadratic/graph45.json": "9c21ba8a552dd021af2b8917f3dc904a9a5a1ae67038269ba9039a84faec20fa",
+    "explore/five-d-cs-costello/order-six/quadratic/graph46.json": "f0c75c694d8d1ccf6ab88de105d4972f00952f08e607125e5035c68e608fd012",
+    "explore/five-d-cs-costello/order-six/quadratic/graph47.json": "7325ad229b6718f5926706127142b12ca8dc68a5080f558981e76c008cfab0ca",
+    "explore/five-d-cs-costello/order-six/quadratic/graph48.json": "2f9dd830ff91853e7745de1e61553044dd6f2e3e322683f28f74e5c213889fae",
+    "explore/five-d-cs-costello/order-six/quadratic/graph49.json": "29060cefe5552d51b037e6b5686a5d2ae6d683f10e29aac6969e2340599b26fc",
+    "explore/five-d-cs-costello/order-six/quadratic/primitive.py": "d27e779507b8293529499d1867f9f6e6d50dd024b522160b606d384732b2d63e",
+    "explore/five-d-cs-costello/order-six/quadratic/quadratic.cpp": "eab770c5a53464f600997d320230ddd7a6ebefd64b8ddb7b2da5599dc64130ee",
+    "explore/five-d-cs-costello/order-six/series-parallel/values.json": "9bdfc26d76121f1adf4dfcd0872f3387c0e76a89b0b4d2dafca8b1f24c6e9168"
+  },
+  "known_detector_divided_by_64_epsilon_pi_nu_cubed": {
+    "0": [
+      "329651094452783/508540032000000",
+      "-2998089548227/45546209280000"
+    ],
+    "2": [
+      "752145044479435561/274611617280000000",
+      "-1072325038248923/3862668902400000"
+    ],
+    "4": [
+      "1120845881280043157/4943009111040000000",
+      "-18491560294826023/803435131699200000"
+    ],
+    "6": [
+      "2649061548864701/1581762915532800000",
+      "-23294002943581/128549621071872000"
+    ]
+  },
+  "ladders_divided_by_epsilon_pi_nu_cubed": {
+    "0": [
+      "-32/17364375",
+      "0"
+    ],
+    "2": [
+      "-11/104186250",
+      "0"
+    ],
+    "4": [
+      "-1/46305000",
+      "0"
+    ],
+    "6": [
+      "-1/185220000",
+      "0"
+    ]
+  },
+  "normalized_channels": [
+    "1",
+    "pi^2"
+  ],
+  "remaining_four_loop_graphs": 0,
+  "remaining_four_loop_vertex_placements": 0,
+  "scope": "Original determining input. Every four-loop decoration, all trees, both theta shapes and three bare six-loop ladders. Other bare six-loop graphs remain.",
+  "six_loop_nonzero_colors": 4373,
+  "six_loop_remaining_determining_graphs": 4368
+}

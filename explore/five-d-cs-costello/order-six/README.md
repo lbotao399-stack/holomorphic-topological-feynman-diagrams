@@ -2,19 +2,41 @@
 
 ## Current complete sectors
 
-The [complete fifth-order cubic](../order-five/README.md) fixes all three
-sixth-order trees. Both theta sectors below are completely integrated.
-The [series-parallel calculation](series-parallel/README.md) now adds all
-165 original sixth-order placements on the three corresponding four-loop
-graphs, with every physical color and all 24 external permutations.
-The [complete six-loop census](census/README.md) contains 4,420 original
-graphs and their full physical color tensors: 4,373 tensors are nonzero
-and 47 vanish identically.
+All three tree terms, both theta shapes and **all 2,750 four-loop
+placements** have been integrated at the original determining input.
+The [quadratic calculation](quadratic/README.md) adds both kinds of
+decorations on the 47 remaining graphs and rechecks the three older
+series-parallel graphs. The [nested ladder calculation](ladders/README.md)
+integrates the first three original bare six-loop contacts at arbitrary
+balanced sources. It also evaluates every finite original holomorphic
+current word on those three graphs.
 
-The full sixth-order coefficient remains open. The unevaluated sectors are
-the other **47 four-loop graphs**, with **2,585 vertex placements**, and
-the **4,373 bare six-loop scalar graphs with nonzero physical color**.
-The census and the integrated partial sectors do not assign those values.
+The [complete six-loop census](census/README.md) contains 4,420 graphs.
+Of these, 47 have identically zero color. A further two cancel under
+the [source exchange](quadratic/README.md#two-bare-six-loop-zeros-on-this-input)
+on this input. After the three solved ladders, the **remaining 4,368
+six-loop graphs** require 42,139 source representatives by the
+[independent automorphism calculation](../../../notes/reviews/2026-12-13-six-loop-orbits.md).
+The full sixth-order coefficient remains open.
+
+The following table gives the complete sum so far, divided by
+\(64(\epsilon\pi\nu)^3\), where 64 is the differential of the
+unscaled sixth-order cubic on this input.
+
+| Power of \(N\) | Rational coefficient | Coefficient of \(\pi^2\) |
+|---:|---:|---:|
+| 0 | \(\frac{329651094452783}{508540032000000}\) | \(- \frac{2998089548227}{45546209280000}\) |
+| 2 | \(\frac{752145044479435561}{274611617280000000}\) | \(- \frac{1072325038248923}{3862668902400000}\) |
+| 4 | \(\frac{1120845881280043157}{4943009111040000000}\) | \(- \frac{18491560294826023}{803435131699200000}\) |
+| 6 | \(\frac{2649061548864701}{1581762915532800000}\) | \(- \frac{23294002943581}{128549621071872000}\) |
+
+[The exact assembly](quadratic/assembly.json) includes all unexpanded
+coupling channels, four separate core totals and the source hashes.
+[Its replay](quadratic/assemble.py) recovers the result both from the
+original complete tree and theta archive and from the earlier checkpoint
+below. No remaining bare scalar is assigned a value.
+
+## Earlier checkpoint through the three series-parallel four-loop graphs
 
 [`current_checkpoint.py`](current_checkpoint.py) reconstructs the complete
 tree contribution from the original lower-order archive, checks it against
@@ -36,7 +58,7 @@ contributions. Their determining value divided by
 
 This is the complete sum of the stated integrated sectors, not the full
 coefficient of \(i_6/(\epsilon\pi\nu)^3\). The original tree/theta archive
-below and the fifth-order assembly remain unchanged. The new exact sum,
+below and the fifth-order assembly remain unchanged. This earlier sum,
 remaining counts and source hashes are in
 [`current_checkpoint.json`](current_checkpoint.json).
 
@@ -232,8 +254,8 @@ coefficient, all order-two decorations on the four-loop graphs and the
 bare six-loop contacts before dividing the whole detector value by $64$.
 There are $10+\binom{10}{2}=55$ original vertex placements on each of the
 50 four-loop graph classes, hence **2,750** four-loop decorated placements
-in the original sector. The later calculation at the top of this page
-integrates all 165 series-parallel placements, leaving 2,585. The completed
+in the original sector. The subsequent calculations at the top of this page
+integrate the entire four-loop sector and three bare six-loop ladders. The completed
 fifth-order calculation separately supplies its single order-one decorations
 and the previously missing tree. No remaining term is set to zero.
 
