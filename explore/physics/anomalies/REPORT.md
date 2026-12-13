@@ -172,7 +172,7 @@ The orientation rule of anomaly-structure (c3) agrees with the nilpotency-fixed 
 ## 9. Not done / failed
 
 - The pure gauge insertion is complete for arbitrary metric Lie algebras. Closed-field exchanges still enter the coupled theory. [Universal Jacobi reduction and exceptional quartics](q2-insertion/README.md#universal-color-identity)
-- The four-open type-I exchange at string order three on the flat threefold is complete. General closed and descendant insertions, the full coupled class and twistor type I remain open.
+- The [flat minimal type-I equation](ks-exchange/minimal.md) now has a local solution at every string order with arbitrary primary vectors and scalar descendants. Higher nonminimal states, curved backgrounds and the distinct twistor type-I problem remain open.
 - so(N) with N ≥ 10 and the so8, prism-core and K33-core four-loop alternations were stopped: the int64 einsum takes about 4 s per contraction. The all-rank three-loop orthogonal contraction is now available in the [nine-graph replay](q2-insertion/orthogonal.json).
 - One WebFetch of arXiv:2110.15257 returned a PDF binary, saved automatically by the tool and not read; the ar5iv HTML was used instead.
 - arXiv:1810.06534 was read at abstract level only.

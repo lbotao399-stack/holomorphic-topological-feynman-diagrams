@@ -452,6 +452,37 @@ def verify_exchange():
                     REV / "2026-12-13-closed.md",REV / "2026-12-13-exchange-scope.md"]
 
 
+def verify_minimal():
+    base = ROOT / "explore/physics/anomalies/ks-exchange"
+    paths = [base / "transverse.json", base / "minimal.json", REV / "2026-12-13-closed-stokes.json"]
+    primary, minimal, stokes = map(read,paths)
+    require(len(primary["mixed"]) == 4 and len(primary["gravity"]) == 16
+            and sum(bool(r["tree_tt"]) for r in primary["gravity"]) == 8, "Primary polarizations")
+    for r in primary["mixed"]:
+        require(r["open_tree"] == -2*r["sphere_tree"]
+                and 12*Fraction(r["gauge_box"]) == r["correction_tree"], "Mixed cancellation")
+    for r in primary["gravity"]:
+        require(r["tree_ss"] == r["tree_st"] == 0
+                and r["tree_tt"] == -15*Fraction(r["gauge_box"]) == -120*Fraction(r["sphere_box"]),
+                "Sphere cancellation")
+    examples = stokes["examples"]
+    faces = [r for example in examples for r in example["faces"]]
+    require(len(examples) == 38 and len(faces) == 175 and all(Fraction(r["value"]) for r in faces)
+            and sum(r["closed_spokes"]==2 for r in faces) == 161
+            and sum(r["added_order"]==0 for r in faces) == 3
+            and all(sum(Fraction(r["value"]) for r in e["faces"])==0 for e in examples),
+            "Signed five-label faces")
+    require([r["scalars"] for r in minimal["leading"]] == list(range(7))
+            and all(r["tree_distributions"]==2**r["scalars"] and r["box_distributions"]==4**r["scalars"]
+                    for r in minimal["leading"])
+            and len(minimal["off_shell_mixed"])==9
+            and all(sum(Fraction(r[k]) for k in ("box","sphere","linear_differential"))==0
+                    for r in minimal["off_shell_mixed"]), "Scalar and unrestricted vector checks")
+    return paths + [base / n for n in ("transverse.py","transverse.md","mixed_check.py","mixed-check.md",
+                                       "koszul.md","koszul.py","minimal.py","minimal.md")] + [
+        REV / ("2026-12-13-"+n+suffix) for n in ("transverse","closed-stokes") for suffix in (".py",".md")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -463,10 +494,10 @@ def assessment():
     evidence = [BASE] + verify_lift() + verify_currents() + verify_three_stars() + verify_plane()
     evidence += verify_span() + verify_six_d() + verify_tetrahedra() + verify_ten_d()
     evidence += verify_towers() + verify_bulk_angular()
-    evidence += verify_continuations() + verify_exchange()
+    evidence += verify_continuations() + verify_exchange() + verify_minimal()
     increments = {"B1": Fraction(1,4), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
                   "B4": Fraction(1,16), "B2": Fraction(1,32), "A3": Fraction(1,16),
-                  "B5": Fraction(1,8)}
+                  "B5": Fraction(3,16)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
