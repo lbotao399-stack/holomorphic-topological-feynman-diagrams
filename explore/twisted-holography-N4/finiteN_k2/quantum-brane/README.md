@@ -2,6 +2,8 @@
 
 The [ghost contact](../../quantum_bulk_effects/branes/AUXILIARY_GAUGE_TERM.md) forces a correction to the ordinary auxiliary gauge action. In the absolute heat prescription of [Li–Liu–Chang](../../../../sources/LLC_main.tex#L3969) we determine it in every order. It acts on the original trace and meson chains, including both types of antifield, and commutes with stabilization after taking the relative quotient. In the range of the [classical comparison](../determinant-sector/general-flavour-endpoint/recovered_comparison.md#10-exact-onset-all-degree-boundary-case-and-physical-range), Berezin integration is a quantum quasi-isomorphism. In particular the rank-two level-24 threshold class lifts **with all four quantum corrections** for two or more flavours.
 
+At one flavour the [quantum charge classification](persistence/README.md) determines which of the 1,995 charges through level 24 are isomorphisms. Two independent corrections to the prescribed threshold lift have identically zero image. At every rank at least two and every positive number of flavours, [injectivity fails at every level from onset](persistence/axes.md). See the [independent character and minor calculation](../../../../notes/reviews/2026-12-13-persistence.md).
+
 This constructs a quantization of the gauged auxiliary complex using the absolute boundary supercharge as input. An independent derivation from a bulk brane action, or a choice among extensions of a differential known only on physical invariants, would require additional information.
 
 ## Extracting the contact

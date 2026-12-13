@@ -1285,6 +1285,24 @@ def verify_constant_rank():
         REV/("2026-12-13-zero-rank"+ext) for ext in (".md",".json",".py")]
 
 
+def verify_persistence():
+    base = ROOT/"explore/twisted-holography-N4/finiteN_k2/quantum-brane/persistence"
+    a,b = read(base/"index.json"),read(REV/"2026-12-13-persistence.json")
+    require(a["levels"][16:]==b["levels"] and list(map(sum,zip(*a["levels"])))[1:]
+            ==[1995,606,1389,266387,726999] and b["families"]==1995 and b["positive"]==1389
+            and b["orbits"]==len(a["charges"])==297, "Quantum charge counts and lower bounds")
+    require(b["threshold"]==a["threshold"] and [7,2,664] in b["threshold"]
+            and [[4,4,4,0,0],1,384,3708,153012,159,12251,225997] in a["charges"],
+            "Threshold ambiguity")
+    require([v["determinant"] for v in a["checks"]]==[v["determinant"] for v in b["minors"]]
+            ==[-3,-6,-54] and b["hall"]["tested_nonempty_subsets"]==3218, "Exceptional ranks")
+    u, = a["representatives"]
+    require(u["cycles"]==b["shifted"]["cycles"] and b["shifted"]["determinants"]==[3240000,10800]
+            and b["shifted"]["image_positions"]==46 and len(b["axis_counts"])==5, "Two kernel lifts")
+    return [base/f for f in ("README.md","axes.md","index.py","index.json")]+[base.parent/"README.md"]+[
+        REV/("2026-12-13-persistence"+ext) for ext in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1320,9 +1338,10 @@ def assessment():
     evidence += verify_bending()
     evidence += verify_double_stars()
     evidence += verify_constant_rank()
+    evidence += verify_persistence()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(23,32),
                   "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
-                  "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(15,64)}
+                  "B5": Fraction(5,16), "B6": Fraction(5,8), "C4": Fraction(3,8), "A4": Fraction(15,64)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
