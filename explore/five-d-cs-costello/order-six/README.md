@@ -1,6 +1,12 @@
 # Sixth-order original contributions in five-dimensional Chern–Simons theory
 
-## Current complete sectors
+## Full series and finite-period status
+
+The [logarithmic series](logarithmic/README.md) includes all remaining terms with geometric truncation estimates. Its first level has been [independently evaluated](../../../notes/reviews/2026-12-13-logarithmic.md) on all **37,126 assignments on 4,024 graphs**, including all eight mixed assignments. All four complete intervals still contain zero.
+
+The [cumulative finite channels](links/repeated.json) now include all 112 simple ten-vertex cores with a two-edge cut. The [last 32 geometries](links/repeated.md) use repeated marked paths. Their physical subtotal is positive exactly at integer ranks 2 through 16 by the [signed replay](../../../notes/reviews/2026-12-13-repeated-cores.md). The first lattice sum does not reduce the number of finite evaluations outstanding.
+
+## Earlier sectors and intermediate counts
 
 All three tree terms, both theta shapes and **all 2,750 four-loop
 placements** have been integrated at the original determining input.

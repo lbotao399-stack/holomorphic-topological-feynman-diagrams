@@ -52,7 +52,7 @@ def geometry(i):
     return (m, row), (marks, edges), ids + slot, links
 
 
-def evaluate_edges(i, t):
+def evaluate_edges(i, t, layout=geometry):
     records = {}
     segments = iter(t)
     for path in reduce.graphs[i]["chains"]:
@@ -65,11 +65,12 @@ def evaluate_edges(i, t):
         for x, y in pair:
             a, l = records[frozenset((x, y))]
             T.append(sum(l))
-            if len(l) == 2:
-                tails.append(l[1 if x == a else 0] / sum(l))
+            if x != a:
+                l = l[::-1]
+            tails.extend(sum(l[k:]) / sum(l) for k in range(1, len(l)))
         return T, tails
 
-    (m, l), (marks, r), ids, links = geometry(i)
+    (m, l), (marks, r), ids, links = layout(i)
     return side(l), side(r), ids, side(links)[0]
 
 
@@ -78,9 +79,9 @@ def substitute(poly, args):
     return Q(str(monomial_sum(poly, rational)))
 
 
-def predict(i, t, c, d):
-    (m, _), (marks, _), _, _ = geometry(i)
-    (ta, sa), (tb, sb), ids, (e, f) = evaluate_edges(i, t)
+def predict(i, t, c, d, layout=geometry):
+    (m, _), (marks, _), _, _ = layout(i)
+    (ta, sa), (tb, sb), ids, (e, f) = evaluate_edges(i, t, layout)
     q, l, v, w = forms(m)
     A, _, fa = diamond(ta)
     Qa, V, W = (substitute(p, ta + sa) for p in (q, v, w))
@@ -211,7 +212,7 @@ def integrate(m, right):
     }
 
 
-def frame_checks(i):
+def frame_checks(i, layout=geometry):
     edges = [(x, y) for path in reduce.graphs[i]["chains"] for x, y in zip(path, path[1:])]
     signs = set()
     checks = []
@@ -224,10 +225,10 @@ def frame_checks(i):
         seed = i + j
         t = [Q(x) for x in Random(seed).sample(range(1, 50), 19)]
         actual, U = original.density(edges, t, p, omit=9 * j)
-        x, y, z, w = [p[k] for k in geometry(i)[2]]
+        x, y, z, w = [p[k] for k in layout(i)[2]]
         delta = cross(x, y)
         c, d = Q(cross(w, z), delta), Q(cross(x, z), delta)
-        value, V = predict(i, t, c, d)
+        value, V = predict(i, t, c, d, layout)
         value *= delta**6
         assert U == V and value and actual**2 == value**2
         signs.add(int(actual / value))
@@ -236,16 +237,19 @@ def frame_checks(i):
     return signs.pop(), checks
 
 
-def physical():
+def physical(cases=CASES, layout=geometry, extra=None):
     assert len(CASES) == 69
     profiles = json.loads((HERE / "sides.json").read_text())["profiles"]
+    if extra:
+        assert not set(profiles).intersection(extra)
+        profiles.update(extra)
     terms = {}
     archive = {}
     totals = Counter()
     assignments = checks = 0
-    for i in CASES:
-        sign, calibration = frame_checks(i)
-        (l, _), (r, _), order, _ = geometry(i)
+    for i in cases:
+        sign, calibration = frame_checks(i, layout)
+        (l, _), (r, _), order, _ = layout(i)
         right = {tuple(key): (Q(a), Q(b)) for *key, a, b in profiles[side3.tag(r)]["moments"]}
         f = cleared(l)
         poly = {k: tuple(sign * x for x in v) for k, v in integrate(l, right).items()}
@@ -272,7 +276,7 @@ def physical():
                     totals[k, j] += x * c
         archive[i] = {"".join(map(str, p)): list(map(str, w)) for p, w in values.items()}
     return dict(
-        original_graphs=list(CASES),
+        original_graphs=list(cases),
         details=terms,
         original_geometric=archive,
         assignments=assignments,
@@ -284,10 +288,12 @@ def physical():
     )
 
 
-def assemble(path, emit=None):
-    prev = json.loads((HERE / "parallel.json").read_text())
+def assemble(
+    path, emit=None, cases=CASES, layout=geometry, extra=None, previous="parallel.json", empty=()
+):
+    prev = json.loads((HERE / previous).read_text())
     assert sha256(path.read_bytes()).hexdigest() == prev["remaining_sha256"]
-    data = physical()
+    data = physical(cases, layout, extra)
     digest = sha256()
     removed = Counter()
     remaining = Counter()
@@ -297,7 +303,7 @@ def assemble(path, emit=None):
     with path.open("rb") as f:
         for line in f:
             i, p, weights = json.loads(line)
-            if i in CASES:
+            if i in cases:
                 used.add(i)
                 removed["representatives"] += 1
                 removed["coefficients"] += len(weights)
@@ -312,7 +318,8 @@ def assemble(path, emit=None):
                 digest.update(line)
                 if emit:
                     emit.write(line)
-    assert used == set(CASES)
+    assert used == set(cases) - set(empty)
+    assert all(not any(original.color_weights(i).values()) for i in empty)
     assert all(str(sparse[k, j]) == data["before_64"][k][j] for k in RANKS for j in range(3))
     assert len(residual) + len(used) == prev["remaining_outside_mixed"]["graphs"]
     assert all(removed[k] + remaining[k] == prev["remaining_outside_mixed"][k] for k in remaining)

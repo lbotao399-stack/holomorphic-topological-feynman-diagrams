@@ -1006,6 +1006,47 @@ def verify_counterterm_weights():
         for ext in (".md",".json",".py")] + [REV/"2026-12-13-odd-current.cpp"]
 
 
+def verify_repeated():
+    base = ROOT/"explore/five-d-cs-costello/order-six"
+    prev = read(base/"links/cuts.json")
+    complete = read(base/"links/repeated.json")
+    replay = read(REV/"2026-12-13-repeated-cores.json")
+    require(complete["sparse_sha256"]==prev["remaining_sha256"] and complete["total_simple_four_six"]==112
+            and len(complete["details"])==32 and complete["zero_colour"]==[447,2254]
+            and complete["assignments"]==replay["assignments"]==768 and replay["original_charts"]==64
+            and replay["orientation_choices"]==524288 and replay["source_monomials"]==187
+            and complete["signed_automorphism_checks"]==2064 and complete["new_right_settings"]==24146,
+            "Repeated-mark orientations")
+    require(complete["after_64"]==replay["normalized"]
+            and complete["removed_sparse"]==dict(coefficients=274,representatives=126)
+            and complete["pending_including_mixed"]==dict(graphs=4024,representatives=37126)
+            and not complete["full_i6_computed"], "Simple cut census")
+    for k,values in complete["after_64"].items():
+        require([str(Fraction(a)+Fraction(b)) for a,b in zip(prev["finite_channels"][k],values,strict=True)]
+                ==complete["finite_channels"][k] and replay["all_finite_through_repeated_times_ten_to_23"][k][1]<0,
+                "Rank channel "+k)
+    b = replay["bounds_times_ten_to_23"]
+    require(b["0"][1]<0 and b["2"][0]>0 and b["4"][0]>0 and b["6"][1]<0 and
+            all(s*sum(v[int(s<0)]*n**int(k) for k,v in b.items())>0
+                for n,s in ((1,-1),(2,1),(16,1),(17,-1))), "Two changes of sign")
+    folder = base/"logarithmic"
+    data = read(folder/"sample.json")
+    grid = read(folder/"grid.json")
+    test = read(REV/"2026-12-13-logarithmic.json")
+    raw, bounds = test["central"],test["bounds"]
+    require(data["source_sha256"]==complete["remaining_sha256"]
+            and data["counts"]==raw["counts"]==dict(coefficients=95087,placements=37126,nonzero=34797)
+            and raw["graphs"]==data["graphs"]==4024 and raw["radicals"]==len(data["radicals"])==1583
+            and raw["raw_sha256"]==data["raw_sha256"] and raw["mass"]==data["mass"], "Log grid")
+    require(grid["unit_sample"]==bounds["unit_sample"] and grid["scaled_by"]==bounds["scale"]==10**24
+            and grid["analytic_errors_below_inverse_powers_of_two"]==bounds["thresholds"]
+            and bounds["thresholds"]["64"]["n"]==131
+            and all(r["full"][0]<0<r["full"][1] for r in grid["unit_sample"].values()), "Error intervals")
+    return [p for p in sorted(folder.iterdir()) if p.suffix in (".py",".md",".json")] + [
+        base/"README.md"] + [p.with_suffix(ext) for p in (base/"links/repeated",
+        REV/"2026-12-13-repeated-cores",REV/"2026-12-13-logarithmic") for ext in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1032,8 +1073,9 @@ def assessment():
     evidence += verify_rigidity()
     evidence += verify_crossing_four()
     evidence += verify_counterterm_weights()
+    evidence += verify_repeated()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
-                  "B4": Fraction(1,16), "B2": Fraction(3,16), "A3": Fraction(1,4),
+                  "B4": Fraction(1,16), "B2": Fraction(7,32), "A3": Fraction(1,4),
                   "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(1,8)}
     for row, increment in increments.items():
         scores[row] += increment

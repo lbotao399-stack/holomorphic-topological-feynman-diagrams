@@ -47,7 +47,7 @@ def close(index):
 
 
 def row(mark, k, index):
-    return tuple(1 + int(k[j]) + int(j in mark[1:]) for j in range(8)) + (close(index),)
+    return tuple(1 + int(k[j]) + mark[1:].count(j) for j in range(8)) + (close(index),)
 
 
 @cache
@@ -92,6 +92,11 @@ def integral(mark):
         for p in range(3):
             for q in range(3 - p):
                 poly = value * V**p * W**q
+                if mark[1] == mark[2]:
+                    # The second downstream fraction is r times a free unit variable.
+                    poly = local.CTX.from_dict(
+                        {(*k[:8], k[8] + k[9] + 1, *k[9:]): c for k, c in poly.terms()}
+                    )
                 den = 1
                 for t in (8, 9):
                     factor, poly = poly.integral(t)
