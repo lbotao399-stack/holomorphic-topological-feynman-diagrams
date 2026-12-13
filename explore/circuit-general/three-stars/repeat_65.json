@@ -1,0 +1,269 @@
+{
+  "coefficient_bound": "55654744826403737173051238",
+  "coefficient_slots": 431300,
+  "core_edges": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ]
+  ],
+  "denominator": 60,
+  "density_controls": [
+    {
+      "complete_numerator": "30711677305690188343572480000",
+      "resistances": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "complete_numerator": "180483314863100588867584000",
+      "resistances": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "independent_exact_fibres": [
+    {
+      "conductances": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_equality": true,
+      "integrated_fibre_value": "-161576/8303765625",
+      "rational_cubature_nodes": 13,
+      "reciprocal_numerator": "-15901502040"
+    },
+    {
+      "conductances": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1
+      ],
+      "exact_equality": true,
+      "integrated_fibre_value": "449617279181745659904/473565954509747950671971",
+      "rational_cubature_nodes": 13,
+      "reciprocal_numerator": "401535778876016/3"
+    }
+  ],
+  "index": 65,
+  "integer_determinant_line": {
+    "base": [
+      2,
+      11,
+      3,
+      17,
+      5,
+      19,
+      7,
+      23,
+      13,
+      29
+    ],
+    "chain_multiplier": 24,
+    "chain_slot": 8,
+    "determinant_evaluations": 650,
+    "first_value": "-11146034263159738328999192696175104107826749440",
+    "last_value": "-4538716366733251382942520938128504823818901323512051585007206027803990166224240640",
+    "line_values_sha256": "ca2a15eb273f04e2d9a85f6bafeba33b57d02b3e89a4f22ba37ef63bf37adba4",
+    "original_chain_edges": [
+      8,
+      10
+    ],
+    "slope": [
+      7,
+      2,
+      17,
+      5,
+      23,
+      3,
+      29,
+      13,
+      19,
+      11
+    ]
+  },
+  "linear_minor_coefficients_sha256": "344e9a2e5501a7e6ddbad283f7040c0944778fd2fd120c56cae6c3e211bb1f5a",
+  "linear_minor_prefactor": "2",
+  "max_abs_integer": "11255921600",
+  "modular_controls": [
+    [
+      2147483647,
+      2064336099
+    ],
+    [
+      2147483629,
+      1757606603
+    ],
+    [
+      2147483587,
+      1757607708
+    ]
+  ],
+  "modulus": "9903519940736477367306812281",
+  "nonzero_coefficients": 231639,
+  "original_edges": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "primes": [
+    2147483647,
+    2147483629,
+    2147483587
+  ],
+  "proper_cyclic_face_minimum_margins": {
+    "1": 1,
+    "2": 27,
+    "3": 31,
+    "4": 90,
+    "5": 75,
+    "6": 134,
+    "7": 78,
+    "8": 99
+  },
+  "q": 7,
+  "record_sha256": "4fe531ef3f917f09d27a6719ff0944d284634985f0eb5dda820e3680445e7a5c",
+  "sources": [
+    [
+      "2",
+      "-3"
+    ],
+    [
+      "3",
+      "3"
+    ],
+    [
+      "-1",
+      "-2"
+    ],
+    [
+      "1",
+      "-3"
+    ],
+    [
+      "-2",
+      "0"
+    ],
+    [
+      "1",
+      "3"
+    ],
+    [
+      "-4",
+      "2"
+    ]
+  ],
+  "terms_sha256": "ae20814e3c2c957f597106f8c21c076d6d22ca8461592733f4ca521ac28acfa8"
+}

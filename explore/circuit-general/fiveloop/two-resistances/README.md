@@ -1,5 +1,7 @@
 # Two resistance integrations on the eleven open five-loop kernels
 
+A [later calculation](../../three-stars/README.md) completes the historical kernels for graphs 57, 61 and 65 and proves their stronger integer-index bound. This report describes the eleven cases before that integration.
+
 Use the eleven original oriented edges, root and integer sources of the five-loop $\mathbb C^2$ census. At the historical sources we integrate the physical density over any two positive resistances, with arbitrary positive values for the other nine. Setting one of the nine to one fixes the projective scale and leaves eight integrations for the full kernel. Every result at rational remaining resistances is rational plus a rational multiple of the logarithm of a positive rational number.
 
 For graph 68 with edges 0 and 1 integrated and every other resistance one, the result is

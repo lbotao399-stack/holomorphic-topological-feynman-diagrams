@@ -1,0 +1,132 @@
+{
+  "ordinary_cases": 5120,
+  "triangle_degrees": {
+    "2": {
+      "total": 1,
+      "nonzero": 1,
+      "equal_degree": 1
+    },
+    "3": {
+      "total": 7,
+      "nonzero": 6,
+      "equal_degree": 5
+    },
+    "4": {
+      "total": 23,
+      "nonzero": 19,
+      "equal_degree": 14
+    },
+    "5": {
+      "total": 54,
+      "nonzero": 44,
+      "equal_degree": 30
+    },
+    "6": {
+      "total": 105,
+      "nonzero": 85,
+      "equal_degree": 55
+    },
+    "7": {
+      "total": 181,
+      "nonzero": 146,
+      "equal_degree": 91
+    },
+    "8": {
+      "total": 287,
+      "nonzero": 231,
+      "equal_degree": 140
+    },
+    "9": {
+      "total": 428,
+      "nonzero": 344,
+      "equal_degree": 204
+    },
+    "10": {
+      "total": 609,
+      "nonzero": 489,
+      "equal_degree": 285
+    },
+    "11": {
+      "total": 835,
+      "nonzero": 670,
+      "equal_degree": 385
+    }
+  },
+  "sharpness": {
+    "q2_unit": "36*z3*z3",
+    "q3_rows": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "matrix": [
+      [
+        "-1/36",
+        "2",
+        "-5/3",
+        "0"
+      ],
+      [
+        "11/36",
+        "-1/3",
+        "0",
+        "1/2"
+      ],
+      [
+        "-7/12",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "1/18",
+        "-1/3",
+        "0",
+        "1/2"
+      ]
+    ],
+    "determinant": "-5/24"
+  },
+  "cases": [
+    {
+      "index": 57,
+      "input_sha256_excluding_seconds": "bb24629e824eadc9e48ad0f4d1551da131c24e7a530bbe3204af2442797789cc",
+      "scalar_terms": 208098,
+      "direct_rows": 6511,
+      "inverted_rows": 6686,
+      "channels": {
+        "1": "273948513593/15676416000",
+        "z3": "191150233/2551500",
+        "z3*z3": "-85817/31500",
+        "z5": "-2382973/22680"
+      }
+    },
+    {
+      "index": 61,
+      "input_sha256_excluding_seconds": "882a96cbcc68eb38e09d129bfb3b53af769fe9f14160f4035100a1a61e646605",
+      "scalar_terms": 158394,
+      "direct_rows": 6179,
+      "inverted_rows": 6349,
+      "channels": {
+        "1": "233527528069/653184000",
+        "z3": "1508731507/1512000",
+        "z3*z3": "11647/5250",
+        "z5": "-22739231/15120"
+      }
+    },
+    {
+      "index": 65,
+      "input_sha256_excluding_seconds": "4fe531ef3f917f09d27a6719ff0944d284634985f0eb5dda820e3680445e7a5c",
+      "scalar_terms": 231639,
+      "direct_rows": 6195,
+      "inverted_rows": 6474,
+      "channels": {
+        "1": "374256537211/40824000",
+        "z3": "3734381783/94500",
+        "z3*z3": "-1061201/525",
+        "z5": "-245074006/4725"
+      }
+    }
+  ]
+}

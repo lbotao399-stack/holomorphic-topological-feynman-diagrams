@@ -192,7 +192,7 @@ Checks [chk `check_fk5.log`, `check_B_rational.log`]:
 - SP graph #5 against `htk.kernel_exact`: 1432537/86400, match.
 - B-class source patterns (bivalent vertices plus extra vertices chosen so that S, P, Y0 reduce the graph; 3 sources) must give rational kernels. #32 (K5−e) = 7533/128000; #45 (W5) = −9/1600; #42, #64, #69, #56, #63 = 0. All rational, with every ζ part cancelling.
 
-The original integration covers 58/70. At the recorded sources, the complete density and all current moments of graph 50 also vanish. This brings coverage to 59/70. [Exact fixed-source classification](source_rank/README.md)
+The original integration covers 58/70. At the recorded sources, the complete density and all current moments of graph 50 also vanish. That step brought coverage to 59/70. The [three complete bipartite-plus-edge integrals](../three-stars/README.md) raise the total to 62/70. [Exact fixed-source classification](source_rank/README.md)
 
 | # | core | gen class | K(λ;0) |
 |---|---|---|---|
@@ -258,12 +258,11 @@ The original integration covers 58/70. At the recorded sources, the complete den
 - Full table with core-vector counts and timings: `d2_kernels.md` (110–360 s per graph).
 - Period field [chk]: K4 → Q+Qζ₃; W4, prism, K33, K5−e → Q+Qζ₃+Qζ₅; W5 → +ζ₇; K4⊕K4, V7_1 → Q+Qζ₃+Qζ₃².
 
-For the remaining eleven fixed-source kernels, [two original resistance integrations](two-resistances/README.md) give all 605 pair marginals in either order. The reduced expression takes both signs on every graph. Seven kernels have ordinary multiple-zeta upper bounds and four have alternating Euler-sum upper bounds, at every finite insertion order. Eight projective integrations remain for each historical bare value.
+The [pair calculation](two-resistances/README.md) gives all 605 two-resistance marginals for the eleven cases open at that checkpoint. Graphs 57, 61 and 65 now have [complete historical values](../three-stars/kernels.json) and an [all-order current bound](../three-stars/periods.md). Eight historical bare kernels remain.
 
 | graphs | core |
 |---|---|
 | 49, 51, 53, 54, 58 | Z5 |
-| 57, 61, 65 | K33+e |
 | 66 | V7_0 |
 | 68 | V7_2 |
 | 67 | V7_3 |
@@ -298,5 +297,5 @@ The [complete SP twistor integration](../five-loop-twistor-sp/README.md) and [18
 - Five-loop tables at q ≥ 6 (q ≥ 5 for V7/V8): too large in exact Python.
 - Relations alone leave 2 free q=3 parameters for Z5; the q=2 literature value fixes one, and the q=4 V7_3, V8_2, V8_4 levels fix the other [chk].
 - `rec5` recursion without a table is insufficient.
-- D=2: the eleven graphs listed in §4.1. The [historical twistor table](../twistor-completion/kernels.csv) is complete. The [bulk3 star calculation](../bulk3-star/README.md) leaves 299 supported-source bare polynomials and 319 first-current tensors open. [Bulk3 progress](../five-loop-prism-currents/README.md)
+- D=2: the eight graphs listed in §4.1. The [historical twistor table](../twistor-completion/kernels.csv) is complete. The [bulk3 star calculation](../bulk3-star/README.md) leaves 299 supported-source bare polynomials and 319 first-current tensors open. [Bulk3 progress](../five-loop-prism-currents/README.md)
 - Timings: Z5 q=3..4 joint 494 s; non-planar q=3..4 765 s; K33+e q=5 273 s; Z5 q=5 308 s; V q=4 951 s; peak memory ≤ 1.6 GB.

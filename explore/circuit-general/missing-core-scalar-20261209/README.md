@@ -1,5 +1,7 @@
 # Four-loop scalar cuts for the unresolved five-loop kernels
 
+The [subsequent three-star calculation](../three-stars/README.md) integrates the complete kernels of graphs 57, 61 and 65, including the graph 65 numerator below. The status in the remainder of this report describes the earlier calculation.
+
 This directory adds a working four-loop dimension-transport backend and an
 exact, independently checked denominator-level-seven scalar period. It also
 contains the entire original fixed-source polynomial of historical complex

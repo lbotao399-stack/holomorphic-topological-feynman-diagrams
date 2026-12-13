@@ -100,6 +100,39 @@ def verify_currents():
                     REV / "2026-12-13-bulk3-currents.md"]
 
 
+def verify_three_stars():
+    base = ROOT / "explore/circuit-general/three-stars"
+    files = [base / name for name in ("kernels.json", "controls.json", "regulator.json",
+                                     "regulator_controls.json", "original_57_61.json", "repeat_65.json")]
+    files += [REV / name for name in ("2026-12-13-three-stars.json", "2026-12-13-diagonal.json")]
+    results, controls, euler, checks, original, replay, review, diagonal = map(read, files)
+    original["65"] = replay
+    require([item["index"] for item in results["cases"]] == [57, 61, 65]
+            and results["remaining_historical_c2"] == [49,51,53,54,58,66,67,68]
+            and sum(r["terms"] for r in results["cases"]) == 598131, "Three-star inputs")
+    for r, comparison in zip(results["cases"], review["cases"], strict=True):
+        key = str(r["index"])
+        raw = original[key]
+        second = euler["cases"][key]
+        require(r["index"] == comparison["index"] and r["diagonal_terms"] == 0
+                and r["record_sha256"] == second["original_sha256"]
+                and raw["record_sha256"] == comparison["input_sha256_excluding_seconds"]
+                and raw["integer_determinant_line"]["determinant_evaluations"] == 650
+                and r["terms"] == comparison["scalar_terms"] == second["original_terms"]
+                and r["plane_rows"] == comparison["direct_rows"] == second["combined_terms"]
+                and r["channels"] == comparison["channels"] == second["value"],
+                "Three-star integral " + key)
+    require(controls["3"]["determinant"] == review["sharpness"]["determinant"] == "-5/24"
+            and controls["3"]["orbits"] == 18 and review["ordinary_cases"] == 5120
+            and sum(r["negative_coefficients"] for r in diagonal) == 47784
+            and sum(r["triangles"] for r in diagonal) == 3641, "Period proof controls")
+    for level, count in (("2",1), ("4",429)):
+        require(controls[level]["orbits"] == checks[level]["checked"] == count
+                and controls[level]["values_sha256"] == checks[level]["sha256"], "Scalar agreement")
+    return files + [base / "periods.md", base / "triangles.md", REV / "2026-12-13-three-stars.md",
+                    REV / "2026-12-13-diagonal.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -108,8 +141,8 @@ def assessment():
     before = sum(scores.values())
     require(len(scores) == 18 and before == Fraction(baseline["after_total"]) == Fraction(187, 2),
             "Earlier ledger")
-    evidence = [BASE] + verify_lift() + verify_currents()
-    increments = {"B1": Fraction(1, 4), "A2": Fraction(1, 16)}
+    evidence = [BASE] + verify_lift() + verify_currents() + verify_three_stars()
+    increments = {"B1": Fraction(1, 4), "A2": Fraction(1, 16) + Fraction(1, 8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
