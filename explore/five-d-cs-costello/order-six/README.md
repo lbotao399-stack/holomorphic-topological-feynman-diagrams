@@ -2,7 +2,7 @@
 
 ## Full series and finite-period status
 
-The [logarithmic series](logarithmic/README.md) includes all remaining terms with geometric truncation estimates. Its first level has been [independently evaluated](../../../notes/reviews/2026-12-13-logarithmic.md) on all **37,126 assignments on 4,024 graphs**, including all eight mixed assignments. All four complete intervals still contain zero.
+The [logarithmic series](logarithmic/README.md) includes all remaining terms with geometric truncation estimates. Its first level has been [independently evaluated](../../../notes/reviews/2026-12-13-logarithmic.md) on all **37,126 assignments on 4,024 graphs**, including all eight mixed assignments. All four first-level enclosures contain zero. The [constant rank coefficient](zero-rank/README.md) now follows exactly from a different choice of four inputs. It is $-1/720$ after removing the standard sixth-order tensor and scale. The outstanding sum in that channel is strictly positive. The $N^2,N^4,N^6$ channels remain open. The [independent check](../../../notes/reviews/2026-12-13-zero-rank.md) reconstructs all 178,128 color placements and the signed subtraction.
 
 The [cumulative finite channels](links/repeated.json) now include all 112 simple ten-vertex cores with a two-edge cut. The [last 32 geometries](links/repeated.md) use repeated marked paths. Their physical subtotal is positive exactly at integer ranks 2 through 16 by the [signed replay](../../../notes/reviews/2026-12-13-repeated-cores.md). The first lattice sum does not reduce the number of finite evaluations outstanding.
 

@@ -1264,6 +1264,27 @@ def verify_double_stars():
             for ext in (".md",".py",".json")]
 
 
+def verify_constant_rank():
+    base = ROOT/"explore/five-d-cs-costello/order-six/zero-rank"
+    x = read(base/"zero.json")
+    y = read(REV/"2026-12-13-zero-rank.json")
+    require(x["colors"]==y["color_checks"] and x["colors"]["labelled_checks"]==178128
+            and min(x["colors"]["minimum_surviving_power"].values())==1
+            and 2*y["coefficient_bound"]<y["base"], "Fixed color cancellations")
+    from math import factorial
+    values = [str(Fraction((-1)**(j//2), factorial(j))) for j in range(13)]
+    require(x["tree"]["normalized_through_six"]==values[:7] and y["signed_tree"]==values
+            and x["tree"]["recurrence_through"]>=100, "Constant rank tree equation")
+    a,b = x["consequences"], y["archive"]
+    require(a["normalized_pending"]==b["pending"] and a["entire_bare_before_dividing_by_64"]==b["cyclic_bare"]
+            and a["graphs_and_assignments"]==dict(graphs=4024,representatives=37126)
+            and b["floor_pending_times_10_to_20"]==12729359376076181
+            and [Fraction(v)+Fraction(w) for v,w in zip(a["finite"],b["pending"],strict=True)]
+                ==[Fraction(-1,720),0,0], "Cyclic subtraction")
+    return [base/f for f in ("README.md","zero.py","zero.json")]+[base.parent/"README.md"]+[
+        REV/("2026-12-13-zero-rank"+ext) for ext in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1298,8 +1319,9 @@ def assessment():
     evidence += verify_variation()
     evidence += verify_bending()
     evidence += verify_double_stars()
+    evidence += verify_constant_rank()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(23,32),
-                  "B4": Fraction(1,16), "B2": Fraction(7,32), "A3": Fraction(1,4),
+                  "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
                   "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(15,64)}
     for row, increment in increments.items():
         scores[row] += increment

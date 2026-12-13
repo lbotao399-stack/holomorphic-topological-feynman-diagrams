@@ -1,0 +1,71 @@
+{
+  "colors": {
+    "checks": {
+      "four_one_order_two": 6000,
+      "four_two_order_one": 27000,
+      "six_bare": 53040,
+      "two_theta": 3024
+    },
+    "labelled_checks": 178128,
+    "minimum_surviving_power": {
+      "four_one_order_two": 1,
+      "four_two_order_one": 2,
+      "six_bare": 1,
+      "two_theta": 1
+    },
+    "nonempty": {
+      "four_one_order_two": 5600,
+      "four_two_order_one": 16896,
+      "six_bare": 51448,
+      "two_theta": 2816
+    },
+    "normalized_sha256": "4a2a61ff70898e87018a1d2492e202a6ba4ec53a70c846be613a6e213da0ae0e"
+  },
+  "consequences": {
+    "entire_bare_before_dividing_by_64": [
+      "-330357414695983/7945938000000",
+      "2998089548227/711659520000"
+    ],
+    "finite": [
+      "43675146090861569/67404669696000000",
+      "-59602415144892031/903864523161600000",
+      "1362008267/98379812044800"
+    ],
+    "graphs_and_assignments": {
+      "graphs": 4024,
+      "representatives": 37126
+    },
+    "normalized_pending": [
+      "-43768763687661569/67404669696000000",
+      "59602415144892031/903864523161600000",
+      "-1362008267/98379812044800"
+    ],
+    "positive_pending_open_bounds": [
+      "127293593/1000000000000",
+      "63646797/500000000000"
+    ]
+  },
+  "tree": {
+    "constant_pairings": [
+      "-4*b*c*d - 2*d**2",
+      "c**2 + d**2",
+      "2*b*v - u"
+    ],
+    "normalized_through_six": [
+      "1",
+      "1",
+      "-1/2",
+      "-1/6",
+      "1/24",
+      "1/120",
+      "-1/720"
+    ],
+    "recurrence_through": 100,
+    "signed_pairings": [
+      "2*N**2*b**2*d**2 - 8*N*b**2*d**2 + 2*N*b*c*d + 8*b**2*d**2 - 4*b*c*d",
+      "-N**2*b**2*d**2 + 4*N*b**2*d**2 - 4*b**2*d**2 + c**2",
+      "-N*b*v + 2*b*v - u"
+    ],
+    "tree_variables": "c=C(x), d=S(x), u=C(2x), v=S(2x), b^2=-1/4"
+  }
+}
