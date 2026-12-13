@@ -1554,6 +1554,36 @@ def verify_signed_wagner():
         REV/("2026-12-13-wagner-signed"+e) for e in (".md",".py",".json")]
 
 
+def verify_classical_twist():
+    base = ROOT/"explore/sugra-11d-qme/curvature-coupling"
+    z,u,c = (read(base/"linear"/(name+".json")) for name in ("zero","symbol","trees"))
+    a = read(REV/"2026-12-13-spinor-block.json")
+    require(z["ranks_J_B_L_M"]==[16,121,6,35] and z["open_entries"]==a["nonzero"]==116
+            and a["entries"]==352**2 and sum(a["ranks"])==35
+            and z["surviving"]==a["cohomology"]==1386-2*(2*(16+121)+35)
+            and z["distinct_labels"]==a["labels"]==480, "Physical algebraic differential")
+    require(u["kinetic"]==[["beta",3,120],["gamma",-3,120]]
+            and len(u["symbol_types"])==7 and len(u["pairing_types"])==3
+            and c["component_types"]==[[0,3,0,5,1,2],[2,1,0,5,1,1]]
+            and all(c[i]["contractions"]==c[i]["relations_rank"]+1==n and c[i]["wave"]==1
+                    for i,n in (("mixed",6),("potential",9)))
+            and Fraction(c["oscillatory_ratio"])*3483648==Fraction(63,256),
+            "Cyclic linear transfer and two independent cubics")
+    p,t,g = (read(base/"walker"/(name+".json")) for name in ("cubic","local","gauge"))
+    require(sum(p["dimensions"].values())==1386 and p["polarizations"]==[1]*6
+            and all(not v[1] for v in p["linear_and_equations"].values())
+            and t["derivatives"]["rank"]==4 and t["derivatives"]["kernel"]==36
+            and [s["parity"] for s in g["signs"]]==[1,-1]
+            and all(s["metric_rank"]==26 and s["tensor_equations"]==8800 for s in g["signs"]),
+            "Local homotopy, metric and three-form comparisons")
+    return [base/"README.md"]+[base/sub/(name+ext) for sub,names in
+            (("linear",("zero","symbol","trees")),("walker",("local","gauge","cubic")))
+            for name in names for ext in (".py",".json",".md")]+[
+        REV/("2026-12-13-spinor-block"+ext) for ext in (".py",".json",".md")]+[
+        REV/("2026-12-13-"+name+".md") for name in
+        ("cyclic-symbol","tree-rigidity","compact-cubic","local-transfer","flat-variation")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1600,9 +1630,10 @@ def assessment():
     evidence += verify_ordered_links()
     evidence += verify_compact_comparison()
     evidence += verify_signed_wagner()
+    evidence += verify_classical_twist()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
-                  "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(15,16), "A4": Fraction(15,64)}
+                  "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(31,32), "A4": Fraction(15,64)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

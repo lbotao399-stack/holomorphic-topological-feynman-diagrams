@@ -8,7 +8,28 @@ The [bosonic metric calculation](walker/README.md) gives the normalized physical
 $$
  3\,483\,648\,\lambda^3 - \frac{63g\hbar^2}{256\pi^{10}}
 $$
-after including the unrooted graph. This vanishes on the measured line with the [oscillatory calibration](walker/calibration.md). The [independent phase check](../../../notes/reviews/2026-12-13-walker-phase.md) lists the required volume and component normalizations. The two cycles test the same direction. Matching the whole obstruction class and constructing the physical interacting transfer are separate questions.
+after including the unrooted graph. This vanishes on the measured line with the [oscillatory calibration](walker/calibration.md). The [independent phase check](../../../notes/reviews/2026-12-13-walker-phase.md) lists the required volume and component normalizations. The two cycles test the same direction. Matching the whole obstruction class remains a separate question.
+
+## The classical twist on all flat jets
+
+The [algebraic differential](linear/zero.md) leaves 768 components.
+The [full linear comparison](linear/symbol.md) identifies the free
+differential and symplectic pairing by polynomial changes of variables.
+The [interaction theorem](linear/trees.md) identifies the physical
+two-derivative twist to all orders in the fields. Its two possible
+cubic classes are detected by the vector bracket and the
+[primitive potential test](walker/cubic.md). The [metric homotopy](walker/gauge.md)
+and [local comparison](walker/local.md) now fix the curvature class
+of any physical correction satisfying the stated covariance and
+cocycle hypotheses. The construction of such a physical correction
+is a separate problem.
+
+Independent checks cover the [spinor block](../../../notes/reviews/2026-12-13-spinor-block.md),
+[cyclic comparison and orientation](../../../notes/reviews/2026-12-13-cyclic-symbol.md),
+[tree induction](../../../notes/reviews/2026-12-13-tree-rigidity.md),
+[polarized cubic](../../../notes/reviews/2026-12-13-compact-cubic.md),
+[local map](../../../notes/reviews/2026-12-13-local-transfer.md)
+and [variation of the map](../../../notes/reviews/2026-12-13-flat-variation.md).
 
 The [absolute weight-ten calculation](weight-ten/README.md) also controls the cohomological ambiguity of the entire degree-seven correction at its specified weight. See the [independent origin ranks](../../../notes/reviews/2026-12-13-weight-ten.md).
 
