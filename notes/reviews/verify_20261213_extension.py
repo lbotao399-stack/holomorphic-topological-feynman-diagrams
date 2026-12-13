@@ -1615,7 +1615,23 @@ def verify_relative_fifteen():
             and all(dims[7,a["forms"]]==a["dimension"]==a["outgoing"]+a["incoming"]
                     and a["incoming"]==dims[6,a["forms"]] for a in rows)
             and sum(dims[7,w] for w in (1,3,5,7))==12994, "Ordinary degree twelve vanishing")
-    return [t/"README.md",base/"README.md",base/"planar.py"]+[
+    m = read(base/"penultimate.json")
+    review = read(REV/"2026-12-13-penultimate.json")
+    require(review["character_dimensions"]==[[773,219,21],[1297,240,20]], "Penultimate dimensions")
+    for j,(name,degree,residue) in enumerate([("M15",4,2519),("B20",9,103694)]):
+        p = m[j]
+        proof = review["checks"][j]
+        dims = [mult for r,k,costs,mult in b[name]["profiles"]
+                if k==0 and r in (degree-1,degree,degree+1) and max(costs)<=2]
+        require(sorted(dims)==sorted(review["character_dimensions"][j]) and p["minor"]==residue
+                and p["outgoing"]==v[j]["rank"] and p["prime"]==review["prime"]==104729
+                and p["dimension"]==b[name]["degrees"][str(degree)]==p["incoming"]+p["outgoing"]
+                and p["incoming"]==proof["checked_jets"]==proof["checked_words"]
+                and proof["sampled_minor"]==[81608,16891][j], "Penultimate kernels")
+    return [base/f for f in ("minor5.txt","minor7.txt","penultimate.md","penultimate.py",
+                              "penultimate.cpp","penultimate.json")]+[
+        REV/("2026-12-13-penultimate"+ext) for ext in (".py",".md",".json")]+[
+        t/"README.md",base/"README.md",base/"planar.py"]+[
         base/(name+ext) for name in ("bounds","integrated","six","top") for ext in (".json",".py")]+[
         base/(name+ext) for name in ("six","top") for ext in (".md",".cpp")]+[
         c/name for name in ("README.md","forms.md","columns.json","seven.cpp","rank.py","result.jsonl")]

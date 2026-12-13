@@ -9,7 +9,7 @@ $$
  \boxed{\displaystyle
  \sum_d(-1)^d\dim H^d(E,\mathfrak h)_{15}=-1.}
 $$
-It is supported in $13\le d\le19$. In particular there is an odd
+It is supported in $13\le d\le18$. In particular there is an odd
 relative class independently of the graph. In the ordinary cochain
 grading the [degree-twelve calculation](relative12/README.md) gives
 $$
@@ -267,9 +267,10 @@ The Laurent shift ten is even. This proves the asserted
 relative Euler characteristic and the preliminary upper degree
 bound twenty. The [top rank tests](top.md) remove all twenty
 entries of row five at $r=10$ and all 21 entries of row four
-at $r=5$. Thus the upper bound drops to nineteen and row four
-contributes nothing in relative degree fifteen after the shift.
-Its lower degrees may still matter.
+at $r=5$. The [two incoming minors](penultimate.md) then exhaust
+the kernels of dimensions 198 and 220 at the previous degrees.
+Thus the upper bound drops to eighteen. Row four contributes
+nothing in degrees fourteen and above after the shift.
 
 ### How to verify the character table
 
@@ -463,7 +464,7 @@ twelve.
 ## Scope for the absolute class
 
 The Euler characteristic now forces a nonzero relative group
-in at least one of degrees $13,15,17,19$. The relative group
+in at least one of degrees $13,15,17$. The relative group
 of **smallest** nonzero degree also survives in the absolute
 calculation. Indeed filter by degree excluding the linear letters.
 Taking the linear Lie algebra cohomology and then the relative
@@ -479,8 +480,9 @@ page has scalar degree zero, and there is no possible higher
 differential into or out of it. The inclusion of the relative
 complex induces an isomorphism in those degrees. The
 [highest row tests](top.md) remove all 21 entries at $s=4,r=5$.
-Thus only $s=5,r=5$ remains in the Laurent table at the degree
-of the measured class. In particular
+The [preceding incoming rank](penultimate.md) also removes the
+possible source at $s=4,r=4$. Thus the positive-jet cohomology at
+$s=5,r=5$ survives unchanged at the degree of the measured class. In particular
 $$
  1\le\dim H^{15}(E)_{15}
  =\dim H^{15}(E,\mathfrak h)_{15}\le36774 .
@@ -507,5 +509,6 @@ python -B bounds.py | cmp - bounds.json
 ~~~
 
 For those refinements use the [highest row](top.md),
+[preceding row](penultimate.md),
 [six-wave](six.md#replay) and [seven-wave](relative12/README.md#replay)
 replays in sequence.

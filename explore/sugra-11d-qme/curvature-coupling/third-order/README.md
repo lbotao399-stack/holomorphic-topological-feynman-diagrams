@@ -23,7 +23,11 @@ The [weight-fifteen calculation](uniqueness/README.md) bounds
 the absolute degree-fifteen group in the field-strength complex
 between dimensions one and 36,774. A [rank calculation](uniqueness/relative12/README.md)
 eliminates all 12,994 relative cochains in degree twelve from
-cohomology. The measured line still need not span the full group.
+cohomology. The [incoming minors](uniqueness/penultimate.md)
+reduce the relative support to degrees thirteen through eighteen.
+They also reduce the degree-fifteen calculation to one positive-jet
+cohomology group on the five-translation row. The measured line
+still need not span the full group.
 
 ## The term that enters the pairing
 
