@@ -1184,6 +1184,34 @@ def verify_wagner_320():
             REV/("2026-12-13-wagner-bare"+ext) for ext in (".md",".py",".json")]
 
 
+def verify_variation():
+    base = ROOT/"explore/line-defects/4d-cs-crossing/fourth/variation"
+    angle = read(base/"variation.json")
+    signs = read(base/"signs.json")
+    heat = read(REV/"2026-12-13-angular-regularization.json")
+    replay = read(REV/"2026-12-13-angle-variation.json")
+    require(signs["sewing_cases"]==1130 and signs["tree_links"]==5
+            and angle["ward_shapes"]=={"chain":3,"adjacent":12,"opposite":6}
+            and angle["bulk_by_vertices"]=={"2":1,"4":3,"6":360}
+            and angle["cubic_jet_equations"][1]==angle["cubic_jet_equations"][2]!="0"
+            and len(angle["framed_P_I"])==5 and replay["link_markings"]=={"3":6,"4":12},
+            "Angular contacts")
+    masks = [r for b in heat for r in b["records"]]
+    require([b["ordered"] for b in heat]==[1,2,8,57]
+            and sum(r["masks"] for r in masks)==894 and sum(r["uv_tests"] for r in masks)==473
+            and all(min(r["min_uv"] or 1,r["min_ir"])>=1 for r in masks), "Heat sectors")
+    proof = read(base/"rank.json")
+    for key,rows in proof["increasing_powers"].items():
+        require(len(rows)==4 and all(t["from_three"][0] and
+                all(c*t["from_three"][0]>=0 for c in t["from_three"]) for t in rows), "Rank signs")
+        for values in ([t["at_two"] for t in rows],[t["from_three"][0] for t in rows]):
+            require(sum(a*b<0 for a,b in zip(values,values[1:]))==1,"Single simple zero")
+    return [base/"README.md",base/"limits.md"] + [p.with_suffix(ext) for p in
+        (base/"variation",base/"rank",base/"signs",REV/"2026-12-13-angle-variation",
+         REV/"2026-12-13-angular-regularization") for ext in (".md",".json",".py")
+        if p.name!="variation" or ext!=".md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1215,9 +1243,10 @@ def assessment():
     evidence += verify_identity()
     evidence += verify_angular_tables()
     evidence += verify_wagner_320()
+    evidence += verify_variation()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(23,32),
                   "B4": Fraction(1,16), "B2": Fraction(7,32), "A3": Fraction(1,4),
-                  "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(3,16)}
+                  "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(7,32)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
