@@ -1764,6 +1764,26 @@ def verify_tensor_six():
         REV/("2026-12-13-"+name+e) for name in ("tensor","tensor-odd") for e in (".md",".py",".json")]
 
 
+def verify_annular():
+    base = ROOT/"explore/twisted-holography-N4/annular-ward"
+    w,q = (read(base/(name+".json")) for name in ("ward","quadratic"))
+    a,b = (read(REV/("2026-12-13-annular-"+name+".json")) for name in ("heat","quadratic"))
+    require(w["relative_units"]["raised_spinor"]==a["fibre"]["raised_coefficient"]=="1/64"
+            and w["heat_bridges"]==343 and w["seam"]["geometric_graphs"]==25
+            and a["normal"]["seams"]==49 and a["tangent"]["three_faces"]=="-1/8"
+            and a["tangent"]["equal_upper_not_required"], "Marked annulus heat")
+    rows = b["pinned_superfield"]["rows"]
+    require(len(rows)==25 and sum(bool(v) for v in rows.values())==q["triangle"]["nonzero_marks"]==13
+            and b["pinned_superfield"]["rank"]==8 and b["resolved_normal"]["laurent_equalities"]==4096
+            and q["lift"]==dict(koszul_basis=64,odd_commutator_checks=384)
+            and q["translation"]["mark_checks"]==75 and q["triangle"]["ordered_terms"]==420,
+            "Annular quadratic sources")
+    return [base/f for f in ("README.md","contact.md","ward.py","ward.json",
+                             "quadratic.md","quadratic.py","quadratic.json")]+[
+        REV/("2026-12-13-annular-"+name+e) for name in ("heat","quadratic")
+        for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1817,6 +1837,7 @@ def assessment():
     evidence += verify_five_spokes()
     evidence += verify_k5_three()
     evidence += verify_tensor_six()
+    evidence += verify_annular()
     increments = {"B1": Fraction(1,4), "A1": Fraction(1,4), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(5,16),
                   "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(1), "A4": Fraction(15,64)}

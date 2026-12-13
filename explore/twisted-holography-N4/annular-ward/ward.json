@@ -1,0 +1,85 @@
+{
+  "seam": {
+    "geometric_graphs": 25,
+    "mark_in_exterior_mask_order": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        -1,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "trace": [
+      -2,
+      -2,
+      -2
+    ]
+  },
+  "adjoint_pairs": {
+    "2": 16,
+    "3": 81,
+    "4": 256,
+    "5": 625,
+    "6": 1296
+  },
+  "signs": {
+    "cut_polynomials": [
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "wick_left_derivatives": [
+      [
+        1,
+        -1,
+        1
+      ],
+      [
+        -1,
+        -1,
+        -1
+      ]
+    ]
+  },
+  "heat_bridges": 343,
+  "relative_units": {
+    "ch2_E": "-1/4",
+    "ch2_End_over_N": "-1/2",
+    "fundamental_mark": "-1/2",
+    "first_jet": "1/8",
+    "raised_spinor": "1/64"
+  }
+}
