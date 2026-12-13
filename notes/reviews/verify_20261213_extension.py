@@ -1504,6 +1504,36 @@ def verify_ordered_links():
         for ext in (".md",".json",".py")]
 
 
+def verify_compact_comparison():
+    base = ROOT/"explore/sugra-11d-qme/curvature-coupling"
+    a,b = read(base/"weight-ten/ten.json"),read(REV/"2026-12-13-weight-ten.json")
+    require(a["prime"]==104729 and b["prime"]==1000033
+            and sum(v[1] for v in a["planar"])==944
+            and all(t[1]==p[2]+t[2] for p,t in zip(a["planar"][1:]+[[0,0,0]],a["planar"]))
+            and b["origin"]["surviving_dimensions"]=={"3":6,"4":120,"5":1448}
+            and b["origin"]["koszul_rank_sum"]==479, "Absolute weight ten")
+    for r in a["rows"]:
+        d = str(r["translations"])
+        require([v for v in r["counts"] if v[1]]==[[j,n,k] for j,n,_,k in b["incoming"][d]]
+                and sum(v[1] for v in r["counts"])==2*sum(v[2] for v in r["counts"])==
+                b["origin"]["surviving_dimensions"][d], "Primitive ambiguity")
+    x,y = read(base/"walker/compact.json"),read(REV/"2026-12-13-compact-calibration.json")
+    require(x["surface"]==y["surface"]==12 and x["product"]==y["product"]==144
+            and x["compact_charge"]==24**2 and x["shift_tests"]==1250
+            and x["ordered_bilinears"]==11+11**2 and not any(y["holonomy_invariants"].values()),
+            "Physical calibration on parallel three-forms")
+    z = read(base/"walker/boundaries.json")
+    weights = list(map(Fraction,z["scale_weights"]))
+    require(z["count"]=={"all":100,"mixed":48} and len(z["balanced_mixed"])==9
+            and all(0 in row["fixed"] for row in z["balanced_mixed"])
+            and [sum(u*r**n for u,r in zip(weights,[Fraction(1),Fraction(2),Fraction(1,2)]))
+                 for n in (-8,0,8)]==[0,1,0], "Three product metrics")
+    return [base/"weight-ten"/s for s in ("ten.py","ten.json","README.md")]+[
+        base/"walker"/(s+e) for s in ("compact","boundaries") for e in (".md",".py",".json")]+[
+        REV/("2026-12-13-"+s+e) for s in ("compact-calibration","weight-ten")
+        for e in (".md",".py",".json")]+[REV/"2026-12-13-compact-boundary.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1548,9 +1578,10 @@ def assessment():
     evidence += verify_curvature_pairing()
     evidence += verify_density_recursion()
     evidence += verify_ordered_links()
+    evidence += verify_compact_comparison()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
-                  "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(7,8), "A4": Fraction(15,64)}
+                  "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(15,16), "A4": Fraction(15,64)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

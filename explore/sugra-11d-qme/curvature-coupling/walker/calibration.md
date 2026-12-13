@@ -73,7 +73,10 @@ space. Independent formal parameters need not satisfy them.
 The two tests do not prove that the complete interacting transfer is
 compatible with these choices. In particular one still has to exclude
 the [antifield contribution allowed by the gradings](../../../../notes/reviews/2026-12-13-walker.md).
-The phase test is independent of a computation of the third obstruction.
+The [compact calibration](compact.md) and [component test](boundaries.md)
+exclude this ambiguity for a natural comparison on the stated
+backgrounds. The phase test is independent of a computation of the third
+obstruction.
 
 Run `python -B calibration.py | cmp - calibration.json` here. The
 [check](calibration.py) tests the 90 labelled complementary blocks

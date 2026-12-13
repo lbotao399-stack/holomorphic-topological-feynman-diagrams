@@ -10,6 +10,8 @@ $$
 $$
 after including the unrooted graph. This vanishes on the measured line with the [oscillatory calibration](walker/calibration.md). The [independent phase check](../../../notes/reviews/2026-12-13-walker-phase.md) lists the required volume and component normalizations. The two cycles test the same direction. Matching the whole obstruction class and constructing the physical interacting transfer are separate questions.
 
+The [absolute weight-ten calculation](weight-ten/README.md) also controls the cohomological ambiguity of the entire degree-seven correction at its specified weight. See the [independent origin ranks](../../../notes/reviews/2026-12-13-weight-ten.md).
+
 ## The charge of the surviving three-form
 
 Take an elliptic curve $E$, two K3 surfaces $S_1,S_2$, and spacetime
@@ -129,7 +131,7 @@ This is even. The measured two-loop defect has ten inputs, nine vectors and one 
 
 There is also a character test for lifts away from constant density. Divide each top holomorphic form by the fixed $\Omega$ to read its scalar jet coefficient. In the one-potential sector four vector indices contract against eight derivative covectors and one potential covector. The excess of five covectors gives character $\det^{-1}$ in the current-complex convention. The canonical BV pairings contract a vector against a covector or two scalar slots, so characters multiply in their bracket. Any lift preserving weight parity and the determinant characters displayed above can reach $w=1$ in its self-bracket only by sewing two $w=1$ terms. Their character is $\det^{-2}$. On the measured sector the excess is $23+1-9=15$, giving $\det^{-3}$. This exclusion also covers extra scalar-density insertions in such a homogeneous lift. [Source weights and pairings](../collaboration/current_complex/README.md#finite-one-loop-counterterms-on-the-divergence-free-detector)
 
-The independent five-theta ledger gives $-63g/(256\pi^{10})$ on the same detector. The [density homotopy](density.md) lifts this class to every arity of the full local potential-field complex and proves the same zero projection. The [mass-eight theorem](even-weights/engineering.md) and [component check](../../../notes/reviews/2026-12-13-engineering.md) give a one-dimensional space on all flat components if the two gradings are preserved. The existence and normalization of a compatible transfer from the complete physical supersymmetric action remain open. [Detector and theta contributions](../collaboration/current_complex/README.md#nonzero-integrated-order-g-obstruction-on-the-three-plus-six-cycle)
+The independent five-theta ledger gives $-63g/(256\pi^{10})$ on the same detector. The [density homotopy](density.md) lifts this class to every arity of the full local potential-field complex and proves the same zero projection. The [mass-eight theorem](even-weights/engineering.md) and [component check](../../../notes/reviews/2026-12-13-engineering.md) give a one-dimensional space on all flat components if the two gradings are preserved. A [compact comparison](walker/compact.md) fixes the normalization for transfers satisfying the stated tree and chart conditions. The [three-metric test](walker/boundaries.md) removes the full-wedge hypothesis under those conditions. Construction of a transfer with the required properties remains open. [Detector and theta contributions](../collaboration/current_complex/README.md#nonzero-integrated-order-g-obstruction-on-the-three-plus-six-cycle)
 
 From this directory run
 

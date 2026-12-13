@@ -305,7 +305,7 @@ ordinary degree ten and integrated principal weight 25, precisely the
 gradings of that graph. The [third-order calculation](../third-order/README.md) determines the
 pairing on the graph cycle and proves its independence of $K$ there.
 
-[Independent proof](../../../../notes/reviews/2026-12-13-curvature-square.md) · [Separate support calculation](../../../../notes/reviews/2026-12-13-weight-five.md)
+[Uniqueness at the prescribed weight](../weight-ten/README.md) · [Independent proof](../../../../notes/reviews/2026-12-13-curvature-square.md) · [Separate support calculation](../../../../notes/reviews/2026-12-13-weight-five.md)
 
 [Exact calculation](five.py) · [Receipt](five.json)
 
