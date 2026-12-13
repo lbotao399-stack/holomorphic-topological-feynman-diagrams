@@ -1,0 +1,41 @@
+{
+  "theta_moments": {
+    "133": 54,
+    "223": 54
+  },
+  "contact_checks": 80,
+  "nonzero_terms": 18,
+  "trace_tensors": {
+    "01 23": {
+      "disk": "a*c - b*c",
+      "gauge": "0",
+      "residual": "-1/4*a*c*r + 2*a*c + 1/4*b*c*r - 2*b*c"
+    },
+    "0123": {
+      "disk": "0",
+      "gauge": "-4*a*b + 4*b*c",
+      "residual": "-1/54*a*b*r^2 + 35/108*a*b*r - 38/27*a*b + 1/54*b*c*r^2 - 35/108*b*c*r + 38/27*b*c"
+    },
+    "0132": {
+      "disk": "0",
+      "gauge": "4*a*b - 4*a*c",
+      "residual": "1/54*a*b*r^2 - 35/108*a*b*r + 38/27*a*b - 1/54*a*c*r^2 + 35/108*a*c*r - 38/27*a*c"
+    },
+    "02 13": {
+      "disk": "-a*b + b*c",
+      "gauge": "0",
+      "residual": "1/4*a*b*r - 2*a*b - 1/4*b*c*r + 2*b*c"
+    },
+    "0213": {
+      "disk": "0",
+      "gauge": "4*a*c - 4*b*c",
+      "residual": "1/54*a*c*r^2 - 35/108*a*c*r + 38/27*a*c - 1/54*b*c*r^2 + 35/108*b*c*r - 38/27*b*c"
+    },
+    "03 12": {
+      "disk": "a*b - a*c",
+      "gauge": "0",
+      "residual": "-1/4*a*b*r + 2*a*b + 1/4*a*c*r - 2*a*c"
+    }
+  },
+  "gauge_coefficient_in_N2_units": "1/6"
+}

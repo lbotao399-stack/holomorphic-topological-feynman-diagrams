@@ -202,8 +202,7 @@ $(81(4/3)^4)^{13/2}=16^{13}$. Multiplying the respective lower
 bounds by the volume $3^{-8}$ gives the displayed result, strict
 because the remaining domain has positive measure and the
 polynomials are nonzero. In particular, at least one rank
-coefficient is nonzero. This does not assert a sign at each fixed
-rank or exclude cancellation against other graphs.
+coefficient is nonzero. The [integrated derivative argument](fixed/README.md) proves a strict negative sign at every real rank. Cancellation against other graphs remains possible.
 
 The [rational series](two_series.md) evaluates each period with
 a certified tail. The [angular integration](mixed.md) gives a second

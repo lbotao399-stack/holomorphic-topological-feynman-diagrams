@@ -581,6 +581,70 @@ def verify_cuts():
         REV / ("2026-12-13-cuts."+suffix) for suffix in ("md","py","json")]
 
 
+def verify_even_arms():
+    base = ROOT / "explore/five-d-cs-costello/order-six/six-core/even"
+    files = [base / (name+".json") for name in ("controls","direct","nonzero","eight")]
+    controls, direct, signs, eight = map(read,files)
+    audit = read(REV / "2026-12-13-even.json")
+    labels = [str(i) for i in range(11,55)]
+    require(set(controls) == set(eight) == set(audit["poles"]) and len(controls) == 22
+            and sum(c["six_loop"] for c in controls.values()) == 651210
+            and sum(r["orbits"] for r in eight.values()) == 136777
+            and sorted(str(i) for i,a,b in direct if Fraction(a)*Fraction(b)) == labels,
+            "Even-arm coverage")
+    rows = {k:v for r in eight.values() for k,v in r["rows"].items()}
+    require(sorted(rows) == labels and [k for k,v in rows.items() if not v] == ["54"]
+            and all(r["nonzero"] == 43 and len(r["mixed_rows"]) == 12 and Fraction(r["mixed_determinant"])
+                    for r in audit["ranks"].values()) and len(audit["ranks"]) == 2
+            and len(signs) == len(audit["signs"]) == 7 and len(audit["reflections"]) == 8
+            and all(Fraction(r["vN"])*Fraction(r["a"]) and not Fraction(r["b"])
+                    for r in audit["poles"].values()), "Ranks, signs and sharp poles")
+    files += [base / (n+".py") for n in ("controls","direct","exterior","nonzero","replay","values")]
+    return files + [base / "README.md"] + [REV / ("2026-12-13-even."+ext) for ext in ("md","py","json")]
+
+
+def verify_further_contacts():
+    base = ROOT / "explore/five-d-cs-costello/order-six"
+    fixed = base / "six-core/fixed"
+    sign = read(fixed / "verified.json")
+    audit = read(REV / "2026-12-13-fixed.json")
+    total,positive = 0,0
+    for g,cs in sign["certificates"].items():
+        for j,record in cs.items():
+            require(all(record[k]==v for k,v in audit["checks"][g][j].items())
+                    and record["minimum_final_margin_twice"] > 0, "Signed derivative "+g+"/"+j)
+            total += record["primitive_rows"]
+            positive += record["positive_rows"]
+    require((total,positive)==(278,4268) and sign["scale"]==audit["scale"]==10**20
+            and sign["negative_coefficients_between"]==audit["reproduced"]
+            and set(audit["strengthened"])=={"0","2","4","6"}
+            and all(0<lo<audit["strengthened"][j][0]<audit["strengthened"][j][1]<hi
+                    for j,(lo,hi) in audit["reproduced"].items()), "Strict fixed-rank sign")
+    gauge = ROOT / "explore/twistor-type-i/twistor/gauge"
+    table = read(gauge / "gauge.json")
+    check = read(REV / "2026-12-13-twistor-gauge.json")
+    require(table["total_color_tuples"] == 28**4 and sum(table["orbit_sizes"]) == table["even_color_tuples"] == 7336
+            and len(table["probes"])*len(table["orbit_sizes"]) == table["polynomial_colour_checks"] == 100
+            and table["alpha_in_N2_units"] == check["gauge_coefficient_in_N2_units"] == "1/6"
+            and len(table["nonzero"]) == check["nonzero_terms"] == 18 and check["contact_checks"]==80,
+            "Twistor gauge terms")
+    flags = base / "color-spans"
+    result = read(flags / "flags.json")
+    replay = read(REV / "2026-12-13-flags.json")
+    before = read(flags / "counts.json")
+    require(result["input_sha256"] == before["output_sha256"] and result["output_sha256"]==replay["sha256"]
+            and result["counts"]==replay["final_stream"]==dict(coefficients=96573,densities=37762,graphs=4135)
+            and len(result["graphs"])==len(replay["graphs"])==22 and result["sampled_relation_checks"]==528
+            and sum(len(r["placements"])-len(r["pivots"]) for r in result["graphs"].values()) == 44
+            and all(replay["graphs"][g]["rank"]==len(r["pivots"]) for g,r in result["graphs"].items()),
+            "Independent pointwise relations")
+    files = [fixed / n for n in ("README.md","verify.py","verified.json","witnesses.json")]
+    files += [gauge / n for n in ("README.md","gauge.py","gauge.json")]
+    files += [flags / n for n in ("flags.py","flags.json","flags.md","double.md")]
+    return files + [REV / ("2026-12-13-"+n+"."+ext)
+                    for n in ("fixed","twistor-gauge","flags") for ext in ("md","py","json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -596,8 +660,9 @@ def assessment():
     evidence += verify_six_vertex()
     evidence += verify_twistor()
     evidence += verify_cuts()
+    evidence += verify_even_arms() + verify_further_contacts()
     increments = {"B1": Fraction(1,4), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
-                  "B4": Fraction(1,16), "B2": Fraction(1,8), "A3": Fraction(1,16),
+                  "B4": Fraction(1,16), "B2": Fraction(1,8), "A3": Fraction(1,8),
                   "B5": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
