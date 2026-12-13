@@ -935,6 +935,27 @@ def verify_two_links():
             if p.name!="sides" or ext!=".md"]
 
 
+def verify_rigidity():
+    base = ROOT/"explore/sugra-11d-qme/curvature-coupling/rigidity"
+    blocks = read(base/"frames.json")["blocks"]
+    require([(blocks[k]["columns"], blocks[k]["rank"]) for k in "2345"] ==
+            [(1577,1577),(355,354),(29,29),(1,1)] and blocks["3"]["double_trace_support"]==3,
+            "Unique coupled curvature tensor")
+    for k in "23":
+        require(sum(blocks[k]["constraints"][t]["tests"] for t in "135")==25620, "Ward tests")
+    audit = read(REV/"2026-12-13-curvature-rigidity.json")
+    systems = audit["systems"]
+    require(len(systems)==4 and all(x["minor"]!=0 for x in systems)
+            and {(x["base"],x["rank"],x["complement"]) for x in systems}==
+                {(i,r,c) for i,r in [(0,38),(1,14)] for c in ("first","last")}
+            and len({tuple(x["nullvector"]) for x in systems if x["base"]==1})==1,
+            "Independent signed orbits and full minors")
+    require(sum(r["tests"] for r in audit["comparison"]["nonzero"])==6405
+            and audit["comparison"]["ratio"]==[16,5], "Closed symbol comparison")
+    return [p for p in sorted(base.iterdir()) if p.suffix in (".py",".md",".json")] + [
+        REV/("2026-12-13-curvature-rigidity"+ext) for ext in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -958,9 +979,10 @@ def assessment():
     evidence += verify_one_flavour()
     evidence += verify_parallel()
     evidence += verify_two_links()
+    evidence += verify_rigidity()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
                   "B4": Fraction(1,16), "B2": Fraction(3,16), "A3": Fraction(1,4),
-                  "B5": Fraction(1,4), "B6": Fraction(1,2)}
+                  "B5": Fraction(1,4), "B6": Fraction(1,2), "C4": Fraction(3,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
