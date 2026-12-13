@@ -845,6 +845,56 @@ def verify_one_flavour():
             review.with_suffix(ext) for ext in (".md",".json",".py")]
 
 
+def verify_parallel():
+    folder = ROOT/"explore/five-d-cs-costello/order-six/links"
+    base = read(folder.parent/"diamonds/assembly.json")
+    data = read(folder/"parallel.json")
+    test = read(REV/"2026-12-13-parallel-links.json")
+    require(base["remaining_sha256"]==data["sparse_sha256"]
+            and data["original_graphs"]==list(range(4313,4324))
+            and data["assignments"]==test["assignments"]==264
+            and data["completed_settings"]==test["position_settings"]==1331
+            and data["signed_automorphism_checks"]==1008 and test["trace_choices"]==180224
+            and data["local_profiles"]==110 and test["source_terms"]==97, "Parallel evaluations")
+    for k,d in data["details"].items():
+        p = test["graphs"][k]
+        require(d["orientation"]==p["orientation"] and len(d["polynomial"])==p["source_terms"]
+                and len(d["grounded"])==len(p["chart_values"])==3
+                and len(data["original_geometric"][k])==24, "Parallel graph "+k)
+    for k in ("0","2","4","6"):
+        values = list(map(Fraction,data["after_64"][k]))
+        require(data["after_64"][k]==test["after_64"][k]
+                and [str(64*x) for x in values]==data["before_64"][k]
+                and [str(Fraction(a)+b) for a,b in zip(base["finite_channels"][k],values,strict=True)]
+                    ==data["finite_channels"][k], "Rank "+k)
+    b = test["bounds_times_ten_to_23"]
+    require(b["0"][1]<0 and b["2"][1]<0 and b["6"][1]<0<b["4"][0]
+            and b["4"][1]**2<4*b["2"][1]*b["6"][1], "Parallel sign")
+    require(data["removed_sparse"]==dict(coefficients=95,representatives=39)
+            and data["remaining_outside_mixed"]==dict(coefficients=96462,graphs=4120,representatives=37716)
+            and data["pending_including_mixed"]==dict(graphs=4123,representatives=37724)
+            and not data["full_i6_computed"], "Unintegrated targets")
+    files = [p.with_suffix(ext) for p in (folder/"parallel", REV/"2026-12-13-parallel-links")
+             for ext in (".py",".md",".json")]
+    star = ROOT/"explore/circuit-general/bulk3-angular/star-triangle"
+    w = read(star/"wagner.json")
+    t = read(star/"weight_eight.json")
+    a = read(REV/"2026-12-13-wagner.json")
+    require(len(w["bare"])==87 and len(w["first"])==90 and len(w["certificates"])==4
+            and sorted(x["order"] for x in w["certificates"])==sorted(x["order"] for x in a["elimination"])
+            and sum(sum(x["cliques"]) for x in a["elimination"])==1896
+            and w["final"]==["x8 + x10","x8 - x10"] and a["cotrees"]==t["cores"]["V8_4"]["tree_terms"]==392,
+            "Wagner order")
+    require(a["logarithm_check"]["triples"]==t["totals"]["boxes"]==1086
+            and a["logarithm_check"]["corners"]==7602 and a["logarithm_check"]["primitive_terms"]==113688
+            and t["totals"]["monomial_tests"]==26316 and t["totals"]["power_combinations"]==44550
+            and t["totals"]["nonzero_logarithms"]==6170
+            and a["before_residue_test"]==w["weight_bound"]==9 and a["after_residue_test"]==8,
+            "Top residue")
+    return files + [p for p in sorted(star.iterdir()) if p.suffix in (".py",".md",".json")] + [
+            REV/("2026-12-13-wagner"+ext) for ext in (".py",".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -866,8 +916,9 @@ def assessment():
     evidence += verify_high_four()
     evidence += verify_square_chains()
     evidence += verify_one_flavour()
+    evidence += verify_parallel()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
-                  "B4": Fraction(1,16), "B2": Fraction(5,32), "A3": Fraction(1,4),
+                  "B4": Fraction(1,16), "B2": Fraction(11,64), "A3": Fraction(1,4),
                   "B5": Fraction(1,4), "B6": Fraction(1,2)}
     for row, increment in increments.items():
         scores[row] += increment

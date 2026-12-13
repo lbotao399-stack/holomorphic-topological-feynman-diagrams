@@ -40,7 +40,7 @@ The [four integrated bare kernels](direct_rank.md) and
 realize all five generators at every positive word length and
 every ordered direction list in the unit frame. The
 [other 139 graphs](residual.md) admit a separate all-order
-reduction with alternating sums of weight at most ten. These
+reduction with alternating sums of [weight at most eight](star-triangle/weight-eight.md). These
 bounds use the original source support. After counting the four
 new bare polynomials and both tensors, including
 [all 48 entries on graph 286](direct_286.md), the explicit tables

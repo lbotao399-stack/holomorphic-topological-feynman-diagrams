@@ -1,0 +1,92 @@
+{
+  "endpoints": [
+    1,
+    2,
+    5
+  ],
+  "cores": {
+    "V8_2": {
+      "tree_terms": 363,
+      "A_terms": 48,
+      "shifted_terms": [
+        18,
+        18,
+        51
+      ]
+    },
+    "V8_3": {
+      "tree_terms": 384,
+      "A_terms": 50,
+      "shifted_terms": [
+        30,
+        30,
+        30
+      ]
+    },
+    "V8_4": {
+      "tree_terms": 392,
+      "A_terms": 51,
+      "shifted_terms": [
+        26,
+        33,
+        33
+      ]
+    }
+  },
+  "levels": {
+    "2": {
+      "boxes": 1,
+      "nonzero_logarithms": 7,
+      "monomial_tests": 3,
+      "power_combinations": 1
+    },
+    "3": {
+      "boxes": 7,
+      "nonzero_logarithms": 46,
+      "monomial_tests": 37,
+      "power_combinations": 19
+    },
+    "4": {
+      "boxes": 23,
+      "nonzero_logarithms": 143,
+      "monomial_tests": 186,
+      "power_combinations": 135
+    },
+    "5": {
+      "boxes": 54,
+      "nonzero_logarithms": 323,
+      "monomial_tests": 618,
+      "power_combinations": 588
+    },
+    "6": {
+      "boxes": 105,
+      "nonzero_logarithms": 612,
+      "monomial_tests": 1614,
+      "power_combinations": 1911
+    },
+    "7": {
+      "boxes": 181,
+      "nonzero_logarithms": 1035,
+      "monomial_tests": 3597,
+      "power_combinations": 5110
+    },
+    "8": {
+      "boxes": 287,
+      "nonzero_logarithms": 1618,
+      "monomial_tests": 7161,
+      "power_combinations": 11886
+    },
+    "9": {
+      "boxes": 428,
+      "nonzero_logarithms": 2386,
+      "monomial_tests": 13100,
+      "power_combinations": 24900
+    }
+  },
+  "totals": {
+    "boxes": 1086,
+    "nonzero_logarithms": 6170,
+    "monomial_tests": 26316,
+    "power_combinations": 44550
+  }
+}

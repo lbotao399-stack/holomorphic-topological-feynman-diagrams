@@ -1,5 +1,7 @@
 # Finite hyperlogarithmic reductions on the other bulk3 graphs
 
+The [Wagner calculation](star-triangle/README.md) and [top-residue argument](star-triangle/weight-eight.md) sharpen all three bounds below to **eight**, uniformly in the length of the current word.
+
 For the 127 bare and 139 first-current gaps outside the
 [three angular routes](README.md), every fixed word of the original
 currents has a finite reduction to alternating Euler sums. These are
