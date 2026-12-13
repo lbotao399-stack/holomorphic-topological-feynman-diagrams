@@ -981,6 +981,31 @@ def verify_crossing_four():
         for ext in (".md",".json",".py")]
 
 
+def verify_counterterm_weights():
+    base = ROOT/"explore/sugra-11d-qme/curvature-coupling"
+    positive = read(base/"weight-two/ranks.json")
+    other = read(REV/"2026-12-13-odd-current.json")
+    require(positive["current"][5:]==[24,164,358] and positive["scalar"][5:]==[7,74,280]
+            and [x["dimension"] for x in other]==[7,24,164], "Positive jet dimensions")
+    for prime,rows in [(251,positive["251"]),(1009,positive["1009"]),(1229,other)]:
+        require([r["rank"] for r in rows]==[7,24,140] and all(r["minor"]%prime for r in rows),
+                "Relative minors at "+str(prime))
+    neutral = read(REV/"2026-12-13-even-current.json")
+    require(neutral["dimensions_2_through_6"]==[0,1,0,2,3]
+            and [x["determinant"] for x in neutral["tests"]]==[779328,81797096397005383680],
+            "Zero character")
+    four = read(base/"even-weights/four.json")
+    six = read(base/"even-weights/six.json")["test"]
+    require(four["tests"]==1600 and all(list(map(sum,four["rows"][str(r)][1]))==list(r)
+            for r in ((0,2),(-1,-1))) and six["even_det"]==893463
+            and six["odd_det_at_0_1_2_3"]==[-286005510720576*(j-2)**3 for j in range(4)],
+            "Two-potential and all-power vector tests")
+    return [p for d in ("weight-two","even-weights") for p in sorted((base/d).iterdir())
+            if p.suffix in (".py",".md",".json",".cpp")] + [
+        REV/("2026-12-13-"+part+"-current"+ext) for part in ("odd","even")
+        for ext in (".md",".json",".py")] + [REV/"2026-12-13-odd-current.cpp"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1006,9 +1031,10 @@ def assessment():
     evidence += verify_two_links()
     evidence += verify_rigidity()
     evidence += verify_crossing_four()
+    evidence += verify_counterterm_weights()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
                   "B4": Fraction(1,16), "B2": Fraction(3,16), "A3": Fraction(1,4),
-                  "B5": Fraction(1,4), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(1,8)}
+                  "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(1,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
