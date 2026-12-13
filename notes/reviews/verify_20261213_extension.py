@@ -1,4 +1,4 @@
-"""Reconcile the explicit level-36 archive with the 93.5 research ledger."""
+"""Reconcile the explicit level-36 lift and the five-loop rank theorem with the 93.5 research ledger."""
 from fractions import Fraction
 from math import factorial
 import json
@@ -66,6 +66,40 @@ def verify_lift():
                     REV / "2026-12-13-characters.md"]
 
 
+def verify_currents():
+    star = ROOT / "explore/circuit-general/bulk3-star"
+    files = [star / "summary.json", star / "period_rank.json",
+             REV / "2026-12-13-bulk3-ranks.json", REV / "2026-12-13-bulk3-currents.jsonl"]
+    totals, proof, ranks = map(read, files[:3])
+    currents = [json.loads(line) for line in files[3].read_text().splitlines()]
+    graphs = totals["checked_bare"]
+    require(graphs == totals["new_first_currents"] == [r["index"] for r in proof["graphs"]]
+            == [r["index"] for r in ranks["graphs"]] == [r["index"] for r in currents]
+            and len(set(graphs)) == len(graphs) == totals["allowed_star_routes"] == ranks["verified"] == 22
+            and ranks["compared"] and not ranks["skipped"], "Coverage")
+    require(totals["complete_bare_count"] == 111 and totals["complete_first_current_count"] == 91
+            and totals["bare_remaining"] == 299 and totals["first_current_remaining"] == 319
+            and totals["first_current_entries"] == 1056
+            and totals["checked_source_and_symmetry_rows"] == 1243
+            and [sum(r[key] for r in currents) for key in ("independent", "positive", "negative", "zero")]
+            == [253, 487, 543, 26], "Current tensors")
+    require(proof["by_chart"] == [110, 125, 128, 137, 218, 242, 243]
+            and len(proof["full_everywhere"]) == 15, "Exceptional sets")
+    for a, b, c in zip(proof["graphs"], ranks["graphs"], currents, strict=True):
+        name = f"graph_{a['index']:03d}.json"
+        require(a["input_sha256"] == digest(star / name) == totals["sha256"][name]
+                and bool(Fraction(a["determinant"])) and b["channels"] == len(a["weights"])
+                and bool(b["rank_below"]) == ("rank_loci" in a), name)
+        graph = read(star / name)
+        direct = c["direct"]
+        edge, index = divmod(direct["slot"], 3)
+        require(direct["channels"] == graph["first_current_coefficients"][edge][index]
+                and direct["slot"] not in [r["index"] for r in graph["scalar_sums"]]
+                and c["independent"] == len(graph["scalar_sums"]) - 1, "Direct integral " + name)
+    return files + [star / "period_rank.md", REV / "2026-12-13-bulk3-ranks.md",
+                    REV / "2026-12-13-bulk3-currents.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -74,8 +108,8 @@ def assessment():
     before = sum(scores.values())
     require(len(scores) == 18 and before == Fraction(baseline["after_total"]) == Fraction(187, 2),
             "Earlier ledger")
-    evidence = [BASE] + verify_lift()
-    increments = {"B1": Fraction(1, 4)}
+    evidence = [BASE] + verify_lift() + verify_currents()
+    increments = {"B1": Fraction(1, 4), "A2": Fraction(1, 16)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

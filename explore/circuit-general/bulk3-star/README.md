@@ -1,16 +1,16 @@
 # Five-loop bulk3 on eight-vertex cores
 
-The [audit](summary.json) adds **19 bare polynomials and 18 complete
+The [audit](summary.json) adds **19 bare polynomials and 22 complete
 first-current tensors** to the [92 bare results](../five-loop-completion/README.md)
 and [69 first-current tensors](../five-loop-prism-currents/README.md).
-This gives 111 bare and 87 first-current evaluations among 410 graphs.
-The remaining counts are 299 and 323 respectively. Original indices start
+This gives 111 bare and 91 first-current evaluations among 410 graphs.
+The remaining counts are 299 and 319 respectively. Original indices start
 at zero in the [census](../fiveloop/enum_d3.json).
 
 | Terminal | New bare results | Previously known bare zeros checked directly | New complete first currents |
 |---|---|---|---|
 | Four-spoke wheel | 114, 128, 147 | | 114, 128, 147 |
-| Five-spoke wheel | 78, 83, 99, 104, 110, 119, 132, 137 | 125 | 78, 83, 99, 110, 132 |
+| Five-spoke wheel | 78, 83, 99, 104, 110, 119, 132, 137 | 125 | 78, 83, 99, 104, 110, 119, 125, 132, 137 |
 | Dual prism | 85, 94, 145, 153 | | 85, 94, 145, 153 |
 | Complete graph on five vertices | 218, 317, 318, 319 | 242, 243 | 218, 242, 243, 317, 318, 319 |
 
@@ -23,12 +23,24 @@ These 22 bare values have all been evaluated directly. This count covers
 only the stated class of moves.
 
 Each complete current file gives all 48 entries in the original oriented
-edge and source order. The 207 independent current integrals give 864
-entries satisfying 1,015 original source and symmetry equations.
+edge and source order. The 253 independent current integrals give 1056
+entries satisfying 1,243 original source and symmetry equations.
 A [different spanning tree](case243.md) computes every entry of graph 243
 within the determinant budget, including 41 nonzero entries at a zero
 bare kernel. The [integer wheel calculation](compact_w5.md) partitions
 the large first-current polynomials by two unchanged powers.
+
+## Sharpness at every positive order
+
+For each individual graph the [period-space theorem](period_rank.md)
+recovers all the period generators of its terminal graph from original
+current moments of any prescribed positive order. One common rational
+source frame works for all 22 graphs and every ordered list of
+holomorphic indices. The [coefficient ranks](period_rank.json) also
+classify the exceptional first moments at other rational frames.
+[Independent rank verification](../../../notes/reviews/2026-12-13-bulk3-ranks.md)
+
+[Independent current checks and 22 direct integrations](../../../notes/reviews/2026-12-13-bulk3-currents.md)
 
 ## Reading an answer
 
@@ -220,8 +232,8 @@ complements and finds 75 tree pairs.
 ## Certified signs
 
 The 19 new bare multipliers are nonzero and pairwise distinct even in
-absolute value. Of the 864 first-current entries, 841 are nonzero and
-the other 23 vanish coefficient by coefficient. For example, on
+absolute value. Of the 1,056 first-current entries, 1,030 are nonzero and
+the other 26 vanish coefficient by coefficient. For example, on
 [graph 242](graph_242.json) the bare answer is zero. The coefficient of
 $\lambda_8^a$ on edge 0, before the common determinant power, satisfies
 
@@ -267,15 +279,3 @@ python -B current_control.py | diff -u control.json -
 python -B review.py | diff -u review.jsonl -
 python -B solve.py
 ```
-
-## Continuing the calculation
-
-The remaining first-current cases on these terminals are 104, 119, 125, 137. Run the following commands one at a time for the large polynomials.
-
-~~~sh
-python -B compact_w5.py --write 104
-python -B compact_w5.py --write 119
-python -B compact_w5.py --write 125
-python -B compact_w5.py --write 137
-python -B audit.py > summary.tmp && mv summary.tmp summary.json
-~~~
