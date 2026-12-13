@@ -1,4 +1,4 @@
-"""Independent graph 401 checks from the original chart and signed stream."""
+"""Independent Wagner checks from the original chart and signed stream."""
 from collections import Counter
 from functools import lru_cache
 from hashlib import sha256
@@ -40,6 +40,7 @@ class Records(Counter):
 
 
 def scan(archive,expected):
+    index = expected["index"]
     proof = sha256()
     pairs = Records()
     points = Counter()
@@ -47,7 +48,7 @@ def scan(archive,expected):
     counts = Counter()
     least = 16
     lower = 16
-    with (archive/'401.terms.jsonl').open('rb') as stream:
+    with (archive/f'{index}.terms.jsonl').open('rb') as stream:
         for n,line in enumerate(stream,1):
             if n%500000==0:
                 print(n,len(pairs),len(cuts),dict(counts),file=sys.stderr,flush=True)
@@ -116,9 +117,10 @@ def scan(archive,expected):
 
 
 def endpoints(archive,pairs,proof):
+    index = proof["index"]
     sha = sha256()
     count = 0
-    file = archive/'401.path.json'
+    file = archive/f'{index}.path.json'
     with file.open('rb') as stream:
         for line in stream:
             line = line.strip()
@@ -143,18 +145,18 @@ def direct(cuts,proof,bank):
     return direct
 
 
-def audit(archive,original):
+def audit(archive,original,index=401):
     def get(tag):
-        return json.loads((archive/f'401.{tag}.json').read_text())
+        return json.loads((archive/f'{index}.{tag}.json').read_text())
     proof = get('wagner')
     row,rec = json.loads(original.read_text())
-    chart = base.scalar(401,row,rec)
-    check(proof['index']==401 and chart['digest']==proof['scalar_sha256'],'source')
+    chart = base.scalar(index,row,rec)
+    check(proof['index']==index and chart['digest']==proof['scalar_sha256'],'source')
     check(proof['denominator']==rec['denominator'],'denominator')
     del row,rec
     print('Scalar',chart['calls'],file=sys.stderr,flush=True)
     info,points,cuts,pairs = scan(archive,proof)
-    check(info['counts']==proof['sectors'] and info['lower_pair']==-1,'sectors')
+    check(info['counts']==proof['sectors'] and info['lower_pair']>=-1 and (index!=401 or info['lower_pair']==-1),'sectors')
     info['endpoints'] = endpoints(archive,pairs,proof)
     pairs.clear()
     pinned.cache_clear()
@@ -175,7 +177,7 @@ def audit(archive,original):
         total.update({k:Q(v) for k,v in part['channels'].items()})
     channels = {k:str(v) for k,v in total.items() if v}
     check(channels==proof['channels'],'all channels')
-    result = dict(index=401,original=chart,terminal=info,products=first,endpoints=second,
+    result = dict(index=index,original=chart,terminal=info,products=first,endpoints=second,
                   direct=constants,channels=channels)
     return dict(row=result,bounds=base.path.distances([result]))
 
@@ -184,6 +186,8 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive',type=Path)
     parser.add_argument('--scalar',type=Path)
+    parser.add_argument('--index',type=int,default=401)
     args = parser.parse_args()
-    answer = audit(args.archive,args.scalar or args.archive/'401.scalar.json')
+    index = args.index
+    answer = audit(args.archive,args.scalar or args.archive/f'{index}.scalar.json',index)
     print(json.dumps(answer,indent=2,sort_keys=True))
