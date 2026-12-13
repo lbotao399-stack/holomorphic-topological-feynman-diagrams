@@ -1676,6 +1676,56 @@ def verify_physical_eight():
         REV/("2026-12-13-"+name+".md") for name in ("stationary-body","first-curvature")]
 
 
+def verify_five_spokes():
+    base = ROOT/"explore/taxonomy/10d-order-four"
+    p = read(base/"four.json")
+    q = read(REV/"2026-12-13-five-spokes.json")
+    d = p["dense"]
+    require(p["operators"]["plans"]=={"general":132,"tight":123}
+            and p["signs"]=={"test_permutations":2128,"contracted_pairs":5084}
+            and p["periodic"]["exact_rational_checks"]==861 and q["hit_signs"]==27474
+            and q["uniform"]==81 and len(d["sources"])==14 and d["sources"]==q["sources"],
+            "Path signs and word order")
+    require(d["bare"]==q["ordinary"]["directed"]=="16438431257/15362887680000000"
+            and d["first"]==q["ordinary"]["inputs"] and sum(map(len,d["first"]))==25
+            and len(d["heavy"])==13 and d["heavy"]==q["heavy"]
+            and sum(map(Fraction,d["heavy"]))==Fraction(-1700922566543,2633637888000000)
+            and d["curvature"]==q["heavy_sum"]==str(sum(map(Fraction,d["heavy"]))),
+            "Dense ordered colour contraction")
+    return [base/f for f in ("README.md","ward.md","path.py","four.py","four.json")]+[
+        REV/("2026-12-13-five-spokes"+e) for e in (".md",".py",".json")]
+
+
+def verify_k5_three():
+    base = ROOT/"explore/circuit-general/six-loop-three-dimensions/general"
+    review = read(REV/"2026-12-13-k5-three.json")
+    test = review["tests"]
+    require(test["comparisons"]==972 and test["cases"]==54 and test["nonzero"]==809
+            and test["no_parents"]==[15,17,45,46], "K5 original edges")
+    for j,name in enumerate(("rank","dipole")):
+        r = read(base/(name+".json"))
+        require(r["prime"]==1000003 and r["channels"]==["1","z3","z5"] and r["nodes"]==683834
+                and r["supported"]==518124 and r["labelled"]==sum(t["orbit"] for t in r["cases"])==4680
+                and len(r["cases"])==r["ordered_lengths"]==54
+                and r["no_cotree_parent"]==test["no_parents"], "K5 family size")
+        determinants = []
+        for t in r["cases"]:
+            (a,b,c),(d,e,f),(g,h,i) = t["coefficients_mod_p"]
+            det = (a*(e*i-f*h)+b*(f*g-d*i)+c*(d*h-e*g))%r["prime"]
+            require(det==t["determinant"] and det!=0, "K5 channel rank")
+            determinants.append(det)
+        require(test["rank_tests"][j]==dict(checked=54,minimum=min(determinants),
+                maximum=max(determinants)), "K5 independent rank")
+        if j==0:
+            for record in review["exceptional"]["records"]:
+                t = r["cases"][record["index"]]
+                require(record["lengths"]==t["lengths"] and record["rows"]==[
+                    [n]+v for n,v in zip(t["polynomial_nonzero_counts"],t["coefficients_mod_p"])],
+                    "K5 exceptional type")
+    return [base/f for f in ("README.md","rank.cpp","rank.py","rank.json","dipole.json")]+[
+        REV/("2026-12-13-k5-three"+e) for e in (".md",".py",".cpp",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1726,8 +1776,10 @@ def assessment():
     evidence += verify_relative_fifteen()
     evidence += verify_ordered_reductions()
     evidence += verify_physical_eight()
-    increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(3,4),
-                  "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
+    evidence += verify_five_spokes()
+    evidence += verify_k5_three()
+    increments = {"B1": Fraction(1,4), "A1": Fraction(1,4), "A2": Fraction(3,4),
+                  "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(5,16),
                   "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(1), "A4": Fraction(15,64)}
     for row, increment in increments.items():
         scores[row] += increment

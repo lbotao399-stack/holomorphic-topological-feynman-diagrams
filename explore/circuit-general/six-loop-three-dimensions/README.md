@@ -1,5 +1,7 @@
 # A complete six-loop kernel on three complex coordinates
 
+The [full subdivision family](general/README.md) gives all 54 types with arbitrary repeated insertions on a fixed edge.
+
 The graph obtained by subdividing nine of the ten edges of the complete graph
 on five vertices has nineteen original edges, fourteen vertices, and six loops.
 The following calculation evaluates its complete purely holomorphic bare kernel
