@@ -1323,7 +1323,7 @@ def verify_fixed_slots():
             and sum(v["cuts"] for v in mixed.values())==1408512, "Partition checks")
     x = read(REV/"2026-12-13-wagner-eight.json")
     y = read(REV/"2026-12-13-double-star.json")
-    require(x["bounds"]["distinct_magnitudes"]==8 and y["bounds"]["distinct_magnitudes"]==7
+    require(x["bounds"]["distinct_magnitudes"]==8 and y["bounds"]["distinct_magnitudes"]==8
             and y["inverse_spectator"]["identities"]==16, "Magnitude and spectator checks")
     targets = {r["index"]:r for r in x["rows"]+y["rows"]}
     ids = (266,275,276,277,278,321,325,326,327,328,339,371,382)
@@ -1381,6 +1381,29 @@ def verify_mass_eight():
         REV/("2026-12-13-engineering"+ext) for ext in (".md",".json",".py")]
 
 
+def verify_additional_stars():
+    base = ROOT/"explore/circuit-general/bulk3-angular/wagner"
+    v = read(REV/"2026-12-13-wagner-more.json")
+    w = read(REV/"2026-12-13-double-star.json")
+    require([q["index"] for q in w["rows"]]==[253,261,266,273,275,276,277,278]
+            and sum(q["original"]["terms"] for q in w["rows"])==373563
+            and sum(q["terminals"]["terms"] for q in w["rows"])==13979382, "All V8_2 double stars")
+    require([q["index"] for q in v["rows"]]==[324,329,332,342,358,369,381]
+            and v["bounds"]["distinct_magnitudes"]==7, "Further Wagner graphs")
+    files = []
+    for q in v["rows"]+[w["rows"][3]]:
+        i = q["index"]
+        files.append(base/f"{i}.json")
+        p = read(files[-1])
+        require(i==p["index"] and p["scalar_sha256"]==q["original"]["digest"]
+                and p["terminal_terms"]==q["terminals"]["terms"] and q["terminals"]["triple_margin"]>0
+                and p["endpoint_terms"]==q["terminals"]["pairs"] and p["sectors"]==q["terminals"]["counts"]
+                and p["products_sha256"]==q["products"]["digest"]
+                and p["endpoint_plane_sha256"]==q["endpoints"]["digest"]
+                and p["channels"]==q["channels"] and p["cascade"][-1]["residual"]==0, "Further integrals")
+    return files+[base/"more.md",REV/"2026-12-13-wagner-more.json"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1420,6 +1443,7 @@ def assessment():
     evidence += verify_fixed_slots()
     evidence += verify_central_product()
     evidence += verify_mass_eight()
+    evidence += verify_additional_stars()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
                   "B5": Fraction(11,32), "B6": Fraction(5,8), "C4": Fraction(1,2), "A4": Fraction(15,64)}

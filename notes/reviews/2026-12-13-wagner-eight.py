@@ -11,8 +11,8 @@ audit = importlib.import_module('2026-12-13-wagner-cascade')
 CASES = (321, 325, 326, 327, 328, 339, 371, 382)
 
 
-def assemble(rows):
-    check([v['index'] for v in rows] == list(CASES), 'Wagner set')
+def assemble(rows, cases=CASES):
+    check([v['index'] for v in rows] == list(cases), 'Wagner set')
     for v in rows:
         i = v['index']
         x = json.loads((audit.base.WAGNER/f'{i}.json').read_text())
@@ -38,10 +38,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
     parser.add_argument('--resume', action='store_true', help='Reuse completed per-graph audit rows')
+    parser.add_argument('--indices', nargs='+', type=int, default=CASES,
+                        help='Audit a different list of original Wagner graph indices')
     args = parser.parse_args()
+    check(len(set(args.indices))==len(args.indices), 'Repeated index')
     bank = None
     rows = []
-    for i in CASES:
+    for i in args.indices:
         file = args.archive/f'{i}.verify.json'
         if not (args.resume and file.exists()):
             if bank is None:
@@ -52,7 +55,7 @@ def main():
             temp.write_text(json.dumps(v, sort_keys=True, indent=1)+'\n')
             temp.replace(file)
         rows.append(json.loads(file.read_text()))
-    print(json.dumps(assemble(rows), sort_keys=True, indent=1))
+    print(json.dumps(assemble(rows, args.indices), sort_keys=True, indent=1))
 
 
 if __name__ == '__main__':

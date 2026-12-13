@@ -129,6 +129,32 @@ product and endpoint planes use 16,743 and 21,428 rows respectively.
 The real Euler replay checks them separately with 248 and 340
 nonzero weights, including all pole coefficients.
 
+## Signed value at 273
+
+$$
+ -\frac{144242889016385417}{2815885629849600000}
+ +\frac{45598867207567}{101847715200000}\zeta(3)
+ +\frac{8656346216579}{21727512576000}\zeta(5)
+ -\frac{15716089}{301771008000}\zeta(3)^2
+ -\frac{30537901}{34214400}\zeta(7).
+$$
+
+This value is negative. The floor of its magnitude times $2^{180}$
+is $18585425501713333506759941090585012595233483$.
+With centers 3 and 5 and anchors $1,6,7$ the two direct density
+points and 2,500 determinants over two inverse charts agree with
+the 191,809 scalar terms.
+
+The 5,295,031 terminal terms have least triple margin one. They
+contain 3,814,757 zero-bridge terms and 2,395 common vacancies.
+The latter require 230 distinct two-point inputs represented by
+111 one-triangle Euler integrals. The other 1,477,879 terms yield
+1,118,965 collected inputs to the endpoint reduction with 210
+contacts. The product and endpoint planes have 17,966 and 22,202
+rows. Their independent Euler reductions use 248 and 340 nonzero
+calibration weights respectively. Summing both with the common
+vacancies recovers each of the displayed coefficients.
+
 ## Signed values at 275, 276 and 277
 
 The three integrals have only the following nonzero coefficients.
@@ -167,7 +193,7 @@ the full Laurent equations, including the pole cancellations.
 | 277 | 16,665 | 248 | 15,912 | 258 |
 
 The two planes are integrated separately. Their contributions
-at $\zeta(3)^2$ cancel exactly in each total. The seven absolute
+at $\zeta(3)^2$ cancel exactly in each total. The eight absolute
 values in this review are distinct. The closest pair is 261 and
 277, separated by more than
 $303420325443022444459237749604070566076086/2^{180}$.
@@ -248,16 +274,17 @@ checkpoints or use their completed directory.
 (
   cd explore/circuit-general/bulk3-angular/wagner
   export SV_WMAX=9
-  python -B scalar.py /tmp/two-star 253 261 266 275 276 277 278
+  python -B scalar.py /tmp/two-star 253 261 266 273 275 276 277 278
   python -B calculate.py /tmp/two-star/253.scalar.json --placement 1
   python -B calculate.py /tmp/two-star/261.scalar.json
   python -B calculate.py /tmp/two-star/266.scalar.json --placement 1 --cascade --fast
-  python -B calculate.py /tmp/two-star/275.scalar.json --placement 1 --fast
-  python -B calculate.py /tmp/two-star/276.scalar.json --placement 1 --fast
-  python -B calculate.py /tmp/two-star/277.scalar.json
+  python -B calculate.py /tmp/two-star/273.scalar.json --placement 1 --cascade --fast
+  python -B calculate.py /tmp/two-star/275.scalar.json --placement 1 --cascade --fast
+  python -B calculate.py /tmp/two-star/276.scalar.json --placement 1 --cascade --fast
+  python -B calculate.py /tmp/two-star/277.scalar.json --cascade
   python -B calculate.py /tmp/two-star/278.scalar.json --placement 1 --cascade --fast
 )
-SV_WMAX=9 python -B notes/reviews/2026-12-13-double-star.py /tmp/two-star 253 261 266 275 276 277 278 | cmp - notes/reviews/2026-12-13-double-star.json
+SV_WMAX=9 python -B notes/reviews/2026-12-13-double-star.py /tmp/two-star 253 261 266 273 275 276 277 278 | cmp - notes/reviews/2026-12-13-double-star.json
 ~~~
 
 The script accepts a list of indices from the eight two-star
