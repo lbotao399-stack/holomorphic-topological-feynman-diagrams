@@ -5,6 +5,15 @@ level-36 seed, at physical rank 2 and auxiliary flavour number 3. The [second-co
 the forty original multiplicity blocks. The complete descent, terminal
 closure and final Berezin normalization remain open. **No B1 score increase is claimed.**
 
+A [termwise determinant bound](two-inverse-bound.md) gives one-sided
+representatives through the third column with at most two inverse entries
+per term. All forty second-column blocks pass the signed determinant
+test. Fifteen of them have explicit expanded representatives.
+The [cubic connecting map](fourth-column.md) has nonzero coefficients
+at three and four auxiliary flavours. At four flavours, all four linear
+maps also contribute, giving a polynomial construction through column
+four. The expanded archives stay at three flavours.
+
 ## Complete coefficients
 
 `first-endpoint-polarized.json.gz` stores all 174,084 nonzero rational
