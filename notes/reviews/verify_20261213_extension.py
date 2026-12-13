@@ -796,6 +796,55 @@ def verify_square_chains():
             for ext in ("md","py","json")]
 
 
+def verify_one_flavour():
+    from hashlib import sha256
+    base = ROOT / "explore/twisted-holography-N4/finiteN_k2/quantum-brane/one-flavour"
+    review = REV / "2026-12-13-one-flavour.json"
+    audit = read(review)
+    p, prescribed, family, levels = [read(base/(name+".json"))
+                                      for name in ("primitive","prescribed","family","levels")]
+    require(audit["inputs"]["one-flavour"]==digest(base/"primitive.json")
+            and audit["inputs"]["threshold"]==digest(base.parent.parent/"threshold/primitive.json")
+            and [x+[0]*(4-len(x)) for x in p["sizes"]]==audit["primitive"]
+            and [len(p["solution"][k]) for k in ("K2","K3","rho1","rho2")]==[42,138,0,217]
+            and audit["homotopy"]["swaps"]==13, "Corrected primitive")
+    a = audit["family"]
+    for r, (case, test) in enumerate(zip(prescribed["cases"],a["prescribed"],strict=True),1):
+        require(case["charge"]==[4-r]*3+[r,r] and test["shift"]==r
+                and case["generators"]==test["used"]
+                and all(case[k]==test[k] for k in ("dimensions","products","length","incoming",
+                                                  "outgoing","with_products","cohomology"))
+                and case["cohomology"]==[172,0,181,0][r-1], "Threshold corrections")
+    sub = family["subcharges"]
+    require(family["prime"]==2147483647 and audit["prime"]==1000003
+            and len(sub)==a["canonical_charges"]==126
+            and sha256(json.dumps(sub,sort_keys=True).encode()).hexdigest()==a["subcharge_sha256"]
+            and family["jet_fan_checks"]==83, "Rank comparison")
+    for group,counts in (("SU(2)",[11,291,792,234,5]),("U(2)",[1757,25134,40070,8445,125])):
+        for r,dim in enumerate(counts):
+            target = family["sectors"][r][group]
+            require(target==a["sectors"][r][group] and sum(target[2])==dim
+                    and family["quadratic_counts"][str(r)]==a["sectors"][r]["generators"],
+                    "Five shifted charges")
+    balanced = audit["balanced"]
+    require(balanced["balanced_weights"]==61, "Balanced charges")
+    for (q,terms),test in zip(levels["controls"],balanced["extra"]+[balanced["adjacent"]],strict=True):
+        d,b,h = test["table"]
+        require(q==test["box"] and terms==[[j,k,b[j]] for j,k in enumerate(d) if k],
+                "Additional rank cases")
+    require(len(levels["weights"])==480 and sum(row[1] for row in levels["weights"])==2978
+            and len(levels["levels"])==25, "Charge counts")
+    for pos,group,dim,total in ((1,"SU(2)",35076,104021),(2,"U(2)",1814578,4485151)):
+        by_level = audit["levels"][group]
+        require(sum(by_level)==total and by_level[24]==dim, "Physical dimensions")
+        for j,row in enumerate(levels["levels"]):
+            require(row[0]==j and row[pos]==by_level[j]==sum(m for _,m in row[pos+2])
+                    and row[pos]==sum(w[1]*sum(k for _,k in w[pos+1]) for w in levels["weights"]
+                                    if 2*sum(w[0][:3])+3*sum(w[0][3:])==j), "Charge character")
+    return [p for p in sorted(base.iterdir()) if p.suffix in (".py",".md",".json")] + [
+            review.with_suffix(ext) for ext in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -816,9 +865,10 @@ def assessment():
     evidence += verify_diamonds()
     evidence += verify_high_four()
     evidence += verify_square_chains()
+    evidence += verify_one_flavour()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
                   "B4": Fraction(1,16), "B2": Fraction(5,32), "A3": Fraction(1,4),
-                  "B5": Fraction(1,4), "B6": Fraction(1,4)}
+                  "B5": Fraction(1,4), "B6": Fraction(1,2)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
