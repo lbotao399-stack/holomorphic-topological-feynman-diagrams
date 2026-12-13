@@ -1070,6 +1070,33 @@ def verify_swap():
         for ext in (".md",".json",".py")]
 
 
+def verify_identity():
+    base = ROOT/"explore/line-defects/4d-cs-crossing/fourth/k4"
+    receipt = read(base/"identity.json")
+    check = read(REV/"2026-12-13-identity-fusion.json")
+    other = read(REV/"2026-12-13-crossing-k4.json")
+    for name,field,key,terms,count in [("opposite","identity-field","six",943,2241),
+                                        ("t","t-field","five",159,315)]:
+        row = receipt[name]
+        require(check[key]["field_sha256"]==digest(base/(field+".json"))
+                and row["field_size"]==sum(map(len,read(base/(field+".json"))["terms"]))==terms
+                and all(t["minimum_twice_excess"]>0 for t in row["support"])
+                and min(check[key]["bulk_twice_margins"])>0
+                and row["cleared_size"]==check[key]["cleared_terms"]==count,
+                "Perpendicular divergence")
+    require(receipt["combined"]==other["opposite"]==check["values"]["L_plus_16pi2E_over3"]
+            and all(other[k]==check["values"][k] for k in ("ty","tz","t"))
+            and all(str(r[k])=="0" for r in (receipt,other) for k in ("u","v"))
+            and [receipt["perpendicular"][c] for c in ("P","I")]==check["values"]["matrix"]
+            and check["values"]["matrix"][0]==read(REV/"2026-12-13-swap-fusion.json")["swap"]
+            and check["values"]["matrix"][1]=="-3*N**2/64 + 13/96 + 7/(24*N**2) + 1/(24*N**4)",
+            "Full fourth-order right-angle matrix")
+    return [base/(s+"-field.json") for s in ("identity","t")] + [
+        p.with_suffix(ext) for p in (base/"identity",base/"t",base/"xv",
+            REV/"2026-12-13-identity-fusion",REV/"2026-12-13-crossing-k4")
+        for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1098,9 +1125,10 @@ def assessment():
     evidence += verify_counterterm_weights()
     evidence += verify_repeated()
     evidence += verify_swap()
+    evidence += verify_identity()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
                   "B4": Fraction(1,16), "B2": Fraction(7,32), "A3": Fraction(1,4),
-                  "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(5,32)}
+                  "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(3,16)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
