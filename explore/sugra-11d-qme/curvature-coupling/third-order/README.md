@@ -19,6 +19,12 @@ graph **if** the two physical coefficients are related by the
 [stated calibration](../walker/calibration.md). Neither the physical
 normalization nor any graph value is used to choose $K$.
 
+The [weight-fifteen calculation](uniqueness/README.md) bounds
+the absolute degree-fifteen group in the field-strength complex
+between dimensions one and 36,774. A [rank calculation](uniqueness/relative12/README.md)
+eliminates all 12,994 relative cochains in degree twelve from
+cohomology. The measured line still need not span the full group.
+
 ## The term that enters the pairing
 
 The ordinary degrees of $J,K$ before full-wedge integration are five

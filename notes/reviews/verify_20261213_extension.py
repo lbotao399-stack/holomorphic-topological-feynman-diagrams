@@ -1584,6 +1584,28 @@ def verify_classical_twist():
         ("cyclic-symbol","tree-rigidity","compact-cubic","local-transfer","flat-variation")]
 
 
+def verify_relative_fifteen():
+    t = ROOT/"explore/sugra-11d-qme/curvature-coupling/third-order"
+    base = t/"uniqueness"
+    b,x,s,v = [read(base/(name+".json")) for name in ("bounds","integrated","six","top")]
+    require([sum(b[k]["euler_by_column"].values()) for k in ("M15","B20")]==[0,-1]
+            and b["B20"]["degrees"]["5"]==36774 and [e["rank"] for e in v]==[21,20],
+            "Weight fifteen relative counts")
+    dims = {(r["n"],r["w"]): r["quotient"] for r in x["rows"]}
+    require([e["rank"] for e in s["rows"]]==[39,116,29] and dims[6,3]==113
+            and dims[7,7]==235, "Six-slot ranks and pure form dimension")
+    c = base/"relative12"
+    rows = [json.loads(line) for line in (c/"result.jsonl").read_text().splitlines()]
+    require([a["outgoing"] for a in rows]==[1255,6793,4530]
+            and all(dims[7,a["forms"]]==a["dimension"]==a["outgoing"]+a["incoming"]
+                    and a["incoming"]==dims[6,a["forms"]] for a in rows)
+            and sum(dims[7,w] for w in (1,3,5,7))==12994, "Ordinary degree twelve vanishing")
+    return [t/"README.md",base/"README.md",base/"planar.py"]+[
+        base/(name+ext) for name in ("bounds","integrated","six","top") for ext in (".json",".py")]+[
+        base/(name+ext) for name in ("six","top") for ext in (".md",".cpp")]+[
+        c/name for name in ("README.md","forms.md","columns.json","seven.cpp","rank.py","result.jsonl")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1631,6 +1653,7 @@ def assessment():
     evidence += verify_compact_comparison()
     evidence += verify_signed_wagner()
     evidence += verify_classical_twist()
+    evidence += verify_relative_fifteen()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
                   "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(31,32), "A4": Fraction(15,64)}
