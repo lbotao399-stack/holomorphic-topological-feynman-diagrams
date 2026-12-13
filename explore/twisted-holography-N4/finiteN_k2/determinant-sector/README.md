@@ -2,6 +2,8 @@
 
 9 December 2026. Exact tree-level relative-complex calculation.
 
+For arbitrary flavour number the [negative auxiliary cohomology](negative-rows/README.md) now has a complete rectangular ideal formula. The [finite-flavour character](negative-rows/murthy.md) identifies the adjoint partial sum in the positive locally finite grading. See the [second proof of splitting](../../../../notes/reviews/2026-12-13-negative-rows.md) and [independent contour calculation](../../../../notes/reviews/2026-12-13-murthy.md).
+
 ## Result
 
 For one auxiliary flavour, the relative Budzik–Gaiotto complex has a nonzero

@@ -1404,6 +1404,24 @@ def verify_additional_stars():
     return files+[base/"more.md",REV/"2026-12-13-wagner-more.json"]
 
 
+def verify_negative_rows():
+    base = ROOT/"explore/twisted-holography-N4/finiteN_k2/determinant-sector/negative-rows"
+    x,y = read(base/"checks.json"),read(REV/"2026-12-13-negative-rows.json")
+    mix = read(REV/"2026-12-13-murthy.json")
+    from math import comb
+    require(x["rows"]["ideal_copies_at_each_k"]==[comb(15,k) for k in range(1,17)]
+            and y["rectangle_arrows"]==502 and y["cutoffs"]==120 and y["free_pairs"]==24042
+            and y["evaluations"]==156, "Rectangular truncations and free character")
+    z = x["index"][-1]
+    require(len(mix)==8 and len(x["index"])==10 and (z["rank"],z["strand"],z["start"])==(2,3,30)
+            and z["contour_through"]==33 and z["coefficients"]==[-2288,13728,-55101,169356]
+            and all(t["first"]==2*t["k"]*(t["N"]+t["k"]) and t["through"]==t["first"]+3
+                    for t in mix), "Partial contour and mixed specializations")
+    return [base/f for f in ("README.md","murthy.md","verify.py","checks.json")]+[base.parent/"README.md"]+[
+        REV/("2026-12-13-"+name+ext) for name in ("negative-rows","murthy")
+        for ext in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1444,9 +1462,10 @@ def assessment():
     evidence += verify_central_product()
     evidence += verify_mass_eight()
     evidence += verify_additional_stars()
+    evidence += verify_negative_rows()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
-                  "B5": Fraction(11,32), "B6": Fraction(5,8), "C4": Fraction(1,2), "A4": Fraction(15,64)}
+                  "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(1,2), "A4": Fraction(15,64)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
