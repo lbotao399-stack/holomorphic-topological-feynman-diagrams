@@ -645,6 +645,38 @@ def verify_further_contacts():
                     for n in ("fixed","twistor-gauge","flags") for ext in ("md","py","json")]
 
 
+def verify_quantum_brane():
+    base = ROOT / "explore/twisted-holography-N4/finiteN_k2/quantum-brane"
+    packets = [REV / ("2026-12-13-quantum-"+k+".json") for k in ("brane","endpoint")]
+    fan, rows = read(base / "fan.json"), read(base / "endpoint.json")
+    review, checks = map(read, packets)
+    require(fan["extreme"] == [(-2)**n for n in range(1,16)] and len(fan["nonzero"]) == 45
+            and [fan["totals"]["squares_"+str(i)] for i in range(4)] == [60,60,24,9]
+            and [fan["totals"]["curvature_terms_"+str(i)] for i in range(4)] == [0,246,45,16],
+            "Absolute curved fan")
+    require([r["raw_square"]["count"] for r in review["meson"][1:]] == [180,54]
+            and [r["corrected_compositions"] for r in review["meson"]] == [[0],[2766,2766],[0,504,504]]
+            and len(review["empty"])==12 and review["relative_witness"]==[[2,70,-1],[3,507,-1]]
+            and [r["discrepancy"]["count"] for r in review["stabilization"]]==[1512,2808]
+            and [row[2] for row in review["conjugation"]]==[288,402,90]
+            and [r["image"]["count"] for r in review["integral"]]==[212,472,72],
+            "Gauged meson and stabilization identities")
+    endpoint = review["endpoint"]
+    require([(r["level"],r["dimension"]) for r in endpoint]==[(16,126),(30,2288)]
+            and all(sum(d for _,_,d,_ in r["shapes"]) == r["dimension"] for r in endpoint)
+            and all(2*d == m*(a-b+1)*(a-c+2)*(b-c+1)
+                    for r in endpoint for (a,b,c),m,d,_ in r["shapes"])
+            and len(rows)==7 and len(checks)==8 and sum(len(c["closed_preimages"]) for c in checks)==39,
+            "Quantum endpoint dimensions")
+    for r in rows:
+        match, = [c for c in checks if c["weight"]==r["weight"]]
+        require(all(v==match[k] for k,v in r.items() if k!="basis_sha256")
+                and r["physical"]-r["rank_physical"]==r["lifted_cycles"]==len(match["closed_preimages"]),
+                "Physical connecting map "+str(r["weight"]))
+    return [base / n for n in ("README.md","fan.py","fan.json","endpoint.py","endpoint.json","onset.md")] + [
+            p.with_suffix(suffix) for p in packets for suffix in (".py",".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -661,9 +693,10 @@ def assessment():
     evidence += verify_twistor()
     evidence += verify_cuts()
     evidence += verify_even_arms() + verify_further_contacts()
+    evidence += verify_quantum_brane()
     increments = {"B1": Fraction(1,4), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
                   "B4": Fraction(1,16), "B2": Fraction(1,8), "A3": Fraction(1,8),
-                  "B5": Fraction(1,4)}
+                  "B5": Fraction(1,4), "B6": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
