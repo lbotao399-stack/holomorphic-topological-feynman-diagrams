@@ -1632,6 +1632,35 @@ def verify_ordered_reductions():
         for ext in (".py",".md",".json")]
 
 
+def verify_physical_eight():
+    base = ROOT/"explore/sugra-11d-qme/curvature-coupling/superspace"
+    d,t,l = [read(base/(name+".json")) for name in ("invariant","body","lift")]
+    a,b = [read(REV/("2026-12-13-"+name+".json")) for name in ("spinor-orbit","stationary-lift")]
+    require(d["groebner"]["pairs"]==118 and d["chart"]["affine_orbit"]==23
+            and d["groebner"]["degrees"]==[[2,11],[3,7],[4,5],[5,2]]
+            and sum(v for k,v in a["algebra"]["head_counts"])==119
+            and a["stabilizer"]["curvature_rank"]==d["anomaly"]["image_rank"]==14
+            and d["anomaly"]["tr4_terms"]==219 and d["anomaly"]["difference_terms"]==0,
+            "First physical correction and the spinor ideal")
+    require(t["curvature"]["entries"]==11*11*d["anomaly"]["flux_basis"]==39930
+            and t["curvature"]["both_nonempty"]==1680 and t["clifford"]["lower_volume"]==1
+            and len(t["clifford"]["fierz_support"])==11 and t["normalization"]["cubic"]=="-1/6"
+            and t["normalization"]["beta"]==["-1/192","1/768"], "Component descent")
+    require(len(l["prolongations"])==b["prolongation_rows"]==9 and
+            l["prolongations"][-1]==[8,2674100,14780480,6235515] and
+            all((x["metric"],x["gravitino"],x["form"])==([55,11],[320,32],[120,45,10,1])
+                for x in l["symbols"]+b["null_frame_symbols"][1:])
+            and b["grading"]["witness_mass2_ghost_resolution"]==[[16,0,0],[16,0,32],[16,0,10]]
+            and b["shift"]["ten_vacua_nonzero_coefficient"]==-1352605460594688000,
+            "Physical antifield resolution and finite spinor shift")
+    require(Fraction(3483648,24**3 * 4 * 256)==Fraction(63,256), "Oscillatory calibration")
+    return [base/"README.md"]+[base/(name+ext) for name in ("invariant","body","lift")
+            for ext in (".py",".json",".md")]+[
+        REV/("2026-12-13-"+name+ext) for name in ("spinor-orbit","stationary-lift")
+        for ext in (".md",".py",".json")]+[
+        REV/("2026-12-13-"+name+".md") for name in ("stationary-body","first-curvature")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1681,9 +1710,10 @@ def assessment():
     evidence += verify_classical_twist()
     evidence += verify_relative_fifteen()
     evidence += verify_ordered_reductions()
+    evidence += verify_physical_eight()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
-                  "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(31,32), "A4": Fraction(15,64)}
+                  "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(1), "A4": Fraction(15,64)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

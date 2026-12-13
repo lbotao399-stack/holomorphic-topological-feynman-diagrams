@@ -201,9 +201,9 @@ $$
  \frac{\lambda^3}{g\hbar^2}
  =-\frac{\sigma^2}{1024\,24^3\pi^{10}}.
 $$
-The existence of a full supersymmetric mass-eight physical
-correction satisfying those hypotheses remains open here. This
-proof also does not compare the two-loop classes away from the
+The [physical construction](../superspace/README.md) supplies the
+remaining hypotheses at first correction order. This proof does
+not compare the two-loop classes away from the
 tested cycle.
 
 ~~~sh

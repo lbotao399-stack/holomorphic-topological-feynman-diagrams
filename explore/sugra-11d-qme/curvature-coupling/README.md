@@ -21,8 +21,11 @@ cubic classes are detected by the vector bracket and the
 [primitive potential test](walker/cubic.md). The [metric homotopy](walker/gauge.md)
 and [local comparison](walker/local.md) now fix the curvature class
 of any physical correction satisfying the stated covariance and
-cocycle hypotheses. The construction of such a physical correction
-is a separate problem.
+cocycle hypotheses. The [first physical correction](superspace/README.md)
+supplies these hypotheses by a stationary descent and a local
+antifield lift. With mixed three-form conversion one, the
+coefficient is the physical expansion parameter divided by 24.
+The assertion is first order in this parameter at all field arities.
 
 Independent checks cover the [spinor block](../../../notes/reviews/2026-12-13-spinor-block.md),
 [cyclic comparison and orientation](../../../notes/reviews/2026-12-13-cyclic-symbol.md),
