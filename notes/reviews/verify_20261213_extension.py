@@ -559,6 +559,28 @@ def verify_twistor():
         replay.with_suffix(suffix) for suffix in (".md",".py",".log")]
 
 
+def verify_cuts():
+    base = ROOT / "explore/five-d-cs-costello/order-six/color-spans"
+    history = read(base.parent / "six-core/assembly.json")
+    data, review = read(base / "counts.json"), read(REV / "2026-12-13-cuts.json")
+    counts, check = data["counts"], review["counts"]
+    require(all(counts[k] == v for k,v in check.items() if k != "series_requests")
+            and counts["input_densities"] == history["outside_six_vertex_formulas"]["representatives"]
+            and counts["input_densities"] - counts["output_densities"] ==
+            review["removed_requests"] == sum(review["cut_multiplicities"].values()) == 3429
+            and review["affected_targets"] == 1729 and review["vertex_bipartitions"] == 4420*(2**13-1)
+            and check["series_requests"] == 8 and counts["output_densities"] + 8 == 37817
+            and data["output_sha256"] == review["retained_sha256"], "Signed cut zeros")
+    histogram = data["colored_dimension_histogram"]
+    require(histogram == {"1":524,"2":3611} and sum(histogram.values()) == counts["graphs"] == 4135
+            and sum(int(k)*v for k,v in histogram.items()) == counts["colored_dimension"] == 7746
+            and counts["sampled_density_values"] == 12**2*4135 and counts["output_coefficients"] == 96732
+            and counts["uncolored_lower_bound"] + sum(data["uncolored_upper_minus_lower"].values())
+            == counts["output_densities"], "Colour rank witnesses")
+    return [base / n for n in ("README.md","verify.py","values.cpp","counts.json")] + [
+        REV / ("2026-12-13-cuts."+suffix) for suffix in ("md","py","json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -573,8 +595,9 @@ def assessment():
     evidence += verify_continuations() + verify_exchange() + verify_minimal()
     evidence += verify_six_vertex()
     evidence += verify_twistor()
+    evidence += verify_cuts()
     increments = {"B1": Fraction(1,4), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
-                  "B4": Fraction(1,16), "B2": Fraction(3,32), "A3": Fraction(1,16),
+                  "B4": Fraction(1,16), "B2": Fraction(1,8), "A3": Fraction(1,16),
                   "B5": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
