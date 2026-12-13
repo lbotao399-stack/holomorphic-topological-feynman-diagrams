@@ -2,7 +2,7 @@
 
 **Result.** Consider the flat, translation-invariant, $SL_5$-invariant full-wedge holomorphic problem of the [odd-weight theorem](../weight-two/README.md). Compare one-loop actions differing by even-parity local tree cocycles over formal powers of the cubic coupling. Assume the coefficient of the **linear density tadpole** $\int\nu$ is zero in both actions. There is no change of the [two-loop pairing](../../collaboration/current_complex/README.md#nonzero-integrated-order-g-obstruction-on-the-three-plus-six-cycle) from these counterterms. In the source normalization the value remains $-63g/(256\pi^{10})$. The cocycles may have arbitrary ordinary degrees and determinant characters, and need not carry the source weights. The statement includes the changes in sewing with one insertion and the local quadratic bracket.
 
-With a linear tadpole allowed, the only remaining local bracket test is insertion of the zero-momentum $\beta'$ into a counterterm of ordinary degree twelve, potential weight two and determinant exponent three. The theorem does not evaluate that insertion. Nor does it classify nonlocal or symmetry-breaking changes.
+With a linear tadpole allowed, the only remaining local bracket test is insertion of the zero-momentum $\beta'$ into a counterterm of ordinary degree twelve, potential weight two and determinant exponent three. The [central product criterion](volume.md) and [independent character count](../../../../notes/reviews/2026-12-13-volume.md) reduce this insertion to the kernel of a cohomology product. Its detection is still open. Nor does it classify nonlocal or symmetry-breaking changes.
 
 ## Representatives
 

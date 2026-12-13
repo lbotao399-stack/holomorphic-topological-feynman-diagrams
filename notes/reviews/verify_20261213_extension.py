@@ -1047,6 +1047,29 @@ def verify_repeated():
         REV/"2026-12-13-repeated-cores",REV/"2026-12-13-logarithmic") for ext in (".md",".json",".py")]
 
 
+def verify_swap():
+    base = ROOT/"explore/line-defects/4d-cs-crossing/fourth/k4"
+    s = read(base/"swap.json")
+    u = read(REV/"2026-12-13-swap-fusion.json")
+    require(s["field_terms"]==sum(x[0] for x in u["components_terms_twice_margins_decay"])==858
+            and s["cleared_terms"]==u["num_terms"]==2101 and u["field_sha256"]==digest(base/"swap-field.json")
+            and all(r["twice_margin"]>0 for r in s["face_checks"])
+            and all(min(y)>0 and z>0 for _,y,z in u["components_terms_twice_margins_decay"])
+            and u["face_jacobians"]==["x","t","v"] and s["evaluation"]["u"]=="0"
+            and u["swap"]=="N**3/64 + N/48 - 7/(24*N) - 1/(6*N**3)", "Swap evaluation")
+    for n in range(2,12):
+        require(3*n**6+4*n**4-56*n**2-32==(n*n-4)*(3*n**4+16*n*n+8),
+                "Factored rank polynomial")
+    vol = read(ROOT/"explore/sugra-11d-qme/curvature-coupling/even-weights/volume.json")["relative"]
+    replay = read(REV/"2026-12-13-volume.json")
+    require([vol["target_dimension"],vol["exterior_four_target"],*vol["incoming_dimensions"]]
+            ==[4023,637,21022,8533] and replay["residues"]==[[4023,637,21022,8533]]*3,
+            "Relative volume profile")
+    return [base/"swap-field.json"] + [p.with_suffix(ext) for p in (
+        base/"swap",REV/"2026-12-13-swap-fusion",REV/"2026-12-13-volume")
+        for ext in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1074,9 +1097,10 @@ def assessment():
     evidence += verify_crossing_four()
     evidence += verify_counterterm_weights()
     evidence += verify_repeated()
+    evidence += verify_swap()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
                   "B4": Fraction(1,16), "B2": Fraction(7,32), "A3": Fraction(1,4),
-                  "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(1,8)}
+                  "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(5,32)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

@@ -12,13 +12,13 @@
     "B5": "5/16",
     "B6": "1/2",
     "C4": "3/8",
-    "A4": "1/8"
+    "A4": "5/32"
   },
   "row_scores": {
     "A1": "125/16",
     "A2": "19/4",
     "A3": "19/4",
-    "A4": "31/8",
+    "A4": "125/32",
     "A5": "3",
     "B1": "6",
     "B2": "189/32",
@@ -34,9 +34,9 @@
     "D2": "9/2",
     "D3": "33/8"
   },
-  "after_total": "3085/32",
+  "after_total": "1543/16",
   "total_maximum": "100",
-  "remaining_gap": "115/32",
+  "remaining_gap": "57/16",
   "external_referee_approval": false,
   "evidence_sha256": {
     "notes/reviews/2026-12-13-research-score.json": "721c0de0cd6651cb26821ffed2aea842e26e97ad3e3440e6786e38236223ae62",
@@ -435,7 +435,7 @@
     "notes/reviews/2026-12-13-curvature-rigidity.json": "41c74f774eab0977de9c5cb47c7e0f243d5dc4648f89cfe893b617c2c095313d",
     "notes/reviews/2026-12-13-curvature-rigidity.py": "e13cf1333dfcbec161172dc10766699aed2ee109b012e4cdaac538ab9d6db495",
     "explore/line-defects/4d-cs-crossing/fourth/assembly.json": "95a7703d611da2231a6208c64b9e3efb1b1a45e0d107781c13c0e3d031d95978",
-    "explore/line-defects/4d-cs-crossing/fourth/assembly.md": "76b2c30899640fd92815d5f1b56a54ab5414a11cdea000d90d44ccc54206fe0a",
+    "explore/line-defects/4d-cs-crossing/fourth/assembly.md": "0f9be643607edc9d1e07c528ac7303c70a7557fcb1617843d8cb6a283c34f05d",
     "explore/line-defects/4d-cs-crossing/fourth/assembly.py": "9c7ea3b83357ef1f9feb45c31ac16f03a9c11427898440555ee21e0a7161b48c",
     "explore/line-defects/4d-cs-crossing/fourth/census.md": "ea7432a932713704d9e67f9a5b3c8be71ecbcd72b2a31ac806f1aed239d28e02",
     "explore/line-defects/4d-cs-crossing/fourth/exchanges.json": "60804d8691e0bdd6447164af8cfe9643f6ae4c0a5c606e7c2238eec8aed9fd20",
@@ -469,12 +469,15 @@
     "explore/sugra-11d-qme/curvature-coupling/weight-two/bracket.cpp": "12b58eb3fe50a082482c077cdc7224919d3738a5f9958a9c2cdec8ee5d674e5c",
     "explore/sugra-11d-qme/curvature-coupling/weight-two/orbits.py": "47c5286a98be824925e78e3a2a8f91dc06bb48a46351554e176976d4c42a7d57",
     "explore/sugra-11d-qme/curvature-coupling/weight-two/ranks.json": "610eff26eed812dbfa36df0e0d1f1b16d88ab333b2d76b28fd6a7d55c5b9676b",
-    "explore/sugra-11d-qme/curvature-coupling/even-weights/README.md": "4fb0dc7fade5f77dd124dc9d8d28f03ea4236b2f761e22115154925b6e6055b9",
+    "explore/sugra-11d-qme/curvature-coupling/even-weights/README.md": "510336ce260959017f20407a8bf896476aa5d2297a36fbc11c2a86fdd06512b9",
     "explore/sugra-11d-qme/curvature-coupling/even-weights/four.json": "c2f65bd21a72165e2562f490614a90eb65af248cbc5b67ba5a7c415b2572d4e6",
     "explore/sugra-11d-qme/curvature-coupling/even-weights/four.py": "c9a6bfbb1d3e434eee78c40f462312138cf35d2fd94f7cf708d3b5587413bde9",
     "explore/sugra-11d-qme/curvature-coupling/even-weights/six.json": "c33d8ca80e143d0c4a27eff4a0cd9b72c35064d7d5cfb5020cc36c611366c094",
     "explore/sugra-11d-qme/curvature-coupling/even-weights/six.md": "ea40187a073ff88f0cd1c63f07e0f026a2318c4a64120e01e06700b8a2f24af6",
     "explore/sugra-11d-qme/curvature-coupling/even-weights/six.py": "f888ae198dbcb8c5f2ae8dc2c5737f175629cde0e0dd541177f178c86e2f6293",
+    "explore/sugra-11d-qme/curvature-coupling/even-weights/volume.json": "8c2c54bc5e92b92c5a914ec8dd919e6680fe62037f38e7252d3da78553b0deb4",
+    "explore/sugra-11d-qme/curvature-coupling/even-weights/volume.md": "6bb50749b07422f2f4ad7cb496218afa1244f0eb788df1b02e4083942d24576a",
+    "explore/sugra-11d-qme/curvature-coupling/even-weights/volume.py": "8cb055bcaf517e8758801501cc66a7fcaacec2100eb8760a8ee796c187f73dc0",
     "notes/reviews/2026-12-13-odd-current.md": "5b8545876639b3e7b3f0996ca41419bfdb18f54eeb08299f1939828b3eb2ac26",
     "notes/reviews/2026-12-13-odd-current.json": "746d2c717b12f130991c4d61a59780723a73985989961d7a2e75588849ae0499",
     "notes/reviews/2026-12-13-odd-current.py": "80fbcf69e50010af57d859dff879d4f718af117798e43e0d6fc1e3c4eab13afb",
@@ -497,6 +500,16 @@
     "notes/reviews/2026-12-13-repeated-cores.py": "d3f8ae747b7dc2ff6efc80789f67e97a9ce94b75ed7b07629583b1eb98ef82bd",
     "notes/reviews/2026-12-13-logarithmic.md": "364d020d2ab9e924a87f8a8dc97a0d8fab64ef6075c1a5262ab56cc0ce5b508a",
     "notes/reviews/2026-12-13-logarithmic.json": "dae946d9f42e29108c8ee3b04dda701a7e46a609036f7ace9a1eba3ac2620f62",
-    "notes/reviews/2026-12-13-logarithmic.py": "a9551c79be73f48e47380b24446329a1fd667d01ce1cf54c877c8e07bef85503"
+    "notes/reviews/2026-12-13-logarithmic.py": "a9551c79be73f48e47380b24446329a1fd667d01ce1cf54c877c8e07bef85503",
+    "explore/line-defects/4d-cs-crossing/fourth/k4/swap-field.json": "33a2c4fdf71c89fe6ad7707f9f1bacfe87f616e9f136b46348f66e323137696f",
+    "explore/line-defects/4d-cs-crossing/fourth/k4/swap.md": "b6284910721a1d4144644625b74eaa03967125a2a47874c6b62860a116cf0bbd",
+    "explore/line-defects/4d-cs-crossing/fourth/k4/swap.json": "32ab13d7a08e1f32be127a029eadb1b0e8c9aa8f9730b31924e3485a0cdfc375",
+    "explore/line-defects/4d-cs-crossing/fourth/k4/swap.py": "5b41515d47f496edc2fbd0fb7ba141bbb1025aa2fcd8e08c7c581f5432b50a9a",
+    "notes/reviews/2026-12-13-swap-fusion.md": "878dd958283e6ff4155e1b320db3006d0f0ab13593ab51018131b61ea752c723",
+    "notes/reviews/2026-12-13-swap-fusion.json": "db02920784aad7627c90f3d1e90ba041f64379ce814afc6bc4130c64f1114125",
+    "notes/reviews/2026-12-13-swap-fusion.py": "5fc7fee96359e3d34c407537a79544e91b78be8bbb190dd821ef6bd48a72b449",
+    "notes/reviews/2026-12-13-volume.md": "005dbbfd01ea82186f62eb2bcf5f7b050dd8eca01f6add4788bc40e6ad08bb61",
+    "notes/reviews/2026-12-13-volume.json": "810ee3c17b960c8df5bf6c12f2b99d9a8a22c08f33c8498e70e61833076db0c2",
+    "notes/reviews/2026-12-13-volume.py": "1a474cfb382aaee0f412bbf3c84636f507dcc7351516512f479d3f70d4a3dc9c"
   }
 }

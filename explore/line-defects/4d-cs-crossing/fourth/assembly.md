@@ -1,6 +1,6 @@
 # The complete fourth-order matrix by ordered graph integrals
 
-Take the two oriented straight defining lines of the [crossing calculation](../README.md), with the identical [quantum-line prescription](../quantum-line/README.md). Write $x=\theta/\pi$, $0<x<1$, and extract $\hbar^4/z^4$. The exchange operator is $P$ and the identity on $V\otimes V$ is $I$. The graph result below is an exact convergent series, with all angular and projective integrals evaluated. It includes all 57 ordinary chambers and the linear quantum insertions. Comparison with determinant fusion gives three scalar series at a general angle, two at a right angle. No equality of those remaining series with zero is assumed.
+Take the two oriented straight defining lines of the [crossing calculation](../README.md), with the identical [quantum-line prescription](../quantum-line/README.md). Write $x=\theta/\pi$, $0<x<1$, and extract $\hbar^4/z^4$. The exchange operator is $P$ and the identity on $V\otimes V$ is $I$. The graph result below is an exact convergent series, with all angular and projective integrals evaluated. It includes all 57 ordinary chambers and the linear quantum insertions. Comparison with determinant fusion gives three scalar series at a general angle. At a right angle the [exchange coefficient is now determined](k4/swap.md) and only one scalar series remains to be tested.
 
 [Executable assembly](assembly.py) · [Matrix and coefficient data](assembly.json) · [All 57 graph colors](four_census.json) · [Convergence and cutoff bounds](series.md)
 
@@ -124,7 +124,16 @@ v={}&4B-2C-D+\frac{9J}{16\pi^2}-\frac{3L}{8\pi^2}
  -\frac{15\pi^2}{128}+\frac{7\zeta(3)}{16\pi^2}+\frac13+\frac{61}{8\pi^2}.
 \end{aligned}
 $$
-For $N=2$ the entire fourth-order swap coefficient vanishes, in both the ordinary and quantum prescriptions. For $N\ge3$ the [independent strict bound](../../../../notes/reviews/2026-12-13-crossing-assembly.md#strict-ordinary-swap-sign) gives an ordinary swap coefficient below $-N(N^2-4)/30000$. For any fixed $N\ge3$ the comparison agrees at this angle exactly when $u=v=0$. The series solution and the sign calculations do not establish those two identities.
+For $N=2$ the entire fourth-order swap coefficient vanishes, in both the ordinary and quantum prescriptions. For $N\ge3$ the [independent strict bound](../../../../notes/reviews/2026-12-13-crossing-assembly.md#strict-ordinary-swap-sign) gives an ordinary swap coefficient below $-N(N^2-4)/30000$. For any fixed $N\ge3$ the comparison agrees at this angle exactly when $u=v=0$. The [six-edge divergence calculation](k4/swap.md) now proves $u=0$. Its [independent check](../../../../notes/reviews/2026-12-13-swap-fusion.md) evaluates the three boundary terms separately. Only the identity coefficient, with residual $(N^2-1)v$, remains.
+
+### Sharp swap bounds
+
+At $N\ge3$, divide each swap coefficient of $z^4[\hbar^4]R$ by $N(N^2-4)$. The resulting quantum and ordinary coefficients are respectively
+$$
+ \frac1{64}+\frac{1}{12N^2}+\frac{1}{24N^4},\qquad
+ \frac1{576}-\frac{1}{24\pi^2}+\frac{1}{24N^4}.
+$$
+Indeed the quantum numerator over $192N^3$ is $(N^2-4)(3N^4+16N^2+8)$. The normalized derivative correction is $2\gamma/N^2$, giving the second expression on subtraction. Both functions decrease strictly in integer rank. Their maxima are attained at three and their infima are the constant terms of these formulas. In particular the quantum expression is strictly above $1/64$ and the ordinary one is bounded above by $1/576-1/(24\pi^2)+1/1944<0$ using $\pi^2<10$.
 
 ## Replay
 
