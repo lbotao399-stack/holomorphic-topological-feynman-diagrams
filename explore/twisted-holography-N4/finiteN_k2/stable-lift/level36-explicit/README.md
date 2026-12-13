@@ -1,9 +1,14 @@
-# Level 36: the first column and partial second column
+# Level 36 descent and explicit coefficient archives
 
 This directory contains the complete first endpoint column for the published
 level-36 seed, at physical rank 2 and auxiliary flavour number 3. The [second-column calculation](second-column.md) solves a subset of
-the forty original multiplicity blocks. The complete descent, terminal
-closure and final Berezin normalization remain open. **No B1 score increase is claimed.**
+the forty original multiplicity blocks. At nine auxiliary flavours the
+[uniform theorem](uniform-lift.md) gives one-sided primitives through
+all nine columns with at most six inverse entries. It proves formal
+closure at maximum charge and identifies the vacuum integral. The
+complete coefficient expansion at a single flavour number and its
+direct normalized replay remain open.
+[Independent review](../../../../../notes/reviews/2026-12-13-level36.md)
 
 A [termwise determinant bound](two-inverse-bound.md) gives one-sided
 representatives through the third column with at most two inverse entries

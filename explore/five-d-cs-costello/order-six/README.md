@@ -17,6 +17,10 @@ the [source exchange](quadratic/README.md#two-bare-six-loop-zeros-on-this-input)
 on this input. After the three solved ladders, the **remaining 4,368
 six-loop graphs** require 42,139 source representatives by the
 [independent automorphism calculation](../../../notes/reviews/2026-12-13-six-loop-orbits.md).
+The [parallel-pair identity](bubbles/README.md) then expresses 203
+graphs through others already present. The remaining sum needs
+**41,434 integrals on 4,165 graphs**. The [current formula](bubbles/words.md)
+also applies to words on all internal edges of the pair.
 The full sixth-order coefficient remains open.
 
 The following table gives the complete sum so far, divided by

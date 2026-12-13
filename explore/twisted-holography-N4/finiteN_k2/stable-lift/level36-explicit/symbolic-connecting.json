@@ -1,0 +1,155 @@
+{
+  "cubic": {
+    "middle": [
+      [
+        "-k/2 - 1"
+      ]
+    ],
+    "bottom": [
+      [
+        "(k + 2)**2/4"
+      ],
+      [
+        "(k + 1)*(k + 2)/2"
+      ]
+    ],
+    "image": [
+      [
+        "-(k + 1)**2*(k + 2)/2"
+      ],
+      [
+        "-(k + 1)**2*(k + 2)"
+      ],
+      [
+        "-3*k*(k + 1)*(k + 2)/2"
+      ]
+    ],
+    "quotient_coefficient": "-3*k*(k + 1)*(k + 2)/2"
+  },
+  "linear": [
+    {
+      "column_exterior_power": 2,
+      "row_exterior_power": 5,
+      "image": [
+        [
+          "k - 4"
+        ],
+        [
+          "10 - 4*k"
+        ]
+      ],
+      "boundary": [
+        [
+          "-1"
+        ],
+        [
+          "-2"
+        ]
+      ],
+      "rows": [
+        0,
+        1
+      ],
+      "signed_minor": "6*(k - 3)"
+    },
+    {
+      "column_exterior_power": 5,
+      "row_exterior_power": 2,
+      "image": [
+        [
+          "k + 5"
+        ],
+        [
+          "-4*k - 20"
+        ]
+      ],
+      "boundary": [
+        [
+          "-1"
+        ],
+        [
+          "-2"
+        ]
+      ],
+      "rows": [
+        0,
+        1
+      ],
+      "signed_minor": "6*(k + 5)"
+    },
+    {
+      "column_exterior_power": 3,
+      "row_exterior_power": 4,
+      "image": [
+        [
+          "3 - k"
+        ],
+        [
+          "k + 3"
+        ],
+        [
+          "-4*k"
+        ],
+        [
+          "-6"
+        ]
+      ],
+      "boundary": [
+        [
+          "1"
+        ],
+        [
+          "-1"
+        ],
+        [
+          "-2"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "rows": [
+        0,
+        3
+      ],
+      "signed_minor": "-6"
+    },
+    {
+      "column_exterior_power": 4,
+      "row_exterior_power": 3,
+      "image": [
+        [
+          "k - 2"
+        ],
+        [
+          "k + 4"
+        ],
+        [
+          "-4*k - 10"
+        ],
+        [
+          "6"
+        ]
+      ],
+      "boundary": [
+        [
+          "-1"
+        ],
+        [
+          "-1"
+        ],
+        [
+          "-2"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "rows": [
+        0,
+        3
+      ],
+      "signed_minor": "-6"
+    }
+  ]
+}
