@@ -677,6 +677,38 @@ def verify_quantum_brane():
             p.with_suffix(suffix) for p in packets for suffix in (".py",".md",".json")]
 
 
+def verify_diamonds():
+    base = ROOT / "explore/five-d-cs-costello/order-six/diamonds"
+    part = read(base / "assembly.json")
+    first = read(REV / "2026-12-13-diamonds.json")["assembly"]
+    rest = read(REV / "2026-12-13-other-diamonds.json")
+    prior = read(base.parent / "six-core/assembly.json")
+    require(part["assignments"]==192==first["original_placements"]+rest["placements"]
+            and part["signed_automorphism_checks"]==1296 and part["original_graphs"]==list(range(418,426))
+            and rest["completed_side_settings"]==630 and part["full_i6_computed"] is False,
+            "Diamond counts")
+    for j in ("0","2","4","6"):
+        values = list(map(Fraction,part["diamond_after_64"][j]))
+        a = list(map(Fraction,first["normalized"][j]))
+        b = list(map(Fraction,rest["divided_by_64"][j]))
+        earlier = list(map(Fraction,prior["finite_channels"][j]))+[0]
+        require(len(values)==3 and [x+y for x,y in zip(a,b,strict=True)]==values
+                and [str(x+y) for x,y in zip(earlier,values,strict=True)]==part["finite_channels"][j]
+                and [str(64*x) for x in values]==part["diamond_before_64"][j],
+                "Diamond rank "+j)
+        limits = rest["all_eight_times_10_to_20"][j]
+        require((limits[0]<limits[1]<0 and values[-1]>0) if j!="6" else not any(values), "Signs")
+    require(part["sparse_sha256"]==read(base.parent/"color-spans/flags.json")["output_sha256"]
+            and part["removed_sparse"]==dict(coefficients=16,representatives=7)
+            and part["remaining_outside_mixed"]==dict(coefficients=96557,graphs=4131,representatives=37755)
+            and part["pending_including_mixed"]==dict(graphs=4134,representatives=37763), "Sparse balance")
+    paths = [base / "README.md"] + [base / (stem+"."+suffix)
+             for stem in ("direct","left","right","scalar","assembly") for suffix in ("json","py","md")
+             if stem!="assembly" or suffix!="md"]
+    return paths + [REV / ("2026-12-13-"+n+"."+ext)
+                    for n in ("diamonds","other-diamonds") for ext in ("md","py","json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -694,8 +726,9 @@ def assessment():
     evidence += verify_cuts()
     evidence += verify_even_arms() + verify_further_contacts()
     evidence += verify_quantum_brane()
+    evidence += verify_diamonds()
     increments = {"B1": Fraction(1,4), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
-                  "B4": Fraction(1,16), "B2": Fraction(1,8), "A3": Fraction(1,8),
+                  "B4": Fraction(1,16), "B2": Fraction(5,32), "A3": Fraction(1,8),
                   "B5": Fraction(1,4), "B6": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
