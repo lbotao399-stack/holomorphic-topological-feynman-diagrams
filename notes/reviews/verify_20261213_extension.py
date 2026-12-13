@@ -540,6 +540,25 @@ def verify_six_vertex():
                     ("single-arm","two-arm","two-series","mixed") for suffix in (".py",".md")]
 
 
+def verify_twistor():
+    base = ROOT / "explore/twistor-type-i/twistor"
+    data = read(base / "twistor.json")
+    pt = data["pointwise"]
+    require(len(data["rows"]) == 4 and data["conditions"] == 20
+            and data["solution_C_D_A"] == "{(D/3 + 2/3, D, 1/2)}"
+            and pt["inversion_jacobian"] == "z**(-4)", "Twistor box")
+    coeff = list(map(Fraction,pt["invariant_sphere_coefficients"]))
+    basis = pt["sphere_action_on_basis"]
+    require(basis == [[1,3,9],[0,-1,-6],[0,0,1]] and coeff == [1,Fraction(3,2),Fraction(5,2)]
+            and 3*coeff[1]-coeff[2] == 2 and all(sum(x*y for x,y in zip(row,coeff,strict=True)) == z
+            for row,z in zip(zip(*basis),coeff,strict=True)), "Twistor chart gluing")
+    replay = REV / "2026-12-13-twistor-type-i.log"
+    require("192 64" in replay.read_text() and "20 nonzero coefficient rows" in replay.read_text()
+            and "[[1, -1/3, 0, -2/3], [0, 0, 1, -1/2]]" in replay.read_text(), "Twistor direct adjoint")
+    return [base / name for name in ("twistor.json","twistor.py","README.md")] + [
+        replay.with_suffix(suffix) for suffix in (".md",".py",".log")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -553,9 +572,10 @@ def assessment():
     evidence += verify_towers() + verify_bulk_angular()
     evidence += verify_continuations() + verify_exchange() + verify_minimal()
     evidence += verify_six_vertex()
+    evidence += verify_twistor()
     increments = {"B1": Fraction(1,4), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
                   "B4": Fraction(1,16), "B2": Fraction(3,32), "A3": Fraction(1,16),
-                  "B5": Fraction(3,16)}
+                  "B5": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

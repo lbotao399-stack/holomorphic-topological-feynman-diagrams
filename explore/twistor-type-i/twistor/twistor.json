@@ -1,0 +1,125 @@
+{
+  "frame": "k,l,p with dz=a*k+b*l+c*p, normalized z=1",
+  "units": "N/2",
+  "columns": [
+    "box",
+    "sphere_0",
+    "sphere_1",
+    "sphere_2",
+    "disk_correction"
+  ],
+  "rows": [
+    {
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "coefficients": [
+        "-2*a**2*b - a**2 - 2*a*b**2 - 2*a*b*c - 6*a*b - a*c - 2*a - b**2 - b*c - 2*b - c/2 - 1/2",
+        "6*a*b + a*c + 2*a + b*c + 2*b + c/2 + 1/2",
+        "3*a**2*b/2 + 3*a**2/2 + 3*a*b**2/2 + 3*a*b*c/2 - 3*a*b/2 + 3*b**2/2",
+        "-a**2*b/2 - a**2/2 - a*b**2/2 - a*b*c/2 + a*b/2 - b**2/2",
+        "2*a**2*b + 2*a*b**2 + 2*a*b*c + 2*a*b"
+      ],
+      "uncorrected": "-2*a**2*b - a**2 - 2*a*b**2 - 2*a*b*c - b**2"
+    },
+    {
+      "u": [
+        0,
+        1,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "coefficients": [
+        "-2*a*b*c - a*c - 2*b**2*c - 2*b*c**2 - 4*b*c - c**2 - c",
+        "3*b*c + c**2 + c",
+        "3*a*b*c/2 + 3*a*c/2 + 3*b**2*c/2 + 3*b*c**2/2",
+        "-a*b*c/2 - a*c/2 - b**2*c/2 - b*c**2/2",
+        "2*a*b*c + 2*b**2*c + 2*b*c**2 + 2*b*c"
+      ],
+      "uncorrected": "-2*a*b*c - a*c - 2*b**2*c - 2*b*c**2 - b*c"
+    },
+    {
+      "u": [
+        0,
+        0,
+        1
+      ],
+      "v": [
+        1,
+        0,
+        0
+      ],
+      "coefficients": [
+        "-2*a**2*c - 2*a*b*c - 2*a*c**2 - 4*a*c - b*c - c**2 - c",
+        "3*a*c + c**2 + c",
+        "3*a**2*c/2 + 3*a*b*c/2 + 3*a*c**2/2 + 3*b*c/2",
+        "-a**2*c/2 - a*b*c/2 - a*c**2/2 - b*c/2",
+        "2*a**2*c + 2*a*b*c + 2*a*c**2 + 2*a*c"
+      ],
+      "uncorrected": "-2*a**2*c - 2*a*b*c - 2*a*c**2 - a*c - b*c"
+    },
+    {
+      "u": [
+        0,
+        0,
+        1
+      ],
+      "v": [
+        0,
+        0,
+        1
+      ],
+      "coefficients": [
+        "-2*a*c**2 - 2*b*c**2 - 2*c**3 - 2*c**2",
+        "0",
+        "3*a*c**2/2 + 3*b*c**2/2 + 3*c**3/2 + 3*c**2/2",
+        "-a*c**2/2 - b*c**2/2 - c**3/2 - c**2/2",
+        "2*a*c**2 + 2*b*c**2 + 2*c**3 + 2*c**2"
+      ],
+      "uncorrected": "-2*a*c**2 - 2*b*c**2 - 2*c**3 - 2*c**2"
+    }
+  ],
+  "conditions": 20,
+  "solution_C_D_A": "{(D/3 + 2/3, D, 1/2)}",
+  "pointwise": {
+    "inversion_jacobian": "z**(-4)",
+    "sphere_action_on_basis": [
+      [
+        1,
+        3,
+        9
+      ],
+      [
+        0,
+        -1,
+        -6
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "invariant_sphere_coefficients": [
+      "1",
+      "3/2",
+      "5/2"
+    ],
+    "unshifted_monomials": [
+      2,
+      18,
+      36
+    ]
+  }
+}
