@@ -45,7 +45,8 @@ def main():
                    if not (complete.HERE / "cases" / f"case_{index:03}.json").exists()]
         if args.ascending_log is not None:
             text = args.ascending_log.read_text()
-            starts = re.findall(r"^Beginning ([0-9]+) " + args.family + r"$", text, re.MULTILINE)
+            starts = re.findall(r"^Beginning ([0-9]+) " + args.family
+                                + r"(?: mixed-orbit threads [1-8])?$", text, re.MULTILINE)
             if not starts:
                 raise ArithmeticError("The concurrent run's exact current case is unavailable.")
             current = int(starts[-1])

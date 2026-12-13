@@ -10,21 +10,24 @@ original density and scalar-period checks have passed. The rational fibre
 routine is independent of the finite-field reconstruction; the two points use
 that same rational routine.
 
-## Frozen recovery checkpoint
+## Historical coverage
 
-This checkpoint contains **412/555** original historical values: all 85
-series-parallel and 159 tetrahedral values, 163 W4 values and
-5 W5 values. It adds 62 W4 values to the preceding
-350-value checkpoint. The remaining
-28 W4 and 115 W5 values are not counted
-here. No score increment is assigned to this partial census.
+The [verified census](census.json) includes **466 of 555** historical
+values. All 85 series-parallel graphs, 159 tetrahedral graphs and 191
+four-spoke graphs are complete, as are 31 of 120 five-spoke graphs.
+The remaining 89 are excluded from this checkpoint. The 330 newly
+tabulated cases relative to the starting 136 account for 101,807,215
+integer coefficients of which 8,817,276 are nonzero.
 
-The full frozen audit verifies 83,685,809 coefficient slots,
-including 6,894,656 nonzero coefficients, with their original
-graphs, full balanced sources and strict integer-reconstruction certificates.
-Every new record was written only after the rational-fibre, original-density
-and scalar-period checks passed. The frozen `census.json` and `census.log`
-audit exactly the case files selected for this checkpoint.
+The [four-spoke verification](../../../notes/reviews/2026-12-13-w4-review.md)
+reintegrates all 186 nonzero cases, checks the other five zeros and
+reconstructs the last pair on independent positive grids. The earlier
+412-case replay below is a historical checkpoint.
+
+The [polynomial transfer theorem](transfer.md) reduces 161 of the 555
+period bounds with any number of original currents on the allowed support.
+A [single physical dipole](dipole/README.md) on graph 435 attains the full
+five-spoke span even at each fixed current order.
 
 ## Exact arithmetic
 
