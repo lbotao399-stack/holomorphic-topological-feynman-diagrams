@@ -302,6 +302,85 @@ def verify_ten_d():
         REV / "2026-12-13-ten-d-check.py", REV / "2026-12-13-ten-d.md"]
 
 
+def verify_towers():
+    base = ROOT / "explore/five-d-cs-costello/order-six/k4/towers"
+    files = [base / (name+".json") for name in
+             ("classification", "pfaffian", "values", "opposite", "opposite_checks", "separated")]
+    files.append(REV / "2026-12-13-towers.json")
+    census, wick, data, opposite, grounded, separated, review = map(read, files)
+    require([r["graphs"] for r in census] == [8,12,16,20]
+            and sum(row["min_cuts"] for row in census)==1352
+            and sum(row["signed_polynomial_transports"] for row in census[0]["records"])==27
+            and sum(s["metric_entries"] for r in wick for s in r["samples"])==5956
+            and sum(r["matchings_per_case"]*len(r["samples"]) for r in wick)==544829928,
+            "Tower classification and pairings")
+    for group, terms, nonzero in zip(census,(4970,21460,66478,169768),(6,12,6,20),strict=True):
+        level = str(group["loops"])
+        rows = data[level]
+        require([r["case"] for r in rows]==[r["parameters"] for r in group["records"]]
+                and len(rows)==2*int(level) and sum(r["monomials"] for r in rows)==terms
+                and sum(bool(r["polynomial"]) for r in rows)==nonzero, "Census through ten loops")
+        if int(level)>6:
+            checks = review["position"]["graphs"][level]
+            require([(r["case"],r["polynomial"],r["monomials"]) for r in rows]==
+                    [(r["case"],r["polynomial"],r["terms"]) for r in checks],
+                    "Higher loop values")
+    require(len(review["samples"])==72 and review["position"]["distinct_vectors"]==2997
+            and grounded["counts"]["grounded_solves"]==870 and len(opposite)==200
+            and grounded["counts"]["integrated_marked"]==90, "Original resistance checks")
+    expected = {(tuple(r["case"]),k):v for r in opposite for k,v in r["values"].items()}
+    require(len(expected)==290 and expected=={(tuple(r["case"]),r["word"]):r["coefficients"]
+                                              for r in review["opposite"]["results"]},
+            "Opposite-arm integrals")
+    samples = {(r["case"],k):(v["insert_Y2x"],v["coefficient"]) for r in separated for k,v in r["samples"].items()}
+    require(len(samples)==24 and samples=={
+        (r["index"],str(r["loops"])+"_"+str(int(r["split"]))):(r["entering_current"],r["values"])
+        for r in review["separated"]["results"]}, "Separated moments")
+    return files + [base / (name+".md") for name in
+                    ("classification","pfaffian","README","opposite","separated")] + [
+                        REV/"2026-12-13-towers.md"]
+
+
+def verify_bulk_angular():
+    base = ROOT / "explore/circuit-general/bulk3-angular"
+    files = [base / (name+".json") for name in ("routes","transport","glue","residual","direct_rank",
+                                                 "bare_236","bare_286","bare_288","direct_307")]
+    files.append(REV / "2026-12-13-bulk3-angular.json")
+    routes, transport, glue, residual, rank, *cases, review = map(read,files)
+    for key, name, count in (("bare","bare",172),("first_current","current",180)):
+        covered = set(routes[key+"_included"])
+        rest = set(routes[key+"_outside"])
+        require(not (covered & rest) and len(covered)==count
+                and len(covered | rest)==review["routes"][name]==(299 if key=="bare" else 319)
+                and len(rest)==sum(r[key.split("_")[0]] for r in residual.values()),
+                "Angular and residual coverage")
+    require(transport["derivatives"]==259200 and transport["original_currents"]==17280
+            and transport["nonzero"]==360 and glue["face_tests"]==114592
+            and sum(len(r["star_checks"]) for r in residual.values())==24, "Angular transport")
+    require([r["index"] for r in cases]==rank["bare_indices"]==[236,286,288,307]
+            and review["V8_1"]["determinant"]=="-245/1024"
+            and [t["determinant"] for t in rank["checks"]]==review["physical"]
+            and all(map(Fraction,review["physical"])), "Sharp period bounds")
+    for graph,test in zip(cases,review["cases"],strict=True):
+        signs = graph["exact_checks"]["signs"]
+        require(graph["index"]==test["index"] and test["signs"]==
+                dict(minus=signs.count(-1),zero=signs.count(0),plus=signs.count(1)),
+                "Original signs")
+        for entry,check in zip(graph["integrations"],test["integrals"],strict=True):
+            slot = entry["slot"]
+            actual = graph["bare_coefficient"] if slot is None else graph[
+                "first_current_coefficients"][slot//3][slot%3]
+            require(entry["channels"]==actual and slot==check["slot"] and not entry["diagonal_terms"]
+                    and entry["scalar_terms"]==check["convergence"]["tuples"]
+                    and check["convergence"]["minimum"]>0 and check["euler"]["powers"][-1]==0
+                    and len(check["densities"])==2,"Euler integration")
+    require(cases[-1]["independent_slots"]==[46,47] and cases[-1]["rank"]==46
+            and cases[-1]["equations"]==252 and cases[-1]["exact_checks"]["row_rank"]==2,
+            "Cube tensor")
+    return files + [base/(name+".md") for name in ("README","direct_307","direct_rank","residual")] + [
+        REV/"2026-12-13-bulk3-angular.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -312,7 +391,9 @@ def assessment():
             "Earlier ledger")
     evidence = [BASE] + verify_lift() + verify_currents() + verify_three_stars() + verify_plane()
     evidence += verify_span() + verify_six_d() + verify_tetrahedra() + verify_ten_d()
-    increments = {"B1": Fraction(1, 4), "A2": 2 * Fraction(1, 16) + 3 * Fraction(1, 8), "B4": Fraction(1,16), "B2": Fraction(1,32)}
+    evidence += verify_towers() + verify_bulk_angular()
+    increments = {"B1": Fraction(1,4), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
+                  "B4": Fraction(1,16), "B2": Fraction(1,32), "A3": Fraction(1,16)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

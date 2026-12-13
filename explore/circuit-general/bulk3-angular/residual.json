@@ -1,0 +1,631 @@
+{
+  "V8_2": {
+    "bare": 23,
+    "first": 32,
+    "trees": 363,
+    "planar": false,
+    "triangles": 1,
+    "star_checks": [
+      {
+        "center": 0,
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "tree_terms": 48,
+        "arm_terms": [
+          18,
+          18,
+          51
+        ]
+      },
+      {
+        "center": 1,
+        "indices": [
+          0,
+          3,
+          4
+        ],
+        "tree_terms": 48,
+        "arm_terms": [
+          18,
+          18,
+          51
+        ]
+      },
+      {
+        "center": 2,
+        "indices": [
+          1,
+          3,
+          5
+        ],
+        "tree_terms": 48,
+        "arm_terms": [
+          18,
+          18,
+          51
+        ]
+      },
+      {
+        "center": 3,
+        "indices": [
+          2,
+          6,
+          7
+        ],
+        "tree_terms": 44,
+        "arm_terms": [
+          44,
+          22,
+          22
+        ]
+      },
+      {
+        "center": 4,
+        "indices": [
+          4,
+          8,
+          9
+        ],
+        "tree_terms": 44,
+        "arm_terms": [
+          44,
+          22,
+          22
+        ]
+      },
+      {
+        "center": 5,
+        "indices": [
+          5,
+          10,
+          11
+        ],
+        "tree_terms": 44,
+        "arm_terms": [
+          44,
+          22,
+          22
+        ]
+      },
+      {
+        "center": 6,
+        "indices": [
+          6,
+          8,
+          10
+        ],
+        "tree_terms": 49,
+        "arm_terms": [
+          28,
+          28,
+          28
+        ]
+      },
+      {
+        "center": 7,
+        "indices": [
+          7,
+          9,
+          11
+        ],
+        "tree_terms": 49,
+        "arm_terms": [
+          28,
+          28,
+          28
+        ]
+      }
+    ],
+    "order": {
+      "scale": 11,
+      "stages": [
+        {
+          "edge": 0,
+          "polynomials": 1,
+          "pairs": 0,
+          "letters": {
+            "-1": 1
+          },
+          "positive_orders": []
+        },
+        {
+          "edge": 1,
+          "polynomials": 2,
+          "pairs": 1,
+          "letters": {
+            "-1": 2
+          },
+          "positive_orders": []
+        },
+        {
+          "edge": 2,
+          "polynomials": 5,
+          "pairs": 8,
+          "letters": {
+            "-1": 4
+          },
+          "positive_orders": []
+        },
+        {
+          "edge": 3,
+          "polynomials": 8,
+          "pairs": 21,
+          "letters": {
+            "-1": 4
+          },
+          "positive_orders": []
+        },
+        {
+          "edge": 4,
+          "polynomials": 8,
+          "pairs": 21,
+          "letters": {
+            "-1": 4
+          },
+          "positive_orders": []
+        },
+        {
+          "edge": 5,
+          "polynomials": 8,
+          "pairs": 21,
+          "letters": {
+            "-1": 4
+          },
+          "positive_orders": []
+        },
+        {
+          "edge": 6,
+          "polynomials": 9,
+          "pairs": 28,
+          "letters": {
+            "-1": 8
+          },
+          "positive_orders": []
+        },
+        {
+          "edge": 7,
+          "polynomials": 16,
+          "pairs": 65,
+          "letters": {
+            "-1": 12
+          },
+          "positive_orders": []
+        },
+        {
+          "edge": 8,
+          "polynomials": 11,
+          "pairs": 32,
+          "letters": {
+            "-1": 7,
+            "1": 1
+          },
+          "positive_orders": [
+            [
+              1,
+              1,
+              -1
+            ]
+          ]
+        },
+        {
+          "edge": 9,
+          "polynomials": 6,
+          "pairs": 8,
+          "letters": {
+            "-1": 4,
+            "1": 1
+          },
+          "positive_orders": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "edge": 10,
+          "polynomials": 1,
+          "pairs": 0,
+          "letters": {
+            "-1": 1
+          },
+          "positive_orders": []
+        }
+      ]
+    }
+  },
+  "V8_3": {
+    "bare": 17,
+    "first": 17,
+    "trees": 384,
+    "planar": true,
+    "triangles": 0,
+    "star_checks": [
+      {
+        "center": 0,
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "tree_terms": 50,
+        "arm_terms": [
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "center": 1,
+        "indices": [
+          0,
+          3,
+          4
+        ],
+        "tree_terms": 50,
+        "arm_terms": [
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "center": 2,
+        "indices": [
+          1,
+          5,
+          6
+        ],
+        "tree_terms": 50,
+        "arm_terms": [
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "center": 3,
+        "indices": [
+          2,
+          7,
+          8
+        ],
+        "tree_terms": 50,
+        "arm_terms": [
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "center": 4,
+        "indices": [
+          3,
+          5,
+          9
+        ],
+        "tree_terms": 50,
+        "arm_terms": [
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "center": 5,
+        "indices": [
+          4,
+          7,
+          10
+        ],
+        "tree_terms": 50,
+        "arm_terms": [
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "center": 6,
+        "indices": [
+          6,
+          8,
+          11
+        ],
+        "tree_terms": 50,
+        "arm_terms": [
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "center": 7,
+        "indices": [
+          9,
+          10,
+          11
+        ],
+        "tree_terms": 50,
+        "arm_terms": [
+          30,
+          30,
+          30
+        ]
+      }
+    ],
+    "order": {
+      "scale": 11,
+      "stages": [
+        {
+          "edge": 0,
+          "polynomials": 1,
+          "pairs": 0,
+          "letters": {
+            "-1": 1
+          },
+          "positive_orders": []
+        },
+        {
+          "edge": 1,
+          "polynomials": 2,
+          "pairs": 1,
+          "letters": {
+            "-1": 2
+          },
+          "positive_orders": []
+        },
+        {
+          "edge": 2,
+          "polynomials": 5,
+          "pairs": 8,
+          "letters": {
+            "-1": 4
+          },
+          "positive_orders": []
+        },
+        {
+          "edge": 3,
+          "polynomials": 8,
+          "pairs": 21,
+          "letters": {
+            "-1": 8
+          },
+          "positive_orders": []
+        },
+        {
+          "edge": 5,
+          "polynomials": 22,
+          "pairs": 113,
+          "letters": {
+            "-1": 17
+          },
+          "positive_orders": []
+        },
+        {
+          "edge": 6,
+          "polynomials": 34,
+          "pairs": 217,
+          "letters": {
+            "-1": 22
+          },
+          "positive_orders": []
+        },
+        {
+          "edge": 9,
+          "polynomials": 41,
+          "pairs": 272,
+          "letters": {
+            "-1": 24,
+            "1": 1
+          },
+          "positive_orders": [
+            [
+              0,
+              1,
+              -1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "edge": 8,
+          "polynomials": 28,
+          "pairs": 140,
+          "letters": {
+            "-1": 17,
+            "1": 2
+          },
+          "positive_orders": [
+            [
+              0,
+              1,
+              -1,
+              1
+            ],
+            [
+              0,
+              1,
+              -1,
+              1
+            ]
+          ]
+        },
+        {
+          "edge": 4,
+          "polynomials": 14,
+          "pairs": 48,
+          "letters": {
+            "-1": 9,
+            "1": 2
+          },
+          "positive_orders": [
+            [
+              -1,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "edge": 7,
+          "polynomials": 6,
+          "pairs": 9,
+          "letters": {
+            "-1": 3,
+            "1": 2
+          },
+          "positive_orders": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "edge": 10,
+          "polynomials": 1,
+          "pairs": 0,
+          "letters": {
+            "-1": 1
+          },
+          "positive_orders": []
+        }
+      ]
+    }
+  },
+  "V8_4": {
+    "bare": 87,
+    "first": 90,
+    "trees": 392,
+    "planar": false,
+    "triangles": 0,
+    "star_checks": [
+      {
+        "center": 0,
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "tree_terms": 51,
+        "arm_terms": [
+          26,
+          33,
+          33
+        ]
+      },
+      {
+        "center": 1,
+        "indices": [
+          0,
+          3,
+          4
+        ],
+        "tree_terms": 51,
+        "arm_terms": [
+          26,
+          33,
+          33
+        ]
+      },
+      {
+        "center": 2,
+        "indices": [
+          1,
+          5,
+          6
+        ],
+        "tree_terms": 51,
+        "arm_terms": [
+          33,
+          26,
+          33
+        ]
+      },
+      {
+        "center": 3,
+        "indices": [
+          2,
+          7,
+          8
+        ],
+        "tree_terms": 51,
+        "arm_terms": [
+          33,
+          26,
+          33
+        ]
+      },
+      {
+        "center": 4,
+        "indices": [
+          3,
+          5,
+          9
+        ],
+        "tree_terms": 51,
+        "arm_terms": [
+          33,
+          26,
+          33
+        ]
+      },
+      {
+        "center": 5,
+        "indices": [
+          4,
+          7,
+          10
+        ],
+        "tree_terms": 51,
+        "arm_terms": [
+          33,
+          26,
+          33
+        ]
+      },
+      {
+        "center": 6,
+        "indices": [
+          6,
+          10,
+          11
+        ],
+        "tree_terms": 51,
+        "arm_terms": [
+          33,
+          33,
+          26
+        ]
+      },
+      {
+        "center": 7,
+        "indices": [
+          8,
+          9,
+          11
+        ],
+        "tree_terms": 51,
+        "arm_terms": [
+          33,
+          33,
+          26
+        ]
+      }
+    ]
+  }
+}

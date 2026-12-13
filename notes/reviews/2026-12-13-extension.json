@@ -4,14 +4,15 @@
   "before_total": "187/2",
   "increments": {
     "B1": "1/4",
-    "A2": "1/2",
+    "A2": "5/8",
     "B4": "1/16",
-    "B2": "1/32"
+    "B2": "1/32",
+    "A3": "1/16"
   },
   "row_scores": {
     "A1": "61/8",
-    "A2": "37/8",
-    "A3": "9/2",
+    "A2": "19/4",
+    "A3": "73/16",
     "A4": "15/4",
     "A5": "3",
     "B1": "6",
@@ -28,9 +29,9 @@
     "D2": "9/2",
     "D3": "33/8"
   },
-  "after_total": "3019/32",
+  "after_total": "3025/32",
   "total_maximum": "100",
-  "remaining_gap": "181/32",
+  "remaining_gap": "175/32",
   "external_referee_approval": false,
   "evidence_sha256": {
     "notes/reviews/2026-12-13-research-score.json": "721c0de0cd6651cb26821ffed2aea842e26e97ad3e3440e6786e38236223ae62",
@@ -129,6 +130,34 @@
     "explore/taxonomy/10d-order-three/sl2/README.md": "3b4412f5329a5b7402af4403b22df13482a9047feb31379a9f3b9fc097f3d19e",
     "explore/taxonomy/10d-order-three/sl2/cohomology/README.md": "76e71ca5c4915890c37a01b4cb9759160cace490984760664987f6c0cb7febb8",
     "notes/reviews/2026-12-13-ten-d-check.py": "bcf1098fdf4b54d5af5929edce5417b2e5d349c495c989d6d4db1205079ffe49",
-    "notes/reviews/2026-12-13-ten-d.md": "f9504595441ce9523956acccb8e70469c9500fcd75b0e3661d5a31f3abeee639"
+    "notes/reviews/2026-12-13-ten-d.md": "f9504595441ce9523956acccb8e70469c9500fcd75b0e3661d5a31f3abeee639",
+    "explore/five-d-cs-costello/order-six/k4/towers/classification.json": "692428b3aa5567a27a15f0132aefc01bf39f154f8108e181ef83d50e144bf350",
+    "explore/five-d-cs-costello/order-six/k4/towers/pfaffian.json": "1751bf0f11f7c126f2d335fd9f66c061e98066a5c8fb9f21d7e238739d3a2a9b",
+    "explore/five-d-cs-costello/order-six/k4/towers/values.json": "a6daf3b5083a76adf21a21022832ef13c52c6632597970028649c917e33373a1",
+    "explore/five-d-cs-costello/order-six/k4/towers/opposite.json": "15dd871a228c807b15547120c668e1024587d92826c483f9937f5271179d8e0f",
+    "explore/five-d-cs-costello/order-six/k4/towers/opposite_checks.json": "a27fc941c761b3b5fc37a98795048b44c2bcac3b6c79c0e73130f5f361d0bd86",
+    "explore/five-d-cs-costello/order-six/k4/towers/separated.json": "c89117102d1344b049af09fe6442b657390653ca80b6be7cb338795ab9537d8c",
+    "notes/reviews/2026-12-13-towers.json": "26749967b310859c22e4eae8252799ed93504a31666138397e4cc14eaeb9c78c",
+    "explore/five-d-cs-costello/order-six/k4/towers/classification.md": "1ae6889bf685872495db7a2967d57ffbbce4561da489de42a47a51196055477c",
+    "explore/five-d-cs-costello/order-six/k4/towers/pfaffian.md": "c239d7499df2c7b6bd70ac2db0b8563f264a7269b88f6b065c9b425a72c1186f",
+    "explore/five-d-cs-costello/order-six/k4/towers/README.md": "aee301c93cad2d1e0b3259a4985d9d4fbe1c9cea2444fb77e86158e362cf3856",
+    "explore/five-d-cs-costello/order-six/k4/towers/opposite.md": "12fc09a1e30002900cbe271090cd964081a7fd32d72d3c7add9e30edba8eca81",
+    "explore/five-d-cs-costello/order-six/k4/towers/separated.md": "59550b6ad84589807a616ea14ffc4f715276769fc7dafdee1ee2f1d1853489d6",
+    "notes/reviews/2026-12-13-towers.md": "50e77b718c43697c9fde0547dc307cecd07727f204b3fbb9e0935acfd5d17e49",
+    "explore/circuit-general/bulk3-angular/routes.json": "084126730012ae3461b0da4e03ebdcfdbb99cd1e32abdeeee5eec1cd5c3e409b",
+    "explore/circuit-general/bulk3-angular/transport.json": "4f081d08209f2add6c9f6275e47045970d4ec136dbfc944881efc25132903c6e",
+    "explore/circuit-general/bulk3-angular/glue.json": "f20055035e7f1352445a2cf1424d56bb3d2a1da8df44fccc252bdf4c18fcaadb",
+    "explore/circuit-general/bulk3-angular/residual.json": "1dcf7f65385079b3fa7f9285a2141a96f59712a84831ad7fcb2b160f8371007d",
+    "explore/circuit-general/bulk3-angular/direct_rank.json": "fe5d234a980f8d1ac3b8f9ec2967424687406bf05d93efdf0c25b22a6780ce70",
+    "explore/circuit-general/bulk3-angular/bare_236.json": "bd25a0c32a603fbba3ef0407e40c52f6e9d16aa143f11a1d7e596f347aa86749",
+    "explore/circuit-general/bulk3-angular/bare_286.json": "c83228626bfa25a26c85d95468df0f20720f1ae0d3aae920cd02ae642e985a76",
+    "explore/circuit-general/bulk3-angular/bare_288.json": "91613ef0936c5350930ceaa13f04fa1e94bad83f33fcd2bb81d7297290023fba",
+    "explore/circuit-general/bulk3-angular/direct_307.json": "3e65e34d1fbd6277abf3dfed7c614a93118215ac3c2d2562593b2492d456c317",
+    "notes/reviews/2026-12-13-bulk3-angular.json": "829bf4b7a937c6f7fbbe988233ef2ae8d37ede3250e8d006a7db2305b7bcb605",
+    "explore/circuit-general/bulk3-angular/README.md": "b81165b5018f59e383bf44b84319acca38127b092f4f5c8051befc0f93df1ff2",
+    "explore/circuit-general/bulk3-angular/direct_307.md": "cfd5e4961168769da56998c0137c2ff94b355b446141683d4044241bc57b6a5f",
+    "explore/circuit-general/bulk3-angular/direct_rank.md": "2d3a19c861e81b35299d696704bab0184923d8359234fff0a89031f0cff43531",
+    "explore/circuit-general/bulk3-angular/residual.md": "8a56dac9052893ab7065e576b2aaeaa4939c513f9b00801aad8017ca90eb0bf7",
+    "notes/reviews/2026-12-13-bulk3-angular.md": "b49a4dfcbed3971c19dfd8f9570f13c13e3130e3540dbd60035982a40f0f4c20"
   }
 }
