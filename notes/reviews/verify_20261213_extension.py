@@ -1163,6 +1163,27 @@ def verify_angular_tables():
             REV/("2026-12-13-more-bare.support"+ext) for ext in (".md",".json")]
 
 
+def verify_wagner_320():
+    base = ROOT/"explore/circuit-general/bulk3-angular/wagner"
+    a = read(base/"320.json")
+    b, = read(REV/"2026-12-13-wagner-bare.json")["rows"]
+    require(a["index"]==b["index"]==320 and a["scalar_sha256"]==b["original"]["digest"]
+            and a["scalar_terms"]==b["original"]["terms"]==6377
+            and b["original"]["calls"]==1000 and b["original"]["minimum"]>0
+            and a["sectors"]==b["terminals"]["counts"] and b["terminals"]["triple_margin"]>0
+            and sum(a["sectors"].values())==a["terminal_terms"]==509009
+            and a["endpoint_terms"]==b["terminals"]["pairs"]==223832
+            and a["plane_rows"]==b["endpoints"]["rows"]+b["products"]["rows"]==25260
+            and a["channels"]==b["channels"], "Wagner bare integral")
+    for channel,amount in a["channels"].items():
+        require(sum(Fraction(b[k]["channels"].get(channel,0)) for k in
+                    ("endpoints","products","two_point"))==Fraction(amount), "Wagner integration")
+    return [base/s for s in ("320.json","order.json","terminal.py","blocks.py","calculate.py",
+            "scalar.py","README.md","endpoint_contact.py","endpoint_contact.json","endpoint_ext.md",
+            "endpoint_ext.py","endpoint_test.py","endpoint_test.json")] + [
+            REV/("2026-12-13-wagner-bare"+ext) for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1193,6 +1214,7 @@ def assessment():
     evidence += verify_swap()
     evidence += verify_identity()
     evidence += verify_angular_tables()
+    evidence += verify_wagner_320()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(23,32),
                   "B4": Fraction(1,16), "B2": Fraction(7,32), "A3": Fraction(1,4),
                   "B5": Fraction(5,16), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(3,16)}

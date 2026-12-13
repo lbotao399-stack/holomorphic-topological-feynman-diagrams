@@ -37,6 +37,8 @@ counts describe the three target tests, without excluding other routes.
 
 **All 180 angular bare values are now evaluated.** The [first-family table](path_bare.md) adds 117 results. The [other two families and combined ordering](more_bare.md) add 51 and prove separation of all 172 nonzero absolute values. Together with the earlier eight signed zeros this completes the bare part of the displayed list. The historical tables now have 283 of 410 bare entries and 93 of 410 first-current tensors at this stage. The [common slot proof](../../../notes/reviews/2026-12-13-more-bare.support.md) treats the sharp span in every nonsingular rational frame.
 
+The [Wagner graph at 320](wagner/README.md) is the first new evaluation outside these 180 routes. The [independent integration](../../../notes/reviews/2026-12-13-wagner-bare.md) includes an absolute bound and both endpoint and triangle sectors. This brings the explicit bare count to 284 of 410. The [earlier all-order reduction](residual.md) remains valid over the original residual set.
+
 The [four integrated bare kernels](direct_rank.md) and
 [complete first-current tensor on graph 307](direct_307.md)
 realize all five generators at every positive word length and
