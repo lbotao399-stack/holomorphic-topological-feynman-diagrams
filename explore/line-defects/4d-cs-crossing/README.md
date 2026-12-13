@@ -12,6 +12,8 @@ $$
 
 Here $P$ exchanges the two defining representations and $I$ is their identity. The [complete ordinary calculation](individual-bulk/README.md) proves this distinction without inferring any individual graph from fusion. The independent derivation of the quantum line's higher holomorphic-derivative couplings remains open. [Original cubic trace](cubic-trace.md) · [Conditional quantum determinant calculation](fusion.md) · [CWY I, §§8.1–8.2.1](https://arxiv.org/pdf/1709.09993)
 
+The [fourth-order matrix](fourth/assembly.md) includes all 57 ordinary chambers and the derivative terms for two identical [quantum lines](quantum-line/README.md). Its [independent checks](../../../notes/reviews/2026-12-13-crossing-assembly.md) give strict bounds on both coefficients at a right angle and a zero swap coefficient at rank two. The comparison with determinant fusion leaves two scalar identities at that angle for general rank.
+
 ## One exchange, including topological Fourier momentum
 
 In eqs. (4.4)–(4.6) the component coupling the two tangents, with the color and $\hbar$ stripped, gives the measure

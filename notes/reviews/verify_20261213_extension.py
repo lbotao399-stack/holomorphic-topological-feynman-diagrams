@@ -956,6 +956,31 @@ def verify_rigidity():
         REV/("2026-12-13-curvature-rigidity"+ext) for ext in (".md",".json",".py")]
 
 
+def verify_crossing_four():
+    base = ROOT/"explore/line-defects/4d-cs-crossing/fourth"
+    census = read(base/"four_census.json")
+    full = read(base/"assembly.json")
+    first = read(REV/"2026-12-13-crossing-four.json")
+    test = read(REV/"2026-12-13-crossing-assembly.json")
+    require(list(census["ordered_counts"].values())==[24,18,6,6,1,1,1]
+            and len(census["rows"])==full["ordinary_chambers"]==full["rank_two_reversals"]==57
+            and census["full_integer_tensor_replays"]==171 and first["colors_and_line"]["quantum_line"]
+            and len(first["exchange_by_order"])==24 and first["ring"]["wick"]
+            and first["signed_path_classes"]==12, "Ordered fourth-order crossings")
+    a=test["assembly"]
+    require(test["path_slacks"]==1512 and test["paired_slacks"]==1550
+            and a["perpendicular"] and a["comparison"] and a["leading_shell"] and a["census"]==57
+            and a["pair_signs"]==18 and set(full["perpendicular_residual"])=={"u","v"}
+            and test["bounds"]["jensen_cells"]==512, "Network and chamber replay")
+    require(Fraction(a["identity_upper"]) < -Fraction(1,32)
+            and Fraction(a["corrected_identity_upper"]) < -Fraction(1,200)
+            and Fraction(a["swap_upper"]) < -Fraction(1,30000)
+            and Fraction(a["corrected_swap_lower"]) > Fraction(7,1000), "Perpendicular signs")
+    return [p for p in sorted(base.iterdir()) if p.suffix in (".py",".md",".json")] + [
+        REV/("2026-12-13-crossing-"+part+ext) for part in ("four","assembly")
+        for ext in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -980,9 +1005,10 @@ def assessment():
     evidence += verify_parallel()
     evidence += verify_two_links()
     evidence += verify_rigidity()
+    evidence += verify_crossing_four()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": 2*Fraction(1,16)+4*Fraction(1,8),
                   "B4": Fraction(1,16), "B2": Fraction(3,16), "A3": Fraction(1,4),
-                  "B5": Fraction(1,4), "B6": Fraction(1,2), "C4": Fraction(3,8)}
+                  "B5": Fraction(1,4), "B6": Fraction(1,2), "C4": Fraction(3,8), "A4": Fraction(1,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
