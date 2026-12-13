@@ -8,6 +8,24 @@ For the [two-vertex graph](pair.md) we additionally evaluate every derivative wo
 
 [Independent fifth-order sum](../../../../notes/reviews/2026-12-13-chamber-order-five.md) · [Wilson connection](links.md) · [Independent ordered moments](../../../../notes/reviews/2026-12-13-ward-links.md)
 
+## Wilson connection coefficients
+
+The [path sum](path-ward.md) is rational for each derivative order.
+[Individual chambers](../../../../notes/reviews/2026-12-13-Ward-path.md)
+have a strict sign or vanish by the paired endpoint degrees.
+The [power polynomial](degree.md) at order $2k$ is determined by
+$k^2$ samples after its leading term is fixed. The [path color
+rank](color-rank.md) before fixing that term is exactly $k^2+1$.
+See the [independent matrix calculation](../../../../notes/reviews/2026-12-13-Wilson-degrees.md).
+
+The [Gaussian reduction](gaussian.md) bounds the number of signs
+needed at fixed distance from the leading power. At fourth
+order 335 ordered contributions survive the geometric and
+alternating color tests on the indicated split. This is a count
+of integrands. Evaluation of the remaining heat integrals is open.
+The [complementary minor check](../../../../notes/reviews/2026-12-13-Ward-Gaussian.md)
+also gives a vanishing theorem for attached squares.
+
 ## 1. Coordinates and signs
 
 Write $v$ for the number of bulk vertices, $l$ for the number of line slots, and use

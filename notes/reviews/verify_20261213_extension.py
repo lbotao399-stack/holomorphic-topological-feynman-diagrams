@@ -1606,6 +1606,32 @@ def verify_relative_fifteen():
         c/name for name in ("README.md","forms.md","columns.json","seven.cpp","rank.py","result.jsonl")]
 
 
+def verify_ordered_reductions():
+    base = ROOT/"explore/line-defects/4d-cs-crossing/chambers"
+    p,d,c,g = [read(base/(name+".json")) for name in ("path_ward","degree","color_rank","gaussian")]
+    r,s,t = [read(REV/("2026-12-13-"+name+".json")) for name in ("Ward-path","Wilson-degrees","Ward-Gaussian")]
+    require(p["counts"]["strict_sign"]==5460 and p["counts"]["weighted_terms"]==3648
+            and r["determinants"]["6"]==[720,33572448] and r["wick"]["3"]["counts"]["1"]==266,
+            "Wilson path derivative sums and chamber signs")
+    require(d["fourth"]["rank"]==5 and d["fourth"]["graphs"]==681
+            and all(n==h**2//4 and abs(int(v))==int(s["sample_absolute_determinants"][str(h)])>0
+                    for h,n,v in d["nodes_order_size_determinant"])
+            and s["natural_trace_tests"]==486 and s["paths"]["7"]["independent_colors"]==10
+            and c["noncommutative_operator_tests"]==1120 and all(c["product_then_full_rank"][str(k)]==
+                    [k*k-1,k*k+1] for k in range(2,9)), "All-order color rank and determining nodes")
+    u,v=g["counts"],t["counts"]
+    require(all(u[i]==v[i]==n for i,n in (("shapes",50),("all_orders",534),("adjacent",54),
+                    ("parallel",3),("square",36))) and u["representatives"]==v["orbits"]==456
+            and u["nonempty_chamber_data"]==v["surviving_geometric"]==363
+            and u["alternating_with_sample"]==v["surviving_color"]==335
+            and v["nonzero_span_minors"]==38224 and v["full_span_polynomial_coefficients"]==689,
+            "Wilson Gaussian signs and square cancellations")
+    return [base/(name+".md") for name in ("README","path-ward","degree","color-rank","gaussian")]+[
+        base/(name+ext) for name in ("path_ward","degree","color_rank","gaussian") for ext in (".py",".json")]+[
+        REV/("2026-12-13-"+name+ext) for name in ("Ward-path","Wilson-degrees","Ward-Gaussian")
+        for ext in (".py",".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1654,6 +1680,7 @@ def assessment():
     evidence += verify_signed_wagner()
     evidence += verify_classical_twist()
     evidence += verify_relative_fifteen()
+    evidence += verify_ordered_reductions()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
                   "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(31,32), "A4": Fraction(15,64)}
