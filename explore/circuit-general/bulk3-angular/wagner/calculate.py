@@ -89,7 +89,7 @@ def checkpoint(source, archive, number, cascade=False):
     index = row["index"]
     check(row["scalar_sha256"] == digest(rec), "Source digest")
     check(row["scalar_terms"] == len(rec["terms"]), "Source count")
-    chart = layout(rec["core_edges"], number)
+    chart = layout(rec["core_edges"], max(number, 0))
     proof = dict(
         index=index,
         scalar_sha256=row["scalar_sha256"],
@@ -100,7 +100,14 @@ def checkpoint(source, archive, number, cascade=False):
         pair=chart[2:],
         denominator=rec["denominator"],
     )
-    if cascade or len(rec["core_edges"]) == 12:
+    if number == -1:
+        from partition import allocations
+        from cascade import batches
+
+        for name in ("anchors", "spectator", "pair"):
+            del proof[name]
+        targets = batches(allocations(rec, proof), proof)
+    elif cascade or len(rec["core_edges"]) == 12:
         from cascade import batches
 
         targets = batches(seeds(rec, chart), proof)
@@ -212,7 +219,8 @@ def main():
         "--placement",
         type=int,
         default=0,
-        help="Zero-based anchor choice in the supplied edge order",
+        choices=(-1, 0, 1),
+        help="Zero-based anchor choice, or -1 for the eleven-edge termwise partition",
     )
     p.add_argument(
         "--stop",

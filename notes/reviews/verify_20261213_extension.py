@@ -1303,6 +1303,50 @@ def verify_persistence():
         REV/("2026-12-13-persistence"+ext) for ext in (".md",".json",".py")]
 
 
+def verify_fixed_slots():
+    base = ROOT/"explore/circuit-general/bulk3-angular/wagner"
+    a = read(base/"fixed_slots.json")
+    b = read(REV/"2026-12-13-fixed-slots.json")
+    require(a["slots"]==b["oriented_slots"]==[8,10,12,13,14,15]
+            and a["columns"]==b["columns"] and len(a["families"])==4
+            and len(a["obstruction"]["survivors"])==12 and b["profiles"]["5"]["both_last_with_five"]==0
+            and b["profiles"]["6"]["fixed_witness_supports"]==[a["slots"]], "Fixed support")
+    for key,r in a["families"].items():
+        y = b["coefficients"][key]
+        require(r["indices"]==y["indices"] and r["inverse"]==y["inverse"]
+                and r["determinant"]==y["det"] and Fraction(y["det"])
+                and all(v[:3]==b["currents"][i] for i,v in r["flux"].items()), "Flux and inverse")
+    shapes = read(REV/"2026-12-13-wagner-eight-shapes.json")
+    mixed = read(REV/"2026-12-13-fixed-slots.partition.json")
+    require(shapes["eleven_edge_shapes"]=={"V8_2":8,"V8_4":31}
+            and shapes["scalar_terms"]==42919 and shapes["triples"]==1502165
+            and sum(v["cuts"] for v in mixed.values())==1408512, "Partition checks")
+    x = read(REV/"2026-12-13-wagner-eight.json")
+    y = read(REV/"2026-12-13-double-star.json")
+    require(x["bounds"]["distinct_magnitudes"]==8 and y["bounds"]["distinct_magnitudes"]==7
+            and y["inverse_spectator"]["identities"]==16, "Magnitude and spectator checks")
+    targets = {r["index"]:r for r in x["rows"]+y["rows"]}
+    ids = (266,275,276,277,278,321,325,326,327,328,339,371,382)
+    require(set(ids)<=targets.keys(), "Thirteen new kernels")
+    for i in ids:
+        p,q = read(base/f"{i}.json"),targets[i]
+        require(p["index"]==i and p["channels"]==q["channels"]
+                and p["scalar_sha256"]==q["original"]["digest"]
+                and p["terminal_terms"]==q["terminals"]["terms"]
+                and p["sectors"]==q["terminals"]["counts"] and q["terminals"]["triple_margin"]>0
+                and p["endpoint_terms"]==q["terminals"]["pairs"]
+                and p["products_sha256"]==q["products"]["digest"]
+                and p["endpoint_plane_sha256"]==q["endpoints"]["digest"], "Wagner and double stars")
+        if i==278:
+            require({k:str(-Fraction(v)/2) for k,v in p["channels"].items()}==
+                    q["symmetry"]["slots_1_and_4_first_coordinate"], "Two exact moments")
+    return [base/f"{i}.json" for i in ids]+[base/s for s in ("inverse.md","partition.md","partition.py",
+            "fixed_slots.md","fixed_slots.json","fixed_slots.py","README.md","calculate.py","cascade.py")]+[
+            REV/("2026-12-13-"+name+ext) for name in ("wagner-eight","fixed-slots")
+            for ext in (".md",".py",".json")]+[REV/"2026-12-13-fixed-slots.partition.json"]+[
+            REV/("2026-12-13-wagner-eight-shapes"+ext) for ext in (".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1339,7 +1383,8 @@ def assessment():
     evidence += verify_double_stars()
     evidence += verify_constant_rank()
     evidence += verify_persistence()
-    increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(23,32),
+    evidence += verify_fixed_slots()
+    increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
                   "B5": Fraction(5,16), "B6": Fraction(5,8), "C4": Fraction(3,8), "A4": Fraction(15,64)}
     for row, increment in increments.items():

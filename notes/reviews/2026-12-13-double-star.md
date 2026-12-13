@@ -91,6 +91,87 @@ of the endpoint plane are shared with the producer. The two original
 resistance comparisons and two product-plane assignments test exact
 values at specified points.
 
+## Signed value at 266
+
+$$
+ \frac{75000618294726053}{469314271641600000}
+ -\frac{1131730642467209}{814781721600000}\zeta(3)
+ -\frac{642800271137}{517321728000}\zeta(5)
+ -\frac{1383727}{12573792000}\zeta(3)^2
+ +\frac{253211447}{91238400}\zeta(7).
+$$
+
+This value is positive. Its magnitude times $2^{180}$ has floor
+$12193279978559822608413319889677467507205882$.
+Centers 3 and 5 and anchors $1,6,7$ give a scalar with 52,564
+terms, tested on two direct densities and 1,000 determinants
+in the inverse charts.
+
+A fresh reduction reproduced the entire signed terminal stream
+byte for byte. The numbers of residual terms in the four passes
+are 48, 14, 4 and 0. The inverse pass searches for
+[spectator identities](2026-12-13-wagner-cascade.md) containing
+a specified term anywhere in the identity. For the four inputs
+with spectator powers $7,7,1,1$ the review independently enumerates
+all starts whose six direct powers either coincide or differ by
+one transfer in any ordered pair of slots. These exhaust the
+possibilities since each summand transfers at most one unit.
+For each orientation of the fixed and infinite anchors, reconstruct
+all shifted terms from the spectator derivative, retaining strict
+starts and shifts only. All 16 resulting rows agree with the
+inverse search and give the direct divergence at two test points.
+
+All 1,857,127 terminal terms satisfy the completed cut tests.
+Of these 1,323,644 have zero bridge and 533,483 have positive
+bridge. The Gaussian expansion gives the same 401,505 collected
+inputs. There are 20 contacts and no common vacancies. The
+product and endpoint planes use 16,743 and 21,428 rows respectively.
+The real Euler replay checks them separately with 248 and 340
+nonzero weights, including all pole coefficients.
+
+## Signed values at 275, 276 and 277
+
+The three integrals have only the following nonzero coefficients.
+Each row denotes the sum of its entries times the indicated factors.
+
+| Index | $1$ | $\zeta(3)$ | $\zeta(5)$ | Sign |
+|---|---:|---:|---:|:---:|
+| 275 | $-30838782097/8691005030400000$ | $-233508157/24690355200000$ | $217057/15088550400$ | $+$ |
+| 276 | $9996692303/5587074662400000$ | $212368393/45265651200000$ | $-45041/6286896000$ | $-$ |
+| 277 | $-45316601731/22348298649600000$ | $-2928576803/543187814400000$ | $619051/75442752000$ | $-$ |
+
+For each graph two direct original density evaluations and 1,000
+determinant evaluations over two inverse charts agree with the
+scalar expansion. The following counts use the stated anchor
+ordering. The zero-bridge and positive-bridge columns count signed
+terms prior to collecting endpoint inputs.
+
+| Index | Centers | Anchors | Scalar terms | Zero bridge | Positive bridge | Collected endpoints |
+|---|:---:|:---:|---:|---:|---:|---:|
+| 275 | $3,4$ | $2,6,7$ | 8,575 | 1,347,657 | 516,977 | 237,571 |
+| 276 | $3,5$ | $1,6,7$ | 15,594 | 1,018,798 | 334,367 | 194,751 |
+| 277 | $4,5$ | $0,6,7$ | 18,175 | 291,570 | 85,694 | 58,642 |
+
+None of the three has a common vacancy or a contact term.
+All terminal rows pass the pair and triple bounds. The Gaussian
+expansion reproduces each endpoint input. The [additional cubic
+integral](2026-12-13-wagner-cascade.md) extends the real Euler
+calibration by one equation. The following counts give the number
+of plane rows and nonzero calibration weights used to reconstruct
+the full Laurent equations, including the pole cancellations.
+
+| Index | Product rows | Product weights | Endpoint rows | Endpoint weights |
+|---|---:|---:|---:|---:|
+| 275 | 17,926 | 248 | 20,125 | 340 |
+| 276 | 17,461 | 248 | 18,818 | 340 |
+| 277 | 16,665 | 248 | 15,912 | 258 |
+
+The two planes are integrated separately. Their contributions
+at $\zeta(3)^2$ cancel exactly in each total. The seven absolute
+values in this review are distinct. The closest pair is 261 and
+277, separated by more than
+$303420325443022444459237749604070566076086/2^{180}$.
+
 ## A source-preserving reflection
 
 On both graphs 253 and 261 the vertex permutation $(1\,2)(4\,5)$
@@ -123,14 +204,60 @@ Convergence follows from bounded currents and absolute convergence
 of the bare measure. The receipt includes the first moments at slots
 4 and 6 in the original unit frame.
 
+## Signed value and reflection at 278
+
+$$
+ -\frac{3590007997}{17599285186560000}
+ -\frac{1219709507}{1955476131840000}\zeta(3)
+ +\frac{1249049}{1357969536000}\zeta(5).
+$$
+
+This value is negative with floor
+$48017043258216890930363819132193426036198$ for its magnitude
+times $2^{180}$. The 72,068 scalar terms use centers 3 and 4
+and anchors $2,6,7$. The independent tests cover two original
+densities, 2,500 determinants from the two inverse charts,
+1,766,461 zero-bridge and 632,024 positive-bridge terminal
+terms. The latter give 337,394 endpoint inputs after collection.
+There are no common vacancies or contact terms. The product plane
+has 17,850 rows and the endpoint plane has 19,337 rows. The real
+Euler integrals use 248 and 340 nonzero weights respectively.
+
+The vertex map $(0\,1)(3\,4)(9\,10)$ acts on the edge slots by
+$(0\,3)(1\,4)(2\,5)(7\,8)(9\,11)(10\,12)$. It preserves edge
+orientations. Its edge, reduced vertex and cycle determinants
+are $+1,-1,-1$. The induced source swap exchanges the second
+and third unit-frame coordinates. Therefore the chord determinant
+has sign $(-1)^3(-1)^5=+1$. The resistance determinant is $+1$
+since slot 15 is fixed. The signed density is unchanged, as is
+checked directly along with every current coordinate at two
+lists of resistances. The two incoming currents at vertex 8 are
+exchanged with that coordinate swap and sum to $-p_8$. Thus each
+of slots 1 and 4 has first-coordinate moment equal to minus half
+the displayed integral, and the sum of its second- and
+third-coordinate moments is zero. This argument also applies
+after multiplication by any product invariant under the combined
+edge and coordinate swap.
+
 ## Replay
 
 From the repository root, first create the indicated production
 checkpoints or use their completed directory.
 
 ~~~sh
-(cd explore/circuit-general/bulk3-angular/wagner && python -B scalar.py /tmp/two-star 253 261 && python -B calculate.py /tmp/two-star/253.scalar.json --placement 1 && python -B calculate.py /tmp/two-star/261.scalar.json)
-SV_WMAX=9 python -B notes/reviews/2026-12-13-double-star.py /tmp/two-star 253 261 | cmp - notes/reviews/2026-12-13-double-star.json
+(
+  cd explore/circuit-general/bulk3-angular/wagner
+  export SV_WMAX=9
+  python -B scalar.py /tmp/two-star 253 261 266 275 276 277 278
+  python -B calculate.py /tmp/two-star/253.scalar.json --placement 1
+  python -B calculate.py /tmp/two-star/261.scalar.json
+  python -B calculate.py /tmp/two-star/266.scalar.json --placement 1 --cascade --fast
+  python -B calculate.py /tmp/two-star/275.scalar.json --placement 1 --fast
+  python -B calculate.py /tmp/two-star/276.scalar.json --placement 1 --fast
+  python -B calculate.py /tmp/two-star/277.scalar.json
+  python -B calculate.py /tmp/two-star/278.scalar.json --placement 1 --cascade --fast
+)
+SV_WMAX=9 python -B notes/reviews/2026-12-13-double-star.py /tmp/two-star 253 261 266 275 276 277 278 | cmp - notes/reviews/2026-12-13-double-star.json
 ~~~
 
 The script accepts a list of indices from the eight two-star

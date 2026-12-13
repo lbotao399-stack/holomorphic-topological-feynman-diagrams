@@ -28,6 +28,10 @@ squared distances](symmetric.md) via `--fast`.
 
 The same method with a different integration graph determines [253 and 261](pair.md), including an all-order reflection identity on the original currents.
 
+The [backward spectator equations](inverse.md) resolve [266](266.json). Four more two-star values at [275](275.json), [276](276.json), [277](277.json) and [278](278.json) have only rational, cubic and quintic entries. The [replay](../../../../notes/reviews/2026-12-13-double-star.md) gives the original-label tests and the two exact current moments at 278.
+
+The [termwise choice of anchors](partition.md) and the earlier single placement give eight further Wagner values. They yield the [sharp fixed six-slot theorem](fixed_slots.md) on all four families.
+
 ## Position integral and four anchors
 
 Start with the [signed current minor and resistance changes](../README.md).

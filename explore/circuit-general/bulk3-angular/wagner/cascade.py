@@ -85,7 +85,41 @@ def spectator(n, d):
                 yield a, b, equation
 
 
-def transfer(n, d, rhs, candidates, rank, include_spectator=False):
+def inverse_spectator(n, d):
+    """Spectator equations containing the given powers at any position."""
+
+    def shift(start, j, l, i, step):
+        first = pairs.index(tuple(sorted((j, l))))
+        second = pairs.index(tuple(sorted((j, i))))
+        return adjust(adjust(start, first, step), second, -step)
+
+    for j, l in pairs:
+        starts = {d: None}
+        for i in range(4):
+            if i not in (j, l):
+                starts[shift(d, j, l, i, -1)] = None
+                starts[shift(d, l, j, i, -1)] = None
+        for start in starts:
+            c = exterior(n, start)
+            if max(c) >= 8 or max(start) >= 8:
+                continue
+            eq = {}
+            sparse_add(eq, start, c[l] - c[j])
+            for i, ci in enumerate(c):
+                if i in (j, l) or not ci:
+                    continue
+                sparse_add(eq, shift(start, j, l, i, 1), ci)
+                sparse_add(eq, shift(start, l, j, i, 1), -ci)
+            if d not in eq:
+                continue
+            for a, b in keys(False, 1, n):
+                if 0 in a + b or not valid(a, b, c, start, 1):
+                    continue
+                if all(valid(a, b, exterior(n, dx), dx, 1) for dx in eq):
+                    yield a, b, eq
+
+
+def transfer(n, d, rhs, candidates, rank, spectator_rows=None):
     """Combine the h=2 rows for all candidate pairs in one exact solve."""
     target = (n, d)
     stage = rank(False, n, d)
@@ -119,7 +153,7 @@ def transfer(n, d, rhs, candidates, rank, include_spectator=False):
                 else (
                     6
                     if key == target
-                    else i if len(candidates) == 1 and not include_spectator else 1
+                    else i if len(candidates) == 1 and not spectator_rows else 1
                 )
             )
             for i, key in enumerate(daughter)
@@ -145,8 +179,8 @@ def transfer(n, d, rhs, candidates, rank, include_spectator=False):
             if row:
                 variables.update(row)
                 raw.append((row, out, conn, aux))
-    if include_spectator:
-        for a, b, eq in spectator(n, d):
+    if spectator_rows:
+        for a, b, eq in spectator_rows(n, d):
             row = {}
             out = []
             for dx, w in eq.items():
@@ -188,7 +222,7 @@ def transfer(n, d, rhs, candidates, rank, include_spectator=False):
     return answer
 
 
-def route(key, rem, pooled, rank):
+def route(key, rem, pooled, rank, extra_rows=spectator):
     neg, h, n, d = key
     if neg:
         attempts, ans = lift(key, rem)
@@ -209,7 +243,7 @@ def route(key, rem, pooled, rank):
             return ans, f"single_{it+1}"
     if pooled:
         candidates.sort(key=lambda k: d[k])
-        for extra in (False, True):
+        for extra in (None, extra_rows):
             ans = transfer(n, d, rem, candidates, rank, extra)
             if ans is not None:
                 return ans, "spectator" if extra else "pooled"
@@ -219,7 +253,8 @@ def route(key, rem, pooled, rank):
 def sweep(source, mode, log):
     pooled = mode != "single"
     first = set()
-    if mode == "promoted":
+    extra_rows = inverse_spectator if mode == "inverse" else spectator
+    if mode in ("promoted", "inverse"):
         for z in source:
             neg, h, n, d = signblock(*z)[0]
             first.add((n, d))
@@ -261,7 +296,7 @@ def sweep(source, mode, log):
                 push((u, v, c, adjust(d, j), int(j < 0)), w)
             if not rem:
                 continue
-            out, method = route(key, rem, pooled, rank)
+            out, method = route(key, rem, pooled, rank, extra_rows)
             counts[method] += 1
             if out is None:
                 for a, w in rem.items():
@@ -288,7 +323,7 @@ def batches(source, proof):
     yield from ((z, w) for z, w in flow.final.items() if w)
     flow.final.clear()
     remaining = flow.stuck
-    for mode in ("single", "pooled", "promoted"):
+    for mode in ("single", "pooled", "promoted", "inverse"):
         if not remaining:
             break
         final, remaining = sweep(remaining, mode, proof["cascade"])
