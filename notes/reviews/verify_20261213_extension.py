@@ -1474,6 +1474,36 @@ def verify_density_recursion():
         REV/"2026-12-13-tadpole.md",REV/"2026-12-13-tadpole-heat.md"]
 
 
+def verify_ordered_links():
+    base = ROOT/"explore/line-defects/4d-cs-crossing"
+    p,q = read(base/"powers/powers.json"),read(REV/"2026-12-13-crossing-powers.json")
+    require(p["exact_integer_return_entries"]==8251656 and q["ward_entries"]==991626
+            and q["return_entries"]==6644158 and q["subset_spectrum"]["degree_pairs"]==81,
+            "Power crossings and return polynomials")
+    c = base/"chambers"
+    f,h = read(c/"path5.json"),read(REV/"2026-12-13-chamber-order-five.json")
+    require(f["charts"]==h["charts"]==6720**2*126 and f["energy_levels"]==h["energy_levels"]==183
+            and f["sha256"]==h["answer_sha256"] and Fraction(f["value"])*10**40//1==
+            f["floor_times_10_to_40"]==h["floor_times_10_to_40"]==-4777323612725835621019548,
+            "First term on the complete fifth-order chart set")
+    a = read(REV/"2026-12-13-ordered-jets.json")
+    require(a["mellin_checks"]==510 and a["taylor_checks"]==340
+            and read(c/"pair.json")["triangle_monomials"]==21, "Ordered two-vertex words")
+    t,u = read(c/"links.json"),read(REV/"2026-12-13-ward-links.json")
+    rows = t["census"]["by_order_and_bulk_count"]["4"]
+    checks = u["census"]["4"]
+    require(sum(x[0] for x in rows.values())==sum(x[2] for x in checks["counts"])==681
+            and sum(x[2] for x in rows.values())==sum(n for m,s,n in checks["counts"] if m==2)==81
+            and checks["two_slot_choices"]==17458 and u["moments"]["monoms"]==286
+            and u["words"]["word_count"]==840 and t["gauges"]["compared_nonzero_coefficients"]==32280,
+            "Two-slot theorem and ordered link integrals")
+    return [base/"README.md",base/"powers/README.md",c/"README.md",c/"pair.md",c/"links.md",c/"chamber.py"]+[
+        base/"powers"/(file+ext) for file in ("ward","powers") for ext in (".py",".json")]+[
+        c/(file+ext) for file in ("pair","path5","checks","links") for ext in (".py",".json")]+[
+        REV/("2026-12-13-"+file+ext) for file in ("ordered-jets","ward-links","chamber-order-five","crossing-powers")
+        for ext in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1517,6 +1547,7 @@ def assessment():
     evidence += verify_negative_rows()
     evidence += verify_curvature_pairing()
     evidence += verify_density_recursion()
+    evidence += verify_ordered_links()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
                   "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(7,8), "A4": Fraction(15,64)}

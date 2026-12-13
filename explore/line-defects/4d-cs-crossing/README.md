@@ -16,6 +16,19 @@ Here $P$ exchanges the two defining representations and $I$ is their identity. T
 
 The [fourth-order matrix](fourth/assembly.md) includes all 57 ordinary chambers and the derivative terms for two identical [quantum lines](quantum-line/README.md). Its [independent checks](../../../notes/reviews/2026-12-13-crossing-assembly.md) give strict bounds on both coefficients at a right angle and a zero swap coefficient at rank two. The comparison with determinant fusion leaves two scalar identities at that angle for general rank.
 
+## Powers and individual ordered integrals
+
+The [symmetric and exterior crossings](powers/README.md) give the
+ordered quantum answer for both types of lines, including their
+return factors. The [ordered chambers](chambers/README.md) compute
+individual derivative words as series with truncation bounds. For
+the [two-vertex case](chambers/pair.md) every word is elementary
+at arbitrary transverse angle. The [connection coefficients](chambers/links.md)
+have a separate link expansion with a vanishing theorem for every
+two-slot graph. The first exact term for a fifth-order path is a
+partial sum. The complete fourth-order connection coefficient is
+still unevaluated.
+
 ## One exchange, including topological Fourier momentum
 
 In eqs. (4.4)–(4.6) the component coupling the two tangents, with the color and $\hbar$ stripped, gives the measure

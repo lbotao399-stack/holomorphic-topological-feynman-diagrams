@@ -1,0 +1,78 @@
+{
+  "symmetric": {
+    "occupied_subsets": {
+      "1": {
+        "word_test": {
+          "cde": "N**2 + 1",
+          "ced": "1 - N",
+          "dce": "1 - N",
+          "dec": "N + 1",
+          "ecd": "N + 1",
+          "edc": "1"
+        },
+        "average_over_unit": "N**2/6 + 1"
+      },
+      "2": {
+        "word_test": {
+          "cde": "4*N + 6",
+          "ced": "2*N + 6",
+          "dce": "2*N + 6",
+          "dec": "2*N + 6",
+          "ecd": "2*N + 6",
+          "edc": "6"
+        },
+        "average_over_unit": "N + 3"
+      },
+      "3": {
+        "word_test": {
+          "cde": "6",
+          "ced": "6",
+          "dce": "6",
+          "dec": "6",
+          "ecd": "6",
+          "edc": "6"
+        },
+        "average_over_unit": "2"
+      }
+    },
+    "e2": "(3*N**2 + pi**2*N**2 + 6*pi**2*N*m - 6*pi**2*N + 6*pi**2*m**2)/(144*pi**2)"
+  },
+  "exterior": {
+    "occupied_subsets": {
+      "1": {
+        "word_test": {
+          "cde": "N**2 + 1",
+          "ced": "1 - N",
+          "dce": "1 - N",
+          "dec": "N + 1",
+          "ecd": "N + 1",
+          "edc": "1"
+        },
+        "average_over_unit": "N**2/6 + 1"
+      },
+      "2": {
+        "word_test": {
+          "cde": "6 - 2*N",
+          "ced": "6 - N",
+          "dce": "6 - N",
+          "dec": "-N",
+          "ecd": "-N",
+          "edc": "0"
+        },
+        "average_over_unit": "3 - N"
+      },
+      "3": {
+        "word_test": {
+          "cde": "2",
+          "ced": "2",
+          "dce": "2",
+          "dec": "2",
+          "ecd": "2",
+          "edc": "2"
+        },
+        "average_over_unit": "2"
+      }
+    },
+    "e2": "(3*N**2 + pi**2*N**2 - 6*pi**2*N*m + 6*pi**2*N + 6*pi**2*m**2)/(144*pi**2)"
+  }
+}
