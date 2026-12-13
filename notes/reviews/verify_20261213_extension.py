@@ -1422,6 +1422,47 @@ def verify_negative_rows():
         for ext in (".md",".json",".py")]
 
 
+def verify_curvature_pairing():
+    base = ROOT/"explore/sugra-11d-qme/curvature-coupling"
+    x = read(base/"walker/calibration.json")
+    require(read(base/"walker/curvature.json")["comparisons"]==200
+            and x["cubic"]["signs"]==90*120*6 and x["cubic"]["negative_positive"]==[5400,5400],
+            "Levi-Civita curvature and physical cubic")
+    a,b,c = (read(base/"second-order/five.json"),read(REV/"2026-12-13-curvature-square.json"),
+             read(REV/"2026-12-13-weight-five.json"))
+    require(len(a["support"])==b["support_profiles"]==c["integral"]["profiles"]==28
+            and [r for r in a["support"] if r[-1]]==b["nonzero_support"]==c["integral"]["columns"]
+            and [abs(k) for k in a["support_tests"]]==[abs(k) for k in c["arrows"]]==[1,1,2,60]
+            and all(t[1]==p[2]+t[2] for p,t in zip(b["planar"][1:]+[[0,0,0]],b["planar"])),
+            "Principal five support and planar exactness")
+    d,e = read(base/"third-order/result.json"),read(REV/"2026-12-13-curvature-cube.json")
+    t = d["checks"]
+    require(t["all_columns"]==e["columns"]==368 and t["combined_rank"]==147
+            and [o["rank"] for o in t["output_tests"]]==[358,74] and d["denominator"]==520
+            and t["differential_rank"]==len(d["primitive"])==e["differential_minor_size"]==140
+            and e["minor_mod_65537"]==18013 and e["dual_identities"]==1472, "Third-order interpolation")
+    require([v["assignments"] for v in d["cycles"]]==e["samples"]==[60,77], "Both fixtures")
+    for i,v in enumerate(d["cycles"]):
+        raw = [Fraction(k,v["table_denominator"]) for k in v["weighted"]]
+        require(len(v["terms"])==v["assignments"]
+                and raw==list(map(Fraction,e["raw_insertions"][2*i:2*i+2]))
+                and 7*factorial(3)*factorial(6)*2*sum(raw)==v["third_order_value"]==int(e["normalized"][i]),
+                "Independent mixed insertion sums")
+    phase = x["calibration"]["required_unit_coefficients"]
+    unit = d["cycles"][0]["third_order_value"]
+    require(unit==phase["oscillatory"]==-phase["real_exponential"]==252*24**3
+            and Fraction(unit,1024*24**3)==Fraction(63,256)
+            and e["oscillatory_total"]=="0" and e["real_exponential_total"]=="-63/128",
+            "Conditional graph comparison")
+    return [base/"README.md"]+[base/k/f for k,files in (
+        ("walker",("README.md","calibration.md","calibration.py","calibration.json","curvature.py","curvature.json")),
+        ("second-order",("README.md","five.py","five.json")),
+        ("third-order",("README.md","assembly.cpp","solve.py","result.json"))) for f in files]+[
+        REV/("2026-12-13-"+name+".md") for name in ("walker","walker-phase")]+[
+        REV/("2026-12-13-"+name+ext) for name in ("curvature-square","weight-five","curvature-cube")
+        for ext in (".md",".json",".py")]+[REV/"2026-12-13-curvature-cube.cpp"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1463,9 +1504,10 @@ def assessment():
     evidence += verify_mass_eight()
     evidence += verify_additional_stars()
     evidence += verify_negative_rows()
+    evidence += verify_curvature_pairing()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
-                  "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(1,2), "A4": Fraction(15,64)}
+                  "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(7,8), "A4": Fraction(15,64)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

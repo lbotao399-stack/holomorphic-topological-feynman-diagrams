@@ -1,6 +1,14 @@
 # The eleven-dimensional curvature coupling on a compact background and on flat jets
 
-The physical coupling $C\wedge X_8$ gives 24 units of membrane charge on the product of two K3 surfaces. Its leading flat curvature vertex admits an explicit five-field completion in the strict divergence-free twist. The completed classical cocycle has a nonzero self-composition on eight inputs. Its contribution to the ten-input two-loop detector is zero.
+The physical coupling $C\wedge X_8$ gives 24 units of membrane charge on the product of two K3 surfaces. Its leading flat curvature vertex admits an explicit five-field completion in the strict divergence-free twist. The completed classical cocycle has a nonzero self-composition on eight inputs. The direct self-bracket has no ten-input term.
+
+## The third-order term on the two-loop cycle
+
+The [bosonic metric calculation](walker/README.md) gives the normalized physical curvature response on finite symmetric metric jets. The [second-order equation](second-order/README.md) then admits a local primitive in the twisted theory. Bracketing that primitive with the original vertex gives the first relevant ten-input term. The [third-order calculation](third-order/README.md) and [dual calculation](../../../notes/reviews/2026-12-13-curvature-cube.md) both give
+$$
+ 3\,483\,648\,\lambda^3 - \frac{63g\hbar^2}{256\pi^{10}}
+$$
+after including the unrooted graph. This vanishes on the measured line with the [oscillatory calibration](walker/calibration.md). The [independent phase check](../../../notes/reviews/2026-12-13-walker-phase.md) lists the required volume and component normalizations. The two cycles test the same direction. Matching the whole obstruction class and constructing the physical interacting transfer are separate questions.
 
 ## The charge of the surviving three-form
 
