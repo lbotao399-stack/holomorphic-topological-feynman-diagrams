@@ -194,6 +194,52 @@ def verify_plane():
                     REV / "2026-12-13-v7.md", REV / "2026-12-13-zigzag.md"]
 
 
+def verify_span():
+    base = ROOT / "explore/circuit-general/zigzag-angular"
+    files = [base / name for name in ("earlier.json", "higher.json", "dual.json", "graph29.json",
+                                     "ladder_regulator.json", "z5.json")]
+    files += [REV / f"2026-12-13-{name}.json" for name in ("graph29", "five-loop-bound")]
+    early, higher, dual, current, euler, zig, other, review = map(read,files)
+    require([(r["labeled"],r["graphs"]) for r in early["census"]]==
+            [(r["labeled"],r["graphs"]) for r in review["census"]]==
+            [(1,1),(6,1),(100,3),(3355,13),(190491,70)], "Two-dimensional enumeration")
+    require(sum(r["source_derivatives"] for r in review["census"])==56766
+            and sum(r["orbits"] for r in higher["controls"].values())==2927
+            and {k:r["determinant"] for k,r in review["witnesses"]["cases"].items()}==
+            {"V7_0":"77875/1728","V7_2":"175/36","V7_3":"-245/9"}, "Upper and lower bounds")
+    require(current["first_currents"]==[
+        [{k:v for k,v in zip(other["channel_order"],values) if Fraction(v)} for values in pair]
+        for pair in other["first_edge_major"]] and current["residues"]==other["direction_determinant"]["mod7"]
+        and all(current["residues"]) and other["cubature"]["grounded_points"]==245, "Graph 29")
+    for entry in current["integrations"]:
+        first, = [t for t in other["integrals"] if t["word"]==entry["word"]]
+        require(entry["terms_sha256"]==first["numerator"]["sha256"] and
+                entry["wheel_terms"]==first["numerator"]["terms"] and entry["channels"]==first["channels"],
+                "Graph 29 original branch moments")
+    require(sum(t["wheel_terms"] for t in current["integrations"])==362436, "Shared coefficients")
+    for case in zig["cases"]+[read(base/f"case_{i}.json") for i in (66,67,68)]:
+        test = euler["cases"][str(case["index"])]
+        require(test["channels"]==case["channels"] and test["plane_sha256"]==case["plane_sha256"]
+                and euler["rank"]==125 and euler["equations"]==1512, "Euler moments")
+    return files + [base / f"{name}.md" for name in ("earlier","higher","dual","graph29","ladder_regulator")] + [
+        REV / f"2026-12-13-{name}.md" for name in ("graph29","five-loop-bound")]
+
+
+def verify_six_d():
+    base = ROOT / "explore/six-d-Q3/direct-color"
+    files = [base / "checks.json", REV / "2026-12-13-six-d.json"]
+    data, review = map(read, files)
+    for key, field, expected in (("active_cubic_shapes","cubic",498), ("active_quartic_shapes","quartic",503),
+                                 ("total_pairs","pairs",148), ("labelled_nested","nested",12892219200),
+                                 ("labelled_resolutions","pure",19168228800)):
+        require(data[key]==review[field]==expected, "Six-dimensional "+key)
+    require([r["labelled"] for r in data["bridges"]]==[r["polarizations"] for r in review["by_split"]]
+            and data["total_cuts"]==1646 and review["components"]["ordered_placements"]==15092
+            and sum(x["jacobi"] for x in data["physical_bases"].values())==14177,
+            "Full physical bases and insertion choices")
+    return files + [base / "README.md", REV / "2026-12-13-six-d.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -203,7 +249,8 @@ def assessment():
     require(len(scores) == 18 and before == Fraction(baseline["after_total"]) == Fraction(187, 2),
             "Earlier ledger")
     evidence = [BASE] + verify_lift() + verify_currents() + verify_three_stars() + verify_plane()
-    increments = {"B1": Fraction(1, 4), "A2": Fraction(1, 16) + 3 * Fraction(1, 8)}
+    evidence += verify_span() + verify_six_d()
+    increments = {"B1": Fraction(1, 4), "A2": 2 * Fraction(1, 16) + 3 * Fraction(1, 8), "B4": Fraction(1,32)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

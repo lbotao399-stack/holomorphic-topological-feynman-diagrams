@@ -1,0 +1,312 @@
+{
+  "census": [
+    {
+      "loops": 1,
+      "labeled": 1,
+      "graphs": 1,
+      "groups": {
+        "SP": [
+          0
+        ]
+      }
+    },
+    {
+      "loops": 2,
+      "labeled": 6,
+      "graphs": 1,
+      "groups": {
+        "SP": [
+          0
+        ]
+      }
+    },
+    {
+      "loops": 3,
+      "labeled": 100,
+      "graphs": 3,
+      "groups": {
+        "K4": [
+          2
+        ],
+        "SP": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "loops": 4,
+      "labeled": 3355,
+      "graphs": 13,
+      "groups": {
+        "K33": [
+          12
+        ],
+        "K4": [
+          4,
+          5,
+          6,
+          8
+        ],
+        "SP": [
+          0,
+          1,
+          2,
+          3,
+          7
+        ],
+        "W4": [
+          9,
+          10
+        ],
+        "prism": [
+          11
+        ]
+      }
+    },
+    {
+      "loops": 5,
+      "labeled": 190491,
+      "graphs": 70,
+      "groups": {
+        "K33": [
+          63
+        ],
+        "K33+e": [
+          57,
+          61,
+          65
+        ],
+        "K4": [
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          16,
+          17,
+          20,
+          22,
+          25,
+          27,
+          28,
+          30,
+          34,
+          40,
+          43,
+          46,
+          60
+        ],
+        "K4+K4": [
+          55,
+          64
+        ],
+        "K5-e": [
+          32,
+          37,
+          39,
+          42,
+          44
+        ],
+        "SP": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          11,
+          13,
+          18,
+          24,
+          38
+        ],
+        "V7_0": [
+          66
+        ],
+        "V7_1": [
+          69
+        ],
+        "V7_2": [
+          68
+        ],
+        "V7_3": [
+          67
+        ],
+        "W4": [
+          19,
+          21,
+          23,
+          26,
+          29,
+          31,
+          33,
+          35,
+          36,
+          41,
+          47,
+          52,
+          59
+        ],
+        "W5": [
+          45,
+          48
+        ],
+        "Z5": [
+          49,
+          50,
+          51,
+          53,
+          54,
+          58
+        ],
+        "prism": [
+          56,
+          62
+        ]
+      }
+    }
+  ],
+  "wheel_controls": {
+    "3,2": {
+      "3": "6"
+    },
+    "4,2": {
+      "5": "20"
+    },
+    "4,3": {
+      "3": "5/3",
+      "5": "-5/3"
+    },
+    "5,2": {
+      "7": "70"
+    },
+    "5,3": {
+      "5": "35/6",
+      "7": "-35/6"
+    },
+    "5,4": {
+      "3": "7/36",
+      "5": "-35/36",
+      "7": "7/9"
+    }
+  },
+  "glued_controls": [
+    {
+      "family": "K4+K4",
+      "q": 2,
+      "vectors": 1,
+      "sha256": "a8ba64c97cd43ed79152737ad125cdb1802c74186dd9db7dcd61ba82c5bfb379"
+    },
+    {
+      "family": "K4+K4",
+      "q": 3,
+      "vectors": 128,
+      "sha256": "e3d1d54817b0fc4c677f68a60bc790b4f40bb484a5ba6ebe65ed8b45732dad7e"
+    },
+    {
+      "family": "K4+K4",
+      "q": 4,
+      "vectors": 128,
+      "sha256": "a305dc64ef669ef30f7f29aa860e9a309ca197f7a3ff1a88ed092295c4b911d1"
+    },
+    {
+      "family": "K4+K4",
+      "q": 5,
+      "vectors": 128,
+      "sha256": "c671574e870bef7ba902c4cc95adf34c0afc112e94fe57e6aa907e45b21730dd"
+    },
+    {
+      "family": "K4+K4",
+      "q": 6,
+      "vectors": 128,
+      "sha256": "ef6a319726bc58b12a702ade133fcba1a4fad945c147fa749d12451575b2a254"
+    },
+    {
+      "family": "K4+K4",
+      "q": 7,
+      "vectors": 128,
+      "sha256": "951878473b33ea9fc0db1ae054e1d778fb0fcf282cb0150481bb3724577fc7fd"
+    },
+    {
+      "family": "V7_1",
+      "q": 2,
+      "vectors": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "family": "V7_1",
+      "q": 3,
+      "vectors": 64,
+      "sha256": "9b28c0f3e033f2e921f2470879cbb1616517e072048ddbb76392cefbbf3a594b"
+    },
+    {
+      "family": "V7_1",
+      "q": 4,
+      "vectors": 192,
+      "sha256": "799bc1daf2a0fef5e0eb5643c378a450e153f3c1eda0b4dc4456502c6a56c680"
+    },
+    {
+      "family": "V7_1",
+      "q": 5,
+      "vectors": 192,
+      "sha256": "db1c41f2d4e0e99fa64984208722b5442b6597b084c00cfa46e54e16b257a2f0"
+    },
+    {
+      "family": "V7_1",
+      "q": 6,
+      "vectors": 192,
+      "sha256": "2c062f24b9a52ce5013d2646bc44161754d590496f4eb7e2a2468518e90990a4"
+    },
+    {
+      "family": "V7_1",
+      "q": 7,
+      "vectors": 192,
+      "sha256": "a42cf42c7d85978854ad14e46387116b8afacc4b76740a235383badea4b544ac"
+    }
+  ],
+  "star_controls": {
+    "tree_complements": 75,
+    "tables": [
+      {
+        "family": "prism",
+        "q": 3,
+        "orbits": 6,
+        "sha256": "e04199400d5a1cccd95a729b55d60d095888f636b6d8853e832ebb6271603b61"
+      },
+      {
+        "family": "prism",
+        "q": 4,
+        "orbits": 106,
+        "sha256": "87e20ad009750c1ea8596250e2539b9d0b3cf556ef8dff571215e95f804b6b50"
+      },
+      {
+        "family": "prism",
+        "q": 5,
+        "orbits": 951,
+        "sha256": "80e7181f925ef941c4fdd911a92344872659b21f93e3008c5cbf68f78eb1fdb1"
+      },
+      {
+        "family": "K33",
+        "q": 3,
+        "orbits": 3,
+        "sha256": "78cc3c4172e8952f32d700ff6f5f00177f32029cece754d70505bcb73d44f6ec"
+      },
+      {
+        "family": "K33",
+        "q": 4,
+        "orbits": 35,
+        "sha256": "c9b497ab7cadfce98fa20818821521bce2c8634d5ee5fdf505150232fad57ec1"
+      },
+      {
+        "family": "K33",
+        "q": 5,
+        "orbits": 279,
+        "sha256": "6d97baaf0151161075b16d8b67b698d7572c020a628058ba87eafe9a554421bd"
+      }
+    ]
+  }
+}

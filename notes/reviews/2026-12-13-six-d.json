@@ -1,0 +1,78 @@
+{
+  "operator_counts": [
+    1,
+    1,
+    2,
+    5,
+    15,
+    49
+  ],
+  "by_split": [
+    {
+      "inner": 0,
+      "outer": 5,
+      "pairs": 49,
+      "polarizations": 4670265600
+    },
+    {
+      "inner": 1,
+      "outer": 4,
+      "pairs": 15,
+      "polarizations": 1741824000
+    },
+    {
+      "inner": 2,
+      "outer": 3,
+      "pairs": 10,
+      "polarizations": 1219276800
+    },
+    {
+      "inner": 3,
+      "outer": 2,
+      "pairs": 10,
+      "polarizations": 1143072000
+    },
+    {
+      "inner": 4,
+      "outer": 1,
+      "pairs": 15,
+      "polarizations": 1393459200
+    },
+    {
+      "inner": 5,
+      "outer": 0,
+      "pairs": 49,
+      "polarizations": 2724321600
+    }
+  ],
+  "components": {
+    "ordered_placements": 15092,
+    "bridge_components": {
+      "b": 5012,
+      "c": 4032,
+      "g1": 3024,
+      "g2": 3024
+    }
+  },
+  "cubic": 498,
+  "quartic": 503,
+  "pairs": 148,
+  "polarized_cubic": 6616209600,
+  "polarized_quartic": 6389409600,
+  "nested": 12892219200,
+  "pure": 19168228800,
+  "representative_signs": {
+    "nested -1": 412,
+    "nested +1": 449,
+    "pure -1": 765,
+    "pure +1": 459
+  },
+  "bridge_orientations": {
+    "reversed=False cotree=False": 376,
+    "reversed=False cotree=True": 85,
+    "reversed=True cotree=False": 337,
+    "reversed=True cotree=True": 63
+  },
+  "pairs_sha256": "8f6fcd56c7a557677eada575e68ce3417b6f50b3c07dfc854cda55c3c53ab494",
+  "quartic_sha256": "03967a4d060362ee6d3d79ee52817fb3c09ddac4665ef7175b624b14a67a5239"
+}

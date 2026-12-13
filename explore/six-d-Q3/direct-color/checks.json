@@ -1,0 +1,112 @@
+{
+  "bridges": [
+    {
+      "inner": 0,
+      "pairs": 49,
+      "cuts": 588,
+      "labelled": 4670265600,
+      "sha256": "5909d98dadd84cd1cb320851480082cd657f114e75a4b40fffc3780c711abced"
+    },
+    {
+      "inner": 1,
+      "pairs": 15,
+      "cuts": 225,
+      "labelled": 1741824000,
+      "sha256": "d5a4eb66fa4548bd348fa499940df5555f6f899e1357fd8397f172c4131be780"
+    },
+    {
+      "inner": 2,
+      "pairs": 10,
+      "cuts": 160,
+      "labelled": 1219276800,
+      "sha256": "3e6358497d6442e0246f9da572080095764f8004429175737ea5796a1826e6e7"
+    },
+    {
+      "inner": 3,
+      "pairs": 10,
+      "cuts": 150,
+      "labelled": 1143072000,
+      "sha256": "abdea12263770c1606d0f6aac20ffe714f2f62aab7f3d85cc9834f1539b36782"
+    },
+    {
+      "inner": 4,
+      "pairs": 15,
+      "cuts": 180,
+      "labelled": 1393459200,
+      "sha256": "93920c2a8bef328a28e44945265016fbeae7264038915cd2a9f0b66ad8df6ec6"
+    },
+    {
+      "inner": 5,
+      "pairs": 49,
+      "cuts": 343,
+      "labelled": 2724321600,
+      "sha256": "8c08241af8788001e47263bd23558b5a1022718b2752e9f7c6625f72706df92d"
+    }
+  ],
+  "total_pairs": 148,
+  "total_cuts": 1646,
+  "labelled_nested": 12892219200,
+  "active_cubic_shapes": 498,
+  "labelled_cubic": 6616209600,
+  "active_quartic_shapes": 503,
+  "labelled_quartic": 6389409600,
+  "resolution_classes": 1150,
+  "labelled_resolutions": 19168228800,
+  "incidence_sha256": "6895ae294ecd6123a71686acee2703ba2d0f693fc90545c92a08183561c2d3e7",
+  "physical_bases": {
+    "so5": {
+      "dimension": 10,
+      "gram_diagonal": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "brackets": 100,
+      "nonzero_f": 60,
+      "jacobi": 10000,
+      "nontrivial_jacobi": 540,
+      "nonzero_resolutions": 1080,
+      "tensor_sha256": "9b6ab092731fe144ee77e29a9e0411b36eb20ea765a86d136cea0f35a1013116"
+    },
+    "su3": {
+      "dimension": 8,
+      "gram_diagonal": [
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "12"
+      ],
+      "brackets": 64,
+      "nonzero_f": 54,
+      "jacobi": 4096,
+      "nontrivial_jacobi": 462,
+      "nonzero_resolutions": 1092,
+      "tensor_sha256": "ce2c4d3f5ba37300cc33f3f2305691b0dfc102518b0f7c5fb40d2946eb134627"
+    },
+    "su2": {
+      "dimension": 3,
+      "gram_diagonal": [
+        "1",
+        "1",
+        "1"
+      ],
+      "brackets": 9,
+      "nonzero_f": 6,
+      "jacobi": 81,
+      "nontrivial_jacobi": 18,
+      "nonzero_resolutions": 36,
+      "tensor_sha256": "767516055a202064beb7a4616e70b001298703dbd5b5f0c0e2a51b6270739333"
+    }
+  }
+}

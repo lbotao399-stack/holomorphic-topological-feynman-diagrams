@@ -1,0 +1,151 @@
+{
+  "census": [
+    {
+      "loops": 1,
+      "graphs": 1,
+      "labeled": 1,
+      "trees": 3,
+      "source_currents": 6,
+      "source_derivatives": 18,
+      "faces": 6
+    },
+    {
+      "loops": 2,
+      "graphs": 1,
+      "labeled": 6,
+      "trees": 8,
+      "source_currents": 15,
+      "source_derivatives": 75,
+      "faces": 30
+    },
+    {
+      "loops": 3,
+      "graphs": 3,
+      "labeled": 100,
+      "trees": 65,
+      "source_currents": 84,
+      "source_derivatives": 588,
+      "faces": 378
+    },
+    {
+      "loops": 4,
+      "graphs": 13,
+      "labeled": 3355,
+      "trees": 804,
+      "source_currents": 585,
+      "source_derivatives": 5265,
+      "faces": 6630
+    },
+    {
+      "loops": 5,
+      "graphs": 70,
+      "labeled": 190491,
+      "trees": 11936,
+      "source_currents": 4620,
+      "source_derivatives": 50820,
+      "faces": 143220
+    }
+  ],
+  "witnesses": {
+    "columns": [
+      "1",
+      "z3",
+      "z5",
+      "z3*z3",
+      "z7"
+    ],
+    "cases": {
+      "V7_0": {
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          6
+        ],
+        "determinant": "77875/1728",
+        "minimum_margin": 1
+      },
+      "V7_3": {
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "determinant": "-245/9",
+        "minimum_margin": 1
+      },
+      "V7_2": {
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "determinant": "175/36",
+        "minimum_margin": 1
+      }
+    }
+  },
+  "ordered_powers": [
+    {
+      "q": 2,
+      "triangles": 1,
+      "paths": 1,
+      "top": 2,
+      "next": 4
+    },
+    {
+      "q": 3,
+      "triangles": 7,
+      "paths": 20,
+      "top": 68,
+      "next": 184
+    },
+    {
+      "q": 4,
+      "triangles": 23,
+      "paths": 136,
+      "top": 778,
+      "next": 1816
+    },
+    {
+      "q": 5,
+      "triangles": 54,
+      "paths": 550,
+      "top": 4912,
+      "next": 11808
+    },
+    {
+      "q": 6,
+      "triangles": 105,
+      "paths": 1646,
+      "top": 21737,
+      "next": 50410
+    },
+    {
+      "q": 7,
+      "triangles": 181,
+      "paths": 4052,
+      "top": 75882,
+      "next": 177882
+    },
+    {
+      "q": 8,
+      "triangles": 287,
+      "paths": 8701,
+      "top": 223396,
+      "next": 516356
+    },
+    {
+      "q": 9,
+      "triangles": 428,
+      "paths": 16892,
+      "top": 578196,
+      "next": 1344360
+    }
+  ]
+}

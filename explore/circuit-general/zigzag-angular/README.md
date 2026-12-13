@@ -12,6 +12,21 @@ nonzero absolute values are pairwise distinct. The zeros are graphs
 11, 23, 29 and 50. The [density test](../fiveloop/source_rank/README.md)
 shows that 29 alone among these four has nonzero density.
 
+## Every graph through five loops
+
+The [full classification](earlier.md) and [weight-seven proof](higher.md)
+extend the upper bound to **all 88 positive-loop classes through five
+loops**, at all balanced rational sources and with every finite word of
+original currents. The five historical zigzag values below attain this
+span jointly. The [independent enumeration and lower bounds](../../../notes/reviews/2026-12-13-five-loop-bound.md)
+also show that each of V7_0, V7_2 and V7_3 separately attains the
+five-generator scalar span at every integer level $q\ge3$.
+
+On graph 29 the [first and second moments](graph29.md) detect all three
+wheel channels even though the bare integral vanishes. The coefficient
+rank is three for every ordered list of at least two nonzero rational
+directions when the edge choices vary.
+
 ## The final eight integrations
 
 The [zigzag records](z5.json) and the individual seven-vertex records
@@ -63,6 +78,10 @@ therefore change a physical answer.
    inversion. The [seven-vertex review](../../../notes/reviews/2026-12-13-v7.md)
    uses reflected coordinates and separate Laurent divisions. The chart
    changes can alter the split into boundaries and ordinary terms.
+5. A [second exact terminal integration](ladder_regulator.md) uses two
+   Euler equations with a common regulator. All 40 coefficients agree.
+   Its 1,512 calibration equations have rank 125. No historical answer
+   is used to determine the moment functionals.
 
 ## Sharpness of the zigzag span
 

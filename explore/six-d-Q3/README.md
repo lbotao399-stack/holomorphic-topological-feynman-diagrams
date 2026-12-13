@@ -31,6 +31,8 @@ For positive loop order every vertex has at most one output. At each vertex the 
 
 ## The fifth-order Ward identity on arbitrary input jets
 
+The [direct physical-color proof](direct-color/README.md) computes the complete sum below by applying Stokes to the cotree currents. It checks the full Jacobi tensor in each of three physical Lie bases. The following earlier calculation identifies the operators with those in the heat identity.
+
 Let $\mathcal O$ be any polynomial in the holomorphic derivatives of $c,g_1,g_2,b$, the four components of the six-dimensional field. For every finite-dimensional complex metric Lie algebra the heat prescription gives
 $$
 (Q_0Q_5+Q_1Q_4+Q_2Q_3+Q_3Q_2+Q_4Q_1+Q_5Q_0)\mathcal O=0 .

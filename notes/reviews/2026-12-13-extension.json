@@ -4,18 +4,19 @@
   "before_total": "187/2",
   "increments": {
     "B1": "1/4",
-    "A2": "7/16"
+    "A2": "1/2",
+    "B4": "1/32"
   },
   "row_scores": {
     "A1": "61/8",
-    "A2": "73/16",
+    "A2": "37/8",
     "A3": "9/2",
     "A4": "15/4",
     "A5": "3",
     "B1": "6",
     "B2": "91/16",
     "B3": "6",
-    "B4": "95/16",
+    "B4": "191/32",
     "B5": "61/8",
     "B6": "29/4",
     "C1": "4",
@@ -26,9 +27,9 @@
     "D2": "9/2",
     "D3": "33/8"
   },
-  "after_total": "1507/16",
+  "after_total": "3017/32",
   "total_maximum": "100",
-  "remaining_gap": "93/16",
+  "remaining_gap": "183/32",
   "external_referee_approval": false,
   "evidence_sha256": {
     "notes/reviews/2026-12-13-research-score.json": "721c0de0cd6651cb26821ffed2aea842e26e97ad3e3440e6786e38236223ae62",
@@ -81,13 +82,31 @@
     "explore/circuit-general/zigzag-angular/case_68.json": "2101dd43fe7bef21d078378f8ab3a932082494fb8c4a0358b8adf1d6d67ebca4",
     "explore/circuit-general/zigzag-angular/control68.json": "6ce7aa4a8db0d3069a479f763339efa952f2f4ac11fcf0b272a9ad3212cea1d8",
     "explore/circuit-general/zigzag-angular/historical.csv": "444b128ec4082ca6287392fc5bbfe447879b23f35d03130348f3a57487bccb06",
-    "explore/circuit-general/zigzag-angular/README.md": "57605e30e20bdd952bf986dce978e303462bc4189800cacc24b119b7f12ad262",
+    "explore/circuit-general/zigzag-angular/README.md": "7e3254ecd4423734b4c0f67ddef5fd55a834733ef3df938653c2f5f256b3fd85",
     "explore/circuit-general/zigzag-angular/spectrum.md": "0b5e8eb4a8cbd142604ca91aa242961e35e1bad815dafc15173fe82c638fa8dc",
     "explore/circuit-general/zigzag-angular/diagonal.md": "99cd67c744225059e702504bdf7559925231007c2c9ee5c927e3c07bd82ea9e0",
     "explore/circuit-general/zigzag-angular/integration.md": "7310bb2ee5c1396d693122a1811e519508fa7943d0a7f0d8df242a1651200ab8",
     "explore/circuit-general/zigzag-angular/original_v7.md": "d16087432683010a43a16383cdffefcb984c5fa40a67bcb12803a00e5b2b4f1f",
     "explore/circuit-general/zigzag-angular/identities.md": "51d20060be64ac1f9ce90a1a1b5e8afe08e74d7326ab301a9472028e75872419",
     "notes/reviews/2026-12-13-v7.md": "dcac477d5fe5c880821991694796d7f3a52758c1fab059d920172f6ebf5f2056",
-    "notes/reviews/2026-12-13-zigzag.md": "650ba515fdab094bfef9bb12119f1dccab851a8daa7ecc11b07fa60716ee8d6c"
+    "notes/reviews/2026-12-13-zigzag.md": "650ba515fdab094bfef9bb12119f1dccab851a8daa7ecc11b07fa60716ee8d6c",
+    "explore/circuit-general/zigzag-angular/earlier.json": "3cf75d6855b6fc410b83d7a15bfe1d6d87f3ce723913f338f122952302fb843e",
+    "explore/circuit-general/zigzag-angular/higher.json": "ab4ad7b421d61e83a0ad9aa5cbbed20e5d5eb9608144e595796476cbab005d60",
+    "explore/circuit-general/zigzag-angular/dual.json": "9a68290dbfbaf0a32d165aac3d2bc75817dbed43f2824158e3d2f52da8f8ff80",
+    "explore/circuit-general/zigzag-angular/graph29.json": "3faba2e2a619f8f7c7501e8afeab606b049fba675c0cd4de921324037cee7460",
+    "explore/circuit-general/zigzag-angular/ladder_regulator.json": "a4e53dcb1b72cd3628cb778660d11fdf4f2bc2feb9b909f22d52ccb72edcf6a6",
+    "notes/reviews/2026-12-13-graph29.json": "8ec5e64cfb4801b522d554ebfc14f1a774e98c22ee9180c7ce5ed7634b81a119",
+    "notes/reviews/2026-12-13-five-loop-bound.json": "51f137b1df3e54c5cbb9eb401df933414f4f525b4fabfd7afc43db97f4ea88e3",
+    "explore/circuit-general/zigzag-angular/earlier.md": "a455266538d1be2177e8b717322701a3f5d1b8c3c8317c441c05c148928c4416",
+    "explore/circuit-general/zigzag-angular/higher.md": "0281e6f80f2ed62c32292994c2ed9566d188ae689aa6901ac5f5812949690eca",
+    "explore/circuit-general/zigzag-angular/dual.md": "b593682b2e9e53193a689ea582db7c7e4e55791c236cb68ac05451a98c71a780",
+    "explore/circuit-general/zigzag-angular/graph29.md": "53a743bfa2c4bbba3c62826b7cb47395c59f7b537cbd0044c0c0612f6f40943d",
+    "explore/circuit-general/zigzag-angular/ladder_regulator.md": "1cd7e23d9d7a6f2dadfbf7b52cb93d5db52677f540bc8ccbb81dc47fa841e1da",
+    "notes/reviews/2026-12-13-graph29.md": "e3c7e4354bb3b2dc4b3a387d445409112d776730c3c7b360700edc22edb4a853",
+    "notes/reviews/2026-12-13-five-loop-bound.md": "d07ca82d59309a1e253354b876128c8286a649ea3dd2f9b5ac6e02f244b39bca",
+    "explore/six-d-Q3/direct-color/checks.json": "010a2cfb01e2518215d48408e4f61a538cdeffaaf5feb70cd934d3f7a11448c9",
+    "notes/reviews/2026-12-13-six-d.json": "d5d6ca0eab65f6e4b2b91291ad168d609bb763f07e84336ff460aad67a409e31",
+    "explore/six-d-Q3/direct-color/README.md": "cf756a28e5e66158a112c0a52115bf2c97159b3bda862c5476af66979ae9fdf2",
+    "notes/reviews/2026-12-13-six-d.md": "a14a0c478570d7dfc3a6bab147ddc4120c4dad9c2abaf8fbd3b55964999a6010"
   }
 }
