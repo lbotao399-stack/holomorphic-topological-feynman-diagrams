@@ -1463,6 +1463,17 @@ def verify_curvature_pairing():
         for ext in (".md",".json",".py")]+[REV/"2026-12-13-curvature-cube.cpp"]
 
 
+def verify_density_recursion():
+    base = ROOT/"explore/sugra-11d-qme/curvature-coupling/even-weights/tadpole"
+    x = read(base/"result.json")
+    require(x["translation"]["syzygy_boundary_terms"]==[12]*5 and
+            x["translation"]["kappa_squared_terms"]==15 and
+            x["tree"]["diagonal_monomials"]==6188 and x["formal"]["degree_checks"]==48432
+            and x["formal"]["splits"]==560, "Tadpole recursion and sphere integrals")
+    return [base/f for f in ("README.md","finite.md","angular.md","check.py","result.json")]+[
+        REV/"2026-12-13-tadpole.md",REV/"2026-12-13-tadpole-heat.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1505,6 +1516,7 @@ def assessment():
     evidence += verify_additional_stars()
     evidence += verify_negative_rows()
     evidence += verify_curvature_pairing()
+    evidence += verify_density_recursion()
     increments = {"B1": Fraction(1,4), "A1": Fraction(3,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(1,4), "A3": Fraction(1,4),
                   "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(7,8), "A4": Fraction(15,64)}
