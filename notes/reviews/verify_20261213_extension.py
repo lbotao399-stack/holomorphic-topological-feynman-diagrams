@@ -5051,6 +5051,18 @@ def verify_second_ward_triangle():
     return [b/("triangle"+e) for e in (".py",".md",".json")]
 
 
+def verify_bare_ghosts():
+    b=ROOT/"explore/taxonomy/10d-order-four/lower/bare"
+    a=read(b/"check.json")
+    t=REV/"2026-12-13-bare-ghost.json"
+    x=read(t)
+    require(a["direct"]==x["direct"]==156 and 2*a["leaf_halved"]==x["leaf"]==168
+            and a["determinant"]==x["determinant"]=="13918133/1190225926908721653350400000000000"
+            and [r["coefficients"] for r in a["rows"]]==[r["coefficients"] for r in x["records"]],
+            "Four inputs at zero total jet order and the bare supercharge period table")
+    return [b/"README.md",b/"check.json",b/"check.py"]+[t.with_suffix(e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5273,6 +5285,7 @@ def assessment():
     evidence += verify_six_disk_signs()
     evidence += verify_chord_height()
     evidence += verify_second_ward_triangle()
+    evidence += verify_bare_ghosts()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
