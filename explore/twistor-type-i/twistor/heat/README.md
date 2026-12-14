@@ -52,6 +52,9 @@ local term that cancels the [marked disk](marked_disk.md)
 together with the mixed variation of the quadratic term.
 It allows arbitrary scalar multiplicity and open arity.
 
+With more than one two-form, the [open heat marks](all_disks.md)
+include a double line with two disks and a mixed box.
+
 ## Space, charges and domain
 
 Let

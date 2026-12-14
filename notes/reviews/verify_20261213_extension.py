@@ -6154,6 +6154,16 @@ def verify_closed_leg():
     return [b/(n+e) for n in ("one_eta","marked_disk") for e in (".md",".py",".json")]
 
 
+def verify_disk_marks():
+    b=ROOT/"explore/twistor-type-i/twistor/heat"
+    x=read(b/"all_disks.json")
+    require(x["mixed_moments"]==9 and x["four_disk_moments"]==81
+            and x["bubble"]["marked"]=="17/1801800" and x["bubble"]["gradient"]=="17/10725"
+            and sorted(x["three_disk_mean"].values())==sorted(["0"]*2+["1/45"]*4+["1/72"]*2),
+            "All numbers of disk insertions around a marked open loop")
+    return [b/("all_disks"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6438,6 +6448,7 @@ def assessment():
     evidence += verify_units_146_151()
     evidence += verify_gauge_ward()
     evidence += verify_closed_leg()
+    evidence += verify_disk_marks()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

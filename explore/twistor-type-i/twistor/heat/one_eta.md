@@ -63,7 +63,9 @@ quadratic calculation.
 
 ## The leading variations
 
-For clarity fix the odd left derivation convention of the
+We use the [auxiliary-left defect](gauge_ward.md#from-a-marked-supertrace-to-an-action-coefficient)
+throughout, with the common sign on the differential and both
+types of heat marks. Fix the odd left derivation convention of the
 [ordered leading vertices](../auxiliary/generating.md#inventory-and-intrinsic-leading-vertices)
 and the [free scalar substitution](../../../physics/anomalies/ks-exchange/minimal.md).
 A free variation on the superfield is $\bar\partial$ of the field,

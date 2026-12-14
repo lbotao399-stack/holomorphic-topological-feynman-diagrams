@@ -295,7 +295,15 @@ for the extension on external two-forms or for higher degrees.
 
 ## From a marked supertrace to an action coefficient
 
-Here is a useful sign check on the argument. Use the slot
+For the following formula write the defect with auxiliary factors
+on the left and total field variation starting with $+\bar D$.
+This is the **negative of the coefficient defect** whose odd
+pair matrix is minus the inverse exterior pairing. This overall
+sign reverses the free differential, both brackets and every
+mark simultaneously, leaving (2) equal to zero in either convention.
+See the [coefficient conversion](../../../../notes/reviews/2026-12-14-box-heat.md#coefficient-defect-and-the-convention-with-auxiliary-factors-on-the-left).
+In particular the marked pair here has the positive inverse
+exterior matrix. Use the slot
 convention of the [exterior calculation](../../../../notes/reviews/2026-12-14-box-heat.md).
 Take total odd multiplication operators with **the sign of
 the linearized field variation**. For a marked cycle with $m$
