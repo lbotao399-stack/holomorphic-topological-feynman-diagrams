@@ -5267,6 +5267,19 @@ def verify_wilson_bipartite():
     return [p/"README.md",p/"check.json",p/"check.py"]+[REV/(q+e) for e in (".md",".py",".json")]
 
 
+def verify_lift64():
+    from math import prod
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    y=read(b/"lift64.json")
+    require(y["disk"]==1153 and len(y["edges"])==18 and y["grid"]==194400
+            and len(set(y["stream_sha256"]))==len(set(y["primes"]))==8
+            and y["trial_bound"]+y["proposal_bound"]<prod(y["primes"])
+            and [v["stats"][0] for v in y["coefficients"]]==[4973,2771,3274,3274,3487]
+            and len(y["controls"])==3 and y["controls"][0]["cleared"]==-626568929280
+            and y["sectors"]["symmetric"],"Five integer polynomials after three degree-four eliminations")
+    return [b/("lift64"+e) for e in (".md",".cpp",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5500,6 +5513,7 @@ def assessment():
     evidence += verify_prism_wilson()
     evidence += verify_complete_four_spokes()
     evidence += verify_wilson_bipartite()
+    evidence += verify_lift64()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

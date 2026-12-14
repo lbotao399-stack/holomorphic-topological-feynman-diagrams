@@ -503,6 +503,8 @@ the [sign table](signs.md) for the original directed motion.
 All 23 reversals persist after integrating [three spoke fractions](spoke.md).
 They also persist after [integrating a degree-four centre](rectangle.md)
 on each of the 67 available pairs of a changing disk and a centre.
+For [disk 1153](lift64.md) three centres can be treated together.
+The resulting density still has both signs after six integrations.
 There are 25 positive and 49 negative densities, 23 of both signs
 and 2,433 identically zero. The complete sixth-order coefficients
 remain open.
