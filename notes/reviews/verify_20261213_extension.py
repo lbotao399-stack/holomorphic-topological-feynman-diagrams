@@ -3654,6 +3654,24 @@ def verify_response_fibers():
             for e in (".md",".py",".json")]
 
 
+def verify_common_angles():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    a,l,p=(read(b/(n+".json")) for n in ("adjacent7","lift","positive"))
+    require(len(a["cores"])==6 and all(x["tests"]==32 for x in a["cores"].values())
+            and [x["rank"] for x in a["hermite"]]==[27,53] and a["transports"]==2,
+            "Six triangle-free cores and fixed-shape integration")
+    c=[[Fraction(x) for x in row] for row in l["coefficients"]]
+    require(len(l["streams"])==6 and len(c)==3 and [sum(v) for v in zip(*c[:2])]==c[2]
+            and all(x> -y*Fraction(149,1293)>0 for x,y in c),"Two physical angle coefficients")
+    m=16117171190016588647695700754212
+    low,high=map(Fraction,l["enclosure"])
+    require(p["denominator"]==10**32 and [i[0] for i in p["enclosures"]]==
+            [301968091300593869048888445164445,6860180148688401831430126125725]
+            and all(y-x==1 for x,y in p["enclosures"]) and m<10**21*low<10**21*high<m+1,
+            "Certified angle contribution at one marked control")
+    return [b/(n+e) for n in ("adjacent7","lift","positive") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3794,6 +3812,7 @@ def assessment():
     evidence += verify_spatial_ladders()
     evidence += verify_marked_angles()
     evidence += verify_response_fibers()
+    evidence += verify_common_angles()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(15,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

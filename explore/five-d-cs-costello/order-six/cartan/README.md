@@ -407,5 +407,8 @@ eight lengths on the eight triangular six-loop cores, leaving
 twenty sums in dimension six. The [grounded verification](../../../../notes/reviews/2026-12-13-cartan-fiber.md)
 checks all 2,560 coefficients and eight positive boxes.
 For the remaining 62 five-loop terms [seven integrations](seven5.md)
-leave five scalar sums in dimension four. The integrated
-coefficients remain open.
+leave five scalar sums in dimension four. For core one the [rational coefficients](lift.md) and
+[rigorous enclosures](positive.md) prove strict positivity of the
+two-angle part at the marked control. On the six triangle-free six-loop
+cores [seven length integrations](adjacent7.md) reduce 358 placements
+to thirteen sums in dimension seven. The integrated coefficients remain open.
