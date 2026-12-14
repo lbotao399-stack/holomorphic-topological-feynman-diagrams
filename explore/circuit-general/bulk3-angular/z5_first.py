@@ -1,4 +1,4 @@
-"""First current tensors of historical bulk3 graphs via two stars."""
+"""First current tensors of historical bulk3 graphs via one or two stars."""
 
 from argparse import ArgumentParser
 from fractions import Fraction as Q
@@ -16,7 +16,7 @@ from direct import (
     encoded,
     scalar,
 )
-from path_bare import SKEL, TARGETS, multiply, save
+from path_bare import SKEL, TARGETS, multiply, paired, save
 from current_190 import combine, flat, packed, report, scale
 
 HERE = Path(__file__).resolve().parent
@@ -29,9 +29,15 @@ def select(index):
         if r["index"] == index
     )
     route = ref["route"].copy()
-    assert route["core"] == "Z5" and route["centers"] in ([0, 4], [0, 5], [0, 7])
+    target = route["core"]
+    if index == 84:
+        assert target == "V7_0" and route["centers"] == [0]
+    elif index in (170, 178, 179, 180, 185):
+        assert target == "V7_2" and route["centers"] in ([5], [2])
+    else:
+        assert target == "Z5" and route["centers"] in ([0, 4], [0, 5], [0, 7])
     route["edges"] = tuple(map(tuple, route["edges"]))
-    TARGETS.setdefault("Z5", ("Z5", False, SKEL["Z5"]))
+    TARGETS.setdefault(target, (target, False, SKEL[target]))
     return ref, route
 
 
@@ -41,11 +47,15 @@ def produce(index, folder, slots):
     assert len(obj._bare) == ref["original"]["terms"]
     chain = ChainCurrentPeriods(obj)
     chain.prepare()
+    reduction = scalar
+    if index in (84, 170, 179, 180, 185):
+        # Stream the larger star numerators one outside power at a time.
+        from z5_squares import reduce as reduction
     for slot in [None] + slots:
         f, q = (
             (chain.base, 8) if slot is None else (chain.numerator(*divmod(slot, 3)), 9)
         )
-        rec, steps = scalar(obj, route, f, q)
+        rec, steps = reduction(obj, route, f, q)
         rec["terms"].sort()
         if slot is None:
             assert digest(rec) == ref["scalar_sha256"]
@@ -76,11 +86,17 @@ def integrate(folder, slot):
         plane = json.loads(path.read_bytes())
         assert digest(plane) == (folder / f"{slot}.plane.sha256").read_text()
     else:
-        groups = multiply.aggregate(rec)
-        report(slot, "groups", len(groups))
-        plane = list(
-            multiply.rows(*multiply.sum_products(9, groups, rec["denominator"]))
-        )
+        if rec["target"] in ("V7_0", "V7_2"):
+            reflected, groups = paired.aggregate(rec)
+            report(slot, "groups", len(groups))
+            sums = paired.sum_products(9, reflected, groups, rec["denominator"])
+            plane = list(paired.rows(*sums))
+        else:
+            groups = multiply.aggregate(rec)
+            report(slot, "groups", len(groups))
+            plane = list(
+                multiply.rows(*multiply.sum_products(9, groups, rec["denominator"]))
+            )
         (folder / f"{slot}.plane.sha256").write_text(digest(plane))
         save(path, plane)
     report(slot, "plane", len(plane))
@@ -99,7 +115,9 @@ def tensor(index, entries, rel):
     ref, route = select(index)
     K = {k: Q(v) for k, v in ref["channels"].items()}
     free = {r["slot"]: {k: Q(v) for k, v in r["channels"].items()} for r in entries}
-    if ROWS[index]["edges"][15] == [9, 10]:
+    if ROWS[index]["edges"][15] == [8, 9]:
+        free[45] = combine((1, free[46]), (Q(3, 8), K))
+    elif ROWS[index]["edges"][15] == [9, 10]:
         free[47] = combine((1, free[46]), (-Q(3, 8), K))
     else:
         assert ROWS[index]["edges"][15] == [10, 11]
@@ -127,7 +145,9 @@ def main(index, folder, stop, worker):
     ref, route = select(index)
     rel = CurrentRelations(ROWS[index])
     assert rel.free[-1] == 47 and len(rel.free) == (8 if index in (129, 150) else 15)
-    slots = rel.free[:-1]
+    missing = 45 if index == 170 else 47
+    assert missing in rel.free
+    slots = [j for j in rel.free if j != missing]
     folder.mkdir(exist_ok=True, parents=True)
     produce(index, folder, slots)
     if stop:
@@ -165,7 +185,30 @@ if __name__ == "__main__":
     p.add_argument(
         "index",
         type=int,
-        choices=[69, 70, 71, 73, 74, 75, 76, 82, 90, 95, 96, 117, 127, 129, 144, 150],
+        choices=[
+            69,
+            70,
+            71,
+            73,
+            74,
+            75,
+            76,
+            82,
+            84,
+            90,
+            95,
+            96,
+            117,
+            127,
+            129,
+            144,
+            150,
+            170,
+            178,
+            179,
+            180,
+            185,
+        ],
     )
     p.add_argument("--archive", type=Path)
     p.add_argument("--scalar-only", action="store_true")

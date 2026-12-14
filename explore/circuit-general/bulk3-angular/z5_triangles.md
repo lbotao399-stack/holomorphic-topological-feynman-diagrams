@@ -1,5 +1,10 @@
 # First currents on the six incident triangle subdivisions
 
+The [nonincident placements](v7_triangles.md) complete the nine
+graphs with a single subdivision on one triangle and a double
+and a single on the other. All nine admit the same four rational
+readings.
+
 In the [historical bulk3 list](../fiveloop/enum_d3.json) suppress
 the four bivalent sources and consider the cubic core V8_1. It has
 two disjoint triangles and a unique edge joining them. Put one

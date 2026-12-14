@@ -5799,6 +5799,28 @@ def verify_path_taylor():
            (REV,v+"path-taylor"),(REV,v+"odd-path")) for e in (".md",".py",".json")]
 
 
+def verify_nonincident_triangles():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    v="2026-12-13-z5-nonincident"
+    a=read(b/"v7_triangles.json")
+    r=read(REV/(v+".json"))
+    ids=[178,179,180]
+    require((a["tested"],a["supports"],a["modulus"])==(136,95,2142455439188587)
+            and [y["index"] for y in a["certificates"]]==[69,70,71,73,74,75]+ids
+            and len(r["joint"]["mixtures"]["profiles"])==9,
+            "Complete incident and opposite nine-graph comparison")
+    for i,j,n,p in zip(ids,r["replays"],(1203123,1107369,1345015),(15,29,20),strict=True):
+        q=read(b/f"current_{i}.json")
+        require(q["index"]==j["chart"]["index"]==i and len(q["currents"])==16
+                and len(q["integrals"])==len(j["planes"])==14 and j["chart"]["solves"]==2600
+                and q["rank"]==33 and q["checks"]["row_rank"]==j["tensor"]["rank"]==4
+                and sum(h["scalar_terms"] for h in q["integrals"])==n
+                and q["checks"]["signs"].count(1)==j["tensor"]["signs"][0]==p,
+                "Nonincident first readings "+str(i))
+    return [b/f"current_{i}.json" for i in ids]+[b/"z5_first.py"]+[
+        p/(n+e) for p,n in ((b,"v7_triangles"),(REV,v)) for e in (".py",".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6061,6 +6083,7 @@ def assessment():
     evidence += verify_terminal_pair()
     evidence += verify_twistor_auxiliary_overlap()
     evidence += verify_path_taylor()
+    evidence += verify_nonincident_triangles()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(93,256), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
