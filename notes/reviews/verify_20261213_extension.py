@@ -3761,6 +3761,26 @@ def verify_current288():
             (b,"sharp_288",(".py",".json")),(REV,"2026-12-13-current288",(".md",".py",".json"))) for e in ext]
 
 
+def verify_minimal_words():
+    from math import factorial
+    b=ROOT/"explore/circuit-general/source-support"
+    x,y=read(b/"minimal.json"),read(REV/"2026-12-13-minimal-words.json")
+    a,d=read(b/"subsets.json"),read(REV/"2026-12-13-subsets.json")
+    v={(z["n"],z["h"]):z["direct"] for z in x["values"]}
+    require(len(v)==33 and v[2,2]=="-1/45" and v[3,4]=="17/5953500"
+            and len(y["results"])==12 and all(v[z["n"],z["H"]]==z["direct"] and
+            z["rank"]==factorial(z["order"]) and z["order"]==z["n"] and z["det"] for z in y["results"])
+            and len(x["charts"])==15 and all(not z["zero"] for z in x["charts"])
+            and [r["rank"] for r in x["tensors"]]==[2,6,24],"Sharp first-word length and directional ranks")
+    require(a["controls"]["rows"]==270 and a["historical"]["positive"]==600 and
+            len(a["historical"]["obstructions"])==25 and
+            [d["support"][k] for k in ("tests","strict","sharp")]==[882,236,153]
+            and d["transfer"]["charts"]==96 and d["transfer"]["minors"]==11424,
+            "Separated-source orders, charge-specific degrees and path transfer")
+    return [a/(n+e) for a,n in ((b,"minimal"),(b,"subsets"),
+            (REV,"2026-12-13-minimal-words"),(REV,"2026-12-13-subsets")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3906,6 +3926,7 @@ def assessment():
     evidence += verify_source_completion()
     evidence += verify_spin_eleven()
     evidence += verify_current288()
+    evidence += verify_minimal_words()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

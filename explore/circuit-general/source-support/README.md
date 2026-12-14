@@ -49,6 +49,15 @@ word on 30 cores. [Moving the three terminals](changing.md) reaches
 46, with an [independent calculation](../../../notes/reviews/2026-12-13-changing.md).
 [Seven ordered integrations](orders.md) bring the union to 53.
 
+The [sharp first-word theorem](minimal.md) gives a family whose
+first nonzero inserted integral requires exactly one current per loop.
+A matching decides every list of directions. An [independent calculation](../../../notes/reviews/2026-12-13-minimal-words.md)
+checks the signed numbers and tests a smaller set of placements.
+The [local obstruction](subsets.md) determines vanishing orders
+and accounts for all 25 zero frames among the 625 historical plane
+and twistor examples. The [second derivation](../../../notes/reviews/2026-12-13-subsets.md)
+strengthens the coefficient bound and transfers current minors.
+
 ## Why a small support forces a zero
 
 Use the [cycle conventions](../../../code/htk/CONVENTIONS.md).
