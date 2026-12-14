@@ -1973,6 +1973,43 @@ def verify_aligned():
             ]+[REV/("2026-12-13-aligned"+e) for e in (".md",".py",".json")]
 
 
+def verify_strict_primitive():
+    base=ROOT/"explore/sugra-11d-qme/curvature-coupling/third-order/constant-forms"
+    columns=read(base/"ward.json")
+    dims=read(base/"dimensions.json")["rows"]
+    review=read(REV/"2026-12-13-strict-primitive.json")
+    sizes=[31,1798,497,6940,585,2949,67,80]
+    require([v["dimensions"] for v in dims]==review["characters"]["dimensions"]
+            and [v["quotient"] for v in dims]==sizes==[v["rank"] for v in columns["rank_certificates"]],
+            "Differentiated primitive dimensions")
+    data=columns["positive_current_primitive"]
+    require([v["forms"] for v in data]==[1,3,5,7]
+            and sum(v["equations"] for v in data)==12762
+            and all(len(v["numerators"])==v["rank"]==sizes[v["vectors"]]
+                    and sum(map(bool,v["numerators"]))==v["nonzero"] for v in data),
+            "Strict primitive")
+    tests=review["evaluation"]
+    require(len(tests["ward_terms"])==20 and all(len(row)==7 and all(row)
+            and sum(row)%tests["ward_prime"]==0 for row in tests["ward_terms"]),
+            "Constant action")
+    old=read(base.parent/"result.json")["cycles"]
+    require(len(tests["cycles"])==2 and tests["cycles"][0]["terms_over_60"]==[-7680,11136]
+            and all(1008*sum(v["terms_over_60"])==v["normalized"]==w["third_order_value"]
+                    for v,w in zip(tests["cycles"],old)), "Strict primitive against both cycles")
+    a=read(base/"reverse.json")
+    t=a["6"]["three_systems"]
+    b=read(base/"detectors.json")
+    require([a[i]["rank"] for i in ("2","4","6")]==[32,1022,24083]
+            and t["joint_rank"]==885 and t["tests"]==64 and a["6"]["remaining_rank"]==1056
+            and [(r["two_forms"],r["terms"]) for r in b["probes"]]==[(3,120),(5,326)]
+            and b["curvature"]==tests["cycles"][0]["normalized"]==3483648,
+            "Reverse constant action and higher probes")
+    return [base.parent/"README.md",base/"README.md",base/"symbols.cpp",base/"ward.cpp"]+[
+        base/(stem+"."+ext) for stem in ("ward","reverse","detectors","dimensions")
+        for ext in ("py","json","md") if (stem,ext)!=("dimensions","md")]+[
+        REV/("2026-12-13-strict-primitive."+ext) for ext in ("py","cpp","json","md")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2032,6 +2069,7 @@ def assessment():
     evidence += verify_half_plane()
     evidence += verify_paired_rank()
     evidence += verify_aligned()
+    evidence += verify_strict_primitive()
     evidence += verify_third_paper()
     evidence += verify_half_plane_five()
     increments = {"B1": Fraction(1,4), "A1": Fraction(11,32), "A2": Fraction(3,4),

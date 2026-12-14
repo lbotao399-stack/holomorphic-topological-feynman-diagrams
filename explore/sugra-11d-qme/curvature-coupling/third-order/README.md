@@ -19,6 +19,15 @@ graph **if** the two physical coefficients are related by the
 [stated calibration](../walker/calibration.md). Neither the physical
 normalization nor any graph value is used to choose $K$.
 
+The [strict seven-input solution](constant-forms/ward.md) now fixes
+all four form counts in the differentiated field-strength complex.
+An [independent evaluation](../../../../notes/reviews/2026-12-13-strict-primitive.md)
+reproduces both cycles. For nonzero coupling the ten-input comparison
+on this locus reduces to [a single full intermediate sector](constant-forms/reverse.md)
+with three, five or seven forms. The [higher-count tests](constant-forms/detectors.md)
+give the same cancellation on selected linear combinations.
+They do not evaluate any of these entire sectors.
+
 The [weight-fifteen calculation](uniqueness/README.md) bounds
 the absolute degree-fifteen group in the field-strength complex
 between dimensions one and 36,774. A [rank calculation](uniqueness/relative12/README.md)

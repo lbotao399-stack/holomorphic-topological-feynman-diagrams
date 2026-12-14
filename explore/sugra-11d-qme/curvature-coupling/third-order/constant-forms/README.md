@@ -7,12 +7,14 @@ cochain $C$ here has sectors $C_w$ with $w=1,3,5,7,9$ two-forms.
 Assume $Q_g C=0$ and insertion into $C$ of any **constant** two-form
 vanishes as an integrated cochain.
 
-**The restriction to $C_1,C_3$ is injective on these cochains.**
-In particular the higher sectors of the physical two-loop graph are
-fixed by its one- and three-form-count symbols on the strict locus.
-This statement uses the full polarized symbols at those two counts.
-It gives no inference from equality on a single cycle, or from agreement
-of lower sectors only up to a boundary.
+For $g\ne0$, **any one of $C_3,C_5,C_7$ determines the entire
+ten-input cochain**. This page proves the implications
+$C_3\Rightarrow C_5\Rightarrow C_7\Rightarrow C_9$ even at zero
+coupling. The [reverse equations](reverse.md) give
+$C_7\Rightarrow C_5\Rightarrow C_3\Rightarrow C_1$ for nonzero
+coupling. Each implication concerns the complete polarized symbol.
+Equality on a single cycle, or equality only up to a boundary,
+does not meet that hypothesis.
 
 ## Application to the graph
 
@@ -27,12 +29,13 @@ The [strict differential and consistency](../../../collaboration/current_complex
 give closure of the sum on the branch with vanishing one-loop defect.
 The proof does not require individual graphs to be closed.
 
-On the other hand the construction of the [curvature bracket](../README.md)
-chooses the second-order primitive in the potential complex. To apply
-this result to a comparison including that bracket one must first
-construct an appropriate closed field-strength representative with
-constant insertions zero. The theorem imposes a condition on
-representatives. It does not establish uniqueness in absolute
+The [seven-input curvature primitive](ward.md) makes the mixed
+bracket $\{J,K\}$ a closed strict field-strength representative with
+the same insertion zeros. Thus equality of the full integrated symbols
+at **one chosen count among three, five and seven** would prove equality
+of the entire strict cochains. The [higher-form tests](detectors.md)
+give explicit cancellations at the calibrated coupling on one measured
+direction. The theorem does not establish uniqueness in absolute
 cohomology.
 
 ## Reduction to finite-dimensional tests
