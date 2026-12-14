@@ -103,6 +103,10 @@ also checks the exceptional directions and all 48 signs.
 The [two symmetric zigzags](z5_first.md) at 129 and 150 bring
 the first-current count to 101 of 410. An [independent integration](../../../notes/reviews/2026-12-13-z5-first.md)
 checks all fourteen new scalar integrals and the simultaneous rank tests.
+[Graphs 117 and 127](z5_general.md) bring the complete first tensors
+to 103 of 410. Together they realize five formal channels in every
+direction. The [independent check](../../../notes/reviews/2026-12-13-z5-general.md) includes
+the 28 scalar integrations and the joint splitting group.
 
 ## Several dipoles
 

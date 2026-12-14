@@ -4769,6 +4769,21 @@ def verify_signed_tail_boundary():
     return [b/(s+e) for s in ("split_boundary","tail_pfaffian","small_tail") for e in (".md",".py",".json")]+[b/"support.py",b/"split_tail.py"]
 
 
+def verify_two_zigzags():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    x=[read(b/f"current_{i}.json") for i in (117,127)]
+    y=read(REV/"2026-12-13-z5-general.json")
+    z=read(b/"z5_general.json")
+    require(all(t["rank"]==33 and t["automorphisms"]==1 and len(t["integrals"])==14
+            and len(t["currents"])==16 and all(len(row)==3 for row in t["currents"]) for t in x)
+            and [t["index"] for t in z]==[117,127] and [t["eight_sets"] for t in z]==[1387,1537]
+            and sum(t["chart"]["solves"] for t in y["graphs"])==20800
+            and y["directions"]["joint"]["always"][3]==511 and len(y["directions"]["primes"])==96
+            and len(z[1]["exceptional"]["polynomial"])==11, "Zigzag tensors and exceptional degree ten")
+    return [b/("current_"+str(i)+".json") for i in (117,127)]+[a/(n+e) for a,n in
+            ((b,"z5_general"),(REV,"2026-12-13-z5-general")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4971,6 +4986,7 @@ def assessment():
     evidence += verify_all_twistor_r1()
     evidence += verify_ring_pairing()
     evidence += verify_signed_tail_boundary()
+    evidence += verify_two_zigzags()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
