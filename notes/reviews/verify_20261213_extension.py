@@ -6871,6 +6871,28 @@ def verify_odd_ends():
     return [a/(v+e) for a,v in ((b,"ends"),(REV,n+"ends"),(REV,n+"cubature")) for e in (".md",".py",".json")]
 
 
+def verify_all_marked():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    n="2026-12-14-nonplanar"
+    u,p,a,x,y=[read(b/(v+".json")) for v in ("nonplanar_merge","primal_prices","marked_prices","loop_split","loop_seven")]
+    z=read(REV/(n+".json"))
+    require(set(u)==set(p["streams"])=={"0:0","0:6","0:8","2:0","2:2"}
+            and sum(len(i["placements"]) for i in u.values())==74
+            and sum(i["merged"]["rows"] for i in u.values())==40687618,"all nonplanar placements")
+    for k,f in u.items():
+        h=p["streams"][k]["stream"]
+        require(h["missed"]==0 and h["used"]==h["rows"]==f["merged"]["rows"]
+                and h["sha256"]==f["merged"]["sha256"],"nonplanar pricing")
+    j=a["0123"]
+    require(j["start"]=="1831/50" and [v[-1] for v in (j["value"],j["slope"],j["powers"][-1])]==z["marked_upper"]
+            and j["ranks"]["7"][1]==-2908973342 and z["edge8_lower"]==[47015590,84675],"marked sign at all ranks from seven")
+    require([x["other83_upper20"],x["other84_20"][1],x["other85_20"][1]]+
+            [x["phase"][k][1] for k in ("T20","sixth20","seventh20")]==z["loop_upper"]
+            and y["rank"]==[12343,10078,7807,5520,3187,1,1] and x["sixth_rank"][0]==1470,"separate signs and derivative tests")
+    return ([b/"primal_prices.hpp"]+[b/(v+e) for v in ("nonplanar_merge","primal_prices","marked_prices","loop_split","loop_seven")
+            for e in (".json",".py",".md")]+[REV/(n+e) for e in (".json",".py",".md")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7203,6 +7225,7 @@ def assessment():
     evidence += verify_four_finals()
     evidence += verify_21_graphs()
     evidence += verify_odd_ends()
+    evidence += verify_all_marked()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(3071,8192), "B6": Fraction(767,1024), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
