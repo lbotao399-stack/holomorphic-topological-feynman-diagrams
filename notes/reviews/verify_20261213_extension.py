@@ -2186,6 +2186,20 @@ def verify_five_paper():
             "latex-build.log")]+[REV/("2026-12-13-five-cubics"+e) for e in (".md",".py",".json")]
 
 
+def verify_single_ghost():
+    base=ROOT/"explore/taxonomy/10d-order-four/lower/single"
+    a=read(base/"result.json")
+    b=read(REV/"2026-12-13-lower-single.json")
+    require(a["parents"]==b["parents"]==50 and a["nonzero"]==b["active"]==32
+            and a["terms"]==b["terms"]==1435696 and b["controls"]==96
+            and a["total"]==b["total"]==["-319793767/5431878144000","4073/83825280","0"]
+            and Fraction(a["total"][0])+Fraction(a["total"][1])*
+            (sum(Fraction(1,r**3) for r in range(1,5))+Fraction(1,32))==Fraction(a["upper"])<0,
+            "Four-loop square on a single ghost")
+    return [base/f for f in ("README.md","compute.py","colour.py","result.json")]+[
+            REV/("2026-12-13-lower-single"+ext) for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2255,6 +2269,7 @@ def assessment():
     evidence += verify_transverse_probe()
     evidence += verify_four_inputs()
     evidence += verify_five_paper()
+    evidence += verify_single_ghost()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(3,8),
                   "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(15,64), "D1": Fraction(1,8), "D3": Fraction(1,4)}

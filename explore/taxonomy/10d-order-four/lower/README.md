@@ -91,6 +91,13 @@ Use the [joined-graph Stokes identity](../ward.md#faces-away-from-the-insertion)
 
 In particular **every coefficient on rational data of $(Q^2)_4$ of operator order at least two** lies in $\mathbb Q+\mathbb Q\zeta(3)$. The only additional case is order two, with three interaction cycles. After the Jacobi cancellation the inside and outside loop numbers are $1+3,2+2,3+1$. Each two-loop or one-loop integral is rational and a three-loop terminal can only be series-parallel or the tetrahedral wheel, by the minimum-degree bound. No product of two nonrational factors is needed. This argument does not address the one-input coefficient of the square. Nor does it assert any linear independence of real periods.
 
+## The square on one input
+
+The [separate calculation](single/README.md) treats a family on a single
+ghost at all jet lengths, with eleven output waves for every $N\ge7$.
+It evaluates the sum by a signed reduction to 50 parents.
+[Independent check](../../../../notes/reviews/2026-12-13-lower-single.md).
+
 ## Reproduction
 
 ~~~sh
