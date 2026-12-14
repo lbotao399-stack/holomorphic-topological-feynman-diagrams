@@ -6274,6 +6274,31 @@ def verify_bound97():
                     "mesh_extra.json","affinity_cuts.json","beta_merge.cpp","affinity.hpp","star_bl.hpp")]
 
 
+def verify_cubetensor():
+    b=ROOT/"explore/circuit-general/bulk3-angular/cube"
+    r=read(b/"currents/result.json")
+    x=r["tensor"]
+    y=read(REV/"2026-12-13-cube298-extra.json")
+    z=read(b/"currents/weighted.json")
+    h=read(b/"shears/shear.json")
+    require(x["index"]==298 and len(x["currents"])==16 and x["checks"]["signs"].count(1)==19
+            and r["pivot"]["pivots"]==y["crossed"]["steps"]==328574
+            and y["character_ranks"]==[15,14,16] and len(y["supports"]["pairs"])==60
+            and len(y["supports"]["six"])==36 and y["supports"]["padded"][:7]==[0]*6+[36],
+            "Cube first currents and minimal supports")
+    require(z["counts"]["terminal"]==600089 and h["factors"][0]["terms"]==113021
+            and h["counts"]==dict(negative=85824,positive=80482,terminal=166306,unit_46_or_56=42489),
+            "Mixed product shears on the cube")
+    require(read(REV/"2026-12-14-shear.json")==dict(terms=166306,high=42489,differences=30224,sha256=h["sha256"]),
+            "Cross-check the full cofactor integral by discrete differences")
+    d=read(REV/"2026-12-13-cube-gaussian.json")
+    require(d["tree"]==dict(primal=384,terms=36,sum=32,positive=34)
+            and d["transfer"]["distinct_shifts"]==319326 and d["transfer"]["four_permutations"]["terms"]==124100,
+            "Current across opposite edges by dual Gaussian contraction")
+    return [b/"currents"/n for n in ("README.md","assemble.py","both.py","elevated.py","result.json",
+            "signed.py","weighted.json","weighted.md","weighted.py")]+[b/"shears"/n for n in ("README.md","shear.py","shear.json")]+[REV/(n+e) for n in ("2026-12-13-cube-gaussian","2026-12-13-cube298-extra","2026-12-14-shear") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6565,6 +6590,7 @@ def assessment():
     evidence += verify_riesz_sign()
     evidence += verify_mixed_curves()
     evidence += verify_bound97()
+    evidence += verify_cubetensor()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
