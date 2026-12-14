@@ -402,3 +402,29 @@ archive="$(mktemp -d)"
 python3 -B scalar.py "$archive" 383
 python3 -B streamed.py "$archive/383.scalar.json" --archive "$archive" --placement 1 | cmp - 383.json
 ~~~
+
+## Graph 357
+
+For [357](357.json) take anchors $1,2,7$, spectator $4$ and
+linked pair $3,5$. The 293,028 scalar terms give sixteen spectator
+classes. The 12,936 fixed-level systems leave 12,665 coordinates at
+link power one. The single, pooled and promoted sweeps leave 25, 3
+and 0 respectively. Of 3,117,466 terminal contributions, 2,364,752
+are triangle products and 752,714 are paths. The paths reduce to
+510,196 endpoint coefficients. Both planes together have
+$16554+29332=45886$ rows with zero residual diagonal.
+There are no additional two-point terms.
+
+The [unit-frame](../README.md#current-and-orientation-conventions)
+period is
+$$
+-\frac{2727533649054178183}{19711199408947200000}
++\frac{1247742973047773}{1036994918400000}\zeta(3)
++\frac{7558703}{234710784000}\zeta(3)^2
++\frac{3894914313517}{3621252096000}\zeta(5)
+-\frac{438536707}{182476800}\zeta(7).
+$$
+The [independent integration](../../../../notes/reviews/2026-12-13-wagner-stream.md)
+puts $10^{28}$ times the result strictly between $-23632171555821648$
+and $-23632171555821647$. Replace 392 by 357 in the driver commands
+and compare with [357.json](357.json).

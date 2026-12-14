@@ -3,6 +3,7 @@
 [Calculation](../../explore/circuit-general/bulk3-angular/wagner/double.md) ·
 [Verifier](2026-12-13-wagner-stream.py) ·
 [Receipt for 354](2026-12-13-wagner-stream-354.json) ·
+[Receipt for 357](2026-12-13-wagner-stream-357.json) ·
 [Receipt for 368](2026-12-13-wagner-stream-368.json) ·
 [Receipt for 383](2026-12-13-wagner-stream-383.json) ·
 [Receipt for 392](2026-12-13-wagner-stream-392.json) ·
@@ -116,6 +117,7 @@ the signed bare period by $10^{28}$ using the
 | Graph | Scalar terms | Terminal rows | Path coefficients | Product plane | Path plane | Floor |
 |---|---:|---:|---:|---:|---:|---:|
 | [354](2026-12-13-wagner-stream-354.json) | 1,253,715 | 16,900,464 | 4,340,151 | 17,479 | 30,184 | −68955874431958346 |
+| [357](2026-12-13-wagner-stream-357.json) | 293,028 | 3,117,466 | 510,196 | 16,554 | 29,332 | −23632171555821648 |
 | [368](2026-12-13-wagner-stream-368.json) | 168,188 | 3,672,700 | 813,029 | 16,799 | 37,422 | −163805863010076216 |
 | [383](2026-12-13-wagner-stream-383.json) | 77,561 | 2,731,075 | 660,404 | 16,640 | 32,463 | −72348333381906084 |
 | [392](2026-12-13-wagner-stream-392.json) | 1,760,889 | 34,227,726 | 9,504,807 | 17,559 | 28,885 | −110140158454598979 |
@@ -133,6 +135,15 @@ product and endpoint Euler equations cancel negative orders
 $-4$ through $-1$ and $-5$ through $-1$, respectively. The five
 finite coefficients, including the two-point sum, agree with
 [the production value](../../explore/circuit-general/bulk3-angular/wagner/354.json).
+
+For 357 the two charts pass in 500 original determinant evaluations.
+The 293,028 inputs have minimum paired sum three and minimum
+strict margin one. I recovered all 510,196 path coefficients
+from 752,714 contributions. With 2,364,752 product terms these
+exhaust the stream. The real Euler equations cancel orders
+$-4$ through $-1$ on products and $-5$ through $-1$ on paths
+and give [the production value](../../explore/circuit-general/bulk3-angular/wagner/357.json)
+in all five channels.
 
 For 368 both charts pass with 500 original determinant evaluations.
 All 168,188 scalar terms have positive paired sum and the
