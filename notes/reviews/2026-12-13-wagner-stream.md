@@ -2,6 +2,7 @@
 
 [Calculation](../../explore/circuit-general/bulk3-angular/wagner/double.md) ·
 [Verifier](2026-12-13-wagner-stream.py) ·
+[Receipt for 354](2026-12-13-wagner-stream-354.json) ·
 [Receipt for 392](2026-12-13-wagner-stream-392.json) ·
 [Receipt for 398](2026-12-13-wagner-stream-398.json)
 
@@ -110,8 +111,20 @@ the signed bare period by $10^{28}$ using the
 
 | Graph | Scalar terms | Terminal rows | Path coefficients | Product plane | Path plane | Floor |
 |---|---:|---:|---:|---:|---:|---:|
+| [354](2026-12-13-wagner-stream-354.json) | 1,253,715 | 16,900,464 | 4,340,151 | 17,479 | 30,184 | −68955874431958346 |
 | [392](2026-12-13-wagner-stream-392.json) | 1,760,889 | 34,227,726 | 9,504,807 | 17,559 | 28,885 | −110140158454598979 |
 | [398](2026-12-13-wagner-stream-398.json) | 1,320,555 | 15,735,947 | 3,796,848 | 17,527 | 28,785 | 419700482742340967 |
+
+For 354 the two charts require 1,250 original determinant evaluations.
+Both the input and terminal strict-cut margins have minimum one.
+The terminal rows split into 10,510,804 triangle products, 6,384,631
+path contributions and 5,029 two-point products. The last sector
+gives 934 grouped products with 178 different factors. All 22
+compressed path buckets agree coefficient by coefficient. The
+product and endpoint Euler equations cancel negative orders
+$-4$ through $-1$ and $-5$ through $-1$, respectively. The five
+finite coefficients, including the two-point sum, agree with
+[the production value](../../explore/circuit-general/bulk3-angular/wagner/354.json).
 
 For 392 the two charts require 1,250 original determinant evaluations.
 The input and terminal strict-cut margins have minimum one.

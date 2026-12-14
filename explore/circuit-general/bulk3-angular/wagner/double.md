@@ -259,3 +259,27 @@ put its product with $10^{28}$ strictly between
 $-110140158454598979$ and $-110140158454598978$.
 Compare the final standard output of the driver commands above to
 [392.json](392.json).
+
+## Graph 354
+
+For [354](354.json) take anchors $1,2,7$, spectator $4$ and
+linked pair $3,5$. There are 1,253,715 scalar terms in eighteen
+spectator classes. The 248,841 fixed-level systems leave 61,692
+coordinates at link power one. The single, pooled and promoted
+steps leave 56, 3 and 0 respectively. The 16,900,464 terminal rows
+consist of 10,510,804 triangle products, 6,384,631 path contributions
+and 5,029 two-point products. Collecting gives 4,340,151 distinct
+endpoint coefficients. The two planes have $17479+30184=47663$
+rows with zero residual diagonal. Adding the direct sector in the
+[unit frame](../README.md#current-and-orientation-conventions) gives
+$$
+\frac{28374347152111567501}{118267196453683200000}
+-\frac{427870494722155183}{205324993843200000}\zeta(3)
++\frac{884783821}{12674382336000}\zeta(3)^2
+-\frac{121441567998089}{65182537728000}\zeta(5)
++\frac{4556877619}{1094860800}\zeta(7).
+$$
+The floor after multiplication by $10^{28}$ is $-68955874431958346$.
+The [independent integration](../../../../notes/reviews/2026-12-13-wagner-stream.md)
+checks each sector. Replace 392 by 354 in the driver commands above
+and compare the final output with [354.json](354.json).

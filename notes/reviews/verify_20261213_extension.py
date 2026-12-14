@@ -2022,6 +2022,7 @@ def verify_streamed_periods():
             and a["minus_two"]["rows"]==56767, "Signed radial moments")
     for index,n,endpoints,total,floor in (
             (392,1760889,9504807,34227726,-110140158454598979),
+            (354,1253715,4340151,16900464,-68955874431958346),
             (398,1320555,3796848,15735947,419700482742340967),):
         files.extend((base/f"{index}.json",REV/f"2026-12-13-wagner-stream-{index}.json"))
         p=read(files[-2])
