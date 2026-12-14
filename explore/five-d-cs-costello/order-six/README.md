@@ -4,6 +4,17 @@
 
 Of the 23 independent coordinates of the sixth-order bare plus decorated sum, [twenty are determined exactly](tensor/README.md). This includes every double trace, the full answer on commuting colours and the sign change on repeated real diagonal colours. The [odd-order reconstruction](tensor/even.md) determines the fifth-order marked sum by subtraction using the known cubic coefficients. The [independent sixth-order](../../../notes/reviews/2026-12-13-tensor.md) and [marked checks](../../../notes/reviews/2026-12-13-tensor-odd.md) include two modular rank witnesses, 500 marked ribbon placements and direct momentum interpolation.
 
+## Remaining three rank coefficients
+
+The [planar calculation](planar/README.md) fixes the odd leading coefficients from the even ones at every order. In particular
+$$
+k_7^{\rm top}-k_6^{\rm top} =
+\frac{50851}{40824000}-\frac{130727}{1114767360}\pi^2 .
+$$
+The [independent volume calculation](../../../notes/reviews/2026-12-13-planar-six.md) gives $|k_6^{\rm top}|<1/31$.
+
+A [paired choice of momenta](paired/README.md) gives 9,722 labels. The [double-trace relation](paired-extra/double.md) and known constant term allow a [simultaneous subtraction](paired-extra/shift.md). Before further integrations, the [reduced list](paired-extra/smaller.jsonl) uses 8,977 modes on 3,969 graphs, including six mixed modes. Of these, 8,931 enter the quadratic rank term, 8,201 the quartic and 69 the sextic. The [graphwise rank check](../../../notes/reviews/2026-12-13-paired.md) and [second optimality proof](paired-extra/optimum.md) address this fixed family of linear combinations. Neither rules out identities between integrated periods.
+
 ## Full series and finite-period status
 
 The [logarithmic series](logarithmic/README.md) includes all remaining terms with geometric truncation estimates. Its first level has been [independently evaluated](../../../notes/reviews/2026-12-13-logarithmic.md) on all **37,126 assignments on 4,024 graphs**, including all eight mixed assignments. All four first-level enclosures contain zero. The [constant rank coefficient](zero-rank/README.md) now follows exactly from a different choice of four inputs. It is $-1/720$ after removing the standard sixth-order tensor and scale. The outstanding sum in that channel is strictly positive. The $N^2,N^4,N^6$ channels remain open. The [independent check](../../../notes/reviews/2026-12-13-zero-rank.md) reconstructs all 178,128 color placements and the signed subtraction.

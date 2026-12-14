@@ -1904,6 +1904,49 @@ def verify_half_plane_five():
             REV/("2026-12-13-half-plane-five"+ext) for ext in (".md",".py",".json")]
 
 
+def verify_paired_rank():
+    base=ROOT/"explore/five-d-cs-costello/order-six"
+    panel=read(REV/"2026-12-13-planar-six.json")
+    phase=read(base/"planar/phase.json")
+    require(phase["ribbon_tests"]==panel["counts"]["planar_orientations"]==136
+            and phase["k7_minus_k6"]==["50851/40824000","-130727/1114767360"]
+            and len(panel["details"])==69 and panel["counts"]["mixed_rows"]==405
+            and Fraction(panel["sharpened"])==Fraction(354929,11059200) < Fraction(1,31),
+            "Planar odd orders and harmonic bound")
+    pairs=read(REV/"2026-12-13-paired.json")
+    solved=read(base/"paired/formula.json")
+    double=read(base/"paired-extra/double_lower.json")
+    proof=read(base/"paired-extra/shift.json")
+    best=read(base/"paired-extra/optimum.json")
+    require(solved["pending_constant_times_10_18"]==pairs["substitution"]["interval_10_18"]
+            ==[467118164862854,467118164862855] and pairs["rank"]["graphs"]==4024
+            and pairs["rank"]["modes"]==best["rows"]==9722
+            and pairs["substitution"]["after"]==9528 and pairs["four_loop"]["placements"]==5500
+            and pairs["four_loop"]["witnesses"]==double["checks"]["point_checks"]+solved["checks"]["point_checks"]==903
+            and double["checks"]["scalar_orbits"]+solved["checks"]["scalar_orbits"]==5105371,
+            "Antipodal momenta")
+    data=base/"paired-extra/smaller.jsonl"
+    lines=[json.loads(line) for line in data.read_text().splitlines()]
+    require(proof["smaller"]["sha256"]==digest(data) and len(lines)==8977
+            and len({(i,tuple(w)) for i,w,z in lines})==len(lines)
+            and len({i for i,w,z in lines})==3969
+            and [sum(j in dict(z) for _,_,z in lines) for j in (2,4,6)]==[8931,8201,69]
+            and [q["deleted"] for q in best["solutions"]]==[745,744,744,744]
+            and proof["optimum"]["contenders"][0][0]==best["rows"]-len(lines)==745,
+            "Joint rank subtraction")
+    return [base/"README.md"] + [
+        base/folder/(name+"."+ext) for folder,items in (
+            ("paired",("contacts","formula","independence","quadratic_all")),
+            ("paired-extra",("double_four","double_lower","shift","optimum")),
+            ("planar",("phase","detector","squares","obstruction","volume")))
+        for name in items for ext in ("py","jsonl" if name in ("double_four","quadratic_all") else "json")
+    ] + [base/f for f in ("paired/README.md","paired/pending.jsonl","paired/short.jsonl",
+        "paired-extra/double.md","paired-extra/optimum.md","paired-extra/shift.md",
+        "paired-extra/smaller.jsonl","planar/README.md")]+[
+        REV/("2026-12-13-"+n+"."+t) for n in ("paired","planar-six") for t in ("py","json","md")
+    ]+[REV/"2026-12-13-paired.cpp"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1961,6 +2004,7 @@ def assessment():
     evidence += verify_punctured_annulus()
     evidence += verify_horizontal()
     evidence += verify_half_plane()
+    evidence += verify_paired_rank()
     evidence += verify_third_paper()
     evidence += verify_half_plane_five()
     increments = {"B1": Fraction(1,4), "A1": Fraction(11,32), "A2": Fraction(3,4),
