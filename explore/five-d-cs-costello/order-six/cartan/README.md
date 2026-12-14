@@ -450,4 +450,9 @@ power despite its positive two-angle part, with an
 [independent interval certificate](../../../../notes/reviews/2026-12-13-signed5.md).
 The [moving pole on 61](bridge_twelve.md) and
 [fixed cubic on 62](doubled_twelve.md) give two remaining ratios
-for four further sums. The integrated coefficients remain open.
+for four further sums. At fixed exterior lengths the [three rank powers](full5.md)
+on core one are all negative. The [exterior branches](branch5.md)
+also certify rank two on cores zero and two. On zero the
+[remaining moving poles](move0.md) require systems of ranks at
+most 34 for the fourteen exterior marks.
+The integrated coefficients remain open.

@@ -4117,6 +4117,20 @@ def verify_two_bridges():
     return [b/(n+e) for n in ("bridge_twelve","doubled_twelve") for e in (".md",".py",".json")]
 
 
+def verify_cubebranches():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y,z=(read(b/(k+".json")) for k in ("full5","branch5","move0"))
+    require(len(x["weights"])==17 and int(x["scale"])==10**40 and
+            [a for a,c in x["with_pi"]]==[-153789632472657762813517801,-10251118642310449960570129,-1160041928253770665645437]
+            and all(c==a+1<0 for a,c in x["with_pi"]) and x["cross"]==[268143485777292907423110,268143485777292907423111],
+            "Cube branch rank and negative values in three powers at fixed exterior lengths")
+    require([y[g]["determinant_sign"] for g in ("0","2")]==[1,-1] and
+            sum(len(v["weights"]) for v in y.values())==7, "Exterior branches 0 and 2")
+    require(z["systems"]["rank_bounds"]==[17,34,33] and sum(z["marks"].values())==14
+            and z["positive"]["full"]=="4*pi**3/45","Exterior poles of core zero")
+    return [b/(k+e) for k in ("full5","move0","branch5") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4284,6 +4298,7 @@ def assessment():
     evidence += verify_current_descent()
     evidence += verify_twistor_wheels()
     evidence += verify_two_bridges()
+    evidence += verify_cubebranches()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
