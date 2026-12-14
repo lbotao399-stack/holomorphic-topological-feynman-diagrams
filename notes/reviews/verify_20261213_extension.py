@@ -2567,6 +2567,16 @@ def verify_triangle_envelope():
             "envelope.json")] + [REV/("2026-12-13-envelope"+e) for e in (".md",".py",".json")]
 
 
+def verify_normal_brackets():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    x=read(b/"translations.json")
+    a=x["translations"]
+    require(x["central"]["brackets"] == 168**2 and a["adjacent_exchanges"] == 1086
+            and a["matrix_tests"] == 54 and a["raw_quartic"] == 24
+            and a["shuffles_changing_trace"] == 156, "Normal graviton brackets")
+    return [b/("translations"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2652,6 +2662,7 @@ def assessment():
     evidence += verify_current195()
     evidence += verify_uniform_lifts()
     evidence += verify_triangle_envelope()
+    evidence += verify_normal_brackets()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}

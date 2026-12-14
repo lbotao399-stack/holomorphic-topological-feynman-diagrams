@@ -15,6 +15,8 @@ The [protected flavour calculation](protected.md) compares the
 regular symmetry action with the brane. The [higher pairs](higher.md)
 test the full equivariant class. The [Laurent operators](fourier.md)
 recover the chiral action using an external operator at every degree.
+The [normal single-graviton algebra](translations.md) computes every
+secondary bracket in this sector at finite unitary rank.
 The [order of a marked product](../../../../notes/reviews/2026-12-13-graviton-order.md)
 is sharp for every number of factors.
 
