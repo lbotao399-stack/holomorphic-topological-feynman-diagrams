@@ -1,0 +1,240 @@
+== C0028 D2n4-6 H=1 T=1 n=4 N=9 class=(1, 4, 'scalar-periods') route=exact scalar periods wall=0.67 s (review_scan 1.25 s) match=False
+   sp_reduce (plan + reconstruct)                          0.000 s    0.1%
+     of which determinants                                 0.000 s    0.1%
+     of which identity checks                              0.000 s    0.0%
+   BulkPolynomial (dets, U-division, identities)           0.556 s   83.3%
+   numerator terms                                         523
+   check_at (control at one t)                             0.012 s    1.7%
+   _scalar_components (chain Beta collapse, Fraction)      0.014 s    2.1%
+   period worker start (subprocess + imports)              0.004 s    0.5%
+   period worker integrate (lookup)                        0.075 s   11.3%
+   |         1    0.484    0.484    0.555    0.555 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py:297(_build_density)
+   |         2    0.075    0.037    0.075    0.037 {method 'control' of 'select.kqueue' objects}
+   |        16    0.038    0.002    0.038    0.002 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py:179(_product)
+   |         5    0.025    0.005    0.025    0.005 {built-in method builtins.divmod}
+   |         1    0.003    0.003    0.014    0.014 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/bulk_kernels.py:132(_scalar_components)
+   |      9525    0.003    0.000    0.004    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:203(__new__)
+   |      7784    0.003    0.000    0.005    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:792(_mul)
+   |         1    0.003    0.003    0.003    0.003 {built-in method _posixsubprocess.fork_exec}
+== C0265 D3n4-14 H=2 T=1 n=4 N=13 class=(1, 4, 'scalar-periods') route=exact scalar periods wall=16.61 s (review_scan 31.82 s) match=False
+   sp_reduce (plan + reconstruct)                          0.001 s    0.0%
+     of which determinants                                 20.528 s  123.6%
+     of which identity checks                              0.001 s    0.0%
+   BulkPolynomial (dets, U-division, identities)           15.520 s   93.5%
+   numerator terms                                         21435
+   check_at (control at one t)                             0.096 s    0.6%
+   _scalar_components (chain Beta collapse, Fraction)      0.738 s    4.4%
+   period worker start (subprocess + imports)              0.005 s    0.0%
+   period worker integrate (lookup)                        0.243 s    1.5%
+   |   337/169   11.236    0.033   12.687    0.075 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py:185(determinant)
+   |     34365    1.586    0.000    1.586    0.000 {built-in method builtins.divmod}
+   |       169    0.914    0.005   14.192    0.084 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/explore/nonSP/verify/k4_periods/current_minor.py:79(numerator)
+   |         1    0.776    0.776   15.516   15.516 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py:368(_build_from_linear_minor)
+   |         2    0.241    0.121    0.241    0.121 {method 'control' of 'select.kqueue' objects}
+   |    403399    0.230    0.000    0.543    0.000 {built-in method builtins.sum}
+   |    395214    0.163    0.000    0.245    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:203(__new__)
+   |         1    0.161    0.161    0.738    0.738 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/bulk_kernels.py:132(_scalar_components)
+== C0273 D3n4-70 H=2 T=1 n=4 N=13 class=(1, 4, 'scalar-periods') route=exact scalar periods wall=92.54 s (review_scan 116.29 s) match=False
+   sp_reduce (plan + reconstruct)                          0.001 s    0.0%
+     of which determinants                                 180.876 s  195.5%
+     of which identity checks                              0.001 s    0.0%
+   BulkPolynomial (dets, U-division, identities)           92.350 s   99.8%
+   numerator terms                                         192
+   check_at (control at one t)                             0.090 s    0.1%
+   _scalar_components (chain Beta collapse, Fraction)      0.007 s    0.0%
+   period worker start (subprocess + imports)              0.010 s    0.0%
+   period worker integrate (lookup)                        0.078 s    0.1%
+   |   338/169   71.275    0.211   90.760    0.537 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py:185(determinant)
+   |     84964   19.331    0.000   19.331    0.000 {built-in method builtins.divmod}
+   |       169    0.439    0.003   91.789    0.543 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/explore/nonSP/verify/k4_periods/current_minor.py:79(numerator)
+   |         1    0.335    0.335   92.346   92.346 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py:368(_build_from_linear_minor)
+   |    202122    0.195    0.000    0.501    0.000 {built-in method builtins.sum}
+   |   1054560    0.114    0.000    0.171    0.000 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/explore/nonSP/verify/k4_periods/current_minor.py:142(<genexpr>)
+   |         2    0.078    0.039    0.078    0.039 {method 'control' of 'select.kqueue' objects}
+   |    532350    0.074    0.000    0.074    0.000 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/explore/nonSP/verify/k4_periods/current_minor.py:148(<genexpr>)
+== C0477 D5n3-56 H=5 T=0 n=3 N=16 class=(0, 3, 'scalar-periods') route=exact scalar periods wall=0.90 s (review_scan 0.90 s) match=True
+   sp_reduce (plan + reconstruct)                          0.003 s    0.3%
+     of which determinants                                 0.193 s   21.6%
+     of which identity checks                              0.002 s    0.2%
+   BulkPolynomial (dets, U-division, identities)           0.292 s   32.6%
+   numerator terms                                         14740
+   check_at (control at one t)                             0.087 s    9.7%
+   _scalar_components (chain Beta collapse, Fraction)      0.428 s   47.7%
+   period worker start (subprocess + imports)              0.005 s    0.6%
+   period worker integrate (lookup)                        0.079 s    8.9%
+   |        11    0.193    0.018    0.193    0.018 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/subject/fast/profile_old.py:34(determinant)
+   |         1    0.091    0.091    0.428    0.428 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/bulk_kernels.py:132(_scalar_components)
+   |         2    0.079    0.039    0.079    0.039 {method 'control' of 'select.kqueue' objects}
+   |    179917    0.062    0.000    0.084    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:203(__new__)
+   |    143873    0.054    0.000    0.105    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:792(_mul)
+   |    179648    0.043    0.000    0.195    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:663(forward)
+   |    198492    0.034    0.000    0.046    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:334(_from_coprime_ints)
+   |    324280    0.034    0.000    0.044    0.000 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/bulk_kernels.py:144(<genexpr>)
+== C0664 D6n3-11 H=6 T=0 n=3 N=19 class=(0, 3, 'scalar-periods') route=exact scalar periods wall=4.29 s (review_scan 4.25 s) match=True
+   sp_reduce (plan + reconstruct)                          0.005 s    0.1%
+     of which determinants                                 1.306 s   30.4%
+     of which identity checks                              0.005 s    0.1%
+   BulkPolynomial (dets, U-division, identities)           1.778 s   41.4%
+   numerator terms                                         73161
+   check_at (control at one t)                             0.195 s    4.6%
+   _scalar_components (chain Beta collapse, Fraction)      2.169 s   50.6%
+   period worker start (subprocess + imports)              0.011 s    0.3%
+   period worker integrate (lookup)                        0.129 s    3.0%
+   |        11    1.304    0.119    1.304    0.119 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/subject/fast/profile_old.py:34(determinant)
+   |         1    0.453    0.453    2.169    2.169 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/bulk_kernels.py:132(_scalar_components)
+   |    832391    0.286    0.000    0.376    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:203(__new__)
+   |    633584    0.229    0.000    0.447    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:792(_mul)
+   |   1829025    0.188    0.000    0.246    0.000 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/bulk_kernels.py:144(<genexpr>)
+   |    746463    0.179    0.000    0.799    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:663(forward)
+   |    513240    0.158    0.000    0.296    0.000 {built-in method builtins.sum}
+   |    438966    0.158    0.000    0.403    0.000 {built-in method math.prod}
+== C0775 D6n3-122 H=6 T=0 n=3 N=19 class=(0, 3, 'scalar-periods') route=exact scalar periods wall=6.04 s (review_scan 5.87 s) match=True
+   sp_reduce (plan + reconstruct)                          0.005 s    0.1%
+     of which determinants                                 1.237 s   20.5%
+     of which identity checks                              0.005 s    0.1%
+   BulkPolynomial (dets, U-division, identities)           2.033 s   33.6%
+   numerator terms                                         125280
+   check_at (control at one t)                             0.218 s    3.6%
+   _scalar_components (chain Beta collapse, Fraction)      3.654 s   60.5%
+   period worker start (subprocess + imports)              0.013 s    0.2%
+   period worker integrate (lookup)                        0.117 s    1.9%
+   |        11    1.234    0.112    1.235    0.112 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/subject/fast/profile_old.py:34(determinant)
+   |         1    0.770    0.770    3.654    3.654 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/bulk_kernels.py:132(_scalar_components)
+   |   1405700    0.471    0.000    0.616    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:203(__new__)
+   |   1050702    0.374    0.000    0.726    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:792(_mul)
+   |   3132000    0.318    0.000    0.414    0.000 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/bulk_kernels.py:144(<genexpr>)
+   |   1215998    0.287    0.000    1.278    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:663(forward)
+   |    878073    0.262    0.000    0.479    0.000 {built-in method builtins.sum}
+   |    751680    0.261    0.000    0.675    0.000 {built-in method math.prod}
+== C0012 D2n4-3 H=2 T=0 n=4 N=9 class=(0, 4, 'scalar-periods') route=exact scalar periods wall=1.28 s (review_scan 2.10 s) match=True
+   sp_reduce (plan + reconstruct)                          0.000 s    0.0%
+     of which determinants                                 0.785 s   61.4%
+     of which identity checks                              0.000 s    0.0%
+   BulkPolynomial (dets, U-division, identities)           0.822 s   64.2%
+   numerator terms                                         5667
+   check_at (control at one t)                             0.014 s    1.1%
+   _scalar_components (chain Beta collapse, Fraction)      0.163 s   12.7%
+   period worker start (subprocess + imports)              0.008 s    0.6%
+   period worker integrate (lookup)                        0.269 s   21.1%
+   |         1    0.558    0.558    0.785    0.785 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py:185(determinant)
+   |         2    0.231    0.115    0.231    0.115 {method 'control' of 'select.kqueue' objects}
+   |      1016    0.228    0.000    0.228    0.000 {built-in method builtins.divmod}
+   |         1    0.037    0.037    0.163    0.163 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/bulk_kernels.py:132(_scalar_components)
+   |         1    0.037    0.037    0.037    0.037 {method 'write' of '_io.TextIOWrapper' objects}
+   |     79212    0.026    0.000    0.035    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:203(__new__)
+   |     60813    0.020    0.000    0.039    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:792(_mul)
+   |     69678    0.015    0.000    0.065    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:663(forward)
+== C0254 D3n4-217 H=3 T=0 n=4 N=13 class=(0, 4, 'scalar-periods') route=exact scalar periods wall=16.87 s (review_scan 15.65 s) match=True
+   sp_reduce (plan + reconstruct)                          0.001 s    0.0%
+     of which determinants                                 5.458 s   32.4%
+     of which identity checks                              0.001 s    0.0%
+   BulkPolynomial (dets, U-division, identities)           5.057 s   30.0%
+   numerator terms                                         351837
+   check_at (control at one t)                             0.101 s    0.6%
+   _scalar_components (chain Beta collapse, Fraction)      11.229 s   66.6%
+   period worker start (subprocess + imports)              0.009 s    0.1%
+   period worker integrate (lookup)                        0.465 s    2.8%
+   |         1    2.450    2.450   11.229   11.229 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/bulk_kernels.py:132(_scalar_components)
+   |       2/1    2.069    1.035    2.740    2.740 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py:185(determinant)
+   |   4586714    1.560    0.000    2.030    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:203(__new__)
+   |   3529924    1.241    0.000    2.402    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:792(_mul)
+   |       507    1.040    0.002    1.040    0.002 {built-in method builtins.divmod}
+   |   3890433    0.899    0.000    3.953    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:663(forward)
+   |   2814696    0.727    0.000    1.622    0.000 {built-in method math.prod}
+   |   4244456    0.724    0.000    0.980    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:334(_from_coprime_ints)
+== C0011 D2n4-2 H=2 T=0 n=4 N=9 class=(0, 4, 'scalar-periods') route=exact scalar periods wall=14.83 s (review_scan 27.13 s) match=True
+   sp_reduce (plan + reconstruct)                          0.000 s    0.0%
+     of which determinants                                 13.120 s   88.5%
+     of which identity checks                              0.000 s    0.0%
+   BulkPolynomial (dets, U-division, identities)           13.230 s   89.2%
+   numerator terms                                         16480
+   check_at (control at one t)                             0.017 s    0.1%
+   _scalar_components (chain Beta collapse, Fraction)      0.536 s    3.6%
+   period worker start (subprocess + imports)              0.009 s    0.1%
+   period worker integrate (lookup)                        1.036 s    7.0%
+   |         1    9.537    9.537   13.116   13.116 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/topological_polynomial.py:185(determinant)
+   |      1016    3.596    0.004    3.596    0.004 {built-in method builtins.divmod}
+   |         2    0.992    0.496    0.992    0.496 {method 'control' of 'select.kqueue' objects}
+   |         1    0.125    0.125    0.536    0.536 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/bulk_kernels.py:132(_scalar_components)
+   |    236259    0.080    0.000    0.106    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:203(__new__)
+   |    185911    0.062    0.000    0.120    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:792(_mul)
+   |    206158    0.046    0.000    0.195    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:663(forward)
+   |    223358    0.037    0.000    0.050    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:334(_from_coprime_ints)
+== C0325 D3n4-179 H=2 T=1 n=4 N=13 class=(1, 4, 'series-parallel') route=series-parallel wall=0.37 s (review_scan 0.32 s) match=True
+   sp_reduce (plan + reconstruct)                          0.006 s    1.8%
+     of which SP selfcheck                                 0.145 s   39.6%
+   SP density (local dets / rho, + selfcheck)              0.359 s   97.6%
+   SP Dirichlet integration                                0.002 s    0.4%
+   |    118254    0.034    0.000    0.070    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:760(_add)
+   |    164526    0.033    0.000    0.144    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:663(forward)
+   |    195896    0.031    0.000    0.043    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:334(_from_coprime_ints)
+   |       222    0.020    0.000    0.107    0.000 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/linalg.py:143(wedge)
+   |      8211    0.020    0.000    0.020    0.000 {built-in method builtins.max}
+   |    227543    0.018    0.000    0.018    0.000 {built-in method math.gcd}
+   |      7627    0.018    0.000    0.034    0.000 /Users/libotao/MinerU/.venv/lib/python3.13/site-packages/sympy/polys/rings.py:1121(__mul__)
+   |     32375    0.013    0.000    0.027    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:792(_mul)
+== C0317 D3n4-170 H=2 T=1 n=4 N=13 class=(1, 4, 'series-parallel') route=series-parallel wall=1.91 s (review_scan 2.35 s) match=True
+   sp_reduce (plan + reconstruct)                          0.005 s    0.3%
+     of which SP selfcheck                                 0.173 s    9.1%
+   SP density (local dets / rho, + selfcheck)              1.897 s   99.5%
+   SP Dirichlet integration                                0.003 s    0.2%
+   |     43486    0.826    0.000    0.826    0.000 {built-in method builtins.max}
+   |     10380    0.289    0.000    0.490    0.000 /Users/libotao/MinerU/.venv/lib/python3.13/site-packages/sympy/polys/rings.py:1121(__mul__)
+   |    801987    0.103    0.000    0.103    0.000 <string>:1(monomial_mul)
+   |    999864    0.083    0.000    0.083    0.000 {method 'get' of 'dict' objects}
+   |    286800    0.047    0.000    0.064    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:334(_from_coprime_ints)
+   |    164533    0.047    0.000    0.097    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:760(_add)
+   |    220483    0.044    0.000    0.193    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:663(forward)
+   |      3045    0.037    0.000    0.037    0.000 /Users/libotao/MinerU/.venv/lib/python3.13/site-packages/sympy/polys/rings.py:696(strip_zero)
+== C0333 D3n4-225 H=2 T=1 n=4 N=13 class=(1, 4, 'series-parallel') route=series-parallel wall=3.49 s (review_scan 4.94 s) match=True
+   sp_reduce (plan + reconstruct)                          0.005 s    0.1%
+     of which SP selfcheck                                 0.155 s    4.4%
+   SP density (local dets / rho, + selfcheck)              3.479 s   99.7%
+   SP Dirichlet integration                                0.004 s    0.1%
+   |     62170    1.845    0.000    1.845    0.000 {built-in method builtins.max}
+   |     10580    0.484    0.000    0.853    0.000 /Users/libotao/MinerU/.venv/lib/python3.13/site-packages/sympy/polys/rings.py:1121(__mul__)
+   |   1507811    0.188    0.000    0.188    0.000 <string>:1(monomial_mul)
+   |   1770884    0.164    0.000    0.164    0.000 {method 'get' of 'dict' objects}
+   |         6    0.083    0.014    0.105    0.017 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/spred.py:162(_poly_det)
+   |      3304    0.054    0.000    0.055    0.000 /Users/libotao/MinerU/.venv/lib/python3.13/site-packages/sympy/polys/rings.py:696(strip_zero)
+   |    307896    0.052    0.000    0.070    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:334(_from_coprime_ints)
+   |    171692    0.048    0.000    0.099    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:760(_add)
+== C0471 D5n3-50 H=5 T=0 n=3 N=16 class=(0, 3, 'series-parallel') route=series-parallel wall=0.13 s (review_scan 0.08 s) match=True
+   sp_reduce (plan + reconstruct)                          0.009 s    6.9%
+     of which SP selfcheck                                 0.071 s   54.8%
+   SP density (local dets / rho, + selfcheck)              0.113 s   87.8%
+   SP Dirichlet integration                                0.006 s    4.7%
+   |      2423    0.011    0.000    0.023    0.000 /Users/libotao/MinerU/.venv/lib/python3.13/site-packages/sympy/polys/rings.py:1121(__mul__)
+   |     48855    0.011    0.000    0.048    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:663(forward)
+   |     60890    0.010    0.000    0.013    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:334(_from_coprime_ints)
+   |     26624    0.010    0.000    0.019    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:792(_mul)
+   |     97154    0.006    0.000    0.006    0.000 {built-in method math.gcd}
+   |       652    0.005    0.000    0.035    0.000 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/spred.py:150(_evalp)
+   |     14854    0.005    0.000    0.009    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:203(__new__)
+   |     80708    0.005    0.000    0.008    0.000 {built-in method builtins.isinstance}
+== C0507 D5n3-86 H=5 T=0 n=3 N=16 class=(0, 3, 'series-parallel') route=series-parallel wall=0.15 s (review_scan 0.21 s) match=True
+   sp_reduce (plan + reconstruct)                          0.008 s    5.4%
+     of which SP selfcheck                                 0.076 s   51.4%
+   SP density (local dets / rho, + selfcheck)              0.130 s   87.8%
+   SP Dirichlet integration                                0.009 s    6.3%
+   |      2400    0.017    0.000    0.034    0.000 /Users/libotao/MinerU/.venv/lib/python3.13/site-packages/sympy/polys/rings.py:1121(__mul__)
+   |     51734    0.011    0.000    0.051    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:663(forward)
+   |     28577    0.011    0.000    0.020    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:792(_mul)
+   |     65417    0.011    0.000    0.015    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:334(_from_coprime_ints)
+   |     47260    0.008    0.000    0.008    0.000 <string>:1(monomial_mul)
+   |     74421    0.007    0.000    0.007    0.000 {method 'get' of 'dict' objects}
+   |       652    0.006    0.000    0.041    0.000 /Users/libotao/claude_work/holomorphic-topological-feynman-diagrams/code/htk/spred.py:150(_evalp)
+   |    103789    0.006    0.000    0.006    0.000 {built-in method math.gcd}
+== C0797 D6n3-144 H=6 T=0 n=3 N=19 class=(0, 3, 'series-parallel') route=series-parallel wall=0.29 s (review_scan 0.36 s) match=True
+   sp_reduce (plan + reconstruct)                          0.013 s    4.3%
+     of which SP selfcheck                                 0.110 s   37.5%
+   SP density (local dets / rho, + selfcheck)              0.255 s   86.7%
+   SP Dirichlet integration                                0.025 s    8.7%
+   |      4073    0.056    0.000    0.104    0.000 /Users/libotao/MinerU/.venv/lib/python3.13/site-packages/sympy/polys/rings.py:1121(__mul__)
+   |    148866    0.025    0.000    0.025    0.000 <string>:1(monomial_mul)
+   |    226747    0.022    0.000    0.022    0.000 {method 'get' of 'dict' objects}
+   |     79237    0.017    0.000    0.079    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:663(forward)
+   |     97825    0.016    0.000    0.022    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:334(_from_coprime_ints)
+   |     42957    0.016    0.000    0.031    0.000 /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/fractions.py:792(_mul)
+   |      4346    0.014    0.000    0.025    0.000 /Users/libotao/MinerU/.venv/lib/python3.13/site-packages/sympy/polys/rings.py:965(__add__)
+   |    157505    0.010    0.000    0.010    0.000 {built-in method math.gcd}

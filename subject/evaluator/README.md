@@ -333,6 +333,10 @@ Review scan (this evaluator, `review_scan.py`, default arguments): every `values
 | `half-space-images` | $\sum_{a\in\partial}2^N+\#\{a\notin\partial\}$ sign patterns, each one exact elimination and the Wick expansion of $m_a=N-|V^a_b|$ rows | `sign_patterns`, `eliminations`, `m` | 3 cases: `sign_patterns`; form degree $=\sum_am_a$ |
 | `defect-*` | closed forms; measured | — | route |
 
+### 6.2 Fast exact route (`subject/fast`)
+
+`fast.evaluate_fast(edges, H, T, lam)` ([FAST.md](../fast/FAST.md)): word $=\emptyset$, $n\ge1$; same exact values on the 1039 computed entries $n\le4$ (replayed 1039/1039, $\Sigma$ 573 s against 3789 s, $6.6\times$; $(T,n,H)=(1,4,2)$ K4 with $k=2$: $186$–$295\times$ per entry); $n=5$: 99/99 stored values.
+
 ## 7. Tests
 
 `tests.py` (seed 20261214); `tests.log` (pre-review evaluator): 152 tests, 152 PASS, 0 FAIL, 826.8 s wall, peak RSS 938 MB (load average 70–170 on 14 cores during the run). `tests_review.log` (this evaluator, 3 guarded jobs `--rss 2000 --wall 1200`): 234 tests, 234 PASS, 0 FAIL (closed, atlas, $T=1$: 92, 188 s, 749 MB; $\kappa$, $T\ge2$, defects, series, errors: 60, 353 s, 1315 MB; review: 82, 174 s, 1032 MB). `tests_c1.log` (this evaluator with §3 `sparsity-zero`, §4b, §6.1; 3 concurrent guarded jobs `--rss 2000 --wall 1200`): 341 tests, 341 PASS, 0 FAIL (closed, atlas, $T=1$: 92, 117 s, 808 MB; $\kappa$, $T\ge2$, defects, series, errors: 60, 254 s, 1271 MB; review, c1: 189, 165 s, 976 MB). Changed expectations (inputs kept): errors banana$_3$ $(2,0)$ and review rejections dbl at $(3,0)$, $(2,1)$, $(1,2)$: `UnsupportedCase` → exact $0$ by `sparsity-zero`; at $(2,1)$, $(1,2)$ also $\kappa\ne0$ → `UnsupportedCase` (unchanged).
