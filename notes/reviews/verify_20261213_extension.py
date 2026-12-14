@@ -2831,10 +2831,10 @@ def verify_second_paper():
     directory = base/"verification"
     layout = read(directory/"render-check.json")
     build = read(directory/"build.json")
-    pin = "068531f98672ff3d9a8235421db5c204e925d120"
+    pin = "0700db4b800cb6e9a1613e00f5eab7662e706784"
     paths = [directory/f for f in ("check_render.py","build.json","render-check.json")]
     urls = set()
-    for name,pages,internal,cross,words in (("main",49,440,23,27901),("supplement",25,83,43,15788)):
+    for name,pages,internal,cross,words in (("main",49,441,24,28051),("supplement",27,89,48,16915)):
         data = layout[name]
         pdf = base/(name+".pdf")
         paths += [pdf,base/(name+".bbl")]
@@ -2846,7 +2846,7 @@ def verify_second_paper():
                 and not any(v for k,v in build[name].items() if k!="pages"), "Paper II layout")
         urls.update(data["github_targets"])
     files = {u.split("/blob/"+pin+"/")[1].split("#")[0] for u in urls if "/blob/"+pin+"/" in u}
-    require(len(urls)==82 and len(files)==80 and all((ROOT/f).is_file() for f in files)
+    require(len(urls)==85 and len(files)==83 and all((ROOT/f).is_file() for f in files)
             and pin in (base/"main.tex").read_text(), "Paper II repository references")
     for f,inputs in (("sec3_three",("sec3_charge","sec3_signs","sec3_derivatives",
                                     "sec3_exceptions","sec3_allspin","sec3_cycle")),

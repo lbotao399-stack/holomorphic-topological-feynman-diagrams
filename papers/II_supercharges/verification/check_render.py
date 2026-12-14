@@ -9,7 +9,7 @@ import fitz
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 REPO = BASE.parents[1]
-PIN = '068531f98672ff3d9a8235421db5c204e925d120'
+PIN = '0700db4b800cb6e9a1613e00f5eab7662e706784'
 PREFIX = 'https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/'
 
 

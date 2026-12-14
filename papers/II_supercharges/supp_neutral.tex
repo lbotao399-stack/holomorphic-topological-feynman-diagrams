@@ -778,3 +778,155 @@ and has no outgoing target. Finally the Euler characteristics
 are $-16,-48$ respectively. Together with
 Theorem~\ref{supp:thm-neutral} these give $46,82$ in degree three.
 \end{proof}
+
+\subsection{First discrepancy of total dimensions}\label{supp:neutral-eleven}
+
+\begin{theorem}\label{supp:thm-neutral-eleven}
+Under the assumptions of Theorem~\ref{supp:thm-neutral}, the
+complete relative polynomials at spin eleven are
+\[
+ \begin{aligned}
+ P(E_\infty)&=3x+42x^2+127x^3+2x^4,\\
+ P_k&=3x+42x^2+128x^3+3x^4.
+ \end{aligned}
+\]
+A fourth-order map from count five to count one has rank one.
+\end{theorem}
+
+\begin{proof}
+\textbf{Removing derivatives.}
+At spin eleven take the quotient by total derivatives from spin
+ten. In each monomial choose the letter type of least positive
+multiplicity, breaking ties in alphabetic order. Differentiation
+gives a leading term raising the largest index of that type.
+Its coefficient is the multiplicity at this index for an even
+letter and one for an odd letter. All other terms have smaller
+largest index in that type, and lowering the leading index
+recovers the input. Discard these distinct leading terms,
+straightening by the same triangular equations. All operators
+descend, since the spoke currents sum to the emitted momentum.
+For the two classical differentials the quotient computes the
+new classes above spin ten. Indeed the lowering argument in
+the proof of Theorem~\ref{supp:thm-neutral} gives injectivity
+of $\partial$ on positive-spin classical cohomology. The long
+exact sequence for this quotient therefore gives the quotient
+of classical cohomology by derivatives, including on the matter
+complex by Corollary~\ref{cor:3d-charge-level}. We use no
+commutation of the higher operators with lowering.
+
+\medskip\noindent
+\textbf{Rank computation.}
+Scale to $(1,z)$ as before. Use the signed jets of
+\eqref{eq:3d-Q0}, the marked fan and Wick signs of
+Section~\ref{sec:3d-exceptions}, and the complete cycle sum from
+Theorem~\ref{thm:3d-cycle}, including marks of total order three.
+The \ghkey{charge-level-eleven}{jet computation} checks the
+coefficients of the square through order four on the inputs
+needed below and translation on the preceding spin.
+The following ranks are on the quotient by derivatives.
+At nonzero level the matter dimensions in degrees $3,4,5$ are
+$264,165,22$ with outgoing ranks $141,22,0$ and nothing above.
+At zero level the rows give dimensions and the outgoing classical
+ranks in order of increasing count starting at one, omitting
+trailing zeros.
+\begingroup\small\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|l|l}
+ R & \text{dimension} & \text{rank} \\ \hline
+ 3 &44,349,857,913,605,310,135,52,15,3&19,180,504,539,338,152,57,16,3\\
+ 4 &23,218,672,776,475,197,68,17,3&2,37,168,235,137,45,11,1\\
+ 5 &2,37,176,260,152,48,11,1&0,0,8,25,15,3\\
+ 6 &0,0,8,25,15,3&0
+\end{array}
+\]
+\endgroup
+At count zero there is one degree-three term and none above it.
+In both cases there are no higher degrees.
+Thus degree four gains two classes at nonzero level, and
+$2,1,2$ at counts $1,2,4$ at zero level. Adding the preceding
+classes from Theorem~\ref{supp:thm-neutral-ten} gives three at
+nonzero level and $1,3,1,3$ on counts $0,1,2,4$ at zero level.
+Neither computation has an outgoing target from degree four.
+
+Write $D_a$ for the classical map out of degree three at count
+$a$ at zero level. On count intervals the matrices
+\[
+ \begin{pmatrix}D_a&0\\ \widehat Q_2&D_{a-2}\end{pmatrix},
+ \qquad
+ \begin{pmatrix}
+ D_5&0&0\\ \widehat Q_2&D_3&0\\
+ \widehat Q_4&\widehat Q_2&D_1
+ \end{pmatrix}
+\]
+have respective ranks $524,720$ for $a=3,4$ and $863$ for
+the last matrix. The \ghkey{charge-level-eleven-all}{polynomial
+elimination} records every nonconstant pivot and cancelled
+content as in Proposition~\ref{prop:3d-derivatives}. Use the
+greatest common divisor of the two exceptional polynomials
+from opposite column orders on the last matrix. In each test
+one may further take the greatest common divisor with the
+reciprocal polynomial. Indeed species exchange induces an
+isomorphism also on the quotient. The rescaling of charges by
+$z$ multiplies each mixed block from count $a$ to count $c$
+by $z^{1-c}z^a$, an invertible row and column scaling. For the
+matter quotient the multiplier is $z^2$. All remaining factors
+are linear or quadratics of negative discriminant. At every
+admissible real root up to reciprocation, the integer rank
+after clearing denominators is unchanged. The three checks are
+rank $504$ at $z=14/3$ for $D_3$, rank $524$ at $z=-4$ for the
+first two-count matrix and rank $720$ at $z=-2$ for the second.
+
+\medskip\noindent
+\textbf{Descent.}
+The excess ranks in the two-count matrices are one each.
+By eliminating the first component these measure the induced
+two-loop ranks. The excess in the last matrix is two, of
+which one is the two-loop hit from count three. From count
+five the two-loop target at count three vanishes. Thus the
+other hit is at fourth order. Indeed for $DX=0$ at count
+five solve $DY=-\widehat Q_2 X$ at count three. The final
+component $\widehat Q_4 X+\widehat Q_2Y$ is taken modulo
+classical boundaries and two-loop images from count three.
+A change by a leading boundary is absorbed by subtracting a
+full boundary.
+
+The hits lift to the full spin. Lift the classical inputs by
+the surjection from the long exact sequence. For the fourth arrow
+the correction
+exists since the same count-three target vanishes in full
+spin. Reducing any correction modulo derivatives gives a
+solution of the quotient equations, so the final test is
+still nonzero there. This exhausts count two. At count one
+the two hits and the derivative of the spin-ten two-loop
+hit exhaust the three classes. Indeed the derivative is nonzero
+in classical cohomology and the new two-loop image is nonzero
+modulo derivatives. The fourth image remains nonzero modulo all
+two-loop images because it does so in the quotient. At count zero use
+the derivative
+of the spin-ten fourth hit, with no earlier hit by
+Lemma~\ref{supp:lem-spectators}.
+
+For count four we compute the full two-loop image on double
+poles by \eqref{supp:eq-polar-compare}, an isomorphism at the
+source and injective at the target. Take all words with one
+odd letter and both scalar constants to strictly negative powers
+fixed by flavour neutrality. At count $a$ there are $a$ letters
+$B$ with a ghost or $a-1$ with a partner, with total derivative
+order $11-a$. Discard terms losing a pole. The fan differentiates
+at most one scalar, so for a pole insert a dummy constant,
+retain the contractions consuming it, and multiply by the pole's
+negative exponent. The \ghkey{charge-level-eleven-poles}{finite
+pole calculation} at counts six and four gives $68$ and $535$
+columns, with classical ranks $23$ and $297$ respectively. The coupled two-count rank is
+$321$, giving $321-23-297=1$ hit. At count eight the three
+one-odd-letter words are all hit from the five even words, and
+none occur at higher counts. The reciprocal factors in these
+tests have roots only at $z=\pm1$. Thus no later image reaches
+count four, leaving two classes.
+
+Finally the original relative dimensions from degree zero are
+$56,985,4424,7031,4420,1033,63$, giving Euler characteristic
+$-86$. The lower degrees contribute $0,3,42$ by
+Theorem~\ref{supp:thm-neutral}, so the degree-three dimension
+is $125$ plus the degree-four dimension.
+\end{proof}
