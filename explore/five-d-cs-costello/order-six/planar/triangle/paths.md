@@ -318,7 +318,8 @@ $$
  46080 k_6^{\rm top}<R_{\ge5}-\frac{3975127111691}{9653364000000}.
 $$
 Thus $R_{\ge5}\le 2/5$ suffices for strict negativity. These
-bounds leave that condition open. Reproduce the [receipt](paths.json)
+bounds leave that condition open. The [joint hull estimate](hulls.md)
+improves the sufficient threshold to $109/50$. Reproduce the [receipt](paths.json)
 with the dependencies of the star calculation.
 
 ~~~sh

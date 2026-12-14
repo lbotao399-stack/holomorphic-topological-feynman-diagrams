@@ -4434,6 +4434,18 @@ def verify_markedbound():
         REV/("2026-12-13-cartan-interval"+e) for e in (".md",".py",".json")]
 
 
+def verify_planhulls():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"hulls.json")
+    require(x["orbits"]==55239 and x["maxima"]==[1001,4667,24] and
+            x["layouts"]==[9576,1905,36] and x["gap"]==0 and
+            Fraction(x["weighted_mean_square_sum"])==Fraction(59247537323,2100000)
+            and Fraction(x["joint_signed_upper"])==Fraction(34,25) and
+            Fraction(x["remaining_threshold"])==Fraction(33756543083,15445382400)>Fraction(109,50),
+            "Joint oriented packing at six labels")
+    return [b/("hulls"+e) for e in (".md",".py",".txt",".json",".cpp")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4615,6 +4627,7 @@ def assessment():
     evidence += verify_complete_tetrahedral_first()
     evidence += verify_pathsplan()
     evidence += verify_markedbound()
+    evidence += verify_planhulls()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
