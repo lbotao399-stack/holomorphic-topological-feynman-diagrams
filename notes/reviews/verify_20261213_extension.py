@@ -4795,6 +4795,17 @@ def verify_dressing_formula():
     return [a/(n+e) for a,n in ((b,"regular-jet"),(REV,"2026-12-13-doublet-jet")) for e in (".md",".py",".json")]
 
 
+def verify_sharp_dressing():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    x=read(b/"sharp-jet.json")
+    require(x["ranks"]==list(range(2,10)) and x["matrix_types"]==["traceless","full"]
+            and x["spin"]["max_weight"]==128 and x["spin"]["minimum_weight_checks"]==750
+            and x["color"]["cleared_transition"]==x["color"]["nonzero_transition"]==336
+            and x["color"]["cross_homotopies"]==896 and x["color"]["pair_selector"]==5784,
+            "Sharp exponent in the specified free graviton subalgebra at every rank")
+    return [b/("sharp-jet"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4999,6 +5010,7 @@ def assessment():
     evidence += verify_signed_tail_boundary()
     evidence += verify_two_zigzags()
     evidence += verify_dressing_formula()
+    evidence += verify_sharp_dressing()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

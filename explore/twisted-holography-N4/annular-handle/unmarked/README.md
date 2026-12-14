@@ -395,7 +395,8 @@ The [regular slice](regular-jet.md) gives a discriminant power
 depending only on the weight of the input and identifies the
 radical at regular commuting characters. The [two-color argument](../../../../notes/reviews/2026-12-13-doublet-jet.md)
 gives the least uniform power for the specified generators at
-rank two.
+rank two. For the symmetrized choice, [the sharp bound](sharp-jet.md)
+is $\max(0,W-1)$ at every rank in the perturbative complex.
 
 ## Exact slot check
 
