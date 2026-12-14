@@ -484,4 +484,12 @@ makes the sum over all 45 supported disks with a cut strictly
 negative. [Direct contractions](../../../../notes/reviews/2026-12-13-height.md) check
 each sign in the original variables. On the other 52 disks a
 [moving-corner expansion](../planar/triangle/moving_hermite.md)
-bounds all perfect matchings. The integrated coefficients remain open.
+bounds all perfect matchings. In the centroid convention
+[all thirteen classes](../planar/triangle/moving_sign.md) change
+sign even after any one chord integration, including
+[arbitrary real redistributions](../planar/triangle/moving_weights.md)
+among transports. In the original
+one-corner convention [the three fans](fan.md) have fixed signs.
+The [sum on class 1099](fan_bounds.md) is strictly positive
+after full integration. The complete sixth-order coefficients
+remain open.

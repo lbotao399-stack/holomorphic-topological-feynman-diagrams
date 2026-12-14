@@ -4821,6 +4821,25 @@ def verify_active_disk_poles():
     return [b/(s+e) for s in ("active_poles","rooted_support","active_bundles") for e in (".py",".json")]+[b/"active_poles.md",b/"rooted_support.md"]
 
 
+def verify_integrated_fan():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    t=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"fan.json")["checks"]
+    y=read(b/"fan_bounds.json")
+    z,w=read(t/"moving_sign.json"),read(t/"moving_single.json")
+    v,f=read(t/"moving_weights.json"),read(t/"moving_fields.json")
+    require(len(v)==8 and sum(r["settings"] for r in v.values())==594 and f.keys()==w.keys()
+            and all(sorted(r["order"])==list(range(-1,18)) for r in f.values())
+            and [x[i][0]["scalar"] for i in ("611","2033","539")]==["-1","513618/7295","934764/7295"]
+            and y["margin13"]==27312==sum(r["lower13"] for r in y["parts"][1:])-y["parts"][0]["upper13"]
+            and [r["terms"] for r in y["parts"]]==[104965,841359,994560]
+            and len(z["centroid"])==13 and len(z["corner"])==23 and z["slope"]["positive_ray_disks"]==52
+            and w.keys()==z["centroid"].keys() and all(len(r["brackets"])==18 for r in w.values()),
+            "All 234 single integrations change sign and the integrated fan has positive sum")
+    return ([t/"moving_weights_inputs.json",t/"moving_fields.json",t/"moving_fields.py"]+[a/(n+e) for a,n in ((b,"fan"),(b,"fan_bounds"),(t,"moving_sign"),(t,"moving_weights")) for e in (".md",".py",".json")]+
+            [b/"fan_upper.inc",b/"fan_lower.inc",t/"moving_sign_inputs.json",t/"moving_single.py",t/"moving_single.json"])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5027,6 +5046,7 @@ def assessment():
     evidence += verify_dressing_formula()
     evidence += verify_sharp_dressing()
     evidence += verify_active_disk_poles()
+    evidence += verify_integrated_fan()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
