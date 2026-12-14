@@ -1,0 +1,780 @@
+\section{Neutral abelian comparison at arbitrary spin}\label{supp:3d-neutral}
+
+Use the relative complex of Theorem~\ref{thm:3d-charge}. The two
+chiral multiplets have $R$-charge $1/2$, both flavour charges of
+the operator vanish, and the superpotential is zero. Write
+$D=Q_0(0)$ and $D+kC=Q_0(k)$, so $CB=\partial c$ and $C$ kills
+the other generators. Both derivations commute with $\partial$.
+The count $a$ is the number of $B,\psi$ letters and $R$ counts
+$\psi,c$. Thus $J-a$ is the total derivative order. Unless
+specified otherwise $q_1=u,q_2=v$ are nonzero real charges with
+$u^2\ne v^2$, and $k\ne0$.
+
+\begin{theorem}\label{supp:thm-neutral}
+At every spin the zero-level quantum answer and the classical
+answer at level $k$ agree through $R=2$, even on the associated
+graded for the filtration by count at most $a$. The respective
+spin series for $R=0,1,2$ are
+\begin{equation}\label{supp:eq-neutral-series}
+ 1,\qquad \frac{2t+t^2}{1-t},\qquad
+ \frac{t^3(3+4t+5t^2-t^3-2t^4)}{(1-t)^2(1+t)} .
+\end{equation}
+In particular the degree-two dimension at $J\ge5$ is
+$3\lfloor(3J-5)/2\rfloor$. The relative $R=2$ sources with
+$a\ge4$ surviving two loops consist precisely of the line
+$[\partial^{J-6}X]$ at $a=4$, $J\ge6$. Thus \eqref{eq:3d-allspin}
+exhausts the fourth maps out of this degree, and the final
+pure three-ghost series is
+\[
+ \frac{t^6}{(1-t)(1-t^2)(1-t^3)}-\frac{t^6}{1-t}.
+\]
+\end{theorem}
+
+We prove the theorem in steps. The positive ghost algebra acts
+on the right through all the differentials since an abelian
+vertex has no $B$ to contract a ghost. On the neutral block the
+constant gauge action cancels, and all emitted ghosts have
+positive order. Thus the absolute series have the additional
+right $c_0$ copy. The comparison here concerns graded dimensions.
+
+\subsection{The two-loop map to arbitrary ghost number}
+
+\begin{lemma}\label{supp:lem-spectators}
+For any number of species with at least two nonzero charges,
+$\widehat Q_2$ vanishes as a cochain on all relative neutral
+$D$-cycles of count two, in every degree.
+\end{lemma}
+
+\begin{proof}
+We extend Section~\ref{supp:3d-ghost} using alternating
+coefficients. As there, retain total momentum $T$. In this
+proof $a$ in a difference denotes one ghost momentum. For
+$A=(a_1,\ldots,a_h)$ let $|A|=\sum a_i$, $\pi(A)=\prod a_i$,
+and write
+\[
+ [L F](A)=\sum_j(-1)^{j-1}L_{a_j}F(A_{\widehat j}),
+\]
+inserting the new ghost first. Put $r=R-1$ and $M_i=\phi_i\psi_i$.
+Use the words
+\[
+ \frac{P}{2!(r+1)!}BBc^{r+1},\qquad
+ \frac{G_i}{r!}BM_i c^r,\qquad
+ \frac{H_{ij}}{(r-1)!}M_iM_j c^{r-1}.
+\]
+Here $c^h$ means $h$ slots alternating with polynomial coefficient
+divisible by $\pi(A)$. Omit negative counts, take mixed pairs
+once, and divide repeated pairs by a further four. With $m,m_i$
+denoting scalar momenta, \eqref{eq:3d-ghost-first} and
+\eqref{eq:3d-ghost-pair} become
+\begin{align}
+ P(x,T-|A|-x;A)&=-[\Delta^m G_i](x,m;A),\quad h=r+1,
+                 \label{supp:eq-ghost-P}\\
+ [L H](x,m_1,m_2;A)&=-vG_1(T-|A|-x,m_1;A)+uG_2(x,m_2;A),
+                 \quad h=r,\label{supp:eq-ghost-G}\\
+ L_a H&=u\Delta_a^{m_1}H(x+a,m_1,m_2)
+                    +v\Delta_a^{m_2}H(x,m_1,m_2).\notag
+\end{align}
+The factorials give unit coefficients for each insertion.
+All spectator ghosts stay to the right. Here $i$ is charged,
+$u,v$ are any two nonzero charges and $H=H_{12}$. At $R=0$
+the first equation sets $P=0$. At $R=1$ the second forces both
+$G_i$ independent of their scalar momenta, hence $P=0$ and
+the same independence for all charged species by the first.
+The fan then vanishes by endpoint reflection.
+
+Let $r\ge1$. We use the following boundary change. Suppose the
+insertion operator starts at power $d$ of $a$, all spectator
+orders are at least $d$, and its leading differential has a
+polynomial right inverse in the matter variables. The coefficient
+of $a^d$ in the first ghost slot has all other orders at least
+$d+1$ by alternation. Take its primitive and subtract the
+boundary. An insertion in any other slot leaves the first
+power at least $d+1$. This removes order $d$ throughout.
+Our primitives use integration in linear coordinates and slot
+averages, preserving divisibility by spectator powers. Skip
+the operation on an empty list. Such changes preserve the actual
+two-loop output by $\widehat Q_2D=-D\widehat Q_2$, since the
+latter $D$ acts on ghosts alone.
+
+First remove order one in charged $G_i$ by boundaries of
+$BM_i$ type, using $\partial_m$. Then remove it in $H$ and
+the repeated $H_i$ using boundaries with two pairs. The
+derivatives are along $(u,v)$ in $(m_1,m_2)$ and along
+$(1,1,-1,-1)$ in the two scalar and two partner momenta,
+up to a nonzero charge. For repeated species average the
+primitive with the slot signs. Taking the first ghost coefficient
+in \eqref{supp:eq-ghost-P}--\eqref{supp:eq-ghost-G} now gives
+\[
+ G_i=m g(x;A)+b_i(x;A),\qquad H=K(x,w;A'),\quad
+ w=vm_1-um_2,\quad \#A'=r-1 .
+\]
+The slope is common to all charged species. The repeated
+coefficients depend only on the two pair sums $x,y$ of
+Section~\ref{supp:3d-ghost}, besides $T,A'$. Differentiating
+\eqref{supp:eq-ghost-G} along $(u,v)$ gives
+$g(x;A)=g(T-|A|-x;A)$. Set $h=g/\pi(A)$. Exchanging the two
+$B$ momenta in \eqref{supp:eq-ghost-P} gives $[\Delta^x h]=0$.
+Take the primitive
+\[
+ \partial_x F(x;A')=[a^1]h(x;a,A'),\qquad
+ F(T-|A'|-x;A')=-F(x;A')
+\]
+from the reflection centre. Each spectator order of $F$ is
+at least two. The first coefficient of $h-[\Delta^x F]$
+is zero. Its alternating difference vanishes by commutativity,
+so reading the first coefficient there gives zero $x$ derivative.
+Consequently
+\begin{equation}\label{supp:eq-ghost-slope}
+ g=[a\Delta^x(\pi F)]+g_0(A),\qquad \pi(A)^3\mid g_0(A).
+\end{equation}
+
+For fixed $A'$ put $T'=T-|A'|$, $f=\pi(A')F$, $\xi=x-T'/2$,
+$\eta=y-T'/2$, $\sigma=(u+v)/2$. With active ghosts first a
+particular solution is
+\begin{equation}\label{supp:eq-ghost-particular}
+ \begin{aligned}
+ P_f&=ab(f(x+a)-f(x+b)),&
+ G_{i,f}&=(m+(\xi+a)/2)a\Delta_a^x f(x),\\
+ H_{i,f}&=(\xi^2 f(y)-\eta^2 f(x))/2,&
+ K_f&=(-w^2/2+\sigma w\xi)f(x)/(uv).
+ \end{aligned}
+\end{equation}
+Indeed the mixed left side is
+$(-w+\sigma\xi+ua/2)a\Delta_a^x f(x)$, as required.
+The repeated equation is the particular solution in
+Section~\ref{supp:3d-ghost}, with intercept difference
+$a(\xi+a/2)\Delta_a^x f(x)$. The scalar exchange sends
+$(\xi,\eta)$ to $(-\eta,-\xi)$, giving the required symmetry.
+Multiply by the spectator ghosts and sum signed shuffles
+preserving the two internal orders. This solves the selected
+equations with precisely the first slope of
+\eqref{supp:eq-ghost-slope}. Its pure-ghost image is zero by
+\eqref{eq:3d-ghost-cancel}, since the intercept is symmetric
+at the fan endpoints and powers of $T'$ differentiate the
+active word. Subtract it.
+
+The remaining slope $g_0$ is independent of $x$. Set
+$B_i(x;A)=b_i(x;A)-b_i(T-|A|-x;A)$ and use the operator
+$\mathcal L_a$ of Section~\ref{supp:3d-ghost}. The residual
+equations are
+\begin{align}
+ [\mathcal L K]&=-w g_0(A)-v b_1(T-|A|-x;A)+u b_2(x;A),
+          \label{supp:eq-ghost-mixed}\\
+ [(\Delta^x\Delta^y)H_i]&=B_i(x;A)-B_i(y;A).
+          \label{supp:eq-ghost-repeat}
+\end{align}
+The two differences use the same inserted momentum. The slope
+terms cancel among the four repeated assignments. Within the
+first-order kernels the leading operators at order two are
+$uv\partial_w(\partial_x+\sigma\partial_w)$ and
+$\partial_x\partial_y$, after removing the repeated charge.
+Both admit successive polynomial primitives. In the second
+case average with the same symmetries, which commute with the
+mixed derivative since the lower coefficients vanish.
+Remove the second ghost order in $K,H_i$ this way.
+Then the $a^2$ coefficients in \eqref{supp:eq-ghost-mixed}
+and \eqref{supp:eq-ghost-repeat} give, by differentiating the
+first in $w$ and integrating the second,
+\[
+ K=\Psi(w-\sigma x)+wC_1(x)+D_1(x),\qquad
+ H_i=yR_i(x)-xR_i(y)+\text{single-variable terms}.
+\]
+All functions here have the suppressed spectators $A'$ with
+orders at least three. As in the three-ghost proof, substitution
+and reflection give $B_i=[a\Delta^x R_i]$ with $R_i$ reflection
+even. The derivative in $w$ forces
+$[\mathcal L\Psi]=-(w-\sigma x)g_0(A)$ up to a term independent
+of $x,w$. For $u+v=0$ this action vanishes, hence $g_0=0$.
+Otherwise subtract the reflection in $x$ at fixed $w$ to get
+\[
+ (u+v)(x-(T-|A|)/2)g_0(A)=[a\Delta^x R](x;A),
+\]
+where $R=vR_1+uR_2-uv(C_1(x)+C_1(T-|A'|-x))$.
+The coefficient of $a^2$ at $A=(a,A')$ gives $0=\partial_xR$
+by the two divisibility statements. Thus $g_0=0$, $P=0$ and
+every remaining intercept gives zero by fan reflection.
+\end{proof}
+
+The \ghkey{charge-allghost}{raw-jet check} verifies this on
+$6613$ independent classical kernel vectors. As a consequence,
+all products of \eqref{eq:3d-allspin} by spectator ghosts
+have nonzero image whenever their target exterior word is
+nonzero and the scalar coefficient is nonzero.
+
+\begin{corollary}\label{supp:cor-ghost-ideal}
+Write $(t)_m=\prod_{j=1}^m(1-t^j)$. Among words of $n$ positive
+ghosts, the Hilbert series of the quotient by the exterior ideal
+generated by $\partial^jY$ for $j\ge0$ is
+\[
+ t^{n(n+1)/2}\sum_{2m+s=n}
+ \frac{t^{2m(m-1)+2ms+s(s-1)}}{(t)_m(t)_s}.
+\]
+It bounds the series after the fourth differential from above.
+\end{corollary}
+\begin{proof}
+Encode a functional on ghost words by the alternating polynomial
+$\sum\lambda(c_{i_1}\cdots c_{i_n})\prod_j z_j^{i_j-1}/(i_j-1)!$.
+Remove the Vandermonde, leaving a symmetric polynomial of degree
+$J-n(n+1)/2$. Annihilating the ideal says that
+$\partial_{z_2}\partial_{z_3}^2$ of the alternating polynomial
+vanishes at three equal arguments. All three derivatives must
+hit their three mutual differences, giving factor two. Thus the
+symmetric polynomial vanishes on triples.
+
+Restrict successively to $m$ equal pairs $x_i$ and $s$ singles
+$y_j$, starting at maximal $m$ and retaining the kernel at each
+step. The image when the next pair is forbidden is divisible by
+\[
+ \prod_{i<j}(x_i-x_j)^4\prod_{i,k}(x_i-y_k)^2
+                              \prod_{k<l}(y_k-y_l)^2 .
+\]
+At a triple collision the three equal partial derivatives sum
+to zero, proving the mixed squares. Specializing a second pair
+gives fourth powers. The last squares follow by symmetry.
+Conversely symmetrize products of squared Vandermondes on lists
+of sizes $m,m+s$, times arbitrary symmetric polynomials on each.
+A triple or $m+1$ pairs force a repetition in one list.
+At $m$ pairs all surviving terms separate the pairs, giving
+the displayed factor times arbitrary products on $x$ and on
+$(x,y)$ with positive multiplicity. These span all separately
+symmetric coefficients by subtracting power sums in $x$ from
+the combined ones. Counting each piece gives the formula, also
+immediate for $n<3$.
+\end{proof}
+
+\subsection{Two scalar poles and the degree-two sources}
+
+\begin{lemma}\label{supp:lem-double-pole}
+At every $a\ge3$, $H^R(D)$ vanishes for $R<2$ and its series
+at $R=2$ is $t^{a+2}(1+t)/(1-t)$. This remains true at $v=u$
+nonzero. At $v=-u$ nonzero the degree-two series is
+$t^{a+2}/(1-t)^2$.
+\end{lemma}
+
+\begin{proof}
+Let $V_a$ be the relative neutral complex at count $a$,
+$p_i=\phi_{i,0}$. Localize the full algebra before taking the
+neutral part. Form the three columns
+\[
+ V_a\longrightarrow V_a[1/p_1]\oplus V_a[1/p_2]
+               \longrightarrow V_a[1/(p_1p_2)]
+\]
+with diagonal and difference maps. In column $s$ use total
+degree $R+s$ and vertical differential $(-1)^s D$. The only
+horizontal cohomology is in column two, the quotient $L_a$
+spanned by monomials with both $p_i$ to strictly negative powers.
+
+In each localized column filter by positive ghost count.
+The first differential replaces $B_j$ by
+\begin{equation}\label{supp:eq-polar-d}
+ -\sum_iq_i\sum_{r=0}^j\binom jr\phi_{i,r}\psi_{i,j-r}
+\end{equation}
+and kills all other letters. When $p_i$ is invertible, these
+images replace all $\psi_{i,j}$ by a triangular change with
+diagonal $-q_i p_i$. Each $B_j$ and its image form a contractible
+pair, since replacing each new odd letter by its $B_j$ has
+anticommutator the total count of these letters and their
+$B_j$'s. Only partners of the other species can now carry $a$,
+so $R\ge a$. The filtration is finite at fixed spin.
+Consequently the kernel of the total map to column zero has
+cohomology only from degree $a+1$. The induced map
+\begin{equation}\label{supp:eq-polar-compare}
+ H^{l-2}(L_a,D)\longrightarrow H^l(V_a,D)
+\end{equation}
+is an isomorphism for $l<a$ and injective for $l=a$.
+It intertwines total derivatives and the two-loop map. Indeed
+the latter differentiates at most three letters and extends
+to fractions by ordinary differentiation. On any finite set of
+input variables the anticommutator with $D$ and commutator with
+$\partial$ are finite-order operators determined by polynomial
+inputs, by recovering the normal-ordered coefficients successively
+on monomials. Their vanishing therefore extends from absolute
+jets to fractions. Take neutral positive-ghost terms again and
+use the sign $(-1)^s$ for the two-loop operator in column $s$.
+
+At $l=2$, represent $p_i^{-1-r}$ by $x_i^r/r!$, so multiplication
+by $p_i$ acts by $\partial_{x_i}$. Write a product of $a$ jets
+$B_{k_j}$ as the average of $\prod_j z_j^{k_j}$ over permutations.
+For the resulting symbol $F$ the part of $DF=0$ with one partner
+is
+\begin{equation}\label{supp:eq-polar-kernel}
+ (\partial_{x_i}+P_i(\partial_{z_j}))F=0,\qquad
+ P_i(d)=\sum_{r\ge1}\phi_{i,r}d^r/r! .
+\end{equation}
+Indeed distinguishing the slot of the new partner in
+\eqref{supp:eq-polar-d} gives the factor $-a q_i$.
+Subtract two slot equations. The difference factors as
+$\partial_{z_j}-\partial_{z_k}$ times $\phi_{i,1}$ plus higher
+derivatives in the second factor. The second factor is invertible
+on bounded degrees after adjoining $\phi_{i,1}^{-1}$. Torsion
+freeness over the positive scalar jets gives dependence only on
+$Z=\sum z_j$. The highest $Z$ coefficient is independent of
+$x_1,x_2$ by \eqref{supp:eq-polar-kernel}. Thus it has two
+simple poles and is bilinear in positive scalar jets by flavour.
+
+Map $\phi_{1,r}\phi_{2,s}$ to $rs\,t_1^{r-1}t_2^{s-1}$.
+On this coefficient the positive gauge actions for $c_n$ are
+$(u\partial_{t_1}^n+v\partial_{t_2}^n)/n!$, since
+$r\binom{r-1}n=(r-n)\binom rn$ and a scalar constant removes
+a pole. The first allows only powers of $vt_1-ut_2$.
+The second is $uv(u+v)/2$ times the second derivative in
+that variable. Thus the powers have degree at most one unless
+$v=-u$, when all powers satisfy every equation.
+For each allowed degree $m$ the inverse bilinear $W_m$ gives a
+closed pole $A_m=B^a W_m/(p_1p_2)$. One may take
+\[
+ W_0=\phi_{1,1}\phi_{2,1},\qquad
+ W_1=v\phi_{1,2}\phi_{2,1}-u\phi_{1,1}\phi_{2,2}.
+\]
+The top symbol of $\partial^d A_m$ has factor $Z^d$ at
+$J=a+2+m+d$. Subtract and descend in $d$. This gives a basis
+since the leading powers at fixed spin are distinct.
+\end{proof}
+
+For later use the connecting map on $A_m$ applies $D$ to its
+numerator, keeps terms containing $p_2$, divides by $p_2$,
+applies $D$ again and divides by $p_1$. Both divisions are
+exact by the cycle conditions. For $A_0$ we get
+$a(a-1)uvX_a$ with
+\begin{equation}\label{supp:eq-xa}
+ X_a=B^{a-2}U_1U_2+B^{a-1}(U_2-U_1)c_1/(a-1),\qquad
+ U_i=\phi_{i,1}\psi_i .
+\end{equation}
+The \ghkey{charge-polar}{ordinary-jet verification} checks both
+maps including the sign.
+
+\begin{lemma}\label{supp:lem-neutral-rank}
+For $u^2\ne v^2$ the relative two-loop map is injective
+out of $R=2$ at every $a\ge5$.
+\end{lemma}
+
+\begin{proof}
+Put $b=a-2$. The target comparison \eqref{supp:eq-polar-compare}
+is injective since $3\le b$. Only the three-$B$ fan contributes
+without ghosts on $A_m$. Its value is
+\[
+ -\frac{a(a-1)(a-2)}3
+ \frac{B^{a-3}W_m}{p_1p_2}
+             \sum_iq_i^3\phi_{i,1}\psi_{i,1}.
+\]
+Indeed the ordered assignments give the three falling factors.
+The two end letters are a partner and a scalar, once differentiated.
+The odd order $(2,1,4,3,5,0)$, numbering the partner and ghost
+at vertex $i$ by $2i,2i+1$ from $i=0$, has seven inversions.
+The reversed path cancels the reflection divisor. All other
+matchings emit a ghost.
+
+Take any nonzero combination at fixed spin and let its highest
+derivative be $\partial^d A_m$ with coefficient normalized to one.
+In the target use $b$ slots, $j$ distinguished for the partner,
+and put $Z=\sum_{l=1}^b z_l$. The highest momentum term has
+factor $z_j Z^d$. Were the output exact with degree-zero primitive
+$F$, subtracting its equations at slots $j,k$ and dividing by
+$-bq_i$ would give
+\[
+ (P_i(\partial_{z_j})-P_i(\partial_{z_k}))F=
+ \frac{a(a-1)}3 q_i^2\phi_{i,1}W_m(z_j-z_k)Z^d
+                       +\text{terms of degree at most }d.
+\]
+Factoring as in \eqref{supp:eq-polar-kernel}, this forces
+$(\partial_{z_j}-\partial_{z_k})F$ to have highest term
+$a(a-1)q_i^2 W_m(z_j-z_k)Z^d/3$ for both species.
+This contradicts unequal squares.
+\end{proof}
+
+\subsection{The two filtrations}
+
+\begin{proof}[Proof of Theorem~\ref{supp:thm-neutral}]
+Differentiation is injective on positive-spin classical cohomology.
+Use the lowering derivation
+$L(F_j)=j(2h_F+j-1)F_{j-1}$ with
+$(h_B,h_c,h_\phi,h_\psi)=(1,0,1/4,3/4)$ and $L(F_0)=0$.
+It preserves the relative complex since $Lc_1=0$.
+It commutes with $D$ and $C$ on undifferentiated letters,
+hence on all jets since $[L,\partial]$ acts by twice the spin.
+If $\partial V=0$ on a nonzero classical class of spin $J>0$,
+then $\partial L^r V=-r(2J-r+1)L^{r-1}V$, impossible at the
+first $r\le J+1$ with $L^r V=0$.
+
+\medskip\noindent\textbf{Zero level.}
+By \eqref{supp:eq-polar-compare} there are no classes of
+degree zero or one for $a\ge2$. At $a=2$ apply
+Lemma~\ref{supp:lem-spectators}. At $a=3$ the two-loop image
+of $X_3$ is a combination of $U_i c_1c_2$. In the one-$B$ term
+the path consumes a matched pair and leaves the other $U_i$.
+In the other terms a cycle leaves $U_i$. A path using both
+matter ends would leave a $B$ and three positive ghosts at
+spin five. With only one matter end the emitted ghost has order
+at least two because of $c_1$. The positive derivative at the
+other path end leaves no derivative to spare. Thus the original
+partner remains and the path emits the once-differentiated scalar.
+These outputs are exact since
+$D(\phi_{i,2}\psi_i c_2)=-2q_i U_i c_1c_2$.
+At $a=4$ the lowest class is $X=X_4$ with exact two-loop image
+by Theorem~\ref{thm:3d-charge}. At $a=3,4$ respectively the
+two-loop ranks at spins six and seven are one by the
+computations of Corollary~\ref{cor:3d-charge-level} and
+Proposition~\ref{prop:3d-derivatives}. Thus the second generator
+of Lemma~\ref{supp:lem-double-pole} has nonzero image, as do
+all its derivatives by injectivity and current conservation.
+Lemma~\ref{supp:lem-neutral-rank} removes the higher counts.
+Equation~\eqref{eq:3d-allspin} now removes exactly the surviving
+count-four line. Odd orders vanish and no higher arrow is possible
+out of degree two. This proves the assertion on three ghosts and
+leaves all of $H(D)$ at $a\le2$ and the derivatives of $X_3$
+at $a=3$.
+
+\medskip\noindent\textbf{Nonzero level, low counts.}
+Only count one could support an incoming differential to degree
+two. At $R=1,a=1$ use symbols $P(s)Bc$ and $G_i(m)M_i$,
+with scalar momentum $m$ and ghost momentum $s$.
+Then $P(s)=-\Delta_s^m G_i(m)$, so $P$ is a multiple of $s$
+over polynomials in $T$ and $C$ gives zero by antisymmetry.
+At $R=2,a=1$ the terms are $P(s,t)Bcc/2$ and $G_i(m;s)M_i c$.
+Equation~\eqref{supp:eq-ghost-P} with the unused $B$ omitted
+and the same first-order normalization give
+$G_i=m g(s)+b_i(s)$ and $P(s,t)=-s g(t)+t g(s)$.
+Again $C$ gives zero.
+
+At $R=2,a=2$ use the single active ghost version of
+\eqref{supp:eq-ghost-particular} with $T'=T$. Thus
+\[
+ P(x,y;s,t)=st(f(x+s)-f(x+t)),\qquad
+ G_i(x,m;s)=\big(m+(x+s-T/2)/2\big)s\Delta_s^x f(x)+b_i(x;s).
+\]
+Write $b=b_1/u$. The residual equations
+\eqref{supp:eq-ghost-mixed}--\eqref{supp:eq-ghost-repeat}
+give polynomials $R_1,A,d$ with
+\[
+ b(x;s)-b(T-s-x;s)=s\Delta_s^x R_1(x),\qquad
+ b_2(x;s)/v-b(x;s)=s\Delta_s^x A(x)+d(s).
+\]
+Indeed the residual mixed term $\mathcal L_s\Psi$ is independent
+of $w$ and therefore of $x$. The other mixed term is
+$uv s\Delta_s^x C_1(x)$. Divide by $uv$ and use the first identity.
+
+For this classical cycle $V$ put
+\[
+ \begin{aligned}
+ P_1(s,t)&=t b(t;s)-s b(s;t),\\
+ L_i(m;t)&=-\frac{t}{2q_i}\big(m^2+m(t-T/2)\big)f(t)
+                     -\mathbf1_{i=2}\,m(t A(t)+d(t)),\\
+ V_1&=P_1(s,t)Bcc/2+\sum_i L_i(m;t)M_i c .
+ \end{aligned}
+\]
+Then $V+kV_1$ is closed. The $B$ part of $CV$ alternates
+$xst(f(x+s)-f(x+t))$ and vanishes. Moving the new ghost past
+the partner, the remaining lift equation reads
+\[
+ \Delta_s^m L_i(m;t)-\Delta_t^m L_i(m;s)+P_1(s,t)
+       =\big(tG_i(t,m;s)-sG_i(s,m;t)\big)/q_i.
+\]
+Both $f$ terms equal
+$st(m+(s+t-T/2)/2)(f(s)-f(t))/q_i$.
+The difference in intercepts is
+$st(A(s)-A(t))+t d(s)-s d(t)$ as required.
+Finally $CV_1$ alternates $xt b(t;s)$ where $x+s+t=T$.
+Subtracting the exchange of $x,t$ gives
+$xst(R_1(t+s)-R_1(t))$, whose alternation vanishes.
+
+\medskip\noindent\textbf{Nonzero level, higher counts.}
+Consider lifting from count $a$ on an interval of counts
+$[a-j,a]$, dropping everything below the interval. Use the same
+three columns as in Lemma~\ref{supp:lem-double-pole} with
+$D+kC$. Filtering first by count shows that the localized
+columns still have no vertical cohomology below $a-j$.
+Thus when $a-j\ge3$ the degree-two problem is precisely the
+degree-zero kernel on double poles. The comparison map from
+poles to ordinary cohomology exists on every interval and
+commutes with taking the leading count.
+
+At count $h\ge1$ in degree zero the part of $D$ creating a
+partner must vanish separately. Its kernel is freely generated
+over total derivatives by the poles
+$B^h\phi_{1,r}\phi_{2,s}/(p_1p_2)$ for $r,s\ge1$. Indeed the
+highest momentum argument of \eqref{supp:eq-polar-kernel}
+applies before imposing the gauge equations, also for one
+slot. The corresponding targets multiplied by $c_n$, $n\ge1$,
+are independent with all their total derivatives by the same
+leading coefficient argument. Hence for each number of total
+derivatives we can work separately in the chart
+$\phi_{1,r}\phi_{2,s}\mapsto rs\,t_1^{r-1}t_2^{s-1}$.
+If $W_h$ is the polynomial at count $h$ in this chart, the
+ghost equations are
+\begin{equation}\label{supp:eq-polar-level}
+ \begin{aligned}
+ (u\partial_{t_1}^n+v\partial_{t_2}^n)W_h&=0\qquad(n\ge2),\\
+ (u\partial_{t_1}+v\partial_{t_2})W_h&=-(h+1)kW_{h+1},
+                           \qquad W_{a+1}=0 .
+ \end{aligned}
+\end{equation}
+These equations use $CB^{h+1}=(h+1)c_1B^h$. They suffice at
+$h=0$ as well for a lift by the displayed simple poles.
+
+Under the pairing by differentiation at zero, the first line
+of \eqref{supp:eq-polar-level} gives the graded dual of
+\[
+ \mathcal A=\CC[x,y]/(ux^2+vy^2,ux^3+vy^3).
+\]
+Indeed the two forms are coprime since $uv(u+v)\ne0$, so the
+second is a nonzero divisor modulo the first. The series is
+$(1+t)(1+t+t^2)$ and forms of degree four and higher already
+vanish. The second line is dual to multiplication by
+$\ell=ux+vy$ up to nonzero factors. In $\mathcal A$,
+$x^2=-(v/u)y^2$ and $xy^2=y^3$, whence
+\[
+ \ell^3=v(v^2-u^2)y^3\ne0
+\]
+since $y^3$ spans the one-dimensional top degree.
+Thus no generator lifts four steps within counts at least
+three. Moreover the linear generator $vt_1-ut_2$ cannot lift
+even two steps there. Otherwise it would be the second
+directional derivative of a cubic solution with zero third
+derivative, contrary to the displayed identity and the
+one-dimensional top degree. These obstructions separate at
+fixed spin because the generators have different numbers of
+total derivatives.
+
+Conversely choose $W_0$ dual to $\ell^3$ and determine
+$W_1,W_2,W_3$ by \eqref{supp:eq-polar-level}. This ends in a
+nonzero constant. The comparison map on counts zero through
+three gives a lift whose leading class is a nonzero multiple
+of $X_3$ by \eqref{supp:eq-xa}. All its derivatives lift.
+We have now lifted every zero-level survivor to nonzero level.
+Since each filtration has these classes in the indicated
+counts, equality of total degree-two dimensions at spins
+six through eight (Corollary~\ref{cor:3d-charge-level} and
+Proposition~\ref{prop:3d-derivatives}) gives equality separately
+at each count there.
+
+To propagate these tests, $L$ preserves count and takes lifts
+to lifts. At count $a\ge3$ the first generator of
+Lemma~\ref{supp:lem-double-pole} is killed by $L$ for degree
+reasons. Adjust the second by a multiple of the derivative of
+the first so that $L$ kills both, using $[L,\partial]=2J$ on
+spin $J$. Each adjusted generator $V$ at spin $s$ satisfies
+$L\partial^dV=d(2s+d-1)\partial^{d-1}V$.
+Thus lowering from any $J\ge a+3$ to $a+3$ retains both
+coefficients up to nonzero factors. At count three the spin-six
+test excludes any extra class. At count four use spins six
+and seven. At counts five and six the second generator is
+excluded by the two-step obstruction for the original linear
+generator, separately from the constant one. Lower the remaining
+first generator to spin seven or eight. At every count at least
+seven use the four-step obstruction. This proves the comparison.
+
+\medskip\noindent\textbf{Counting the common series.}
+Write $p=1-t$ and $d=1-t^2$. Only the unit remains in degree
+zero. In degree one there is the pure ghost series $t/p$,
+one intercept modulo $DB$ and the common matter slope at
+count one, contributing $t/p+t^2/p$. In degree two the counts
+zero, one and three give respectively
+\[
+ \frac{t^3}{pd},\qquad \frac{t^3(1+t)}{p^2},\qquad \frac{t^5}p.
+\]
+The first counts two distinct ghost jets and the last counts
+the derivatives of $X_3$. At count one the normalized $G_i$
+give a common slope and two intercepts divisible by the square
+of the ghost momentum. Boundaries from $Bc$ remove one intercept
+in charge ratio. A linear ghost term introduced in the process
+is removed by a primitive linear in $m$, creating no higher
+orders. A primitive with no linear term to remove is independent
+of $m$ and makes no further change.
+
+For count two measure degree by $J-2$. The degree-one space of
+$BM_i,BBc$ has series $2/p^3+t/(p^2d)$. Its kernel has series
+$1/(pd)$ from the injective image of $BB$. Normalizing the
+degree-two cycles to omit the first ghost order in $G_i$
+removes $2t/p^3$ arbitrary coefficients of $x,m,T$ already
+realized on boundaries.
+
+After subtracting \eqref{supp:eq-ghost-particular}, the
+remaining repeated and mixed terms have precisely the form
+\[
+ \begin{aligned}
+ H_i&=\eta R_i(x)-\xi R_i(y)+r_i(x)-r_i(y),\\
+ K&=D_1(x)+w C_1(x)+\alpha z^2+\beta z^3,\qquad z=w-\sigma x .
+ \end{aligned}
+\]
+All coefficients admit polynomial dependence on $T$.
+The repeated symmetries require $R_i$ even about $T/2$,
+with its constant absorbed by the odd $r_i$. For the mixed
+equation $\mathcal L_s\Psi$ is independent of $w$ and its
+$s^3$ coefficient is $uv(v^2-u^2)\Psi'''(z)/24$ by expansion.
+Thus $\Psi$ has degree at most three. Conversely every cubic
+has the required independence since $\mathcal L_s$ on $z$
+starts with the third derivative. The terms of degrees zero
+and one are included in $D_1,w C_1$. The intercept differences
+are $s\Delta_s^x R_i(x)$. Subtracting the reflection in the
+mixed equation gives
+\[
+ vR_1(x)+uR_2(x)=uv\big(C_1(x)+C_1(T-x)\big)\pmod{\CC[T]} .
+\]
+Conversely the mixed equation determines $b_2$ from $b_1$,
+and this constraint gives exactly its required difference.
+Its powers start at order two. Thus only the part of $b_1$
+even about $(T-s)/2$ and divisible by $s^2$ is still free.
+
+The normalized cycle series is consequently the sum of the
+following entries.
+\[
+ \begin{array}{c|c}
+ \text{choice or constraint}&\text{series in }J-2\\\hline
+ f\text{ odd, shifted by two}&t^3/(pd)\\
+ R_1,R_2,r_1,r_2 &2(t^3+t)/(pd)\\
+ D_1,C_1,\alpha,\beta &(1+t)/p^2+(t^2+t^3)/p\\
+ \text{even constraint modulo constants}&-t^3/(pd)\\
+ \text{even intercept}&t^2/(p^2d)
+ \end{array}
+\]
+Here $f$ is fixed by the slope and the constraint is onto
+by varying $R_1$. Restore $2t/p^3$ and subtract the image
+$2/p^3+t/(p^2d)-1/(pd)$ to obtain
+\[
+ \frac{t(1+2t+3t^2-t^3-t^4)}{p^2(1+t)} .
+\]
+Multiplying by $t^2$ and adding the other three counts proves
+\eqref{supp:eq-neutral-series}. The \ghkey{charge-level-all}{jet
+calculation} checks the two classical filtrations on $16026$
+monomials through spin ten at $(1,2)$ and $(1,-3)$.
+\end{proof}
+
+\subsection{The complete series at spins nine and ten}
+
+\begin{theorem}\label{supp:thm-neutral-ten}
+With the real unequal magnitudes of Theorem~\ref{supp:thm-neutral},
+the relative series in $R$ on the final zero-level page and at
+classical level $k\ne0$ are both
+\[
+ \begin{array}{c|l}
+ J& P(E_\infty)=P_k\\\hline
+ 9&3x+33x^2+46x^3\\
+ 10&3x+36x^2+82x^3+x^4 .
+ \end{array}
+\]
+At spin ten there is one differential from degree three to
+degree four at each of orders two and four, each of rank one.
+\end{theorem}
+
+\begin{proof}
+\textbf{A detector at all triangular spins.}
+Scale the charges to $(1,z)$ with $z=v/u$. This divides $D$ by
+$u$ and $\widehat Q_2$ by $u^3$. At $(R,a,J)=(n,1,n(n+1)/2)$
+for $n\ge3$ put $b_1=-z,b_2=1$ and define the functional
+\[
+ \lambda_n\big(\phi_{i,r}\psi_{i,s}
+        c_1\cdots\widehat{c_d}\cdots c_n\big)
+ = b_i(-1)^{d-1}\frac{r!s!}{d!},\qquad d=r+s+1 ,
+\]
+zero on other basis words. A $B$ and $n$ ghosts already exceed
+the spin. This functional annihilates $D$. Indeed $DB_j$ gives
+zero by $b_1+zb_2=0$. Before a matter emission only a list missing
+two indices $d<e$ can contribute, with $r+s=d+e-1$. Inserting
+either ghost gives a common factor $q_i b_i r!s!/(d!e!)$, with
+opposite signs from moving past the missing position. The other
+factors agree because
+\[
+ {\bf1}_{r\ge d}-{\bf1}_{s\ge d}
+   ={\bf1}_{r\ge e}-{\bf1}_{s\ge e}.
+\]
+Here $\binom rd(r-d)!=r!/d!$ on the allowed scalar terms,
+and the partner terms have the opposite sign.
+
+Write $Z_3$ for the connecting image of $A_1/2$ at count three
+using $W_1$ as displayed after \eqref{supp:eq-polar-kernel}.
+Then
+\begin{equation}\label{supp:eq-triangular-detector}
+ \lambda_n\big(\widehat Q_2(Z_3 c_4\cdots c_n)\big)
+ =z(z-1)(z+1)^2(z^2+1)/2 .
+\end{equation}
+Indeed the right ghosts remain unchanged, so the same tests as
+at $n=3$ contribute. For details put $V_i=\phi_{i,2}\psi_i$
+and $S=1+z^3$. In the table the second column is the coefficient
+in $Z_3$, obtained by the two polynomial divisions, and the third
+acts on the word alone.
+\[
+\begin{array}{c|r|r}
+ \text{word}&Z_3&\lambda_3\widehat Q_2\\\hline
+ BU_1V_2&-3z&(5-6z^4)/90\\
+ BV_1U_2&3z^2&(5z^4-6)/90\\
+ B^2U_i c_2 &(3z/2)q_i&4b_i q_i^3/45\\
+ B^2V_i c_1 &-(3z/2)q_{3-i}&b_i(2S-q_i^3)/9\\
+ B^3c_1c_2&-z(z+1)/2&-\sum_i b_i q_i^3/3
+\end{array}
+\]
+For the third column the fan moments of the left spoke at
+orders zero, one and two, with endpoint momenta $a,b$, are
+\[
+ ab/3,\qquad a^2b/5+ab^2/30,\qquad
+ a^3b/7+a^2b^2/21+ab^3/105
+\]
+by the two independent uniform splits and the three simplex
+coordinates of Section~\ref{supp:3d-ghost}. The middle spoke
+consumes a $B$. Mark the left and right choices of a scalar
+and a partner rather than a $B$ by $l,r\in\{0,1\}$. If $h$
+odd input letters precede the selected partner, the sign
+is $(-1)^{1+l+r+rh}$ before reordering the two outputs and
+the remaining letters, as in Theorem~\ref{thm:3d-exceptions}.
+For example on $B^2V_i c_1$ the two ordered $B$ assignments
+in the cycle contribute $2S b_i/9$. In the fan only a marked
+left scalar and right $B$ contribute, with two assignments.
+The $a^3b$ and $a^2b^2$ terms give
+$2b_i q_i^3(-1/14+1/63)=-b_i q_i^3/9$.
+Multiplying the last two columns and adding gives
+\eqref{supp:eq-triangular-detector}.
+
+\medskip\noindent\textbf{Classical ranks.}
+Use the \ghkey{charge-level-ten}{polynomial elimination} on
+all neutral monomials in the prescribed degree and count, with
+derivative orders summing to $J-a$ and distinct odd jets of
+each species. Apply the signed product rule to
+\eqref{eq:3d-Q0}, using binomial expansion on every jet.
+At nonzero level use the matter quotient of
+Corollary~\ref{cor:3d-charge-level}. Clear polynomial columns
+as in Proposition~\ref{prop:3d-derivatives}, recording pivot
+and cancelled factors, and recompute at each possible exceptional
+irreducible by field division. Every actual loss for these
+blocks occurs at $z=0,1,-1$. The following rows give ranks
+out of each $R$ at zero level in order of increasing $a$ from
+zero, omitting trailing zeros. The last column gives the
+nonzero-level quotient rank.
+\[
+ \begin{array}{cc|l|r}
+ J&R&D&\text{quotient}\\\hline
+ 9&3&0,14,125,273,195,75,19,3&58\\
+  &4&0,0,7,39,40,12,1&2\\
+  &5&0,0,0,0,1&0\\\hline
+ 10&3&0,27,244,566,477,222,76,19,3&138\\
+   &4&0,0,22,112,133,54,12,1&8\\
+   &5&0,0,0,2,7,3&0
+ \end{array}
+\]
+The other ranks above degree five vanish. For the original
+cochains, here are the dimensions through degree six and their
+breakdown by count at degree four.
+\[
+\begin{array}{c|l|l}
+ J & R=0,\ldots,6 & R=4\text{ by count}\\\hline
+ 9 & 30,441,1583,1892,803,100,1 & 0,14,132,312,235,87,20,3\\
+10 & 42,665,2685,3747,1971,346,12 & 1,28,266,678,611,276,88,20,3
+\end{array}
+\]
+There are no higher degrees.
+The quotient dimensions at $R=4,5$ are $(60,2)$ and $(147,8)$,
+with nothing higher. Subtracting adjacent ranks gives zero
+in every degree at least four at spin nine. At spin ten the
+only groups in these degrees are lines at $R=4$, on counts
+$0,1,4$ at zero level and one line at nonzero level.
+
+At spin ten the detector hits count one. Lemma~\ref{supp:lem-spectators}
+keeps count zero until $d_4[Xc_4]$ hits it by
+\eqref{eq:3d-allspin}. At counts $6,8,9$ the degree-three
+dimensions are $205,18,3$ and the incoming classical ranks
+$128,15,3$. Thus the only degree-three source for the count-four
+line is a classical line at count six. It is itself the
+two-loop image from count eight by Lemma~\ref{supp:lem-neutral-rank},
+so cannot support a two-loop differential. Count four survives
+and has no outgoing target. Finally the Euler characteristics
+are $-16,-48$ respectively. Together with
+Theorem~\ref{supp:thm-neutral} these give $46,82$ in degree three.
+\end{proof}

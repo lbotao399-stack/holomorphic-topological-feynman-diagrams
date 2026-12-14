@@ -2827,10 +2827,10 @@ def verify_second_paper():
     directory = base/"verification"
     layout = read(directory/"render-check.json")
     build = read(directory/"build.json")
-    pin = "fec30992f1f5d3e063b446e626151a980e3cd9f7"
+    pin = "068531f98672ff3d9a8235421db5c204e925d120"
     paths = [directory/f for f in ("check_render.py","build.json","render-check.json")]
     urls = set()
-    for name,pages,internal,cross,words in (("main",48,434,21,27329),("supplement",13,32,24,7786)):
+    for name,pages,internal,cross,words in (("main",49,440,23,27901),("supplement",25,83,43,15788)):
         data = layout[name]
         pdf = base/(name+".pdf")
         paths += [pdf,base/(name+".bbl")]
@@ -2842,11 +2842,11 @@ def verify_second_paper():
                 and not any(v for k,v in build[name].items() if k!="pages"), "Paper II layout")
         urls.update(data["github_targets"])
     files = {u.split("/blob/"+pin+"/")[1].split("#")[0] for u in urls if "/blob/"+pin+"/" in u}
-    require(len(urls)==74 and len(files)==72 and all((ROOT/f).is_file() for f in files)
+    require(len(urls)==82 and len(files)==80 and all((ROOT/f).is_file() for f in files)
             and pin in (base/"main.tex").read_text(), "Paper II repository references")
     for f,inputs in (("sec3_three",("sec3_charge","sec3_signs","sec3_derivatives",
-                                    "sec3_exceptions","sec3_allspin")),
-                     ("supplement",("supp_ward","supp_ghost"))):
+                                    "sec3_exceptions","sec3_allspin","sec3_cycle")),
+                     ("supplement",("supp_ward","supp_ghost","supp_cycle","supp_neutral"))):
         tex = (base/(f+".tex")).read_text()
         for key in inputs:
             require(tex.count(r"\input{"+key+"}")==1, key)
@@ -3135,6 +3135,21 @@ def verify_rank_six_tables():
             for d,prefix in ((b,""),(REV,"2026-12-13-cartan-"))] + [b/"README.md",b.parent/"README.md"]
 
 
+def verify_cycle_paper():
+    r=read(REV/"2026-12-13-paper2-neutral.json")
+    require([v["chi"] for v in r["ranks"]]==[-16,-48] and
+            [[v["full"][str(j)] for j in range(3,7)] for v in r["ranks"]]==[[704,99,1,0],[1636,334,12,0]]
+            and r["detectors"]["-4"]=="1530" and len(r["detectors"])==8,
+            "Paper II raw neutral ranks and charge detector")
+    b=ROOT/"papers/II_supercharges"
+    for item in read(b/"story.json")[-2:]:
+        lines=(b/(item["files"][0]+".tex")).read_text().splitlines()
+        require(any(all(s in " ".join(lines[i:i+item["window"]]) for s in item["all"])
+                    for i in range(len(lines))),item["id"])
+    return [REV/"2026-12-13-paper2-cycle.md"]+[REV/("2026-12-13-paper2-neutral"+e)
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3247,9 +3262,10 @@ def assessment():
     evidence += verify_path_and_three()
     evidence += verify_mixing()
     evidence += verify_rank_six_tables()
+    evidence += verify_cycle_paper()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(13,32),
-                  "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,2)}
+                  "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

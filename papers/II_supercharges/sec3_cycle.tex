@@ -1,0 +1,68 @@
+\subsection{All abelian jets and the low-degree comparison}\label{sec:3d-cycle}
+
+The graph integral admits a simplification precisely when the
+root is an operator. Its $B$ jets are even. Summing their labelled
+attachments makes the spoke currents exchangeable, even though their
+ordered joint distribution remembers the missing spoke.
+
+\begin{theorem}\label{thm:3d-cycle}
+At zero level and zero superpotential with abelian chiral charges
+$q_f$, take even order $n=2h\ge2$. Put $D=\sum_i d_i$ for
+nonnegative derivative orders, and use $(s)_j=s(s+1)\cdots(s+j-1)$,
+$(s)_0=1$. Define
+\[
+ T_n=\frac{2^{n-1}n}{(n-1)(2n)!}\binom n h,\qquad
+ \sum_{k=0}^D b_k z^k
+   =\prod_{i=1}^n\sum_{j=0}^{d_i}
+        \binom{d_i}j(1/2)_{d_i-j}\,j!\,z^j .
+\]
+Then the direct operator in the units of \eqref{eq:3d-signs} is
+\begin{equation}\label{eq:3d-labelled-cycle}
+ \widehat Q_n\left(\prod_{i=1}^n\partial^{d_i} B\right)=
+ \frac{n!\,T_n\sum_f q_f^{n+1}}{(n+1/2)_D}
+ \left(\sum_{k=0}^D b_k\frac{((n+1)/2)_k}{(n)_k}\right)c_{n+D}.
+\end{equation}
+All original current insertions on the cycle and the fan have finite
+rational formulas after extracting the bare power of $\pi$.
+\end{theorem}
+
+For example, at charges $(1,2)$ the cycle with jets $(0,1,2,3)$ has
+mean current monomial $725/3325608$ after summing and dividing by
+$4!$. Thus $\widehat Q_4(B\,\partial B\,\partial^2 B\,\partial^3 B)
+=145c_{10}/529074$. This word is too short for the fan.
+Supplementary Section~\ref{S:supp:cycle} proves the formula.
+After inversion the cycle becomes an iterated Newton kernel with
+measure $d^{n+3}x/|x|$. A quadratic transport identity in heat
+time evaluates every inserted power. Averaging the attachments
+then gives two independent Dirichlet vectors with a single beta
+mixing weight. A separate formula keeps the original ordering.
+
+\begin{theorem}\label{thm:3d-low}
+For the two flavours of Theorem~\ref{thm:3d-charge} with nonzero
+real $u,v$ and $u^2\ne v^2$, the neutral zero-level quantum
+dimensions agree with the classical dimensions at any nonzero
+level in every spin through degree $R=2$. With $t$ counting spin,
+the common relative series for $R=0,1,2$ are
+\[
+ 1,\qquad \frac{2t+t^2}{1-t},\qquad
+ \frac{t^3(3+4t+5t^2-t^3-2t^4)}{(1-t)^2(1+t)} .
+\]
+At spins nine and ten the comparison holds in every degree.
+With $x$ counting $R$ the two relative polynomials are respectively
+\[
+ 3x+33x^2+46x^3,\qquad 3x+36x^2+82x^3+x^4.
+\]
+For the absolute answer adjoin the exterior generator $c_0$ of
+degree one and spin zero.
+\end{theorem}
+
+Here $R$ counts partners $\psi$ and ghosts in the neutral sector.
+The proof in Supplementary Section~\ref{S:supp:3d-neutral} works
+with the filtration by the number of dual letters. Localizing the
+two scalar constants detects every relative degree-two class of
+count at least four. At count four and spin at least six only the
+derivative line in \eqref{eq:3d-allspin} survives two loops.
+Its fourth image exhausts the incoming maps to pure three-ghost
+classes. At spin ten a further test distinguishes the three
+classical degree-four lines. Their different counts allow one
+to survive, one to be hit at two loops and one at four loops.

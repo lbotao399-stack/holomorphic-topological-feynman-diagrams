@@ -1,0 +1,355 @@
+\section{An abelian cycle with arbitrary edge currents}\label{supp:cycle}
+
+We prove Theorem~\ref{thm:3d-cycle}. All derivatives here are
+ordinary jets. For arbitrary finite words, multiply the current
+polynomial by the bare density, then perform the ordered field
+contractions with their symmetry weights. We first compute the
+two shapes allowed by the abelian matter pairings.
+
+\subsection{The fan and the missing spoke}
+
+Among $n+1$ cubic vertices the internal matter graph has degree at
+most two. The $2n+1$ edges include at most $n+1$ spokes, so there
+are $n$ or $n+1$ matter edges. No cycle may have every spoke,
+by the tightness bound $2k-1$ on $k$ of its vertices together
+with the root. Thus one has a path with every spoke or a cycle
+missing exactly one. A fan needs $n+1$ letters of the root.
+
+For the fan use the dividers of \eqref{eq:3d-marked-fan} through
+index $n$, with sources $\alpha,\beta$. The path currents from
+$i-1$ to $i$ are
+\[
+ x_n=\alpha\prod_{j=1}^n u_j-v_n\beta,\qquad
+ x_i=\alpha v_i\prod_{j=1}^i u_j+(1-v_i)x_{i+1}\quad (1\le i<n).
+\]
+Indeed a prefix is a shunt with resistance $S_i$ and passed
+source $\alpha\prod_{j=1}^i u_j$. Current conservation gives
+the spokes $\alpha-x_1,x_1-x_2,\ldots,x_{n-1}-x_n,x_n+\beta$.
+Use the bare factor and divider law in Section~\ref{supp:3d-ward}.
+Thus for $i<n$ use independent beta parameters
+$((n+1-i)/2,1)$ and $(3/2,i/2)$ for $u_i,v_i$, respectively.
+The terminal triple $(u_n,v_n,1-u_n-v_n)$ is Dirichlet
+$(1/2,n/2,1)$. For nonnegative powers $e_i$ of the coordinates
+of any such simplex vector with parameters $a_i$ the mean
+monomial is $\prod_i(a_i)_{e_i}/(\sum_i a_i)_{\sum_i e_i}$.
+This follows by dividing independent unit-rate gamma variables
+of shapes $a_i$ by their sum, independent of the proportions by
+the simplex Jacobian. The prescription evaluates any polynomial
+in the fan currents.
+
+For the cycle take edges $A_1$ from $0$ to $1$, $A_{n+1}$ from
+$0$ to $n$, $A_i$ from $i-1$ to $i$ for $2\le i\le n$, and $T_i$
+from $i$ to the root for $1\le i\le n$. These letters also denote
+resistances. Order them as
+\[
+ A_1,A_2,T_1,A_3,T_2,\ldots,A_n,T_{n-1},A_{n+1},T_n .
+\]
+Use sources $\lambda,-\lambda$ at $0$ and the root.
+Write $L$ for the grounded conductance matrix and $H$ for the
+inverse after deleting also $0$ before inversion. Put
+\[
+ F=\prod_e t_e/\det H,\quad \Kir=\det L\prod_e t_e,\quad
+ d_i'=H_{i1}/A_1+H_{in}/A_{n+1}.
+\]
+The potentials are $\Phi_0=\lambda F/\Kir$ and
+$\Phi_i=d_i'\Phi_0$ by elimination. We claim that the scalar
+multiplying projective resistance measure is
+\begin{equation}\label{supp:eq-cycle}
+ \frac{(n-1)!!}{2^h}\lambda^n
+       \frac{(F\prod_i T_i)^{h-1}}{\Kir^{n+1/2}} .
+\end{equation}
+
+For the Gaussian potential $Z$ of covariance $L^{-1}/2$ take
+$X_i=Z_i-d_i'Z_0$, of covariance $H/2$ and independent of $Z_0$.
+Use the cycles $A_i+T_i-T_{i-1}$ for $2\le i\le n$ and
+$A_1+T_1-A_{n+1}-T_n$. Pairing each Gaussian form with its
+holomorphic form costs $(-1)^{\binom n2}$. For the interior cycles
+the coefficients in $d\log(A_i/T_{i-1}),d\log(A_i/T_i)$ are
+$D_i=X_i\Phi_{i-1}-X_{i-1}\Phi_i$. At fixed $T_n=1$ these log
+forms eliminate all the $d\log T_i$, by successive differences.
+The remaining coefficient in $d\log A_1,d\log A_{n+1}$ is
+$D_0=X_1(\Phi_0-\Phi_n)-X_n(\Phi_0-\Phi_1)$.
+The interior log Jacobian has unit determinant by its triangular
+two-row blocks. Moving $d\log A_1$ across the interior forms
+costs an even number of transpositions.
+
+Use the tridiagonal jump calculation of \eqref{eq:3d-marked-fan}
+with $H$ in place of $G$. The endpoint cofactor gives
+$H_{1n}=A_1 A_{n+1}\prod_i T_i/F$. Substitution gives
+\[
+ \mathbb E D_iD_j=-\frac{\Phi_0^2 H_{1n} A_i A_j}{2 A_1 A_{n+1}}
+ \quad (2\le i<j\le n),\qquad
+ \mathbb E D_i D_0=-\frac{\lambda\Phi_0 H_{1n} A_i}{2}.
+\]
+Indeed $\mathbb E D_i X_1=-\Phi_0 H_{1n}A_i/(2A_{n+1})$
+and $\mathbb E D_i X_n=\Phi_0 H_{1n}A_i/(2A_1)$.
+The second equality follows by the equation at $0$.
+All $(n-1)!!$ pairings coincide, with sign $(-1)^h$ cancelling
+the grouping sign. Multiplying by $\Kir^{-3/2}/\prod_e t_e$
+gives \eqref{supp:eq-cycle}. For $\lambda=1$ this is positive.
+The spoke currents $J_i$ are positive with sum one by harmonicity.
+With $J_*$ the current on $A_1$, the other path currents are
+$1-J_*$ on $A_{n+1}$ and $J_*-\sum_{j<i}J_j$ on $A_i$
+for $2\le i\le n$. They are bounded in absolute value by one.
+
+\subsection{A shifted Newton integral}
+
+Set $\lambda=1$, $p=n+1/2$, $d=n+3$, $a_i=1/A_i$, $b_i=1/T_i$
+and $q=\Kir/F$. In conductances the scalar is
+\[
+ \frac{(n-1)!!}{2^h}(\det H)^{d/2} q^{-p}
+        \prod_i a_i^{h-1/2}\prod_i b_i^{1/2}.
+\]
+Here $q$ is the energy with voltage one at $0$. The scale
+integral gives $q^{-p}$ by replacing it with $e^{-q}/\Gamma(p)$
+and integrating over the entire conductance orthant.
+For a unit vector $e$ set $x_0=x_{n+1}=e$. Then
+$(\det H)^{d/2} e^{-q}$ is the integral against
+$\prod_{i=1}^n d^dx_i/\pi^{d/2}$ of
+\[
+ \exp\left(-\sum_{i=1}^{n+1}a_i|x_i-x_{i-1}|^2
+           -\sum_{i=1}^n b_i|x_i|^2\right)
+\]
+by completing squares. Integrating the conductances first produces
+the bare integral
+\begin{equation}\label{supp:eq-newton}
+ \frac{(n-1)!!\,\Gamma(h+1/2)^{n+1}\Gamma(3/2)^n}
+      {2^h\Gamma(p)\pi^{nd/2}}
+ \int\prod_{i=1}^n\frac{d^dx_i}{|x_i|^3}
+     \prod_{i=1}^{n+1}|x_i-x_{i-1}|^{2-d}.
+\end{equation}
+All factors here are positive. We prove finiteness below.
+
+Choose a perpendicular real unit vector $e'$ and set
+$v=e+\mathrm i e'$, $v^2=0$ with the bilinear pairing.
+Move the left endpoint to $f=e+s v$ with $s\ge0$.
+The stationary energy becomes $q(1+2sJ_*)$, by the outgoing
+current at unit voltage and the null square of the variation.
+Each insertion $b_i v\cdot x_i$ has mean $qJ_i$ after the
+shift, and pair covariances vanish. Both assertions follow by
+Gaussian integration with fixed conductances. Thus inserting
+the powers $d_i$ multiplies the scale integral by
+$(p)_D\prod_i J_i^{d_i}(1+2sJ_*)^{-p-D}$.
+
+On integrating conductances first the multiplier on the shifted
+integrand of \eqref{supp:eq-newton} is
+$\prod_i(3/2)_{d_i}(v\cdot x_i/|x_i|^2)^{d_i}$.
+Invert the positions by $x\mapsto x/|x|^2$. The two incident
+Newton factors, the spoke and the Jacobian leave $d^dx/|x|$
+at each interior vertex. Set $r=(1+2s)^{-1/2}$ and $y=r^2 f$.
+The endpoints become $y,e$ and the external multiplier is
+$r^{d-2}$. The insertions are powers of $X=v\cdot x$. In particular
+\[
+ |y|=r,\qquad e\cdot y=(1+r^2)/2,\qquad X(y)=r^2 .
+\]
+For complex arguments $|y|$ denotes the continued square root
+of the bilinear square. We interpret all these steps by angular
+integration first, justified below.
+
+\subsection{Transport of the marked factors}
+
+Write $R=|x|$, $S=|S^{d-1}|$, $\nu=(d-1)/2$,
+$F_0(z)=\sum_{k\ge0}z^k/(k!(\nu)_k)$. With measure $d^dx/R$,
+the operator $A=-R\Delta$ has kernel
+\[
+ H_\sigma(x,y)=
+ \frac{\sigma^{1-d}}{S\Gamma(d-1)}
+ e^{-(R+|y|)/\sigma}
+ F_0\left(\frac{R|y|+x\cdot y}{2\sigma^2}\right)
+ \quad(\sigma>0)
+\]
+for its heat flow. Indeed $zF_0''+\nu F_0'=F_0$ gives
+$\partial_\sigma H_\sigma=-A_x H_\sigma$. For real arguments the
+angular variable $(1+\cos\theta)/2$ has beta law $(\nu,\nu)$.
+The $k$th term in the series has mass
+$e^{-R/\sigma}(R/\sigma)^k/k!$ and radial gamma law of shape
+$2\nu+k$, scale $\sigma$, with mean cosine $k/(2\nu+k)$.
+It follows that the kernel has mass one, mean $x$ and mean squared
+distance $(2\nu+1)(2R\sigma+2\nu\sigma^2)$ from $x$.
+This proves convergence to the identity, also on continuous
+functions of polynomial growth by the higher gamma moments.
+Expanding in $1/\sigma$ under the exponential and using
+$(d-2)_{2k}=4^k(\nu-1/2)_k(\nu)_k$ gives the binomial expansion of
+\[
+ \int_0^\infty H_\sigma(x,y)d\sigma
+       =\frac{|x-y|^{2-d}}{(d-2)S}
+\]
+for distinct real points.
+
+Put $D_v=v\cdot\nabla$, $E=x\cdot\nabla$, $V=R D_v$ and
+$B=X\Delta-(d-1+2E)D_v$ in this proof only.
+By the product rule
+\[
+ [A,X]=-2V,\qquad [A,V]=B,\qquad [A,B]=0 .
+\]
+For the last identity the commutators of $R\Delta$ with both terms
+of $B$ are $2R D_v\Delta-(X/R)(d-1+2E)\Delta$.
+The three operators $X,V,B$ commute by $v^2=0$ and Jacobi.
+Thus transport in the first argument gives
+\begin{equation}\label{supp:eq-transport}
+ H_s X H_t=(X+2s V-s^2B) H_{s+t}
+\end{equation}
+and likewise $V,B$ transport to $V-sB,B$.
+To justify this on products, integrate $H_{s-u}$ against the
+proposed right side at time $u$ for $0<u<s$. Its derivative is
+zero by the commutators and integration by parts in the ordinary
+Laplacian. The exponential decay at infinity follows from the
+bound by a constant times $\exp(2\sqrt{|z|})$ for $F_0$ and
+each fixed derivative. At the origin the radial derivatives
+remain bounded. Indeed on functions of $R,w=x\cdot e$ one has
+\[
+ V=X\partial_R+R\partial_w,\qquad
+ B=X(\partial_w^2-\partial_R^2)
+           -(d-1+2R\partial_R+2w\partial_w)\partial_w
+\]
+and powers of $X$ commute through both. Taking the limits in $u$
+gives the identity and the semigroup law. At fixed positive times
+one may continue the first endpoint along $y$, since its squared
+length stays positive and the exponential estimates are uniform
+on compact portions of this path.
+
+\subsection{Integration and the two simplex laws}
+
+Write $\sigma$ for the sum of the $n+1$ heat times and $\tau_i$
+for their first $i$ partial sums divided by $\sigma$. The measure
+is $\sigma^n d\sigma\,d^n\tau$ on the ordered simplex of volume
+$1/n!$. Set $u=1/\sigma$. By \eqref{supp:eq-transport} all powers
+are transported to the left endpoint as powers of
+$X+2\tau_i V/u-\tau_i^2 B/u^2$ acting on $H_\sigma(x,e)$.
+The endpoint identity $(X+2V/u-B/u^2)H_\sigma=H_\sigma$ follows
+by taking the right heat time to zero since $X(e)=1$. Commutativity
+permits this substitution throughout the product.
+
+Under $\exp(zV/u)$ the arguments $R,w$ become
+$R+zX/u,w+zR/u+z^2X/(2u^2)$ at fixed $X$. At $x=y$ the argument
+of $F_0$ becomes $(u(1+r)+zr)^2/4$. For $Z$ the first coordinate
+of a uniform unit vector in dimension $d-1$,
+$F_0(b^2/4)=\mathbb E\exp(bZ)$ by the even moments
+$(1/2)_k/(\nu)_k$. Consequently the exponential and series together
+become
+\[
+ \mathbb E\exp\{-u(1+r)(1-Z)+z(rZ-r^2)\}.
+\]
+Reading powers of $z$ replaces $V/u$ by $rZ-r^2$ and $X$ by $r^2$.
+Since $d=n+3$, the total scale measure is $du$ after reversing
+limits. The exponential at $z=0$ integrates to $1/((1+r)(1-Z))$.
+Before weighting, $(1-Z)/2$ has both beta parameters $(n+1)/2$,
+so $\mathbb E(1-Z)^{-1}=n/(n-1)$. The unmarked integral in
+\eqref{supp:eq-newton}, excluding its prefactor, is therefore
+\[
+  \frac{((d-2)S)^{n+1}}{n!\, S\Gamma(d-1)}
+       \frac{n}{2(n-1)} .
+\]
+Multiplying by the prefactor, using $S=2\pi^{d/2}/\Gamma(d/2)$
+and $\Gamma(j+1/2)=\sqrt\pi\,(2j)!/(4^j j!)$, gives
+$\pi^h T_n$. Homogeneity restores the factor $\lambda^n$ and
+one further $\lambda$ for each current.
+
+After weighting write $Z=1-2Y$, where $Y$ has beta parameters
+$((n-1)/2,(n+1)/2)$. Independently, take the $\tau_i$ to be
+$n$ sorted uniform draws. With expectation on the left under
+the unit-source graph measure divided by its mass, we have proved
+\begin{align}
+ \sum_{k=0}^{2D} c'_k r^k
+   &=\mathbb E_{\tau,Y}\prod_{i=1}^n
+       (\tau_i^2+2rZ\tau_i(1-\tau_i)+r^2(1-\tau_i)^2)^{d_i},
+                 \label{supp:eq-cycle-weights}\\
+ \mathbb E\left[(1+2sJ_*)^{-p-D}\prod_i J_i^{d_i}\right]
+   &=\frac{\prod_i(3/2)_{d_i}}{(p)_D}
+      \frac{2r^{n+1}}{1+r}\sum_{k=0}^{2D} c'_k r^k .
+                 \label{supp:eq-cycle-res}
+\end{align}
+The first line defines the coefficients. They are positive since
+all powers of $Z$ have positive mean, by the factor $1+Z$ tilting
+the symmetric density proportional to $(1-Z^2)^{(n-3)/2}$.
+Only beta moments and integrals of monomials on an ordered simplex
+are required. For $a$ extra powers of $J_*$, replace
+$2r^{n+1+k}/(1+r)$ in the right side by
+\[
+ \frac{2}{(a+1)(p+D)_a}
+  \left[\left(\frac{n+k}2\right)_{a+1}
+              -\left(\frac{n+k-1}2\right)_{a+1}\right].
+\]
+Indeed the factor being replaced equals $(r^{n-1+k}-r^{n+k})/s$.
+This extracts the moment by Taylor expansion at zero.
+
+Equivalently, under the measure weighted by the ordered spoke
+monomial and normalized, draw $k$ with weights $c'_k/\sum_j c'_j$.
+Then $J_*$ has the law of $P_1+U P_2$ with $U$ independently
+uniform and $P$ Dirichlet $((n+k)/2,1/2,(n+2D-k)/2)$ at this $k$.
+Multiplication by an independent gamma variable of shape $p+D$
+gives Laplace transform at $2s$ equal to
+$r^{n+k}\int_0^1(1+2su)^{-1/2}du=2r^{n+1+k}/(1+r)$.
+Averaging gives \eqref{supp:eq-cycle-res} divided by its value at
+zero, determining all moments on the compact interval.
+
+For the operator, set $s=0$ and multiply the spoke vector by an
+independent gamma scale of shape $p$ and rate one. The moments
+in \eqref{supp:eq-cycle-res} now give the joint law
+$G_i(1-4Y\tau_i(1-\tau_i))$ with independent unit-rate gamma
+variables $G_i$ of shape $3/2$, independent also of $Y,\tau$.
+Both laws have exponential moments near the origin by domination
+by the scale or the sum of the $G_i$. A uniform permutation
+unsorts the times. Now the $(2\tau_i-1)^2$ are independent beta
+variables of parameters $(1/2,1)$. Splitting each $G_i$ with
+this fraction gives the scaled currents as independent gamma
+entries of shape $1/2$ plus independent exponentials multiplied
+by a common $1-Y$. The latter group's total before multiplication
+has shape $n$ and after it has shape $(n+1)/2$. Each group has
+Dirichlet proportions independent of the totals. Thus the
+permuted unit-source currents have the law of
+\[
+       W P+(1-W)Q,\qquad
+ W\text{ beta }(n/2,(n+1)/2),\quad
+ P\text{ Dirichlet }(1/2,\ldots,1/2),\quad
+ Q\text{ Dirichlet }(1,\ldots,1),
+\]
+with independent draws. Before normalization, expansion at fixed
+$1-Y$ gives the polynomial in Theorem~\ref{thm:3d-cycle} at
+$z=1-Y$. Averaging and dividing by $(p)_D$ gives its current factor.
+
+The matter cycle has one flavour and two orientations. Number
+the odd letters at vertex $j$ by $2j,2j+1$ in order $\psi,c$.
+In edge order the first list starts with $2$, continues with
+$(2j,2j-1)$ for $2\le j\le n$ and ends with $0,2n+1,1$.
+The reverse gives $0,2,3,\ldots,2n+1,1$. Their inversion counts
+$5n-2$ and $2n$ are even, so their sum cancels the reflection
+divisor. Including all $n!$ root assignments gives
+\eqref{eq:3d-labelled-cycle} with the single unpaired ghost
+at vertex zero.
+
+\subsection{Justification of the order of integration}
+
+At fixed conductances the Gaussian integral is absolutely
+convergent. At fixed radii, expand each angular exponential in
+powers of the dot product on its link, with absolute convergence
+on the spheres. After angular integration every term is nonnegative.
+Indeed even sphere moments are positive multiples of the sum of
+pairings, while odd moments vanish. Following the contractions
+leaves closed loops of value $d$ or bilinear products of $e,f,v$,
+all nonnegative. This is true also with $y$ in place of $f$.
+Tonelli's theorem thus applies after angular integration. Integrating
+the conductances on those coefficients gives the binomial coefficients
+of $(R^2+S_1^2-2w)^{-(d-2)/2}$ in the dot product $w$ of points of
+radii $R,S_1$. Under inversion $R^2+S_1^2$ and $w$ acquire the same
+factor $(R S_1)^{-2}$. Thus inversion acts coefficient by coefficient
+even where a complex pointwise binomial series might diverge.
+
+The heat kernel has nonnegative coefficients in the same dot
+product. Their time integrals agree with the Newton coefficients
+by the power series about $w=0$. This justifies replacing each
+link by its heat integral. At fixed positive times the position
+integrals in the composition converge absolutely. The exponential
+bound for a real adjacent pair contains
+$\exp(-(\sqrt R-\sqrt{S_1})^2/\sigma_i)$. At the shifted endpoint
+one has $\exp((-R+O(\sqrt R))/\sigma_1)$ for the increasing
+interior radius. The Dirichlet quadratic form on the square roots
+of the radii is positive definite, so together these bounds absorb
+all fixed polynomial factors. The final time integral is finite by
+the beta computation above.
+
+The \ghkey{cycle-density}{density check} uses every omitted time
+through six loops. The \ghkey{cycle-coulomb}{transport check} and
+\ghkey{cycle-integer}{integer simplex calculation} independently
+evaluate marked moments. The \ghkey{cycle-mixing}{labelled sum}
+includes examples at $n=48,120$.

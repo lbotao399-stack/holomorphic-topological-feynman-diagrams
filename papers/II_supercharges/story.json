@@ -289,5 +289,33 @@
       "N_2\\^r",
       "4\\\\pi"
     ]
+  },
+  {
+    "id": "3d-cycle",
+    "claim": "The direct abelian cycle on n B jets at even order is the labelled simplex mean times the bare kernel and the sum of charge powers.",
+    "files": [
+      "sec3_cycle",
+      "supp_cycle"
+    ],
+    "window": 32,
+    "all": [
+      "eq:3d-labelled-cycle",
+      "T_n",
+      "b_k"
+    ]
+  },
+  {
+    "id": "3d-neutral-low",
+    "claim": "For unequal nonzero real charge magnitudes the neutral comparison holds through degree two in every spin and in every degree at spins nine and ten.",
+    "files": [
+      "sec3_cycle",
+      "supp_neutral"
+    ],
+    "window": 32,
+    "all": [
+      "thm:3d-low",
+      "33x",
+      "82x"
+    ]
   }
 ]
