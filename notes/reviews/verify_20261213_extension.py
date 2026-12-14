@@ -6659,6 +6659,21 @@ def verify_projective_marks():
     return [a/(n+e) for a,n in ((b,"theta4"),(b,"theta5"),(b,"projective"),(REV,"2026-12-14-theta4")) for e in (".md",".py",".json")]
 
 
+def verify_rank_systems():
+    b=ROOT/"explore/five-d-cs-costello/order-six/paired-extra"
+    a,c,d=[read(b/(n+".json")) for n in ("periods","cells","leading")]
+    x,y=[read(REV/("2026-12-14-"+n+".json")) for n in ("periods","chain-leading")]
+    require(len(a["cores"])==25 and sum(z["labels"] for z in a["cores"].values())==8971 and
+            sum(z["graphs"] for z in a["cores"].values())==3966 and a["weights"]==[[2,8925],[4,8195],[6,68]]
+            and a["signs"]==[[-1,4287],[0,355],[1,4329]] and len(x)==7 and sum(z["nodes"] for z in x)==3465,
+            "all four positions and seven original segment checks")
+    require(c["cores"].keys()==a["cores"].keys() and c["volume"]==sum(z["volume"] for z in c["cores"].values())==55151847512
+            and d["coefficient"]==y["101"][1]=="-1/17280" and d["powers"]==y["101"][0],
+            "combined volume and extremal coefficient")
+    return ([b.parent/"README.md",b/"periods.md"]+[b/(n+e) for n in ("periods","cells","leading") for e in (".json",".py")]
+            +[REV/("2026-12-14-"+n+e) for n in ("periods","chain-leading") for e in (".md",".json",".py")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6977,6 +6992,7 @@ def assessment():
     evidence += verify_path_groups()
     evidence += verify_displacements()
     evidence += verify_projective_marks()
+    evidence += verify_rank_systems()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(767,2048), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

@@ -23,6 +23,17 @@ On 383–385, the [original current theorem](aligned-currents/README.md) evaluat
 
 The [aligned prism calculation](aligned/README.md) now evaluates every polynomial for graphs 383–385. The [second calculation](../../../notes/reviews/2026-12-13-aligned.md) verifies all 405 periods by independent radial summation and residues. Use `shifted_finite` from [the integrated table](aligned/evaluate.json) with the two 383 lines deleted from the reduced list. There remain 8,975 labels on 3,968 graphs. The 68 leading-rank labels are all ordinary.
 
+The [joint initialized equations](paired-extra/periods.md) give
+the three coefficients in 25 ordinary differential systems
+with explicit gamma initial data. All 8,971 remaining labels have
+exact position integrations at unit core lengths. The
+[original-segment check](../../../notes/reviews/2026-12-14-periods.md)
+and [independent leading term](../../../notes/reviews/2026-12-14-chain-leading.md)
+recover the signs and the collected extremal coefficient on core 26.
+The auxiliary initial-point enclosure concerns a deformed scalar.
+The continuation to the undeformed constants has not been
+numerically evaluated by this method.
+
 ## Reduction with one soft external leg
 
 The [three-point formula](cartan/README.md) gives the unknown powers
