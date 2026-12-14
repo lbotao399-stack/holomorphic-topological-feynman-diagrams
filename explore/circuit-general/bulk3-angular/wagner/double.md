@@ -283,3 +283,32 @@ The floor after multiplication by $10^{28}$ is $-68955874431958346$.
 The [independent integration](../../../../notes/reviews/2026-12-13-wagner-stream.md)
 checks each sector. Replace 392 by 354 in the driver commands above
 and compare the final output with [354.json](354.json).
+
+## Graph 405
+
+For [405](405.json) the anchors are $0,4,5$, the spectator is $1$
+and the linked pair is $6,7$. Of the original 1,359,627 scalar terms,
+3,294 have paired sum $-1$ and 333 have paired sum $-2$, including
+73 with both powers negative. Across sixteen spectator classes
+the 329,559 fixed-level systems leave 101,992 coordinates at
+link power one. The three sweeps leave 51, 3 and 0 respectively.
+
+The 21,712,468 terminal terms comprise 13,059,023 triangle products,
+8,551,213 path contributions and $82634+17704+1894$ two-point
+products at angular orders zero, one and two. Combining equal
+labels yields 5,551,434 endpoint coefficients. The two planes have
+$17580+28624=46204$ rows and zero residual diagonal. With the
+two-point contribution the [unit-frame](../README.md#current-and-orientation-conventions)
+answer is
+$$
+-\frac{366629769559706903}{2111914222387200000}
++\frac{22177803187764181}{14666070988800000}\zeta(3)
++\frac{82503781}{301771008000}\zeta(3)^2
++\frac{4407127057741}{3259126886400}\zeta(5)
+-\frac{2894583431}{958003200}\zeta(7).
+$$
+The [independent integration](../../../../notes/reviews/2026-12-13-wagner-stream.md)
+reproduces all five coefficients and places $10^{28}$ times this
+period strictly between $-35370774509739150$ and $-35370774509739149$.
+Replace 392 by 405 in the driver commands and compare the final
+output with [405.json](405.json).

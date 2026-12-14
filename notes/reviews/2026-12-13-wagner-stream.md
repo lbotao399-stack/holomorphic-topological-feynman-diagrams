@@ -4,7 +4,8 @@
 [Verifier](2026-12-13-wagner-stream.py) ·
 [Receipt for 354](2026-12-13-wagner-stream-354.json) ·
 [Receipt for 392](2026-12-13-wagner-stream-392.json) ·
-[Receipt for 398](2026-12-13-wagner-stream-398.json)
+[Receipt for 398](2026-12-13-wagner-stream-398.json) ·
+[Receipt for 405](2026-12-13-wagner-stream-405.json)
 
 ## Checks on the input and the complete terminal stream
 
@@ -114,6 +115,7 @@ the signed bare period by $10^{28}$ using the
 | [354](2026-12-13-wagner-stream-354.json) | 1,253,715 | 16,900,464 | 4,340,151 | 17,479 | 30,184 | −68955874431958346 |
 | [392](2026-12-13-wagner-stream-392.json) | 1,760,889 | 34,227,726 | 9,504,807 | 17,559 | 28,885 | −110140158454598979 |
 | [398](2026-12-13-wagner-stream-398.json) | 1,320,555 | 15,735,947 | 3,796,848 | 17,527 | 28,785 | 419700482742340967 |
+| [405](2026-12-13-wagner-stream-405.json) | 1,359,627 | 21,712,468 | 5,551,434 | 17,580 | 28,624 | −35370774509739150 |
 
 For 354 the two charts require 1,250 original determinant evaluations.
 Both the input and terminal strict-cut margins have minimum one.
@@ -147,6 +149,19 @@ of 178 distinct scalar factors. Negative orders $-4$ through $-1$ on
 the product plane and $-5$ through $-1$ on the path plane vanish
 separately. The sum of both finite orders and the direct contribution
 agrees in all five channels with [the production value](../../explore/circuit-general/bulk3-angular/wagner/398.json).
+
+For 405 both charts pass with 1,250 original determinant evaluations.
+The least strict-cut margin of either the scalar inputs or the terminal
+rows is one. The sixteen spectator classes contain 333 input terms
+with paired sum $-2$, including 73 with both powers negative.
+For the direct sector I checked all 1,894 fourth moments and
+17,704 second moments by signed-axis interpolation. Together with
+82,634 ordinary two-point products they reduce to 14,397 groups
+on 412 distinct factors. Every endpoint coefficient in all 22
+buckets agrees. Negative orders $-4$ through $-1$ on the product
+plane and $-5$ through $-1$ on the path plane cancel separately.
+The five finite coefficients after the direct addition agree with
+[the production value](../../explore/circuit-general/bulk3-angular/wagner/405.json).
 
 ## Reproduction
 
