@@ -6839,6 +6839,26 @@ def verify_four_finals():
             +[p/(a+e) for p,a in ((b,"direct_four"),(REV,n+"four-direct"),(REV,n+"z5-169")) for e in (".md",".py",".json")])
 
 
+def verify_21_graphs():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    n="2026-12-14-z5-"
+    names=["z5_112.py","z5_end_square.py","z5_one_unit.py","path_square.py","pair_orbits.py"]
+    r,p,q=map(lambda j:read(b/(j+".json")),("first_last","pair_twenty_one","joint_903"))
+    t=read(REV/(n+"twenty-one.json"))
+    require(len(r["profiles"])==len(p["indices"])==21 and r["real"]==102 and len(r["direct"])==19
+            and len(p["pairs"])==210 and p["real_counts"]==t["spectra"]["real"]
+            and sum(i*j for i,j in p["real_counts"])==1102 and len(q["pivots"])==903
+            and t["spectra"]["sign"][0]==231 and t["budget"]["certificates"]==3780,"combined profiles on twenty-one graphs")
+    paths=[b/v for v in names]+[b/("pair_twenty_one"+e) for e in (".md",".json")]
+    for a,i in zip(r["extra"],(109,152,154,196),strict=True):
+        x,y=b/("unit_%d.json"%i),REV/(n+str(i)+".json")
+        require(a["index"]==read(x)["rank"]["index"]==i and a["rank"]==[4,7,8,9]
+                and a["square"][-1]==read(y)["plane"]["rows"] and a["mean"]["ranks"]==[4,11,21,10],"direct square")
+        paths.extend([x,y])
+    return (paths+[REV/(n+"196"+e) for e in (".py",".md")]+
+            [a/(v+e) for a,v in ((b,"first_last"),(b,"joint_903"),(REV,n+"twenty-one")) for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7169,6 +7189,7 @@ def assessment():
     evidence += verify_puncture_quantum()
     evidence += verify_smooth_vacuum()
     evidence += verify_four_finals()
+    evidence += verify_21_graphs()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(3071,8192), "B6": Fraction(383,512), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

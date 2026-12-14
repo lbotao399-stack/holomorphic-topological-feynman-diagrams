@@ -10,7 +10,7 @@ from z5_blocked import blocked
 from z5_112 import jobs
 import gc, json, ctypes
 
-indices = (151, 146, 130, 135, 148)
+indices = (151, 146, 130, 135, 148, 109, 154)
 
 
 def trim():
@@ -29,7 +29,7 @@ def direct(index, folder):
     slot = jobs(index)[0]
     k = int(slot[0])
     assert slot == str(k) * 2
-    assert data["edges"][15] in ([8, 9], [10, 11])
+    assert data["edges"][15] in ([8, 9], [9, 10], [10, 11])
     mapping = {e: j for j, r in enumerate(C) for e in r.edges}
     target = mapping[15]
     chains = [j for j, r in enumerate(C) if len(r.edges) > 1]

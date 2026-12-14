@@ -10,6 +10,8 @@ from one_square import g, Matrix, m
 
 def jobs(i):
     direct = tuple(m.base.DATA[i]["edges"][15])
+    if direct == (9, 10):
+        return ("00", "02", "22")
     assert direct in ((8, 9), (10, 11))
     return ("11", "12", "22") if direct == (8, 9) else ("00", "01", "11")
 

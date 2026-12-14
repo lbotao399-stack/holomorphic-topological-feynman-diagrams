@@ -14,7 +14,10 @@ def rank(i, channels, discs):
     d, S, f, h, fields = chart(i, discs)
     x = P([0, 1])
     one = P([1])
-    u, v = (x + one, h) if jobs(i)[0] == "11" else (x, one)
+    if tuple(m.base.DATA[i]["edges"][15]) == (9, 10):
+        u, v = x, one + h
+    else:
+        u, v = (x + one, h) if jobs(i)[0] == "11" else (x, one)
 
     def row(j):
         return [
