@@ -67,6 +67,12 @@ include a [triangle](sphere_triangle.md) that combines with the
 open one in the [cubic primitive](cubic_primitive.md). There is
 a [finite formula](cubic_checks.md) for the geometric part.
 
+The [second sphere](closed_ward.md) completes the local initial
+values through degree zero on **every** input. Thirteen coefficients
+in the holomorphic cubic cancel the entire remaining four-vector
+defect. This uses the single-chart first correction pulled back
+to the other chart and works with moving scalars at both divisors.
+
 ## Space, charges and domain
 
 Let

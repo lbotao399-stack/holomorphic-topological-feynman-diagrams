@@ -6330,6 +6330,22 @@ def verify_lowclosed():
     return [b/(n+e) for n in names for e in (".md",".py",".json")]+[b/"cubic_primitive.md"]
 
 
+def verify_second_sphere():
+    b=ROOT/"explore/twistor-type-i/twistor/heat"
+    x=read(b/"closed_ward.json")
+    y=read(REV/"2026-12-14-second-sphere.json")
+    a=("boxes","tree","scalar","advection","bracket")
+    r=("disk","sphere","trees","divergence","transport","bracket")
+    require([[p[n]["terms"] for n in a] for p in x]==[
+               [3744,13608,14220,0,0],[0,31284,35820,60390,48888],[0,26640,0,131634,128088]]
+            and [[p[n][0] for n in r] for p in y]==[
+               [21,36,57,69,0,0],[0,0,516,495,1533,1416],[0,0,972,0,6702,6624]]
+            and x[2]["bracket"]["norm"]==1277640,
+            "Full off-shell second sphere, including both moving logarithmic scalar slots")
+    return [b/"README.md"]+[q/(n+e) for q,n in ((b,"closed_ward"),(REV,"2026-12-14-second-sphere"))
+                            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6624,9 +6640,10 @@ def assessment():
     evidence += verify_cubetensor()
     evidence += verify_unit130()
     evidence += verify_lowclosed()
+    evidence += verify_second_sphere()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
-                  "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(191,512), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
