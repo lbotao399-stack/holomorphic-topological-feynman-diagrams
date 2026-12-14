@@ -4279,6 +4279,15 @@ def verify_cubeone():
     return [b/("cube_"+n+e) for n in ("sign","sector") for e in (".md",".py",".cpp",".json")]+[b/"cube_mean.cpp"]
 
 
+def verify_cube_first():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    a=read(b/"cube_first.json")
+    require((a["index"],a["bare"],a["compressed"],a["rank"],a["equations"])==(298,53134,53888,45,153)
+            and (a["simple"],a["boundary"],a["critical"])==(44993,10530,8124)
+            and len(a["tensor"])==16,"Three-current reduction and convergent shifts for all 48 slots")
+    return [b/("cube_first"+e) for e in (".py",".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4453,6 +4462,7 @@ def assessment():
     evidence += verify_three_star()
     evidence += verify_odd_tetra()
     evidence += verify_cubeone()
+    evidence += verify_cube_first()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

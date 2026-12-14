@@ -47,8 +47,10 @@ expansions have been evaluated.
 For the cube with two heavy faces the [shifted star argument](cube_lift.md)
 gives an ordinary multiple zeta bound of weight seven for the bare
 integral at 298. The [independent calculation](../../../notes/reviews/2026-12-13-cube-lift.md)
-confirms all 280,090 reduced terms. The individual coefficients
-remain open.
+confirms all 280,090 reduced terms. The [first moments](cube_first.md)
+at 298 also have weight at most seven. The 48 entries reduce to
+the bare integral and two other scalars. Their individual zeta
+coefficients remain open.
 
 ## Physical values and residual graphs
 
