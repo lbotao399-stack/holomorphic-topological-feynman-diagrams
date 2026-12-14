@@ -4,9 +4,10 @@ The [thirteen-wave test](../README.md#exactness-of-the-four-loop-fusion-equation
 can be solved by a single argument for every number $n\ge10$ of initial
 waves. This covers **every genus $g\ge3$** at $n=2g+5$.
 The result concerns a single generic conserved configuration.
-It permits a different solution for each configuration. Constructing
-one symmetric trace depending only on the final momenta over all
-configurations is still a separate problem.
+It permits a different solution for each configuration. For doubly
+soft primary data, the [global proof](global.md) now constructs
+one symmetric polynomial in the final momenta. See also the
+[leading symbol](top.md) and the [all-genus local induction](induction.md).
 
 Take covectors $p_1,\ldots,p_n$ in five dimensions with $\sum_i p_i=0$.
 Let a motion mean vectors $v_i$ with $p_i(v_i)=0$ and $\sum_i v_i=0$.
@@ -192,5 +193,5 @@ At $n=13$ the rank is 1,918 and the freedom in assigning the
 proof replaces the need to find a new full-rank minor. The
 configuration-dependent scalar values need not agree when one
 changes the initial momenta but keeps a final set of groups fixed.
-This theorem therefore leaves the global polynomial primitive and
-the general higher-genus master equation open.
+The [global primitive](global.md) uses additional polynomial and
+softness hypotheses to address this issue in the bulk equation.

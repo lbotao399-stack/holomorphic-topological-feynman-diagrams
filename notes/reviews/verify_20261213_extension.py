@@ -6722,6 +6722,21 @@ def verify_pair_orbits():
     return [d/(n+e) for d,n in ((b,"pair_orbits"),(REV,"2026-12-14-z5-pair-orbits")) for e in (".md",".py",".json")]
 
 
+def verify_global_bcov():
+    b=ROOT/"explore/iib-bcov/operator/fusion-general"
+    x=read(b/"induction.json")
+    y=read(b/"top.json")
+    require([r["genus"] for r in x]==[4,5,6,7,8] and sum(r["minors"] for r in x)==280
+            and all(r["external"]==2*r["genus"]+4 and Fraction(r["signed_test"])!=0 for r in x)
+            and [sum(r["soft"][i] for r in x) for i in (0,1)]==[235,33],"mixed genus induction")
+    require([r["dimension"] for r in y["ranks"]]==[1,3,7,17,35,76,149]
+            and all(r["minor"] for r in y["ranks"]) and y["polarization"]["coefficients"]==read(REV/"2026-12-14-bcov-top.json"),
+            "maximal simultaneous quadratic symbols")
+    return ([b.parent/"README.md",b/"README.md",b/"global.md",REV/"2026-12-14-global-bcov.md",REV/"2026-12-14-bcov-induction.md"]
+            +[REV/("2026-12-14-bcov-top"+e) for e in (".md",".json",".py")]
+            +[b/(n+e) for n in ("top","induction") for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7045,9 +7060,10 @@ def assessment():
     evidence += verify_joint_failures()
     evidence += verify_six_conditional()
     evidence += verify_pair_orbits()
+    evidence += verify_global_bcov()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
-                  "B5": Fraction(767,2048), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(1535,4096), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

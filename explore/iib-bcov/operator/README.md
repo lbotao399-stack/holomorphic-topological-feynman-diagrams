@@ -1244,6 +1244,15 @@ At a generic old point of this divisor use $z$ for a transverse local coordinate
 
 The fixture in the replay gives six nonparallel class sums spanning four dimensions. For six classes with two rows each, the off-diagonal residue and gauge equations have zero kernel. The same holds with five rows per class. At six rows per class, each block has one linear relation on its rows. The square of its vector of coefficients gives a symmetric matrix in the block kernel after a diagonal gauge, and the replay finds the six independent kernels. On a five-wave class split to six, the soft test detects a nonzero common fused residue directly. [Fixed-divisor and soft-split residue calculations](trace_pole.py)
 
+### Local bulk consistency beyond genus three
+
+The [polynomial exactness theorem](fusion-general/global.md) constructs
+a single symmetric trace from a doubly soft closed potential at every
+genus at least three. The [local induction](fusion-general/induction.md)
+checks mixed diagrams with lower-genus vertices and lifts the resulting
+primary solutions through the descendant complex. The [five hard slots](fusion-general/top.md)
+give explicit leading symbols.
+
 ### Genus-three bulk consistency and the trace counterterm
 
 A lower bound on the transverse trace variation at arbitrary arity follows by imposing three powers of momentum at each soft slot. Suppose the symmetric trace symbol $C$ vanishes to this order on the conserved locus, and its transverse boundary vanishes. For an $(n+1)$-tuple of wave momenta the potential at slot $i$ is $\Phi_i=\sum_{j\ne i,\,j\ {\rm slot}}p_j C_{ij}$, with $C_{ij}$ the symbol after fusing that pair. At independent slots $i,j$, vanishing implies $\Phi_i-\Phi_j$ lies in their two-dimensional momentum span. Indeed use an adapted frame with $p_i=e^1,p_j=e^2$ and polarize only these two slots by the four-vector $e_2\wedge e_3\wedge e_4\wedge e_5$ and the bivector $e_1\wedge e_k$ for $k=3,4,5$. The three pairings measure the difference on the common kernel of the two covectors.
