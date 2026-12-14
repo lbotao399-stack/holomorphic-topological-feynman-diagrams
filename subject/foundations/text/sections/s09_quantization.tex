@@ -77,6 +77,22 @@ A'_{rs}=-\frac12\sum_{e,f}C'_{re}\,C'_{sf}\,K'_{ef}\,dt_e\wedge dt_f,\qquad K'=C
 \end{proof}
 \origin{$H=0$: $\ell(S')<|S'|$, vacuous; check: each step, $1826/1826$ cases, $H\le3$; $D\ell=|S'|-1$ and non-basic controls nonzero: \Repo{subject/foundations/bv/check_V.py}.}
 
+\begin{corollary}[Support is a sparsity matroid]\label{prop:matroid}
+$D\ge2$; $(D-1)\Gamma$: each edge repeated $D-1$ times; $(k,l)$-sparse: $|F|\le k|V_F|-l$ for every edge set $F\ne\varnothing$, tight: sparse with $|F|=k|V|-l$:
+\begin{equation}\label{eq:matroid}
+\rbox{\Gamma\in\mathcal G_{H,T}(n)\iff(D-1)\Gamma\ \text{is }(D,D+1)\text{-tight};\qquad N=Dn+1,\ \Gamma\notin\mathcal G_{H,T}(n)\ \Rightarrow\ \Omega_\Gamma\equiv0}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\step{1}{Tightness} $F\subset(D-1)\Gamma$ on the edges $I_F$: $|F|\le(D-1)|I_F|$, $V_F=V_{I_F}$; induced sets maximize $|I_F|$; \eqref{eq:admissible}, \eqref{eq:count}.
+\step{2}{Support} $\Gamma\notin\mathcal G_{H,T}(n)$: a connected $S$ with $(D-1)|I_S|\ge D|V_S|-D$, i.e. $D\ell(S)\ge|I_S|$ \eqref{eq:local}. $T\ge2$: \eqref{eq:square}. $T=1$: Lemma~\ref{lem:V}. $T=0$: Steps 1, 2, 4, 5 of Lemma~\ref{lem:V} with $\Pf(A')\to1$:
+\begin{equation*}
+\Phi=\textstyle\prod_{i,\,r\le\ell}\psi'^i_r,\quad \deg_S\Phi=H\ell(S)\ge|I_S|\ \Rightarrow\ \Phi=\mathrm{vol}_S\wedge\beta,\quad \iota_E\Phi=0,\ t_e>0\ \Rightarrow\ \beta=0\ \Rightarrow\ \Omega_\Gamma=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{$0\le D+1<2D$: $(D,D+1)$-sparse sets are the independent sets of a matroid, decided by the pebble game in $O(|V|^2)$ \cite{LeeStreinu}; $D=2$: Laman graphs, counts $1,1,3,13,70,608,7222$ ($n\le7$) \cite{OEISLaman}.}
+\origin{check: pebble game $=$ \eqref{eq:admissible} on all $17{,}236$ atlas graphs, $=$ brute force on $3{,}600$ random multigraphs: \Repo{subject/foundations/checks/pebble.py}.}
+
 \begin{theorem}[Graph-level quadratic identity]\label{thm:bv}
 $T\in\{0,1\}$, $H\ge0$, $\kappa=0$, $G$ as in \eqref{eq:bv-composite}, all $\lambda$, $m$:
 \begin{equation}\label{eq:bv}

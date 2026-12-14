@@ -64,7 +64,7 @@ $\mathcal P_q(K_5)$, $\mathcal P_q(K_5-e)$ at $q\in\tfrac12+\mathbb Z$; $R_{H,1,
 For every $(H,T)$ and polynomial local interaction $\mathcal I$ with $\{\mathcal I,\mathcal I\}=0$: construct $\mathbf Q=\sum_{n\ge0}\hbar^nQ_n$, $A\star B=AB+\sum_{n\ge1}\hbar^n\mathsf P_n(A,B)$ by the same graph sums, and prove
 $$\mathbf Q^2=0\iff[\mathcal O_{\rm anom}]=0,\qquad\mathbf Q(A\star B)=(\mathbf QA)\star B+(-1)^{|A|}A\star\mathbf QB .$$
 Proved theory by theory: 4d (LLC), $\mathbb C^{3|2}$ at every order, 3d, 5d, 8d, 10d to stated orders (Paper II).
-Proved 2026-12-14 ([foundations text](foundations/text/main.pdf) Lemma 9.10, Theorem 9.11, Corollary 9.12): superspace BV theory (even action, odd pairing) $\Rightarrow$ (P1), (P2); QME $\Rightarrow\mathbf Q^2=0$ for every $(H,T)$ at $\kappa=0$; $\mathcal O_n=0$ for $T\ge2$, $n\ge1$ and $T=1$, $n$ odd; $T=0$, $n=1$: polygon $C_{H+1}$, $\omega_1=\Delta\mathcal S_H/(2\pi\mathrm i)^H$. Open: $\mathbf Q^2=0\Rightarrow[\mathcal O_{\rm anom}]=0$; Leibniz for $\star$; $\kappa\ne0$; anomalies at $T=0$, $n\ge2$ and $T=1$, $n$ even.
+Proved 2026-12-14 ([foundations text](foundations/text/main.pdf) Lemma 9.11, Theorem 9.12, Corollary 9.13): superspace BV theory (even action, odd pairing) $\Rightarrow$ (P1), (P2); QME $\Rightarrow\mathbf Q^2=0$ for every $(H,T)$ at $\kappa=0$; $\mathcal O_n=0$ for $T\ge2$, $n\ge1$ and $T=1$, $n$ odd; $T=0$, $n=1$: polygon $C_{H+1}$, $\omega_1=\Delta\mathcal S_H/(2\pi\mathrm i)^H$. Open: $\mathbf Q^2=0\Rightarrow[\mathcal O_{\rm anom}]=0$; Leibniz for $\star$; $\kappa\ne0$; anomalies at $T=0$, $n\ge2$ and $T=1$, $n$ even.
 
 **B2 (Invariant content of $Q_n$)** [open]
 Individual $Q_n$ depend on the scheme. Identify the scheme-invariant data, e.g. the differentials $d_r$ of the spectral sequence of $(\mathbf Q,\hbar)$, and prove their independence of the regulator.
@@ -87,7 +87,7 @@ $A\star B=\sum_n\frac{\hbar^n}{n!}\{\mathcal I^n,A,B\}$ and $\mathbf Q(A\star B)
 
 **B8 (Quadratic identities at $T\ge1$)** [partial: $T=1$ done]
 $$\sum_{A\in\mathcal A(G)}\varepsilon_A^{D+1}\pi_V^D(\chi_A\chi_{G/A})^D(-1)^{\binom H2\ell(A)(n-\ell(A))}\mathcal K_{G/A}[\mathcal K_A]=0 .$$
-Proved 2026-12-14 at $T\in\{0,1\}$, all $H$ ([foundations text](foundations/text/main.pdf) Lemma 9.4 (over-saturated pieces vanish, $D\ell(S')\ge|S'|$), Theorem 9.5, Corollary 9.6, [record](foundations/bv/BV.md), [lemma](foundations/bv/V_T1.md); 474/474 and 1826/1826 exact, replayed). Open: $T\ge2$; finite cutoff $L$ (faces $t_e=L$); operator-level check of the Wick step of Corollary 9.5.
+Proved 2026-12-14 at $T\in\{0,1\}$, all $H$ ([foundations text](foundations/text/main.pdf) Lemma 9.4 (over-saturated pieces vanish, $D\ell(S')\ge|S'|$), Theorem 9.6, Corollary 9.7, [record](foundations/bv/BV.md), [lemma](foundations/bv/V_T1.md); 474/474 and 1826/1826 exact, replayed). Open: $T\ge2$; finite cutoff $L$ (faces $t_e=L$); operator-level check of the Wick step of Corollary 9.5.
 
 ## C. Physics
 
