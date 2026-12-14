@@ -5180,6 +5180,24 @@ def verify_triangle_scalar():
     return [a/(n+e) for a,n in ((b,"triangle_scalar"),(REV,p)) for e in (".md",".py",".json")]
 
 
+def verify_prism_wilson():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers"
+    p=b/"prism"
+    q="2026-12-13-prism-wilson"
+    s,r=read(p/"check.json"),read(REV/(q+".json"))
+    x=read(b/"resistance.json")[5]["channels"]
+    require((s["radial_primitives"],s["star_primitives"],r["moments"],r["divisions"])==(25,98,100,196)
+            and len(r["probes"])==4, "Triangular prism primitives and reversed solves")
+    for v in x:
+        m=v["twice_pole"]
+        z=s["channels"][str(m)]
+        require(v["sha256"]==z["sha256"] and v["terms"]==z["terms"] and len(z["examples"])==2
+                and all(len(a["coefficients"])==4 for a in z["examples"])
+                and [dict(q=m,**a) for a in z["examples"]]==[a for a in r["probes"] if a["q"]==m],
+                "Triangular prism on the two transverse pole orders")
+    return [p/"README.md",p/"check.json",p/"check.py"]+[REV/(q+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5410,6 +5428,7 @@ def assessment():
     evidence += verify_square_adjacent()
     evidence += verify_turn_chains()
     evidence += verify_triangle_scalar()
+    evidence += verify_prism_wilson()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

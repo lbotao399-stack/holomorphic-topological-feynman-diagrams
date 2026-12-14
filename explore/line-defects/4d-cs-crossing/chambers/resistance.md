@@ -57,6 +57,10 @@ checks the transverse coefficients.
 The [adjacent square](square-adjacent/README.md) admits a weight-six
 bound on both channels with algebraic letters. The [independent calculation](../../../../notes/reviews/2026-12-13-square-adjacent.md)
 checks 48 coefficients in the two pole orders.
+The [prism](prism/README.md) gives level twenty-four through
+weight seven for both numerators after multiplication by the cube
+of pi. A [reversed calculation](../../../../notes/reviews/2026-12-13-prism-wilson.md)
+checks the sixteen rational coefficients.
 The [scalar triangle](triangle_scalar.md) leaves just
 $$
  d=\frac{87-22\pi^2-384\zeta(3)}{552960\pi^2}
