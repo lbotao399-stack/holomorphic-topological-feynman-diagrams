@@ -60,7 +60,9 @@ coefficient and all six rank derivatives are strictly negative.
 A separate cotree argument bounds absolute integrals even with
 a power of the ratio of largest to smallest core length.
 The [joint fourth moment](../paired-extra/strand_four.md) lowers
-the sufficient threshold to 2231.
+the sufficient threshold to 2231. Excluding
+[forbidden path pairs](../paired-extra/strand_paths.md)
+further lowers it to 1725.
 
 At seventh order, a [four-point test](rank_seven.md) and
 [two-source flow volumes](area_seven.md) give strict negativity

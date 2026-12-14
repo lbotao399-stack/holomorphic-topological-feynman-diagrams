@@ -24,6 +24,9 @@ int src[19], dst[19], flags[14][3], degree[14];
 int order[14], x[19], y[19];
 vector<int> incoming[14], outgoing[14];
 vector<int> paths[19];
+#ifdef STRAND_PATHS
+#include "strand_paths.hpp"
+#endif
 // Each strand is its directed path so far, encoded by the set of edges.
 // At a merge concatenate strands. A split cuts exactly one strand.
 void step(int i, vector<Simplex> &res) {
@@ -141,6 +144,9 @@ void test(const Simplex &a, const Simplex &b, int diff) {
   }
   if (mu <= 0) {
     measure[0]++;
+#ifdef STRAND_PATHS
+    pencil::price(a, b, 0);
+#endif
     return;
   }
   // Compute 49 integer sums in parallel with five binary digit planes.
@@ -192,13 +198,22 @@ void test(const Simplex &a, const Simplex &b, int diff) {
   ratio = max<long long>(ratio, m.excluded());
 #endif
   measure[3] += ratio;
+#ifdef STRAND_PATHS
+  pencil::price(a, b, ratio);
+#endif
 }
 int main() {
   init();
+#ifdef STRAND_PATHS
+  pencil::init();
+#endif
   int i;
   while (scanf("%d", &i) == 1) {
     fill(degree, degree + 14, 0);
     fill(measure, measure + 5, 0);
+#ifdef STRAND_PATHS
+    pencil::gain = pencil::saturated = pencil::active = 0;
+#endif
     for (int e = 0; e < 19; e++) {
       assert(scanf("%d%d", &src[e], &dst[e]) == 2);
       for (int v : {src[e], dst[e]})
@@ -215,10 +230,16 @@ int main() {
           measure[4] += x.count * y.count;
           continue;
         }
+#ifdef STRAND_PATHS
+        pencil::prepare(x.code, y.code);
+#endif
         for (auto &p : x.pieces)
           for (auto &q : y.pieces)
             test(p, q, x.code ^ y.code);
       }
+#ifdef STRAND_PATHS
+    printf("%lld %lld %lld ", pencil::gain, pencil::active, pencil::saturated);
+#endif
     printf("%d %lld %lld %lld %lld %lld\n", i, measure[0], measure[1],
            measure[2], measure[3], measure[4]);
   }

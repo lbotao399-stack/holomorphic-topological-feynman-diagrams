@@ -6547,6 +6547,15 @@ def verify_direct_fifteen():
             +[REV/("2026-12-14-z5-148"+e) for e in (".py",".md",".json")])
 
 
+def verify_strand_paths():
+    b=ROOT/"explore/five-d-cs-costello/order-six/paired-extra"
+    x=read(b/"strand_paths.json")
+    require(x["active"]==102641227 and x["gain_millionths"]==21137742761048 and x["threshold"]==1725
+            and x["scaled_upper"]==(2895736+338623*1725**2)*10**17-11384484505617481*1725**4<0,
+            "forbidden directed paths and all rank derivatives")
+    return [b/n for n in ("strand_paths.hpp","strand_paths.py","strand_paths.md","strand_paths.json","sweep.cpp")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6856,6 +6865,7 @@ def assessment():
     evidence += verify_strand_four()
     evidence += verify_seventh_sign()
     evidence += verify_direct_fifteen()
+    evidence += verify_strand_paths()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(63,128),
                   "B5": Fraction(383,1024), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
