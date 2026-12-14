@@ -4227,6 +4227,23 @@ def verify_local_descent():
             for e in (".py",".md",".json")]
 
 
+def verify_three_star():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    names=("triangle_rank","chains5","voltage5","recurrence","star_response")
+    x,y,z,u,v=(read(b/(n+".json")) for n in names)
+    require(len(x["weights"])==22 and x["determinant_sign"]==1 and len(x["values"])==9
+            and v["terms"]==462 and v["first_unchecked"]==[[5,4,5]]*3, "Core three and four-terminal star")
+    require(sum(sum(r["marks"].values()) for r in y["exterior"].values())==62
+            and max(k["max"] for k in y["degrees"].values())==128 and y["control"]["value"]=="8*pi/9"
+            and [len(r["orders"]) for r in z["cores"].values()]==[4,4] and
+            z["control"]["integral"]=="2*zeta(3)" and len(z["control"]["series"])==20,
+            "Terminal transfer and voltage slices of all adjacent marks")
+    require(u["one"]["checked_terms"]==65 and u["five"]["powers"]==[2616,6968,15353,29949,53577,89783,142919]
+            and len(u["five"]["series"])==7 and all(Fraction(t)<0 for t in u["five"]["series"]),
+            "Sector moment recursion and physical slice")
+    return [b/(k+e) for k in names for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4398,6 +4415,7 @@ def assessment():
     evidence += verify_cayley()
     evidence += verify_initial_and_real()
     evidence += verify_local_descent()
+    evidence += verify_three_star()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

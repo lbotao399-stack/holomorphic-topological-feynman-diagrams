@@ -455,4 +455,12 @@ on core one are all negative. The [exterior branches](branch5.md)
 also certify rank two on cores zero and two. On zero the
 [remaining moving poles](move0.md) require systems of ranks at
 most 34 for the fourteen exterior marks.
+The [rank on core three](triangle_rank.md) gives all ten
+directions after five integrations, counting the four domains
+separately. For the two adjacent cores the [four-terminal response](star_response.md)
+reduces to one inhomogeneous Gauss equation and lower faces.
+The [exterior systems](chains5.md) and [voltage slices](voltage5.md)
+cover all 62 marks on these cores. A separate
+[sector recurrence](recurrence.md) gives rational initial data
+and order bounds on all 43 directions across both loop orders.
 The integrated coefficients remain open.
