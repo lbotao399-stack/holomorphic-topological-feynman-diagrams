@@ -380,4 +380,15 @@ The [sharp determinant pole](poles.md) reduces the incident rule to
 after this integration. The [larger rule on core 64](post.md) and
 [separate position integrals](../../../../notes/reviews/2026-12-13-cartan-poles.md)
 check the ranks on that core and the sharpness on every core.
+The [alternative triangle split](fold.md) keeps 1,143 terms on
+the six-loop cores and contracts the other 149. Integrate five
+lengths on [eight cores with triangles](five_lengths.md) and
+[six without triangles](adjacent.md), then use the
+[four smaller cores](adjacent5.md). This gives 33 integrals in
+dimension nine and ten in dimension six. Compare the
+[two-order scalar integral](five_control.md) and the [moving pole](moving.md).
+Independent checks cover the [split and ordered positions](../../../../notes/reviews/2026-12-13-cartan-fold.md),
+[triangle changes of variables](../../../../notes/reviews/2026-12-13-five-lengths.md),
+[transport across the four terminals](../../../../notes/reviews/2026-12-13-cartan-adjacent.md)
+and the [order-ten pole](../../../../notes/reviews/2026-12-13-cartan-moving.md).
 The integrated coefficients remain open.

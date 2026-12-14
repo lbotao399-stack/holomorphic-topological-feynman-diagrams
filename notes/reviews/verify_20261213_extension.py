@@ -3478,6 +3478,39 @@ def verify_support_minimum():
         REV/("2026-12-13-dipole-support"+e) for e in (".md",".py",".json")]
 
 
+def verify_adjacent_pairs():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    names=("adjacent","adjacent5","moving","five_lengths","five_control","fold")
+    reviews=("cartan-adjacent","cartan-fold","cartan-moving","five-lengths")
+    x,f,m,h,c,g=(read(b/(n+".json")) for n in names)
+    y,j,k,w=(read(REV/("2026-12-13-"+n+".json")) for n in reviews)
+    require(x["identities"]==6 and x["pairs"]==168 and x["rayleigh"]==18 and
+            x["genus"]=={"5":18,"1":24,"0":12} and
+            (y["determinants"],y["max_genus"],y["max_letter"])==(192,5,1),"Two-terminal transport")
+    for a,d in x["cores"].items():
+        r=y["cores"][a]
+        require(d["transport"]==r["transport"] and d["rational"]==r["elementary"] and
+                [[a,c,b0,e] for a,b0,c,e in zip(*d["constant"],*d["linear"])]==r["pencils"][:5],
+                "Four-terminal network and word genera")
+    require([h["orders"],h["placements"],h["ranks"],h["determinants"],h["identities"]]==
+            [84,328,20,2688,17] and h["sha256"]==w["triangles"]["large_digest"] and
+            w["triangles"]["determinants"]==3264 and c["triples"]==16 and
+            c["unit"]=="2*sqrt(2)*pi*(log(3)-1)/3","Triangle quadrature")
+    require(m["laurent"]==k["laurent"] and m["cleared"]==k["cleared"] and
+            m["laurent"][:3]==[0,0,20066661] and m["laurent"][-1]==820492939 and
+            (m["settings"],k["settings"])==(3626,9324),"Survival of the pole")
+    r=j["placements"]
+    require(g["six"]["output_hash"]==r["digest"] and g["six"]["counts"]==r["terms"]==[389,57,99]
+            and sum(r["ranks"])==33 and [f["terms"],f["rank"],f["dimension"]]==[149,10,6]
+            and sum(t["terms"] for t in g["dimensions"].values())==1292,"Five and six-loop split")
+    for i,v in enumerate(w["adjacent"]):
+        u=f["cores"][str(i)]
+        require(u["integrated"][-2:]==v["pair"] and all(u["pencils"][t]==v[t] for t in ("constant","linear"))
+                and not set(map(int,u["marked"])).intersection(u["integrated"]),"Fixed marked edge")
+    return ([b/(n+e) for n in names for e in (".md",".py",".json")]+
+            [REV/("2026-12-13-"+n+e) for n in reviews for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3609,6 +3642,7 @@ def assessment():
     evidence += verify_sharp_poles()
     evidence += verify_degree_three_d4()
     evidence += verify_support_minimum()
+    evidence += verify_adjacent_pairs()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(29,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
