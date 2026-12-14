@@ -5280,6 +5280,33 @@ def verify_lift64():
     return [b/("lift64"+e) for e in (".md",".cpp",".py",".json")]
 
 
+def verify_one_z_square():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    p="2026-12-13-"
+    x,z=read(b/"one_square.json"),read(REV/(p+"z5-extra.json"))
+    y,w=read(b/"four_readings.json"),read(REV/(p+"four-readings.json"))
+    ids=(144,95,76)
+    require(all(tuple(v["index"] for v in g)==ids for g in [x["records"],y,w])
+            and [v["real"] for v in x["cases"]]==[4,2,6,3,6,10,6]
+            and [v["real"] for v in z["ranks"]]==[4,2,6,4,6,10,6]
+            and all(a["rational"]["prime"]**2==c["modulus"] and c["signs"]==[-1,1]
+                for a,c in zip(y,w,strict=True)) and sum(t["points"] for t in w)==135743,
+            "Three rational squares, nonrational orbits and four-reading obstructions")
+    for i,s,t in zip(ids,x["records"],z["records"],strict=True):
+        u=read(b/("current_"+str(i)+".json"))
+        f,q=t["first"],t["square"]
+        a={k["slot"]:k["channels"] for k in u["integrals"]}
+        require(i==f["chart"]["index"]==q["chart"]["index"] and f["chart"]["solves"]==10400
+            and q["chart"]["solves"]==31850 and len(f["planes"])==len(a)==14 and len(u["currents"])==16
+            and all(a[m["slot"]]==m["euler"]["channels"] for m in f["planes"])
+            and q["plane"]["euler"]["channels"]==s["integral"]["channels"]
+            and f["check"]["signs"]==[u["checks"]["signs"].count(j) for j in (1,-1,0)]
+            and f["check"]["rank"]==u["checks"]["row_rank"]==5,"Direct Euler check at "+str(i))
+    return [b/("current_"+str(i)+".json") for i in ids]+[
+        base/(n+e) for base,n in ((b,"one_square"),(b,"four_readings"),(REV,p+"z5-extra"),(REV,p+"four-readings"))
+        for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5514,6 +5541,7 @@ def assessment():
     evidence += verify_complete_four_spokes()
     evidence += verify_wilson_bipartite()
     evidence += verify_lift64()
+    evidence += verify_one_z_square()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

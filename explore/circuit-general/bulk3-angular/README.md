@@ -121,6 +121,15 @@ exceptional first direction. Independent checks cover
 [twelve differentiated integrals](../../../notes/reviews/2026-12-13-z5-differentiated.md)
 and [a direct square](../../../notes/reviews/2026-12-13-z5-square.md).
 
+The [one-square test](one_square.md) adds 144, 95 and 76 for
+115 complete first tensors of 410. A single integrated rational
+square suffices to certify the exceptional directions on each
+of the three. With the bare row supplied, the
+[minimum numbers of mixed measurements](four_readings.md) are
+four over the rationals and five over the reals. See the
+[independent moment](../../../notes/reviews/2026-12-13-z5-extra.md)
+and [directional tests](../../../notes/reviews/2026-12-13-four-readings.md).
+
 ## Several dipoles
 
 [Joint moments](simultaneous.md) on the same graph satisfy a determinant
