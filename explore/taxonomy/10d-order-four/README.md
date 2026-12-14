@@ -1,5 +1,9 @@
 # Fourth order and the exact order of curvature on the fivefold
 
+The [four-input calculation](lower/README.md) goes one operator order
+below the leading symbol. It gives the full four-loop period span
+on one list of thirteen waves at every positive total jet length.
+
 In bare ten-dimensional holomorphic Chern–Simons theory put
 $Q=\sum_{n\ge0}\hbar^n Q_n$, stripping the [common loop factor](../10d-order-three/README.md).
 Write $(Q^2)_n=\sum_{a+b=n}Q_aQ_b$.

@@ -2138,6 +2138,24 @@ def verify_transverse_probe():
             ("perpendicular","tachyon") for ext in (".md",".py",".json")]
 
 
+def verify_four_inputs():
+    base=ROOT/"explore/taxonomy/10d-order-four/lower"
+    a=read(base/"check.json")
+    b=read(REV/"2026-12-13-lower.json")
+    require(a["classes"]==b["classes"]==4526 and a["full_determinants"]==78 and
+            b["rings"]==[[a["ring"],a["automorphisms"]]]==[[8656,2]] and
+            a["surviving"]==8 and a["colour_assignments"]==104,
+            "Four-input census and labels")
+    require(a["bare_before_antisymmetry"]==b["bare"]==["-1/438939648000000","0","0"]
+            and [r["triple"] for r in a["entries"]]==[r["triple"] for r in b["moments"]]
+            and len(b["moments"])==5 and len(a["minors"])==10 and a["minors"]==b["minors"]
+            and all(Fraction(v) for v in a["minors"].values())
+            and Fraction(a["minors"]["123"])==Fraction(1989157,6975291148728401326296268800000000000),
+            "Thirteen-edge moment comparison")
+    return [base/f for f in ("README.md","check.py","check.json","wheel_word.py")]+[
+            REV/("2026-12-13-lower"+ext) for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2205,7 +2223,8 @@ def assessment():
     evidence += verify_half_plane_cuts()
     evidence += verify_prism_words()
     evidence += verify_transverse_probe()
-    increments = {"B1": Fraction(1,4), "A1": Fraction(11,32), "A2": Fraction(3,4),
+    evidence += verify_four_inputs()
+    increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(3,8),
                   "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(15,64), "D3": Fraction(1,4)}
     for row, increment in increments.items():
