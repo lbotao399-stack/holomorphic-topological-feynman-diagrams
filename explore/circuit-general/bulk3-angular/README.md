@@ -107,6 +107,10 @@ checks all fourteen new scalar integrals and the simultaneous rank tests.
 to 103 of 410. Together they realize five formal channels in every
 direction. The [independent check](../../../notes/reviews/2026-12-13-z5-general.md) includes
 the 28 scalar integrations and the joint splitting group.
+[Graphs 73, 75 and 96](z5_mixed.md) raise the first-tensor count
+to 106 of 410. Their [independent replay](../../../notes/reviews/2026-12-13-z5-mixed.md)
+also finds all 73 common choices of eight edges recovering the
+currents simultaneously on the seven zigzags.
 
 ## Several dipoles
 

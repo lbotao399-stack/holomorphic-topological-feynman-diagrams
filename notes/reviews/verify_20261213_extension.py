@@ -4863,6 +4863,23 @@ def verify_separation_and_rigidity():
     return [a/(n+e) for a,n in ((b,"rooted_rigidity"),(b,"separating_tail"),(REV,"2026-12-13-active-bundles")) for e in (".md",".py",".json")]
 
 
+def verify_mixed_zigzags():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    x=[read(b/f"current_{i}.json") for i in (73,75,96)]
+    y=read(REV/"2026-12-13-z5-mixed.json")
+    z=read(b/"z5_mixed.json")
+    require(all(t["rank"]==33 and t["automorphisms"]==1 and len(t["integrals"])==14
+            and len(t["currents"])==16 and all(len(row)==3 for row in t["currents"]) for t in x)
+            and [t["index"] for t in z]==[73,75,96] and z[2]["common_127"]==840
+            and sum(t["chart"]["solves"] for t in y["graphs"])==31200
+            and y["directions"]["triple"]["all"]["counts"][2]==71
+            and y["directions"]["paired"]["all"]["counts"][3]==390
+            and [r["common"] for r in y["controls"]["eight"]]==[1575,840,492,492,187,73,73]
+            and len(z[2]["exceptional"]["polynomial"])==11, "Three mixed zigzags and joint current recovery")
+    return [b/("current_"+str(i)+".json") for i in (73,75,96)]+[b/"z5_first.py"]+[a/(n+e) for a,n in
+            ((b,"z5_mixed"),(REV,"2026-12-13-z5-mixed")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5072,6 +5089,7 @@ def assessment():
     evidence += verify_integrated_fan()
     evidence += verify_twelve_irreducible_signs()
     evidence += verify_separation_and_rigidity()
+    evidence += verify_mixed_zigzags()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

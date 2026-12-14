@@ -99,7 +99,7 @@ def tensor(index, entries, rel):
     ref, route = select(index)
     K = {k: Q(v) for k, v in ref["channels"].items()}
     free = {r["slot"]: {k: Q(v) for k, v in r["channels"].items()} for r in entries}
-    if index in (127, 129):
+    if index in (75, 96, 127, 129):
         free[47] = combine((1, free[46]), (-Q(3, 8), K))
     else:
         free[47] = scale(Q(3, 8), K)
@@ -125,7 +125,9 @@ def main(index, folder, stop, worker):
         return
     ref, route = select(index)
     rel = CurrentRelations(ROWS[index])
-    assert rel.free[-1] == 47 and len(rel.free) == (15 if index in (117, 127) else 8)
+    assert rel.free[-1] == 47 and len(rel.free) == (
+        15 if index in (73, 75, 96, 117, 127) else 8
+    )
     slots = rel.free[:-1]
     folder.mkdir(exist_ok=True, parents=True)
     produce(index, folder, slots)
@@ -161,7 +163,7 @@ def main(index, folder, stop, worker):
 
 if __name__ == "__main__":
     p = ArgumentParser()
-    p.add_argument("index", type=int, choices=[117, 127, 129, 150])
+    p.add_argument("index", type=int, choices=[73, 75, 96, 117, 127, 129, 150])
     p.add_argument("--archive", type=Path)
     p.add_argument("--scalar-only", action="store_true")
     p.add_argument("--worker", type=int, help="evaluate one slot in a prepared archive")
