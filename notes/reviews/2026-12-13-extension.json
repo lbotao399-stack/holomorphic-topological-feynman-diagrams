@@ -10,7 +10,7 @@
     "B2": "17/64",
     "A3": "5/16",
     "B5": "11/32",
-    "B6": "11/16",
+    "B6": "23/32",
     "C4": "1",
     "A4": "15/64"
   },
@@ -25,7 +25,7 @@
     "B3": "6",
     "B4": "6",
     "B5": "255/32",
-    "B6": "127/16",
+    "B6": "255/32",
     "C1": "4",
     "C2": "6",
     "C3": "4",
@@ -34,9 +34,9 @@
     "D2": "9/2",
     "D3": "33/8"
   },
-  "after_total": "3125/32",
+  "after_total": "1563/16",
   "total_maximum": "100",
-  "remaining_gap": "75/32",
+  "remaining_gap": "37/16",
   "external_referee_approval": false,
   "evidence_sha256": {
     "notes/reviews/2026-12-13-research-score.json": "721c0de0cd6651cb26821ffed2aea842e26e97ad3e3440e6786e38236223ae62",
@@ -719,7 +719,7 @@
     "explore/sugra-11d-qme/curvature-coupling/second-order/README.md": "d74919506abbae9889a24d06e2a76bdb4e0d4f6a2759becf576f6c040cd9a43d",
     "explore/sugra-11d-qme/curvature-coupling/second-order/five.py": "1ec0b3ac0aafc07373ead727e24ee94165c166ecf1f99377982e836f500cab47",
     "explore/sugra-11d-qme/curvature-coupling/second-order/five.json": "fc50900d538f8e056db314f91cbf09788c9b8370d895f726effd3d87d7e370c4",
-    "explore/sugra-11d-qme/curvature-coupling/third-order/README.md": "742b7a17778a4b050695ae881cbde30035c526941809f8ac17a28059fd9dc42a",
+    "explore/sugra-11d-qme/curvature-coupling/third-order/README.md": "deb8d31330d4a17852136ec0f86abfb00613dfe13c1a74a1819a6dd3b196e007",
     "explore/sugra-11d-qme/curvature-coupling/third-order/assembly.cpp": "15b8f4580a4dc554838e0bd6c5d8473d8a24a39bdf6734304b3b62458b7ea667",
     "explore/sugra-11d-qme/curvature-coupling/third-order/solve.py": "c0446d922983e98a62852305611f4ab8dcf077a57f8a781596137ce345458fea",
     "explore/sugra-11d-qme/curvature-coupling/third-order/result.json": "cf9c5d03d082b9864e3c5e57f17af29532566cd1d62c34db43dc70119f8fdb9f",
@@ -923,7 +923,7 @@
     "notes/reviews/2026-12-13-tensor-odd.md": "fa5b774d93a3843a58cd8b915bfbaf87da0ae9ff8ad56cac8d0878643124462c",
     "notes/reviews/2026-12-13-tensor-odd.py": "27cee086b68f2df64f7343db02777d46007bdde8c086813d29a55f5773572d03",
     "notes/reviews/2026-12-13-tensor-odd.json": "eba2ff1e4c36512bf1ccd3afad7861ce7c94a105aeb92d3924f7bcea9173834e",
-    "explore/twisted-holography-N4/annular-ward/README.md": "c63a787394c2997677b0b0e87e3d91f2a86312df4b5301a723ab1801cb653dbe",
+    "explore/twisted-holography-N4/annular-ward/README.md": "8da0a3e3d5716dc784bcb3bc6fef81bbcbf38c80050db9535488d2a6c175d680",
     "explore/twisted-holography-N4/annular-ward/contact.md": "ab5a6428c50da55112afd25e29200cb8cc5d3520b0c9037c22cd41c3cd48136d",
     "explore/twisted-holography-N4/annular-ward/ward.py": "ba5fd840cbd691d40cc6cd6df528cf494cd04ad62cf67632c5fbadb1f9faaf4b",
     "explore/twisted-holography-N4/annular-ward/ward.json": "af02de9afb53e8f752b4c7595dbc657da10b2064fa8e1f8749c0dc4aeb86b6b4",
@@ -935,6 +935,18 @@
     "notes/reviews/2026-12-13-annular-heat.json": "32b11a4a5d350667ff7910503aecb413d8a57a00be7dbe8ca1b4ace948dae200",
     "notes/reviews/2026-12-13-annular-quadratic.md": "290086e47b56f75509ccbd67872ac13136dafb8b6d374f4a8b01aeeeb85d5acd",
     "notes/reviews/2026-12-13-annular-quadratic.py": "ee616953da4ac971b32f039313449653b3687c753c58b7e7a6688214157e6e7d",
-    "notes/reviews/2026-12-13-annular-quadratic.json": "bfb6ccc43e7ecbb10ecf88d0a3ad3c7a77205b68b4f3f21f0a51f48d7ee0e09f"
+    "notes/reviews/2026-12-13-annular-quadratic.json": "bfb6ccc43e7ecbb10ecf88d0a3ad3c7a77205b68b4f3f21f0a51f48d7ee0e09f",
+    "explore/twisted-holography-N4/annular-ward/backreaction.md": "01947f59b1c319dfe1fd68fba6f27a37dcfe02a34306e15cb448c17109f3d842",
+    "explore/twisted-holography-N4/annular-ward/backreaction.json": "2d0319595201fcf51d26dfb587f2f44acb3b2e1491492c510fd943469fa7afec",
+    "explore/twisted-holography-N4/annular-ward/backreaction.py": "aa3102e91a771a8623f3fd0c243e7971e6d987bc64c2bb958030ff17df4ce70f",
+    "notes/reviews/2026-12-13-annular-source.md": "81bf7d11b12fa493d9025b058158470a0ec0a59d7257be856e4c7ae65612ccda",
+    "notes/reviews/2026-12-13-annular-source.json": "f8b200e8a01556788fefdde63a7c6d996d12539a5cdfbcb7567b00a95c9b8d90",
+    "notes/reviews/2026-12-13-annular-source.py": "0e5a713bcf1737b82b508f042dabfc995b74e859f00a2f996916112b7ffe5d77",
+    "explore/sugra-11d-qme/curvature-coupling/third-order/constant-forms/README.md": "90f259db711c31085b1ca7a2531a74e6793f77e2ced910c868392f19d49d6365",
+    "explore/sugra-11d-qme/curvature-coupling/third-order/constant-forms/injection.json": "07fb9020673a7582045e9c654e5165527c75abdf6deae8cdfd3afd9dd21ddcf6",
+    "explore/sugra-11d-qme/curvature-coupling/third-order/constant-forms/injection.py": "91d15f7e981755cd49135ca00d03fa5ae2fb119d4d0fa84b72b426754d65ee55",
+    "notes/reviews/2026-12-13-constant-forms.md": "ba683667ba7a74aa56704112d83e0854e7fbac5342cca51b3df594dcce30445d",
+    "notes/reviews/2026-12-13-constant-forms.json": "4d944895f280ac135ab06e77eb0f5d7f09c2468766dc85db506b07907e65f3f4",
+    "notes/reviews/2026-12-13-constant-forms.py": "931055152d7f24cf423f3c89232edbf4c31428a81ee4e3ebef5ee68cd0725946"
   }
 }

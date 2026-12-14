@@ -29,6 +29,13 @@ They also reduce the degree-fifteen calculation to one positive-jet
 cohomology group on the five-translation row. The measured line
 still need not span the full group.
 
+The [constant two-form restriction](constant-forms/README.md)
+determines the higher sectors of a closed horizontal ten-input graph
+from the complete one- and three-form sectors. The
+[conserving version](../../../../notes/reviews/2026-12-13-constant-forms.md)
+also applies in arity eight. This does not infer uniqueness from the
+single pairing.
+
 ## The term that enters the pairing
 
 The ordinary degrees of $J,K$ before full-wedge integration are five

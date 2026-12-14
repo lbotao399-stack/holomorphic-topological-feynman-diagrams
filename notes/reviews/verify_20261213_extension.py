@@ -1784,6 +1784,34 @@ def verify_annular():
         for e in (".md",".py",".json")]
 
 
+def verify_punctured_annulus():
+    base = ROOT/"explore/twisted-holography-N4/annular-ward"
+    x = read(base/"backreaction.json")
+    y = read(REV/"2026-12-13-annular-source.json")
+    require(x["link"]==dict(unit_residue=1,multipole_pairings=4096)
+            and x["brackets"]==dict(pairs=5184,nonzero=4217,tangent_top=1350,with_normal_derivative=4167,
+                                    translations=15552)
+            and all(x["trace"][str(i)]["pairs"]==i**4 for i in range(2,7)), "Punctured charge")
+    require(y["normal"]==dict(cech_minors=9,real_frame="8*I",radial_shells=9)
+            and y["tangent"]==dict(bilinear_tests=625,coefficient_per_rank="1/64")
+            and Fraction(-1)*Fraction(-1,2)*(-1)*Fraction(-1,4)*Fraction(1,2)*2*Fraction(1,8)==Fraction(1,64),
+            "Link orientation and normalization")
+    return [base/("backreaction"+e) for e in (".md",".json",".py")]+[
+        REV/("2026-12-13-annular-source"+e) for e in (".md",".json",".py")]
+
+
+def verify_horizontal():
+    base = ROOT/"explore/sugra-11d-qme/curvature-coupling/third-order/constant-forms"
+    x = read(base/"injection.json")
+    y = read(REV/"2026-12-13-constant-forms.json")
+    require(x["prime"]==104729 and y["prime"]==1000003
+            and [t["rank"] for t in x["systems"]]==y["small_ranks"]+[y["sixth_rank"]]==[32,1024,5120,24448]
+            and x["equality_rank"]==y["conserving_rank"]==384 and y["determinant"]==333421
+            and y["joint"]==x["combined_columns"]==x["combined_rank"]==73728, "Horizontal sectors")
+    return [base/f for f in ("README.md","injection.json","injection.py")]+[
+        REV/("2026-12-13-constant-forms"+e) for e in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1838,9 +1866,11 @@ def assessment():
     evidence += verify_k5_three()
     evidence += verify_tensor_six()
     evidence += verify_annular()
+    evidence += verify_punctured_annulus()
+    evidence += verify_horizontal()
     increments = {"B1": Fraction(1,4), "A1": Fraction(1,4), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(5,16),
-                  "B5": Fraction(11,32), "B6": Fraction(11,16), "C4": Fraction(1), "A4": Fraction(15,64)}
+                  "B5": Fraction(11,32), "B6": Fraction(23,32), "C4": Fraction(1), "A4": Fraction(15,64)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

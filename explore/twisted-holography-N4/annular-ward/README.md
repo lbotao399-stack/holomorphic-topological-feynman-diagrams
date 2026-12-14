@@ -39,6 +39,13 @@ uses an equivariant annular trace for a marked brane observable.
 It does not posit that the ordinary, untwisted bulk state differential
 alone sends a normal Euler vector to a Laurent scalar.
 
+The [punctured-space solution](backreaction.md) realizes this marked
+charge by an explicit source and two bulk brackets. At fixed rank the
+linear response cancels. The scalar at second order is a nonzero
+class killed by the descendant parameter. Its normalization uses
+the unit-winding line character at the brane.
+[Independent orientation and coefficient audit](../../../notes/reviews/2026-12-13-annular-source.md).
+
 The [complete quadratic calculation](quadratic.md) determines all
 25 undifferentiated singlet sources in this prescription. There
 are thirteen nonzero rows and the map has rank eight. The
