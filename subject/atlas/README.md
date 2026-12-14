@@ -269,3 +269,191 @@ python3 guard.py --rss 3000 --wall 300 -- python3 build_values_computed.py --wor
 ```
 
 `guard.py [--rss MB] [--wall S] -- cmd`: kills the process tree at RSS or wall limit.
+
+## db.json
+
+values.json + values_computed.json + harvested report tables. Writer `build_db.py` (build_db.log); checker `validate_db.py` (validate_db.log).
+
+| key | value |
+|---|---|
+| `schema` | field documentation |
+| `built`, `summary` | date; counts |
+| `graphs_meta`, `graphs[]` | graphs.json verbatim |
+| `values[]` | one record per key |
+| `provenance[]` | one record per source record (legacy entry or harvested record) |
+| `conflicts[]` | disagreeing values; empty |
+| `coverage[]` | per $(D,n)$ |
+| `legacy` | `schema`, `skipped[]` of values.json, values_computed.json |
+| `harvest` | `families[]`, `skipped[]` (file or folder, reason), `scanned_files`, `folders` |
+
+| `values[]` field | value |
+|---|---|
+| `uid` | `X00000`… |
+| `id` | canonical ID |
+| `H, T` | $H+T=D$ |
+| `kind` | `fixed` or `det_sum` |
+| `sources` | `fixed`: rows $\lambda_v\in\mathbb Q^H$ (strings), $v$ = canonical vertex $0..nv-1$, root $nv-1$, $\sum_v\lambda_v=0$; `det_sum`: `{support: [canonical vertices]}` |
+| `word` | `[[e, i, p]]`: $\prod (y^i_e)^p$, $e$ = index in graphs.json `edges` (orientation $u<v$), $i<H$, sorted; `[]` = bare |
+| `kappa` | `null`: topological momenta 0 |
+| `value` | `fixed`: `{label: q}`, label = `evaluate.canonical_label` (`1`, `pi^k`, `sqrtpi^k` $k$ odd, `z3`, `z5`, `z7`, `z3*z3`); `det_sum`: values.json terms in canonical vertex labels; certified interval: `{lower, upper}`; numeric: `{"1": float}` |
+| `status` | `exact` \| `certified interval` \| `numeric` |
+| `provenance` | pids |
+| `conflict` | cid (only if flagged) |
+
+| `provenance[]` field | value |
+|---|---|
+| `pid, origin` | `values.json` \| `values_computed.json` \| `harvest` |
+| `family, file, locator, section` | source family, file, line or record locator, report section |
+| `route, script, date, status, normalization` | computation route, script, date, report status tag, source normalization |
+| `record` | (legacy) the values.json / values_computed.json entry verbatim |
+| `graph, sources, to_canonical, sign_to_canonical, H, T` | (harvest) source graph and sources in source labelling, $\ell$, $\varepsilon$ |
+| `entries` | (harvest) `new`, `agree`, `conflict` counts |
+
+Key $(\mathrm{id},H,T,\text{sources},\text{word},\kappa)$. Value = $K_{\mathrm{htk}}[\Gamma_{\mathrm{can}}](\lambda;\text{word})=\int\Omega\prod y$, $\Gamma_{\mathrm{can}}$ = `htk.Graph(nv, edges)` of graphs.json, root $nv-1$ (code/htk/CONVENTIONS.md §2). Transport from a source graph: $\lambda'_{\ell(v)}=\lambda_v$, value $\times\,\varepsilon\cdot(-1)^{\#\text{word slots on reversed edges}}\cdot$`to_htk`, $\varepsilon=\mathrm{sgn}(\ell)^D\,\mathrm{sgn}(\sigma)^{D+1}(-1)^{Dr}$. (sources, word) minimal over $\mathrm{Aut}(\Gamma_{\mathrm{can}})$ (rows, then word); minimizers of opposite sign: value 0 (10 entries). `det_sum`: minimal support, polynomial relabelled.
+
+Insertion: new key: new entry; equal key and equal value: pid appended (agree); `det_sum` against `det_sum`: equality at 3 seeded rational points; `fixed` against `det_sum` of the same (id, H, T): evaluated polynomial (poly agree); different value: `conflicts[]` (harvest: not imported; legacy: kept, flagged).
+
+### Counts
+
+| | |
+|---|---|
+| values | 33196 (bare 2900, word 30296; `det_sum` 144) |
+| status | exact 33196, certified interval 0, numeric 0 |
+| IDs with values | 1606 of 17236 |
+| legacy | 1911 records → 1911 entries; `det_sum` agreements 36; Aut-forced zeros 10; conflicts 0 |
+| harvest | 34 families, 2508 records; 31285 new values on 704 new IDs; 9081 agreeing with an existing key (572 with a legacy entry); 90 `fixed` agreeing with a `det_sum` polynomial; conflicts 0; 17 values skipped |
+| scan | 2506 JSON/JSONL/CSV tables in explore/, notes/, results/, papers/*/verification; 812 skipped files, 150 folders without imported values |
+| provenance | 4419 records |
+
+| D | n | graphs | IDs with values | values | bare | words | `det_sum` | (H,T): values |
+|---|---|---|---|---|---|---|---|---|
+| 2 | 1 | 1 | 1 | 10 | 4 | 6 | 1 | (2,0): 9, (1,1): 1 |
+| 2 | 2 | 1 | 1 | 37 | 7 | 30 | 2 | (2,0): 35, (1,1): 2 |
+| 2 | 3 | 3 | 3 | 243 | 22 | 221 | 2 | (2,0): 240, (1,1): 3 |
+| 2 | 4 | 13 | 13 | 1115 | 119 | 996 | 15 | (2,0): 903, (1,1): 212 |
+| 2 | 5 | 70 | 70 | 4735 | 373 | 4362 | 0 | (2,0): 4665, (1,1): 70 |
+| 2 | 6 | 608 | 5 | 173 | 16 | 157 | 0 | (2,0): 170, (1,1): 3 |
+| 2 | 7 | 7222 | 0 | 0 | 0 | 0 | 0 | — |
+| 3 | 1 | 1 | 1 | 3 | 3 | 0 | 1 | (3,0): 2, (2,1): 1 |
+| 3 | 2 | 2 | 2 | 8 | 8 | 0 | 4 | (3,0): 4, (2,1): 4 |
+| 3 | 3 | 16 | 16 | 754 | 64 | 690 | 0 | (3,0): 738, (2,1): 16 |
+| 3 | 4 | 230 | 200 | 6213 | 375 | 5838 | 0 | (3,0): 6138, (2,1): 75 |
+| 3 | 5 | 6856 | 816 | 12237 | 906 | 11331 | 92 | (3,0): 12237 |
+| 4 | 1 | 1 | 1 | 1 | 1 | 0 | 1 | (4,0): 1 |
+| 4 | 2 | 3 | 3 | 7 | 6 | 1 | 6 | (4,0): 3, (3,1): 4 |
+| 4 | 3 | 42 | 42 | 84 | 84 | 0 | 0 | (4,0): 42, (3,1): 42 |
+| 4 | 4 | 1798 | 63 | 4489 | 65 | 4424 | 0 | (4,0): 4489 |
+| 5 | 1 | 1 | 1 | 1 | 1 | 0 | 1 | (5,0): 1 |
+| 5 | 2 | 4 | 4 | 8 | 8 | 0 | 8 | (5,0): 4, (4,1): 4 |
+| 5 | 3 | 116 | 116 | 2583 | 343 | 2240 | 0 | (5,0): 2467, (4,1): 116 |
+| 6 | 1 | 1 | 1 | 1 | 1 | 0 | 1 | (6,0): 1 |
+| 6 | 2 | 5 | 5 | 10 | 10 | 0 | 10 | (6,0): 5, (5,1): 5 |
+| 6 | 3 | 242 | 242 | 484 | 484 | 0 | 0 | (6,0): 242, (5,1): 242 |
+
+Harvested families (agree: key already present with equal value; (legacy): of which a values.json / values_computed.json entry):
+
+| family | (H,T) | n | file | records | values | new | agree (legacy) | new IDs |
+|---|---|---|---|---|---|---|---|---|
+| twistor-completion-C3-n5 | (3,0) | 5 | explore/circuit-general/twistor-completion/kernels.json | 555 | 555 | 470 | 85 (85) | 470 |
+| twistor-dipole-C3-n5 | (3,0) | 5 | explore/circuit-general/twistor-completion/dipole/ (6 files) | 6 | 6 | 6 | 0 (0) | 1 |
+| twistor-first-currents-C3-n5 | (3,0) | 5 | explore/circuit-general/twistor-completion/first/first.json | 121 | 5929 | 5808 | 121 (0) | 121 |
+| twistor-cases-C3-n5 | (3,0) | 5 | explore/circuit-general/twistor-completion/cases/ (419 files) | 419 | 419 | 0 | 419 (0) | 0 |
+| twistor-wheel-C3-n5 | (3,0) | 5 | explore/circuit-general/ (5 files) | 5 | 5 | 0 | 5 (0) | 0 |
+| historical-C2-n5 | (2,0) | 5 | explore/circuit-general/zigzag-angular/historical.json | 70 | 70 | 70 | 0 (0) | 70 |
+| fiveloop-run-C2-n5 | (2,0) | 5 | explore/circuit-general/fiveloop/ (2 files) | 63 | 63 | 0 | 63 (0) | 0 |
+| three-stars-C2-n5 | (2,0) | 5 | explore/circuit-general/three-stars/kernels.json | 3 | 3 | 0 | 3 (0) | 0 |
+| zigzag-cases-C2-n5 | (2,0) | 5 | explore/circuit-general/zigzag-angular/ (3 files) | 3 | 3 | 0 | 3 (0) | 0 |
+| graph29-C2-n5 | (2,0) | 5 | explore/circuit-general/zigzag-angular/graph29.json | 1 | 30 | 19 | 11 (0) | 1 |
+| review-graph29-C2-n5 | (2,0) | 5 | notes/reviews/2026-12-13-graph29.json | 1 | 32 | 0 | 32 (0) | 0 |
+| assembly-bulk3 | (3,0) | 4 | explore/circuit-general/assembly/results/ (4 files) | 100 | 3698 | 1832 | 1866 (0) | 50 |
+| assembly-cone5 | (5,0) | 3 | explore/circuit-general/assembly/results/cone5_o2.jsonl | 28 | 2268 | 2240 | 28 (28) | 28 |
+| assembly-twistor3 | (3,0) | 3 | explore/circuit-general/assembly/results/twistor3_o2.jsonl | 23 | 713 | 690 | 23 (23) | 14 |
+| assembly-twistor4 | (3,0) | 4 | explore/circuit-general/assembly/results/ (5 files) | 220 | 8332 | 4081 | 4251 (170) | 106 |
+| 8d-order-four-C4-n4 | (4,0) | 4 | explore/taxonomy/8d-order-four/ (2 files) | 65 | 4489 | 4489 | 0 (0) | 63 |
+| product-forests-C2 | (2,0) | 1, 2, 3, 4, 5 | explore/circuit-general/all-product-forests/ (4 files) | 64 | 1082 | 1069 | 13 (0) | 18 |
+| forest-census-currents-C2-n5 | (2,0) | 5 | explore/circuit-general/five-loop-forest-census/ (2 files) | 260 | 5980 | 4340 | 1640 (260) | 54 |
+| sourced-forests-C2 | (2,0) | 3, 5, 6 | explore/circuit-general/sourced-forests/certificate.json | 7 | 9 | 9 | 0 (0) | 4 |
+| prism-currents-C3-n5 | (3,0) | 5 | explore/circuit-general/five-loop-prism-currents/cases/ (32 files) | 32 | 1568 | 1517 | 51 (0) | 32 |
+| completion-currents-C3-n5 | (3,0) | 5 | explore/circuit-general/five-loop-completion/certificate.json | 37 | 1776 | 1656 | 120 (0) | 37 |
+| bulk3-angular-C3-n5 | (3,0) | 5 | explore/circuit-general/bulk3-angular/ (2 files) | 168 | 168 | 168 | 0 (0) | 168 |
+| bulk3-angular-currents-C3-n5 | (3,0) | 5 | explore/circuit-general/bulk3-angular/ (50 files) | 50 | 2449 | 2383 | 66 (0) | 50 |
+| review-bulk3-bare-C3-n5 | (3,0) | 5 | notes/reviews/ (2 files) | 168 | 168 | 0 | 168 (0) | 0 |
+| six-loop-currents-C2-n6 | (2,0) | 6 | explore/circuit-general/six-loop-source-polynomials/ (6 files) | 6 | 162 | 145 | 17 (3) | 3 |
+| six-loop-dipole-C2-n6 | (2,0) | 6 | explore/circuit-general/six-loop-source-polynomials/ (2 files) | 6 | 24 | 21 | 3 (0) | 3 |
+| k5-family-C2-n6 | (2,0) | 6 | explore/circuit-general/series-fibres/k5_family.json | 3 | 3 | 0 | 3 (3) | 0 |
+| multi-terminal-C2-n3 | (2,0) | 3 | explore/circuit-general/multi-terminal-fibres/integrals.json | 1 | 120 | 66 | 54 (0) | 1 |
+| tadpole-H1T1-n4 | (1,1) | 4 | explore/taxonomy/higher-order-completion/tadpole_all_edges.json | 1 | 55 | 31 | 24 (0) | 1 |
+| controls-H3T1-theta | (3,1) | 2 | explore/taxonomy/higher-order-completion/bulk_independent_controls.json | 1 | 1 | 1 | 0 (0) | 1 |
+| controls-H1T1-prism | (1,1) | 4 | explore/taxonomy/higher-order-completion/bulk_independent_controls.json | 1 | 10 | 10 | 0 (0) | 1 |
+| topological-completion-H1T1-n4 | (1,1) | 4 | explore/circuit-general/topological-completion/ (2 files) | 17 | 170 | 158 | 12 (0) | 2 |
+| subdivided-bipartite-H1T1-n6 | (1,1) | 6 | explore/circuit-general/subdivided-bipartite/checks.json | 3 | 3 | 3 | 0 (0) | 1 |
+| anomalies-C3-n3 | (3,0) | 3 | explore/physics/anomalies/kernels_n3.json | 3 | 3 | 3 | 0 (0) | 3 |
+
+Skipped (`harvest.skipped[]`, one reason per file or folder):
+
+| | reason | count |
+|---|---|---|
+| file | (H,T)=(2,1), n=6 > stored bound n<=5 for D=3 | 376 |
+| file | records with edge lists but no source rows … | 248 |
+| folder | no value imported: text reports / logs only, no machine-readable graph+sources+value table | 99 |
+| file | per-case certificate of five-loop-completion/certificate.json (bare: values.json bulk3-completion-C3-n5; first currents: imported from certificate.json) | 69 |
+| folder | no value imported: machine-readable files listed individually above | 51 |
+| file | records with edge lists and source fields … | 44 |
+| file | CRT series-skeleton numerators, not kernel values | 17 |
+| file | no value (K null: pending run) | 8 |
+| file | non-SP: value stated 'up to the labelling sign' (REPORT.md l.55) | 6 |
+| file | sources not stored (Random(8734) / seed 735 inside scripts); physical normalization | 6 |
+| file | Ward-identity terms on contracted graphs; no kernel value at the original graph | 5 |
+| file | one-loop certified enclosure and cube controls | 3 |
+| file | bare and spinors as polynomials in source-frame brackets | 3 |
+| file | heat-boundary integrals (cutoffs, momenta), not K(lambda;0); no cutoff field in the key | 2 |
+| file | CSV copy of path_bare.json / more_bare.json rows (imported) | 2 |
+| file | pointwise densities and one-loop controls; no stored kernel value | 2 |
+| file | current source polynomials (monomial format) | 2 |
+| file | covariance constraint system, no values | 2 |
+| file | second moments m_{ei,fj} (\|word\|=2): 220406 values in 371 records not imported (volume: about 20 x db.json); bare and first moments of the same records imported | 1 |
+| file | (D,n)=(2,9) beyond stored bound n<=7 | 1 |
+| file | (D,n)=(2,13) beyond stored bound n<=7 | 1 |
+| file | (D,n)=(2,19) beyond stored bound n<=7 | 1 |
+| file | hashes only | 1 |
+| file | duplicate of certificate.json index 42 | 1 |
+| file | htk.graph.fan(128): Taylor coefficients of K(lambda; u z) at a displacement, n beyond stored bounds | 1 |
+| file | loops 20, 9, 9, 36 > stored bound n<=7 for D=2 | 1 |
+| file | chain-fibre density at one core point; core integral unevaluated | 1 |
+| file | series interval containing 0; exact value of the same graph and sources in all-product-forests/five_loop_solution.json | 1 |
+| file | source polynomial (monomial format); points of checks.json imported | 1 |
+| file | enclosures of the kernels.json values; no graph or sources | 1 |
+| file | CSV copy of kernels.json (imported) | 1 |
+| file | graphs and sources only in checks.py l.39-44 | 1 |
+| file | CSV copy of historical.json (imported) | 1 |
+| file | symbolic closed forms of theta kernels, not det_sum format; theta values in values.json | 1 |
+| file | single current slots of bulk3-angular current_*.json; slot map not in the record | 1 |
+
+### Validation
+
+`validate_db.py`: each check in its own process; per check PASS / FAIL.
+
+| check | content | result |
+|---|---|---|
+| schema | top keys; graph fields; value fields (`uid` sequence, $H+T=D$, kind / status enums, balanced sources, `det_sum` support, word slots sorted and unique, labels = `canonical_label`, no zero coefficient); provenance and conflict references; key unique unless flagged; summary recount | PASS |
+| canonicity | db graphs = graphs.json; IDs `D{D}n{n}-k` in certificate order; `atlas_lib.canon` idempotent and $\lvert\mathrm{Aut}\rvert$ on all 17236 graphs; every key Aut-minimal; every provenance graph maps to the ID of its entries; harvested sources transport to the entry sources with the recorded sign | PASS |
+| coverage | per-$(D,n)$ table recomputed = `coverage[]`; graph counts = graphs.json | PASS |
+| projections | values.json, values_computed.json, graphs.json regenerated from db.json byte-identical to the files; each legacy record transported ($\ell$, $\varepsilon$, `to_htk`, Aut) = its db entry | PASS |
+| sample | seed 20261214; strata (H, T, n, status, bare / word); per entry `evaluate(edges, H, T, sources, word, method="auto", rss_limit=600)` in its own `guard.py` process (SIGALRM 60 s, guard RSS 850 MB, wall 75 s); `det_sum`: randint$(-4,4)$ sources on the support, seed `validate-db-{uid}`; exact = equal, series / interval = certified enclosure contains the value; killed entries replaced from the stratum, 2 attempts per stratum without PASS; PASS $\ge 48$ required | PASS: 49 PASS, 0 FAIL, 10 SKIP (wall); 46 of 50 strata |
+
+Strata without PASS (2 attempts each, killed at 60 s): (2,0) $n=6$ bare and word (D2n6-335), (3,0) $n=5$ bare and word (D3n5-2917, D3n5-5642, D3n5-6537). Statuses present: exact only.
+
+Run: build_db.py 8.4 s, peak RSS 612 MB; validate_db.py 399 s, peak RSS 1136 MB (process tree), 59 entry processes, max entry RSS 702 MB.
+
+### Replay
+
+```
+cd subject/atlas
+export PATH=/Users/libotao/MinerU/.venv/bin:$PATH PYTHONPATH=$HOME/Library/Python/3.13/lib/python/site-packages:../../code
+python3 guard.py --rss 2000 --wall 1200 -- python3 build_db.py                 # -> db.json, build_db.log
+python3 guard.py --rss 2000 --wall 1200 -- python3 validate_db.py              # -> validate_db.log
+python3 guard.py --rss 2000 --wall 600 -- python3 validate_db.py --check projections
+python3 guard.py --rss 2000 --wall 600 -- python3 validate_db.py --uids X00221,X33054
+```
+
+`validate_db.py` options: `--seed`, `--sample`, `--timeout`, `--rss`, `--jobs`, `--tries`, `--budget`, `--check NAME`, `--uids U,…`.

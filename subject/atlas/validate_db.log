@@ -1,0 +1,93 @@
+validate_db.py 2026-12-14 09:36:05 seed=20261214 sample>=48 timeout=60s rss=600MB jobs=2 budget=930s
+== schema: PASS (3.0s) 33196 values, 17236 graphs, 4419 provenance records, 0 conflicts; 0 failures
+== canonicity: PASS (4.0s) graphs: 17236 certificates idempotent, |Aut| recomputed, IDs in certificate order (1s); values: 33196 keys Aut-minimal (1s); provenance: 4419 source graphs map to the IDs of their entries; harvested sources transport to entry sources (1s)
+== coverage: PASS (1.1s) 22 (D,n) rows; 1606 of 17236 graphs carry a value
+   D n graphs IDs IDs(bare) values bare words det_sum (H,T)
+   2 1 1 1 1 10 4 6 1 {"(2,0)":9,"(1,1)":1}
+   2 2 1 1 1 37 7 30 2 {"(1,1)":2,"(2,0)":35}
+   2 3 3 3 3 243 22 221 2 {"(2,0)":240,"(1,1)":3}
+   2 4 13 13 13 1115 119 996 15 {"(2,0)":903,"(1,1)":212}
+   2 5 70 70 70 4735 373 4362 0 {"(2,0)":4665,"(1,1)":70}
+   2 6 608 5 5 173 16 157 0 {"(2,0)":170,"(1,1)":3}
+   2 7 7222 0 0 0 0 0 0 {}
+   3 1 1 1 1 3 3 0 1 {"(3,0)":2,"(2,1)":1}
+   3 2 2 2 2 8 8 0 4 {"(2,1)":4,"(3,0)":4}
+   3 3 16 16 16 754 64 690 0 {"(3,0)":738,"(2,1)":16}
+   3 4 230 200 200 6213 375 5838 0 {"(3,0)":6138,"(2,1)":75}
+   3 5 6856 816 816 12237 906 11331 92 {"(3,0)":12237}
+   4 1 1 1 1 1 1 0 1 {"(4,0)":1}
+   4 2 3 3 3 7 6 1 6 {"(3,1)":4,"(4,0)":3}
+   4 3 42 42 42 84 84 0 0 {"(4,0)":42,"(3,1)":42}
+   4 4 1798 63 63 4489 65 4424 0 {"(4,0)":4489}
+   5 1 1 1 1 1 1 0 1 {"(5,0)":1}
+   5 2 4 4 4 8 8 0 8 {"(4,1)":4,"(5,0)":4}
+   5 3 116 116 116 2583 343 2240 0 {"(5,0)":2467,"(4,1)":116}
+   6 1 1 1 1 1 1 0 1 {"(6,0)":1}
+   6 2 5 5 5 10 10 0 10 {"(5,1)":5,"(6,0)":5}
+   6 3 242 242 242 484 484 0 0 {"(6,0)":242,"(5,1)":242}
+== projections: PASS (2.6s) values.json byte-identical (1432073 bytes, sha256 796d6f160116b5a4); values_computed.json byte-identical (2289189 bytes, sha256 1ffddf70f30edd10); graphs.json byte-identical (7962006 bytes, sha256 724b61b2a6ad8533); 1911 legacy records: transport (to_canonical, sign, to_htk, Aut) = db entry
+== sample: 50 strata (H, T, n, status, bare/word); status present: ['exact bare', 'exact word']
+PASS  X00776 D2n2-1      H=1 T=1 n=2 exact bare       series-parallel 0.5s value={"pi^1":"-24"}
+PASS  X00774 D2n1-1      H=1 T=1 n=1 exact bare       local-vanishing 0.5s value={}
+PASS  X33130 D2n4-1      H=1 T=1 n=4 exact bare       saved-source-polynomial 0.6s value={"pi^2":"-776/105","pi^4":"613/840"}
+PASS  X00780 D2n3-1      H=1 T=1 n=3 exact bare       local-vanishing 0.6s value={}
+PASS  X00892 D2n5-55     H=1 T=1 n=5 exact bare       local-vanishing 0.6s value={}
+PASS  X33054 D2n4-1      H=1 T=1 n=4 exact word       saved-source-polynomial 0.6s value={"pi^2":"-71429/56700","pi^4":"17/192"}
+PASS  X00000 D2n1-1      H=2 T=0 n=1 exact bare       series-parallel 0.6s det_sum
+PASS  X33191 D2n6-103    H=1 T=1 n=6 exact bare       saved-source-polynomial 0.6s value={"pi^3":"8329369/5613300","pi^5":"-6929/46200"}
+PASS  X21618 D2n1-1      H=2 T=0 n=1 exact word       series-parallel 0.6s value={"1":"-2"}
+PASS  X21623 D2n2-1      H=2 T=0 n=2 exact bare       series-parallel 0.6s value={"1":"-5"}
+PASS  X21653 D2n2-1      H=2 T=0 n=2 exact word       series-parallel 0.6s value={"1":"-2707/144"}
+PASS  X21731 D2n3-3      H=2 T=0 n=3 exact bare       series-parallel 0.6s value={"1":"353/4"}
+PASS  X21743 D2n3-3      H=2 T=0 n=3 exact word       series-parallel 0.6s value={"1":"3839/40"}
+PASS  X22227 D2n4-5      H=2 T=0 n=4 exact bare       scalar-periods 0.6s value={"1":"-1313377/34560"}
+PASS  X22658 D2n4-13     H=2 T=0 n=4 exact word       series-parallel 0.5s value={"1":"-14751901061/86400"}
+PASS  X00221 D2n5-34     H=2 T=0 n=5 exact bare       scalar-periods 33.0s value={"1":"38550758401/6912000"}
+SKIP  X23688 D2n5-43     H=2 T=0 n=5 exact word        60.7s value={"1":"704594810726911/10160640000","z3":"-347637408779/3920000"} detail=wall 60 s
+SKIP  X00660 D2n6-335    H=2 T=0 n=6 exact bare        60.7s value={"1":"-362193894187/18289152000","z3":"-1985715463/42336000","z5":"12884579/176400"} detail=wall 60 s
+PASS  X00909 D3n1-1      H=2 T=1 n=1 exact bare       local-vanishing 1.1s value={}
+PASS  X00006 D3n2-1      H=2 T=1 n=2 exact bare       series-parallel 0.5s det_sum
+PASS  X00936 D3n3-7      H=2 T=1 n=3 exact bare       local-vanishing 0.5s value={}
+PASS  X01060 D3n4-114    H=2 T=1 n=4 exact bare       series-parallel 2.1s value={"pi^4":"-117325/112"}
+PASS  X00908 D3n1-1      H=3 T=0 n=1 exact bare       series-parallel 0.5s value={"1":"127"}
+PASS  X00911 D3n2-2      H=3 T=0 n=2 exact bare       series-parallel 0.6s value={"1":"-1297525/96"}
+PASS  X00921 D3n3-8      H=3 T=0 n=3 exact bare       series-parallel 0.6s value={"1":"-5024127287/1944"}
+PASS  X12636 D3n3-3      H=3 T=0 n=3 exact word       scalar-periods 1.1s value={"1":"3457283561/36741600","z3":"-650779/8400"}
+PASS  X00534 D3n4-74     H=3 T=0 n=4 exact bare       scalar-periods 4.7s value={"1":"3525576811/42326323200","z3":"-668887/8164800"}
+PASS  X15226 D3n4-144    H=3 T=0 n=4 exact word       series-parallel 0.5s value={"1":"-12177121/489888000"}
+SKIP  X32831 D2n6-335    H=2 T=0 n=6 exact word        75.3s value={} detail=GUARD KILL: rss 87 MB, wall 75 s
+SKIP  X01986 D3n5-2917   H=3 T=0 n=5 exact bare        75.1s value={"1":"35246889539/205752960000","z3":"-47354869/317520000"} detail=GUARD KILL: rss 104 MB, wall 75 s
+PASS  X00009 D4n2-1      H=3 T=1 n=2 exact bare       series-parallel 0.5s det_sum
+PASS  X33021 D4n2-2      H=3 T=1 n=2 exact word       series-parallel 0.5s value={"pi^1":"3138154/891"}
+PASS  X01161 D4n3-9      H=3 T=1 n=3 exact bare       local-vanishing 0.5s value={}
+PASS  X00002 D4n1-1      H=4 T=0 n=1 exact bare       series-parallel 0.5s det_sum
+PASS  X00023 D4n2-3      H=4 T=0 n=2 exact bare       series-parallel 0.5s det_sum
+PASS  X01132 D4n3-22     H=4 T=0 n=3 exact bare       scalar-periods 1.1s value={"1":"-1464203845776199711/1175731200","z3":"469719842086079/453600"}
+SKIP  X31460 D3n5-5642   H=3 T=0 n=5 exact word        75.3s value={"1":"3374010101490816029603/6149894215591526400000","z3":"-11312450842541563579/2372644373299200000","z3*z3":"-138659/1 detail=GUARD KILL: rss 93 MB, wall 75 s
+PASS  X21236 D4n4-1379   H=4 T=0 n=4 exact word       series-parallel 3.7s value={"1":"-31404138869/81285120000"}
+PASS  X00013 D5n2-1      H=4 T=1 n=2 exact bare       series-parallel 0.5s det_sum
+PASS  X01386 D5n3-76     H=4 T=1 n=3 exact bare       local-vanishing 0.5s value={}
+PASS  X00003 D5n1-1      H=5 T=0 n=1 exact bare       series-parallel 0.5s det_sum
+PASS  X00026 D5n2-3      H=5 T=0 n=2 exact bare       series-parallel 0.5s det_sum
+PASS  X01215 D5n3-21     H=5 T=0 n=3 exact bare       scalar-periods 1.6s value={"1":"-134925053714689432037233/3103930368000","z3":"309920585772850669/8553600"}
+PASS  X10957 D5n3-85     H=5 T=0 n=3 exact word       series-parallel 0.5s value={"1":"10566296417069/12541132800000"}
+PASS  X00019 D6n2-4      H=5 T=1 n=2 exact bare       series-parallel 0.6s det_sum
+PASS  X01874 D6n3-206    H=5 T=1 n=3 exact bare       local-vanishing 0.5s value={}
+PASS  X00004 D6n1-1      H=6 T=0 n=1 exact bare       series-parallel 0.5s det_sum
+PASS  X00032 D6n2-1      H=6 T=0 n=2 exact bare       series-parallel 0.5s det_sum
+PASS  X01662 D6n3-236    H=6 T=0 n=3 exact bare       series-parallel 0.5s value={"1":"-89119753376703000727/39191040000"}
+PASS  X26433 D2n5-46     H=2 T=0 n=5 exact word       series-parallel 0.5s value={"1":"-191385905359/7257600"}
+SKIP  X21129 D4n4-730    H=4 T=0 n=4 exact bare        60.6s value={"1":"177080671/279936000"} detail=wall 60 s
+SKIP  X32922 D2n6-335    H=2 T=0 n=6 exact bare        75.2s value={"1":"104903/40824000","z3":"-15833/486000","z5":"167/4725"} detail=GUARD KILL: rss 90 MB, wall 75 s
+SKIP  X32833 D2n6-335    H=2 T=0 n=6 exact word        60.7s value={"1":"4171402227755587/51209625600000","z3":"2487061384408673/11735539200000","z5":"-211179487411/651974400"} detail=wall 60 s
+SKIP  X30295 D3n5-5642   H=3 T=0 n=5 exact bare        75.4s value={"1":"303927169896593753/328519990149120000","z3":"-3057330800078909/380231470080000","z3*z3":"35647/29338848000","z5":" detail=GUARD KILL: rss 94 MB, wall 75 s
+SKIP  X07005 D3n5-6537   H=3 T=0 n=5 exact word        75.4s value={"1":"3767051190373069/263989277798400000","z3":"-972187036999/81478172160000"} detail=GUARD KILL: rss 90 MB, wall 75 s
+PASS  X00005 D2n2-1      H=1 T=1 n=2 exact bare       series-parallel 0.6s det_sum
+PASS  X00782 D2n3-3      H=1 T=1 n=3 exact bare       local-vanishing 0.5s value={}
+PASS  X33113 D2n4-1      H=1 T=1 n=4 exact bare       saved-source-polynomial 0.5s value={"pi^2":"-548/63","pi^4":"163/180"}
+PASS  X21405 D4n4-754    H=4 T=0 n=4 exact bare       series-parallel 10.0s value={}
+   strata recomputed (>=1 PASS): 46/50; without PASS: H=2 T=0 n=6 exact bare; H=2 T=0 n=6 exact word; H=3 T=0 n=5 exact bare; H=3 T=0 n=5 exact word
+   PASS by status: {"exact": 49, "certified": 0, "numeric": 0}
+== sample: PASS (PASS=49 SKIP=10; PASS 49 >= 48 required)
+   per-entry processes: 59, max peak RSS 702 MB, max wall 75.4 s
+== summary: schema PASS; canonicity PASS; coverage PASS; projections PASS; sample PASS; 399s
