@@ -3332,6 +3332,21 @@ def verify_core_and_sweep():
              REV/"2026-12-13-cartan-core.cpp",REV/"2026-12-13-sweep.cpp"])
 
 
+def verify_degree_three_level():
+    b=ROOT/"explore/physics/3d-induced-level"
+    x,y,z=read(b/"level_three.json"),read(b/"level_three_lift.json"),read(REV/"2026-12-13-level-three.json")
+    lower=[t for t in z["ranks"] if not t["section"] and not t["augment"]]
+    require([t["generic"] for t in lower]==[t["rank"] for t in y["low"]]+[x["rank"]]==[1,5,14,30,53,82,113] and
+            [t["at_minus_two"] for t in lower]==[t["resonant_rank"] for t in y["low"]]+[111] and
+            [t["generic"] for t in z["ranks"] if t["augment"]]==[54,y["sharp"]["rank"]]==[54,83],
+            "Degree-three quotient ranks and sharp charge-dependent nilpotence")
+    require([t["n"] for t in y["lifts"]]==[t["n"] for t in z["dual"]]==[11,12] and
+            [len(t["solutions"]) for t in z["dual"]]==[2,6] and
+            all(t["samples"]>t["maximum"] for t in y["lifts"]), "Low obstructions and independent polynomial lifts")
+    return [a/(n+e) for a,n in ((b,"level_three"),(b,"level_three_lift"),(REV,"2026-12-13-level-three"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3454,6 +3469,7 @@ def assessment():
     evidence += verify_cartan_star()
     evidence += verify_marked_replacements()
     evidence += verify_core_and_sweep()
+    evidence += verify_degree_three_level()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(7,16),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

@@ -31,6 +31,14 @@ and [in all degrees at spins nine and ten](level_ten.md).
 The [independent comparison](../../../notes/reviews/2026-12-13-level-ten.md)
 checks the new detector and the two specializations.
 
+In degree three the [count bound at nonzero level](level_three.md)
+and the [quotient series](level_three_lift.md) show that the associated
+graded spaces already differ at spin eight and count four.
+At that spin the total dimensions still agree. The
+[independent calculation](../../../notes/reviews/2026-12-13-level-three.md)
+checks the two low-spin lifts and the exceptional charge ratios.
+The all-spin comparison of unfiltered dimensions remains open.
+
 The [fourth-order calculation](fourth.md) determines both absolute
 arrows at spin six for any two nonzero abelian charges in the
 flavour-neutral sector. The [level comparison](level_six.md)
