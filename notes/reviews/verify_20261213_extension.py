@@ -6436,6 +6436,13 @@ def verify_rank_prices():
     return [b/("rank_prices."+e) for e in ("md","py","cpp","json")]
 
 
+def verify_spokes_nine():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    x=read(b/"v7_spokes.json")
+    require(sorted(map(int,x["geometry"]))==[82,83,84,94,95,96,144,170,185] and x["prefix"]==[0,1,3,7,11,5] and len(x["six"])==80,"simultaneous six label budgets")
+    return [b/("v7_spokes."+e) for e in ("md","py","json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6737,6 +6744,7 @@ def assessment():
     evidence += verify_side9()
     evidence += verify_cotcap()
     evidence += verify_rank_prices()
+    evidence += verify_spokes_nine()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
                   "B5": Fraction(191,512), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
