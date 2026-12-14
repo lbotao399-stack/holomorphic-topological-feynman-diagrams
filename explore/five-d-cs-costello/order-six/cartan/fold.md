@@ -220,6 +220,10 @@ For the sixth rank power on the marked cube, both
 positive lengths. The [integrated bounds](cube_sector.md) cover
 all eleven projective lengths and both placements.
 
+On the [marked triangle core](triangle_sign.md), three placements
+are strictly negative and two are strictly positive. The sum
+changes sign on a one-parameter family fixed by all automorphisms.
+
 ## Replay and rank scope
 
 For six loops add the new evaluations to the three tests of

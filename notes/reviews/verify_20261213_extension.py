@@ -4305,6 +4305,20 @@ def verify_bulk_probe():
         REV/("2026-12-13-"+name+e) for name in ("bulk-cycle","tilted-gravitons") for e in (".md",".py",".json")]
 
 
+def verify_triangle_three():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x=read(b/"triangle_sign.json")
+    rows,p=x["placements"],x["signed_slice"]
+    require([(r["placement"],r["terms"]) for r in rows]==
+            [(204,1827036),(286,1819983),(292,1623013),(232,310968),(295,296094)]
+            and all(r["max_coefficient"]<0 for r in rows[:3])
+            and all(r["min_coefficient"]>0 for r in rows[3:])
+            and len(p)==28 and sum(v*Fraction(96,173)**i for i,v in enumerate(p))>0
+            and sum(v*Fraction(5,9)**i for i,v in enumerate(p))<0,
+            "Sign change at sixth rank power on the symmetry-fixed slice of core three")
+    return [b/("triangle_sign"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4481,6 +4495,7 @@ def assessment():
     evidence += verify_cubeone()
     evidence += verify_cube_first()
     evidence += verify_bulk_probe()
+    evidence += verify_triangle_three()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
