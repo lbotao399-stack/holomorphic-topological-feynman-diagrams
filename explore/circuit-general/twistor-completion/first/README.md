@@ -54,6 +54,11 @@ $0,1,3,4,6$ work over the rationals. All five are needed over
 the reals and suffice over the algebraic closure. With the bare
 row supplied there is a separate [cycle criterion](../../../../notes/reviews/2026-12-13-cycle-r24.md).
 
+The [five-spoke theorem](five_spokes.md) covers the remaining 120
+graphs. Across the 117 nonzero charts five original edges suffice
+for rational directions, and six are necessary over the reals.
+The unique six-set over the algebraic closure works for every chart.
+
 ## Prefix moments
 
 Let $n=5$, $H=3$. Compress the 16 edges to their ten maximal

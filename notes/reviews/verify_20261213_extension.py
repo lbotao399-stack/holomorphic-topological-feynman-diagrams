@@ -5521,6 +5521,60 @@ def verify_ordered_systems():
     return [b/("joint"+e) for e in (".py",".md",".json")]+[REV/"2026-12-13-wilson-joint.md"]
 
 
+def verify_complete_five_spokes():
+    from hashlib import sha256
+    from math import prod
+    b=ROOT/"explore/circuit-general/twistor-completion/first"
+    v="2026-12-13-"
+    a=read(b/"wheel_r35.json")
+    k=read(b.parent/"kernels.json")
+    five=[g for g in k if g["core"]=="W5"]
+    target=[g["index"] for g in five if any(map(Fraction,g["channels"].values()))]
+    third=[i for i in target if k[i]["classification"]=="R3" and i not in (435,442,454,484)]
+    h=REV/(v+"twistor-r35-rest.jsonl")
+    r=[json.loads(z) for z in h.read_text().splitlines()]
+    require(len(five)==120 and len(target)==117 and [g["index"] for g in a]==third
+            and len(a)==len(r)==57 and sum(g["terms"] for g in a)==3500803
+            and sum(g["histograms"] for g in r)==344367
+            and sum(c["nodes"] for g in r for c in g["geometry"])==136602,
+            "Remaining level-three five-spoke tables")
+    for x,y in zip(a,r,strict=True):
+        i=x["index"]
+        t=x["all_currents"]
+        u=x["header"]
+        require(i==y["index"] and x["cotrees"]==y["cotrees"]==121
+                and x["bare"]==y["bare"]==[k[i]["channels"][j] for j in ("0","3","5","7")]
+                and [p["prime"] for p in y["geometry"]]==u["primes"] and prod(u["primes"])>2*int(u["bound"])
+                and len(t)==16 and all(len(row)==3 and all(len(z)==4 and all(map(Fraction,z))
+                    for z in row) for row in t) and x["report"]["histograms"]==y["histograms"]
+                and sha256(json.dumps(t).encode()).hexdigest()==y["current_sha256"],
+                "Original W5 current comparison at "+str(i))
+        for j in range(3):
+            for c in range(4):
+                flow=[Fraction(0) for _ in k[i]["full_balanced_sources"]]
+                for (start,end),row in zip(k[i]["original_edges"],t,strict=True):
+                    flow[start]+=Fraction(row[j][c])
+                    flow[end]-=Fraction(row[j][c])
+                require(flow==[s[j]*Fraction(x["bare"][c]) for s in k[i]["full_balanced_sources"]],
+                        "Signed historical conservation at "+str(i))
+    f=read(b/"five_spokes.json")
+    w,g,l=[read(REV/(v+n+".json")) for n in ("w5-support","w5-real","w5-five")]
+    require([z[0] for z in f["records"]]==target and all(z[2] for z in f["records"])
+            and f["trace"][-1]==[554,542,1] and f["six"]==[3,4,6,7,14,15]
+            and {str(j["index"]):j["count"] for j in g["lines"]}=={i:len(vv) for i,vv in f["cuts"].items()}
+            and sum(len(vv) for vv in f["cuts"].values())==542 and len(f["four"])==8
+            and [t for t,j in f["four"] if j is None]==[[2,3,4,14]]
+            and l["tests"]=={"local":66,"span":51} and l["projective"]==110450,
+            "Historical W5 four to six edge selection certificates")
+    require(w["zero"]==[487,535,553] and [w[n]["count"] for n in ("first","eight","nine")]==[1,1,312]
+            and sum(row["positive"]+row["negative"] for row in w["totals"].values())==5616
+            and len(w["sextic"])==len(w["legendre"])==16,
+            "Historical W5 signed measurements and positive-length padding")
+    return [h,b/"wheel_r35.json",REV/(v+"twistor-r35-rest.md")]+[
+        p/(n+e) for p,n in ((b,"five_spokes"),(REV,v+"w5-support"),(REV,v+"w5-real"))
+        for e in (".md",".json",".py")]+[REV/(v+"w5-five"+e) for e in (".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5769,7 +5823,8 @@ def assessment():
     evidence += verify_marked_link_integrations()
     evidence += verify_terminal_periods()
     evidence += verify_ordered_systems()
-    increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
+    evidence += verify_complete_five_spokes()
+    increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
