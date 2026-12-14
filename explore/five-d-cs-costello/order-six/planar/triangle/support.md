@@ -12,6 +12,9 @@ triangle. Count only the interior vertices strictly inside its disk.
   vertices strictly inside it.
 
 This applies to every scalar insertion multiplying the form.
+The [pinned flex argument](disk_support.md) proves the converse for
+the unweighted form at every even size and gives the rank of the
+six directed motions as functions of the lengths.
 For $h=2,4,6$ it is also sufficient for the unweighted form to be
 nonzero at some positive point. These are statements before integrating
 over times and before adding different graphs.
