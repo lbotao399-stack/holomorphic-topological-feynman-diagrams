@@ -35,7 +35,7 @@ def evaluate(index, folder, worker):
 
 if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
-    p.add_argument("index", type=int, choices=(130, 135, 146, 148, 151))
+    p.add_argument("index", type=int, choices=(109, 130, 135, 146, 148, 151, 154))
     p.add_argument("--archive", type=Path, required=True)
     p.add_argument("--worker")
     a = p.parse_args()

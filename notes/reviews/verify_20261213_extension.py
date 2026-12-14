@@ -6819,6 +6819,26 @@ def verify_smooth_vacuum():
     return [p/(n+e) for p,n in ((b,"components"),(a,"contrast")) for e in (".md",".py",".json")]+[REV/"2026-12-14-components.md"]
 
 
+def verify_four_finals():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    n="2026-12-14-"
+    z=read(REV/(n+"z5-last.json"))+[read(REV/(n+"z5-169.json"))]
+    for r,(i,c,u,v) in zip(z,((109,17,2417515,133000),(152,24,8487364,419868),
+                              (154,22,4192901,184841),(169,14,6600821,162443)),strict=True):
+        g=read(b/("current_%d.json"%i))
+        require(g["index"]==r["chart"]["index"]==i and r["tensor"]["rank"]==g["checks"]["row_rank"]==5-int(i==169)
+                and len(r["planes"])==len(g["integrals"])==14 and r["tensor"]["signs"]==[c,48-c,0]
+                and len(g["currents"])==16 and g["checks"]["signs"].count(1)==c
+                and sum(a["terms"] for a in r["chart"]["slots"])==u and sum(a["rows"] for a in r["planes"])==v,"bulk3 first tensor")
+    y=read(b/"direct_four.json")
+    t=read(REV/(n+"four-direct.json"))
+    require(len(y["generic"])+len(y["split"])==t["accepted"]==156 and len(y["joint"])==t["bare"]["joint"]==672
+            and y["distinct"]==t["degrees"]==[[7,35],[14,2],[26,33],[33,103]]
+            and t["bare"]["counts"]==[s["counts"] for s in y["supplied"]],"four independent charges")
+    return ([b/"z5_more.py",REV/(n+"z5-last.md"),REV/(n+"z5-last.json")]+[b/("current_%d.json"%i) for i in (109,152,154,169)]
+            +[p/(a+e) for p,a in ((b,"direct_four"),(REV,n+"four-direct"),(REV,n+"z5-169")) for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7148,6 +7168,7 @@ def assessment():
     evidence += verify_mixed_wheel()
     evidence += verify_puncture_quantum()
     evidence += verify_smooth_vacuum()
+    evidence += verify_four_finals()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(3071,8192), "B6": Fraction(383,512), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
