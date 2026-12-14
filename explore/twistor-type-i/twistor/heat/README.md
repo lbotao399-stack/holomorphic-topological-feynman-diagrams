@@ -412,7 +412,9 @@ $\sum_i\partial_i\partial_{\bar i}|w|^{2k}=k(k+2)|w|^{2k-2}$.
 Thus the coefficient of $t^2$ in the difference of the two heat
 outputs at the origin is $-72$. This curvature dependence coexists
 with (5). It poses no contradiction to the
-[flat overlap obstruction](../auxiliary/README.md). Determining
-the full curvature counterterms in the small-time limit and
-matching the prescribed local flat contact solution require
-additional analysis.
+[flat overlap obstruction](../auxiliary/README.md). For the
+[forward solution](all_orders.md) the [two flat values](flat_values.md)
+solve their respective contact equations at all degrees. Their
+off-shell jump is an evaluation of the connection polynomial.
+Already on the disk its scalar-free part can be nonzero. This
+comparison keeps the positive-length kernels curved.

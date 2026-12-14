@@ -6596,6 +6596,17 @@ def verify_gamma_initial():
     return [b/"README.md"]+[p/(n+e) for p,n in ((b,"initial"),(REV,"2026-12-14-initial")) for e in (".py",".md",".json")]
 
 
+def verify_affine_flat():
+    b=ROOT/"explore/twistor-type-i/twistor/heat"
+    x=read(b/"flat_values.json")
+    require(x["marks"]==247 and [a["marks"] for a in x["rows"]]==[3*j+1 for j in range(13)]
+            and all(Fraction(row["density"]) for row in x["rows"]),"flat contacts and cycle minors")
+    require([r[0] for r in x["disk"]]==list(range(9)) and
+            all(Fraction(b1)-Fraction(b0)==Fraction(d) for _,b0,b1,d in x["disk"])
+            and x["disk"][-1][-1]=="40872867840","two affine metric endpoints and labelled disks")
+    return [b/("flat_values."+e) for e in ("py","md","json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6909,6 +6920,7 @@ def assessment():
     evidence += verify_all_heat_orders()
     evidence += verify_merged_three()
     evidence += verify_gamma_initial()
+    evidence += verify_affine_flat()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(63,128),
                   "B5": Fraction(767,2048), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
