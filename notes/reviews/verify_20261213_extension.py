@@ -3781,6 +3781,25 @@ def verify_minimal_words():
             (REV,"2026-12-13-minimal-words"),(REV,"2026-12-13-subsets")) for e in (".md",".py",".json")]
 
 
+def verify_cartan_ten():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    f,t,p=[read(b/(n+".json")) for n in ("nine5","tenth","parallel")]
+    require([z["interior_marks"]+sum(z["exterior_marks"].values()) for z in
+            (f["cores"]["0"],f["cores"]["3"])]==[29,58] and
+            sum(z["checks"] for z in f["cores"].values())==128 and
+            f["control"]["nine"]=="-sqrt(2)*pi*(-12*pi - 2 + 27*sqrt(2)*atan(sqrt(2)))/7290",
+            "Nine integrations on the two marked triangular cores")
+    require(sorted(map(int,t["charts"]))==[56,59,61,62,64] and t["transport"]==2 and
+            all(Fraction(v["derivative"]) and min(map(Fraction,v["positive"]))>0
+                for v in t["charts"].values()) and p["network"]["orders"]==6 and
+            p["network"]["response"]==["19190/5469","21200/5469","39464/5469"] and
+            p["control"]=="-8*atan(sqrt(13)/13)/3 + 2*pi/3","Split and parallel response integrals")
+    x=read(b/"block49.json")
+    require(x["chart"]["cotrees"]==1728 and x["chart"]["checks"]==40 and x["monomials"]==896
+            and x["control"]["scale"]=="1/2310","Ten integrated lengths on the three-edge cut")
+    return [b/(n+e) for n in ("nine5","tenth","parallel","block49") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3927,6 +3946,7 @@ def assessment():
     evidence += verify_spin_eleven()
     evidence += verify_current288()
     evidence += verify_minimal_words()
+    evidence += verify_cartan_ten()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

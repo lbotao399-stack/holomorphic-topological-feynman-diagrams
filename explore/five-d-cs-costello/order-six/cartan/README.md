@@ -415,4 +415,9 @@ to thirteen sums in dimension seven. The [physical rank check](adjacent7test.md)
 retains all thirteen columns after the first of the two new integrations.
 A [ninth integration](ninth.md) gives dimension five for all twenty
 triangular six-loop sums. The [independent calculation](../../../../notes/reviews/2026-12-13-cartan-ninth.md)
-checks 24 grounded response charts. The integrated coefficients remain open.
+checks 24 grounded response charts.
+[All nine lengths on marked triangles](nine5.md) leave dimension two on
+the 87 five-loop terms. A tenth integration on the [five split charts](tenth.md)
+and [two parallel stars](parallel.md) leaves dimension four for fifteen
+of the twenty six-loop triangular sums. The [three-edge cut on 49](block49.md)
+also gives dimension four for two triangle-free sums. The integrated coefficients remain open.

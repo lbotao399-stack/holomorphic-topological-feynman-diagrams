@@ -1,0 +1,64 @@
+{
+  "cores": {
+    "0": {
+      "terminals": [
+        5,
+        6,
+        7
+      ],
+      "conductances": [
+        "K",
+        "G",
+        "H"
+      ],
+      "exterior_marks": {
+        "1": 1,
+        "2": 12,
+        "4": 1
+      },
+      "interior_marks": 15,
+      "V": "1/12878",
+      "jacobian": "1/2135724660152",
+      "terminal_tree": 551,
+      "cotrees": 363,
+      "checks": 64
+    },
+    "3": {
+      "terminals": [
+        0,
+        3,
+        7
+      ],
+      "conductances": [
+        "D",
+        "C",
+        "u"
+      ],
+      "exterior_marks": {
+        "2": 4,
+        "6": 9,
+        "7": 14,
+        "8": 9,
+        "10": 18
+      },
+      "interior_marks": 4,
+      "V": "31/96600",
+      "jacobian": "31/2575510560000",
+      "terminal_tree": 248,
+      "cotrees": 336,
+      "checks": 64
+    }
+  },
+  "identities": {
+    "pole": 3,
+    "ray": 1,
+    "unmarked": 2,
+    "transport": 3,
+    "third": 5
+  },
+  "control": {
+    "cube": "-18*sqrt(2)*atan(sqrt(2)) + 4/3 + 8*pi",
+    "six": "9*sqrt(6)*pi/20",
+    "nine": "-sqrt(2)*pi*(-12*pi - 2 + 27*sqrt(2)*atan(sqrt(2)))/7290"
+  }
+}
