@@ -22,7 +22,7 @@ ps = [281474976710597, 281474976710591, 281474976710563]
 den = 1596672000
 
 
-def tables(r, rep, h, edge, l, br, section=1, pair_count=288):
+def tables(r, rep, h, edge, l, br, section=1, pair_count=288, normalized=False):
     """Put the section last and factor each minor before generating C++."""
     rep = list(rep)
     rep[section], rep[11] = rep[11], rep[section]
@@ -30,10 +30,15 @@ def tables(r, rep, h, edge, l, br, section=1, pair_count=288):
     assert len(pairs) == pair_count and sum(abs(z) for z, g, a in pairs) == pair_count
     assert 11 not in L
     factor = Q(-sg * br, 16 * r["terms"][0]["signed_denominator"])
+    if normalized:
+        factor = Q(-sg, 32)
     assert abs(factor) <= Q(3, 16) and 32 % factor.denominator == 0
     v = sy.symbols("j:22")
     sites = sorted(set(q[1] for q in pairs))
-    assert len(sites) == {288: 36, 512: 60}[pair_count]
+    if normalized:
+        assert len(sites) <= 330
+    else:
+        assert len(sites) == {288: 36, 512: 60}[pair_count]
     pre = []
     tmp = {}
     values = []

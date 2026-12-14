@@ -59,12 +59,12 @@ inline void save(UI *t, V v) { *t = v; }
 #endif
 inline V field(long x) { return broadcast(encode(x < 0 ? P + x : UI(x))); }
 struct Net {
-  int M[3], el, F[12][2], C[12][5], momentum[3][2], combos[60][4], count;
+  int M[3], el, F[12][2], C[12][5], momentum[3][2], combos[330][4], count;
   V one, c0, delta[3], w[3][3], gauss[3][3][3];
   void init(int id) {
     long n;
     cin >> count >> n;
-    assert(count > 0 && count <= 60);
+    assert(count > 0 && count <= 330);
     for (auto &j : M)
       cin >> j;
     cin >> el;
@@ -142,7 +142,7 @@ struct Net {
             A[j][k] = sub(A[j][k], mul(v, A[i][k]));
         }
     }
-    V H[11][12]{}, B[60];
+    V H[11][12]{}, B[330];
     for (int i = 0; i < 11; i++) {
       V v[5]{};
       for (int c = 0; c < 5; c++)

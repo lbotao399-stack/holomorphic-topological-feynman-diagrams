@@ -44,6 +44,10 @@ sum and the leading coefficients. For the phase convention there,
 a positive four-phase representation through order seven exists
 with all four shifts strictly between zero and one.
 
+The [marked cube](cube_rank.md) retains the three rank powers
+together on a single integration domain. It gives 8,217,018
+distinct powers from seventeen placements.
+
 ## Two coefficients per even order
 
 Let $U_n$ be the positive-loop integral below. Then for every $n\ge2$

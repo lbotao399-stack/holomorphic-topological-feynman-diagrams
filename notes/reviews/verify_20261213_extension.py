@@ -6346,6 +6346,23 @@ def verify_second_sphere():
                             for e in (".md",".py",".json")]
 
 
+def verify_rankcube():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x=read(b/"cube_rank.json")
+    y=x["placements"]
+    require(len(y)==17 and len({w["j"] for w in y})==17 and x["denominator"]==14370048000
+            and min(w["minimum_gap"] for w in y)==1
+            and sum(w["negative"]+w["positive"] for w in y)==41834952
+            and [sum(w["unit"][a] for w in y) for a in range(3)]==
+               [-1774524285535518720,77140963441704960,-2785751238574080]
+            and x["merged"]==dict(rows=8217018,negative=[4298411,4596295,1724104],
+                                  positive=[3918552,3620674,0],
+                                  sha256="81d4de5fe9d338756ef6e0691fcea051b6cca23534b0bfb9daf9b0e1e7e0ec9c"),
+            "The marked cube at all ranks, including all 17 placements")
+    return [b/n for n in ("cube_rank.md","cube_rank.py","cube_rank.cpp","cube_rank.json",
+                          "cube_sign.cpp","cube_sign.py","cube_sparse.cpp")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6641,6 +6658,7 @@ def assessment():
     evidence += verify_unit130()
     evidence += verify_lowclosed()
     evidence += verify_second_sphere()
+    evidence += verify_rankcube()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
                   "B5": Fraction(191,512), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
