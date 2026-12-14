@@ -20,6 +20,7 @@ check-new:
 	$(PYTHON) checks/cyclic_polynomial_referee.py > verification/cyclic_polynomial_referee.txt
 	$(PYTHON) checks/paper_coefficients.py
 	$(PYTHON) checks/four_loop_census.py
+	$(PYTHON) checks/six_table.py > verification/six-table.json
 
 check-inherited:
 	mkdir -p verification

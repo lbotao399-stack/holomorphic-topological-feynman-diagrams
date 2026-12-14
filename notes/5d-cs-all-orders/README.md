@@ -30,7 +30,7 @@ manuscript and its calculations remain available separately.
    The two leading couplings are related by $X\mapsto-X^{\mathsf T}$;
    they coincide after specialization to $N=2$.
 
-3. **Exact counterterms through order four.** The tree and thetas have a common component sign, so $\epsilon U=1$. For the defining trace form,
+3. **Exact counterterms through order five.** The tree and thetas have a common component sign, so $\epsilon U=1$. For the defining trace form,
    $$
    a=\pm\frac{N}{16\pi^2},\qquad
    i_2=\frac{3N^2+10}{1280\pi^4}[p_0p_1]^2f,
@@ -49,6 +49,16 @@ manuscript and its calculations remain available separately.
                   -\frac{130727\pi^2}{92897280}\right)
    \right][p_0p_1]^4f.
    $$
+   The fifth-order cubic has the coefficient
+   $$
+   \frac{a}{4096\pi^8}
+   \left[
+     \frac1{120}
+     +N^2\left(-\frac{98477}{3991680}+\frac{64649\pi^2}{21288960}\right)
+     +N^4\left(\frac{53281}{3402000}-\frac{130727\pi^2}{92897280}\right)
+   \right]
+   $$
+   multiplying $[p_0p_1]^5\operatorname{tr}(X_0\{X_1,X_2\})$.
    Here $f(X_0,X_1,X_2)=\operatorname{tr}(X_0[X_1,X_2])$,
    $[pq]=p_1q_2-p_2q_1$, and the momenta sum to zero.
    Each Taylor cochain $i_k$ defines the cubic functional
@@ -72,6 +82,27 @@ manuscript and its calculations remain available separately.
    including every sector with central external fields.
    The paper gives a general sufficient cochain criterion and its
    consequences for the five exceptional simple algebras.
+
+## Rank dependence beyond fourth order
+
+[Section 8](sections/higher_coefficients.tex) gives both the constant term
+and the planar odd-to-even relation at all orders. The normalized odd
+logarithm of a cyclic word has constant term in rank $\tan z$. At degree
+$2j+1$ for $j\ge1$ its rank degree is at most $2j-2$. At degree five it is
+$$
+ \frac{2}{15}+N^2\left(\frac{5717\pi^2}{266112}
+                   -\frac{1638293}{7484400}\right).
+$$
+It changes sign between ranks four and five. The formula concerns the
+fixed trace representative, with dependent words at rank two.
+
+The [sixth-order table](sections/six_table.tex) determines twenty
+independent coordinates of the combined sum at arbitrary inputs.
+The remaining three powers of rank are $N^2,N^4,N^6$. The archived
+[fifth](../../explore/five-d-cs-costello/order-five/README.md) and
+[sixth](../../explore/five-d-cs-costello/order-six/tensor/README.md)
+calculations supply the integrated data. The [independent verification](../reviews/2026-12-13-five-cubics.md)
+covers the marked support, coefficients, rank identities and sign bounds.
 
 ## What was developed here
 
@@ -118,6 +149,18 @@ make
 make check
 ```
 
+To check the retained PDF, use PyMuPDF and run
+
+~~~bash
+python3 -B checks/render.py | cmp - verification/source-claim-render.json
+python3 -B checks/six_table.py | cmp - verification/six-table.json
+~~~
+
+The PDF hash refers to the distributed file. After a clean local build,
+run the render program directly to check the new hash against the local
+build receipt. The older manifest and December 9 receipts describe their
+respective snapshots.
+
 `bash build.sh` is the portable paper-only build used by `make`. It performs
 three LaTeX passes, checks the final diagnostics and the 50-page limit, and
 records the PDF hash. `latexmk` is optional and is used only by `make clean`.
@@ -160,5 +203,7 @@ the internal source and render checks do not constitute either of them.
 | `lie_classification_checks.json`, `verification/` | Recorded results and provenance |
 | `Makefile`, `build.sh` | Portable paper build and certificate commands |
 | `verification/source-claim-audit.md` | Primary-source pinpoints and exact proof scope |
+| `verification/six-table.json` | All 56 rational entries and independent constraints |
+| `verification/source-claim-build-2026-12-09.json`, `verification/source-claim-render-2026-12-09.json` | Prior build and heat-contact review |
 | `verification/source-claim-build.json` | Current build diagnostics, page count and PDF hash |
-| `verification/source-claim-render.json` | Render inspection and exact heat-contact replay receipt |
+| `verification/source-claim-render.json` | All-page render, internal destinations and nine new archive hashes |

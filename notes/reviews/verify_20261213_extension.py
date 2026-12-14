@@ -2156,6 +2156,35 @@ def verify_four_inputs():
             REV/("2026-12-13-lower"+ext) for ext in (".md",".py",".json")]
 
 
+def verify_five_paper():
+    base=ROOT/"notes/5d-cs-all-orders"
+    v=base/"verification"
+    a=read(v/"source-claim-build.json")
+    b=read(v/"source-claim-render.json")
+    c=read(v/"six-table.json")
+    d=read(REV/"2026-12-13-five-cubics.json")
+    require(a["pages"]==b["pages"]==len(b["extracted_words"])==33 and
+            a["pdf_sha256"]==b["pdf_sha256"]==digest(base/"paper.pdf") and
+            not any(a[k] for k in ("errors","overfull","undefined","multiply_defined",
+                                   "missing_characters")) and b["internal_links"]==155 and
+            len(b["archive_sha256"])==9 and
+            all(digest(ROOT/p)==h for p,h in b["archive_sha256"].items()), "Five-dimensional build")
+    require(d["support"]["counts"]==dict(modes=532,nonzero=432,before=3570572,collected=418530)
+            and d["assembly"]["trees"]==["14","-4"] and
+            d["phase"]["rank_4_lower_and_5_upper"]==["151561/7484400","-1819637/47900160"]
+            and d["constant"]["order_six"]=="-1/720", "Cyclic coefficient and logarithm")
+    s=d["sixth"]
+    require(s["typeset_entries"]==c["rational_entries"]==56 and s["theta_entries"]==1548
+            and s["trace_tests"]==6 and s["cyclic"]==["64","-88","-152","0"]
+            and s["dimension"]==c["independent_coordinates"]-len(c["undetermined_powers"])==20
+            and c["table_sha256"]==digest(base/"sections/six_table.tex"), "Sixth-order table")
+    return [base/f for f in ("Makefile","README.md","build.sh","paper.pdf","paper.tex",
+            "checks/six_table.py","checks/render.py","sections/higher_coefficients.tex",
+            "sections/six_table.tex","sections/verification.tex")]+[v/f for f in
+            ("source-claim-build.json","source-claim-render.json","six-table.json",
+            "latex-build.log")]+[REV/("2026-12-13-five-cubics"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2224,9 +2253,10 @@ def assessment():
     evidence += verify_prism_words()
     evidence += verify_transverse_probe()
     evidence += verify_four_inputs()
+    evidence += verify_five_paper()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(3,8),
-                  "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(15,64), "D3": Fraction(1,4)}
+                  "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(15,64), "D1": Fraction(1,8), "D3": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

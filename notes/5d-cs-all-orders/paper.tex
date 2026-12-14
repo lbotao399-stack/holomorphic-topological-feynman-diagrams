@@ -44,7 +44,7 @@
 \title{Anomalies and All-Order Quantization of\\
 Commutative Five-Dimensional Chern--Simons Theory}
 \author{}
-\date{December 9, 2026}
+\date{December 13, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -64,9 +64,12 @@ An analytic calculation of invariant cubic tensors removes the rank
 cutoffs in the no-go statement. Consequently a complex semisimple
 gauge algebra admits a quantization in this sector exactly when all
 its simple ideals are of type $A$.
-We give the counterterms through order four, including the
-transcendental fourth-order coefficient, and a complete two-loop
-cancellation with an additional abelian field for
+We evaluate the counterterms through order five. At every order
+we determine their constant term in rank and relate the leading
+odd powers to the even ones. At order six the integrated equation
+fixes twenty of twenty-three independent tensor coordinates.
+We also give a complete two-loop cancellation with an additional
+abelian field for
 $\mathfrak{so}_5$ and other explicitly verified examples.
 The all-order assertion concerns formal local perturbation theory;
 the central extensions are proved through order two.
@@ -130,7 +133,11 @@ The higher-order notes \cite{RepoHigher} supply the all-order
 cohomological argument and the integrated fourth-order kernels.
 Here those results are organized into one theorem and supplemented
 by uniform Lie-theoretic proofs, finite-rank specialization at $N=2$,
-and the central-field calculation. Appendix~\ref{sec:verification}
+and the central-field calculation. Section~\ref{sec:higher-rank}
+uses the fifth-order periods of \cite{RepoFifth} and the
+rank and tensor calculations of \cite{RepoRank,RepoSixth}.
+It also shows exactly where the odd logarithm of a cyclic
+word first detects finite rank. Appendix~\ref{sec:verification}
 distinguishes calculations rerun for this version from the inherited
 integral data.
 
@@ -140,10 +147,14 @@ integral data.
 \input{sections/first_counterterms}
 \input{sections/all_orders}
 \input{sections/fourth_order}
+\input{sections/higher_coefficients}
 \input{sections/central_extension}
 \input{sections/verification}
 
+\begingroup
+\small
 \begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
 \raggedright
 \bibitem{WW}
 M.~Wang and B.~R.~Williams,
@@ -197,5 +208,21 @@ including the four-loop reduction and complete cochain replay.
 \bibitem{RepoContacts}
 \emph{Local contacts and changes of first-order representative},
 \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/b12b46ef484a1b002ddf92a8d776d44bab0a4f5c/deepen/h1/verify/regulated_contacts.md}{\texttt{deepen/h1/verify/regulated\_contacts.md}}.
+\bibitem{RepoFifth}
+\emph{The fifth-order cubic from the original five-dimensional contacts},
+\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/ee3848cd2730d38c684c04f53b7e5dc96244a690/explore/five-d-cs-costello/order-five/README.md}{integrals and proof}
+and \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/ee3848cd2730d38c684c04f53b7e5dc96244a690/explore/five-d-cs-costello/order-five/assembly.json}{signed assembly}.
+\bibitem{RepoRank}
+\emph{Extremal powers of rank in the cubic},
+\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/ee3848cd2730d38c684c04f53b7e5dc96244a690/explore/five-d-cs-costello/order-six/zero-rank/README.md}{constant coefficient},
+\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/ee3848cd2730d38c684c04f53b7e5dc96244a690/explore/five-d-cs-costello/order-six/tensor/even.md}{degree bounds} and
+\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/ee3848cd2730d38c684c04f53b7e5dc96244a690/explore/five-d-cs-costello/order-six/planar/README.md}{planar rotations}.
+\bibitem{RepoSixth}
+\emph{Twenty exact period coordinates for arbitrary inputs at order six},
+\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/ee3848cd2730d38c684c04f53b7e5dc96244a690/explore/five-d-cs-costello/order-six/tensor/README.md}{trace and momentum tensors},
+\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/ee3848cd2730d38c684c04f53b7e5dc96244a690/explore/five-d-cs-costello/order-six/tensor/rank.json}{rank minor},
+\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/ee3848cd2730d38c684c04f53b7e5dc96244a690/explore/five-d-cs-costello/order-six/degree_4.json}{theta coefficients} and
+\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/ee3848cd2730d38c684c04f53b7e5dc96244a690/explore/five-d-cs-costello/order-six/tensor/components.json}{exact integrated coordinates}.
 \end{thebibliography}
+\endgroup
 \end{document}

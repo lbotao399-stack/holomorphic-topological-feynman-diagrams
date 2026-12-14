@@ -1,0 +1,413 @@
+\section{The fifth cubic and two rank coefficients at every order}
+\label{sec:higher-rank}
+
+We continue with the defining trace. To separate the geometric and
+colour normalizations, set $\mu=\epsilon\pi\nu=-1/(64\pi^4)$ and
+$b=a/(N\sqrt\mu)$, so $b^2=-1/4$. Use either square root consistently.
+With $D$ as in Section~\ref{sec:first-counterterms}, write
+\begin{equation}\label{eq:higher-convention}
+ i_{2j}=\mu^j k_{2j}(N)[p_0p_1]^{2j}f,\qquad
+ i_{2j+1}=a\mu^j k_{2j+1}(N)[p_0p_1]^{2j}D .
+\end{equation}
+Here $k_0=k_1=1$ and the momentum determinant in $D$ accounts for
+the last odd power. The two choices of $a$ give the same $k_n$ by
+the symmetry $X\mapsto-X^{\mathsf T}$. We first determine $k_5$ using the cyclic input of
+\eqref{eq:all-order-extraction-denominator}. We then study both ends
+of the rank polynomials and identify exactly which sixth-order
+period combinations still enter the equation.
+
+\subsection{One marked vertex on the fifty four-loop graphs}
+
+\begin{theorem}\label{thm:i5}
+The fifth-order coefficient is
+\begin{equation}\label{eq:five-exact}
+\boxed{\begin{aligned}
+ k_5(N)={}&\frac1{120}
+ +N^2\left(-\frac{98477}{3991680}+\frac{64649\pi^2}{21288960}\right)\\
+ &+N^4\left(\frac{53281}{3402000}-\frac{130727\pi^2}{92897280}\right).
+\end{aligned}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:all-orders-traceless} the quartic obstruction
+is closed and has a unique invariant cubic primitive before we
+evaluate it. Its cyclic evaluation must therefore be $30a\mu^2 k_5$.
+The geometric loop numbers are $0,2,4$. The two trees have vertex
+orders $(1,4),(2,3)$ and values $14,-4$ with the couplings stripped.
+For each theta shape distribute order three over six vertices, giving
+$\binom85=56$ placements. In the order $(3),(2,1),(1,1,1)$ the
+sums over both shapes, divided by $\mu$ and with the vertex
+coefficients removed, are \cite{RepoFifth}
+\[
+ -\frac{557N^2}{3960},\qquad -\frac{8821N^2}{249480},\qquad
+ \frac{6101N^2}{249480}-\frac{5491}{20790}.
+\]
+The weights after division by $a\mu^2$ are respectively
+$k_4,k_2 k_3$ on the trees and $k_3,k_2,-N^2/4$ on the thetas.
+
+The other terms have one $D$ vertex in each of the ten positions on
+each graph in Section~\ref{sec:fourth-order}. Each internal edge
+has a commutator endpoint, so each scalar subtraction from the inverse
+pairing vanishes separately. At the marked vertex multiply by the
+determinant of the first two incoming currents in local order.
+In particular this operation precedes the integration over the four
+subdivision fractions.
+
+For clarity, the finite size of the reconstruction in
+\cite{RepoFifth} follows from a determinant bound. Write $U$ for
+the determinant of the four by four cycle matrix of resistances,
+that is, the Gram matrix of a cycle basis in the diagonal resistance
+form. Border it with the two source columns of the voltage equations
+and the two rows reading out the incoming currents, including their
+particular flows in the last two slots. The Schur complement is the
+two by two current matrix. Each resistance occurs in the first four
+rows by a rank-one update, with one common cycle column. Thus $U$
+times the marked determinant is homogeneous of degree four in the
+nine lengths, separately at most linear, and of degree at most two
+in the fractions. The bare numerator has degrees nine and at most
+two in each length, with denominator $U^{11/2}$. The marked
+numerator has degrees thirteen and at most three separately over
+$U^{13/2}$. Fixing the ninth length to one, the grid
+$\{1,2,3,4\}^8$ determines every coefficient. Homogeneity recovers
+the ninth exponent.
+
+Of 532 requested modes, 432 are nonzero. Integrating the fractions
+and collecting by graph and rank gives 418,530 nonzero coefficients. Including the chain
+Jacobians gives positive Schwinger powers summing to $26$.
+The integrated four-loop contribution divided by $a\mu^2$
+is \cite{RepoFifth}
+\begin{align*}
+ &N^2\left(-\frac{461057}{133650}+\frac{464839\pi^2}{1330560}\right)
+ +N^4\left(\frac{760981}{3402000}-\frac{130727\pi^2}{5806080}\right).
+\end{align*}
+The rank-four term agrees with \eqref{eq:four-bare-sum}, as the
+planar argument below also predicts. Adding all three loop sectors
+and dividing by $30$ gives \eqref{eq:five-exact}. This determination
+uses the full earlier local theorem and the integrated cyclic input.
+At rank two the odd cubic itself vanishes.
+\end{proof}
+
+\subsection{The constant term in rank}
+
+\begin{theorem}\label{thm:lowest-power}
+Each $k_n$ is a polynomial in $N^2$ of degree at most $\lfloor n/2\rfloor$.
+At its constant power,
+\[
+ k_{2j}(0)=\frac{(-1)^j}{(2j)!},\qquad
+ k_{2j+1}(0)=\frac{(-1)^j}{(2j+1)!}.
+\]
+The evaluation at zero concerns only the formal polynomial.
+\end{theorem}
+\begin{proof}
+We use two different colour tests \cite{RepoRank}. First take the
+cyclic matrix units of \eqref{eq:all-order-extraction-denominator}.
+Suppose the degree and regularity assertions hold at lower orders.
+A contact with $\ell$ geometric loops and $k$ anticommutators has
+$k$ factors of $N$ from the leading odd couplings. Expand each
+inverse trace pairing into its matrix and scalar terms. Suppose $r$
+scalar terms were selected. They cost $N^{-r}$ and insert two
+identity flags each. For the second test below we also allow $s$
+scalar terms from expanding external $J=E_{11}-I/N$. They cost
+$N^{-s}$, with $I$ the identity matrix.
+
+A commutator with an identity gives zero. At an anticommutator,
+one identity joins the two remaining slots by twice the pairing,
+two identities send twice the trace down the last slot, and three
+give $2N$. Count these eliminations by $d_1,d_2,d_3$. Let $m$ count
+untouched anticommutators and $q$ count propagated identities ending
+on unshifted $E_{11}$ inputs. Termination on an off-diagonal matrix
+unit is zero. Counting flags removed gives
+\[
+ 2r+s=d_1+d_2+3d_3+q,\qquad k=m+d_1+d_2+d_3 .
+\]
+Thus the available power of $N$ is at least
+\[
+ k-r-s+d_3=(k+m-s-q)/2.
+\]
+The remaining full matrix contractions add only nonnegative powers.
+On the cyclic test $s=q=0$, so regularity holds, with an extra $N$
+for odd order since $\ell$ is even. This includes the trees.
+
+For the upper bound cut the $r$ scalar edges. With $c\le1+r$
+components and total ribbon genus $g$, Euler characteristic gives
+$2c-2g+\ell-1-r$ boundary circles. Only one nonempty circle can
+survive on the cyclic input. Subtract that circle and the $r$
+inverse powers of $N$. Adding the vertex degrees, bounded by
+$n-\ell$ with that parity, gives at most $n$ with parity $n$.
+Division by \eqref{eq:all-order-extraction-denominator}, and by
+the factor of $N$ in $a$ at odd order, completes the induction.
+
+Now take the four colours and incoming momenta
+\[
+ (J,J,E_{12},E_{21}),\qquad ((1,0),(0,1),(0,1),(-1,-2)).
+\]
+On a positive-loop graph each external slot is at a distinct vertex
+by tightness. There are at least six vertices. Since $s+q\le2$,
+for $k\ge2$ a constant term requires $k=2$ and $m=0$.
+For $k=1$ there can be no scalar internal edge, and at most one
+external scalar flag. Equality again requires $m=0$. For $k=0$
+only the full pairing survives. In every case at least four
+commutator vertices remain.
+
+To compute the constant term of their contraction, take the first
+basis vector even and the second odd, and use the supertrace and
+graded commutator. Indeed the inverse tensor of the supertrace
+pairing is $\sum_{i,j}(-1)^{|j|}E_{ij}\otimes E_{ji}$, where
+$|1|=0$ and $|2|=1$. In the trace expansion each closed index
+strand gives $1-1=0$. In the nonempty words the two off-diagonal
+matrices must occur together. In order $E_{12},E_{21}$ the trace
+starts at index one. Reversing their order changes the supertrace
+sign and the permutation sign together. Diagonal $E_{11}$ words
+are unchanged. The calculation thus keeps exactly the ordinary
+terms without empty circles, up to one overall sign. In the diagonal
+basis $I,(E_{11}-E_{22})/2$ the pairing is off-diagonal. Each
+nonzero commutator trace needs one noncentral diagonal and two
+off-diagonal slots. An internal noncentral diagonal would pair with
+the identity and kill the next vertex. Hence each remaining vertex
+requires its own external diagonal, but there are at most two.
+This proves graphwise vanishing at the constant power.
+
+It remains to contract the trees. Let $x=\hbar\sqrt\mu$ and write
+$C(x),S(x)$ for the even and odd series with coefficients $k_n(0)$.
+At momentum determinant $d$, before taking constant powers, the
+two matrix outputs are combined as
+\[
+ C(dx)[A,B]+bN S(dx)\bigl(AB+BA-2\tr(AB)I/N\bigr)
+\]
+with $k_n(N)$ temporarily used in the series. Pair the outputs in
+the orders $(01)(23)$, $-(02)(13)$ and $(03)(12)$. Their multipliers are
+regular after contraction. For instance $[J,E_{12}]=E_{12}$ and
+$\{J,E_{12}\}=(1-2/N)E_{12}$. The three constant terms are
+\[
+ -4bCS+8b^2 S^2,\qquad C^2-4b^2 S^2,\qquad -C(2x)+2bS(2x),
+\]
+where the unmarked arguments are $x$. Their sum is zero. Thus
+$T=C-2bS$ obeys $T(2x)=T(x)^2$, $T(0)=1$, $T'(0)=-2b$.
+The formal logarithm gives $T=\exp(-2bx)$. Since $4b^2=-1$,
+separating parity proves the assertion.
+\end{proof}
+
+\subsection{Planar and finite-rank cyclic words}
+
+\begin{proposition}\label{prop:phase}
+Let $k_n^{\rm top}$ be the coefficient of $N^{2\lfloor n/2\rfloor}$
+in $k_n$. Then, as formal power series,
+\begin{equation}\label{eq:top-ratio}
+ \sum_{j\ge0} k_{2j+1}^{\rm top}z^{2j+1}
+ =\frac{\tanh(bz)}{b}\sum_{j\ge0} k_{2j}^{\rm top}z^{2j}.
+\end{equation}
+In particular,
+\[
+ k_7^{\rm top}-k_6^{\rm top}
+ =\frac{50851}{40824000}-\frac{130727\pi^2}{1114767360}.
+\]
+\end{proposition}
+\begin{proof}
+For the leading power of one cyclic word, the circle count in
+Theorem~\ref{thm:lowest-power} forces planar ribbons with no scalar
+subtraction. Indeed no positive-loop tight graph has a bridge.
+A bridge with two nonsingleton sides contradicts the sum of the
+two tight inequalities, and an isolated side would have degree one.
+The first cut therefore leaves the graph connected, so $r>0$ gives
+$c\le r$ and loses at least two powers. On a tree the scalar term
+separates two traces.
+
+Write $F$ for the even series on the right of \eqref{eq:top-ratio}
+plus $b$ times the odd series on the left. With the bare ribbon
+sign understood, a vertex contributes $F(z\omega_v)$, where
+$\omega_v$ is the determinant of the first two incoming currents
+in ribbon order. Reversal negates $\omega_v$ and the bare sign,
+as required for both tensors. For external cyclic word $w$,
+\[
+ \sum_v\omega_v=\sum_{i<j}[p_{w_i}p_{w_j}].
+\]
+Indeed the right-hand side on a balanced polygon is cyclic and
+equals the determinant on a triangle. Gluing along opposite
+momenta adds the two polygon sums, as the two remaining totals
+are opposite. Contract a spanning tree in this way. The remaining
+chords do not cross. All external letters lie on one boundary,
+so on one side of each chord the remaining letters occur in
+opposite pairs. Removing its ends leaves the sum unchanged.
+
+Factor $F(z)=\exp(bz)A(z)$. The exponential now depends only on
+the external word and cancels from its full equation \cite{RepoRank}.
+The graph carries an additional power $z^\ell$, with $\ell$ even.
+Since $A(0)=1$ and $A'(0)=0$, a first odd term in $A$ of degree
+$n\ge3$ could occur in that equation only in the tree differential.
+Its multiplier $2^n-2$ is nonzero. Thus $A$ is even, proving
+\eqref{eq:top-ratio}. The coefficients of $\tanh(bz)/b$ at degrees
+$1,3,5,7$ are $1,1/12,1/120,17/20160$. Using
+$k_2^{\rm top}=-3/20$ and \eqref{eq:i4} gives the stated difference.
+\end{proof}
+
+There is a finite-rank test of what survives this factorization.
+Retain the entire coefficient of one cyclic orientation by setting
+\[
+ F_N(z)=\sum_{j\ge0}k_{2j}(N)z^{2j}
+       +bN\sum_{j\ge0}k_{2j+1}(N)z^{2j+1},\qquad
+ L_N(z)=\frac{1}{2bN}\log\frac{F_N(z)}{F_N(-z)}.
+\]
+Here $z$ counts the powers of $\hbar\sqrt\mu$ times the determinant.
+Multiplication by any invertible even series leaves $L_N$ unchanged.
+This statement concerns the two oriented coefficients in the
+chosen trace representative. At $N=2$ the trace words are dependent.
+
+\begin{corollary}\label{cor:phase-five}
+For $j\ge1$ the coefficient of $z^{2j+1}$ in $L_N$ has degree at
+most $j-1$ in $N^2$ and constant coefficient $[z^{2j+1}]\tan z$.
+The coefficient of $z^5$ in $L_N$ is positive at integer ranks
+$2\le N\le4$ and negative at $N\ge5$. More precisely,
+\begin{equation}\label{eq:odd-logarithm}
+ L_N(z)=z+\frac{z^3}{3}
+ +\left[\frac{2}{15}
+ +N^2\left(\frac{5717\pi^2}{266112}-\frac{1638293}{7484400}\right)
+ \right]z^5\pmod{z^7}.
+\end{equation}
+No common change of argument $z\mapsto z+u z^3+v z^5$ with $u,v$
+independent of $N$ removes the dependence on rank through order five.
+\end{corollary}
+\begin{proof}
+Write $F_N=C_N+bN S_N$ using even and odd series in $z$. Then
+\[
+ L_N=\frac{1}{bN}\operatorname{arctanh}\!\left(bN\frac{S_N}{C_N}\right).
+\]
+Theorem~\ref{thm:lowest-power} gives constant term $\sin z/\cos z$.
+At degree $2j+1$ the largest possible power $N^{2j}$ comes from
+using the leading coefficients throughout, since each product
+before division by $N$ has rank degree bounded by its degree in $z$.
+The resulting series of top terms is
+$(\log F(z)-\log F(-z))/(2b)=z$ by Proposition~\ref{prop:phase}.
+Thus the highest power cancels at every $j\ge1$.
+The coefficients at degrees three and five are respectively
+\[
+ k_3-k_2-\frac{N^2}{12},\qquad
+ k_5-k_4-\left(k_2+\frac{N^2}{4}\right)(k_3-k_2)+\frac{N^4}{80}.
+\]
+Substitute the five cubics. The fourth power of rank cancels.
+Using $986/100<\pi^2<987/100$ gives a negative slope in $N^2$,
+a lower bound $151561/7484400$ at four and an upper bound
+$-1819637/47900160$ at five. Substitution of the new argument
+adds just $u+v$ to the fifth coefficient.
+\end{proof}
+
+\subsection{What remains at sixth order}
+
+Theorem~\ref{thm:lowest-power} gives $k_6(0)=-1/720$, or
+$1/(188743680\pi^{12})$ for the rank-independent term of
+$\mu^3 k_6$. Write $c_2,c_4,c_6$ for the remaining coefficients
+of $N^2,N^4,N^6$ in $k_6$. We identify their precise positions in
+the arbitrary-input equation.
+
+Divide the obstruction by $\mu^3$. Denote by $\mathcal P$ the
+combined bare six-loop contribution and the four-loop terms with
+one second-order or two first-order vertices. Write $\mathcal H$
+for the lower trees and all decorated thetas. Put $x=[p_0p_1]$,
+$y=[p_0p_2]$, $z=[p_1p_2]$, and set
+\[
+ U=(x+y-z)^2,\quad V=(x+y+z)^2,\quad W=(-x+y+z)^2.
+\]
+For matching $m=1,2,3$ pair $0$ with $m$ and denote the remaining
+labels by $j,k$. At power $N^d$ let
+\[
+ L_{m,d}=
+ \begin{cases}
+ \tr(X_0 X_j X_m X_k)+\tr(X_0 X_k X_m X_j),&d\text{ even},\\
+ \tr(X_0 X_m)\tr(X_j X_k),&d\text{ odd}.
+ \end{cases}
+\]
+For the first matching form the four cubics
+\begin{align*}
+ X&=V^3-W^3,& Y&=U(V^2-W^2),& Z&=U^2(V-W),& T&=VW(V-W),\\
+ D_1&=-\tfrac{X+15Y+15Z}{32},&
+ B_1&=Y+Z,& C_1&=Y+T,& S&=Y-Z-T.
+\end{align*}
+These subscripts distinguish $D_1$ from the cubic cochain $D$.
+Use successive cyclic permutations of $(U,V,W)$ for the other
+matchings. The first three columns sum to zero over $m$, while
+$S$ is unchanged.
+
+\begin{proposition}\label{prop:six-table}
+The coloured densities in $\mathcal P$ span a 23-dimensional
+space at formal rank before integration. Twenty coordinates of
+their integrated sum are determined by the lower cubics and the
+constant term in rank. Explicitly, with the entries in
+Table~\ref{tab:twenty} and with $c_d$ set to zero outside $2,4,6$
+in this formula,
+\begin{equation}\label{eq:twenty}
+ \mathcal P=\sum_{d=0}^6 N^d\sum_{m=1}^3 L_{m,d}
+ \bigl((\alpha_d+c_d)D_m+\beta_d B_m+\gamma_d C_m+\sigma_d S\bigr).
+\end{equation}
+\end{proposition}
+\input{sections/six_table}
+\begin{proof}
+Double transpositions preserve a matching and flip two signs of
+the linear forms squared in $U,V,W$. In degree six their exponents
+must all be even. Antisymmetry in $V,W$ at matching one leaves
+the four independent cubics $X,Y,Z,T$. The change of basis above
+is invertible. Reversal of the trace word has positive sign at
+this order. The circle count fixes the trace type at each rank
+power. The single and double traces are separated by a four-cycle
+and by two disjoint two-cycles of matrix units.
+
+For the finite colour step use the exact contractions of
+\cite{RepoSixth}. Let $v_m$ be the vector of seven coefficients
+in rank for a matching, including the weights $-(10+3N^2)/20$
+and $-N^2/4$ on the two four-loop decorations. The 4,420 bare,
+500 singly marked and 2,250 doubly marked assignments obey
+\[
+ a_0=0,\qquad a_1=6a_2,\qquad h_0+h_1=0,
+ \qquad a=\sum_m v_m,\quad h=v_i-v_j .
+\]
+Here $a_d,h_d$ are entries of these colour vectors.
+Consequently the common column has at most five coordinates,
+and each zero-sum column at most six. The upper bound $5+3\cdot6$
+is attained by the bare graphs alone. The unit-resistance
+certificate of \cite{RepoSixth} gives a minor equal to $612815597$
+modulo $1000000007$ with invertible denominators, using the
+two inputs
+\[
+ ((1,0),(0,1),(k,k^2+1),(-k-1,-k^2-2)),\qquad k=1,2.
+\]
+This is a rational rank test before any assertion about periods.
+
+The all-input equation is
+\[
+ \mathcal P+\mathcal H=k_6(N)\sum_m L_{m,0}D_m .
+\]
+For instance, the first matching in the differential gives
+$[p_0p_2]^6+[p_1p_3]^6-[p_0p_3]^6-[p_1p_2]^6=D_1$.
+For the three trees of orders $(i,6-i)$, $1\le i\le3$, contract
+slots $0,m$ against $j<k$. Their momentum and trace factors are
+\begin{align*}
+ &\frac{(-1)^{m+1}}{1+\mathbf1_{i=3}}
+ \bigl([p_0p_m]^i[p_jp_k]^{6-i}
+       +[p_0p_m]^{6-i}[p_jp_k]^i\bigr),\\
+ &L_{j,0}+(-1)^{i+1}L_{k,0}
+       -\frac4N\mathbf1_{i\ {\rm odd}}L_{m,1}.
+\end{align*}
+The final term comes from the scalar in the inverse pairing.
+The three multipliers are $-N^2 k_5/4,k_2k_4,-N^2 k_3^2/4$.
+The five partitions $4,3+1,2+2,2+1+1,1+1+1+1$ on the thetas
+carry respectively
+\[
+ k_4,\quad -N^2 k_3/4,\quad k_2^2,\quad -N^2 k_2/4,\quad N^4/16 .
+\]
+Substituting the 1,548 integrated theta coefficients in
+\cite{RepoSixth} and subtracting $\mathcal H$ from the constant
+cubic differential gives Table~\ref{tab:twenty}. The three
+undetermined multiples of the differential are independent,
+as on the cyclic input only matching two in the even rows
+survives and $D_2=64$. This accounts for $23-3=20$ coordinates.
+\end{proof}
+
+For commuting colours the three single traces coincide, so all
+three unknown terms cancel. On the cyclic test the four values
+$(D_2,B_2,C_2,S)$ are $(64,-88,-152,0)$. Hence the remaining
+calculation is exactly
+\[
+ c_d=\frac{[N^d]\mathcal P_{\rm cyclic}+88\beta_d+152\gamma_d}{64}
+ -\alpha_d,\qquad d=2,4,6.
+\]
+The four-loop part here is known. The three bare sums still
+require integration. The leading-rank relation at order seven
+fixes a difference and supplies no additional value for $c_6$.

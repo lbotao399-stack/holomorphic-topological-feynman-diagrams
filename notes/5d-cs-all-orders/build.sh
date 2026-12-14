@@ -16,7 +16,7 @@ import hashlib,json,re,subprocess
 from pathlib import Path
 log=Path('paper.log').read_text()
 result={
-    'date':'2026-12-09',
+    'date':'2026-12-13',
     'errors':len(re.findall(r'^! |^[^\n:]+:[0-9]+: ',log,re.M)),
     'overfull':log.count('Overfull'),
     'undefined':len(re.findall(r'LaTeX Warning: (?:Reference|Citation).*?undefined',log)),
