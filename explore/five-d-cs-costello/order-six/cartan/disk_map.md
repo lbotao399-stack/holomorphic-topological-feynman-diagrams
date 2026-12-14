@@ -32,8 +32,10 @@ and disk 873 is strictly positive.
 |295|549, 2002|+|6257538059721187107855583905|32080|
 
 The sum over these twelve disks is strictly negative. There are
-84 more supported disks, in 31 trivalent classes. Their combined
-value is open.
+84 more supported disks, in 31 trivalent classes. The
+[odd moments](disk_split.md) now give strict individual signs
+within each of the five pairs. A [three-loop factorization](three_cut.md)
+settles the additional disk 1055, leaving 83 disks beyond these tests.
 
 ## Matching forms with their signs
 

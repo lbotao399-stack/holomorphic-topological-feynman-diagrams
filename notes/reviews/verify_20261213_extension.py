@@ -4588,6 +4588,24 @@ def verify_spectator_symbols():
             (REV,p)) for e in (".md",".py",".json")]
 
 
+def verify_disk_signs():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y=read(b/"disk_split.json"),read(b/"three_cut.json")
+    c=x["classes"]
+    require(sorted(c)==["204","286","292","295","97"] and
+            [c[k]["terms"] for k in sorted(c)]==[1610091,1443470,1210597,291244,1379265] and
+            all(row["max_ratio"]==("7/66" if k=="292" else "37/279") for k,row in c.items())
+            and sorted(f[0] for r in c.values() for f in r["flags"])==
+            [549,590,592,1000,1147,1384,1466,1468,1782,2002], "Individual signs on paired disks")
+    t=y["polynomials"]
+    require([(t[k]["terms"],t[k]["mass"]) for k in ("D","delta","H0","H1")]==
+            [(331,600),(6,6),(10,10),(10,10)] and len(y["checks"])==3
+            and y["checks"][0]["average"]=="-920160000"
+            and all(int(a)<0 for row in y["checks"] for a in row["sides"]),
+            "Both automorphisms of 1055")
+    return [b/(n+e) for n in ("disk_split","three_cut") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4778,6 +4796,7 @@ def assessment():
     evidence += verify_planar_variation()
     evidence += verify_cube_298_integral()
     evidence += verify_spectator_symbols()
+    evidence += verify_disk_signs()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
