@@ -26,6 +26,21 @@ cancel. This tests the actual coordinates of the direct angular
 expansion, in addition to the [period-space bound](../transfer.md).
 It requires no independence assumption on odd zeta values.
 
+The [directional calculation](wheel_rank.md) also determines
+sufficient original edges for every prescribed rational direction
+and for arbitrary word length. See the [exceptional algebraic directions](../../../../notes/reviews/2026-12-13-wheel-rank.md).
+A separate question asks for one set of labels across all 424
+nonzero graphs of positive class. The [cut test](../../../../notes/reviews/2026-12-13-twistor-uniform.md)
+gives necessary conditions over the two fields. The
+[first fourteen cases](../../../../notes/reviews/2026-12-13-uniform-pencils.md)
+distinguish the two conditions at graph 435.
+
+Three [further tensors](prior.json) on 442, 454 and 484 have
+[separate dual checks](../../../../notes/reviews/2026-12-13-twistor-r35.md).
+Together with 435 they [rule out 25 of 27 candidates over the reals](../../../../notes/reviews/2026-12-13-nine-fields.md).
+Only sets 24 and 26 survive these exclusions. Regenerate the
+three records with the runner below using cases 442, 454 and 484.
+
 ## A smaller exact rule for the seven polynomials
 
 The nonzero historical wheels here have six independent fractions.

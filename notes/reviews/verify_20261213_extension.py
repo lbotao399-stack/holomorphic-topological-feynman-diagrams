@@ -4157,6 +4157,56 @@ def verify_cayley():
             REV/("2026-12-13-tetrahedral-residue"+e) for e in (".py",".md",".json")]
 
 
+def verify_initial_pencils():
+    b=ROOT/"explore/circuit-general/twistor-completion/first"
+    p="2026-12-13-"
+    t=read(REV/(p+"twistor-uniform.json"))
+    v=read(REV/(p+"wheel-rank.json"))
+    a=read(b/"wheel_rank.json")
+    u=REV/(p+"uniform-pencils.jsonl")
+    tests=[json.loads(z) for z in u.read_text().splitlines()]
+    require([len(t[k]["survivors"]) for k in ("K4","other_eight","other_nine","all_nine","closed_nine")]==[3,0,115,27,2]
+            and len(tests)==14 and all(len(w["tests"])==27 for w in tests)
+            and [(z["index"],h) for z in tests for h in z["tests"] if h!=1]==[(435,j) for j in (41,41,41,17,41)],
+            "Necessary simultaneous topology and initial fourteen pencils")
+    require(len(a)==8 and [i["index"] for i in a]==[i["index"] for i in v]
+            and [i["degree"] for i in v]==[6,3,3,3,10,3,3,3] and
+            all(i["edge_ranks"]==16*[min(3,i["level"]+1)] and not i["deficient_pairs"] for i in a),
+            "Every first edge, every pair and algebraic failure degrees")
+    return [b/("wheel_rank"+e) for e in (".md",".py",".json")]+[u]+[
+            REV/(p+n+e) for n in ("wheel-rank","twistor-uniform","uniform-pencils") for e in (".md",".py",".json")
+            if e!=".json" or n!="uniform-pencils"]
+
+
+def verify_nine_real():
+    from hashlib import sha256
+    b=ROOT/"explore/circuit-general/twistor-completion/first"
+    p="2026-12-13-"
+    rows=read(b/"prior.json")
+    rx=REV/(p+"twistor-r35.jsonl")
+    rev=[json.loads(v) for v in rx.read_text().splitlines()]
+    require([r["index"] for r in rows]==[442,454,484] and
+            sum(u["terms"] for u in rows)==124532 and
+            sum(a["nodes"] for s in rev for a in s["geometry"])==9000,"Three additional full wheel tensors")
+    for a,r in zip(rows,rev,strict=True):
+        require(a["index"]==r["index"] and a["cotrees"]==r["cotrees"]==121
+                and a["bare"]==r["bare"] and
+                sha256(json.dumps(a["all_currents"]).encode()).hexdigest()==r["current_sha256"],
+                "Three further dual contractions")
+    z=read(REV/(p+"nine-fields.json"))
+    require(z["checked"]==4 and z["independent"]["rank"]==8
+            and sum(y for x,y in z["counts"])==34 and
+            set(range(1,28))-set(z["real_failures"])=={24,26}
+            and [v["real"] for v in z["fields"]]==[6,4,4,4,6,4,2,4],
+            "Real failures of 25 nine-edge sets")
+    return [b/"prior.json",rx,REV/(p+"twistor-r35.md"),REV/(p+"nine-fields.json")]+[
+        REV/(p+n+e) for n in ("cubic-fields","nine-fields") for e in (".py",".md")]
+
+
+def verify_initial_and_real():
+    return verify_initial_pencils()+verify_nine_real()
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4326,6 +4376,7 @@ def assessment():
     evidence += verify_two_bridges()
     evidence += verify_cubebranches()
     evidence += verify_cayley()
+    evidence += verify_initial_and_real()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
