@@ -8,7 +8,7 @@
     "A2": "53/64",
     "B4": "1/16",
     "B2": "37/128",
-    "A3": "63/128",
+    "A3": "127/256",
     "B5": "767/2048",
     "B6": "191/256",
     "C4": "1",
@@ -20,7 +20,7 @@
   "row_scores": {
     "A1": "511/64",
     "A2": "317/64",
-    "A3": "639/128",
+    "A3": "1279/256",
     "A4": "8191/2048",
     "A5": "3",
     "B1": "6",
@@ -37,9 +37,9 @@
     "D2": "19/4",
     "D3": "19/4"
   },
-  "after_total": "101531/1024",
+  "after_total": "101535/1024",
   "total_maximum": "100",
-  "remaining_gap": "869/1024",
+  "remaining_gap": "865/1024",
   "external_referee_approval": false,
   "evidence_sha256": {
     "notes/reviews/2026-12-13-research-score.json": "721c0de0cd6651cb26821ffed2aea842e26e97ad3e3440e6786e38236223ae62",
@@ -1231,7 +1231,7 @@
     "notes/reviews/2026-12-13-unaligned.md": "6b244f6a29a9e7547e766c6528951df40e1538a72dd78d82f1a0e1d7822e28f8",
     "notes/reviews/2026-12-13-unaligned.json": "55ef380a1dc85820357d474ffb7c583dee6d9a056e0256d1fe491308b8f0b225",
     "notes/reviews/2026-12-13-unaligned.py": "80560e5d17a8637ee2b7d3aa6b52a7f69cdc980141b50788fef3718c02229eae",
-    "explore/circuit-general/rational-pole-closure/README.md": "5a4122cd51814749c24be753fc4d1c8089023311a75970662ac4255887a4c193",
+    "explore/circuit-general/rational-pole-closure/README.md": "d6c0b856b9507bd2c9fafb3b0f90887b001cea9668693d9bd51177efc7a2be65",
     "explore/circuit-general/rational-pole-closure/reduce.py": "325cb541e0dbf5fb69feaff9e0066d36be30dddb05920f68ff1a4cd0f2a34e64",
     "explore/circuit-general/rational-pole-closure/checks.py": "b6ece0b47f749791098bd1c1f3edfef11cf6b4db3f52089ebc7aa5fdb2b20811",
     "explore/circuit-general/rational-pole-closure/checks.json": "f3c0485dc49067fa063e1280018dc4a523bc89d3ecf40f3758c92eafc4848e55",
@@ -3636,6 +3636,11 @@
     "explore/five-d-cs-costello/order-six/paired-extra/strand_bypass.py": "3e5189eeaeeb7e8165b2feed300064e4bd7cf3047dcafa4cf8a30473fa40f470",
     "explore/five-d-cs-costello/order-six/paired-extra/strand_bypass.json": "a5ae20826d9ed9e10a71e8f8dfa92066f63f6758c3e4b10962b5cc9cfbd4abb0",
     "explore/five-d-cs-costello/order-six/paired-extra/strand_bypass.hpp": "e25ff165691b30008d4773d30663ff6fc4196200e17ec95d7adbe0c3f66faf48",
-    "explore/five-d-cs-costello/order-six/paired-extra/strand_bypass.pairs": "755485c90e6b0900238a1b08b75bf75f8ac77003d4be6c1ea5482b1098907d51"
+    "explore/five-d-cs-costello/order-six/paired-extra/strand_bypass.pairs": "755485c90e6b0900238a1b08b75bf75f8ac77003d4be6c1ea5482b1098907d51",
+    "explore/circuit-general/rational-pole-closure/seeds.md": "50da8b8a31e79c725375da3fa5de359f247c7a65aa41e7cb2fc18d7fa68fa2d9",
+    "notes/reviews/2026-12-14-displacement.md": "9ea3702b799747eaf7bcadb54070ca6794f0838d7b2bb124209bf4b649c3e324",
+    "explore/circuit-general/rational-pole-closure/displacement.py": "afbb17c226270accb02985d8afeb2fb604b0c0b0be4bdd54219cf337d2687477",
+    "explore/circuit-general/rational-pole-closure/displacement.md": "7e96a4bbba52da0c7144c855172dbf3db17b9ea5dcefbba72d21195cd0c32b59",
+    "explore/circuit-general/rational-pole-closure/displacement.json": "f1d06239a964f619f8f7a4ed074d1cf78a35664b968a196e98316cfbf990383b"
   }
 }

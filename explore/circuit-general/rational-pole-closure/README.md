@@ -11,6 +11,13 @@ all source words at once. Its size bound is the normalized volume,
 and its initial vector uses gamma derivatives at rational arguments.
 The nilpotence index is determined exactly by the lower faces.
 
+The [graph heights](seeds.md) reduce the initial constants to
+ordinary zeta values at integer pole, with powers of $\pi$ and
+$\log 2$ at strictly half-integral pole and integral edge powers.
+The [equation for nonzero displacements](displacement.md) covers
+all admissible local bulk graphs. It gives a closed theta
+family with sharp differential orders.
+
 ## 1. Convergence and a fixed congruence class
 
 Let $E$ be the number of edges and $n$ the loop number. Write $v$ for the $E$-component indicator vector of a tree complement, also called a cotree. In the [projective normalization](../core-period-stabilization/DERIVATION.md#1-statement-and-normalization) put the last resistance equal to one. Denote the remaining $m=E-1$ coordinates by $t$, and omit the last component of each exponent in this chart. Write $V$ for the set of these shortened vectors, so

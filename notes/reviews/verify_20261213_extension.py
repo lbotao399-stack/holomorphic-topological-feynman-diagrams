@@ -6636,6 +6636,16 @@ def verify_path_groups():
     return [b/"sweep.cpp",b/"strand_paths.hpp"]+[b/("strand_bypass"+e) for e in (".md",".py",".json",".hpp",".pairs")]
 
 
+def verify_displacements():
+    b=ROOT/"explore/circuit-general/rational-pole-closure"
+    x=read(b/"displacement.json")
+    require(x["tetrahedron_unit_cells"]==42 and [r["h"] for r in x["theta"]]==list(range(1,9))
+            and sum(r["coefficients"] for r in x["theta"])==728 and sum(r["differential_rows"] for r in x["theta"])==516
+            and all(r["orders"]==[(r["h"]+1)**2,(r["h"]+1)**2+1] for r in x["theta"]),
+            "unit tetrahedron subdivision and all direct theta orders")
+    return [b/"README.md",b/"seeds.md",REV/"2026-12-14-displacement.md"]+[b/("displacement"+e) for e in (".py",".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6952,8 +6962,9 @@ def assessment():
     evidence += verify_affine_flat()
     evidence += verify_z5_both()
     evidence += verify_path_groups()
+    evidence += verify_displacements()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
-                  "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(63,128),
+                  "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(767,2048), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
