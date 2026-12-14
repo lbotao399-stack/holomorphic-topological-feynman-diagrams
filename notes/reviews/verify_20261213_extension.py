@@ -3589,6 +3589,35 @@ def verify_current204():
     return [a/(n+e) for a,n in ((b,"current_204"),(REV,"2026-12-13-current204")) for e in (".md",".py",".json")]
 
 
+def verify_spatial_ladders():
+    b=ROOT/"explore/circuit-general/source-support"
+    x,w=read(b/"ladder.json"),read(b/"weight.json")
+    p=[json.loads(t) for t in (REV/"2026-12-13-support-period.jsonl").read_text().splitlines()]
+    a,d,r=(read(REV/("2026-12-13-"+t+".json")) for t in
+           ("source-support-six","source-support-seven","support-seven"))
+    require([v["n"] for v in x]==list(range(2,8)) and [v["channels"] for v in x[:4]]==[v["channels"] for v in p]
+            and [v["forests"] for v in p]==[1,4,20,95] and
+            [int(v["floor_at_10_24"]) for v in x[-2:]]==[-1231949987,112780],"Signed scalar controls")
+    require(x[4]["channels"]==a["terminal"]["channels"] and
+            x[5]["channels"]==d["terminal"]["channels"]==r["channels"] and
+            x[5]["channels"]["z9"]=="567188446871/117690693120" and d["rank"]==131 and
+            [x[4]["plane_rows"],a["terminal"]["plane_rows"],x[5]["plane_rows"],r["rows"]]==
+            [5528,11178,30119,35453] and d["terminal"]["plane_sha256"]==x[5]["plane_sha256"],
+            "Two endpoint choices and real Euler integrations")
+    require(w["angular"]==6156 and w["signed_matches"]==4 and
+            [w["path"][str(j)]["bound"] for j in range(2,13)]==[3]+list(range(3,22,2)),
+            "Shifted angular convolution and endpoint triangle")
+    scope=read(REV/"2026-12-13-spatial-scope.json")
+    require([t["core"]["deletion_tests"] for t in scope]==[56,79] and
+            [t["shell"]["clusters"] for t in scope]==[189,1458] and
+            [t["floor_at_10_24"] for t in scope]==[-1231949987,112780],"Spatial scope and signs")
+    return ([REV/("2026-12-13-spatial-scope"+e) for e in (".md",".py",".json")]
+            +[b/n for n in ("README.md","ladder.md","ladder.json","ladder.py","weight.md","weight.py","weight.json")]
+            +[REV/("2026-12-13-"+n+e) for n in ("source-support-six","source-support-seven","support-seven")
+              for e in (".md",".py",".json")]+[REV/("2026-12-13-support-period"+e) for e in (".md",".py",".jsonl")]
+            +[REV/"2026-12-13-support-weight.md"])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3726,8 +3755,9 @@ def assessment():
     evidence += verify_direct_currents()
     evidence += verify_outer_periods()
     evidence += verify_current204()
+    evidence += verify_spatial_ladders()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
-                  "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(29,64),
+                  "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(15,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment

@@ -248,6 +248,15 @@ domain. Absolute convergence then gives a nonzero bare integral.
 This realizes (1) for all $k$ at $H=3$, taking directions in order
 $2,3,1$.
 
+The [signed integrals through seven loops](ladder.md)
+evaluate this spatial family. The [weight theorem](weight.md)
+also applies to every prescribed current word on this source frame.
+See the [two-forest calculation](../../../notes/reviews/2026-12-13-support-period.md),
+[real six-loop integrals](../../../notes/reviews/2026-12-13-source-support-six.md),
+[reflected seven-loop calculation](../../../notes/reviews/2026-12-13-support-seven.md),
+[real seven-loop integrals](../../../notes/reviews/2026-12-13-source-support-seven.md)
+and [independent check of the dimension shift](../../../notes/reviews/2026-12-13-support-weight.md).
+
 ## Adding further source components
 
 In the preceding graph a cotree disjoint from the marked set is
