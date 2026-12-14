@@ -6905,6 +6905,20 @@ def verify_positive_fifteen():
             for p,s in ((a,"positive"),(b,"fifth"),(REV,n)) for e in (".md",".py",".json")]
 
 
+def verify_twelve_triangle():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    u,v=read(b/"arms.json"),read(b/"arms_rational.json")
+    n="2026-12-14-"
+    a,t=read(REV/(n+"z5-arms.json")),read(REV/(n+"arms-rational.json"))
+    require(len(u["graphs"])==len(a["topology"])==12 and u["graphs"].keys()==a["topology"].keys()
+            and len(u["failures"])==6 and sum(u["degree_counts"].values())==554
+            and len(u["active_successes"])==len(a["padding"])==62,"doubled triangle counts")
+    require(v["successes"]==t["successes"]==141 and len(v["tests"])==t["nonics"]+t["rational"]==101
+            and t["census"]==u["six"] and sum(t["census"].values())==8008,"rational common six-sets")
+    return [p/(f+e) for p,f in ((b,"arms"),(b,"arms_rational"),(REV,n+"z5-arms"),(REV,n+"arms-rational"))
+            for e in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7239,6 +7253,7 @@ def assessment():
     evidence += verify_odd_ends()
     evidence += verify_all_marked()
     evidence += verify_positive_fifteen()
+    evidence += verify_twelve_triangle()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(3071,8192), "B6": Fraction(767,1024), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
