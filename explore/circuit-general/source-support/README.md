@@ -30,6 +30,16 @@ For insertions involving arbitrary original edges the
 factor in any order. The [independent check](../../../notes/reviews/2026-12-13-source-words.md)
 covers the dimension formula and all 8,680 tested physical moments.
 
+## First nonzero words
+
+In dimension two [diamonds](diamonds.md) give exact first length $m$
+at $2m$ loops and a criterion for any prescribed list of directions.
+The [shared edge formula](glue.md) determines full spans by products
+in every dimension. At $3m$ loops the [independent calculation](../../../notes/reviews/2026-12-13-glue.md)
+realizes every first length from half the number of blocks rounded
+up to the full count. Already at that length the integrated words
+over the indicated sources span all powers of $\zeta(3)$ through $m$.
+
 ## Prescribed sources and six-loop coverage
 
 The [finite completion test](universal.md) decides whether given balanced

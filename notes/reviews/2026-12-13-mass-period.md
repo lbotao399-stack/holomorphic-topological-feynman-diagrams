@@ -219,7 +219,7 @@ and hence $N-r$ other labels, one root for each component. A path
 on $j$ paired labels can place its root in $j+1$ positions. Thus
 the paired coefficient after stripping $(2t\hbar)^r$ is
 $$
- r![z^r](1-z)^{-2(N-r)}=r!\binom{2N-r-1}{r}.
+ r! [z^r] (1-z)^{-2(N-r)}=r!\binom{2N-r-1}{r}.
 $$
 The same changed-label argument as for the quadratic partition
 formula gives the full result in powers of $2t\hbar\Omega$ after
@@ -247,3 +247,48 @@ kernel of $d$ spanned by $X,E_{13}$. But the coefficient of $u$
 in $\det(Y+uE_{13})$ is $-d^2$, impossible. This proves the
 degree-two minimum at size three, with degree one sufficient from
 size four onwards, for $N\ge2$ in this calculation.
+
+## Exact higher order support of affine word determinants
+
+For the [unit tags](../../explore/twisted-holography-N4/annular-handle/perpendicular/unit_period.md),
+the affine linearization with one chain of internal identity
+blocks per word produces the desired word with positive sign in
+the Schur complement. In the first-order construction the sole
+$B$ slot of the commutator must pair, since $A$ is diagonal.
+Thus the first-order terms are as claimed, including both
+orientations after symmetrizing the kernel. Any two linear
+forms lie in a common two-dimensional space. Completing to a
+basis, the normal determinant factor is invertible, so this tests
+arbitrary pairs of powers of linear forms and hence all symmetric
+polynomials on pairs of colors.
+
+For the higher-order affine example there is an exact stronger
+statement. For every $r\ge1$ and every nonzero scalar $t$, the
+Wick value of
+$$
+                   \det(I+t[A,B]^r C^r)
+$$
+has **exactly** the orders $rk$ with $k\ge0$ and $rk\le N-1$.
+In the principal-minor expansion the coefficient of $t^k$ sums
+$\det([A,B]^r)_{I,J}\det(C^r)_{J,I}$ over size-$k$ subsets.
+Every one of the $rk$ factors in the first minor is off diagonal
+and needs a partner in the second. Therefore even diagonal entries
+of $C$ cannot occur. A surviving monomial uses an oriented forest
+of $rk$ edges without repetition.
+
+For an indeterminate matrix $Z$, let $a$ be the integer coefficient
+of that forest in $\det(Z^r)_{I,J}$. Its reversed monomial has
+coefficient $a$ in $\det(Z^r)_{J,I}$ by transposition. Hence
+the contribution after Wick evaluation is
+$$
+                   a^2 (2\hbar)^{rk}\prod_{e\in F} M_e .
+$$
+Each component rooted at any one unused label has coefficient
+one on its remaining paired labels. Thus no cancellation can
+remove a term with $a\ne0$. Take a path on $rk+1$ distinct colors,
+directed consecutively, and split it into $k$ successive segments
+of $r$ edges. Let $I$ contain the starting labels and $J$ the
+ending labels of these segments. This monomial has a unique
+decomposition into length-$r$ walks from the indicated starts,
+so $a=\pm1$. This proves nonvanishing throughout the claimed
+range. The forest bound excludes every further order.

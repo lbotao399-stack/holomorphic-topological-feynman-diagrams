@@ -3928,6 +3928,28 @@ def verify_twistor_first():
             + [REV/(n+e) for n in ("2026-12-13-twistor-first","2026-12-13-twistor-readers") for e in (".md",".py",".json"+("l" if n.endswith("first") else ""))])
 
 
+def verify_product_threshold():
+    b=ROOT/"explore/circuit-general/source-support"
+    x,t,u=read(b/"diamonds.json"),read(b/"glue.json"),read(REV/"2026-12-13-glue.json")
+    require([v["total"] for v in x["words"]]==[5,81,2197,83521] and
+            all(v["total"]==v["nonzero"] for v in x["words"]) and len(x["charts"])==12,
+            "Minimal plane words and signed densities")
+    require(t["charts"]==63 and len(t["examples"])==12 and
+            all(row["diamond"]==example["first"] for row,example in zip(t["examples"],x["charts"])),
+            "Signed product and direct diamond moments")
+    require(len(u["orientation"])==12 and len(u["first"])==7 and u["bare"]==["0","0"] and
+            len(u["threshold"])==90 and all(d==max(s,(m+1)//2) and k==m-d and Fraction(f)
+              for m,s,d,k,f in u["threshold"]) and
+            list(map(Fraction,u["rank"]["determinants"]))==[Fraction(i,756000) for i in (-1,2,-1)],
+            "First nonzero words for every mixture")
+    z=read(REV/"2026-12-13-diamond-pairs.json")
+    require(sum(v["single_cases"] for v in z)==990 and sum(len(v["failures"]) for v in z)==60 and
+            len([f for v in z for k,f in v["mixed"] if Fraction(f)])==48,
+            "Sharp two-edge witnesses and higher single-edge moments")
+    return [p/(n+e) for p,n in ((REV,"2026-12-13-diamond-pairs"),(b,"glue"),(b,"diamonds"),(REV,"2026-12-13-glue"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4083,6 +4105,7 @@ def assessment():
     evidence += verify_unit_tags()
     evidence += verify_twelve_direct()
     evidence += verify_twistor_first()
+    evidence += verify_product_threshold()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
