@@ -4806,6 +4806,21 @@ def verify_sharp_dressing():
     return [b/("sharp-jet"+e) for e in (".md",".py",".json")]
 
 
+def verify_active_disk_poles():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x,z,r=(read(b/(p+".json")) for p in ("active_poles","active_bundles","rooted_support"))
+    y=x["orbits"]
+    require(x["degree"]==37 and x["dimension"]==21 and len(y)==12 and sum(len(u["disks"]) for u in y)==60
+            and [sum(u["poles"][j]["checks"] for u in y) for j in range(2)]==[180,162]
+            and z["nodes"]==195 and len(z["classes"])==5 and all(len(c["graph"])==12 for c in z["classes"])
+            and [[1 if Fraction(t["total"])>0 else -1 if Fraction(t["total"])<0 else 0 for t in c["tests"]]
+                 for c in z["classes"]]==[[1,1,-1],[1,1,1],[-1,-1,-1],[-1,-1,1],[-1,1,-1]]
+            and r[-1]["size"]==7 and sum(t[1] for t in r[-1]["checks"])==13332
+            and r[-1]["counts"]==dict(corner1=5283,corner3=189,corner5=108,elementary=1687,strict=6065,excluded=105423),
+            "Rooted support through seven and five sharp signed bundle densities")
+    return [b/(s+e) for s in ("active_poles","rooted_support","active_bundles") for e in (".py",".json")]+[b/"active_poles.md",b/"rooted_support.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5011,6 +5026,7 @@ def assessment():
     evidence += verify_two_zigzags()
     evidence += verify_dressing_formula()
     evidence += verify_sharp_dressing()
+    evidence += verify_active_disk_poles()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

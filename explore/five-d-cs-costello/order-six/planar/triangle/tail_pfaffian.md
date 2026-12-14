@@ -270,4 +270,8 @@ elementary counts. Each allowed pair gives a nonzero value of
 the combined form. The corner cases use the replacement term
 alone. For excluded pairs the proof gives identical vanishing,
 including after multiplication by arbitrary regular scalar
-weights. Integration and signed addition remain separate questions.
+weights. The [size-seven calculation](rooted_support.md) extends sufficiency
+by another two vertices. For five active vertices the
+[uniform denominator theorem](active_poles.md) also evaluates
+three integrations on every elementary disk and proves sharpness
+on the five resulting signed densities.
