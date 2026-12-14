@@ -4840,6 +4840,16 @@ def verify_integrated_fan():
             [b/"fan_upper.inc",b/"fan_lower.inc",t/"moving_sign_inputs.json",t/"moving_single.py",t/"moving_single.json"])
 
 
+def verify_twelve_irreducible_signs():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    expected={1022:1,1101:1,1139:1,2065:-1,2185:-1,1543:-1,555:1,575:-1,1017:1,1709:-1,596:1,542:-1}
+    names=("patch","patch_end","terminal")
+    rows={int(k):v for s in names for k,v in read(b/(s+".json")).items()}
+    require(rows.keys()==expected.keys() and all(len(v)==3 and all(Fraction(t["direct"])*expected[i]>0 for t in v)
+            for i,v in rows.items()),"Fixed signs in classes 648, 1903 and 1095")
+    return [b/(s+e) for s in names for e in (".py",".json",".md")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5047,6 +5057,7 @@ def assessment():
     evidence += verify_sharp_dressing()
     evidence += verify_active_disk_poles()
     evidence += verify_integrated_fan()
+    evidence += verify_twelve_irreducible_signs()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

@@ -491,5 +491,8 @@ sign even after any one chord integration, including
 among transports. In the original
 one-corner convention [the three fans](fan.md) have fixed signs.
 The [sum on class 1099](fan_bounds.md) is strictly positive
-after full integration. The complete sixth-order coefficients
+after full integration. The [two-vertex replacement](patch.md),
+[endpoint calculation](patch_end.md) and [terminal signs](terminal.md)
+give twelve further fixed one-corner signs in classes 648, 1903
+and 1095. The complete sixth-order coefficients
 remain open.
