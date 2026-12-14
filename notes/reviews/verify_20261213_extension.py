@@ -4988,6 +4988,25 @@ def verify_quartic_signs():
     return [b/(name+ext) for name in names for ext in (".md",".py",".json")]
 
 
+def verify_ward_bridge():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers"
+    a=read(b/"resistance.json")
+    z=read(b/"bridge.json")
+    v=REV/"2026-12-13-resistance.json"
+    t=read(v)
+    require([len(c["contributions"]) for c in a]==[row["count"] for row in t["channels"]]==[1,4,1,22,12,19,6]
+            and t["shapes"]==35 and len(a)==7 and len(t["channels"])==7
+            and [[s and s["terms"] for s in r["channels"]] for r in a]
+            ==[[s and s["terms"] for s in r["channels"]] for r in t["channels"]]
+            ==[[None,None],[73,153],[48,None],[3365,535],[None,823],[14820,2330],[None,3972]]
+            and all(s["twice_slack"]==1 for r in a for s in r["channels"] if s)
+            and all(s["minimum"]==1 for r in t["channels"] for s in r["channels"] if s)
+            and a[2]["channels"][0]["sha256"]==z["numerator"]
+            and z["pi2_b"]==t["bridge"]["pi2_b"]==["1/7680","-1/11520"] and z["d"]==t["bridge"]["d"]==0,
+            "Six smoothed Ward graphs and the closed triangle behind a bridge")
+    return [f/(n+e) for f,n in ((b,"resistance"),(b,"bridge"),(REV,"2026-12-13-resistance")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5206,6 +5225,7 @@ def assessment():
     evidence += verify_unrooted_disks()
     evidence += verify_two_ghosts()
     evidence += verify_quartic_signs()
+    evidence += verify_ward_bridge()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

@@ -164,4 +164,4 @@ $$
  \qquad d_{\rm chain}=0 .
 $$
 
-The standalone replay checks the signed pair decomposition, degree $-e$ under heat rescaling, the excluded configurations, and 83 further decorated path controls. It also hashes the exact chamber formula lists at two rational sets of heats. The residual integrals over the heat simplices have not been evaluated in closed constants.
+The standalone replay checks the signed pair decomposition, degree $-e$ under heat rescaling, the excluded configurations, and 83 further decorated path controls. It also hashes the exact chamber formula lists at two rational sets of heats. For the two power-dependent coefficients the [resistance calculation](resistance.md) now integrates both tests and collects six graphs. The [triangle with an internal bridge](bridge.md) gives a closed zeta value. Five graphs remain in these two channels.
