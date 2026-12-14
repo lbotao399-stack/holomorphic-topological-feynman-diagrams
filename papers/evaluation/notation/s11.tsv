@@ -72,7 +72,7 @@ QME	QME	def:Q	quantum master equation
 \\mathcal O_J	$\mathcal O_J$	calc:phy-n2	lowest lift
 \\mathsf y(?![A-Za-z])	$\mathsf y$	calc:phy-disagree	index fugacity
 \\omega_\{\\rm bitri\}	$\omega_{\rm bitri}$	calc:phy-disagree	bitriangle form
-\\mathscr E_\\infty	$\mathscr E_\infty$	calc:phy-disagree	limit page
+\\mathscr E_\\infty	$\mathscr E_\infty$	prop:phy-bps|calc:phy-disagree	limit page
 \\mathrm v(?![A-Za-z])	$\mathrm v$	calc:phy-disagree	circle variable of \cite{OhZhou}
 \(D-1\)\\Gamma	$(D-1)\Gamma$	cor:phy-matroid	edges of $\Gamma$ taken $D-1$ times
 \\int_\{\\rm B\}	$\int_{\rm B}$	lem:phy-parity	Berezin integral over $d\bar z^i$, $dx^\mu$
@@ -103,3 +103,11 @@ k_\{\\rm CS\}	$k_{\rm CS}$, $k_\partial$	calc:phy-bdry	bulk, boundary levels
 \\mathrm K	$\mathrm K^{c_0\cdots c_m}_{ab}$	calc:phy-celestial	colour chain
 \\Gamma\^\{\\rm d\}	$\Gamma^{\rm d}_m$	calc:phy-celestial	defect fan
 \\mathbf [pq](?![A-Za-z])	$\mathbf p,\mathbf q$	calc:phy-celestial	defect source spinors
+\\boldsymbol\\gamma|\\boldsymbol\\beta	$\boldsymbol\gamma^i$, $\boldsymbol\beta_i$	def:phy-bps	$\mathcal N=4$ letters
+\\tilde Q	$\tilde Q_n$	def:phy-bps	rescaled supercharge components
+\\tilde\{\\mathcal O\}	$\tilde{\mathcal O}_n$	def:phy-bps	rescaled corrections
+\\mathscr T	$\mathscr T^j_{[k]}$	def:phy-bps	threshold sectors
+\\mathscr E_1	$\mathscr E_1$	def:phy-bps	first page
+\\mathrm d_[12]	$\mathrm d_1$, $\mathrm d_2$	def:phy-bps	differentials of the spectral sequence
+\\mathcal O_0	$\mathcal O_0$	calc:phy-bps	black-hole class
+\\mathsf x_n	$\mathsf x_n$	calc:phy-bpscontrols	trial factor on $\tilde Q_n$

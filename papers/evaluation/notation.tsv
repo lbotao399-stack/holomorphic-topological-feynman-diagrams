@@ -271,6 +271,13 @@ k_\{\\rm CS\}	k_{\rm CS}, k_\partial	calc:phy-bdry	bulk, boundary levels
 (?<![A-Za-z\\])b_0	b_0	calc:phy-n2	one-loop $\beta$-function coefficient
 \\mathsf E(?![A-Za-z])	\mathsf E	calc:phy-n2	lift of $\mathrm{tr}(\boldsymbol\xi\mathbf a)$
 \\mathcal O_J	\mathcal O_J	calc:phy-n2	lowest lift
+\\boldsymbol\\gamma|\\boldsymbol\\beta	\boldsymbol\gamma^i, \boldsymbol\beta_i	def:phy-bps	$\mathcal N=4$ letters
+\\tilde Q	\tilde Q_n	def:phy-bps	rescaled supercharge components
+\\tilde\{\\mathcal O\}	\tilde{\mathcal O}_n	def:phy-bps	rescaled corrections
+\\mathscr T	\mathscr T^j_{[k]}	def:phy-bps	threshold sectors
+\\mathscr E_1	\mathscr E_1	def:phy-bps	first page
+\\mathrm d_[12]	\mathrm d_1, \mathrm d_2	def:phy-bps	differentials of the spectral sequence
+\\mathcal O_0	\mathcal O_0	calc:phy-bps	black-hole class
 \\mathbb\{PT\}	\mathbb{PT}	calc:phy-celestial	twistor space
 \\tilde J	J_a[\mathbf s], \tilde J_a[\mathbf r]	calc:phy-celestial	defect currents
 \\mathbf [rsk](?![A-Za-z])	\mathbf r,\mathbf s,\mathbf k_i	calc:phy-celestial	multi-indices in $\Z^2_{\ge0}$
@@ -278,9 +285,10 @@ k_\{\\rm CS\}	k_{\rm CS}, k_\partial	calc:phy-bdry	bulk, boundary levels
 \\mathrm K	\mathrm K^{c_0\cdots c_m}_{ab}	calc:phy-celestial	colour chain
 \\Gamma\^\{\\rm d\}	\Gamma^{\rm d}_m	calc:phy-celestial	defect fan
 \\mathbf [pq](?![A-Za-z])	\mathbf p,\mathbf q	calc:phy-celestial	defect source spinors
+\\mathsf x_n	\mathsf x_n	calc:phy-bpscontrols	trial factor on $\tilde Q_n$
 \\mathsf y(?![A-Za-z])	\mathsf y	calc:phy-disagree	index fugacity
 \\omega_\{\\rm bitri\}	\omega_{\rm bitri}	calc:phy-disagree	bitriangle form
-\\mathscr E_\\infty	\mathscr E_\infty	calc:phy-disagree	limit page
+\\mathscr E_\\infty	\mathscr E_\infty	prop:phy-bps|calc:phy-disagree	limit page
 \\mathrm v(?![A-Za-z])	\mathrm v	calc:phy-disagree	circle variable of \cite{OhZhou}
 \\Gamma_\{\\rm sk\}	\Gamma_{\rm sk}=(V_{\rm sk},I_{\rm sk})	lem:ev-skeleton	skeleton of an admissible graph
 (?<![\^A-Za-z\\ ])a_e(?![A-Za-z])	a_e	lem:ev-skeleton	chain length of skeleton edge $e$
