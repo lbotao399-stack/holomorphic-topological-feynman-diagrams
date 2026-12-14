@@ -39,7 +39,8 @@ Extend the purely holomorphic scalar period theorem to the contact distributions
 **A8 (Zero kernels at $T=1$)** [partial]
 Classify $\{(\Gamma,\lambda):\Omega_\Gamma[\lambda]\equiv0\}$ at $T=1$, $\kappa=0$, $n$ even.
 - Proved 2026-12-14 ([foundations text](foundations/text/main.pdf) Theorem 5.5): one holomorphic component a dipole across an edge, $\lambda^1_{e(0)}=-\lambda^1_{e(1)}$, $\lambda^1_v=0$ otherwise, $\lambda^{i\ge2}$ arbitrary $\Rightarrow\Omega_\Gamma=0$, every $H\ge1$; key identity $\operatorname{Pf}(-\tfrac12dMM^{-1}dM)\wedge\bigwedge_{r\ne c}(dMM^{-1}e_c)_r=0$. Replay: [edge_dipole.py](foundations/checks/edge_dipole.py), [pfaffian_column.py](foundations/checks/pfaffian_column.py).
-- Open: dipoles on non-adjacent pairs ($52/78$ zero at $n=4$, $H=1$); $\kappa\ne0$.
+- [conj] $H=1$, dipole on $(p,q)$: $\Omega_\Gamma\equiv0\iff\exists S\subsetneq\Gamma$, $p,q\in V_S$, $|I_S|=2|V_S|-3$. Evidence $n=4$: $52/52$ zeros, $26/26$ nonzeros ([dipole_tight_subgraph.py](foundations/checks/dipole_tight_subgraph.py)); $n=2$: $1/1$ nonzero. Proved for $S$ an edge and for $p,q$ joined by a series chain (columns $C_{\cdot e}$ equal along the chain, same proof).
+- Open: $\kappa\ne0$; $H\ge2$ non-adjacent pairs.
 
 ## B. Structure
 
