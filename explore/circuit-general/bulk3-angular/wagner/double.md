@@ -483,3 +483,31 @@ The [independent calculation](../../../../notes/reviews/2026-12-13-wagner-stream
 puts $10^{28}$ times the answer strictly between $203100962939939319$
 and $203100962939939320$. Replace 392 by 400 in the driver commands
 and compare with [400.json](400.json).
+
+## Graph 335
+
+For [335](335.json) take anchors $0,5,7$, spectator $3$ and
+linked pair $4,6$. The 101,834 scalar inputs give 17 spectator
+classes and 44,034 fixed-level systems, leaving 27,889 coordinates
+at link power one. The single, pooled and promoted passes leave
+31, 3 and 0 coordinates respectively. The 4,994,396 terminal
+contributions split into 3,497,268 triangle products, 1,477,053
+path terms, 18,050 ordinary two-point terms and 2,025 second
+moments. The 967,070 grouped path coefficients give 22,984 plane
+rows. Together with 17,505 product rows these give zero residual
+diagonal.
+
+Including the two-point terms, the
+[unit-frame](../README.md#current-and-orientation-conventions)
+value is
+$$
+-\frac{2636031786451087}{21999106483200000}
++\frac{251420220449477}{241416806400000}\zeta(3)
+-\frac{350101}{9144576000}\zeta(3)^2
++\frac{612780417659}{658409472000}\zeta(5)
+-\frac{189747461}{91238400}\zeta(7).
+$$
+The [independent calculation](../../../../notes/reviews/2026-12-13-wagner-stream.md)
+puts $10^{28}$ times the answer strictly between $-3935130565123377$
+and $-3935130565123376$. Replace 392 by 335 in the driver commands
+and compare with [335.json](335.json).
