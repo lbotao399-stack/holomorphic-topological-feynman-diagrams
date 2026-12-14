@@ -1,5 +1,10 @@
 # Individual ordered Wilson graphs at arbitrary order
 
+At fourth order the [Taylor calculation](path_taylor.md) gives
+finite iterated integrals at every angular order for every endpoint
+derivative word. See the independent [odd path](../../../../notes/reviews/2026-12-13-odd-path.md)
+and [two-angle checks](../../../../notes/reviews/2026-12-13-path-taylor.md).
+
 For the [two transverse straight lines](../README.md) at $0<\theta<\pi$ and $z=z_A-z_B\ne0$, fix **one** graph, both Wilson orderings and any nonnegative holomorphic derivative order at each attachment. Keep the complete propagator forms and compact positive heat prescription. Consider the scalar before the color, inverse automorphism order and coefficients of the chosen endpoint couplings.
 
 **Result.** Every such scalar is zero or given by the convergent series below, with finite rational operations at rational $\cos\theta$ after extracting a power of $\sin\theta/(2\pi)$ and the specified spectral homogeneity. Both truncations have explicit geometric bounds. In particular the series applies to bare diagrams individually before any Ward or color cancellation. At the monomial level a dyadic box of maximum depth $M$ costs at most its stated graph constant times $2^{-M/2}$, independently of jet orders in this exponent.

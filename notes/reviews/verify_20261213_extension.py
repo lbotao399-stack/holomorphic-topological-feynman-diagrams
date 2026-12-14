@@ -5782,6 +5782,23 @@ def verify_twistor_auxiliary_overlap():
         REV/(v+e) for e in (".md",".py",".json")]
 
 
+def verify_path_taylor():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers"
+    v="2026-12-13-"
+    x=read(b/"path_taylor.json")
+    y=read(b/"double_angle.json")
+    r=read(REV/(v+"path-taylor.json"))
+    s=read(REV/(v+"odd-path.json"))
+    require(x["mixed"]==dict(principal_minor_norms=12,quadratic_blocks=3)
+            and y["split"]["residue_pairs"]==171 and y["letters"]["b_letters"]==13
+            and y["plane"]==dict(binomial_orders=13,transfer_matrices=2)
+            and len(r["wedges"])==12 and sum(a[2] for a in r["mixed"])==648
+            and set(s)=={"ordinary","extra"},
+            "All angular Taylor coefficients on individual fourth-order chambers")
+    return [a/(n+e) for a,n in ((b,"path_taylor"),(b,"double_angle"),
+           (REV,v+"path-taylor"),(REV,v+"odd-path")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6043,6 +6060,7 @@ def assessment():
     evidence += verify_complete_direction_lists()
     evidence += verify_terminal_pair()
     evidence += verify_twistor_auxiliary_overlap()
+    evidence += verify_path_taylor()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(93,256), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
