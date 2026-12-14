@@ -24,6 +24,15 @@ This recovers the normalization \(1,1/2,1/3,-1/3,-1/6\) in [the earlier numerica
  \qquad I_{03143523}=-\frac{17}{23040},\qquad I_{03243513}=-\frac1{23040}.
 \]
 
+## Higher orders from the finite tables
+
+The [cut theorem](articulation/README.md) determines the integrals for
+an arbitrary odd number of Poisson vertices when the aerial graph
+is connected and every cycle block with both grounds retained has
+rank at most four. The [angular recursion](articulation/angles.md)
+also treats polynomial insertions on rooted trees with monochromatic
+branches, in the stated choice of angle lifts.
+
 ## Original integrals and graph coverage
 
 The two targets 0 and 1 lie on the real axis at those coordinates. Put \(p_i=x_i+i y_i\) in the upper half-plane for aerial labels \(2,\ldots,n+1\), using \(i\) in the scalar term as the imaginary unit. The encoding reads the two successive targets at each aerial vertex, in order. The measure orientation is the product of \(dx_i\,dy_i\) in vertex order. For the edge \(p\to h\) the one-form in the ordered wedge is

@@ -2073,6 +2073,25 @@ def verify_handle():
         REV/("2026-12-13-annular-"+s+e) for s in ("handle","jets") for e in (".md",".py",".json")]
 
 
+def verify_half_plane_cuts():
+    base=ROOT/"explore/circuit-general/topological/boundary-four/articulation"
+    a=read(base/"result.json")
+    b=read(base/"angles.json")
+    s=a["checks"]
+    require(s["cuts"]==s["swaps"]==715 and s["mixed_tests"]==254 and s["petal_tests"]==120
+            and s["nonzero_cuts"]==10 and sum(a["rank_two_pair_magnitudes"].values())==101,
+            "Aerial articulation controls")
+    require(sum(b["orbit_counts"].values())==27 and b["ordered_angle_tests"]==54
+            and b["star_and_chain_tests"]==342 and b["double_insertion_010212"]=="1/288",
+            "Lifted angular insertions")
+    x=read(base.parent/"weights.json")["weights"]
+    y=read(base.parent/"fifth/weights.json")["weights"]
+    require(Fraction(x["031223"]["raw"])==Fraction(-1,48)
+            and Fraction(y["0314232645"]["raw"])==Fraction(-1,46080), "Reciprocal witnesses")
+    return [base/f for f in ("README.md","factor.py","result.json","angles.md","angles.py",
+            "angles.json")]+[REV/"2026-12-13-articulation.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2137,8 +2156,9 @@ def assessment():
     evidence += verify_third_paper()
     evidence += verify_half_plane_five()
     evidence += verify_handle()
+    evidence += verify_half_plane_cuts()
     increments = {"B1": Fraction(1,4), "A1": Fraction(11,32), "A2": Fraction(3,4),
-                  "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(5,16),
+                  "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(11,32),
                   "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(15,64), "D3": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
