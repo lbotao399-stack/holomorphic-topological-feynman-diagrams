@@ -263,6 +263,9 @@ All 462 two-vertex results agree with the independent
 [two-vertex substitution](marked.py) after permutation and
 multiplication by $-3$. The closed terminal law is checked through
 power twelve at sizes one through fourteen.
+A [single change of side](turn_marked.md) evaluates six more
+marked disks at six. The [terminal moment formula](turn_terminal.md)
+gives the joint span of the two families at each prescribed power.
 
 ~~~sh
 python3 -B fixed_marked.py | cmp - fixed_marked.json

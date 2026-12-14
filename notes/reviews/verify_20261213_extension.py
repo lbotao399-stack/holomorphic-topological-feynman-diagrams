@@ -5157,6 +5157,19 @@ def verify_square_adjacent():
     return [p/"README.md",p/"check.json",p/"check.py"]+[REV/(q+e) for e in (".md",".py",".json")]
 
 
+def verify_turn_chains():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    a,c=read(b/"turn_marked.json"),read(b/"turn_terminal.json")
+    require(a["marked_indices"]==[[1,5],[6,4],[827,7],[928,7],[1424,8],[1451,8]]
+            and a["continuation_checks"]==40 and (c["tests"],c["angular_comparisons"])==(250,2000)
+            and a["values"][3]["positive_single"]==["-14561/943977434400000","1/590413824000"]
+            and all(t["turn"]==a["values"][t["h"]-3]["positive_single"]
+                    for t in c["values"] if t["power"]==0)
+            and [(t["h"],t["power"]) for t in c["values"]]==[(h,i) for h in (4,6) for i in range(4)],
+            "Turning chains at all even sizes, six additional marks and terminal face powers")
+    return [b/(n+e) for n in ("turn_marked","turn_terminal") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5385,6 +5398,7 @@ def assessment():
     evidence += verify_spoke_fractions()
     evidence += verify_square_opposite()
     evidence += verify_square_adjacent()
+    evidence += verify_turn_chains()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
