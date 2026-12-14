@@ -52,6 +52,11 @@ distinct powers from seventeen placements.
 from a cubic Hessian. The [two distinct ratios on 2117](pressure2117.md)
 persist after integrating the pressure variables at fixed currents.
 
+For [rank at least 2507](cotree_cap.md) the full sixth-order
+coefficient and all six rank derivatives are strictly negative.
+A separate cotree argument bounds absolute integrals even with
+a power of the ratio of largest to smallest core length.
+
 ## Two coefficients per even order
 
 Let $U_n$ be the positive-loop integral below. Then for every $n\ge2$

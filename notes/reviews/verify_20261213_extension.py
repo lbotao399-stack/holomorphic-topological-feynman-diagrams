@@ -6408,6 +6408,22 @@ def verify_side9():
         REV/(p+n+e) for n in tags for e in (".md",".py",".json")]
 
 
+def verify_cotcap():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    r=read(b/"cotree_cap.json")
+    x=r["cores"]
+    require(len(x)==18 and sum(t["terms"] for t in x)==12143 and sum(t["types"] for t in x)==3961
+            and min(t["min_gap"] for t in x)>0 and r["bounds"]==[59576935908172,8076975477607]
+            and r["absolute_rank"]==266359198 and r["rank"]==2507,
+            "Absolute sixth-order cotree estimates on all cores")
+    y=read(b/"../paired-extra/sweep.json")["answers"]
+    z=read(b/"mesh_bounds.json")["sixth20"][1]
+    f=lambda k: sum(y[str(j)]["limits_milli"][1]*10**17*k**(j-2) for j in (2,4))+z*k**4
+    require(f(2506)>0>f(2507)==-352881639985573187284901881 and
+            Fraction(f(2507),10**20)==Fraction(r["margin"]),"Full sixth polynomial and derivative signs")
+    return [b/("cotree_cap"+e) for e in (".cpp",".py",".json",".md")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6707,6 +6723,7 @@ def assessment():
     evidence += verify_pressure()
     evidence += verify_switches()
     evidence += verify_side9()
+    evidence += verify_cotcap()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
                   "B5": Fraction(191,512), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
