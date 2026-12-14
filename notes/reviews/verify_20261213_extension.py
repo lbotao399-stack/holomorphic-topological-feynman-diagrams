@@ -6683,6 +6683,20 @@ def verify_elliptic_displacement():
     return [b/"README.md",REV/"2026-12-14-elliptic-theta.md"]+[b/("elliptic_theta"+e) for e in (".md",".py",".json")]
 
 
+def verify_joint_failures():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    n="2026-12-14-z5-side-joint"
+    x,y=read(REV/(n+".json")),read(REV/(n+"-long.json"))
+    require(x["pairs"]==7875 and x["pair_degree"]==196875 and x["six"][1]==20160 and
+            y["rank"]==9345 and y["zeros"]==0 and
+            [sum(k*c for j,k,c in y["real"] if j==d) for d in (5,15,25)]==[506,14534,128473],
+            "independent discriminants and all real charge failures")
+    r=read(b/"paired_basis_large.json")
+    require([(a["index"],a["input"],a["contracted"]) for a in r]==[(182,15890,7228),(171,276071,64612)]
+            and len(read(b/"paired_basis.json"))==4,"paired coefficient bases")
+    return ([REV/(n+e) for e in (".md",".py",".json","-long.json")]+[b/("paired_basis"+e) for e in (".md",".py",".json","_large.json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7003,6 +7017,7 @@ def assessment():
     evidence += verify_projective_marks()
     evidence += verify_rank_systems()
     evidence += verify_elliptic_displacement()
+    evidence += verify_joint_failures()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(767,2048), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
