@@ -1,0 +1,29 @@
+\section{Results}\label{sec:results}
+
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll|ll}
+block&statement&status&independent check&instances\\\hline
+\ref{prop:count}&$|I|=Dn+1,\ |V|=(D-1)n+2$&proof&enumeration, all subsets&$(2,n\le6)$, $(3,n\le4)$, $(4,3)$\\
+\ref{prop:local}&$(D-1)|I_S|\le D|V_S|-D-1$&proof&induced subgraphs, edge subsets&$202{,}753$; $7{,}375{,}069$\\
+\ref{thm:uv}&\eqref{eq:uv}&proof&faces, $\varepsilon\to10^{-8}$&$\Theta_{111}$, $K_4-e$\\
+\ref{thm:fixed}&\eqref{eq:fixed}, $t$ fixed&proof&position integral, exact&$60$ graphs, $\C^3$ chain\\
+\ref{calc:controls}&$\mathcal K_{\rm pos}=\varsigma^{\rm ext}\mathcal K_\Gamma$&calculation&GM cubature, GL$\times$GJ&$17$ pairs $(H,T)$\\
+\ref{thm:square}&$\rho_n\wedge\rho_n=0$&proof&exact Pfaffians&$n\le6$, $10$ families\\
+\ref{lem:column}&$\Pf(A)\wedge\bigwedge_{r\ne c}(dMw)_r=0$&proof&exact&$30$ columns, $n\le6$\\
+\ref{thm:dipole}&$\Omega_\Gamma=0$&proof&exact, all components&$1121$ placements\\
+\ref{lem:elimination}&\eqref{eq:elimination}&proof&exact rationals&$300$\\
+\ref{thm:locality}&locality of $\Omega^\kappa_\Gamma$&[drv]+replay&$261$ orders, $1{,}905$ entries&---\\
+\ref{prop:dressed}&\eqref{eq:dressed}&proof&$(N{-}1)$ vs $N$ dim&$5$ graphs $\times3$\\
+\ref{prop:chain}&$\sum a_i=D(k-1)+1$&proof&all chain selections&$1{,}666$\\
+\ref{thm:duality}&\eqref{eq:duality}&proof&own dual, two quadratures&$C_3,C_4,C_5,K_4-e$\\
+\ref{prop:sourced-sp}&S,P,Y0 $\iff$ SP&proof&---&---\\
+\ref{prop:shift}&\eqref{eq:shift}&proof&two quadratures, closed forms&$\Theta$, $C_4$, $K_4-e$\\
+\ref{thm:wheels}&$I_2(W_3;1)=6\zeta(3)$&\cite{PaperI}&2 analytic $+$ 3D&$|\Delta|=1.1\cdot10^{-13}$\\
+\ref{thm:half}&$\pi^{n/2}\Q[\pi^2]$&[drv]+[chk]&---&---\\
+\ref{thm:three}&$1,\zeta_3,\zeta_5$&\cite{PaperI}&certificate replay&---\\
+\ref{prop:nilp}&$\mathbf Q^2=0$&\cite{LLC,PaperII}&---&---\\
+\ref{cor:selection}&$T\ge2$: $\mathbf Q=Q_0$&proof&---&---\\
+\ref{calc:banana}&$\lambda_0^n/n!$&calculation&\texttt{kernel\_exact}&$n\le5$
+\end{tabular}
+\end{center}
+\origin{independent checks: own code without \texttt{htk}, \Repo{subject/verification/INDEPENDENT.md}; fixed vertices: \Repo{subject/foundations/defects/CONTROLS.md}.}
