@@ -3820,6 +3820,22 @@ def verify_ghost_period():
             (REV,"2026-12-13-ghost-period")) for e in (".md",".py",".json")]
 
 
+def verify_one_ratio():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    m,t,x=[read(b/(n+".json")) for n in ("ten5","three_stars","adjacent8")]
+    g=m["graph"]
+    require(len(g["automorphisms"])==4 and [g["cotrees"],g["inner_nodes"]]==[336,192] and
+            [sum(n for n,r,j in g["marks"].values() if r in target)
+             for target in ({2},{4,11},{5,9})]==[4,41,13] and
+            m["control"]["eleven"]==["7*pi**2/3456","7*pi**4/24576"],
+            "One ratio for the 58 marked terms and two integrable controls")
+    require(t["network"]["cycle"]==6126 and t["conic"]["derivatives"]==6 and t["motion"]==3
+            and x["extra"]==2 and sorted(x["controls"])==["52","54"]
+            and all(Fraction(a["slope"]) for a in x["controls"].values()),
+            "Three star splits on 51 and the adjacent reductions for 52 through 54")
+    return [b/(n+e) for n in ("ten5","three_stars","adjacent8") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3968,6 +3984,7 @@ def assessment():
     evidence += verify_minimal_words()
     evidence += verify_cartan_ten()
     evidence += verify_ghost_period()
+    evidence += verify_one_ratio()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

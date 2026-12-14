@@ -420,4 +420,9 @@ checks 24 grounded response charts.
 the 87 five-loop terms. A tenth integration on the [five split charts](tenth.md)
 and [two parallel stars](parallel.md) leaves dimension four for fifteen
 of the twenty six-loop triangular sums. The [three-edge cut on 49](block49.md)
-also gives dimension four for two triangle-free sums. The integrated coefficients remain open.
+also gives dimension four for two triangle-free sums.
+The [three stars on 51](three_stars.md) bring the number of triangular
+six-loop sums in dimension four to eighteen. [Eight integrations](adjacent8.md)
+leave dimension six on seven sums from cores 52, 53 and 54.
+On the marked five-loop core 3, [ten integrations](ten5.md)
+leave one positive ratio for all 58 terms. The integrated coefficients remain open.
