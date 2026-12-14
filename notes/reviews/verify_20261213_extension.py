@@ -5456,6 +5456,22 @@ def verify_wilson_all_jets():
     return [a/(s+e) for a,s in ((b,"jets"),(REV,n)) for e in (".md",".py",".json")]
 
 
+def verify_repeat_chords():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y,z=read(b/"repeat.json"),read(b/"mass1095.json"),read(REV/"2026-12-13-repeat.json")
+    require(len(x["edges"])==18 and len(set(x["primes"]))==8 and x["relations"]==[[4,3,1],[5,2,1]]
+        and [(x[i]["grid"],len(x[i]["coefficients"]),len(x[i]["controls"])) for i in ("1333","1783")]
+             ==[(201600,7,3),(151200,5,3)]
+        and [(r["final_positive"],r["final_negative"]) for j in ("1","2") for r in y[j]]
+             ==[(133342,3335879),(74180,2215879),(164010,2852342),(51286,2276993)]
+        and [r["motion"]for r in z["checks"]]==[1,2]
+        and all([str(Fraction(t["coefficients"][0])+j*j*Fraction(t["coefficients"][1]))for j in (9,18)]
+                ==t["averages"] for t in z["checks"]),
+            "Two motions on class 1095 and original eighteen-length checks")
+    return [b/(s+e) for s in ("repeat","mass1095") for e in (".py",".cpp",".md",".json")]+[
+        REV/("2026-12-13-repeat"+e)for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5699,6 +5715,7 @@ def assessment():
     evidence += verify_mark_root_profiles()
     evidence += verify_second_five_spokes()
     evidence += verify_wilson_all_jets()
+    evidence += verify_repeat_chords()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

@@ -505,6 +505,9 @@ They also persist after [integrating a degree-four centre](rectangle.md)
 on each of the 67 available pairs of a changing disk and a centre.
 For [disk 1153](lift64.md) three centres can be treated together.
 The resulting density still has both signs after six integrations.
+The [two motions of class 1095](repeat.md) give exact
+[angular averages and transfers](mass1095.md) on disks 1333 and 1783
+with [independent checks](../../../../notes/reviews/2026-12-13-repeat.md).
 The [full signed integral](signed64.md) is strictly below
 $-1942/10^{13}$ in the one-corner convention. The [angular checks](../../../../notes/reviews/2026-12-13-signed64.md)
 use the original eighteen lengths.
