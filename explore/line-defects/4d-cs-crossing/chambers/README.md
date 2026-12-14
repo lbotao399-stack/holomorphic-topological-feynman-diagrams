@@ -18,6 +18,12 @@ orders from finite data for each individual diagram. The
 [elimination check](../../../../notes/reviews/2026-12-13-wilson-joint.md)
 derives the scalar order bound and checks the shift identities.
 
+At fourth order, the [two rings](ring_jets.md) and
+[paths and interleaved exchanges](path_jets.md) give finite period
+expressions for every derivative assignment at right angles.
+The [ring calculation](../../../../notes/reviews/2026-12-13-ring-jets.md)
+also treats all angular Taylor coefficients.
+
 ## Wilson connection coefficients
 
 The [recurrences in the derivative orders](arbitrary-poles/shift.md)

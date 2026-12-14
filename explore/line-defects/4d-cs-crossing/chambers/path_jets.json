@@ -1,0 +1,79 @@
+{
+  "adjacent": {
+    "terminal_factors": [
+      "w",
+      "w + 1",
+      "w + I",
+      "w - 1",
+      "w - I",
+      "w**2 + 2*w - 1",
+      "w**2 - 2*w - 1"
+    ],
+    "u_letters": 13
+  },
+  "mixed": {
+    "examples_constant_zeta2": {
+      "0000": [
+        "2",
+        "-1"
+      ],
+      "1001": [
+        "35/72",
+        "-1/4"
+      ],
+      "1010": [
+        "37/72",
+        "-1/4"
+      ],
+      "1212": [
+        "192301/12700800",
+        "-1/144"
+      ],
+      "2020": [
+        "3739/16200",
+        "-1/9"
+      ]
+    },
+    "jet_tuples": 210,
+    "triangle_terms": 28
+  },
+  "network": {
+    "mixed_terms": [
+      4,
+      4,
+      8,
+      4,
+      4,
+      8
+    ],
+    "path_terms": [
+      6,
+      9,
+      9,
+      12,
+      12
+    ],
+    "projective_permutations": 4
+  },
+  "opposite": {
+    "rational_factors": [
+      "B",
+      "B*P*sigma + 1",
+      "B*P*sigma - 1",
+      "E",
+      "E**2 + 1",
+      "E**2 + g**2",
+      "E**2*P**2 + 1",
+      "E**2*g**2 + 1",
+      "P",
+      "g"
+    ],
+    "terminal_factors": [
+      "P",
+      "P + 1",
+      "P + I",
+      "P - 1",
+      "P - I"
+    ]
+  }
+}

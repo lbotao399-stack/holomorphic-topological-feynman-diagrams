@@ -5632,6 +5632,23 @@ def verify_signed_orders():
         ((b,"signed_orders"),(REV,"2026-12-13-signed-orders")) for e in (".md",".py",".json")]
 
 
+def verify_order_four_jets():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers"
+    v="2026-12-13-"
+    a,t=[read(b/(s+"_jets.json")) for s in ("ring","path")]
+    r,p=[read(REV/(v+s+"-jets.json")) for s in ("ring","path")]
+    require((a["grounded_currents"],a["product_tests"])==(240,81)
+            and [(a[s]["checks"],a[s]["determinant"],r[s]["matched"]) for s in ("adjacent","alternating")]
+             ==[(70,"3061/172800",16),(70,"329/552960",16)],
+            "Ordered ring moments and endpoint sign conventions")
+    require(len(t["adjacent"]["terminal_factors"])==7 and len(t["opposite"]["terminal_factors"])==5
+            and t["mixed"]["jet_tuples"]==210 and t["mixed"]["triangle_terms"]==28
+            and p["trees"]["path"][0]==24 and p["trees"]["mixed"][0]==16
+            and len(p["poles"])==2,"Paths and mixed exchanges at right angles")
+    return [REV/(v+"odd-sums.md")]+[d/(n+e) for s in ("ring","path")
+            for d,n in ((b,s+"_jets"),(REV,v+s+"-jets")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5884,6 +5901,7 @@ def assessment():
     evidence += verify_dipole_111_112()
     evidence += verify_one_matrix()
     evidence += verify_signed_orders()
+    evidence += verify_order_four_jets()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
