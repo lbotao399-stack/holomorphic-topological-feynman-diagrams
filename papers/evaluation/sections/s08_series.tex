@@ -1,0 +1,349 @@
+\section{Sourced networks and rational series}\label{sec:series}
+\storyline{How is every finite current moment of a product forest evaluated exactly, and what are its first complete values?}{\eqref{eq:ser-series}, \eqref{eq:ser-triangle}, \eqref{eq:ser-fork}, \eqref{eq:ser-five}}
+
+$(H,T)=(2,0)$, $N=2n+1$ throughout; $\langle\cdot,\cdot\rangle$, $d^2y$, $C_{\mathcal T}$, $y^{\mathcal T}$ of Corollary~\ref{cor:loc-area}; product forests of Proposition~\ref{prop:loc-kron}.
+
+\begin{lemma}[Tree current]\label{lem:ser-tree}
+All $(H,T)$; $B_{\mathcal T}$: rows of $B$ in $\mathcal T$, $P_{\mathcal T}$: restriction of edge vectors to $\mathcal T$:
+\begin{equation}\label{eq:ser-tree}
+t^{-1}B\Lambda^{-1}=\sum_{\mathcal T}\frac{\prod_{f\notin\mathcal T}t_f}{U}\,P_{\mathcal T}^{\mathsf T}B_{\mathcal T}^{-\mathsf T},\qquad
+\rbox{U\,y_e=\sum_{\mathcal T\in\mathcal T(\Gamma)}\Big(\prod_{f\notin\mathcal T}t_f\Big)\,y^{\mathcal T}_e},\quad |y^i_e|\le\max_{\mathcal T}|y^{\mathcal T,i}_e| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Column $e$ of $\Lambda^{-1}B^{\mathsf T}t^{-1}$: $\Lambda z=B^{\mathsf T}t^{-1}\mathbf e_e$, Cramer; Cauchy--Binet over $(|V|-1)$-sets $S$ of edges, $\det B_S\in\{0,\pm1\}$, nonzero iff $S$ is a spanning tree:
+\begin{equation*}
+z_v=\frac{\det\big(B^{\mathsf T}t^{-1}B[v\leftarrow\mathbf e_e]\big)}{\det\Lambda}=\sum_{\mathcal T}\frac{\prod_{f\in\mathcal T}t_f^{-1}}{\det\Lambda}\,(\det B_{\mathcal T})^2\big(B_{\mathcal T}^{-1}P_{\mathcal T}\mathbf e_e\big)_v,\qquad
+\frac{\prod_{f\in\mathcal T}t_f^{-1}}{\det\Lambda}\overset{\eqref{eq:kirchhoff}}=\frac{\prod_{f\notin\mathcal T}t_f}{U};
+\end{equation*}
+transpose and apply to $\lambda$: $P_{\mathcal T}^{\mathsf T}B_{\mathcal T}^{-\mathsf T}\lambda=y^{\mathcal T}$; the weights are positive with sum $1$. \qedhere
+\end{proof}
+\origin{current factor $\Jl$: every current is a convex average of tree flows; Kirchhoff factor $\Uhol$ supplies the weights.}
+\replay{every current and derivative against the spanning-tree flows: \Repo{code/tests/test_forest_kron.py}.}
+
+\begin{proposition}[Scalar numerator]\label{prop:ser-numerator}
+$\Gamma$ with $N=2n+1$; word $m=((e_1,i_1),\dots,(e_{|m|},i_{|m|}))$; $\mathsf d$ of \eqref{eq:loc-area}:
+\begin{gather}
+\mathsf p^\circ:=U^{n+2}\,\mathsf d\in\Q[t,\lambda],\qquad \deg_t\mathsf p^\circ=n^2-1,\notag\\
+\rbox{\Wm\,\Omega_\Gamma=\frac{\mathsf p^\circ\,\prod_{j=1}^{|m|}\big(Uy^{i_j}_{e_j}\big)}{U^{\,q}}\;\iota_E\textstyle\bigwedge_edt_e,\qquad q=n+2+|m|}\label{eq:ser-numerator}
+\end{gather}
+numerator of time degree $n^2-1+n|m|$, source degree $2n+|m|$; $q=q_\Gamma-n$ with $q_\Gamma$ of Theorem~\ref{thm:per-expansion}.
+\end{proposition}
+\begin{proof}
+\step{1}{Rows} Lemma~\ref{lem:ser-tree}: $Uy$ polynomial of degree $n$; one factor $U$ cleared from each of the $2n$ rows of \eqref{eq:Omega}:
+\begin{equation*}
+\mathsf d=\frac{(-1)^{f_0}\det\big[C_{re}\,(Uy^i_e)\big]_{(i,r),\,e\ne f_0}}{t_{f_0}\,U^{2n+2}} .
+\end{equation*}
+\step{2}{Factors} $\pi\mid U$ irreducible; $U$ multiaffine \eqref{eq:kirchhoff}: $\pi^2\nmid U$; Smith form of $M$ over the discrete valuation ring $\Q[t]_{(\pi)}$: $\operatorname{corank}(M\bmod\pi)=1$, so $\operatorname{adj}M\equiv\mathbf u\mathbf v^{\mathsf T}$.
+\step{3}{Rank one} $Cty=0$, $y=y^{\mathcal T}+C^{\mathsf T}\ell$, $U M^{-1}=\operatorname{adj}M$:
+\begin{equation*}
+Uy^i=Uy^{\mathcal T,i}-C^{\mathsf T}\operatorname{adj}(M)\,Cty^{\mathcal T,i}\equiv-\big(\mathbf v^{\mathsf T}Cty^{\mathcal T,i}\big)\,C^{\mathsf T}\mathbf u\pmod\pi,\qquad i=1,2;
+\end{equation*}
+over the discrete valuation ring the two $n$-row blocks are proportional mod $\pi$: $\pi^n\mid\det$; $U$ squarefree: $U^n\mid\det$.
+\step{4}{Edge pole} $\mathsf d$ is independent of $f_0$: $t_h\,\mathrm{num}_{f_0}=\pm t_{f_0}\mathrm{num}_h$, so $t_{f_0}\mid\mathrm{num}_{f_0}$. Degrees: $\mathsf d(ct)=c^{-N}\mathsf d(t)$ \eqref{eq:degree}, $n(n+2)-(2n+1)=n^2-1$. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at pole $q=n+2+|m|$, raised by $\Wm$; monomials $t^{\mathsf a}U^{-q}$, $\sum_e(\mathsf a_e+1)=nq$, are integrands of $I_q(\Gamma;\mathsf a+1)$ in Theorem~\ref{thm:per-expansion}.}
+\replay{original numerator checks on every three-loop cube: \Repo{explore/circuit-general/all-product-forests/certify_cubes.py}.}
+
+\begin{proposition}[Chain map and chain factor]\label{prop:ser-chain}
+Chain $i$: edges $(i,j)$, $j\le a_i$, from $v_+$ to $v_-$, interior sources $\lambda_{i,k}$, $s_j=\pm1$ its orientation; $\Gamma_i$: chain replaced by an edge $e_i$:
+\begin{equation}\label{eq:ser-chain}
+\begin{gathered}
+y_{i,j}=s_j\big(y^{\rm red}-\hat\lambda_i+Q_{i,j}\big),\qquad U_\Gamma=U_{\Gamma_i}\big|_{t_{e_i}=R_i},\qquad t_{i,j}=R_i\,x_{i,j},\quad \prod_jdt_{i,j}=R_i^{a_i-1}dR_i\,d^{a_i-1}x_i,\\
+\rbox{I_q(\Gamma;\mathsf a+1)=\frac{\prod_{j=1}^{a_i}\mathsf a_j!}{(\alpha_i-1)!}\,I_q(\Gamma_i;\alpha),\qquad \alpha_{e_i}=\alpha_i=\sum_{j=1}^{a_i}(\mathsf a_j+1),\quad \alpha_e=\mathsf a_e+1\ (e\notin\text{chain})}
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\eqref{eq:spmove} at $\nu=1$: $\mathsf w_1=1$. \eqref{eq:kirchhoff}: a tree of $\Gamma$ holds the whole chain (tree of $\Gamma_i$ through $e_i$) or omits one $(i,j)$ (weight $t_{i,j}$). \eqref{eq:dirichlet}, $\mathsf k=a_i-1$:
+\begin{equation*}
+\prod_jt_{i,j}^{\mathsf a_j}dt_{i,j}=R_i^{\alpha_i-1}dR_i\prod_jx_{i,j}^{\mathsf a_j}\,d^{a_i-1}x_i,\qquad \int_{\Delta^{a_i-1}}\prod_jx_{i,j}^{\mathsf a_j}\,d^{a_i-1}x_i=\frac{\prod_j\mathsf a_j!}{(\alpha_i-1)!}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ through $R_i$; current factor $\Jl$: interior sources enter through $\hat\lambda_i$, $Q_{i,j}$, polynomial in $x_i$.}
+\replay{\Repo{code/htk/spred.py}; chain-first reassociation: \Repo{code/htk/forest_chain_periods.py}.}
+
+\begin{proposition}[Cube atlas; \cite{PaperI}]\label{prop:ser-atlas}
+$\Gamma$ bridgeless, $\tau_\Gamma=|\mathcal T(\Gamma)|$; chart $(\mathcal T,c)$: a spanning tree and an order $c_1,\dots,c_n$ of its chords; $j(f)$: first chord whose cycle contains $f\in\mathcal T$:
+\begin{equation}\label{eq:ser-cube}
+t_{c_n}=1,\quad t_{c_j}=\prod_{k=j}^{n-1}\theta_k,\quad t_f=x_f\,t_{c_{j(f)}},\qquad \mathbf x=\big((x_f)_{f\in\mathcal T},\theta_1,\dots,\theta_{n-1}\big)\in(0,1)^{N-1},\quad t_e=\prod_j\mathbf x_j^{\,\mathsf n_{ej}} .
+\end{equation}
+The $\tau_\Gamma\,n!$ charts cover $\RP$ once off the walls $\{t_e=t_{e'}\}$, and on every closed cube $[0,1]^{N-1}$:
+\begin{equation}\label{eq:ser-atlas}
+\begin{gathered}
+U_\square:=\frac{U}{\prod_rt_{c_r}}\in\Z_{\ge0}[\mathbf x],\quad U_\square(0)=1,\quad \rbox{1\le U_\square\le\tau_\Gamma},\qquad U_\square\,y_e\in\Z[\mathbf x,\lambda],\\
+\varsigma_\square=\det\big[\mathbf 1\,\big|\,(\mathsf n_{ej})\big]=\pm1,\qquad \det[t,\partial_1t,\dots,\partial_{N-1}t]=\varsigma_\square\frac{\prod_et_e}{\prod_j\mathbf x_j},\\
+\int_{\RP}\Wm\,\Omega_\Gamma=\sum_{(\mathcal T,c)}\varsigma_\square(-1)^{\binom n2}\!\int_{[0,1]^{2n}}\det\Big(\frac{\partial y^i_{c_r}}{\partial\mathbf x_j}\Big)\Wm\;d^{2n}\mathbf x\qquad\big((H,T)=(2,0)\big),
+\end{gathered}
+\end{equation}
+every integrand continuous on the closed cube; every finite moment converges absolutely.
+\end{proposition}
+\begin{proof}
+\step{1}{Cover} Minimum-spanning-tree cycle criterion: $\mathcal T$ is minimal iff $t_f\le t_c$ for $f$ on the cycle of $c$; with $t_{c_1}\le\dots\le t_{c_n}=1$ these are the cube inequalities; unique off ties.
+\step{2}{Exponents} $P_k=\{c_1,\dots,c_k\}\cup\{f:j(f)\le k\}$ has cycle rank $k$; a cotree $I\setminus\mathcal T'$ meets $P_k$ in $\ge k$ edges:
+\begin{equation*}
+\Big[\theta_k\Big]\frac{\prod_{e\notin\mathcal T'}t_e}{\prod_rt_{c_r}}=\big|P_k\setminus\mathcal T'\big|-k\ \ge\ 0,\qquad \Big[x_f\Big]\in\{0,1\},\qquad \mathcal T'=\mathcal T:\ \text{monomial }1 ;
+\end{equation*}
+each monomial lies in $[0,1]$ on the closed cube and equals $1$ at $\mathbf x=\mathbf 1$: $1\le U_\square\le\tau_\Gamma$. Lemma~\ref{lem:ser-tree} divided by $\prod_rt_{c_r}$: $U_\square y_e$ polynomial.
+\step{3}{Orientation} $\partial_jt_e=\mathsf n_{ej}t_e/\mathbf x_j$; the inverse coordinates are monomial ratios, so $\det[\mathbf 1|\mathsf n]=\pm1$; $t^*\big(\iota_E\bigwedge_edt_e\big)=\det[t,\partial_1t,\dots]\,d^{N-1}\mathbf x$. \eqref{eq:loc-area} pulled back; chords reordered in whole two-row blocks (even). \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ becomes $U_\square^{-2}$ with $1\le U_\square\le\tau_\Gamma$; current factor $\Jl$: polynomial numerators $U_\square y$.}
+\replay{all $144$ three-loop cubes, original currents, Jacobians, densities: \Repo{explore/circuit-general/all-product-forests/certify_cubes.py}, \Repo{code/tests/test_forest_cubes.py}.}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\node[vx,label=left:{\small$\lambda_0$}] (a) at (0,0) {};
+\node[vx,label=above:{\small$\lambda_1$}] (b) at (1.2,1.5) {};
+\node[rt,label=right:{\small$v_*=2$}] (c) at (2.4,0) {};
+\draw[oe] (a)--node[lab,above left]{$01$}(b); \draw[oe] (a)--node[lab,below]{$02$}(c); \draw[oe] (b)--node[lab,above right]{$12$}(c);
+\begin{scope}[xshift=4.6cm]
+\coordinate (A) at (0,0); \coordinate (Bc) at (3,0); \coordinate (Cc) at (1.5,2.6);
+\coordinate (G) at (1.5,0.8667);
+\fill[black!8] (Cc)--($(Cc)!0.5!(A)$)--(G)--($(Cc)!0.5!(Bc)$)--cycle;
+\draw[thick] (A)--(Bc)--(Cc)--cycle;
+\draw (G)--($(A)!0.5!(Bc)$); \draw (G)--($(Bc)!0.5!(Cc)$); \draw (G)--($(Cc)!0.5!(A)$);
+\node[lab,below left] at (A) {$t_{02}=1$}; \node[lab,below right] at (Bc) {$t_{12}=1$}; \node[lab,above] at (Cc) {$t_{01}=1$};
+\node[lab] at (1.5,1.55) {$c_1=01$}; \node[lab] at (0.8,0.35) {$c_1=02$}; \node[lab] at (2.2,0.35) {$c_1=12$};
+\end{scope}
+\draw[ar,thick] (8.4,1.2)--(9.3,1.2);
+\begin{scope}[xshift=9.9cm]
+\fill[black!8] (0,0) rectangle (2,2); \draw[thick] (0,0) rectangle (2,2);
+\draw[->] (0,0)--(2.4,0) node[right,font=\scriptsize]{$\mathbf x_1$}; \draw[->] (0,0)--(0,2.4) node[above,font=\scriptsize]{$\mathbf x_2$};
+\node[lab] at (1,1) {$[0,1]^2$};
+\node[lab] at (1,-0.35) {$t_{01}=1$, $t_{02}=\mathbf x_1$, $t_{12}=\mathbf x_2$};
+\node[lab] at (1,-0.75) {$U_\square=1+\mathbf x_1+\mathbf x_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{The triangle of Calculation~\ref{calc:ser-triangle} and its cube atlas (Proposition~\ref{prop:ser-atlas}): $\tau_\Gamma\,n!=3$ cells, chord the largest edge; the cell $c_1=01$.}
+\label{fig:ser-triangle}
+\end{figure}
+
+
+\begin{lemma}[Augmented determinant]\label{lem:ser-augmented}
+On one cube, $\partial_j=\partial/\partial\mathbf x_j$ at fixed $\lambda$, chord spinors $y=(y^i_{c_r})$ as a column of length $2n$:
+\begin{equation}\label{eq:ser-augmented}
+\det\big(\partial_jy^i_{c_r}\big)=\frac1{U_\square^{2n+1}}\det\begin{pmatrix}U_\square&\partial_1U_\square&\cdots&\partial_{2n}U_\square\\ U_\square y&\partial_1(U_\square y)&\cdots&\partial_{2n}(U_\square y)\end{pmatrix}.
+\end{equation}
+A word $m$: integrand $\sum_\gamma\mathsf p_\gamma\,U_\square^{-q_\gamma}$, $\mathsf p_\gamma\in\Q[\mathbf x,\lambda]$, $q_\gamma\in\{0,\dots,2n+1+|m|\}$, after exact division.
+\end{lemma}
+\begin{proof}
+Row $(r,i)$ minus $y^i_{c_r}$ times row $0$: entries $\partial_j(U_\square y)-y\,\partial_jU_\square=U_\square\,\partial_jy$, first column $(U_\square,0,\dots,0)^{\mathsf T}$; determinant $U_\square\cdot U_\square^{2n}\det(\partial_jy)$. \qedhere
+\end{proof}
+
+\begin{theorem}[Rational series with a finite tail; \cite{PaperI}]\label{thm:ser-series}
+$\Gamma$ a bridgeless marked product forest, balanced rational $\lambda$, finite word $m$ (mixed degrees allowed); components $\gamma$ of all charts, $\mathsf p_\gamma=\sum_\beta\mathsf p_{\gamma,\beta}\mathbf x^\beta$, $\mathcal M_\gamma=\sum_\beta|\mathsf p_{\gamma,\beta}|\prod_j(\beta_j+1)^{-1}$:
+\begin{resultbox}
+\begin{gather}
+\frac{\mathsf p_\gamma}{U_\square^{\,q_\gamma}}=\sum_{k=0}^\infty\frac{\binom{q_\gamma+k-1}{k}}{\big(\frac{\tau_\Gamma+1}2\big)^{q_\gamma+k}}\,\mathsf p_\gamma\Big(\frac{\tau_\Gamma+1}2-U_\square\Big)^k,\qquad
+\int_{[0,1]^{2n}}\mathbf x^\beta\,d^{2n}\mathbf x=\prod_j\frac1{\beta_j+1},\label{eq:ser-series}\\
+\big|\mathcal K_\Gamma(\lambda;m)-\mathcal S_{\bar k}\big|\le\mathcal B_{\bar k}=\Big(\frac{\tau_\Gamma-1}{\tau_\Gamma+1}\Big)^{\bar k+1}\sum_\gamma\mathcal M_\gamma\sum_{j=0}^{q_\gamma-1}\binom{\bar k+j}{j}\Big(\frac2{\tau_\Gamma+1}\Big)^j\label{eq:ser-tail}
+\end{gather}
+\end{resultbox}
+$\mathcal S_{\bar k}\in\Q$: \eqref{eq:ser-atlas} with every summand $k\le\bar k$ of \eqref{eq:ser-series} integrated; $2\mathcal B_{\bar k}\le\delta$ certifies $\mathcal S_{\bar k}\pm\mathcal B_{\bar k}$ of width $\delta$; coefficientwise in $\lambda$.
+\end{theorem}
+\begin{proof}
+\step{1}{Ratio} \eqref{eq:ser-atlas}: $\big|\frac{\tau_\Gamma+1}2-U_\square\big|\le\frac{\tau_\Gamma-1}2$; $(1-w)^{-q}=\sum_k\binom{q+k-1}kw^k$ at $w=1-\frac{2U_\square}{\tau_\Gamma+1}$, $|w|\le\frac{\tau_\Gamma-1}{\tau_\Gamma+1}<1$: uniform on the closed cube.
+\step{2}{Tail} $\int|\mathsf p_\gamma|\le\mathcal M_\gamma$; $s=\frac{\tau_\Gamma-1}{\tau_\Gamma+1}$, $1-s=\frac2{\tau_\Gamma+1}$:
+\begin{gather*}
+\Big|\sum_{k>\bar k}\int(\cdots)\Big|\le\sum_\gamma\mathcal M_\gamma(1-s)^{q_\gamma}\sum_{k>\bar k}\binom{q_\gamma+k-1}{k}s^k,\\
+(1-s)^{q}\sum_{k>\bar k}\binom{q+k-1}{k}s^k=s^{\bar k+1}\sum_{j=0}^{q-1}\binom{\bar k+j}{j}(1-s)^j,
+\end{gather*}
+both sides of the identity being the probability that $\bar k+1$ failures precede the $q$-th success in Bernoulli trials of success probability $1-s$. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: $U_\square^{-q_\gamma}$ expanded about $\frac{\tau_\Gamma+1}2$; current factor $\Jl$ and word factor $\Wm$: the numerators $\mathsf p_\gamma$.}
+\replay{\Repo{explore/circuit-general/forest-cube-expansion/certify.py}, \Repo{code/tests/test_forest_cube_expansion.py} (finite-tail identity, mixed words).}
+
+\begin{calculation}[Triangle control]\label{calc:ser-triangle}
+\step{1}{Graph} $C_3$, edges $(01,02,12)$, $v_*=2$, $\lambda_2=-\lambda_0-\lambda_1$; tree $\{02,12\}$, chord $01$ (Figure~\ref{fig:ser-triangle}).
+\step{2}{Rules} Gauge $t_{01}+t_{02}+t_{12}=1$, $(x_1,x_2)=(t_{02},t_{12})\in\Delta^2$, $\iota_E\bigwedge_edt_e=dx_1\wedge dx_2$; \eqref{eq:loc-area}:
+\begin{gather*}
+y_{01}=x_1\lambda_0-x_2\lambda_1,\quad y_{02}=(1-x_1)\lambda_0+x_2\lambda_1,\quad y_{12}=x_1\lambda_0+(1-x_2)\lambda_1,\\
+\Omega_\Gamma=d^2y_{01}=-\langle\lambda_0,\lambda_1\rangle\,dx_1dx_2 .
+\end{gather*}
+\step{3}{Integral} $\int_{\Delta^2}x_1^{\mathsf a}x_2^{\mathsf b}=\frac{\mathsf a!\,\mathsf b!}{(\mathsf a+\mathsf b+2)!}$; cube atlas at $\lambda_0=(1,0)$, $\lambda_1=(0,1)$: three cubes, each with integrand $-U_\square^{-3}$, $\tau_\Gamma=3$, centre $2$:
+\begin{equation*}
+\int_{[0,1]^2}(1-\mathbf x_1-\mathbf x_2)^kd^2\mathbf x=\frac{1+(-1)^k}{(k+1)(k+2)},\qquad \mathsf c_k=-3\binom{k+2}{2}2^{-k-3}\,\frac{1+(-1)^k}{(k+1)(k+2)},\qquad \mathcal M=3,\ q=3 .
+\end{equation*}
+\step{4}{Value}
+\begin{gather}
+\mathcal K_\Gamma(\lambda;0)=-\tfrac12\langle\lambda_0,\lambda_1\rangle,\quad
+\mathcal K_\Gamma(\lambda;y_{01})=\tfrac{\langle\lambda_0,\lambda_1\rangle}{6}(\lambda_1-\lambda_0),\notag\\
+\mathcal K_\Gamma(\lambda;y_{02})=-\tfrac{\langle\lambda_0,\lambda_1\rangle}{6}(2\lambda_0+\lambda_1),\quad
+\mathcal K_\Gamma(\lambda;y_{12})=-\tfrac{\langle\lambda_0,\lambda_1\rangle}{6}(\lambda_0+2\lambda_1),\notag\\
+\mathcal K_\Gamma\big(\lambda;y^{i_1}_{01}\cdots y^{i_\ell}_{01}\big)=-\frac{\langle\lambda_0,\lambda_1\rangle}{(\ell+2)!}\sum_{S\subseteq\{1,\dots,\ell\}}(-1)^{\ell-|S|}|S|!\,(\ell-|S|)!\prod_{j\in S}\lambda^{i_j}_0\prod_{j\notin S}\lambda^{i_j}_1,\notag\\
+\rbox{\begin{gathered}\mathsf c_{2j}=-\frac3{2^{2j+3}},\ \ \mathsf c_{2j+1}=0,\ \ \sum_k\mathsf c_k=-\frac12;\\ \delta=10^{-3}:\ \ \bar k=18,\ \ \mathcal S_{18}=-\frac{1048575}{2097152},\ \ \mathcal B_{18}=\frac{87}{262144},\ \ \big|\mathcal K_\Gamma(\lambda;0)-\mathcal S_{18}\big|=\frac1{2097152}\end{gathered}}\label{eq:ser-triangle}
+\end{gather}
+\end{calculation}
+\origin{current factor $\Jl$: $\langle\lambda_0,\lambda_1\rangle$ and the source tensors; Kirchhoff factor $\Uhol$: $U_\square^{-3}$ expanded about $2$.}
+\replay{every term and the infinite sum: \Repo{code/tests/test_forest_cube_expansion.py}; $21$ all-order coefficients: \Repo{explore/circuit-general/forest-cube-expansion/certify.py}.}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\node[vx,label=left:{\small$1$}] (1) at (-3.2,0) {};
+\node[vx,label=above:{\small$2$}] (2) at (0,1.4) {}; \node[vx,label=below:{\small$3$}] (3) at (0,-1.4) {};
+\node[vx,label=left:{\small$v_+$}] (A) at (-1.3,0) {}; \node[rt,label=right:{\small$v_-$}] (B) at (1.3,0) {};
+\draw[oe] (1)--node[lab,above left]{$12$}(2); \draw[oe] (1)--node[lab,below left]{$13$}(3);
+\draw[oe] (2)--node[lab,pos=0.28,right=2pt]{$2v_+$}(A); \draw[oe] (2)--node[lab,above right]{$2v_-$}(B);
+\draw[oe] (3)--node[lab,pos=0.28,right=2pt]{$3v_+$}(A); \draw[oe] (3)--node[lab,below right]{$3v_-$}(B);
+\draw[oe] (A)--(B); \node[lab] at (0.45,0.17) {$v_+v_-$};
+\node[font=\scriptsize,anchor=north] at (-0.9,-1.95) {$\lambda_2=\lambda_3=0$, $\lambda_{v_-}=-\lambda_1-\lambda_{v_+}$};
+\draw[ar,thick] (2.3,0)--(3.2,0);
+\begin{scope}[xshift=4.3cm]
+\node[vx,label=left:{\small$1$}] (r1) at (0,0) {};
+\node[vx,label=right:{\small$v_+$}] (rA) at (1.8,0.9) {}; \node[rt,label=right:{\small$v_-$}] (rB) at (1.8,-0.9) {};
+\draw[ed] (r1)--node[lab,above left]{$y^{\rm red}_{1v_+}$}(rA); \draw[ed] (r1)--node[lab,below left]{$y^{\rm red}_{1v_-}$}(rB); \draw[ed] (rA)--node[lab,right]{$y^{\rm red}_{v_+v_-}$}(rB);
+\node[font=\scriptsize,anchor=north] at (1,-1.4) {stars $2,3$ eliminated by \eqref{eq:loc-kron}};
+\end{scope}
+\end{tikzpicture}
+\caption{The three-loop fork of Calculation~\ref{calc:ser-fork} (product forest with tree $2$--$1$--$3$) and its reduced triangle.}
+\label{fig:ser-fork}
+\end{figure}
+
+\begin{calculation}[Three-loop fork: zero bare value, seven first currents]\label{calc:ser-fork}
+\step{1}{Graph} Edges $(12,13,2v_+,2v_-,3v_+,3v_-,v_+v_-)$, $n=3$; $\lambda_1,\lambda_{v_+}$ arbitrary, $\lambda_2=\lambda_3=0$ (Figure~\ref{fig:ser-fork}).
+\step{2}{Rules} Proposition~\ref{prop:loc-kron} on the stars $2,3$, then the triangle of Calculation~\ref{calc:ser-triangle} on $(1,v_+,v_-)$:
+\begin{gather*}
+y^{\rm red}_{1v_+}=x_5\lambda_1-x_6\lambda_{v_+},\quad y^{\rm red}_{1v_-}=(1-x_5)\lambda_1+x_6\lambda_{v_+},\quad y^{\rm red}_{v_+v_-}=x_5\lambda_1+(1-x_6)\lambda_{v_+},\\
+\begin{aligned}
+y_{12}&=x_1y^{\rm red}_{1v_+}+x_2y^{\rm red}_{1v_-}, & y_{13}&=(1-x_1)y^{\rm red}_{1v_+}+(1-x_2)y^{\rm red}_{1v_-}, & y_{v_+v_-}&=(1-x_3-x_4)\,y^{\rm red}_{v_+v_-},\\
+y_{2v_+}&=x_1y^{\rm red}_{1v_+}-x_3y^{\rm red}_{v_+v_-}, & y_{2v_-}&=x_2y^{\rm red}_{1v_-}+x_3y^{\rm red}_{v_+v_-},\\
+y_{3v_+}&=(1-x_1)y^{\rm red}_{1v_+}-x_4y^{\rm red}_{v_+v_-}, & y_{3v_-}&=(1-x_2)y^{\rm red}_{1v_-}+x_4y^{\rm red}_{v_+v_-},
+\end{aligned}\\
+\Omega_\Gamma=\langle\lambda_1,\lambda_{v_+}\rangle^3(x_1-x_2)(1-x_3-x_4)\,x_5(1-x_5-x_6)\,d^6x,\\ (x_1,x_2)\in(0,1)^2,\qquad (x_3,x_4),(x_5,x_6)\in\Delta^2 .
+\end{gather*}
+\step{3}{Integral} Terms free of $x_1,x_2$ vanish:
+\begin{equation*}
+\int_{(0,1)^2}(x_1-x_2)=0,\quad \int_{(0,1)^2}x_1(x_1-x_2)=\frac1{12}=-\int_{(0,1)^2}x_2(x_1-x_2),\quad \int_{\Delta^2}(1-x_3-x_4)=\frac16,
+\end{equation*}
+\begin{equation*} \int_{\Delta^2}x_5(1-x_5-x_6)\,y^{\rm red}_{1v_+}=\frac{2\lambda_1-\lambda_{v_+}}{120},\qquad \int_{\Delta^2}x_5(1-x_5-x_6)\,y^{\rm red}_{1v_-}=\frac{3\lambda_1+\lambda_{v_+}}{120}.
+\end{equation*}
+\step{4}{Value} $y_{12}$: $\frac16\big(\frac1{12}\frac{2\lambda_1-\lambda_{v_+}}{120}-\frac1{12}\frac{3\lambda_1+\lambda_{v_+}}{120}\big)=\frac{-\lambda_1-2\lambda_{v_+}}{8640}$; $\mathsf K_e:=8640\,\mathcal K_\Gamma(\lambda;y_e)/\langle\lambda_1,\lambda_{v_+}\rangle^3$:
+\begin{equation}\label{eq:ser-fork}
+\rbox{\mathcal K_\Gamma(\lambda;0)=0,\qquad
+\begin{array}{c|cccc}
+e&12&13&2v_+&2v_-\\
+\mathsf K_e&-\lambda_1-2\lambda_{v_+}&\lambda_1+2\lambda_{v_+}&2\lambda_1-\lambda_{v_+}&-3\lambda_1-\lambda_{v_+}\\\hline
+e&3v_+&3v_-&v_+v_-&\\
+\mathsf K_e&-2\lambda_1+\lambda_{v_+}&3\lambda_1+\lambda_{v_+}&0&
+\end{array}}
+\end{equation}
+\end{calculation}
+\origin{current factor $\Jl$: $\langle\lambda_1,\lambda_{v_+}\rangle^3$; the bare zero is the antisymmetry $x_1\leftrightarrow x_2$, broken by $\Wm$ on the six edges at $2,3$.}
+\replay{full six-variable determinant, seven spinors, ten integrated Kirchhoff identities: \Repo{notes/methods-paper/checks/fork_control.py}.}
+
+\begin{lemma}[Covariance and degree bound]\label{lem:ser-degree}
+$\Gamma_{\rm five}$: edges $(01,13,02,24,05,06,35,36,45,46,56)$, $v_\pm=5,6$, $\lambda_0=\lambda_3=\lambda_4=0$, $\lambda_6=-\lambda_1-\lambda_2-\lambda_5$; $\mathsf Q\in GL_2(\C)$:
+\begin{equation}\label{eq:ser-degree}
+\begin{gathered}
+\mathcal K(\mathsf Q\lambda;0)=(\det\mathsf Q)^5\mathcal K(\lambda;0),\qquad \mathcal K(\mathsf Q\lambda;y_e)=(\det\mathsf Q)^5\,\mathsf Q\,\mathcal K(\lambda;y_e),\\
+\lambda_1=(1,0),\ \lambda_2=(0,1),\ \lambda_5=(\mathsf u,\mathsf v):\quad \mathcal K(\lambda;y_e)=\mathfrak f_e(\mathsf u,\mathsf v)\lambda_1+\mathfrak g_e(\mathsf u,\mathsf v)\lambda_2,\\
+\rbox{\deg\mathfrak f_e,\ \deg\mathfrak g_e\le6,\quad \mathsf v\,\mathfrak f_{e,6}=\mathsf u\,\mathfrak g_{e,6},\quad \mathfrak f_{e,6}=\mathsf u\,\mathfrak h_e,\ \ \mathfrak g_{e,6}=\mathsf v\,\mathfrak h_e,\quad \deg_{\mathsf u,\mathsf v}\mathcal K(\lambda;0)\le5}
+\end{gathered}
+\end{equation}
+$\mathfrak f_{e,6}$: homogeneous part of degree $6$; $\mathfrak f_{e,ij}$: coefficient of $\mathsf u^i\mathsf v^j$; source degrees $10$ (bare) and $11$ (one current).
+\end{lemma}
+\begin{proof}
+$y(\mathsf Q\lambda)=\mathsf Q\,y(\lambda)$; \eqref{eq:loc-area}: $d^2(\mathsf Qy_{c_r})=\det\mathsf Q\,d^2y_{c_r}$ on five chords. Frame $\lambda_1=(1,0)$, $\lambda_2=(s,t)$, $\lambda_5=(0,1)$, $\mathsf Q=\big(\begin{smallmatrix}1&s\\0&t\end{smallmatrix}\big)$, $(\mathsf u,\mathsf v)=(-s/t,1/t)$:
+\begin{gather*}
+\mathcal K(\lambda;y_e)=t^5\Big(\mathfrak f_e+s\,\mathfrak g_e,\ t\,\mathfrak g_e\Big)\Big|_{(-s/t,\,1/t)}\in\Q[s,t]^2,\\
+t^6\mathfrak g_e(-\tfrac st,\tfrac1t)=\sum_jt^{6-j}\mathfrak g_{e,j}(-s,1),\qquad t^5(\mathfrak f_e+s\mathfrak g_e)(-\tfrac st,\tfrac1t)=\sum_jt^{5-j}\big(\mathfrak f_{e,j}+s\,\mathfrak g_{e,j}\big)(-s,1);
+\end{gather*}
+$j>6$: $\mathfrak g_{e,j}=\mathfrak f_{e,j}=0$; $j=6$: $\mathfrak f_{e,6}(\mathsf u,1)=\mathsf u\,\mathfrak g_{e,6}(\mathsf u,1)$, homogenized; $\gcd(\mathsf u,\mathsf v)=1$. Bare: the factor $t^5$ alone. \qedhere
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\node[vx,label=below left:{\small$3$}] (3) at (-3,0) {}; \node[vx,label=below:{\small$1$}] (1) at (-1.5,0) {};
+\node[vx,label={[lab]below right:$0$}] (0) at (0,0) {}; \node[vx,label=below:{\small$2$}] (2) at (1.5,0) {}; \node[vx,label=below right:{\small$4$}] (4) at (3,0) {};
+\node[vx,label=above:{\small$5=v_+$}] (5) at (0,1.9) {}; \node[rt,label=below:{\small$6=v_-$}] (6) at (0,-1.9) {};
+\draw[oe,very thick] (0)--(1); \draw[oe,very thick] (1)--(3); \draw[oe,very thick] (0)--(2); \draw[oe,very thick] (2)--(4);
+\draw[oe] (0)--(5); \draw[oe] (0)--(6);
+\draw[oe] (3)--(5); \draw[oe] (3)--(6); \draw[oe] (4)--(5); \draw[oe] (4)--(6);
+\draw[oe] (5) .. controls (5.2,2.4) and (5.2,-2.4) .. node[lab,right]{$56$}(6);
+\node[font=\scriptsize,align=left,anchor=west] at (-6.6,1.3) {sources $\lambda_1,\lambda_2,\lambda_5$;};
+\node[font=\scriptsize,align=left,anchor=west] at (-6.6,0.9) {$\lambda_0=\lambda_3=\lambda_4=0$;};
+\node[font=\scriptsize,align=left,anchor=west] at (-6.6,0.5) {$\lambda_6=-\lambda_1-\lambda_2-\lambda_5$};
+\end{tikzpicture}
+\caption{The five-loop forest $\Gamma_{\rm five}$ of Lemma~\ref{lem:ser-degree}: chains $3$--$1$--$0$--$2$--$4$ (thick), marked edge $56$.}
+\label{fig:ser-five}
+\end{figure}
+
+\begin{calculation}[Five-loop forest at arbitrary supported sources]\label{calc:ser-five}
+\step{1}{Graph} $\Gamma_{\rm five}$ of Lemma~\ref{lem:ser-degree} (Figure~\ref{fig:ser-five}); $\langle uv\rangle:=\langle\lambda_u,\lambda_v\rangle$.
+\step{2}{Rules} $28$ nodes $\mathsf u,\mathsf v\in\Z_{\ge0}$, $\mathsf u+\mathsf v\le6$, unisolvent; involution $(1\,2)(3\,4)$, $\det\mathsf Q=-1$: $16$ nodes $\mathsf u\le\mathsf v$ suffice. \eqref{eq:ser-degree} at $\mathsf u=\frac{\langle52\rangle}{\langle12\rangle}$, $\mathsf v=\frac{\langle15\rangle}{\langle12\rangle}$:
+\begin{gather*}
+\mathcal K(\lambda;y_e)=\sum_{i+j\le5}\langle12\rangle^{5-i-j}\langle52\rangle^i\langle15\rangle^j\big(\mathfrak f_{e,ij}\lambda_1+\mathfrak g_{e,ij}\lambda_2\big)+\sum_{i+j=5}\langle52\rangle^i\langle15\rangle^j\,\mathfrak h_{e,ij}\lambda_5,\\
+\mathcal K(\lambda;0)=\sum_{i+j\le5}\mathsf c_{ij}\langle12\rangle^{5-i-j}\langle52\rangle^i\langle15\rangle^j .
+\end{gather*}
+\step{3}{Integral} Chains $0$--$1$--$3$, $0$--$2$--$4$: \eqref{eq:ser-chain}; remainder $K_5\setminus34$, dual prism (Theorem~\ref{thm:duality}), tables at $q=7,8$; $28(1+22)=644$ frame dictionaries.
+\step{4}{Value} $\mathsf c_{ji}=-\mathsf c_{ij}$, $\mathsf c_{ii}=\mathsf c_{05}=0$; $16$ bare and $468$ current monomials, $1{,}334$ coefficients in $\Q+\Q\zeta(3)+\Q\zeta(5)$:
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|ccc||c|ccc}
+$(i,j)$&$1$&$\zeta(3)$&$\zeta(5)$&$(i,j)$&$1$&$\zeta(3)$&$\zeta(5)$\\\hline
+$(0,1)$&$\frac{997}{54432000}$&$-\frac{31}{1512000}$&$0$&$(0,4)$&$\frac{1051}{9331200}$&$\frac{451}{1814400}$&$-\frac1{2520}$\\
+$(0,2)$&$\frac{128657}{326592000}$&$\frac{6229}{9072000}$&$-\frac1{840}$&$(1,3)$&$-\frac{83}{326592}$&$-\frac1{2100}$&$\frac1{1260}$\\
+$(0,3)$&$\frac{111691}{108864000}$&$\frac{11693}{4536000}$&$-\frac1{252}$&$(1,4)$&$\frac{1051}{4665600}$&$\frac{451}{907200}$&$-\frac1{1260}$\\
+$(1,2)$&$-\frac{50489}{21772800}$&$-\frac{71}{11200}$&$\frac1{105}$&$(2,3)$&$-\frac{11507}{16329600}$&$-\frac{667}{453600}$&$\frac1{420}$
+\end{tabular}
+\end{center}
+$\lambda_5=0$: $\mathcal K(\lambda;0)=0$ and, edge $01$, $\zeta(3)<\frac54$:
+\begin{equation*}
+\mathcal K(\lambda;y_{01})=\langle12\rangle^5\Big[\Big(\frac{923}{1828915200}-\frac{\zeta(3)}{8467200}\Big)\lambda_1+\Big(\frac{17}{114307200}-\frac{\zeta(3)}{8467200}\Big)\lambda_2\Big],\quad\text{coefficients }>0 ;
+\end{equation*}
+\begin{equation}\label{eq:ser-five}
+\rbox{\begin{gathered}
+\lambda_1=(1,2),\ \lambda_2=(3,-1),\ \lambda_5=(5,3),\ \lambda_6=(-9,-4),\ \lambda_0=\lambda_3=\lambda_4=0:\\
+\mathcal K_{\Gamma_{\rm five}}(\lambda;0)=\frac{3327759589}{46656000}+\frac{50942017}{324000}\,\zeta(3)-\frac{45619}{180}\,\zeta(5)
+\end{gathered}}
+\end{equation}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ at poles $q=7$ (bare) and $8$ (one current): $\zeta(3)$, $\zeta(5)$ of the prism; current factor $\Jl$: the bracket monomials.}
+\replay{$28$ nodes, $11$ spinors, $644$ frame coefficients: \Repo{explore/circuit-general/forest-source-currents/run_checks.py}; value \eqref{eq:ser-five}: \Repo{explore/circuit-general/forest-source-currents/verify.py}.}
+
+\begin{proposition}[Target certificate]\label{prop:ser-cert}
+$U_\square\in\Q_{\ge0}[\mathbf x]$, $U_\square(0)>0$, $\mathbf x\in[0,1]^d$; $\mathsf c_j,\mathsf c_{i,\mathbf a,r}\in\Q$; an identity of rational functions
+\begin{equation}\label{eq:ser-cert}
+\frac{\mathsf p}{U_\square^{\,q}}=\sum_j\mathsf c_j\frac{\mathsf p_j}{U_\square^{\,q_j}}+\sum_{i,\mathbf a,r}\mathsf c_{i,\mathbf a,r}\,\partial_i\Big[\mathbf x_i(1-\mathbf x_i)\frac{\mathbf x^{\mathbf a}}{U_\square^{\,r}}\Big]
+\quad\Longrightarrow\quad
+\int_{[0,1]^d}\frac{\mathsf p}{U_\square^{\,q}}=\sum_j\mathsf c_j\int_{[0,1]^d}\frac{\mathsf p_j}{U_\square^{\,q_j}} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$U_\square\ge U_\square(0)>0$: every term is smooth on the closed cube; Fubini in $\mathbf x_i$:
+\begin{equation*}
+\int_{[0,1]^d}\partial_i\Big[\mathbf x_i(1-\mathbf x_i)\frac{\mathbf x^{\mathbf a}}{U_\square^{\,r}}\Big]d^d\mathbf x=\int\Big[\mathbf x_i(1-\mathbf x_i)\frac{\mathbf x^{\mathbf a}}{U_\square^{\,r}}\Big]_{\mathbf x_i=0}^{\mathbf x_i=1}d^{d-1}\mathbf x=0 .\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{calculation}[Certified banana sector]\label{calc:ser-banana}
+\step{1}{Graph} $\Theta_{111}$, $\alpha=(2,2,2)$, $q=3$; six Hepp sectors, each $\frac{x_1}{(1+x_1+x_1x_2)^3}$ on $[0,1]^2$; $U_\square=1+x_1+x_1x_2$.
+\step{2}{Rules} \eqref{eq:ser-cert} with master $1$ and four primitives:
+\begin{equation*}
+\frac{x_1}{U_\square^3}=\frac1{12}+\frac1{12}\partial_1\Big[\frac{x_1(1-x_1)(1+x_2)}{U_\square}\Big]-\frac14\partial_1\Big[\frac{x_1(1-x_1)}{U_\square^2}\Big]+\frac1{12}\partial_1\Big[\frac{x_1(1-x_1)x_2}{U_\square^2}\Big]+\frac1{12}\partial_2\Big[\frac{x_2(1-x_2)}{U_\square^2}\Big].
+\end{equation*}
+\step{3}{Integral} $\int_0^1\!\int_0^1\frac{x_1\,dx_2\,dx_1}{U_\square^3}=\frac12\int_0^1\Big(\frac1{(1+x_1)^2}-\frac1{(1+2x_1)^2}\Big)dx_1=\frac12\Big(\frac12-\frac13\Big)=\frac1{12}$.
+\step{4}{Value}
+\begin{equation}\label{eq:ser-banana}
+\rbox{I_3\big(\Theta_{111};2,2,2\big)=6\cdot\frac1{12}=\frac12=\frac{\Gamma(1)^3}{\Gamma(3)}=I_3\big(C_3;1,1,1\big)}
+\end{equation}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ at pole $q=3$; agreement with \eqref{eq:dualC3} at $\alpha=(1,1,1)$; the certificate is exact before integration.}
+\replay{$8$ certificates, $82$ primitive faces: \Repo{explore/circuit-general/core-sector-reduction/certify.py}, \Repo{code/tests/test_core_sector_periods.py}.}
+
+\begin{calculation}[Censuses of product forests]\label{calc:ser-census}
+All edges, both entries, $692+2{,}800$ conservation identities; $n\le6$: $1,3,11,46,200,874$; $n=5$ bare: $10$ zero, $107$ in $\Q$, $77$ with $\zeta(3)$, $6$ with $\zeta(5)$:
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrlp{7.6cm}@{}}
+family&graphs&exact entries&committed PASS line\\\hline
+forests, $n\le6$&$1{,}135$&$190{,}326$ coefficients&{\scriptsize\ttfamily Verified 190326 full source-response coefficients on 1135 forests.}\\
+integrated, $n\le4$&$61$&$61$ bare, $1{,}018$ currents&{\scriptsize\ttfamily All 61 bare kernels and 1018 complete first-current entries verified.}\\
+integrated, $n=5$&$200$&$200$ bare, $2{,}200$ spinors&{\scriptsize\ttfamily All 200 printed bare kernels and all 2200 printed original-current spinors agree exactly.}\\\hline
+total, $n\le5$&$261$&$5{,}418$ current entries&
+\end{tabular}
+\end{center}
+\end{calculation}
+\origin{current factor $\Jl$ through \eqref{eq:loc-kron}; Kirchhoff factor $\Uhol$ through the chain and prism periods.}
+\replay{\Repo{explore/circuit-general/all-product-forests/certify_kron.py}, \Repo{explore/circuit-general/all-product-forests/certify_integrals.py}.}
+\replay{\Repo{explore/circuit-general/five-loop-forest-census/run_checks.py}, \Repo{explore/circuit-general/five-loop-forest-census/CHECKS.log}.}

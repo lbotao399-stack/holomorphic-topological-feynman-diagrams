@@ -1,0 +1,132 @@
+\section{Vanishing}\label{sec:vanishing}
+\storyline{Which kernels vanish identically, and why?}{\eqref{eq:square}, \eqref{eq:vanishing}, \eqref{eq:dipole}, \eqref{eq:fixedvanish}}
+
+\begin{lemma}[Graded traces]\label{lem:traces}
+$\mathsf X=M^{-1}dM$ (matrix of one-forms), $\mathsf Y=\mathsf X^2$ (matrix of two-forms):
+\begin{equation}\label{eq:traces}
+\tr\mathsf X^{2j}=0\ \ (j\ge1),\qquad \tr\mathsf Y^j=0\ \ (j\ge1),\qquad \det\mathsf Y=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Moving the first one-form factor of $\tr\mathsf X^{2j}$ across $2j-1$ one-form factors:
+\begin{equation*}
+\tr\mathsf X^{2j}=(-1)^{2j-1}\tr\mathsf X^{2j}=-\tr\mathsf X^{2j}=0 .
+\end{equation*}
+Entries of $\mathsf Y$ commute (even forms); Newton: $k\,e_k=\sum_{i=1}^k(-1)^{i-1}e_{k-i}\tr\mathsf Y^i$, $e_0=1$, gives $e_k=0$ $(k\ge1)$; $\det\mathsf Y=e_n$. \qedhere
+\end{proof}
+
+\begin{theorem}[Square of the topological form]\label{thm:square}
+For every graph with $n\ge1$ loops:
+\begin{equation}\label{eq:square}
+\rbox{\rho_n\wedge\rho_n=0,\qquad \rho_n=0\ \ (n\ \text{odd})}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$\mathcal A^{\mathsf T}=-\mathcal A$ \eqref{eq:cycles}; $n$ odd: $\Pf(\mathcal A)=0$. $n$ even: $\Pf(\mathcal A)^2=\det\mathcal A$ (Axiom~\ref{ax:forms}), $U=\det M$:
+\begin{equation*}
+\rho_n\wedge\rho_n=U^{-1}\det\big(-\tfrac12\,dM\,M^{-1}dM\big)=\big(-\tfrac12\big)^nU^{-1}\det M\,\det\mathsf Y\overset{\eqref{eq:traces}}=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero=\rho_n^{\,T}$.}
+\replay{exact Pfaffians, $n\le6$, ten graph families: \Repo{subject/verification/v3_vanishing.py}.}
+
+\begin{corollary}[Vanishing of local kernels]\label{cor:vanishing}
+$\Gamma\in\mathcal G_{H,T}(n)$, $n\ge1$, all $\lambda$, $\kappa$, $m$:
+\begin{equation}\label{eq:vanishing}
+\rbox{T\ge2:\ \ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=0;\qquad T=1,\ n\ \text{odd}:\ \ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=0}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\eqref{eq:uv}, \eqref{eq:Omega}: $\Omega_\Gamma\ni\Tzero=\rho_n^{\,T}$; \eqref{eq:square}.
+\end{proof}
+\origin{Pfaffian factor $\Tzero$. Proof record: \Repo{explore/circuit-general/period-theorem-audit/README.md}; literature: \cite{BaldufGaiotto} (Theorem 2), \cite{WangWilliams} (Propositions 3.23, 3.26).}
+
+\begin{calculation}[The first topological graph]\label{calc:K4e02}
+$(H,T)=(0,2)$, $\Gamma=K_4-e$, $n=2$; Lemma~\ref{lem:traces} written out:
+\begin{equation}\label{eq:K4e02}
+\begin{gathered}
+\tr\mathsf Y=\sum_{a,b}\mathsf X_{ab}\wedge\mathsf X_{ba}=-\sum_{a,b}\mathsf X_{ba}\wedge\mathsf X_{ab}=-\tr\mathsf Y=0,\qquad
+\det\mathsf Y=\tfrac12\big((\tr\mathsf Y)^2-\tr\mathsf Y^2\big)=0,\\
+\rbox{\Omega_{K_4-e}=\rho_2\wedge\rho_2=0}
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{Pfaffian factor $\Tzero=\rho_2^{\,2}$.}
+
+\begin{lemma}[Pfaffian against one column]\label{lem:column}
+$M$ a smooth family of positive definite symmetric $n\times n$ matrices, $n$ even, $\mathcal A=-\tfrac12\,dM\,M^{-1}\wedge dM$, $\mathbf w=M^{-1}\mathbf e_c$:
+\begin{equation}\label{eq:column}
+\rbox{\Pf(\mathcal A)\wedge\textstyle\bigwedge_{r\ne c}(dM\,\mathbf w)_r=0}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{Wick} $\xi\sim N(0,M^{-1})$, $\mathbb E[(dM\xi)_r\wedge(dM\xi)_s]=(dM\,M^{-1}\wedge dM)_{rs}$:
+\begin{equation*}
+\Pf(\mathcal A)=\big(-\tfrac12\big)^{n/2}\,\mathbb E\Big[\textstyle\bigwedge_r(dM\xi)_r\Big].
+\end{equation*}
+\step{2}{Regression} $s=\xi_c/\mathbf w_c$, $\xi^\perp=\xi-s\,\mathbf w$: $\xi^\perp_c=0$, $\mathbb E[\xi^\perp s]=\mathbf w-\mathbf w=0$; $\xi^\perp=(\xi',0)$.
+\step{3}{Blocks} $M=\begin{pmatrix}M'&\mathbf m\\\mathbf m^{\mathsf T}&\mathsf k\end{pmatrix}$, $\mathbf v=M'^{-1}\mathbf m$, $M\mathbf w=\mathbf e_c$:
+\begin{equation*}
+\begin{gathered}
+\mathbf w=\mathbf w_c\begin{pmatrix}-\mathbf v\\1\end{pmatrix},\qquad (dM\,\mathbf w)_r=\mathbf w_c\big(d\mathbf m-dM'\mathbf v\big)_r=\mathbf w_c\big(M'd\mathbf v\big)_r\ \ (r\ne c),\\
+\textstyle\bigwedge_{r\ne c}(dM\,\mathbf w)_r=\pm \mathbf w_c^{\,n-1}\det M'\bigwedge_kd\mathbf v_k .
+\end{gathered}
+\end{equation*}
+\step{4}{Expansion} $s\,(dM\mathbf w)_r\in\operatorname{span}(d\mathbf v_k)$ $(r\ne c)$; $\mathbb E[s\,f(\xi^\perp)]=\mathbb E[s]\,\mathbb E[f(\xi^\perp)]=0$:
+\begin{gather*}
+\mathbb E\Big[\textstyle\bigwedge_r(dM\xi)_r\Big]\wedge\bigwedge_kd\mathbf v_k=\mathbb E\Big[\bigwedge_r(dM\xi^\perp)_r\Big]\wedge\bigwedge_kd\mathbf v_k,\\
+(dM\xi^\perp)_c=d\mathbf m^{\mathsf T}\xi'=\mathbf v^{\mathsf T}dM'\xi'+d\mathbf v^{\mathsf T}M'\xi',\\
+\textstyle\bigwedge_r(dM\xi^\perp)_r\wedge\bigwedge_kd\mathbf v_k=\pm\bigwedge_{r\ne c}(dM'\xi')_r\wedge\sum_{r'\ne c}\mathbf v_{r'}(dM'\xi')_{r'}\wedge\bigwedge_kd\mathbf v_k=0 .\qedhere
+\end{gather*}
+\end{proof}
+\replay{exact, $n=2,4,6$, $30$ columns: \Repo{subject/foundations/checks/pfaffian_column.py}.}
+
+\begin{theorem}[Edge dipole]\label{thm:dipole}
+$T=1$, $\kappa=0$, $H\ge1$, $n$ even; $e_0=(a\to b)\in I$ not a bridge; $\lambda^1_a=-\lambda^1_b$, $\lambda^1_v=0$ $(v\ne a,b)$; $\lambda^i$ $(i\ge2)$ arbitrary:
+\begin{equation}\label{eq:dipole}
+\rbox{\Omega_\Gamma=0\quad\text{on }\R^I_{>0}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Tree $\not\ni e_0$: $C_{c_0e_0}=1$, $C_{re_0}=0$ $(r\ne c_0)$; \eqref{eq:network}: $y^1=\lambda^1_a\,j$, $B^{\mathsf T}j=\mathbf e_a-\mathbf e_b$, $Ct\,j=0$:
+\begin{gather*}
+j=\chi_{e_0}+C^{\mathsf T}\ell,\qquad Ct\chi_{e_0}+M\ell=0\ \Rightarrow\ \ell=-t_0M^{-1}\mathbf e_{c_0},\\
+\psi^1_r=\lambda^1_a\big(\delta_{rc_0}dt_0+(dM\ell)_r\big)=\lambda^1_a\big(\delta_{rc_0}dt_0-t_0\,(dM\,M^{-1}\mathbf e_{c_0})_r\big),\\
+\Omega_\Gamma=U^{-H-\frac12}\Pf(\mathcal A)\wedge\textstyle\prod_{i,r}\psi^i_r=\pm U^{-H-\frac12}\big(-\lambda^1_at_0\big)^{n-1}\,\Pf(\mathcal A)\wedge\bigwedge_{r\ne c_0}(dM\,M^{-1}\mathbf e_{c_0})_r\wedge\cdots\overset{\eqref{eq:column}}=0 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero$ against the current factor $\Jl$ of a dipole source (Figure~\ref{fig:dipole}).}
+\replay{$1121/1121$ placements, $H\le3$, $n\le6$: \Repo{subject/foundations/checks/edge_dipole.py}, \Repo{subject/verification/v3_vanishing.py}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\node[vx] (a) at (0,0) {}; \node[vx] (b) at (2,0) {};
+\node[vx] (c) at (1,1.3) {}; \node[vx] (d) at (1,-1.3) {}; \node[rt] (r) at (3.4,0) {};
+\draw[oe,very thick,red!70!black] (a)--node[lab,above]{$e_0$}(b);
+\draw[ed] (a)--(c)--(b); \draw[ed] (a)--(d)--(b); \draw[ed] (c)--(r); \draw[ed] (d)--(r); \draw[ed] (c) to[bend left=20] (r);
+\node[font=\small,left] at (a.west) {$+\lambda^1$};
+\node[font=\small,below] at (b.south) {$-\lambda^1$};
+\node[font=\small,align=left,anchor=west] at (4.0,0) {$y^1=\lambda^1_a(\chi_{e_0}-t_0C^{\mathsf T}M^{-1}\mathbf e_{c_0})$:\\ $n-1$ rows of $\psi^1$ lie on one column of $dM\,M^{-1}$};
+\end{tikzpicture}
+\caption{Edge dipole of Theorem~\ref{thm:dipole}: the first holomorphic source sits on the two ends of a non-bridge edge.}
+\label{fig:dipole}
+\end{figure}
+
+\begin{corollary}[Vanishing with fixed vertices]\label{cor:fixedvanish}
+Data of Theorem~\ref{thm:fixed}; $\mathcal D_0$: real directions $a$ with $X^a_f=0$, $\kappa^a=0$; holomorphic data and $t\in\R^I_{>0}$ arbitrary:
+\begin{equation}\label{eq:fixedvanish}
+\rbox{\exists\,a\in\mathcal D_0:\ n_a\ \text{odd},\quad\text{or}\quad \exists\,a\ne a'\in\mathcal D_0:\ V^a_f=V^{a'}_f\quad\Longrightarrow\quad \text{\eqref{eq:fixed}}=0}
+\end{equation}
+\end{corollary}
+\begin{proof}
+$a\in\mathcal D_0$: $\mathsf j_a=0$, $X^a_f=0$, $dX^a_f=0$; \eqref{eq:fixedprop}, \eqref{eq:isserlis}, $\mathcal A^{a\mathsf T}=-\mathcal A^a$:
+\begin{equation*}
+\bar J^a=0,\qquad \bar\psi^a_r=0,\qquad \mathsf G_a=\Pf(\mathcal A^a),\qquad n_a\ \text{odd}:\ \mathsf G_a=0 .
+\end{equation*}
+$V^a_f=V^{a'}_f$: $B^a_b=B^{a'}_b$, $C^{a'}=\mathsf gC^a$, $\mathcal A^{a'}=\mathsf g\mathcal A^a\mathsf g^{\mathsf T}$; Lemma~\ref{lem:traces} with $\mathsf X=M_a^{-1}dM_a$:
+\begin{equation*}
+\mathsf G_a\wedge\mathsf G_{a'}=\det\mathsf g\,\Pf(\mathcal A^a)^2=\det\mathsf g\,\det\big(-\tfrac12M_a\mathsf Y\big)=\det\mathsf g\,\big(-\tfrac12\big)^{n_a}U_a\det\mathsf Y=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor of the fixed-vertex directions; a line along a holomorphic direction at $(H,T)=(1,2)$ has $V^1_f=V^2_f$: every diagram vanishes at $\kappa=0$.}
+\replay{direct fiber integration, $300/300$ and $701/701$, nonzero controls at $\kappa^a\ne\kappa^{a'}$: \Repo{subject/foundations/checks/fixed_vanishing.py}.}

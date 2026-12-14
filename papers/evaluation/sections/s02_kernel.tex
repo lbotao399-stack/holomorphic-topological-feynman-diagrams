@@ -1,0 +1,114 @@
+\section{The kernel and its four factors}\label{sec:kernel}
+\storyline{What is the integral attached to a graph, and where does each factor come from?}{\eqref{eq:origin}}
+
+\begin{definition}[Network]\label{def:network}
+Edge times $t=\operatorname{diag}(t_e)$, $t_e>0$; Laplacian, holomorphic and topological currents:
+\begin{equation}\label{eq:network}
+\Lambda=B^{\mathsf T}t^{-1}B,\qquad
+y=t^{-1}B\Lambda^{-1}\lambda,\qquad \bar w=t^{-1}B\Lambda^{-1}\kappa,\qquad B^{\mathsf T}y=\lambda,\qquad B^{\mathsf T}\bar w=\kappa .
+\end{equation}
+$t_e$: resistance; $y_e\in\C^H$: current with injected currents $\lambda_v$; $\tfrac12\bar X=\Lambda^{-1}\lambda$: node potentials.
+\end{definition}
+
+\begin{definition}[Cycle data]\label{def:cycles}
+$C\in\Z^{n\times I}$, rows a $\Z$-basis of $\ker B^{\mathsf T}$ with $\det\binom{B^{\mathsf T}}{C}>0$:
+\begin{equation}\label{eq:cycles}
+\begin{gathered}
+CB=0,\qquad M=CtC^{\mathsf T},\qquad U=\det M,\\
+\mathcal A=-\tfrac12\,dM\,M^{-1}\wedge dM,\qquad P_\kappa=\sum_et_e|\bar w_e|^2=\tr\big(\kappa^{\mathsf T}\Lambda^{-1}\kappa\big).
+\end{gathered}
+\end{equation}
+$U$: Kirchhoff polynomial; $\mathcal A$: curvature form, an antisymmetric $n\times n$ matrix of $2$-forms.
+\end{definition}
+
+\begin{axiom}[Matrix-tree theorem; imported]\label{ax:kirchhoff}
+$\mathcal T(\Gamma)$: spanning trees of $\Gamma$; Cauchy--Binet for unimodular $C$:
+\begin{equation}\label{eq:kirchhoff}
+U=\sum_{\mathcal T\in\mathcal T(\Gamma)}\prod_{e\notin\mathcal T}t_e,\qquad
+\det\Lambda=\sum_{\mathcal T\in\mathcal T(\Gamma)}\prod_{e\in\mathcal T}t_e^{-1},\qquad U=\Big(\prod_et_e\Big)\det\Lambda .
+\end{equation}
+\end{axiom}
+
+\begin{definition}[Current forms]\label{def:forms}
+\begin{equation}\label{eq:forms}
+\psi^i_r=\sum_eC_{re}\,y^i_e\,dt_e,\qquad \bar\psi^\mu_r=\sum_eC_{re}\,\bar w^\mu_e\,dt_e,\qquad
+\rho_n=U^{-1/2}\Pf(\mathcal A),\qquad i\le H,\ \ \mu\le T,\ \ r\le n .
+\end{equation}
+$\rho_n$: topological form ($\rho_n=0$ for $n$ odd, $\Pf$ of an odd matrix).
+\end{definition}
+
+\begin{definition}[The four factors]\label{def:factors}
+Gaussian moment $\mathsf G^\mu=\big\langle\prod_{r=1}^n(\mathrm i\bar\psi^\mu_r+\delta\psi_r)\big\rangle$, covariance $\langle\delta\psi_r\,\delta\psi_{r'}\rangle=\mathcal A_{rr'}$ (Axiom~\ref{ax:isserlis}):
+\begin{equation}\label{eq:factors}
+\begin{aligned}
+&\Wm=\prod_{e,i}(y^i_e)^{m_{e,i}}&&\text{word factor of the derivative insertions }m,\\
+&\Uhol=U^{-H}&&\text{Kirchhoff factor of the holomorphic Gaussian},\\
+&\Ttop=e^{-P_\kappa}\,U^{-T/2}\textstyle\prod_{\mu=1}^T\mathsf G^\mu&&\text{Pfaffian factor of the topological directions},\\
+&\Jl=\textstyle\prod_{i=1}^H\prod_{r=1}^n\psi^i_r&&\text{current factor of the sources }\lambda .
+\end{aligned}
+\end{equation}
+At $\kappa=0$: $\mathsf G^\mu=\Pf(\mathcal A)$ \eqref{eq:isserlis}, $\Tzero=\rho_n^{\,T}$.
+\end{definition}
+
+\begin{definition}[Kernel]\label{def:kernel}
+Factor order: $\mathsf G^1,\dots,\mathsf G^T$, then $i=1,\dots,H$ (outer), $r=1,\dots,n$ (inner):
+\begin{align}
+\Omega^\kappa_\Gamma&=\Uhol\;\Ttop\wedge\Jl,\qquad \Omega_\Gamma:=\Omega^0_\Gamma=U^{-H}\rho_n^{\,T}\wedge\textstyle\prod_{i,r}\psi^i_r,\label{eq:Omega}\\
+\mathcal K_\Gamma(\lambda;z)&=\int_{\RP}e^{-\sum_ey_e\cdot z_e}\,\Omega_\Gamma,\qquad
+\mathcal K_\Gamma(\lambda;m)=\prod_{e,i}\Big(-\frac{\partial}{\partial z^i_e}\Big)^{m_{e,i}}\mathcal K_\Gamma(\lambda;z)\Big|_{z=0}=\int_{\RP}\Wm\,\Omega_\Gamma .\label{eq:kernel}
+\end{align}
+\end{definition}
+
+\begin{definition}[Heat boundary and cutoff kernel]\label{def:boundary}
+$0<\varepsilon<L\le\infty$; face $\{t_e=\varepsilon\}$ oriented by $(-1)^e\bigwedge_{f\neq e}dt_f$, edges numbered $0,\dots,N-1$:
+\begin{equation}\label{eq:boundary}
+\partial_{\rm UV}[\varepsilon,L]=\{t\in[\varepsilon,L]^I:\ \min_et_e=\varepsilon\},\qquad
+\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=\int_{\partial_{\rm UV}[\varepsilon,L]}\Wm\,\Omega^\kappa_\Gamma .
+\end{equation}
+\end{definition}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.1]
+\node[vx,label=left:{\small$\lambda_0$}] (a) at (0,0) {};
+\node[vx,label=above:{\small$\lambda_1$}] (b) at (1.8,0.8) {};
+\node[rt,label=right:{\small$v_*$}] (c) at (3.6,0) {};
+\draw[oe] (a)--node[lab,above left]{$t_0,\,y_0$}(b); \draw[oe] (b)--node[lab,above right]{$t_1,\,y_1$}(c);
+\draw[oe] (a)--node[lab,below]{$t_2,\,y_2$}(c);
+\node[lab] at (1.8,-0.75) {$B^{\mathsf T}y=\lambda,\ \ \textstyle\sum_et_ey_e\,C_{re}=0$};
+\begin{scope}[xshift=6.4cm,yshift=-1cm]
+\draw[->] (0,0)--(2.6,0) node[right]{\small$t_0$}; \draw[->] (0,0)--(0,2.2) node[above]{\small$t_1$};
+\draw[dotted] (0.4,0)--(0.4,2.0); \draw[dotted] (0,0.4)--(2.4,0.4);
+\draw[dotted] (2.2,0)--(2.2,2.0); \draw[dotted] (0,1.8)--(2.4,1.8);
+\draw[very thick] (0.4,1.8)--(0.4,0.4)--(2.2,0.4);
+\node[lab,below] at (0.4,0) {$\varepsilon$}; \node[lab,below] at (2.2,0) {$L$};
+\node[lab,left] at (0,0.4) {$\varepsilon$}; \node[lab,left] at (0,1.8) {$L$};
+\node[lab] at (1.5,1.1) {$[\varepsilon,L]^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a network with times $t_e$ and currents $y_e$ (Definition~\ref{def:network}). Right: $\partial_{\rm UV}[\varepsilon,L]$ for $N=2$, thick (Definition~\ref{def:boundary}).}
+\label{fig:network}
+\end{figure}
+
+\begin{definition}[Admissible graphs]\label{def:admissible}
+\begin{equation}\label{eq:admissible}
+\mathcal G_{H,T}(n)=\Big\{\Gamma:\ (D-1)|I|=D|V|-D-1,\ \ (D-1)|I_S|\le D|V_S|-D-1\ \ \forall S\subset\Gamma\ \text{induced},\ I_S\neq\varnothing\Big\}.
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Cycle basis and relabelling]\label{prop:signs}
+$C'=\mathsf aC$, $\mathsf a\in GL_n(\Z)$; $k$ edges reversed with $z_e\to-z_e$; edges permuted by $\pi$; vertices relabelled by $\pi'$:
+\begin{equation}\label{eq:signs}
+\Omega_\Gamma[C']=(\det\mathsf a)^{D}\,\Omega_\Gamma[C],\qquad
+\mathcal K_\Gamma\mapsto(-1)^{Dk}\mathcal K_\Gamma,\qquad \mathcal K_\Gamma\mapsto\operatorname{sgn}(\pi)^{D+1}\mathcal K_\Gamma,\qquad \mathcal K_\Gamma\mapsto\operatorname{sgn}(\pi')^{D}\mathcal K_\Gamma .
+\end{equation}
+$\det\binom{B^{\mathsf T}}{C}>0$ fixes $\det\mathsf a=1$: $\mathcal K_\Gamma$ is independent of the cycle basis.
+\end{proposition}
+\begin{proof}
+$\psi'=\mathsf a\psi$, $M'=\mathsf aM\mathsf a^{\mathsf T}$, $\mathcal A'=\mathsf a\mathcal A\mathsf a^{\mathsf T}$:
+\begin{equation*}
+\textstyle\prod_r\psi'^i_r=\det\mathsf a\prod_r\psi^i_r,\qquad \Pf(\mathcal A')=\det\mathsf a\Pf(\mathcal A),\qquad U'=(\det\mathsf a)^2U=U,\qquad \Omega'=(\det\mathsf a)^{H+T}\Omega .
+\end{equation*}
+Reversal: $C_{re}y_e$, $M$ unchanged, $\det\binom{B^{\mathsf T}}{C}\to(-1)^k$, compensated by $\mathsf a$ with $\det\mathsf a=(-1)^k$. Edge order: $\iota_E\bigwedge dt_e\to\operatorname{sgn}\pi$ and $\det\binom{B^{\mathsf T}}{C}\to\operatorname{sgn}\pi$. Vertex labels: rows of $B^{\mathsf T}$ permuted. \qedhere
+\end{proof}
+\origin{all four factors: $\Jl$ and $\Tzero$ carry $\det\mathsf a$ per direction.}
+\replay{\Repo{code/tests/test_engine.py} (\texttt{test\_tree\_independence}, \texttt{test\_sign\_rules}).}

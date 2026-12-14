@@ -1,0 +1,59 @@
+\section*{Map}\addcontentsline{toc}{section}{Map}\label{sec:map}
+Graph $\Gamma$ on $X=\C^H\times\R^T$, sources $\lambda$, derivative insertions $m$; the kernel is one projective integral of four factors:
+\begin{equation}\label{eq:origin}
+\rbox{\mathcal K_\Gamma(\lambda;m)=\int_{\RP}\Wm\;\Uhol\;\Tzero\wedge\Jl}
+\end{equation}
+\begin{equation*}
+\begin{gathered}
+\Gamma=(V,I),\ \ N=|I|,\ \ n=N-|V|+1;\qquad \lambda_v\in\C^H,\ \ \textstyle\sum_v\lambda_v=0;\qquad m_{e,i}\in\Z_{\ge0};\\
+t=(t_e)\in\RP=\R^I_{>0}/\R_{>0};\qquad B:\ \text{incidence matrix},\quad \Lambda=B^{\mathsf T}t^{-1}B,\quad y=t^{-1}B\Lambda^{-1}\lambda;\\
+C:\ \text{cycle matrix},\quad M=CtC^{\mathsf T},\quad U=\det M,\quad \mathcal A=-\tfrac12\,dM\,M^{-1}\wedge dM .
+\end{gathered}
+\end{equation*}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lllll@{}}
+term&expression&name&source object&effect\\\hline
+$\Wm$&$\prod_{e,i}(y^i_e)^{m_{e,i}}$&word factor&insertions $m$&pole order $+|m|$\\
+$\Uhol$&$U^{-H}$&Kirchhoff factor&holomorphic Gaussian&periods, $\zeta$-values\\
+$\Tzero$&$\rho_n^{\,T}$, $\rho_n=U^{-1/2}\Pf(\mathcal A)$&Pfaffian factor&topological Gaussian&vanishing, powers of $\pi$\\
+$\Jl$&$\prod_{i,r}\psi^i_r$, $\psi^i_r=\sum_eC_{re}y^i_edt_e$&current factor&sources $\lambda$, currents $y$&source polynomials
+\end{tabular}
+\end{center}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small,
+  ob/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,minimum width=3.3cm,minimum height=1.0cm,fill=black!4},
+  eb/.style={draw,rounded corners=2pt,align=left,inner sep=3pt,text width=6.9cm,minimum height=1.0cm}]
+\node[ob] (W) at (0,3.6) {$\Wm$ word factor};
+\node[ob] (U) at (0,2.2) {$\Uhol$ Kirchhoff factor};
+\node[ob] (T) at (0,0.8) {$\Tzero$ Pfaffian factor};
+\node[ob] (J) at (0,-0.6) {$\Jl$ current factor};
+\node[draw,thick,red!70!black,align=center,inner sep=4pt] (K) at (4.1,1.5) {$\mathcal K_\Gamma(\lambda;m)$\\ \eqref{eq:origin}};
+\node[eb] (e1) at (10.2,4.3) {raised pole order, current moments, rational series: \S\ref{sec:series}, \S\ref{sec:periods}};
+\node[eb] (e2) at (10.2,3.0) {periods, $\zeta(3),\zeta(5),\dots$; locality, moves, duality: \S\ref{sec:locality}, \S\ref{sec:moves}, \S\ref{sec:periods}, \S\ref{sec:values}};
+\node[eb] (e3) at (10.2,1.7) {vanishing at $T\ge2$ and at $T=1$, $n$ odd; $\pi$ from half-integer poles: \S\ref{sec:vanishing}, \S\ref{sec:periods}, \S\ref{sec:values}};
+\node[eb] (e4) at (10.2,0.4) {position-space and loop-current forms, source polynomials: \S\ref{sec:representation}, \S\ref{sec:moves}, \S\ref{sec:values}};
+\node[eb] (e5) at (10.2,-0.9) {supercharges, anomalies, selection; evaluator and atlas: \S\ref{sec:physics}, \S\ref{sec:evaluator}};
+\foreach \a in {W,U,T,J} \draw[ar] (\a.east)--(K.west);
+\draw[ar] (K.east)--(e1.west); \draw[ar] (K.east)--(e2.west); \draw[ar] (K.east)--(e3.west); \draw[ar] (K.east)--(e4.west); \draw[ar] (K.east)--(e5.west);
+\end{tikzpicture}
+\caption{Origins to effects: the four factors of \eqref{eq:origin} and the sections where each effect is proved or computed.}
+\label{fig:map}
+\end{figure}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\S&question&answer\\\hline
+\ref{sec:axioms}--\ref{sec:kernel}&data of a diagram and its integral&Axioms~\ref{ax:spacetime}--\ref{ax:propagator}, \eqref{eq:kernel}\\
+\ref{sec:counting}&which graphs can give a nonzero kernel&\eqref{eq:count}, \eqref{eq:smallgraphs}\\
+\ref{sec:representation}&position-space graph integral at every topological momentum&\eqref{eq:fixed}, \eqref{eq:bdry}, \eqref{eq:loop}, \eqref{eq:uv}\\
+\ref{sec:vanishing}&which kernels vanish identically&\eqref{eq:square}, \eqref{eq:vanishing}, \eqref{eq:dipole}\\
+\ref{sec:locality}&what survives elimination of a subnetwork&\eqref{eq:locality}, \eqref{eq:loc-twoterminal}, \eqref{eq:dressed}\\
+\ref{sec:moves}&which moves shrink a graph and keep every source&\eqref{eq:chain}, \eqref{eq:spmove}, \eqref{eq:duality}\\
+\ref{sec:series}&exact current moments of product forests&\eqref{eq:ser-series}, \eqref{eq:ser-five}\\
+\ref{sec:periods}&which numbers a kernel can take&\eqref{eq:per-expansion}, \eqref{eq:sp}, \eqref{eq:wheels}, \eqref{eq:ring}\\
+\ref{sec:values}&which numbers the kernels take on explicit graphs&\eqref{eq:val-banana}, \eqref{eq:val-theta}, \eqref{eq:val-fields}\\
+\ref{sec:physics}&supercharges and anomalies from the kernels&\eqref{eq:phy-bv}, \eqref{eq:selection}, \eqref{eq:phy-assembly}\\
+\ref{sec:evaluator}&evaluation, storage and independent checks&\eqref{eq:ev-dispatch}, \eqref{eq:ev-atlas}, \eqref{eq:ev-independent}\\
+\ref{sec:results}&results with their origins&Table~\ref{tab:results}
+\end{tabular}
+\end{center}

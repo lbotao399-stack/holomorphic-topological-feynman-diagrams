@@ -1,0 +1,58 @@
+\section{Results}\label{sec:results}
+\storyline{Which statements does the paper establish, on which scope, and from which factor of \eqref{eq:origin}?}{Table~\ref{tab:results}}
+{\small\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}p{0.19\linewidth}p{0.35\linewidth}p{0.15\linewidth}p{0.1\linewidth}r@{}}
+\caption{Results; origin: factor of \eqref{eq:origin}; block: proof, calculation or import.}\label{tab:results}\\
+result&statement&scope&origin&block\\\hline\endfirsthead
+result&statement&scope&origin&block\\\hline\endhead
+cycle-basis independence&$\Omega_\Gamma[\mathsf aC]=(\det\mathsf a)^D\Omega_\Gamma[C]$&all graphs&$\Jl$, $\Tzero$&\ref{prop:signs}\\
+global count&$\mathcal K_\Gamma\not\equiv0\Rightarrow N=Dn+1$&all $(H,T)$&all four&\ref{prop:count}\\
+loop orders one, two&$\mathcal G_{H,T}(1)=\{C_{D+1}\}$, $\mathcal G_{H,T}(2)=\{\Theta_{abc}\}$&all $D$&all four&\ref{prop:small}\\
+census&$17{,}236$ admissible graphs&$D\le6$, table&all four&\ref{calc:census}\\
+fixed vertices&\eqref{eq:fixed}&$t$ fixed, all $(H,T)$&$\Uhol$, $\Ttop$, $\Jl$&\ref{thm:fixed}\\
+boundary vertices&\eqref{eq:bdry}: image sum over $\mathcal S_{\rm adm}$&real boundary directions&$\Ttop$&\ref{thm:bdry}\\
+loop currents&$\Uhol\,\Jl=\epsilon(n,H)\bigwedge_rd^H\ell_r$&all graphs&$\Uhol$, $\Jl$&\ref{lem:loop}\\
+ultraviolet limit&$\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma=\mathcal K_\Gamma$&every $\kappa$, $T\ge0$&$\Ttop\to\Tzero$&\ref{thm:uv}\\
+square of $\rho_n$&$\rho_n\wedge\rho_n=0$, $\rho_{2k+1}=0$&$n\ge1$&$\Tzero$&\ref{thm:square}\\
+vanishing&$\mathcal K_\Gamma=0$&$T\ge2$; $T=1$, $n$ odd&$\Tzero$&\ref{cor:vanishing}\\
+edge dipole&$\Omega_\Gamma=0$&$T=1$, dipole source&$\Tzero$, $\Jl$&\ref{thm:dipole}\\
+fixed-vertex vanishing&\eqref{eq:fixed}$\,=0$&$n_a$ odd or $V^a_f=V^{a'}_f$&$\Ttop$&\ref{cor:fixedvanish}\\
+locality&elimination keeps every coefficient of $\Omega^\kappa_\Gamma$&all $(H,T)$, $\kappa$, $m$&all four&\ref{thm:locality}\\
+current area&$\Omega_\Gamma=(-1)^{\binom n2}\bigwedge_rd^2y_{c_r}$&$(H,T)=(2,0)$&$\Uhol$, $\Jl$&\ref{cor:loc-area}\\
+two-terminal elimination&\eqref{eq:loc-twoterminal}&two-terminal $S$&$\Uhol$, $\Jl$&\ref{cor:loc-twoterminal}\\
+dressed edge&\eqref{eq:dressed}&scalar periods&$\Uhol$&\ref{prop:dressed}\\
+tight chains&$\sum_ia_i=D(\nu-1)+1$&admissible graphs&all four&\ref{prop:chain}\\
+series--parallel move&\eqref{eq:spmove}&all sources&$\Jl$&\ref{prop:spmove}\\
+series--parallel kernels&$\Q[\lambda]$ at $T=0$, $\sum_k\Q[\lambda]\pi^k$ at $T=1$&series--parallel&$\Uhol$, $\Tzero$&\ref{cor:simplex}\\
+sourced ear&\eqref{eq:ear}&$(H,T)=(2,0)$&$\Jl$&\ref{prop:ear}\\
+planar duality&$I_q(G^*;\alpha)=I_q(G;q-\alpha\circ\pi)$&planar, $2$-connected&$\Uhol$&\ref{thm:duality}\\
+fully sourced graphs&reducible $\iff$ series--parallel&$\lambda_v\ne0$ generic&$\Jl$&\ref{prop:sourced-sp}\\
+rational series&\eqref{eq:ser-series}, finite tail \eqref{eq:ser-tail}&product forests&$\Uhol$, $\Jl$, $\Wm$&\ref{thm:ser-series}\\
+five-loop forest&\eqref{eq:ser-five}: $\Q+\Q\zeta(3)+\Q\zeta(5)$&stated sources&$\Uhol$, $\Jl$&\ref{calc:ser-five}\\
+period expansion&$[\lambda^\beta]\mathcal K_\Gamma\in\mathcal P_{q_\Gamma}(\Gamma)$, $q_\Gamma=(n+1)(H+\frac T2)+|m|$&$T\le1$, all $\Gamma$&$\Uhol$; $\Wm$, $\Jl$, $\Tzero$&\ref{thm:per-expansion}\\
+dimension shift&$\mathcal P_q(G)\subseteq\mathcal P_{q+1}(G)$&$q\in\frac12\Z_{>0}$&$\Uhol$&\ref{prop:shift}\\
+finite span&$\dim_\Q\mathcal P_\infty(G)<\infty$, $\mathcal P_q=\mathcal P_\infty$ for $q\ge q_*$&every $G$; motive imported&$\Uhol$&\ref{thm:finite}\\
+series--parallel periods&$I_q\in\Q_{>0}$; $I_q\in\Q_{>0}\pi^{\varpi(G)}$ at $q\in\frac12+\Z$&series--parallel $G$&$\Uhol$, $\Tzero$&\ref{thm:sp}\\
+series--parallel kernels&$\Q[\lambda]$ $(T=0)$, $\pi^{\varpi(\Gamma)}\Q[\lambda]$ $(T=1)$&$T\le1$, all $n$&$\Uhol$, $\Tzero$, $\Jl$&\ref{cor:spkernel}\\
+wheels&$\mathcal P_q(W_n)=\Q+\sum_{j=2}^{n-1}\Q\zeta(2j-1)$&$q\ge3$; $q=2$: $\Q\zeta(2n-3)$&$\Uhol$&\ref{thm:wheels}\\
+half-integer wheels&$\mathcal P_q(W_n)\subseteq\pi^{n/2}(\Q+\dots+\Q\pi^{n-2})$&equality $q\ge n-\frac12$&$\Tzero$&\ref{thm:half}\\
+three loops&\eqref{eq:lowloop}: $\Q[\lambda]$, $(\Q+\Q\zeta(3))[\lambda]$; $T=1$: $0$, $\pi\Q[\lambda]$, $0$&$n\le3$, $T\le1$&$\Uhol$, $\Tzero$, $\Jl$&\ref{cor:lowloop}\\
+three constants&$\mathcal P_q(G)\subseteq\Q+\Q\zeta(3)+\Q\zeta(5)$&four cores; Axiom~\ref{ax:per-three}&$\Uhol$&\ref{thm:three}\\
+four loops&\eqref{eq:fourloop}, cores $C_2,K_4,W_4$, prism, $K_{3,3}$&$T=0$; prism, $K_{3,3}$ conditional&$\Uhol$, $\Jl$&\ref{cor:fourloop}\\
+value ring&$R_{H,T,n}$, \eqref{eq:ring}&rows of \eqref{eq:ring}&all four&\ref{calc:ring}\\
+banana&$\mathcal K_{\mathrm{Ban}_{n+1}}=\lambda_0^{\,n}/n!$&$(H,T)=(1,0)$&$\Jl$, $\Uhol$&\ref{calc:banana}\\
+theta at $T=1$&$\mathcal K_{\Theta_{111}}=\pi$; closed form \eqref{eq:val-thetaH}&$(0,1)$; all $H$&$\Tzero$, $\Jl$&\ref{calc:theta}, \ref{calc:val-thetaH}\\
+$K_4-e$ at $(1,1)$&$\mathcal K=-\tfrac\pi3\lambda_2\lambda_3$&$(H,T)=(1,1)$&$\Tzero$, $\Jl$&\ref{calc:val-K4e11}\\
+first $\zeta(3)$&$\tfrac{17}{9450}-\tfrac{\zeta(3)}{700}$&one current, $n=3$&$\Wm$, $\Uhol$&\ref{calc:val-current3}\\
+complete families&$13$, $70$, $555$ kernels&tables&$\Uhol$, $\Jl$&\ref{calc:val-four}--\ref{calc:val-twistor}\\
+quadratic identity&\eqref{eq:phy-bv}&$T\le1$&$\Tzero$, $\Uhol$, $\Jl$&\ref{thm:phy-bv}\\
+nilpotency&$\mathbf Q^2=0$&$T\le1$, (P1), (P2), QME&$\Tzero$, $\Jl$&\ref{cor:phy-bv}\\
+selection&\eqref{eq:selection}&$T\ge2$; $T=1$&$\Tzero$&\ref{cor:selection}\\
+one-loop anomaly&\eqref{eq:phy-anomaly}&$14$ twists&$\Jl$, $\Uhol$&\ref{calc:phy-anomaly}\\
+3d assembly&$\frac{\hbar^2}{32\pi^2}\partial c\,\partial^2c$&$(H,T)=(1,1)$&$\Jl$, $\Wm$, $\Tzero$&\ref{calc:phy-assembly}\\
+tadpole&$\pi^2/630$&$(5,0)$, $n=4$&$\Tzero$, $\Jl$&\ref{calc:phy-tadpole}\\
+skeleton test&\eqref{eq:ev-skeleton}&$D\ge2$, $n\ge2$&all four&\ref{lem:ev-skeleton}\\
+atlas&$1{,}911$ values on $902$ IDs, $0$ disagreements&\eqref{eq:ev-computed}&$\Uhol$, $\Tzero$, $\Jl$&\ref{calc:ev-atlas}, \ref{calc:ev-computed}\\
+evaluator dispatch&\eqref{eq:ev-dispatch}&every route&all four&\ref{prop:ev-dispatch}\\
+independent checks&\eqref{eq:ev-independent}&$20$ statements&all four&\ref{calc:ev-independent}
+\end{longtable}}

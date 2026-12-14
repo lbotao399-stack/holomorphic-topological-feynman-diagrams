@@ -1,0 +1,266 @@
+\section*{Index of notation}
+{\small\begin{longtable}{@{}lp{0.62\linewidth}r@{}}
+symbol & meaning & page\\\hline\endhead
+\notationrow{(H,T)}{holomorphic and topological dimensions}{ax:spacetime}
+\notationrow{D}{total dimension $H+T$}{ax:spacetime}
+\notationrow{w_a}{direction weight}{ax:spacetime}
+\notationrow{v_*}{root vertex}{ax:graph}
+\notationrow{B}{grounded incidence matrix}{ax:graph}
+\notationrow{\lambda_v}{holomorphic momentum (source) at $v$}{ax:graph}
+\notationrow{\kappa_v}{topological momentum at $v$}{ax:graph}
+\notationrow{m=(m_{e,i}), |m|}{current word, number of insertions}{ax:graph}
+\notationrow{t_e}{edge time (resistance)}{ax:forms}
+\notationrow{E}{Euler field}{ax:forms}
+\notationrow{\RP}{positive projective simplex}{ax:forms}
+\notationrow{\Pf}{Pfaffian}{ax:forms}
+\notationrow{\mathsf P_e}{heat-kernel propagator}{ax:propagator}
+\notationrow{c_{H,T}}{theory factor per loop}{ax:propagator}
+\notationrow{\xi}{centred Gaussian variable}{ax:isserlis}
+\notationrow{\Lambda}{weighted Laplacian $B^{\mathsf T}t^{-1}B$}{def:network}
+\notationrow{y_e}{holomorphic current}{def:network}
+\notationrow{\bar w}{topological current}{def:network}
+\notationrow{C}{cycle matrix}{def:cycles}
+\notationrow{M}{loop matrix $CtC^{\mathsf T}$}{def:cycles}
+\notationrow{U}{Kirchhoff polynomial}{def:cycles}
+\notationrow{\mathcal A}{curvature form}{def:cycles}
+\notationrow{P_\kappa}{topological quadratic form}{def:cycles}
+\notationrow{\mathcal T(\Gamma)}{spanning trees}{ax:kirchhoff}
+\notationrow{\psi^i_r}{current one-forms}{def:forms}
+\notationrow{\bar\psi^\mu_r}{topological current one-forms}{def:forms}
+\notationrow{\rho_n}{topological form}{def:forms}
+\notationrow{\mathsf G^\mu}{Gaussian moment of direction $\mu$}{def:factors}
+\notationrow{\Wm}{word factor of the insertions}{def:factors}
+\notationrow{\Uhol}{Kirchhoff factor $U^{-H}$}{def:factors}
+\notationrow{\Ttop}{Pfaffian factor}{def:factors}
+\notationrow{\Tzero}{Pfaffian factor at $\kappa=0$}{def:factors}
+\notationrow{\Jl}{current factor of the sources}{def:factors}
+\notationrow{\Omega^\kappa_\Gamma, \Omega_\Gamma}{kernel form}{def:kernel}
+\notationrow{\mathcal K_\Gamma(\lambda;m)}{kernel}{def:kernel}
+\notationrow{\partial_{\rm UV}[\varepsilon,L]}{ultraviolet boundary}{def:boundary}
+\notationrow{\mathcal K^{\varepsilon,L}_\Gamma}{cutoff kernel}{def:boundary}
+\notationrow{\mathcal G_{H,T}(n)}{admissible graphs}{def:admissible}
+\notationrow{h(S)}{cycle rank of a subgraph}{prop:local}
+\notationrow{\Theta_{abc}}{theta graph with chain lengths $a,b,c$}{prop:small}
+\notationrow{C_k}{$k$-cycle graph}{prop:small}
+\notationrow{\mathrm{SP}}{series--parallel graphs}{calc:census}
+\notationrow{V^a_b, V^a_f}{integrated and fixed vertices}{def:fixed}
+\notationrow{\mathsf h_a}{harmonic extension}{def:fixed}
+\notationrow{\Sigma_a}{Schur complement on fixed vertices}{def:fixed}
+\notationrow{\mathsf j_a}{source of direction $a$}{def:fixed}
+\notationrow{\varsigma_{\rm fix}}{fixed-vertex sign}{def:fixed}
+\notationrow{\mathsf G_a}{Gaussian moment of direction $a$}{def:fixed}
+\notationrow{\Phi}{fixed-vertex exponent}{def:fixed}
+\notationrow{\varsigma^{\rm ext}}{bulk sign}{thm:fixed}
+\notationrow{\mathcal D_{\rm bd}}{boundary directions}{def:bdry}
+\notationrow{\mathcal H_t}{half-line heat form}{def:bdry}
+\notationrow{\mathsf P^{\rm bd}_e}{boundary propagator}{def:bdry}
+\notationrow{\chi^a_v}{vertex parity}{def:bdry}
+\notationrow{\gamma^a_v}{boundary source factor}{def:bdry}
+\notationrow{o^a}{image signs}{def:bdry}
+\notationrow{\mathcal S_{\rm adm}}{admissible image signs}{def:bdry}
+\notationrow{\mathsf e^o_a}{image normalization}{def:bdry}
+\notationrow{\mathcal F^{\varepsilon,L}_\Gamma}{graph weight}{ax:weight}
+\notationrow{\ell_r}{loop currents}{lem:loop}
+\notationrow{\epsilon(n,H)}{loop-current sign}{lem:loop}
+\notationrow{\mathsf d}{kernel density on the simplex}{thm:uv}
+\notationrow{\eta^a, \eta(o)}{Neumann/Dirichlet signs, image weight}{def:bdry}
+\notationrow{\mathsf X}{$M^{-1}dM$}{lem:traces}
+\notationrow{\mathsf Y}{$\mathsf X^2$}{lem:traces}
+\notationrow{\mathbb E}{Gaussian expectation}{lem:column}
+\notationrow{\mathbf e_c}{unit vector}{lem:column}
+\notationrow{\mathcal D_0}{real directions with zero data}{cor:fixedvanish}
+\notationrow{\circ, R'}{eliminated and retained vertices}{lem:elimination}
+\notationrow{\mathsf h}{harmonic extension into $\circ$}{lem:elimination}
+\notationrow{\Lambda'}{Schur complement on $R'$}{lem:elimination}
+\notationrow{\lambda'}{transferred sources}{lem:elimination}
+\notationrow{\kappa'}{transferred topological sources}{lem:elimination}
+\notationrow{\phi}{vertex potentials $\Lambda^{-1}\lambda$}{lem:elimination}
+\notationrow{\mathbb E_{\Lambda,\kappa}}{normalized Gaussian vertex average}{thm:locality}
+\notationrow{\langle a,b\rangle}{bracket $a^1b^2-a^2b^1$}{cor:loc-area}
+\notationrow{d^2y_e}{area form $dy^1_e\wedge dy^2_e$}{cor:loc-area}
+\notationrow{C_{\mathcal T}}{fundamental cycles of $\mathcal T$}{cor:loc-area}
+\notationrow{y^{\mathcal T}}{tree flow of $\lambda$}{cor:loc-area}
+\notationrow{f_0}{reference edge of the cofactor}{cor:loc-area}
+\notationrow{g_{uv}, g_v}{conductances}{prop:loc-kron}
+\notationrow{g^{\rm red}, g^{\rm final}}{reduced conductances}{prop:loc-kron}
+\notationrow{y^{\rm old}}{current of the pre-existing parallel edge}{prop:loc-kron}
+\notationrow{I_q(G;\alpha)}{scalar period}{def:period}
+\notationrow{\hat S, U_{\hat S}}{$S$ plus the edge $e_*$}{def:loc-contracted}
+\notationrow{S/v_\pm}{terminals identified}{def:loc-contracted}
+\notationrow{e_*}{added terminal edge}{def:loc-contracted}
+\notationrow{R_{\rm eff}}{effective resistance}{def:loc-contracted}
+\notationrow{O}{edges outside $S$}{cor:loc-twoterminal}
+\notationrow{q_S, q_*}{dressed-edge pole orders}{prop:dressed}
+\notationrow{\nu}{number of chains}{prop:chain}
+\notationrow{v_\pm}{terminals}{prop:chain}
+\notationrow{R_i}{chain resistance}{prop:spmove}
+\notationrow{t^{\rm red}}{reduced time}{prop:spmove}
+\notationrow{\mathsf w_i}{current division}{prop:spmove}
+\notationrow{\sigma_{i,k}}{barycentric weight}{prop:spmove}
+\notationrow{\hat\lambda_i}{chain source}{prop:spmove}
+\notationrow{Q_{i,j}}{partial source sums}{prop:spmove}
+\notationrow{\varrho}{ear parameter}{prop:ear}
+\notationrow{t_*}{retained time}{prop:ear}
+\notationrow{G^*}{planar dual}{thm:duality}
+\notationrow{\mathrm{Y0}, \mathrm{Y1}}{star moves}{calc:reach}
+\notationrow{\mathcal R}{class reducible by S, P, Y0}{calc:reach}
+\notationrow{B_{\mathcal T}, P_{\mathcal T}}{tree rows of $B$, restriction to $\mathcal T$}{lem:ser-tree}
+\notationrow{\mathsf p^\circ}{scalar numerator $U^{n+2}\mathsf d$}{prop:ser-numerator}
+\notationrow{\mathsf p}{numerator polynomial}{prop:per-conv}
+\notationrow{\mathsf p_\gamma, q_\gamma}{cube components and poles}{lem:ser-augmented}
+\notationrow{s_j}{chain-edge orientation}{prop:ser-chain}
+\notationrow{\Gamma_i, e_i}{chain replaced by one edge}{prop:ser-chain}
+\notationrow{\alpha_i}{chain exponent}{prop:ser-chain}
+\notationrow{\tau_\Gamma}{number of spanning trees}{prop:ser-atlas}
+\notationrow{j(f)}{first chord over $f$}{prop:ser-atlas}
+\notationrow{\theta_k}{chord ratios}{prop:ser-atlas}
+\notationrow{\mathbf x}{cube coordinates}{prop:ser-atlas}
+\notationrow{\mathsf n_{ej}}{monomial exponents of the chart}{prop:ser-atlas}
+\notationrow{U_\square}{cube Kirchhoff polynomial}{prop:ser-atlas}
+\notationrow{\varsigma_\square}{cube orientation}{prop:ser-atlas}
+\notationrow{\mathcal M_\gamma}{absolute moment}{thm:ser-series}
+\notationrow{\mathcal S_{\bar k}}{partial sum}{thm:ser-series}
+\notationrow{\mathcal B_{\bar k}}{tail bound}{thm:ser-series}
+\notationrow{\bar k}{truncation order}{thm:ser-series}
+\notationrow{\delta}{certified width}{thm:ser-series}
+\notationrow{\mathsf c_k}{series coefficients}{calc:ser-triangle}
+\notationrow{\mathsf K_e}{normalized fork currents}{calc:ser-fork}
+\notationrow{\Gamma_{\rm five}}{five-loop forest}{lem:ser-degree}
+\notationrow{\mathsf Q}{frame change in $GL_2$}{lem:ser-degree}
+\notationrow{\mathsf u, \mathsf v}{frame coordinates of $\lambda_5$}{lem:ser-degree}
+\notationrow{\mathfrak f_e, \mathfrak g_e, \mathfrak h_e}{frame polynomials}{lem:ser-degree}
+\notationrow{\langle uv\rangle}{$\langle\lambda_u,\lambda_v\rangle$}{calc:ser-five}
+\notationrow{\mathsf c_{ij}}{bare five-loop coefficients}{calc:ser-five}
+\notationrow{\mathsf c_j, \mathsf c_{i,\mathbf a,r}}{certificate coefficients}{prop:ser-cert}
+\notationrow{U_{\mathbf e}}{sector polynomial}{lem:per-greedy}
+\notationrow{\theta(S)}{margin of $S$}{prop:per-conv}
+\notationrow{\mathcal P_q(G), \mathcal P_\infty(G)}{period space at level $q$, at all levels}{def:Pq}
+\notationrow{\mathrm{mot}_G}{graph motive}{ax:per-motive}
+\notationrow{\Pi_G}{cotree polytope}{thm:per-effective}
+\notationrow{\mathrm{Cone}_G}{cone over $\Pi_G$}{thm:per-effective}
+\notationrow{U^{(s)}}{height-deformed Kirchhoff polynomial}{thm:per-effective}
+\notationrow{\varpi(G)}{series--parallel index}{def:spindex}
+\notationrow{W_n}{wheel with $n$ spokes}{def:per-wheel}
+\notationrow{\bar a_i, b_i, \bar b_i, \bar d_i}{rim power and complements}{def:per-wheel}
+\notationrow{\mathsf c_i, \mathsf c_{\min}}{wheel drift}{def:per-wheel}
+\notationrow{\mathsf N_j}{node multiplicities}{def:per-wheel}
+\notationrow{\mathsf L}{top node}{def:per-wheel}
+\notationrow{S_{ij}}{fan of the wheel}{def:per-wheel}
+\notationrow{\mathrm{mult}_q(s)}{multiplicity of angular degree $s$}{ax:per-gegenbauer}
+\notationrow{Z_s}{zonal harmonic}{ax:per-gegenbauer}
+\notationrow{\mathsf e_{\bar b}(s;r)}{radial Gegenbauer coefficient}{ax:per-gegenbauer}
+\notationrow{\Upsilon(\varphi)}{node function}{prop:per-wheelupper}
+\notationrow{\gamma_{j,k}}{principal coefficients of $\Upsilon$}{prop:per-wheelupper}
+\notationrow{\mathsf F(s)}{spectral function}{prop:per-wheelupper}
+\notationrow{\mathsf b_{h,u}}{pole coefficients of $\mathrm{mult}_q\mathsf F$}{prop:per-wheelupper}
+\notationrow{\mathcal V_n}{$\Q+\sum_{j=2}^{n-1}\Q\zeta(2j-1)$}{prop:per-wheelupper}
+\notationrow{Z_n}{zigzag graph}{calc:per-classical}
+\notationrow{\Xi(\mathsf N_0,\mathsf N_1)}{multiplicity values at $q=3$}{def:per-xi}
+\notationrow{\mathcal H_n}{admissible multiplicity pairs}{lem:per-hist}
+\notationrow{\vartheta}{$\sqrt{(1+x+y)^2-4xy}$}{thm:per-xiclosed}
+\notationrow{\mathsf g_0, \mathsf g_k}{zeta generating polynomials}{thm:per-xiclosed}
+\notationrow{\mathcal Z_n}{formal zeta indices}{thm:wheels}
+\notationrow{\theta_r}{margins of the two sides}{prop:per-twosum}
+\notationrow{\mathrm{rk}_q(G)}{rank of convergent orbits}{calc:per-tower}
+\notationrow{R_{H,T,n}}{value ring of local kernels}{calc:ring}
+\notationrow{\mathrm{Ban}_{n+1}}{banana graph, $n+1$ parallel edges}{calc:banana}
+\notationrow{\mathrm{Fan}_n}{fan graph: path $0\to\dots\to n$ and spokes to $n+1$}{calc:val-fan}
+\notationrow{I^{\rm LLC}}{kernel in the convention of \cite{LLC}}{calc:val-fan}
+\notationrow{C_\theta}{cycle basis of $\Theta_{abc}$ by chain differences}{calc:val-thetaH}
+\notationrow{\mathsf D_\theta}{determinant of the interior sources of $\Theta_{abc}$}{calc:val-thetaH}
+\notationrow{\lambda_{i,\bullet}}{interior sources of chain $i$}{calc:val-thetaH}
+\notationrow{\mathsf c_{abc}}{coefficient of $\pi\,\mathsf D_\theta$}{calc:val-thetaH}
+\notationrow{K_4[\cdot]}{$K_4$ with edges replaced by chains}{calc:val-K4sub}
+\notationrow{\gamma_{jk}}{star--triangle conductance}{calc:val-stars}
+\notationrow{y^\triangle_{jk}}{pair current of the triangle}{calc:val-stars}
+\notationrow{\mathsf t_{\mathsf a}}{representation generators}{calc:val-quartic}
+\notationrow{\mathsf f^{\mathsf c}{}_{\mathsf a\mathsf b}}{structure constants}{calc:val-quartic}
+\notationrow{\bar{\mathsf W}}{quartic superpotential tensor}{calc:val-quartic}
+\notationrow{\mathsf z_s}{$\zeta(3)$ coefficient per slot}{calc:val-quartic}
+\notationrow{\mathsf c_0,\mathsf c_3,\mathsf c_5}{coefficients of $1,\zeta(3),\zeta(5)$}{calc:val-four}
+\notationrow{\mathsf c_\Gamma}{coefficient of $\det(\lambda_{s_0},\lambda_{s_1},\lambda_{s_2})^5$}{calc:val-bulk3}
+\notationrow{\mathcal W_\Gamma}{word map of $\Gamma$}{def:Q}
+\notationrow{\hat{\mathcal K}_\Gamma}{signed kernel}{def:Q}
+\notationrow{\mathsf s_\Gamma}{tree orientation sign}{def:Q}
+\notationrow{\mathscr U_i}{bracket entries}{def:Q}
+\notationrow{k_n}{interaction count $(D-1)n+1$}{def:Q}
+\notationrow{\mathbf Q}{quantum supercharge}{def:Q}
+\notationrow{Q_n}{$n$-loop supercharge}{def:Q}
+\notationrow{O_n}{$n$-loop obstruction}{def:Q}
+\notationrow{\mathcal I}{interaction}{def:Q}
+\notationrow{\mathcal O}{local operator}{def:Q}
+\notationrow{QME}{quantum master equation}{def:Q}
+\notationrow{\mathrm{Sh}(i,k-i)}{shuffles}{ax:phy-linf}
+\notationrow{\mathscr S(\Gamma)}{saturated faces}{def:phy-composite}
+\notationrow{\Gamma_S, \Gamma/S}{piece and quotient}{def:phy-composite}
+\notationrow{\mathsf s^I_S, \mathsf s^V_S}{edge and vertex shuffle signs}{def:phy-composite}
+\notationrow{\lambda^S, \lambda^{\Gamma/S}}{piece and quotient sources}{def:phy-composite}
+\notationrow{\mathcal K_{\Gamma/S}[\mathcal K_S]}{composition}{def:phy-composite}
+\notationrow{\deg_{S'}}{number of $dt_e$, $e\in S'$}{lem:phy-V}
+\notationrow{\mathrm{vol}_{S'}}{edge volume form}{lem:phy-V}
+\notationrow{\mathscr Z}{$S'$-part of $\Omega'$}{lem:phy-V}
+\notationrow{\mathscr Y}{cofactor of $\mathrm{vol}_{S'}$}{lem:phy-V}
+\notationrow{\overline{\mathbb{RP}}_\Gamma}{permutohedral compactification}{thm:phy-bv}
+\notationrow{\partial_S}{facet of $S$}{thm:phy-bv}
+\notationrow{\mathsf f_S}{face sign}{thm:phy-bv}
+\notationrow{\mathsf r}{coefficient function}{thm:phy-bv}
+\notationrow{\mathsf R}{chiral representation}{calc:phy-status}
+\notationrow{\mathbf A, \mathbf B}{gauge multiplet}{calc:phy-anomaly}
+\notationrow{\varphi, \varphi^\vee, \varphi_\circ}{matter fields}{calc:phy-anomaly}
+\notationrow{\mathbb V, \mathbb V_\pm}{representations}{calc:phy-anomaly}
+\notationrow{\mathfrak o_1}{one-loop obstruction coefficient}{calc:phy-anomaly}
+\notationrow{\Delta_p}{source determinant}{calc:phy-anomaly}
+\notationrow{\mathfrak S_{H+1}}{symmetric group}{calc:phy-anomaly}
+\notationrow{\varkappa_H}{normalization}{calc:phy-anomaly}
+\notationrow{\mathfrak a_H}{one-loop supertrace}{calc:phy-anomaly}
+\notationrow{\mathfrak p_H}{physical anomaly polynomial}{calc:phy-anomaly}
+\notationrow{\mathbf c, \mathbf B, \boldsymbol\phi, \boldsymbol\psi}{3d twisted fields}{ax:phy-3d}
+\notationrow{\mathsf P^{\rm GKW}, \Omega^{\rm GKW}_\Gamma}{propagator and form of \cite{GKW}}{ax:phy-3d}
+\notationrow{\widehat Q_n}{unnormalized Wick sum}{calc:phy-assembly}
+\notationrow{\mathfrak q_1, \mathfrak q_3}{one- and three-loop insertions}{calc:phy-hcs}
+\notationrow{\mathfrak u_i}{coordinates of $p_3$}{calc:phy-hcs}
+\notationrow{\mathsf m_{ij}}{matrix units}{calc:phy-hcs}
+\notationrow{\mathsf t_k, \mathsf t^k}{dual bases of $\mathfrak g$}{calc:phy-wilson}
+\notationrow{\mathsf x}{relative position}{calc:phy-wilson}
+\notationrow{\mathfrak c, \mathfrak c^{\,2}, \mathfrak c^{\,2}_{\rm op}}{exchange operators}{calc:phy-wilson}
+\notationrow{\mathscr R}{crossing operator}{calc:phy-wilson}
+\notationrow{\mathsf c_{\rm fan}, \mathsf c_{\rm tad}}{four-loop weights}{calc:phy-tadpole}
+\notationrow{\mathsf c^{\rm 6d}_\Gamma}{6d two-loop weights}{calc:phy-6d}
+\notationrow{\mathscr X}{test functionals}{calc:phy-6d}
+\notationrow{\boldsymbol\xi, \mathbf a}{4d $\mathcal N=2$ letters}{calc:phy-n2}
+\notationrow{b_0}{one-loop $\beta$-function coefficient}{calc:phy-n2}
+\notationrow{\mathfrak t}{lift of $\mathrm{tr}(\boldsymbol\xi\mathbf a)$}{calc:phy-n2}
+\notationrow{\mathcal O_J}{lowest lift}{calc:phy-n2}
+\notationrow{\mathfrak x}{index fugacity}{calc:phy-disagree}
+\notationrow{\omega_{\rm bitri}}{bitriangle form}{calc:phy-disagree}
+\notationrow{\mathscr E_\infty}{limit page}{calc:phy-disagree}
+\notationrow{\mathfrak v}{circle variable of \cite{OhZhou}}{calc:phy-disagree}
+\notationrow{\Gamma_{\rm sk}=(V_{\rm sk},I_{\rm sk})}{skeleton of an admissible graph}{lem:ev-skeleton}
+\notationrow{a_e}{chain length of skeleton edge $e$}{lem:ev-skeleton}
+\notationrow{\operatorname{sl}(V')}{slack of a vertex set}{lem:ev-skeleton}
+\notationrow{\operatorname{sl}_{\rm sk}}{skeleton slack}{lem:ev-skeleton}
+\notationrow{\operatorname{ch}(a)}{chain slack}{lem:ev-skeleton}
+\notationrow{I_{\rm sk}[V'_{\rm sk}]}{skeleton edges inside $V'_{\rm sk}$}{lem:ev-skeleton}
+\notationrow{\mathscr L(\Gamma)}{leaf labellings of individualization--refinement}{def:ev-id}
+\notationrow{\operatorname{cert}(\Gamma)}{canonical certificate}{def:ev-id}
+\notationrow{\Gamma_{\rm can}}{canonical graph}{def:ev-id}
+\notationrow{\mathrm{ID}(\Gamma)}{graph ID \texttt{D}$D$\texttt{n}$n$\texttt{-}$k$}{def:ev-id}
+\notationrow{\mathrm r(\Gamma)}{graph record}{def:ev-id}
+\notationrow{\Gamma_{\rm src}}{graph in source labelling}{def:ev-record}
+\notationrow{\pi_V}{vertex map onto $\Gamma_{\rm can}$}{def:ev-record}
+\notationrow{\pi_I}{edge order map}{def:ev-record}
+\notationrow{k_{\rm rev}}{number of reversed edges}{def:ev-record}
+\notationrow{\mathsf c_{\rm htk}}{sign between stored value and kernel}{def:ev-record}
+\notationrow{\mathsf q_{\mathsf x}}{rational coefficient of label $\mathsf x$}{def:ev-record}
+\notationrow{\mathscr V}{value labels}{def:ev-record}
+\notationrow{\varsigma_{\rm can}}{sign to the canonical graph}{prop:ev-transport}
+\notationrow{\lambda^{\rm cat}}{catalogue sources}{calc:ev-values}
+\notationrow{\lambda^{K_5}}{sources of V0659}{calc:ev-values}
+\notationrow{\mathrm{wd}}{enclosure width}{ax:ev-enclosure}
+\notationrow{\underline K,\overline K}{rational enclosure bounds}{ax:ev-enclosure}
+\notationrow{\mathsf{Ev}}{evaluator entry point}{def:ev-entry}
+\notationrow{\mathscr D_{\rm ev}}{evaluator domain}{def:ev-entry}
+\notationrow{\mathsf s_j}{series terms}{def:ev-entry}
+\notationrow{\operatorname{tail}_J}{certified tail bound}{def:ev-entry}
+\notationrow{X_{d_i}}{line coordinates of fixed vertices}{def:ev-entry}
+\end{longtable}}

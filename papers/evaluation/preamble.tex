@@ -1,0 +1,81 @@
+\ifdefined\pdfoutput\pdfoutput=1\fi
+\ifdefined\pdfsuppresswarningpagegroup\pdfsuppresswarningpagegroup=1\fi
+% Preamble: Evaluation of holomorphic--topological Feynman diagrams.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,left=2.0cm,right=2.0cm,top=2.0cm,bottom=2.0cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\let\Bbbk\relax
+\IfFileExists{newpxtext.sty}{\usepackage{newpxtext}\usepackage{newpxmath}}{\usepackage{mathpazo}}
+\usepackage{mathrsfs}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.markings,decorations.pathmorphing,decorations.pathreplacing,shapes.geometric,fit}
+\usepackage[most]{tcolorbox}
+\usepackage{axiomatic}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=PineGreen!80!black,urlcolor=RoyalBlue]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3.5pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf,aboveskip=4pt,belowskip=2pt}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.6pt plus 0.8pt minus 0.4pt}
+\setlength{\intextsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{1}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -0.8ex \@minus -0.2ex}{1.4ex \@plus 0.3ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -0.6ex \@minus -0.2ex}{1.0ex \@plus 0.2ex}{\normalfont\large\bfseries}}
+\makeatother
+
+% ---------------------------------------------------------------- number systems and operators
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\RP}{\mathbb{RP}^{N-1}_{>0}}
+\newcommand{\dd}{\mathrm d}
+% ---------------------------------------------------------------- the four terms of the origin formula
+\newcommand{\Wm}{\mathfrak W_{m}}            % word factor of the derivative insertions m
+\newcommand{\Uhol}{\mathfrak U_{\rm hol}}    % Kirchhoff factor of the holomorphic Gaussian
+\newcommand{\Ttop}{\mathfrak T^{\kappa}_{\rm top}} % Pfaffian factor of the topological directions at momentum kappa
+\newcommand{\Tzero}{\mathfrak T^{0}_{\rm top}}
+\newcommand{\Jl}{\mathfrak J_{\lambda}}      % current factor of the holomorphic sources lambda
+% ---------------------------------------------------------------- repository pointers
+\newcommand{\Repo}[1]{\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/#1}{\nolinkurl{#1}}}
+\newcommand{\replay}[1]{\par\noindent{\small\color{black!60}\textsf{check:}\enspace #1}\par}
+% ---------------------------------------------------------------- tikz styles for graphs
+\tikzset{
+  vx/.style={circle,fill=black,inner sep=0pt,minimum size=4pt},
+  rt/.style={circle,draw=black,fill=white,inner sep=0pt,minimum size=5pt},
+  fx/.style={rectangle,fill=BurntOrange!85!black,inner sep=0pt,minimum size=5pt},
+  ed/.style={thick},
+  oe/.style={thick,postaction={decorate},decoration={markings,mark=at position 0.58 with {\arrow{Stealth[length=1.9mm]}}}},
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,font=\small},
+  ar/.style={-{Stealth[length=2mm]}},
+  lab/.style={font=\scriptsize,inner sep=1pt}
+}
+
+\title{Evaluation of holomorphic--topological Feynman diagrams}
+\author{}
+\date{2026-12-14}

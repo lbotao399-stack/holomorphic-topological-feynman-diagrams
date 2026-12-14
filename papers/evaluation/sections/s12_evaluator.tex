@@ -1,0 +1,440 @@
+\section{Evaluator, atlas and independent verification}\label{sec:evaluator}
+\storyline{How is each kernel evaluated by one entry point, stored with provenance, and checked by independent code?}{\eqref{eq:ev-skeleton}, \eqref{eq:ev-atlas}, \eqref{eq:ev-dispatch}, \eqref{eq:ev-independent}}
+\newcommand{\evcell}[1]{\begin{tabular}[t]{@{}l@{}}#1\end{tabular}}
+
+\subsection{Atlas of admissible graphs}\label{sec:ev-atlas}
+
+\begin{lemma}[Skeleton test]\label{lem:ev-skeleton}
+$D\ge2$, $n\ge2$: $\Gamma\in\mathcal G_{H,T}(n)$ is a subdivision of a skeleton $\Gamma_{\rm sk}=(V_{\rm sk},I_{\rm sk})$, edge $e\in I_{\rm sk}$ replaced by a chain of $a_e\ge1$ edges; $I_{\rm sk}[V'_{\rm sk}]$: skeleton edges with both ends in $V'_{\rm sk}$:
+\begin{equation}\label{eq:ev-slack}
+\begin{gathered}
+\Gamma_{\rm sk}:\ 2\text{-connected loopless multigraph},\quad \min_v\deg v\ge3,\quad \text{cycle rank}\ n,\quad |V_{\rm sk}|\le2n-2,\\
+\operatorname{sl}(V')=D|V'|-D-1-(D-1)|I_{V'}|\ \ (V'\subseteq V),\\ \operatorname{ch}(1)=1-D,\qquad \operatorname{ch}(a)=\min(0,a-D)\ \ (a\ge2),\\
+\operatorname{sl}_{\rm sk}(V'_{\rm sk})=D|V'_{\rm sk}|-D-1+\sum_{e\in I_{\rm sk}[V'_{\rm sk}]}\operatorname{ch}(a_e)\qquad (V'_{\rm sk}\subseteq V_{\rm sk}),
+\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:ev-skeleton}
+\rbox{\Gamma\in\mathcal G_{H,T}(n)\iff\sum_{e\in I_{\rm sk}}a_e=Dn+1,\ \ \operatorname{sl}_{\rm sk}(V'_{\rm sk})\ge0\ \ \forall\,V'_{\rm sk}\subseteq V_{\rm sk},\ |V'_{\rm sk}|\ge2;\qquad a_e\le D}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{Skeleton} Proposition~\ref{prop:small}, Step~1: no leaf. Cut vertex $v$: $\Gamma=\Gamma_1\cup\Gamma_2$, $\Gamma_1\cap\Gamma_2=\{v\}$, both induced with edges; \eqref{eq:admissible} on both contradicts \eqref{eq:count}:
+\begin{equation*}
+(D-1)|I|=(D-1)\big(|I_1|+|I_2|\big)\le D\big(|V_1|+|V_2|\big)-2D-2=D|V|-D-2<D|V|-D-1 .
+\end{equation*}
+Suppressing degree-$2$ vertices of the $2$-connected $\Gamma\ne C_{|V|}$ gives $\Gamma_{\rm sk}$; $|I_{\rm sk}|=|V_{\rm sk}|+n-1$, $2|I_{\rm sk}|\ge3|V_{\rm sk}|$, $\sum_ea_e=|I|$:
+\begin{equation*}
+|V_{\rm sk}|\le2n-2,\qquad \eqref{eq:count}:\ \ \textstyle\sum_ea_e=Dn+1 .
+\end{equation*}
+\step{2}{One chain} $V'_{\rm sk}=V'\cap V_{\rm sk}$; a run of $k$ interior vertices of chain $e$ in $V'$ meeting $j$ ends in $V'_{\rm sk}$ adds to $\operatorname{sl}(V')$:
+\begin{equation*}
+Dk-(D-1)(k-1+j)=k+(D-1)(1-j)\ge1\ \ (j\le1),\qquad D(a_e-1)-(D-1)a_e=a_e-D\ \ (\text{whole chain});
+\end{equation*}
+$a_e=1$ with both ends in $V'_{\rm sk}$ adds $1-D$; minimizing chain by chain:
+\begin{equation*}
+\min\big\{\operatorname{sl}(V'):\ V'\cap V_{\rm sk}=V'_{\rm sk}\big\}=\operatorname{sl}_{\rm sk}(V'_{\rm sk}).
+\end{equation*}
+\step{3}{At most one skeleton vertex} $|V'_{\rm sk}|\le1$, $I_{V'}\ne\varnothing$: $V'$ induces a forest with $c\ge1$ components, $|V'|\ge2$:
+\begin{equation*}
+\operatorname{sl}(V')=D|V'|-D-1-(D-1)\big(|V'|-c\big)=|V'|-2+(D-1)(c-1)\ge0 .
+\end{equation*}
+\step{4}{Equivalence} \eqref{eq:admissible} $\iff$ $\operatorname{sl}(V')\ge0$ whenever $I_{V'}\ne\varnothing$; $I_{V'}=\varnothing$, $|V'|\ge2$: $\operatorname{sl}(V')\ge D-1>0$; Steps~1--3 give \eqref{eq:ev-skeleton}. At $V'_{\rm sk}=V_{\rm sk}$:
+\begin{equation*}
+\operatorname{sl}_{\rm sk}(V_{\rm sk})=D\big(|V_{\rm sk}|-|I_{\rm sk}|+n-1\big)-\sum_{e:\,a_e>D}(a_e-D)=-\sum_{e:\,a_e>D}(a_e-D)\ \ \Longrightarrow\ \ a_e\le D .\qedhere
+\end{equation*}
+\end{proof}
+\origin{finite form of the subgraph count of $\Uhol\,\Tzero\wedge\Jl$ (Proposition~\ref{prop:local}); one inequality per skeleton vertex subset.}
+\replay{enumeration by \eqref{eq:ev-skeleton}: \Repo{subject/atlas/atlas_lib.py}; direct subgraph bound, $|V|\le9$: \Repo{subject/atlas/independent_check.py}.}
+
+\begin{definition}[Canonical certificate, graph ID, graph record]\label{def:ev-id}
+$\mathscr L(\Gamma)$: labellings $\pi:V\to\{0,\dots,|V|-1\}$ at the leaves of individualization--refinement; $\Gamma'\in\mathcal G_{H,T}(n)$ at equal $D$:
+\begin{equation}\label{eq:ev-id}
+\begin{gathered}
+\operatorname{cert}(\Gamma)=\min_{\pi\in\mathscr L(\Gamma)}\operatorname{sort}\big\{(\min(\pi u,\pi v),\max(\pi u,\pi v)):\ (u,v)\in I\big\},\\
+|\mathrm{Aut}\,\Gamma|=\#\big\{\pi\in\mathscr L(\Gamma):\ \text{minimum attained}\big\},\\
+\Gamma_{\rm can}=\big(\{0,\dots,|V|-1\},\operatorname{cert}(\Gamma)\big),\qquad e=(u,v),\ u<v,\qquad v_*=|V|-1,\\
+\mathrm{ID}(\Gamma)=\texttt{D}D\texttt{n}n\texttt{-}k,\ \ k=1+\#\big\{\Gamma':\ \operatorname{cert}(\Gamma')<_{\rm lex}\operatorname{cert}(\Gamma)\big\},\\
+\mathrm r(\Gamma)=\big(\mathrm{ID},\,D,\,n,\,|V|,\,|I|,\,\operatorname{cert}(\Gamma),\,|\mathrm{Aut}\,\Gamma|,\,\mathrm{sp},\,\mathrm{ch},\,\mathrm{yd},\,\max_v\deg v,\,\Gamma_{\rm sk},\,\{(u,v,a_e)\}_{e\in I_{\rm sk}}\big).
+\end{gathered}
+\end{equation}
+sp: series--parallel; ch: chain-reducible; yd: star--triangle reducible ($D=2$); chains $(u,v,a_e)$ in canonical labels.
+\end{definition}
+
+\begin{definition}[Value record]\label{def:ev-record}
+$\Gamma_{\rm src}$: graph in the source labelling, root $|V|-1$; $\pi_V$: vertex map onto $\Gamma_{\rm can}$; $\pi_I$: edge order map; $k_{\rm rev}$: edges reversed:
+\begin{equation}\label{eq:ev-value}
+\begin{gathered}
+\mathrm{rec}=\big(\mathrm{vid},\,\mathrm{ID},\,\text{family},\,H,\,T,\,\Gamma_{\rm src},\,\text{kind},\,\lambda\ \text{or support},\,\text{value},\,\mathsf c_{\rm htk},\,\pi_V,\,\varsigma_{\rm can},\,\text{provenance}\big),\\
+\text{provenance}=\big(\text{file},\,\text{lines},\,\text{section},\,\text{status};\ \text{replay},\,\text{source form},\,\text{regeneration}\big),\\
+\mathcal K_{\Gamma_{\rm src}}(\lambda;0)=\mathsf c_{\rm htk}\sum_{\mathsf x\in\mathscr V}\mathsf q_{\mathsf x}\,\mathsf x,\quad \mathsf q_{\mathsf x}\in\Q,\qquad
+\mathscr V=\big\{1,\ \pi^k,\ \sqrt\pi^{\,2k+1},\ \zeta(3),\ \zeta(5),\ \zeta(3)^2\big\},\\
+\text{det\_sum}:\quad \mathrm{col}_j=\bigoplus_{b}\sum_v\mathsf c_{b,v}\lambda_v\in\Q^{H\cdot\#b},\qquad
+\text{value}(\lambda)=\sum_t\mathsf q_t\prod_{f\in t}\det\big[\mathrm{col}_j\big]_{j\in f} .
+\end{gathered}
+\end{equation}
+Kinds: fixed ($\lambda$ stored), det\_sum (polynomial in $\lambda$); $\mathsf c_{\rm htk}=-1$ on family sixdQ3-rooted-C3-n5, $\mathsf c_{\rm htk}=1$ on the others.
+\end{definition}
+
+\begin{proposition}[Transport to the canonical graph]\label{prop:ev-transport}
+Record of Definition~\ref{def:ev-record}, $D=H+T$, bare kernel ($m=0$):
+\begin{equation}\label{eq:ev-transport}
+\rbox{\mathcal K_{\Gamma_{\rm can}}(\lambda';0)=\varsigma_{\rm can}\,\mathcal K_{\Gamma_{\rm src}}(\lambda;0),\qquad \lambda'_{\pi_V(v)}=\lambda_v,\qquad \varsigma_{\rm can}=\operatorname{sgn}(\pi_V)^{D}\operatorname{sgn}(\pi_I)^{D+1}(-1)^{Dk_{\rm rev}}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\Gamma_{\rm src}\to\Gamma_{\rm can}$: relabelling $\pi_V$, edge permutation $\pi_I$, $k_{\rm rev}$ reversals; \eqref{eq:signs} gives the three factors; the cycle basis drops out ($\det\mathsf a=1$, Proposition~\ref{prop:signs}).
+\end{proof}
+\origin{all four factors: $\Jl$ and $\Tzero$ carry one sign per direction.}
+\replay{source and canonical graph evaluated per record: \Repo{subject/atlas/validate.py}, \Repo{subject/atlas/validate.log}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  pb/.style={draw,rounded corners=2pt,align=center,inner sep=2.5pt,minimum height=1.2cm,minimum width=2.75cm}]
+\node[pb] (a) at (0,0) {enumerate\\ $\Gamma_{\rm sk}$, $a_e\in[1,D]$\\ Lemma~\ref{lem:ev-skeleton}};
+\node[pb] (b) at (3.3,0) {test \eqref{eq:ev-skeleton}\\ $\operatorname{cert}(\Gamma)$, ID\\ Definition~\ref{def:ev-id}};
+\node[pb] (c) at (6.6,0) {graphs.json\\ $17{,}236$ records\\ independent check};
+\node[pb] (d) at (9.9,0) {$773+1{,}138$ values\\ provenance\\ Def.~\ref{def:ev-record}, \eqref{eq:ev-transport}};
+\node[pb,draw=red!70!black,thick] (e) at (13.2,0) {validators\\ $0$ FAIL\\ Calc.~\ref{calc:ev-atlas}, \ref{calc:ev-computed}};
+\draw[ar] (a)--(b); \draw[ar] (b)--(c); \draw[ar] (c)--(d); \draw[ar] (d)--(e);
+\end{tikzpicture}
+\caption{Atlas pipeline: enumeration, canonical ID, records with provenance, validation; each box names its block.}
+\label{fig:ev-pipeline}
+\end{figure}
+
+\begin{calculation}[Atlas content and validation]\label{calc:ev-atlas}
+Graphs: classes of \eqref{eq:census} stored, two classes counted; independent check (networkx) and build reference checks:
+\begin{equation}\label{eq:ev-counts}
+\begin{aligned}
+&\textstyle\sum_{(D,n)\ \text{of}\ \eqref{eq:census}}|\mathcal G_{H,T}(n)|=17{,}236;\quad
+|\mathcal G_{H,T}(4)|:\ 10{,}605\ (\mathrm{SP}\ 1{,}626),\ D=5;\ 42{,}699\ (\mathrm{SP}\ 5{,}099),\ D=6;\\
+&\#\{|I|\ne Dn+1\ \text{or}\ |V|\ne(D-1)n+2\ \text{or bound violated}\ (|V|\le9)\}=0;\quad \#\{\text{repeated ID}\}=0;\\
+&\#\{\text{isomorphic pairs in a class}\}=0;\quad \text{build reference checks}\ 52/52;\quad \text{graphs/WL buckets}:\\
+&(2,6)\ 608/584,\ \ (2,7)\ 7222/7078,\ \ (3,5)\ 6856/6577,\ \ (4,4)\ 1798/1641 .
+\end{aligned}
+\end{equation}
+Values: $773$ records, $17$ families, kinds fixed $629$, det\_sum $144$; IDs with values over graphs, then distributions:
+\begin{equation}\label{eq:ev-coverage}
+\setlength{\arraycolsep}{3pt}
+\begin{gathered}
+\begin{array}{c|ccccccc}
+&n=1&2&3&4&5&6&7\\\hline
+D=2&1/1&1/1&1/3&13/13&54/70&3/608&0/7222\\
+D=3&1/1&2/2&14/16&135/230&177/6856&&\\
+D=4&1/1&3/3&0/42&0/1798&&&\\
+D=5&1/1&4/4&111/116&&&&\\
+D=6&1/1&5/5&0/242&&&&
+\end{array}\\
+(H,T):\ (3,0)\,396,\ (2,0)\,236,\ (5,0)\,116,\ (6,0)\,6,\ (5,1)\,5,\ (4,0)\,4,\ (4,1)\,4,\ (3,1)\,3,\ (2,1)\,2,\ (1,1)\,1;\\
+\text{labels}:\ 1\ 4592,\ \zeta(3)\ 2344,\ \zeta(5)\ 1031,\ \pi\ 15,\ \zeta(3)^2\ 7;\\
+\text{status}:\ \text{[chk]}\ 530,\ \text{untagged}\ 238,\ \text{[drv; chk]}\ 5 .
+\end{gathered}
+\end{equation}
+Validator: seed $20261214$, $6$ records per family, det\_sum at $\lambda_v\in\{-4,\dots,4\}^H$; both sides of \eqref{eq:ev-transport} against $\mathsf c_{\rm htk}\cdot$value:
+\begin{equation}\label{eq:ev-atlas}
+\rbox{\begin{gathered}17{,}236\ \text{graphs}:\ 0\ \text{violations},\ 0\ \text{duplicates};\qquad 773\ \text{values on}\ 528\ \text{IDs};\\
+\text{validator}:\ \text{counts}\ 133/133,\ \ \text{cross-file}\ 13/13,\ \ \text{values}\ 75\ \text{PASS}+6\ \text{PASS-SRC},\ \ 0\ \text{FAIL}\end{gathered}}
+\end{equation}
+PASS-SRC: canonical side a certified series; NOVALUE $5$ (V0598, V0603, V0659--V0661): series on both sides; SKIP $2$: guard limit.
+\end{calculation}
+\origin{admissibility: degree count of $\Uhol\,\Tzero\wedge\Jl$; labels $\zeta(3),\zeta(5),\zeta(3)^2$: Kirchhoff factor $\Uhol$ at pole $q$; $\pi$: Pfaffian factor $\Tzero$; det\_sum polynomials: current factor $\Jl$.}
+\replay{\Repo{subject/atlas/build_graphs.log} (52/52), \Repo{subject/atlas/independent_check.log} (0 violations, IDs unique, 0 isomorphic pairs).}
+\replay{\Repo{subject/atlas/build_values.log} (773 entries, 528 IDs), \Repo{subject/atlas/validate_replay.log} (summary line, guard exit 0).}
+
+\begin{calculation}[Computed atlas values]\label{calc:ev-computed}
+Classes below, $(H,T)=(D,0),(D-1,1)$, sources $\lambda^a_v=\big((v+2)^{a+1}\bmod23\big)-11$ $(v<|V|-1)$, root $v_*=|V|-1$; values$/$graphs:
+\begin{equation}\label{eq:ev-computed}
+\setlength{\arraycolsep}{3pt}
+\begin{array}{c|cccccccccccc}
+(D,n)&(2,1)&(2,2)&(2,3)&(2,4)&(2,5)&(3,1)&(3,2)&(3,3)&(3,4)&(4,3)&(5,3)&(6,3)\\\hline
+T=0&1/1&1/1&3/3&13/13&29/70&1/1&2/2&16/16&90/230&42/42&116/116&242/242\\
+T=1&1/1&1/1&3/3&13/13&70/70&1/1&2/2&16/16&75/230&42/42&116/116&242/242
+\end{array}
+\end{equation}
+Second route (series--parallel periods, relabelled transport, or $T=1$ odd-$n$ zero), checked on $1{,}133$ entries:
+\begin{equation}\label{eq:ev-computed-total}
+\rbox{\begin{gathered}1{,}138\ \text{values},\ \ 1{,}133\ \text{agree},\ \ 0\ \text{disagree},\ \ 336\ \text{over budget};\\
+773+1{,}138=1{,}911\ \text{values on}\ 902\ \text{IDs};\\
+\text{validator replay}:\ \text{structure}\ 1{,}138\times14\ \text{checks},\ \text{coverage},\ \text{sample}\ 41\ \text{PASS}+1\ \text{PASS (route a)}\end{gathered}}
+\end{equation}
+\end{calculation}
+\origin{$\zeta(3)$, $\zeta(5)$, $\zeta(3)^2$: Kirchhoff factor $\Uhol$; $\pi$: Pfaffian factor $\Tzero$; $T=1$, $n$ odd zeros: $\Tzero$ (Corollary~\ref{cor:vanishing}).}
+\replay{\Repo{subject/atlas/build_values_computed.log} (summary table), \Repo{subject/atlas/validate_computed_replay.log}.}
+
+\begin{calculation}[Representative exact atlas values]\label{calc:ev-values}
+Values of values.json, source labelling; $K_4[a_1,\dots,a_6]$: chain lengths; sk.\ $s|t$: skeleton, $s$ vertices, $t$ edges; --: untagged.
+
+Check: V validator value PASS, X cross-file PASS, T evaluator test PASS, F fibre replays and nonzero interval of the $K_5$ family:
+\begin{center}\scriptsize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}w{l}{34pt}w{l}{79pt}w{l}{22pt}w{l}{46pt}w{l}{124pt}w{l}{99pt}w{l}{15pt}@{}}
+ID&$\Gamma$&$(H,T)$&$\lambda$&$\mathcal K_{\Gamma_{\rm src}}(\lambda;0)$&record, family, status&chk\\\hline
+\texttt{D$H$n1-1}&$C_{H+1}$, $H=2..6$&$(H,0)$&generic&$\frac{(-1)^H}{H!}\det(\lambda_0,\dots,\lambda_{H-1})$&V0000--V0004 polygon, drv&V, T\\
+\texttt{D2n2-1}&$\Theta_{122}$&$(1,1)$&generic&$-\frac{\pi}{3}\lambda_1\lambda_2$&V0005 theta, --&T\\
+\texttt{D2n3-1}&$K_4$, one subdivision&$(2,0)$&generic&\eqref{eq:ev-k4}&V0035 nonSP-C2-n3, --&V, T\\
+\texttt{D2n4-1}&prism&$(2,0)$&$\lambda_{3,4,5}=0$&$\frac{1}{34560}\langle\lambda_0,\lambda_1\rangle^4$&V0064 nonSP-C2-prism, --&V, T\\
+\texttt{D2n4-1}&prism&$(2,0)$&$\lambda^{\rm cat}$&$-\frac{190567}{172800}+\frac{40217}{25200}\zeta(3)-\frac{467}{630}\zeta(5)$&V0061 catalogue-C2-n4, --&X, T\\
+\texttt{D2n4-2}&$K_{3,3}$&$(2,0)$&$\lambda^{\rm cat}$&$-\frac{789}{640}+\frac{59}{80}\zeta(3)$&V0062 catalogue-C2-n4, --&X\\
+\texttt{D2n4-4}&$W_4$, spoke subdivided&$(2,0)$&$\lambda^{\rm cat}$&$\frac{4827313}{604800}+\frac{12433}{600}\zeta(3)-\frac{3323}{105}\zeta(5)$&V0060 catalogue-C2-n4, --&V, X\\
+\texttt{D2n4-13}&$\mathrm{Ban}_5$, $[1,2,2,2,2]$&$(2,0)$&$\lambda^{\rm cat}$&$-\frac{11}{432}$&V0050 catalogue-C2-n4, --&X\\
+\end{tabular}\par\nointerlineskip\begin{tabular}{@{}w{l}{34pt}w{l}{79pt}w{l}{22pt}w{l}{46pt}w{l}{124pt}w{l}{99pt}w{l}{15pt}@{}}
+\texttt{D2n6-380}&$K_5$, three subdivisions&$(2,0)$&$\lambda^{K_5}$&\eqref{eq:ev-k5}&V0659 K5-C2-n6, --&F\\
+\texttt{D3n3-2}&$K_4[1,1,1,1,3,3]$&$(3,0)$&$\lambda_{0,3,6}=\mathbf e_{1,2,3}$&$\frac{13}{22400}-\frac{1}{2100}\zeta(3)$&V0066 nonSP-C3-n3, --&V, T\\
+\texttt{D3n3-3}&$K_4[1,1,1,2,2,3]$&$(3,0)$&record&$\frac{179786563}{5443200}-\frac{33723}{1400}\zeta(3)$&V0461 atlas-e3-twistor3, chk&V\\
+\texttt{D3n3-14}&$K_4[1,1,2,2,2,2]$&$(3,0)$&$\lambda_{1,4,6}=\mathbf e_{1,2,3}$&$0$&V0070 nonSP-C3-n3, --&V, T\\
+\texttt{D3n4-9}&prism, $[1^6,2,2,3]$&$(3,0)$&record&$-\frac{193542799}{8064000}-\frac{7181059}{112000}\zeta(3)+\frac{10917}{112}\zeta(5)$&V0490 atlas-e3-bulk3, chk&V\\
+\texttt{D3n5-1}&sk.\ $8|12$, $[1^{10},3,3]$&$(3,0)$&record&$\frac{1}{75600000}$&V0357 bulk3-sp-C3-n5, chk&V, T\\
+\texttt{D5n3-31}&$K_4[1,1,2,3,4,5]$&$(5,0)$&record&$\frac{135146475750346013}{289700167680000}-\frac{174277251781}{447068160}\zeta(3)$&V0745 tenD-order3-C5-n3, --&V
+\end{tabular}
+\end{center}
+Sources: $\lambda_{|V|-1}=-\sum_{v<|V|-1}\lambda_v$ where omitted; $\langle\lambda_u,\lambda_v\rangle=\det(\lambda_u,\lambda_v)$ at $H=2$; $\varsigma_{\rm can}$ by \eqref{eq:ev-transport}:
+\begin{equation}\label{eq:ev-k4}
+\begin{gathered}
+\lambda^{\rm cat}=\big((-3,-1),(-2,2),(0,-1),(1,-1),(3,1),(1,0)\big),\\
+\mathcal K_{\texttt{D2n3-1}}(\lambda;0)=\tfrac{1}{2304}\langle\lambda_1-\lambda_2,\lambda_4\rangle\Big(-3\langle\lambda_1-\lambda_2,\lambda_0-\lambda_3\rangle^2+6\langle\lambda_0-\lambda_3,\lambda_0+\lambda_3\rangle^2\\
+-\langle\lambda_0-\lambda_3,\lambda_4\rangle^2\Big),
+\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:ev-k5}
+\begin{gathered}
+\lambda^{K_5}=\big((-1,3),(-1,-2),(1,3),(0,-2),(3,0),(1,-1),(0,-3),(-3,2)\big),\\
+\Gamma_{\rm src}\ \text{of V0659}\to\texttt{D2n6-380}\ \text{(Figure~\ref{fig:ev-graphs})},\qquad \varsigma_{\rm can}=-1,\\
+\rbox{\mathcal K_{\Gamma_{\rm src}}(\lambda^{K_5};0)=\tfrac{823413972469}{182891520000}-\tfrac{10923017647}{635040000}\,\zeta(3)+\tfrac{37445089}{2352000}\,\zeta(5)}
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{$\zeta(3),\zeta(5)$: Kirchhoff factor $\Uhol$ at pole $q$ on the non-SP cores (prism, $K_{3,3}$, $W_4$, $K_4$, $K_5$); $\pi$ at $(1,1)$: Pfaffian factor $\Tzero$; source polynomials: current factor $\Jl$.}
+\replay{V, X: \Repo{subject/atlas/validate.log}; T: \Repo{subject/evaluator/tests.log}.}
+\replay{F: \Repo{explore/circuit-general/series-fibres/k5_family.log}, \Repo{explore/circuit-general/series-fibres/run_k5_family.py}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+\foreach \v/\ang in {3/90,4/162,5/234,6/306,7/18}{\coordinate (k\v) at (\ang:1.35);}
+\coordinate (s0) at ($(k3)!0.5!(k6)$); \coordinate (s1) at ($(k3)!0.5!(k7)$); \coordinate (s2) at ($(k4)!0.5!(k5)$);
+\draw[ed] (k3)--(k4); \draw[ed] (k3)--(k5); \draw[ed] (k4)--(k6); \draw[ed] (k4)--(k7); \draw[ed] (k5)--(k6); \draw[ed] (k5)--(k7); \draw[ed] (k6)--(k7);
+\draw[ed,red!70!black] (k3)--(s0)--(k6); \draw[ed,red!70!black] (k3)--(s1)--(k7); \draw[ed,red!70!black] (k4)--(s2)--(k5);
+\foreach \v/\p in {3/above,4/left,5/below left,6/below right}{\node[vx,label=\p:{\scriptsize$\v$}] at (k\v) {};}
+\node[rt,label=right:{\scriptsize$7=v_*$}] at (k7) {};
+\node[vx,label={[lab]right:$0$}] at (s0) {}; \node[vx,label={[lab]above right:$1$}] at (s1) {}; \node[vx,label={[lab]left:$2$}] at (s2) {};
+\node[font=\small] at (0,-2.05) {\texttt{D2n6-380}: $K_5$, $|\mathrm{Aut}|=4$};
+\begin{scope}[xshift=6.2cm]
+\node[rt,label={[lab]below right:$5=v_*$}] (h) at (0,0) {};
+\node[vx,label={[lab]above left:$1$}] (r1) at (-1.1,1.1) {}; \node[vx,label={[lab]above right:$2$}] (r2) at (1.1,1.1) {};
+\node[vx,label={[lab]below right:$4$}] (r4) at (1.1,-1.1) {}; \node[vx,label={[lab]below left:$3$}] (r3) at (-1.1,-1.1) {};
+\node[vx,label={[lab]left:$0$}] (s) at (-0.55,0.55) {};
+\draw[ed] (r1)--(r2)--(r4)--(r3)--(r1); \draw[ed] (h)--(r2); \draw[ed] (h)--(r3); \draw[ed] (h)--(r4);
+\draw[ed,red!70!black] (h)--(s)--(r1);
+\node[font=\small] at (0,-2.05) {\texttt{D2n4-4}: $W_4$, $|\mathrm{Aut}|=2$};
+\end{scope}
+\begin{scope}[xshift=11.4cm]
+\node[font=\small,align=left] at (0,0) {canonical labels \eqref{eq:ev-id};\\ red: subdivided skeleton edges\\ $36,37,45$ (left), $15$ (right)};
+\end{scope}
+\end{tikzpicture}
+\caption{Two atlas graphs of Calculation~\ref{calc:ev-values} in canonical labelling; root $v_*=|V|-1$.}
+\label{fig:ev-graphs}
+\end{figure}
+
+\subsection{Evaluator}\label{sec:ev-evaluator}
+
+\begin{axiom}[Original-circuit enclosure; imported]\label{ax:ev-enclosure}
+$T\ge1$, $\Gamma\in\mathcal G_{H,T}(n)$, $n\ge1$, rational balanced $\lambda,\kappa$, finite $m$, $0<\varepsilon<L\le\infty$; finitely many rational cells of $\partial_{\rm UV}[\varepsilon,L]$, rational tail bound:
+\begin{equation}\label{eq:ev-enclosure}
+\begin{gathered}
+\forall\,\mathrm{wd}\in\Q_{>0}\ \ \exists\,\underline K,\overline K\in\Q:\qquad \underline K\le\mathrm{Re}\big(\mathrm i^{-(nT\bmod4)}\,\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)\big)\le\overline K,\qquad \overline K-\underline K\le\mathrm{wd};\\
+T=1,\ n\ \text{even},\ \kappa=0,\ (\varepsilon,L)=(1,\infty):\qquad \underline K\le\mathcal K^{1,\infty}_\Gamma(\lambda,0;m)\le\overline K,\qquad \overline K-\underline K\le\mathrm{wd} .
+\end{gathered}
+\end{equation}
+\end{axiom}
+\origin{Pfaffian factor $\Ttop$ with the word factor $\Wm$ on every heat face; proof record \Repo{explore/circuit-general/bulk-fourier-api/PROOF.md}, \S\S1--4, \S6.}
+\replay{\Repo{explore/circuit-general/bulk-fourier-api/verify.log}, \Repo{explore/circuit-general/bulk-fourier-api/local-verify.log}.}
+
+\begin{definition}[Evaluator entry point]\label{def:ev-entry}
+$\mathsf{Ev}=$ \texttt{evaluate(edges, H, T, lam, kappa, word, fixed, method)}, normalization \eqref{eq:kernel}; domain and value kinds:
+\begin{equation}\label{eq:ev-domain}
+\begin{aligned}
+\mathscr D_{\rm ev}=\Big\{&(\Gamma,H,T,\lambda,\kappa,m,\text{fixed},\text{method}):\ \Gamma\ \text{connected},\ N=(H+T)n+1,\ \Gamma\in\mathcal G_{H,T}(n)\ (n\ge1),\\
+&\lambda\in(\Q^H)^V,\ \kappa\in(\Q^T)^V\ \text{balanced},\quad m\in\Z_{\ge0}^{I\times\{1,\dots,H\}},\\
+&\text{fixed}\in\{\varnothing\}\cup\{\text{caterpillar at}\ (H,T)=(3,0)\},\\
+&\text{method}\in\{\text{auto},\text{exact},\text{series-parallel},\text{periods},\text{series},\text{boundary},\text{oracle}\}\Big\},\\
+\text{exact}:\ &\textstyle\sum_{\mathsf x}\mathsf q_{\mathsf x}\mathsf x,\ \ \mathsf q_{\mathsf x}\in\Q,\ \ \mathsf x\in\mathscr V\cup\{\pi^k\zeta(3),\dots\};\\
+\text{series}:\ &(\mathsf s_j)_{j\ge0}\subset\Q,\ \ \Big|\mathcal K-\textstyle\sum_{j\le J}\mathsf s_j\Big|\le\operatorname{tail}_J\in\Q,\ \ \operatorname{tail}_J\to0;\\
+\text{interval}:\ &(\underline K,\overline K)\in\Q^2,\ \ \underline K\le\mathcal K\le\overline K;\qquad \text{numeric}:\ \text{float (method oracle)}.
+\end{aligned}
+\end{equation}
+Keywords: cutoffs $(\varepsilon,L)$, width $\mathrm{wd}$, polynomial budget $k$ (numerator limits $k\cdot(10^6,3\cdot10^6,10^5)$); physical value $(-1)^{n(n+1)/2}c_{H,T}^{\,n}\,\mathcal K_\Gamma$.
+
+Route at method auto: first row that applies (order of Figure~\ref{fig:ev-dispatch}); explicit methods force one route:
+\begin{center}\scriptsize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lllll l@{}}
+$T$&$n$&graph, data&route&kind&value\\\hline
+$0$, $H=3$&$|\text{fixed}|-1$&caterpillar, fixed vertices $d_i$&defect-gauge-box; defect-ordered-fan&exact&$\Q[X_{d_1},X_{d_2}]$; $\Q\,\pi^{-2n}$\\
+any&$0$&single edge&single-edge&exact&$\prod_{(e,i)}y^i_e$\\
+$\ge1$&$\ge1$&cutoffs $(\varepsilon,L)$&fourier-boundary&series&$\underline K\le\mathrm{Re}\,\mathrm i^{-nT}\mathcal K^{\varepsilon,L}_\Gamma\le\overline K$\\
+$\ge2$; $1$&$\ge1$; odd&admissible&local-vanishing&exact&$0$\\
+$1$, $H=1$&$\ge6$&\evcell{odd source symmetry;\\ parallel paths}&\evcell{odd-symmetry-zero;\\ parallel-paths}&exact&\evcell{$0$;\\ $\sum_k\mathsf q_k\sqrt\pi^{\,k}$}\\
+$1$, $H=1$&$4$; $6$&\evcell{prism, $K_{3,3}$ ($|m|\le1$);\\ subdivided $K_{3,4}$ ($m=0$)}&saved-source-polynomial&exact&$\sum_k\mathsf q_k\pi^k$\\
+$1$&even&series--parallel&series-parallel&exact&$\sum_k\mathsf q_k\pi^k$\\
+$1$&even&\evcell{non-SP, numerator within $k$,\\ periods known}&scalar-periods&exact&$\sum_{\mathsf x}\mathsf q_{\mathsf x}\mathsf x$, $\mathsf x\in\{\pi^k,\pi^k\zeta(3),\dots\}$\\
+$1$&even, $\le5$&remaining graphs&local-fourier-circuit&series&$\underline K\le\mathcal K_\Gamma\le\overline K$\\
+$0$&$\ge1$&series--parallel&series-parallel&exact&$\Q$\\
+$0$&$\ge1$&\evcell{non-SP, numerator within $k$,\\ periods known}&\evcell{scalar-periods, zero-polynomial,\\ series-fibre-zero, series-fibres}&exact&$\Q+\Q\zeta(3)+\Q\zeta(5)+\Q\zeta(3)^2$\\
+$0$&$\ge1$&remaining graphs&holomorphic-cube-series&series&$\underline K\le\mathcal K_\Gamma\le\overline K$
+\end{tabular}
+\end{center}
+\end{definition}
+\replay{\Repo{subject/evaluator/evaluate.py}, \Repo{subject/evaluator/README.md} (\S\S1--5).}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,
+  dq/.style={draw,rounded corners=2pt,align=center,inner sep=2pt,minimum width=3.3cm,minimum height=0.95cm,fill=black!5},
+  rq/.style={draw,rounded corners=2pt,align=center,inner sep=2pt,minimum width=3.3cm,minimum height=0.95cm},
+  oq/.style={rq,draw=red!70!black,thick}]
+\node[rq] (in) at (0,0) {input $(\Gamma,H,T,\lambda,\kappa,m)$\\ Definition~\ref{def:ev-entry}};
+\node[dq] (fx) at (4.0,0) {fixed vertices?};
+\node[dq] (ad) at (8.0,0) {admissible?\\ \eqref{eq:admissible}, Lemma~\ref{lem:ev-skeleton}};
+\node[dq] (co) at (12.0,0) {cutoffs $(\varepsilon,L)$?};
+\node[oq] (df) at (4.0,-1.35) {exact: defect routes\\ Theorem~\ref{thm:fixed}};
+\node[oq] (fb) at (8.0,-1.35) {interval: fourier-boundary\\ Axiom~\ref{ax:ev-enclosure}};
+\node[dq] (va) at (12.0,-2.7) {$\kappa\mapsto0$: Theorem~\ref{thm:uv};\\ $T\ge2$, or $T=1$, $n$ odd?};
+\node[dq] (sp) at (8.0,-2.7) {series--parallel?\\ ($H=T=1$ routes first)};
+\node[dq] (bu) at (4.0,-2.7) {numerator within $k$,\\ periods known?};
+\node[oq] (se) at (0,-2.7) {certified series\\ $T=0$: Theorem~\ref{thm:ser-series}\\ $T=1$: Axiom~\ref{ax:ev-enclosure}};
+\node[oq] (zv) at (12.0,-4.05) {exact $0$\\ Corollary~\ref{cor:vanishing}};
+\node[oq] (spo) at (8.0,-4.05) {exact $\Q[\lambda]$, $\sum_k\Q[\lambda]\pi^k$\\ Corollaries~\ref{cor:simplex}, \ref{cor:spkernel}};
+\node[oq] (pe) at (4.0,-4.05) {exact $\sum_\alpha\mathsf c_\alpha I_q(G;\alpha)$\\ Theorem~\ref{thm:per-expansion}};
+\draw[ar] (in)--(fx); \draw[ar] (fx)--node[lab,above]{no}(ad); \draw[ar] (ad)--node[lab,above]{yes}(co);
+\draw[ar] (fx)--node[lab,right]{yes}(df);
+\draw[ar] (co.south west)--node[lab,right,pos=0.6]{yes}(fb.north east);
+\draw[ar] (co)--node[lab,right]{no}(va);
+\draw[ar] (va)--node[lab,right]{yes}(zv); \draw[ar] (va)--node[lab,above]{no}(sp);
+\draw[ar] (sp)--node[lab,right]{yes}(spo); \draw[ar] (sp)--node[lab,above]{no}(bu);
+\draw[ar] (bu)--node[lab,right]{yes}(pe); \draw[ar] (bu)--node[lab,above]{no}(se);
+\end{tikzpicture}
+\caption{Dispatch of $\mathsf{Ev}$ at method auto; grey: tests; red: outputs with their justifying block.}
+\label{fig:ev-dispatch}
+\end{figure}
+
+\begin{proposition}[Dispatch correctness]\label{prop:ev-dispatch}
+$x\in\mathscr D_{\rm ev}$, method $\ne$ oracle; $\mathcal K:=\mathcal K_\Gamma(\lambda;m)$ (bulk), $\mathrm{Re}\,\mathrm i^{-nT}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)$ (cutoffs), coefficient of \eqref{eq:fixed} (fixed):
+\begin{equation}\label{eq:ev-dispatch}
+\rbox{\text{exact}:\ \mathsf{Ev}(x)=\mathcal K;\qquad \text{series}:\ \Big|\mathcal K-\sum_{j\le J}\mathsf s_j\Big|\le\operatorname{tail}_J\to0;\qquad \text{interval}:\ \underline K\le\mathcal K\le\overline K}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Route, identity, block; $G$: $\Gamma$ with series chains contracted, $\mathsf c_\alpha\in\Q$, $I_q$ of \eqref{eq:period}:
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+route&identity evaluated&block\\\hline
+single-edge&$\mathbb{RP}^0_{>0}=\text{point}$, $\mathcal K=\prod_{(e,i)}y^i_e$&Definition~\ref{def:kernel}\\
+$\kappa\ne0$, no cutoffs&$\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=\mathcal K_\Gamma(\lambda;m)$&Theorem~\ref{thm:uv}\\
+local-vanishing&$\Tzero=\rho_n^{\,T}=0$ ($T\ge2$; $T=1$, $n$ odd)&Corollary~\ref{cor:vanishing}\\
+series-parallel&\eqref{eq:spmove} to one edge, then \eqref{eq:dirichlet}&Corollaries~\ref{cor:simplex}, \ref{cor:spkernel}\\
+odd-symmetry-zero&\evcell{automorphism fixing $\lambda,m$ with sign $-1$\\ in \eqref{eq:signs}: $\mathcal K=-\mathcal K$}&Proposition~\ref{prop:signs}\\
+parallel-paths&\evcell{chains by \eqref{eq:dirichlet}, half-integer exponents;\\ parent graph by this table}&Corollary~\ref{cor:simplex}\\
+\evcell{scalar-periods, zero-polynomial, series-fibres,\\ series-fibre-zero, saved-source-polynomial}&$\mathcal K_\Gamma(\lambda;m)=\sum_\alpha\mathsf c_\alpha\,I_q(G;\alpha)$&Theorem~\ref{thm:per-expansion}\\
+holomorphic-cube-series&rational series with certified tail&Theorem~\ref{thm:ser-series}\\
+local-fourier-circuit&\evcell{$\mathcal K_\Gamma(\lambda;m)=\mathcal K^{1,\infty}_\Gamma(\lambda,0;m)$ (basic form,\\ Figure~\ref{fig:uvface}); \eqref{eq:ev-enclosure}}&Axiom~\ref{ax:ev-enclosure}\\
+fourier-boundary&\eqref{eq:ev-enclosure} for \eqref{eq:boundary}&Axiom~\ref{ax:ev-enclosure}\\
+defect routes&\eqref{eq:fixed} on the caterpillar, closed forms&Theorem~\ref{thm:fixed}; \cite{Fernandez,FernandezPaquette}
+\end{tabular}
+\end{center}
+saved-source-polynomial: stored period-route output, recomputed in Calculation~\ref{calc:ev-tests}.
+\end{proof}
+\origin{vanishing: Pfaffian factor $\Tzero$; $\pi$-powers: $\Tzero$; periods and $\zeta$-values: Kirchhoff factor $\Uhol$ at pole $q$; sources: current factor $\Jl$; words: word factor $\Wm$.}
+\replay{every route exercised: \Repo{subject/evaluator/tests.py}, \Repo{subject/evaluator/tests.log}.}
+
+\begin{calculation}[Cost per route]\label{calc:ev-cost}
+\texttt{bench.py}: $124$ cases, one process each; median of $3$ runs below $5$ s; RSS: peak over cases:
+\begin{center}\scriptsize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllllll@{}}
+route&kind&$T$&$n$&cases&median wall [s]&peak RSS [MB]\\\hline
+local-vanishing&exact&$1;2;2;3$&$3;1;2;1$&$1;2;4;1$&$0.000$&$97$--$98$\\
+series-parallel&exact&$0$&$1;2;3;4;5$&$5;12;3;3;4$&$0.004;0.018;0.672;0.011;0.140$&$98;100;282;98;112$\\
+series-parallel&exact&$1$&$2;4$&$12;5$&$0.082;0.104$&$102;137$\\
+saved-source-polynomial&exact&$1$&$4$&$4$&$0.005$&$99$\\
+zero-polynomial&exact&$1$&$4$&$1$&$1.168$&$149$\\
+series-fibre-zero&exact&$0$&$4$&$1$&$0.029$&$99$\\
+scalar-periods&exact&$0$&$3;4;5$&$11;7;3$&$0.079;0.583;7.438$&$124;152;219$\\
+scalar-periods&exact&$1$&$4$&$5$&$1.290$&$166$\\
+scalar-periods, $k=6$&exact&$0$&$3;4$&$1;1$&$2.549;105.243$&$301;790$\\
+holomorphic-cube-series&series&$0$&$3;4;5;6$&$1;3;4;2$&$0.637;3.388;1.924;12.391$&$214;402;385;307$\\
+holomorphic-cube-series&interval&$0$&$1$&$2$&$3.259$&$98$\\
+local-fourier-circuit&interval&$1$&$2$&$3$&$11.094$&$98$\\
+fourier-boundary&interval; series&$1$; $1;2$&$1$; $3;2$&$2$; $1;1$&$0.284$; $0.024;0.020$&$98$; $103;103$\\
+defect-gauge-box&exact&$0$&$1$&$3$&$0.015$&$99$\\
+defect-ordered-fan&exact&$0$&$1,\dots,9$&$1$ each&$0.001$&$97$--$98$\\
+oracle-lattice&numeric&$0$; $1$&$1;2;3$; $2$&$1$ each&$0.055;3.375;32.276$; $0.174$&$101;184;1729$; $102$
+\end{tabular}
+
+\smallskip
+\begin{tabular}{@{}llllll@{}}
+route&case&$(H,T)$&width&cells&wall [s]\\\hline
+holomorphic-cube-series&$C_3$&$(2,0)$&$\frac12$; $\frac1{10}$&$255$; $16383$&$0.111$; $6.406$\\
+local-fourier-circuit&$\Theta_{111}$&$(0,1)$&$64$; $16$; $8$&$1083$; $8748$; $46128$&$1.096$; $11.094$; $60.143$\\
+fourier-boundary&$C_2$, $\kappa_1=1$, $(\varepsilon,L)=(2,14)$; $(2,\infty)$&$(0,1)$&$\frac1{100}$; $\frac18$&$512$; $1152$&$0.134$; $0.434$
+\end{tabular}
+\end{center}
+Summary: cases $124$; error/killed $3$; load average median $17.2$, max $150.0$ ($14$ cores); RSS after import $97$ MB (median).
+\end{calculation}
+\origin{scalar-periods: numerator of $\Wm\,\Tzero\wedge\Jl$, periods of $\Uhol$ at pole $q$; local-vanishing: $\Tzero=0$.}
+\replay{\Repo{subject/evaluator/bench.py} (slices $0{:}20,\dots,100{:}124$), \Repo{subject/evaluator/bench.log} (rows, summary).}
+
+\begin{calculation}[Test suite]\label{calc:ev-tests}
+\texttt{tests.py}, seed $20261214$; each group through $\mathsf{Ev}$ against the stated value:
+\begin{center}\scriptsize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrlr@{}}
+group&tests&content&PASS\\\hline
+closed forms&$13$&$C_{H+1}$, $H=2..5$, $3$ sources each: $\frac{(-1)^H}{H!}\det(\lambda_0,\dots,\lambda_{H-1})$; $\Theta_{111}$ at $(0,1)$: $\pi$&$13$\\
+atlas&$47$&\evcell{$3$ records per family, $16$ families: $46$ recomputed $=\mathsf c_{\rm htk}\cdot$value ($21$ series-parallel,\\ $23$ scalar-periods, $2$ zero-polynomial); V0444 dispatched to holomorphic-cube-series}&$47$\\
+$T=1$&$35$&\evcell{$16$ thetas at $(H,1)$, $H=0..5$, closed form; $15$ atlas thetas at $T=1$;\\ $5$ SP graphs of $(D,n)=(2,4)$ at $(1,1)$; $C_{H+2}$ at $(H,1)$: $0$}&$35$\\
+$\kappa\ne0$&$13$&\evcell{$K_{3,3}$ at $(1,1)$: \eqref{eq:uvcontrols}; $50$ archived outputs, $10$ again by method periods;\\ $C_2$ boundary intervals; thetas at $(2,1)$: $\mathcal K(\kappa)=\mathcal K(0)$}&$13$\\
+$T\ge2$&$13$&polygons, thetas, $(H,T)\in\{(0,2),(1,2),(2,2),(0,3),(1,3),(3,2),(2,3),(0,4)\}$: $0$&$13$\\
+fixed vertices&$7$&\evcell{gauge box $\frac{2X_{d_1}+X_{d_2}}{96}$, $336$ coefficients $=$ \cite{Fernandez} (C.10); fan $\frac1{32\pi^2}$, $\frac{1}{60(16\pi^2)^2}$, $-\frac{1}{40(16\pi^2)^2}$;\\ zero modes $\frac{(-1)^{n+1}}{(16\pi^2)^n(n+1)!}$, $n=1..7$; $100$ coefficients $=$ recurrence of \cite{FernandezPaquette}}&$7$\\
+series, oracle&$5$&\evcell{cube series $C_3$: $[\underline K,\overline K]\ni\frac12$; local Fourier $\Theta_{111}$: $[\underline K,\overline K]\ni\pi$;\\ V0603 auto: series, exact: UnsupportedCase; oracle $C_3$}&$5$\\
+errors&$19$&UnsupportedCase and ValueError paths of Definition~\ref{def:ev-entry}&$19$
+\end{tabular}
+\end{center}
+\begin{equation}\label{eq:ev-tests}
+\rbox{\text{tests.log}:\ 152\ \text{tests},\ 152\ \text{PASS},\ 0\ \text{FAIL},\ 826.8\ \text{s};\qquad \text{replay}:\ 152\ \text{PASS},\ 0\ \text{FAIL},\ 201.6\ \text{s}}
+\end{equation}
+\end{calculation}
+\origin{closed forms, $T=1$: $\Tzero$, $\Jl$; atlas: $\Uhol$ at pole $q$; $\kappa\ne0$: $\Ttop$; $T\ge2$: $\Tzero=0$; fixed vertices: $\bar J^a$ for $\Jl$.}
+\replay{\Repo{subject/evaluator/tests.log}, \Repo{subject/evaluator/tests_replay.log} (summary; guard exit 0, 882 MB).}
+
+\subsection{Independent verification}\label{sec:ev-independent}
+
+\begin{calculation}[Independent verification of twenty statements]\label{calc:ev-independent}
+Own code \texttt{vlib.py} (own $\Omega^\kappa_\Gamma$), \texttt{vnum.py}, \texttt{vperiod.py}; engine in row 20:
+\begin{center}\scriptsize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}w{r}{8pt}w{l}{59pt}w{l}{110pt}w{l}{101pt}w{l}{144pt}w{l}{20pt}@{}}
+&statement&independent method&instances&result&script\\\hline
+1&Prop.~\ref{prop:count}, Calc.~\ref{calc:census}&edge augmentation, WL$+$VF2&\evcell{$(2,1..5)$, $(3,1..3)$;\\ $(2,6)$, $(3,4)$, $(4,3)$}&\evcell{$1,1,3,13,70$; $1,2,16$;\\ $608$, $230$, $42$}&v1\\
+2&Calc.~\ref{calc:reach}, $n=3$&core subdivisions, bitmask&$(D,3)$, $D=2..6$&$3,16,42,116,242$; $0$ mismatches&v1\\
+3&Prop.~\ref{prop:local}&brute force&\evcell{$202{,}753$ subgraphs,\\ $7{,}375{,}069$ edge subsets}&\evcell{$0$ mismatches, $0$ violations;\\ control: $197$ violations}&v1\\
+4&Prop.~\ref{prop:chain}&all chain selections&$1{,}666$ selections&$0$ mismatches; $n'=n-\nu+1$: $0$ failures&v1\\
+5&Prop.~\ref{prop:basic}&exact exterior algebra&$15$ classes, $n\le4$, $N\le10$&$\iota_E$: $15/15$; degree $14/14$; scaling $7/7$&v7\\
+6&Thm.~\ref{thm:uv}&own cutoff kernel, mpmath&\evcell{$\Theta_{111}$ at $(0,1)$;\\ $K_4-e$ at $(1,1)$}&\evcell{$|\mathcal K^{\varepsilon,L}-\pi|=6.4\cdot10^{-8}$ at $\varepsilon=10^{-8}$;\\ $2.0944093$ vs $\frac{2\pi}3$; $-3.1415969$ vs $-\pi$}&v2\\
+7&Calc.~\ref{calc:uv}~(a)&own kernel, closed form&$C_2$, root $v_*=0$&$\mathrm i^{-1}\mathcal K^{2,14}=-0.49676961681553047316$&v2\\
+8&Lemma~\ref{lem:traces}&exact integer polynomial forms&$n=2..6$, $\le12$ variables&all components $0$; controls $\tr\mathsf X^5,\tr\mathsf X^9\ne0$&v3\\
+9&Thm.~\ref{thm:square}&exact Pfaffian&\evcell{$n=1..6$; $10$ families,\\ $n\le6$, $N\le13$}&$\Pf\wedge\Pf=0$; $\Pf=0$ for $n$ odd&v3\\
+10&Lemma~\ref{lem:column}&exact&$n=2,4,6$, $30$ columns&$30/30$; control $30/30$ nonzero&v3\\
+\end{tabular}\par\nointerlineskip\begin{tabular}{@{}w{r}{8pt}w{l}{59pt}w{l}{110pt}w{l}{101pt}w{l}{144pt}w{l}{20pt}@{}}
+11&Thm.~\ref{thm:dipole}&exact $\Omega_\Gamma$, random graphs&$122$ graphs, $1121$ placements&$1121/1121$; controls $122/122$, $121/122$&v3\\
+12&Lemma~\ref{lem:elimination}&exact rationals&$300$ instances, $H\le3$, $T\le2$&$300/300$; sign-flipped control fails $49/50$&v4\\
+13&Prop.~\ref{prop:dressed}&quadrature, closed forms&$5$ graphs, $3$ parameter pairs&rel.\ $1.9\cdot10^{-11}$ (path) to $1.2\cdot10^{-7}$&v4\\
+14&Thm.~\ref{thm:duality}&own planar dual, quadrature&\evcell{$C_3,C_4,K_4-e,C_5$;\\ $q\in\{1.7,2,2.45\}$}&rel.\ $1.5\cdot10^{-10}$ ($C_3$) to $3.2\cdot10^{-6}$&v5\\
+15&Prop.~\ref{prop:shift}&quadrature, $C_4$ closed form&$\Theta$, $C_4$, $K_4-e$&rel.\ $8.3\cdot10^{-11}$, $2.0\cdot10^{-9}$, $3.2\cdot10^{-7}$&v6\\
+16&Prop.~\ref{prop:shift}, nesting&integer enumeration&\evcell{$\Theta,C_4,K_4-e,K_4$, prism,\\ $K_{3,3}$, $K_5$; $q=2,3,4$}&$\mathcal P_q(G)\subset\mathcal P_{q+1}(G)$: $0$ failures&v6\\
+17&Thm.~\ref{thm:wheels}&$2$ analytic, 3D quadrature&$I_2(W_3;1)$&\evcell{$7.21234141895767$ vs\\ $6\zeta(3)=7.212341418957566$}&v6\\
+18&Calc.~\ref{calc:polygon}&\evcell{exact $\mathsf d(t)(\sum_et_e)^{H+1}$;\\ quadrature}&\evcell{exact $H=2..6$;\\ numeric $H=2,3,4$}&\evcell{$5/5$; $6.4999999990$, $18.0000000672$,\\ $20.250003541$ vs $6.5$, $18$, $20.25$}&v7\\
+19&Calc.~\ref{calc:theta}&exact $\mathsf d\,U^{3/2}=\frac12$; mpmath&$5$ points, $2$ cycle bases&$3.14159265358581$, difference $-4.0\cdot10^{-12}$&v7\\
+20&Def.~\ref{def:ev-entry}, engine&\texttt{htk.kernel\_exact}&\evcell{polygons $H=2..5$,\\ $\Theta_{111}$, $K_4-e$}&$-\frac52,\frac{35}3,\frac{735}2,-58212$; $\pi$; $\frac{2\pi}3$, $-\pi$&v8
+\end{tabular}
+\end{center}
+\begin{equation}\label{eq:ev-independent}
+\rbox{20\ \text{statements}:\ \ \text{independent value}=\text{paper value};\qquad 0\ \text{disagreements}}
+\end{equation}
+\end{calculation}
+\origin{rows 1--4: counts of $\Uhol\,\Tzero\wedge\Jl$; 5--11: $\Tzero$, $\Jl$; 12--17: $\Uhol$ at pole $q$; 18--20: all four factors.}
+\replay{\Repo{subject/verification/INDEPENDENT.md}, \Repo{subject/verification/vlib.py}; script v$k$: file \texttt{v$k$\_*.py} of that folder.}

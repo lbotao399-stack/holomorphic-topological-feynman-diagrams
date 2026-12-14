@@ -1,0 +1,839 @@
+\section{Periods}\label{sec:periods}
+\storyline{Which numbers can a kernel take?}{\eqref{eq:per-expansion}, \eqref{eq:spkernel}, \eqref{eq:lowloop}, \eqref{eq:wheels}, \eqref{eq:half}, \eqref{eq:three}, \eqref{eq:fourloop}, \eqref{eq:ring}}
+
+\subsection{Sectors and convergence}
+
+\begin{definition}[Hepp sectors]\label{def:per-sector}
+$G$ connected, $N=|I_G|\ge2$; $h(F)$: cycle rank of $(V_G,F)$; ordering $\mathbf e=(e_1,\dots,e_N)$ of $I_G$; prefixes $F_k$; ratios $x_k$:
+\begin{equation}\label{eq:per-ratios}
+F_k=\{e_1,\dots,e_k\},\qquad t_{e_N}=1,\qquad t_{e_k}=\prod_{j=k}^{N-1}x_j\quad(k<N),\qquad 0<x_j<1 .
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Greedy cotree factorization]\label{lem:per-greedy}
+$\mathcal T(G)$: spanning trees; $U_{\mathbf e}$: sector polynomial of $\mathbf e$ (Figure~\ref{fig:per-sector}):
+\begin{equation}\label{eq:per-greedy}
+U_G\big(t(x)\big)=\prod_{k=1}^{N-1}x_k^{h(F_k)}\,U_{\mathbf e}(x),\qquad U_{\mathbf e}=\sum_{\mathcal T\in\mathcal T(G)}\prod_{k=1}^{N-1}x_k^{|F_k\setminus\mathcal T|-h(F_k)},\qquad 1\le U_{\mathbf e}\le|\mathcal T(G)| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\mathcal T_{\mathbf e}$: Kruskal's tree in the order $\mathbf e$ \cite[Lemma~2.8]{panzer2023}; $\mathcal T\cap F_k$ a forest; \eqref{eq:kirchhoff}; $[\,\cdot\,]\in\{0,1\}$:
+\begin{gather*}
+\deg_{x_k}\prod_{e\notin\mathcal T}t_e(x)=|F_k\setminus\mathcal T|\ge h(F_k),\qquad |F_k\setminus\mathcal T_{\mathbf e}|=h(F_k),\qquad |F_k\setminus\mathcal T|-|F_{k-1}\setminus\mathcal T|=[e_k\notin\mathcal T],\\
+[x^0]\,U_{\mathbf e}=1\ \ (\mathcal T=\mathcal T_{\mathbf e}),\qquad 0\le\text{each monomial}\le1\ \ \text{on }[0,1]^{N-1}.\qedhere
+\end{gather*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: in each sector $U^{-q}$ is a monomial times a denominator between $1$ and $|\mathcal T(G)|$.}
+\replay{$908$ sectors, $12{,}700$ factorizations: \Repo{explore/circuit-general/core-period-stabilization/verify.py}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\node[vx,label=left:{\small$a$}] (a) at (0,0) {}; \node[vx,label=above:{\small$b$}] (b) at (1.3,0.75) {};
+\node[vx,label=below:{\small$c$}] (c) at (1.3,-0.75) {}; \node[vx,label=right:{\small$d$}] (d) at (2.6,0) {};
+\draw[very thick,red!70!black] (a)--node[lab,above left]{$e_1$}(b); \draw[very thick,red!70!black] (b)--node[lab,right]{$e_2$}(c);
+\draw[thick,dashed] (a)--node[lab,below left]{$e_3$}(c); \draw[very thick,red!70!black] (c)--node[lab,below right]{$e_4$}(d);
+\draw[thick,dashed] (b)--node[lab,above right]{$e_5$}(d);
+\node[anchor=west,font=\small] at (3.3,0) {$\begin{array}{c|cccc}k&1&2&3&4\\\hline h(F_k)&0&0&1&1\\ e_k\in\mathcal T_{\mathbf e}&\checkmark&\checkmark&&\checkmark\end{array}$};
+\node[anchor=west,font=\small] at (7.0,0) {$\begin{array}{l}U_{K_4-e}\big(t(x)\big)=x_3x_4\,U_{\mathbf e}(x),\\ U_{\mathbf e}=1+x_2+x_4+x_1x_2+x_2x_4\\ \qquad\ +x_1x_2x_4+x_2x_3x_4+x_1x_2^2x_3x_4\end{array}$};
+\end{tikzpicture}
+\caption{Sector $t_{e_1}<\dots<t_{e_5}$ of $K_4-e$: greedy tree $\mathcal T_{\mathbf e}$ red, cotree dashed; $U_{\mathbf e}$ has constant term $1$ and $8$ terms.}
+\label{fig:per-sector}
+\end{figure}
+
+\begin{proposition}[Convergence criterion, half-integer poles included]\label{prop:per-conv}
+$q\in\tfrac12\Z_{>0}$, $\mathsf p\in\Q[t]$ homogeneous of degree $h_Gq-N$, $\omega=\mathsf p\,U_G^{-q}\,\iota_E\bigwedge_edt_e$; margin $\theta(S)$ of each $\alpha$ with $[t^{\alpha-1}]\mathsf p\ne0$:
+\begin{equation}\label{eq:per-conv}
+\rbox{\int_{\RP}|\omega|<\infty\iff\theta(S):=\sum_{e\in S}\alpha_e-q\,h(S)>0\qquad\forall\,\varnothing\ne S\subsetneq I_G}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Sector form} Jacobian $\prod_kx_k^{k-1}$ of \eqref{eq:per-ratios}; \eqref{eq:per-greedy}; $\theta(F_k)\in\tfrac12\Z$:
+\begin{equation*}
+t^{\alpha-1}U_G^{-q}\,\iota_E\textstyle\bigwedge_edt_e\ \mapsto\ \displaystyle\prod_{k=1}^{N-1}x_k^{\theta(F_k)-1}\,U_{\mathbf e}^{-q}\,d^{N-1}x,\qquad \int_0^1x^{c-1}dx<\infty\iff c>0\iff c\ge\tfrac12 .
+\end{equation*}
+\step{2}{Monomials} $1\le U_{\mathbf e}\le|\mathcal T(G)|$; every $S$ is a prefix $F_k$ of some ordering $\mathbf e$.
+\step{3}{Signed numerators} $\alpha\mapsto(\theta(F_k))_{k<N}$ injective; $r$: least exponent of $x_k$ in the sector numerator, coefficient $f_0\ne0$, $|f_0|\ge c_0>0$ on an open set:
+\begin{equation*}
+x_k^{\,r}\big(f_0+x_kf_1\big),\quad r\le-1\iff\exists\,\alpha:\ \theta(F_k)\le0\ \Rightarrow\ \int|\omega|\ge c\int_0x_k^{\,r}dx_k=\infty;\quad \Leftarrow:\ \text{Step 2}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at pole $q$; half-integer $q$ from the $U^{-1/2}$ of $\rho_n$ in $\Tzero$; monomials: \cite[Proposition~2.9]{panzer2023}.}
+\replay{$430{,}388$ sector coordinates: \Repo{explore/circuit-general/core-period-stabilization/verify.py}.}
+
+\begin{definition}[Period spaces]\label{def:Pq}
+$G$ connected, $q\in\tfrac12\Z_{>0}$; $I_q(G;\alpha)$, $\sum_e\alpha_e=h_Gq$: \eqref{eq:period}; convergence: \eqref{eq:per-conv}:
+\begin{equation}\label{eq:Pq}
+\mathcal P_q(G)=\operatorname{span}_\Q\Big\{I_q(G;\alpha):\ \alpha\in\Z^{I_G}_{>0},\ \theta(S)>0\ \ \forall\,\varnothing\ne S\subsetneq I_G\Big\},\qquad \mathcal P_\infty(G)=\displaystyle\bigcup_{q\in\Z_{>0}}\mathcal P_q(G).
+\end{equation}
+\end{definition}
+
+\subsection{Period expansion of kernels}
+
+\begin{theorem}[Period expansion of kernels]\label{thm:per-expansion}
+$\Gamma\in\mathcal G_{H,T}(n)$, $n\ge1$, $T\le1$, $m$ a finite word; $\lambda^\beta$: monomials in $\lambda^i_v$, $v\ne v_*$; every $\alpha$ with $[t^{\alpha-1}\lambda^\beta]\mathsf p\ne0$ satisfies \eqref{eq:per-conv}:
+\begin{equation}\label{eq:per-expansion}
+\rbox{\begin{gathered}
+q_\Gamma=(n+1)\big(H+\tfrac T2\big)+|m|,\qquad \Wm\,\Omega_\Gamma=\mathsf p(t,\lambda)\,U^{-q_\Gamma}\,\iota_E\textstyle\bigwedge_edt_e,\qquad \mathsf p\in\Q[t,\lambda],\\
+\deg_t\mathsf p=nq_\Gamma-N,\qquad \deg_\lambda\mathsf p=Hn+|m|,\qquad [\lambda^\beta]\,\mathcal K_\Gamma(\lambda;m)=\displaystyle\sum_{\alpha}\big[t^{\alpha-1}\lambda^\beta\big]\mathsf p\cdot I_{q_\Gamma}(\Gamma;\alpha)\in\mathcal P_{q_\Gamma}(\Gamma)
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Currents} $M^{-1}=\operatorname{adj}M/U$; $y^0$: a tree routing, $\Q$-linear in $\lambda$; \eqref{eq:network}, \eqref{eq:cycles}, \eqref{eq:forms}:
+\begin{equation*}
+y=y^0-\frac{C^{\mathsf T}\operatorname{adj}(M)\,Ct\,y^0}{U},\qquad \rho_n=U^{-\frac{n+1}2}\,\Pf\Big(-\tfrac12\,dM\operatorname{adj}(M)\wedge dM\Big).
+\end{equation*}
+\step{2}{Count} Powers of $U^{-1}$: $|m|$ ($\Wm$), $H$ ($\Uhol$), $Hn$ ($\Jl$), $\tfrac T2(n+1)$ ($\Tzero$), sum $q_\Gamma$; $\Wm\Omega_\Gamma=U^{-q_\Gamma}\sum_e\mathsf f_e\bigwedge_{f\ne e}dt_f$, $\mathsf f_e\in\Q[t,\lambda]$.
+\step{3}{Polynomial} \eqref{eq:degree}, \eqref{eq:count}: $\mathsf f_e=(-1)^et_eU^{q_\Gamma}\mathsf d$; $t_0\mathsf f_1=-t_1\mathsf f_0$, so $t_0\mid\mathsf f_0$, $\mathsf p:=\mathsf f_0/t_0$; $\deg_t\mathsf p$: \eqref{eq:scaling}.
+\step{4}{Coefficients} \eqref{eq:exponent} at $j=0$, \eqref{eq:currentbound}: $\int_{\RP}|\mathsf p(t,\lambda)|U^{-q_\Gamma}<\infty$ $\forall\lambda$; $\{\lambda^{(g)}\}$: a unisolvent grid for degree $Hn+|m|$; \eqref{eq:kernel}:
+\begin{equation*}
+[\lambda^\beta]\mathsf p=\sum_gr_{\beta g}\,\mathsf p\big(\cdot,\lambda^{(g)}\big),\ \ r_{\beta g}\in\Q\ \Rightarrow\ \int_{\RP}\big|[\lambda^\beta]\mathsf p\big|\,U^{-q_\Gamma}<\infty\ \overset{\eqref{eq:per-conv}}{\Longrightarrow}\ \text{surviving }\alpha\ \text{convergent}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at pole $q_\Gamma$: raised by $|m|$ ($\Wm$), $Hn$ ($\Jl$), $\tfrac T2(n+1)$ ($\Tzero$); numerator $\mathsf p$ from $\Jl$ and $\Wm$.}
+\replay{atlas kernels as period sums: \Repo{subject/foundations/checks/sp_kernels.py}.}
+
+\subsection{Levels, finite span, minors and rational powers}
+
+\begin{proposition}[Dimension shift]\label{prop:shift}
+$q>0$, $\alpha\in\R^{I_G}_{>0}$ convergent; $\mathbf 1_F$: indicator of $F\subseteq I_G$:
+\begin{equation}\label{eq:shift}
+\rbox{I_q(G;\alpha)=\sum_{\mathcal T\in\mathcal T(G)}I_{q+1}\big(G;\alpha+\mathbf 1_{I_G\setminus\mathcal T}\big),\qquad \mathcal P_q(G)\subseteq\mathcal P_{q+1}(G)\ \ (q\in\tfrac12\Z_{>0})}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\eqref{eq:kirchhoff}, $|I_G\setminus\mathcal T|=h_G$; each summand is the old integrand times a factor in $[0,1]$:
+\begin{equation*}
+t^{\alpha-1}U_G^{-q}=\sum_{\mathcal T}t^{\alpha+\mathbf 1_{I_G\setminus\mathcal T}-1}\,U_G^{-q-1},\qquad 0\le\frac{\prod_{e\notin\mathcal T}t_e}{U_G}\le1,\qquad \textstyle\sum_e\big(\alpha+\mathbf 1_{I_G\setminus\mathcal T}\big)_e=(q+1)h_G .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: $U/U=1$ raises the level by one, the pole shift of one current letter of $\Wm$.}
+\replay{$44$ random wheel monomials, $0$ failures: \Repo{explore/circuit-general/wheel-sharp/check_qmono.py}.}
+
+\begin{calculation}[Shift on the bigon]\label{calc:per-bigon}
+$C_2$: edges $e_0,e_1$, $\mathcal T(C_2)=\{\{e_0\},\{e_1\}\}$, $\alpha_0+\alpha_1=q$, $\Gamma(z+1)=z\Gamma(z)$:
+\begin{equation}\label{eq:per-bigon}
+I_q(C_2;\alpha_0,\alpha_1)=\frac{\Gamma(\alpha_0)\Gamma(\alpha_1)}{\Gamma(q)}=\frac{(\alpha_1+\alpha_0)\Gamma(\alpha_0)\Gamma(\alpha_1)}{\Gamma(q+1)}=I_{q+1}(C_2;\alpha_0,\alpha_1+1)+I_{q+1}(C_2;\alpha_0+1,\alpha_1).
+\end{equation}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol=(t_0+t_1)^{-q}$ of the bigon.}
+\replay{\Repo{explore/circuit-general/wheel-sharp/check_qmono.py}; bigon step of \Repo{subject/foundations/checks/sp_periods.py}.}
+
+\begin{axiom}[Graph motive; imported \cite{bloch2006,brown2015}]\label{ax:per-motive}
+$P^G\to\mathbb P^{N-1}$: iterated blow-up of $\{t_e=0,\ e\in S\}$, $S$ bridgeless; $Y_G$, $\partial P^G$: strict transform of $\{U_G=0\}$, total transform of the coordinate simplex:
+\begin{equation}\label{eq:per-motive}
+\begin{gathered}
+\mathrm{mot}_G=H^{N-1}\big(P^G\setminus Y_G,\ \partial P^G\setminus(\partial P^G\cap Y_G)\big),\qquad \dim_\Q\mathrm{Per}(\mathrm{mot}_G)<\infty,\\
+q\in\Z_{>0},\quad \textstyle\sum_{e\in S}(\alpha_e-1)\ge q\,h(S)-|S|+1\ \ \forall\,S\subsetneq I_G,\ h(S)>0\quad\Longrightarrow\quad I_q(G;\alpha)\in\mathrm{Per}(\mathrm{mot}_G).
+\end{gathered}
+\end{equation}
+Source: \cite[Definition~6.4, Lemma~6.12 with parameters $(q,0)$, Definition~7.3]{brown2015}.
+\end{axiom}
+
+\begin{theorem}[Finite span and stabilization]\label{thm:finite}
+$G$ connected, $q\in\Z_{>0}$; absolutely convergent $\mathsf p\,U_G^{-q}\iota_E\bigwedge_edt_e$, $\mathsf p\in\Q[t]$, integrate into $\mathcal P_q(G)$ (Step 2 of Proposition~\ref{prop:per-conv}):
+\begin{equation}\label{eq:per-finite}
+\rbox{\mathcal P_q(G)\subseteq\mathcal P_{q+1}(G)\subseteq\mathcal P_\infty(G)\subseteq\mathrm{Per}(\mathrm{mot}_G),\qquad \dim_\Q\mathcal P_\infty(G)<\infty,\qquad \mathcal P_q(G)=\mathcal P_\infty(G)\ \ (q\ge q_*)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\eqref{eq:per-conv} with integer margins; \eqref{eq:per-motive}; \eqref{eq:shift}; $q_*$: the largest level in a finite basis of $\mathcal P_\infty(G)$ chosen among periods:
+\begin{equation*}
+\theta(S)\ge1\iff\textstyle\sum_{e\in S}(\alpha_e-1)\ge q\,h(S)-|S|+1\qquad\Longrightarrow\qquad \mathcal P_q(G)\subseteq\mathrm{Per}(\mathrm{mot}_G)\ \ \forall q .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: every pole $q_\Gamma$ of \eqref{eq:per-expansion} at $T=0$ lands in one finite space $\mathcal P_\infty(\Gamma)$.}
+\replay{\Repo{explore/circuit-general/core-period-stabilization/DERIVATION.md} (shift terms: $2{,}082$).}
+
+\begin{axiom}[Connected minors; imported \cite{brylawski1972,seymour1977}]\label{ax:per-minor}
+$\mathrm M(G)$: cycle matroid; $\preceq$: minor relation:
+\begin{equation}\label{eq:per-minorax}
+\mathrm M(G')\preceq\mathrm M(G)\ \text{connected},\ e\in I_G\setminus I_{G'}\ \Rightarrow\ \exists\,\mathrm M'\in\{\mathrm M(G)\setminus e,\ \mathrm M(G)/e\}:\ \mathrm M'\ \text{connected},\ \mathrm M(G')\preceq\mathrm M'.
+\end{equation}
+\end{axiom}
+
+\begin{proposition}[Minor monotonicity with a level shift]\label{prop:per-minor}
+$e$ neither a bridge nor a self-loop, $q\in\Z_{\ge2}$, $\beta$ convergent on $G/e$, resp.\ $G\setminus e$, at level $q-1$; every summand converges:
+\begin{gather}
+I_{q-1}(G/e;\beta)=(q-1)\!\sum_{\mathcal T\not\ni e}\!I_q\big(G;\beta\oplus0_e+\mathbf 1_{I_G\setminus\mathcal T}\big),\notag\\
+I_{q-1}(G\setminus e;\beta)=(q-1)\!\sum_{\mathcal T\ni e}\!I_q\big(G;\beta\oplus(q-1)_e+\mathbf 1_{I_G\setminus\mathcal T}\big),\label{eq:per-delcon}\\
+\rbox{G'\preceq G,\ 2\text{-connected}:\quad \mathcal P_q(G')\subseteq\mathcal P_{q+|I_G|-|I_{G'}|}(G),\qquad \mathcal P_\infty(G')\subseteq\mathcal P_\infty(G)}\label{eq:per-minor}
+\end{gather}
+\end{proposition}
+\begin{proof}
+$U_G=t_eU_{G\setminus e}+U_{G/e}$; chart $t_g=1$ for one $g\ne e$; $f=\prod_{g\ne e}t_g^{\beta_g-1}$; boundary values of $fU_G^{1-q}$, $t_e^{q-1}fU_G^{1-q}$ at $t_e=0,\infty$:
+\begin{gather*}
+fU_{G/e}^{1-q}=(q-1)\int_0^\infty fU_{G\setminus e}U_G^{-q}dt_e,\qquad fU_{G\setminus e}^{1-q}=(q-1)\int_0^\infty t_e^{q-2}fU_{G/e}U_G^{-q}dt_e,\\
+U_{G\setminus e}=\sum_{\mathcal T\not\ni e}\ \prod_{g\notin\mathcal T,\,g\ne e}t_g,\qquad U_{G/e}=\sum_{\mathcal T\ni e}\ \prod_{g\notin\mathcal T}t_g;\qquad \text{Tonelli}.
+\end{gather*}
+
+$I_q$ is a function of $\mathrm M(G)$; induction on $|I_G|-|I_{G'}|$ with \eqref{eq:per-minorax}; \eqref{eq:shift}.
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: deletion--contraction of $U$. $\mathcal P_2(K_4)=\Q\zeta(3)$, $\mathcal P_2(\mathrm{prism})=0$: the level shift is needed.}
+\replay{$230$ minor pairs, $3{,}301$ identities, $0$ mismatches: \Repo{explore/circuit-general/period-tower/minors.py}.}
+
+\begin{theorem}[Effective reduction at rational powers]\label{thm:per-effective}
+$G$ connected, chart $t_{e_N}=1$, $q,\alpha_e\in\Q_{>0}$, $\sum_e\alpha_e=h_Gq$, residues mod $\Z$ fixed; $x=(q,\alpha_{e_1},..,\alpha_{e_{N-1}})$; cotree indicators $v\in\{0,1\}^{N-1}$, $\hat v=(1,v)$:
+\begin{equation}\label{eq:per-effective}
+\rbox{\begin{gathered}\Pi_G=\operatorname{conv}\{v\},\qquad \mathrm{Cone}_G=\textstyle\sum_v\R_{\ge0}\hat v,\qquad I_q(G;\alpha)<\infty\iff x\in\operatorname{int}\mathrm{Cone}_G,\\
+\dim_\Q\operatorname{span}_\Q\big\{I_q(G;\alpha):\ x\in\operatorname{int}\mathrm{Cone}_G,\ \text{fixed residues}\big\}\le(N-1)!\,\operatorname{vol}_{N-1}\Pi_G\end{gathered}}
+\end{equation}
+Finite computation over $\Q$ returns a level $q_*$ and reduces each member to convergent periods of $G$ of levels $\le q_*$.
+\end{theorem}
+\begin{proof}
+\step{1}{Convergence} $t_i=e^{r_i}$: $\max_vt^v\le U_G\le|\mathcal T(G)|\max_vt^v$; integrand between $|\mathcal T(G)|^{-q}$ and $1$ times $\exp(a\cdot r-q\max_vv\cdot r)$.
+\step{2}{Deformation} Generic heights $\eta_v\in\Z_{\ge0}$; $y=(p,b)$ interior, $\ell$ linear; multiply by $U^{(s)}$, integrate $t_i\partial_{t_i}$:
+\begin{equation*}
+U^{(s)}=\sum_vs^{\eta_v}t^v,\qquad I_s(x)=\int_{\R^{N-1}_{>0}}t^a\big(U^{(s)}\big)^{-q}\prod_i\frac{dt_i}{t_i},\qquad \sum_v\ell(\hat v)\,s^{\eta_v}I_s(y+\hat v)=\ell(y/p)\,I_s(y).
+\end{equation*}
+\step{3}{Boxes} Regular triangulation by $\eta$, bases $\mathsf M$; generic $\mathbf d\in-\operatorname{int}\mathrm{Cone}_G$ assigns $x$ to one $\mathsf M$; $|\det\mathsf M|$ box points; $\sum_{\mathsf M}|\det\mathsf M|=(N-1)!\operatorname{vol}\Pi_G$.
+\step{4}{Lowering} $x=y+\hat v_i$, $\hat v_i\in\mathsf M$, outside the box: Step 2 with the dual functional; unitriangular at $s=0$ after scaling by $s^{\rm height}$.
+\step{5}{Specialization} Box vector $Y$: $Y'=\mathsf J(s)Y$ over $\Q(s)$; cyclic vector at $s=1$; indicial polynomial; exceptional orders need levels up to $q_*$. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at a rational pole: the cotree monomials of $U$ span $\Pi_G$.}
+\replay{$36$ tests, $2{,}792$ classes: \Repo{papers/I_circuits/verification/first-level.py}; record \Repo{notes/reviews/2026-12-13-rational-poles.md}.}
+
+\begin{corollary}[First level of series--parallel extensions]\label{cor:per-first}
+$G$ from $C_2$ by replacing edges by two edges in series or in parallel; fixed residues; sets $\mathcal J\subset(0,q)$ (leaves: all powers of the residue):
+\begin{equation}\label{eq:per-first}
+\rbox{\begin{gathered}\dim_\Q\operatorname{span}\{I_q(G;\alpha)\}\le1,\qquad \text{series}:\ (\mathcal J_1+\mathcal J_2)\cap(0,q),\qquad \text{parallel}:\ (\mathcal J_1+\mathcal J_2-q)\cap(0,q),\\
+q\ \text{attained}\iff q\in\mathcal J_{\rm root,1}+\mathcal J_{\rm root,2};\qquad \text{first attained level}=q_*,\ \text{binary search over}\le N\ \text{levels}\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Steps 1--3 of Theorem~\ref{thm:sp} at rational powers; \eqref{eq:per-conv}: every intermediate power in $(0,q)$; fixed residues, $\Gamma(z+1)=z\Gamma(z)$:
+\begin{equation*}
+\frac{\Gamma(a_1)\Gamma(a_2)}{\Gamma(a_1+a_2)}\ \ (\text{series}),\qquad \frac{\Gamma(q-a_1)\Gamma(q-a_2)}{\Gamma(2q-a_1-a_2)}\ \ (\text{parallel}),\qquad \frac{I_q(G;\alpha)}{I_{q'}(G;\alpha')}\in\Q_{>0};
+\end{equation*}
+each split raises $\dim\Pi_G$ by one: a box point at level $\le N$ (Theorem~\ref{thm:per-effective}); \eqref{eq:shift}. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ of a series--parallel network: one Gamma ratio per move.}
+\replay{$300{,}276$ accepted classes: \Repo{papers/I_circuits/verification/first-level.py}; \Repo{notes/reviews/2026-12-13-first-level.md}.}
+
+\begin{calculation}[First level]\label{calc:per-first}
+\step{1}{Graph} Two parallel triples in series, closed by one edge (Figure~\ref{fig:per-first}); $N=7$, $h_G=5$, integer residues.
+\step{2}{Rules} \eqref{eq:per-first}: a triple needs $3(q-1)-2q\ge1$, so $q\ge4$; at $q=4$: leaves $3$, triple $3+3-4=2$, $2+3-4=1$; series $1+1=2$; closing edge $2$.
+\step{3}{Integral} Per triple $\frac{\Gamma(1)^2}{\Gamma(2)}\cdot\frac{\Gamma(2)\Gamma(1)}{\Gamma(3)}$; series $\frac{\Gamma(1)^2}{\Gamma(2)}$; bigon \eqref{eq:per-bigon} $\frac{\Gamma(2)^2}{\Gamma(4)}$.
+\step{4}{Value}
+\begin{equation}\label{eq:per-firstex}
+\rbox{\mathcal P_q(G)=0\ \ (q\le3),\qquad I_4(G;3,3,3,3,3,3,2)=\Big(\frac12\Big)^2\cdot1\cdot\frac16=\frac1{24},\qquad \mathcal P_q(G)=\Q\ \ (q\ge4)}
+\end{equation}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$; the interval test excludes the effective power $3$ that a congruence test admits.}
+\replay{\Repo{papers/I_circuits/verification/first-level.py}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\node[vx,label=left:{\small$u$}] (u) at (0,0) {}; \node[vx,label=below:{\small$v$}] (v) at (2.2,0) {}; \node[vx,label=right:{\small$w$}] (w) at (4.4,0) {};
+\draw[ed] (u) to[bend left=40] node[lab,above]{$3$} (v); \draw[ed] (u)--node[lab,above]{$3$}(v); \draw[ed] (u) to[bend right=40] node[lab,below]{$3$} (v);
+\draw[ed] (v) to[bend left=40] node[lab,above]{$3$} (w); \draw[ed] (v)--node[lab,above]{$3$}(w); \draw[ed] (v) to[bend right=40] node[lab,below]{$3$} (w);
+\draw[ed] (u) .. controls (0.6,-1.4) and (3.8,-1.4) .. node[lab,below]{$2$} (w);
+\draw[ar,thick] (5.2,0)--(5.9,0);
+\node[vx] (u2) at (6.4,0) {}; \node[vx] (v2) at (7.7,0) {}; \node[vx] (w2) at (9.0,0) {};
+\draw[ed] (u2)--node[lab,above]{$1$}(v2); \draw[ed] (v2)--node[lab,above]{$1$}(w2);
+\draw[ed] (u2) .. controls (6.8,-1.0) and (8.6,-1.0) .. node[lab,below]{$2$} (w2);
+\draw[ar,thick] (9.5,0)--(10.2,0);
+\node[vx] (a3) at (10.7,0) {}; \node[vx] (b3) at (12.0,0) {};
+\draw[ed] (a3) to[bend left=35] node[lab,above]{$2$} (b3); \draw[ed] (a3) to[bend right=35] node[lab,below]{$2$} (b3);
+\end{tikzpicture}
+\caption{Calculation~\ref{calc:per-first} at $q=4$: parallel triples give power $1$, the series pair power $2$, the last bigon $(2,2)$.}
+\label{fig:per-first}
+\end{figure}
+
+\subsection{Series--parallel graphs}
+
+\begin{definition}[Series--parallel index]\label{def:spindex}
+Two-terminal networks $\mathcal N$ from single edges $e$ by $\mathcal N_1\cdot\mathcal N_2$ (series) and $\mathcal N_1\Vert\mathcal N_2$ (parallel); $[\,\cdot\,]\in\{0,1\}$; $G=\mathcal N_1\Vert\mathcal N_2$ $2$-connected:
+\begin{equation}\label{eq:spindex}
+\begin{gathered}
+\varpi(e)=h(e)=0,\qquad h(\mathcal N_1\cdot\mathcal N_2)=h_1+h_2,\qquad h(\mathcal N_1\Vert\mathcal N_2)=h_1+h_2+1,\qquad \varpi(G):=\varpi(\mathcal N_1\Vert\mathcal N_2),\\
+\varpi(\mathcal N_1\cdot\mathcal N_2)=\varpi_1+\varpi_2+[h_1,h_2\ \text{odd}],\qquad \varpi(\mathcal N_1\Vert\mathcal N_2)=\varpi_1+\varpi_2+[h_1,h_2\ \text{even}].
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Series--parallel periods]\label{thm:sp}
+$G=\mathcal N_1\Vert\mathcal N_2$ $2$-connected series--parallel, any decomposition, $\alpha\in\Z^{I_G}_{>0}$ convergent, $q\in\tfrac12\Z_{>0}$:
+\begin{equation}\label{eq:sp}
+\rbox{I_q(G;\alpha)\in\Q_{>0}\ \ (q\in\Z),\qquad I_q(G;\alpha)\in\Q_{>0}\,\pi^{\varpi(G)}\ \ (q\in\tfrac12+\Z),\qquad \dim_\Q\mathcal P_q(G)\le1}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Series} $e_1,e_2$ at a vertex of degree $2$: $U_G=U_0+(t_1+t_2)U_1$; $t_1=\tau\varsigma$, $t_2=\tau(1-\varsigma)$:
+\begin{equation*}
+\int_0^\infty\!\!\int_0^\infty t_1^{a_1-1}t_2^{a_2-1}g(t_1+t_2)\,dt_1dt_2=\frac{\Gamma(a_1)\Gamma(a_2)}{\Gamma(a_1+a_2)}\int_0^\infty\tau^{a_1+a_2-1}g(\tau)\,d\tau .
+\end{equation*}
+\step{2}{Parallel} $e_1\Vert e_2\to e$: $U_G=t_1t_2V_0+(t_1+t_2)V_1$, $U_{G'}=t_eV_0+V_1$; $s_i=t_i^{-1}$, Step 1, $t_e^{-1}=s_1+s_2$:
+\begin{equation*}
+\int_0^\infty\!\!\int_0^\infty t_1^{a_1-1}t_2^{a_2-1}U_G^{-q}\,dt_1dt_2=\frac{\Gamma(q-a_1)\Gamma(q-a_2)}{\Gamma(2q-a_1-a_2)}\int_0^\infty t_e^{a_1+a_2-q-1}\,U_{G'}^{-q}\,dt_e .
+\end{equation*}
+\step{3}{Finiteness} Positive integrands, Tonelli: $I_q(G;\alpha)<\infty$ forces every inner integral finite and every Gamma argument positive; last bigon \eqref{eq:per-bigon}.
+\step{4}{Parity} $q\in\Z$: integer arguments. Power of $\mathcal N$: $a_{\mathcal N}=\sum_{e\in\mathcal N}\alpha_e-q\,h(\mathcal N)$; $q\in\tfrac12+\Z$: $a_{\mathcal N}\in\Z\iff h(\mathcal N)$ even; $\Gamma(\tfrac12+\Z_{\ge0})\subset\Q_{>0}\sqrt\pi$:
+\begin{equation*}
+\frac{\Gamma(a_1)\Gamma(a_2)}{\Gamma(a_1+a_2)}\in\Q_{>0}\,\pi^{[h_1,h_2\ \text{odd}]},\qquad \frac{\Gamma(q-a_1)\Gamma(q-a_2)}{\Gamma(2q-a_1-a_2)}\in\Q_{>0}\,\pi^{[h_1,h_2\ \text{even}]}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$; the $\pi$-power from $\Tzero$ (half-integer pole) counts parallel joins of two even and series joins of two odd networks.}
+\replay{Beta reductions against quadrature, $\Theta_{111}$, $K_4-e$, $q\le4$: \Repo{subject/foundations/checks/sp_periods.py}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\node[vx] (a) at (0,0) {}; \node[vx] (m) at (1.0,0) {}; \node[vx] (b) at (2.0,0) {};
+\draw[ed] (a)--node[lab,above]{$a_1$}(m); \draw[ed] (m)--node[lab,above]{$a_2$}(b);
+\draw[ar,thick] (2.3,0)--(2.9,0); \node[vx] (a2) at (3.2,0) {}; \node[vx] (b2) at (4.4,0) {};
+\draw[ed] (a2)--node[lab,above]{$a_1+a_2$}(b2);
+\node[font=\scriptsize] at (2.2,-0.6) {$\mathrm S$: $\dfrac{\Gamma(a_1)\Gamma(a_2)}{\Gamma(a_1+a_2)}$};
+\begin{scope}[xshift=5.4cm]
+\node[vx] (c) at (0,0) {}; \node[vx] (d) at (1.6,0) {};
+\draw[ed] (c) to[bend left=35] node[lab,above]{$a_1$} (d); \draw[ed] (c) to[bend right=35] node[lab,below]{$a_2$} (d);
+\draw[ar,thick] (1.9,0)--(2.5,0); \node[vx] (c2) at (2.8,0) {}; \node[vx] (d2) at (4.2,0) {};
+\draw[ed] (c2)--node[lab,above]{$a_1+a_2-q$}(d2);
+\node[font=\scriptsize] at (2.6,-0.75) {$\mathrm P$: $\dfrac{\Gamma(q-a_1)\Gamma(q-a_2)}{\Gamma(2q-a_1-a_2)}$};
+\end{scope}
+\begin{scope}[xshift=12.0cm,yshift=0.55cm]
+\node[font=\scriptsize] (r) at (0,0) {$\Vert$: $\varpi=1$, $h=2$};
+\node[font=\scriptsize] (l) at (-0.9,-0.75) {$\Vert$: $\varpi=1$, $h=1$}; \node[font=\scriptsize] (e2) at (0.9,-0.75) {$e_2$};
+\node[font=\scriptsize] (e0) at (-1.5,-1.5) {$e_0$}; \node[font=\scriptsize] (e1) at (-0.3,-1.5) {$e_1$};
+\draw (r)--(l); \draw (r)--(e2); \draw (l)--(e0); \draw (l)--(e1);
+\end{scope}
+\end{tikzpicture}
+\caption{Series and parallel steps of Theorem~\ref{thm:sp}; right: decomposition tree of $\Theta_{111}=(e_0\Vert e_1)\Vert e_2$ with $\varpi$ and $h$.}
+\label{fig:per-sp}
+\end{figure}
+
+\begin{calculation}[Theta periods]\label{calc:per-theta}
+$\Theta_{111}$: Step 2 of Theorem~\ref{thm:sp} on $(e_0,e_1)$, then the bigon $(\alpha_0+\alpha_1-q,\alpha_2)$ (Figure~\ref{fig:per-sp}); $\Gamma(\tfrac12)=\sqrt\pi$:
+\begin{gather}
+I_q(\Theta_{111};\alpha)=\frac{\Gamma(q-\alpha_0)\Gamma(q-\alpha_1)}{\Gamma(2q-\alpha_0-\alpha_1)}\cdot\frac{\Gamma(\alpha_0+\alpha_1-q)\Gamma(\alpha_2)}{\Gamma(q)},\notag\\
+\rbox{I_{3/2}(\Theta_{111};1,1,1)=\frac{\Gamma(\frac12)^3}{\Gamma(\frac32)}=2\pi,\qquad I_{5/2}(\Theta_{111};2,2,1)=\frac23\pi,\qquad I_3(\Theta_{111};2,2,2)=\frac12}\label{eq:per-theta}
+\end{gather}
+\end{calculation}
+\origin{$\pi^{\varpi(\Theta_{111})}=\pi$ from the half-integer pole of $\Tzero$; rational value at the integer pole of $\Uhol$.}
+\replay{quadrature: $5.8\cdot10^{-7}$, $8.9\cdot10^{-11}$, $1.2\cdot10^{-8}$: \Repo{subject/foundations/checks/sp_periods.py}.}
+
+\begin{calculation}[Cycle moments]\label{calc:per-cycle}
+$C_N$: $U=\sum_et_e$, $h=1$, $\sum_e\alpha_e=q\in\Z_{>0}$; proper subsets are forests, $\theta(S)=\sum_{e\in S}\alpha_e>0$; \eqref{eq:dirichlet}:
+\begin{equation}\label{eq:per-cycle}
+\rbox{I_q(C_N;\alpha)=\frac{\prod_e(\alpha_e-1)!}{(q-1)!},\qquad \mathcal P_q(C_N)=0\ \ (q<N),\qquad \mathcal P_q(C_N)=\Q\ \ (q\ge N)}
+\end{equation}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ of a cycle; zero plateaus of any length below $q=N$.}
+\replay{cycle kernels at $n=1$: \Repo{subject/foundations/checks/sp_kernels.py}.}
+
+\begin{corollary}[Series--parallel kernels]\label{cor:spkernel}
+$\Gamma\in\mathcal G_{H,T}(n)$ series--parallel, $T\le1$, all $n\ge1$, $m$ a finite word; every source coefficient:
+\begin{equation}\label{eq:spkernel}
+\rbox{\mathcal K_\Gamma(\lambda;m)\in\Q[\lambda]\ \ (T=0),\qquad \mathcal K_\Gamma(\lambda;m)\in\pi^{\varpi(\Gamma)}\,\Q[\lambda]\ \ (T=1)}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\step{1}{$2$-connected} Cut vertex with blocks $\Gamma_1,\Gamma_2$ contradicts \eqref{eq:local}: $Dn=D\,h(\Gamma_1)+D\,h(\Gamma_2)\le|I|-2=Dn-1$.
+\step{2}{Periods} \eqref{eq:per-expansion}; \eqref{eq:vanishing} for $T=1$, $n$ odd; $T=1$, $n$ even: $q_\Gamma\in\tfrac12+\Z$; $[\lambda^\beta]\mathcal K_\Gamma(\lambda;m)\in\mathcal P_{q_\Gamma}(\Gamma)$; \eqref{eq:sp}.
+\end{proof}
+\origin{$\Q$ from $\Uhol$ at integer pole; $\pi^{\varpi(\Gamma)}$ from the half-integer pole of $\Tzero$; source polynomial from $\Jl$.}
+\replay{atlas values $589/589$ in $\Q$ ($T=0$), $308/308$ in $\Q\pi^{\varpi}$, $\varpi\le5$ ($T=1$): \Repo{subject/foundations/checks/sp_kernels.py}.}
+
+\begin{proposition}[Cost of series--parallel evaluation]\label{prop:spcost}
+$G$ $2$-connected series--parallel, $N=|I_G|$, decomposition tree in $O(N)$ steps \cite{valdes1982}; $\Gamma$ of Corollary~\ref{cor:spkernel}, $N=Dn+1$:
+\begin{equation}\label{eq:spcost}
+\rbox{I_q(G;\alpha)=\frac{\Gamma(a_1)\Gamma(a_2)}{\Gamma(q)}\prod_{j=1}^{N-2}\frac{\Gamma(x_j)\Gamma(y_j)}{\Gamma(x_j+y_j)},\qquad \#\big\{\alpha:\ [t^{\alpha-1}\lambda^\beta]\mathsf p\ne0\big\}\le\binom{nq_\Gamma-1}{N-1}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Moves} Each series or parallel move lowers $|I|$ by one: $N-2$ moves to a bigon $(a_1,a_2)$, \eqref{eq:per-bigon}; parallel: $(x_j,y_j)=(q-a_1,q-a_2)$.
+\step{2}{Monomials} \eqref{eq:per-expansion}: $\mathsf p$ homogeneous of degree $nq_\Gamma-N$ in $N$ variables $t_e$: $\binom{nq_\Gamma-N+N-1}{N-1}$ monomials. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: $N-1$ Gamma ratios per period; the monomial count from $\Jl$ and $\Wm$ at pole $q_\Gamma$.}
+\replay{Beta products: \Repo{subject/foundations/checks/sp_periods.py}.}
+
+\begin{proposition}[Star--triangle; uniqueness \cite{kazakov1983}]\label{prop:per-star}
+Vertex of degree $3$, edge powers $a_1+a_2+a_3=q$ $\to$ triangle, edge opposite $i$ with time $x_i$ and power $q-a_i$ (Figure~\ref{fig:per-star}):
+\begin{equation}\label{eq:per-star}
+\rbox{r_i=\frac{x_jx_k}{x_1+x_2+x_3},\qquad U_{G_\triangle}=(x_1+x_2+x_3)\,U_{G_\star},\qquad I_q(G_\star;\alpha)=I_q(G_\triangle;\alpha'),\quad \alpha'_{{\rm opp}\,i}=q-a_i}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\{i,j,k\}=\{1,2,3\}$, $\varSigma=x_1+x_2+x_3$, $r_i$: times of the star; inverse $x_i=(r_1r_2+r_2r_3+r_3r_1)/r_i$:
+\begin{equation*}
+\Big|\frac{\partial(r_1,r_2,r_3)}{\partial(x_1,x_2,x_3)}\Big|=\frac{x_1x_2x_3}{\varSigma^3},\qquad
+\prod_ir_i^{a_i-1}\,U_{G_\star}^{-q}\,d^3r=\prod_ix_i^{q-a_i-1}\,\varSigma^{\,q-\sum_ia_i}\,U_{G_\triangle}^{-q}\,d^3x=\prod_ix_i^{q-a_i-1}\,U_{G_\triangle}^{-q}\,d^3x .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: the $\mathrm Y$--$\Delta$ map of $U$, without scalar prefactor.}
+\replay{$9{,}870$ star--triangle equalities, wheels with $10\to9$ spokes, $q=3$, $0$ failures: \Repo{explore/circuit-general/period-tower/wheels_q3.py}.}
+
+\begin{calculation}[Rational period of $K_4$]\label{calc:per-K4}
+\step{1}{Graph} $K_4$, hub $0$, spokes $(2,1,2)$, rim $12,23,31$ with $(1,1,2)$, $q=3$.
+\step{2}{Rules} \eqref{eq:per-star} at rim vertex $2$ (powers $1,1,1$): triangle $02\to13$, $12\to03$, $23\to01$, each power $3-1=2$.
+\step{3}{Integral} Three parallel pairs $(2,2)$: power $1$, factor $\Gamma(1)^2/\Gamma(2)=1$ (Step 2 of Theorem~\ref{thm:sp}); triangle $(1,1,1)$: \eqref{eq:per-cycle}.
+\step{4}{Value}
+\begin{equation}\label{eq:per-K4}
+\rbox{I_3(K_4;\,2,1,2;\,1,1,2)=1\cdot\frac{0!^3}{2!}=\frac12}
+\end{equation}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$: the rational direction of $\mathcal P_3(K_4)$ in \eqref{eq:wheels} at $n=3$.}
+\replay{$16$ convergent $\alpha$ on $K_4$ at $q=3$, rank $2$: \Repo{explore/circuit-general/period-tower/wheels_q3.py}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\node[vx,label=below:{\small$v$}] (v) at (0,0) {};
+\node[vx,label=above:{\small$1$}] (p1) at (90:1.2) {}; \node[vx,label=below left:{\small$2$}] (p2) at (210:1.2) {}; \node[vx,label=below right:{\small$3$}] (p3) at (330:1.2) {};
+\draw[ed] (v)--node[lab,right]{$a_1$}(p1); \draw[ed] (v)--node[lab,above]{$a_2$}(p2); \draw[ed] (v)--node[lab,above]{$a_3$}(p3);
+\draw[ar,thick] (1.5,0)--(2.3,0);
+\begin{scope}[xshift=3.9cm]
+\node[vx,label=above:{\small$1$}] (q1) at (90:1.2) {}; \node[vx,label=below left:{\small$2$}] (q2) at (210:1.2) {}; \node[vx,label=below right:{\small$3$}] (q3) at (330:1.2) {};
+\draw[ed] (q2)--node[lab,below]{$q-a_1$}(q3); \draw[ed] (q1)--node[lab,right]{$q-a_2$}(q3); \draw[ed] (q1)--node[lab,left]{$q-a_3$}(q2);
+\end{scope}
+\begin{scope}[xshift=8.6cm]
+\node[vx,label=left:{\small$0$}] (h) at (0,0) {};
+\node[vx,label=above:{\small$1$}] (k1) at (90:1.2) {}; \node[vx,label=below left:{\small$2$}] (k2) at (210:1.2) {}; \node[vx,label=below right:{\small$3$}] (k3) at (330:1.2) {};
+\draw[ed] (h)--node[lab,right]{$2$}(k1); \draw[ed,red!70!black] (h)--node[lab,above]{$1$}(k2); \draw[ed] (h)--node[lab,above]{$2$}(k3);
+\draw[ed,red!70!black] (k1)--node[lab,left]{$1$}(k2); \draw[ed,red!70!black] (k2)--node[lab,below]{$1$}(k3); \draw[ed] (k3)--node[lab,right]{$2$}(k1);
+\end{scope}
+\end{tikzpicture}
+\caption{Star--triangle map of Proposition~\ref{prop:per-star}, $a_1+a_2+a_3=q$; right: Calculation~\ref{calc:per-K4}, star at rim vertex $2$ in red.}
+\label{fig:per-star}
+\end{figure}
+
+\subsection{Wheels}
+
+\begin{definition}[Wheel data]\label{def:per-wheel}
+$W_n$, $n\ge3$: hub $0$, rim $1,\dots,n$ mod $n$, spoke $0i$ of power $a_i$, rim edge $i(i+1)$ of power $\bar a_i$ (Figure~\ref{fig:per-wheel}); $q\in\tfrac12\Z$:
+\begin{equation}\label{eq:per-wheel}
+\begin{gathered}
+\textstyle\sum_i(a_i+\bar a_i)=nq,\qquad b_i=q-a_i,\qquad \bar b_i=q-\bar a_i,\qquad \bar d_i=\bar a_i-1,\\
+\mathsf c_i-\mathsf c_{i-1}=2a_i+\bar a_{i-1}+\bar a_i-2q,\qquad \mathsf c_n=0,\qquad \mathsf c_{\min}=\min_i(\mathsf c_i-\bar d_i),\qquad \mathsf L=\max\{j:\mathsf N_j>0\},\\
+\text{nodes of rim edge }i:\ \tfrac12\big(\mathsf c_i-\bar d_i+2k-\mathsf c_{\min}\big),\ 0\le k\le\bar d_i;\qquad \mathsf N_j=\#\{\text{nodes}=j\},\\
+S_{ij}=\{0k:\ i<k\le j\}\cup\{k(k+1):\ i<k<j\}\ \ (i\ne j,\ \text{cyclic}),\qquad h(S_{ij})=j-i-1 .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\foreach \i in {1,...,6}{\coordinate (c\i) at ({90-60*(\i-1)}:1.6);}
+\fill[red!8] (0,0)--(c2)--(c3)--(c4)--cycle;
+\node[vx,label={[lab]below right:$0$}] (h) at (0,0) {};
+\foreach \i in {1,...,6}{\node[vx] (r\i) at (c\i) {}; \node[lab] at ({90-60*(\i-1)}:1.88) {$\i$};}
+\foreach \i in {1,...,6}{\draw[ed] (h)--(r\i);}
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/1}{\draw[ed] (r\i)--(r\j);}
+\draw[very thick,red!70!black] (h)--(r2); \draw[very thick,red!70!black] (h)--(r3); \draw[very thick,red!70!black] (h)--(r4); \draw[very thick,red!70!black] (r2)--(r3)--(r4);
+\foreach \i in {1,...,6}{\node[lab,fill=white,inner sep=1pt] at ({90-60*(\i-1)}:0.85) {$a_{\i}$};}
+\foreach \i in {1,...,6}{\node[lab] at ({60-60*(\i-1)}:1.68) {$\bar a_{\i}$};}
+\node[font=\small,align=left,anchor=west] at (2.5,0) {$S_{14}$ (red): spokes $02,03,04$, rim $23,34$, $h(S_{14})=2$;\\ $2\theta(S_{ij})=2(q-1)-\big[(\mathsf c_i+\bar d_i)-(\mathsf c_j-\bar d_j)\big]$;\\ spoke power $a_i$: radial drift of $\mathsf c$; rim power $\bar a_i$: angular defect $\bar d_i$.};
+\end{tikzpicture}
+\caption{$W_6$ with spoke powers $a_i$, rim powers $\bar a_i$ on $i(i+1)$, and the fan $S_{14}$ of Proposition~\ref{prop:per-wheelconv}.}
+\label{fig:per-wheel}
+\end{figure}
+
+\begin{proposition}[Wheel convergence criterion]\label{prop:per-wheelconv}
+$n\ge3$, $q\in\tfrac12\Z_{\ge3/2}$, $\alpha=(a_i;\bar a_i)\in\Z^{2n}_{>0}$, $\sum_i(a_i+\bar a_i)=nq$:
+\begin{equation}\label{eq:per-wheelconv}
+\rbox{\begin{gathered}2\theta(S_{ij})=2q+\mathsf c_j-\mathsf c_i-\bar a_i-\bar a_j=2(q-1)-\big[(\mathsf c_i+\bar d_i)-(\mathsf c_j-\bar d_j)\big],\\
+I_q(W_n;\alpha)<\infty\iff a_i<q,\quad \bar a_i<q,\quad \textstyle\sum_i\bar a_i>q,\quad \mathsf L<q-1\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Sum of \eqref{eq:per-wheel} over $k=i+1,\dots,j$; $\bar d_k=\bar a_k-1$:
+\begin{equation*}
+\mathsf c_j-\mathsf c_i=2\!\!\sum_{k=i+1}^ja_k+\bar a_i+\bar a_j+2\!\!\sum_{k=i+1}^{j-1}\bar a_k-2q(j-i),\qquad 2\theta(S_{ij})=2\!\!\sum_{k=i+1}^ja_k+2\!\!\sum_{k=i+1}^{j-1}\bar a_k-2q(j-i-1).
+\end{equation*}
+\step{1}{Necessity} $\theta(I\setminus e)=q-\alpha_e$; rim cycle: $\sum_i\bar a_i-q$; $\theta(S_{ij})>0$, $\bar d_i<q-1$: $\max_i(\mathsf c_i+\bar d_i)-\min_j(\mathsf c_j-\bar d_j)=2\mathsf L<2(q-1)$.
+\step{2}{Sufficiency} An edge added inside $V(S)$ changes $\theta$ by $\alpha_e-q<0$; induced subgraphs: rim paths, rim cycle, fans $S_{ij}$ at the hub, all vertices. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at pole $q$ on the fans of the hub.}
+\replay{criterion disagreements $0$, margin-identity failures $0$: \Repo{explore/circuit-general/wheel-sharp/check_criterion.py}.}
+
+\begin{axiom}[Gegenbauer $x$-space; imported \cite{chetyrkin1980}]\label{ax:per-gegenbauer}
+$q\in\tfrac12\Z_{\ge3/2}$, $\xi_i\in\R^{2q}$; $s\in q-1+\Z_{\ge0}$ labels harmonic degree $s-q+1$; $Z_s$: its reproducing kernel for the unit-mass measure on $S^{2q-1}$:
+\begin{equation}\label{eq:per-gegenbauer}
+\begin{gathered}
+I_q(W_n;\alpha)=\prod_i\Gamma(b_i)\Gamma(\bar b_i)\int\prod_{i=1}^n\frac{d^{2q}\xi_i}{\pi^q}\,\delta\big(|\xi_1|^2-1\big)\prod_i|\xi_i|^{-2b_i}|\xi_i-\xi_{i+1}|^{-2\bar b_i},\\
+Z_s(1)=\mathrm{mult}_q(s)=\frac{2s}{(2q-2)!}\prod_{\substack{j\in q+\Z\\|j|\le q-2}}(s-j),\qquad |\xi-\eta|^{-2\bar b}=\frac{\sum_s\mathsf e_{\bar b}(s;r)\,Z_s(\hat\xi\cdot\hat\eta)}{|\xi|^{\bar b}|\eta|^{\bar b}},\quad r=\frac{|\xi|}{|\eta|}<1,\\
+\mathsf e_{\bar b}(s;r)=\frac{\Gamma(q)}{\Gamma(\bar b)}\sum_{k=0}^{\bar d}\frac{(-1)^k\binom{\bar d}k\,r^{s+2k-\bar d}}{\prod_{j=0}^{\bar d}(s+k-\bar d+j)}\ge0,\qquad \bar d=q-1-\bar b\in\Z_{\ge0}.
+\end{gathered}
+\end{equation}
+\end{axiom}
+
+\begin{proposition}[Residue sum and upper inclusion]\label{prop:per-wheelupper}
+$\alpha$ convergent \eqref{eq:per-wheelconv}; node function $\Upsilon$, principal coefficients $\gamma_{j,k}$, $|\mathsf N|=\sum_j\mathsf N_j$, spectral function $\mathsf F$; $\mathcal V_n:=\Q+\sum_{j=2}^{n-1}\Q\,\zeta(2j-1)$:
+\begin{equation}\label{eq:per-residuesum}
+\begin{gathered}
+\Upsilon(\varphi)=\prod_{j}(\varphi-j)^{-\mathsf N_j}=\sum_j\sum_{k=1}^{\mathsf N_j}\frac{\gamma_{j,k}}{(\varphi-j)^k},\qquad
+\mathsf F(s)=\sum_{j\le\mathsf L}\operatorname*{Res}_{\varphi=j}\Big[(-1)^{|\mathsf N|}\Upsilon(\varphi)\Upsilon(\varphi-s)\Big],\\
+\mathsf F(s)=\sum_{j,k,l,u}\frac{(-1)^{|\mathsf N|+u}\binom{k+u-2}{k-1}\gamma_{j,k}\gamma_{l,u}}{(s+l-j)^{k+u-1}},\\
+\rbox{I_q(W_n;\alpha)=\prod_{i=1}^n\Gamma(b_i)\Gamma(\bar a_i)\!\!\sum_{s\in q-1+\Z_{\ge0}}\!\!\mathrm{mult}_q(s)\,\mathsf F(s),\quad q\in\Z:\ I_q(W_n;\alpha)\in\mathcal V_n}
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Radial} $v_i=\log|\xi_i|$, $\frac{d^{2q}\xi}{\pi^q}=\frac2{\Gamma(q)}e^{2qv}dv\,d\hat\xi$, $\delta(e^{2v_1}-1)=\tfrac12\delta(v_1)$; trace of the $Z_s$: $\mathrm{mult}_q(s)$; $\mathsf e\ge0$: sum under the integral; term $(k_i)$:
+\begin{equation*}
+\frac{2^{n-1}}{\Gamma(q)^n}\prod_i\Gamma(b_i)\Gamma(\bar b_i)\,\frac{\Gamma(q)}{\Gamma(\bar b_i)}\cdot\exp\Big\{\sum_i(\mathsf c_i-\mathsf c_{i-1})v_i-\sum_i(s+2k_i-\bar d_i)|v_i-v_{i+1}|\Big\},\qquad v_1=0 .
+\end{equation*}
+\step{2}{Links} Bilateral Laplace transform $\frac{2p}{p^2-\varphi^2}$ of $e^{-p|v|}$; equal residues at $\varphi=\pm(s+2k-\bar d)$, decay at $\infty$:
+\begin{equation*}
+\sum_{k=0}^{\bar d}\frac{(-1)^k\binom{\bar d}k}{\prod_{j=0}^{\bar d}(s+k-\bar d+j)}\,\frac{2(s+2k-\bar d)}{(s+2k-\bar d)^2-\varphi^2}=\frac{2\cdot4^{\bar d}\,\bar d!}{\prod_{k=0}^{\bar d}\big((s+2k-\bar d)^2-\varphi^2\big)} .
+\end{equation*}
+\step{3}{Residues} Shift $\varphi$ by $\mathsf c_i$ per link; poles at the doubled nodes $\mp s$; translate by $\mathsf c_{\min}$, halve: powers of $2$ cancel, $\bar d_i!=\Gamma(\bar a_i)$, left residues: $\mathsf F(s)$.
+\step{4}{Poles} $q\in\Z$: poles $h=j-l$, $|h|\le\mathsf L\le q-2$, order $\le2n-1$; $\mathrm{mult}_q$ even, double zero at $0$, simple zeros at $0<|h|\le q-2$; $\mathsf F$ odd:
+\begin{equation*}
+\mathrm{mult}_q\mathsf F=\sum_{|h|\le\mathsf L}\sum_{u\le2n-2}\frac{\mathsf b_{h,u}}{(s-h)^u},\qquad \mathsf b_{-h,u}=(-1)^{u+1}\mathsf b_{h,u},\qquad \mathsf b_{0,u}=0\ \ (u\ \text{even or }u>2n-3);
+\end{equation*}
+even $u$ cancel; no polynomial part; $\sum_h\mathsf b_{h,1}=0$ (convergence); rational lower-limit corrections; weights $3,5,\dots,2n-3$. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at pole $q$: odd zeta values are harmonic sums $\sum_s\mathrm{mult}_q(s)\mathsf F(s)$ over angular degrees.}
+\replay{\Repo{notes/methods-paper/checks/wheel_residue.py}; all-order audit: \Repo{explore/circuit-general/period-theorem-audit/verify.py}.}
+
+\begin{theorem}[Integer-index wheel formula]\label{thm:per-wheelformula}
+$n\ge3$, $q\in\Z_{\ge2}$, $\alpha$ convergent; $\mathsf b_{h,u}$: Step~4 above; $\sum_h\mathsf b_{h,u}=0$ for $u=1$ and for even $u$:
+\begin{equation}\label{eq:per-wheelformula}
+\rbox{I_q(W_n;\alpha)=\prod_{i=1}^n\Gamma(b_i)\Gamma(\bar a_i)\Big[\sum_{\substack{3\le u\le2n-3\\u\ \text{odd}}}\Big(\sum_{h=-\mathsf L}^{\mathsf L}\mathsf b_{h,u}\Big)\zeta(u)-\sum_{h=-\mathsf L}^{\mathsf L}\sum_{u\ge1}\mathsf b_{h,u}\sum_{k=1}^{q-2-h}k^{-u}\Big]}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$h\le q-2$; $u\ge2$: $\sum_{s\ge q-1}(s-h)^{-u}=\zeta(u)-\sum_{k=1}^{q-2-h}k^{-u}$; $u=1$: $\sum_{s=q-1}^{K}\sum_h\frac{\mathsf b_{h,1}}{s-h}\to-\sum_h\mathsf b_{h,1}\sum_{k=1}^{q-2-h}\frac1k$ $(K\to\infty)$. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at integer pole $q$; the rational part from the $q-2$ missing harmonic degrees.}
+\replay{\Repo{explore/circuit-general/wheel-sharp/phi.py}, \Repo{notes/methods-paper/checks/wheel_residue.py}.}
+
+\begin{calculation}[Radial masters]\label{calc:per-radial}
+\step{1}{Graph} $W_n$, spokes $q'-1$, rims $1$, $2\le q'<n$. \step{2}{Rules} $\bar d_i=0$, $\mathsf c_i=0$, $\mathsf N_0=n$, $\Upsilon=\varphi^{-n}$, $\mathsf F=\binom{2n-2}{n-1}s^{1-2n}$.
+\step{3}{Integral} \eqref{eq:per-residuesum}; $\mathrm{mult}_{q'}(s)=0$ for $1\le s\le q'-2$. \step{4}{Value}
+\begin{equation}\label{eq:per-radial}
+\rbox{I_{q'}(W_n;q'-1,\dots,q'-1;1,\dots,1)=\binom{2n-2}{n-1}\sum_{s=1}^\infty\frac{2s^2\prod_{j=1}^{q'-2}(s^2-j^2)}{(2q'-2)!\,s^{2n-1}},\quad q'=2:\ \binom{2n-2}{n-1}\zeta(2n-3)}
+\end{equation}
+Lowest weight $2n-2q'+1$ with coefficient $2\binom{2n-2}{n-1}/(2q'-2)!\ne0$: triangular in $\zeta(3),\dots,\zeta(2n-3)$.
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$; at $q'=2$ the wheel period of \cite{broadhurst1985}.}
+\replay{\Repo{notes/methods-paper/checks/classical_wheels.py}.}
+
+\begin{calculation}[Level two; zigzags imported \cite{broadhurst1995,brownschnetz2015}]\label{calc:per-classical}
+$q=2$: $\alpha_e<2$, so $\alpha=\mathbf 1$, $|I_G|=2h_G$; $Z_n$: zigzag graphs, $Z_3=W_3$, $Z_4=W_4$; \eqref{eq:per-radial}:
+\begin{equation}\label{eq:per-classical}
+\rbox{\mathcal P_2(W_n)=\Q\,I_2(W_n;\mathbf 1)=\Q\,\zeta(2n-3),\qquad I_2(Z_n;\mathbf 1)=\frac{4(2n-2)!}{n!(n-1)!}\Big(1-\frac{1-(-1)^n}{2^{2n-3}}\Big)\zeta(2n-3)}
+\end{equation}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ at $q=2$: Feynman periods of four-dimensional $\phi^4$ graphs; $I_2(Z_5;\mathbf 1)=\tfrac{441}8\zeta(7)$.}
+\replay{shift controls over $16,45,121,320,841$ trees: \Repo{notes/methods-paper/checks/classical_wheels.py}.}
+
+\begin{definition}[Multiplicity values at $q=3$]\label{def:per-xi}
+$\mathsf N_0\ge1$, $\mathsf N_1\ge0$, $\mathsf N_0+\mathsf N_1\ge4$; $\mathrm{mult}_3(s)=s^2(s^2-1)/12$:
+\begin{equation}\label{eq:per-xi}
+\Xi(\mathsf N_0,\mathsf N_1)=\sum_{s=2}^\infty\mathrm{mult}_3(s)\,\mathsf F_{\mathsf N_0,\mathsf N_1}(s),\qquad
+\mathsf F_{\mathsf N_0,\mathsf N_1}(s)=\sum_{\varphi_*\in\{0,1\}}\operatorname*{Res}_{\varphi=\varphi_*}\frac1{\varphi^{\mathsf N_0}(\varphi-1)^{\mathsf N_1}(s-\varphi)^{\mathsf N_0}(s+1-\varphi)^{\mathsf N_1}} .
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Multiplicities at $q=3$]\label{lem:per-hist}
+$n\ge3$; $\mathcal H_n=\{(\mathsf N_0,\mathsf N_1):\ 1\le\mathsf N_0,\mathsf N_1\le n,\ \mathsf N_0+\mathsf N_1\ge n+1\}$; $[\,\cdot\,]\in\{0,1\}$:
+\begin{equation}\label{eq:per-hist}
+\mathcal P_3(W_n)=\operatorname{span}_\Q\big\{\Xi(\mathsf N_0,\mathsf N_1):\ (\mathsf N_0,\mathsf N_1)\in\mathcal H_n\big\}+[n\ge4]\,\Q\,\Xi(n,0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\eqref{eq:per-wheelconv}: $a_i,\bar a_i\in\{1,2\}$, $\mathsf L\le1$, prefactor $1$; $\bar a_i=2\Rightarrow\mathsf c_i=\mathsf c_{\min}+1$; $k_0,k_-,k_+$: numbers of $\mathsf c_i=\mathsf c_{\min}+1,\mathsf c_{\min},\mathsf c_{\min}+2$:
+\begin{gather*}
+(\mathsf N_0,\mathsf N_1)=(k_0+k_-,\,k_0+k_+),\qquad k_0+k_-+k_+=n;\\
+\mathsf c_i-\mathsf c_{i-1}=2a_i+\bar a_{i-1}+\bar a_i-6\ \Rightarrow\ \mathsf c_{\min}\not\to\mathsf c_{\min}+2;\qquad k_0=0:\ a_i=2,\ \bar a_i=1,\ (n,0),\ n\ge4;\\
+k_0\ge1,\ \text{cyclic}:\ (\mathsf c_{\min}{+}1)^{k_0}(\mathsf c_{\min}{+}2)^{k_+}(\mathsf c_{\min})^{k_-}\leftrightarrow\mathcal H_n .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at $q=3$: every period is a value of $\Xi$.}
+\replay{$43/43$ multiplicity pairs at $n=12$: \Repo{explore/circuit-general/wheel-sharp/check_histograms.py}.}
+
+\begin{theorem}[Closed form at $q=3$]\label{thm:per-xiclosed}
+$\vartheta(x,y)=\sqrt{(1+x+y)^2-4xy}\in\Q[[x,y]]$, $\vartheta(0,0)=1$; $\mathsf N_0,\mathsf N_1\ge1$, $\mathsf N=\mathsf N_0+\mathsf N_1\ge4$:
+\begin{equation}\label{eq:per-xiclosed}
+\rbox{\begin{gathered}
+\mathsf g_0(\vartheta)=-\frac{(2\vartheta-1)(\vartheta+1)}{12},\qquad \mathsf g_k(\vartheta)=\frac{\vartheta(\vartheta^2-1)}6\big[(\vartheta-1)^{k-1}-\vartheta^{k-1}\big]\ \ (k\ge3\ \text{odd}),\\
+\Xi(\mathsf N_0,\mathsf N_1)=[x^{\mathsf N_0-1}y^{\mathsf N_1-1}]\Big(\mathsf g_0(\vartheta)+\sum_{\substack{3\le k\le2\mathsf N-5\\k\ \text{odd}}}\mathsf g_k(\vartheta)\zeta(k)\Big)+\frac1{12}\binom{2\mathsf N-2}{\mathsf N-1}\zeta(2\mathsf N-5),\\
+\Xi(\mathsf N,0)=\frac1{12}\binom{2\mathsf N-2}{\mathsf N-1}\big(\zeta(2\mathsf N-5)-\zeta(2\mathsf N-3)\big)
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Generating function} $p=\sqrt{s^2-4x}$, $\bar p=\sqrt{s^2-4y}$; residues at $\frac{s-p}2$, $1+\frac{s-\bar p}2$; poles at $s=\pm\vartheta$, residues $1/\vartheta$:
+\begin{equation*}
+\sum_{\mathsf N_0,\mathsf N_1\ge1}x^{\mathsf N_0-1}y^{\mathsf N_1-1}\mathsf F_{\mathsf N_0,\mathsf N_1}(s)=\frac2{p\bar p}\Big(\frac1{p+\bar p-2}+\frac1{p+\bar p+2}\Big),\qquad \mathsf F_{\mathsf N_0,\mathsf N_1}(s)=\binom{2\mathsf N-2}{\mathsf N-1}s^{1-2\mathsf N}+O(s^{-1-2\mathsf N}).
+\end{equation*}
+\step{2}{Zeta coefficients} $f=\mathrm{mult}_3\mathsf F$ odd, $O(s^{5-2\mathsf N})$, poles $\{0,\pm1\}$; residue theorem for $s^{u-1}f$; generating function in $x,y$:
+\begin{gather*}
+[\zeta(u)]=\sum_{h=\pm1}\operatorname*{Res}_{s=h}\big[\big((s-h)^{u-1}-s^{u-1}\big)f\big]+[s^{-u}]f,\\
+\sum_{\mathsf N_0,\mathsf N_1}x^{\mathsf N_0-1}y^{\mathsf N_1-1}\,[\zeta(u)]=\frac{2\big((\vartheta-1)^{u-1}-\vartheta^{u-1}\big)\mathrm{mult}_3(\vartheta)}{\vartheta}=\mathsf g_u .
+\end{gather*}
+\step{3}{Rational part} Principal parts $f_h$: $-[f-f_1](1)-f_{-1}(0)$; $\frac{\mathrm{mult}_3(\vartheta)}{\vartheta(\vartheta-1)}=\frac{\vartheta(\vartheta+1)}{12}$, $\frac{\mathrm{mult}_3(\vartheta)}{\vartheta^2}=\frac{\vartheta^2-1}{12}$; sum $\mathsf g_0$.
+\step{4}{Radial} $\mathsf N_1=0$: $\mathsf F=\binom{2\mathsf N-2}{\mathsf N-1}s^{1-2\mathsf N}$ (Calculation~\ref{calc:per-radial}). \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at $q=3$; $\Xi(2,2)=\tfrac12$ is \eqref{eq:per-K4}, $\Xi(3,1)=-\tfrac16+\tfrac12\zeta(3)$, $\Xi(4,1)=-\tfrac76\zeta(3)+\tfrac53\zeta(5)$.}
+\replay{$292$ cases against \eqref{eq:per-residuesum}, $0$ failures: \Repo{explore/circuit-general/wheel-sharp/check_closed_form.py}.}
+
+\begin{lemma}[Even polynomials]\label{lem:per-even}
+$n\ge3$, $f\in\Q[\vartheta]$, $\deg f\le2n-2$:
+\begin{equation}\label{eq:per-even}
+[x^iy^k]f(\vartheta)=0\ \ \forall\,0\le i,k\le n-1,\ i+k\ge n-1\quad\Longrightarrow\quad f\in\Q[\vartheta^2],\quad \deg f\le n-2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\omega=\vartheta^2-1=2(x+y)+(x-y)^2$, $g(t)=f(\sqrt{1+t})=\sum_m\Lambda_mt^m$, $f(\vartheta)=g(\omega)$; degree-$M$ part of $g(\omega)$, induction on $M$:
+\begin{gather*}
+\sum_{k\le M/2}\Lambda_{M-k}\tbinom{M-k}k\big(2(x+y)\big)^{M-2k}(x-y)^{2k}:\qquad M=n-1\ \Rightarrow\ \Lambda_m=0\ \ \big(\lceil\tfrac{n-1}2\rceil\le m\le n-1\big);\\
+n\le M\le2n-2:\ [x^{n-1}y^{M-n+1}]=2^M\tbinom M{n-1}\Lambda_M=0;\qquad g=g_<+t^{2n-1}\Q[[t]],\ \ \deg g_<<\lceil\tfrac{n-1}2\rceil;\\
+f=f_+(\vartheta^2)+\vartheta f_-(\vartheta^2),\quad \Pi=g_<-f_+(1+t):\quad (1+t)f_-(1+t)^2-\Pi^2\in t^{2n-1}\Q[[t]];\\
+\deg\le2n-2\ \Rightarrow\ (1+t)f_-(1+t)^2=\Pi^2;\qquad \text{odd order at }t=-1\ \Rightarrow\ f_-=0,\qquad f=g_<(\vartheta^2-1) .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at pole $q=3$: parity of the zeta generating polynomials in $\vartheta$.}
+\replay{\Repo{explore/circuit-general/wheel-sharp/check_span.py} (box kernel, $n=15$).}
+
+\begin{theorem}[Sharp wheel span]\label{thm:wheels}
+$n\ge3$, $q\in\Z$:
+\begin{equation}\label{eq:wheels}
+\rbox{\mathcal P_2(W_n)=\Q\,\zeta(2n-3),\qquad \mathcal P_q(W_n)=\mathcal V_n=\Q+\sum_{j=2}^{n-1}\Q\,\zeta(2j-1)\ \ (q\ge3),\qquad \mathcal P_2(W_n)\subsetneq\mathcal P_3(W_n)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\eqref{eq:per-classical}; \eqref{eq:shift}, \eqref{eq:per-residuesum}: $\mathcal P_3\subseteq\mathcal P_q\subseteq\mathcal V_n$. Formal vectors on $\mathcal Z_n=\{0,3,5,\dots,2n-3\}$, $\zeta(0):=1$; $\chi\in(\Q^{\mathcal Z_n})^*$ vanishing on $\mathcal P_3(W_n)$:
+\begin{gather*}
+\zeta(2n-3)\in\mathcal P_3\Rightarrow\chi_{2n-3}=0;\qquad \mathcal H_n:\ 2\mathsf N-5\ge2n-3;\qquad \mathsf g_\chi=\!\!\sum_{k\in\mathcal Z_n,\,k\le2n-5}\!\!\chi_k\mathsf g_k;\\
+(\mathsf N_0,\mathsf N_1)\in\mathcal H_n:\quad 0=\chi\big(\Xi(\mathsf N_0,\mathsf N_1)\big)=[x^{\mathsf N_0-1}y^{\mathsf N_1-1}]\,\mathsf g_\chi;\\
+\deg\mathsf g_k=k+1\le2n-4,\ \deg\mathsf g_0=2\ \overset{\eqref{eq:per-even}}{\Longrightarrow}\ \mathsf g_\chi\in\Q[\vartheta^2];\\
+\text{odd parts}:\ \mathsf g_0\to-\tfrac{\vartheta}{12},\ \ \mathsf g_k\to\tfrac{(k-1)(k-2)}{12}\vartheta^k+\dots\ \Rightarrow\ \chi=0;\\
+\mathcal V_n=\Q\zeta(2n-3)\ \Rightarrow\ \zeta(3)\in\Q,\ \text{contradicting \cite{apery1979}} .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at pole $q$: $q=3$ is the first level with the full span, one current letter of $\Wm$ above $q=2$.}
+\replay{rank $n-1$, $n=3,\dots,24$: \Repo{explore/circuit-general/wheel-sharp/check_span.py}, \Repo{explore/circuit-general/period-tower/wheels_q3.py}.}
+
+\begin{theorem}[Half-integer wheels]\label{thm:half}
+$n\ge3$, $q\in\tfrac12+\Z$, $\alpha\in\Z^{2n}_{>0}$, $\sum_e\alpha_e=nq$; then $n$ is even, $q\ge\tfrac52$, the nodes lie in $\tfrac12\Z$, and
+\begin{equation}\label{eq:half}
+\rbox{\begin{gathered}I_q(W_n;\alpha)<\infty\iff\alpha_e\le q-\tfrac12,\quad \textstyle\sum_i\bar a_i>q,\quad \mathsf L<q-1;\\
+\mathcal P_q(W_n)\subseteq\pi^{n/2}\big(\Q+\Q\pi^2+\dots+\Q\pi^{n-2}\big),\quad \text{equality for }q\ge n-\tfrac12\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Parity} $nq\in\Z\Rightarrow n$ even; $q=\tfrac32$ forces $\alpha=\mathbf 1$, $2n\ne\tfrac{3n}2$; right endpoints of consecutive blocks differ by $2a_i+2\bar a_i-2q$ (odd): $\mathsf N_j\le\tfrac n2$; \eqref{eq:per-wheelconv}.
+\step{2}{Lattices} \eqref{eq:per-residuesum}: $\prod_i\Gamma(b_i)\in\Q\pi^{n/2}$; $\mathrm{mult}_q$, $\mathsf F$ odd; poles $h\in\tfrac12\Z$ of order $\le n-1$; $s-h\in\Z$ or $\tfrac12+\Z$:
+\begin{gather*}
+\sum_{v\in\Z_{>0}}v^{-u}=\zeta(u),\qquad \sum_{v\in\frac12+\Z_{\ge0}}v^{-u}=(2^u-1)\zeta(u),\\
+\mathsf b_{-h,u}=(-1)^u\mathsf b_{h,u}:\ \text{odd }u\ \text{cancel on each lattice};\qquad \zeta(u)\in\Q\pi^u\ \ (u\ \text{even},\ u\le n-2).
+\end{gather*}
+\step{3}{Sharpness} $n=2m$, $\bar a_i=1$, $q=k+\tfrac12$; $k=n-1$: simple nodes $0,\tfrac12,..,\tfrac{n-1}2$, value in $\Q_{>0}\pi^m$; $2\le u\le m$, $L=m-u+1$, $k=L+1,..,2L$: $\mathsf N_0=\mathsf N_{1/2}=u$, other nodes simple:
+\begin{gather*}
+\mathrm{mult}_*=\mathrm{mult}_{L+3/2}\prod_{j=1}^{L-1}(s^2-j^2)\ \ \text{(a $\Q$-combination)},\\
+\Big|\frac{\mathrm{mult}_*'(1/2)}{\mathrm{mult}_*'(0)}\Big|=2\!\!\prod_{a=1,\frac32,..,L-\frac12}\!\!\Big(1-\frac1{4a^2}\Big)\le2<3\le2^{2u-2}-1,\\
+[\pi^m\zeta(2u-2)]=\pm\tbinom{2u-2}{u-1}\Big[(2^{2u-2}-1)\,\mathrm{mult}_*'(0)\big(\gamma_{0,u}^2+\gamma_{\frac12,u}^2\big)+2\,\mathrm{mult}_*'(\tfrac12)\,\gamma_{0,u}\gamma_{\frac12,u}\Big]\ne0;\\
+\text{triangular in }u,\quad q\le n-\tfrac12;\quad \eqref{eq:shift}.\qedhere
+\end{gather*}
+\end{proof}
+\origin{$\pi$-powers from $\Tzero$: the half-integer pole $q_\Gamma$ ($T=1$, $n$ even) gives $\Gamma(b_i)\in\Q\sqrt\pi$ and even zeta values.}
+\replay{$4,6,\dots,16$ spokes; $I_{5/2}(W_6;1,2,1,2,1,2;\mathbf 1)=64\pi^3-\tfrac{64}3\pi^5+\tfrac{68}{45}\pi^7$: \Repo{explore/circuit-general/half-integer-wheels/checks.py}.}
+
+\begin{corollary}[Value fields through three loops]\label{cor:lowloop}
+$\Gamma\in\mathcal G_{H,T}(n)$, $n\le3$, $H+T\ge1$, $m$ a finite word; every source coefficient; $T\ge2$: $\mathcal K_\Gamma=0$ \eqref{eq:vanishing}:
+\begin{equation}\label{eq:lowloop}
+\rbox{\begin{array}{c|ccc}
+&n=1&n=2&n=3\\\hline
+T=0&\Q[\lambda]&\Q[\lambda]&\Q[\lambda]\ \ (\text{series--parallel}),\qquad (\Q+\Q\zeta(3))[\lambda]\ \ (\text{subdivided }K_4)\\
+T=1&0&\pi\,\Q[\lambda]&0
+\end{array}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\step{1}{Graphs} $\Gamma$ $2$-connected (Corollary~\ref{cor:spkernel}, Step 1), $h_\Gamma=n$; $2$-connected and not series--parallel $\iff$ $\Gamma\supseteq S$, $S$ a subdivided $K_4$ \cite{duffin1965}:
+\begin{equation*}
+n\le2:\ \Gamma\in\{C_N,\ \Theta_{h_1h_2h_3}\};\qquad n=3,\ \Gamma\supseteq S:\ h(S)=3=h_\Gamma,\ \text{ears raise }h\ \Rightarrow\ \Gamma=S .
+\end{equation*}
+\step{2}{Index} \eqref{eq:spindex}, chains $\mathcal P_i$: $\varpi\big((\mathcal P_1\Vert\mathcal P_2)\Vert\mathcal P_3\big)=1+0+[1,0\ \text{even}]=1=\varpi(\Theta_{h_1h_2h_3})$; \eqref{eq:spkernel}; $n$ odd, $T=1$: \eqref{eq:vanishing}.
+\step{3}{$K_4$} Step 1 of Theorem~\ref{thm:sp} at every subdivision vertex; $T=0$: $q_\Gamma=4H+|m|\ge4$; \eqref{eq:per-expansion}, \eqref{eq:wheels} with $W_3=K_4$:
+\begin{equation*}
+I_{q_\Gamma}(S;\alpha)\in\Q_{>0}\,I_{q_\Gamma}(K_4;\alpha'),\qquad \alpha'\in\Z^6_{>0}\ \text{convergent},\qquad \mathcal P_{q_\Gamma}(K_4)=\Q+\Q\zeta(3) .\qedhere
+\end{equation*}
+\end{proof}
+\origin{$\Q$, $\zeta(3)$ from $\Uhol$ at pole $q_\Gamma$; $\pi$ from $\Tzero$ at $n=2$; $0$ from $\Tzero$ at odd $n$; sources from $\Jl$.}
+\replay{atlas values with $n\le3$: $1{,}026/1{,}026$ in \eqref{eq:lowloop}: \Repo{subject/foundations/checks/sp_kernels.py}.}
+
+\subsection{Four-loop cores}
+
+\begin{axiom}[Three-loop propagator inputs; imported \cite{chetyrkin1981,FORCER,baikov2010,baikov2018,lee2012,apery1979}]\label{ax:per-three}
+Massless three-loop propagator integrals in $d=4-2\epsilon$, integer line powers, scalar polynomial numerators, $G$-scheme:
+\begin{equation}\label{eq:per-E}
+\begin{aligned}
+&\text{(E1)}\ \ \text{integration by parts reduces each integral to master integrals with coefficients in }\Q(\epsilon);\\
+&\text{(E2)}\ \ [\epsilon^{k}]\,\text{masters}\ (k\le0)\in\Q+\Q\zeta(3)+\Q\zeta(4)+\Q\zeta(5),\qquad [\zeta(4)]=\tfrac32\,[\zeta(3)/\epsilon];\\
+&\text{(E3)}\ \ \zeta(3)\notin\Q .
+\end{aligned}
+\end{equation}
+\end{axiom}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\node[vx,label=above:{\scriptsize$0$}] (p0) at (1.1,1.7) {}; \node[vx,label=left:{\scriptsize$1$}] (p1) at (-0.2,0) {}; \node[vx,label=right:{\scriptsize$2$}] (p2) at (2.4,0) {};
+\node[vx,label=right:{\scriptsize$3$}] (p3) at (1.1,1.0) {}; \node[vx,label=below:{\scriptsize$4$}] (p4) at (0.6,0.4) {}; \node[vx,label=below:{\scriptsize$5$}] (p5) at (1.6,0.4) {};
+\draw[ed] (p0)--(p1)--(p2)--(p0); \draw[ed] (p3)--(p4)--(p5)--(p3); \draw[ed] (p0)--(p3); \draw[ed] (p1)--(p4); \draw[ed] (p2)--(p5);
+\node[font=\scriptsize,align=center] at (1.1,-1.2) {prism:\\ $01,02,12,34,35,$\\ $45,03,14,25$};
+\begin{scope}[xshift=5.6cm]
+\foreach \i in {0,1,2}{\node[vx,label=above:{\scriptsize$\i$}] (a\i) at (1.1*\i,1.4) {};}
+\foreach \i/\l in {0/3,1/4,2/5}{\node[vx,label=below:{\scriptsize$\l$}] (b\i) at (1.1*\i,0) {};}
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\draw[ed] (a\i)--(b\j);}}
+\node[font=\scriptsize,align=center] at (1.1,-1.2) {$K_{3,3}$:\\ $03,04,05,13,14,$\\ $15,23,24,25$};
+\end{scope}
+\begin{scope}[xshift=11.0cm,yshift=0.7cm]
+\foreach \i in {0,...,4}{\node[vx] (k\i) at ({90+72*\i}:0.85) {}; \node[lab] at ({90+72*\i}:1.1) {$\i$};}
+\foreach \i in {0,...,4}{\foreach \j in {0,...,4}{\ifnum\i<\j \draw[ed] (k\i)--(k\j);\fi}}
+\node[font=\scriptsize,align=center] at (0,-1.9) {$K_5$:\\ $01,02,03,04,12,$\\ $13,14,23,24,34$};
+\end{scope}
+\end{tikzpicture}
+\caption{Four-loop cores of Theorem~\ref{thm:three} with the edge orders of Calculation~\ref{calc:per-rows}; $K_5-e$ is the planar dual of the prism.}
+\label{fig:per-cores}
+\end{figure}
+
+\begin{theorem}[Three-constant span; conditional on Axiom~\ref{ax:per-three}]\label{thm:three}
+$G\in\{\mathrm{prism},\,K_5-e,\,K_{3,3},\,K_5\}$, $q\in\Z_{>0}$; (E1)--(E3) of \eqref{eq:per-E} assumed:
+\begin{equation}\label{eq:three}
+\rbox{\begin{gathered}\mathcal P_q(G)\subseteq\Q+\Q\zeta(3)+\Q\zeta(5),\ \ \text{equality for }q\ge3,3,4,4\ \text{respectively};\qquad \mathcal P_q(G)=0\ \ (q\le2);\\
+\mathcal P_3(K_{3,3})=\mathcal P_3(K_5)=\Q\zeta(3)+\Q\zeta(5)\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Position form} $\beta_e=q-\alpha_e\in(0,q)$; $K_5$: positions $0,Q$, $Q^2=1$, three integrated points; prism, $K_{3,3}$: one edge cut at unit momentum, factor $\frac{\Gamma(\alpha_e)\Gamma(q-\alpha_e)}{\Gamma(q)}$.
+\step{2}{Gram lowering} $S$: Gram matrix of the integration vectors; $d=4+2j-2\epsilon$, $0\le j<q-2$, coefficients regular at $\epsilon=0$:
+\begin{gather*}
+\int_{d+2}F=\frac{8}{(d-1)(d-2)(d-3)}\int_d(\det S)\,F,\\
+\int_{2q}F=\prod_{j=0}^{q-3}\frac{8}{(3+2j-2\epsilon)(2+2j-2\epsilon)(1+2j-2\epsilon)}\int_{4-2\epsilon}(\det S)^{q-2}F .
+\end{gather*}
+\step{3}{First deletion} $K_5$: a line of power $\le0$ leaves two routings of the planar three-loop propagator; else integration by parts at $x,y$, multiplier $4-2\epsilon-2a-\sum_jb_j$, $2a+\sum_jb_j\ge5$.
+\step{4}{Finite part} (E1), (E2): residue $r+b\,\zeta(3)=0$, $r,b\in\Q$; (E3): $b=0$, so the $\zeta(4)$ term $\tfrac32b\,\zeta(4)$ cancels.
+\step{5}{Levels} $\theta(I\setminus e)=q-\alpha_e>0$; $q=2$: $\alpha=\mathbf 1$, $|I_G|\ne2h_G$ ($9\ne8$, $9\ne10$, $9\ne8$, $10\ne12$); equality: Calculation~\ref{calc:per-rows}, \eqref{eq:shift}, \eqref{eq:duality}. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at pole $q$; $\zeta(4)$ cancels by finiteness. Proof record: \Repo{explore/circuit-general/k5-boundary/four_dimensions.md}.}
+\replay{\Repo{explore/circuit-general/k5-boundary/uniform-certificate/verify.py}, \Repo{explore/circuit-general/k5-boundary/verify_four_dimensions.py}.}
+
+\begin{calculation}[Core rows]\label{calc:per-rows}
+Edge orders of Figure~\ref{fig:per-cores}; $\alpha$ as a digit string; coefficients of $(1,\zeta(3),\zeta(5))$; complete orbit lists at $q=3$ for $K_{3,3}$ ($3$) and $K_5$ ($2$):
+\begin{equation}\label{eq:per-rows}
+\small
+\begin{array}{lccc}
+G&q&\alpha&I_q(G;\alpha)\\\hline
+\mathrm{prism}&3&112112112&\big(\tfrac16,\tfrac53,-\tfrac53\big)\\
+&3&112112211&\big(0,\tfrac53,-\tfrac53\big)\\
+&3&112121112&\big(-\tfrac16,\tfrac12,0\big)\\
+K_{3,3}&3&111112122&\big(0,-\tfrac76,\tfrac53\big)\\
+&3&111112221&\big(0,\tfrac53,-\tfrac53\big)\\
+&3&112121211&\big(0,-2,\tfrac52\big)\\
+&4&111123133&\big(\tfrac{1063}{1440},\tfrac{239}{120},-3\big)\\
+&4&111123223&\big(-\tfrac{53}{480},-\tfrac{137}{360},\tfrac59\big)\\
+&4&111123232&\big(-\tfrac{89}{360},-\tfrac59,\tfrac89\big)
+\end{array}\qquad
+\begin{array}{lccc}
+G&q&\alpha&I_q(G;\alpha)\\\hline
+K_5&3&1122222222&\big(0,\tfrac53,-\tfrac53\big)\\
+&3&1222222122&\big(0,-2,\tfrac52\big)\\
+&4&1122333333&\big(-\tfrac5{12},-\tfrac{13}{12},\tfrac53\big)\\
+&4&1123332333&\big(\tfrac{19}{360},\tfrac{73}{360},-\tfrac5{18}\big)\\
+&4&1123333332&\big(\tfrac{11}{120},\tfrac{13}{60},-\tfrac13\big)\\
+&5&2234233434&\big(-\tfrac1{181440},\tfrac{157}{90720},-\tfrac1{504}\big)\\
+&5&3333333333&\big(-\tfrac{13}{15120},\tfrac{19}{720},-\tfrac5{168}\big)\\
+&10&6666666666&\text{below}
+\end{array}
+\end{equation}
+\begin{equation*}
+\rbox{\begin{gathered}
+I_{10}(K_5;\mathbf 6)=-\tfrac{1417432087}{5602076992512000}-\tfrac{3886573}{8645180544000}\zeta(3)+\tfrac5{6534528}\zeta(5),\\
+\det_{\mathrm{prism},3}=\tfrac5{36},\qquad \det_{K_{3,3},4}=-\tfrac{67}{38880},\qquad \det_{K_5,4}=-\tfrac1{3240},\qquad \det_{K_5,3}=\tfrac56\ \ (\zeta(3),\zeta(5));\\
+0=\mathcal P_2(K_{3,3})\subsetneq\mathcal P_3(K_{3,3})=\Q\zeta(3)+\Q\zeta(5)\subseteq\mathcal P_4(K_{3,3})=\mathcal P_5(K_{3,3})=\cdots=\Q+\Q\zeta(3)+\Q\zeta(5)
+\end{gathered}}
+\end{equation*}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ at poles $q=3,4,5,10$; the $K_5$ value at $q=10$ is four current letters of $\Wm$ above $q=6$.}
+\replay{\Repo{explore/circuit-general/k5-boundary/four_dimensions_checks.json}; ranks: \Repo{explore/circuit-general/period-tower/tower_table.py}.}
+
+\begin{corollary}[Four loops at $T=0$]\label{cor:fourloop}
+$\Gamma\in\mathcal G_{H,0}(4)$, $H\ge1$, $m$ a finite word; $\mathrm{core}(\Gamma)$: graph reached by series and parallel moves; every source coefficient:
+\begin{equation}\label{eq:fourloop}
+\rbox{\begin{gathered}
+\mathrm{core}(\Gamma)\in\{C_2,\ K_4,\ W_4,\ \mathrm{prism},\ K_{3,3}\},\\
+\mathcal K_\Gamma(\lambda;m)\in\Q[\lambda]\ \ (C_2),\qquad (\Q+\Q\zeta(3))[\lambda]\ \ (K_4),\qquad (\Q+\Q\zeta(3)+\Q\zeta(5))[\lambda]\ \ (W_4),\\
+\mathrm{core}(\Gamma)\in\{\mathrm{prism},K_{3,3}\}:\ \mathcal K_\Gamma(\lambda;m)\in(\Q+\Q\zeta(3)+\Q\zeta(5))[\lambda],\\ \text{conditional on (E1)--(E3) of Axiom~\ref{ax:per-three}}
+\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\step{1}{Moves} Steps 1--3 of Theorem~\ref{thm:sp} at integer $q_\Gamma$: series keeps $h$, parallel lowers $h$ by $1$; rational Gamma ratios; convergent $\alpha'\in\Z_{>0}$.
+\step{2}{Cores} $c\ne C_2$: simple, minimum degree $3$, $|I_c|=|V_c|+h_c-1$, $h_c\le4$, $2|I_c|\ge3|V_c|$, so $|V_c|\le2h_c-2$:
+\begin{equation*}
+(|V_c|,|I_c|)=(4,6):\ K_4;\quad (5,8):\ K_5\ \text{minus two disjoint edges}=W_4;\quad (6,9),\ \text{cubic}:\ \mathrm{prism},\ K_{3,3} .
+\end{equation*}
+\step{3}{Periods} $q_\Gamma=5H+|m|\ge5$; \eqref{eq:per-expansion}, \eqref{eq:per-bigon}, \eqref{eq:wheels} for $K_4=W_3$, $W_4$; \eqref{eq:three} for prism, $K_{3,3}$. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at pole $q_\Gamma=5H+|m|$ on the core; source polynomial from $\Jl$.}
+\replay{atlas $n=4$, $T=0$: $266/266$ (cores $C_2$ $84$, $K_4$ $84$, $W_4$ $48$, prism $36$, $K_{3,3}$ $14$): \Repo{subject/foundations/checks/sp_kernels.py}.}
+
+\subsection{Tower and value ring}
+
+\begin{proposition}[Two-sum factorization]\label{prop:per-twosum}
+$G=G_1\oplus_2G_2$: glued along $e=uv$, $e$ deleted; $I_r$: edges of $G_r\setminus e$; $\theta_r=\sum_{I_r}\alpha_e-q\,h(G_r\setminus e)$:
+\begin{equation}\label{eq:per-twosum}
+\rbox{\theta_1+\theta_2=q,\qquad I_q(G;\alpha)=\frac{\Gamma(q)}{\Gamma(\theta_1)\Gamma(\theta_2)}\,I_q\big(G_1;\alpha|_{I_1},\theta_2\big)\,I_q\big(G_2;\alpha|_{I_2},\theta_1\big)}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\eqref{eq:loc-twoterminal} with $S=G_2\setminus e$, $S/v_\pm=G_2/e$, $O+e_*=G_1$; $t_f=\tau\varsigma_f$ $(f\in I_2)$, $R_{\rm eff}=\tau r_2(\varsigma)$, $t_e=\tau r_2$:
+\begin{gather*}
+U_G=\tau^{h(G_2\setminus e)}\,U_{G_2\setminus e}(\varsigma)\,U_{G_1}\big|_{t_e=\tau r_2},\qquad \tau^{\theta_2-1}d\tau=r_2^{-\theta_2}\,t_e^{\theta_2-1}dt_e,\\
+I_q(G;\alpha)=I_q(G_1;\alpha|_{I_1},\theta_2)\int\frac{\varsigma^{\alpha-1}\,\iota_E\bigwedge_{f\in I_2}d\varsigma_f}{U_{G_2\setminus e}^{\theta_1}\,U_{G_2/e}^{\theta_2}};
+\end{gather*}
+$h_G=h(G_1\setminus e)+h(G_2\setminus e)+1$: $\theta_1+\theta_2=q$; \eqref{eq:dressed} with $q_S=\theta_1$, $q_*=\theta_2$; $\theta_r>0$ by \eqref{eq:per-conv}. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: $G_2$ acts on $G_1$ as one edge of time $R_{\rm eff}$.}
+\replay{\Repo{explore/circuit-general/fiveloop/per5.py}.}
+
+\begin{calculation}[Tower of ranks]\label{calc:per-tower}
+$\mathrm{rk}_q(G)$: $\Q$-rank of the coefficient vectors of all convergent orbits at level $q$, formal basis $1$, $\zeta(3)$, $\zeta(5)$, $\zeta(7)$, $\zeta(9)$, $\zeta(3)^2$; $\mathrm{rk}_q(G)\ge\dim_\Q\mathcal P_q(G)$:
+\begin{equation}\label{eq:per-tower}
+\small
+\begin{array}{lcllc}
+G&(|V_G|,|I_G|,h_G)&q:\ \mathrm{rk}_q(G)&\text{constants}&\text{span}\\\hline
+K_4=W_3&(4,6,3)&2{:}1,\ 3\text{--}7{:}2&1,\zeta(3)&\eqref{eq:wheels}\\
+W_4&(5,8,4)&2{:}1,\ 3\text{--}7{:}3&1,\zeta(3),\zeta(5)&\eqref{eq:wheels}\\
+W_5&(6,10,5)&2{:}1,\ 3\text{--}5{:}4&1,\zeta(3),\zeta(5),\zeta(7)&\eqref{eq:wheels}\\
+W_6&(7,12,6)&2{:}1,\ 3\text{--}4{:}5&1,\zeta(3),\dots,\zeta(9)&\eqref{eq:wheels}\\
+\mathrm{prism}&(6,9,4)&2{:}0,\ 3\text{--}9{:}3&1,\zeta(3),\zeta(5)&\eqref{eq:three}\\
+K_5-e&(5,9,5)&2{:}0,\ 3\text{--}4{:}3&1,\zeta(3),\zeta(5)&\eqref{eq:three}\\
+K_{3,3}&(6,9,4)&2{:}0,\ 3{:}2,\ 4\text{--}9{:}3&1,\zeta(3),\zeta(5)&\eqref{eq:three}\\
+K_5&(5,10,6)&2{:}0,\ 3{:}2,\ 4\text{--}9{:}3&1,\zeta(3),\zeta(5)&\eqref{eq:three}\\
+K_4\oplus_2K_4&(6,10,5)&2{:}1,\ 3\text{--}4{:}3&1,\zeta(3),\zeta(3)^2&\eqref{eq:per-twosum}\\
+V_7^{(1)}&(7,11,5)&2{:}0,\ 3\text{--}4{:}3&1,\zeta(3),\zeta(3)^2&\eqref{eq:per-twosum}\\
+V_8^{(0)}&(8,12,5)&2{:}0,\ 3{:}0,\ 4{:}3&1,\zeta(3),\zeta(3)^2&\eqref{eq:per-twosum}
+\end{array}
+\end{equation}
+$V_7^{(1)}$, $V_8^{(0)}$: $K_4\oplus_2K_4$ with one, resp.\ both, gluing vertices expanded into an edge; $\mathcal P_2(K_4\oplus_2K_4)=\Q\cdot36\zeta(3)^2$ by \eqref{eq:per-twosum}.
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ at poles $q\le9$; each row agrees with the span of its theorem at every computed level.}
+\replay{exact rational elimination: \Repo{explore/circuit-general/period-tower/tower_table.py}, \Repo{explore/circuit-general/period-tower/spans.py}.}
+
+\begin{calculation}[Value ring of local kernels]\label{calc:ring}
+$R_{H,T,n}$: $\Q$-span of all source coefficients of $\mathcal K_\Gamma(\lambda;m)$ \eqref{eq:uv}, $\Gamma\in\mathcal G_{H,T}(n)$, all finite words $m$:
+\begin{equation}\label{eq:ring}
+\rbox{\begin{array}{lll}
+(H,T,n)&R_{H,T,n}&\text{proof}\\\hline
+T\ge2,\ n\ge1;\ \ T=1,\ n\ \text{odd}&0&\eqref{eq:vanishing}\\
+T=0,\ n\le2&\subseteq\Q\ \ (=\Q\ \text{at }n=1,\ H\le6)&\eqref{eq:lowloop},\ \text{Calc.~\ref{calc:controls}}\\
+(1,0,n)&\subseteq\Q&\eqref{eq:count},\ \eqref{eq:spkernel}\\
+T=1,\ n=2&\subseteq\pi\Q\ \ (=\pi\Q,\ H\le5)&\eqref{eq:lowloop},\ \text{Calc.~\ref{calc:controls}}\\
+\Gamma\ \text{series--parallel},\ T\le1&\Q\ (T=0),\ \ \Q\pi^{\varpi(\Gamma)}\ (T=1)&\eqref{eq:spkernel}\\
+T=0,\ n=3&\subseteq\Q+\Q\zeta(3)&\eqref{eq:lowloop}\\
+T=0,\ n=4&\subseteq\Q+\Q\zeta(3)+\Q\zeta(5)&\eqref{eq:fourloop}\ \text{with Axiom~\ref{ax:per-three}}\\
+T=0,\ \text{all }n&\dim_\Q R_{H,0,n}<\infty&\eqref{eq:per-expansion},\ \eqref{eq:per-finite}
+\end{array}}
+\end{equation}
+\end{calculation}
+\origin{$0$ from $\Tzero$; $\pi$-powers from $\Tzero$ at half-integer pole; $\Q$, $\zeta(3)$, $\zeta(5)$ from $\Uhol$ at pole $q_\Gamma$ raised by $\Wm$; sources from $\Jl$.}
+\replay{\Repo{subject/foundations/checks/sp_kernels.py}; record \Repo{subject/foundations/extract_structure.md} (P8).}

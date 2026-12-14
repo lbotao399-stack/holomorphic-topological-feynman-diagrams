@@ -1,0 +1,75 @@
+# NEWBIB \bibitem{AGW} L. Alvarez-Gaum\'e, E. Witten, \emph{Gravitational anomalies}, Nucl. Phys. B 234 (1984) 269.
+# NEWBIB \bibitem{ESW} C. Elliott, P. Safronov, B. R. Williams, \emph{A taxonomy of twists of supersymmetric Yang--Mills theory}, Selecta Math. 28 (2022) 73, arXiv:2002.10517.
+# NEWBIB \bibitem{BanksGeorgi} J. Banks, H. Georgi, \emph{Comment on gauge theories without anomalies}, Phys. Rev. D 14 (1976) 1159.
+# NEWBIB \bibitem{GSW} M. B. Green, J. H. Schwarz, P. C. West, \emph{Anomaly-free chiral theories in six dimensions}, Nucl. Phys. B 254 (1985) 327.
+# NEWBIB \bibitem{GreenSchwarz} M. B. Green, J. H. Schwarz, \emph{Anomaly cancellations in supersymmetric $D=10$ gauge theory and superstring theory}, Phys. Lett. B 149 (1984) 117.
+# NEWBIB \bibitem{CostelloLi} K. Costello, S. Li, \emph{Anomaly cancellation in the topological string}, Adv. Theor. Math. Phys. 24 (2020) 1723, arXiv:1905.09269.
+# NEWBIB \bibitem{Fernandez} V. E. Fernández, \emph{One-loop corrections to the celestial chiral algebra from Koszul duality}, arXiv:2302.14292.
+# NEWBIB \bibitem{Bittleston} R. Bittleston, \emph{On the associativity of 1-loop corrections to the celestial chiral algebra}, arXiv:2211.06417.
+# NEWBIB \bibitem{CostelloPaquette} K. Costello, N. M. Paquette, \emph{Associativity of one-loop corrections to the celestial chiral algebra}, Phys. Rev. Lett. 129 (2022) 231604, arXiv:2204.05301.
+# NEWBIB \bibitem{CWY} K. Costello, E. Witten, M. Yamazaki, \emph{Gauge theory and integrability, I}, ICCM Not. 6 (2018) 46, arXiv:1709.09993.
+# NEWBIB \bibitem{CDG} K. Costello, T. Dimofte, D. Gaiotto, \emph{Boundary chiral algebras and holomorphic twists}, Commun. Math. Phys. 399 (2023) 1203, arXiv:2005.00083.
+# NEWBIB \bibitem{AHISS} O. Aharony, A. Hanany, K. Intriligator, N. Seiberg, M. J. Strassler, \emph{Aspects of $N=2$ supersymmetric gauge theories in three dimensions}, Nucl. Phys. B 499 (1997) 67, arXiv:hep-th/9703110.
+# NEWBIB \bibitem{OhZhou} J. Oh, Y. Zhou, \emph{Feynman diagrams and $\Omega$-deformed M-theory}, SciPost Phys. 10 (2021) 029, arXiv:2002.07343.
+# NEWBIB \bibitem{Bardeen} W. A. Bardeen, \emph{Anomalous Ward identities in spinor field theories}, Phys. Rev. 184 (1969) 1848.
+# NEWBIB \bibitem{ZWZ} B. Zumino, Y.-S. Wu, A. Zee, \emph{Chiral anomalies, higher dimensions, and differential geometry}, Nucl. Phys. B 239 (1984) 477.
+# NEWBIB \bibitem{Fujikawa} K. Fujikawa, \emph{Path-integral measure for gauge-invariant fermion theories}, Phys. Rev. Lett. 42 (1979) 1195.
+# NEWBIB \bibitem{Adler} S. L. Adler, \emph{Axial-vector vertex in spinor electrodynamics}, Phys. Rev. 177 (1969) 2426.
+# NEWBIB \bibitem{WessBagger} J. Wess, J. Bagger, \emph{Supersymmetry and Supergravity}, 2nd ed., Princeton University Press, 1992.
+# regex	symbol	label	meaning
+\\mathcal W_\\Gamma	$\mathcal W_\Gamma$	def:Q	word map of $\Gamma$
+\\hat\{\\mathcal K\}	$\hat{\mathcal K}_\Gamma$	def:Q	signed kernel
+\\mathsf s_\\Gamma|\\mathsf s_\{\\Gamma	$\mathsf s_\Gamma$	def:Q	tree orientation sign
+\\mathscr U_	$\mathscr U_i$	def:Q	bracket entries
+(?<![A-Za-z\\])k_[nab](?![A-Za-z])	$k_n$	def:Q	interaction count $(D-1)n+1$
+\\mathbf Q(?![A-Za-z])	$\mathbf Q$	def:Q	quantum supercharge
+(?<![A-Za-z\\])Q_(?:[0-9nab]|\{n)	$Q_n$	def:Q	$n$-loop supercharge
+(?<![A-Za-z\\])O_(?:[0-9nb])	$O_n$	def:Q	$n$-loop obstruction
+\\mathcal I(?![A-Za-z])	$\mathcal I$	def:Q	interaction
+\\mathcal O(?![A-Za-z_])	$\mathcal O$	def:Q	local operator
+QME	QME	def:Q	quantum master equation
+\\mathrm\{Sh\}	$\mathrm{Sh}(i,k-i)$	ax:phy-linf	shuffles
+\\mathscr S\(\\Gamma\)	$\mathscr S(\Gamma)$	def:phy-composite	saturated faces
+\\Gamma_S(?![A-Za-z])|\\Gamma/S	$\Gamma_S$, $\Gamma/S$	def:phy-composite	piece and quotient
+\\mathsf s\^I_S|\\mathsf s\^V_S	$\mathsf s^I_S$, $\mathsf s^V_S$	def:phy-composite	edge and vertex shuffle signs
+\\lambda\^S|\\lambda\^\{\\Gamma/S\}	$\lambda^S$, $\lambda^{\Gamma/S}$	def:phy-composite	piece and quotient sources
+\\mathcal K_\{\\Gamma/S\}\[	$\mathcal K_{\Gamma/S}[\mathcal K_S]$	def:phy-composite	composition
+\\deg_\{S'\}	$\deg_{S'}$	lem:phy-V	number of $dt_e$, $e\in S'$
+\\mathrm\{vol\}_	$\mathrm{vol}_{S'}$	lem:phy-V	edge volume form
+\\mathscr Z	$\mathscr Z$	lem:phy-V	$S'$-part of $\Omega'$
+\\mathscr Y	$\mathscr Y$	lem:phy-V	cofactor of $\mathrm{vol}_{S'}$
+\\overline\{\\mathbb\{RP\}\}	$\overline{\mathbb{RP}}_\Gamma$	thm:phy-bv	permutohedral compactification
+\\partial_S(?![A-Za-z])	$\partial_S$	thm:phy-bv	facet of $S$
+\\mathsf f_S	$\mathsf f_S$	thm:phy-bv	face sign
+\\mathsf r(?![A-Za-z_])	$\mathsf r$	thm:phy-bv	coefficient function
+\\mathsf R(?![A-Za-z])	$\mathsf R$	calc:phy-status	chiral representation
+\\mathbf A|\\mathbf B	$\mathbf A$, $\mathbf B$	calc:phy-anomaly	gauge multiplet
+\\varphi\^\\vee|\\varphi_\\circ	$\varphi$, $\varphi^\vee$, $\varphi_\circ$	calc:phy-anomaly	matter fields
+\\mathbb V	$\mathbb V$, $\mathbb V_\pm$	calc:phy-anomaly	representations
+\\mathfrak o_1	$\mathfrak o_1$	calc:phy-anomaly	one-loop obstruction coefficient
+\\Delta_p	$\Delta_p$	calc:phy-anomaly	source determinant
+\\mathfrak S_	$\mathfrak S_{H+1}$	calc:phy-anomaly	symmetric group
+\\varkappa_H	$\varkappa_H$	calc:phy-anomaly	normalization
+\\mathfrak a_H	$\mathfrak a_H$	calc:phy-anomaly	one-loop supertrace
+\\mathfrak p_H	$\mathfrak p_H$	calc:phy-anomaly	physical anomaly polynomial
+\\boldsymbol\\psi|\\boldsymbol\\phi	$\mathbf c$, $\mathbf B$, $\boldsymbol\phi$, $\boldsymbol\psi$	ax:phy-3d	3d twisted fields
+\\mathsf P\^\{\\rm GKW\}|\\Omega\^\{\\rm GKW\}	$\mathsf P^{\rm GKW}$, $\Omega^{\rm GKW}_\Gamma$	ax:phy-3d	propagator and form of \cite{GKW}
+\\widehat Q	$\widehat Q_n$	calc:phy-assembly	unnormalized Wick sum
+\\mathfrak q_1|\\mathfrak q_3	$\mathfrak q_1$, $\mathfrak q_3$	calc:phy-hcs	one- and three-loop insertions
+\\mathfrak u_	$\mathfrak u_i$	calc:phy-hcs	coordinates of $p_3$
+\\mathsf m_	$\mathsf m_{ij}$	calc:phy-hcs	matrix units
+\\mathsf t_k|\\mathsf t\^k	$\mathsf t_k$, $\mathsf t^k$	calc:phy-wilson	dual bases of $\mathfrak g$
+\\mathsf x(?![A-Za-z])	$\mathsf x$	calc:phy-wilson	relative position
+\\mathfrak c(?![A-Za-z])	$\mathfrak c$, $\mathfrak c^{\,2}$, $\mathfrak c^{\,2}_{\rm op}$	calc:phy-wilson	exchange operators
+\\mathscr R	$\mathscr R$	calc:phy-wilson	crossing operator
+\\mathsf c_\{\\rm fan\}|\\mathsf c_\{\\rm tad\}	$\mathsf c_{\rm fan}$, $\mathsf c_{\rm tad}$	calc:phy-tadpole	four-loop weights
+\\mathsf c\^\{\\rm 6d\}	$\mathsf c^{\rm 6d}_\Gamma$	calc:phy-6d	6d two-loop weights
+\\mathscr X	$\mathscr X$	calc:phy-6d	test functionals
+\\boldsymbol\\xi	$\boldsymbol\xi$, $\mathbf a$	calc:phy-n2	4d $\mathcal N=2$ letters
+(?<![A-Za-z\\])b_0	$b_0$	calc:phy-n2	one-loop $\beta$-function coefficient
+\\mathfrak t(?![A-Za-z])	$\mathfrak t$	calc:phy-n2	lift of $\mathrm{tr}(\boldsymbol\xi\mathbf a)$
+\\mathcal O_J	$\mathcal O_J$	calc:phy-n2	lowest lift
+\\mathfrak x	$\mathfrak x$	calc:phy-disagree	index fugacity
+\\omega_\{\\rm bitri\}	$\omega_{\rm bitri}$	calc:phy-disagree	bitriangle form
+\\mathscr E_\\infty	$\mathscr E_\infty$	calc:phy-disagree	limit page
+\\mathfrak v	$\mathfrak v$	calc:phy-disagree	circle variable of \cite{OhZhou}

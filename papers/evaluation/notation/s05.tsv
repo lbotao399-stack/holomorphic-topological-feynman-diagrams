@@ -1,0 +1,6 @@
+# regex	symbol	label	meaning
+\\mathsf X(?![A-Za-z])	$\mathsf X$	lem:traces	$M^{-1}dM$
+\\mathsf Y(?![A-Za-z])	$\mathsf Y$	lem:traces	$\mathsf X^2$
+\\mathbb E(?![A-Za-z])	$\mathbb E$	lem:column	Gaussian expectation
+\\mathbf e_c|\\mathbf e_\{c	$\mathbf e_c$	lem:column	unit vector
+\\mathcal D_0	$\mathcal D_0$	cor:fixedvanish	real directions with zero data

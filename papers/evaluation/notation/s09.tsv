@@ -1,0 +1,49 @@
+# NEWBIB \bibitem{panzer2023} E. Panzer, \emph{Hepp's bound for Feynman graphs and matroids}, Ann. Inst. Henri Poincar\'e D 10 (2023) 31--119, arXiv:1908.09820.
+# NEWBIB \bibitem{bloch2006} S. Bloch, H. Esnault, D. Kreimer, \emph{On motives associated to graph polynomials}, Commun. Math. Phys. 267 (2006) 181--225, arXiv:math/0510011.
+# NEWBIB \bibitem{brown2015} F. Brown, \emph{Feynman amplitudes, coaction principle, and cosmic Galois group}, Commun. Number Theory Phys. 11 (2017) 453--556, arXiv:1512.06409.
+# NEWBIB \bibitem{brylawski1972} T. H. Brylawski, \emph{A decomposition for combinatorial geometries}, Trans. Amer. Math. Soc. 171 (1972) 235--282.
+# NEWBIB \bibitem{seymour1977} P. D. Seymour, \emph{A note on the production of matroid minors}, J. Combin. Theory Ser. B 22 (1977) 289--295.
+# NEWBIB \bibitem{duffin1965} R. J. Duffin, \emph{Topology of series-parallel networks}, J. Math. Anal. Appl. 10 (1965) 303--318.
+# NEWBIB \bibitem{valdes1982} J. Valdes, R. E. Tarjan, E. L. Lawler, \emph{The recognition of series parallel digraphs}, SIAM J. Comput. 11 (1982) 298--313.
+# NEWBIB \bibitem{kazakov1983} D. I. Kazakov, \emph{The method of uniqueness, a new powerful technique for multiloop calculations}, Phys. Lett. B 133 (1983) 406--410.
+# NEWBIB \bibitem{chetyrkin1980} K. G. Chetyrkin, A. L. Kataev, F. V. Tkachov, \emph{New approach to evaluation of multiloop Feynman integrals: the Gegenbauer polynomial $x$-space technique}, Nucl. Phys. B 174 (1980) 345--377.
+# NEWBIB \bibitem{broadhurst1985} D. J. Broadhurst, \emph{Evaluation of a class of Feynman diagrams for all numbers of loops and dimensions}, Phys. Lett. B 164 (1985) 356--360.
+# NEWBIB \bibitem{broadhurst1995} D. J. Broadhurst, D. Kreimer, \emph{Knots and numbers in $\phi^4$ theory to 7 loops and beyond}, Int. J. Mod. Phys. C 6 (1995) 519--524, arXiv:hep-ph/9504352.
+# NEWBIB \bibitem{brownschnetz2015} F. Brown, O. Schnetz, \emph{Proof of the zig-zag conjecture}, J. Number Theory 148 (2015) 478--506, arXiv:1208.1890.
+# NEWBIB \bibitem{apery1979} R. Ap\'ery, \emph{Irrationalit\'e de $\zeta(2)$ et $\zeta(3)$}, Ast\'erisque 61 (1979) 11--13.
+# NEWBIB \bibitem{chetyrkin1981} K. G. Chetyrkin, F. V. Tkachov, \emph{Integration by parts: the algorithm to calculate $\beta$-functions in 4 loops}, Nucl. Phys. B 192 (1981) 159--204.
+# NEWBIB \bibitem{baikov2010} P. A. Baikov, K. G. Chetyrkin, \emph{Four loop massless propagators: an algebraic evaluation of all master integrals}, Nucl. Phys. B 837 (2010) 186--220, arXiv:1004.1153.
+# NEWBIB \bibitem{lee2012} R. N. Lee, A. V. Smirnov, V. A. Smirnov, \emph{Master integrals for four-loop massless propagators up to transcendentality weight twelve}, Nucl. Phys. B 856 (2012) 95--110, arXiv:1108.0732.
+# NEWBIB \bibitem{baikov2018} P. A. Baikov, K. G. Chetyrkin, \emph{The structure of generic anomalous dimensions and no-$\pi$ theorem for massless propagators}, JHEP 06 (2018) 141, arXiv:1804.10088.
+# regex	symbol	label	meaning
+U_\{\\mathbf e\}|U_\\mathbf e	$U_{\mathbf e}$	lem:per-greedy	sector polynomial
+\\theta\(S	$\theta(S)$	prop:per-conv	margin of $S$
+\\mathcal P_(?:q|\\infty|[0-9]|\{)	$\mathcal P_q(G)$, $\mathcal P_\infty(G)$	eq:abs|def:Pq	period space at level $q$, at all levels
+\\mathrm\{mot\}	$\mathrm{mot}_G$	ax:per-motive	graph motive
+\\Pi_G	$\Pi_G$	thm:per-effective	cotree polytope
+\\mathrm\{Cone\}	$\mathrm{Cone}_G$	thm:per-effective	cone over $\Pi_G$
+U\^\{\(s\)\}	$U^{(s)}$	thm:per-effective	height-deformed Kirchhoff polynomial
+\\varpi(?![A-Za-z])	$\varpi(G)$	def:spindex	series--parallel index
+(?<![A-Za-z\\])W_(?:n|[0-9]|\{)	$W_n$	eq:abs|def:per-wheel	wheel with $n$ spokes
+\\bar a_|\\bar b_|\\bar d_	$\bar a_i$, $b_i$, $\bar b_i$, $\bar d_i$	def:per-wheel	rim power and complements
+\\mathsf c_\{\\min\}|\\mathsf c_\{i-1\}	$\mathsf c_i$, $\mathsf c_{\min}$	def:per-wheel	wheel drift
+\\mathsf N(?![A-Za-z])	$\mathsf N_j$	def:per-wheel	node multiplicities
+\\mathsf L(?![A-Za-z])	$\mathsf L$	def:per-wheel	top node
+S_\{ij\}	$S_{ij}$	def:per-wheel	fan of the wheel
+\\mathrm\{mult\}	$\mathrm{mult}_q(s)$	ax:per-gegenbauer	multiplicity of angular degree $s$
+(?<![A-Za-z\\])Z_s(?![A-Za-z])	$Z_s$	ax:per-gegenbauer	zonal harmonic
+\\mathsf e_\{\\bar b	$\mathsf e_{\bar b}(s;r)$	ax:per-gegenbauer	radial Gegenbauer coefficient
+\\Upsilon\(	$\Upsilon(\varphi)$	prop:per-wheelupper	node function
+\\gamma_\{[^}]*,	$\gamma_{j,k}$	prop:per-wheelupper	principal coefficients of $\Upsilon$
+\\mathsf F(?![A-Za-z])	$\mathsf F(s)$	prop:per-wheelupper	spectral function
+\\mathsf b_	$\mathsf b_{h,u}$	prop:per-wheelupper	pole coefficients of $\mathrm{mult}_q\mathsf F$
+\\mathcal V_n	$\mathcal V_n$	prop:per-wheelupper	$\Q+\sum_{j=2}^{n-1}\Q\zeta(2j-1)$
+(?<![A-Za-z\\])Z_(?:n|[0-9])	$Z_n$	calc:per-classical	zigzag graph
+\\Xi(?![A-Za-z])	$\Xi(\mathsf N_0,\mathsf N_1)$	def:per-xi	multiplicity values at $q=3$
+\\mathcal H_n	$\mathcal H_n$	lem:per-hist	admissible multiplicity pairs
+\\vartheta	$\vartheta$	thm:per-xiclosed	$\sqrt{(1+x+y)^2-4xy}$
+\\mathsf g_	$\mathsf g_0$, $\mathsf g_k$	thm:per-xiclosed	zeta generating polynomials
+\\mathcal Z_n	$\mathcal Z_n$	thm:wheels	formal zeta indices
+\\theta_r	$\theta_r$	prop:per-twosum	margins of the two sides
+\\mathrm\{rk\}_	$\mathrm{rk}_q(G)$	calc:per-tower	rank of convergent orbits
+R_\{H,	$R_{H,T,n}$	calc:ring	value ring of local kernels

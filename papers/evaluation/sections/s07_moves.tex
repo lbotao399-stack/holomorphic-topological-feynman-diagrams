@@ -1,0 +1,155 @@
+\section{Reduction moves and duality}\label{sec:moves}
+\storyline{Which local moves shrink a graph while keeping every source and current?}{\eqref{eq:chain}, \eqref{eq:spmove}, \eqref{eq:ear}, \eqref{eq:duality}}
+
+\begin{proposition}[Tight chain move]\label{prop:chain}
+$\nu\ge2$ internally disjoint chains $v_+\to v_-$ of lengths $a_1,\dots,a_\nu$ in $\Gamma\in\mathcal G_{H,T}(n)$, replaced by one edge $v_+\to v_-$: $\Gamma'$ satisfies \eqref{eq:count} at loop order $n-\nu+1$ iff
+\begin{equation}\label{eq:chain}
+\rbox{\textstyle\sum_{i=1}^\nu a_i=D(\nu-1)+1}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$|I|-|I'|=\sum_ia_i-1$, $|V|-|V'|=\sum_i(a_i-1)$, $n-n'=\nu-1$; \eqref{eq:count}: $|I|=Dn+1$, $|I'|=Dn'+1$ $\Rightarrow$ $\sum_ia_i-1=D(\nu-1)$.
+\end{proof}
+\origin{degree of $\Uhol\,\Tzero\wedge\Jl$ on the merged chains (Figure~\ref{fig:moves}).}
+\replay{$1{,}666$ chain selections, $0$ mismatches: \Repo{subject/verification/v1_counting.py}.}
+
+\begin{proposition}[Sourced series--parallel move]\label{prop:spmove}
+Chains $i=1,\dots,\nu$ from $v_+$ to $v_-$, edges $j=1,\dots,a_i$, interior sources $\lambda_{i,k}$ $(k<a_i)$, replaced by one edge of time $t^{\rm red}$ and current $y^{\rm red}$:
+\begin{equation}\label{eq:spmove}
+\begin{gathered}
+R_i=\sum_jt_{i,j},\quad \frac1{t^{\rm red}}=\sum_i\frac1{R_i},\quad \mathsf w_i=\frac{t^{\rm red}}{R_i},\quad
+\sigma_{i,k}=\frac1{R_i}\sum_{j>k}t_{i,j},\quad \hat\lambda_i=\sum_k\sigma_{i,k}\lambda_{i,k},\quad Q_{i,j}=\sum_{k<j}\lambda_{i,k},\\
+\rbox{y_{i,j}=\mathsf w_i\,y^{\rm red}-\hat\lambda_i+Q_{i,j},\qquad \lambda_{v_+}^{\rm red}=\lambda_{v_+}+\sum_i\hat\lambda_i,\qquad \lambda_{v_-}^{\rm red}=\lambda_{v_-}+\sum_{i,k}(1-\sigma_{i,k})\lambda_{i,k}}
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Current law along chain $i$ with entering current $J_i$; voltage law with common drop $\mathcal V$ between $v_+$ and $v_-$:
+\begin{gather*}
+y_{i,j}=J_i+Q_{i,j},\qquad \sum_jt_{i,j}y_{i,j}=R_iJ_i+\sum_k\lambda_{i,k}\sum_{j>k}t_{i,j}=R_i\big(J_i+\hat\lambda_i\big)=\mathcal V,\\
+y^{\rm red}:=\frac{\mathcal V}{t^{\rm red}}\ \Rightarrow\ J_i=\mathsf w_iy^{\rm red}-\hat\lambda_i,\qquad \sum_iJ_i=y^{\rm red}-\sum_i\hat\lambda_i ;
+\end{gather*}
+current balance at $v_+$ gives $\lambda^{\rm red}_{v_+}$; $\sum_v\lambda^{\rm red}_v=\sum_v\lambda_v=0$ gives $\lambda^{\rm red}_{v_-}$. \qedhere
+\end{proof}
+\origin{current factor $\Jl$: interior sources move to the terminals with barycentric weights $\sigma_{i,k}$, $1-\sigma_{i,k}$.}
+\replay{\Repo{code/htk/spred.py}; \Repo{code/tests/test_engine.py} (\texttt{test\_sp\_all\_tight\_graphs\_T0}).}
+
+\begin{corollary}[Simplex integration of series--parallel graphs]\label{cor:simplex}
+Ratios $x_{i,j}=t_{i,j}/R_i$ and $\mathsf w_i$ range over products of open simplices; Dirichlet integral:
+\begin{equation}\label{eq:dirichlet}
+\begin{gathered}
+\int_{\Delta^{\mathsf k}}\prod_{j=0}^{\mathsf k}b_j^{\,\mathsf a_j}\,d^{\mathsf k}b=\frac{\prod_j\Gamma(\mathsf a_j+1)}{\Gamma\big(\mathsf k+1+\sum_j\mathsf a_j\big)},\\
+\rbox{\Gamma\ \text{series--parallel}:\ \ \mathcal K_\Gamma(\lambda;m)\in\Q[\lambda]\ (T=0),\ \ \in\textstyle\sum_k\Q[\lambda]\pi^k\ (T=1)}
+\end{gathered}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\eqref{eq:spmove} iterated to one edge; $b$: all ratios $x_{i,j}$, $\mathsf w_i$:
+\begin{equation*}
+\begin{gathered}
+t_e\in\textstyle\prod_bb^{\Z},\quad y_e\in\Q[b,\lambda],\quad U\in\prod_bb^{\Z},\quad \text{density}\in\Q[b,\lambda]\prod_bb^{\mathsf a_b},\\
+\mathsf a_b\in\Z\ (T=0),\ \ \mathsf a_b\in\tfrac12\Z\ (T=1),\quad \Gamma(\tfrac12+\Z_{\ge0})\in\Q\sqrt\pi .\qedhere
+\end{gathered}
+\end{equation*}
+\end{proof}
+\origin{$\Uhol$ and $\Tzero$ become monomials in the ratios; the sharper statement with one power of $\pi$ is Corollary~\ref{cor:spkernel}.}
+\replay{\texttt{SPReduction.integrate}: \Repo{code/htk/spred.py}; atlas values \Repo{subject/foundations/checks/sp_kernels.py}.}
+
+\begin{proposition}[Sourced ear; \cite{PaperI}]\label{prop:ear}
+$(H,T)=(2,0)$; $\deg v=2$, $v$ between $u,w$, edge $uw\in I$, orientations $u\to v$, $v\to w$, $u\to w$; retained time $t_*$ and current $J$; $0<\varrho,\tau<1$:
+\begin{equation}\label{eq:ear}
+\begin{gathered}
+t_{uv}=\frac{\varrho t_*}{\tau},\quad t_{vw}=\frac{(1-\varrho)t_*}{\tau},\quad t_{uw}=\frac{t_*}{1-\tau},\qquad
+\lambda^{\rm red}_u=\lambda_u+(1-\varrho)\lambda_v,\quad \lambda^{\rm red}_w=\lambda_w+\varrho\lambda_v,\\
+y_{uv}=\tau J-(1-\varrho)\lambda_v,\quad y_{vw}=\tau J+\varrho\lambda_v,\quad y_{uw}=(1-\tau)J,\\
+\rbox{\text{density factor}\ (-1)^n\operatorname{sgn}(\pi)\,(1-\tau)\,\langle\lambda_v,J\rangle\,d\varrho\,d\tau,\qquad
+\int_0^1\tau^{\mathsf a}(1-\tau)^{\mathsf b+1}d\tau=\frac{\mathsf a!\,(\mathsf b+1)!}{(\mathsf a+\mathsf b+2)!}}
+\end{gathered}
+\end{equation}
+\end{proposition}
+\origin{current factor $\Jl$ of the ear source $\lambda_v$: $\langle\lambda_v,J\rangle=\det(\lambda_v,J)$; \cite{PaperI} eqs.\ (networks:ear-map), (networks:ear-density), (networks:ear-beta).}
+\replay{$y_{vw}-y_{uv}=\lambda_v$ and $t_{uv}+t_{vw}\Vert t_{uw}=t_*$ follow from \eqref{eq:ear}; \Repo{code/htk/forest_ears.py}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\node[vx,label=left:{\small$v_+$}] (p) at (0,0) {}; \node[vx,label=right:{\small$v_-$}] (q) at (3,0) {};
+\node[vx] (a1) at (1.5,0.75) {};
+\node[vx] (b1) at (1.5,-0.75) {};
+\draw[ed] (p)--(a1)--(q); \draw[ed] (p)--(b1)--(q); \draw[ed] (p)--(q);
+\node[lab] at (1.5,1.05) {$a_1=2$}; \node[lab] at (1.5,-1.05) {$a_3=2$}; \node[lab] at (1.5,0.15) {$a_2=1$};
+\draw[ar,thick] (3.6,0)--(4.4,0);
+\node[vx] (p2) at (4.9,0) {}; \node[vx] (q2) at (6.4,0) {};
+\draw[ed] (p2)--node[lab,above]{$t^{\rm red},\,y^{\rm red}$}(q2);
+\node[font=\scriptsize] at (3.2,-1.4) {$D=2$, $\nu=3$: $\sum_ia_i=5=D(\nu-1)+1$};
+\begin{scope}[xshift=8.6cm]
+\node[vx,label=left:{\small$u$}] (u) at (0,0) {}; \node[vx,label=right:{\small$w$}] (w) at (2.4,0) {};
+\node[vx,label=above:{\small$v$}] (v) at (1.2,1.0) {};
+\draw[oe] (u)--node[lab,above left]{$\varrho t_*/\tau$}(v); \draw[oe] (v)--node[lab,above right]{$(1-\varrho)t_*/\tau$}(w);
+\draw[oe] (u)--node[lab,below]{$t_*/(1-\tau)$}(w);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: three chains merged into one edge (Propositions~\ref{prop:chain}, \ref{prop:spmove}). Right: the sourced ear of Proposition~\ref{prop:ear}.}
+\label{fig:moves}
+\end{figure}
+
+\begin{theorem}[Planar duality]\label{thm:duality}
+$G$ planar, $2$-connected, dual $G^*$, edge bijection $\pi$, \eqref{eq:period} convergent:
+\begin{equation}\label{eq:duality}
+\rbox{I_q(G^*;\alpha)=I_q\big(G;\,q-\alpha\circ\pi\big)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\eqref{eq:kirchhoff}; spanning trees of $G^*$ are complements of spanning trees of $G$; $\omega=\iota_E\bigwedge_e d\log t_e$:
+\begin{gather*}
+U_{G^*}(t)=\sum_{\mathcal T}\prod_{e\in\mathcal T}t_e=\Big(\prod_et_e\Big)U_G(t^{-1}),\qquad
+\iota_E\textstyle\bigwedge_edt_e=\big(\prod_et_e\big)\,\omega,\\
+I_q(G^*;\alpha)=\int\prod_et_e^{\alpha_e-q}\,U_G(t^{-1})^{-q}\,\omega\overset{s=t^{-1}}{=}\int\prod_es_e^{q-\alpha_e}\,U_G(s)^{-q}\,\omega=I_q(G;q-\alpha),\\
+\textstyle\sum_e(q-\alpha_e)=\big(|I_G|-h_{G^*}\big)q=h_Gq .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: series $\leftrightarrow$ parallel, $Y\leftrightarrow\Delta$.}
+\replay{$8{,}035$ pairs: \Repo{explore/circuit-general/symmetry/REPORT.md}, \Repo{subject/verification/v5_moves.py}.}
+
+\begin{calculation}[Duality on the smallest pair]\label{calc:dual}
+$C_3^*=\Theta_{111}$; $\alpha\in\R^3_{>0}$, $\sum_e\alpha_e=q$, $0<\alpha_e<q$:
+\begin{equation}\label{eq:dualC3}
+\rbox{I_q(C_3;\alpha)=\frac{\Gamma(\alpha_0)\Gamma(\alpha_1)\Gamma(\alpha_2)}{\Gamma(q)}=I_q(\Theta_{111};q-\alpha)}
+\end{equation}
+\end{calculation}
+\begin{proof}
+$U_{C_3}=t_0+t_1+t_2$: \eqref{eq:dirichlet}. $\Theta_{111}$, $\beta=q-\alpha$; integrating $t_1$ at fixed $t_0$ and $t_2$ (two parallel edges), then the remaining bigon:
+\begin{equation*}
+I_q(\Theta_{111};\beta)=\frac{\Gamma(\alpha_0)\Gamma(\alpha_1)}{\Gamma(\alpha_0+\alpha_1)}\cdot\frac{\Gamma(\alpha_2)\Gamma(q-\alpha_2)}{\Gamma(q)}
+=\frac{\Gamma(\alpha_0)\Gamma(\alpha_1)\Gamma(\alpha_2)}{\Gamma(q)}\qquad(q-\alpha_2=\alpha_0+\alpha_1).\qedhere
+\end{equation*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ of a cycle and of its dual.}
+
+\begin{calculation}[Reach of the moves at generic sources]\label{calc:reach}
+$\mathrm S$: series, $\mathrm P$: parallel, $\mathrm{Y0}$: source-free star--triangle, $\mathrm{Y1}$: sourced star; $\mathcal R$: reducible by $\mathrm S,\mathrm P,\mathrm{Y0}$:
+\begin{equation}\label{eq:reach}
+\begin{array}{c|ccccccccc}
+(D,n)&(2,3)&(2,4)&(2,5)&(2,6)&(3,3)&(3,4)&(4,3)&(5,3)&(6,3)\\\hline
+|\mathcal G|&3&13&70&608&16&230&42&116&242\\
+|\mathrm{SP}|&2&5&12&39&10&66&22&60&111\\
+|\mathcal R|&3&13&62&426&11&77&23&61&112\\
+\text{irreducible by }\mathrm{S,P,Y0,Y1}&0&0&0&32&0&0&0&0&0
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{moves act on $\Jl$ through \eqref{eq:spmove}, \eqref{eq:ear}; the $32$ irreducible graphs at $(2,6)$ are $K_5$-cored and non-planar.}
+\replay{\Repo{explore/circuit-general/atlas/REPORT.md}; second enumeration \Repo{subject/verification/v1_counting.py}.}
+
+\begin{proposition}[Fully sourced graphs]\label{prop:sourced-sp}
+Generic $\lambda$ with $\lambda_v\ne0$ for every $v\in V$: $\Gamma$ reducible by $\mathrm S$, $\mathrm P$, $\mathrm{Y0}$ $\iff$ $\Gamma$ series--parallel.
+\end{proposition}
+\begin{proof}
+$\mathrm{Y0}$ removes a centre $v$ with $\lambda_v=0$. \eqref{eq:spmove} with $\sigma_{i,k}\in(0,1)$; parallel move: sources unchanged:
+\begin{equation*}
+\lambda^{\rm red}_{v_+}=\lambda_{v_+}+\textstyle\sum_{i,k}\sigma_{i,k}\lambda_{i,k}\ne0,\qquad \lambda^{\rm red}_{v_-}=\lambda_{v_-}+\sum_{i,k}(1-\sigma_{i,k})\lambda_{i,k}\ne0\quad\text{for generic }\lambda ;
+\end{equation*}
+$\{\lambda_v\ne0\ \forall v\}$ is invariant under $\mathrm S$ and $\mathrm P$; $\mathrm{Y0}$ never applies; $\mathrm S$, $\mathrm P$ reduce exactly the series--parallel graphs. \qedhere
+\end{proof}
+\origin{current factor $\Jl$ with every source nonzero.}
+\replay{reduction rules: \Repo{code/htk/spred.py}; census of $\mathcal R$: \Repo{explore/circuit-general/atlas/REPORT.md}.}

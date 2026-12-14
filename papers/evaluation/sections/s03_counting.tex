@@ -1,0 +1,119 @@
+\section{Degree, scaling and admissible graphs}\label{sec:counting}
+\storyline{Which graphs can give a nonzero kernel?}{\eqref{eq:count}, \eqref{eq:local}, \eqref{eq:smallgraphs}}
+
+\begin{proposition}[Basic form]\label{prop:basic}
+\begin{align}
+&\iota_E\psi^i_r=\iota_E\bar\psi^\mu_r=0,\qquad \iota_E\mathcal A=0,\label{eq:horizontal}\\
+&t\mapsto ct:\quad y,\ \bar w\mapsto y,\ \bar w,\qquad M\mapsto cM,\qquad U\mapsto c^nU,\qquad \mathcal A\mapsto c\mathcal A,\qquad P_\kappa\mapsto cP_\kappa,\label{eq:scaling}\\
+&\iota_E\Omega_\Gamma=0,\qquad \Omega_\Gamma(ct)=\Omega_\Gamma(t),\qquad \deg\Omega_\Gamma=nD .\label{eq:degree}
+\end{align}
+\end{proposition}
+\begin{proof}
+\eqref{eq:network}: $ty=B\Lambda^{-1}\lambda$; \eqref{eq:cycles}: $CB=0$; $M$ linear in $t$: $\iota_EdM=M$.
+\begin{align*}
+\iota_E\psi^i_r&=(Cty)^i_r=(CB\Lambda^{-1}\lambda)^i_r=0,\qquad \iota_E\bar\psi^\mu_r=(CB\Lambda^{-1}\kappa)^\mu_r=0,\\
+-2\,\iota_E\mathcal A&=(\iota_EdM)M^{-1}dM-dM\,M^{-1}(\iota_EdM)=dM-dM=0,\\
+\Lambda(ct)&=c^{-1}\Lambda(t)\ \Rightarrow\ y(ct)=c^{-1}t^{-1}B\,c\Lambda^{-1}\lambda=y(t),\qquad P_\kappa(ct)=cP_\kappa(t),\\
+\Omega_\Gamma(ct)&=c^{-nH}\,\big(c^{-n/2}c^{n/2}\big)^T\,c^{nH}\,\Omega_\Gamma(t),\qquad
+\deg\Pf(\mathcal A)=2\cdot\tfrac n2=n,\quad\deg\psi^i_r=1 .\qedhere
+\end{align*}
+\end{proof}
+\origin{degree $nD$: $n$ from each of the $T$ factors of $\Tzero$, $n$ from each of the $H$ rows of $\Jl$.}
+
+\begin{proposition}[Global count]\label{prop:count}
+\begin{equation}\label{eq:count}
+\rbox{\mathcal K_\Gamma\not\equiv0\ \Longrightarrow\ N=Dn+1\ \Longleftrightarrow\ |V|=(D-1)n+2\ \Longleftrightarrow\ (D-1)|I|=D|V|-D-1}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\eqref{eq:degree}: $\Omega_\Gamma$ basic of degree $nD$ on $\R^I_{>0}$; the integral over $\RP$ takes the degree-$(N-1)$ part. $|V|=N-n+1$:
+\begin{equation*}
+(D-1)(Dn+1)=D\big((D-1)n+2\big)-D-1 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{degree of $\Uhol\,\Tzero\wedge\Jl$; the word factor $\Wm$ is a function.}
+
+\begin{proposition}[Local count]\label{prop:local}
+$h(S)=|I_S|-|V_S|+1$ for connected $S$; $F\subset I$ with cycle rank $h(F)$ and $\#\mathrm{comp}(F)$ components:
+\begin{equation}\label{eq:local}
+\begin{gathered}
+(D-1)|I_S|\le D|V_S|-D-1\iff D\,h(S)\le|I_S|-1,\\
+\Gamma\in\mathcal G_{H,T}(n)\ \Rightarrow\ D\,h(F)\le|F|-\#\mathrm{comp}(F)\ \ \forall F\subset I .
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\begin{align*}
+&D|V_S|-D-1-(D-1)|I_S|=D(|I_S|-h(S)+1)-D-1-(D-1)|I_S|=|I_S|-1-Dh(S),\\
+&F\ \text{connected},\ S\ \text{induced on}\ V_F:\quad h(S)=h(F)+|I_S|-|F|,\\
+&Dh(F)\le|F|-1-(D-1)(|I_S|-|F|)\le|F|-1;\qquad \text{components of }F:\ \text{sum}. \qedhere
+\end{align*}
+\end{proof}
+\origin{input of the sector bound \eqref{eq:exponent}, where $\Uhol$ and $\Tzero$ meet a subgraph.}
+\replay{all admissible graphs of \eqref{eq:census}: $202{,}753$ induced subgraphs, $7{,}375{,}069$ edge subsets, $0$ violations: \Repo{subject/verification/v1_counting.py}.}
+
+\begin{proposition}[Loop orders one and two]\label{prop:small}
+$\Theta_{abc}$: two vertices joined by internally disjoint chains of $a,b,c$ edges; $C_k$: the $k$-cycle:
+\begin{equation}\label{eq:smallgraphs}
+\rbox{\mathcal G_{H,T}(1)=\{C_{D+1}\},\qquad \mathcal G_{H,T}(2)=\{\Theta_{abc}:\ a+b+c=2D+1,\ \ 1\le a\le b\le c\le D\}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{No leaves} Leaf $v$, $S=\Gamma\setminus v$: $|I_S|=N-1$, $|V_S|=|V|-1$; \eqref{eq:count}:
+\begin{equation*}
+(D-1)(N-1)-\big(D(|V|-1)-D-1\big)=(D-1)N-D|V|+D+1+1=1>0 .
+\end{equation*}
+\step{2}{$n=1$} Cycle of length $L$: \eqref{eq:local} $D\le L-1$; $L\le|V|=D+1$; hence $L=|V|$, $\Gamma=C_{D+1}$.
+\step{3}{$n=2$} Minimum degree $2$: subdivision of a theta, a figure eight or a dumbbell with cycles $L_1,L_2$ and bridge path $p\ge0$:
+\begin{equation*}
+L_1,L_2\ge D+1\ \Rightarrow\ N=L_1+L_2+p\ge2D+2>2D+1;\qquad \Theta_{abc}:\ a+b,\,a+c,\,b+c\ge D+1\iff c\le D .
+\end{equation*}
+Induced subgraphs of $\Theta_{abc}$ with $h(S)=0$ satisfy \eqref{eq:local} trivially. \qedhere
+\end{proof}
+\origin{counts of $\Uhol\,\Tzero\wedge\Jl$ on every subgraph; $\Theta_{122}=K_4-e$ is the first two-loop graph at $D=2$ (Figure~\ref{fig:small}).}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\foreach \i in {0,...,3}{\node[vx] (c\i) at ({90*\i+45}:0.7) {};}
+\draw[ed] (c0)--(c1)--(c2)--(c3)--(c0);
+\node[font=\small] at (0,-1.15) {$C_4\in\mathcal G(1)$, $D=3$};
+\begin{scope}[xshift=3.1cm]
+\node[vx] (l) at (-0.9,0) {}; \node[vx] (r) at (0.9,0) {};
+\node[vx] (u) at (0,0.6) {}; \node[vx] (d) at (0,-0.6) {};
+\draw[ed] (l)--(r); \draw[ed] (l)--(u)--(r); \draw[ed] (l)--(d)--(r);
+\node[font=\small] at (0,-1.15) {$\Theta_{122}=K_4-e$, $D=2$};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+\node[vx] (l) at (-1.0,0) {}; \node[vx] (r) at (1.0,0) {};
+\node[vx] (u1) at (-0.45,0.6) {}; \node[vx] (u2) at (0.45,0.6) {};
+\node[vx] (d1) at (-0.3,-0.6) {}; \node[vx] (d2) at (0.3,-0.6) {};
+\node[vx] (m) at (0,0) {};
+\draw[ed] (l)--(u1)--(u2)--(r); \draw[ed] (l)--(d1)--(d2)--(r); \draw[ed] (l)--(m)--(r);
+\node[font=\small] at (0,-1.15) {$\Theta_{233}$, $D=3$};
+\end{scope}
+\begin{scope}[xshift=10.2cm]
+\node[vx] (l) at (-1.0,0) {}; \node[vx] (r) at (1.0,0) {};
+\node[vx] (m) at (0,0) {};
+\draw[ed] (l) to[bend left=50] (r); \draw[ed] (l) to[bend right=50] (r); \draw[ed] (l)--(m)--(r);
+\node[font=\small] at (0,-1.15) {$\Theta_{112}$: excluded};
+\end{scope}
+\end{tikzpicture}
+\caption{Graphs of Proposition~\ref{prop:small}; $\Theta_{112}$ has a double edge, $a+b=2<D+1$ for $D\ge2$.}
+\label{fig:small}
+\end{figure}
+
+\begin{calculation}[Census of admissible graphs]\label{calc:census}
+Admissibility \eqref{eq:admissible} depends on $D$ alone; $\mathrm{SP}$: series--parallel graphs; total $17{,}236$ graphs:
+\begin{equation}\label{eq:census}
+\begin{array}{c|ccccccc}
+|\mathcal G_{H,T}(n)|\ (|\mathrm{SP}|)&n=1&2&3&4&5&6&7\\\hline
+D=2&1\,(1)&1\,(1)&3\,(2)&13\,(5)&70\,(12)&608\,(39)&7222\,(136)\\
+D=3&1\,(1)&2\,(2)&16\,(10)&230\,(66)&6856\,(618)&&\\
+D=4&1\,(1)&3\,(3)&42\,(22)&1798\,(317)&&&\\
+D=5&1\,(1)&4\,(4)&116\,(60)&&&&\\
+D=6&1\,(1)&5\,(5)&242\,(111)&&&&
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{counts of $\Uhol\,\Tzero\wedge\Jl$; columns $n=1,2$ agree with \eqref{eq:smallgraphs}.}
+\replay{canonical IDs and validator: \Repo{subject/atlas/build_graphs.py}, \Repo{subject/atlas/validate.py}; independent enumeration \Repo{subject/verification/v1_counting.py}.}

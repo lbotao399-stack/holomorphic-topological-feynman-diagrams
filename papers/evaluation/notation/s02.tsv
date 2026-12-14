@@ -1,0 +1,24 @@
+# regex	symbol	label	meaning
+\\Lambda(?![A-Za-z])	$\Lambda$	eq:origin|def:network	weighted Laplacian $B^{\mathsf T}t^{-1}B$
+(?<![A-Za-z\\])y_e(?![A-Za-z])|(?<![A-Za-z\\])y\^i_e	$y_e$	eq:origin|def:network	holomorphic current
+\\bar w	$\bar w$	def:network	topological current
+(?<![A-Za-z\\])C_\{re\}|C\\in\\Z\^	$C$	def:cycles	cycle matrix
+(?<![A-Za-z\\])M=CtC	$M$	eq:origin|def:cycles	loop matrix $CtC^{\mathsf T}$
+(?<![A-Za-z\\{])U(?![A-Za-z])	$U$	eq:abs|eq:origin|def:cycles	Kirchhoff polynomial
+\\mathcal A(?![A-Za-z])	$\mathcal A$	eq:origin|def:cycles	curvature form
+P_\\kappa	$P_\kappa$	def:cycles	topological quadratic form
+\\mathcal T\(\\Gamma\)	$\mathcal T(\Gamma)$	ax:kirchhoff	spanning trees
+(?<!bar)\\psi\^i_r	$\psi^i_r$	eq:origin|def:forms	current one-forms
+\\bar\\psi	$\bar\psi^\mu_r$	def:forms	topological current one-forms
+\\rho_n|\\rho_2	$\rho_n$	eq:origin|def:forms	topological form
+\\mathsf G\^\\mu	$\mathsf G^\mu$	def:factors	Gaussian moment of direction $\mu$
+\\Wm(?![A-Za-z])	$\Wm$	eq:origin|def:factors	word factor of the insertions
+\\Uhol(?![A-Za-z])	$\Uhol$	eq:origin|def:factors	Kirchhoff factor $U^{-H}$
+\\Ttop(?![A-Za-z])	$\Ttop$	def:factors	Pfaffian factor
+\\Tzero(?![A-Za-z])	$\Tzero$	eq:origin|def:factors	Pfaffian factor at $\kappa=0$
+\\Jl(?![A-Za-z])	$\Jl$	eq:origin|def:factors	current factor of the sources
+\\Omega\^\\kappa_\\Gamma|\\Omega_\\Gamma	$\Omega^\kappa_\Gamma$, $\Omega_\Gamma$	def:kernel	kernel form
+\\mathcal K_\\Gamma	$\mathcal K_\Gamma(\lambda;m)$	eq:abs|eq:origin|def:kernel	kernel
+\\partial_\{\\rm UV\}	$\partial_{\rm UV}[\varepsilon,L]$	def:boundary	ultraviolet boundary
+\\mathcal K\^\{\\varepsilon,L\}	$\mathcal K^{\varepsilon,L}_\Gamma$	def:boundary	cutoff kernel
+\\mathcal G_\{H,T\}	$\mathcal G_{H,T}(n)$	def:admissible	admissible graphs
