@@ -5,11 +5,17 @@ chosen interior vertex, in place of the [simultaneous choice](join.md).
 This gives the following exact fixed-corner version of the
 [even recursion](README.md). It only involves disks for which all
 separating triangles strictly enclose the mark.
+An [independent dilation at the mark](root_scale.md) integrates a
+third coordinate on each supported disk. At size six the 1,428
+marks give 4,170 nonzero components.
+
 The [scale decomposition](marked_blocks.md) proves sharp support
 and a strict sign for the 243 successive one-vertex chains.
 [Fixed-side integrals](fixed_marked.md) give all area moments on
 three of these disks. The [two-direction law](disk_law.md) applies
-to every marked disk.
+to every marked disk. The [four-vertex sign table](marked_four.md)
+gives 39 strict signs and 16 changes of sign across the 55 marked
+densities entering the recursion.
 
 For positive even $h$ put
 $$

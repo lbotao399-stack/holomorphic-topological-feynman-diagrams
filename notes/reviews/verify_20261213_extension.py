@@ -5381,6 +5381,31 @@ def verify_symmetric_period():
     return [REV/("2026-12-13-signed64"+e) for e in (".md",".py",".json")]+[b/("signed64"+e) for e in (".md",".py",".json")]+[b/n for n in ("mass64.py","mass64.json","trials64.py")]
 
 
+def verify_planar_four_marks():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"marked_four.json")
+    require(x["signs"]=={"+":36,"-":3,"both":16} and len(x["controls"])==4
+        and len(set(x["grids"]))==6 and x["prime_product"]>x["bound"]+x["proposed"]
+        and [t["physical"][:3] for t in x["table"]]==[[96346,1,758],[33293,-984,-1],[140390,1,662],[96346,1,758]]
+        and len({(r["disk"],r["mark"]) for r in x["changes"] if r["unit"]>0>r["negative"]})==16,
+        "Signs over all 55 singly marked four-vertex integrands")
+    return [b/("marked_four"+e) for e in (".md",".py",".cpp",".json")]
+
+
+def verify_root_components():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"root_scale.json")
+    require([(v["size"],v["count"],v["channels"]) for v in x]==[(2,3,3),(4,55,90),(6,1428,4170)]
+        and all(sum((1+int(k[2])-int(k[0]))*n for k,n in v["support"].items())==v["channels"] for v in x)
+        and x[-1]["support"]=={"0-4":132,"1-3":351,"1-4":297,"2-2":243,"2-3":189,"2-4":216},
+        "Independent dilation at each marked interior vertex")
+    return [b/("root_scale"+e) for e in (".md",".py",".json")]
+
+
+def verify_mark_root_profiles():
+    return verify_planar_four_marks()+verify_root_components()
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5621,6 +5646,7 @@ def assessment():
     evidence += verify_wilson_poles()
     evidence += verify_supports_size_five()
     evidence += verify_symmetric_period()
+    evidence += verify_mark_root_profiles()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
