@@ -8,6 +8,15 @@ The result applies before any colour, Ward or graph cancellation. It supplies fi
 
 For the particular case of direct exchanges, see the [perpendicular evaluation](perpendicular/README.md) and [checks of both reductions](../../../../notes/reviews/2026-12-13-wilson-jets.md).
 
+For **any number of direct exchanges** at every transverse angle,
+the [finite reduction](hyperlogs/README.md) gives convergent multiple
+polylogarithms, with the same bound for all angular derivatives.
+The [three-exchange formula](cubic/README.md) is elementary and the
+[even four-exchange series](even/README.md) has four explicit constants
+at arbitrary endpoint orders. Independent checks cover the
+[angle formulas](../../../../notes/reviews/2026-12-13-wilson-angle.md) and
+[regularization](../../../../notes/reviews/2026-12-13-wilson-hyperlogs.md).
+
 ## Two projective scalings
 
 Use $v$ bulk vertices, $l$ endpoint slots, $E=(3v+l)/2$ edges, $h=E-v$, and $D=2v+l$ horizontal coordinates. Exclude the empty graph. Denote the endpoint orders by $j_e$ after summing them on each edge and put $J=\sum_e j_e$. First perform the full exterior contraction. Use only the surviving graphs in the [original chamber derivation](../../../line-defects/4d-cs-crossing/chambers/README.md#1-coordinates-and-signs). That calculation proves that every component touches both lines and that, term by term after spectral Gaussian integration, the subsequent heat and gap integrals converge absolutely. In particular the strong- and weak-edge estimates there apply separately with absolute forest and gap coefficients. This permits the independent exhaustion of the compact heat ranges. There is no new subtraction, distribution on a collision face or separate exchange of a possibly divergent bulk integral with a jet expansion.

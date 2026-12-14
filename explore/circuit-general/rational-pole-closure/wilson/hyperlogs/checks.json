@@ -1,0 +1,79 @@
+{
+  "initial_symbolic_factoring": 16,
+  "schedules_by_edge_count": {
+    "1": [
+      4,
+      2
+    ],
+    "2": [
+      32,
+      8
+    ],
+    "3": [
+      384,
+      48
+    ],
+    "4": [
+      6144,
+      384
+    ],
+    "5": [
+      122880,
+      3840
+    ]
+  },
+  "overestimate": [
+    {
+      "step": 0,
+      "moving": 6,
+      "fixed": 7,
+      "max_power": 2
+    },
+    {
+      "step": 1,
+      "moving": 10,
+      "fixed": 24,
+      "max_power": 4
+    },
+    {
+      "step": 2,
+      "moving": 18,
+      "fixed": 56,
+      "max_power": 8
+    },
+    {
+      "step": 3,
+      "moving": 34,
+      "fixed": 120,
+      "max_power": 16
+    },
+    {
+      "step": 4,
+      "moving": 66,
+      "fixed": 248,
+      "max_power": 32
+    },
+    {
+      "step": 5,
+      "moving": 130,
+      "fixed": 504,
+      "max_power": 64
+    },
+    {
+      "step": 6,
+      "moving": 258,
+      "fixed": 1016,
+      "max_power": 128
+    }
+  ],
+  "quadrant_terms": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "7": 28,
+    "8": 32
+  }
+}

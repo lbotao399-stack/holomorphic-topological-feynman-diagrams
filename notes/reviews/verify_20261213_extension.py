@@ -2455,6 +2455,28 @@ def verify_protected_actions():
                for e in (".md",".py",".json")])
 
 
+def verify_wilson_hyperlogs():
+    w = ROOT/"explore/circuit-general/rational-pole-closure/wilson"
+    a,b,c = (read(w/t/"checks.json") for t in ("cubic","even","hyperlogs"))
+    d,e = (read(REV/("2026-12-13-wilson-"+t+".json")) for t in ("angle","hyperlogs"))
+    require(a["checks"]["sharp degree checks"] == 720 and
+            d["cubic"]["product_density_moments"] == 870 and d["shifts"] == 195
+            and d["triangles"] == {"terms":14641,"order_dependent":7090}
+            and b["determinant"] == d["quartic"]["determinant"] == "91/442368"
+            and d["quartic"]["rows"] == 24, "Cubic and four-exchange angular checks")
+    require(e["tangent_words"] == 174760 and e["two_scales"]["polynomial_checks"] == 28779
+            and e["quadrant"]["nonconstant_coefficients"] == 4752
+            and len(e["collision"]) == 7
+            and [record["max_power"] for record in c["overestimate"]] == [2**j for j in range(1,8)],
+            "Absolute tangents, quadrant primitives and collision bounds")
+    return ([w/n/f for n in ("cubic","even","hyperlogs")
+             for f in ("README.md","checks.json","checks.py")]
+            + [w/f for f in ("cubic/cubic.py","even/even.py","even/pair.py",
+                             "even/sums.py","hyperlogs/quadrant.py")]
+            + [REV/("2026-12-13-wilson-"+n+ext) for n in ("angle","hyperlogs")
+               for ext in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2534,9 +2556,10 @@ def assessment():
     evidence += verify_fusion_general()
     evidence += verify_planar_nine()
     evidence += verify_protected_actions()
+    evidence += verify_wilson_hyperlogs()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
-                  "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(31,128), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
+                  "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
