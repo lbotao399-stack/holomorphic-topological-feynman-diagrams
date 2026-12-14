@@ -221,6 +221,12 @@ of the point variables with a field-independent measure factor.
 
 ## 4. Auxiliary tags and the relative character
 
+For a one-way polynomial tag see the [mass calculation](tachyon.md)
+and the [three-variable extension](all_tags.md). The latter covers
+quadratics, arbitrary tree degrees with one compact mixed root, and
+a larger weighted class for the local loop terms. The auxiliary
+fields remain external.
+
 The four constant tags on the auxiliary stack have the following
 couplings. The first two are odd coefficients on the diagonal
 blocks. The other two are even coefficients on the odd matrix

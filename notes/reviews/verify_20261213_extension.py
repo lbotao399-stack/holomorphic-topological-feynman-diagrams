@@ -2978,6 +2978,21 @@ def verify_cartan_insertions():
             + [REV/("2026-12-13-star-bounds"+e) for e in (".md",".py",".json",".cpp")])
 
 
+def verify_marked_trees():
+    b = ROOT/"explore/twisted-holography-N4/annular-handle/perpendicular"
+    a = read(b/"all_tags.json")
+    require(len(a["trees"])==32 and all(u==v==0 for n,t,u,v in a["trees"] if n>2)
+            and 2*sum(t for n,t,u,v in a["trees"] if n>2)==39440266920259296,
+            "Rooted mixed tree test")
+    require(sum(a["degrees"])==285 and sum(t["excluded"] for t in a["supports"])==3868
+            and sum(t["possible"] for t in a["supports"])==3307
+            and [s["monomials"] for s in a["characters"]]==[10,31,16,16],
+            "Normal character separation")
+    require([(x["determinant"],x["ordered_control"]) for x in a["examples"]]
+            ==[("2599/8","578"),("-20891/16","-1143")], "Three-matrix tachyon")
+    return [b/("all_tags"+e) for e in (".md",".py",".json")]+[REV/"2026-12-13-tachyon-tree.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3081,6 +3096,7 @@ def assessment():
     evidence += verify_hermite()
     evidence += verify_share_series()
     evidence += verify_cartan_insertions()
+    evidence += verify_marked_trees()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,2)}

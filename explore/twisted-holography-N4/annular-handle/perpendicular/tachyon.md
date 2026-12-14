@@ -1,5 +1,10 @@
 # A polynomial tachyon at a transverse intersection
 
+The [ordinary Koszul tree argument](all_tags.md) below extends the
+one-compact-root calculation to every three-variable polynomial at
+tree level and to all quadratic tags in the local loop prescription.
+It gives a strict weighted degree criterion at higher degrees.
+
 Use the [transverse brane pair and point measure](README.md).
 Keep a single off-diagonal auxiliary background from the odd to
 the even summand. Its coefficient is an even matrix polynomial
