@@ -90,6 +90,10 @@ recovers the transfer and the 33,063 deletion terms.
 identity. For a pair the [inverse formula](../../../notes/reviews/2026-12-13-dipole-determinant.md)
 reduces each individual product to a single sum of mixed cross currents.
 The identity holds for signed densities even at zero total mass.
+For the [coupled chain variables](coupling.md) a conditional formula
+gives sharp maximal correlation $1/735$ on graph zero. The
+[weighted orthogonality calculation](../../../notes/reviews/2026-12-13-weighted-jacobi.md)
+also covers determinant weights and signed periods.
 
 ## Current and orientation conventions
 

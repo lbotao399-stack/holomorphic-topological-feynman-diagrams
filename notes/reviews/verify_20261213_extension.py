@@ -3242,6 +3242,19 @@ def verify_dipole_and_bipolar():
              for e in (".md",".py",".json")] + [REV/"2026-12-13-bipolar.cpp"])
 
 
+def verify_dipole_coupling():
+    a=ROOT/"explore/circuit-general/bulk3-angular"
+    s,r=read(a/"coupling.json"),read(REV/"2026-12-13-weighted-jacobi.json")
+    require([t["index"] for t in s["charts"]]==[v["index"] for v in r["exteriors"]] and
+            len(s["charts"])==22 and len(s["checks"])==len(r["modes"])==6 and
+            sum(v["count"] for v in r["diagonal"])==486 and
+            r["diagonal"][0]["diagonal"][1]=="-1/28224" and
+            s["graph0"]==r["slope_checks"] and len(s["graph0"])==13 and
+            s["graph0"][1]=="-1/735","Exact dipole correlation and weighted Jacobi moments")
+    return [b/(name+e) for b,name in ((a,"coupling"),(REV,"2026-12-13-weighted-jacobi"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3360,6 +3373,7 @@ def assessment():
     evidence += verify_finite_endpoint()
     evidence += verify_current358()
     evidence += verify_dipole_and_bipolar()
+    evidence += verify_dipole_coupling()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
