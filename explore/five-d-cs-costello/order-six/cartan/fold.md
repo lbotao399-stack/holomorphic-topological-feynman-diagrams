@@ -215,6 +215,11 @@ in $t$ or $1/t$ on the chosen branches. Consequently the same
 finite endpoint subtractions apply. Their singular terms cancel
 by absolute convergence of each combined density.
 
+For the sixth rank power on the marked cube, both
+[integer numerators](cube_sign.md) are strictly negative on
+positive lengths. The [integrated bounds](cube_sector.md) cover
+all eleven projective lengths and both placements.
+
 ## Replay and rank scope
 
 For six loops add the new evaluations to the three tests of

@@ -4264,6 +4264,21 @@ def verify_odd_tetra():
     return [a/(n+e) for a,n in ((b,"odd"),(REV,"2026-12-13-odd-tetrahedron")) for e in (".md",".py",".json")]
 
 
+def verify_cubeone():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y=read(b/"cube_sign.json"),read(b/"cube_sector.json")
+    s,t=x["placements"],y["placements"]
+    require(len(s)==len(t)==2 and [(a["placement"],a["terms"],a["max_coefficient"]) for a in s]==
+            [(97,1449903,-277200),(106,1500330,-160200)]
+            and sum(a["magnitude_over_pi_floor30"] for a in s)==23847483600404069605669
+            and y["histograms"]==798 and all(sum(z["section_counts"])==a["terms"]
+            and 0<Fraction(z["lower"])<Fraction(z["upper"]) for a,z in zip(s,t))
+            and Fraction(68654,10**12)<sum(Fraction(z["lower"]) for z in t)
+            and sum(Fraction(z["upper"]) for z in t)<Fraction(241,40),
+            "Strict integrated cube sector at sixth order")
+    return [b/("cube_"+n+e) for n in ("sign","sector") for e in (".md",".py",".cpp",".json")]+[b/"cube_mean.cpp"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4437,6 +4452,7 @@ def assessment():
     evidence += verify_local_descent()
     evidence += verify_three_star()
     evidence += verify_odd_tetra()
+    evidence += verify_cubeone()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
