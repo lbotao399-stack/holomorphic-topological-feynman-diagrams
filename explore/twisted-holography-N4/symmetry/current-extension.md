@@ -259,6 +259,10 @@ and the resulting trace is then assigned its state label.
 These use different linear actions, as in the
 [flavour calculation](../annular-handle/unmarked/protected.md).
 
+The [integrated algebra](integrated.md) identifies a second
+obstruction in the opposite direction, from the central relative
+ghost charge on the brane.
+
 ## Exact replay
 
 Run `python3 -B current-extension.py | cmp - current-extension.json`.

@@ -5871,6 +5871,17 @@ def verify_two_terminal_horn_forms():
     return [b/("terminal_beta"+e) for e in (".md",".py",".json")]
 
 
+def verify_integrated_charges():
+    b=ROOT/"explore/twisted-holography-N4/symmetry"
+    v="2026-12-13-integrated"
+    x,y=read(b/"integrated.json"),read(REV/(v+".json"))
+    require(x["variational"]=={"2":[104,86],"3":[200,175]}
+            and x["compositions"]==[[2,2,104,35],[2,3,104,44],[3,3,200,104]]
+            and y==dict(coefficients=17775,derivatives=36000,determinant="1",per_ghost_degree=15),
+            "Integrated single gravitons and the relative central charge at every finite rank")
+    return [p/(n+e) for p,n in ((b,"integrated"),(REV,v)) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6138,9 +6149,10 @@ def assessment():
     evidence += verify_commuting_currents()
     evidence += verify_riesz_mesh()
     evidence += verify_two_terminal_horn_forms()
+    evidence += verify_integrated_charges()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
-                  "B5": Fraction(93,256), "B6": Fraction(95,128), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(93,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
