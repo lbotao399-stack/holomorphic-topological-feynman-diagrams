@@ -1,0 +1,222 @@
+check_reach.py  sections ['forms', 'sp', 'minor', 'table', 'y0', 'y0x', 'cex', 'cost']  atlas graphs 17236  (D,n) [(2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (3, 1), (3, 2), (3, 3), (3, 4), (3, 5), (4, 1), (4, 2), (4, 3), (4, 4), (5, 1), (5, 2), (5, 3), (6, 1), (6, 2), (6, 3)]
+== forms: Omega = (-1)^{nH} rho_n^T ^ prod_i d^n ell^i ; unsourced bivalent vertex => Omega = 0
+  identity: 46/46 exact, 44 of them nonzero (cases (H,T,n) = [(2, 0, 2), (2, 0, 3), (3, 0, 2), (2, 0, 4), (4, 0, 2), (1, 1, 2), (1, 1, 4), (2, 1, 2), (3, 1, 2)])
+  lambda_v=0 at a bivalent vertex: Omega=0 at 44/44 points
+== sp: S/P normal forms, 6 random orders per graph, weighted exponents and formal Gamma monomials
+  {'branches_ok': 15818, 'count_ok': 103416, 'graphs': 17236, 'irreducible_ok': 17236, 'iso_ok': 17236, 'labelled_ok': 15818, 'mono_ok': 17236, 'nf_B2': 1418, 'runs': 103416}
+  time 13.7 s
+== minor: nf = B2 <=> atlas sp <=> htk is_sp <=> tw <= 2 (verified decomposition) ; K4-minor certificates
+  {'B2_with_width<=2_certificate': 1418, 'agree': 17236, 'nonB2_K4_certificate': 15818, 'treedec_valid': 17236}
+== table: S/P normal-form classes per (D,n); named classes with counts; unnamed classes binned by (|V_C|,|E_C|)
+  D=2 n=1 graphs 1 classes 1 (nf = graph itself: 0) | B2 1 | unnamed 
+  D=2 n=2 graphs 1 classes 1 (nf = graph itself: 0) | B2 1 | unnamed 
+  D=2 n=3 graphs 3 classes 2 (nf = graph itself: 0) | B2 2, K4 1 | unnamed 
+  D=2 n=4 graphs 13 classes 5 (nf = graph itself: 2) | B2 5, K4 4, W4 2, K33 1, prism 1 | unnamed 
+  D=2 n=5 graphs 70 classes 14 (nf = graph itself: 4) | K4 20, W4 13, B2 12, K5-e 5, K33+e 3, K4-2K4 2, W5 2, prism 2, K33 1 | unnamed (6,10): 1 classes 6 graphs, (7,11): 4 classes 4 graphs
+  D=2 n=6 graphs 608 classes 69 (nf = graph itself: 32) | K4 95, W4 86, K5-e 41, B2 39, K33+e 20, K4-2K4 15, W5 15, prism 10, K4+2K4 6, K33 4, K5 3, W6 2, K34 1 | unnamed (6,10): 1 classes 62 graphs, (6,11): 4 classes 57 graphs, (7,11): 4 classes 20 graphs, (7,12): 15 classes 100 graphs, (8,13): 32 classes 32 graphs
+  D=2 n=7 graphs 7222 classes 499 (nf = graph itself: 264) | W4 513, K4 478, K5-e 330, B2 136, K33+e 136, W5 114, K4-2K4 106, K4+2K4 52, prism 45, K5 21, W6 17, K33 15, K34 6 | unnamed (6,10): 1 classes 508 graphs, (6,11): 4 classes 704 graphs, (6,12): 4 classes 112 graphs, (7,11): 4 classes 138 graphs, (7,12): 15 classes 1202 graphs, (7,13): 30 classes 918 graphs, (8,13): 32 classes 235 graphs, (8,14): 132 classes 1172 graphs, (9,15): 264 classes 264 graphs
+  D=3 n=1 graphs 1 classes 1 (nf = graph itself: 0) | B2 1 | unnamed 
+  D=3 n=2 graphs 2 classes 1 (nf = graph itself: 0) | B2 2 | unnamed 
+  D=3 n=3 graphs 16 classes 2 (nf = graph itself: 0) | B2 10, K4 6 | unnamed 
+  D=3 n=4 graphs 230 classes 5 (nf = graph itself: 0) | K4 83, B2 66, W4 42, prism 28, K33 11 | unnamed 
+  D=3 n=5 graphs 6856 classes 19 (nf = graph itself: 0) | K4 1391, W4 1190, prism 652, B2 618, K33 198, K33+e 157, W5 120, K5-e 111, K4-2K4 104, Wagner 93, cube 38 | unnamed (6,10): 1 classes 681 graphs, (7,11): 4 classes 1282 graphs, (8,12): 3 classes 221 graphs
+  D=4 n=1 graphs 1 classes 1 (nf = graph itself: 0) | B2 1 | unnamed 
+  D=4 n=2 graphs 3 classes 1 (nf = graph itself: 0) | B2 3 | unnamed 
+  D=4 n=3 graphs 42 classes 2 (nf = graph itself: 0) | B2 22, K4 20 | unnamed 
+  D=4 n=4 graphs 1798 classes 5 (nf = graph itself: 0) | K4 622, prism 388, W4 358, B2 317, K33 113 | unnamed 
+  D=5 n=1 graphs 1 classes 1 (nf = graph itself: 0) | B2 1 | unnamed 
+  D=5 n=2 graphs 4 classes 1 (nf = graph itself: 0) | B2 4 | unnamed 
+  D=5 n=3 graphs 116 classes 2 (nf = graph itself: 0) | B2 60, K4 56 | unnamed 
+  D=6 n=1 graphs 1 classes 1 (nf = graph itself: 0) | B2 1 | unnamed 
+  D=6 n=2 graphs 5 classes 1 (nf = graph itself: 0) | B2 5 | unnamed 
+  D=6 n=3 graphs 242 classes 2 (nf = graph itself: 0) | K4 131, B2 111 | unnamed 
+  class (6,10)#1: degrees [4, 4, 3, 3, 3, 3], edges [(0, 1), (0, 2), (0, 4), (1, 3), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)]
+  class (6,11)#1: degrees [4, 4, 4, 4, 3, 3], edges [(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)]
+  class (6,11)#2: degrees [5, 4, 4, 3, 3, 3], edges [(0, 1), (0, 3), (0, 5), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)]
+  class (6,11)#3: degrees [4, 4, 4, 4, 3, 3], edges [(0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)]
+  class (6,11)#4: degrees [5, 4, 4, 3, 3, 3], edges [(0, 3), (0, 4), (0, 5), (1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 5), (4, 5)]
+  class (6,12)#1: degrees [4, 4, 4, 4, 4, 4], edges [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)]
+  class (6,12)#2: degrees [5, 4, 4, 4, 4, 3], edges [(0, 1), (0, 3), (0, 5), (1, 2), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)]
+  class (6,12)#3: degrees [5, 5, 4, 4, 3, 3], edges [(0, 2), (0, 4), (0, 5), (1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)]
+  class (6,12)#4: degrees [5, 5, 5, 3, 3, 3], edges [(0, 3), (0, 4), (0, 5), (1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)]
+  distinct nf classes over the atlas: 504
+  separation-pair lemma on nf classes: 503/503 classes, 197 separation pairs, every bridge with >= 2 edges non-SP
+== y0: S/P/Y0 on (graph, sourced set), 6 random orders per graph
+  pattern gen:  L1 = distinct (graph, sourced set); L2 = distinct graphs; L3 = B2 and non-B2 both reached
+    D=2 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=2 n=2 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=2 n=3 graphs 3  L1 1  L2 0  L3 0  B2 in some order 3
+    D=2 n=4 graphs 13  L1 3  L2 1  L3 1  B2 in some order 13
+    D=2 n=5 graphs 70  L1 21  L2 10  L3 9  B2 in some order 62
+    D=2 n=6 graphs 608  L1 205  L2 126  L3 79  B2 in some order 425
+    D=2 n=7 graphs 7222  L1 2938  L2 2025  L3 750  B2 in some order 3521
+    D=3 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=3 n=2 graphs 2  L1 0  L2 0  L3 0  B2 in some order 1
+    D=3 n=3 graphs 16  L1 10  L2 10  L3 7  B2 in some order 11
+    D=3 n=4 graphs 230  L1 188  L2 188  L3 54  B2 in some order 73
+    D=3 n=5 graphs 6856  L1 6257  L2 6255  L3 579  B2 in some order 748
+    D=4 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=4 n=2 graphs 3  L1 2  L2 2  L3 2  B2 in some order 3
+    D=4 n=3 graphs 42  L1 37  L2 37  L3 18  B2 in some order 23
+    D=4 n=4 graphs 1798  L1 1727  L2 1727  L3 267  B2 in some order 316
+    D=5 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=5 n=2 graphs 4  L1 3  L2 3  L3 3  B2 in some order 4
+    D=5 n=3 graphs 116  L1 104  L2 104  L3 41  B2 in some order 50
+    D=6 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=6 n=2 graphs 5  L1 4  L2 4  L3 4  B2 in some order 5
+    D=6 n=3 graphs 242  L1 226  L2 226  L3 92  B2 in some order 108
+  pattern none:  L1 = distinct (graph, sourced set); L2 = distinct graphs; L3 = B2 and non-B2 both reached
+    D=2 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=2 n=2 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=2 n=3 graphs 3  L1 0  L2 0  L3 0  B2 in some order 3
+    D=2 n=4 graphs 13  L1 0  L2 0  L3 0  B2 in some order 13
+    D=2 n=5 graphs 70  L1 2  L2 2  L3 2  B2 in some order 70
+    D=2 n=6 graphs 608  L1 46  L2 46  L3 43  B2 in some order 576
+    D=2 n=7 graphs 7222  L1 738  L2 738  L3 544  B2 in some order 6096
+    D=3 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=3 n=2 graphs 2  L1 0  L2 0  L3 0  B2 in some order 2
+    D=3 n=3 graphs 16  L1 0  L2 0  L3 0  B2 in some order 16
+    D=3 n=4 graphs 230  L1 10  L2 10  L3 10  B2 in some order 230
+    D=3 n=5 graphs 6856  L1 901  L2 901  L3 842  B2 in some order 6751
+    D=4 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=4 n=2 graphs 3  L1 0  L2 0  L3 0  B2 in some order 3
+    D=4 n=3 graphs 42  L1 0  L2 0  L3 0  B2 in some order 42
+    D=4 n=4 graphs 1798  L1 138  L2 138  L3 138  B2 in some order 1796
+    D=5 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=5 n=2 graphs 4  L1 0  L2 0  L3 0  B2 in some order 4
+    D=5 n=3 graphs 116  L1 0  L2 0  L3 0  B2 in some order 116
+    D=6 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=6 n=2 graphs 5  L1 0  L2 0  L3 0  B2 in some order 5
+    D=6 n=3 graphs 242  L1 12  L2 12  L3 12  B2 in some order 242
+  pattern all:  L1 = distinct (graph, sourced set); L2 = distinct graphs; L3 = B2 and non-B2 both reached
+    D=2 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=2 n=2 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=2 n=3 graphs 3  L1 0  L2 0  L3 0  B2 in some order 2
+    D=2 n=4 graphs 13  L1 0  L2 0  L3 0  B2 in some order 5
+    D=2 n=5 graphs 70  L1 0  L2 0  L3 0  B2 in some order 12
+    D=2 n=6 graphs 608  L1 0  L2 0  L3 0  B2 in some order 39
+    D=2 n=7 graphs 7222  L1 0  L2 0  L3 0  B2 in some order 136
+    D=3 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=3 n=2 graphs 2  L1 0  L2 0  L3 0  B2 in some order 2
+    D=3 n=3 graphs 16  L1 0  L2 0  L3 0  B2 in some order 10
+    D=3 n=4 graphs 230  L1 0  L2 0  L3 0  B2 in some order 66
+    D=3 n=5 graphs 6856  L1 0  L2 0  L3 0  B2 in some order 618
+    D=4 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=4 n=2 graphs 3  L1 0  L2 0  L3 0  B2 in some order 3
+    D=4 n=3 graphs 42  L1 0  L2 0  L3 0  B2 in some order 22
+    D=4 n=4 graphs 1798  L1 0  L2 0  L3 0  B2 in some order 317
+    D=5 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=5 n=2 graphs 4  L1 0  L2 0  L3 0  B2 in some order 4
+    D=5 n=3 graphs 116  L1 0  L2 0  L3 0  B2 in some order 60
+    D=6 n=1 graphs 1  L1 0  L2 0  L3 0  B2 in some order 1
+    D=6 n=2 graphs 5  L1 0  L2 0  L3 0  B2 in some order 5
+    D=6 n=3 graphs 242  L1 0  L2 0  L3 0  B2 in some order 111
+== y0x: exhaustive search over Kron states X (S at degree 2; Y0 at unsourced degree 3; P eager)
+  pattern gen:
+    D=2 n=1 graphs 1 SP 1 B 1  L1 0 L2 0 L3 0 (max graph classes 1) states 4 (max 4)  random nf in exhaustive set 1/1  0.0s
+    D=2 n=2 graphs 1 SP 1 B 1  L1 0 L2 0 L3 0 (max graph classes 1) states 11 (max 11)  random nf in exhaustive set 1/1  0.0s
+    D=2 n=3 graphs 3 SP 2 B 3  L1 1 L2 0 L3 0 (max graph classes 1) states 61 (max 24)  random nf in exhaustive set 4/4  [s07 Calc 7.4: |B| = 3, |SP| = 2]  0.0s
+    D=2 n=4 graphs 13 SP 5 B 13  L1 4 L2 1 L3 1 (max graph classes 2) states 455 (max 54)  random nf in exhaustive set 16/16  [s07 Calc 7.4: |B| = 13, |SP| = 5]  0.0s
+    D=2 n=5 graphs 70 SP 12 B 62  L1 31 L2 11 L3 10 (max graph classes 2) states 3154 (max 91)  random nf in exhaustive set 93/93  [s07 Calc 7.4: |B| = 62, |SP| = 12]  0.0s
+    D=2 n=6 graphs 608 SP 39 B 426  L1 280 L2 137 L3 87 (max graph classes 3) states 32335 (max 166)  random nf in exhaustive set 841/841  [s07 Calc 7.4: |B| = 426, |SP| = 39]  0.2s
+    D=2 n=7 graphs 7222 SP 136 B 3524  L1 3708 L2 2197 L3 821 (max graph classes 5) states 423614 (max 304)  random nf in exhaustive set 10720/10720  2.6s
+    D=3 n=1 graphs 1 SP 1 B 1  L1 0 L2 0 L3 0 (max graph classes 1) states 11 (max 11)  random nf in exhaustive set 1/1  0.0s
+    D=3 n=2 graphs 2 SP 2 B 2  L1 1 L2 1 L3 1 (max graph classes 2) states 72 (max 40)  random nf in exhaustive set 2/2  0.0s
+    D=3 n=3 graphs 16 SP 10 B 11  L1 11 L2 11 L3 7 (max graph classes 3) states 1164 (max 110)  random nf in exhaustive set 27/27  [s07 Calc 7.4: |B| = 11, |SP| = 10]  0.0s
+    D=3 n=4 graphs 230 SP 66 B 77  L1 199 L2 199 L3 59 (max graph classes 10) states 32585 (max 284)  random nf in exhaustive set 550/550  [s07 Calc 7.4: |B| = 77, |SP| = 66]  0.2s
+    D=3 n=5 graphs 6856 SP 618 B 780  L1 6483 L2 6482 L3 651 (max graph classes 24) states 2010143 (max 1059)  random nf in exhaustive set 21562/21562  10.6s
+    D=4 n=1 graphs 1 SP 1 B 1  L1 0 L2 0 L3 0 (max graph classes 1) states 26 (max 26)  random nf in exhaustive set 1/1  0.0s
+    D=4 n=2 graphs 3 SP 3 B 3  L1 2 L2 2 L3 2 (max graph classes 3) states 345 (max 134)  random nf in exhaustive set 5/5  0.0s
+    D=4 n=3 graphs 42 SP 22 B 23  L1 37 L2 37 L3 18 (max graph classes 7) states 16495 (max 566)  random nf in exhaustive set 115/115  [s07 Calc 7.4: |B| = 23, |SP| = 22]  0.1s
+    D=4 n=4 graphs 1798 SP 317 B 338  L1 1756 L2 1756 L3 300 (max graph classes 30) states 2598561 (max 4168)  random nf in exhaustive set 6294/6294  9.4s
+    D=5 n=1 graphs 1 SP 1 B 1  L1 0 L2 0 L3 0 (max graph classes 1) states 57 (max 57)  random nf in exhaustive set 1/1  0.0s
+    D=5 n=2 graphs 4 SP 4 B 4  L1 3 L2 3 L3 3 (max graph classes 3) states 1603 (max 468)  random nf in exhaustive set 9/9  0.0s
+    D=5 n=3 graphs 116 SP 60 B 61  L1 108 L2 108 L3 53 (max graph classes 9) states 301514 (max 4219)  random nf in exhaustive set 324/324  [s07 Calc 7.4: |B| = 61, |SP| = 60]  0.9s
+    D=6 n=1 graphs 1 SP 1 B 1  L1 0 L2 0 L3 0 (max graph classes 1) states 120 (max 120)  random nf in exhaustive set 1/1  0.0s
+    D=6 n=2 graphs 5 SP 5 B 5  L1 4 L2 4 L3 4 (max graph classes 3) states 7324 (max 1714)  random nf in exhaustive set 11/11  0.0s
+    D=6 n=3 graphs 242 SP 111 B 112  L1 233 L2 233 L3 103 (max graph classes 11) states 4492303 (max 33032)  random nf in exhaustive set 720/720  [s07 Calc 7.4: |B| = 112, |SP| = 111]  13.4s
+  pattern none:
+    D=2 n=1 graphs 1 SP 1 B 1  L1 0 L2 0 L3 0 (max graph classes 1) states 4 (max 4)  random nf in exhaustive set 1/1  0.0s
+    D=2 n=2 graphs 1 SP 1 B 1  L1 0 L2 0 L3 0 (max graph classes 1) states 11 (max 11)  random nf in exhaustive set 1/1  0.0s
+    D=2 n=3 graphs 3 SP 2 B 3  L1 0 L2 0 L3 0 (max graph classes 1) states 74 (max 26)  random nf in exhaustive set 3/3  0.0s
+    D=2 n=4 graphs 13 SP 5 B 13  L1 0 L2 0 L3 0 (max graph classes 1) states 623 (max 54)  random nf in exhaustive set 13/13  0.0s
+    D=2 n=5 graphs 70 SP 12 B 70  L1 4 L2 4 L3 4 (max graph classes 2) states 5452 (max 101)  random nf in exhaustive set 72/72  0.0s
+    D=2 n=6 graphs 608 SP 39 B 576  L1 55 L2 55 L3 52 (max graph classes 3) states 67179 (max 187)  random nf in exhaustive set 655/655  0.4s
+    D=2 n=7 graphs 7222 SP 136 B 6097  L1 918 L2 918 L3 697 (max graph classes 4) states 1007324 (max 344)  random nf in exhaustive set 7984/7984  5.3s
+    D=3 n=1 graphs 1 SP 1 B 1  L1 0 L2 0 L3 0 (max graph classes 1) states 11 (max 11)  random nf in exhaustive set 1/1  0.0s
+    D=3 n=2 graphs 2 SP 2 B 2  L1 0 L2 0 L3 0 (max graph classes 1) states 113 (max 57)  random nf in exhaustive set 2/2  0.0s
+    D=3 n=3 graphs 16 SP 10 B 16  L1 0 L2 0 L3 0 (max graph classes 1) states 3094 (max 219)  random nf in exhaustive set 16/16  0.0s
+    D=3 n=4 graphs 230 SP 66 B 230  L1 12 L2 12 L3 12 (max graph classes 3) states 118412 (max 685)  random nf in exhaustive set 241/241  0.4s
+    D=3 n=5 graphs 6856 SP 618 B 6763  L1 1123 L2 1123 L3 1038 (max graph classes 6) states 8101758 (max 2346)  random nf in exhaustive set 7790/7790  26.1s
+    D=4 n=1 graphs 1 SP 1 B 1  L1 0 L2 0 L3 0 (max graph classes 1) states 26 (max 26)  random nf in exhaustive set 1/1  0.0s
+    D=4 n=2 graphs 3 SP 3 B 3  L1 0 L2 0 L3 0 (max graph classes 1) states 718 (max 244)  random nf in exhaustive set 3/3  0.0s
+    D=4 n=3 graphs 42 SP 22 B 42  L1 1 L2 1 L3 1 (max graph classes 2) states 54908 (max 1541)  random nf in exhaustive set 42/42  0.2s
+    D=4 n=4 graphs 1798 SP 317 B 1798  L1 238 L2 238 L3 238 (max graph classes 4) states 11059683 (max 8947)  random nf in exhaustive set 1952/1952  31.5s
+    D=5 n=1 graphs 1 SP 1 B 1  L1 0 L2 0 L3 0 (max graph classes 1) states 57 (max 57)  random nf in exhaustive set 1/1  0.0s
+    D=5 n=2 graphs 4 SP 4 B 4  L1 0 L2 0 L3 0 (max graph classes 1) states 3840 (max 990)  random nf in exhaustive set 4/4  0.0s
+    D=5 n=3 graphs 116 SP 60 B 116  L1 10 L2 10 L3 10 (max graph classes 2) states 1131988 (max 12572)  random nf in exhaustive set 116/116  3.0s
+    D=6 n=1 graphs 1 SP 1 B 1  L1 0 L2 0 L3 0 (max graph classes 1) states 120 (max 120)  random nf in exhaustive set 1/1  0.0s
+    D=6 n=2 graphs 5 SP 5 B 5  L1 0 L2 0 L3 0 (max graph classes 1) states 19072 (max 3979)  random nf in exhaustive set 5/5  0.0s
+    D=6 n=3 graphs 242 SP 111 B 242  L1 35 L2 35 L3 35 (max graph classes 2) states 18906974 (max 102598)  random nf in exhaustive set 254/254  54.2s
+== cex: smallest atlas graphs (|V|,|E|) with two S/P/Y0 normal forms of different graph type (L2),
+        and with B2 and a non-B2 normal form (L3); exhaustive search, explicit move sequences
+  pattern gen L2: D3n2-2 (D=3, n=2, |V|=6, |E|=7), edges [[0, 1], [0, 4], [1, 5], [2, 4], [2, 5], [3, 4], [3, 5]], sourced [0, 1, 2, 3]
+    nf: vertices [0, 1, 2, 3], edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)], sourced [0, 1, 2, 3] ; path Y5 Y4
+    nf: vertices [0, 1], edges [(0, 1)], sourced [0, 1] ; path S3 S2 S5 S4
+  pattern gen L3: D3n2-2 (D=3, n=2, |V|=6, |E|=7), edges [[0, 1], [0, 4], [1, 5], [2, 4], [2, 5], [3, 4], [3, 5]], sourced [0, 1, 2, 3]
+    nf: vertices [0, 1, 2, 3], edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)], sourced [0, 1, 2, 3] ; path Y5 Y4
+    nf: vertices [0, 1], edges [(0, 1)], sourced [0, 1] ; path S3 S2 S5 S4
+  pattern none L2: D2n5-11 (D=2, n=5, |V|=7, |E|=11), edges [[0, 1], [0, 5], [1, 2], [1, 6], [2, 3], [2, 4], [3, 5], [3, 6], [4, 5], [4, 6], [5, 6]], sourced []
+    nf: vertices [0, 1], edges [(0, 1)], sourced [] ; path Y4 Y3 Y6 Y5 S2
+    nf: vertices [1, 3, 4, 5, 6], edges [(1, 3), (1, 4), (1, 5), (1, 6), (3, 4), (3, 5), (3, 6), (4, 5), (4, 6), (5, 6)], sourced [] ; path Y2 S0
+  pattern none L3: D2n5-11 (D=2, n=5, |V|=7, |E|=11), edges [[0, 1], [0, 5], [1, 2], [1, 6], [2, 3], [2, 4], [3, 5], [3, 6], [4, 5], [4, 6], [5, 6]], sourced []
+    nf: vertices [0, 1], edges [(0, 1)], sourced [] ; path Y4 Y3 Y6 Y5 S2
+    nf: vertices [1, 3, 4, 5, 6], edges [(1, 3), (1, 4), (1, 5), (1, 6), (3, 4), (3, 5), (3, 6), (4, 5), (4, 6), (5, 6)], sourced [] ; path Y2 S0
+== cost: S/P moves = |E| - |E_C| <= 2|V| - 5 (admissible); time per normal form; core-period bound
+  D=2 n=1 |V|=3 |E|=3: max moves 1, 2|V|-5 = 1, bound holds 1/1, max time 239 us
+  D=2 n=2 |V|=4 |E|=5: max moves 3, 2|V|-5 = 3, bound holds 1/1, max time 24 us
+  D=2 n=3 |V|=5 |E|=7: max moves 5, 2|V|-5 = 5, bound holds 3/3, max time 23 us
+  D=2 n=4 |V|=6 |E|=9: max moves 7, 2|V|-5 = 7, bound holds 13/13, max time 34 us
+  D=2 n=5 |V|=7 |E|=11: max moves 9, 2|V|-5 = 9, bound holds 70/70, max time 81 us
+  D=2 n=6 |V|=8 |E|=13: max moves 11, 2|V|-5 = 11, bound holds 608/608, max time 65 us
+  D=2 n=7 |V|=9 |E|=15: max moves 13, 2|V|-5 = 13, bound holds 7222/7222, max time 88 us
+  D=3 n=1 |V|=4 |E|=4: max moves 2, 2|V|-5 = 3, bound holds 1/1, max time 14 us
+  D=3 n=2 |V|=6 |E|=7: max moves 5, 2|V|-5 = 7, bound holds 2/2, max time 32 us
+  D=3 n=3 |V|=8 |E|=10: max moves 8, 2|V|-5 = 11, bound holds 16/16, max time 46 us
+  D=3 n=4 |V|=10 |E|=13: max moves 11, 2|V|-5 = 15, bound holds 230/230, max time 68 us
+  D=3 n=5 |V|=12 |E|=16: max moves 14, 2|V|-5 = 19, bound holds 6856/6856, max time 354 us
+  D=4 n=1 |V|=5 |E|=5: max moves 3, 2|V|-5 = 5, bound holds 1/1, max time 19 us
+  D=4 n=2 |V|=8 |E|=9: max moves 7, 2|V|-5 = 11, bound holds 3/3, max time 41 us
+  D=4 n=3 |V|=11 |E|=13: max moves 11, 2|V|-5 = 17, bound holds 42/42, max time 66 us
+  D=4 n=4 |V|=14 |E|=17: max moves 15, 2|V|-5 = 23, bound holds 1798/1798, max time 120 us
+  D=5 n=1 |V|=6 |E|=6: max moves 4, 2|V|-5 = 7, bound holds 1/1, max time 29 us
+  D=5 n=2 |V|=10 |E|=11: max moves 9, 2|V|-5 = 15, bound holds 4/4, max time 52 us
+  D=5 n=3 |V|=14 |E|=16: max moves 14, 2|V|-5 = 23, bound holds 116/116, max time 90 us
+  D=6 n=1 |V|=7 |E|=7: max moves 5, 2|V|-5 = 9, bound holds 1/1, max time 34 us
+  D=6 n=2 |V|=12 |E|=13: max moves 11, 2|V|-5 = 19, bound holds 5/5, max time 65 us
+  D=6 n=3 |V|=17 |E|=19: max moves 17, 2|V|-5 = 29, bound holds 242/242, max time 158 us
+  core-period count binom(q' h_C - 1, |E_C| - 1) vs Prop 8.10 binom(n q' - 1, N - 1); T=0, H=D, |m|=0, q'=H(n+1)
+    core K4    D=2 n=4 q'=10: core periods <= 118755 ; monomials <= 61523748
+    core K4    D=2 n=6 q'=14: core periods <= 749398 ; monomials <= 96851050941060
+    core K4    D=3 n=4 q'=15: core periods <= 1086008 ; monomials <= 1119487075980
+    core K4    D=4 n=4 q'=20: core periods <= 5006386 ; monomials <= 21566576904406820
+    core K4    D=6 n=6 q'=42: core periods <= 234531275 ; monomials <= 47021036691647627639662313232872525293239150
+    core W4    D=2 n=4 q'=10: core periods <= 15380937 ; monomials <= 61523748
+    core W4    D=2 n=6 q'=14: core periods <= 202927725 ; monomials <= 96851050941060
+    core W4    D=3 n=4 q'=15: core periods <= 341149446 ; monomials <= 1119487075980
+    core W4    D=4 n=4 q'=20: core periods <= 2898753715 ; monomials <= 21566576904406820
+    core W4    D=6 n=6 q'=42: core periods <= 632776453353 ; monomials <= 47021036691647627639662313232872525293239150
+    core prism D=2 n=4 q'=10: core periods <= 61523748 ; monomials <= 61523748
+    core prism D=2 n=6 q'=14: core periods <= 1217566350 ; monomials <= 96851050941060
+    core prism D=3 n=4 q'=15: core periods <= 2217471399 ; monomials <= 1119487075980
+    core prism D=4 n=4 q'=20: core periods <= 26088783435 ; monomials <= 21566576904406820
+    core prism D=6 n=6 q'=42: core periods <= 12655529067060 ; monomials <= 47021036691647627639662313232872525293239150
+    core K33   D=2 n=4 q'=10: core periods <= 61523748 ; monomials <= 61523748
+    core K33   D=2 n=6 q'=14: core periods <= 1217566350 ; monomials <= 96851050941060
+    core K33   D=3 n=4 q'=15: core periods <= 2217471399 ; monomials <= 1119487075980
+    core K33   D=4 n=4 q'=20: core periods <= 26088783435 ; monomials <= 21566576904406820
+    core K33   D=6 n=6 q'=42: core periods <= 12655529067060 ; monomials <= 47021036691647627639662313232872525293239150
+    core K5    D=2 n=6 q'=14: core periods <= 328693558050 ; monomials <= 96851050941060
+    core K5    D=6 n=6 q'=42: core periods <= 9425317090951125 ; monomials <= 47021036691647627639662313232872525293239150
+verdict {'forms': True, 'sp': True, 'minor': True, 'cost': True} ; total 216.1 s
+GUARD: exit 0, peak rss 692 MB, wall 217.7 s

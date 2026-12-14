@@ -65,3 +65,227 @@ Y0 removes a centre $v$ with $\lambda_v=0$. Series chain $p\to p'$ with interior
 \end{equation*}
 $\{\lambda_v\ne0\ \forall v\}$ is invariant under S and P; Y0 never applies; S, P reduce exactly the series--parallel graphs. \qedhere
 \end{proof}
+
+\begin{lemma}[Current-volume form]\label{lem:reach-volume}
+All $(H,T)$; $y=y_0+C^{\mathsf T}\ell$, $B^{\mathsf T}y_0=\lambda$, $\ell^i\in\R^n$ the loop currents:
+\begin{equation}\label{eq:reach-volume}
+\rbox{\Omega_\Gamma=(-1)^{nH}\,\rho_n^{\,T}\wedge\prod_{i=1}^{H}d\ell^i_1\wedge\cdots\wedge d\ell^i_n}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\eqref{eq:network}, \eqref{eq:cycles}, \eqref{eq:forms}:
+\begin{equation*}
+\begin{gathered}
+C\,t\,y=CB\Lambda^{-1}\lambda=0\ \ \forall t\ \Rightarrow\ \psi^i=C\,(dt)\,y^i=-C\,t\,dy^i,\qquad B^{\mathsf T}dy=d\lambda=0\ \Rightarrow\ dy=C^{\mathsf T}d\ell,\\
+\psi^i=-M\,d\ell^i,\qquad \prod_{r}\psi^i_r=\det(-M)\,d^n\ell^i=(-1)^nU\,d^n\ell^i,\\
+\eqref{eq:Omega}:\ \Omega_\Gamma=U^{-H}\rho_n^{\,T}\wedge\prod_i(-1)^nU\,d^n\ell^i .
+\end{gathered}\qedhere
+\end{equation*}
+\end{proof}
+\origin{check: $46/46$ exact points against the $\psi$-route of \eqref{eq:Omega}, $(H,T)\in\{(2,0),(3,0),(4,0),(1,1),(2,1),(3,1)\}$, $n\le4$: \Repo{subject/foundations/reach/check_reach.py}.}
+
+\begin{corollary}[Unsourced bivalent vertex]\label{cor:reach-bivalent}
+$\deg v=2$, $\lambda_v=0$, all $(H,T)$: $\ \Omega_\Gamma\equiv0$.
+\end{corollary}
+\begin{proof}
+$e_1,e_2\ni v$ consistently oriented, $\pi(t_{e_1},t_{e_2},t_{\rm rest})=(t_{e_1}+t_{e_2},t_{\rm rest})$; $C_{\cdot e_1}=C_{\cdot e_2}$; $\lambda_v=0$: no transfer \cite{PaperI}:
+\begin{equation*}
+\begin{gathered}
+M=\pi^*M',\quad \rho_n=\pi^*\rho'_n,\quad \ell=\pi^*\ell'\ \overset{\eqref{eq:reach-volume}}{\Rightarrow}\ \Omega_\Gamma=\pi^*\omega,\\
+\deg\omega=N-1=\dim\R^{N-1},\ \ \iota_E\omega=0\ \Rightarrow\ \omega=0 .
+\end{gathered}\qedhere
+\end{equation*}
+\end{proof}
+\origin{check: $44/44$ points: \Repo{subject/foundations/reach/check_reach.log}; consequence: Proposition~\ref{prop:sourced-sp} needs sources on bivalent vertices only.}
+
+\begin{definition}[Reduction system]\label{def:reach-system}
+$\mathfrak G$: $2$-connected loopless multigraphs with $|E|\ge2$, up to isomorphism; $B_k$: $k$-fold bond; $B(x,y)=\Gamma(x)\Gamma(y)/\Gamma(x+y)$:
+\begin{equation}\label{eq:reach-moves}
+\begin{array}{lll}
+\mathrm S_v:&|V|\ge3,\ \deg v=2,\ N(v)=\{u,w\},\ u\ne w&G\mapsto G-v+uw,\qquad \alpha_{uw}=\alpha_{uv}+\alpha_{vw},\\
+\mathrm P_{ef}:&|E|\ge3,\ e\parallel f&G\mapsto G-f,\qquad\ \ \alpha_e\mapsto\alpha_e+\alpha_f-q,\\
+\mathrm{Y0}_v:&\deg v=3,\ |N(v)|=3,\ \lambda_v=0&G\mapsto G-v+\{uw,wx,xu\}.
+\end{array}
+\end{equation}
+$\mathrm{nf}(G)$: a graph reached from $G$ by S, P with no further move.
+\end{definition}
+
+\begin{proposition}[Moves as identities]\label{prop:reach-identities}
+$T\le1$, all $H$, $\lambda$, $m$; $q'=(H+\tfrac T2)(n+1)+|m|$, $\alpha$ convergent (Corollary~\ref{cor:spkernel}, Step 3):
+\begin{equation}\label{eq:reach-period}
+\begin{gathered}
+[\lambda^\beta]\mathcal K_\Gamma(\lambda;m)=\textstyle\sum_\alpha c_{\beta\alpha}I_{q'}(\Gamma;\alpha),\\
+I_q(G;\alpha)=B(\alpha_{uv},\alpha_{vw})\,I_q(\mathrm S_vG;\alpha'),\qquad
+I_q(G;\alpha)=B(q-\alpha_e,q-\alpha_f)\,I_q(\mathrm P_{ef}G;\alpha'),\\
+I_q(G_Y;\alpha)=I_q\big(G_\Delta;(q-\alpha_{e_i})_i\big)\ \ \text{only if}\ \ \textstyle\sum_{e\ni v}\alpha_e=q .
+\end{gathered}
+\end{equation}
+$T=0$, $\Gamma\to\Gamma'$ a composite of S, P, Y0 (accumulated $\lambda_v=0$), $N-1=Hn$, $N'-1=Hn'$, fibre $\xi\in\Delta$, $\dim\Delta=N-N'$:
+\begin{equation}\label{eq:reach-kernel}
+\rbox{\mathcal K_\Gamma(\lambda;z)=o\int_\Delta d\xi\;e^{-\sum_v\lambda_v\cdot X_v(\xi;z)}\,J\big(\xi;\lambda,-\partial_{z'}\big)\,\mathcal K_{\Gamma'}\big(L(\xi)\lambda;z'(\xi)\big),\qquad J=\det\frac{\partial\ell_\Gamma}{\partial(\xi,\ell')}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Periods} Theorem~\ref{thm:sp}, Steps 1--3, are local in $G$; P: $0<\alpha_e,\alpha_f<q<\alpha_e+\alpha_f$ for convergent $\alpha$; Y: \cite{PaperI} (periods:star-map).
+\step{2}{Local maps} S: $t_{e_1}=\sigma R$, $t_{e_2}=(1-\sigma)R$; P: $t_e=T/w$, $t_f=T/(1-w)$; Y0: bijection of $\R^3_{>0}$, no transfer:
+\begin{equation*}
+\begin{gathered}
+y_{e_1}=Y-(1-\sigma)\lambda_v,\quad y_{e_2}=Y+\sigma\lambda_v,\quad \lambda'_u=\lambda_u+(1-\sigma)\lambda_v,\quad \lambda'_w=\lambda_w+\sigma\lambda_v;\\
+y_e=wY,\quad y_f=(1-w)Y .
+\end{gathered}
+\end{equation*}
+\step{3}{Jacobian} $\ell_\Gamma=F(\xi,\ell',\lambda)$ affine in $(\ell',\lambda)$, polynomial in $\xi$, free of $t'$; \eqref{eq:reach-volume}, $T=0$:
+\begin{equation*}
+\begin{gathered}
+d^{Hn}\ell_\Gamma=\det\frac{\partial F}{\partial(\xi,\ell')}\,d\xi\wedge d^{Hn'}\ell'\quad(N-N'+Hn'=Hn),\\
+\sum_ey_e\cdot z_e=\sum_fy'_f\cdot z'_f+\sum_v\lambda_v\cdot X_v,\quad \ell'e^{-y'\cdot z'}=-\partial_{z'}e^{-y'\cdot z'} .
+\end{gathered}\qedhere
+\end{equation*}
+\end{proof}
+\origin{fails exactly for: Y1 ($L$ depends on $t'$, rational transfer); single S or P at $H\ge2$ ($N'-1\ne Hn'$); $T=1$ with an odd number of P ($\rho_{n'}=0$, Theorem~\ref{thm:square}).}
+\origin{sourced ear (Proposition~\ref{prop:ear}) $=\mathrm P\circ\mathrm S$ with $a_1+a_2=3$ in \eqref{eq:chain}; factorization check: \Repo{explore/circuit-general/atlas/check_factorization.log} ($132/132$).}
+
+\begin{lemma}[Critical pairs]\label{lem:reach-critical}
+$G\in\mathfrak G$, $G\to G'$ $\Rightarrow$ $G'\in\mathfrak G$, $|E'|=|E|-1$; $G\to G_1$, $G\to G_2$ by S, P $\Rightarrow$ $G_1\to^{\le1}G_3\leftarrow^{\le1}G_2$:
+\begin{equation}\label{eq:reach-critical}
+\begin{array}{lll}
+\text{pair}&\text{configuration}&\text{join}\\\hline
+\mathrm S_{v_1},\mathrm S_{v_2}&v_1\not\sim v_2&\mathrm S_{v_2}G_1=\mathrm S_{v_1}G_2\ \ (|V|\ge4)\\
+\mathrm S_{v_1},\mathrm S_{v_2}&u\,v_1\,v_2\,w,\ u\ne w&G_1\cong G_2\\
+\mathrm S_{v_1},\mathrm S_{v_2}&u=w\ \Rightarrow\ G=C_3&G_1\cong G_2\cong B_2\\
+\mathrm S_v,\mathrm P_{ef}&v\notin\partial e&\mathrm P_{ef}G_1=\mathrm S_vG_2\ \ (|E|\ge4)\\
+\mathrm P_{ef},\mathrm P_{e'f'}&\{e,f\}\cap\{e',f'\}=\varnothing&\mathrm P_{e'f'}G_1=\mathrm P_{ef}G_2\ \ (|E|\ge4)\\
+\mathrm P_{ef},\mathrm P_{eg}&e\parallel f\parallel g&G_1\cong G_2
+\end{array}
+\end{equation}
+\end{lemma}
+\begin{proof}
+P: $G-x$ and $G'-x$ have the same components; S: $G$ subdivides $G'$ at $uw$. $v\in\partial e$, $\deg v=2$ $\Rightarrow$ $|N(v)|=1$; $u=w$ and $|V|\ge4$ $\Rightarrow$ $u$ a cut vertex. Remaining rows: disjoint supports. \qedhere
+\end{proof}
+
+\begin{theorem}[Normal form]\label{thm:reach-nf}
+$G\in\mathfrak G$, $C=\mathrm{nf}(G)$, $h=|E|-|V|+1$; for $C\ne B_2$, $N_c$ two-terminal series--parallel with terminals $\partial c$:
+\begin{equation}\label{eq:reach-nf}
+\rbox{\begin{gathered}
+\mathrm{nf}(G)\ \text{unique},\qquad \mathrm{nf}(G)\in\{B_2\}\cup\{\text{simple},\ \delta\ge3\},\qquad \#\mathrm S=|V|-|V_C|,\quad \#\mathrm P=h-h_C,\\
+C\ne B_2:\quad G=C[c\mapsto N_c]\ \text{unique},\qquad \alpha_C(c)=\textstyle\sum_{e\in N_c}\alpha_e-q\,h(N_c)
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Confluence} $|E|$ decreases; Lemma~\ref{lem:reach-critical}; Newman's lemma: terminating and locally confluent $\Rightarrow$ confluent.
+\step{2}{Irreducible} $|V|=2$, $|E|\ge3$: P; $|V|\ge3$, no P: simple, $\deg v=2\Rightarrow|N(v)|=2\Rightarrow\mathrm S_v$.
+\step{3}{Labels} With edge labels, \eqref{eq:reach-critical} joins in $\le1$ step except at $C_3$ and $B_3$, which end in distinct bigons:
+\begin{equation*}
+\begin{gathered}
+(\alpha_1+\alpha_2,\alpha_3)\ \text{vs}\ (\alpha_1,\alpha_2+\alpha_3),\qquad (\alpha_1+\alpha_2-q,\alpha_3)\ \text{vs}\ (\alpha_1,\alpha_2+\alpha_3-q);\\
+C\ne B_2\ \Rightarrow\ C_3,B_3\ \text{not reducts} .
+\end{gathered}
+\end{equation*}
+\step{4}{Exponent} $a_N=\sum_{e\in N}\alpha_e-qh(N)$: S keeps $h$; P: $h(N_1\Vert N_2)=h_1+h_2+1$, $\alpha_e+\alpha_f-q$. \qedhere
+\end{proof}
+\origin{Newman (1942). Check: $17{,}236$ atlas graphs $\times\,6$ random orders: nf isomorphic $17{,}236/17{,}236$; labelled nf and $\alpha_C$ equal $15{,}818/15{,}818$ ($C\ne B_2$).}
+\origin{formal products $\prod\Gamma(\cdot)^{\pm1}$ of all Beta factors (bigon factor included) equal over orders: $17{,}236/17{,}236$: \Repo{subject/foundations/reach/check_reach.log}.}
+
+\begin{proposition}[SPQR form of the normal form]\label{prop:reach-spqr}
+$\mathcal T(G)$: SPQR tree; $\mathcal T_R$: smallest subtree containing all R-nodes:
+\begin{equation}\label{eq:reach-spqr}
+\begin{gathered}
+\{\text{R-skeletons of }\mathrm{nf}(G)\}=\{\text{R-skeletons of }G\},\qquad \mathrm{nf}(G)=B_2\iff\mathcal T(G)\ \text{has no R-node},\\
+\mathcal T(\mathrm{nf}(G)):\ \text{leaves R};\ \ \text{S-nodes: no two consecutive real edges};\ \ \text{P-nodes: }\le1\ \text{real edge}.
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Moves} $\mathrm S_v$: S-cycle of length $\ge4$ stays; $\{e_1,e_2,x\}\to\{e,x\}$, merged: virtual $x$ of the neighbour becomes real. $\mathrm P_{ef}$: same with a P-node $\{e,f,x\}$.
+\step{2}{Leaves} S-leaf: two consecutive real edges, a degree-$2$ vertex; P-leaf: a parallel pair; Theorem~\ref{thm:reach-nf}, Step 2.
+\step{3}{Bridges} $\{x,y\}$ a separation pair of $C\in\mathrm{Irr}$, bridge $\beta$, $|E(\beta)|\ge2$: two-terminal SP $\Rightarrow$ parallel pair or internal degree $2$:
+\begin{equation*}
+K_4\preceq\beta+xy .\qedhere
+\end{equation*}
+\end{proof}
+\origin{SPQR trees: Di Battista--Tamassia (1996). Check of Step 3: $503/503$ non-bigon normal-form classes, $197$ separation pairs: \Repo{subject/foundations/reach/check_reach.log}.}
+
+\begin{theorem}[Reach]\label{thm:reach}
+$\mathcal C\subset\mathfrak G$ closed under S, P ($C\in\mathcal C$, $C\to C'\Rightarrow C'\in\mathcal C$), $G\in\mathfrak G$; every $\Gamma\in\mathcal G_{H,T}(n)$, $n\ge1$, lies in $\mathfrak G$:
+\begin{equation}\label{eq:reach-main}
+\rbox{G\to^*\mathcal C\iff\mathrm{nf}(G)\in\mathcal C;\qquad G\to^*B_2\iff\mathrm{nf}(G)=B_2\iff K_4\not\preceq G\iff G\ \text{series--parallel}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Reach} $\Leftarrow$: $G\to^*\mathrm{nf}(G)$. $\Rightarrow$: $G\to^*C\in\mathcal C$, $C\to^*\mathrm{nf}(C)\in\mathcal C$, $\mathrm{nf}(C)=\mathrm{nf}(G)$ (Theorem~\ref{thm:reach-nf}).
+\step{2}{Minor} $\mathrm S_vG=G/e_1$, $\mathrm P_{ef}G=G-f$; $\Delta(K_4)=3$: $K_4\preceq G\iff$ a subdivision of $K_4$ in $G$, without branch vertex $v$:
+\begin{equation*}
+K_4\preceq G\iff K_4\preceq\mathrm{nf}(G),\qquad \mathrm{nf}(G)\ne B_2:\ \delta\ge3\ \Rightarrow\ K_4\preceq\mathrm{nf}(G)\ \text{(Dirac)} .
+\end{equation*}
+\step{3}{Admissible} Corollary~\ref{cor:spkernel}, Step 1: $2$-connected; $|V_S|=2$: $(D-1)|I_S|\le D-1$, simple for $D\ge2$. \qedhere
+\end{proof}
+\origin{closure is needed: $\mathcal C=\{K_4\ \text{with one edge subdivided once}\}$, $G$ with that edge subdivided twice: $G\to\mathcal C$, $\mathrm{nf}(G)=K_4$.}
+\origin{check: nf $=B_2\iff$ atlas \texttt{sp} $\iff$ treewidth $\le2$: $17{,}236/17{,}236$; explicit $K_4$ minors $15{,}818/15{,}818$; Dirac (1952), Duffin (1965).}
+
+\begin{corollary}[Kernels reduce to the normal form]\label{cor:reach-kernel}
+$\Gamma\in\mathcal G_{H,T}(n)$, $T\le1$, $C=\mathrm{nf}(\Gamma)\ne B_2$, \eqref{eq:reach-period}:
+\begin{equation}\label{eq:reach-kernel-core}
+\rbox{I_{q'}(\Gamma;\alpha)=\beta_\Gamma(\alpha)\,I_{q'}\big(C;\alpha_C\big),\quad \beta_\Gamma=\prod_{j=1}^{|I|-|E_C|}B(x_j,y_j),\qquad
+[\lambda^\beta]\mathcal K_\Gamma=\sum_{\alpha_C}\Big(\sum_{\alpha\mapsto\alpha_C}c_{\beta\alpha}\beta_\Gamma(\alpha)\Big)I_{q'}(C;\alpha_C)}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\eqref{eq:reach-period} along any S, P path; $C$, $\alpha_C$ path-independent \eqref{eq:reach-nf}; $I>0$ $\Rightarrow$ $\beta_\Gamma=I_{q'}(\Gamma;\alpha)/I_{q'}(C;\alpha_C)$ path-independent. \qedhere
+\end{proof}
+\origin{$c(\Gamma)$ of Corollary~\ref{cor:fourloop} $=\mathrm{nf}(\Gamma)$, independent of the order; $C=B_2$: Proposition~\ref{prop:spcost}; fully sourced: Proposition~\ref{prop:sourced-sp} and \eqref{eq:reach-main}.}
+
+\begin{proposition}[Y0 breaks confluence]\label{prop:reach-y0}
+States $(G,S)$, $S$ sourced, $\mathrm S_v$ with $v\in S$ adds $u,w$ to $S$; $\Theta_{3,2,2}$, edges $01$, $04$, $15$, $24$, $25$, $34$, $35$, $D=3$, $S=\{0,1,2,3\}$:
+\begin{equation}\label{eq:reach-y0}
+\rbox{\Theta_{3,2,2}\xrightarrow{\ \mathrm S_3\ }(S=V)\xrightarrow{\ \mathrm S_2\mathrm S_5\mathrm S_4\ }B_2,\qquad
+\Theta_{3,2,2}\xrightarrow{\ \mathrm{Y0}_5\ }\xrightarrow{\ \mathrm{Y0}_4\ }K_4\ (S=V,\ \text{irreducible})}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Left} $\mathrm S_3$ sources $4,5$; $S=V$: Y0 never applies; Theorem~\ref{thm:reach-nf}: $\{B_2\}$.
+\step{2}{Right} $\mathrm{Y0}_5$: edges $01,04,24,34,12,23,13$; moves $\mathrm S_0$, $\mathrm{Y0}_4$, each $\to K_4$, $S=V$, $\delta=3$.
+\step{3}{Pair} $(\mathrm S_3,\mathrm{Y0}_5)$, $3\sim5$: not joinable. Unsourced graph \texttt{D2n5-11} ($D=2$, $n=5$):
+\begin{equation*}
+\mathrm{Y0}_4\,\mathrm{Y0}_3\,\mathrm{Y0}_6\,\mathrm{Y0}_5\,\mathrm S_2:\ \to B_2,\qquad \mathrm{Y0}_2\,\mathrm S_0:\ \to K_5\ (\delta=4).\qedhere
+\end{equation*}
+\end{proof}
+\origin{non-joinable types: $(\mathrm S_w,\mathrm{Y0}_v)$, $w\sim v$, $w\in S$ (source transfer); $(\mathrm{Y0}_v,\mathrm{Y0}_{v'})$, $v\sim v'$ ($\deg v'$: $3\to4$).}
+\origin{exhaustive search over eliminated sets, sources on bivalent vertices: $|\mathrm B|$ of Calculation~\ref{calc:reach} at all $9$ columns; $(2,7)$: $3524$, $(3,5)$: $780$, $(4,4)$: $338$.}
+
+\begin{proposition}[Cost]\label{prop:reach-cost}
+$G\in\mathfrak G$, $C=\mathrm{nf}(G)$; $\Gamma\in\mathcal G_{H,T}(n)$, $N=Dn+1$, $q'$ of \eqref{eq:reach-period}:
+\begin{equation}\label{eq:reach-cost}
+\rbox{\begin{gathered}
+\#\text{moves}=|E|-|E_C|\le|E|-2,\quad \Gamma,\ D\ge2:\ \#\text{moves}\le Dn-1\le2|V|-5,\quad \text{time }O(|V|+|E|),\\
+\#\{\alpha_C\}\le\binom{q'h_C-1}{|E_C|-1},\qquad
+\mathrm{cost}\big([\lambda^\beta]\mathcal K_\Gamma\big)\le\binom{nq'-1}{N-1}\mathrm{poly}(|V|,q')+\binom{q'h_C-1}{|E_C|-1}\mathrm{cost}(C,q')
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Moves} Theorem~\ref{thm:reach-nf}; $|E|=D(|V|-2)/(D-1)+1\le2|V|-3$; worklists of degree-$2$ vertices and parallel pairs, $O(1)$ updates per move.
+\step{2}{Beta factors} $\le2|V|-5$ factors per $\alpha$, arguments in $\tfrac12\mathbb Z_{>0}$, $\le q'n$; Theorem~\ref{thm:sp}, Step 4: $\Q_{>0}$ or $\Q_{>0}\pi$.
+\step{3}{Counts} $\alpha_C\in\mathbb Z^{E_C}_{>0}$, $\sum_c\alpha_C(c)=q'h_C$; Proposition~\ref{prop:spcost}: $\binom{nq'-1}{N-1}$ monomials. \qedhere
+\end{proof}
+\origin{check: $\#$moves $\le2|V|-5$ on $17{,}236/17{,}236$; $K_4$ core, $D=2$, $n=6$, $q'=14$: $\le749{,}398$ core periods, $\le9.7\cdot10^{13}$ monomials; polynomial bound on the monomials: open.}
+
+\begin{calculation}[Normal forms on the atlas]\label{calc:reach-atlas}
+Counts of $\mathrm{nf}(\Gamma)$; $G_{6,10}$: edges $01$, $02$, $04$, $13$, $15$, $24$, $25$, $34$, $35$, $45$:
+\begin{equation}\label{eq:reach-atlas}
+\begin{array}{c|rrrl}
+(D,n)&|\mathcal G|&B_2&\#\text{classes}&\text{largest other classes}\\\hline
+(2,4)&13&5&5&K_4\ 4,\ W_4\ 2,\ K_{3,3}\ 1\\
+(2,5)&70&12&14&K_4\ 20,\ W_4\ 13,\ K_5-e\ 5\\
+(2,6)&608&39&69&K_4\ 95,\ W_4\ 86,\ G_{6,10}\ 62\\
+(2,7)&7222&136&499&W_4\ 513,\ G_{6,10}\ 508,\ K_4\ 478\\
+(3,4)&230&66&5&K_4\ 83,\ W_4\ 42,\ \text{prism}\ 28\\
+(3,5)&6856&618&19&K_4\ 1391,\ W_4\ 1190,\ G_{6,10}\ 681\\
+(4,4)&1798&317&5&K_4\ 622,\ \text{prism}\ 388,\ W_4\ 358\\
+(3,3)&16&10&2&K_4\ 6\\
+(6,3)&242&111&2&K_4\ 131
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{$n\le2$: $\mathrm{nf}=B_2$; $(2,3)$: $B_2\ 2$, $K_4\ 1$; $(4,3)$, $(5,3)$: $K_4\ 20$, $56$; $B_2=|\mathrm{SP}|$ in every row; $n=4$: Corollary~\ref{cor:fourloop}.}
+\origin{all $504$ classes: \Repo{subject/foundations/reach/check_reach.log}.}

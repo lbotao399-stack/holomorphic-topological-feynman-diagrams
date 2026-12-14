@@ -10,10 +10,11 @@ $W_\Gamma$: wedge of the real and holomorphic Wick blocks. State and prove the a
 Proved: $V=V_{\rm bulk}$, all $\kappa_v$, all finite current words ([bulk Fourier](../explore/circuit-general/bulk-fourier/README.md)); straight-line defect vertices at $T=0$ and crossings at $(H,T)=(1,2)$ ([line defects](../explore/line-defects/README.md)). Open: boundary vertices; general defect curves.
 Done 2026-12-14: fixed vertices, pointwise in $t$ ([foundations text](foundations/text/main.pdf) Theorem 4.4, [record](foundations/defects/DEFECT.md)). Done 2026-12-14: boundary vertices with Dirichlet/Neumann images in real directions, parity-projected sources, all fixed sets ([foundations text](foundations/text/main.pdf) Theorem 4.7, [record](foundations/boundary/BOUNDARY.md); 48/48 exact on two routes, 8 quadratures, replayed). Open: $\int_{\mathbb R^N_{>0}}\int_{X_b}=\int_{X_b}\int_{\mathbb R^N_{>0}}$ at defects; $T=2$ cutoff limit at fixed vertices; boundaries in holomorphic directions; plain sources or odd vertices at $\kappa=0$ on the half-line (erf terms).
 
-**A2 (Reach theorem)** [partial]
+**A2 (Reach theorem)** [partial: S/P done]
 $$\mathcal R_{H,T}(n)=\{\Gamma:\ \Gamma\xrightarrow{\ \mathrm{SP},\ \mathrm{Y\Delta},\ \text{ears},\ \text{forest elimination}\ }\varnothing\}\subset\mathcal G_{H,T}(n):\ \text{characterize for all }n.$$
 Data, $D=2$, $n=1,\dots,6$: $|\mathcal G|=1,1,3,13,70,608$; SP $1,1,2,5,12,39$; Y–Δ reducible $1,1,3,11,57,412$ ([counts](../results/graph_counts.txt)); $n=7$: $|\mathcal G|=7222$, SP $136$; $D=3$, $n=5$: $6856$, SP $618$; $D=4$, $n=4$: $1798$, SP $317$ ([atlas](atlas/README.md)). $D\ge3$: every tight composite move is two-terminal (PLAN §10).
 Proved 2026-12-14 ([foundations text](foundations/text/main.pdf) Proposition 7.5): $\lambda_v\ne0$ for every $v$ (generic) $\Rightarrow$ reducible by S, P, Y0 $\iff$ series–parallel. Proved earlier: marked product forests reduce; $D\ge3$ tight composite eliminations are two-terminal. Open: characterization of S, P, Y0-reducibility at sources on bivalent vertices only ($|B\setminus SP|=1,11,1,1,1$ at $(D,n)=(3,3),(3,4),(4,3),(5,3),(6,3)$; $32$ irreducible $K_5$-cored graphs at $(2,6)$).
+Proved 2026-12-14 ([foundations text](foundations/text/main.pdf) Lemma 7.10, Theorem 7.11, Theorem 7.13, Corollary 7.14, Proposition 7.15; [record](foundations/reach/REACH.md)): S/P terminating and locally confluent, unique $\mathrm{nf}(G)\in\{B_2\}\cup\{\text{simple},\ \delta\ge3\}$; $G\to^*\mathcal C\iff\mathrm{nf}(G)\in\mathcal C$ ($\mathcal C$ closed under S, P); $\mathrm{nf}=B_2\iff K_4\not\preceq G$; $I_{q'}(\Gamma;\alpha)=\beta_\Gamma(\alpha)I_{q'}(\mathrm{nf};\alpha_C)$; Y0 not confluent ($\Theta_{3,2,2}$, D2n5-11), confluent with every vertex sourced; 17,236 atlas graphs × 6 orders, replayed. Open: Y0-reducibility at generic sources; kernel-level move identities at $T=1$ with P steps.
 
 **A3 (Stable level through five loops)** [conj] (Paper I, Conjecture periods:level-four)
 $$h_G\le5,\ \delta(G)\ge3,\ G\ \text{2-connected}:\qquad \mathcal P_q(G)=\mathcal P_4(G)\quad(q\ge4).$$
@@ -36,6 +37,7 @@ Proved 2026-12-14 for every series–parallel $G$ and every loop order ([foundat
 **A6 (Cost bound)** [partial]
 A bound $\mathrm{cost}(\Gamma,\varepsilon)\le\mathrm{poly}(|V|,\log\varepsilon^{-1})$ for the certified rational series of a fixed core (Paper I §6.2: sufficient order exists, no practical bound).
 Done 2026-12-14 for SP graphs ([foundations text](foundations/text/main.pdf) Proposition 8.10): $I_q(G;\alpha)$ = bigon $\times\prod_{j\le N-2}B(x_j,y_j)$, $\#\{\alpha\}\le\binom{nq'-1}{N-1}$. Open: non-SP cores; a bound polynomial in $|V|$ for the kernel at fixed $n$.
+Done 2026-12-14 (Proposition 7.16): #moves $=|E|-|E_C|\le2|V|-5$ ($D\ge2$), nf in $O(|V|+|E|)$, $\le2|V|-5$ Beta factors per exponent vector; open: number of exponent vectors polynomial in $|V|$.
 
 **A7 (Topological contacts at $T=1$)** [open]
 Extend the purely holomorphic scalar period theorem to the contact distributions of a general $T=1$ theory (5d Chern–Simons): $\mathcal K^{\rm phys}_\Gamma=\mathcal K_\Gamma+\sum_{\text{contacts}}\delta$-terms; their period span.
