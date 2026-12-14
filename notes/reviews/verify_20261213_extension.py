@@ -5364,6 +5364,23 @@ def verify_supports_size_five():
     return [b/("cycle_pairs"+e) for e in (".md",".json",".py",".cpp","3.txt","4.txt","6.txt")]
 
 
+def verify_symmetric_period():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    w,m=read(b/"signed64.json"),read(b/"mass64.json")
+    require(w["units"]=="1e-13" and w["groups"]==3775
+        and w["negative_0"]-w["positive_0"]-w["positive_1"]==w["strict_margin"]==1942
+        and m["counts"]==[819069,606721] and [v["terms"] for v in m["tables"]]==[251334,303661]
+        and [v["positive_left"] for v in m["tables"]]==[2849,2361]
+        and all(v["terms"]==v["positive"]+v["negative"] for v in m["tables"]),
+        "Sign after all seventeen integrations on the symmetric sixth-order disk")
+    a=read(REV/"2026-12-13-signed64.json")
+    v,w=map(Fraction,a["coefficients"])
+    require([v+j*j*w for j in (9,18)]==list(map(Fraction,a["averages"]))
+        and all(z<0 for z in (v,w)) and a["orbit_sums"][0]>0>a["orbit_sums"][1],
+        "Three-angle independent angular quadratures and label sums")
+    return [REV/("2026-12-13-signed64"+e) for e in (".md",".py",".json")]+[b/("signed64"+e) for e in (".md",".py",".json")]+[b/n for n in ("mass64.py","mass64.json","trials64.py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5603,6 +5620,7 @@ def assessment():
     evidence += verify_chain_schur()
     evidence += verify_wilson_poles()
     evidence += verify_supports_size_five()
+    evidence += verify_symmetric_period()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
