@@ -5763,6 +5763,25 @@ def verify_terminal_pair():
     return [b/("terminal_pair"+e) for e in (".md",".py",".json")]
 
 
+def verify_twistor_auxiliary_overlap():
+    b=ROOT/"explore/twistor-type-i/twistor/auxiliary"
+    v="2026-12-13-auxiliary"
+    x=read(b/"overlap.json")
+    y=read(REV/(v+".json"))
+    t=y["defect"]
+    require(x["jets"]==30 and x["box_coefficients"]==2700
+            and x["nonzero_terms"]==[62,86,86] and x["jacobian"]=="z**(-4)"
+            and x["principal_rows"]==[1,1,0,0,0,0,0,0,0]
+            and y["box_per_N"]==[["0","0","0"],["-1/4","0","0"],["0","0","0"]]
+            and t["general_point_entries"]==27 and t["normalization"]=="N/4"
+            and t["monomial_counts"]=={"2":4,"3":18,"4":36}
+            and t["axis"]==[0,0,0,-1,1,0] and x["wave"]=="s**4 - s**3"
+            and sum(c*2**j for j,c in enumerate(t["axis"]))==8,
+            "Mixed twistor obstruction for unrestricted fields and scalar transition")
+    return [b/"README.md",b/"overlap.py",b/"overlap.json"]+[
+        REV/(v+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6023,9 +6042,10 @@ def assessment():
     evidence += verify_factorial_lift()
     evidence += verify_complete_direction_lists()
     evidence += verify_terminal_pair()
+    evidence += verify_twistor_auxiliary_overlap()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
-                  "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(93,256), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
