@@ -11,6 +11,13 @@ For every graph in the five-loop twistor BF census, every finite product of orig
 
 Here $\zeta$ is the Riemann zeta function. The formula below computes the coefficients by finite determinants, factorials and wheel residues. Each coefficient is a polynomial in the original sources. The [555 stored checks](census.jsonl) compare all original currents and the oriented density at one certified positive point per graph. The [complete small integrals](controls.json) and the historical five-loop integrations below test the integral itself.
 
+For the tetrahedron, the [five-point determinant](../tetrahedral-residue/README.md)
+extracts the irrational part at arbitrary integer denominator power.
+Its first six exceptional orbits occur at power 19 and have a
+[six-letter symmetry](../../../notes/reviews/2026-12-13-tetrahedral-residue.md).
+The determinant calculation also checks the full table of weight-three
+coefficients used by the five-loop tetrahedral first currents.
+
 ## Original current Jacobian
 
 Write $N$ for the number of edges, $n$ for the loop number and $H$ for the holomorphic dimension. At $T=0$ the top-degree condition is $N=1+nH$. In the original edge order let $t_e>0$ be the resistance of edge $e$. For a spanning tree $\tau$, let $b_{\tau e}$ equal one on omitted edges and zero on tree edges. The tree current $f_{\tau e}$ vanishes off $\tau$. On a tree edge it equals the sum of the sources on the tail side of the cut obtained by deleting that edge. Kirchhoff's polynomial and the tree probabilities are

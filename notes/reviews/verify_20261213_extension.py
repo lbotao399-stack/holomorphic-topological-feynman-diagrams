@@ -4131,6 +4131,32 @@ def verify_cubebranches():
     return [b/(k+e) for k in ("full5","move0","branch5") for e in (".md",".py",".json")]
 
 
+def verify_cayley():
+    b=ROOT/"explore/circuit-general/tetrahedral-residue"
+    a=read(b/"tetrahedron.json")
+    counts=a["orbits"]
+    x=read(REV/"2026-12-13-tetrahedral-residue.json")
+    require(len(counts)==39 and sum(z["admissible"] for z in counts)==1360374
+            and sum(z["labelled"] for z in counts)==158387060
+            and [(z["q"],len(z["zeros"])) for z in counts if z["zeros"]]==
+                [(19,6),(21,12),(26,4),(34,12),(36,12),(40,12)]
+            and all(Fraction(v)>0 for z in counts for m in z["zeros"] for v in m["finite"]),
+            "Five-point determinant powers and rational exceptions")
+    require(len(x["survey"])==18 and len(x["zeros"])==6 and
+            all((r["q"],r["orbits"],r["labelled"],r["squares"],r["zero_count"])==
+                (z["q"],z["admissible"],z["labelled"],z["squares"],len(z["zeros"]))
+                for r,z in zip(x["survey"],counts[:18],strict=True)) and
+            {tuple(t["labels"]) for t in x["zeros"]}=={tuple(t["labels"]) for t in counts[17]["zeros"]}
+            and sum(s["strict"] for s in a["scalars"])==22380 and
+            a["scalars"][-1]["rational"]==3360,"Independent angular test through first cancellation")
+    z=read(b/"complement.json")
+    require([v["q"] for v in z]==[19,21,21,26,34,36,40] and
+            len(set(v["normalized"] for v in z))==7 and sum(v["labelled"] for v in z)==6840,
+            "Simultaneous complementation and seven values")
+    return [b/n for n in ("complement.md","complement.py","complement.json","README.md","orbits.cpp","tetrahedron.py","tetrahedron.json")]+[
+            REV/("2026-12-13-tetrahedral-residue"+e) for e in (".py",".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4299,6 +4325,7 @@ def assessment():
     evidence += verify_twistor_wheels()
     evidence += verify_two_bridges()
     evidence += verify_cubebranches()
+    evidence += verify_cayley()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
