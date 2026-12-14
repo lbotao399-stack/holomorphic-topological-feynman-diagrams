@@ -6533,6 +6533,20 @@ def verify_seventh_sign():
     return [b/(n+"_seven."+e) for n in ("rank","area") for e in ("py","cpp","json","md")]
 
 
+def verify_direct_fifteen():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    x,y,z=[read(b/(n+".json")) for n in ("current_148","unit_148","direct_fifteen")]
+    t=read(REV/"2026-12-14-z5-148.json")
+    require(x["index"]==y["forest"]["index"]==t["index"]==148 and x["rank"]==33
+            and len(x["currents"])==16 and x["checks"]["signs"].count(1)==18
+            and len(t["first"]["planes"])==14 and sum(v["rows"] for v in t["first"]["planes"])==184503,
+            "graph 148 original Euler checks")
+    require(y["integral"]["slot"]=="11" and t["rank"]["test"]["determinant"]==843 and t["rank"]["real"]==4
+            and len(set(z["indices"]))==len(z["primes"])==15,"fifteen direct exceptional fields")
+    return ([b/n for n in ("current_148.json","unit_148.json","unit_148.md","direct_fifteen.py","direct_fifteen.json")]
+            +[REV/("2026-12-14-z5-148"+e) for e in (".py",".md",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6841,6 +6855,7 @@ def assessment():
     evidence += verify_four_paths()
     evidence += verify_strand_four()
     evidence += verify_seventh_sign()
+    evidence += verify_direct_fifteen()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(63,128),
                   "B5": Fraction(383,1024), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
