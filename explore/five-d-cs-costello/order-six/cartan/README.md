@@ -508,7 +508,9 @@ The resulting density still has both signs after six integrations.
 The [two motions of class 1095](repeat.md) give exact
 [angular averages and transfers](mass1095.md) on disks 1333 and 1783
 with [independent checks](../../../../notes/reviews/2026-12-13-repeat.md).
-The [full signed integral](signed64.md) is strictly below
+Their [full signed integrals](signed1095.md) are strictly below
+$-3141/10^{13}$ and $-2980/10^{13}$ respectively.
+The [full signed integral on disk 1153](signed64.md) is strictly below
 $-1942/10^{13}$ in the one-corner convention. The [angular checks](../../../../notes/reviews/2026-12-13-signed64.md)
 use the original eighteen lengths.
 There are 25 positive and 49 negative densities, 23 of both signs

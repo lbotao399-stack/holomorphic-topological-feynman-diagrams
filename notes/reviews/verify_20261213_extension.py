@@ -5673,6 +5673,18 @@ def verify_original_labels():
         ((b,"raw_seven"),(b,"edge_fields"),(REV,v),(REV,v+"-enumerate")) for e in (".md",".py",".json")]
 
 
+def verify_signed1095():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    a=read(b/"signed1095.json")
+    for d,hi,lo,n,r in [("1333",[3958,1417],[7265,1251],[161699,57487],3141),
+                        ("1783",[10039,1412],[11814,2617],[149725,58356],2980)]:
+        v=a[d]["bounds"]
+        require(a[d]["units"]=="1e-13" and [z["positive_upper"] for z in v]==hi
+                and [z["negative_magnitude_lower"] for z in v]==lo and [z["groups"] for z in v]==n
+                and sum(lo)-sum(hi)==a[d]["strict_margin"]==r,"Full strict signed integral on "+d)
+    return [b/("signed1095"+e) for e in (".md",".py",".json")]+[b/("trials1095"+e) for e in (".py",".cpp")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5927,6 +5939,7 @@ def assessment():
     evidence += verify_signed_orders()
     evidence += verify_order_four_jets()
     evidence += verify_original_labels()
+    evidence += verify_signed1095()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
