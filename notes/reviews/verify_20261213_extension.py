@@ -6786,6 +6786,24 @@ def verify_mixed_wheel():
     return [p/(n+e) for p,n in ((b,"mixed_wheel"),(REV,"2026-12-14-wheels")) for e in (".md",".json",".py")]
 
 
+def verify_puncture_quantum():
+    b=ROOT/"explore/twisted-holography-N4/symmetry"
+    n="2026-12-14-flux-quantum"
+    x,y,r=read(b/"quantum.json"),read(b/"fan.json"),read(REV/(n+".json"))
+    require(x["exterior"]==dict(first=8400,last=8400,total=16800,orders=100)
+            and x["simplex"]["nodes"]==84 and len(x["simplex"]["ordered"])==20
+            and x["simplex"]["total"]==r["values"][0]=="1/24" and r["normal_class"]=="1/12"
+            and [r["minors"],r["odd"],x["residues"]]==[47520,7920,455],"two-hit angular value")
+    require([t["trees"] for t in y]==[3,8,21] and [t["residue"] for t in y]==r["angular"][:3]
+            and len(r["angular"])==6 and all(Fraction(v)>0 for v in r["angular"])
+            and [len(a) for a in r["tilt_unit"]]==[3,5,7,9,11,13]
+            and all(sum(a)==0 and a[-1]==1 for a in r["tilt_unit"])
+            and all(sum(map(Fraction,t["spokes"]))==(t["genus"]+1)*Fraction(t["residue"]) for t in y),
+            "all-genus fan and closed normal values")
+    return ([b/("quantum"+e) for e in (".md",".json",".py")]+[b/"fan.json",b/"fan.py"]
+            +[REV/(n+e) for e in (".py",".md",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7113,9 +7131,10 @@ def assessment():
     evidence += verify_undeformed_face()
     evidence += verify_reflected()
     evidence += verify_mixed_wheel()
+    evidence += verify_puncture_quantum()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
-                  "B5": Fraction(1535,4096), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(1535,4096), "B6": Fraction(383,512), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
