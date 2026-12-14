@@ -65,6 +65,8 @@ Deleting two hubs gives ordinary multiple zeta values for every finite
 word on 30 cores. [Moving the three terminals](changing.md) reaches
 46, with an [independent calculation](../../../notes/reviews/2026-12-13-changing.md).
 [Seven ordered integrations](orders.md) bring the union to 53.
+[Signed alphabets](signed_orders.md) give five more nonplanar cores
+with alternating Euler sums of weight at most seven or nine.
 See the [independent order calculation](../../../notes/reviews/2026-12-13-orders.md).
 On the pentagonal prism, [two heavy faces](prism.md) and the
 [adjacent-square calculation](../../../notes/reviews/2026-12-13-prism.md)

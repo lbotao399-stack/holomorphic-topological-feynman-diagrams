@@ -5614,6 +5614,24 @@ def verify_one_matrix():
             for e in (".py",".md",".json")]
 
 
+def verify_signed_orders():
+    b=ROOT/"explore/circuit-general/source-support"
+    q=read(b/"signed_orders.json")
+    r=read(REV/"2026-12-13-signed-orders.json")
+    require([(u["case"],u["weight"],len(u["mixed"]),u["trees"]) for u in q]
+            ==[(4,7,2,225),(14,9,2,385),(15,9,3,400),(32,9,5,671),(42,9,4,605)],
+            "Six-loop Euler reductions and star weight bounds")
+    for u,v in zip(q,r,strict=True):
+        require((u["case"],u["weight"],u["trees"])==(v["case"],v["weight"],v["trees"])
+                and sum(t["compatible"] for t in u["steps"])==v["compatible"]
+                and sum(t["divisors"] for t in u["steps"])==v["divisors"]
+                and [[j,sum(x*8**k for k,x in enumerate(reversed(s))),
+                      sorted(c for w,c,h in u["steps"][j]["scales"] if w==s)]
+                      for j,s in u["mixed"]]==v["mixed"],"Two nonzero letters on one scale")
+    return [b/"orders.py"]+[p/(n+e) for p,n in
+        ((b,"signed_orders"),(REV,"2026-12-13-signed-orders")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5865,6 +5883,7 @@ def assessment():
     evidence += verify_complete_five_spokes()
     evidence += verify_dipole_111_112()
     evidence += verify_one_matrix()
+    evidence += verify_signed_orders()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

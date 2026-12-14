@@ -93,7 +93,7 @@ def divide(P, L, j, x):
     return [factors[name] for name in ids], nextL
 
 
-def scales(P, j, x, after):
+def scales(P, j, x, after, *, signed=False):
     def lead(f):
         return min((tuple(int(p[k]) for k in after), int(c)) for p, c in f.terms())
 
@@ -105,18 +105,24 @@ def scales(P, j, x, after):
             u, b = lead(f - a * x)
             v, c = lead(a)
             key = tuple(t - s for t, s in zip(u, v))
-            check(sum(key) == 1 and abs(b) == abs(c), "Leading ratio")
+            check(sum(key) == 1 and (abs(b) == abs(c) or (signed and abs(b) == 2 * abs(c))), "Leading ratio")
             counts[key][-b // c] += 1
     result = []
     for u, counts_here in sorted(counts.items()):
-        check(len(counts_here) == 1, "One nonzero letter per scale")
-        ((sign, n),) = counts_here.items()
+        if not signed:
+            check(len(counts_here) == 1, "One nonzero letter per scale")
+        else:
+            check(
+                any(set(counts_here) <= group for group in ({-1, 1}, {-1, -2}, {1, 2})),
+                "Two-point alphabet",
+            )
         # The very last time is the fixed positive projective scale.
         correction = sum(
             (Fraction(c, 8 ** (k + 1)) for k, c in enumerate(u[:-1])), Fraction(0)
         )
         check(abs(correction) < Fraction(1, 2), "Contour phase")
-        result.append([u, sign, n])
+        for sign, n in sorted(counts_here.items()):
+            result.append([u, sign, n])
     return result
 
 
@@ -163,7 +169,7 @@ def star(U, edges, order, X):
     )
 
 
-def certificate(i, order):
+def certificate(i, order, *, signed=False):
     row = ROWS[i]
     edges = row["dual"]["edges"] if i in DUAL else row["edges"]
     n = len(edges)
@@ -182,7 +188,7 @@ def certificate(i, order):
     P, L = [U], set()
     steps = []
     for t, j in enumerate(order[:-1]):
-        roots = scales(P, j, X[j], order[t + 1 :])
+        roots = scales(P, j, X[j], order[t + 1 :], signed=signed)
         steps.append(
             dict(
                 edge=j,
