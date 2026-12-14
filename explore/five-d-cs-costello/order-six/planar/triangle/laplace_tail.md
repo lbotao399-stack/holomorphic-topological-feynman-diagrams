@@ -16,8 +16,10 @@ $$
 Thus $N=29$ suffices at order six for absolute error below $10^{-6}$
 in the integrated mean, before division by $46080$. This is an
 analytic error estimate. Computing the finite remainder directly at
-that cutoff would still be prohibitive. The exponent $5/2$ is optimal
-already at order two.
+that cutoff would still be prohibitive. The [leading constant](leading_tail.md)
+exists and is strictly positive at every even order. The
+[Dirichlet moment bound](gamma_rows.md) provides a complementary
+estimate on individual multiplicities.
 
 ## Absolute variation without counting nonlinear roots
 

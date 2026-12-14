@@ -4664,6 +4664,20 @@ def verify_zigzag_first():
             ("first.md","first.py","split.py","rank.py","rank.json")]+[REV/("2026-12-13-z5-first"+e) for e in (".md",".py",".json")]
 
 
+def verify_leading():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x,y=read(b/"leading_tail.json"),read(b/"gamma_rows.json")
+    require(x["pair_coefficient"]=="8/25" and len(x["nested"])==8
+            and sum(t["systems"] for t in x["nested"])==144
+            and all(Fraction(t["minimum"])>0 for t in x["nested"])
+            and all(len(t["radii"])==3*t["interior"] and Fraction(t["volume"])==
+                    5*3**9*2**(t["interior"]//2+1)*Fraction(t["lower"]) for t in x["boxes"])
+            and x["boxes"][2]["interior"]==6 and Fraction(x["boxes"][2]["lower"])>Fraction(1,10**56)
+            and [t["distinct_terms"] for t in y]==[1,81,157746]
+            and y[-1]["upper_ceil_1e12"]==12376164672094051190,"Positive leading absolute tail and inverse determinant moments")
+    return [b/(n+ext) for n in ("leading_tail","gamma_rows") for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4860,6 +4874,7 @@ def assessment():
     evidence += verify_classical_defect()
     evidence += verify_laplace_tail()
     evidence += verify_zigzag_first()
+    evidence += verify_leading()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
