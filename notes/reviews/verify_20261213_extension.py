@@ -6098,6 +6098,29 @@ def verify_curve_h():
         REV/("2026-12-14-curve-chain"+e) for e in (".md",".py",".json")]
 
 
+def verify_units_146_151():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    a=read(REV/"2026-12-13-z5-extension.json")
+    d=read(b/"direct_means.json")
+    x=read(b/"dipole_words.json")
+    require(len(d)==10 and a["quintics"]==[[w["index"],11,21] for w in d]
+            and all(w["ranks"]==[4,11,21,10] for w in d)
+            and x["bound"]==100 and x["pairs"][1]["first_loss"]==[3],
+            "Direct scalar tilts and ordered reading rank")
+    for i,j,f,p in ((146,31,2406,19),(151,30,2344,113)):
+        t=read(b/("current_%s.json"%i))
+        u=read(b/("unit_%s.json"%i))
+        q=next(w for w in a["graphs"] if w["index"]==i)
+        require(len(t["currents"])==16 and t["checks"]["signs"].count(1)==j
+                and u["forest"]["forests"]==f and u["forest"]["slot"]=="11"
+                and u["rank"]["degree"]==10 and u["rank"]["real"]==q["rank"]["real"]==4
+                and q["rank"]["prime"]==p and [p,[10]] in u["rank"]["profiles"]
+                and q["first"]["chart"]["solves"]==10400,"Two independent first and square tests")
+    return [b/n for n in ("current_146.json","current_151.json","z5_more.py","z5_one_unit.py")]+[
+        b/(n+e) for n in ("unit_146","unit_151") for e in (".md",".json")]+[
+        a/(n+e) for a,n in ((b,"direct_means"),(b,"dipole_words"),(REV,"2026-12-13-z5-extension")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6379,6 +6402,7 @@ def assessment():
     evidence += verify_open_spectrum()
     evidence += verify_ward_heat()
     evidence += verify_curve_h()
+    evidence += verify_units_146_151()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
