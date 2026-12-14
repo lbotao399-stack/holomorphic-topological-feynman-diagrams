@@ -266,6 +266,9 @@ lift of $B$ is injective on this infinite-dimensional space.
 [Independent calculation and the noncentral test](../../../notes/reviews/2026-12-13-flux-extension.md)
 
 
+For the consequences on physical currents see the
+[commuting action and extracted states](current-extension.md).
+
 ## Exact replay
 
 Run `python3 -B extension.py | cmp - extension.json` in this directory.

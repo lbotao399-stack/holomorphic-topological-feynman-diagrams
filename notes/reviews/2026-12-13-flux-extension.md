@@ -114,3 +114,60 @@ a claim about the full quantum bracket.
 ~~~sh
 python3 -B 2026-12-13-flux-extension.py | cmp - 2026-12-13-flux-extension.json
 ~~~
+
+## The physical commuting currents
+
+I also checked the [quadratic current comparison](../../explore/twisted-holography-N4/symmetry/current-extension.md).
+For cyclic $i,j,k$, write
+$\partial_{\theta_i} C=\gamma^i-\theta_j\beta_k+
+\theta_k\beta_j+\theta_j\theta_k b'$.
+With $\theta$ on the left, taking the coefficient of
+$\theta_j\theta_k$ in half its trace square gives
+$\operatorname{Tr}(\gamma^i b'+\beta_k\beta_j)$.
+The inverse pairing and the metric cancel its physical normalization
+and give the odd derivation $h\partial_{\theta_i}$ on $C$.
+On $\gamma^j b'+\beta_k\beta_i$ the two variations
+$h\beta_k b'$ and $-h\beta_k b'$ cancel for $j\ne i$ in that
+cyclic order. The other cyclic choice reverses both, and
+the self-variation vanishes. Moving the odd derivation past $d$
+gives the sign of $-d(h\partial_{y_i}G_p)$.
+
+Here is a direct check that the symbol ambiguity cannot remove
+the obstruction even if unrestricted Schouten cycles are allowed.
+High closed polynomial forms are detected by replacing the
+single trace by a central superfield and polarizing its factors.
+An arbitrary coefficient times coordinate differentials has
+exterior derivative equal to a product of exact one-forms.
+The Euler contraction therefore gives the claimed span.
+For a difference of symbols, test first one homogeneous degree
+in $(w,v)$, since the output degrees on these forms are distinct.
+Moving the inner $Y_i=dz_i$ through $I_A$ in $d I_A d$ leaves
+the term with both $Y$ factors uncontracted equal to zero
+by $d^2=0$, at order two in the base derivatives.
+The other coefficients at this order are
+$Y_j[I_A,Y_i]$ with the ordinary graded signs and the base
+derivatives $\partial_j\partial_i$. Normal ordering separates
+the left multiplier $Y_j$ from the term with $i,j$ exchanged.
+One may choose $Y_j$ even and $j\ne i$ in every case.
+The divergence term only differentiates the input once in
+the base, so all these commutators must vanish.
+Testing arbitrarily high degrees suffices, as repeated
+commutators with a free commuting coordinate strip its
+differential orders, then multiplication by large powers of
+that coordinate is injective. Thus every positive-degree
+symbol is fixed, and the degree-zero ambiguity is constant
+by the flux differential. The earlier non-splitting calculation
+applies unchanged, with the two signs of the physical regular
+symbols canceling.
+
+Finally, with the factorial pairing the two contributions to
+the divergence of the displayed projective generator are
+$-2\theta_i$ and $2\theta_i$. Its action on the chiral sector
+gives the numerator of (7). The normal one-fermion pairing
+at degree $p-1$ requires the extra divisor $p+1$.
+On $y_2^p$ the requested coefficient $p/(p+1)$ cannot agree
+with any polynomial in $p$ on the entire sequence of lengths.
+This separate test concerns the extracted states. It requires
+no change in the generating-form argument.
+I replayed all 36 matrix tests and 846 chiral tests against
+the [recorded result](../../explore/twisted-holography-N4/symmetry/current-extension.json).

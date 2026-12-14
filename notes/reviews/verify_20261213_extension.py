@@ -5837,6 +5837,14 @@ def verify_regular_flux_extension():
                               for e in (".md",".py",".json")]
 
 
+def verify_commuting_currents():
+    b=ROOT/"explore/twisted-holography-N4/symmetry"
+    x=read(b/"current-extension.json")
+    require(x==dict(matrix_momentum=36,chiral=846),
+            "Commuting current action on generating forms and factorial states")
+    return [b/("current-extension"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6101,6 +6109,7 @@ def assessment():
     evidence += verify_path_taylor()
     evidence += verify_nonincident_triangles()
     evidence += verify_regular_flux_extension()
+    evidence += verify_commuting_currents()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(93,256), "B6": Fraction(95,128), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
