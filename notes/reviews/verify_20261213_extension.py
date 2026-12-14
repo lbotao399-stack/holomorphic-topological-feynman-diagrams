@@ -6556,6 +6556,23 @@ def verify_strand_paths():
     return [b/n for n in ("strand_paths.hpp","strand_paths.py","strand_paths.md","strand_paths.json","sweep.cpp")]
 
 
+def verify_all_heat_orders():
+    b=ROOT/"explore/twistor-type-i/twistor/heat"
+    names=("all_orders","all_uv","higher_sphere")
+    tests=("2026-12-14-forward-all","2026-12-14-higher-sphere")
+    x,y,z=[read(b/(n+".json")) for n in names]
+    f,g=[read(REV/(n+".json")) for n in tests]
+    require(x["types"]==22 and x["counts"]==dict(all=1333386,tadpole=650293,no_active=122604,leading_transport=2649)
+            and len(x["possible"])==10 and [v["derivative"] for v in y]==[1,2,3,7,16,32]
+            and y[0]["coefficient_times_pi_cubed"]=="-61/5184","topology count and ordered derivative bounds")
+    require(z["multiplicities"]==[0,1] and z["signed_terms"]==[[2,-2],[1,4]] and len(z["gauge"])==11
+            and g["ranks"]["diagonal"]==[15,16] and g["linear_tests"]==32
+            and [f[k] for k in ("curvature","homotopy","gaussian")]==[24,1760,343]
+            and f["marked"]["orientation"]==-1 and f["marked"]["cube"]=="2",
+            "curvature, shell coefficients and independent five-vector test")
+    return [b/"README.md"]+[q/(n+e) for q,lst in ((b,names),(REV,tests)) for n in lst for e in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6866,9 +6883,10 @@ def assessment():
     evidence += verify_seventh_sign()
     evidence += verify_direct_fifteen()
     evidence += verify_strand_paths()
+    evidence += verify_all_heat_orders()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(63,128),
-                  "B5": Fraction(383,1024), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(767,2048), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

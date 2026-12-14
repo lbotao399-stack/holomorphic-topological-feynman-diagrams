@@ -87,6 +87,15 @@ arbitrary external scalar fields. The independent
 [four-label check](../../../../notes/reviews/2026-12-14-degree-one.md)
 also tests the five-label constraint.
 
+The [all-degree forward construction](all_orders.md) now gives
+regular local data at every topology degree with the same
+compactification and fixed reference. The [shell estimate](all_uv.md)
+controls all partial collisions and gives an effective rule for
+each mark. The [five-vector identity](higher_sphere.md)
+closes the holomorphic equation at every remaining degree.
+See the [independent analytic checks](../../../../notes/reviews/2026-12-14-forward-all.md)
+and [second polynomial test](../../../../notes/reviews/2026-12-14-higher-sphere.md).
+
 ## Space, charges and domain
 
 Let
