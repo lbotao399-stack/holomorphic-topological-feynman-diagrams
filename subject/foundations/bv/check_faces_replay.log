@@ -1,0 +1,10 @@
+check_faces.py  (exact limits in Q(d))
+(H,T)=(1,0): saturated faces ok 21 (sigma +6/-15), zero 4, sign-mismatch 0, FAIL 0; components 72; non-saturated faces -> 0: 0/0; disconnected/non-induced -> 0: 10/10
+(H,T)=(2,0): saturated faces ok 30 (sigma +26/-4), zero 56, sign-mismatch 0, FAIL 0; components 1043; non-saturated faces -> 0: 78/78; disconnected/non-induced -> 0: 53/53
+(H,T)=(3,0): saturated faces ok 35 (sigma +24/-11), zero 75, sign-mismatch 0, FAIL 0; components 6151; non-saturated faces -> 0: 406/406; disconnected/non-induced -> 0: 60/60
+(H,T)=(0,1): saturated faces ok 10 (sigma +5/-5), zero 6, sign-mismatch 0, FAIL 0; components 54; non-saturated faces -> 0: 0/0; disconnected/non-induced -> 0: 9/9; U_G = d^l U_A U_{G/A} + O(d^{l+1}): 16/16
+(H,T)=(1,1): saturated faces ok 18 (sigma +18/-0), zero 44, sign-mismatch 0, FAIL 0; components 988; non-saturated faces -> 0: 78/78; disconnected/non-induced -> 0: 48/48; U_G = d^l U_A U_{G/A} + O(d^{l+1}): 140/140
+(H,T)=(2,1): saturated faces ok 21 (sigma +12/-9), zero 59, sign-mismatch 0, FAIL 0; components 5893; non-saturated faces -> 0: 370/370; disconnected/non-induced -> 0: 48/48; U_G = d^l U_A U_{G/A} + O(d^{l+1}): 450/450
+total: saturated ok 135, sign-mismatch 0, FAIL 0, zero 244; non-saturated -> 0 932/932; bad subsets -> 0 228/228
+runtime 48.3 s
+GUARD: exit 0, peak rss 94 MB, wall 48.9 s

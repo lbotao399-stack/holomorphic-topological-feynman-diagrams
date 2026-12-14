@@ -1,0 +1,92 @@
+check_quadratic.py  (exact kernels: htk.kernel_exact; sum over saturated faces)
+(H,T)=(1,0) n=0: graphs 2, evaluations 4, identity holds 4/4, nontrivial (>=2 nonzero faces) 4, skipped 0; faces 8, nonzero 8 (Q_aQ_b-type 6, QME-type 2); non-admissible pieces 0 (Omega=0: 0); 0.0 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 0/0 [0], no_piV 4/4 [0], no_chi 0/0 [4], no_orient 0/0 [0], flip_one 4/4 [0]
+(H,T)=(1,0) n=1: graphs 4, evaluations 8, identity holds 8/8, nontrivial (>=2 nonzero faces) 7, skipped 0; faces 18, nonzero 15 (Q_aQ_b-type 10, QME-type 5); non-admissible pieces 0 (Omega=0: 0); 0.0 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 0/0 [0], no_piV 4/4 [0], no_chi 3/3 [4], no_orient 5/5 [0], flip_one 7/7 [0]
+(H,T)=(1,0) n=2: graphs 7, evaluations 14, identity holds 14/14, nontrivial (>=2 nonzero faces) 13, skipped 0; faces 32, nonzero 30 (Q_aQ_b-type 21, QME-type 9); non-admissible pieces 0 (Omega=0: 0); 0.0 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 0/0 [0], no_piV 10/10 [0], no_chi 6/6 [1], no_orient 4/4 [4], flip_one 13/13 [0]
+(H,T)=(1,0) n=3: graphs 10, evaluations 20, identity holds 20/20, nontrivial (>=2 nonzero faces) 19, skipped 0; faces 48, nonzero 44 (Q_aQ_b-type 29, QME-type 15); non-admissible pieces 0 (Omega=0: 0); 0.1 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 0/0 [0], no_piV 14/14 [0], no_chi 7/7 [2], no_orient 15/15 [0], flip_one 19/19 [0]
+(H,T)=(2,0) n=0: graphs 2, evaluations 4, identity holds 4/4, nontrivial (>=2 nonzero faces) 4, skipped 0; faces 8, nonzero 8 (Q_aQ_b-type 6, QME-type 2); non-admissible pieces 0 (Omega=0: 0); 0.0 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 4/4 [0], no_piV 0/0 [0], no_chi 0/0 [0], no_orient 0/0 [0], flip_one 4/4 [0]
+(H,T)=(2,0) n=1: graphs 4, evaluations 8, identity holds 8/8, nontrivial (>=2 nonzero faces) 7, skipped 0; faces 38, nonzero 18 (Q_aQ_b-type 11, QME-type 7); non-admissible pieces 18 (Omega=0: 18); 0.0 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 7/7 [0], no_piV 0/0 [0], no_chi 0/0 [0], no_orient 0/0 [0], flip_one 7/7 [0]
+(H,T)=(2,0) n=2: graphs 15, evaluations 30, identity holds 30/30, nontrivial (>=2 nonzero faces) 29, skipped 0; faces 242, nonzero 86 (Q_aQ_b-type 45, QME-type 41); non-admissible pieces 154 (Omega=0: 154); 0.5 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 6/6 [4], no_epsD1 29/29 [0], no_piV 0/0 [0], no_chi 0/0 [0], no_orient 0/0 [0], flip_one 29/29 [0]
+  skipped (2, 0) 3 [(2, 3), (1, 4), (5, 3), (3, 1), (2, 0), (5, 0), (1, 0), (1, 2)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(2, 3), (1, 4), (5, 3), (3, 1), (2, 0), (5, 0), (1, 0), (1, 2)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(0, 4), (0, 1), (0, 2), (3, 5), (1, 3), (5, 1), (3, 0), (2, 5)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(0, 4), (0, 1), (0, 2), (3, 5), (1, 3), (5, 1), (3, 0), (2, 5)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(1, 0), (1, 3), (3, 0), (4, 3), (3, 5), (4, 0), (2, 1), (4, 2)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(1, 0), (1, 3), (3, 0), (4, 3), (3, 5), (4, 0), (2, 1), (4, 2)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(4, 2), (3, 0), (4, 3), (1, 0), (1, 2), (5, 4), (1, 3), (0, 2)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(4, 2), (3, 0), (4, 3), (1, 0), (1, 2), (5, 4), (1, 3), (0, 2)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(0, 1), (5, 0), (3, 4), (0, 3), (2, 4), (4, 1), (1, 3), (5, 2)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(0, 1), (5, 0), (3, 4), (0, 3), (2, 4), (4, 1), (1, 3), (5, 2)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(2, 5), (4, 0), (0, 5), (3, 4), (0, 3), (5, 1), (3, 2), (4, 2)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(2, 5), (4, 0), (0, 5), (3, 4), (0, 3), (5, 1), (3, 2), (4, 2)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(5, 2), (1, 0), (4, 2), (3, 2), (0, 5), (0, 4), (1, 4), (1, 3)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(5, 2), (1, 0), (4, 2), (3, 2), (0, 5), (0, 4), (1, 4), (1, 3)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(0, 5), (5, 4), (3, 1), (3, 0), (2, 3), (2, 0), (1, 5), (2, 4)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(0, 5), (5, 4), (3, 1), (3, 0), (2, 3), (2, 0), (1, 5), (2, 4)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(5, 1), (2, 1), (3, 5), (2, 3), (2, 0), (4, 3), (0, 5), (1, 0)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(5, 1), (2, 1), (3, 5), (2, 3), (2, 0), (4, 3), (0, 5), (1, 0)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(2, 5), (2, 4), (3, 5), (5, 4), (4, 0), (1, 3), (2, 0), (1, 0)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(2, 5), (2, 4), (3, 5), (5, 4), (4, 0), (1, 3), (2, 0), (1, 0)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(0, 5), (3, 0), (0, 1), (3, 5), (4, 5), (2, 5), (3, 1), (4, 1)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(0, 5), (3, 0), (0, 1), (3, 5), (4, 5), (2, 5), (3, 1), (4, 1)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(2, 5), (1, 0), (3, 4), (1, 4), (1, 5), (0, 3), (2, 0), (3, 5)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(2, 5), (1, 0), (3, 4), (1, 4), (1, 5), (0, 3), (2, 0), (3, 5)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(1, 3), (1, 4), (0, 4), (5, 0), (0, 3), (2, 0), (2, 1), (2, 4)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(1, 3), (1, 4), (0, 4), (5, 0), (0, 3), (2, 0), (2, 1), (2, 4)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(2, 4), (2, 1), (4, 3), (2, 5), (4, 1), (0, 3), (3, 1), (3, 5)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(2, 4), (2, 1), (4, 3), (2, 5), (4, 1), (0, 3), (3, 1), (3, 5)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(4, 2), (3, 5), (2, 5), (0, 3), (3, 4), (1, 3), (5, 1), (1, 4)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(4, 2), (3, 5), (2, 5), (0, 3), (3, 4), (1, 3), (5, 1), (1, 4)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(3, 1), (2, 5), (5, 4), (4, 1), (5, 3), (2, 3), (2, 0), (2, 4)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(3, 1), (2, 5), (5, 4), (4, 1), (5, 3), (2, 3), (2, 0), (2, 4)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(1, 3), (1, 5), (0, 1), (0, 4), (3, 2), (5, 4), (4, 3), (2, 0)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(1, 3), (1, 5), (0, 1), (0, 4), (3, 2), (5, 4), (4, 3), (2, 0)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(0, 3), (0, 5), (1, 3), (4, 0), (3, 2), (1, 4), (4, 5), (5, 1)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(0, 3), (0, 5), (1, 3), (4, 0), (3, 2), (1, 4), (4, 5), (5, 1)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(1, 0), (2, 5), (5, 3), (1, 5), (4, 2), (0, 4), (2, 1), (4, 3)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(1, 0), (2, 5), (5, 3), (1, 5), (4, 2), (0, 4), (2, 1), (4, 3)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(0, 2), (3, 1), (5, 1), (1, 0), (5, 3), (2, 3), (4, 5), (5, 0)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(0, 2), (3, 1), (5, 1), (1, 0), (5, 3), (2, 3), (4, 5), (5, 0)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(2, 5), (0, 1), (2, 3), (2, 1), (3, 4), (5, 4), (3, 5), (4, 0)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(2, 5), (0, 1), (2, 3), (2, 1), (3, 4), (5, 4), (3, 5), (4, 0)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(2, 1), (5, 0), (4, 0), (3, 0), (1, 0), (5, 1), (5, 2), (3, 2)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(2, 1), (5, 0), (4, 0), (3, 0), (1, 0), (5, 1), (5, 2), (3, 2)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(3, 0), (0, 1), (3, 4), (5, 0), (5, 1), (2, 1), (4, 5), (2, 4)] NotSeriesParallel no series or parallel move available
+  skipped (2, 0) 3 [(3, 0), (0, 1), (3, 4), (5, 0), (5, 1), (2, 1), (4, 5), (2, 4)] NotSeriesParallel no series or parallel move available
+(H,T)=(2,0) n=3: graphs 77, evaluations 108, identity holds 108/108, nontrivial (>=2 nonzero faces) 106, skipped 46; faces 1320, nonzero 322 (Q_aQ_b-type 154, QME-type 168); non-admissible pieces 1102 (Omega=0: 1102); 16.1 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 103/103 [2], no_piV 0/0 [0], no_chi 0/0 [0], no_orient 0/0 [0], flip_one 106/106 [0]
+(H,T)=(3,0) n=0: graphs 2, evaluations 4, identity holds 4/4, nontrivial (>=2 nonzero faces) 4, skipped 0; faces 8, nonzero 8 (Q_aQ_b-type 6, QME-type 2); non-admissible pieces 0 (Omega=0: 0); 0.0 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 0/0 [0], no_piV 2/2 [0], no_chi 2/2 [0], no_orient 0/0 [0], flip_one 4/4 [0]
+(H,T)=(3,0) n=1: graphs 5, evaluations 10, identity holds 10/10, nontrivial (>=2 nonzero faces) 10, skipped 0; faces 58, nonzero 26 (Q_aQ_b-type 14, QME-type 12); non-admissible pieces 32 (Omega=0: 32); 0.1 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 0/0 [0], no_piV 6/6 [0], no_chi 4/4 [2], no_orient 8/8 [0], flip_one 10/10 [0]
+(H,T)=(3,0) n=2: graphs 43, evaluations 86, identity holds 86/86, nontrivial (>=2 nonzero faces) 85, skipped 0; faces 856, nonzero 254 (Q_aQ_b-type 117, QME-type 137); non-admissible pieces 600 (Omega=0: 600); 92.6 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 16/16 [6], no_epsD1 0/0 [0], no_piV 60/60 [8], no_chi 46/46 [9], no_orient 16/16 [6], flip_one 85/85 [0]
+(H,T)=(0,1) n=0: graphs 2, evaluations 4, identity holds 4/4, nontrivial (>=2 nonzero faces) 4, skipped 0; faces 8, nonzero 8 (Q_aQ_b-type 6, QME-type 2); non-admissible pieces 0 (Omega=0: 0); 0.0 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 0/0 [0], no_piV 2/2 [0], no_chi 2/2 [2], no_orient 0/0 [0], flip_one 4/4 [0]
+(H,T)=(0,1) n=2: graphs 7, evaluations 14, identity holds 14/14, nontrivial (>=2 nonzero faces) 10, skipped 0; faces 32, nonzero 20 (Q_aQ_b-type 14, QME-type 6); non-admissible pieces 0 (Omega=0: 0); 0.0 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 0/0 [0], no_piV 8/8 [0], no_chi 4/4 [4], no_orient 0/0 [0], flip_one 10/10 [0]
+(H,T)=(0,1) n=4: graphs 14, evaluations 28, identity holds 28/28, nontrivial (>=2 nonzero faces) 20, skipped 0; faces 68, nonzero 40 (Q_aQ_b-type 28, QME-type 12); non-admissible pieces 0 (Omega=0: 0); 1.2 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 0/0 [0], no_piV 14/14 [0], no_chi 6/6 [2], no_orient 0/0 [0], flip_one 20/20 [0]
+(H,T)=(1,1) n=0: graphs 2, evaluations 4, identity holds 4/4, nontrivial (>=2 nonzero faces) 3, skipped 0; faces 8, nonzero 6 (Q_aQ_b-type 4, QME-type 2); non-admissible pieces 0 (Omega=0: 0); 0.0 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 3/3 [0], no_piV 0/0 [0], no_chi 0/0 [0], no_orient 0/0 [0], flip_one 3/3 [0]
+(H,T)=(1,1) n=2: graphs 15, evaluations 30, identity holds 30/30, nontrivial (>=2 nonzero faces) 24, skipped 0; faces 242, nonzero 70 (Q_aQ_b-type 34, QME-type 36); non-admissible pieces 154 (Omega=0: 154); 0.3 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 24/24 [0], no_piV 0/0 [0], no_chi 0/0 [0], no_orient 0/0 [0], flip_one 24/24 [0]
+(H,T)=(2,1) n=0: graphs 2, evaluations 4, identity holds 4/4, nontrivial (>=2 nonzero faces) 4, skipped 0; faces 8, nonzero 8 (Q_aQ_b-type 6, QME-type 2); non-admissible pieces 0 (Omega=0: 0); 0.0 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 0/0 [0], no_piV 2/2 [0], no_chi 2/2 [0], no_orient 0/0 [0], flip_one 4/4 [0]
+(H,T)=(2,1) n=2: graphs 43, evaluations 86, identity holds 86/86, nontrivial (>=2 nonzero faces) 75, skipped 0; faces 856, nonzero 213 (Q_aQ_b-type 96, QME-type 117); non-admissible pieces 600 (Omega=0: 600); 5.1 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 0/0 [0], no_piV 64/64 [4], no_chi 31/31 [25], no_orient 0/0 [0], flip_one 75/75 [0]
+(H,T)=(0,2) n=0: graphs 2, evaluations 4, identity holds 4/4, nontrivial (>=2 nonzero faces) 4, skipped 0; faces 8, nonzero 8 (Q_aQ_b-type 6, QME-type 2); non-admissible pieces 0 (Omega=0: 0); 0.0 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 4/4 [0], no_piV 0/0 [0], no_chi 0/0 [0], no_orient 0/0 [0], flip_one 4/4 [0]
+(H,T)=(1,2) n=0: graphs 2, evaluations 4, identity holds 4/4, nontrivial (>=2 nonzero faces) 3, skipped 0; faces 8, nonzero 6 (Q_aQ_b-type 4, QME-type 2); non-admissible pieces 0 (Omega=0: 0); 0.0 s
+      negative controls, fail / proper subset of nonzero faces flipped [global sign flips]: no_binomH 0/0 [0], no_epsD1 0/0 [0], no_piV 3/3 [0], no_chi 0/0 [1], no_orient 0/0 [0], flip_one 3/3 [0]
+total: graphs 260, evaluations 474, identity holds 474/474, nontrivial 435, skipped 46, faces 3874 (nonzero 1198)
+negative controls total, fail / proper subset flipped [global sign flips]: no_binomH 22/22 [10], no_epsD1 174/174 [2], no_piV 193/193 [12], no_chi 113/113 [56], no_orient 48/48 [10], flip_one 435/435 [0]
+a structural variant that flips a proper subset S of the nonzero faces passes iff sum_{A in S} s_A F_A = 0 (sub-cancellation); flip_one flips exactly one nonzero face
+kernel calls cached 2619; runtime 116.2 s
+GUARD: exit 0, peak rss 222 MB, wall 117.3 s

@@ -1,0 +1,11 @@
+eps_ijk Zb^i dZb^j dZb^k = 2 sum_i (-1)^{i-1} Zb^i dZb_hat_i: True ; d^3Z d^3Zb = -8*I d^6x, d^3Zb d^3Z = 8*I d^6x (complex orientation)
+Fernandez (25)-(26): P = (2pi)^-2 eps Zb dZb dZb/|Z|^6 = (pi/4) x Wang Def 2 (d=3); (1/2 pi i) dbar P = -1 delta^(3) with int d^3Z delta^(3) = 1 (printed -1): True
+Bittleston (5.9): dbar P = -1 (2 pi i) deltabar with int d^3Z ^ deltabar = 1, 1 (2 pi i) deltabar with int deltabar ^ d^3Z = 1 (printed +1)
+Bittleston (5.7)-(5.8): eps Zb dZb dZb/(4 pi^2 |Z|^6) = (8 pi^2)^-1 dbar^dagger(d^3Zb/|Z|^4) with dbar^dagger = -2 sum d_Z iota_dZb: True
+semi-chiral (17): dbar P = -(1/4) delta d^2xb; with delta4 normalized by int delta4 d^2xb ^ d^2x = 1 (d^2xb d^2x = 4 d^4x): dbar P = -1 d^2xb delta4 (printed +1; +1 for the opposite orientation)
+Bittleston: mu^2 = -1/(480*pi**2); -384 mu^2 = 4/(5*pi**2) (6.12): True; 2(a+g) + 6/(5pi^2) = 14/(5*pi**2) (6.26): True; mu1^2 = 3mu^2/2: -384 mu1^2 = 6/(5*pi**2), alpha = gamma = 2/(5*pi**2), beta = delta = 7/(5*pi**2) (6.28)-(6.30): True; alpha, beta agree with B30, B31 [lit_bitt]
+CP 2201 (9.0.10): inserting z_{n+1} between z_n and z_1 multiplies 1/(z12..zn1) by z_{n1}/(z_{n,n+1} z_{n+1,1}), n = 3,4,5: True ; (10.0.10)-(10.0.11): sum_cyc (z-z1) z23 = 0 and sum_cyc (z-z1)^3 z23^3 = -3 z12 z13 z23 prod (z-zi): True
+CP 2204 (22): h/((2 pi i)^2 24) = -h/(96 pi^2): True
+checks: eps=2omega=True kP=True F7=True B22 bar-first=True (5.7)=True 2306(17)=True B38=True B39=True B41=True 2201(9.0.10)=True 2201(10.0.10)=True 2204(22)=True
+RESULT Fernandez (25)-(26), Bittleston (5.7)-(5.9) [deltabar ordered before d^3Z], (6.12), (6.26), (6.28)-(6.30) arithmetic, semi-chiral (17) [orientation opposite to complex], CP 2201 (9.0.10), (10.0.10)-(10.0.11), CP 2204 (22): PASS
+GUARD: exit 0, peak rss 7 MB, wall 0.5 s

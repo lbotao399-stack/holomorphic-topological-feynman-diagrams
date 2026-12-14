@@ -1,0 +1,100 @@
+% Blocks for the foundations text (Section Quantization); macros of axiomatic.sty / preamble.tex.
+% Replaces the imported Axiom ax:linf for T in {0,1}; source: subject/foundations/bv/BV.md.
+
+\begin{definition}[Composite graph, saturated face, composition]\label{def:bv-composite}
+$G$ connected, rooted, $D\ell(S)\le|S|-1$ for $\varnothing\ne S\subsetneq I$; vertices in label order, edges in $G$ order:
+\begin{equation}\label{eq:bv-composite}
+\begin{gathered}
+N=Dn+2,\qquad |V|=(D-1)n+3,\\
+\mathcal A(G)=\big\{A\subsetneq I:\ A\ne\varnothing\ \text{connected, vertex-induced},\ |A|=D\ell(A)+1\big\},\\
+G_A=(V_A,A),\ \ r_A=\max V_A;\qquad G/A=\big((V\setminus V_A)\cup\{r_A\},\,I\setminus A\big),\ \ V_A\mapsto r_A,\\
+\lambda^A_v=\lambda_v-\sum_{f\notin A}B_{fv}\,y^{G/A}_f\ \ (v\in V_A\setminus r_A),\qquad \lambda^{G/A}_{r_A}=\sum_{v\in V_A}\lambda_v,\\
+\mathcal K_{G/A}[\mathcal K_A](\lambda;m)=\int_{\R P^{|I\setminus A|-1}_{>0}}\prod_{f\notin A,\,i}(y^i_f)^{m_{f,i}}\,\mathcal K_A(\lambda^A;m_A)\,\Omega_{G/A},\\
+\varepsilon_A=\operatorname{sgn}(A,I\setminus A),\qquad \pi_V=\operatorname{sgn}\big(V_A\setminus r_A,\,(V\setminus V_A\cup r_A)\setminus v_*\big),\\
+\chi_X=\operatorname{sgn}\det B_X^{\mathsf T}\ \ (n(X)=0),\qquad \chi_X=1\ \ (n(X)\ge1).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Graph-level quadratic identity]\label{thm:bv}
+$T\in\{0,1\}$, $H\ge0$, $\kappa=0$, $G$ as in \eqref{eq:bv-composite}, all $\lambda$, $m$:
+\begin{equation}\label{eq:bv}
+\rbox{\sum_{A\in\mathcal A(G)}\varepsilon_A^{D+1}\,\pi_V^{D}\,(\chi_A\chi_{G/A})^D\,(-1)^{\binom H2\ell(A)(n-\ell(A))}\;\mathcal K_{G/A}[\mathcal K_A]=0}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Closed basic form}
+$y=y_\tau+C^{\mathsf T}J$, $y_\tau$ constant, $J=-M^{-1}Cty_\tau$, $dM=C\,dt\,C^{\mathsf T}$; $\rho_n$: Euler form of $E_t=\operatorname{im}(t^{1/2}C^{\mathsf T})$:
+\begin{gather*}
+dJ^i=-M^{-1}C\,dt\,y^i=-M^{-1}\psi^i,\qquad U^{-H}\prod_{i,r}\psi^i_r=(-1)^{nH}\bigwedge_{i,r}dJ^i_r,\qquad dy^i_e=\sum_rC_{re}\,dJ^i_r,\\
+\iota_E\psi^i_r=\sum_eC_{re}t_ey^i_e=0,\qquad \iota_EdM=M\ \Rightarrow\ \iota_EA=0,\qquad d\rho_n=0,\\
+\iota_E\Omega_G=0,\qquad L_E\Omega_G=0,\qquad d\big(e^{-\sum_ey_e\cdot z_e}\,\Omega_G\big)=0 .
+\end{gather*}
+\step{2}{Compactification and Stokes}
+$P_G$: permutohedral compactification of $\R P^{N-1}_{>0}$; sector coordinates $x$ of \eqref{eq:sector}, $u=\sqrt x$:
+\begin{gather*}
+G=\Gamma_{\rm out}\circ_v\Gamma_{\rm in}:\ \ \ell(S)\le\ell(S\cap I_{\rm in})+\ell_{\Gamma_{\rm out}}(S\setminus I_{\rm in})\ \Rightarrow\ D\ell(S)\le|S|-1,\\
+F_A\cong P_A\times P_{I\setminus A},\qquad y,\,J\in\Q[x]/\tilde U,\ \ \tilde U(0)=1,\qquad \Pi=t^{1/2}C^{\mathsf T}M^{-1}Ct^{1/2}\in C^\infty(u),\\
+t_A=d\,s_A:\ \ \iota_E\textstyle\bigwedge_edt_e=\varepsilon_A(-1)^{|A|}d^{|A|-1}\,dd\wedge\omega_A\wedge\omega_{I\setminus A},\qquad o_A=\varepsilon_A(-1)^{|A|+1},\\
+0=\displaystyle\int_{P_G}d\big(e^{-y\cdot z}\Omega_G\big)=\sum_{\varnothing\ne A\subsetneq I}o_A\int_{F_A}e^{-y\cdot z}\,\Omega_G .
+\end{gather*}
+\step{3}{Face restriction}
+Lattice basis $\tilde C$: cycles of $A$, lifts $(p,C_{G/A})$; in $\det$, $p\to p\perp\ker B_A^{\mathsf T}$ (row operations); $G_X=C_XC_X^{\mathsf T}$, $G_p=pp^{\mathsf T}$:
+\begin{gather*}
+y_f\to y^{G/A}_f,\qquad y_e\to y^A_e(s;\lambda^A),\qquad U_G=d^{\ell}\big(U_AU_{G/A}+O(d)\big),\\
+T=0:\ \Omega_G|_{F_A}=\pm\textstyle\bigwedge dJ^A(s;\lambda^A)\wedge\bigwedge dJ^{G/A},\qquad T=1:\ E_t\to E^A\oplus E^{G/A},\ \ \rho_n\to\rho_\ell\wedge\rho_{n-\ell},\\
+\operatorname{sgn}\det\tbinom{B^{\mathsf T}}{\tilde C}=\varepsilon_A\pi_V(-1)^{\ell(|V_{G/A}|-1)}\chi_A\chi_{G/A}\cdot\operatorname{sgn}\frac{\det(G_{G/A}+G_p)}{\det G_{G/A}},\\
+\Omega_G|_{F_A}=\sigma_A\,\Omega_A(\lambda^A)\wedge\Omega_{G/A},\qquad
+\sigma_A=(-1)^{\binom H2\ell(n-\ell)}\big[\varepsilon_A\pi_V(-1)^{\ell(|V_{G/A}|-1)}\chi_A\chi_{G/A}\big]^D .
+\end{gather*}
+$(-1)^{\binom H2\ell(n-\ell)}$: $\psi^i_r$ from order $(i,r)$ to blocks $(A,G/A)$; bracket: basis rule $(\det)^D$.
+\step{4}{Vanishing faces}
+$c$ components of $A$, $S'$ over-saturated in a piece ($D\ell(S')=|S'|$):
+\begin{gather*}
+c\ge2:\ |A|-1>\dim\textstyle\prod_kP_{A_k}=|A|-c;\qquad |A|>D\ell+1:\ D(n-\ell)>\dim P_{I\setminus A},\\
+A\ \text{not induced}:\ y_{\rm tadpole}=0,\ \ A_{\rm tadpole,\cdot}=0;\qquad T=1,\ \ell\ \text{odd}:\ \rho_\ell=0,\\
+T=0,\ S':\ \prod_{i,\,r\subset S'}\psi^i_r=f\textstyle\bigwedge_{S'}dt,\ \ \iota_{E_{S'}}\psi^i_r=0\ \Rightarrow\ f=0 .
+\end{gather*}
+\step{5}{Assembly}
+$\mathcal K_A(\lambda^A)$ polynomial in $y^{G/A}$; Fubini on $P_A\times P_{I\setminus A}$:
+\begin{gather*}
+|A|=D\ell+1,\qquad |V_{G/A}|=(D-1)(n-\ell)+2,\\
+o_A\sigma_A=\varepsilon_A^{D+1}\pi_V^D(\chi_A\chi_{G/A})^D(-1)^{\binom H2\ell(n-\ell)}\,(-1)^{D\ell|V_{G/A}|},\qquad (-1)^{D\ell|V_{G/A}|}=(-1)^{D(D-1)\ell(n-\ell)}=1,\\
+\int_{F_A}e^{-y\cdot z}\,\Omega_G=\sigma_A\int_{P_{I\setminus A}}e^{-y^{G/A}\cdot z_{\rm out}}\,\mathcal K_A(\lambda^A;z_A)\,\Omega_{G/A}\ \Rightarrow\ \eqref{eq:bv}.\qedhere
+\end{gather*}
+\end{proof}
+\origin{[drv] Steps 1--5; [lit] Chern--Weil ($d\rho_n=0$); non-admissible pieces at $T=1$ (Step 4, $S'$): [chk] only; \Repo{subject/foundations/bv/BV.md}.}
+
+\begin{corollary}[Quadratic identities and nilpotency for $T\le1$]\label{cor:bv}
+(P1) contracted letter pairs of parity $D+1$; (P2) vertex weights on superspace of parity $D$; brackets of Axiom~\ref{ax:origin}; QME:
+\begin{equation}\label{eq:bv-nilp}
+\begin{gathered}
+\hat{\mathcal K}_\Gamma=(-1)^{\binom H2\binom n2}\chi_\Gamma^D\mathcal K_\Gamma,\qquad
+W_G=\varepsilon_A^{D+1}\pi_V^D\,W_{G/A}\circ_{r_A}W_A,\qquad \frac1{N!}\binom N{|A|}=\frac1{|A|!\,(N-|A|)!}\ \Rightarrow\ \eqref{eq:linf},\\
+k_n=(D-1)n+1,\qquad Q_n\mathcal O=\frac1{k_n!}\{\mathcal I^{k_n},\mathcal O\}^{(n)}:\qquad
+\rbox{\sum_{a+b=n}Q_aQ_b=0\quad(T\in\{0,1\},\ H\ge0)}
+\end{gathered}
+\end{equation}
+\end{corollary}
+\origin{[drv] Wick factorization and counting; [lit] Axiom~\ref{ax:origin}; \cite{LLC} Lemma b-00452, eqs.~(2-46), (2-48).}
+
+\begin{calculation}[Exact checks of Theorem~\ref{thm:bv}]\label{calc:bv}
+$(H,T)\in\{(1,0),(2,0),(3,0),(0,1),(1,1),(2,1)\}$; random labels, orientations, edge orders, rational $\lambda$, insertion words:
+\begin{equation}\label{eq:bv-checks}
+\begin{array}{lll}
+\text{identity}&\text{holds}&\text{negative control fails}\\\hline
+d\Omega=0,\ \iota_E\Omega=0,\ dy\wedge\Omega=0&67/67&6/6\ \ (\text{no }U^{-1/2})\\
+\sigma_A\ \text{(saturated faces)}&135/135&\\
+U_G=d^\ell(U_AU_{G/A}+O(d))&606/606&\\
+\text{non-saturated}\to0&932/932&\\
+\text{disconnected / non-induced}\to0&228/228&\\
+\eqref{eq:bv},\ \texttt{htk.kernel\_exact},\ n\le3&474/474&435/435\ \ (\text{one face flipped})\\
+\text{without }(-1)^{\binom H2\ell(n-\ell)}&&22/22\\
+\text{without }\varepsilon_A^{D+1}&&174/174\\
+\text{without }\pi_V^D&&193/193\\
+\text{without }\chi^D&&113/113\\
+\text{without }(-1)^{|A|+1}&&48/48
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{\Repo{subject/foundations/bv/check_closed.py}, \Repo{subject/foundations/bv/check_faces.py}, \Repo{subject/foundations/bv/check_quadratic.py} (logs alongside).}

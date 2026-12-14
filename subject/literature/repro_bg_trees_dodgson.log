@@ -1,0 +1,41 @@
+1. dunce's cap (Ex. 2): e1: v2->v1, e2: v3->v1, e3: v3->v2, e4: v3->v2, v_* = v3
+   Ex. 7: Pbar monomials computed 17 (printed 17); Pbar == printed (2.8) expansion: True
+   Ex. 9: P_Gamma (dx1 dx2 part) == printed: True
+   Ex. 10-11: spanning trees [(1, 2), (1, 3), (1, 4), (2, 3), (2, 4)] (printed {1,3},{1,4},{1,2},{2,3},{2,4})
+   Ex. 10: flag selections 5, edge sets = spanning trees: True
+   Ex. 12 / Lemma 3: T, det I[T], (-1)^{sum_{e notin T} e - L/2} det I[T], sign of coefficient in Pbar
+     T=(1, 2) det=1 sgn=+1 printed +1
+     T=(1, 3) det=1 sgn=-1 printed -1
+     T=(1, 4) det=1 sgn=+1 printed +1
+     T=(2, 3) det=1 sgn=+1 printed +1
+     T=(2, 4) det=1 sgn=-1 printed -1
+   (3.5) with Lemma 3 signs == P_Gamma: True
+   Ex. 14: X_T == printed: True
+   Lemma 8 / (4.6): (Lap^-1)_ij = (-1)^{i+j} psi^{i,j}/psi: True; Ex. 15 psi^{i,j}: True; deg psi, deg psi^{ij} = (2, {3})
+   Ex. 17: x1x2 -> 2 psi^{1,2}, x2^2 -> 2 psi^{2,2}: True
+   Ex. 18: [da2 da4]alpha/pi = -a3/(8 psi^{3/2}): True
+   (4.7) (indices j,k on both psi and derivatives) == alpha from the definition: True
+   Theorem 1 (edge Dodgson) == alpha/pi on all 5 trees: True
+   (2.6)/(2.7): ds_e = -a_e^{-3/2} rho_e / 2 (cap): True; Ex. 6 bubble Pbar: True; Ex. 8 alpha_bubble = 0: True
+2. K_{3,3}, L = 4, random orientation and rational Schwinger parameters
+   spanning trees 81; alpha(definition)/Theorem 1(printed) over all T: K33 (|V|-1 = 5) {-1}; bitriangle (|V|-1 = 3) {-1}; cap (|V|-1 = 2) {1}
+   -> Theorem 1 holds with the factor (-1)^{|V|-1} removed; printed sign wrong for odd |V|-1
+   K33: (3.5)/(4.1) with Lemma 3 signs == P_Gamma: True; alpha(definition)/(4.7 printed) on 12 trees: {-1} = (-1)^{|E|}
+   deg psi = 4 (L = 4), deg psi^{v1,v2} = 5 (L+1); Y_{T,s} degree (L+1)L/2 = 10; printed '(L+1)^{L/2}' = 25
+   Lemma 9 (|A|=|B|=2): True; (B.4)/(5.6) (|A|=|B|=L): True, values [-1, 0, 1]
+   Lemma 10 as printed (|A|=|B|=1,2,3): False; with the extra sign (-1)^{sum_(r in R) #{a in A: a<r}+#{b in B: b<r}}: True
+   Lemma 11 (all e, v != v_*): True; Lemma 12 (all ordered pairs e1 != e2): True
+3. trees (3.6); Lemma 5.1-5.3 from the definition
+   P_tree = det(I) prod(-2a_e) dx (sgn(E) of Lemma 3 at L=0), alpha_BG = +-pi^{(|V|-1)/2}: True
+   Lemma 5.1 (bubble disjoint from a path): full-dx part of Pbar = 0: True
+   Lemma 5.2 (cap o_v cap, joint = v_*): alpha_Gamma / (alpha_1 ^ alpha_2) on all 25 components: {1}
+   Lemma 5.3 (cap - e - cap), a_e = 7/3, 2/5: alpha_Gamma / (alpha_1 ^ alpha_2) = {-sqrt(pi)} (printed: +-2 a_e)
+4. Ex. 16, (4.12), Lemma 7 remark, (5.4), Ex. 22
+   Ex. 16: (A d d)^2 x1x2x3x4 = 8(A12A34+A13A24+A14A23): True; terms (non-symmetric A) after 1 step 12, after 2 steps (with multiplicity) 24
+   (4.12): L!/((L/2)! 2^{L/2}) for L=2..12 = [1, 3, 15, 105, 945, 10395], = perfect matchings of L points: True
+   Lemma 7 remark: K_5 is 4-regular, |E| = 10, 2|V|-2 = 8 -> 'r <= 4' fails at r = 4; r = 3, |V| >= 4: 3|V|/2 <= 2|V|-2: True
+   n-Laman: (2|V|-2-|E|)(n-1) = (n-2)|V|-n+3 >= 0 for n >= 2, |V| >= 2: True
+   (5.4) on 200 random words: True; Ex. 22 (da1da3)^(da2da4) = -dE: True; C(2L,L) partitions L=2: 6
+checks: ex7=True ex9=True ex11=True ex10=True ex12=True lemma3=True ex14=True def5=True lemma8=True ex17=True ex18=True eq47=True eq45=True thm1_cap=True eq27=True thm1_corrected=True eq47_sign=True deg=True lemma9=True lemma10_printed_fails=True lemma10_corrected=True B4=True lemma11=True lemma12=True tree=True l51=True l52=True l53_corrected=True ex16=True c412=True l7_counter=True l7_laman=True eq54=True
+RESULT BG 2408.03192: (2.6)/(2.7), Ex. 6-18, (3.5)/(3.6), Lemma 3, 5.1, 5.2, 6, 8, 9, 11, 12, (B.4), (4.5), (4.12), Ex. 16, (5.4), Ex. 22 reproduced; (4.7) needs (-1)^{|E|} and the index fix; Theorem 1 needs (-1)^{|V|-1} removed; Lemma 5.3 factor is +-sqrt(pi), not +-2a_e; Lemma 10 needs an R-dependent sign for |A|<L; Lemma 7 remark fails at r = 4 (K_5): PASS
+GUARD: exit 0, peak rss 83 MB, wall 6.5 s

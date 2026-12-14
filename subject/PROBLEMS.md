@@ -83,8 +83,9 @@ Counterexample to $k_{\rm eff}=\tfrac12\sum\operatorname{tr}XY$: $U(1)$, charges
 **B7 (Star product and Leibniz rule beyond $(2,0)$)** [open]
 $A\star B=\sum_n\frac{\hbar^n}{n!}\{\mathcal I^n,A,B\}$ and $\mathbf Q(A\star B)=(\mathbf QA)\star B\pm A\star\mathbf QB$ are derived on $\mathbb C^2$ and checked as Moyal at $(0,1)$ for $N\le6$; no statement at $(3,0)$, $(4,0)$, $(1,1)$, $(2,1)$.
 
-**B8 (Quadratic identities at $T\ge1$)** [open]
-Graph-level $L_\infty$ relations on $\mathbb C^H\times\mathbb R^T$ (imported from Wang Thm 7 at $T=0$); needed for a uniform $\mathbf Q^2=0$ ([foundations text](foundations/text/main.pdf) Axiom 9.1).
+**B8 (Quadratic identities at $T\ge1$)** [partial]
+$$\sum_{A\in\mathcal A(G)}\varepsilon_A^{D+1}\pi_V^D(\chi_A\chi_{G/A})^D(-1)^{\binom H2\ell(A)(n-\ell(A))}\mathcal K_{G/A}[\mathcal K_A]=0 .$$
+Proved 2026-12-14 at $T=0$, all $H$ ([foundations text](foundations/text/main.pdf) Theorem 9.4, Corollary 9.5, [record](foundations/bv/BV.md); 474/474 exact, replayed). Open: (V) $\Omega_{G'}\equiv0$ for pieces with $D\ell(S')=|S'|$ at $T=1$ (754/754 checked, no proof); $T\ge2$; finite cutoff $L$ (faces $t_e=L$); operator-level check of the Wick step of Corollary 9.5.
 
 ## C. Physics
 
@@ -113,6 +114,9 @@ $\mathtt{evaluate}(\Gamma,\lambda,m,\kappa,V_{\rm def})$ for all $n$, returning 
 
 **D2 (Five-loop skeletons)** [open]
 Stable spans of $Z_5$, $K_{3,3}+e$, $V_7^{(0,2,3)}$, $V_8^{(1\ldots4)}$ (tables to $q\le5$ or $q\le4$, all containing $\zeta(3)^2$); level-eight current reduction for the source family with core $K_{3,3}+e$.
+
+**D4 (Tree normalization in htk)** [open]
+`htk.brute.density` gives $\Omega_{\rm tree}=1$, the reduced route of `htk.kernel_exact` gives $\chi^D=(\operatorname{sgn}\det B^{\mathsf T})^D$; edge $(1,0)$ at odd $D$: self-check raises "density mismatch 1 vs -1" ([record](foundations/bv/BV.md)). One convention for $n=0$ pieces in both routes.
 
 **D3 (One convention set)** [open]
 Unify across sources: heat normalization $e^{-|x|^2/2t}$, $y=\Delta\bar x/2t$ (LLC) vs $e^{-|x|^2/4t}$, $y=\Delta\bar z/4t$ (Paper II); sign of $Q_n$ (LLC $+$, Paper II $Q^{\rm heat}_n=-Q_n$); $I_q$ vs $p_q=I_q/\prod\Gamma(\alpha_e)$; κ Laplace vs Fourier ($\kappa_{\rm L}=\mathrm i\kappa_{\rm F}$); stale wheel threshold $\max(3,n-1)$ in four files (sharp: $q=3$). List: [extract_structure](foundations/extract_structure.md) (g) fields, [extract_analysis](foundations/extract_analysis.md) conflicts.

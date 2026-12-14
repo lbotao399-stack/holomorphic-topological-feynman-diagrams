@@ -1,0 +1,18 @@
+(74) for N1,N2,N3 = 1..8 with I_N = 2^{1-N}[N odd]: True
+(82): I_{N12,N21} = (-1)^{N21} I_{N12+N21} (P = sign/2 is odd under reversal) for N12,N21 = 0..8: True ; (83) for N12,N13,N23 = 1..8: True
+(78)-(81): with the printed signs, every sign-pattern coefficient vanishes (N's = 1..8) when the Gamma(S) edges of the second term keep the order of Gamma (12 before 23): True ; reading the written factor order (13)(23)(12) of (80) literally: False (nonzero exactly when N12*N23 is odd: True )
+(75): dx-component of prod_e ds_e (s_e = x/sqrt t_e) equals the printed form for N = 2..5; the remaining component is prop. to prod dt_e (zero on the facets t_e = eps): True
+(97)-(99): contour (98)/(89) = residue sum (99) (N = 1..4, 64-point trapezoid, 1e-20) and = simplex integral (97) (Dirichlet series): True ; (100) [I_N(-lam;-z) as the contour integral of its definition]: True ; (101): True
+(86)-(93): A = oint_{|w1-w2|=0.3}, B = oint_{|w1|=2}, C = oint_{|w1|=1/2} (64x64 / 128x64 trapezoid) equal the residue forms (96), (94), (95) [(88): both sides = A]: True
+(94)-(96): B - C - A = 0 for (N12,N13,N23) in {111,121,212,221,112}: True ; the printed subscripts of the first factors in (94), (95) (N13 with z23, N23 with z13) do not match their argument lists; the identity holds with the lengths of the lists as written
+(64): H=1, N=3: (lam1 + sum d_z) I_3 = 0 symbolic: True ; H=2 triangle (htk Taylor, symbolic z, orders 0-3, v = 1,2, both components): True
+(111): A = B^T T^-1 B (vertex 4 grounded): True ; (112) = -(B^T T^-1 z) with B_ev = d_{v,e(0)} - d_{v,e(1)}: True ; with (152)'s verified exponent -lam.A^-1(B^T T^-1 z), (109)'s -lam.A^-1 (112) has the opposite sign
+(154): d[(wb1 dwb2 - wb2 dwb1) d^2w] = 8 d^4x, vol(B^4) = pi^2/2, so oint_{S^3} omega_BM = -1 for the complex orientation du1 dv1 du2 dv2 (+1 for the opposite orientation)
+(164) = 2*pi; (177) = 1/2
+(169): (170) ^ (171) = (167) with dVol_t (168) at 3 random points (40 digits): True
+(180): omega_{B,perp} ^ omega_C = (179)'s omega_D: False (both factors live on dt12,dt13,dt10); omega_{B,par} ^ omega_C = omega_D: True; = -omega_D: False
+(196),(197) => (198) |E| = 1 - kn, |V| = 1 + k + |E|: True ; n >= 2: |E| >= 0 forces k = 0, |V| = |E| + 1 (a connected graph with |V| = |E| + 1 is a tree): True
+(240)-(243): nabla^2 K_eps = d_eps K_eps and int K_eps d^dx = 1 with d = 2H + R, (H,R) in {0,1,2}^2 \ (0,0): True
+checks: (74)=True (82)=True (83)=True (78)-(81)=True (80)literal=False (75)=True (97)-(99)=True (100)=True (101)=True (86)-(93)=True (94)-(96)=True (64)H=1=True (64)H=2=True (111)=True (112)=-BTz=True (154)=True (164)=True (177)=True (169)=True (180)printed=False (180)par=Bpar=True (198)=True tree=True (240)-(243)=True
+RESULT GKW 2403.13049: (64), (74), (75), (78)-(83), (86)-(101), (111), (164), (169)-(171), (177), (196)-(198), (240)-(243) reproduced; (112) = -(B^T T^-1 z) (exponent of (109) has the wrong sign); (94),(95) subscripts swapped; (78) signs hold with Gamma(S) edges in the order of Gamma; oint omega_BM = -1 in the complex orientation; (180) holds with omega_{D,par} = omega_{B,par} (printed omega_{B,perp} gives 0): PASS
+GUARD: exit 0, peak rss 108 MB, wall 6.8 s

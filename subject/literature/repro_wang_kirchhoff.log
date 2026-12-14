@@ -1,0 +1,21 @@
+  triangle    |V|=3 |E|=3: 3 spanning trees, 3 spanning 2-forests
+  bitriangle  |V|=4 |E|=5: 8 spanning trees, 10 spanning 2-forests
+  K4          |V|=4 |E|=6: 16 spanning trees, 15 spanning 2-forests
+  tritriangle |V|=5 |E|=7: 21 spanning trees, 32 spanning 2-forests
+  K33         |V|=6 |E|=9: 81 spanning trees, 117 spanning 2-forests
+  multi       |V|=3 |E|=5: 8 spanning trees, 5 spanning 2-forests
+Wang Thm 4 / WW Thm A.6: det M = sum_T prod_{e not in T} t_e / prod_e t_e (symbolic for |E| <= 6, exact at a rational point otherwise): True
+Wang Cor 1 / WW Cor A.7: (M^-1)^{ij} = sum over complements of 2-forests ({i,j} | {last}) / sum_T, all i,j, rational point: True
+Wang Cor 2 / WW Cor A.8: t_e^-1 sum_i rho^e_i (M^-1)^{ij} = [Cut({j,h(e)},{n,t(e)}) - Cut({j,t(e)},{n,h(e)})]/(t_e sum_T), all e, j: True ; |(d^-1)^{ej}| <= 1 (hence <= 2): True
+Wang Rem 6, (2.3): -sum_e sum_i rho^e_i w_i.y_e = -(1/2) sum_{ij} w_i M_ij wbar_j, symbolic: True
+Wang Lemma 3: on t_e -> r t_e (e in Gamma'), sum_T prod_{e not in T} t_e has r-degrees in [h1(Gamma'), h1(Gamma)] with the r^{h1(Gamma')} coefficient nonzero (up to 12 induced subgraphs each of bitriangle, tritriangle, K4): True
+Wang Lemma 4: the 2-forest numerators of (M^-1)^{ii} have r-degrees in [h1(Gamma'), h1(Gamma)+1]: True
+Wang Def 1-2: dbar(h omega) = (d h + r^2 h') d^d zbar; h = r^{-2d} closed off 0; regularised source eps^-d e^{-r^2/eps}/(d-1)! with int = pi^d/(d-1)!, so dbar P = delta d^d zbar (d = 1,2,3): True
+Wang Prop 1: int_0^inf dbar* H dt = Bochner-Martinelli kernel of Def 2 (d = 1,2,3): True
+Wang Lemma 1: P_t = pi^-d e^{-z.y} d^d y, y = zbar/(2t): True ; Lemma 2(1) (d_t + dbar) P_t = 0: True ; Lemma 2(2) (t iota_t + zbar.iota_zbar) P_t = 0: True
+Wang Ex. 1 (d = 1): Def 2 at (z2 - z1, zb2 - zb1) = -1/(pi*(z1 - z2)); printed 1/(pi(z1 - z2)): False
+WW Def 3.3: (dbar + d)(h(R) Omega) = 2(a h + R h') d^d zbar d^{d'} x for (d,d') = (1,1),(1,2),(2,1), so R^{-a} is closed off 0: True ; at d' = 0, d = 2 the kernel is 2 x Wang's Def 2
+Wang Prop 5 / WW Prop 3.15 (d'=0): rank of d(y_e)/d(wbar, t) vs d|E| and the criterion d|V| < (d-1)|E| + d + 1: K4 d=2: 11/12 vanish, triangle d=3: 8/9 vanish, triangle d=2: 6/6 full, bitriangle d=2: 10/10 full, tritriangle d=2: 14/14 full : True
+checks: Thm4/A.6=True Cor1/A.7=True Cor2/A.8=True |d^-1|<=1=True Rem6=True Lemma3=True Lemma4=True Def1-2=True Prop1=True Lemma1=True Lemma2(1)=True Lemma2(2)=True Ex1 printed=False Ex1 = 1/(pi(z2-z1))=True WW3.3 closed=True Prop5=True
+RESULT Wang 2401.08113 Def 1-2, Prop 1, Lemma 1, 2, Rem 6, Thm 4, Cor 1, 2, Lemma 3, 4, Prop 5 and WW Thm A.6, Cor A.7, A.8, Prop 3.15 (d'=0) reproduced; Wang Ex. 1 has the opposite sign (1/(pi(z2-z1))); WW Def 3.3 closed off the diagonal, = 2 x Wang's kernel at d'=0: PASS
+GUARD: exit 0, peak rss 77 MB, wall 1.6 s

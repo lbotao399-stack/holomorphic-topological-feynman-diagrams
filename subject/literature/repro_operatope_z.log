@@ -1,0 +1,34 @@
+part A: 4d propagator, basis 0=dt, 1=dxbar1, 2=dxbar2
+  (9)-(10): dbar* K_t = -(1/t)(xb2 dxb1 - xb1 dxb2) K_t, i.e. integrand(10) = -integrand(6): True
+  (8) Delta K_t = d_t K_t: True ; dbar dbar* K_t = -Delta K_t d^2xb: True
+  (6) at eps=0: int_0^inf t^-3 e^{-r^2/t} dt = r**(-4), so P(6)|_{eps=0} = (2): True; int K_t d^4x = pi**2
+  => dbar P = -pi^2 d^2xb delta^4(x) for P of (2) (K_eps -> pi^2 delta^4); printed (3): +pi^2
+  (12): d^2xb d^2x = 4 d^4x (orientation du1 dv1 du2 dv2); int K_t d^2xb d^2x/(2 pi i)^2 = -1; = +1 iff d^2xb d^2x = -4 d^4x
+  (15) (d_t+dbar)P = 0: True ; (16) i_{t d_t + xb.d_xb} P = 0: True ; (17) P = e^{-y.x} d^2y, y = xb/t: True
+part B: (129)-(146)
+  (130) = (131): True ; (d_t+d)P^2d = 0: True ; (132) t-integral: True ; (133) source d(132) = (pi eps)^-1 e^{-|x|^2/eps} d^2x: True ; (134) radial integral = 1/(2 pi): True
+  (139) closed under d_t+d': True ; (140) printed (dt-term coefficient 1/(2 sqrt pi)) = (139): False ; with 1/sqrt(pi):  True ; printed (140) closed: False
+  int_0^inf t^-5/2 e^{-r^2/t} dt = sqrt(pi)/(2*r**3): printed (141) -> (142) coefficient 1/4 (consistent with printed (140)); from (139) the coefficient is 1/2
+  d' of the regularised propagator = (143): with 1/sqrt(pi): True; with printed 1/(2 sqrt pi): False
+  (146): pi^{-T/2} int e^{-s^2} d^Ts = 1 for T=1,2,3: True ; (H,T)=(2,0),(1,1),(0,2) closedness = (15)/(17), (139), (130): True
+  fn18: (H+T)|V| = (H+T-1)|E| + H+T+1 at H+T=1 gives |V| = 2 for every |E|: True
+part C: currents
+  (27),(32): x_v-derivative of sum lam.x - sum y_e.(x_e0 - x_e1) = lam_v - sum_{e(0)=v} y + sum_{e(1)=v} y: True ; (34) sum_{e in loop} t_e y_e = 0 on 4 tritriangle cycles: True ; (63) y13 = (t12/t13) y12 + (t23/t13) y23: True
+part D: z-series by htk Taylor (orders: segment/triangle 5, bitriangle 4, tritriangle 3)
+  (55),(56): I_seg = e^{-lam1.z12} = e^{lam2.z12} (lam2 = -lam1): True
+  (59)-(61) bisegment relation, symbolic to O(s^6): True
+  §2.8 weight 2|E|-2|V|+2 (lam +1, z -1): K_m(2 lam, 3 z) = 2^{w+m} 3^m K_m(lam, z) for triangle w=2, bitriangle w=4, tritriangle w=6: True
+  (68) = (69) = (70) (closed forms, 30 digits at 2 points): True ; (66)/(70) series = I^{S1}_tri (reference vertex 1, lexicographic edges) to O(s^5): True
+  (74): f_tri[l1,l2;Z] = I^{S1}_tri(l; z12=Z, z13=z23=0);  (76): True ; (77) both equalities: True
+  (81) four shifted triangles sum to 0: True
+  (83) printed (divided by the common exponential; Z=z13+z34-z24-z12): holds False (first nonzero O(s^1) coefficient 5555/12); with Z -> -Z in all four f: holds True
+  (84) printed: holds False (first nonzero O(s^1) coefficient 507935/432); with the third term f[l1+l3,l2;-Z] (= corrected (83)): True
+  (88),(89): I_bi = e^{-l1.z14 + l2.(z13-z14-z23) + l3.(z13-z14)} f_bi[l;Z1,Z2], f_bi = I(z34=Z1, z24=Z2): True ; (90): True ; (91): True
+  (101) printed six-term sum = 0 identically and = (100) at Z=0 with (96): True
+  (103)-(106) with delta_v as printed, f = I(z45=W1, z35=W2, z24=W3, others 0): True
+  (107) printed (Z3 read as W3): holds False (first nonzero O(s^0) coefficient -161671/3456); with an overall minus sign: True; edge permutation of 1<->2,3<->4 in lexicographic order: 5 inversions
+  (151),(152): int_{t1+t2+t3=1} omega_tri (orientation dt2 dt3, Dirichlet moments) = -I^{S1}_tri (edges e1=(1,3), e2=(2,3), e3=(1,2)) to O(s^5): True
+part E: connected sliding graphs (39) up to isomorphism at |V| = 3,4,5: [1, 2, 5] (printed 1,2,5; total 8)
+checks: 10=-6=True (8)=True dbardbar*=True dbar w6=True (11)=True (6)->-K=True (6)eps0=(2)=True intK=True (3)wrong=True (12)=True (15)=True (16)=True (17)=True (130)=(131)=True 2d closed=True (132)=True (133)=True (134)=True 139 closed=True 140 printed = 139=False 140 c=1/sqrtpi = 139=True 140 printed closed=False (142)=True (143) c=1/sqrtpi=True (143) printed=False (146)norm=True fn18=True (32)=True (34)=True (63)=True (55)(56)=True (59)-(61)=True weights=True (68)=(69)=(70)=True (66)-(70) vs htk=True (76)=True (77)=True (81)=True (83)printed_fails=True (83)corrected=True (84)printed_fails=True (89)=True (90)=True (91)=True (101)=True (106)=True (107)printed_fails=True (107)minus=True (152)=True Fig4=True
+RESULT Operatope 2207.14321: (8)-(11), (13), (15)-(17), (27),(32),(34),(55),(56),(59)-(61),(63),(66)-(70),(76),(77),(81),(89)-(91),(101),(106),(130)-(134),(139),(146),(152), weights, Fig. 4 counts reproduced; (10) = -(6); (3) has -pi^2; (12) = -1 in the complex orientation; (83), (84), (107) fail as printed (corrected forms hold); (140)-(142) dt-term coefficient 1/(2 sqrt pi) inconsistent with (139) (needs 1/sqrt pi, propagator 1/2): PASS
+GUARD: exit 0, peak rss 278 MB, wall 16.9 s

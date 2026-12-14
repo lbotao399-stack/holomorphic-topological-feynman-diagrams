@@ -1,0 +1,33 @@
+(a) Wess-Bagger identities
+  [ok] (theta sigma^m thetabar)(theta sigma^n thetabar) = -1/2 eta^{mn} theta theta thetabar thetabar
+  [ok] (theta psi)(thetabar psibar) = -1/2 (theta sigma^m thetabar)(psi sigma_m psibar)
+  [ok] psi sigma^m psibar = - psibar sigmabar^m psi
+  [ok] Dbar^2 (thetabar thetabar) = -4  (Dbar^2 = Dbar_alphadot Dbar^alphadot, y-frame)
+  W^a W_a|_{theta theta} = 40/3 + 30*I ;  -F_mn F^mn/2 = 40/3 ;  eps_{mnkl}F^mn... with eps_{0123}=+1: eps F F = -120
+  [ok] W^alpha W_alpha|_{theta theta} = -1/2 F_mn F^mn +- (i/4) eps^{mnkl} F_mn F_kl (eps^{0123} = +1): |imaginary coefficient| = 1/4
+  sign with eps^{0123} = +1: W W|_{theta theta} = -F F/2 - (i/4) eps F F
+(b) Konishi anomaly  Dbar^2 (Phi^+ e^V Phi) = 4 Phi dW/dPhi + kappa_K W^{a alpha} W^a_alpha  (WB, canonical W^a)
+  |theta theta of Dbar^2 K| = 2 |d.v| ; |kappa_K| (1/4) |eps F F| = 2 |d.j| = 2 g^2 T(R) |eps F F|/(32 pi^2)  =>  |kappa_K| = T_R*g**2/(4*pi**2)
+  [ok] |kappa_K| = g^2 T(R)/(4 pi^2); SU(N) adjoint: g^2 N/(4 pi^2) per chiral multiplet
+  ABJ check of abj: Dirac (2 Weyl, same axial charge), QED: |d j5| = 2 e^2/(32 pi^2) |eps F F| = e^2/(16 pi^2) |eps F F| (Peskin-Schroeder section 19.2); instanton: int d.j = 2 T(R) nu, nu = g^2/(32 pi^2) int F Ftilde
+  [ok] int d.j = (g^2 T/(16 pi^2)) int F Ftilde = 2 T(R) * (g^2/(32 pi^2)) int F Ftilde ; eps F F = 2 F Ftilde
+(c) route A: Q_-(phibar psi_+) in LLC/Weinberg normalization
+  [ok] |Q_- Q_+ phi| = 2|F| (LLC) = |D^2 Phi|/2 (WB): Q_- Q_+ <-> D^2/2 on lowest components
+  |Q_-(phibar psi_+)|_anomaly = |kappa_K|/(2 sqrt2) |T-structure lambdabar lambdabar| = sqrt(2)*T_R*g**2/(16*pi**2)
+  [ok] = sqrt2 g^2 T/(16 pi^2): LLC footnote (eq-2-26 physical form) i sqrt2 g^2/(16 pi^2) C^A_RD C^BR_E lambdabar^D lambdabar^E (T -> C C, Sum_A C_ARD C_ARE = T(adj) delta_DE)
+  [ok] LLC dictionary: (g^2/(64 pi^2)) * 2 * 2 / (-i/sqrt2) = i sqrt2 g^2/(16 pi^2)
+(d) route B: O_1 contains 3 P(A_K, dc, dc); Fujikawa: delta_{v_K} log Z = int v_K q [ch_2], ch_2 = (1/2) tr (iF/2pi)^2
+  coefficient of int A_K tr_V(rho(dc) rho(dc)) (and of int v_K tr_V(rho(dA) rho(dA))) = -1/(8*pi**2) * epsilon
+  [ok] dc^D ^ dc^E = -(1/8) Omega (d_{+a} c^D)(d_+^a c^E), Omega = 2 dx^{+.+} dx^{+.-}, d/dx^{+a} = -1/2 d_{+a}
+  su2: T(adj) = Sum C_0RS C_0RS = 2 ; Sym_DE tr(E_AB rho_D rho_E) / Sym_DE C_ARD C_BRE = {-g**2}
+  [ok] su2: tensor of the cocycle = -g^2 x LLC eq-2-26 tensor for every (A,B,D,E); T(adj) = 2
+  su3: T(adj) = Sum C_0RS C_0RS = 3 ; Sym_DE tr(E_AB rho_D rho_E) / Sym_DE C_ARD C_BRE = {-g**2}
+  [ok] su3: tensor of the cocycle = -g^2 x LLC eq-2-26 tensor for every (A,B,D,E); T(adj) = 3
+  Q_1(gamma^A beta^B) Omega = epsilon * cov * (-g^2) C_ARD C_BRE * (-(1/8) Omega w^DE)  =>  |a_1| = |cov|/8 * g^2 = g**2/(64*pi**2)
+  [ok] |a_1|(ABJ via twisted cocycle) = g^2/(64 pi^2) = |a_1|(LLC eq-2-26)
+(e) LLC chain: 1/2 (path reversal) * i^2 (vertices) * (-8 pi^2)^-1 (c_{2,0}) * 4^-1 (d/dx^+ = -1/2 d_+, twice) * 1/2 (fan(1) = triangle kernel, |c_2|) * (-1) (C_ADR = -C_ARD) * 2 (assignments) * (i g)^2 (C|_theta=0 = i g c)
+  prefactor (eq-2-8, n=1) = 1/(64*pi**2) ; eq-Qnzero = -1/(128*pi**2) ; a_1 = g**2/(64*pi**2)
+  [ok] LLC eq-2-8 n=1 prefactor (-1)^n i^{n+1}/(2(32 pi^2)^n) = 1/(64 pi^2); eq-Qnzero -1/(128 pi^2); eq-2-26 a_1 = g^2/(64 pi^2)
+  N=4 SU(2) singlet (flavor 1): Q_1(gamma^1 . beta_1) = (2 g^2/(64 pi^2)) (d_{+a} c^D)(d_+^a c^D) = (g^2/(32 pi^2)) ... ; physical: Q_-(phibar_1 . psi_+^1) = i sqrt2 g^2/(8 pi^2) lambdabar^D lambdabar^D ; Konishi K = sum_I: kappa = 3 g^2 T(adj)/(4 pi^2)
+all checks: True (15)   wall 0.8 s
+GUARD: exit 0, peak rss 69 MB, wall 1.1 s
