@@ -5253,6 +5253,20 @@ def verify_complete_four_spokes():
         p/(n+e) for p,n in ((b,"four_spokes"),(REV,v+"w4-support"),(REV,v+"w4-real")) for e in (".md",".json",".py")]
 
 
+def verify_wilson_bipartite():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers"
+    p=b/"bipartite"
+    q="2026-12-13-bipartite-wilson"
+    x,y=read(p/"check.json"),read(REV/(q+".json"))
+    z=x["checks"]
+    require(x["terms"]==3972 and x["sha256"]==read(b/"resistance.json")[6]["channels"][1]["sha256"]
+            and [z[k] for k in ("factors","internal_factors","angular_primitives","folded_primitives")]==[75,65,25,184]
+            and (y["divisions"],y["moments"])==(1656,45)
+            and x["examples"]==y["probes"] and len(y["probes"])==3
+            and all(len(t["coefficients"])==4 for t in y["probes"]),"Two independent bipartite word reductions")
+    return [p/"README.md",p/"check.json",p/"check.py"]+[REV/(q+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5485,6 +5499,7 @@ def assessment():
     evidence += verify_triangle_scalar()
     evidence += verify_prism_wilson()
     evidence += verify_complete_four_spokes()
+    evidence += verify_wilson_bipartite()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

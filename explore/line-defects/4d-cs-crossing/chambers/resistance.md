@@ -61,6 +61,12 @@ The [prism](prism/README.md) gives level twenty-four through
 weight seven for both numerators after multiplication by the cube
 of pi. A [reversed calculation](../../../../notes/reviews/2026-12-13-prism-wilson.md)
 checks the sixteen rational coefficients.
+The [bipartite graph](bipartite/README.md) gives level four
+through weight seven with the same scaling. An [independent calculation](../../../../notes/reviews/2026-12-13-bipartite-wilson.md)
+checks the radial and folded primitives. Thus the two displayed
+equations above have finite multiple-polylogarithm formulas with
+algebraic arguments after multiplication by the cube of pi.
+The angular reductions retain factored expressions for the words.
 The [scalar triangle](triangle_scalar.md) leaves just
 $$
  d=\frac{87-22\pi^2-384\zeta(3)}{552960\pi^2}
