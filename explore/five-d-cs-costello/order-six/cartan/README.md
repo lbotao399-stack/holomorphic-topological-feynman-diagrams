@@ -498,5 +498,8 @@ and 1095. Thirteen more strict signs follow from
 [interior poles](internal_pair.md), a [common quartic](quartic.md),
 a [displaced exterior corner](offset.md) and the two final
 contractions in [class 647](shift_apex.md) and
-[class 1905](last_pole.md). The complete sixth-order coefficients
+[class 1905](last_pole.md). [Disk 1082](twin.md) completes
+the [sign table](signs.md) for the original directed motion.
+There are 25 positive and 49 negative densities, 23 of both signs
+and 2,433 identically zero. The complete sixth-order coefficients
 remain open.

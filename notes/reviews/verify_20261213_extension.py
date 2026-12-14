@@ -5007,6 +5007,23 @@ def verify_ward_bridge():
     return [f/(n+e) for f,n in ((b,"resistance"),(b,"bridge"),(REV,"2026-12-13-resistance")) for e in (".md",".py",".json")]
 
 
+def verify_six_disk_signs():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    a=read(b/"signs.json")
+    x=read(b/"twin.json")
+    indices={k:[i for r in a["classes"].values() for i in r.get(k,[])]
+             for k in ("negative","positive","changing")}
+    require(a["counts"]=={"irreducible":[14,15,23],"one-1":[8,23,0],"one-3":[0,2,0],"one-5":[3,9,0]}
+            and [len(t) for t in indices.values()]==[49,25,23]
+            and len(set().union(*indices.values()))==97 and 1082 in indices["negative"]
+            and len(a["cut_values"])==45 and all(int(i) in indices["positive" if v>0 else "negative"] and v
+                for i,v in a["cut_values"].items())
+            and len(x)==3 and x[0]["direct"]==-307961832000
+            and all(t["direct"]==int(t["first"])+int(t["second"])<0 for t in x),
+            "Full pointwise sign classification of the 2530 oriented six-loop disk densities")
+    return [b/(n+e) for n in ("twin","signs") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5226,6 +5243,7 @@ def assessment():
     evidence += verify_two_ghosts()
     evidence += verify_quartic_signs()
     evidence += verify_ward_bridge()
+    evidence += verify_six_disk_signs()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
