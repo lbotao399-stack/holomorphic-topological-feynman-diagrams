@@ -11,6 +11,13 @@ one-handle answer vanish. The statement includes all descendant
 levels and the minimal fields. It does not identify a composite
 dictionary from the source-free theory.
 
+For the frozen insertion, the [frame test](auxiliary-frame.md)
+shows that a change of auxiliary frames agreeing at the intersection
+can change the integrated class. This holds even for contractible
+complexes, with agreement through any prescribed finite jet.
+The [independent calculation](../../../../notes/reviews/2026-12-13-auxiliary-frame-check.md)
+checks the obstruction directly in the Taylor algebra.
+
 The [protected flavour calculation](protected.md) compares the
 regular symmetry action with the brane. The [higher pairs](higher.md)
 test the full equivariant class. The [Laurent operators](fourier.md)

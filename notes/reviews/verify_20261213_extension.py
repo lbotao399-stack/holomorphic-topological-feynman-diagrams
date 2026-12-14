@@ -3961,6 +3961,19 @@ def verify_reflected_stars():
             for e in (".md",".py",".json")]+[REV/"2026-12-13-obstruction.cpp"]
 
 
+def verify_auxiliary_frame():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    x,u=read(b/"auxiliary-frame.json"),read(REV/"2026-12-13-auxiliary-frame-check.json")
+    require(sum(row["determinants"] for row in x["ordered"])==3560 and
+            {(v["N"],v["d"]) for v in x["ordered"]}=={(i,j) for i in range(2,7) for j in range(1,9)}
+            and x["ordered"][0]["pairs"]==[2],"Original ordered frame changes")
+    require([v["ranks"] for v in x["stabilizer"]]==[[k*k-1,2*k*k-k-1,2*k*k-2] for k in range(2,9)]
+            and [(v["n"],v["ranks"]) for v in u]==[(n,[2,3,3,3]) for n in range(2,8)],
+            "Auxiliary frame stabilizer and independent primitive obstruction")
+    return [d/(n+e) for d,n in ((b,"auxiliary-frame"),(REV,"2026-12-13-auxiliary-frame-check"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4118,6 +4131,7 @@ def assessment():
     evidence += verify_twistor_first()
     evidence += verify_product_threshold()
     evidence += verify_reflected_stars()
+    evidence += verify_auxiliary_frame()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
