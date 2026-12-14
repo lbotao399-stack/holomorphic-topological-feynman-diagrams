@@ -4678,6 +4678,18 @@ def verify_leading():
     return [b/(n+ext) for n in ("leading_tail","gamma_rows") for ext in (".md",".py",".json")]
 
 
+def verify_q_classes():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    a,j=read(b/"quantum-class.json"),read(b/"quantum-conditions.json")
+    r=read(REV/"2026-12-13-quantum-class.json")
+    require((a["all_cubic_tests"],a["nonzero_marked_responses"],a["first_in_units_of_g_squared_over_32_pi_squared"])==(2385,960,"-1/12")
+            and [Fraction(f) for f in a["triangle_over_g_squared_tau_squared_and_loop_scale"]]==[Fraction(-2,d+2) if d%2==0 else 0 for d in range(33)]
+            and sum(t["endpoint_channels"] for t in r["ward"])==303118 and len(r["sectors"])==8
+            and (j["signed_ward_comparisons"],j["nonzero_fans"],j["ordered_kernel_moments"])==(16531020,166980,1024),
+            "Quantum boundaries and ordered segment kernel")
+    return [a/(n+e) for a,n in ((b,"quantum-class"),(b,"quantum-conditions"),(REV,"2026-12-13-quantum-class")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4875,6 +4887,7 @@ def assessment():
     evidence += verify_laplace_tail()
     evidence += verify_zigzag_first()
     evidence += verify_leading()
+    evidence += verify_q_classes()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

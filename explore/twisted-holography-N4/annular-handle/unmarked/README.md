@@ -376,6 +376,14 @@ spin. An [independent color calculation](../../../../notes/reviews/2026-12-13-co
 diagonalizes the four-letter tensors. The [ordered chamber law](../../../../notes/reviews/2026-12-13-fan-chambers.md#ordered-endpoints-without-symmetrizing)
 integrates mixed endpoint moments before symmetrization.
 
+The [quantum class obstruction](quantum-class.md) survives
+arbitrary Laurent boundaries on the stated domain. The [independent
+endpoint calculation](../../../../notes/reviews/2026-12-13-quantum-class.md) determines an
+infinite family of missed classes. A [two-position segment integral](quantum-conditions.md)
+recovers these products and specifies the assumptions needed for
+the obstruction to a single-point realization. The normalized
+interacting bulk operation remains open.
+
 ## Exact slot check
 
 [Verifier](check.py) · [Receipt](checks.json)
