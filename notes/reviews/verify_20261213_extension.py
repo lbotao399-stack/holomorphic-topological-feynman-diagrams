@@ -4707,6 +4707,41 @@ def verify_cut_height():
             for e in (".md",".py",".json")]+[b/"height.cpp",b/"height_upper.cpp",a/"moving_hermite.cpp"]
 
 
+def verify_all_twistor_r1():
+    from hashlib import sha256
+    def digest(v):
+        return sha256(json.dumps(v).encode()).hexdigest()
+    b=ROOT/"explore/circuit-general/twistor-completion/first"
+    x=read(b/"wheel_r14.json")
+    l=read(b/"level_one.json")
+    p="2026-12-13-"
+    r=read(REV/(p+"level-one.json"))
+    s=read(REV/(p+"level-cuts.json"))
+    rx=REV/(p+"twistor-r14.jsonl")
+    z=[json.loads(t) for t in rx.read_text().splitlines()]
+    old=read(b/"wheels.json")
+    table=read(b.parent/"kernels.json")
+    target=[a["index"] for a in table if a["core"]=="W4" and a["classification"]=="R1"
+            and any(map(Fraction,a["channels"].values()))]
+    require(len(target)==72 and sorted([a["index"] for a in x]+[250,259,263])==target and
+            all(i in [t["index"] for t in old] for i in (250,259,263))
+            and len(x)==len(z)==69 and sum(t["terms"] for t in x)==1346553
+            and sum(a["nodes"] for t in z for a in t["geometry"])==176139,
+            "Complete R1 four-spoke wheel inputs")
+    for t,a in zip(x,z,strict=True):
+        require(t["index"]==a["index"] and t["cotrees"]==a["cotrees"]==114 and
+                t["bare"]==a["bare"] and len(t["all_currents"])==16 and all(len(row)==3 for row in t["all_currents"])
+                and all(Fraction(u) and Fraction(v) and not Fraction(w) for row in t["all_currents"] for u,v,w in row)
+                and digest(t["all_currents"])==a["current_sha256"],"Dual R1 wheel contraction")
+    require(len(l["graphs"])==196 and (l["entries"],l["distinct"],l["three_real"])==(86654,64995,36374)
+            and r["classes_sha256"]==l["entries_sha256"] and r["cuts"]==9225
+            and s["counts"]==[18,451,0,271] and s["nested"]==l["nested_count"]==1663 and
+            s["digests"]==[digest(x) for x in (l["rational"],l["closed"],l["eight"]["sets"],l["nine"]["sets"])],
+            "Simultaneous cubic fields, pointwise lifts and padding")
+    return [rx,b/"wheel_r14.json",REV/(p+"twistor-r14.md")]+[
+        a/(n+e) for a,n in ((b,"level_one"),(REV,p+"level-one"),(REV,p+"level-cuts")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4906,6 +4941,7 @@ def assessment():
     evidence += verify_leading()
     evidence += verify_q_classes()
     evidence += verify_cut_height()
+    evidence += verify_all_twistor_r1()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
