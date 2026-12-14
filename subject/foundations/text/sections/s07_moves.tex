@@ -54,3 +54,14 @@ S: series, P: parallel, Y0: source-free star--triangle, Y1: sourced star; SP: se
 \end{equation}
 \end{calculation}
 \origin{the $32$ irreducible graphs at $(2,6)$ are $K_5$-cored and non-planar; census replay: \Repo{explore/circuit-general/atlas/REPORT.md}.}
+
+\begin{proposition}[Fully sourced graphs]\label{prop:sourced-sp}
+Generic $\lambda$ with $\lambda_v\ne0$ for every $v\in V$: $\Gamma$ reducible by S, P, Y0 $\iff$ $\Gamma$ series--parallel.
+\end{proposition}
+\begin{proof}
+Y0 removes a centre $v$ with $\lambda_v=0$. Series chain $p\to p'$ with interior $u_1,\dots,u_{L-1}$ \cite{PaperI}, $\sigma_k\in(0,1)$; parallel move: sources unchanged:
+\begin{equation*}
+\lambda^{\rm red}_p=\lambda_p+\textstyle\sum_k\sigma_k\lambda_{u_k},\qquad \lambda^{\rm red}_{p'}=\lambda_{p'}+\sum_k(1-\sigma_k)\lambda_{u_k}\ \ne0\ \text{for generic }\lambda ;
+\end{equation*}
+$\{\lambda_v\ne0\ \forall v\}$ is invariant under S and P; Y0 never applies; S, P reduce exactly the series--parallel graphs. \qedhere
+\end{proof}

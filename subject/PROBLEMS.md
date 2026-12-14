@@ -9,9 +9,10 @@ $$\mathcal K_\Gamma=\int_{\Delta_\Gamma}e^{-P(t)}\,U(t)^{-H-T/2}\,W_\Gamma(t;\la
 $W_\Gamma$: wedge of the real and holomorphic Wick blocks. State and prove the analogue for $V=V_{\rm bulk}\sqcup V_{\rm def}\sqcup V_{\rm bdy}$: grounded Laplacian $L_{II}$ on integrated coordinates, Schur complement $L_{DD}-L_{DI}L_{II}^{-1}L_{ID}$ on fixed coordinates, Dirichlet and Neumann boundary vertices at $x^{\mathbb R}=0$; convergence domain.
 Proved: $V=V_{\rm bulk}$, all $\kappa_v$, all finite current words ([bulk Fourier](../explore/circuit-general/bulk-fourier/README.md)); straight-line defect vertices at $T=0$ and crossings at $(H,T)=(1,2)$ ([line defects](../explore/line-defects/README.md)). Open: boundary vertices; general defect curves.
 
-**A2 (Reach theorem)** [open]
+**A2 (Reach theorem)** [partial]
 $$\mathcal R_{H,T}(n)=\{\Gamma:\ \Gamma\xrightarrow{\ \mathrm{SP},\ \mathrm{Y\Delta},\ \text{ears},\ \text{forest elimination}\ }\varnothing\}\subset\mathcal G_{H,T}(n):\ \text{characterize for all }n.$$
 Data, $D=2$, $n=1,\dots,6$: $|\mathcal G|=1,1,3,13,70,608$; SP $1,1,2,5,12,39$; Y–Δ reducible $1,1,3,11,57,412$ ([counts](../results/graph_counts.txt)); $n=7$: $|\mathcal G|=7222$, SP $136$; $D=3$, $n=5$: $6856$, SP $618$; $D=4$, $n=4$: $1798$, SP $317$ ([atlas](atlas/README.md)). $D\ge3$: every tight composite move is two-terminal (PLAN §10).
+Proved 2026-12-14 ([foundations text](foundations/text/main.pdf) Proposition 7.5): $\lambda_v\ne0$ for every $v$ (generic) $\Rightarrow$ reducible by S, P, Y0 $\iff$ series–parallel. Proved earlier: marked product forests reduce; $D\ge3$ tight composite eliminations are two-terminal. Open: characterization of S, P, Y0-reducibility at sources on bivalent vertices only ($|B\setminus SP|=1,11,1,1,1$ at $(D,n)=(3,3),(3,4),(4,3),(5,3),(6,3)$; $32$ irreducible $K_5$-cored graphs at $(2,6)$).
 
 **A3 (Stable level through five loops)** [conj] (Paper I, Conjecture periods:level-four)
 $$h_G\le5,\ \delta(G)\ge3,\ G\ \text{2-connected}:\qquad \mathcal P_q(G)=\mathcal P_4(G)\quad(q\ge4).$$
