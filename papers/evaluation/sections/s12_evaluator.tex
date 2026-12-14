@@ -427,6 +427,66 @@ cost&$24$&stated cell and period counts $=$ measured; $6$ route predictions&$24$
 \origin{closed forms, $T=1$: $\Tzero$, $\Jl$; atlas: $\Uhol$ at pole $q$; $\kappa\ne0$: $\Ttop$; $T\ge2$: $\Tzero=0$; fixed vertices: $\bar J^a$ for $\Jl$; sparsity: $\Tzero\wedge\Jl$ of degree $D\,h(S)\ge|I_S|$.}
 \replay{three guarded jobs, peak $1{,}271$ MB: \Repo{subject/evaluator/tests_c1.log}, \Repo{subject/evaluator/tests_c1_replay.log}; scan: \Repo{subject/evaluator/review_scan.log}, \Repo{subject/evaluator/REVIEW.md}.}
 
+\begin{calculation}[Fast exact evaluator]\label{calc:ev-fast}
+\texttt{evaluate\_fast}: exact $\mathcal K_\Gamma(\lambda;0)$, labels \eqref{eq:ev-id}; $G$: each maximal chain $c$ of $\Gamma$ replaced by one edge; \eqref{eq:ser-chain} chain by chain:
+\begin{equation}\label{eq:ev-fast}
+\begin{gathered}
+\mathcal K_\Gamma(\lambda;0)=\int_{\RP}\mathsf p_\star\,U^{-q_\star}\,\iota_E\textstyle\bigwedge_edt_e,\qquad \mathsf p_\star\in\Q[t],\\
+T=0:\ (\mathsf p_\star,q_\star)=(\mathsf p^\circ,n+H)\ \ \eqref{eq:ser-numerator},\qquad k_U=\max\{k:\ U^k\mid\mathsf p_\star\},\qquad \alpha'_c=\textstyle\sum_{e\in c}\alpha_e,\\
+\mathcal K_\Gamma(\lambda;0)=\sum_{\alpha'}\Big(\sum_{\alpha\mapsto\alpha'}\big[t^{\alpha-1}\big]\frac{\mathsf p_\star}{U^{k_U}}\,\prod_c\frac{\prod_{e\in c}(\alpha_e-1)!}{(\alpha'_c-1)!}\Big)\,I_{q_\star-k_U}(G;\alpha')
+\end{gathered}
+\end{equation}
+Routes, first that applies; support: monomials of $\mathsf p_\star/U^{k_U}$; old: $\mathsf{Ev}$, one guarded process per entry; fast: one process:
+\begin{center}\scriptsize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrr@{}}
+route&condition; arithmetic&entries&old [s]&fast [s]\\\hline
+zero&\evcell{$T=1$, $n$ odd (Corollary~\ref{cor:vanishing}); $T\ge2$;\\ $\Gamma\notin\mathcal G_{H,T}(n)$ (Corollary~\ref{cor:phy-matroid})}&$421$&$0.43$&$0.04$\\
+series--parallel&$T=0$, $H<6$; \eqref{eq:spmove}, \eqref{eq:dirichlet} in exact fractions&$170$&$29.67$&$10.36$\\
+periods over $\Z[t]$&\evcell{$T=0$: $\det$ over $\Z[t]$, Laplace (Bareiss for layers above $3{,}000$ minors),\\ exact division by $U$; $T=1$, support $>5\cdot10^4$: centred Gaussian $\xi_e$,\\ $\mathbb E\,\xi_e^2=(2t_e)^{-1}$, polarization, $n\in\{2,4\}$}&$362$&$2{,}860.37$&$505.97$\\
+periods mod $p$&\evcell{$T=1$, support $\le5\cdot10^4$: $\mathsf p_\star/U^{k_U}$ modulo primes $p<2^{25}$;\\ CRT, rational reconstruction, check at one further prime}&$86$&$898.77$&$48.20$\\\hline
+total&&$1{,}039$&$3{,}789.24$&$564.57$
+\end{tabular}
+
+\smallskip
+\begin{tabular}{@{}llrrrr@{}}
+$(T,n,H)$&core&entries&old [s]&fast [s]&old/fast\\\hline
+$(1,4,2)$&$K_4$&$8$&$1{,}705.98$&$69.94$&$24.4$\\
+$(0,3,6)$&$K_4$&$131$&$714.68$&$279.02$&$2.6$\\
+$(0,4,3)$&$K_4$&$21$&$466.73$&$51.29$&$9.1$\\
+$(1,4,2)$&series--parallel&$66$&$274.04$&$34.32$&$8.0$\\
+$(0,4,3)$&prism&$3$&$176.49$&$8.25$&$21.4$\\
+$(0,3,6)$&series--parallel&$109$&$140.82$&$55.53$&$2.5$\\
+other&&$701$&$310.50$&$66.22$&$4.7$
+\end{tabular}\qquad
+\begin{tabular}{@{}lllrrr@{}}
+$(1,4,2)$, $K_4$&$k_U$&route (support)&fast [s]&old [s]&old/fast\\\hline
+C0264&$2$&mod $p$&$0.59$&$157.03$&$266$\\
+C0273&$2$&mod $p$&$0.62$&$116.29$&$186$\\
+C0281&$2$&mod $p$&$0.58$&$157.26$&$270$\\
+C0284&$2$&mod $p$&$0.62$&$181.81$&$295$\\
+C0266&$1$&$\Z[t]$ ($165{,}450$)&$10.21$&$362.04$&$35$\\
+C0305&$1$&$\Z[t]$ ($143{,}623$)&$14.78$&$302.47$&$20$\\
+C0329&$1$&$\Z[t]$ ($177{,}302$)&$10.51$&$159.63$&$15$\\
+C0330&$1$&$\Z[t]$ ($166{,}727$)&$32.03$&$269.45$&$8.4$
+\end{tabular}
+\end{center}
+$(T,n,H)=(0,3,6)$, core $K_4$, C0654, C0655, C0700, C0760, C0879; $N=19$ edge variables:
+\begin{equation*}
+k_U=0,\quad \deg_t\mathsf p_\star=nq_\star-N=3\cdot9-19=8,\quad \deg_{t_e}\mathsf p_\star\le2,\quad 68{,}220\le\#\text{monomials}(\mathsf p_\star)\le176{,}608 .
+\end{equation*}
+Equality: exact fractions on canonical labels against \texttt{values\_computed.json} \eqref{eq:ev-tests} and the stored $n=5$ values:
+\begin{equation}\label{eq:ev-fastvalues}
+\rbox{\begin{gathered}
+n\le4:\ \ 1{,}039/1{,}039\ \text{equal};\\ \frac{\sum\text{old}}{\sum\text{fast}}=\frac{3{,}789.24\ \text{s}}{564.95\ \text{s}}=6.7,\qquad \text{replay}:\ \frac{3{,}789.24\ \text{s}}{573.93\ \text{s}}=6.6;\\
+(T,n,H)=(1,4,2),\ \text{core}\ K_4,\ k_U=2:\ \ \text{old/fast}=186\text{--}295;\\ n=5:\ \ 99/99\ \text{equal}\ \ (29\ \text{at}\ (2,0),\ 70\ \text{zeros at}\ (1,1))
+\end{gathered}}
+\end{equation}
+Peak RSS $1{,}493$ MB, replay $1{,}334$ MB; $n=5$: one guarded process per entry, periods route $170.40$ s, replay $172.11$ s.
+\end{calculation}
+\origin{zero: Pfaffian factor $\Tzero$ ($\rho_n=0$) and the sparsity of $\Tzero\wedge\Jl$; pole $q_\star-k_U$, periods: Kirchhoff factor $\Uhol$; $\mathsf p_\star$: current factor $\Jl$, at $T=1$ with $\Tzero$ through $\xi_e$.}
+\replay{\Repo{subject/fast/fast.py}, \Repo{subject/fast/t1mod.py}, \Repo{subject/fast/FAST.md} (\S\S1--5), \Repo{subject/fast/probe_numerator.log}.}
+\replay{\Repo{subject/fast/bench_fast.log}, \Repo{subject/fast/bench_fast_replay.log}; $n=5$: \Repo{subject/fast/bench_n5.log}, \Repo{subject/fast/bench_n5_replay.log}.}
+
 \subsection{Independent verification}\label{sec:ev-independent}
 
 \begin{calculation}[Independent verification of twenty statements]\label{calc:ev-independent}
