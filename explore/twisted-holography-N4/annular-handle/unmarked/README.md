@@ -18,6 +18,12 @@ complexes, with agreement through any prescribed finite jet.
 The [independent calculation](../../../../notes/reviews/2026-12-13-auxiliary-frame-check.md)
 checks the obstruction directly in the Taylor algebra.
 
+Assuming frame invariance, stability and calibration on affine
+diagonals, the [descent calculation](frame-descent.md) selects a
+unique polynomial class. The [finite test](../../../../notes/reviews/2026-12-13-frame-descent.md)
+uses two frame multipliers. A dynamical derivation of the source
+remains open.
+
 The [protected flavour calculation](protected.md) compares the
 regular symmetry action with the brane. The [higher pairs](higher.md)
 test the full equivariant class. The [Laurent operators](fourier.md)

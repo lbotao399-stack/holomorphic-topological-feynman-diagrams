@@ -1,5 +1,9 @@
 # A transverse brane pair and its quantum point insertion
 
+The [affine image theorem](unit_log.md) determines all orders of
+the connected logarithm for determinant-one affine tags under the
+prescribed coupling. See the [independent jet calculation](../../../../notes/reviews/2026-12-13-unit-log.md).
+
 This gives the [gauged endpoint operator](../../finiteN_k2/quantum-brane/README.md)
 from a specified transverse brane action. The two new ingredients
 are the compactly supported mixed-arrow pairing and a selection rule
