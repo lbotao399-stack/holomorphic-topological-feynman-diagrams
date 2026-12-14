@@ -1,0 +1,27 @@
+\section{Worked calculation}\label{sec:worked}
+
+\begin{calculation}[Banana at $(H,T)=(1,0)$]\label{calc:banana}
+$\Gamma=B_{n+1}$: vertices $0,1$, $v_*=1$, edges $e_0,\dots,e_n$, all $0\to1$; source $\lambda_0=-\lambda_1$:
+\begin{equation}\label{eq:banana}
+\rbox{\mathcal K_{B_{n+1}}(\lambda;0)=\frac{\lambda_0^{\,n}}{n!}}
+\end{equation}
+\end{calculation}
+\begin{proof}
+\step{1}{Graph} \eqref{eq:count}, $D=1$: $|V|=2$, $|I|=n+1$; $C_{re}=\epsilon_r(\delta_{re}-\delta_{r+1,e})$, $r=0,\dots,n-1$:
+\begin{equation*}
+\det\begin{pmatrix}B^{\mathsf T}\\C\end{pmatrix}\Big|_{\epsilon=1}=(-1)^n(n+1)\ \Rightarrow\ \epsilon_0=(-1)^n,\ \epsilon_{r\ge1}=1 .
+\end{equation*}
+\step{2}{Rules} \eqref{eq:network}, $\Lambda=\sum_et_e^{-1}$, $\phi=\lambda_0/\Lambda$, $a_e=d\log t_e$:
+\begin{gather*}
+y_e=\frac{\phi}{t_e},\qquad \psi_r=\epsilon_r\,\phi\,(a_r-a_{r+1}),\\
+\textstyle\bigwedge_{r=0}^{n-1}(a_r-a_{r+1})=\sum_k(-1)^{n-k}\bigwedge_{j\ne k}a_j=(-1)^n\big(\prod_et_e\big)^{-1}\iota_E\bigwedge_edt_e,\\
+U=\Big(\prod_et_e\Big)\Lambda,\qquad
+\Omega_\Gamma=U^{-1}\prod_r\psi_r=\lambda_0^{\,n}\Big(\prod_et_e\Big)^{n-1}U^{-n-1}\,\iota_E\textstyle\bigwedge_edt_e .
+\end{gather*}
+\step{3}{Integral} \eqref{eq:period}, \eqref{eq:duality}, $B_{n+1}^*=C_{n+1}$, $q=n+1$, $\alpha_e=n$:
+\begin{equation*}
+\mathcal K_{B_{n+1}}=\lambda_0^{\,n}\,I_{n+1}(B_{n+1};n,\dots,n)=\lambda_0^{\,n}\,I_{n+1}(C_{n+1};1,\dots,1)=\lambda_0^{\,n}\int_{\Delta^n}d^nt .
+\end{equation*}
+\step{4}{Value} $\int_{\Delta^n}d^nt=1/n!$. \qedhere
+\end{proof}
+\origin{check: \texttt{htk.kernel\_exact(graph.banana(n+1),[[3],[-3]])}$\,=3^n/n!$, $n=1,\dots,5$; $R_{1,0,n}=\Q$ \eqref{eq:ring}.}
