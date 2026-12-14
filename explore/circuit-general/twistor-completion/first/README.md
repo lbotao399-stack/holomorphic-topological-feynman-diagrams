@@ -48,6 +48,12 @@ Nine suffice at every positive length with constant padding,
 and eight cannot do so. The [independent cut census](../../../../notes/reviews/2026-12-13-level-cuts.md)
 checks the complete lists.
 
+The [four-spoke theorem](four_spokes.md) completes all 191 historical
+four-spoke inputs. The first four labels in the ordered list
+$0,1,3,4,6$ work over the rationals. All five are needed over
+the reals and suffice over the algebraic closure. With the bare
+row supplied there is a separate [cycle criterion](../../../../notes/reviews/2026-12-13-cycle-r24.md).
+
 ## Prefix moments
 
 Let $n=5$, $H=3$. Compress the 16 edges to their ten maximal

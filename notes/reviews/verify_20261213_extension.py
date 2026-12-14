@@ -5198,6 +5198,61 @@ def verify_prism_wilson():
     return [p/"README.md",p/"check.json",p/"check.py"]+[REV/(q+e) for e in (".md",".py",".json")]
 
 
+def verify_complete_four_spokes():
+    from hashlib import sha256
+    from math import prod
+    b=ROOT/"explore/circuit-general/twistor-completion/first"
+    v="2026-12-13-"
+    a=read(b/"wheel_r24.json")
+    k=read(b.parent/"kernels.json")
+    four=[g for g in k if g["core"]=="W4"]
+    target=[g["index"] for g in four if any(map(Fraction,g["channels"].values()))]
+    second=[i for i in target if k[i]["classification"]=="R2"]
+    h=REV/(v+"twistor-r24.jsonl")
+    r=[json.loads(z) for z in h.read_text().splitlines()]
+    require(len(four)==191 and len(target)==186 and [244]+[g["index"] for g in a]==second
+            and len(a)==len(r)==113 and sum(g["terms"] for g in a)==3967105
+            and sum(g["histograms"] for g in r)==154003
+            and sum(c["nodes"] for g in r for c in g["geometry"])==276375,
+            "Remaining level-two four-spoke tables")
+    for x,y in zip(a,r,strict=True):
+        i=x["index"]
+        t=x["all_currents"]
+        u=x["header"]
+        require(i==y["index"] and x["cotrees"]==y["cotrees"]==114
+                and x["bare"]==y["bare"]==[k[i]["channels"][j] for j in ("0","3","5")]
+                and [p["prime"] for p in y["geometry"]]==u["primes"] and prod(u["primes"])>2*int(u["bound"])
+                and len(t)==16 and all(len(row)==3 and all(len(z)==3 and all(map(Fraction,z))
+                    for z in row) for row in t) and x["report"]["histograms"]==y["histograms"]
+                and sha256(json.dumps(t).encode()).hexdigest()==y["current_sha256"],
+                "Original W4 current comparison at "+str(i))
+        for j in range(3):
+            for c in range(3):
+                flow=[Fraction(0) for _ in k[i]["full_balanced_sources"]]
+                for (start,end),row in zip(k[i]["original_edges"],t,strict=True):
+                    flow[start]+=Fraction(row[j][c])
+                    flow[end]-=Fraction(row[j][c])
+                require(flow==[s[j]*Fraction(x["bare"][c]) for s in k[i]["full_balanced_sources"]],
+                        "Signed historical conservation at "+str(i))
+    f=read(b/"four_spokes.json")
+    w,g,c=[read(REV/(v+n+".json")) for n in ("w4-support","w4-real","cycle-r24")]
+    require([t["index"] for t in f["records"]]==target and [t["index"] for t in g["records"]]==second
+            and [t["index"] for t in c["rows"]]==second
+            and [z["index"] for z in four if z["index"] not in target]==w["zero"]
+            and [w[n]["count"] for n in ("first","lower","padding","nests")]==[284,0,389,1797]
+            and w["nests"]["first"]==[[0,1,3,4,6],[0,1,3,4,6,10,12,13,14]]
+            and sum(t["positive"]+t["negative"] for t in w["terms"].values())==8928
+            and (c["top"],c["failures"],c["discriminants"])==(2280,12,5358),
+            "Five and nine label census over all four-spoke originals")
+    require(f["real"]==g["counts"]=={"0":2,"2":46,"4":49,"6":17} and f["real_total"]==390
+            and len(g["legendre"])==114 and len(g["obstructions"])==18
+            and [dict(edges=z["edges"],real=z["real"]) for z in f["obstructions"]]==g["obstructions"]
+            and [z["real"] for z in f["records"] if "real" in z]==[z["real"] for z in g["records"]]
+            and all(t["determinant"] for t in f["records"]),"Opposite W4 pencils and real lower bound")
+    return [h,b/"wheel_r24.json",REV/(v+"twistor-r24.md"),REV/(v+"cycle-r24.md"),REV/(v+"cycle-r24.json")]+[
+        p/(n+e) for p,n in ((b,"four_spokes"),(REV,v+"w4-support"),(REV,v+"w4-real")) for e in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5429,7 +5484,8 @@ def assessment():
     evidence += verify_turn_chains()
     evidence += verify_triangle_scalar()
     evidence += verify_prism_wilson()
-    increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
+    evidence += verify_complete_four_spokes()
+    increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
