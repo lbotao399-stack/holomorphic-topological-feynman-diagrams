@@ -6963,6 +6963,19 @@ def verify_paired_faces():
               for e in (".md",".json",".py")])
 
 
+def verify_prism_fold():
+    b=ROOT/"explore/five-d-cs-costello/order-six/paired-extra"
+    z=read(b/"prism_fold.json")
+    t=z["tests"]
+    require([r[0] for r in t]==[0,33,71,181] and t[0][2]<0 and t[1][1]>0 and t[2][1]>0 and t[3][2]<0
+            and all(lo<=hi for s,lo,hi in t),"two simple positive roots on core 59")
+    a=z["bounds"]
+    require(a[0][1]<0 and a[1][0]>0 and a[2][1]<0 and z["folded"]==780 and z["bounded"]==175
+            and z["wheels"]=={"3":68,"4":925} and (z["margin"],z["gap"],z["order"])==(4,12,3),
+            "signed five-vertex bounds")
+    return [b/("prism_fold."+e) for e in ("md","json","py","cpp")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7300,6 +7313,7 @@ def assessment():
     evidence += verify_twelve_triangle()
     evidence += verify_flux_growth()
     evidence += verify_paired_faces()
+    evidence += verify_prism_fold()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(3071,8192), "B6": Fraction(1535,2048), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

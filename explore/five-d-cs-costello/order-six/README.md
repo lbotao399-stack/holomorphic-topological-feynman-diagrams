@@ -59,7 +59,10 @@ monomials on a face of core 41. The [prism](paired-extra/prism.md)
 reduces a sixth-power face of core 59 to 492 distinct wheels.
 The [three-power calculation](paired-extra/prism_lower.md) includes
 these six terms among 167. [Signed bounds](paired-extra/prism_bound.md)
-cover all 208 terms on this face. Across cores 28, 32, 41 and 59
+cover all 208 terms on this face. [Combining after both star
+integrations](paired-extra/prism_fold.md) proves all three coefficient
+signs, two positive roots in squared rank, positivity at ranks 6–8
+and negativity with all six derivatives from rank 14. Across cores 28, 32, 41 and 59
 the exact count is 37,913 + 66 + 190 + 167 = **38,336** distinct
 integrated monomials.
 The evaluations use the undeformed integrals and specify the
