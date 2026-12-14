@@ -6,7 +6,7 @@ import sympy as S
 from resistance import canonical, density, digest, moved, shapes
 
 
-def numerator():
+def numerator(channel=0):
     edges = ((0, 2), (0, 3), (1, 2), (1, 4), (2, 5), (3, 4), (3, 5), (4, 5))
     count = 0
     total = 0
@@ -18,7 +18,7 @@ def numerator():
             if key != edges:
                 continue
             count += 1
-            coeff = 2359296 * weights[0] / len(perms)
+            coeff = 2359296 * weights[channel] / len(perms)
             assert coeff.denominator == 1
             for perm in perms:
                 X, H, Y = (moved(v, perm) for v in (x, h, y))

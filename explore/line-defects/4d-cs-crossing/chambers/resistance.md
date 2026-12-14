@@ -57,6 +57,11 @@ checks the transverse coefficients.
 The [adjacent square](square-adjacent/README.md) admits a weight-six
 bound on both channels with algebraic letters. The [independent calculation](../../../../notes/reviews/2026-12-13-square-adjacent.md)
 checks 48 coefficients in the two pole orders.
+The [scalar triangle](triangle_scalar.md) leaves just
+$$
+ d=\frac{87-22\pi^2-384\zeta(3)}{552960\pi^2}
+    +J_3(P_d)+J_4(P_d)+J_5(P_d)+J_6(P_d).
+$$
 All nonzero coefficients on graph 1 are positive in $P_b$ and
 negative in $P_d$, so these strict signs persist after integration.
 On graphs 3 through 6 both signs of polynomial coefficients occur

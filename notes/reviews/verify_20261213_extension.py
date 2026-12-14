@@ -5170,6 +5170,16 @@ def verify_turn_chains():
     return [b/(n+e) for n in ("turn_marked","turn_terminal") for e in (".md",".py",".json")]
 
 
+def verify_triangle_scalar():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers"
+    p="2026-12-13-wilson-scalar"
+    t,w=read(b/"triangle_scalar.json"),read(REV/(p+".json"))
+    require(t["numerator"]==w["numerator"]==read(b/"resistance.json")[1]["channels"][1]["sha256"]
+            and t["identities"]==19 and t["pi2_d"]==w["pi2_d"]==["29/184320","-1/1440","-11/276480"],
+            "All four contributions to the second triangle channel, including the angular integrations")
+    return [a/(n+e) for a,n in ((b,"triangle_scalar"),(REV,p)) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5399,6 +5409,7 @@ def assessment():
     evidence += verify_square_opposite()
     evidence += verify_square_adjacent()
     evidence += verify_turn_chains()
+    evidence += verify_triangle_scalar()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

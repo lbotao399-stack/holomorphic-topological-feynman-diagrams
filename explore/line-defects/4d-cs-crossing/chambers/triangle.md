@@ -12,7 +12,9 @@ $$
      +\frac{10\pi^2-93+48\zeta(3)}{276480\pi^2}
      +J_3(P_b)+J_5(P_b).
 $$
-The $d$ channel on graph 1 is separate.
+The [second channel](triangle_scalar.md) on graph 1 also has
+a closed value. Its [independent integration](../../../../notes/reviews/2026-12-13-wilson-scalar.md)
+uses the same signed input and a separate Fourier summation.
 
 ## The pair of spokes at vertex 2
 
