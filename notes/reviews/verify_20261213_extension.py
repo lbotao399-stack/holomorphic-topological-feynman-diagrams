@@ -2807,6 +2807,20 @@ def verify_special_fourth():
                for e in (".md",".py",".json")])
 
 
+def verify_ordered_sign():
+    b = ROOT/"explore/physics/3d-induced-level"
+    data = read(b/"fan_sign.json")
+    audit = read(REV/"2026-12-13-fan-sign.json")
+    require(data["symbolic"] == audit["ordered"] and
+            sum(audit["recurrence"].values()) == 1470, "Mixed endpoint moments")
+    require(data["oriented"][-1] == [16,2,66,1] and
+            data["ordered"] == [[n,(-1)**(n//2),str(Fraction(6*2**n,
+              factorial(n)*(n+1)**2*(n+2)))] for n in range(4,42,2)],
+            "Ordered even-loop Ward coefficients")
+    return [p.with_suffix(e) for p in (b/"fan_sign",REV/"2026-12-13-fan-sign")
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2904,6 +2918,7 @@ def assessment():
     evidence += verify_level_eight()
     evidence += verify_sign_chambers()
     evidence += verify_special_fourth()
+    evidence += verify_ordered_sign()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}

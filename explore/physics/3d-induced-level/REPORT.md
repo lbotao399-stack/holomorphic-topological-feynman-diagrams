@@ -2,6 +2,11 @@
 
 Tags: [chk] exact over $\mathbb Q$; [chk mod p] primes $2^{31}-1$, $2^{31}-19$; [drv]; [src]; [open]. Paper II: Section `sec:3d-induced`, Proposition `prop:3d-induced`, Table `tab:3d-induced`, open problem 1.
 
+The [even-order normalization](fan_sign.md) follows from the ordered
+heat integral and independently from one abelian Ward coefficient at
+each even order. The [endpoint calculation](../../../notes/reviews/2026-12-13-fan-sign.md)
+also gives every joint moment of the two fan endpoints.
+
 The [fourth-order calculation](fourth.md) determines both absolute
 arrows at spin six for any two nonzero abelian charges in the
 flavour-neutral sector. The [level comparison](level_six.md)
