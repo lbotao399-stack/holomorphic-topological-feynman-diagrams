@@ -6919,6 +6919,19 @@ def verify_twelve_triangle():
             for e in (".md",".json",".py")]
 
 
+def verify_flux_growth():
+    b=ROOT/"explore/twisted-holography-N4/symmetry"
+    n="2026-12-14-flux-hits"
+    x,y=read(b/"growth.json"),read(REV/(n+".json"))
+    cases=[(g,k) for g in range(1,11) for k in range(2,g+2)]
+    require([(v["genus"],v["hits"]) for v in x]==[tuple(t[:2]) for t in y]==cases
+            and len(y)==len(x)==55 and all(Fraction(t[-1])!=0 for t in y),"angular tests")
+    require(all(v["planar"]==2*v["genus"] and v["labels"]==v["planar"]+v["hits"]
+                and Fraction(v["cofactor"])!=0 and v["subset"]<Fraction(v["attained"])<v["upper"]
+                and Fraction(v["flux_voltage"])>0 for v in x),"five-dimensional witnesses")
+    return [p/(a+e) for p,a in ((b,"growth"),(REV,n)) for e in (".md",".py",".json")]+[REV/"2026-12-14-one-hit.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7254,9 +7267,10 @@ def assessment():
     evidence += verify_all_marked()
     evidence += verify_positive_fifteen()
     evidence += verify_twelve_triangle()
+    evidence += verify_flux_growth()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
-                  "B5": Fraction(3071,8192), "B6": Fraction(767,1024), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(3071,8192), "B6": Fraction(1535,2048), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
