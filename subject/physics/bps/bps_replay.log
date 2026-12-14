@@ -1,0 +1,156 @@
+# ---- bps_kernels.py (replay 2026-12-14, lead session)
+[ok] n=1: fan_current_moment = kernel_exact(fan(1)) on spoke words, degree <= 4 (210/210)
+[ok] n=2: fan_current_moment = kernel_exact(fan(2)) on spoke words, degree <= 3 (252/252)
+[ok] n=1: LLC density integral = 1/((n!)^3 (n+1)) (1/2)
+[ok] n=1: sum_j w^f_j = sum_j w^l_j = 1 (translation) 
+[ok] n=1: LLC endpoint-weight moments = htk fan_endpoint_moment, total degree <= 4 (70/70)
+[ok] n=2: LLC density integral = 1/((n!)^3 (n+1)) (1/24)
+[ok] n=2: sum_j w^f_j = sum_j w^l_j = 1 (translation) 
+[ok] n=2: LLC endpoint-weight moments = htk fan_endpoint_moment, total degree <= 3 (84/84)
+LLC n=2 weights: w^f = [r1*r2*r3 - r1*r2 - r1*r3 + 1, -r1*r2*r3 + r1*r2, r1*r3]  w^l = [-r2*r4 + r4, r2*r4, 1 - r4]
+all checks: True  wall 2.5 s
+GUARD: exit 0, peak rss 103 MB, wall 3.1 s
+# ---- bps_sizes.py (replay 2026-12-14, lead session)
+sector (theta;n+,n-)_Y        level  colour-wt0  SU(2)-inv  G-inv
+(4,4,4;0,0)_6                 24         536         53      4
+(4,4,4;0,0)_7                 24        1626        153     11
+(4,4,4;0,0)_8                 24        2998        232      9
+(3,3,3;1,1)_5                 24        8473       1000     55
+(3,3,3;1,1)_6                 24       30600       3213    124
+(3,3,3;1,1)_7                 24       52742       4533    116
+(2,2,2;2,2)_5                 24       54416       6340    223
+(2,2,2;2,2)_6                 24       90264       9530    258
+(2,2,2;2,2)_7                 24       71408       6318    123
+(1,1,1;3,3)_4                 24       12130       1907     77
+(1,1,1;3,3)_5                 24       20137       2542    109
+(1,1,1;3,3)_6                 24       14091       1600     61
+(0,0,0;4,4)_3                 24         175         29      3
+(0,0,0;4,4)_4                 24         325         51      8
+wall 50.3 s
+GUARD: exit 0, peak rss 68 MB, wall 50.7 s
+# ---- bps_d2.py (replay 2026-12-14, lead session)
+[    0.0 s] start
+O_0: 117 monomials (normalized: smallest |coefficient| = 1)
+  [chk] gauge e O_0 = 0: True
+  [chk] SU(3) E_12 O_0 = 0: True
+  [chk] SU(3) E_23 O_0 = 0: True
+  [chk] SU(2)_R O_0 = 0: True
+  [chk] Q~_0 O_0 = 0 (relative): True;  (with undifferentiated c kept): True
+[    0.7 s] G-singlet dims (4,4,4;0,0)_{6,7,8}: 4 11 9
+  [chk] Q~_0^2 = 0 on (4,4,4;0,0)_6 -> _8: True
+  rank Q~_0: _6->_7 = 4, _7->_8 = 6;  dim ker = 5;  dim H(Q~_0) on (4,4,4;0,0)_7 singlets = 1
+  [chk] O_0 in ker: True;  O_0 not in im Q~_0: True
+  class representatives at (4,4,4;0,0)_7: O_0 + 0 further
+  |Q~_1 z| = [3465] terms;  |Q~_2 z| = [450] terms
+  Q~_2 O_0 != 0: True
+[   18.0 s] G-singlet dims S5, S6, S7 = (3,3,3;1,1)_{5,6,7}: 55 124 116
+[   25.1 s] Q~_0 matrices S5->S6, S6->S7 built
+  [chk] Q~_0^2 = 0 on S5 -> S7: True
+  rank Q~_0: S5->S6 = 42, S6->S7 = 77;  dim H(Q~_0) on S6 singlets = 5
+  d_1[z_0] = 0 (Q~_1 z in Q~_0(S6)): True   (z_0 = O_0)
+[   42.3 s] G-singlet dim T6 = (2,2,2;2,2)_6: 258
+[   62.5 s] Q~_1 matrix S6 -> T6 built
+[   67.3 s] G-singlet dim T5 = (2,2,2;2,2)_5: 223
+[   75.1 s] Q~_0 matrix T5 -> T6 built
+[  105.7 s] G-singlet dim T7 = 123; Q~_0 matrix T6 -> T7 built
+  [chk] Q~_0^2 = 0 on T5 -> T7: True
+  rank Q~_0: T5->T6 = 147, T6->T7 = 100;  dim H(Q~_0) on T6 singlets = 11
+  [chk] Q~_1(ker Q~_0|S6) is Q~_0-closed (T6 -> T7): True
+  rank d_1 : H(S6) -> H(T6) = 0  (graviton control: expected 0)
+  z_0 (O_0): Q~_2 z + Q~_1 O~_1 is Q~_0-closed: True;  d_2[z] = 0: True
+    Q~_2 O_0 in T6 coordinates: 3 nonzero; Q~_2 O_0 in Q~_0(T5): False; Q~_2 O_0 in Q~_0(T5) + Q~_1(ker Q~_0|S6): False
+    Q~_1 O~_1 (particular O~_1) in Q~_0(T5): False
+[  110.8 s] O~_1: 6669 monomials (42 S6 coordinates);  O~_2: 29513 monomials (141 T5 coordinates)
+  [chk] polynomial identity Q~_0 O~_1 + Q~_1 O_0 = 0: True
+  [chk] polynomial identity Q~_0 O~_2 + Q~_1 O~_1 + Q~_2 O_0 = 0: True
+  coefficient data: O~_1 coefficients (denominators) [1, 2, 4]
+                    O~_2 coefficients (denominators) [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 96]
+[  115.2 s] done
+GUARD: exit 0, peak rss 741 MB, wall 116.0 s
+# ---- bps_full.py (replay 2026-12-14, lead session)
+[    0.0 s] O_0: 117 monomials
+  |Q~_m O_0|, m = 1..4: [3465, 450, 0, 0] terms
+[    9.2 s] source singlet dims X_1..X_4: [124, 223, 77, 3]
+[   28.2 s] order 1: target ((3, 3, 3), 1, 1, 7) singlets 116; Q~_0 rank 77
+[   73.5 s] order 2: target ((2, 2, 2), 2, 2, 6) singlets 258; Q~_0 rank 147
+[   93.8 s] order 3: target ((1, 1, 1), 3, 3, 5) singlets 109; Q~_0 rank 60
+[   95.5 s] order 4: target ((0, 0, 0), 4, 4, 4) singlets 8; Q~_0 rank 3
+  joint system: 427 unknowns, 491 equations, solvable: True
+  orders 1..1 solvable: True
+  orders 1..2 solvable: True
+  orders 1..3 solvable: True
+  orders 1..4 solvable: True
+[   95.9 s] O~_1..O~_4: [23757, 23993, 850, 0] monomials
+  [chk] order hbar^0: sum_a Q~_a O~_{0-a} = 0 (polynomial identity): True
+  [chk] order hbar^1: sum_a Q~_a O~_{1-a} = 0 (polynomial identity): True
+  [chk] order hbar^2: sum_a Q~_a O~_{2-a} = 0 (polynomial identity): True
+  [chk] order hbar^3: sum_a Q~_a O~_{3-a} = 0 (polynomial identity): True
+  [chk] order hbar^4: sum_a Q~_a O~_{4-a} = 0 (polynomial identity): True
+  [chk] order hbar^5: sum_a Q~_a O~_{5-a} = 0 (polynomial identity): True
+  [chk] order hbar^6: sum_a Q~_a O~_{6-a} = 0 (polynomial identity): True
+  [chk] order hbar^7: sum_a Q~_a O~_{7-a} = 0 (polynomial identity): True
+  [chk] order hbar^8: sum_a Q~_a O~_{8-a} = 0 (polynomial identity): True
+  O~_4 = []
+[  120.1 s] done
+GUARD: exit 0, peak rss 722 MB, wall 121.0 s
+# ---- bps_controls.py (replay 2026-12-14, lead session)
+(a) K = sum_I gamma^I . beta_I in (1,1,1;0,0)_2:  Q~_0 K = {Fraction(-6, 1)} * c_ABC gamma^1A gamma^2B gamma^3C  (nonzero: True)
+    Q~_1 K = 2 g_DE (d x^D_0)(d x^E_0) [bps_nilp.log];  K not Q~_0-closed => K absent from E_1, ..., E_inf
+[   24.1 s] S5, S6, S7 singlets 55 124 116; dim H(Q~_0)|S6 = 5
+[   67.3 s] T5, T6 singlets 223 258; dim ker Q~_0|T5 = 76
+  graviton z_0 in H(S6): d_1 z = 0: True
+  graviton z_1 in H(S6): d_1 z = 0: True
+  graviton z_2 in H(S6): d_1 z = 0: True
+  graviton z_3 in H(S6): d_1 z = 0: True
+  graviton z_4 in H(S6): d_1 z = 0: True
+  graviton z_0: Q~_0(Q~_2 z + Q~_1 O~_1) = 0 (polynomial): True
+  graviton z_1: Q~_0(Q~_2 z + Q~_1 O~_1) = 0 (polynomial): True
+  graviton z_2: Q~_0(Q~_2 z + Q~_1 O~_1) = 0 (polynomial): True
+  graviton z_3: Q~_0(Q~_2 z + Q~_1 O~_1) = 0 (polynomial): True
+  graviton z_4: Q~_0(Q~_2 z + Q~_1 O~_1) = 0 (polynomial): True
+[  112.2 s] V4, V5 = (1,1,1;3,3)_{4,5} singlets 77 109
+  rank Q~_0: V4 -> V5 = 60;  rank d_1 : H(T5) -> H(V5) = 0  (graviton control: expected 0)
+  rank d_2 : {d_1 = 0} in H(S6) -> E_2 at V5 = 0  (graviton control: expected 0)
+  graviton z_0: d_2 z = 0: True;  Q~_2 z in Q~_0(V4): False
+  graviton z_1: d_2 z = 0: True;  Q~_2 z in Q~_0(V4): False
+  graviton z_2: d_2 z = 0: True;  Q~_2 z in Q~_0(V4): False
+  graviton z_3: d_2 z = 0: True;  Q~_2 z in Q~_0(V4): False
+  graviton z_4: d_2 z = 0: True;  Q~_2 z in Q~_0(V4): False
+[  115.7 s] done
+GUARD: exit 0, peak rss 937 MB, wall 117.3 s
+# ---- bps_nilp.py 1 150
+SIGMA (delta x_J/delta C = SIGMA theta^{J^c}): {0: 1, 1: -1, 2: 1, 3: 1, 4: -1, 5: -1, 6: 1, 7: -1}
+[ok] SIGMA gamma^1 (J=1): -1 [LLC (-theta2 theta3)] 
+[ok] SIGMA x_23 (J=6): +1 [LLC beta_1 = -x_23 -> -theta_1] 
+[ok] LLC eq-2-26 (Konishi anomaly): Q~_1(x^A_1 x^B_23) = C_ARD C_BRE (d x^D_0)(d_+^a x^E_0), coefficient 1 
+[ok] LLC eq-2-27: Q~_1(x^A_23 x^B_13) = -(C_ARD C_BRE + C_BRD C_ARE)(d x^D_0)(d_+^a x^E_3) 
+[ok] LLC eq-2-28: Q~_2(x_23 x_13 x_12) = -(1/24) sum_sigma ccc (dd x_0)(dd x_0) 
+Q~_1(g_AB x^A_1 x^B_23) = 2 * g_DE (d x^D_0)(d x^E_0)
+[ok] Konishi singlet: ratio = T(adj) = 2 (sum_A C_ARD C_ARE = 2 delta_DE for SU(2)) 
+  => Q_1(gamma^1 . beta_1) = -2 (dx_0 . dx_0)/(64 pi^2) = -2 (ig)^2 (dc.dc)/(64 pi^2) = (g^2/(32 pi^2)) (d_{+a}c^D)(d_+^a c^D)  [norm_konishi.log (e): g^2/(32 pi^2)]
+  Q0Q0                   150/150 zero
+  Q0Q1+Q1Q0              150/150 zero
+  Q0Q2+Q1Q1+Q2Q0         150/150 zero
+  Q0Q2+Q2Q0 alone        114/150 zero
+  Q1Q1 alone             114/150 zero
+  transl                 900/900 zero
+  equiv                  3600/3600 zero
+  Q1Q1 terms (sum over words, nonzero control): 57112
+[ok] Q~_0^2 = 0 
+[ok] {Q~_0, Q~_1} = 0 
+[ok] Q~_0Q~_2 + Q~_1^2 + Q~_2Q~_0 = 0 
+[ok] control: Q~_1^2 != 0 on some words 
+[ok] [Q~_n, d_tot] = 0, n = 0,1,2 
+[ok] [Q~_n, D] = 0, D in {gauge e, f; SU(3) E_12, E_23, E_21, E_32; SU(2)_R raising, lowering} 
+  kappa = -[Q1Q1]/[Q0Q2+Q2Q0] over coefficients: {Fraction(1, 1): 8188}
+[ok] kappa forced = 1 (fan normalization 1/((n!)^3(n+1)), metric g = -2 kappa_std) 
+all checks: True  wall 13.3 s
+GUARD: exit 0, peak rss 457 MB, wall 14.1 s
+# ---- bps_nilp34.py 3 60
+[ok] sum_{a+b=3} Q~_a Q~_b = 0 (60/60 words; Q~_0Q~_3 + Q~_3Q~_0 != 0 on 20)
+[ok] kappa_3 forced = 1 in kappa(Q~_0Q~_3 + Q~_3Q~_0) + sum_{0<a<3} Q~_aQ~_{3-a} = 0 {Fraction(1, 1): 41111}
+[ok] sum_{a+b=4} Q~_a Q~_b = 0 (60/60 words; Q~_0Q~_4 + Q~_4Q~_0 != 0 on 11)
+[ok] kappa_4 forced = 1 in kappa(Q~_0Q~_4 + Q~_4Q~_0) + sum_{0<a<4} Q~_aQ~_{4-a} = 0 {Fraction(1, 1): 59228}
+[ok] [Q~_n, D] = 0 for n = 3, 4 (gauge, SU(3), SU(2)_R, total derivatives) (600/600)
+all checks: True  wall 88.5 s
+GUARD: exit 0, peak rss 848 MB, wall 89.9 s

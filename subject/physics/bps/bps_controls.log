@@ -1,0 +1,24 @@
+(a) K = sum_I gamma^I . beta_I in (1,1,1;0,0)_2:  Q~_0 K = {Fraction(-6, 1)} * c_ABC gamma^1A gamma^2B gamma^3C  (nonzero: True)
+    Q~_1 K = 2 g_DE (d x^D_0)(d x^E_0) [bps_nilp.log];  K not Q~_0-closed => K absent from E_1, ..., E_inf
+[   24.3 s] S5, S6, S7 singlets 55 124 116; dim H(Q~_0)|S6 = 5
+[   68.5 s] T5, T6 singlets 223 258; dim ker Q~_0|T5 = 76
+  graviton z_0 in H(S6): d_1 z = 0: True
+  graviton z_1 in H(S6): d_1 z = 0: True
+  graviton z_2 in H(S6): d_1 z = 0: True
+  graviton z_3 in H(S6): d_1 z = 0: True
+  graviton z_4 in H(S6): d_1 z = 0: True
+  graviton z_0: Q~_0(Q~_2 z + Q~_1 O~_1) = 0 (polynomial): True
+  graviton z_1: Q~_0(Q~_2 z + Q~_1 O~_1) = 0 (polynomial): True
+  graviton z_2: Q~_0(Q~_2 z + Q~_1 O~_1) = 0 (polynomial): True
+  graviton z_3: Q~_0(Q~_2 z + Q~_1 O~_1) = 0 (polynomial): True
+  graviton z_4: Q~_0(Q~_2 z + Q~_1 O~_1) = 0 (polynomial): True
+[  112.9 s] V4, V5 = (1,1,1;3,3)_{4,5} singlets 77 109
+  rank Q~_0: V4 -> V5 = 60;  rank d_1 : H(T5) -> H(V5) = 0  (graviton control: expected 0)
+  rank d_2 : {d_1 = 0} in H(S6) -> E_2 at V5 = 0  (graviton control: expected 0)
+  graviton z_0: d_2 z = 0: True;  Q~_2 z in Q~_0(V4): False
+  graviton z_1: d_2 z = 0: True;  Q~_2 z in Q~_0(V4): False
+  graviton z_2: d_2 z = 0: True;  Q~_2 z in Q~_0(V4): False
+  graviton z_3: d_2 z = 0: True;  Q~_2 z in Q~_0(V4): False
+  graviton z_4: d_2 z = 0: True;  Q~_2 z in Q~_0(V4): False
+[  116.5 s] done
+GUARD: exit 0, peak rss 888 MB, wall 117.7 s

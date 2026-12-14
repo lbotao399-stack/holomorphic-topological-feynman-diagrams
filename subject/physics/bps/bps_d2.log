@@ -1,0 +1,38 @@
+[    0.0 s] start
+O_0: 117 monomials (normalized: smallest |coefficient| = 1)
+  [chk] gauge e O_0 = 0: True
+  [chk] SU(3) E_12 O_0 = 0: True
+  [chk] SU(3) E_23 O_0 = 0: True
+  [chk] SU(2)_R O_0 = 0: True
+  [chk] Q~_0 O_0 = 0 (relative): True;  (with undifferentiated c kept): True
+[    0.7 s] G-singlet dims (4,4,4;0,0)_{6,7,8}: 4 11 9
+  [chk] Q~_0^2 = 0 on (4,4,4;0,0)_6 -> _8: True
+  rank Q~_0: _6->_7 = 4, _7->_8 = 6;  dim ker = 5;  dim H(Q~_0) on (4,4,4;0,0)_7 singlets = 1
+  [chk] O_0 in ker: True;  O_0 not in im Q~_0: True
+  class representatives at (4,4,4;0,0)_7: O_0 + 0 further
+  |Q~_1 z| = [3465] terms;  |Q~_2 z| = [450] terms
+  Q~_2 O_0 != 0: True
+[   18.2 s] G-singlet dims S5, S6, S7 = (3,3,3;1,1)_{5,6,7}: 55 124 116
+[   25.4 s] Q~_0 matrices S5->S6, S6->S7 built
+  [chk] Q~_0^2 = 0 on S5 -> S7: True
+  rank Q~_0: S5->S6 = 42, S6->S7 = 77;  dim H(Q~_0) on S6 singlets = 5
+  d_1[z_0] = 0 (Q~_1 z in Q~_0(S6)): True   (z_0 = O_0)
+[   42.9 s] G-singlet dim T6 = (2,2,2;2,2)_6: 258
+[   63.3 s] Q~_1 matrix S6 -> T6 built
+[   68.2 s] G-singlet dim T5 = (2,2,2;2,2)_5: 223
+[   75.7 s] Q~_0 matrix T5 -> T6 built
+[  105.4 s] G-singlet dim T7 = 123; Q~_0 matrix T6 -> T7 built
+  [chk] Q~_0^2 = 0 on T5 -> T7: True
+  rank Q~_0: T5->T6 = 147, T6->T7 = 100;  dim H(Q~_0) on T6 singlets = 11
+  [chk] Q~_1(ker Q~_0|S6) is Q~_0-closed (T6 -> T7): True
+  rank d_1 : H(S6) -> H(T6) = 0  (graviton control: expected 0)
+  z_0 (O_0): Q~_2 z + Q~_1 O~_1 is Q~_0-closed: True;  d_2[z] = 0: True
+    Q~_2 O_0 in T6 coordinates: 3 nonzero; Q~_2 O_0 in Q~_0(T5): False; Q~_2 O_0 in Q~_0(T5) + Q~_1(ker Q~_0|S6): False
+    Q~_1 O~_1 (particular O~_1) in Q~_0(T5): False
+[  110.4 s] O~_1: 6669 monomials (42 S6 coordinates);  O~_2: 29513 monomials (141 T5 coordinates)
+  [chk] polynomial identity Q~_0 O~_1 + Q~_1 O_0 = 0: True
+  [chk] polynomial identity Q~_0 O~_2 + Q~_1 O~_1 + Q~_2 O_0 = 0: True
+  coefficient data: O~_1 coefficients (denominators) [1, 2, 4]
+                    O~_2 coefficients (denominators) [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 96]
+[  115.0 s] done
+GUARD: exit 0, peak rss 791 MB, wall 115.9 s

@@ -185,3 +185,101 @@ f^{(2)}_{(2,0),(0,2)}=f^{(2)}_{(0,2),(2,0)}=-\frac1{1536\pi^4},\qquad f^{(2)}_{(
 \end{proof}
 \origin{check: $m=1$ vs Fernández (C.10) $840/840$, vs (74),(65) $420/420$, vs (78) $3696/3696$; \texttt{kernel\_exact} $=$ \texttt{fan\_current\_moment} $398/398$.}
 \origin{check: $(3,0)$ defect fan $=\det B_z\times(2,0)$ fan, $6/6$: \Repo{subject/physics/celestial/celestial_twoloop.py} ([K], [1L], [2L], [AS], [PS]).}
+
+\begin{definition}[Spectral sequence on the threshold sector]\label{def:bps-ss}
+$\mathbf Q=\sum_n\hbar^nQ_n$, $Q_n=\tfrac i2\big(\tfrac{-i}{32\pi^2}\big)^{n}\tilde Q_n$ \cite{LLC}; sectors $(\theta;n_+,n_-)_Y$, $d=(1,1,1;-1,-1)$, $\Theta=\sum_I\theta_I$:
+\begin{gather}
+\tilde Q_n:(\lambda)_Y\to(\lambda-n d)_{Y+1-n},\qquad 2(E+J_L)=2\Theta+3(n_++n_-),\qquad \deg_\theta\tilde Q_n X=\deg_\theta X-3n,\label{eq:bps-grading}\\
+E_1=H(\tilde Q_0)\ (\text{relative}),\qquad d_1[z]=[\tilde Q_1z],\qquad d_2[z]=[\tilde Q_2z+\tilde Q_1\tilde O_1]\ \ (\tilde Q_0\tilde O_1=-\tilde Q_1z),\label{eq:bps-d2}\\
+d_2[z]=0\iff \tilde Q_2z+\tilde Q_1\tilde O_1\in\tilde Q_0(T_5)+\tilde Q_1(\ker\tilde Q_0|_{S_6}),\qquad O_n=\big(\tfrac{-i}{32\pi^2}\big)^n\tilde O_n .\notag
+\end{gather}
+$S_Y=(3,3,3;1,1)_Y$, $T_Y=(2,2,2;2,2)_Y$, $V_Y=(1,1,1;3,3)_Y$, $W_Y=(0,0,0;4,4)_Y$; $G=SU(2)_{\rm gauge}\times SU(3)\times SU(2)_R$.
+\end{definition}
+
+\begin{calculation}[Operators and normalization]\label{calc:bps-ops}
+\step{1}{Rules}
+\begin{gather}
+\tilde Q_0C^A=f^A{}_{BC}C^BC^C,\qquad g=-2\kappa_{\rm std},\qquad \mathbb E_{\rm fan}=\texttt{htk.fan\_moments.fan\_endpoint\_moment},\notag\\
+\tilde Q_{n\ge1}=\frac{1}{(n!)^3(n+1)}\int d^3\theta\;c_{A_0DR_1}g^{R_1R_1'}\cdots c_{A_nR_n'E}\,(\partial_1\!\cdot\partial_2)^n\notag\\
+\times\,\mathbb E_{\rm fan}\Big[\prod_{j=0}^n(w^f_j\partial_1+w^l_j\partial_2)^{\alpha_j}\Big]C^DC^E\prod_{j=0}^n\frac{\delta}{\delta\,\partial^{\alpha_j}C^{A_j}} .\label{eq:bps-Qn}
+\end{gather}
+\step{2}{Checks}
+\begin{equation}\label{eq:bps-checks}
+\begin{array}{ll}
+\text{identity}&\text{holds}\\\hline
+\mathbb E_{\rm fan}=\texttt{htk.kernel\_exact}(\text{fan}(n)),\ n=1,2&462/462\\
+\mathbb E_{\rm fan}=\text{LLC endpoint weights }x_1,x_{n+1};\ \textstyle\int\text{density}=\frac1{(n!)^3(n+1)},\ n=1,2&154/154\\
+\text{LLC (2.26), (2.27), (2.28)}&\text{exact}\\
+\sum_{a+b=n}\tilde Q_a\tilde Q_b=0:\ n\le2\ /\ n=3,4\ \text{(random words)}&150/150\ /\ 60/60\\
+\kappa_n(\tilde Q_0\tilde Q_n+\tilde Q_n\tilde Q_0)+\sum_{0<a<n}\tilde Q_a\tilde Q_{n-a}=0\ \Rightarrow\ \kappa_n=1,\ n=2,3,4&\text{forced}\\
+{}[\tilde Q_n,\partial_{\rm tot}]=0,\ [\tilde Q_n,\mathfrak g]=0,\ n\le4&5100/5100
+\end{array}
+\end{equation}
+\step{3}{Konishi}
+\begin{gather}
+\tilde Q_1(g_{AB}x^A_1x^B_{23})=2\,g_{DE}\,\partial x^D_\emptyset\!\cdot\partial x^E_\emptyset
+\ \Rightarrow\ \rbox{Q_1(\gamma^1\!\cdot\beta_1)=\frac{g^2}{32\pi^2}\,(\partial_{+\dot\alpha}c^D)(\partial_+{}^{\dot\alpha}c^D)},\label{eq:bps-konishi}\\
+\tilde Q_0\textstyle\sum_I\gamma^I\!\cdot\beta_I=-6\,c_{ABC}\gamma^{1A}\gamma^{2B}\gamma^{3C}\neq0 .\notag
+\end{gather}
+\end{calculation}
+\origin{\Repo{subject/physics/bps/n4su2.py}, \Repo{subject/physics/bps/bps_kernels.py}, \Repo{subject/physics/bps/bps_nilp.py},}
+\origin{\Repo{subject/physics/bps/bps_nilp34.py}, \Repo{subject/physics/bps/bps_controls.py} (logs alongside).}
+
+\begin{calculation}[Threshold sectors, $G$-singlets]\label{calc:bps-sectors}
+\begin{gather}
+O_0=-\varepsilon^{IJK}(\gamma^L\!\cdot\beta_I)(\gamma^M\!\cdot\beta_J)(\beta_L\!\cdot\beta_M\!\times\beta_K)\in(4,4,4;0,0)_7,\qquad (E;R_I;J_L,J_R)=(\tfrac{19}2;\tfrac32;\tfrac52,0),\notag\\
+117\ \text{monomials},\qquad G\,O_0=0,\qquad \tilde Q_0O_0=0 .\label{eq:bps-O0}
+\end{gather}
+\begin{equation}\label{eq:bps-dims}
+\begin{array}{lccccc}
+\text{sector}&\text{monomials (wt }0)&SU(2)\text{-inv}&G\text{-inv}&\operatorname{rk}\tilde Q_0\ (\text{in},\text{out})&\dim H(\tilde Q_0)^G\\\hline
+(4,4,4;0,0)_7&1626&153&11&(4,6)&1=\langle O_0\rangle\\
+S_6&30600&3213&124&(42,77)&5\\
+S_7&52742&4533&116&(77,\cdot)&\\
+T_5&54416&6340&223&(\cdot,147)&\\
+T_6&90264&9530&258&(147,100)&11\\
+V_4,\ V_5&12130,\ 20137&1907,\ 2542&77,\ 109&(\cdot,60)&\\
+W_3,\ W_4&175,\ 325&29,\ 51&3,\ 8&(\cdot,3)&
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{\Repo{subject/physics/bps/bps_sizes.py}, \Repo{subject/physics/bps/bps_d2.py} (logs alongside).}
+
+\begin{proposition}[$d_1$ and $d_2$ on $O_0$; as claimed in LLC, independent check]\label{prop:bps-d2}
+Exact over $\Q$:
+\begin{gather}
+\tilde Q_1O_0\in\tilde Q_0(S_6),\qquad \tilde Q_2O_0\neq0,\qquad \tilde Q_2O_0\notin\tilde Q_0(T_5)+\tilde Q_1(\ker\tilde Q_0|_{S_6}),\qquad \tilde Q_1\tilde O_1\notin\tilde Q_0(T_5),\notag\\
+\rbox{d_1[O_0]=0,\qquad d_2[O_0]=0:\qquad \tilde Q_0\tilde O_1+\tilde Q_1O_0=0,\quad \tilde Q_0\tilde O_2+\tilde Q_1\tilde O_1+\tilde Q_2O_0=0}\label{eq:bps-d2-result}
+\end{gather}
+with $\tilde O_1\in S_6$ ($6669$ monomials) and $\tilde O_2\in T_5$ ($29513$ monomials), checked as polynomial identities in the full word space.
+\end{proposition}
+\origin{\Repo{subject/physics/bps/bps_d2.py} (log alongside).}
+
+\begin{proposition}[Closed completion; as claimed in LLC, independent check]\label{prop:bps-full}
+Joint system $\sum_{a=0}^{m-1}\tilde Q_a\tilde O_{m-a}=-\tilde Q_mO_0$, $m=1,\dots,4$, $\tilde O_n\in S_6,T_5,V_4,W_3$: $427$ unknowns, $491$ equations,
+\begin{equation}\label{eq:bps-full}
+\rbox{\mathbf Q\Big(\sum_{n=0}^{4}\hbar^nO_n\Big)=0\ \ \text{exactly}},\qquad \tilde Q_3O_0=\tilde Q_4O_0=0,\qquad m\ge5:\ \deg_\theta=12-3m<0
+\end{equation}
+\begin{gather}
+m\le1,2,3,4\ \text{solvable},\qquad (|\tilde O_1|,\dots,|\tilde O_4|)=(23757,23993,850,0)\ \text{monomials},\notag\\
+\textstyle\sum_a\tilde Q_a\tilde O_{m-a}=0\quad(m=0,\dots,8)\ \ \text{as polynomial identities},\notag\\
+(\lambda+nd)_{Y-1+n}\ni n_\pm<0\ (n\ge1),\qquad O_0\notin\tilde Q_0\big((4,4,4;0,0)_6\big)\notag\\
+\Longrightarrow\quad\rbox{[O_0]\neq0\ \text{in }E_\infty,\qquad d_r[O_0]=0\ \ (r\ge1)}\label{eq:bps-Einf}
+\end{gather}
+\end{proposition}
+\origin{\Repo{subject/physics/bps/bps_full.py} (log alongside).}
+
+\begin{calculation}[Controls at level $24$]\label{calc:bps-controls}
+\begin{equation}\label{eq:bps-controls}
+\begin{array}{lll}
+\text{statement}&\text{value}&\text{expected}\\\hline
+\operatorname{rk}d_1:H(S_6)^G\to H(T_6)^G&0&0\ (\text{gravitons})\\
+\operatorname{rk}d_1:H(T_5)^G\to H(V_5)^G&0&0\ (\text{gravitons})\\
+\operatorname{rk}d_2:H(S_6)^G\to E_2(V_5)^G&0&0\ (\text{gravitons})\\
+\tilde Q_2z\in\tilde Q_0(V_4),\ z\in H(S_6)^G&0/5&\\
+\tilde Q_0^2=0\text{ on }(4,4,4;0,0)_{6\to8},\ S_{5\to7},\ T_{5\to7}&\text{yes}&\\
+\tilde Q_0(\tilde Q_2O_0+\tilde Q_1\tilde O_1)=0&\text{yes}&
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{\Repo{subject/physics/bps/bps_controls.py}, \Repo{subject/physics/bps/bps_d2.py} (logs alongside).}

@@ -1,0 +1,11 @@
+[ok] n=1: fan_current_moment = kernel_exact(fan(1)) on spoke words, degree <= 4 (210/210)
+[ok] n=2: fan_current_moment = kernel_exact(fan(2)) on spoke words, degree <= 3 (252/252)
+[ok] n=1: LLC density integral = 1/((n!)^3 (n+1)) (1/2)
+[ok] n=1: sum_j w^f_j = sum_j w^l_j = 1 (translation) 
+[ok] n=1: LLC endpoint-weight moments = htk fan_endpoint_moment, total degree <= 4 (70/70)
+[ok] n=2: LLC density integral = 1/((n!)^3 (n+1)) (1/24)
+[ok] n=2: sum_j w^f_j = sum_j w^l_j = 1 (translation) 
+[ok] n=2: LLC endpoint-weight moments = htk fan_endpoint_moment, total degree <= 3 (84/84)
+LLC n=2 weights: w^f = [r1*r2*r3 - r1*r2 - r1*r3 + 1, -r1*r2*r3 + r1*r2, r1*r3]  w^l = [-r2*r4 + r4, r2*r4, 1 - r4]
+all checks: True  wall 2.6 s
+GUARD: exit 0, peak rss 103 MB, wall 3.1 s

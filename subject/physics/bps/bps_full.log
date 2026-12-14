@@ -1,0 +1,25 @@
+[    0.0 s] O_0: 117 monomials
+  |Q~_m O_0|, m = 1..4: [3465, 450, 0, 0] terms
+[    9.4 s] source singlet dims X_1..X_4: [124, 223, 77, 3]
+[   28.6 s] order 1: target ((3, 3, 3), 1, 1, 7) singlets 116; Q~_0 rank 77
+[   74.4 s] order 2: target ((2, 2, 2), 2, 2, 6) singlets 258; Q~_0 rank 147
+[   94.2 s] order 3: target ((1, 1, 1), 3, 3, 5) singlets 109; Q~_0 rank 60
+[   95.9 s] order 4: target ((0, 0, 0), 4, 4, 4) singlets 8; Q~_0 rank 3
+  joint system: 427 unknowns, 491 equations, solvable: True
+  orders 1..1 solvable: True
+  orders 1..2 solvable: True
+  orders 1..3 solvable: True
+  orders 1..4 solvable: True
+[   96.3 s] O~_1..O~_4: [23757, 23993, 850, 0] monomials
+  [chk] order hbar^0: sum_a Q~_a O~_{0-a} = 0 (polynomial identity): True
+  [chk] order hbar^1: sum_a Q~_a O~_{1-a} = 0 (polynomial identity): True
+  [chk] order hbar^2: sum_a Q~_a O~_{2-a} = 0 (polynomial identity): True
+  [chk] order hbar^3: sum_a Q~_a O~_{3-a} = 0 (polynomial identity): True
+  [chk] order hbar^4: sum_a Q~_a O~_{4-a} = 0 (polynomial identity): True
+  [chk] order hbar^5: sum_a Q~_a O~_{5-a} = 0 (polynomial identity): True
+  [chk] order hbar^6: sum_a Q~_a O~_{6-a} = 0 (polynomial identity): True
+  [chk] order hbar^7: sum_a Q~_a O~_{7-a} = 0 (polynomial identity): True
+  [chk] order hbar^8: sum_a Q~_a O~_{8-a} = 0 (polynomial identity): True
+  O~_4 = []
+[  120.7 s] done
+GUARD: exit 0, peak rss 681 MB, wall 121.7 s
