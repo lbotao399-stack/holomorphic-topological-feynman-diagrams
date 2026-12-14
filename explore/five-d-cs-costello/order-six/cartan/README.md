@@ -472,4 +472,10 @@ bounds on all 1,143 placements and give 527 independent directions
 grouped by core on the leading placements. The [disk correspondence](disk_map.md)
 matches all 97 planar disks to 39 trivalent classes. It identifies
 the known derivative with the integral of disk 1385 alone.
+On disk 1055 the [three-loop cut](three_cut.md) gives strict
+negativity. The [Gaussian lower bound](three_lower.md) and
+[Hölder upper bound](three_upper.md) give
+$116825872196/10^{20}<-T[1055]<1657/10^{11}$.
+An [independent check](../../../../notes/reviews/2026-12-13-three-cut.md)
+uses the original eighteen edges.
 The integrated coefficients remain open.

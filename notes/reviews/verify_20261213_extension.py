@@ -4617,6 +4617,16 @@ def verify_six_forks():
     return [b/("forks"+e) for e in (".md",".py",".cpp",".txt",".json")]
 
 
+def verify_three_T():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y=read(b/"three_lower.json"),read(b/"three_upper.json")
+    z=read(REV/"2026-12-13-three-cut.json")
+    require((x["pairs"],int(x["floor20"]),int(y["T1055_upper11"]))==(214488,116825872196,1657)
+            and [int(t["values"][-1]) for t in z]==[-920160000,-1628240027855586944024461302144000,-2812489930053649449338112]
+            and all(sum(map(int,t["values"][:2]))==2*int(t["values"][2]) for t in z),"Signed three-loop cut and two-sided bounds")
+    return [a/(n+e) for a,n in ((b,"three_lower"),(b,"three_upper"),(REV,"2026-12-13-three-cut")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4809,6 +4819,7 @@ def assessment():
     evidence += verify_spectator_symbols()
     evidence += verify_disk_signs()
     evidence += verify_six_forks()
+    evidence += verify_three_T()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
