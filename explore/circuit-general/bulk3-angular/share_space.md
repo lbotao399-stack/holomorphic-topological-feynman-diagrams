@@ -186,6 +186,14 @@ in the implementation of $s_j$. General balanced supported frames
 follow by the determinant and slot contractions in the original
 convention, with singular frames covered by polynomiality.
 
+## Insertions at all word lengths
+
+The [homogeneous ideal calculation](share-hilbert/README.md) determines
+the span of the share polynomials after multiplication by arbitrary
+original currents, separately at each length. An [independent
+direct sum proof](../../../notes/reviews/2026-12-13-share-cones.md)
+computes all 410 series by a partition into polynomial cones.
+
 ## Replay
 
 From this directory with Python, python-flint, NetworkX and a C++17 compiler,

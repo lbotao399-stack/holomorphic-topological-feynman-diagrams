@@ -2934,6 +2934,22 @@ def verify_hermite():
             + [b/"matching.txt",b/"matching.cpp",REV/"2026-12-13-matching.cpp"])
 
 
+def verify_share_series():
+    d = ROOT/"explore/circuit-general/bulk3-angular/share-hilbert"
+    h = read(d/"checks.json")
+    c = read(REV/"2026-12-13-share-cones.json")
+    ranks = read(d.parent/"share_complete.json")["ranks"]
+    require(ranks==[item["d"] for item in h["records"]] and h["samples"]==52272
+            and h["point_checks"]==837 and h["pairs"]==106973
+            and h["extra_leads"]=={"137":1,"289":5,"334":5}, "Homogeneous ideals")
+    require(h["numerator"]==c["numerator"]==[48752,-144927,162953,-81696,15326,2]
+            and h["series"]==68 and c["affine"]==98833 and c["cones"]==178467
+            and c["borders"]==631038 and c["steps"]==1464477, "Polynomial cone decomposition")
+    return ([d/f for f in ("README.md","checks.json","archive.py","bases.jsonl.gz",
+             "check.py","control.py","generator.py","ideal.py","sample.cpp")]
+             + [REV/("2026-12-13-share-cones"+e) for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3035,6 +3051,7 @@ def assessment():
     evidence += verify_second_paper()
     evidence += verify_share_ranks()
     evidence += verify_hermite()
+    evidence += verify_share_series()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,2)}
