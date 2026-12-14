@@ -3544,6 +3544,16 @@ def verify_triangle_six():
             for e in (".md",".py",".json")]
 
 
+def verify_direct_currents():
+    b=ROOT/"explore/circuit-general/source-support"
+    x=read(b/"check_words.json")
+    require([(v["words"],v["free"]) for v in x["formal"]]==[(6188,2002),(12650,8855)]
+            and sum(v["words"] for v in x["physical"])==8680 and
+            sum(v["exterior"] for v in x["physical"])==8405,"Order independence and original current moments")
+    return [b/n for n in ("README.md","words.md","words.py","check_words.json","check_words.py")]+[
+            REV/"2026-12-13-source-words.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3678,6 +3688,7 @@ def assessment():
     evidence += verify_adjacent_pairs()
     evidence += verify_degree_three_six()
     evidence += verify_triangle_six()
+    evidence += verify_direct_currents()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(29,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

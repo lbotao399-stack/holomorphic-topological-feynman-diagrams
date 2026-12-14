@@ -25,6 +25,11 @@ For two such dipoles we give nonzero examples at every loop order,
 including a closed formula for all four endpoint current moments in
 dimension two.
 
+For insertions involving arbitrary original edges the
+[conductance identities](words.md) eliminate every direct dipole
+factor in any order. The [independent check](../../../notes/reviews/2026-12-13-source-words.md)
+covers the dimension formula and all 8,680 tested physical moments.
+
 ## Why a small support forces a zero
 
 Use the [cycle conventions](../../../code/htk/CONVENTIONS.md).
