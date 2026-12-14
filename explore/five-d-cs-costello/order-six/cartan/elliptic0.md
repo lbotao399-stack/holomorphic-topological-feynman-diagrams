@@ -369,9 +369,18 @@ $$
  u=\frac{G(H+K)}{HK}=\frac{ca}{c-1-a}.
 $$
 For the inner factor take the [positive control](triangle5.md#two-definite-controls)
-with no inner root, giving $8/(45(1+a)^2 E_0^{3/2})$.
-Include the response measure $E_0^{-3}\tau^{-15/2}/x$ and
-the positive weight $x^3(\partial_a u)/(1+u)$. The required
+without either of its optional square roots. Its two beta
+moments have factors $\mathrm B(1/2,3/2)$ and $3\mathrm B(2,2)$.
+Including the common $4/15$ gives $\pi/(15x^{3/2} E_0^2)$.
+Use the positive test weight
+$$
+                  \frac{8}{3\pi}\sqrt{\frac{E_0}{x}}\,
+                         x^3\frac{\partial_a u}{1+u}.
+$$
+Here the first factor depends only on the outer response. It
+brings the inner control to $8/(45x^2 E_0^{3/2})$ while retaining
+a single distinguished edge in the exterior. Include the response
+measure $E_0^{-3}\tau^{-15/2}/x$. The required
 elliptic moment is
 $$
  \int_0^\infty\frac{\mathbb K(-u)}{1+u}\,du

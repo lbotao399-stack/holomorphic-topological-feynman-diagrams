@@ -175,7 +175,21 @@ def control():
         - 1 / (1 + (1 - ell**2) * j**2),
     )
     mass = S.pi * S.asin(1)
-    ten = S.Rational(8, 45) * S.pi * mass
+    # Both optional exponents of the inner control are zero.
+    beta1 = S.gamma(S.Rational(1, 2)) * S.gamma(S.Rational(3, 2)) / S.gamma(2)
+    beta2 = S.gamma(2) ** 2 / S.gamma(4)
+    bare = S.Rational(4, 15) * beta1 * 3 * beta2 / (x ** S.Rational(3, 2) * H**2)
+    weighted = S.simplify(bare * 8 / (3 * S.pi) * S.sqrt(H / x))
+    eq("control", weighted - 8 / (45 * x**2 * H ** S.Rational(3, 2)))
+    ten = S.simplify(
+        weighted
+        * S.pi
+        * S.sqrt(H)
+        * H ** S.Rational(9, 2)
+        * x**2
+        * mass
+        / H ** S.Rational(7, 2)
+    )
     last = S.simplify(
         ten * S.gamma(S.Rational(9, 2)) * S.gamma(S.Rational(1, 2)) / S.gamma(5)
     )
