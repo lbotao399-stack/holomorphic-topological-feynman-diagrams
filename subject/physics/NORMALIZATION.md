@@ -66,9 +66,9 @@ $$\text{type-i (}H=5):\ N^{(5)}=-\frac1{(2\pi i)^5}=N_F\qquad\text{[log E']}$$
 
 $$\omega_1=(-1)^HN^{(H)}\Delta\,\mathcal S_H\ \ (\text{one-loop/REPORT.md §2})\ \Rightarrow\ \omega_1=\frac{\Delta\,\mathcal S_H}{(2\pi i)^H},\qquad H=1..5$$
 
-$$\omega_1=(H+1)!\,P^{\rm tw}_{H+1}\Delta:\qquad P^{\rm tw}_{H+1}(X)=\frac{\mathcal S_H(X)}{(H+1)!\,(2\pi i)^H}$$
+$$\omega_1=\eta_H\,(H+1)!\,P^{\rm tw}_{H+1}\Delta,\ \ \eta_H=(-1)^{H+1}\ (\text{sign/SIGN.md, [chk D3]}):\qquad P^{\rm tw}_{H+1}(X)=\frac{(-1)^{H+1}\mathcal S_H(X)}{(H+1)!\,(2\pi i)^H}$$
 
-$$\Big[\int P(\mathcal A,\partial\mathcal A,\ldots,\partial\mathcal A)\Big]_{\rm gh\,1}=(H+1)\int P(c,\partial A,\ldots,\partial A):\qquad \kappa^{\rm tw}_H:=[\textstyle\int\mathrm{Str}\,c(\partial A)^H]=\dfrac{\mathcal S_H}{H!\,(2\pi i)^H}$$
+$$\Big[\int P(\mathcal A,\partial\mathcal A,\ldots,\partial\mathcal A)\Big]_{\rm gh\,1}=(H+1)\int P(c,\partial A,\ldots,\partial A):\qquad \kappa^{\rm tw}_H:=[\textstyle\int\mathrm{Str}\,c(\partial A)^H]=\dfrac{(-1)^{H+1}\mathcal S_H}{H!\,(2\pi i)^H}$$
 
 ### 1.5 Physical constant
 
@@ -88,14 +88,16 @@ $$\log\det(\bar\partial+a)\supset-\tfrac12\mathrm{Tr}(\bar\partial^{-1}a)^2,\qua
 
 $$|P^{\rm tw}_{H+1}|=|2\pi i\,P_I|=\frac{|\mathcal S_H|}{(H+1)!(2\pi)^H},\qquad |\kappa^{\rm tw}_H|=|\text{covariant}|=\frac{|\mathcal S_H|}{H!(2\pi)^H},\qquad H=1..5\qquad\text{[log F]}$$
 
-$$P^{\rm tw}_{H+1}=(-1)^H\,2\pi i\,P_I,\qquad \frac{\kappa^{\rm tw}_H}{\kappa^{\rm phys}_H}=(-1)^{H+1}\quad(Z_{\rm pair}=\det{}_{\rm Dolb}(\bar\partial+\rho(A))^{-\mathrm{Str}},\ O_1=\delta_c\log Z,\ (\partial A)^H\leftrightarrow\Delta\text{ without reordering sign})$$
+$$P^{\rm tw}_{H+1}=-2\pi i\,P_I,\qquad \frac{\kappa^{\rm tw}_H}{\kappa^{\rm phys}_H}=+1,\ H=1..5\quad(\text{matter fermion }S^-_c\otimes E_\phi\text{ derived from }\varepsilon\in S^+_c;\ \kappa^{\rm tw}_H=\delta_c\log Z\text{ direct; sign/SIGN.md, 55/55, replayed})$$
+
+Correction 2026-12-14: the earlier $P^{\rm tw}_{H+1}=(-1)^H2\pi i\,P_I$, $\kappa^{\rm tw}/\kappa^{\rm phys}=(-1)^{H+1}$ used $(\partial A)^H\leftrightarrow\Delta$ without $\eta_H$; $\omega_1$, $N_F$, $\mathcal S_H$ unchanged.
 
 $$H=1,\ V\text{ even}:\quad \kappa^{\rm tw}_1=\frac{\mathrm{Tr}_V}{2\pi i}=-\frac{i}{2\pi}\mathrm{Tr}_V=\delta_c\log\det(\bar\partial+a)^{-1}\big/\textstyle\int\mathrm{Tr}\,c\,\partial A$$
 
 Status:
 - magnitude: matches for every $H$; independent of all conventions below.
 - phase $i^H\mathbb R$: matches; fixed by convention U (both sides the functional $\int\mathrm{Str}\,c(\partial A)^H$ in the complex orientation).
-- overall sign: not independently fixed. Sign-carrying inputs: $O_1=\pm\delta_c\log Z$; ordering $\eta_H$ between $\omega_1$ ($\theta_0\cdots\theta_H$, $\Delta$) and $\int\mathrm{Str}\,c(\partial A)^H$, e.g. $(\partial A)^H=(-1)^{H(H-1)/2}d^Hz\wedge\varepsilon^{a_1\cdots a_H}\prod_k\partial_{a_k}A$; $\chi=+1\leftrightarrow\Lambda^{0,\rm even}$; sign of $-2\pi i$ in the descent. $(-1)^{H+1}$ = effect of $(c,A)\to(-c,-A)$.
+- overall sign: fixed for $H=1..5$ (sign/SIGN.md): $\kappa^{\rm tw}_H=\kappa^{\rm phys}_H=(-1)^{H+1}\mathcal S_H/(H!(2\pi i)^H)$; remaining convention: $O_1=+\delta_c\log Z$ (global, $H$-independent: flipping gives $P^{\rm tw}=+2\pi i\,P_I$); Konishi operator level: $a_1=s\,g^2/(64\pi^2)$, $s=s_O\sigma_K$ open.
 - $2\pi i$ in $P^{\rm tw}\leftrightarrow2\pi i\,I_{2H+2}$: textbook descent normalization (input); $\kappa^{\rm tw}\leftrightarrow$ covariant uses none.
 - $N_F$ inputs: convention U; vertex volumes in front; Leibniz facet sign. With these, $c_{2,0}$ (S1), $c_{3,0}$ (S2, with the $(-1)^n$ of CONVENTIONS.md §3), $N^{(5)}$ (type-i) follow from $N_F$ and each source's stated $\Omega$ and orientation.
 
@@ -150,7 +152,7 @@ $$|a_1|=\frac1{8\pi^2}\cdot g^2\cdot\frac18=\frac{g^2}{64\pi^2}=|a_1^{\rm LLC}|\
 
 | ROW | theory; twist; $(H,T)$ | quantity | REPO | independent value [source] | ind. | replay script(s) | s | result |
 |---|---|---|---|---|---|---|---|---|
-| anom_norm | all `anom_*` rows; polygon $C_{H+1}$; $(H,0)$, $H=1..5$ | absolute $P_{H+1}$, $\kappa_H$ | $N^{(H)}=(-2\pi i)^{-H}$ (U); $P^{\rm tw}_{H+1}=\mathcal S_H/((H+1)!(2\pi i)^H)$; $\kappa^{\rm tw}_H=\mathcal S_H/(H!(2\pi i)^H)$ | $|2\pi i\,I_{2H+2}|_{F\to X}|=|I_{\rm phys}|/((H+1)!(2\pi)^H)$; covariant $(i/2\pi)^H/H!$ [index theorem; Bardeen PR 184 (1969) 1848; Zumino–Wu–Zee NPB 239 (1984) 477; Fujikawa PRL 42 (1979) 1195]; $H=1$: $\delta_c\log\det(\bar\partial+a)=\frac1\pi\int c\,\partial_za$ | I | physics/norm_anomaly.py | 0.7 | PASS (magnitude, $i^H$ phase); sign: convention |
+| anom_norm | all `anom_*` rows; polygon $C_{H+1}$; $(H,0)$, $H=1..5$ | absolute $P_{H+1}$, $\kappa_H$ | $N^{(H)}=(-2\pi i)^{-H}$ (U); $P^{\rm tw}_{H+1}=(-1)^{H+1}\mathcal S_H/((H+1)!(2\pi i)^H)$; $\kappa^{\rm tw}_H=(-1)^{H+1}\mathcal S_H/(H!(2\pi i)^H)$ (sign/SIGN.md) | $|2\pi i\,I_{2H+2}|_{F\to X}|=|I_{\rm phys}|/((H+1)!(2\pi)^H)$; covariant $(i/2\pi)^H/H!$ [index theorem; Bardeen PR 184 (1969) 1848; Zumino–Wu–Zee NPB 239 (1984) 477; Fujikawa PRL 42 (1979) 1195]; $H=1$: $\delta_c\log\det(\bar\partial+a)=\frac1\pi\int c\,\partial_za$ | I | physics/norm_anomaly.py | 0.7 | PASS (magnitude, $i^H$ phase); sign: convention |
 | anom_norm_src | S1, S2, type-i | $c_{2,0}$, $c_{3,0}$, $N^{(5)}$ | from $N_F$ with $w=-2,\,i,\,1$ | LLC eq-1-7 $(-8\pi^2)^{-n}$; S2 eq-B-norm $(-1/8\pi^3)^n$ (interleaved, CONVENTIONS.md §3); type-i hexagon $-1/(2\pi i)^5$ | S | physics/norm_anomaly.py | 0.7 | PASS |
 | konishi_abs | 4d $\mathcal N=4$ $SU(2)$, $SU(N)$; $(2,0)$ | $|a_1|$ in $Q_1(\gamma^1\beta_1)$ | $g^2/(64\pi^2)$ (LLC eq-2-26 from $c_{2,0}$) | $|\kappa_K|=g^2T(R)/(4\pi^2)$ [ABJ + WB superspace] → route A $\sqrt2g^2/(16\pi^2)$ (= LLC fn.), route B $g^2/(64\pi^2)$ | I (physical value); LLC dictionary input | physics/norm_konishi.py | 0.8 | PASS (magnitude); sign/phase: convention |
 

@@ -1,0 +1,108 @@
+A. replay of norm_anomaly.py (silent): N_F, kappa^tw_NORM
+  [ok] norm_anomaly.py: 37/37 checks true on replay
+  [ok] H=1 N_F = (-2 pi i)^-H; NORMALIZATION 1.4: kappa^tw_NORM = N_F c_H H! / H! = -I/(2*pi) per unit S_H
+  [ok] H=2 N_F = (-2 pi i)^-H; NORMALIZATION 1.4: kappa^tw_NORM = N_F c_H H! / H! = -1/(8*pi**2) per unit S_H
+  [ok] H=3 N_F = (-2 pi i)^-H; NORMALIZATION 1.4: kappa^tw_NORM = N_F c_H H! / H! = I/(48*pi**3) per unit S_H
+  [ok] H=4 N_F = (-2 pi i)^-H; NORMALIZATION 1.4: kappa^tw_NORM = N_F c_H H! / H! = 1/(384*pi**4) per unit S_H
+  [ok] H=5 N_F = (-2 pi i)^-H; NORMALIZATION 1.4: kappa^tw_NORM = N_F c_H H! / H! = -I/(3840*pi**5) per unit S_H
+B1. S = Lambda^{0,*}C^H: c(dzbar^a) = sqrt2 e_a, c(dz^a) = -2 sqrt2 i_a; c(e)^2 = -|e|^2; omega_C = i^H c(dx^1)c(dy^1)...c(dx^H)c(dy^H) (Lawson-Michelsohn)
+  [ok] H=1 Clifford relations; omega_C = (-1)^q on Lambda^{0,q} (S+ = Lambda^{0,even}); vacuum = unique spinor killed by all c(dz^a); Dirac = sqrt2(dbar - Q*/2), Dirac^2 = -Delta (convention U); Gamma^mu eps d_mu phi = sqrt2 dbar phi in Lambda^{0,1} subset S-
+  [ok] H=2 Clifford relations; omega_C = (-1)^q on Lambda^{0,q} (S+ = Lambda^{0,even}); vacuum = unique spinor killed by all c(dz^a); Dirac = sqrt2(dbar - Q*/2), Dirac^2 = -Delta (convention U); Gamma^mu eps d_mu phi = sqrt2 dbar phi in Lambda^{0,1} subset S-
+  [ok] H=3 Clifford relations; omega_C = (-1)^q on Lambda^{0,q} (S+ = Lambda^{0,even}); vacuum = unique spinor killed by all c(dz^a); Dirac = sqrt2(dbar - Q*/2), Dirac^2 = -Delta (convention U); Gamma^mu eps d_mu phi = sqrt2 dbar phi in Lambda^{0,1} subset S-
+  [ok] H=4 Clifford relations; omega_C = (-1)^q on Lambda^{0,q} (S+ = Lambda^{0,even}); vacuum = unique spinor killed by all c(dz^a); Dirac = sqrt2(dbar - Q*/2), Dirac^2 = -Delta (convention U); Gamma^mu eps d_mu phi = sqrt2 dbar phi in Lambda^{0,1} subset S-
+  [ok] H=5 Clifford relations; omega_C = (-1)^q on Lambda^{0,q} (S+ = Lambda^{0,even}); vacuum = unique spinor killed by all c(dz^a); Dirac = sqrt2(dbar - Q*/2), Dirac^2 = -Delta (convention U); Gamma^mu eps d_mu phi = sqrt2 dbar phi in Lambda^{0,1} subset S-
+B2. basis-free: random O(2H) frame, eps = vacuum of the rotated complex structure; complex structure re-derived from Gamma^mu eps d_mu phi alone
+  H=1 (det O, complex-orientation sign, x-chirality of eps): [(1, 1, 1), (-1, -1, -1)]
+  [ok] H=1 eps in S+_c and Gamma^mu eps in S-_c for both orientation classes of the twisting spinor
+  H=2 (det O, complex-orientation sign, x-chirality of eps): [(1, 1, 1), (-1, -1, -1)]
+  [ok] H=2 eps in S+_c and Gamma^mu eps in S-_c for both orientation classes of the twisting spinor
+  H=3 (det O, complex-orientation sign, x-chirality of eps): [(1, 1, 1), (-1, -1, -1)]
+  [ok] H=3 eps in S+_c and Gamma^mu eps in S-_c for both orientation classes of the twisting spinor
+  H=4 (det O, complex-orientation sign, x-chirality of eps): [(1, 1, 1), (-1, -1, -1)]
+  [ok] H=4 eps in S+_c and Gamma^mu eps in S-_c for both orientation classes of the twisting spinor
+  H=5 (det O, complex-orientation sign, x-chirality of eps): [(1, 1, 1), (-1, -1, -1)]
+  [ok] H=5 eps in S+_c and Gamma^mu eps in S-_c for both orientation classes of the twisting spinor
+B3. Euclidean 4d N=1: sigma^m = (-i sigma_vec, 1), sigmabar^m = (i sigma_vec, 1), gamma^m = [[0, sigma],[sigmabar, 0]] on (psi_alpha, chibar^alphadot); delta psi_alpha = i sqrt2 (sigma^m xibar)_alpha d_m phi + sqrt2 xi_alpha F
+  Qbar twist, xibar^1 = 1 (BGKWWY eq. 3: Q = Q_{-dot})    complex orientation = +1 x (x^1x^2x^3x^4); chirality_c(undotted) = -1, chirality_c(eps) = +1
+  Q twist, xi_1 = 1 (LLC: Q_-)                            complex orientation = -1 x (x^1x^2x^3x^4); chirality_c(undotted) = +1, chirality_c(eps) = +1
+  x-orientation: omega_x(undotted) = -1
+  [ok] 4d N=1: Qbar twist -> psi_alpha (undotted, partner of the Qbar-closed phi in R) in S-_c, xibar in S+_c; Q twist -> psibar (dotted, partner of phibar in Rbar) in S-_c', orientation c' = - orientation c
+B4. (chi, E) ~ ((-1)^{H+1} chi, Ebar): charge conjugation C c^mu C^-1 = -(c^mu)^T pairs S+ with S^{(-1)^H}
+  [ok] H=1 invariant bilinear C exists; omega^T C = (-1)^H C omega  =>  (S^chi)^* = S^{(-1)^H chi}; psibar in S^{(-1)^{H+1} chi} x Ebar; tr_Ebar X^{H+1} = (-1)^{H+1} tr_E X^{H+1}
+  [ok] H=2 invariant bilinear C exists; omega^T C = (-1)^H C omega  =>  (S^chi)^* = S^{(-1)^H chi}; psibar in S^{(-1)^{H+1} chi} x Ebar; tr_Ebar X^{H+1} = (-1)^{H+1} tr_E X^{H+1}
+  [ok] H=3 invariant bilinear C exists; omega^T C = (-1)^H C omega  =>  (S^chi)^* = S^{(-1)^H chi}; psibar in S^{(-1)^{H+1} chi} x Ebar; tr_Ebar X^{H+1} = (-1)^{H+1} tr_E X^{H+1}
+  [ok] H=4 invariant bilinear C exists; omega^T C = (-1)^H C omega  =>  (S^chi)^* = S^{(-1)^H chi}; psibar in S^{(-1)^{H+1} chi} x Ebar; tr_Ebar X^{H+1} = (-1)^{H+1} tr_E X^{H+1}
+  [ok] H=5 invariant bilinear C exists; omega^T C = (-1)^H C omega  =>  (S^chi)^* = S^{(-1)^H chi}; psibar in S^{(-1)^{H+1} chi} x Ebar; tr_Ebar X^{H+1} = (-1)^{H+1} tr_E X^{H+1}
+C1. direct delta_c log Z, Z = Ber(dbar+A)^{-1} (V even, Str = Tr_V), exact: kappa^tw with delta_c log Z = kappa int Str c (dA)^H
+  H=1 seed 11: str/F polynomial on every ordering: True ; kappa^tw = -I/(2*pi)
+  [ok] H=1 seed 11: local (str/F polynomial), target wedge = |det k|^2, kappa^tw = -(i/2pi)^H/H!
+  H=1 seed 12: str/F polynomial on every ordering: True ; kappa^tw = -I/(2*pi)
+  [ok] H=1 seed 12: local (str/F polynomial), target wedge = |det k|^2, kappa^tw = -(i/2pi)^H/H!
+  H=2 seed 11: str/F polynomial on every ordering: True ; kappa^tw = 1/(8*pi**2)
+  [ok] H=2 seed 11: local (str/F polynomial), target wedge = |det k|^2, kappa^tw = -(i/2pi)^H/H!
+  H=2 seed 12: str/F polynomial on every ordering: True ; kappa^tw = 1/(8*pi**2)
+  [ok] H=2 seed 12: local (str/F polynomial), target wedge = |det k|^2, kappa^tw = -(i/2pi)^H/H!
+  H=3 seed 11: str/F polynomial on every ordering: True ; kappa^tw = I/(48*pi**3)
+  [ok] H=3 seed 11: local (str/F polynomial), target wedge = |det k|^2, kappa^tw = -(i/2pi)^H/H!
+  H=3 seed 12: str/F polynomial on every ordering: True ; kappa^tw = I/(48*pi**3)
+  [ok] H=3 seed 12: local (str/F polynomial), target wedge = |det k|^2, kappa^tw = -(i/2pi)^H/H!
+  H=2 anisotropic gauge fixing Q* = 4 sum w_a d_a i_a, w = (3, 1/2): kappa^tw = 1/(8*pi**2)
+  [ok] H=2 kappa^tw independent of the gauge-fixing metric
+C2. Grundmann-Moeller rules: exact on all monomials of degree <= 2s+1 (int x^a = a!/(|a|+n)!)
+  [ok] GM rules (n,s) = (2,1),(3,1),(3,2),(4,1),(4,2),(5,2),(5,3) exact
+C3. double precision, GM cubature of two degrees (agreement => str/F polynomial of degree <= H-1)
+  H=2 kappa^tw (rule s=1, s=2, other momenta) = 0.0126651479552922-2.04011223254305e-18i, 0.0126651479552922+2.0609294451737e-18i, 0.0126651479552923-1.21053469783642e-18i ; -(i/2pi)^H/H! = 0.0126651479552922+0i ; max rel dev 2.6e-15
+  [ok] H=2 kappa^tw = -(i/2pi)^H/H! (rel. dev. < 1e-9; two cubature degrees, two momentum sets)
+  H=3 kappa^tw (rule s=1, s=2, other momenta) = 1.32380853286447e-20+0.000671906967358323i, -1.70203954225432e-20+0.000671906967358322i, -1.37761332237355e-19+0.000671906967358324i ; -(i/2pi)^H/H! = 0+0.000671906967358323i ; max rel dev 1.5e-15
+  [ok] H=3 kappa^tw = -(i/2pi)^H/H! (rel. dev. < 1e-9; two cubature degrees, two momentum sets)
+  H=4 kappa^tw (rule s=1, s=2, other momenta) = -2.67343287882407e-05+4.18517101813428e-20i, -2.67343287882402e-05-1.52092250467521e-19i, -2.67343287882405e-05+1.1736002477334e-20i ; -(i/2pi)^H/H! = -2.67343287882405e-05+0i ; max rel dev 1.2e-14
+  [ok] H=4 kappa^tw = -(i/2pi)^H/H! (rel. dev. < 1e-9; two cubature degrees, two momentum sets)
+  H=5 kappa^tw (rule s=2, s=3, other momenta) = -8.23432899714415e-22-8.50980115378486e-07i, 2.15556522628775e-21-8.50980115378483e-07i, 1.69023699278395e-22-8.5098011537849e-07i ; -(i/2pi)^H/H! = 0-8.50980115378486e-07i ; max rel dev 5.5e-15
+  [ok] H=5 kappa^tw = -(i/2pi)^H/H! (rel. dev. < 1e-9; two cubature degrees, two momentum sets)
+  [ok] double precision = exact at H=2,3
+D1. holomorphic scheme: int v (dA)^H (symmetric consistent, abelian) + delta_v Gamma_ct independent of A^{1,0} => (H+1) int v (d A^{0,1})^H
+  H=1: 1 form-type counterterm monomials (H+1 fields, H-1 derivatives); general A'': solvable, ratio {2} ; on F^{0,2} = 0: A^{1,0}-free representative / int v (dA'')^H = {2}, free parameters []
+  [ok] H=1 on F^{0,2} = 0: holomorphic-scheme coefficient = (H+1) x symmetric consistent coefficient, same sign, unique; off F^{0,2} = 0 solvable iff H = 1 (int v (dA'')^H is WZ-closed only mod F^{0,2} for H >= 2)
+  H=2: 4 form-type counterterm monomials (H+1 fields, H-1 derivatives); general A'': no solution ; on F^{0,2} = 0: A^{1,0}-free representative / int v (dA'')^H = {3}, free parameters []
+  [ok] H=2 on F^{0,2} = 0: holomorphic-scheme coefficient = (H+1) x symmetric consistent coefficient, same sign, unique; off F^{0,2} = 0 solvable iff H = 1 (int v (dA'')^H is WZ-closed only mod F^{0,2} for H >= 2)
+  H=3: 10 form-type counterterm monomials (H+1 fields, H-1 derivatives); general A'': no solution ; on F^{0,2} = 0: A^{1,0}-free representative / int v (dA'')^H = {4}, free parameters []
+  [ok] H=3 on F^{0,2} = 0: holomorphic-scheme coefficient = (H+1) x symmetric consistent coefficient, same sign, unique; off F^{0,2} = 0 solvable iff H = 1 (int v (dA'')^H is WZ-closed only mod F^{0,2} for H >= 2)
+D2. physical: Fujikawa, psi -> e^{-v} psi, A -> A + D_A v: delta_v log Z_(chi,E) = chi int [tr_E v e^{iF/2pi}]_{2H} (covariant); = (H+1) x consistent (D1, Bardeen-Zumino) => delta_v log Z = -2 pi i int I^(1), I = chi [A ch]
+  [ok] H=1 (H+1) x [-2 pi i P_I(v,dA,..)] = Fujikawa covariant (i/2pi)^H/H! per chi, unit trace
+  [ok] H=2 (H+1) x [-2 pi i P_I(v,dA,..)] = Fujikawa covariant (i/2pi)^H/H! per chi, unit trace
+  [ok] H=3 (H+1) x [-2 pi i P_I(v,dA,..)] = Fujikawa covariant (i/2pi)^H/H! per chi, unit trace
+  [ok] H=4 (H+1) x [-2 pi i P_I(v,dA,..)] = Fujikawa covariant (i/2pi)^H/H! per chi, unit trace
+  [ok] H=5 (H+1) x [-2 pi i P_I(v,dA,..)] = Fujikawa covariant (i/2pi)^H/H! per chi, unit trace
+D3. signed comparison, dictionary (S-_c, R): kappa^phys = -(i/2pi)^H/H! Tr_R ; kappa^tw(direct) ; kappa^tw_NORM
+  H   kappa^tw direct        kappa^phys (S-,R)      kappa^tw_NORM          dir/phys   NORM/dir  
+  1   -I/(2*pi)              -I/(2*pi)              -I/(2*pi)              1          1         
+  [ok] H=1 kappa^tw(direct) = kappa^phys ; kappa^tw_NORM = (-1)^{H+1} kappa^tw(direct)
+  2   1/(8*pi**2)            1/(8*pi**2)            -1/(8*pi**2)           1          -1        
+  [ok] H=2 kappa^tw(direct) = kappa^phys ; kappa^tw_NORM = (-1)^{H+1} kappa^tw(direct)
+  3   I/(48*pi**3)           I/(48*pi**3)           I/(48*pi**3)           1          1         
+  [ok] H=3 kappa^tw(direct) = kappa^phys ; kappa^tw_NORM = (-1)^{H+1} kappa^tw(direct)
+  4   -1/(384*pi**4)         -1/(384*pi**4)         1/(384*pi**4)          1          -1        
+  [ok] H=4 kappa^tw(direct) = kappa^phys ; kappa^tw_NORM = (-1)^{H+1} kappa^tw(direct)
+  5   -I/(3840*pi**5)        -I/(3840*pi**5)        -I/(3840*pi**5)        1          1         
+  [ok] H=5 kappa^tw(direct) = kappa^phys ; kappa^tw_NORM = (-1)^{H+1} kappa^tw(direct)
+  [ok] H=1 P^tw_{H+1} = -(i/2pi)^H S_H/(H+1)! = (-1)^{H+1} S_H/((H+1)!(2 pi i)^H) = -2 pi i P_I
+  [ok] H=2 P^tw_{H+1} = -(i/2pi)^H S_H/(H+1)! = (-1)^{H+1} S_H/((H+1)!(2 pi i)^H) = -2 pi i P_I
+  [ok] H=3 P^tw_{H+1} = -(i/2pi)^H S_H/(H+1)! = (-1)^{H+1} S_H/((H+1)!(2 pi i)^H) = -2 pi i P_I
+  [ok] H=4 P^tw_{H+1} = -(i/2pi)^H S_H/(H+1)! = (-1)^{H+1} S_H/((H+1)!(2 pi i)^H) = -2 pi i P_I
+  [ok] H=5 P^tw_{H+1} = -(i/2pi)^H S_H/(H+1)! = (-1)^{H+1} S_H/((H+1)!(2 pi i)^H) = -2 pi i P_I
+E. rows (S_H of one-loop/REPORT.md section 3; dictionary (S-_c, rep of the Q-closed scalar), I_phys = -S_H):
+  2d (0,2)   H=1  delta_c log Z = -(i/2pi)^1/1! int [-Tr_adj + Tr_R - Tr_F](c, dA, .., dA) = delta_v log Z_phys (hol. scheme) ; P^tw_2 = -2 pi i P_I
+  2d (4,0)   H=1  delta_c log Z = -(i/2pi)^1/1! int [-2 Tr_adj + Tr_U](c, dA, .., dA) = delta_v log Z_phys (hol. scheme) ; P^tw_2 = -2 pi i P_I
+  2d (N+,0)  H=1  delta_c log Z = -(i/2pi)^1/1! int [-(N+/2) Tr_adj](c, dA, .., dA) = delta_v log Z_phys (hol. scheme) ; P^tw_2 = -2 pi i P_I
+  4d N=1     H=2  delta_c log Z = -(i/2pi)^2/2! int [Tr_R](c, dA, .., dA) = delta_v log Z_phys (hol. scheme) ; P^tw_3 = -2 pi i P_I
+  6d (1,0)   H=3  delta_c log Z = -(i/2pi)^3/3! int [-Tr_adj + 1/2 Tr_U](c, dA, .., dA) = delta_v log Z_phys (hol. scheme) ; P^tw_4 = -2 pi i P_I
+  8d N=1     H=4  delta_c log Z = -(i/2pi)^4/4! int [-Tr_adj = 0](c, dA, .., dA) = delta_v log Z_phys (hol. scheme) ; P^tw_5 = -2 pi i P_I
+  10d N=1    H=5  delta_c log Z = -(i/2pi)^5/5! int [-1/2 Tr_adj](c, dA, .., dA) = delta_v log Z_phys (hol. scheme) ; P^tw_6 = -2 pi i P_I
+F. Konishi: mixed U(1)_K x G x G term of the same polynomial identity
+  H=2 mixed (linear in x_K) part: twisted x_K*x_g**2/(8*pi**2) ; -2 pi i P_I: x_K*x_g**2/(8*pi**2)
+  [ok] H=2 U(1)_K-G-G coefficient: P^tw = -2 pi i P_I holds termwise (signed); mixed coefficient 3 p = 1/(8 pi^2) per unit trace = kappa^tw_2
+  route B, s = s_O sigma_K = +1: a_1 = 1/(64*pi**2) g^2   (s_O: source sign Q_1(O) <-> d O_1/d t_O; sigma_K: sign of the A^{0,2}-component of int P(A, dA, dA) relative to (H+1) int P(c, dA, dA))
+  route B, s = s_O sigma_K = -1: a_1 = -1/(64*pi**2) g^2   (s_O: source sign Q_1(O) <-> d O_1/d t_O; sigma_K: sign of the A^{0,2}-component of int P(A, dA, dA) relative to (H+1) int P(c, dA, dA))
+  [ok] |a_1| = g^2/(64 pi^2) for both s; LLC (8.7) a_1 = +g^2/(64 pi^2) <=> s = +1
+all checks: True (55)   wall 33.6 s
+GUARD: exit 0, peak rss 703 MB, wall 34.0 s
