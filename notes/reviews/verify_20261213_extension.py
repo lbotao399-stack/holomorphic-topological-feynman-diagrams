@@ -2308,6 +2308,45 @@ def verify_first_level():
             REV/("2026-12-13-first-level"+ext) for ext in (".md",".json",".py")]
 
 
+def verify_bipartite():
+    base=ROOT/"explore/five-d-cs-costello/order-six/bipartite"
+    a=read(base/"evaluate.json")
+    r=a["audit"]
+    s=read(base/"spoke.json")
+    b=read(base/"bond.json")
+    c=read(REV/"2026-12-13-bond.json")
+    d=read(REV/"2026-12-13-bipartite-source.json")
+    z=d["source"]
+    t=d["physical"]
+    require(r["targets"]==r["scalar"]["count"]==433 and r["splits"]==z["stars"]==902
+            and z["continued"]==r["signed_convolutions"]==264 and
+            z["laplacians"]+z["divergences"]==sum(r["negative_bonds"].values())==723 and
+            z["leaves"]==r["positive_inputs"]==3405 and r["scalar"]["rank"]==t["scalar"]["rank"]==5
+            and r["source_rank"]==t["kinematic"]["rank"]==3 and
+            t["least_at_24"]==r["scalar"]["min_lower_scaled_1e24"]==1031341060879477,
+            "Bipartite two-arm reductions")
+    require([r["labelled_interior"],r["labelled_diagonal"],s["interior"]["labelled"],b["labelled"]]
+            ==[643990,107204,1401172,322108] and [r["interior"]["count"],r["diagonal"]["count"],
+            s["interior"]["orbits"],b["interior"]["count"]]==[42807,6945,88326,20811]
+            and b["labelled"]==c["labelled"] and c["unused_identities"]==10025 and
+            c["checks"]["vacant spoke"]==b["stars"]["count"]==8022 and
+            c["checks"]["vacant diagonal"]==b["rings"]["count"]==3840 and
+            s["audit"]["extra_equations"]==5007 and
+            all(Fraction(x) for x in (s["interior"]["determinant"],b["positive_rank"]["det"],
+                r["interior"]["minor"],r["diagonal"]["minor"],t["scalar"]["det"])),
+            "Four six-point sectors")
+    require(a["remaining"]==8971 and a["remaining_graphs"]==3966 and not a["full_i6_computed"]
+            and a["original_signs"]==[[0,-1],[2,-1],[4,-1],[6,0]]
+            and a["shifted_signs"]==[[2,1],[4,-1],[6,0]]
+            and [v["rank"] for v in t["nine"]["ranks"]]==[4,3],
+            "Signed two-arm subtotal")
+    return [base/f for f in ("README.md","assemble.py","bond.json","bond.md","bond.py","bond.txt",
+            "census.py","complete.py","diagonal.txt","direct.py","evaluate.json","interior.txt",
+            "periods.jsonl","periods.py","reduce.py","spoke.json","spoke.md","spoke.py","spoke.txt")]+[
+            REV/("2026-12-13-"+name+ext) for name in ("bond","bipartite-source")
+            for ext in (".md",".py",".json")]+[REV/"2026-12-13-bipartite-k6.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2382,8 +2421,9 @@ def assessment():
     evidence += verify_unaligned()
     evidence += verify_rational_poles()
     evidence += verify_first_level()
+    evidence += verify_bipartite()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
-                  "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(3,8),
+                  "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(31,128), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
