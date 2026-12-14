@@ -2501,6 +2501,22 @@ def verify_triangle_recursion():
             + [REV/("2026-12-13-triangle"+e) for e in (".py",".md",".json")])
 
 
+def verify_simultaneous():
+    b=ROOT/"explore/sugra-11d-qme/curvature-coupling/third-order/constant-forms/planar-nine"
+    x=read(b/"simultaneous.json")
+    y=read(REV/"2026-12-13-simultaneous.json")
+    z=read(REV/"2026-12-13-double-boundary.json")
+    a,c=x["pair"]["total"],x["cycle"]["total"]
+    require(a == [-864,-432] and c == [-144,-288]
+            and a[0]*c[1]-a[1]*c[0] == y["determinant"] == 186624
+            and x["pair"]["placements"] == x["cycle"]["placements"] == 4320
+            and y["planar_terms"] == 12 and z["clifford"] == 1000,
+            "Simultaneous planar Ward primitives")
+    return ([b/("simultaneous"+e) for e in (".md",".py",".json")]
+            + [REV/("2026-12-13-"+n+e) for n in ("simultaneous","double-boundary")
+               for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2582,6 +2598,7 @@ def assessment():
     evidence += verify_protected_actions()
     evidence += verify_wilson_hyperlogs()
     evidence += verify_triangle_recursion()
+    evidence += verify_simultaneous()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}

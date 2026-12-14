@@ -22,8 +22,9 @@ before integration. After integration the [nine-form comparison](planar-nine/REA
 separates the graph and the mixed bracket. The [theta integral](planar-nine/theta.md),
 [minor identities](planar-nine/minors.md) and [one-form computation](planar-nine/one.md)
 give independent strict tensors in each of the five sectors.
-Their distinction at the cochain level leaves the question of a common
-local primitive open.
+A [common primitive](planar-nine/simultaneous.md) now handles the
+four planar families, with [shifted Ward checks](../../../../../notes/reviews/2026-12-13-double-boundary.md).
+Existence on unrestricted inputs remains open.
 
 ## Application to the graph
 
