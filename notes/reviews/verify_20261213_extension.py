@@ -5575,6 +5575,28 @@ def verify_complete_five_spokes():
         for e in (".md",".json",".py")]+[REV/(v+"w5-five"+e) for e in (".py",".json")]
 
 
+def verify_dipole_111_112():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    v="2026-12-13-z5-"
+    a=[read(b/f"current_{i}.json") for i in (111,112)]
+    require([(k["index"],len(k["currents"]),k["rank"],k["checks"]["row_rank"],len(k["integrals"]),
+              sum(t["scalar_terms"] for t in k["integrals"]),k["checks"]["signs"].count(1)) for k in a]
+            ==[(111,16,40,5,7,1153818,26),(112,16,33,4,14,1359159,17)],
+            "All original readings on bulk graphs 111 and 112")
+    p,q=[read(b/f"z5_{i}.json") for i in (111,112)]
+    r,s=[read(REV/f"{v}{i}.json") for i in (111,112)]
+    require(len(p["profiles"])==len(r["supports"]["profiles"])==5
+            and len(p["polynomials"])==r["supports"]["fields"]==35
+            and len(r["first"]["planes"])==7 and len(s["primary"]["planes"])==14
+            and len(s["square"]["planes"])==len(q["rows"])==3
+            and s["geometry"]["supports"]==151 and q["exceptional"]=="1572727/1133462"
+            and s["geometry"]["transverse"]==q["transverse"] and s["geometry"]["basis"]!=q["basis"]
+            and Fraction(s["geometry"]["determinant"]) and Fraction(q["low_determinant"]),
+            "Galois fields on 111 and actual quadratic obstruction on 112")
+    return [b/"z5_end.py",b/"z5_blocked.py",b/"current_111.json",b/"current_112.json"]+[
+        a/(n+str(i)+e) for a,n in ((b,"z5_"),(REV,v)) for i in (111,112) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5824,6 +5846,7 @@ def assessment():
     evidence += verify_terminal_periods()
     evidence += verify_ordered_systems()
     evidence += verify_complete_five_spokes()
+    evidence += verify_dipole_111_112()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

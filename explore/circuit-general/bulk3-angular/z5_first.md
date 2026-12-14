@@ -14,6 +14,10 @@ $$
 Ranks below are exact ranks of coefficient arrays and need no
 independence of period values.
 
+The [reflection on graph 111](z5_111.md) also yields a simultaneous
+rank test on 111, 129 and 150. The [direct square on 112](z5_112.md)
+supplies further channels beyond the first readings.
+
 ## Computation from original edges
 
 The [calculation](z5_first.py) starts from the original incidence
