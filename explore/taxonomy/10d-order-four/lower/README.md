@@ -107,6 +107,11 @@ gives the same span for ranks at least thirteen.
 The [independent sum](../../../../notes/reviews/2026-12-13-two-ghost.md)
 uses 7,555 prism orbits.
 
+The [period span by number of inputs](bare/README.md)
+includes the mixed four-input trace at zero derivatives.
+A [dual wheel computation](../../../../notes/reviews/2026-12-13-bare-ghost.md)
+checks both leaf orders independently.
+
 ## Reproduction
 
 ~~~sh
