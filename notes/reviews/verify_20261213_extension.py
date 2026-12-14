@@ -4244,6 +4244,26 @@ def verify_three_star():
     return [b/(k+e) for k in names for e in (".md",".py",".json")]
 
 
+def verify_odd_tetra():
+    b=ROOT/"explore/circuit-general/tetrahedral-residue"
+    x=read(b/"odd.json")
+    y=read(REV/"2026-12-13-odd-tetrahedron.json")
+    require(len(x)==11 and len(y)==17 and all(
+        a[k]==c[k] for a,c in zip(x,y) for k in ("q","orbits","signs","forced","sha256"))
+        and all(a["exceptional"]==[z["powers"] for z in c["exceptional"]] or
+                sorted(a["exceptional"])==sorted(z["powers"] for z in c["exceptional"])
+                for a,c in zip(x,y)), "Agreement between the square root and three angular residues")
+    require(sum(a["orbits"] for a in x)==56189 and sum(a["orbits"] for a in y)==587352
+            and sum(a["both_stars"] for a in y)==513228
+            and [sum(a["signs"][j] for a in y) for j in range(3)]==[243495,92380,251477]
+            and sum(a["forced"] for a in y)==92313
+            and [(a["q"],len(a["exceptional"])) for a in y if a["exceptional"]]==
+                [("17/2",18),("23/2",4),("29/2",18),("37/2",27)]
+            and all(Fraction(z["pi"])>0 for a in y for z in a["exceptional"]),
+            "Half-integral tetrahedron and exceptional squares")
+    return [a/(n+e) for a,n in ((b,"odd"),(REV,"2026-12-13-odd-tetrahedron")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4416,6 +4436,7 @@ def assessment():
     evidence += verify_initial_and_real()
     evidence += verify_local_descent()
     evidence += verify_three_star()
+    evidence += verify_odd_tetra()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

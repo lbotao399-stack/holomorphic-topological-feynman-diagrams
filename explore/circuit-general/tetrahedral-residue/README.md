@@ -38,6 +38,12 @@ $q=19$. There are six orbits under permutations of the five vertices.
 The distinction matters even for a single monomial with positive
 integrand.
 
+With one half-integral power the [square root at infinity](odd.md)
+plays the same role for the cubic power of pi. The
+[independent angular calculation](../../../notes/reviews/2026-12-13-odd-tetrahedron.md)
+also proves a square symmetry and an infinite family with vanishing
+cubic coefficient.
+
 ### Dropping to dimension four
 
 Use the cut at edge 01, writing the powers in order $01,02,03,12,13,23$

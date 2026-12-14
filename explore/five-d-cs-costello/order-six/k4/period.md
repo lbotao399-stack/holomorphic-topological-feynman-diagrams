@@ -31,6 +31,10 @@ already establishes the two-channel bound. The cut below computes many
 different powers by caching a terminating triangular recursion, including
 the cases where naive integer specialization divides by zero.
 
+The [square-root formula](../../../circuit-general/tetrahedral-residue/odd.md)
+gives the cubic coefficient directly. Its first cancellation with both
+endpoint sums high occurs at denominator power $17/2$.
+
 ## Cut and normalization
 
 Relabel the half-integer edge to $01$, with index $f$. Name the
