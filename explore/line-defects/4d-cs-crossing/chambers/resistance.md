@@ -67,6 +67,10 @@ checks the radial and folded primitives. Thus the two displayed
 equations above have finite multiple-polylogarithm formulas with
 algebraic arguments after multiplication by the cube of pi.
 The angular reductions retain factored expressions for the words.
+[Arbitrary pole powers](arbitrary-poles/README.md) on these seven
+cores admit bounds uniform in all three shifts. The [separate
+sector calculation](../../../../notes/reviews/2026-12-13-wilson-sectors.md)
+verifies the examples and the integral on graph 0.
 The [scalar triangle](triangle_scalar.md) leaves just
 $$
  d=\frac{87-22\pi^2-384\zeta(3)}{552960\pi^2}

@@ -5336,6 +5336,22 @@ def verify_chain_schur():
     return [b/("chain_state"+e) for e in (".md",".py",".json")]
 
 
+def verify_wilson_poles():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers/arbitrary-poles"
+    p="2026-12-13-wilson-sectors"
+    x,r=read(b/"check.json"),read(REV/(p+".json"))
+    require(x["powers"]==r["poles"] and len(x["powers"])==6 and x["graph_zero"]=="pi*(-6 + pi**2)/9"
+            and len(x["results"])==len(r["graphs"])==7
+            and r["total"]==sum(sum(v["monomials"]) for v in x["results"])==155766
+            and read(b/"triangles.json")==dict(first=[14,44,14],second=[6,9]),
+            "Seven arbitrary Wilson pole families and the two star substitutions")
+    for i,(a,c) in enumerate(zip(x["results"],r["graphs"],strict=True)):
+        require(a["graph"]==c["graph"]==i and [v["total"] for v in c["cases"]]==a["monomials"]
+                and [v["sha256"] for v in c["cases"]]==a["sha256"],"Monomial census via two sector tests")
+    return [b/"README.md",b/"check.py",b/"check.json"]+[
+        f/(n+e) for f,n in ((b,"triangles"),(REV,p)) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5573,6 +5589,7 @@ def assessment():
     evidence += verify_one_z_square()
     evidence += verify_joint_turns()
     evidence += verify_chain_schur()
+    evidence += verify_wilson_poles()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
