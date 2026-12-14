@@ -2361,6 +2361,37 @@ def verify_signed_spoke():
         REV/("2026-12-13-signed-spoke"+ext) for ext in (".md",".py",".json")]
 
 
+def verify_fusion_general():
+    base=ROOT/"explore/iib-bcov/operator/fusion-general"
+    a=read(base/"low.json")
+    b=read(base/"star.json")
+    c=read(REV/"2026-12-13-fusion-general.json")
+    d=read(REV/"2026-12-13-fusion-star.json")
+    require([t["waves"] for t in a]==[7,8,9] and [t["unlifted"] for t in a]==[3,2,0]
+            and [int(t["gradient"]["minor"]) for t in a]==[288,11943936,-122305904640],
+            "Fusion threshold")
+    require([r["waves"] for r in c]==[10,12,14,17] and
+            [r["trace_rank"] for r in c]==[655,1396,2557,5296],"Independent fusion ranks")
+    for r in a+c:
+        n=r["waves"]
+        require(r["dimension"]==n*(n-1)//2*(4*n-19) and
+                r["exterior_rank"]==(4*n-15)*(4*n-16)//2-10 and
+                r["dimension"]==r["exterior_rank"]+r["trace_rank"]+r.get("unlifted",0),
+                "Fusion rank formula")
+    require(d["ranks"]==[105,140,144] and d["evaluations"]==128 and d["prime"]==1019 and
+            b["prime"]==1009,"Fusion star induction base")
+    for n in (11,12,13):
+        q=b["induction"][str(n)]
+        r=b["direct"][str(n)]
+        require(q["columns"]==q["two_identities"]+10==q["rank"]+6 and
+                [s["defect"] for s in r["stars"]]==[0,0,1,3,6] and
+                all(s["rank"]+s["prescribed"]*(4*n-19)+s["defect"]==r["full"]
+                    for s in r["stars"]),"Star extension obstructions")
+    return [base/f for f in ("README.md","low.md","low.json","low.py","star.md","star.json",
+            "star.py")]+[REV/("2026-12-13-fusion-"+n+e) for n in ("general","star")
+            for e in (".py",".json")]+[REV/"2026-12-13-fusion-general.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2437,9 +2468,10 @@ def assessment():
     evidence += verify_first_level()
     evidence += verify_bipartite()
     evidence += verify_signed_spoke()
+    evidence += verify_fusion_general()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
-                  "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(31,128), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
+                  "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(31,128), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
