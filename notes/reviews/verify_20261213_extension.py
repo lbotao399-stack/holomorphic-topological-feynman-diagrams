@@ -3632,6 +3632,27 @@ def verify_marked_angles():
     return [b/(n+e) for n in ("periods5","triangle5") for e in (".md",".py",".json")]+[b/"periods5.cpp"]
 
 
+def verify_response_fibers():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y,z=read(b/"fiber.json"),read(REV/"2026-12-13-cartan-fiber.json"),read(b/"seven5.json")
+    require(x["charts"]==72 and y["charts"]==80 and y["coefficients"]==2560 and
+            len(x["cores"])==len(y["controls"])==8 and
+            [k for k,v in x["cores"].items() if v["box"]["split"]]==["56","59","61","62","64"],
+            "Two residual integrations and five split discriminants")
+    for k,v in x["cores"].items():
+        q=y["controls"][k]
+        s=v["box"]
+        e=Fraction(s["epsilon"])
+        require(v["determinant"]==q["tree"] and v["beta_terms"]==q["beta"] and v["box"]["split"]==q["direct"] and
+                Fraction(s["positive_margin"])>0 and Fraction(q["box_floor"])>0 and
+                2*e*e==Fraction(s["control"])*Fraction(s["jacobian"])*abs(Fraction(s["beta"]))*(1+e),
+                "Inverse chart and independent box positivity")
+    require([t["terms"] for t in z["cores"]]==[17,45] and z["transports"]==2 and
+            z["control"]["seven"]=="-88*sqrt(3)*(-4 + sqrt(2))/81","Seventh marked length")
+    return [a/(n+e) for a,n in ((b,"fiber"),(b,"seven5"),(REV,"2026-12-13-cartan-fiber"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3771,6 +3792,7 @@ def assessment():
     evidence += verify_current204()
     evidence += verify_spatial_ladders()
     evidence += verify_marked_angles()
+    evidence += verify_response_fibers()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(15,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

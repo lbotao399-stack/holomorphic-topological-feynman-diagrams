@@ -402,5 +402,10 @@ just two common angle integrals beyond logarithms and dilogarithms
 for each of the nine adjacent cores. On five-loop core one [both angle coefficients](periods5.md)
 survive on the actual sixth-power column. On five-loop cores zero
 and three [all 87 marked terms](triangle5.md) now admit six
-length integrations and leave five sums in dimension five. The
-integrated coefficients remain open.
+length integrations and leave five sums in dimension five. [Fixing the three-terminal response](fiber.md) now integrates
+eight lengths on the eight triangular six-loop cores, leaving
+twenty sums in dimension six. The [grounded verification](../../../../notes/reviews/2026-12-13-cartan-fiber.md)
+checks all 2,560 coefficients and eight positive boxes.
+For the remaining 62 five-loop terms [seven integrations](seven5.md)
+leave five scalar sums in dimension four. The integrated
+coefficients remain open.
