@@ -20,6 +20,8 @@ six directed motions have the following ranks over the constants.
 In the second case the count is two when the triangle meets
 the exterior, zero otherwise. Throughout we test the original
 densities before integrating any variables.
+On elementary disks [the six motions remain independent](disk_marginal.md)
+after one chord integral, including polynomial moments.
 
 ## An interior contraction
 

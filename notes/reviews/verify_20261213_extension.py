@@ -5024,6 +5024,23 @@ def verify_six_disk_signs():
     return [b/(n+e) for n in ("twin","signs") for e in (".md",".py",".json")]
 
 
+def verify_chord_height():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    a=read(b/"disk_marginal.json")
+    t=read(b/"height_degree.json")
+    from math import prod
+    require([r[0] for r in a["tests"]]==[25,27,45] and len(a["motions"])==6
+            and all(len(r[2])==2 and all(len(y[5])==6 and all(len(c)==3 for c in y[5]) for y in r[2]) for r in a["tests"])
+            and [r["layouts"] for r in t]==[1,2,5,17,67,217]
+            and [r["positive"] for r in t]==[1,2,5,17,63,202]
+            and [r["cones"] for r in t]==[1,2,6,34,251,1567]
+            and all(len(r["checks"])==4 and r["orthants"]==2**n
+                    and all(Fraction(v["laplace"])*prod(v["g"])==(-1)**(n*(n+1)//2)
+                            for v in r["checks"]) for n,r in enumerate(t,1)),
+            "Chord moments and signed Laplace degrees through six positions")
+    return [b/(name+ext) for name in ("height_degree","disk_marginal") for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5244,6 +5261,7 @@ def assessment():
     evidence += verify_quartic_signs()
     evidence += verify_ward_bridge()
     evidence += verify_six_disk_signs()
+    evidence += verify_chord_height()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
