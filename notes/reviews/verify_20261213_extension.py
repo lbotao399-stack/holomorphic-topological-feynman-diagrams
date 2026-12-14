@@ -6299,6 +6299,22 @@ def verify_cubetensor():
             "signed.py","weighted.json","weighted.md","weighted.py")]+[b/"shears"/n for n in ("README.md","shear.py","shear.json")]+[REV/(n+e) for n in ("2026-12-13-cube-gaussian","2026-12-13-cube298-extra","2026-12-14-shear") for e in (".md",".py",".json")]
 
 
+def verify_unit130():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    x,y=read(b/"current_130.json"),read(b/"unit_130.json")
+    r=read(REV/"2026-12-14-z5-130.json")
+    require(len(x["currents"])==16 and x["checks"]["signs"].count(1)==32
+            and y["rank"]["ranks"]==[4,7,8,9]
+            and y["rank"]["degree"]==y["rank"]["real"]==r["rank"]["real"]==10
+            and r["rank"]["prime"]==19 and [19,[10]] in y["rank"]["profiles"]
+            and r["first"]["chart"]["solves"]==10400
+            and sum(t["terms"] for t in r["first"]["chart"]["slots"])==3908665
+            and y["forest"]["forests"]==2435 and y["forest"]["cut"]==dict(subsets=102,minimum=2),
+            "Ten real exceptional directions on 130 and a square outside every first image")
+    return [b/n for n in ("current_130.json","unit_130.json","unit_130.md")]+[
+        REV/("2026-12-14-z5-130"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6591,6 +6607,7 @@ def assessment():
     evidence += verify_mixed_curves()
     evidence += verify_bound97()
     evidence += verify_cubetensor()
+    evidence += verify_unit130()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
