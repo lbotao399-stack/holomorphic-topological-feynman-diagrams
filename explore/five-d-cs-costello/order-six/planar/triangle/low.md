@@ -271,9 +271,10 @@ $$
 $$
 The difference $k_6^{\rm top}-T_6(1)/6$ lies strictly between
 $-113799/10^9$ and $-113798/10^9$, by the 20- and 21-term alternating
-bounds on $4(\arctan(1/2)+\arctan(1/3))$. The sign of the **full**
-coefficient still requires information about the unweighted
-six-interior integral.
+bounds on $4(\arctan(1/2)+\arctan(1/3))$. The [sweep bound](envelope.md) then gives a strict interval
+from $-1/202$ to $1/211$ for the **full** coefficient.
+Its sign remains open. The [independent replay](../../../../../notes/reviews/2026-12-13-envelope.md)
+checks the sweep and the arithmetic of the endpoints.
 
 Replay from this directory with Python, python-flint and a C++17 compiler.
 

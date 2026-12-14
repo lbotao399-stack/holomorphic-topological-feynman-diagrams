@@ -2551,6 +2551,22 @@ def verify_uniform_lifts():
             REV/"2026-12-13-constant-tate.md"]
 
 
+def verify_triangle_envelope():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"envelope.json")
+    y=read(REV/"2026-12-13-envelope.json")
+    require(x["tests"] == y["placements"] == 17568
+            and x["seven"] == y["base"] == 24698 and x["eight"] == y["full"] == 330948
+            and x["compatible_orders"] == y["pairs"] == 2930040
+            and x["orbits"] == sum(y["orbits"].values()) == 55239,
+            "Sweep order types and orbits")
+    require(x["means"] == y["moments"] and x["max_gap"] == int(y["max_gap"]) == -28899054
+            and x["T6_over_six_bound"] == y["envelope"] == "9351660193/1935360000000"
+            and x["k6_top_bracket"] == ["-1/202","1/211"], "Sixth planar envelope")
+    return [b/n for n in ("prices.txt","envelope.cpp","envelope.md","envelope.py",
+            "envelope.json")] + [REV/("2026-12-13-envelope"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2635,6 +2651,7 @@ def assessment():
     evidence += verify_simultaneous()
     evidence += verify_current195()
     evidence += verify_uniform_lifts()
+    evidence += verify_triangle_envelope()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
