@@ -399,4 +399,8 @@ two integrations per word after the common factor of π. An [independent series]
 checks the six-length scalar integral. [Local cancellation](periods.md)
 removes the only possible positive-genus term there and leaves
 just two common angle integrals beyond logarithms and dilogarithms
-for each of the nine adjacent cores. The integrated coefficients remain open.
+for each of the nine adjacent cores. On five-loop core one [both angle coefficients](periods5.md)
+survive on the actual sixth-power column. On five-loop cores zero
+and three [all 87 marked terms](triangle5.md) now admit six
+length integrations and leave five sums in dimension five. The
+integrated coefficients remain open.

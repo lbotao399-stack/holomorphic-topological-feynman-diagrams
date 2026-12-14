@@ -3618,6 +3618,20 @@ def verify_spatial_ladders():
             +[REV/"2026-12-13-support-weight.md"])
 
 
+def verify_marked_angles():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y=read(b/"periods5.json"),read(b/"triangle5.json")
+    (a,c),(d,e),(s,t)=x["coefficients"]
+    p=x["modulus"]
+    require(x["placements"]==[97,106] and x["settings"]==12691 and p==1000001633 and
+            (a*e-c*d)%p==x["determinant"]==913009007 and [(a+d)%p,(c+e)%p]==[s,t]==[688098352,484564983],
+            "Physical residues in both adjacent angle coordinates")
+    require([sum(r["counts"].values()) for r in y["cores"].values()]==[29,58] and
+            y["controls"]["monomials"]==1332 and y["controls"]["scalars"]["opposite"]=="8/45",
+            "All 87 terms with one distinguished square root")
+    return [b/(n+e) for n in ("periods5","triangle5") for e in (".md",".py",".json")]+[b/"periods5.cpp"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3756,6 +3770,7 @@ def assessment():
     evidence += verify_outer_periods()
     evidence += verify_current204()
     evidence += verify_spatial_ladders()
+    evidence += verify_marked_angles()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(15,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
