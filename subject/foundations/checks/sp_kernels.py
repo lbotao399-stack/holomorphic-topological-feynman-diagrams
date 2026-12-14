@@ -1,6 +1,7 @@
 """Corollary cor:spkernel on the atlas: every stored kernel value of a 2-connected series-parallel graph lies in
 Q (T=0) or Q pi^{k(G)} (T=1), k(G) from the recursion of Definition def:spindex.
 Corollary cor:lowloop: every atlas value with n <= 3 lies in the field of eq:lowloop.
+Corollary cor:fourloop: every atlas value with n = 4, T = 0 lies in the field of its series-parallel core.
 Files: subject/atlas/values.json, subject/atlas/values_computed.json.
 Run from the repo root: python3 subject/foundations/checks/sp_kernels.py
 """
@@ -93,6 +94,72 @@ def lowloop(loops):
     return bad
 
 
+def core(edges):
+    """Series and parallel moves to a bigon or a simple graph of minimum degree >= 3; name of the result."""
+    import networkx as nx
+    E = [tuple(sorted(e)) for e in edges]
+    changed = True
+    while changed and len(E) > 2:
+        changed = False
+        seen = set()
+        for i, e in enumerate(E):
+            if e in seen:
+                E.pop(i)
+                changed = True
+                break
+            seen.add(e)
+        if changed:
+            continue
+        deg = {}
+        for u, v in E:
+            deg[u] = deg.get(u, 0) + 1
+            deg[v] = deg.get(v, 0) + 1
+        for w, d in deg.items():
+            if d == 2:
+                inc = [e for e in E if w in e]
+                x = inc[0][0] if inc[0][1] == w else inc[0][1]
+                y = inc[1][0] if inc[1][1] == w else inc[1][1]
+                if x == y:
+                    continue
+                E = [e for e in E if w not in e] + [tuple(sorted((x, y)))]
+                changed = True
+                break
+    if len(E) <= 2:
+        return "bigon"
+    g = nx.Graph(E)
+    for name, h in [("K4", nx.complete_graph(4)), ("W4", nx.wheel_graph(5)),
+                    ("prism", nx.circular_ladder_graph(3)), ("K33", nx.complete_bipartite_graph(3, 3))]:
+        if g.number_of_edges() == h.number_of_edges() and nx.is_isomorphic(g, h):
+            return name
+    return "other"
+
+
+FIELD4 = {"bigon": {"1"}, "K4": {"1", "z3"}, "W4": {"1", "z3", "z5"}, "prism": {"1", "z3", "z5"},
+          "K33": {"1", "z3", "z5"}}
+
+
+def fourloop(loops):
+    stats, bad = {}, []
+    for f, ent in entries():
+        if loops.get(ent["id"]) != 4 or ent["T"] != 0:
+            continue
+        c = core(ent["graph"]["edges"])
+        keys = channels(ent["value"])
+        ok = c in FIELD4 and keys <= FIELD4[c]
+        s = stats.setdefault(c, [0, 0])
+        s[0] += ok
+        s[1] += 1
+        if not ok:
+            bad.append((f, ent["vid"], ent["id"], c, sorted(keys)))
+    tot = [0, 0]
+    for c, (a, b) in sorted(stats.items()):
+        print("fourloop T=0 core %s: %d/%d" % (c, a, b))
+        tot[0] += a
+        tot[1] += b
+    print("fourloop total: %d/%d" % tuple(tot))
+    return bad
+
+
 def main():
     loops = {x["id"]: x["n"] for x in json.load(open("subject/atlas/graphs.json"))["graphs"]}
     stats = {}
@@ -122,7 +189,11 @@ def main():
     for b in bad2:
         print("MISMATCH", b)
     print("corollary cor:lowloop %s" % ("PASS" if not bad2 else "FAIL"))
-    bad = bad + bad2
+    bad3 = fourloop(loops)
+    for b in bad3:
+        print("MISMATCH", b)
+    print("corollary cor:fourloop %s" % ("PASS" if not bad3 else "FAIL"))
+    bad = bad + bad2 + bad3
     return 0 if not bad else 1
 
 

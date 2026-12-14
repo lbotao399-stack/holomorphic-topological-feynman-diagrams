@@ -15,3 +15,10 @@ lowloop n=3 T=1 K4: 214/214
 lowloop n=3 T=1 SP: 205/205
 lowloop total: 1026/1026
 corollary cor:lowloop PASS
+fourloop T=0 core K33: 14/14
+fourloop T=0 core K4: 84/84
+fourloop T=0 core W4: 48/48
+fourloop T=0 core bigon: 84/84
+fourloop T=0 core prism: 36/36
+fourloop total: 266/266
+corollary cor:fourloop PASS

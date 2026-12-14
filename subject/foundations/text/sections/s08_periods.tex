@@ -151,6 +151,30 @@ Inputs: Chetyrkin--Tkachov reduction, Baikov--Chetyrkin depths, $\zeta(3)\notin\
 \origin{\cite{PaperI} Thm periods:three-constant.}
 \origin{replay: \Repo{explore/circuit-general/k5-boundary/uniform-certificate/README.md}.}
 
+\begin{corollary}[Four loops at $T=0$]\label{cor:fourloop}
+$\Gamma\in\mathcal G_{H,0}(4)$, $H\ge1$, $m$ finite; $c(\Gamma)$: graph reached by series and parallel moves; every source coefficient:
+\begin{equation}\label{eq:fourloop}
+\rbox{\begin{gathered}
+c(\Gamma)\in\{B_2,\ K_4,\ W_4,\ \text{prism},\ K_{3,3}\},\\
+\mathcal K_\Gamma\in\Q[\lambda]\ (B_2),\qquad(\Q+\Q\zeta(3))[\lambda]\ (K_4),\\
+(\Q+\Q\zeta(3)+\Q\zeta(5))[\lambda]\ \ (W_4;\ \text{prism},\ K_{3,3}\ \text{with Theorem~\ref{thm:three}})
+\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\step{1}{Moves} Steps 1--3 of Theorem~\ref{thm:sp} are local in $G$: series keeps $h$, parallel lowers $h$ by $1$, $q'$ fixed, convergent $\alpha'\in\mathbb Z^{E'}_{>0}$.
+\step{2}{Cores} $c\ne B_2$: simple, $\delta(c)\ge3$, $|I_c|=|V_c|+h(c)-1$, $h(c)\le4$; $(|V_c|,|I_c|)$:
+\begin{equation*}
+\begin{gathered}
+2|I_c|\ge3|V_c|\ \Rightarrow\ |V_c|\le2h(c)-2\le6,\qquad |V_c|\ge4\ \Rightarrow\ h(c)\ge3;\\
+(4,6):\ K_4;\qquad(5,8):\ K_5\setminus c=\text{two disjoint edges}:\ W_4;\qquad(6,9):\ \text{cubic}:\ \text{prism},\ K_{3,3}.
+\end{gathered}
+\end{equation*}
+\step{3}{Periods} $q'=5H+|m|\ge5$; \eqref{eq:wheels} for $K_4=W_3$, $W_4$; \eqref{eq:three}; bigon: $\Gamma(a_1)\Gamma(a_2)/\Gamma(q')\in\Q$.
+\step{4}{Assembly} Corollary~\ref{cor:spkernel}, Step 3. \qedhere
+\end{proof}
+\origin{check: atlas values $n=4$, $T=0$: $266/266$ (cores $B_2$ $84$, $K_4$ $84$, $W_4$ $48$, prism $36$, $K_{3,3}$ $14$); \Repo{subject/foundations/checks/sp_kernels.py}.}
+
 \begin{calculation}[Value ring $R_{H,T,n}$ of local kernels]\label{calc:ring}
 $R_{H,T,n}$: $\Q$-span of all source coefficients of $\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma$, $\Gamma\in\mathcal G_{H,T}(n)$, every finite current word.
 \begin{equation}\label{eq:ring}
