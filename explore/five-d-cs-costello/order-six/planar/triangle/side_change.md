@@ -373,6 +373,8 @@ bounds the signed contribution of these 27 disks to $D_6(1)$
 between $-6960837523/10^{20}$ and $-3706127335/10^{20}$.
 This includes the nine previously evaluated disks. It leaves
 216 of the 243 successive one-vertex chains outside the bound.
+The [full chain recursion](chain_state.md) supplies the other 216
+contributions with rigorous bounds and arbitrary joint face powers.
 
 ~~~sh
 python3 -B side_change.py | cmp - side_change.json

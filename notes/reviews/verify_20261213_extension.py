@@ -5322,6 +5322,20 @@ def verify_joint_turns():
     return [b/(n+e) for n in ("turn_joint","side_change") for e in (".md",".py",".json")]
 
 
+def verify_chain_schur():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"chain_state.json")
+    a=x["chains"]
+    require([t["size"] for t in a]==[3,4,5,6]
+        and [t["multiple_count"] for t in a]==[0,12,60,216]
+        and a[-1]["all_positive"]==[38202616220108,117271660580089313]
+        and a[-1]["all_positive"]==[10**4*v+w for v,w in zip(read(b/"side_change.json")["absolute_27_1e20"],a[-1]["multiple"],strict=True)]
+        and x["pair_boxes"]=={"3":4,"4":3,"5":2}
+        and Fraction(a[-1]["all_positive"][1],10**24)*114 < Fraction(3,224000),
+        "Positive series and rigorous summed chain mass at order six")
+    return [b/("chain_state"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5558,6 +5572,7 @@ def assessment():
     evidence += verify_lift64()
     evidence += verify_one_z_square()
     evidence += verify_joint_turns()
+    evidence += verify_chain_schur()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
