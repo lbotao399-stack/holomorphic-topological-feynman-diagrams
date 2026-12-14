@@ -6737,6 +6737,27 @@ def verify_global_bcov():
             +[b/(n+e) for n in ("top","induction") for e in (".md",".py",".json")])
 
 
+def verify_undeformed_face():
+    b=ROOT/"explore/five-d-cs-costello/order-six/paired-extra"
+    x=read(b/"stars.json")
+    y=read(REV/"2026-12-14-stars.json")
+    z=read(REV/"2026-12-14-star-periods.json")
+    r=read(b/"spectral.json")
+    q=read(REV/"2026-12-14-spectral.json")
+    a=read(b/"strand_span.json")
+    require(x["monomials"]==y[0]["face"] and len(x["monomials"])==15 and y[0]["index"]==176 and
+            x["integrals"]["center"]==z["center"]=="32/657029748375" and z["moments"]==36 and
+            x["integrals"]["combined"]==["181758788384/246386155640625","0","-9718613/130024440000"],
+            "original determinant face and integrated star weights")
+    require(len(r["cores"])==25 and q["cores"].keys()==r["cores"].keys() and r["cotrees"]==sum(u["trees"] for u in q["cores"].values())==36480
+            and [r["tail"][k]["matrix"][-1] for k in ("2","4","6")]==[1418,1409,1387]
+            and len({u["floor"] for u in q["cores"].values()})==25 and r["active"]==[25,25,9],
+            "physical deformation thresholds")
+    require(a["graph"]==3871 and a["bypasses"]==57 and Fraction(a["determinant"])!=0,"single bypass periods")
+    return ([b.parent/"README.md"]+[b/(n+e) for n in ("stars","spectral","strand_span") for e in (".py",".md",".json")]
+            +[REV/("2026-12-14-"+n+e) for n in ("stars","spectral","star-periods") for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7061,6 +7082,7 @@ def assessment():
     evidence += verify_six_conditional()
     evidence += verify_pair_orbits()
     evidence += verify_global_bcov()
+    evidence += verify_undeformed_face()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(1535,4096), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

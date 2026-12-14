@@ -34,6 +34,19 @@ The auxiliary initial-point enclosure concerns a deformed scalar.
 The continuation to the undeformed constants has not been
 numerically evaluated by this method.
 
+The [matrix series](paired-extra/spectral.md) reaches the
+undeformed denominator with rational terms and a geometric error
+bound of exact root rate $11/16$. The [incidence test](../../../notes/reviews/2026-12-14-spectral.md)
+verifies the distinct thresholds on all 25 cores. The signed
+singular coefficients and sufficient truncation indices are
+computed. High-order summation at the physical point remains open.
+
+The [core 28 face](paired-extra/stars.md) integrates fifteen
+collected monomials of the physical determinant, including
+both lower rank weights. The [signed face](../../../notes/reviews/2026-12-14-stars.md)
+and all [length integrals](../../../notes/reviews/2026-12-14-star-periods.md)
+have independent checks. The remainder of graph 176 stays open.
+
 ## Reduction with one soft external leg
 
 The [three-point formula](cartan/README.md) gives the unknown powers
