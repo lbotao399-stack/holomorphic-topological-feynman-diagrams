@@ -391,6 +391,12 @@ background. [Rotating the test](../../../../notes/reviews/2026-12-13-rotated-con
 gives a single variation detecting all the mixed first derivatives
 in adjacent diagonal color directions.
 
+The [regular slice](regular-jet.md) gives a discriminant power
+depending only on the weight of the input and identifies the
+radical at regular commuting characters. The [two-color argument](../../../../notes/reviews/2026-12-13-doublet-jet.md)
+gives the least uniform power for the specified generators at
+rank two.
+
 ## Exact slot check
 
 [Verifier](check.py) · [Receipt](checks.json)

@@ -4784,6 +4784,17 @@ def verify_two_zigzags():
             ((b,"z5_general"),(REV,"2026-12-13-z5-general")) for e in (".md",".py",".json")]
 
 
+def verify_dressing_formula():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    x,y=read(b/"regular-jet.json"),read(REV/"2026-12-13-doublet-jet.json")
+    require(x["raw_and_independent_shifts"]["equalities"]==3377 and x["descent"]["levels"]==413202
+            and x["descent"]["weights"]==64 and len(x["collision_and_poles"])==11
+            and sum(r["weights_checked"] for r in x["collision_and_poles"])==253
+            and y==dict(characters=750, trace_identities=3, quotient_terms=36),
+            "Quantitative discriminant dressing and sharpness for two colors")
+    return [a/(n+e) for a,n in ((b,"regular-jet"),(REV,"2026-12-13-doublet-jet")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4987,6 +4998,7 @@ def assessment():
     evidence += verify_ring_pairing()
     evidence += verify_signed_tail_boundary()
     evidence += verify_two_zigzags()
+    evidence += verify_dressing_formula()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
