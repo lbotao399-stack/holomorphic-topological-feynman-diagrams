@@ -2227,6 +2227,27 @@ def verify_unmarked():
             ("unmarked","product") for ext in (".md",".py",".json")]
 
 
+def verify_unaligned():
+    base=ROOT/"explore/five-d-cs-costello/order-six/unaligned"
+    a=read(base/"evaluate.json")
+    b=read(REV/"2026-12-13-unaligned.json")
+    p=b["periods"]
+    require(p["steps"]==8305 and p["periods"]==640 and p["source_columns"]==22 and
+            p["source_rank"]==p["scalar_rank"]==4 and p["leaves"]==
+            dict(star=5641,m0=1812,d0=2603,mixed=4153),"Unaligned period reductions")
+    require(b["shuffle"]["rank"]==162 and len(b["shuffle"]["target"])==128 and
+            p["bounds"]["least_positive_lower_times_10^24"]==1240172269729331,
+            "Unaligned weight four and interval proof")
+    require([[int(k),v] for k,v in p["bounds"]["original_divided_by_64"].items()]
+            ==a["original_signs"]==[[0,-1],[2,-1],[4,-1],[6,0]] and a["remaining"]==8973
+            and a["remaining_graphs"]==3967 and not a["full_i6_computed"],"Unaligned signs")
+    return [base/f for f in ("README.md","assemble.py","evaluate.json","ibp.py",
+        "mixed_check.json","mixed_check.py","mzero.json","mzero.md","mzero.py",
+        "mzero_triangles.py","one.jsonl","one.md","one.py","one_beta.py","one_bounds.py",
+        "periods.jsonl","route.txt","star.json","star.py","weights.py")]+[
+        REV/("2026-12-13-unaligned"+ext) for ext in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2298,6 +2319,7 @@ def assessment():
     evidence += verify_five_paper()
     evidence += verify_single_ghost()
     evidence += verify_unmarked()
+    evidence += verify_unaligned()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(3,8),
                   "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(15,64), "D1": Fraction(1,8), "D3": Fraction(1,4)}
