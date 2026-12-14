@@ -3067,6 +3067,18 @@ def verify_six_soft():
             [REV/("2026-12-13-cartan-soft"+e) for e in (".md",".py",".json")])
 
 
+def verify_universal_slots():
+    b = ROOT/"explore/circuit-general/bulk3-angular/share-slots"
+    s,r = read(b/"slots.json"),read(REV/"2026-12-13-share-slots.json")
+    require(s["unit"]==[[0,0],[0,1],[0,2],[1,1],[15,0]] and
+            len(s["determinants"])==410 and all(len(row)==2 and all(map(Fraction,row)) for row in s["determinants"])
+            and r["solves"]==2050 and r["signed_determinants"]==820 and r["cases"]==len(s["witnesses"])==360
+            and [s["witnesses"].count(k) for k in range(3)]==[321,34,5]
+            and r["exclusions"]==[319,36,5], "Two universal frames and minimum number of distinct edges")
+    return [b/f for f in ("README.md","slots.py","slots.json")]+[
+            REV/("2026-12-13-share-slots"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3175,6 +3187,7 @@ def assessment():
     evidence += verify_ghost_ideal()
     evidence += verify_level_ten()
     evidence += verify_six_soft()
+    evidence += verify_universal_slots()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,2)}

@@ -297,3 +297,8 @@ vector as in [generator.py](generator.py). Set $w=1$ for the share
 polynomials. The digest in each record uses that line without its
 newline. The printed statistics include only the final accepted sample
 sets, excluding rank-deficient attempts and the separate controls.
+
+At fixed generic lengths, [five original readings](../share-slots/README.md)
+give coordinates for every graph. In the supported unit frame the
+smallest universal set of edges supplying such readings has size three.
+The coefficients of the change of basis can depend on the lengths.
