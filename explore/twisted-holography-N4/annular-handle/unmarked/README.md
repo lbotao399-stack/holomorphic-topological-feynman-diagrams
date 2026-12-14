@@ -363,6 +363,13 @@ Allowing nonlocal assignments to ordinary polyvector fields still leaves a
 [tangent weight obstruction](field-spin.md) at every positive fan order
 under the stated naturality and equivariance hypotheses.
 
+The [contact symbol calculation](contact-symbols.md) restores the
+differentiated scalar terms in the four-letter test and proves
+the scheme statement for arbitrary input jets with spectators
+fixed. The [ordered length bound](ordered-rank.md) now holds for
+$N\ge\lceil (n+4)/2\rceil$ at loop order $n\ge2$, using the
+[endpoint interpolation test](../../../../notes/reviews/2026-12-13-fan-chambers.md).
+
 ## Exact slot check
 
 [Verifier](check.py) · [Receipt](checks.json)

@@ -4569,6 +4569,25 @@ def verify_cube_298_integral():
             "bridge.py","stars.py","evaluate.py","result.json")]+[REV/(p+e) for e in (".md",".py",".json")]
 
 
+def verify_spectator_symbols():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    s=ROOT/"explore/twisted-holography-N4/local-scheme"
+    a,r=read(b/"contact-symbols.json"),read(b/"ordered-rank.json")
+    p="2026-12-13-fan-chambers"
+    x=read(REV/(p+".json"))
+    require(a["two_ghost_and_differentiated_scalar_terms"]==[[9,66],[15,66],[9,66]]
+            and sum(a["allowed_slots"].values())==63 and a["allowed_slots"]["two_partners_order_1"]==9
+            and a["one_and_two_output_tests"]==[6000,90048]
+            and "charge-allowed components: 63" in (s/"selection_rule.log").read_text(),
+            "All differentiated partner selections")
+    require(r["minimum_n"]==2 and r["maximum_n"]==30 and r["mixed_trace_tests"]==5974
+            and r["values"][0]["rank"]==3 and r["values"][0]["slots"]==5
+            and x["annihilator_checks"]==3524, "Ordered color length and endpoint tests")
+    return [s/n for n in ("REPORT.md","selection_rule.py","selection_rule.log")]+[
+        d/(n+e) for d,n in ((b,"contact-symbols"),(b,"ordered-rank"),
+            (REV,p)) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4758,6 +4777,7 @@ def assessment():
     evidence += verify_contact_weights()
     evidence += verify_planar_variation()
     evidence += verify_cube_298_integral()
+    evidence += verify_spectator_symbols()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

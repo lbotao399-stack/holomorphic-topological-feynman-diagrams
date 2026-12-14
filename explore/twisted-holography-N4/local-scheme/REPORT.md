@@ -14,7 +14,17 @@ $\mathcal G$: $Q\to e^SQe^{-S}$, $S=\sum_{L\ge1}\hbar^LS_L$, $S_L=\sum_{\text{co
 ## 2. Selection rule and invariance
 
 $$\text{kernel}\in\mathrm{Inv}_{SL(2)}\mathrm{Sym}^{2L}\mathbb C^2=0\quad\text{[chk (b), }L=1,2,3]\ \Rightarrow\ S_LW=0\ \text{for derivative-free }W\ [drv]$$
-$Q_0O$ derivative-free; $Q_1O$ letters $\{\beta_i,\beta_j,\partial c,\partial c\}$; $S_1Q_1O=0$ [chk (c): 51 charge-allowed components].
+$Q_0O$ is derivative-free. The one-loop output $Q_1O$ also includes
+$\{\beta_k,\gamma^I,\partial c,\partial\gamma^k\}$ from the three
+partner pairs, besides the two-ghost terms
+$\{\beta_i,\beta_j,\partial c,\partial c\}$. The
+[complete color calculation](../annular-handle/unmarked/contact-symbols.md#restoring-the-one-loop-scalar-derivatives)
+corrects the previous count of 51 to 63 charge-allowed selections,
+nine of which have a first derivative [chk (c)].
+For a connected replacement leaving spectators untouched, input
+jets of total order $M$ have maximum $SL_2$ weight $M$, below the
+one-output highest weight $M+2L$. Thus the replacement is zero
+at every jet order, in particular $S_1Q_1O=0$.
 $$e^SQe^{-S}|_{\hbar^2}=Q_2+[S_2,Q_0]+[S_1,Q_1]+\tfrac12[S_1,[S_1,Q_0]]\quad\text{[chk (d)]}$$
 $$S_2O=S_2Q_0O=S_1O=S_1Q_0O=S_1Q_1O=0\ \Rightarrow\ Q_2'O=Q_2O\quad\forall S\in\mathcal G$$
 $\kappa_2(N^2+6)[pq]^2\,\mathrm{tr}([D,E]F)$ is $\mathcal G$-invariant: $(h,f)=(0,2)$: 1, $(1,0)$: 6. Control: $D=1$, $(k,m)=(3,2)$ on $O$ gives $\mathrm{Inv}_{SL(2)}$ bideg $(2,2)=\mathrm{span}\{[pq]^2\}$ = shape of $Q_2$.
@@ -52,4 +62,4 @@ $$\hbar\tfrac{g^2N}{32\pi^2}[pq]g^{-2}=\tfrac{\kappa\lambda N}4[pq]\ \Rightarrow
 ./guard.sh str_fan.log        1200 3000 python3 str_fan.py str_fan.json
 ./guard.sh kappa_n1.log       1200 3000 python3 kappa_n1.py kappa_n1.json
 ```
-Each ALL_OK, ~1 s. Replayed 2026-12-07: logs equal.
+The four checks print ALL_OK. The updated selection-rule log includes the differentiated-scalar channels.

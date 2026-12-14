@@ -21,21 +21,21 @@
    two outputs, bidegree (3,1): dim Inv = 0
 
 (c) charge enumeration of S_1, S_2 components (one output) on the relevant words
-   charge-allowed components: 51; with a differentiated input (SL(2) allows): 0
-     (1, 'O', 1, ['b1', 'b2'], 'g3', 'SL2-zero', False)
-     (1, 'O', 1, ['b1', 'b3'], 'g2', 'SL2-zero', False)
-     (1, 'O', 1, ['b1', 'g1'], 'c', 'SL2-zero', False)
-     (1, 'O', 1, ['b2', 'b3'], 'g1', 'SL2-zero', False)
-     (1, 'O', 2, ['b1', 'b2', 'b3'], 'c', 'SL2-zero', False)
-     (1, 'Q0O', 1, ['b2', 'b3'], 'g1', 'SL2-zero', False)
-     (1, 'Q0O', 1, ['b2', 'g2'], 'c', 'SL2-zero', False)
-     (1, 'Q0O', 1, ['b3', 'g3'], 'c', 'SL2-zero', False)
-     (1, 'Q0O', 1, ['b1', 'b3'], 'g2', 'SL2-zero', False)
-     (1, 'Q0O', 1, ['b1', 'g1'], 'c', 'SL2-zero', False)
-     (1, 'Q0O', 1, ['b1', 'g1'], 'c', 'SL2-zero', False)
-     (1, 'Q0O', 1, ['b3', 'g3'], 'c', 'SL2-zero', False)
+   charge-allowed components: 63; with a differentiated input: 9
+     (1, 'O', 1, ['b1', 'b2'], 'g3', 0, False)
+     (1, 'O', 1, ['b1', 'b3'], 'g2', 0, False)
+     (1, 'O', 1, ['b1', 'g1'], 'c', 0, False)
+     (1, 'O', 1, ['b2', 'b3'], 'g1', 0, False)
+     (1, 'O', 2, ['b1', 'b2', 'b3'], 'c', 0, False)
+     (1, 'Q0O', 1, ['b2', 'b3'], 'g1', 0, False)
+     (1, 'Q0O', 1, ['b2', 'g2'], 'c', 0, False)
+     (1, 'Q0O', 1, ['b3', 'g3'], 'c', 0, False)
+     (1, 'Q0O', 1, ['b1', 'b3'], 'g2', 0, False)
+     (1, 'Q0O', 1, ['b1', 'g1'], 'c', 0, False)
+     (1, 'Q0O', 1, ['b1', 'g1'], 'c', 0, False)
+     (1, 'Q0O', 1, ['b3', 'g3'], 'c', 0, False)
     ...
-   every charge-allowed S_1, S_2 component on O, Q_0 O, Q_1 O has derivative-free inputs -> 0: True
+   SL(2) invariant dimensions by (L, input order): {(1, 0): 0, (1, 1): 0, (2, 0): 0}
    control, Q_2-type (k=3,m=2, two c outputs, Inv bidegree (2,2) = 1): [(1, ['b1', 'b2', 'b3']), (2, ['b1', 'b2', 'b3']), (3, ['b1', 'b2', 'b3'])]
 
 (d) e^S Q e^-S to hbar^2
@@ -53,4 +53,4 @@
    q_out = 1 + (2h+f) + sum s = 1 + n_bdy + sum s: projects iff n_bdy + sum s = 1: (h,f,s) = (0,1,0) or (0,0,1); n_bdy = 2 never
 
 ALL_OK
-GUARD: exit 0, wall 1s, peak RSS 14MB
+GUARD: exit 0, wall 5s, peak RSS 0MB

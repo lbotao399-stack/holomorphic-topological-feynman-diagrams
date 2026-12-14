@@ -87,13 +87,17 @@ def words(I):
         if s == (1, 1, 1):
             rest = [O[i] for i in range(4) if i not in (a, b)]
             Q1.append(rest + [('c', 1), ('c', 1)])
+    # Each pair of different partners also leaves a differentiated
+    # ghost and a differentiated scalar of the remaining flavour.
+    for k in (1, 2, 3):
+        Q1.append([('b%d' % k, 0), ('g%d' % I, 0), ('c', 1), ('g%d' % k, 1)])
     return {'O': [O], 'Q0O': Q0, 'Q1O': Q1}
 
 
 report = []
 for I in (1, 2, 3):
     W = words(I)
-    OK &= len(W['Q1O']) == 1       # only (b_I, g^I) has theta-sum (1,1,1)
+    OK &= len(W['Q1O']) == 4       # one scalar-partner and three partner pairs
     for wname, wl in W.items():
         for w in wl:
             for L in (1, 2):
@@ -101,20 +105,30 @@ for I in (1, 2, 3):
                     th = tuple(sum(TH[w[i][0]][r] for i in idx) - L for r in range(3))
                     if any(x not in (0, 1) for x in th):
                         continue
-                    dfree = all(w[i][1] == 0 for i in idx)
+                    input_order = sum(w[i][1] for i in idx)
                     out = NAME[th]
                     rest = [w[i] for i in range(len(w)) if i not in idx]
                     final = sorted([t for t, _ in rest] + [out])
                     target = sorted(['g%d' % I, 'c', 'c'])
-                    report.append((I, wname, L, [w[i][0] for i in idx], out, 'SL2-zero' if dfree else 'allowed',
+                    report.append((I, wname, L, [w[i][0] for i in idx], out, input_order,
                                    final == target))
-nonzero = [r for r in report if r[5] == 'allowed']
-print('   charge-allowed components: %d; with a differentiated input (SL(2) allows): %d' % (len(report), len(nonzero)))
+differentiated = [r for r in report if r[5]]
+OK &= len(report) == 63 and len(differentiated) == 9
+print('   charge-allowed components: %d; with a differentiated input: %d' % (len(report), len(differentiated)))
 for r in report[:12]:
     print('    ', r)
 print('    ...')
-OK &= nonzero == []
-print('   every charge-allowed S_1, S_2 component on O, Q_0 O, Q_1 O has derivative-free inputs -> 0:', nonzero == [])
+# The nine additional differentiated choices each select one first jet.
+# Test the actual invariant dimension with the output order raised by 2L.
+dimensions = {}
+for L, order in sorted({(r[2], r[5]) for r in report}):
+    assert order in (0, 1)
+    m = order + 2 * L
+    monomials = [p1**a * p2**(m-a) * q1**b * q2**(order-b)
+                 for a in range(m+1) for b in range(order+1)]
+    dimensions[L, order] = inv_dim(monomials, [(p1, p2), (q1, q2)])
+print('   SL(2) invariant dimensions by (L, input order):', dimensions)
+OK &= not any(dimensions.values())
 # control: degree-1 Q_2-type component (k=3, m=2) on O does reach {g^I, c, c}
 ctrl = []
 for I in (1, 2, 3):
