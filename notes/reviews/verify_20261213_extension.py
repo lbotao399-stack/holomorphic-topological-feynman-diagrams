@@ -5597,6 +5597,23 @@ def verify_dipole_111_112():
         a/(n+str(i)+e) for a,n in ((b,"z5_"),(REV,v)) for i in (111,112) for e in (".md",".py",".json")]
 
 
+def verify_one_matrix():
+    b=ROOT/"explore/circuit-general/twistor-completion/first"
+    q=read(b/"universal_norm.json")
+    r=read(REV/"2026-12-13-norm.json")
+    a=read(b.parent/"kernels.json")
+    require(q["counts"]==r["counts"]==[109,196,167,61]
+            and sorted(x["index"] for x in q["tests"])==[x["index"] for x in a if any(map(Fraction,x["channels"].values()))]
+            and len(q["support"])==10 and len(q["matrix"])==8 and all(len(row)==10 for row in q["matrix"])
+            and all(all(x["generic"]) for x in q["tests"])
+            and len(r["pencils"])==61 and r["geometry"]["curves"]==848
+            and r["fields"]["rank"]==sum(x[1] for x in r["operators"])==652
+            and r["geometry"]["degrees"]==3388983,
+            "Nested linear combinations on all nonzero historical charts")
+    return [p/(n+e) for p,n in ((b,"universal_norm"),(REV,"2026-12-13-norm"))
+            for e in (".py",".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5847,6 +5864,7 @@ def assessment():
     evidence += verify_ordered_systems()
     evidence += verify_complete_five_spokes()
     evidence += verify_dipole_111_112()
+    evidence += verify_one_matrix()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

@@ -59,6 +59,12 @@ graphs. Across the 117 nonzero charts five original edges suffice
 for rational directions, and six are necessary over the reals.
 The unique six-set over the algebraic closure works for every chart.
 
+A [single matrix](universal_norm.md) now works across all 533 nonzero
+graphs. Four fixed linear combinations suffice for rational first
+measurements and six over the algebraic closure. Eight recover
+every edge current pointwise. The [independent calculation](../../../../notes/reviews/2026-12-13-norm.md)
+also classifies simultaneous exceptional directions.
+
 ## Prefix moments
 
 Let $n=5$, $H=3$. Compress the 16 edges to their ten maximal
