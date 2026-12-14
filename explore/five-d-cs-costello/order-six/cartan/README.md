@@ -395,5 +395,8 @@ The [conic reduction](genus.md) and [independent third-angle check](../../../../
 remove the elliptic curve from the triangular fifth integration.
 [Integrating all six incident lengths](six_lengths.md) leaves the
 twenty triangular six-loop sums in dimension eight with at most
-two integrations per word after the common factor of π. The
-integrated coefficients remain open.
+two integrations per word after the common factor of π. An [independent series](../../../../notes/reviews/2026-12-13-six-lengths.md)
+checks the six-length scalar integral. [Local cancellation](periods.md)
+removes the only possible positive-genus term there and leaves
+just two common angle integrals beyond logarithms and dilogarithms
+for each of the nine adjacent cores. The integrated coefficients remain open.

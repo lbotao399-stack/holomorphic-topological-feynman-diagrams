@@ -3554,6 +3554,23 @@ def verify_direct_currents():
             REV/"2026-12-13-source-words.md"]
 
 
+def verify_outer_periods():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y=read(b/"periods.json"),read(REV/"2026-12-13-six-lengths.json")
+    require(x["moments"]==259 and x["common"]=="21/6815744" and
+            [len(x["checks"][s]) for s in ("adjacent","adjacent5")]==[6,3],
+            "Radial endpoint bounds and outer periods")
+    for u in x["checks"].values():
+        for v in u.values():
+            (a,c),(d,e)=([Fraction(t) for t in row] for row in v["rows"])
+            require(a*e-c*d==Fraction(v["determinant"])!=0 and len(set(v["shifts"]))==3,
+                    "Two independent coefficient controls")
+    require(y["terms"]==300 and y["tail_before_factor_below_power_of_ten"]==-100 and
+            int(y["floor_at_10_90"])==472912124750162141089247965636108621537625730981543613375803859779874251765130890099687840,
+            "Six-length scalar control by a positive series")
+    return [a/(n+e) for a,n in ((b,"periods"),(REV,"2026-12-13-six-lengths")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3689,6 +3706,7 @@ def assessment():
     evidence += verify_degree_three_six()
     evidence += verify_triangle_six()
     evidence += verify_direct_currents()
+    evidence += verify_outer_periods()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(29,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
