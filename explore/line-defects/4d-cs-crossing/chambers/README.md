@@ -8,7 +8,16 @@ For the [two-vertex graph](pair.md) we additionally evaluate every derivative wo
 
 [Independent fifth-order sum](../../../../notes/reviews/2026-12-13-chamber-order-five.md) · [Wilson connection](links.md) · [Independent ordered moments](../../../../notes/reviews/2026-12-13-ward-links.md)
 
+The [two-vertex density](pair_density.md) gives exact angular ranks
+four and seven for a single chamber and the pair. The
+[extremal zero calculations](../../../../notes/reviews/2026-12-13-wilson-density.md)
+also give the rates at the two boundaries.
+
 ## Wilson connection coefficients
+
+The [recurrences in the derivative orders](arbitrary-poles/shift.md)
+and the [joint test-power argument](../../../../notes/reviews/2026-12-13-wilson-shift.md)
+use the actual integrated moments at fourth order.
 
 The [path sum](path-ward.md) is rational for each derivative order.
 [Individual chambers](../../../../notes/reviews/2026-12-13-Ward-path.md)

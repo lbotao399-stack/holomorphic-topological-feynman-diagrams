@@ -5472,6 +5472,22 @@ def verify_repeat_chords():
         REV/("2026-12-13-repeat"+e)for e in (".md",".py",".json")]
 
 
+def verify_wilson_derivative_families():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers"
+    r="2026-12-13-wilson-"
+    x,y=read(b/"pair_density.json"),read(REV/(r+"density.json"))
+    require(x["gcd"]==y["gcd"]=="c**2" and x["taylor_tests"]==75 and y["entries"]==20
+        and len(y["determinants"])==2 and y["witness"]==31,
+        "Integrated two-vertex density and angular determinants")
+    s,t=read(b/"arbitrary-poles/shift.json"),read(REV/(r+"shift.json"))
+    require(len(s["rows"])==102 and s["support_checks"]==84 and len(s["finite_ranks"])==2
+        and len(t["tests"])==4 and len(t["strict"])==19 and len(t["first"])==len(t["second"])==45
+        and t["union"]==63 and all(sum(col.values())==102 for i,j,col in s["counts"]),
+        "Wilson derivative recurrences on full and restricted grids")
+    return [p/(n+e) for p,n in ((b,"pair_density"),(b/"arbitrary-poles","shift"),
+        (REV,r+"shift"),(REV,r+"density")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5716,6 +5732,7 @@ def assessment():
     evidence += verify_second_five_spokes()
     evidence += verify_wilson_all_jets()
     evidence += verify_repeat_chords()
+    evidence += verify_wilson_derivative_families()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
