@@ -6774,6 +6774,18 @@ def verify_reflected():
     return [b/"path_few.py",b/"current_81.json",b/"current_196.json"]+[p/(a+e) for p,a in ((b,"direct_three"),(REV,n)) for e in (".md",".py",".json")]
 
 
+def verify_mixed_wheel():
+    b=ROOT/"explore/five-d-cs-costello/order-six/paired-extra"
+    x=read(b/"mixed_wheel.json")
+    y=read(REV/"2026-12-14-wheels.json")
+    require(len(x["terms"])==y["selected"]==66 and x["cotrees"]==1053 and len(x["costs"])==len(y["coframes"])==18
+            and len(x["wheels"])==15 and y["terms"]==886 and sum(v[3] for row in y["harmonics"] for v in row["strips"])==22752
+            and [row+["0"] for row in x["coefficients"]]==[y["physical"][j] for j in ("2","4","6")]
+            and x["coefficients"][2]==["-121/185177664000000","-483479537/105176962695168000000","1192213/2532656315105280000"],
+            "mixed wheel layers in all three physical coefficients")
+    return [p/(n+e) for p,n in ((b,"mixed_wheel"),(REV,"2026-12-14-wheels")) for e in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7100,6 +7112,7 @@ def assessment():
     evidence += verify_global_bcov()
     evidence += verify_undeformed_face()
     evidence += verify_reflected()
+    evidence += verify_mixed_wheel()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(1535,4096), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

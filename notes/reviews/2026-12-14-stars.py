@@ -18,7 +18,7 @@ I = tuple(range(14))
 unit = tuple(range(6))
 
 
-def evaluate(graph, word):
+def evaluate(graph, word, priority=None):
     paths = G[graph]["chains"]
     index = [[j for j in range(len(p) - 1)] for p in paths]
     edges = [a for p in paths for a in zip(p, p[1:])]
@@ -106,6 +106,9 @@ def evaluate(graph, word):
         + int(i in [3, 4, 12])
         for i in range(15)
     ]
+    floor = -4000
+    if priority is not None:
+        weights, floor = priority
     udegree, u = minpair(u)
     Y = [{e: minpair(p) for e, p in z.items()} for z in Y]
     L = [[minpair(p) for p in row] for row in L]
@@ -163,10 +166,10 @@ def evaluate(graph, word):
         - weights[-1]
     )
     out = dict(index=graph, word=word, partitions=count, terms=len(P), bound=deg)
-    if deg > -4000:
-        assert graph != 176
+    if deg > floor:
+        assert priority is not None or graph != 176
         return out
-    assert deg == -4000
+    assert deg == floor
     P = (
         P
         * prod(t[i] ** (len(s) - 1) for i, s in enumerate(groups) if len(s) > 1)
@@ -184,6 +187,9 @@ def evaluate(graph, word):
             )
         )
     pol = {k: v for k, v in pol.items() if v}
+    if priority is not None:
+        out["face"] = [[list(map(int, k)), str(v)] for k, v in sorted(pol.items())]
+        return out
     assert len(pol) == 15
     for x in range(5):
         for y in range(3):

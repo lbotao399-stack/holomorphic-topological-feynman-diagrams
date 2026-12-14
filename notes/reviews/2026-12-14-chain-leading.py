@@ -10,14 +10,16 @@ import json
 
 lib = runpy.run_path(str(Path(__file__).with_name("2026-12-14-periods.py")))
 vcore, Z, Q, sign, G = [lib[k] for k in ("vcore", "Z", "Q", "sign", "G")]
-powers = (12, 0, 5, 11, 3, 14, 1, 10, 2, 13, 7, 4, 9, 8, 6)
-W = [100**j for j in powers]
-active = tuple(i for i in range(15) if powers[i] < 8)
+default_priority = (12, 0, 5, 11, 3, 14, 1, 10, 2, 13, 7, 4, 9, 8, 6)
 I = tuple(range(14))
 unit = tuple(range(6))
 
 
-def evaluate(graph, word):
+def evaluate(graph, word, priority=None):
+    powers, limit = priority if priority is not None else (default_priority, 8)
+    assert sorted(powers) == list(range(15)) and 0 < limit <= 15
+    W = [100**j for j in powers]
+    active = tuple(i for i in range(15) if powers[i] < limit)
     paths = G[graph]["chains"]
     index = [[j for j in range(len(p) - 1)] for p in paths]
     edges = [a for p in paths for a in zip(p, p[1:])]
@@ -139,7 +141,7 @@ def evaluate(graph, word):
             z = sign(pos + v + tuple(reps[i] for i in K))
             options.append((a + b + minw, -det * h * r * t * z, A, D))
     weight = min(t[0] for t in options)
-    assert weight + sum(W[i] * (len(s) - 1) for i, s in enumerate(groups)) < 100**8
+    assert weight + sum(W[i] * (len(s) - 1) for i, s in enumerate(groups)) < 100**limit
 
     def moment(A, D):
         terms = {(0, 0, 0, 0): F(1)}
@@ -174,6 +176,7 @@ def evaluate(graph, word):
 
 
 if __name__ == "__main__":
+    W = [100**j for j in default_priority]
     rows = {
         i: evaluate(i, w)
         for i, w in [(100, [0, 2, 3, 1]), (101, [0, 2, 3, 1]), (112, [0, 3, 1, 2])]
