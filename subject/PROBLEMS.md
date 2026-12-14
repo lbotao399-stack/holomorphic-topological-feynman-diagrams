@@ -84,9 +84,9 @@ Counterexample to $k_{\rm eff}=\tfrac12\sum\operatorname{tr}XY$: $U(1)$, charges
 **B7 (Star product and Leibniz rule beyond $(2,0)$)** [open]
 $A\star B=\sum_n\frac{\hbar^n}{n!}\{\mathcal I^n,A,B\}$ and $\mathbf Q(A\star B)=(\mathbf QA)\star B\pm A\star\mathbf QB$ are derived on $\mathbb C^2$ and checked as Moyal at $(0,1)$ for $N\le6$; no statement at $(3,0)$, $(4,0)$, $(1,1)$, $(2,1)$.
 
-**B8 (Quadratic identities at $T\ge1$)** [partial]
+**B8 (Quadratic identities at $T\ge1$)** [partial: $T=1$ done]
 $$\sum_{A\in\mathcal A(G)}\varepsilon_A^{D+1}\pi_V^D(\chi_A\chi_{G/A})^D(-1)^{\binom H2\ell(A)(n-\ell(A))}\mathcal K_{G/A}[\mathcal K_A]=0 .$$
-Proved 2026-12-14 at $T=0$, all $H$ ([foundations text](foundations/text/main.pdf) Theorem 9.4, Corollary 9.5, [record](foundations/bv/BV.md); 474/474 exact, replayed). Open: (V) $\Omega_{G'}\equiv0$ for pieces with $D\ell(S')=|S'|$ at $T=1$ (754/754 checked, no proof); $T\ge2$; finite cutoff $L$ (faces $t_e=L$); operator-level check of the Wick step of Corollary 9.5.
+Proved 2026-12-14 at $T\in\{0,1\}$, all $H$ ([foundations text](foundations/text/main.pdf) Lemma 9.4 (over-saturated pieces vanish, $D\ell(S')\ge|S'|$), Theorem 9.5, Corollary 9.6, [record](foundations/bv/BV.md), [lemma](foundations/bv/V_T1.md); 474/474 and 1826/1826 exact, replayed). Open: $T\ge2$; finite cutoff $L$ (faces $t_e=L$); operator-level check of the Wick step of Corollary 9.5.
 
 ## C. Physics
 

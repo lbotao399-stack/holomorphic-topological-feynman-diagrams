@@ -31,8 +31,54 @@ G_A=(V_A,A),\ \ r_A=\max V_A;\qquad G/A=\big((V\setminus V_A)\cup\{r_A\},\,I\set
 \end{equation}
 \end{definition}
 
+\begin{lemma}[Over-saturated pieces vanish]\label{lem:V}
+$T=1$, $\kappa=0$, $H\ge0$, $D=H+1$; $G'$ connected, edges $I'$, $n$ loops, any $\lambda$; $\varnothing\ne S'\subset I'$, $\ell=\ell(S')=|S'|-|V(S')|+c(S')$:
+\begin{equation}\label{eq:V}
+\rbox{D\,\ell(S')\ge|S'|\ \Longrightarrow\ \Omega_{G'}=U^{-H}\rho_n\wedge\prod_{i,r}\psi^i_r\equiv0\quad\text{on }\R^{I'}_{>0}}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\deg_{S'}\alpha\ge k$: every monomial of $\alpha$ has $\ge k$ factors $dt_e$, $e\in S'$; $R=I'\setminus S'$, $\mathrm{vol}_{S'}=\bigwedge_{e\in S'}dt_e$, $E=E_{S'}+E_R$.
+\step{1}{Adapted basis}
+$\tau$: Kruskal spanning tree taking $S'$-edges first; rows $r\le\ell$ of $C'$: fundamental cycles of the edges of $S'\setminus\tau$:
+\begin{gather*}
+|S'\setminus\tau|=|S'|-|V(S')|+c(S')=\ell,\qquad C'_{re}=0\ \ (r\le\ell,\ e\notin S'),\qquad C'=gC,\ \ g\in GL_n(\mathbb Z),\\
+M'=gMg^{\mathsf T},\quad U'=(\det g)^2\,U,\quad A'=gAg^{\mathsf T},\quad \Pf(gAg^{\mathsf T})=\det g\,\Pf(A),\quad \textstyle\bigwedge_r\psi'^i_r=\det g\,\bigwedge_r\psi^i_r,\\
+\frac1{k!}\Big(\frac12\sum_{a,b}(gAg^{\mathsf T})_{ab}\,\theta_a\theta_b\Big)^k=\frac1{k!}\Big(\frac12\sum_{c,d}A_{cd}\,f_cf_d\Big)^k=\Pf(A)\,f_1\cdots f_n,\\
+f_c=\sum_ag_{ac}\theta_a,\qquad f_1\cdots f_n=\det g\,\theta_1\cdots\theta_n,\qquad \theta_a\ \text{odd},\ \ A_{cd}\ \text{even},\ \ n=2k,\\
+\Omega'_{G'}=\operatorname{sgn}(\det g)\,(\det g)^{-H}\,\Omega_{G'} .
+\end{gather*}
+\step{2}{Holomorphic factors on $S'$}
+\begin{equation*}
+r\le\ell:\ \ \psi'^i_r=\sum_{e\in S'}C'_{re}\,y^i_e\,dt_e\qquad\Longrightarrow\qquad
+\Phi:=\prod_{i=1}^H\prod_{r\le\ell}\psi'^i_r\in\Lambda^{H\ell}\langle dt_{S'}\rangle .
+\end{equation*}
+\step{3}{Pfaffian on $S'$}
+\begin{gather*}
+A'_{rs}=-\frac12\sum_{e,f}C'_{re}\,C'_{sf}\,K'_{ef}\,dt_e\wedge dt_f,\qquad K'=C'^{\mathsf T}M'^{-1}C',\qquad
+\deg_{S'}A'_{rs}\ge[r\le\ell]+[s\le\ell],\\
+\Pf(A')=\sum_{\mu}\operatorname{sgn}\mu\prod_{(r,s)\in\mu}A'_{rs}\ \Longrightarrow\
+\deg_{S'}\Pf(A')\ge\sum_{(r,s)\in\mu}\big([r\le\ell]+[s\le\ell]\big)=\ell .
+\end{gather*}
+\step{4}{Degree count}
+\begin{equation*}
+\Xi:=\Pf(A')\wedge\Phi,\qquad \deg_{S'}\Xi\ge\ell+H\ell=D\ell\ge|S'|\ \Longrightarrow\ \Xi=\mathrm{vol}_{S'}\wedge\beta,\quad \beta\in\Lambda\langle dt_R\rangle .
+\end{equation*}
+\step{5}{Basic form of full $S'$-degree}
+\begin{gather*}
+\iota_EdM'=M'\ \Rightarrow\ \iota_EA'=0,\qquad \iota_E\psi'^i_r=\sum_eC'_{re}\,t_e\,y^i_e=0\ \ (\text{KVL})\ \Longrightarrow\ \iota_E\Xi=0,\\
+\iota_E\Xi=\big(\iota_{E_{S'}}\mathrm{vol}_{S'}\big)\wedge\beta+(-1)^{|S'|}\,\mathrm{vol}_{S'}\wedge\iota_{E_R}\beta,\\
+\big[\iota_E\Xi\big]_{\deg_{S'}=|S'|-1}=\sum_{e\in S'}\pm\,t_e\,\mathrm{vol}_{S'\setminus e}\wedge\beta=0,\quad t_e>0\ \Longrightarrow\ \beta=0\ \Longrightarrow\ \Xi=0 .
+\end{gather*}
+\step{6}{Conclusion}
+\begin{equation*}
+\Omega'_{G'}=\pm\,U'^{-H-\frac12}\,\Xi\wedge\prod_{i=1}^H\prod_{r>\ell}\psi'^i_r=0\ \Longrightarrow\ \Omega_{G'}=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{$H=0$: $\ell(S')<|S'|$, vacuous; check: each step, $1826/1826$ cases, $H\le3$; $D\ell=|S'|-1$ and non-basic controls nonzero: \Repo{subject/foundations/bv/check_V.py}.}
+
 \begin{theorem}[Graph-level quadratic identity]\label{thm:bv}
-$H\ge0$, $\kappa=0$, $G$ as in \eqref{eq:bv-composite}, all $\lambda$, $m$; $T=0$, or $T=1$ and (V): $\Omega_{G'}\equiv0$ for every piece $G'\supset S'$ with $D\ell(S')=|S'|$:
+$T\in\{0,1\}$, $H\ge0$, $\kappa=0$, $G$ as in \eqref{eq:bv-composite}, all $\lambda$, $m$:
 \begin{equation}\label{eq:bv}
 \rbox{\sum_{A\in\mathcal A(G)}\varepsilon_A^{D+1}\,\pi_V^{D}\,(\chi_A\chi_{G/A})^D\,(-1)^{\binom H2\ell(A)(n-\ell(A))}\;\mathcal K_{G/A}[\mathcal K_A]=0}
 \end{equation}
@@ -68,7 +114,7 @@ $c$ components of $A$, $S'$ over-saturated in a piece ($D\ell(S')=|S'|$):
 \begin{gather*}
 c\ge2:\ |A|-1>\dim\textstyle\prod_kP_{A_k}=|A|-c;\qquad |A|>D\ell+1:\ D(n-\ell)>\dim P_{I\setminus A},\\
 A\ \text{not induced}:\ y_{\rm tadpole}=0,\ \ A_{\rm tadpole,\cdot}=0;\qquad T=1,\ \ell\ \text{odd}:\ \rho_\ell=0,\\
-T=0,\ S':\ \prod_{i,\,r\subset S'}\psi^i_r=f\textstyle\bigwedge_{S'}dt,\ \ \iota_{E_{S'}}\psi^i_r=0\ \Rightarrow\ f=0 .
+T=0,\ S':\ \prod_{i,\,r\subset S'}\psi^i_r=f\textstyle\bigwedge_{S'}dt,\ \ \iota_{E_{S'}}\psi^i_r=0\ \Rightarrow\ f=0;\qquad T=1,\ S':\ \text{Lemma~\ref{lem:V}} .
 \end{gather*}
 \step{5}{Assembly}
 $\mathcal K_A(\lambda^A)$ polynomial in $y^{G/A}$; Fubini on $P_A\times P_{I\setminus A}$:
@@ -78,7 +124,7 @@ o_A\sigma_A=\varepsilon_A^{D+1}\pi_V^D(\chi_A\chi_{G/A})^D(-1)^{\binom H2\ell(n-
 \int_{F_A}e^{-y\cdot z}\,\Omega_G=\sigma_A\int_{P_{I\setminus A}}e^{-y^{G/A}\cdot z_{\rm out}}\,\mathcal K_A(\lambda^A;z_A)\,\Omega_{G/A}\ \Rightarrow\ \eqref{eq:bv}.\qedhere
 \end{gather*}
 \end{proof}
-\origin{$d\rho_n=0$: Chern--Weil; (V) at $T=1$: $754/754$ pieces exact, \Repo{subject/foundations/bv/check_quadratic.py}; record \Repo{subject/foundations/bv/BV.md}.}
+\origin{$d\rho_n=0$: Chern--Weil; Step 4, $S'$ at $T=1$: Lemma~\ref{lem:V}; record \Repo{subject/foundations/bv/BV.md}.}
 
 \begin{corollary}[Quadratic identities and nilpotency for $T\le1$]\label{cor:bv}
 Theorem~\ref{thm:bv}; (P1) contracted letter pairs of parity $D+1$; (P2) vertex weights of parity $D$; Axiom~\ref{ax:origin}; QME:
@@ -87,7 +133,7 @@ Theorem~\ref{thm:bv}; (P1) contracted letter pairs of parity $D+1$; (P2) vertex 
 \hat{\mathcal K}_\Gamma=(-1)^{\binom H2\binom n2}\chi_\Gamma^D\mathcal K_\Gamma,\qquad
 W_G=\varepsilon_A^{D+1}\pi_V^D\,W_{G/A}\circ_{r_A}W_A,\qquad \frac1{N!}\binom N{|A|}=\frac1{|A|!\,(N-|A|)!}\ \Rightarrow\ \eqref{eq:linf},\\
 k_n=(D-1)n+1,\qquad Q_n\mathcal O=\frac1{k_n!}\{\mathcal I^{k_n},\mathcal O\}^{(n)}:\\
-\rbox{\sum_{a+b=n}Q_aQ_b=0\quad(T=0;\ T=1\ \text{with (V)};\ H\ge0)}
+\rbox{\sum_{a+b=n}Q_aQ_b=0\quad(T\in\{0,1\},\ H\ge0)}
 \end{gathered}
 \end{equation}
 \end{corollary}
@@ -130,7 +176,7 @@ $Q_n$ is a sum over $n$-loop graphs \eqref{eq:Q}; Corollary~\ref{cor:vanishing}:
 \end{corollary}
 
 \begin{calculation}[Status of $\mathbf Q^2=0$ by theory]\label{calc:nilp}
-proof: all orders; $T=0$: Corollary~\ref{cor:bv}; $T=1$: Corollary~\ref{cor:bv} with (V) or the cited inputs; check: exact finite order.
+proof: all orders; $T\le1$: Corollary~\ref{cor:bv} (P1, P2) or the cited inputs; check: exact finite order.
 \begin{equation}\label{eq:nilp-table}
 \begin{array}{llll}
 \text{theory}&(H,T)&\text{orders}&\text{type}\\\hline
