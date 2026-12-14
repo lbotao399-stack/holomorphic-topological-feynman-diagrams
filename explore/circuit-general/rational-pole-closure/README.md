@@ -6,6 +6,11 @@ The [earlier fixed-core theorem](../core-period-stabilization/README.md) gives e
 
 The same construction gives [finite angular systems](wilson/README.md) for Wilson chambers with independent jet orders. At right angles the [four-exchange calculation](wilson/perpendicular/README.md) reduces arbitrary derivatives to three explicit constants.
 
+The [initialized equation](initial.md) evaluates all levels and
+all source words at once. Its size bound is the normalized volume,
+and its initial vector uses gamma derivatives at rational arguments.
+The nilpotence index is determined exactly by the lower faces.
+
 ## 1. Convergence and a fixed congruence class
 
 Let $E$ be the number of edges and $n$ the loop number. Write $v$ for the $E$-component indicator vector of a tree complement, also called a cotree. In the [projective normalization](../core-period-stabilization/DERIVATION.md#1-statement-and-normalization) put the last resistance equal to one. Denote the remaining $m=E-1$ coordinates by $t$, and omit the last component of each exponent in this chart. Write $V$ for the set of these shortened vectors, so

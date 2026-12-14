@@ -6584,6 +6584,18 @@ def verify_merged_three():
     return [b/("triangle_merge."+e) for e in ("py","md","json")]+[b/"cube_rank.py"]
 
 
+def verify_gamma_initial():
+    b=ROOT/"explore/circuit-general/rational-pole-closure"
+    x=read(b/"initial.json")
+    y=read(REV/"2026-12-14-initial.json")
+    require(x["boxes"]==y["normalized_volume"]==42 and x["cells"]==[[1,30],[2,6]]
+            and y["simplex_count"]=={"1":30,"2":6} and x["residue_power_ranks"]==[19,8,1,0]
+            and x["log_degrees"]==[[0,4],[1,12],[2,20],[3,6]],"tetrahedral complete basis and nilpotent residue")
+    require(x["gamma_products"]==1000 and x["total_derivatives"]==1764 and y["volume_ratio"]=="27/16"
+            and str(y["second_order_pi_cubed"])=="-1","independent gamma, cone volume and second order")
+    return [b/"README.md"]+[p/(n+e) for p,n in ((b,"initial"),(REV,"2026-12-14-initial")) for e in (".py",".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6896,6 +6908,7 @@ def assessment():
     evidence += verify_strand_paths()
     evidence += verify_all_heat_orders()
     evidence += verify_merged_three()
+    evidence += verify_gamma_initial()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(63,128),
                   "B5": Fraction(767,2048), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
