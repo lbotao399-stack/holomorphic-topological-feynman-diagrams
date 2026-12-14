@@ -116,8 +116,8 @@ $\mathtt{evaluate}(\Gamma,\lambda,m,\kappa,V_{\rm def})$ for all $n$, returning 
 **D2 (Five-loop skeletons)** [open]
 Stable spans of $Z_5$, $K_{3,3}+e$, $V_7^{(0,2,3)}$, $V_8^{(1\ldots4)}$ (tables to $q\le5$ or $q\le4$, all containing $\zeta(3)^2$); level-eight current reduction for the source family with core $K_{3,3}+e$.
 
-**D4 (Tree normalization in htk)** [open]
-`htk.brute.density` gives $\Omega_{\rm tree}=1$, the reduced route of `htk.kernel_exact` gives $\chi^D=(\operatorname{sgn}\det B^{\mathsf T})^D$; edge $(1,0)$ at odd $D$: self-check raises "density mismatch 1 vs -1" ([record](foundations/bv/BV.md)). One convention for $n=0$ pieces in both routes.
+**D4 (Tree normalization in htk)** [partial: evaluator done]
+`htk.brute.density` gives $\Omega_{\rm tree}=1$, the reduced route of `htk.kernel_exact` gives $\chi^D=(\operatorname{sgn}\det B^{\mathsf T})^D$; edge $(1,0)$ at odd $D$: self-check raises "density mismatch 1 vs -1" ([record](foundations/bv/BV.md)). 2026-12-14: `evaluate()` uses $\chi^{H+T}$ for every method (reversal and relabelling rules hold at odd $D$; [review](evaluator/REVIEW.md) §2, 8 tests). Open: the same convention in `htk.brute.density` and `evaluate_bulk`.
 
 **D3 (One convention set)** [open]
 Unify across sources: heat normalization $e^{-|x|^2/2t}$, $y=\Delta\bar x/2t$ (LLC) vs $e^{-|x|^2/4t}$, $y=\Delta\bar z/4t$ (Paper II); sign of $Q_n$ (LLC $+$, Paper II $Q^{\rm heat}_n=-Q_n$); $I_q$ vs $p_q=I_q/\prod\Gamma(\alpha_e)$; κ Laplace vs Fourier ($\kappa_{\rm L}=\mathrm i\kappa_{\rm F}$); stale wheel threshold $\max(3,n-1)$ in four files (sharp: $q=3$). List: [extract_structure](foundations/extract_structure.md) (g) fields, [extract_analysis](foundations/extract_analysis.md) conflicts.

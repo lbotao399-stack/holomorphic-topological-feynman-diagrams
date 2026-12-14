@@ -1,0 +1,294 @@
+# evaluate() on ../atlas/values_computed.json entries with n <= 4 (default arguments; sources[:-1])
+# before: pre-review evaluate.py (git 8e7677d); after: this directory
+# status: exact= (exact, equals stored value), exact!= (exact, differs), series (no exact value),
+#         killed (entry process tree > 1700/1900 MB), error
+
+class (D n T) | entries | before: exact= series killed error | after: exact= exact!= series killed error | after: median / max wall s, max peak MB
+D2 n1 T0 | 1 | 1 0 0 0 | 1 0 0 0 0 | 0.24 / 0.24, 31
+D2 n1 T1 | 1 | 1 0 0 0 | 1 0 0 0 0 | 0.24 / 0.24, 0
+D2 n2 T0 | 1 | 1 0 0 0 | 1 0 0 0 0 | 0.23 / 0.23, 25
+D2 n2 T1 | 1 | 1 0 0 0 | 1 0 0 0 0 | 0.23 / 0.23, 32
+D2 n3 T0 | 3 | 3 0 0 0 | 3 0 0 0 0 | 0.23 / 0.23, 29
+D2 n3 T1 | 3 | 3 0 0 0 | 3 0 0 0 0 | 0.22 / 0.23, 0
+D2 n4 T0 | 13 | 13 0 0 0 | 13 0 0 0 0 | 0.71 / 27.27, 195
+D2 n4 T1 | 13 | 13 0 0 0 | 13 0 0 0 0 | 0.72 / 2.59, 135
+D3 n1 T0 | 1 | 1 0 0 0 | 1 0 0 0 0 | 0.23 / 0.23, 30
+D3 n1 T1 | 1 | 1 0 0 0 | 1 0 0 0 0 | 0.25 / 0.25, 0
+D3 n2 T0 | 2 | 2 0 0 0 | 2 0 0 0 0 | 0.24 / 0.25, 31
+D3 n2 T1 | 2 | 2 0 0 0 | 2 0 0 0 0 | 0.26 / 0.26, 11
+D3 n3 T0 | 16 | 16 0 0 0 | 16 0 0 0 0 | 0.25 / 0.47, 37
+D3 n3 T1 | 16 | 16 0 0 0 | 16 0 0 0 0 | 0.23 / 0.26, 0
+D3 n4 T0 | 90 | 67 23 0 0 | 90 0 0 0 0 | 0.24 / 115.13, 1214
+D3 n4 T1 | 75 | 68 7 0 0 | 75 0 0 0 0 | 3.40 / 362.12, 581
+D4 n3 T0 | 42 | 41 1 0 0 | 42 0 0 0 0 | 0.34 / 0.78, 96
+D4 n3 T1 | 42 | 42 0 0 0 | 42 0 0 0 0 | 0.24 / 0.58, 10
+D5 n3 T0 | 116 | 60 56 0 0 | 116 0 0 0 0 | 1.17 / 2.55, 261
+D5 n3 T1 | 116 | 116 0 0 0 | 116 0 0 0 0 | 0.24 / 0.30, 12
+D6 n3 T0 | 242 | 109 128 5 0 | 242 0 0 0 0 | 4.26 / 79.62, 1562
+D6 n3 T1 | 242 | 242 0 0 0 | 242 0 0 0 0 | 0.23 / 0.35, 12
+total before: 1039 entries, exact= 819, exact!= 0, series 215, killed 5, error 0
+total after: 1039 entries, exact= 1039, exact!= 0, series 0, killed 0, error 0
+
+# before: not exact (vid id H T: status, peak MB, wall s, reason)
+C0174 D3n4-2 3 0: series, 109 MB, 1.1 s, complete polynomial exceeds max_terms
+C0180 D3n4-27 3 0: series, 105 MB, 1.3 s, complete polynomial exceeds max_terms
+C0192 D3n4-88 3 0: series, 441 MB, 5.6 s, complete polynomial exceeds max_terms
+C0198 D3n4-104 3 0: series, 115 MB, 1.1 s, complete polynomial exceeds max_terms
+C0201 D3n4-109 3 0: series, 112 MB, 1.3 s, complete polynomial exceeds max_terms
+C0222 D3n4-156 3 0: series, 249 MB, 4.9 s, complete polynomial exceeds max_terms
+C0246 D3n4-183 3 0: series, 179 MB, 3.3 s, complete polynomial exceeds max_terms
+C0249 D3n4-207 3 0: series, 158 MB, 2.7 s, complete polynomial exceeds max_terms
+C0252 D3n4-212 3 0: series, 291 MB, 5.4 s, complete polynomial exceeds max_terms
+C0255 D3n4-219 3 0: series, 411 MB, 6.9 s, complete polynomial exceeds max_terms
+C0273 D3n4-70 2 1: series, 359 MB, 11.3 s, complete polynomial exceeds max_terms
+C0330 D3n4-210 2 1: series, 223 MB, 13.2 s, complete polynomial exceeds max_terms
+C0375 D4n3-38 4 0: series, 242 MB, 2.7 s, complete polynomial exceeds max_terms
+C0423 D5n3-2 5 0: series, 219 MB, 1.1 s, complete polynomial exceeds max_terms
+C0426 D5n3-5 5 0: series, 511 MB, 3.3 s, complete polynomial exceeds max_terms
+C0429 D5n3-8 5 0: series, 503 MB, 2.5 s, complete polynomial exceeds max_terms
+C0432 D5n3-11 5 0: series, 1109 MB, 7.6 s, complete polynomial exceeds max_terms
+C0441 D5n3-20 5 0: series, 497 MB, 3.5 s, complete polynomial exceeds max_terms
+C0444 D5n3-23 5 0: series, 441 MB, 2.9 s, complete polynomial exceeds max_terms
+C0447 D5n3-26 5 0: series, 575 MB, 4.2 s, complete polynomial exceeds max_terms
+C0453 D5n3-32 5 0: series, 775 MB, 4.7 s, complete polynomial exceeds max_terms
+C0456 D5n3-35 5 0: series, 674 MB, 4.0 s, complete polynomial exceeds max_terms
+C0459 D5n3-38 5 0: series, 629 MB, 3.8 s, complete polynomial exceeds max_terms
+C0462 D5n3-41 5 0: series, 544 MB, 2.7 s, complete polynomial exceeds max_terms
+C0474 D5n3-53 5 0: series, 691 MB, 4.2 s, complete polynomial exceeds max_terms
+C0477 D5n3-56 5 0: series, 273 MB, 1.8 s, complete polynomial exceeds max_terms
+C0486 D5n3-65 5 0: series, 1141 MB, 8.2 s, complete polynomial exceeds max_terms
+C0495 D5n3-74 5 0: series, 502 MB, 3.3 s, complete polynomial exceeds max_terms
+C0501 D5n3-80 5 0: series, 314 MB, 2.7 s, complete polynomial exceeds max_terms
+C0513 D5n3-92 5 0: series, 802 MB, 5.5 s, complete polynomial exceeds max_terms
+C0516 D5n3-95 5 0: series, 406 MB, 3.1 s, complete polynomial exceeds max_terms
+C0519 D5n3-98 5 0: series, 888 MB, 5.7 s, complete polynomial exceeds max_terms
+C0522 D5n3-101 5 0: series, 434 MB, 2.9 s, complete polynomial exceeds max_terms
+C0528 D5n3-107 5 0: series, 433 MB, 2.9 s, complete polynomial exceeds max_terms
+C0654 D6n3-1 6 0: series, 529 MB, 2.0 s, complete polynomial exceeds max_terms
+C0657 D6n3-4 6 0: series, 180 MB, 1.1 s, complete polynomial exceeds max_terms
+C0660 D6n3-7 6 0: series, 261 MB, 1.8 s, complete polynomial exceeds max_terms
+C0663 D6n3-10 6 0: series, 424 MB, 2.0 s, complete polynomial exceeds max_terms
+C0666 D6n3-13 6 0: series, 324 MB, 1.6 s, complete polynomial exceeds max_terms
+C0669 D6n3-16 6 0: series, 665 MB, 2.4 s, complete polynomial exceeds max_terms
+C0672 D6n3-19 6 0: series, 310 MB, 1.3 s, complete polynomial exceeds max_terms
+C0675 D6n3-22 6 0: series, 324 MB, 1.1 s, complete polynomial exceeds max_terms
+C0684 D6n3-31 6 0: series, 524 MB, 1.5 s, complete polynomial exceeds max_terms
+C0687 D6n3-34 6 0: series, 1211 MB, 6.2 s, complete polynomial exceeds max_terms
+C0690 D6n3-37 6 0: series, 624 MB, 2.4 s, complete polynomial exceeds max_terms
+C0696 D6n3-43 6 0: series, 517 MB, 1.8 s, complete polynomial exceeds max_terms
+C0699 D6n3-46 6 0: series, 590 MB, 3.1 s, complete polynomial exceeds max_terms
+C0702 D6n3-49 6 0: series, 242 MB, 1.1 s, complete polynomial exceeds max_terms
+C0708 D6n3-55 6 0: series, 1166 MB, 7.8 s, complete polynomial exceeds max_terms
+C0711 D6n3-58 6 0: series, 1207 MB, 8.2 s, complete polynomial exceeds max_terms
+C0717 D6n3-64 6 0: series, 535 MB, 2.0 s, complete polynomial exceeds max_terms
+C0720 D6n3-67 6 0: series, 392 MB, 1.8 s, complete polynomial exceeds max_terms
+C0726 D6n3-73 6 0: series, 630 MB, 3.4 s, complete polynomial exceeds max_terms
+C0729 D6n3-76 6 0: series, 800 MB, 5.1 s, complete polynomial exceeds max_terms
+C0735 D6n3-82 6 0: series, 646 MB, 3.8 s, complete polynomial exceeds max_terms
+C0744 D6n3-91 6 0: series, 578 MB, 2.2 s, complete polynomial exceeds max_terms
+C0747 D6n3-94 6 0: series, 654 MB, 2.5 s, complete polynomial exceeds max_terms
+C0750 D6n3-97 6 0: series, 488 MB, 1.6 s, complete polynomial exceeds max_terms
+C0753 D6n3-100 6 0: series, 277 MB, 1.3 s, complete polynomial exceeds max_terms
+C0759 D6n3-106 6 0: series, 794 MB, 3.8 s, complete polynomial exceeds max_terms
+C0774 D6n3-121 6 0: series, 440 MB, 2.2 s, complete polynomial exceeds max_terms
+C0777 D6n3-124 6 0: series, 338 MB, 2.2 s, complete polynomial exceeds max_terms
+C0786 D6n3-133 6 0: series, 775 MB, 3.5 s, complete polynomial exceeds max_terms
+C0795 D6n3-142 6 0: series, 1525 MB, 10.1 s, complete polynomial exceeds max_terms
+C0810 D6n3-157 6 0: series, 547 MB, 2.2 s, complete polynomial exceeds max_terms
+C0831 D6n3-178 6 0: series, 107 MB, 0.7 s, complete polynomial exceeds max_terms
+C0837 D6n3-184 6 0: series, 514 MB, 1.8 s, complete polynomial exceeds max_terms
+C0852 D6n3-199 6 0: series, 460 MB, 2.0 s, complete polynomial exceeds max_terms
+C0855 D6n3-202 6 0: series, 597 MB, 2.7 s, complete polynomial exceeds max_terms
+C0858 D6n3-205 6 0: series, 820 MB, 3.3 s, complete polynomial exceeds max_terms
+C0864 D6n3-211 6 0: series, 663 MB, 2.7 s, complete polynomial exceeds max_terms
+C0870 D6n3-217 6 0: series, 320 MB, 1.6 s, complete polynomial exceeds max_terms
+C0873 D6n3-220 6 0: series, 337 MB, 2.7 s, complete polynomial exceeds max_terms
+C0879 D6n3-226 6 0: series, 587 MB, 2.0 s, complete polynomial exceeds max_terms
+C0882 D6n3-229 6 0: series, 753 MB, 3.1 s, complete polynomial exceeds max_terms
+C0885 D6n3-232 6 0: series, 597 MB, 2.6 s, complete polynomial exceeds max_terms
+C0888 D6n3-235 6 0: series, 855 MB, 3.1 s, complete polynomial exceeds max_terms
+C0894 D6n3-241 6 0: series, 613 MB, 2.4 s, complete polynomial exceeds max_terms
+C0175 D3n4-7 3 0: series, 253 MB, 4.5 s, complete polynomial exceeds max_terms
+C0178 D3n4-16 3 0: series, 807 MB, 8.7 s, complete polynomial exceeds max_terms
+C0187 D3n4-70 3 0: series, 101 MB, 1.1 s, complete polynomial exceeds max_terms
+C0190 D3n4-75 3 0: series, 242 MB, 3.8 s, complete polynomial exceeds max_terms
+C0247 D3n4-184 3 0: series, 467 MB, 3.5 s, complete polynomial exceeds max_terms
+C0250 D3n4-210 3 0: series, 392 MB, 4.2 s, complete polynomial exceeds max_terms
+C0256 D3n4-222 3 0: series, 307 MB, 3.1 s, complete polynomial exceeds max_terms
+C0424 D5n3-3 5 0: series, 429 MB, 1.3 s, complete polynomial exceeds max_terms
+C0427 D5n3-6 5 0: series, 486 MB, 2.9 s, complete polynomial exceeds max_terms
+C0430 D5n3-9 5 0: series, 729 MB, 5.6 s, complete polynomial exceeds max_terms
+C0433 D5n3-12 5 0: series, 831 MB, 5.9 s, complete polynomial exceeds max_terms
+C0439 D5n3-18 5 0: series, 315 MB, 2.2 s, complete polynomial exceeds max_terms
+C0442 D5n3-21 5 0: series, 397 MB, 4.7 s, complete polynomial exceeds max_terms
+C0448 D5n3-27 5 0: series, 253 MB, 2.4 s, complete polynomial exceeds max_terms
+C0454 D5n3-33 5 0: series, 383 MB, 2.5 s, complete polynomial exceeds max_terms
+C0457 D5n3-36 5 0: series, 738 MB, 4.2 s, complete polynomial exceeds max_terms
+C0472 D5n3-51 5 0: series, 522 MB, 3.3 s, complete polynomial exceeds max_terms
+C0475 D5n3-54 5 0: series, 496 MB, 3.5 s, complete polynomial exceeds max_terms
+C0499 D5n3-78 5 0: series, 459 MB, 2.9 s, complete polynomial exceeds max_terms
+C0505 D5n3-84 5 0: series, 742 MB, 4.2 s, complete polynomial exceeds max_terms
+C0508 D5n3-87 5 0: series, 468 MB, 3.5 s, complete polynomial exceeds max_terms
+C0514 D5n3-93 5 0: series, 303 MB, 2.6 s, complete polynomial exceeds max_terms
+C0517 D5n3-96 5 0: series, 866 MB, 6.7 s, complete polynomial exceeds max_terms
+C0532 D5n3-111 5 0: series, 596 MB, 2.6 s, complete polynomial exceeds max_terms
+C0655 D6n3-2 6 0: series, 546 MB, 2.3 s, complete polynomial exceeds max_terms
+C0658 D6n3-5 6 0: series, 156 MB, 0.9 s, complete polynomial exceeds max_terms
+C0661 D6n3-8 6 0: series, 392 MB, 1.7 s, complete polynomial exceeds max_terms
+C0664 D6n3-11 6 0: series, 504 MB, 2.5 s, complete polynomial exceeds max_terms
+C0670 D6n3-17 6 0: series, 646 MB, 2.9 s, complete polynomial exceeds max_terms
+C0673 D6n3-20 6 0: series, 489 MB, 1.6 s, complete polynomial exceeds max_terms
+C0679 D6n3-26 6 0: series, 396 MB, 1.6 s, complete polynomial exceeds max_terms
+C0682 D6n3-29 6 0: series, 312 MB, 1.3 s, complete polynomial exceeds max_terms
+C0688 D6n3-35 6 0: series, 595 MB, 3.1 s, complete polynomial exceeds max_terms
+C0691 D6n3-38 6 0: series, 637 MB, 2.5 s, complete polynomial exceeds max_terms
+C0694 D6n3-41 6 0: series, 561 MB, 2.2 s, complete polynomial exceeds max_terms
+C0697 D6n3-44 6 0: killed, 1906 MB, 27.1 s, rss 1906 MB, wall 27 s
+C0703 D6n3-50 6 0: series, 523 MB, 2.0 s, complete polynomial exceeds max_terms
+C0709 D6n3-56 6 0: series, 715 MB, 2.4 s, complete polynomial exceeds max_terms
+C0718 D6n3-65 6 0: series, 661 MB, 4.2 s, complete polynomial exceeds max_terms
+C0730 D6n3-77 6 0: series, 1360 MB, 9.5 s, complete polynomial exceeds max_terms
+C0733 D6n3-80 6 0: killed, 1901 MB, 21.4 s, rss 1901 MB, wall 21 s
+C0736 D6n3-83 6 0: series, 370 MB, 1.8 s, complete polynomial exceeds max_terms
+C0745 D6n3-92 6 0: series, 383 MB, 1.5 s, complete polynomial exceeds max_terms
+C0748 D6n3-95 6 0: series, 419 MB, 2.6 s, complete polynomial exceeds max_terms
+C0751 D6n3-98 6 0: series, 671 MB, 2.2 s, complete polynomial exceeds max_terms
+C0754 D6n3-101 6 0: series, 393 MB, 1.3 s, complete polynomial exceeds max_terms
+C0763 D6n3-110 6 0: series, 302 MB, 2.0 s, complete polynomial exceeds max_terms
+C0772 D6n3-119 6 0: series, 380 MB, 1.3 s, complete polynomial exceeds max_terms
+C0775 D6n3-122 6 0: series, 351 MB, 2.0 s, complete polynomial exceeds max_terms
+C0781 D6n3-128 6 0: series, 429 MB, 2.0 s, complete polynomial exceeds max_terms
+C0784 D6n3-131 6 0: series, 683 MB, 3.4 s, complete polynomial exceeds max_terms
+C0787 D6n3-134 6 0: series, 652 MB, 2.9 s, complete polynomial exceeds max_terms
+C0790 D6n3-137 6 0: series, 674 MB, 2.9 s, complete polynomial exceeds max_terms
+C0793 D6n3-140 6 0: series, 357 MB, 1.3 s, complete polynomial exceeds max_terms
+C0796 D6n3-143 6 0: series, 574 MB, 3.1 s, complete polynomial exceeds max_terms
+C0805 D6n3-152 6 0: series, 459 MB, 1.8 s, complete polynomial exceeds max_terms
+C0811 D6n3-158 6 0: series, 1111 MB, 7.0 s, complete polynomial exceeds max_terms
+C0820 D6n3-167 6 0: series, 1006 MB, 8.9 s, complete polynomial exceeds max_terms
+C0829 D6n3-176 6 0: series, 276 MB, 1.3 s, complete polynomial exceeds max_terms
+C0838 D6n3-185 6 0: series, 813 MB, 3.3 s, complete polynomial exceeds max_terms
+C0844 D6n3-191 6 0: series, 621 MB, 2.2 s, complete polynomial exceeds max_terms
+C0847 D6n3-194 6 0: series, 320 MB, 2.3 s, complete polynomial exceeds max_terms
+C0853 D6n3-200 6 0: series, 649 MB, 2.2 s, complete polynomial exceeds max_terms
+C0856 D6n3-203 6 0: series, 156 MB, 1.1 s, complete polynomial exceeds max_terms
+C0859 D6n3-206 6 0: series, 802 MB, 4.0 s, complete polynomial exceeds max_terms
+C0862 D6n3-209 6 0: series, 965 MB, 5.8 s, complete polynomial exceeds max_terms
+C0874 D6n3-221 6 0: series, 449 MB, 1.6 s, complete polynomial exceeds max_terms
+C0877 D6n3-224 6 0: series, 539 MB, 2.4 s, complete polynomial exceeds max_terms
+C0883 D6n3-230 6 0: series, 451 MB, 1.8 s, complete polynomial exceeds max_terms
+C0892 D6n3-239 6 0: series, 791 MB, 4.2 s, complete polynomial exceeds max_terms
+C0895 D6n3-242 6 0: killed, 1766 MB, 45.0 s, rss 1766 MB, wall 45 s
+C0176 D3n4-12 3 0: series, 260 MB, 8.5 s, complete polynomial exceeds max_terms
+C0179 D3n4-26 3 0: series, 265 MB, 2.7 s, complete polynomial exceeds max_terms
+C0194 D3n4-93 3 0: series, 235 MB, 3.3 s, complete polynomial exceeds max_terms
+C0248 D3n4-185 3 0: series, 560 MB, 7.1 s, complete polynomial exceeds max_terms
+C0251 D3n4-211 3 0: series, 317 MB, 3.8 s, complete polynomial exceeds max_terms
+C0254 D3n4-217 3 0: series, 167 MB, 2.5 s, complete polynomial exceeds max_terms
+C0266 D3n4-26 2 1: series, 367 MB, 83.7 s, complete polynomial exceeds max_terms
+C0281 D3n4-104 2 1: series, 309 MB, 12.8 s, complete polynomial exceeds max_terms
+C0284 D3n4-109 2 1: series, 301 MB, 11.6 s, complete polynomial exceeds max_terms
+C0305 D3n4-156 2 1: series, 347 MB, 15.1 s, complete polynomial exceeds max_terms
+C0329 D3n4-183 2 1: series, 264 MB, 9.7 s, complete polynomial exceeds max_terms
+C0425 D5n3-4 5 0: series, 474 MB, 3.1 s, complete polynomial exceeds max_terms
+C0428 D5n3-7 5 0: series, 474 MB, 2.2 s, complete polynomial exceeds max_terms
+C0431 D5n3-10 5 0: series, 485 MB, 2.5 s, complete polynomial exceeds max_terms
+C0440 D5n3-19 5 0: series, 310 MB, 1.6 s, complete polynomial exceeds max_terms
+C0443 D5n3-22 5 0: series, 473 MB, 3.3 s, complete polynomial exceeds max_terms
+C0446 D5n3-25 5 0: series, 977 MB, 7.3 s, complete polynomial exceeds max_terms
+C0452 D5n3-31 5 0: series, 665 MB, 4.9 s, complete polynomial exceeds max_terms
+C0461 D5n3-40 5 0: series, 610 MB, 4.4 s, complete polynomial exceeds max_terms
+C0476 D5n3-55 5 0: series, 666 MB, 3.7 s, complete polynomial exceeds max_terms
+C0479 D5n3-58 5 0: series, 640 MB, 5.3 s, complete polynomial exceeds max_terms
+C0497 D5n3-76 5 0: series, 434 MB, 4.9 s, complete polynomial exceeds max_terms
+C0500 D5n3-79 5 0: series, 750 MB, 5.1 s, complete polynomial exceeds max_terms
+C0503 D5n3-82 5 0: series, 701 MB, 5.5 s, complete polynomial exceeds max_terms
+C0515 D5n3-94 5 0: series, 766 MB, 6.0 s, complete polynomial exceeds max_terms
+C0521 D5n3-100 5 0: series, 703 MB, 6.0 s, complete polynomial exceeds max_terms
+C0530 D5n3-109 5 0: series, 794 MB, 6.2 s, complete polynomial exceeds max_terms
+C0533 D5n3-112 5 0: series, 308 MB, 3.3 s, complete polynomial exceeds max_terms
+C0536 D5n3-115 5 0: series, 271 MB, 3.1 s, complete polynomial exceeds max_terms
+C0656 D6n3-3 6 0: series, 1580 MB, 14.2 s, complete polynomial exceeds max_terms
+C0659 D6n3-6 6 0: series, 528 MB, 1.8 s, complete polynomial exceeds max_terms
+C0662 D6n3-9 6 0: series, 1404 MB, 4.7 s, complete polynomial exceeds max_terms
+C0665 D6n3-12 6 0: series, 189 MB, 1.3 s, complete polynomial exceeds max_terms
+C0668 D6n3-15 6 0: series, 444 MB, 1.8 s, complete polynomial exceeds max_terms
+C0674 D6n3-21 6 0: series, 545 MB, 2.0 s, complete polynomial exceeds max_terms
+C0677 D6n3-24 6 0: series, 676 MB, 2.2 s, complete polynomial exceeds max_terms
+C0680 D6n3-27 6 0: series, 1289 MB, 8.5 s, complete polynomial exceeds max_terms
+C0686 D6n3-33 6 0: series, 451 MB, 1.6 s, complete polynomial exceeds max_terms
+C0692 D6n3-39 6 0: series, 600 MB, 2.7 s, complete polynomial exceeds max_terms
+C0698 D6n3-45 6 0: series, 618 MB, 3.5 s, complete polynomial exceeds max_terms
+C0701 D6n3-48 6 0: series, 814 MB, 3.6 s, complete polynomial exceeds max_terms
+C0710 D6n3-57 6 0: series, 679 MB, 2.4 s, complete polynomial exceeds max_terms
+C0713 D6n3-60 6 0: series, 508 MB, 2.2 s, complete polynomial exceeds max_terms
+C0719 D6n3-66 6 0: series, 405 MB, 1.8 s, complete polynomial exceeds max_terms
+C0722 D6n3-69 6 0: killed, 1821 MB, 25.1 s, rss 1821 MB, wall 25 s
+C0728 D6n3-75 6 0: series, 552 MB, 3.1 s, complete polynomial exceeds max_terms
+C0737 D6n3-84 6 0: series, 347 MB, 1.8 s, complete polynomial exceeds max_terms
+C0743 D6n3-90 6 0: series, 370 MB, 1.6 s, complete polynomial exceeds max_terms
+C0746 D6n3-93 6 0: series, 452 MB, 2.4 s, complete polynomial exceeds max_terms
+C0752 D6n3-99 6 0: series, 577 MB, 2.4 s, complete polynomial exceeds max_terms
+C0758 D6n3-105 6 0: series, 483 MB, 1.8 s, complete polynomial exceeds max_terms
+C0761 D6n3-108 6 0: series, 608 MB, 2.0 s, complete polynomial exceeds max_terms
+C0776 D6n3-123 6 0: series, 1097 MB, 5.3 s, complete polynomial exceeds max_terms
+C0779 D6n3-126 6 0: series, 536 MB, 3.1 s, complete polynomial exceeds max_terms
+C0785 D6n3-132 6 0: series, 600 MB, 2.5 s, complete polynomial exceeds max_terms
+C0791 D6n3-138 6 0: series, 697 MB, 3.4 s, complete polynomial exceeds max_terms
+C0794 D6n3-141 6 0: series, 623 MB, 2.9 s, complete polynomial exceeds max_terms
+C0806 D6n3-153 6 0: series, 506 MB, 2.4 s, complete polynomial exceeds max_terms
+C0809 D6n3-156 6 0: series, 539 MB, 2.2 s, complete polynomial exceeds max_terms
+C0812 D6n3-159 6 0: series, 234 MB, 1.8 s, complete polynomial exceeds max_terms
+C0818 D6n3-165 6 0: series, 588 MB, 2.9 s, complete polynomial exceeds max_terms
+C0836 D6n3-183 6 0: series, 324 MB, 1.8 s, complete polynomial exceeds max_terms
+C0839 D6n3-186 6 0: series, 750 MB, 3.1 s, complete polynomial exceeds max_terms
+C0842 D6n3-189 6 0: series, 598 MB, 2.0 s, complete polynomial exceeds max_terms
+C0851 D6n3-198 6 0: series, 394 MB, 2.0 s, complete polynomial exceeds max_terms
+C0857 D6n3-204 6 0: series, 574 MB, 2.2 s, complete polynomial exceeds max_terms
+C0878 D6n3-225 6 0: series, 418 MB, 1.8 s, complete polynomial exceeds max_terms
+C0881 D6n3-228 6 0: series, 681 MB, 3.1 s, complete polynomial exceeds max_terms
+C0884 D6n3-231 6 0: series, 1419 MB, 6.6 s, complete polynomial exceeds max_terms
+C0890 D6n3-237 6 0: series, 643 MB, 2.4 s, complete polynomial exceeds max_terms
+C0893 D6n3-240 6 0: killed, 1708 MB, 6.2 s, rss 1708 MB, wall 6 s
+
+# after: entries not exact= or with peak > 1000 MB or wall > 60 s; attempts (route, stage, status, MB, s)
+C0176 D3n4-12 3 0: exact=, scalar-periods, 1214 MB, 115.1 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 392, 18.9), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'exact', 1202, 96.1)]
+C0251 D3n4-211 3 0: exact=, scalar-periods, 632 MB, 62.9 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 149, 9.41), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'exact', 621, 53.38)]
+C0273 D3n4-70 2 1: exact=, scalar-periods, 581 MB, 116.4 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 225, 11.31), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'exact', 572, 104.97)]
+C0264 D3n4-2 2 1: exact=, scalar-periods, 467 MB, 157.2 s; [('auto', 'polynomial_budget 1, Laplace', 'exact', 447, 157.03)]
+C0281 D3n4-104 2 1: exact=, scalar-periods, 526 MB, 157.3 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 549, 22.1), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'exact', 447, 135.15)]
+V0319 D3n5-4892 3 0: series, holomorphic-cube-series, 1591 MB, 234.6 s; [('auto', 'polynomial_budget 1, Laplace', 'killed', 1646, 214.06), ('periods', 'polynomial_budget 1, Laplace', 'series', 253, 1.72), ('periods', 'ESCALATION_OPTIONS, Bareiss', 'killed', 1544, 9.21), ('periods', 'ESCALATION_OPTIONS, Laplace', 'killed', 1596, 9.11)]
+C0266 D3n4-26 2 1: exact=, scalar-periods, 572 MB, 362.1 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 371, 141.37), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'exact', 563, 220.66)]
+C0305 D3n4-156 2 1: exact=, scalar-periods, 479 MB, 302.5 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 238, 25.66), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'exact', 470, 276.8)]
+V0659 D2n6-380 2 0: series, holomorphic-cube-series, 1063 MB, 389.7 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 210, 14.01), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'series', 839, 202.61), ('auto', 'ESCALATION_OPTIONS, Laplace', 'series', 1051, 172.95)]
+C0329 D3n4-183 2 1: exact=, scalar-periods, 423 MB, 159.8 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 245, 11.86), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'exact', 413, 147.76)]
+C0284 D3n4-109 2 1: exact=, scalar-periods, 500 MB, 182.0 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 323, 16.97), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'exact', 490, 164.84)]
+V0444 D3n5-220 3 0: series, holomorphic-cube-series, 1734 MB, 204.2 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 125, 1.83), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'killed', 1575, 88.23), ('auto', 'ESCALATION_OPTIONS, Laplace', 'killed', 1716, 113.82)]
+V0603 D3n4-50 3 0: series, holomorphic-cube-series, 1185 MB, 311.2 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 274, 8.91), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'series', 1241, 125.25), ('auto', 'ESCALATION_OPTIONS, Laplace', 'series', 1346, 176.77)]
+V0535 D3n4-87 3 0: exact=, scalar-periods, 833 MB, 156.6 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 174, 3.85), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'exact', 820, 152.56)]
+V0212 D2n5-13 2 0: series, holomorphic-cube-series, 140 MB, 2.7 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 113, 2.5)]
+V0101 D2n5-6 2 0: series, holomorphic-cube-series, 117 MB, 1.7 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 87, 1.47)]
+C0330 D3n4-210 2 1: exact=, scalar-periods, 494 MB, 269.5 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 255, 25.27), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'exact', 485, 244.17)]
+V0555 D3n4-42 3 0: exact=, scalar-periods, 806 MB, 64.6 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 158, 2.54), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'exact', 794, 61.87)]
+C0808 D6n3-155 6 0: exact=, series-parallel, 1405 MB, 14.2 s; [('auto', 'polynomial_budget 1, Laplace', 'exact', 1402, 14.17)]
+C0814 D6n3-161 6 0: exact=, series-parallel, 1310 MB, 15.1 s; [('auto', 'polynomial_budget 1, Laplace', 'exact', 1292, 15.06)]
+C0893 D6n3-240 6 0: exact=, scalar-periods, 1562 MB, 15.7 s; [('auto', 'polynomial_budget 1, Laplace', 'killed', 1552, 12.04), ('periods', 'polynomial_budget 1, Laplace', 'exact', 286, 3.52)]
+C0871 D6n3-218 6 0: exact=, series-parallel, 1434 MB, 15.2 s; [('auto', 'polynomial_budget 1, Laplace', 'exact', 1459, 14.96)]
+V0451 D3n5-5633 3 0: series, holomorphic-cube-series, 1094 MB, 168.8 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 221, 12.7), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'series', 1099, 79.93), ('auto', 'ESCALATION_OPTIONS, Laplace', 'series', 817, 75.84)]
+C0895 D6n3-242 6 0: exact=, scalar-periods, 1508 MB, 79.6 s; [('auto', 'polynomial_budget 1, Laplace', 'killed', 1551, 76.44), ('periods', 'polynomial_budget 1, Laplace', 'exact', 308, 2.87)]
+V0598 D3n4-215 3 0: series, holomorphic-cube-series, 1507 MB, 383.0 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 154, 5.7), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'killed', 1619, 309.79), ('auto', 'ESCALATION_OPTIONS, Laplace', 'killed', 1510, 67.09)]
+
+# values.json entries (sources of tests.atlas_case)
+V0319 D3n5-4892 3 0 n=5: series, holomorphic-cube-series, 1591 MB, 234.6 s; [('auto', 'polynomial_budget 1, Laplace', 'killed', 1646, 214.06), ('periods', 'polynomial_budget 1, Laplace', 'series', 253, 1.72), ('periods', 'ESCALATION_OPTIONS, Bareiss', 'killed', 1544, 9.21), ('periods', 'ESCALATION_OPTIONS, Laplace', 'killed', 1596, 9.11)]
+V0659 D2n6-380 2 0 n=6: series, holomorphic-cube-series, 1063 MB, 389.7 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 210, 14.01), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'series', 839, 202.61), ('auto', 'ESCALATION_OPTIONS, Laplace', 'series', 1051, 172.95)]
+V0444 D3n5-220 3 0 n=5: series, holomorphic-cube-series, 1734 MB, 204.2 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 125, 1.83), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'killed', 1575, 88.23), ('auto', 'ESCALATION_OPTIONS, Laplace', 'killed', 1716, 113.82)]
+V0603 D3n4-50 3 0 n=4: series, holomorphic-cube-series, 1185 MB, 311.2 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 274, 8.91), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'series', 1241, 125.25), ('auto', 'ESCALATION_OPTIONS, Laplace', 'series', 1346, 176.77)]
+V0535 D3n4-87 3 0 n=4: exact=, scalar-periods, 833 MB, 156.6 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 174, 3.85), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'exact', 820, 152.56)]
+V0750 D5n3-94 5 0 n=3: exact=, scalar-periods, 97 MB, 0.7 s; [('auto', 'polynomial_budget 1, Laplace', 'exact', 87, 0.65)]
+V0212 D2n5-13 2 0 n=5: series, holomorphic-cube-series, 140 MB, 2.7 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 113, 2.5)]
+V0101 D2n5-6 2 0 n=5: series, holomorphic-cube-series, 117 MB, 1.7 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 87, 1.47)]
+V0555 D3n4-42 3 0 n=4: exact=, scalar-periods, 806 MB, 64.6 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 158, 2.54), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'exact', 794, 61.87)]
+V0451 D3n5-5633 3 0 n=5: series, holomorphic-cube-series, 1094 MB, 168.8 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 221, 12.7), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'series', 1099, 79.93), ('auto', 'ESCALATION_OPTIONS, Laplace', 'series', 817, 75.84)]
+V0430 D3n5-5538 3 0 n=5: exact=, scalar-periods, 973 MB, 32.8 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 311, 3.71), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'exact', 955, 28.82)]
+V0756 D5n3-10 5 0 n=3: exact=, scalar-periods, 109 MB, 0.7 s; [('auto', 'polynomial_budget 1, Laplace', 'exact', 62, 0.55)]
+V0598 D3n4-215 3 0 n=4: series, holomorphic-cube-series, 1507 MB, 383.0 s; [('auto', 'polynomial_budget 1, Laplace', 'series', 154, 5.7), ('auto', 'ESCALATION_OPTIONS, Bareiss', 'killed', 1619, 309.79), ('auto', 'ESCALATION_OPTIONS, Laplace', 'killed', 1510, 67.09)]

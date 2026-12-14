@@ -1,6 +1,8 @@
-"""Tests of evaluate():  python3 tests.py [--quick]  ->  PASS/FAIL per test, exit 0 iff all pass.
+"""Tests of evaluate():  python3 tests.py [--quick] [--groups g1,..]  ->  PASS/FAIL per test, exit 0 iff all pass.
 
-Groups: closed forms | atlas sample | T=1 | kappa != 0 | T >= 2 zero | fixed vertices | series | errors.
+Groups: closed forms | atlas sample | T=1 | kappa != 0 | T >= 2 zero | fixed vertices | series | errors |
+review (adversarial: tree sign, covariance, scaling, current conservation, zeros, kappa, rejections,
+method agreement, exact-route escalation and refusal).
 """
 import json
 import random
@@ -25,6 +27,7 @@ RESULTS = []
 
 
 def report(name, ok, detail=""):
+    ok = bool(ok)
     RESULTS.append((name, ok))
     print("%s  %s%s" % ("PASS" if ok else "FAIL", name, ("  " + detail) if detail else ""), flush=True)
 
@@ -103,7 +106,9 @@ EXCLUDED = {  # subject/atlas/validate.log
     "V0603": "NOVALUE", "V0598": "NOVALUE",
     "V0383": "validate.log GUARD KILL rss 2338 MB", "V0353": "validate.log GUARD KILL wall 300 s",
 }
-NO_EXACT = {  # measured: polynomial_budget 1 and 6 -> cube series (51 s, 553 MB); 20 -> GUARD KILL 2849 MB, 467 s
+NO_EXACT = {  # pre-review: budget 1, 6 -> cube series (51 s, 553 MB); 20 -> GUARD KILL 2849 MB, 467 s.  Review:
+    # escalation attempt 2 (Bareiss) is exact at 1424 MB (other sources) or killed at rss_limit 1500 MB (these
+    # sources, review_scan.log); dispatch checked with escalate=False
     "V0444": "bulk3-completion D3n5-220",
 }
 
@@ -169,17 +174,18 @@ def atlas(per_family):
     sample = atlas_sample(per_family)
     print("# atlas sample: %d entries, %d families, seed %d; excluded %s" % (
         len(sample), len({e["family"] for e in sample}), SEED, sorted(EXCLUDED)), flush=True)
-    print("# recomputed exactly: %d; dispatch-only (no exact value within 3000 MB): %s" % (
+    print("# recomputed exactly: %d; dispatch-only (escalate=False): %s" % (
         sum(e["vid"] not in NO_EXACT for e in sample), [e["vid"] for e in sample if e["vid"] in NO_EXACT]),
         flush=True)
     for e in sample:
         def f(e=e):
             lam, want = atlas_case(e)
-            r = evaluate(e["graph"]["edges"], e["H"], e["T"], lam)
             if e["vid"] in NO_EXACT:
+                r = evaluate(e["graph"]["edges"], e["H"], e["T"], lam, escalate=False)
                 return r.kind == "series" and r.method == "holomorphic-cube-series", \
-                    "NO_EXACT (budget x6 series, x20 > 2849 MB): method=%s kind=%s reason=%s; value not recomputed" \
+                    "NO_EXACT, escalate=False: method=%s kind=%s reason=%s; value not recomputed" \
                     % (r.method, r.kind, r.evidence.get("reason"))
+            r = evaluate(e["graph"]["edges"], e["H"], e["T"], lam)
             note = ""
             if r.kind != "exact" and "max_terms" in str(r.evidence.get("reason")):
                 r = evaluate(e["graph"]["edges"], e["H"], e["T"], lam, polynomial_budget=BUDGET)
@@ -480,17 +486,19 @@ def series():
     def novalue():
         r = evaluate(e["graph"]["edges"], 3, 0, [[F(x) for x in row] for row in e["sources"]], period_timeout=30)
         return r.kind == "series" and r.method == "holomorphic-cube-series" and r.series is not None, \
-            "atlas V0603 %s: method=%s kind=%s reason=%s" % (e["id"], r.method, r.kind, r.evidence.get("reason"))
+            "atlas V0603 %s: method=%s kind=%s reason=%s, stages %s" % (
+                e["id"], r.method, r.kind, r.evidence.get("reason"),
+                [(g["stage"], g["status"], g.get("peak_mb")) for g in r.evidence.get("guard", [])])
     run("series auto falls back to certified cube series when no exact value exists (V0603)", novalue)
 
     def exact_refused():
         try:
             evaluate(e["graph"]["edges"], 3, 0, [[F(x) for x in row] for row in e["sources"]], method="exact",
-                     period_timeout=30)
+                     period_timeout=30, escalate=False)
         except UnsupportedCase as err:
             return "no exact value" in str(err), str(err)[:100]
         return False, "no exception"
-    run("series method='exact' on V0603 raises UnsupportedCase", exact_refused)
+    run("series method='exact' on V0603 (escalate=False) raises UnsupportedCase", exact_refused)
 
     def oracle():
         lam = [[1, 0], [0, 1]]
@@ -555,13 +563,413 @@ def errors():
         run("error %s -> %s" % (name, exc.__name__), expect_raises(exc, sub, fn))
 
 
+# ============================================================================ 9 review (adversarial)
+
+def perm_sign(p):
+    p, s, seen = list(p), 1, [False] * len(p)
+    for i in range(len(p)):
+        if not seen[i]:
+            j, L = i, 0
+            while not seen[j]:
+                seen[j] = True
+                j = p[j]
+                L += 1
+            if L % 2 == 0:
+                s = -s
+    return s
+
+
+_ATLAS_GRAPHS = {}
+
+
+def atlas_graph(gid):
+    if not _ATLAS_GRAPHS:
+        for g in json.loads((REPO / "subject/atlas/graphs.json").read_text())["graphs"]:
+            if g["n"] <= 4:
+                _ATLAS_GRAPHS[g["id"]] = g
+    g = _ATLAS_GRAPHS[gid]
+    return Graph(g["nv"], [tuple(e) for e in g["edges"]])
+
+
+def full_rows(rng, nv, H):
+    """nv balanced rational H-vectors (root row = -sum)."""
+    rows = rand_rows(rng, nv - 1, H)
+    return rows + [[-sum(r[a] for r in rows) for a in range(H)]]
+
+
+def transport(G, lam, word, D, rng):
+    """G relabelled by pi (root may move), edge order sigma, new positions R reversed; returns
+    (G', lam', word', eps) with K_{G'}[word'](lam') = eps K_G[word](lam), eps = sgn(pi)^D sgn(sigma)^(D+1)
+    (-1)^(D|R|) (-1)^(#word slots on R)  (CONVENTIONS 2.2, z_e -> -z_e on reversed edges)."""
+    pi = list(range(G.nv))
+    rng.shuffle(pi)
+    sigma = list(range(G.ne))
+    rng.shuffle(sigma)
+    rev = sorted(j for j in range(G.ne) if rng.random() < 0.5)
+    G2 = G.relabel(pi).permute_edges(sigma).reverse_edges(rev)
+    lam2 = None
+    if lam is not None:
+        lam2 = [None] * G.nv
+        for v in range(G.nv):
+            lam2[pi[v]] = lam[v]
+    pos = {e: j for j, e in enumerate(sigma)}
+    word2 = [(pos[e], i) for e, i in word]
+    eps = perm_sign(pi) ** D * perm_sign(sigma) ** (D + 1) * (-1) ** (D * len(rev)) \
+        * (-1) ** sum(pos[e] in rev for e, _ in word)
+    return G2, lam2, word2, eps, (pi, sigma, rev)
+
+
+def scaled(value, c):
+    return {k: c * v for k, v in value.items() if c * v}
+
+
+def review_covariance():
+    rng = random.Random(SEED + 10)
+    cases = [("single edge", Graph(2, [(0, 1)]), H, T) for H, T in [(1, 0), (2, 0), (3, 0), (2, 1), (0, 1)]]
+    cases += [("D2n1-1", atlas_graph("D2n1-1"), 2, 0), ("D2n2-1", atlas_graph("D2n2-1"), 2, 0),
+              ("D2n2-1", atlas_graph("D2n2-1"), 1, 1), ("D2n3-1 (non-SP)", atlas_graph("D2n3-1"), 2, 0),
+              ("D2n3-2", atlas_graph("D2n3-2"), 2, 0), ("D3n2-1", atlas_graph("D3n2-1"), 3, 0),
+              ("D3n2-2", atlas_graph("D3n2-2"), 2, 1), ("D3n3-2 (non-SP)", atlas_graph("D3n3-2"), 3, 0),
+              ("D4n2-1", atlas_graph("D4n2-1"), 3, 1), ("D2n4-1 (non-SP)", atlas_graph("D2n4-1"), 1, 1),
+              ("theta(1,1,1)", theta(1, 1, 1)[0], 0, 1)]
+    for name, G, H, T in cases:
+        D = H + T
+
+        def f(G=G, H=H, T=T, D=D):
+            out = []
+            for trial in range(2):
+                lam = full_rows(rng, G.nv, H) if H else None
+                word = [(rng.randrange(G.ne), rng.randrange(H)) for _ in range(rng.randrange(3))] if H else []
+                a = evaluate(G.edges, H, T, lam, word=word)
+                G2, lam2, word2, eps, data = transport(G, lam, word, D, rng)
+                b = evaluate(G2.edges, H, T, lam2, word=word2)
+                if a.kind != "exact" or b.value != scaled(a.value, eps):
+                    return False, "trial %d: K=%s, transported K'=%s, eps=%d, (pi,sigma,R)=%s" % (
+                        trial, fstr(a.value), fstr(b.value), eps, data)
+                out.append("%s eps=%+d" % (fstr(a.value) if len(fstr(a.value)) < 40 else "...", eps))
+            return True, "K' = sgn(pi)^D sgn(sigma)^(D+1) (-1)^(D|R|+#word on R) K: %s; method %s" % (
+                "; ".join(out), a.method)
+        run("review covariance %s (H,T)=(%d,%d) n=%d: relabel + edge order + reversal" % (name, H, T, G.loops), f)
+
+
+def review_tree():
+    """n=0: K = chi^D prod y, chi = sgn det B^T (edge (0,1): +1, edge (1,0): -1)."""
+    for H, T in [(1, 0), (2, 0), (3, 0), (0, 1), (1, 1), (2, 1), (4, 1), (2, 2)]:
+        D = H + T
+
+        def f(H=H, T=T, D=D):
+            lam = [[F(3)] * H] if H else None
+            word = [(0, 0)] * min(H, 2)
+            bad = []
+            for e, chi in (((0, 1), 1), ((1, 0), -1)):
+                y = F(3) if e == (0, 1) else F(-3)
+                want = {"1": chi ** D * y ** len(word)}
+                for method in ("auto", "exact", "series-parallel", "periods", "series", "oracle"):
+                    r = evaluate([e], H, T, lam, word=word, method=method)
+                    if r.value != want or r.method != "single-edge":
+                        bad.append((e, method, r.value))
+            return not bad, "K((0,1)) = 3^|w|, K((1,0)) = (-1)^D (-3)^|w| for every method; failures %s" % bad[:3]
+        run("review tree n=0 (H,T)=(%d,%d): K = (sgn det B^T)^D prod y, all methods" % (H, T), f)
+
+
+def review_scaling():
+    rng = random.Random(SEED + 11)
+    cases = [(atlas_graph("D2n3-1"), 2, 0, 1), (atlas_graph("D3n2-1"), 3, 0, 2), (atlas_graph("D2n2-1"), 1, 1, 1),
+             (atlas_graph("D3n3-4"), 3, 0, 0), (atlas_graph("D2n4-1"), 1, 1, 1), (Graph(2, [(1, 0)]), 3, 0, 2)]
+    for G, H, T, wl in cases:
+        def f(G=G, H=H, T=T, wl=wl):
+            lam = rand_rows(rng, G.nv - 1, H)
+            word = [(rng.randrange(G.ne), rng.randrange(H)) for _ in range(wl)]
+            c = F(-3, 2)
+            a = evaluate(G.edges, H, T, lam, word=word)
+            b = evaluate(G.edges, H, T, [[c * x for x in row] for row in lam], word=word)
+            k = G.loops * H + wl
+            return a.value and b.value == scaled(a.value, c ** k), "K(c lam) = c^(nH+|w|) K(lam), c=-3/2, " \
+                "nH+|w|=%d, K=%s, method %s" % (k, fstr(a.value) if len(fstr(a.value)) < 50 else "...", a.method)
+        run("review scaling (H,T)=(%d,%d) n=%d |w|=%d: degree nH+|w| in lam" % (H, T, G.loops, wl), f)
+
+
+def review_conservation():
+    """sum_e B_ev K[w + (e,i)] = lam_v^i K[w], every vertex v (root included), every i."""
+    rng = random.Random(SEED + 12)
+    # D3n2-2: fixed generic sources (the seeded draw has lam_0 = -lam_1 on one chain: density = 0 pointwise)
+    d3 = [[F(x) for x in row] for row in ([1, 2], [-1, 3], [2, 1], [0, -2], [3, 1], [-5, -5])]
+    cases = [(atlas_graph("D2n2-1"), 2, 0, 1, None), (atlas_graph("D2n3-1"), 2, 0, 0, None),
+             (atlas_graph("D3n2-2"), 2, 1, 0, d3), (theta(1, 2, 2)[0], 1, 1, 1, None),
+             (atlas_graph("D3n3-2"), 3, 0, 0, None), (Graph(2, [(1, 0)]), 2, 0, 1, None)]
+    for G, H, T, wl, fixed_lam in cases:
+        def f(G=G, H=H, T=T, wl=wl, fixed_lam=fixed_lam):
+            lam = fixed_lam if fixed_lam is not None else full_rows(rng, G.nv, H)
+            base = [(rng.randrange(G.ne), rng.randrange(H)) for _ in range(wl)]
+            K0 = evaluate(G.edges, H, T, lam, word=base).value
+            moments = {(e, i): evaluate(G.edges, H, T, lam, word=base + [(e, i)]).value
+                       for e in range(G.ne) for i in range(H)}
+            bad = 0
+            for v in range(G.nv):
+                for i in range(H):
+                    lhs = {}
+                    for e, (a, b) in enumerate(G.edges):
+                        B = (a == v) - (b == v)
+                        for k, x in moments[(e, i)].items():
+                            lhs[k] = lhs.get(k, F(0)) + B * x
+                    lhs = {k: x for k, x in lhs.items() if x}
+                    if lhs != scaled(K0, lam[v][i]):
+                        bad += 1
+            nonzero = sum(bool(m) for m in moments.values())
+            return bad == 0 and nonzero > 0, "%d vertex-component identities, %d failures, K[w]=%s, %d of %d " \
+                "moments K[w,(e,i)] nonzero" % (G.nv * H, bad, fstr(K0) if len(fstr(K0)) < 50 else "...", nonzero,
+                                                len(moments))
+        run("review current conservation (H,T)=(%d,%d) n=%d |w|=%d: sum_e B_ev K[w,(e,i)] = lam_v^i K[w]"
+            % (H, T, G.loops, wl), f)
+
+
+def review_zeros():
+    rng = random.Random(SEED + 13)
+    from htk import brute
+    for gid, H, T in [("D3n3-2", 1, 2), ("D3n2-1", 0, 3), ("D4n2-2", 2, 2), ("D5n2-1", 1, 4), ("D4n2-3", 0, 4)]:
+        def f(gid=gid, H=H, T=T):
+            G = atlas_graph(gid)
+            lam = rand_rows(rng, G.nv - 1, H) if H else None
+            kap = rand_rows(rng, G.nv - 1, T)
+            word = [(rng.randrange(G.ne), rng.randrange(H)) for _ in range(2)] if H else []
+            vals = [evaluate(G.edges, H, T, lam, kappa=kap, word=word, method=m)
+                    for m in ("auto", "exact", "series-parallel", "periods", "series")]
+            return all(r.value == {} and r.method == "local-vanishing" for r in vals), \
+                "%s: 5 methods, kappa != 0, |w|=%d: K = 0" % (gid, len(word))
+        run("review T>=2 zero %s (H,T)=(%d,%d), all methods" % (gid, H, T), f)
+    for gid, H in [("D2n3-1", 1), ("D3n3-2", 2), ("D3n3-1", 2), ("D4n3-1", 3), ("D3n1-1", 2)]:
+        def g(gid=gid, H=H):
+            G = atlas_graph(gid)
+            lam = rand_rows(rng, G.nv - 1, H)
+            r = evaluate(G.edges, H, 1, lam, word=[(0, 0)])
+            dens = [brute.density(G, [F(rng.randint(1, 9), rng.randint(1, 9)) for _ in range(G.ne)], lam, T=1).coeff
+                    for _ in range(2)]
+            return r.value == {} and dens == [0, 0], "%s n=%d: K=%s, brute.density at 2 rational t = %s" % (
+                gid, G.loops, fstr(r.value), dens)
+        run("review T=1 odd n zero %s (H,T)=(%d,1): evaluate = 0 = brute density" % (gid, H), g)
+
+
+def review_kappa():
+    rng = random.Random(SEED + 14)
+    G = atlas_graph("D2n4-1")
+    lam = rand_rows(rng, G.nv - 1, 1)
+    kap = rand_rows(rng, G.nv - 1, 1)
+    full = kap + [[-sum(r[0] for r in kap)]]
+
+    def formats():
+        base = evaluate(G.edges, 1, 1, lam, word=[(2, 0)])
+        vals = [evaluate(G.edges, 1, 1, lam, kappa=k, word=[(2, 0)]).value
+                for k in (kap, full, {v: row for v, row in enumerate(kap) if any(row)})]
+        return base.value and all(v == base.value for v in vals), \
+            "D2n4-1 (1,1) non-SP: K(kappa) for nv-1 rows, nv rows, dict = K(0) = %s (%s)" % (fstr(base.value),
+                                                                                         base.method)
+    run("review kappa formats and local independence, non-SP D2n4-1 (1,1)", formats)
+    cases = [
+        ("kappa rows of length 2 at T=1", ValueError, "",
+         lambda: evaluate(G.edges, 1, 1, lam, kappa=[[1, 0]] * (G.nv - 1))),
+        ("unbalanced full kappa", ValueError, "sum to zero",
+         lambda: evaluate(G.edges, 1, 1, lam, kappa=full[:-1] + [[F(1)]])),
+        ("kappa at T=0", ValueError, "require T >= 1",
+         lambda: evaluate(polygon(3).edges, 2, 0, [[1, 0], [0, 1]], kappa=[[1], [1]])),
+        ("nonzero kappa with oracle", UnsupportedCase, "oracle at nonzero kappa",
+         lambda: evaluate(theta(1, 1, 1)[0].edges, 0, 1, None, kappa=[[1]], method="oracle")),
+    ]
+    for name, exc, sub, fn in cases:
+        run("review kappa error %s -> %s" % (name, exc.__name__), expect_raises(exc, sub, fn))
+
+    def zero_kappa_oracle():
+        r = evaluate(theta(1, 1, 1)[0].edges, 0, 1, None, kappa=[[0]], method="oracle")
+        return abs(r.value["1"] - 3.141592653589793) < 1e-5, "theta(1,1,1) oracle at kappa=0: %.8f" % r.value["1"]
+    run("review kappa = 0 accepted by the oracle", zero_kappa_oracle)
+
+
+def review_rejections():
+    tri = polygon(3).edges
+    dbl = [(0, 1), (0, 1), (0, 2), (2, 3), (3, 4), (4, 5), (5, 1)]   # (3,0) n=2 tight, banana_2 subgraph
+    cases = [
+        ("non-tight graph (C_4 at (2,0))", ValueError, "degree mismatch",
+         lambda: evaluate(polygon(4).edges, 2, 0, [[1, 0], [0, 1], [1, 1]])),
+        ("non-admissible tight (3,0) graph with a double edge", UnsupportedCase, "non-admissible",
+         lambda: evaluate(dbl, 3, 0, [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [0, 1, 1]])),
+        ("non-admissible tight graph at T=1, (2,1)", UnsupportedCase, "non-admissible",
+         lambda: evaluate(dbl, 2, 1, [[1, 0], [0, 1], [0, 0], [1, 1], [0, 1]])),
+        ("non-admissible tight graph at T=2 (zero route not taken)", UnsupportedCase, "non-admissible",
+         lambda: evaluate(dbl, 1, 2, [[1], [0], [2], [1], [0]])),
+        ("self-loop", ValueError, "self-loop",
+         lambda: evaluate([(0, 1), (1, 0), (0, 0)], 1, 0, [[1]])),
+        ("isolated vertex label", ValueError, "not connected",
+         lambda: evaluate([(0, 2)], 1, 0, [[1], [0]])),
+        ("negative word power", ValueError, "power",
+         lambda: evaluate(tri, 2, 0, [[1, 0], [0, 1]], word={(0, 0): -1})),
+        ("fractional word power", ValueError, "power",
+         lambda: evaluate(tri, 2, 0, [[1, 0], [0, 1]], word={(0, 0): F(3, 2)})),
+        ("float sources", TypeError, "rational",
+         lambda: evaluate(tri, 2, 0, [[0.5, 0], [0, 1]])),
+        ("sources at H=0", ValueError, "",
+         lambda: evaluate(theta(1, 1, 1)[0].edges, 0, 1, [[1], [2]])),
+        ("cutoffs with method='series-parallel'", ValueError, "cutoffs",
+         lambda: evaluate([(0, 1), (1, 0)], 0, 1, None, kappa=[[1]], cutoffs=(2, 14), method="series-parallel")),
+        ("cutoffs with method='oracle'", ValueError, "cutoffs",
+         lambda: evaluate([(0, 1), (1, 0)], 0, 1, None, kappa=[[1]], cutoffs=(2, 14), method="oracle")),
+        ("cutoffs epsilon > L", ValueError, "",
+         lambda: evaluate([(0, 1), (1, 0)], 0, 1, None, kappa=[[1]], cutoffs=(3, 2))),
+        ("nonpositive rss_limit", ValueError, "rss_limit",
+         lambda: evaluate(tri, 2, 0, [[1, 0], [0, 1]], rss_limit=0)),
+        ("polynomial_budget 1.5", ValueError, "polynomial_budget",
+         lambda: evaluate(tri, 2, 0, [[1, 0], [0, 1]], polynomial_budget=1.5)),
+    ]
+    for name, exc, sub, fn in cases:
+        run("review reject %s -> %s" % (name, exc.__name__), expect_raises(exc, sub, fn))
+
+    def zero_power():
+        a = evaluate(tri, 2, 0, [[1, 0], [0, 1]], word={(0, 0): 0, (1, 1): 1})
+        b = evaluate(tri, 2, 0, [[1, 0], [0, 1]], word=[(1, 1)])
+        return a.value == b.value, "word {(0,0):0, (1,1):1} = word [(1,1)]: %s" % fstr(a.value)
+    run("review word power 0 is the empty slot", zero_power)
+
+
+def review_methods():
+    rng = random.Random(SEED + 15)
+    cases = [("D3n2-1", 3, 0, 1), ("D2n3-2", 2, 0, 2), ("D3n2-2", 2, 1, 1), ("D2n2-1", 1, 1, 0),
+             ("D3n3-6", 3, 0, 0), ("D2n4-7", 1, 1, 1)]
+    for gid, H, T, wl in cases:
+        def f(gid=gid, H=H, T=T, wl=wl):
+            G = atlas_graph(gid)
+            lam = rand_rows(rng, G.nv - 1, H)
+            word = [(rng.randrange(G.ne), rng.randrange(H)) for _ in range(wl)]
+            res = {m: evaluate(G.edges, H, T, lam, word=word, method=m)
+                   for m in ("auto", "exact", "series-parallel", "periods")}
+            vals = {m: r.value for m, r in res.items()}
+            same = all(v == vals["auto"] for v in vals.values())
+            return same and vals["auto"], "%s: auto (%s) = exact = series-parallel = periods (%s): %s" % (
+                gid, res["auto"].method, res["periods"].method,
+                fstr(vals["auto"]) if len(fstr(vals["auto"])) < 50 else "...")
+        run("review method agreement %s (H,T)=(%d,%d) |w|=%d: exact routes" % (gid, H, T, wl), f)
+
+    def nonsp():
+        G = atlas_graph("D2n3-1")
+        lam = rand_rows(rng, G.nv - 1, 2)
+        a = evaluate(G.edges, 2, 0, lam, word=[(1, 0)])
+        b = evaluate(G.edges, 2, 0, lam, word=[(1, 0)], method="periods")
+        c = evaluate(G.edges, 2, 0, lam, word=[(1, 0)], rss_limit=None)
+        try:
+            evaluate(G.edges, 2, 0, lam, method="series-parallel")
+            refused = False
+        except UnsupportedCase:
+            refused = True
+        return a.value == b.value == c.value and a.value and refused, \
+            "D2n3-1 (2,0) |w|=1: auto (%s) = periods = in-process auto = %s; series-parallel refused" % (
+                a.method, fstr(a.value))
+    run("review method agreement non-SP D2n3-1 (2,0): auto, periods, unguarded auto; SP refused", nonsp)
+
+    def oracle_cases():
+        out, ok = [], True
+        for gid, H, T, lam in [("D2n2-1", 1, 1, [[F(1)], [F(2)], [F(-1)]]), ("D2n2-1", 2, 0, [[1, 0], [0, 1], [2, -1]]),
+                               ("D3n1-1", 3, 0, [[1, 0, 0], [0, 1, 0], [1, 1, 2]])]:
+            G = atlas_graph(gid)
+            a = evaluate(G.edges, H, T, lam)
+            o = evaluate(G.edges, H, T, lam, method="oracle")
+            exact = float(a.as_sympy())
+            good = abs(o.value["1"] - exact) <= max(1e-5 * abs(exact), 20 * o.error, 1e-9)
+            ok = ok and good and bool(a.value)
+            out.append("%s (%d,%d): exact %.10g oracle %.10g" % (gid, H, T, exact, o.value["1"]))
+        return ok, "; ".join(out)
+    run("review method agreement exact vs oracle: D2n2-1 (1,1), (2,0); D3n1-1 (3,0)", oracle_cases)
+
+
+def computed_entry(vid):
+    V = json.loads((REPO / "subject/atlas/values_computed.json").read_text())["values"]
+    e = next(x for x in V if x["vid"] == vid)
+    want = {}
+    for k, v in e["value"].items():
+        want[canonical_label(k)] = want.get(canonical_label(k), F(0)) + F(v)
+    return e, [[F(x) for x in row] for row in e["sources"][:-1]], {k: v for k, v in want.items() if v}
+
+
+def review_exact_routes():
+    """Gaps found by the review scan (review_scan.log): budget failures, memory, SP over the limit."""
+    from htk.topological_polynomial import BulkPolynomial
+    from evaluate import LaplaceBulkPolynomial
+    rng = random.Random(SEED + 16)
+
+    def laplace_identity():
+        out = []
+        for gid, H, T in [("D2n3-1", 2, 0), ("D3n3-2", 3, 0), ("D2n4-1", 1, 1), ("D3n2-1", 2, 1), ("D4n2-1", 3, 1)]:
+            G = atlas_graph(gid)
+            lam = rand_rows(rng, G.nv - 1, H)
+            a = BulkPolynomial(G, lam, H=H, T=T)
+            b = LaplaceBulkPolynomial(G, lam, H=H, T=T)
+            if a.numerator != b.numerator or a.power != b.power or a.U != b.U:
+                return False, "%s (%d,%d): Laplace numerator differs" % (gid, H, T)
+            out.append("%s(%d,%d) %d terms" % (gid, H, T, len(a.numerator)))
+        return True, "numerator, power, U identical: " + ", ".join(out)
+    run("review Laplace determinant wrapper = htk Bareiss polynomial (5 graphs)", laplace_identity)
+
+    cases = [("C0174", "budget failure at default budget -> escalated stage"),
+             ("C0697", "Bareiss > 1.9 GB at default budget -> Laplace stage 1"),
+             ("C0432", "Bareiss budget failure at 1.1 GB -> Laplace stage 1"),
+             ("C0895", "series-parallel route > rss_limit -> route='periods'")]
+    for vid, what in cases:
+        def f(vid=vid):
+            e, lam, want = computed_entry(vid)
+            kw = {"rss_limit": 1000} if vid == "C0895" else {}
+            r = evaluate(e["graph"]["edges"], e["H"], e["T"], lam, **kw)
+            stages = [(g.get("route"), g.get("stage"), g.get("status"), g.get("peak_mb")) for g in
+                      r.evidence.get("guard", [])]
+            return r.kind == "exact" and r.value == want, "%s %s (H,T)=(%d,%d): method=%s, stages %s" % (
+                vid, e["id"], e["H"], e["T"], r.method, stages)
+        run("review values_computed %s: %s, K = stored value" % (vid, what), f, limit=500)
+
+    def refusal():
+        e, lam, want = computed_entry("C0175")
+        r = evaluate(e["graph"]["edges"], e["H"], e["T"], lam, rss_limit=150)
+        ok = r.kind == "series" and r.method == "holomorphic-cube-series" and "rss_limit" in str(
+            r.evidence.get("reason"))
+        try:
+            evaluate(e["graph"]["edges"], e["H"], e["T"], lam, rss_limit=150, method="exact")
+            ok = False
+        except UnsupportedCase as err:
+            ok = ok and "rss_limit" in str(err)
+        w = evaluate(e["graph"]["edges"], e["H"], e["T"], lam, wall_limit=0.5)
+        ok = ok and w.kind == "series" and "wall_limit" in str(w.evidence.get("reason"))
+        return ok, "C0175 rss_limit=150: %s; wall_limit=0.5: %s" % (r.evidence.get("reason"),
+                                                                   w.evidence.get("reason"))
+    run("review clean refusal: exact route over rss_limit / wall_limit -> series (auto), UnsupportedCase (exact)",
+        refusal)
+
+
+def review():
+    review_tree()
+    review_covariance()
+    review_scaling()
+    review_conservation()
+    review_zeros()
+    review_kappa()
+    review_rejections()
+    review_methods()
+    review_exact_routes()
+
+
+GROUPS = ("closed", "atlas", "t1", "kappa", "t2", "defects", "series", "errors", "review")
+
+
 def main():
+    """python3 tests.py [--quick] [--groups g1,g2,...]  (default: all of GROUPS)."""
     quick = "--quick" in sys.argv
+    groups = GROUPS
+    if "--groups" in sys.argv:
+        groups = tuple(sys.argv[sys.argv.index("--groups") + 1].split(","))
+        unknown = set(groups) - set(GROUPS)
+        if unknown:
+            sys.exit("unknown groups %s; known %s" % (sorted(unknown), GROUPS))
+    table = {"closed": closed_forms, "atlas": lambda: atlas(1 if quick else 3), "t1": t_one,
+             "kappa": bulk_fourier, "t2": t_two, "defects": defects, "series": series, "errors": errors,
+             "review": review}
     t0 = time.time()
-    print("# evaluator tests, seed %d, python %s" % (SEED, sys.version.split()[0]), flush=True)
-    for group in (closed_forms, lambda: atlas(1 if quick else 3), t_one, bulk_fourier, t_two, defects, series,
-                  errors):
-        group()
+    print("# evaluator tests, seed %d, python %s, groups %s" % (SEED, sys.version.split()[0], ",".join(groups)),
+          flush=True)
+    for g in groups:
+        table[g]()
     npass = sum(ok for _, ok in RESULTS)
     nfail = len(RESULTS) - npass
     print("# summary: %d tests, %d PASS, %d FAIL, %.1f s" % (len(RESULTS), npass, nfail, time.time() - t0))

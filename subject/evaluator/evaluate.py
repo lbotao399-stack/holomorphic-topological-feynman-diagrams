@@ -1,16 +1,26 @@
 """Single entry point for holomorphic-topological graph kernels.
 
     evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto", *,
-             cutoffs=None, width=None, max_cells=None, period_timeout=180, polynomial_budget=1) -> Result
+             cutoffs=None, width=None, max_cells=None, period_timeout=180, polynomial_budget=1,
+             escalate=True, rss_limit=1500, wall_limit=None) -> Result
 
 Bulk graphs (fixed=None) dispatch to htk.bulk_kernels.evaluate_bulk, htk.spred,
 htk.bulk_fourier_boundary and htk.oracle.  Fixed (line-defect) vertices dispatch to
 explore/line-defects/chain.py and explore/line-defects/higher_f/interval.py.
+Exact bulk routes run in a forked child under rss_limit / wall_limit (_run_guarded);
+BulkPolynomial determinants of size <= LAPLACE_MAX use Laplace expansion (_laplace).
 Conventions, domain and cost: README.md in this directory.
 """
 import importlib.util
+import os
+import pickle
+import signal
+import subprocess
 import sys
+import tempfile
+import time
 from collections import Counter
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from fractions import Fraction
 from pathlib import Path
@@ -20,13 +30,24 @@ if str(REPO / "code") not in sys.path:
     sys.path.insert(0, str(REPO / "code"))
 
 from htk.graph import Graph  # noqa: E402
-from htk.bulk_kernels import evaluate_bulk, BulkKernelValue, _check_admissible  # noqa: E402
+import htk.bulk_kernels as _BK  # noqa: E402
+from htk.bulk_kernels import evaluate_bulk, BulkKernelValue, _check_admissible, _complete_integral  # noqa: E402
+from htk.topological_polynomial import BulkPolynomial, source_vectors  # noqa: E402
+from htk.linalg import det  # noqa: E402
 from htk.simplex import PiNumber  # noqa: E402
 from htk.spred import sp_reduce, NotSeriesParallel  # noqa: E402
 
-__all__ = ["evaluate", "Result", "UnsupportedCase", "METHODS", "canonical_label", "sign_n"]
+__all__ = ["evaluate", "Result", "UnsupportedCase", "METHODS", "canonical_label", "sign_n", "tree_sign",
+           "LaplaceBulkPolynomial", "ESCALATION_OPTIONS"]
 
 METHODS = ("auto", "exact", "series-parallel", "periods", "series", "boundary", "oracle")
+
+# Second polynomial attempt after a budget failure: the options of subject/atlas/build_values_computed.py
+# (POLY), with which every entry of subject/atlas/values_computed.json was computed.
+ESCALATION_OPTIONS = {"max_terms": 10_000_000, "max_total_terms": 40_000_000, "max_minors": 1_000_000}
+ESCALATION_BUDGET = 10
+LAPLACE_MAX = 8
+_BUDGET_REASONS = ("max_terms", "max_total_terms", "max_minors")
 
 
 class UnsupportedCase(NotImplementedError):
@@ -36,6 +57,174 @@ class UnsupportedCase(NotImplementedError):
 def sign_n(n):
     """(-1)^{n(n+1)/2}."""
     return -1 if (n * (n + 1) // 2) % 2 else 1
+
+
+def tree_sign(G, D):
+    """chi^D, chi = sgn det B^T for a tree (n=0): Omega_tree = chi^D (README section 2)."""
+    if G.loops != 0:
+        raise ValueError("tree_sign is defined for zero-loop graphs")
+    B = G.incidence()
+    d = det([[Fraction(B[e][v]) for v in range(G.nv - 1)] for e in range(G.ne)])
+    return 1 if d > 0 or D % 2 == 0 else -1
+
+
+# ---------------------------------------------------------------------------- Laplace determinants
+
+class LaplaceBulkPolynomial(BulkPolynomial):
+    """htk BulkPolynomial; determinants of size <= LAPLACE_MAX by row-by-row Laplace expansion.
+
+    Same exact polynomial as the fraction-free Bareiss determinant (no divisions); smaller
+    intermediates.  Recipe of subject/atlas/build_values_computed.py (install_laplace).
+    """
+
+    def determinant(self, matrix):
+        rows = [list(r) for r in matrix]
+        size = len(rows)
+        if size == 0 or size > LAPLACE_MAX:
+            return super().determinant(matrix)
+        terms = {0: self.context.constant(1)}
+        for row in rows:
+            nxt = {}
+            for mask, minor in terms.items():
+                for j, value in enumerate(row):
+                    if mask >> j & 1 or not value:
+                        continue
+                    new = mask | (1 << j)
+                    signed = value * minor
+                    if (mask >> (j + 1)).bit_count() % 2:
+                        signed = -signed
+                    nxt[new] = self._bounded(nxt[new] + signed) if new in nxt else signed
+            terms = nxt
+            self._buffer(terms.values())
+        return terms.get((1 << size) - 1, self.context.constant(0))
+
+
+@contextmanager
+def _laplace():
+    """htk.bulk_kernels.evaluate_bulk builds LaplaceBulkPolynomial inside the block (htk unchanged)."""
+    old = _BK.BulkPolynomial
+    _BK.BulkPolynomial = LaplaceBulkPolynomial
+    try:
+        yield
+    finally:
+        _BK.BulkPolynomial = old
+
+
+# ---------------------------------------------------------------------------- guarded child process
+
+def _tree_rss_mb(pid):
+    """RSS of pid and all its descendants (MB), as subject/atlas/guard.py."""
+    out = subprocess.run(["ps", "-A", "-o", "pid=,ppid=,rss="], capture_output=True, text=True).stdout
+    kids, rss = {}, {}
+    for line in out.split("\n"):
+        parts = line.split()
+        if len(parts) == 3:
+            p, pp, r = map(int, parts)
+            kids.setdefault(pp, []).append(p)
+            rss[p] = r
+    total, stack = 0, [pid]
+    while stack:
+        p = stack.pop()
+        total += rss.get(p, 0)
+        stack.extend(kids.get(p, []))
+    return total / 1024
+
+
+def _kill_group(pid):
+    for kill in (lambda: os.killpg(pid, signal.SIGKILL), lambda: os.kill(pid, signal.SIGKILL)):
+        try:
+            kill()
+            break
+        except (ProcessLookupError, PermissionError):
+            continue
+    try:
+        os.waitpid(pid, 0)
+    except ChildProcessError:
+        pass
+
+
+def _run_guarded(job, rss_limit, wall_limit):
+    """job() in a forked child (own process group, period workers included).
+
+    Returns (status, payload, info): ("ok", job(), info) | ("error", exception, info) |
+    ("killed", text, info); info = {"peak_mb", "seconds"}.  The child is killed when the RSS of its
+    process tree exceeds rss_limit MB or its wall time exceeds wall_limit s (None: no limit), and on
+    any exception in the parent (e.g. KeyboardInterrupt, SIGALRM).  RSS (ps) sampled every 0.2 s, every
+    0.05 s above rss_limit / 2; the parent's own RSS is not counted.
+    """
+    buf = tempfile.TemporaryFile(prefix="evaluate_")  # unlinked at creation: nothing left if this process is killed
+    sys.stdout.flush()
+    sys.stderr.flush()
+    pid = os.fork()
+    if pid == 0:
+        code = 0
+        try:
+            try:
+                os.setpgid(0, 0)
+            except OSError:
+                pass
+            try:
+                out = ("ok", job())
+            except BaseException as err:  # noqa: BLE001
+                try:
+                    pickle.dumps(err)
+                    out = ("error", err)
+                except Exception:  # noqa: BLE001
+                    out = ("error", RuntimeError("%s: %s" % (type(err).__name__, err)))
+            pickle.dump(out, buf)
+            buf.flush()
+        except BaseException:  # noqa: BLE001
+            code = 1
+        finally:
+            os._exit(code)
+    try:
+        os.setpgid(pid, pid)
+    except OSError:
+        pass
+    t0 = time.time()
+    peak, delay, next_ps, done = 0.0, 0.002, t0 + 0.1, False
+    try:
+        while True:
+            if os.waitpid(pid, os.WNOHANG)[0]:
+                done = True
+                break
+            now = time.time()
+            if now >= next_ps:
+                mb = _tree_rss_mb(pid)
+                peak = max(peak, mb)
+                # 0.05 s above half the limit: allocation spikes of > 1 GB/s (V0598 attempt 2: 1768 MB sampled at
+                # rss_limit 1500 with a 0.2 s period)
+                next_ps = now + (0.05 if rss_limit is not None and mb > rss_limit / 2 else 0.2)
+                if rss_limit is not None and mb > rss_limit:
+                    return "killed", "RSS %.0f MB > rss_limit %s MB after %.1f s" % (mb, rss_limit, now - t0), \
+                        {"peak_mb": round(peak), "seconds": round(now - t0, 2)}
+            if wall_limit is not None and now - t0 > wall_limit:
+                return "killed", "wall %.1f s > wall_limit %s s" % (now - t0, wall_limit), \
+                    {"peak_mb": round(peak), "seconds": round(now - t0, 2)}
+            time.sleep(delay)
+            delay = min(2 * delay, 0.05)
+        info = {"peak_mb": round(peak), "seconds": round(time.time() - t0, 2)}
+        try:
+            buf.seek(0)
+            status, payload = pickle.load(buf)
+        except (OSError, EOFError, pickle.UnpicklingError):
+            return "killed", "child process ended without a result", info
+        return status, payload, info
+    finally:
+        if not done:
+            _kill_group(pid)
+        buf.close()
+
+
+def _plain(evidence):
+    out = {}
+    for k, v in dict(evidence).items():
+        try:
+            pickle.dumps(v)
+            out[k] = v
+        except Exception:  # noqa: BLE001
+            out[k] = repr(v)
+    return out
 
 
 # ---------------------------------------------------------------------------- exact labels
@@ -181,6 +370,9 @@ def _word(word, G, H, T):
     if isinstance(word, dict):
         out = []
         for (e, a), p in word.items():
+            if isinstance(p, bool) or Fraction(p) != int(Fraction(p)) or p < 0:
+                raise ValueError("word {(edge, index): power}: power %r of slot (%s,%s) is not a nonnegative "
+                                 "integer" % (p, e, a))
             out += [(int(e), int(a))] * int(p)
         word = out
     word = tuple((int(e), int(a)) for e, a in word)
@@ -352,28 +544,116 @@ def _defect(G, H, T, lam, kappa, word, fixed, method):
                           "(gauge box: hol, bar[, tangent]; ordered fan: r, t, outputs)" % sorted(word))
 
 
+# ---------------------------------------------------------------------------- exact bulk routes
+
+def _stages(budget, escalate):
+    """(determinant, polynomial_options, label) of the exact attempts, in order."""
+    stages = [("laplace", _budget(budget), "polynomial_budget %d, Laplace" % budget)]
+    if escalate and budget < ESCALATION_BUDGET:
+        stages += [("bareiss", dict(ESCALATION_OPTIONS), "ESCALATION_OPTIONS, Bareiss"),
+                   ("laplace", dict(ESCALATION_OPTIONS), "ESCALATION_OPTIONS, Laplace")]
+    return stages
+
+
+def _bulk_job(G, lam, route, common, determinant, options):
+    """evaluate_bulk -> ("exact", coefficients, htk route, evidence) or ("series", reason)."""
+    def job():
+        if determinant == "laplace":
+            with _laplace():
+                v = evaluate_bulk(G, lam, route=route, polynomial_options=options, **common)
+        else:
+            v = evaluate_bulk(G, lam, route=route, polynomial_options=options, **common)
+        if isinstance(v, BulkKernelValue):
+            return ("exact", dict(v.coefficients), v.route, _plain(v.evidence))
+        return ("series", str(getattr(v, "reason", "")))
+    return job
+
+
+def _guarded(job, rss_limit, wall_limit):
+    if rss_limit is None and wall_limit is None:
+        return ("ok", job(), {"in_process": True})
+    return _run_guarded(job, rss_limit, wall_limit)
+
+
+def _is_sp(G, D):
+    try:
+        sp_reduce(G, D=D)
+        return True
+    except NotSeriesParallel:
+        return False
+
+
+def _exact_bulk(G, lam, H, T, w, method, common, budget, escalate, rss_limit, wall_limit, width, max_cells):
+    """Exact attempts of _stages, each in its own guarded child; the next stage runs after a polynomial
+    budget failure or a kill.  A killed auto attempt on a series-parallel graph is repeated with
+    route='periods'.  No exact value: certified series (auto) or UnsupportedCase (exact, periods)."""
+    route = "periods" if method == "periods" else "auto"
+    stages, log, reason, i = _stages(budget, escalate), [], None, 0
+    while i < len(stages):
+        determinant, options, label = stages[i]
+        status, payload, info = _guarded(_bulk_job(G, lam, route, common, determinant, options), rss_limit,
+                                         wall_limit)
+        log.append(dict(route=route, stage=label, status=status if status != "ok" else payload[0], **info))
+        if status == "error":
+            raise payload
+        if status == "ok" and payload[0] == "exact":
+            _, coefficients, hroute, evidence = payload
+            r = Result(method=_ROUTES.get(hroute, hroute), kind="exact", route=hroute, H=H, T=T, n=G.loops,
+                       N=G.ne, value=_canonical(coefficients), evidence=evidence)
+            r.evidence.update(polynomial_stage=label, guard=log)
+            return r
+        if status == "killed":
+            reason = "exact route stopped (%s, %s); raise rss_limit / wall_limit" % (label, payload)
+            if route == "auto" and _is_sp(G, H + T):
+                # series-parallel reduction over the limit (D6n3-240, D6n3-242 at (6,0)): global polynomial
+                route = "periods"
+                continue
+        else:
+            reason = payload[1]
+            if not any(b in reason for b in _BUDGET_REASONS):
+                break
+        i += 1
+    if method in ("exact", "periods"):
+        raise UnsupportedCase("no exact value for this graph/word (method=%r): %s; a certified series "
+                              "exists (method='auto' or 'series')" % (method, reason))
+    obj = _complete_integral(G, source_vectors(G, lam, H=H), H, T, w, reason)
+    r = _from_series(obj, H, T, G, width, max_cells, _SERIES_NAMES.get(type(obj).__name__, type(obj).__name__))
+    r.evidence["guard"] = log
+    return r
+
+
 # ---------------------------------------------------------------------------- entry point
 
 def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto", *,
-             cutoffs=None, width=None, max_cells=None, period_timeout=180, polynomial_budget=1):
+             cutoffs=None, width=None, max_cells=None, period_timeout=180, polynomial_budget=1,
+             escalate=True, rss_limit=1500, wall_limit=None):
     """K_Gamma(lam; 0) or its moment prod_{(e,i) in word} y^i_e, normalization of CONVENTIONS.md section 2.
 
     edges   list of (tail, head), vertices 0..nv-1, root nv-1; or an htk Graph
     H, T    holomorphic and topological dimensions
     lam     H-vectors: nv-1 non-root rows, nv balanced rows, or {vertex: row}; None for H=0
     kappa   balanced rational T-vectors (topological Fourier momenta), same formats; requires T>=1
-    word    sequence of (edge, holomorphic index) or {(edge, index): power}; fixed: dict (README)
+    word    sequence of (edge, holomorphic index) or {(edge, index): power >= 0}; fixed: dict (README)
     fixed   ordered list of fixed vertices on one holomorphic line (defect routes), else None
     method  auto | exact | series-parallel | periods | series | boundary | oracle
-    cutoffs (epsilon, L or None): heat-boundary integral at kappa (method boundary)
+    cutoffs (epsilon, L or None): heat-boundary integral at kappa (method auto or boundary)
     width   if given, certified series are enclosed to this rational width
     polynomial_budget  integer k: BulkPolynomial limits max_terms, max_total_terms, max_minors times k
+    escalate  after a polynomial budget failure (k < 10): retry with ESCALATION_OPTIONS (Bareiss, then Laplace)
+    rss_limit, wall_limit  MB, s: exact bulk routes and the oracle run in a child process that is killed
+                           beyond these limits (None, None: in process, unguarded)
+    Zero-loop graph: K = chi^D prod y, chi = sgn det B^T (README section 2).
     """
     if method not in METHODS:
         raise ValueError("method must be one of %s" % (METHODS,))
     H, T = int(H), int(T)
     if H < 0 or T < 0:
         raise ValueError("H, T must be nonnegative")
+    for name, limit in (("rss_limit", rss_limit), ("wall_limit", wall_limit)):
+        if limit is not None and not limit > 0:
+            raise ValueError("%s must be positive or None" % name)
+    _budget(polynomial_budget)
+    budget = int(polynomial_budget)
     G = _graph(edges)
     if fixed is not None:
         return _defect(G, H, T, lam, kappa, word, fixed, method)
@@ -383,8 +663,10 @@ def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
     if kappa is not None and T == 0:
         raise ValueError("topological momenta kappa require T >= 1")
     if kappa is not None:
-        from htk.topological_polynomial import source_vectors
         source_vectors(G, kappa, H=T)
+    if cutoffs is not None and method not in ("auto", "boundary"):
+        raise ValueError("cutoffs select the heat-boundary route (method 'auto' or 'boundary'), "
+                         "not method=%r" % method)
     if cutoffs is not None or method == "boundary":
         if cutoffs is None:
             raise ValueError("method='boundary' requires cutoffs=(epsilon, L or None)")
@@ -396,11 +678,18 @@ def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
         _check_bulk(G, H, T)
         obj = evaluate_bulk(G, lam, H=H, T=T, word=w, momenta=kappa if kappa is not None else
                             [[0] * T for _ in range(G.nv - 1)], boundary_cutoffs=tuple(cutoffs),
-                            polynomial_options=_budget(polynomial_budget))
+                            polynomial_options=_budget(budget))
         return _from_series(obj, H, T, G, width, max_cells, "fourier-boundary")
     _check_bulk(G, H, T)
-    common = dict(H=H, T=T, word=w, momenta=kappa, period_timeout=period_timeout,
-                  polynomial_options=_budget(polynomial_budget))
+    common = dict(H=H, T=T, word=w, momenta=kappa, period_timeout=period_timeout)
+
+    if G.loops == 0:
+        # htk returns prod y (Omega_tree = 1); the kernel convention det(B^T; C) > 0 at n = 0 is chi^D.
+        r = _from_bulk_value(evaluate_bulk(G, lam, **common), H, T, G)
+        chi = tree_sign(G, H + T)
+        r.value = {k: chi * v for k, v in r.value.items()}
+        r.evidence.update(tree_sign=chi, tree_convention="Omega_tree = (sgn det B^T)^(H+T)")
+        return r
 
     if method == "oracle":
         from htk.oracle import kernel as oracle_kernel
@@ -409,32 +698,45 @@ def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
         if kappa is not None and any(any(x for x in row) for row in
                                      (kappa.values() if isinstance(kappa, dict) else kappa)):
             raise UnsupportedCase("oracle at nonzero kappa (use the local value, method='auto')")
-        try:
-            val, err = oracle_kernel(G, None if H == 0 else _lam_rows(G, lam, H), T,
-                                     powers=dict(Counter(w)) or None)
-        except (ValueError, NotImplementedError, AssertionError) as e:
-            raise UnsupportedCase("oracle: %s" % e)
+        rows = None if H == 0 else _lam_rows(G, lam, H)
+        status, payload, info = _guarded(lambda: oracle_kernel(G, rows, T, powers=dict(Counter(w)) or None),
+                                         rss_limit, wall_limit)
+        if status == "error":
+            if isinstance(payload, (ValueError, NotImplementedError, AssertionError)):
+                raise UnsupportedCase("oracle: %s" % payload)
+            raise payload
+        if status == "killed":
+            raise UnsupportedCase("oracle: stopped (%s)" % payload)
+        val, err = payload
         return Result(method="oracle-lattice", kind="numeric", route="htk.oracle.kernel", H=H, T=T,
                       n=G.loops, N=G.ne, value={"1": val}, error=err,
-                      evidence={"certified": False})
+                      evidence={"certified": False, "guard": [info]})
+
+    if T >= 2 or (T == 1 and G.loops % 2):
+        return _from_bulk_value(evaluate_bulk(G, lam, **common), H, T, G)
 
     if method == "series-parallel":
-        if G.loops == 0 or T >= 2 or (T == 1 and G.loops % 2):
-            v = evaluate_bulk(G, lam, **common)
-            return _from_bulk_value(v, H, T, G)
-        try:
-            red = sp_reduce(G, D=H + T)
-        except NotSeriesParallel:
+        rows = source_vectors(G, lam, H=H)
+
+        def sp_job():
+            try:
+                red = sp_reduce(G, D=H + T)
+            except NotSeriesParallel:
+                return None
+            res = red.integrate(rows, T=T, powers=dict(Counter(w)), check=2)
+            return ({("1" if not k else "pi^%d" % k): v for k, v in res.c.items()}
+                    if isinstance(res, PiNumber) else {"1": Fraction(res)})
+        status, payload, info = _guarded(sp_job, rss_limit, wall_limit)
+        if status == "error":
+            raise payload
+        if status == "killed":
+            raise UnsupportedCase("method='series-parallel': stopped (%s)" % payload)
+        if payload is None:
             raise UnsupportedCase("method='series-parallel': the graph is not series-parallel for D=%d"
                                   % (H + T))
-        from htk.topological_polynomial import source_vectors
-        rows = source_vectors(G, lam, H=H)
-        res = red.integrate(rows, T=T, powers=dict(Counter(w)), check=2)
-        coeffs = ({("1" if not k else "pi^%d" % k): v for k, v in res.c.items()}
-                  if isinstance(res, PiNumber) else {"1": Fraction(res)})
         return Result(method="series-parallel", kind="exact", route="spred.integrate", H=H, T=T,
-                      n=G.loops, N=G.ne, value=_canonical(coeffs),
-                      evidence={"independent_density_controls": 2})
+                      n=G.loops, N=G.ne, value=_canonical(payload),
+                      evidence={"independent_density_controls": 2, "guard": [info]})
 
     if method == "series":
         obj = evaluate_bulk(G, lam, route="circuit", **common)
@@ -443,18 +745,13 @@ def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
         return _from_series(obj, H, T, G, width, max_cells, _SERIES_NAMES.get(type(obj).__name__,
                                                                            type(obj).__name__))
 
-    route = "periods" if method == "periods" else "auto"
-    obj = evaluate_bulk(G, lam, route=route, **common)
-    if isinstance(obj, BulkKernelValue):
-        return _from_bulk_value(obj, H, T, G)
-    if method in ("exact", "periods"):
-        raise UnsupportedCase("no exact value for this graph/word (method=%r): %s; a certified series "
-                              "exists (method='auto' or 'series')" % (method, getattr(obj, "reason", "")))
-    return _from_series(obj, H, T, G, width, max_cells, _SERIES_NAMES.get(type(obj).__name__,
-                                                                       type(obj).__name__))
+    return _exact_bulk(G, lam, H, T, w, method, common, budget, escalate, rss_limit, wall_limit, width,
+                       max_cells)
 
 
 def _budget(k):
+    if isinstance(k, bool) or int(k) != k:
+        raise ValueError("polynomial_budget must be a positive integer")
     k = int(k)
     if k < 1:
         raise ValueError("polynomial_budget must be a positive integer")
@@ -464,5 +761,4 @@ def _budget(k):
 
 
 def _lam_rows(G, lam, H):
-    from htk.topological_polynomial import source_vectors
     return [[float(x) for x in row] for row in source_vectors(G, lam, H=H)]

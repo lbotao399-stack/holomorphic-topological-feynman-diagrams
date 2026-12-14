@@ -1,12 +1,17 @@
 # evaluate(): single entry point for $K_\Gamma$
 
-[evaluate.py](evaluate.py) · [tests.py](tests.py) → [tests.log](tests.log) · [bench.py](bench.py) → [bench.log](bench.log), [bench.json](bench.json) · [htk conventions](../../code/htk/CONVENTIONS.md)
+[evaluate.py](evaluate.py) · [tests.py](tests.py) → [tests.log](tests.log), [tests_review.log](tests_review.log) · [bench.py](bench.py) → [bench.log](bench.log), [bench.json](bench.json) · [review_scan.py](review_scan.py) → [review_scan.log](review_scan.log) · [REVIEW.md](REVIEW.md) · [htk conventions](../../code/htk/CONVENTIONS.md)
 
 ```
 export PATH=/Users/libotao/MinerU/.venv/bin:$PATH
 export PYTHONPATH=$HOME/Library/Python/3.13/lib/python/site-packages:REPO/code
 cd REPO/subject/evaluator
-python3 ../atlas/guard.py --rss 3000 --wall 1200 -- python3 tests.py > tests.log        # exit 0 iff all PASS
+python3 ../atlas/guard.py --rss 3000 --wall 1200 -- python3 tests.py > tests.log        # exit 0 iff all PASS (pre-review run)
+for g in closed,atlas,t1 kappa,t2,defects,series,errors review; do                        # review run, 3 jobs
+  python3 ../atlas/guard.py --rss 2000 --wall 1200 -- python3 tests.py --groups $g      # -> tests_review.log
+done
+python3 ../atlas/guard.py --rss 2000 --wall 1200 -- python3 review_scan.py --shard K/S  # -> review_scan.jsonl
+python3 review_scan.py --summary                                                          # -> review_scan.log
 for s in 0:20 20:40 40:60 60:80 80:100 100:124; do
   python3 ../atlas/guard.py --rss 3000 --wall 1200 -- python3 bench.py --slice $s       # -> bench.jsonl
 done
@@ -18,7 +23,8 @@ python3 bench.py                                                                
 ```python
 from evaluate import evaluate, Result, UnsupportedCase
 r = evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto", *,
-             cutoffs=None, width=None, max_cells=None, period_timeout=180, polynomial_budget=1)
+             cutoffs=None, width=None, max_cells=None, period_timeout=180, polynomial_budget=1,
+             escalate=True, rss_limit=1500, wall_limit=None)
 ```
 
 | argument | value |
@@ -27,14 +33,16 @@ r = evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
 | `H, T` | holomorphic, topological dimension |
 | `lam` | $\lambda_v\in\mathbb Q^H$: $nv-1$ non-root rows, or $nv$ rows with $\sum_v\lambda_v=0$, or `{v: row}`; `None` iff $H=0$ |
 | `kappa` | $\kappa_v\in\mathbb Q^T$, same formats, $\sum_v\kappa_v=0$; requires $T\ge1$ |
-| `word` | bulk: $((e_1,i_1),(e_2,i_2),\dots)$ or `{(e,i): p}`, $0\le i<H$; defect: dict (§4) |
+| `word` | bulk: $((e_1,i_1),(e_2,i_2),\dots)$ or `{(e,i): p}`, $0\le i<H$, $p\in\mathbb Z_{\ge0}$; defect: dict (§4) |
 | `fixed` | `None` (bulk) or ordered list of fixed vertices (§4) |
 | `method` | `auto`, `exact`, `series-parallel`, `periods`, `series`, `boundary`, `oracle` (§3) |
-| `cutoffs` | $(\varepsilon,L)$ or $(\varepsilon,$`None`$)$: heat boundary $\min_et_e=\varepsilon$, $t\le L$ |
+| `cutoffs` | $(\varepsilon,L)$ or $(\varepsilon,$`None`$)$: heat boundary $\min_et_e=\varepsilon$, $t\le L$; `method` $\in\{$`auto`, `boundary`$\}$ |
 | `width` | rational: enclose certified series to this width |
 | `max_cells` | cell budget of the enclosure |
 | `period_timeout` | seconds, scalar-period worker |
-| `polynomial_budget` | $k$: `BulkPolynomial` limits $(\texttt{max\_terms},\texttt{max\_total\_terms},\texttt{max\_minors})=k\cdot(10^6,3\cdot10^6,10^5)$ |
+| `polynomial_budget` | positive integer $k$: `BulkPolynomial` limits $(\texttt{max\_terms},\texttt{max\_total\_terms},\texttt{max\_minors})=k\cdot(10^6,3\cdot10^6,10^5)$ (first exact attempt) |
+| `escalate` | after a polynomial budget failure ($k<10$): attempts with `ESCALATION_OPTIONS` $=(10^7,4\cdot10^7,10^6)$, Bareiss then Laplace determinants (§3) |
+| `rss_limit`, `wall_limit` | MB, s (`None`: no limit): every exact bulk attempt, `series-parallel`, `oracle` run in a forked child (own process group, period workers included), killed beyond either limit; RSS of the child tree (`ps`, every 0.2 s, every 0.05 s above `rss_limit`/2; parent not counted); both `None`: in process |
 
 `Result`:
 
@@ -74,9 +82,17 @@ $$
 
 | operation | $K_\Gamma\to$ |
 |---|---|
-| reverse $k$ edges | $(-1)^{(H+T)k}K_\Gamma$ |
+| reverse $k$ edges | $(-1)^{(H+T)k}K_\Gamma$, and $(-1)$ per word slot on a reversed edge ($y_e\to-y_e$) |
 | permute edge order by $\pi$ | $\mathrm{sgn}(\pi)^{H+T+1}K_\Gamma$ |
 | relabel vertices by $\pi$ (root = last label) | $\mathrm{sgn}(\pi)^{H+T}K_\Gamma$ |
+
+Zero loops ($N=1$, $nv=2$): $C$ is empty, $\det\binom{B^{\mathsf T}}{C}=\det B^{\mathsf T}=:\chi=\pm1$ (edge $(0,1)$: $+1$; $(1,0)$: $-1$). The cycle-basis rule of [CONVENTIONS §2.1](../../code/htk/CONVENTIONS.md#21-change-of-cycle-basis), $K_\Gamma=\sigma_T^{H+T}K_\Gamma[C_T]$ with $\sigma_T=\det B$ at $n=0$, fixes
+
+$$
+\Omega_{\rm tree}=\chi^{H+T},\qquad K_{\rm tree}[\text{word}]=\chi^{H+T}\prod_{(e,i)}y^i_e ,
+$$
+
+the only $n=0$ normalization for which the three rules above hold (`tree_sign`; = `htk.kernel_exact` reduced route; `htk.brute.density` and `evaluate_bulk` give $\Omega_{\rm tree}=1$, [BV.md §3](../foundations/bv/BV.md) item 6).
 
 Topological momenta: local value ($\varepsilon\to0$) $K_\Gamma(\lambda,\kappa)=K_\Gamma(\lambda,0)$; with `cutoffs`
 
@@ -104,29 +120,39 @@ $$
 
 | $T$ | $n$ | graph | $\kappa$ | `method` label | `kind` | value |
 |---|---|---|---|---|---|---|
-| any | $0$ | single edge | any | `single-edge` | exact | $\prod_{(e,i)}y^i_e$ |
+| any | $0$ | single edge | any | `single-edge` (every `method`) | exact | $\chi^{H+T}\prod_{(e,i)}y^i_e$ |
 | $\ge2$ | $\ge1$ | admissible | any | `local-vanishing` | exact | $0$ |
 | $1$ | odd | admissible | any | `local-vanishing` | exact | $0$ |
 | $1$ | even | series-parallel | any | `series-parallel` | exact | $\sum_kq_k\pi^k$ |
 | $1$ ($H=1$) | $4$; $6$ | prism, $K_{3,3}$ ($|{\rm word}|\le1$); subdivided $K_{3,4}$ (word $=\emptyset$) | any | `saved-source-polynomial` | exact | $\sum_kq_k\pi^k$ |
 | $1$ ($H=1$) | $\ge6$ | odd source symmetry / parallel paths | any | `odd-symmetry-zero`, `parallel-paths` | exact | $0$; $\sum_kq_k\sqrt\pi^{\,k}$ |
-| $1$ | even | non-SP, polynomial within budget, periods known | any | `scalar-periods` | exact | $\pi^k$, $\zeta$ |
+| $1$ | even | non-SP, polynomial within an attempt's budget, periods known | any | `scalar-periods` | exact | $\pi^k$, $\zeta$ |
 | $1$ | even, $\le5$ (proof scope) | otherwise | any | `local-fourier-circuit` | series | certified $[\ell,u]\ni K$ |
 | $0$ | $\ge1$ | series-parallel | — | `series-parallel` | exact | $\mathbb Q$ |
-| $0$ | $\ge1$ | non-SP, polynomial within budget, periods known | — | `scalar-periods`, `zero-polynomial`, `series-fibre-zero`, `series-fibres` | exact | $\mathbb Q+\mathbb Q\zeta_3+\mathbb Q\zeta_5+\mathbb Q\zeta_3^2$ |
+| $0$ | $\ge1$ | non-SP, polynomial within an attempt's budget, periods known | — | `scalar-periods`, `zero-polynomial`, `series-fibre-zero`, `series-fibres` | exact | $\mathbb Q+\mathbb Q\zeta_3+\mathbb Q\zeta_5+\mathbb Q\zeta_3^2$ |
 | $0$ | $\ge1$ | otherwise | — | `holomorphic-cube-series` | series | certified $[\ell,u]\ni K$ |
 | $\ge1$ | $\ge1$ | admissible, `cutoffs` | any | `fourier-boundary` | series | certified $[\ell,u]\ni\mathrm{Re}\,i^{-nT}K^{\varepsilon,L}$ |
+
+Exact attempts ($n\ge1$, $T\le1$, no zero route): `evaluate_bulk` in a guarded child per attempt (`rss_limit`, `wall_limit`); `BulkPolynomial` determinants of size $\le$ `LAPLACE_MAX` $=8$ by Laplace expansion (`LaplaceBulkPolynomial`, same polynomial as Bareiss, recipe of [build_values_computed.py](../atlas/build_values_computed.py)) except in attempt 2:
+
+| attempt | `polynomial_options` | determinant | runs if |
+|---|---|---|---|
+| 1 | `polynomial_budget` $k$ | Laplace | always |
+| 2 | `ESCALATION_OPTIONS` $=(10^7,4\cdot10^7,10^6)$ | Bareiss (htk) | `escalate`, $k<10$, attempt 1: budget exceeded or killed |
+| 3 | `ESCALATION_OPTIONS` | Laplace | `escalate`, $k<10$, attempt 2: budget exceeded or killed |
+
+A killed `auto` attempt on a series-parallel graph is repeated with `route="periods"` (global polynomial instead of `sp_reduce`). Missing period or no attempt left: `holomorphic-cube-series` / `local-fourier-circuit` (built in process) with `evidence["reason"]`; `evidence["guard"]` lists every attempt (route, stage, status, peak MB, seconds).
 
 Explicit `method`:
 
 | `method` | action |
 |---|---|
-| `exact` | `auto`; `UnsupportedCase` if only a series exists |
-| `series-parallel` | `spred.sp_reduce(G, D).integrate` (2 random density controls); `UnsupportedCase` if not SP |
-| `periods` | `evaluate_bulk(route="periods")`: `BulkPolynomial` + scalar periods, no SP / saved-bank shortcut; `UnsupportedCase` if no exact value |
+| `exact` | `auto`; `UnsupportedCase` if only a series exists or every attempt was killed |
+| `series-parallel` | `spred.sp_reduce(G, D).integrate` (2 random density controls) in a guarded child; `UnsupportedCase` if not SP or killed |
+| `periods` | attempts 1–3 with `evaluate_bulk(route="periods")`: `BulkPolynomial` + scalar periods, no SP / saved-bank shortcut; `UnsupportedCase` if no exact value |
 | `series` | `evaluate_bulk(route="circuit")`: `HolomorphicCubes` ($T=0$), `ExactLocalFourierKernel` ($T=1$, $n$ even); exact zero routes unchanged |
 | `boundary` | `ExactFourierBoundary` (requires `cutoffs`) |
-| `oracle` | `htk.oracle.kernel` lattice rule, $T\in\{0,1\}$, $\kappa=0$; numeric, not certified |
+| `oracle` | `htk.oracle.kernel` lattice rule in a guarded child, $T\in\{0,1\}$, $\kappa=0$; numeric, not certified |
 
 Admissibility: $(D-1)|I_S|\le D|V_S|-D-1$ on every subgraph ([atlas](../atlas/README.md)); checked by `bulk_kernels._check_admissible` (chain subsets, $\le20$ chains).
 
@@ -150,7 +176,8 @@ $$
 | word slot $(e,a)$ with $H\le a<H+T$ (topological-current insertion) | `topological-current insertion` |
 | tight non-admissible graph (UV subdivergence) | `non-admissible graph` |
 | more than 20 series chains in the admissibility check | `admissibility check` |
-| `method="exact"`/`"periods"` where htk has only a series | `no exact value` |
+| `method="exact"`/`"periods"` where htk has only a series, or every attempt killed | `no exact value` (+ `rss_limit` / `wall_limit`) |
+| `method="series-parallel"`, `"oracle"`: child killed | `stopped`, `rss_limit` / `wall_limit` |
 | `method="series-parallel"` on a non-SP graph | `not series-parallel` |
 | `method="oracle"` at $T\ge2$ or $\kappa\ne0$ | `oracle` |
 | heat boundary of a zero-loop graph | `zero-loop` |
@@ -158,21 +185,23 @@ $$
 
 Not in the API: $K_\Gamma(\lambda;z)$ at $z\ne0$ beyond Taylor coefficients (`word`); non-tight graphs ($N-1\ne n(H+T)$, `ValueError`).
 
-Exact value not reached (`auto` returns `holomorphic-cube-series`, reason `complete polynomial exceeds max_terms`), atlas entries met in tests/bench:
+`ValueError` also for: word power $\notin\mathbb Z_{\ge0}$; `cutoffs` with `method` $\notin\{$`auto`, `boundary`$\}$; `polynomial_budget` not a positive integer; `rss_limit`, `wall_limit` $\le0$; self-loops; isolated vertex labels.
 
-| vid | id | `polynomial_budget` | result |
-|---|---|---|---|
-| V0750 | D5n3-94 | 6 | `scalar-periods`, = stored value, 2.5 s |
-| V0535 | D3n4-87 | 6 | `scalar-periods`, = stored value, 105 s, 790 MB |
-| V0444 | D3n5-220 | 6; 20 | series (51 s, 553 MB); GUARD KILL 2849 MB, 467 s |
-| V0603, V0598 | D3n4-50, D3n4-215 | 6 | series (94 s, 875 MB; 141 s, 760 MB) |
-| V0659 | D2n6-380 | 6 | series (244 s, 916 MB) |
-| V0212, V0101, V0555, V0451, V0430, V0756 | D2n5-13, D2n5-6, D3n4-42, D3n5-5633, D3n5-5538, D5n3-10 | 1 | series (bench.log) |
-| V0319 | D3n5-4892 | 1 | GUARD KILL 3092 MB, 948 s (bench.log) |
+`auto` with default arguments on values.json entries without an exact value before the review (`tests.atlas_case` sources; [review_scan.log](review_scan.log); pre-review results: [tests.log](tests.log), [bench.log](bench.log)):
+
+| vid | id | `auto` | attempts | wall, peak |
+|---|---|---|---|---|
+| V0750, V0756 | D5n3-94, D5n3-10 | `scalar-periods` $=$ stored | 1 | 0.7 s, 97 / 109 MB |
+| V0535, V0555, V0430 | D3n4-87, D3n4-42, D3n5-5538 | `scalar-periods` $=$ stored | 2 | 157 / 65 / 33 s, 833 / 806 / 973 MB |
+| V0603, V0659, V0451 | D3n4-50, D2n6-380, D3n5-5633 | series, `complete polynomial exceeds max_terms` | 1–3 | 311 / 390 / 169 s, 1185 / 1063 / 1094 MB |
+| V0444 | D3n5-220 | series, attempts 2, 3 stopped at `rss_limit` | 1–3 | 204 s, 1734 MB |
+| V0319 | D3n5-4892 | series; `sp_reduce` stopped at `rss_limit`, `route="periods"`: budget, attempts 2, 3 stopped | 1 (×2)–3 | 235 s, 1591 MB |
+| V0598 | D3n4-215 | series, attempts 2, 3 stopped at `rss_limit` | 1–3 | 383 s, 1507 MB |
+| V0212, V0101 | D2n5-13, D2n5-6 | series, `Z5 at q=7 not tabulated` | 1 | 2.7 / 1.7 s, 140 / 117 MB |
 
 ## 6. Cost
 
-`bench.py` (124 cases, each in its own process; wall and CPU of the `evaluate()` call incl. requested enclosure, imports excluded; RSS = max(`ru_maxrss` self, children); cases < 5 s: median of 3 runs). Table: per (method, kind, $T$, $n$) median over cases, peak RSS = max over cases. Defects: $n=m=|\texttt{fixed}|-1$. Raw rows: [bench.log](bench.log), [bench.json](bench.json); [bench.jsonl](bench.jsonl) holds every run (cases 0–39 and 60–92 re-measured at load average $\approx17$; last row per case used).
+Measured with the pre-review evaluator (git `8e7677d`: Bareiss determinants only, no escalation, no child process); the attempts of §3 change the `scalar-periods` and `holomorphic-cube-series` rows (review scan below). `bench.py` (124 cases, each in its own process; wall and CPU of the `evaluate()` call incl. requested enclosure, imports excluded; RSS = max(`ru_maxrss` self, children); cases < 5 s: median of 3 runs). Table: per (method, kind, $T$, $n$) median over cases, peak RSS = max over cases. Defects: $n=m=|\texttt{fixed}|-1$. Raw rows: [bench.log](bench.log), [bench.json](bench.json); [bench.jsonl](bench.jsonl) holds every run (cases 0–39 and 60–92 re-measured at load average $\approx17$; last row per case used).
 
 | method | kind | T | n | cases | median wall [s] | max wall [s] | median CPU [s] | peak RSS [MB] |
 |---|---|---|---|---|---|---|---|---|
@@ -233,17 +262,53 @@ cases 124; error/killed 3; load average (1 min) at case start: median 17.2, max 
 
 `holomorphic-cube-series` (series): construction only (failed `BulkPolynomial` + atlas), no enclosure. Wall times of `scalar-periods` include the period worker process.
 
+Review scan (this evaluator, `review_scan.py`, default arguments): every `values_computed.json` entry with $n\le4$, sources `sources[:-1]`, one forked process per entry; wall incl. fork and case setup; peak RSS of the entry process tree (guarded children included) sampled every 0.2 s (0: finished before the first sample); load average 8–90 on 14 cores.
+
+| $D$ | $n$ | $T$ | entries | exact $=$ stored | median wall [s] | max wall [s] | peak RSS [MB] |
+|---|---|---|---|---|---|---|---|
+| 2 | 1 | 0 | 1 | 1 | 0.2 | 0.2 | 31 |
+| 2 | 1 | 1 | 1 | 1 | 0.2 | 0.2 | 0 |
+| 2 | 2 | 0 | 1 | 1 | 0.2 | 0.2 | 25 |
+| 2 | 2 | 1 | 1 | 1 | 0.2 | 0.2 | 32 |
+| 2 | 3 | 0 | 3 | 3 | 0.2 | 0.2 | 29 |
+| 2 | 3 | 1 | 3 | 3 | 0.2 | 0.2 | 0 |
+| 2 | 4 | 0 | 13 | 13 | 0.7 | 27.3 | 195 |
+| 2 | 4 | 1 | 13 | 13 | 0.7 | 2.6 | 135 |
+| 3 | 1 | 0 | 1 | 1 | 0.2 | 0.2 | 30 |
+| 3 | 1 | 1 | 1 | 1 | 0.2 | 0.2 | 0 |
+| 3 | 2 | 0 | 2 | 2 | 0.2 | 0.2 | 31 |
+| 3 | 2 | 1 | 2 | 2 | 0.3 | 0.3 | 11 |
+| 3 | 3 | 0 | 16 | 16 | 0.2 | 0.5 | 37 |
+| 3 | 3 | 1 | 16 | 16 | 0.2 | 0.3 | 0 |
+| 3 | 4 | 0 | 90 | 90 | 0.2 | 115.1 | 1214 |
+| 3 | 4 | 1 | 75 | 75 | 3.4 | 362.1 | 581 |
+| 4 | 3 | 0 | 42 | 42 | 0.3 | 0.8 | 96 |
+| 4 | 3 | 1 | 42 | 42 | 0.2 | 0.6 | 10 |
+| 5 | 3 | 0 | 116 | 116 | 1.2 | 2.5 | 261 |
+| 5 | 3 | 1 | 116 | 116 | 0.2 | 0.3 | 12 |
+| 6 | 3 | 0 | 242 | 242 | 4.3 | 79.6 | 1562 |
+| 6 | 3 | 1 | 242 | 242 | 0.2 | 0.3 | 12 |
+
 ## 7. Tests
 
-`tests.py` (seed 20261214); `tests.log`: 152 tests, 152 PASS, 0 FAIL, 826.8 s wall, peak RSS 938 MB (load average 70–170 on 14 cores during the run).
+`tests.py` (seed 20261214); `tests.log` (pre-review evaluator): 152 tests, 152 PASS, 0 FAIL, 826.8 s wall, peak RSS 938 MB (load average 70–170 on 14 cores during the run). `tests_review.log` (this evaluator, 3 guarded jobs `--rss 2000 --wall 1200`): 234 tests, 234 PASS, 0 FAIL (closed, atlas, $T=1$: 92, 188 s, 749 MB; $\kappa$, $T\ge2$, defects, series, errors: 60, 353 s, 1315 MB; review: 82, 174 s, 1032 MB).
 
 | group | tests | content |
 |---|---|---|
 | closed forms | 13 | $C_{H+1}$, $H=2..5$, 3 random rational sources each: $K=(-1)^H\det(\lambda_0..\lambda_{H-1})/H!$; $\theta(1,1,1)$ at $(0,1)$: $K=\pi$ |
-| atlas | 47 | values.json, 3 per family (16 families), excluded V0659–61, V0603, V0598 (no exact value), V0383, V0353 (validate.log guard kills); 46 recomputed $=$ `to_htk`$\cdot$value (21 `series-parallel`, 23 `scalar-periods` incl. V0535, V0750 at `polynomial_budget=6`, 2 `zero-polynomial`); V0444: dispatch to `holomorphic-cube-series` |
+| atlas | 47 | values.json, 3 per family (16 families), excluded V0659–61, V0603, V0598 (no exact value), V0383, V0353 (validate.log guard kills); 46 recomputed $=$ `to_htk`$\cdot$value (21 `series-parallel`, 23 `scalar-periods` incl. V0535 (escalation attempt 2), V0750, 2 `zero-polynomial`); V0444: dispatch to `holomorphic-cube-series` (`escalate=False`) |
 | $T=1$ | 35 | 16 thetas $(H,1)$, $H=0..5$: $K=s\frac{D_\theta}2\frac{\prod_P\Gamma(H+\frac32-n_P)}{\Gamma(H+\frac32)\prod_P(n_P-1)!}$; 15 atlas theta entries at $T=1$; 5 SP graphs of D2n4 at $(1,1)$: `auto` $=$ `series-parallel`; $C_{H+2}$ at $(H,1)$: $0$ |
 | $\kappa\ne0$ | 13 | $K_{3,3}$ $(1,1)$, $\kappa=(2,-1,3,1,-2)$: README value $\frac{2243}{4725}\pi^2-\frac{121}{2520}\pi^4$, 50 archived outputs (integrated.json), 10 of them again by `method="periods"`; subdivided tetrahedron: $0$; bigon boundary $(\varepsilon,L)=(2,14)$, $(2,\infty)$: interval $\ni$ analytic/archived primitive bounds; 2 archived complete boundaries: `interval(0, bits=96)` $=$ archived endpoints; thetas $(2,1)$: $K(\kappa)=K(0)$ |
 | $T\ge2$ | 13 | polygons and thetas, $(H,T)\in\{(0,2),(1,2),(2,2),(0,3),(1,3),(3,2),(2,3),(0,4)\}$, $\kappa\ne0$, words: $K=0$ |
 | fixed vertices | 7 | gauge box $(2w+z)/96$; 336 coefficients $=$ Fernández (C.10) closed form (`check_gauge.published`); relabelled path; ordered fan $m=1$: $1/(32\pi^2)$; $m=2$: $\frac1{60(16\pi^2)^2}$, reversed $-\frac1{40(16\pi^2)^2}$; zero modes $m=1..7$: $\frac{(-1)^{m+1}}{(16\pi^2)^m(m+1)!}$; 100 coefficients $=$ published recurrence (`coefficients.coefficient`) |
-| series / oracle | 5 | cube series $C_3$: $[\ell,u]\ni\frac12$; local Fourier circuit $\theta(1,1,1)$: $[\ell,u]\ni\pi$; V0603 `auto` → `holomorphic-cube-series`; V0603 `exact` → `UnsupportedCase`; oracle $C_3$ |
+| series / oracle | 5 | cube series $C_3$: $[\ell,u]\ni\frac12$; local Fourier circuit $\theta(1,1,1)$: $[\ell,u]\ni\pi$; V0603 `auto` → `holomorphic-cube-series` after 3 attempts; V0603 `exact` (`escalate=False`) → `UnsupportedCase`; oracle $C_3$ |
 | errors | 19 | §5 and `ValueError` paths |
+| review: $n=0$ | 8 | $(H,T)\in\{(1,0),(2,0),(3,0),(0,1),(1,1),(2,1),(4,1),(2,2)\}$, edges $(0,1)$, $(1,0)$, every `method`: $K=\chi^{D}\prod y$ |
+| review: covariance | 16 | single edge (5 $(H,T)$), D2n1-1, D2n2-1 ×2, D2n3-1, D2n3-2, D3n2-1, D3n2-2, D3n3-2, D4n2-1, D2n4-1, $\theta(1,1,1)$; 2 random $(\pi,\sigma,R)$, root moved, words $\le2$: $K'=\mathrm{sgn}(\pi)^D\mathrm{sgn}(\sigma)^{D+1}(-1)^{D|R|+\#w\cap R}K$ |
+| review: scaling | 6 | $K(c\lambda)=c^{nH+|w|}K(\lambda)$, $c=-\frac32$, $n=0,2,3,4$ |
+| review: conservation | 6 | $\sum_eB_{ev}K[w,(e,i)]=\lambda^i_vK[w]$, every vertex (root included) and component |
+| review: zeros | 10 | $T\ge2$ atlas graphs, 5 methods, $\kappa\ne0$, words; $T=1$ odd $n$: $0$ $=$ `brute.density` at 2 rational $t$ |
+| review: $\kappa$ | 6 | formats ($nv-1$ rows, $nv$ rows, dict) on non-SP D2n4-1 $(1,1)$: $K(\kappa)=K(0)$; 4 rejections; oracle at $\kappa=0$ |
+| review: rejections | 16 | non-tight, non-admissible ($T=0,1,2$), self-loop, isolated vertex, word powers, float sources, sources at $H=0$, `cutoffs` + `method`, $\varepsilon>L$, `rss_limit`, `polynomial_budget`; power $0$ |
+| review: methods | 8 | `auto` $=$ `exact` $=$ `series-parallel` $=$ `periods` on 6 SP graphs; non-SP D2n3-1: `auto` $=$ `periods` $=$ unguarded; exact vs `oracle` on 3 graphs |
+| review: exact routes | 6 | `LaplaceBulkPolynomial` $=$ Bareiss on 5 graphs; values_computed C0174, C0432, C0697, C0895 $=$ stored; refusal at `rss_limit=150`, `wall_limit=0.5` |
