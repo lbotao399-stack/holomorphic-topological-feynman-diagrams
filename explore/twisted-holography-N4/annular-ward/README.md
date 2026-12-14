@@ -1,5 +1,10 @@
 # A normalized D3 annulus for the matter rescaling
 
+For the first handle correction see the [two marked annuli](../annular-handle/README.md)
+and the [absolute Ward reconstruction](../annular-handle/ward.md).
+The displaced marked source and its local contact prescription are
+part of the input.
+
 Consider the one-loop [cochain benchmark](../independent_bulk_reconstruction/README.md#one-loop-normalization).
 There is a way to calculate it by an equivariant closed-channel
 diagonal on the punctured fivefold. The external source is a marked

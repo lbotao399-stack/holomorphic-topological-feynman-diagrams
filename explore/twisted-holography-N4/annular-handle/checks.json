@@ -1,0 +1,96 @@
+{
+  "channels": {
+    "++++": {
+      "far": {},
+      "jet": "0"
+    },
+    "+++-": {
+      "far": {},
+      "jet": "0"
+    },
+    "++--": {
+      "far": {
+        "0 FXYZ N N": -1,
+        "0 FYXZ N N": 1,
+        "0 FZXY N N": 1,
+        "0 FZYX N N": -1,
+        "1 FXYZ": -6,
+        "1 FYXZ": 6,
+        "1 FZXY": 6,
+        "1 FZYX": -6
+      },
+      "jet": "1"
+    },
+    "+-++": {
+      "far": {},
+      "jet": "0"
+    },
+    "+-+-": {
+      "far": {
+        "0 FXYZ N N": 1,
+        "0 FYXZ N N": -1,
+        "0 FZXY N N": -1,
+        "0 FZYX N N": 1,
+        "1 FXYZ": 6,
+        "1 FYXZ": -6,
+        "1 FZXY": -6,
+        "1 FZYX": 6
+      },
+      "jet": "-1"
+    },
+    "+---": {
+      "far": {},
+      "jet": "0"
+    },
+    "-+++": {
+      "far": {},
+      "jet": "0"
+    },
+    "-++-": {
+      "far": {
+        "0 FXYZ N N": 1,
+        "0 FYXZ N N": -1,
+        "0 FZXY N N": -1,
+        "0 FZYX N N": 1,
+        "1 FXYZ": 6,
+        "1 FYXZ": -6,
+        "1 FZXY": -6,
+        "1 FZYX": 6
+      },
+      "jet": "-1"
+    },
+    "-+--": {
+      "far": {},
+      "jet": "0"
+    },
+    "--++": {
+      "far": {
+        "0 FXYZ N N": -1,
+        "0 FYXZ N N": 1,
+        "0 FZXY N N": 1,
+        "0 FZYX N N": -1,
+        "1 FXYZ": -6,
+        "1 FYXZ": 6,
+        "1 FZXY": 6,
+        "1 FZYX": -6
+      },
+      "jet": "1"
+    },
+    "--+-": {
+      "far": {},
+      "jet": "0"
+    },
+    "----": {
+      "far": {},
+      "jet": "0"
+    }
+  },
+  "metric_free_coefficients": 32,
+  "ribbon_terms_after_tracelessness": 960,
+  "simplex_moments": 289,
+  "weights": [
+    "2/3",
+    "1/3"
+  ],
+  "zero_near_ribbon": true
+}

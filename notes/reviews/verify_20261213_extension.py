@@ -2041,6 +2041,38 @@ def verify_streamed_periods():
     return files
 
 
+def verify_handle():
+    base=ROOT/"explore/twisted-holography-N4/annular-handle"
+    p=read(base/"checks.json")
+    j=read(base/"reconstruct.json")
+    y=read(REV/"2026-12-13-annular-handle.json")
+    q=read(REV/"2026-12-13-annular-jets.json")
+    require(p["weights"]==["2/3","1/3"] and p["simplex_moments"]==289
+            and p["zero_near_ribbon"] and p["ribbon_terms_after_tracelessness"]==960
+            and len(p["channels"])==12, "Annular heat ordering")
+    for row in p["channels"].values():
+        v=row["far"]
+        if v:
+            require(len(v)==8 and all(v["1 "+t[2:-4]]==6*a for t,a in v.items()
+                    if t.startswith("0 ")), "Far trace ratio")
+    require(p["channels"]["++--"]["far"]["1 FXYZ"]==-6
+            and [r["rank"] for r in y]==[2,3,4]
+            and all(r["ratio"]==r["rank"]**2+6 for r in y)
+            and sum(r["ordered_entries"] for r in y)==54802, "Colour completeness")
+    require(sum(v["ward_triples"] for v in j)==130884 and len(j)==9
+            and [r["order"] for r in q]==list(range(1,7))
+            and sum(r["undifferentiated"] for r in q)==5643
+            and sum(r["translated"] for r in q)==13500
+            and sum(r["translated_nonzero"] for r in q)==3072, "Absolute Ward recursion")
+    for v,r in zip((x for x in j if x["m"]==0),q):
+        require(v["ordered_pairs"]==r["undifferentiated"]
+                and v["ordered_nonzero"]==r["undifferentiated_nonzero"],
+                "Derivative-free agreement")
+    return [base.parent/"annular-ward/README.md"]+[base/s for s in (
+        "README.md","check.py","checks.json","ward.md","reconstruct.py","reconstruct.json")]+[
+        REV/("2026-12-13-annular-"+s+e) for s in ("handle","jets") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2104,9 +2136,10 @@ def assessment():
     evidence += verify_streamed_periods()
     evidence += verify_third_paper()
     evidence += verify_half_plane_five()
+    evidence += verify_handle()
     increments = {"B1": Fraction(1,4), "A1": Fraction(11,32), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(5,16),
-                  "B5": Fraction(11,32), "B6": Fraction(23,32), "C4": Fraction(1), "A4": Fraction(15,64), "D3": Fraction(1,4)}
+                  "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(15,64), "D3": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
