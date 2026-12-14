@@ -623,3 +623,31 @@ places $10^{28}$ times this answer strictly between $149259098759465452$ and
 $149259098759465453$. Replace 392 by 334 in the driver commands and include
 `--placement 0` in each invocation of `streamed.py`.
 Compare the resulting archive with [334.json](334.json).
+
+## Graph 336
+
+Use placement zero in [336](336.json) with anchors $0,5,7$,
+spectator $3$ and linked pair $4,6$. Among the
+275,931 input monomials, 310 attain the minimum paired sum
+$-2$, including 56 with both powers negative. The 18 spectator classes require
+136,724 fixed-level systems. At link power one, 54,351
+residual coordinates remain before the cascade. The subsequent
+counts are 54 after single reduction, 3 after pooled reduction, 0 after promoted reduction.
+The 10,436,154 terminal contributions split into 6,827,490 triangle products, 3,528,629 path terms, 63,770 ordinary two-point terms, 14,522 second moments, 1,743 fourth moments.
+The 2,321,198 collected path coefficients give 28,725 plane rows,
+which combine with 17,397 product rows with vanishing diagonal.
+
+Adding the direct products gives the
+[unit-frame](../README.md#current-and-orientation-conventions) value
+$$
+-\frac{3848618188142305729}{24191017456435200000}
++\frac{1151384111363870113}{821299975372800000}\zeta(3)
++\frac{2063773687}{6337191168000}\zeta(3)^2
++\frac{5409859214833}{4345502515200}\zeta(5)
+-\frac{509862671}{182476800}\zeta(7).
+$$
+The [independent calculation](../../../../notes/reviews/2026-12-13-wagner-stream.md)
+places $10^{28}$ times this answer strictly between $109195044877219712$ and
+$109195044877219713$. Replace 392 by 336 in the driver commands and include
+`--placement 0` in each invocation of `streamed.py`.
+Compare the resulting archive with [336.json](336.json).
