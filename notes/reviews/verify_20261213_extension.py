@@ -2043,12 +2043,13 @@ def verify_streamed_periods():
             (370,103604,973437,5027305,2534800792856620),
             (334,107983,1358516,5328927,149259098759465452),
             (336,275931,2321198,10436154,109195044877219712),
+            (378,112279,1426058,7438368,104632315453731843),
             (398,1320555,3796848,15735947,419700482742340967),):
         files.extend((base/f"{index}.json",REV/f"2026-12-13-wagner-stream-{index}.json"))
         p=read(files[-2])
         q,=read(files[-1])["rows"]
         v,t=q["source"],q["terminal"]
-        require(q["index"]==p["index"]==index and v["calls"]==({368:500,383:1000,336:2500,334:2500,370:2500,375:2500,330:2500,335:2500,400:500,322:2500,357:500}.get(index,1250))
+        require(q["index"]==p["index"]==index and v["calls"]==({368:500,383:1000,378:1000,336:2500,334:2500,370:2500,375:2500,330:2500,335:2500,400:500,322:2500,357:500}.get(index,1250))
                 and v["minimum"]>0
                 and v["digest"]==p["scalar_sha256"] and p["scalar_terms"]==v["terms"]==n
                 and t["triple_margin"]>0 and t["least_paired_sum"]>=-2

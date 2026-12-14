@@ -12,6 +12,7 @@
 [Receipt for 368](2026-12-13-wagner-stream-368.json) ·
 [Receipt for 370](2026-12-13-wagner-stream-370.json) ·
 [Receipt for 375](2026-12-13-wagner-stream-375.json) ·
+[Receipt for 378](2026-12-13-wagner-stream-378.json) ·
 [Receipt for 383](2026-12-13-wagner-stream-383.json) ·
 [Receipt for 392](2026-12-13-wagner-stream-392.json) ·
 [Receipt for 396](2026-12-13-wagner-stream-396.json) ·
@@ -134,6 +135,7 @@ the signed bare period by $10^{28}$ using the
 | [368](2026-12-13-wagner-stream-368.json) | 168,188 | 3,672,700 | 813,029 | 16,799 | 37,422 | −163805863010076216 |
 | [370](2026-12-13-wagner-stream-370.json) | 103,604 | 5,027,305 | 973,437 | 17,505 | 22,984 | 2534800792856620 |
 | [375](2026-12-13-wagner-stream-375.json) | 480,257 | 10,801,254 | 2,587,449 | 16,795 | 30,325 | 31076684424002291 |
+| [378](2026-12-13-wagner-stream-378.json) | 112,279 | 7,438,368 | 1,426,058 | 16,225 | 35,280 | 104632315453731843 |
 | [383](2026-12-13-wagner-stream-383.json) | 77,561 | 2,731,075 | 660,404 | 16,640 | 32,463 | −72348333381906084 |
 | [392](2026-12-13-wagner-stream-392.json) | 1,760,889 | 34,227,726 | 9,504,807 | 17,559 | 28,885 | −110140158454598979 |
 | [396](2026-12-13-wagner-stream-396.json) | 1,817,415 | 16,561,977 | 4,477,872 | 16,857 | 38,115 | 61359042216329315 |
@@ -243,6 +245,17 @@ Independent real Euler integration cancels the orders $-4$ through
 $-1$ on the products and $-5$ through $-1$ on the paths. Their
 finite orders and the direct products sum to the
 [reported value](../../explore/circuit-general/bulk3-angular/wagner/375.json)
+in all five channels.
+
+For 378 the two charts pass at 1,000 original determinant evaluations.
+The 28 spectator classes have minimum strict-cut margin one,
+as do the terminal records. All 1,426,058 path coefficients agree.
+The ordinary two-point terms and signed-axis moment calculations
+give 815 grouped products on 190 distinct scalar factors.
+Independent real Euler integration cancels the orders $-4$ through
+$-1$ on the products and $-5$ through $-1$ on the paths. Their
+finite orders and the direct products sum to the
+[reported value](../../explore/circuit-general/bulk3-angular/wagner/378.json)
 in all five channels.
 
 For 383 placement one, the two charts require 1,000 original

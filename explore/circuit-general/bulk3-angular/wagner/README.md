@@ -75,6 +75,8 @@ also checks the original determinant on two inverse charts.
 
 [Graph 336](double.md#graph-336) has an [independent terminal and Euler check](../../../../notes/reviews/2026-12-13-wagner-stream-336.json).
 
+[Graph 378](double.md#graph-378) has an [independent terminal and Euler check](../../../../notes/reviews/2026-12-13-wagner-stream-378.json).
+
 Start with the [signed current minor and resistance changes](../README.md).
 Suppress the four marked vertices, replace the two unmarked stars
 at 0 and 4 by private triangles, and merge the parallel pair.
