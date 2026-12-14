@@ -2347,6 +2347,20 @@ def verify_bipartite():
             for ext in (".md",".py",".json")]+[REV/"2026-12-13-bipartite-k6.md"]
 
 
+def verify_signed_spoke():
+    base=ROOT/"explore/five-d-cs-costello/order-six/bipartite"
+    a=read(base/"signed_spoke.json")
+    b=read(REV/"2026-12-13-signed-spoke.json")
+    require(a["labelled"]==386304 and a["orbits"]==sum(a["angular_edge"].values())==25706
+            and a["signed_orbits"]==sum(v for k,v in a["angular_edge"].items() if int(k)<0)==869
+            and a["checked_signed_orbits"]==826 and a["additional_equations"]==42771
+            and a["signed_equations"]==1290 and Fraction(a["determinant"]) and
+            a["floor_minimum_1e30"]==500331949082978623662 and
+            b["count"]==sum(len(r) for r in b["pairs"].values())==35,"Two vacant spokes")
+    return [base/("signed_spoke"+ext) for ext in (".md",".py",".json")]+[
+        REV/("2026-12-13-signed-spoke"+ext) for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2422,6 +2436,7 @@ def assessment():
     evidence += verify_rational_poles()
     evidence += verify_first_level()
     evidence += verify_bipartite()
+    evidence += verify_signed_spoke()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(31,128), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}

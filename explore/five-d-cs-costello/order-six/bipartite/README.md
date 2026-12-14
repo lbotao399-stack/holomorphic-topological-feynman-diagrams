@@ -291,6 +291,8 @@ minors in the receipt give the respective reverse inclusions.
 Only the three-generator span is asserted to have dimension three,
 using transcendence of $\pi$.
 
+The separate [two-vacancy theorem](signed_spoke.md) removes the odd lower cutoff for missing spokes 04 and 15. Its 25,706 orbits include all 869 with a negative angular edge. A [second calculation](../../../../notes/reviews/2026-12-13-signed-spoke.md) treats the finite parts at the new poles.
+
 ## Signs and replay
 
 The [assembly](assemble.py) tests all the diagonal and interior
