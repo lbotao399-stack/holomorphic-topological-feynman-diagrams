@@ -8,7 +8,10 @@ series converges geometrically. We also prove absolute summability
 after integrating the positions, with an explicit tail independent
 of any separation assumption. The [sharper tail estimate](laplace_tail.md)
 uses only linear systems and gains the full exponent $5/2$ without a
-polynomial loss. The sign at order six remains open.
+polynomial loss. The [height-coordinate transform](height_degree.md)
+evaluates the signed Laplace integral on all the cones at once
+and the Gaussian response differentiated in every label.
+The sign at order six remains open.
 
 ## Formula
 
