@@ -6009,6 +6009,20 @@ def verify_three_end_squares():
        p/(n+e) for p,n in ((b,"inert"),(REV,v+"end"),(REV,v+"inert")) for e in (".md",".py",".json")]
 
 
+def verify_slope6():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"angular_affine.json")
+    r=[x[k] for k in ("elementary","inside_3","inside_4_or_5")]
+    require([a["ratio_10000"] for a in r]==[[1756,2327],[1693,3218],[1650,3311]]
+            and [sum(a[k] for a in r+[r[-1]]) for k in ("lower_1of12","upper_207of200")]
+            ==x["corrections_per_copy"]==[4591778,-31554901],"Affine moment comparison")
+    p=read(b/"area_powers.json")
+    require(p["tilt_tests"]==1440 and p["chain4"]==["8/49","4/7"]
+            and p["insertion"]==[59366520,254062697] and p["offset"]==[-114438411,-113627176]
+            and p["D6_minus_T6"]==[-1025414,3841991],"Chain envelopes and correlated sum")
+    return [b/(n+e) for n in ("angular_affine","area_powers") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6284,6 +6298,7 @@ def assessment():
     evidence += verify_sphere6()
     evidence += verify_first_scalar()
     evidence += verify_three_end_squares()
+    evidence += verify_slope6()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(47,128), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

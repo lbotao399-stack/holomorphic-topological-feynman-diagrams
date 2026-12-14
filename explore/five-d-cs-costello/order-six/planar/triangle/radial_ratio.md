@@ -16,6 +16,10 @@ $$
 In particular $-1/755<k_6^{\rm top}<1/912$. The term $D_6(1)$
 still has to be integrated to determine this coefficient.
 
+The [affine area estimates](angular_affine.md) and
+[all-power chain inequalities](area_powers.md) sharpen the first
+interval to $(59366520,254062697)$ in the same units.
+
 ## A radial comparison on four changing marks
 
 For each individual mark on [22, 37, 49](terminal_edge.md)
