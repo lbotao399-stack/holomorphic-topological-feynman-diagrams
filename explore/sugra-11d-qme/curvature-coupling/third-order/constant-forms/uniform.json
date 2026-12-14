@@ -1,0 +1,82 @@
+{
+  "checks": {
+    "positive_fiber": 99792,
+    "alternating": 3002,
+    "axis": 16896,
+    "exterior": 4
+  },
+  "exterior": [
+    {
+      "degree": 0,
+      "weight_zero": 1,
+      "rank": 0,
+      "invariants": 1
+    },
+    {
+      "degree": 1,
+      "weight_zero": 1,
+      "rank": 1,
+      "invariants": 0
+    },
+    {
+      "degree": 2,
+      "weight_zero": 2,
+      "rank": 2,
+      "invariants": 0
+    },
+    {
+      "degree": 3,
+      "weight_zero": 2,
+      "rank": 2,
+      "invariants": 0
+    },
+    {
+      "degree": 4,
+      "weight_zero": 1,
+      "rank": 1,
+      "invariants": 0
+    },
+    {
+      "degree": 5,
+      "weight_zero": 1,
+      "rank": 0,
+      "invariants": 1
+    }
+  ],
+  "candidates": [
+    [
+      7,
+      3,
+      2,
+      9,
+      20
+    ],
+    [
+      7,
+      8,
+      7,
+      14,
+      40
+    ]
+  ],
+  "alternants": [
+    {
+      "n": 9,
+      "degree": 20,
+      "last": [
+        -36,
+        -8772
+      ],
+      "determinant": "-304598238936496777873556766720000"
+    },
+    {
+      "n": 14,
+      "degree": 40,
+      "last": [
+        -91,
+        -1002001
+      ],
+      "determinant": "-131561855530845062558864782180044158932876118100583536128471942810799439872000000000000000000000"
+    }
+  ]
+}

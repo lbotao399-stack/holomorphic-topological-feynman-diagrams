@@ -2538,6 +2538,19 @@ def verify_current195():
             + [REV/("2026-12-13-current195"+e) for e in (".md",".py",".json")])
 
 
+def verify_uniform_lifts():
+    b = ROOT/"explore/sugra-11d-qme/curvature-coupling/third-order/constant-forms"
+    x = read(b/"uniform.json")
+    require(x["candidates"] == [[7,3,2,9,20],[7,8,7,14,40]] and
+            [row["invariants"] for row in x["exterior"]] == [1,0,0,0,0,1]
+            and all(int(row["determinant"]) for row in x["alternants"])
+            and [row["degree"] for row in x["alternants"]] == [20,40]
+            and x["checks"] == {"positive_fiber":99792,"alternating":3002,
+                               "axis":16896,"exterior":4}, "Uniform lift weights")
+    return [b/n for n in ("tate.md","uniform.md","uniform.py","uniform.json")] + [
+            REV/"2026-12-13-constant-tate.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2621,6 +2634,7 @@ def assessment():
     evidence += verify_triangle_recursion()
     evidence += verify_simultaneous()
     evidence += verify_current195()
+    evidence += verify_uniform_lifts()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
