@@ -73,6 +73,12 @@ in the holomorphic cubic cancel the entire remaining four-vector
 defect. This uses the single-chart first correction pulled back
 to the other chart and works with moving scalars at both divisors.
 
+[Nonlinear interpolation](symmetric.md) restores inversion
+symmetry while retaining these local limits. At degree one
+the first [cycle with both types of propagator](mixed_pair.md)
+has a nonzero ordered two-point contact and a regular local
+primitive. Other degree-one graphs also enter that equation.
+
 ## Space, charges and domain
 
 Let

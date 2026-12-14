@@ -6376,6 +6376,19 @@ def verify_pressure():
     return [b/(n+e) for n in ("pressure","pressure2117") for e in (".md",".py",".json")]
 
 
+def verify_switches():
+    b=ROOT/"explore/twistor-type-i/twistor/heat"
+    m=read(b/"mixed_pair.json")
+    s=read(b/"symmetric.json")
+    require(s["trace"]==[3,10,30] and s["JD"]["nonzero"]==5 and s["DD"]["nonzero"]==15,
+            "Nonlinear interpolation restoring chart symmetry in topology degree zero")
+    require(m["trace"]==dict(tests=135,nonzero=2,scaled="1/6")
+            and m["residue"]==dict(tests=243,nonzero=30) and m["primitive"]["linear_terms"]==30
+            and m["primitive"]["physical"]==["0","0","-1/72","0","0","1/72","0","0","0"],
+            "Mixed open and closed cycle at degree one and the two-switch Ward tensor")
+    return [b/(n+e) for n in ("mixed_pair","symmetric") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6673,6 +6686,7 @@ def assessment():
     evidence += verify_second_sphere()
     evidence += verify_rankcube()
     evidence += verify_pressure()
+    evidence += verify_switches()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
                   "B5": Fraction(191,512), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
