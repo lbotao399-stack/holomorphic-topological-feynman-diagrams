@@ -3166,6 +3166,31 @@ def verify_current190():
             REV/("2026-12-13-current190"+e) for e in (".md",".py",".json")]
 
 
+def verify_rank_six_shift():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    k,s,u=read(b/"known.json"),read(b/"shift.json"),read(b/"rank.json")
+    v,r=read(REV/"2026-12-13-cartan-shift.json"),read(REV/"2026-12-13-cartan-rank.json")
+    z=v["optimizer"]
+    require(s["removed"]==v["known"]==k["graphs"]==188 and
+            v["centered"]==54144 and v["scalar_probes"]==4324 and
+            k["determinant"]==-49152 and k["coefficient_checks"]==184240 and
+            k["mixed"]["reference"]==v["digest"] and k["mixed"]["independent"]==[5,5,6] and
+            [k["pure_rank"],k["formal_rank"]]==[67,73] and
+            [v["integrated_rank"][i]["det"] for i in ("real","rational")]==[627088192,370157707],
+            "Independent all-input reconstruction for the 188 integrated six-loop rows")
+    h=s["ranks"]["shifted"]
+    require(s["graphs"]==1293==1303-len(s["dropped"]) and
+            h["total"]==z["cost"]==2490 and h["histogram"]=={"1":127,"2":1135,"3":31} and
+            h["support"]==[1293,1293,38] and z["intersections"]==s["proof"]["intersections"]==177 and
+            z["retained"]==s["proof"]["surviving"]==1 and z["savings"]==s["proof"]["score"]==[117,17]
+            and s["floors_10_14"]==[-80969708182,-40061454448,-11380312933],
+            "Sharp trivalent shifts and finite signs")
+    require(len(r["spectra"])==7 and len(r["checks"])==7 and
+            sorted(u["common_s"])==sorted(r["checks"]["common"]), "Bare Cartan inertia")
+    return ([b/(n+e) for n in ("known","shift","rank") for e in (".py",".json",".md")] +
+            [REV/("2026-12-13-cartan-"+n+e) for n in ("shift","rank") for e in (".py",".json",".md")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3280,6 +3305,7 @@ def assessment():
     evidence += verify_rank_six_tables()
     evidence += verify_cycle_paper()
     evidence += verify_current190()
+    evidence += verify_rank_six_shift()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

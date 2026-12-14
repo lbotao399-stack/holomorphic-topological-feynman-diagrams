@@ -318,3 +318,17 @@ full four-loop contribution from the six-loop sum for all external
 traceless matrices. [Independent reconstruction](../../../../notes/reviews/2026-12-13-cartan-resolve.md)
 also determines which sets of matrix sizes suffice.
 The three unknown sixth-order coefficients remain in the six-loop term.
+
+## Removing known integrals
+
+The [optimal shifts](shift.md) leave 2,490 directions on 1,293 graphs.
+The [independent computation](../../../../notes/reviews/2026-12-13-cartan-shift.md)
+checks optimality within the specified class, the solved part and the
+remainder. All [188 solved tensors](known.md) together already span
+the 23-dimensional real space. The rational ranks include explicit
+conditions on the two extra period classes.
+
+For commuting colors the bare six-loop sum has [definite signs on
+identical inputs](rank.md). The [chamber analysis](../../../../notes/reviews/2026-12-13-cartan-rank.md)
+classifies the other eigenspaces, including the transition at size
+seven. None of these commuting tests determines a missing cubic.
