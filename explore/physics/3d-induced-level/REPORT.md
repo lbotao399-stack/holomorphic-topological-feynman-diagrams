@@ -15,6 +15,13 @@ single comparison criterion at each of spins six, seven and eight.
 The [second polynomial elimination](../../../notes/reviews/2026-12-13-level-six.md)
 tests the spin-six zero-level theory on all its exceptional strata.
 
+The [exceptional ranks](special_fourth.md) now determine the
+graded discrepancy exactly. For real nonzero charges of unequal
+magnitude, the [three-ghost theorem](pure_ghost.md) gives a nonzero
+relative fourth differential at every integer spin from six onward.
+See the independent [filtered calculation](../../../notes/reviews/2026-12-13-special-fourth.md)
+and [all-spin identity](../../../notes/reviews/2026-12-13-pure-ghost.md).
+
 ## 1. Setup [drv]
 
 Absolute gauge-neutral complex, fixed $J_w=4J$, flavour $f$, $r=\tfrac12$, $W=0$; $a=N_B+N_\psi$, $Q_n$ lowers $a$ by $n$ ⇒ $d_{2m}:E^{R,a}\to E^{R+1,a-2m}$.

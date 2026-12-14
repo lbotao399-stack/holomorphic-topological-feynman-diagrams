@@ -1,0 +1,24 @@
+{
+  "intercept": {
+    "centered_J_powers": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19
+    ],
+    "mixed_quartic": "a**3*u*v*(u - v)*(u + v)*(a*u + u*x + v*x - 2*w)/2",
+    "fan_inversions": 7
+  },
+  "moments": {
+    "maximum_power": 128,
+    "fan_coefficients": 8514,
+    "cycle_moments": 129,
+    "sha256": "21d26786630f971cdc181a12cddcd196f4a36c8c7e73808924896a01c7b728a0"
+  }
+}

@@ -19,6 +19,10 @@ fourth-order input. An independent elimination proves the remaining
 claims, in particular the specializations where those generic rank
 bounds do not apply.
 
+The subsequent [fourth and sixth computations](special_fourth.md)
+give the exact discrepancy at every exceptional ratio. In the table
+below the upper endpoint is attained in each case.
+
 ## Relative dimensions
 
 For $z\ne0$ write $(a,b)$ for $3x+ax^2+bx^3$. The last column

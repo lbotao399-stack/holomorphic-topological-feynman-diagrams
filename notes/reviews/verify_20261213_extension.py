@@ -2780,6 +2780,32 @@ def verify_sign_chambers():
     return [b/("chambers"+e) for e in (".md",".py",".json")]
 
 
+def verify_special_fourth():
+    b = ROOT/"explore/physics/3d-induced-level"
+    s = read(b/"special_fourth.json")
+    r = read(REV/"2026-12-13-special-fourth.json")
+    a = read(b/"pure_ghost.json")
+    v = read(REV/"2026-12-13-pure-ghost.json")["moments"]
+    require(s["spin6_check"] == [89,2,0] and [m["nilpotency"] for m in s["spins"]]
+            == [m["nilpotency"] for m in r] == [[290,7,0],[806,16,6]],
+            "Nilpotency on the relevant fourth and sixth inputs")
+    for m,n,expected in zip(s["spins"],r,([4,3,3,1],[6,6,3,1])):
+        table = {x["factor"]:x for x in m["results"]}
+        require(m["J"] == n["spin"] and len(table) == 5 and table["-2,1"]["defect"] == 0 and
+                [table[f]["defect"] for f in ("-1,1","1,1","1,0,1","1,-1,1")] == expected and
+                all(x["Einf"] == n["fields"][f]["Einf"] and
+                    x["defect"] == n["fields"][f]["defect"] and
+                    x["d4"] == {"4":int(f=="-2,1"),"5":0,"6":0} and x["d6"] == 0
+                    for f,x in table.items()),
+                "Exceptional abelian level discrepancies")
+    require(len(a["moments"]) == 17 and len(a["cancellations"]) == 12
+            and v["maximum_power"] == 128 and v["fan_coefficients"] == 8514
+            and v["cycle_moments"] == 129, "All-spin ghost comparison")
+    return ([b/(name+e) for name in ("special_fourth","pure_ghost") for e in (".md",".py",".json")]
+            + [REV/("2026-12-13-"+name+e) for name in ("special-fourth","pure-ghost")
+               for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2876,6 +2902,7 @@ def assessment():
     evidence += verify_shears()
     evidence += verify_level_eight()
     evidence += verify_sign_chambers()
+    evidence += verify_special_fourth()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
