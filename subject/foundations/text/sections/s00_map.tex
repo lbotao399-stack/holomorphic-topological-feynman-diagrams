@@ -1,0 +1,17 @@
+\begin{figure}[h]
+\centering\small
+\begin{tikzpicture}[node distance=7mm and 6mm, box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,minimum width=24mm}, ar/.style={-{Stealth[length=2mm]}}]
+\node[box] (ax) {\S\ref{sec:axioms} axioms\\ \S\ref{sec:definitions} $\Omega_\Gamma$, $\mathcal K_\Gamma$};
+\node[box,right=of ax] (cnt) {\S3 counting\\ $|I|=Dn+1$};
+\node[box,right=of cnt] (rep) {\S\ref{sec:representation} UV limit \eqref{eq:uv}\\ fixed vertices \eqref{eq:fixed}};
+\node[box,below=of ax] (loc) {\S6 locality\\ elimination, dressed edge};
+\node[box,right=of loc] (mov) {\S7 moves\\ chain, duality \eqref{eq:duality}};
+\node[box,right=of mov] (van) {\S5 vanishing\\ $\rho_n\wedge\rho_n=0$, dipole};
+\node[box,below=of loc] (per) {\S\ref{sec:periods} periods\\ shift, SP \eqref{eq:sp}, wheels};
+\node[box,right=of per] (q) {\S9 quantization\\ $\mathbf Q^2=0$, selection};
+\node[box,right=of q] (res) {\S\ref{sec:results} results\\ checks, exercises};
+\draw[ar] (ax)--(cnt); \draw[ar] (cnt)--(rep); \draw[ar] (ax)--(loc); \draw[ar] (loc)--(mov);
+\draw[ar] (rep)--(van); \draw[ar] (mov)--(per); \draw[ar] (loc)--(per); \draw[ar] (van)--(q); \draw[ar] (per)--(q); \draw[ar] (q)--(res);
+\end{tikzpicture}
+\caption{Dependencies of the sections; equation numbers name the main results.}
+\end{figure}
