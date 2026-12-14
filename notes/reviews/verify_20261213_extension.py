@@ -6121,6 +6121,25 @@ def verify_units_146_151():
         a/(n+e) for a,n in ((b,"direct_means"),(b,"dipole_words"),(REV,"2026-12-13-z5-extension")) for e in (".md",".py",".json")]
 
 
+def verify_gauge_ward():
+    b=ROOT/"explore/twistor-type-i/twistor/heat"
+    x=read(b/"polygons_uv.json")
+    y=read(b/"gauge_ward.json")
+    z=read(REV/"2026-12-14-box-heat.json")
+    require(x["frame"]==12 and x["exterior"]==[60,120,486,27]
+            and x["box"]==dict(scaled_real="-1/24",scaled_top="-1/192")
+            and x["density"]==dict(first_r2="-1/288",leading="1/48",second_r0="-1/72")
+            and y["paths"]==[4,6,14,36,94,246,644,1686]
+            and y["counts"]["cases"]==71 and y["weights"]["distributions"]==20475
+            and y["triangle"]["dimensions"]==[756,63,12,1,0]
+            and [z[t] for t in ("graded_entries","exterior_entries","marks","shifted_contractions",
+                 "contributing_assignments","quartic_terms","open","closed","sum")]
+                ==[576,108,96,6976,1600,406,"3/2","-3/2","0"],
+            "Curved degree-zero master equation in the full gauge and scalar sector")
+    return [b/"edges_uv.md",b/"marked_uv.md"]+[
+        a/(n+e) for a,n in ((b,"polygons_uv"),(b,"gauge_ward"),(REV,"2026-12-14-box-heat")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6403,6 +6422,7 @@ def assessment():
     evidence += verify_ward_heat()
     evidence += verify_curve_h()
     evidence += verify_units_146_151()
+    evidence += verify_gauge_ward()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

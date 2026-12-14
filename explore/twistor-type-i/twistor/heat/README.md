@@ -40,6 +40,13 @@ The [radial propagator](radial.md) gives a [two-cutoff limit](radial_uv.md).
 The [quadratic Ward identity](ward_pair.md) then determines a
 choice of data at infinity with a local limit in that sector.
 
+For [all gauge and scalar inputs](gauge_ward.md), the complete
+topology degree-zero action has a local initial value. Its proof
+uses the [edge cancellation](edges_uv.md), the [loop estimates](polygons_uv.md)
+and [cycles with one heat mark](marked_uv.md). The positive-length
+action can be chosen to have this limit in addition to both
+negative-degree limits.
+
 ## Space, charges and domain
 
 Let
