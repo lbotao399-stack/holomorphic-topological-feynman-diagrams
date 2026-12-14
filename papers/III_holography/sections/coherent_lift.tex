@@ -1,0 +1,74 @@
+\subsection{All ten columns at level 36}
+\label{sec:coherent-lift}
+
+At eighteen auxiliary flavours one can expand the whole lift by a
+single substitution on the seven derivative-free letters. The
+calculation uses the centred trace representative $\widetilde{\cO}_1$
+of Section~\ref{sec:stable}, including all $633$ trace products.
+
+\begin{theorem}[The prescribed level-36 seed]\st{P+C}
+\label{thm:coherent-lift}
+At $N=2$, $k=18$ the following construction gives regular one-sided
+chains $C_j$ of length $9+j$ with $j$ antifields. They satisfy
+\[
+ C_0=(\det m)^2\widetilde{\cO}_1,\quad
+ \Delta C_0=0,\quad
+ \Delta C_{j+1}=-Q_0 C_j\quad(0\le j<9),\quad Q_0 C_9=0 .
+\]
+Consequently $(18!\,19!)^{-1}\sum_{j=0}^9 C_j$ is a cycle with
+Berezin integral exactly $\cO_1$.
+\end{theorem}
+\begin{proof}
+Work first with formal links $x,y,h$ and the odd derivation
+$d h=x+y$, zero on the other generators. Write $Q_x$ for $Q_0$
+inserting $x$ in a split. For a link $a$ define
+$U_i(a)=\phi^j a\phi^k-\phi^k a\phi^j$ with $(i,j,k)$ cyclic.
+Substitute the following expressions, with $\phi^i$ unchanged,
+\begin{equation}\label{eq:coherent-fields}
+ B(\beta_i)=\beta_i-U_i(h),\qquad
+ B(f)=f+\sum_i\bigl(\beta_i h\phi^i+\phi^i h\beta_i
+                                  -\phi^i hU_i(h)\bigr).
+\end{equation}
+If $Q_x a=\sum s\,b x c$ on a letter, the odd product rule gives
+\[
+ (Q_x+d)B(a)=-\sum s\,B(b)y B(c).
+\]
+Replace every original link, including each closing link, by $-y$.
+The remaining variation is therefore the original boundary residual
+on the substituted letters with ten links $-y$.
+
+Convert to the actual polarized complex by multiplying the wiring
+on the right by
+\[
+ F_{Y,A}=G^+_Y(2)\,G^-_A(18)^{-1},
+\]
+where $Y$ is the set of inverse rows and $A$ the set of inverse and
+antifield rows. Restore the determinant vacuum. The two endpoint
+identities in Section~\Sref{supp:coherent-lift} take $d$ to $\Delta$.
+The positive factor kills the residual. Indeed, factoring the
+comparison matrix $y$ through two dimensions makes the substituted
+letters ordinary rank-two matrices over a supercommutative ring,
+so the $7{,}222$-term identity applies. This uses the Gram kernel
+on the inverse rows alone. Grouping by two colours makes the
+conversion polynomial.
+
+To recover the original zero column, order the nine source rows.
+On each seed wiring convert the sum of consecutive marks
+$\sum_{r=0}^8(-y)^r h x^{8-r}$ with its original coefficient,
+placing $h$ before the physical exterior markers. Call the sum of
+the converted terms $H$. Its endpoint replaces $(-y)^9$ by $x^9$
+by telescoping. Add $(\Delta+Q_0)H$ to the intermediate cycle.
+Only columns zero and one change. In the last column
+all eighteen physical letters are scalars $\phi^i$, so its physical
+differential vanishes.
+The integral kills all positive columns and on column zero gives
+$Z_{18}(2)=18!\,19!$ times the seed.
+\end{proof}
+
+The \ghkey{coherent-lift}{coefficient archive} retains every
+ordered summand in factored form. It uses $15{,}211{,}619$ signed
+word records, $263{,}433$ permutation weights and a separate
+$118{,}044$-record correction. Equal final diagrams can recur.
+This is a tree-level expansion at $k=18$. The smaller-flavour
+existence result and the partial $k=3$ calculation concern different
+representatives.

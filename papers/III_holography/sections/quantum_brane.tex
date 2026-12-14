@@ -1,0 +1,99 @@
+\subsection{Quantum integration of the relative brane complex}
+\label{sec:quantum-brane}
+
+The bare ghost matters even on an invariant meson. Use the absolute
+rooted operation of \cite{LiLiuChang2026} before imposing constant
+gauge invariance. Write $c_\circ=c_\circ^A t_A$ for the constant
+coefficient of $C$, including the factor $\ii g$. Let $L_A$ act
+by $[t_A,-]$ on all other letters and let $q_{\rm ph}$ be the part
+of $\bQ$ neither containing nor differentiating $c_\circ$.
+All odd derivatives act from the left. The fan gives
+\begin{equation}\label{eq:qb-contact}
+ \bQ=(c_\circ^2)^A\partial_{c_\circ^A}+c_\circ^A L_A+q_{\rm ph}
+                   + F^A\partial_{c_\circ^A},
+ \qquad q_{\rm ph}^2=-F^A L_A,\qquad [q_{\rm ph},F^A]=0 .
+\end{equation}
+Indeed, consuming $c_\circ$ exhausts the common odd volume. All
+other spokes then consume top coefficients or their jets, and both
+outputs are differentiated ghosts. Hence the even $F^A$ start at
+positive order and commute pairwise. The absolute square vanishes
+by the one-insertion identity, since interaction-only trees give
+Jacobi and the odd delta functions around a cycle multiply to zero.
+The constant terms of the square on $v$ and $c_\circ^A v$, with $v$
+independent of $c_\circ$, give the last two identities.
+
+\begin{theorem}[Quantum brane map]\st{P+C}\label{thm:qb-map}
+For the odd endpoints $\psi,\bar\psi$ and even antifields $u,\bar u$,
+sum over flavours $r$ and contract colour indices. Put
+\begin{equation}\label{eq:qb-D}
+ \Delta=\sum_r(\partial_{\bar\psi_r}\partial_{u_r}
+               +\partial_{\bar u_r}\partial_{\psi_r}),\qquad
+ J_A=\sum_r(\bar u_r t_A\psi_r-\bar\psi_r t_A u_r),\qquad
+ D=q_{\rm ph}+\Delta+J_A F^A .
+\end{equation}
+Then $D$ is a differential on the original relative complex.
+Normalized Berezin integration intertwines $D$ with $q_{\rm ph}$
+on physical invariants. It is a quasi-isomorphism on every quantum
+charge of maximal letter number below $(k+1)(N+k+1)$.
+\end{theorem}
+\begin{proof}
+The two traces in $\Delta J_A$ cancel. The cross contractions in
+$[\Delta,J_A]$ act by $-t_A$ on columns and by $+t_A$ on the right
+of rows, giving $-L_A^{\rm aux}$. Hence
+$D^2=-F^A(L_A+L_A^{\rm aux})=0$ on joint invariants.
+The two parts of $J_A$ give opposite $\bar u_a t_Au_d$ under the
+empty $\bar u_a u_d$ action and contract within each even flavour
+group. Thus the correction descends. Setting the antifields to
+zero kills it, and Berezin integration by parts kills $\Delta$.
+
+Let $w_i$ count odd coordinates and $p_j$ holomorphic derivatives.
+Order $a$ lowers every $w_i$ by $a$ and raises every $p_j$ by $a$,
+including in the contact. Fixing all six sums $w_i+p_j$ defines a
+quantum charge. Filter by increasing $\sum_i w_i$. The graded
+comparison is classical and its cone acyclic by
+Theorem~\ref{conj:onset}. The filtration is finite, also over
+$\Q[\hbar]$ and $\Q[[\hbar]]$.
+\end{proof}
+
+\paragraph{Every negative auxiliary group.}
+Set $J(u)=I_{(N+u)\times u}$ in the $q$-row matrix model of
+Section~\ref{sec:general-flavour}. Write $\genfrac{[}{]}{0pt}{}{a}{b}_v$
+for the size enumerator of partitions in a $b$ by $a-b$ rectangle.
+As graded equivariant $\Q[X]$-modules,
+\begin{equation}\label{eq:qb-negative}
+ \bigoplus_{j>0}z^j H^{-j}(\Delta)
+  \cong\bigoplus_{u=k+1}^{q-N}
+      z^{k^2+2u-2}\genfrac{[}{]}{0pt}{}{u-2}{k-1}_{z^2}\,J(u).
+\end{equation}
+In fact the linear strand $s$ contributes $J(u)$, $u\ge s$, in
+degrees $2u-1+\sum_{i\in A}(2i-1)$ for
+$A\subseteq\{1,\ldots,u-1\}$ of size $s-1$
+\cite[Theorem~2.1]{RaicuWeyman2017}. The connecting maps cancel
+exactly the copies indexed by $1\in A$ against previous homology,
+after the initial cancellation of $J(1)$ into the vacuum. The
+splitting argument is in Section~\Sref{supp:quantum-brane}.
+Consecutive flavour numbers have opposite negative-row parity,
+so stabilization kills every negative auxiliary group.
+
+\paragraph{Rank two through level 24.}
+In each quantum charge choose $\min(p_1,p_2)=0$ by the opposite
+shifts above. Put $p=p_1+p_2$, $n=p+\sum_i w_i$.
+For both full and traceless matrices, at $2n+p\le24$ integration is
+onto quantum cocycles already at $k=1$. On cohomology it is an
+isomorphism for $606$ of the $1{,}995$ charges, precisely
+\[
+ n<8,\qquad
+ n=8\ \text{and}\ \bigl(p\ge5\ \text{or a permutation of }(6,0,0;2,0)\bigr),
+ \qquad n=9\ \text{and}\ p=6 ,
+\]
+with the two sorts of indices permuted separately.
+At $k\ge2$ all charges qualify since $n\le12<15$.
+The proof in Section~\Sref{supp:quantum-brane} separates lifting
+physical classes from detecting a surviving kernel.
+At level $24$ the physical dimensions are $35{,}076$ for $SU(2)$
+and $1{,}814{,}578$ for $U(2)$.
+
+The input is the absolute boundary fan. This fixes a quantization
+of the relative complex. An independent derivation of its contact
+from the bulk brane action and the normalized punctured-bulk
+comparison of the one-handle coefficient remain separate problems.

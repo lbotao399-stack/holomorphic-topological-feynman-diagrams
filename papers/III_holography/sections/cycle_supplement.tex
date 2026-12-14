@@ -1,0 +1,131 @@
+\section{The six-current and the two insertion sums}
+\label{supp:curv-cycle}
+
+\subsection{Existence in the potential theory}
+
+For Proposition~\ref{prop:curv-cancel} we recall the
+\ghkey{curv-second}{local primitive calculation}. Use the strict
+divergence-free vector $X$ and closed two-form $F=\partial\gamma$.
+At $g=1$ the differential on these fields is
+\begin{equation}
+ QX=-X\cdot\partial X+*(F\wedge F)/2,\qquad QF=-\mathcal L_X F .
+\end{equation}
+Here $*$ uses the holomorphic volume to identify four-forms with
+vectors. The exact one-form Ward identity makes the potential Euler
+derivative of $J$ divergence-free. Removing derivatives of the
+varied slot by parts leaves independent momenta on all remaining
+slots. Exact-shift invariance and the Koszul complex of each such
+momentum make these derivatives polynomials in field strengths.
+On strict fields the density correction contributes only gradients
+to the vector derivative, annihilated by the opposite divergence-free
+current. Thus the square defines a closed integrated field-strength
+cochain of degree eight.
+
+At potential count $w=1+2s$ the determinant exponent is $k=2+s$.
+The principal weight $10k-5w$ is fifteen. Resolving the five
+translations and retaining the invariant exterior powers (zero
+and five) gives absolute degree and weight $(8,15)$ and $(13,5)$.
+The five total momenta form a regular sequence at this arity.
+Indeed on independent polarized momenta, each vector symbol
+embeds by wedging with its momentum into a free module, and each
+closed form symbol embeds in a free potential slot. Resolving a
+factor by this embedding improves the vanishing range for the
+total-momentum Koszul cochains by at least one, capped at five.
+This follows from the long exact sequence since a free factor
+gives cohomology only in degree five.
+
+For the first summand use absolute potentials, filtering by potential
+count and then by scalar count $b$ after the shift
+$\beta'=\beta+X^a\gamma_a$. Distinguish a potential of independent
+momentum $p$. Filter by ordinary degree minus order in $p$.
+The preserving differential is multiplication by $-X_0^ip_i$
+from transport. Its Koszul cohomology retains all five translations
+and leaves the marked potential undifferentiated. The five
+translations leave $3-w-b$ vectors. The other potentials and
+remaining vectors give at
+most $2-b$ momenta. On a line annihilated by them the required
+pole after removing the translation product has order
+$(w+5)/2>w-b$ for $w=1,3$, exceeding the number of available
+covectors.
+
+For the second summand one needs absolute vanishing at weight five.
+Localize at the ten coordinates of the constant skew form.
+The first differential pairs translations with the five components of
+$*(F_0\wedge F_0)/2$. Off the origin the decomposable orbit reduces
+the transverse complex to the planar Hamiltonian calculation
+in \ghkey{curv-second}{the puncture comparison}.
+After the linear fields, the only invariant lists of Hamiltonian
+degrees are
+\[
+ (3,3),\quad (1,3,4),\quad (1,1,3,3,4),\quad(1,1,3,3,3,3).
+\]
+The two consecutive pairs have rank one by the binary Poisson
+bracket. For the row supported at the origin the invariant
+multiplicities in successive nonempty intervals of degrees
+$[-8,-7],[-5,-3],[-1,0]$ are $(1,1),(1,2,1),(1,1)$.
+The first map is transport of the constant form. The other three
+maps have rank one already on the replacement
+$\partial_i\partial_jX\mapsto*(\partial_i F\wedge\partial_j F)$.
+These ranks exhaust the row. Both calculations retain the linear
+fields by tensoring the relative page with their scalar cohomology.
+Thus the square vanishes in the required cohomology. Restore
+$g^{(w-1)/2}$ on each component and use Section~\ref{supp:density}
+to obtain a local solution of $Q_gK=-\{J,J\}/2$.
+
+\subsection{An explicit representative for the test}
+
+Only the terms with one potential in each functional can contribute
+to a mixed bracket with one surviving potential. For transverse
+waves $v_i=u_i\exp(p_i z)$ let $j$ be the current defined on four
+vectors by
+\begin{equation}
+ c(j)=\det(p_1,p_2,p_3,p_4,c)\det(p_i(u_k))_{1\le i,k\le4}
+\end{equation}
+at the sum momentum, for every covector $c$. Write $A\circ B$
+for the sum of insertions of $B$ into the first slot of $A$ over
+ordered unshuffles, with their permutation signs. Take an alternating
+six-current $P$ solving $dP=j\circ j$ and $\operatorname{div}P=0$.
+Here $d$ is the adjoint differential
+\begin{equation}
+ dP(v_0,\ldots,v_6)=
+ \sum_i(-1)^i[v_i,P(\widehat i)]
+ +\sum_{i<k}(-1)^{i+k}P([v_i,v_k],\widehat i,\widehat k).
+\end{equation}
+The hats omit slots and the bracket polarization is
+$p_k(u_i)u_k-p_i(u_k)u_i$.
+
+The \ghkey{curv-third}{rational certificate} alternates products
+of a determinant of five momenta, a determinant of four momenta
+and $c$, and six factors $p_{f(i)}(u_i)$ with $f(i)\ne i$.
+Keep at least two occurrences of every momentum and remove
+opposite-sign stabilizers. The $368$ columns give ranks
+$140,71$ for the two equations and $147$ jointly modulo $1229$.
+Solving the pivot system over the rationals gives $140$ nonzero
+coefficients with common denominator $520$. All $390+95$ tests
+then hold exactly. The test functionals have full rank on the
+two output spaces. Independently generated columns give minors
+of sizes $358$ and $74$ modulo $1229$, equal to the two invariant
+dimensions by the positive-jet character count. This promotes the
+tests to polynomial identities.
+
+At degree seven and exponent two the one-potential current
+complex has adjacent ranks $24+140=164$ and the scalar map has
+rank seven on seven columns. Thus the indicated component of any
+solution can be changed to the computed one by a boundary.
+Divergence-freeness ensures that the Hamiltonian fields preserve
+the strict restriction. If the vector action of $J$ is $\sigma j$
+with $\sigma=\pm1$, the current of $K$ is $-\sigma P$ there.
+The mixed bracket is therefore $-(P\circ j+j\circ P)$ with
+either canonical sign. Its evaluation is independent of the
+choice of primitive since the cycle kills boundaries.
+
+On the \ghkey{current-complex}{conserving three-plus-six cycle}
+the 60 weighted polarizations give $-128$ and $928/5$ for
+$P\circ j$ and $j\circ P$ respectively. Multiplying their negative
+sum by $-7\cdot3!\,6!\,2!=-60480$ gives $3{,}483{,}648$.
+The \ghkey{curv-phase}{physical conversion} yields the pairing in
+Proposition~\ref{prop:curv-cancel}. The alternative 77-term cycle
+tests the same direction. The
+\ghkey{curv-group}{weight-fifteen calculation} bounds the absolute
+degree-fifteen dimension between one and $36{,}774$. It leaves
+uniqueness open.

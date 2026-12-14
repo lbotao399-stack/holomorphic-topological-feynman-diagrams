@@ -1,0 +1,252 @@
+\section{Negative auxiliary groups and the quantum charge test}
+\label{supp:quantum-brane}
+
+We supply the remaining arguments for Section~\ref{sec:quantum-brane}.
+The differential in \eqref{eq:qb-D} acts on formal trace and meson
+words before imposing physical identities. To justify use of the
+absolute square, first give all slots and endpoints distinct labels.
+In colour dimension at least the number of index pairs, assign a
+different index to each pair of one matching. Only this matching
+gives that entry monomial. All identities between contractions
+therefore hold freely in sufficiently large dimension. Each
+coefficient is polynomial in the empty trace, so the identities
+specialize to $N$. Identifying repeated labels uses signed permutation
+invariants in characteristic zero. Impose the relative equations last.
+
+For stabilization write $m=\bar\psi\psi$ for the new empty meson.
+The discrepancy on adjoining $m^N$ is
+$m^N(\bar u t_A\psi-\bar\psi t_Au)F^A v$ on an old chain $v$.
+It is the new empty two-antifield action on
+$m^N\bar\psi t_A\psi F^A v$, since terms hitting $m$ have removed
+empty factors. Thus stabilization still commutes with the differential.
+The integration multiplier is $N!$ before normalization. Divide the
+original integral by $\prod_{r=0}^{k-1}(N+r)!/r!$ to give the determinant
+vacuum image one. The \ghkey{qb-source}{absolute contact calculation}
+also checks the positive-order signs on the original generators.
+
+\subsection{Splitting the connecting maps}
+
+Use the resolution and internal polynomial grading of
+Section~\ref{supp:general-flavour}. Denote its truncation through
+strand $s$ by $P_s$ and put $Y_s=P_s/P_{s-1}$. Use homological
+degree $j$ equal to minus auxiliary ghost number. The generator
+degree in strand $s$ is $j+Ns$. The linear-complex theorem
+\cite[Theorem~2.1]{RaicuWeyman2017} gives
+\[
+ H_{s^2+2h}(Y_s)=
+ \bigoplus_{a=0}^h J(s+a)^{\oplus P(a,s-1;h-a)},\qquad h\ge0 ,
+\]
+where $P(a,b;l)$ counts partitions of $l$ in an $a$ by $b$ rectangle.
+All other groups vanish. At $N=0$ use the exterior Cauchy decomposition
+of the entry Koszul complex. Removing one box cannot increase
+diagonal size. Its fixed diagonal-size terms are the same linear
+complexes by the multiplicity-free generators and the entry-ideal
+case of \cite[equation~(2.3), Theorem~3.1]{RaicuWeyman2017}.
+
+For $q>N$ choose an $(N+1)$-row minor $m$. On the full resolution
+multiplication by $m$ is nullhomotopic, by lifting the zero map on
+the quotient through free generators. Choose the lifts homogeneous
+of degree $N+1$. From strand $a$ to strand $b$ the homotopy matrix
+has degree $N(1+a-b)$, so it raises strand by at most one when
+$N>0$. For $N=0$ use exterior multiplication by the generator of
+the selected entry. Thus the image of the connecting map
+$\delta_j:H_j(Y_s)\to H_{j-1}(P_{s-1})$ contains
+$m H_{j-1}(P_{s-1})$.
+
+Induct on $s$. In positive target degree the preceding homologies
+are sums of ideals. A graded equivariant map $J(v)\to J(u)$ is zero
+for $v<u$ and a scalar inclusion otherwise. This follows from the
+irreducible generator in degree $L_v=v(N+v)$ and its multiplicity
+one. For each target index $u$ multiply any linear combination of
+copies of a generator by $m$. Its degree $L_u+N+1<L_{u+1}$
+excludes larger source indices. Smaller ones cannot map to this
+target, and multiplication is injective. Hence the scalar block at
+$u$ has full row rank. Selecting an invertible block for each $u$
+and eliminating triangularly splits the surjection. Its kernel is
+the direct sum of the unused copies. The only nonzero connecting map
+to degree zero is the initial inclusion $J(1)\to\Q[X]$.
+
+The long exact sequence therefore subtracts the previous positive
+homology shifted up by one. In the subset description of
+\eqref{eq:qb-negative} this adjoins $1$ to the previous subset,
+accounting for every cancellation. The remaining subsets choose
+$s-1$ distinct indices from $2,\ldots,u-1$. Summing their odd
+weights gives the stated Gaussian binomial. For $q\le N$ there are
+no negative rows. See \ghkey{qb-negative}{the graded module calculation}
+for multiplicities and exact checks.
+
+\subsection{Surjectivity on cycles through level 24}
+
+Use $N=2$. Central letters split off freely, since every spoke and
+output uses a commutator. Work first with the traceless letters.
+Products of the centred quadratic cycles and one exceptional
+length-seven class span classical cohomology in this range. We
+detail the finite criterion used for this statement.
+
+For fixed totals of odd and even coordinates each nonzero
+$SL_3\times SL_2$ subquotient has a weight balanced within each
+sort. Indeed if two entries differ by at least two, the corresponding
+lowering operator is injective there by the $\mathfrak{sl}_2$ weight
+strings. Repeat until the sum of squares is minimal. This reduces
+the spanning test to $61$ pairs of totals. At each weight and
+length $\ell$, let $d_\ell$ count singlets by colour weight zero
+minus colour weight one in the adjoint normalization. Form products
+of quadratic traces and at most one cubic trace, evaluate on entries
+and take independent columns. Split each letter using $Q_0C=C^2$,
+with the sign of all odd letters to its left. Let $b_\ell$ be the
+outgoing rank and $a_\ell$ the rank of the quadratic products on
+traceless diagonal entries. Then
+\[
+ a_\ell+b_{\ell-1}+b_\ell\le d_\ell ,
+\]
+since boundaries vanish on those entries. The
+\ghkey{qb-onto}{balanced and diagonal rank computation} reaches
+equality with lower bounds modulo $2147483647$ and the rational
+threshold ranks, except for the single threshold class of
+Proposition~\ref{prop:bdry}. In the neighbouring weight
+$(3,4,5;0,0)$ the two ranks at length seven give $28+68=96=d_7$.
+Every root operation thus kills the exception. Divide by this
+invariant line and apply the balanced-weight argument to the
+remaining quotient. The same calculation at each of the $2{,}978$
+individual weights checks the diagonal dimensions against the
+alternating colour count after restoring the exception.
+
+The free quadratic cycles are coefficients of
+$\tr((\partial_i C)(\partial_j C))$ for the five coordinates.
+Indeed the cyclic split relation on polarized letters of parities
+$a,b,d$ reads
+\[
+ F(AB,D')+(-1)^{a(b+d)}F(BD',A)
+          +(-1)^{d(a+b)}F(D'A,B)=0 .
+\]
+With graded antisymmetry this is Leibniz for $A\,\mathrm dB$
+modulo exact one-forms. Euler contraction in positive weight makes
+$\mathrm d$ injective from this quotient to two-forms, giving the
+stated generators by duality. Each of the two differentiated
+spoke kernels has at least two of the three odd differences left.
+Their product vanishes. Higher fans require three or more spokes,
+so the quadratic cycles are quantum closed.
+
+Use the marked product of \cite{LiLiuChang2026} on free traces,
+then multiply by the vacuum. Even with top letters the correction
+on this image vanishes by the empty-action identity above, taking
+the input to have no endpoints. The only additional generator requires
+the following correction in the meson space. Put $G_{ij}=(i\phi^j)$
+in the centred convention of Section~\ref{sec:threshold}, and for
+cyclic $(i,j,k)$ put $A_i=G_{ii}-G_{jj}$, $B_i=G_{ki}$,
+$E_i=G_{ik}$. Use the rational fan weights $(-2)^{n-1}$ at order
+$n$. With $m=M_0$ and $C_a$ from Theorem~\ref{thm:chain}, put
+\[
+ \begin{aligned}
+ R&=-2(E_1\star A_1+B_2\star B_3),\\
+ T&=2\tr(\partial_1 Z\,\partial_2\beta_1
+                     -\partial_2 Z\,\partial_1\beta_1),\\
+ \mathcal C&=\sum_{a=0}^3 C_a+\hbar(m^2T+K_2+K_3).
+ \end{aligned}
+\]
+The finite polynomial check in the one-flavour calculation linked
+from \ghkey{qb-source}{the quantum brane map} gives
+\[
+ [\hbar]R=Q_0 T,\qquad
+ \Delta K_2=-q_1 C_1,\qquad
+ Q_0 K_2+\Delta K_3+D_r U'=-q_1 C_2,\qquad
+ Q_0K_3=q_1 C_0=0 .
+\]
+Here $q_1=[\hbar]q_{\rm ph}$. The three coefficient lists for
+$K_2,K_3,U'$ in the common coefficient archive have $42,138,217$
+terms. The four residuals by antifield count vanish. In particular
+the second-antifield equality respectively has $60,505,427,347$
+terms before summing. The shifted weight is $(0,1,2;1,1)$,
+so no higher term remains. Hence $D\mathcal C=m^2R$.
+
+For these products no top letter occurs. Odd deltas force the
+interaction components between marks to be trees. Each tree has
+at least two spokes by the valence bound, each contributing at
+least one odd coordinate. Thus no top letter is produced. A bare
+ghost cannot be consumed, since its spoke exhausts the three odd
+coordinates and a direct contraction needs a top letter.
+A bare ghost cannot be produced either. At a bivalent interaction
+with zero injected momentum the two adjacent currents agree up to
+orientation. Their map sees the two resistances only through their
+sum, so its top form vanishes. The extra gauge variation of a
+grounded meson contributes only an untouched bare ghost there.
+The marked Leibniz rule therefore restricts to $D$ with sign
+$(-1)^{|A|}$ across the left trace $A$.
+
+Rotate $\mathcal C$ to the three choices $\mathcal C_i$. Apply
+$D$ to $\sum_i A_i\star(B_i\star\mathcal C_i)$.
+The result is $-2m^2$ times the sum of the right-associated
+words $A_i B_i E_i A_i$ and $A_i B_i B_j B_k$ in the marked
+product. Use the common-root identity of \cite{LiLiuChang2026}
+in the \ghkey{qb-homotopy}{marked convention}. For three closed
+free traces it supplies an odd operation $H$ with
+\[
+ q_{\rm ph} H(A,D';B)
+ = A\star(D'\star B)-(-1)^{|A||D'|}D'\star(A\star B).
+\]
+The same tree and ghost argument applies before imposing the
+trace relations. For adjacent odd letters this gives the sum
+of the two orders as a differential. Include the sign
+$(-1)^{s-1}$ for an exchange in position $s$. Moving the first
+$A_i$ past $B_i,E_i$ and exchanging the equal pair therefore
+gives a primitive with coefficients $1,-1,1/2$ on these three
+homotopies. Sorting the cyclic triples of $B$'s takes zero or
+two exchanges, with coefficients $1,-1$ in the latter case.
+The sorted sum vanishes by $\sum_i A_i=0$. For the resulting
+sum $H$ of primitives add $+2m^2 H$ to the cycle candidate.
+It is closed and reduces to $\Xi$ at order zero.
+
+The lifts have a basis of leading images. Finite induction on
+odd weight lifts every quantum class. For a prescribed cocycle,
+lift any boundary discrepancy by the differential of a chain
+preimage of its primitive. Such preimages exist by expressing
+invariants as traces times the normalized vacuum. This proves
+surjectivity on cycles and identifies cohomology of the chain
+kernel with the kernel on cohomology.
+
+\subsection{The remaining kernel at one flavour}
+
+Filter the chain kernel by increasing odd count, then by decreasing
+length. Only the row $J(2)=I_{4\times2}$ at auxiliary degree $-3$
+can occur through level $24$. The next row requires fifteen letters.
+The classical split on this row relabels the old row and column
+independently and multiplies by the entry joining the two new
+slots, hence agrees with the ordinary trace split by module
+equivariance.
+
+Use minus transpose on letters and exchange the row and column
+endpoints. The two terms of $\Delta$ exchange and $J_A$ transforms
+covariantly. On the row this acts as $(-1)^\ell$ times matrix
+transposition up to one common sign by multiplicity one of its
+generator. The two characters on a slot permutation $\sigma$ are
+therefore
+\[
+ \frac12\sum_{\lambda\vdash\ell,\ \lambda_4\ge2}
+ \left(\chi_\lambda(\sigma)^2\ \pm\
+               (-1)^\ell\chi_\lambda(\sigma^2)\right).
+\]
+Indeed the transposition interchanges the two Specht factors.
+For each cycle of size $s$ multiply by
+$\sum_a(-1)^{(s-1)e_a}x^{s w(a)}$, with $e_a$ the letter parity
+and $w(a)$ the five counts, then average over permutations.
+Remove the free central algebra with negative transpose on every
+central generator. Multiply by the Weyl denominators of the two
+coordinate groups and retain dominant terms. For each sign and
+highest weight, take the absolute alternating sum in degree
+$\ell+\lfloor(p_1+p_2)/2\rfloor-3$ before shifting weights to their
+canonical tuples. Every differential increases degree by one.
+Restoring weights from those irreducibles thus gives lower bounds
+on surviving dimensions. Multiply back by the unsigned central
+algebra for full matrices.
+
+The \ghkey{qb-level}{exact character and minor calculation} finds
+$1{,}409$ nonempty charges and positive lower bounds on $1{,}389$.
+The remaining twenty have $\sum_i w_i=3$ and one jet count six.
+For the three sorted odd triples $(3,0,0),(2,1,0),(1,1,1)$,
+the only lengths are eight and nine with equal dimensions $1,2,4$,
+respectively. Antisymmetrize the two columns of height four and
+symmetrize their four rows. Splitting the second ghost Taylor
+coefficient into two first coefficients on these generators gives
+full minors $-3,-6,-54$, respectively. These complexes are
+acyclic already at the classical step. Together with the empty
+charges this gives precisely the $606$ isomorphisms of the main text.

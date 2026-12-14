@@ -27,15 +27,17 @@
   },
   {
     "id": "genus-one-invariant",
-    "claim": "the scheme-independent genus-one one-to-one comparison on cohomology is 0=0",
+    "claim": "With protected single gravitons, the genus-one one-input operation vanishes independently on the boundary and in the rooted primary model by different arguments.",
     "files": [
       "main"
     ],
     "window": 30,
     "all": [
       "1\\\\to1",
-      "cohomology is \\$0=0\\$",
-      "B_\\{21\\}"
+      "vanishes on both sides for independent reasons",
+      "B_\\{21\\}",
+      "bulk by degree",
+      "Q_nG=0"
     ]
   },
   {
@@ -151,7 +153,7 @@
   },
   {
     "id": "curvature-zero-projection",
-    "claim": "the C wedge X_8 coupling gives 24 membranes on K3 x K3, its flat fourth Chern vertex closes with five-field terms, and the completed class has zero projection on the ten-input two-loop detector",
+    "claim": "The curvature coupling gives 24 membranes on K3 x K3. The single insertion and self-bracket miss the ten-input test by parity or arity.",
     "files": [
       "main"
     ],
@@ -159,7 +161,7 @@
     "all": [
       "-24\\\\int",
       "Cauchy--Binet",
-      "Zero projection",
+      "Single insertion and self-bracket",
       "\\\\det\\^\\{-3\\}"
     ]
   },
@@ -205,13 +207,14 @@
   },
   {
     "id": "open-normalized-bulk",
-    "claim": "The normalized punctured-bulk supercharge, quantum brane differential, complete level-36 descent, and physical survival beyond the auxiliary threshold remain open.",
+    "claim": "The independent interacting bulk comparison, smaller-flavour expansions and unrestricted physical survival beyond onset remain open.",
     "files": [
       "main"
     ],
     "window": 60,
     "all": [
       "Normalized punctured bulk supercharge",
+      "Auxiliary groups beyond the first kernel",
       "Quantum giant-graviton complex",
       "\\\\st\\{O\\}"
     ]
@@ -220,8 +223,8 @@
     "id": "six-individual-exchanges",
     "claim": "All six ordered cubic exchange integrals at every transverse angle are evaluated from the original radial measure, with their full colour operators and independent original-measure rational bounds.",
     "files": [
-      "sections/ordered_crossing",
-      "sections/angular_chambers_supplement"
+      "ordered_crossing",
+      "angular_chambers_supplement"
     ],
     "window": 160,
     "all": [
@@ -235,8 +238,8 @@
     "id": "two-individual-bulk-chambers",
     "claim": "The same-order and opposite-order two-vertex bulk integrals are derived from original endpoint signs and Schwinger measures, with full symbolic-rank colours and an independent perpendicular integral.",
     "files": [
-      "sections/ordered_crossing",
-      "sections/ordered_bulk_supplement"
+      "ordered_crossing",
+      "ordered_bulk_supplement"
     ],
     "window": 180,
     "all": [
@@ -250,7 +253,7 @@
     "id": "remaining-bulk-ghost-cancellation",
     "claim": "The triangle and four-vertex bulk products vanish with all ghost contractions retained; gauge-only controls are nonzero. This exhausts the remaining ordinary cubic topologies.",
     "files": [
-      "sections/ordered_crossing"
+      "ordered_crossing"
     ],
     "window": 100,
     "all": [
@@ -264,7 +267,7 @@
     "id": "full-bare-matrix",
     "claim": "All ordinary cubic graphs give the complete untraced bare matrix; its full trace agrees with the earlier result without using fusion.",
     "files": [
-      "sections/ordered_crossing"
+      "ordered_crossing"
     ],
     "window": 80,
     "all": [
@@ -277,8 +280,8 @@
     "id": "original-quantum-line-coupling",
     "claim": "The original two-loop Ward integrals in the span prescription yield the defining-line second-derivative coupling, its complete cubic exchange correction and Yang--Baxter cancellation through fourth order.",
     "files": [
-      "sections/quantum_line_gate",
-      "sections/quantum_line_supplement"
+      "quantum_line_gate",
+      "quantum_line_supplement"
     ],
     "window": 140,
     "all": [
@@ -291,8 +294,8 @@
     "id": "complete-one-flavour-cohomology",
     "claim": "Every one-flavour auxiliary cohomology group is a stated rectangular ideal; the exact first kernel occurs at 2N+4 letters and ghost minus three. Only the bounded clean range is transferred to a nonzero physical Q_0.",
     "files": [
-      "sections/one_flavour_cohomology",
-      "sections/one_flavour_supplement"
+      "one_flavour_cohomology",
+      "one_flavour_supplement"
     ],
     "window": 100,
     "all": [
@@ -305,8 +308,8 @@
     "id": "arbitrary-flavour-original-comparison",
     "claim": "The full original auxiliary complex is polynomially isomorphic to the first k determinantal strands, including nonlinear maps. The exact first kernel is at (k+1)(N+k+1) letters in ghost degree 1-(k+1)^2; zero rank, the boundary module, bounded physical range and endpoint stabilization have separate proofs.",
     "files": [
-      "sections/general_flavour_cohomology",
-      "sections/general_flavour_supplement"
+      "general_flavour_cohomology",
+      "general_flavour_supplement"
     ],
     "window": 300,
     "all": [
@@ -314,6 +317,49 @@
       "cor:general-flavour-range",
       "nonlinear",
       "zero-rank"
+    ]
+  },
+  {
+    "id": "ten-columns",
+    "claim": "The level-36 operator lifts at eighteen auxiliary flavours with exact Berezin normalization.",
+    "files": [
+      "coherent_lift"
+    ],
+    "window": 120,
+    "all": [
+      "prescribed level-36 seed",
+      "Q_0 C_9=0",
+      "18!",
+      "Berezin integral"
+    ]
+  },
+  {
+    "id": "quantum-branes",
+    "claim": "Quantum integration at rank two lifts through level 24 with 606 charge isomorphisms.",
+    "files": [
+      "quantum_brane"
+    ],
+    "window": 120,
+    "all": [
+      "Quantum brane map",
+      "606",
+      "995",
+      "onto quantum cocycles"
+    ]
+  },
+  {
+    "id": "physical-curvature",
+    "claim": "The first physical curvature correction fixes the mixed bracket normalization on a conserving cycle.",
+    "files": [
+      "physical_curvature"
+    ],
+    "window": 120,
+    "all": [
+      "First physical correction",
+      "g=-a",
+      "Cubic cancellation",
+      "60480",
+      "3.+483.+648"
     ]
   }
 ]

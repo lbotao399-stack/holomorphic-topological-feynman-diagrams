@@ -1,0 +1,80 @@
+\subsection{The physical correction and its first mixed bracket}
+\label{sec:physical-curvature}
+
+Strip the common factor $1/(2\kappa_{11}^2)$ from the physical action.
+With the conventions of \cite[(2.2),(2.9)--(2.11)]{HauptLukasStelle2008}
+the two normalizations are
+\begin{equation}
+ -\frac16\int C\wedge dC\wedge dC,\qquad
+ -(2\pi)^4\beta_{\rm ph}\int C\wedge X_8,\qquad
+ \beta_{\rm ph}^3=\frac{\kappa_{11}^4}{256\pi^{10}} .
+\end{equation}
+Write $J$ for the completed local functional of
+Proposition~\ref{prop:density}, normalized to coefficient one on
+the four-vector minor of \eqref{eq:c4sym} before the characteristic
+factor. Let $Q_g$ be the classical differential with potential cubic
+coefficient $g/6$. We use formal flat jets throughout.
+
+\begin{theorem}[First physical correction]\st{P+C}\label{thm:physical-curvature}
+There is a local supersymmetric completion of the displayed curvature
+term to first order in $\beta_{\rm ph}$ at every field arity.
+In the minimal twist with three-form conversion $C=a\gamma$ on the
+mixed test fields, $a\ne0$, its class is $\lambda[J]$ where
+\begin{equation}\label{eq:curv-phase}
+ g=-a^3,\qquad \lambda=\frac{a\beta_{\rm ph}}{24}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The key identity concerns the vector curvature evaluated on two
+copies of a commuting spinor. On the zero scheme of the eleven
+spinor quadrics its positive trace powers come from a seven-dimensional
+block fixing a spinor. Its eigenvalues are $0,\pm x,\pm y,\pm(x+y)$
+after choices of signs. Thus the fourth trace equals one quarter the
+square of the second. Section~\Sref{supp:stationary} proves reducedness
+and uses this identity to construct the local stationary action,
+then its antifield completion. In particular the shift of the
+supersymmetry ghost acts on a cocycle including the fermions.
+
+The linear contraction and interaction comparison of
+Section~\Sref{supp:metric-transfer} identify the twist and bound the
+space of mass-eight classes by one. The compact metric test there
+kills the gauge-invariant flux terms and measures the fourth Chern
+minor. On the mixed metric curvature block $B$,
+$X_8=-e_4(B)/(24(2\pi)^4)$, with $e_4$ the fourth elementary
+symmetric polynomial. This fixes $\lambda$ on a nonzero test,
+hence on the whole class. The cubic is tested with exactly one
+real leg among the three potentials. Moving each remaining two-form
+block across holomorphic factors costs no sign, giving $g=-a^3$.
+\end{proof}
+
+\begin{proposition}[Cubic cancellation on a conserving cycle]\st{P+C}
+\label{prop:curv-cancel}
+There is a local $K$ satisfying $Q_gK=-\{J,J\}/2$ in the twisted
+theory. On the three-plus-six cycle of the graph calculation
+\begin{equation}
+ \langle\{J,K\}\rangle
+   =(-60480)\left[-\left(-128+\frac{928}{5}\right)\right]
+   =3{,}483{,}648=252\cdot24^3 .
+\end{equation}
+In the convention $\exp(\ii S_{11})$ the sum on this cycle is zero.
+\end{proposition}
+\begin{proof}
+Section~\Sref{supp:curv-cycle} constructs the one-potential component
+of the primitive independently of the test, proves why it suffices,
+and gives the two insertion sums. The mixed bracket has
+$5+7-2=10$ inputs and determinant exponent three.
+For $\exp(\sigma S_{11})$ write $\hbar=2\kappa_{11}^2/\sigma$ in
+$\exp(I/\hbar)$. Then \eqref{eq:curv-phase} gives
+\begin{equation}
+ \frac{\lambda^3}{g\hbar^2}
+ =-\frac{\sigma^2}{1024\cdot24^3\pi^{10}},\qquad
+ 252\cdot24^3\lambda^3-\frac{63g\hbar^2}{256\pi^{10}}
+ =-\frac{63g\hbar^2}{256\pi^{10}}(1+\sigma^2).
+\end{equation}
+This also fixes the phase dependence without choosing $a$.
+\end{proof}
+
+The first assertion concerns one order in the physical action.
+The second uses a primitive in the twisted theory.
+Equality of the full two-loop obstruction classes would require
+control of the kernel of the cycle pairing.

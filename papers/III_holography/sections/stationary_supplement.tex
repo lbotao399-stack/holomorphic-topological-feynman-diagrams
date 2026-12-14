@@ -1,0 +1,186 @@
+\section{From the spinor ideal to the stationary action}
+\label{supp:stationary}
+
+We give the lift used in Theorem~\ref{thm:physical-curvature}.
+Stationary jets mean the quotient by the full classical field equations
+and all their derivatives. The construction uses the action principle
+of \cite[\S4.2]{SoueresTsimpis2016}. We prove the polynomial condition
+in their (4.18) and realize the forms in the component gauge algebra.
+The \ghkey{curv-superspace}{construction and executable certificates}
+fix the Clifford conventions and component signs.
+
+\subsection{A polynomial identity}
+
+For a commuting spinor $S$ use the invariant skew pairing to
+form $\bar S$. Let $F$ be an arbitrary four-form and use
+unit-weight antisymmetrization on each Clifford word. Define
+\begin{align}
+ q^a(S)&=\bar S\Gamma^a S,\qquad
+ P(R)=\tr R^4-\tfrac14(\tr R^2)^2,\\
+ M_{ab}&=(\bar S\Gamma^{cd} S)F_{cdab}
+       +\tfrac1{24}(\bar S\Gamma_{ab}{}^{cdef} S)F_{cdef}.
+\end{align}
+We claim $P(M)$ lies in the ideal of the eleven $q^a$,
+raising the first vector index before taking traces.
+
+In the exterior model on five generators use creation and
+annihilation for the null pairs and parity for the remaining axis.
+The \ghkey{curv-ideal}{exact elimination} reduces all 118 noncoprime
+pairs of leading terms over the rationals. The Gr\"obner basis has
+$11,7,5,2$ elements of degrees $2,3,4,5$, respectively, with
+squarefree initial monomials. Thus the ideal is radical even at
+the origin. Indeed if a normal remainder has a power in the ideal,
+its own leading term must already be divisible by a leading generator.
+
+By irreducibility every nonzero spinor has a translate with nonzero
+scalar part. Scale that part to one. Exponentiating first the
+creation--parity bivectors and then the double creators kills
+degrees one and two, each by a triangular change. In these coordinates
+the equations set degrees four and five to zero and give the five
+Pl\"ucker quadrics on the volume dual of degree three.
+Thus the affine dimension is $1+5+10+1+3\cdot2=23$.
+The linear group takes a nonzero decomposable triple to
+$e_1\wedge e_2\wedge e_3$, up to the common spin scalar.
+It suffices by closure to test $S=1+e_1\wedge e_2\wedge e_3$.
+
+The fourth and fifth annihilators span a null plane $L$.
+Both missing creators must occur to reach the top exterior degree,
+and pairing either with its annihilator preserves occupation.
+Consequently $M$ kills $L$ and has image in $L^\perp$.
+Only $L^\perp/L$ contributes to traces. For each of the
+$\binom{11}{4}=330$ flux blades the block is computed by the two
+Clifford words above. Only the $21$ blades containing both null
+directions and two of the remaining seven contribute. Their blocks
+span dimension $14$ and kill the same spinor in dimension seven.
+For a linear combination the semisimple part has eigenvalues
+$0,\pm x,\pm y,\pm z$. At least one spin weight
+$(\pm x\pm y\pm z)/2$ must vanish, since the commuting nilpotent
+part cannot give a kernel on a nonzero weight. Up to signs $z=x+y$,
+so $4\tr M^4=(\tr M^2)^2$. Expanding in the 21 independent entries
+also verifies all 219 quartic monomials. Reducedness now proves the
+claim coefficient by coefficient in the flux.
+
+\subsection{A closed four-form on stationary jets}
+
+Use \cite[(2.1)--(2.27), (3.23)--(3.32)]{Michishita2016}.
+Take the diffeomorphism ghost $b^\mu$ for positive Lie derivative,
+the Lorentz ghost $\ell$, and the commuting supersymmetry ghost $u$.
+Write $\ell_{\rm s}=\ell_{ab}\Gamma^{ab}/4$.
+For the left gauge differential $s$ set
+\begin{align}
+ v^\mu&=-\tfrac{\ii}{8}\bar u\Gamma^\mu u,\qquad
+ H(u,u)=\tfrac{\ii}{48}M(u,\widehat G),\\
+ sb^\mu&=b^\nu\partial_\nu b^\mu+v^\mu,\quad
+ su=b^\nu\partial_\nu u+\ell_{\rm s}u-v^\mu\psi_\mu,\\
+ s\ell&=b^\nu\partial_\nu\ell+\ell^2+v^\mu\widehat\omega_\mu-H(u,u).
+\end{align}
+Here $\psi$ is the gravitino, $G=dC$ and hats denote the
+supercovariant fields. The open algebra terms vanish on stationary
+jets and the remaining reducibility term acts trivially on
+three-form gauge invariants. On this algebra $D=d+s$ squares to zero
+with $sd=-ds$. Write
+\begin{equation}
+ q^\mu=dx^\mu+b^\mu,\quad E^a=q^\mu e_\mu{}^a,\quad
+ S=u+q^\mu\psi_\mu,\quad W=q^\mu\widehat\omega_\mu-\ell .
+\end{equation}
+Here $q^\mu$ is a total one-form, distinct from the spinor quadrics.
+In bidegree counting powers of $E,S$ one obtains
+\begin{align}
+ DE+WE&=-\tfrac{\ii}{8}\bar S\Gamma S,\qquad
+ \mathcal R=DW+W^2,\qquad \mathcal R_{0,2}=H(S,S),\\
+ \mathcal G&=\tfrac1{24}E^aE^bE^cE^d\widehat G_{abcd}
+            +\tfrac{\ii}{16}E^aE^b\bar S\Gamma_{ab}S .
+\end{align}
+In $q,u$ the gravitino square cancels and the last line becomes
+\begin{equation}
+ \tfrac1{24}q^\mu q^\nu q^\rho q^\sigma G_{\mu\nu\rho\sigma}
+ +\tfrac{\ii}{8}q^\mu q^\nu q^\rho\bar u\Gamma_{\mu\nu}\psi_\rho
+ +\tfrac{\ii}{16}q^\mu q^\nu\bar u\Gamma_{\mu\nu}u .
+\end{equation}
+The \ghkey{curv-body}{component calculation} gives no derivatives
+of ghosts in $D\mathcal G$. Its term independent of $u$ vanishes
+by $dG=0$. If the first nonzero spinor degree were $j>0$, then
+the coefficient of $\partial_\mu u^\alpha$ in $D^2\mathcal G$ at
+degree $j-1$ would force $q^\mu\partial_{u^\alpha}(D\mathcal G)_j=0$
+for every $\mu,\alpha$. Their common exterior annihilator has
+degree eleven, whereas $5-j<11$. This proves closure.
+The same free-derivative test for $D$ on tensors, using covariant
+square $\mathcal R$, preserves supercovariant coefficients.
+
+The part lowering exterior degree is
+$\tau=-(\ii/8)q^a(S)\partial_{E^a}$.
+The spinor polynomial identity gives $P(\mathcal R)_{0,8}=\tau U_{1,6}$.
+The ideal has height $32-23=9$. In the polynomial ring nine generic
+linear combinations form a regular sequence, by avoiding the
+associated primes at each step. Their Koszul complex resolves the
+quotient. The two remaining generators leave zero homology in
+exterior degrees above two. At fixed bidegree all splittings can
+be chosen equivariantly by compact averaging.
+
+Construct a gauge-invariant total eleven-form $T$ with
+$DT=\mathcal G P(\mathcal R)$. Start with $T_{3,8}=\mathcal G_{2,2}U_{1,6}$,
+with lower exterior components zero. At each exterior degree
+$p=3,\ldots,10$ the first residual is $\tau$-closed and its
+primitive gives $T_{p+1,10-p}$. At degree eleven the kernel is zero.
+For $\mathcal C=q^\mu q^\nu q^\rho C_{\mu\nu\rho}/6$ the first two
+ghost degrees of $D\mathcal C$ agree with $\mathcal G$ up to the
+separate three-form gauge variation. Thus
+\begin{equation}
+ -\tfrac{\beta_{\rm ph}}{192}
+ \left[\mathcal C P(\mathcal R)-T\right]_{\text{ghost degree }0}
+\end{equation}
+is invariant modulo a divergence on stationary jets. The omitted
+gauge transformation gives a divergence by Bianchi. Replacing
+$\widehat\omega$ by the metric connection changes the explicit
+three-form term by a flux transgression, since
+$C\wedge dT_7=G\wedge T_7-d(C\wedge T_7)$.
+With masses $-1,-1/2,1/2$ for $q^\mu,u,\psi$, the body has
+coefficient of mass eight. Its remaining bosonic terms use curvature,
+flux and their covariant derivatives.
+
+\subsection{Lifting without a field cutoff}
+
+We record the \ghkey{curv-lift}{resolution argument} behind the
+shift of $u$. Filter the minimal master differential by antifield
+number. The lowering part is the Koszul--Tate differential $\delta$.
+In the linearized resolution remove the algebraic Lorentz pair.
+Over the momentum fraction field the transverse metric symbol is
+$h_{ij}-g_{ij}\tr h$ up to a nonzero factor and has zero kernel.
+For the transverse gravitino the equation is
+$\Gamma_i\Gamma^j\psi_j-\psi_i=0$. Contracting gives
+$9\Gamma^j\psi_j=0$. Thus the two gauge kernels consist of
+$p_{(a}v_{b)}$ and $p_a\chi$. The parameters are polynomial for
+polynomial input since at every height-one prime some component
+of $p$ is a unit. For the three-form wedge the symbol
+$\iota_{p^\sharp}(p\wedge -)$ by $p$ to get $p^2 p\wedge -$.
+Koszul exactness gives the two-form parameter and its one-form
+and scalar relations. This proves exactness on linear jets in
+positive resolution degrees. Splitting into contractible pairs
+extends it to polynomials. Solving successively by field order
+gives the nonlinear version on formal jets.
+
+At the first step vary the stationary density and integrate by
+parts in the supersymmetry parameter. The resulting coefficient
+belongs to the Euler ideal. Write it as a sum of differentiated
+equations with tensor coefficients by using geodesic normal
+coordinates, parallel frame and radial gauge for $C$. The radial
+homotopy reconstructs connection and potential from curvature and
+flux, dividing homogeneous terms only by positive integers.
+Symmetrized covariant derivatives recover the remaining Taylor
+coefficients. Equivariantize under the residual spin group,
+integrate by parts, and replace each equation by the corresponding
+antifield with the cancelling sign. This supplies a natural first
+antifield derivative.
+
+At resolution degree $k>0$ the residual is $\delta$-closed modulo
+a divergence with positive pure ghost number. Apply the Euler
+derivative in each ghost. This kills divergences and leaves
+$\delta$-closed jet functions, exact by the resolution.
+Multiply the primitives back by the ghosts. On a homogeneous part
+with $j$ ghost letters the integrated Euler identity contributes
+the invertible factor $j$. This gives the next correction
+\cite[Theorems 6.3 and 7.1]{BarnichBrandtHenneaux2000}.
+Finally after shifting by the fixed spinor, $n$ surviving letters
+can supply negative ghost number of magnitude at most $4n$.
+The original term had at most $5n$ letters. Hence the construction
+is local at every shifted arity.

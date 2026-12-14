@@ -1835,6 +1835,37 @@ def verify_half_plane():
         REV/("2026-12-13-half-plane"+ext) for ext in (".md",".py",".json")]
 
 
+def verify_third_paper():
+    base = ROOT/"papers/III_holography"
+    folder = base/"verification"
+    files = [folder/(s+".json") for s in ("build","render-check","link-rebuild")]
+    build,layout,links = map(read,files)
+    for n,pages,under,words in (("main",44,4,23721),("supplement",50,3,28355)):
+        pdf = base/(n+".pdf")
+        files += [pdf, base/(n+".tex"), base/(n+".bbl")]
+        require(build[n]["pages"] == layout["pages"][n] == pages
+                and build[n]["underfull"] == under
+                and all(build[n][key] == 0 for key in ("unknown_repository_key","overfull",
+                        "errors","multiply_defined","undefined","unresolved_supplement"))
+                and digest(pdf) == layout["pdf_sha256"][pdf.name]
+                and layout["layout_check"][n] == dict(extracted_words=words,
+                    outside_media_box=[],unresolved_or_missing=[]), "Third paper layout")
+    require(links["pinned_source_commit"]=="d10473adb62b9785dfcddc3ff4341294e8c421fa"
+            and links["unique_targets"]==len(set(links["targets"]))==98
+            and links["link_counts"]==dict(main=83,supplement=52)
+            and all((ROOT/s).is_file() for s in links["targets"]), "Third paper targets")
+    for title,names in (("main",("coherent_lift","quantum_brane","physical_curvature")),
+                        ("supplement",("coherent_lift_supplement","quantum_brane_supplement",
+                            "stationary_supplement","metric_transfer_supplement","cycle_supplement"))):
+        tex=(base/(title+".tex")).read_text()
+        for name in names:
+            require(tex.count(r"\input{sections/"+name+"}")==1, name)
+            files.append(base/"sections"/(name+".tex"))
+    return files+[base/p for p in ("story.json","build.sh","verification/revision.py","README.md",
+        "references.bib","repo_links.tex","sections/general_flavour_cohomology.tex")]+[
+        REV/("2026-12-13-paper3-"+s+".md") for s in ("sections","transfer")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1892,9 +1923,10 @@ def assessment():
     evidence += verify_punctured_annulus()
     evidence += verify_horizontal()
     evidence += verify_half_plane()
+    evidence += verify_third_paper()
     increments = {"B1": Fraction(1,4), "A1": Fraction(5,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(5,16),
-                  "B5": Fraction(11,32), "B6": Fraction(23,32), "C4": Fraction(1), "A4": Fraction(15,64)}
+                  "B5": Fraction(11,32), "B6": Fraction(23,32), "C4": Fraction(1), "A4": Fraction(15,64), "D3": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
