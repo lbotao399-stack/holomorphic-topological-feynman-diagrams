@@ -1,0 +1,132 @@
+{
+  "fan": [
+    -8,
+    0,
+    0,
+    0,
+    -8,
+    0,
+    0,
+    0,
+    -8
+  ],
+  "exterior": [
+    {
+      "N": 1,
+      "covariance_identities": 1,
+      "zero_diagonal_checks": 1,
+      "top_ghost": 1
+    },
+    {
+      "N": 2,
+      "covariance_identities": 8,
+      "zero_diagonal_checks": 4,
+      "top_ghost": 2
+    },
+    {
+      "N": 3,
+      "covariance_identities": 27,
+      "zero_diagonal_checks": 9,
+      "top_ghost": 6
+    },
+    {
+      "N": 4,
+      "covariance_identities": 64,
+      "zero_diagonal_checks": 16,
+      "top_ghost": 24
+    },
+    {
+      "N": 5,
+      "covariance_identities": 125,
+      "zero_diagonal_checks": 25,
+      "top_ghost": 120
+    },
+    {
+      "N": 6,
+      "covariance_identities": 216,
+      "zero_diagonal_checks": 36,
+      "top_ghost": 720
+    },
+    {
+      "N": 7,
+      "covariance_identities": 343,
+      "zero_diagonal_checks": 49,
+      "top_ghost": 5040
+    }
+  ],
+  "dimensions": [
+    {
+      "degree": 3,
+      "inhomogeneous": 0,
+      "homogeneous": 0
+    },
+    {
+      "degree": 4,
+      "inhomogeneous": 0,
+      "homogeneous": 0
+    },
+    {
+      "degree": 5,
+      "inhomogeneous": 17,
+      "homogeneous": 2
+    },
+    {
+      "degree": 6,
+      "inhomogeneous": 181,
+      "homogeneous": 17
+    },
+    {
+      "degree": 7,
+      "inhomogeneous": 1078,
+      "homogeneous": 69
+    },
+    {
+      "degree": 8,
+      "inhomogeneous": 4604,
+      "homogeneous": 211
+    },
+    {
+      "degree": 9,
+      "inhomogeneous": 15898,
+      "homogeneous": 527
+    }
+  ],
+  "integrated": [
+    {
+      "N": 3,
+      "matrix_cubic": -432,
+      "scalar_cubic": 0,
+      "scalar_quintic": "2880*a2*a3**2"
+    },
+    {
+      "N": 4,
+      "matrix_cubic": -1080,
+      "scalar_cubic": 13824,
+      "scalar_quintic": "11520*a2*a3**2"
+    },
+    {
+      "N": 5,
+      "matrix_cubic": -2160,
+      "scalar_cubic": 69120,
+      "scalar_quintic": "28800*a2*a3**2"
+    },
+    {
+      "N": 6,
+      "matrix_cubic": -3780,
+      "scalar_cubic": 207360,
+      "scalar_quintic": "57600*a2*a3**2"
+    },
+    {
+      "N": 7,
+      "matrix_cubic": -6048,
+      "scalar_cubic": 483840,
+      "scalar_quintic": "100800*a2*a3**2"
+    },
+    {
+      "N": 8,
+      "matrix_cubic": -9072,
+      "scalar_cubic": 967680,
+      "scalar_quintic": "161280*a2*a3**2"
+    }
+  ]
+}

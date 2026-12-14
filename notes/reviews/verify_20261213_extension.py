@@ -3800,6 +3800,26 @@ def verify_cartan_ten():
     return [b/(n+e) for n in ("nine5","tenth","parallel","block49") for e in (".md",".py",".json")]
 
 
+def verify_ghost_period():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/perpendicular"
+    g,m=read(b/"ghost_period.json"),read(b/"mass_period.json")
+    v=read(REV/"2026-12-13-ghost-period.json")
+    require(g["fan"]==[-8,0,0,0,-8,0,0,0,-8] and
+            [z["N"] for z in g["exterior"]]==list(range(1,8)) and
+            [sum(z[k] for z in v["Wick"]) for k in ("words","symmetrizations","top_tests")]==[10762,380,40],
+            "First-jet contractions and sharp forest degree")
+    require([z["inhomogeneous"] for z in g["dimensions"]]==v["full"]["counts"][:7]
+            and [z["homogeneous"] for z in g["dimensions"]]==v["homogeneous"]["counts"][:7]
+            and [z["matrix_cubic"] for z in g["integrated"][:2]]==[-432,-1080]
+            and [z["scalar_cubic"] for z in g["integrated"][:2]]==[0,13824],
+            "Integrated source thresholds")
+    require(len(m)==4 and all([z["N"] for z in row["checks"]]==[1,2,3,4,5] for row in m)
+            and sum(z["pairs_of_determinants"] for row in m for z in row["checks"])==78252,
+            "Full determinant tests for scalar quadratics and two-by-two affine tags")
+    return [p/(name+e) for p,name in ((b,"ghost_period"),(b,"mass_period"),
+            (REV,"2026-12-13-ghost-period")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3947,6 +3967,7 @@ def assessment():
     evidence += verify_current288()
     evidence += verify_minimal_words()
     evidence += verify_cartan_ten()
+    evidence += verify_ghost_period()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

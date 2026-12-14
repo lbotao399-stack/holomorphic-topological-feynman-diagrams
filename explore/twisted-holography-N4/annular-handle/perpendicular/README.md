@@ -384,3 +384,14 @@ of the integrated source keeps its tree value in the stated integer
 grading. The [independent calculation](../../../../notes/reviews/2026-12-13-finite-tags.md)
 constructs both a three-tag matrix example and a family of
 even-order scalar examples.
+
+## Integrated cohomology
+
+The [minimum-derivative calculation](ghost_period.md) determines the
+full relative row, its product and the survival of its classes in
+absolute cohomology. It gives the least degree at which a permitted
+change of the integrated source can survive. The [independent calculation](../../../../notes/reviews/2026-12-13-ghost-period.md)
+also checks the sharp Wick degree. The [determinant computation](mass_period.md)
+gives all ranks for scalar quadratic and two-by-two affine tags.
+These results use the prescribed mixed trees. Dynamical selection of
+the source remains open.
