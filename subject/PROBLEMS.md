@@ -60,10 +60,11 @@ $\mathcal P_q(K_5)$, $\mathcal P_q(K_5-e)$ at $q\in\tfrac12+\mathbb Z$; $R_{H,1,
 
 ## B. Structure
 
-**B1 (Uniform quantization)** [open]
+**B1 (Uniform quantization)** [partial: $\Leftarrow$ for every $(H,T)$]
 For every $(H,T)$ and polynomial local interaction $\mathcal I$ with $\{\mathcal I,\mathcal I\}=0$: construct $\mathbf Q=\sum_{n\ge0}\hbar^nQ_n$, $A\star B=AB+\sum_{n\ge1}\hbar^n\mathsf P_n(A,B)$ by the same graph sums, and prove
 $$\mathbf Q^2=0\iff[\mathcal O_{\rm anom}]=0,\qquad\mathbf Q(A\star B)=(\mathbf QA)\star B+(-1)^{|A|}A\star\mathbf QB .$$
 Proved theory by theory: 4d (LLC), $\mathbb C^{3|2}$ at every order, 3d, 5d, 8d, 10d to stated orders (Paper II).
+Proved 2026-12-14 ([foundations text](foundations/text/main.pdf) Lemma 9.10, Theorem 9.11, Corollary 9.12): superspace BV theory (even action, odd pairing) $\Rightarrow$ (P1), (P2); QME $\Rightarrow\mathbf Q^2=0$ for every $(H,T)$ at $\kappa=0$; $\mathcal O_n=0$ for $T\ge2$, $n\ge1$ and $T=1$, $n$ odd; $T=0$, $n=1$: polygon $C_{H+1}$, $\omega_1=\Delta\mathcal S_H/(2\pi\mathrm i)^H$. Open: $\mathbf Q^2=0\Rightarrow[\mathcal O_{\rm anom}]=0$; Leibniz for $\star$; $\kappa\ne0$; anomalies at $T=0$, $n\ge2$ and $T=1$, $n$ even.
 
 **B2 (Invariant content of $Q_n$)** [open]
 Individual $Q_n$ depend on the scheme. Identify the scheme-invariant data, e.g. the differentials $d_r$ of the spectral sequence of $(\mathbf Q,\hbar)$, and prove their independence of the regulator.

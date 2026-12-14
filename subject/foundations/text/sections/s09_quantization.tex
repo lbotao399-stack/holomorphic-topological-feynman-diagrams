@@ -175,8 +175,58 @@ $Q_n$ is a sum over $n$-loop graphs \eqref{eq:Q}; Corollary~\ref{cor:vanishing}:
 \end{equation}
 \end{corollary}
 
+\begin{lemma}[Parity hypotheses from superspace]\label{lem:parity}
+$\mathcal E=\Omega^{0,*}(\C^H)\hat\otimes\Omega^*(\R^T)\otimes V$, $\theta=(d\bar z^i,dx^\mu)$, $\mu_\theta=d^Hz\,d^{2H+T}\!u\,d^D\theta$:
+\begin{equation*}
+S=\int\mu_\theta\,\mathcal L\ \ \text{even},\qquad \omega(\alpha,\beta)=\int\mu_\theta\,\langle\alpha,\beta\rangle\ \ \text{odd}:
+\end{equation*}
+\begin{equation}\label{eq:parity}
+\rbox{|\mathcal L|\equiv D\ \ \text{(P2)},\qquad |a|+|b|\equiv D+1\ \ \text{for every contracted letter pair }(a,b)\ \ \text{(P1)}}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Berezin integration $\int d^D\theta\,\theta^1\cdots\theta^D=1$ has parity $D$:
+\begin{equation*}
+|S|=0\Rightarrow|\mathcal L|\equiv D,\quad |\omega|=1\Rightarrow|\langle a,b\rangle|\equiv D+1,\quad P\propto\omega^{-1}:\ \langle a,b\rangle\ne0\Rightarrow|a|+|b|\equiv D+1 .\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{theorem}[Nilpotency for every $(H,T)$]\label{thm:Qall}
+$H,T\ge0$, $\kappa=0$; theory as in Lemma~\ref{lem:parity}, polynomial local interaction $\mathcal I$, Axiom~\ref{ax:origin}, QME \eqref{eq:Q}:
+\begin{equation}\label{eq:Qall}
+\rbox{\mathbf Q^2=0:\qquad \sum_{a+b=n}Q_aQ_b=0\quad(n\ge0)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{$T\le1$} Lemma~\ref{lem:parity} gives (P1), (P2); Corollary~\ref{cor:bv}.
+\step{2}{$T\ge2$} Corollary~\ref{cor:selection}: $\mathbf Q=Q_0=\{\mathcal I,\cdot\}$ (tree bracket $=$ BV antibracket); QME at $\hbar^0$: $\{\mathcal I,\mathcal I\}=0$; Jacobi identity, $|\mathcal I|=0$:
+\begin{equation*}
+Q_0^2\mathcal O=\{\mathcal I,\{\mathcal I,\mathcal O\}\}=\tfrac12\{\{\mathcal I,\mathcal I\},\mathcal O\}=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Jacobi identity of the antibracket: \cite{LLC}; $(H,T)$ with $T\le1$: Theorem~\ref{thm:bv}, Lemma~\ref{lem:V}.}
+
+\begin{corollary}[Anomaly classification]\label{cor:anom}
+$\mathcal O_{\rm anom}:=\sum_{k\ge2}\frac{\hbar^{k-2}}{k!}\{\mathcal I^{k}\}=\sum_{n\ge0}\mathcal O_n$, $\mathcal O_n$: graphs of $n$ loops, $k=(D-1)n+2$ vertices; $\mathcal O_{\rm anom}=0\Rightarrow\mathbf Q^2=0$ (Theorem~\ref{thm:Qall}):
+\begin{equation}\label{eq:anom}
+\rbox{\begin{gathered}
+T\ge2:\ \mathcal O_n=0\ \ (n\ge1);\qquad T=1:\ \mathcal O_{2k+1}=0\ \ (k\ge0);\\
+T=0:\ \ \mathcal G_{H,0}(1)=\{C_{H+1}\},\qquad \omega_1=\frac{\Delta\,\mathcal S_H}{(2\pi\mathrm i)^H},\\
+\mathcal S_H=\sum_{\rm pairs}\operatorname{Str}_V\rho_V(x)^{H+1}+\tfrac12\sum_{\rm self}\operatorname{Str}_V\rho_V(x)^{H+1}
+\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+$T\ge1$: Corollary~\ref{cor:vanishing}. $T=0$, $n=1$: $|I|=|V|=H+1$, connected $\Rightarrow$ one cycle $S$ of length $c$ with trees; Definition~\ref{def:admissible} on $S$:
+\begin{equation*}
+(H-1)\,c\le Hc-H-1\iff c\ge H+1=|V|\ \Rightarrow\ \Gamma=C_{H+1};
+\end{equation*}
+polygon value $\omega_1$: \cite{LLC} eq.~(1-42) at $H=2$, all $H\le8$ by the record below; $\Delta=\det(\lambda_0,\dots,\lambda_{H-1})$. \qedhere
+\end{proof}
+\origin{$\omega_1$: \Repo{explore/taxonomy/one-loop/REPORT.md} (polygon, $H\le8$; $\mathcal S_H=-I_{\rm phys}$, 38/38); one-loop anomaly free $\iff\mathcal S_H=0$ ($\Delta\ne0$); $T=1$: no anomaly at one loop (3d, 5d).}
+
 \begin{calculation}[Status of $\mathbf Q^2=0$ by theory]\label{calc:nilp}
-proof: all orders; $T\le1$: Corollary~\ref{cor:bv} (P1, P2) or the cited inputs; check: exact finite order.
+proof: all orders, every $(H,T)$, QME as input: Theorem~\ref{thm:Qall}; rows below: QME status per theory; check: exact finite order.
 \begin{equation}\label{eq:nilp-table}
 \begin{array}{llll}
 \text{theory}&(H,T)&\text{orders}&\text{type}\\\hline
