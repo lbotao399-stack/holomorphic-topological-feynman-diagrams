@@ -38,6 +38,12 @@ The full leading coefficient at sixth order is
 disks and the lower-order insertions. It uses [32 exact factorial
 expansions](atlas.md) with a separate [arithmetic check](../../../../notes/reviews/2026-12-14-riesz.md).
 
+Combining all [97 individual lifts](atlas_cuts.md) on common
+networks gives [two-sided bounds](mesh_bounds.md) on the integrated
+sum and the leading coefficients. For the phase convention there,
+a positive four-phase representation through order seven exists
+with all four shifts strictly between zero and one.
+
 ## Two coefficients per even order
 
 Let $U_n$ be the positive-loop integral below. Then for every $n\ge2$

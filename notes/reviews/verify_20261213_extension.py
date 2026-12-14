@@ -6247,6 +6247,33 @@ def verify_mixed_curves():
             for e in (".md",".py",".json")]+[REV/("2026-12-14-mixed-curves"+e) for e in (".md",".py",".json")]
 
 
+def verify_bound97():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    receipts=("atlas_negative","atlas_cuts","mesh_total","affinity","star_bl","mesh_sign","beta_merge","beta_extra","mesh_bounds")
+    w={n:read(b/(n+".json")) for n in receipts+("atlas","mesh_extra","mesh_cuts","affinity_cuts")}
+    a=[w[n]["disks"] for n in ("atlas","atlas_negative","atlas_cuts")]
+    ds={i:d for g in a for i,d in g.items()}
+    require(len(ds)==97 and list(map(len,a))==[32,20,45]
+            and [sum(d[k] for d in ds.values()) for k in ("verified_samples","factorial_terms","unit_value")]
+            ==[2208411648,25440410,-56962637710932],"All factorial polynomials on the 97 supported disks")
+    for n,count,minus,plus in (("mesh_total",52,47986174,5244686),("mesh_cuts",45,34571948,1565569),
+                                ("mesh_extra",23,27467181,0)):
+        require(len({i for d in w[n].values() for i in d["disks"]})==count
+                and sum(d["negative"] for d in w[n].values())==minus
+                and sum(d["positive"] for d in w[n].values())==plus,"Merged orbit counts "+n)
+    m=w["mesh_bounds"]
+    require(m["T20"]==[-394725144978078,-28059883980078]
+            and m["sixth20"]==[-11445595382450482,-11384484505617481]
+            and m["seventh20"]==[-2623348189506289,-2562237312673289]
+            and w["mesh_sign"]["positive14"]==9810236 and m["endpoint_det20"]==359723820948344
+            and 0<m["u1_12"][0]<m["u1_12"][1]<m["u2_12"][0]<m["u2_12"][1]<10**12//4
+            and 0<m["w1_12"][0]<m["w1_12"][1]<10**12,
+            "Enclosures on the complete sum and the two positive pairs of phases")
+    return [b/(n+e) for n in receipts for e in (".md",".py",".json")]+[
+        b/n for n in ("mesh_prices.cpp","mesh_prices.py","mesh_total.cpp","mesh_cuts.json","mesh_extra.py",
+                    "mesh_extra.json","affinity_cuts.json","beta_merge.cpp","affinity.hpp","star_bl.hpp")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6537,6 +6564,7 @@ def assessment():
     evidence += verify_atlas32()
     evidence += verify_riesz_sign()
     evidence += verify_mixed_curves()
+    evidence += verify_bound97()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
