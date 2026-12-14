@@ -2010,6 +2010,35 @@ def verify_strict_primitive():
         REV/("2026-12-13-strict-primitive."+ext) for ext in ("py","cpp","json","md")]
 
 
+def verify_streamed_periods():
+    base=ROOT/"explore/circuit-general/bulk3-angular/wagner"
+    files=[base/f for f in ("blocks.py","cascade.py","moments.py","streamed.py",
+           "double_check.py","double_check.json","double.md")]+[base.parent/"path_bare.py"]+[
+           REV/("2026-12-13-wagner-stream"+e) for e in (".md",".py")]
+    a=read(base/"double_check.json")
+    require(a["angular"]["cases"]==108 and a["minus_two"]["coordinates"]==19272
+            and a["minus_two"]["rows"]==56767, "Signed radial moments")
+    for index,n,endpoints,total,floor in (
+            (398,1320555,3796848,15735947,419700482742340967),):
+        files.extend((base/f"{index}.json",REV/f"2026-12-13-wagner-stream-{index}.json"))
+        p=read(files[-2])
+        q,=read(files[-1])["rows"]
+        v,t=q["source"],q["terminal"]
+        require(q["index"]==p["index"]==index and v["calls"]==1250 and v["minimum"]>0
+                and v["digest"]==p["scalar_sha256"] and p["scalar_terms"]==v["terms"]==n
+                and t["triple_margin"]>0 and t["least_paired_sum"]>=-2
+                and t["counts"]==p["sectors"] and sum(t["counts"].values())==p["terminal_terms"]==total
+                and sum(x[1] for x in t["endpoints"]["counts"])==p["endpoint_terms"]==endpoints
+                and p["endpoint_terms"]==sum(z["count"] for z in p["endpoint_files"]),
+                "Streamed terminal geometry")
+        require(p["products_sha256"]==q["products"]["digest"]
+                and p["endpoint_plane_sha256"]==q["endpoints"]["digest"]
+                and p["plane_sha256"]==q["plane_digest"]
+                and p["two_point"]==q["direct"]["channels"] and p["channels"]==q["channels"]
+                and q["floor_at_10_28"]==str(floor), "Streamed integrated periods")
+    return files
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2070,6 +2099,7 @@ def assessment():
     evidence += verify_paired_rank()
     evidence += verify_aligned()
     evidence += verify_strict_primitive()
+    evidence += verify_streamed_periods()
     evidence += verify_third_paper()
     evidence += verify_half_plane_five()
     increments = {"B1": Fraction(1,4), "A1": Fraction(11,32), "A2": Fraction(3,4),

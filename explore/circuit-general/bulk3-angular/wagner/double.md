@@ -1,0 +1,220 @@
+# Two numerator powers between the final pairs
+
+Use the [four-anchor model](README.md) and the
+[single negative extension](signed.md). At an interior coordinate
+we now allow $n_0=-2$. Either the first exponent is negative and
+the second is positive, or $a_0=b_0=-1$. In the first case the
+bound $b_0\le7$ requires $a_0\ge-9$. In the second case store the
+lexicographically smaller of the two lists first. Every other
+interior entry is strictly positive.
+
+In the double-negative case the equations at fixed $h$ preserve
+this branch or hit the boundary. Indeed changing slot zero moves one
+of the two negative ones up to zero. Conversely a single negative
+entry cannot reach two negative entries in one unit shift because
+the positive entry can at most decrease to zero. At $h=1$ the
+auxiliary rises use a pair avoiding slot zero. Stage ten corresponds
+to the list $(-2,10,11,11)$ after ordering the three positive sums.
+All other lists starting with $-2$ use stage nine. The older lists
+and all their auxiliary pairs remain unchanged.
+
+## The radial moments
+
+Suppose $a_i=0$, $b_i=-m$ with $m=0,1,2$. Put the other anchors
+at $0,e,\infty$ and denote the variable anchor by $Z$. As before
+the left pair is $(X,Y)$ with link $h$ and the right is $(T,Z)$
+with link $c_i$. Their coupling is $|Y-Z|^{2m}$. Write
+$$
+ A=(|Y|^2,|Y-e|^2,1),\qquad B=(|Z|^2,|Z-e|^2,1).
+$$
+For a triple define
+$$
+ P(A)=A_0 A_2-\tfrac14(A_0+A_2-A_1)^2.
+$$
+This is the squared norm of the part of $Y$ perpendicular to $e$.
+The corresponding quantity for $Z$ is $P(B)$. Write
+$$
+ M=A_0B_2+A_2B_0
+ -\tfrac12(A_0+A_2-A_1)(B_0+B_2-B_1).
+$$
+Rotating each pair independently about $e$ preserves both measures
+and all factors except the coupling. At fixed radial data the squared
+distance is $M-2\sqrt{P(A)P(B)}\cos\theta$, with $\theta$ the angle
+between two independent uniform directions in the 15-dimensional
+orthogonal space. Its cosine has zero mean by reflection and second
+moment $1/15$ because the squared coordinates sum to one with equal
+means. The three exact angular factors in ascending order of $m$ are
+therefore
+$$
+ 1,\qquad M,\qquad M^2+\frac4{15}P(A)P(B).
+$$
+Equivalently the coefficient of $A_iB_j$ in $M$ is
+$(1-2\delta_{ij})/2$. Both $P$ and $M$ are invariant under simultaneous
+permutation of the three anchor indices, using
+$4P(A)=2\sum_{i<j}A_i A_j-\sum_i A_i^2$.
+
+Each angular factor is homogeneous of degree $m$ separately in both
+triples. For a monomial $A^u B^v$ shift the direct triple on $Y$
+by $-u$ and that on $Z$ by $-v$, keeping the two other triples and
+both pair links fixed. The shifts restore the incident sums and can
+only decrease the powers in the strict pair and triple tests, proving
+absolute convergence of each scalar integral. If the right link is
+zero this scalar integral factors further into two ordinary bubble
+integrals. The same method also accommodates a negative right
+link $c_i=-l$ for $l=1,2$. In the resulting right scalar integral,
+apply the degree-$l$ angular polynomial a second time, now to
+$T,Z$. Both triples have sum $16+l$ and each entry is at most
+seven. Each entry is therefore at least $2+l$ before the shift
+and at least two afterwards. The two bubble integrals converge.
+Multiply both pair results and divide by $\Gamma(8)$ once.
+The incoming Gamma weights are frozen throughout.
+
+## Checks of the moments and the previous rows
+
+The [coefficient routine](moments.py) gives 1, 9 and 36 monomials in
+the three cases. For the last case the integer matrix obtained
+by multiplying the coefficients by 15, in equal row and column
+order $00,01,02,11,12,22$ for the quadratic monomials, is
+$$
+\begin{pmatrix}
+4&-8&-8&4&7&4\\
+-8&16&1&-8&1&7\\
+-8&1&16&7&1&-8\\
+4&-8&7&4&-8&4\\
+7&1&1&-8&16&-8\\
+4&7&-8&4&-8&4
+\end{pmatrix}.
+$$
+
+The [independent check](double_check.py) only needs the uniform
+average on the 30 signed coordinate directions of the transverse
+space. This average has the same constant, linear and quadratic
+moments as uniform spherical measure. Take one transverse direction
+fixed and replace the other by these 30 choices. Sample the axial
+coordinate and the transverse radius at
+$$
+ (0,1), (0,2), (0,3), (1,1), (1,2), (2,1)
+$$
+in each pair. A polynomial of total degree at most two in the first
+two squared distances is determined by these six evaluations.
+In fact the three values at axial coordinate zero are on a line
+of constant difference of the distances. A polynomial vanishing
+there is divisible by that line. The two points at axial coordinate
+one similarly force a second parallel linear factor. The last point
+forces the remaining constant to vanish. With the homogeneous
+degrees checked separately, 36 evaluations for each of the three
+powers suffice. All 108 identities hold over the rationals.
+
+An independent check of every bubble pair uses Gaussian means.
+With the two positive Schwinger parameters at a point written
+as $\lambda(1-t),\lambda t$, the mean is $te$ and each coordinate
+has variance $1/(2\lambda)$. For the other point use
+$\mu(1-s),\mu s$. Put $R=(t-s)^2$ and
+$W=1/\lambda+1/\mu$. The Gaussian expectations of the three
+successive link insertions are
+$$
+ 1,\qquad R+8W,\qquad R^2+18RW+72W^2,
+$$
+by the second and fourth moments of 16 independent Gaussian
+coordinates. For the two visible powers $i,j$, integrating an
+extra factor $\lambda^{-p}t^k$ in the Gaussian normalization
+gives
+$$
+ \frac{\Gamma(i+j-8-p)\,\Gamma(8-i+p+k)\,\Gamma(8-j+p)}
+ {\Gamma(i)\,\Gamma(j)\,\Gamma(16-i-j+2p+k)}.
+$$
+This follows by integrating the exponential
+$\exp(-\lambda t(1-t))$ first, then using the beta integral in $t$.
+For each insertion power $m=0,1,2$, all ordered triples summing
+to $16+m$ with entries below eight occur on both points.
+The Gaussian answer agrees in all $441+225+100=766$ ordered cases.
+
+The same [replay](double_check.json) enumerates the ordered
+lists with $n_0=-1$ or $-2$, $1\le h\le7$,
+$1\le n_i\le15-h$ for $i>0$ and $\sum n_i=32-2h$.
+It records the priority, all coordinates, all fixed-level rows
+with their cut data, the additional boundary rows at $h=2$ and
+sample auxiliary systems with $d=(3,3,2,1,0,0)$ at $h=1$.
+
+| First sum | Lists | Coordinates | Divergence rows | Sample lifts | Lift rows |
+|---:|---:|---:|---:|---:|---:|
+| $-1$ | 329 | 24,780 | 70,114 | 30 | 13,074 |
+| $-2$ | 266 | 19,272 | 56,767 | 9 | 3,298 |
+
+For $n_0=-1$ the digest equals the digest of these same lists
+computed before this extension. The [older test](signed_check.py)
+covers the nonnegative sums. In general the $-2$ branch of the
+coordinate generator, the new swap of two negative entries and
+the two new priorities all require $n_0=-2$. The auxiliary rise
+never decreases a negative sum. The other shifts never decrease
+any paired sum. Therefore all earlier systems keep their
+coordinates, order, cut tests and choices.
+
+## Streaming reduction
+
+The [driver](streamed.py) takes the compact twelve-edge JSON from
+[scalar.py](scalar.py). It checks the canonical digest without
+expanding the input into a list of lists. Each twelve-power tuple
+and its original integer coefficient are stored in 20 bytes.
+As in the previous calculation the ordered anchor labels are
+preserved at every shift. The first sweeps are grouped by sorted
+spectator powers. Their unresolved coordinates are collected
+before any step that changes the spectator.
+
+Each terminal row retains all four powers at each integrated
+vertex, the six pair powers, the link power and its complete
+signed rational weight. Equal records may be emitted in more
+than one batch. The assembly reads every record, checks all
+strict cuts and sums duplicates over the rationals. The 19-byte
+temporary keys store the powers alone. All arithmetic after
+unpacking is exact.
+
+The driver uses the same simultaneous pin permutations as in
+[the preceding calculation](signed.md). After any 200,000
+distinct path keys, the pending terms go to scratch files by
+link power and a checksum of the 11 signed bytes. The four
+buckets for each link power from three through seven are only
+for memory control. The full eleven bytes are compared to combine
+identical entries. The endpoint equations are linear in the input
+weights, so each bucket can be reduced separately, keeping all
+link shifts and contact terms. The resulting Laurent coefficients
+are summed before integration. Checksums for record files refer
+to the complete uncompressed lines including the final newline.
+
+~~~sh
+python3 -B signed_check.py | cmp - signed_check.json
+python3 -B double_check.py | cmp - double_check.json
+archive="$(mktemp -d)"
+python3 -B scalar.py "$archive" 392
+export HTF_ENDPOINT_CACHE="$archive/cache"
+python3 -B streamed.py "$archive/392.scalar.json" --archive "$archive" --stop reduced
+python3 -B streamed.py "$archive/392.scalar.json" --archive "$archive" --resume reduced --stop prepared
+python3 -B streamed.py "$archive/392.scalar.json" --archive "$archive" --resume prepared
+~~~
+
+Use a fresh archive for a full replay. A restart with the same
+archive reuses completed spectator batches or endpoint buckets,
+verifying the original scalar digest or the bucket digest.
+
+## Graph 398
+
+For [398](398.json) the integrated minor gives 1,320,555 terms in
+16 spectator classes. The reduction has 15,735,947 terminal terms.
+The collected endpoint pairs number 3,796,848. Adding the product
+and endpoint planes gives 46,312 rows before integrating the
+two-point sector separately. In the [unit frame](../README.md#current-and-orientation-conventions)
+the sum of all three sectors is
+$$
+-\frac{197408513119459489}{5631771259699200000}
++\frac{36655005665415959}{117328567910400000}\zeta(3)
++\frac{229539857}{603542016000}\zeta(3)^2
++\frac{36256481113327}{130365075456000}\zeta(5)
+-\frac{8611115587}{13795246080}\zeta(7).
+$$
+Its floor after multiplication by $10^{28}$ is $419700482742340967$.
+The [independent verification](../../../../notes/reviews/2026-12-13-wagner-stream.md)
+includes all three sectors. The final minimum paired sum on this
+graph is zero. This evaluation tests streaming separately from the
+negative-power algebra. To reproduce the calculation, substitute 398
+throughout the driver commands above. Compare the final standard output
+to [398.json](398.json).

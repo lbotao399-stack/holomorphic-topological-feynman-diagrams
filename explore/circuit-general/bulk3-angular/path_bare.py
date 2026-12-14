@@ -52,11 +52,11 @@ def stream(i, *, joined=False):
     from minor import SparseEngine
     from bulk3_periods import current_minor, tree_flow, brute
     from path_minor import JoinedEngine, IntegratedEngine
-    integrated = i in (202,203)
+    integrated = i in INTEGRATED
     cls = IntegratedEngine if integrated else JoinedEngine if joined else SparseEngine
     obj = cls.__new__(cls)
     obj.max_terms = 5000000
-    obj.suffix = 10 if i in (175,202,203) else 5
+    obj.suffix = 10 if i == 175 or integrated else 5
     obj.budget = 4800000
     obj.G = g = Graph(12, ROWS[i]['edges'])
     obj._chains = obj._core = obj._permutations = None
@@ -156,7 +156,8 @@ def stream(i, *, joined=False):
     return obj, ctx.from_dict({tuple(k):fmpq(v,den) for k,v in data.items() if v}), original
 
 
-TOTALS = {175,202,203,210}
+INTEGRATED = {202,203,354,392,396,398,405}
+TOTALS = {175,210} | INTEGRATED
 JOINED = {98,100,101,103,105,107,108,124,131,133,159,160,163,175} | TOTALS
 
 

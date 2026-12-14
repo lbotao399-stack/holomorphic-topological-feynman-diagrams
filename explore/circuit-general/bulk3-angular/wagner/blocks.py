@@ -54,23 +54,32 @@ def signblock(a, b, c, d, h):
         perm(v, r)
         for v, r in ((a, rho), (b, rho), (n, rho), (c, rho), (d, indices(rho)))
     )
-    check(min(n) >= -1 and min(a[1:] + b) > 0, (a, b, n))
-    if not neg and a > b:
+    check(
+        min(n) >= -2 and min(a[1:] + b[1:]) > 0 and (b[0] > 0 or b[0] == a[0] == -1),
+        (a, b, n),
+    )
+    if (not neg or a[0] == b[0] == -1) and a > b:
         a, b = b, a
     return (neg, h, n, d), c, a
 
 
 def keys(neg, h, n):
+    # At n[0] = -2 the paired entries range from (-9,7) to (-1,-1).
+    # The latter permits swapping both four-tuples for a canonical order.
     for a in product(
         *(
-            range(max(-8 if neg and i == 0 else 0, s - 7), min(7, s) + 1)
+            (
+                range(-9, 0)
+                if neg and i == 0 and s == -2
+                else range(max(-8 if neg and i == 0 else 0, s - 7), min(7, s) + 1)
+            )
             for i, s in enumerate(n)
         )
     ):
         if sum(a) != 16 - h:
             continue
         b = tuple(s - i for s, i in zip(n, a))
-        if neg and a[0] > 0 or not neg and a > b:
+        if neg and a[0] > 0 or (not neg or a[0] == b[0] == -1) and a > b:
             continue
         yield a, b
 
@@ -112,7 +121,7 @@ def classify(neg, a, b, h):
     if not h or 0 in a + b:
         return 0
     if neg:
-        if a[0] < 0 and min(a[1:] + b) > 0:
+        if a[0] < 0 and min(a[1:] + b[1:]) > 0 and (b[0] > 0 or b[0] == a[0] == -1):
             return 1
         if min(a + b) > 0:
             return 0
@@ -122,7 +131,7 @@ def classify(neg, a, b, h):
 
 
 def canon(neg, a, b):
-    return a if neg else min(a, b)
+    return min(a, b) if not neg or a[0] == b[0] == -1 else a
 
 
 def limits(a, b, k):
@@ -350,8 +359,8 @@ def options(neg, n, d):
         N = update(n, k, -1)
         return len(rows(neg, 2, N)[0])
 
-    # An ordinary block has the original minimum 0. The signed extension
-    # can preserve a single -1 but cannot decrease it to -2.
+    # A negative sum may be preserved but cannot be decreased.
+    # In particular older blocks cannot use the new negative sectors.
     minimum = min(0, n[0])
     for k in sorted(
         (
@@ -369,6 +378,8 @@ def order(neg, n):
 
 
 def phase(neg, n):
+    if neg and n[0] == -2:
+        return 10 if sorted(n[1:]) == [10, 11, 11] else 9
     if neg and n[0] == -1:
         return 8 if sorted(n[1:]) == [10, 10, 11] else 7
     return DB.get((neg, order(neg, n)), (-1, None))[0]
@@ -485,7 +496,7 @@ def condensed(neg, n, d, k, stage):
 def lift(key, rhs):
     neg, h, n, d = key
     stage, parent = DB.get((neg, n), (-1, None))
-    if neg and n[0] == -1:
+    if neg and n[0] < 0:
         stage = phase(neg, n)
     cand = list(options(neg, n, d))
     cand.sort(key=lambda k: order(neg, update(n, k, -1)) != parent)
@@ -517,7 +528,7 @@ class Full(Flow):
 
     def low(self):
         """Send the h=1 residuals to earlier stages and to strict boundaries."""
-        pending = [defaultdict(dict) for _ in range(19)]
+        pending = [defaultdict(dict) for _ in range(21)]
 
         def queue(a, b, c, d, h, w):
             check(valid(a, b, c, d, h), (a, b, c, d, h))

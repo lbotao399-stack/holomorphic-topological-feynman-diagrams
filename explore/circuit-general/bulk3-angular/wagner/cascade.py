@@ -250,7 +250,7 @@ def route(key, rem, pooled, rank, extra_rows=spectator):
     return None, "remaining"
 
 
-def sweep(source, mode, log):
+def sweep(source, mode, log, *, accumulator=None):
     pooled = mode != "single"
     first = set()
     extra_rows = inverse_spectator if mode == "inverse" else spectator
@@ -259,7 +259,7 @@ def sweep(source, mode, log):
             neg, h, n, d = signblock(*z)[0]
             first.add((n, d))
     pending = defaultdict(lambda: defaultdict(dict))
-    final = {}
+    final = {} if accumulator is None else accumulator
     failed = {}
     counts = Counter()
 
