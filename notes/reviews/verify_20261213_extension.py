@@ -2200,6 +2200,33 @@ def verify_single_ghost():
             REV/("2026-12-13-lower-single"+ext) for ext in (".md",".py",".json")]
 
 
+def verify_unmarked():
+    base=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    a=read(base/"checks.json")
+    b=read(base/"product.json")
+    c=read(REV/"2026-12-13-annular-unmarked.json")
+    d=read(REV/"2026-12-13-annular-product.json")
+    g=[v for k in ("handle","planar") for v in c[k].values()]
+    require(sum(v["placements"] for v in g)==16 and all(v["nonzero"]==0 for v in g)
+            and [sum(sum(t["insertions"].values()) for t in a[k])
+                 for k in ("normal_and_tangent","zero_flux")]==[406205,113815],
+            "Homogeneous unmarked vanishing")
+    require(len(d["maximal"])==14 and len(d["gaussian"])==6
+            and len(d["cycle_determinants"])==9 and len(d["direct"])==6
+            and all([0,-4*n,0,-4*n,0]==rest for n,*rest in d["direct"])
+            and all([0,-4*int(n),0,-4*int(n),0]==v for n,v in b["matrix_units"].items()),
+            "Ordered charged product checks")
+    for r in d["maximal"]:
+        m=r["m"]
+        h=m//4
+        if m%4 in (1,2):
+            require(r["values"]==[factorial(2*h)//(h+1)*
+                    ((-1)**i if m%4==1 else i%2) for i in range(m+1)],"Extremal rim")
+    return [base/f for f in ("README.md","check.py","checks.json","product.md",
+            "product.py","product.json")]+[REV/("2026-12-13-annular-"+s+ext) for s in
+            ("unmarked","product") for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2270,6 +2297,7 @@ def assessment():
     evidence += verify_four_inputs()
     evidence += verify_five_paper()
     evidence += verify_single_ghost()
+    evidence += verify_unmarked()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(3,8),
                   "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(15,64), "D1": Fraction(1,8), "D3": Fraction(1,4)}

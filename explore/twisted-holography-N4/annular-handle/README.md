@@ -1,5 +1,11 @@
 # A one-handle coefficient from two marked angular responses
 
+For a test of the unmarked theory, the [degree obstruction](unmarked/README.md)
+covers simultaneous exterior contractions and the specified homogeneous
+contact terms. The [charged product](unmarked/product.md) and its
+[all-genus coefficients](../../../notes/reviews/2026-12-13-annular-product.md)
+give a nonzero comparison on cochains under these assumptions.
+
 The [transverse brane calculation](perpendicular/README.md) derives the
 point coupling for a frozen probe. The [polynomial extension](perpendicular/tachyon.md)
 fixes the operator ordering of its normal-coordinate source.
