@@ -2742,6 +2742,32 @@ def verify_shears():
     return [b/f for f in ("translation_seven.md","shear.md","shear.py","shear.json")]
 
 
+def verify_level_eight():
+    b = ROOT/"explore/physics/3d-induced-level"
+    s = read(b/"derivatives.json")["spins"]
+    p = read(b/"level_eight.json")
+    u = read(REV/"2026-12-13-level-six.json")
+    a = read(b/"level_six.json")
+    require(u["dims"] == [11,109,243,152,21] and
+            all(v["final"] == u["rows"][v["factor"]]["last"] for v in a["cases"]),
+            "Independent zero-level charge strata")
+    require([r["final"] for r in s] == [[0,3,18,1],[0,3,24,5],[0,3,27,20]]
+            and all(r["E3_high"] == [[2,4,1]] for r in s)
+            and s[-1]["target_ghost_orders"] == [[1,2,5],[1,3,4]],
+            "Differentiated fourth arrows")
+    require([sum(j["dimensions"].values()) for j in p] == [1160,2412],
+            "Complete neutral relative complexes")
+    for j,r in zip(p,s[1:]):
+        cases = {v["factor"]:v for v in j["cases"]}
+        require(j["J"] == r["J"] and cases["generic"]["E3"] == r["E3"]+[0,0]
+                and cases["generic"]["K"] == r["final"]+[0,0]
+                and {k:v["defect_bounds"][0] for k,v in cases.items()} ==
+                {"generic":0,"0,1":0,"-1,1":2,"1,1":1,"1,0,1":2,"1,-1,1":1},
+                "All neutral charge comparisons")
+    return ([b/(n+e) for n in ("level_eight","derivatives") for e in (".md",".py",".json")]
+            + [REV/("2026-12-13-level-six"+e) for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2836,6 +2862,7 @@ def assessment():
     evidence += verify_joined_disks()
     evidence += verify_spin_six()
     evidence += verify_shears()
+    evidence += verify_level_eight()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}

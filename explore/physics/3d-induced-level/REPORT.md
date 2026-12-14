@@ -9,6 +9,12 @@ classifies this sector at every ratio, including exceptional
 specializations. These results supersede the corresponding open
 entries in the original two-loop survey below.
 
+The [differentiated representatives](derivatives.md) and
+[rank calculation through spin eight](level_eight.md) give a
+single comparison criterion at each of spins six, seven and eight.
+The [second polynomial elimination](../../../notes/reviews/2026-12-13-level-six.md)
+tests the spin-six zero-level theory on all its exceptional strata.
+
 ## 1. Setup [drv]
 
 Absolute gauge-neutral complex, fixed $J_w=4J$, flavour $f$, $r=\tfrac12$, $W=0$; $a=N_B+N_\psi$, $Q_n$ lowers $a$ by $n$ ⇒ $d_{2m}:E^{R,a}\to E^{R+1,a-2m}$.
