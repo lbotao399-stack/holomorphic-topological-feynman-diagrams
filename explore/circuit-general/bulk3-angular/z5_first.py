@@ -29,7 +29,7 @@ def select(index):
         if r["index"] == index
     )
     route = ref["route"].copy()
-    assert route["core"] == "Z5" and route["centers"] == [0, 4]
+    assert route["core"] == "Z5" and route["centers"] in ([0, 4], [0, 5], [0, 7])
     route["edges"] = tuple(map(tuple, route["edges"]))
     TARGETS.setdefault("Z5", ("Z5", False, SKEL["Z5"]))
     return ref, route
@@ -99,9 +99,10 @@ def tensor(index, entries, rel):
     ref, route = select(index)
     K = {k: Q(v) for k, v in ref["channels"].items()}
     free = {r["slot"]: {k: Q(v) for k, v in r["channels"].items()} for r in entries}
-    if index in (75, 96, 127, 129):
+    if ROWS[index]["edges"][15] == [9, 10]:
         free[47] = combine((1, free[46]), (-Q(3, 8), K))
     else:
+        assert ROWS[index]["edges"][15] == [10, 11]
         free[47] = scale(Q(3, 8), K)
     currents = rel.reconstruct(K, free)
     return dict(
@@ -125,9 +126,7 @@ def main(index, folder, stop, worker):
         return
     ref, route = select(index)
     rel = CurrentRelations(ROWS[index])
-    assert rel.free[-1] == 47 and len(rel.free) == (
-        15 if index in (73, 75, 96, 117, 127) else 8
-    )
+    assert rel.free[-1] == 47 and len(rel.free) == (8 if index in (129, 150) else 15)
     slots = rel.free[:-1]
     folder.mkdir(exist_ok=True, parents=True)
     produce(index, folder, slots)
@@ -163,7 +162,11 @@ def main(index, folder, stop, worker):
 
 if __name__ == "__main__":
     p = ArgumentParser()
-    p.add_argument("index", type=int, choices=[73, 75, 96, 117, 127, 129, 150])
+    p.add_argument(
+        "index",
+        type=int,
+        choices=[69, 70, 71, 73, 74, 75, 76, 82, 90, 95, 96, 117, 127, 129, 144, 150],
+    )
     p.add_argument("--archive", type=Path)
     p.add_argument("--scalar-only", action="store_true")
     p.add_argument("--worker", type=int, help="evaluate one slot in a prepared archive")

@@ -112,6 +112,15 @@ to 106 of 410. Their [independent replay](../../../notes/reviews/2026-12-13-z5-m
 also finds all 73 common choices of eight edges recovering the
 currents simultaneously on the seven zigzags.
 
+The [incident triangles](z5_triangles.md) add 69, 70, 71 and 74.
+[Graphs 82 and 90](z5_quadratic.md) bring the first tensors to
+112 of 410. On 82, 90, 96 and 127, second responses recover every
+exceptional first direction. Independent checks cover
+[joint subfamilies](../../../notes/reviews/2026-12-13-z5-binary.md),
+[the first defects](../../../notes/reviews/2026-12-13-z5-geometry.md),
+[twelve differentiated integrals](../../../notes/reviews/2026-12-13-z5-differentiated.md)
+and [a direct square](../../../notes/reviews/2026-12-13-z5-square.md).
+
 ## Several dipoles
 
 [Joint moments](simultaneous.md) on the same graph satisfy a determinant

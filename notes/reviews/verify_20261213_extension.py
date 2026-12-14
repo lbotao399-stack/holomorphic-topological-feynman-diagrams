@@ -5077,6 +5077,42 @@ def verify_marked_blocks_and_law():
     return [b/(n+e) for n in ("marked_blocks","fixed_marked","disk_law") for e in (".md",".py",".json")]
 
 
+def verify_triangle_first_and_exceptional_squares():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    rev="2026-12-13-z5-"
+    names=("binary","geometry","square","differentiated")
+    a,c,d,e=(read(REV/(rev+n+".json")) for n in names)
+    t=read(b/"z5_triangles.json")
+    q=read(b/"z5_quadratic.json")
+    first=(69,70,71,74,82,90)
+    square=(82,90,96,127)
+    require(t["checked"]==136 and [g["positive"] for g in t["graphs"]]==[19,22,16,31,30,32]
+            and [g["index"] for g in q]==list(square)
+            and [g["exceptional"]["real"] for g in q]==[4,6,10,6] and d["rows"]==14305,
+            "Incidence subdivisions and the defective directions on four other tensors")
+    for ids,reviews,stem,solves in ((first,a["graphs"]+c["graphs"],"current_",10400),(square,e,"squares_",31850)):
+        require([y["chart"]["index"] for y in reviews]==list(ids),"Six first and four square inputs")
+        for r in reviews:
+            i=r["chart"]["index"]
+            x=read(b/(stem+str(i)+".json"))
+            terms={v["slot"]:v["channels"] for v in x["integrals"]}
+            require(r["chart"]["solves"]==solves and len(terms)==(14 if stem=="current_" else 3+(i==82))
+                    and len(r["planes"])==(14 if stem=="current_" else 3)
+                    and all(terms[p["slot"]]==p["euler"]["channels"] for p in r["planes"]),
+                    "Independent Euler comparison at "+str(i))
+            if stem=="current_":
+                require(len(x["currents"])==16 and x["rank"]==33
+                        and x["checks"]["row_rank"]==r["tensor"]["rank"]
+                        and [x["checks"]["signs"].count(k) for k in (1,-1,0)]==r["tensor"]["signs"],
+                        "All original edges and three dipoles at "+str(i))
+            elif i==82:
+                require(d["euler"]["channels"] in terms.values(),"Direct square at level ten")
+    return ([b/(s+str(i)+".json") for s,ids in (("current_",first),("squares_",square)) for i in ids]
+            +[b/"z5_squares.py",b/"z5_first.py",b/"z5_mixed.py"]
+            +[p/(n+ext) for p,ns in ((b,("z5_triangles","z5_quadratic")),(REV,[rev+n for n in names]))
+              for n in ns for ext in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5301,6 +5337,7 @@ def assessment():
     evidence += verify_second_ward_triangle()
     evidence += verify_bare_ghosts()
     evidence += verify_marked_blocks_and_law()
+    evidence += verify_triangle_first_and_exceptional_squares()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

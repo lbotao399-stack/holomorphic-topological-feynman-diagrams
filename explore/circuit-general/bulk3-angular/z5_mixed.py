@@ -6,7 +6,7 @@ from flint import nmod_poly
 from z5_general import load, minors, algebra, supports, primitive, Z
 
 
-def multiply(index, ratio):
+def multiply(index, ratio, determinant_sign=1):
     E, I = load(index)
     # Relation between the last two channels. Only source 8 contributes.
     for w in E:
@@ -36,7 +36,7 @@ def multiply(index, ratio):
     assert L * B == sp.Matrix.vstack(sp.zeros(1, 3), T)
     f = primitive([str(x) for x in T.inv()[0, :]])
     d = f[0] * f[2] - f[1] * f[1]
-    assert d > 0
+    assert determinant_sign in (-1, 1) and determinant_sign * d > 0
     mask = [i for i, r in enumerate(E) if r[2]]
     assert mask == list(range(10, 16))
     return dict(
