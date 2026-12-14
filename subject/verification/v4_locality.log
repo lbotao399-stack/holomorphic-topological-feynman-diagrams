@@ -1,0 +1,38 @@
+$ python3 v4_locality.py only=elimination + only=<path, parallel, triangle cases>
+== Lemma sourced Gaussian elimination (exact)
+300 random instances (|V|=3..9, multi-edges, H=1..3, T=1..2): det identity 300, trace identity 300, current formula 300
+control: same identities with lambda' = lambda_R - E^T lambda_o (sign flipped) fail generically -> checked below
+control: flipped-sign kappa' breaks the trace identity in 49/50 instances
+== Proposition dressed edge: int t^(alpha-1) U_S^-A U_{S/pq}^-B = Gamma(A+B)/(Gamma(A)Gamma(B)) I_{A+B}(S-hat; alpha, A)
+S = path p-v-q (|S|=2, n(S^)=1) A=0.7 B=1.6 alpha=[1.2472, 0.3528] margin 0.35 vmax 4.92: LHS 2.56292993228 RHS 2.56292993228 rel 9.5e-15; closed form Gamma(a1)Gamma(a2)/Gamma(B) = 2.56292993228; U-identity True; h 0.04/0.04; 0.0s
+S = path p-v-q (|S|=2, n(S^)=1) A=1.0 B=1.0 alpha=[0.4664, 0.5336] margin 0.47 vmax 4.64: LHS 3.15922834299 RHS 3.15922834299 rel 6.7e-16; closed form Gamma(a1)Gamma(a2)/Gamma(B) = 3.15922834299; U-identity True; h 0.04/0.04; 0.0s
+S = path p-v-q (|S|=2, n(S^)=1) A=1.3 B=0.45 alpha=[0.225, 0.225] margin 0.22 vmax 5.37: LHS 8.34620561449 RHS 8.34620561449 rel 2.2e-16; closed form Gamma(a1)Gamma(a2)/Gamma(B) = 8.34620561449; U-identity True; h 0.04/0.04; 0.0s
+S = two parallel edges p,q (|S|=2, n(S^)=2) A=0.7 B=1.6 alpha=[1.9503, 1.9497] margin 0.35 vmax 4.93: LHS 4.99429317982 RHS 4.99429317982 rel 1.6e-15; closed form B(a1-B, A-a1+B) = 4.99429317982; U-identity True; h 0.04/0.04; 0.0s
+S = two parallel edges p,q (|S|=2, n(S^)=2) A=1.0 B=1.0 alpha=[1.6279, 1.3721] margin 0.37 vmax 4.87: LHS 3.41327941819 RHS 3.41327941819 rel 8.9e-16; closed form B(a1-B, A-a1+B) = 3.41327941819; U-identity True; h 0.04/0.04; 0.0s
+S = two parallel edges p,q (|S|=2, n(S^)=2) A=1.3 B=0.45 alpha=[1.1347, 1.0653] margin 0.45 vmax 4.68: LHS 2.14498630856 RHS 2.1449863086 rel 1.9e-11; closed form B(a1-B, A-a1+B) = 2.14498630856; U-identity True; h 0.04/0.04; 0.0s
+S = triangle, p,q adjacent (|S|=3, n(S^)=2) A=0.7 B=1.6 alpha=[1.9492, 0.8978, 1.053] margin 0.35 vmax 4.93: LHS 5.30166710711 RHS 5.30166710908 rel 3.7e-10; U-identity True; h 0.04/0.035; 2.4s
+S = triangle, p,q adjacent (|S|=3, n(S^)=2) A=1.0 B=1.0 alpha=[1.5159, 0.718, 0.7661] margin 0.48 vmax 4.60: LHS 5.43403756843 RHS 5.43403756843 rel 4.4e-13; U-identity True; h 0.04/0.035; 2.3s
+S = triangle, p,q adjacent (|S|=3, n(S^)=2) A=1.3 B=0.45 alpha=[0.9998, 0.3667, 0.8335] margin 0.37 vmax 4.88: LHS 6.58092810088 RHS 6.58092810089 rel 1.4e-12; U-identity True; h 0.04/0.035; 2.2s
+total 9.3s
+GUARD: exit 0, peak rss 130 MB, wall 9.5 s
+
+$ python3 v4_locality.py "only=S = square, p,q opposite|0.7,1.6" "only=S = square, p,q opposite|1.0,1.0"
+== Proposition dressed edge: int t^(alpha-1) U_S^-A U_{S/pq}^-B = Gamma(A+B)/(Gamma(A)Gamma(B)) I_{A+B}(S-hat; alpha, A)
+S = square, p,q opposite (|S|=4, n(S^)=2) A=0.7 B=1.6 alpha=[1.0711, 0.8787, 0.7191, 1.231] margin 0.35 vmax 4.93: LHS 6.29077807117 RHS 6.29077882302 rel 1.2e-07; U-identity True; h 0.035/0.055; 438.6s
+S = square, p,q opposite (|S|=4, n(S^)=2) A=1.0 B=1.0 alpha=[0.8164, 0.7461, 0.5664, 0.8711] margin 0.44 vmax 4.71: LHS 9.84820691135 RHS 9.84820693825 rel 2.7e-09; U-identity True; h 0.035/0.055; 299.9s
+total 739.2s
+GUARD: exit 0, peak rss 155 MB, wall 739.9 s
+
+$ python3 v4_locality.py "only=S = square, p,q opposite|1.3,0.45" "only=S = square, p,q adjacent|0.7,1.6"
+== Proposition dressed edge: int t^(alpha-1) U_S^-A U_{S/pq}^-B = Gamma(A+B)/(Gamma(A)Gamma(B)) I_{A+B}(S-hat; alpha, A)
+S = square, p,q opposite (|S|=4, n(S^)=2) A=1.3 B=0.45 alpha=[0.4532, 0.5742, 0.5936, 0.579] margin 0.45 vmax 4.68: LHS 16.7289661206 RHS 16.7289661306 rel 6.0e-10; U-identity True; h 0.035/0.055; 393.7s
+S = square, p,q adjacent (|S|=4, n(S^)=2) A=0.7 B=1.6 alpha=[1.9545, 0.4942, 0.9247, 0.5266] margin 0.35 vmax 4.94: LHS 16.1923813662 RHS 16.1923819813 rel 3.8e-08; U-identity True; h 0.035/0.055; 339.9s
+total 734.1s
+GUARD: exit 0, peak rss 175 MB, wall 735.0 s
+
+$ python3 v4_locality.py "only=S = square, p,q adjacent|1.0,1.0" "only=S = square, p,q adjacent|1.3,0.45"
+== Proposition dressed edge: int t^(alpha-1) U_S^-A U_{S/pq}^-B = Gamma(A+B)/(Gamma(A)Gamma(B)) I_{A+B}(S-hat; alpha, A)
+S = square, p,q adjacent (|S|=4, n(S^)=2) A=1.0 B=1.0 alpha=[1.3855, 0.3889, 0.4921, 0.7335] margin 0.39 vmax 4.83: LHS 19.2338513525 RHS 19.233851506 rel 8.0e-09; U-identity True; h 0.035/0.055; 421.2s
+S = square, p,q adjacent (|S|=4, n(S^)=2) A=1.3 B=0.45 alpha=[0.8955, 0.3613, 0.4037, 0.5395] margin 0.36 vmax 4.90: LHS 24.3961809671 RHS 24.3961809921 rel 1.0e-09; U-identity True; h 0.035/0.055; 322.3s
+total 743.6s
+GUARD: exit 0, peak rss 165 MB, wall 744.7 s

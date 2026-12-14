@@ -1,0 +1,8 @@
+polygon H=2: htk K = -5/2; (-1)^H det/H! = -5/2
+polygon H=3: htk K = 35/3; (-1)^H det/H! = 35/3
+polygon H=4: htk K = 735/2; (-1)^H det/H! = 735/2
+polygon H=5: htk K = -58212; (-1)^H det/H! = -58212
+theta (H,T)=(0,1): htk K = 1*pi
+K4-e (H,T)=(1,1), lambda=(1,-2,3): htk K(m=0) = 2/3*pi; K(m=y_(1,2)) = -1*pi
+total 0.1s
+GUARD: exit 0, peak rss 92 MB, wall 2.2 s

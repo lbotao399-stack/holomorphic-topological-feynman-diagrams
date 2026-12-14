@@ -1,0 +1,70 @@
+$ python3 v2_uv_limit.py validate theta   (its bigon section, root v*=1 only, is superseded by the next run)
+== validation of the vectorized evaluator (vnum) against the exact form code (vlib), random points
+max relative difference over theta (H=0) and K4-e (H=1), kappa != 0, insertion y_e: 1.1e-13
+== (H,T)=(0,1), theta graph (3 edges 0->1, root 1); local kernel K = pi (Exercise 2)
+projective integral of own density: 3.1415926537185  (pi = 3.1415926535898)
+kappa_0=0, L=inf: eps=1: 3.1415926133 (diff -4.03e-08); eps=0.1: 3.1415926434 (diff -1.02e-08); eps=0.01: 3.1415926456 (diff -7.98e-09); eps=0.001: 3.1415926552 (diff +1.58e-09); eps=0.0001: 3.1415926368 (diff -1.68e-08); eps=1e-06: 3.1415926593 (diff +5.69e-09); eps=1e-08: 3.1415926555 (diff +1.87e-09)
+kappa_0=0, L=10: eps=1: 1.1096033249 (diff -2.03e+00); eps=0.1: 2.3559843234 (diff -7.86e-01); eps=0.01: 2.8793702346 (diff -2.62e-01); eps=0.001: 3.0573433152 (diff -8.42e-02); eps=0.0001: 3.1148199491 (diff -2.68e-02); eps=1e-06: 3.1389099721 (diff -2.68e-03); eps=1e-08: 3.1413243314 (diff -2.68e-04)
+kappa_0=1, L=inf: eps=1: -0.5492154492 (diff -3.69e+00); eps=0.1: 2.5203140501 (diff -6.21e-01); eps=0.01: 3.0759414985 (diff -6.57e-02); eps=0.001: 3.1349910321 (diff -6.60e-03); eps=0.0001: 3.1409321081 (diff -6.61e-04); eps=1e-06: 3.1415860536 (diff -6.60e-06); eps=1e-08: 3.1415925894 (diff -6.42e-08)
+kappa_0=1, L=10: eps=1: -0.0673303851 (diff -3.21e+00); eps=0.1: 1.9145783239 (diff -1.23e+00); eps=0.01: 2.8201964484 (diff -3.21e-01); eps=0.001: 3.0509518587 (diff -9.06e-02); eps=0.0001: 3.1141661100 (diff -2.74e-02); eps=1e-06: 3.1389033731 (diff -2.69e-03); eps=1e-08: 3.1413242654 (diff -2.68e-04)
+kappa_0=3, L=inf: eps=1: -0.1216939181 (diff -3.26e+00); eps=0.1: -0.3679306257 (diff -3.51e+00); eps=0.01: 2.5790193480 (diff -5.63e-01); eps=0.001: 3.0824702199 (diff -5.91e-02); eps=0.0001: 3.1356508098 (diff -5.94e-03); eps=1e-06: 3.1415332084 (diff -5.94e-05); eps=1e-08: 3.1415920609 (diff -5.93e-07)
+kappa_0=3, L=10: eps=1: -0.0798033020 (diff -3.22e+00); eps=0.1: -0.2019826145 (diff -3.34e+00); eps=0.01: 2.3718767967 (diff -7.70e-01); eps=0.001: 3.0001015875 (diff -1.41e-01); eps=0.0001: 3.1089382946 (diff -3.27e-02); eps=1e-06: 3.1388505816 (diff -2.74e-03); eps=1e-08: 3.1413237370 (diff -2.69e-04)
+cross-check kappa_0=1, eps=0.01, L=inf: mpmath (exact-form code, u<=40) 3.07594148938; numpy DE 3.075941498525
+total 330.7s
+GUARD: exit 0, peak rss 69 MB, wall 331.4 s
+
+[exited with code 0]
+
+$ python3 v2_uv_limit.py bigon
+== Calculation calc:uv (a): bigon 0->1->0, (H,T)=(0,1), kappa_1=1, kappa_0=-1; the root is not stated in the text
+root v*=0 (C=[[-1, -1]]): i^-1 K^(2,14) = -0.49676961681553047316
+root v*=1 (C=[[1, 1]]): i^-1 K^(2,14) = 0.49676961681553047316
+text interval (-0.496769616816, -0.496769616815); text closed form -4e^-eps int e^(u^2) du = -0.49676961681553047316
+root 0, n=1 (odd), limit 0 expected (Cor. vanishing): eps=1e-2: -0.26991547; eps=1e-4: -0.028175021; eps=1e-6: -0.0028273557; eps=1e-8: -0.00028283202
+total 1.5s
+GUARD: exit 0, peak rss 35 MB, wall 1.7 s
+
+$ python3 v2_uv_limit.py k4e ins=0
+== (H,T)=(1,1), K4-e: edges (0,1),(0,2),(1,2),(1,3),(2,3), root 3; lambda=(1,-2,3) on 0,1,2; kappa=(2,-1,1)
+m=0: local kernel K (projective, h=0.15 / 0.12): 2.0944760608 / 2.0944093053; K/pi ~ ((12-sqrt(0))/18); 128s
+   m=0 kappa=off eps=1 L=inf: K^(eps,L) = 2.09559056  (diff to K +1.18e-03); 34s
+   m=0 kappa=on eps=0.1 L=inf: K^(eps,L) = -0.20269429  (diff to K -2.30e+00); 46s
+   m=0 kappa=on eps=0.01 L=inf: K^(eps,L) = 0.79173774  (diff to K -1.30e+00); 29s
+   m=0 kappa=on eps=0.001 L=inf: K^(eps,L) = 1.64987595  (diff to K -4.45e-01); 35s
+   m=0 kappa=on eps=0.0001 L=inf: K^(eps,L) = 1.95804695  (diff to K -1.36e-01); 44s
+   m=0 kappa=on eps=1e-06 L=inf: K^(eps,L) = 2.08178931  (diff to K -1.26e-02); 30s
+   m=0 kappa=on eps=0.0001 L=10: K^(eps,L) = 1.95860813  (diff to K -1.36e-01); 11s
+total 356.6s
+GUARD: exit 0, peak rss 389 MB, wall 357.0 s
+
+$ python3 v2_uv_limit.py face=0,off,1,inf,0.15 face=0,off,1,inf,0.12
+K4-e (H,T)=(1,1) m=0 kappa=off eps=1 L=inf h=0.15: K^(eps,L) = 2.094572849; faces [0.373772, 0.373772, 0.599485, 0.373772, 0.373772]; 252s
+K4-e (H,T)=(1,1) m=0 kappa=off eps=1 L=inf h=0.12: K^(eps,L) = 2.094428062; faces [0.373748, 0.373748, 0.599436, 0.373748, 0.373748]; 682s
+GUARD: exit 0, peak rss 348 MB, wall 934.2 s
+
+$ python3 v2_uv_limit.py face=0,on,1e-8,inf,0.2 face=0,on,1e-6,10,0.2 face=0,on,1e-6,inf,0.15
+K4-e (H,T)=(1,1) m=0 kappa=on eps=1e-8 L=inf h=0.2: K^(eps,L) = 2.094035740; faces [0.373682, 0.373682, 0.599308, 0.373682, 0.373682]; 150s
+K4-e (H,T)=(1,1) m=0 kappa=on eps=1e-6 L=10 h=0.2: K^(eps,L) = 2.093287016; faces [0.373485, 0.373504, 0.599309, 0.373475, 0.373514]; 61s
+K4-e (H,T)=(1,1) m=0 kappa=on eps=1e-6 L=inf h=0.15: K^(eps,L) = 2.081391719; faces [0.37155, 0.371569, 0.595152, 0.371542, 0.371579]; 308s
+GUARD: exit 0, peak rss 384 MB, wall 519.8 s
+
+$ python3 v2_uv_limit.py kloc=y
+K4-e (H,T)=(1,1) m=y: local kernel (projective DE, h=0.15) = -3.1417126585; K/pi = -1.000038199; 98s
+K4-e (H,T)=(1,1) m=y: local kernel (projective DE, h=0.12) = -3.1416135294; K/pi = -1.000006645; 243s
+K4-e (H,T)=(1,1) m=y: local kernel (projective DE, h=0.1) = -3.1415969013; K/pi = -1.000001352; 256s
+GUARD: exit 0, peak rss 350 MB, wall 598.0 s
+
+$ python3 v2_uv_limit.py face=y,off,1,inf,0.2 face=y,on,{1e-1,1e-2,1e-3,1e-4,1e-6,1e-8},inf,0.2 face=y,on,1e-6,10,0.2
+K4-e (H,T)=(1,1) m=y kappa=off eps=1 L=inf h=0.2: K^(eps,L) = -3.143582546; faces [-0.398626, -0.518593, -1.309146, -0.578573, -0.338645]; 119s
+K4-e (H,T)=(1,1) m=y kappa=on eps=1e-1 L=inf h=0.2: K^(eps,L) = 0.167893384; faces [0.076449, 0.014183, -0.004664, 0.055409, 0.026516]; 169s
+K4-e (H,T)=(1,1) m=y kappa=on eps=1e-2 L=inf h=0.2: K^(eps,L) = -1.202110193; faces [-0.131124, -0.20667, -0.528341, -0.189525, -0.146451]; 108s
+K4-e (H,T)=(1,1) m=y kappa=on eps=1e-3 L=inf h=0.2: K^(eps,L) = -2.447551587; faces [-0.310367, -0.407913, -1.012958, -0.443121, -0.273193]; 85s
+K4-e (H,T)=(1,1) m=y kappa=on eps=1e-4 L=inf h=0.2: K^(eps,L) = -2.921573255; faces [-0.372035, -0.483836, -1.210305, -0.537405, -0.317993]; 71s
+K4-e (H,T)=(1,1) m=y kappa=on eps=1e-6 L=inf h=0.2: K^(eps,L) = -3.120707652; faces [-0.39601, -0.51507, -1.298559, -0.574555, -0.336514]; 77s
+K4-e (H,T)=(1,1) m=y kappa=on eps=1e-8 L=inf h=0.2: K^(eps,L) = -3.140993997; faces [-0.398333, -0.518194, -1.307939, -0.578124, -0.338404]; 57s
+K4-e (H,T)=(1,1) m=y kappa=on eps=1e-6 L=10 h=0.2: K^(eps,L) = -3.139298488; faces [-0.398018, -0.517734, -1.307806, -0.577546, -0.338194]; 20s
+GUARD: exit 0, peak rss 380 MB, wall 707.3 s
+
+$ post-processing of the h=0.2 values above: fit K(x) = K0 + a x + b x^2, x = sqrt(eps), eps = 1e-4, 1e-6, 1e-8
+m=0: K0 = 2.095395, a = -13.591, b = -14.34; kappa-off value at the same h (eps-independent) 2.095591; K0 - ref = -2.0e-04
+m=y: K0 = -3.143252, a = 22.586, b = -41.85; kappa-off value at the same h (eps-independent) -3.143583; K0 - ref = +3.3e-04

@@ -1,0 +1,57 @@
+== Lemma graded traces: X = M^-1 dM (integer form adj(M) dM), random symmetric families
+n=2 K=5: nonzero comps of tr X^(2j), j=1..2: [0, 0]; tr X^(odd 3..): [0]; tr Y^j j=1..2: [0, 0]; det Y comps 0; Y entries nonzero 4/4; control det(generic 2-form matrix) comps 5; 0.0s
+n=3 K=7: nonzero comps of tr X^(2j), j=1..3: [0, 0, 0]; tr X^(odd 3..): [0, 21]; tr Y^j j=1..3: [0, 0, 0]; det Y comps 0; Y entries nonzero 9/9; control det(generic 2-form matrix) comps 7; 0.0s
+n=4 K=9: nonzero comps of tr X^(2j), j=1..4: [0, 0, 0, 0]; tr X^(odd 3..): [0, 126, 0]; tr Y^j j=1..4: [0, 0, 0, 0]; det Y comps 0; Y entries nonzero 16/16; control det(generic 2-form matrix) comps 9; 0.1s
+n=5 K=10: nonzero comps of tr X^(2j), j=1..5: [0, 0, 0, 0, 0]; tr X^(odd 3..): [0, 252, 0, 10]; tr Y^j j=1..5: [0, 0, 0, 0, 0]; det Y comps 0; Y entries nonzero 25/25; control det(generic 2-form matrix) comps 1; 0.6s
+n=6 K=12: nonzero comps of tr X^(2j), j=1..6: [0, 0, 0, 0, 0, 0]; tr X^(odd 3..): [0, 792, 0, 220, 0]; tr Y^j j=1..6: [0, 0, 0, 0, 0, 0]; det Y comps 0; Y entries nonzero 36/36; control det(generic 2-form matrix) comps 1; 6.7s
+== Theorem square: Pf(A)^Pf(A)=0 (n even), Pf(A)=0 and det(A)=0 (n odd); A ~ dM adj(M) dM
+n=1 K=3: A antisymmetric True; Pf comps 0; Pf^Pf comps 0; det A comps 0; Pf^2-det comps 0; 0.0s
+n=2 K=5: A antisymmetric True; Pf comps 9; Pf^Pf comps 0; det A comps 0; Pf^2-det comps 0; 0.0s
+   control n=2: generic antisymmetric 2-form matrix: Pf^Pf comps 5; Pf^2 - det comps 0 (expect 0)
+n=3 K=7: A antisymmetric True; Pf comps 0; Pf^Pf comps 0; det A comps 0; Pf^2-det comps 0; 0.0s
+n=4 K=9: A antisymmetric True; Pf comps 126; Pf^Pf comps 0; det A comps 0; Pf^2-det comps 0; 0.0s
+   control n=4: generic antisymmetric 2-form matrix: Pf^Pf comps 9; Pf^2 - det comps 0 (expect 0)
+n=5 K=11: A antisymmetric True; Pf comps 0; Pf^Pf comps 0; det A comps 0; Pf^2-det comps 0; 0.2s
+n=6 K=13: A antisymmetric True; Pf comps 1716; Pf^Pf comps 0; det A comps 0; Pf^2-det comps 0; 2.4s
+== Theorem square on graph families M = C t C^T (random graphs, random integer t)
+graph n=2 N=4 (attempt 2): Pf comps 3; Pf^Pf comps 0; det A comps 0
+graph n=2 N=5 (attempt 2): Pf comps 5; Pf^Pf comps 0; det A comps 0
+graph n=2 N=6 (attempt 1): Pf comps 5; Pf^Pf comps 0; det A comps 0
+graph n=3 N=7 (attempt 1): Pf comps 0; Pf^Pf comps 0; det A comps 0
+graph n=4 N=8 (attempt 1): Pf comps 31; Pf^Pf comps 0; det A comps 0
+graph n=4 N=9 (attempt 2): Pf comps 61; Pf^Pf comps 0; det A comps 0
+graph n=4 N=10 (attempt 1): Pf comps 80; Pf^Pf comps 0; det A comps 0
+graph n=5 N=11 (attempt 1): Pf comps 0; Pf^Pf comps 0; det A comps 0
+graph n=6 N=12 (attempt 3): Pf comps 386; Pf^Pf comps 0; det A comps 0
+graph n=6 N=13 (attempt 1): Pf comps 326; Pf^Pf comps 0; det A comps 0
+== Lemma Pfaffian against one column: Pf(A) ^ wedge_{r!=c} (dM w)_r = 0, w = M^-1 e_c
+n=2 K=3: columns c with Pf^prod = 0: 2/2; control random v (expect nonzero): 2/2; prod alone nonzero: 2/2; Pf comps 3; 0.0s
+n=2 K=4: columns c with Pf^prod = 0: 2/2; control random v (expect nonzero): 2/2; prod alone nonzero: 2/2; Pf comps 6; 0.0s
+n=2 K=5: columns c with Pf^prod = 0: 2/2; control random v (expect nonzero): 2/2; prod alone nonzero: 2/2; Pf comps 10; 0.0s
+n=4 K=7: columns c with Pf^prod = 0: 4/4; control random v (expect nonzero): 4/4; prod alone nonzero: 4/4; Pf comps 35; 0.0s
+n=4 K=8: columns c with Pf^prod = 0: 4/4; control random v (expect nonzero): 4/4; prod alone nonzero: 4/4; Pf comps 70; 0.0s
+n=4 K=9: columns c with Pf^prod = 0: 4/4; control random v (expect nonzero): 4/4; prod alone nonzero: 4/4; Pf comps 126; 0.0s
+n=6 K=11: columns c with Pf^prod = 0: 6/6; control random v (expect nonzero): 6/6; prod alone nonzero: 6/6; Pf comps 462; 0.1s
+n=6 K=12: columns c with Pf^prod = 0: 6/6; control random v (expect nonzero): 6/6; prod alone nonzero: 6/6; Pf comps 924; 0.3s
+== Theorem edge dipole: T=1, kappa=0, n even, lambda^1 dipole on a non-bridge edge => Omega = 0 (all components)
+   graphs: Hamiltonian cycle + chords, simple, proper-subset count (D-1)|I_S|<=D|V_S|-D-1 with D=H+1; kept only if the generic-lambda control Omega != 0; dipole placed on every non-bridge edge
+n=2 H=1 N=5 (deg Omega=4): 12 graphs (13 sampled); edge dipole Omega=0: 60/60; generic-lambda control comps [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]; T=0 dipole nonzero 12/12; exploratory non-adjacent dipole Omega=0: 0/12; 0.1s
+n=2 H=1 N=6 (deg Omega=4): 12 graphs (15 sampled); edge dipole Omega=0: 72/72; generic-lambda control comps [12, 12, 12, 9, 9, 12, 12, 12, 12, 12, 12, 12]; T=0 dipole nonzero 12/12; exploratory non-adjacent dipole Omega=0: 6/12; 0.1s
+n=2 H=1 N=8 (deg Omega=4): 9 graphs (9 sampled); edge dipole Omega=0: 72/72; generic-lambda control comps [35, 48, 48, 48, 32, 48, 48, 35, 35]; T=0 dipole nonzero 9/9; exploratory non-adjacent dipole Omega=0: 6/9; 0.1s
+n=2 H=2 N=7 (deg Omega=6): 12 graphs (12 sampled); edge dipole Omega=0: 84/84; generic-lambda control comps [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]; T=0 dipole nonzero 12/12; exploratory non-adjacent dipole Omega=0: 5/12; 0.1s
+n=2 H=2 N=8 (deg Omega=6): 9 graphs (11 sampled); edge dipole Omega=0: 72/72; generic-lambda control comps [22, 22, 22, 13, 22, 22, 22, 22, 22]; T=0 dipole nonzero 9/9; exploratory non-adjacent dipole Omega=0: 5/9; 0.2s
+n=2 H=2 N=9 (deg Omega=6): 6 graphs (6 sampled); edge dipole Omega=0: 54/54; generic-lambda control comps [50, 64, 64, 50, 50, 50]; T=0 dipole nonzero 6/6; exploratory non-adjacent dipole Omega=0: 2/6; 0.1s
+n=2 H=3 N=9 (deg Omega=8): 9 graphs (9 sampled); edge dipole Omega=0: 81/81; generic-lambda control comps [9, 9, 9, 9, 9, 9, 9, 9, 9]; T=0 dipole nonzero 8/9; exploratory non-adjacent dipole Omega=0: 6/9; 0.2s
+n=2 H=3 N=10 (deg Omega=8): 6 graphs (6 sampled); edge dipole Omega=0: 60/60; generic-lambda control comps [35, 35, 35, 35, 35, 35]; T=0 dipole nonzero 6/6; exploratory non-adjacent dipole Omega=0: 5/6; 0.3s
+n=4 H=1 N=9 (deg Omega=8): 9 graphs (9 sampled); edge dipole Omega=0: 81/81; generic-lambda control comps [9, 9, 9, 9, 9, 9, 9, 9, 9]; T=0 dipole nonzero 9/9; exploratory non-adjacent dipole Omega=0: 6/9; 0.5s
+n=4 H=1 N=10 (deg Omega=8): 9 graphs (9 sampled); edge dipole Omega=0: 90/90; generic-lambda control comps [39, 39, 42, 32, 39, 32, 35, 24, 24]; T=0 dipole nonzero 9/9; exploratory non-adjacent dipole Omega=0: 5/9; 0.7s
+n=4 H=1 N=11 (deg Omega=8): 6 graphs (7 sampled); edge dipole Omega=0: 66/66; generic-lambda control comps [105, 79, 75, 100, 105, 70]; T=0 dipole nonzero 6/6; exploratory non-adjacent dipole Omega=0: 2/6; 0.6s
+n=4 H=2 N=13 (deg Omega=12): 6 graphs (7 sampled); edge dipole Omega=0: 78/78; generic-lambda control comps [13, 13, 13, 13, 13, 13]; T=0 dipole nonzero 6/6; exploratory non-adjacent dipole Omega=0: 5/6; 1.7s
+n=4 H=2 N=14 (deg Omega=12): 3 graphs (3 sampled); edge dipole Omega=0: 42/42; generic-lambda control comps [85, 46, 91]; T=0 dipole nonzero 3/3; exploratory non-adjacent dipole Omega=0: 3/3; 1.2s
+n=4 H=3 N=17 (deg Omega=16): 3 graphs (3 sampled); edge dipole Omega=0: 51/51; generic-lambda control comps [17, 17, 17]; T=0 dipole nonzero 3/3; exploratory non-adjacent dipole Omega=0: 0/0; 5.3s
+n=6 H=1 N=13 (deg Omega=12): 6 graphs (6 sampled); edge dipole Omega=0: 78/78; generic-lambda control comps [13, 13, 13, 13, 13, 13]; T=0 dipole nonzero 6/6; exploratory non-adjacent dipole Omega=0: 5/6; 3.0s
+n=6 H=1 N=14 (deg Omega=12): 3 graphs (3 sampled); edge dipole Omega=0: 42/42; generic-lambda control comps [25, 52, 36]; T=0 dipole nonzero 3/3; exploratory non-adjacent dipole Omega=0: 1/3; 2.1s
+n=6 H=2 N=19 (deg Omega=18): 2 graphs (2 sampled); edge dipole Omega=0: 38/38; generic-lambda control comps [19, 19]; T=0 dipole nonzero 2/2; exploratory non-adjacent dipole Omega=0: 0/0; 25.1s
+total 51.9s
+GUARD: exit 0, peak rss 66 MB, wall 52.3 s
+python3 ../atlas/guard.py --rss 3000 --wall 1200 -- python3 v3_vanishing.py  51.61s user 1.79s system 102% cpu 52.274 total

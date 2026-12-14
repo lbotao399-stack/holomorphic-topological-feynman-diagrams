@@ -22,9 +22,9 @@ Credit rules:
 | E1 | textbook: axioms to frontier, worked examples, exercises with solutions, one notation | 10 | 6.5 | §10 worked four-step calculation (banana at $(1,0)$, $\lambda_0^n/n!$ via duality); §9 quantization, §11 notation table; §8 periods; [foundations text](foundations/text/main.pdf) (9 pp: axioms, counting, representation, vanishing, locality, moves, duality, 4 exercises with solutions); [handbook](../notes/lecture-monograph/README.md) (63 pp), [5d CS monograph](../notes/5d-cs-lecture-monograph/README.md), Papers I–III, LLC axiomatic edition | foundations text stating every theorem of F1–F4, S1 with proof; worked calculations; exercises with solutions; notation table |
 | E2 | problem list: numbered problems, precise statements, evidence, status | 5 | 4.5 | 29 problems incl. A9–A12, B7, B8, D3 (gaps and source conflicts); [PROBLEMS.md](PROBLEMS.md): 21 problems A1–D2, each with formula, evidence, status | one list, every problem a formula, with evidence and status, kept current |
 | E3 | literature map and benchmark reproduction | 5 | 3.75 | [literature map](literature/MAP.md): 669 statements of 11 papers, 206 reproduced with replay, 73 inapplicable, 389 open; 3 new reproduction scripts; Fernández, Bittleston, GKW eq. 109, Broadhurst/Schnetz, operatope | every quantitative statement of the parent papers reproduced or marked inapplicable, with replay |
-| E4 | independent verification of the main theorems | 5 | 2.5 | independent exact checks: Pfaffian lemma $n\le6$, atlas admissibility and non-isomorphism, dipole controls; internal AI reviews in `notes/reviews/` | each theorem of the canon re-derived by an independent method; one external human referee report |
+| E4 | independent verification of the main theorems | 5 | 3.75 | [independent verification](verification/INDEPENDENT.md): own code (no htk), 20 statements of the canon, 0 disagreements (exact: counts, local count, chain move, traces, square, column lemma, edge dipole 1121/1121, elimination; numerical instances: UV limit, dressed edge, duality, shift, wheel $6\zeta(3)$, exercises); exact parts replayed; not: $K_{3,3}$ control, proofs of numerical statements; no human referee; independent exact checks: Pfaffian lemma $n\le6$, atlas admissibility and non-isomorphism, dipole controls; internal AI reviews in `notes/reviews/` | each theorem of the canon re-derived by an independent method; one external human referee report |
 | D | dissemination (author's actions) | 10 | 2 | LLC on arXiv (2611.24160) | Papers I–III and the foundations text on arXiv; journal acceptance; external use |
-| | **total** | **100** | **67.25** | | |
+| | **total** | **100** | **68.5** | | |
 
 ## Log
 - 2026-12-14: rubric defined; 51.5.
@@ -38,3 +38,4 @@ Credit rules:
 - 2026-12-14: Proposition 7.5 (fully sourced graphs: B = SP) proved (F2 +0.25); 64.25.
 - 2026-12-14: physics benchmark table, replayed (S2 +1.5); 65.75.
 - 2026-12-14: fixed-vertex theorem in canon, 17 direct-integration controls, replayed (F1 +1.5); 67.25.
+- 2026-12-14: independent re-verification of the canon by own code, 0 disagreements, exact parts replayed; bigon root stated (E4 +1.25); 68.5.

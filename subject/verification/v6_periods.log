@@ -1,0 +1,48 @@
+$ python3 v6_periods.py wheel inclusion
+== Wheel W_3 = K_4: I_2(W_3; 1) = binom(4,2) zeta(3) = 6 zeta(3)
+K4: 16 spanning trees; 6 zeta(3) = 7.212341418957566
+(b) 2 analytic + 3D DE (h=0.08): 7.21234141904830; diff to 6 zeta(3): +9.07e-11
+(b) 2 analytic + 3D DE (h=0.05): 7.21234141895767; diff to 6 zeta(3): +1.07e-13
+(a) direct 5D DE (h=0.3): 7.2131811915; diff +8.40e-04; 5s
+(a) direct 5D DE (h=0.22): 7.2124066985; diff +6.53e-05; 22s
+== P_q(G) in P_{q+1}(G): every integer alpha admissible in eq:Pq at q gives admissible alpha+1_{E-T} at q+1
+theta (|E|=3, h=2, 3 trees) q=2: compositions 3, admissible alpha 0, shifted vectors failing at q+1: 0
+theta (|E|=3, h=2, 3 trees) q=3: compositions 10, admissible alpha 1, shifted vectors failing at q+1: 0
+theta (|E|=3, h=2, 3 trees) q=4: compositions 21, admissible alpha 3, shifted vectors failing at q+1: 0
+C4 (|E|=4, h=1, 4 trees) q=4: compositions 1, admissible alpha 1, shifted vectors failing at q+1: 0
+K4-e (|E|=5, h=2, 8 trees) q=3: compositions 5, admissible alpha 1, shifted vectors failing at q+1: 0
+K4-e (|E|=5, h=2, 8 trees) q=4: compositions 35, admissible alpha 8, shifted vectors failing at q+1: 0
+K4 (|E|=6, h=3, 16 trees) q=2: compositions 1, admissible alpha 1, shifted vectors failing at q+1: 0
+K4 (|E|=6, h=3, 16 trees) q=3: compositions 56, admissible alpha 16, shifted vectors failing at q+1: 0
+K4 (|E|=6, h=3, 16 trees) q=4: compositions 462, admissible alpha 101, shifted vectors failing at q+1: 0
+prism (|E|=9, h=4, 75 trees) q=3: compositions 165, admissible alpha 45, shifted vectors failing at q+1: 0
+prism (|E|=9, h=4, 75 trees) q=4: compositions 6435, admissible alpha 1107, shifted vectors failing at q+1: 0
+K33 (|E|=9, h=4, 81 trees) q=3: compositions 165, admissible alpha 78, shifted vectors failing at q+1: 0
+K33 (|E|=9, h=4, 81 trees) q=4: compositions 6435, admissible alpha 1818, shifted vectors failing at q+1: 0
+K5 (|E|=10, h=6, 125 trees) q=2: compositions 55, admissible alpha 0, shifted vectors failing at q+1: 0
+K5 (|E|=10, h=6, 125 trees) q=3: compositions 24310, admissible alpha 45, shifted vectors failing at q+1: 0
+K5 (|E|=10, h=6, 125 trees) q=4: compositions 817190, admissible alpha 2125, shifted vectors failing at q+1: 0
+total 47.7s
+GUARD: exit 0, peak rss 810 MB, wall 48.4 s
+
+$ python3 v6_periods.py shift only=theta only=C4
+== Proposition dimension shift: I_q(G;alpha) = sum_T I_{q+1}(G; alpha + 1_{E minus T})
+theta q=1.6 alpha=[1.042, 1.132, 1.026] (margin 0.47; shifted margins >= 0.47; vmax 4.64), 3 trees: LHS 5.23957579006, RHS 5.2395757905, rel 8.3e-11 (h 0.05/0.060); mpmath LHS 5.2395757898033 RHS 5.2395757897567; 268.0s
+theta q=3.0 alpha=[2, 2, 2] (margin 1.00; shifted margins >= 1.00; vmax 3.88), 3 trees: LHS 0.5, RHS 0.5, rel 6.0e-13 (h 0.05/0.060); 0.0s
+theta q=2.3 alpha=[1.6555, 1.6832, 1.2613] (margin 0.62; shifted margins >= 0.62; vmax 4.36), 3 trees: LHS 1.70011181906, RHS 1.70011181906, rel 5.0e-14 (h 0.05/0.060); 0.1s
+C4 q=2.3 alpha=[0.5121, 0.6538, 0.6748, 0.4593] (margin 0.46; shifted margins >= 0.46; vmax 4.66), 4 trees: LHS 5.28172125988, RHS 5.28172126907, rel 1.7e-09 (h 0.045/0.054); closed form prod Gamma(alpha)/Gamma(q) = 5.28172125893; 12.5s
+C4 q=3.0 alpha=[1, 1, 0.5, 0.5] (margin 0.50; shifted margins >= 0.50; vmax 4.57), 4 trees: LHS 1.5707963271, RHS 1.57079633023, rel 2.0e-09 (h 0.045/0.054); closed form prod Gamma(alpha)/Gamma(q) = 1.57079632679; 10.5s
+total 291.1s
+GUARD: exit 0, peak rss 101 MB, wall 292.1 s
+
+$ python3 v6_periods.py shift "only=K4-e|2.2"
+== Proposition dimension shift: I_q(G;alpha) = sum_T I_{q+1}(G; alpha + 1_{E minus T})
+K4-e q=2.2 alpha=[0.6317, 1.0788, 0.9498, 0.6939, 1.0458] (margin 0.46; shifted margins >= 0.46; vmax 4.66), 8 trees: LHS 5.97207459524, RHS 5.97207652754, rel 3.2e-07 (h 0.075/0.090); 480.9s
+total 480.9s
+GUARD: exit 0, peak rss 147 MB, wall 481.5 s
+
+$ python3 v6_periods.py shift "only=K4-e|3.0"
+== Proposition dimension shift: I_q(G;alpha) = sum_T I_{q+1}(G; alpha + 1_{E minus T})
+K4-e q=3.0 alpha=[1, 1, 2, 1, 1] (margin 1.00; shifted margins >= 1.00; vmax 3.88), 8 trees: LHS 0.50000000008, RHS 0.500000001, rel 1.8e-09 (h 0.075/0.090); 307.3s
+total 307.3s
+GUARD: exit 0, peak rss 143 MB, wall 307.9 s

@@ -1,0 +1,51 @@
+$ python3 v1_counting.py extra
+(D,n)=(2,1): |V|=3 |I|=3: admissible connected classes 1 (text 1); without degree pruning 1; direct admissibility re-check True; |I|=Dn+1,|V|=(D-1)n+2,n=|I|-|V|+1 for all: True; 0.0s
+(D,n)=(2,2): |V|=4 |I|=5: admissible connected classes 1 (text 1); without degree pruning 1; direct admissibility re-check True; |I|=Dn+1,|V|=(D-1)n+2,n=|I|-|V|+1 for all: True; 0.0s
+(D,n)=(2,3): |V|=5 |I|=7: admissible connected classes 3 (text 3); without degree pruning 3; direct admissibility re-check True; |I|=Dn+1,|V|=(D-1)n+2,n=|I|-|V|+1 for all: True; 0.0s
+(D,n)=(2,4): |V|=6 |I|=9: admissible connected classes 13 (text 13); without degree pruning 13; direct admissibility re-check True; |I|=Dn+1,|V|=(D-1)n+2,n=|I|-|V|+1 for all: True; 0.1s
+(D,n)=(2,5): |V|=7 |I|=11: admissible connected classes 70 (text 70); without degree pruning 70; direct admissibility re-check True; |I|=Dn+1,|V|=(D-1)n+2,n=|I|-|V|+1 for all: True; 1.0s
+(D,n)=(3,1): |V|=4 |I|=4: admissible connected classes 1 (text 1); without degree pruning 1; direct admissibility re-check True; |I|=Dn+1,|V|=(D-1)n+2,n=|I|-|V|+1 for all: True; 0.0s
+(D,n)=(3,2): |V|=6 |I|=7: admissible connected classes 2 (text 2); without degree pruning 2; direct admissibility re-check True; |I|=Dn+1,|V|=(D-1)n+2,n=|I|-|V|+1 for all: True; 0.0s
+(D,n)=(3,3): |V|=8 |I|=10: admissible connected classes 16 (text 16); without degree pruning 16; direct admissibility re-check True; |I|=Dn+1,|V|=(D-1)n+2,n=|I|-|V|+1 for all: True; 0.5s
+(D,n)=(2,6): |V|=8 |I|=13: admissible connected classes 608 (text 608); direct admissibility re-check True; |I|=Dn+1,|V|=(D-1)n+2,n=|I|-|V|+1 for all: True; 6.2s
+(D,n)=(3,4): |V|=10 |I|=13: admissible connected classes 230 (text 230); direct admissibility re-check True; |I|=Dn+1,|V|=(D-1)n+2,n=|I|-|V|+1 for all: True; 8.4s
+(D,n)=(4,3): |V|=11 |I|=13: admissible connected classes 42 (text 42); direct admissibility re-check True; |I|=Dn+1,|V|=(D-1)n+2,n=|I|-|V|+1 for all: True; 5.7s
+-- eq:local
+(D,n)=(2,1): equivalence on connected induced S: 4 tested, 0 mismatches; D l(A) <= |A|-c(A): 7 edge subsets, 0 violations; 0.0s
+(D,n)=(2,2): equivalence on connected induced S: 10 tested, 0 mismatches; D l(A) <= |A|-c(A): 31 edge subsets, 0 violations; 0.0s
+(D,n)=(2,3): equivalence on connected induced S: 65 tested, 0 mismatches; D l(A) <= |A|-c(A): 381 edge subsets, 0 violations; 0.0s
+(D,n)=(2,4): equivalence on connected induced S: 567 tested, 0 mismatches; D l(A) <= |A|-c(A): 6643 edge subsets, 0 violations; 0.0s
+(D,n)=(2,5): equivalence on connected induced S: 5818 tested, 0 mismatches; D l(A) <= |A|-c(A): 143290 edge subsets, 0 violations; 0.4s
+(D,n)=(3,1): equivalence on connected induced S: 9 tested, 0 mismatches; D l(A) <= |A|-c(A): 15 edge subsets, 0 violations; 0.0s
+(D,n)=(3,2): equivalence on connected induced S: 70 tested, 0 mismatches; D l(A) <= |A|-c(A): 254 edge subsets, 0 violations; 0.0s
+(D,n)=(3,3): equivalence on connected induced S: 1830 tested, 0 mismatches; D l(A) <= |A|-c(A): 16368 edge subsets, 0 violations; 0.1s
+(D,n)=(2,6): equivalence on connected induced S: 94983 tested, 0 mismatches; D l(A) <= |A|-c(A): 4980128 edge subsets, 0 violations; 14.1s
+(D,n)=(3,4): equivalence on connected induced S: 81756 tested, 0 mismatches; D l(A) <= |A|-c(A): 1883930 edge subsets, 0 violations; 7.9s
+(D,n)=(4,3): equivalence on connected induced S: 17641 tested, 0 mismatches; D l(A) <= |A|-c(A): 344022 edge subsets, 0 violations; 2.1s
+control: random connected non-admissible graphs with |I|=Dn+1 violating D l(A)<=|A|-c(A): 197 (expect >0)
+-- eq:chain (Prop tight chain move)
+(D,n)=(2,1): 3 chain selections (k>=2); count(Gamma') <=> sum a_i = D(k-1)+1 mismatches 0; n' != n-k+1: 0; tight selections 3; 0.0s
+(D,n)=(2,2): 4 chain selections (k>=2); count(Gamma') <=> sum a_i = D(k-1)+1 mismatches 0; n' != n-k+1: 0; tight selections 3; 0.0s
+(D,n)=(2,3): 13 chain selections (k>=2); count(Gamma') <=> sum a_i = D(k-1)+1 mismatches 0; n' != n-k+1: 0; tight selections 9; 0.0s
+(D,n)=(2,4): 42 chain selections (k>=2); count(Gamma') <=> sum a_i = D(k-1)+1 mismatches 0; n' != n-k+1: 0; tight selections 29; 0.0s
+(D,n)=(2,5): 166 chain selections (k>=2); count(Gamma') <=> sum a_i = D(k-1)+1 mismatches 0; n' != n-k+1: 0; tight selections 120; 0.0s
+(D,n)=(3,1): 6 chain selections (k>=2); count(Gamma') <=> sum a_i = D(k-1)+1 mismatches 0; n' != n-k+1: 0; tight selections 6; 0.0s
+(D,n)=(3,2): 8 chain selections (k>=2); count(Gamma') <=> sum a_i = D(k-1)+1 mismatches 0; n' != n-k+1: 0; tight selections 5; 0.0s
+(D,n)=(3,3): 38 chain selections (k>=2); count(Gamma') <=> sum a_i = D(k-1)+1 mismatches 0; n' != n-k+1: 0; tight selections 25; 0.0s
+(D,n)=(2,6): 1007 chain selections (k>=2); count(Gamma') <=> sum a_i = D(k-1)+1 mismatches 0; n' != n-k+1: 0; tight selections 794; 0.0s
+(D,n)=(3,4): 308 chain selections (k>=2); count(Gamma') <=> sum a_i = D(k-1)+1 mismatches 0; n' != n-k+1: 0; tight selections 220; 0.0s
+(D,n)=(4,3): 71 chain selections (k>=2); count(Gamma') <=> sum a_i = D(k-1)+1 mismatches 0; n' != n-k+1: 0; tight selections 35; 0.0s
+total 46.8s
+GUARD: exit 0, peak rss 59 MB, wall 47.0 s
+
+$ python3 v1_counting.py extra2
+(D,n)=(5,3): |V|=14 |I|=16: admissible connected classes 116 (text 116); |I|=Dn+1,|V|=(D-1)n+2 for all: True; 476.8s
+GUARD KILL: rss 190 MB, wall 1200 s
+
+$ python3 v1_counting.py cores
+(D,n)=(2,3) by cores: |V|=5: admissible connected classes 3 (text 3); labelled subdivisions 660, passing core test 22; core test vs full bitmask test (all candidates): 0 mismatches; 0.0s
+(D,n)=(3,3) by cores: |V|=8: admissible connected classes 16 (text 16); labelled subdivisions 7596, passing core test 193; core test vs full bitmask test (all candidates): 0 mismatches; 0.1s
+(D,n)=(4,3) by cores: |V|=11: admissible connected classes 42 (text 42); labelled subdivisions 39501, passing core test 863; core test vs full bitmask test (all candidates): 0 mismatches; 0.8s
+(D,n)=(5,3) by cores: |V|=14: admissible connected classes 116 (text 116); labelled subdivisions 136605, passing core test 2708; core test vs full bitmask test (all candidates): 0 mismatches; 9.0s
+(D,n)=(6,3) by cores: |V|=17: admissible connected classes 242 (text 242); labelled subdivisions 369189, passing core test 6839; core test vs full bitmask test (survivors): 0 mismatches; 11.8s
+GUARD: exit 0, peak rss 102 MB, wall 22.3 s

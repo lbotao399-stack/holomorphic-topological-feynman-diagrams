@@ -1,0 +1,54 @@
+$ python3 v5_moves.py only=C3 only=C4 "only=K4-e|control" "only=C5|control"
+== Theorem planar duality: I_q(G*; alpha) = I_q(G; q - alpha o pi)
+C3: dual has 2 vertices, edges [(1, 0), (1, 0), (1, 0)]; h(G)=1, h(G*)=2; trees(G*) = complements of trees(G): True; U_G*(t) = prod t * U_G(1/t): True
+   q=1.7 alpha=[1.1661, 1.0084, 1.2255] (margins 0.47, 0.47; vmax 4.62): I_q(G*;alpha) 4.48008781732, I_q(G;q-alpha) 4.48008781665, rel 1.5e-10 (h 0.05/0.040); mpmath LHS 4.48008781660974 RHS 4.48008768779362; 136.4s
+   q=2.0 alpha=[1.3145, 1.4237, 1.2618] (margins 0.58, 0.58; vmax 4.43): I_q(G*;alpha) 2.53683272658, I_q(G;q-alpha) 2.53683272658, rel 4.2e-13 (h 0.05/0.040); 0.0s
+   q=2.45 alpha=[1.3268, 1.8346, 1.7386] (margins 0.62, 0.62; vmax 4.36): I_q(G*;alpha) 1.36704215385, I_q(G;q-alpha) 1.36704215385, rel 1.8e-12 (h 0.05/0.040); 0.0s
+   control q=2.0 (h 0.06): I_q(G*;alpha) = 2.536832727; I_q(G; .) with cyclic shift 2.536832727; perturbed 2.907280556
+C4: dual has 2 vertices, edges [(1, 0), (1, 0), (1, 0), (1, 0)]; h(G)=1, h(G*)=3; trees(G*) = complements of trees(G): True; U_G*(t) = prod t * U_G(1/t): True
+   q=1.7 alpha=[1.3153, 1.2838, 1.3178, 1.1831] (margins 0.38, 0.38; vmax 4.84): I_q(G*;alpha) 21.5852233809, I_q(G;q-alpha) 21.5852233807, rel 7.8e-12 (h 0.045/0.036); 6.0s
+   q=2.0 alpha=[1.4524, 1.5399, 1.5407, 1.467] (margins 0.46, 0.46; vmax 4.66): I_q(G*;alpha) 10.0317081309, I_q(G;q-alpha) 10.0317081308, rel 1.1e-11 (h 0.045/0.036); 6.4s
+   q=2.45 alpha=[1.7145, 1.8508, 1.9197, 1.8649] (margins 0.53, 0.53; vmax 4.51): I_q(G*;alpha) 3.6892693659, I_q(G;q-alpha) 3.68926936588, rel 6.7e-12 (h 0.045/0.036); 5.3s
+   control q=2.0 (h 0.14): I_q(G*;alpha) = 10.03174388; I_q(G; .) with cyclic shift 10.03173647; perturbed 12.08000741
+K4-e: dual has 3 vertices, edges [(1, 0), (0, 1), (2, 0), (1, 2), (2, 1)]; h(G)=2, h(G*)=3; trees(G*) = complements of trees(G): True; U_G*(t) = prod t * U_G(1/t): True
+   control q=2.0 (h 0.14): I_q(G*;alpha) = 9.2621007; I_q(G; .) with cyclic shift 15.54418092; perturbed 9.230054799
+C5: dual has 2 vertices, edges [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0)]; h(G)=1, h(G*)=4; trees(G*) = complements of trees(G): True; U_G*(t) = prod t * U_G(1/t): True
+   control q=2.0 (h 0.14): I_q(G*;alpha) = 56.49503673; I_q(G; .) with cyclic shift 56.49602625; perturbed 79.74138257
+total 201.1s
+GUARD: exit 0, peak rss 162 MB, wall 202.4 s
+
+$ python3 v5_moves.py "only=K4-e|1.7"
+K4-e: dual has 3 vertices, edges [(1, 0), (0, 1), (2, 0), (1, 2), (2, 1)]; h(G)=2, h(G*)=3; trees(G*) = complements of trees(G): True; U_G*(t) = prod t * U_G(1/t): True
+   q=1.7 alpha=[1.139, 1.0389, 0.5152, 1.1831, 1.2239] (margins 0.48, 0.48; vmax 4.62): I_q(G*;alpha) 34.0598983675, I_q(G;q-alpha) 34.0598921632, rel 1.8e-07 (h 0.08/0.064); 332.2s
+total 335.9s
+GUARD: exit 0, peak rss 158 MB, wall 337.1 s
+
+$ python3 v5_moves.py "only=K4-e|2.0"
+K4-e: dual has 3 vertices, edges [(1, 0), (0, 1), (2, 0), (1, 2), (2, 1)]; h(G)=2, h(G*)=3; trees(G*) = complements of trees(G): True; U_G*(t) = prod t * U_G(1/t): True
+   q=2.0 alpha=[1.3199, 1.1607, 1.0308, 1.2566, 1.232] (margins 0.48, 0.48; vmax 4.61): I_q(G*;alpha) 9.26196333224, I_q(G;q-alpha) 9.26196246295, rel 9.4e-08 (h 0.08/0.064); 330.8s
+total 335.2s
+GUARD: exit 0, peak rss 159 MB, wall 336.0 s
+
+$ python3 v5_moves.py "only=K4-e|2.45"
+K4-e: dual has 3 vertices, edges [(1, 0), (0, 1), (2, 0), (1, 2), (2, 1)]; h(G)=2, h(G*)=3; trees(G*) = complements of trees(G): True; U_G*(t) = prod t * U_G(1/t): True
+   q=2.45 alpha=[1.6767, 1.2637, 0.8585, 1.5792, 1.9719] (margins 0.48, 0.48; vmax 4.62): I_q(G*;alpha) 3.7629917564, I_q(G;q-alpha) 3.76298851325, rel 8.6e-07 (h 0.08/0.064); 328.6s
+total 333.3s
+GUARD: exit 0, peak rss 159 MB, wall 334.4 s
+
+$ python3 v5_moves.py "only=C5|1.7"
+C5: dual has 2 vertices, edges [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0)]; h(G)=1, h(G*)=4; trees(G*) = complements of trees(G): True; U_G*(t) = prod t * U_G(1/t): True
+   q=1.7 alpha=[1.4078, 1.4077, 1.4356, 1.1303, 1.4186] (margins 0.26, 0.26; vmax 5.21): I_q(G*;alpha) 177.893782508, I_q(G;q-alpha) 177.893210372, rel 3.2e-06 (h 0.08/0.064); 410.2s
+total 413.6s
+GUARD: exit 0, peak rss 132 MB, wall 414.6 s
+
+$ python3 v5_moves.py "only=C5|2.0"
+C5: dual has 2 vertices, edges [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0)]; h(G)=1, h(G*)=4; trees(G*) = complements of trees(G): True; U_G*(t) = prod t * U_G(1/t): True
+   q=2.0 alpha=[1.5854, 1.6736, 1.6209, 1.6096, 1.5105] (margins 0.33, 0.33; vmax 5.00): I_q(G*;alpha) 56.4946716481, I_q(G;q-alpha) 56.4946697342, rel 3.4e-08 (h 0.08/0.064); 373.6s
+total 377.2s
+GUARD: exit 0, peak rss 129 MB, wall 378.2 s
+
+$ python3 v5_moves.py "only=C5|2.45"
+C5: dual has 2 vertices, edges [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0)]; h(G)=1, h(G*)=4; trees(G*) = complements of trees(G): True; U_G*(t) = prod t * U_G(1/t): True
+   q=2.45 alpha=[1.8281, 2.0428, 2.0785, 1.853, 1.9976] (margins 0.37, 0.37; vmax 4.87): I_q(G*;alpha) 17.132429087, I_q(G;q-alpha) 17.1324262167, rel 1.7e-07 (h 0.08/0.064); 344.9s
+total 348.8s
+GUARD: exit 0, peak rss 131 MB, wall 349.7 s
