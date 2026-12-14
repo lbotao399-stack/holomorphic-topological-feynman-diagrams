@@ -4319,6 +4319,24 @@ def verify_triangle_three():
     return [b/("triangle_sign"+e) for e in (".md",".py",".json")]
 
 
+def verify_primeproof():
+    b=ROOT/"explore/circuit-general/tetrahedral-residue"
+    x,y=read(b/"prime.json"),read(b/"incident.json")
+    require(sum(w["tested"] for w in x["checks"])==238480
+        and sum(w["negative_index"] for w in x["checks"])==55641
+        and x["prime_admissible"]==66221095
+        and [v["units"] for v in x["powers"][:3]]==[12,204,4068],
+        "Gaussian specialization and prime power digits")
+    t=y["table"]
+    require(sum(y["direct"])==3247 and [r["d"] for r in t]==list(range(11))
+        and [sum(z[k] for z in t) for k in ("polynomials","tests","cases")]==[666,329902,33]
+        and sorted({(a["q"],tuple(a["labels"])) for z in t for a in z["classes"]})==[
+        (19,(17,11,4,2,4,5,8,10,9,15)),(21,(19,10,7,2,5,4,10,12,11,15)),
+        (21,(19,11,8,0,5,4,10,10,12,16)),(26,(24,16,4,4,4,11,9,13,15,20))],
+        "All integer powers at incident pair sum at most ten")
+    return [b/(k+e) for k in ("prime","incident") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4496,6 +4514,7 @@ def assessment():
     evidence += verify_cube_first()
     evidence += verify_bulk_probe()
     evidence += verify_triangle_three()
+    evidence += verify_primeproof()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

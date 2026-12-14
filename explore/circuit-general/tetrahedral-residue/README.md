@@ -44,6 +44,11 @@ plays the same role for the cubic power of pi. The
 also proves a square symmetry and an infinite family with vanishing
 cubic coefficient.
 
+When $2q-3$ is prime the [Gaussian congruence](prime.md) rules
+out all exceptional cancellations. At arbitrary $q$, the
+[incident-pair criterion](incident.md) leaves exactly four classes
+with some incident pair of sum at most ten, with no dimension cutoff.
+
 ### Dropping to dimension four
 
 Use the cut at edge 01, writing the powers in order $01,02,03,12,13,23$
