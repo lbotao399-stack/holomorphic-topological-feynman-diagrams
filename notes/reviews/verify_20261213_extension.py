@@ -6607,6 +6607,25 @@ def verify_affine_flat():
     return [b/("flat_values."+e) for e in ("py","md","json")]
 
 
+def verify_z5_both():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    rev="2026-12-14-z5-"
+    for i,m,n,s,w in ((171,39,8,2600,158305),(173,43,5,1250,105098)):
+        g=read(b/("current_%d.json"%i))
+        a=read(b/("directions%d.json"%i))
+        r=read(REV/(rev+str(i)+".json"))
+        t=r["integrals"]
+        require(g["index"]==t["chart"]["index"]==i and g["rank"]==m and t["chart"]["solves"]==s and
+                len(t["planes"])==len(g["integrals"])==n and len(g["currents"])==16 and
+                sum(j["rows"] for j in t["planes"])==w and a["counts"]==r["counts"]["table"],"original graph %d"%i)
+    x,y=read(b/"pair_148_171.json"),read(REV/(rev+"pair-148.json"))
+    require(x["counts"]==y["counts"] and y["minimal"]==5 and y["full"]==23 and y["count"]==9 and
+            a["relation"]==["15/8","0","-1","0","1"],"joint labels and character relation")
+    return ([b/("current_%d.json"%i) for i in (171,173)]+[b/(n+e) for n in ("directions171","directions173","pair_148_171") for e in (".py",".json")]
+            +[b/"paired_first.md",b/"paired_first.py",b/"directions171.md",b/"pair_148_171.md"]
+            +[REV/(rev+n+e) for n in ("171","173","pair-148") for e in (".py",".md",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6921,6 +6940,7 @@ def assessment():
     evidence += verify_merged_three()
     evidence += verify_gamma_initial()
     evidence += verify_affine_flat()
+    evidence += verify_z5_both()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(63,128),
                   "B5": Fraction(767,2048), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
