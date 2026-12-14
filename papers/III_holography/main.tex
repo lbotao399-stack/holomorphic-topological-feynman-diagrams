@@ -72,7 +72,7 @@
 \newcommand{\Sref}[1]{\compref{S}{#1}}
 
 % Links to the repository.
-\newcommand{\ghlink}[2]{\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/d10473adb62b9785dfcddc3ff4341294e8c421fa/#1}{#2}}
+\newcommand{\ghlink}[2]{\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/c7cccfbe09873fe41f22065c0f54441239bae3a7/#1}{#2}}
 \makeatletter
 \newcommand{\ghkey}[2]{\@ifundefined{ghpath@#1}{#2\PackageWarning{ghkey}{Unknown repository key #1}}{\begingroup\edef\x{\endgroup\noexpand\ghlink{\csname ghpath@#1\endcsname}}\x{#2}}}
 \makeatother
@@ -421,7 +421,7 @@ Q_2\tr(\beta_1\beta_2\beta_3\gamma^I)=\frac{\ii g^2\tau^3(N^2+6)}{48(32\pi^2)^2}
 One-handle/planar ratio: $6/N^2$. $SU(2)$ component $(D,E,F)=(1,2,3)$: $-5/4$ (\ghkey{two-loop-trace}{\cert{code/two_loop_trace.py}}). In the ribbon decomposition $(h,f)$ of Proposition~\ref{prop:ribbon} with $r=b=1$, the two terms of $N^2+6$ are $(0,2)$ with coefficient $1$ and $(1,0)$ with coefficient $6$; there is no $N^1$ term at $n=2$. The cochain $\tr(\beta_1\beta_2\beta_3\gamma^I)$ is not $Q_0$-closed, so \eqref{eq:Q2tensor} is an off-shell Ward coefficient, not a lifting.
 
 \begin{proposition}[Invariance of $Q_2$ on derivative-free words]\st{C}\label{prop:gauge}
-Let $\mathcal G$ be the group of redefinitions $\bQ\mapsto e^S\bQ e^{-S}$, $S=\sum_{L\ge1}\hbar^LS_L$, each $S_L$ a sum over connected graphs $\Gamma\smallsetminus O$ of cubic vertices of the twisted theory: colour $\prod C_{XYZ}$ along $\Gamma$, polynomial kernel invariant under $SL(2)_{\dot a}$, the $GL(3)$ torus and translations, charge shift $-L(1,1,1;-1,-1)$, degree $0$; $O$-reducible graphs enter as products of connected ones. Then:
+Let $\mathcal G$ be the group of redefinitions $\bQ\mapsto e^S\bQ e^{-S}$, $S=\sum_{L\ge1}\hbar^LS_L$, each $S_L$ a sum over connected graphs $\Gamma\smallsetminus O$ of cubic vertices of the twisted theory: colour $\prod C_{XYZ}$ along $\Gamma$, polynomial kernel invariant under $SL(2)_{\dot a}$, the $GL(3)$ torus and translations, charge shift $-L(1,1,1;-1,-1)$, degree $0$. Each replacement leaves the letters outside its spokes untouched. $O$-reducible graphs enter as products of connected ones. Then
 \begin{enumerate}[label=(\roman*)]
 \item $S_L$ is a tree with $L$ vertices, $L+1$ spokes and one output.
 \item $S_L$ annihilates every word of derivative-free letters.
@@ -434,12 +434,12 @@ Let $\mathcal G$ be the group of redefinitions $\bQ\mapsto e^S\bQ e^{-S}$, $S=\s
 3V=2E+k+m,\quad L=E+k-V\ \Rightarrow\ V=L+D,\quad E=L+2D-m;\qquad E\ge V-1\ \Rightarrow\ m\le D+1 .
 \end{equation}
 $D=0$: $V=L$, $m\le1$, $m=0$ excluded by charge, $E=L-1$.
-(ii) On derivative-free inputs the kernel is a polynomial of degree $2L$ in the output momentum $p_{+\dot a}$ alone, an element of $\mathrm{Inv}_{SL(2)}\mathrm{Sym}^{2L}\mathbb C^2=0$.
+(ii) More generally, if the selected input letters have total tangent derivative order $M$, their tensor product has maximum $SL(2)$ weight $M$. The only outgoing letter has derivative order $M+2L$ and transforms in the irreducible module $\mathrm{Sym}^{M+2L}\mathbb C^2$. Its highest weight exceeds $M$, so every equivariant replacement vanishes.
 (iii) Baker--Campbell--Hausdorff at $\hbar^2$:
 \begin{equation}
 Q_2'=Q_2+[S_2,Q_0]+[S_1,Q_1]+\tfrac12[S_1,[S_1,Q_0]].
 \end{equation}
-$\cO=\tr(\beta_1\beta_2\beta_3\gamma^I)$ and $Q_0\cO$ are derivative-free: $S_2\cO=S_2Q_0\cO=S_1\cO=S_1Q_0\cO=0$. $Q_1\cO$ has letters $\{\beta_i,\beta_j,\partial c,\partial c\}$; $S_1Q_1\cO=0$ on all $51$ charge-allowed components. Hence $Q_2'\cO=Q_2\cO$. Control: $D=1$, $(k,m)=(3,2)$ on $\cO$ gives $\mathrm{Inv}_{SL(2)}$ of bidegree $(2,2)$, spanned by $[pq]^2$, the shape of $Q_2$. $\mathrm{Str}$: the fan colour sum on $\mathrm{Str}(\beta_1\beta_2\beta_3\gamma^I)$ is $N^2+6$, $I=1,2,3$. Certificates: \ghkey{ls-selection}{\cert{local-scheme/selection\_rule.py}} (checks (a) $L\le5$, (b) $L=1,2,3$, (c), (d)), \ghkey{ls-str}{\cert{local-scheme/str\_fan.py}}.
+Take $\cO=\tr(\beta_1\beta_2\beta_3\gamma^I)$. The scalar-partner term in $Q_1\cO$ has letters $\{\beta_i,\beta_j,\partial c,\partial c\}$. Each pair of partners also contributes $\{\beta_k,\gamma^I,\partial c,\partial\gamma^k\}$ with the remaining flavour $k$. Among the $63$ charge-allowed selections on $\cO,Q_0\cO,Q_1\cO$, nine select a first jet. Part (ii) kills every selection, so $Q_2'\cO=Q_2\cO$. For $D=1$, $(k,m)=(3,2)$, the invariant kernel of bidegree $(2,2)$ is spanned by $[pq]^2$ as in $Q_2$. The fan colour sum on $\mathrm{Str}(\beta_1\beta_2\beta_3\gamma^I)$ is $N^2+6$ for every $I$. See \ghkey{ls-selection}{\cert{local-scheme/selection\_rule.py}} (checks (a) $L\le5$, (b) $L=1,2,3$, (c), (d)) and \ghkey{ls-str}{\cert{local-scheme/str\_fan.py}}.
 \end{proof}
 \begin{remark}[outside $\mathcal G$]\st{C}\label{rem:outside-G}
 Redefinitions outside $\mathcal G$ move these coefficients. A four-letter $O$-reducible contact $(\beta_a\gamma^a)(\beta_b\gamma^b)\to(\partial\partial c)(\partial\partial c)$ with kernel $[pq]^2$ has $S\cO=0$, $[S,Q_0]\cO=-2(N^2+6)$: it shifts $Q_2\cO$ by a multiple of $N^2+6$ and can remove it. A contact $(\beta_i\beta_j\to\gamma^I)(\beta_I\gamma^I\to c)$ with kernel $[ps]^2$ gives $S\cO=\mp N^2\tr(t_Dt_G)$ for $I=1,3$ and $0$ for $I=2$; it shifts $N^2$ only. The primitive $4\to2$ contact $N^{-1}\tr(t_{\pi X}t_{\pi Y}t_{\pi Z}t_{\pi W}t_Dt_G)$ has $N^0$ colour on $40$ of $48$ orderings and $N^2$ on $8$: the $6$ moves alone only under a six-index contact of ribbon genus one. An $SL(2)$-breaking one-vertex $S_1$: $\frac12S_1S_1Q_0\cO$ has colour $-2(N^2+6)$, singlet projection $-\frac16[pq]^2$. The non-local $S$ with $S(\cO)=(\alpha/g)P_K$, $P_K=[ps]^2\tr(c\gamma)$, of \ghkey{six-gauge}{\cert{six-over-N2/gauge\_shift.py}} gives $N^2+6\mapsto N^2+y$ and is not in $\mathcal G$. Certificate: \ghkey{ls-contact}{\cert{local-scheme/contact\_colour.py}}.

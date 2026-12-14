@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "pdf_sha256": {
-    "main.pdf": "36382a2035df1b6a0e53f3d78518adb1b7552af31a0537ad388d52dd9f7642ce",
-    "supplement.pdf": "605cb1b1a8bc3fc6d512bbdb4d1a36027a96ae4771a5b1c3aae496d1c9f400d0"
+    "main.pdf": "c9a42b290cc0db8eb314ddde081e92cdb51894d200ebe80c778dfbeb031de988",
+    "supplement.pdf": "50c424c7152465656a9ee2a39db583281885155520bedb8f247323af1e6a8775"
   },
   "pages": {
     "main": 44,
@@ -10,7 +10,7 @@
   },
   "layout_check": {
     "main": {
-      "extracted_words": 23721,
+      "extracted_words": 23770,
       "outside_media_box": [],
       "unresolved_or_missing": []
     },
@@ -29,11 +29,25 @@
   },
   "individual_inspection": {
     "main": [
-      31
+      9,
+      10
     ],
-    "supplement": [
-      33
-    ]
+    "supplement": []
   },
-  "observations": "All 94 pages reviewed in contact sheets. No visible overflow or clipped tables. Main p. 31 and supplement p. 33 also checked at 1.45 times PDF dimensions for equation placement and section breaks."
+  "changed_pages_from_previous_render": {
+    "main": [
+      1,
+      2,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "supplement": []
+  },
+  "observations": "Compared all 94 page rasters against the preceding version at the stated scale. Reviewed all ten changed main pages on the first contact sheet and inspected pages 9 and 10 at full render resolution. Proposition 3.9 fits the page. All supplement pages have identical rasters."
 }

@@ -113,4 +113,4 @@ The [12 December independent manuscript review](../../notes/reviews/2026-12-12-g
 
 ## Evidence links
 
-The [link receipt](verification/link-rebuild.json) covers the 135 scientific file links in both PDFs, all 98 distinct targets pinned to `d10473adb62b9785dfcddc3ff4341294e8c421fa`. Companion directory links provide navigation. The 12 December [build](verification/build-2026-12-12.json), [link](verification/link-rebuild-2026-12-12.json) and [layout](verification/render-check-2026-12-12.json) receipts describe that earlier revision.
+The [link receipt](verification/link-rebuild.json) covers the 135 scientific file links in both PDFs, all 98 distinct targets pinned to `c7cccfbe09873fe41f22065c0f54441239bae3a7`. Companion directory links provide navigation. The 12 December [build](verification/build-2026-12-12.json), [link](verification/link-rebuild-2026-12-12.json) and [layout](verification/render-check-2026-12-12.json) receipts describe that earlier revision.

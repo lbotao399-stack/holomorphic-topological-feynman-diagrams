@@ -1846,7 +1846,7 @@ def verify_third_paper():
     folder = base/"verification"
     files = [folder/(s+".json") for s in ("build","render-check","link-rebuild")]
     build,layout,links = map(read,files)
-    for n,pages,under,words in (("main",44,4,23721),("supplement",50,3,28355)):
+    for n,pages,under,words in (("main",44,4,23770),("supplement",50,3,28355)):
         pdf = base/(n+".pdf")
         files += [pdf, base/(n+".tex"), base/(n+".bbl")]
         require(build[n]["pages"] == layout["pages"][n] == pages
@@ -1856,7 +1856,7 @@ def verify_third_paper():
                 and digest(pdf) == layout["pdf_sha256"][pdf.name]
                 and layout["layout_check"][n] == dict(extracted_words=words,
                     outside_media_box=[],unresolved_or_missing=[]), "Third paper layout")
-    require(links["pinned_source_commit"]=="d10473adb62b9785dfcddc3ff4341294e8c421fa"
+    require(links["pinned_source_commit"]=="c7cccfbe09873fe41f22065c0f54441239bae3a7"
             and links["unique_targets"]==len(set(links["targets"]))==98
             and links["link_counts"]==dict(main=83,supplement=52)
             and all((ROOT/s).is_file() for s in links["targets"]), "Third paper targets")
