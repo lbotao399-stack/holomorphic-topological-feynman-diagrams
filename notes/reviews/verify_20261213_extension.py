@@ -3462,6 +3462,22 @@ def verify_degree_three_d4():
             for e in (".md",".py",".json")]+[REV/"2026-12-13-level-three-bottom.md"]
 
 
+def verify_support_minimum():
+    b=ROOT/"explore/circuit-general/source-support"
+    x,y=read(b/"verify.json"),read(REV/"2026-12-13-dipole-support.json")
+    require(x["path"]["charts"]==36 and x["ladder"]["charts"]==108 and
+            x["zeros"]["triples"]==1970 and x["integrals"]["moments"]==4950 and
+            x["integrals"]["examples"][1][-1]=="1/5225472000" and
+            x["integrals"]["examples"][2][-1]=="41/5225472000","Source support and marked examples")
+    require(sum(t["checks"] for t in y["plane"])==80 and
+            y["plane"][-1]["bare"]=="1/10368000" and
+            [t["n"] for t in y["space"]]==list(range(2,21)) and
+            all(len(t["density"])==3 and all(Fraction(q)*(-1)**(t["n"]-1)>0 for q in t["density"]) for t in y["space"]),
+            "Independent signed spatial determinants and planar periods")
+    return [b/n for n in ("README.md","verify.py","verify.json")]+[
+        REV/("2026-12-13-dipole-support"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3592,8 +3608,9 @@ def assessment():
     evidence += verify_four_lengths()
     evidence += verify_sharp_poles()
     evidence += verify_degree_three_d4()
+    evidence += verify_support_minimum()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
-                  "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(7,16),
+                  "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(29,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
