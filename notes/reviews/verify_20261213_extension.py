@@ -4037,6 +4037,17 @@ def verify_elliptic_coverage():
             for e in (".md",".py",".json")]
 
 
+def verify_dual_stars():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    x,u=read(b/"cube_lift.json"),read(REV/"2026-12-13-cube-lift.json")
+    require(x["index"]==298 and x["trees"]==384 and x["scalar_margin"]==1 and
+            x["chains"]==u["chains"]==53134 and x["minimum"]==u["minimum"]==2 and
+            x["paths"]==u["paths"] and x["products"]==u["products"] and
+            x["paths"]["rows"]==278493 and x["products"]["rows"]==1597,
+            "Reflected powers on the dual octahedron")
+    return [d/(n+e) for d,n in ((b,"cube_lift"),(REV,"2026-12-13-cube-lift")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4199,6 +4210,7 @@ def assessment():
     evidence += verify_mixed_entries()
     evidence += verify_affine_image()
     evidence += verify_elliptic_coverage()
+    evidence += verify_dual_stars()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

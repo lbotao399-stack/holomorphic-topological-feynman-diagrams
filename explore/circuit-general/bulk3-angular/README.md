@@ -44,6 +44,12 @@ shares times their chain lengths from original currents. The
 These dimensions apply independently of how many final period
 expansions have been evaluated.
 
+For the cube with two heavy faces the [shifted star argument](cube_lift.md)
+gives an ordinary multiple zeta bound of weight seven for the bare
+integral at 298. The [independent calculation](../../../notes/reviews/2026-12-13-cube-lift.md)
+confirms all 280,090 reduced terms. The individual coefficients
+remain open.
+
 ## Physical values and residual graphs
 
 **All 180 angular bare values are now evaluated.** The [first-family table](path_bare.md) adds 117 results. The [other two families and combined ordering](more_bare.md) add 51 and prove separation of all 172 nonzero absolute values. Together with the earlier eight signed zeros this completes the bare part of the displayed list. The historical tables now have 283 of 410 bare entries and 93 of 410 first-current tensors at this stage. The [common slot proof](../../../notes/reviews/2026-12-13-more-bare.support.md) treats the sharp span in every nonsingular rational frame.
