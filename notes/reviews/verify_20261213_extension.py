@@ -4080,6 +4080,32 @@ def verify_current_descent():
             for e in (".md",".py",".json")]
 
 
+def verify_twistor_wheels():
+    from hashlib import sha256
+    b=ROOT/"explore/circuit-general/twistor-completion/first"
+    x,y=read(b/"split_rule.json"),read(REV/"2026-12-13-split-rule.json")
+    require([(u["old"],u["new"]) for u in x]==[(489,489),(714,471),(756,441),(784,343)]
+            and sum(u["entries"] for u in x)==1904 and y["graphs"]==303
+            and y["original_determinants"]==140271 and len(y["primes"])*sum(y["moments_by_triangles"].values())==94864,
+            "Split quadrature and exact moment support on the grids")
+    rows=read(b/"wheels.json")
+    independent=REV/"2026-12-13-twistor-wheels.jsonl"
+    review=[json.loads(v) for v in independent.read_text().splitlines()]
+    require([r["index"] for r in rows]==[244,250,259,263,435,536,547,551]
+            and sum(u["terms"]*u["cotrees"] for u in rows)==31779284
+            and sum(c["nodes"] for v in review for c in v["geometry"])==22260, "Four and five spokes")
+    for a,r in zip(rows,review,strict=True):
+        Y=a["all_currents"]
+        require(len(Y)==16 and all(len(w)==3 for w in Y)
+                and all(a[t]==r[t] for t in ("index","cotrees","bare"))
+                and a["report"]["histograms"]==r["histograms"]
+                and sha256(json.dumps(Y).encode()).hexdigest()==r["current_sha256"],
+                "Dual angular check of all current channels")
+    return [b/f for f in ("wheel_run.py","wheels.py","histogram.cpp","wheels.json","wheels.md",
+            "split_rule.py","split_rule.json")]+[independent]+[REV/("2026-12-13-"+n+e)
+            for n in ("split-rule","twistor-wheels") for e in (".py",".md",".json") if e!=".json" or n=="split-rule"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4245,6 +4271,7 @@ def assessment():
     evidence += verify_dual_stars()
     evidence += verify_signed_inner()
     evidence += verify_current_descent()
+    evidence += verify_twistor_wheels()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

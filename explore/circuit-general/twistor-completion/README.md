@@ -18,6 +18,9 @@ lengths $(1,3)$ and $(1,3)$. The [independent integration](../../../notes/review
 uses the original grounded currents, then two cuts. The
 [edge test](../../../notes/reviews/2026-12-13-twistor-readers.md)
 certifies both period channels in every nonzero rational direction.
+The [first eight four- and five-spoke tensors](first/wheels.md)
+use a [separate planar dual integration](../../../notes/reviews/2026-12-13-twistor-wheels.md)
+and a [sharp grid rule](../../../notes/reviews/2026-12-13-split-rule.md).
 
 ## Historical coverage
 
