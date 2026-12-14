@@ -21,8 +21,7 @@ $$
 The indices here are string order, scalar count and vector count.
 Each corrected sphere at $\lambda^{s+2}$ is unchanged. Thus for
 a tower gluing by this transition the inversion-odd part of the disk
-is the right side of (1) multiplied by $-1/2$. The even part is
-not calculated here. At fixed lower choices in a given equation any other
+is the right side of (1) multiplied by $-1/2$. Both parts are calculated in the [explicit representative](representative.md). At fixed lower choices in a given equation any other
 primitive can differ by the cycle $Z_{s+1}$ of the affine theorem.
 Changing an earlier normalization can affect later tree terms.
 

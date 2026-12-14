@@ -5970,6 +5970,19 @@ def verify_sphere6():
     return [p/(n+e) for p,n in ((b,"sphere"),(REV,v)) for e in (".md",".py",".json")]
 
 
+def verify_first_scalar():
+    a=ROOT/"explore/physics/anomalies/ks-exchange"
+    b=ROOT/"explore/twistor-type-i/twistor/auxiliary"
+    y=read(a/"first_scalar.json")
+    x=read(b/"representative.json")
+    require([y["mixed"][k]["count"] for k in ("scalar","closed","sphere","open","box")]
+            ==[1314,966,2466,1284,1422]
+            and [y["pure"][k]["count"] for k in ("scalar","trees","total_derivative")]==[6624,9720,8064]
+            and x==dict(raw_disk=20,twice_disk=36,shift_disk=8,twice_sphere=108),
+            "First-order corrections on all scalar jets and both chart representatives")
+    return [p/(n+e) for p,n in ((a,"first_scalar"),(b,"representative")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6243,6 +6256,7 @@ def assessment():
     evidence += verify_finite_wilson()
     evidence += verify_chain_radial()
     evidence += verify_sphere6()
+    evidence += verify_first_scalar()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(47,128), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
