@@ -1,0 +1,78 @@
+% Boundary vertices: statements for s04_representation.tex, after thm:fixed.  Record: subject/foundations/boundary/BOUNDARY.md
+\begin{definition}[Boundary directions]\label{def:bdry}
+$\partial\subseteq\{a:\ w_a=\tfrac12\}$; $a\in\partial$: $u^a_v\in[0,\infty)$ for $v\in V^a_b$, $\eta^a\in\{\pm1\}^I$ ($+1$ Neumann, $-1$ Dirichlet); $\sigma^a\in\{\pm1\}^I$, $\sigma^a\equiv1$ for $a\notin\partial$:
+\begin{equation}\label{eq:bdryprop}
+\begin{gathered}
+B^{\sigma}_{ev}=\delta_{v,e(0)}-\sigma_e\,\delta_{v,e(1)},\quad P_t(x)=t^{-\frac12}e^{-x^2/t}\Big(dx-\frac xt\,dt\Big),\quad P_e=p^0_e\wedge\dots\wedge p^{D-1}_e,\\
+p^a_e=P_{t_e}\big((B^{+}u^a)_e\big)+\eta^a_e\,P_{t_e}\big((B^{-}u^a)_e\big)\ (a\in\partial),\qquad p^a_e=t_e^{-w_a}e^{-|X^a_e|^2/t_e}\,\theta^a_e\ (a\notin\partial),\\
+\chi^a_v=(-1)^{|\{e:\,e(0)=v\}|}\prod_{e\ni v}\eta^a_e,\qquad e^{\rm src}_a=\prod_{v\in V^a_b}c^a_v,\qquad
+c^a_v=\tfrac12\big(e^{2\mathrm i\kappa_vu_v}-\chi^a_v\,e^{-2\mathrm i\kappa_vu_v}\big)\ \ (a\in\partial),\\
+w_\eta(\sigma)=\prod_{a\in\partial}\prod_{e:\,\sigma^a_e=-1}\eta^a_e,\quad k=\sum_{a\in\partial}|V^a_b|,\quad \Sigma=\big\{\sigma:\ A^\sigma_a=\Lambda^{\sigma^a}_{bb}\succ0\ \ \forall a\big\},\\
+\text{Definition~\ref{def:fixed} with }B^a\to B^{\sigma^a};\quad
+U^\sigma_a=\prod_et_e\,\det A^\sigma_a=(\epsilon^\sigma_a)^2\det M^\sigma_a,\quad
+\epsilon^\sigma_a=\frac{\det(B^{\sigma\mathsf T}_bB^\sigma_b)}{\det\binom{B^{\sigma\mathsf T}_b}{C^\sigma_a}}\in\Q^\times .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Boundary representation]\label{thm:bdry}
+$t\in\R^I_{>0}$ fixed; no self-loops; $u^a_f\in\R$; measure $\pi^{-\frac12}du$ on $[0,\infty)$ and $\R$:
+\begin{equation}\label{eq:bdry}
+\rbox{\int_{X_b}\Big(\bigwedge_eP_e\Big)e^{\rm src}=2^{-k}\sum_{\sigma\in\Sigma}w_\eta(\sigma)\,\varsigma^\sigma_{\rm fix}\prod_a(U^\sigma_a)^{-w_a}\;e^{\Phi^\sigma}\;G^\sigma_0\wedge G^\sigma_1\wedge\dots\wedge G^\sigma_{D-1}}
+\end{equation}
+\begin{equation*}
+\begin{gathered}
+\sigma\in\Sigma\iff\text{every component of }\Gamma\text{ disjoint from }V^a_f\text{ has a cycle with }\textstyle\prod_{e}\sigma^a_e=-1\ \ \forall a;\\
+\deg_{dX_f}=(D-1)N-\sum_a|V^a_b|\ \ \text{on}\ \deg_{dt}=N;\qquad \partial=\emptyset:\ \eqref{eq:bdry}=\eqref{eq:fixed}.
+\end{gathered}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+\step{1}{Images} Per $a\in\partial$, $w_\eta(\sigma)$ collects the image terms; $R_v:u^a_v\mapsto-u^a_v$, $\sigma'_e=-\sigma_e$ for $e\ni v$, $P_t(-x)=-P_t(x)$:
+\begin{equation*}
+\begin{gathered}
+\bigwedge_eP_e=\sum_\sigma w_\eta(\sigma)\bigwedge_eP^\sigma_e,\qquad
+R_v^*P_{t_e}\big((B^\sigma u)_e\big)=(-1)^{[v=e(0)]}P_{t_e}\big((B^{\sigma'}u)_e\big),\\
+w_\eta(\sigma')=w_\eta(\sigma)\prod_{e\ni v}\eta^a_e,\qquad R_v^*\Big(\bigwedge_eP_e\Big)=\chi^a_v\bigwedge_eP_e .
+\end{gathered}
+\end{equation*}
+\step{2}{Parity} $\bigwedge_eP_e=\sum_\omega f_\omega\,[dX_b]\wedge\omega+(\text{lower in }du^a_b)$, $R_v^*[du^a_b]=-[du^a_b]$, $R_v^*\omega=\omega$:
+\begin{equation*}
+f_\omega\circ R_v=-\chi^a_v\,f_\omega,\qquad c^a_v\circ R_v=-\chi^a_v\,c^a_v\quad\Longrightarrow\quad f_\omega\,c^a_v\ \text{even in }u^a_v .
+\end{equation*}
+\step{3}{Unfolding} $\prod_vc_v=2^{-|V_b|}\sum_\rho\prod_{\rho_v=-1}(-\chi_v)\,e^{2\mathrm i(\rho\kappa)^{\mathsf T}u}$, $u\to\rho u$:
+\begin{equation*}
+\int_{[0,\infty)^{V^a_b}}f_\omega\prod_vc^a_v\,d\mu=2^{-|V^a_b|}\int_{\R^{V^a_b}}f_\omega\prod_vc^a_v\,d\mu=2^{-|V^a_b|}\int_{\R^{V^a_b}}f_\omega\,e^{2\mathrm i\kappa^{\mathsf T}u^a_b}\,d\mu .
+\end{equation*}
+\step{4}{Rank} $\ker B^\sigma_b=\{x:\ x_{e(0)}=\sigma_ex_{e(1)},\ x|_{V_f}=0\}$; $\sigma\notin\Sigma$: all maximal minors of $B^\sigma_b$ vanish, $f^\sigma_\omega\equiv0$; $\sigma\in\Sigma$: $A^\sigma_a\succ0$.
+\step{5}{Gram} $G=\binom{B^{\sigma\mathsf T}_b}{C^\sigma}$, $C^\sigma B^\sigma_b=0$; Step~1 of Theorem~\ref{thm:fixed} without $|\det G|=\det B_b^{\mathsf T}B_b$:
+\begin{equation*}
+GG^{\mathsf T}=\begin{pmatrix}B_b^{\mathsf T}B_b&0\\0&CC^{\mathsf T}\end{pmatrix},\qquad
+\Big(\bigwedge_e\theta^\sigma_e\Big)_{{\rm top}\ dX_b}=\epsilon^\sigma\,[dX_b]\wedge\bigwedge_r\psi^\sigma_r,\qquad (\epsilon^\sigma)^2=\frac{\det B_b^{\mathsf T}B_b}{\det CC^{\mathsf T}} .
+\end{equation*}
+\step{6}{Normalization} Steps 2--3 of Theorem~\ref{thm:fixed} unchanged; $K=(B^\sigma_b,\ tC^{\sigma\mathsf T})$:
+\begin{equation*}
+\begin{gathered}
+GK=\begin{pmatrix}B_b^{\mathsf T}B_b&*\\0&M\end{pmatrix},\qquad K^{\mathsf T}t^{-1}K=\begin{pmatrix}A&0\\0&M\end{pmatrix},\\
+\det G\det K=\det(B_b^{\mathsf T}B_b)\det M,\qquad (\det K)^2=\prod_et_e\det A\det M,\\
+(\epsilon^\sigma)^2\det M^\sigma=U^\sigma\ \Longrightarrow\ \epsilon^\sigma\prod_et_e^{-w}(\det A^\sigma)^{-w}=\epsilon^\sigma\,(U^\sigma)^{-w} .
+\end{gathered}
+\end{equation*}
+\step{7}{Assembly} Reordering signs of Theorem~\ref{thm:fixed} unchanged ($\deg\Psi^\sigma_a=m_a$); Steps 1--6 $\Rightarrow$ \eqref{eq:bdry}. \qedhere
+\end{proof}
+\origin{$|\det B^\sigma_b[S]|\in\{0,2^{c(S)}\}$, $c(S)$ = unbalanced unicyclic components: $U^\sigma_a=\sum_S4^{c(S)}\prod_{e\notin S}t_e$; unimodularity fails iff some $c(S)\ge1$.}
+\origin{check: exact identity of every $dt$, $dX_f$ coefficient vs exact half-line integration; record \Repo{subject/foundations/boundary/BOUNDARY.md}.}
+
+\begin{calculation}[Half-space bubble]\label{calc:bdry}
+\step{1}{Graph} $0\to1\to0$, $D=1$, $\partial=\{0\}$, $V_f=\emptyset$, $u_0,u_1\in[0,\infty)$; $\chi_0=\chi_1=-1$ for $\eta\equiv\pm1$.
+\step{2}{Rules} $\Sigma=\{(+,-),(-,+)\}$, $\det B^\sigma=2$, $\epsilon^\sigma=2$, $U^\sigma=4$, $m=0$, $w_\eta(\sigma)=\eta$.
+\step{3}{Integral}
+\begin{equation*}
+\int_{[0,\infty)^2}\big(p_0\wedge p_1\big)_{du_0du_1}\,c_0c_1\,d\mu=2^{-2}\sum_{\sigma\in\Sigma}\eta\,\epsilon^\sigma(U^\sigma)^{-\frac12}e^{-\kappa^{\mathsf T}(A^\sigma)^{-1}\kappa}=\frac\eta4\sum_{\sigma\in\Sigma}e^{-\kappa^{\mathsf T}(A^\sigma)^{-1}\kappa} .
+\end{equation*}
+\step{4}{Value}
+\begin{equation}\label{eq:bdrybubble}
+\rbox{\frac\eta4\Big[e^{-\frac14(t_0(\kappa_0-\kappa_1)^2+t_1(\kappa_0+\kappa_1)^2)}+e^{-\frac14(t_0(\kappa_0+\kappa_1)^2+t_1(\kappa_0-\kappa_1)^2)}\Big]\ \overset{\kappa=0}{=}\ \frac\eta2}
+\end{equation}
+\end{calculation}
+\origin{replay: \Repo{subject/foundations/boundary/check_boundary.py} (quadrature q3 on $[0,\infty)^2$).}

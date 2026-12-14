@@ -1,0 +1,30 @@
+[chk 1] mpmath quadrature on [0,inf)^k / quarter plane, literal wedge, no unfolding (dps 15)
+   q1 N: [0,inf), 0->1->2, fixed u0=1/3, u2=1/2     coeffs  4 (formula nonzero  4)  points    320  max|diff|/max|value| 3.9e-16  0s
+   q1 D: [0,inf), 0->1->2, fixed u0=1/3, u2=1/2     coeffs  4 (formula nonzero  4)  points    320  max|diff|/max|value| 3.9e-16  0s
+   q2 N: [0,inf)^2, m=2, fixed u0=1/3, u3=1/4       coeffs 13 (formula nonzero 13)  points  67806  max|diff|/max|value| 4.3e-14  125s
+   q2 D: [0,inf)^2, m=2, fixed u0=1/3, u3=1/4       coeffs 13 (formula nonzero 13)  points  75174  max|diff|/max|value| 5.8e-14  140s
+   q3 N: [0,inf)^2, no fixed vertex, 0->1->0        coeffs  1 (formula nonzero  1)  points  66290  max|diff|/max|value| 4.2e-24  4s
+   q3 D: [0,inf)^2, no fixed vertex, 0->1->0        coeffs  1 (formula nonzero  1)  points  66290  max|diff|/max|value| 4.2e-24  4s
+   q4 D: [0,inf) x R, D=2 (bdry, full line)         coeffs 13 (formula nonzero 13)  points 100290  max|diff|/max|value| 5.1e-16  40s
+   q5 N,D: quarter plane, D=2 corner, per-edge BC   coeffs 13 (formula nonzero  4)  points  67944  max|diff|/max|value| 3.3e-16  77s
+   parity failure (0->1<-2, Neumann, chi_1 = +1, no source): formula = 0, quadrature max|value| = 0.463563
+     quadrature coefficients (dt_0, dt_1, du_0, du_2): 0.0533024632, 0.0533024632, 0.3888550440, -0.4635628051
+   time chk1 391.1s
+[chk 2] exact identity route 1 (half-line, erf/endpoint cancellation) == route 2 (unfolded) == formula
+   random graphs: route1==formula 48/48 (non-cancelling erf/endpoint keys 0), route2==formula 48/48
+   draws with formula = 0 (route 1 = 0 confirmed, not counted): 52
+   coverage: 29918 form terms, 649 (U,Phi) keys; Neumann dir 21, Dirichlet dir 21, per-edge mixed BC 10, odd vertex (chi=+1) 37, corners 6, hol 9,
+             bdry dir without fixed vertex 18, fixed vertex on u=0 11, m=0 bdry dir 9, non-unimodular sign pattern present 19
+[chk 4] edge reversal (e, eta_e) -> (reversed, -eta_e): total * (-1)^D  48/48
+[chk 5] negative controls (count of failures = count of cases):
+   BC weight swapped (N<->D in w(s), first bdry dir) fail 48/48 (cases where the weights change the term)
+   unimodular normalization (eps=+-1, U=det CtC^T)   fail 19/19 (cases with non-unimodular pattern)
+   parity rule without (-1)^{out(v)}                 fail 35/35 (cases where the rules differ)
+   plain sources e^{2i kappa u} (no projection)      fail 47/47 (cases with kappa != 0 or odd vertex)
+   missing 2^{-k}                                    fail 48/48
+   time chk2+4+5 63.5s
+[chk 3] |det B^s[S,I]| == predicted 2^c / 0: 1565/1565 minors (146 with |det| >= 2); rank criterion 150/150;
+        Gram (det G)^2 = det(B^TB) det(CC^T) 123/123 full-rank cases, |det G| != det(B^TB) in 28
+   time chk3 0.0s
+time 454.6s
+GUARD: exit 0, peak rss 613 MB, wall 454.8 s
