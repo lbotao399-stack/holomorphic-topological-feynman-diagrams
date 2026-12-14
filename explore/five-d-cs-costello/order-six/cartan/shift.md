@@ -6,6 +6,10 @@ Every use of a rank power below takes the first test for even powers
 and the second for odd powers. Write $c_2,c_4,c_6$ for the three missing
 sixth-order coefficients, in increasing order of powers of $N$.
 
+The [common hypergeometric formula](ball_horn.md) and its
+[sixty-index refinement](../../../../notes/reviews/2026-12-13-ball-horn.md)
+apply simultaneously to the three columns below.
+
 **Theorem.** After inserting 188 original geometric polynomials the
 three coefficients together require at most 2,490 scalar integrals
 on 1,293 trivalent graphs. This number is minimal for the following

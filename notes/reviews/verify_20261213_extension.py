@@ -5897,6 +5897,27 @@ def verify_affine_all():
     return [b/(n+e) for n in ("generating","transport") for e in (".py",".md",".json")]+[REV/"2026-12-14-affine.md"]
 
 
+def verify_cartan_ball():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    y=read(b/"beta_mesh.json")
+    c=y["control"]
+    require([p["profiles"] for p in y["profiles"]]==[882,860,818]
+            and [p["minimum_floor"][0] for p in y["profiles"]]==[203578746,195833333,188349370]
+            and c["key"]==643369123451019 and c["scale"]==10**42
+            and c["beta"]==5923292572925577207528172>c["dirichlet"],
+            "All beta constant comparisons and physical control")
+    x=read(b/"ball_horn.json")
+    z=read(REV/"2026-12-13-ball-horn.json")
+    require(len(set(r[0] for r in x["rows"]))==x["total"]==z["census"]==1293
+            and x["counts"]==[[67,17],[68,85],[69,47],[70,329],[71,487],[72,192],[73,120],[74,16]]
+            and sum(12*2**a[2] for a in x["rows"])==x["horn_sums"]==2034432
+            and z["binary_moments"]==20688 and z["charged_tests"]==2586
+            and sum(12*n*2**k for h,k,n in z["profiles"])==z["series"]==796704
+            and max(h for h,k,n in z["profiles"])==60,"Ball and Wick formulas over the shifted census")
+    return [p/(n+e) for p,n in ((b,"ball_horn"),(b,"beta_mesh"),(REV,"2026-12-13-ball-horn"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6166,6 +6187,7 @@ def assessment():
     evidence += verify_two_terminal_horn_forms()
     evidence += verify_integrated_charges()
     evidence += verify_affine_all()
+    evidence += verify_cartan_ball()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(47,128), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

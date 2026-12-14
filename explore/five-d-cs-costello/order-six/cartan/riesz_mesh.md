@@ -180,6 +180,9 @@ because the residual simplex shapes are exactly $r_i$ and
 their sum is $q-T$. Iteration proves the upper bound. Every
 exchange before taking inequalities uses a nonnegative integrand.
 
+The [product beta bound](beta_mesh.md) improves this lower bound
+uniformly on all sixth-order integral profiles of 15 to 17 edges.
+
 ## A sixth-order check
 
 Use vertices zero through five with ground six and internal
