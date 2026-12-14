@@ -1,0 +1,25 @@
+[chk 1] direct quadrature (mpmath, 20 digits)
+   real 1-vertex, coefficient of dt_0                      rel.diff 0.0e+00
+   real 1-vertex, coefficient of dt_1                      rel.diff 1.1e-21
+   real 1-vertex, fiber_exact == formula (exact)           rel.diff 0.0e+00
+   real 2-vertex chain, coefficient of dt_0                rel.diff 1.1e-21
+   real 2-vertex chain, coefficient of dt_1                rel.diff 1.0e-21
+   real 2-vertex chain, coefficient of dt_2                rel.diff 0.0e+00
+   real 2-vertex chain, fiber_exact == formula (exact)     rel.diff 0.0e+00
+   real m=2 graph, coefficient of dt_0 dt_2 (Wick pair)    rel.diff 1.2e-21
+   real m=2 graph, coefficient of dt_1 dt_3 (Wick pair)    rel.diff 0.0e+00
+   real m=2 graph, coefficient of dt_0 dt_3 (Wick pair)    rel.diff 1.6e-21
+   real m=2 graph, fiber_exact == formula (exact)          rel.diff 0.0e+00
+   hol 1-vertex, coefficient of dt_0                       rel.diff 1.6e-21
+   hol 1-vertex, coefficient of dt_1                       rel.diff 1.3e-21
+   hol 1-vertex, fiber_exact == formula (exact)            rel.diff 0.0e+00
+[chk 2] exact identity fiber_exact == fiber_formula
+    ('C^3 chain (line-defects/chain.py), N=3, m_a=(1,1,1)', True, 63, [1, 1, 1])
+    ('random graphs (identical/total, form terms, directions with |F_a|>=2)', 60, 60, 1419, 92)
+[chk 3] constant fixed values per direction: iota_E(dt-part) = 0 in 40/40 cases
+        generic fixed values (some |F_a| >= 2): iota_E(dt-part) != 0 in 10/32 cases
+time 403.5s
+GUARD: exit 0, peak rss 36 MB, wall 403.8 s
+real 403.84
+user 292.87
+sys 23.68

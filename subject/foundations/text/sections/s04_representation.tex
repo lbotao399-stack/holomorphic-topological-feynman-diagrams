@@ -62,3 +62,75 @@ r^{j/2}e^{-rP}\prod_{\text{unpaired}}|\bar w_e|\le\Big\lceil\frac j2\Big\rceil!\
 \end{equation}
 \end{calculation}
 \origin{replay: \Repo{explore/circuit-general/bulk-fourier/checks.py}, \Repo{code/tests/test_bulk_momentum.py}.}
+
+\begin{definition}[Fixed vertices]\label{def:fixed}
+Directions $a=0,\dots,D-1$, $w_a=1$ (hol, $X=\bar z$), $w_a=\tfrac12$ (real, $X=u$); $V=V^a_b\sqcup V^a_f$, $X^a_f$ prescribed, $B=(B^a_b\ B^a_f)$:
+\begin{equation}\label{eq:fixedprop}
+\begin{gathered}
+P_e=t_e^{-\sum_aw_a}\exp\Big(-\sum_{\rm hol}\frac{z^a_e\bar z^a_e}{t_e}-\sum_{\rm real}\frac{(u^a_e)^2}{t_e}\Big)\bigwedge_a\Big(dX^a_e-\frac{X^a_e}{t_e}dt_e\Big),\qquad X^a_e=(BX^a)_e,\\
+e^{\rm src}=\prod_{\rm hol}e^{\lambda^{\mathsf T}z^a_b+\mu^{\mathsf T}\bar z^a_b}\prod_{\rm real}e^{2\mathrm i\kappa^{\mathsf T}u^a_b},\qquad \sigma_a=\lambda^a\ (\text{hol}),\quad \sigma_a=\mathrm i\kappa^a\ (\text{real}),\\
+A_a=\Lambda_{bb},\quad E_a=-A_a^{-1}\Lambda_{bf},\quad S_a=\Lambda_{ff}-\Lambda_{fb}A_a^{-1}\Lambda_{bf},\quad
+\bar J^a=t^{-1}\big(B_bA_a^{-1}\sigma_a+(B_f+B_bE_a)X^a_f\big),\\
+C^aB^a_b=0,\quad m_a=N-|V^a_b|,\quad \epsilon_a=\frac{\det(B_b^{\mathsf T}B_b)}{\det\binom{B_b^{\mathsf T}}{C^a}},\quad M_a=C^atC^{a\mathsf T},\quad U_a=\det M_a,\\
+\bar\psi^a_r=\sum_eC^a_{re}\big((B_f\,dX^a_f)_e-\bar J^a_e\,dt_e\big),\qquad
+\mathcal A^a=-\tfrac12\,dM_aM_a^{-1}\wedge dM_a\ (\text{real}),\quad \mathcal A^a=0\ (\text{hol}),\\
+G_a=\Big\langle\bigwedge_{r=1}^{m_a}\big(\bar\psi^a_r+\delta\psi^a_r\big)\Big\rangle_{\langle\delta\psi_r\delta\psi_s\rangle=\mathcal A^a_{rs}},\qquad
+\varsigma_{\rm fix}=(-1)^{\binom N2\binom D2+\sum_{a<a'}m_a|V^{a'}_b|}\prod_a\epsilon_a,\\
+\Phi=\sum_{\rm hol}\big[-z_f^{\mathsf T}S_a\bar z_f+\lambda^{\mathsf T}E_az_f+\mu^{\mathsf T}A_a^{-1}\lambda+\mu^{\mathsf T}E_a\bar z_f\big]
++\sum_{\rm real}\big[-u_f^{\mathsf T}S_au_f+2\mathrm i\kappa^{\mathsf T}E_au_f-\kappa^{\mathsf T}A_a^{-1}\kappa\big].
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Fixed-vertex representation]\label{thm:fixed}
+Every component of $\Gamma$ meets $V^a_f$ for every $a$; $t\in\R^I_{>0}$ fixed; no self-loops; measure $\int e^{-|z|^2}=\int e^{-u^2}=1$:
+\begin{equation}\label{eq:fixed}
+\rbox{\int_{X_b}\Big(\bigwedge_{e}P_e\Big)e^{\rm src}=\varsigma_{\rm fix}\prod_aU_a^{-w_a}\;e^{\Phi}\;G_0\wedge G_1\wedge\dots\wedge G_{D-1}}
+\end{equation}
+\begin{equation*}
+\deg_{dX_f}=k=(D-1)N-\sum_a|V^a_b|\ \ \text{on}\ \deg_{dt}=N;\qquad V^a_f=\{v_*\},\ X_f=0:\ \ \text{\eqref{eq:fixed}}=\varsigma^{\rm ext}\,\Omega^\kappa_\Gamma .
+\end{equation*}
+\end{theorem}
+\begin{proof}
+\step{1}{Top component} One direction; $\theta=B_bdX_b+\varphi$, $\varphi_e=(B_fdX_f)_e-J_edt_e$, $G=\binom{B_b^{\mathsf T}}{C}$; Kirchhoff forest: $|\det G|=\det B_b^{\mathsf T}B_b$:
+\begin{equation*}
+\Big(\bigwedge_e\theta_e\Big)_{{\rm top}\ dX_b}=\frac{\det(B_b^{\mathsf T}B_b)}{\det G}\,[dX_b]\wedge\bigwedge_r(C\varphi)_r=\epsilon\,[dX_b]\wedge\bigwedge_r\psi_r ;
+\end{equation*}
+reordering $\bigwedge_e\bigwedge_a\to\bigwedge_a\bigwedge_e$ and $[dX^a_b]$ to the left: $(-1)^{\binom N2\binom D2+\sum_{a<a'}m_a|V^{a'}_b|}$.
+\step{2}{Gaussian} $\sum_e|X_e|^2/t_e=X^{\mathsf T}\Lambda\bar X$; completing the square in $X_b$:
+\begin{gather*}
+\int d\mu\,e^{-z_b^{\mathsf T}A\bar z_b+(\lambda-\Lambda_{bf}\bar z_f)^{\mathsf T}z_b+(\mu-\Lambda_{bf}z_f)^{\mathsf T}\bar z_b}=\det A^{-1}e^{(\mu-\Lambda_{bf}z_f)^{\mathsf T}A^{-1}(\lambda-\Lambda_{bf}\bar z_f)},\\
+\langle u_b\rangle=A^{-1}\mathrm i\kappa+Eu_f,\qquad \operatorname{Cov}u_b=\tfrac12A^{-1};
+\end{gather*}
+hol: $\partial_\mu^2\log Z=0$, so $\langle\prod\bar z\rangle=\prod\langle\bar z\rangle$ and $G^{\rm hol}_a=\bigwedge_r\bar\psi^a_r$.
+\step{3}{Covariance} $\Pi_1=t^{-\frac12}B_bA^{-1}B_b^{\mathsf T}t^{-\frac12}$, $\Pi_2=t^{\frac12}C^{\mathsf T}M^{-1}Ct^{\frac12}$, $\Pi_1\Pi_2=0$, $\operatorname{rk}\Pi_1+\operatorname{rk}\Pi_2=N$:
+\begin{equation*}
+\operatorname{Cov}(J)=\tfrac12\big(t^{-1}-C^{\mathsf T}M^{-1}C\big),\qquad \langle\delta\psi_r\delta\psi_s\rangle=-\tfrac12\big(dM\,M^{-1}\wedge dM\big)_{rs}=\mathcal A_{rs};\quad \text{Isserlis}\Rightarrow G_a .
+\end{equation*}
+\step{4}{Normalization} $K=(B_b,\ tC^{\mathsf T})$: $GK=\big(\begin{smallmatrix}B_b^{\mathsf T}B_b&*\\0&M\end{smallmatrix}\big)$, $K^{\mathsf T}t^{-1}K=\operatorname{diag}(A,M)$:
+\begin{equation*}
+U_a=\det M_a=\Big(\prod_et_e\Big)\det A_a,\qquad \prod_et_e^{-w_a}(\det A_a)^{-w_a}=U_a^{-w_a};
+\end{equation*}
+exponents of Step 2 sum to $\Phi$. Bulk: $\bar J^{\rm hol}=y$, $\bar J^{\rm real}=\mathrm i\bar w$, $\bar\psi\mapsto-\psi$, $\varsigma_{\rm fix}(-1)^{nD}=\varsigma^{\rm ext}$. \qedhere
+\end{proof}
+\origin{check: exact identity of all $dt$, $dX_f$ coefficients, $60/60$ random graphs and the $\C^3$ chain; bulk case $=\varsigma^{\rm ext}$\,\texttt{htk} density, $17$ graphs.}
+\origin{record: \Repo{subject/foundations/defects/DEFECT.md}; open: $\int_{\R^N_{>0}}\int_{X_b}=\int_{X_b}\int_{\R^N_{>0}}$, boundary vertices.}
+
+\begin{calculation}[Direct-integration controls, $D\le6$, $T\le2$]\label{calc:controls}
+Position integral \eqref{eq:fixed} at $V^a_f=\{v_*\}$, $X_f=0$, then $\int_{\R^N_{>0}}$; $\mathcal K_{\rm pos}=\varsigma^{\rm ext}\mathcal K_\Gamma$; $T=2$: $(\varepsilon,L)=(\tfrac14,1)$:
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llll|llll}
+$(H,T)$&$\Gamma$&$\mathcal K_{\rm pos}$&agree&$(H,T)$&$\Gamma$&$\mathcal K_{\rm pos}$&agree\\\hline
+$(1,0)$&$C_2$&$-5$&exact&$(0,1)$&$\Theta_{111}$&$\pi$&$15.5$\\
+$(2,0)$&$C_3$&$1/6$&exact&$(1,1)$&$\Theta_{122}$&$-3\pi/4$&$14.9$\\
+$(3,0)$&$C_4$&$-911/162$&exact&$(2,1)$&$\Theta_{133}$&$65\pi/216$&$14.5$\\
+$(4,0)$&$C_5$&$2015/576$&exact&$(3,1)$&$\Theta_{144}$&$361\pi/1512$&$14.2$\\
+$(5,0)$&$C_6$&$37/30$&exact&$(4,1)$&$\Theta_{155}$&$-3768425\pi/22674816$&$14.0$\\
+$(6,0)$&$C_7$&$-158369/933120$&exact&$(5,1)$&$\Theta_{166}$&$-240004793\pi/923788800$&$14.2$\\\hline
+$(0,2)$&$C_3$&$0.0128604274$&$\in I_{\rm htk}$&$(3,2)$&$C_6$&$0.0425204131$&$\in I_{\rm htk}$\\
+$(1,2)$&$C_4$&$0.0057915527$&$\in I_{\rm htk}$&$(4,2)$&$C_7$&$-1.276728\cdot10^{-4}$&$\in I_{\rm htk}$\\
+$(2,2)$&$C_5$&$0.0223617956$&$\in I_{\rm htk}$&&&&
+\end{tabular}
+\end{center}
+\end{calculation}
+\origin{agree: digits, or $\varsigma^{\rm ext}\mathcal K_{\rm pos}\in I_{\rm htk}$ (certified htk interval); sources: \Repo{subject/foundations/defects/controls.jsonl}.}
