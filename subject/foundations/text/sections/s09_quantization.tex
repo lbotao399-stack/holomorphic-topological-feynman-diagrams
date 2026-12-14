@@ -1,0 +1,51 @@
+\section{Quantization}\label{sec:quantization}
+
+\begin{axiom}[Quadratic identities; imported]\label{ax:linf}
+Heat brackets $\{x_1,\dots,x_k\}$ (heat edge on one edge, $P_{\varepsilon,L}$ on the others, $\varepsilon\downarrow0$) satisfy, for $T=0$:
+\begin{equation}\label{eq:linf}
+\sum_{i+j=k+1}\ \sum_{\sigma\in\mathrm{Sh}(i,k-i)}\pm\big\{\{x_{\sigma(1)},\dots,x_{\sigma(i)}\},x_{\sigma(i+1)},\dots,x_{\sigma(k)}\big\}=0 .
+\end{equation}
+\end{axiom}
+\origin{\cite{Wang} Thm 7; \cite{Operatope} §3.2; \cite{GKW} §§4.3, 4.5.}
+
+\begin{definition}[Quantum supercharge]\label{def:Q}
+Interaction $\mathcal I$, local operator $\mathcal O$:
+\begin{equation}\label{eq:Q}
+\mathbf Q=\sum_{n\ge0}\hbar^nQ_n,\qquad Q_n\mathcal O=\frac1{(n+1)!}\{\underbrace{\mathcal I,\dots,\mathcal I}_{n+1},\mathcal O\},\qquad
+\text{QME:}\ \ \sum_{k\ge2}\frac{\hbar^{k-2}}{k!}\{\mathcal I^{k}\}=0 .
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Nilpotency; LLC]\label{prop:nilp}
+\eqref{eq:linf}, QME $\Rightarrow$
+\begin{equation}\label{eq:nilp}
+\rbox{\mathbf Q^2=0:\qquad \sum_{a+b=n}Q_aQ_b=0\quad(n\ge0)}
+\end{equation}
+\end{proposition}
+\origin{\cite{LLC} Lemma b-00452, Thm b-00465 (4d $\mathcal N=1$); $(3,0)$, $(4,0)$: \cite{PaperII} Thms 6d-all, 8d-all.}
+
+\begin{corollary}[Selection]\label{cor:selection}
+$Q_n$ is a sum over $n$-loop graphs \eqref{eq:Q}; Corollary~\ref{cor:vanishing}:
+\begin{equation}\label{eq:selection}
+\rbox{T\ge2:\ \mathbf Q=Q_0;\qquad T=1:\ Q_{2k+1}=0\ \ (k\ge0)}
+\end{equation}
+\end{corollary}
+
+\begin{calculation}[Status of $\mathbf Q^2=0$ by theory]\label{calc:nilp}
+proof: valid at all orders, conditional on Axiom~\ref{ax:linf} or the cited inputs; check: exact finite-order computation.
+\begin{equation}\label{eq:nilp-table}
+\begin{array}{llll}
+\text{theory}&(H,T)&\text{orders}&\text{type}\\\hline
+\text{4d }\mathcal N=1,\ \bar W\text{ gauge invariant},\ \tr_R(t\{t,t\})=0&(2,0)&\text{all}&\text{proof \cite{LLC}}\\
+\text{4d }\mathcal N=2\ (\mathfrak{sl}_2+N_f)&(2,0)&\hbar^{\le4}&\text{check}\\
+\text{cubic theory on }\C^{3|2}\ \text{(6d (1,1))}&(3,0)&\text{all}&\text{proof \cite{PaperII}}\\
+\text{odd cotangent on }\C^{4|1}\ \text{(8d }\mathcal N=1)&(4,0)&\text{all}&\text{proof \cite{PaperII}}\\
+\text{hCS on }\C^5\ \text{(10d)}&(5,0)&\hbar^3&\text{fails}\\
+\text{3d }\mathcal N=2\ \text{(8 families)},\ \mathcal N=4,\ \mathcal N=8&(1,1)&\hbar^{\le4}&\text{check}\\
+\text{5d CS},\ \mathfrak g=\bigoplus\mathfrak{sl}_{N_i}&(2,1)&\text{all}&\text{proof \cite{PaperII}}\\
+\text{5d }\mathcal N=2\ \text{(BF)}&(2,1)&\text{all}&\text{proof \cite{PaperII}}\\
+\text{all twists}&(H,\ge2)&\text{all}&\text{Cor.~\ref{cor:selection}}
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{record and replays: \Repo{subject/foundations/extract_structure.md} (B1--B4).}
