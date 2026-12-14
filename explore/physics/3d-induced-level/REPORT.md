@@ -48,6 +48,14 @@ and [one-ghost lifts](pure_three_four_lift.md) leave one string
 outside the double ratios. See the independent checks of
 [the ranks](../../../notes/reviews/2026-12-13-pure-three-rank.md)
 and [the fourth differential](../../../notes/reviews/2026-12-13-pure-three-four.md).
+The [exceptional fourth differential](pure_three_four_complete.md)
+leaves the same string for all real nonzero charges of unequal
+magnitude. The [sixth differential](pure_three_six.md), including
+[positive double charge](pure_three_six_complete.md), removes this
+last string in count at least ten. Thus the degree-three associated
+graded at zero bare level vanishes there at every spin. Independent
+checks cover the [coupled ranks](../../../notes/reviews/2026-12-13-pure-three-four-complete.md)
+and [sixth-order conditions](../../../notes/reviews/2026-12-13-pure-three-six.md).
 The all-spin comparison of unfiltered dimensions remains open.
 
 The [fourth-order calculation](fourth.md) determines both absolute

@@ -3511,6 +3511,25 @@ def verify_adjacent_pairs():
             [REV/("2026-12-13-"+n+e) for n in reviews for e in (".md",".py",".json")])
 
 
+def verify_degree_three_six():
+    b=ROOT/"explore/physics/3d-induced-level"
+    names=("pure_three_four_complete","pure_three_six","pure_three_six_complete")
+    reviews=("pure-three-four-complete","pure-three-six")
+    x,y,z=(read(b/(n+".json")) for n in names)
+    h,r=(read(REV/("2026-12-13-"+n+".json")) for n in reviews)
+    require(len(x)==len(h)==2 and all(t["image"]==4 and t["ghost_seven"][1]==2 for t in x)
+            and all(t["total_ranks"][2]-t["total_ranks"][1]==27 and
+                    t["ghost_ranks"][1]-t["ghost_ranks"][0]==2 for t in h),
+            "Fourth order on the reciprocal double charges")
+    require([t["after"]-t["before"] for t in y]==[0,1] and
+            [t["before"] for t in z["tests"]]==[399,399,398,398,399] and
+            all(t["after"]==t["before"]+1 for t in z["tests"]) and
+            [(t["homogeneous"],t["extended"]) for t in r]==[(399,400),(398,399),(399,400)],
+            "Sixth-order compatibility and low jet witnesses")
+    return ([b/(n+e) for n in names for e in (".md",".py",".json")]+
+            [REV/("2026-12-13-"+n+e) for n in reviews for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3643,6 +3662,7 @@ def assessment():
     evidence += verify_degree_three_d4()
     evidence += verify_support_minimum()
     evidence += verify_adjacent_pairs()
+    evidence += verify_degree_three_six()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(29,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
