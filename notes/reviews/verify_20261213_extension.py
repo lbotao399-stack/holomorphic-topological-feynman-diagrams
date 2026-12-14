@@ -4020,6 +4020,23 @@ def verify_affine_image():
             for e in (".md",".py",".json")]
 
 
+def verify_elliptic_coverage():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,u=read(b/"last3.json"),read(REV/"2026-12-13-last3.json")
+    require(x["poles"]["factors"]==u["poles"] and x["poles"]["incident"]==259
+            and len(x["charts"])==5 and sum(v["terms"] for v in x["charts"])==58,"Tripod separations")
+    for v in x["charts"]:
+        j=u["rows"][str(v["root"])]
+        require(j["degree_counts"]==v["degrees"] and sum(v["degrees"])==len(v["combined"])
+                and j["marks"]==v["terms"] and len(v["degrees"])==5,"Individual classes and marks")
+    y,t=read(b/"diagonal5.json"),read(b/"paired_twelve.json")
+    require(y["positive"]=="64*pi/315" and y["identities"]["period"]==83 and
+            y["cores"]["1"]["cotrees"]==384 and t["roots"]["derivatives"]==18 and
+            t["check"]["unit"]=="sqrt(2)*pi^3*(5-9*log(3)/2)/134400","Inverse metric and paired triangles")
+    return [p/(n+e) for p,n in ((b,"diagonal5"),(b,"last3"),(b,"paired_twelve"),(REV,"2026-12-13-last3"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4181,6 +4198,7 @@ def assessment():
     evidence += verify_paired_triangles()
     evidence += verify_mixed_entries()
     evidence += verify_affine_image()
+    evidence += verify_elliptic_coverage()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

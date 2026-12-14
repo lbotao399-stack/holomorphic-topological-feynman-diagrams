@@ -1,0 +1,297 @@
+{
+  "poles": {
+    "incident": 259,
+    "edge_classes": 36,
+    "factors": [
+      "A",
+      "A + 1",
+      "A + B",
+      "A*B + A + B",
+      "B",
+      "B + 1"
+    ]
+  },
+  "transport": {
+    "compact": 2,
+    "third_kind": 2,
+    "period_columns": 2,
+    "pole": "1/2",
+    "control": "2*pi^2 - 8*(Li2(p) - Li2(-p)) - 8*log(1+sqrt(2))^2"
+  },
+  "charts": [
+    {
+      "root": 2,
+      "terms": 4,
+      "conductances": [
+        "1",
+        "b",
+        "a"
+      ],
+      "exterior": [
+        "1",
+        "a + b",
+        "b",
+        "b + 1"
+      ],
+      "inner": [
+        "1",
+        "a + b",
+        "b",
+        "b + 1",
+        "b - 1"
+      ],
+      "combined": [
+        "(a + b)*(b + 1)",
+        "(a + b)*(b - 1)",
+        "(b - 1)*(b + 1)",
+        "1",
+        "a + b",
+        "b",
+        "b + 1",
+        "b - 1",
+        "b*(a + b)",
+        "b*(b + 1)",
+        "b*(b - 1)"
+      ],
+      "degrees": [
+        1,
+        4,
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "root": 11,
+      "terms": 27,
+      "conductances": [
+        "1",
+        "b",
+        "a"
+      ],
+      "exterior": [
+        "1",
+        "a + b",
+        "a*b + a + b",
+        "b",
+        "b + 1"
+      ],
+      "inner": [
+        "(b + 1)*(a*b + a + b)",
+        "1",
+        "a*b + a + b",
+        "b",
+        "b + 1",
+        "b*(a*b + a + b)",
+        "b*(b + 1)",
+        "b*(b + 1)*(a*b + a + b)"
+      ],
+      "combined": [
+        "(a + b)*(a*b + a + b)",
+        "(a + b)*(b + 1)",
+        "(a + b)*(b + 1)*(a*b + a + b)",
+        "(b + 1)*(a*b + a + b)",
+        "1",
+        "a + b",
+        "a*b + a + b",
+        "b",
+        "b + 1",
+        "b*(a + b)",
+        "b*(a + b)*(a*b + a + b)",
+        "b*(a + b)*(b + 1)",
+        "b*(a + b)*(b + 1)*(a*b + a + b)",
+        "b*(a*b + a + b)",
+        "b*(b + 1)",
+        "b*(b + 1)*(a*b + a + b)"
+      ],
+      "degrees": [
+        1,
+        4,
+        6,
+        4,
+        1
+      ]
+    },
+    {
+      "root": 4,
+      "terms": 14,
+      "conductances": [
+        "a",
+        "1",
+        "b"
+      ],
+      "exterior": [
+        "(a - b)*(b + 1)",
+        "1",
+        "a - b",
+        "a*b + a + b",
+        "b",
+        "b + 1",
+        "b*(a + b)*(a*b + a + b)",
+        "b*(a*b + a + b)",
+        "b*(b + 1)"
+      ],
+      "inner": [
+        "(b + 1)*(a*b + a + b)",
+        "1",
+        "a*b + a + b",
+        "b",
+        "b + 1",
+        "b*(a*b + a + b)",
+        "b*(b + 1)",
+        "b*(b + 1)*(a*b + a + b)"
+      ],
+      "combined": [
+        "(a + b)*(a*b + a + b)",
+        "(a + b)*(b + 1)",
+        "(a + b)*(b + 1)*(a*b + a + b)",
+        "(a - b)*(a*b + a + b)",
+        "(a - b)*(b + 1)",
+        "(a - b)*(b + 1)*(a*b + a + b)",
+        "(b + 1)*(a*b + a + b)",
+        "1",
+        "a + b",
+        "a - b",
+        "a*b + a + b",
+        "b",
+        "b + 1",
+        "b*(a + b)",
+        "b*(a + b)*(a*b + a + b)",
+        "b*(a + b)*(b + 1)",
+        "b*(a + b)*(b + 1)*(a*b + a + b)",
+        "b*(a - b)",
+        "b*(a - b)*(a*b + a + b)",
+        "b*(a - b)*(b + 1)",
+        "b*(a - b)*(b + 1)*(a*b + a + b)",
+        "b*(a*b + a + b)",
+        "b*(b + 1)",
+        "b*(b + 1)*(a*b + a + b)"
+      ],
+      "degrees": [
+        1,
+        5,
+        9,
+        7,
+        2
+      ]
+    },
+    {
+      "root": 9,
+      "terms": 4,
+      "conductances": [
+        "1",
+        "b",
+        "a"
+      ],
+      "exterior": [
+        "1",
+        "a + b",
+        "a*b + a + b",
+        "b",
+        "b + 1"
+      ],
+      "inner": [
+        "1",
+        "a + b",
+        "a*b + a + b",
+        "b",
+        "b + 1",
+        "b - 1"
+      ],
+      "combined": [
+        "(a + b)*(a*b + a + b)",
+        "(a + b)*(b + 1)*(a*b + a + b)",
+        "(a + b)*(b - 1)*(a*b + a + b)",
+        "(b + 1)*(a*b + a + b)",
+        "(b - 1)*(a*b + a + b)",
+        "(b - 1)*(b + 1)*(a*b + a + b)",
+        "1",
+        "a + b",
+        "a*b + a + b",
+        "b",
+        "b + 1",
+        "b - 1",
+        "b*(a + b)*(a*b + a + b)",
+        "b*(a*b + a + b)",
+        "b*(b + 1)*(a*b + a + b)",
+        "b*(b - 1)*(a*b + a + b)"
+      ],
+      "degrees": [
+        1,
+        5,
+        4,
+        6,
+        0
+      ]
+    },
+    {
+      "root": 5,
+      "terms": 9,
+      "conductances": [
+        "b",
+        "1",
+        "a"
+      ],
+      "exterior": [
+        "(a + b)*(a*b + a + b)",
+        "(a - b)*(b + 1)",
+        "1",
+        "a - b",
+        "a*b + a + b",
+        "b",
+        "b + 1",
+        "b*(a*b + a + b)",
+        "b*(b + 1)"
+      ],
+      "inner": [
+        "1",
+        "a + b",
+        "a*b + a + b",
+        "b",
+        "b + 1",
+        "b - 1"
+      ],
+      "combined": [
+        "(a + b)*(a*b + a + b)",
+        "(a + b)*(b + 1)",
+        "(a + b)*(b + 1)*(a*b + a + b)",
+        "(a + b)*(b - 1)",
+        "(a - b)*(a + b)*(a*b + a + b)",
+        "(a - b)*(a + b)*(b + 1)*(a*b + a + b)",
+        "(a - b)*(a*b + a + b)",
+        "(a - b)*(b + 1)",
+        "(a - b)*(b + 1)*(a*b + a + b)",
+        "(a - b)*(b - 1)*(a*b + a + b)",
+        "(a - b)*(b - 1)*(b + 1)*(a*b + a + b)",
+        "(b + 1)*(a*b + a + b)",
+        "(b - 1)*(a*b + a + b)",
+        "(b - 1)*(b + 1)*(a*b + a + b)",
+        "1",
+        "a + b",
+        "a - b",
+        "a*b + a + b",
+        "b",
+        "b + 1",
+        "b - 1",
+        "b*(a + b)",
+        "b*(a + b)*(a*b + a + b)",
+        "b*(a + b)*(b + 1)*(a*b + a + b)",
+        "b*(a - b)*(a*b + a + b)",
+        "b*(a - b)*(b + 1)*(a*b + a + b)",
+        "b*(a*b + a + b)",
+        "b*(b + 1)",
+        "b*(b + 1)*(a*b + a + b)",
+        "b*(b - 1)",
+        "b*(b - 1)*(a*b + a + b)",
+        "b*(b - 1)*(b + 1)*(a*b + a + b)"
+      ],
+      "degrees": [
+        1,
+        6,
+        11,
+        9,
+        5
+      ]
+    }
+  ]
+}

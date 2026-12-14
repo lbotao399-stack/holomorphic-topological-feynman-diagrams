@@ -436,4 +436,10 @@ on 50, 56 and 59 leaves two variables for eight sums, and the
 [second triangle](doubled.md) on 62 leaves three for two sums.
 The [two fixed cubics](bridge61.md) on 61 and the
 [adjacent triangles](paired_triangles.md) on 64 give three-dimensional
-formulas for five further sums. The integrated coefficients remain open.
+formulas for five further sums. The [second arm on 64](paired_twelve.md)
+brings three of these to dimension two. The [diagonal variation](diagonal5.md)
+leaves three variables on marked cores 1 and 2. On core 3 the
+[final two ratios](last3.md) reduce to iterated integrals with
+complete elliptic coefficients for all 58 terms. See the
+[independent class check](../../../../notes/reviews/2026-12-13-last3.md).
+The integrated coefficients remain open.
