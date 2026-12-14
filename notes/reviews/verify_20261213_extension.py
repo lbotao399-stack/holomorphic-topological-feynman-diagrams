@@ -3914,6 +3914,8 @@ def verify_twistor_first():
     b=ROOT/"explore/circuit-general/twistor-completion/first"
     x,t,u=read(b/"first.json"),read(b/"readers.json"),read(REV/"2026-12-13-twistor-readers.json")
     w=[json.loads(v) for v in (REV/"2026-12-13-twistor-first.jsonl").read_text().splitlines()]
+    # Retain the old pilot against the exact prefix of the complete lists.
+    x,t=x[:6],t[:6]
     require(all([z["index"] for z in rows]==[56,58,60,61,62,63] for rows in [x,t,u,w]) and
             sum(z["terms"] for z in x)==78458 and sum(j["nodes"] for z in w for j in z["geometry"])==16200,
             "Twistor prefix numerators")
@@ -4337,6 +4339,56 @@ def verify_primeproof():
     return [b/(k+e) for k in ("prime","incident") for e in (".md",".py",".json")]
 
 
+def verify_complete_tetrahedral_first():
+    from hashlib import sha256
+    from math import prod
+    b=ROOT/"explore/circuit-general/twistor-completion/first"
+    x,t,q=read(b/"first.json"),read(b/"readers.json"),read(b/"uniform.json")
+    k=read(b.parent/"kernels.json")
+    keep=[z["index"] for z in k if z["core"]=="K4" and z["classification"]=="R1"
+          and any(map(Fraction,z["channels"].values()))]
+    w=[json.loads(line) for tag in ("","-115") for line in
+       (REV/("2026-12-13-twistor-first"+tag+".jsonl")).read_text().splitlines()]
+    u=read(REV/"2026-12-13-twistor-cuts-121.json")
+    require(len(keep)==121 and all([z["index"] for z in batch]==keep for batch in (x,t,w,u))
+        and sum(z["header"]["support"] for z in x)==9672095 and sum(z["terms"] for z in x)==2141015
+        and sum(z["cotrees"]*z["terms"] for z in x)==221081600
+        and sum(len(h["geometry"]) for h in w)==364
+        and sum(j["nodes"] for h in w for j in h["geometry"])==298704,"All tetrahedral first tensors")
+    for a,c,p,h in zip(x,t,u,w,strict=True):
+        v=k[a["index"]]
+        header=a["header"]
+        M=a["all_currents"]
+        require(a["bare"]==h["bare"]==[v["channels"][j] for j in ("0","3")]
+            and h["cotrees"]==a["cotrees"] and [i["prime"] for i in h["geometry"]]==header["primes"]
+            and prod(header["primes"])>2*int(header["bound"])
+            and sha256(json.dumps(M).encode()).hexdigest()==h["current_sha256"]
+            and len(M)==16 and all(len(row)==3 and all(len(z)==2 and all(map(Fraction,z))
+                for z in row) for row in M) and len(set(c["six"]))==6 and int(c["det"])
+            and p["cut_determinant"] and p["resultant_bits"]>=424,"Independent current and cut checks")
+        for j in range(3):
+            for r in range(2):
+                flow=[Fraction(0) for _ in v["full_balanced_sources"]]
+                for (start,end),row in zip(v["original_edges"],M,strict=True):
+                    flow[start]+=Fraction(row[j][r])
+                    flow[end]-=Fraction(row[j][r])
+                require(flow==[s[j]*Fraction(a["bare"][r]) for s in v["full_balanced_sources"]],
+                        "First current conservation in original orientation")
+    z=read(REV/"2026-12-13-disjoint-121.json")
+    require(q["topology"]==q["numerical"]==121 and
+        [len(q[n]) for n in ("three","four","eight","nested")]==[39,633,3,10]
+        and z["joint"]["rank"]==242 and z["fixed"]["indices"]==z["nested"]["indices"]==keep,
+        "Common ternary pencils and constant padding")
+    g=read(b/"recovery.json")
+    l=read(REV/"2026-12-13-recovery-lattice.json")
+    require(l["fixed_verified"] and l["independent_verified"] and
+        [[s["groups"][-1]["count"] for s in g[n]] for n in ("fixed","independent")]==[[0,131],[0,21]],
+        "Current reconstruction and lattice checks")
+    return [b/(name+ext) for name in ("uniform","recovery") for ext in (".md",".py",".json")]+[
+       b/"wheel_rank_prior.json",REV/"2026-12-13-twistor-first-115.jsonl",REV/"2026-12-13-twistor-cuts-121.json"]+[
+       REV/("2026-12-13-"+n+ext) for n in ("disjoint-121","recovery-lattice") for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4515,7 +4567,8 @@ def assessment():
     evidence += verify_bulk_probe()
     evidence += verify_triangle_three()
     evidence += verify_primeproof()
-    increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
+    evidence += verify_complete_tetrahedral_first()
+    increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():

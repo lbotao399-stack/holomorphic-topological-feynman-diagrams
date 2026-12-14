@@ -13,11 +13,16 @@ that same rational routine.
 ## First insertions
 
 The [first-current calculation](first/README.md) gives the full signed
-tensors on the six tetrahedral graphs with two parallel pairs of
-lengths $(1,3)$ and $(1,3)$. The [independent integration](../../../notes/reviews/2026-12-13-twistor-first.md)
+tensors on all 121 nonzero tetrahedral graphs of class R1.
+Together with the class B and identically vanishing cases this
+covers all 159 tetrahedral graphs. The [independent integration](../../../notes/reviews/2026-12-13-twistor-first.md)
 uses the original grounded currents, then two cuts. The
-[edge test](../../../notes/reviews/2026-12-13-twistor-readers.md)
-certifies both period channels in every nonzero rational direction.
+[common edge sets](first/uniform.md) and [independent review](../../../notes/reviews/2026-12-13-disjoint-121.md)
+give both channels on a single set of three edges in every
+nonzero rational direction and a single set of eight at every
+positive length. The [recovery theorem](first/recovery.md) and
+[integer version](../../../notes/reviews/2026-12-13-recovery-lattice.md)
+apply to the full list of 555 graphs.
 The [first eight four- and five-spoke tensors](first/wheels.md)
 use a [separate planar dual integration](../../../notes/reviews/2026-12-13-twistor-wheels.md)
 and a [sharp grid rule](../../../notes/reviews/2026-12-13-split-rule.md).

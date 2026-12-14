@@ -44,6 +44,12 @@ rank three. Otherwise a rational direction in their kernel would
 leave just the bare line. Hence $r\ge3$ and $k\ge6$.
 The replay verifies both ranks and the full six by six determinant.
 
+The [full cut table](2026-12-13-twistor-cuts-121.json) also checks
+every one of the 121 nonzero tetrahedral R1 tensors. The smallest
+absolute charge determinant is one, and every resultant has at
+least 424 bits. See the [separate common-index tests](2026-12-13-disjoint-121.md).
+
 ~~~sh
+python3 -B 2026-12-13-twistor-readers.py --all | cmp - 2026-12-13-twistor-cuts-121.json
 python3 -B 2026-12-13-twistor-readers.py | cmp - 2026-12-13-twistor-readers.json
 ~~~

@@ -1,10 +1,13 @@
 # First twistor currents and small sets of original edges
 
 Use the [historical table](../kernels.json), preserving every oriented
-edge, source entry and component. The [first six tensors](first.json)
-give all 288 first moments for the nonvanishing tetrahedral cases
-with two disjoint parallel pairs of lengths $(1,3)$ and $(1,3)$
-after series compression. These have class R1. Use the positive
+edge, source entry and component. The [121 tensors](first.json) give all
+5,808 first moments for the nonvanishing class R1 graphs with
+tetrahedral scalar core. The [class B calculation](../../five-loop-twistor-polynomial/README.md)
+gives another 28 tensors. Nine R1 graphs and one class B graph
+have identically vanishing historical densities. Together these
+cover all 7,632 first moments of the 159 historical tetrahedral
+graphs. Use the positive
 current convention, so a displacement derivative carries the
 opposite sign. Data are indexed by graph, original edge starting
 at zero, component starting at zero, and channel $1,\zeta(3)$
@@ -13,12 +16,14 @@ by any rational three by three matrix. Transform the free current
 index in the same way and multiply by the fifth power of its
 determinant, directly from the five cycle rows per component.
 
-For every listed graph and **any sequence of nonzero rational
+For every one of these 121 R1 graphs and **any sequence of nonzero rational
 directions**, at every positive length, the corresponding moments
-on just six fixed edges with repetitions allowed span
+on just six edges chosen per graph with repetitions allowed span
 $\mathbb Q+\mathbb Q\zeta(3)$. At first order three edges already
 suffice in every such direction. Here are the
-[exact witnesses](readers.json). The fourth column lists the single
+[exact witnesses](readers.json). The table gives the first six examples,
+with two disjoint parallel pairs of lengths $(1,3)$ and $(1,3)$
+after series compression. The fourth column lists the single
 additional edge required for the stronger algebraic test below.
 
 | Graph | First triple | Prime | Added edge | Six edges for all lengths |
@@ -29,6 +34,13 @@ additional edge required for the stronger algebraic test below.
 | 61 | 0,1,3 | 13 | 12 | 0,1,3,12,13,14 |
 | 62 | 1,3,4 | 31 | 11 | 1,3,4,11,12,14 |
 | 63 | 0,1,3 | 19 | 7 | 0,1,3,7,11,12 |
+
+The [common-index theorem](uniform.md) gives three, four and
+eight indices independent of the graph for rational first rank,
+algebraic first rank and constant padding respectively. A separate
+[recovery theorem](recovery.md) treats the stronger problem of
+determining every scalar current from a single set of indices
+across all 555 graphs.
 
 ## Prefix moments
 
@@ -92,6 +104,11 @@ polynomials are tested at another conductance vector.
 For the first six graphs this gives 74,015 candidate exponents
 per graph, 756 joint quadrature nodes and 78,458 nonzero
 seven-entry rows in total. Each graph uses 99 terms of (1).
+Over the full 121 graphs there are 9,672,095 candidates,
+2,141,015 nonzero rows and 221,081,600 products of nonzero
+rows with cotrees. There are 27 cases with 99 cotrees and 94
+with 104 cotrees.
+
 The [channel calculation](channels.py) uses the power vector
 $4+L_j-\beta_j+\mathbf1_{j\in T}$ at denominator power nine
 for reciprocal exponent $\beta$ and chain length $L_j$.
@@ -157,12 +174,12 @@ moment identities.
 ## Replay and checkpoints
 
 Run from this directory with the parent dependencies.
-The first command recomputes the six graphs or verifies and
+The first command recomputes the 121 graphs or verifies and
 resumes existing local checkpoints. The second checks only
 the small edge sets and the retained tensor data.
 
 ~~~sh
-python3 -B census.py /tmp/twistor-first --stop 64 --threads 2 --compact | cmp - first.json
+python3 -B census.py /tmp/twistor-first --threads 2 --compact | cmp - first.json
 python3 -B readers.py first.json | cmp - readers.json
 ~~~
 

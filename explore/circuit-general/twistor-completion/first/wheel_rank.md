@@ -1,7 +1,9 @@
 # Uniform directional rank of original wheel currents
 
 Use the [ordered first tensors](wheels.json) and
-[exact witnesses](wheel_rank.json). The statement is about the
+[exact witnesses](wheel_rank.json), together with the
+[three additional level-three tensors](prior.json) and their
+[witnesses](wheel_rank_prior.json). The statement is about the
 coefficients in the channel order $1,\zeta(3),\zeta(5),\zeta(7)$,
 truncated to the first $r+1$ terms for a graph with classification
 R$r$ in the [transfer theorem](../transfer.md). All higher channel
@@ -23,12 +25,15 @@ allowed. Directions in successive slots may differ.
 | 259 | 0,1,6 | 10 | 11,13 |
 | 263 | 0,1,4 | 7 | 12,13 |
 | 435 | 0,1,3,4,7 | 10 | 6,9 |
+| 442 | 0,1,3,4,6 | 9 | 7,10 |
+| 454 | 0,1,3,4,6 | 9 | 7,12 |
+| 484 | 0,1,3,4,6 | 8 | 10,12 |
 | 536 | 0,1,3 | 9 | 11,15 |
 | 547 | 0,3,6 | 9 | 11,12 |
 | 551 | 0,3,6 | 10 | 11,12 |
 
 There is also a different test, allowing the direction to vary
-while keeping the edge fixed. On all 128 individual edges the
+while keeping the edge fixed. On all 176 individual edges the
 three component rows have rank $\min(3,r+1)$. Thus **any** edge
 suffices at levels one and two. At level three **any two distinct
 edges** suffice. The [calculation](wheel_rank.py) checks all 120
@@ -109,4 +114,5 @@ lower bound for longer words using other identities.
 
 ~~~sh
 python3 -B wheel_rank.py wheels.json | cmp - wheel_rank.json
+python3 -B wheel_rank.py prior.json | cmp - wheel_rank_prior.json
 ~~~
