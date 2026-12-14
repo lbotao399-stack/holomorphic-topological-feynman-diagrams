@@ -27,6 +27,19 @@ pole prescription to all loop orders. It includes the shorter
 chain with one bulk vertex and no marks, where curvature alone
 can produce a double pole. The [support proof](support.md) tests
 integrated nonvanishing by an incidence count.
+The [series and parallel recursion](series.md) integrates
+that family completely.
+
+For a curve at a fixed point of the real coordinates,
+the [mixed calculation](mixed.md) includes real Wick
+contractions. In two complex directions and one real
+direction, the [sharp general bound](mixed_all.md) is
+strictly larger than the series and parallel bound starting
+at three loops. A seven-edge replacement yields exact
+integrated examples at every odd loop count.
+The [complete bipartite example](mixed_cubic.md) gives
+an independent three-loop shape and a positive integral
+for both sequences of derivative coefficients.
 
 Here a marked form is an external insertion of antiholomorphic
 degree one at a bulk vertex. Repeated marks are permitted.

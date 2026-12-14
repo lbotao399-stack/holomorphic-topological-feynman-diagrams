@@ -6230,6 +6230,23 @@ def verify_riesz_sign():
             for e in (".md",".py",".json")]
 
 
+def verify_mixed_curves():
+    b=ROOT/"explore/line-defects/curve-chain"
+    x,y,z=[read(b/(n+".json")) for n in ("mixed","mixed_all","mixed_cubic")]
+    r=read(REV/"2026-12-14-mixed-curves.json")
+    a=y["coefficients_in_units_of_pi_to_minus_4_times_s_plus_1"]
+    require(x["units_pi_minus_four"][0]==["1/32","-1/48"]
+            and [j["relative_common"] for j in a if (j["s"],j["k"])==(1,0)]==[["3/4096","-1/6144"]]
+            and y["polynomial"]["cleared_terms"]==7483
+            and z["at_ones"]==1024 and z["interpolation_points"]==31824
+            and sum(z["coefficients"].values())==553
+            and len(r["raw"])==18 and sum(u[2] for u in r["raw"])==17058
+            and len(r["moments"])==28 and r["moments"][2]==["73/378","5/128"],
+            "Three-dimensional mixed curve defects and all-loop sharpness")
+    return [b/"README.md"]+[b/(n+e) for n in ("mixed","mixed_all","mixed_cubic")
+            for e in (".md",".py",".json")]+[REV/("2026-12-14-mixed-curves"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6519,9 +6536,10 @@ def assessment():
     evidence += verify_signed_pentagon()
     evidence += verify_atlas32()
     evidence += verify_riesz_sign()
+    evidence += verify_mixed_curves()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
-                  "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

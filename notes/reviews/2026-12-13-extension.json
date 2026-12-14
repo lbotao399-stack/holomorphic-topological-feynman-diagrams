@@ -12,7 +12,7 @@
     "B5": "95/256",
     "B6": "191/256",
     "C4": "1",
-    "A4": "127/512",
+    "A4": "255/1024",
     "D1": "1/8",
     "D2": "1/4",
     "D3": "5/8"
@@ -21,7 +21,7 @@
     "A1": "511/64",
     "A2": "317/64",
     "A3": "319/64",
-    "A4": "2047/512",
+    "A4": "4095/1024",
     "A5": "3",
     "B1": "6",
     "B2": "765/128",
@@ -37,9 +37,9 @@
     "D2": "19/4",
     "D3": "19/4"
   },
-  "after_total": "50759/512",
+  "after_total": "101519/1024",
   "total_maximum": "100",
-  "remaining_gap": "441/512",
+  "remaining_gap": "881/1024",
   "external_referee_approval": false,
   "evidence_sha256": {
     "notes/reviews/2026-12-13-research-score.json": "721c0de0cd6651cb26821ffed2aea842e26e97ad3e3440e6786e38236223ae62",
@@ -3257,7 +3257,7 @@
     "notes/reviews/2026-12-14-ward.md": "8b3982155214a16756928ef809f03fca17f888229b83b8589565eafdbf34dc07",
     "notes/reviews/2026-12-14-ward.py": "7b0c01ba571ead2f4f67bcde18358dd37f4cea5ce689b6ef177c11fed6509c1b",
     "notes/reviews/2026-12-14-ward.json": "ca7a887f461a28fd4ce48a5ffadee4d56354e9f6d7cc2eeb03f710f77984fb2b",
-    "explore/line-defects/curve-chain/README.md": "3bf357c0decfa5434100edc265ab0bbae1af2bf1599e13a7de66fead7c1ab4b5",
+    "explore/line-defects/curve-chain/README.md": "dfc551eb4261ee457c765a763f89bacfa8e94811ee406e39678b47e68c134de8",
     "explore/line-defects/curve-chain/all-graphs.md": "9f6c1d0cdd49371c087fe70702667705470f18682f5528dccdb4b8e4c6d1d550",
     "explore/line-defects/curve-chain/support.md": "bc2d5442dc18bf7a952475465397eb912c1649f7c1285085421672cd12c2ae74",
     "explore/line-defects/curve-chain/series.md": "c0838fec36db73ffadc7f1927ffe7d76580410c4c0d37c3cea7cc072c25ca092",
@@ -3341,6 +3341,18 @@
     "explore/five-d-cs-costello/order-six/cartan/riesz.json": "a40b72ddc43b9d203baf73cb6d86a2078f6d3719bdb11ffc4f8ad7930651f447",
     "notes/reviews/2026-12-14-riesz.md": "b44f617a0497cae38d7407fbc88664c2541f7793a2602e128464c1caf88f528d",
     "notes/reviews/2026-12-14-riesz.py": "b8acf79bc50388440012a406f32f9107937421cff3e5c22ac452e73822edda56",
-    "notes/reviews/2026-12-14-riesz.json": "c3b41948eb8735d3b25672574543c24c63c3d627d9bddc6458ea52440316b54f"
+    "notes/reviews/2026-12-14-riesz.json": "c3b41948eb8735d3b25672574543c24c63c3d627d9bddc6458ea52440316b54f",
+    "explore/line-defects/curve-chain/mixed.md": "73cd2723fb5ed7db33049e976c3d3340b1829e83aad459feeeae3202053b1370",
+    "explore/line-defects/curve-chain/mixed.py": "e6a5d36727cce89db54216092d84511e1b8c42767c68c16cf0462865aea51d5a",
+    "explore/line-defects/curve-chain/mixed.json": "c006288b8e957d10a1ca0dd1c95dc1cd30ebab028666eba067b9617db6d14a93",
+    "explore/line-defects/curve-chain/mixed_all.md": "6e72583ab9cb7b72f313dcef8a34a7744c302944c297eaead0afa0f44f2839fe",
+    "explore/line-defects/curve-chain/mixed_all.py": "b331cf69abb3045f322187327be93f1c646bf6e6d38b0ad684f7f446bdbba7ec",
+    "explore/line-defects/curve-chain/mixed_all.json": "a0a74ed441cd00cf5fe160d875f845e444c16c403f1bf5e4c9c29c5842095768",
+    "explore/line-defects/curve-chain/mixed_cubic.md": "e3cbbd817ba2e4cfcc2f025706b3adf17e8387db966435b1227bf74c2d363b19",
+    "explore/line-defects/curve-chain/mixed_cubic.py": "ba9a3a08bcbe0a34941ea0780131e0a95337eb16d1647b2a2cc3a86dcd9acbf7",
+    "explore/line-defects/curve-chain/mixed_cubic.json": "57144e9ec04ceabd39b0afce579c57967f8e9e31cec857311f3553b4fac218e4",
+    "notes/reviews/2026-12-14-mixed-curves.md": "4a68ac7dfb2c698da6501df2f403113fbc94d01bc1268109e2d65bdde0fbdd90",
+    "notes/reviews/2026-12-14-mixed-curves.py": "2743a64521d2a362208aa5cb578ba1f0e666e2e2fc0d5b43a20df6cb02615678",
+    "notes/reviews/2026-12-14-mixed-curves.json": "739e45b5dbaa6d9bc44bd88091858e949682408ad60a372c0c8f94c323f0f65b"
   }
 }
