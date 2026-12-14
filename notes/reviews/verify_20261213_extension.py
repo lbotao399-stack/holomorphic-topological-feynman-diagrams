@@ -6893,6 +6893,18 @@ def verify_all_marked():
             for e in (".json",".py",".md")]+[REV/(n+e) for e in (".json",".py",".md")])
 
 
+def verify_positive_fifteen():
+    a,b=ROOT/"explore/sugra-11d-qme/curvature-coupling/third-order/uniqueness",ROOT/"explore/sugra-11d-qme/curvature-coupling/even-weights"
+    n="2026-12-14-positive"
+    x,y,r=read(a/"positive.json"),read(b/"fifth.json"),read(REV/(n+".json"))
+    require(x["profiles"]==182 and x["twelve_in"]["rank"]==334 and x["twelve_out"]["rank"]==1953
+            and x["relative_upper"]["15"]==29094 and r["rows"]["15"]==[12807,16236,2338]
+            and len(r["samples"])==2 and r["cap"]<r["prime"],"positive letters and adjacent minors")
+    require(len(y["exterior"])==5 and y["four_forms"]==[0,0,0],"mass-five tangents")
+    return [a/f for f in ("positive.cpp","positive2.txt","positive3.txt")]+[p/(s+e)
+            for p,s in ((a,"positive"),(b,"fifth"),(REV,n)) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7226,6 +7238,7 @@ def assessment():
     evidence += verify_21_graphs()
     evidence += verify_odd_ends()
     evidence += verify_all_marked()
+    evidence += verify_positive_fifteen()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(3071,8192), "B6": Fraction(767,1024), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
