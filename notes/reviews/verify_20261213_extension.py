@@ -5406,6 +5406,45 @@ def verify_mark_root_profiles():
     return verify_planar_four_marks()+verify_root_components()
 
 
+def verify_second_five_spokes():
+    from hashlib import sha256
+    from math import prod
+    b=ROOT/"explore/circuit-general/twistor-completion/first"
+    v="2026-12-13-"
+    a=read(b/"wheel_r25.json")
+    k=read(b.parent/"kernels.json")
+    five=[g for g in k if g["core"]=="W5"]
+    target=[g["index"] for g in five if any(map(Fraction,g["channels"].values()))]
+    second=[i for i in target if k[i]["classification"]=="R2"]
+    h=REV/(v+"twistor-r25.jsonl")
+    r=[json.loads(z) for z in h.read_text().splitlines()]
+    require(len(five)==120 and len(target)==117 and [g["index"] for g in a]==second
+            and len(a)==len(r)==53 and sum(g["terms"] for g in a)==1678886
+            and sum(g["histograms"] for g in r)==314696
+            and sum(c["nodes"] for g in r for c in g["geometry"])==135588,
+            "Remaining level-two five-spoke tables")
+    for x,y in zip(a,r,strict=True):
+        i=x["index"]
+        t=x["all_currents"]
+        u=x["header"]
+        require(i==y["index"] and x["cotrees"]==y["cotrees"]==121
+                and x["bare"]==y["bare"]==[k[i]["channels"][j] for j in ("0","3","5","7")]
+                and [p["prime"] for p in y["geometry"]]==u["primes"] and prod(u["primes"])>2*int(u["bound"])
+                and len(t)==16 and all(len(row)==3 and all(len(z)==4 and all(map(Fraction,z[:3])) and z[3]=="0"
+                    for z in row) for row in t) and x["report"]["histograms"]==y["histograms"]
+                and sha256(json.dumps(t).encode()).hexdigest()==y["current_sha256"],
+                "Original W5 current comparison at "+str(i))
+        for j in range(3):
+            for c in range(4):
+                flow=[Fraction(0) for _ in k[i]["full_balanced_sources"]]
+                for (start,end),row in zip(k[i]["original_edges"],t,strict=True):
+                    flow[start]+=Fraction(row[j][c])
+                    flow[end]-=Fraction(row[j][c])
+                require(flow==[s[j]*Fraction(x["bare"][c]) for s in k[i]["full_balanced_sources"]],
+                        "Signed historical conservation at "+str(i))
+    return [h,b/"wheel_r25.json",REV/(v+"twistor-r25.md")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5647,6 +5686,7 @@ def assessment():
     evidence += verify_supports_size_five()
     evidence += verify_symmetric_period()
     evidence += verify_mark_root_profiles()
+    evidence += verify_second_five_spokes()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

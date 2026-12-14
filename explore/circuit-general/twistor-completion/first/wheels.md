@@ -1,5 +1,10 @@
 # First currents on the four- and five-spoke wheels
 
+The [53 level-two five-spoke graphs](wheel_r25.json) give 2,544
+additional responses. Every entry has three nonzero coefficients
+and zero in the fourth column. The [dual evaluation](../../../../notes/reviews/2026-12-13-twistor-r25.md)
+recovers all entries on the original edges.
+
 The [eight initial tensors](wheels.json) use all sixteen oriented
 edges and all three components of the historical input. Use the sign
 and index conventions of the [prefix formula](README.md#prefix-moments).
