@@ -5352,6 +5352,18 @@ def verify_wilson_poles():
         f/(n+e) for f,n in ((b,"triangles"),(REV,p)) for e in (".md",".py",".json")]
 
 
+def verify_supports_size_five():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"cycle_pairs.json")
+    sizes={"square":38460,"triangle":162459,"path":110124}
+    require(set(x)==set(sizes) and all(x[t]["orbits"]==55239 and x[t]["layouts"]==s and x[t]["gap"]==0
+            and x[t]["unit"]*sum(map(Fraction,x[t]["prices"]))==Fraction(x[t]["mean_upper"]) for t,s in sizes.items())
+            and [x[t]["maximum"] for t in sizes]==[2278167269866,1605650293849,1048405682620]
+            and sum(v["upper_1e8"] for v in x.values())==1067080676,
+            "All five-edge disconnected supports and the path in the sixth mean")
+    return [b/("cycle_pairs"+e) for e in (".md",".json",".py",".cpp","3.txt","4.txt","6.txt")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5590,6 +5602,7 @@ def assessment():
     evidence += verify_joint_turns()
     evidence += verify_chain_schur()
     evidence += verify_wilson_poles()
+    evidence += verify_supports_size_five()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

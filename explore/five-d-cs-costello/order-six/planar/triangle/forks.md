@@ -216,6 +216,9 @@ $$
  \frac{360}{16}\frac{40085331673}{700000}
  \left(\frac{U_{201}^2}3+\frac{U_{111}^2}2\right).
 $$
+For the six-label path and the disconnected five-edge supports, the
+[remaining estimates](cycle_pairs.md) give a bound over all multiplicities.
+
 The [receipt](forks.json) rounds the resulting upper bound to
 $5633656/10^6$. Reproduce from this directory with
 
