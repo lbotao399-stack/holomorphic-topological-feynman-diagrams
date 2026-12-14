@@ -80,6 +80,28 @@ $q\in\mathbb Z$: every argument is an integer. Product over the decomposition tr
 \origin{check: Beta reduction vs DE quadrature, $\Theta$, $K_4-e$, $B_4$, $C_3\Vert C_3$ ($I_{3/2}=2\pi^4$), $q\le4$, rel.\ error $\le2.1\cdot10^{-4}$, decreasing with the grid.}
 \origin{replay: \Repo{subject/foundations/checks/sp_periods.py}; $k(G)$ is independent of the decomposition ($\pi\notin\overline{\Q}$).}
 
+\begin{corollary}[Series--parallel kernels]\label{cor:spkernel}
+$\Gamma\in\mathcal G_{H,T}(n)$ series--parallel, $T\le1$, $m$ finite; every source coefficient of $\mathcal K_\Gamma(\lambda;m)$:
+\begin{equation}\label{eq:spkernel}
+\rbox{\mathcal K_\Gamma(\lambda;m)\in\Q[\lambda]\ \ (T=0),\qquad \mathcal K_\Gamma(\lambda;m)\in\pi^{k(\Gamma)}\,\Q[\lambda]\ \ (T=1)}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\step{1}{$2$-connected} Cut vertex, blocks $A_1,A_2$: \eqref{eq:local} gives $Dn=D\ell(A_1)+D\ell(A_2)\le|I|-2=Dn-1$.
+\step{2}{Pole} $B^{\mathsf T}j_0=\lambda$; $t^{-1}B\Lambda^{-1}B^{\mathsf T}+C^{\mathsf T}M^{-1}Ct=1$; $M^{-1}=\operatorname{adj}M/U$; $P$ polynomial in $(t,\lambda)$:
+\begin{gather*}
+y=j_0-C^{\mathsf T}\frac{\operatorname{adj}M}{U}Ct\,j_0,\qquad A=-\frac{dM\operatorname{adj}M\wedge dM}{2U},\qquad
+\Omega_\Gamma\prod_{(e,i)\in m}y^i_e=\frac{P(t,\lambda)}{t_0\,U^{q'}}\,\iota_E\textstyle\bigwedge_edt_e,\\
+q'=H(n+1)+\tfrac T2(n+1)+|m|\in\tfrac12\mathbb Z,\qquad T=1,\ n\ \text{even}\ (\text{Cor.~\ref{cor:vanishing}}):\ q'\in\tfrac12+\mathbb Z .
+\end{gather*}
+\step{3}{Periods} \eqref{eq:exponent} at $j=0$, unisolvent grid in $\lambda$, \cite{PaperI} Prop.\ periods:integer-convergence, Theorem~\ref{thm:sp}:
+\begin{equation*}
+[\lambda^\beta]\,\mathcal K_\Gamma(\lambda;m)=\sum_\alpha c_{\beta\alpha}\,I_{q'}(\Gamma;\alpha),\qquad c_{\beta\alpha}\in\Q,\quad \alpha\in\mathbb Z^E_{>0}\ \text{convergent}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{check: atlas values, $28/28$ in $\Q$ $(T=0)$, $15/15$ in $\Q\pi^{k}$ $(T=1)$: \Repo{subject/foundations/checks/sp_kernels.py}; $B_5$ subdivided at $(1,1)$: $6\pi^2$, $k=2$.}
+\origin{$C_3\Vert C_3$ subdivided at $(1,1)$: $k=4>n/2$, $\mathcal K_\Gamma=0$ at every sampled source.}
+
 \begin{theorem}[Four-loop cores; conditional]\label{thm:three}
 Inputs: Chetyrkin--Tkachov reduction, Baikov--Chetyrkin depths, $\zeta(3)\notin\Q$; $G\in\{\mathrm{prism},K_5-e,K_{3,3},K_5\}$, $q\in\mathbb Z$:
 \begin{equation}\label{eq:three}
@@ -98,6 +120,7 @@ $R_{H,T,n}$: $\Q$-span of all source coefficients of $\lim_{\varepsilon\downarro
 (\ge1,1,2)&\pi\,\Q&\text{proved}\\
 (\ast,1,4)&\Q\pi^2+\Q\pi^4&\text{proved, assembled from cores}\\
 (1,0,n)&\Q&\text{proved}\\
+\text{series--parallel},\ T\le1,\ \text{all }n&\Q,\ \Q\pi^{k(\Gamma)}&\text{proved (Cor.~\ref{cor:spkernel})}\\
 (\ast,0,1),\ (\ast,0,2)&\Q&\text{proved}\\
 (2,0,3)&\Q\ \text{bare};\ \Q+\Q\zeta(3)\ \text{with currents}&\text{proved}\\
 (\ge3,0,3)&\Q+\Q\zeta(3)&\text{proved}\\
