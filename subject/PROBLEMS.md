@@ -42,6 +42,18 @@ Classify $\{(\Gamma,\lambda):\Omega_\Gamma[\lambda]\equiv0\}$ at $T=1$, $\kappa=
 - [conj] $H=1$, dipole on $(p,q)$: $\Omega_\Gamma\equiv0\iff\exists S\subsetneq\Gamma$, $p,q\in V_S$, $|I_S|=2|V_S|-3$. Evidence $n=4$: $52/52$ zeros, $26/26$ nonzeros ([dipole_tight_subgraph.py](foundations/checks/dipole_tight_subgraph.py)); $n=2$: $1/1$ nonzero. Proved for $S$ an edge and for $p,q$ joined by a series chain (columns $C_{\cdot e}$ equal along the chain, same proof).
 - Open: $\kappa\ne0$; $H\ge2$ non-adjacent pairs.
 
+**A9 (Sign rules)** [open]
+Closed rule for the sign $\varepsilon$ in $\Omega_\Gamma=\varepsilon\,\Omega_S\wedge\pi^*\Omega_{\rm out}$ (Kron factorization, $T=0,1$) and for the $T=1$ chain-move sign $s$; at present both are fixed per case ([locality](../explore/circuit-general/locality/REPORT.md); atlas REPORT §1.5).
+
+**A10 (Star–triangle at $T=1$)** [open]
+$U_\Gamma=U_{\rm red}\,T_{ux}T_{wx}/(r_1r_2Q)$, $Q=(1-r_1)(1-r_2)T_{uw}+(1-r_2)T_{ux}+(1-r_1)T_{wx}$ is not a Laurent monomial: no Dirichlet scheme; closed $\psi$ formulas for the paired move ([ht-d2](../explore/circuit-general/ht-d2/REPORT.md) §1).
+
+**A11 (Independence and effectivity of spans)** [open]
+Every span in [foundations text](foundations/text/main.pdf) §8 is an upper bound: $\dim_\mathbb Q R_{H,T,n}$ needs independence of $1,\zeta(3),\zeta(5),\dots$ (open in number theory) or a motivic statement; effective $q_*$ in $\mathcal P_q(G)=\mathcal P_\infty(G)$, $q\ge q_*$.
+
+**A12 (Half-integer cores beyond $W_n$, prism, $K_{3,3}$)** [open]
+$\mathcal P_q(K_5)$, $\mathcal P_q(K_5-e)$ at $q\in\tfrac12+\mathbb Z$; $R_{H,1,6}\subseteq\pi^3(\mathbb Q+\mathbb Q\pi^2)$ (checked only on subdivided $K_{3,4}$ at $H=1$).
+
 ## B. Structure
 
 **B1 (Uniform quantization)** [open]
@@ -63,6 +75,12 @@ Of 23 coordinates of the sixth-order bare plus decorated sum, 20 are determined;
 
 **B6 (Three-dimensional induced level)** [open] (Paper II)
 Matter representations for which one classical level $k_{\rm eff}$ reproduces the quantum dimensions at zero bare level in every spin; the discrepancy series beyond spin eleven.
+
+**B7 (Star product and Leibniz rule beyond $(2,0)$)** [open]
+$A\star B=\sum_n\frac{\hbar^n}{n!}\{\mathcal I^n,A,B\}$ and $\mathbf Q(A\star B)=(\mathbf QA)\star B\pm A\star\mathbf QB$ are derived on $\mathbb C^2$ and checked as Moyal at $(0,1)$ for $N\le6$; no statement at $(3,0)$, $(4,0)$, $(1,1)$, $(2,1)$.
+
+**B8 (Quadratic identities at $T\ge1$)** [open]
+Graph-level $L_\infty$ relations on $\mathbb C^H\times\mathbb R^T$ (imported from Wang Thm 7 at $T=0$); needed for a uniform $\mathbf Q^2=0$ ([foundations text](foundations/text/main.pdf) Axiom 9.1).
 
 ## C. Physics
 
@@ -91,3 +109,6 @@ $\mathtt{evaluate}(\Gamma,\lambda,m,\kappa,V_{\rm def})$ for all $n$, returning 
 
 **D2 (Five-loop skeletons)** [open]
 Stable spans of $Z_5$, $K_{3,3}+e$, $V_7^{(0,2,3)}$, $V_8^{(1\ldots4)}$ (tables to $q\le5$ or $q\le4$, all containing $\zeta(3)^2$); level-eight current reduction for the source family with core $K_{3,3}+e$.
+
+**D3 (One convention set)** [open]
+Unify across sources: heat normalization $e^{-|x|^2/2t}$, $y=\Delta\bar x/2t$ (LLC) vs $e^{-|x|^2/4t}$, $y=\Delta\bar z/4t$ (Paper II); sign of $Q_n$ (LLC $+$, Paper II $Q^{\rm heat}_n=-Q_n$); $I_q$ vs $p_q=I_q/\prod\Gamma(\alpha_e)$; κ Laplace vs Fourier ($\kappa_{\rm L}=\mathrm i\kappa_{\rm F}$); stale wheel threshold $\max(3,n-1)$ in four files (sharp: $q=3$). List: [extract_structure](foundations/extract_structure.md) (g) fields, [extract_analysis](foundations/extract_analysis.md) conflicts.
