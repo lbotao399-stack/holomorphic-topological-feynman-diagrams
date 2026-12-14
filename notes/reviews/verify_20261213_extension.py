@@ -5752,6 +5752,17 @@ def verify_complete_direction_lists():
             if n!=p+"cycle-all" or e!=".py"]+[REV/(p+"cycle-fields.py")]
 
 
+def verify_terminal_pair():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"terminal_pair.json")
+    require(x["curves"] and x["samples"]==31
+            and [(x[k]["terms"],x[k]["moments"],x[k]["floor50"]) for k in ("bare","S2")]==[
+                (2221,21,31537759468771116769528068220794081224050331485),
+                (180416,50,5996348816551879411921697399836218885419548985)],
+            "Two-parameter reduction and exact seven-fold slices at the terminal star")
+    return [b/("terminal_pair"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6011,6 +6022,7 @@ def assessment():
     evidence += verify_radial_insertion()
     evidence += verify_factorial_lift()
     evidence += verify_complete_direction_lists()
+    evidence += verify_terminal_pair()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

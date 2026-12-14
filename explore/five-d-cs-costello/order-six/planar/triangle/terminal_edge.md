@@ -1,5 +1,9 @@
 # Terminal star meeting one exterior corner
 
+The [rectangle calculation](terminal_pair.md) evaluates the
+seven integrations on a common slice and leaves two parameters
+after iterated integration for each physical weight.
+
 The placements $(22,5),(37,4),(49,6)$ in the [marked sign
 calculation](marked_four.md) have both signs before integration.
 On **each placement separately** the complete periods for the
