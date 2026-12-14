@@ -7,7 +7,9 @@ This gives the following exact fixed-corner version of the
 separating triangles strictly enclose the mark.
 An [independent dilation at the mark](root_scale.md) integrates a
 third coordinate on each supported disk. At size six the 1,428
-marks give 4,170 nonzero components.
+marks give 4,170 nonzero components. The [link integrations](link_star.md)
+remove up to seven variables and include exact inner integrals
+at 96 orbit representatives.
 
 The [scale decomposition](marked_blocks.md) proves sharp support
 and a strict sign for the 243 successive one-vertex chains.

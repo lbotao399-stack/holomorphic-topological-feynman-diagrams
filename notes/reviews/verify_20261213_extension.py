@@ -5488,6 +5488,15 @@ def verify_wilson_derivative_families():
         (REV,r+"shift"),(REV,r+"density")) for e in (".md",".py",".json")]
 
 
+def verify_marked_link_integrations():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    a=read(b/"link_star.json")
+    require([(k,len(a[k]),sum(t[-1]>0 for t in a[k]),sum(t[-1]<0 for t in a[k]))
+        for k in ("2","4","6")]==[("2",1,0,1),("4",8,8,0),("6",87,13,74)],
+        "Integrals over all spokes with up to two interior neighbours")
+    return [b/("link_star"+e)for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5733,6 +5742,7 @@ def assessment():
     evidence += verify_wilson_all_jets()
     evidence += verify_repeat_chords()
     evidence += verify_wilson_derivative_families()
+    evidence += verify_marked_link_integrations()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
