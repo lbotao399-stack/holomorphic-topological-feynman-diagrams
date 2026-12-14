@@ -1,5 +1,7 @@
 # Schwinger currents with fixed defect vertices
 
+The [holomorphic curve calculation](curve-chain/README.md) gives the curved two-endpoint kernel, all-loop pole support and a finite series and parallel recursion.
+
 In four-dimensional Chern–Simons theory the [cubic Wilson-line calculation](wilson-cubic/README.md) evaluates the interaction touching three straight lines, including the transverse Fourier response and collision of a parallel pair.
 
 The ordered twistor defect OPE coefficient at arbitrary loop and jet order is given by the [ordered interval integral and exact recurrence](higher_f/README.md).

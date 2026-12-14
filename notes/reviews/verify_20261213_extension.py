@@ -6082,6 +6082,22 @@ def verify_ward_heat():
             (REV,"2026-12-14-radial"),(REV,"2026-12-14-ward")) for e in (".md",".py",".json")]
 
 
+def verify_curve_h():
+    b=ROOT/"explore/line-defects/curve-chain"
+    x,y,z,w=[read(b/(n+".json")) for n in ("replay","all_graphs","support","series")]
+    r=read(REV/"2026-12-14-curve-chain.json")
+    require(x["increment_covariances"]==726 and x["straight_jets"]==3696
+            and x["signs"]["nonzero"]==345 and y["parallel"]["determinants"]==175
+            and z["bridge"]["pole_orders"]==[4,3,2]
+            and sum(w["bracketings_and_profiles"].values())==512
+            and w["square_pairs"][0]==["-1/12","-1/3"]
+            and len(r["integrated"])==25 and r["integrated"][-1]["ranks"]==[125,189,216,224,225],
+            "Separated holomorphic curves, incidence support and exact derivative ranks")
+    return [b/n for n in ("README.md","all-graphs.md","support.md","series.md")]+[
+        b/(n+e) for n in ("replay","all_graphs","support","series") for e in (".json",".py")]+[
+        REV/("2026-12-14-curve-chain"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6362,6 +6378,7 @@ def assessment():
     evidence += verify_paired87()
     evidence += verify_open_spectrum()
     evidence += verify_ward_heat()
+    evidence += verify_curve_h()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
