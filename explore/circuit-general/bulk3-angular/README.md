@@ -57,6 +57,11 @@ The [independent review](../../../notes/reviews/2026-12-13-bulk3-angular.md)
 checks the sign, the cubatures on the original graphs and the
 separate Euler integrations.
 
+The [full current on 195](current_195.md) gives 94 of 410 first
+tensors, together with all positive dipole powers. This includes a
+general interpolation theorem for arbitrary mixed current words
+on purely holomorphic graphs.
+
 ## Current and orientation conventions
 
 Take the first three supported sources to be the unit vectors, and the

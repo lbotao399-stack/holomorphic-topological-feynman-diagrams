@@ -2517,6 +2517,27 @@ def verify_simultaneous():
                for e in (".md",".py",".json")])
 
 
+def verify_current195():
+    b = ROOT/"explore/circuit-general/bulk3-angular"
+    a = read(b/"current_195.json")
+    r = read(REV/"2026-12-13-current195.json")
+    t = r["tensor"]
+    require(a["rank"] == t["rank"] == 46 and a["equations"] == t["equations"] == 153
+            and [int(m) for m in a["moment_sha256"]] == t["moments"]
+            and len(t["rational_rows"]) == 48 and a["first_checks"]["row_rank"] == 2,
+            "Weighted original-current equations")
+    require(len(a["integrations"]) == len(r["integrations"]) == 2 and
+            all((x["scalar_terms"],x["plane_rows"],x["channels"]) ==
+            (y["faces"]["tuples"],y["plane_rows"],y["real_euler"]["channels"])
+            for x,y in zip(a["integrations"],r["integrations"]))
+            and a["integrations"][1]["scalar_terms"] == 33075,
+            "Complete level-nine current integral")
+    require(t["tilted_signs"] == {str(i):a["first_checks"]["signs"].count(i)
+            for i in (-1,0,1)} == {"-1":12,"0":7,"1":29}, "Tilted signs")
+    return ([b/("current_195"+e) for e in (".md",".py",".json")]
+            + [REV/("2026-12-13-current195"+e) for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2599,6 +2620,7 @@ def assessment():
     evidence += verify_wilson_hyperlogs()
     evidence += verify_triangle_recursion()
     evidence += verify_simultaneous()
+    evidence += verify_current195()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
