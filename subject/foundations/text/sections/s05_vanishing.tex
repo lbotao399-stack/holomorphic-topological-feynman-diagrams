@@ -79,3 +79,22 @@ j=\chi_{e_0}+C^{\mathsf T}\ell,\qquad Ct\chi_{e_0}+M\ell=0\ \Rightarrow\ \ell=-t
 \end{proof}
 \origin{factor $\rho_n$ against the dipole currents; $H=1$ conjecture: \Repo{explore/circuit-general/ht-d2/REPORT.md} §2.5.}
 \origin{replay: \Repo{subject/foundations/checks/edge_dipole.py} ($H\le3$), \Repo{subject/foundations/checks/pfaffian_column.py} ($n\le6$).}
+
+\begin{corollary}[Vanishing with fixed vertices]\label{cor:fixedvanish}
+Data of Theorem~\ref{thm:fixed}; $R$: real directions $a$ with $X^a_f=0$, $\kappa^a=0$; all holomorphic data and all $t\in\R^I_{>0}$ arbitrary:
+\begin{equation}\label{eq:fixedvanish}
+\rbox{\exists\,a\in R:\ m_a\ \text{odd},\quad\text{or}\quad \exists\,a\ne a'\in R:\ V^a_f=V^{a'}_f\quad\Longrightarrow\quad \text{\eqref{eq:fixed}}=0}
+\end{equation}
+\end{corollary}
+\begin{proof}
+$a\in R$: $\sigma_a=\mathrm i\kappa^a=0$, $X^a_f=0$, $dX^a_f=0$; \eqref{eq:fixedprop}, Isserlis, Theorem~\ref{thm:square} ($A^{\mathsf T}=-A$, $m_a$ odd):
+\begin{equation*}
+\bar J^a=0,\qquad \bar\psi^a_r=0,\qquad G_a=\Pf(\mathcal A^a),\qquad m_a\ \text{odd}:\ G_a=0 .
+\end{equation*}
+$V^a_f=V^{a'}_f$: $B^a_b=B^{a'}_b$, $C^{a'}=gC^a$, $\mathcal A^{a'}=g\mathcal A^ag^{\mathsf T}$; Lemma~\ref{lem:traces} with $X=M_a^{-1}dM_a$, $Y=X\wedge X$:
+\begin{equation*}
+G_a\wedge G_{a'}=\det g\,\Pf(\mathcal A^a)^2=\det g\,\det\big(-\tfrac12M_aY\big)=\det g\,\big(-\tfrac12\big)^{m_a}U_a\det Y=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{line along a holomorphic direction at $(H,T)=(1,2)$: $V^1_f=V^2_f=V_{\rm def}$, every diagram vanishes at $\kappa=0$.}
+\origin{check: direct fiber integration, two real directions $300/300$, $m_a$ odd $701/701$; nonzero controls with $\kappa^a\ne\kappa^{a'}$: \Repo{subject/foundations/checks/fixed_vanishing.py}.}
