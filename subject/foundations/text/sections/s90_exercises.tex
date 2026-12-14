@@ -121,14 +121,17 @@ $\Gamma=K_4-e$: $e_0=01$, $e_1=02$, $e_2=21$, $e_3=03$, $e_4=31$, $v_*=3$, $\sum
 \end{equation}
 \end{calculation}
 \begin{proof}[Solution]
-\step{1}{Degree} $\deg_\lambda\mathcal K=nH=2$; Corollary~\ref{cor:lowloop}, $n=2$, $T=1$: $\mathcal K\in\pi\,\Q[\lambda]$.
-\step{2}{Zeros} $\lambda_2=0$: $y_{e_1}=y_{e_2}$; $\psi_r$, $M$ depend on $(t_1,t_2)$ through $s=t_1+t_2$, $\varpi(t)=(t_0,t_1+t_2,t_3,t_4)$:
+\step{1}{Form} Definitions~\ref{def:network}--\ref{def:kernel}, $C=\begin{pmatrix}1&-1&-1&0&0\\-1&0&0&1&1\end{pmatrix}$, $\det\binom{B^{\mathsf T}}{C}=8$, $s=t_1+t_2$, $u=t_3+t_4$:
 \begin{equation*}
-\Omega_\Gamma=\varpi^*\omega,\quad \deg\omega=4,\ \ \iota_E\omega=0\ \text{on}\ \R^4\ \Rightarrow\ \omega=0;\qquad \lambda_2\,|\,\mathcal K,\ \ \lambda_3\,|\,\mathcal K\ (\text{same move}).
+U=t_0s+su+ut_0,\qquad \Omega_\Gamma=U^{-1}\rho_2\wedge\psi_1\wedge\psi_2=-\frac{\lambda_2\lambda_3}{2\,U^{5/2}}\;\iota_E\textstyle\bigwedge_{e}dt_e .
 \end{equation*}
-\step{3}{Value} $\mathcal K=c\,\lambda_2\lambda_3$, $c\in\pi\Q$; Theorem~\ref{thm:sp} route at $\lambda=(\lambda_0,\lambda_1,\lambda_2)$, nine rational points: $c=-\pi/3$. \qedhere
+\step{2}{Integral} \eqref{eq:sp}, $q=\tfrac52$, $\alpha=\mathbf 1$: series $(e_1e_2)$, $(e_3e_4)$; parallel; bigon:
+\begin{equation*}
+I_{5/2}(K_4-e;\mathbf 1)=B(1,1)^2\cdot B\big(\tfrac12,\tfrac12\big)\cdot\frac{\Gamma(1)\Gamma(\frac32)}{\Gamma(\frac52)}=1\cdot\pi\cdot\frac23=\frac{2\pi}3 .
+\end{equation*}
+\step{3}{Value} $\mathcal K=-\tfrac12\lambda_2\lambda_3\cdot\tfrac{2\pi}3$; zeros at $\lambda_2=0$, $\lambda_3=0$: the series pair of a sourceless vertex carries one current. \qedhere
 \end{proof}
-\origin{check: \Repo{subject/evaluator/evaluate.py}, route series--parallel; least-squares fit of six monomials, residual $0$.}
+\origin{check without htk: \Repo{subject/foundations/checks/ex9_k4e.py} (form for general $\lambda$, quadrature $\pi/3$ at $\lambda_2=-\lambda_3=1$); evaluator: $9$ rational points.}
 
 \begin{calculation}[Exercise 10: the half-space bubble by hand]\label{ex:bdry}
 Calculation~\ref{calc:bdry} at $\kappa=0$: derive \eqref{eq:bdrybubble} from Definition~\ref{def:bdry} without unfolding.
