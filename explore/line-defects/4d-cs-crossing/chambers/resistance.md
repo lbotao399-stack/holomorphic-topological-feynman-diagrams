@@ -54,6 +54,9 @@ For the second line, [graph 4](square-opposite/README.md) reduces
 after multiplication by the cube of pi to level-four words of
 weight at most six. The [reverse integration](../../../../notes/reviews/2026-12-13-square-opposite.md)
 checks the transverse coefficients.
+The [adjacent square](square-adjacent/README.md) admits a weight-six
+bound on both channels with algebraic letters. The [independent calculation](../../../../notes/reviews/2026-12-13-square-adjacent.md)
+checks 48 coefficients in the two pole orders.
 All nonzero coefficients on graph 1 are positive in $P_b$ and
 negative in $P_d$, so these strict signs persist after integration.
 On graphs 3 through 6 both signs of polynomial coefficients occur

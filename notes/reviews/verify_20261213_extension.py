@@ -5139,6 +5139,24 @@ def verify_square_opposite():
     return [p/"README.md",p/"check.json",p/"check.py"]+[REV/(q+e) for e in (".md",".py",".json")]
 
 
+def verify_square_adjacent():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers"
+    p=b/"square-adjacent"
+    q="2026-12-13-square-adjacent"
+    s,r=read(p/"check.json"),read(REV/(q+".json"))
+    x=read(b/"resistance.json")[3]["channels"]
+    require((s["radial_primitives"],s["partial_fractions"],r["reversed"],r["divisions"])==(25,972,138,1944)
+            and len(r["samples"])==6, "Adjacent square primitives and reversed solves")
+    for v in x:
+        m=v["twice_pole"]
+        z=s["channels"][str(m)]
+        require(v["sha256"]==z["sha256"] and v["terms"]==z["terms"] and len(z["examples"])==3
+                and all(len(a["coefficients"])==8 for a in z["examples"])
+                and [dict(q=m,**a) for a in z["examples"]]==[a for a in r["samples"] if a["q"]==m],
+                "Adjacent square on the two transverse pole orders")
+    return [p/"README.md",p/"check.json",p/"check.py"]+[REV/(q+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5366,6 +5384,7 @@ def assessment():
     evidence += verify_triangle_first_and_exceptional_squares()
     evidence += verify_spoke_fractions()
     evidence += verify_square_opposite()
+    evidence += verify_square_adjacent()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
