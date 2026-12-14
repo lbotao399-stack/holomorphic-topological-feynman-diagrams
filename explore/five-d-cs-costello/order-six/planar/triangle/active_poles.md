@@ -26,7 +26,9 @@ Thus at five active vertices the bare integrand is a polynomial
 of degree 37 divided by $U^{10}\sqrt D$. At three the bound
 recovers the largest pole eight in the exact calculation.
 The denominator at five is sharp on **all twelve** rooted
-elementary orbits, as proved below.
+elementary orbits, as proved below. At the minor $D$,
+[the coplanar force calculation](rooted_minor.md) now proves
+sharpness on every elementary disk of odd size greater than one.
 
 ## Partial pairings in unnormalized coordinates
 

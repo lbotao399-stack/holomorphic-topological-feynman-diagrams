@@ -4880,6 +4880,17 @@ def verify_mixed_zigzags():
             ((b,"z5_mixed"),(REV,"2026-12-13-z5-mixed")) for e in (".md",".py",".json")]
 
 
+def verify_coplanar_initial():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"rooted_minor.json")
+    require(len(x["weights"])==16 and x["weights"][-4:]==["272/43","-2","-3","1"] and x["prime"]==1000003
+            and len(x["scalars"])==40 and x["scalars"][:4]==["18","9/2","-9/8","27/32"]
+            and [r["controls"] for r in x["census"]]==[3,12,60,312,1687]
+            and all(r["last_trial"]==0 and all(r["first"][-3:]) for r in x["census"]),
+            "Exact determinant order on elementary disks and coplanar force witnesses")
+    return [b/"rooted_gale.md"]+[b/("rooted_minor"+e) for e in (".py",".json",".md")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5090,6 +5101,7 @@ def assessment():
     evidence += verify_twelve_irreducible_signs()
     evidence += verify_separation_and_rigidity()
     evidence += verify_mixed_zigzags()
+    evidence += verify_coplanar_initial()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
