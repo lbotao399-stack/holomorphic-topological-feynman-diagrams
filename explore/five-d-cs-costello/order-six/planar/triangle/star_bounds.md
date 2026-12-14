@@ -217,4 +217,6 @@ through degree 25 give $\pi<355/113$ after multiplying their sum
 by four. Substituting this rational endpoint into
 $402623/4725-130727\pi^2/16128-783439/250000$ gives the subtracted
 fraction. Thus $R\le 2$ would suffice for a strictly negative
-leading coefficient. The proof here does not bound $R$ by two.
+leading coefficient. The [four-vertex path calculation](paths.md) now bounds the
+remaining size-four supports by $5/3$. A bound of $2/5$ on the
+signed sum for supports of size at least five would suffice.

@@ -4389,6 +4389,18 @@ def verify_complete_tetrahedral_first():
        REV/("2026-12-13-"+n+ext) for n in ("disjoint-121","recovery-lattice") for ext in (".md",".py",".json")]
 
 
+def verify_pathsplan():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"paths.json")
+    require((x["orbits"],x["assignments"],x["gap"])==(55239,1095276,0)
+        and Fraction(x["mean_square_sum"])==Fraction(4611121589,420000)
+        and len(x["moment_ceilings_1e14"])==16 and x["series_ceiling_1e9"]==19001794
+        and Fraction(x["signed_upper"])==Fraction(5,3)
+        and Fraction(x["remaining_threshold"])==Fraction(3975127111691,9653364000000),
+        "Signed upper bound over 180 path plus pair supports at all multiplicities")
+    return [b/("paths"+e) for e in (".md",".py",".cpp",".txt",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4568,6 +4580,7 @@ def assessment():
     evidence += verify_triangle_three()
     evidence += verify_primeproof()
     evidence += verify_complete_tetrahedral_first()
+    evidence += verify_pathsplan()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
