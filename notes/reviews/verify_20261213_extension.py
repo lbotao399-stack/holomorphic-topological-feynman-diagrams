@@ -3530,6 +3530,20 @@ def verify_degree_three_six():
             [REV/("2026-12-13-"+n+e) for n in reviews for e in (".md",".py",".json")])
 
 
+def verify_triangle_six():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y,z=read(b/"genus.json"),read(b/"six_lengths.json"),read(REV/"2026-12-13-cartan-genus.json")
+    require(x["orders"]==y["ordered"]==84 and x["sums"]==y["rank"]==20 and
+            x["hermite"]==54 and x["transport"]==10 and x["conics"]==16 and
+            z["identities"]==11 and z["scale_power"]==70 and len(z["inner"])==10 and z["outer"]>0,
+            "Conic reduction and two independent angle controls")
+    require(y["initial"]==328 and y["dimension"]==y["cores"]==8 and
+            sum(y["checks"].values())==101 and y["checks"]["control"]==7 and
+            y["control"]=="4*pi/3*(H(1)-H(1/5))","Sixth integration and definite dilogarithm test")
+    return [a/(n+e) for a,n in ((b,"genus"),(b,"six_lengths"),(REV,"2026-12-13-cartan-genus"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3663,6 +3677,7 @@ def assessment():
     evidence += verify_support_minimum()
     evidence += verify_adjacent_pairs()
     evidence += verify_degree_three_six()
+    evidence += verify_triangle_six()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(29,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

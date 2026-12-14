@@ -391,4 +391,9 @@ Independent checks cover the [split and ordered positions](../../../../notes/rev
 [triangle changes of variables](../../../../notes/reviews/2026-12-13-five-lengths.md),
 [transport across the four terminals](../../../../notes/reviews/2026-12-13-cartan-adjacent.md)
 and the [order-ten pole](../../../../notes/reviews/2026-12-13-cartan-moving.md).
-The integrated coefficients remain open.
+The [conic reduction](genus.md) and [independent third-angle check](../../../../notes/reviews/2026-12-13-cartan-genus.md)
+remove the elliptic curve from the triangular fifth integration.
+[Integrating all six incident lengths](six_lengths.md) leaves the
+twenty triangular six-loop sums in dimension eight with at most
+two integrations per word after the common factor of π. The
+integrated coefficients remain open.
