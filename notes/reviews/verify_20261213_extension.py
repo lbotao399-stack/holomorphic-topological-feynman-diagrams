@@ -6674,6 +6674,15 @@ def verify_rank_systems():
             +[REV/("2026-12-14-"+n+e) for n in ("periods","chain-leading") for e in (".md",".json",".py")])
 
 
+def verify_elliptic_displacement():
+    b=ROOT/"explore/circuit-general/rational-pole-closure"
+    x=read(b/"elliptic_theta.json")
+    require(len(x)==15 and sum(r["pairs"] for r in x)==2494 and sum(r["order_bound"] for r in x)==3655 and
+            all(len(r["over_pi"])==9 for r in x) and x[2]["lengths"]==[2,2,3] and
+            x[2]["over_pi"][:3]==["1/3","-93/14","54073/756"],"paired elliptic reduction on all fifteen shapes")
+    return [b/"README.md",REV/"2026-12-14-elliptic-theta.md"]+[b/("elliptic_theta"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6993,6 +7002,7 @@ def assessment():
     evidence += verify_displacements()
     evidence += verify_projective_marks()
     evidence += verify_rank_systems()
+    evidence += verify_elliptic_displacement()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(767,2048), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

@@ -172,3 +172,7 @@ Run from this directory with Python, SymPy, python-flint and NumPy.
 OPENBLAS_NUM_THREADS=1 python3 -B checks.py | cmp - checks.json
 OPENBLAS_NUM_THREADS=1 python3 -B mixed.py | cmp - mixed.json
 ~~~
+
+The [mixed two-loop formula](elliptic_theta.md) uses at most one
+elliptic curve per triple of segments. Paired residues give a
+polynomial bound for all displacement orders on every theta shape.
