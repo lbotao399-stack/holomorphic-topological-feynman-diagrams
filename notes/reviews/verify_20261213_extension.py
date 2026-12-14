@@ -3855,6 +3855,21 @@ def verify_prism75():
             for e in (".md",".py",".json")]
 
 
+def verify_remaining_shapes():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,t,z=[read(b/(n+".json")) for n in ("conjugate","shared","paired8")]
+    require(x["marks"]["outgoing"]==5 and x["marks"]["opposite"]==10 and
+            len(x["residues"])==6 and len(x["classes"])==2 and
+            x["tests"]["full"]==["8*pi**2/135","pi**4/120"],"Conjugate poles and two full test integrals")
+    require(t["identities"]==6 and t["checks"]==27 and t["base"]["cycle"]==8976
+            and t["base"]["pencil"][2:]==["109443/2992","573"] and Fraction(t["base"]["derivative"]),
+            "Last triangular core and moving terminal length")
+    require(set(z["graphs"])=={"57","65"} and z["shapes"]["rank"]==6 and
+            Fraction(z["shapes"]["minor"]) and z["pole_tests"]==7 and Fraction(z["jacobian"]),
+            "Two coupled trees and the six fixed shapes")
+    return [b/(n+e) for n in ("conjugate","shared","paired8") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4005,6 +4020,7 @@ def assessment():
     evidence += verify_ghost_period()
     evidence += verify_one_ratio()
     evidence += verify_prism75()
+    evidence += verify_remaining_shapes()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
