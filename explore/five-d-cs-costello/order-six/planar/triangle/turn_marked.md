@@ -22,7 +22,11 @@ roles of $B,C$ preserves the positive measure in
 [the scale formula](marked_blocks.md#a-signed-physical-contribution-in-every-even-size).
 At six these add $-6I_4$ to the previously evaluated
 $-1/2330808480000$ in the unweighted marked sum. All nine are
-part of the 243 successive one-vertex chains.
+part of the 243 successive one-vertex chains. The
+[joint moments](turn_joint.md) give every polynomial insertion
+for this turn, including the physical sum of face squares. A
+[longer final chain](side_change.md) gives bounds on all 27
+disks with at most one change of side.
 
 ## Attaching an arbitrary continuation
 

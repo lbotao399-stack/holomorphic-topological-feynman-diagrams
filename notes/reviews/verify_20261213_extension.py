@@ -5307,6 +5307,21 @@ def verify_one_z_square():
         for e in (".md",".py",".json")]
 
 
+def verify_joint_turns():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    j=read(b/"turn_joint.json")
+    a=read(b/"side_change.json")
+    d=read(b/"fixed_marked.json")
+    require([(r["h"],r["count"]) for r in j["moments"]]==[(3,330),(4,715),(5,1365),(6,2380)]
+            and j["D4_S2"]==["-105764797/32364940608000","44593/95126814720"]
+            and [Fraction(t)-Fraction(s)/40 for t,s in zip(j["D6_1"],j["D4_S2"],strict=True)]==list(map(Fraction,j["U6_turn"]))
+            and [Fraction(v)+Fraction(t) for v,t in zip(d["U6"],j["U6_turn"],strict=True)]==list(map(Fraction,j["U6_fixed_and_turn"]))
+            and a["absolute_27_1e20"]==[3706127335,6960837523] and a["mass_checks"]==64
+            and a["hermite_nodes"]==12 and sorted((t["p"],t["n"]) for t in a["turns"])==[(1,5),(2,4),(3,3),(4,2)],
+            "All one-turn area powers at suffix two, and rigorous summed bounds at longer suffixes")
+    return [b/(n+e) for n in ("turn_joint","side_change") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5542,6 +5557,7 @@ def assessment():
     evidence += verify_wilson_bipartite()
     evidence += verify_lift64()
     evidence += verify_one_z_square()
+    evidence += verify_joint_turns()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
