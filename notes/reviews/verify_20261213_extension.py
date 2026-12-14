@@ -6712,6 +6712,16 @@ def verify_six_conditional():
             +[b/("strand_condition"+e) for e in (".hpp",".md",".py",".json")])
 
 
+def verify_pair_orbits():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    x=read(b/"pair_orbits.json")
+    y=read(REV/"2026-12-14-z5-pair-orbits.json")
+    require(len(x["indices"])==15 and len(x["pairs"])==105 and x["real_counts"]==y["spectra"]["real"]
+            and y["spectra"]["sign"][0]==120 and y["budget"]["certificates"]==4200 and
+            y["spectra"]["directions"]==[[10,105]],"joint charge failures and label costs")
+    return [d/(n+e) for d,n in ((b,"pair_orbits"),(REV,"2026-12-14-z5-pair-orbits")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7034,6 +7044,7 @@ def assessment():
     evidence += verify_elliptic_displacement()
     evidence += verify_joint_failures()
     evidence += verify_six_conditional()
+    evidence += verify_pair_orbits()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(767,2048), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
