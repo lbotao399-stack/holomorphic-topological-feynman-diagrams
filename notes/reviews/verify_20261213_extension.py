@@ -5126,6 +5126,19 @@ def verify_spoke_fractions():
     return [b/(n+e) for n in ("spoke","rectangle") for e in (".md",".py",".json","_inputs.json")]
 
 
+def verify_square_opposite():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers"
+    p=b/"square-opposite"
+    q="2026-12-13-square-opposite"
+    s,r=read(p/"check.json"),read(REV/(q+".json"))
+    require(s["terms"]==r["terms"]==823 and s["original"]==read(b/"resistance.json")[4]["channels"][1]["sha256"]
+            and (s["residue_cases"],s["letter_checks"],r["moments"],r["divisions"])==(97,65,42,873)
+            and len(s["examples"])==len(r["checks"])==3
+            and all(v["point"]==t["point"] and v["kernel"]==t["kernel"] and len(t["kernel"])==4
+                    for v,t in zip(s["examples"],r["checks"])), "Opposite square and reversed transverse integrations")
+    return [p/"README.md",p/"check.json",p/"check.py"]+[REV/(q+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5352,6 +5365,7 @@ def assessment():
     evidence += verify_marked_blocks_and_law()
     evidence += verify_triangle_first_and_exceptional_squares()
     evidence += verify_spoke_fractions()
+    evidence += verify_square_opposite()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
