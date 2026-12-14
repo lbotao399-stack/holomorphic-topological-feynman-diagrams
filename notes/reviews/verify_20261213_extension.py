@@ -6174,6 +6174,28 @@ def verify_mixed_ward():
     return [b/("mixed_ward"+e) for e in (".md",".py",".json")]
 
 
+def verify_signed_pentagon():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y,z=[read(b/(n+".json")) for n in ("pentagon","mass1196","signed1196")]
+    from math import prod
+    require(set(x["disks"])==set(z)=={"1151","1213"} and len(x["primes"])==9
+            and prod(x["primes"])>2*int(x["bound"])
+            and sum(r["angular_terms"] for g in y.values() for r in g)==12679017,
+            "Two pentagon reconstructions and all angular transfer rows")
+    for disk,bounds,margin in (("1151",[(28718,20718),(10370,4640)],13730),
+                               ("1213",[(19216,14200),(5499,5913)],4602)):
+        w=z[disk]
+        require(w["units"]=="1e-13" and w["strict_margin"]==margin==sum(k-j for k,j in bounds)
+                and [(a["negative_magnitude_lower"],a["positive_upper"]) for a in w["bounds"]]==bounds,
+                "Strict integrated sign for "+disk)
+    p=read(REV/"2026-12-13-pentagon.json")
+    require([r["motion"] for r in p["checks"]]==[1,2]
+            and p["checks"][0]["coefficients"][0]=="9554172314869234918532603841408/25",
+            "Independent angular averages over the two pentagon motions")
+    return [REV/("2026-12-13-pentagon"+e) for e in (".md",".py",".json")]+[b/"pentagon.cpp"]+[b/(n+e) for n in ("pentagon","mass1196","signed1196")
+                             for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6460,6 +6482,7 @@ def assessment():
     evidence += verify_closed_leg()
     evidence += verify_disk_marks()
     evidence += verify_mixed_ward()
+    evidence += verify_signed_pentagon()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

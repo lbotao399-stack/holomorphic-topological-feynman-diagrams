@@ -510,6 +510,9 @@ The [two motions of class 1095](repeat.md) give exact
 with [independent checks](../../../../notes/reviews/2026-12-13-repeat.md).
 Their [full signed integrals](signed1095.md) are strictly below
 $-3141/10^{13}$ and $-2980/10^{13}$ respectively.
+In class 1196, [pentagon interpolation](pentagon.md) and
+[angular integration](mass1196.md) give [two further strict signs](signed1196.md)
+with $10^{13}T[1151]<-13730$ and $10^{13}T[1213]<-4602$.
 The [full signed integral on disk 1153](signed64.md) is strictly below
 $-1942/10^{13}$ in the one-corner convention. The [angular checks](../../../../notes/reviews/2026-12-13-signed64.md)
 use the original eighteen lengths.
