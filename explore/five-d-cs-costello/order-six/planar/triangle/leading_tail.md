@@ -209,6 +209,9 @@ has no child load, so its scaled inverse stays the one just given.
 This constructs an open set of positive limiting density for
 arbitrary fixed positive offsets, proving (1).
 
+After retaining the signs, the [contracted formula](split_tail.md)
+reduces the leading constant to disks with one fewer vertex.
+
 ## Value for the two-point tail
 
 There is exactly one inverse on the [share rectangle](hermite.md#all-integrated-coefficients-at-two-positions)

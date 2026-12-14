@@ -4690,6 +4690,23 @@ def verify_q_classes():
     return [a/(n+e) for a,n in ((b,"quantum-class"),(b,"quantum-conditions"),(REV,"2026-12-13-quantum-class")) for e in (".md",".py",".json")]
 
 
+def verify_cut_height():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y,z=read(b/"height.json"),read(b/"height_upper.json"),read(REV/"2026-12-13-height.json")
+    require((len(x["negative"]),len(x["positive"]))==(23,8) and len(set(x["positive"]+x["negative"]))==31
+            and len(z["raw"])==97 and sum(t["terms"] for t in y["classes"])==1671732
+            and y["joint_upper11"]==25318 and y["all_one_plus_five_negative_floor35"]==219622050512641742485146905928
+            and all(all((Fraction(y)<0)==(i in x["negative"]) and Fraction(y)!=0 for m,y in z["raw"][str(i)]["controls"])
+                    for i in x["negative"]+x["positive"]),"Height polynomials and original six-loop signs")
+    a=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    u,r=read(a/"moving_hermite.json"),read(a/"split_tail.json")
+    require((u["disks"],u["matchings"],u["determinant_checks"],u["states"],u["orbits"],u["upper_1e6"])==(52,200,200,330948,55239,2580553)
+            and sum(r["splits"])==9364 and len(r["coefficients"])==7,
+            "Moving fibre matching bound and contracted signed tail")
+    return [d/(n+e) for d,n in ((b,"height"),(b,"height_upper"),(REV,"2026-12-13-height"),(a,"split_tail"),(a,"moving_hermite"))
+            for e in (".md",".py",".json")]+[b/"height.cpp",b/"height_upper.cpp",a/"moving_hermite.cpp"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4888,6 +4905,7 @@ def assessment():
     evidence += verify_zigzag_first()
     evidence += verify_leading()
     evidence += verify_q_classes()
+    evidence += verify_cut_height()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

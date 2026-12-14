@@ -478,4 +478,10 @@ negativity. The [Gaussian lower bound](three_lower.md) and
 $116825872196/10^{20}<-T[1055]<1657/10^{11}$.
 An [independent check](../../../../notes/reviews/2026-12-13-three-cut.md)
 uses the original eighteen edges.
-The integrated coefficients remain open.
+The [five-loop factorization](height.md) gives strict signs for
+31 further disks. The [integrated estimate](height_upper.md)
+makes the sum over all 45 supported disks with a cut strictly
+negative. [Direct contractions](../../../../notes/reviews/2026-12-13-height.md) check
+each sign in the original variables. On the other 52 disks a
+[moving-corner expansion](../planar/triangle/moving_hermite.md)
+bounds all perfect matchings. The integrated coefficients remain open.
