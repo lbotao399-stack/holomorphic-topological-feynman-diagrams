@@ -389,10 +389,15 @@ def geometry(record, rep, mapping, T):
     return C, labels, phi, scale, lengths, flows, index
 
 
+def row_count(record):
+    term = record["terms"][0]
+    return len(term["vectors"] if "vectors" in term else term["weights"])
+
+
 def integrate(record, rep, mapping, T, counts):
     C, labels, phi, scale, lengths, flows, index = geometry(record, rep, mapping, T)
     slots = record["slots"]
-    results = [arb(0)] * 3
+    results = [arb(0)] * row_count(record)
     basis = [sum(x * y for x, y in zip(col, phi)) for col in zip(*record["cycles"])]
     for term in record["terms"]:
         sign = Q(1, term["signed_denominator"])
@@ -492,7 +497,7 @@ def evaluate(entries, rep, T, counts=None):
     assert len(T) == 12 and min(T) > 0
     if counts is None:
         counts = Counter()
-    total = [arb(0)] * 3
+    total = [arb(0)] * row_count(entries[0][0])
     for r, m in entries:
         values = integrate(r, rep, m, T, counts)
         total = [x + y for x, y in zip(total, values)]

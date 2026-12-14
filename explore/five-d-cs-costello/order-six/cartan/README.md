@@ -372,5 +372,12 @@ The [fourth length](four_lengths.md) integrates at weight at most
 two with square-root letters for all 1,680 choices. The
 [determinant and endpoint review](../../../../notes/reviews/2026-12-13-four-lengths.md)
 also gives a separate direct integral of the scalar control. This
-leaves ten dimensions for the 33 six-loop integrals. The integrated
-coefficients remain open.
+leaves ten dimensions for the 33 six-loop integrals. The [five-loop orbit minors](orbits5.md)
+complete the rank test before incident integration on all eighteen cores.
+
+The [sharp determinant pole](poles.md) reduces the incident rule to
+259 nodes. All 33 six-loop directions survive on the respective cores
+after this integration. The [larger rule on core 64](post.md) and
+[separate position integrals](../../../../notes/reviews/2026-12-13-cartan-poles.md)
+check the ranks on that core and the sharpness on every core.
+The integrated coefficients remain open.

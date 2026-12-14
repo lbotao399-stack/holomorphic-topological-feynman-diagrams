@@ -3418,6 +3418,28 @@ def verify_four_lengths():
             for e in (".md",".py",".json")]
 
 
+def verify_sharp_poles():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    v,w,r=read(b/"post.json"),read(b/"poles.json"),read(REV/"2026-12-13-cartan-poles.json")
+    require([v["core"],v["rank"],v["placements"]]==[64,3,7] and len(v["per_graph"])==7 and
+            [w["nodes"],r["nodes"]]==[259,123] and w["rank"]==sum(x["rank"] for x in w["cores"].values())==33 and
+            len(w["cores"])==len(r["cores"])==14 and
+            sum(x["placements"] for x in w["cores"].values())==r["placements"]==598,
+            "Tripod tables and rank")
+    for k,y in w["cores"].items():
+        require(r["cores"][k]=={t:y[t] for t in ("root","at_root")} and
+                sum(bool(n) for n in y["at_root"])==y["rank"]==len(y["degrees"]) and
+                all(max(d[:3])<=6 and d[3]<=11 for d in y["degrees"]), "Sharp poles and tripod degrees")
+    require([6,6,6,11] in w["cores"]["59"]["degrees"], "Degree sharpness")
+    x=read(b/"orbits5.json")
+    require(x["rank"]==20 and x["known"]==10 and x["digits"]==60 and
+            [(r["automorphisms"],r["rank"],r["known"]) for r in x["records"]]==
+            [(12,4,2),(48,6,3),(16,4,2),(4,6,3)] and
+            min(r["error_below_power"] for r in x["records"])==87,"Five-loop orbit minors")
+    return [a/(n+e) for a,n in ((b,"orbits5"),(b,"post"),(b,"poles"),(REV,"2026-12-13-cartan-poles"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3546,6 +3568,7 @@ def assessment():
     evidence += verify_orbit_ranks()
     evidence += verify_network_all()
     evidence += verify_four_lengths()
+    evidence += verify_sharp_poles()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(7,16),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
