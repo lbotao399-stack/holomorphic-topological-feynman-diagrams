@@ -1,0 +1,24 @@
+(2201 row 37) sl(2), lambda^2 = 8: max|Tr(t_(a..t_d)) - lambda^2 tr(t_(a t_b) tr(t_c t_d))| = 1.8e-15 ; printed (1.6.4) max|tr(t_(a t_b) tr(t_c t_d)) - lambda^2 Tr(t_(a..t_d))| = 252 ; with lambda^-2 in place of lambda^2: 2.2e-16
+(2201 row 37) sl(3), lambda^2 = 9: max|Tr(t_(a..t_d)) - lambda^2 tr(t_(a t_b) tr(t_c t_d))| = 8.9e-16 ; printed (1.6.4) max|tr(t_(a t_b) tr(t_c t_d)) - lambda^2 Tr(t_(a..t_d))| = 320 ; with lambda^-2 in place of lambda^2: 1.1e-16
+(2201 row 4) (6.4.5) int_{s>0, z' in C} s ds d^2z' / ((|z'|^2+s^2)^{3/2} (|z-z'|^2+s^2)^{3/2}) * |z|^2 at |z| = 1, 2: {1: '6.28318530717959', 2: '6.28318530717959'} ; 2 pi = 6.28318530717959 (Poisson kernels: int d^2z' P_s P_s = P_2s gives 4 pi/(|z|^2+4s^2)^{3/2}, then int ds = 2 pi/|z|^2), so c = 2 pi for d^2z' = dRe dIm (c = -4 pi i for ds dz' dzbar'), c != 0: True
+(2204 row 26) sl(2): max|Tr(XY) - 2h tr(XY)| = 1.3e-15 ; (S37) -1/2 D f_ab^d f_dc^g = +1/2 D tr([t_c,[t_a,t_b]] t^g): max dev 1.3e-15 ; (S40) f_ad^g f_bc^d = tr([t_a,[t_b,t_c]] t^g) = Tr(.)/(2h): max dev 1.3e-15 ; so 1/2 D tr = D/(4h) Tr: True
+(2204 row 26) sl(3): max|Tr(XY) - 2h tr(XY)| = 8.9e-16 ; (S37) -1/2 D f_ab^d f_dc^g = +1/2 D tr([t_c,[t_a,t_b]] t^g): max dev 8.9e-16 ; (S40) f_ad^g f_bc^d = tr([t_a,[t_b,t_c]] t^g) = Tr(.)/(2h): max dev 1.3e-15 ; so 1/2 D tr = D/(4h) Tr: True
+(2204 row 29) S44: max deviation sl(2) 1.07e-14, sl(3) 7.11e-15 -> holds
+(2204 row 29) S45 line 2: max deviation sl(2) 1.78e-15, sl(3) 4.88e-15 -> holds
+(2204 row 29) S45 line 3: max deviation sl(2) 2.66e-15, sl(3) 4e-15 -> holds
+(2204 row 29) S46: max deviation sl(2) 0, sl(3) 3.55e-15 -> holds
+(2204 row 29) S47 line 2: max deviation sl(2) 2.66e-15, sl(3) 7.11e-15 -> holds
+(2204 row 29) S47 line 3: max deviation sl(2) 2.66e-15, sl(3) 7.11e-15 -> holds
+(2204 row 29) S47 line 4: max deviation sl(2) 3.11e-15, sl(3) 7.11e-15 -> holds
+(2204 row 29) S47 line 5: max deviation sl(2) 3.11e-15, sl(3) 1.02e-14 -> holds
+(2204 row 29) S47 line 6: max deviation sl(2) 16, sl(3) 24 -> FAILS
+(2204 row 29) S48: max deviation sl(2) 8, sl(3) 12 -> FAILS
+(2204 row 29) least squares 3/2(Tr_abcd + Tr_bacd) - lambda^2 K3 = alpha Tr([a,d][b,c]) + beta Tr([b,a][c,d]): sl(2) (alpha, beta) = (-0.5, 0.25) resid 1.1e-14 ; sl(3) (-0.5, 0.25) resid 1.1e-14 (printed (S48): (-1/2, -1/4))
+(2204 rows 27, 17) sl(2): (S42) with C = 3/(2(2 pi i)^3 12), D = -h/((2 pi i)^3 12), lambda-hat^2 = lambda^2/((2 pi i)^3 12), all 3^4 colour tuples: max relative deviation 1.3e-15
+(2204 row 17) sl(2): solution space of (S42) in (C, D, lambda-hat^2) has dimension 1
+(2204 rows 27, 17) sl(3): (S42) with C = 3/(2(2 pi i)^3 12), D = -h/((2 pi i)^3 12), lambda-hat^2 = lambda^2/((2 pi i)^3 12), all 8^4 colour tuples: max relative deviation 2.3e-15
+(2204 row 17) sl(3): solution space of (S42) in (C, D, lambda-hat^2) has dimension 1
+(2204 row 17) sl(4) (Tr X^4 != lambda^2 tr(X^2)^2): solution space of (S42) in (C, D, lambda-hat^2) has dimension 0 (singular values [390.079  40.7    12.235]), so (S42) forces C = D = lambda-hat = 0
+checks: 37 polarized (1.2.3) N=2=True 37 printed (1.6.4) fails N=2=True 37 polarized (1.2.3) N=3=True 37 printed (1.6.4) fails N=3=True 4=True 26=True 29 S48 printed fails=True 17 converse sl(4)=True 27/17 (S42) with (S49)=True
+RESULT CP 2201 row 4 (6.4.5) PASS (c = 2 pi); 2201 row 37 (1.6.4) FAIL (holds with lambda^-2; polarized (1.2.3) holds); 2204 row 26 (S36)-(S40) PASS; 2204 row 29 FAIL: (S44)-(S47) line 5 hold, failing steps ['S47 line 6', 'S48'] (last line of (S47) needs +1/2 Tr([b,a][c,d]), (S48) needs +1/4 Tr([b,a][c,d])); 2204 rows 27, 17: (S42) with (S49) PASS for sl(2), sl(3) (one-dimensional solution space), only the zero solution for sl(4); replay PASS
+GUARD: exit 0, peak rss 38 MB, wall 16.4 s

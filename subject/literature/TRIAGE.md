@@ -26,7 +26,7 @@
 | arXiv:2611.24160 A37 | not reproduced | not reproduced | (census computation (companion repo or long runs); no replay run here) |
 | arXiv:2611.24160 A38 | not reproduced | not reproduced | (census computation (companion repo or long runs); no replay run here) |
 | arXiv:2611.24160 A40 | not reproduced | not reproduced | (census computation (companion repo or long runs); no replay run here) |
-| arXiv:2611.24160 A41 | not reproduced | not reproduced | (IR superpotential after integrating out the massive field; no replay) |
+| arXiv:2611.24160 A41 | not reproduced | reproduced | `subject/literature/repro2_llc_misc.log:1-2` · [lit2_misc] PASS · int d^3theta (i/3!) C_ABC C^A C^B C^C restricted to gamma = i C_ABC gamma1 gamma2 gamma3; adding (M/2) gamma3.gamma3 and solving dW/dgamma3 = 0 gives the printed W_IR (su(2), su(3) structure constants, symbolic gamma and M) |
 | arXiv:2611.24160 A42 | not reproduced | not reproduced | (census computation (companion repo or long runs); no replay run here) |
 | arXiv:2611.24160 A43 | not reproduced | not reproduced | (census computation (companion repo or long runs); no replay run here) |
 | arXiv:2611.24160 A44 | not reproduced | not reproduced | (census computation (companion repo or long runs); no replay run here) |
@@ -44,10 +44,10 @@
 | arXiv:2611.24160 A62 | not reproduced | not reproduced | (twist/BV component dictionary; no replay) |
 | arXiv:2611.24160 A63 | not reproduced | not reproduced | (twist/BV component dictionary; no replay) |
 | arXiv:2611.24160 A64 | not reproduced | inapplicable | (definitions of the dbar-homotopy and Wick derivatives) |
-| arXiv:2611.24160 A65 | not reproduced | not reproduced | (follows from the dbar^* of eq-dbar-star; no replay) |
+| arXiv:2611.24160 A65 | not reproduced | reproduced | `subject/literature/repro2_llc_misc.log:3` · [lit2_misc] PASS · {dbar, dbar^*} with dbar^* = -2 eps^{ab} iota_{-a} d/dx^{+b} equals -(1/2) delta^{mu nu} d_mu d_nu on (0,0), (0,1), (0,2) forms with generic coefficients (spinor model of repro_llc_arithmetic.py) |
 | arXiv:2611.24160 A66 | not reproduced | reproduced (given b-00919) | `subject/literature/repro_llc_arithmetic.log:2` · [lit_llc] PASS · int Omega ^ [K_t] = (-8)(-1/(32 pi^2 t^2))(2 pi t)^2 = 1 with d^4x_E positive |
 | arXiv:2611.24160 A67 | not reproduced | not reproduced | (twist/BV component dictionary; no replay) |
-| arXiv:2611.24160 A70 | not reproduced | not reproduced | (fibre-integral identity; no replay) |
+| arXiv:2611.24160 A70 | not reproduced | reproduced | `subject/literature/repro2_llc_misc.log:4` · [lit2_misc] PASS · W_(v,w)[F; (d_{+a} b_A)(x_v), c^B(x_w)] = -2 delta dF/dz_e^{+a}\|_0 on F = exp(k.z_e), both a; Koszul sign +1 (b even, c odd) |
 | arXiv:2611.24160 A71 | not reproduced | inapplicable | (convention: d/dx^{+a} = -(1/2) d_{+a} of eq-sum-spinor-conventions) |
 | arXiv:2611.24160 A73 | not reproduced | reproduced (z = 0) | `subject/literature/repro_llc_arithmetic.log:2-3` · [lit_llc] PASS · dbar of the integrand = -d_t[K_t], so dbar P_{eps,L} = K_eps - K_L; int_0^inf t^-3 e^{-a/2t} dt = 4/a^2 |
 | arXiv:2611.24160 A74 | not reproduced | reproduced (z = 0) | `subject/literature/repro_llc_arithmetic.log:3` · [lit_llc] PASS · [K] - dt ^ [dbar^*K] = -(8 pi^2)^-1 e^{-y_a x^{+a}} dy_{+.+} ^ dy_{+.-} with y = x^-/(2t), as forms in (t, xbar) |
@@ -65,7 +65,7 @@
 | arXiv:2611.24160 A89 | not reproduced | not reproduced | (graph-counting lemma; no replay of the general statement) |
 | arXiv:2611.24160 A90 | not reproduced | not reproduced | (graph-counting lemma; no replay of the general statement) |
 | arXiv:2611.24160 A103 | not reproduced | reproduced | `subject/literature/repro_llc_arithmetic.log:6` · [lit_llc] PASS · Jacobian of (t_vu/t_uw, t_vw/t_uw) = -r2/(1-r2)^3 for the printed inverse resistance map |
-| arXiv:2611.24160 A106 | not reproduced | not reproduced | (explicit fan output translation; no replay) |
+| arXiv:2611.24160 A106 | not reproduced | reproduced (n <= 7) | `subject/literature/repro2_llc_fan_output.log:1-10` · [lit2_fan] PASS · sum_j y_{j,n+2}.z_j = lambda_1.x_1 + lambda_{n+1}.x_{n+1} symbolically for n = 1..7; eq-1-41 with eq-fan-output-points = (-1)^{n(n+1)/2} evaluate() on 15/15, 28/28, 45/45 words for n = 1, 2, 3 |
 | arXiv:2611.24160 B4 | not reproduced | reproduced (first equality, arithmetic) | `subject/literature/repro_llc_arithmetic.log:8` · [lit_llc] PASS · 1/(n+2)! = (1/(n+2))(1/(n+1)!) with Q_n I = {I^{n+2}}/(n+1)! |
 | arXiv:2611.24160 B7 | not reproduced | not reproduced | (Q_n I = 0 for all n; no replay) |
 | arXiv:2611.24160 B9 | not reproduced | not reproduced | (absolute anomaly coefficient; no replay) |
@@ -85,16 +85,16 @@
 | arXiv:2611.24160 B40 | not reproduced | not reproduced | (spider/star counting lemma; no replay) |
 | arXiv:2611.24160 B41 | not reproduced | not reproduced | (spider/star counting lemma; no replay) |
 | arXiv:2611.24160 B42 | not reproduced | not reproduced | (spider/star counting lemma; no replay) |
-| arXiv:2611.24160 B43 | not reproduced | not reproduced | (spider/star counting lemma; no replay) |
-| arXiv:2611.24160 B46 | not reproduced | not reproduced | (spider/star counting lemma; no replay) |
+| arXiv:2611.24160 B43 | not reproduced | reproduced | `subject/literature/repro2_llc_misc.log:5` · [lit2_misc] PASS · y_e = c_e(t) J, symbolic: d^2y_e = c_e^2 dJ+ ^ dJ- + c_e dc_e ^ (J+ dJ- - J- dJ+) and d^2y_e ^ d^2y_f = 0 |
+| arXiv:2611.24160 B46 | not reproduced | reproduced (D=2 atlas graphs, n <= 7) | `subject/literature/repro2_llc_misc.log:6-12` · [lit2_misc] PASS · 7050 single and 574 paired star-triangle configurations in the 7918 D=2 graphs of subject/atlas/graphs.json: reduced graphs Laman and both inequalities of eq-star-laman-count / eq-paired-laman-count for every S |
 | arXiv:2611.24160 B47 | not reproduced | REPO disagrees | `subject/literature/repro_llc_arithmetic.log:7` · [lit_llc] PASS · for t_wx = 1 the printed expression equals 1/det of the map (t_vu,t_vw,t_vx,t_ux) -> (r1, r2, t_uw^red/t_wx^red, t_ux^red/t_wx^red), i.e. the Jacobian of the inverse map (exact at 4 rational points); det < 0, so the orientation conclusion holds |
 | arXiv:2611.24160 B50 | not reproduced | reproduced | `subject/literature/repro_llc_arithmetic.log:5` · [lit_llc] PASS · symbolic |
-| arXiv:2611.24160 B54 | not reproduced | not reproduced | (automorphism counts of the three-loop forests; no replay) |
+| arXiv:2611.24160 B54 | not reproduced | reproduced | `subject/literature/repro2_llc_forests.log:1-8` · [lit2_forests] PASS · \|Aut F\| fixing A, B of F3.1..F3.8 = 6,1,1,1,1,1,1,2 |
 | arXiv:2611.24160 B60 | not reproduced | inapplicable | (polynomial not printed) |
-| arXiv:2611.24160 B61 | not reproduced | not reproduced | (three-loop chart computation; no replay) |
-| arXiv:2611.24160 B62 | not reproduced | not reproduced | (three-loop chart computation; no replay) |
-| arXiv:2611.24160 B63 | not reproduced | not reproduced | (three-loop chart computation; no replay) |
-| arXiv:2611.24160 B65 | not reproduced | not reproduced | (three-loop chart computation; no replay) |
+| arXiv:2611.24160 B61 | not reproduced | reproduced | `subject/literature/repro2_llc_forests.log:12` · [lit2_forests] PASS · two b-01166 moves (leaf 3, then vertex 2) give r1 r2 r4 (1-r5-r6)<l1,lA> and -r3 r4 r5 <l1,lA> |
+| arXiv:2611.24160 B62 | not reproduced | reproduced | `subject/literature/repro2_llc_forests.log:14,16` · [lit2_forests] PASS · chart moments of eq-ch7-alt-chain-kernel = evaluate() on 120/120 words of length <= 2; density at z = 0 is -1/576 |
+| arXiv:2611.24160 B63 | not reproduced | REPO disagrees | `subject/literature/repro2_llc_forests.log:11` · [lit2_forests] PASS · printed y_1A, y_2B, y_3A equal the composition of two b-01166 moves; printed y_3B = (1-r1) y1B + (1-r1-(1-r1-r2)r4) yAB violates KCL at vertex 1 by r4(2r2-1) yAB; the composed coefficient of yAB is 1-r1+(r1-r2)r4, and the composed currents give 120/120 evaluator moments (row B62) |
+| arXiv:2611.24160 B65 | not reproduced | reproduced | `subject/literature/repro2_llc_forests.log:13,15` · [lit2_forests] PASS · spoke currents satisfy KCL, <y1A,yAB><y1B,yAB> = r5(1-r5-r6)<>^2; chart moments of eq-ch7-fork-kernel = evaluate() on 120/120 words of length <= 2 |
 | arXiv:2611.24160 B68 | not reproduced | not reproduced | (tree charts and moments through 7 loops (companion repo); no replay) |
 | arXiv:2611.24160 B72 | not reproduced | reproduced (arithmetic; n = 1 chain) | `subject/literature/repro_llc_arithmetic.log:4; subject/physics/norm_konishi.log:28-30` · [lit_llc] PASS · [phys_konishi] PASS · (1/2)i^{n+1}(-8pi^2)^{-n}4^{-n}/((n!)^3(n+1)) = eq-Qnzero prefactor, n = 0..12; n = 1 factor chain 1/2 * i^2 * (-8pi^2)^-1 * 4^-1 = 1/(64pi^2) |
 | arXiv:2611.24160 B78 | not reproduced | reproduced (magnitude; phase via the LLC dictionary) | `subject/physics/norm_konishi.log:16-18` · [phys_konishi] PASS · \|Q_-(phibar psi_+)\| = \|kappa_K\|/(2 sqrt2) = sqrt2 g^2 T/(16 pi^2) from the Wess-Bagger Konishi anomaly; (g^2/64pi^2)*2*2/(-i/sqrt2) = i sqrt2 g^2/(16pi^2) |
@@ -195,7 +195,7 @@
 | arXiv:2403.13049 21 | not reproduced | reproduced | `subject/literature/repro_gkw_identities.log:6` · [lit_gkw] PASS · (86) by 64x64 trapezoid on the contours = residue form; both sides of (88) reduce to it |
 | arXiv:2403.13049 22 | not reproduced | reproduced (with list lengths) | `subject/literature/repro_gkw_identities.log:6-7` · [lit_gkw] PASS · contours \|w1\|=2, \|w1\|=1/2, \|w1-w2\|=0.3 numerically = residue forms (94), (95), (96); B - C - A = 0 for 5 choices of (N12,N13,N23); the subscripts N13, N23 of the first factors in (94), (95) do not match their argument lists (z23, z13); the identity holds with list lengths |
 | arXiv:2403.13049 23 | not reproduced · z≠0 not checked; (101) is an instance of (64) | reproduced | `subject/literature/repro_gkw_identities.log:5` · [lit_gkw] PASS · (98) contour = (99) residue sum (N = 1..4, 1e-20) = simplex integral (97) via Dirichlet series; (100) against the contour of its definition; (101) |
-| arXiv:2403.13049 25 | not reproduced | not reproduced | (closedness and degree of alpha_Gamma, rho_Gamma in general; no replay) |
+| arXiv:2403.13049 25 | not reproduced | reproduced (triangle, bitriangle, theta(1,2,2)) | `subject/literature/repro2_gkw_defects.log:5-7` · [lit2_gkw] PASS · alpha (T=1) and rho (H=1) closed of degree \|E\|-\|V\|+1 (alpha = 0 for the triangle, odd L) |
 | arXiv:2403.13049 28 | not reproduced | reproduced | `subject/literature/repro_bg_trees_dodgson.log:29` · [lit_bgt] PASS · trees \|V\| = 3,4,5: alpha^{BG} = +-pi^{(\|V\|-1)/2} = +-pi^{\|E\|/2}; with alpha^{BG} = pi^{\|E\|/2} alpha^{GKW} (MAP header) alpha^{GKW} = +-1 |
 | arXiv:2403.13049 34 | not reproduced · derived only: ρ^GKW=±U^{−1}∏ψ, sign open | inapplicable | (definition of rho_Gamma) · derived only: ρ^GKW=±U^{−1}∏ψ, sign open |
 | arXiv:2403.13049 37 | not reproduced | REPO disagrees | `subject/literature/repro_gkw_identities.log:9` · [lit_gkw] PASS · (111) = B^T T^-1 B with vertex 4 grounded holds; (112) = -(B^T T^-1 z) for B_ev = d_{v,e(0)} - d_{v,e(1)}, the convention whose exponent -lam.A^-1(B^T T^-1 z) is verified in Operatope (152) (repro_operatope_z.log:30); so (109)'s exponent with (112) has the wrong sign (cf. row 24) |
@@ -203,18 +203,18 @@
 | arXiv:2403.13049 43 | not reproduced | inapplicable | (bracket relation among operators; needs a theory's operator content (the underlying I_Gamma identities are rows 11, 22)) |
 | arXiv:2403.13049 44 | not reproduced | inapplicable | (bracket relation among operators; needs a theory's operator content) |
 | arXiv:2403.13049 46 | not reproduced | reproduced | `subject/literature/repro_gkw_identities.log:11` · [lit_gkw] PASS · sympy: 2*pi |
-| arXiv:2403.13049 47 | not reproduced | not reproduced | (Gaussian integration of the defect graph Gamma_B not replayed; only its factorization (row 48)) |
+| arXiv:2403.13049 47 | not reproduced | reproduced (sign -1 as row 45) | `subject/literature/repro2_gkw_defects.log:1` · [lit2_gkw] PASS · direct Gaussian pushforward / printed (167) with dVol_t (168) = -1 at 3 rational t-points |
 | arXiv:2403.13049 48 | not reproduced | reproduced | `subject/literature/repro_gkw_identities.log:12` · [lit_gkw] PASS · (170) ^ (171) = (167) with dVol_t (168), 40 digits at 3 points; (171) = (163) identically |
 | arXiv:2403.13049 50 | not reproduced | reproduced | `subject/literature/repro_gkw_identities.log:11` · [lit_gkw] PASS · sympy: 1/2 |
 | arXiv:2403.13049 51 | not reproduced · probable typo (Problems 4) | REPO disagrees | `subject/literature/repro_gkw_identities.log:13` · [lit_gkw] PASS · printed omega_{D,par} = omega_{B,perp} gives omega_{B,perp} ^ omega_C = 0 (both on dt12,dt13,dt10); omega_{B,par} ^ omega_C = (179) holds: the intended factor is omega_{B,par} |
-| arXiv:2403.13049 52 | not reproduced | not reproduced | (Gaussian integration of Gamma_E not replayed) |
-| arXiv:2403.13049 53 | not reproduced | not reproduced | (Gaussian integration of Gamma_F not replayed) |
+| arXiv:2403.13049 52 | not reproduced | reproduced | `subject/literature/repro2_gkw_defects.log:2` · [lit2_gkw] PASS · direct / printed (185) = +1, symbolic in t and lambda |
+| arXiv:2403.13049 53 | not reproduced | REPO disagrees | `subject/literature/repro2_gkw_defects.log:4` · [lit2_gkw] PASS · the printed coefficient of dVol_t in (187) has degree -3/2 under t -> ct (a form on RP^4_> needs 0) and direct/printed is lambda-dependent; direct = -(1/8pi) N1 N2\|_{lambda_2,3 -> lambda_2,3/2} t12 t13 t10 t23 t30 U_A^{-3/2} U_B^{-3} dVol_t (ratio 1); (188) holds (ratio -1) |
 | arXiv:2403.13049 54 | not reproduced | reproduced | `subject/literature/repro_gkw_identities.log:14` · [lit_gkw] PASS · sympy solve of (196),(197): \|E\| = 1 - kn, \|V\| = 1 + k + \|E\|; n >= 2 forces k = 0, \|E\| = 1, \|V\| = 2 (a tree) |
 | arXiv:2403.13049 55 | not reproduced | reproduced | `subject/literature/repro_gkw_identities.log:15` · [lit_gkw] PASS · int K_eps d^dx = 1 with d = 2H + R for (H,R) in {0,1,2}^2 minus (0,0) |
 | arXiv:2403.13049 56 | not reproduced | reproduced | `subject/literature/repro_gkw_identities.log:15` · [lit_gkw] PASS · nabla^2 K_eps = d_eps K_eps symbolic, d = 2H + R |
 | arXiv:2403.13049 57 | not reproduced | not reproduced | (graph-level cancellation of Appendix C (12 + 12 graphs) not replayed) |
-| arXiv:2403.13049 58 | not reproduced | not reproduced | (vanishing of the bisegment integral and its uniqueness claim not replayed) |
-| arXiv:2403.13049 60 | not reproduced | not reproduced | (Gamma_A (H,T) = (0,2) form-degree and integral count not replayed) |
+| arXiv:2403.13049 58 | not reproduced | reproduced (3-vertex reading) | `subject/literature/repro2_gkw_defects.log:8` · [lit2_gkw] PASS · on 3 vertices the bi-segment is the only tau = 1 almost 2-Laman graph (on 4 vertices C4 and the paw also have tau = 1); its (H,T) = (2,0) Schwinger form has degree 0 < 1 = dim RP^1_>, so the integral vanishes |
+| arXiv:2403.13049 60 | not reproduced | reproduced | `subject/literature/repro2_gkw_defects.log:3` · [lit2_gkw] PASS · 4-form; 4 integrals (bulk v1: 2, defect v2, v3: 1 each); Schwinger form of degree 2 = dim RP^2_> |
 | arXiv:2408.03192v2 2 | not reproduced | reproduced | `subject/literature/repro_bg_trees_dodgson.log:29` · [lit_bgt] PASS · random trees \|V\|=3,4,5: full-dx part of Pbar = det(I) prod(-2a_e) dx; alpha = +-pi^{(\|V\|-1)/2} (a 0-form) |
 | arXiv:2408.03192v2 5 | not reproduced | reproduced | `subject/literature/repro_bg_trees_dodgson.log:19` · [lit_bgt] PASS · ds_e = -a_e^{-3/2} rho_e/2 symbolic on the cap; Ex. 6 bubble Pbar equal; Ex. 8 alpha_bubble = 0 |
 | arXiv:2408.03192v2 6 | not reproduced | reproduced | `subject/literature/repro_bg_trees_dodgson.log:2` · [lit_bgt] PASS · 17 monomials, Pbar equal to the printed expansion term by term |
@@ -300,7 +300,7 @@
 | arXiv:2211.06417 B52 | not reproduced | not reproduced | (intermediate of App. C; the final integrals (C.10)-(C.15) are rows B53-B59) |
 | arXiv:2201.02595 1 | not reproduced | not reproduced | (coefficient fixed by anomaly cancellation; no replay) |
 | arXiv:2201.02595 2 | not reproduced · Sign opposite to (4.1.8). Normalization is the constant of (6.4.5), "absorbed". README.md:48: C is unchanged under a common sign flip of the tree pole. | inapplicable | (tree-level chiral-algebra OPE; no loop kernel) · Sign opposite to (4.1.8). Normalization is the constant of (6.4.5), "absorbed". README.md:48: C is unchanged under a common sign flip of the tree pole. |
-| arXiv:2201.02595 4 | not reproduced | not reproduced | (constant c of the defect integral not computed) |
+| arXiv:2201.02595 4 | not reproduced | reproduced | `subject/literature/repro2_cp_traces.log:3` · [lit2_cp] PASS · the integral times \|z\|^2 = 2 pi at \|z\| = 1, 2 (d^2z' = dRe dIm; elliptic reduction of the angular integral, mpmath), equal to the Poisson-kernel value 2 pi/\|z\|^2: c = 2 pi != 0 |
 | arXiv:2201.02595 7 | not reproduced | not reproduced | (hCS anomaly computation; no replay) |
 | arXiv:2201.02595 11 | not reproduced | not reproduced | (chiral-algebra OPE/commutator coefficient; no replay in REPO) |
 | arXiv:2201.02595 13 | not reproduced | not reproduced | (chiral-algebra OPE/commutator coefficient; no replay in REPO) |
@@ -326,7 +326,7 @@
 | arXiv:2201.02595 34 | not reproduced | reproduced | `subject/literature/repro_misc_normalizations.log:7` · [lit_misc] PASS · sum_cyc (z-z1)z23 = 0 and sum_cyc (z-z1)^3 z23^3 = -3 z12 z13 z23 prod(z-zi), symbolic |
 | arXiv:2201.02595 35 | not reproduced | inapplicable | (4d amplitude) |
 | arXiv:2201.02595 36 | not reproduced | inapplicable | (4d amplitude) |
-| arXiv:2201.02595 37 | not reproduced | not reproduced | (Lie-algebra trace identity (polarized form of row 8); no replay run here) |
+| arXiv:2201.02595 37 | not reproduced | REPO disagrees | `subject/literature/repro2_cp_traces.log:1-2` · [lit2_cp] PASS · polarized (1.2.3), Tr(t_(a..t_d)) = lambda^2 tr(t_(a t_b) tr(t_c t_d)), holds for sl(2), sl(3); printed (1.6.4) fails (max deviation 252, 320); it holds with lambda^-2 in place of lambda^2 |
 | arXiv:2201.02595 38 | not reproduced | inapplicable | (4d amplitude) |
 | arXiv:2201.02595 39 | not reproduced | inapplicable | (4d amplitude) |
 | arXiv:2201.02595 40 | not reproduced | inapplicable | (4d amplitude) |
@@ -348,13 +348,14 @@
 | arXiv:2204.05301 10 | not reproduced | not reproduced | (chiral-algebra OPE coefficient; no replay in REPO) |
 | arXiv:2204.05301 11 | not reproduced | not reproduced | (chiral-algebra OPE coefficient; no replay in REPO) |
 | arXiv:2204.05301 13 | not reproduced | not reproduced | (chiral-algebra OPE coefficient; no replay in REPO) |
-| arXiv:2204.05301 17 | not reproduced | not reproduced | (chiral-algebra OPE coefficient; no replay in REPO) |
+| arXiv:2204.05301 17 | not reproduced | reproduced (partial: Lie-algebra step (S42)) | `subject/literature/repro2_cp_traces.log:17-21` · [lit2_cp] PASS · (S42) with (S49) holds for sl(2), sl(3) (solution space in (C, D, lambda-hat^2) one-dimensional); for sl(4), where Tr X^4 != lambda^2 tr(X^2)^2, (S42) forces C = D = lambda-hat = 0; the step (19) -> (S42) is not replayed |
 | arXiv:2204.05301 18 | not reproduced | reproduced (arithmetic) | `subject/literature/repro_misc_normalizations.log:8` · [lit_misc] PASS · h/((2pi i)^2 24) = -h/(96pi^2) |
 | arXiv:2204.05301 19 | not reproduced | inapplicable | (4d form factor) |
 | arXiv:2204.05301 20 | not reproduced | inapplicable | (4d form factor) |
 | arXiv:2204.05301 21 | not reproduced | not reproduced | (chiral-algebra OPE coefficient; no replay in REPO) |
 | arXiv:2204.05301 24 | not reproduced | not reproduced | (chiral-algebra OPE coefficient; no replay in REPO) |
-| arXiv:2204.05301 26 | not reproduced | not reproduced | (Lie-algebra trace identity; no replay) |
+| arXiv:2204.05301 26 | not reproduced | reproduced | `subject/literature/repro2_cp_traces.log:4-5` · [lit2_cp] PASS · sl(2), sl(3): Tr(XY) = 2h tr(XY); -1/2 D f_ab^d f_dc^g = +1/2 D tr([t_c,[t_a,t_b]] t^g); f_ad^g f_bc^d = tr([t_a,[t_b,t_c]] t^g) = Tr(.)/(2h) |
+| arXiv:2204.05301 29 | not reproduced · sign error; see problems | REPO disagrees | `subject/literature/repro2_cp_traces.log:6-16` · [lit2_cp] PASS · (S44) through line 5 of (S47) hold on all colour tuples of sl(2), sl(3); the last line of (S47) needs +1/2 Tr([b,a][c,d]) and (S48) needs +1/4 Tr([b,a][c,d]) (least squares (alpha, beta) = (-1/2, 1/4)); (S49) is unaffected (row 27) |
 | arXiv:2204.05301 30 | not reproduced | inapplicable | (4d form factor) |
 | arXiv:2204.05301 31 | not reproduced · Prefactor differs from (23) by a factor $-2h^\vee$. | inapplicable | (4d form factor) · Prefactor differs from (23) by a factor $-2h^\vee$. |
 | arXiv:2204.05301 32 | not reproduced | inapplicable | (4d form factor) |

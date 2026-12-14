@@ -1,0 +1,15 @@
+(A41) su(2): int d^3theta (i/3!) C_ABC C^A C^B C^C |_gamma = i C_ABC gamma1 gamma2 gamma3: True ; with (M/2) gamma3.gamma3, dW/dgamma3 = 0 gives W_IR = (1/2M) C_ABC C_DEF delta^CF gamma1_A gamma2_B gamma1_D gamma2_E: True
+(A41) su(3): int d^3theta (i/3!) C_ABC C^A C^B C^C |_gamma = i C_ABC gamma1 gamma2 gamma3: True ; with (M/2) gamma3.gamma3, dW/dgamma3 = 0 gives W_IR = (1/2M) C_ABC C_DEF delta^CF gamma1_A gamma2_B gamma1_D gamma2_E: True
+(A65) eq-dbar-star: {dbar, -2 eps^{ab} iota_{-a} d/dx^{+b}} = -2 eps^{ab} d/dx^{-a} d/dx^{+b} = -(1/2) delta^{mu nu} d_mu d_nu on (0,0), (0,1), (0,2) forms with generic coefficients: True
+(A70) eq-W-jet-edge: W_(v,w)[F; (d_{+a} b_A)(x_v), c^B(x_w)] = -2 delta dF/dz_e^{+a}|_0 for F = exp(k.z_e) (spanning family), both a, Koszul sign +1 (b even, c odd): True
+(B43) y_e = c_e(t) J: d^2y_e = c_e^2 dJ+ ^ dJ- + c_e dc_e ^ (J+ dJ- - J- dJ+): True ; d^2y_e ^ d^2y_f = 0 (e != f and e = f): True
+(B46) D=2 n=1: 1 atlas graphs, 0 single star-triangle configurations, 0 paired configurations; reduced graphs Laman and both inequalities of eq-star-laman-count / eq-paired-laman-count for every S: True
+(B46) D=2 n=2: 1 atlas graphs, 2 single star-triangle configurations, 0 paired configurations; reduced graphs Laman and both inequalities of eq-star-laman-count / eq-paired-laman-count for every S: True
+(B46) D=2 n=3: 3 atlas graphs, 4 single star-triangle configurations, 1 paired configurations; reduced graphs Laman and both inequalities of eq-star-laman-count / eq-paired-laman-count for every S: True
+(B46) D=2 n=4: 13 atlas graphs, 14 single star-triangle configurations, 2 paired configurations; reduced graphs Laman and both inequalities of eq-star-laman-count / eq-paired-laman-count for every S: True
+(B46) D=2 n=5: 70 atlas graphs, 77 single star-triangle configurations, 9 paired configurations; reduced graphs Laman and both inequalities of eq-star-laman-count / eq-paired-laman-count for every S: True
+(B46) D=2 n=6: 608 atlas graphs, 599 single star-triangle configurations, 58 paired configurations; reduced graphs Laman and both inequalities of eq-star-laman-count / eq-paired-laman-count for every S: True
+(B46) D=2 n=7: 7222 atlas graphs, 6354 single star-triangle configurations, 504 paired configurations; reduced graphs Laman and both inequalities of eq-star-laman-count / eq-paired-laman-count for every S: True
+checks: A41=True A65=True A70=True B43=True B46=True
+RESULT LLC local-ch9-mass-ir-potential (A41), eq-dbar-star (A65), eq-W-jet-edge example (A70), eq-sourceless-component (B43), star/paired Laman counts on D=2 n<=7 (B46): PASS
+GUARD: exit 0, peak rss 150 MB, wall 5.3 s

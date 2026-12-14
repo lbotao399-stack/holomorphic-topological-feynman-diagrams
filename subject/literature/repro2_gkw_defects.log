@@ -1,0 +1,11 @@
+(47) Gamma_B (167) with dVol_t (168): direct/printed at 3 rational t-points = {-1} (same overall sign as (163), row 45): True
+(52) Gamma_E (185), symbolic t and lambda: direct/printed = {1} ; direct omega_E / direct omega_A = {-1} (text: coincides with (163); the relative sign depends on the fibre orientations of R x C^3 and R^2 x R^2): True
+(60) Gamma_A, (H,T) = (0,2), T^d = 1: propagator degree n-1 = 1, three propagators with the differential: 4-form; integrals: bulk v1 (2) + defect v2, v3 (1 each), v0 fixed = 4 ; Schwinger form degree {2} = dim RP^2_>: True
+(53) Gamma_F (187) with dVol_t (168), symbolic lambda: direct/printed at 3 rational t-points is not constant (3 distinct lambda-dependent ratios); printed coefficient of dVol_t has degree {-3/2} under t -> c t (a form on RP^4_> needs 0) ; direct = -(1/8pi) N1 N2|_{lambda_2,3 -> lambda_2,3/2} (t12 t13 t10 t23 t30) U_A^{-3/2} U_B^{-3} dVol_t: ratio {1} ; (188) direct = (H-part on 12,13,10,23,30) ^ (T-part on 12,13,10, = +-omega_A) times {-1}: True
+(25) triangle |E| = 3, |V| = 3: alpha (T=1) degree set(), d alpha = 0: True ; rho (H=1) degree {1}, d rho = 0: True ; |E|-|V|+1 = 1 (alpha = 0 for odd L, row 29): True
+(25) bitriangle |E| = 5, |V| = 4: alpha (T=1) degree {2}, d alpha = 0: True ; rho (H=1) degree {2}, d rho = 0: True ; |E|-|V|+1 = 2 (alpha = 0 for odd L, row 29): True
+(25) theta(1,2,2) |E| = 5, |V| = 4: alpha (T=1) degree {2}, d alpha = 0: True ; rho (H=1) degree {2}, d rho = 0: True ; |E|-|V|+1 = 2 (alpha = 0 for odd L, row 29): True
+(58) tau = 1 almost 2-Laman graphs (simple, (56) for all S): 3 vertices [[(0, 1), (0, 2)]] (the bi-segment only: True); 4 vertices [[(0, 1), (0, 2), (0, 3), (1, 2)], [(0, 1), (0, 2), (1, 3), (2, 3)]]; 5 vertices 5 graphs ; bi-segment (H,T) = (2,0) Schwinger form has degree {0} < 1 = dim RP^1_>, so its integral vanishes identically: True
+checks: 47=True 52=True 60=True 53 printed (187) fails=True 53 direct form=True 188=True 25=True 58=True
+RESULT GKW row 47 (167) PASS (direct/printed = -1 as (163)); row 52 (185) PASS (direct/printed = {1}); row 53 (187) FAIL (not projective; direct form printed above), (188) holds; row 60 PASS; row 25 PASS (3 graphs); row 58 PASS on 3 vertices (C4 and the paw are tau = 1 on 4 vertices); replay PASS
+GUARD: exit 0, peak rss 99 MB, wall 60.7 s
