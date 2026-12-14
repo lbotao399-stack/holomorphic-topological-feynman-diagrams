@@ -4891,6 +4891,19 @@ def verify_coplanar_initial():
     return [b/"rooted_gale.md"]+[b/("rooted_minor"+e) for e in (".py",".json",".md")]
 
 
+def verify_cycle_r1():
+    b=ROOT/"explore/circuit-general/twistor-completion/first"
+    x,y=read(b/"cycle_ranks_1.json"),read(REV/"2026-12-13-cycle-r1.json")
+    require(x["graphs"]==y["graphs"]==196 and x["top"]==y["top"]==8643 and x["failures"]==y["failures"]==16
+            and [u["index"] for u in y["incidence"]]==[62,74,145]
+            and all({0,1}<=set(u["common"]) for u in y["incidence"])
+            and [(r["index"],r["top"],len(r["failures"])) for r in x["rows"]]==
+                [(r["index"],r["top"],len(r["failures"])) for r in y["rows"]],
+            "Cycle-rank reconstruction including the sixteen exceptional flats")
+    return [b/"cycle_ranks.py",b/"cycle_ranks_1.json",REV/"2026-12-13-cycle-fields.py",
+            REV/"2026-12-13-cycle-r1.md",REV/"2026-12-13-cycle-r1.json"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5102,6 +5115,7 @@ def assessment():
     evidence += verify_separation_and_rigidity()
     evidence += verify_mixed_zigzags()
     evidence += verify_coplanar_initial()
+    evidence += verify_cycle_r1()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

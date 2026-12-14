@@ -115,6 +115,19 @@ distinct classes has degree divisible by $3^s$, by the product
 of the stabilizer indices. Intersections and multiplicities here
 refer only to triples which work over the rationals.
 
+## Reading the first currents with the bare period supplied
+
+With the bare period also known the [cycle test](cycle_ranks.py)
+classifies all edge subsets over any characteristic-zero field.
+Among [8,643 rank-three subspaces](cycle_ranks_1.json) just
+sixteen fail, all at graphs 62, 74 and 145. The
+[independent computation](../../../../notes/reviews/2026-12-13-cycle-r1.md)
+gives a deletion criterion for the whole exceptional set.
+
+~~~sh
+python3 -B cycle_ranks.py 1 | cmp - cycle_ranks_1.json
+~~~
+
 ## Replay
 
 Use the [wheel dependencies](wheels.md#replay). The integration
