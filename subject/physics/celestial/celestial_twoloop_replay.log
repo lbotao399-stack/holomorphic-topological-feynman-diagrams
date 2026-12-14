@@ -1,0 +1,93 @@
+celestial_twoloop.py  REPO=/Users/libotao/claude_work/holomorphic-topological-feynman-diagrams
+[K] kernel engines
+  m=1  K_htk = -(P1*Q2 - P2*Q1)/2   I^S1 = det(P,Q)^1/2  True
+  m=2  K_htk = -(P1*Q2 - P2*Q1)**2/24   I^S1 = det(P,Q)^2/24  True
+  m=3  K_htk = (P1*Q2 - P2*Q1)**3/864   I^S1 = det(P,Q)^3/864  True
+  kernel_exact (SP reduction) vs fan_current_moment (ordered simplex), 398 evaluations: (398, 0)
+  m=2 oracle: P=(1, 2) Q=(3, -1) ins={} exact=-49/24=-2.04166666667 numeric=-2.04166600332 err=5.1e-06  True
+  m=2 oracle: P=(1, 2) Q=(3, -1) ins={(3, 0): 1, (4, 1): 1} exact=833/2160=0.385648148148 numeric=0.385648096071 err=1.6e-06  True
+[1L] one loop, m=1
+  f^(1)_{(0,1),(1,0)}(0,0) = -F_1 = 1/2 /(16 pi^2) = 1/(32 pi^2) [Fernandez alpha, 2412 fn 24]: True
+  vs 2412 (78) [coefficients.one], output level <= 6: 3696 coefficients (3696, 0)
+  vs 2412 (74)+(65) closed form (t=(1,0),(0,1)): 420 (420, 0)
+  vs Fernandez (C.10) fixed-endpoint chain, 16*sum(gauge_box), level <= 4: 840 (840, 0)
+[2L] two loops, m=2, output level <= 5
+  11583 coefficients (8735 nonzero): (11583, 0)
+  lowest level, J~[r](z)J[t](0) ⊃ (ħ^2/z) f K^{d1d2d3}_ab :J~[0]J~[0]J~[0]:, units (16 pi^2)^-2:
+    f^(2)_{(2, 0),(0, 2)}(0,0,0) = -1/6   [2412 recursion: -1/6]
+    f^(2)_{(1, 1),(1, 1)}(0,0,0) = 1/12   [2412 recursion: 1/12]
+    f^(2)_{(0, 2),(2, 0)}(0,0,0) = -1/6   [2412 recursion: -1/6]
+  first output-mode level (sum k = (1,0)), all spoke positions:
+    k=((1, 0), (0, 0), (0, 0)): f_{(0, 2),(3, 0)}=-1/12, f_{(1, 1),(2, 1)}=1/36, f_{(1, 2),(2, 0)}=-1/12, f_{(2, 0),(1, 2)}=-1/36, f_{(2, 1),(1, 1)}=1/12, f_{(3, 0),(0, 2)}=-1/4
+    k=((0, 0), (1, 0), (0, 0)): f_{(0, 2),(3, 0)}=-1/6, f_{(1, 1),(2, 1)}=1/18, f_{(1, 2),(2, 0)}=-1/18, f_{(2, 0),(1, 2)}=-1/18, f_{(2, 1),(1, 1)}=1/18, f_{(3, 0),(0, 2)}=-1/6
+    k=((0, 0), (0, 0), (1, 0)): f_{(0, 2),(3, 0)}=-1/4, f_{(1, 1),(2, 1)}=1/12, f_{(1, 2),(2, 0)}=-1/36, f_{(2, 0),(1, 2)}=-1/12, f_{(2, 1),(1, 1)}=1/36, f_{(3, 0),(0, 2)}=-1/12
+  min(|r|,|t|)<2 => f^(2)=0 (diagram: det(P,Q)^2 | I^S1_2; 2412): True
+[AS] ħ^2 associativity recursion (2412 (52)/(80)) evaluated on diagram values, level <= 4
+  uniform per-loop sign (I^S1): 8490 recursion instances, 0 nonzero residuals
+  [NC1] K_htk sign pattern: 8490 recursion instances, 6300 nonzero residuals
+[NC] negative controls
+  [NC2] spokes read in reverse order: 740 of 1485 coefficients differ from 2412; with (r,t) swapped (2412 reversal symmetry, (-1)^m=+1): all agree True
+  [NC3] external modes dual to v^r/r! instead of v^r: 236 of 405 coefficients wrong
+  [NC4] |r|=|t|=1 (J[1,0]J[0,1] class) at ħ^2: all zero True
+[3L] three loops, m=3, output level <= 3 (no new constant)
+  4576 coefficients (4576, 0); f^(3)_{(3,0),(0,3)}(0,0,0,0) = -1/24 (16 pi^2)^-3 = -1/(4!(16pi^2)^3)
+  k=0: f^(m)_{(m-j,j),(j,m-j)} = (-1)^{j+1} j!(m-j)!/((m!)^2(m+1)) (16 pi^2)^-m; vs 2412 recursion m<=6, vs diagram m<=3: True
+[G] graphs at order ħ^m, J~[r] J[t] -> :J~[k_0]...J~[k_m]:
+  m=1: 4 graphs: bulk cycle length 1, admissible False x2, double-spoke x1, fan x1
+    V0{B_ext,A->V1,c} V1{B<-V0,spoke,spoke}                    double-spoke
+    V0{B_ext,A->V1,spoke} V1{B<-V0,c,spoke}                    fan
+  m=2: 13 graphs: bulk cycle length 1, admissible False x7, bulk cycle length 2, admissible False x2, double-spoke x3, fan x1
+    V0{B_ext,A->V1,A->V2} V1{B<-V0,spoke,spoke} V2{B<-V0,c,spoke} double-spoke
+    V0{B_ext,A->V2,c} V1{B<-V2,spoke,spoke} V2{B<-V0,A->V1,spoke} double-spoke
+    V0{B_ext,A->V2,spoke} V1{B<-V2,spoke,spoke} V2{B<-V0,A->V1,c} double-spoke
+    V0{B_ext,A->V2,spoke} V1{B<-V2,c,spoke} V2{B<-V0,A->V1,spoke} fan
+  m=3: 40 graphs: bulk cycle length 1, admissible False x20, bulk cycle length 2, admissible False x9, bulk cycle length 3, admissible False x2, double-spoke x8, fan x1
+  leg count, n_B (B AA) + n_eta (axion eta AA) + j (matter psi~ A psi):
+    A legs 2n_B+2n_eta+j = (n_B-1) + (m+1) + 1  =>  n_B = m+1-2n_eta-j >= 1,  n_eta even, j=0 or j>=4 (matter cycle of length j admissible, D=3)
+    m=2: (n_eta, j) allowed [(0, 0)]; B-tree connected to the eta/matter block (n_B >= 2) [(0, 0)]
+    m=3: (n_eta, j) allowed [(0, 0)]; B-tree connected to the eta/matter block (n_B >= 2) [(0, 0)]
+    m=4: (n_eta, j) allowed [(0, 0), (0, 4), (2, 0)]; B-tree connected to the eta/matter block (n_B >= 2) [(0, 0)]
+    m=5: (n_eta, j) allowed [(0, 0), (0, 4), (0, 5), (2, 0)]; B-tree connected to the eta/matter block (n_B >= 2) [(0, 0), (0, 4), (2, 0)]
+[PS] posspace.fiber_exact, (H,T)=(3,0), defect C={v^1=v^2=0}; directions (z, v^1, v^2)
+  m=1 double-spoke [True, True]
+  m=1 fan          [(True, True, True, 'detBz=-1', 's_ext=-1'), (True, True, True, 'detBz=-1', 's_ext=-1')]
+  m=2 double-spoke [True, True]
+  m=2 double-spoke [True, True]
+  m=2 double-spoke [True, True]
+  m=2 fan          [(True, True, True, 'detBz=-1', 's_ext=+1'), (True, True, True, 'detBz=-1', 's_ext=+1')]
+  m=3 double-spoke [True, True]
+  m=3 double-spoke [True, True]
+  m=3 double-spoke [True, True]
+  m=3 double-spoke [True, True]
+  m=3 double-spoke [True, True]
+  m=3 double-spoke [True, True]
+  m=3 double-spoke [True, True]
+  m=3 double-spoke [True, True]
+  m=3 fan          [(True, True, True, 'detBz=+1', 's_ext=-1'), (True, True, True, 'detBz=+1', 's_ext=-1')]
+  fan chain (direction-major fiber orientation): D_pos^(3,0)(defect fan) = det B_z D_pos^(2,0)(fan_m) = det B_z s_ext D_htk,  |det B_z| = 1, s_ext = (-1)^m
+checks:
+  K exact = (-1)^{m(m+1)/2} det^m/((m!)^3(m+1))           pass 3 fail 0
+  kernel_exact == fan_current_moment                      pass 398 fail 0
+  kernel_numeric (lattice oracle) within error            pass 2 fail 0
+  seed f(0,1)(1,0)(0,0) = 1/2                             pass 1 fail 0
+  1L diagram == 2412 (78)                                 pass 3696 fail 0
+  1L diagram == Fernandez fixed-endpoint residue          pass 840 fail 0
+  1L diagram == 2412 (74)+(65)                            pass 420 fail 0
+  2L diagram == 2412 (80) both step orders                pass 11583 fail 0
+  2L zero when min(|r|,|t|) < 2                           pass 1 fail 0
+  AS residual zero, uniform sign                          pass 1 fail 0
+  NC1 residual nonzero, K sign                            pass 1 fail 0
+  NC2 reversed spokes differ                              pass 1 fail 0
+  2412 reversal symmetry on diagram values                pass 1 fail 0
+  NC3 without r!t! fails                                  pass 1 fail 0
+  NC4 J[1,0]J[0,1] ħ^2 = 0                                pass 1 fail 0
+  3L diagram == 2412 (80)                                 pass 4576 fail 0
+  k=0 closed form (-1)^{j+1} j!(m-j)!/((m!)^2(m+1)), m<=6 vs 2412, m<=3 vs diagram pass 1 fail 0
+  unique fan per order                                    pass 3 fail 0
+  m=2 pure B AA (axion/matter absent)                     pass 1 fail 0
+  PS double-spoke fiber form = 0                          pass 24 fail 0
+  PS defect fan (3,0) = det B_z x transverse (2,0), det B_z = +-1, U_z = 1 pass 6 fail 0
+  PS split defect points = merged root (htk.fan)          pass 6 fail 0
+  PS D_pos(fan) = s_ext D_htk (pointwise.py rule)         pass 6 fail 0
+RESULT PASS  (21573 checks, 0 failures)  wall 14.4 s
+GUARD: exit 0, peak rss 187 MB, wall 15.2 s

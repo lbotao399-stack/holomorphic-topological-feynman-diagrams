@@ -1,0 +1,54 @@
+% Celestial chiral algebra of SDYM on twistor space: two-loop J~J OPE coefficient from the defect fan.
+% Replay: subject/physics/celestial/celestial_twoloop.py (.log).  Notes: subject/physics/celestial/CELESTIAL.md.
+
+\begin{definition}[Defect OPE data on $\mathbb{PT}$]\label{def:celope}
+$\mathbb C^3\ni(z,v^1,v^2)$, $(H,T)=(3,0)$, $C=\{v=0\}$; vertex $\mathcal B\mathcal A\mathcal A$; $J_a[t]\leftrightarrow\tfrac1{t!}\partial_v^t\mathcal A^a|_C$, $\tilde J_a[t]\leftrightarrow\tfrac1{t!}\partial_v^t\mathcal B^a|_C$ \textup{[\href{https://arxiv.org/abs/2412.17168}{arXiv:2412.17168} (50)]}:
+\begin{equation}\label{eq:celope}
+\begin{gathered}
+\tilde J_a[r](z)J_b[t](0)\supset\frac{\hbar^m}{z}f^{(m)}_{(r,t)}(k_0,\dots,k_m)\,K^{d_0\cdots d_m}_{ab}{:}\tilde J_{d_0}[k_0]\cdots\tilde J_{d_m}[k_m]{:},\qquad \textstyle\sum_ik_i=r+t-(m,m),\\
+K^{d_0\cdots d_m}_{ab}=-f^{d_0}{}_{ae_1}K^{e_1e_2}f^{d_1}{}_{e_2e_3}\cdots f^{d_m}{}_{e_{2m}b} .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Graphs at $\hbar^m$, $m\le3$]\label{prop:celgraphs}
+$n_B$ vertices $\mathcal B\mathcal A\mathcal A$, $n_\eta$ axion vertices $\eta\mathcal A\mathcal A$, $j$ matter vertices $\tilde\psi\mathcal A\psi$; $\Gamma_m$: spine $V_0-\cdots-V_m$, spokes $(V_i,y_i)$, $y_i\in C$:
+\begin{equation}\label{eq:celgraphs}
+\rbox{n_B=m+1-2n_\eta-j,\qquad m\le3:\ (n_\eta,j)=(0,0),\qquad \text{graphs}\ne0\ \text{at}\ \hbar^m:\ \{\Gamma_m\}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Legs} Spokes on $\mathcal A$ legs, $\mathcal B_{\rm ext}$ on a $\mathcal B$ leg, $c$ on an $\mathcal A$ leg: $2n_B+2n_\eta+j=(n_B-1)+(m+1)+1$.
+\step{2}{Admissibility} \eqref{eq:admissible}, $D=3$: $2|I_S|\le3|V_S|-4$; cycle of length $L$: $L\ge4$; $j\in\{0\}\cup[4,\infty)$, $n_\eta\in2\mathbb Z$; $m=2$: $13$ typed graphs, $9$ with a bulk cycle of length $\le2$.
+\step{3}{Double spoke} Spokes $e,e'$ from $V$, relative cycle $r=e-e'$, $X^a_e=X^a_{e'}=v^a_V$:
+\begin{equation*}
+t_ey^a_e=t_{e'}y^a_{e'}=\phi^a_V\ \Rightarrow\ \psi^a_r=\phi^a_V\,\omega,\quad\omega=d\log\frac{t_e}{t_{e'}}\ \Rightarrow\ \psi^1_r\wedge\psi^2_r=\phi^1_V\phi^2_V\,\omega\wedge\omega=0 .
+\end{equation*}
+\step{4}{Fan} Rooted binary trees at $V_0$ without double spoke: one childless vertex, carrying $c$ $\Rightarrow$ chain $=\Gamma_m$. \qedhere
+\end{proof}
+\origin{check: typed enumeration $m=1,2,3$: $4,13,40$ graphs, one fan each; \texttt{posspace.fiber\_exact} at rational $t$, double spoke $=0$ in $24/24$: \Repo{subject/physics/celestial/celestial_twoloop.py} ([G], [PS]).}
+
+\begin{calculation}[Two-loop $\tilde JJ$ coefficient: the defect fan $\Gamma_2$]\label{calc:celtwoloop}
+$\lambda_0=P$, $\lambda_m=Q$, $\det(P,Q)=P_1Q_2-P_2Q_1$, $I^{\rm S1}=(-1)^{\frac{m(m+1)}2}\mathcal K$, $\kappa=1/(16\pi^2)$:
+\begin{equation}\label{eq:celfan}
+\rbox{f^{(m)}_{(r,t)}(k)=-\kappa^m\,r!\,t!\,[P^rQ^t]\;I^{\rm S1}_{{\rm fan}_m}\Big(P,Q;\ \prod_{i=0}^m\frac{y_{s_i}^{k_i}}{k_i!}\Big)}
+\end{equation}
+\end{calculation}
+\begin{proof}
+\step{1}{Graph} $\Gamma_m$, $N=2m+1$; $|V^z_b|=2m+1$ ($y_0$ fixed), $|V^{v^a}_b|=m+1$; $m_z=0$, $m_{v^1}=m_{v^2}=m$, $\sum_am_a=N-1$.
+\step{2}{Rules} $v^r=r![P^r]e^{P\cdot v}$ at $V_0$, $v^t=t![Q^t]e^{Q\cdot v}$ at $V_m$, $\tilde J[k_i]\to y_{s_i}^{k_i}/k_i!$; colour $f^{d_0}{}_{ae_1}K^{e_1e_2}\cdots f^{d_m}{}_{e_{2m}b}=-K^{d_0\cdots d_m}_{ab}$.
+\step{3}{Integral} Theorem~\ref{thm:fixed} (direction-major fiber orientation), longitudinal tree, $y_i\to$ one root in $v$:
+\begin{equation*}
+D^{(3,0)}_{\Gamma_m}=\det B_z\,U_z^{-1}\,D^{(2,0)}_{{\rm fan}_m}=\det B_z\,\varsigma^{\rm ext}D_{\rm htk},\qquad U_z=1,\quad|\det B_z|=1,\quad\varsigma^{\rm ext}=(-1)^m;
+\end{equation*}
+Axiom~\ref{ax:origin}: $c_{2,0}^n\,I^{\rm S1}$, uniform in $n$; $\kappa$ from $m=1$: $f^{(1)}_{(0,1),(1,0)}(0,0)=\kappa/2=1/(32\pi^2)$.
+\step{4}{Value} $I^{\rm S1}_{{\rm fan}_m}(P,Q;1)=\det(P,Q)^m/((m!)^3(m+1))$, $\det(P,Q)^m=\sum_j\binom mj(-1)^j(P_1Q_2)^{m-j}(P_2Q_1)^j$:
+\begin{equation}\label{eq:celvalue}
+\rbox{\begin{gathered}f^{(m)}_{(m-j,j),(j,m-j)}(0)=\frac{(-1)^{j+1}j!\,(m-j)!}{(m!)^2(m+1)(16\pi^2)^m},\\
+f^{(2)}_{(2,0),(0,2)}=f^{(2)}_{(0,2),(2,0)}=-\frac1{1536\pi^4},\qquad f^{(2)}_{(1,1),(1,1)}=\frac1{3072\pi^4}\end{gathered}}
+\end{equation}
+\step{5}{Comparison} \href{https://arxiv.org/abs/2412.17168}{arXiv:2412.17168} (80), both step orders: $m=2$, $|k|\le5$: $11583/11583$; $m=3$, $|k|\le3$: $4576/4576$; agreement.
+\step{6}{Control} $(-1)^{\frac{m(m+1)}2}$ of $\mathcal K$ in place of $I^{\rm S1}$ at $m=2$: $\hbar^2$ recursion residual $\ne0$ in $6300/8490$. \qedhere
+\end{proof}
+\origin{check: $m=1$ vs Fernández (C.10) $840/840$, vs (74),(65) $420/420$, vs (78) $3696/3696$; \texttt{kernel\_exact} $=$ \texttt{fan\_current\_moment} $398/398$.}
+\origin{check: $(3,0)$ defect fan $=\det B_z\times(2,0)$ fan, $6/6$: \Repo{subject/physics/celestial/celestial_twoloop.py} ([K], [1L], [2L], [AS], [PS]).}
