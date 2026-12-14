@@ -5983,6 +5983,32 @@ def verify_first_scalar():
     return [p/(n+e) for p,n in ((a,"first_scalar"),(b,"representative")) for e in (".md",".py",".json")]
 
 
+def verify_three_end_squares():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    v="2026-12-13-z5-"
+    a=read(b/"z5_end_square.json")
+    s=read(b/"inert.json")
+    r=read(REV/(v+"end.json"))
+    z=read(REV/(v+"inert.json"))
+    ids=[156,157,149]
+    require([u["index"] for u in a["cases"]]==[t["index"] for t in r]==ids
+            and [t["real"] for t in a["cases"]]==[t["rank"]["real"] for t in r]==[4,4,2]
+            and [u["integral"]["scalar_terms"] for u in a["records"]]==[147081,230405,359946]
+            and len(set(a["sign_primes"]))==10 and all(t["degree"]==10 for t in a["cases"]),
+            "Three distinct degree-ten orbits and their quadratic witnesses")
+    for i,n,p,t in zip(ids,(900701,1690524,2138396),(32,32,30),r,strict=True):
+        q=read(b/f"current_{i}.json")
+        require(q["index"]==i and len(q["currents"])==16
+                and sum(h["scalar_terms"] for h in q["integrals"])==n and q["checks"]["signs"].count(1)==p
+                and t["first"]["chart"]["solves"]==10400 and t["square"]["chart"]["solves"]==31850,
+                "Direct square and first tensor "+str(i))
+    require(len(s["weights"])==8 and all(len(row)==16 for row in s["weights"])
+            and {d["index"] for d in s["graphs"]}=={d["index"] for d in z}=={76,90,95,96,127,144,149,156,157},
+            "One mixing matrix on all nine orbits")
+    return [b/f"current_{i}.json" for i in ids]+[b/"z5_end.md",b/"z5_end_square.py",b/"z5_end_square.json"]+[
+       p/(n+e) for p,n in ((b,"inert"),(REV,v+"end"),(REV,v+"inert")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6257,6 +6283,7 @@ def assessment():
     evidence += verify_chain_radial()
     evidence += verify_sphere6()
     evidence += verify_first_scalar()
+    evidence += verify_three_end_squares()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(47,128), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
