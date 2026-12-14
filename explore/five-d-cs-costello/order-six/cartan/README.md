@@ -338,3 +338,10 @@ flows jointly using voltage reciprocity and four constraints. The
 [independent lattice counts and dual certificates](../../../../notes/reviews/2026-12-13-bipolar.md)
 give strict enclosures for the quadratic and quartic coefficients.
 Both still contain zero.
+
+[Removing triangles on either side of the cut](star.md) replaces 694
+six-loop summands by elementary weights on 62 five-loop graphs.
+After grouping there are 1,292 sufficient scalar integrals across
+the two loop orders. The [independent calculation](../../../../notes/reviews/2026-12-13-cartan-star.md)
+checks all signs and both minimizing shifts for these grouped matrices.
+The three coefficients still require integration.

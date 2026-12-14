@@ -3255,6 +3255,25 @@ def verify_dipole_coupling():
             for e in (".md",".py",".json")]
 
 
+def verify_cartan_star():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    s,t=read(b/"star.json"),read(REV/"2026-12-13-cartan-star.json")
+    require(s["outputs_sha256"]==t["rows_sha256"] and s["outer_factor"]==t["dual_factor"]=="512/45045" and
+            t["checks"]==sum(t["signs"].values())==694 and sum(s["sizes"].values())==62 and
+            s["ungrouped"]["total"]==2366 and s["floors_10_14"]==[-87699798151,-39798353223,-11380312933],
+            "Both triangles in the trivalent reduction")
+    for n,cost in (("five",125),("six",1167)):
+        require(s[n+"_loop"]["histogram"]==t[n] and
+                sum(int(k)*v for k,v in t[n].items())==s[n+"_loop"]["total"]==cost,
+                "Exact grouped ranks")
+    z=t["grouped"]
+    require(z["sextic"]==s["grouped_proof"]["sextic"]==17 and
+            s["grouped_proof"]["saving"]==z["max_saved"]==47 and
+            z["forced"]==135 and len(z["solutions"])==2, "Sharp cost under grouped shifts")
+    return [a/(name+e) for a,name in ((b,"star"),(REV,"2026-12-13-cartan-star"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3374,6 +3393,7 @@ def assessment():
     evidence += verify_current358()
     evidence += verify_dipole_and_bipolar()
     evidence += verify_dipole_coupling()
+    evidence += verify_cartan_star()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
