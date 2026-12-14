@@ -7,6 +7,8 @@ $\alpha$ average the choices of singled-out axis $a$ using
 weights $\alpha_a/|\alpha|$, omitting axes of weight zero.
 This completely symmetrizes the tangent indices. The linear
 term, triangularity and all the cost estimates are unchanged.
+The [secondary bracket calculation](regular-action.md) uses this
+bound to compare arbitrary pairs of inputs with the diagonal theory.
 
 For **every** $N\ge2$, both full and traceless matrices, the
 least uniform nonnegative exponent taking the weight-$W$

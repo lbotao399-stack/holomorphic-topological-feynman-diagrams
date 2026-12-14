@@ -4917,6 +4917,16 @@ def verify_root_chains():
     return [b/("rooted_chains"+e) for e in (".py",".md",".json")]
 
 
+def verify_regular_action():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    a=read(b/"regular-action.json")
+    require(a["color"]==dict(exchange_entries=1056,metric_entries=568,noncommuting=171,trace_tests=192)
+            and a["momentum"]==dict(edge_terms=44,exterior_primitives=8,nonzero_output_terms=200,swapped_terms=44)
+            and a["potential_identities"]==1800 and a["ranks"]==list(range(2,10)),
+            "Secondary bracket with two general inputs, momentum, potential and metric controls")
+    return [b/("regular-action"+e) for e in (".py",".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5130,6 +5140,7 @@ def assessment():
     evidence += verify_coplanar_initial()
     evidence += verify_cycle_r1()
     evidence += verify_root_chains()
+    evidence += verify_regular_action()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
