@@ -2092,6 +2092,30 @@ def verify_half_plane_cuts():
             "angles.json")]+[REV/"2026-12-13-articulation.md"]
 
 
+def verify_prism_words():
+    base=ROOT/"explore/five-d-cs-costello/order-six/aligned-currents"
+    a=read(base/"word.json")
+    b=read(base/"sharp.json")
+    c=read(base/"local.json")
+    d=read(REV/"2026-12-13-aligned-currents.json")
+    require(c["diagonals"]==d["support"]["diagonals"] and c["powers_before_moments"]==
+            d["support"]["powers"]==1499 and sum(c["diagonals"].values())==3142
+            and d["cotrees"]["hits"]=={"-1":32,"0":32,"1":10,"2":1}, "Raw prism words")
+    require(d["first"]==114 and d["shifted"]["by_dimension"]=={"15":3357,"19":1,"25":2}
+            and d["shifted"]["stats"]["summands"]==663033 and a["periods"]==405+3357
+            and min(d["shifted"]["subset_minima"].values())>0, "Shifted angular integrals")
+    for g in ("383","384","385"):
+        rows=a["graphs"][g]
+        require(len(rows["edges"])==19 and len(rows["first"])==2 and
+                all(len(row)==19 and all(len(v)==3 for v in row) for row in rows["first"])
+                and all(b[g][i]["first_rank"]==(2 if g=="385" else 3) for i in ("0","1"))
+                and all(Fraction(b[g][i]["determinant"]) for i in ("0","1","both")),
+                "Original prism edges and sharpness")
+    return [base/f for f in ("README.md","scalar.py","word.py","word.json","local.py",
+            "local.json","sharp.py","sharp.json","derivative.py","derivative.json")]+[
+            REV/("2026-12-13-aligned-currents"+ext) for ext in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2157,8 +2181,9 @@ def assessment():
     evidence += verify_half_plane_five()
     evidence += verify_handle()
     evidence += verify_half_plane_cuts()
+    evidence += verify_prism_words()
     increments = {"B1": Fraction(1,4), "A1": Fraction(11,32), "A2": Fraction(3,4),
-                  "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(11,32),
+                  "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(3,8),
                   "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(15,64), "D3": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment

@@ -6,24 +6,24 @@
 
 I get the coefficient
 $$
- \\frac{\\mathrm i g^2\\tau^3(N^2+6)}{48(32\\pi^2)^2}
+ \frac{\mathrm i g^2\tau^3(N^2+6)}{48(32\pi^2)^2}
 $$
-multiplying the displayed $C_{DEF} (\\gamma^I)^F$ and the contracted
+multiplying the displayed $C_{DEF} (\gamma^I)^F$ and the contracted
 two ghost Hessians. The derivation below keeps the prescribed charged
 seam and reconstructs the color sum by two matrix identities. It does
 not require a two-loop kernel.
 
 ## Local prescription
 
-Use $L=64\\pi^2$, $q=2\\pi\\mathrm i$ and $\\tau=1/2$ as in the
-construction. For a displaced $\\gamma_A^i$ and $\\beta_i^B$, raising the
+Use $L=64\pi^2$, $q=2\pi\mathrm i$ and $\tau=1/2$ as in the
+construction. For a displaced $\gamma_A^i$ and $\beta_i^B$, raising the
 Hessian gives the two transpose matrix units with weight $1/2$.
 The full normal trace is negative, since changing the normal
 degree from one to two reverses both the supertrace sign and
-the entry of the seam. With $[t_A,t_B]=\\mathrm i C_{ABR}t_R$,
+the entry of the seam. With $[t_A,t_B]=\mathrm i C_{ABR}t_R$,
 the matrix element of
-$\\operatorname{ad}_{t_D}\\operatorname{ad}_{t_E}$ between these
-slots is $C_{ARD}C_{BRE}$. The two $\\mathrm i g$ factors give
+$\operatorname{ad}_{t_D}\operatorname{ad}_{t_E}$ between these
+slots is $C_{ARD}C_{BRE}$. The two $\mathrm i g$ factors give
 $-g^2$. Moving the odd first ghost past the second tangent
 differential, converting derivatives and dividing by $2dz_1dz_2$
 gives $-1/8$. With the negative marked trace and $1/q^2$, this
@@ -49,13 +49,13 @@ symmetry each $t_i/T$ has mean $1/3$. The two derivative weights
 are $2/3$ and $1/3$ even with the color matrices in fixed order.
 
 The odd translation acting on the other input
-$\\gamma_B^i\\beta_i^A$ produces $-\\beta_i^A\\beta_j^B$ for
+$\gamma_B^i\beta_i^A$ produces $-\beta_i^A\beta_j^B$ for
 $(i,j,k)$ cyclic. Its anticommutation with the annulus
 operation therefore removes this minus. Translating the two
-ghost jets replaces either by the derivative of $\\gamma^k/(\\mathrm i g)$,
+ghost jets replaces either by the derivative of $\gamma^k/(\mathrm i g)$,
 with the opposite sign for the second. Reordering the dotted
 indices of the first term leaves the symmetric color sum with
-coefficient $\\mathrm i g/L$.
+coefficient $\mathrm i g/L$.
 
 ## Direct matrix contraction
 
@@ -70,18 +70,18 @@ fermions. Acting on the latter yields a third first ghost jet,
 and acting on a ghost and a fermion is excluded by exterior degree.
 Cyclically choosing the first two fermions has positive sign.
 The second odd operation crosses the first ghost, giving a minus.
-For a Hessian at the nearer end the sign from $\\epsilon^{-+}$
+For a Hessian at the nearer end the sign from $\epsilon^{-+}$
 cancels the sign from commuting the Hessian past the next ghost.
 The farther placement has neither of these two signs.
 
 In this section use matrix commutators. For each matrix unit
 $R=e_{ij}$ put $R^*=e_{ji}$, and use an independent pair $S,S^*$.
 The identity direction can be freely included inside the commutators.
-This leaves a common $\\tau^2$ outside the sum. For fixed matrices
+This leaves a common $\tau^2$ outside the sum. For fixed matrices
 $D,E,G$, let $T(D,E,G)$ be the sum over $R,S$ and all six orders
 of the product
 $$
- [R,D],\\quad [R^*,[S,E]],\\quad [S^*,G].
+ [R,D],\quad [R^*,[S,E]],\quad [S^*,G].
 $$
 Two orders come from the symmetric first contraction and three
 from the cyclic choice. Throughout we may discard scalar multiples
@@ -89,51 +89,51 @@ of the identity after completing a product, because $F$ is
 traceless.
 
 Put $U=[S,E]$ and $W=[S^*,G]$. Write
-$\\{A,B\\}=AB+BA$. The two identities used repeatedly are
+$\{A,B\}=AB+BA$. The two identities used repeatedly are
 $$
- \\sum_R R A R^*=\\operatorname{Tr}(A)1,
- \\qquad
- \\sum_R \\operatorname{Tr}(RA)R^*=A.
+ \sum_R R A R^*=\operatorname{Tr}(A)1,
+ \qquad
+ \sum_R \operatorname{Tr}(RA)R^*=A.
 $$
 For the four orders in which the first two commutators are
 adjacent, summing $R$ gives
-$-N\\{\\{D,U\\},W\\}-4\\operatorname{Tr}(DU)W$.
+$-N\{\{D,U\},W\}-4\operatorname{Tr}(DU)W$.
 The two other orders give
-$2\\operatorname{Tr}(DW)U+2\\operatorname{Tr}(WU)D$
+$2\operatorname{Tr}(DW)U+2\operatorname{Tr}(WU)D$
 modulo scalar matrices. Now
 $$
- \\begin{aligned}
- \\sum_S UW &=-NEG-\\operatorname{Tr}(EG)1,\\\\
- \\sum_S UDW &=
- \\operatorname{Tr}(ED)G+\\operatorname{Tr}(DG)E
- -\\operatorname{Tr}(EDG)1,\\\\
- \\sum_S\\operatorname{Tr}(DU)W &=[[E,D],G].
- \\end{aligned}
+ \begin{aligned}
+ \sum_S UW &=-NEG-\operatorname{Tr}(EG)1,\\
+ \sum_S UDW &=
+ \operatorname{Tr}(ED)G+\operatorname{Tr}(DG)E
+ -\operatorname{Tr}(EDG)1,\\
+ \sum_S\operatorname{Tr}(DU)W &=[[E,D],G].
+ \end{aligned}
 $$
 Exchanging $E,G$ gives the other ordered products. Hence
 $$
- \\begin{aligned}
- T(D,E,G)={}&N^2(DEG+GED)\\\\
- &-2N\\big(\\operatorname{Tr}(EG)D+
- \\operatorname{Tr}(DG)E+\\operatorname{Tr}(DE)G\\big)\\\\
+ \begin{aligned}
+ T(D,E,G)={}&N^2(DEG+GED)\\
+ &-2N\big(\operatorname{Tr}(EG)D+
+ \operatorname{Tr}(DG)E+\operatorname{Tr}(DE)G\big)\\
  &+4[[D,E],G]+2[[G,D],E]
- \\pmod{\\mathbb C1}.
- \\end{aligned}
+ \pmod{\mathbb C1}.
+ \end{aligned}
 $$
 The term linear in $N$ is completely symmetric. Jacobi now gives
 $$
- \\begin{aligned}
- T(X,Z,Y)-T(Y,Z,X)&=0,\\\\
+ \begin{aligned}
+ T(X,Z,Y)-T(Y,Z,X)&=0,\\
  T(X,Y,Z)-T(Y,X,Z)&=(N^2+6)[[X,Y],Z].
- \\end{aligned}
+ \end{aligned}
 $$
 Thus the nearer placement drops out **after the trace contraction**.
 The farther one carries $1/3$. Restoring the sign gives
 $$
  [p_+^X p_+^Y u_{--}^Z]D_1^2 O
- =-\\frac{\\mathrm i g^3\\tau^2}{3L^2}(N^2+6)
- \\operatorname{Tr}(F[[X,Y],Z]),
- \\qquad O=\\operatorname{Tr}(\\beta_1\\beta_2\\beta_3\\gamma^I).
+ =-\frac{\mathrm i g^3\tau^2}{3L^2}(N^2+6)
+ \operatorname{Tr}(F[[X,Y],Z]),
+ \qquad O=\operatorname{Tr}(\beta_1\beta_2\beta_3\gamma^I).
 $$
 In the matrix calculation a closed additional index cycle supplies
 one $N$. Two splits leave two such cycles. A split followed by a
@@ -169,30 +169,30 @@ higher components of the jets. Polarizing an equal incoming
 color therefore detects every coefficient under these restrictions.
 
 For this polarization take the invariant metric bracket (matrix
-commutator divided by $\\mathrm i$) and $M=[a,-]$ for incoming
+commutator divided by $\mathrm i$) and $M=[a,-]$ for incoming
 color $a$. Skewness and the derivation rule give the nearer tensor
-$\\langle Z,M[MX,MY]\\rangle$ and the farther tensor
-$\\langle Z,M^3[X,Y]-2M[MX,MY]\\rangle$ before tracing the source.
-The weights leave $\\langle Z,M^3[X,Y]\\rangle/3$.
+$\langle Z,M[MX,MY]\rangle$ and the farther tensor
+$\langle Z,M^3[X,Y]-2M[MX,MY]\rangle$ before tracing the source.
+The weights leave $\langle Z,M^3[X,Y]\rangle/3$.
 The three cyclic choices and two symmetric terms give the overall
-$-2\\mathrm i g^3/L^2$. In the classical variation either Hessian
+$-2\mathrm i g^3/L^2$. In the classical variation either Hessian
 in the skew pair supplies $-2g[X,Y]$. The second variation has
 the sign of both an odd interchange and a skew tensor reversal.
 The two contributions thus give the same sign. Dividing by
 $-4g$ after moving the annular term to the other side gives
-$-\\mathrm i g^2/(2L^2)$ for the equal-input primitive.
-All colors are spanned by brackets for $\\mathfrak{sl}_N$,
+$-\mathrm i g^2/(2L^2)$ for the equal-input primitive.
+All colors are spanned by brackets for $\mathfrak{sl}_N$,
 so a homogeneous solution on this tensor must vanish.
 
 In matrix variables the primitive on the traced source is
 $$
- \\frac{g^2\\tau^2(N^2+6)}{6L^2}
- \\operatorname{Tr}(F u_{ab}u^{ab}).
+ \frac{g^2\tau^2(N^2+6)}{6L^2}
+ \operatorname{Tr}(F u_{ab}u^{ab}).
 $$
-Varying it gives $2\\mathrm i g$ times its scalar coefficient
-on $\\operatorname{Tr}(F[[X,Y],Z])$. Since the Hessian components
+Varying it gives $2\mathrm i g$ times its scalar coefficient
+on $\operatorname{Tr}(F[[X,Y],Z])$. Since the Hessian components
 anticommute, the color conversion uses
-$\\operatorname{Tr}(F[t_D,t_E])/2=\\mathrm i\\tau C_{DEF}/2$
+$\operatorname{Tr}(F[t_D,t_E])/2=\mathrm i\tau C_{DEF}/2$
 for $F=t_F$. This gives the coefficient at the top of this note.
 
 The proof fixes the connected Ward contact in this normal seam and
@@ -213,7 +213,7 @@ of nonzero farther differences are 12, 252 and 1,104 with factors
 tensor is nonzero on 276 and 2,268 tested components at ranks
 three and four, respectively. The largest matrix size is four
 and all products are integer sums. Even the bound
-$6N^8\\cdot16$ for a traced contraction is below $2^{63}$.
+$6N^8\cdot16$ for a traced contraction is below $2^{63}$.
 
 ~~~sh
 python3 -B 2026-12-13-annular-handle.py | cmp - 2026-12-13-annular-handle.json

@@ -41,13 +41,13 @@ rationals and compared with the final plane input.
 
 ## Independent integration of the squared and fourth powers
 
-Let the fixed points be $0,e,\\infty$ with $|e|=1$.
+Let the fixed points be $0,e,\infty$ with $|e|=1$.
 A vacancy opposite $-m$ leaves a weight $|Y-Z|^{2m}$,
 where $m$ equals zero, one or two. Write $x,r$ for the component of
 $Y$ along $e$ and the length perpendicular to $e$. Use $y,s$
 for $Z$. For each $m$ I took the scalar values
 $$
- \\frac{((x-y)^2+(r+s)^2)^m+((x-y)^2+(r-s)^2)^m
+ \frac{((x-y)^2+(r+s)^2)^m+((x-y)^2+(r-s)^2)^m
  +28((x-y)^2+r^2+s^2)^m}{30}.
 $$
 These are the averages over the signed coordinate axes of the
@@ -57,10 +57,10 @@ shift coefficients by inverting an interpolation matrix over the
 rationals, independently of the polynomial routine in the solver.
 The monomials have degree $m$ in each of
 $$
- (x^2+r^2,(x-1)^2+r^2,1),\\qquad (y^2+s^2,(y-1)^2+s^2,1).
+ (x^2+r^2,(x-1)^2+r^2,1),\qquad (y^2+s^2,(y-1)^2+s^2,1).
 $$
-Each matrix uses the integer points $0\\le x\\le m$,
-$1\\le r\\le m+1-x$, likewise for $y,s$. Invertibility is checked
+Each matrix uses the integer points $0\le x\le m$,
+$1\le r\le m+1-x$, likewise for $y,s$. Invertibility is checked
 by the exact inverse. Each monomial decreases the three direct
 powers by the corresponding exponent vector.
 
@@ -70,7 +70,7 @@ I integrated that triangle and used the real Euler equations for
 the second point. A zero link gives two beta integrals. When no
 positive triple is available and the missing pins agree, the
 Gaussian polynomial of a rational triangle leaves the same beta
-integral. The common divisor $\\Gamma(8)$ is used once after the
+integral. The common divisor $\Gamma(8)$ is used once after the
 two answers are multiplied.
 
 ## Two real Euler calculations per graph

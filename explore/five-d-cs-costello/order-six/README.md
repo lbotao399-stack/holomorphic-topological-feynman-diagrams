@@ -15,6 +15,8 @@ The [independent volume calculation](../../../notes/reviews/2026-12-13-planar-si
 
 A [paired choice of momenta](paired/README.md) gives 9,722 labels. The [double-trace relation](paired-extra/double.md) and known constant term allow a [simultaneous subtraction](paired-extra/shift.md). Before further integrations, the [reduced list](paired-extra/smaller.jsonl) uses 8,977 modes on 3,969 graphs, including six mixed modes. Of these, 8,931 enter the quadratic rank term, 8,201 the quartic and 69 the sextic. The [graphwise rank check](../../../notes/reviews/2026-12-13-paired.md) and [second optimality proof](paired-extra/optimum.md) address this fixed family of linear combinations. Neither rules out identities between integrated periods.
 
+On the same three prisms, the [original current theorem](aligned-currents/README.md) evaluates arbitrary finite words on all 19 edges. The [independent proof](../../../notes/reviews/2026-12-13-aligned-currents.md) gives sharpness at every rational frame with both terminal brackets nonzero when the edge and component labels vary and length is at least two.
+
 The [aligned prism calculation](aligned/README.md) now evaluates every polynomial for graphs 383–385. The [second calculation](../../../notes/reviews/2026-12-13-aligned.md) verifies all 405 periods by independent radial summation and residues. Use `shifted_finite` from [the integrated table](aligned/evaluate.json) with the two 383 lines deleted from the reduced list. There remain 8,975 labels on 3,968 graphs. The 68 leading-rank labels are all ordinary.
 
 ## Full series and finite-period status

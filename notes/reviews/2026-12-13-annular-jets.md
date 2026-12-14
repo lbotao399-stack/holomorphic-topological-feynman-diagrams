@@ -42,12 +42,12 @@ two minus signs.
 A direct uniqueness check uses a difference of two putative
 solutions at the first order where they disagree. All lower-order
 composition terms disappear. In the notation of the recurrence
-let $m$ be the total input derivative order and let $j\\le k$
+let $m$ be the total input derivative order and let $j\le k$
 be the two output orders. The output spin product has smallest
-highest weight $k-j$, so $k-j\\le m$. Together with $j+k=m+2n$
-this gives $j\\ge n$. Split the first output color into brackets
+highest weight $k-j$, so $k-j\le m$. Together with $j+k=m+2n$
+this gives $j\ge n$. Split the first output color into brackets
 with derivative orders $1,j-1$, and keep the second output
-unchanged. For $n\\ge2$ the merger leaving the order-one color
+unchanged. For $n\ge2$ the merger leaving the order-one color
 vanishes. The merger leaving order $j-1$ vanishes by induction
 on $j$, using skewness. Every surviving action on the input lowers
 $m$. Induction on $m$ and then $j$ proves the difference zero
@@ -64,13 +64,13 @@ same vertex since the barred relative one-forms would be parallel.
 A heat two-form wedged with its parallel propagator vanishes as
 well. The remaining tree has valences at most two and must be a
 path. Thus on a common input color $a$ the tensor is a scalar
-times $\\langle Z,M^{n+1}D\\rangle$, where $M=\\operatorname{ad}_a$
+times $\langle Z,M^{n+1}D\rangle$, where $M=\operatorname{ad}_a$
 uses the real metric bracket. The scalar is independent of the
 color algebra. A single nonzero root test fixes it. In the
 extremal Ward equation the displaced far endpoint contributes
 $$
- -\\frac n2 \\int_0^1 2s(1-s)^{n-1}\\,ds
- =-\\frac1{n+1}.
+ -\frac n2 \int_0^1 2s(1-s)^{n-1}\,ds
+ =-\frac1{n+1}.
 $$
 This cancels the $n+1$ subset choices up to the sign. Using the
 order-one sign gives $(-1)^n$ times the indicated matrix power.
@@ -82,17 +82,17 @@ sign are $(-1)^n(n+1)!$. The two extremal output assignments are
 equal and each carries $(n!)^2$ in Taylor coordinates. Undoing the
 rescalings of the field and loop order therefore gives
 $$
- \\frac{\\mathrm i^{1-n}}{2(n+1)!(n!)^2(32\\pi^2)^n}.
+ \frac{\mathrm i^{1-n}}{2(n+1)!(n!)^2(32\pi^2)^n}.
 $$
-For the diagonal functional $X\\mapsto\\operatorname{Tr}(HX)/2$,
-where $H=\\operatorname{diag}(1,-1)$, the inverse metric requires
-$t_a=\\tau H/2=H/4$. The ordinary matrix commutator acts on
+For the diagonal functional $X\mapsto\operatorname{Tr}(HX)/2$,
+where $H=\operatorname{diag}(1,-1)$, the inverse metric requires
+$t_a=\tau H/2=H/4$. The ordinary matrix commutator acts on
 $e_{12}$ with eigenvalue $1/2$, and pairing with $e_{21}$
 in the normalized metric gives $2^{-n}$. The two order-$n$
 derivatives contribute $4^n$ on return to the holomorphic
-coordinates. The factors $(-1)^n$, $\\mathrm i^{1-n}$ and
-$\\mathrm i^{-(n+1)}$ multiply to one. The extremal ghost
-coefficient in those coordinates is consequently $(16\\pi^2)^{-n}$.
+coordinates. The factors $(-1)^n$, $\mathrm i^{1-n}$ and
+$\mathrm i^{-(n+1)}$ multiply to one. The extremal ghost
+coefficient in those coordinates is consequently $(16\pi^2)^{-n}$.
 
 ## Independent finite comparisons
 
@@ -100,18 +100,18 @@ The [check](2026-12-13-annular-jets.py) uses the recursive solver
 as the value to be tested. Its comparison tensor in the orthonormal
 three-color basis follows from
 $$
- Mv=a\\times v,\\qquad
- M^2=aa^{\\mathsf T}-(a\\cdot a)1,\\qquad
- M^3=-(a\\cdot a)M .
+ Mv=a\times v,\qquad
+ M^2=aa^{\mathsf T}-(a\cdot a)1,\qquad
+ M^3=-(a\cdot a)M .
 $$
-I expand the resulting powers of $a\\cdot a$ by the multinomial
+I expand the resulting powers of $a\cdot a$ by the multinomial
 theorem and divide each coefficient by the multiplicity of its
 incoming color multiset. For the first output at $(n-b,b)$ and
 second at $(b,n-b)$ the spin factor relative to the extremal one is
 $$
- (-1)^b\\binom nb
- \\frac{((n-b)!b!)^2}{(n!)^2}
- =\\frac{(-1)^b}{\\binom nb}.
+ (-1)^b\binom nb
+ \frac{((n-b)!b!)^2}{(n!)^2}
+ =\frac{(-1)^b}{\binom nb}.
 $$
 
 For an additional check I differentiate all the input positions
