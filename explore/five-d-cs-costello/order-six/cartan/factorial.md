@@ -236,6 +236,10 @@ above and below. Interpolation in the dilation parameters
 isolates each monomial, with homogeneity recovering the fixed
 exponent.
 
+The [electrical elimination theorem](riesz_mesh.md) gives a
+terminating choice of upper bounds and a simultaneous determinant
+lower bound for each of these integrals.
+
 ## Two checks
 
 At $h=2$ take the [disk with the last vertex inside the opposite face](../planar/triangle/low.md#two-interior-vertices)

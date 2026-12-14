@@ -5845,6 +5845,21 @@ def verify_commuting_currents():
     return [b/("current-extension"+e) for e in (".md",".py",".json")]
 
 
+def verify_riesz_mesh():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x=read(b/"riesz_mesh.json")
+    s=x["steps"]
+    require(x["key"]==643369123451019 and x["tree"]==503364368618283
+            and [a["vertex"] for a in s]==[5,1,2,0,6]
+            and min(Fraction(a["minimum_slack"]) for a in s)==Fraction(280573,2**24)
+            and all(sum(a["quanta"])==2**24*Fraction(a["excess"]) and min(a["quanta"])>0 for a in s),
+            "Successive positive dyadic Riesz splits")
+    require(x["scale"]==10**42 and x["lower"]==2493918408357177383023510
+            and x["upper"]==1653438566898338929527255501,
+            "Sixth-order monomial between the Dirichlet floor and the star bound")
+    return [b/("riesz_mesh"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6110,6 +6125,7 @@ def assessment():
     evidence += verify_nonincident_triangles()
     evidence += verify_regular_flux_extension()
     evidence += verify_commuting_currents()
+    evidence += verify_riesz_mesh()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(93,256), "B6": Fraction(95,128), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
