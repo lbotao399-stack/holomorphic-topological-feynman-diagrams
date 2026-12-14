@@ -24,7 +24,9 @@ separates the graph and the mixed bracket. The [theta integral](planar-nine/thet
 give independent strict tensors in each of the five sectors.
 A [common primitive](planar-nine/simultaneous.md) now handles the
 four planar families, with [shifted Ward checks](../../../../../notes/reviews/2026-12-13-double-boundary.md).
-Existence on unrestricted inputs remains open.
+The [third seed and degree filter](planar-nine/full-tests/README.md)
+include the one-form coordinate waves and the calibrated positive-jet
+tests. Existence on unrestricted inputs remains open.
 
 ### Polynomial lifts
 

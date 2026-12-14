@@ -2577,6 +2577,20 @@ def verify_normal_brackets():
     return [b/("translations"+e) for e in (".md",".py",".json")]
 
 
+def verify_axis_filter():
+    t=ROOT/"explore/sugra-11d-qme/curvature-coupling/third-order/constant-forms/planar-nine/full-tests"
+    x=read(t/"filter.json")
+    y=read(REV/"2026-12-13-full-tests.json")
+    rows=[v.split() for v in (t/"axis.tsv").read_text().splitlines()[1:]]
+    require(all(list(map(int,r[2:])) == y[r[0]+","+r[1]] for r in rows[:-1])
+            and list(map(int,rows[-1][2:])) == y["total"] == [0,0,-8],
+            "Independent axis matrix")
+    require(x["samples"]==1136 and x["checked"]==5005 and x["retained"]==28
+            and x["evaluations"]==[68160,87472], "Filtered relative detector")
+    return [t/n for n in ("README.md","axis.tsv","axis.cpp","filter.py","filter.json")] + [
+        REV/("2026-12-13-full-tests"+e) for e in (".md",".cpp",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2663,6 +2677,7 @@ def assessment():
     evidence += verify_uniform_lifts()
     evidence += verify_triangle_envelope()
     evidence += verify_normal_brackets()
+    evidence += verify_axis_filter()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
