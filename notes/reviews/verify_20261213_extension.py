@@ -3375,6 +3375,23 @@ def verify_core_tripod():
             for e in (".md",".py",".json")]
 
 
+def verify_orbit_ranks():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y=read(b/"orbits.json"),read(REV/"2026-12-13-cartan-orbits.json")
+    require(x["tests"]==[0,3,5,2,4,6] and x["rank"]==65 and x["known"]==32 and
+            x["evaluations"]==13388 and y["placements"]==4144 and len(x["rows"])==14 and
+            sum(v["graphs"] for v in x["rows"].values())==599 and
+            sum(len(v["matrix"]) for v in y["rows"].values())==24,"Six tests before all shifts")
+    for k,v in x["rows"].items():
+        z=y["rows"][k]
+        require(v["matrix"][:len(z["matrix"])]==z["matrix"] and v["det"]!=0 and
+                v["rank"]==z["total"] and v["known"]==z["known"] and
+                v["planar"]==(z["max_faces"]==7) and v["rank"]-v["known"]==2+int(v["planar"]),
+                "Orbit-summed density rank and direct ribbon check")
+    return [a/(n+e) for a,n in ((b,"orbits"),(REV,"2026-12-13-cartan-orbits"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3500,6 +3517,7 @@ def assessment():
     evidence += verify_degree_three_level()
     evidence += verify_five_mark_integrals()
     evidence += verify_core_tripod()
+    evidence += verify_orbit_ranks()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(7,16),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

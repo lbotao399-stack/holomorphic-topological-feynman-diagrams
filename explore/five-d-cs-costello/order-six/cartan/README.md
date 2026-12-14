@@ -363,4 +363,8 @@ for the sixth power of the matrix size. The [incident length formula](tripod.md)
 integrates three further variables for all 33 six-loop densities. A
 [second computation](../../../../notes/reviews/2026-12-13-tripod.md)
 checks all 140 vertex deletions and the 26,130 moments in the controls.
-The integrated coefficients remain open.
+[Averaging over every graph automorphism](orbits.md) still leaves
+exactly 33 six-loop directions before the incident-length integration.
+The [independent orbit computation](../../../../notes/reviews/2026-12-13-cartan-orbits.md)
+checks the six unshifted tests and the Petersen relation. The
+integrated coefficients remain open.
