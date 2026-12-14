@@ -11,6 +11,13 @@ one-handle answer vanish. The statement includes all descendant
 levels and the minimal fields. It does not identify a composite
 dictionary from the source-free theory.
 
+The [protected flavour calculation](protected.md) compares the
+regular symmetry action with the brane. The [higher pairs](higher.md)
+test the full equivariant class. The [Laurent operators](fourier.md)
+recover the chiral action using an external operator at every degree.
+The [order of a marked product](../../../../notes/reviews/2026-12-13-graviton-order.md)
+is sharp for every number of factors.
+
 ## Degree and symmetry hypotheses
 
 On $X=\mathbb C^2_z\times(\mathbb C^3_w\setminus0)$ use the flat

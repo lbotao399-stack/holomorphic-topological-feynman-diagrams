@@ -2435,6 +2435,26 @@ def verify_planar_nine():
                "minors","planar-one","pointwise") for e in (".md",".py",".json")])
 
 
+def verify_protected_actions():
+    base = ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    a = read(base/"protected.json")
+    b = read(base/"higher.json")
+    c = read(base/"fourier.json")
+    d = read(REV/"2026-12-13-protected.json")
+    e = read(REV/"2026-12-13-graviton-order.json")
+    require(a["currents"] == 81 and a["angular_pairs"] == 64
+            and b["higher_pairs"] == 462 and b["higher_hits"] == 0
+            and d["laurent_2_to_24"] == 23368
+            and d["cyclic_matrix_checks_2_to_24"] == 1058, "Normal symmetry tests")
+    require(c["commutators"] == 35344 and c["angular_and_laurent"] == 15440
+            and c["radial"] == 1694 and e["witness_rank"] ==
+            [8*j+4 for j in range(len(e["witness_rank"]))] and len(e["witness_rank"]) >= 8,
+            "Laurent actions and sharp marked products")
+    return ([base/(n+e) for n in ("protected","higher","fourier") for e in (".md",".py",".json")]
+            + [REV/("2026-12-13-"+n+e) for n in ("protected","graviton-order")
+               for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2513,6 +2533,7 @@ def assessment():
     evidence += verify_signed_spoke()
     evidence += verify_fusion_general()
     evidence += verify_planar_nine()
+    evidence += verify_protected_actions()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(31,128), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
