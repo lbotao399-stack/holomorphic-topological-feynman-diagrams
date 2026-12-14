@@ -3220,6 +3220,28 @@ def verify_current358():
             REV/("2026-12-13-current358"+e) for e in (".md",".py",".json")]
 
 
+def verify_dipole_and_bipolar():
+    a=ROOT/"explore/circuit-general/bulk3-angular"
+    b=ROOT/"explore/five-d-cs-costello/order-six/paired-extra"
+    s,r=read(a/"simultaneous.json"),read(REV/"2026-12-13-dipole-determinant.json")
+    require(len(s["charts"])==len(r["graphs"])==22 and r["degree12"]==1820 and
+            sum(x["count"] for x in s["series"]["checks"])==r["determinants"]==343 and
+            s["series"]["bare"]==r["volume"]=="-1/587865600000" and
+            s["series"]["samples"][0][1]=="62/441","Joint dipole moments and triangular inversion")
+    j,t=read(b/"bipolar.json"),read(REV/"2026-12-13-bipolar.json")
+    require(j["rows"]==9716 and j["digest"]==t["digest"] and
+            j["counts"]==t["counts"]==dict(product=190793805,excluded=6499433,improved=5965) and
+            [t[k] for k in ("systems","orientations","dilates")]==[1092,63712,445984] and
+            [u["slack_floor_micro"] for u in t["dual"]]==[92178,10213],
+            "Simultaneous orientation exclusion at sixth order")
+    for k,z,limits in zip(("2","4"),t["dual"],([-17512610,17512608],[-2210953,2210953])):
+        require(j["answers"][k]["limits_milli"]==z["limits"]==limits and
+                j["answers"][k]["radius"]==z["radius"],"Bipolar dual extrema")
+    return ([d/(name+e) for d,name in ((a,"simultaneous"),(b,"bipolar"),
+             (REV,"2026-12-13-dipole-determinant"),(REV,"2026-12-13-bipolar"))
+             for e in (".md",".py",".json")] + [REV/"2026-12-13-bipolar.cpp"])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3337,6 +3359,7 @@ def assessment():
     evidence += verify_rank_six_shift()
     evidence += verify_finite_endpoint()
     evidence += verify_current358()
+    evidence += verify_dipole_and_bipolar()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

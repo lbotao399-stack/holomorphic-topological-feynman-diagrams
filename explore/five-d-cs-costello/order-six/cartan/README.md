@@ -332,3 +332,9 @@ For commuting colors the bare six-loop sum has [definite signs on
 identical inputs](rank.md). The [chamber analysis](../../../../notes/reviews/2026-12-13-cartan-rank.md)
 classifies the other eigenspaces, including the transition at size
 seven. None of these commuting tests determines a missing cubic.
+
+The [bipolar flow calculation](../paired-extra/bipolar.md) restricts both
+flows jointly using voltage reciprocity and four constraints. The
+[independent lattice counts and dual certificates](../../../../notes/reviews/2026-12-13-bipolar.md)
+give strict enclosures for the quadratic and quartic coefficients.
+Both still contain zero.

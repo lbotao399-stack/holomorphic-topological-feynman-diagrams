@@ -84,6 +84,13 @@ on 358](wagner/current_358.md) brings the total to 97 of 410. An
 [independent check](../../../notes/reviews/2026-12-13-current358.md)
 recovers the transfer and the 33,063 deletion terms.
 
+## Several dipoles
+
+[Joint moments](simultaneous.md) on the same graph satisfy a determinant
+identity. For a pair the [inverse formula](../../../notes/reviews/2026-12-13-dipole-determinant.md)
+reduces each individual product to a single sum of mixed cross currents.
+The identity holds for signed densities even at zero total mass.
+
 ## Current and orientation conventions
 
 Take the first three supported sources to be the unit vectors, and the
