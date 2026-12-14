@@ -25,6 +25,14 @@ The [sign chambers](chambers.md) reduce the unknown at sixth
 order to one signed mean. Disk 539 takes both signs already for
 the all-positive choice of direction.
 
+The [Hermite expansion](hermite.md) is absolutely summable even after
+integrating the positions. Its [offset identity](offsets.md) gives a
+pointwise proof of insertion. At six labels the [fifteen matching
+supports](matching.md) admit a bound at once for every positive odd
+multiplicity. The [independent pair integral](../../../../../notes/reviews/2026-12-13-matching.md)
+sharpens their joint upper bound to 409/250 in the unscaled mean.
+The other supports still contribute.
+
 ## Disk formula
 
 Take an oriented disk with three boundary vertices labelled

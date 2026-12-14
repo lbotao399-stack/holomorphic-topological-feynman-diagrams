@@ -2904,6 +2904,36 @@ def verify_share_ranks():
             + [REV/"2026-12-13-share-ranks.cpp"])
 
 
+def verify_hermite():
+    b = ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    a = read(b/"hermite.json")
+    h = read(REV/"2026-12-13-hermite.json")
+    require(len(a["samples"])==len(h["interpolations"])==3 and
+            len(h["tail_checks"])==len(a["tails"])==3 and
+            sum(h["outside_inside_rectangle_tests"])==316, "Planar Hermite tests")
+    for x,y in zip(a["samples"], h["interpolations"]):
+        require(x["h"]==y["h"] and x["disk"]==y["disk"]
+                and len(y["coefficients"])==x["through"]+1 and
+                x["leading"]==y["coefficients"][x["h"]//2], "Interpolated coefficients")
+    o = read(b/"offsets.json")
+    j = read(REV/"2026-12-13-offsets.json")
+    require(len(o)==len(j)==6 and sum(x["checks"] for x in j)==228 and all(
+            (x["h"],x["graph"],x["signed"])==(y["h"],y["labels"],y["degree"])
+            for x,y in zip(o,j)), "Sign and offset splitting")
+    m = read(b/"matching.json")
+    u = read(REV/"2026-12-13-matching.json")
+    require(m["disk_matchings"]==u["local"]["shapes"]==6670 and
+            m["forest_terms"]==u["local"]["forests"]==79966 and
+            m["orbits"]==u["counts"][1]==55239 and m["prices"]==u["costs"] and
+            m["gap"]==u["counts"][3]==1212 and m["mean_square_sum_bound"]==u["mean"]
+            and Fraction(15)*Fraction(u["pair_second_ceiling_1e9"],10**9)**3*Fraction(u["mean"])
+            < Fraction(u["upper"])**2 == Fraction(409,250)**2 < Fraction(m["matching_upper"])**2,
+            "Sum over all matching multiplicities")
+    return ([folder/(prefix+name+ext) for folder,prefix in ((b,""),(REV,"2026-12-13-"))
+             for name in ("hermite","offsets","matching") for ext in (".md",".py",".json")]
+            + [b/"matching.txt",b/"matching.cpp",REV/"2026-12-13-matching.cpp"])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3004,6 +3034,7 @@ def assessment():
     evidence += verify_ordered_sign()
     evidence += verify_second_paper()
     evidence += verify_share_ranks()
+    evidence += verify_hermite()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,2)}
