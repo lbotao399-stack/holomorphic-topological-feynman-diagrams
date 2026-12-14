@@ -44,6 +44,42 @@ Equality of spans: $q\ge n-\tfrac12$ (wheels), $q\ge\tfrac72$ (prism, $K_{3,3}$)
 \end{theorem}
 \origin{[drv]+[chk]: \Repo{explore/circuit-general/half-integer-wheels/README.md}, \Repo{explore/circuit-general/three-point-periods/README.md}.}
 
+\begin{definition}[Series--parallel index]\label{def:spindex}
+Two-terminal series--parallel networks $N$; $h(N)$ loop number; $[\,\cdot\,]\in\{0,1\}$ the indicator:
+\begin{equation}\label{eq:spindex}
+\begin{gathered}
+k(e)=h(e)=0,\qquad h(N_1\cdot N_2)=h_1+h_2,\qquad h(N_1\Vert N_2)=h_1+h_2+1,\\
+k(N_1\cdot N_2)=k_1+k_2+[h_1,h_2\ \text{odd}],\qquad k(N_1\Vert N_2)=k_1+k_2+[h_1,h_2\ \text{even}] .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Series--parallel periods]\label{thm:sp}
+$G$ $2$-connected series--parallel, $G=N_1\Vert N_2$, $\alpha\in\mathbb Z^E_{>0}$ convergent as in \eqref{eq:Pq}, $q\in\tfrac12\mathbb Z$:
+\begin{equation}\label{eq:sp}
+\rbox{I_q(G;\alpha)\in\Q_{>0}\ \ (q\in\mathbb Z),\qquad I_q(G;\alpha)\in\Q_{>0}\,\pi^{k(G)}\ \ (q\in\tfrac12+\mathbb Z);\qquad \dim_\Q\mathcal P_q(G)\le1}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Series} $e_1,e_2$ at a vertex of degree $2$: $U_G=U_0+(t_1+t_2)U_1$; $t_1=sx$, $t_2=s(1-x)$:
+\begin{equation*}
+\int_0^\infty\!\!\int_0^\infty t_1^{a_1-1}t_2^{a_2-1}f(t_1+t_2)\,dt_1dt_2=\frac{\Gamma(a_1)\Gamma(a_2)}{\Gamma(a_1+a_2)}\int_0^\infty s^{a_1+a_2-1}f(s)\,ds .
+\end{equation*}
+\step{2}{Parallel} $e_1\Vert e_2$, $G'$: one edge $e$; $U_G=t_1t_2V_0+(t_1+t_2)V_1$, $U_{G'}=tV_0+V_1$, $c_i=t_i^{-1}$, $U_G=t_1t_2(V_0+(c_1+c_2)V_1)$:
+\begin{equation*}
+\int t_1^{a_1-1}t_2^{a_2-1}U_G^{-q}\,dt_1dt_2=\frac{\Gamma(q-a_1)\Gamma(q-a_2)}{\Gamma(2q-a_1-a_2)}\int_0^\infty t^{a_1+a_2-q-1}\,U_{G'}^{-q}\,dt .
+\end{equation*}
+\step{3}{Finiteness} Positive integrands, Tonelli: $I_q(G;\alpha)<\infty$ forces every inner integral finite, every argument $>0$; bigon: $I_q=\Gamma(a_1)\Gamma(a_2)/\Gamma(q)$.
+\step{4}{Parity} Exponent of $N$: $a_N=\sum_{e\in N}\alpha_e-q\,h(N)$; $q\in\tfrac12+\mathbb Z$: $a_N\in\mathbb Z\iff h(N)$ even; $\Gamma(\mathbb Z_{>0})\subset\Q$, $\Gamma(\tfrac12+\mathbb Z_{\ge0})\subset\Q\sqrt\pi$:
+\begin{equation*}
+\frac{\Gamma(a_1)\Gamma(a_2)}{\Gamma(a_1+a_2)}\in\Q_{>0}\pi^{[h_1,h_2\ \text{odd}]},\qquad
+\frac{\Gamma(q-a_1)\Gamma(q-a_2)}{\Gamma(2q-a_1-a_2)}\in\Q_{>0}\pi^{[h_1,h_2\ \text{even}]};
+\end{equation*}
+$q\in\mathbb Z$: every argument is an integer. Product over the decomposition tree: \eqref{eq:sp}. \qedhere
+\end{proof}
+\origin{check: Beta reduction vs DE quadrature, $\Theta$, $K_4-e$, $B_4$, $C_3\Vert C_3$ ($I_{3/2}=2\pi^4$), $q\le4$, rel.\ error $\le2.1\cdot10^{-4}$, decreasing with the grid.}
+\origin{replay: \Repo{subject/foundations/checks/sp_periods.py}; $k(G)$ is independent of the decomposition ($\pi\notin\overline{\Q}$).}
+
 \begin{theorem}[Four-loop cores; conditional]\label{thm:three}
 Inputs: Chetyrkin--Tkachov reduction, Baikov--Chetyrkin depths, $\zeta(3)\notin\Q$; $G\in\{\mathrm{prism},K_5-e,K_{3,3},K_5\}$, $q\in\mathbb Z$:
 \begin{equation}\label{eq:three}

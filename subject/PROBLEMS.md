@@ -31,6 +31,7 @@ Known ([first irrational period](../explore/ht-families/README.md#first-irration
 - $(H\ge3,0)$: irrational from $n=3$ ($\tfrac{39-32\zeta_3}{67200}$); $\mathcal P_{H,0}(3)$ generates $\mathbb Q(\zeta_3)$.
 - $H\ge2$, $n\ge4$: the generated field contains $\mathbb Q(\zeta_3,\zeta_5)$.
 - $T=1$: $W_n$ at half-integer $q$: $\pi^{n/2}\operatorname{span}_{\mathbb Q}\{1,\pi^2,\dots,\pi^{n-2}\}$; prism and $K_{3,3}$: $\mathbb Q\pi^2+\mathbb Q\pi^4$.
+Proved 2026-12-14 for every series–parallel $G$ and every loop order ([foundations text](foundations/text/main.pdf) Theorem 8.6): $\dim_{\mathbb Q}\mathcal P_q(G)\le1$, $\mathcal P_q(G)\subseteq\mathbb Q$ or $\mathbb Q\pi^{k(G)}$; $k(C_3\Vert C_3)=4=h$, $k(\Theta)=1=h/2$. Open: the kernel statement $\mathcal K_\Gamma\in\mathcal P_q(\Gamma)$ in the canon.
 
 **A6 (Cost bound)** [open]
 A bound $\mathrm{cost}(\Gamma,\varepsilon)\le\mathrm{poly}(|V|,\log\varepsilon^{-1})$ for the certified rational series of a fixed core (Paper I §6.2: sufficient order exists, no practical bound).
