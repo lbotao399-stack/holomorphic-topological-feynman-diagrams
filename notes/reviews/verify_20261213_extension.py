@@ -3719,6 +3719,24 @@ def verify_source_completion():
             for n in l for e in (".md",".py",".json")]
 
 
+def verify_spin_eleven():
+    b=ROOT/"explore/physics/3d-induced-level"
+    x,y,z=[read(b/("level_eleven"+s+".json")) for s in ("","_all","_poles")]
+    u,v=[read(REV/("2026-12-13-level-eleven"+s+".json")) for s in ("","-roots")]
+    require(x["tests"]=={"D squared":6471,"order two":2685,"order four":605,"translation":6284}
+            and sorted(t["b"] for t in x["ratios"])==[-3,-2,2,3]
+            and all(t["rank_four"]==863 for t in x["ratios"]) and len(u["results"])==4
+            and all(any(t[:3]==[1,5,3325] and t[3]==1679 for t in a["intervals"]) for a in u["results"]),
+            "Spin eleven raw and derivative-quotient ranks")
+    require(y["odd"]["rank"]==863 and [t["rank"] for t in v["roots"]]==[504,524,720]
+            and [z[t]["rank"] for t in ("source","target","two","eight")]==
+            [t[0] for t in v["poles"]]==[23,297,321,3],
+            "Real unequal-square charge pairs and residual count-four image")
+    return [p/(n+e) for p,n in ((b,"level_eleven"),(b,"level_eleven_all"),
+              (REV,"2026-12-13-level-eleven"),(REV,"2026-12-13-level-eleven-roots"))
+            for e in (".md",".py",".json")]+[b/("level_eleven_poles"+e) for e in (".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3862,6 +3880,7 @@ def assessment():
     evidence += verify_common_angles()
     evidence += verify_cartan_ninth()
     evidence += verify_source_completion()
+    evidence += verify_spin_eleven()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

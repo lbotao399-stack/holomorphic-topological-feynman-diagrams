@@ -56,7 +56,12 @@ last string in count at least ten. Thus the degree-three associated
 graded at zero bare level vanishes there at every spin. Independent
 checks cover the [coupled ranks](../../../notes/reviews/2026-12-13-pure-three-four-complete.md)
 and [sixth-order conditions](../../../notes/reviews/2026-12-13-pure-three-six.md).
-The all-spin comparison of unfiltered dimensions remains open.
+[Spin eleven](level_eleven.md) gives the first unfiltered discrepancy
+for [every nonzero real pair with unequal squared charges](level_eleven_all.md).
+At zero level the relative polynomial loses one class each in degrees
+three and four. The [raw derivative calculation](../../../notes/reviews/2026-12-13-level-eleven.md)
+and [exceptional specialization tests](../../../notes/reviews/2026-12-13-level-eleven-roots.md)
+give independent rank checks. The comparison at higher spins remains open.
 
 The [fourth-order calculation](fourth.md) determines both absolute
 arrows at spin six for any two nonzero abelian charges in the
