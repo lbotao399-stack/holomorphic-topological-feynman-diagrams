@@ -6023,6 +6023,19 @@ def verify_slope6():
     return [b/(n+e) for n in ("angular_affine","area_powers") for e in (".md",".py",".json")]
 
 
+def verify_forward_heat():
+    b=ROOT/"explore/twistor-type-i/twistor/heat"
+    f,m=read(b/"forward.json"),read(b/"modes.json")
+    require(m["curvature"]==-72 and m["color"]==dict(open_trace=2,closed_pair=4)
+            and len(m["tests"])==9 and m["tests"][0]["closed"]=="1/1537624704000"
+            and f["pairs"]==729 and f["counts"]==[12,156,171354]
+            and f["controls"][0]["closed"]==[96,1,"-1/192203088000"]
+            and f["controls"][4]==dict(indices=[1,1,1],open=[220,1,"1/16847081170920000"],
+                                          closed=[336,3,"-1/1122500922257288574000"]),
+            "Two global kernels and the forward scalar families on the compactification")
+    return [b/"README.md", REV/"2026-12-14-heat.md"]+[b/(n+e) for n in ("forward","modes") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6299,9 +6312,10 @@ def assessment():
     evidence += verify_first_scalar()
     evidence += verify_three_end_squares()
     evidence += verify_slope6()
+    evidence += verify_forward_heat()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
-                  "B5": Fraction(47,128), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
