@@ -1551,8 +1551,10 @@ def verify_signed_wagner():
             and p["plane_rows"]==q["endpoints"]["rows"]+q["products"]["rows"]==49366
             and p["channels"]==q["channels"], "Signed anchor integral")
     signed = []
-    for index,terms,total,pairs,direct,rows in (
-            (366,103169,6725290,1730505,218,47436), (361,116279,13041805,3010221,170,47240)):
+    for index,terms,total,pairs,direct,rows,minimum in (
+            (366,103169,6725290,1730505,218,47436,0),
+            (361,116279,13041805,3010221,170,47240,0),
+            (362,129233,6974193,1264444,0,35985,1)):
         p = read(base/f"{index}.json")
         proof = REV/f"2026-12-13-wagner-{index}.json"
         signed += [proof,base/f"{index}.json"]
@@ -1560,7 +1562,7 @@ def verify_signed_wagner():
         r = q["terminal"]
         require(q["original"]["calls"]==500 and q["original"]["digest"]==p["scalar_sha256"]
                 and p["scalar_terms"]==q["original"]["terms"]==terms and r["stream"]==p["terminal_sha256"]
-                and p["terminal_terms"]==r["terms"]==total and r["lower_pair"]==0 and r["triple_margin"]==1
+                and p["terminal_terms"]==r["terms"]==total and r["lower_pair"]==minimum and r["triple_margin"]==1
                 and p["sectors"]==r["counts"] and p["endpoint_terms"]==r["endpoints"]["count"]==pairs
                 and p["endpoint_sha256"]==r["endpoints"]["digest"]
                 and p["endpoint_plane_sha256"]==q["endpoints"]["digest"]

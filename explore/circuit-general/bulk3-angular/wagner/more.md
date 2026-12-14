@@ -104,3 +104,22 @@ The [Euler replay](../../../../notes/reviews/2026-12-13-wagner-361.json)
 has a strictly positive lower endpoint. Run the signed commands for
 366 above with 361 throughout. The 333 calculation uses the ordinary
 partitioned driver in the table, including the independent check.
+
+## Graph 362
+
+At placement zero, all 129,233 scalar terms of [362](362.json)
+reduce to paths and products. The paired power and the triple
+margin are both at least one. Of the 6,974,193 terminal terms,
+1,974,393 are paths, leaving 1,264,444 collected endpoint pairs,
+and 4,999,800 are products. There is no two-point remainder.
+The 35,985 plane rows integrate to
+$$
+ \frac{3919673672037569}{21332466892800000}
+ -\frac{866653970539871}{543187814400000}\zeta(3)
+ -\frac{1673797}{25147584000}\zeta(3)^2
+ -\frac{5169955993451}{3621252096000}\zeta(5)
+ +\frac{290868469}{91238400}\zeta(7).
+$$
+The [independent Euler integration](../../../../notes/reviews/2026-12-13-wagner-362.json)
+confirms all five coefficients and gives a strictly positive lower
+endpoint. Substitute 362 for 366 throughout the signed commands above.
