@@ -159,7 +159,10 @@ the filtration by two. At fixed $h$ the filtration is bounded below.
 Every chain is finite, so if the leading class of a cycle is removed
 by a boundary one can descend to smaller indices. Equivalently
 the associated graded of homology is a subquotient of each successive
-page, with filtered unions computed on finite affine covers.
+page, with filtered unions computed on finite affine covers. After
+the first differential each graded piece is supported on the reduced
+orbit below, so vanishing for all pieces suffices by the long exact
+cohomology sequences of the filtration.
 
 If $v\ne0$, multiplication by $v$ has zero homology by an exterior
 contraction. On a nonzero decomposable $x$, let $P\subset W$ be
@@ -293,3 +296,20 @@ coordinate annihilates it on the Laurent module. Under the two
 ordinary cohomology identifications the composite is the identity.
 Since (4) is injective, the composite also proves its surjectivity
 and the first isomorphism in (1).
+
+## Replay
+
+The [independent arithmetic](translation.py) checks the trace signs
+in all 120 translation orders. It takes the invariant normal character
+in (5) by multiplying the torus weight polynomial by the alternating
+determinant of exponents $2,1,0$ and extracting the appropriate
+determinant coefficient, as in the [earlier character check](../translation_uniform.md#checks).
+It also checks both degree equations for $8\le d\le40$, $2\le D\le100$
+and expands the full two borderline exterior boundaries. The
+[receipt](translation.json) uses increasing total degree then increasing
+first exponent for the wedge order. The general inequalities are
+independent of those finite ranges.
+
+~~~sh
+python3 -B translation.py | cmp - translation.json
+~~~

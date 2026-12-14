@@ -2656,6 +2656,23 @@ def verify_mixed_rings():
             + [REV/("2026-12-13-mixed-rings"+e) for e in (".md",".py",".json")])
 
 
+def verify_ward_seven():
+    b = ROOT/"explore/sugra-11d-qme/curvature-coupling/third-order/constant-forms"
+    a = read(b/"tower/seven.json")
+    r = read(REV/"2026-12-13-tower.json")["seven"]
+    u = read(b/"tower/translation.json")
+    q = read(b/"differentiated.json")
+    require([[m[k] for k in ("D","incoming","dimension","outgoing")] for m in a["cases"]] == r
+            and len(r) == 9 and all(i+o == n for _,i,n,o in r),
+            "Seven-input planar complex")
+    require(u["translation_checks"] == 3000 and u["degree_checks"] == 19602
+            and len(u["boundaries"]) == 2 and len(q["shears"]) == 6
+            and len(q["rank_two"]) == 2 and len(q["rank_one"]) == 1,
+            "Translation comparison and differentiated seeds")
+    return ([b/("differentiated"+e) for e in (".md",".py",".json")]
+            + [b/"tower"/(f+e) for f in ("seven","translation") for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2746,6 +2763,7 @@ def assessment():
     evidence += verify_ward_tower()
     evidence += verify_current289()
     evidence += verify_mixed_rings()
+    evidence += verify_ward_seven()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}

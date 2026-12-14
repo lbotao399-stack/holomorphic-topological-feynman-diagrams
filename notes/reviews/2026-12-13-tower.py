@@ -167,6 +167,64 @@ def brackets(b):
     return r
 
 
+def seven(D):
+    # Defect 16 - (2 * length - r) is 2,0 in the middle, incoming.
+    # The unmodified wedge uses degrees 1-3 and some quartic Hamiltonians.
+    bottom=tuple((i,k-i) for k in (1,2,3) for i in range(k+1))
+    extras=tuple((i,k-i) for k in (5,6) for i in range(k+1))
+    fourth=tuple((i,4-i) for i in range(5))
+
+    def boundary(words):
+        cols=[]
+        for w in words:
+            col={}
+            for i,j in combinations(range(len(w)),2):
+                a,b=w[i]
+                c,d=w[j]
+                val=a*d-b*c
+                if not val or a+b+c+d==2:
+                    continue
+                new=(a+c-1,b+d-1)
+                rem=w[:i]+w[i+1:j]+w[j+1:]
+                if new in rem:
+                    continue
+                eps=(-1)**(i+j-1+sum(t<new for t in rem))
+                add(col,tuple(sorted(rem+(new,))),val*eps)
+            cols.append(col)
+        return cols
+
+    def basis(deficit,length):
+        # Each missing bottom term costs 4 - total degree.
+        for k in range(3):
+            for chosen in combinations(bottom+extras,k):
+                if sum(abs(4-a-b) for a,b in chosen)!=deficit:
+                    continue
+                base=set(bottom).symmetric_difference(chosen)
+                left=length-len(base)
+                if 0<=left<=5:
+                    for extra in combinations(fourth,left):
+                        w=tuple(sorted(base.union(extra)))
+                        if sum(a-b for a,b in w)==0:
+                            assert sum(a+b-2 for a,b in w)==2*D-4
+                            yield w
+
+    middle=list(basis(2,D+5))
+    outgoing=boundary(middle)
+    incoming=boundary(basis(0,D+6))
+    next_col=dict(zip(middle,outgoing))
+    for v in incoming:
+        squared={}
+        for j,c in v.items():
+            for i,a in next_col[j].items():
+                add(squared,i,a*c)
+        assert not squared
+    rin=rank(incoming)
+    rout=rank(outgoing)
+    assert rin+rout==len(middle)
+    return [D,rin,len(middle),rout]
+
+
 if __name__=="__main__":
     print(json.dumps(dict(stabilizer=orbit(),brackets=[brackets(b) for b in range(6)],
-                          letters=[letters(k) for k in range(8)]),indent=2))
+                          letters=[letters(k) for k in range(8)],
+                          seven=[seven(D) for D in range(3,12)]),indent=2))

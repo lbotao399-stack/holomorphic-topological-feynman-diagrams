@@ -47,6 +47,11 @@ its [uniform polynomial version](translation_uniform.md) and the
 The [independent checks](../../../../../notes/reviews/2026-12-13-tower.md)
 include a second treatment of the arity-eight endpoint.
 
+The [seven-input comparison](tower/seven.md) proves uniqueness
+modulo boundaries in the simultaneous kernel at weights 15, 20 and 25.
+At ten inputs a [differentiated seed](differentiated.md) can retain
+both constant-field insertion conditions.
+
 ## Application to the graph
 
 At zero density fluctuation the ten interior vertices of each theta
