@@ -2278,6 +2278,36 @@ def verify_rational_poles():
             for ext in (".md",".py",".json")]
 
 
+def verify_first_level():
+    base=ROOT/"papers/I_circuits"
+    v=base/"verification"
+    a=read(v/"first-level.json")
+    d=read(REV/"2026-12-13-first-level.json")
+    require(a["tests"]==len(a["rows"])==36 and
+            a["accepted"]==sum(t["accepted"] for t in a["rows"])==300276 and
+            a["classes"]==sum(sum(t["first_numerators"].values()) for t in a["rows"])==2792,
+            "Attainable power intervals and cut tests")
+    require([sum(t[k] for t in d) for k in ("classes","reroots","dual_gamma_checks","shift_ratios")]
+            ==[10202,3110,470,8153] and d[-1]["first_levels"]=={"4":1} and
+            d[-1]["alpha"]==[2,3,3,3,3,3,3] and d[-1]["value"]=="1/24","First-level formula")
+    build=read(v/"build.json")
+    render=read(v/"render-check.json")
+    for name,n,l in (("main",50,375),("supplement",13,12)):
+        r=render[name]
+        require(build[name]==dict(errors=0,overfull=0,undefined=0,multiply_defined=0,pages=n)
+                and r["pages"]==len(r["words_by_page"])==n and r["internal_links"]==l
+                and r["outside_box"]==r["unresolved"]==0 and r["sha256"]==digest(base/(name+".pdf")),
+                "Methods manuscript and coefficient supplement")
+    require(digest(base/"generated/all_currents.tex")==digest(ROOT/"notes/methods-paper/generated/all_currents.tex"),
+            "Unchanged printed coefficient table")
+    return [base/f for f in ("README.md","main.pdf","supplement.pdf","preamble.tex","main.tex",
+            "supplement.tex","sections/periods.tex","sections/discussion.tex","sections/implementation.tex",
+            "sections/introduction.tex","sections/effective.tex","story.json","generated/all_currents.tex",
+            "verification/first-level.json","verification/first-level.py","verification/build.json",
+            "verification/render-check.json","verification/render.py")]+[
+            REV/("2026-12-13-first-level"+ext) for ext in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2351,9 +2381,10 @@ def assessment():
     evidence += verify_unmarked()
     evidence += verify_unaligned()
     evidence += verify_rational_poles()
+    evidence += verify_first_level()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(3,8),
-                  "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(31,128), "D1": Fraction(1,8), "D3": Fraction(1,4)}
+                  "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(31,128), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

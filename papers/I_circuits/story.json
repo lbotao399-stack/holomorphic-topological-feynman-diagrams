@@ -196,6 +196,44 @@
     ]
   },
   {
+    "id": "rational-reduction",
+    "role": "theorem",
+    "label": "periods:effective",
+    "depends_on": [
+      "finite-span"
+    ],
+    "claim": "At fixed rational residues the original convergent scalar family has dimension at most the normalized cotree volume and an effective stabilization bound.",
+    "files": [
+      "effective"
+    ],
+    "window": 150,
+    "all": [
+      "normalized volume",
+      "upper triangular",
+      "Taylor",
+      "stabilization"
+    ]
+  },
+  {
+    "id": "first-level",
+    "role": "corollary",
+    "label": "periods:first-level",
+    "depends_on": [
+      "rational-reduction"
+    ],
+    "claim": "The first stable level for series and parallel extensions of the two-edge cycle is found by testing attainable power intervals.",
+    "files": [
+      "effective"
+    ],
+    "window": 60,
+    "all": [
+      "binary search",
+      "beta",
+      "parallel",
+      "convergence"
+    ]
+  },
+  {
     "id": "relative-presentation",
     "role": "lemma",
     "label": "periods:relative-presentation",

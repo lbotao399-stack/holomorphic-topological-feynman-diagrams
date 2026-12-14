@@ -74,8 +74,12 @@ are rational calculations. This is an exact infinite-series answer;
 a finite truncation remains accompanied by its remainder.
 \item Theorem~\ref{periods:finite-span} proves finite rational period
 span and eventual stabilization for a fixed normalized core at
-positive integer denominator powers. It does not compute a general
-stabilization threshold or a minimal numerical period basis.
+positive integer denominator powers. Theorem~\ref{periods:effective}
+gives an explicit stopping algorithm for rational powers of bounded
+denominator and bounds the dimension in each residue class by
+the normalized volume of the cotree polytope. For series and parallel
+extensions of a cycle, Corollary~\ref{periods:first-level} also finds
+the first stable level.
 \item Theorem~\ref{periods:ws-span} computes the full scalar span of every
 wheel at every integer denominator power: $\mathcal P_2(W_n)=\Q\zeta(2n-3)$
 and $\mathcal P_q(W_n)=\Q+\sum_{j=2}^{n-1}\Q\zeta(2j-1)$ for all $q\ge3$, so
@@ -126,8 +130,9 @@ normalization directly in \eqref{assembly:propagator}--\eqref{assembly:coupling}
 The fixed-core theorem is not confined to $H=2$. It applies to any
 dimension or finite insertion order that reduces, after its stated
 normalization, to a rational polynomial numerator over a positive
-integer power of the same Kirchhoff polynomial. It does not cover
-noninteger analytic regularization, unrestricted logarithmic
+integer power of the same Kirchhoff polynomial. The rational extension
+treats absolutely convergent scalar monomials with the same homogeneity.
+Neither result covers analytic continuation through divergences, unrestricted logarithmic
 insertions, or additional topological contact distributions merely
 by changing a dimension label.
 

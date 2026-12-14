@@ -39,5 +39,14 @@ table parser check every printed monomial and rational coefficient.
 \tableofcontents
 \clearpage
 \small
+% Preserve directed edge labels in the PDF outline without altering the tables.
+\let\originalSection\section
+\def\edgeBookmark#1$#2\to#3${#1#2 to #3}
+\renewcommand{\section}[1]{%
+  \ifnum\value{section}=0
+    \originalSection{#1}%
+  \else
+    \originalSection{\texorpdfstring{#1}{\edgeBookmark#1}}%
+  \fi}
 \input{generated/all_currents}
 \end{document}

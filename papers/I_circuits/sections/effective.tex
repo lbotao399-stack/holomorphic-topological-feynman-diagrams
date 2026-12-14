@@ -1,0 +1,195 @@
+\subsection{A computable stopping level at rational powers}
+\label{periods:effective-section}
+
+The two-edge example suggests working directly on the positive
+orthant, without cutting it into sectors. In \eqref{periods:scalar}
+now allow positive rational $q,\alpha_e$. Fix their residues modulo
+one, compatible with homogeneity. Put $t_N=1$, write $a$ for the
+first $N-1$ powers, and denote by $P$ the convex hull of the cotree
+indicators $v$ with last coordinate deleted. The last power is
+$h_Gq-\sum_i a_i$.
+
+\begin{theorem}[Reduction on the original graph]
+\label{periods:effective}
+For a fixed residue class, the rational dimension of the convergent
+scalar span is at most $(N-1)!\vol_{N-1} P$. A finite calculation over
+$\Q$ returns a sufficient stabilization level and reduces any member
+to convergent periods of the same graph up to that level. Taking the
+union over residues gives finite reduction at any fixed common
+denominator of the powers.
+\end{theorem}
+
+\begin{proof}
+Write $u_v=(1,v)$ and let $C$ be their positive hull, including
+its boundary. We require $x=(q,a)$ in the ordinary interior of $C$.
+Indeed in logarithmic coordinates $t_i=\exp r_i$ the integrand against
+$dr$ lies between fixed positive multiples of
+$\exp(a\cdot r-q\max_v v\cdot r)$. The interior condition gives
+uniform exponential decay by compactness of the unit sphere. Otherwise
+separation gives a ray on which the exponent is nonnegative, hence a
+divergent tube of fixed width by the Lipschitz bound. This also settles
+the lower-dimensional case. Interior implies positivity of all powers,
+including the last one, since the cotrees have degree $h_G$.
+
+\paragraph{A deformation with a fixed integration chain.}
+Choose nonnegative integral heights $w_v$ so that no dependent set
+of columns $u_v$ admits a linear functional taking the prescribed
+heights on that set. For each such set avoid one nonzero rational
+dependence among its heights. Trying successive positive integers
+$B$ with heights $B^j$ in a fixed enumeration achieves this, since
+each forbidden equation is a nonzero polynomial. For real $s>0$ put
+\[
+ F_s=\sum_v s^{w_v}t^v,\qquad
+ I_s(x)=\int_{(0,\infty)^{N-1}}t^a F_s^{-q}\prod_i dt_i/t_i .
+\]
+Near any positive $s$ the relative change of $F_s$ is uniformly
+small, so the binomial series gives analyticity under the same
+exponential bound. For interior $y=(p,b)$ and any rational linear
+form $L$ on the column space,
+\begin{equation}
+ \sum_v L(u_v)s^{w_v} I_s(y+u_v)=L(y/p)I_s(y).
+ \label{periods:lower}
+\end{equation}
+The first coordinate follows by multiplication by $F_s$. The others
+follow by integrating the logarithmic derivatives of $t^bF_s^{-p}$,
+whose boundary terms vanish by decay.
+
+\paragraph{A finite set of representatives.}
+Define the lower height
+$H(x)=\min\{\sum_v w_v c_v:\sum_v c_v u_v=x,\ c_v\ge0\}$.
+The feasible set is compact since $\sum c_v=q$. Minimizing supports
+are independent by two-sided variation of the positive coefficients
+and the height choice. For a full minimizing basis $M$ let $L_M$
+interpolate its heights. Every unused column has $w_v>L_M(u_v)$:
+a smaller height would improve a point with all basis coefficients
+positive by inserting a small multiple of $u_v$, and equality is
+excluded. Thus $H\ge L_M$, with equality exactly on the cone of
+$M$. These closed cones cover $C$ since the smaller supports lie
+in finitely many proper subspaces. In particular $H=\max_M L_M$.
+
+Choose a rational $\delta\in-\operatorname{int}C$ outside all spans
+of basis facets. Assign each interior $x$ to the basis $M$ containing
+$x+\epsilon\delta$ in its open cone for all sufficiently small
+$\epsilon>0$. This picks the unique largest $L_M(\delta)$ among
+forms active at $x$. With $\lambda=M^{-1}x$ and $\eta=M^{-1}\delta$,
+the assigned region has $\lambda_i>0$ if $\eta_i<0$ and
+$\lambda_i\ge0$ otherwise. Every such point is interior to $C$,
+since adding $-\epsilon\delta$ to the perturbed point stays interior.
+Keep the following box in each region:
+\[
+ 0<\lambda_i\le1\quad(\eta_i<0),\qquad
+ 0\le\lambda_i<1\quad(\eta_i>0).
+\]
+In the prescribed translate of $\Z^N$ the box contains $|\det M|$
+points, one per coset modulo $M\Z^N$. Their levels are at most $N$.
+Slicing the cones at level one gives simplices with disjoint interiors,
+so the total count $R$ is the normalized volume in the theorem.
+
+\paragraph{Lowering outside the boxes.}
+Subtract a column of $M$ violating the box bounds, obtaining $y=x-u_i$
+still assigned to $M$. This includes $\lambda_i=1$ when $\eta_i>0$.
+In \eqref{periods:lower} use the functional dual to $u_i$ in $M$.
+At a fixed level take these rows and the columns outside all boxes.
+Scale each row by $s^{H(y)}$ and column $x'$ by $s^{-H(x')}$.
+At $x'=y+u_v$ the exponent $H(y)+w_v-H(x')$ is nonnegative.
+The diagonal is one. If an off-diagonal entry survives at $s=0$,
+then $u_v$ is outside $M$. The basis assigned to $x'$ has a form
+attaining both $H(y)$ at $y$ and $w_v$ at $u_v$, by equality in
+the exponent. It differs from $L_M$, hence has strictly smaller
+slope along $\delta$ than the winner at $y$, also the winner at $x$.
+In decreasing slope order the limit is upper triangular. Therefore
+the unscaled matrix is invertible over $\Q(s)$. Induction reduces
+every integral to the column $Y$ of the $R$ box integrals.
+
+\paragraph{Specialization at a singular point.}
+Differentiation gives $I_s'(x)=-q\sum_v w_vs^{w_v-1}I_s(x+u_v)$.
+Reduction gives $Y'=A(s)Y$ over $\Q(s)$. We need only levels through
+$N+1$ for this system. For any component $f$, start with its coordinate
+row $b_0$ and set $b_{i+1}=b_i'+b_iA$. A dependence through $b_R$,
+cleared of denominators and written in $z=s-1$, yields
+$\sum_{i,j}d_{ij}z^j f^{(i)}=0$. For $h=\max_{d_{ij}\ne0}(i-j)$
+the coefficient of $z^{k-h}$ gives
+\[
+ \left(\sum_{i-j=h}d_{ij}\,k(k-1)\cdots(k-i+1)\right)[z^k]f
+     +\text{terms of earlier Taylor orders}=0.
+\]
+The polynomial is nonzero by distinct falling factorial degrees,
+with empty product one. Its nonnegative integer roots are computable.
+Only those indices need be supplied. At such an index $k$, expand
+$F_s^{-q}=F_1^{-q}(1+(F_s-F_1)/F_1)^{-q}$ through degree $k$.
+The required coefficient uses only undeformed periods at levels
+$q,\ldots,q+k$, all interior since each shift adds columns of $C$.
+Take the largest such $q+k$ over the boxes and exceptional indices.
+This suffices for stabilization by the nesting identity
+\eqref{periods:lower} at $s=1$ with $L$ the first coordinate. For
+each target take the constant term of its rational row times $Y$,
+computing Taylor coefficients up to the pole order of the row.
+Analyticity guarantees cancellation of all negative powers.
+
+Finally expand $Y=\sum_{i=1}^d \lambda_i Y_i$ in a rational basis
+of the span of the finitely many exceptional Taylor coefficients
+of all components. They span exactly the original periods by
+the preceding argument. The rational series columns $Y_i$ solve
+the same system and are independent over $\Q$ since their coefficient
+rows span $\Q^d$. In a shortest dependence over $\Q((z))$ normalize
+one coefficient to one, differentiate and subtract $A$ times the
+dependence. Minimality forces every coefficient to have zero derivative,
+contradicting independence over $\Q$. Thus $d\le R$.
+\end{proof}
+
+For example the two nine-edge cubic cores $K_{3,3}$ and the triangular
+prism have normalized volumes $8923$ and $6418$. The
+\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/006e06d8790d2237a5a23423d80cf25f4913dd9b/notes/reviews/2026-12-13-rational-poles.md}{simplex counts}
+agree with separate low-level enumeration at the mixed half-integral
+residues. These are upper bounds. At integral powers the much smaller
+spaces in Theorem~\ref{periods:three-constant} illustrate the difference
+between finding a finite spanning list and identifying its values.
+
+\begin{corollary}[First level under series and parallel extensions]
+\label{periods:first-level}
+Start with the two-edge cycle and replace edges successively by pairs
+in series or in parallel. In each compatible residue class the span
+has dimension one. Its first nonzero level is the first stable level
+and is computable by a binary search of at most $N$ candidate levels.
+\end{corollary}
+
+\begin{proof}
+Test a level $q$ by assigning to each leaf all powers of its prescribed
+residue in $(0,q)$. Propagate sets up the two replacement trees.
+For child sets $A,B$ use $(A+B)\cap(0,q)$ in series and
+$(A+B-q)\cap(0,q)$ in parallel. These are intervals in translates
+of $\Z$, possibly empty, so only their endpoints matter. Accept if
+the two final sets sum to a set containing $q$.
+
+Indeed a series pair of powers $a,b$ gives resistance $x+y$, power
+$a+b$ and factor $\mathrm B(a,b)$ by integrating $x/(x+y)$.
+A parallel pair gives power $a+b-q$ and factor
+$\mathrm B(q-a,q-b)$ by \eqref{periods:parallel-beta}.
+Here $\mathrm B(u,v)=\Gamma(u)\Gamma(v)/\Gamma(u+v)$.
+Every intermediate graph retains a two-edge cycle or its extensions,
+so convergence requires each intermediate power in $(0,q)$ by the
+interior condition. Conversely all these positive beta integrals
+and the final cycle integral converge whenever the test succeeds.
+The arguments of every gamma factor, including those from the final
+beta integral, have fixed residues. Hence all accepted values are
+positive rational multiples of any one by the gamma recurrence.
+
+The cotree polytope has full dimension: a series split lifts a
+cotree containing the split edge in two ways, a parallel split
+lifts one omitting it in two ways. In each case summing the two
+new coordinates (subtracting one in parallel) recovers the old
+indicator, so the affine dimension increases by one. Every edge
+occurs in some cotree and is absent in another, starting with
+the two-edge cycle. Thus the boxes in the proof above give a
+nonempty level by $N$. Nesting proves the binary search claim.
+\end{proof}
+
+For example, join two parallel triples in series and close with one
+edge. At integer $q=4$ each triple must have three leaf powers equal
+to three, giving effective power one. Their series combination has
+power two, and the closing edge must have power two. At $q=3$ even
+one triple is impossible, since $3(q-1)\le2q$. The first level is
+therefore four. The unique labelled period there is
+$\mathrm B(1,1)^2\mathrm B(2,1)^2\mathrm B(1,1)\mathrm B(2,2)=1/24$.
+The restriction to attainable intervals matters already here, since
+a congruence test alone would also allow effective power three.

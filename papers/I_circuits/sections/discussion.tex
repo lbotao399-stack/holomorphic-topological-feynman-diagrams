@@ -60,9 +60,11 @@ coefficient coordinates.
 
 \subsection{Open computational problems}
 
-For a general irreducible core, Theorem~\ref{periods:finite-span} does not
-identify the numerical constants or the first stable pole order.  For the
-prism, $K_{3,3}$, $K_5\!-\!e$ and $K_5$ both are known
+For a general irreducible core Theorem~\ref{periods:effective} gives
+a sufficient stabilization bound. Identifying the constants and proving
+the \emph{first} stable pole order can require transcendence results, as
+in \eqref{periods:k33-tower}. For the prism, $K_{3,3}$, $K_5\!-\!e$ and
+$K_5$ the stable spaces at integer orders are known
 (Theorem~\ref{periods:three-constant}); for wheels the first stable order is $q=3$ for every $n$
 (Theorem~\ref{periods:ws-span}).  Through five loops the remaining
 skeletons $Z_5$, $K_{3,3}\!+\!e$, $V_7^{(0,2,3)}$, $V_8^{(1\ldots4)}$ have
@@ -74,10 +76,9 @@ reduction.
 The compact atlas and exact relative search can both become
 large. The rational series has a rigorous finite sufficient order
 for any positive requested rational error, but the theorem gives
-no practical polynomial complexity bound. A general de Rham
-basis computation with explicit reduction witnesses would be a
-stronger algorithmic result than a bounded successful target
-search.
+no practical polynomial complexity bound. The cotree algorithm
+avoids a search cutoff but its volume bound can be large. An economical
+choice of heights and rational elimination order remains useful.
 
 The purely holomorphic scalar theorem also does not account for
 topological contact distributions in a general $T=1$ theory,
