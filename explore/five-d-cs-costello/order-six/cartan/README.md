@@ -62,6 +62,11 @@ a power of the ratio of largest to smallest core length.
 The [joint fourth moment](../paired-extra/strand_four.md) lowers
 the sufficient threshold to 2231.
 
+At seventh order, a [four-point test](rank_seven.md) and
+[two-source flow volumes](area_seven.md) give strict negativity
+of the full factor and its first six derivatives at every real
+rank at least 12940.
+
 ## Two coefficients per even order
 
 Let $U_n$ be the positive-loop integral below. Then for every $n\ge2$

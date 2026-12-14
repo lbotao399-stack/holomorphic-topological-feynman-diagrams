@@ -6522,6 +6522,17 @@ def verify_strand_four():
     return [b/n for n in ("strand_moment.hpp","strand_four.py","strand_four.md","strand_four.json","sweep.cpp")]
 
 
+def verify_seventh_sign():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    p,q=read(b/"rank_seven.json"),read(b/"area_seven.json")
+    require(p["counts"]=={"2":2,"4":50,"6":4420} and p["nonzero"]["6"]==[0,4128,4088,68] and
+            p["t"]==q["t"]=="171/250" and p["divisor"]=="226962366093603/244140625000000",
+            "seventh-order colour sum and determinant")
+    require(p["bounds"]==[1,3303945,344103] and p["rank"]==115887
+            and q["bounds"]==[1,43237,4290] and q["rank"]==12940,"two-source seventh-order bounds")
+    return [b/(n+"_seven."+e) for n in ("rank","area") for e in ("py","cpp","json","md")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6829,6 +6840,7 @@ def assessment():
     evidence += verify_simultaneous_networks()
     evidence += verify_four_paths()
     evidence += verify_strand_four()
+    evidence += verify_seventh_sign()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(63,128),
                   "B5": Fraction(383,1024), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
