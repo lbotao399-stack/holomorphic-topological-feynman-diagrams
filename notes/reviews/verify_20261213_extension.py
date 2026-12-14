@@ -2248,6 +2248,35 @@ def verify_unaligned():
         REV/("2026-12-13-unaligned"+ext) for ext in (".md",".json",".py")]
 
 
+def verify_rational_poles():
+    base=ROOT/"explore/circuit-general/rational-pole-closure"
+    a=read(base/"checks.json")
+    m=read(base/"mixed.json")
+    c=read(REV/"2026-12-13-rational-poles.json")
+    w=read(base/"wilson/checks.json")
+    j=read(base/"wilson/perpendicular/checks.json")["checks"]
+    k=read(REV/"2026-12-13-wilson-jets.json")
+    require(a["cycle"]["moments"]==165 and
+            sum(s["size"] for r in a["double"] for s in r["checked"])==938 and
+            [r["stopping_bound"] for r in a["double"]]==[5,6,5,6],"Rational pole tests")
+    for i,n,v in (("59",433,8923),("286",640,6418),("383",405,6418)):
+        require(m[i]["known"]==n and m[i]["low"]==c[i]["low"] and m[i]["box"]==c[i]["box"]
+                and sum(m[i]["box"])==c[i]["volume"]==v,"Mixed cotree volumes")
+    h=w["chambers"]
+    require(h["four"]+h["five"]+sum(r["checked"] for r in h["connected"])==684 and
+            sum(v["moments"] for v in w["moments"])==1728 and
+            j["4 labelled chambers with jets"]==3024 and j["line derivative identities"]==3850
+            and j["two-line insertion sums"]==889 and
+            k==dict(angle_coefficients=31360,half_poles=780,shape_identities=10080),
+            "Individual Wilson chambers")
+    return [base/f for f in ("README.md","reduce.py","checks.py","checks.json","mixed.py",
+            "mixed.json","wilson/README.md","wilson/checks.py","wilson/checks.json",
+            "wilson/perpendicular/README.md","wilson/perpendicular/moments.py",
+            "wilson/perpendicular/checks.py","wilson/perpendicular/checks.json")]+[
+            REV/("2026-12-13-"+name+ext) for name in ("rational-poles","wilson-jets")
+            for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2320,9 +2349,10 @@ def assessment():
     evidence += verify_single_ghost()
     evidence += verify_unmarked()
     evidence += verify_unaligned()
+    evidence += verify_rational_poles()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(3,8),
-                  "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(15,64), "D1": Fraction(1,8), "D3": Fraction(1,4)}
+                  "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(31,128), "D1": Fraction(1,8), "D3": Fraction(1,4)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
