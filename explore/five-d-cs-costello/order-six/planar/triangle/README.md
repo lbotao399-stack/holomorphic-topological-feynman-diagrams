@@ -17,7 +17,9 @@ The [fixed-triangle primitive](static.md) gives the
 [joined integral for each rank coefficient](join.md).
 The [single marked face](marked.md) and the
 [ternary tree inequalities](ternary.md) narrow the leading sixth
-coefficient to $-1/696<k_6^{\rm top}<1/829$.
+coefficient to $-1/696<k_6^{\rm top}<1/829$. The [radial comparison](radial_ratio.md)
+gives a strict positive lower bound for the entire marked area
+insertion and improves this to $-1/755<k_6^{\rm top}<1/912$.
 The [second enumeration](../../../../../notes/reviews/2026-12-13-ternary.md)
 reconstructs all the inequalities and checks the endpoint floors.
 

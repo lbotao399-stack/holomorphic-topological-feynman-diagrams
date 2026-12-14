@@ -5706,6 +5706,22 @@ def verify_terminal_blocks():
     return [b/"terminal_central.cpp"]+[b/(n+e) for n in keys+("terminal_central",) for e in (".md",".py",".json")]
 
 
+def verify_radial_insertion():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"radial_ratio.json")
+    v=x["radial"]
+    a=x["estimate"]
+    require([v["parameters"],v["radial"]]==[60,120]
+            and (v["lower_loss"][0]+1)*36<10**9
+            and (v["upper_excess"][0]+1)*200<7*10**9,
+            "Paired radial area comparison after deleting the marked vertex")
+    require(a["insertion"]==[44415404,356046738] and a["offset"]==[-114863344,-113564879]
+            and a["top"]==[-1324288135,1095859911]
+            and -10**12<755*a["top"][0] and 912*a["top"][1]<10**12,
+            "All 55 marked insertions and strict sixth-order leading rank bounds")
+    return [b/("radial_ratio"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5962,6 +5978,7 @@ def assessment():
     evidence += verify_original_labels()
     evidence += verify_signed1095()
     evidence += verify_terminal_blocks()
+    evidence += verify_radial_insertion()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
