@@ -40,6 +40,13 @@ realizes every first length from half the number of blocks rounded
 up to the full count. Already at that length the integrated words
 over the indicated sources span all powers of $\zeta(3)$ through $m$.
 
+The [entire shortest tensor](mixed.md) on diamonds has its first
+cancellation at 26 loops, with infinitely many examples and an
+[independent interval test](../../../notes/reviews/2026-12-13-mixed-diamonds.md).
+On the shared tetrahedra [one fixed integer source](fixed.md)
+already attains all powers at length $m$ for every $m$.
+See the [independent computation](../../../notes/reviews/2026-12-13-fixed-branch.md).
+
 ## Prescribed sources and six-loop coverage
 
 The [finite completion test](universal.md) decides whether given balanced

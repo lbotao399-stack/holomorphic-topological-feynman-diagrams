@@ -3985,6 +3985,23 @@ def verify_paired_triangles():
     return [b/(n+e) for n in ("bridge61","paired_triangles") for e in (".md",".py",".json")]
 
 
+def verify_mixed_entries():
+    b=ROOT/"explore/circuit-general/source-support"
+    x,u=read(b/"mixed.json"),read(REV/"2026-12-13-mixed-diamonds.json")
+    require(x["comparisons"]==5350 and u["reduced"]["scaled_tests"]==9100 and
+            len(x["census"])==len(u["statistics"])==16 and
+            all(z["m"]==m and z["all_words"]==w["all_words"]==(4*m+1)**m and
+                z["zero"]==w["zero"]=={13:17982537693120,16:508540032000}.get(m,0)
+                for m,(z,w) in enumerate(zip(x["census"],u["statistics"]),1)),
+            "Every shortest word through 32 loops by two different counts")
+    y,t=read(b/"fixed.json"),read(REV/"2026-12-13-fixed-branch.json")
+    require(y["binomial"]["fallback"]==[[2,1]] and y["binomial"]["small"]==[4,92,144]
+            and t["diagonals"]["small_squares"]==[9] and t["forms"]["grid_determinant"]=="47775744",
+            "Fixed rational source and all powers at the first length")
+    return [p/(n+e) for p,n in ((b,"mixed"),(b,"fixed"),(REV,"2026-12-13-mixed-diamonds"),(REV,"2026-12-13-fixed-branch"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4144,6 +4161,7 @@ def assessment():
     evidence += verify_reflected_stars()
     evidence += verify_auxiliary_frame()
     evidence += verify_paired_triangles()
+    evidence += verify_mixed_entries()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
