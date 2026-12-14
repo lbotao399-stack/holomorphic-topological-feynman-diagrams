@@ -6164,6 +6164,16 @@ def verify_disk_marks():
     return [b/("all_disks"+e) for e in (".md",".py",".json")]
 
 
+def verify_mixed_ward():
+    b=ROOT/"explore/twistor-type-i/twistor/heat"
+    x=read(b/"mixed_ward.json")
+    require([x[k]["terms"] for k in ("flat","curved","total")]==[54,432,378]
+            and [w["terms"] for w in x["holomorphic"]]==[144,176,104]
+            and [w["terms"] for w in x["metric"]]==[742,494]
+            and x["total"]["l1"]==1728,"Two-disk and sphere corrections for arbitrary mixed inputs")
+    return [b/("mixed_ward"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6449,6 +6459,7 @@ def assessment():
     evidence += verify_gauge_ward()
     evidence += verify_closed_leg()
     evidence += verify_disk_marks()
+    evidence += verify_mixed_ward()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

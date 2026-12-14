@@ -55,6 +55,12 @@ It allows arbitrary scalar multiplicity and open arity.
 With more than one two-form, the [open heat marks](all_disks.md)
 include a double line with two disks and a mixed box.
 
+For [all coefficients with open inputs](mixed_ward.md) one
+may add the corrected sphere in degree minus one and a
+holomorphic disk in degree zero. Together with the curvature
+terms these give local initial values up to degree zero for
+arbitrarily many external two-forms in that sector.
+
 ## Space, charges and domain
 
 Let
