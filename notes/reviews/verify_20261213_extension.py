@@ -5722,6 +5722,19 @@ def verify_radial_insertion():
     return [b/("radial_ratio"+e) for e in (".md",".py",".json")]
 
 
+def verify_factorial_lift():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x=read(b/"factorial.json")
+    r={i:v for g in x.values() for i,v in g.items()}
+    require(len(x)==39 and len(r)==sum(map(len,x.values()))==97
+            and sum(d["nodes"] for d in r.values())==10291
+            and sum(d["value"]>0 for d in r.values())==26
+            and sum(d["value"]<0 for d in r.values())==71
+            and r["1095"]==dict(nodes=240,determinant=2465,value=23762060680),
+            "Integrated spoke columns at unit grounded lengths on all supported disks")
+    return [b/("factorial"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5979,6 +5992,7 @@ def assessment():
     evidence += verify_signed1095()
     evidence += verify_terminal_blocks()
     evidence += verify_radial_insertion()
+    evidence += verify_factorial_lift()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

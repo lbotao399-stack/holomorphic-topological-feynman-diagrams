@@ -513,6 +513,10 @@ $-3141/10^{13}$ and $-2980/10^{13}$ respectively.
 The [full signed integral on disk 1153](signed64.md) is strictly below
 $-1942/10^{13}$ in the one-corner convention. The [angular checks](../../../../notes/reviews/2026-12-13-signed64.md)
 use the original eighteen lengths.
-There are 25 positive and 49 negative densities, 23 of both signs
+The [factorial moment formula](factorial.md) eliminates the entire
+exterior array for any even number of interior vertices. At sixth
+order its unit grounded lengths give 26 positive and 71 negative
+values. Before integrating the exterior array there are 25 positive
+and 49 negative densities, 23 of both signs
 and 2,433 identically zero. The complete sixth-order coefficients
 remain open.
