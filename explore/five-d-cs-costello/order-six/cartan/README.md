@@ -411,4 +411,8 @@ leave five scalar sums in dimension four. For core one the [rational coefficient
 [rigorous enclosures](positive.md) prove strict positivity of the
 two-angle part at the marked control. On the six triangle-free six-loop
 cores [seven length integrations](adjacent7.md) reduce 358 placements
-to thirteen sums in dimension seven. The integrated coefficients remain open.
+to thirteen sums in dimension seven. The [physical rank check](adjacent7test.md)
+retains all thirteen columns after the first of the two new integrations.
+A [ninth integration](ninth.md) gives dimension five for all twenty
+triangular six-loop sums. The [independent calculation](../../../../notes/reviews/2026-12-13-cartan-ninth.md)
+checks 24 grounded response charts. The integrated coefficients remain open.

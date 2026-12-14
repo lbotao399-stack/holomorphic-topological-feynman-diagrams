@@ -3672,6 +3672,22 @@ def verify_common_angles():
     return [b/(n+e) for n in ("adjacent7","lift","positive") for e in (".md",".py",".json")]
 
 
+def verify_cartan_ninth():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    s,t=read(b/"ninth.json"),read(b/"adjacent7test.json")["cores"]
+    u=read(REV/"2026-12-13-cartan-ninth.json")
+    require(s["checks"]==59 and set(s["cores"])==set(u["cores"]) and len(s["cores"])==8
+            and u["solves"]==1314 and u["transport"]==50 and all(len(x)==3 for x in u["cores"].values())
+            and u["control"]==dict(coefficient="202353/1771787248000000",log_argument="542573/542082"),
+            "Ninth integration and independent response charts")
+    rows=[t[str(i)] for i in (49,52,53,54,57,65)]
+    require(sum(x["placements"] for x in rows)==358 and [x["tested_rank"] for x in rows]==[2,2,3,2,2,2]
+            and all(x["tested_rank"]==x["rank"] for x in rows)
+            and [x["residual_rank"] for x in rows]==[1,1,1,1,2,2],"Physical ranks on six adjacent cores")
+    return [p/(n+e) for p,n in ((b,"adjacent7test"),(b,"ninth"),(REV,"2026-12-13-cartan-ninth"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3813,6 +3829,7 @@ def assessment():
     evidence += verify_marked_angles()
     evidence += verify_response_fibers()
     evidence += verify_common_angles()
+    evidence += verify_cartan_ninth()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(15,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
