@@ -1,4 +1,4 @@
-"""First-transfer evaluation on V7_2 with one or no direct edge."""
+"""First-transfer evaluation on V7_0 and V7_2 with one or no direct edge."""
 
 from argparse import ArgumentParser
 from pathlib import Path
@@ -69,7 +69,7 @@ def select(index):
     )
     route = ref["route"].copy()
     target = route["core"]
-    assert target == "V7_2" and route["centers"] in ([5], [2])
+    assert (target, route["centers"]) in (("V7_2", [5]), ("V7_2", [2]), ("V7_0", [0]))
     route["edges"] = tuple(map(tuple, route["edges"]))
     TARGETS.setdefault(target, (target, False, SKEL[target]))
     return ref, route
@@ -80,9 +80,15 @@ def main(index, folder, job):
     if index == 181:
         end.SparseEngine = IntegerEngine
     sq.star = blocked
-    assert end.ROWS[index]["edges"][15] == ([7, 11] if index == 181 else [10, 11])
+    assert end.ROWS[index]["edges"][15] == (
+        {181: [7, 11], 152: [8, 9], 169: [9, 10]}.get(index, [10, 11])
+    )
     folder.mkdir(exist_ok=True, parents=True)
     if job == "batch":
+        if index in (81, 152, 169, 196):
+            import paired_basis
+
+            paired_basis.r.sum_products = paired_basis.total
         for k in end.preparation(index)[2]:
             if (folder / f"{k}.done.json").exists():
                 continue
@@ -133,7 +139,7 @@ def main(index, folder, job):
 
 if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
-    p.add_argument("index", type=int, choices=(171, 181, 182, 187))
+    p.add_argument("index", type=int, choices=(81, 152, 169, 171, 181, 182, 187, 196))
     p.add_argument("--archive", type=Path, required=True)
     p.add_argument("--worker", choices=("scalar", "batch", "check"))
     args = p.parse_args()

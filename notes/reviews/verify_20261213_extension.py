@@ -6758,6 +6758,22 @@ def verify_undeformed_face():
             +[REV/("2026-12-14-"+n+e) for n in ("stars","spectral","star-periods") for e in (".md",".py",".json")])
 
 
+def verify_reflected():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    n="2026-12-14-z5-reflection"
+    rs=read(REV/(n+".json"))
+    for r,(i,k,c,u,v) in zip(rs,((81,4,28,2928625,195698),(196,5,17,4518143,315269)),strict=True):
+        g=read(b/("current_%d.json"%i))
+        require(g["index"]==r["chart"]["index"]==i and g["rank"]==33 and r["chart"]["solves"]==2600
+                and len(r["planes"])==len(g["integrals"])==14 and g["checks"]["row_rank"]==k
+                and len(g["currents"])==16 and g["checks"]["signs"].count(1)==c and g["checks"]["signs"].count(-1)==48-c
+                and sum(a["terms"] for a in r["chart"]["slots"])==u and sum(a["rows"] for a in r["planes"])==v,"reflected first currents")
+    y=read(b/"direct_three.json")
+    require(len(y["good"])==198 and len(y["classes"])==499 and y["low_rank"]==36
+            and y["sizes"]==[[1,452],[2,3],[3,43],[7,1]],"common triples and septic field tests")
+    return [b/"path_few.py",b/"current_81.json",b/"current_196.json"]+[p/(a+e) for p,a in ((b,"direct_three"),(REV,n)) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7083,6 +7099,7 @@ def assessment():
     evidence += verify_pair_orbits()
     evidence += verify_global_bcov()
     evidence += verify_undeformed_face()
+    evidence += verify_reflected()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(1535,4096), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
