@@ -5936,6 +5936,27 @@ def verify_finite_wilson():
             for e in (".md",".py",".json")]
 
 
+def verify_chain_radial():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    x=read(b/"current_116.json")
+    a=read(b/"radial_116.json")["orbit"]
+    y=read(REV/"2026-12-13-z5-radial.json")["geometry"]
+    require(x["index"]==116 and len(x["currents"])==16 and x["checks"]["signs"].count(1)==18
+            and sum(r["scalar_terms"] for r in x["integrals"])==1840445
+            and a["degree"]==10 and a["real"]==y["real"]==4 and a["profiles"]==y["factors"]
+            and a["ranks"]==[4,7,8,9] and y["minor"]["determinant"]==808,
+            "Radial derivative at the split edge on 116")
+    s=read(b/"chain_boundary.json")
+    z=read(REV/"2026-12-13-chain-square.json")
+    require(s["index"]==112 and s["edge"]==8 and s["source"]==[10,11]
+            and s["square"]==z["square"]=={"1":"-21382154941033/29285210550435840000",
+                "z3":"-232557108163/118632218664960000","z5":"19617989/6590678814720"},
+            "Exterior dipole and deleted chain on 112")
+    return [b/"current_116.json"]+[p/(n+e)
+            for p,n in ((b,"chain_boundary"),(b,"radial_116"),(REV,"2026-12-13-z5-radial"),(REV,"2026-12-13-chain-square"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6207,6 +6228,7 @@ def assessment():
     evidence += verify_affine_all()
     evidence += verify_cartan_ball()
     evidence += verify_finite_wilson()
+    evidence += verify_chain_radial()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(47,128), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
