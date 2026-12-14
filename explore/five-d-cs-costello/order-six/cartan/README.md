@@ -430,4 +430,8 @@ leave one positive ratio for all 58 terms. The
 fifteen inner marks on core 0. The [shared network on 58](shared.md)
 takes all twenty six-loop triangular sums to dimension four. The
 [paired trees](paired8.md) give dimension six on four sums from 57 and
-65. The integrated coefficients remain open.
+65. The [moving cubic](elliptic0.md) leaves one ratio also for the
+fourteen exterior marks on core 0. On six loops the [direct edge](direct.md)
+on 50, 56 and 59 leaves two variables for eight sums, and the
+[second triangle](doubled.md) on 62 leaves three for two sums.
+The integrated coefficients remain open.

@@ -3894,6 +3894,21 @@ def verify_unit_tags():
             REV/"2026-12-13-mass-period.md"]
 
 
+def verify_twelve_direct():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,t,y=[read(b/(n+".json")) for n in ("direct","doubled","elliptic0")]
+    require([x["cores"][i]["trees"][0] for i in ("50","56","59")]==[1599,1463,1488]
+            and all(z["checks"]==576 for z in x["cores"].values()) and x["moments"]==1211
+            and x["controls"]["core"][-1]=="-1/60 + sqrt(3)/40","Direct edge at terminals")
+    require(t["chart"]["identities"]==7 and t["graph"]["checks"]==27 and
+            t["graph"]["base"]["cycle"]==28681 and Fraction(t["graph"]["base"]["derivative"]),
+            "Second triangle on core 62")
+    require(y["graph"]["cotrees"]==363 and y["graph"]["automorphisms"]==12 and
+            sum(j[0] for j in y["graph"]["exterior_marks"].values())==14 and
+            y["positive"]["eleven"]=="7*pi**4/288","Complete elliptic control on core zero")
+    return [b/(n+e) for n in ("direct","doubled","elliptic0") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4047,6 +4062,7 @@ def assessment():
     evidence += verify_remaining_shapes()
     evidence += verify_distinct_paths()
     evidence += verify_unit_tags()
+    evidence += verify_twelve_direct()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
