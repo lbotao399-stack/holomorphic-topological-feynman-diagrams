@@ -4518,6 +4518,21 @@ def verify_disk_edges():
         b/"edge_poles_main.cpp"]
 
 
+def verify_contact_weights():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    x,y=read(b/"jet-threshold.json"),read(b/"field-spin.json")
+    z=read(REV/"2026-12-13-contact-local.json")
+    require(x["n_max"]==x["D_max"]==24 and x["capacity_tests"]==458367 and
+            x["paired_endpoint_moments"]==8100 and x["oriented_color_tests"]==648
+            and z["loads"]==[7250058,67712] and z["moments"][1][2]=="21/20",
+            "Local derivative thresholds")
+    require(y["tensor_weights"]["all"]=={"-2":64,"-1":256,"0":384,"1":256,"2":64}
+            and y["surviving_exterior_weights"]==90 and y["oriented_pauli_chains"]==460
+            and y["positive_fan_moments"]==500, "Tangent weights and all positive orders")
+    return [d/(n+e) for d,n in ((b,"field-spin"),(b,"jet-threshold"),
+            (REV,"2026-12-13-contact-local")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4704,6 +4719,7 @@ def assessment():
     evidence += verify_contact_length()
     evidence += verify_two_center_packing()
     evidence += verify_disk_edges()
+    evidence += verify_contact_weights()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

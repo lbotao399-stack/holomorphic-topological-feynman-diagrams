@@ -357,6 +357,12 @@ determines the least uniform length at each order. An
 [independent calculation](../../../../notes/reviews/2026-12-13-contact-rank.md)
 gives the exact lengths at two colors and sharpens the high-rank threshold.
 
+For local invariant data the least derivative order is known at
+[three or more colors](jet-threshold.md) and at [two colors](../../../../notes/reviews/2026-12-13-contact-local.md).
+Allowing nonlocal assignments to ordinary polyvector fields still leaves a
+[tangent weight obstruction](field-spin.md) at every positive fan order
+under the stated naturality and equivariance hypotheses.
+
 ## Exact slot check
 
 [Verifier](check.py) · [Receipt](checks.json)
