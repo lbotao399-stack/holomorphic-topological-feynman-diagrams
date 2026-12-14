@@ -5882,6 +5882,21 @@ def verify_integrated_charges():
     return [p/(n+e) for p,n in ((b,"integrated"),(REV,v)) for e in (".md",".py",".json")]
 
 
+def verify_affine_all():
+    b=ROOT/"explore/twistor-type-i/twistor/auxiliary"
+    x=read(b/"transport.json")
+    y=read(b/"generating.json")
+    require(sorted(x)==["2","3","4","5"]
+            and all(r[0]["parity_dims"]==r[0]["parity_ranks"]==[1,0] for r in x.values())
+            and [x[str(i)][1]["parity_ranks"] for i in range(2,6)]==[[4,4],[5,6],[5,6],[5,6]]
+            and [x[str(i)][2]["dimension"] for i in range(2,6)]==[17,51,70,72],
+            "Regular mixed disk ranks and the unique odd ambiguity")
+    require([(y[k]["terms"],y[k]["l1"]) for k in ("scalar","closed","opened","overlap")]
+            ==[(110,536),(184,384),(322,556),(416,900)],
+            "Unrestricted mixed translation, both trees and scalar variation")
+    return [b/(n+e) for n in ("generating","transport") for e in (".py",".md",".json")]+[REV/"2026-12-14-affine.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6150,9 +6165,10 @@ def assessment():
     evidence += verify_riesz_mesh()
     evidence += verify_two_terminal_horn_forms()
     evidence += verify_integrated_charges()
+    evidence += verify_affine_all()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
-                  "B5": Fraction(93,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(47,128), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

@@ -21,6 +21,10 @@ is an explicit regular affine transition for the interaction
 at this component. On divergence-free inputs the discrepancy is
 zero, in agreement with the [primary theorem](../README.md#gluing-on-the-propagating-fields).
 
+The [all-order transition](transport.md) transports the solution
+spaces of the two recursions. The [closed mixed formula](generating.md)
+determines the disk translation with every number of moving scalar labels.
+
 ## The part independent of the choice of primitives
 
 Take coordinates $y=(z,v_1,v_2)$, transition
