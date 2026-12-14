@@ -3,6 +3,7 @@
 [Calculation](../../explore/circuit-general/bulk3-angular/wagner/double.md) ·
 [Verifier](2026-12-13-wagner-stream.py) ·
 [Receipt for 322](2026-12-13-wagner-stream-322.json) ·
+[Receipt for 330](2026-12-13-wagner-stream-330.json) ·
 [Receipt for 335](2026-12-13-wagner-stream-335.json) ·
 [Receipt for 354](2026-12-13-wagner-stream-354.json) ·
 [Receipt for 357](2026-12-13-wagner-stream-357.json) ·
@@ -120,6 +121,7 @@ the signed bare period by $10^{28}$ using the
 | Graph | Scalar terms | Terminal rows | Path coefficients | Product plane | Path plane | Floor |
 |---|---:|---:|---:|---:|---:|---:|
 | [322](2026-12-13-wagner-stream-322.json) | 95,490 | 1,838,250 | 463,783 | 16,461 | 23,192 | 11111157491026041 |
+| [330](2026-12-13-wagner-stream-330.json) | 275,794 | 8,869,314 | 2,230,808 | 16,792 | 30,323 | −344596099041957274 |
 | [335](2026-12-13-wagner-stream-335.json) | 101,834 | 4,994,396 | 967,070 | 17,505 | 22,984 | −3935130565123377 |
 | [354](2026-12-13-wagner-stream-354.json) | 1,253,715 | 16,900,464 | 4,340,151 | 17,479 | 30,184 | −68955874431958346 |
 | [357](2026-12-13-wagner-stream-357.json) | 293,028 | 3,117,466 | 510,196 | 16,554 | 29,332 | −23632171555821648 |
@@ -140,6 +142,17 @@ on 441 distinct factors. Negative orders $-4$ through $-1$ on
 products and $-5$ through $-1$ on paths cancel separately.
 With the direct addition the five finite coefficients agree with
 [the production value](../../explore/circuit-general/bulk3-angular/wagner/322.json).
+
+For 330 the two charts pass at 2,500 original determinant evaluations.
+The 15 spectator classes have minimum strict-cut margin one,
+as do the terminal records. All 2,230,808 path coefficients agree.
+The ordinary two-point terms and signed-axis moment calculations
+give 21,994 grouped products on 386 distinct scalar factors.
+Independent real Euler integration cancels the orders $-4$ through
+$-1$ on the products and $-5$ through $-1$ on the paths. Their
+finite orders and the direct products sum to the
+[reported value](../../explore/circuit-general/bulk3-angular/wagner/330.json)
+in all five channels.
 
 For 335 both charts pass in 2,500 original determinant evaluations.
 The 17 spectator classes contain 432 terms with paired sum $-1$.
