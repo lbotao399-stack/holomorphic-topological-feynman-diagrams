@@ -1,5 +1,9 @@
 # A one-handle coefficient from two marked angular responses
 
+The [transverse brane calculation](perpendicular/README.md) derives the
+point coupling for a frozen probe. The [polynomial extension](perpendicular/tachyon.md)
+fixes the operator ordering of its normal-coordinate source.
+
 Use the resolved D3 insertion and normal linking condition of the
 [annular calculation](../annular-ward/README.md), including its
 [angular source](../annular-ward/backreaction.md) and the ordered

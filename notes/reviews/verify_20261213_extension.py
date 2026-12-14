@@ -2116,6 +2116,28 @@ def verify_prism_words():
             REV/("2026-12-13-aligned-currents"+ext) for ext in (".md",".json",".py")]
 
 
+def verify_transverse_probe():
+    base=ROOT/"explore/twisted-holography-N4/annular-handle/perpendicular"
+    a=read(base/"checks.json")
+    b=read(base/"tachyon.json")
+    c=read(REV/"2026-12-13-annular-perpendicular.json")
+    d=read(REV/"2026-12-13-annular-tachyon.json")
+    require(a["ordered_residues"]==720 and len(a["operator_tests"])==9 and
+            sum(r[2] for r in a["operator_tests"])==4320 and len(c["mass"])==24 and
+            len(c["full_tag_ward"])==16 and sum(r["ghost_generators"] for r in
+            c["full_tag_ward"])==600 and sum(r["mixed_half"] for r in
+            c["full_tag_ward"])==3600, "Mixed trace and matrix-source Ward test")
+    t=b["noncommuting"]
+    require(b["words"]==9841 and b["monomials"]==165 and b["homotopies"]==1320
+            and sum(r["matrix_entries"] for r in d["polarization"])==1485 and
+            Fraction(t["determinant"])==Fraction(d["block"]["scaled_by_six"][-1],6**4)
+            ==Fraction(2287,18) and int(t["ordered_control"])==d["block"]["fixed_word"][-1]==116,
+            "Normal polynomial and symmetrized determinant")
+    return [base/f for f in ("README.md","check.py","checks.json","tachyon.md",
+            "tachyon.py","tachyon.json")]+[REV/("2026-12-13-annular-"+s+ext) for s in
+            ("perpendicular","tachyon") for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2182,6 +2204,7 @@ def assessment():
     evidence += verify_handle()
     evidence += verify_half_plane_cuts()
     evidence += verify_prism_words()
+    evidence += verify_transverse_probe()
     increments = {"B1": Fraction(1,4), "A1": Fraction(11,32), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(3,8),
                   "B5": Fraction(11,32), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(15,64), "D3": Fraction(1,4)}
