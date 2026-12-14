@@ -110,6 +110,10 @@ denominator if it varies. Then $\sqrt C D^j$ is log concave.
 Its increasing variation is at most its supremum and the
 decreasing part can only lower the integral.
 
+For two free rows a [convex boundary estimate](variation.md)
+controls the signed integral. A [moment comparison](downset.md)
+applies to products of row integrals in any dimension.
+
 ## Counting possible positive contributions
 
 Use the alternating forests of the [star calculation](star_bounds.md),

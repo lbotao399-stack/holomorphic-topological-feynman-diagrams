@@ -4533,6 +4533,16 @@ def verify_contact_weights():
             (REV,"2026-12-13-contact-local")) for e in (".md",".py",".json")]
 
 
+def verify_planar_variation():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x,y=read(b/"variation.json"),read(b/"holder_rows.json")
+    require(x["polygons"]==6000 and Fraction(1999,1000)<Fraction(x["lower_on_thin_rectangle"])<2
+            and (x["mixed"],x["strict"])==(3360,2016) and
+            (y["checks"],y["strict"],y["equal"])==(1400,900,500)
+            and Fraction(y["least_strict_ratio"])>1, "Planar variation and row integrals")
+    return [b/"downset.md"]+[b/(n+e) for n in ("variation","holder_rows") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4720,6 +4730,7 @@ def assessment():
     evidence += verify_two_center_packing()
     evidence += verify_disk_edges()
     evidence += verify_contact_weights()
+    evidence += verify_planar_variation()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
