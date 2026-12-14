@@ -5735,6 +5735,23 @@ def verify_factorial_lift():
     return [b/("factorial"+e) for e in (".md",".py",".json")]
 
 
+def verify_complete_direction_lists():
+    b=ROOT/"explore/circuit-general/twistor-completion/first"
+    p="2026-12-13-"
+    x=read(b/"paired_directions.json")
+    y,z,w=[read(REV/(p+k+".json")) for k in ("paired-directions","nine-fields-424","cycle-all")]
+    require(x["graphs"]==sum(y["rows"].values())==z["checked"]==w["graphs"]==424
+            and len(x["pairs"])==15 and x["fields"]==2868
+            and [len(x["triples"][v]) for v in ("with_Q","with_C","alone_Q","alone_C")]==[456,49,430,44]
+            and y["private_min_bits"]==275, "Paired first readings over all three levels")
+    require(set(range(1,28))-set(z["real_failures"])=={24,26}
+            and w["discriminants"]==74426 and w["top"]==12097 and w["failures"]==28,
+            "All direction lists on the 27 cuts and complete cycle-field independence")
+    return [a/(n+e) for a,n in ((b,"paired_directions"),(REV,p+"paired-directions"),
+            (REV,p+"nine-fields-424"),(REV,p+"cycle-all")) for e in (".md",".json",".py")
+            if n!=p+"cycle-all" or e!=".py"]+[REV/(p+"cycle-fields.py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5993,6 +6010,7 @@ def assessment():
     evidence += verify_terminal_blocks()
     evidence += verify_radial_insertion()
     evidence += verify_factorial_lift()
+    evidence += verify_complete_direction_lists()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

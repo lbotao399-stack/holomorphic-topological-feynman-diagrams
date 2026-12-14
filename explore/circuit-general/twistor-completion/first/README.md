@@ -1,5 +1,10 @@
 # First twistor currents and small sets of original edges
 
+For the 424 nonzero tensors at the first three levels, see
+[paired directions](paired_directions.md), the [independent matrix calculation](../../../../notes/reviews/2026-12-13-paired-directions.md),
+[all 27 common cuts](../../../../notes/reviews/2026-12-13-nine-fields-424.md) and
+[the complete cycle fields](../../../../notes/reviews/2026-12-13-cycle-all.md).
+
 Use the [historical table](../kernels.json), preserving every oriented
 edge, source entry and component. The [121 tensors](first.json) give all
 5,808 first moments for the nonvanishing class R1 graphs with
