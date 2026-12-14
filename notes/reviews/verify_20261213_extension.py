@@ -4639,6 +4639,17 @@ def verify_classical_defect():
     return [a/(n+e) for a,n in ((b,"classical-defect"),(REV,"2026-12-13-contact-symbols")) for e in (".md",".py",".json")]
 
 
+def verify_laplace_tail():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"laplace_tail.json")
+    require([r["interior"] for r in x]==[2,4,6] and [r["cutoff_for_1e6"] for r in x]==[10,20,29]
+            and [r["subgraphs"] for r in x]==[1,63,23935]
+            and x[-1]["constant"]=="646821722195250175526338516667/169869312000000"
+            and all(9*32**(r["cutoff_for_1e6"]-1)<=(4*10**6*Fraction(r["constant"]))**2
+                    <9*32**r["cutoff_for_1e6"] for r in x),"Integrated absolute Hermite tails")
+    return [b/("laplace_tail"+ext) for ext in (".md",".py",".json")]+[REV/"2026-12-13-laplace-tail.py"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4833,6 +4844,7 @@ def assessment():
     evidence += verify_six_forks()
     evidence += verify_three_T()
     evidence += verify_classical_defect()
+    evidence += verify_laplace_tail()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

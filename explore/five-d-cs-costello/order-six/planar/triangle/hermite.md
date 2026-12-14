@@ -6,8 +6,9 @@ can be evaluated by signed counts of **linear** systems on bounded
 real integration domains. At fixed distinct interior positions the
 series converges geometrically. We also prove absolute summability
 after integrating the positions, with an explicit tail independent
-of any separation assumption. The general bound is large. It does
-not decide the sign at order six.
+of any separation assumption. The [sharper tail estimate](laplace_tail.md)
+uses only linear systems and gains the full exponent $5/2$ without a
+polynomial loss. The sign at order six remains open.
 
 ## Formula
 
