@@ -1,0 +1,241 @@
+validate.py seed=20261214 per-family=6 jobs=4 timeout=300s budget=1000s
+== counts
+PASS  counts D=2 n=1: re-enumeration = stored IDs (order and edges)
+PASS  counts D=2 n=1: IDs D2n1-1..1
+PASS  counts D=2 n=1: certificate idempotent (25 sampled)
+PASS  counts D=2 n=1: htk _check_admissible (25 sampled)
+PASS  counts D=2 n=1: htk.catalog.enumerate_tight count 1
+PASS  counts D=2 n=1: results/graph_counts.txt total=1 SP=1
+PASS  counts D=2 n=1: atlas/REPORT.md §2 graphs=1 SP=1
+PASS  counts D=2 n=2: re-enumeration = stored IDs (order and edges)
+PASS  counts D=2 n=2: IDs D2n2-1..1
+PASS  counts D=2 n=2: certificate idempotent (25 sampled)
+PASS  counts D=2 n=2: htk _check_admissible (25 sampled)
+PASS  counts D=2 n=2: htk.catalog.enumerate_tight count 1
+PASS  counts D=2 n=2: results/graph_counts.txt total=1 SP=1
+PASS  counts D=2 n=2: atlas/REPORT.md §2 graphs=1 SP=1
+PASS  counts D=2 n=3: re-enumeration = stored IDs (order and edges)
+PASS  counts D=2 n=3: IDs D2n3-1..3
+PASS  counts D=2 n=3: certificate idempotent (25 sampled)
+PASS  counts D=2 n=3: htk _check_admissible (25 sampled)
+PASS  counts D=2 n=3: htk.catalog.enumerate_tight count 3
+PASS  counts D=2 n=3: results/graph_counts.txt total=3 SP=2
+PASS  counts D=2 n=3: atlas/REPORT.md §2 graphs=3 SP=2
+PASS  counts D=2 n=4: re-enumeration = stored IDs (order and edges)
+PASS  counts D=2 n=4: IDs D2n4-1..13
+PASS  counts D=2 n=4: certificate idempotent (25 sampled)
+PASS  counts D=2 n=4: htk _check_admissible (25 sampled)
+PASS  counts D=2 n=4: htk.catalog.enumerate_tight count 13
+PASS  counts D=2 n=4: results/graph_counts.txt total=13 SP=5
+PASS  counts D=2 n=4: atlas/REPORT.md §2 graphs=13 SP=5
+PASS  counts D=2 n=5: re-enumeration = stored IDs (order and edges)
+PASS  counts D=2 n=5: IDs D2n5-1..70
+PASS  counts D=2 n=5: certificate idempotent (25 sampled)
+PASS  counts D=2 n=5: htk _check_admissible (25 sampled)
+PASS  counts D=2 n=5: htk.catalog.enumerate_tight count 70
+PASS  counts D=2 n=5: results/graph_counts.txt total=70 SP=12
+PASS  counts D=2 n=5: atlas/REPORT.md §2 graphs=70 SP=12
+PASS  counts D=2 n=6: re-enumeration = stored IDs (order and edges)
+PASS  counts D=2 n=6: IDs D2n6-1..608
+PASS  counts D=2 n=6: certificate idempotent (25 sampled)
+PASS  counts D=2 n=6: htk _check_admissible (25 sampled)
+PASS  counts D=2 n=6: htk.catalog.enumerate_tight count 608
+PASS  counts D=2 n=6: results/graph_counts.txt total=608 SP=39
+PASS  counts D=2 n=6: atlas/REPORT.md §2 graphs=608 SP=39
+PASS  counts D=2 n=7: re-enumeration = stored IDs (order and edges)
+PASS  counts D=2 n=7: IDs D2n7-1..7222
+PASS  counts D=2 n=7: certificate idempotent (25 sampled)
+PASS  counts D=2 n=7: htk _check_admissible (25 sampled)
+PASS  counts D=3 n=1: re-enumeration = stored IDs (order and edges)
+PASS  counts D=3 n=1: IDs D3n1-1..1
+PASS  counts D=3 n=1: certificate idempotent (25 sampled)
+PASS  counts D=3 n=1: htk _check_admissible (25 sampled)
+PASS  counts D=3 n=1: htk.catalog.enumerate_tight count 1
+PASS  counts D=3 n=1: results/graph_counts.txt total=1 SP=1
+PASS  counts D=3 n=1: atlas/REPORT.md §2 graphs=1 SP=1
+PASS  counts D=3 n=2: re-enumeration = stored IDs (order and edges)
+PASS  counts D=3 n=2: IDs D3n2-1..2
+PASS  counts D=3 n=2: certificate idempotent (25 sampled)
+PASS  counts D=3 n=2: htk _check_admissible (25 sampled)
+PASS  counts D=3 n=2: htk.catalog.enumerate_tight count 2
+PASS  counts D=3 n=2: results/graph_counts.txt total=2 SP=2
+PASS  counts D=3 n=2: atlas/REPORT.md §2 graphs=2 SP=2
+PASS  counts D=3 n=3: re-enumeration = stored IDs (order and edges)
+PASS  counts D=3 n=3: IDs D3n3-1..16
+PASS  counts D=3 n=3: certificate idempotent (25 sampled)
+PASS  counts D=3 n=3: htk _check_admissible (25 sampled)
+PASS  counts D=3 n=3: htk.catalog.enumerate_tight count 16
+PASS  counts D=3 n=3: results/graph_counts.txt total=16 SP=10
+PASS  counts D=3 n=3: atlas/REPORT.md §2 graphs=16 SP=10
+PASS  counts D=3 n=4: re-enumeration = stored IDs (order and edges)
+PASS  counts D=3 n=4: IDs D3n4-1..230
+PASS  counts D=3 n=4: certificate idempotent (25 sampled)
+PASS  counts D=3 n=4: htk _check_admissible (25 sampled)
+PASS  counts D=3 n=4: atlas/REPORT.md §2 graphs=230 SP=66
+PASS  counts D=3 n=5: re-enumeration = stored IDs (order and edges)
+PASS  counts D=3 n=5: IDs D3n5-1..6856
+PASS  counts D=3 n=5: certificate idempotent (25 sampled)
+PASS  counts D=3 n=5: htk _check_admissible (25 sampled)
+PASS  counts D=4 n=1: re-enumeration = stored IDs (order and edges)
+PASS  counts D=4 n=1: IDs D4n1-1..1
+PASS  counts D=4 n=1: certificate idempotent (25 sampled)
+PASS  counts D=4 n=1: htk _check_admissible (25 sampled)
+PASS  counts D=4 n=1: htk.catalog.enumerate_tight count 1
+PASS  counts D=4 n=1: results/graph_counts.txt total=1 SP=1
+PASS  counts D=4 n=1: atlas/REPORT.md §2 graphs=1 SP=1
+PASS  counts D=4 n=2: re-enumeration = stored IDs (order and edges)
+PASS  counts D=4 n=2: IDs D4n2-1..3
+PASS  counts D=4 n=2: certificate idempotent (25 sampled)
+PASS  counts D=4 n=2: htk _check_admissible (25 sampled)
+PASS  counts D=4 n=2: htk.catalog.enumerate_tight count 3
+PASS  counts D=4 n=2: results/graph_counts.txt total=3 SP=3
+PASS  counts D=4 n=2: atlas/REPORT.md §2 graphs=3 SP=3
+PASS  counts D=4 n=3: re-enumeration = stored IDs (order and edges)
+PASS  counts D=4 n=3: IDs D4n3-1..42
+PASS  counts D=4 n=3: certificate idempotent (25 sampled)
+PASS  counts D=4 n=3: htk _check_admissible (25 sampled)
+PASS  counts D=4 n=3: atlas/REPORT.md §2 graphs=42 SP=22
+PASS  counts D=4 n=4: re-enumeration = stored IDs (order and edges)
+PASS  counts D=4 n=4: IDs D4n4-1..1798
+PASS  counts D=4 n=4: certificate idempotent (25 sampled)
+PASS  counts D=4 n=4: htk _check_admissible (25 sampled)
+PASS  counts D=5 n=1: re-enumeration = stored IDs (order and edges)
+PASS  counts D=5 n=1: IDs D5n1-1..1
+PASS  counts D=5 n=1: certificate idempotent (25 sampled)
+PASS  counts D=5 n=1: htk _check_admissible (25 sampled)
+PASS  counts D=5 n=1: htk.catalog.enumerate_tight count 1
+PASS  counts D=5 n=1: results/graph_counts.txt total=1 SP=1
+PASS  counts D=5 n=1: atlas/REPORT.md §2 graphs=1 SP=1
+PASS  counts D=5 n=2: re-enumeration = stored IDs (order and edges)
+PASS  counts D=5 n=2: IDs D5n2-1..4
+PASS  counts D=5 n=2: certificate idempotent (25 sampled)
+PASS  counts D=5 n=2: htk _check_admissible (25 sampled)
+PASS  counts D=5 n=2: atlas/REPORT.md §2 graphs=4 SP=4
+PASS  counts D=5 n=3: re-enumeration = stored IDs (order and edges)
+PASS  counts D=5 n=3: IDs D5n3-1..116
+PASS  counts D=5 n=3: certificate idempotent (25 sampled)
+PASS  counts D=5 n=3: htk _check_admissible (25 sampled)
+PASS  counts D=5 n=3: atlas/REPORT.md §2 graphs=116 SP=60
+PASS  counts D=6 n=1: re-enumeration = stored IDs (order and edges)
+PASS  counts D=6 n=1: IDs D6n1-1..1
+PASS  counts D=6 n=1: certificate idempotent (25 sampled)
+PASS  counts D=6 n=1: htk _check_admissible (25 sampled)
+PASS  counts D=6 n=1: htk.catalog.enumerate_tight count 1
+PASS  counts D=6 n=1: results/graph_counts.txt total=1 SP=1
+PASS  counts D=6 n=1: atlas/REPORT.md §2 graphs=1 SP=1
+PASS  counts D=6 n=2: re-enumeration = stored IDs (order and edges)
+PASS  counts D=6 n=2: IDs D6n2-1..5
+PASS  counts D=6 n=2: certificate idempotent (25 sampled)
+PASS  counts D=6 n=2: htk _check_admissible (25 sampled)
+PASS  counts D=6 n=2: atlas/REPORT.md §2 graphs=5 SP=5
+PASS  counts D=6 n=3: re-enumeration = stored IDs (order and edges)
+PASS  counts D=6 n=3: IDs D6n3-1..242
+PASS  counts D=6 n=3: certificate idempotent (25 sampled)
+PASS  counts D=6 n=3: htk _check_admissible (25 sampled)
+PASS  counts D=6 n=3: atlas/REPORT.md §2 graphs=242 SP=111
+== cross-file
+PASS  cross V0050 D2n4-13: full_ward polynomial at catalogue source = catalogue.json value {'1': '-11/432'}
+PASS  cross V0051 D2n4-11: full_ward polynomial at catalogue source = catalogue.json value {'1': '7/192'}
+PASS  cross V0052 D2n4-10: full_ward polynomial at catalogue source = catalogue.json value {'1': '433/2880'}
+PASS  cross V0053 D2n4-9: full_ward polynomial at catalogue source = catalogue.json value {'1': '-8719/13824'}
+PASS  cross V0054 D2n4-8: full_ward polynomial at catalogue source = catalogue.json value {'1': '1481111/2419200', 'z3': '-12/175'}
+PASS  cross V0055 D2n4-7: full_ward polynomial at catalogue source = catalogue.json value {'1': '-35/1728'}
+PASS  cross V0056 D2n4-6: full_ward polynomial at catalogue source = catalogue.json value {'1': '-2017/15120', 'z3': '29/420'}
+PASS  cross V0057 D2n4-12: full_ward polynomial at catalogue source = catalogue.json value {'1': '221351/151200', 'z3': '-466/525'}
+PASS  cross V0058 D2n4-3: full_ward polynomial at catalogue source = catalogue.json value {'1': '-714581/86400', 'z3': '-1559/75', 'z5': '1433/45'}
+PASS  cross V0059 D2n4-5: full_ward polynomial at catalogue source = catalogue.json value {'1': '-163657/1209600', 'z3': '347/4200'}
+PASS  cross V0060 D2n4-4: full_ward polynomial at catalogue source = catalogue.json value {'1': '4827313/604800', 'z3': '12433/600', 'z5': '-3323/105'}
+PASS  cross V0061 D2n4-1: full_ward polynomial at catalogue source = catalogue.json value {'1': '-190567/172800', 'z3': '40217/25200', 'z5': '-467/630'}
+PASS  cross V0062 D2n4-2: full_ward polynomial at catalogue source = catalogue.json value {'1': '-789/640', 'z3': '59/80'}
+== values (evaluate_bulk on source graph and on canonical graph)
+NOVALUE  V0659 D2n6-380 K5-C2-n6               H=2 T=0 fixed ExactHolomorphicCubeSeries on source and canonical graph
+NOVALUE  V0660 D2n6-335 K5-C2-n6               H=2 T=0 fixed ExactHolomorphicCubeSeries on source and canonical graph
+NOVALUE  V0661 D2n6-337 K5-C2-n6               H=2 T=0 fixed ExactHolomorphicCubeSeries on source and canonical graph
+PASS  V0479 D3n4-184 atlas-e3-bulk3-C3-n4   H=3 T=0 fixed source=True canonical=True route=exact series-fibre cancellation 0.2s value={} computed={}
+PASS  V0477 D3n4-27  atlas-e3-bulk3-C3-n4   H=3 T=0 fixed source=True canonical=True route=exact scalar periods 0.3s value={'1': '-30999997/6046617600', 'z3': '9947/2332800'} computed={'1': '-30999997/6046617600', 'z3': '9947/2332800'}
+PASS  V0490 D3n4-9   atlas-e3-bulk3-C3-n4   H=3 T=0 fixed source=True canonical=True route=exact scalar periods 1.3s value={'1': '-193542799/8064000', 'z3': '-7181059/112000', 'z5': '10917/112'} computed={'1': '-193542799/8064000', 'z3': '-7181059/112000', 'z5': '10917/112'}
+PASS  V0485 D3n4-28  atlas-e3-bulk3-C3-n4   H=3 T=0 fixed source=True canonical=True route=exact scalar periods 2.0s value={'1': '-89383555/846526464', 'z3': '-40015/163296', 'z5': '125/324'} computed={'1': '-89383555/846526464', 'z3': '-40015/163296', 'z5': '125/324'}
+PASS-SRC  V0518 D3n4-198 atlas-e3-bulk3-C3-n4   H=3 T=0 fixed source=True canonical=None route=exact scalar periods 3.9s value={'1': '1192590763/9331200', 'z3': '17865841/52488', 'z5': '-1887529/3645'} computed={'1': '1192590763/9331200', 'z3': '17865841/52488', 'z5': '-1887529/3645'} canonical: ExactHolomorphicCubeSeries
+PASS  V0480 D3n4-185 atlas-e3-bulk3-C3-n4   H=3 T=0 fixed source=True canonical=True route=exact zero polynomial 0.1s value={} computed={}
+PASS  V0461 D3n3-3   atlas-e3-twistor3-C3-n3 H=3 T=0 fixed source=True canonical=True route=exact scalar periods 0.2s value={'1': '179786563/5443200', 'z3': '-33723/1400'} computed={'1': '179786563/5443200', 'z3': '-33723/1400'}
+PASS  V0469 D3n3-5   atlas-e3-twistor3-C3-n3 H=3 T=0 fixed source=True canonical=True route=exact scalar periods 0.2s value={'1': '-7345/1792', 'z3': '1395/224'} computed={'1': '-7345/1792', 'z3': '1395/224'}
+PASS  V0453 D3n3-10  atlas-e3-twistor3-C3-n3 H=3 T=0 fixed source=True canonical=True route=series-parallel 0.1s value={'1': '-39937/25920'} computed={'1': '-39937/25920'}
+PASS  V0473 D3n3-2   atlas-e3-twistor3-C3-n3 H=3 T=0 fixed source=True canonical=True route=exact scalar periods 0.2s value={'1': '-5239/6400', 'z3': '403/600'} computed={'1': '-5239/6400', 'z3': '403/600'}
+PASS  V0452 D3n3-11  atlas-e3-twistor3-C3-n3 H=3 T=0 fixed source=True canonical=True route=series-parallel 0.1s value={'1': '-239/720'} computed={'1': '-239/720'}
+PASS  V0455 D3n3-16  atlas-e3-twistor3-C3-n3 H=3 T=0 fixed source=True canonical=True route=series-parallel 0.1s value={'1': '11/1920'} computed={'1': '11/1920'}
+PASS  V0539 D3n4-41  atlas-e3-twistor4-C3-n4 H=3 T=0 fixed source=True canonical=True route=exact scalar periods 1.6s value={'1': '-26425069/176359680', 'z3': '52711/340200'} computed={'1': '-26425069/176359680', 'z3': '52711/340200'}
+NOVALUE  V0603 D3n4-50  atlas-e3-twistor4-C3-n4 H=3 T=0 fixed ExactHolomorphicCubeSeries on source and canonical graph
+PASS  V0608 D3n4-154 atlas-e3-twistor4-C3-n4 H=3 T=0 fixed source=True canonical=True route=exact scalar periods 2.4s value={'1': '-514625733499/28217548800', 'z3': '327524641/21772800'} computed={'1': '-514625733499/28217548800', 'z3': '327524641/21772800'}
+NOVALUE  V0598 D3n4-215 atlas-e3-twistor4-C3-n4 H=3 T=0 fixed ExactHolomorphicCubeSeries on source and canonical graph
+PASS-SRC  V0529 D3n4-134 atlas-e3-twistor4-C3-n4 H=3 T=0 fixed source=True canonical=None route=exact scalar periods 3.2s value={'1': '4265755884449/45349632000', 'z3': '-1403531611/17496000'} computed={'1': '4265755884449/45349632000', 'z3': '-1403531611/17496000'} canonical: ExactHolomorphicCubeSeries
+PASS-SRC  V0591 D3n4-45  atlas-e3-twistor4-C3-n4 H=3 T=0 fixed source=True canonical=None route=exact scalar periods 17.1s value={'1': '-9136573553/158723712000', 'z3': '-30976459/183708000', 'z5': '12823/51030'} computed={'1': '-9136573553/158723712000', 'z3': '-30976459/183708000', 'z5': '12823/51030'} canonical: ExactHolomorphicCubeSeries
+PASS  V0412 D3n5-1017 bulk3-completion-C3-n5 H=3 T=0 det_sum source=True canonical=True route=exact scalar periods 16.0s value={'1': '-61437767/313600000', 'z3': '-5110587/9800000', 'z5': '972/1225'} computed={'1': '-61437767/313600000', 'z3': '-5110587/9800000', 'z5': '972/1225'}
+SKIP  V0383 D3n5-105 bulk3-completion-C3-n5 H=3 T=0 det_sum GUARD KILL: rss 2338 MB, wall 161 s
+PASS  V0368 D3n5-5516 bulk3-completion-C3-n5 H=3 T=0 det_sum source=True canonical=True route=exact scalar periods 2.3s value={'1': '4202093/466560000', 'z3': '-343/45000'} computed={'1': '4202093/466560000', 'z3': '-343/45000'}
+PASS  V0381 D3n5-84  bulk3-completion-C3-n5 H=3 T=0 det_sum source=True canonical=True route=exact scalar periods 39.5s value={'1': '-11428113312608/1227909375', 'z3': '-125763853312/5053125', 'z5': '509722624/13475'} computed={'1': '-11428113312608/1227909375', 'z3': '-125763853312/5053125', 'z5': '509722624/13475'}
+PASS  V0373 D3n5-5508 bulk3-completion-C3-n5 H=3 T=0 det_sum source=True canonical=True route=exact scalar periods 1.2s value={'1': '-5340853/61509375', 'z3': '10976/151875'} computed={'1': '-5340853/61509375', 'z3': '10976/151875'}
+PASS  V0363 D3n5-6   bulk3-completion-C3-n5 H=3 T=0 det_sum source=True canonical=True route=exact scalar periods 5.9s value={'1': '-115472123/31752000', 'z3': '371293/122500'} computed={'1': '-115472123/31752000', 'z3': '371293/122500'}
+PASS  V0359 D3n5-5507 bulk3-sp-C3-n5         H=3 T=0 fixed source=True canonical=True route=series-parallel 0.2s value={'1': '1/774144'} computed={'1': '1/774144'}
+PASS  V0357 D3n5-1   bulk3-sp-C3-n5         H=3 T=0 fixed source=True canonical=True route=series-parallel 0.2s value={'1': '1/75600000'} computed={'1': '1/75600000'}
+PASS  V0358 D3n5-1014 bulk3-sp-C3-n5         H=3 T=0 fixed source=True canonical=True route=series-parallel 0.2s value={'1': '-1419857/2419200000'} computed={'1': '-1419857/2419200000'}
+PASS  V0060 D2n4-4   catalogue-C2-n4        H=2 T=0 fixed source=True canonical=True route=exact scalar periods 1.9s value={'1': '4827313/604800', 'z3': '12433/600', 'z5': '-3323/105'} computed={'1': '4827313/604800', 'z3': '12433/600', 'z5': '-3323/105'}
+PASS  V0053 D2n4-9   catalogue-C2-n4        H=2 T=0 fixed source=True canonical=True route=series-parallel 0.1s value={'1': '-8719/13824'} computed={'1': '-8719/13824'}
+PASS  V0059 D2n4-5   catalogue-C2-n4        H=2 T=0 fixed source=True canonical=True route=exact scalar periods 0.9s value={'1': '-163657/1209600', 'z3': '347/4200'} computed={'1': '-163657/1209600', 'z3': '347/4200'}
+PASS  V0051 D2n4-11  catalogue-C2-n4        H=2 T=0 fixed source=True canonical=True route=series-parallel 0.1s value={'1': '7/192'} computed={'1': '7/192'}
+PASS  V0055 D2n4-7   catalogue-C2-n4        H=2 T=0 fixed source=True canonical=True route=series-parallel 0.1s value={'1': '-35/1728'} computed={'1': '-35/1728'}
+PASS  V0057 D2n4-12  catalogue-C2-n4        H=2 T=0 fixed source=True canonical=True route=exact scalar periods 0.4s value={'1': '221351/151200', 'z3': '-466/525'} computed={'1': '221351/151200', 'z3': '-466/525'}
+PASS  V0249 D2n5-61  forest-census-C2-n5    H=2 T=0 fixed source=True canonical=True route=series-parallel 0.1s value={'1': '21835546733/28800'} computed={'1': '21835546733/28800'}
+PASS  V0228 D2n5-44  forest-census-C2-n5    H=2 T=0 fixed source=True canonical=True route=exact scalar periods 2.0s value={'1': '19488587011/252000', 'z3': '-2452274941/84000'} computed={'1': '19488587011/252000', 'z3': '-2452274941/84000'}
+PASS  V0260 D2n5-35  forest-census-C2-n5    H=2 T=0 fixed source=True canonical=True route=series-parallel 0.1s value={'1': '-42916328327/10368000'} computed={'1': '-42916328327/10368000'}
+PASS  V0127 D2n5-67  forest-census-C2-n5    H=2 T=0 fixed source=True canonical=True route=exact scalar periods 0.8s value={'1': '-4302559/12800'} computed={'1': '-4302559/12800'}
+PASS-SRC  V0119 D2n5-26  forest-census-C2-n5    H=2 T=0 fixed source=True canonical=None route=exact scalar periods 9.4s value={'1': '-483357833647/8164800', 'z3': '-12385102631/141750', 'z5': '21319712/135'} computed={'1': '-483357833647/8164800', 'z3': '-12385102631/141750', 'z5': '21319712/135'} canonical: ExactHolomorphicCubeSeries
+PASS  V0237 D2n5-61  forest-census-C2-n5    H=2 T=0 fixed source=True canonical=True route=series-parallel 0.1s value={'1': '-44669464873/172800'} computed={'1': '-44669464873/172800'}
+PASS  V0041 D2n4-8   full_ward-C2-n4        H=2 T=0 det_sum source=True canonical=True route=exact scalar periods 0.5s value={'1': '3332257/1440', 'z3': '-57239/20'} computed={'1': '3332257/1440', 'z3': '-57239/20'}
+PASS  V0037 D2n4-13  full_ward-C2-n4        H=2 T=0 det_sum source=True canonical=True route=series-parallel 0.1s value={'1': '-4115/108'} computed={'1': '-4115/108'}
+PASS  V0049 D2n4-2   full_ward-C2-n4        H=2 T=0 det_sum source=True canonical=True route=exact scalar periods 28.1s value={'1': '14314739/9600', 'z3': '10408267/2800', 'z5': '-602648/105'} computed={'1': '14314739/9600', 'z3': '10408267/2800', 'z5': '-602648/105'}
+PASS  V0043 D2n4-6   full_ward-C2-n4        H=2 T=0 det_sum source=True canonical=True route=exact scalar periods 0.5s value={'1': '-1306973/2400', 'z3': '10179/25'} computed={'1': '-1306973/2400', 'z3': '10179/25'}
+PASS  V0040 D2n4-9   full_ward-C2-n4        H=2 T=0 det_sum source=True canonical=True route=series-parallel 0.1s value={'1': '669517/69120'} computed={'1': '669517/69120'}
+PASS  V0042 D2n4-7   full_ward-C2-n4        H=2 T=0 det_sum source=True canonical=True route=series-parallel 0.1s value={'1': '324737/23040'} computed={'1': '324737/23040'}
+PASS  V0065 D2n3-1   nonSP-C2-n3            H=2 T=0 det_sum source=True canonical=True route=exact scalar periods 0.2s value={'1': '5245/576'} computed={'1': '5245/576'}
+PASS  V0035 D2n3-1   nonSP-C2-n3            H=2 T=0 det_sum source=True canonical=True route=exact scalar periods 0.2s value={'1': '91/96'} computed={'1': '91/96'}
+PASS  V0036 D2n3-1   nonSP-C2-n3            H=2 T=0 fixed source=True canonical=True route=exact scalar periods 0.2s value={'1': '-71/12'} computed={'1': '-71/12'}
+PASS  V0063 D2n4-1   nonSP-C2-prism         H=2 T=0 det_sum source=True canonical=True route=exact scalar periods 1.4s value={'1': '-26753/8064', 'z3': '669/280'} computed={'1': '-26753/8064', 'z3': '669/280'}
+PASS  V0064 D2n4-1   nonSP-C2-prism         H=2 T=0 det_sum source=True canonical=True route=exact scalar periods 1.0s value={'1': '3/80'} computed={'1': '3/80'}
+PASS  V0071 D3n3-15  nonSP-C3-n3            H=3 T=0 fixed source=True canonical=True route=exact scalar periods 0.2s value={'1': '13/22400', 'z3': '-1/2100'} computed={'1': '13/22400', 'z3': '-1/2100'}
+PASS  V0066 D3n3-2   nonSP-C3-n3            H=3 T=0 fixed source=True canonical=True route=exact scalar periods 0.2s value={'1': '13/22400', 'z3': '-1/2100'} computed={'1': '13/22400', 'z3': '-1/2100'}
+PASS  V0068 D3n3-4   nonSP-C3-n3            H=3 T=0 fixed source=True canonical=True route=exact scalar periods 0.2s value={'1': '-1597/5443200', 'z3': '1/4200'} computed={'1': '-1597/5443200', 'z3': '1/4200'}
+PASS  V0069 D3n3-5   nonSP-C3-n3            H=3 T=0 fixed source=True canonical=True route=exact scalar periods 0.2s value={'1': '17/226800', 'z3': '-1/16800'} computed={'1': '17/226800', 'z3': '-1/16800'}
+PASS  V0070 D3n3-14  nonSP-C3-n3            H=3 T=0 fixed source=True canonical=True route=exact scalar periods 0.2s value={} computed={}
+PASS  V0067 D3n3-3   nonSP-C3-n3            H=3 T=0 fixed source=True canonical=True route=exact scalar periods 0.2s value={'1': '-1/77760'} computed={'1': '-1/77760'}
+PASS  V0002 D4n1-1   polygon                H=4 T=0 det_sum source=True canonical=True route=series-parallel 0.1s value={'1': '5/3'} computed={'1': '5/3'}
+PASS  V0000 D2n1-1   polygon                H=2 T=0 det_sum source=True canonical=True route=series-parallel 0.1s value={'1': '19/2'} computed={'1': '19/2'}
+PASS  V0004 D6n1-1   polygon                H=6 T=0 det_sum source=True canonical=True route=series-parallel 0.1s value={'1': '2035/144'} computed={'1': '2035/144'}
+PASS  V0003 D5n1-1   polygon                H=5 T=0 det_sum source=True canonical=True route=series-parallel 0.1s value={'1': '-157/60'} computed={'1': '-157/60'}
+PASS  V0001 D3n1-1   polygon                H=3 T=0 det_sum source=True canonical=True route=series-parallel 0.1s value={'1': '-11/3'} computed={'1': '-11/3'}
+PASS  V0621 D3n5-5079 sixdQ3-rooted-C3-n5    H=3 T=0 fixed source=True canonical=True route=series-parallel 0.2s value={'1': '89/7838208000'} computed={'1': '89/7838208000'}
+PASS  V0633 D3n5-5093 sixdQ3-rooted-C3-n5    H=3 T=0 fixed source=True canonical=True route=series-parallel 0.2s value={'1': '-527/4031078400'} computed={'1': '-527/4031078400'}
+PASS  V0651 D3n5-4040 sixdQ3-rooted-C3-n5    H=3 T=0 fixed source=True canonical=True route=series-parallel 0.3s value={'1': '-1189/225740390400'} computed={'1': '-1189/225740390400'}
+PASS  V0615 D3n5-4925 sixdQ3-rooted-C3-n5    H=3 T=0 fixed source=True canonical=True route=series-parallel 0.2s value={'1': '-319/29393280000'} computed={'1': '-319/29393280000'}
+PASS  V0658 D3n5-5103 sixdQ3-rooted-C3-n5    H=3 T=0 fixed source=True canonical=True route=series-parallel 0.9s value={'1': '2099/17635968000'} computed={'1': '2099/17635968000'}
+PASS  V0610 D3n5-3022 sixdQ3-rooted-C3-n5    H=3 T=0 fixed source=True canonical=True route=series-parallel 0.2s value={'1': '-337/3135283200'} computed={'1': '-337/3135283200'}
+PASS-SRC  V0727 D5n3-101 tenD-order3-C5-n3      H=5 T=0 fixed source=True canonical=None route=exact scalar periods 3.5s value={'1': '-5581840317322433/434550251520000', 'z3': '7209468169/670602240'} computed={'1': '-5581840317322433/434550251520000', 'z3': '7209468169/670602240'} canonical: ExactHolomorphicCubeSeries
+PASS  V0703 D5n3-99  tenD-order3-C5-n3      H=5 T=0 fixed source=True canonical=True route=series-parallel 0.2s value={'1': '-27453201529/52254720000'} computed={'1': '-27453201529/52254720000'}
+PASS  V0708 D5n3-49  tenD-order3-C5-n3      H=5 T=0 fixed source=True canonical=True route=series-parallel 0.7s value={'1': '293239/418037760'} computed={'1': '293239/418037760'}
+PASS  V0745 D5n3-31  tenD-order3-C5-n3      H=5 T=0 fixed source=True canonical=True route=exact scalar periods 2.3s value={'1': '135146475750346013/289700167680000', 'z3': '-174277251781/447068160'} computed={'1': '135146475750346013/289700167680000', 'z3': '-174277251781/447068160'}
+PASS  V0695 D5n3-59  tenD-order3-C5-n3      H=5 T=0 fixed source=True canonical=True route=series-parallel 0.2s value={'1': '19723782479/43545600000'} computed={'1': '19723782479/43545600000'}
+PASS-SRC  V0737 D5n3-38  tenD-order3-C5-n3      H=5 T=0 fixed source=True canonical=None route=exact scalar periods 3.7s value={'1': '1592539972829/193133445120', 'z3': '-3623875/3725568'} computed={'1': '1592539972829/193133445120', 'z3': '-3623875/3725568'} canonical: ExactHolomorphicCubeSeries
+PASS  V0025 D4n2-2   theta                  H=4 T=0 det_sum source=True canonical=True route=series-parallel 0.1s value={'1': '-963/80'} computed={'1': '-963/80'}
+PASS  V0013 D5n2-1   theta                  H=4 T=1 det_sum source=True canonical=True route=series-parallel 0.2s value={'pi^1': '-1649/1260'} computed={'pi^1': '-1649/1260'}
+PASS  V0017 D6n2-1   theta                  H=5 T=1 det_sum source=True canonical=True route=series-parallel 0.4s value={'pi^1': '24589/3960'} computed={'pi^1': '24589/3960'}
+PASS  V0012 D5n2-2   theta                  H=4 T=1 det_sum source=True canonical=True route=series-parallel 0.2s value={'pi^1': '-1007/648'} computed={'pi^1': '-1007/648'}
+PASS  V0014 D5n2-4   theta                  H=4 T=1 det_sum source=True canonical=True route=series-parallel 0.1s value={'pi^1': '4/63'} computed={'pi^1': '4/63'}
+PASS  V0028 D5n2-1   theta                  H=5 T=0 det_sum source=True canonical=True route=series-parallel 0.1s value={'1': '210757/480'} computed={'1': '210757/480'}
+PASS  V0347 D3n5-2719 twistor-sp-C3-n5       H=3 T=0 fixed source=True canonical=True route=series-parallel 0.7s value={'1': '1296537671/44089920000'} computed={'1': '1296537671/44089920000'}
+PASS  V0302 D3n5-4927 twistor-sp-C3-n5       H=3 T=0 fixed source=True canonical=True route=series-parallel 4.5s value={'1': '617800889/470292480000'} computed={'1': '617800889/470292480000'}
+SKIP  V0353 D3n5-2315 twistor-sp-C3-n5       H=3 T=0 fixed GUARD KILL: rss 1163 MB, wall 300 s
+PASS  V0283 D3n5-5064 twistor-sp-C3-n5       H=3 T=0 fixed source=True canonical=True route=series-parallel 0.5s value={'1': '-1607753477/3135283200000'} computed={'1': '-1607753477/3135283200000'}
+PASS  V0317 D3n5-3022 twistor-sp-C3-n5       H=3 T=0 fixed source=True canonical=True route=series-parallel 4.1s value={'1': '2808471217/62705664000'} computed={'1': '2808471217/62705664000'}
+PASS  V0349 D3n5-3076 twistor-sp-C3-n5       H=3 T=0 fixed source=True canonical=True route=series-parallel 0.4s value={'1': '118703381/2116316160000'} computed={'1': '118703381/2116316160000'}
+== summary
+counts: PASS; cross-file: PASS; values: NOVALUE=5 PASS=75 PASS-SRC=6 SKIP=2; 469s
+GUARD: exit 0, peak rss 2901 MB, wall 470.1 s

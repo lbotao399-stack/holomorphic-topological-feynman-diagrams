@@ -18,13 +18,13 @@ Credit rules:
 | S2 | agreement with independent physics | 6 | 3.5 | one-loop anomalies $=-I^{\rm phys}_{d+2}$ for 14 twists; Konishi anomaly; Fernández $\mathcal M_{0000}$; Bittleston (C.15); GKW eq. 109 | six independent physical quantities from distinct theories matched, each with a replay |
 | S3 | breadth: theories with $Q_n$ to the first nontrivial order | 6 | 5.5 | PLAN §10 rows $(1,0)$–$(5,1)$, defects | every row of PLAN §10, including defect and boundary theories |
 | C1 | universal evaluator: any admissible graph, any $n$, sources, current words, $\kappa_v$, defect vertices; exact value or certified bound | 8 | 4 | [evaluate_bulk](../code/htk/bulk_kernels.py): bulk, $n\le5$, $\kappa=0$; one test file | all $n$ with stated cost; $\kappa_v$ and defects; documented API; test suite; independent review |
-| C2 | canonical atlas: graph IDs, all admissible graphs per $(H,T,n)$ to stated bounds, values with provenance, machine-readable, validator | 7 | 2 | [graph counts](../results/graph_counts.txt); values in ~100 report folders, mixed formats | one database with canonical IDs, provenance and a validation script that recomputes a sample |
+| C2 | canonical atlas: graph IDs, all admissible graphs per $(H,T,n)$ to stated bounds, values with provenance, machine-readable, validator | 7 | 5.5 | [atlas](atlas/README.md): 17,236 graphs with canonical IDs ($D=2$ $n\le7$, $D=3$ $n\le5$, $D=4$ $n\le4$, $D=5,6$ $n\le3$), 773 values on 528 IDs with provenance, validator (0 FAIL; 5 NOVALUE, 2 SKIP), independent networkx check (0 duplicates); [graph counts](../results/graph_counts.txt); values in ~100 report folders, mixed formats | one database with canonical IDs, provenance and a validation script that recomputes a sample |
 | E1 | textbook: axioms to frontier, worked examples, exercises with solutions, one notation | 10 | 6 | §9 quantization, §11 notation table; §8 periods; [foundations text](foundations/text/main.pdf) (9 pp: axioms, counting, representation, vanishing, locality, moves, duality, 4 exercises with solutions); [handbook](../notes/lecture-monograph/README.md) (63 pp), [5d CS monograph](../notes/5d-cs-lecture-monograph/README.md), Papers I–III, LLC axiomatic edition | foundations text stating every theorem of F1–F4, S1 with proof; worked calculations; exercises with solutions; notation table |
 | E2 | problem list: numbered problems, precise statements, evidence, status | 5 | 4 | [PROBLEMS.md](PROBLEMS.md): 21 problems A1–D2, each with formula, evidence, status | one list, every problem a formula, with evidence and status, kept current |
 | E3 | literature map and benchmark reproduction | 5 | 3 | Fernández, Bittleston, GKW eq. 109, Broadhurst/Schnetz, operatope | every quantitative statement of the parent papers reproduced or marked inapplicable, with replay |
-| E4 | independent verification of the main theorems | 5 | 2 | internal AI reviews in `notes/reviews/` | each theorem of the canon re-derived by an independent method; one external human referee report |
+| E4 | independent verification of the main theorems | 5 | 2.5 | independent exact checks: Pfaffian lemma $n\le6$, atlas admissibility and non-isomorphism, dipole controls; internal AI reviews in `notes/reviews/` | each theorem of the canon re-derived by an independent method; one external human referee report |
 | D | dissemination (author's actions) | 10 | 2 | LLC on arXiv (2611.24160) | Papers I–III and the foundations text on arXiv; journal acceptance; external use |
-| | **total** | **100** | **57.75** | | |
+| | **total** | **100** | **61.75** | | |
 
 ## Log
 - 2026-12-14: rubric defined; 51.5.
@@ -32,3 +32,4 @@ Credit rules:
 - 2026-12-14: edge-dipole vanishing proved for all $H$ at $T=1$ (Lemma 5.4, Theorem 5.5; F4 +0.25); 55.75.
 - 2026-12-14: structure extract (16 entries, replays pass); periods section §8 with value-ring table (F3 +0.5, E1 +0.5); 56.75.
 - 2026-12-14: quantization section §9 and notation table (S1 +0.5, E1 +0.5); 57.75.
+- 2026-12-14: canonical atlas with validator and independent check (C2 +3.5, E4 +0.5); 61.75.
