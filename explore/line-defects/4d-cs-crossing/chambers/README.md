@@ -13,6 +13,11 @@ four and seven for a single chamber and the pair. The
 [extremal zero calculations](../../../../notes/reviews/2026-12-13-wilson-density.md)
 also give the rates at the two boundaries.
 
+The [joint differential systems](joint.md) recover arbitrary endpoint
+orders from finite data for each individual diagram. The
+[elimination check](../../../../notes/reviews/2026-12-13-wilson-joint.md)
+derives the scalar order bound and checks the shift identities.
+
 ## Wilson connection coefficients
 
 The [recurrences in the derivative orders](arbitrary-poles/shift.md)

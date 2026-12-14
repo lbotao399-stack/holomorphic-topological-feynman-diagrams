@@ -5508,6 +5508,19 @@ def verify_terminal_periods():
         REV/("2026-12-13-terminal31"+e)for e in (".md",".py")]
 
 
+def verify_ordered_systems():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers"
+    a=read(b/"joint.json")
+    require([(a[n]["rows"],a[n]["incidence_comparisons"],a[n]["ranks"]) for n in
+        ("ward 2","ward 3","ward 4","crossing 3","crossing 4")]==[
+            (2,32,{"2":2}),(14,920,{"2":12,"3":2}),(102,28276,{"2":74,"3":26,"4":2}),
+            (1,16,{"2":1}),(8,480,{"2":6,"3":2})] and a["chain_shifts"]==175
+            and all(m-k-1==r for e,m,k,r,h,u in a["mixed_or_direct"])
+            and [v[-2] for v in a["mixed_or_direct"]]==[32,256,8,2],
+            "Joint ordered systems, endpoint rank and exact shifts")
+    return [b/("joint"+e) for e in (".py",".md",".json")]+[REV/"2026-12-13-wilson-joint.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5755,6 +5768,7 @@ def assessment():
     evidence += verify_wilson_derivative_families()
     evidence += verify_marked_link_integrations()
     evidence += verify_terminal_periods()
+    evidence += verify_ordered_systems()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
