@@ -6389,6 +6389,25 @@ def verify_switches():
     return [b/(n+e) for n in ("mixed_pair","symmetric") for e in (".md",".py",".json")]
 
 
+def verify_side9():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    p="2026-12-13-z5-side"
+    tags=("", "-rank", "-fields", "-five")
+    a,t,h,v=[read(REV/(p+k+".json")) for k in tags]
+    for r,i,j,k in zip(a,(185,170,84),(26,15,25),(251228,250470,341467)):
+        g=read(b/("current_%d.json"%i))
+        require(r["chart"]["index"]==i and r["chart"]["solves"]==2600 and len(r["planes"])==14
+                and sum(y["rows"] for y in r["planes"])==k and len(g["currents"])==16
+                and r["tensor"]==dict(rank=5,signs=[j,48-j,0]) and g["checks"]["signs"].count(1)==j,
+                "All original responses on side graph %d"%i)
+    require(len(t["common"])==36 and len(t["exact"])==9 and h["cases"]==1344
+            and h["total_real"]==14534 and h["graphs"]==v["graphs"]
+            and len(v["samples"])==v["results"]["sets"]==126,
+            "Side graph common and independent charge ranks, orbits and norm mixtures")
+    return [b/("current_%d.json"%i) for i in (185,170,84)]+[
+        REV/(p+n+e) for n in tags for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6687,6 +6706,7 @@ def assessment():
     evidence += verify_rankcube()
     evidence += verify_pressure()
     evidence += verify_switches()
+    evidence += verify_side9()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
                   "B5": Fraction(191,512), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
