@@ -331,7 +331,8 @@ def scalar_factor(key, bank):
         return {"1": value}
     if min(b) <= 0:
         check(min(a) <= 0, key)
-        k = next(k for k in range(3) if a[k] <= 0 and b[k] <= 0)
+        k = next(k for k in range(3) if a[k] <= 0)
+        check(b[k] > 0, key)
         i, j = (i for i in range(3) if i != k)
         poly = base.coefficients((a[i], a[j], h, a[k]))
         return {"1": sum(v * bubble(b[i] + u, b[j] + t) for (u, t), v in poly.items())}

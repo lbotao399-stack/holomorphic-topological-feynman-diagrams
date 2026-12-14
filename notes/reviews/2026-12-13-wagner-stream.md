@@ -2,6 +2,7 @@
 
 [Calculation](../../explore/circuit-general/bulk3-angular/wagner/double.md) ·
 [Verifier](2026-12-13-wagner-stream.py) ·
+[Receipt for 392](2026-12-13-wagner-stream-392.json) ·
 [Receipt for 398](2026-12-13-wagner-stream-398.json)
 
 ## Checks on the input and the complete terminal stream
@@ -68,9 +69,20 @@ For each resulting scalar factor I permuted the pins and exchanged
 the integrated points to choose a positive triangle where possible.
 I integrated that triangle and used the real Euler equations for
 the second point. A zero link gives two beta integrals. When no
-positive triple is available and the missing pins agree, the
-Gaussian polynomial of a rational triangle leaves the same beta
-integral. The common divisor $\Gamma(8)$ is used once after the
+positive triple is available, put a nonpositive power of the
+first triple at infinity. The missing pins of the two triples
+are necessarily distinct. Indeed if both powers at infinity
+were nonpositive, the two sums at the finite pins would total
+at least $32-2h$, exceeding the strict bound $30-2h$ from the
+two triples containing the link of weight $h$.
+
+In this case write the first triple as $(a_0,a_1,-m)$ and the
+other as $(b_0,b_1,b_2)$. The Gaussian polynomial of the first
+triangle gives powers $a_i+h-8-j_i$ added to $b_i$ for $i=0,1$,
+where $j_i\ge0$ and $j_0+j_1\le m$. The strict cuts give
+$b_i+a_i+h-8-j_i\le7$. The two final exponents sum to at least
+$16-b_2\ge9$, so both are positive and the remaining beta integral
+converges. The common divisor $\Gamma(8)$ is used once after the
 two answers are multiplied.
 
 ## Two real Euler calculations per graph
@@ -98,7 +110,21 @@ the signed bare period by $10^{28}$ using the
 
 | Graph | Scalar terms | Terminal rows | Path coefficients | Product plane | Path plane | Floor |
 |---|---:|---:|---:|---:|---:|---:|
+| [392](2026-12-13-wagner-stream-392.json) | 1,760,889 | 34,227,726 | 9,504,807 | 17,559 | 28,885 | −110140158454598979 |
 | [398](2026-12-13-wagner-stream-398.json) | 1,320,555 | 15,735,947 | 3,796,848 | 17,527 | 28,785 | 419700482742340967 |
+
+For 392 the two charts require 1,250 original determinant evaluations.
+The input and terminal strict-cut margins have minimum one.
+The 18 spectator classes include 841 original terms with paired
+sum $-2$, of which 185 have two negative powers. All 7,192
+fourth-moment contributions and 51,881 second-moment contributions
+pass the signed-axis interpolation test. With 194,004 ordinary
+two-point products these yield 23,594 grouped products of 411
+distinct factors. All 22 compressed path buckets pass coefficient
+comparison. The real Euler equations eliminate orders $-4$ through
+$-1$ on products and $-5$ through $-1$ on paths. All five finite
+coefficients agree after the direct addition with
+[the production value](../../explore/circuit-general/bulk3-angular/wagner/392.json).
 
 For 398 the two charts require 1,250 original determinant evaluations.
 The smallest strict-cut margin equals one. There are 9,956,425

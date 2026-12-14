@@ -2021,6 +2021,7 @@ def verify_streamed_periods():
     require(a["angular"]["cases"]==108 and a["minus_two"]["coordinates"]==19272
             and a["minus_two"]["rows"]==56767, "Signed radial moments")
     for index,n,endpoints,total,floor in (
+            (392,1760889,9504807,34227726,-110140158454598979),
             (398,1320555,3796848,15735947,419700482742340967),):
         files.extend((base/f"{index}.json",REV/f"2026-12-13-wagner-stream-{index}.json"))
         p=read(files[-2])

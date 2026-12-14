@@ -218,3 +218,44 @@ graph is zero. This evaluation tests streaming separately from the
 negative-power algebra. To reproduce the calculation, substitute 398
 throughout the driver commands above. Compare the final standard output
 to [398.json](398.json).
+
+## Graph 392
+
+For [392](392.json) the anchor labels are $1,2,7$, the spectator
+is $4$, and the linked pair is $3,5$. Of the 1,760,889 terms from
+the original determinant, 7,176 have first paired sum $-1$ and
+841 have first paired sum $-2$. The latter comprise 656 with one
+negative power and 185 with both powers equal to $-1$.
+
+The 18 spectator classes require 608,075 fixed-level systems.
+These give 24,851,466 boundary terms and leave 158,307 coordinates
+at link power one. The three subsequent sweeps have the following
+exact counts.
+
+| Sweep | Additional boundary terms | Remaining coordinates |
+|---|---:|---:|
+| Single | 9,322,518 | 71 |
+| Pooled | 48,143 | 6 |
+| Promoted | 5,599 | 0 |
+
+The resulting 34,227,726 contributions consist of 19,121,156
+triangle products, 14,853,493 path contributions and
+$194004+51881+7192$ two-point products at angular orders zero,
+one and two respectively. After combining coefficients there are
+9,504,807 endpoint pairs. The product and endpoint planes have
+$17559+28885=46444$ rows in total, with zero residual diagonal.
+Adding the two-point sector in the
+[unit frame](../README.md#current-and-orientation-conventions)
+gives
+$$
+-\frac{48918471264214662823}{1064404768083148800000}
++\frac{655957870477720513}{1642599950745600000}\zeta(3)
++\frac{138616487}{10561985280000}\zeta(3)^2
++\frac{46563042599669}{130365075456000}\zeta(5)
+-\frac{1222862969}{1532805120}\zeta(7).
+$$
+The [rational zeta bounds](../../../../notes/reviews/2026-12-13-path-bare.md)
+put its product with $10^{28}$ strictly between
+$-110140158454598979$ and $-110140158454598978$.
+Compare the final standard output of the driver commands above to
+[392.json](392.json).
