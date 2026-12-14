@@ -1,5 +1,24 @@
 # Individual ordered Wilson graphs at arbitrary order
 
+The [finite Horn formula](horn.md) evaluates each specified
+two-line chamber and each one-line Ward link at **every
+order**, including all endpoint derivatives. Its scalar
+equation uses rational initial coefficients. The
+[independent replay](../../../../notes/reviews/2026-12-14-horn.md)
+checks all 5,040 two-square sectors. The convergent
+series below is a second method with explicit bounds.
+
+For [ladders of any length](ladder.md), a rotation in the
+horizontal Gaussian gives a finite iterated integral at every
+transverse angle, with letters independent of the length
+and derivative orders. The
+[independent moments](../../../../notes/reviews/2026-12-14-ladder.md)
+check the signs also away from the right angle. The
+[two-square interaction](fifth.md)
+at order five has a closed ordinary right-angle coefficient
+in powers of pi. The [independent check](../../../../notes/reviews/2026-12-14-fifth.md)
+uses the full determinant and a convergent telescope.
+
 For every transverse angle and all endpoint jets, the
 [twelve paths](path_angle.md) and the [eighteen individual mixed
 chambers](mixed_individual.md) now have finite evaluations.
@@ -54,7 +73,9 @@ The [Gaussian reduction](gaussian.md) bounds the number of signs
 needed at fixed distance from the leading power. At fourth
 order 335 ordered contributions survive the geometric and
 alternating color tests on the indicated split. This is a count
-of integrands. Evaluation of the remaining heat integrals is open.
+of integrands. The [finite expression](horn.md) applies to
+them individually. A shorter evaluation of their total
+in familiar constants remains open.
 The [complementary minor check](../../../../notes/reviews/2026-12-13-Ward-Gaussian.md)
 also gives a vanishing theorem for attached squares.
 

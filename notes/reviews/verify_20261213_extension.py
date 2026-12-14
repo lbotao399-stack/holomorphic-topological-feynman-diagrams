@@ -6461,6 +6461,21 @@ def verify_degree_one():
             +[REV/("2026-12-14-degree-one"+e) for e in (".md",".py",".json")])
 
 
+def verify_all_chambers():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers"
+    names=("horn","fifth","ladder")
+    x,y,z=[read(b/(n+".json")) for n in names]
+    a,c,f=[read(REV/("2026-12-14-"+n+".json")) for n in names]
+    w=read(b/"fifth_endpoint.json")
+    require(x["fifth"]["initial"]==a["fifth"]["initial"] and x["fifth"]["charts"]==a["fifth"]["orders"]==5040
+            and a["fifth"]["integrals"]==2306*5040 and a["angular"]==96,"Horn and independent integrals")
+    require(y["raw"]["bare_sign"]==c["checks"][0][-1]=="-5268480/4750104241"
+            and w["period"]=="-174 + 31*pi**6/2520 + 259*pi**4/360 + 28*pi**2/3"
+            and z["ordered_gap_moments"]==108 and [u["nonzero_minors"] for u in f]==[6,52,408],"two squares and ladders")
+    return ([p/(s+n+e) for p,s in ((b,""),(REV,"2026-12-14-")) for n in names for e in (".md",".py",".json")]
+            + [b/"README.md", b/"fifth_endpoint.py", b/"fifth_endpoint.json"])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6764,9 +6779,10 @@ def assessment():
     evidence += verify_rank_prices()
     evidence += verify_spokes_nine()
     evidence += verify_degree_one()
+    evidence += verify_all_chambers()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
-                  "B5": Fraction(383,1024), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(383,1024), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
