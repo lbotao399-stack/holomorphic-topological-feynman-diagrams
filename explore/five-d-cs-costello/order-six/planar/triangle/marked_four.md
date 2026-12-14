@@ -7,8 +7,8 @@ and orientation. The first piece in each row is outermost.
 | Piece sizes | Strictly positive | Strictly negative | Both signs |
 |---|---:|---:|---:|
 | 1111 | 27 | 0 | 0 |
-| 13 | 0 | 0 | 7 |
-| 31 | 0 | 0 | 9 |
+| 13 | 0 | 0 | 9 |
+| 31 | 0 | 0 | 7 |
 | 4 | 9 | 3 | 0 |
 | Total | 36 | 3 | 16 |
 

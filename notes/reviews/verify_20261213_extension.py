@@ -5685,6 +5685,27 @@ def verify_signed1095():
     return [b/("signed1095"+e) for e in (".md",".py",".json")]+[b/("trials1095"+e) for e in (".py",".cpp")]
 
 
+def verify_terminal_blocks():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    keys=("terminal_moments","terminal_edge","elementary_four","inside_three")
+    a,c,d,g=[read(b/(p+".json")) for p in keys]
+    require(len(a["ordered_and_full"])==55 and len(a["hitting_moments"])==16
+            and a["ordered_and_full"][0][2]==["4541/217728000","0","377/594542592"]
+            and all(not Fraction(z[2][1]) for z in a["ordered_and_full"]),
+            "All-polynomial terminal rule and cancellation of the logarithmic residue")
+    require([len(c["outer_first"][n]) for n in ("13","31")]==[9,7] and c["negative_positive"]==[1,40]
+            and all(all(map(Fraction,x)) for x in c["ratio_bare_S2"]) and d["disk"]==25
+            and d["per_disk"]==[[15400595,67873525],[1401678,69116749]]
+            and [t["bare"]+t["square"] for t in g["rows"]]==[
+                [1896963,8381314,201231,4427054],[3576910,23795972,376225,12569155]]
+            and sorted([n,l] for n,*w in g["placements"] for l in w)==sorted(c["outer_first"]["13"]),
+            "Two terminal stars and all marks inside the octahedron, with the elementary sum")
+    l=read(b/"terminal_central.json")
+    require(l["terms"]==2961 and len(l["grids"])==6 and [z[0] for z in l["positive"]]==[15573,221100,1485654]
+            and all(z[1]>0 for z in l["positive"]),"The remaining central terminal star")
+    return [b/"terminal_central.cpp"]+[b/(n+e) for n in keys+("terminal_central",) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5940,6 +5961,7 @@ def assessment():
     evidence += verify_order_four_jets()
     evidence += verify_original_labels()
     evidence += verify_signed1095()
+    evidence += verify_terminal_blocks()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

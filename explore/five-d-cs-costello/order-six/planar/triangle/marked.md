@@ -21,6 +21,17 @@ densities entering the recursion. Three of the changing densities yield
 [positive integrated periods](terminal31.md) both with unit insertion
 and with the sum of squared areas. A [second integration](../../../../../notes/reviews/2026-12-13-terminal31.md)
 checks the last variable by a common Mellin parameter.
+The [polynomial moment theorem](terminal_moments.md) gives every
+insertion in the positions and harmonic coordinates on these
+three placements. Both integrated signs are also positive for
+[three further terminal stars](terminal_edge.md), the [central
+terminal star](terminal_central.md), [all nine marks
+inside an octahedron](inside_three.md) and [the sum over marks
+of each elementary disk](elementary_four.md).
+Thus all sixteen marks with sign-changing densities have strictly
+positive integrated periods for both insertions. The outer-first counts for the two mixed block sizes in the
+density table follow from the separator enumeration in the
+terminal-star calculation.
 
 For positive even $h$ put
 $$
