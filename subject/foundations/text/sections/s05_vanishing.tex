@@ -37,3 +37,45 @@ $\Gamma\in\mathcal G_{H,T}(n)$, $n\ge1$, all $\lambda$, $\kappa$, $m$:
 \eqref{eq:uv}, \eqref{eq:Omega}: $\Omega_\Gamma\ni\rho_n^{\,T}$; \eqref{eq:square}.
 \end{proof}
 \origin{factor $\rho_n^{\,T}$ of \eqref{eq:Omega}. Proof record: \Repo{explore/circuit-general/period-theorem-audit/README.md}; literature: \cite{BaldufGaiotto} (Theorem 2), \cite{WangWilliams} (Propositions 3.23, 3.26).}
+
+\begin{lemma}[Pfaffian against one column]\label{lem:column}
+$M$ a smooth family of positive definite symmetric $n\times n$ matrices, $n$ even, $A=-\tfrac12\,dM\,M^{-1}\wedge dM$, $w=M^{-1}e_c$:
+\begin{equation}\label{eq:column}
+\rbox{\Pf(A)\wedge\textstyle\bigwedge_{r\ne c}(dM\,w)_r=0}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{Wick} $\xi\sim N(0,M^{-1})$, $E[(dM\xi)_r\wedge(dM\xi)_s]=(dM\,M^{-1}\wedge dM)_{rs}$:
+\begin{equation*}
+\Pf(A)=\big(-\tfrac12\big)^{n/2}\,E\Big[\textstyle\bigwedge_\rho(dM\xi)_\rho\Big].
+\end{equation*}
+\step{2}{Regression} $s=\xi_c/w_c$, $\xi^\perp=\xi-s\,w$: $\xi^\perp_c=0$, $E[\xi^\perp s]=w-w=0$; $\xi^\perp=(\xi',0)$.
+\step{3}{Blocks} $M=\begin{pmatrix}M'&m\\m^{\mathsf T}&\mu\end{pmatrix}$, $u=M'^{-1}m$, $Mw=e_c$:
+\begin{gather*}
+w=w_c\begin{pmatrix}-u\\1\end{pmatrix},\qquad (dM\,w)_r=w_c\big(dm-dM'u\big)_r=w_c\big(M'du\big)_r\ \ (r\ne c),\\
+\textstyle\bigwedge_{r\ne c}(dM\,w)_r=\pm w_c^{\,n-1}\det M'\bigwedge_kdu_k .
+\end{gather*}
+\step{4}{Expansion} $s\,(dMw)_r\in\operatorname{span}(du_k)$ $(r\ne c)$; $E[s\,f(\xi^\perp)]=E[s]\,E[f(\xi^\perp)]=0$:
+\begin{gather*}
+E\Big[\textstyle\bigwedge_\rho(dM\xi)_\rho\Big]\wedge\bigwedge_kdu_k=E\Big[\bigwedge_\rho(dM\xi^\perp)_\rho\Big]\wedge\bigwedge_kdu_k,\\
+(dM\xi^\perp)_c=dm^{\mathsf T}\xi'=u^{\mathsf T}dM'\xi'+du^{\mathsf T}M'\xi',\\
+\textstyle\bigwedge_\rho(dM\xi^\perp)_\rho\wedge\bigwedge_kdu_k=\pm\bigwedge_{r\ne c}(dM'\xi')_r\wedge\sum_{r'\ne c}u_{r'}(dM'\xi')_{r'}\wedge\bigwedge_kdu_k=0 .\qedhere
+\end{gather*}
+\end{proof}
+
+\begin{theorem}[Edge dipole]\label{thm:dipole}
+$T=1$, $\kappa=0$, $H\ge1$, $n$ even; $e_0=(a\to b)\in I$ not a bridge; $\lambda^1_a=-\lambda^1_b$, $\lambda^1_v=0$ $(v\ne a,b)$; $\lambda^i$ $(i\ge2)$ arbitrary:
+\begin{equation}\label{eq:dipole}
+\rbox{\Omega_\Gamma=0\quad\text{on }\R^I_{>0}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Tree $\not\ni e_0$: $C_{c_0e_0}=1$, $C_{re_0}=0$ $(r\ne c_0)$; \eqref{eq:network}: $y^1=\lambda^1_a\,j$, $B^{\mathsf T}j=e_a-e_b$, $Ct\,j=0$:
+\begin{gather*}
+j=\chi_{e_0}+C^{\mathsf T}\ell,\qquad Ct\chi_{e_0}+M\ell=0\ \Rightarrow\ \ell=-t_0M^{-1}e_{c_0},\\
+\psi^1_r=\textstyle\sum_eC_{re}\,y^1_e\,dt_e=\lambda^1_a\big(\delta_{rc_0}dt_0+(dM\ell)_r\big)=\lambda^1_a\big(\delta_{rc_0}dt_0-t_0\,(dM\,M^{-1}e_{c_0})_r\big),\\
+\Omega_\Gamma=U^{-H-\frac12}\Pf(A)\wedge\textstyle\prod_{i,r}\psi^i_r=\pm U^{-H-\frac12}\big(-\lambda^1_at_0\big)^{n-1}\,\Pf(A)\wedge\bigwedge_{r\ne c_0}(dM\,M^{-1}e_{c_0})_r\wedge\cdots\overset{\eqref{eq:column}}=0 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{factor $\rho_n$ against the dipole currents; $H=1$ conjecture: \Repo{explore/circuit-general/ht-d2/REPORT.md} §2.5.}
+\origin{replay: \Repo{subject/foundations/checks/edge_dipole.py} ($H\le3$), \Repo{subject/foundations/checks/pfaffian_column.py} ($n\le6$).}

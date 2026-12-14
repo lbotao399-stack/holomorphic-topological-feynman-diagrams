@@ -36,6 +36,11 @@ A bound $\mathrm{cost}(\Gamma,\varepsilon)\le\mathrm{poly}(|V|,\log\varepsilon^{
 **A7 (Topological contacts at $T=1$)** [open]
 Extend the purely holomorphic scalar period theorem to the contact distributions of a general $T=1$ theory (5d Chern–Simons): $\mathcal K^{\rm phys}_\Gamma=\mathcal K_\Gamma+\sum_{\text{contacts}}\delta$-terms; their period span.
 
+**A8 (Zero kernels at $T=1$)** [partial]
+Classify $\{(\Gamma,\lambda):\Omega_\Gamma[\lambda]\equiv0\}$ at $T=1$, $\kappa=0$, $n$ even.
+- Proved 2026-12-14 ([foundations text](foundations/text/main.pdf) Theorem 5.5): one holomorphic component a dipole across an edge, $\lambda^1_{e(0)}=-\lambda^1_{e(1)}$, $\lambda^1_v=0$ otherwise, $\lambda^{i\ge2}$ arbitrary $\Rightarrow\Omega_\Gamma=0$, every $H\ge1$; key identity $\operatorname{Pf}(-\tfrac12dMM^{-1}dM)\wedge\bigwedge_{r\ne c}(dMM^{-1}e_c)_r=0$. Replay: [edge_dipole.py](foundations/checks/edge_dipole.py), [pfaffian_column.py](foundations/checks/pfaffian_column.py).
+- Open: dipoles on non-adjacent pairs ($52/78$ zero at $n=4$, $H=1$); $\kappa\ne0$.
+
 ## B. Structure
 
 **B1 (Uniform quantization)** [open]
