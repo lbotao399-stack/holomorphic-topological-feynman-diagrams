@@ -32,6 +32,10 @@ actual local sphere and disk data at zero, including all scalar
 labels. Its [combined boundary condition](forward.md#one-positive-length-solution-with-both-initial-values)
 gives a single family at all loop orders for positive length.
 
+The [character expansion](spectrum.md) evaluates both heat lines.
+The [open polygons](polygons.md) give explicit nonzero loop
+coefficients and a [quadratic color check](../../../../notes/reviews/2026-12-14-bubble.md).
+
 ## Space, charges and domain
 
 Let

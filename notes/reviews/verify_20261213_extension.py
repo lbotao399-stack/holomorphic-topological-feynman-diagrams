@@ -6053,6 +6053,17 @@ def verify_paired87():
     return [b/"current_87.json"]+[p/(n+e) for p,n in ((b,"z5_87"),(REV,v)) for e in (".md",".py",".json")]
 
 
+def verify_open_spectrum():
+    b=ROOT/"explore/twistor-type-i/twistor/heat"
+    x=read(b/"spectrum.json")
+    require(x["small_open"]==[[0,1,0,8],[0,0,2,12],[2,0,0,12]]
+            and x["compression"]==["1/30","0","0","0","0","-1/30"]
+            and x["shifted_loop"][:2]==[[2,"-1/150"],[4,"1/270000"]]
+            and Fraction(x["uniform"])<Fraction(1,100) and Fraction(x["bubble"])<Fraction(1,2**18),
+            "Compactified heat spectra and open polygons")
+    return [b/("spectrum"+e) for e in (".py",".md",".json")]+[b/"polygons.md",REV/"2026-12-14-bubble.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6331,6 +6342,7 @@ def assessment():
     evidence += verify_slope6()
     evidence += verify_forward_heat()
     evidence += verify_paired87()
+    evidence += verify_open_spectrum()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
