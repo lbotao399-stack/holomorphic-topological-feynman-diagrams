@@ -3737,6 +3737,30 @@ def verify_spin_eleven():
             for e in (".md",".py",".json")]+[b/("level_eleven_poles"+e) for e in (".py",".json")]
 
 
+def verify_current288():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    x,r=read(b/"current_288.json"),read(REV/"2026-12-13-current288.json")
+    s=read(b/"sharp_288.json")
+    t=r["tensor"]["directions"]
+    require([x["index"],x["rank"],x["equations"],x["automorphisms"]]==[288,40,74,2]
+            and [len(c) for c in x["currents"]]==[3]*16 and x["checks"]["row_rank"]==5
+            and r["tensor"]["signs"]==x["checks"]["signs"]
+            and [x["checks"]["signs"].count(z) for z in (1,-1)]==[33,15],
+            "Original cube tensor and signs")
+    require([r["solves"],r["tree_minors"]]==[6174,462] and len(x["integrals"])==len(r["integrals"])==7
+            and [sum(a[j] for a in x["integrals"]) for j in ("scalar_terms","groups","plane_rows")]==
+            [296266,257035,134628] and sum(len(a["simple_poles"]) for a in x["integrals"])==1090
+            and all(a["slot"]==q["slot"] and a["plane_rows"]==q["rows"]
+            and a["channels"]==q["real_euler"]["channels"] for a,q in zip(x["integrals"],r["integrals"])),
+            "Seven independent Euler reconstructions on graph 288")
+    require([t["symmetric"],t["antisymmetric"]["rank"],t["mixed"]["rank"]]==[3,4,5]
+            and all(t[j]["gcd"]=="1" for j in ("antisymmetric","mixed","joined_antisymmetric"))
+            and t["joined_antisymmetric"]["rank"]==t["joined_symmetric"]==t["antisymmetric_plane"]==5
+            and Fraction(s["both_cubes_symmetric"])!=0,"All rational directions on the two cubes")
+    return [a/(n+e) for a,n,ext in ((b,"current_288",(".md",".py",".json")),
+            (b,"sharp_288",(".py",".json")),(REV,"2026-12-13-current288",(".md",".py",".json"))) for e in ext]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3881,6 +3905,7 @@ def assessment():
     evidence += verify_cartan_ninth()
     evidence += verify_source_completion()
     evidence += verify_spin_eleven()
+    evidence += verify_current288()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

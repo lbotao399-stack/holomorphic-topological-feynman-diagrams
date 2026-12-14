@@ -83,10 +83,14 @@ by [chain elimination](chain_omissions.md). The [complete first tensor
 on 358](wagner/current_358.md) brought the total to 97 of 410. An
 [independent check](../../../notes/reviews/2026-12-13-current358.md)
 recovers the transfer and the 33,063 deletion terms.
-The [complete first tensor on 204](current_204.md) brings the total
+The [complete first tensor on 204](current_204.md) brought the total
 to 98 of 410. The [direct reconstruction](../../../notes/reviews/2026-12-13-current204.md)
 checks all nine integrations and the first positive values at
 powers three and thirty-seven.
+The [cube at 288](current_288.md) brings the complete first tensors to
+99 of 410. With 286 it gives the five formal period channels for every
+nonempty list of nonzero rational directions. The [independent reconstruction](../../../notes/reviews/2026-12-13-current288.md)
+also checks the exceptional directions and all 48 signs.
 
 ## Several dipoles
 
