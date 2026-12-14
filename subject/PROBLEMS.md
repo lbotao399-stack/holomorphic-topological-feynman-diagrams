@@ -11,7 +11,7 @@ Proved: $V=V_{\rm bulk}$, all $\kappa_v$, all finite current words ([bulk Fourie
 
 **A2 (Reach theorem)** [open]
 $$\mathcal R_{H,T}(n)=\{\Gamma:\ \Gamma\xrightarrow{\ \mathrm{SP},\ \mathrm{Y\Delta},\ \text{ears},\ \text{forest elimination}\ }\varnothing\}\subset\mathcal G_{H,T}(n):\ \text{characterize for all }n.$$
-Data, $D=2$, $n=1,\dots,6$: $|\mathcal G|=1,1,3,13,70,608$; SP $1,1,2,5,12,39$; Y–Δ reducible $1,1,3,11,57,412$ ([counts](../results/graph_counts.txt)). $D\ge3$: every tight composite move is two-terminal (PLAN §10).
+Data, $D=2$, $n=1,\dots,6$: $|\mathcal G|=1,1,3,13,70,608$; SP $1,1,2,5,12,39$; Y–Δ reducible $1,1,3,11,57,412$ ([counts](../results/graph_counts.txt)); $n=7$: $|\mathcal G|=7222$, SP $136$; $D=3$, $n=5$: $6856$, SP $618$; $D=4$, $n=4$: $1798$, SP $317$ ([atlas](atlas/README.md)). $D\ge3$: every tight composite move is two-terminal (PLAN §10).
 
 **A3 (Stable level through five loops)** [conj] (Paper I, Conjecture periods:level-four)
 $$h_G\le5,\ \delta(G)\ge3,\ G\ \text{2-connected}:\qquad \mathcal P_q(G)=\mathcal P_4(G)\quad(q\ge4).$$
