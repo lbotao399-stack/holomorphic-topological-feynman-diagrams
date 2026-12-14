@@ -2733,6 +2733,15 @@ def verify_spin_six():
             + [REV/("2026-12-13-"+f+e) for f in ("d4lift","d4fan") for e in (".md",".json",".py")])
 
 
+def verify_shears():
+    b = ROOT/"explore/sugra-11d-qme/curvature-coupling/third-order/constant-forms/tower"
+    t = read(b/"shear.json")
+    require(t["obstruction"][2:] == ["0"]*3 and
+            [(w["length"],[r[-1] for r in w["replacements"]]) for w in t["words"]]
+            == [(9,[-9,6,-3]),(14,[12,-9,6,-3])], "Third stabilizer operation")
+    return [b/f for f in ("translation_seven.md","shear.md","shear.py","shear.json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2826,6 +2835,7 @@ def assessment():
     evidence += verify_ward_seven()
     evidence += verify_joined_disks()
     evidence += verify_spin_six()
+    evidence += verify_shears()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}

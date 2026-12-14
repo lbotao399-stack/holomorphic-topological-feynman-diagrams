@@ -32,10 +32,11 @@ tests. Existence on unrestricted inputs remains open.
 
 The [ten-operator theorem](tate.md) constructs a polynomial seed for
 every strict weight-25 invariant, including at zero momenta. The
-[weight and arity extension](uniform.md) gives successive lifts at
-every starting arity at least eight and every principal weight divisible
-by five from ten onwards. In arity seven it leaves two possible
-exceptions. These results on the simultaneous linear equations allow
+[weight and arity extension](uniform.md) and the
+[shear obstruction](tower/shear.md) give successive lifts at every
+starting arity at least seven and every principal weight divisible
+by five from ten onwards. These results on the simultaneous linear
+equations allow
 undifferentiated vectors in the seed. They leave the nonlinear
 primitive and the stronger derivative constraints separate.
 
@@ -44,6 +45,11 @@ cohomology of the simultaneous kernel from two absolute groups.
 For the vacuum condition see the [constant-vector calculation](translation.md),
 its [uniform polynomial version](translation_uniform.md) and the
 [comparison retaining vanishing on constant vectors](tower/translation.md).
+At [seven inputs with both conditions](tower/translation_seven.md)
+the two exceptional groups for the linear equations have dimension one
+each. The ordinary bracket is injective on both, giving the comparison
+for the full differential at every principal weight divisible by five
+from fifteen onwards.
 The [independent checks](../../../../../notes/reviews/2026-12-13-tower.md)
 include a second treatment of the arity-eight endpoint.
 

@@ -14,8 +14,9 @@ $$
  H^{-s}(\mathcal T(A'_{N+s}))_{\Delta^{-D/2}}^{\mathfrak S_{N+s}}=0 .
 $$
 For $N=7$ the same conclusion holds except possibly at
-$(D,s)=(3,2),(8,7)$. The two surviving candidates below are on
-a cohomology page. Their survival in the full complex is open.
+$(D,s)=(3,2),(8,7)$. The [seven-input comparison](tower/translation_seven.md#both-exceptional-horizontal-groups-have-dimension-one)
+proves that both groups have dimension one in the two-sided complex.
+The next differential from the ordinary bracket is injective on them.
 
 Thus the [successive lifts](tate.md#6-all-successive-polynomial-lifts)
 of a closed invariant of principal weight $5D$ may preserve vanishing

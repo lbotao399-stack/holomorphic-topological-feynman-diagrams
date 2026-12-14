@@ -12,14 +12,13 @@ the character $\Delta^{-D/2}$ as in the [weight calculation](../../../../../note
 $$
  H^{-s}(\mathcal T(A_{N+s}))_{\Delta^{-D/2}}^{\mathfrak S_{N+s}}=0 .
 $$
-At $N=7$ the same holds except for the two possible triples
-$(D,s,n)=(3,2,9),(8,7,14)$. No assertion of nonvanishing is made
-in these two cases.
+At $N=7$ the argument below leaves two possible triples
+$(D,s,n)=(3,2,9),(8,7,14)$. The [shear calculation](tower/shear.md)
+proves vanishing also in these two cases.
 
-In particular a closed invariant with $N\ge8$ admits all the
+In particular a closed invariant with $N\ge7$ admits all the
 [successive polynomial lifts](tate.md#6-all-successive-polynomial-lifts)
-at any principal weight $5D\ge10$. For seven starting slots at
-weight 25 this also applies at every step. The differential of a
+at any principal weight $5D\ge10$. The differential of a
 lift at one step is a cycle for the next by anticommutation. The
 displayed vanishing then gives its preimage with the required character
 and symmetry. These are statements at each finite stage, leaving
@@ -85,8 +84,9 @@ At these two degrees the full determinant really survives restriction
 to the balanced plane. The [exact evaluations](uniform.json) use
 $(x,x^{l+1})$ for $1\le x<n$, the last point fixed by conservation,
 and all nonconstant monomials through degree $l=3,4$, respectively.
-This checks the limit of the alternating-degree argument. Further
-differentials have not been computed in the exceptional cases.
+This checks the limit of the alternating-degree argument. The
+[separate vanishing proof](tower/shear.md) uses the stabilizer
+of a decomposable auxiliary form on the dual complex.
 
 ## The remaining supports
 
