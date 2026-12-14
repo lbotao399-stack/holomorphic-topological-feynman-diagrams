@@ -4927,6 +4927,19 @@ def verify_regular_action():
     return [b/("regular-action"+e) for e in (".py",".md",".json")]
 
 
+def verify_three_ghosts():
+    b=ROOT/"explore/taxonomy/10d-order-four/lower/three"
+    a=read(b/"check.json")
+    t=REV/"2026-12-13-three-ghost.json"
+    x=read(t)
+    require(a["labelled"]==x["placements"]==3036 and x["laplace_checks"]==36
+            and x["prism_orbits"]==1277 and a["shapes"]==x["shapes"]=={"2":53,"3":39}
+            and a["determinant"]==x["determinant"]=="-23333772641/1725266865358747177379168256000000000"
+            and [r["total"] for r in a["rows"]]==[r["total"] for r in x["sums"]],
+            "Exact three-input period span from independent direct prism summation")
+    return [b/"README.md",b/"check.json",b/"check.py"]+[t.with_suffix(e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5141,6 +5154,7 @@ def assessment():
     evidence += verify_cycle_r1()
     evidence += verify_root_chains()
     evidence += verify_regular_action()
+    evidence += verify_three_ghosts()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

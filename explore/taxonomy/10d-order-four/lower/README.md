@@ -98,6 +98,11 @@ ghost at all jet lengths, with eleven output waves for every $N\ge7$.
 It evaluates the sum by a signed reduction to 50 parents.
 [Independent check](../../../../notes/reviews/2026-12-13-lower-single.md).
 
+At [three inputs](three/README.md) the original operator attains
+the entire four-loop rational and odd-zeta span at every total
+jet order for ranks at least fifteen. A [direct calculation](../../../../notes/reviews/2026-12-13-three-ghost.md)
+checks all eighteen contributions.
+
 ## Reproduction
 
 ~~~sh
