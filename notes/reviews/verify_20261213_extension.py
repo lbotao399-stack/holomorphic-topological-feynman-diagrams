@@ -4498,6 +4498,26 @@ def verify_two_center_packing():
         REV/"2026-12-13-two-centers.py"]
 
 
+def verify_disk_edges():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y=read(b/"disk_map.json"),read(b/"edge_rank.json")
+    disks=[d for row in x["classes"].values() for d in row["disks"]]
+    require(len(x["classes"])==39 and len(disks)==len(set(disks))==97
+            and all(Fraction(r["radial"])*r["automorphisms"]==3 for r in x["classes"].values())
+            and x["classes"]["1014"]["disks"]==[1385]==[x["known"]["disk"]]
+            and x["known"]["floor16"]==-303044261
+            and len(x["marked"])==12 and set(x["marked"])<set(disks)-{1385},
+            "Signed disk correspondence")
+    require(y["total_rank"]==20547 and
+            sum(r["joint_rank"] for r in y["leading"].values())==527 and
+            sum(r["placements"] for r in y["strata"].values())==1143 and
+            y["physical"]["nonzero_edges"]=={"2":11918,"4":11902,"6":109} and
+            y["physical"]["by_placement"]=={"1":80,"2":1033,"3":30},
+            "Exact post-integration dimensions at fixed lengths")
+    return [b/(n+e) for n in ("disk_map","edge_rank") for e in (".md",".py",".json")]+[
+        b/"edge_poles_main.cpp"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4683,6 +4703,7 @@ def assessment():
     evidence += verify_vel_edge()
     evidence += verify_contact_length()
     evidence += verify_two_center_packing()
+    evidence += verify_disk_edges()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

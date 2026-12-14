@@ -467,4 +467,9 @@ For the fourteen six-loop cores, [constant edge velocities](velocity.md)
 reduce the position integrations to 27 or 21 nodes on every
 placement. Each [edge insertion](edge_poles.md) separately has a
 degree-26 polynomial and integrable monomials after restoring its length.
+The [insertion ranks](edge_rank.md) reach the individual upper
+bounds on all 1,143 placements and give 527 independent directions
+grouped by core on the leading placements. The [disk correspondence](disk_map.md)
+matches all 97 planar disks to 39 trivalent classes. It identifies
+the known derivative with the integral of disk 1385 alone.
 The integrated coefficients remain open.
