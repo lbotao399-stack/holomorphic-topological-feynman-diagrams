@@ -33,6 +33,11 @@ $$
 using cyclic subscripts. Only $\sum_i\lambda_i=0$ contributes.
 Extend by multilinearity.
 
+The full leading coefficient at sixth order is
+[strictly negative](riesz.md). The proof includes all 97 supported
+disks and the lower-order insertions. It uses [32 exact factorial
+expansions](atlas.md) with a separate [arithmetic check](../../../../notes/reviews/2026-12-14-riesz.md).
+
 ## Two coefficients per even order
 
 Let $U_n$ be the positive-loop integral below. Then for every $n\ge2$

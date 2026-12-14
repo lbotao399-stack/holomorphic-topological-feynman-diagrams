@@ -6213,6 +6213,23 @@ def verify_atlas32():
     return [REV/("2026-12-14-atlas"+e) for e in (".py",".cpp",".md",".json")]+[b/"fastfield.hpp"]+[b/("atlas"+e) for e in (".cpp",".py",".md",".json")]
 
 
+def verify_riesz_sign():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x=read(b/"riesz.json")
+    y=read(REV/"2026-12-14-riesz.json")
+    require([x[k] for k in ("lifted","positive","negative","subtotal14","cut20","total20")]
+            ==[32,32206715,88337340,113224889,-25381732263765,87579206736235]
+            and x["total20"]==10**6*x["subtotal14"]+x["cut20"]-10**7*sum(x["other_negative13"].values())
+            and y["coverage"]==dict(bare=52,cuts=45,margins=26395)
+            and y["assembly"]["total20"]==x["total20"]
+            and [x["coefficient12"],x["seventh12"]]==y["assembly"]["upper12"]==[-113651759,-25429483]
+            and y["direct"]["minors"]==3015 and y["direct"]["cubature_points"]==18
+            and y["direct"]["evaluation"]==299574069,
+            "Leading sixth and seventh signs on the full 97-disk support")
+    return [b/"riesz_orbit.cpp",b/"riesz.cpp"]+[a/(n+e) for a,n in ((b,"riesz"),(REV,"2026-12-14-riesz"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6501,8 +6518,9 @@ def assessment():
     evidence += verify_mixed_ward()
     evidence += verify_signed_pentagon()
     evidence += verify_atlas32()
+    evidence += verify_riesz_sign()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
-                  "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
+                  "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
