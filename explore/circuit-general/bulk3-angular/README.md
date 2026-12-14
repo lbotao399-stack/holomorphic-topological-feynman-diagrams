@@ -73,9 +73,13 @@ tensors, together with all positive dipole powers. This includes a
 general interpolation theorem for arbitrary mixed current words
 on purely holomorphic graphs.
 
-The [first tensor on 289](current_289.md) brings the total to 95 of
+The [first tensor on 289](current_289.md) brought the total to 95 of
 410. Its two-share density has dimension 17 and the unintegrated
-four-share density has dimension 46.
+four-share density has dimension 46. The [first tensor on 190](current_190.md)
+brings the total to 96 of 410. Its two sign changes at dipole power
+five are exact. The [joint integral](../../../notes/reviews/2026-12-13-current190.md)
+admits arbitrary simultaneous polynomial weights on four tree events
+by [chain elimination](chain_omissions.md).
 
 ## Current and orientation conventions
 

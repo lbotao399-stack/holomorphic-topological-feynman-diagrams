@@ -3150,6 +3150,22 @@ def verify_cycle_paper():
             for e in (".md",".py",".json")]
 
 
+def verify_current190():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    s,r=read(b/"current_190.json"),read(REV/"2026-12-13-current190.json")
+    t=r["tensor"]
+    require(s["index"]==190 and s["rank"]==t["rank"]==45 and
+            s["equations"]==t["equations"]==165 and r["determinants"]==2100 and
+            t["sign_count"]==[11,34,3] and t["moments"]==[v["m"] for v in s["dipole_tests"]]==list(range(15))+[40,97] and
+            len(s["dipole_tests"])==17 and [v["terms"] for v in r["slots"]]==[341290,494811,164875]
+            and all(v["minimum"]>=1 for v in r["slots"]), "Every first current of 190 and the extra dipole")
+    require(t["first_rank"]==3 and t["density_rank"]==4 and t["joint"]["nodes"]==512 and
+            t["joint"]["monomials"]==210 and len(read(b/"chain_omissions.json"))==54,
+            "All joint weights on the routed chain")
+    return [b/(n+e) for n in ("current_190","chain_omissions") for e in (".md",".py",".json")] + [
+            REV/("2026-12-13-current190"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3263,6 +3279,7 @@ def assessment():
     evidence += verify_mixing()
     evidence += verify_rank_six_tables()
     evidence += verify_cycle_paper()
+    evidence += verify_current190()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
