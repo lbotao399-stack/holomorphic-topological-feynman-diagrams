@@ -384,6 +384,13 @@ recovers these products and specifies the assumptions needed for
 the obstruction to a single-point realization. The normalized
 interacting bulk operation remains open.
 
+On the image of any injective multiplicative comparison the
+[quantum pairing](comparison-map.md) must have rank
+$(8D+6)(N-1)$ at every positive even order $D$ on the stated
+background. [Rotating the test](../../../../notes/reviews/2026-12-13-rotated-contact.md)
+gives a single variation detecting all the mixed first derivatives
+in adjacent diagonal color directions.
+
 ## Exact slot check
 
 [Verifier](check.py) · [Receipt](checks.json)

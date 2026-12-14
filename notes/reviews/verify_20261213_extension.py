@@ -4742,6 +4742,18 @@ def verify_all_twistor_r1():
         a/(n+e) for a,n in ((b,"level_one"),(REV,p+"level-one"),(REV,p+"level-cuts")) for e in (".md",".py",".json")]
 
 
+def verify_ring_pairing():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    x,y=read(b/"comparison-map.json"),read(REV/"2026-12-13-rotated-contact.json")
+    require(x["ring_pair_ranks_N_2_to_7_D_4_to_16_even"]==
+            [[(n-1)*(8*d+6) for d in range(4,17,2)] for n in range(2,8)]
+            and x["derivative_transfer_checks"]==561 and x["positive_even_tail_pivots"]==24
+            and Fraction(x["last_even_tail_pivot"])>0 and y["spin"]==13420 and len(y["blocks"])==33
+            and y["blocks"][-1]==[12,8,390] and y["box"]==[(i+1)*(i+2)//2 for i in range(13)],
+            "Quantum ring pairing and rotated contact")
+    return [a/(n+e) for a,n in ((b,"comparison-map"),(REV,"2026-12-13-rotated-contact")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4942,6 +4954,7 @@ def assessment():
     evidence += verify_q_classes()
     evidence += verify_cut_height()
     evidence += verify_all_twistor_r1()
+    evidence += verify_ring_pairing()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
