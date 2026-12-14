@@ -12,7 +12,7 @@
     "B5": "47/128",
     "B6": "191/256",
     "C4": "1",
-    "A4": "63/256",
+    "A4": "127/512",
     "D1": "1/8",
     "D2": "1/4",
     "D3": "5/8"
@@ -21,7 +21,7 @@
     "A1": "511/64",
     "A2": "317/64",
     "A3": "319/64",
-    "A4": "1023/256",
+    "A4": "2047/512",
     "A5": "3",
     "B1": "6",
     "B2": "191/32",
@@ -37,9 +37,9 @@
     "D2": "19/4",
     "D3": "19/4"
   },
-  "after_total": "793/8",
+  "after_total": "50753/512",
   "total_maximum": "100",
-  "remaining_gap": "7/8",
+  "remaining_gap": "447/512",
   "external_referee_approval": false,
   "evidence_sha256": {
     "notes/reviews/2026-12-13-research-score.json": "721c0de0cd6651cb26821ffed2aea842e26e97ad3e3440e6786e38236223ae62",
@@ -748,7 +748,7 @@
     "notes/reviews/2026-12-13-tadpole-heat.md": "24266954c85dc369171a6b0732734077c0632823f5c9b93b87bcf802fff688f9",
     "explore/line-defects/4d-cs-crossing/README.md": "8709f38dd7d31089fc0fa33f9606beb0f901b8cb6256f6d058408a0896c3e6f0",
     "explore/line-defects/4d-cs-crossing/powers/README.md": "3368ce1f725794609da285b6f58e92e11cf4761428a4197014704447a4b8acfd",
-    "explore/line-defects/4d-cs-crossing/chambers/README.md": "ef9a2129fdccc3ac3031d6f5ff0ce51374848d25068c4822f5164686baa2bbea",
+    "explore/line-defects/4d-cs-crossing/chambers/README.md": "4ea5c1b30b538634653eac5f703aad58cb3d8b22e6544732cc0457582590c7dc",
     "explore/line-defects/4d-cs-crossing/chambers/pair.md": "7e1e27be877fedc94e482ded32168239bcce03e96d61f548b0cb5407deacb52a",
     "explore/line-defects/4d-cs-crossing/chambers/links.md": "a3bada19f8496c99710b2b5180eed3054795d51dcafb9997282c568fccdc9743",
     "explore/line-defects/4d-cs-crossing/chambers/chamber.py": "ed0f81140a842091733134986c774ecef210102e86972ce5105d9ce06c5f757f",
@@ -3165,6 +3165,18 @@
     "explore/five-d-cs-costello/order-six/cartan/beta_mesh.json": "8f26939374638c87039ca34a5c81a365e2105ef352587b013b35a370a8be6dd8",
     "notes/reviews/2026-12-13-ball-horn.md": "55d61369ae9ec8f4d2d13ec113a879d3dccaa3b30a5da0021996cf33d5929ea5",
     "notes/reviews/2026-12-13-ball-horn.py": "427037f44d49b6e946747dda53df9e52295707a58ee510426d290f5637894e24",
-    "notes/reviews/2026-12-13-ball-horn.json": "b607173486bc19b2419d6abee31e000010218860c274a646837bfee143d7ba47"
+    "notes/reviews/2026-12-13-ball-horn.json": "b607173486bc19b2419d6abee31e000010218860c274a646837bfee143d7ba47",
+    "explore/line-defects/4d-cs-crossing/chambers/path_angle.md": "f15a954cbdf05fbb9d6bc5c5a316c24c24ccd60b61cb9e6d4f655d407edb6201",
+    "explore/line-defects/4d-cs-crossing/chambers/path_angle.py": "3fd7917951050649c1321cc22b128b03d95e83c22f420458980c170db293f087",
+    "explore/line-defects/4d-cs-crossing/chambers/path_angle.json": "891d42c8b4c68cb16125e888e66649c8436d98c904b2932df2534f3fc4b11228",
+    "explore/line-defects/4d-cs-crossing/chambers/mixed_angle.md": "b0bbf54b630377095d8e4c183bc5914b133f828df1015580a126ce7c2c60c05a",
+    "explore/line-defects/4d-cs-crossing/chambers/mixed_angle.py": "0ba64c08816aea52799c7f285e5820366e405a934a30d6c9954483dce8819392",
+    "explore/line-defects/4d-cs-crossing/chambers/mixed_angle.json": "da95af42e08946c1af9c75bb00187148d3b12512f98e34aba4e5ea6155ded04f",
+    "explore/line-defects/4d-cs-crossing/chambers/mixed_individual.md": "97b3bee4879c5c95943b72d34a462a8107430f2307e6f39d00578db909205be4",
+    "explore/line-defects/4d-cs-crossing/chambers/mixed_individual.py": "f335f0dc7d36226fc6b9ef8ab107fe784434976baaacdc5a32236b88eea5fbe1",
+    "explore/line-defects/4d-cs-crossing/chambers/mixed_individual.json": "0f3a931b8454ec9fc07b4c87cda301de4e3f162dcead0615c26246cd0d57423d",
+    "notes/reviews/2026-12-13-finite-wilson.md": "74c0540393718e7f8fe2334865d0c3340f461c5bc00c8f74bb0d75b0726c52f3",
+    "notes/reviews/2026-12-13-finite-wilson.py": "5cc36ced751913073ee1c56f10a0ce7117bdeec06490fb9f00309bbf03d6090c",
+    "notes/reviews/2026-12-13-finite-wilson.json": "5ce69cbc7007962fc9dcea1b2cfa3fccd45a3875044ec2fa8bb098ed52883976"
   }
 }

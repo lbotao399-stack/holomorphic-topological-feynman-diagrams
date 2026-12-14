@@ -5918,6 +5918,24 @@ def verify_cartan_ball():
             for e in (".md",".py",".json")]
 
 
+def verify_finite_wilson():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers"
+    v="2026-12-13-finite-wilson"
+    x,y,z=[read(b/(n+".json")) for n in ("path_angle","mixed_angle","mixed_individual")]
+    r=read(REV/(v+".json"))
+    require(x["boundary"]["opposite_pairs"]==66 and x["long_faces"]==3
+            and x["arc"]["differences"]==[3,10,3,10] and x["series_orders"]==24
+            and y["half_plane"]["pole_orders"]==19 and y["elliptic"]["moving_letters"]==4
+            and z["radicals"]==7 and z["raw_moments"]==273 and sum(z["rational_pairs"])==34,
+            "Finite-angle individual Gaussian faces")
+    require(r["path_faces_quadratics"]==[3,3] and r["conic_values"]==16
+            and r["connection_subsets_rows_max_block"]==[[127,897,8]]*3
+            and z["periods"]==dict(derivative_rows=2691,largest_parity_block=8,matrices=381,max_genus=4),
+            "Three independent angular connection checks")
+    return [p/(n+e) for p,n in ((b,"path_angle"),(b,"mixed_angle"),(b,"mixed_individual"),(REV,v))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6188,9 +6206,10 @@ def assessment():
     evidence += verify_integrated_charges()
     evidence += verify_affine_all()
     evidence += verify_cartan_ball()
+    evidence += verify_finite_wilson()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
-                  "B5": Fraction(47,128), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(47,128), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()

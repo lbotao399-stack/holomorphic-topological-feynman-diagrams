@@ -1,5 +1,12 @@
 # Individual ordered Wilson graphs at arbitrary order
 
+For every transverse angle and all endpoint jets, the
+[twelve paths](path_angle.md) and the [eighteen individual mixed
+chambers](mixed_individual.md) now have finite evaluations.
+Together with the [three rings](ring_jets.md) and the
+[direct exchanges](../../../circuit-general/rational-pole-closure/wilson/hyperlogs/README.md)
+they cover all 57 [fourth-order orderings](../fourth/census.md).
+
 At fourth order the [Taylor calculation](path_taylor.md) gives
 finite iterated integrals at every angular order for every endpoint
 derivative word. See the independent [odd path](../../../../notes/reviews/2026-12-13-odd-path.md)
