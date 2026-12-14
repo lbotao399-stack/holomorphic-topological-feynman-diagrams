@@ -6488,6 +6488,28 @@ def verify_simultaneous_networks():
     return [b/"README.md"]+[q/(n+e) for q,n in ((b,"simultaneous"),(REV,"2026-12-14-simultaneous")) for e in (".md",".json",".py")]
 
 
+def verify_four_paths():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    rev="2026-12-14-z5-"
+    x,y,z=[read(REV/(rev+n+".json")) for n in ("135","path","187")]
+    a,c=read(b/"directions181.json"),read(b/"directions187.json")
+    roots=[135,181,182,187]
+    for i,r,n,s,w,m in zip(roots,[x["first"],y["first"],y["second"]["first"],z["integrals"]],
+                          [14,6,14,5],[10400,5000,2600,2600],[169119,92108,273557,100158],[33,42,33,42]):
+        g=read(b/("current_%d.json"%i))
+        require(g["index"]==r["chart"]["index"]==i and g["rank"]==m and r["chart"]["solves"]==s and
+                len(r["planes"])==len(g["integrals"])==n and len(g["currents"])==16 and
+                sum(t["rows"] for t in r["planes"])==w,"complete original currents on graph %d"%i)
+    require(y["counts"]["support"]==a["counts"] and a["classes"]==y["counts"]["classes"]==1628
+            and z["supports"]["table"]==c["counts"] and z["supports"]["all"]==1141 and
+            x["rank"]["real"]==4 and y["second"]["rank"]["real"]==2,"path directions and exceptional orbits")
+    require(read(b/"matrix_product.json")["ranks"][6]["rank"]==414,"paired Mellin rank at level nine")
+    return ([b/("current_%d.json"%i) for i in roots]+[b/(n+e) for n in ("matrix_product","directions181","directions187","pair_path") for e in (".py",".md",".json")]
+            +[b/(n+e) for n in ("unit_135","unit_182") for e in (".json",".md")]
+            +[b/"directions181_conics.json",b/"path_few.py",b/"path_square.py"]
+            +[REV/(rev+n+e) for n in ("135","187","path") for e in (".py",".json",".md")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6793,6 +6815,7 @@ def assessment():
     evidence += verify_degree_one()
     evidence += verify_all_chambers()
     evidence += verify_simultaneous_networks()
+    evidence += verify_four_paths()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(63,128),
                   "B5": Fraction(383,1024), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
