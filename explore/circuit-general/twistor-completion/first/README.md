@@ -42,6 +42,12 @@ algebraic first rank and constant padding respectively. A separate
 determining every scalar current from a single set of indices
 across all 555 graphs.
 
+For [all 196 nonzero R1 graphs](level_one.md) the least common
+set for first rank in every rational direction has three indices.
+Nine suffice at every positive length with constant padding,
+and eight cannot do so. The [independent cut census](../../../../notes/reviews/2026-12-13-level-cuts.md)
+checks the complete lists.
+
 ## Prefix moments
 
 Let $n=5$, $H=3$. Compress the 16 edges to their ten maximal
