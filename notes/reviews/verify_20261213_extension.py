@@ -5497,6 +5497,17 @@ def verify_marked_link_integrations():
     return [b/("link_star"+e)for e in (".md",".py",".json")]
 
 
+def verify_terminal_periods():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"terminal31.json")
+    require(len(x["jacobian_checks"])==9 and x["bare"]["one_log2_pi2"]==
+            ["4541/217728000","0","377/594542592"]
+            and x["S2"]["one_log2_pi2"]==["3657837869143/883562878598400000","0","1196487283/8161880702976000"],
+            "Two completely integrated periods per marked terminal disk")
+    return [b/("terminal31"+e)for e in (".md",".py",".json")]+[
+        REV/("2026-12-13-terminal31"+e)for e in (".md",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5743,6 +5754,7 @@ def assessment():
     evidence += verify_repeat_chords()
     evidence += verify_wilson_derivative_families()
     evidence += verify_marked_link_integrations()
+    evidence += verify_terminal_periods()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

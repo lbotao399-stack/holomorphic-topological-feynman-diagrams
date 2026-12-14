@@ -17,7 +17,10 @@ and a strict sign for the 243 successive one-vertex chains.
 three of these disks. The [two-direction law](disk_law.md) applies
 to every marked disk. The [four-vertex sign table](marked_four.md)
 gives 39 strict signs and 16 changes of sign across the 55 marked
-densities entering the recursion.
+densities entering the recursion. Three of the changing densities yield
+[positive integrated periods](terminal31.md) both with unit insertion
+and with the sum of squared areas. A [second integration](../../../../../notes/reviews/2026-12-13-terminal31.md)
+checks the last variable by a common Mellin parameter.
 
 For positive even $h$ put
 $$
