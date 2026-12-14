@@ -1,0 +1,53 @@
+\ifdefined\pdfoutput\pdfoutput=1\fi
+\ifdefined\pdfsuppresswarningpagegroup\pdfsuppresswarningpagegroup=1\fi
+% Preamble: Foundations of holomorphic--topological Feynman diagrams.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,left=2.05cm,right=2.05cm,top=2.00cm,bottom=2.00cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\let\Bbbk\relax
+\IfFileExists{newpxtext.sty}{\usepackage{newpxtext}\usepackage{newpxmath}}{\usepackage{mathpazo}\usepackage{mathrsfs}}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx,longtable,multirow}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.markings,decorations.pathmorphing,decorations.pathreplacing,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{axiomatic}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=PineGreen!80!black,urlcolor=RoyalBlue]{hyperref}
+
+\graphicspath{{figures/}}
+\setlist{itemsep=2pt,topsep=3.5pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf,aboveskip=4.5pt,belowskip=2.5pt}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.6pt plus 0.8pt minus 0.4pt}
+\setlength{\intextsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.4ex \@plus -0.8ex \@minus -0.2ex}{1.6ex \@plus 0.3ex}{\normalfont\Large\bfseries}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Repo}[1]{\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/#1}{\texttt{\detokenize{#1}}}}
+\title{Foundations of holomorphic--topological Feynman diagrams}
+\author{}
+\date{2026-12-14}

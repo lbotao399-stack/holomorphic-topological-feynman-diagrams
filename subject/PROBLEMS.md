@@ -1,0 +1,87 @@
+# Problems of the subject
+
+Setting: $\mathbb C^H\times\mathbb R^T$, $D=H+T$; admissible graph $\Gamma$: $(D-1)|I|=D|V|-D-1$, $(D-1)|I_S|\le D|V_S|-D-1$; loop number $n$, $|I|=Dn+1$, $|V|=(D-1)n+2$; kernel $\mathcal K_\Gamma(\lambda;z)$ with vertex sources $\lambda_v$, current words $\prod_ey_e^{m_e}$, topological momenta $\kappa_v$. Status: [open], [partial] (with the proved part), [conj] (a stated conjecture).
+
+## A. Foundations
+
+**A1 (Representation with defect and boundary vertices)** [partial]
+$$\mathcal K_\Gamma=\int_{\Delta_\Gamma}e^{-P(t)}\,U(t)^{-H-T/2}\,W_\Gamma(t;\lambda,\kappa,m)\,\iota_E\textstyle\bigwedge_e dt_e,\qquad U=\det(CtC^{\mathsf T}),\quad P=\operatorname{tr}(\kappa^{\mathsf T}\Lambda^{-1}\kappa),$$
+$W_\Gamma$: wedge of the real and holomorphic Wick blocks. State and prove the analogue for $V=V_{\rm bulk}\sqcup V_{\rm def}\sqcup V_{\rm bdy}$: grounded Laplacian $L_{II}$ on integrated coordinates, Schur complement $L_{DD}-L_{DI}L_{II}^{-1}L_{ID}$ on fixed coordinates, Dirichlet and Neumann boundary vertices at $x^{\mathbb R}=0$; convergence domain.
+Proved: $V=V_{\rm bulk}$, all $\kappa_v$, all finite current words ([bulk Fourier](../explore/circuit-general/bulk-fourier/README.md)); straight-line defect vertices at $T=0$ and crossings at $(H,T)=(1,2)$ ([line defects](../explore/line-defects/README.md)). Open: boundary vertices; general defect curves.
+
+**A2 (Reach theorem)** [open]
+$$\mathcal R_{H,T}(n)=\{\Gamma:\ \Gamma\xrightarrow{\ \mathrm{SP},\ \mathrm{Y\Delta},\ \text{ears},\ \text{forest elimination}\ }\varnothing\}\subset\mathcal G_{H,T}(n):\ \text{characterize for all }n.$$
+Data, $D=2$, $n=1,\dots,6$: $|\mathcal G|=1,1,3,13,70,608$; SP $1,1,2,5,12,39$; Y–Δ reducible $1,1,3,11,57,412$ ([counts](../results/graph_counts.txt)). $D\ge3$: every tight composite move is two-terminal (PLAN §10).
+
+**A3 (Stable level through five loops)** [conj] (Paper I, Conjecture periods:level-four)
+$$h_G\le5,\ \delta(G)\ge3,\ G\ \text{2-connected}:\qquad \mathcal P_q(G)=\mathcal P_4(G)\quad(q\ge4).$$
+Proved: $K_4,W_4,W_5$, prism, $K_{3,3}$, $K_5-e$, $K_4\oplus_2K_4$, $V_7^{(1)}$, $V_8^{(0)}$. Observed: $Z_5$, $K_{3,3}+e$ ($q\le5$); $V_7^{(0,2,3)}$, $V_8^{(1\ldots4)}$ ($q\le4$).
+
+**A4 (Weight bound)** [conj] (Paper I, Conjecture periods:weight-bound)
+$$\mathcal P_\infty(G)\subset\operatorname{span}_{\mathbb Q}\{\text{MZV of weight}\le\min(2h_G-3,\,2|V_G|-5)\}.$$
+
+**A5 (Period ring of a loop order)** [open]
+$$\mathcal P_{H,T}(n):=\operatorname{span}_{\mathbb Q}\{\mathcal K_\Gamma(\lambda;0):\ \Gamma\in\mathcal G_{H,T}(n),\ \lambda\in\mathbb Q^{V\times H},\ m\in\mathbb Z_{\ge0}^I\}:\ \text{determine for all }(H,T,n).$$
+Known ([first irrational period](../explore/ht-families/README.md#first-irrational-bare-period)):
+- $\mathcal P_{1,0}(n)=\mathbb Q$.
+- $\mathcal P_{H,T}(n)=0$ for $T\ge2$, $n\ge1$, and for $T=1$, $n$ odd ([proof](../explore/circuit-general/period-theorem-audit/README.md)).
+- $(2,0)$: bare kernels rational for $n\le3$, irrational from $n=4$ ($K_{3,3}$: $-\tfrac{789}{640}+\tfrac{59}{80}\zeta_3$); with one current, irrational from $n=3$ ($\tfrac{17}{9450}-\tfrac{\zeta_3}{700}$).
+- $(H\ge3,0)$: irrational from $n=3$ ($\tfrac{39-32\zeta_3}{67200}$); $\mathcal P_{H,0}(3)$ generates $\mathbb Q(\zeta_3)$.
+- $H\ge2$, $n\ge4$: the generated field contains $\mathbb Q(\zeta_3,\zeta_5)$.
+- $T=1$: $W_n$ at half-integer $q$: $\pi^{n/2}\operatorname{span}_{\mathbb Q}\{1,\pi^2,\dots,\pi^{n-2}\}$; prism and $K_{3,3}$: $\mathbb Q\pi^2+\mathbb Q\pi^4$.
+
+**A6 (Cost bound)** [open]
+A bound $\mathrm{cost}(\Gamma,\varepsilon)\le\mathrm{poly}(|V|,\log\varepsilon^{-1})$ for the certified rational series of a fixed core (Paper I §6.2: sufficient order exists, no practical bound).
+
+**A7 (Topological contacts at $T=1$)** [open]
+Extend the purely holomorphic scalar period theorem to the contact distributions of a general $T=1$ theory (5d Chern–Simons): $\mathcal K^{\rm phys}_\Gamma=\mathcal K_\Gamma+\sum_{\text{contacts}}\delta$-terms; their period span.
+
+## B. Structure
+
+**B1 (Uniform quantization)** [open]
+For every $(H,T)$ and polynomial local interaction $\mathcal I$ with $\{\mathcal I,\mathcal I\}=0$: construct $\mathbf Q=\sum_{n\ge0}\hbar^nQ_n$, $A\star B=AB+\sum_{n\ge1}\hbar^n\mathsf P_n(A,B)$ by the same graph sums, and prove
+$$\mathbf Q^2=0\iff[\mathcal O_{\rm anom}]=0,\qquad\mathbf Q(A\star B)=(\mathbf QA)\star B+(-1)^{|A|}A\star\mathbf QB .$$
+Proved theory by theory: 4d (LLC), $\mathbb C^{3|2}$ at every order, 3d, 5d, 8d, 10d to stated orders (Paper II).
+
+**B2 (Invariant content of $Q_n$)** [open]
+Individual $Q_n$ depend on the scheme. Identify the scheme-invariant data, e.g. the differentials $d_r$ of the spectral sequence of $(\mathbf Q,\hbar)$, and prove their independence of the regulator.
+
+**B3 (Uniqueness with weighted counterterms)** [open] (Paper II)
+Uniqueness in the all-order theorem for counterterms with components of weight $w\ne0$, $\delta(w)=0$; periods of $i_w$ for $w\ge5$, including the complete sixth-order counterterm.
+
+**B4 (Small rank and non-simple algebras)** [open] (Paper II)
+Intrinsic local cohomology of $\mathfrak{sl}_N$, $N\le4$; $\mathfrak{gl}_N$, $N=3,4$, with non-invariant $I_2$; $\mathfrak g\oplus\mathbb C\mathbf 1$ beyond order $\hbar^2$; semisimple algebras with non-split forms.
+
+**B5 (Five-dimensional Chern–Simons at order six)** [partial]
+Of 23 coordinates of the sixth-order bare plus decorated sum, 20 are determined; remaining: three rank coefficients ([order six](../explore/five-d-cs-costello/order-six/README.md)).
+
+**B6 (Three-dimensional induced level)** [open] (Paper II)
+Matter representations for which one classical level $k_{\rm eff}$ reproduces the quantum dimensions at zero bare level in every spin; the discrepancy series beyond spin eleven.
+
+## C. Physics
+
+**C1 (Normalized punctured bulk supercharge)** [open] (Paper III)
+$$\sum_{a+b=n}Q_{{\rm bulk},a}\mathcal I_b=\sum_{a+b=n}\mathcal I_bQ_a\ (n\ge0),\qquad Q_1\operatorname{Tr}(\gamma^1\beta_1)=\frac{g^2N}{64\pi^2}\operatorname{Tr}\big((\partial_{+\dot a}c)(\partial_+{}^{\dot a}c)\big).$$
+
+**C2 (Giant gravitons)** [open] (Paper III)
+Survival of the negative modules at arbitrary matrix size against the $(k+1)$-giant-graviton index; level-36 lift at $k=3$ and $k=1$; the term $J_AF^A$ from a bulk brane action.
+
+**C3 (Genus-one Ward coefficient)** [open] (Paper III)
+$[Q_1\mathcal O_n]$, $n\ge1$, $2J_L(\mathcal O_n)=5+4n$, in the rank-two classical cohomology.
+
+**C4 (Eleven dimensions)** [open] (Paper III)
+Nonlinear further-twisted local primitive of the two-loop density; does the mixed bracket cancel the class $-\tfrac{63g}{256\pi^{10}}$?
+
+**C5 (Defect families)** [open] (Paper III)
+Higher couplings of the quantum line from ordered Ward integrals; other defect families admitting the construction.
+
+**C6 (Open–closed and Kodaira–Spencer)** [open] (Paper II)
+The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange graphs on $\mathbb C^3$; fifth-order matrix elements on $\mathbb C^{3|2}$ and the fourth-order colour-valued square on $\mathbb C^{4|1}$.
+
+## D. Computation
+
+**D1 (Universal evaluator)** [partial]
+$\mathtt{evaluate}(\Gamma,\lambda,m,\kappa,V_{\rm def})$ for all $n$, returning an exact value or a certified series with stated cost. Done: bulk, $n\le5$, $\kappa=0$ ([evaluate_bulk](../code/htk/bulk_kernels.py)).
+
+**D2 (Five-loop skeletons)** [open]
+Stable spans of $Z_5$, $K_{3,3}+e$, $V_7^{(0,2,3)}$, $V_8^{(1\ldots4)}$ (tables to $q\le5$ or $q\le4$, all containing $\zeta(3)^2$); level-eight current reduction for the source family with core $K_{3,3}+e$.

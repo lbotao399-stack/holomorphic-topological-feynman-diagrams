@@ -1,0 +1,63 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{axiomatic}[2026/12/09 axiomatic formula paper: blocks, steps, red result boxes, prose-length check]
+% Load after amsmath and amsthm; requires LaTeX 2021-06 or later (paragraph hooks).
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage[most]{tcolorbox}
+
+% ------------------------------------------------------------------ five block kinds, one counter per section
+\theoremstyle{definition}
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{definition}[axiom]{Definition}
+\newtheorem{calculation}[axiom]{Calculation}
+\theoremstyle{plain}
+\newtheorem{proposition}[axiom]{Proposition}
+\newtheorem{theorem}[axiom]{Theorem}
+\newtheorem{lemma}[axiom]{Lemma}
+\newtheorem{corollary}[axiom]{Corollary}
+
+\tcbset{axblock/.style={breakable,enhanced,colback=white,boxrule=0pt,leftrule=1.6pt,arc=0pt,
+  left=6pt,right=4pt,top=2.5pt,bottom=2.5pt,before skip=5pt,after skip=5pt,parbox=false}}
+\tcolorboxenvironment{axiom}{axblock,colframe=MidnightBlue!80!black}
+\tcolorboxenvironment{definition}{axblock,colframe=PineGreen!80!black}
+\tcolorboxenvironment{calculation}{axblock,colframe=BurntOrange!90!black}
+\tcolorboxenvironment{proposition}{axblock,colframe=black!70,colback=black!2}
+\tcolorboxenvironment{theorem}{axblock,colframe=black!85,colback=black!3}
+\tcolorboxenvironment{lemma}{axblock,colframe=black!60,colback=black!2}
+\tcolorboxenvironment{corollary}{axblock,colframe=black!60,colback=black!2}
+\tcolorboxenvironment{proof}{axblock,colframe=black!35,colback=black!1.5,leftrule=1pt}
+
+% ------------------------------------------------------------------ the four steps of a diagram calculation
+% \step{1}{Graph}  \step{2}{Rules}  \step{3}{Integral}  \step{4}{Value}
+\newcommand{\step}[2]{\par\smallskip\noindent{\small\bfseries\color{BurntOrange!70!black}Step #1\enspace\textperiodcentered\enspace #2}\par\nobreak}
+
+% ------------------------------------------------------------------ origin tag: which term of the origin formula produces a result
+\newcommand{\origin}[1]{\par\noindent{\small\color{RoyalBlue!80!black}\textsf{origin:}\enspace #1}\par}
+
+% ------------------------------------------------------------------ red frames for final results
+% single display:  \begin{equation}\rbox{ ... }\label{...}\end{equation}   (number stays outside the frame)
+% several lines:   \begin{resultbox} \begin{align} ... \end{align} \end{resultbox}
+\newcommand{\rbox}[1]{{\color{red}\fboxrule=0.8pt\fboxsep=4pt\boxed{\color{black}\displaystyle #1}}}
+\newtcolorbox{resultbox}{enhanced,breakable,colback=white,colframe=red,boxrule=0.8pt,sharp corners,
+  left=3pt,right=3pt,top=0pt,bottom=1pt,before skip=4pt,after skip=4pt,parbox=false}
+
+% ------------------------------------------------------------------ prose check: no text run longer than \axmaxlines lines
+% A paragraph is split at displays; each text segment is measured with \prevgraf.
+% Violations go to the log as "Package axiomatic Warning: Prose block of N lines ... input line L".
+\newif\ifaxprosecheck \axprosechecktrue
+\newcount\ax@base \newcount\ax@viol
+\def\axmaxlines{2}
+\newcount\ax@seg
+\def\ax@test{\global\ax@seg=\numexpr\prevgraf-\ax@base\relax
+  \ifaxprosecheck\ifnum\ax@seg>\axmaxlines\relax
+  \global\advance\ax@viol\@ne
+  \edef\ax@msg{Prose block of \the\ax@seg\space lines near page \thepage, input line \the\inputlineno}%
+  \PackageWarningNoLine{axiomatic}{\ax@msg}\fi\fi}
+\AddToHook{para/begin}{\global\ax@base=\z@}
+\AddToHook{para/after}{\ax@test}
+\AtBeginDocument{\everydisplay\expandafter{\the\everydisplay\ax@test\global\ax@base=\numexpr\prevgraf+3\relax}}
+\AtEndDocument{\ifnum\ax@viol>\z@\PackageWarningNoLine{axiomatic}{\the\ax@viol\space prose blocks exceed \axmaxlines\space lines}%
+  \else\typeout{axiomatic: prose check passed (no text block over \axmaxlines\space lines)}\fi}
+% exempt matter (contents, bibliography): \begin{proseexempt} ... \end{proseexempt}
+\newenvironment{proseexempt}{\axprosecheckfalse}{}
+\endinput

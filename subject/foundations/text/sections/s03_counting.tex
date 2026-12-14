@@ -1,0 +1,47 @@
+\section{Degree, scaling and admissibility}\label{sec:counting}
+
+\begin{proposition}[Basic form]\label{prop:basic}
+\begin{align}
+&\iota_E\psi^i_r=\iota_E\bar\psi^\mu_r=0,\qquad \iota_EA=0,\label{eq:horizontal}\\
+&t\mapsto ct:\quad y,\ \bar w\mapsto y,\ \bar w,\qquad M\mapsto cM,\qquad U\mapsto c^nU,\qquad A\mapsto cA,\qquad P\mapsto cP,\label{eq:scaling}\\
+&\iota_E\Omega_\Gamma=0,\qquad \Omega_\Gamma(ct)=\Omega_\Gamma(t),\qquad \deg\Omega_\Gamma=nD .\label{eq:degree}
+\end{align}
+\end{proposition}
+\begin{proof}
+\eqref{eq:network}: $ty=B\Lambda^{-1}\lambda$; \eqref{eq:cycles}: $CB=0$; $M$ linear in $t$: $\iota_EdM=M$.
+\begin{align*}
+\iota_E\psi^i_r&=(Cty)^i_r=(CB\Lambda^{-1}\lambda)^i_r=0,\qquad \iota_E\bar\psi^\mu_r=(CB\Lambda^{-1}\kappa)^\mu_r=0,\\
+-2\,\iota_EA&=(\iota_EdM)M^{-1}dM-dM\,M^{-1}(\iota_EdM)=dM-dM=0,\\
+\Lambda(ct)&=c^{-1}\Lambda(t)\ \Rightarrow\ y(ct)=c^{-1}t^{-1}B\,c\Lambda^{-1}\lambda=y(t),\qquad P(ct)=\tr\big(\kappa^{\mathsf T}c\Lambda^{-1}\kappa\big)=cP(t),\\
+\Omega_\Gamma(ct)&=c^{-nH}\,\big(c^{-n/2}c^{n/2}\big)^T\,c^{nH}\,\Omega_\Gamma(t),\qquad
+\deg\rho_n=2\cdot\tfrac n2=n,\quad\deg\psi^i_r=1 .\qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}[Global count]\label{prop:count}
+\begin{equation}\label{eq:count}
+\mathcal K_\Gamma\not\equiv0\ \Longrightarrow\ N-1=nD\ \Longleftrightarrow\ N=Dn+1\ \Longleftrightarrow\ |V|=(D-1)n+2\ \Longleftrightarrow\ (D-1)|I|=D|V|-D-1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\eqref{eq:degree}: $\Omega_\Gamma$ basic of degree $nD$ on $\R^I_{>0}$; the integral over $\R P^{N-1}_{>0}$ takes the degree-$(N-1)$ part. $|V|=N-n+1$:
+\begin{equation*}
+(D-1)(Dn+1)=D\big((D-1)n+2\big)-D-1 .\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{proposition}[Local count]\label{prop:local}
+$\ell(S)=|I_S|-|V_S|+1$ for connected $S$; $\ell(A)$, $c(A)$: cycle rank and number of components with edges of $A\subset I$:
+\begin{equation}\label{eq:local}
+(D-1)|I_S|\le D|V_S|-D-1\iff D\,\ell(S)\le|I_S|-1,\qquad
+\Gamma\in\mathcal G_{H,T}(n)\ \Rightarrow\ D\,\ell(A)\le|A|-c(A)\ \ \forall A\subset I .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\begin{align*}
+&D|V_S|-D-1-(D-1)|I_S|=D(|I_S|-\ell(S)+1)-D-1-(D-1)|I_S|=|I_S|-1-D\ell(S),\\
+&A\ \text{connected},\ S\ \text{induced on}\ V_A:\quad \ell(S)=\ell(A)+|I_S|-|A|,\\
+&D\ell(A)\le|A|-1-(D-1)(|I_S|-|A|)\le|A|-1;\qquad \text{components of }A:\ \text{sum}.
+\end{align*}
+\end{proof}
+\origin{\eqref{eq:count}: degree of $\Omega_\Gamma$; \eqref{eq:local}: input of \eqref{eq:exponent}.}

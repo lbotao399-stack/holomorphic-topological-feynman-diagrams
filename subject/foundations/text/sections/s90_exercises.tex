@@ -1,0 +1,56 @@
+\section{Exercises}\label{sec:exercises}
+
+\begin{calculation}[Exercise 1: one-loop polygon]\label{ex:polygon}
+$(H,T)=(H,0)$, $\Gamma=C_{H+1}$, $e_k=(k,k+1)$ $(0\le k<H)$, $e_H=(H,0)$, $v_*=H$. Show
+\begin{equation}\label{eq:ex-polygon}
+\rbox{\mathcal K_{C_{H+1}}(\lambda;0)=(-1)^H\,\frac{\det(\lambda_0,\dots,\lambda_{H-1})}{H!}}
+\end{equation}
+\end{calculation}
+\begin{proof}[Solution]
+\eqref{eq:network}: $y_{e_k}-y_{e_{k-1}}=\lambda_k$; $C=(1,\dots,1)$, $\det\binom{B^{\mathsf T}}{C}=H+1>0$; chart $\sum_et_e=1$, $U=1$, $\sum_kdt_k=0$:
+\begin{align*}
+&y_{e_k}=\ell+Q_k,\quad Q_k=\sum_{j\le k}\lambda_j\ (k<H),\quad Q_H=0;\qquad
+\psi^i=\sum_k(\ell^i+Q^i_k)\,dt_k=\sum_{k<H}Q^i_k\,dt_k,\\
+&\prod_{i=1}^H\psi^i=\det[Q^i_k]\,dt_0\wedge\dots\wedge dt_{H-1}=\det(\lambda_0,\dots,\lambda_{H-1})\,dt_0\wedge\dots\wedge dt_{H-1},\\
+&\iota_E\textstyle\bigwedge_{k=0}^Hdt_k\big|_{\sum t=1}=\sum_k(-1)^Ht_k\,dt_0\wedge\dots\wedge dt_{H-1}=(-1)^H\,dt_0\wedge\dots\wedge dt_{H-1},\qquad
+\int_{\Delta^H}d^Ht=\frac1{H!}.\qedhere
+\end{align*}
+\end{proof}
+\origin{check: \texttt{htk.kernel\_exact(graph.polygon(H+1),lam)}, $H=2,\dots,5$.}
+
+\begin{calculation}[Exercise 2: topological theta]\label{ex:theta}
+$(H,T)=(0,1)$, three edges $0\to1$, $v_*=1$, $C=\begin{pmatrix}1&-1&0\\0&1&-1\end{pmatrix}$. Show
+\begin{equation}\label{eq:ex-theta}
+\rbox{\rho_2=\tfrac12\,U^{-3/2}\,\iota_E(dt_0\wedge dt_1\wedge dt_2),\qquad \mathcal K_{\theta}=\pi}
+\end{equation}
+\end{calculation}
+\begin{proof}[Solution]
+$\det\binom{B^{\mathsf T}}{C}=3$; $M=\begin{pmatrix}t_0+t_1&-t_1\\-t_1&t_1+t_2\end{pmatrix}$, $U=t_0t_1+t_1t_2+t_2t_0$, $\Pf\begin{pmatrix}0&a\\-a&0\end{pmatrix}=a$:
+\begin{align*}
+(dM\,M^{-1}\wedge dM)_{12}&=U^{-1}\big[(t_1+t_2)\,da\wedge db+t_1\,da\wedge dc+(t_0+t_1)\,db\wedge dc\big]_{a=t_0+t_1,\ b=-t_1,\ c=t_1+t_2}\\
+&=-U^{-1}\big(t_2\,dt_0\wedge dt_1-t_1\,dt_0\wedge dt_2+t_0\,dt_1\wedge dt_2\big)=-U^{-1}\iota_E(dt_0\wedge dt_1\wedge dt_2),\\
+\mathcal K_\theta&=\frac12\int_0^\infty\!\!\int_0^\infty\frac{dt_0\,dt_1}{(t_0t_1+t_0+t_1)^{3/2}}=\frac12\int_0^\infty\frac{2\,dt_0}{(t_0+1)\sqrt{t_0}}=\pi\qquad(t_2=1).\qedhere
+\end{align*}
+\end{proof}
+\origin{check: \texttt{htk.kernel\_exact(graph.theta(1,1,1)[0],None,T=1)}$\,=\pi$.}
+
+\begin{calculation}[Exercise 3: the first admissible two-loop graph]\label{ex:K4e}
+Show $\mathcal G_{2,0}(2)=\mathcal G_{1,1}(2)=\mathcal G_{0,2}(2)=\{K_4-e\}$.
+\end{calculation}
+\begin{proof}[Solution]
+\begin{gather*}
+\eqref{eq:count}:\ |V|=4,\ |I|=5;\qquad \eqref{eq:admissible}:\ |I_S|\le2|V_S|-3\ \Rightarrow\ \text{simple};\\
+\{\text{simple},\ |V|=4,\ |I|=5\}=\{K_4-e\},\qquad |I_S|\le3\ \text{on 3 vertices}.
+\end{gather*}
+\end{proof}
+
+\begin{calculation}[Exercise 4: vanishing on the first topological graph]\label{ex:vanish}
+$(H,T)=(0,2)$, $\Gamma=K_4-e$: show $\Omega_\Gamma=\rho_2\wedge\rho_2=0$ from Lemma~\ref{lem:traces} with $n=2$ written out.
+\end{calculation}
+\begin{proof}[Solution]
+$X=M^{-1}dM$, $2\times2$; $Y=X^2$:
+\begin{equation*}
+\begin{gathered}\tr Y=\sum_{a,b}X_{ab}\wedge X_{ba}=-\sum_{a,b}X_{ba}\wedge X_{ab}=-\tr Y=0,\\
+\tr Y^2=0\ (\text{same move}),\qquad \det Y=\tfrac12\big((\tr Y)^2-\tr Y^2\big)=0 .\end{gathered}\qedhere
+\end{equation*}
+\end{proof}

@@ -1,0 +1,39 @@
+\section{Vanishing}\label{sec:vanishing}
+
+\begin{lemma}[Graded traces]\label{lem:traces}
+$X=M^{-1}dM$ (matrix of one-forms), $Y=X^2$ (matrix of two-forms):
+\begin{equation}\label{eq:traces}
+\tr X^{2j}=0\ \ (j\ge1),\qquad \tr Y^j=0\ \ (j\ge1),\qquad \det Y=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Moving the first one-form factor of $\tr X^{2j}$ across $2j-1$ one-form factors:
+\begin{equation*}
+\tr X^{2j}=(-1)^{2j-1}\tr X^{2j}=-\tr X^{2j}=0 .
+\end{equation*}
+Entries of $Y$ lie in the commutative $\Q$-algebra of even forms; Newton's identities $k\,e_k=\sum_{i=1}^k(-1)^{i-1}e_{k-i}\tr Y^i$, $e_0=1$, with $\tr Y^i=0$ give $e_k=0$ for $k\ge1$ by induction; $\det Y=e_n$.
+\end{proof}
+
+\begin{theorem}[Square of the topological form]\label{thm:square}
+For every graph with $n\ge1$ loops:
+\begin{equation}\label{eq:square}
+\rbox{\rho_n\wedge\rho_n=0,\qquad \rho_n=0\ \ (n\ \text{odd})}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$A^{\mathsf T}=-A$ \eqref{eq:cycles}; $n$ odd: $\Pf(A)=0$. $n$ even: $\Pf(A)^2=\det A$ over the commutative algebra of even forms, $U=\det M$:
+\begin{equation*}
+\rho_n\wedge\rho_n=U^{-1}\det\big(-\tfrac12\,dM\,M^{-1}dM\big)=\big(-\tfrac12\big)^nU^{-1}\det M\,\det Y\overset{\eqref{eq:traces}}=0 .\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{corollary}[Vanishing of local kernels]\label{cor:vanishing}
+$\Gamma\in\mathcal G_{H,T}(n)$, $n\ge1$, all $\lambda$, $\kappa$, $m$:
+\begin{equation}\label{eq:vanishing}
+\rbox{T\ge2:\ \ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=0;\qquad T=1,\ n\ \text{odd}:\ \ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=0}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\eqref{eq:uv}, \eqref{eq:Omega}: $\Omega_\Gamma\ni\rho_n^{\,T}$; \eqref{eq:square}.
+\end{proof}
+\origin{factor $\rho_n^{\,T}$ of \eqref{eq:Omega}. Proof record: \Repo{explore/circuit-general/period-theorem-audit/README.md}; literature: \cite{BaldufGaiotto} (Theorem 2), \cite{WangWilliams} (Propositions 3.23, 3.26).}

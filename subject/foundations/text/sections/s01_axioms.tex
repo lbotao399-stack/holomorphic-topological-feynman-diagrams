@@ -1,0 +1,26 @@
+\section{Axioms}\label{sec:axioms}
+
+\begin{axiom}[Spacetime]\label{ax:spacetime}
+\begin{equation}
+X=\C^H\times\R^T,\qquad D:=H+T,\qquad (z^1,\dots,z^H;\,x^1,\dots,x^T)\in X .
+\end{equation}
+\end{axiom}
+
+\begin{axiom}[Graph]\label{ax:graph}
+\begin{equation}
+\Gamma=(V,I),\quad e=(e(0),e(1))\in V\times V,\quad v_*\in V\ \text{(root)},\quad N:=|I|,\quad n:=N-|V|+1\ \ (\Gamma\ \text{connected}).
+\end{equation}
+Sources and insertions:
+\begin{equation}
+\lambda_v\in\C^H,\quad \kappa_v\in\R^T,\quad \sum_{v\in V}\lambda_v=0,\quad \sum_{v\in V}\kappa_v=0,\qquad m=(m_{e,i})\in\mathbb Z_{\ge0}^{I\times\{1,\dots,H\}} .
+\end{equation}
+\end{axiom}
+
+\begin{axiom}[Heat-kernel origin; imported \cite{LLC,GKW,WangWilliams}]\label{ax:origin}
+A position-space graph integral of a theory on $X$ with Schwinger-parametrized propagators, integrated over all non-root vertices, equals
+\begin{equation}
+\mathcal F_\Gamma=(-1)^{\frac{n(n+1)}2}c_{H,T}^{\,n}\,\mathcal K_\Gamma(\lambda,\kappa;m)\quad\text{(Definition~\ref{def:kernel})},\qquad
+c_{2,0}=-\tfrac{1}{8\pi^2},\quad c_{3,0}=-\tfrac{1}{8\pi^3},\quad c_{5,1}=-\tfrac{i}{64\pi^{11/2}},
+\end{equation}
+with $\lambda_v$ the holomorphic momentum injected at $v$ and $\kappa_v$ the topological Fourier momentum; sign conversions to the source notations: \Repo{code/htk/CONVENTIONS.md} §3.
+\end{axiom}

@@ -1,0 +1,64 @@
+\section{Local kernel at topological momentum}\label{sec:representation}
+
+\begin{theorem}[Ultraviolet limit at every topological momentum]\label{thm:uv}
+$\Gamma\in\mathcal G_{H,T}(n)$ connected, $n\ge1$, $T\ge1$, $\lambda$, $\kappa$ balanced, $m$ finite, $0<L\le\infty$:
+\begin{equation}\label{eq:uv}
+\rbox{\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=\mathcal K_\Gamma(\lambda;m)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{Step 1 (face integral).} \eqref{eq:horizontal}: $\Omega^\kappa_\Gamma\prod(y^i_e)^{m_{e,i}}=D(t)\,\iota_E\bigwedge_edt_e$; cofactor of $dt_e$: $(-1)^et_eD(t)$; on $\{t_e=\varepsilon\}$:
+\begin{equation}\label{eq:face}
+\mathcal K^{\varepsilon,L}_\Gamma=\sum_e\int_{\{t_e=\varepsilon\}\cap[\varepsilon,L]^I}\varepsilon\,D(t)\prod_{f\neq e}dt_f .
+\end{equation}
+\emph{Step 2 (scale).} $t=rs$, $\max_es_e=1$; $j$ unpaired real slots (means $\mathrm i\bar w$); \eqref{eq:scaling}, $N-1=nD$:
+\begin{equation}\label{eq:rscale}
+r^{N-1-n(H+T/2)-(nT-j)/2}\,e^{-rP(s)}=r^{j/2}\,e^{-rP(s)},\qquad r=\varepsilon/\min_es_e .
+\end{equation}
+\emph{Step 3 (sector).} $s_{e_1}\le\dots\le s_{e_N}=1$, $x_k=s_{e_k}/s_{e_{k+1}}\in(0,1]$, $A_k=\{e_1,\dots,e_k\}$; greedy spanning tree:
+\begin{equation}\label{eq:sector}
+U(s)\ge\prod_{k=1}^{N-1}x_k^{\ell(A_k)},\qquad
+\Big|\frac{\partial(s_{e_1},\dots,s_{e_{N-1}})}{\partial(x_1,\dots,x_{N-1})}\Big|=\prod_{k=1}^{N-1}x_k^{k-1}.
+\end{equation}
+\emph{Step 4 (currents).} Tree average with weights $\prod_{e\notin\tau}s_e/U(s)$; projector $\Pi=s^{1/2}C^{\mathsf T}M^{-1}Cs^{1/2}$, $\Pi^2=\Pi=\Pi^{\mathsf T}$, $\|\Pi\|=1$:
+\begin{equation}\label{eq:currentbound}
+\begin{gathered}|y^i_e|\le\sum_{v\neq v_*}|\lambda^i_v|,\qquad |\bar w^\mu_e|\le\sum_{v\neq v_*}|\kappa^\mu_v|,\qquad
+\big|(C^{\mathsf T}M^{-1}C)_{ef}\big|\le\frac{1}{\sqrt{s_es_f}},\\
+r^{j/2}e^{-rP}\prod_{\text{unpaired}}|\bar w_e|\le\Big\lceil\frac j2\Big\rceil!\prod_{\text{unpaired}}s_e^{-1/2}.\end{gathered}
+\end{equation}
+\emph{Step 5 (exponent).} $\det C_{[:,S]}\neq0\Rightarrow S$ a cotree, $|S\cap A_k|\ge\ell(A_k)$; disjoint holomorphic blocks: $\#(\text{real slots in }A_k)\le k-H\ell(A_k)$:
+\begin{equation}\label{eq:exponent}
+\big(\text{exponent of }x_k\big)+1\ \ge\ k-\Big(H+\frac T2\Big)\ell(A_k)-\frac12\big(k-H\ell(A_k)\big)=\frac12\big(k-D\ell(A_k)\big)\ \ge\ \frac12 .
+\end{equation}
+\emph{Step 6 (limit).} Majorant $\mathrm{const}\cdot\prod_kx_k^{-1/2}$ on each of the $N!$ sectors; dominated convergence:
+\begin{equation*}
+\varepsilon\downarrow0:\quad r\to0,\qquad r^{j/2}e^{-rP}\to\delta_{j0},\quad (j=0)\overset{\eqref{eq:Gmu}}=\mathcal K_\Gamma(\lambda;m);\qquad L<\infty:\ \max_et_e>L:
+\end{equation*}
+\begin{equation*}
+\int_{\prod_kx_k<\varepsilon/L}\prod_{k=1}^{N-1}x_k^{-1/2}\,d^{N-1}x\le\Big(\frac\varepsilon L\Big)^{1/4}\prod_{k=1}^{N-1}\int_0^1x_k^{-3/4}dx_k=4^{N-1}\Big(\frac\varepsilon L\Big)^{1/4}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{$e^{-P}$ and the means $\mathrm i\bar\psi$ drop out at $\varepsilon\to0$; the limit is the $\kappa=0$ form \eqref{eq:Omega}. Proof record: \Repo{explore/circuit-general/bulk-fourier/README.md}.}
+
+\begin{calculation}[Three controls]\label{calc:uv}
+\step{1}{Graph}
+\begin{equation*}
+\begin{gathered}\text{(a) bigon }0\to1\to0,\ (H,T)=(0,1),\ \kappa_1=1;\\
+\text{(b) }K_{3,3},\ (H,T)=(1,1),\ \text{edges }\{0,1,2\}\to\{3,4,5\}\ \text{lexicographic}.\end{gathered}
+\end{equation*}
+\step{2}{Rules}
+\begin{equation*}
+\begin{gathered}\text{(a)}\ U=t_0+t_1,\quad P=\frac{t_0t_1}{U},\quad \mathrm i^{-1}D=-\frac{e^{-P}}{U^{3/2}};\\
+\text{(b)}\ \lambda=(1,-1,0,1,0),\quad \kappa=(2,-1,3,1,-2),\quad m:\ y_{03}.\end{gathered}
+\end{equation*}
+\step{3}{Integral}
+\begin{align*}
+&\text{(a)}\ \ -2\varepsilon\int_\varepsilon^L\frac{e^{-\varepsilon t/(\varepsilon+t)}}{(\varepsilon+t)^{3/2}}\,dt\\&=-4e^{-\varepsilon}\int_{\varepsilon/\sqrt{\varepsilon+L}}^{\sqrt{\varepsilon/2}}e^{u^2}du\qquad\big(u=\varepsilon/\sqrt{\varepsilon+t}\big).
+\end{align*}
+\step{4}{Value}
+\begin{equation}\label{eq:uvcontrols}\begin{gathered}
+\text{(a)}\ (\varepsilon,L)=(2,14):\ \ \mathrm i^{-1}\mathcal K^{\varepsilon,L}\in\Big(\frac{-496769616816}{10^{12}},\frac{-496769616815}{10^{12}}\Big);\\
+\text{(b)}\ \ \mathcal K_{K_{3,3}}(\lambda;y_{03})=\frac{2243}{4725}\pi^2-\frac{121}{2520}\pi^4 .\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{replay: \Repo{explore/circuit-general/bulk-fourier/checks.py}, \Repo{code/tests/test_bulk_momentum.py}.}
