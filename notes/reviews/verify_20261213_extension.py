@@ -4627,6 +4627,18 @@ def verify_three_T():
     return [a/(n+e) for a,n in ((b,"three_lower"),(b,"three_upper"),(REV,"2026-12-13-three-cut")) for e in (".md",".py",".json")]
 
 
+def verify_classical_defect():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    x=read(b/"classical-defect.json")
+    y=read(REV/"2026-12-13-contact-symbols.json")
+    z=read(REV/"2026-12-13-fan-chambers.json")
+    require((x["fan_orders"],x["Taylor_orders"],x["orientation_and_color_terms"],x["possible_weights_tested"])==([2,9],[0,8],9342,2160)
+            and x["signed_response_in_units_of_g_cubed_tau_to_n_plus_one_over_32_pi_squared_to_n"][0][3]=="-21/50"
+            and z["ordered_gap"]==132 and sum(t["entries"] for t in y)==164406
+            and [t["symmetric_adjoint"] for t in y]==[0,8,15],"Classical variation and ordered chamber contacts")
+    return [a/(n+e) for a,n in ((b,"classical-defect"),(REV,"2026-12-13-contact-symbols")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4820,6 +4832,7 @@ def assessment():
     evidence += verify_disk_signs()
     evidence += verify_six_forks()
     evidence += verify_three_T()
+    evidence += verify_classical_defect()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

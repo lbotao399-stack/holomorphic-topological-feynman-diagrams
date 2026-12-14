@@ -370,6 +370,12 @@ fixed. The [ordered length bound](ordered-rank.md) now holds for
 $N\ge\lceil (n+4)/2\rceil$ at loop order $n\ge2$, using the
 [endpoint interpolation test](../../../../notes/reviews/2026-12-13-fan-chambers.md).
 
+The [classical variation](classical-defect.md) distinguishes the
+higher fan outputs even modulo closed errors for bounded tangent
+spin. An [independent color calculation](../../../../notes/reviews/2026-12-13-contact-symbols.md)
+diagonalizes the four-letter tensors. The [ordered chamber law](../../../../notes/reviews/2026-12-13-fan-chambers.md#ordered-endpoints-without-symmetrizing)
+integrates mixed endpoint moments before symmetrization.
+
 ## Exact slot check
 
 [Verifier](check.py) · [Receipt](checks.json)

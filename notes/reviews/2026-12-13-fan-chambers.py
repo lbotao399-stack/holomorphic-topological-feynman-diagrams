@@ -83,6 +83,43 @@ def symmetric(x, k):
     )
 
 
+def beta(a, b, i, j):
+    return F(
+        fac(a + b - 1) * fac(a + i - 1) * fac(b + j - 1),
+        fac(a - 1) * fac(b - 1) * fac(a + b + i + j - 1),
+    )
+
+
+@cache
+def residual(z, a, b):
+    n = len(z) - 1
+    if not n:
+        return z[0] ** (a + b)
+    return sum(
+        comb(b, j)
+        * beta(1, n, j, b - j)
+        * comb(a + j, i)
+        * beta(2, n, i, a + j - i)
+        * z[0] ** i
+        * residual(z[1:], a + j - i, b - j)
+        for j in range(b + 1)
+        for i in range(a + j + 1)
+    )
+
+
+def difference():
+    tests = 0
+    for n in range(1, 13):
+        for d in range(11):
+            z = (1,) + (0,) * n
+            value = sum(
+                (-1) ** j * comb(d, j) * residual(z, d - j, j) for j in range(d + 1)
+            )
+            assert value == F(n * fac(d + 1) * fac(n + 1), (n + d) * fac(n + d + 1))
+            tests += 1
+    return tests
+
+
 def test(n):
     m = n + 1
     x = tuple(range(1, m + 1))
@@ -91,6 +128,7 @@ def test(n):
     sums = defaultdict(F)
     for z in permutations(x):
         for k, value in original(z, z).items():
+            assert value == residual(z, *k)
             sums[k] += value
     for (i, j), v in sums.items():
         assert v == fac(m) * symmetric(x, i) * symmetric(x, j)
@@ -139,6 +177,7 @@ if __name__ == "__main__":
     print(
         json.dumps(
             dict(
+                ordered_gap=difference(),
                 raw_cross_checks=[test(i) for i in range(1, 5)],
                 annihilator_checks=sum(
                     ideal(x)

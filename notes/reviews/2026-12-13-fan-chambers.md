@@ -140,3 +140,41 @@ annihilation tests with simple and multiple nodes.
 ~~~sh
 python3 -B 2026-12-13-fan-chambers.py | cmp - 2026-12-13-fan-chambers.json
 ~~~
+
+## Ordered endpoints without symmetrizing
+
+One can retain the full ordered law. In one chamber, set
+$p=\ell_1$, $q=w_1$, $t=q/p$. Then $p,t$ are independent with
+densities $n(n+1)p(1-p)^{n-1}$ and $n(1-t)^{n-1}$ on $(0,1)$.
+Independently take $(\ell',w')$ in the ordered chamber with
+one fewer slot, terminating at the one-slot pair $(1,1)$. Then
+$$
+  \ell=(p,(1-p)\ell'),\qquad
+  w=t\ell+(1-t)(0,w').                                         \tag{3}
+$$
+This gives every mixed polynomial moment by two beta integrals
+per step, including those with no permutation symmetry.
+
+Indeed take independent simplex points and condition on the
+first ratio being largest, an event of probability $1/m$.
+Initially $p,q$ have independent densities $n(1-p)^{n-1}$
+and $n(1-q)^{n-1}$. With $p,q$ and the normalized tail
+$\ell'$ fixed, the tail of $w$ must dominate
+$t(1-p)\ell'$ entrywise. The admissible volume fraction is
+$((1-t)/(1-q))^{n-1}$ when $q<p$, zero otherwise.
+After removing that lower bound and normalizing,
+$w'$ is uniform and independent. The change $q=pt$ contributes
+the Jacobian $p$, giving the stated two densities.
+The order of the remaining ratios is exactly the order of
+$\ell'_j/w'_j$ by (3), so conditioning further gives the recursion.
+
+For the outermost spoke this yields the strict positive moments
+$$
+ \mathbb E(\ell_1-w_1)^D
+       =\mathbb E(p^D)\mathbb E((1-t)^D)
+       =\frac{n}{n+D}\frac{(D+1)!(n+1)!}{(n+D+1)!}.
+$$
+This survives even at odd $D$, when fully symmetrizing the
+difference would give zero. The replay compares (3) to the
+original density on every individual ordered cross moment
+above and tests 132 gap moments through $D=10$.
