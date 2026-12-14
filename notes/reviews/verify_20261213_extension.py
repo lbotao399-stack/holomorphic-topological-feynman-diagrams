@@ -4904,6 +4904,19 @@ def verify_cycle_r1():
             REV/"2026-12-13-cycle-r1.md",REV/"2026-12-13-cycle-r1.json"]
 
 
+def verify_root_chains():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"rooted_chains.json")
+    require([r[0] for r in x["census"]]==list(range(1,32,2)) and
+            [r[4] for r in x["census"][:6]]==[1,21,471,13332,424080,14471265]
+            and x["census"][-1][4]==122541649497179825370300
+            and all(sum(r[1:4])==r[4] for r in x["census"])
+            and [r[2] for r in x["tests"]]==[3,0,12,51,267,1437,7983]
+            and [sum(r[3].values()) for r in x["tests"][2:]]==[1,3,12,52,241],
+            "Sharp support on odd rooted disks, incidence counts and all elementary stress controls")
+    return [b/("rooted_chains"+e) for e in (".py",".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5116,6 +5129,7 @@ def assessment():
     evidence += verify_mixed_zigzags()
     evidence += verify_coplanar_initial()
     evidence += verify_cycle_r1()
+    evidence += verify_root_chains()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

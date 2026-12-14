@@ -12,6 +12,8 @@ every root, $D$ is irreducible and the bare numerator $P$ of
 exponent of $D$ in the denominator is $k-3/2$, with negative
 exponent denoting a numerator factor. The resummed form on this
 rooted disk is nonzero somewhere on positive lengths.
+For general disks [the full support criterion](rooted_chains.md)
+decides nonvanishing by the position and parity of separators.
 
 The test uses a signed equilibrium at which the root and
 exterior vertices are coplanar in the three-dimensional lift.

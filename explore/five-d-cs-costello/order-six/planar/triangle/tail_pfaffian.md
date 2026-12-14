@@ -181,7 +181,9 @@ For the full resummed form (1) every separating triangle must
 strictly enclose the root or have the root at a corner. At most
 one may have the root at a corner, and its strict interior must
 then have odd size. The conditions are necessary at every odd
-size and suffice for nonvanishing somewhere through size five.
+size. They also [suffice at every odd size](rooted_chains.md)
+for nonvanishing somewhere before integration. The proof here
+includes a direct sufficiency check through size five.
 
 **Proof of necessity.** Fix a separating triangle with corners
 $S$, inner set $I$ of size $m$, and root outside $I$. Use the
