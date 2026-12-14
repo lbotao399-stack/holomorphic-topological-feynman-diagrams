@@ -3347,6 +3347,22 @@ def verify_degree_three_level():
             for e in (".md",".py",".json")]
 
 
+def verify_five_mark_integrals():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y=read(b/"fractions5.json"),read(REV/"2026-12-13-cartan-fractions5.json")
+    require(sum(x["term_counts"].values())==sum(y["graphs"]["cases"].values())==694 and
+            y["graphs"]["zero_corners"]==x["term_counts"]["pair_1"]==44 and
+            [len(t["graphs"]) for t in x["cores"]]==[13,8,19,22] and
+            sorted(len(t["graphs"]) for t in x["cores"])==y["graphs"]["cores"] and
+            [t["rank"] for t in x["cores"]]==[a for a,_,_ in y["determinants"]]==[2,3,2,3] and
+            all(lo<=hi and lo*hi>0 for _,lo,hi in y["determinants"]) and
+            y["round_corner"]["moments"]==45 and (y["angular"],y["sectors"])==(477,196) and
+            x["total"]==10 and x["total"]+read(b/"core.json")["total"]==43,
+            "Position integrals, singular corners and rank on each five-loop core")
+    return [a/(n+e) for a,n in ((b,"fractions5"),(REV,"2026-12-13-cartan-fractions5"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3470,6 +3486,7 @@ def assessment():
     evidence += verify_marked_replacements()
     evidence += verify_core_and_sweep()
     evidence += verify_degree_three_level()
+    evidence += verify_five_mark_integrals()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(7,16),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

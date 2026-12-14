@@ -353,3 +353,11 @@ recovers all 5,382 entries. Separately the [joint area inequality](../paired-ext
 improves every one of the 9,716 paired volume bounds. The
 [second computation](../../../../notes/reviews/2026-12-13-sweep.md)
 checks the resulting strict intervals, which still contain zero.
+
+For the [62 five-loop graphs](fractions5.md) the three position
+integrals leave ten scalar integrals on four cubic cores. The
+[independent verification](../../../../notes/reviews/2026-12-13-cartan-fractions5.md)
+includes the 44 singular corners. Combining the two loop orders
+leaves 43 integrals on 18 domains, of which seven integrals suffice
+for the sixth power of the matrix size. The integrated coefficients
+remain open.
