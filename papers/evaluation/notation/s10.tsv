@@ -6,13 +6,10 @@ I\^\{\\rm LLC\}	$I^{\rm LLC}$	calc:val-fan	kernel in the convention of \cite{LLC
 C_\\theta	$C_\theta$	calc:val-thetaH	cycle basis of $\Theta_{abc}$ by chain differences
 \\mathsf D_\\theta	$\mathsf D_\theta$	calc:val-thetaH	determinant of the interior sources of $\Theta_{abc}$
 \\lambda_\{[123i],\\bullet\}	$\lambda_{i,\bullet}$	calc:val-thetaH	interior sources of chain $i$
-\\mathsf c_\{abc\}	$\mathsf c_{abc}$	calc:val-thetaH	coefficient of $\pi\,\mathsf D_\theta$
 K_4\[	$K_4[\cdot]$	calc:val-K4sub	$K_4$ with edges replaced by chains
-\\gamma_\{jk\}	$\gamma_{jk}$	calc:val-stars	star--triangle conductance
-y\^\\triangle	$y^\triangle_{jk}$	calc:val-stars	pair current of the triangle
-\\mathsf t_\{\\mathsf a\}	$\mathsf t_{\mathsf a}$	calc:val-quartic	representation generators
-\\mathsf f\^\{\\mathsf c\}	$\mathsf f^{\mathsf c}{}_{\mathsf a\mathsf b}$	calc:val-quartic	structure constants
+x_\{jk\}	$x_{jk}$	calc:val-stars	share of centre $3$ in $g^{\rm red}_{jk}$
+\\mathsf t_[jkl](?![A-Za-z])	$\mathsf t_k$	calc:val-quartic	generators of $\mathfrak g$
+\\mathsf f\^j	$\mathsf f^j{}_{kl}$	calc:val-quartic	structure constants
 \\bar\{\\mathsf W\}	$\bar{\mathsf W}$	calc:val-quartic	quartic superpotential tensor
 \\mathsf z_s	$\mathsf z_s$	calc:val-quartic	$\zeta(3)$ coefficient per slot
-\\mathsf c_[035](?![0-9])	$\mathsf c_0,\mathsf c_3,\mathsf c_5$	calc:val-four	coefficients of $1,\zeta(3),\zeta(5)$
-\\mathsf c_\\Gamma	$\mathsf c_\Gamma$	calc:val-bulk3	coefficient of $\det(\lambda_{s_0},\lambda_{s_1},\lambda_{s_2})^5$
+\|_\{\\rm unit\}	$\mathcal K_\Gamma|_{\rm unit}$	calc:val-bulk3	kernel at the unit frame $\lambda_{s_j}=\mathbf e_{j+1}$

@@ -1,5 +1,5 @@
 \section{The kernel and its four factors}\label{sec:kernel}
-\storyline{What is the integral attached to a graph, and where does each factor come from?}{\eqref{eq:origin}}
+\storyline{What is the integral attached to a graph, and where does each factor come from?}{\eqref{eq:kernel}}
 
 \begin{definition}[Network]\label{def:network}
 Edge times $t=\operatorname{diag}(t_e)$, $t_e>0$; Laplacian, holomorphic and topological currents:
@@ -7,7 +7,7 @@ Edge times $t=\operatorname{diag}(t_e)$, $t_e>0$; Laplacian, holomorphic and top
 \Lambda=B^{\mathsf T}t^{-1}B,\qquad
 y=t^{-1}B\Lambda^{-1}\lambda,\qquad \bar w=t^{-1}B\Lambda^{-1}\kappa,\qquad B^{\mathsf T}y=\lambda,\qquad B^{\mathsf T}\bar w=\kappa .
 \end{equation}
-$t_e$: resistance; $y_e\in\C^H$: current with injected currents $\lambda_v$; $\tfrac12\bar X=\Lambda^{-1}\lambda$: node potentials.
+$t_e$: resistance; $y_e\in\C^H$: current with injected currents $\lambda_v$; $\Lambda^{-1}\lambda$: node potentials.
 \end{definition}
 
 \begin{definition}[Cycle data]\label{def:cycles}
@@ -50,17 +50,26 @@ Gaussian moment $\mathsf G^\mu=\big\langle\prod_{r=1}^n(\mathrm i\bar\psi^\mu_r+
 At $\kappa=0$: $\mathsf G^\mu=\Pf(\mathcal A)$ \eqref{eq:isserlis}, $\Tzero=\rho_n^{\,T}$.
 \end{definition}
 
+\begin{definition}[Admissible graphs]\label{def:admissible}
+\begin{equation}\label{eq:admissible}
+\mathcal G_{H,T}(n)=\Big\{\Gamma:\ (D-1)|I|=D|V|-D-1,\ \ (D-1)|I_S|\le D|V_S|-D-1\ \ \forall S\subset\Gamma\ \text{induced},\ I_S\neq\varnothing\Big\}.
+\end{equation}
+\end{definition}
+
 \begin{definition}[Kernel]\label{def:kernel}
-Factor order: $\mathsf G^1,\dots,\mathsf G^T$, then $i=1,\dots,H$ (outer), $r=1,\dots,n$ (inner):
-\begin{align}
-\Omega^\kappa_\Gamma&=\Uhol\;\Ttop\wedge\Jl,\qquad \Omega_\Gamma:=\Omega^0_\Gamma=U^{-H}\rho_n^{\,T}\wedge\textstyle\prod_{i,r}\psi^i_r,\label{eq:Omega}\\
-\mathcal K_\Gamma(\lambda;z)&=\int_{\RP}e^{-\sum_ey_e\cdot z_e}\,\Omega_\Gamma,\qquad
-\mathcal K_\Gamma(\lambda;m)=\prod_{e,i}\Big(-\frac{\partial}{\partial z^i_e}\Big)^{m_{e,i}}\mathcal K_\Gamma(\lambda;z)\Big|_{z=0}=\int_{\RP}\Wm\,\Omega_\Gamma .\label{eq:kernel}
-\end{align}
+Factor order: $\mathsf G^1,\dots,\mathsf G^T$, then $i=1,\dots,H$ (outer), $r=1,\dots,n$ (inner); $\Gamma$ connected, $n\ge1$:
+\begin{equation}\label{eq:Omega}
+\Omega^\kappa_\Gamma=\Uhol\;\Ttop\wedge\Jl,\qquad \Omega_\Gamma:=\Omega^0_\Gamma=U^{-H}\rho_n^{\,T}\wedge\textstyle\prod_{i,r}\psi^i_r,
+\end{equation}
+\begin{equation}\label{eq:kernel}
+\rbox{\begin{gathered}\mathcal K_\Gamma(\lambda;z)=\int_{\RP}e^{-\sum_ey_e\cdot z_e}\,\Omega_\Gamma,\\
+\mathcal K_\Gamma(\lambda;m)=\prod_{e,i}\Big(-\frac{\partial}{\partial z^i_e}\Big)^{m_{e,i}}\mathcal K_\Gamma(\lambda;z)\Big|_{z=0}=\int_{\RP}\Wm\,\Omega_\Gamma\end{gathered}}
+\end{equation}
+$\Gamma\in\mathcal G_{H,T}(n)$: absolutely convergent, majorant of Theorem~\ref{thm:uv}, Step~6.
 \end{definition}
 
 \begin{definition}[Heat boundary and cutoff kernel]\label{def:boundary}
-$0<\varepsilon<L\le\infty$; face $\{t_e=\varepsilon\}$ oriented by $(-1)^e\bigwedge_{f\neq e}dt_f$, edges numbered $0,\dots,N-1$:
+$0<\varepsilon<L\le\infty$ (Figure~\ref{fig:network}); face $\{t_e=\varepsilon\}$ oriented by $(-1)^e\bigwedge_{f\neq e}dt_f$, edges numbered $0,\dots,N-1$:
 \begin{equation}\label{eq:boundary}
 \partial_{\rm UV}[\varepsilon,L]=\{t\in[\varepsilon,L]^I:\ \min_et_e=\varepsilon\},\qquad
 \mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=\int_{\partial_{\rm UV}[\varepsilon,L]}\Wm\,\Omega^\kappa_\Gamma .
@@ -89,12 +98,6 @@ $0<\varepsilon<L\le\infty$; face $\{t_e=\varepsilon\}$ oriented by $(-1)^e\bigwe
 \label{fig:network}
 \end{figure}
 
-\begin{definition}[Admissible graphs]\label{def:admissible}
-\begin{equation}\label{eq:admissible}
-\mathcal G_{H,T}(n)=\Big\{\Gamma:\ (D-1)|I|=D|V|-D-1,\ \ (D-1)|I_S|\le D|V_S|-D-1\ \ \forall S\subset\Gamma\ \text{induced},\ I_S\neq\varnothing\Big\}.
-\end{equation}
-\end{definition}
-
 \begin{proposition}[Cycle basis and relabelling]\label{prop:signs}
 $C'=\mathsf aC$, $\mathsf a\in GL_n(\Z)$; $k$ edges reversed with $z_e\to-z_e$; edges permuted by $\pi$; vertices relabelled by $\pi'$:
 \begin{equation}\label{eq:signs}
@@ -110,5 +113,5 @@ $\psi'=\mathsf a\psi$, $M'=\mathsf aM\mathsf a^{\mathsf T}$, $\mathcal A'=\maths
 \end{equation*}
 Reversal: $C_{re}y_e$, $M$ unchanged, $\det\binom{B^{\mathsf T}}{C}\to(-1)^k$, compensated by $\mathsf a$ with $\det\mathsf a=(-1)^k$. Edge order: $\iota_E\bigwedge dt_e\to\operatorname{sgn}\pi$ and $\det\binom{B^{\mathsf T}}{C}\to\operatorname{sgn}\pi$. Vertex labels: rows of $B^{\mathsf T}$ permuted. \qedhere
 \end{proof}
-\origin{all four factors: $\Jl$ and $\Tzero$ carry $\det\mathsf a$ per direction.}
+\origin{current factor $\Jl$ and Pfaffian factor $\Tzero$: $\det\mathsf a$ per direction; $\Wm$ and $\Uhol$ invariant.}
 \replay{\Repo{code/tests/test_engine.py} (\texttt{test\_tree\_independence}, \texttt{test\_sign\_rules}).}

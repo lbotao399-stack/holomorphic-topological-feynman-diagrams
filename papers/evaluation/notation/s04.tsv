@@ -2,7 +2,7 @@
 V\^a_f|V\^a_b	$V^a_b$, $V^a_f$	def:fixed	integrated and fixed vertices
 \\mathsf h_a	$\mathsf h_a$	def:fixed	harmonic extension
 \\Sigma_a	$\Sigma_a$	def:fixed	Schur complement on fixed vertices
-\\mathsf j_a	$\mathsf j_a$	def:fixed	source of direction $a$
+\\mathsf j_a	$\mathsf j_a$, $\tilde{\mathsf j}_a$	def:fixed	sources of direction $a$ (holomorphic, antiholomorphic)
 \\varsigma_\{\\rm fix\}	$\varsigma_{\rm fix}$	def:fixed	fixed-vertex sign
 \\mathsf G_a|\\mathsf G_0	$\mathsf G_a$	def:fixed	Gaussian moment of direction $a$
 (?<![A-Za-z\\])\\Phi(?![A-Za-z])	$\Phi$	def:fixed	fixed-vertex exponent
@@ -20,3 +20,5 @@ V\^a_f|V\^a_b	$V^a_b$, $V^a_f$	def:fixed	integrated and fixed vertices
 \\epsilon\(n,H\)	$\epsilon(n,H)$	lem:loop	loop-current sign
 \\mathsf d(?![A-Za-z])	$\mathsf d$	thm:uv	kernel density on the simplex
 \\eta\^a|\\eta\(o\)	$\eta^a$, $\eta(o)$	def:bdry	Neumann/Dirichlet signs, image weight
+\\Psi\^a_r|\\Psi\^a_1|\\Psi\^\{	$\Psi^a_r$	def:fixed	fixed-vertex current one-forms
+(?<![A-Za-z\\])d\\mu(?![A-Za-z])	$d\mu$	thm:bdry	normalized vertex measure $\prod_v\pi^{-1/2}du^a_v$

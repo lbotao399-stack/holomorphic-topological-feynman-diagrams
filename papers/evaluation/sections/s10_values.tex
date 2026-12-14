@@ -1,3 +1,4 @@
+\Needspace{22\baselineskip}
 \section{Evaluated kernels}\label{sec:values}
 \storyline{Which numbers do the kernels take on explicit graphs?}{\eqref{eq:val-banana}, \eqref{eq:val-polygon}, \eqref{eq:val-theta}, \eqref{eq:val-K4e11}, \eqref{eq:val-thetaH}, \eqref{eq:val-fan}, \eqref{eq:val-fields}}
 
@@ -9,13 +10,13 @@
 \begin{equation*}
 \begin{gathered}
 0=|V|-2\ \Rightarrow\ \mathcal G_{1,0}(n)=\{\mathrm{Ban}_{n+1}\},\\
-C_{re}=\epsilon_r(\delta_{re}-\delta_{r+1,e}),\quad \det\tbinom{B^{\mathsf T}}{C}\Big|_{\epsilon=1}=(-1)^n(n+1)\ \Rightarrow\ \epsilon_0=(-1)^n .
+C_{re}=\epsilon_r(\delta_{re}-\delta_{r+1,e}),\quad \det\tbinom{B^{\mathsf T}}{C}\Big|_{\epsilon=1}=(-1)^n(n+1)\ \Rightarrow\ \epsilon_0=(-1)^n,\ \ \epsilon_r=1\ (r\ge1) .
 \end{gathered}
 \end{equation*}
 \step{2}{Rules} \eqref{eq:network}, $\Lambda=\sum_et_e^{-1}$, $\varphi_e=d\log t_e$; \eqref{eq:kirchhoff}: $U=(\prod_et_e)\Lambda$:
 \begin{equation*}
 \begin{gathered}
-y_e=\frac{\lambda_0}{t_e\Lambda},\qquad \psi_r=\varsigma_r\frac{\lambda_0}{\Lambda}(\varphi_r-\varphi_{r+1}),\\
+y_e=\frac{\lambda_0}{t_e\Lambda},\qquad \psi_r=\epsilon_r\frac{\lambda_0}{\Lambda}(\varphi_r-\varphi_{r+1}),\\
 \textstyle\bigwedge_{r=0}^{n-1}(\varphi_r-\varphi_{r+1})=\sum_k(-1)^{n-k}\bigwedge_{j\ne k}\varphi_j=(-1)^n\big(\prod_et_e\big)^{-1}\iota_E\bigwedge_edt_e,\\
 \Omega_{\mathrm{Ban}_{n+1}}=U^{-1}\textstyle\prod_r\psi_r=\lambda_0^{\,n}\big(\prod_et_e\big)^{n-1}U^{-n-1}\,\iota_E\bigwedge_edt_e .
 \end{gathered}
@@ -128,7 +129,7 @@ y_{e_k}=\ell+Q_k,\quad Q_k=\sum_{j\le k}\lambda_j\ (k<H),\quad Q_H=0;\qquad
 \end{figure}
 
 \begin{calculation}[Topological theta at $(0,1)$]\label{calc:theta}
-\step{1}{Graph} $\Theta_{111}$: edges $e_0,e_1,e_2$, all $0\to1$, $v_*=1$, $C=\begin{pmatrix}1&-1&0\\0&1&-1\end{pmatrix}$, $\det\binom{B^{\mathsf T}}{C}=3$.
+\step{1}{Graph} $\Theta_{111}$ (Figure~\ref{fig:val-theta}): edges $e_0,e_1,e_2$, all $0\to1$, $v_*=1$, $C=\begin{pmatrix}1&-1&0\\0&1&-1\end{pmatrix}$, $\det\binom{B^{\mathsf T}}{C}=3$.
 \step{2}{Rules} $M=\begin{pmatrix}t_0+t_1&-t_1\\-t_1&t_1+t_2\end{pmatrix}$, $U=t_0t_1+t_1t_2+t_2t_0$; \eqref{eq:cycles}, \eqref{eq:forms}, $\Pf(\mathcal A)=\mathcal A_{12}$:
 \begin{equation*}
 \begin{gathered}
@@ -159,11 +160,13 @@ U=t_0s+su+ut_0,\qquad \rho_2\overset{\eqref{eq:val-theta}}=\tfrac12U^{-\frac32}\
 \psi_2=-y_0dt_0+y_3dt_3+y_4dt_4=\mathcal V\,d\log\tfrac u{t_0}-\lambda_3u\,dx' .
 \end{gathered}
 \end{equation*}
-\step{3}{Integral} $\iota_E\,d\log\frac{t_0}s=\iota_E\,d\log\frac u{t_0}=0$ (Calculation~\ref{calc:val-thetaH}, proof); $\int_0^1\!dx\int_0^1\!dx'=1$; \eqref{eq:dualC3}, $q=\tfrac52$, exponents $(1,2,2)$ on $(t_0,s,u)$:
-\begin{equation*}
-\Omega_{K_4-e}=U^{-1}\rho_2\wedge\psi_1\wedge\psi_2=-\frac{\lambda_2\lambda_3}{2\,U^{5/2}}\,\iota_E\textstyle\bigwedge_edt_e,\quad
+\step{3}{Integral} $\int_0^1\!dx\int_0^1\!dx'=1$; \eqref{eq:dualC3}, $q=\tfrac52$, exponents $(1,2,2)$ on $(t_0,s,u)$:
+\begin{gather*}
+\beta\in\operatorname{span}\{ds,dt_0,du\}:\ \iota_E(ds\,dt_0\,du)\wedge\beta=(\iota_E\beta)\,ds\,dt_0\,du,\\
+\iota_E\,d\log\tfrac{t_0}s=\iota_E\,d\log\tfrac u{t_0}=0\ \Rightarrow\ \rho_2\wedge d\log\tfrac{t_0}s=\rho_2\wedge d\log\tfrac u{t_0}=0,\\
+\Omega_{K_4-e}=U^{-1}\rho_2\wedge\psi_1\wedge\psi_2=-\frac{\lambda_2\lambda_3}{2\,U^{5/2}}\,\iota_E\textstyle\bigwedge_edt_e,\\
 I_{5/2}(K_4-e;\mathbf 1)=I_{5/2}(\Theta_{111};1,2,2)=\dfrac{\Gamma(\frac32)\,\Gamma(\frac12)^2}{\Gamma(\frac52)}=\dfrac{2\pi}3 .
-\end{equation*}
+\end{gather*}
 \step{4}{Value}
 \begin{equation}\label{eq:val-K4e11}
 \rbox{\mathcal K_{K_4-e}(\lambda;0)=-\frac\pi3\,\lambda_2\lambda_3,\qquad (H,T)=(1,1)}
@@ -200,7 +203,7 @@ I_q(\Theta_{abc};1,\dots,1)=\dfrac{I_q(\Theta_{111};a,b,c)}{(a-1)!\,(b-1)!\,(c-1
 \rbox{\mathcal K_{\Theta_{abc}}(\lambda;0)=(-1)^{\binom{H+1}2+(H+1)(b+1)}\,\frac{\mathsf D_\theta}2\,
 \frac{\Gamma(H+\frac32-a)\,\Gamma(H+\frac32-b)\,\Gamma(H+\frac32-c)}{\Gamma(H+\frac32)\,(a-1)!\,(b-1)!\,(c-1)!}}
 \end{equation}
-Instances $H\le5$: $\mathcal K_{\Theta_{abc}}=\mathsf c_{abc}\,\pi\,\mathsf D_\theta$, entries $(abc):\mathsf c_{abc}$:
+Instances $H\le5$, entries $(abc):\ \mathcal K_{\Theta_{abc}}/(\pi\,\mathsf D_\theta)$:
 \begin{equation*}
 \small
 \begin{array}{l|l}
@@ -212,7 +215,7 @@ H=5&(166):-1/158400;\ \ (256):-1/285120;\ \ (346):-1/332640;\ \ (355):-1/798336;
 \end{equation*}
 \end{calculation}
 \begin{proof}
-\step{1}{Basis sign} Each edge column of chain $i$ $\mapsto$ sum of the columns from it to $v_*$ (determinant $1$): interior rows become unit rows; the first edge of chain $i$ carries $1$ at $v_+$ and $a_i$ times its $C_\theta$ column:
+\step{1}{Basis sign} Edge column of chain $i\mapsto$ sum of the columns from it to $v_*$ (determinant $1$): interior rows become unit rows; first edge of chain $i$: $1$ at $v_+$, $a_i\times$ its $C_\theta$ column:
 \begin{equation*}
 \det\tbinom{B^{\mathsf T}}{C_\theta}=(-1)^{(a-1)+(a-1)+(b-1)}\det\begin{pmatrix}1&1&1\\a&-b&0\\0&b&-c\end{pmatrix}=(-1)^{b+1}(ab+bc+ca).
 \end{equation*}
@@ -272,15 +275,15 @@ I^{\rm LLC}_{\mathrm{Fan}_n}=\frac{\det(\lambda_0,\lambda_n)^n}{(n!)^3(n+1)},\qq
 \step{2}{Rules} $\lambda_{s_k}=\mathbf e_k$ $(k\le3)$, $\lambda_{s_4}=-\mathbf e_1-\mathbf e_2-\mathbf e_3$, cubic vertices source-free; ordered oriented edges:
 \begin{equation*}
 \small
-\begin{array}{lll}
+\rbox{\begin{array}{lll}
 \text{graph}&\text{edges}&\mathcal K_\Gamma(\lambda;0)\\\hline
 K_4[1,1,1,1,3,3]&04,07,12,15,17,23,24,36,45,56&(39-32\zeta(3))/67200\\
 K_4[1,1,1,2,2,3]_{\rm b}&04,07,12,14,15,23,26,34,56,67&(1296\zeta(3)-1597)/5443200\\
 K_4[1,1,1,2,2,3]_{\rm c}&04,07,12,15,23,24,36,37,45,56&(34-27\zeta(3))/453600\\
 K_4[1,1,2,2,2,2]_{\rm b}&01,05,06,12,17,23,34,36,45,47&(39-32\zeta(3))/67200
-\end{array}
+\end{array}}
 \end{equation*}
-\step{3}{Integral} Chain simplices \eqref{eq:dirichlet}, star chart of one cubic vertex, beta series at pole $q=n+H=6$.
+\step{3}{Integral} Chain simplices \eqref{eq:dirichlet}, star chart of one cubic vertex, beta series at pole $q=n+H=6$ \eqref{eq:ser-numerator}.
 \step{4}{Value} Table above; the two star charts of each graph agree.
 \end{calculation}
 \origin{Kirchhoff factor $\Uhol$ at pole $q=6$: $\zeta(3)$ from the $K_4$ core; current factor $\Jl$: unit sources.}
@@ -291,7 +294,7 @@ K_4[1,1,2,2,2,2]_{\rm b}&01,05,06,12,17,23,34,36,45,47&(39-32\zeta(3))/67200
 \begin{tikzpicture}[scale=0.85]
 \foreach \k in {0,...,5}{\node[vx,label={[font=\small]{90-60*\k}:$\k$}] (h\k) at ({90-60*\k}:1.2) {};}
 \draw[oe] (h0)--(h1); \draw[oe] (h1)--(h2); \draw[oe] (h2)--(h3); \draw[oe] (h3)--(h4); \draw[oe] (h4)--(h5); \draw[oe] (h0)--(h5);
-\draw[oe] (h0)--(h3); \draw[oe] (h1)--(h4); \draw[oe] (h2)--(h5);
+\draw[oeq] (h0)--(h3); \draw[oeq] (h1)--(h4); \draw[oeq] (h2)--(h5);
 \node[font=\small] at (0,-2.15) {$K_{3,3}$ at $(2,0)$};
 \begin{scope}[xshift=4.3cm]
 \node[vx,label=left:{\small$0$}] (q0) at (-1.6,0.9) {}; \node[vx,label=left:{\small$2$}] (q2) at (-1.6,-0.9) {}; \node[vx,label=above:{\small$3$}] (q3) at (-0.6,0) {};
@@ -310,7 +313,7 @@ K_4[1,1,2,2,2,2]_{\rm b}&01,05,06,12,17,23,34,36,45,47&(39-32\zeta(3))/67200
 \begin{scope}[xshift=12.4cm]
 \foreach \k in {0,1,2}{\node[vx,label=left:{\small$\k$}] (b\k) at (0,{1-\k}) {};}
 \foreach \k in {3,4,5}{\node[vx,label=right:{\small$\k$}] (b\k) at (2,{4-\k}) {};}
-\foreach \i in {0,1,2}{\foreach \j in {3,4,5}{\draw[oe] (b\i)--(b\j);}}
+\foreach \i in {0,1,2}{\foreach \j in {3,4,5}{\draw[oeq] (b\i)--(b\j);}}
 \node[font=\small] at (1,-2.15) {$K_{3,3}$ at $(1,1)$};
 \end{scope}
 \end{tikzpicture}
@@ -324,59 +327,63 @@ K_4[1,1,2,2,2,2]_{\rm b}&01,05,06,12,17,23,34,36,45,47&(39-32\zeta(3))/67200
 \begin{equation}\label{eq:val-current3-bare}
 \mathcal K_\Gamma(\lambda;0)=\frac{\langle\mathbf a,\mathbf d\rangle}{2304}\big(-3\langle\mathbf a,\mathbf b\rangle^2+6\langle\mathbf b,\mathbf c\rangle^2-\langle\mathbf b,\mathbf d\rangle^2\big).
 \end{equation}
-\step{3}{Integral} Chain $1\to4\to2$ by \eqref{eq:dirichlet}; star chart at $0$ or $3$; beta series at pole $q=n+H+|m|=6$.
+\step{3}{Integral} Chain $1\to4\to2$ by \eqref{eq:dirichlet}; star chart at $0$ or $3$; beta series at pole $q=n+H+|m|=6$ \eqref{eq:ser-numerator}.
 \step{4}{Value} $\lambda=((1,0),(0,0),(0,1),(-1,0),(0,-1))$, $\langle\mathbf a,\mathbf d\rangle=0$:
 \begin{equation}\label{eq:val-current3}
 \rbox{\mathcal K_\Gamma(\lambda;0)=0,\qquad \mathcal K_\Gamma(\lambda;y^1_{01})=\frac{17}{9450}-\frac{\zeta(3)}{700},\qquad \mathcal K_\Gamma(\lambda;y^2_{01})=-\frac{79}{50400}+\frac{\zeta(3)}{700}}
 \end{equation}
 \end{calculation}
 \origin{word factor $\Wm$ lifts $\Uhol$ to pole $q=6$: $\zeta(3)$; bare kernel: $\Jl$, rational source polynomial.}
-\replay{values of the report, scripts without committed log: \Repo{explore/nonSP/verify/three_loop_sources.py}, \Repo{explore/nonSP/verify/three_loop_current.py}.}
+\replay{\Repo{explore/nonSP/verify/three_loop_sources.py}, \Repo{explore/nonSP/verify/three_loop_current.py}; values \eqref{eq:val-current3-bare}, \eqref{eq:val-current3}: \Repo{explore/nonSP/README.md}.}
 
 \begin{calculation}[Multi-terminal stars at $(2,0)$, $n=3$]\label{calc:val-stars}
-\step{1}{Graph} Edges $(04,14,24,23,03,13,01)$, $v_*=4$: stars on terminals $0,1,2$ with centres $3,4$, and $0\to1$.
-\step{2}{Rules} $\lambda_0,\lambda_1$, $\lambda_2=-\lambda_0-\lambda_1$, centres $0$; arm conductances $g_j$, triangle $\gamma_{jk}=g_jg_k/(g_0+g_1+g_2)$.
-\step{3}{Integral} Shares $x_{jk}$, pair currents $y^\triangle_{jk}$, $y_{j3}=x_{jk}y^\triangle_{jk}+x_{jl}y^\triangle_{jl}$; \eqref{eq:dirichlet} on each share simplex.
+\step{1}{Graph} Edges $04$, $14$, $24$, $23$, $03$, $13$, $01$, $v_*=4$: stars on terminals $0,1,2$ with centres $3,4$, and $0\to1$.
+\step{2}{Rules} $\lambda_0,\lambda_1$, $\lambda_2=-\lambda_0-\lambda_1$, centres $0$; \eqref{eq:loc-kron} at centre $c=3,4$: triangle $g_{jc}g_{kc}/g_c$ on $jk$; $g^{\rm red}_{jk}$: sum over $c$ and $g_{jk}$.
+\step{3}{Integral} Shares $x_{jk}=\frac{g_{j3}g_{k3}}{g_3\,g^{\rm red}_{jk}}$, $y_{j3}=x_{jk}y^{\rm red}_{jk}+x_{jl}y^{\rm red}_{jl}$, $\{j,k,l\}=\{0,1,2\}$; \eqref{eq:dirichlet} on each share simplex.
 \step{4}{Value}
 \begin{equation}\label{eq:val-stars}
-\mathcal K_\Gamma(\lambda;0)=0,\qquad \mathcal K_\Gamma(\lambda;y^\mu_{03})=-\det(\lambda_0,\lambda_1)^3\Big(\frac{\lambda_0^\mu}{2880}+\frac{\lambda_1^\mu}{4320}\Big),\quad \mu=1,2 .
+\rbox{\mathcal K_\Gamma(\lambda;0)=0,\qquad \mathcal K_\Gamma(\lambda;y^i_{03})=-\det(\lambda_0,\lambda_1)^3\Big(\frac{\lambda_0^i}{2880}+\frac{\lambda_1^i}{4320}\Big),\quad i=1,2}
 \end{equation}
 \end{calculation}
 \origin{$\Jl$: $\det(\lambda_0,\lambda_1)^3$; $\Wm$: one current; $\Uhol$ in star--triangle shares: rational.}
-\replay{receipt, no committed log: \Repo{explore/circuit-general/multi-terminal-fibres/verify.py}, \Repo{explore/circuit-general/multi-terminal-fibres/integrals.json}.}
+\replay{\Repo{explore/circuit-general/multi-terminal-fibres/verify.py}, \Repo{explore/circuit-general/multi-terminal-fibres/integrals.json}.}
 
 \begin{calculation}[Colour sum of a three-loop product at $(2,0)$; setting \cite{LLC}]\label{calc:val-quartic}
-\step{1}{Graph} Three geometries at $n=3$ (ordered edges), with their colour words and weighted first currents on slots $1,2$:
+\step{1}{Graph} Three geometries at $n=3$, ordered edges; colour words, weighted first currents on slots $1,2$:
 \begin{equation*}
 \small
 \begin{array}{lll}
-\Gamma_1=(01,03,04,12,14,23,34)&\mathsf t_{\mathsf b}\mathsf t_{\mathsf a}&+2\,\mathcal K_{\Gamma_1}(\cdot;y_{03}),\ \ -2\,\mathcal K_{\Gamma_1}(\cdot;y_{23})\\
-\Gamma_2=(01,03,04,12,23,24,34)&\mathsf t_{\mathsf a}\mathsf t_{\mathsf b}&+2\,\mathcal K_{\Gamma_2}(\cdot;y_{03}),\ \ -2\,\mathcal K_{\Gamma_2}(\cdot;y_{23})\\
-\Gamma_3=(01,03,04,12,13,24,34)&\mathrm i\mathsf f^{\mathsf c}{}_{\mathsf a\mathsf b}\mathsf t_{\mathsf c}&-2\,\mathcal K_{\Gamma_3}(\cdot;y_{03}),\ \ +2\,\mathcal K_{\Gamma_3}(\cdot;y_{13})
+\Gamma_1=(01,03,04,12,14,23,34)&\mathsf t_l\mathsf t_k&+2\,\mathcal K_{\Gamma_1}(\cdot;y_{03}),\ \ -2\,\mathcal K_{\Gamma_1}(\cdot;y_{23})\\
+\Gamma_2=(01,03,04,12,23,24,34)&\mathsf t_k\mathsf t_l&+2\,\mathcal K_{\Gamma_2}(\cdot;y_{03}),\ \ -2\,\mathcal K_{\Gamma_2}(\cdot;y_{23})\\
+\Gamma_3=(01,03,04,12,13,24,34)&\mathrm i\mathsf f^j{}_{kl}\mathsf t_j&-2\,\mathcal K_{\Gamma_3}(\cdot;y_{03}),\ \ +2\,\mathcal K_{\Gamma_3}(\cdot;y_{13})
 \end{array}
 \end{equation*}
-\step{2}{Rules} \cite{LLC}; generators $\mathsf t_{\mathsf a}$, $[\mathsf t_{\mathsf a},\mathsf t_{\mathsf b}]=\mathrm i\mathsf f^{\mathsf c}{}_{\mathsf a\mathsf b}\mathsf t_{\mathsf c}$; quartic tensor $\bar{\mathsf W}$, $\cdot_s$ on slot $s=1,2$; $28$ Wick matchings, the others series--parallel.
-\step{3}{Integral} First-current kernels at pole $q=6$ in $\Q+\Q\zeta(3)$; fifteen source points fix the degree-seven spinor polynomials.
-\step{4}{Value} $[\zeta(3)]$: coefficient of $\zeta(3)$; slot $s$: $[\zeta(3)]\,\mathsf t_{\mathsf a}\mathsf t_{\mathsf b}=-[\zeta(3)]\,\mathsf t_{\mathsf b}\mathsf t_{\mathsf a}=-[\zeta(3)]\,\mathrm i\mathsf f\mathsf t=:\mathsf z_s$; other words rational:
+\step{2}{Rules} \cite{LLC}; generators $\mathsf t_k$, $[\mathsf t_k,\mathsf t_l]=\mathrm i\mathsf f^j{}_{kl}\mathsf t_j$; quartic tensor $\bar{\mathsf W}$, $\cdot_s$ on slot $s=1,2$; $28$ Wick matchings, the others series--parallel.
+\step{3}{Integral} First-current kernels at pole $q=6$ in $\Q+\Q\zeta(3)$; frame $\mathsf Q$ of Lemma~\ref{lem:ser-degree}: two source spinors $\to(1,0),(0,1)$, third $(a,b)$:
+\begin{gather*}
+\deg_{(a,b)}\le\underbrace{3}_{\text{six current rows}}+\underbrace{1}_{\text{current}}=4,\\
+\dim\Q[a,b]_{\le4}=\tbinom62=15=\#\{(a,b)\in\Z_{\ge0}^2:\ a+b\le4\}\ \text{(unisolvent)}.
+\end{gather*}
+\step{4}{Value} $[\zeta(3)]$: coefficient of $\zeta(3)$; slot $s$: $[\zeta(3)]\,\mathsf t_k\mathsf t_l=-[\zeta(3)]\,\mathsf t_l\mathsf t_k=-[\zeta(3)]\,\mathrm i\mathsf f\mathsf t=:\mathsf z_s$; other words rational:
 \begin{equation}\label{eq:val-quartic}
-[\zeta(3)]\ \text{of the product}=\sum_{s=1,2}\mathsf z_s\,\big(\mathsf t_{\mathsf a}\mathsf t_{\mathsf b}-\mathsf t_{\mathsf b}\mathsf t_{\mathsf a}-\mathrm i\mathsf f^{\mathsf c}{}_{\mathsf a\mathsf b}\mathsf t_{\mathsf c}\big)\cdot_s\bar{\mathsf W}=0 .
+\rbox{[\zeta(3)]\ \text{of the product}=\sum_{s=1,2}\mathsf z_s\,\big(\mathsf t_k\mathsf t_l-\mathsf t_l\mathsf t_k-\mathrm i\mathsf f^j{}_{kl}\mathsf t_j\big)\cdot_s\bar{\mathsf W}=0}
 \end{equation}
 \end{calculation}
 \origin{word factor $\Wm$ at pole $q=6$ of $\Uhol$: $\zeta(3)$ per graph; colour sum: representation relation.}
 \replay{\Repo{explore/circuit-general/universal-quartic-product/run_checks.py};}
-\replay{\Repo{explore/circuit-general/universal-quartic-product/checks.log}.}
+\replay{\Repo{explore/circuit-general/universal-quartic-product/checks.log}; fifteen points: \Repo{explore/circuit-general/universal-quartic-product/DERIVATION.md} \S4.}
 
 \subsection{Complete families}\label{sec:val-families}
 
 \begin{calculation}[All thirteen four-loop kernels at $(2,0)$]\label{calc:val-four}
 \step{1}{Graph} $\mathcal G_{2,0}(4)$, $13$ graphs \eqref{eq:census}; cores: single edge (SP), $K_4$, $W_4$, prism, $K_{3,3}$ (Figure~\ref{fig:val-cores}).
 \step{2}{Rules} Common sources $((-3,-1),(-2,2),(0,-1),(1,-1),(3,1),(1,0))$ at vertices $0,\dots,5$; $v_*=5$.
-\step{3}{Integral} SP: \eqref{eq:dirichlet}; $K_4$: integration by parts; $W_4$, prism, $K_{3,3}$: one cut, three-loop reduction \cite{FORCER}, two cuts agree.
-\step{4}{Value} $\mathcal K_\Gamma(\lambda;0)=\mathsf c_0+\mathsf c_3\zeta(3)+\mathsf c_5\zeta(5)$:
+\step{3}{Integral} SP: \eqref{eq:dirichlet}; $K_4$: integration by parts; $W_4$, prism, $K_{3,3}$: one cut, three-loop reduction \cite{FORCER} (Axiom~\ref{ax:per-three}), two cuts agree.
+\step{4}{Value} Coefficients of $1,\zeta(3),\zeta(5)$ in $\mathcal K_\Gamma(\lambda;0)$; rows $8$, $10$--$12$ conditional on Axiom~\ref{ax:per-three}:
 \begin{equation*}
 \small
 \begin{array}{rllccc}
-\#&\text{core}&\text{edges}&\mathsf c_0&\mathsf c_3&\mathsf c_5\\\hline
+\#&\text{core}&\text{edges}&1&\zeta(3)&\zeta(5)\\\hline
 0&\text{SP}&04,05,14,15,24,25,34,35,45&-11/432&0&0\\
 1&\text{SP}&01,02,03,04,05,12,23,25,34&7/192&0&0\\
 2&\text{SP}&01,02,04,05,12,13,14,34,45&433/2880&0&0\\
@@ -392,9 +399,9 @@ K_4[1,1,2,2,2,2]_{\rm b}&01,05,06,12,17,23,34,36,45,47&(39-32\zeta(3))/67200
 12&K_{3,3}&01,03,05,12,14,23,25,34,45&-789/640&59/80&0
 \end{array}
 \end{equation*}
-$K_{3,3}$ with $\lambda_4=\lambda_5=0$, $[jk]=\det(\lambda_j,\lambda_k)$, every $\lambda_0,\dots,\lambda_3$ with $\sum_{v\le3}\lambda_v=0$:
+$K_{3,3}$ with $\lambda_4=\lambda_5=0$, $[jk]=\det(\lambda_j,\lambda_k)$, every $\lambda_0,\dots,\lambda_3$ with $\sum_{v\le3}\lambda_v=0$, conditional on Axiom~\ref{ax:per-three}:
 \begin{equation}\label{eq:val-K33}
-\rbox{\mathcal K_{K_{3,3}}(\lambda;0)=\frac{2160\zeta(5)-1414\zeta(3)-539}{14400}\,[02]\,[13]\,\big([13]^2-[02]^2\big)}
+\rbox{\mathcal K_{K_{3,3}}(\lambda;0)=\frac{2160\zeta(5)-1414\zeta(3)-539}{14400}\,[02]\,[13]\,\big([13]^2-[02]^2\big)\qquad(\text{E1--E3})}
 \end{equation}
 \end{calculation}
 \origin{$\Uhol$ at pole $q=6$: $\zeta(3)$ from $K_4$ cores, $\zeta(5)$ from $W_4$, prism, $K_{3,3}$; $\Jl$: bracket monomials.}
@@ -404,7 +411,7 @@ $K_{3,3}$ with $\lambda_4=\lambda_5=0$, $[jk]=\det(\lambda_j,\lambda_k)$, every 
 \begin{calculation}[All seventy five-loop kernels at $(2,0)$]\label{calc:val-five2}
 \step{1}{Graph} $\mathcal G_{2,0}(5)$, $70$ graphs \eqref{eq:census}, $N=11$; recorded balanced integer sources.
 \step{2}{Rules} Spectral weight bound per chart, $U/U$ nesting, vertex equation $\sum_{e\ni v}\pm y_e=\lambda_v$.
-\step{3}{Integral} Channels $1,\zeta(3),\zeta(5),\zeta(3)^2,\zeta(7)$ at pole $q=n+H=7$; numbers of graphs with nonzero coefficient:
+\step{3}{Integral} Channels $1,\zeta(3),\zeta(5),\zeta(3)^2,\zeta(7)$ at pole $q=n+H=7$ \eqref{eq:ser-numerator}; numbers of graphs with nonzero coefficient:
 \begin{equation*}
 \small
 \begin{array}{c|ccccc|ccc}
@@ -457,7 +464,7 @@ $K_{3,3}$ with $\lambda_4=\lambda_5=0$, $[jk]=\det(\lambda_j,\lambda_k)$, every 
 (\lambda_5,\dots,\lambda_{11})=\big((2,-3,-1),(-1,3,-1),(0,-1,0),(0,-2,-3),(1,3,-2),(-1,2,0),(-1,-2,7)\big).
 \end{equation*}
 \step{3}{Integral} Finite-field reconstruction, primes beyond twice the coefficient bound; two chain-fibre checks per graph.
-\step{4}{Value} Channels at pole $q=n+H=8$; counts and signs:
+\step{4}{Value} Channels at pole $q=n+H=8$ \eqref{eq:ser-numerator}; counts and signs:
 \begin{equation*}
 \small
 \begin{gathered}
@@ -475,17 +482,17 @@ $K_{3,3}$ with $\lambda_4=\lambda_5=0$, $[jk]=\det(\lambda_j,\lambda_k)$, every 
 \replay{signs, bound: \Repo{explore/circuit-general/twistor-completion/intervals.csv}, \Repo{explore/circuit-general/twistor-completion/separation.json}.}
 
 \begin{calculation}[Supported-source polynomials at $(3,0)$, $n=5$]\label{calc:val-bulk3}
-\step{1}{Graph} $92$ graphs of $\mathcal G_{3,0}(5)$ with four bivalent vertices $s_0,\dots,s_3$; cores SP $3$, $K_4$ $11$, prism $32$, $K_{3,3}$ $12$, two-sum of $K_4$ cores $11$, three eight-vertex cores $4,16,3$.
-\step{2}{Rules} $\sum_j\lambda_{s_j}=0$, other sources $0$; $\lambda_{s_j}\to\mathsf g\lambda_{s_j}$ multiplies each of the $5$ loop rows by $\det\mathsf g$.
-\step{3}{Integral} Unit frame $\lambda_{s_j}=\mathbf e_{j+1}$ $(j\le2)$; scalar periods at pole $q=8$, channels $1,\zeta(3),\zeta(5),\zeta(3)^2$.
-\step{4}{Value} $\mathcal K_\Gamma(\lambda;0)=\det(\lambda_{s_0},\lambda_{s_1},\lambda_{s_2})^5\,\mathsf c_\Gamma$; $\mathsf c_\Gamma=0$ on $27$ graphs, all $23$ of the eight-vertex cores among them; four instances:
+\step{1}{Graph} $92$ graphs of $\mathcal G_{3,0}(5)$, bivalent $s_0,\dots,s_3$; cores SP $3$, $K_4$ $11$, prism $32$, $K_{3,3}$ $12$, $K_4$ two-sums $11$, eight-vertex $23$.
+\step{2}{Rules} $\sum_j\lambda_{s_j}=0$, other sources $0$; frame $\lambda_{s_j}\to\mathsf Q\lambda_{s_j}$, $\mathsf Q\in GL_3$: each of the $5$ loop rows times $\det\mathsf Q$.
+\step{3}{Integral} Unit frame $\lambda_{s_j}=\mathbf e_{j+1}$ $(j\le2)$; scalar periods at pole $q=n+H=8$ \eqref{eq:ser-numerator}, channels $1,\zeta(3),\zeta(5),\zeta(3)^2$.
+\step{4}{Value} $\mathcal K_\Gamma(\lambda;0)=\det(\lambda_{s_0},\lambda_{s_1},\lambda_{s_2})^5\,\mathcal K_\Gamma|_{\rm unit}$; $\mathcal K_\Gamma|_{\rm unit}=0$ on $27$ graphs, all $23$ of the eight-vertex cores among them; four instances:
 \begin{equation*}
-\begin{gathered}
-\mathsf c_{3}=\tfrac{311}{246903552000}-\tfrac{\zeta(3)}{952560000},\qquad
-\mathsf c_{14}=\tfrac{47501}{9258883200000}-\tfrac{61\zeta(3)}{14288400000},\\
-\mathsf c_{46}=-\tfrac{61437767}{18517766400000}-\tfrac{189281\zeta(3)}{21432600000}+\tfrac{4\zeta(5)}{297675},\qquad
-\mathsf c_{62}=\tfrac{2804909}{1866590853120}-\tfrac{9019\zeta(3)}{3600676800}+\tfrac{29\zeta(3)^2}{27783000}.
-\end{gathered}
+\rbox{\begin{gathered}
+\mathcal K_{\#3}|_{\rm unit}=\frac{311}{246903552000}-\frac{\zeta(3)}{952560000},\qquad
+\mathcal K_{\#14}|_{\rm unit}=\frac{47501}{9258883200000}-\frac{61\zeta(3)}{14288400000},\\[4pt]
+\mathcal K_{\#46}|_{\rm unit}=-\frac{61437767}{18517766400000}-\frac{189281\zeta(3)}{21432600000}+\frac{4\zeta(5)}{297675},\\[4pt]
+\mathcal K_{\#62}|_{\rm unit}=\frac{2804909}{1866590853120}-\frac{9019\zeta(3)}{3600676800}+\frac{29\zeta(3)^2}{27783000}
+\end{gathered}}
 \end{equation*}
 \end{calculation}
 \origin{$\Jl$: $\det^5$ of the supported sources; $\Uhol$ at pole $q=8$: $\zeta(3)$, $\zeta(5)$, $\zeta(3)^2$.}
@@ -494,16 +501,16 @@ $K_{3,3}$ with $\lambda_4=\lambda_5=0$, $[jk]=\det(\lambda_j,\lambda_k)$, every 
 \begin{calculation}[Six-loop $K_5$ kernels at $(2,0)$]\label{calc:val-K5}
 \step{1}{Graph} $K_5$ on $0,\dots,4$, lexicographic; three edges subdivided by $5,6,7$, $N=13$; three shapes exhaust $220$ allocations.
 \step{2}{Rules} $\lambda_0,\dots,\lambda_7=(-1,3),(-1,-2),(1,3),(0,-2),(3,0),(1,-1),(0,-3),(-3,2)$; paths oriented from the smaller endpoint.
-\step{3}{Integral} Chain integration to the $K_5$ core, reciprocal reconstruction (degree $35\to15$), seven primes, pole $q=n+H=8$.
+\step{3}{Integral} Chain integration to the $K_5$ core, reciprocal reconstruction (degree $35\to15$), seven primes, pole $q=n+H=8$ \eqref{eq:ser-numerator}.
 \step{4}{Value} Certified intervals $[0.3325,0.3365]$, $[0.4406,0.4512]$, $[5.5832,5.5957]$:
 \begin{equation}\label{eq:val-K5}
-\renewcommand{\arraystretch}{1.15}
-\begin{array}{ll}
+\renewcommand{\arraystretch}{2.4}
+\rbox{\begin{array}{ll}
 \text{subdivided}&\mathcal K_\Gamma(\lambda;0)\\\hline
-01,23,34&\frac{823413972469}{182891520000}-\frac{10923017647}{635040000}\zeta(3)+\frac{37445089}{2352000}\zeta(5)\\
-01,02,12&\frac{362193894187}{18289152000}+\frac{1985715463}{42336000}\zeta(3)-\frac{12884579}{176400}\zeta(5)\\
-01,12,23&-\frac{482542848959}{15240960000}-\frac{210499252657}{3810240000}\zeta(3)+\frac{20153461}{201600}\zeta(5)
-\end{array}
+01,23,34&\dfrac{823413972469}{182891520000}-\dfrac{10923017647}{635040000}\zeta(3)+\dfrac{37445089}{2352000}\zeta(5)\\
+01,02,12&\dfrac{362193894187}{18289152000}+\dfrac{1985715463}{42336000}\zeta(3)-\dfrac{12884579}{176400}\zeta(5)\\
+01,12,23&-\dfrac{482542848959}{15240960000}-\dfrac{210499252657}{3810240000}\zeta(3)+\dfrac{20153461}{201600}\zeta(5)
+\end{array}}
 \end{equation}
 \end{calculation}
 \origin{$\Uhol$ of the $K_5$ core at pole $q=8$: $\zeta(3),\zeta(5)$; $\Jl$: eight nonzero sources.}
@@ -512,7 +519,7 @@ $K_{3,3}$ with $\lambda_4=\lambda_5=0$, $[jk]=\det(\lambda_j,\lambda_k)$, every 
 \begin{calculation}[Prism, $K_{3,3}$ and parallel paths at $(1,1)$]\label{calc:val-bulk11}
 \step{1}{Graph} $K_{3,3}$: $\{0,1,2\}\to\{3,4,5\}$ (Figure~\ref{fig:val-cores}); prism; children: $2$ or $4$ paths $v'\to v_i\to v''$ parallel to $e_0$.
 \step{2}{Rules} $\kappa=0$; parent: $\lambda_0,\dots,\lambda_4$ free, $\lambda_5=-\sum_{v<5}\lambda_v$; children: parent vertices, then $v_i$.
-\step{3}{Integral} Pole $q=n+H-\tfrac12$ ($\tfrac92$ bare, $\tfrac{11}2$ one current at $n=4$); scalar tables; $1204$ slots per constant.
+\step{3}{Integral} $n=4$: $q_\Gamma=\tfrac{15}2+|m|$ \eqref{eq:per-expansion}; exact division by $U$: pole $q=\tfrac92$ bare, $\tfrac{11}2$ one current; scalar tables; $1204$ slots per constant.
 \step{4}{Value} $n=4$: complete polynomials, constants $\pi^2,\pi^4$; $\mathcal K_{K_{3,3}}(\lambda;0)\equiv0$, current: \eqref{eq:uvcontrols}(b). Children:
 \begin{equation}\label{eq:val-bulk11}
 \renewcommand{\arraystretch}{1.15}
@@ -525,7 +532,7 @@ n&\text{parent}&\text{sources}&\mathcal K(\lambda;0)\\\hline
 \end{equation}
 \end{calculation}
 \origin{$\Tzero=\rho_n$: half-integer pole, $\pi^{n/2}$ and $\pi^{n/2+2}$; $\Jl$: source polynomials.}
-\replay{\Repo{explore/circuit-general/topological-completion/verify_complete.log}, \Repo{explore/circuit-general/parallel-path-kernels/scalar_replay.log}.}
+\replay{\Repo{explore/circuit-general/topological-completion/verify_complete.log}, \Repo{explore/circuit-general/parallel-path-kernels/scalar_replay.log}, \Repo{code/htk/topological_polynomial.py}.}
 
 \begin{calculation}[Finite-cutoff correction at $(1,1)$, $n=3$]\label{calc:val-cutoff}
 \step{1}{Graph} $K_4$ with edge $01$ subdivided at $4$; ordered edges $04,14,02,03,12,13,23$; $v_*=4$; core $K_4$.
@@ -533,27 +540,32 @@ n&\text{parent}&\text{sources}&\mathcal K(\lambda;0)\\\hline
 \step{3}{Integral} \eqref{eq:boundary} on $\partial_{\rm UV}[1,\tfrac54]$, seven faces, interval arithmetic; local limit by \eqref{eq:vanishing} ($n$ odd).
 \step{4}{Value}
 \begin{equation}\label{eq:val-cutoff}
--\frac{6}{10^{12}}<\mathrm i^{-3}\,\mathcal K^{1,5/4}_\Gamma(\lambda,\kappa;0)<-\frac{3}{10^{15}},\qquad \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;0)=0 .
+\rbox{-\frac{6}{10^{12}}<\mathrm i^{-3}\,\mathcal K^{1,5/4}_\Gamma(\lambda,\kappa;0)<-\frac{3}{10^{15}},\qquad \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;0)=0}
 \end{equation}
 \end{calculation}
 \origin{Pfaffian factor $\Ttop$ at finite cutoff: $e^{-P_\kappa}$ and the means; limit $\Tzero=\rho_3=0$.}
-\replay{no committed log: \Repo{explore/circuit-general/bulk-fourier/checks.py}; \Repo{code/tests/test_bulk_momentum.py}.}
+\replay{\Repo{explore/circuit-general/bulk-fourier/checks.py}, \Repo{code/tests/test_bulk_momentum.py}; values: \Repo{explore/circuit-general/bulk-fourier/README.md}.}
 
 \subsection{Observed value fields}\label{sec:val-fields}
 
 \begin{calculation}[Value fields observed]\label{calc:val-fields}
 Constants with nonzero coefficient in Calculations~\ref{calc:banana}--\ref{calc:val-bulk11}; rings $R_{H,T,n}$: Calculation~\ref{calc:ring}:
 \begin{equation}\label{eq:val-fields}
-\small\setlength{\arraycolsep}{1.8pt}
-\begin{array}{lll|l||lll|l}
-(H,T)&n&\text{constants}&\text{Calc.}&(H,T)&n&\text{constants}&\text{Calc.}\\\hline
-(1,0)&\text{all}&\Q&\ref{calc:banana}&(2,0)&6&1,\zeta(3),\zeta(5)&\ref{calc:val-K5}\\
-(H,0)&1&\Q&\ref{calc:polygon}&(3,0)&3&1,\zeta(3)&\ref{calc:val-K4sub}\\
-(2,0)&\mathrm{Fan}_n&\Q&\ref{calc:val-fan}&(3,0)&5&1,\zeta(3),\zeta(5),\zeta(3)^2,\zeta(7)&\ref{calc:val-twistor},\,\ref{calc:val-bulk3}\\
-(2,0)&3&1;\ \zeta(3)\ (|m|{=}1)&\ref{calc:val-current3}\text{--}\ref{calc:val-quartic}&(H,1)&2&\pi&\ref{calc:theta}\text{--}\ref{calc:val-thetaH}\\
-(2,0)&4&1,\zeta(3),\zeta(5)&\ref{calc:val-four}&(1,1)&4;6;8&\pi^2,\pi^4;\ \pi^3,\pi^5;\ \pi^4,\pi^6&\ref{calc:val-bulk11}\\
-(2,0)&5&1,\zeta(3),\zeta(5),\zeta(3)^2,\zeta(7)&\ref{calc:val-five2}&(H,1);\,T{\ge}2&\text{odd};\,\text{all}&0&\ref{cor:vanishing},\,\ref{calc:val-cutoff}
-\end{array}
+\rbox{\begin{array}{llll}
+(H,T)&n&\text{constants}&\text{Calc.}\\\hline
+(1,0)&\text{all}&\Q&\ref{calc:banana}\\
+(H,0)&1&\Q&\ref{calc:polygon}\\
+(2,0)&\mathrm{Fan}_n&\Q&\ref{calc:val-fan}\\
+(2,0)&3&1;\ \zeta(3)\ (|m|{=}1)&\ref{calc:val-current3}\text{--}\ref{calc:val-quartic}\\
+(2,0)&4&1,\zeta(3),\zeta(5)&\ref{calc:val-four}\\
+(2,0)&5&1,\zeta(3),\zeta(5),\zeta(3)^2,\zeta(7)&\ref{calc:val-five2}\\
+(2,0)&6&1,\zeta(3),\zeta(5)&\ref{calc:val-K5}\\
+(3,0)&3&1,\zeta(3)&\ref{calc:val-K4sub}\\
+(3,0)&5&1,\zeta(3),\zeta(5),\zeta(3)^2,\zeta(7)&\ref{calc:val-twistor},\,\ref{calc:val-bulk3}\\
+(H,1)&2&\pi&\ref{calc:theta}\text{--}\ref{calc:val-thetaH}\\
+(1,1)&4;6;8&\pi^2,\pi^4;\ \pi^3,\pi^5;\ \pi^4,\pi^6&\ref{calc:val-bulk11}\\
+(H,1);\,T{\ge}2&\text{odd};\,\text{all}&0&\ref{cor:vanishing},\,\ref{calc:val-cutoff}
+\end{array}}
 \end{equation}
 \end{calculation}
 \origin{$\Q[\lambda]$: $\Jl$; $\zeta$-values: $\Uhol$ at integer pole; $\pi$-powers: $\Tzero$ at half-integer pole; $0$: $\Tzero$.}

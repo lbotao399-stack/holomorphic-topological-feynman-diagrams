@@ -1,5 +1,5 @@
 # regex	symbol	label	meaning
-\(H,T\)	$(H,T)$	ax:spacetime	holomorphic and topological dimensions
+\(H,T\)	$(H,T)$	eq:abs|ax:spacetime	holomorphic and topological dimensions
 D:=H\+T|D=H\+T	$D$	ax:spacetime	total dimension $H+T$
 (?<![A-Za-z\\])w_a(?![A-Za-z])	$w_a$	ax:spacetime	direction weight
 v_\*	$v_*$	ax:graph	root vertex
@@ -7,8 +7,8 @@ B_\{ev\}	$B$	ax:graph	grounded incidence matrix
 \\lambda_v	$\lambda_v$	eq:origin|ax:graph	holomorphic momentum (source) at $v$
 \\kappa_v	$\kappa_v$	ax:graph	topological momentum at $v$
 m_\{e,i\}	$m=(m_{e,i})$, $|m|$	eq:origin|ax:graph	current word, number of insertions
-(?<![A-Za-z\\])t_e(?![A-Za-z])	$t_e$	eq:origin|ax:forms	edge time (resistance)
-\\iota_E	$E$	ax:forms	Euler field
+(?<![A-Za-z\\])t_e(?![A-Za-z])	$t_e$	eq:abs|eq:origin|ax:forms	edge time (resistance)
+\\iota_E	$E$	eq:abs|ax:forms	Euler field
 \\RP(?![A-Za-z])	$\RP$	eq:origin|ax:forms	positive projective simplex
 \\Pf(?![A-Za-z])	$\Pf$	eq:origin|ax:forms	Pfaffian
 \\mathsf P_e	$\mathsf P_e$	ax:propagator	heat-kernel propagator

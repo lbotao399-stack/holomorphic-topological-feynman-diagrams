@@ -12,7 +12,7 @@ Moving the first one-form factor of $\tr\mathsf X^{2j}$ across $2j-1$ one-form f
 \begin{equation*}
 \tr\mathsf X^{2j}=(-1)^{2j-1}\tr\mathsf X^{2j}=-\tr\mathsf X^{2j}=0 .
 \end{equation*}
-Entries of $\mathsf Y$ commute (even forms); Newton: $k\,e_k=\sum_{i=1}^k(-1)^{i-1}e_{k-i}\tr\mathsf Y^i$, $e_0=1$, gives $e_k=0$ $(k\ge1)$; $\det\mathsf Y=e_n$. \qedhere
+Entries of $\mathsf Y$ commute (even forms); elementary symmetric functions $\sigma_k$ of $\mathsf Y$, Newton: $k\,\sigma_k=\sum_{i=1}^k(-1)^{i-1}\sigma_{k-i}\tr\mathsf Y^i$, $\sigma_0=1$, gives $\sigma_k=0$ $(k\ge1)$; $\det\mathsf Y=\sigma_n$. \qedhere
 \end{proof}
 
 \begin{theorem}[Square of the topological form]\label{thm:square}
@@ -64,8 +64,8 @@ $M$ a smooth family of positive definite symmetric $n\times n$ matrices, $n$ eve
 \begin{equation*}
 \Pf(\mathcal A)=\big(-\tfrac12\big)^{n/2}\,\mathbb E\Big[\textstyle\bigwedge_r(dM\xi)_r\Big].
 \end{equation*}
-\step{2}{Regression} $s=\xi_c/\mathbf w_c$, $\xi^\perp=\xi-s\,\mathbf w$: $\xi^\perp_c=0$, $\mathbb E[\xi^\perp s]=\mathbf w-\mathbf w=0$; $\xi^\perp=(\xi',0)$.
-\step{3}{Blocks} $M=\begin{pmatrix}M'&\mathbf m\\\mathbf m^{\mathsf T}&\mathsf k\end{pmatrix}$, $\mathbf v=M'^{-1}\mathbf m$, $M\mathbf w=\mathbf e_c$:
+\step{2}{Regression} $s=\xi_c/\mathbf w_c$, $\xi^\perp=\xi-s\,\mathbf w$, $\mathbb E[\xi s]=\mathbf w/\mathbf w_c$, $\mathbb E[s^2]=1/\mathbf w_c$: $\xi^\perp_c=0$, $\mathbb E[\xi^\perp s]=\mathbf w/\mathbf w_c-\mathbf w/\mathbf w_c=0$; $\xi^\perp=(\xi',0)$.
+\step{3}{Blocks} $c=n$ (a simultaneous permutation of rows and columns multiplies \eqref{eq:column} by $\pm1$); $M=\begin{pmatrix}M'&\mathbf m\\\mathbf m^{\mathsf T}&\mathsf k\end{pmatrix}$, $\mathbf v=M'^{-1}\mathbf m$, $M\mathbf w=\mathbf e_c$:
 \begin{equation*}
 \begin{gathered}
 \mathbf w=\mathbf w_c\begin{pmatrix}-\mathbf v\\1\end{pmatrix},\qquad (dM\,\mathbf w)_r=\mathbf w_c\big(d\mathbf m-dM'\mathbf v\big)_r=\mathbf w_c\big(M'd\mathbf v\big)_r\ \ (r\ne c),\\
@@ -102,10 +102,10 @@ j=\chi_{e_0}+C^{\mathsf T}\ell,\qquad Ct\chi_{e_0}+M\ell=0\ \Rightarrow\ \ell=-t
 \begin{tikzpicture}[scale=1.0]
 \node[vx] (a) at (0,0) {}; \node[vx] (b) at (2,0) {};
 \node[vx] (c) at (1,1.3) {}; \node[vx] (d) at (1,-1.3) {}; \node[rt] (r) at (3.4,0) {};
-\draw[oe,very thick,red!70!black] (a)--node[lab,above]{$e_0$}(b);
+\draw[oe,very thick,red!70!black] (a)--node[lab,above=1.5pt,pos=.3]{$e_0$}(b);
 \draw[ed] (a)--(c)--(b); \draw[ed] (a)--(d)--(b); \draw[ed] (c)--(r); \draw[ed] (d)--(r); \draw[ed] (c) to[bend left=20] (r);
 \node[font=\small,left] at (a.west) {$+\lambda^1$};
-\node[font=\small,below] at (b.south) {$-\lambda^1$};
+\node[font=\small,right] at (b.east) {$-\lambda^1$};
 \node[font=\small,align=left,anchor=west] at (4.0,0) {$y^1=\lambda^1_a(\chi_{e_0}-t_0C^{\mathsf T}M^{-1}\mathbf e_{c_0})$:\\ $n-1$ rows of $\psi^1$ lie on one column of $dM\,M^{-1}$};
 \end{tikzpicture}
 \caption{Edge dipole of Theorem~\ref{thm:dipole}: the first holomorphic source sits on the two ends of a non-bridge edge.}
@@ -113,7 +113,7 @@ j=\chi_{e_0}+C^{\mathsf T}\ell,\qquad Ct\chi_{e_0}+M\ell=0\ \Rightarrow\ \ell=-t
 \end{figure}
 
 \begin{corollary}[Vanishing with fixed vertices]\label{cor:fixedvanish}
-Data of Theorem~\ref{thm:fixed}; $\mathcal D_0$: real directions $a$ with $X^a_f=0$, $\kappa^a=0$; holomorphic data and $t\in\R^I_{>0}$ arbitrary:
+Data of Theorem~\ref{thm:fixed}; $\mathcal D_0$: real directions $a$ with $X^a_f=0$, $\mathsf j_a=0$; holomorphic data and $t\in\R^I_{>0}$ arbitrary:
 \begin{equation}\label{eq:fixedvanish}
 \rbox{\exists\,a\in\mathcal D_0:\ n_a\ \text{odd},\quad\text{or}\quad \exists\,a\ne a'\in\mathcal D_0:\ V^a_f=V^{a'}_f\quad\Longrightarrow\quad \text{\eqref{eq:fixed}}=0}
 \end{equation}
@@ -121,12 +121,12 @@ Data of Theorem~\ref{thm:fixed}; $\mathcal D_0$: real directions $a$ with $X^a_f
 \begin{proof}
 $a\in\mathcal D_0$: $\mathsf j_a=0$, $X^a_f=0$, $dX^a_f=0$; \eqref{eq:fixedprop}, \eqref{eq:isserlis}, $\mathcal A^{a\mathsf T}=-\mathcal A^a$:
 \begin{equation*}
-\bar J^a=0,\qquad \bar\psi^a_r=0,\qquad \mathsf G_a=\Pf(\mathcal A^a),\qquad n_a\ \text{odd}:\ \mathsf G_a=0 .
+\bar J^a=0,\qquad \Psi^a_r=0,\qquad \mathsf G_a=\Pf(\mathcal A^a),\qquad n_a\ \text{odd}:\ \mathsf G_a=0 .
 \end{equation*}
-$V^a_f=V^{a'}_f$: $B^a_b=B^{a'}_b$, $C^{a'}=\mathsf gC^a$, $\mathcal A^{a'}=\mathsf g\mathcal A^a\mathsf g^{\mathsf T}$; Lemma~\ref{lem:traces} with $\mathsf X=M_a^{-1}dM_a$:
+$V^a_f=V^{a'}_f$: $B^a_b=B^{a'}_b$, $C^{a'}=\mathsf gC^a$, $\mathsf g\in GL_{n_a}(\Z)$, $\mathcal A^{a'}=\mathsf g\mathcal A^a\mathsf g^{\mathsf T}$; Lemma~\ref{lem:traces} with $\mathsf X=M_a^{-1}dM_a$:
 \begin{equation*}
 \mathsf G_a\wedge\mathsf G_{a'}=\det\mathsf g\,\Pf(\mathcal A^a)^2=\det\mathsf g\,\det\big(-\tfrac12M_a\mathsf Y\big)=\det\mathsf g\,\big(-\tfrac12\big)^{n_a}U_a\det\mathsf Y=0 .\qedhere
 \end{equation*}
 \end{proof}
-\origin{Pfaffian factor of the fixed-vertex directions; a line along a holomorphic direction at $(H,T)=(1,2)$ has $V^1_f=V^2_f$: every diagram vanishes at $\kappa=0$.}
+\origin{Pfaffian factor of the fixed-vertex directions; $(H,T)=(1,2)$, real directions $a=0,1$ with $V^0_f=V^1_f$, $X^0_f=X^1_f=0$, $\kappa=0$: \eqref{eq:fixed}$\,=0$ for every graph.}
 \replay{direct fiber integration, $300/300$ and $701/701$, nonzero controls at $\kappa^a\ne\kappa^{a'}$: \Repo{subject/foundations/checks/fixed_vanishing.py}.}

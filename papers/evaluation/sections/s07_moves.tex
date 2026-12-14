@@ -1,5 +1,5 @@
 \section{Reduction moves and duality}\label{sec:moves}
-\storyline{Which local moves shrink a graph while keeping every source and current?}{\eqref{eq:chain}, \eqref{eq:spmove}, \eqref{eq:ear}, \eqref{eq:duality}}
+\storyline{Which local moves shrink a graph while keeping every source and current?}{\eqref{eq:chain}, \eqref{eq:spmove}, \eqref{eq:dirichlet}, \eqref{eq:bivalent}}
 
 \begin{proposition}[Tight chain move]\label{prop:chain}
 $\nu\ge2$ internally disjoint chains $v_+\to v_-$ of lengths $a_1,\dots,a_\nu$ in $\Gamma\in\mathcal G_{H,T}(n)$, replaced by one edge $v_+\to v_-$: $\Gamma'$ satisfies \eqref{eq:count} at loop order $n-\nu+1$ iff
@@ -12,14 +12,31 @@ $|I|-|I'|=\sum_ia_i-1$, $|V|-|V'|=\sum_i(a_i-1)$, $n-n'=\nu-1$; \eqref{eq:count}
 \end{proof}
 \origin{degree of $\Uhol\,\Tzero\wedge\Jl$ on the merged chains (Figure~\ref{fig:moves}).}
 \replay{$1{,}666$ chain selections, $0$ mismatches: \Repo{subject/verification/v1_counting.py}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\node[vx,label=left:{\small$v_+$}] (p) at (0,0) {}; \node[vx,label=right:{\small$v_-$}] (q) at (3,0) {};
+\node[vx] (a1) at (1.5,0.75) {};
+\node[vx] (b1) at (1.5,-0.75) {};
+\draw[ed] (p)--(a1)--(q); \draw[ed] (p)--(b1)--(q); \draw[ed] (p)--(q);
+\node[lab] at (1.5,1.05) {$a_1=2$}; \node[lab] at (1.5,-1.05) {$a_3=2$}; \node[lab] at (1.5,0.3) {$a_2=1$};
+\draw[ar,thick] (3.9,0)--(4.7,0);
+\node[vx] (p2) at (5.1,0) {}; \node[vx] (q2) at (6.6,0) {};
+\draw[ed] (p2)--(q2);
+\node[font=\scriptsize] at (3.2,-1.4) {$D=2$, $\nu=3$: $\sum_ia_i=5=D(\nu-1)+1$};
+\end{tikzpicture}
+\caption{Three chains merged into one edge, Propositions~\ref{prop:chain} and \ref{prop:spmove}.}
+\label{fig:moves}
+\end{figure}
+
 
 \begin{proposition}[Sourced series--parallel move]\label{prop:spmove}
 Chains $i=1,\dots,\nu$ from $v_+$ to $v_-$, edges $j=1,\dots,a_i$, interior sources $\lambda_{i,k}$ $(k<a_i)$, replaced by one edge of time $t^{\rm red}$ and current $y^{\rm red}$:
 \begin{equation}\label{eq:spmove}
 \begin{gathered}
-R_i=\sum_jt_{i,j},\quad \frac1{t^{\rm red}}=\sum_i\frac1{R_i},\quad \mathsf w_i=\frac{t^{\rm red}}{R_i},\quad
+R_i=\sum_jt_{i,j},\quad \frac1{t^{\rm red}}=\sum_i\frac1{R_i},\quad \mathsf w_i=\frac{t^{\rm red}}{R_i},\\
 \sigma_{i,k}=\frac1{R_i}\sum_{j>k}t_{i,j},\quad \hat\lambda_i=\sum_k\sigma_{i,k}\lambda_{i,k},\quad Q_{i,j}=\sum_{k<j}\lambda_{i,k},\\
-\rbox{y_{i,j}=\mathsf w_i\,y^{\rm red}-\hat\lambda_i+Q_{i,j},\qquad \lambda_{v_+}^{\rm red}=\lambda_{v_+}+\sum_i\hat\lambda_i,\qquad \lambda_{v_-}^{\rm red}=\lambda_{v_-}+\sum_{i,k}(1-\sigma_{i,k})\lambda_{i,k}}
+\rbox{\begin{gathered}y_{i,j}=\mathsf w_i\,y^{\rm red}-\hat\lambda_i+Q_{i,j},\\ \lambda_{v_+}^{\rm red}=\lambda_{v_+}+\sum_i\hat\lambda_i,\qquad \lambda_{v_-}^{\rm red}=\lambda_{v_-}+\sum_{i,k}(1-\sigma_{i,k})\lambda_{i,k}\end{gathered}}
 \end{gathered}
 \end{equation}
 \end{proposition}
@@ -35,62 +52,50 @@ current balance at $v_+$ gives $\lambda^{\rm red}_{v_+}$; $\sum_v\lambda^{\rm re
 \replay{\Repo{code/htk/spred.py}; \Repo{code/tests/test_engine.py} (\texttt{test\_sp\_all\_tight\_graphs\_T0}).}
 
 \begin{corollary}[Simplex integration of series--parallel graphs]\label{cor:simplex}
-Ratios $x_{i,j}=t_{i,j}/R_i$ and $\mathsf w_i$ range over products of open simplices; Dirichlet integral:
+Ratios $x_{i,j}=t_{i,j}/R_i$ and $\mathsf w_i$ of \eqref{eq:spmove} range over products of open simplices; Dirichlet integral:
 \begin{equation}\label{eq:dirichlet}
 \begin{gathered}
 \int_{\Delta^{\mathsf k}}\prod_{j=0}^{\mathsf k}b_j^{\,\mathsf a_j}\,d^{\mathsf k}b=\frac{\prod_j\Gamma(\mathsf a_j+1)}{\Gamma\big(\mathsf k+1+\sum_j\mathsf a_j\big)},\\
-\rbox{\Gamma\ \text{series--parallel}:\ \ \mathcal K_\Gamma(\lambda;m)\in\Q[\lambda]\ (T=0),\ \ \in\textstyle\sum_k\Q[\lambda]\pi^k\ (T=1)}
+\rbox{\Gamma\ \text{series--parallel}:\ \ \mathcal K_\Gamma(\lambda;m)\in\Q[\lambda]\ (T=0),\ \ \in\textstyle\sum_{k\in\Z_{\ge0}}\Q[\lambda]\pi^k\ (T=1)}
 \end{gathered}
 \end{equation}
 \end{corollary}
 \begin{proof}
-\eqref{eq:spmove} iterated to one edge; $b$: all ratios $x_{i,j}$, $\mathsf w_i$:
+$T=0$: \eqref{eq:spmove} iterated to one edge; $b$: all ratios $x_{i,j}$, $\mathsf w_i$, coordinates on $\RP$ ($t_{i,j}=x_{i,j}R_i$, $R_i=t^{\rm red}/\mathsf w_i$); $C_{\mathcal T}$ of \eqref{eq:loc-area}, $\ell_r=y_{c_r}$:
 \begin{equation*}
-\begin{gathered}
-t_e\in\textstyle\prod_bb^{\Z},\quad y_e\in\Q[b,\lambda],\quad U\in\prod_bb^{\Z},\quad \text{density}\in\Q[b,\lambda]\prod_bb^{\mathsf a_b},\\
-\mathsf a_b\in\Z\ (T=0),\ \ \mathsf a_b\in\tfrac12\Z\ (T=1),\quad \Gamma(\tfrac12+\Z_{\ge0})\in\Q\sqrt\pi .\qedhere
-\end{gathered}
+y_e,\ \Wm\in\Q[b,\lambda],\qquad \Omega_\Gamma\overset{\eqref{eq:loop},\,\eqref{eq:signs}}{=}\pm\bigwedge_{r=1}^nd^Hy_{c_r}\in\Q[b,\lambda]\,d^{N-1}b,\qquad \mathsf a_j\in\Z_{\ge0}:\ \ \eqref{eq:dirichlet}\in\Q .
 \end{equation*}
+$T=1$: \eqref{eq:spkernel} of Corollary~\ref{cor:spkernel}, proved from \eqref{eq:per-expansion} and \eqref{eq:sp}. \qedhere
 \end{proof}
-\origin{$\Uhol$ and $\Tzero$ become monomials in the ratios; the sharper statement with one power of $\pi$ is Corollary~\ref{cor:spkernel}.}
+\origin{$T=0$: $\Uhol$ cancels the Jacobian of $\Jl$, polynomial density in the ratios; $T=1$: one power of $\pi$ from $\Tzero$, Corollary~\ref{cor:spkernel}.}
 \replay{\texttt{SPReduction.integrate}: \Repo{code/htk/spred.py}; atlas values \Repo{subject/foundations/checks/sp_kernels.py}.}
 
-\begin{proposition}[Sourced ear; \cite{PaperI}]\label{prop:ear}
-$(H,T)=(2,0)$; $\deg v=2$, $v$ between $u,w$, edge $uw\in I$, orientations $u\to v$, $v\to w$, $u\to w$; retained time $t_*$ and current $J$; $0<\varrho,\tau<1$:
+\begin{axiom}[Sourced ear; imported \cite{PaperI}, eqs.\ (19)--(21)]\label{ax:ear}\label{prop:ear}
+$(H,T)=(2,0)$; $\deg v=2$, $v$ between $u,w$, $uw\in I$, edges $u\to v\to w$, $u\to w$ (Figure~\ref{fig:ear}); $t_*$, $J$: time, current of $uw$ in $\Gamma'=\Gamma\setminus v$:
 \begin{equation}\label{eq:ear}
 \begin{gathered}
 t_{uv}=\frac{\varrho t_*}{\tau},\quad t_{vw}=\frac{(1-\varrho)t_*}{\tau},\quad t_{uw}=\frac{t_*}{1-\tau},\qquad
 \lambda^{\rm red}_u=\lambda_u+(1-\varrho)\lambda_v,\quad \lambda^{\rm red}_w=\lambda_w+\varrho\lambda_v,\\
-y_{uv}=\tau J-(1-\varrho)\lambda_v,\quad y_{vw}=\tau J+\varrho\lambda_v,\quad y_{uw}=(1-\tau)J,\\
-\rbox{\text{density factor}\ (-1)^n\operatorname{sgn}(\pi)\,(1-\tau)\,\langle\lambda_v,J\rangle\,d\varrho\,d\tau,\qquad
-\int_0^1\tau^{\mathsf a}(1-\tau)^{\mathsf b+1}d\tau=\frac{\mathsf a!\,(\mathsf b+1)!}{(\mathsf a+\mathsf b+2)!}}
+y_{uv}=\tau J-(1-\varrho)\lambda_v,\quad y_{vw}=\tau J+\varrho\lambda_v,\quad y_{uw}=(1-\tau)J,\qquad 0<\varrho,\tau<1,\\
+\text{edges of }\Gamma':\ \big(uw,\ I\setminus\{uw,uv,vw\}\big),\qquad \varsigma_{\rm ear}=\operatorname{sgn}\big(uw,uv,vw,\ I\setminus\{uw,uv,vw\}\big),\\
+\text{density factor}\ (-1)^n\varsigma_{\rm ear}\,(1-\tau)\,\langle\lambda_v,J\rangle\,d\varrho\,d\tau,\qquad \int_0^1\tau^{\mathsf a}(1-\tau)^{\mathsf b+1}d\tau=\frac{\mathsf a!\,(\mathsf b+1)!}{(\mathsf a+\mathsf b+2)!}\quad(\mathsf a,\mathsf b\in\Z_{\ge0}).
 \end{gathered}
 \end{equation}
-\end{proposition}
-\origin{current factor $\Jl$ of the ear source $\lambda_v$: $\langle\lambda_v,J\rangle=\det(\lambda_v,J)$; \cite{PaperI} eqs.\ (networks:ear-map), (networks:ear-density), (networks:ear-beta).}
-\replay{$y_{vw}-y_{uv}=\lambda_v$ and $t_{uv}+t_{vw}\Vert t_{uw}=t_*$ follow from \eqref{eq:ear}; \Repo{code/htk/forest_ears.py}.}
+$I\setminus\{uw,uv,vw\}$ in increasing order; $\operatorname{sgn}$: sign of the permutation of $(0,\dots,N-1)$ listing the edges in that order.
+\end{axiom}
+\origin{current factor $\Jl$ of the ear source $\lambda_v$: $\langle\lambda_v,J\rangle=\det(\lambda_v,J)$.}
+\replay{$y_{vw}-y_{uv}=\lambda_v$ and $(t_{uv}+t_{vw})^{-1}+t_{uw}^{-1}=t_*^{-1}$ follow from \eqref{eq:ear}; \Repo{code/htk/forest_ears.py}.}
 
 \begin{figure}[h]
 \centering
 \begin{tikzpicture}[scale=0.95]
-\node[vx,label=left:{\small$v_+$}] (p) at (0,0) {}; \node[vx,label=right:{\small$v_-$}] (q) at (3,0) {};
-\node[vx] (a1) at (1.5,0.75) {};
-\node[vx] (b1) at (1.5,-0.75) {};
-\draw[ed] (p)--(a1)--(q); \draw[ed] (p)--(b1)--(q); \draw[ed] (p)--(q);
-\node[lab] at (1.5,1.05) {$a_1=2$}; \node[lab] at (1.5,-1.05) {$a_3=2$}; \node[lab] at (1.5,0.15) {$a_2=1$};
-\draw[ar,thick] (3.6,0)--(4.4,0);
-\node[vx] (p2) at (4.9,0) {}; \node[vx] (q2) at (6.4,0) {};
-\draw[ed] (p2)--node[lab,above]{$t^{\rm red},\,y^{\rm red}$}(q2);
-\node[font=\scriptsize] at (3.2,-1.4) {$D=2$, $\nu=3$: $\sum_ia_i=5=D(\nu-1)+1$};
-\begin{scope}[xshift=8.6cm]
 \node[vx,label=left:{\small$u$}] (u) at (0,0) {}; \node[vx,label=right:{\small$w$}] (w) at (2.4,0) {};
 \node[vx,label=above:{\small$v$}] (v) at (1.2,1.0) {};
 \draw[oe] (u)--node[lab,above left]{$\varrho t_*/\tau$}(v); \draw[oe] (v)--node[lab,above right]{$(1-\varrho)t_*/\tau$}(w);
 \draw[oe] (u)--node[lab,below]{$t_*/(1-\tau)$}(w);
-\end{scope}
 \end{tikzpicture}
-\caption{Left: three chains merged into one edge (Propositions~\ref{prop:chain}, \ref{prop:spmove}). Right: the sourced ear of Proposition~\ref{prop:ear}.}
-\label{fig:moves}
+\caption{Sourced ear of Axiom~\ref{ax:ear}: times of the three edges in the coordinates $(t_*,\varrho,\tau)$.}
+\label{fig:ear}
 \end{figure}
 
 \begin{theorem}[Planar duality]\label{thm:duality}
@@ -118,7 +123,7 @@ $C_3^*=\Theta_{111}$; $\alpha\in\R^3_{>0}$, $\sum_e\alpha_e=q$, $0<\alpha_e<q$:
 \end{equation}
 \end{calculation}
 \begin{proof}
-$U_{C_3}=t_0+t_1+t_2$: \eqref{eq:dirichlet}. $\Theta_{111}$, $\beta=q-\alpha$; integrating $t_1$ at fixed $t_0$ and $t_2$ (two parallel edges), then the remaining bigon:
+$U_{C_3}=t_0+t_1+t_2$: \eqref{eq:dirichlet}. $\Theta_{111}$, $\beta=q-\alpha$, $U=t_2(t_0+t_1)+t_0t_1$; integrating $t_2$ at fixed $t_0,t_1$, then $(t_0:t_1)$ by \eqref{eq:dirichlet}:
 \begin{equation*}
 I_q(\Theta_{111};\beta)=\frac{\Gamma(\alpha_0)\Gamma(\alpha_1)}{\Gamma(\alpha_0+\alpha_1)}\cdot\frac{\Gamma(\alpha_2)\Gamma(q-\alpha_2)}{\Gamma(q)}
 =\frac{\Gamma(\alpha_0)\Gamma(\alpha_1)\Gamma(\alpha_2)}{\Gamma(q)}\qquad(q-\alpha_2=\alpha_0+\alpha_1).\qedhere
@@ -126,8 +131,11 @@ I_q(\Theta_{111};\beta)=\frac{\Gamma(\alpha_0)\Gamma(\alpha_1)}{\Gamma(\alpha_0+
 \end{proof}
 \origin{Kirchhoff factor $\Uhol$ of a cycle and of its dual.}
 
-\begin{calculation}[Reach of the moves at generic sources]\label{calc:reach}
-$\mathrm S$: series, $\mathrm P$: parallel, $\mathrm{Y0}$: source-free star--triangle, $\mathrm{Y1}$: sourced star; $\mathcal R$: reducible by $\mathrm S,\mathrm P,\mathrm{Y0}$:
+\begin{calculation}[Reach of the moves, sources on the vertices of degree two]\label{calc:reach}
+$\mathrm S$: series, $\mathrm P$: parallel; $\mathrm{Y0}$, $\mathrm{Y1}$: \eqref{eq:elimination} at $\circ=\{v\}$, $\deg v=3$, $\lambda_v=0$, $\lambda_v\ne0$; $\mathcal R$: reducible to one edge by $\mathrm S,\mathrm P,\mathrm{Y0}$:
+\begin{equation*}
+\lambda_v\ne0\ \text{generic}\ (\deg v=2),\qquad \lambda_v=0\ (\deg v\ge3);
+\end{equation*}
 \begin{equation}\label{eq:reach}
 \begin{array}{c|ccccccccc}
 (D,n)&(2,3)&(2,4)&(2,5)&(2,6)&(3,3)&(3,4)&(4,3)&(5,3)&(6,3)\\\hline
@@ -138,7 +146,7 @@ $\mathrm S$: series, $\mathrm P$: parallel, $\mathrm{Y0}$: source-free star--tri
 \end{array}
 \end{equation}
 \end{calculation}
-\origin{moves act on $\Jl$ through \eqref{eq:spmove}, \eqref{eq:ear}; the $32$ irreducible graphs at $(2,6)$ are $K_5$-cored and non-planar.}
+\origin{moves act on $\Jl$ through \eqref{eq:spmove}, \eqref{eq:ear}; $\mathrm S,\mathrm P,\mathrm{Y0},\mathrm{Y1}$ reduce each of the $32$ graphs at $(2,6)$ to $K_5$ (minimum degree $4$); all $32$ non-planar.}
 \replay{\Repo{explore/circuit-general/atlas/REPORT.md}; second enumeration \Repo{subject/verification/v1_counting.py}.}
 
 \begin{proposition}[Fully sourced graphs]\label{prop:sourced-sp}
@@ -153,3 +161,19 @@ $\{\lambda_v\ne0\ \forall v\}$ is invariant under $\mathrm S$ and $\mathrm P$; $
 \end{proof}
 \origin{current factor $\Jl$ with every source nonzero.}
 \replay{reduction rules: \Repo{code/htk/spred.py}; census of $\mathcal R$: \Repo{explore/circuit-general/atlas/REPORT.md}.}
+
+\begin{corollary}[Unsourced bivalent vertex]\label{cor:bivalent}
+All $(H,T)$, $\kappa=0$; $v$ with edges $e_1,e_2$:
+\begin{equation}\label{eq:bivalent}
+\rbox{\deg v=2,\ \ \lambda_v=0\ \ \Longrightarrow\ \ \Omega_\Gamma\equiv0\quad\text{on }\R^I_{>0}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+$e_1,e_2$ oriented through $v$; $\Gamma'$: $e_1e_2$ one edge; $\pi(t_{e_1},t_{e_2},t_{\rm rest})=(t_{e_1}+t_{e_2},t_{\rm rest})$; $C_{re_1}=C_{re_2}$, $y_{e_1}=y_{e_2}$; \eqref{eq:loop}:
+\begin{gather*}
+M=\pi^*M',\quad \rho_n=\pi^*\rho'_n,\quad \ell=\pi^*\ell'\ \Rightarrow\ \Omega_\Gamma=\pi^*\Omega_{\Gamma'},\\
+\deg\Omega_{\Gamma'}=N-1=|I_{\Gamma'}|,\ \ \iota_E\Omega_{\Gamma'}=0\ \Rightarrow\ \Omega_{\Gamma'}=0 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$, Pfaffian factor $\Tzero$ and current factor $\Jl$ depend on $t_{e_1}+t_{e_2}$ alone; hence the sources on vertices of degree two in Calculation~\ref{calc:reach}.}
+\replay{$44/44$ exact points: \Repo{subject/foundations/reach/check_reach.py}, \Repo{subject/foundations/reach/check_reach.log}.}

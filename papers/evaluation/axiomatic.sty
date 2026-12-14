@@ -27,10 +27,22 @@
 \tcolorboxenvironment{lemma}{axblock,colframe=black!60,colback=black!2}
 \tcolorboxenvironment{corollary}{axblock,colframe=black!60,colback=black!2}
 \tcolorboxenvironment{proof}{axblock,colframe=black!35,colback=black!1.5,leftrule=1pt}
+% keep a block title with its first lines
+\RequirePackage{needspace}
+\AddToHook{env/axiom/before}{\Needspace{6\baselineskip}}
+\AddToHook{env/definition/before}{\Needspace{6\baselineskip}}
+\AddToHook{env/calculation/before}{\Needspace{6\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{6\baselineskip}}
+\AddToHook{env/theorem/before}{\Needspace{6\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace{6\baselineskip}}
+\AddToHook{env/corollary/before}{\Needspace{6\baselineskip}}
+% keep a section heading with its storyline and first block, a subsection heading with its first block
+\AddToHook{cmd/section/before}{\Needspace{16\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{11\baselineskip}}
 
 % ------------------------------------------------------------------ the four steps of a diagram calculation
 % \step{1}{Graph}  \step{2}{Rules}  \step{3}{Integral}  \step{4}{Value}
-\newcommand{\step}[2]{\par\smallskip\noindent{\small\bfseries\color{BurntOrange!70!black}Step #1\enspace\textperiodcentered\enspace #2}\par\nobreak}
+\newcommand{\step}[2]{\par\smallskip\noindent{\small\bfseries\color{BurntOrange!70!black}Step #1\enspace\textperiodcentered\enspace #2}\enspace\ignorespaces}
 
 % ------------------------------------------------------------------ story line: the question a section answers and where
 %   \storyline{Which finite counterterm restores supersymmetry?}{\eqref{eq:restoring}}   (first thing in a section)

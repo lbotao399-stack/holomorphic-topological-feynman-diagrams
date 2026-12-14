@@ -20,10 +20,19 @@ U_\{\\mathbf e\}|U_\\mathbf e	$U_{\mathbf e}$	lem:per-greedy	sector polynomial
 \\theta\(S	$\theta(S)$	prop:per-conv	margin of $S$
 \\mathcal P_(?:q|\\infty|[0-9]|\{)	$\mathcal P_q(G)$, $\mathcal P_\infty(G)$	eq:abs|def:Pq	period space at level $q$, at all levels
 \\mathrm\{mot\}	$\mathrm{mot}_G$	ax:per-motive	graph motive
+q_\{\\rm st\}	$q_{\rm st}$	thm:finite	stabilization level
 \\Pi_G	$\Pi_G$	thm:per-effective	cotree polytope
 \\mathrm\{Cone\}	$\mathrm{Cone}_G$	thm:per-effective	cone over $\Pi_G$
 U\^\{\(s\)\}	$U^{(s)}$	thm:per-effective	height-deformed Kirchhoff polynomial
-\\varpi(?![A-Za-z])	$\varpi(G)$	def:spindex	series--parallel index
+q_\{\\rm eff\}	$q_{\rm eff}$	thm:per-effective	level of the effective reduction
+\\hat\\alpha	$\hat\alpha$	thm:per-effective	exponent point $(q,\alpha)$
+\\bar\{\\mathcal T\}|\\hat\{\\mathbf 1\}	$\mathbf 1_{\bar{\mathcal T}}$, $\hat{\mathbf 1}_{\mathcal T}$	thm:per-effective	cotree indicator, lifted
+\\mathrm\{ht\}	$\mathrm{ht}_{\mathcal T}$	thm:per-effective	generic heights
+I\^\{\(s\)\}	$I^{(s)}(\hat\beta)$	thm:per-effective	height-deformed period
+\\mathsf l(?![A-Za-z])	$\mathsf l$	thm:per-effective	linear functional
+\\sigma(?![_A-Za-z])	$\sigma$	thm:per-effective	simplicial cone of the triangulation
+\\mathrm V_G	$\mathrm V_G$	thm:per-effective	$(N-1)!\operatorname{vol}\Pi_G$
+\\varpi(?![A-Za-z])	$\varpi(G)$	def:spindex	series--parallel index of a decomposition
 (?<![A-Za-z\\])W_(?:n|[0-9]|\{)	$W_n$	eq:abs|def:per-wheel	wheel with $n$ spokes
 \\bar a_|\\bar b_|\\bar d_	$\bar a_i$, $b_i$, $\bar b_i$, $\bar d_i$	def:per-wheel	rim power and complements
 \\mathsf c_\{\\min\}|\\mathsf c_\{i-1\}	$\mathsf c_i$, $\mathsf c_{\min}$	def:per-wheel	wheel drift
@@ -42,8 +51,17 @@ S_\{ij\}	$S_{ij}$	def:per-wheel	fan of the wheel
 \\Xi(?![A-Za-z])	$\Xi(\mathsf N_0,\mathsf N_1)$	def:per-xi	multiplicity values at $q=3$
 \\mathcal H_n	$\mathcal H_n$	lem:per-hist	admissible multiplicity pairs
 \\vartheta	$\vartheta$	thm:per-xiclosed	$\sqrt{(1+x+y)^2-4xy}$
-\\mathsf g_	$\mathsf g_0$, $\mathsf g_k$	thm:per-xiclosed	zeta generating polynomials
+\\mathsf A_	$\mathsf A_0$, $\mathsf A_k$	thm:per-xiclosed	zeta generating polynomials
 \\mathcal Z_n	$\mathcal Z_n$	thm:wheels	formal zeta indices
 \\theta_r	$\theta_r$	prop:per-twosum	margins of the two sides
 \\mathrm\{rk\}_	$\mathrm{rk}_q(G)$	calc:per-tower	rank of convergent orbits
 R_\{H,	$R_{H,T,n}$	calc:ring	value ring of local kernels
+\\mathscr G_\{\\rm bc\}	$\mathscr G_{\rm bc}$	def:per-moves	$2$-connected loopless multigraphs
+\\mathrm\{nb\}	$\mathrm{nb}(v)$	def:per-moves	neighbours of $v$
+\\mathrm\{nf\}	$\mathrm{nf}(G)$	def:per-moves	normal form under $\mathrm S$, $\mathrm P$
+\\mathrm S_\{?[v0-9]|\\mathrm P_\{?ef	$\mathrm S_v$, $\mathrm P_{ef}$	def:per-moves	series and parallel moves
+\\mathcal N_c	$\mathcal N_c$	thm:per-nf	network substituted at the core edge $c$
+\\alpha_C	$\alpha_C$	thm:per-nf	core powers
+\\mathscr C	$\mathscr C$	thm:per-reach	class closed under $\mathrm S$, $\mathrm P$
+\\mathrm\{Be\}	$\mathrm{Be}_\Gamma(\alpha)$	cor:per-nfkernel	product of Gamma ratios
+G_\{6,10\}	$G_{6,10}$	calc:per-nfatlas	core with $6$ vertices, $10$ edges

@@ -1,5 +1,5 @@
 \section{Locality: elimination of a subnetwork}\label{sec:locality}
-\storyline{Which data of a subnetwork survive when its interior vertices are integrated out?}{\eqref{eq:locality}, \eqref{eq:loc-kron}, \eqref{eq:loc-twoterminal}, \eqref{eq:dressed}}
+\storyline{Which data of a subnetwork survive when its interior vertices are integrated out?}{\eqref{eq:locality}, \eqref{eq:loc-area}, \eqref{eq:loc-kron}, \eqref{eq:loc-twoterminal}, \eqref{eq:dressed}}
 
 \begin{lemma}[Sourced Gaussian elimination]\label{lem:elimination}
 $V\setminus v_*=\circ\sqcup R'$; $\Lambda$, $\lambda$, $\kappa$ of \eqref{eq:network}, $t\in\R^I_{>0}$, potentials $\phi=\Lambda^{-1}\lambda$; $(t^{-1}B)_\circ$: the columns in $\circ$:
@@ -61,23 +61,23 @@ Moments of $e^{\mathbf j^{\mathsf T}u}$ (entire in $\mathbf j$) for every polyno
 \mathbb E_{\Lambda,\kappa}\big[F(u_\circ,u_{R'})\big]=\mathbb E_{\Lambda',\kappa'}\,\mathbb E_\xi\big[F\big(\mathsf hu_{R'}+\mathrm i\Lambda_{\circ\circ}^{-1}\kappa_\circ+\xi,\ u_{R'}\big)\big].
 \end{equation*}
 \step{3}{Forms} Coefficient of $dt_{e_1}\wedge\dots\wedge dt_{e_n}$: $\det C_{[:,e_1\dots e_n]}\prod_j(t^{-1}Bu)_{e_j}$, a polynomial $F$; Step 2 gives the first line. Second line: \eqref{eq:factors}, \eqref{eq:Omega}, $U=(\prod_et_e)\det\Lambda$, $P_\kappa=\tr(\kappa^{\mathsf T}\Lambda^{-1}\kappa)$ and \eqref{eq:elimination}.
-\step{4}{Cutoff, composition} Both sides of \eqref{eq:locality} are equal smooth forms on $[\varepsilon,L]^I$; integrate over $\partial_{\rm UV}[\varepsilon,L]$ \eqref{eq:boundary}. Two eliminations $\circ_1$, $\circ_2$: the product of their unit triangular changes is the change for $\circ_1\sqcup\circ_2$. \qedhere
+\step{4}{Cutoff, composition} \eqref{eq:locality}: equal smooth forms on $[\varepsilon,L]^I$, integrated over $\partial_{\rm UV}[\varepsilon,L]$ \eqref{eq:boundary}; $\circ_1\sqcup\circ_2$: product of the two unit triangular changes. \qedhere
 \end{proof}
 \origin{$\Uhol$ via $\det\Lambda_{\circ\circ}\det\Lambda'$; $\Ttop$ via the reduced Gaussian, internal energy, contact field $\xi$; $\Wm$, $\Jl$ via $y$. Record: \Repo{explore/circuit-general/sourced-locality/README.md}.}
 \replay{$189$ form coefficients, $1{,}680$ Wick words; omitting $\xi$, energy, affine current or $\kappa'$ fails: \Repo{explore/circuit-general/sourced-locality/verify.log}.}
 
 \begin{lemma}[Transfer differentials]\label{lem:loc-derivative}
-$B_e$: row $e$ of $B$; original sources $\lambda$ fixed; componentwise in $i\le H$:
+$\mathbf b_e$: row $e$ of $B$; original sources $\lambda$ fixed; componentwise in $i\le H$:
 \begin{equation}\label{eq:loc-derivative}
-\frac{\partial\phi}{\partial t_f}=\Lambda^{-1}B_f^{\mathsf T}\,\frac{y_f}{t_f},\qquad
-\frac{\partial y_e}{\partial t_f}=\Big(\frac{B_e\Lambda^{-1}B_f^{\mathsf T}}{t_e}-\delta_{ef}\Big)\frac{y_f}{t_f}.
+\frac{\partial\phi}{\partial t_f}=\Lambda^{-1}\mathbf b_f^{\mathsf T}\,\frac{y_f}{t_f},\qquad
+\frac{\partial y_e}{\partial t_f}=\Big(\frac{\mathbf b_e\Lambda^{-1}\mathbf b_f^{\mathsf T}}{t_e}-\delta_{ef}\Big)\frac{y_f}{t_f}.
 \end{equation}
 \end{lemma}
 \begin{proof}
-$\Lambda=\sum_eB_e^{\mathsf T}B_e\,t_e^{-1}$, $y_e=B_e\phi/t_e$:
+$\Lambda=\sum_e\mathbf b_e^{\mathsf T}\mathbf b_e\,t_e^{-1}$, $y_e=\mathbf b_e\phi/t_e$:
 \begin{equation*}
-\partial_{t_f}\Lambda=-\frac{B_f^{\mathsf T}B_f}{t_f^2},\qquad \partial_{t_f}\phi=-\Lambda^{-1}(\partial_{t_f}\Lambda)\phi=\Lambda^{-1}B_f^{\mathsf T}\frac{B_f\phi}{t_f^2},\qquad
-\partial_{t_f}y_e=\frac{B_e\,\partial_{t_f}\phi}{t_e}-\delta_{ef}\frac{B_e\phi}{t_e^2}.\qedhere
+\partial_{t_f}\Lambda=-\frac{\mathbf b_f^{\mathsf T}\mathbf b_f}{t_f^2},\qquad \partial_{t_f}\phi=-\Lambda^{-1}(\partial_{t_f}\Lambda)\phi=\Lambda^{-1}\mathbf b_f^{\mathsf T}\frac{\mathbf b_f\phi}{t_f^2},\qquad
+\partial_{t_f}y_e=\frac{\mathbf b_e\,\partial_{t_f}\phi}{t_e}-\delta_{ef}\frac{\mathbf b_e\phi}{t_e^2}.\qedhere
 \end{equation*}
 \end{proof}
 \origin{current factor $\Jl$: the differentials of every transferred source of \eqref{eq:elimination} are contained in \eqref{eq:loc-derivative}.}
@@ -87,10 +87,10 @@ $\Lambda=\sum_eB_e^{\mathsf T}B_e\,t_e^{-1}$, $y_e=B_e\phi/t_e$:
 $\mathcal T$ a spanning tree, chords $c_1<\dots<c_n$; $C_{\mathcal T}$: row $r$ the cycle of $c_r$ in $\mathcal T$; $y^{\mathcal T}$: tree flow; $\beta_v$ functions of $t$, $f_0$ any edge:
 \begin{equation}\label{eq:loc-area}
 \begin{gathered}
-(C_{\mathcal T})_{rc_s}=\delta_{rs},\qquad B^{\mathsf T}y^{\mathcal T}=\lambda,\quad y^{\mathcal T}_{c_r}=0,\qquad \langle a,b\rangle=a^1b^2-a^2b^1,\qquad d^2y_e=dy^1_e\wedge dy^2_e,\\
+(C_{\mathcal T})_{rc_s}=\delta_{rs},\qquad B^{\mathsf T}y^{\mathcal T}=\lambda,\quad y^{\mathcal T}_{c_r}=0,\\ \langle a,b\rangle=a^1b^2-a^2b^1,\qquad d^2y_e=dy^1_e\wedge dy^2_e,\\
 \Omega_\Gamma[C_{\mathcal T}]=\Omega_\Gamma,\qquad y_e=y^{\mathcal T}_e+\sum_{r=1}^n(C_{\mathcal T})_{re}\,y_{c_r},\qquad
 \rbox{\Omega_\Gamma=(-1)^{\binom n2}\bigwedge_{r=1}^nd^2y_{c_r}},\\
-\Omega_\Gamma=\mathsf d\,\iota_E\textstyle\bigwedge_edt_e,\quad \mathsf d=\dfrac{(-1)^{f_0+\binom n2}}{t_{f_0}}\det\Big(\dfrac{\partial y^i_{c_r}}{\partial t_f}\Big)_{(r,i),\,f\ne f_0},\qquad
+\Omega_\Gamma=\mathsf d\,\iota_E\textstyle\bigwedge_edt_e,\quad \mathsf d=\dfrac{(-1)^{f_0+\binom n2}}{t_{f_0}}\det\Big(\dfrac{\partial y^i_{c_r}}{\partial t_f}\Big)_{(r,i),\,f\ne f_0},\\
 d^2\Big(\sum_v\beta_v\lambda_v\Big)=\sum_{u<v}\langle\lambda_u,\lambda_v\rangle\,d\beta_u\wedge d\beta_v ,
 \end{gathered}
 \end{equation}
@@ -103,7 +103,7 @@ y=y^{\mathcal T}+C_{\mathcal T}^{\mathsf T}\ell,\ \ell_s=y_{c_s};\quad \text{Lem
 \end{equation*}
 $\iota_E\bigwedge_edt_e=\sum_f(-1)^ft_f\bigwedge_{f'\ne f}dt_{f'}$ ($f$ numbered $0,\dots,N-1$); the coefficient of $\bigwedge_{f\ne f_0}dt_f$ in $\bigwedge_r(dy^1_{c_r}\wedge dy^2_{c_r})$ is the determinant. \qedhere
 \end{proof}
-\origin{Kirchhoff factor $\Uhol=U^{-2}$ against the Jacobian of $\Jl$; \cite{PaperI} eq.\ (networks:current-area) with its raw $C_{\mathcal T}$ is \eqref{eq:loc-area}.}
+\origin{Kirchhoff factor $\Uhol=U^{-2}$ against the Jacobian of $\Jl$; \cite{PaperI} eq.\ (6) with its raw $C_{\mathcal T}$ is \eqref{eq:loc-area}.}
 \replay{six-variable current-area determinant: \Repo{notes/methods-paper/checks/fork_control.py}; basis independence: \Repo{code/tests/test_engine.py}.}
 
 \begin{proposition}[Sourced Schur elimination on product forests; \cite{PaperI}]\label{prop:loc-kron}
@@ -112,10 +112,16 @@ Marked product forest: terminals $v_\pm$, marked edge $v_+v_-$, $v_*=v_-$, $n$ i
 \Gamma\setminus\{v_\pm\}\ \text{a forest};\ \ \text{component with $k$ vertices}:\ k-1\ \text{edges},\ k+1\ \text{spokes};\qquad
 g_{uv}=\sum_{e:\,u\leftrightarrow v}t_e^{-1},\ \ g_v=\sum_ug_{vu}.
 \end{equation*}
-Descendants eliminated first (Figure~\ref{fig:loc-elim}): at most three retained neighbours per step, last network the marked edge:
+Elimination order $v_1,\dots,v_n$, descendants first (Figure~\ref{fig:loc-elim}), at most three retained neighbours per step; $\Gamma^{(j)}$: network after $v_1,\dots,v_j$:
+\begin{equation*}
+\begin{gathered}
+\Gamma^{(0)}=\Gamma,\quad \Gamma^{(n)}=\text{marked edge};\qquad g^{(j)},\ \lambda^{(j)},\ y^{(j)}:\ \text{conductances, sources, currents of}\ \Gamma^{(j)};\\
+\text{step }j:\quad v=v_j,\quad (g,\lambda,y)=\big(g^{(j-1)},\lambda^{(j-1)},y^{(j-1)}\big),\quad (g^{\rm red},\lambda^{\rm red},y^{\rm red})=\big(g^{(j)},\lambda^{(j)},y^{(j)}\big):
+\end{gathered}
+\end{equation*}
 \begin{gather}
 \rbox{g^{\rm red}_{uw}=g_{uw}+\frac{g_{vu}g_{vw}}{g_v},\qquad \lambda^{\rm red}_u=\lambda_u+\frac{g_{vu}}{g_v}\lambda_v,\qquad
-U=\Big(\prod_et_e\Big)\,g^{\rm final}_{v_+v_-}\prod_{v\ \rm eliminated}g_v}\label{eq:loc-kron}\\
+U=\Big(\prod_et_e\Big)\,g^{(n)}_{v_+v_-}\prod_{j=1}^ng^{(j-1)}_{v_j}}\label{eq:loc-kron}\\
 \phi_v=\frac{\lambda_v}{g_v}+\sum_u\frac{g_{vu}}{g_v}\phi_u,\qquad
 y_{vu}=\frac{g_{vu}}{g_v}\lambda_v-\sum_{w\ne u}\frac{g_{vu}g_{vw}}{g_v\,g^{\rm red}_{uw}}\,y^{\rm red}_{uw},\qquad y^{\rm old}_{uw}=\frac{g_{uw}}{g^{\rm red}_{uw}}\,y^{\rm red}_{uw}.\notag
 \end{gather}
@@ -129,7 +135,7 @@ Star currents, $y_{vu}=g_{vu}(\phi_v-\phi_u)$ with $\phi_v$ inserted and $y^{\rm
 \begin{equation*}
 y_{vu}=\frac{g_{vu}}{g_v}\lambda_v+\sum_w\frac{g_{vu}g_{vw}}{g_v}(\phi_w-\phi_u)=\frac{g_{vu}}{g_v}\lambda_v-\sum_{w\ne u}\frac{g_{vu}g_{vw}}{g_v}(\phi_u-\phi_w).
 \end{equation*}
-After the descendants of $v$: retained neighbours $\subset\{\text{parent},v_+,v_-\}$; a step adds edges among the retained neighbours of $v$; induction. Pivots: $\det\Lambda=g^{\rm final}_{v_+v_-}\prod_vg_v$ by \eqref{eq:elimination}; \eqref{eq:kirchhoff}. \qedhere
+After the descendants of $v$: retained neighbours $\subset\{\text{parent},v_+,v_-\}$; a step adds edges among the retained neighbours of $v$; induction. Pivots: $\det\Lambda=g^{(n)}_{v_+v_-}\prod_jg^{(j-1)}_{v_j}$ by \eqref{eq:elimination}; \eqref{eq:kirchhoff}. \qedhere
 \end{proof}
 \origin{current factor $\Jl$: sources transfer with harmonic weights $g_{vu}/g_v$; Kirchhoff factor $\Uhol$: product of pivots. Star--mesh \cite{Rosen}, Kron reduction \cite{Kron,DorflerBullo}.}
 \replay{$1{,}135$ forests through six loops, $190{,}326$ source-response coefficients: \Repo{explore/circuit-general/all-product-forests/certify_kron.py}, \Repo{code/tests/test_forest_kron.py}.}
@@ -151,9 +157,8 @@ U_{\hat S}=t_*\,U_S+U_{S/v_\pm},\qquad R_{\rm eff}(t_S)=\frac{U_{S/v_\pm}}{U_S}.
 \begin{corollary}[Two-terminal elimination]\label{cor:loc-twoterminal}
 $S\subset I$ connected, terminals $v_\pm$: its vertices met by $O=I\setminus S$; $\circ$: the other vertices of $S$, $v_*\notin\circ$; $\mathsf h_{vv_+}$: potential at $v\in\circ$ in $S$ with $v_+$ at $1$, $v_-$ at $0$:
 \begin{equation}\label{eq:loc-twoterminal}
-\rbox{\Lambda'=\Lambda_{O+e_*}\big|_{t_*=R_{\rm eff}},\ \ 
-\lambda'_{v_+}=\lambda_{v_+}+\sum_{v\in\circ}\mathsf h_{vv_+}\lambda_v,\ \ \lambda'_{v_-}=\lambda_{v_-}+\sum_{v\in\circ}(1-\mathsf h_{vv_+})\lambda_v,\ \ 
-U_\Gamma=U_S\,U_{O+e_*}\big|_{t_*=R_{\rm eff}}}
+\rbox{\begin{gathered}\Lambda'=\Lambda_{O+e_*}\big|_{t_*=R_{\rm eff}},\qquad U_\Gamma=U_S\,U_{O+e_*}\big|_{t_*=R_{\rm eff}},\\
+\lambda'_{v_+}=\lambda_{v_+}+\sum_{v\in\circ}\mathsf h_{vv_+}\lambda_v,\qquad \lambda'_{v_-}=\lambda_{v_-}+\sum_{v\in\circ}(1-\mathsf h_{vv_+})\lambda_v\end{gathered}}
 \end{equation}
 \end{corollary}
 \begin{proof}
@@ -189,11 +194,11 @@ U_\Gamma=\Big(\prod_{e\in S}t_e\Big)\det(\Lambda_S)_{\circ\circ}\cdot\Big(\prod_
 \node[vx] (i1) at (-0.35,0.3) {}; \node[vx] (i2) at (0.35,-0.25) {};
 \draw[ed] (p)--(i1)--(q); \draw[ed] (p)--(i2)--(q); \draw[ed] (i1)--(i2);
 \node[lab] at (0,-0.95) {$S$, interior $\circ$};
-\draw[ed] (p) to[bend left=75] node[lab,above]{$O$} (q);
+\draw[ed] (p) to[bend left=75] node[lab,above=1pt]{$O$} (q);
 \draw[ar,thick] (2.0,0)--(2.8,0);
 \node[vx,label=left:{\small$v_+$}] (p2) at (3.6,0) {}; \node[vx,label=right:{\small$v_-$}] (q2) at (5.6,0) {};
-\draw[ed] (p2)--node[lab,below]{$t_*=R_{\rm eff}(t_S)$}(q2);
-\draw[ed] (p2) to[bend left=60] node[lab,above]{$O$} (q2);
+\draw[ed] (p2)--node[lab,below=2pt]{$t_*=R_{\rm eff}(t_S)$}(q2);
+\draw[ed] (p2) to[bend left=60] node[lab,above=1pt]{$O$} (q2);
 \end{scope}
 \end{tikzpicture}
 \caption{Left: a star eliminated by the Schur complement \eqref{eq:loc-kron}. Right: a two-terminal subnetwork $S$ replaced by one edge of time $R_{\rm eff}$ (Corollary~\ref{cor:loc-twoterminal}).}

@@ -5,11 +5,14 @@
 \begin{equation}\label{eq:spacetime}
 X=\C^H\times\R^T,\qquad D:=H+T,\qquad (z^1,\dots,z^H;\,u^1,\dots,u^T)\in X,\qquad H,T\in\Z_{\ge0}.
 \end{equation}
-Directions $a=0,\dots,D-1$; weight $w_a=1$ on a holomorphic direction ($X^a=\bar z$), $w_a=\tfrac12$ on a real direction ($X^a=u$).
+Directions $a=0,\dots,D-1$, real directions first; weights $w_a$:
+\begin{equation*}
+a=\mu-1\ (\mu\le T):\ \ X^a=u^\mu,\ \ w_a=\tfrac12;\qquad a=T+i-1\ (i\le H):\ \ X^a=\bar z^{\,i},\ \ w_a=1 .
+\end{equation*}
 \end{axiom}
 
 \begin{axiom}[Graph, sources, insertions]\label{ax:graph}
-Oriented edges $e=(e(0),e(1))$, root $v_*$, grounded incidence matrix $B$:
+Oriented edges $e=(e(0),e(1))$, root $v_*$, grounded incidence matrix $B$ (Figure~\ref{fig:graphdata}):
 \begin{equation}\label{eq:graph}
 \begin{gathered}
 \Gamma=(V,I),\qquad N:=|I|,\qquad n:=N-|V|+1\ \ (\Gamma\ \text{connected}),\qquad
@@ -27,11 +30,11 @@ $\lambda_v$: holomorphic momentum injected at $v$; $\kappa_v$: topological momen
 \node[vx,label=above:{\small$\lambda_1$}] (b) at (1.6,0.9) {};
 \node[vx,label=below:{\small$\lambda_2$}] (c) at (1.6,-0.9) {};
 \node[rt,label=right:{\small$v_*$}] (d) at (3.2,0) {};
-\draw[oe] (a)--node[lab,above left]{$e_0$}(b); \draw[oe] (a)--node[lab,below left]{$e_1$}(c);
-\draw[oe] (b)--node[lab,right]{$e_2$}(c); \draw[oe] (b)--node[lab,above right]{$e_3$}(d); \draw[oe] (c)--node[lab,below right]{$e_4$}(d);
+\draw[oe] (a)--node[lab,above left,pos=.3]{$e_0$}(b); \draw[oe] (a)--node[lab,below left,pos=.3]{$e_1$}(c);
+\draw[oe] (b)--node[lab,right=1pt,pos=.3]{$e_2$}(c); \draw[oe] (b)--node[lab,above right,pos=.3]{$e_3$}(d); \draw[oe] (c)--node[lab,below right,pos=.3]{$e_4$}(d);
 \begin{scope}[xshift=5.2cm]
 \node[vx,label=below:{\small$e(0)$}] (p) at (0,0) {}; \node[vx,label=below:{\small$e(1)$}] (q) at (1.8,0) {};
-\draw[oe] (p)--node[lab,above]{$e,\ m_{e,1},\dots,m_{e,H}$}(q);
+\draw[oe] (p)--node[lab,above=2pt]{$e,\ m_{e,1},\dots,m_{e,H}$}(q);
 \end{scope}
 \end{tikzpicture}
 \caption{$K_4-e$ with orientation, root $v_*$ and sources $\lambda_v$; an oriented edge with its insertion numbers (Axiom~\ref{ax:graph}).}
@@ -47,10 +50,11 @@ $\Pf$ of an antisymmetric matrix $\mathsf Z$ of $2$-forms: row expansion $\Pf(\m
 \end{axiom}
 
 \begin{axiom}[Gaussian moments; Isserlis]\label{ax:isserlis}
-Centred Gaussian variables $\xi_1,\dots,\xi_{k}$ with values in a graded-commutative algebra, covariance $\langle\xi_r\xi_s\rangle=c_{rs}$:
+Centred Gaussian variables $\xi_1,\dots,\xi_{k}$, means $\bar\xi_r$ of $\bar\xi_r+\xi_r$, values in a graded-commutative algebra, covariance $\langle\xi_r\xi_s\rangle=c_{rs}$:
 \begin{equation}\label{eq:isserlis}
-\Big\langle\prod_{r=1}^{k}(\mu_r+\xi_r)\Big\rangle=\sum_{\pi}\pm\prod_{r\ \text{unpaired}}\mu_r\prod_{(r,s)\in\pi}c_{rs},\qquad k\ \text{even},\ \mu=0:\ \ \Big\langle\prod_r\xi_r\Big\rangle=\Pf(c).
+\Big\langle\prod_{r=1}^{k}(\bar\xi_r+\xi_r)\Big\rangle=\sum_{\mathcal Q}\pm\prod_{r\ \text{unpaired}}\bar\xi_r\prod_{(r,s)\in\mathcal Q}c_{rs},\qquad k\ \text{even},\ \mathfrak m=0:\ \ \Big\langle\prod_r\xi_r\Big\rangle=\Pf(c).
 \end{equation}
+$\mathcal Q$: partial pairings of $\{1,\dots,k\}$.
 \end{axiom}
 
 \begin{axiom}[Heat-kernel propagator; imported \cite{LLC,GKW,WangWilliams}]\label{ax:propagator}
@@ -59,5 +63,5 @@ $X^a_e=(BX^a)_e$; propagator of an edge, Gaussian measure normalized by $\int e^
 \mathsf P_e=t_e^{-\sum_aw_a}\exp\Big(-\sum_{\rm hol}\frac{z^a_e\bar z^a_e}{t_e}-\sum_{\rm real}\frac{(u^a_e)^2}{t_e}\Big)\bigwedge_{a=0}^{D-1}\Big(dX^a_e-\frac{X^a_e}{t_e}dt_e\Big),\qquad
 \text{theory factor}\ c_{H,T}\ \text{per loop}.
 \end{equation}
-Values: $c_{2,0}=-\tfrac{1}{8\pi^2}$ (4d $\mathcal N=1$ \cite{LLC}), $c_{3,0}=-\tfrac{1}{8\pi^3}$ (6d \cite{PaperII}), $c_{5,1}=-\tfrac{\mathrm i}{64\pi^{11/2}}$ (11d supergravity); \Repo{code/htk/CONVENTIONS.md} §3.
+Values: $c_{2,0}=-\tfrac{1}{8\pi^2}$ (4d $\mathcal N=1$ \cite{LLC}), $c_{3,0}=-\tfrac{1}{8\pi^3}$ (6d \cite{PaperII}), $c_{5,1}=-\tfrac{\mathrm i}{64\pi^{11/2}}$ (twisted 11d supergravity \cite{RaghavendranSaberiWilliams}, normalization S3 of \Repo{code/htk/CONVENTIONS.md}); \Repo{code/htk/CONVENTIONS.md} §3.
 \end{axiom}

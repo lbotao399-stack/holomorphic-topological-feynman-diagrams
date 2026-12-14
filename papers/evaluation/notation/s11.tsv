@@ -46,30 +46,34 @@ QME	QME	def:Q	quantum master equation
 \\mathbf A|\\mathbf B	$\mathbf A$, $\mathbf B$	calc:phy-anomaly	gauge multiplet
 \\varphi\^\\vee|\\varphi_\\circ	$\varphi$, $\varphi^\vee$, $\varphi_\circ$	calc:phy-anomaly	matter fields
 \\mathbb V	$\mathbb V$, $\mathbb V_\pm$	calc:phy-anomaly	representations
-\\mathfrak o_1	$\mathfrak o_1$	calc:phy-anomaly	one-loop obstruction coefficient
+\\eta_(?:[0-9jH])	$\eta_j$	calc:phy-anomaly	odd parameters of the gauge legs
+\\mathsf o_	$\mathsf o_1$, $\mathsf o_3$	calc:phy-anomaly	obstruction coefficients
 \\Delta_p	$\Delta_p$	calc:phy-anomaly	source determinant
 \\mathfrak S_	$\mathfrak S_{H+1}$	calc:phy-anomaly	symmetric group
 \\varkappa_H	$\varkappa_H$	calc:phy-anomaly	normalization
-\\mathfrak a_H	$\mathfrak a_H$	calc:phy-anomaly	one-loop supertrace
-\\mathfrak p_H	$\mathfrak p_H$	calc:phy-anomaly	physical anomaly polynomial
+\\mathsf S_	$\mathsf S_H$	calc:phy-anomaly	one-loop supertrace
+\\mathsf I_H	$\mathsf I_H$	calc:phy-anomaly	physical anomaly polynomial
 \\boldsymbol\\psi|\\boldsymbol\\phi	$\mathbf c$, $\mathbf B$, $\boldsymbol\phi$, $\boldsymbol\psi$	ax:phy-3d	3d twisted fields
 \\mathsf P\^\{\\rm GKW\}|\\Omega\^\{\\rm GKW\}	$\mathsf P^{\rm GKW}$, $\Omega^{\rm GKW}_\Gamma$	ax:phy-3d	propagator and form of \cite{GKW}
 \\widehat Q	$\widehat Q_n$	calc:phy-assembly	unnormalized Wick sum
-\\mathfrak q_1|\\mathfrak q_3	$\mathfrak q_1$, $\mathfrak q_3$	calc:phy-hcs	one- and three-loop insertions
-\\mathfrak u_	$\mathfrak u_i$	calc:phy-hcs	coordinates of $p_3$
+\\mathsf V_	$\mathsf V_1$, $\mathsf V_3$	calc:phy-hcs	one- and three-loop insertions
+\\mathsf M_	$\mathsf M_i$	calc:phy-hcs	coordinates of $p_3$
 \\mathsf m_	$\mathsf m_{ij}$	calc:phy-hcs	matrix units
-\\mathsf t_k|\\mathsf t\^k	$\mathsf t_k$, $\mathsf t^k$	calc:phy-wilson	dual bases of $\mathfrak g$
+\\mathsf t\^k	$\mathsf t^k$	calc:phy-wilson	dual basis of $\mathfrak g$
 \\mathsf x(?![A-Za-z])	$\mathsf x$	calc:phy-wilson	relative position
-\\mathfrak c(?![A-Za-z])	$\mathfrak c$, $\mathfrak c^{\,2}$, $\mathfrak c^{\,2}_{\rm op}$	calc:phy-wilson	exchange operators
+\\mathsf C(?![A-Za-z])	$\mathsf C$, $\mathsf C^{\,2}$, $\mathsf C^{\,2}_{\rm op}$	calc:phy-wilson	exchange operators
 \\mathscr R	$\mathscr R$	calc:phy-wilson	crossing operator
 \\mathsf c_\{\\rm fan\}|\\mathsf c_\{\\rm tad\}	$\mathsf c_{\rm fan}$, $\mathsf c_{\rm tad}$	calc:phy-tadpole	four-loop weights
 \\mathsf c\^\{\\rm 6d\}	$\mathsf c^{\rm 6d}_\Gamma$	calc:phy-6d	6d two-loop weights
 \\mathscr X	$\mathscr X$	calc:phy-6d	test functionals
 \\boldsymbol\\xi	$\boldsymbol\xi$, $\mathbf a$	calc:phy-n2	4d $\mathcal N=2$ letters
 (?<![A-Za-z\\])b_0	$b_0$	calc:phy-n2	one-loop $\beta$-function coefficient
-\\mathfrak t(?![A-Za-z])	$\mathfrak t$	calc:phy-n2	lift of $\mathrm{tr}(\boldsymbol\xi\mathbf a)$
+\\mathsf E(?![A-Za-z])	$\mathsf E$	calc:phy-n2	lift of $\mathrm{tr}(\boldsymbol\xi\mathbf a)$
 \\mathcal O_J	$\mathcal O_J$	calc:phy-n2	lowest lift
-\\mathfrak x	$\mathfrak x$	calc:phy-disagree	index fugacity
+\\mathsf y(?![A-Za-z])	$\mathsf y$	calc:phy-disagree	index fugacity
 \\omega_\{\\rm bitri\}	$\omega_{\rm bitri}$	calc:phy-disagree	bitriangle form
 \\mathscr E_\\infty	$\mathscr E_\infty$	calc:phy-disagree	limit page
-\\mathfrak v	$\mathfrak v$	calc:phy-disagree	circle variable of \cite{OhZhou}
+\\mathrm v(?![A-Za-z])	$\mathrm v$	calc:phy-disagree	circle variable of \cite{OhZhou}
+\(D-1\)\\Gamma	$(D-1)\Gamma$	cor:phy-matroid	edges of $\Gamma$ taken $D-1$ times
+\\int_\{\\rm B\}	$\int_{\rm B}$	lem:phy-parity	Berezin integral over $d\bar z^i$, $dx^\mu$
+\\mathcal L(?![A-Za-z])	$\mathcal L$	lem:phy-parity	Lagrangian density

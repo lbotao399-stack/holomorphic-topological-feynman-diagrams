@@ -1,5 +1,5 @@
 \section{Degree, scaling and admissible graphs}\label{sec:counting}
-\storyline{Which graphs can give a nonzero kernel?}{\eqref{eq:count}, \eqref{eq:local}, \eqref{eq:smallgraphs}}
+\storyline{Which graphs are admissible?}{\eqref{eq:count}, \eqref{eq:smallgraphs}}
 
 \begin{proposition}[Basic form]\label{prop:basic}
 \begin{align}
@@ -34,7 +34,7 @@
 \origin{degree of $\Uhol\,\Tzero\wedge\Jl$; the word factor $\Wm$ is a function.}
 
 \begin{proposition}[Local count]\label{prop:local}
-$h(S)=|I_S|-|V_S|+1$ for connected $S$; $F\subset I$ with cycle rank $h(F)$ and $\#\mathrm{comp}(F)$ components:
+$F\subset I$, $V_F$: endpoints of $F$, $\#\mathrm{comp}(F)$: components of $(V_F,F)$, $h(F)=|F|-|V_F|+\#\mathrm{comp}(F)$; $S$ induced, connected: $h(S):=h(I_S)$:
 \begin{equation}\label{eq:local}
 \begin{gathered}
 (D-1)|I_S|\le D|V_S|-D-1\iff D\,h(S)\le|I_S|-1,\\
@@ -63,10 +63,10 @@ $\Theta_{abc}$: two vertices joined by internally disjoint chains of $a,b,c$ edg
 \begin{equation*}
 (D-1)(N-1)-\big(D(|V|-1)-D-1\big)=(D-1)N-D|V|+D+1+1=1>0 .
 \end{equation*}
-\step{2}{$n=1$} Cycle of length $L$: \eqref{eq:local} $D\le L-1$; $L\le|V|=D+1$; hence $L=|V|$, $\Gamma=C_{D+1}$.
-\step{3}{$n=2$} Minimum degree $2$: subdivision of a theta, a figure eight or a dumbbell with cycles $L_1,L_2$ and bridge path $p\ge0$:
+\step{2}{$n=1$} Cycle $C_k\subset\Gamma$: \eqref{eq:local} $D\le k-1$; $k\le|V|=D+1$; hence $k=|V|$, $\Gamma=C_{D+1}$.
+\step{3}{$n=2$} Minimum degree $2$: subdivision of a theta, a figure eight or a dumbbell with cycles $C_{k_1},C_{k_2}$ and bridge path $p\ge0$:
 \begin{equation*}
-L_1,L_2\ge D+1\ \Rightarrow\ N=L_1+L_2+p\ge2D+2>2D+1;\qquad \Theta_{abc}:\ a+b,\,a+c,\,b+c\ge D+1\iff c\le D .
+k_1,k_2\ge D+1\ \Rightarrow\ N=k_1+k_2+p\ge2D+2>2D+1;\qquad \Theta_{abc}:\ a+b,\,a+c,\,b+c\ge D+1\iff c\le D .
 \end{equation*}
 Induced subgraphs of $\Theta_{abc}$ with $h(S)=0$ satisfy \eqref{eq:local} trivially. \qedhere
 \end{proof}
@@ -77,7 +77,7 @@ Induced subgraphs of $\Theta_{abc}$ with $h(S)=0$ satisfy \eqref{eq:local} trivi
 \foreach \i in {0,...,3}{\node[vx] (c\i) at ({90*\i+45}:0.7) {};}
 \draw[ed] (c0)--(c1)--(c2)--(c3)--(c0);
 \node[font=\small] at (0,-1.15) {$C_4\in\mathcal G(1)$, $D=3$};
-\begin{scope}[xshift=3.1cm]
+\begin{scope}[xshift=3.5cm]
 \node[vx] (l) at (-0.9,0) {}; \node[vx] (r) at (0.9,0) {};
 \node[vx] (u) at (0,0.6) {}; \node[vx] (d) at (0,-0.6) {};
 \draw[ed] (l)--(r); \draw[ed] (l)--(u)--(r); \draw[ed] (l)--(d)--(r);
@@ -86,10 +86,10 @@ Induced subgraphs of $\Theta_{abc}$ with $h(S)=0$ satisfy \eqref{eq:local} trivi
 \begin{scope}[xshift=6.6cm]
 \node[vx] (l) at (-1.0,0) {}; \node[vx] (r) at (1.0,0) {};
 \node[vx] (u1) at (-0.45,0.6) {}; \node[vx] (u2) at (0.45,0.6) {};
-\node[vx] (d1) at (-0.3,-0.6) {}; \node[vx] (d2) at (0.3,-0.6) {};
+\node[vx] (d) at (0,-0.6) {};
 \node[vx] (m) at (0,0) {};
-\draw[ed] (l)--(u1)--(u2)--(r); \draw[ed] (l)--(d1)--(d2)--(r); \draw[ed] (l)--(m)--(r);
-\node[font=\small] at (0,-1.15) {$\Theta_{233}$, $D=3$};
+\draw[ed] (l)--(u1)--(u2)--(r); \draw[ed] (l)--(d)--(r); \draw[ed] (l)--(m)--(r);
+\node[font=\small] at (0,-1.15) {$\Theta_{223}$, $D=3$};
 \end{scope}
 \begin{scope}[xshift=10.2cm]
 \node[vx] (l) at (-1.0,0) {}; \node[vx] (r) at (1.0,0) {};

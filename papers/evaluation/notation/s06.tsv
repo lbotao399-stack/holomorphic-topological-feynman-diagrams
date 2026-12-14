@@ -15,7 +15,7 @@ C_\{\\mathcal T\}	$C_{\mathcal T}$	cor:loc-area	fundamental cycles of $\mathcal 
 y\^\{\\mathcal T	$y^{\mathcal T}$	cor:loc-area	tree flow of $\lambda$
 f_0(?![0-9])	$f_0$	cor:loc-area	reference edge of the cofactor
 g_\{uv\}|g_\{vu|g_v(?![A-Za-z])	$g_{uv}$, $g_v$	prop:loc-kron	conductances
-g\^\{\\rm red\}|g\^\{\\rm final\}	$g^{\rm red}$, $g^{\rm final}$	prop:loc-kron	reduced conductances
+g\^\{\\rm red\}|g\^\{\(	$g^{\rm red}$, $g^{(j)}$	prop:loc-kron	conductances after an elimination step, after step $j$
 y\^\{\\rm old\}	$y^{\rm old}$	prop:loc-kron	current of the pre-existing parallel edge
 I_q\(	$I_q(G;\alpha)$	def:period	scalar period
 \\hat S	$\hat S$, $U_{\hat S}$	def:loc-contracted	$S$ plus the edge $e_*$
@@ -24,3 +24,5 @@ e_\*	$e_*$	def:loc-contracted	added terminal edge
 R_\{\\rm eff\}	$R_{\rm eff}$	def:loc-contracted	effective resistance
 (?<![A-Za-z\\])O(?![A-Za-z])	$O$	cor:loc-twoterminal	edges outside $S$
 q_S|q_\*	$q_S$, $q_*$	prop:dressed	dressed-edge pole orders
+\\mathbf b_e|\\mathbf b_f	$\mathbf b_e$	lem:loc-derivative	row $e$ of $B$
+\\Gamma\^\{\(	$\Gamma^{(j)}$	prop:loc-kron	network after $j$ elimination steps
