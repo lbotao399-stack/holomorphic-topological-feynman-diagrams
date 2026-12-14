@@ -5957,6 +5957,19 @@ def verify_chain_radial():
             for e in (".md",".py",".json")]
 
 
+def verify_sphere6():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    v="2026-12-14-sphere"
+    s,r=read(b/"sphere.json"),read(REV/(v+".json"))
+    require(s["beta_checks"]==1462 and s["triangle_factors"]==["4"]*13
+            and r["angular_factor"]==4 and r["cases"]==201
+            and sum(n for k,p,n in s["profiles"])==sum(r["counts"].values())==1293
+            and max(k for k,p,n in s["profiles"])==47
+            and max(p for k,p,n in s["profiles"])==24
+            and s["common_series"]==r["total"]==208851173376,"Stereographic gauge and triangle normalization")
+    return [p/(n+e) for p,n in ((b,"sphere"),(REV,v)) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6229,6 +6242,7 @@ def assessment():
     evidence += verify_cartan_ball()
     evidence += verify_finite_wilson()
     evidence += verify_chain_radial()
+    evidence += verify_sphere6()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(47,128), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

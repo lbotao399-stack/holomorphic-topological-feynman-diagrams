@@ -1,5 +1,9 @@
 # Common positive hypergeometric functions for all three sixth-order powers
 
+The [stereographic formula](sphere.md) replaces all radial indices
+by a finite insertion. Its eighteen outer sums have a second
+expansion using at most 47 unrestricted indices.
+
 Use the [shifted trivalent formula](shift.md#formula), including its
 finite column $F$ and all 1,293 rows. This note gives a finite
 special-function expression for the entire column $(c_2,c_4,c_6)$.
