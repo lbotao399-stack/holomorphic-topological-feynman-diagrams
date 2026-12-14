@@ -18,7 +18,7 @@ I = tuple(range(14))
 unit = tuple(range(6))
 
 
-def evaluate(graph, word, priority=None):
+def evaluate(graph, word, priority=None, point=None):
     paths = G[graph]["chains"]
     index = [[j for j in range(len(p) - 1)] for p in paths]
     edges = [a for p in paths for a in zip(p, p[1:])]
@@ -99,6 +99,15 @@ def evaluate(graph, word, priority=None):
         d = poly.to_dict()
         W = lambda e: sum(x * y for x, y in zip(e, weights))
         a = min(map(W, d))
+        if point is not None:
+            assert len(point) == 15 and min(point) > 0
+            terms = Counter()
+            for k, v in d.items():
+                if W(k) == a:
+                    terms[(0,) * 15 + k[15:]] += v * prod(
+                        x ** int(r) for x, r in zip(point, k)
+                    )
+            return a, ctx.from_dict(dict(terms))
         return a, ctx.from_dict({k: v for k, v in d.items() if W(k) == a})
 
     weights = [
@@ -170,10 +179,11 @@ def evaluate(graph, word, priority=None):
         assert priority is not None or graph != 176
         return out
     assert deg == floor
+    T = t if point is None else point
     P = (
         P
-        * prod(t[i] ** (len(s) - 1) for i, s in enumerate(groups) if len(s) > 1)
-        / (8 * u**6 * t[14])
+        * prod(T[i] ** (len(s) - 1) for i, s in enumerate(groups) if len(s) > 1)
+        / (8 * u**6 * T[14])
     )
     pol = Counter()
     for E, w in P.to_dict().items():

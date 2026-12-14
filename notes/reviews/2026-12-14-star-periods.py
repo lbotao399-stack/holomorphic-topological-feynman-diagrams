@@ -14,7 +14,8 @@ r = [0, -1, 1]
 
 
 def apart(N, E):
-    E = list(E)
+    N *= prod(z ** (-e) for z, e in zip(p, E) if e < 0)
+    E = [max(e, 0) for e in E]
     for i, v in enumerate(r):
         D = prod(z**k for j, (z, k) in enumerate(zip(p, E)) if j != i)
         while E[i]:
@@ -71,7 +72,7 @@ def primitive(m, i, k):
 @cache
 def J(a, b, c):
     m = a + b + c - 26
-    assert c >= 6 and min(a, b) >= 0 and m + 12 > 0
+    assert m + 12 > 0 and max(a, b) < 14
     result = [Q(0)] * 4
     outer = defaultdict(Q)
     for i in range(7):
@@ -93,7 +94,7 @@ def J(a, b, c):
     for (kind, u, A, B), v in outer.items():
         if not v:
             continue
-        assert u >= 0 and A >= 0 and B >= 0
+        assert u >= 0
         for i, k, t in apart(x**u, (0, A, B)):
             for j, w in enumerate(primitive(kind, i, k)):
                 result[j] += v * w * t

@@ -6932,6 +6932,37 @@ def verify_flux_growth():
     return [p/(a+e) for p,a in ((b,"growth"),(REV,n)) for e in (".md",".py",".json")]+[REV/"2026-12-14-one-hit.md"]
 
 
+def verify_paired_faces():
+    b=ROOT/"explore/five-d-cs-costello/order-six/paired-extra"
+    def check_file(name):
+        return read(REV/("2026-12-14-"+name+".json"))
+    x=read(b/"extreme.json")
+    e=read(b/"edge_layer.json")
+    y=e["by_S5"]
+    count=sum(x[s]["distinct"] for s in ("(6, 7, 14)","(9, 10, 13)","both_15"))
+    require(count==36985 and len(x["moments"])==check_file("extreme")["moments"]==460
+            and y["14"]+y["15"]==928 and e["moments"]==94 and len(check_file("edge-layer")["rows"])==6,
+            "core 28 disjoint boundaries")
+    i=read(b/"integer_wheel.json")
+    j=check_file("integer-wheel")
+    require(len(i["terms"])==190 and len(i["wheels"])==114 and i["coefficients"][:2]==j["combined"]
+            and j["ordered"]==276672,"integer wheel integration")
+    p=read(b/"prism.json")
+    q=check_file("prism-wheel")
+    z=read(b/"prism_lower.json")
+    c=read(b/"prism_bound.json")
+    require(p["value"]==q["value"] and q["paths"]==3260544 and p["distinct"]==q["wheels"]==492
+            and z["accepted"]==len(z["terms"])==167 and len(z["remaining"])==41 and z["total"]==208
+            and z["wheels"]=={"3":283,"4":18559} and c[1][0]>0 and c[2][1]<0,"prism and complete face signs")
+    require(count+y["14"]+y["15"]+len(read(b/"mixed_wheel.json")["terms"])+len(i["terms"])+z["accepted"]==38336,
+            "distinct integrated monomials across the four cores")
+    return ([b.parent/"README.md",b/"extreme.cpp",b/"prism_bound.cpp"]
+            +[b/(n+e) for n in ("extreme","edge_layer","integer_wheel","prism","prism_lower","prism_bound")
+              for e in (".md",".json",".py")]
+            +[REV/("2026-12-14-"+n+e) for n in ("extreme","integer-wheel","edge-layer","prism-wheel")
+              for e in (".md",".json",".py")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7268,6 +7299,7 @@ def assessment():
     evidence += verify_positive_fifteen()
     evidence += verify_twelve_triangle()
     evidence += verify_flux_growth()
+    evidence += verify_paired_faces()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(3071,8192), "B6": Fraction(1535,2048), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

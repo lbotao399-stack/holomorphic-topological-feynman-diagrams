@@ -45,7 +45,25 @@ The [core 28 face](paired-extra/stars.md) integrates fifteen
 collected monomials of the physical determinant, including
 both lower rank weights. The [signed face](../../../notes/reviews/2026-12-14-stars.md)
 and all [length integrals](../../../notes/reviews/2026-12-14-star-periods.md)
-have independent checks. The remainder of graph 176 stays open.
+have independent checks. The [three maximum faces](paired-extra/extreme.md)
+of the star powers include that face and **36,970 additional**
+monomials. Their exact contribution lies in the rational span
+of one and $\pi^2$. The [next joint power](paired-extra/edge_layer.md)
+adds 928 terms, bringing the distinct total to 37,913.
+The remaining terms of the core stay open.
+
+The [mixed wheel](paired-extra/mixed_wheel.md) evaluates 66 selected
+monomials on core 32 in all three open rank channels. The
+[integer wheel](paired-extra/integer_wheel.md) evaluates all 190
+monomials on a face of core 41. The [prism](paired-extra/prism.md)
+reduces a sixth-power face of core 59 to 492 distinct wheels.
+The [three-power calculation](paired-extra/prism_lower.md) includes
+these six terms among 167. [Signed bounds](paired-extra/prism_bound.md)
+cover all 208 terms on this face. Across cores 28, 32, 41 and 59
+the exact count is 37,913 + 66 + 190 + 167 = **38,336** distinct
+integrated monomials.
+The evaluations use the undeformed integrals and specify the
+terms to remove from the complete series if used separately.
 
 ## Reduction with one soft external leg
 
