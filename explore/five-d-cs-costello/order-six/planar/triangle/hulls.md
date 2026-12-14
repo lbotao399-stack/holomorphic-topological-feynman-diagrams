@@ -151,7 +151,8 @@ Indeed substitute $34/25+5/3$ and $\pi<355/113$ in the
 [chamber identity](chambers.md#order-six). The remaining signed
 sum $R_{\ge5}$ omits the five-leaf stars and includes all other
 supports of size at least five. Its upper bound $109/50$ would
-suffice for strict negativity. That bound remains open.
+suffice for strict negativity. The [two-center estimate](two_centers.md) handles another 210
+trees, leaving the sufficient condition $36/25$ for the reduced sum.
 
 Reproduce the [receipt](hulls.json) with the dependencies used
 for the [path calculation](paths.md).

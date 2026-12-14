@@ -4484,6 +4484,20 @@ def verify_contact_length():
             (REV,(p+"handle-jets",p+"contact-rank"))) for n in names for e in (".md",".py",".json")]
 
 
+def verify_two_center_packing():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"two_centers.json")
+    require(x["layouts"]==[9762,6327] and x["assignments"]==[384980,261390]
+            and x["maxima"]==[20422,21950] and x["orbits"]==55239 and x["gap"]==0
+            and Fraction(x["weighted_mean_square_sum"])==Fraction(4373880991,450000)
+            and x["series_ceilings_1e9"]==[10185719,16405249]
+            and Fraction(x["joint_signed_upper"])==Fraction(37,50) and
+            Fraction(x["remaining_threshold"])==Fraction(22326960107,15445382400)>Fraction(36,25),
+            "All 210 two-center trees")
+    return [b/("two_centers"+e) for e in (".md",".py",".cpp",".json",".txt")]+[
+        REV/"2026-12-13-two-centers.py"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4668,6 +4682,7 @@ def assessment():
     evidence += verify_planhulls()
     evidence += verify_vel_edge()
     evidence += verify_contact_length()
+    evidence += verify_two_center_packing()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
