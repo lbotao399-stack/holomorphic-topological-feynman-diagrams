@@ -3392,6 +3392,20 @@ def verify_orbit_ranks():
             for e in (".md",".py",".json")]
 
 
+def verify_network_all():
+    x=read(REV/"2026-12-13-networks-full.json")
+    s=read(ROOT/"explore/circuit-general/six-loop-three-dimensions/general/networks/marked.json")
+    require(x["prior"]==9 and x["new"]==428 and len(s["cases"])==x["total"]==437 and
+            s["supported"]==x["supported"]==158584 and x["channel_entries"]==3933 and
+            x["polynomial_entries"]==207903624==437*3*158584 and
+            x["full_sha256"]=="e3cb3f289e023fe1cf597c5ea4f05638705d0cc4def06e3dd4d75a6664a69415",
+            "Full second marked-network interpolation")
+    p,=[r for r in x["bounds"] if (r["added_loops"],r["order"])==(1,1)]
+    require(p["all_grid"]==1006590 and sum(t["expressions"] for t in p["by_length"])==7867,
+            "Simultaneous integral source bound")
+    return [REV/("2026-12-13-networks-full"+e) for e in (".md",".py",".cpp",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3518,6 +3532,7 @@ def assessment():
     evidence += verify_five_mark_integrals()
     evidence += verify_core_tripod()
     evidence += verify_orbit_ranks()
+    evidence += verify_network_all()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(7,16),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

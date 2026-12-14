@@ -290,6 +290,15 @@ at $3(n+r)+2m+1$ distinct nonzero rational values avoiding the finitely
 many triple roots recovers the first-component value. This proves the
 theorem, including the general-position condition.
 
+## Common integral witnesses
+
+The [complete independent replay](../../../../../notes/reviews/2026-12-13-networks-full.md)
+checks all 437 polynomial matrices. It also gives one common triple
+of general-position integer assignments at each fixed added loop
+number and finite insertion bound. For example, one triple with
+free entries in the range 1 through 1,006,590 works for all 7,867
+ordered expressions at seven loops through first order.
+
 ## Exact examples and replay
 
 A binary tree with an ordered pair at every internal node needs no
