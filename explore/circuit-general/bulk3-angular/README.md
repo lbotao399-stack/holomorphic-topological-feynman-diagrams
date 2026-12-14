@@ -33,6 +33,17 @@ routes remain 127 bare and 139 first-current gaps, distributed as
 23 and 32 on V8_2, 17 and 17 on V8_3, and 87 and 90 on V8_4. These
 counts describe the three target tests, without excluding other routes.
 
+## Four shares on all 410 graphs
+
+The [exact share spaces](share_space.md) give the minimum number
+of independent marginal functions before the final length integration.
+The dimensions sum to 48,752, with maximum 555. Each of the 410
+[integer inverse matrices](share_complete.json) recovers the four
+shares times their chain lengths from original currents. The
+[full minor proof](share_exact.md) settles the last 91 upper bounds.
+These dimensions apply independently of how many final period
+expansions have been evaluated.
+
 ## Physical values and residual graphs
 
 **All 180 angular bare values are now evaluated.** The [first-family table](path_bare.md) adds 117 results. The [other two families and combined ordering](more_bare.md) add 51 and prove separation of all 172 nonzero absolute values. Together with the earlier eight signed zeros this completes the bare part of the displayed list. The historical tables now have 283 of 410 bare entries and 93 of 410 first-current tensors at this stage. The [common slot proof](../../../notes/reviews/2026-12-13-more-bare.support.md) treats the sharp span in every nonsingular rational frame.

@@ -2860,6 +2860,50 @@ def verify_second_paper():
             + [REV/("2026-12-13-paper2-derivatives"+e) for e in (".md",".py",".json")])
 
 
+def verify_share_ranks():
+    base = ROOT/"explore/circuit-general/bulk3-angular"
+    def audit(n):
+        return read(REV/("2026-12-13-"+n+".json"))
+    a,b,c = (read(base/("share_"+n+".json")) for n in ("rank","exact","complete"))
+    g = audit("share-ranks")
+    ranks = a["lower"]
+    require(a["prime"]==1000003 and g["modular"]["prime"]==65521 and
+            a["determinants"]==17358931 and g["modular"]["evaluations"]==17244775 and
+            g["rational"]["evaluations"]==1230 and len(ranks)==410 and
+            ranks==c["ranks"]==g["modular"]["computed"] and
+            sum(ranks)==c["total"]==48752 and max(ranks)==555, "Full share lower bounds")
+    upper = audit("share-faces")["upper"]
+    labels = ["faces"]*410
+    def refine(i, value, kind):
+        require(labels[i]=="faces" and value<=upper[i], "Overlapping share bounds")
+        upper[i],labels[i] = value,kind
+    for i,n in enumerate(audit("current-cuts")["ranks"]):
+        refine(i,n,"cut")
+    square = audit("current-squares")
+    for x in square["lower"]:
+        refine(x["index"],square["upper"]["after_identity"],"square")
+    for x in audit("current-triangles")["cases"]:
+        refine(x["index"],x["expected"],"triangle")
+    for x in audit("current-stars")["cases"]:
+        refine(x["index"],x["rank"],"star")
+    require(sum(upper)==49305 and len(b)==91, "Preliminary upper ranks")
+    for x in b:
+        refine(x["index"],x["rank"],"minor")
+    require(upper==ranks and labels==c["methods"] and
+            sum(x["terms"] for x in b)==221477605 and sum(x["groups"] for x in b)==30061612
+            and max(x["maximum_mass"] for x in b)==8276 and
+            audit("share-exact")["graph"]["rank"]==ranks[116]==65, "All share upper bounds")
+    require(len(c["readers"])==410 and
+            [sum(r["determinant"]==s for r in c["readers"]) for s in (-1,1)]==[204,206],
+            "Four-share inverse minors")
+    return ([base/("share_"+n+e) for n in ("exact","space","rank","complete")
+             for e in (".py",".json")] + [base/f for f in
+             ("share_rank.cpp","share_space.md","share_exact.md","share_trees.json")]
+            + [REV/("2026-12-13-"+s+e) for s in ("share-ranks","share-exact","share-faces",
+               "current-cuts","current-triangles","current-stars") for e in (".py",".json",".md")]
+            + [REV/"2026-12-13-share-ranks.cpp"])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2959,7 +3003,8 @@ def assessment():
     evidence += verify_special_fourth()
     evidence += verify_ordered_sign()
     evidence += verify_second_paper()
-    increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
+    evidence += verify_share_ranks()
+    increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,2)}
     for row, increment in increments.items():
