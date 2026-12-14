@@ -3363,6 +3363,18 @@ def verify_five_mark_integrals():
             for e in (".md",".py",".json")]
 
 
+def verify_core_tripod():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y=read(b/"tripod.json"),read(REV/"2026-12-13-tripod.json")
+    require(x["stars"]==y["stars"]==140 and x["residual_tests"]==1120 and
+            len(x["cores"])==14 and x["tables"]==y["tables"]==15 and
+            x["nodes"]*15==y["moments"]==26130 and
+            all(x[k]==y[k] for k in ("star_sha256","moment_sha256","rule_sha256","control_minor"))
+            and Fraction(x["control_minor"])<0,"Tripod moments and their reverse evaluation")
+    return [a/(n+e) for a,n in ((b,"tripod"),(REV,"2026-12-13-tripod"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3487,6 +3499,7 @@ def assessment():
     evidence += verify_core_and_sweep()
     evidence += verify_degree_three_level()
     evidence += verify_five_mark_integrals()
+    evidence += verify_core_tripod()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(7,16),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

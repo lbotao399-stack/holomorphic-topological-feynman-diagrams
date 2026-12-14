@@ -359,5 +359,8 @@ integrals leave ten scalar integrals on four cubic cores. The
 [independent verification](../../../../notes/reviews/2026-12-13-cartan-fractions5.md)
 includes the 44 singular corners. Combining the two loop orders
 leaves 43 integrals on 18 domains, of which seven integrals suffice
-for the sixth power of the matrix size. The integrated coefficients
-remain open.
+for the sixth power of the matrix size. The [incident length formula](tripod.md)
+integrates three further variables for all 33 six-loop densities. A
+[second computation](../../../../notes/reviews/2026-12-13-tripod.md)
+checks all 140 vertex deletions and the 26,130 moments in the controls.
+The integrated coefficients remain open.
