@@ -259,3 +259,129 @@ proof: all orders, every $(H,T)$, QME as input: Theorem~\ref{thm:Qall}; rows bel
 \end{equation}
 \end{calculation}
 \origin{record and replays: \Repo{subject/foundations/extract_structure.md} (B1--B4).}
+
+\begin{theorem}[Internal sources]\label{thm:A8int}
+$T=1$, $H\ge1$, $D=H+1$; $\Gamma$ connected, $n$ loops; $S\subset I$, $\ell=\ell(S)<n$, $R=I\setminus S$:
+\begin{gather*}
+\nu\in\R^V\ S\text{-internal}\ :\Longleftrightarrow\ \operatorname{supp}\nu\subset V(S),\quad \textstyle\sum_{v\in V(S_j)}\nu_v=0\ \ (S_j\ \text{components of }S);\\
+\text{two of }(\kappa,\lambda^1,\dots,\lambda^H)\ S\text{-internal}\ \ (\kappa=0\ \text{included}):
+\end{gather*}
+\begin{equation}\label{eq:A8int}
+\rbox{D\,\ell(S)\ge|S|-1\ \Longrightarrow\ \Omega^\kappa_\Gamma\equiv0\quad\text{on }\R^I_{>0}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$\deg_S$, $\mathrm{vol}_S$, $E=E_S+E_R$: as in Lemma~\ref{lem:V}; $W=U^{-H}G\wedge\prod_{i,r}\psi^i_r$, $\Omega^\kappa_\Gamma=e^{-P}U^{-\frac12}W$.
+\step{1}{Adapted basis} Lemma~\ref{lem:V}, step 1: $C'=gC$, $g\in GL_n(\mathbb Z)$, $C'_{re}=0$ $(r\le\ell,\ e\in R)$; $Z_r=\mathrm i\bar\psi_r+\delta\psi_r$ odd:
+\begin{gather*}
+\textstyle\prod_rZ'_r=\det g\prod_rZ_r\ \Rightarrow\ G'=\det g\,G,\qquad U'=(\det g)^2U,\qquad \bigwedge_r\psi'^i_r=\det g\bigwedge_r\psi^i_r,\\
+W'=(\det g)^{1-H}\,W .
+\end{gather*}
+\step{2}{Wick} $\xi\sim N(0,M'^{-1})$, $c^2=-\frac12$, $E\big[c^2(dM'\xi)_r\wedge(dM'\xi)_s\big]=A'_{rs}$ (Lemma~\ref{lem:column}, step 1):
+\begin{equation*}
+\Xi:=G'\wedge\textstyle\prod_{i,r}\psi'^i_r=E_\xi[F],\qquad F=\bigwedge_r\big(\mathrm i\bar\psi'_r+c\,(dM'\xi)_r\big)\wedge\prod_{i,r}\psi'^i_r .
+\end{equation*}
+\step{3}{Rows in $S$} $r\le\ell$: $\bar\psi'_r,\ (dM'\xi)_r,\ \psi'^i_r\in\langle dt_e:e\in S\rangle$ $\Rightarrow$ $\deg_SF\ge(H+1)\ell=D\ell$.
+\step{4}{Rows off $S$}
+\begin{gather*}
+o=\{\ell+1,\dots,n\},\qquad c_e=(C'_{re})_{r\in o},\qquad d_RX=\textstyle\sum_{e\in R}c_ec_e^{\mathsf T}dt_e,\qquad (C'^{\mathsf T}\xi)_e=c_e\cdot\xi_o\ \ (e\in R),\\
+\big[(dM'\xi)_r\big]_R=(d_RX\,\xi_o)_r;\qquad \nu\ S\text{-internal}:\ (B/S)^{\mathsf T}y_R=0\ \Rightarrow\ y_R\in Z(\Gamma/S)=\operatorname{row}C'_{oR},\\
+y_R=C'^{\mathsf T}_{oR}a,\qquad \big[\psi'_r(\nu)\big]_R=(d_RX\,a)_r;\qquad \kappa\ S\text{-internal}:\ \big[\mathrm i\bar\psi'_r+c\,(dM'\xi)_r\big]_R=\big(d_RX(\mathrm ia^0+c\,\xi_o)\big)_r .
+\end{gather*}
+\step{5}{Reciprocity} Two $S$-internal families $a,b$; $n-\ell\ge1$:
+\begin{equation*}
+\textstyle\sum_rb_r(d_RXa)_r=\sum_{e\in R}(b\cdot c_e)(c_e\cdot a)\,dt_e=\sum_ra_r(d_RXb)_r\ \Rightarrow\ \bigwedge_{r\in o}(d_RXa)_r\wedge\bigwedge_{r\in o}(d_RXb)_r=0 .
+\end{equation*}
+\step{6}{Degree} $[F]_{\deg_S=D\ell}=\bigwedge_{r\le\ell}[\,\cdot\,]_S\wedge\bigwedge_{r\in o}[\,\cdot\,]_R=0$ (step 5), every $\xi$, $c$:
+\begin{equation*}
+\deg_S\Xi\ge D\ell+1\ge|S|\ \Rightarrow\ \Xi=\mathrm{vol}_S\wedge\beta,\quad \beta\in\Lambda\langle dt_R\rangle .
+\end{equation*}
+\step{7}{Basic} $\iota_EA'=0$, $\iota_E\psi'^i_r=\iota_E\bar\psi'_r=0$ (KVL) $\Rightarrow$ $\iota_E\Xi=0$ $\Rightarrow$ $\beta=0$ (Lemma~\ref{lem:V}, step 5):
+\begin{equation*}
+W'=U'^{-H}\,\Xi=0\ \Rightarrow\ W=0\ \Rightarrow\ \Omega^\kappa_\Gamma=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{[drv] steps 1, 3--6; [lit] steps 2, 7; [chk] s1--s7, $833/833$ cases, controls n1--n6: \Repo{subject/foundations/dipole/check_A8.py}, \Repo{subject/foundations/dipole/A8.md}.}
+
+\begin{corollary}[Dipoles in tight subgraphs]\label{cor:A8int}
+$T=1$, $\Gamma$ bridgeless, $S\subsetneq I$, $p,q\in V_S$:
+\begin{gather*}
+\text{(a)}\ \ D=2,\ \kappa=0,\ |I_S|=2|V_S|-3\ \Longrightarrow\ \Omega_\Gamma[e_p-e_q]\equiv0;\\
+\text{(b)}\ \ H\ge1,\ \kappa=0,\ S\ \text{connected},\ |S|=D\ell(S)+1,\ \lambda^1=e_p-e_q,\ \lambda^{i\ge2}\ \text{arbitrary}\ \Longrightarrow\ \Omega_\Gamma\equiv0;\\
+\text{(c)}\ \ S=\{e_0\}:\ \text{Theorem~\ref{thm:dipole}};\ \ \kappa\propto e_{e_0(0)}-e_{e_0(1)}\ \Longrightarrow\ \Omega^\kappa_\Gamma\equiv0 .
+\end{gather*}
+\end{corollary}
+\begin{proof}
+$k$ components $S_j$ of $S$:
+\begin{gather*}
+k\ge2:\ \ \textstyle\sum_j\big(|I_{S_j}|-2|V_{S_j}|+3\big)=3(k-1)\ \Rightarrow\ \exists j:\ 2\ell(S_j)\ge|S_j|\ \Rightarrow\ \text{Lemma~\ref{lem:V}};\\
+k=1:\ \ \ell(S)=|V_S|-2,\ \ D\ell(S)=|S|-1;\qquad \ell(S)=n\ \Rightarrow\ R\ \text{bridges of }\Gamma/S,\ \text{hence of }\Gamma;\\
+e_p-e_q,\ \kappa=0\ S\text{-internal}\ \Rightarrow\ \eqref{eq:A8int}. \qedhere
+\end{gather*}
+\end{proof}
+
+\begin{theorem}[Series class]\label{thm:A8ser}
+$T=1$, $\kappa=0$, $H\ge1$, $n$ even; $\lambda^{i\ge2}$ arbitrary:
+\begin{equation*}
+Q\subset I\ \text{non-bridges},\qquad C_{\cdot e}=\sigma_eC_{\cdot e'},\ \ \sigma_e=\pm1\ \ (e,e'\in Q),\qquad j\in\R^I,\ \ \operatorname{supp}j\subset Q:
+\end{equation*}
+\begin{equation}\label{eq:A8ser}
+\rbox{\lambda^1=B^{\mathsf T}j\ \Longrightarrow\ \Omega_\Gamma\equiv0\quad\text{on }\R^I_{>0}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Basis} $Q\setminus e_1$ acyclic; tree $\tau\supset Q\setminus e_1$, $e_1\notin\tau$; $f\notin\tau$, $f\ne e_1$: cycle $\subset\tau+f\not\ni e_1$ $\Rightarrow$ disjoint from $Q$; step 1 of Theorem~\ref{thm:A8int}:
+\begin{equation*}
+C_{re}=\delta_{rc_0}\,\sigma_e\quad(e\in Q),\qquad c_0=\text{row of }e_1 .
+\end{equation*}
+\step{2}{Network} \eqref{eq:network}, $CB=0$:
+\begin{gather*}
+y^1=j+C^{\mathsf T}\ell,\qquad Cty^1=0\ \Rightarrow\ Ctj+M\ell=0,\\
+Ctj=\theta\,e_{c_0},\qquad \theta=\textstyle\sum_{e\in Q}\sigma_et_ej_e,\qquad \ell=-\theta M^{-1}e_{c_0} .
+\end{gather*}
+\step{3}{Rows $r\ne c_0$} $C_{re}j_e=0$:
+\begin{equation*}
+\psi^1_r=\textstyle\sum_{e,s}C_{re}C_{se}\,\ell_s\,dt_e=(dM\,\ell)_r=-\theta\,(dM\,M^{-1}e_{c_0})_r .
+\end{equation*}
+\step{4}{Column} \eqref{eq:column}:
+\begin{equation*}
+\Omega_\Gamma=\pm U^{-H-\frac12}(-\theta)^{n-1}\Pf(A)\wedge\textstyle\bigwedge_{r\ne c_0}(dM\,M^{-1}e_{c_0})_r\wedge\psi^1_{c_0}\wedge\prod_{i\ge2,r}\psi^i_r=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{[drv] steps 1--3; [lit] step 4 (Lemma~\ref{lem:column}); [chk] b1--b5, $239/239$ $(Q,K)$ cases on $37$ hosts, control n7: \Repo{subject/foundations/dipole/check_A8.py}.}
+
+\begin{corollary}[Series paths]\label{cor:A8ser}
+$T=1$, $\kappa=0$, $H\ge1$, $n$ even:
+\begin{gather*}
+\text{(a)}\ \ P=u_0e_1u_1\cdots e_su_s,\ \ u_0\ne u_s,\ \ \deg u_k=2\ (0<k<s),\ \ e_k\ \text{non-bridges}:\\
+\operatorname{supp}\lambda^1\subset V(P)\ \Rightarrow\ \Omega_\Gamma\equiv0;\\
+\text{(b)}\ \ D=2,\ N=2n+1,\ 2\ell(S)<|S|\ \forall S:\ \ |Q|\ge2\ \Rightarrow\ Q=\{e_a,e_b\},\ \deg v=2;\\
+\{p,q\}\subset\{a,v,b\}\ \Rightarrow\ \{p,q\}\subset V_S,\quad S\in\big\{I\setminus\{e_a,e_b\},\{e_a\},\{e_b\}\big\},\quad |S|=2\ell(S)+1 .
+\end{gather*}
+\end{corollary}
+\begin{proof}
+\begin{gather*}
+\text{(a)}\ \ \text{cycle}\ni e_k\ \Rightarrow\ \text{cycle}\ni u_1,\dots,u_{s-1}\ \Rightarrow\ C_{\cdot e_k}=\pm C_{\cdot e_1};\\
+\textstyle\sum_v\lambda^1_v=0,\ \ P\ \text{a tree}\ \Rightarrow\ \lambda^1=B^{\mathsf T}j,\ \ \operatorname{supp}j\subset P;\ \ \eqref{eq:A8ser}.\\
+\text{(b)}\ \ \{e,e'\}\subset Q:\ \ \Gamma\setminus\{e,e'\}=X\sqcup Y,\qquad |I_X|+|I_Y|=2n-1,\qquad \ell_X+\ell_Y=n-1,\\
+|I_Z|\ge2\ell_Z+1\ \ (I_Z\ne\varnothing)\ \Rightarrow\ I_Y=\varnothing,\ \ Y=\{v\};\\
+|Q|=3:\ \{e_1,e_3\}\ \text{cuts off}\ \{v,v'\}\ni e_2,\ \text{excluded};\qquad |I\setminus\{e_a,e_b\}|=2(n-1)+1 . \qedhere
+\end{gather*}
+\end{proof}
+
+\begin{proposition}[Atlas zero sets]\label{prop:A8atlas}
+$T=1$, $\kappa=0$; atlas graphs $(H,T)=(1,1)$, $n=2,4$; $(2,1)$, $(3,1)$, $n=2$; $\lambda^{i\ge2}$ generic:
+\begin{gather*}
+W\subset V,\ |W|\ge2,\ \lambda^1\ \text{generic on }W;\qquad
+W\ \text{rigid}:\Leftrightarrow W\subset V_S,\ S\subsetneq I\ \text{connected},\ |S|=D\ell(S)+1;\\
+W\ \text{series}:\Leftrightarrow W\subset V(K),\ K\subset Q\ \text{connected},\ Q\ \text{as in Theorem~\ref{thm:A8ser}}:
+\end{gather*}
+\begin{equation}\label{eq:A8atlas}
+\rbox{\Omega_\Gamma\equiv0\iff W\ \text{rigid or series}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\Leftarrow$: Theorems~\ref{thm:A8int}, \ref{thm:A8ser}. $\Rightarrow$: exact nonzero values over $\Q$, $962$ supports, of which $65$ dipoles.
+$D=2$, $|W|=2$: Corollary~\ref{cor:A8ser}(b), second alternative contained in the first. \qedhere
+\end{proof}
+\origin{[chk] E: $315$ dipoles $(n$ even$)$, \texttt{htk.brute.density} $315/315$; G: $1607$ supports; $D\ge3$: $14$ series pairs not rigid, $\Omega\equiv0$: \Repo{subject/foundations/dipole/check_A8.log}.}

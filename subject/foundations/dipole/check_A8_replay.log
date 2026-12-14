@@ -1,0 +1,50 @@
+check_A8.py  (Theorems A, B and the dipole equivalence, T = 1; exact over Q at rational points)
+P-atlas (H,T)=(1,1) n=4 sources dip/gen/kint: cases 621; s1 621/621 s2 621/621 s3 621/621 s4 621/621 s5 621/621 s6p 621/621 s6 621/621 s7 621/621; 8.4 s
+P-atlas (H,T)=(1,1) n=3 sources kint: cases 35; s1 35/35 s3 35/35 s4 35/35 s5 35/35 s6p 35/35 s6 35/35 s7 35/35; 0.2 s
+P-atlas (H,T)=(2,1) n=2 sources dip/kint/h12: cases 51; s1 51/51 s2 51/51 s3 51/51 s4 51/51 s5 51/51 s6p 51/51 s6 51/51 s7 51/51; 0.2 s
+P-atlas (H,T)=(3,1) n=2 sources dip: cases 30; s1 30/30 s2 30/30 s3 30/30 s4 30/30 s5 30/30 s6p 30/30 s6 30/30 s7 30/30; 0.3 s
+P-rand (H,T)=(1,1) n=2 N=Dn+1+1 kappa=0: cases 24; s1 24/24 s2 24/24 s3 24/24 s4 24/24 s5 24/24 s6p 24/24 s6 24/24 s7 24/24; 0.0 s
+P-rand (H,T)=(1,1) n=2 N=Dn+1+2 kappa=0: cases 24; s1 24/24 s2 24/24 s3 24/24 s4 24/24 s5 24/24 s6p 24/24 s6 24/24 s7 24/24; 0.1 s
+P-rand (H,T)=(1,1) n=4 N=Dn+1+1 kappa=0: cases 16; s1 16/16 s2 16/16 s3 16/16 s4 16/16 s5 16/16 s6p 16/16 s6 16/16 s7 16/16; 0.3 s
+P-rand (H,T)=(1,1) n=3 N=Dn+1+1 kappa S-internal: cases 16; s1 16/16 s3 16/16 s4 16/16 s5 16/16 s6p 16/16 s6 16/16 s7 16/16; 0.1 s
+P-rand (H,T)=(2,1) n=2 N=Dn+1+1 kappa=0: cases 16; s1 16/16 s2 16/16 s3 16/16 s4 16/16 s5 16/16 s6p 16/16 s6 16/16 s7 16/16; 0.1 s
+P total: cases 833; s1 833/833 s2 782/782 s3 833/833 s4 833/833 s5 833/833 s6p 833/833 s6 833/833 s7 833/833
+
+B atlas D2n2: hosts 1 (generic W != 0: 1/1); (Q, K) cases 3; b1 3/3 b2 3/3 b3 3/3 b4 3/3 b5 3/3
+B atlas D2n4: hosts 13 (generic W != 0: 13/13); (Q, K) cases 94; b1 94/94 b2 94/94 b3 94/94 b4 94/94 b5 94/94
+B atlas D3n2: hosts 2 (generic W != 0: 2/2); (Q, K) cases 6; b1 6/6 b2 6/6 b3 6/6 b4 6/6 b5 6/6
+B atlas D4n2: hosts 3 (generic W != 0: 3/3); (Q, K) cases 9; b1 9/9 b2 9/9 b3 9/9 b4 9/9 b5 9/9
+B atlas D2n4, edge 0 -> path of 3 edges: hosts 13 (generic W != 0: 13/13); (Q, K) cases 94; b1 94/94 b2 94/94 b3 94/94 b4 94/94 b5 94/94
+B atlas D3n2, edge 0 -> path of 3 edges: hosts 2 (generic W != 0: 2/2); (Q, K) cases 6; b1 6/6 b2 6/6 b3 6/6 b4 6/6 b5 6/6
+B two blobs joined by a cut pair: hosts 3 (generic W != 0: 3/3); (Q, K) cases 27; b1 27/27 b2 27/27 b3 27/27 b4 27/27 b5 27/27
+B total: cases 239; b1 239/239 b2 239/239 b3 239/239 b4 239/239 b5 239/239
+
+E (H,T)=(1,1) n=1: 1 graphs; (pair class, Omega=0): {('edge', True): 3}; htk.brute.density agrees 0/0; 0.2 s
+E (H,T)=(1,1) n=2: 1 graphs; (pair class, Omega=0): {('edge', True): 5, ('free', False): 1}; htk.brute.density agrees 6/6; 0.2 s
+E (H,T)=(1,1) n=3: 3 graphs; (pair class, Omega=0): {('edge', True): 21, ('free', True): 3, ('rigid', True): 6}; htk.brute.density agrees 0/0; 0.2 s
+E (H,T)=(1,1) n=4: 13 graphs; (pair class, Omega=0): {('edge', True): 117, ('free', False): 26, ('rigid', True): 52}; htk.brute.density agrees 195/195; 1.4 s
+E (H,T)=(2,1) n=2: 2 graphs; (pair class, Omega=0): {('edge', True): 14, ('free', False): 8, ('rigid', True): 6, ('series', True): 2}; htk.brute.density agrees 30/30; 0.2 s
+E (H,T)=(3,1) n=2: 3 graphs; (pair class, Omega=0): {('edge', True): 27, ('free', False): 30, ('rigid', True): 15, ('series', True): 12}; htk.brute.density agrees 84/84; 0.7 s
+E total (n even): {('edge', True): 163, ('free', False): 65, ('rigid', True): 73, ('series', True): 14}
+
+G (H,T)=(1,1) n=2, generic lambda^1 on W: (W in V_S rigid S, W in V(K) series, Omega=0): {(False, False, False): 4, (True, True, True): 7}; 0.1 s
+G (H,T)=(1,1) n=4, generic lambda^1 on W: (W in V_S rigid S, W in V(K) series, Omega=0): {(False, False, False): 278, (False, True, True): 2, (True, False, True): 318, (True, True, True): 143}; 3.1 s
+G (H,T)=(2,1) n=2, generic lambda^1 on W: (W in V_S rigid S, W in V(K) series, Omega=0): {(False, False, False): 72, (False, True, True): 7, (True, False, True): 4, (True, True, True): 31}; 0.2 s
+G (H,T)=(3,1) n=2, generic lambda^1 on W: (W in V_S rigid S, W in V(K) series, Omega=0): {(False, False, False): 608, (False, True, True): 43, (True, False, True): 12, (True, True, True): 78}; 4.1 s
+
+N n1 fams<2: 90/90
+N n1 [F]_{Dl}!=0 (some of 3 samples): 90/90
+N n1 W!=0 (some of 3 samples): 90/90
+N n3 [F]_{Dl}!=0 (some of 3 samples): 207/207
+N n3 W!=0 (some of 3 samples): 207/207
+N n3 s1 law: 207/207
+N n4 S=I W!=0: 13/13
+N n2 fams>=2: 13/13
+N n2 deg_S>=Dl+1=|S|-1: 13/13
+N n2 W!=0: 13/13
+N n6 [F]_{Dl}!=0 (some of 3 samples): 13/13
+N n7 b1 fails: 8/8
+N n7 W!=0: 8/8
+N n5 Pf(A_{G+c})=0 (n+1 odd): 11/11
+runtime 37.4 s
+GUARD: exit 0, peak rss 171 MB, wall 38.3 s
