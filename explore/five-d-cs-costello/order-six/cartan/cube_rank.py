@@ -80,8 +80,10 @@ def bounds(rep, marks, d):
 
 
 def inputs(path, core=1, sections=section, choose=None):
-    assert core in (1, 3)
-    trees, terms, order = (384, 17, 48) if core == 1 else (336, 58, 4)
+    assert core in (0, 1, 2, 3)
+    trees, terms, order = ((363, 29, 12), (384, 17, 48), (392, 45, 16), (336, 58, 4))[
+        core
+    ]
     data = Path(path).read_bytes()
     assert (
         sha256(data).hexdigest()

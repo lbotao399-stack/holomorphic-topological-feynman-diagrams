@@ -6573,6 +6573,17 @@ def verify_all_heat_orders():
     return [b/"README.md"]+[q/(n+e) for q,lst in ((b,names),(REV,tests)) for n in lst for e in (".md",".json",".py")]
 
 
+def verify_merged_three():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    a=read(b/"triangle_merge.json")
+    require({int(i):len(x["placements"]) for i,x in a.items()}=={0:9,2:4,3:27,4:14,9:4} and
+            sum(x["merged"]["rows"] for x in a.values())==26025729 and
+            all(x["denominator"]==14370048000 for x in a.values()) and
+            len({v["j"] for x in a.values() for v in x["placements"]})==58,
+            "triangle fold over five edge orbits")
+    return [b/("triangle_merge."+e) for e in ("py","md","json")]+[b/"cube_rank.py"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6884,6 +6895,7 @@ def assessment():
     evidence += verify_direct_fifteen()
     evidence += verify_strand_paths()
     evidence += verify_all_heat_orders()
+    evidence += verify_merged_three()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(63,128),
                   "B5": Fraction(767,2048), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

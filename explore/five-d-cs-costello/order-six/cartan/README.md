@@ -50,6 +50,8 @@ distinct powers from seventeen placements.
 [Simultaneous integral bounds](rank_prices.md) on all these powers
 give strict negativity of the cube contribution for squared
 rank at least $1177/50$.
+The [marked triangle placements](triangle_merge.md) on core three
+give five combined polynomials containing 26,025,729 monomials.
 
 [Pressure coordinates](pressure.md) give the three signed densities
 from a cubic Hessian. The [two distinct ratios on 2117](pressure2117.md)
