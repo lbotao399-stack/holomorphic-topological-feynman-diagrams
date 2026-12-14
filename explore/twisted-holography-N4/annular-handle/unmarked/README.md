@@ -21,8 +21,13 @@ checks the obstruction directly in the Taylor algebra.
 Assuming frame invariance, stability and calibration on affine
 diagonals, the [descent calculation](frame-descent.md) selects a
 unique polynomial class. The [finite test](../../../../notes/reviews/2026-12-13-frame-descent.md)
-uses two frame multipliers. A dynamical derivation of the source
-remains open.
+uses two frame multipliers. At fixed size the [normal current test](current-descent.md)
+selects the same class under the stated covariance hypothesis.
+The scalar mismatch starts at three colours. The
+[geometric lift](geometric-shear.md) determines the graded action.
+Independent tests give the [arbitrary-degree formula](../../../../notes/reviews/2026-12-13-shear-current.md)
+and check [cyclic signs](../../../../notes/reviews/2026-12-13-geometric-shear.md).
+A dynamical derivation of the source remains open.
 
 The [protected flavour calculation](protected.md) compares the
 regular symmetry action with the brane. The [higher pairs](higher.md)

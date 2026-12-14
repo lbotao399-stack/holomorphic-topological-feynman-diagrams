@@ -4065,6 +4065,21 @@ def verify_signed_inner():
             for e in (".md",".py",".json")]
 
 
+def verify_current_descent():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    x,y=read(b/"current-descent.json"),read(b/"geometric-shear.json")
+    u,v=read(REV/"2026-12-13-shear-current.json"),read(REV/"2026-12-13-geometric-shear.json")
+    require(sum(t["determinants"] for t in x["full"])==160770 and
+            [t["x1y1x2y2"] for t in x["full"]]==["0","0","16/3","538","79162"] and
+            sum(t["samples"] for t in u)==59042, "Scalar shear from three colours")
+    require(sum(t["entries"] for t in y["moments"])==4836 and
+            len(y["koszul"])==len(v["nonzero_words"])==6 and
+            len(v["ranks_mod_65537"])==20,"Normal shear rigidity and graded signs")
+    return [p/(n+e) for p,n in ((b,"current-descent"),(b,"geometric-shear"),
+            (REV,"2026-12-13-shear-current"),(REV,"2026-12-13-geometric-shear"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4229,6 +4244,7 @@ def assessment():
     evidence += verify_elliptic_coverage()
     evidence += verify_dual_stars()
     evidence += verify_signed_inner()
+    evidence += verify_current_descent()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
