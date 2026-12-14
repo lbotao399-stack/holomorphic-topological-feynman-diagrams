@@ -4401,6 +4401,39 @@ def verify_pathsplan():
     return [b/("paths"+e) for e in (".md",".py",".cpp",".txt",".json")]
 
 
+def verify_markedbound():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    g=read(b/"gaussian.json")
+    v,h=read(b/"holder.json"),read(b/"holder_sum.json")
+    c=read(REV/"2026-12-13-cartan-interval.json")
+    require([x["placements"] for x in h["cores"]]==[29,17,45,58] and
+            [len(x["active"]) for x in h["cores"]]==[0,2,0,5] and
+            sum(x["terms"] for x in v)==8827327 and c["physical"]["tests"]==52 and
+            len(c["probes"])==7 and all(len(r["codes"])==3 for r in c["probes"]),
+            "Exhaustive marked subtotal and independent controls")
+    low=high=0
+    for name in ("triangle","cube"):
+        info=read(b/(name+"_sign.json"))["placements"]
+        for r,p in zip(info,g[name],strict=True):
+            a,=[x for x in v if x["placement"]==r["placement"]==p["j"]]
+            l,m=p["lower35"],a["upper11"]*10**24
+            require(0<l<m and a["terms"]==p["terms"]==r["terms"] and not p["omitted"],
+                "Whole sector estimates on every supported term")
+            if r["max_coefficient"]<0:
+                low+=l
+                high+=m
+            else:
+                require(r["min_coefficient"]>0,"Positive placements")
+                low-=m
+                high-=l
+    require([low,high]==h["negative_over_pi35"]==
+            [244940050512641742485146905928,1604448744018306629512076873819],
+            "Joint signed bound over all 149 placements")
+    return [b/(n+e) for n in ("gaussian","holder") for e in (".md",".py",".json",".cpp")]+[
+        b/("holder_sum"+e) for e in (".py",".json")]+[
+        REV/("2026-12-13-cartan-interval"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4581,6 +4614,7 @@ def assessment():
     evidence += verify_primeproof()
     evidence += verify_complete_tetrahedral_first()
     evidence += verify_pathsplan()
+    evidence += verify_markedbound()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

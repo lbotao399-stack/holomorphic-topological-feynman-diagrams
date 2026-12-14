@@ -224,6 +224,13 @@ On the [marked triangle core](triangle_sign.md), three placements
 are strictly negative and two are strictly positive. The sum
 changes sign on a one-parameter family fixed by all automorphisms.
 
+The [full marked subtotal](holder.md) is strictly negative at
+the sixth rank power after integration over all lengths. The
+[Gaussian lower bounds](gaussian.md) and conditional cotree
+upper bounds retain all 8,827,327 terms on the seven surviving
+placements. See the [independent controls](../../../../notes/reviews/2026-12-13-cartan-interval.md).
+The separate six-loop terms and finite part are still needed.
+
 ## Replay and rank scope
 
 For six loops add the new evaluations to the three tests of
