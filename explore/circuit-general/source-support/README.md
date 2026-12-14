@@ -48,6 +48,11 @@ Deleting two hubs gives ordinary multiple zeta values for every finite
 word on 30 cores. [Moving the three terminals](changing.md) reaches
 46, with an [independent calculation](../../../notes/reviews/2026-12-13-changing.md).
 [Seven ordered integrations](orders.md) bring the union to 53.
+See the [independent order calculation](../../../notes/reviews/2026-12-13-orders.md).
+On the pentagonal prism, [two heavy faces](prism.md) and the
+[adjacent-square calculation](../../../notes/reviews/2026-12-13-prism.md)
+give weight bounds for further bare and first moments. This covers
+specified placements on core 75. Its general period bound stays open.
 
 The [sharp first-word theorem](minimal.md) gives a family whose
 first nonzero inserted integral requires exactly one current per loop.

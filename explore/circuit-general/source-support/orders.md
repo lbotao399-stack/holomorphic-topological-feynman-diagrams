@@ -20,6 +20,7 @@ factors are rational.
 | 66 | primal | 15 | 6 | 11 |
 | 71 | dual | 15 | 9 | 11 |
 
+The [second calculation](../../../notes/reviews/2026-12-13-orders.md) checks the seven orders.
 All seven fail the earlier [moving terminal test](changing.md) in
 both orientations. Their addition takes its coverage from 46 to 53 of
 the 76 simple three-connected six-loop cores. Among the 34 planar
