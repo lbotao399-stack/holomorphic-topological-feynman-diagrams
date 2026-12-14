@@ -3192,6 +3192,19 @@ def verify_rank_six_shift():
             [REV/("2026-12-13-cartan-"+n+e) for n in ("shift","rank") for e in (".py",".json",".md")])
 
 
+def verify_finite_endpoint():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/perpendicular"
+    s,r=read(b/"finite_tags.json"),read(REV/"2026-12-13-finite-tags.json")
+    require(len(s["endpoints"])==r["sizes"]==32 and s["dimensions"]==r["dimensions"][:25] and
+            r["normal"][:2]==[[1,0,0,2239488],[0,1,24,-17915904]] and
+            s["ghost"]=={"paths":32,"trace":-32,"paired":-768} and r["even"][1]==[4,32,768]
+            and r["bounds"]==[[1,4],[2,77],[3,610],[4,2956]] and r["rank_three"]=={"ghost":-44,"normal":6,"paired":-1584}
+            and r["triple"]=={"ghost":24,"endpoint":-9,"joint":-216},
+            "Finite-rank endpoint exclusions and local Ward ambiguities")
+    return [b/("finite_tags"+e) for e in (".md",".py",".json")] + [
+            REV/("2026-12-13-finite-tags"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3307,6 +3320,7 @@ def assessment():
     evidence += verify_cycle_paper()
     evidence += verify_current190()
     evidence += verify_rank_six_shift()
+    evidence += verify_finite_endpoint()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

@@ -374,3 +374,13 @@ point operators on all matrix units. The 4,320 generator tests
 are supplemented by the scalar terms, the odd relative relation
 on each $J_A$, and the exact identity
 $2Q_0 S_{\rm pt}+\Delta(S_{\rm pt}^2)=0$.
+
+## Finite-rank selection
+
+The [finite-rank proof](finite_tags.md) includes all polynomial
+tags for $N=1$ or $kN\le2$, and gives a sharp local Ward
+test for scalar cubic tags. At every size the ghost-free part
+of the integrated source keeps its tree value in the stated integer
+grading. The [independent calculation](../../../../notes/reviews/2026-12-13-finite-tags.md)
+constructs both a three-tag matrix example and a family of
+even-order scalar examples.
