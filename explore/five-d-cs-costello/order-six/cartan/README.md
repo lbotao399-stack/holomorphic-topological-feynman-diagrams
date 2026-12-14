@@ -52,6 +52,9 @@ give strict negativity of the cube contribution for squared
 rank at least $1177/50$.
 The [marked triangle placements](triangle_merge.md) on core three
 give five combined polynomials containing 26,025,729 monomials.
+The [integrated triangle bounds](triangle_prices.md) give a negative
+triangle contribution for squared rank at least $971/50$, and a
+negative full planar sum for squared rank at least $1001/50$.
 
 [Pressure coordinates](pressure.md) give the three signed densities
 from a cubic Hessian. The [two distinct ratios on 2117](pressure2117.md)

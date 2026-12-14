@@ -90,6 +90,9 @@ int idx(int v) {
   assert(last < 1710);
   return mapping[v];
 }
+#ifdef STRAND_CONDITION
+#include "strand_condition.hpp"
+#endif
 void init() {
   int t;
   assert(scanf("%d", &t) == 1 && t > 0);
@@ -100,12 +103,18 @@ void init() {
     assert(!odds[i][j] && 0 <= p && p < 1000000);
     odds[i][j] = odds[j][i] = p + 1;
   }
+#ifdef STRAND_CONDITION
+  condition::init();
+#endif
 }
 struct Event {
   Bits forbidden;
   int p;
 };
 void price(const Simplex &a, const Simplex &b, int old) {
+#ifdef STRAND_CONDITION
+  int choice = -1, top = 0;
+#endif
   Event list[512];
   int l = 0;
   assert(n <= 512);
@@ -117,6 +126,12 @@ void price(const Simplex &a, const Simplex &b, int old) {
     assert(p >= 0);
     if (!p)
       continue;
+#ifdef STRAND_CONDITION
+    if (p > top) {
+      choice = j;
+      top = p;
+    }
+#endif
     Bits mask = u | (v << 7) | (w << 14) | (z << 21);
     int k = l++;
     while (k && list[k - 1].p < p) {
@@ -137,6 +152,10 @@ void price(const Simplex &a, const Simplex &b, int old) {
       }
     best = std::max(best, p);
   }
+#ifdef STRAND_CONDITION
+  if (choice >= 0 && condition::matrix)
+    condition::update(a, b, family[choice], top, best);
+#endif
   active += best > old;
   packed += best - saved;
 }

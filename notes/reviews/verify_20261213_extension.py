@@ -6697,6 +6697,21 @@ def verify_joint_failures():
     return ([REV/(n+e) for e in (".md",".py",".json","-long.json")]+[b/("paired_basis"+e) for e in (".md",".py",".json","_large.json")])
 
 
+def verify_six_conditional():
+    b=ROOT/"explore/five-d-cs-costello/order-six/paired-extra"
+    c=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x=read(b/"strand_condition.json")
+    y=read(c/"triangle_prices.json")
+    require(x["active"]==96421654 and x["extra_millionths"]==2872499940022 and x["threshold"]==1470
+            and x["scaled_upper"]==(2058259+245998*1470**2)*10**17-11384484505617481*1470**4<0,"sixth conditional test")
+    require(y["bounds12"][2]==[-8499406,-3156426] and len(y["streams"])==5 and
+            sum(z["stream"]["rows"] for z in y["streams"].values())==26025729 and
+            all(z["stream"]["missed"]==0 for z in y["streams"].values()),"triangle core bounds at all five placements of the mark")
+    return ([c/"README.md"]+[c/("triangle_prices"+e) for e in (".md",".py",".json")]
+            +[b/"sweep.cpp",b/"strand_bypass.hpp",b/"strand_bypass.py"]
+            +[b/("strand_condition"+e) for e in (".hpp",".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7018,6 +7033,7 @@ def assessment():
     evidence += verify_rank_systems()
     evidence += verify_elliptic_displacement()
     evidence += verify_joint_failures()
+    evidence += verify_six_conditional()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(767,2048), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

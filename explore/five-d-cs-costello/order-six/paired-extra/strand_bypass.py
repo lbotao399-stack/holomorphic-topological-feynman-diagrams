@@ -14,11 +14,12 @@ import strand_paths as path
 @lru_cache(None)
 def mixture(code):
     # Laplace transform as a sum of powers of simple poles.
-    a = code & 7
-    weights = {
-        i * i: (code >> (3 * i)) & 7 for i in range(1, 7) if (code >> (3 * i)) & 7
-    }
-    assert a >= 1 and weights and a + sum(weights.values()) <= 7
+    total = 9 if isinstance(code, tuple) else 7
+    if not isinstance(code, tuple):
+        code = tuple((code >> (3 * i)) & 7 for i in range(7))
+    a = code[0]
+    weights = {i * i: c for i, c in enumerate(code) if i and c}
+    assert a >= 1 and weights and sum(code) <= total
     ans = []
     for rate, m in weights.items():
         table = [Q(1)] + [Q(0)] * (m - 1)
@@ -31,7 +32,7 @@ def mixture(code):
             ]
             table = [sum(table[j] * u[i - j] for j in range(i + 1)) for i in range(m)]
         ans.extend((a, rate, m - i, c) for i, c in enumerate(table) if c)
-    for x in range(8):
+    for x in range(total + 1):
         assert sum(c * Q(1, 1 + rate * x) ** r for a, rate, r, c in ans) == prod(
             Q(1, 1 + rate * x) ** m for rate, m in weights.items()
         )

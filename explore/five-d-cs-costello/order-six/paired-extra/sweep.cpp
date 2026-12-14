@@ -145,6 +145,9 @@ void test(const Simplex &a, const Simplex &b, int diff) {
   if (mu <= 0) {
     measure[0]++;
 #ifdef STRAND_PATHS
+#ifdef STRAND_CONDITION
+    bypass::condition::matrix = nullptr;
+#endif
     pencil::price(a, b, 0);
 #endif
     return;
@@ -199,6 +202,9 @@ void test(const Simplex &a, const Simplex &b, int diff) {
 #endif
   measure[3] += ratio;
 #ifdef STRAND_PATHS
+#ifdef STRAND_CONDITION
+  bypass::condition::matrix = C;
+#endif
   pencil::price(a, b, ratio);
 #endif
 }
@@ -213,6 +219,9 @@ int main() {
     fill(measure, measure + 5, 0);
 #ifdef STRAND_PATHS
 #ifdef STRAND_BYPASS
+#ifdef STRAND_CONDITION
+    bypass::condition::gain = bypass::condition::active = 0;
+#endif
     bypass::gain = bypass::packed = bypass::active = 0;
 #endif
     pencil::gain = pencil::saturated = pencil::active = 0;
@@ -242,6 +251,9 @@ int main() {
       }
 #ifdef STRAND_PATHS
 #ifdef STRAND_BYPASS
+#ifdef STRAND_CONDITION
+    printf("%lld %lld ", bypass::condition::gain, bypass::condition::active);
+#endif
     printf("%lld %lld %lld ", bypass::gain, bypass::packed, bypass::active);
 #endif
     printf("%lld %lld %lld ", pencil::gain, pencil::active, pencil::saturated);
