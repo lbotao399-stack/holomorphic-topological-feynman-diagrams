@@ -500,6 +500,9 @@ a [displaced exterior corner](offset.md) and the two final
 contractions in [class 647](shift_apex.md) and
 [class 1905](last_pole.md). [Disk 1082](twin.md) completes
 the [sign table](signs.md) for the original directed motion.
+All 23 reversals persist after integrating [three spoke fractions](spoke.md).
+They also persist after [integrating a degree-four centre](rectangle.md)
+on each of the 67 available pairs of a changing disk and a centre.
 There are 25 positive and 49 negative densities, 23 of both signs
 and 2,433 identically zero. The complete sixth-order coefficients
 remain open.

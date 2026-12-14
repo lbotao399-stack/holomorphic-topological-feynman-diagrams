@@ -5113,6 +5113,19 @@ def verify_triangle_first_and_exceptional_squares():
               for n in ns for ext in (".md",".py",".json")])
 
 
+def verify_spoke_fractions():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    s,r=read(b/"spoke.json"),read(b/"rectangle.json")
+    t=s["rows"]
+    require(s["denominator"]==14175 and len(t)==23 and
+            all(u*v<0 and (u>0)==(i=="1095") for i,(u,v) in t.items()) and
+            len(r["cases"])==len({(i,j) for i,j,u,v in r["cases"]})==67
+            and r["all_degree_four"]==165 and {str(i) for i,j,u,v in r["cases"]}==set(t)
+            and [sum(row[2:].count(j) for row in r["cases"]) for j in range(4)]==[128,3,2,1],
+            "Reversals after the three spoke splits and at all available four-spoke centres")
+    return [b/(n+e) for n in ("spoke","rectangle") for e in (".md",".py",".json","_inputs.json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5338,6 +5351,7 @@ def assessment():
     evidence += verify_bare_ghosts()
     evidence += verify_marked_blocks_and_law()
     evidence += verify_triangle_first_and_exceptional_squares()
+    evidence += verify_spoke_fractions()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
