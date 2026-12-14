@@ -2769,6 +2769,17 @@ def verify_level_eight():
             + [REV/("2026-12-13-level-six"+e) for e in (".md",".py",".json")])
 
 
+def verify_sign_chambers():
+    b = ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    a = read(b/"chambers.json")
+    r = a["sign_reversal"]
+    require([len(a["moments"][str(i)]) for i in range(8)] == list(range(1,9))
+            and a["moments"]["6"][0] == ["-402623/4725","130727/16128","1"]
+            and r["disk"] == 539 and [s["sign"] for s in r["samples"]] == [-1,1],
+            "Static chamber jumps and exact sign reversal")
+    return [b/("chambers"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2864,6 +2875,7 @@ def assessment():
     evidence += verify_spin_six()
     evidence += verify_shears()
     evidence += verify_level_eight()
+    evidence += verify_sign_chambers()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}

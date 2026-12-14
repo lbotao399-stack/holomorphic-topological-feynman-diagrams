@@ -21,6 +21,10 @@ coefficient to $-1/696<k_6^{\rm top}<1/829$.
 The [second enumeration](../../../../../notes/reviews/2026-12-13-ternary.md)
 reconstructs all the inequalities and checks the endpoint floors.
 
+The [sign chambers](chambers.md) reduce the unknown at sixth
+order to one signed mean. Disk 539 takes both signs already for
+the all-positive choice of direction.
+
 ## Disk formula
 
 Take an oriented disk with three boundary vertices labelled
