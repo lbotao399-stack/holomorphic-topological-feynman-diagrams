@@ -72,7 +72,7 @@ def check(T, t, p):
     return int(M.sum()) % p
 
 
-def separators(T):
+def separator_sets(T):
     graph = set(diags(T)) | {(0, 1), (1, 2), (0, 2)}
     outer = (0, 1, 2)
     n = (len(T) - 1) // 2
@@ -90,8 +90,12 @@ def separators(T):
             ext |= adjacent
         inner = remain - ext
         assert inner
-        inside.append((s, len(inner)))
+        inside.append((s, inner))
     return inside
+
+
+def separators(T):
+    return [(s, len(inner)) for s, inner in separator_sets(T)]
 
 
 def classification(T):

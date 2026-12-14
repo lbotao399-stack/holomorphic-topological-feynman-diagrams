@@ -12,7 +12,8 @@ $$
 In particular the exponent is sharp at **six** points. We give
 a convergent formula for the limit and evaluate it at two points.
 For the signed error the same formula with signs retained gives a
-finite limit. Its nonvanishing at higher orders is a separate issue.
+finite limit. At four points the [signed leading coefficient](small_tail.md)
+is strictly positive. At six points nonvanishing is still open.
 
 ## Two large edges are negligible
 

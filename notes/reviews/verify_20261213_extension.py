@@ -4754,6 +4754,21 @@ def verify_ring_pairing():
     return [a/(n+e) for a,n in ((b,"comparison-map"),(REV,"2026-12-13-rotated-contact")) for e in (".md",".py",".json")]
 
 
+def verify_signed_tail_boundary():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x,y,z=(read(b/(s+".json")) for s in ("split_boundary","tail_pfaffian","small_tail"))
+    require([len(x[h]) for h in ("2","4","6")]==[1,3,3] and all(len(r)==3 for rows in x.values() for r in rows)
+            and [r["through"] for r in y["controls"]]==[14,9] and [r["samples"] for r in y["census"]]==[39,1995]
+            and [r["by_separator"] for r in y["census"]]==[
+                dict(elementary=3,strict=9,corner=9,excluded=18),
+                dict(elementary=60,strict=213,corner=198,excluded=1524)]
+            and [z["coefficients"][h]["sum_b1_b3"] for h in ("4","6")]==[
+                ["32752/826875","1027/89600"],["-113613502991/74493168750","49118099/338688000"]]
+            and sum(w["labels"] for w in z["disks"])==78,
+            "Signed tail on the projective boundary and exact sizes one and three")
+    return [b/(s+e) for s in ("split_boundary","tail_pfaffian","small_tail") for e in (".md",".py",".json")]+[b/"support.py",b/"split_tail.py"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4955,6 +4970,7 @@ def assessment():
     evidence += verify_cut_height()
     evidence += verify_all_twistor_r1()
     evidence += verify_ring_pairing()
+    evidence += verify_signed_tail_boundary()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

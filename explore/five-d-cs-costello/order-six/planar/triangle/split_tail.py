@@ -69,6 +69,10 @@ def setup(h):
     T = star(((0, 1, 2),), (0, 1, 2), 3)
     for i in range(4, h + 2):
         T = star(T, next(t for t in T if 0 in t and 3 in t and i - 1 in t), i)
+    return coordinates(h, T)
+
+
+def coordinates(h, T):
     edges = diags(T)
     w = {e: Q(1 + (7 * k + 3 * k * k) % 17) for k, e in enumerate(edges)}
     n = h - 1

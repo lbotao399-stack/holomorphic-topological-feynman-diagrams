@@ -9,6 +9,12 @@ every even order $h\ge2$. In particular the signed limit at six
 points uses disks on **five** interior vertices. We do not infer
 nonvanishing there from the absolute tail.
 
+The [boundary formula](split_boundary.md) removes both remaining
+scales. A [finite Pfaffian](tail_pfaffian.md) sums the active
+series and gives the rooted support rule. The [signed evaluations](small_tail.md)
+settle the four-point leading coefficient and leave only active
+size five at six points.
+
 ## The contracted integral
 
 Fix the unordered large edge $uv$ and put these labels first in
