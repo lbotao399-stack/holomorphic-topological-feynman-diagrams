@@ -1,3 +1,6 @@
+#ifdef STRAND_BYPASS
+#include "strand_bypass.hpp"
+#endif
 // Joint acyclicity of all pencils x+t y. Flows are strictly oriented.
 namespace pencil {
 int odds[512][512], ratioId[128][128];
@@ -5,6 +8,9 @@ int n = 0;
 std::pair<int, int> tests[19 * 18];
 long long gain, saturated, active;
 void init() {
+#ifdef STRAND_BYPASS
+  bypass::init();
+#endif
   int len;
   assert(scanf("%d", &len) == 1 && len == 11025);
   for (int i = 0; i < len; ++i) {
@@ -20,6 +26,9 @@ void init() {
                       __builtin_popcount(x & y);
 }
 void prepare(int c, int d) {
+#ifdef STRAND_BYPASS
+  bypass::prepare(c, d);
+#endif
   int t[19], h[19];
   for (int i = 0; i < 19; ++i) {
     t[i] = (c >> i & 1) ? src[i] : dst[i];
@@ -56,6 +65,9 @@ void price(const Simplex &a, const Simplex &b, int old) {
     if (best == 1000000)
       break;
   }
+#ifdef STRAND_BYPASS
+  bypass::price(a, b, best);
+#endif
   gain += best - old;
   saturated += best == 1000000;
   active += best > old;

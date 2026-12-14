@@ -6626,6 +6626,16 @@ def verify_z5_both():
             +[REV/(rev+n+e) for n in ("171","173","pair-148") for e in (".py",".md",".json")])
 
 
+def verify_path_groups():
+    b=ROOT/"explore/five-d-cs-costello/order-six/paired-extra"
+    r=read(b/"strand_bypass.json")
+    require(r["active"]==54723817 and r["single_millionths"]==5357188505211 and
+            r["joint_millionths"]==886362254257 and r["threshold"]==1572 and
+            r["scaled_upper"]==(2337306+281096*1572**2)*10**17-11384484505617481*1572**4<0
+            and r["limits"]["4"]["limits_milli"]==[-281096,281096],"sixth joint bypass")
+    return [b/"sweep.cpp",b/"strand_paths.hpp"]+[b/("strand_bypass"+e) for e in (".md",".py",".json",".hpp",".pairs")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6941,6 +6951,7 @@ def assessment():
     evidence += verify_gamma_initial()
     evidence += verify_affine_flat()
     evidence += verify_z5_both()
+    evidence += verify_path_groups()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(63,128),
                   "B5": Fraction(767,2048), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

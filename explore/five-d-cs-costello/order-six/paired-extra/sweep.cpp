@@ -212,6 +212,9 @@ int main() {
     fill(degree, degree + 14, 0);
     fill(measure, measure + 5, 0);
 #ifdef STRAND_PATHS
+#ifdef STRAND_BYPASS
+    bypass::gain = bypass::packed = bypass::active = 0;
+#endif
     pencil::gain = pencil::saturated = pencil::active = 0;
 #endif
     for (int e = 0; e < 19; e++) {
@@ -238,6 +241,9 @@ int main() {
             test(p, q, x.code ^ y.code);
       }
 #ifdef STRAND_PATHS
+#ifdef STRAND_BYPASS
+    printf("%lld %lld %lld ", bypass::gain, bypass::packed, bypass::active);
+#endif
     printf("%lld %lld %lld ", pencil::gain, pencil::active, pencil::saturated);
 #endif
     printf("%d %lld %lld %lld %lld %lld\n", i, measure[0], measure[1],
