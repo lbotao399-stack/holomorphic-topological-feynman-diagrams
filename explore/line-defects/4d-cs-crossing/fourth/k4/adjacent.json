@@ -1,0 +1,60 @@
+{
+  "identity": {
+    "field": 851,
+    "cleared": 1388,
+    "tests": [
+      {
+        "mask": 1,
+        "terms": 143,
+        "tests": 8865,
+        "twice_margin": 1
+      },
+      {
+        "mask": 2,
+        "terms": 152,
+        "tests": 9424,
+        "twice_margin": 1
+      },
+      {
+        "mask": 4,
+        "terms": 117,
+        "tests": 7254,
+        "twice_margin": 1
+      },
+      {
+        "mask": 8,
+        "terms": 132,
+        "tests": 8184,
+        "twice_margin": 1
+      },
+      {
+        "mask": 16,
+        "terms": 165,
+        "tests": 10226,
+        "twice_margin": 1
+      },
+      {
+        "mask": 32,
+        "terms": 142,
+        "tests": 8799,
+        "twice_margin": 1
+      },
+      {
+        "mask": 0,
+        "terms": 83,
+        "tests": 5146,
+        "twice_margin": 1
+      }
+    ]
+  },
+  "values": {
+    "J": "Li2*log2**2 + 2*Li3*log2 + 2*Li4 + log2**4/4 - 23*log2/6 + 367*pi**4/2880 - 33*pi**2/64 - 91*zeta3/96 - 259/48",
+    "A": "(3*Li2*log2**2 + 6*Li3*log2 + 6*Li4 + 3*log2**4/4 - 23*log2/2 + 67*pi**4/960 - 113*pi**2/192 - 147*zeta3/32 + 101/16)/(32*pi**2)",
+    "central_path": "(-3*Li2*log2**2 - 6*Li3*log2 - 6*Li4 - 3*log2**4/4 + 23*log2/2 - 367*pi**4/960 + 99*pi**2/64 + 91*zeta3/32 + 259/16)/(32*pi**2)"
+  },
+  "floors_42": {
+    "J": "248674253823465904773841601052091893017419",
+    "A": "508040617283182528685599169280073987023",
+    "central_path": "-2362122163009566060776783394504307038059"
+  }
+}

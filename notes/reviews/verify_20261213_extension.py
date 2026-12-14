@@ -3079,6 +3079,24 @@ def verify_universal_slots():
             REV/("2026-12-13-share-slots"+e) for e in (".md",".py",".json")]
 
 
+def verify_path_and_three():
+    b = ROOT/"explore/line-defects/4d-cs-crossing/fourth/k4"
+    s,r=read(b/"adjacent.json"),read(REV/"2026-12-13-adjacent.json")
+    require(s["floors_42"]==r["floors"] and int(s["floors_42"]["J"])==248674253823465904773841601052091893017419
+            and s["identity"]["field"]==851 and s["identity"]["cleared"]==1388
+            and all(v["twice_margin"]>=1 for v in s["identity"]["tests"]) and r["affine"]=={"cleared":1425,"faces":6},
+            "Ordered Wilson path and paired adjacent scalar")
+    d=ROOT/"explore/physics/3d-induced-level"
+    a,u=read(d/"pure_three.json"), read(REV/"2026-12-13-pure-three.json")
+    require([v["H3"] for v in a["raw"]]==[1,4,10,17,24,30,31,1,4,10] and
+            sum(sum(x[0] for x in v["columns_ranks"]) for v in a["raw"])==30910
+            and a["ring"]["overlap"]=="w**5*(b + 2)*(2*b + 1)/36" and len(u["cases"])==40,
+            "Neutral third relative degree and resonance")
+    return ([b/f for f in ("adjacent.py","adjacent.json","adjacent.md","adjacent-field.json")] +
+            [d/f for f in ("pure_three.md","pure_three.py","pure_three.json","pure_three_d2.md")] +
+            [REV/("2026-12-13-"+k+e) for k in ("adjacent","pure-three") for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3188,6 +3206,7 @@ def assessment():
     evidence += verify_level_ten()
     evidence += verify_six_soft()
     evidence += verify_universal_slots()
+    evidence += verify_path_and_three()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,2)}
