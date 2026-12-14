@@ -442,4 +442,10 @@ leaves three variables on marked cores 1 and 2. On core 3 the
 [final two ratios](last3.md) reduce to iterated integrals with
 complete elliptic coefficients for all 58 terms. See the
 [independent class check](../../../../notes/reviews/2026-12-13-last3.md).
+The [fifteen inner marks on core 0](last0.md) have an elliptic
+reduction as well. The [thirteenth integration](paired_thirteen.md)
+leaves one ratio on core 64. On the fixed core-one control the
+[complete five-length integral](signed5.md) has negative sixth
+power despite its positive two-angle part, with an
+[independent interval certificate](../../../../notes/reviews/2026-12-13-signed5.md).
 The integrated coefficients remain open.

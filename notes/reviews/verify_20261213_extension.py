@@ -4048,6 +4048,22 @@ def verify_dual_stars():
     return [d/(n+e) for d,n in ((b,"cube_lift"),(REV,"2026-12-13-cube-lift")) for e in (".md",".py",".json")]
 
 
+def verify_signed_inner():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,u=read(b/"signed5.json"),read(REV/"2026-12-13-signed5.json")
+    require(x["with_pi"]==u["marked"]==[-1160041928253770665645437,-1160041928253770665645436]
+            and int(x["denominator"])==int(u["denominator"])==10**40 and
+            x["without_pi"]==u["bare"] and u["settings"]==2032128 and u["bits"]==384
+            and all(z[-1]<0 for z in x["sectors"]),"Strict sign at the complete five-length control")
+    y,t=read(b/"last0.json"),read(b/"paired_thirteen.json")
+    require([v["degrees"] for v in y["table"]["summary"].values()]==[[1,12,30,28,9],[1,13,12,38,0]]
+            and y["positive"]=={"quartic":4,"cubic":"8*Catalan"},"Both inner sets on core zero")
+    require(sum(t["catalogue"]["tests"].values())==1675 and sum(t["catalogue"]["degree"].values())==425
+            and t["control"]["full"]=="pi^3*(3-4*log(2))/67200","Thirteen integrations on 64")
+    return [p/(n+e) for p,n in ((b,"signed5"),(b,"last0"),(b,"paired_thirteen"),(REV,"2026-12-13-signed5"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4211,6 +4227,7 @@ def assessment():
     evidence += verify_affine_image()
     evidence += verify_elliptic_coverage()
     evidence += verify_dual_stars()
+    evidence += verify_signed_inner()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

@@ -1,0 +1,304 @@
+# Elliptic closure of the fifteen inner marks on core 0
+
+The [inner-mark contribution](conjugate.md#the-marked-triangles)
+on this five-loop core admits the same type of complete reduction
+as [core 3](last3.md). In the last variable $a$ one can use
+successive algebraic differentials multiplied by polynomials in
+the two complete elliptic integrals at algebraic arguments. The
+bounds are 25 successive differentials for ten opposite marks
+and 15 for five outgoing marks, allowing the same initial values
+and common endpoint limits. The essential point is the removal
+of two apparent quadratic divisors before the final conic
+integration. The other fourteen marks have a
+[different exterior calculation](elliptic0.md).
+
+## Order and normalization
+
+Keep the star arms $1,a,b$, placing the unit arm at the apex and
+the arm $b$ at the second end of the opposite side, on the
+distinguished outgoing edge when one is marked. In the two-star
+calculation permute the terminals so the split of the conductance
+corresponding to $b$ is integrated last. In this order take
+$$
+ H=1,\qquad G=b,\qquad K=a,\qquad T=H(G+K)+GK=ab+a+b.
+$$
+These are scaled conductances. Divide the three totals and the
+three splits $z,v,w$ by $T$ for the
+[actual chart](nine5.md#core-0-two-stars). All six lengths then
+gain a factor $T$, so the exterior pivot $V$ and Jacobian $J$
+gain $T^4$ and $T^{12}$. The split measure contributes $T^{-3}$
+and the three-arm Jacobian $T^{-3}$ before dropping the unit
+arm for scale. Thus only the tree factor $\tau^{-15/2}=T^{15/2}$
+requires a common radical in this part of the calculation.
+Keep it outside the split integrations.
+
+## Two quadratics in the last split
+
+We give the identities for unrestricted $H,G,K$. Put $v'=G-v$,
+$$
+ \begin{aligned}
+ A&=v+w,& B&=v'+K-w,& Y&=HB+v'(K-w),\\
+ D&=vwY,& Q&=AY+Bvw,\\
+ W&=H(G+K)+v'(K+v),& L&=T+4vv'.
+ \end{aligned}
+$$
+In the [first integration](conjugate.md#two-star-transport)
+treat the $z=0$ endpoint first. The $z=H$ endpoint is the same
+case with the two stars exchanged, using $v',K-w$ in place of
+$v,w$. Keep both terms with their own signs. At zero the two
+types have multipliers $\sqrt D$ and $\sqrt{AB}$ with the latter
+multiplying the angle $\theta$ of tangent squared $Bvw/(AY)$.
+
+After integrating $w$ the following is a containing list of
+states in the sense of [the relative-class rule](last3.md#tracking-the-inner-states).
+A function of class $P$ is multiplied by a rational factor
+divided by $\sqrt P$. On differentiation its lower functions of
+class $P'$ have multipliers rational times $\sqrt{P/P'}$.
+Here retain all factors involving the three conductances.
+A constant phase may be absorbed throughout.
+
+| Source | Class $P$ |
+|---|---|
+| Normalized angle integral in $w$ | $1$ |
+| Angle endpoint at $K$ | $(v+K)v'$ |
+| Algebraic endpoint at $K$ | $HKvv'$ |
+| Normalized simple pole at $B=0$ | $v(G+K-v)$ |
+| Normalized simple pole at $A=0$ | $W$ |
+| Normalized simple pole at infinity for $D$ | $v(H+v')$ |
+| Sum of normalized poles at $Q=0$ | $T$ |
+| Difference of normalized poles at $Q=0$ | $L$ |
+
+Indeed $D(-v)=-v^2 W$. The other evaluations are the
+[endpoint identities](conjugate.md#two-star-transport).
+At $w=0$, $\theta$ has only odd powers of $\sqrt w$ and
+$AB$ is nonzero. The algebraic type has a branch point, so
+neither gives a constant of an exact primitive. For a root
+$p$ of $Q$ choose the normalizing numerator
+$$
+             \sqrt{D(p)}
+       =\frac{(Gp-vK)vp}{(v+p)\sqrt{-T}} .
+ \tag{1}
+$$
+Use the same rational expression at both roots, since a sign
+change of a normalized simple integral is immaterial when
+adjusting its coefficient. The discriminant of $Q$ in $w$ is
+$TL$. The [conjugate decomposition](conjugate.md#the-two-extra-residues)
+therefore gives classes $T$ and $T\cdot TL$, the latter reducing
+to $L$. This restores the factor $T$ which was constant in the
+single $v$ integration.
+
+The possible rational positions for poles in $v$ are
+$$
+ \boxed{0,\ G,\ -K,\ G+K,\ G+H,\ T/(H+K),\ -HK/(H+K),\ \infty.}
+ \tag{2}
+$$
+In addition one first encounters roots of $W$ and $L$. To check
+the list, the $w$ positions besides infinity and the $Q$ roots
+are
+$$
+        0,\ K,\ -v,\ G+K-v,\ K+Hv'/(H+v').
+$$
+Differences, leading coefficients and values of $Q$ here give
+(2) and the two extra quadratics. The zeros of the numerator
+in (1) add no positions, by evaluating $Q$ at $vK/G$.
+This list covers rational reductions, total derivatives and
+normalizations, since the two conics in $w$ have rational
+branch points. For the pair of poles use conjugate sums and
+differences so all rational coefficients lie in the base
+field. The zero sets of the classes themselves are included.
+Zeros of a factor independent of $v$ are treated as exceptional
+external settings.
+
+## Removability of both extra pole pairs
+
+We show that no simple pole off the branch locus at $W=0$ or
+$L=0$ is needed when integrating in $v$. This argument applies
+also to the lower integrals generated by differentiation. Work
+at a generic root $v_0$ of just one of these quadratics. All
+positions (2) are distinct from $v_0$ and the quadratics are
+separable and relatively prime there for generic data.
+
+First perform the conic reduction of the angle **coefficient**
+in $w$. It has poles only at $A=0,B=0$, the two branch points of
+$AB$, with separation $G+K$. Thus the angle endpoint and the
+normalized angle integral have rational coefficients regular at
+both extra pairs. Integrating exact terms by parts gives only
+the algebraic type in $w$. Its unreduced rational differential
+divided by $\sqrt D$ has coefficients regular near $v_0$ on
+a $w$ contour avoiding the moving singularities. Indeed before
+partial fractions in $w$ all divisions involving $v,w$ are by
+powers of the listed $w$ factors, by the $z$ reduction and
+$d\theta$. The lower endpoint is an isolated fixed branch
+point of $D$ with regular nonzero leading coefficient here.
+Use constant terms there if needed.
+
+The following local argument uses an auxiliary complex contour
+only to prove identities of the rational coefficients. Choose a
+path from $0$ to $K$ avoiding all other positions at $v_0$,
+including the point of collision. Use it also for nearby $v$,
+with local continuation of radicals. The combined $w$ integral
+is then holomorphic in $v$. Endpoint series are uniform locally,
+and taking their constants preserves this property. Rational
+Hermite identities and residue coefficients do not depend on
+this choice of path.
+
+* At $W=0$ the root $-v$ of $A$ meets the nonzero root of $D$.
+  All simple coefficients except the one at $A=0$ are regular,
+  since they can be computed by local residues at separated
+  points including infinity, before subtracting derivatives.
+  The normalized integral at $A=0$ is $\sqrt W$ times a
+  holomorphic function on the auxiliary path. This follows
+  directly from its numerator in the
+  [normalization rule](three_stars.md#a-conic-transport-rule),
+  here $\sqrt{D(-v)}$.
+* At $L=0$ the two roots of $Q$ coalesce away from all other
+  positions. The sum of the two residue coefficients is
+  holomorphic. It is given by a small contour enclosing both
+  poles with the branch of $\sqrt D$ matching (1) there.
+  Such a branch exists since the two values in (1) coincide
+  and are nonzero at the collision. All other separated
+  residues are regular. The sum of the normalized functions
+  is holomorphic and the difference is $\sqrt L$ times a
+  holomorphic function, by Taylor expansion at the common
+  pole position on the auxiliary path.
+
+Thus the only possibly singular rational coefficients besides
+the algebraic endpoint belong to the branch class $W$ or $L$
+at its own zero. Reduce that class in $v$ by the
+[conic rule](three_stars.md#a-conic-transport-rule), integrating
+its exact terms by parts. Its function descends only to the
+algebraic endpoint. The exact derivatives have zero simple
+residue, since their primitives on the auxiliary contour have
+Laurent expansions in $\sqrt{v-v_0}$ without logs. The remaining
+branch-class terms are regular at $v_0$ on this path, since
+their rational factors have no pole there and their functions
+vanish as the corresponding square root. The original contour
+integral was holomorphic. Therefore any simple residue in the
+**combined algebraic endpoint** term is zero. Its multiplier is
+rational over $\sqrt{HKvv'}$ with nonvanishing radicand there.
+The vanishing is independent of the choice of endpoint sheet
+and carries back to the positive path. Higher poles can be
+removed by derivatives at ordinary points of this conic.
+
+Here are the details for recursive use. When reducing or
+differentiating the normalized angle integral in $v$, its
+derivative produces endpoint angles and an algebraic $w$
+integral by [conic transport](three_stars.md#a-conic-transport-rule).
+Its original class is constant, with possible poles only at
+(2), so all prefactors in that derivative are regular in $v$
+near the two extra pairs. Repeat the preceding local argument
+on the resulting algebraic $w$ integral. An endpoint angle
+differentiates into the algebraic endpoint, regularly near
+both pairs on the auxiliary path. A normalized pole function in
+$w$ also differentiates only into the algebraic endpoint. For
+the branch class $P=W$ or $L$ in a normalized $v$ integral, the
+transport velocity $V$ follows its two roots. Hence
+$(\partial+V\partial_v)P$ is divisible by $P$ and the transported
+derivative of $\sqrt P$ times a holomorphic function still has
+this form. Dividing by $\sqrt P$ introduces no pole there.
+The other normalized pole functions are holomorphic near
+this collision. Exact reductions in the branch class use
+the zero-residue argument above, keeping its derivative
+contribution together with the algebraic endpoint term until
+the simple residues are taken. This exhausts the downward
+steps. The velocities for a pair of conjugate branch points
+are rational because interpolation can be imposed by the linear
+condition $\partial P+V P'\equiv0$ modulo $P$, together with
+the velocity of the ordinary pole. Thus no square root of the
+discriminant of $W$ or $L$ is introduced by this operation.
+
+## Final classes and integration
+
+In the conic rule in $v$ every resulting class is an evaluation
+of a row of the table at (2), discarding branch points and
+using the leading coefficient at infinity for even degree.
+At a branch endpoint account for products with lower functions
+by the [recursive endpoint rule](../../../../notes/reviews/2026-12-13-last3.md).
+In particular the table is used also when normalizing a
+simple pole at an endpoint. The preceding removal shows why
+evaluations at the two extra quadratic pairs are unnecessary.
+
+With $H=1,G=b,K=a$ every row specializes at every permitted
+position to a single affine factor in $b$ or a constant,
+up to rational squares and factors depending only on $a$.
+For example each finite position is either a constant or
+$b$ plus a constant in the field of $a$. Thus one of $v,b-v$
+is fixed. This makes $W,L$ affine at that position as well.
+Use the same argument with the two stars exchanged for the
+other $z$ endpoint, in the variable $G-v$. There are thirteen
+distinct classes on the resulting containing list.
+
+Take the [inner classes](last3.md#tracking-the-inner-states).
+For an opposite mark use all products of
+$b,b+1,T$, and for an outgoing mark take
+$1,b,b-1,b+1,b+a,T$ individually. Multiply **one** such
+class by one exterior class and the common class $T$.
+The [replay](last0.py) computes the following counts grouped
+by degree in $b$.
+
+| Mark | Terms | 0 | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|---:|---:|
+| Opposite | 10 | 1 | 12 | 30 | 28 | 9 |
+| Outgoing | 5 | 1 | 13 | 12 | 38 | 0 |
+
+The normalized transport in $v$ gives exterior depth at most
+three, counting the original angle. Thus the depths in $b$
+are at most eleven and six, respectively. Apply the
+[moving elliptic rule](last3.md#transport-on-a-moving-elliptic-curve)
+including its choices of Legendre arguments and normalized
+period matrix. This costs at most 24 and 14 successive
+differentials in $a$, followed by one more to integrate
+$a>0$. The degree counts concern this spanning list without
+a claim that every class survives.
+
+Use common physical cutoffs for all terms before taking constants.
+Exchanging stars reverses the cutoffs in all three split variables.
+In particular no endpoint contribution at the reversed end
+is lost. The same [endpoint and convergence rule](last3.md#transport-on-a-moving-elliptic-curve)
+applies at collisions in the last two parameters. At physical
+interior $v$ both $W,L$ are strictly positive. The auxiliary
+contour proof has no effect on the choices of the real branches
+or the initial values. The [slice argument](ten5.md#final-transport-and-convergence)
+and the original absolute integral justify all combined limits.
+
+## Controls for both highest degrees
+
+These are tests on two allowed classes in the last two variables.
+On the opposite list use the quartic
+$b(b+1)(a+b)T$ with multiplier $b/(a+b)$. The exact result is
+$$
+        \int_{a,b>0}
+        \frac{b\,da\,db}{(a+b)\sqrt{b(b+1)(a+b)T}}=4 .
+$$
+Indeed integrate in $a$ first using
+$\partial_a\sqrt{T/(a+b)}=b^2/(2(a+b)\sqrt{(a+b)T})$.
+The result becomes twice the integral of
+$(1-1/\sqrt{1+b})/b^{3/2}$ on the positive ray.
+Integration by parts gives $2\mathrm B(1/2,1)=4$.
+
+On the outgoing list use the cubic $b(b+1)T$. For Catalan's
+constant $\mathcal G=\sum_{n\ge0}(-1)^n/(2n+1)^2$,
+$$
+ \int_{a,b>0}
+      \frac{da\,db}{(1+a)\sqrt{b(b+1)T}}=8\mathcal G .
+$$
+Here $a=t/(1-t)$ gives
+$2\arcsin(1/\sqrt{1+b})$ from the $a$ factors as in
+[the moving-pole test](last3.md#an-exact-test-with-a-moving-pole).
+Set $b=\cot^2\theta$ to obtain
+$4\int_0^{\pi/2}\theta\,d\theta/\sin\theta$.
+Integrating by parts with $\log\tan(\theta/2)$ and using
+$x=\tan(\theta/2)$ gives
+$-8\int_0^1\log x\,dx/(1+x^2)$. The geometric expansion
+is integrable term by term since the absolute integrals
+sum to a finite series. Both original integrands are positive,
+so reversing the order for these checks is valid.
+
+The [receipt](last0.json) includes the position and class tests,
+the rational interpolation identity for moving conjugate roots
+and the scalar controls. No value for the physical numerator
+is inferred from them.
+
+~~~sh
+python3 -B last0.py | cmp - last0.json
+~~~
