@@ -1,5 +1,7 @@
 """Corollary cor:spkernel on the atlas: every stored kernel value of a 2-connected series-parallel graph lies in
 Q (T=0) or Q pi^{k(G)} (T=1), k(G) from the recursion of Definition def:spindex.
+Corollary cor:lowloop: every atlas value with n <= 3 lies in the field of eq:lowloop.
+Files: subject/atlas/values.json, subject/atlas/values_computed.json.
 Run from the repo root: python3 subject/foundations/checks/sp_kernels.py
 """
 import json
@@ -44,6 +46,8 @@ def sp_index(nv, edges):
 
 
 def channels(value):
+    if isinstance(value, dict):
+        return {key for key, c in value.items() if Fr(c) != 0}
     keys = set()
     for term in value:
         for key, c in term["coeff"].items():
@@ -52,14 +56,49 @@ def channels(value):
     return keys
 
 
+def entries():
+    for f in ("values.json", "values_computed.json"):
+        for ent in json.load(open("subject/atlas/" + f))["values"]:
+            if isinstance(ent.get("value"), (list, dict)) and ent["T"] in (0, 1):
+                yield f, ent
+
+
+def lowloop(loops):
+    """eq:lowloop: n<=3; returns list of mismatches."""
+    stats, bad = {}, []
+    for f, ent in entries():
+        n = loops.get(ent["id"])
+        if n is None or n > 3:
+            continue
+        g = ent["graph"]
+        sp = sp_index(g["nv"], g["edges"]) is not None
+        T = ent["T"]
+        if T == 1:
+            want = {"pi^1"} if n == 2 else set()
+        else:
+            want = {"1"} if (sp or n < 3) else {"1", "z3"}
+        keys = channels(ent["value"])
+        ok = keys <= want
+        s = stats.setdefault((n, T, sp), [0, 0])
+        s[0] += ok
+        s[1] += 1
+        if not ok:
+            bad.append((f, ent["vid"], ent["id"], n, T, sp, sorted(keys)))
+    tot = [0, 0]
+    for (n, T, sp), (a, b) in sorted(stats.items()):
+        print("lowloop n=%d T=%d %s: %d/%d" % (n, T, "SP" if sp else "K4", a, b))
+        tot[0] += a
+        tot[1] += b
+    print("lowloop total: %d/%d" % tuple(tot))
+    return bad
+
+
 def main():
-    vals = json.load(open("subject/atlas/values.json"))["values"]
+    loops = {x["id"]: x["n"] for x in json.load(open("subject/atlas/graphs.json"))["graphs"]}
     stats = {}
     bad = []
-    for ent in vals:
+    for f, ent in entries():
         T = ent["T"]
-        if T not in (0, 1) or not isinstance(ent.get("value"), list):
-            continue
         g = ent["graph"]
         r = sp_index(g["nv"], g["edges"])
         if r is None:
@@ -78,7 +117,12 @@ def main():
         print("T=%d k=%d: %d/%d entries in %s (zero: %d)" % (T, k, a, b, "Q" if T == 0 else "Q pi^%d" % k, z))
     for b in bad:
         print("MISMATCH", b)
-    print("corollary %s" % ("PASS" if not bad else "FAIL"))
+    print("corollary cor:spkernel %s" % ("PASS" if not bad else "FAIL"))
+    bad2 = lowloop(loops)
+    for b in bad2:
+        print("MISMATCH", b)
+    print("corollary cor:lowloop %s" % ("PASS" if not bad2 else "FAIL"))
+    bad = bad + bad2
     return 0 if not bad else 1
 
 

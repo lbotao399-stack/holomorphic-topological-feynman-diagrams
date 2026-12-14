@@ -82,6 +82,73 @@ $$
 
 $\sigma$ = source edge order $\to$ canonical edge order, $r$ = number of edges reversed; canonical graph = `htk.Graph(nv, edges)`, root $nv-1$.
 
+## values_computed.json
+
+`values[]` (entry schema of values.json), `skipped[]` (`id, T, H, status, reason, peak_mb, wall, record`).
+
+| field | value |
+|---|---|
+| `vid` | `C0000`… |
+| `family` | `computed-bare-T0`, `computed-bare-T1` |
+| `graph` | graphs.json `{nv, edges}`; `to_canonical` = identity, `sign_to_canonical` = 1, `to_htk` = 1 |
+| `kind` | `fixed`; $\kappa=0$, no current word |
+| `provenance` | `file, lines, section, status, script, date` (2026-12-14), `method, normalization` (`htk K`), `route, evidence, second_route, seconds, wall, peak_mb, stages` |
+| `second_route` | `checked, agree, engine_checked, checks[]`, check = `{method, agree, …}` |
+
+Classes: $D=2$, $n\le5$; $D=3$, $n\le4$; $D=4,5,6$, $n=3$; $(H,T)=(D,0),\ (D-1,1)$.
+
+Sources (canonical labels, root $nv-1$):
+
+$$
+\lambda_v^a=\big((v+2)^{a+1}\bmod 23\big)-11\quad(0\le v\le nv-2,\ 0\le a\le H-1),\qquad \lambda_{nv-1}=-\sum_{v<nv-1}\lambda_v .
+$$
+
+$$
+K=\texttt{evaluate\_bulk}\big(\texttt{Graph}(nv,\texttt{edges}),\lambda,H,T\big),\qquad \texttt{polynomial\_options}=\{\texttt{max\_terms}:10^7,\ \texttt{max\_total\_terms}:4\cdot10^7\},
+$$
+
+polynomial determinants of size $\le 8$ by Laplace expansion (`LaplaceBulkPolynomial`); labels $\texttt{sqrtpi\^{}}2k\to\texttt{pi\^{}}k$; series-parallel graph whose auto route fails: `route="periods"`, recorded as `provenance.fallback_from`.
+
+| check | entries | comparison |
+|---|---|---|
+| `periods` | route `series-parallel`, `complete source polynomial` | `evaluate_bulk(..., route="periods")` = value |
+| `plan` | route `series-parallel`, `periods` without exact value | `sp_reduce(G, D, prefer="large").integrate(λ, T)` = value |
+| `transport` | other routes | `evaluate_bulk(G', λ')` $=\varepsilon\,$value; $G'$ = $G$ relabelled by $\pi$, edge order $\sigma$, edges $R$ reversed (seed `transport-{id}-T{T}`), $\lambda'_{\pi v}=\lambda_v$, $\varepsilon=\operatorname{sgn}(\pi)^D\operatorname{sgn}(\sigma)^{D+1}(-1)^{D\lvert R\rvert}$ |
+| `transport-fixroot` | `transport` without exact value | `transport` with $\pi(nv-1)=nv-1$, seed `transport-fixroot-{id}-T{T}` |
+| `transport-periods` | primary `route="periods"` | `transport` with `route="periods"` |
+| `brute-zero` | $T=1$, $n$ odd | `brute.density(G, t, λ, T=1)` = 0 at three rational $t$ |
+| `stored` | `det_sum` entry of values.json with the same (`id`, $H$, $T$) and `support` = all vertices | $\varepsilon\,c\,$value$(\lambda_{\ell(\cdot)})$ = value |
+
+| $D$ | $n$ | $T$ | graphs | values | second route agrees | skipped |
+|---|---|---|---|---|---|---|
+| 2 | 1 | 0 | 1 | 1 | 1 | 0 |
+| 2 | 1 | 1 | 1 | 1 | 1 | 0 |
+| 2 | 2 | 0 | 1 | 1 | 1 | 0 |
+| 2 | 2 | 1 | 1 | 1 | 1 | 0 |
+| 2 | 3 | 0 | 3 | 3 | 3 | 0 |
+| 2 | 3 | 1 | 3 | 3 | 3 | 0 |
+| 2 | 4 | 0 | 13 | 13 | 13 | 0 |
+| 2 | 4 | 1 | 13 | 13 | 13 | 0 |
+| 2 | 5 | 0 | 70 | 29 | 29 | 41 |
+| 2 | 5 | 1 | 70 | 70 | 70 | 0 |
+| 3 | 1 | 0 | 1 | 1 | 1 | 0 |
+| 3 | 1 | 1 | 1 | 1 | 1 | 0 |
+| 3 | 2 | 0 | 2 | 2 | 2 | 0 |
+| 3 | 2 | 1 | 2 | 2 | 2 | 0 |
+| 3 | 3 | 0 | 16 | 16 | 16 | 0 |
+| 3 | 3 | 1 | 16 | 16 | 16 | 0 |
+| 3 | 4 | 0 | 230 | 90 | 86 | 140 |
+| 3 | 4 | 1 | 230 | 75 | 74 | 155 |
+| 4 | 3 | 0 | 42 | 42 | 42 | 0 |
+| 4 | 3 | 1 | 42 | 42 | 42 | 0 |
+| 5 | 3 | 0 | 116 | 116 | 116 | 0 |
+| 5 | 3 | 1 | 116 | 116 | 116 | 0 |
+| 6 | 3 | 0 | 242 | 242 | 242 | 0 |
+| 6 | 3 | 1 | 242 | 242 | 242 | 0 |
+| all | | | 1474 | 1138 | 1133 | 336 |
+
+Skipped: wall or memory budget of the stage (`skipped[]` records reason, peak MB, wall). Validator replay 2026-12-14: structure PASS, coverage PASS, sample 42/42 PASS, 338 s ([validate_computed_replay.log](validate_computed_replay.log)).
+
 ## Counts
 
 | D | n | $|V|$ | $|I|$ | graphs | SP | CH | YD | cubic | non-SP |
@@ -194,6 +261,11 @@ python3 guard.py --rss 3000 --wall 1200 -- python3 build_graphs.py > build_graph
 python3 guard.py --wall 600 -- python3 build_values.py > build_values.log 2>&1
 python3 guard.py --rss 9000 --wall 1200 -- python3 validate.py           # -> validate.log
 python3 guard.py --rss 2500 --wall 300 -- python3 validate.py --one V0477
+export PATH=/Users/libotao/MinerU/.venv/bin:$PATH PYTHONPATH=$PYTHONPATH:../../code
+python3 guard.py --rss 3000 --wall 1200 -- python3 build_values_computed.py run --shard K/S --groups G --wall W [--cpu C] [--retry-killed] [--sp-fallback] [--complete-checks]   # -> values_computed_work/
+python3 guard.py --rss 3000 --wall 1200 -- python3 build_values_computed.py assemble    # -> values_computed.json, build_values_computed.log
+python3 guard.py --rss 3000 --wall 1200 -- python3 validate_computed.py                # -> validate_computed.log
+python3 guard.py --rss 3000 --wall 300 -- python3 build_values_computed.py --worker D3n3-2 0 primary
 ```
 
 `guard.py [--rss MB] [--wall S] -- cmd`: kills the process tree at RSS or wall limit.

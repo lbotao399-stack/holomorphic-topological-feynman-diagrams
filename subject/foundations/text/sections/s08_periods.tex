@@ -99,8 +99,32 @@ q'=H(n+1)+\tfrac T2(n+1)+|m|\in\tfrac12\mathbb Z,\qquad T=1,\ n\ \text{even}\ (\
 [\lambda^\beta]\,\mathcal K_\Gamma(\lambda;m)=\sum_\alpha c_{\beta\alpha}\,I_{q'}(\Gamma;\alpha),\qquad c_{\beta\alpha}\in\Q,\quad \alpha\in\mathbb Z^E_{>0}\ \text{convergent}.\qedhere
 \end{equation*}
 \end{proof}
-\origin{check: atlas values, $28/28$ in $\Q$ $(T=0)$, $15/15$ in $\Q\pi^{k}$ $(T=1)$: \Repo{subject/foundations/checks/sp_kernels.py}; $B_5$ subdivided at $(1,1)$: $6\pi^2$, $k=2$.}
+\origin{check: atlas SP values, $589/589$ in $\Q$ $(T=0)$, $308/308$ in $\Q\pi^{k}$, $k=1,\dots,5$ $(T=1)$: \Repo{subject/foundations/checks/sp_kernels.py}; $B_5$ subdivided at $(1,1)$: $6\pi^2$, $k=2$.}
 \origin{$C_3\Vert C_3$ subdivided at $(1,1)$: $k=4>n/2$, $\mathcal K_\Gamma=0$ at every sampled source.}
+
+\begin{corollary}[Value fields through three loops]\label{cor:lowloop}
+$\Gamma\in\mathcal G_{H,T}(n)$, $H+T\ge1$, $m$ finite; every source coefficient of $\mathcal K_\Gamma(\lambda;m)$; $T\ge2$, $n\ge1$: $\mathcal K_\Gamma=0$ (Cor.~\ref{cor:vanishing}):
+\begin{equation}\label{eq:lowloop}
+\rbox{\begin{array}{c|ccc}
+&n=1&n=2&n=3\\\hline
+T=0&\Q[\lambda]&\Q[\lambda]&\Q[\lambda]\ (\text{SP}),\ \ (\Q+\Q\zeta(3))[\lambda]\ (\text{subdivided }K_4)\\
+T=1&0&\pi\,\Q[\lambda]&0
+\end{array}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\step{1}{Graphs} Corollary~\ref{cor:spkernel}, Step 1: $\Gamma$ $2$-connected, $h(\Gamma)=n$; Duffin: $2$-connected and not SP $\iff$ $\Gamma\supseteq S$, $S$ a subdivision of $K_4$:
+\begin{equation*}
+n\le2:\ \Gamma\in\{C_{h},\ \Theta_{h_1h_2h_3}\}\ \text{SP};\qquad n=3,\ \Gamma\supseteq S:\ h(S)=3=h(\Gamma),\ \Gamma\ 2\text{-connected}\ \Rightarrow\ \Gamma=S .
+\end{equation*}
+\step{2}{Index} \eqref{eq:spindex}, paths $P_i$: $k(P_i)=h(P_i)=0$; $k(P_1\Vert P_2)=1$, $h=1$; $k\big((P_1\Vert P_2)\Vert P_3\big)=1+0+[1,0\ \text{even}]=1=k(\Theta_{h_1h_2h_3})$.
+\step{3}{$K_4$} Theorem~\ref{thm:sp}, Step 1 at every subdivision vertex; $T=0$: $q'=4H+|m|\ge4$ (Cor.~\ref{cor:spkernel}, Step 2); \eqref{eq:wheels}, $W_3=K_4$:
+\begin{equation*}
+I_{q'}(S;\alpha)=\prod B(a_1,a_2)\;I_{q'}(K_4;\alpha'),\quad \alpha'\in\mathbb Z^6_{>0},\qquad \mathcal P_{q'}(K_4)=\Q+\Q\zeta(3)\quad(q'\ge3).
+\end{equation*}
+\step{4}{Assembly} Corollary~\ref{cor:spkernel}, Step 3, with Steps 1--3; $T=1$, $n$ odd: Corollary~\ref{cor:vanishing}. \qedhere
+\end{proof}
+\origin{check: atlas values with $n\le3$: $1{,}026/1{,}026$ in \eqref{eq:lowloop} ($587$ at $T=0$, $562$ of them at $n=3$; $439$ at $T=1$); \Repo{subject/foundations/checks/sp_kernels.py}.}
 
 \begin{theorem}[Four-loop cores; conditional]\label{thm:three}
 Inputs: Chetyrkin--Tkachov reduction, Baikov--Chetyrkin depths, $\zeta(3)\notin\Q$; $G\in\{\mathrm{prism},K_5-e,K_{3,3},K_5\}$, $q\in\mathbb Z$:

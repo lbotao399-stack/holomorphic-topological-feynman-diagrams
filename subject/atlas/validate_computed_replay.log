@@ -1,0 +1,73 @@
+validate_computed.py seed=20261214 per-class=2 timeout=300s budget=1000s
+== structure (1138 entries, 336 skipped)
+PASS  structure: 1138 entries x 14 checks, 0 failures
+== coverage (IDs with values / graphs)
+PASS  D=2 n=1 T=0: 1/1 values, 0 skipped
+PASS  D=2 n=1 T=1: 1/1 values, 0 skipped
+PASS  D=2 n=2 T=0: 1/1 values, 0 skipped
+PASS  D=2 n=2 T=1: 1/1 values, 0 skipped
+PASS  D=2 n=3 T=0: 3/3 values, 0 skipped
+PASS  D=2 n=3 T=1: 3/3 values, 0 skipped
+PASS  D=2 n=4 T=0: 13/13 values, 0 skipped
+PASS  D=2 n=4 T=1: 13/13 values, 0 skipped
+PASS  D=2 n=5 T=0: 29/70 values, 41 skipped
+PASS  D=2 n=5 T=1: 70/70 values, 0 skipped
+PASS  D=3 n=1 T=0: 1/1 values, 0 skipped
+PASS  D=3 n=1 T=1: 1/1 values, 0 skipped
+PASS  D=3 n=2 T=0: 2/2 values, 0 skipped
+PASS  D=3 n=2 T=1: 2/2 values, 0 skipped
+PASS  D=3 n=3 T=0: 16/16 values, 0 skipped
+PASS  D=3 n=3 T=1: 16/16 values, 0 skipped
+PASS  D=3 n=4 T=0: 90/230 values, 140 skipped
+PASS  D=3 n=4 T=1: 75/230 values, 155 skipped
+PASS  D=4 n=3 T=0: 42/42 values, 0 skipped
+PASS  D=4 n=3 T=1: 42/42 values, 0 skipped
+PASS  D=5 n=3 T=0: 116/116 values, 0 skipped
+PASS  D=5 n=3 T=1: 116/116 values, 0 skipped
+PASS  D=6 n=3 T=0: 242/242 values, 0 skipped
+PASS  D=6 n=3 T=1: 242/242 values, 0 skipped
+== sample (a) stored graph, (b) validator transport
+PASS   C0000 D2n1-1     T=0 H=2 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"1":"19"}
+PASS   C0001 D2n1-1     T=1 H=1 (a) True exact bulk vanishing 0.0s (b) True exact bulk vanishing 0.0s value={}
+PASS   C0002 D2n2-1     T=0 H=2 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"1":"-3955/6"}
+PASS   C0003 D2n2-1     T=1 H=1 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"pi^1":"-24"}
+PASS   C0004 D2n3-1     T=0 H=2 (a) True exact scalar periods 0.1s (b) True exact scalar periods 0.1s value={"1":"105455/6"}
+PASS   C0006 D2n3-3     T=0 H=2 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"1":"-15063/2"}
+PASS   C0007 D2n3-1     T=1 H=1 (a) True exact bulk vanishing 0.0s (b) True exact bulk vanishing 0.0s value={}
+PASS   C0009 D2n3-3     T=1 H=1 (a) True exact bulk vanishing 0.0s (b) True exact bulk vanishing 0.0s value={}
+PASS   C0014 D2n4-5     T=0 H=2 (a) True exact scalar periods 0.5s (b) True exact scalar periods 0.5s value={"1":"-510005662963/604800","z3":"211437377/1400"}
+PASS   C0018 D2n4-9     T=0 H=2 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"1":"2554890857/8640"}
+PASS   C0023 D2n4-1     T=1 H=1 (a) True complete source polynomial 0.0s (b) True complete source polynomial 0.0s value={"pi^2":"-97837/70","pi^4":"285331/1680"}
+PASS   C0033 D2n4-11    T=1 H=1 (a) True series-parallel 0.1s (b) True series-parallel 0.0s value={"pi^2":"-924/5"}
+PASS   C0053 D2n5-47    T=0 H=2 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"1":"683075938093/86400"}
+PASS-A C0036 D2n5-2     T=0 H=2 (a) True exact scalar periods 147.5s (b) None None Nones value={"1":"1450014044651783/127008000","z3":"-414638071891/196000","z3*z3":"5698384812/6125"} killed: GUARD KILL: rss 722 MB, wall 301 s
+PASS   C0080 D2n5-16    T=1 H=1 (a) True exact bulk vanishing 0.0s (b) True exact bulk vanishing 0.0s value={}
+PASS   C0079 D2n5-15    T=1 H=1 (a) True exact bulk vanishing 0.0s (b) True exact bulk vanishing 0.0s value={}
+PASS   C0135 D3n1-1     T=0 H=3 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"1":"127"}
+PASS   C0136 D3n1-1     T=1 H=2 (a) True exact bulk vanishing 0.0s (b) True exact bulk vanishing 0.0s value={}
+PASS   C0137 D3n2-1     T=0 H=3 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"1":"-1867705/108"}
+PASS   C0138 D3n2-2     T=0 H=3 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"1":"-1297525/96"}
+PASS   C0139 D3n2-1     T=1 H=2 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"pi^1":"1767/10"}
+PASS   C0140 D3n2-2     T=1 H=2 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"pi^1":"589/5"}
+PASS   C0146 D3n3-6     T=0 H=3 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"1":"61305883841/51840"}
+PASS   C0141 D3n3-1     T=0 H=3 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"1":"9636461141/5184"}
+PASS   C0158 D3n3-2     T=1 H=2 (a) True exact bulk vanishing 0.0s (b) True exact bulk vanishing 0.0s value={}
+PASS   C0169 D3n3-13    T=1 H=2 (a) True exact bulk vanishing 0.0s (b) True exact bulk vanishing 0.0s value={}
+PASS   C0200 D3n4-108   T=0 H=3 (a) True series-parallel 0.1s (b) True series-parallel 0.1s value={"1":"-2897970912179017/9331200"}
+PASS   C0257 D3n4-223   T=0 H=3 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"1":"286162778177333/3732480"}
+PASS   C0288 D3n4-115   T=1 H=2 (a) True series-parallel 0.7s (b) True series-parallel 2.0s value={"pi^4":"-157263/224"}
+PASS   C0335 D3n4-227   T=1 H=2 (a) True series-parallel 1.8s (b) True series-parallel 0.5s value={"pi^4":"-58311/80"}
+PASS   C0378 D4n3-41    T=0 H=4 (a) True series-parallel 0.0s (b) True series-parallel 0.0s value={"1":"-21776597855869/11197440"}
+PASS   C0345 D4n3-8     T=0 H=4 (a) True exact scalar periods 0.2s (b) True exact scalar periods 0.2s value={"1":"21590702098191114509/56435097600","z3":"-10695206541973/34020"}
+PASS   C0400 D4n3-21    T=1 H=3 (a) True exact bulk vanishing 0.0s (b) True exact bulk vanishing 0.0s value={}
+PASS   C0408 D4n3-29    T=1 H=3 (a) True exact bulk vanishing 0.0s (b) True exact bulk vanishing 0.0s value={}
+PASS   C0536 D5n3-115   T=0 H=5 (a) True exact scalar periods 1.2s (b) True exact scalar periods 1.0s value={"1":"-120390048470562241342579/434550251520","z3":"77287066601576028343/335301120"}
+PASS   C0510 D5n3-89    T=0 H=5 (a) True series-parallel 0.1s (b) True series-parallel 0.1s value={"1":"-723748706005123/32659200"}
+PASS   C0616 D5n3-79    T=1 H=4 (a) True exact bulk vanishing 0.0s (b) True exact bulk vanishing 0.0s value={}
+PASS   C0632 D5n3-95    T=1 H=4 (a) True exact bulk vanishing 0.0s (b) True exact bulk vanishing 0.0s value={}
+PASS   C0709 D6n3-56    T=0 H=6 (a) True exact scalar periods 2.7s (b) True exact scalar periods 1.7s value={"1":"56296517094147997340986129847/75322043596800000","z3":"-72323200395237015750809/116237721600"}
+PASS   C0875 D6n3-222   T=0 H=6 (a) True series-parallel 0.1s (b) True series-parallel 0.1s value={"1":"8094527510789225761/3483648000"}
+PASS   C0943 D6n3-48    T=1 H=5 (a) True exact bulk vanishing 0.0s (b) True exact bulk vanishing 0.0s value={}
+PASS   C1110 D6n3-215   T=1 H=5 (a) True exact bulk vanishing 0.0s (b) True exact bulk vanishing 0.0s value={}
+== summary
+structure: PASS; coverage: PASS; sample: PASS=41 PASS-A=1; 338s

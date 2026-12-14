@@ -1,3 +1,17 @@
-T=0 k=0: 28/28 entries in Q (zero: 0)
-T=1 k=1: 15/15 entries in Q pi^1 (zero: 0)
-corollary PASS
+T=0 k=0: 589/589 entries in Q (zero: 6)
+T=1 k=1: 20/20 entries in Q pi^1 (zero: 2)
+T=1 k=2: 251/251 entries in Q pi^2 (zero: 190)
+T=1 k=3: 10/10 entries in Q pi^3 (zero: 10)
+T=1 k=4: 25/25 entries in Q pi^4 (zero: 16)
+T=1 k=5: 2/2 entries in Q pi^5 (zero: 2)
+corollary cor:spkernel PASS
+lowloop n=1 T=0 SP: 7/7
+lowloop n=1 T=1 SP: 2/2
+lowloop n=2 T=0 SP: 18/18
+lowloop n=2 T=1 SP: 18/18
+lowloop n=3 T=0 K4: 293/293
+lowloop n=3 T=0 SP: 269/269
+lowloop n=3 T=1 K4: 214/214
+lowloop n=3 T=1 SP: 205/205
+lowloop total: 1026/1026
+corollary cor:lowloop PASS
