@@ -2705,6 +2705,33 @@ def verify_joined_disks():
             + [REV/("2026-12-13-ternary"+e) for e in (".md",".py",".cpp",".json")])
 
 
+def verify_spin_six():
+    b = ROOT/"explore/physics/3d-induced-level"
+    a = read(b/"fourth.json")
+    r = read(REV/"2026-12-13-d4fan.json")
+    t = read(REV/"2026-12-13-d4lift.json")
+    l = read(b/"level_six.json")
+    require(a["spokes"] == [[15,1],[10,3],[6,6],[3,10],[1,15]]
+            and r["checked_pairs"] == 800 and r["graphs"] == {"cycle":60,"fan":60}
+            and r["bare"] == "1/180", "Signed first fan derivatives")
+    require([v["d4"]["c1 c2 c3"] for v in t]
+            == [a["specializations"][str(i)] for i in (2,-2,3)] == ["-45/4","-35/4","-1120/9"]
+            and all((v["relative_columns"],v["absolute_columns"],v["lift_dimension"],
+                     v["closed_corrections"]) == (536,1072,56,41) for v in t),
+            "Neutral fourth differential")
+    require([len(a[k]["numerators"]) for k in ("incoming","primitive","descent")]
+            == [l["fourth"][k] for k in ("incoming","primitive","descent")] == [3,45,50]
+            and l["fourth"]["minors"] == [2,14,15,3,15] and l["fourth"]["tested_descent"] == 93,
+            "Universal polynomial lift and descent")
+    gaps = {"generic":0,"0,1":0,"-1,1":2,"1,1":1,"1,-1,1":1,"1,0,1":2}
+    require(len(l["cases"]) == 6 and {u["factor"] for u in l["cases"]} == set(gaps)
+            and all([a-b for a,b in zip(u["final"],u["K"])] == [0,0,gaps[u["factor"]],
+                     gaps[u["factor"]],0,0] and u["d4"] == int(u["factor"]=="generic")
+                     for u in l["cases"]), "Comparison at all charge ratios")
+    return ([b/(name+e) for name in ("fourth","level_six") for e in (".md",".json",".py")]
+            + [REV/("2026-12-13-"+f+e) for f in ("d4lift","d4fan") for e in (".md",".json",".py")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2797,6 +2824,7 @@ def assessment():
     evidence += verify_mixed_rings()
     evidence += verify_ward_seven()
     evidence += verify_joined_disks()
+    evidence += verify_spin_six()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}

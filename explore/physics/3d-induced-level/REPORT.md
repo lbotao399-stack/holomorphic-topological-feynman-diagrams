@@ -2,6 +2,13 @@
 
 Tags: [chk] exact over $\mathbb Q$; [chk mod p] primes $2^{31}-1$, $2^{31}-19$; [drv]; [src]; [open]. Paper II: Section `sec:3d-induced`, Proposition `prop:3d-induced`, Table `tab:3d-induced`, open problem 1.
 
+The [fourth-order calculation](fourth.md) determines both absolute
+arrows at spin six for any two nonzero abelian charges in the
+flavour-neutral sector. The [level comparison](level_six.md)
+classifies this sector at every ratio, including exceptional
+specializations. These results supersede the corresponding open
+entries in the original two-loop survey below.
+
 ## 1. Setup [drv]
 
 Absolute gauge-neutral complex, fixed $J_w=4J$, flavour $f$, $r=\tfrac12$, $W=0$; $a=N_B+N_\psi$, $Q_n$ lowers $a$ by $n$ ⇒ $d_{2m}:E^{R,a}\to E^{R+1,a-2m}$.
@@ -45,7 +52,7 @@ $d_2=0$ on $H(Q_0(k))$, $k\ne0$: U(1) $q=1$, (1,±1), (1,2), $J\le6$; GL(2)+**2*
 
 ## 6. [open]
 
-Formula for the class of $k_{\rm eff}$; $d_4$ ranks at U(1)(1,2), $J=6$, $f=0$ ($\le1$, $\le1$; $\widehat Q_4$ on jets not built); (1,1,2) beyond $J_w=2$.
+Formula for the class of $k_{\rm eff}$; (1,1,2) beyond $J_w=2$.
 
 ## 7. Literature [src]
 
