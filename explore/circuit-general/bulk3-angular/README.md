@@ -96,10 +96,13 @@ The [complete first tensor on 204](current_204.md) brought the total
 to 98 of 410. The [direct reconstruction](../../../notes/reviews/2026-12-13-current204.md)
 checks all nine integrations and the first positive values at
 powers three and thirty-seven.
-The [cube at 288](current_288.md) brings the complete first tensors to
+The [cube at 288](current_288.md) brought the complete first tensors to
 99 of 410. With 286 it gives the five formal period channels for every
 nonempty list of nonzero rational directions. The [independent reconstruction](../../../notes/reviews/2026-12-13-current288.md)
 also checks the exceptional directions and all 48 signs.
+The [two symmetric zigzags](z5_first.md) at 129 and 150 bring
+the first-current count to 101 of 410. An [independent integration](../../../notes/reviews/2026-12-13-z5-first.md)
+checks all fourteen new scalar integrals and the simultaneous rank tests.
 
 ## Several dipoles
 

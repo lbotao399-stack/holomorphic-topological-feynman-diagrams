@@ -4650,6 +4650,20 @@ def verify_laplace_tail():
     return [b/("laplace_tail"+ext) for ext in (".md",".py",".json")]+[REV/"2026-12-13-laplace-tail.py"]
 
 
+def verify_zigzag_first():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    x=[read(b/f"current_{i}.json") for i in (129,150)]
+    y=read(REV/"2026-12-13-z5-first.json")
+    require(all(t["index"]==u["index"] and t["rank"]==40 and t["automorphisms"]==2
+            and len(t["integrals"])==len(u["slots"])==7 and len(t["currents"])==16
+            and all(len(row)==3 for row in t["currents"]) for t,u in zip(x,y["graphs"]))
+            and [t["index"] for t in read(b/"z5_rank.json")]==[129,150]
+            and sum(t["solves"] for t in y["graphs"])==3952 and len(y["quadratic_primes"])==17
+            and (y["joint"]["triples"],y["joint"]["four"])==(2570,28992),"Two symmetric zigzag first tensors")
+    return [b/("current_"+str(i)+".json") for i in (129,150)]+[b/("z5_"+n) for n in
+            ("first.md","first.py","split.py","rank.py","rank.json")]+[REV/("2026-12-13-z5-first"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4845,6 +4859,7 @@ def assessment():
     evidence += verify_three_T()
     evidence += verify_classical_defect()
     evidence += verify_laplace_tail()
+    evidence += verify_zigzag_first()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
