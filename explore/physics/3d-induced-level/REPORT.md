@@ -7,6 +7,30 @@ heat integral and independently from one abelian Ward coefficient at
 each even order. The [endpoint calculation](../../../notes/reviews/2026-12-13-fan-sign.md)
 also gives every joint moment of the two fan endpoints.
 
+At each even order the [abelian cycle](tadpole.md) has an explicit
+bare scalar. The [first moments](tadpole_first.md) and [angular
+walks](tadpole-moments/README.md) evaluate the spokes. Together with
+the fan this gives every finite-jet direct abelian coefficient in
+the stated theory. The [Coulomb heat integral](coulomb.md) also
+includes arbitrary path-edge powers. The [independent mixture
+law](../../../notes/reviews/2026-12-13-tadpole-path.md) is positive
+even after tilting by a product of spoke powers.
+
+For at least two nonzero charges in the neutral complex the
+[two-loop differential into pure ghosts](pure_all.md) vanishes in
+every degree and at every spin. With two unequal real magnitudes
+the fourth image contains an explicit ideal. A [straightening
+argument](../../../notes/reviews/2026-12-13-ghost-ideal.md)
+computes its size independently.
+
+For two nonzero real charges of unequal magnitude the
+[localization proof](pure_bound.md) exhausts the higher maps from
+relative degree two. The zero-level quantum and classical nonzero-level
+dimensions agree [through degree two at all spins](level_all.md)
+and [in all degrees at spins nine and ten](level_ten.md).
+The [independent comparison](../../../notes/reviews/2026-12-13-level-ten.md)
+checks the new detector and the two specializations.
+
 The [fourth-order calculation](fourth.md) determines both absolute
 arrows at spin six for any two nonzero abelian charges in the
 flavour-neutral sector. The [level comparison](level_six.md)

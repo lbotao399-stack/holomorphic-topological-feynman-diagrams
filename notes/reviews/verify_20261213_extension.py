@@ -2993,6 +2993,60 @@ def verify_marked_trees():
     return [b/("all_tags"+e) for e in (".md",".py",".json")]+[REV/"2026-12-13-tachyon-tree.md"]
 
 
+def verify_abelian_tadpoles():
+    b = ROOT/"explore/physics/3d-induced-level"
+    s = read(b/"tadpole.json")
+    first = read(b/"tadpole_first.json")
+    c = read(b/"coulomb.json")
+    a = read(REV/"2026-12-13-abelian-tadpole.json")
+    x = read(REV/"2026-12-13-coulomb.json")
+    w = read(b/"tadpole-moments/moments.json")
+    require(s["archived_terms"]==c["archive"]==x["archive"]==55 and len(first["archived"])==9
+            and first["radial"]==330 and [t[3] for t in s["scalar"][:10]]==a["scalar"]
+            and [v[0] for v in s["scalar"]]==list(range(2,42,2)), "Abelian cycle moments")
+    for n,_,_,value in s["scalar"]:
+        require(Fraction(value)==Fraction(2**(n-1)*n*factorial(n),
+                (n-1)*factorial(2*n)*factorial(n//2)**2), "Bare tadpole scalar")
+    require(sum(v[-1] for v in c["checks"])==823 and sum(v[-1] for v in x["angular"])==765
+            and sum(sum(v[1:]) for v in w["degrees"])==765 and w["archive"]==[45,15]
+            and len(read(REV/"2026-12-13-tadpole-path.json"))==9, "All original marked edges")
+    return ([b/(n+e) for n in ("tadpole","tadpole_first","coulomb") for e in (".md",".py",".json")]
+            + [b/"tadpole-moments"/f for f in ("README.md","moments.py","moments.json")]
+            + [REV/("2026-12-13-"+n+e) for n in ("abelian-tadpole","tadpole-path","coulomb")
+               for e in (".md",".py",".json")])
+
+
+def verify_ghost_ideal():
+    b = ROOT/"explore/physics/3d-induced-level"
+    m = read(b/"pure_all.json")
+    a = read(REV/"2026-12-13-ghost-ideal.json")
+    require(sum(x[3] for x in m["raw"])==9656 and sum(x[6] for x in m["raw"])==6613
+            and sum(len(x["ideal_ranks"]) for x in m["exterior"])==112
+            and m["symbolic"]["second_order_primitives"]==32, "All-ghost primitives")
+    require(len(a["characters"])==60 and sum(x[3] for x in a["cochain"])==18927
+            and sum(x[3]-x[4] for x in a["cochain"])==12286,
+            "Independent ideal and kernel tests")
+    return ([b/("pure_all"+e) for e in (".md",".json",".py")]
+            + [REV/"2026-12-13-pure-all.md"]
+            + [REV/("2026-12-13-ghost-ideal"+e) for e in (".md",".json",".py")])
+
+
+def verify_level_ten():
+    b = ROOT/"explore/physics/3d-induced-level"
+    m = read(b/"pure_bound.json")
+    r = read(b/"level_all.json")
+    t = read(b/"level_ten.json")
+    require(len(m)==36 and sum(sum(x["columns"]) for x in m)==16320 and
+            len(r["raw"])==22 and all(x["cohomology"]==[0,3,3*((3*x["J"]-5)//2)]
+            for x in r["raw"] if x["J"]>=5), "Neutral low-degree comparison")
+    require(t["detector"]["polynomial"]=="t*(t - 1)*(t + 1)**2*(t**2 + 1)/2" and
+            [(x["J"],x["series"]) for x in t["spins"]]==
+            [(9,[0,3,33,46,0]),(10,[0,3,36,82,1])], "All neutral arrows at spins nine and ten")
+    return ([b/(n+e) for n in ("pure_bound","level_all","level_ten")
+             for e in (".md",".py",".json")]
+            + [REV/("2026-12-13-"+n+".md") for n in ("pure-bound","level-ten")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3097,6 +3151,9 @@ def assessment():
     evidence += verify_share_series()
     evidence += verify_cartan_insertions()
     evidence += verify_marked_trees()
+    evidence += verify_abelian_tadpoles()
+    evidence += verify_ghost_ideal()
+    evidence += verify_level_ten()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,2)}
