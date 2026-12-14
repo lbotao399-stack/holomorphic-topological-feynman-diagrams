@@ -4207,6 +4207,26 @@ def verify_initial_and_real():
     return verify_initial_pencils()+verify_nine_real()
 
 
+def verify_local_descent():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    a=read(b/"local-descent.json")
+    r=read(REV/"2026-12-13-local-descent.json")
+    require(sum(x["connected"] for x in a["multigraphs"])==148292 and
+            all(x["coincident_response"]==4*(-1)**x["k"] for x in a["finite"]) and
+            a["interpolation_N"]==list(range(2,10)) and
+            r["nonzero"]==[594,586,500] and {v[-1] for v in r["ranks"]}=={0,9,10},
+            "Local character tests, mixed end points and plane response")
+    u=read(b/"mixed-cycle.json")
+    t=read(REV/"2026-12-13-mixed-cycle.json")
+    require(sum(v["entries"] for v in u["Taylor"])==26292 and
+            u["contraction"]["adjoint_tests"]==24 and all(v["hard"]==1 for v in u["cutoffs"]) and
+            len(t["cubic"])==10 and t["quartic_pairs"]==336 and t["quartic_min"]=="16/9",
+            "Mixed-cycle Taylor traces, regulator test and independent rate comparison")
+    return [p/(n+e) for p,n in ((b,"local-descent"),(REV,"2026-12-13-local-descent"),
+            (b,"mixed-cycle"),(REV,"2026-12-13-mixed-cycle"))
+            for e in (".py",".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4377,6 +4397,7 @@ def assessment():
     evidence += verify_cubebranches()
     evidence += verify_cayley()
     evidence += verify_initial_and_real()
+    evidence += verify_local_descent()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

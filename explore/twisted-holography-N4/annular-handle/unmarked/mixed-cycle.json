@@ -1,0 +1,101 @@
+{
+  "contraction": {
+    "basis_tests": 8,
+    "adjoint_tests": 24,
+    "counts": 650
+  },
+  "Taylor": [
+    {
+      "length": 1,
+      "degree": 10,
+      "entries": 22
+    },
+    {
+      "length": 2,
+      "degree": 8,
+      "entries": 570
+    },
+    {
+      "length": 3,
+      "degree": 6,
+      "entries": 3192
+    },
+    {
+      "length": 4,
+      "degree": 5,
+      "entries": 9756
+    },
+    {
+      "length": 5,
+      "degree": 4,
+      "entries": 12752
+    }
+  ],
+  "affine": [
+    "1/7",
+    "24/179",
+    "5/2526"
+  ],
+  "cutoffs": [
+    {
+      "max_count": 0,
+      "hard": 1,
+      "ramp": "1",
+      "unequal": "1"
+    },
+    {
+      "max_count": 1,
+      "hard": 1,
+      "ramp": "1/4",
+      "unequal": "79/128"
+    },
+    {
+      "max_count": 2,
+      "hard": 1,
+      "ramp": "1/9",
+      "unequal": "6491/19683"
+    },
+    {
+      "max_count": 3,
+      "hard": 1,
+      "ramp": "1/16",
+      "unequal": "6477/32768"
+    },
+    {
+      "max_count": 4,
+      "hard": 1,
+      "ramp": "1/25",
+      "unequal": "254397/1953125"
+    },
+    {
+      "max_count": 5,
+      "hard": 1,
+      "ramp": "1/36",
+      "unequal": "231517/2519424"
+    },
+    {
+      "max_count": 6,
+      "hard": 1,
+      "ramp": "1/49",
+      "unequal": "2750423/40353607"
+    },
+    {
+      "max_count": 7,
+      "hard": 1,
+      "ramp": "1/64",
+      "unequal": "440453/8388608"
+    },
+    {
+      "max_count": 8,
+      "hard": 1,
+      "ramp": "1/81",
+      "unequal": "5380211/129140163"
+    },
+    {
+      "max_count": 9,
+      "hard": 1,
+      "ramp": "1/100",
+      "unequal": "8462011/250000000"
+    }
+  ]
+}

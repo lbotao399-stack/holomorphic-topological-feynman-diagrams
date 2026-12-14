@@ -27,7 +27,17 @@ The scalar mismatch starts at three colours. The
 [geometric lift](geometric-shear.md) determines the graded action.
 Independent tests give the [arbitrary-degree formula](../../../../notes/reviews/2026-12-13-shear-current.md)
 and check [cyclic signs](../../../../notes/reviews/2026-12-13-geometric-shear.md).
-A dynamical derivation of the source remains open.
+When the split mixed variables are retained, the
+[local computation](local-descent.md) detects every nonconstant
+based frame under its graph hypotheses. See also the
+[plane response kernel](../../../../notes/reviews/2026-12-13-local-descent.md).
+With an invertible constant differential, a
+[mixed-cycle calculation](mixed-cycle.md) recovers the invariant
+class in the smooth ultraviolet limit with common normal rates.
+A hard cutoff retains the affine obstruction. The
+[unequal-rate calculation](../../../../notes/reviews/2026-12-13-mixed-cycle.md)
+gives further tests of this dependence. Intrinsic selection by
+the source-free bulk remains open.
 
 The [protected flavour calculation](protected.md) compares the
 regular symmetry action with the brane. The [higher pairs](higher.md)
