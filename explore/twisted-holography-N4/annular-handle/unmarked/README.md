@@ -345,6 +345,18 @@ The unmarked zero does not select the charged seam. In particular
 a product defined with a distinguished auxiliary contraction is
 outside the two-point test.
 
+## Products and ordered data
+
+For a prescribed representative, [character descent](handle-descent.md)
+tests the one-handle output and constructs a repair outside the
+character algebra at ghost saturation. See the [two-direction
+criterion](../../../../notes/reviews/2026-12-13-handle-jets.md).
+The [first contact](character-contact.md) already distinguishes
+equal character data. The [ordered trace theorem](ordered-character.md)
+determines the least uniform length at each order. An
+[independent calculation](../../../../notes/reviews/2026-12-13-contact-rank.md)
+gives the exact lengths at two colors and sharpens the high-rank threshold.
+
 ## Exact slot check
 
 [Verifier](check.py) · [Receipt](checks.json)

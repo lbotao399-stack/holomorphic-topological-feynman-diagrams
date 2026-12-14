@@ -1,0 +1,71 @@
+{
+  "transfer_determinants": [
+    "1/2",
+    "1/12",
+    "1/144",
+    "1/2880",
+    "1/86400",
+    "1/3628800",
+    "1/203212800",
+    "1/14631321600",
+    "1/1316818944000",
+    "1/144850083840000",
+    "1/19120211066880000",
+    "1/2982752926433280000",
+    "1/542861032610856960000",
+    "1/114000816848279961600000",
+    "1/27360196043587190784000000",
+    "1/7441973323855715893248000000",
+    "1/2277243837099849063333888000000"
+  ],
+  "matrix_colors": [
+    {
+      "N": 2,
+      "traceless_joint_rank": 3,
+      "symmetric_pair_rank": 6
+    },
+    {
+      "N": 3,
+      "traceless_joint_rank": 8,
+      "symmetric_pair_rank": 36
+    },
+    {
+      "N": 4,
+      "traceless_joint_rank": 15,
+      "symmetric_pair_rank": 120
+    },
+    {
+      "N": 5,
+      "traceless_joint_rank": 24,
+      "symmetric_pair_rank": 300
+    },
+    {
+      "N": 6,
+      "traceless_joint_rank": 35,
+      "symmetric_pair_rank": 630
+    }
+  ],
+  "SU2": {
+    "triple_terms": 27,
+    "one_loop_terms": 486,
+    "two_loop_terms": 63,
+    "one_loop_ranks": [
+      1,
+      6,
+      15,
+      20,
+      15,
+      6,
+      0
+    ],
+    "two_loop_ig2_over_pi4": "1/32768",
+    "saturated_terms": 27,
+    "saturated_two_loop_terms": 63,
+    "repair_terms": 588,
+    "dual_pairings": 81,
+    "classical_multipliers": [
+      9,
+      7
+    ]
+  }
+}

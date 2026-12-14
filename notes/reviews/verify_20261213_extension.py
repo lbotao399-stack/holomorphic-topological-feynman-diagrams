@@ -4464,6 +4464,26 @@ def verify_vel_edge():
     return [b/(n+e) for n in ("velocity","edge_poles") for e in (".md",".py",".json")]
 
 
+def verify_contact_length():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    p="2026-12-13-"
+    a,c,u=[read(b/(n+".json")) for n in ("handle-descent","character-contact","ordered-character")]
+    j,r=[read(REV/(p+n+".json")) for n in ("handle-jets","contact-rank")]
+    require(len(a["transfer_determinants"])==17 and a["SU2"]["repair_terms"]==588
+            and a["SU2"]["saturated_two_loop_terms"]==63
+            and a["SU2"]["two_loop_ig2_over_pi4"]==j["saturated_hessian"]=="1/32768"
+            and j["exterior_identities"]==512 and len(j["two_axis"])==10,
+            "Two-direction inversion and saturated repair")
+    require(c["SU2"]["rank_before_after"]==[22,23] and c["SU2"]["image_rank"]==48
+            and len(u)==12 and r["pauli_cases"]==90 and len(r["moving_loop"])==13
+            and all((t["order"],t["rank"],t["compressed_rank"])==(n,2*n+6,n+3)
+                    and len(set(t["oriented_color_integrals"]))==1 and
+                    abs(Fraction(t["coefficient"]))==abs(Fraction(t["oriented_color_integrals"][0]))>0
+                    for n,t in enumerate(u,1)), "Order of the trace data")
+    return [d/(n+e) for d,names in ((b,("handle-descent","character-contact","ordered-character")),
+            (REV,(p+"handle-jets",p+"contact-rank"))) for n in names for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4647,6 +4667,7 @@ def assessment():
     evidence += verify_markedbound()
     evidence += verify_planhulls()
     evidence += verify_vel_edge()
+    evidence += verify_contact_length()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
