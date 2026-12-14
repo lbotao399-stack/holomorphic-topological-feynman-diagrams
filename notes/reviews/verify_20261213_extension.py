@@ -6363,6 +6363,19 @@ def verify_rankcube():
                           "cube_sign.cpp","cube_sign.py","cube_sparse.cpp")]
 
 
+def verify_pressure():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    a,x=[read(b/(n+".json")) for n in ("pressure","pressure2117")]
+    require(a["prime"]==1000000007 and a["nodes"]==146 and a["controls"]==1293
+            and a["checked"]==[1293,1293,38]
+            and x["graph"]==2117 and x["structural_zeros"]==32
+            and [p["ratio"] for p in x["tests"]]==["19/144","137/692"]
+            and [p["determinant"] for p in x["tests"]]==["224939/7912273686016","38149891/1218719480020992"]
+            and [p["magnitude"]["lower20"] for p in x["tests"]]==[21782095942186,21896982322365],
+            "Pressure coordinates, trivalent cofactor identity and independent rank responses on two fibres")
+    return [b/(n+e) for n in ("pressure","pressure2117") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6659,6 +6672,7 @@ def assessment():
     evidence += verify_lowclosed()
     evidence += verify_second_sphere()
     evidence += verify_rankcube()
+    evidence += verify_pressure()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
                   "B5": Fraction(191,512), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

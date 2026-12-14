@@ -48,6 +48,10 @@ The [marked cube](cube_rank.md) retains the three rank powers
 together on a single integration domain. It gives 8,217,018
 distinct powers from seventeen placements.
 
+[Pressure coordinates](pressure.md) give the three signed densities
+from a cubic Hessian. The [two distinct ratios on 2117](pressure2117.md)
+persist after integrating the pressure variables at fixed currents.
+
 ## Two coefficients per even order
 
 Let $U_n$ be the positive-loop integral below. Then for every $n\ge2$
