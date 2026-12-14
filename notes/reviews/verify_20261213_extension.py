@@ -5860,6 +5860,17 @@ def verify_riesz_mesh():
     return [b/("riesz_mesh"+e) for e in (".md",".py",".json")]
 
 
+def verify_two_terminal_horn_forms():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x=read(b/"terminal_beta.json")
+    require(x["tests"]==70 and len(x)==3
+            and all(x[k]["raw"]["terms"]==182106 and x[k]["square"]["terms"]==626520
+                    and all(len(x[k][a])==2 and all(Fraction(t)>0 for t in x[k][a])
+                            for a in ("bare","S2")) for k in ("q_less_t","t_less_q")),
+            "Two hypergeometric descriptions on disks 22, 37 and 49")
+    return [b/("terminal_beta"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6126,6 +6137,7 @@ def assessment():
     evidence += verify_regular_flux_extension()
     evidence += verify_commuting_currents()
     evidence += verify_riesz_mesh()
+    evidence += verify_two_terminal_horn_forms()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(93,256), "B6": Fraction(95,128), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

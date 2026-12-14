@@ -14,6 +14,10 @@ $1$ and $S_2$ for each disk. We give two reductions.
   Each differential descends to a curve of genus at most one.
   Their **common cover** in one family can have genus three.
 
+A [separate hypergeometric calculation](terminal_beta.md) gives
+both periods without residual quadrature, including an absolutely
+convergent formula with up to eight indices.
+
 This is a partial evaluation, leaving the two-parameter integrals
 open. We specify a common limit for the separate endpoint pieces,
 without requiring convergence for those pieces individually.
