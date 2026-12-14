@@ -1,6 +1,6 @@
 # evaluate(): single entry point for $K_\Gamma$
 
-[evaluate.py](evaluate.py) · [tests.py](tests.py) → [tests.log](tests.log), [tests_review.log](tests_review.log) · [bench.py](bench.py) → [bench.log](bench.log), [bench.json](bench.json) · [review_scan.py](review_scan.py) → [review_scan.log](review_scan.log) · [REVIEW.md](REVIEW.md) · [htk conventions](../../code/htk/CONVENTIONS.md)
+[evaluate.py](evaluate.py) · [tests.py](tests.py) → [tests.log](tests.log), [tests_review.log](tests_review.log), [tests_c1.log](tests_c1.log) · [bench.py](bench.py) → [bench.log](bench.log), [bench.json](bench.json) · [review_scan.py](review_scan.py) → [review_scan.log](review_scan.log) · [REVIEW.md](REVIEW.md) · [htk conventions](../../code/htk/CONVENTIONS.md)
 
 ```
 export PATH=/Users/libotao/MinerU/.venv/bin:$PATH
@@ -9,6 +9,9 @@ cd REPO/subject/evaluator
 python3 ../atlas/guard.py --rss 3000 --wall 1200 -- python3 tests.py > tests.log        # exit 0 iff all PASS (pre-review run)
 for g in closed,atlas,t1 kappa,t2,defects,series,errors review; do                        # review run, 3 jobs
   python3 ../atlas/guard.py --rss 2000 --wall 1200 -- python3 tests.py --groups $g      # -> tests_review.log
+done
+for g in closed,atlas,t1 kappa,t2,defects,series,errors review,c1; do                     # C1 run, 3 jobs
+  PYTHONDONTWRITEBYTECODE=1 python3 ../atlas/guard.py --rss 2000 --wall 1200 -- python3 tests.py --groups $g  # -> tests_c1.log
 done
 python3 ../atlas/guard.py --rss 2000 --wall 1200 -- python3 review_scan.py --shard K/S  # -> review_scan.jsonl
 python3 review_scan.py --summary                                                          # -> review_scan.log
@@ -21,10 +24,13 @@ python3 bench.py                                                                
 ## 1. API
 
 ```python
-from evaluate import evaluate, Result, UnsupportedCase
+from evaluate import evaluate, cost_estimate, Result, UnsupportedCase
 r = evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto", *,
              cutoffs=None, width=None, max_cells=None, period_timeout=180, polynomial_budget=1,
-             escalate=True, rss_limit=1500, wall_limit=None)
+             escalate=True, rss_limit=1500, wall_limit=None, boundary=None)
+c = cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, method="auto", *,
+                  cutoffs=None, width=None, level=None, boundary=None, polynomial_budget=1,
+                  escalate=True, rss_limit=1500, wall_limit=None)           # §6.1, nothing integrated
 ```
 
 | argument | value |
@@ -43,13 +49,14 @@ r = evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
 | `polynomial_budget` | positive integer $k$: `BulkPolynomial` limits $(\texttt{max\_terms},\texttt{max\_total\_terms},\texttt{max\_minors})=k\cdot(10^6,3\cdot10^6,10^5)$ (first exact attempt) |
 | `escalate` | after a polynomial budget failure ($k<10$): attempts with `ESCALATION_OPTIONS` $=(10^7,4\cdot10^7,10^6)$, Bareiss then Laplace determinants (§3) |
 | `rss_limit`, `wall_limit` | MB, s (`None`: no limit): every exact bulk attempt, `series-parallel`, `oracle` run in a forked child (own process group, period workers included), killed beyond either limit; RSS of the child tree (`ps`, every 0.2 s, every 0.05 s above `rss_limit`/2; parent not counted); both `None`: in process |
+| `boundary` | dict: boundary vertices, image propagators, fixed $t$ (§4b); `method` $\in\{$`auto`, `exact`$\}$ |
 
 `Result`:
 
 | field | value |
 |---|---|
 | `method` | dispatch label (§3) |
-| `kind` | `exact`, `series`, `interval`, `numeric` |
+| `kind` | `exact`, `series`, `interval`, `numeric`, `form` (§4b) |
 | `route` | htk route string / class |
 | `value` | `exact`: `{label: Fraction}`, $K=\sum_{\rm label}q_{\rm label}\cdot{\rm label}$, label $\in\{1,\ \pi^k,\ \sqrt\pi^{\,2k+1},\ \zeta_3,\ \zeta_5,\ \zeta_3^2,\ \pi^k\zeta_m,\dots\}$ written `1`, `pi^k`, `sqrtpi^k`, `z3`, `z3*z3`, `pi^2*z3`; `numeric`: `{"1": float}` |
 | `interval` | $(\ell,u)\in\mathbb Q^2$, $\ell\le K\le u$ (certified) |
@@ -121,6 +128,8 @@ $$
 | $T$ | $n$ | graph | $\kappa$ | `method` label | `kind` | value |
 |---|---|---|---|---|---|---|
 | any | $0$ | single edge | any | `single-edge` (every `method`) | exact | $\chi^{H+T}\prod_{(e,i)}y^i_e$ |
+| any ($D\ge2$) | $\ge1$ | tight, not admissible | $0$ | `sparsity-zero` (every `method`) | exact | $0$ (Cor. 9.5) |
+| any | any | `boundary` given | any | `half-space-images` | form | Thm 4.7 fibre integral at fixed $t$ (§4b) |
 | $\ge2$ | $\ge1$ | admissible | any | `local-vanishing` | exact | $0$ |
 | $1$ | odd | admissible | any | `local-vanishing` | exact | $0$ |
 | $1$ | even | series-parallel | any | `series-parallel` | exact | $\sum_kq_k\pi^k$ |
@@ -154,7 +163,7 @@ Explicit `method`:
 | `boundary` | `ExactFourierBoundary` (requires `cutoffs`) |
 | `oracle` | `htk.oracle.kernel` lattice rule in a guarded child, $T\in\{0,1\}$, $\kappa=0$; numeric, not certified |
 
-Admissibility: $(D-1)|I_S|\le D|V_S|-D-1$ on every subgraph ([atlas](../atlas/README.md)); checked by `bulk_kernels._check_admissible` (chain subsets, $\le20$ chains).
+Admissibility: $(D-1)|I_S|\le D|V_S|-D-1$ on every subgraph ([atlas](../atlas/README.md)) $\iff$ $(D-1)\Gamma$ $(D,D+1)$-tight. $D\ge2$, $\kappa=0$, no `cutoffs`: $(D,D+1)$ pebble game on $(D-1)\Gamma$ first (`sparsity_tight`, [pebble.py](../foundations/checks/pebble.py) `pebble_tight`); not tight → `sparsity-zero`, `route="sparsity (Cor. 9.5)"`, before any other method. Then `bulk_kernels._check_admissible` (chain subsets, $\le20$ chains).
 
 ## 4. Fixed vertices (line defects), $(H,T)=(3,0)$
 
@@ -169,23 +178,40 @@ $$
 \binom{|r|}{r^1}\binom{|t|}{t^1}(16\pi^2)^mf^{(m)}_{(r,t)}=[P^rQ^t]\Bigl(-[P,Q]^m\!\!\int_{1>u_1>\dots>u_{m+1}>0}\prod_i\frac{(|k_i|+1)!}{k_i!}\bigl(u_iP+(1-u_i)Q\bigr)^{k_i}du\Bigr).
 $$
 
+## 4b. Boundary vertices (`boundary=`), Theorem 4.7
+
+Boundary $u=x^R=0$ in a real direction; $v\in V_b$ on $[0,\infty)$, $v\in V_f$ at prescribed heights; edge $e$: $P_{t_e}(u_{e(0)}-u_{e(1)})+\eta_eP_{t_e}(u_{e(0)}+u_{e(1)})$, $\eta_e=+1$ Neumann, $-1$ Dirichlet; $\chi_v=(-1)^{{\rm out}(v)}\prod_{e\ni v}\eta_e$, $c_v=\frac12(e^{2i\kappa_vu_v}-\chi_ve^{-2i\kappa_vu_v})$; fixed $t$; measure $\pi^{-1/2}du$. Formula and checks: [BOUNDARY.md](../foundations/boundary/BOUNDARY.md), `check_boundary.formula_total` (imported unchanged). `method` $\in\{$`auto`, `exact`$\}$; `method="boundary"` (heat-boundary `cutoffs`, §3) is unrelated.
+
+| form | keys | directions |
+|---|---|---|
+| short | `t` ($N$ positive rationals); `eta` ($\pm1$ or $N$-tuple); `vertices` (list: height $0$, or `{v: height}`); `direction` $j$ ($0\le j<T$, default $0$) | $0..H-1$ holomorphic, root fixed at $0$, sources `lam`; $H+j$ boundary, `vertices` fixed, others on $[0,\infty)$, sources `kappa`; other real: root fixed at $0$, sources `kappa`. `lam`: $nv-1$ or $nv$ rows or dict; `kappa`: $nv$ rows or dict; no balance condition; $T\ge1$ |
+| full | `t`; `directions`: list of `{"kind": "hol"/"real", "fixed", "source", "anti", "eta"}` (BOUNDARY.md §0) | as given; `lam = kappa = None`; #`hol` $=H$, #`real` $=T$ |
+
+$$
+\int_{X_b}\Big(\bigwedge_eP_e\Big)e^{\rm src}=\sum_{(U,\Phi)\in\texttt{value}}\prod_aU_a^{-w_a}\,e^{\Phi}\sum_{{\rm mask}}c_{\rm mask}\,\omega_{\rm mask},\qquad w_a=1\ (\text{hol}),\ \tfrac12\ (\text{real}),\quad c,\Phi\in\mathbb Q(i).
+$$
+
+`value` $=\{(U,\Phi):\{{\rm mask}:c\}\}$; $\omega_{\rm mask}$: wedge of `evidence["bits"]` (`dt e`, `du[a,v]`, `dzb[a,v]`) in increasing bit order; `as_sympy()`: one commuting symbol per wedge. `evidence`: `w`, `bits`, `boundary_directions`, `k` $=\sum_{a\in\partial}|V^a_b|$, `sign_patterns` $=\sum_{a\in\partial}2^N+\#\{a\notin\partial\}$, `nonunimodular_patterns`. Bubble $(0,1),(1,0)$, $(H,T)=(0,1)$, $\kappa=0$: $\eta/2$ (Calc. 4.8).
+
 ## 5. Unsupported (`UnsupportedCase`)
 
 | case | message names |
 |---|---|
 | word slot $(e,a)$ with $H\le a<H+T$ (topological-current insertion) | `topological-current insertion` |
-| tight non-admissible graph (UV subdivergence) | `non-admissible graph` |
+| tight non-admissible graph (UV subdivergence) at $\kappa\ne0$ or with `cutoffs` ($\kappa=0$: `sparsity-zero`, §3) | `non-admissible graph` |
 | more than 20 series chains in the admissibility check | `admissibility check` |
 | `method="exact"`/`"periods"` where htk has only a series, or every attempt killed | `no exact value` (+ `rss_limit` / `wall_limit`) |
 | `method="series-parallel"`, `"oracle"`: child killed | `stopped`, `rss_limit` / `wall_limit` |
 | `method="series-parallel"` on a non-SP graph | `not series-parallel` |
 | `method="oracle"` at $T\ge2$ or $\kappa\ne0$ | `oracle` |
 | heat boundary of a zero-loop graph | `zero-loop` |
+| `boundary` with a current word | `current word` |
+| `boundary`: integrated boundary vertex with $\chi_v=+1$, $\kappa_v=0$ ($c_v=0$; erf terms, BOUNDARY.md §7.1) | `chi = +1` |
 | fixed vertices: $(H,T)\ne(3,0)$; $\kappa$; `lam`; graph not a caterpillar; gauge box at $m\ge2$; other numerators (e.g. `chain.integrated` gravity boxes, wilson-cubic, 4d-cs-crossing) | `fixed vertices`; `gauge-box numerator` |
 
-Not in the API: $K_\Gamma(\lambda;z)$ at $z\ne0$ beyond Taylor coefficients (`word`); non-tight graphs ($N-1\ne n(H+T)$, `ValueError`).
+Not in the API: $K_\Gamma(\lambda;z)$ at $z\ne0$ beyond Taylor coefficients (`word`); non-tight graphs ($N-1\ne n(H+T)$, `ValueError`); Schwinger integration of `boundary` graphs (BOUNDARY.md §7.6).
 
-`ValueError` also for: word power $\notin\mathbb Z_{\ge0}$; `cutoffs` with `method` $\notin\{$`auto`, `boundary`$\}$; `polynomial_budget` not a positive integer; `rss_limit`, `wall_limit` $\le0$; self-loops; isolated vertex labels.
+`ValueError` also for: word power $\notin\mathbb Z_{\ge0}$; `cutoffs` with `method` $\notin\{$`auto`, `boundary`$\}$; `polynomial_budget` not a positive integer; `rss_limit`, `wall_limit` $\le0$; self-loops; isolated vertex labels; `boundary` with `cutoffs`, `fixed`, `method` $\notin\{$`auto`, `exact`$\}$, short form at $T=0$, `t` not $N$ positive rationals, $\eta\notin\{\pm1\}$, `eta` in a holomorphic direction, full form with `lam`/`kappa` or direction kinds $\ne(H,T)$ (`TypeError`: float/bool data).
 
 `auto` with default arguments on values.json entries without an exact value before the review (`tests.atlas_case` sources; [review_scan.log](review_scan.log); pre-review results: [tests.log](tests.log), [bench.log](bench.log)):
 
@@ -289,9 +315,27 @@ Review scan (this evaluator, `review_scan.py`, default arguments): every `values
 | 6 | 3 | 0 | 242 | 242 | 4.3 | 79.6 | 1562 |
 | 6 | 3 | 1 | 242 | 242 | 0.2 | 0.3 | 12 |
 
+### 6.1 Stated cost per route (`cost_estimate`)
+
+`cost_estimate(edges, H, T, ...)` (arguments of `evaluate`; `level`: series order $\ell$) $\to$ `{route, kind, statement, bound, measured, guard, fallback, n, N, D}` before evaluation; graph recognition only (pebble game, `sp_reduce` plan, `ExactFourierBoundary` segments), nothing integrated. `measured`: same class in [review_scan.jsonl](review_scan.jsonl) ($D,n,T$), else [bench.json](bench.json) (method, $n$, $T$). `guard`: `attempts`, `rss_limit`, `wall_limit`, `wall_bound_s` $=$ attempts $\times$ `wall_limit`.
+
+| route | stated cost, every $n$ | `bound` | c1 test |
+|---|---|---|---|
+| `single-edge` | $O(|w|)$ | `operations` | route |
+| `sparsity-zero` | $(D-1)N$ pebble insertions, each $\le D+2$ searches over $|V|+(D-1)N$ | `pebble_insertions`, `pebble_steps` | route |
+| `local-vanishing` | admissibility: pebble game, $\le2^{\#\rm chains}-1$ chain subsets | `pebble_insertions`, `chain_subsets` | route |
+| `series-parallel` | Prop. 8.10: $\le\binom{nq'-1}{N-1}$ periods, each $N-2$ Beta factors and one bigon factor; $q'=H(n+1)+\frac T2(n+1)+|w|$ | `q'`, `periods`, `beta_factors_per_period`, `beta_factors` | 6 graphs: `sp_reduce` $N-1$ coordinates; $P/t_0=\mathcal D\,U^{q'-{\rm power}}$: monomials $\le$ `periods`, degree $nq'-N$ |
+| `holomorphic-cube-series` | ${\rm cells}(\ell)=\tau(\Gamma)\,n!\,2^{\ell(N-1)}$, levels $0..\ell$ refined; one interval determinant of size $nH$ per cell | `charts`, `cells`, `cells_cumulative` | $C_3$ width $\frac12$, $\frac1{10}$: 255, 16383 $=$ measured |
+| `local-fourier-circuit` | ${\rm cells}(\ell)=N(s2^\ell)^{N-1}$, $\varepsilon=1$, $L=\lceil8\,{\rm tail}(1)/\text{width}\rceil^4$, $s$ dyadic segments of $[1,L]$ | `cells`, `segments`, `upper_cutoff` | $\theta(1,1,1)$ width 64, 16: 1083, 8748 $=$ measured |
+| `fourier-boundary` | ${\rm cells}(\ell)=N(s2^\ell)^{N-1}$; $s=1$ (finite $L$), dyadic segments of $[\varepsilon,L(\text{width})]$ ($L=\infty$) | `cells`, `segments`, `upper_cutoff` | bigon $(2,14)$, $(2,\infty)$: 512, 1152 $=$ measured |
+| `exact-attempts` (non-SP: `scalar-periods`, `zero-polynomial`, `series-fibre*`, `saved-source-polynomial`, ...) | no a priori bound; guard: wall $\le$ attempts $\times$ `wall_limit`, RSS $\le$ `rss_limit`; measured class; `fallback`: series cells | `guard`, `measured`, `fallback` | D2n3-1, D3n3-2, D2n4-1: run within guard and class |
+| `oracle-lattice` | $\le2\cdot6\cdot10^7$ lattice points, $N-1$ coordinates | `lattice_points` | route |
+| `half-space-images` | $\sum_{a\in\partial}2^N+\#\{a\notin\partial\}$ sign patterns, each one exact elimination and the Wick expansion of $m_a=N-|V^a_b|$ rows | `sign_patterns`, `eliminations`, `m` | 3 cases: `sign_patterns`; form degree $=\sum_am_a$ |
+| `defect-*` | closed forms; measured | — | route |
+
 ## 7. Tests
 
-`tests.py` (seed 20261214); `tests.log` (pre-review evaluator): 152 tests, 152 PASS, 0 FAIL, 826.8 s wall, peak RSS 938 MB (load average 70–170 on 14 cores during the run). `tests_review.log` (this evaluator, 3 guarded jobs `--rss 2000 --wall 1200`): 234 tests, 234 PASS, 0 FAIL (closed, atlas, $T=1$: 92, 188 s, 749 MB; $\kappa$, $T\ge2$, defects, series, errors: 60, 353 s, 1315 MB; review: 82, 174 s, 1032 MB).
+`tests.py` (seed 20261214); `tests.log` (pre-review evaluator): 152 tests, 152 PASS, 0 FAIL, 826.8 s wall, peak RSS 938 MB (load average 70–170 on 14 cores during the run). `tests_review.log` (this evaluator, 3 guarded jobs `--rss 2000 --wall 1200`): 234 tests, 234 PASS, 0 FAIL (closed, atlas, $T=1$: 92, 188 s, 749 MB; $\kappa$, $T\ge2$, defects, series, errors: 60, 353 s, 1315 MB; review: 82, 174 s, 1032 MB). `tests_c1.log` (this evaluator with §3 `sparsity-zero`, §4b, §6.1; 3 concurrent guarded jobs `--rss 2000 --wall 1200`): 341 tests, 341 PASS, 0 FAIL (closed, atlas, $T=1$: 92, 117 s, 808 MB; $\kappa$, $T\ge2$, defects, series, errors: 60, 254 s, 1271 MB; review, c1: 189, 165 s, 976 MB). Changed expectations (inputs kept): errors banana$_3$ $(2,0)$ and review rejections dbl at $(3,0)$, $(2,1)$, $(1,2)$: `UnsupportedCase` → exact $0$ by `sparsity-zero`; at $(2,1)$, $(1,2)$ also $\kappa\ne0$ → `UnsupportedCase` (unchanged).
 
 | group | tests | content |
 |---|---|---|
@@ -302,13 +346,16 @@ Review scan (this evaluator, `review_scan.py`, default arguments): every `values
 | $T\ge2$ | 13 | polygons and thetas, $(H,T)\in\{(0,2),(1,2),(2,2),(0,3),(1,3),(3,2),(2,3),(0,4)\}$, $\kappa\ne0$, words: $K=0$ |
 | fixed vertices | 7 | gauge box $(2w+z)/96$; 336 coefficients $=$ Fernández (C.10) closed form (`check_gauge.published`); relabelled path; ordered fan $m=1$: $1/(32\pi^2)$; $m=2$: $\frac1{60(16\pi^2)^2}$, reversed $-\frac1{40(16\pi^2)^2}$; zero modes $m=1..7$: $\frac{(-1)^{m+1}}{(16\pi^2)^m(m+1)!}$; 100 coefficients $=$ published recurrence (`coefficients.coefficient`) |
 | series / oracle | 5 | cube series $C_3$: $[\ell,u]\ni\frac12$; local Fourier circuit $\theta(1,1,1)$: $[\ell,u]\ni\pi$; V0603 `auto` → `holomorphic-cube-series` after 3 attempts; V0603 `exact` (`escalate=False`) → `UnsupportedCase`; oracle $C_3$ |
-| errors | 19 | §5 and `ValueError` paths |
+| errors | 19 | §5 and `ValueError` paths; non-admissible banana$_3$ subgraph $(2,0)$: `sparsity-zero` |
 | review: $n=0$ | 8 | $(H,T)\in\{(1,0),(2,0),(3,0),(0,1),(1,1),(2,1),(4,1),(2,2)\}$, edges $(0,1)$, $(1,0)$, every `method`: $K=\chi^{D}\prod y$ |
 | review: covariance | 16 | single edge (5 $(H,T)$), D2n1-1, D2n2-1 ×2, D2n3-1, D2n3-2, D3n2-1, D3n2-2, D3n3-2, D4n2-1, D2n4-1, $\theta(1,1,1)$; 2 random $(\pi,\sigma,R)$, root moved, words $\le2$: $K'=\mathrm{sgn}(\pi)^D\mathrm{sgn}(\sigma)^{D+1}(-1)^{D|R|+\#w\cap R}K$ |
 | review: scaling | 6 | $K(c\lambda)=c^{nH+|w|}K(\lambda)$, $c=-\frac32$, $n=0,2,3,4$ |
 | review: conservation | 6 | $\sum_eB_{ev}K[w,(e,i)]=\lambda^i_vK[w]$, every vertex (root included) and component |
 | review: zeros | 10 | $T\ge2$ atlas graphs, 5 methods, $\kappa\ne0$, words; $T=1$ odd $n$: $0$ $=$ `brute.density` at 2 rational $t$ |
 | review: $\kappa$ | 6 | formats ($nv-1$ rows, $nv$ rows, dict) on non-SP D2n4-1 $(1,1)$: $K(\kappa)=K(0)$; 4 rejections; oracle at $\kappa=0$ |
-| review: rejections | 16 | non-tight, non-admissible ($T=0,1,2$), self-loop, isolated vertex, word powers, float sources, sources at $H=0$, `cutoffs` + `method`, $\varepsilon>L$, `rss_limit`, `polynomial_budget`; power $0$ |
+| review: rejections | 16 | non-tight, non-admissible ($T=0,1,2$: `sparsity-zero`; $\kappa\ne0$: rejected), self-loop, isolated vertex, word powers, float sources, sources at $H=0$, `cutoffs` + `method`, $\varepsilon>L$, `rss_limit`, `polynomial_budget`; power $0$ |
 | review: methods | 8 | `auto` $=$ `exact` $=$ `series-parallel` $=$ `periods` on 6 SP graphs; non-SP D2n3-1: `auto` $=$ `periods` $=$ unguarded; exact vs `oracle` on 3 graphs |
 | review: exact routes | 6 | `LaplaceBulkPolynomial` $=$ Bareiss on 5 graphs; values_computed C0174, C0432, C0697, C0895 $=$ stored; refusal at `rss_limit=150`, `wall_limit=0.5` |
+| c1: sparsity | 15 | $(D,n)\in\{2,3,4\}\times\{1,..,4\}$: 3 random non-admissible graphs each (spanning tree $+$ extra edges, $N=Dn+1$): brute-force $(D,D+1)$-sparsity false, `_check_admissible` rejects, $T=0..\min(D,2)$, methods cycled, words $\le2$: exact $0$; `brute.density` $=0$ at 2 rational $t$ ($T=0$, $N\le13$; $T=1$, $N\le11$; 120 densities); 225 random graphs: pebble $=$ brute force $=$ `_check_admissible`; 5 admissible atlas graphs: route unchanged, density $\ne0$; $\kappa\ne0$, `cutoffs`: rejected |
+| c1: boundary | 68 | 48 random graphs (check_boundary chk2 replay, seed 20261214): `evaluate` $=$ route 1 (half-line, residue $0$) $=$ route 2 (unfolded), keys/terms $=$ check_boundary_cases.log; 52 zero draws; bubble $\eta/2$ (3 $t$, short and full form), $\kappa\ne0$ closed form; wrong $\eta$: $\ne$ route 1 in 46/48, 2 refused ($\chi=+1$), bubble $-\frac12$; edge reversal with $\eta_e\to-\eta_e$: $(-1)^D$ 48/48; short form $=$ route 1 $=$ route 2 (3); 13 errors |
+| c1: cost | 24 | SP (6): route, $N-1$ coordinates, monomials of $P/t_0$ $\le\binom{nq'-1}{N-1}$, degree $nq'-N$; cube cells 255, 16383; Fourier cells 1083, 8748; boundary cells 512, 1152 ($=$ measured); exact non-SP (3) within guard and measured class; 6 route predictions; boundary (3): `sign_patterns`, form degree $\sum_am_a$ |

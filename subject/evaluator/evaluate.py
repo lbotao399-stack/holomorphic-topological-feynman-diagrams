@@ -2,16 +2,21 @@
 
     evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto", *,
              cutoffs=None, width=None, max_cells=None, period_timeout=180, polynomial_budget=1,
-             escalate=True, rss_limit=1500, wall_limit=None) -> Result
+             escalate=True, rss_limit=1500, wall_limit=None, boundary=None) -> Result
+    cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, method="auto", *,
+                  cutoffs=None, width=None, level=None, boundary=None, ...) -> dict
 
 Bulk graphs (fixed=None) dispatch to htk.bulk_kernels.evaluate_bulk, htk.spred,
-htk.bulk_fourier_boundary and htk.oracle.  Fixed (line-defect) vertices dispatch to
-explore/line-defects/chain.py and explore/line-defects/higher_f/interval.py.
+htk.bulk_fourier_boundary and htk.oracle; (D-1)Gamma not (D,D+1)-tight (pebble game,
+subject/foundations/checks/pebble.py): exact 0 (Cor. 9.5).  Fixed (line-defect) vertices dispatch to
+explore/line-defects/chain.py and explore/line-defects/higher_f/interval.py.  boundary=...: fixed-t
+image-propagator fibre integral of Theorem 4.7 (subject/foundations/boundary/check_boundary.py).
 Exact bulk routes run in a forked child under rss_limit / wall_limit (_run_guarded);
 BulkPolynomial determinants of size <= LAPLACE_MAX use Laplace expansion (_laplace).
 Conventions, domain and cost: README.md in this directory.
 """
 import importlib.util
+import json
 import os
 import pickle
 import signal
@@ -23,6 +28,7 @@ from collections import Counter
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from fractions import Fraction
+from math import comb, factorial
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -38,7 +44,8 @@ from htk.simplex import PiNumber  # noqa: E402
 from htk.spred import sp_reduce, NotSeriesParallel  # noqa: E402
 
 __all__ = ["evaluate", "Result", "UnsupportedCase", "METHODS", "canonical_label", "sign_n", "tree_sign",
-           "LaplaceBulkPolynomial", "ESCALATION_OPTIONS"]
+           "LaplaceBulkPolynomial", "ESCALATION_OPTIONS", "sparsity_tight", "boundary_directions",
+           "cost_estimate", "SPARSITY_ROUTE", "BOUNDARY_ROUTE"]
 
 METHODS = ("auto", "exact", "series-parallel", "periods", "series", "boundary", "oracle")
 
@@ -281,12 +288,14 @@ def _label_sympy(label):
 
 @dataclass
 class Result:
-    """method: dispatch label (README table); kind: exact | series | interval | numeric.
+    """method: dispatch label (README table); kind: exact | series | interval | numeric | form.
 
     exact     value = {canonical label: Fraction}, K = sum_label value[label] * label
     series    series = htk object with certified .enclose(width) / .interval(level); interval None
     interval  as series, plus interval = (lower, upper) certified for the requested width
     numeric   value = {"1": float}, error = oracle estimate (not certified)
+    form      boundary route: value = {(U, Phi): {mask: c}}, fibre integral
+              sum c prod_a U_a^(-w_a) e^Phi omega_mask (README section 4b); c, Phi Gaussian rationals (.re, .im)
     """
     method: str
     kind: str
@@ -307,6 +316,8 @@ class Result:
         import sympy as sp
         if self.value is None:
             raise ValueError("no exact value (kind=%s)" % self.kind)
+        if self.kind == "form":
+            return _form_sympy(self.value, self.evidence["w"], self.evidence["bits"])
         total = sp.Integer(0)
         for label, c in self.value.items():
             coeff = sp.Rational(c.numerator, c.denominator) if isinstance(c, Fraction) else sp.Float(c)
@@ -389,13 +400,8 @@ def _word(word, G, H, T):
 
 
 def _check_bulk(G, H, T):
-    if not G.is_connected():
-        raise ValueError("the graph is not connected")
-    n, N = G.loops, G.ne
-    if N != (H + T) * n + 1:
-        raise ValueError("degree mismatch: |I| = %d but (H+T)n+1 = %d; Omega_Gamma has degree n(H+T) "
-                         "and K_Gamma is defined only for |I|-1 = n(H+T)" % (N, (H + T) * n + 1))
-    if n == 0:
+    _check_tight(G, H, T)
+    if G.loops == 0:
         return
     try:
         _check_admissible(G, H + T)
@@ -544,6 +550,299 @@ def _defect(G, H, T, lam, kappa, word, fixed, method):
                           "(gauge box: hol, bar[, tangent]; ordered fan: r, t, outputs)" % sorted(word))
 
 
+# ---------------------------------------------------------------------------- subject/foundations modules
+
+def _load_foundation(name, path):
+    """Import a subject/foundations script unchanged: no bytecode written there, sys.path restored."""
+    if name in sys.modules:
+        return sys.modules[name]
+    saved_path, saved_flag = list(sys.path), sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        return _load(name, path, Path(path).parent)
+    finally:
+        sys.path[:] = saved_path
+        sys.dont_write_bytecode = saved_flag
+
+
+def _pebble_module():
+    return _load_foundation("htk_foundations_pebble", REPO / "subject/foundations/checks/pebble.py")
+
+
+def _boundary_module():
+    return _load_foundation("htk_foundations_check_boundary",
+                            REPO / "subject/foundations/boundary/check_boundary.py")
+
+
+# ---------------------------------------------------------------------------- sparsity zero (Cor. 9.5)
+
+SPARSITY_ROUTE = "sparsity (Cor. 9.5)"
+
+
+def sparsity_tight(G, D):
+    """(D-1)Gamma (D,D+1)-tight by the pebble game of subject/foundations/checks/pebble.py.
+
+    D >= 2, N = Dn+1, Gamma connected: True iff Gamma is admissible (Cor. 9.5, label prop:matroid)."""
+    pb = _pebble_module()
+    ok, left = pb.pebble_tight(G.nv, pb.fold(G.edges, D), D, D + 1)
+    return bool(ok) and left == D + 1
+
+
+def _zero_rows(rows):
+    if rows is None:
+        return True
+    values = rows.values() if isinstance(rows, dict) else rows
+    return not any(Fraction(x) for row in values for x in row)
+
+
+def _check_tight(G, H, T):
+    if not G.is_connected():
+        raise ValueError("the graph is not connected")
+    n, N = G.loops, G.ne
+    if N != (H + T) * n + 1:
+        raise ValueError("degree mismatch: |I| = %d but (H+T)n+1 = %d; Omega_Gamma has degree n(H+T) "
+                         "and K_Gamma is defined only for |I|-1 = n(H+T)" % (N, (H + T) * n + 1))
+
+
+def _sparsity_zero(G, H, T, kappa):
+    """Exact 0 if (D-1)Gamma is not (D,D+1)-tight: Omega_Gamma = 0 identically (Cor. 9.5); None otherwise.
+
+    Applies at kappa = 0 (Lemma 9.4 and the T=0 proof are statements about Omega_Gamma; the local value at
+    kappa != 0, Thm 4.1, is defined for admissible graphs only)."""
+    D = H + T
+    if D < 2 or G.loops == 0 or not _zero_rows(kappa):
+        return None
+    if sparsity_tight(G, D):
+        return None
+    return Result(method="sparsity-zero", kind="exact", route=SPARSITY_ROUTE, H=H, T=T, n=G.loops, N=G.ne,
+                  value={}, evidence={"pebble_game": "(D,D+1) = (%d,%d) on (D-1)Gamma: an edge is rejected"
+                                      % (D, D + 1), "folded_edges": (D - 1) * G.ne,
+                                      "reason": "(D-1)Gamma not (D,D+1)-tight: Omega_Gamma = 0 identically",
+                                      "source": "subject/foundations/text/sections/s09_quantization.tex "
+                                                "prop:matroid; subject/foundations/checks/pebble.py"})
+
+
+# ---------------------------------------------------------------------------- boundary vertices (Thm 4.7)
+
+BOUNDARY_ROUTE = "thm:bdry (Theorem 4.7), check_boundary.formula_total"
+_BOUNDARY_SHORT = {"t", "eta", "vertices", "direction"}
+_BOUNDARY_FULL = {"t", "directions"}
+
+
+def _rat(x, what):
+    if isinstance(x, (bool, float, complex)):
+        raise TypeError("%s: exact rational required, got %r" % (what, x))
+    return Fraction(x)
+
+
+def _gauss(x, what):
+    QI = _boundary_module().QI
+    if isinstance(x, QI):
+        return x
+    if hasattr(x, "re") and hasattr(x, "im"):
+        return QI(_rat(x.re, what), _rat(x.im, what))
+    if isinstance(x, (tuple, list)) and len(x) == 2:
+        return QI(_rat(x[0], what), _rat(x[1], what))
+    return QI(_rat(x, what))
+
+
+def _eta(eta, N, what):
+    if isinstance(eta, (int, Fraction)) and not isinstance(eta, bool):
+        eta = (eta,) * N
+    eta = tuple(eta)
+    if len(eta) != N or any(isinstance(h, bool) or h not in (1, -1) for h in eta):
+        raise ValueError("%s: eta is +1 (Neumann) or -1 (Dirichlet), or a tuple of N=%d such values" % (what, N))
+    return tuple(int(h) for h in eta)
+
+
+def _vertex_rows(rows, nv, width, name, allow_nonroot):
+    out = [[Fraction(0)] * width for _ in range(nv)]
+    if rows is None:
+        return out
+    if isinstance(rows, dict):
+        items = rows.items()
+    else:
+        rows = list(rows)
+        if len(rows) == nv - 1 and allow_nonroot:
+            rows = rows + [[0] * width]
+        if len(rows) != nv:
+            raise ValueError("boundary: %s needs %s rows or {vertex: row} (no balance condition)"
+                             % (name, "nv-1 or nv" if allow_nonroot else "nv"))
+        items = enumerate(rows)
+    for v, row in items:
+        v = int(v)
+        if not 0 <= v < nv or len(row) != width:
+            raise ValueError("boundary: %s row of vertex %s: vertex outside 0..%d or length != %d"
+                             % (name, v, nv - 1, width))
+        out[v] = [_rat(x, name) for x in row]
+    return out
+
+
+def boundary_directions(G, H, T, lam, kappa, boundary):
+    """(t, directions) of Theorem 4.7 in the data format of subject/foundations/boundary/BOUNDARY.md section 0.
+
+    Short form {"t", "eta", "vertices", "direction"}: directions 0..H-1 holomorphic, H..H+T-1 real; boundary
+    direction H+direction (default direction 0): vertices fixed at u = height ({v: height}, or a set: height 0),
+    the others integrated on [0, inf), source kappa; every other direction: root nv-1 fixed at 0 (bulk gauge),
+    sources lam (holomorphic) and kappa (real).  Full form {"t", "directions": [spec, ...]}: specs as given
+    (kind, fixed, source, anti, eta), lam = kappa = None.
+    """
+    if not isinstance(boundary, dict):
+        raise ValueError("boundary must be a dict (README section 4b)")
+    keys = set(boundary)
+    nv, N, root = G.nv, G.ne, G.nv - 1
+    if "t" not in boundary:
+        raise ValueError("boundary: 't' (Schwinger times, N positive rationals) is required: Theorem 4.7 is a "
+                         "fixed-t identity")
+    t = [_rat(x, "boundary t") for x in boundary["t"]]
+    if len(t) != N or any(x <= 0 for x in t):
+        raise ValueError("boundary: t must be N=%d positive rationals" % N)
+    if "directions" in boundary:
+        if keys - _BOUNDARY_FULL:
+            raise ValueError("boundary: full form takes keys %s, got %s" % (sorted(_BOUNDARY_FULL), sorted(keys)))
+        if lam is not None or kappa is not None:
+            raise ValueError("boundary: full form carries its sources in the direction specs; lam = kappa = None")
+        specs = list(boundary["directions"])
+        dirs = []
+        for a, d in enumerate(specs):
+            what = "boundary direction %d" % a
+            if not isinstance(d, dict) or d.get("kind") not in ("hol", "real") or \
+                    set(d) - {"kind", "fixed", "source", "anti", "eta"}:
+                raise ValueError("%s: dict with kind 'hol' | 'real' and keys fixed, source, anti, eta" % what)
+            fixed, source = dict(d.get("fixed") or {}), dict(d.get("source") or {})
+            if any(not 0 <= int(v) < nv for v in list(fixed) + list(source) + list(d.get("anti") or {})):
+                raise ValueError("%s: vertex outside 0..%d" % (what, nv - 1))
+            if d["kind"] == "hol":
+                if d.get("eta") is not None:
+                    raise ValueError("%s: boundary conditions eta exist in real directions only" % what)
+                fx = {}
+                for v, X in fixed.items():
+                    if not isinstance(X, (tuple, list)) or len(X) != 2:
+                        raise ValueError("%s: holomorphic fixed vertex %s needs (z, zbar)" % (what, v))
+                    fx[int(v)] = (_gauss(X[0], what), _gauss(X[1], what))
+                dirs.append(dict(kind="hol", fixed=fx,
+                                 source={int(v): _gauss(x, what) for v, x in source.items()},
+                                 anti={int(v): _gauss(x, what) for v, x in (d.get("anti") or {}).items()},
+                                 eta=None))
+            else:
+                if d.get("anti"):
+                    raise ValueError("%s: anti-holomorphic sources exist in holomorphic directions only" % what)
+                eta = None if d.get("eta") is None else _eta(d["eta"], N, what)
+                dirs.append(dict(kind="real", fixed={int(v): _rat(x, what) for v, x in fixed.items()},
+                                 source={int(v): _rat(x, what) for v, x in source.items()}, eta=eta))
+        if sum(d["kind"] == "hol" for d in dirs) != H or sum(d["kind"] == "real" for d in dirs) != T:
+            raise ValueError("boundary: the direction specs must contain H=%d holomorphic and T=%d real "
+                             "directions" % (H, T))
+        return t, dirs
+    if keys - _BOUNDARY_SHORT or "eta" not in keys:
+        raise ValueError("boundary: short form takes keys %s ('t', 'eta' required), got %s"
+                         % (sorted(_BOUNDARY_SHORT), sorted(keys)))
+    if T < 1:
+        raise ValueError("boundary: the boundary x^R = 0 lies in a topological direction; T >= 1 required")
+    j = boundary.get("direction", 0)
+    if isinstance(j, bool) or int(j) != j or not 0 <= j < T:
+        raise ValueError("boundary: direction is a topological index 0..%d" % (T - 1))
+    j = int(j)
+    eta = _eta(boundary["eta"], N, "boundary")
+    verts = boundary.get("vertices") or {}
+    verts = {int(v): _rat(h, "boundary height") for v, h in verts.items()} if isinstance(verts, dict) \
+        else {int(v): Fraction(0) for v in verts}
+    if any(not 0 <= v < nv for v in verts):
+        raise ValueError("boundary: vertex outside 0..%d" % (nv - 1))
+    if H == 0 and lam is not None:
+        raise ValueError("sources lam given at H=0")
+    lam_rows = _vertex_rows(lam, nv, H, "lam", True)
+    kap_rows = _vertex_rows(kappa, nv, T, "kappa", False)
+    QI = _boundary_module().QI
+    dirs = []
+    for i in range(H):
+        dirs.append(dict(kind="hol", fixed={root: (QI(0), QI(0))},
+                         source={v: QI(lam_rows[v][i]) for v in range(nv) if v != root and lam_rows[v][i]},
+                         anti={}, eta=None))
+    for jj in range(T):
+        if jj == j:
+            dirs.append(dict(kind="real", fixed=dict(verts),
+                             source={v: kap_rows[v][jj] for v in range(nv) if v not in verts and kap_rows[v][jj]},
+                             eta=eta))
+        else:
+            dirs.append(dict(kind="real", fixed={root: Fraction(0)},
+                             source={v: kap_rows[v][jj] for v in range(nv) if v != root and kap_rows[v][jj]},
+                             eta=None))
+    return t, dirs
+
+
+def _form_labels(N, dirs, bits):
+    labels = {e: "dt%d" % e for e in range(N)}
+    for a, (d, fb) in enumerate(zip(dirs, bits)):
+        for v, b in fb.items():
+            labels[b] = "d%s[%d,%d]" % ("zb" if d["kind"] == "hol" else "u", a, v)
+    return labels
+
+
+def _form_symbol(mask, labels):
+    import sympy as sp
+    names = [labels[b] for b in sorted(labels) if mask >> b & 1]
+    return sp.Integer(1) if not names else sp.Symbol("^".join(names), commutative=True)
+
+
+def _qi_sympy(c):
+    import sympy as sp
+    re, im = (Fraction(c.re), Fraction(c.im)) if hasattr(c, "re") else (Fraction(c), Fraction(0))
+    return sp.Rational(re.numerator, re.denominator) + sp.I * sp.Rational(im.numerator, im.denominator)
+
+
+def _form_sympy(value, w, labels):
+    import sympy as sp
+    total = sp.Integer(0)
+    for (Us, phi), form in value.items():
+        pref = sp.exp(_qi_sympy(phi))
+        for U, wa in zip(Us, w):
+            pref *= sp.Rational(Fraction(U).numerator, Fraction(U).denominator) ** -sp.Rational(
+                Fraction(wa).numerator, Fraction(wa).denominator)
+        for mask, c in form.items():
+            total += _qi_sympy(c) * pref * _form_symbol(mask, labels)
+    return total
+
+
+def _boundary(G, H, T, lam, kappa, word, fixed, method, cutoffs, boundary):
+    """Theorem 4.7 at fixed t: 2^-k sum_{sigma in Sigma} w_eta(sigma) ... (BOUNDARY.md section 3)."""
+    if method not in ("auto", "exact"):
+        raise ValueError("boundary: method 'auto' or 'exact' (one route: Theorem 4.7), not %r" % method)
+    if cutoffs is not None or fixed is not None:
+        raise ValueError("boundary: cutoffs and fixed are not used (fixed vertices: boundary['vertices'] or "
+                         "the direction specs)")
+    if word:
+        raise UnsupportedCase("boundary with a current word: Theorem 4.7 has vertex sources only "
+                              "(vertex numerators: kappa-derivatives of the projected sources, BOUNDARY.md "
+                              "section 3; not implemented)")
+    cb = _boundary_module()
+    t, dirs = boundary_directions(G, H, T, lam, kappa, boundary)
+    nv, N = G.nv, G.ne
+    for a, d in enumerate(dirs):
+        if d["eta"] is None:
+            continue
+        for v in range(nv):
+            if v not in d["fixed"] and cb.chi(nv, G.edges, d["eta"], v) > 0 and not d["source"].get(v, 0):
+                raise UnsupportedCase("boundary direction %d, vertex %d: chi = +1 and kappa = 0; the projected "
+                                      "source c = (1 - chi)/2 = 0, the plain half-line integral has erf terms "
+                                      "(BOUNDARY.md section 7.1, not covered)" % (a, v))
+    total, per, nonunimodular = cb.formula_total(nv, list(G.edges), t, dirs)
+    bits = cb.assign_bits(nv, N, dirs)
+    labels = _form_labels(N, dirs, bits)
+    bdry = [a for a, d in enumerate(dirs) if d["eta"] is not None]
+    return Result(method="half-space-images", kind="form", route=BOUNDARY_ROUTE, H=H, T=T, n=G.loops, N=N,
+                  value=total,
+                  normalization="int_{X_b} (wedge_e P_e) e^src, measure pi^(-1/2) du, fixed t (s04 Theorem 4.7) "
+                                "= sum_{(U,Phi)} prod_a U_a^(-w_a) e^Phi sum_mask c omega_mask",
+                  evidence={"t": t, "directions": dirs, "w": [Fraction(1) if d["kind"] == "hol" else Fraction(1, 2)
+                                                             for d in dirs],
+                            "bits": labels, "boundary_directions": bdry,
+                            "k": sum(sum(1 for v in range(nv) if v not in dirs[a]["fixed"]) for a in bdry),
+                            "sign_patterns": sum(2 ** N if d["eta"] is not None else 1 for d in dirs),
+                            "nonunimodular_patterns": nonunimodular,
+                            "source": "subject/foundations/boundary/BOUNDARY.md; check_boundary.log (48/48)"})
+
+
 # ---------------------------------------------------------------------------- exact bulk routes
 
 def _stages(budget, escalate):
@@ -626,7 +925,7 @@ def _exact_bulk(G, lam, H, T, w, method, common, budget, escalate, rss_limit, wa
 
 def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto", *,
              cutoffs=None, width=None, max_cells=None, period_timeout=180, polynomial_budget=1,
-             escalate=True, rss_limit=1500, wall_limit=None):
+             escalate=True, rss_limit=1500, wall_limit=None, boundary=None):
     """K_Gamma(lam; 0) or its moment prod_{(e,i) in word} y^i_e, normalization of CONVENTIONS.md section 2.
 
     edges   list of (tail, head), vertices 0..nv-1, root nv-1; or an htk Graph
@@ -642,7 +941,9 @@ def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
     escalate  after a polynomial budget failure (k < 10): retry with ESCALATION_OPTIONS (Bareiss, then Laplace)
     rss_limit, wall_limit  MB, s: exact bulk routes and the oracle run in a child process that is killed
                            beyond these limits (None, None: in process, unguarded)
+    boundary  dict: fixed-t image-propagator fibre integral of Theorem 4.7 (README section 4b), kind 'form'
     Zero-loop graph: K = chi^D prod y, chi = sgn det B^T (README section 2).
+    (D-1)Gamma not (D,D+1)-tight, D >= 2, kappa = 0: exact 0, route SPARSITY_ROUTE (Cor. 9.5), every method.
     """
     if method not in METHODS:
         raise ValueError("method must be one of %s" % (METHODS,))
@@ -655,6 +956,8 @@ def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
     _budget(polynomial_budget)
     budget = int(polynomial_budget)
     G = _graph(edges)
+    if boundary is not None:
+        return _boundary(G, H, T, lam, kappa, word, fixed, method, cutoffs, boundary)
     if fixed is not None:
         return _defect(G, H, T, lam, kappa, word, fixed, method)
     if isinstance(word, dict) and word and not all(isinstance(k, tuple) for k in word):
@@ -680,6 +983,10 @@ def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
                             [[0] * T for _ in range(G.nv - 1)], boundary_cutoffs=tuple(cutoffs),
                             polynomial_options=_budget(budget))
         return _from_series(obj, H, T, G, width, max_cells, "fourier-boundary")
+    _check_tight(G, H, T)
+    zero = _sparsity_zero(G, H, T, kappa)
+    if zero is not None:
+        return zero
     _check_bulk(G, H, T)
     common = dict(H=H, T=T, word=w, momenta=kappa, period_timeout=period_timeout)
 
@@ -762,3 +1069,209 @@ def _budget(k):
 
 def _lam_rows(G, lam, H):
     return [[float(x) for x in row] for row in source_vectors(G, lam, H=H)]
+
+
+# ---------------------------------------------------------------------------- cost statements (README section 6.1)
+
+HERE = Path(__file__).resolve().parent
+_NON_SP_EXACT = ("scalar-periods", "zero-polynomial", "series-fibre-zero", "series-fibres",
+                 "saved-source-polynomial", "odd-symmetry-zero", "parallel-paths")
+_MEASURED = {}
+ORACLE_MAXPTS = 60_000_000   # htk.oracle.kernel_lattice: maxpts per lattice run, 2 runs
+
+
+def _measured_rows():
+    if not _MEASURED:
+        scan = []
+        path = HERE / "review_scan.jsonl"
+        if path.exists():
+            for line in path.read_text().split("\n"):
+                if line.strip():
+                    scan.append(json.loads(line))
+        bench = json.loads((HERE / "bench.json").read_text()) if (HERE / "bench.json").exists() else []
+        _MEASURED.update(scan=scan, bench=bench)
+    return _MEASURED
+
+
+def _class_stats(rows, source, wall="wall", rss="peak_mb"):
+    if not rows:
+        return None
+    walls = sorted(float(r[wall]) for r in rows)
+    return {"source": source, "entries": len(rows), "median_wall_s": walls[len(walls) // 2],
+            "max_wall_s": walls[-1], "peak_mb": max(float(r[rss]) for r in rows)}
+
+
+def _measured(D, n, T, methods):
+    """Wall / RSS of earlier runs of the same class: review_scan.jsonl (this evaluator, n <= 4), else bench.json."""
+    data = _measured_rows()
+    rows = [r for r in data["scan"] if r.get("H", 0) + r.get("T", 0) == D and r.get("n") == n and
+            r.get("T") == T and r.get("method") in methods and r.get("kind") == "exact"]
+    if rows:
+        return _class_stats(rows, "review_scan.jsonl (D=%d, n=%d, T=%d)" % (D, n, T))
+    rows = [r for r in data["bench"] if r.get("H", 0) + r.get("T", 0) == D and r.get("n") == n and
+            r.get("T") == T and r.get("status") == "ok" and str(r.get("method")).split(" ")[0] in methods]
+    return _class_stats(rows, "bench.json (pre-review evaluator; D=%d, n=%d, T=%d)" % (D, n, T), rss="rss")
+
+
+def _measured_bench(method, n, T):
+    rows = [r for r in _measured_rows()["bench"] if r.get("method") == method and r.get("n") == n and
+            r.get("T") == T and r.get("status") == "ok"]
+    return _class_stats(rows, "bench.json (%s, n=%d, T=%d)" % (method, n, T), rss="rss")
+
+
+def _levels(per_level, level, cumulative):
+    """per_level(l) for l = level (and the cumulative sum through level when the route refines all levels)."""
+    if level is None:
+        return {}
+    level = int(level)
+    out = {"level": level, "cells": per_level(level)}
+    if cumulative:
+        out["cells_cumulative"] = sum(per_level(j) for j in range(level + 1))
+    return out
+
+
+def _fourier_cells(obj, N, width, level):
+    """ExactFourierBoundary cells at refinement level l: N (s 2^l)^(N-1), s = base segments of [eps, L]."""
+    out = {"epsilon": obj.epsilon}
+    limit = obj.upper_cutoff
+    if limit is None and width is not None:
+        constant = obj.tail_bound(obj.epsilon)
+        quotient = 8 * constant / Fraction(width)
+        limit = obj.epsilon * max(1, -(-quotient.numerator // quotient.denominator)) ** 4
+    if limit is None:
+        out.update(segments=None, note="L = infinity: s = number of dyadic segments of [eps, L(width)]; "
+                                       "give width")
+        return out
+    s = len(obj._base_segments(limit))
+    out.update(upper_cutoff=limit, segments=s, cells_formula="N*(s*2^l)^(N-1) = %d*(%d*2^l)^%d" % (N, s, N - 1))
+    out.update(_levels(lambda j: N * (s << j) ** (N - 1), level, False))
+    return out
+
+
+def _series_cost(G, H, T, lam, w, width, level):
+    """Certified series fallback: cells as a function of the requested refinement level (order) l."""
+    from htk import brute
+    n, N = G.loops, G.ne
+    if T == 0:
+        charts = int(brute.symanzik_U(G, [1] * N)) * factorial(n)
+        bound = {"charts": charts, "cells_formula": "tau(Gamma)*n!*2^(l(N-1)) = %d*2^(%d l)" % (charts, N - 1)}
+        bound.update(_levels(lambda j: charts * 2 ** (j * (N - 1)), level, True))
+        return ("holomorphic-cube-series", "series",
+                "cells(l) = tau(Gamma) n! 2^(l(N-1)) at level l, all levels 0..l refined (htk.holomorphic_cubes); "
+                "each cell: one interval determinant of size n*H", bound)
+    if T == 1 and n % 2 == 0:
+        bound = {"cells_formula": "N*(s*2^l)^(N-1), s = dyadic segments of [1, L(width)]"}
+        if lam is not None or H == 0:
+            from htk.bulk_fourier_boundary import ExactLocalFourierKernel
+            obj = ExactLocalFourierKernel(G, source_vectors(G, lam, H=H), H=H, word=w).boundary
+            bound.update(_fourier_cells(obj, N, width, level))
+        return ("local-fourier-circuit", "series",
+                "cells(l) = N (s 2^l)^(N-1) at level l, eps = 1, L = ceil(8 tail(1)/width)^4, s = dyadic segments "
+                "(htk.bulk_fourier_boundary); levels 0..l refined", bound)
+    return (None, None, "no certified series (T=%d, n=%d)" % (T, n), None)
+
+
+def cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, method="auto", *, cutoffs=None,
+                  width=None, level=None, boundary=None, polynomial_budget=1, escalate=True, rss_limit=1500,
+                  wall_limit=None):
+    """Cost statement of the route evaluate() takes, before evaluation (README section 6.1).
+
+    Returns {"route", "kind", "statement", "bound", "measured", "guard", "fallback"}:
+      route      predicted dispatch label (exact-attempts: htk polynomial routes, label known after the run)
+      bound      a priori counts (None: measured only)
+      measured   wall / RSS of the same class in review_scan.jsonl or bench.json (None: no earlier run)
+      guard      limits bounding every guarded exact attempt (attempts x wall_limit, rss_limit)
+      fallback   cost of the certified series reached when no exact attempt succeeds (auto)
+    level: refinement level (series order) at which the series cells are evaluated; width: Fourier cutoffs.
+    Nothing is integrated: graph recognition (pebble game, series-parallel reduction plan) only.
+    """
+    H, T = int(H), int(T)
+    G = _graph(edges)
+    n, N, D = G.loops, G.ne, H + T
+    out = {"route": None, "kind": None, "statement": None, "bound": None, "measured": None, "guard": None,
+           "fallback": None, "n": n, "N": N, "D": D}
+    if boundary is not None:
+        t, dirs = boundary_directions(G, H, T, lam, kappa, boundary)
+        out.update(route="half-space-images", kind="form",
+                   statement="Theorem 4.7: 2^N sign patterns per boundary direction, 1 per other direction; per "
+                             "pattern one exact elimination of |V^a_b| vertices (A^sigma, rational) and the Wick "
+                             "expansion of m_a = N-|V^a_b| rows; directions combined by one wedge product",
+                   bound={"sign_patterns": sum(2 ** N if d["eta"] is not None else 1 for d in dirs),
+                          "eliminations": [2 ** N if d["eta"] is not None else 1 for d in dirs],
+                          "m": [N - sum(1 for v in range(G.nv) if v not in d["fixed"]) for d in dirs]})
+        return out
+    if fixed is not None:
+        m = len(list(fixed)) - 1
+        label = "defect-gauge-box" if isinstance(word, dict) and {"hol", "bar"} <= set(word) else "defect-ordered-fan"
+        out.update(route=label, kind="exact", measured=_measured_bench(label, m, 0),
+                   statement="closed forms: gauge box (one loop, chain.gauge_box), ordered fan (iterated integral, "
+                             "higher_f.interval.ordered); measured")
+        return out
+    w = _word(word, G, H, T)
+    if n == 0:
+        out.update(route="single-edge", kind="exact", statement="chi^D prod y: O(|word|)", bound={"operations": 1})
+        return out
+    if cutoffs is not None or method == "boundary":
+        from htk.bulk_fourier_boundary import ExactFourierBoundary
+        _check_bulk(G, H, T)
+        obj = ExactFourierBoundary(G, source_vectors(G, lam, H=H), kappa if kappa is not None else
+                                   [[0] * T for _ in range(G.nv - 1)], H=H, T=T, cutoffs=tuple(cutoffs), word=w)
+        out.update(route="fourier-boundary", kind="series", bound=_fourier_cells(obj, N, width, level),
+                   statement="cells(l) = N (s 2^l)^(N-1) at level l; s = 1 (finite L, uniform mesh) or dyadic "
+                             "segments of [eps, L(width)] (L = infinity); levels 0..l refined; N <= 9: global "
+                             "polynomial first (BulkPolynomial budget)")
+        return out
+    _check_tight(G, H, T)
+    if D >= 2 and _zero_rows(kappa) and not sparsity_tight(G, D):
+        k = (D - 1) * N
+        out.update(route="sparsity-zero", kind="exact",
+                   statement="(D,D+1) pebble game on (D-1)Gamma: (D-1)N insertions, each <= D+2 depth-first "
+                             "searches over |V| + (D-1)N vertices and edges",
+                   bound={"pebble_insertions": k, "pebble_steps": k * (D + 2) * (G.nv + k)})
+        return out
+    _check_bulk(G, H, T)
+    from htk.series import series_chains
+    chains = len(series_chains(G))
+    admissibility = {"pebble_insertions": (D - 1) * N, "chain_subsets": 2 ** chains - 1}
+    if method == "oracle":
+        out.update(route="oracle-lattice", kind="numeric", measured=_measured_bench("oracle-lattice", n, T),
+                   statement="trapezoidal lattice rule in N-1 = %d log coordinates, 2 runs of <= maxpts points "
+                             "(htk.oracle.kernel_lattice), guarded" % (N - 1),
+                   bound={"lattice_points": 2 * ORACLE_MAXPTS},
+                   guard={"rss_limit": rss_limit, "wall_limit": wall_limit})
+        return out
+    if T >= 2 or (T == 1 and n % 2):
+        out.update(route="local-vanishing", kind="exact", bound=admissibility,
+                   statement="admissibility check (pebble game, <= 2^chains - 1 chain subsets), then 0")
+        return out
+    if method == "series":
+        label, kind, statement, bound = _series_cost(G, H, T, lam, w, width, level)
+        out.update(route=label, kind=kind, statement=statement, bound=bound)
+        return out
+    stages = _stages(int(polynomial_budget), escalate)
+    sp = method != "periods" and _is_sp(G, D)
+    attempts = len(stages) + (1 if sp and method in ("auto", "exact") else 0)
+    guard = {"attempts": attempts if method != "series-parallel" else 1, "rss_limit": rss_limit,
+             "wall_limit": wall_limit,
+             "wall_bound_s": None if wall_limit is None else (attempts if method != "series-parallel" else 1) * wall_limit}
+    if sp or method == "series-parallel":
+        if not sp:
+            raise UnsupportedCase("method='series-parallel': the graph is not series-parallel for D=%d" % D)
+        q = Fraction(H * (n + 1)) + Fraction(T * (n + 1), 2) + len(w)
+        periods = comb(int(n * q) - 1, N - 1)
+        out.update(route="series-parallel", kind="exact", guard=guard,
+                   statement="Prop. 8.10: <= binom(nq'-1, N-1) periods I_q'(Gamma; alpha), each N-2 Beta factors "
+                             "and one bigon factor Gamma(a1)Gamma(a2)/Gamma(q'); q' = H(n+1)+T(n+1)/2+|word|",
+                   bound={"q'": q, "periods": periods, "beta_factors_per_period": N - 2,
+                          "bigon_factors_per_period": 1, "beta_factors": periods * (N - 2)},
+                   measured=_measured(D, n, T, ("series-parallel",)))
+        return out
+    label, kind, statement, bound = _series_cost(G, H, T, lam, w, width, level)
+    out.update(route="exact-attempts", kind="exact", guard=guard,
+               statement="BulkPolynomial (budget polynomial_budget*(1e6, 3e6, 1e5) terms, then ESCALATION_OPTIONS) and "
+                         "scalar periods, each attempt in a guarded child: wall <= wall_limit, RSS <= rss_limit; "
+                         "no a priori bound: measured",
+               measured=_measured(D, n, T, _NON_SP_EXACT))
+    if method == "auto" and label is not None:
+        out["fallback"] = {"route": label, "kind": kind, "statement": statement, "bound": bound}
+    return out

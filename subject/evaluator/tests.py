@@ -2,7 +2,8 @@
 
 Groups: closed forms | atlas sample | T=1 | kappa != 0 | T >= 2 zero | fixed vertices | series | errors |
 review (adversarial: tree sign, covariance, scaling, current conservation, zeros, kappa, rejections,
-method agreement, exact-route escalation and refusal).
+method agreement, exact-route escalation and refusal) | c1 (sparsity zero, Cor. 9.5; boundary vertices,
+Thm 4.7 / Calc. 4.8; cost_estimate vs measured runs).
 """
 import json
 import random
@@ -519,9 +520,6 @@ def errors():
          lambda: evaluate(tri, 2, 1, [[1, 0], [0, 1]])),
         ("disconnected graph", ValueError, "not connected",
          lambda: evaluate([(0, 1), (0, 1), (2, 3), (2, 3)], 1, 0, [[1], [1], [1]])),
-        ("non-admissible tight graph (banana_3 subgraph in a (2,0) n=3 graph)", UnsupportedCase, "non-admissible",
-         lambda: evaluate([(0, 1), (0, 1), (0, 1), (1, 2), (2, 3), (3, 4), (4, 0)], 2, 0,
-                          [[1, 0], [0, 1], [1, 1], [2, 1]])),
         ("word edge out of range", ValueError, "edge outside",
          lambda: evaluate(tri, 2, 0, [[1, 0], [0, 1]], word=[(3, 0)])),
         ("word holomorphic index out of range", ValueError, "holomorphic component",
@@ -559,8 +557,28 @@ def errors():
         ("boundary without cutoffs", ValueError, "requires cutoffs",
          lambda: evaluate(G.edges, 0, 1, None, method="boundary")),
     ]
-    for name, exc, sub, fn in cases:
+    for name, exc, sub, fn in cases[:2]:
         run("error %s -> %s" % (name, exc.__name__), expect_raises(exc, sub, fn))
+    # C1 change: UnsupportedCase('non-admissible') before the sparsity route; now exact 0 (Cor. 9.5)
+    run("error non-admissible tight graph (banana_3 subgraph in a (2,0) n=3 graph) -> exact 0, sparsity (Cor. 9.5)",
+        lambda: sparsity_case([(0, 1), (0, 1), (0, 1), (1, 2), (2, 3), (3, 4), (4, 0)], 2, 0,
+                              [[1, 0], [0, 1], [1, 1], [2, 1]]))
+    for name, exc, sub, fn in cases[2:]:
+        run("error %s -> %s" % (name, exc.__name__), expect_raises(exc, sub, fn))
+
+
+def sparsity_case(edges, H, T, lam, kappa_rejected=None):
+    """Non-admissible tight graph: exact 0 by the sparsity route; kappa_rejected (T >= 1): UnsupportedCase
+    'non-admissible' at that kappa (the local value at kappa != 0 needs admissibility, Thm 4.1)."""
+    from evaluate import SPARSITY_ROUTE
+    r = evaluate(edges, H, T, lam)
+    ok = r.kind == "exact" and r.value == {} and r.route == SPARSITY_ROUTE and r.method == "sparsity-zero"
+    detail = "kind=%s value=%s route=%s" % (r.kind, fstr(r.value), r.route)
+    if kappa_rejected is not None:
+        ok2, d2 = expect_raises(UnsupportedCase, "non-admissible",
+                                lambda: evaluate(edges, H, T, lam, kappa=kappa_rejected))()
+        ok, detail = ok and ok2, detail + "; kappa != 0: " + d2
+    return ok, detail
 
 
 # ============================================================================ 9 review (adversarial)
@@ -789,12 +807,6 @@ def review_rejections():
     cases = [
         ("non-tight graph (C_4 at (2,0))", ValueError, "degree mismatch",
          lambda: evaluate(polygon(4).edges, 2, 0, [[1, 0], [0, 1], [1, 1]])),
-        ("non-admissible tight (3,0) graph with a double edge", UnsupportedCase, "non-admissible",
-         lambda: evaluate(dbl, 3, 0, [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [0, 1, 1]])),
-        ("non-admissible tight graph at T=1, (2,1)", UnsupportedCase, "non-admissible",
-         lambda: evaluate(dbl, 2, 1, [[1, 0], [0, 1], [0, 0], [1, 1], [0, 1]])),
-        ("non-admissible tight graph at T=2 (zero route not taken)", UnsupportedCase, "non-admissible",
-         lambda: evaluate(dbl, 1, 2, [[1], [0], [2], [1], [0]])),
         ("self-loop", ValueError, "self-loop",
          lambda: evaluate([(0, 1), (1, 0), (0, 0)], 1, 0, [[1]])),
         ("isolated vertex label", ValueError, "not connected",
@@ -818,7 +830,19 @@ def review_rejections():
         ("polynomial_budget 1.5", ValueError, "polynomial_budget",
          lambda: evaluate(tri, 2, 0, [[1, 0], [0, 1]], polynomial_budget=1.5)),
     ]
-    for name, exc, sub, fn in cases:
+    for name, exc, sub, fn in cases[:1]:
+        run("review reject %s -> %s" % (name, exc.__name__), expect_raises(exc, sub, fn))
+    # C1 change: these three were UnsupportedCase('non-admissible'); now exact 0 (Cor. 9.5); at kappa != 0 the
+    # rejection is unchanged
+    run("review reject non-admissible tight (3,0) graph with a double edge -> exact 0, sparsity (Cor. 9.5)",
+        lambda: sparsity_case(dbl, 3, 0, [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [0, 1, 1]]))
+    run("review reject non-admissible tight graph at T=1, (2,1) -> exact 0 (Cor. 9.5); kappa != 0: UnsupportedCase",
+        lambda: sparsity_case(dbl, 2, 1, [[1, 0], [0, 1], [0, 0], [1, 1], [0, 1]],
+                              kappa_rejected=[[1], [0], [2], [0], [-1]]))
+    run("review reject non-admissible tight graph at T=2 -> exact 0 (Cor. 9.5); kappa != 0: UnsupportedCase",
+        lambda: sparsity_case(dbl, 1, 2, [[1], [0], [2], [1], [0]],
+                              kappa_rejected=[[1, 0], [0, 1], [2, 0], [0, 0], [-1, 1]]))
+    for name, exc, sub, fn in cases[1:]:
         run("review reject %s -> %s" % (name, exc.__name__), expect_raises(exc, sub, fn))
 
     def zero_power():
@@ -950,7 +974,403 @@ def review():
     review_exact_routes()
 
 
-GROUPS = ("closed", "atlas", "t1", "kappa", "t2", "defects", "series", "errors", "review")
+# ============================================================================ 10 C1: sparsity zero, boundary, cost
+
+def _random_multigraph(rng, D, n):
+    """subject/foundations/checks/pebble.py (b): random spanning tree on (D-1)n+2 vertices, random extra edges up to
+    N = Dn+1 (multi-edges allowed, no self-loops)."""
+    nv, N = (D - 1) * n + 2, D * n + 1
+    perm = list(range(nv))
+    rng.shuffle(perm)
+    E = [(perm[i], perm[rng.randrange(i)]) for i in range(1, nv)]
+    while len(E) < N:
+        a, b = rng.sample(range(nv), 2)
+        E.append((a, b))
+    return Graph(nv, E)
+
+
+def c1_sparsity():
+    from evaluate import SPARSITY_ROUTE, METHODS, sparsity_tight, _pebble_module
+    from htk.bulk_kernels import _check_admissible
+    pb = _pebble_module()
+    rng = random.Random(SEED + 20)
+    methods = [m for m in METHODS if m != "boundary"]
+    for D in (2, 3, 4):
+        for n in (1, 2, 3, 4):
+            def f(D=D, n=n):
+                graphs, draws = [], 0
+                while len(graphs) < 3:
+                    G = _random_multigraph(rng, D, n)
+                    draws += 1
+                    if not sparsity_tight(G, D):
+                        graphs.append(G)
+                bad, evals, dens, k = [], 0, 0, 0
+                for gi, G in enumerate(graphs):
+                    if pb.brute_sparse(G.nv, pb.fold(G.edges, D), D, D + 1):
+                        bad.append((gi, "brute-force sparse"))
+                    try:
+                        _check_admissible(G, D)
+                        bad.append((gi, "htk admissible"))
+                    except ValueError:
+                        pass
+                    for T in range(min(D, 2) + 1):
+                        H = D - T
+                        lam = rand_rows(rng, G.nv - 1, H) if H else None
+                        word = [(rng.randrange(G.ne), rng.randrange(H)) for _ in range(rng.randrange(3))] if H else []
+                        m = methods[k % len(methods)]
+                        k += 1
+                        r = evaluate(G.edges, H, T, lam, word=word, method=m)
+                        evals += 1
+                        if not (r.kind == "exact" and r.value == {} and r.route == SPARSITY_ROUTE):
+                            bad.append((gi, H, T, m, r.method))
+                        if H and (T == 0 and G.ne <= 13 or T == 1 and G.ne <= 11):
+                            for _ in range(2):
+                                t = [F(rng.randint(1, 9), rng.randint(1, 9)) for _ in range(G.ne)]
+                                dens += 1
+                                if brute.density(G, t, lam, T=T).coeff != 0:
+                                    bad.append((gi, H, T, "density", t))
+                return not bad, "%d non-admissible graphs (%d draws), N=%d |V|=%d: brute-force (D,D+1)-sparsity of " \
+                    "(D-1)Gamma false, htk _check_admissible rejects; %d evaluations (T<=2, methods cycled, words " \
+                    "|w|<=2) = exact 0 by %s; brute.density = 0 at %d rational t; failures %s" % (
+                        len(graphs), draws, D * n + 1, (D - 1) * n + 2, evals, SPARSITY_ROUTE, dens, bad[:3])
+            run("c1 sparsity random non-admissible graphs D=%d n=%d: exact 0, brute.density = 0" % (D, n), f)
+
+    def agreement():
+        r2 = random.Random(SEED + 22)
+        total = agree = adm = 0
+        for D in (2, 3, 4):
+            for n in (1, 2, 3):
+                for _ in range(25):
+                    G = _random_multigraph(r2, D, n)
+                    p = sparsity_tight(G, D)
+                    b = pb.brute_sparse(G.nv, pb.fold(G.edges, D), D, D + 1)
+                    try:
+                        h = _check_admissible(G, D)
+                    except ValueError:
+                        h = False
+                    total += 1
+                    agree += p == b == bool(h)
+                    adm += p
+        return agree == total and 0 < adm < total, "%d random multigraphs N=Dn+1 (D=2..4, n=1..3): pebble game = " \
+            "brute force = htk _check_admissible in %d; admissible %d" % (total, agree, adm)
+    run("c1 sparsity pebble game = brute-force sparsity = htk admissibility, random multigraphs", agreement)
+
+    def controls():
+        out, bad = [], []
+        r3 = random.Random(SEED + 23)
+        for gid, H, T in [("D2n3-1", 2, 0), ("D2n2-1", 1, 1), ("D3n2-1", 3, 0), ("D2n4-1", 1, 1), ("D3n3-2", 3, 0)]:
+            G = atlas_graph(gid)
+            lam = rand_rows(r3, G.nv - 1, H)
+            r = evaluate(G.edges, H, T, lam)
+            d = brute.density(G, [F(r3.randint(1, 9), r3.randint(1, 9)) for _ in range(G.ne)], lam, T=T).coeff
+            if not sparsity_tight(G, H + T) or r.method == "sparsity-zero" or not r.value or d == 0:
+                bad.append(gid)
+            out.append("%s %s" % (gid, r.method))
+        return not bad, "admissible: pebble tight, route unchanged, K != 0, brute.density != 0: %s; failures %s" % (
+            ", ".join(out), bad)
+    run("c1 sparsity controls: admissible atlas graphs keep their route, brute.density != 0", controls)
+
+    def rejections():
+        dbl = [(0, 1), (0, 1), (0, 2), (2, 3), (3, 4), (4, 5), (5, 1)]
+        lam = [[1, 0], [0, 1], [0, 0], [1, 1], [0, 1]]
+        kap = [[1], [0], [2], [0], [-1]]
+        a = expect_raises(UnsupportedCase, "non-admissible", lambda: evaluate(dbl, 2, 1, lam, kappa=kap))()
+        b = expect_raises(UnsupportedCase, "non-admissible",
+                          lambda: evaluate(dbl, 2, 1, lam, kappa=kap, cutoffs=(1, 2)))()
+        c = evaluate(dbl, 2, 1, lam, kappa=[[0]] * 5)
+        ok = a[0] and b[0] and c.route == SPARSITY_ROUTE and c.value == {}
+        return ok, "kappa != 0: %s; cutoffs: %s; kappa = 0 rows: %s" % (a[1][:60], b[1][:60], c.route)
+    run("c1 sparsity scope: kappa != 0 and heat-boundary cutoffs keep UnsupportedCase, kappa = 0 rows -> 0",
+        rejections)
+
+
+def _full(t, dirs):
+    return {"t": t, "directions": dirs}
+
+
+def _kinds(dirs):
+    return sum(d["kind"] == "hol" for d in dirs), sum(d["kind"] == "real" for d in dirs)
+
+
+def c1_boundary():
+    import sympy as sp
+    from evaluate import _boundary_module, boundary_directions
+    cb = _boundary_module()
+    lines = (REPO / "subject/foundations/boundary/check_boundary_cases.log").read_text().split("\n")
+    rng = random.Random(20261214)  # check_boundary.main: chk1 draws nothing, chk2 replays from here
+    state = {"trivial": 0, "trivial_bad": 0, "cases": []}
+
+    def draw():
+        while True:
+            nv, E, t, dirs = cb.random_case(rng)
+            H, T = _kinds(dirs)
+            r = evaluate(E, H, T, None, boundary=_full(t, dirs))
+            if r.value:
+                break
+            state["trivial"] += 1
+            r1, resid, _ = cb.route1_total(nv, E, t, dirs)
+            state["trivial_bad"] += bool(r1) or resid != 0
+        return nv, E, t, dirs, H, T, r, rng.randrange(len(E))  # chk2 draws the reversed edge (chk4) here
+
+    for trial in range(48):
+        def f(trial=trial):
+            nv, E, t, dirs, H, T, r, e0 = draw()
+            r1, resid, _ = cb.route1_total(nv, E, t, dirs)
+            r2, _ = cb.route2_total(nv, E, t, dirs)
+            desc, keys, terms = cb.describe(nv, E, dirs), len(r.value), sum(len(v) for v in r.value.values())
+            line = lines[trial]
+            logged = desc in line and "keys=%d terms=%d " % (keys, terms) in line and "r1=True resid=0 r2=True" in line
+            state["cases"].append(dict(nv=nv, E=E, t=t, dirs=dirs, H=H, T=T, value=r.value, r1=r1, e0=e0))
+            return r.kind == "form" and r.value == r1 and resid == 0 and r.value == r2 and logged, \
+                "%s keys=%d terms=%d: evaluate = route 1 (half-line, residue %d) = route 2 (unfolded); " \
+                "check_boundary_cases.log line %d %s" % (desc, keys, terms, resid, trial, "matches" if logged else
+                                                         "DIFFERS")
+        run("c1 boundary Thm 4.7 random case %2d (check_boundary chk2, seed 20261214)" % trial, f)
+
+    run("c1 boundary 52 draws with formula 0 (check_boundary.log): evaluate = route 1 = 0",
+        lambda: (state["trivial"] == 52 and state["trivial_bad"] == 0,
+                 "%d draws, route 1 != 0 or residue in %d" % (state["trivial"], state["trivial_bad"])))
+
+    def bubble():
+        out, ok = [], True
+        bub = [(0, 1), (1, 0)]
+        for eta in (1, -1):
+            for t in ([F(3, 4), F(2, 5)], [1, 1], [5, F(1, 7)]):
+                a = evaluate(bub, 0, 1, None, boundary={"t": t, "eta": eta})
+                b = evaluate(bub, 0, 1, None, boundary=_full(t, [dict(kind="real", fixed={}, source={}, eta=eta)]))
+                ok = ok and a.as_sympy() == sp.Rational(eta, 2) == b.as_sympy() and a.value == b.value
+            t, k = [F(3, 4), F(2, 5)], [F(1, 2), F(-1, 3)]
+            c = evaluate(bub, 0, 1, None, kappa=[[k[0]], [k[1]]], boundary={"t": t, "eta": eta})
+            q = [sp.Rational(x.numerator, x.denominator) for x in t + k]
+            want = sp.Rational(eta, 4) * (sp.exp(-(q[0] * (q[2] - q[3]) ** 2 + q[1] * (q[2] + q[3]) ** 2) / 4)
+                                          + sp.exp(-(q[0] * (q[2] + q[3]) ** 2 + q[1] * (q[2] - q[3]) ** 2) / 4))
+            ok = ok and sp.simplify(c.as_sympy() - want) == 0
+            out.append("eta=%+d: %s (3 t), kappa=(1/2,-1/3): %s" % (eta, a.as_sympy(), c.as_sympy()))
+        return ok, "; ".join(out) + " = Calc. 4.8"
+    run("c1 boundary half-space bubble (Calc. 4.8): eta/2 at kappa=0, closed form at kappa != 0", bubble)
+
+    def wrong_eta():
+        differ = refused = 0
+        for c in state["cases"]:
+            dirs = [dict(d) for d in c["dirs"]]
+            a = next(i for i, d in enumerate(dirs) if d["eta"] is not None)
+            dirs[a]["eta"] = tuple(-h for h in dirs[a]["eta"])
+            try:
+                v = evaluate(c["E"], c["H"], c["T"], None, boundary=_full(c["t"], dirs)).value
+            except UnsupportedCase:
+                refused += 1
+                continue
+            differ += v != c["r1"]
+        b = evaluate([(0, 1), (1, 0)], 0, 1, None, boundary={"t": [1, 1], "eta": -1}).as_sympy()
+        return differ + refused == len(state["cases"]) == 48 and b != sp.Rational(1, 2), \
+            "eta -> -eta in the first boundary direction: evaluate != route 1 (true eta) in %d of %d, refused " \
+            "(chi=+1 at kappa=0) %d; bubble eta=-1: %s != 1/2" % (differ, len(state["cases"]), refused, b)
+    run("c1 boundary negative control: wrong eta fails (48 cases, bubble)", wrong_eta)
+
+    def reversal():
+        good = 0
+        for c in state["cases"]:
+            e0, E = c["e0"], list(c["E"])
+            E[e0] = (E[e0][1], E[e0][0])
+            dirs = [dict(d, eta=tuple(-h if i == e0 else h for i, h in enumerate(d["eta"])))
+                    if d["eta"] is not None else d for d in c["dirs"]]
+            v = evaluate(E, c["H"], c["T"], None, boundary=_full(c["t"], dirs)).value
+            s = (-1) ** len(dirs)
+            good += v == {k: {m: x * s for m, x in f.items()} for k, f in c["value"].items()}
+        return good == len(state["cases"]) == 48, "(e, eta_e) -> (reversed e, -eta_e): K -> (-1)^D K in %d of %d " \
+            "(BOUNDARY.md S13 (ii))" % (good, len(state["cases"]))
+    run("c1 boundary edge reversal with eta -> -eta: (-1)^D (48 cases)", reversal)
+
+    short = [("theta(1,1,1) (0,1), Dirichlet, no fixed vertex", theta(1, 1, 1)[0].edges, 0, 1, None,
+              [[F(1, 3)], [F(-1, 2)]], {"t": [F(1, 2), F(3, 4), F(2, 3)], "eta": -1}),
+             ("C_3 (1,1), Neumann, vertex 0 on u=0", polygon(3).edges, 1, 1, [[F(2)], [F(-1, 3)]],
+              [[0], [F(1, 2)], [F(-2, 3)]], {"t": [F(1, 2), 2, F(3, 5)], "eta": 1, "vertices": [0]}),
+             ("(1,1) 4 edges, per-edge eta, vertex 2 at height 1/2", [(0, 1), (1, 2), (2, 0), (1, 0)], 1, 1,
+              {0: [F(1)], 1: [F(-2, 3)]}, {0: [F(1, 4)], 1: [F(-1, 2)], 2: [0]},
+              {"t": [1, F(1, 2), F(5, 3), F(2, 7)], "eta": (1, -1, -1, 1), "vertices": {2: F(1, 2)}})]
+    for name, E, H, T, lam, kap, bd in short:
+        def g(E=E, H=H, T=T, lam=lam, kap=kap, bd=bd):
+            G = Graph(1 + max(max(e) for e in E), [tuple(e) for e in E])
+            r = evaluate(E, H, T, lam, kappa=kap, boundary=bd)
+            t, dirs = boundary_directions(G, H, T, lam, kap, bd)
+            root = G.nv - 1
+            gauge = all(d["fixed"] == ({root: (0, 0)} if d["kind"] == "hol" else {root: 0})
+                        for d in dirs if d["eta"] is None)
+            r1, resid, _ = cb.route1_total(G.nv, list(G.edges), t, dirs)
+            r2, _ = cb.route2_total(G.nv, list(G.edges), t, dirs)
+            return r.value == r1 == r2 and resid == 0 and gauge and r.value, \
+                "short form: bulk gauge (root fixed at 0 off the boundary direction) %s; evaluate = route 1 = " \
+                "route 2, %d (U,Phi) keys, %d terms" % (gauge, len(r.value), sum(len(v) for v in r.value.values()))
+        run("c1 boundary short form %s: evaluate = route 1 = route 2" % name, g)
+
+    bub, tri = [(0, 1), (1, 0)], polygon(3).edges
+    cases = [
+        ("short form at T=0", ValueError, "T >= 1",
+         lambda: evaluate(tri, 2, 0, [[1, 0], [0, 1]], boundary={"t": [1, 1, 1], "eta": 1})),
+        ("current word", UnsupportedCase, "current word",
+         lambda: evaluate(tri, 1, 1, [[1], [2]], word=[(0, 0)], kappa=[[1], [1], [1]],
+                          boundary={"t": [1, 1, 1], "eta": 1})),
+        ("odd vertex (chi=+1) at kappa=0", UnsupportedCase, "chi = +1",
+         lambda: evaluate([(0, 1), (0, 1)], 0, 1, None, boundary={"t": [1, 1], "eta": 1})),
+        ("t of wrong length", ValueError, "t must be",
+         lambda: evaluate(bub, 0, 1, None, boundary={"t": [1], "eta": 1})),
+        ("missing t", ValueError, "'t'",
+         lambda: evaluate(bub, 0, 1, None, boundary={"eta": 1})),
+        ("eta = 2", ValueError, "eta",
+         lambda: evaluate(bub, 0, 1, None, boundary={"t": [1, 1], "eta": 2})),
+        ("float t", TypeError, "rational",
+         lambda: evaluate(bub, 0, 1, None, boundary={"t": [0.5, 1], "eta": 1})),
+        ("cutoffs", ValueError, "cutoffs",
+         lambda: evaluate(bub, 0, 1, None, kappa=[[1]], cutoffs=(1, 2), boundary={"t": [1, 1], "eta": 1})),
+        ("fixed", ValueError, "fixed",
+         lambda: evaluate(bub, 0, 1, None, fixed=[0, 1], boundary={"t": [1, 1], "eta": 1})),
+        ("method='oracle'", ValueError, "method",
+         lambda: evaluate(bub, 0, 1, None, method="oracle", boundary={"t": [1, 1], "eta": 1})),
+        ("full form with lam", ValueError, "lam = kappa = None",
+         lambda: evaluate(tri, 1, 1, [[1], [2]], boundary=_full([1, 1, 1], [
+             dict(kind="hol", fixed={2: (0, 0)}), dict(kind="real", eta=1)]))),
+        ("full form with (H,T) != direction kinds", ValueError, "H=",
+         lambda: evaluate(bub, 1, 1, None, boundary=_full([1, 1], [dict(kind="real", eta=-1)]))),
+        ("eta in a holomorphic direction", ValueError, "real directions only",
+         lambda: evaluate(bub, 1, 0, None, boundary=_full([1, 1], [dict(kind="hol", eta=1)]))),
+    ]
+    for name, exc, sub, fn in cases:
+        run("c1 boundary error %s -> %s" % (name, exc.__name__), expect_raises(exc, sub, fn))
+
+
+def c1_cost():
+    from evaluate import cost_estimate, _NON_SP_EXACT
+    from htk.topological_polynomial import BulkPolynomial
+    from htk.spred import sp_reduce
+    rng = random.Random(SEED + 24)
+    for gid, H, T, wl in [("D2n2-1", 2, 0, 0), ("D2n3-2", 2, 0, 1), ("D3n2-1", 3, 0, 0), ("D3n2-1", 2, 1, 0),
+                          ("D2n2-1", 1, 1, 2), ("D3n2-2", 2, 1, 1)]:
+        def f(gid=gid, H=H, T=T, wl=wl):
+            G = atlas_graph(gid)
+            n, N = G.loops, G.ne
+            lam = rand_rows(rng, G.nv - 1, H)
+            word = [(rng.randrange(N), rng.randrange(H)) for _ in range(wl)]
+            c = cost_estimate(G.edges, H, T, lam, word=word)
+            r = evaluate(G.edges, H, T, lam, word=word)
+            coords = len(sp_reduce(G, D=H + T).coords)
+            bp = BulkPolynomial(G, lam, H=H, T=T)
+            num, power = bp.inserted(word)
+            q, b = c["bound"]["q'"], c["bound"]
+            terms, degs = 0, set()
+            if num:
+                k = q - power
+                if k < 0 or k.denominator != 1:
+                    return False, "q' - power = %s not a nonnegative integer" % k
+                P = num * bp.U ** int(k)
+                terms = len(P)
+                degs = {sum(int(x) for x in ex[:N]) for ex in P.to_dict()}
+            ok = c["route"] == r.method == "series-parallel" and coords == N - 1 == b["beta_factors_per_period"] + 1 \
+                and terms <= b["periods"] and (not num or degs == {n * q - N})
+            return ok, "route %s = %s; htk reduction: %d barycentric coordinates = N-1 (N-2 Beta + bigon); " \
+                "P/t_0 = D U^q': %d monomials of degree %s <= binom(nq'-1,N-1) = %d (q'=%s)" % (
+                    c["route"], r.method, coords, terms, sorted(degs), b["periods"], q)
+        run("c1 cost series-parallel %s (H,T)=(%d,%d) |w|=%d: Prop. 8.10 bound vs measured" % (gid, H, T, wl), f)
+
+    def cube(width):
+        lam = [[1, 0], [0, 1]]
+        r = evaluate(polygon(3).edges, 2, 0, lam, method="series", width=width)
+        enc = r.evidence["enclosure"]
+        c = cost_estimate(polygon(3).edges, 2, 0, lam, method="series", level=enc["order"])
+        return c["route"] == r.method and c["bound"]["cells_cumulative"] == enc["evaluations"], \
+            "C_3 (2,0) width %s: level %d, measured cells %d, cost_estimate %d (%s)" % (
+                width, enc["order"], enc["evaluations"], c["bound"]["cells_cumulative"], c["bound"]["cells_formula"])
+    for width in (F(1, 2), F(1, 10)):
+        run("c1 cost holomorphic-cube-series C_3 width %s: cells(level) = measured" % width,
+            lambda width=width: cube(width))
+
+    def local(width):
+        G = theta(1, 1, 1)[0]
+        r = evaluate(G.edges, 0, 1, None, method="series", width=width)
+        enc = r.evidence["enclosure"]
+        c = cost_estimate(G.edges, 0, 1, None, method="series", width=width, level=enc["level"])
+        return c["route"] == r.method and c["bound"]["cells"] == enc["cells"], \
+            "theta(1,1,1) (0,1) width %s: level %d, L=%s, s=%d, measured cells %d, cost_estimate %d" % (
+                width, enc["level"], c["bound"]["upper_cutoff"], c["bound"]["segments"], enc["cells"],
+                c["bound"]["cells"])
+    for width in (64, 16):
+        run("c1 cost local-fourier-circuit theta(1,1,1) width %s: cells(level) = measured" % width,
+            lambda width=width: local(width))
+
+    def heat(cut, width):
+        r = evaluate([(0, 1), (1, 0)], 0, 1, None, kappa=[[1]], cutoffs=cut, width=width)
+        enc = r.evidence["enclosure"]
+        c = cost_estimate([(0, 1), (1, 0)], 0, 1, None, kappa=[[1]], cutoffs=cut, width=width, level=enc["level"])
+        return c["route"] == r.method and c["bound"]["cells"] == enc["cells"], \
+            "bigon (0,1) cutoffs %s width %s: level %d, s=%d, measured cells %d, cost_estimate %d" % (
+                cut, width, enc["level"], c["bound"]["segments"], enc["cells"], c["bound"]["cells"])
+    for cut, width in [((2, 14), F(1, 100)), ((2, None), F(1, 8))]:
+        run("c1 cost fourier-boundary bigon cutoffs %s: cells(level) = measured" % (cut,),
+            lambda cut=cut, width=width: heat(cut, width))
+
+    for gid, H, T in [("D2n3-1", 2, 0), ("D3n3-2", 3, 0), ("D2n4-1", 1, 1)]:
+        def g(gid=gid, H=H, T=T):
+            G = atlas_graph(gid)
+            lam = rand_rows(rng, G.nv - 1, H)
+            c = cost_estimate(G.edges, H, T, lam, wall_limit=120)
+            r = evaluate(G.edges, H, T, lam, wall_limit=120)
+            guard, m = r.evidence.get("guard", []), c["measured"]
+            peak, secs = max(x["peak_mb"] for x in guard), sum(x["seconds"] for x in guard)
+            ok = c["route"] == "exact-attempts" and r.method in _NON_SP_EXACT and m is not None and \
+                len(guard) <= c["guard"]["attempts"] and c["guard"]["wall_bound_s"] == 120 * c["guard"]["attempts"] \
+                and all(x["seconds"] <= 121 and x["peak_mb"] <= 1500 for x in guard) \
+                and peak <= 2 * m["peak_mb"] + 100 and secs <= 10 * m["max_wall_s"] + 5
+            return ok, "%s: measured class %s: %d entries, wall median %.2f max %.2f s, peak %d MB; this run %s, " \
+                "%d attempt(s), %.2f s, peak %d MB; guard bound %d attempts x 120 s" % (
+                    gid, m and m["source"], m and m["entries"], m and m["median_wall_s"], m and m["max_wall_s"],
+                    m and m["peak_mb"], r.method, len(guard), secs, peak, c["guard"]["attempts"])
+        run("c1 cost exact non-SP %s (H,T)=(%d,%d): measured class, run within guard and class" % (gid, H, T), g)
+
+    dbl = [(0, 1), (0, 1), (0, 2), (2, 3), (3, 4), (4, 5), (5, 1)]
+    routes = [("single edge (2,0)", [(0, 1)], 2, 0, [[1, 2]], {}),
+              ("C_4 (1,2) T>=2", polygon(4).edges, 1, 2, [[1], [0], [2]], {}),
+              ("C_3 (1,1) T=1 n odd", polygon(3).edges, 1, 1, [[1], [2]], {}),
+              ("non-admissible (3,0)", dbl, 3, 0, [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [0, 1, 1]], {}),
+              ("oracle C_3 (2,0)", polygon(3).edges, 2, 0, [[1, 0], [0, 1]], {"method": "oracle"}),
+              ("gauge box", [(0, 1), (1, 2), (2, 3)], 3, 0, None,
+               {"fixed": [0, 3], "word": {"hol": (0, 1, 1, 0), "bar": (0, 0, 0, 0)}})]
+    for name, E, H, T, lam, kw in routes:
+        def h(E=E, H=H, T=T, lam=lam, kw=kw):
+            c = cost_estimate(E, H, T, lam, **kw)
+            t0 = time.time()
+            r = evaluate(E, H, T, lam, **kw)
+            wall = time.time() - t0
+            m = c["measured"]
+            ok = c["route"] == r.method and (c["bound"] is not None or m is not None) and \
+                (m is None or wall <= 10 * m["max_wall_s"] + 5)
+            return ok, "route %s = %s, %.3f s; bound %s; measured %s" % (
+                c["route"], r.method, wall, c["bound"], m and (m["source"], m["max_wall_s"]))
+        run("c1 cost route prediction %s" % name, h)
+
+    for name, E, H, T, lam, kap, bd in [
+            ("bubble", [(0, 1), (1, 0)], 0, 1, None, None, {"t": [1, 2], "eta": -1}),
+            ("C_3 (1,1)", polygon(3).edges, 1, 1, [[F(2)], [F(-1, 3)]], [[0], [F(1, 2)], [F(-2, 3)]],
+             {"t": [F(1, 2), 2, F(3, 5)], "eta": 1, "vertices": [0]}),
+            ("(1,1) 4 edges, per-edge eta", [(0, 1), (1, 2), (2, 0), (1, 0)], 1, 1, {0: [F(1)], 1: [F(-2, 3)]},
+             {0: [F(1, 4)], 1: [F(-1, 2)], 2: [0]},
+             {"t": [1, F(1, 2), F(5, 3), F(2, 7)], "eta": (1, -1, -1, 1), "vertices": {2: F(1, 2)}})]:
+        def b(E=E, H=H, T=T, lam=lam, kap=kap, bd=bd):
+            c = cost_estimate(E, H, T, lam, kappa=kap, boundary=bd)
+            r = evaluate(E, H, T, lam, kappa=kap, boundary=bd)
+            degs = {bin(mask).count("1") for f in r.value.values() for mask in f}
+            ok = c["route"] == r.method and c["bound"]["sign_patterns"] == r.evidence["sign_patterns"] and \
+                degs == {sum(c["bound"]["m"])}
+            return ok, "%d sign patterns (%s); form degree of every term %s = sum_a m_a = %d (BOUNDARY.md section 4)" \
+                % (c["bound"]["sign_patterns"], c["bound"]["eliminations"], sorted(degs), sum(c["bound"]["m"]))
+        run("c1 cost boundary %s: sign patterns and form degree sum m_a" % name, b)
+
+
+def c1():
+    c1_sparsity()
+    c1_boundary()
+    c1_cost()
+
+
+GROUPS = ("closed", "atlas", "t1", "kappa", "t2", "defects", "series", "errors", "review", "c1")
 
 
 def main():
@@ -964,7 +1384,7 @@ def main():
             sys.exit("unknown groups %s; known %s" % (sorted(unknown), GROUPS))
     table = {"closed": closed_forms, "atlas": lambda: atlas(1 if quick else 3), "t1": t_one,
              "kappa": bulk_fourier, "t2": t_two, "defects": defects, "series": series, "errors": errors,
-             "review": review}
+             "review": review, "c1": c1}
     t0 = time.time()
     print("# evaluator tests, seed %d, python %s, groups %s" % (SEED, sys.version.split()[0], ",".join(groups)),
           flush=True)
