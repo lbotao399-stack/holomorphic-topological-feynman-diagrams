@@ -1,5 +1,11 @@
 # Bipartite two-arm periods at six loops
 
+The [mixed ring theorem](mixed_rings.md) and its
+[extension to double poles in both parity classes](mixed_both.md)
+apply in all odd dimensions from three onward. The
+[independent check](../../../../notes/reviews/2026-12-13-mixed-rings.md)
+covers the signed angular reduction and the additional fourth-weight period.
+
 The original graphs **59, 60 and 61** in the [two-arm reduction](../six-core/two.md)
 are integrated here. Put
 $$

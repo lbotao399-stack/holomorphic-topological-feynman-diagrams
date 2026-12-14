@@ -2638,6 +2638,22 @@ def verify_current289():
                for e in (".md",".py",".json") if e != ".md" or f != "current289-rank"])
 
 
+def verify_mixed_rings():
+    b = ROOT/"explore/five-d-cs-costello/order-six/bipartite"
+    r = read(b/"mixed_rings.json")["counts"]
+    q = read(b/"mixed_both.json")
+    a = read(REV/"2026-12-13-mixed-rings.json")
+    require([r[k] for k in ("cases","signed","upper_subtractions","double","weight_four")]
+            == [659,14,14,497,462] and len(q["witnesses"]) == 5,
+            "Odd-dimensional mixed rings")
+    require([q["weight_four"][k] for k in ("words","equations","rank","augmented")]
+            == a["matrix"] == [218,674,208,208] and len(a["extra"]) == 8
+            and int(q["determinant"]) == int(a["determinant"]) == -7696581394432,
+            "Double-parity mixed rings")
+    return ([b/(f+e) for f in ("mixed_rings","mixed_both") for e in (".md",".py",".json")]
+            + [REV/("2026-12-13-mixed-rings"+e) for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2727,6 +2743,7 @@ def assessment():
     evidence += verify_axis_filter()
     evidence += verify_ward_tower()
     evidence += verify_current289()
+    evidence += verify_mixed_rings()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
