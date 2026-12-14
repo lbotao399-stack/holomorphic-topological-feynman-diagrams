@@ -2477,6 +2477,30 @@ def verify_wilson_hyperlogs():
                for ext in (".md",".py",".json")])
 
 
+def verify_triangle_recursion():
+    t = ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    a, b, c, d, s, l = (read(t/(n+".json")) for n in
+            ("numerator","square","periods","periods2","support","low"))
+    r = read(REV/"2026-12-13-triangle.json")
+    require(a["pivots"] == 69 and a["nonzero_powers"] == 2264
+            and c["total"] == ["760321/13608000","-130727/23224320"]
+            and b["terms"] == 171227 and b["support"] == d["support"]
+            and b["sha256"] == d["input_sha256"] and d["total"] == l["four_square"],
+            "Planar lower triangular integrals")
+    require([(j["interior"],j["total"],j["nonzero"],len(j["witnesses"])) for j in s]
+            == [(2,3,1,1),(4,68,6,6),(6,2530,97,97)]
+            and r["samples"] == 516 and r["decorations"] == 24
+            and [l["two_"+j] for j in ("one","square","four","pair")] == r["low"]["two"]
+            and l["k6_minus_T6_over_six"] == r["low"]["known"]
+            and l["floor_10_9_k6_minus_T6_over_six"] == -113799,
+            "Planar support and sixth-order remainder")
+    return ([t/n for n in ("README.md","tri.py","numerator.cpp","polys.jsonl")]
+            + [t/(n+e) for n in ("numerator","square","periods","periods2","support","low")
+               for e in (".py",".json")]
+            + [t/(n+".md") for n in ("periods","periods2","support","low")]
+            + [REV/("2026-12-13-triangle"+e) for e in (".py",".md",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2557,6 +2581,7 @@ def assessment():
     evidence += verify_planar_nine()
     evidence += verify_protected_actions()
     evidence += verify_wilson_hyperlogs()
+    evidence += verify_triangle_recursion()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
