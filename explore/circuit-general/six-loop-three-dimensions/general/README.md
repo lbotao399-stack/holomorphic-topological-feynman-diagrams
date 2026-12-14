@@ -10,6 +10,8 @@ Here $\zeta$ is the Riemann zeta function. The sources range over balanced ratio
 
 For bare kernels even the **same three fourteen-row source matrices** suffice for all 54 representatives. For fixed-edge repeated moments in the first component, a second common set of three matrices works at every order. The determinant certificates below are over a prime field. They establish full rank of rational coefficient matrices without reducing transcendental numbers modulo a prime.
 
+The [marked network theorem](networks/README.md) extends the lower bound to each of the ten choices of chain. Each such chain can be replaced by any admissible two-terminal series–parallel network of the same effective length, with arbitrary prescribed marks inside that network.
+
 ## Which graphs
 
 Order the ten edges of $K_5$ lexicographically, orient from smaller to larger endpoint and subdivide edge $c$ into a directed chain of $L_c$ segments. Insert the bivalent vertices numbered from 5 onwards in edge order and then traversal order. List the original segments in the same order. Use the [positive cycle basis and oriented cofactor](../../../../code/htk/CONVENTIONS.md). The six-loop count gives $\sum L_c=19$. The exact conditions are

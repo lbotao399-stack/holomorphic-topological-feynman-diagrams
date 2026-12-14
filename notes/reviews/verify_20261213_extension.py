@@ -3275,6 +3275,39 @@ def verify_cartan_star():
             for e in (".md",".py",".json")]
 
 
+def verify_marked_replacements():
+    b=ROOT/"explore/circuit-general/six-loop-three-dimensions/general/networks"
+    x,y=read(b/"marked.json"),read(b/"factors.json")
+    m,f=read(REV/"2026-12-13-networks.json"),read(REV/"2026-12-13-network-factor.json")
+    table={tuple(t["lengths"]):t for t in x["cases"]}
+    require(x["prime"]==1000003 and x["nodes"]==223724 and x["supported"]==158584 and
+            len(table)==len(x["cases"])==m["marked"]==m["determinants"]==437 and
+            sum(t["orbit"] for t in table.values())==m["labelled"]==4680 and
+            {str(k):sum(L[0]==k for L in table) for k in (1,2,3)}==m["lengths"]=={"1":151,"2":175,"3":111},
+            "All designated chains on the complete five-vertex graph")
+    for row in table.values():
+        (a,c,d),(e,g,h),(i,j,k)=row["residues"]
+        require((a*(g*k-h*j)+c*(h*i-e*k)+d*(e*j-g*i))%x["prime"]==row["det"]!=0,
+                "Marked rank certificate")
+    old=read(b.parent/"dipole.json")
+    require(m["previous"]==54 and all(table[tuple(t["lengths"])]["residues"]==t["coefficients_mod_p"]
+            for t in old["cases"]) and x["matrices"]==old["source_matrices"] and
+            m["minimum"]==min(t["det"] for t in table.values())==2826 and
+            m["original"]["tests"]==m["original"]["nonzero"]==3933 and len(m["integration"])==9 and
+            all(table[tuple(t["lengths"])][k]==t[k] for t in m["integration"] for k in ("residues","sha256")),
+            "Earlier overlap and original cofactor checks")
+    require(sum(t["expressions"] for t in y["census"])==f["census"]["expressions"]==20754 and
+            len(f["trials"])==30 and sum(t["solves"] for t in f["trials"])==1701 and
+            {t["determinant"] for t in f["trials"]}=={1,5,-3} and
+            [t["ratio"] for t in y["samples"]]==[t["ratio"] for t in m["networks"]]==
+            ["1/18","1/8580","1/30030","1/1922980500","1/518918400"] and
+            sum(t["determinants"] for t in m["networks"])==216,
+            "Network transfer at arbitrary depth")
+    return ([b/name for name in ("README.md","marked.json","marked.py","factors.json","factors.py")]+
+            [REV/("2026-12-13-"+name+ext) for name in ("network-factor","networks")
+             for ext in (".md",".py",".json")]+[REV/"2026-12-13-networks.cpp"])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3395,8 +3428,9 @@ def assessment():
     evidence += verify_dipole_and_bipolar()
     evidence += verify_dipole_coupling()
     evidence += verify_cartan_star()
+    evidence += verify_marked_replacements()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
-                  "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(13,32),
+                  "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(7,16),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
