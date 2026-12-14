@@ -6424,6 +6424,16 @@ def verify_cotcap():
     return [b/("cotree_cap"+e) for e in (".cpp",".py",".json",".md")]
 
 
+def verify_rank_prices():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x=read(b/"rank_prices.json")
+    q=dict(zip(map(tuple,x["directions"]), x["bounds12"]))
+    require(len(x["streams"])==1 and x["streams"][0]["rows"]==x["streams"][0]["used"]==8217018 and x["streams"][0]["missed"]==0,"full cube replay")
+    lo,hi=q[0,0,1]
+    require((lo,hi)==(-2065791,-732662) and 50*(23*q[1,23,529][1]+27*q[1,24,576][1])-23*27*lo == -1700489 and 25*q[0,1,50][1]-73*lo<0,"marked cube sign from 1177/50")
+    return [b/("rank_prices."+e) for e in ("md","py","cpp","json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6724,6 +6734,7 @@ def assessment():
     evidence += verify_switches()
     evidence += verify_side9()
     evidence += verify_cotcap()
+    evidence += verify_rank_prices()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
                   "B5": Fraction(191,512), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

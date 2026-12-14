@@ -47,6 +47,9 @@ with all four shifts strictly between zero and one.
 The [marked cube](cube_rank.md) retains the three rank powers
 together on a single integration domain. It gives 8,217,018
 distinct powers from seventeen placements.
+[Simultaneous integral bounds](rank_prices.md) on all these powers
+give strict negativity of the cube contribution for squared
+rank at least $1177/50$.
 
 [Pressure coordinates](pressure.md) give the three signed densities
 from a cubic Hessian. The [two distinct ratios on 2117](pressure2117.md)
