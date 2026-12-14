@@ -1947,6 +1947,32 @@ def verify_paired_rank():
     ]+[REV/"2026-12-13-paired.cpp"]
 
 
+def verify_aligned():
+    base=ROOT/"explore/five-d-cs-costello/order-six"
+    p=read(base/"aligned/evaluate.json")
+    q=read(REV/"2026-12-13-aligned.json")
+    data=[json.loads(l) for l in (base/"aligned/wheel.jsonl").read_text().splitlines()]
+    require([r[0] for r in data]==[r[0] for r in read(base/"six-core/two.json")["383"]["rows"]]
+            and len(data)==q["stats"]["cases"]==405 and q["stats"]["summands"]==34956
+            and min(map(int,q["twice_margins"]))>0 and sum(q["twice_margins"].values())==5670
+            and sum(5 in dict(pair) for _,pair in data)==q["channels"]["1,3,5"]==389,
+            "Aligned wheel comparison")
+    require(set(p["polynomial"])==set(p["original_values"])=={"383","384","385"}
+            and all(len(v)==24 for v in p["original_values"].values())
+            and p["shifted_increment"]==q["shifted_increment"] and not p["full_i6_computed"],
+            "Aligned momentum and colour tables")
+    old=read(base/"paired-extra/shift.json")["finite"]
+    for rank,v in p["shifted_increment"].items():
+        require(len(v)==3 and [Fraction(x)+Fraction(y) for x,y in zip(old[rank],v)]
+                ==list(map(Fraction,p["shifted_finite"][rank])), "Aligned finite part")
+    rest=[(i,z) for i,w,z in map(json.loads,(base/"paired-extra/smaller.jsonl").read_text().splitlines())
+          if i!=383]
+    require(len(rest)==p["remaining"]==8975 and len({i for i,z in rest})==p["remaining_graphs"]==3968
+            and sum(6 in dict(z) for i,z in rest)==68, "Remaining assignment counts")
+    return [base/"aligned"/f for f in ("README.md","evaluate.py","evaluate.json","wheel.py","wheel.jsonl")
+            ]+[REV/("2026-12-13-aligned"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2005,6 +2031,7 @@ def assessment():
     evidence += verify_horizontal()
     evidence += verify_half_plane()
     evidence += verify_paired_rank()
+    evidence += verify_aligned()
     evidence += verify_third_paper()
     evidence += verify_half_plane_five()
     increments = {"B1": Fraction(1,4), "A1": Fraction(11,32), "A2": Fraction(3,4),
