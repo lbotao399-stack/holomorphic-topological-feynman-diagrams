@@ -3109,6 +3109,32 @@ def verify_mixing():
             REV/("2026-12-13-mixing"+e) for e in (".md",".py",".json")]
 
 
+def verify_rank_six_tables():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    a,s=read(b/"four.json"),read(b/"resolve.json")
+    r,t=read(REV/"2026-12-13-cartan-four.json"),read(REV/"2026-12-13-cartan-resolve.json")
+    z=t["assembly"]
+    require(len(a["graphs"])==len(s["graphs"])==len(t["charts"])==50 and
+            [x["checks"] for x in r["charts"]]==[134,80] and a["checks"]==4564 and
+            a["weighted_scalar_orbits"]==sum(z["parts"].values())==7662088 and
+            s["checks"]==sum(x["checks"] for x in t["charts"])==2996 and
+            s["scalar_orbits"]==z["scalar_orbits"]==3889420 and z["tests"]==2300,
+            "Signed differentiated and symmetric four-loop contributions")
+    h=s["integrated_rank"]
+    require(len(s["signed_four_loop"])==len(s["bare_six_loop"])==7 and
+            s["add_to_bare_column_zero"]=={"2":"c2","4":"c4","6":"c6"} and
+            int(s["absolute_determinant"])==1536**4*18432**2*2304**5 and
+            h["prime"]==z["minor_prime"]==1000000007 and
+            h["first"]["determinant"]==z["first"]==764570552 and
+            h["expanded"]["determinant"]==z["large"]==827103215 and
+            len(h["top_support"])==6 and z["both"]==44 and z["ranks"]==[23,23] and
+            len(z["small"]["ranks"])==31 and
+            int(s["fixed_rank"]["probes_345"]["determinant"])==int(z["small"]["det_345"])==-2**186*3**57*5**20*7**7,
+            "Separate sixth-order tensors and determining sizes")
+    return [d/(prefix+name+e) for name in ("four","resolve") for e in (".md",".py",".json")
+            for d,prefix in ((b,""),(REV,"2026-12-13-cartan-"))] + [b/"README.md",b.parent/"README.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3220,8 +3246,9 @@ def assessment():
     evidence += verify_universal_slots()
     evidence += verify_path_and_three()
     evidence += verify_mixing()
+    evidence += verify_rank_six_tables()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
-                  "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
+                  "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,2)}
     for row, increment in increments.items():
         scores[row] += increment

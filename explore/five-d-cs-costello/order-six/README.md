@@ -30,8 +30,13 @@ at sixth order using one cyclic detector and a separate double-trace
 test with known sum. It fixes both theta contributions. An [independent
 matrix computation](../../../notes/reviews/2026-12-13-cartan.md)
 reconstructs all twenty decorated theta entries through order six.
-The four- and six-loop terms in this new representation still require
-integration.
+The [four-loop calculation](cartan/four.md) and a
+[new symmetric test](cartan/resolve.md) give the four-loop tensor
+in all 23 coordinates. Subtracting it gives the bare six-loop
+tensor in 20 coordinates, including its complete paired traces.
+The remaining three single-trace coefficients are still open.
+The [independent check](../../../notes/reviews/2026-12-13-cartan-resolve.md)
+also determines the dimension accessible at arbitrary matrix sizes.
 
 ## Full series and finite-period status
 

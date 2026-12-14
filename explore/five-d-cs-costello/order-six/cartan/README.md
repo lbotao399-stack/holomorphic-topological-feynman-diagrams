@@ -311,3 +311,10 @@ checks the theta results including the two choices of external trace.
 The [minimum-cut argument](soft.md) gives the signed six-loop
 formula on 1,303 trivalent graphs, with 2,606 independent densities
 when counted separately on each graph.
+
+The [actual four-loop derivatives](four.md) have now been integrated.
+Together with a [new symmetric input](resolve.md), they separate the
+full four-loop contribution from the six-loop sum for all external
+traceless matrices. [Independent reconstruction](../../../../notes/reviews/2026-12-13-cartan-resolve.md)
+also determines which sets of matrix sizes suffice.
+The three unknown sixth-order coefficients remain in the six-loop term.
