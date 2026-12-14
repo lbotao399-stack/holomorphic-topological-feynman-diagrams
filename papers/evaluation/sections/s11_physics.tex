@@ -1,6 +1,6 @@
 \section{Physical evaluation}\label{sec:physics}
 \providecommand{\phycell}[1]{\begin{tabular}[t]{@{}l@{}}#1\end{tabular}}
-\storyline{Which physical supercharges, anomalies and operators do the kernels compute, in which normalization?}{\eqref{eq:phy-matroid}, \eqref{eq:phy-bv}, \eqref{eq:phy-Qall}, \eqref{eq:phy-anomaly}, \eqref{eq:phy-anom}, \eqref{eq:phy-assembly}, \eqref{eq:phy-hcs}, \eqref{eq:phy-wilson}, \eqref{eq:phy-tadpole}, \eqref{eq:phy-6d}, \eqref{eq:phy-n2}}
+\storyline{Which physical supercharges, anomalies and operators do the kernels compute, in which normalization?}{\eqref{eq:phy-matroid}, \eqref{eq:phy-A8int}, \eqref{eq:phy-Qall}, \eqref{eq:phy-anom}, \eqref{eq:phy-bdry}, \eqref{eq:phy-assembly}, \eqref{eq:phy-hcs}, \eqref{eq:phy-wilson}, \eqref{eq:phy-tadpole}, \eqref{eq:phy-6d}, \eqref{eq:phy-celestial}}
 
 \subsection{Quantum supercharge}\label{sec:phy-Q}
 
@@ -104,6 +104,75 @@ $D\ge2$; $(D-1)\Gamma$: each edge of $\Gamma$ taken $D-1$ times; $V_F$ as in \eq
 \end{proof}
 \origin{Pfaffian factor $\Tzero$ ($T\ge1$) and current factor $\Jl$: $S$-degree $D\,h(S)$ against $|I_S|$ slots; $0\le D+1<2D$: matroid, pebble game \cite{LeeStreinu}; $D=2$: Laman graphs \cite{OEISLaman}, row $D=2$ of \eqref{eq:census}.}
 \replay{pebble game $=$ \eqref{eq:admissible} on all $17{,}236$ graphs of \eqref{eq:census}, $=$ brute force on $3{,}600$ random multigraphs: \Repo{subject/foundations/checks/pebble.py}.}
+
+\begin{theorem}[Internal sources]\label{thm:phy-A8int}
+$T=1$, $D=H+1$, $\kappa=0$, $n$ even; $S\subset I$, $h(S)<n$; $\lambda^1$ $S$-internal: $\operatorname{supp}\lambda^1\subset V(S)$, $\sum_{v\in V(S_j)}\lambda^1_v=0$ on each component $S_j$ of $S$:
+\begin{equation}\label{eq:phy-A8int}
+\rbox{D\,h(S)\ge|S|-1\ \Longrightarrow\ \Omega_\Gamma\equiv0\quad\text{on }\R^I_{>0}\qquad(\lambda^2,\dots,\lambda^H\ \text{arbitrary})}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$h=h(S)$, $R=I\setminus S$; Step 1 of Lemma~\ref{lem:phy-V}, $S'=S$: $C'=\mathsf gC$, $C'_{re}=0$ $(r\le h,\ e\in R)$; $\vec c_e=(C'_{re})_{r>h}$, $d_RM'=\sum_{e\in R}\vec c_e\vec c_e^{\,\mathsf T}dt_e$.
+\step{1}{Wick} Lemma~\ref{lem:column}, Step 1, $\xi\sim N(0,M'^{-1})$, $\vec\xi=(\xi_r)_{r>h}$:
+\begin{equation*}
+\mathscr W:=\Pf(\mathcal A')\wedge\textstyle\prod_{i,r}\psi'^i_r=\big(-\tfrac12\big)^{n/2}\,\mathbb E\big[\mathscr F\big],\qquad \mathscr F=\bigwedge_r(dM'\xi)_r\wedge\prod_{i,r}\psi'^i_r .
+\end{equation*}
+\step{2}{Rows in $S$} $r\le h$: $(dM'\xi)_r,\ \psi'^i_r\in\langle dt_e:e\in S\rangle$, $\deg_S\mathscr F\ge(H+1)h=Dh$.
+\step{3}{Rows off $S$} $\lambda^1$ $S$-internal: $(B/S)^{\mathsf T}y^1_R=0$, $y^1_R=C'^{\mathsf T}_{>h,R}\,\vec a$; $[\,\cdot\,]_R$: the terms in $dt_R$; $(C'^{\mathsf T}\xi)_e=\vec c_e\cdot\vec\xi$ $(e\in R)$:
+\begin{equation*}
+\big[(dM'\xi)_r\big]_R=(d_RM'\,\vec\xi)_r,\qquad \big[\psi'^1_r\big]_R=(d_RM'\,\vec a)_r\qquad(r>h).
+\end{equation*}
+\step{4}{Reciprocity} $\vec\xi^{\,\mathsf T}d_RM'\,\vec a=\sum_{e\in R}(\vec\xi\cdot\vec c_e)(\vec c_e\cdot\vec a)\,dt_e=\vec a^{\,\mathsf T}d_RM'\,\vec\xi$: one linear relation among the $2(n-h)\ge2$ one-forms:
+\begin{equation*}
+\textstyle\bigwedge_{r>h}(d_RM'\vec\xi)_r\wedge\bigwedge_{r>h}(d_RM'\vec a)_r=0\ \Rightarrow\ [\mathscr F]_{\deg_S=Dh}=0\ \Rightarrow\ \deg_S\mathscr W\ge Dh+1\ge|S| .
+\end{equation*}
+\step{5}{Basic} Step 3 of Lemma~\ref{lem:phy-V}, $\mathscr Z\to\mathscr W$: $\mathscr W=\mathrm{vol}_S\wedge\mathscr Y$, $\iota_E\mathscr W=0$, $t_e>0$ $\Rightarrow$ $\mathscr Y=0$ $\Rightarrow$ $\Omega_\Gamma=\pm U'^{-H-\frac12}\mathscr W=0$. \qedhere
+\end{proof}
+\origin{Pfaffian factor $\Tzero$ and current factor $\Jl$: off $S$ both are images of the one symmetric form $d_RM'$; $S=\{e_0\}$: Theorem~\ref{thm:dipole}.}
+\replay{$833/833$ cases, controls: \Repo{subject/foundations/dipole/check_A8.py}, \Repo{subject/foundations/dipole/check_A8.log}, \Repo{subject/foundations/dipole/A8.md}.}
+
+\begin{theorem}[Series class]\label{thm:phy-A8ser}
+$T=1$, $\kappa=0$, $H\ge1$, $n$ even; $I_\sigma\subset I$ non-bridges, $C_{\cdot e}=\sigma_eC_{\cdot e_1}$, $\sigma_e=\pm1$ $(e\in I_\sigma)$; $j\in\R^I$, $\operatorname{supp}j\subset I_\sigma$:
+\begin{equation}\label{eq:phy-A8ser}
+\rbox{\lambda^1=B^{\mathsf T}j\ \Longrightarrow\ \Omega_\Gamma\equiv0\quad\text{on }\R^I_{>0}\qquad(\lambda^2,\dots,\lambda^H\ \text{arbitrary})}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Basis} Spanning tree $\supset I_\sigma\setminus e_1$, $\not\ni e_1$; the other cotree cycles avoid $I_\sigma$; $c_0$: cycle of $e_1$: $C_{re}=\delta_{rc_0}\sigma_e$ $(e\in I_\sigma)$.
+\step{2}{Network} \eqref{eq:network}: $y^1=j+C^{\mathsf T}\ell$, $Cty^1=0$; $r\ne c_0$: $C_{re}j_e=0$:
+\begin{equation*}
+Ct\,j=\mathsf j_\sigma\,\mathbf e_{c_0},\qquad \mathsf j_\sigma=\textstyle\sum_{e\in I_\sigma}\sigma_et_ej_e,\qquad \ell=-\mathsf j_\sigma M^{-1}\mathbf e_{c_0},\qquad \psi^1_r=(dM\,\ell)_r=-\mathsf j_\sigma\,(dM\,M^{-1}\mathbf e_{c_0})_r .
+\end{equation*}
+\step{3}{Column} \eqref{eq:column}, as in the proof of Theorem~\ref{thm:dipole}:
+\begin{equation*}
+\Omega_\Gamma=\pm U^{-H-\frac12}(-\mathsf j_\sigma)^{n-1}\Pf(\mathcal A)\wedge\textstyle\bigwedge_{r\ne c_0}(dM\,M^{-1}\mathbf e_{c_0})_r\wedge\psi^1_{c_0}\wedge\prod_{i\ge2,r}\psi^i_r=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero$ against the current factor $\Jl$ of a source carried by a series class; $I_\sigma=\{e_0\}$: Theorem~\ref{thm:dipole}.}
+\replay{$239/239$ $(I_\sigma,j)$ cases on $37$ graphs, control: \Repo{subject/foundations/dipole/check_A8.py}.}
+
+\begin{corollary}[Series paths]\label{cor:phy-A8path}
+$T=1$, $\kappa=0$, $H\ge1$, $n$ even; path $u_0e_1u_1\cdots e_su_s$, $u_0\ne u_s$, $\deg u_k=2$ $(0<k<s)$, $e_k$ non-bridges:
+\begin{equation}\label{eq:phy-A8path}
+\rbox{\operatorname{supp}\lambda^1\subset\{u_0,\dots,u_s\}\ \Longrightarrow\ \Omega_\Gamma\equiv0}
+\end{equation}
+\end{corollary}
+\begin{proof}
+A cycle through $e_k$ passes $u_1,\dots,u_{s-1}$: $C_{\cdot e_k}=\pm C_{\cdot e_1}$; $\sum_v\lambda^1_v=0$, the path is a tree: $\lambda^1=B^{\mathsf T}j$, $\operatorname{supp}j\subset\{e_1,\dots,e_s\}$; \eqref{eq:phy-A8ser}. \qedhere
+\end{proof}
+\origin{current factor $\Jl$ of a source on a chain of bivalent vertices.}
+
+\begin{calculation}[Zero sets on the atlas at $T=1$]\label{calc:phy-A8atlas}
+$\kappa=0$; atlas graphs at $(1,1)$, $n=2,4$; $(2,1)$, $(3,1)$, $n=2$; $\operatorname{supp}\lambda^1=V_\lambda$, $|V_\lambda|\ge2$, $\lambda^1$ generic on $V_\lambda$, $\lambda^2,\dots,\lambda^H$ generic:
+\begin{equation}\label{eq:phy-A8atlas}
+\begin{gathered}
+V_\lambda\ \text{rigid}:\ V_\lambda\subset V(S),\ S\subsetneq I\ \text{connected},\ |S|=D\,h(S)+1;\\ V_\lambda\ \text{series}:\ V_\lambda\subset V(K),\ K\subset I_\sigma\ \text{connected};\\
+\rbox{1{,}607\ \text{supports}:\ \ \Omega_\Gamma\equiv0\iff V_\lambda\ \text{rigid or series};\qquad D\ge3:\ 14\ \text{series pairs not rigid}}
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{$\Leftarrow$: \eqref{eq:phy-A8int}, \eqref{eq:phy-A8ser}; $\Rightarrow$: exact nonzero values over $\Q$; the $14$ pairs lie on D3n2-2, D4n2-1, D4n2-2.}
+\replay{$315/315$ dipoles against the engine density; all supports: \Repo{subject/foundations/dipole/check_A8.log}, \Repo{subject/foundations/dipole/check_A8_replay.log}.}
 
 \begin{theorem}[Graph-level quadratic identity]\label{thm:phy-bv}
 $T\in\{0,1\}$, $H\ge0$, $\kappa=0$, $\Gamma$ as in \eqref{eq:phy-composite}, all $\lambda$, $m$:
@@ -302,6 +371,78 @@ $T\ge1$: \eqref{eq:vanishing}; $T=0$, $D=H$: \eqref{eq:smallgraphs}; Calculation
 \origin{Pfaffian factor $\Tzero$: vanishing at $T\ge2$ and at odd $n$; $T=0$, one loop: current factor $\Jl$ ($\Delta_p$) and Kirchhoff factor $\Uhol$ of the polygon.}
 \replay{polygon, $H\le8$; $\mathsf S_H=-\mathsf I_H$, $38/38$: \Repo{explore/taxonomy/one-loop/REPORT.md}.}
 
+
+\subsection{Boundaries}\label{sec:phy-bdry}
+
+\begin{definition}[Physical boundary conditions]\label{def:phy-bdryphys}
+$T\ge1$, $\mathcal D_{\rm bd}=\{a_\partial\}$, uniform sign $\eta^{a_\partial}_e\equiv\eta_\partial$ (Definition~\ref{def:bdry}); matter pair $(\varphi,\varphi^\vee)$, $e(0)=\varphi$; gauge multiplet $(\mathbf A,\mathbf B)$, $e(0)=\mathbf A$; $u=u^{a_\partial}$ \cite{CDG}:
+\begin{equation}\label{eq:phy-bdryphys}
+\begin{array}{l|cc}
+&\text{Neumann}&\text{Dirichlet}\\\hline
+\text{matter}&\varphi^\vee|_{u=0}=0\iff\eta_\partial=-1&\varphi|_{u=0}=0\iff\eta_\partial=+1\\
+\text{gauge}&\mathbf B|_{u=0}=0\iff\eta_\partial=-1&\mathbf A|_{u=0}=0\iff\eta_\partial=+1
+\end{array}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Boundary factor of a cycle]\label{prop:phy-bdrycycle}
+$(H,T)=(0,1)$, $\mathcal D_{\rm bd}=\{0\}$; $C_m$: edges $(k\to k+1\bmod m)$, $V_b=V$, $V_f=\varnothing$, $\kappa=0$:
+\begin{equation}\label{eq:phy-bdrycycle}
+\rbox{\int_{X_b}\Big(\bigwedge_e\mathsf P^{\rm bd}_e\Big)e^{\rm src}_{\rm bd}=2^{-m-1}\Big[\prod_e(1+\eta_e)-\prod_e(1-\eta_e)\Big]=\begin{cases}\eta/2&\eta_e\equiv\eta\\ 0&\eta\ \text{mixed}\end{cases}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Rank} $B^o$ square, $\det B^o=1-\prod_eo_e$; $\mathcal S_{\rm adm}=\{o:\prod_eo_e=-1\}$, $|\mathcal S_{\rm adm}|=2^{m-1}$; $N-|V_b|=0$: $\mathsf G^o=1$.
+\step{2}{Weights} $U^o=(\det B^o)^2=4$, $\mathsf e^o=\det B^o=2$, $\mathsf e^o(U^o)^{-1/2}=1$, $\Phi^o=0$; \eqref{eq:bdry} as in Calculation~\ref{calc:bdry}:
+\begin{equation*}
+2^{-m}\sum_{o\in\mathcal S_{\rm adm}}\ \prod_{e:\,o_e=-1}\eta_e=2^{-m}\cdot\tfrac12\Big[\sum_o\prod_{o_e=-1}\eta_e-\sum_o\prod_eo_e\prod_{o_e=-1}\eta_e\Big]=2^{-m-1}\Big[\prod_e(1+\eta_e)-\prod_e(1-\eta_e)\Big].\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero$ in the boundary direction: image signs weighted by $\eta(o)$; $m=2$: \eqref{eq:bdrybubble}.}
+\replay{exact for $m\le7$, quadrature, controls: \Repo{subject/physics/boundary/bdry_bubble.py}, \Repo{subject/physics/boundary/bdry_bubble.log}.}
+
+\begin{proposition}[One-loop boundary polygon]\label{prop:phy-bdrypoly}
+$T\ge1$, Definition~\ref{def:phy-bdryphys}, $V_b=V$, $\kappa=0$; $\Omega^{(H,T)}$, $\Omega^{(H,T)}_\partial$: $\Omega_{C_m}$ at $(H,T)$ without, with the boundary; $\mathsf o^\partial_1$: $\mathsf o_1$ of Calculation~\ref{calc:phy-anomaly} with $\Omega^{(H,0)}\to\Omega^{(H,1)}_\partial$:
+\begin{equation}\label{eq:phy-bdrypoly}
+\rbox{\begin{gathered}\Omega^{(H,T)}_\partial=\varsigma_H\,\frac{\eta_\partial}2\,\Omega^{(H,T-1)},\qquad \varsigma_H=(-1)^{H^2(H+1)/2};\\ T=1:\ \ \mathsf o^\partial_1=\varsigma_H\,\frac{\eta_\partial}2\,\mathsf o_1;\qquad T\ge2:\ \ \Omega^{(H,T)}_\partial=0\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Factor} \eqref{eq:phy-bdrycycle} in the direction $a_\partial$; the other directions as in \eqref{eq:bdry}.
+\step{2}{Sign} The fibre reordering sign of Theorem~\ref{thm:bdry} changes by $\binom{H+1}2H+H(H+1)\equiv\frac{H^2(H+1)}2\pmod2$.
+\step{3}{Sums} $T=1$: the sum of Calculation~\ref{calc:phy-anomaly}, term by term; $T\ge2$: $\Omega^{(H,T-1)}\ni\rho_1=0$ \eqref{eq:square}. \qedhere
+\end{proof}
+\origin{Pfaffian factor $\Tzero$: boundary direction $\to\frac{\eta_\partial}2$; bulk real directions at one loop $\to0$.}
+\replay{$H=1,\dots,5$; $(H,T)=(1,2)$: \Repo{subject/physics/boundary/bdry_bubble.log}, \Repo{subject/physics/boundary/bdry_rows.log}.}
+
+\begin{calculation}[Boundary anomalies of 3d $\mathcal N=2$ theories on $\C\times\R_{\ge0}$]\label{calc:phy-bdry}
+$(H,T)=(1,1)$, Definition~\ref{def:phy-bdryphys}; $\mathrm{Tr}$: normalized trace of $\mathfrak g$; $h^\vee$: dual Coxeter number; $f$: background curvature:
+\begin{equation*}
+\mathrm{tr}_{\mathbb V}=\mathrm{ind}_{\mathbb V}\,\mathrm{Tr},\qquad \mathrm{ind}_{\rm adj}=2h^\vee .
+\end{equation*}
+\step{1}{Graph} $C_2$: edges $(0,1)$, $(1,0)$; $z_0=0$, source $e^{\lambda z_1}$; $\chi_0=\chi_1=-1$.
+\step{2}{Rules} $\mathsf S_1$ of \eqref{eq:phy-anomaly}: matter pair $+\mathrm{Tr}_{\mathbb V}$, gauge multiplet $-\mathrm{Tr}_{\rm adj}$; units of \cite{DGP}: a $\beta\gamma$ pair in $\mathbb V$ $=-\mathrm{ind}_{\mathbb V}\mathrm{Tr}f^2$.
+\step{3}{Integral} \eqref{eq:phy-bdrypoly}, $H=1$, $\varsigma_1=-1$: $\mathsf o^\partial_1=-\frac{\eta_\partial}2\,\mathsf o_1$, $\mathsf S^\partial:=-\frac{\eta_\partial}2\,\mathsf S_1$ in units of \cite{DGP}.
+\step{4}{Value} Chern--Simons level $k_{\rm CS}$: inflow $+k_{\rm CS}\mathrm{Tr}f^2$ \cite{DGP}:
+\begin{equation}\label{eq:phy-bdry}
+\rbox{\begin{array}{l|cc}\mathsf S^\partial&\text{Neumann}&\text{Dirichlet}\\\hline \text{matter }\mathbb V&-\tfrac12\mathrm{ind}_{\mathbb V}\mathrm{Tr}f^2&+\tfrac12\mathrm{ind}_{\mathbb V}\mathrm{Tr}f^2\\ \text{gauge}&+h^\vee\mathrm{Tr}f^2&-h^\vee\mathrm{Tr}f^2\end{array}\qquad G_{k_{\rm CS}},\ \text{Dirichlet}:\ k_\partial=k_{\rm CS}-h^\vee}
+\end{equation}
+\step{5}{Comparison} \cite{DGP} (47), (51) (matter), (72), (75) (gauge); \cite{CDG} (11): $\mathrm{KM}[G_{k-h^\vee}]$; agreement.
+\end{calculation}
+\origin{Pfaffian factor $\Tzero$ of the boundary direction ($-\frac{\eta_\partial}2$ at $H=1$) times the one-loop polygon: current factor $\Jl$ and Kirchhoff factor $\Uhol$.}
+\replay{Wick signs on $\mathfrak{su}(2)$, $\mathfrak{su}(3)$: \Repo{subject/physics/boundary/bdry_gauge.py}; \Repo{subject/physics/boundary/bdry_replay.log}; record \Repo{subject/physics/boundary/BOUNDARY_THEORIES.md}.}
+
+\begin{proposition}[No boundary in a holomorphic direction]\label{prop:phy-bdryhol}
+$\sigma$ an involution of $\C\times\R$ with $\sigma^*dz\in C^\infty(\C\times\R)\,dz$:
+\begin{equation}\label{eq:phy-bdryhol}
+\rbox{\mathrm{Fix}(\sigma)\ne\{\mathrm{Im}\,z=0\}\times\R}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\sigma^*z=f(z)$, $f$ holomorphic, $f\circ f=\mathrm{id}$, $f$ affine: $f=z$ ($\mathrm{Fix}\,f=\C$) or $f=-z+b$ ($\mathrm{Fix}\,f=\{b/2\}$); $\mathrm{Fix}(\sigma)\subset\mathrm{Fix}(f)\times\R$. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: a holomorphic direction admits no image sign, so $\mathcal D_{\rm bd}$ of Definition~\ref{def:bdry} consists of real directions.}
+\replay{the Schwarz image $(z,u)\mapsto(\bar z,u)$: propagator not closed mod $dz$, Gaussian not real-diagonal: \Repo{subject/physics/boundary/bdry_holo.py}, \Repo{subject/physics/boundary/bdry_holo.log}.}
 
 \subsection{Physical assembly in three dimensions}\label{sec:phy-assembly}
 
@@ -562,6 +703,47 @@ $\mathfrak{sp}_4$: $Q_1$ image coefficient in its own normalization, $11=2b_0$; 
 \end{calculation}
 \origin{current factor $\Jl$ of the one-loop triangle, $\mathcal K_{C_3}=\frac12\det(\lambda_0,\lambda_1)$ \eqref{eq:val-polygon}: $\det(\lambda_0,\lambda_1)\to\partial_2\mathbf c\,\partial_1\mathbf c-\partial_1\mathbf c\,\partial_2\mathbf c$; colour: supertrace over adjoint and hypermultiplets.}
 \replay{\Repo{explore/taxonomy/qn-holomorphic/a_run_lifts.py} (\texttt{4dN2}; logs \texttt{a\_lifts\_4dN2\_*}), \Repo{explore/taxonomy/qn-holomorphic/a_qn_examples.py}.}
+
+\begin{calculation}[Two-loop $\tilde JJ$ coefficient of the celestial chiral algebra]\label{calc:phy-celestial}
+SDYM with axion on $\mathbb{PT}$, $(H,T)=(3,0)$, $(z,v^1,v^2)\in\C^3$, defect $\{v=0\}$, vertex $\mathbf B\mathbf A\mathbf A$ \cite{FernandezPaquette}:
+\begin{gather*}
+\mathbf r,\mathbf s,\mathbf k_i\in\Z^2_{\ge0},\qquad \mathbf r!=r_1!\,r_2!,\qquad J_a[\mathbf s]=\tfrac1{\mathbf s!}\partial_v^{\mathbf s}\mathbf A^a\big|_{v=0},\qquad \tilde J_a[\mathbf r]=\tfrac1{\mathbf r!}\partial_v^{\mathbf r}\mathbf B^a\big|_{v=0},\\
+\tilde J_a[\mathbf r](z)J_b[\mathbf s](0)\supset\frac{\hbar^m}z\,\mathsf H^{(m)}_{\mathbf r\mathbf s}(\mathbf k)\,\mathrm K^{c_0\cdots c_m}_{ab}\,{:}\tilde J_{c_0}[\mathbf k_0]\cdots\tilde J_{c_m}[\mathbf k_m]{:},\qquad \mathrm K^{c_0\cdots c_m}_{ab}=-\mathsf f^{c_0}{}_{ad_1}\mathrm K^{d_1d_2}\mathsf f^{c_1}{}_{d_2d_3}\cdots\mathsf f^{c_m}{}_{d_{2m}b}.
+\end{gather*}
+\step{1}{Graph} $\hbar^m$, $m\le3$: axion and matter vertices absent; $\Gamma^{\rm d}_m$ (Figure~\ref{fig:phy-celestial}); $m=2$: $13$ graphs, $9$ fail \eqref{eq:admissible}; double spoke $e,e'$ at $V$, $r=e-e'$:
+\begin{equation*}
+t_ey^a_e=t_{e'}y^a_{e'}\ \ (a=v^1,v^2)\ \Rightarrow\ \psi^a_r=t_ey^a_e\,d\log\tfrac{t_e}{t_{e'}},\qquad \psi^1_r\wedge\psi^2_r=0 .
+\end{equation*}
+\step{2}{Rules} $v^{\mathbf r}=\mathbf r!\,[\mathbf p^{\mathbf r}]e^{\mathbf p\cdot v}$ at $V_0$, $v^{\mathbf s}=\mathbf s!\,[\mathbf q^{\mathbf s}]e^{\mathbf q\cdot v}$ at $V_m$; $\tilde J[\mathbf k_i]\to y_{e_i}^{\mathbf k_i}/\mathbf k_i!$ on the spoke $e_i$; colour $-\mathrm K^{c_0\cdots c_m}_{ab}$.
+\step{3}{Integral} Theorem~\ref{thm:fixed}: $z$-directions $U_z=1$, $|\det B_z|=1$; $(v^1,v^2)$: $\mathcal K_{\Gamma^{\rm d}_m}$ at $(2,0)$; normalization at $m=1$: $\mathsf H^{(1)}_{(0,1)(1,0)}(0,0)=\frac1{32\pi^2}$ \cite{Fernandez}.
+\step{4}{Value} $\mathcal K_{\Gamma^{\rm d}_m}(\mathbf p,\mathbf q;1)=(-1)^{\frac{m(m+1)}2}\det(\mathbf p,\mathbf q)^m/\big((m!)^3(m+1)\big)$, $\det(\mathbf p,\mathbf q)=p_1q_2-p_2q_1$:
+\begin{equation}\label{eq:phy-celestial}
+\rbox{\begin{gathered}\mathsf H^{(m)}_{\mathbf r\mathbf s}(\mathbf k)=-\frac{(-1)^{\frac{m(m+1)}2}\,\mathbf r!\,\mathbf s!}{(16\pi^2)^m}\,[\mathbf p^{\mathbf r}\mathbf q^{\mathbf s}]\,\mathcal K_{\Gamma^{\rm d}_m}\Big(\mathbf p,\mathbf q;\prod_i\frac{y_{e_i}^{\mathbf k_i}}{\mathbf k_i!}\Big),\\ \mathsf H^{(m)}_{(m-j,j)(j,m-j)}(0)=\frac{(-1)^{j+1}j!\,(m-j)!}{(m!)^2(m+1)(16\pi^2)^m},\\
+\mathsf H^{(2)}_{(2,0)(0,2)}(0)=-\frac1{1536\pi^4},\qquad \mathsf H^{(2)}_{(1,1)(1,1)}(0)=\frac1{3072\pi^4}\end{gathered}}
+\end{equation}
+\step{5}{Comparison} Recursion (80) of \cite{FernandezPaquette}: $m=2$, $|\mathbf k|\le5$: $11{,}583/11{,}583$; $m=3$, $|\mathbf k|\le3$: $4{,}576/4{,}576$; $\hbar^2$ associativity residual $0$ on $8{,}490$ equations.
+\end{calculation}
+\origin{current factor $\Jl$: $\det(\mathbf p,\mathbf q)^m$ from the two defect sources; Pfaffian and Kirchhoff factors of Theorem~\ref{thm:fixed}; a direct two-loop diagram evaluation of this algebra.}
+\replay{$21{,}573/21{,}573$, controls fail: \Repo{subject/physics/celestial/celestial_twoloop.py}, \Repo{subject/physics/celestial/celestial_twoloop_replay.log}, \Repo{subject/physics/celestial/CELESTIAL.md}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[very thick,gray] (-0.8,0)--(5.0,0) node[lab,right]{defect $v=0$};
+\node[vx,label={[lab]above:$V_0$}] (a) at (0,1.6) {};
+\node[vx,label={[lab]above:$V_1$}] (b) at (2,1.6) {};
+\node[vx,label={[lab]above:$V_2$}] (c) at (4,1.6) {};
+\node[rt] (w0) at (0,0) {}; \node[rt] (w1) at (2,0) {}; \node[rt] (w2) at (4,0) {};
+\draw[oe] (a)--(b); \draw[oe] (b)--(c);
+\draw[oe] (a)--node[lab,left]{$e_0$}(w0); \draw[oe] (b)--node[lab,left]{$e_1$}(w1); \draw[oe] (c)--node[lab,left]{$e_2$}(w2);
+\node[lab,anchor=east] at (-0.15,1.6) {$e^{\mathbf p\cdot v}$};
+\node[lab,anchor=west] at (4.15,1.6) {$e^{\mathbf q\cdot v}$};
+\node[lab,below] at (w0.south) {$\tilde J_{c_0}[\mathbf k_0]$};
+\node[lab,below] at (w1.south) {$\tilde J_{c_1}[\mathbf k_1]$};
+\node[lab,below] at (w2.south) {$\tilde J_{c_2}[\mathbf k_2]$};
+\end{tikzpicture}
+\caption{The defect fan $\Gamma^{\rm d}_2$: spine $V_0-V_1-V_2$, one spoke $e_i$ from each $V_i$ to the defect (Calculation~\ref{calc:phy-celestial}).}
+\label{fig:phy-celestial}
+\end{figure}
 
 \subsection{Benchmarks against independent physics}\label{sec:phy-bench}
 

@@ -218,13 +218,22 @@ QME	QME	def:Q	quantum master equation
 \\mathscr Z	\mathscr Z	lem:phy-V	$S'$-part of $\Omega'$
 \\mathscr Y	\mathscr Y	lem:phy-V	cofactor of $\mathrm{vol}_{S'}$
 \(D-1\)\\Gamma	(D-1)\Gamma	cor:phy-matroid	edges of $\Gamma$ taken $D-1$ times
+\\vec c	\vec c_e	thm:phy-A8int	cycle coordinates of $e\in R$ off $S$
+d_RM'	d_RM'	thm:phy-A8int	$\sum_{e\in R}\vec c_e\vec c_e^{\,\mathsf T}dt_e$
+\\vec a	\vec a	thm:phy-A8int	circulation coordinates of $y^1_R$
+\\vec\\xi	\vec\xi	thm:phy-A8int	rows $r>h$ of $\xi$
+\\mathscr W	\mathscr W	thm:phy-A8int	Pfaffian times all currents
+\\mathscr F	\mathscr F	thm:phy-A8int	Wick integrand
+I_\\sigma	I_\sigma, \sigma_e	thm:phy-A8ser	series class, signs
+\\mathsf j_\\sigma	\mathsf j_\sigma	thm:phy-A8ser	current through the series class
 \\overline\{\\mathbb\{RP\}\}	\overline{\mathbb{RP}}_\Gamma	thm:phy-bv	permutohedral compactification
 \\partial_S(?![A-Za-z])	\partial_S	thm:phy-bv	facet of $S$
 \\mathsf f_S	\mathsf f_S	thm:phy-bv	face sign
 \\mathsf r(?![A-Za-z_])	\mathsf r	thm:phy-bv	coefficient function
+V_\\lambda	V_\lambda	calc:phy-A8atlas	support of $\lambda^1$
+\\mathsf R(?![A-Za-z])	\mathsf R	calc:phy-status	chiral representation
 \\int_\{\\rm B\}	\int_{\rm B}	lem:phy-parity	Berezin integral over $d\bar z^i$, $dx^\mu$
 \\mathcal L(?![A-Za-z])	\mathcal L	lem:phy-parity	Lagrangian density
-\\mathsf R(?![A-Za-z])	\mathsf R	calc:phy-status	chiral representation
 \\mathbf A|\\mathbf B	\mathbf A, \mathbf B	calc:phy-anomaly	gauge multiplet
 \\varphi\^\\vee|\\varphi_\\circ	\varphi, \varphi^\vee, \varphi_\circ	calc:phy-anomaly	matter fields
 \\mathbb V	\mathbb V, \mathbb V_\pm	calc:phy-anomaly	representations
@@ -235,6 +244,16 @@ QME	QME	def:Q	quantum master equation
 \\varkappa_H	\varkappa_H	calc:phy-anomaly	normalization
 \\mathsf S_	\mathsf S_H	calc:phy-anomaly	one-loop supertrace
 \\mathsf I_H	\mathsf I_H	calc:phy-anomaly	physical anomaly polynomial
+\\eta_\\partial	\eta_\partial	def:phy-bdryphys	uniform boundary sign
+a_\\partial	a_\partial	def:phy-bdryphys	boundary direction
+\\varsigma_(H|1)(?![A-Za-z])	\varsigma_H	prop:phy-bdrypoly	boundary fibre sign
+\\Omega\^\{\(	\Omega^{(H,T)}, \Omega^{(H,T)}_\partial	prop:phy-bdrypoly	polygon form without, with boundary
+\\mathsf o\^\\partial	\mathsf o^\partial_1	prop:phy-bdrypoly	one-loop boundary obstruction
+\\mathsf S\^\\partial	\mathsf S^\partial	calc:phy-bdry	boundary anomaly coefficient
+\\mathrm\{ind\}	\mathrm{ind}_{\mathbb V}	calc:phy-bdry	Dynkin index
+h\^\\vee	h^\vee	calc:phy-bdry	dual Coxeter number
+k_\{\\rm CS\}	k_{\rm CS}, k_\partial	calc:phy-bdry	bulk, boundary levels
+\\mathrm\{Fix\}	\mathrm{Fix}	prop:phy-bdryhol	fixed set
 \\boldsymbol\\psi|\\boldsymbol\\phi	\mathbf c, \mathbf B, \boldsymbol\phi, \boldsymbol\psi	ax:phy-3d	3d twisted fields
 \\mathsf P\^\{\\rm GKW\}|\\Omega\^\{\\rm GKW\}	\mathsf P^{\rm GKW}, \Omega^{\rm GKW}_\Gamma	ax:phy-3d	propagator and form of \cite{GKW}
 \\widehat Q	\widehat Q_n	calc:phy-assembly	unnormalized Wick sum
@@ -252,6 +271,13 @@ QME	QME	def:Q	quantum master equation
 (?<![A-Za-z\\])b_0	b_0	calc:phy-n2	one-loop $\beta$-function coefficient
 \\mathsf E(?![A-Za-z])	\mathsf E	calc:phy-n2	lift of $\mathrm{tr}(\boldsymbol\xi\mathbf a)$
 \\mathcal O_J	\mathcal O_J	calc:phy-n2	lowest lift
+\\mathbb\{PT\}	\mathbb{PT}	calc:phy-celestial	twistor space
+\\tilde J	J_a[\mathbf s], \tilde J_a[\mathbf r]	calc:phy-celestial	defect currents
+\\mathbf [rsk](?![A-Za-z])	\mathbf r,\mathbf s,\mathbf k_i	calc:phy-celestial	multi-indices in $\Z^2_{\ge0}$
+\\mathsf H\^\{\(	\mathsf H^{(m)}_{\mathbf r\mathbf s}	calc:phy-celestial	$\hbar^m$ OPE coefficient
+\\mathrm K	\mathrm K^{c_0\cdots c_m}_{ab}	calc:phy-celestial	colour chain
+\\Gamma\^\{\\rm d\}	\Gamma^{\rm d}_m	calc:phy-celestial	defect fan
+\\mathbf [pq](?![A-Za-z])	\mathbf p,\mathbf q	calc:phy-celestial	defect source spinors
 \\mathsf y(?![A-Za-z])	\mathsf y	calc:phy-disagree	index fugacity
 \\omega_\{\\rm bitri\}	\omega_{\rm bitri}	calc:phy-disagree	bitriangle form
 \\mathscr E_\\infty	\mathscr E_\infty	calc:phy-disagree	limit page
