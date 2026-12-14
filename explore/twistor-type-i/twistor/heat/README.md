@@ -77,7 +77,15 @@ to the other chart and works with moving scalars at both divisors.
 symmetry while retaining these local limits. At degree one
 the first [cycle with both types of propagator](mixed_pair.md)
 has a nonzero ordered two-point contact and a regular local
-primitive. Other degree-one graphs also enter that equation.
+primitive. The [corrected sphere](closed_next.md),
+[open insertion](open_next.md), [two-loop estimate](theta_uv.md)
+and [six-site integral](theta6.md) supply the remaining loop
+terms. In the single-chart convention the [pure cubic](third_sphere.md)
+and [mixed equation](mixed_next.md) now give a
+[full regular solution through degree one](degree_one.md), with
+arbitrary external scalar fields. The independent
+[four-label check](../../../../notes/reviews/2026-12-14-degree-one.md)
+also tests the five-label constraint.
 
 ## Space, charges and domain
 

@@ -6443,6 +6443,24 @@ def verify_spokes_nine():
     return [b/("v7_spokes."+e) for e in ("md","py","json")]
 
 
+def verify_degree_one():
+    b=ROOT/"explore/twistor-type-i/twistor/heat"
+    names=("closed_next","third_sphere","theta6","degree_one")
+    u,v,t,x=[read(b/(n+".json")) for n in names]
+    y=read(REV/"2026-12-14-degree-one.json")
+    require(u["hessian"]==120 and [q["tests"] for q in u["homotopy"]]==[35,252,495]
+            and t["log_coefficients"]=={"2":"36","3":"27/4","5":"-15/8","7":"21/4","11":"-33/2"},
+            "disk choice, primitive and theta")
+    require(v["matrix"]==y["scalar"]==[[0,1,0],[2,0,0],[2,-1,3]] and v["checked"]==6561
+            and v["ranks"]==[4,3,3,0,6,1] and x["test"]==[0,-12] and x["ranks"]==[1,2,1,1]
+            and y["ward"]["total"]==[0,24] and y["color"]==[[28,1,0],[336,1,0],[315,0,2]]
+            and y["ranks"]=={"1":[3,2,1,0],"2":[9,4,2,1],"4":[81,16,3,0]},
+            "pure and mixed four-slot equations and nonzero independent longitudinal test")
+    return ([b/(n+".md") for n in ("README","open_next","mixed_next","theta_uv")]
+            +[b/(n+e) for n in names for e in (".md",".py",".json")]
+            +[REV/("2026-12-14-degree-one"+e) for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6745,9 +6763,10 @@ def assessment():
     evidence += verify_cotcap()
     evidence += verify_rank_prices()
     evidence += verify_spokes_nine()
+    evidence += verify_degree_one()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
-                  "B5": Fraction(191,512), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(383,1024), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
