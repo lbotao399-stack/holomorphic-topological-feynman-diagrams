@@ -6859,6 +6859,18 @@ def verify_21_graphs():
             [a/(v+e) for a,v in ((b,"first_last"),(b,"joint_903"),(REV,n+"twenty-one")) for e in (".md",".py",".json")])
 
 
+def verify_odd_ends():
+    b=ROOT/"explore/twisted-holography-N4/symmetry"
+    n="2026-12-14-odd-"
+    x,y,z=read(b/"ends.json"),read(REV/(n+"ends.json")),read(REV/(n+"cubature.json"))
+    require(y["nonzero"]==75 and len(y["tests"])==36 and z["nodes"]==84 and z["moments"]==792
+            and sum(i["calls"] for i in z["integrals"])==372960,"independent endpoint determinants")
+    require([(len(i["left"]),len(i["right"])) for i in x]==[(i,j) for i in range(5) for j in range(max(1,i),5)]
+            and [r["half"] for r in x]==[r["half"] for r in z["integrals"]]
+            and all(Fraction(i["half"]) for i in x) and x[-1]["half"]=="1/1728","complete nonzero primary rank table")
+    return [a/(v+e) for a,v in ((b,"ends"),(REV,n+"ends"),(REV,n+"cubature")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7190,9 +7202,10 @@ def assessment():
     evidence += verify_smooth_vacuum()
     evidence += verify_four_finals()
     evidence += verify_21_graphs()
+    evidence += verify_odd_ends()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
-                  "B5": Fraction(3071,8192), "B6": Fraction(383,512), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(3071,8192), "B6": Fraction(767,1024), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
