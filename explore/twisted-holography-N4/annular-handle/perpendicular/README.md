@@ -395,3 +395,9 @@ also checks the sharp Wick degree. The [determinant computation](mass_period.md)
 gives all ranks for scalar quadratic and two-by-two affine tags.
 These results use the prescribed mixed trees. Dynamical selection of
 the source remains open.
+
+The [two-color formula](secant_period.md) and [determinant-one theorem](unit_period.md)
+give the least tag degree at which the integrated class can differ from
+the unit. For at least two colors this is three, two and one at auxiliary
+sizes two, three and at least four respectively. See the
+[independent proofs](../../../../notes/reviews/2026-12-13-mass-period.md).

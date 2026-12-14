@@ -3880,6 +3880,20 @@ def verify_distinct_paths():
     return [REV/("2026-12-13-"+n+e) for n in ("distinct","distinct-bound") for e in (".md",".py",".json")]
 
 
+def verify_unit_tags():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/perpendicular"
+    x,y=[read(b/(n+".json")) for n in ("secant_period","unit_period")]
+    require(len(x["pairs"])==6 and x["pairs"][1]=={"degree":3,"size":2,"rho":"-1/3"}
+            and len(x["shears"])==16 and sum(t["samples"] for t in x["shears"])==6884
+            and all(t["orders"]==list(range(t["orders"][-1]+1)) for t in x["shears"]),
+            "Secant and shear determinants")
+    require(y["counts"]==3240 and [q["N"] for q in y["checks"]]==[1,2,3,4]
+            and all([p["k"] for p in q["checks"]]==[3,4] for q in y["checks"]),
+            "Determinant-one tags at larger auxiliary sizes")
+    return [b/(n+e) for n in ("unit_period","secant_period") for e in (".md",".py",".json")]+[
+            REV/"2026-12-13-mass-period.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4032,6 +4046,7 @@ def assessment():
     evidence += verify_prism75()
     evidence += verify_remaining_shapes()
     evidence += verify_distinct_paths()
+    evidence += verify_unit_tags()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
