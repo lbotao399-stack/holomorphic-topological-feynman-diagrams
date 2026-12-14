@@ -1,0 +1,51 @@
+\section{Locality: elimination of a subnetwork}\label{sec:locality}
+
+\begin{lemma}[Sourced Gaussian elimination]\label{lem:elimination}
+$V\setminus v_*=\circ\sqcup R'$; $\Lambda$, $\lambda$, $\kappa$ of \eqref{eq:network}, $t\in\R^I_{>0}$:
+\begin{equation}\label{eq:elimination}
+\begin{gathered}
+E=-\Lambda_{\circ\circ}^{-1}\Lambda_{\circ R'},\qquad \Lambda'=\Lambda_{R'R'}-\Lambda_{R'\circ}\Lambda_{\circ\circ}^{-1}\Lambda_{\circ R'},\qquad
+\lambda'=\lambda_{R'}+E^{\mathsf T}\lambda_\circ,\qquad \kappa'=\kappa_{R'}+E^{\mathsf T}\kappa_\circ,\\
+\det\Lambda=\det\Lambda_{\circ\circ}\det\Lambda',\qquad
+\tr\big(\kappa^{\mathsf T}\Lambda^{-1}\kappa\big)=\tr\big(\kappa_\circ^{\mathsf T}\Lambda_{\circ\circ}^{-1}\kappa_\circ\big)+\tr\big(\kappa'^{\mathsf T}\Lambda'^{-1}\kappa'\big),\\
+y=\big((t^{-1}B)_{R'}+(t^{-1}B)_\circ E\big)\Lambda'^{-1}\lambda'+(t^{-1}B)_\circ\Lambda_{\circ\circ}^{-1}\lambda_\circ .
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\Lambda^{\mathsf T}=\Lambda$:
+\begin{gather*}
+\Lambda=\begin{pmatrix}1&0\\-E^{\mathsf T}&1\end{pmatrix}\begin{pmatrix}\Lambda_{\circ\circ}&0\\0&\Lambda'\end{pmatrix}\begin{pmatrix}1&-E\\0&1\end{pmatrix},\qquad
+\Lambda^{-1}=\begin{pmatrix}1&E\\0&1\end{pmatrix}\begin{pmatrix}\Lambda_{\circ\circ}^{-1}&0\\0&\Lambda'^{-1}\end{pmatrix}\begin{pmatrix}1&0\\E^{\mathsf T}&1\end{pmatrix},\\
+\Lambda^{-1}\begin{pmatrix}\lambda_\circ\\\lambda_{R'}\end{pmatrix}=\begin{pmatrix}\Lambda_{\circ\circ}^{-1}\lambda_\circ+E\Lambda'^{-1}\lambda'\\\Lambda'^{-1}\lambda'\end{pmatrix},\qquad y=t^{-1}B\Lambda^{-1}\lambda .\qedhere
+\end{gather*}
+\end{proof}
+
+\begin{theorem}[Locality of the heat-kernel form]\label{thm:locality}
+All $(H,T)$, balanced $\lambda$, real $\kappa$, every finite word of currents, $0<\varepsilon<L<\infty$: elimination \eqref{eq:elimination} preserves every coefficient of $\Omega^\kappa_\Gamma$ on $\R^I_{>0}$ and $\mathcal K^{\varepsilon,L}_\Gamma$.
+\end{theorem}
+\origin{[drv] generating-integral proof and replay (261 orders, 1{,}905 entries, 1{,}680 Wick words, 4 negative controls): \Repo{explore/circuit-general/sourced-locality/README.md}.}
+
+\begin{definition}[Contracted polynomial and graph period]\label{def:period}
+$S$ a network with terminals $p,q$; $S/pq$: $p$ and $q$ identified; $\hat S=S+e_*$, $e_*:p\to q$:
+\begin{equation}\label{eq:period}
+\begin{gathered}
+U_{\hat S}=t_*U_S+U_{S/pq},\qquad R_{\rm eff}(t_S)=\frac{U_{S/pq}}{U_S},\\
+I_q(G;\alpha)=\int_{\R P^{|I_G|-1}_{>0}}\prod_et_e^{\alpha_e-1}\,U_G^{-q}\,\iota_E\textstyle\bigwedge_edt_e,\qquad \sum_e\alpha_e=n(G)\,q .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Dressed edge]\label{prop:dressed}
+$A,B>0$, $\sum_{e\in S}\alpha_e+A=n(\hat S)(A+B)$:
+\begin{equation}\label{eq:dressed}
+\rbox{\int_{\R P^{|S|-1}_{>0}}\frac{\prod_{e\in S}t_e^{\alpha_e-1}}{U_S^{A}\,U_{S/pq}^{B}}\,\iota_E\textstyle\bigwedge_{e\in S}dt_e=\frac{\Gamma(A+B)}{\Gamma(A)\Gamma(B)}\,I_{A+B}\big(\hat S;\alpha,\alpha_*=A\big)}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Integrate $t_*$ first in $I_{A+B}(\hat S)$, \eqref{eq:period}:
+\begin{equation*}
+\int_0^\infty dt_*\,t_*^{A-1}\big(t_*U_S+U_{S/pq}\big)^{-A-B}\overset{t_*=sU_{S/pq}/U_S}{=}U_S^{-A}U_{S/pq}^{-B}\int_0^\infty\frac{s^{A-1}ds}{(1+s)^{A+B}}=\frac{\Gamma(A)\Gamma(B)}{\Gamma(A+B)}\,U_S^{-A}U_{S/pq}^{-B}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{a two-terminal subnetwork with $|S|-1=n_SD$ enters $\Gamma$ as one edge of time $R_{\rm eff}$; \eqref{eq:dressed} turns its moments into periods of $\hat S$: \Repo{explore/circuit-general/locality/REPORT.md}.}

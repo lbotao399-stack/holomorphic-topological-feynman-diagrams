@@ -1,0 +1,56 @@
+\section{Reduction moves and duality}\label{sec:moves}
+
+\begin{proposition}[Tight chain move]\label{prop:chain}
+$k\ge2$ internally disjoint chains $p\to q$ of lengths $a_1,\dots,a_k$ in $\Gamma\in\mathcal G_{H,T}(n)$, replaced by one edge $p\to q$: $\Gamma'$ satisfies \eqref{eq:count} at loop order $n-k+1$ iff
+\begin{equation}\label{eq:chain}
+\rbox{\textstyle\sum_{i=1}^ka_i=D(k-1)+1}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$|I|-|I'|=\sum_ia_i-1$, $|V|-|V'|=\sum_i(a_i-1)$, $n-n'=k-1$; \eqref{eq:count}: $|I|=Dn+1$, $|I'|=Dn'+1$ $\Rightarrow$ $\sum_ia_i-1=D(k-1)$.
+\end{proof}
+
+\begin{proposition}[Sourced ear; Paper I]\label{prop:ear}
+$(H,T)=(2,0)$; $\deg v=2$, $v$ between $u,w$, edge $uw\in I$, orientations $u\to v$, $v\to w$, $u\to w$; retained time $T_*$ and current $J$; $0<r,z<1$:
+\begin{equation}\label{eq:ear}
+\begin{gathered}
+t_{uv}=\frac{rT_*}{z},\quad t_{vw}=\frac{(1-r)T_*}{z},\quad t_{uw}=\frac{T_*}{1-z},\qquad
+\lambda^{\rm red}_u=\lambda_u+(1-r)\lambda_v,\quad \lambda^{\rm red}_w=\lambda_w+r\lambda_v,\\
+y_{uv}=zJ-(1-r)\lambda_v,\quad y_{vw}=zJ+r\lambda_v,\quad y_{uw}=(1-z)J,\\
+\text{density factor}\ (-1)^n\operatorname{sgn}(\pi)\,(1-z)\,\langle\lambda_v,J\rangle\,dr\,dz,\qquad
+\int_0^1z^a(1-z)^{b+1}dz=\frac{a!\,(b+1)!}{(a+b+2)!}.
+\end{gathered}
+\end{equation}
+\end{proposition}
+\origin{\cite{PaperI} eqs.\ (networks:ear-map), (networks:ear-density), (networks:ear-beta); $y_{vw}-y_{uv}=\lambda_v$ and $t_{uv}+t_{vw}\parallel t_{uw}=T_*$ follow from \eqref{eq:ear}.}
+
+\begin{theorem}[Planar duality]\label{thm:duality}
+$G$ planar, $2$-connected, dual $G^*$, edge bijection $\pi$, \eqref{eq:period} convergent:
+\begin{equation}\label{eq:duality}
+\rbox{I_q(G^*;\alpha)=I_q\big(G;\,q-\alpha\circ\pi\big)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$U_G=\sum_{\mathcal T}\prod_{e\notin\mathcal T}t_e$ (Cauchy--Binet on $M=CtC^{\mathsf T}$, $C$ unimodular); spanning trees of $G^*$ are complements of spanning trees of $G$:
+\begin{gather*}
+U_{G^*}(t)=\sum_{\mathcal T}\prod_{e\in\mathcal T}t_e=\Big(\prod_et_e\Big)U_G(t^{-1}),\qquad
+\iota_E\textstyle\bigwedge_edt_e=\big(\prod_et_e\big)\,\omega,\quad \omega=\iota_E\bigwedge_e d\log t_e,\\
+I_q(G^*;\alpha)=\int\prod_et_e^{\alpha_e-q}\,U_G(t^{-1})^{-q}\,\omega\overset{s=t^{-1},\ |\omega|\ \text{fixed}}{=}\int\prod_es_e^{q-\alpha_e}\,U_G(s)^{-q}\,\omega=I_q(G;q-\alpha),\\
+\textstyle\sum_e(q-\alpha_e)=\big(|I|-n(G^*)\big)q=\big(|I|-|V(G)|+1\big)q=n(G)\,q .\qedhere
+\end{gather*}
+\end{proof}
+\origin{series $\leftrightarrow$ parallel, $Y\leftrightarrow\Delta$; replay 8{,}035 pairs, 0 mismatches: \Repo{explore/circuit-general/symmetry/REPORT.md}.}
+
+\begin{calculation}[Reach of the moves at generic sources]\label{calc:reach}
+S: series, P: parallel, Y0: source-free star--triangle, Y1: sourced star; SP: series--parallel; B: reducible by S, P, Y0.
+\begin{equation}\label{eq:reach}
+\begin{array}{c|ccccccccc}
+(D,n)&(2,3)&(2,4)&(2,5)&(2,6)&(3,3)&(3,4)&(4,3)&(5,3)&(6,3)\\\hline
+|\mathcal G|&3&13&70&608&16&230&42&116&242\\
+|\mathrm{SP}|&2&5&12&39&10&66&22&60&111\\
+|\mathrm B|&3&13&62&426&11&77&23&61&112\\
+\text{irreducible by S,P,Y0,Y1}&0&0&0&32&0&0&0&0&0
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{the $32$ irreducible graphs at $(2,6)$ are $K_5$-cored and non-planar; census replay: \Repo{explore/circuit-general/atlas/REPORT.md}.}
