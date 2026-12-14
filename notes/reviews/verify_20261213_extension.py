@@ -6804,6 +6804,21 @@ def verify_puncture_quantum():
             +[REV/(n+e) for e in (".py",".md",".json")])
 
 
+def verify_smooth_vacuum():
+    b=ROOT/"explore/sugra-11d-qme/curvature-coupling/even-weights"
+    a=ROOT/"explore/iib-bcov/operator/fusion-general"
+    x=read(b/"components.json")
+    y=read(a/"contrast.json")
+    require(x["derivative_ranks_even_odd"]==[[0,0],[384,378],[3836,3816],[21488,21438]]
+            and x["even_linear_classes"]==[6,24,70]
+            and all(r[-1]==0 for r in x["one_form_before_after_diagonals_after_shears"])
+            and x["cycle_coefficients"]==["1/792","45/8008","263/5720","12369/19448","7640703/369512"],
+            "smooth one-loop representatives and vacuum test")
+    require(y["orbit_span"]==[120,36,36] and y["gap"]["normalized_hessian_rank"]==11
+            and y["four"][-1]==["3","6","12"], "two distinct soft directions")
+    return [p/(n+e) for p,n in ((b,"components"),(a,"contrast")) for e in (".md",".py",".json")]+[REV/"2026-12-14-components.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -7132,9 +7147,10 @@ def assessment():
     evidence += verify_reflected()
     evidence += verify_mixed_wheel()
     evidence += verify_puncture_quantum()
+    evidence += verify_smooth_vacuum()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
-                  "B5": Fraction(1535,4096), "B6": Fraction(383,512), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(3071,8192), "B6": Fraction(383,512), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
