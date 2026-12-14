@@ -3205,6 +3205,21 @@ def verify_finite_endpoint():
             REV/("2026-12-13-finite-tags"+e) for e in (".md",".py",".json")]
 
 
+def verify_current358():
+    b=ROOT/"explore/circuit-general/bulk3-angular/wagner"
+    s,r=read(b/"current_358.json"),read(REV/"2026-12-13-current358.json")
+    t=r["tensor"]
+    require(t["automorphisms"]==s["tensor"]["automorphisms"]==8 and
+            t["equations"]==s["tensor"]["equations"]==303 and t["rank"]==s["tensor"]["rank"]==46 and
+            t["period_rank"]==2 and [t["signs"].count(i) for i in (1,-1,0)]==[20,23,5] and
+            r["cubature"]["solves"]==882 and s["shapes"]==r["shifts"]["shapes"]==103124 and
+            r["shifts"]["operations"]==s["shifts"] and r["shifts"]["deleted"]==33063 and r["shifts"]["kept"]==100383
+            and s["terminal_terms"]==sum(r["terminal"]["counts"].values())==534228 and s["plane_rows"]==31904,
+            "Shift with true deletions at level eight and the full first tensor on graph 358")
+    return [b/("current_358"+e) for e in (".md",".py",".json")] + [
+            REV/("2026-12-13-current358"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3321,6 +3336,7 @@ def assessment():
     evidence += verify_current190()
     evidence += verify_rank_six_shift()
     evidence += verify_finite_endpoint()
+    evidence += verify_current358()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

@@ -76,10 +76,13 @@ on purely holomorphic graphs.
 The [first tensor on 289](current_289.md) brought the total to 95 of
 410. Its two-share density has dimension 17 and the unintegrated
 four-share density has dimension 46. The [first tensor on 190](current_190.md)
-brings the total to 96 of 410. Its two sign changes at dipole power
+brought the total to 96 of 410. Its two sign changes at dipole power
 five are exact. The [joint integral](../../../notes/reviews/2026-12-13-current190.md)
 admits arbitrary simultaneous polynomial weights on four tree events
-by [chain elimination](chain_omissions.md).
+by [chain elimination](chain_omissions.md). The [complete first tensor
+on 358](wagner/current_358.md) brings the total to 97 of 410. An
+[independent check](../../../notes/reviews/2026-12-13-current358.md)
+recovers the transfer and the 33,063 deletion terms.
 
 ## Current and orientation conventions
 
