@@ -2,6 +2,7 @@
 
 [Calculation](../../explore/circuit-general/bulk3-angular/wagner/double.md) ·
 [Verifier](2026-12-13-wagner-stream.py) ·
+[Receipt for 322](2026-12-13-wagner-stream-322.json) ·
 [Receipt for 354](2026-12-13-wagner-stream-354.json) ·
 [Receipt for 357](2026-12-13-wagner-stream-357.json) ·
 [Receipt for 368](2026-12-13-wagner-stream-368.json) ·
@@ -116,6 +117,7 @@ the signed bare period by $10^{28}$ using the
 
 | Graph | Scalar terms | Terminal rows | Path coefficients | Product plane | Path plane | Floor |
 |---|---:|---:|---:|---:|---:|---:|
+| [322](2026-12-13-wagner-stream-322.json) | 95,490 | 1,838,250 | 463,783 | 16,461 | 23,192 | 11111157491026041 |
 | [354](2026-12-13-wagner-stream-354.json) | 1,253,715 | 16,900,464 | 4,340,151 | 17,479 | 30,184 | −68955874431958346 |
 | [357](2026-12-13-wagner-stream-357.json) | 293,028 | 3,117,466 | 510,196 | 16,554 | 29,332 | −23632171555821648 |
 | [368](2026-12-13-wagner-stream-368.json) | 168,188 | 3,672,700 | 813,029 | 16,799 | 37,422 | −163805863010076216 |
@@ -124,6 +126,16 @@ the signed bare period by $10^{28}$ using the
 | [396](2026-12-13-wagner-stream-396.json) | 1,817,415 | 16,561,977 | 4,477,872 | 16,857 | 38,115 | 61359042216329315 |
 | [398](2026-12-13-wagner-stream-398.json) | 1,320,555 | 15,735,947 | 3,796,848 | 17,527 | 28,785 | 419700482742340967 |
 | [405](2026-12-13-wagner-stream-405.json) | 1,359,627 | 21,712,468 | 5,551,434 | 17,580 | 28,624 | −35370774509739150 |
+
+For 322 placement one, the two charts pass in 2,500 original
+determinant evaluations. The minimum strict-cut margin is one.
+I checked all 463,783 path coefficients, 2,062 fourth moments
+and 15,763 second moments. Together with the 49,004 ordinary
+two-point terms the direct sector has 15,103 grouped products
+on 441 distinct factors. Negative orders $-4$ through $-1$ on
+products and $-5$ through $-1$ on paths cancel separately.
+With the direct addition the five finite coefficients agree with
+[the production value](../../explore/circuit-general/bulk3-angular/wagner/322.json).
 
 For 354 the two charts require 1,250 original determinant evaluations.
 Both the input and terminal strict-cut margins have minimum one.

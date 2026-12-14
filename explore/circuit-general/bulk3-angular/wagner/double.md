@@ -428,3 +428,33 @@ The [independent integration](../../../../notes/reviews/2026-12-13-wagner-stream
 puts $10^{28}$ times the result strictly between $-23632171555821648$
 and $-23632171555821647$. Replace 392 by 357 in the driver commands
 and compare with [357.json](357.json).
+
+## Graph 322
+
+For [322](322.json) take placement one with anchors $3,4,6$,
+spectator $7$ and linked pair $0,5$. Of the 95,490 scalar terms,
+3,469 have first paired sum $-1$ and 544 have first sum $-2$,
+including 80 with both powers negative. Across nine spectator
+classes the 35,008 fixed-level systems leave 30,282 coordinates
+at link power one. The single, pooled and promoted sweeps
+leave 6, 3 and 0 respectively.
+
+The 1,838,250 terminal contributions comprise 1,117,343 triangle
+products, 654,078 path terms and $49004+15763+2062$ two-point
+products at angular orders zero, one and two. The collected
+463,783 endpoint coefficients and triangle products give
+$23192+16461=39653$ plane rows and zero residual diagonal.
+With the two-point contribution the
+[unit-frame](../README.md#current-and-orientation-conventions)
+answer is
+$$
+-\frac{61354415516423}{111995451187200000}
++\frac{47291383266349}{11406944102400000}\zeta(3)
++\frac{484009}{22004136000}\zeta(3)^2
++\frac{15317612579}{3621252096000}\zeta(5)
+-\frac{801101}{91238400}\zeta(7).
+$$
+The [independent calculation](../../../../notes/reviews/2026-12-13-wagner-stream.md)
+puts $10^{28}$ times the answer strictly between $11111157491026041$
+and $11111157491026042$. Replace 383 by 322 in the placement-one
+commands above and compare with [322.json](322.json).
