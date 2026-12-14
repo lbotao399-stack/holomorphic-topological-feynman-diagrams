@@ -8,6 +8,9 @@
 #include <cstdint>
 #include <cstdio>
 #include <vector>
+#ifdef STRAND_FOUR
+#include "strand_moment.hpp"
+#endif
 using namespace std;
 using mask = uint64_t;
 struct Simplex {
@@ -157,6 +160,9 @@ void test(const Simplex &a, const Simplex &b, int diff) {
     return;
   }
   measure[2]++;
+#ifdef STRAND_FOUR
+  int C[7][7];
+#endif
   int sum = 0, r = 0, cols[7] = {};
   for (int i = 0; i < 7; i++) {
     int row = 0;
@@ -164,6 +170,9 @@ void test(const Simplex &a, const Simplex &b, int diff) {
       int z = -16;
       for (int k = 0; k < 5; k++)
         z += int(c[k] >> (i * 8 + j) & 1) << k;
+#ifdef STRAND_FOUR
+      C[i][j] = z;
+#endif
       sum += z * z;
       row += z;
       cols[j] += z;
@@ -175,6 +184,13 @@ void test(const Simplex &a, const Simplex &b, int diff) {
   // Round down the fraction excluded by the moment inequality.
   long long ratio = 1000000LL * 64 * mu * mu / (49 * (mu * mu + r + sum));
   assert(ratio > 0 && ratio < 1000000);
+#ifdef STRAND_FOUR
+  strand::Moments m;
+  m.get(C);
+  assert(m.m1 == mu * (strand::D / 49));
+  assert(m.m2 == (mu * mu + r + sum) * (strand::D / 3136));
+  ratio = max<long long>(ratio, m.excluded());
+#endif
   measure[3] += ratio;
 }
 int main() {

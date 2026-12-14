@@ -59,6 +59,8 @@ For [rank at least 2507](cotree_cap.md) the full sixth-order
 coefficient and all six rank derivatives are strictly negative.
 A separate cotree argument bounds absolute integrals even with
 a power of the ratio of largest to smallest core length.
+The [joint fourth moment](../paired-extra/strand_four.md) lowers
+the sufficient threshold to 2231.
 
 ## Two coefficients per even order
 
