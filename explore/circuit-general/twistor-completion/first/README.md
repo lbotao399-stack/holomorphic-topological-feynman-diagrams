@@ -65,6 +65,11 @@ measurements and six over the algebraic closure. Eight recover
 every edge current pointwise. The [independent calculation](../../../../notes/reviews/2026-12-13-norm.md)
 also classifies simultaneous exceptional directions.
 
+When reading only [original labels](raw_seven.md), seven are necessary
+and sufficient over the reals. The [field calculation](edge_fields.md)
+gives selections of five and six labels with first exceptional degrees
+four and ten respectively.
+
 ## Prefix moments
 
 Let $n=5$, $H=3$. Compress the 16 edges to their ten maximal

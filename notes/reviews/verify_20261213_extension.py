@@ -5649,6 +5649,30 @@ def verify_order_four_jets():
             for d,n in ((b,s+"_jets"),(REV,v+s+"-jets")) for e in (".md",".py",".json")]
 
 
+def verify_original_labels():
+    b=ROOT/"explore/circuit-general/twistor-completion/first"
+    v="2026-12-13-raw-seven"
+    q,f=read(b/"raw_seven.json"),read(b/"edge_fields.json")
+    r,h=read(REV/(v+".json")),read(REV/(v+"-enumerate.json"))
+    t=q["lower"]
+    require(len(t["pencils"])==126 and len(r["quotients"])==204
+            and sum(u["count"] for u in t["pencils"])==1695
+            and [(u["selection"],u["real"]) for u in t["last"]]==[(u[0],u[4]) for u in r["last"]]
+            and len(t["last"])==5 and all(u["real"] for u in t["pencils"]+t["last"]),
+            "Exclusion of all six original labels over the reals")
+    require(q["upper"]["sets"]==h["complex"] and len(h["complex"])==228 and len(h["real"])==237
+            and [[len(h["with_bare"][j][k]) for k in ("real","algebraic")] for j in "567"]
+                ==[[0,0],[3,3],[277,271]] and h["available"]==533,
+            "Seven-edge historical classification with and without supplied bare values")
+    require([(j["fields"],j["covered"],j["real"],j["total"]) for j in f["results"]]==
+            [(125,435,430,832),(18,515,54,180),(52,481,182,520)]
+            and h["joint"]["count"]==h["joint"]["rank"]==455
+            and h["joint"]["degrees"]=={"4":27,"6":359,"10":69},
+            "Least exceptional field degrees and independent discriminant characters")
+    return [REV/(v+"-enumerate.cpp"),REV/"2026-12-13-raw-fields.py"]+[p/(n+e) for p,n in
+        ((b,"raw_seven"),(b,"edge_fields"),(REV,v),(REV,v+"-enumerate")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5902,6 +5926,7 @@ def assessment():
     evidence += verify_one_matrix()
     evidence += verify_signed_orders()
     evidence += verify_order_four_jets()
+    evidence += verify_original_labels()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
