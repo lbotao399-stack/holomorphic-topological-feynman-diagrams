@@ -48,6 +48,8 @@ $$
 $$
 Here $\zeta(3)=\sum_{n\ge1}n^{-3}$. The first two summands
 in $b$ are the integrated chain. The third comes from graph 2.
+The [evaluation on graph 1](triangle.md) further reduces the
+first line to two remaining integrals on graphs 3 and 5.
 All nonzero coefficients on graph 1 are positive in $P_b$ and
 negative in $P_d$, so these strict signs persist after integration.
 On graphs 3 through 6 both signs of polynomial coefficients occur

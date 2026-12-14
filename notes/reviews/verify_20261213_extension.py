@@ -5041,6 +5041,16 @@ def verify_chord_height():
     return [b/(name+ext) for name in ("height_degree","disk_marginal") for ext in (".md",".py",".json")]
 
 
+def verify_second_ward_triangle():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers"
+    a=read(b/"triangle.json")
+    x=read(b/"resistance.json")
+    require(a["numerator"]==x[1]["channels"][0]["sha256"] and a["identities"]==16
+            and a["pi2_b"]==["-43/92160","1/3840","1/27648"],
+            "Fourth-order Ward coefficient on the triangle with a single free spoke at the bridge")
+    return [b/("triangle"+e) for e in (".py",".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5262,6 +5272,7 @@ def assessment():
     evidence += verify_ward_bridge()
     evidence += verify_six_disk_signs()
     evidence += verify_chord_height()
+    evidence += verify_second_ward_triangle()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
