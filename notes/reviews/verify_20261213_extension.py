@@ -3097,6 +3097,18 @@ def verify_path_and_three():
             [REV/("2026-12-13-"+k+e) for k in ("adjacent","pure-three") for e in (".md",".py",".json")])
 
 
+def verify_mixing():
+    b=ROOT/"explore/physics/3d-induced-level"
+    m,r=read(b/"mixing.json"),read(REV/"2026-12-13-mixing.json")
+    require([[v["n"],v["partitions"],v["ordered"]] for v in m["tests"]]==r["ordered"] and
+            sum(v["marked"] for v in m["tests"])==3682 and r["weighted"]==6460 and r["denominator"]==6264 and
+            len(m["samples"])==r["samples"]==6 and m["samples"][1]["charges_1_2"]=="145/529074" and
+            len(m["bridge_2013"])==13 and all(Fraction(a)>0 for a in m["bridge_2013"]),
+            "Two simplex laws for the cycle")
+    return [b/("mixing"+e) for e in (".md",".py",".json")] + [
+            REV/("2026-12-13-mixing"+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3207,6 +3219,7 @@ def assessment():
     evidence += verify_six_soft()
     evidence += verify_universal_slots()
     evidence += verify_path_and_three()
+    evidence += verify_mixing()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,2)}
