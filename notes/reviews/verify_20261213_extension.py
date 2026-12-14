@@ -3047,6 +3047,26 @@ def verify_level_ten():
             + [REV/("2026-12-13-"+n+".md") for n in ("pure-bound","level-ten")])
 
 
+def verify_six_soft():
+    b = ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    s,c,r = read(b/"soft.json"), read(b/"soft_check.json"), read(REV/"2026-12-13-cartan-soft.json")
+    require(s["original_graphs"]==c["original"]==4420 and s["marked"]==17680 and
+            s["trivalent"]==2148==sum(s["omitted"].values())+s["remaining"] and
+            s["remaining"]==1303 and s["unknown"]["support"]=={"2":1303,"4":1288,"6":39} and
+            c["modulus"]==r["prime"]==1000000007 and
+            c["density_evaluations"]==14*c["transports"]==320628 and
+            c["compared"]==7*s["trivalent"]==15036 and
+            r["counts"]=={"marked":13,"transports":42,"shifted_values":21168},
+            "Minimum cuts and original nineteen-edge signed contractions")
+    for k,n in (("all",4948),("unknown",2606)):
+        h=s[k]["histogram"]
+        require(sum(h.values())==s["remaining"] and sum(int(i)*v for i,v in h.items())==s[k]["total"]==n,
+                "Trivalent graphwise directional dimensions")
+    return ([b/f for f in ("README.md","soft.md","soft.py","soft.json","soft_main.cpp",
+                          "soft_check.py","soft_check.json")] +
+            [REV/("2026-12-13-cartan-soft"+e) for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3154,6 +3174,7 @@ def assessment():
     evidence += verify_abelian_tadpoles()
     evidence += verify_ghost_ideal()
     evidence += verify_level_ten()
+    evidence += verify_six_soft()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,2)}

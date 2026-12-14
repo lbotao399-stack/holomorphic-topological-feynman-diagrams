@@ -303,3 +303,11 @@ $760321/13608000-130727\pi^2/23224320$, in agreement with
 ~~~sh
 python3 -B cartan.py | cmp - cartan.json
 ~~~
+
+## Checks and six-loop support
+
+The [independent matrix-unit replay](../../../../notes/reviews/2026-12-13-cartan.md)
+checks the theta results including the two choices of external trace.
+The [minimum-cut argument](soft.md) gives the signed six-loop
+formula on 1,303 trivalent graphs, with 2,606 independent densities
+when counted separately on each graph.
