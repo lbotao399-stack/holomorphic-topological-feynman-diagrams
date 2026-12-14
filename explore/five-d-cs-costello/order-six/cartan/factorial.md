@@ -240,6 +240,9 @@ The [electrical elimination theorem](riesz_mesh.md) gives a
 terminating choice of upper bounds and a simultaneous determinant
 lower bound for each of these integrals.
 
+The [32 complete factorial polynomials](atlas.md) apply (1)
+to all remaining candidate positive contributions without cuts.
+
 ## Two checks
 
 At $h=2$ take the [disk with the last vertex inside the opposite face](../planar/triangle/low.md#two-interior-vertices)

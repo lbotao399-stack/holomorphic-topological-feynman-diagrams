@@ -6196,6 +6196,23 @@ def verify_signed_pentagon():
                              for e in (".md",".py",".json")]
 
 
+def verify_atlas32():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x=read(b/"atlas.json")
+    a=x["disks"]
+    require(len(a)==32 and len(x["primes"])==9
+            and [sum(d[k] for d in a.values()) for k in ("verified_samples","lift_terms","factorial_terms","unit_value")]
+            ==[878542848,17372094,12794142,-24382894639578]
+            and a["1532"]["unit_value"]==-1636178688680
+            and len(set(d["sha256"] for d in a.values()))==32,
+            "All 32 remaining possible positive elementary contributions in the factorial coordinates")
+    y=read(REV/"2026-12-14-atlas.json")
+    require(y["graphs"]==32 and y["order_nodes"]==744705999
+            and y["height"]==x["height"] and y["generators"]==[3,6,11,7,3,13,11,5,5],
+            "Independent character and support bounds for the 32 disks")
+    return [REV/("2026-12-14-atlas"+e) for e in (".py",".cpp",".md",".json")]+[b/"fastfield.hpp"]+[b/("atlas"+e) for e in (".cpp",".py",".md",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6483,6 +6500,7 @@ def assessment():
     evidence += verify_disk_marks()
     evidence += verify_mixed_ward()
     evidence += verify_signed_pentagon()
+    evidence += verify_atlas32()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
