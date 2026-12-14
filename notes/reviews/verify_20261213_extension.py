@@ -3870,6 +3870,16 @@ def verify_remaining_shapes():
     return [b/(n+e) for n in ("conjugate","shared","paired8") for e in (".md",".py",".json")]
 
 
+def verify_distinct_paths():
+    x,y=[read(REV/("2026-12-13-"+n+".json")) for n in ("distinct","distinct-bound")]
+    require([r["n"] for r in x]==list(range(2,21)) and all(sum(j for _,j in r["shifts"])==r["tested_integer_points"] for r in x) and
+            [sum(r[k] for r in x) for k in ("checked_determinants","partitions","coefficients",
+                "tested_integer_points")]==[12,2712,245511,3218],"Permutation determinants on distinct paths")
+    require(len(y["large"])==2 and [r["n"] for r in y["small"]]==list(range(2,40))
+            and all(r["min"]>0 for r in y["small"]),"Square-root amplification bound")
+    return [REV/("2026-12-13-"+n+e) for n in ("distinct","distinct-bound") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4021,6 +4031,7 @@ def assessment():
     evidence += verify_one_ratio()
     evidence += verify_prism75()
     evidence += verify_remaining_shapes()
+    evidence += verify_distinct_paths()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

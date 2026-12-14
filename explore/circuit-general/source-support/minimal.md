@@ -140,6 +140,13 @@ calculation on the paths. Replace this constant by its signed sum
 of incident currents and expand. At least one choice still has
 nonzero integral, proving sufficiency at every length.
 
+The [permutation determinant calculation](../../../notes/reviews/2026-12-13-distinct.md)
+shows that using each path just once suffices at every allowed
+integer dimension through twenty loops. At arbitrary loop order
+a [change of pair magnitudes](../../../notes/reviews/2026-12-13-distinct-bound.md)
+by a factor $\lceil 2\sqrt n\rceil$ gives the distinct-path
+conclusion at every allowed dimension.
+
 ## Direct-edge numbers
 
 For the word using each active coordinate once on the direct edge
