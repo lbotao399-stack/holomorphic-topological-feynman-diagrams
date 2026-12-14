@@ -681,3 +681,63 @@ places $10^{28}$ times this answer strictly between $104632315453731843$ and
 $104632315453731844$. Replace 392 by 378 in the driver commands and include
 `--placement 0` in each invocation of `streamed.py`.
 Compare the resulting archive with [378.json](378.json).
+
+## Graph 363
+
+Use placement zero in [363](363.json) with anchors $0,4,5$,
+spectator $1$ and linked pair $6,7$. Among the
+239,219 input monomials, 60 attain the minimum paired sum
+$0$. The spectator has negative power at infinity in
+782 terms, including 33 at power $-2$. The
+25 spectator classes require
+350,006 fixed-level systems. At link power one, 111,107
+residual coordinates remain before the cascade. The subsequent
+counts are 81 after single reduction, 6 after pooled reduction, 0 after promoted reduction.
+The 23,920,693 terminal contributions split into 15,923,391 triangle products, 7,993,459 path terms, 3,843 ordinary two-point terms.
+The 4,993,456 collected path coefficients give 32,101 plane rows,
+which combine with 17,262 product rows with vanishing diagonal.
+
+Adding the direct products gives the
+[unit-frame](../README.md#current-and-orientation-conventions) value
+$$
+\frac{20232258423421399}{156438090547200000}
+-\frac{1831788458700337}{1629563443200000}\zeta(3)
+-\frac{1023623}{8382528000}\zeta(3)^2
+-\frac{728545366019}{724250419200}\zeta(5)
++\frac{1434703159}{638668800}\zeta(7).
+$$
+The [independent calculation](../../../../notes/reviews/2026-12-13-wagner-stream.md)
+places $10^{28}$ times this answer strictly between $-220167311316585366$ and
+$-220167311316585365$. Replace 392 by 363 in the driver commands and include
+`--placement 0` in each invocation of `streamed.py`.
+Compare the resulting archive with [363.json](363.json).
+
+## Graph 393
+
+Use placement zero in [393](393.json) with anchors $1,2,7$,
+spectator $4$ and linked pair $3,5$. Among the
+321,477 input monomials, 108 attain the minimum paired sum
+$0$. The spectator has negative power at infinity in
+1,583 terms, including 66 at power $-2$. The
+28 spectator classes require
+368,852 fixed-level systems. At link power one, 88,962
+residual coordinates remain before the cascade. The subsequent
+counts are 57 after single reduction, 7 after pooled reduction, 0 after promoted reduction.
+The 23,522,139 terminal contributions split into 15,089,930 triangle products, 8,425,628 path terms, 6,581 ordinary two-point terms.
+The 5,183,740 collected path coefficients give 34,739 plane rows,
+which combine with 17,225 product rows with vanishing diagonal.
+
+Adding the direct products gives the
+[unit-frame](../README.md#current-and-orientation-conventions) value
+$$
+-\frac{428819634821929}{6704489594880000}
++\frac{120661546166291}{217275125760000}\zeta(3)
++\frac{32271383}{301771008000}\zeta(3)^2
++\frac{1802028525083}{3621252096000}\zeta(5)
+-\frac{38298188479}{34488115200}\zeta(7).
+$$
+The [independent calculation](../../../../notes/reviews/2026-12-13-wagner-stream.md)
+places $10^{28}$ times this answer strictly between $-37706909785086194$ and
+$-37706909785086193$. Replace 392 by 393 in the driver commands and include
+`--placement 0` in each invocation of `streamed.py`.
+Compare the resulting archive with [393.json](393.json).

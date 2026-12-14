@@ -9,12 +9,14 @@
 [Receipt for 336](2026-12-13-wagner-stream-336.json) ·
 [Receipt for 354](2026-12-13-wagner-stream-354.json) ·
 [Receipt for 357](2026-12-13-wagner-stream-357.json) ·
+[Receipt for 363](2026-12-13-wagner-stream-363.json) ·
 [Receipt for 368](2026-12-13-wagner-stream-368.json) ·
 [Receipt for 370](2026-12-13-wagner-stream-370.json) ·
 [Receipt for 375](2026-12-13-wagner-stream-375.json) ·
 [Receipt for 378](2026-12-13-wagner-stream-378.json) ·
 [Receipt for 383](2026-12-13-wagner-stream-383.json) ·
 [Receipt for 392](2026-12-13-wagner-stream-392.json) ·
+[Receipt for 393](2026-12-13-wagner-stream-393.json) ·
 [Receipt for 396](2026-12-13-wagner-stream-396.json) ·
 [Receipt for 398](2026-12-13-wagner-stream-398.json) ·
 [Receipt for 400](2026-12-13-wagner-stream-400.json) ·
@@ -132,12 +134,14 @@ the signed bare period by $10^{28}$ using the
 | [336](2026-12-13-wagner-stream-336.json) | 275,931 | 10,436,154 | 2,321,198 | 17,397 | 28,725 | 109195044877219712 |
 | [354](2026-12-13-wagner-stream-354.json) | 1,253,715 | 16,900,464 | 4,340,151 | 17,479 | 30,184 | −68955874431958346 |
 | [357](2026-12-13-wagner-stream-357.json) | 293,028 | 3,117,466 | 510,196 | 16,554 | 29,332 | −23632171555821648 |
+| [363](2026-12-13-wagner-stream-363.json) | 239,219 | 23,920,693 | 4,993,456 | 17,262 | 32,101 | −220167311316585366 |
 | [368](2026-12-13-wagner-stream-368.json) | 168,188 | 3,672,700 | 813,029 | 16,799 | 37,422 | −163805863010076216 |
 | [370](2026-12-13-wagner-stream-370.json) | 103,604 | 5,027,305 | 973,437 | 17,505 | 22,984 | 2534800792856620 |
 | [375](2026-12-13-wagner-stream-375.json) | 480,257 | 10,801,254 | 2,587,449 | 16,795 | 30,325 | 31076684424002291 |
 | [378](2026-12-13-wagner-stream-378.json) | 112,279 | 7,438,368 | 1,426,058 | 16,225 | 35,280 | 104632315453731843 |
 | [383](2026-12-13-wagner-stream-383.json) | 77,561 | 2,731,075 | 660,404 | 16,640 | 32,463 | −72348333381906084 |
 | [392](2026-12-13-wagner-stream-392.json) | 1,760,889 | 34,227,726 | 9,504,807 | 17,559 | 28,885 | −110140158454598979 |
+| [393](2026-12-13-wagner-stream-393.json) | 321,477 | 23,522,139 | 5,183,740 | 17,225 | 34,739 | −37706909785086194 |
 | [396](2026-12-13-wagner-stream-396.json) | 1,817,415 | 16,561,977 | 4,477,872 | 16,857 | 38,115 | 61359042216329315 |
 | [398](2026-12-13-wagner-stream-398.json) | 1,320,555 | 15,735,947 | 3,796,848 | 17,527 | 28,785 | 419700482742340967 |
 | [400](2026-12-13-wagner-stream-400.json) | 317,979 | 2,459,736 | 403,484 | 16,583 | 22,283 | 203100962939939319 |
@@ -216,6 +220,17 @@ $-4$ through $-1$ on products and $-5$ through $-1$ on paths
 and give [the production value](../../explore/circuit-general/bulk3-angular/wagner/357.json)
 in all five channels.
 
+For 363 the two charts pass at 500 original determinant evaluations.
+The 25 spectator classes have minimum strict-cut margin one,
+as do the terminal records. All 4,993,456 path coefficients agree.
+The ordinary two-point terms and signed-axis moment calculations
+give 578 grouped products on 194 distinct scalar factors.
+Independent real Euler integration cancels the orders $-4$ through
+$-1$ on the products and $-5$ through $-1$ on the paths. Their
+finite orders and the direct products sum to the
+[reported value](../../explore/circuit-general/bulk3-angular/wagner/363.json)
+in all five channels.
+
 For 368 both charts pass with 500 original determinant evaluations.
 All 168,188 scalar terms have positive paired sum and the
 minimum strict margin is one. The 2,463,875 products and
@@ -280,6 +295,17 @@ comparison. The real Euler equations eliminate orders $-4$ through
 $-1$ on products and $-5$ through $-1$ on paths. All five finite
 coefficients agree after the direct addition with
 [the production value](../../explore/circuit-general/bulk3-angular/wagner/392.json).
+
+For 393 the two charts pass at 500 original determinant evaluations.
+The 28 spectator classes have minimum strict-cut margin one,
+as do the terminal records. All 5,183,740 path coefficients agree.
+The ordinary two-point terms and signed-axis moment calculations
+give 1,040 grouped products on 204 distinct scalar factors.
+Independent real Euler integration cancels the orders $-4$ through
+$-1$ on the products and $-5$ through $-1$ on the paths. Their
+finite orders and the direct products sum to the
+[reported value](../../explore/circuit-general/bulk3-angular/wagner/393.json)
+in all five channels.
 
 For 396 both charts pass with 1,250 original determinant evaluations.
 The 18 spectator classes include 1,083 original terms with a
