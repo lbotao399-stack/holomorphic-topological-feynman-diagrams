@@ -13,6 +13,14 @@ equation. We give a recursion using **only trivalent external data**.
 In particular there is no unknown weighted four-point sum in the
 right side of (1) below.
 
+The [fixed-triangle primitive](static.md) gives the
+[joined integral for each rank coefficient](join.md).
+The [single marked face](marked.md) and the
+[ternary tree inequalities](ternary.md) narrow the leading sixth
+coefficient to $-1/696<k_6^{\rm top}<1/829$.
+The [second enumeration](../../../../../notes/reviews/2026-12-13-ternary.md)
+reconstructs all the inequalities and checks the endpoint floors.
+
 ## Disk formula
 
 Take an oriented disk with three boundary vertices labelled

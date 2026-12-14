@@ -2681,6 +2681,30 @@ def verify_ward_seven():
             + [b/"tower"/(f+e) for f in ("seven","translation") for e in (".md",".py",".json")])
 
 
+def verify_joined_disks():
+    b = ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    j = read(b/"join.json")[-1]
+    s = read(b/"static.json")[-1]
+    m = read(b/"marked.json")
+    a = read(b/"ternary.json")
+    u = read(REV/"2026-12-13-ternary.json")
+    require(j["h"] == s["h"] == 6 and j["disks"] == 2530 and
+            sum(j["edges"].values()) == 45540 and sum(row[2] for row in j["fillings"]) == 6639
+            and (s["disks"],s["cases"]) == (875,1428), "Joined static disks")
+    require([m[k] for k in ("one","S2","S4","S22")] == u["D2"]
+            == ["-1/20","-29/1680","-733/180180","-7/5850"], "Marked face moments")
+    require(a["six_assignments"] == 240260 and a["tree_orbits"] == 244
+            and a["orbits"] == u["rows"]["6"]["count"] == 55239
+            and a["gap"] == u["rows"]["6"]["gap"] == 478
+            and a["four_mass"] == u["D4_bound"] == "461/7680"
+            and a["six_over_six"] == u["D6_over_six_bound"] == "7022017087/5806080000000"
+            and [a["lower_floor_1e12"],a["upper_floor_1e12"]] == u["floors"]
+            == [-1434913651,1206254602], "Signed bound for leading sixth coefficient")
+    return ([b/(name+e) for name in ("static","join","marked","ternary")
+             for e in (".md",".py",".json")] + [b/"ternary.cpp",b/"ternary.txt"]
+            + [REV/("2026-12-13-ternary"+e) for e in (".md",".py",".cpp",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2772,6 +2796,7 @@ def assessment():
     evidence += verify_current289()
     evidence += verify_mixed_rings()
     evidence += verify_ward_seven()
+    evidence += verify_joined_disks()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
