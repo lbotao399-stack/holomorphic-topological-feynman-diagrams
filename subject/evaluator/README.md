@@ -1,0 +1,249 @@
+# evaluate(): single entry point for $K_\Gamma$
+
+[evaluate.py](evaluate.py) · [tests.py](tests.py) → [tests.log](tests.log) · [bench.py](bench.py) → [bench.log](bench.log), [bench.json](bench.json) · [htk conventions](../../code/htk/CONVENTIONS.md)
+
+```
+export PATH=/Users/libotao/MinerU/.venv/bin:$PATH
+export PYTHONPATH=$HOME/Library/Python/3.13/lib/python/site-packages:REPO/code
+cd REPO/subject/evaluator
+python3 ../atlas/guard.py --rss 3000 --wall 1200 -- python3 tests.py > tests.log        # exit 0 iff all PASS
+for s in 0:20 20:40 40:60 60:80 80:100 100:124; do
+  python3 ../atlas/guard.py --rss 3000 --wall 1200 -- python3 bench.py --slice $s       # -> bench.jsonl
+done
+python3 bench.py                                                                          # -> bench.log, bench.json
+```
+
+## 1. API
+
+```python
+from evaluate import evaluate, Result, UnsupportedCase
+r = evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto", *,
+             cutoffs=None, width=None, max_cells=None, period_timeout=180, polynomial_budget=1)
+```
+
+| argument | value |
+|---|---|
+| `edges` | list of $(e(0),e(1))$, vertices $0..nv-1$, $nv=1+\max$ label; or `htk.Graph` |
+| `H, T` | holomorphic, topological dimension |
+| `lam` | $\lambda_v\in\mathbb Q^H$: $nv-1$ non-root rows, or $nv$ rows with $\sum_v\lambda_v=0$, or `{v: row}`; `None` iff $H=0$ |
+| `kappa` | $\kappa_v\in\mathbb Q^T$, same formats, $\sum_v\kappa_v=0$; requires $T\ge1$ |
+| `word` | bulk: $((e_1,i_1),(e_2,i_2),\dots)$ or `{(e,i): p}`, $0\le i<H$; defect: dict (§4) |
+| `fixed` | `None` (bulk) or ordered list of fixed vertices (§4) |
+| `method` | `auto`, `exact`, `series-parallel`, `periods`, `series`, `boundary`, `oracle` (§3) |
+| `cutoffs` | $(\varepsilon,L)$ or $(\varepsilon,$`None`$)$: heat boundary $\min_et_e=\varepsilon$, $t\le L$ |
+| `width` | rational: enclose certified series to this width |
+| `max_cells` | cell budget of the enclosure |
+| `period_timeout` | seconds, scalar-period worker |
+| `polynomial_budget` | $k$: `BulkPolynomial` limits $(\texttt{max\_terms},\texttt{max\_total\_terms},\texttt{max\_minors})=k\cdot(10^6,3\cdot10^6,10^5)$ |
+
+`Result`:
+
+| field | value |
+|---|---|
+| `method` | dispatch label (§3) |
+| `kind` | `exact`, `series`, `interval`, `numeric` |
+| `route` | htk route string / class |
+| `value` | `exact`: `{label: Fraction}`, $K=\sum_{\rm label}q_{\rm label}\cdot{\rm label}$, label $\in\{1,\ \pi^k,\ \sqrt\pi^{\,2k+1},\ \zeta_3,\ \zeta_5,\ \zeta_3^2,\ \pi^k\zeta_m,\dots\}$ written `1`, `pi^k`, `sqrtpi^k`, `z3`, `z3*z3`, `pi^2*z3`; `numeric`: `{"1": float}` |
+| `interval` | $(\ell,u)\in\mathbb Q^2$, $\ell\le K\le u$ (certified) |
+| `series` | htk object: `.enclose(width)`, `.interval(level)`, `.terms(last)` |
+| `error` | oracle error estimate (not certified) |
+| `phase_power` | `fourier-boundary`: interval bounds the real coefficient of $i^{\,nT\bmod 4}$ |
+| `n, N, H, T` | loops, edges |
+| `evidence` | htk evidence (route data, fallback reason, enclosure cells) |
+| `as_sympy()`, `float()`, `enclose(width)`, `physical(c)` | $K$ in sympy; float; certified enclosure; $F_\Gamma$ |
+
+Exceptions: `ValueError` (input outside the definition of $K_\Gamma$), `UnsupportedCase(NotImplementedError)` (case outside every htk route, message names it).
+
+## 2. Conventions
+
+$$
+B_{ev}=\delta_{v,e(0)}-\delta_{v,e(1)}\ (v<\mathrm{root}=nv-1),\qquad t\,y=B\varphi,\qquad B^{\mathsf T}y=\lambda,\qquad \lambda_{\rm root}=-\sum_{v<\rm root}\lambda_v ,
+$$
+
+$$
+N=|I|,\qquad n=N-nv+1,\qquad N-1=n(H+T),\qquad M=CtC^{\mathsf T},\quad U=\det M,\quad \det\binom{B^{\mathsf T}}{C}>0,
+$$
+
+$$
+\Omega_\Gamma=U^{-H}\rho_n(M)^T\wedge\prod_{i=1}^H\prod_{r=1}^n\psi^i_r,\qquad \psi^i_r=\sum_eC_{re}y^i_edt_e,\qquad \rho_n(M)=(\det M)^{-1/2}\mathrm{Pf}\bigl(-\tfrac12dM\,M^{-1}dM\bigr),
+$$
+
+$$
+K_\Gamma[\text{word}](\lambda)=\int_{\mathbb{RP}^{N-1}_{>0}}\Omega_\Gamma\prod_{(e,i)\in\text{word}}y^i_e=\Bigl(\prod_{(e,i)}-\partial_{z^i_e}\Bigr)K_\Gamma(\lambda;z)\Big|_{z=0},\qquad \mathbb{RP}^{N-1}_{>0}\ \text{oriented by}\ \iota_E\textstyle\prod_edt_e .
+$$
+
+| operation | $K_\Gamma\to$ |
+|---|---|
+| reverse $k$ edges | $(-1)^{(H+T)k}K_\Gamma$ |
+| permute edge order by $\pi$ | $\mathrm{sgn}(\pi)^{H+T+1}K_\Gamma$ |
+| relabel vertices by $\pi$ (root = last label) | $\mathrm{sgn}(\pi)^{H+T}K_\Gamma$ |
+
+Topological momenta: local value ($\varepsilon\to0$) $K_\Gamma(\lambda,\kappa)=K_\Gamma(\lambda,0)$; with `cutoffs`
+
+$$
+K^{\varepsilon,L}_\Gamma=\int_{\min_et_e=\varepsilon,\ t\le L}D_\kappa(t)\,\iota_E\textstyle\bigwedge_edt_e,\qquad D_\kappa\propto e^{-P}U^{-H-T/2},\quad P=\operatorname{tr}(\kappa^{\mathsf T}\Lambda^{-1}\kappa),
+$$
+
+`interval` bounds $\mathrm{Re}\,(i^{-\,nT\bmod4}K^{\varepsilon,L}_\Gamma)$ ([bulk-fourier](../../explore/circuit-general/bulk-fourier/README.md), [bulk-fourier-api](../../explore/circuit-general/bulk-fourier-api/README.md)).
+
+Physical normalization ([CONVENTIONS §3](../../code/htk/CONVENTIONS.md#3-relation-to-the-source-notes)): `r.physical(c)`
+
+$$
+F_\Gamma=(-1)^{n(n+1)/2}\,c^n\,K_\Gamma,
+$$
+
+| source | $(H,T)$ | $c$ (`htk.conventions.raw_factor(source,1)`) |
+|---|---|---|
+| S1 | $(2,0)$ | $-1/(8\pi^2)$ |
+| S2 | $(3,0)$ | $-1/(8\pi^3)$ |
+| S3 | $(5,1)$ | $-i/(64\pi^{11/2})$ |
+
+## 3. Dispatch and supported domain
+
+`method="auto"`, `fixed=None`; $D=H+T$; all routes retain every source component and every word slot.
+
+| $T$ | $n$ | graph | $\kappa$ | `method` label | `kind` | value |
+|---|---|---|---|---|---|---|
+| any | $0$ | single edge | any | `single-edge` | exact | $\prod_{(e,i)}y^i_e$ |
+| $\ge2$ | $\ge1$ | admissible | any | `local-vanishing` | exact | $0$ |
+| $1$ | odd | admissible | any | `local-vanishing` | exact | $0$ |
+| $1$ | even | series-parallel | any | `series-parallel` | exact | $\sum_kq_k\pi^k$ |
+| $1$ ($H=1$) | $4$; $6$ | prism, $K_{3,3}$ ($|{\rm word}|\le1$); subdivided $K_{3,4}$ (word $=\emptyset$) | any | `saved-source-polynomial` | exact | $\sum_kq_k\pi^k$ |
+| $1$ ($H=1$) | $\ge6$ | odd source symmetry / parallel paths | any | `odd-symmetry-zero`, `parallel-paths` | exact | $0$; $\sum_kq_k\sqrt\pi^{\,k}$ |
+| $1$ | even | non-SP, polynomial within budget, periods known | any | `scalar-periods` | exact | $\pi^k$, $\zeta$ |
+| $1$ | even, $\le5$ (proof scope) | otherwise | any | `local-fourier-circuit` | series | certified $[\ell,u]\ni K$ |
+| $0$ | $\ge1$ | series-parallel | — | `series-parallel` | exact | $\mathbb Q$ |
+| $0$ | $\ge1$ | non-SP, polynomial within budget, periods known | — | `scalar-periods`, `zero-polynomial`, `series-fibre-zero`, `series-fibres` | exact | $\mathbb Q+\mathbb Q\zeta_3+\mathbb Q\zeta_5+\mathbb Q\zeta_3^2$ |
+| $0$ | $\ge1$ | otherwise | — | `holomorphic-cube-series` | series | certified $[\ell,u]\ni K$ |
+| $\ge1$ | $\ge1$ | admissible, `cutoffs` | any | `fourier-boundary` | series | certified $[\ell,u]\ni\mathrm{Re}\,i^{-nT}K^{\varepsilon,L}$ |
+
+Explicit `method`:
+
+| `method` | action |
+|---|---|
+| `exact` | `auto`; `UnsupportedCase` if only a series exists |
+| `series-parallel` | `spred.sp_reduce(G, D).integrate` (2 random density controls); `UnsupportedCase` if not SP |
+| `periods` | `evaluate_bulk(route="periods")`: `BulkPolynomial` + scalar periods, no SP / saved-bank shortcut; `UnsupportedCase` if no exact value |
+| `series` | `evaluate_bulk(route="circuit")`: `HolomorphicCubes` ($T=0$), `ExactLocalFourierKernel` ($T=1$, $n$ even); exact zero routes unchanged |
+| `boundary` | `ExactFourierBoundary` (requires `cutoffs`) |
+| `oracle` | `htk.oracle.kernel` lattice rule, $T\in\{0,1\}$, $\kappa=0$; numeric, not certified |
+
+Admissibility: $(D-1)|I_S|\le D|V_S|-D-1$ on every subgraph ([atlas](../atlas/README.md)); checked by `bulk_kernels._check_admissible` (chain subsets, $\le20$ chains).
+
+## 4. Fixed vertices (line defects), $(H,T)=(3,0)$
+
+`fixed=[d_1,..,d_{m+1}]`; graph = caterpillar: bulk spine $s_1-\dots-s_{m+1}$, spokes $s_i-d_i$; $d_i$ on one holomorphic line $\{z^2=z^3=0\}$; `lam=None`, `kappa=None`. Edge order and orientation are not used.
+
+| `word` | $m$ | `method` label | value | source |
+|---|---|---|---|---|
+| `{"hol": (r,t,m,n), "bar": (k,h,l,j), "tangent": (p,q)}` (default `tangent` $(1,0)$) | $1$ | `defect-gauge-box` | $\pi^2(w-z)\mathcal M/d\bar z_0=\sum_jc_j\,w^{p+q-j}z^j$ as `{"w^a*z^b": c}`; $d_1=(w,0,0)$, $d_2=(z,0,0)$; `hol`, `bar`: transverse exponents $(x^1,x^2,y^1,y^2)$ at the bulk vertices $X\sim d_1$, $Y\sim d_2$; longitudinal insertion $(x^0)^p(y^0)^q$ | [chain.py](../../explore/line-defects/chain.py) `gauge_box`, Fernández (C.2) |
+| `{"r": (r^1,r^2), "t": (t^1,t^2), "outputs": [k_1,..,k_{m+1}]}` | $\ge1$ | `defect-ordered-fan` | $f^{(m)}_{(r,t)}(k_1,..,k_{m+1})$ as `{"pi^-2m": q}`; $k_i$ attached at $d_i$, $d_1$ at the $P$ end | [higher_f/interval.py](../../explore/line-defects/higher_f/interval.py) `ordered`, Fernández–Paquette |
+
+$$
+\binom{|r|}{r^1}\binom{|t|}{t^1}(16\pi^2)^mf^{(m)}_{(r,t)}=[P^rQ^t]\Bigl(-[P,Q]^m\!\!\int_{1>u_1>\dots>u_{m+1}>0}\prod_i\frac{(|k_i|+1)!}{k_i!}\bigl(u_iP+(1-u_i)Q\bigr)^{k_i}du\Bigr).
+$$
+
+## 5. Unsupported (`UnsupportedCase`)
+
+| case | message names |
+|---|---|
+| word slot $(e,a)$ with $H\le a<H+T$ (topological-current insertion) | `topological-current insertion` |
+| tight non-admissible graph (UV subdivergence) | `non-admissible graph` |
+| more than 20 series chains in the admissibility check | `admissibility check` |
+| `method="exact"`/`"periods"` where htk has only a series | `no exact value` |
+| `method="series-parallel"` on a non-SP graph | `not series-parallel` |
+| `method="oracle"` at $T\ge2$ or $\kappa\ne0$ | `oracle` |
+| heat boundary of a zero-loop graph | `zero-loop` |
+| fixed vertices: $(H,T)\ne(3,0)$; $\kappa$; `lam`; graph not a caterpillar; gauge box at $m\ge2$; other numerators (e.g. `chain.integrated` gravity boxes, wilson-cubic, 4d-cs-crossing) | `fixed vertices`; `gauge-box numerator` |
+
+Not in the API: $K_\Gamma(\lambda;z)$ at $z\ne0$ beyond Taylor coefficients (`word`); non-tight graphs ($N-1\ne n(H+T)$, `ValueError`).
+
+Exact value not reached (`auto` returns `holomorphic-cube-series`, reason `complete polynomial exceeds max_terms`), atlas entries met in tests/bench:
+
+| vid | id | `polynomial_budget` | result |
+|---|---|---|---|
+| V0750 | D5n3-94 | 6 | `scalar-periods`, = stored value, 2.5 s |
+| V0535 | D3n4-87 | 6 | `scalar-periods`, = stored value, 105 s, 790 MB |
+| V0444 | D3n5-220 | 6; 20 | series (51 s, 553 MB); GUARD KILL 2849 MB, 467 s |
+| V0603, V0598 | D3n4-50, D3n4-215 | 6 | series (94 s, 875 MB; 141 s, 760 MB) |
+| V0659 | D2n6-380 | 6 | series (244 s, 916 MB) |
+| V0212, V0101, V0555, V0451, V0430, V0756 | D2n5-13, D2n5-6, D3n4-42, D3n5-5633, D3n5-5538, D5n3-10 | 1 | series (bench.log) |
+| V0319 | D3n5-4892 | 1 | GUARD KILL 3092 MB, 948 s (bench.log) |
+
+## 6. Cost
+
+`bench.py` (124 cases, each in its own process; wall and CPU of the `evaluate()` call incl. requested enclosure, imports excluded; RSS = max(`ru_maxrss` self, children); cases < 5 s: median of 3 runs). Table: per (method, kind, $T$, $n$) median over cases, peak RSS = max over cases. Defects: $n=m=|\texttt{fixed}|-1$. Raw rows: [bench.log](bench.log), [bench.json](bench.json); [bench.jsonl](bench.jsonl) holds every run (cases 0–39 and 60–92 re-measured at load average $\approx17$; last row per case used).
+
+| method | kind | T | n | cases | median wall [s] | max wall [s] | median CPU [s] | peak RSS [MB] |
+|---|---|---|---|---|---|---|---|---|
+| defect-gauge-box | exact | 0 | 1 | 3 | 0.015 | 0.015 | 0.013 | 99 |
+| defect-ordered-fan | exact | 0 | 1 | 1 | 0.001 | 0.001 | 0.001 | 98 |
+| defect-ordered-fan | exact | 0 | 2 | 1 | 0.001 | 0.001 | 0.001 | 98 |
+| defect-ordered-fan | exact | 0 | 3 | 1 | 0.001 | 0.001 | 0.001 | 98 |
+| defect-ordered-fan | exact | 0 | 4 | 1 | 0.001 | 0.001 | 0.001 | 98 |
+| defect-ordered-fan | exact | 0 | 5 | 1 | 0.001 | 0.001 | 0.001 | 98 |
+| defect-ordered-fan | exact | 0 | 6 | 1 | 0.001 | 0.001 | 0.001 | 98 |
+| defect-ordered-fan | exact | 0 | 7 | 1 | 0.001 | 0.001 | 0.001 | 97 |
+| defect-ordered-fan | exact | 0 | 8 | 1 | 0.001 | 0.001 | 0.001 | 98 |
+| defect-ordered-fan | exact | 0 | 9 | 1 | 0.001 | 0.001 | 0.001 | 98 |
+| fourier-boundary | interval | 1 | 1 | 2 | 0.284 | 0.434 | 0.281 | 98 |
+| fourier-boundary | series | 1 | 3 | 1 | 0.024 | 0.024 | 0.024 | 103 |
+| fourier-boundary | series | 2 | 2 | 1 | 0.020 | 0.020 | 0.020 | 103 |
+| holomorphic-cube-series | interval | 0 | 1 | 2 | 3.259 | 6.406 | 3.168 | 98 |
+| holomorphic-cube-series | series | 0 | 3 | 1 | 0.637 | 0.637 | 0.632 | 214 |
+| holomorphic-cube-series | series | 0 | 4 | 3 | 3.388 | 5.434 | 3.257 | 402 |
+| holomorphic-cube-series | series | 0 | 5 | 4 | 1.924 | 8.053 | 1.910 | 385 |
+| holomorphic-cube-series | series | 0 | 6 | 2 | 12.391 | 16.296 | 12.060 | 307 |
+| local-fourier-circuit | interval | 1 | 2 | 3 | 11.094 | 60.143 | 10.953 | 98 |
+| local-vanishing | exact | 1 | 3 | 1 | 0.000 | 0.000 | 0.000 | 98 |
+| local-vanishing | exact | 2 | 1 | 2 | 0.000 | 0.000 | 0.000 | 98 |
+| local-vanishing | exact | 2 | 2 | 4 | 0.000 | 0.000 | 0.000 | 98 |
+| local-vanishing | exact | 3 | 1 | 1 | 0.000 | 0.000 | 0.000 | 97 |
+| oracle-lattice | numeric | 0 | 1 | 1 | 0.055 | 0.055 | 0.054 | 101 |
+| oracle-lattice | numeric | 0 | 2 | 1 | 3.375 | 3.375 | 3.359 | 184 |
+| oracle-lattice | numeric | 0 | 3 | 1 | 32.276 | 32.276 | 31.770 | 1729 |
+| oracle-lattice | numeric | 1 | 2 | 1 | 0.174 | 0.174 | 0.174 | 102 |
+| saved-source-polynomial | exact | 1 | 4 | 4 | 0.005 | 0.006 | 0.004 | 99 |
+| scalar-periods | exact | 0 | 3 | 11 | 0.079 | 0.489 | 0.075 | 124 |
+| scalar-periods | exact | 0 | 4 | 7 | 0.583 | 1.276 | 0.574 | 152 |
+| scalar-periods | exact | 0 | 5 | 3 | 7.438 | 8.180 | 7.193 | 219 |
+| scalar-periods | exact | 1 | 4 | 5 | 1.290 | 1.415 | 1.219 | 166 |
+| scalar-periods (polynomial_budget=6) | exact | 0 | 3 | 1 | 2.549 | 2.549 | 2.002 | 301 |
+| scalar-periods (polynomial_budget=6) | exact | 0 | 4 | 1 | 105.243 | 105.243 | 98.329 | 790 |
+| series-fibre-zero | exact | 0 | 4 | 1 | 0.029 | 0.029 | 0.028 | 99 |
+| series-parallel | exact | 0 | 1 | 5 | 0.004 | 0.011 | 0.004 | 98 |
+| series-parallel | exact | 0 | 2 | 12 | 0.018 | 0.117 | 0.018 | 100 |
+| series-parallel | exact | 0 | 3 | 3 | 0.672 | 1.405 | 0.665 | 282 |
+| series-parallel | exact | 0 | 4 | 3 | 0.011 | 0.024 | 0.011 | 98 |
+| series-parallel | exact | 0 | 5 | 4 | 0.140 | 0.348 | 0.139 | 112 |
+| series-parallel | exact | 1 | 2 | 12 | 0.082 | 0.308 | 0.082 | 102 |
+| series-parallel | exact | 1 | 4 | 5 | 0.104 | 1.496 | 0.090 | 137 |
+| zero-polynomial | exact | 1 | 4 | 1 | 1.168 | 1.168 | 1.155 | 149 |
+
+cases 124; error/killed 3; load average (1 min) at case start: median 17.2, max 150.0 (14 cores); import-only RSS median 97 MB.
+
+| method | case | cells | wall [s] |
+|---|---|---|---|
+| `holomorphic-cube-series` (interval) | $C_3$ $(2,0)$, width $1/2$; $1/10$ | 255; 16383 | 0.11; 6.4 |
+| `holomorphic-cube-series` (interval) | $\theta(1,2,2)$ $(2,0)$ $n=2$; subdivided tetrahedron $(2,0)$ $n=3$; width $1/2$ | $>4\cdot10^5$ (`HolomorphicCubeBudgetExceeded`) | 132; 76 |
+| `local-fourier-circuit` (interval) | $\theta(1,1,1)$ $(0,1)$, width 64; 16; 8 | 1083; 8748; 46128 | 1.1; 11.1; 60.1 |
+| `fourier-boundary` (interval) | bigon $(0,1)$, $\kappa=1$, $(\varepsilon,L)=(2,14)$ width $1/100$; $(2,\infty)$ width $1/8$ | 512; 1152 | 0.13; 0.43 |
+| `fourier-boundary` (series) | $n=3$ $(1,1)$, $n=2$ $(1,2)$: `interval(0, bits=96)` | 7 faces | 0.02 |
+| `scalar-periods` | atlas V0319 D3n5-4892 $(3,0)$ | — | GUARD KILL 3092 MB, 948 s |
+
+`holomorphic-cube-series` (series): construction only (failed `BulkPolynomial` + atlas), no enclosure. Wall times of `scalar-periods` include the period worker process.
+
+## 7. Tests
+
+`tests.py` (seed 20261214); `tests.log`: 152 tests, 152 PASS, 0 FAIL, 826.8 s wall, peak RSS 938 MB (load average 70–170 on 14 cores during the run).
+
+| group | tests | content |
+|---|---|---|
+| closed forms | 13 | $C_{H+1}$, $H=2..5$, 3 random rational sources each: $K=(-1)^H\det(\lambda_0..\lambda_{H-1})/H!$; $\theta(1,1,1)$ at $(0,1)$: $K=\pi$ |
+| atlas | 47 | values.json, 3 per family (16 families), excluded V0659–61, V0603, V0598 (no exact value), V0383, V0353 (validate.log guard kills); 46 recomputed $=$ `to_htk`$\cdot$value (21 `series-parallel`, 23 `scalar-periods` incl. V0535, V0750 at `polynomial_budget=6`, 2 `zero-polynomial`); V0444: dispatch to `holomorphic-cube-series` |
+| $T=1$ | 35 | 16 thetas $(H,1)$, $H=0..5$: $K=s\frac{D_\theta}2\frac{\prod_P\Gamma(H+\frac32-n_P)}{\Gamma(H+\frac32)\prod_P(n_P-1)!}$; 15 atlas theta entries at $T=1$; 5 SP graphs of D2n4 at $(1,1)$: `auto` $=$ `series-parallel`; $C_{H+2}$ at $(H,1)$: $0$ |
+| $\kappa\ne0$ | 13 | $K_{3,3}$ $(1,1)$, $\kappa=(2,-1,3,1,-2)$: README value $\frac{2243}{4725}\pi^2-\frac{121}{2520}\pi^4$, 50 archived outputs (integrated.json), 10 of them again by `method="periods"`; subdivided tetrahedron: $0$; bigon boundary $(\varepsilon,L)=(2,14)$, $(2,\infty)$: interval $\ni$ analytic/archived primitive bounds; 2 archived complete boundaries: `interval(0, bits=96)` $=$ archived endpoints; thetas $(2,1)$: $K(\kappa)=K(0)$ |
+| $T\ge2$ | 13 | polygons and thetas, $(H,T)\in\{(0,2),(1,2),(2,2),(0,3),(1,3),(3,2),(2,3),(0,4)\}$, $\kappa\ne0$, words: $K=0$ |
+| fixed vertices | 7 | gauge box $(2w+z)/96$; 336 coefficients $=$ Fernández (C.10) closed form (`check_gauge.published`); relabelled path; ordered fan $m=1$: $1/(32\pi^2)$; $m=2$: $\frac1{60(16\pi^2)^2}$, reversed $-\frac1{40(16\pi^2)^2}$; zero modes $m=1..7$: $\frac{(-1)^{m+1}}{(16\pi^2)^m(m+1)!}$; 100 coefficients $=$ published recurrence (`coefficients.coefficient`) |
+| series / oracle | 5 | cube series $C_3$: $[\ell,u]\ni\frac12$; local Fourier circuit $\theta(1,1,1)$: $[\ell,u]\ni\pi$; V0603 `auto` → `holomorphic-cube-series`; V0603 `exact` → `UnsupportedCase`; oracle $C_3$ |
+| errors | 19 | §5 and `ValueError` paths |

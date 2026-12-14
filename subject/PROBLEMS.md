@@ -108,7 +108,7 @@ The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange gr
 ## D. Computation
 
 **D1 (Universal evaluator)** [partial]
-$\mathtt{evaluate}(\Gamma,\lambda,m,\kappa,V_{\rm def})$ for all $n$, returning an exact value or a certified series with stated cost. Done: bulk, $n\le5$, $\kappa=0$ ([evaluate_bulk](../code/htk/bulk_kernels.py)).
+$\mathtt{evaluate}(\Gamma,\lambda,m,\kappa,V_{\rm def})$ for all $n$, returning an exact value or a certified series with stated cost. Done: bulk, $n\le5$, $\kappa=0$ ([evaluate_bulk](../code/htk/bulk_kernels.py)). Done 2026-12-14: [evaluate()](evaluator/README.md) with domain, cost table, 152 tests. Open: exact values for 11 atlas entries (certified series not enclosed at $n\ge2$; V0444, V0319 exceed 3000 MB); fixed vertices beyond $(3,0)$ caterpillars; topological-current words; oracle at $T\ge2$.
 
 **D2 (Five-loop skeletons)** [open]
 Stable spans of $Z_5$, $K_{3,3}+e$, $V_7^{(0,2,3)}$, $V_8^{(1\ldots4)}$ (tables to $q\le5$ or $q\le4$, all containing $\zeta(3)^2$); level-eight current reduction for the source family with core $K_{3,3}+e$.
