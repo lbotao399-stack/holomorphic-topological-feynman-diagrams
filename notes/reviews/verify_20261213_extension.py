@@ -6036,6 +6036,23 @@ def verify_forward_heat():
     return [b/"README.md", REV/"2026-12-14-heat.md"]+[b/(n+e) for n in ("forward","modes") for e in (".md",".py",".json")]
 
 
+def verify_paired87():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    v="2026-12-13-z5-87"
+    a=read(b/"z5_87.json")
+    r=read(REV/(v+".json"))
+    x=read(b/"current_87.json")
+    require(x["index"]==a["index"]==87 and len(x["currents"])==16
+            and x["checks"]["signs"].count(1)==33
+            and sum(d["scalar_terms"] for d in x["integrals"])==1559863
+            and a["counts"]==[[1559863,110059],[845527,27135]]
+            and a["ratio"]=="1676/241815" and a["exceptional"]=="638027/486406"
+            and a["contrast"]=="133988749/2503852556200395079680000"
+            and [r[k]["chart"]["solves"] for k in ("primary","square")]==[10400,31850]
+            and r["geometry"]["supports"]==161,"First and direct square at 87 and comparison to 112")
+    return [b/"current_87.json"]+[p/(n+e) for p,n in ((b,"z5_87"),(REV,v)) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6313,6 +6330,7 @@ def assessment():
     evidence += verify_three_end_squares()
     evidence += verify_slope6()
     evidence += verify_forward_heat()
+    evidence += verify_paired87()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
