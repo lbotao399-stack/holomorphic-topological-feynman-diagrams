@@ -1,0 +1,1571 @@
+[
+ {
+  "id": "P1",
+  "topic": "Fixed-core finite span and stabilization of scalar periods at positive integer pole orders",
+  "statement_tex": "G=(V,E)\\ \\text{connected},\\ N=|E|\\ge2,\\ h_G=|E|-|V|+1,\\ U_G(t)=\\sum_{T}\\prod_{e\\notin T}t_e;\\quad I_q(G;\\alpha)=\\int_{\\mathbb{RP}^{N-1}_{>0}}\\frac{\\prod_e t_e^{\\alpha_e-1}}{U_G^{\\,q}}\\Omega_G,\\ \\sum_e\\alpha_e=qh_G,\\ q,\\alpha_e\\in\\mathbb Z_{>0};\\ \\mathcal P_q(G)=\\mathrm{span}_{\\mathbb Q}\\{I_q(G;\\alpha)\\ \\text{abs. conv.}\\}. (i) I_q\\ \\text{conv.}\\iff\\sum_{e\\in S}\\alpha_e>q\\,h(S)\\ \\forall\\,\\varnothing\\ne S\\subsetneq E;\\ \\int P\\,U_G^{-q}\\Omega_G\\ (\\deg P=qh_G-N)\\ \\text{conv.}\\iff\\text{every surviving monomial of }P\\text{ satisfies it}. (ii) U_G(t(x))=\\prod_{j=1}^{N-1}x_j^{h(S_j)}\\,U_\\sigma(x),\\ 1\\le U_\\sigma\\le\\#\\{T\\}\\ \\text{on }[0,1]^{N-1};\\ H^{N-1}_{dR}(X_\\sigma,B_\\sigma;\\mathbb Q)=A_\\sigma\\big/\\sum_i\\partial_{x_i}\\big(x_i(1-x_i)A_\\sigma\\big),\\ A_\\sigma=\\mathbb Q[x,U_\\sigma^{-1}],\\ \\dim_{\\mathbb Q}<\\infty. (iii) I_q(G;\\alpha)=\\sum_T I_{q+1}(G;\\alpha+\\mathbf 1_{E\\setminus T})\\ \\Rightarrow\\ \\mathcal P_q(G)\\subseteq\\mathcal P_{q+1}(G)\\subseteq\\mathcal P_\\infty(G):=\\bigcup_r\\mathcal P_r(G)\\subseteq\\mathrm{Per}(\\mathrm{mot}_G),\\ \\dim_{\\mathbb Q}\\mathcal P_\\infty(G)<\\infty,\\ \\exists q_*:\\ \\mathcal P_q(G)=\\mathcal P_\\infty(G)\\ (q\\ge q_*). (iv) e\\ \\text{neither bridge nor loop},\\ q\\ge2:\\ I_{q-1}(G/e;\\beta)=(q-1)\\sum_{C\\ni e}I_q(G;\\beta\\oplus0_e+\\mathbf 1_C),\\ I_{q-1}(G\\setminus e;\\beta)=(q-1)\\sum_{T\\ni e}I_q(G;\\beta\\oplus(q-1)_e+\\mathbf 1_{E\\setminus T});\\ G'\\ \\text{2-conn. minor of 2-conn. }G:\\ \\mathcal P_q(G')\\subseteq\\mathcal P_{q+|E(G)|-|E(G')|}(G),\\ \\mathcal P_\\infty(G')\\subseteq\\mathcal P_\\infty(G). (v) C_E\\ (E\\text{-cycle}):\\ I_q=\\prod_e(\\alpha_e-1)!/(q-1)!,\\ \\mathcal P_q=0\\ (q<E),\\ \\mathbb Q\\ (q\\ge E).",
+  "hypotheses": [
+   "one fixed finite connected graph; multiple edges labelled distinctly",
+   "integer pole order q>=1; positive integer powers, or homogeneous rational polynomial numerator of degree q h_G - N (signed allowed), finite sums over q allowed",
+   "absolute convergence",
+   "fixed divisor U_G only: no extra/moving denominators, no regulator logarithms, no non-integer powers (those: P5)",
+   "dimension-dependent normalization factors (pi powers, Gamma factors) separated before the statement; no division by prod Gamma(alpha_e) in I_q",
+   "kernel application: T=0, numerator from network reduction with same U_G; pole order q=n+H+m (n loops of kernel graph, m current insertions) [cores/REPORT.md §0]"
+  ],
+  "scope_proved": "every fixed connected graph, every integer q, every absolutely convergent rational numerator: finite-dimensional span, nesting in q, eventual equality (threshold existential); convergence criterion (i); sector presentation (ii); minor monotonicity (iv) for every 2-connected minor",
+  "scope_checked": "independent stdlib verifier: 8 graphs, all 908 Hepp sectors, 12,700 cotree factorizations, 667 convergent and 501 divergent weight vectors, 430,388 coordinate-exponent checks, 2,082 cotree shifts, 720 signed-numerator sectors of K4, 490 cycle weights, 169 one-variable + 150 cube relative identities; exact rank tables P_q(G) for 29 cores (Paper I Table periods:tower-table, q<=9); core-sector-reduction: 8 complete relative certificates, 82 primitive faces",
+  "proof_location": "explore/circuit-general/core-period-stabilization/DERIVATION.md §2 (eqs 7-9), §3 (eq 12), §4 (eq 17), §5 (eq 18), §6 (eq 19); papers/I_circuits/sections/periods.tex §3.2 Lemma periods:greedy, Prop periods:integer-convergence; §3.3 Lemma periods:relative-presentation; §3.4 Thm periods:finite-span (motivic route: Bloch-Esnault-Kreimer motive + Brown arXiv:1512.06409 Lemma 6.12 [lit]), Prop periods:minor-monotone, Example periods:plateau",
+  "arbitrary_size_proof": true,
+  "status": "[drv][lit][chk]",
+  "replay_cmd": "cd REPO_COPY && python3 explore/circuit-general/core-period-stabilization/run_checks.py ; python3 explore/circuit-general/core-sector-reduction/run_checks.py",
+  "replay_result": "PASS: 'Replayed every exact stabilization control and source digest.' (908 sectors, 12700 factorizations, canonical_certificate_sha256 cca9766c...); core-sector-reduction PASS: 10 unittests OK, certificate_sha256 b3a91847... = recorded CHECKS.log",
+  "runtime_s": 2.6,
+  "gaps": [
+   "threshold q_* existential at integer q; arbitrarily long plateaux exist (cycle C_E), equal consecutive ranks do not certify q_*; an effective bound exists only through the rational-pole algorithm (P5), not executed on any four-loop or larger core",
+   "no numerical basis: Conjecture periods:weight-bound (MZV weight <= min(2h_G-3, 2|V_G|-5)) open",
+   "Conjecture periods:level-four (P_q(G)=P_4(G), q>=4, 2-connected simple, min degree >=3, h_G<=5): proved for K4, W4, W5, prism, K33, K5-e, K4(+)2K4, V7^(1), V8^(0); only observed for Z5, K33+e (q<=5), V7^(0,2,3), V8^(1..4) (q<=4)",
+   "sector cohomology may strictly exceed the graph span (U_sigma=1+x: classes 1, 1/(1+x) with periods 1, log 2, whereas P(2-cycle)=Q)",
+   "no proof that any finite selected relation bank generates the relative relations",
+   "fixed-level inclusion under minors false: P_2(K4)=Q zeta(3) not in P_2(prism)=0",
+   "non-integer q, regulator logs, moving divisors, unbounded families of cores excluded; non-MZV periods expected from 8-loop cores (PLAN §10 (H,0) row)"
+  ],
+  "conflicts": [
+   {
+    "quantity": "scalar period normalization",
+    "loc_a": "papers/I_circuits/sections/periods.tex eq periods:scalar; core-period-stabilization/DERIVATION.md eq (2)",
+    "value_a": "I_q(G;alpha)=int prod t^{alpha-1} U^{-q} Omega, no division by prod Gamma(alpha_e)",
+    "loc_b": "explore/circuit-general/cores/REPORT.md §0",
+    "value_b": "p_q=I_q/prod_e Gamma(alpha_e) used for series/parallel rules",
+    "note": "same Q-span at integer alpha; differs by pi^{k/2} factors at half-integer alpha"
+   }
+  ]
+ },
+ {
+  "id": "P2",
+  "topic": "Wheel scalar spans at integer pole order; sharp threshold",
+  "statement_tex": "W_n:\\ \\text{hub }0,\\ \\text{rim }1..n,\\ \\text{spokes }a_i,\\ \\text{rims }\\rho_i,\\ \\sum_i(a_i+\\rho_i)=nq;\\ V_n:=\\mathbb Q+\\sum_{j=2}^{n-1}\\mathbb Q\\,\\zeta(2j-1). (i) [conv.]\\ I_q(W_n;\\alpha)\\ \\text{conv.}\\iff a_i\\le q-1,\\ \\rho_i\\le q-1,\\ \\sum_i\\rho_i>q,\\ L\\le q-2. (ii) [upper]\\ I_q(W_n;\\alpha)\\in V_n\\ \\ \\forall q\\in\\mathbb Z_{\\ge2},\\ \\text{explicitly } I_q=\\prod_i(b_i-1)!\\,d_i!\\Big[\\sum_{u\\ \\mathrm{odd}=3}^{2n-3}\\big(\\sum_{h=-L}^{L}B_{h,u}\\big)\\zeta(u)-\\sum_{h}\\sum_{u\\ge1}B_{h,u}H^{(u)}_{q-2-h}\\Big]. (iii) [radial]\\ I_{q'}(W_n;q'-1,..;1,..)=\\binom{2n-2}{n-1}\\sum_{s\\ge1}\\frac{2s^2\\prod_{j=1}^{q'-2}(s^2-j^2)}{(2q'-2)!\\,s^{2n-1}},\\ 2\\le q'<n;\\ \\text{lowest weight }2n-2q'+1,\\ \\text{coeff. }2\\binom{2n-2}{n-1}/(2q'-2)!. (iv) [sharp]\\ \\mathcal P_2(W_n)=\\mathbb Q\\,I_2(W_n;\\mathbf 1)=\\mathbb Q\\,\\zeta(2n-3),\\ I_2(W_n;\\mathbf 1)=\\binom{2n-2}{n-1}\\zeta(2n-3);\\quad \\mathcal P_q(W_n)=V_n\\ \\ (q\\ge3,\\ n\\ge3);\\ \\mathcal P_2\\subsetneq\\mathcal P_3\\ \\text{(Ap\\'ery)}. (v) [q=3]\\ \\mathcal P_3(W_n)=\\mathrm{span}\\{\\Phi(N_0,N_1):(N_0,N_1)\\in T_n\\}+[n\\ge4]\\mathbb Q\\Phi(n,0),\\ T_n=\\{1\\le N_0,N_1\\le n,\\ N_0+N_1\\ge n+1\\};\\ \\Phi(N_0,N_1)=[x^{N_0-1}y^{N_1-1}]\\big(g_0(\\sigma)+\\sum_{w\\ \\mathrm{odd}=3}^{2N-5}g_w(\\sigma)\\zeta(w)\\big)+\\tfrac1{12}\\binom{2N-2}{N-1}\\zeta(2N-5),\\ \\sigma=\\sqrt{(1+x+y)^2-4xy},\\ g_0=-\\tfrac{(2\\sigma-1)(\\sigma+1)}{12},\\ g_w=\\tfrac{\\sigma(\\sigma^2-1)}{6}[(\\sigma-1)^{w-1}-\\sigma^{w-1}];\\ \\Phi(N,0)=\\tfrac1{12}\\binom{2N-2}{N-1}(\\zeta(2N-5)-\\zeta(2N-3)). (vi) [kernels]\\ T=0,\\ \\text{any }H,\\ \\text{any loop order},\\ \\text{finite current words}:\\ \\text{every rational-source coefficient of a kernel with core }W_k\\ \\text{lies in }V_k\\ (q=n+H+m\\ge k+1). (vii) [history]\\ q\\ge n+2\\ \\text{(full\\_ward)};\\ q\\ge\\max(3,n-1)\\ \\text{(core-period-closure, via }I_q(K_4;q-1,1,1;1,q-1,q-1)=R_q+\\tfrac{12((q-2)!)^2}{(2q-2)!}\\zeta(3),\\ R_3=-\\tfrac16,\\ R_q>0\\ (q\\ge4)).",
+  "hypotheses": [
+   "n>=3; integer q>=2 (q=2 forces alpha=1)",
+   "positive integer Schwinger powers, absolute convergence (criterion (i))",
+   "I_q normalization of Paper I eq periods:scalar: no division by prod Gamma(alpha_e); gauge sum t=1 positive measure",
+   "no arithmetic independence of 1, zeta(3), ..., zeta(2n-3) assumed; only Apery used for strictness",
+   "(vi): wheel core after complete network/series-chain reduction with rational factorial coefficients; restricted source/insertion families may span a proper subspace"
+  ],
+  "scope_proved": "all n>=3: convergence criterion, upper inclusion and closed formula at every integer q>=2; P_2(W_n)=Q zeta(2n-3); P_q(W_n)=V_n for every integer q>=3 (sharp: q=3 is the first level, P_2 proper by Apery); kernel inclusion (vi) at every loop order and every H at T=0",
+  "scope_checked": "closed form at q=3: 292 cases (N<=22); histograms n<=12 (103,681 monomials at n=12); formal rank n-1 for n<=24; P_2 for n<=15; sum_T I_3(1+1_{E\\T})=P(W_n) for n<=8, sum_{T,T'} I_4 for n<=5; nesting P_3..P_6 (q=4: n<=8, q=5: n<=6, q=6: n<=5); q=3 monomials = L_{2n}-2 cotree shifts + radial, n<=11; criterion 0 disagreements (n<=6, q<=4); K4 base R_q q=3..20; 1,421 cut four-loop wheel periods; W5 q=3 16 orbits vs graphical functions; Z5 cotree sum 441/8 zeta(7)",
+  "proof_location": "papers/I_circuits/sections/periods.tex §3.5 Prop periods:wheel-upper-proposition; §3.6 Prop periods:ws-criterion, Thm periods:ws-integer-index; §3.7 eq periods:radial-master; §3.9 eq periods:classical-level; §3.10 Lemma periods:ws-histograms, Thm periods:ws-phi-closed, Lemma periods:ws-even, Thm periods:ws-span. Same text: explore/circuit-general/wheel-sharp/wheel_sharp.tex, REPORT.md §1. Audit: explore/circuit-general/period-theorem-audit/README.md §3 (upper inclusion), §4 (sharp threshold). Earlier thresholds: explore/circuit-general/core-period-closure/README.md §§3-6 (q>=max(3,n-1)); explore/nonSP/verify/full_ward/README.md §'Arbitrary integer powers on an n-spoke wheel' (q>=n+2, kernel consequence)",
+  "arbitrary_size_proof": true,
+  "status": "[drv][chk]; I_2(W_n)=binom(2n-2,n-1)zeta(2n-3) also [lit] Broadhurst 1985 (full text not read)",
+  "replay_cmd": "cd REPO_COPY && python3 explore/circuit-general/core-period-closure/verify.py ; python3 explore/circuit-general/period-theorem-audit/verify.py ; python3 notes/methods-paper/checks/classical_wheels.py ; cd explore/circuit-general/wheel-sharp && python3 check_closed_form.py 22 ; python3 check_histograms.py 12 ; python3 check_span.py 12 24 24 8 ; python3 check_qmono.py ; python3 check_criterion.py ; python3 check_cotree.py 11",
+  "replay_result": "core-period-closure PASS (18 K4 bases, q>=21 inequality, 10 rational wheel controls, 9 embeddings, 10 determinants); wheel-sharp 6/6 PASS, outputs identical to recorded logs up to timing; classical_wheels ALL CHECKS PASSED; period-theorem-audit/verify.py PASS (controls) / stale hash guard (rc=1 only at receipt assertion: input sha256 of papers/I_circuits/sections/periods.tex changed by commit 639ee7b; all four control blocks equal checks.json); all four control blocks (exterior, original_graphs, angular, wheels) recomputed and equal to the receipt exactly (inputs-hash excluded)",
+  "runtime_s": 85.6,
+  "gaps": [
+   "dim_Q V_n unknown (linear independence of 1, zeta(3), ..., zeta(2n-3) open); only P_2 != P_3 is unconditional",
+   "for specified physical source/insertion families no equality with V_k is claimed (may be a proper subspace)",
+   "half-integer q: separate theorem (P3, Paper I Thm periods:ws-half)",
+   "only wheels have an explicit all-q span with a self-contained proof; prism, K33, K5 rely on imported three-constant theorem (P4); no analogous statement for Z_n or other infinite families",
+   "period-theorem-audit receipt stale (input hash), needs --write regeneration"
+  ],
+  "conflicts": [
+   {
+    "quantity": "wheel stabilization threshold",
+    "loc_a": "explore/circuit-general/core-period-closure/README.md (boxed eq), certificate.json 'theorem'; PLAN.md §3.3 l.145; README.md l.101, l.159, l.212; explore/circuit-general/STATUS.md l.25; SCORE.md l.39; notes/methods-paper/paper.tex l.26, sections/periods.tex l.844; papers/I_circuits/story.json l.283",
+    "value_a": "P_q(W_n)=V_n for q>=max(3,n-1), sufficient, optimality not asserted",
+    "loc_b": "papers/I_circuits/sections/periods.tex Thm periods:ws-span and abstract; wheel-sharp/REPORT.md §1; period-theorem-audit/README.md §4",
+    "value_b": "P_q(W_n)=V_n for every q>=3, P_2=Q zeta(2n-3) (sharp)",
+    "note": "b strictly stronger; a not false"
+   },
+   {
+    "quantity": "wheel stabilization threshold called 'sharp'",
+    "loc_a": "notes/lecture-monograph/sec6_schwinger_periods_k5.tex l.304, l.308",
+    "value_a": "'stabilization occurs already at the sharp threshold q=max(3,n-1)'",
+    "loc_b": "papers/I_circuits/sections/periods.tex Thm periods:ws-span",
+    "value_b": "first stable level is q=3 for all n>=3",
+    "note": "monograph claim false for n>=5"
+   },
+   {
+    "quantity": "wheel threshold status",
+    "loc_a": "explore/circuit-general/period-tower/paper_I_replacements.tex l.263; core-period-closure/README.md §7",
+    "value_a": "threshold q=3 conjectural / open",
+    "loc_b": "wheel-sharp/REPORT.md §1 [drv; chk]",
+    "value_b": "q=3 proved",
+    "note": "superseded statement"
+   },
+   {
+    "quantity": "location of wheel proof in audit",
+    "loc_a": "task brief: period-theorem-audit §2",
+    "value_a": "§2",
+    "loc_b": "explore/circuit-general/period-theorem-audit/README.md",
+    "value_b": "§2 = Fourier-momentum local limit; wheels = §3 (upper), §4 (sharp)",
+    "note": "location only"
+   }
+  ]
+ },
+ {
+  "id": "P3",
+  "topic": "half-integer poles (T=1): wheels, prism, K33, three-terminal families, four-loop T=1 bulk kernels",
+  "statement_tex": "(i) $q\\in\\tfrac12+\\mathbb Z$, $W_n$ spokes $p_i$, rim $r_i\\in\\mathbb Z_{>0}$, $\\sum_e\\alpha_e=nq\\Rightarrow n\\in2\\mathbb Z,\\ q\\ge\\tfrac52$; convergent $\\iff 0<\\alpha_e<q,\\ R=\\sum_ir_i>q,\\ W<q-1$; $I_q(W_n;\\alpha)\\in\\pi^{n/2}\\operatorname{span}_{\\mathbb Q}\\{1,\\pi^2,\\dots,\\pi^{n-2}\\}$, with equality of the span of all convergent $\\alpha$ for every half-integer $q\\ge n-\\tfrac12$.\n(ii) $G\\in\\{\\mathrm{prism},K_{3,3}\\}$, $\\sum_e\\alpha_e=4q$, $q\\in\\tfrac12+\\mathbb Z$: $I_q(G;\\alpha)\\in\\mathbb Q\\pi^2+\\mathbb Q\\pi^4$; equality for every $q\\ge\\tfrac72$ (det of two $q=\\tfrac72$ rows: prism $-353/38880$, $K_{3,3}$ $2599/291600$; $U/U$ lift).\n(iii) $m\\ge2$ trivalent vertices each joined to 3 terminals, $t$ direct terminal edges, $n=2m+t-2$: $I_q\\in\\pi^{n/2}(\\mathbb Q+\\mathbb Q\\pi^2)$.\n(iv) every admissible four-loop bulk graph at $T=1$, zero topological momentum, rational sources, any finite word of original holomorphic currents: cores $W_4$ ($\\pi^2,\\pi^4$), prism/$K_{3,3}$ ($\\pi^2,\\pi^4$), $K_4$ with one half-integer edge ($\\pi\\cdot(\\mathbb Q\\pi+\\mathbb Q\\pi^3)$), SP ($\\pi^{n/2+2E}$) $\\Rightarrow$ kernel coefficients $\\in\\mathbb Q\\pi^2+\\mathbb Q\\pi^4$ [assembled here from the per-core statements].\nExamples: $\\int D\\,y_{51}y_{12}=-\\tfrac{463}{166320}\\pi^2+\\tfrac{11}{53760}\\pi^4$ ($W_4$ subdivision, $(H,T)=(1,1)$, $q=13/2$); $I_{5/2}(W_6;1,2,1,2,1,2;1^6)=64\\pi^3-\\tfrac{64}{3}\\pi^5+\\tfrac{68}{45}\\pi^7$; $I_{5/2}(W_4;1^4;1,2,1,2)=\\tfrac{56}{3}\\pi^2-\\tfrac{16}{9}\\pi^4$; $K_{K_{3,3}}=0$, $\\int D\\,y_{03}=\\tfrac{2243}{4725}\\pi^2-\\tfrac{121}{2520}\\pi^4$ at sources $(1,-1,0,1,0,-1)$.\nNormalization: $I_q(G;\\alpha)=\\int_{\\mathbb{RP}^{|E|-1}_{>0}}\\prod_e t_e^{\\alpha_e-1}U_G^{-q}\\,\\Omega$, $U_G=\\sum_T\\prod_{e\\notin T}t_e$; position picture $d=2q$, measure $d^{2q}x/\\pi^q$, $\\beta_e=q-\\alpha_e$; kernel pole $q=n+H+m$ ($T=0$), $q=n+H+m-\\tfrac12$ ($T=1$; e.g. $(H,T)=(1,1)$, $n=4$, bare: $U^{-9/2}$), $m$ = number of current insertions [cores/REPORT.md §0; half-integer-wheels, three-point-periods examples at $q=13/2$, $m=2$]",
+  "hypotheses": [
+   "positive integer Schwinger powers (polynomial numerators reduced to them by chain integration)",
+   "absolute convergence: sum_{e in S} alpha_e > q h(S) for every proper nonempty S",
+   "q half-integer (T=1); kernels: zero topological momentum, kappa=0 (no defect/inserted topological currents), rational balanced sources, finite holomorphic current word"
+  ],
+  "scope_proved": "(i) all even n>=4, all half-integer q (inclusion); span equality for q>=n-1/2. (ii) prism, K33, all half-integer q (inclusion); equality q>=7/2. (iii) all m>=2, t>=0. (iv) n=4, every H (via (i),(ii), tetrahedron/SP reductions). Dimension of each span = number of channels, since pi is transcendental.",
+  "scope_checked": "replays: W_n IBP (24 rows), 3 dimension shifts, triangular spanning construction n=4..16; 5,723 archived prism/K33 orbits at q=7/2,9/2,11/2 vs independent momentum cuts; 22,065 new orbits at q=13/2 (4,884 dimension identities, 43,956 IBP equations); K_{3,4}, K_{3,5} at q=5/2; topological-completion: 5,054 orbits, 55,074 relation rows, 785 dimension shifts, complete (1,1) prism/K33 source + 9 first-current polynomials (1,204 slots each). Extra check here (scratch, this extraction): W_n spans full channel space already at q=5/2 for n=4,6,8,10,12,14; prism and K33 at q=5/2: all 9 convergent labelled inputs proportional (span 1-dim; prism direction 4pi^2-pi^4/3, K33 -32pi^2/3+10pi^4/9).",
+  "proof_location": "explore/circuit-general/half-integer-wheels/README.md #convergence-and-the-integration-strip, #angular-integral-and-its-two-summation-lattices, #sharpness-at-a-single-pole-order, #a-four-loop-kernel-with-two-original-currents; explore/circuit-general/three-point-periods/README.md #the-independent-three-point-integrations, #the-last-position-integral, #sharpness-and-original-currents, #higher-loops-with-three-terminal-vertices; papers/I_circuits/sections/periods.tex Thm 'Half-integer orders' (label periods:ws-half, subsection 'Convergence and the integer-index wheel formula'); explore/circuit-general/topological-completion/README.md (tables, convergence)",
+  "arbitrary_size_proof": true,
+  "status": "[drv]+[chk]",
+  "replay_cmd": "PYTHONPATH=code python3 explore/circuit-general/half-integer-wheels/checks.py; PYTHONPATH=code python3 explore/circuit-general/three-point-periods/checks.py; python3 explore/circuit-general/topological-completion/verify_complete.py; python3 explore/circuit-general/topological-completion/verify_source_convergence.py; python3 code/tests/test_bulk_kernels.py",
+  "replay_result": "PASS (5/5): half-integer-wheels rc=0, output identical to archived checks.log ('second current 13/2 ... {4: 11/53760, 2: -463/166320}'); three-point-periods rc=0, identical to checks.log; verify_complete 'ALL EXACT CHECKS PASS'; verify_source_convergence 'PASS: arbitrary-source coefficient convergence and every finite holomorphic-current word'; test_bulk_kernels 12 tests OK. Peak RSS <= 275 MB.",
+  "runtime_s": {
+   "half-integer-wheels/checks.py": 59.2,
+   "three-point-periods/checks.py": 118.1,
+   "verify_complete.py": 266.7,
+   "verify_source_convergence.py": 31.3,
+   "test_bulk_kernels.py": 1.1,
+   "scratch span checks": 2.0
+  },
+  "gaps": [
+   "wheel threshold q>=n-1/2 is sufficient only; full span already at q=5/2 checked for n<=14, no proof for general n",
+   "prism/K33 threshold 7/2 is sharp (q=5/2 span 1-dim, exhaustive check here); not stated in sources",
+   "no half-integer span theorem for cores other than W_n, prism, K33, K_4-with-half-edge and three-terminal K_{3,m}-type families; general (H,1) cores at n>=6 open (needed for T=1 kernels at n>=6)",
+   "K5, K5-e at half-integer q not addressed",
+   "statement (iv) as a single theorem for all H is not written in one place; assembled from three-point-periods §'Sharpness and original currents' + ht-families SP rule",
+   "defect insertions, nonzero topological momentum, inserted topological currents excluded",
+   "q <-> (H,T,n,m) map for T=1 stated only through examples (cores/REPORT §0: U^{-9/2} at (1,1), n=4)"
+  ],
+  "conflicts": [
+   {
+    "quantity": "status of K33 at half-integer q",
+    "loc_a": "explore/circuit-general/cores/REPORT.md §5 'Not done'",
+    "value_a": "K_{3,3} at half-integer q: not built [open]",
+    "loc_b": "explore/circuit-general/topological-completion/README.md 'New scalar tables'; three-point-periods/README.md",
+    "value_b": "K33 tables at q=7/2,9/2,11/2 complete; Qpi^2+Qpi^4 proved at every half-integer q"
+   },
+   {
+    "quantity": "uniformity in q of prism/K33 spans",
+    "loc_a": "explore/circuit-general/cores/REPORT.md §1.5",
+    "value_a": "prism in pi^2Q+pi^4Q only at q=7/2,9/2; 'uniform in q [open]'",
+    "loc_b": "three-point-periods/README.md (half-integer); k5-boundary/four_dimensions.md (integer)",
+    "value_b": "proved at every q"
+   },
+   {
+    "quantity": "termwise convergence of T=1 numerator monomials",
+    "loc_a": "explore/circuit-general/cores/REPORT.md §5",
+    "value_a": "'T=1: individual numerator monomials can diverge; orbit sums cancel in the computed case; general statement [open]'",
+    "loc_b": "topological-completion/README.md (verify_source_convergence) and half-integer-wheels/README.md #a-four-loop-kernel-with-two-original-currents",
+    "value_b": "every original bare numerator monomial converges (prism, K33); every surviving collected scalar monomial integrable individually (general proof)"
+   },
+   {
+    "quantity": "wheel convergence criterion notation",
+    "loc_a": "papers/I_circuits/sections/periods.tex Thm periods:ws-half",
+    "value_a": "alpha_e <= q-1/2, sum_i rho_i > q, L < q-1",
+    "loc_b": "half-integer-wheels/README.md",
+    "value_b": "0<alpha_e<q, R=sum r_i>q, W<lambda=q-1 (equivalent for integer alpha; no value conflict)"
+   }
+  ]
+ },
+ {
+  "id": "P4",
+  "topic": "K5 and generic K5 (also prism, K5-e, K33 at integer poles): three constants 1, zeta(3), zeta(5)",
+  "statement_tex": "$G\\in\\{\\mathrm{prism},K_5\\!-\\!e,K_{3,3},K_5\\}$ (loop numbers $4,5,4,6$), $q\\in\\mathbb Z_{\\ge1}$, $\\alpha\\in\\mathbb Z_{>0}^{E}$, $\\sum_e\\alpha_e=h_Gq$, $\\sum_{e\\in S}\\alpha_e>q\\,h(S)$:\n$$\\mathcal P_q(G):=\\operatorname{span}_{\\mathbb Q}\\{I_q(G;\\alpha)\\}\\subseteq\\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5),$$\nequality for $q\\ge3,3,4,4$; $\\mathcal P_q(G)=0$ ($q\\le2$); $\\mathcal P_3(K_{3,3})=\\mathcal P_3(K_5)=\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)$. No independence of $1,\\zeta(3),\\zeta(5)$ asserted.\nProof chain ($K_5$): $x_0=0,x_1=Q,\\ Q^2=1$; $I_q=\\tfrac{\\prod_e\\Gamma(\\beta_e)}{\\Gamma(q)}\\int\\prod_{i<j}\\xi_{ij}^{-\\beta_{ij}}\\prod_{v=2}^4\\tfrac{d^{d}x_v}{\\pi^{d/2}}$, $d=2q-2\\epsilon$; $\\int_{d+2}F=\\tfrac{8}{(d-1)(d-2)(d-3)}\\int_d(\\det S)F$ $\\Rightarrow$ numerator $(\\det S)^{q-2}$ at $d=4-2\\epsilon$, coefficients regular at $\\epsilon=0$; first deletion: $(4-2\\epsilon-2a-\\sum_jb_j)J=\\sum_j b_j[\\dots]$, divisor $\\le-1$ at $\\epsilon=0$, branch length $\\le a+\\sum_jc_j-3$ $\\Rightarrow$ planar three-loop propagator cuts with polynomial numerators; Chetyrkin--Tkachov + Baikov--Chetyrkin depths $(N_0,L_1,P_1,P_2,P_3,P_4)\\to(0,2,3,3,4,2)$; for all 31 free rational Laurent coefficients $[\\epsilon^{-1}\\zeta_4]=\\tfrac32[\\epsilon^{-2}\\zeta_3]$, $[\\epsilon^{0}\\zeta_4]=\\tfrac32[\\epsilon^{-1}\\zeta_3]$; regularity + $\\zeta(3)\\notin\\mathbb Q$ kill poles and $\\zeta(4)$; $N_0(0)=N_2(0)=20\\zeta(5)$. Prism, $K_{3,3}$: unit-momentum cut $\\Rightarrow$ three-loop propagator in $d=2q$, factor $\\prod_e\\Gamma(\\alpha_e)/\\Gamma(q)$. $K_5\\!-\\!e$: $I_q(G^*;\\alpha)=I_q(G;q-\\alpha)$. Sharpness: $3\\times3$ minors $5/36$ (prism, $q=3$), $-67/38880$ ($K_{3,3}$, $q=4$), $-1/3240$ ($K_5$, $q=4$); nesting by $U/U$.\nGeneric $K_5$ (tower): $J_q(\\beta)=\\Pi(K_6;\\beta)=\\tfrac{\\Gamma(q)I_q(K_6-c;q-\\beta)}{\\prod_{e\\in K_6-c}\\Gamma(\\beta_e)}$, $I_q(K_5;\\alpha)=\\tfrac{\\prod_e\\Gamma(q-\\alpha_e)}{\\Gamma(q)}J_q(\\hat\\beta)$; relations (X) vertex IBP, (DS) $J_{q-1}(\\beta)=\\tfrac1{q-1}\\sum_{T}\\prod_{e\\in T}\\beta_e\\,J_q(\\beta+1_T)$; all classes $q\\le8$ are $\\mathbb Q$-combinations of four inputs $J_2=20\\zeta(5)$, $\\kappa_3=1$, $\\zeta(3)-\\tfrac13$, $-4\\zeta(3)+5\\zeta(5)$ (span $=\\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)$, three constants); extra relation among the four inputs $J_2=4J_3^{(14)}+16J_3^{(6)}+\\tfrac{16}{3}J_3^{(5)}$ (not produced by (X)+(DS); derived from 11 vertex rows, 1 dimension row, radial $W_4$ identity, boundary $\\tfrac13$).\nKernel corollary: SP reduction ending in banana / $K_4$ / $W_4$ / prism / $K_{3,3}$ / $K_5\\!-\\!e$ / $K_5$ $\\Rightarrow$ every source coefficient with free current indices $\\in\\mathbb Q$ / $\\mathbb Q+\\mathbb Q\\zeta(3)$ / $\\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)$ ($q=n+2+m$).\nExamples: $I_3(K_5;1,1,2^8)=\\tfrac53(\\zeta(3)-\\zeta(5))$; $I_{10}(K_5;6^{10})=-\\tfrac{1417432087}{5602076992512000}-\\tfrac{3886573}{8645180544000}\\zeta(3)+\\tfrac{5}{6534528}\\zeta(5)$; $I_9(K_5;1,1,2,2,8^6)=\\tfrac{38077192419989129}{4160782080000}+\\tfrac{10074606113}{411600}\\zeta(3)-\\tfrac{3385210}{91}\\zeta(5)$.\nNormalization: $I_q(G;\\alpha)=\\int_{\\mathbb{RP}^{|E|-1}_{>0}}\\prod_e t_e^{\\alpha_e-1}U_G^{-q}\\,\\Omega$, $U_G=\\sum_T\\prod_{e\\notin T}t_e$; position picture $d=2q$, measure $d^{2q}x/\\pi^q$, $\\beta_e=q-\\alpha_e$; kernel pole $q=n+H+m$ ($T=0$), $q=n+H+m-\\tfrac12$ ($T=1$; e.g. $(H,T)=(1,1)$, $n=4$, bare: $U^{-9/2}$), $m$ = number of current insertions [cores/REPORT.md §0; half-integer-wheels, three-point-periods examples at $q=13/2$, $m=2$]",
+  "hypotheses": [
+   "integer q",
+   "strictly (absolutely) convergent positive-integer powers; finite current combinations already reduced to them",
+   "imported (E1) Chetyrkin-Tkachov IBP reduction of massless three-loop two-point integrals with integer indices and polynomial numerators",
+   "imported (E2) Baikov-Chetyrkin uniform master-depth bounds (arXiv:1004.1153 eq. (28)) and glue-and-cut identities; G-scheme even-zeta structure",
+   "imported (E3) Apery: zeta(3) irrational"
+  ],
+  "scope_proved": "every integer q>=1 for prism, K5-e, K33, K5 (inclusion), equality q>=3,3,4,4, conditional on E1-E3 [lit]; kernel corollary at H=2 (and n<=4 any H, four_dimensions.md §'four-loop cores'); k5-uniform: downward Gram identity at every integer q>=3 as one convergent integral (termwise expansion only under guard beta_e<=q-2, triangle sums <=2q-3); extra tower-input relation derived.",
+  "scope_checked": "complete K5 tables q=3..8 (1.07e7 exact rows, mode C level q from q-1 for q=4..8) and q=9 (136,940 orbits; 41,428 dimension equations, 5,178,500 terms); 66 level-ten orbits; prism/K33 relation tables q=3..9 (prism 223,549 orbits at q=9, K33 56,407), FORCER 1481/1481 prism q=6; 34 FORM/FORCER meromorphic controls + level-six integral (recorded, not replayable here); 76 meromorphic rows, 2,642 IBP leaf coefficients up to q=64; (X)+(DS) tower completeness only q<=8.",
+  "proof_location": "explore/circuit-general/k5-boundary/four_dimensions.md (all sections); explore/circuit-general/k5-boundary/uniform-certificate/README.md §1-§4; papers/I_circuits/sections/periods.tex subsection 'The prism, K33 and K5 at every pole order', Thm 'Three-constant span; imported' (periods:three-constant), Cor periods:three-constant-kernels; explore/circuit-general/k5-uniform/DERIVATION.md §2 (Gram), §3 (guard), §6 (extra input); explore/circuit-general/k5/REPORT.md §3-§6 (tower, checked)",
+  "arbitrary_size_proof": true,
+  "status": "[drv]+[lit]+[chk] (all-q step conditional on cited E1-E2; tower [chk] q<=9)",
+  "replay_cmd": "python3 explore/circuit-general/k5-boundary/uniform-certificate/verify.py; python3 explore/circuit-general/k5-uniform/verify.py; python3 explore/circuit-general/k5-boundary/verify_guarded.py; python3 explore/circuit-general/k5-boundary/verify_q9.py --enumerate; python3 explore/circuit-general/k5-boundary/odd_auxiliary.py; python3 explore/circuit-general/period-dispatch/test_k5_bridge.py; (cd explore/circuit-general/k5 && python3 test_q3.py && python3 check_ref.py); [FORM/FORCER: verify_four_dimensions.py, verify_ibp.py, uniform-certificate/verify.py --form --forcer]",
+  "replay_result": "uniform-certificate/verify.py (default) PASS: 'All six three-loop master jets derived; three glue-and-cut identities exact. / Arbitrary rational coefficients satisfy both Laurent zeta4/zeta3 identities. / Regular first deletion, integer termination bound and sharp K5 minor pass.' ; k5-uniform/verify.py PASS (controls) / stale hash guard (rc=1 only at 'certificate or bound input digest changed': source_sha256[notes/methods-paper/sections/periods.tex] stored a752315d..., current 727b2ff7..., commit 63be615; all 73 q=9 values, extra-input witness, 5 controls and 54,391-orbit scan reproduce exactly) ; verify_guarded PASS (q=9: 443 completed, 1849 scalar orbits) ; verify_q9 --enumerate PASS (368787 classes, 136940 orbits, 5178500 terms; fingerprint 0481d211...) ; odd_auxiliary PASS (kappa_3,5,7,9) ; test_k5_bridge 8 tests OK ; test_q3 all 15 level-3 classes agree ; check_ref 9/9 EQUAL ; verify_four_dimensions.py, verify_ibp.py, --form/--forcer: not replayed (dependency: FORM/FORCER absent). Recomputed here: minors 5/36, -67/38880, -1/3240.",
+  "runtime_s": {
+   "uniform-certificate/verify.py": 1.6,
+   "k5-uniform/verify.py": 2.6,
+   "verify_guarded.py": 8.3,
+   "verify_q9.py": 39.1,
+   "verify_q9.py --enumerate": 40.4,
+   "odd_auxiliary.py": 0.5,
+   "test_k5_bridge.py": 10.5,
+   "k5/test_q3.py": 9.4,
+   "k5/check_ref.py": 0.5
+  },
+  "gaps": [
+   "all-q step rests on cited E1 (Chetyrkin-Tkachov) and E2 (Baikov-Chetyrkin depth bounds eq. (28)); not formally verified; FORM/FORCER replays are finite",
+   "no Q-linear independence of 1, zeta(3), zeta(5) (zeta(5) irrationality unknown): dim P_q <= 3 only",
+   "half-integer q for K5 and K5-e (needed for T=1, n>=5,6 kernels) not addressed; divergent periods / subtraction schemes excluded",
+   "completeness of the (X)+(DS) tower at all q open (checked q=4..8; isolated odd classes kappa_q need separate moment evaluation)",
+   "guarded downward identity fails termwise on explicit convergent inputs (q=5, alpha=(2,2,3,4,2,3,3,4,3,4))",
+   "three-constant statement is core-specific: W5 contains zeta(7); Z5, K33+e, V7, V8 contain zeta(3)^2; six-loop 7-vertex skeletons with K5 minor reach weight 9",
+   "kernel corollary written for q=n+2+m (H=2); general-H statement only for n<=4 (four_dimensions.md)"
+  ],
+  "conflicts": [
+   {
+    "quantity": "status of all-q K5 three-constant span",
+    "loc_a": "PLAN.md 'Generic K5 (2026-11-23)' paragraph; explore/circuit-general/k5/REPORT.md §6 'All q: [open]'",
+    "value_a": "open",
+    "loc_b": "explore/circuit-general/k5-boundary/four_dimensions.md; uniform-certificate/README.md; PLAN.md line 3; SCORE.md C2 (2026-12-09)",
+    "value_b": "proved for every integer q (conditional on cited E1-E3)"
+   },
+   {
+    "quantity": "origin of the fourth tower-input relation",
+    "loc_a": "explore/circuit-general/k5/REPORT.md §3 ('[drv; origin open]'); PLAN.md 'Generic K5' ('origin of one input relation' open)",
+    "value_a": "open",
+    "loc_b": "explore/circuit-general/k5-uniform/README.md, DERIVATION.md §6",
+    "value_b": "derived: J_2=24J^(9)+20J^(14), J_2+6J^(9)=20J^(6)+20/3 J^(5)"
+   },
+   {
+    "quantity": "wording 'all-q closure open'",
+    "loc_a": "explore/circuit-general/k5-uniform/README.md, RUN.log ('All-q generic K5 numerical closure remains open')",
+    "value_a": "open (refers to tower iteration)",
+    "loc_b": "k5-boundary/README.md first paragraph ('unrestricted three-constant theorem')",
+    "value_b": "span proved; different quantity, same words"
+   },
+   {
+    "quantity": "meaning of 'K5-cored'",
+    "loc_a": "explore/circuit-general/graphical/REPORT.md §6 ('Six-loop K5-cored, q=3: 259 orbits ... up to weight 9: zeta7, zeta9, zeta3^2, zeta3 zeta5, zeta3^3')",
+    "value_a": "7-vertex 12-edge skeletons with K5 minor",
+    "loc_b": "papers/I_circuits/sections/periods.tex Cor periods:three-constant-kernels",
+    "value_b": "SP reduction ends in K5 => Q+Qzeta3+Qzeta5"
+   },
+   {
+    "quantity": "replay certificate binding",
+    "loc_a": "explore/circuit-general/k5-uniform/certificate.json source_sha256[notes/methods-paper/sections/periods.tex]",
+    "value_a": "a752315d1f76e0e9b8f89db46ab5ecfe54595ad804e65d1a3243f4077cf2f173",
+    "loc_b": "current notes/methods-paper/sections/periods.tex (HEAD 2987c5f)",
+    "value_b": "727b2ff7088ced1b66ede66240bb22e7376edd30899acdbba06c78e5b87c402d"
+   },
+   {
+    "quantity": "C2 audit status",
+    "loc_a": "SCORE.md C2 audit 2026-12-07",
+    "value_a": "'all-q step rests on citation; machine check needs FORM/Forcer (absent), q<=5; [drv] half credit'",
+    "loc_b": "SCORE.md C2 continuation 2026-12-09",
+    "value_b": "'original strictly convergent positive-integer gate is complete'"
+   }
+  ]
+ },
+ {
+  "id": "P5",
+  "topic": "Effective finite reduction (rational-pole closure) at rational powers on a fixed graph",
+  "statement_tex": "G\\ \\text{connected},\\ N=|E|>1,\\ \\text{loop number }h;\\ \\text{chart }t_N=1;\\ V=\\{v\\}\\ \\text{cotree indicators (last coord. deleted)},\\ P=\\mathrm{conv}\\,V\\subset\\mathbb R^{N-1};\\ U=\\sum_{v\\in V}t^v,\\ I(q,a)=\\int_{(0,\\infty)^{N-1}}t^aU^{-q}\\prod_i\\frac{dt_i}{t_i},\\ \\text{last power }hq-\\sum_ia_i;\\ q,a_i\\in\\mathbb Q_{>0}. (1)\\ \\text{abs. conv.}\\iff a\\in\\operatorname{int}(qP)\\ \\ (\\text{signed numerators: every surviving monomial}). (2)\\ I(q,a)=\\sum_{v\\in V}I(q+1,a+v). (3)\\ F_s=\\sum_v s^{w_v}t^v\\ (\\text{generic heights}):\\ \\sum_v L(v)s^{w_v}I_s(q,b+v)=L\\big(b/(q-1)\\big)I_s(q-1,b),\\ L\\ \\text{rational affine}. (4)\\ [\\text{Thm periods:effective}]\\ \\text{fixed residues of }(q,a)\\bmod1:\\ \\dim_{\\mathbb Q}\\mathrm{span}\\{I\\ \\text{conv.}\\}\\le(N-1)!\\,\\mathrm{vol}_{N-1}P\\ \\ (\\text{README: }\\le R=\\#\\{\\text{admissible low columns},0<q\\le N\\});\\ \\text{a terminating }\\mathbb Q\\text{-algorithm returns a stopping level }(\\le N+K,\\ K=\\max\\text{nonneg. integer root of }B(k)=\\sum_{i-j=h}d_{ij}k^{\\underline i})\\ \\text{and reduces every member to convergent periods of the same graph with undeformed }U\\ \\text{up to that level};\\ \\text{union over residues: any fixed common denominator}. (5)\\ f_k=\\sum_{\\ell=0}^{k}\\binom{-q}{\\ell}\\sum_{v_1..v_\\ell}[z^k]\\prod_{j}\\big((1+z)^{w_{v_j}}-1\\big)I(q+\\ell,a+v_1+..+v_\\ell). (6)\\ [\\text{Cor periods:first-level}]\\ G\\ \\text{from 2-cycle by series/parallel splits}:\\ \\text{each compatible residue class has span of dim }1,\\ \\text{first nonzero level = first stable level, found by binary search over}\\le N\\ \\text{levels}.",
+  "hypotheses": [
+   "one fixed connected graph (or finite union of fixed graphs)",
+   "positive rational pole q and powers with a fixed common denominator; fixed residues mod 1",
+   "absolute convergence; fixed Kirchhoff denominator U (no new moving denominators, no regulator logs, no unbounded denominators)",
+   "scalar Gamma/heat normalization kept outside the statement",
+   "T=1 application: Gaussian numerator rational polynomial at half-integer pole; each original holomorphic current = tree-flow average with denominator U, so finite current words shift pole and powers by integers"
+  ],
+  "scope_proved": "every fixed graph and every fixed common denominator: finite-dimensional span with explicit dimension bound (normalized cotree-polytope volume), computable sufficient stopping level, reduction to original-graph periods; covers half-integer poles with integer powers and mixed integer/half-integer powers (T=1 kernels, 5d CS two odd arms)",
+  "scope_checked": "3-cycle, q=1..9, powers = 1/3 mod 1: 165 reductions = prod Gamma(a_i)/Gamma(q); doubled-edge triangle (N=4), residues (q;a)=(1;1,1,1,1),(1/2;1,1,1,1),(1/2;1/2,1,1/2,1),(2/3;1/3,..): R=6,10,6,20, E+K=5,6,5,6, generators 9,19,9,38, 938 higher-level reductions, 14 Taylor coefficients per low entry; six-loop mixed two-arm cores (5d CS): K33 (graph 59) R=5,032,318, (N-1)!vol P=8,923; prism (286, 383) R=3,097,900 / 3,191,437, volume 6,418 / 6,418 (counts only)",
+  "proof_location": "explore/circuit-general/rational-pole-closure/README.md §1 (eqs 1-2), §2 (eq 3), §3 (full rank above N), §4 (eqs 4-5, stopping level E+K, dimension bound); notes/reviews/2026-12-13-rational-poles.md (normalized-volume refinement); papers/I_circuits/sections/effective.tex (input in periods.tex after §3.4) Thm periods:effective, eq periods:lower, Cor periods:first-level",
+  "arbitrary_size_proof": true,
+  "status": "[drv][chk]",
+  "replay_cmd": "cd REPO_COPY/explore/circuit-general/rational-pole-closure && OPENBLAS_NUM_THREADS=1 python3 -B checks.py | cmp - checks.json ; OPENBLAS_NUM_THREADS=1 python3 -B mixed.py | cmp - mixed.json",
+  "replay_result": "PASS: both outputs byte-identical to checks.json and mixed.json (box sums 8923, 6418, 6418 recomputed)",
+  "runtime_s": 4.2,
+  "gaps": [
+   "no stopping level or differential system computed for any physical core (K33/prism mixed residues: only R and volume counted)",
+   "dimension bound (8,923 for K33, 6,418 for prism) far above the integer-pole three-constant spans; no minimal basis, no named constants",
+   "the algorithm is intended for small examples; cost for 4-loop cores unknown",
+   "unbounded denominators, moving denominators, regulator logarithms excluded",
+   "identification of half-integer spans with pi-power rings only for wheels and three-terminal families (P3)"
+  ],
+  "conflicts": [
+   {
+    "quantity": "dimension bound per residue class",
+    "loc_a": "explore/circuit-general/rational-pole-closure/README.md §4 'Dimension bound'",
+    "value_a": "d <= R (number of admissible low columns at 0<q<=N; K33: 5,032,318)",
+    "loc_b": "papers/I_circuits/sections/effective.tex Thm periods:effective; notes/reviews/2026-12-13-rational-poles.md",
+    "value_b": "d <= (N-1)! vol_{N-1} P (K33: 8,923)",
+    "note": "b refines a; consistent"
+   },
+   {
+    "quantity": "sufficient stopping level",
+    "loc_a": "rational-pole-closure/README.md §4",
+    "value_a": "first allowed q >= E+K",
+    "loc_b": "papers/I_circuits/sections/effective.tex proof",
+    "value_b": "largest q+k over boxes (levels <= N) and exceptional indices",
+    "note": "different sufficient bounds; no contradiction"
+   },
+   {
+    "quantity": "Gamma normalization at rational powers",
+    "loc_a": "rational-pole-closure/README.md §5",
+    "value_a": "scalar gamma/heat normalization kept outside",
+    "loc_b": "explore/circuit-general/cores/REPORT.md §0",
+    "value_b": "p_q=I_q/prod Gamma(alpha_e)",
+    "note": "at half-integer alpha spans differ by pi^{k/2}"
+   }
+  ]
+ },
+ {
+  "id": "P6",
+  "topic": "First irrational loop order per (H,0) and (H,1); rationality of SP and Y-Delta-reducible kernels; twistor zeta(7) on graph 437",
+  "statement_tex": "(i) $T=0$, $\\Gamma$ SP, or class B (moves S, P, Y0 with $\\lambda_{\\rm centre}=0$): $g(\\xi)=D(t(\\xi))|\\det[t;\\partial_\\xi t]|=P(\\xi)\\in\\mathbb Q[\\xi,\\lambda]$ on $\\prod\\Delta$ $\\Rightarrow$ $K_\\Gamma(\\lambda;0)\\big[\\prod_e y_e^{m_e}\\big]\\in\\mathbb Q[\\lambda]$, every $z$-Taylor coefficient rational. Sourced star (Y1): $\\lambda_a^{\\rm red}=\\lambda_a+g_a\\lambda_v$, $g=(R_{wx},R_{ux},R_{uw})/P_\\Delta$, rational (non-polynomial) transfer; $K$ not rational in general ($R_1$ $K_4$ subdivisions: $\\mathbb Q+\\mathbb Q\\zeta(3)$). (ii) $T=1$, $\\kappa=0$: $n$ odd $\\Rightarrow K_\\Gamma\\equiv0$ (all $\\Gamma$, all current words); $n$ even, $\\Gamma$ SP: $K_\\Gamma(\\lambda;0)\\in\\pi^{n/2+2E}\\mathbb Q[\\lambda]$, $E=\\sum_{\\rm series\\ nodes}\\lfloor\\#\\{\\text{odd-loop children}\\}/2\\rfloor$; $E$ reduction-independent if the cycle matroid is connected; split cycle matroid $\\Rightarrow K\\equiv0$; $H=1$, $E>0$ $\\Rightarrow K\\equiv0$ (incl. displacement and polynomial insertions). (iii) $H\\ge2,T=1,n=4,E=1$ family: $K=\\frac{(-1)^{k+1}p\\pi}{(k!)^4(k+1)^3(k+2)}\\frac{\\Gamma(3/2)^2\\Gamma(k+3/2)}{\\Gamma(k+9/2)}\\Big(\\frac{\\Gamma(3/2)\\Gamma(k+3/2)}{2\\Gamma(k+3)}\\Big)^2$, $H=2+k$; $H=2$: $-p\\pi^4/26880$, $H=3$: $\\pi^4/3870720$, $H=4$: $-25\\pi^4/39239811072$ ($p=1$). (iv) dimension raising: $K_\\Gamma=(-1)^{n(H+T+1)}\\sum_{I\\ \\rm cotree}\\det(C_I)K_{\\Gamma_I}$; loop raising: $H!\\sum_{e\\ni v}B_{ev}\\varepsilon_e[s^{H-1}]K_{\\Gamma_e}(s)=\\det(\\lambda_v,P_1,\\ldots,P_{H-1})K_\\Gamma(\\lambda;0)$; insertion elimination: $m$-current periods at $n$ loops $\\subset$ $\\mathbb Q$-span of bare $(n+m)$-loop periods, same $H\\ge2$. (v) First irrational integral-source bare kernel ($T=0$): $H=1$: none; $H=2$: every $n\\ge4$; $H\\ge3$: every $n\\ge3$. With $\\ge1$ current insertion: $H=2$, $n=3$ already irrational ($-\\partial_{z^1_{01}}K=\\frac{17}{9450}-\\frac{\\zeta(3)}{700}$); $H=1$ or $n\\le2$: all moments rational. $H\\ge2,n\\ge4$: field of bare periods $\\supseteq\\mathbb Q(\\zeta(3),\\zeta(5))$; $H\\ge3,n=3$: field $=\\mathbb Q(\\zeta(3))$. (vi) First $\\pi^{n/2}$-irrational order ($T=1$, ratio $K/\\pi^{n/2}\\notin\\mathbb Q[\\lambda]$): $n=4$ for every $H\\ge1$ ($H=1$: non-SP prism $-\\frac{808}{63}\\pi^2+\\frac{2041}{1680}\\pi^4$; $H\\ge2$: (iii)); $n=2$: $\\pi\\mathbb Q[\\lambda]$ for all $H$. (vii) Twistor BF $(H,T,n)=(3,0,5)$, 555 graphs, every finite current word at balanced rational sources: SP $\\subset\\mathbb Q$; $K_4\\subset\\mathbb Q+\\mathbb Q\\zeta(3)$; $W_4\\subset\\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)$; $W_5\\subset\\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)+\\mathbb Q\\zeta(7)$. Graph 437 ($W_5$ core): $K_{437}=-\\frac{35207591492811229695197}{469314271641600000}-\\frac{264403706627479063}{1357969536000}\\zeta(3)+\\frac{35287401822265}{150885504}\\zeta(5)+\\frac{52698132517}{798336}\\zeta(7)\\in[\\frac{106274823}{10^9},\\frac{198047389}{10^9}]$.",
+  "hypotheses": [
+   "admissible graph: (D-1)|I|=D|V|-D-1, (D-1)|I_S|<=D|V_S|-D-1, D=H+T; project orientation/cycle matrix of code/htk/CONVENTIONS.md",
+   "zero displacement z=0 unless stated; zero topological source kappa=0 at T=1",
+   "rational (integral for existence statements) conserved vertex sources; finite polynomial current words",
+   "(i) T=0; class B = reducible to one edge by S, P, Y0 (degree-3 centre with zero source); 'Y-Delta reducible' in PLAN 3.2 YD column = LLC moves (a),(b) with no source condition",
+   "(ii) T=1, n even, Gamma series-parallel; E-independence needs connected cycle matroid",
+   "(v) statements are about individual geometric graph kernels, not Wick/colour-assembled physical sums",
+   "(vii) original sources, root, edge order and orientations of the five-loop twistor census"
+  ],
+  "scope_proved": "(ii) all n, all H, all SP graphs, all polynomial current insertions (ht-families/README.md §1-2; odd n via period-theorem-audit §1); E-independence all n for connected cycle matroid (positive_period.md); H=1,E>0 vanishing all n (odd_triangle.md); (iii) closed form for every k>=0 i.e. every H>=2 (h2_odd_triangle.md); (iv) dimension-raising, loop-raising and insertion-elimination identities for all n,H (dimension_raise.md, README.md); (v) existence of irrational bare kernels for all H>=2,n>=4 and H>=3,n>=3, by induction from finitely many exact base values + Apery; H=1 rational all n (|V|=2 bananas); upper bound Q+Qzeta(3) at n=3 for all H and all current words (nonSP/verify/k4_periods/README.md); (vii) upper inclusion for every finite current word on all 555 census graphs (marked-cycle reduction + wheel bound, twistor-wheel-periods/README.md); (i) SP at T=0: derivation valid for all SP graphs (CONVENTIONS.md §5: T=0 exponents 0, polynomial numerator) [drv]; class B: [drv] atlas/REPORT.md §1.4",
+  "scope_checked": "base values exact: K33 -789/640+59zeta(3)/80 (H=2,n=4), prism -43/20160+zeta(3)/560, K4 subdivision (39-32zeta(3))/67200 (H=3,n=3), H=2 n=3 non-SP bare polynomial [AD]/2304(-3[AB]^2+6[BC]^2-[BD]^2) and its derivative 17/9450-zeta(3)/700; SP T=1 identity on 25 decompositions per graph for (D,n)=(2,2),(2,4),(2,6),(3,2),(3,3),(4,2) (VERIFY.md c1-c3); odd-triangle decompositions of six-loop census graphs 6,13,16,25,29,30; H=1,T=1,n=4 non-SP prism and 10 product forests exact (cores/REPORT.md §3); class B symbolic densities (atlas test_polyreduce.log); graph 437 and three other historical twistor integrals (56,83,245) exact via certified interpolation (9 primes); all 555 twistor values (twistor-completion: zeta(7) nonzero on 61 W5 graphs)",
+  "proof_location": "explore/ht-families/README.md (§1 Extension to the boundary of a Schwinger sector; §2 Integrable Dirichlet expansion; 'Raising the loop order at fixed holomorphic dimension'; 'First irrational bare period'; 'Eliminating current insertions by adding loops'); explore/ht-families/positive_period.md; explore/ht-families/odd_triangle.md; explore/ht-families/h2_odd_triangle.md; explore/ht-families/dimension_raise.md; explore/circuit-general/period-theorem-audit/README.md §1; explore/nonSP/verify/k4_periods/README.md; code/htk/CONVENTIONS.md §5; explore/circuit-general/atlas/REPORT.md §1.4; explore/circuit-general/twistor-wheel-periods/README.md ('A finite sum of individually convergent integrals'; 'From the marked graph to wheel residues'; 'Complete evaluations and replay'); papers/I_circuits/sections/periods.tex Cor periods:three-constant-kernels (T=0 SP => Q at H=2)",
+  "arbitrary_size_proof": true,
+  "status": "[drv] (ii),(iii),(iv),(v) existence, (vii) upper inclusion; [chk] base values, graph 437 value, T=1 non-SP values; T=0 SP rationality: written proof at H=2 (Paper I Cor periods:three-constant-kernels, banana case, q=n+2+m), [drv] for H!=2 and class B",
+  "replay_cmd": "cd explore/ht-families/verify && for s in sector_regularity dimension_raise loop_raise h2_odd_triangle odd_triangle positive_period current_polygon odd_triangle_h2_edgecheck; do python3 -u $s.py; done; cd ../../..; python3 explore/circuit-general/twistor-wheel-periods/checks.py; python3 explore/circuit-general/twistor-wheel-periods/marked_core.py; (cd explore/circuit-general/twistor-wheel-periods && python3 historical.py 437); (cd explore/nonSP && python3 verify/three_loop_current.py)",
+  "replay_result": "PASS (12/12 commands rc=0; outputs reproduce -pi^4/26880, pi^4/3870720, -25pi^4/39239811072, pi^4/6 comparison period, loop-raise -222317/50400+3021zeta(3)/1400, 17/9450-zeta(3)/700, graph 437 channels incl. zeta(7) 52698132517/798336 and enclosure; marked-core counts SP 85, K4 159, W4 191, W5 120; historical.py 437 verifies the archived integer certificate, no --recompute)",
+  "runtime_s": 58.6,
+  "gaps": [
+   "T=0 SP rationality written only at H=2 (Paper I periods.tex Cor periods:three-constant-kernels, banana => Q); general H (q=n+H+m) and class B (Y0) only [drv] (CONVENTIONS.md §5, atlas §1.4)",
+   "sourced Y-Delta (Y1) gives rational, non-polynomial current maps; no rationality statement; counterexamples R1 K4 subdivisions (Q+Qzeta(3)) and the five-loop product forest (1187-816zeta(3))/435456000",
+   "T=1 star moves: polynomiality of Y0 open (atlas §4); T=1 product forests give Qpi^2+Qpi^4, no single-power theorem for non-SP T=1",
+   "first pi^{n/2}-irrational order at T=1 for n>=6, H>=2 not stated (loop-raising identity written only for T=0; dimension raising at T=1 would transport the H=1,n=6 K3,4 example but this is not written)",
+   "existence results rest on finitely many [chk] base computations (K33, prism, K4 subdivision, H=2 n=3 derivative) and Apery",
+   "field statements Q(zeta3,zeta5) subset at n>=4 rest on four-loop field witnesses [chk] (prism_forcer README)",
+   "statements concern geometric kernels; physical Wick/colour sums can cancel irrational parts (omega_3 zeta(3) cancellation; universal quartic product rational)",
+   "twistor upper inclusion is proved only for graphs whose marked deletion is a tree or unicyclic (true for the five-loop census; general argument stated for loopless biconnected graphs with this property)",
+   "graph 437 replay checks the stored certificate; full --recompute (C++17, long) not replayed"
+  ],
+  "conflicts": [
+   {
+    "quantity": "two-loop theta kernel at T=1 (sign)",
+    "loc_a": "PLAN.md §10 row (H,1)",
+    "value_a": "D_theta/2 * prod_P Gamma(H+3/2-n_P)/(n_P-1)! / Gamma(H+3/2) (no sign factor)",
+    "loc_b": "explore/ht-families/VERIFY.md §2 a5; code/htk/CONVENTIONS.md theta formula",
+    "value_b": "s*D_theta/2*..., s=(-1)^{ceil(H/2)+(H+1)(q+1)}; K=-F for theta(1,2,2) at H=1 and theta(1,4,4) at H=3"
+   },
+   {
+    "quantity": "status of SP T=1 pi-power theorem and E-independence",
+    "loc_a": "explore/ht-families/VERIFY.md §1 c2, c3",
+    "value_a": "c2 confirmed (conditional), face-integrability hypothesis not proved; E plan-independence observed, not proved",
+    "loc_b": "explore/ht-families/README.md §1-2; explore/ht-families/positive_period.md",
+    "value_b": "hypothesis removed (sector regularity); E independence proved for connected cycle matroid"
+   },
+   {
+    "quantity": "first irrational loop order at (2,0)",
+    "loc_a": "subject/PROBLEMS.md A5 (P_{H,T}(n) defined with current words m)",
+    "value_a": "n=4 (K33 -789/640+59zeta3/80)",
+    "loc_b": "explore/nonSP/README.md 'The three-loop graph on C^2'; explore/ht-families/README.md 'Eliminating current insertions'",
+    "value_b": "with one insertion n=3: 17/9450-zeta(3)/700; n=4 only for bare kernels"
+   },
+   {
+    "quantity": "five-loop twistor census coverage",
+    "loc_a": "PLAN.md line 5 (checkpoint)",
+    "value_a": "256/555 evaluated; 183 W4 and 116 W5 remain",
+    "loc_b": "explore/circuit-general/twistor-completion/README.md 'Historical coverage'",
+    "value_b": "555 of 555 (zeta(7) nonzero on 61 W5 graphs)"
+   }
+  ]
+ },
+ {
+  "id": "P7",
+  "topic": "Graphical functions in d=2q, single-valued polylogarithms, MZV weight <=11; classical 4d periods as level q=2",
+  "statement_tex": "Dictionary: $I_q(G;\\alpha)=\\int_{\\mathbb{RP}^{N-1}_{>0}}\\frac{\\prod_et_e^{\\alpha_e-1}}{U_G^q}\\Omega_G=\\frac{\\prod_e\\Gamma(q-\\alpha_e)}{\\Gamma(q)}A_G$, $A_G=\\int\\prod_{v\\ne h_0,h_1}\\frac{d^{2q}x_v}{\\pi^q}\\prod_e|x_e|^{-2\\beta_e}$, $x_{h_0}=0$, $|x_{h_1}|=1$, $\\beta_e=q-\\alpha_e$, $\\lambda=q-1$, $d=2q$. Edge append: $M_\\lambda f_{G_1}=-\\frac1{\\Gamma(\\lambda)}f_G$, $M_\\lambda=\\partial\\bar\\partial-\\lambda T$, $T=w^{-1}(\\partial-\\bar\\partial)$, $w=z-\\bar z$; pole-free form $f=\\sum_{k=0}^{\\lambda-1}T^k(w^{-1}\\Phi_k)$, $\\Phi_k$ single-valued in letters $\\{0,1\\}$; $X_k=M_1^{-1}[(\\lambda-k)X_{k-1}-A_k/\\Gamma(\\lambda)]$, $M_1^{-1}(w^{-1}\\Psi)=w^{-1}(\\partial\\bar\\partial)^{-1}_{\\rm sv}\\Psi$. Period: $\\int\\frac{d^dz}{\\pi^{d/2}}f=(-1)^\\lambda\\frac{\\lambda!}{(2\\lambda)!}\\int_{\\mathbb C}w^{2\\lambda}f\\frac{d^2z}{\\pi}$, $\\int_{\\mathbb C}\\Phi\\frac{d^2z}{\\pi}=c_\\infty-c_0-c_1$. Completion: $\\beta_{v\\infty}=2q-\\sum_{e\\ni v}\\beta_e$, $A_{\\hat G-c}=A_G$. MZV reduction (double shuffle + Hoffman) to basis $\\zeta_2,\\zeta_3,\\zeta_5,\\zeta_7,\\zeta_9,\\zeta_{11},\\zeta(5,3),\\zeta(7,3),\\zeta(5,3,3)$, weights $\\le11$. $K_5$: sequential plan $\\iff\\exists v:\\sum_{e\\ni v}\\alpha_e=2q$. Six-loop $K_5$-cored, $q=3$: values $\\in\\mathrm{span}_{\\mathbb Q}\\{1,\\zeta_3,\\zeta_5,\\zeta_7,\\zeta_9,\\zeta_3^2,\\zeta_3\\zeta_5,\\zeta_3^3\\}$, weight-9 part $\\in\\mathbb Q(1063\\zeta_9+72\\zeta_3^3)=\\mathbb Q\\,9P_{6,2}$. Level $q=2$: $I_2(G;\\mathbf1)$ = Feynman period of a primitive log-divergent graph in $D=4$, $|E|=2h_G$; $I_2(W_n;\\mathbf1)=\\binom{2n-2}{n-1}\\zeta(2n-3)$, $I_2(Z_n;\\mathbf1)=\\frac{4(2n-2)!}{n!(n-1)!}\\big(1-\\frac{1-(-1)^n}{2^{2n-3}}\\big)\\zeta(2n-3)$, $I_2(Z_5;\\mathbf1)=\\frac{441}8\\zeta(7)$, $I_2(K_{3,3}+e;\\mathbf1)=36\\zeta(3)^2$; $\\mathcal P_2(W_n)=\\mathbb Q\\zeta(2n-3)\\subseteq\\mathcal P_q(W_n)$ $(q\\ge2)$ via $I_q(G;\\alpha)=\\sum_T I_{q+1}(G;\\alpha+\\mathbf1_{E\\setminus T})$; controls $\\sum_TI_3(W_5;\\mathbf1+\\mathbf1_{E\\setminus T})=70\\zeta(7)$, $\\sum_TI_3(Z_5;\\mathbf1+\\mathbf1_{E\\setminus T})=\\frac{441}8\\zeta(7)$.",
+  "hypotheses": [
+   "integer q>=2, integer edge weights alpha_e (beta_e=q-alpha_e may be <=0: numerator edges), absolutely convergent I_q",
+   "graphical route: G (or completion minus a vertex) admits a sequential plan: (hat G - c) - {h0,h1} a path, path edges 1<=beta<=lambda; convergence -M_inf>1 before each append, -M_inf>lambda+1 and M_s+lambda+1>0 at the end",
+   "q=2 classical identification: alpha=1 (forced by convergence at q=2), |E|=2h_G",
+   "half-integer q (T=1) not covered"
+  ],
+  "scope_proved": "dictionary I_q = prod Gamma(q-alpha_e)/Gamma(q) A_G (derivation, all G,q); dimension-shift/nesting identity (Paper I periods:dimension-shift, all G,q); P_2(W_n)=Qzeta(2n-3) subset P_q(W_n) for all n>=3, q>=2 (Paper I §3.9 via residue formula); classical W_n, Z_n values [lit] (Broadhurst 1985; Brown-Schnetz zigzag theorem)",
+  "scope_checked": "graphical-function values: W3..W6, Z5 at q=2; K4 q=3,4,5; W4 q=3,4; W5 q=3,4; prism q=3 (+samples q=6,7); Z5 q=3 (74/74), q=4 (16), q=7 (1 orbit, 2 plans); V7_0, V7_2, V8_1, V8_3, K33+e, K5-e, K4+K4 tables at q=3,4; 259 six-loop K5-cored orbits at q=3 (2 plans each); K5 q=7,8 reference values; K5 reach criterion on all convergent orbits q=3..6; 0 mismatches vs independent tables; MZV reduction w<=11 vs 40-digit numerics; dimension-shift controls (W_n, 3<=n<=7 at q=3; n<=5 at q=4)",
+  "proof_location": "explore/circuit-general/graphical/REPORT.md §0 (dictionary), §2.1-2.4 (append equation, pole-free representation, kernel) [drv], §3 (periods, completion), §7 (K5 reach); papers/I_circuits/sections/periods.tex §'Classical four-dimensional periods as the level q=2' (eq. periods:classical-values, periods:classical-level), eq. periods:dimension-shift (§'Finite span and stabilization'), Conjecture periods:weight-bound",
+  "arbitrary_size_proof": false,
+  "status": "[drv] graphical-function method; [chk] all graphical values; [lit] classical W_n, Z_n periods; [drv]+proof in Paper I for P_2(W_n) subset P_q(W_n)",
+  "replay_cmd": "(cd explore/circuit-general/graphical && python3 check_basic.py); python3 notes/methods-paper/checks/classical_wheels.py",
+  "replay_result": "PASS (check_basic: W3..W6, Z5 at q=2 = 6z3, 20z5, 70z7, 252z9, 441/8 z7, d=6 star (2,2,2) identity; classical_wheels: 'ALL CHECKS PASSED', incl. W4/W5 q=4 cotree-pair sums, P(Z5)=441/8 z7, P(Z6)=168 z9, 50-digit W5 q=3 orbit check)",
+  "runtime_s": 13.5,
+  "gaps": [
+   "no termination/coverage theorem for the graphical-function route; non-sequential cores (K33, K33+e, cube V8_3, Moebius V8_4, most six-loop skeletons) only partially reached",
+   "generic K5 (no vertex with sum alpha = 2q) needs a two-variable function (BS non-constructible K6-bar); not implemented",
+   "products of graphical functions and relabelings 1<->z leave V_d (need GSVH letter zbar)",
+   "half-integer q (T=1 levels) not implemented",
+   "SV machinery run with SV_WMAX<=10; x_1' at weight 11 stopped (>90 s); MZV basis independence conjectural (only affects uniqueness of coefficients, not spans)",
+   "weight bound min(2h_G-3, 2|V_G|-5) and odd-zeta-products observation are conjectures (Paper I Conjecture periods:weight-bound)",
+   "q=2 is not a holomorphic kernel level at T=0 (q=n+H+m>=3, cores/REPORT.md §0); classical periods enter only through the nesting P_2 subset P_q",
+   "non-MZV periods expected from 8-loop cores (Brown-Schnetz phi^4 counterexample) [drv conditional on lit]"
+  ],
+  "conflicts": [
+   {
+    "quantity": "P(Z5)=441/8 zeta(7): pole level",
+    "loc_a": "PLAN.md §10 'Graphical functions in d=2q' ('and Z5 at q=7, P(Z5)=441/8 zeta7')",
+    "value_a": "attached to q=7",
+    "loc_b": "explore/circuit-general/graphical/REPORT.md §4, §6; papers/I_circuits/sections/periods.tex eq. periods:classical-values",
+    "value_b": "441/8 zeta(7) = I_2(Z5;1) at q=2; at q=7: I_7(Z5;4,3,3,4,3,4,3,3,4,4)=109885461859/1385683200-687732763/997920 zeta3-11385931/18480 zeta5+550599/400 zeta7"
+   },
+   {
+    "quantity": "scalar period normalization",
+    "loc_a": "papers/I_circuits/sections/periods.tex eq. periods:scalar; graphical/REPORT.md §0",
+    "value_a": "I_q(G;alpha) (no division by prod Gamma(alpha_e)) = prod Gamma(q-alpha_e)/Gamma(q) * A_G",
+    "loc_b": "explore/circuit-general/cores/REPORT.md §0",
+    "value_b": "p_q = I_q/prod_e Gamma(alpha_e); coincide with I_q and A_G only at alpha=1 (q=2)"
+   },
+   {
+    "quantity": "MZV/SV weight reach",
+    "loc_a": "PLAN.md §10 'Graphical functions' ('MZV w<=11')",
+    "value_a": "weight <= 11",
+    "loc_b": "explore/circuit-general/graphical/REPORT.md §8, §10",
+    "value_b": "MZV algebra to w<=11, single-valued x_1' at weight 11 stopped; SV_WMAX<=10 used"
+   }
+  ]
+ },
+ {
+  "id": "P8",
+  "topic": "Global value-ring statement for kernels at each (H,T,n): evidence table, strongest proved statement, weakest open statement",
+  "statement_tex": "\\Gamma\\ \\text{admissible},\\ (D-1)|I|=D|V|-D-1,\\ D=H+T;\\ \\text{word } w\\ (m\\ \\text{currents});\\ \\lambda\\in\\mathbb Q;\\ z=0;\\ \\kappa=0;\\ \\mathcal R_{H,T,n}:=\\operatorname{span}_{\\mathbb Q}\\{[\\lambda^\\mu]K_\\Gamma[w]\\}.\n(G1)\\ T\\ge2,\\ n\\ge1:\\ \\mathcal R=0;\\quad T=1,\\ n\\ \\text{odd}:\\ \\mathcal R=0.\n(G2)\\ \\forall\\Gamma:\\ \\dim_{\\mathbb Q}\\operatorname{span}_w\\{K_\\Gamma[w]\\}<\\infty;\\ T=0:\\ \\subseteq\\mathcal P_\\infty(\\Gamma)\\subseteq\\mathrm{Per}(\\mathrm{mot}_\\Gamma);\\ T=1:\\ \\le(N-1)!\\,\\mathrm{vol}\\,P.\n(G3)\\ T=0:\\ \\mathcal R_{1,0,n}=\\mathcal R_{H,0,1}=\\mathcal R_{H,0,2}=\\mathbb Q;\\ \\mathcal R_{H,0,3}=\\mathbb Q+\\mathbb Q\\zeta(3)\\ (H\\ge2);\\ \\mathcal R_{H,0,4}\\subseteq\\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)\\ [E1\\text{–}E3],\\ =\\ (H=2,3);\\ H\\ge2,\\ n\\ge4:\\ \\mathbb Q(\\mathcal R_{H,0,n})\\supseteq\\mathbb Q(\\zeta(3),\\zeta(5)).\n(G4)\\ T=1:\\ \\mathcal R_{H,1,2}=\\pi\\mathbb Q;\\ \\mathcal R_{H,1,4}\\subseteq\\mathbb Q\\pi^2+\\mathbb Q\\pi^4;\\ \\text{SP}:\\ K\\in\\pi^{n/2+2E}\\mathbb Q[\\lambda].\n(G5)\\ T=0,\\ \\text{SP reduction of }\\Gamma\\text{ ends in}\\ C:\\ K\\in\\mathbb Q\\ (C=\\text{banana}),\\ V_k\\ (C=W_k),\\ \\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)\\ (C\\in\\{\\text{prism},K_{3,3},K_5\\!-\\!e,K_5\\}),\\ V_k=\\mathbb Q+\\textstyle\\sum_{j=2}^{k-1}\\mathbb Q\\zeta(2j-1).\n\\text{Weakest open:}\\ (O1)\\ \\mathcal R_{H,0,5}\\subseteq\\langle1,\\zeta(3),\\zeta(5),\\zeta(7),\\zeta(3)^2\\rangle\\ (H\\ge2);\\ \\text{core form: }\\mathcal P_q(G)\\subseteq\\langle1,\\zeta(3),\\zeta(5),\\zeta(7),\\zeta(3)^2\\rangle\\ \\forall q,\\ G\\in\\{Z_5,K_{3,3}\\!+\\!e,V_7^{(0,2,3)},V_8^{(1..4)}\\}.\n(O2)\\ \\mathcal R_{H,1,6}\\subseteq\\pi^3(\\mathbb Q+\\mathbb Q\\pi^2)\\ (H\\ge1).\n\\text{Candidate (open):}\\ \\mathcal R_{H,1,n}\\subseteq\\pi^{n/2}\\mathbb Q[\\pi^2];\\ \\mathcal R_{H,0,n}\\subseteq\\text{MZV}_{\\le2n-3}\\ (n\\le7).",
+  "hypotheses": [
+   "admissible graph, (D-1)|I|=D|V|-D-1, (D-1)|I_S|<=D|V_S|-D-1",
+   "rational (integral for lower bounds) balanced sources",
+   "finite current word, z=0 Taylor coefficients",
+   "T=1: kappa=0, local bulk kernel",
+   "pole map q=n+H+m (T=0), q=n+H+m-1/2 (T=1)",
+   "geometric kernels (no Wick/colour sums) unless marked physical",
+   "E1-E3 (Chetyrkin-Tkachov IBP, Baikov-Chetyrkin depth bounds, Apery) for n=4 and prism/K33/K5-e/K5 cores",
+   "BEK motive, Brown Lemma 6.12 for Per(mot_G) inclusion"
+  ],
+  "scope_proved": "G1 all H,n; G2 every fixed graph (integer pole; fixed denominator at T=1); G3 n<=4 all H (n=4 upper bound conditional on E1-E3), lower bound field Q(zeta3,zeta5) for H>=2,n>=4 from checked base values; G4 all H (n=4 assembled from per-core theorems, not one written theorem); G5 at H=2 written (Paper I Cor), W_k cores via full_ward/Paper I, other H same proof with q=n+H+m",
+  "scope_checked": "(2,0,5) 70 graphs; (3,0,5) 555 twistor graphs (values); (2,0,6) three K5 subdivisions; (3,0,6) one K5 subdivision; (1,1,6) subdivided K3,4; core tables Z5, K33+e (q<=5), V7, V8 (q<=4); six-loop K5-cored q=3 (259 orbits); bananas T=1 N<=7",
+  "proof_location": "P1-P7 entries; explore/circuit-general/period-theorem-audit/README.md §1; explore/circuit-general/k5-boundary/four_dimensions.md#the-four-loop-cores-and-sharpness; papers/I_circuits/sections/periods.tex Cor periods:three-constant-kernels, Thm periods:ws-span, Thm periods:three-constant, Thm periods:finite-span; explore/ht-families/README.md; explore/circuit-general/three-point-periods/README.md; explore/circuit-general/rational-pole-closure/README.md",
+  "arbitrary_size_proof": true,
+  "status": "[drv]+[lit]+[chk] (G1-G5); O1, O2, candidate: open",
+  "replay_cmd": "aggregate of the P1-P7 replays (see those entries)",
+  "replay_result": "all P1-P7 replays PASS; two hash-guard failures recorded as PASS (controls) / stale hash guard (period-theorem-audit, k5-uniform); FORM/FORCER-dependent verifiers not replayed (dependency)",
+  "runtime_s": null,
+  "gaps": [
+   "T=0, n>=5, H>=2: no upper bound beyond finite dimension per graph; cores Z5, K33+e, V7^(0,2,3), V8^(1..4) only tabulated (q<=5, q<=4)",
+   "T=1, n>=6, H>=2: nothing stated; H=1 only subdivided K3,4",
+   "G4 at n=4 is assembled from per-core statements (W4, prism, K33, K4 with half-integer edge, SP); no single written theorem",
+   "SP rationality at T=0 written only at H=2 (Paper I Cor); class B (Y0) only [drv]",
+   "independence of 1, zeta(3), zeta(5), zeta(7), ...: not proved (only zeta(3) irrational used); all equalities are spans, dimensions only bounded above",
+   "kernel-level sharpness (whether every element of a core span is attained by kernels at given (H,T,n)) shown only where zeta(5) / pi^4 witnesses were computed",
+   "geometric kernels vs physical sums: physical assemblies can be strictly smaller (omega_3 zeta(3) cancels; universal quartic product rational)",
+   "non-MZV periods expected from 8-loop phi^4-type cores (conjecture, cores/REPORT §3)"
+  ],
+  "conflicts": [
+   {
+    "quantity": "period normalization",
+    "loc_a": "papers/I_circuits/sections/periods.tex eq periods:scalar; explore/circuit-general/graphical/REPORT.md §0",
+    "value_a": "I_q, no division by prod Gamma(alpha_e)",
+    "loc_b": "explore/circuit-general/cores/REPORT.md §0",
+    "value_b": "p_q=I_q/prod_e Gamma(alpha_e); differs by pi^{k/2} at half-integer alpha"
+   },
+   {
+    "quantity": "status of T>=2 and T=1-odd vanishing",
+    "loc_a": "explore/circuit-general/period-theorem-audit/README.md §1; explore/taxonomy/one-loop/REPORT.md §5.2-5.3",
+    "value_a": "proved, all n, all H",
+    "loc_b": "PLAN.md §10 (H,T>=2) row; explore/taxonomy/TAXONOMY.md S3, S4",
+    "value_b": "chk D<=4, n<=3 / chk n<=8; T=1 general H open"
+   },
+   {
+    "quantity": "first irrational order at (2,0)",
+    "loc_a": "subject/PROBLEMS.md A5 (P_{H,T}(n) defined with current words)",
+    "value_a": "n=4",
+    "loc_b": "explore/nonSP/README.md; explore/ht-families/README.md",
+    "value_b": "n=3 with insertions (17/9450-zeta(3)/700); n=4 bare only"
+   },
+   {
+    "quantity": "wheel threshold",
+    "loc_a": "explore/circuit-general/core-period-closure/README.md; PLAN.md l.145; README.md",
+    "value_a": "q>=max(3,n-1) (sufficient)",
+    "loc_b": "papers/I_circuits/sections/periods.tex Thm periods:ws-span",
+    "value_b": "q>=3 (sharp); notes/lecture-monograph/sec6_schwinger_periods_k5.tex l.304 calls max(3,n-1) sharp (false for n>=5)"
+   },
+   {
+    "quantity": "K5 all-q span status",
+    "loc_a": "PLAN.md 'Generic K5'; explore/circuit-general/k5/REPORT.md §6",
+    "value_a": "open",
+    "loc_b": "explore/circuit-general/k5-boundary/four_dimensions.md; uniform-certificate/README.md; SCORE.md C2",
+    "value_b": "proved (conditional on E1-E3)"
+   },
+   {
+    "quantity": "K33 at half-integer q; uniformity in q; T=1 monomial convergence",
+    "loc_a": "explore/circuit-general/cores/REPORT.md §1.5, §5",
+    "value_a": "not built / open / monomials can diverge",
+    "loc_b": "explore/circuit-general/topological-completion/README.md; three-point-periods/README.md; half-integer-wheels/README.md",
+    "value_b": "tables + proof / proved / all original monomials converge"
+   },
+   {
+    "quantity": "twistor five-loop coverage",
+    "loc_a": "PLAN.md l.5",
+    "value_a": "256/555 evaluated",
+    "loc_b": "explore/circuit-general/twistor-completion/README.md; twistor-wheel-periods/README.md",
+    "value_b": "555/555"
+   },
+   {
+    "quantity": "MZV weight bound for all cores",
+    "loc_a": "papers/I_circuits/sections/periods.tex Conj periods:weight-bound",
+    "value_a": "every element of P_inf(G), any G: Q-combination of MZVs of weight <= min(2h_G-3, 2|V_G|-5)",
+    "loc_b": "explore/circuit-general/cores/REPORT.md §3; PLAN.md §10 (H,0) row",
+    "value_b": "non-MZV expected first for 8-loop cores (phi^4 periods with modular c_2, arXiv:1006.4064; P_2(G) subset P_inf(G))"
+   },
+   {
+    "quantity": "'K5-cored'",
+    "loc_a": "explore/circuit-general/graphical/REPORT.md §6",
+    "value_a": "7-vertex skeletons with K5 minor, weight <=9",
+    "loc_b": "papers/I_circuits/sections/periods.tex Cor periods:three-constant-kernels",
+    "value_b": "SP reduction ends in K5: Q+Qzeta3+Qzeta5"
+   }
+  ],
+  "table": [
+   {
+    "H": "any",
+    "T": ">=2",
+    "n": ">=1",
+    "graph_or_family": "all graphs, all current words (also real Fourier momenta)",
+    "value_ring": "\\{0\\}",
+    "sharp": "yes",
+    "proved_or_checked": "proved, all n",
+    "source": "explore/circuit-general/period-theorem-audit/README.md §1–2"
+   },
+   {
+    "H": "any",
+    "T": "1",
+    "n": "odd",
+    "graph_or_family": "all graphs, all words, $\\kappa=0$",
+    "value_ring": "\\{0\\}",
+    "sharp": "yes",
+    "proved_or_checked": "proved, all n",
+    "source": "explore/circuit-general/period-theorem-audit/README.md §1"
+   },
+   {
+    "H": "0",
+    "T": "1",
+    "n": "even",
+    "graph_or_family": "bananas, $N=n+1$",
+    "value_ring": "\\pi^{n/2}\\mathbb Q",
+    "sharp": "yes",
+    "proved_or_checked": "checked $N\\le7$",
+    "source": "explore/circuit-general/topological/REPORT.md §5"
+   },
+   {
+    "H": ">=1",
+    "T": "1",
+    "n": "2",
+    "graph_or_family": "thetas",
+    "value_ring": "\\pi\\mathbb Q[\\lambda]",
+    "sharp": "yes",
+    "proved_or_checked": "proved",
+    "source": "explore/ht-families/README.md §1–2"
+   },
+   {
+    "H": ">=1",
+    "T": "1",
+    "n": "even",
+    "graph_or_family": "SP, any word",
+    "value_ring": "\\pi^{n/2+2E}\\mathbb Q[\\lambda]",
+    "sharp": "yes",
+    "proved_or_checked": "proved",
+    "source": "explore/ht-families/README.md §1–2; positive_period.md"
+   },
+   {
+    "H": "1",
+    "T": "1",
+    "n": "even",
+    "graph_or_family": "SP, $E>0$",
+    "value_ring": "\\{0\\}",
+    "sharp": "yes",
+    "proved_or_checked": "proved",
+    "source": "explore/ht-families/odd_triangle.md"
+   },
+   {
+    "H": "1",
+    "T": "1",
+    "n": "even",
+    "graph_or_family": "fans",
+    "value_ring": "\\pi^{n/2}\\mathbb Q,\\ C_n=\\tfrac{(4\\pi)^{n/2}}{(n+1)(n!)^2}",
+    "sharp": "yes",
+    "proved_or_checked": "drv; checked $n\\le6$",
+    "source": "explore/fans-ht/VERIFY.md"
+   },
+   {
+    "H": ">=2",
+    "T": "1",
+    "n": "4",
+    "graph_or_family": "SP, $E=1$ odd triangle",
+    "value_ring": "\\pi^4\\mathbb Q\\ (H=2:\\ -p\\pi^4/26880)",
+    "sharp": "yes",
+    "proved_or_checked": "proved, all $H\\ge2$",
+    "source": "explore/ht-families/h2_odd_triangle.md"
+   },
+   {
+    "H": "any",
+    "T": "1",
+    "n": "4",
+    "graph_or_family": "all kernels, any word",
+    "value_ring": "\\mathbb Q\\pi^2+\\mathbb Q\\pi^4",
+    "sharp": "yes ($\\pi^4$ attained)",
+    "proved_or_checked": "proved (assembled from per-core theorems; not one written theorem)",
+    "source": "explore/circuit-general/three-point-periods/README.md#sharpness-and-original-currents; explore/circuit-general/half-integer-wheels/README.md"
+   },
+   {
+    "H": "1",
+    "T": "1",
+    "n": "4",
+    "graph_or_family": "prism, product forests, tadpole$(5,0)=\\tfrac{\\pi^2}{630}\\lambda^4$",
+    "value_ring": "\\mathbb Q\\pi^2+\\mathbb Q\\pi^4",
+    "sharp": "yes",
+    "proved_or_checked": "checked",
+    "source": "explore/circuit-general/cores/REPORT.md §3; explore/circuit-general/topological-completion/README.md"
+   },
+   {
+    "H": "2",
+    "T": "1",
+    "n": "2",
+    "graph_or_family": "5d CS thetas $K_{133}=-\\tfrac{\\pi}{20}$, $K_{223}=\\tfrac{\\pi}{30}$ ($\\times[p_1p_2][p_3p_4]$)",
+    "value_ring": "\\pi\\mathbb Q",
+    "sharp": "yes",
+    "proved_or_checked": "checked",
+    "source": "PLAN.md §4 T6a"
+   },
+   {
+    "H": "2",
+    "T": "1",
+    "n": "4",
+    "graph_or_family": "5d MSYM cone(3,4), 15 SP",
+    "value_ring": "\\pi^2\\mathbb Q",
+    "sharp": "yes",
+    "proved_or_checked": "checked",
+    "source": "explore/circuit-general/atlas/REPORT.md §5"
+   },
+   {
+    "H": "2",
+    "T": "1",
+    "n": "4",
+    "graph_or_family": "5d CS, 50 bare kernels",
+    "value_ring": "\\mathbb Q\\pi^2+\\mathbb Q\\pi^4",
+    "sharp": "yes",
+    "proved_or_checked": "checked",
+    "source": "deepen/o3/higher_orders/four_loop_reduction/README.md"
+   },
+   {
+    "H": "5",
+    "T": "1",
+    "n": "2",
+    "graph_or_family": "11d, five theta shapes",
+    "value_ring": "\\pi\\mathbb Q\\ (\\textstyle\\sum=1008\\pi)",
+    "sharp": "yes",
+    "proved_or_checked": "checked",
+    "source": "explore/sugra-11d-qme/collaboration/current_complex/README.md"
+   },
+   {
+    "H": "1",
+    "T": "1",
+    "n": "6",
+    "graph_or_family": "subdivided $K_{3,4}$",
+    "value_ring": "\\mathbb Q\\pi^3+\\mathbb Q\\pi^5",
+    "sharp": "yes",
+    "proved_or_checked": "checked",
+    "source": "explore/circuit-general/subdivided-bipartite/README.md"
+   },
+   {
+    "H": "2",
+    "T": "1",
+    "n": "6",
+    "graph_or_family": "5d CS cores $K_{3,3}$ (59), prism (286, 383)",
+    "value_ring": "\\dim\\le8923,\\ \\le6418\\ \\text{per residue class}",
+    "sharp": "no (bound)",
+    "proved_or_checked": "bound proved; counts checked",
+    "source": "explore/circuit-general/rational-pole-closure/README.md §Mixed six-loop inputs"
+   },
+   {
+    "H": ">=2",
+    "T": "1",
+    "n": ">=6",
+    "graph_or_family": "general",
+    "value_ring": "not stated",
+    "sharp": "—",
+    "proved_or_checked": "open",
+    "source": "—"
+   },
+   {
+    "H": "any",
+    "T": "1",
+    "n": "even $k$",
+    "graph_or_family": "core $W_k$, $q\\in\\tfrac12+\\mathbb Z$, $q\\ge\\tfrac52$",
+    "value_ring": "\\pi^{k/2}(\\mathbb Q+\\mathbb Q\\pi^2+\\dots+\\mathbb Q\\pi^{k-2})",
+    "sharp": "equality proved $q\\ge k-\\tfrac12$; checked at $q=\\tfrac52$, $k\\le14$",
+    "proved_or_checked": "proved",
+    "source": "explore/circuit-general/half-integer-wheels/README.md; papers/I_circuits/sections/periods.tex Thm periods:ws-half"
+   },
+   {
+    "H": "any",
+    "T": "1",
+    "n": "4",
+    "graph_or_family": "cores prism, $K_{3,3}$",
+    "value_ring": "\\mathbb Q\\pi^2+\\mathbb Q\\pi^4",
+    "sharp": "equality $q\\ge\\tfrac72$ (1-dim at $q=\\tfrac52$, checked)",
+    "proved_or_checked": "proved",
+    "source": "explore/circuit-general/three-point-periods/README.md"
+   },
+   {
+    "H": "any",
+    "T": "1",
+    "n": "$2m+t-2$",
+    "graph_or_family": "three-terminal $K_{3,m}$-type cores",
+    "value_ring": "\\pi^{n/2}(\\mathbb Q+\\mathbb Q\\pi^2)",
+    "sharp": "unknown",
+    "proved_or_checked": "inclusion proved; $K_{3,4},K_{3,5}$ checked",
+    "source": "explore/circuit-general/three-point-periods/README.md#higher-loops-with-three-terminals"
+   },
+   {
+    "H": "any",
+    "T": "1",
+    "n": "any",
+    "graph_or_family": "any fixed core, fixed pole denominator",
+    "value_ring": "\\dim_{\\mathbb Q}\\le(N-1)!\\,\\mathrm{vol}\\,P\\ \\text{per residue class}",
+    "sharp": "n/a",
+    "proved_or_checked": "proved",
+    "source": "explore/circuit-general/rational-pole-closure/README.md §§1–4; papers/I_circuits/sections/periods.tex (effective.tex) Thm periods:effective"
+   },
+   {
+    "H": "any",
+    "T": "0",
+    "n": "any",
+    "graph_or_family": "any fixed core, integer $q$",
+    "value_ring": "\\mathcal P_q\\subseteq\\mathcal P_{q+1}\\subseteq\\mathcal P_\\infty\\subseteq\\mathrm{Per}(\\mathrm{mot}_G),\\ \\dim<\\infty",
+    "sharp": "n/a ($q_*$ existential)",
+    "proved_or_checked": "proved [lit BEK, Brown]",
+    "source": "explore/circuit-general/core-period-stabilization/DERIVATION.md §§2–6; papers/I_circuits/sections/periods.tex Thm periods:finite-span"
+   },
+   {
+    "H": "1",
+    "T": "0",
+    "n": "all",
+    "graph_or_family": "bananas, all words",
+    "value_ring": "\\mathbb Q",
+    "sharp": "yes",
+    "proved_or_checked": "proved",
+    "source": "explore/ht-families/README.md#first-irrational-bare-period"
+   },
+   {
+    "H": ">=1",
+    "T": "0",
+    "n": "1, 2",
+    "graph_or_family": "all graphs (polygons, thetas)",
+    "value_ring": "\\mathbb Q[\\lambda]",
+    "sharp": "yes",
+    "proved_or_checked": "proved",
+    "source": "explore/ht-families/README.md; code/htk/CONVENTIONS.md §5"
+   },
+   {
+    "H": ">=1",
+    "T": "0",
+    "n": "any",
+    "graph_or_family": "SP, any word",
+    "value_ring": "\\mathbb Q[\\lambda]",
+    "sharp": "yes",
+    "proved_or_checked": "proved $H=2$ (Paper I Cor); drv other $H$",
+    "source": "papers/I_circuits/sections/periods.tex Cor periods:three-constant-kernels; code/htk/CONVENTIONS.md §5"
+   },
+   {
+    "H": ">=2",
+    "T": "0",
+    "n": "any",
+    "graph_or_family": "class B (S, P, Y0)",
+    "value_ring": "\\mathbb Q[\\lambda]",
+    "sharp": "yes",
+    "proved_or_checked": "drv; checked (symbolic densities)",
+    "source": "explore/circuit-general/atlas/REPORT.md §1.4"
+   },
+   {
+    "H": ">=2",
+    "T": "0",
+    "n": "any",
+    "graph_or_family": "class $R_k$ (sourced star Y1)",
+    "value_ring": "\\not\\subseteq\\mathbb Q\\ (R_1\\ K_4:\\ \\mathbb Q+\\mathbb Q\\zeta(3))",
+    "sharp": "n/a",
+    "proved_or_checked": "checked",
+    "source": "explore/circuit-general/atlas/REPORT.md §1.4, §5"
+   },
+   {
+    "H": "2",
+    "T": "0",
+    "n": "3",
+    "graph_or_family": "bare (2 SP + 1 $K_4$ subdivision)",
+    "value_ring": "\\mathbb Q",
+    "sharp": "yes",
+    "proved_or_checked": "checked (exact)",
+    "source": "explore/nonSP/README.md#the-three-loop-graph-on-c2"
+   },
+   {
+    "H": "2",
+    "T": "0",
+    "n": "3",
+    "graph_or_family": "$\\ge1$ current insertion",
+    "value_ring": "\\mathbb Q+\\mathbb Q\\zeta(3)\\ (\\tfrac{17}{9450}-\\tfrac{\\zeta(3)}{700})",
+    "sharp": "yes",
+    "proved_or_checked": "upper proved; $\\zeta(3)$ checked",
+    "source": "explore/nonSP/verify/k4_periods/README.md"
+   },
+   {
+    "H": ">=3",
+    "T": "0",
+    "n": "3",
+    "graph_or_family": "all words",
+    "value_ring": "\\mathbb Q+\\mathbb Q\\zeta(3)",
+    "sharp": "yes",
+    "proved_or_checked": "proved (base $\\tfrac{39-32\\zeta(3)}{67200}$ checked)",
+    "source": "explore/nonSP/verify/k4_periods/README.md; explore/ht-families/dimension_raise.md"
+   },
+   {
+    "H": "3",
+    "T": "0",
+    "n": "3",
+    "graph_or_family": "twistor BF $Q_3$, 23 graphs",
+    "value_ring": "\\mathbb Q\\ (11),\\ \\mathbb Q+\\mathbb Q\\zeta(3)\\ (12)",
+    "sharp": "yes",
+    "proved_or_checked": "checked",
+    "source": "explore/circuit-general/assembly/REPORT.md"
+   },
+   {
+    "H": "4",
+    "T": "0",
+    "n": "3",
+    "graph_or_family": "8d $Q_3$ cone(4,3), 12 SP",
+    "value_ring": "\\mathbb Q",
+    "sharp": "yes (family)",
+    "proved_or_checked": "checked",
+    "source": "explore/circuit-general/atlas/REPORT.md §5"
+   },
+   {
+    "H": "5",
+    "T": "0",
+    "n": "3",
+    "graph_or_family": "bulk3(5,3) 83, cone(5,3) 28; BCOV genus 3",
+    "value_ring": "\\mathbb Q\\ (59),\\ \\mathbb Q+\\mathbb Q\\zeta(3)\\ (52)",
+    "sharp": "yes",
+    "proved_or_checked": "checked",
+    "source": "explore/circuit-general/assembly/REPORT.md; explore/iib-bcov/README.md"
+   },
+   {
+    "H": "any",
+    "T": "0",
+    "n": "<=4",
+    "graph_or_family": "all kernels, all words (cores $K_4,W_4$, prism, $K_{3,3}$)",
+    "value_ring": "\\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)",
+    "sharp": "yes at $H=2,3$",
+    "proved_or_checked": "proved [lit E1–E3]",
+    "source": "explore/circuit-general/k5-boundary/four_dimensions.md#the-four-loop-cores-and-sharpness"
+   },
+   {
+    "H": "2",
+    "T": "0",
+    "n": "4",
+    "graph_or_family": "13 graphs",
+    "value_ring": "\\mathbb Q(\\zeta(3),\\zeta(5))",
+    "sharp": "yes",
+    "proved_or_checked": "checked (Ward reconstruction)",
+    "source": "explore/nonSP/README.md"
+   },
+   {
+    "H": "3",
+    "T": "0",
+    "n": "4",
+    "graph_or_family": "hCS/KS 50, twistor $Q_4$ 110",
+    "value_ring": "\\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)",
+    "sharp": "yes",
+    "proved_or_checked": "checked",
+    "source": "explore/circuit-general/assembly/REPORT.md"
+   },
+   {
+    "H": "5",
+    "T": "0",
+    "n": "4",
+    "graph_or_family": "BCOV genus 4",
+    "value_ring": "\\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)",
+    "sharp": "unknown",
+    "proved_or_checked": "checked",
+    "source": "explore/circuit-general/atlas/REPORT.md; explore/iib-bcov/README.md"
+   },
+   {
+    "H": ">=2",
+    "T": "0",
+    "n": ">=4",
+    "graph_or_family": "bare, integral sources",
+    "value_ring": "\\text{field}\\supseteq\\mathbb Q(\\zeta(3),\\zeta(5))",
+    "sharp": "lower bound",
+    "proved_or_checked": "proved (identities + Apéry; base values checked)",
+    "source": "explore/ht-families/README.md#first-irrational-bare-period"
+   },
+   {
+    "H": "2",
+    "T": "0",
+    "n": "5",
+    "graph_or_family": "70 graphs",
+    "value_ring": "\\langle1,\\zeta(3),\\zeta(5),\\zeta(7),\\zeta(3)^2\\rangle",
+    "sharp": "yes ($\\zeta(7)$, $\\zeta(3)^2$ attained)",
+    "proved_or_checked": "checked",
+    "source": "explore/circuit-general/fiveloop/REPORT.md §4.1"
+   },
+   {
+    "H": "2",
+    "T": "0",
+    "n": "5",
+    "graph_or_family": "$W_5$, subdivided spoke",
+    "value_ring": "\\ni\\zeta(7)\\ (\\text{coeff.}\\ -\\tfrac{1257}5)",
+    "sharp": "—",
+    "proved_or_checked": "checked",
+    "source": "explore/nonSP/verify/full_ward/README.md#an-exact-five-loop-holomorphic-kernel"
+   },
+   {
+    "H": "2",
+    "T": "0",
+    "n": "5",
+    "graph_or_family": "physical quartic product forest",
+    "value_ring": "\\tfrac{1187-816\\zeta(3)}{435456000}",
+    "sharp": "—",
+    "proved_or_checked": "checked",
+    "source": "explore/circuit-general/forest-finite-target/README.md"
+   },
+   {
+    "H": "3",
+    "T": "0",
+    "n": "5",
+    "graph_or_family": "twistor BF, 555 graphs, all words",
+    "value_ring": "\\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)+\\mathbb Q\\zeta(7)",
+    "sharp": "yes ($\\zeta(7)$ on 61)",
+    "proved_or_checked": "inclusion proved; values checked",
+    "source": "explore/circuit-general/twistor-wheel-periods/README.md"
+   },
+   {
+    "H": "2",
+    "T": "0",
+    "n": "6",
+    "graph_or_family": "three $K_5$ subdivisions",
+    "value_ring": "\\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)",
+    "sharp": "unknown",
+    "proved_or_checked": "checked",
+    "source": "explore/circuit-general/series-fibres/CORE_RESULTS.md"
+   },
+   {
+    "H": "3",
+    "T": "0",
+    "n": "6",
+    "graph_or_family": "19-edge $K_5$ subdivision",
+    "value_ring": "\\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)",
+    "sharp": "yes",
+    "proved_or_checked": "checked",
+    "source": "explore/circuit-general/six-loop-three-dimensions/README.md"
+   },
+   {
+    "H": ">=2",
+    "T": "0",
+    "n": ">=5",
+    "graph_or_family": "general",
+    "value_ring": "\\text{upper bound: none beyond }\\dim<\\infty\\text{ per graph}",
+    "sharp": "—",
+    "proved_or_checked": "open",
+    "source": "—"
+   },
+   {
+    "H": "any",
+    "T": "0",
+    "n": ">=8",
+    "graph_or_family": "$\\phi^4$-type cores",
+    "value_ring": "non-MZV expected",
+    "sharp": "unknown",
+    "proved_or_checked": "open (conjecture)",
+    "source": "explore/circuit-general/cores/REPORT.md §3"
+   },
+   {
+    "H": "any",
+    "T": "0",
+    "n": ">=k",
+    "graph_or_family": "core $W_k$, $k\\ge3$",
+    "value_ring": "\\mathbb Q+\\sum_{j=2}^{k-1}\\mathbb Q\\zeta(2j-1)\\ (q\\ge3);\\ \\mathbb Q\\zeta(2k-3)\\ (q=2)",
+    "sharp": "yes, $q_*=3$",
+    "proved_or_checked": "proved",
+    "source": "papers/I_circuits/sections/periods.tex Thm periods:ws-span"
+   },
+   {
+    "H": "any",
+    "T": "0",
+    "n": ">=4",
+    "graph_or_family": "cores prism, $K_5\\!-\\!e$ ($n\\ge5$)",
+    "value_ring": "\\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)",
+    "sharp": "yes, $q_*=3$",
+    "proved_or_checked": "proved [lit E1–E3]",
+    "source": "papers/I_circuits/sections/periods.tex Thm periods:three-constant"
+   },
+   {
+    "H": "any",
+    "T": "0",
+    "n": ">=4",
+    "graph_or_family": "cores $K_{3,3}$, $K_5$ ($n\\ge6$)",
+    "value_ring": "\\mathbb Q+\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5);\\ \\mathcal P_3=\\mathbb Q\\zeta(3)+\\mathbb Q\\zeta(5)",
+    "sharp": "yes, $q_*=4$",
+    "proved_or_checked": "proved [lit E1–E3]",
+    "source": "papers/I_circuits/sections/periods.tex Thm periods:three-constant"
+   },
+   {
+    "H": "any",
+    "T": "0",
+    "n": ">=5",
+    "graph_or_family": "2-sums $K_4\\oplus_2K_4$, $V_7^{(1)}$, $V_8^{(0)}$",
+    "value_ring": "\\langle1,\\zeta(3),\\zeta(3)^2\\rangle",
+    "sharp": "yes",
+    "proved_or_checked": "proved",
+    "source": "papers/I_circuits/sections/periods.tex Table periods:tower-table"
+   },
+   {
+    "H": "any",
+    "T": "0",
+    "n": ">=5",
+    "graph_or_family": "$Z_5$",
+    "value_ring": "\\langle1,\\zeta(3),\\zeta(5),\\zeta(3)^2,\\zeta(7)\\rangle",
+    "sharp": "unknown",
+    "proved_or_checked": "checked $q\\le5$",
+    "source": "papers/I_circuits/sections/periods.tex Table periods:tower-table"
+   },
+   {
+    "H": "any",
+    "T": "0",
+    "n": ">=5",
+    "graph_or_family": "$K_{3,3}\\!+\\!e$",
+    "value_ring": "\\langle1,\\zeta(3),\\zeta(5),\\zeta(3)^2\\rangle",
+    "sharp": "unknown",
+    "proved_or_checked": "checked $q\\le5$",
+    "source": "papers/I_circuits/sections/periods.tex Table periods:tower-table"
+   },
+   {
+    "H": "any",
+    "T": "0",
+    "n": ">=5",
+    "graph_or_family": "$V_7^{(0,2,3)}$, $V_8^{(1..4)}$",
+    "value_ring": "\\langle1,\\zeta(3),\\zeta(5),\\zeta(3)^2,\\zeta(7)\\rangle",
+    "sharp": "unknown",
+    "proved_or_checked": "checked $q\\le4$",
+    "source": "papers/I_circuits/sections/periods.tex Table periods:tower-table"
+   },
+   {
+    "H": "any",
+    "T": "0",
+    "n": ">=6",
+    "graph_or_family": "six-loop $K_5$-cored 7-vertex skeletons, $q=3$",
+    "value_ring": "\\langle1,\\zeta(3),\\zeta(5),\\zeta(7),\\zeta(9),\\zeta(3)^2,\\zeta(3)\\zeta(5),\\zeta(3)^3\\rangle",
+    "sharp": "no (partial)",
+    "proved_or_checked": "checked (259 orbits)",
+    "source": "explore/circuit-general/graphical/REPORT.md §6"
+   },
+   {
+    "H": "3",
+    "T": "0",
+    "n": "3",
+    "graph_or_family": "hCS $\\mathbb C^3$, $\\omega_3=-\\tfrac{3}{64\\pi^9}\\Delta^3T_3$",
+    "value_ring": "T_3\\in\\mathbb Q\\ (\\zeta(3)\\ \\text{cancels})",
+    "sharp": "n/a",
+    "proved_or_checked": "checked",
+    "source": "explore/physics/anomalies/REPORT.md"
+   },
+   {
+    "H": "3",
+    "T": "0",
+    "n": "4",
+    "graph_or_family": "hCS $\\mathbb C^3$, $\\omega_4$",
+    "value_ring": "\\{0\\}",
+    "sharp": "n/a",
+    "proved_or_checked": "checked (50 graphs)",
+    "source": "explore/physics/anomalies/REPORT.md"
+   },
+   {
+    "H": "2",
+    "T": "0",
+    "n": "all",
+    "graph_or_family": "universal quartic product (fixed input family)",
+    "value_ring": "\\mathbb Q",
+    "sharp": "n/a",
+    "proved_or_checked": "proved for the family",
+    "source": "explore/circuit-general/universal-quartic-product/README.md"
+   },
+   {
+    "H": "—",
+    "T": "—",
+    "n": "$q=2$",
+    "graph_or_family": "$W_n$; $Z_n$; $K_{3,3}\\!+\\!e$, $K_4\\oplus_2K_4$",
+    "value_ring": "\\mathbb Q\\zeta(2n-3);\\ \\mathbb Q\\zeta(2n-3);\\ 36\\zeta(3)^2",
+    "sharp": "yes",
+    "proved_or_checked": "lit ($W_n$, $Z_n$) + checked",
+    "source": "papers/I_circuits/sections/periods.tex §3.9; explore/circuit-general/missing-core-scalar-20261209/README.md"
+   }
+  ]
+ },
+ {
+  "id": "B1",
+  "topic": "Origin formula, quantum supercharge Q=sum hbar^n Q_n, star product, QME, Leibniz; analogues in other (H,T)",
+  "statement_tex": "e^{-I/\\hbar}(Q_{\\rm BV}+\\hbar\\Delta_\\varepsilon)(\\mathcal Oe^{I/\\hbar})=(I,\\mathcal O)_\\varepsilon+\\tfrac1{2\\hbar}(I,I)_\\varepsilon\\mathcal O;\\ \\mathbf Q=\\sum_{n\\ge0}\\hbar^nQ_n,\\ Q_n\\mathcal O=\\tfrac1{(n+1)!}\\{\\mathcal I^{n+1},\\mathcal O\\};\\ \\sum_{k\\ge2}\\tfrac{\\hbar^{k-2}}{k!}\\{\\mathcal I^k\\}=\\sum_n\\tfrac{\\hbar^n}{n+2}Q_n\\mathcal I=0\\Rightarrow\\mathbf Q^2=0;\\ Q_1\\mathcal I=\\tfrac{ig^3}{128\\pi^2}\\mathrm{Tr}_R(t_A\\{t_B,t_C\\})c^A\\partial c^B\\partial c^C;\\ A\\star B=\\sum_n\\tfrac{\\hbar^n}{n!}\\{\\mathcal I^n,A,B\\}^{\\gamma,0};\\ \\mathbf Q(A\\star B)=(\\mathbf QA)\\star B+(-1)^{|A|}A\\star\\mathbf QB;\\ \\text{analogues: }(3,0)\\ Q_n=\\tfrac{\\mathrm i}{(8\\pi^3)^n}\\sum_{R_n}\\tfrac{\\sigma_\\Gamma}{|\\mathrm{Aut}|}\\widehat Q_\\Gamma,\\ Q^{\\rm heat}_n=-Q_n;\\ (4,0)\\ Q_n=\\sum\\tfrac{(-1)^{n(n-1)/2}}{|\\mathrm{Aut}|}\\widehat Q^{(8)}_\\Gamma;\\ (1,1)\\ N_{2r}=(\\hbar^2/16\\pi^2)^r;\\ (2,1)\\ G_\\Gamma=(-1)^{n(n-1)/2}(8\\pi^{5/2})^{-n}K_{\\rm htk};\\ (0,1)\\ f\\star g=m\\circ e^{\\hbar\\eta/2}(f\\otimes g)",
+  "hypotheses": [
+   "(2,0): twisted 4d N=1 on C^2, heat kernel [K_t]=-e^{-|x|^2/2t}/(32pi^2 t^2), P=int (dbar^* x 1)K_t dt",
+   "Wbar gauge invariant (any degree)",
+   "Tr_R(t_A{t_B,t_C})=0",
+   "quadratic L_infty identities of heat brackets imported [Wang Thm 7; operatope 3.2; GKW 4.19]"
+  ],
+  "scope_proved": "(2,0) 4d N=1: QME, Q^2=0, Leibniz, ring at all n (conditional on imported quadratic identities); (3,0),(4,0) normalization all n; (1,1) N_{2r}=N_2^r all r; (2,1) multiplier for tight graphs",
+  "scope_checked": "LLC N=4 ratios a2a0/a1^2=-1/24, b1/a1=-1; kappa_n=1/2 4d N=1 n<=3, N=2 n<=4; (2,1) multiplier n=2,4,6; (0,1) Moyal I*_N=2^{-N} N<=6; no star/Leibniz outside (2,0),(0,1)",
+  "proof_location": "sources/LLC_main.tex sec 3.6 (eq-C-two-cuts, Def b-00151), sec 6.1 (Lemma b-00452, Thm b-00465, Thm Leibniz eq-2-52/eq-chain), sec 6.3 (Thm b-00513); papers/II_supercharges/sec2_setup.tex (eq:K, eq:5d-edge, eq:6d-norm), sec9_higher.tex (Lemma 6d-n0), sec9e_eight_sign.tex, sec3_signs.tex; explore/circuit-general/topological/REPORT.md sec 5",
+  "arbitrary_size_proof": true,
+  "status": "[drv] on [lit] (Wang 2401.08113 Thms 5-7, Prop 9; operatope; GKW); numerical cross-checks [chk]",
+  "replay_cmd": "cd explore/taxonomy/qn-holomorphic && python3 n4_llc_check.py",
+  "replay_result": "PASS: a2a0/a1^2=-1/24, b1/a1=-1 (=LLC)",
+  "runtime_s": 1.0,
+  "gaps": [
+   "quadratic L_infty identities imported, T=0 only; no in-repo proof",
+   "star/Leibniz derived only on C^2; (0,1) Moyal checked N<=6; none at (3,0),(4,0),(1,1),(2,1)",
+   "no uniform c_{H,T}(n); normalization derived per (H,T)",
+   "Thm b-00465 uses 4d antifield count"
+  ],
+  "conflicts": [
+   {
+    "quantity": "heat-time / Schwinger current normalization",
+    "loc_a": "sources/LLC_main.tex eq-C-heat-spatial; PLAN.md sec2 P4",
+    "value_a": "e^{-|x|^2/(2t)}/(32pi^2 t^2), y_e=(xbar_e0-xbar_e1)/(2t_e)",
+    "loc_b": "papers/II_supercharges/sec2_setup.tex eq:5d-edge; sec9_higher.tex eq:6d-schwinger",
+    "value_b": "e^{-(tau^2+|z|^2)/4t}, y_e=(zbar_e0-zbar_e1)/(4t_e); ybar^cl=4t y"
+   },
+   {
+    "quantity": "sign Q_n vs heat bracket",
+    "loc_a": "sources/LLC_main.tex eq-1-1",
+    "value_a": "Q_n=+1/(n+1)! {I^{n+1},.}",
+    "loc_b": "papers/II_supercharges/sec9_higher.tex Lemma 6d-n0",
+    "value_b": "Q^heat_n=1/(2n+1)!{I^{2n+1},.}=-Q_n"
+   },
+   {
+    "quantity": "6d loop factor",
+    "loc_a": "Desktop/6d-holomorphic-twist-note/sec5_graphs.tex eq-B-norm",
+    "value_a": "(-1/(8pi^3))^n I_Gamma",
+    "loc_b": "papers/II_supercharges/sec2_setup.tex eq:6d-norm; explore/six-d-Q3/README.md l.24",
+    "value_b": "i/(8pi^3)^n (corrects (-1)^n)"
+   },
+   {
+    "quantity": "fan kernel sign",
+    "loc_a": "sources/LLC_main.tex eq-sum-Qnzero",
+    "value_a": "1/[(n!)^3(n+1)]",
+    "loc_b": "explore/taxonomy/qn-holomorphic/REPORT.md sec1-3",
+    "value_b": "(-1)^{n(n-1)/2}/((n!)^3(n+1)), I_Gamma=(-1)^{n(n+1)/2}K_Gamma"
+   },
+   {
+    "quantity": "GKW eq.(109) prefactor",
+    "loc_a": "GKW HTML v1 eq.(109)",
+    "value_a": "-pi^2/4",
+    "loc_b": "papers/II_supercharges/sec2_setup.tex Rem gkw109",
+    "value_b": "+1/(8pi)"
+   },
+   {
+    "quantity": "LLC version",
+    "loc_a": "PLAN.md header [LLC]",
+    "value_a": "20261118-140936",
+    "loc_b": "sources/LLC_VERSION.json",
+    "value_b": "20261120-231110"
+   }
+  ]
+ },
+ {
+  "id": "B2",
+  "topic": "Nilpotency Q^2=0: theories, orders, proof type",
+  "statement_tex": "\\sum_{a+b=n}Q_aQ_b\\mathcal O=0;\\ (3,0)\\ \\mathbb C^{3|2}:\\ \\forall\\mathfrak g\\ \\text{metric},\\forall\\mathcal O,\\forall n,\\ Q_n=\\tfrac{\\mathrm i}{(8\\pi^3)^n}\\sum_{R_n}\\tfrac{\\sigma_\\Gamma}{|\\mathrm{Aut}(\\Gamma,r)|}\\widehat Q_\\Gamma;\\ (4,0)\\ \\mathbb C^{4|1}:\\ Q_n=\\sum_{R^{(8)}_n}\\tfrac{(-1)^{n(n-1)/2}}{|\\mathrm{Aut}|}\\widehat Q^{(8)}_\\Gamma;\\ (2,0)\\ \\mathrm{Tr}_R(t\\{t,t\\})=0\\Rightarrow\\mathbf Q^2=0;\\ (2,1)\\ \\mathfrak g=\\oplus\\mathfrak{sl}_{N_i}\\Leftrightarrow\\text{QME all orders};\\ T\\ge2:\\ Q_{n\\ge1}=0;\\ T=1:\\ Q_{2k+1}=0",
+  "hypotheses": [
+   "finite-dim complex Lie algebra with nondegenerate invariant form (3,0),(4,0)",
+   "Wang Thm 7 quadratic identity (d=3 resp. eq.(4.8)) and Wang Prop 9 imported",
+   "(2,0): anomaly cancellation Tr_R(t{t,t})=0, Wbar gauge-invariant",
+   "(2,1): CostelloBV Prop 12.0.3, Lemmas 12.0.4, 14.4.2; WW Props 3.18-3.23 imported"
+  ],
+  "scope_proved": "all n: (3,0) C^{3|2}; (4,0) C^{4|1}; (2,0) 4d N=1 anomaly-free (LLC); QME 5d sl_N CS and 5d N=2 BF twist; T>=2 Q=Q_0; T=1 Q_odd=0 (all conditional on imported analytic inputs)",
+  "scope_checked": "6d(1,1) n<=5 (order 4 mod p rank 15/15); 8d n<=3 (order 2 corrected rank 3/3, order 3 rank 12/12); 4d N=1 n<=3, N=2 n<=4, N=4 n<=3; 3d N=2,4,8 through hbar^4; 5d N=1,2, 7d hbar^2; 2d hbar^2; 6d(1,0) n<=2; 10d fails at n=1,3; hCS C^3 hbar^3",
+  "proof_location": "papers/II_supercharges/sec9_higher.tex Thm 6d-all (Lemmas 6d-subgraph..6d-quadratic); sec9e_eight_sign.tex Thm 8d-all; sources/LLC_main.tex sec 6.1 Lemma b-00452, Thm b-00465; sec7_five_allorders.tex Thm all-orders; sec4_five_setting.tex Prop twist-BF; explore/taxonomy/one-loop/REPORT.md sec 5.2-5.3",
+  "arbitrary_size_proof": true,
+  "status": "[drv] (3,0),(4,0) with lemma checks n<=6 resp n<=4; [drv]+[lit] LLC, 5d; finite rows [chk]",
+  "replay_cmd": "see B2.md (e): verify_enum_rooted.py 6; verify_marked.py 20261208 6 3; 8d all-orders-sign/verify.py; run_nilp.py 3 so5 ...; run_nilp.py 4 so5 ... --prime 2147483629; exact_rank3.py; test_nilp.py 3d_su2N8 3 1; check_h1_vs_3dN2.py; verify_lie_classification.py",
+  "replay_result": "verify_enum_rooted.py 6 PASS (classes 1,2,5,15,49,180; log equal) 20.3 s; verify_marked.py 20261208 6 3 PASS (4467 marks n<=6) 47.5 s; 8d all-orders-sign/verify.py PASS ('certificate replay: equal') 5.2 s; run_nilp.py 3 so5 ... 3 13 PASS (residual [0,0,0], rank 3/3) 5.2 s; run_nilp.py 4 so5 b^5 ... 2 23 --prime 2147483629 PASS: sum kappa kappa E (must vanish mod P): [0, 0]; kappa_4 system: 2 equations, rank 2, augmented rank 2 (unknowns 15) 501.6 s; exact_rank3.py PASS: unique solution [-1/2, 1/2, -1, 1/8, -1/2], det mod 101 = 6, rank 5/5; log equal to stored exact_rank3.log (timing lines aside) 99.8 s; qn-ht test_nilp.py 3d_su2N8 3 1 PASS (0 of 10088 failures) 30.9 s; qn-ht check_h1_vs_3dN2.py PASS (0 mismatches, log equal) 74.8 s; notes/5d-cs-all-orders/verify_lie_classification.py PASS 5.2 s",
+  "runtime_s": 790.5,
+  "gaps": [
+   "quadratic identity imported (Wang Thm 7, T=0); no graph-level quadratic identity at T=1",
+   "Qhat_0=R_0/2 rederived on c component only (g,b via Ward fits)",
+   "Wang Prop 9 dictionary cited, not re-proved",
+   "no all-order statement with bulk matter loops (6d(1,0), 4d N=2 beyond LLC, 3d, 5d N=1, 7d)",
+   "3d N=8 control 'weight of one shape doubled: failures {}' insensitive",
+   "10d bare theory not nilpotent; coupled open-closed square open"
+  ],
+  "conflicts": [
+   {
+    "quantity": "8d all-order status",
+    "loc_a": "README.md; explore/taxonomy/8d-order-three/all-orders-sign/REPORT.md",
+    "value_a": "[drv] ('retains its derived status')",
+    "loc_b": "papers/II_supercharges/sec9e_eight_sign.tex",
+    "value_b": "Theorem 8d-all"
+   },
+   {
+    "quantity": "order-3 kappa on C^{3|2}",
+    "loc_a": "papers/II_supercharges/sec9_higher.tex eq:6d-kappa3",
+    "value_a": "(-1/2,1/2,-1,1/8,-1/2), |Aut|=2,2,1,8,2",
+    "loc_b": "explore/physics/6d-nilpotency/REPORT.md sec4",
+    "value_b": "(1/2,-1/8,1,-1/2,-1/2) (other graph order/representatives)"
+   },
+   {
+    "quantity": "kappa signs at (3,0)",
+    "loc_a": "explore/taxonomy/qn-holomorphic/REPORT.md sec3",
+    "value_a": "Q_3=c^3 sum Qhat/|Aut| (unsigned native)",
+    "loc_b": "papers/II_supercharges/sec9_higher.tex eq:6d-wick",
+    "value_b": "kappa=sigma_Gamma/|Aut|, sigma=+-1"
+   },
+   {
+    "quantity": "T=1 odd vanishing status",
+    "loc_a": "explore/taxonomy/TAXONOMY.md S4",
+    "value_a": "chk (3,1),(4,1),(5,1); general H open",
+    "loc_b": "explore/taxonomy/one-loop/REPORT.md sec5.3; PLAN.md sec10",
+    "value_b": "[drv] all H; chk n<=5"
+   },
+   {
+    "quantity": "T>=2 check range",
+    "loc_a": "explore/taxonomy/TAXONOMY.md S3",
+    "value_a": "chk D<=4, n<=3",
+    "loc_b": "explore/taxonomy/one-loop/REPORT.md sec5.2; PLAN.md sec10",
+    "value_b": "chk generic M n<=8"
+   }
+  ]
+ },
+ {
+  "id": "B3a",
+  "topic": "one-loop obstruction O_1 of all 14 T=0 (holomorphic) SYM twists",
+  "statement_tex": "K_{(H+1)\\text{-gon}}(\\lambda;0)=c_H\\Delta,\\ c_H=\\tfrac{(-1)^H}{H!},\\ \\Delta=\\det(\\lambda_0,\\dots,\\lambda_{H-1});\\quad \\omega_1:=[\\theta_0\\cdots\\theta_H]\\,O_1[\\textstyle\\sum_j\\theta_jx_je^{p_j\\cdot z}]=(-1)^HN^{(H)}\\Delta\\,\\mathcal S_H(x),\\quad \\mathcal S_H=\\sum_{\\rm pairs}\\mathrm{Str}_V\\rho_V(x)^{H+1}+\\tfrac12\\sum_{\\rm self}\\mathrm{Str}_V\\rho_V(x)^{H+1};\\quad \\mathcal S_H=-I_{\\rm phys},\\ I_{\\rm phys}=\\tfrac12\\sum_{\\Pi S_\\chi\\otimes E}\\chi\\,\\mathrm{Tr}_Ex^{H+1},\\ \\chi(S_\\pm)=\\pm1;\\quad B^1=0\\Rightarrow([O_1]=0\\iff\\mathcal S_H\\equiv0);\\quad N^{(3)}=\\tfrac1{8\\pi^3}\\ (\\omega_1=\\Delta\\,\\mathrm{Str}_{\\rm ad}x^4/16\\pi^3),\\ N^{(5)}c_5=\\tfrac1{120(2\\pi i)^5}\\ (\\omega_1=-\\Delta\\,\\mathrm{Tr}_{\\rm ad}x^6/2(2\\pi i)^5),\\ P_{H+1}=\\mathcal S_H/((H+1)!(2\\pi i)^H)\\ \\text{[GW]}",
+  "hypotheses": [
+   "(H,T)=(H,0), D=H; ESW 2002.10517 Part II field content per twist",
+   "S_BF and S_hCS as in one-loop/REPORT.md §3; pair vertex <phi^vee,rho(A)phi>, self-paired 1/2 omega(u,rho(A)u)",
+   "only the H+1 gauge-leg component of O_1",
+   "directed loop |Aut|=H+1, self-paired 2(H+1)",
+   "translation- and SL(H)-invariant H-input cochains of momentum degree H (B^1=0)"
+  ],
+  "scope_proved": "[drv] c_H for every H (direct polygon integration); omega_1 formula for every H (log Ber); per-row formal identity S_H=-I_phys for all 14 twists, arbitrary g and matter representations (field-content bookkeeping); B^1=0 for every H",
+  "scope_checked": "c_H: polygon.log H<=8 every omitted edge, htk.kernel_exact H<=6; S_H=-I_phys exact at random rational x for sl(3) (R=3+3+6, F=3b+3b+3, U=T*R) and sl(2) (U=2+2+2, R=2+2, F=2): 40 True / 0 False; (N_+,0) for N_+=2..7; Pf/sides/forms checks",
+  "proof_location": "explore/taxonomy/one-loop/REPORT.md §1 'Polygon kernel at (H,0)', §2 'Polygon -> O_1', §3 'Per twist', §4 'Class, counterterm, Green–Schwarz'; explore/taxonomy/TAXONOMY.md (S2), Table",
+  "arbitrary_size_proof": true,
+  "status": "[drv] (formal), [chk] (numerical rows), [src] ESW/GW normalizations",
+  "replay_cmd": [
+   "cd explore/taxonomy/one-loop && python3 supertrace.py"
+  ],
+  "replay_result": [
+   "PASS: 40 True / 0 False; supertrace.log identical to REPO (0 diff lines)"
+  ],
+  "runtime_s": 0.5,
+  "gaps": [
+   "overall N^(H) fixed only at H=3 (project) and H=5 (Gwilliam–Williams)",
+   "O_1 components with matter or B legs not computed",
+   "6d Green–Schwarz tensor exchange not computed (only factorization condition)",
+   "Fermi multiplet (2d (0,2)) not in ESW; its twist [drv]",
+   "I_phys compared only up to the common constant; no independent derivation of N^(H) for H=1,2,4"
+  ],
+  "conflicts": [
+   {
+    "quantity": "kernel sign convention (one-loop triangle)",
+    "loc_a": "code/htk/CONVENTIONS.md l.73 (htk K)",
+    "value_a": "K_fan(1)=-Delta/2; I^{S1}=(-1)^{n(n+1)/2}K",
+    "loc_b": "sources/LLC_main.tex eq-1-42 (I^{S1})",
+    "value_b": "I^{S1}=+Delta/2",
+    "note": "documented convention, not an error"
+   },
+   {
+    "quantity": "number of S_H=-I_phys checks",
+    "loc_a": "explore/taxonomy/one-loop/REPORT.md §2",
+    "value_a": "38/38",
+    "loc_b": "explore/taxonomy/one-loop/REPORT.md §7 and supertrace.log",
+    "value_b": "40 True, 0 False",
+    "note": "count only"
+   }
+  ]
+ },
+ {
+  "id": "B3b",
+  "topic": "vanishing theorems: BF/U//g one-loop exactness; T>=2 all loops; T=1 odd loops",
+  "statement_tex": "\\text{(S1) BF, }U/\\!/\\mathfrak g:\\ |I|\\le V_{BAA}+V_{uAu}=|V|\\Rightarrow L\\le1\\Rightarrow O_{n\\ge2}\\equiv0;\\quad \\text{(S3) }T\\ge2,\\ n\\ge1:\\ \\rho_n\\wedge\\rho_n=U^{-1}\\mathrm{Pf}(A)^2=U^{-1}\\det A=(-\\tfrac12)^n\\det(X\\wedge X),\\ X=M^{-1}dM,\\ A=-\\tfrac12dM\\,M^{-1}dM,\\ \\mathrm{tr}(X\\wedge X)^j=\\mathrm{tr}X^{2j}=0\\Rightarrow\\det(X\\wedge X)=0\\Rightarrow\\Omega_\\Gamma=U^{-H}\\rho_n^{\\wedge T}\\wedge\\textstyle\\prod_r\\psi^i_r=0\\Rightarrow K_\\Gamma=0,\\ Q_{n\\ge1}=O_{n\\ge1}=0;\\quad \\text{(S4) }T=1,\\ n\\text{ odd}:\\ E[\\textstyle\\prod_{f\\in S}\\delta w_f]=0\\ (|S|\\text{ odd})\\Rightarrow\\rho_n=0\\Rightarrow K_\\Gamma=0,\\ Q_{\\rm odd}=O_{\\rm odd}=0;\\ \\tau\\to-\\tau:\\ K=(-1)^nK;\\quad \\kappa\\ne0:\\ \\mathcal T=\\sum_j\\mathcal T^{(j)},\\ \\varphi_c^*\\mathcal T^{(j)}=c^{j/2}\\mathcal T^{(j)},\\ \\mathcal T^{(0)}=\\rho_n,\\ j\\equiv n\\ (2)",
+  "hypotheses": [
+   "tight admissible graph: (D-1)|I|=D|V|-D-1, l=0",
+   "M(t) symmetric positive definite (loop Laplacian), U=det M",
+   "zero topological momentum, or local limit with corner estimate (explore/circuit-general/bulk-fourier/README.md#absolute-convergence-at-every-corner)",
+   "(S1): every vertex linear in cotangent fields (BF), or BAA/uAu vertices (U//g)"
+  ],
+  "scope_proved": "[drv] all H, all n: (S1), (S3), (S4) (short written derivations); (S4) also Paper II sec2_setup.tex §'Odd loop orders' and [lit] Wang–Williams Prop. 3.23",
+  "scope_checked": "(S3) c4_s3: generic M mod 2^61-1, 10^9+7, n=2,4,6 (Pf!=0, Pf^Pf=0, tr(X^X)^j=0), n=8 (Pf^Pf=0); all skeletons n=2,3,4 (1,4,17); random cubic skeletons n=6 (x6), n=8 (x1); admissible D=5,6 n=2,3,4 samples; (S4) c4_s4: n=1 polygons H=1..6; n=3 all admissible D=2..6 (3,16,42,116,242 graphs); n=5 all 70 at D=2; kappa-degrees {1,3},{1,3,5}; even controls",
+  "proof_location": "explore/taxonomy/one-loop/REPORT.md §5.1 'Common', §5.2 '(S3) T>=2, n>=1', §5.3 '(S4) T=1, odd n'; explore/taxonomy/TAXONOMY.md (S1),(S3),(S4); papers/II_supercharges/sec2_setup.tex §'Odd loop orders' (sec:odd); papers/II_supercharges/sec4_five_setting.tex Prop. twist-BF (ii)",
+  "arbitrary_size_proof": true,
+  "status": "[drv] + [chk] (finite n) + [lit] (WW Prop 3.23)",
+  "replay_cmd": [
+   "cd explore/taxonomy/one-loop && python3 -W ignore c4_s3.py",
+   "cd explore/taxonomy/one-loop && python3 -W ignore c4_s4.py"
+  ],
+  "replay_result": [
+   "PASS: 21 True / 0 False; log identical to REPO except timings",
+   "PASS: 'all checks: True'; 22 True / 0 False; log identical to REPO except timings"
+  ],
+  "runtime_s": 112.2,
+  "gaps": [
+   "exhaustive skeleton check only n<=4; n=6,8 sampled",
+   "kappa!=0 local-limit step uses the corner estimate of bulk-fourier [chk], not a separate written proof in the taxonomy folder",
+   "no independent (peer) proof; [drv] only",
+   "(S1) excludes CS-class theories (5d CS (2,1), 9d (4,1), 10d (5,0)), where O_{n>=2} is nonzero"
+  ],
+  "conflicts": [
+   {
+    "quantity": "status/scope of (S3)",
+    "loc_a": "explore/taxonomy/TAXONOMY.md (S3)",
+    "value_a": "[drv; chk D<=4, n<=3]",
+    "loc_b": "explore/taxonomy/one-loop/REPORT.md §5.2; PLAN.md §10 'Twist taxonomy' paragraph",
+    "value_b": "[drv]; chk generic M to n=8"
+   },
+   {
+    "quantity": "status/scope of (S4)",
+    "loc_a": "explore/taxonomy/TAXONOMY.md (S4)",
+    "value_a": "[chk (3,1),(4,1),(5,1); general H open]",
+    "loc_b": "explore/taxonomy/one-loop/REPORT.md §5.3; PLAN.md §10",
+    "value_b": "[drv] all H; chk n<=5"
+   }
+  ]
+ },
+ {
+  "id": "B3c",
+  "topic": "CS-class anomalies at T<=1: 10d hCS on C^5 (5,0) and 9d Map(C^4 x R_dR, Bg) (4,1)",
+  "statement_tex": "\\text{10d}:\\ K_{\\rm hex}=-\\tfrac{\\det(p_0..p_4)}{120},\\ \\omega_1=-\\tfrac{\\Delta\\,\\mathrm{Tr}_{\\rm ad}(\\mathrm{ad}X)^6}{2(2\\pi i)^5},\\ P_6=\\textstyle\\sum_\\alpha\\alpha(h)^6\\ne0\\Rightarrow[O_1]\\propto[\\int\\Omega\\,\\mathrm{Tr}_{\\rm ad}(A(\\partial A)^5)]\\ne0\\ \\forall\\mathfrak g\\ \\text{simple};\\ \\mathrm{Tr}_{\\rm ad}X^6\\in\\kappa\\cdot\\mathrm{Sym}^4(\\mathfrak g^*)^{\\mathfrak g}\\ (P_2\\mid P_6)\\iff\\mathfrak g\\in\\{\\mathfrak{sl}_2,\\mathfrak{so}_5,\\mathfrak{so}_{32},E_8\\}\\ \\text{(checked list)};\\ \\mathfrak{so}_N:\\ \\mathrm{Tr}_{\\rm ad}X^6=(N-32)\\mathrm{tr}X^6+15\\,\\mathrm{tr}X^2\\mathrm{tr}X^4,\\ P_6\\supset-\\tfrac{p_2p_4}{96(2\\pi i)^5}\\ \\text{cancelled by KS exchange }+\\tfrac1{96(2\\pi i)^5},\\ \\text{residual }-\\tfrac{(N-32)p_6}{1440(2\\pi i)^5};\\quad \\text{9d}:\\ \\tfrac{K}{\\pi}=\\tfrac{[1234][5678]}{5184},-\\tfrac{[1234][5678]}{9072},\\tfrac{[1234][5678]}{10080},-\\tfrac{[1234][5678]-[1235][4678]+[1245][3678]}{22680}\\ (\\theta_{155},\\theta_{245},\\theta_{335},\\theta_{344};|\\mathrm{Aut}|=4,2,4,4);\\ [F_\\Gamma]=r_\\Gamma[F_{155}],\\ r=(1,-1,1,-\\tfrac32);\\ [o']=\\tfrac1{6912}[F_{155}];\\ [O_2]=\\tfrac{U'\\hbar^2}{7077888\\,\\pi^8}[F_{155}]\\ne0;\\ [o']=-\\tfrac1{32N}[R_{kkkk}]+\\tfrac N{1152}[R_{44}]-\\tfrac1{144}[Q_{23,23}]-\\tfrac N{1440}[Q_{5,23}];\\ J_1=a\\!\\int\\! d^4z\\,\\varepsilon^{ijkl}T(A,\\partial_iA,\\partial_jA,\\partial_kA,\\partial_lA),\\ q[j]=-\\epsilon U'[o']/(1024\\pi^8);\\ \\mathfrak{sl}_3:\\ o'=-\\tfrac1{256}Q_{23,23}+d\\eta,\\ a=\\pm\\tfrac1{512\\pi^4};\\ U(4)\\text{-equivariant through }\\hbar^2:\\ \\text{only }\\mathfrak{sl}_2\\ (J_1=0),\\ \\mathfrak{sl}_3",
+  "hypotheses": [
+   "Z/2-graded theories, ESW Thms 4.4, 5.2",
+   "H^g(V^eta)=H^{g+5}(C_g) by transposing flagship Thms A–C [drv]",
+   "heat-kernel scheme; c_{4,1}=2v_4 pi^{9/2}, Omega^dtau^d^4zbar=16 d^9x [drv]",
+   "U'=+-1 [open], eps U'=+1 [drv]",
+   "U(4)-equivariant J_1 of multidegree (1,1,1,1) for the counterterm classification",
+   "10d: GW 1810.06534 injectivity [lit]; type I KS exchange [src Costello–Li 1905.09269 (82)–(85)]"
+  ],
+  "scope_proved": "10d [O_1]!=0 for every simple g (Sum_alpha alpha(h)^6>0 on real Cartan h!=0, plus [lit] GW injectivity); 9d [o'] nonzero for every sign pattern [drv]; 9d formal sl_N for all N>=9 via N-independent B^8 and degree bound [drv]",
+  "scope_checked": "10d GS factorization: A_1..A_7, B_2..B_6, C_3..C_6, D_4..D_8, D_16, G_2, F_4, E_6, E_7, E_8 (gs_factor.log); 9d kernels at 2 source sets; [F_G]=r_G[F_155] N=9..17; N^3 det M(N) N=9..22 two primes; [O_2]!=0: sl_3..sl_16, so_5, G_2, so_7..so_18, sp_6..sp_16, F_4, E_6, E_7, E_8; so_{2n}, so_{2n+1}, sp_{2n}, n>=4 by linear fit n=4..12 (4 primes); [O_2]=0 for sl_2; J_1: sl_3 solved, sl_4, sl_5, sl_6..sl_9, E_6, so_10, formal sl_N N>=9 no solution",
+  "proof_location": "explore/taxonomy/cs-class/REPORT.md §1 '10d, (5,0)' table rows '[O_1], every simple g', 'GS factorization'; §2.1 'Kernels', §2.2 'Assembly', §2.5 'Class, formal sl_N', §2.6 'Exactness per algebra', §2.7 'Order-hbar counterterm'; explore/taxonomy/one-loop/REPORT.md §4 table row H=5",
+  "arbitrary_size_proof": false,
+  "status": "[chk] (finite algebra list, fits), [drv] (assembly constants, formal sl_N), [src] (type I KS exchange, GW)",
+  "replay_cmd": [
+   "cd explore/taxonomy/cs-class && python3 small_N.py 2 3",
+   "cd explore/taxonomy/cs-class && python3 o2_9d_slN.py 9"
+  ],
+  "replay_result": [
+   "PASS: sl_2 o' in B (rank B=1); sl_3 rank B=13, rank[B;o']=14, x_{Q23,23}=-1/256, residual 0 at 30 fresh samples",
+   "PASS: N=9 all F_G closed, dj_5=dj_23=0, rank[B;Q*]=37, rank[B;Q*;o']=38 (no J_1), second prime equal; identical to REPO o2_9d_slN.log line N=9"
+  ],
+  "runtime_s": 40.3,
+  "gaps": [
+   "9d: U' sign from an end-to-end position-space theta at (4,1)",
+   "9d: dim H^8_inv for sl_3; non-equivariant J_1 no-go (analogue of flagship Thm nogo)",
+   "9d: closed (Vogel-type) formula for the Cartan detector in (S_(4,4) h*)^W — needed to turn the per-algebra list into a theorem for all simple g; so/sp polynomiality in n only fitted",
+   "9d: order hbar^4 with J_1 for sl_3",
+   "10d: evaluate Q_(1)o_1 and check d o_2^theta=-Q_(1)o_1; pure theta sum not closed, so [O_2] undefined in pure hCS on C^5",
+   "10d: closed sectors for sl_2, so_5, E_8; coupled KS Ward equation for so_32",
+   "10d GS list: families A_n (n>=8), B_n (n>=7), C_n (n>=7), D_n (n>=9, n!=16) not stated; derivable from Tr_ad x^6 family formulas (casimirs.log, small ranks only)"
+  ],
+  "conflicts": [
+   {
+    "quantity": "scope of 9d [O_2]!=0",
+    "loc_a": "PLAN.md §10 'Twist taxonomy' paragraph",
+    "value_a": "[O_2]!=0 for all simple g!=sl_2 [chk]",
+    "loc_b": "explore/taxonomy/cs-class/REPORT.md §2.6",
+    "value_b": "finite list + linear fits n=4..12 for so/sp; no uniform proof"
+   }
+  ]
+ },
+ {
+  "id": "B3d",
+  "topic": "5d commutative Chern–Simons on R x C^2, (H,T)=(2,1): two-loop obstruction class, Lie-algebra classification, all-order quantization",
+  "statement_tex": "K_{133}=-\\tfrac\\pi{20}[p_0p_1][p_2p_3],\\ K_{223}=\\tfrac\\pi{30}[p_0p_1][p_2p_3],\\ |\\mathrm{Aut}|=4,4;\\ o_2=\\tfrac{\\pi\\nu}{240}(-3F_{133}+2F_{223})=-\\tfrac{U}{15360\\pi^4}(-3F_{133}+2F_{223}),\\ \\nu=-\\tfrac U{64\\pi^5};\\ \\mathfrak{sl}_N,\\kappa=\\mathrm{tr}:\\ F_{133}+F_{223}=2N^2\\beta,\\ [o_2]=-\\tfrac U{3072\\pi^4}[F_{223}],\\ H^4_{(2,2)}=\\mathbb C[F_1],\\ [F_{223}]=N[F_1];\\ \\text{simple }\\mathfrak g\\ (\\text{Killing}):\\ \\varpi(F_{223})=2d(8n_4-3d)=-\\tfrac{3d^2(t_V+v_1)(t_V+v_2)(t_V+v_3)}{t_V^3}=\\tfrac{3d^2(d-3)v_1v_2v_3}{2t_V^3},\\ \\varpi(o_2)=\\tfrac{\\pi\\nu}{24}d(8n_4-3d)\\ne0\\iff\\mathfrak g\\ne\\mathfrak{sl}_2;\\ \\mathfrak g\\notin\\{\\mathfrak{sl}_N\\}:\\ \\nexists I_1,I_2\\in V^0\\ \\text{solving QME through }\\hbar^2;\\ \\text{semisimple: quantizable}\\iff\\mathfrak g=\\textstyle\\bigoplus_i\\mathfrak{sl}_{N_i};\\ \\mathfrak{sl}_N:\\ J_1=aF_D,\\ a^2=\\epsilon U\\tfrac{N^2}{256\\pi^4},\\ \\epsilon U=1,\\ i_2=\\tfrac{3N^2+10}{1280\\pi^4}[p_0p_1]^2f,\\ [O_3]=0,\\ i_3=\\tfrac{a(2N^2+5)}{1920\\pi^4}[p_0p_1]^3\\mathrm{tr}(X_0\\{X_1,X_2\\}),\\ H^4(C^0_{\\mathfrak{sl}_N})_{\\deg 2w}\\cong\\mathrm{Sym}^{2w-4}(\\mathbb C^2),\\ (H^4)^{SL_2}=0\\ (w\\ge3)\\Rightarrow[O_w]=0,\\ I_w\\ \\text{unique};\\ i_4=\\tfrac1{4096\\pi^8}\\big[\\tfrac1{24}+N^2(\\tfrac{1102559}{5443200}-\\tfrac{35701\\pi^2}{1935360})+N^4(\\tfrac{4216}{212625}-\\tfrac{130727\\pi^2}{92897280})\\big][p_0p_1]^4\\mathrm{tr}(X_0[X_1,X_2]);\\ \\mathfrak{so}_5\\oplus\\mathbb C\\mathbf 1:\\ \\chi^2=-\\tfrac{\\epsilon U\\ell}{6912\\pi^4},\\ \\gamma=\\ell\\chi,\\ i_2=\\tfrac{13\\epsilon U}{30720\\pi^4}[p_0p_1]^2\\kappa(X_0,[X_1,X_2])",
+  "hypotheses": [
+   "S_cl=int Omega^(1/2 kappa(A,DA)+1/6 kappa(A,[A,A])), A in Omega^.(R) x Omega^{0,.}(C^2) x g[1] (Paper II eq:classical); not the ESW minimal twist (which is BF, L<=1)",
+   "flat heat-kernel scheme; contacts in V_ht (Lemma contacts); [lit] Wang–Williams Props 3.18, 3.21–3.23; Costello BV Prop 12.0.3, Lemmas 12.0.4, 14.4.2",
+   "counterterms in V_ht; Thm local-no-go: arbitrary translation-invariant V^0",
+   "U(2)-equivariance (bidegree (k,k), SL_2-invariance) for existence/uniqueness rows",
+   "Vogel universal decomposition S^2 g [lit Vogel, Landsberg–Manivel, MSV 1105.0115]",
+   "eps U=1 (Paper II Prop real-sign)"
+  ],
+  "scope_proved": "two-loop class nonzero for every complex simple g!=sl_2 (Paper II Thm bare-anomaly); no-go through hbar^2 for every simple g not of type A, any nondegenerate invariant form, any closed J_1 / any I_1,I_2 in V^0 (Thms uniform-no-go, local-no-go); semisimple classification (Cor semisimple); sl_N all-order existence and uniqueness in the formal trace algebra, specialization to every N>=2 (Prop all-order-h4, Thm all-orders); i_4 exact (Thm i4); so_5+C central cancellation through hbar^2 (Cor so5)",
+  "scope_checked": "fixed-rank H^4 tables gl_1..gl_5, sl_2..sl_5; (x,a) table on L={sl_3..sl_7, so_5, so_7, sp_6, so_8..so_12, sp_8, sp_10, G_2, F_4, E_6, E_7, E_8}; Weyl invariant dims sl_N N<=30, so/sp N<=40; 32 root systems, 14 complete Weyl sums, 25 bidegrees; cyclic cohomology degrees 2..5 mod 1000003, 1000033; all 50 four-loop graphs; i_4 full-cochain check",
+  "proof_location": "papers/II_supercharges/sec5_five_anomaly.tex (Lemma contacts, eq:theta-kernels, eq:o2, eq:sl-theta-boundary, Prop real-sign, Thm bare-anomaly); sec6_five_classification.tex (Prop uniform-cubic, Lemma f-channel, Thm uniform-no-go, Thm local-no-go, Cor semisimple, Thm two-param); sec7_five_allorders.tex (Prop all-order-h4, Thm all-orders, Thm i4); sec8_central.tex (Thm central, Cor so5); notes/flagship/flagship.tex (Thms kernels, assembly, class-slN, simple, allsimple, Q1, nogo, o3sl, o3gl, main); notes/5d-cs-all-orders/sections/two_loop.tex, lie_classification.tex, all_orders.tex; deepen/o3/higher_orders/README.md",
+  "arbitrary_size_proof": true,
+  "status": "[drv] written proofs (Paper II, 5d-cs-all-orders) + [chk] certificates + [lit] inputs",
+  "replay_cmd": [
+   "cd deepen/o3/higher_orders && python3 order_four.py",
+   "cd notes/5d-cs-all-orders && python3 checks/paper_coefficients.py"
+  ],
+  "replay_result": [
+   "PASS: tree bases 10, -4; marked thetas (133) -499N^2/2835-256/105, 431N^2/11340+718/2835, (223) -34/27, 5/63; coefficient/16 = (21221N^4+85304N^2+192480)/3628800 (= Paper II §7)",
+   "PASS: output identical to notes/5d-cs-all-orders/verification/paper_coefficients.json; anomaly class -1/3072 (units U/pi^4); 0 false flags"
+  ],
+  "runtime_s": 1.5,
+  "gaps": [
+   "reductive non-semisimple g: mixed cubic through the centre breaks the ideal splitting (Paper II Remark after Cor semisimple); only so_5+C solved",
+   "gl_N with invariant forms other than tr not treated",
+   "uniqueness only for scheme, root and full-wedge equivariant representatives; field redefinitions/scheme changes not classified; convergence in hbar not addressed",
+   "numerical counterterms beyond order five require graph integrals",
+   "dependence on [lit] Wang–Williams contact theory and Costello BV",
+   "physical identification of J_1 with the 5d CS level (PLAN §8 I1) open"
+  ],
+  "conflicts": [
+   {
+    "quantity": "eps U",
+    "loc_a": "PLAN.md §4 T6a run 3",
+    "value_a": "+1 [derived, unverified]",
+    "loc_b": "papers/II_supercharges/sec5_five_anomaly.tex Prop real-sign; notes/flagship/flagship.tex Derived statement ds-epsU",
+    "value_b": "+1 proved (Paper II, heat_contacts replay); 'derived statement' (flagship)"
+   },
+   {
+    "quantity": "local cohomology hypothesis H1 (BRST=CE)",
+    "loc_a": "PLAN.md §4 T6a run 1–2",
+    "value_a": "conditional on H1 [open]",
+    "loc_b": "papers/II_supercharges/sec4_five_setting.tex Thm local-cohomology (Supp. supp:local); flagship Thms A–C",
+    "value_b": "proved"
+   },
+   {
+    "quantity": "scope of the simple-g no-go",
+    "loc_a": "notes/flagship/flagship.tex Thm nogo",
+    "value_a": "conditional on dim(g^{*x3})^g=1, verified so_N, sp_N N<=40, exceptionals",
+    "loc_b": "papers/II_supercharges/sec6_five_classification.tex Thm uniform-no-go, Prop uniform-cubic",
+    "value_b": "all simple g not of type A (Weyl-sum proof, all ranks)"
+   },
+   {
+    "quantity": "two-loop detector",
+    "loc_a": "PLAN.md §4 T6a run 3",
+    "value_a": "mu(F_223)=3d^2(d-3)alpha beta gamma/(2t^3)",
+    "loc_b": "papers/II_supercharges/sec5_five_anomaly.tex eq:universal-detector, eq:vogel-detector",
+    "value_b": "varpi(F_223)=2d(8n_4-3d)=-3d^2(t+v1)(t+v2)(t+v3)/t^3",
+    "note": "equal by (d-3)v1v2v3=-2(t+v1)(t+v2)(t+v3) (flagship Thm allsimple (iv)); naming only"
+   },
+   {
+    "quantity": "[O_2] normalization",
+    "loc_a": "PLAN.md §4 T6a",
+    "value_a": "G_Gamma=-K_Gamma/(64 pi^5), [O_2]=pi N_norm/48 [F_223] (U suppressed)",
+    "loc_b": "papers/II_supercharges/sec5_five_anomaly.tex eq:o2, eq:sl-theta-boundary",
+    "value_b": "nu=-U/(64 pi^5), [o_2]=-U/(3072 pi^4)[F_223]",
+    "note": "agree at U=+1"
+   },
+   {
+    "quantity": "momentum labels",
+    "loc_a": "notes/flagship/flagship.tex l.487; PLAN.md",
+    "value_a": "[p_1p_2][p_3p_4]",
+    "loc_b": "papers/II_supercharges/sec5; notes/5d-cs-all-orders/sections/two_loop.tex",
+    "value_b": "[p_0p_1][p_2p_3]",
+    "note": "index shift only"
+   }
+  ]
+ },
+ {
+  "id": "B3e",
+  "topic": "multi-loop obstruction classes of hCS on C^3, (H,T)=(3,0), four external legs",
+  "statement_tex": "|E|=3n+1,\\ |V|=2n+2;\\ \\omega_n=N_n\\sum_\\Gamma\\tfrac1{|\\mathrm{Aut}\\,\\Gamma|}\\sum_{\\sigma\\in S_4}\\mathrm{sgn}\\,\\sigma\\,K_\\Gamma(p_\\sigma)W_\\Gamma(x_\\sigma),\\ N_n=\\tfrac{(-1)^{n+1+n(n+1)/2}\\rho_n}{(8\\pi^3)^n},\\ \\rho_n=-1\\ (n\\le3);\\ K_\\Gamma=c_\\Gamma\\Delta^n\\Rightarrow\\omega_n=24N_n\\Delta^nT_n;\\ \\omega_1=\\tfrac3{\\pi^3}\\Delta T_1,\\ T_1=\\tfrac1{48}\\mathrm{Str}_{\\rm ad}x^4;\\ \\omega_3=-\\tfrac3{64\\pi^9}\\Delta^3T_3,\\ T_3\\in\\mathbb Q\\ (\\zeta(3):\\ \\tfrac1{8400}-\\tfrac1{16800}-\\tfrac2{16800}+\\tfrac1{16800}=0);\\ \\mathfrak{gl}(t):\\ T_3=\\tfrac{t(t^2-6)}{103680}p_4-(\\tfrac1{5760}+\\tfrac{t^2}{34560})p_2^2+\\tfrac{6-t^2}{25920}p_3p_1+\\tfrac t{8640}p_2p_1^2-\\tfrac1{17280}p_1^4;\\ \\mathfrak{so}(N):\\ T_1=\\tfrac{N-8}{48}\\mathrm{tr}x^4+\\tfrac1{16}(\\mathrm{tr}x^2)^2,\\ T_3=\\tfrac{(N-8)(N-5)(N+4)}{829440}\\mathrm{tr}x^4-\\tfrac{N^2-11N+36}{276480}(\\mathrm{tr}x^2)^2;\\ T_3/T_1:\\ \\mathfrak{sl}_2\\ -\\tfrac1{540},\\ \\mathfrak{sl}_3\\ -\\tfrac1{480},\\ \\mathfrak{so}_8\\ -\\tfrac1{1440};\\ Q_2O_1+Q_0O_3=0,\\ Q_2O_1=\\tfrac3{64\\pi^9}\\sum_{i<j}(-1)^{i+j-1}\\det(p_i+p_j,p_k,p_l)^3T_3([x_i,x_j],x_k,x_l,x_m);\\ \\omega_4\\equiv0\\ (\\mathrm{Alt}\\,W_\\Gamma=0);\\ T_1^{\\rm irr}=0\\Rightarrow T_3^{\\rm irr}=0;\\ \\mathfrak{gl}(N|N):\\ \\omega_3\\supset\\tfrac{\\Delta^3\\prod_i\\mathrm{str}\\,x_i}{368640\\,\\pi^9}",
+  "hypotheses": [
+   "S=int Omega^[1/2 delta_AB C^A dbar C^B + (i/3!) C_ABC C^A C^B C^C], f_ABC=i C_ABC",
+   "Q_n normalization i/(8 pi^3)^n (Paper II eq:6d-norm); I^{S2}=(-1)^{n(n+1)/2}K",
+   "finite-dimensional metric Lie (super)algebra, char 0",
+   "SL(3)-invariant translation-reduced CE complex for the class statements"
+  ],
+  "scope_proved": "[drv]: B^4_{SL3}=0 so [O_n]=0 iff omega_n=0; Z^4(Delta^1)=Sym^4(g*)^g; hCS weights vanish on central legs; Q_2O_1+Q_0O_3=0 for every metric Lie algebra (universal Jacobi reduction, q2-insertion). No uniform-in-n theorem.",
+  "scope_checked": "n=3: all 9 graphs exact; formal gl(t) (all gl(N|M), str), formal-rank so(N) (all N), sp(2n) by N->-2n; explicit sl_2, sl_3, so_5..so_9, sp_4, sp_6; so_8 with Pf; E_8 T_3=-C_A^2T_1/432000; n=4: Alt W_Gamma=0 formal gl(t) on all 50 graphs (37 with c!=0), so_5, sp_4 on 11 graphs; closedness lemma: c^{(n)} non-gradient n=2..6",
+  "proof_location": "explore/physics/anomalies/REPORT.md §1 'QME at order hbar^n', §2 'Three-loop data', §3 'T_3 results', §4 'SL(3)-invariant local cohomology', §5 'Classes after one-loop cancellation', §7 'Four loops'; explore/physics/anomalies/q2-insertion/README.md",
+  "arbitrary_size_proof": false,
+  "status": "[chk] (fixed n=3,4 exact), [drv] (class/cohomology statements)",
+  "replay_cmd": [
+   "cd explore/physics/anomalies && python3 zeta3_identity.py",
+   "cd explore/physics/anomalies && python3 check_sl23.py",
+   "cd explore/physics/anomalies && python3 assemble_n3.py"
+  ],
+  "replay_result": [
+   "PASS: zeta3 weighted sum 0; Sym W_6=Sym W_8=Sym W_4=Sym W_7/2; log identical to REPO",
+   "PASS: sl2 T_1=1/6, T_3=-1/3240; sl3 3/16, -1/2560 (units (tr x^2)^2); zeta3 part 0; log identical",
+   "PASS: T_1, T_3 (formal gl(t)) as stated; log identical to REPO"
+  ],
+  "runtime_s": 1.5,
+  "gaps": [
+   "n>=5 not computed",
+   "Z^4(Delta^{n>=2}) result uses non-gradient property of c^{(n)} checked only for n=2..6",
+   "gl(N|N): total coefficient including the two-annulus KS exchange open",
+   "coupled closed-field (Kodaira–Spencer) exchanges at higher order; four-loop so(N>=10), prism/K33-core alternations stopped",
+   "pure hCS: O_3 not a classical cocycle on sl_2, so_8 probes, so [O_3] undefined without one-loop cancellation"
+  ],
+  "conflicts": [
+   {
+    "quantity": "6d/C^3 loop factor sign",
+    "loc_a": "Desktop/6d-holomorphic-twist-note/sec5_graphs.tex eq-B-norm",
+    "value_a": "(-1/(8 pi^3))^n I^{S2}",
+    "loc_b": "papers/II_supercharges/sec2_setup.tex eq:6d-norm; code/htk/CONVENTIONS.md l.77–79",
+    "value_b": "+(8 pi^3)^{-n} I^{S2} before vertex-volume reordering; i/(8 pi^3)^n for the ordered fibre contraction ('corrects the scalar sign (-1)^n of the source normalization')"
+   },
+   {
+    "quantity": "kernel sign convention",
+    "loc_a": "code/htk/CONVENTIONS.md l.73 (htk K)",
+    "value_a": "K",
+    "loc_b": "6d note (I^{S2})",
+    "value_b": "I^{S2}=(-1)^{n(n+1)/2}K",
+    "note": "documented convention; REPORT §1 uses it consistently"
+   }
+  ]
+ },
+ {
+  "id": "B4",
+  "topic": "Candidate uniform theorem for Q, star, QME on R^T x C^H; theory-specific steps",
+  "statement_tex": "\\text{(U1) flat }\\mathbb R^T\\times\\mathbb C^H,\\ P=\\int D^*K_t;\\ \\text{(U2) }\\mathfrak g_{\\rm tot}\\ \\text{quadratic, }p_\\omega\\equiv H+1;\\ \\text{(U3) }I\\in V_{\\rm ht};\\ \\text{(U4) quadratic identity};\\ \\text{(U5) QME}\\Rightarrow Q_n=\\tfrac1{((D-1)n+1)!}\\{I^{(D-1)n+1},\\cdot\\},\\ |I_\\Gamma|=Dn+1,\\ \\mathbf Q^2=0,\\ \\mathbf Q\\ \\text{Leibniz for }\\star;\\ T\\ge2:\\ \\rho_n\\wedge\\rho_n=(-\\tfrac12)^n\\det(X\\wedge X)=0\\Rightarrow Q_{n\\ge1}=0;\\ T=1:\\ Q_{\\rm odd}=0;\\ \\text{conjectural }Q_n=c_{H,T}(n)\\sum_{R_n}\\epsilon_{H,T}(n)\\sigma_\\Gamma/|\\mathrm{Aut}|\\,\\widehat Q_\\Gamma",
+  "hypotheses": [
+   "U1 flat R^T x C^H, heat-kernel gauge D^*",
+   "U2 quadratic Lie superalgebra, pairing parity H+1, Qhat_0^2=0",
+   "U3 constant-coefficient local interaction in V_ht, holomorphic jets only",
+   "U4 quadratic identity of heat brackets (Wang Thm 7 at T=0; WW 3.18-3.23 + CostelloBV at T=1)",
+   "U5 QME"
+  ],
+  "scope_proved": "T>=2 vanishing all H,n; T=1 odd vanishing all H; formal Q^2=0 and Leibniz from U4+U5 (written at H=2, argument H-independent); (3,0),(4,0) normalization and Q^2=0 all n; (1,1) N_{2r}",
+  "scope_checked": "graph counts |I|=Hn+1, |V|=(H-1)n+2 (H=3: 1,2,5,15; H=4: 1,3,12; H=5: 1,4); kappa=sigma_H(n)/|Aut| fitted H=2 n<=4, H=3 n<=3, H=4 n=2; T>=2 generic M n<=8; T=1 odd n<=5; uniform theorem for general (H,T) not established",
+  "proof_location": "explore/taxonomy/one-loop/REPORT.md sec5.2-5.3; papers/II_supercharges/sec2_setup.tex (eq:K, sec2.4); sources/LLC_main.tex sec6.1; papers/II_supercharges/sec9_higher.tex, sec9e_eight_sign.tex, sec3_signs.tex, sec7_five_allorders.tex; explore/taxonomy/qn-holomorphic/REPORT.md sec1; explore/taxonomy/TAXONOMY.md S1-S5",
+  "arbitrary_size_proof": false,
+  "status": "candidate: open; components [drv] with [lit] imports",
+  "replay_cmd": "cd explore/taxonomy/one-loop && python3 -W ignore c4_s3.py; python3 -W ignore c4_s4.py; cd explore/taxonomy/qn-ht && python3 check_h1_vs_3dN2.py",
+  "replay_result": "c4_s3.py PASS (0 False, log equal) 35.0 s; c4_s4.py PASS (run B3_c4_s4, shared with B3b): 'all checks: True', log equal to stored c4_s4.log (timings aside) 77.2 s; check_h1_vs_3dN2.py PASS (0 mismatches, log equal) 74.8 s",
+  "runtime_s": 187.0,
+  "gaps": [
+   "marked-form lemma and heat multiplier proved only for H=3,4 (T=0, cubic, odd-delta superfield); constant eps_T^{H^2}(det B_T)^H and reordering sign for general H not written",
+   "odd-delta cycle vanishing needs C^{H|k} superfield with diagonal odd kernel; 4d with matter, 6d(1,0), 5d CS, 3d use other arguments or none",
+   "no graph-level quadratic identity at T=1; 5d uses CostelloBV obstruction theory",
+   "kappa derived only for rooted trees; unicyclic/tadpole weights fitted",
+   "QME (U5) theory-specific beyond one loop; no uniform criterion",
+   "star/Leibniz written only at (2,0); (0,1) Moyal checked N<=6",
+   "non-cubic vertices only at (2,0)"
+  ],
+  "conflicts": [
+   {
+    "quantity": "T=1 odd vanishing status",
+    "loc_a": "explore/taxonomy/TAXONOMY.md S4",
+    "value_a": "general H open",
+    "loc_b": "explore/taxonomy/one-loop/REPORT.md sec5.3; papers/II_supercharges/sec2_setup.tex sec2.4",
+    "value_b": "[drv] all H"
+   },
+   {
+    "quantity": "T>=2 check range",
+    "loc_a": "explore/taxonomy/TAXONOMY.md S3",
+    "value_a": "chk D<=4, n<=3",
+    "loc_b": "explore/taxonomy/one-loop/REPORT.md sec5.2; PLAN.md sec10",
+    "value_b": "chk n<=8"
+   },
+   {
+    "quantity": "epsilon U (5d)",
+    "loc_a": "PLAN.md T6a",
+    "value_a": "epsilon U=+1 [derived, unverified]",
+    "loc_b": "notes/5d-cs-all-orders/README.md; papers/II_supercharges/sec7_five_allorders.tex",
+    "value_b": "epsilon U=1 (stated)"
+   },
+   {
+    "quantity": "sigma_3 sign",
+    "loc_a": "explore/taxonomy/qn-holomorphic/REPORT.md",
+    "value_a": "sigma_3=+1 (unsigned native Qhat)",
+    "loc_b": "papers/II_supercharges/sec9_higher.tex eq:6d-wick",
+    "value_b": "sigma_Gamma=+-1 per graph"
+   },
+   {
+    "quantity": "heat-time normalization",
+    "loc_a": "sources/LLC_main.tex eq-C-heat-spatial",
+    "value_a": "e^{-|x|^2/2t}",
+    "loc_b": "papers/II_supercharges/sec2_setup.tex eq:5d-edge",
+    "value_b": "e^{-|x|^2/4t}"
+   }
+  ]
+ }
+]

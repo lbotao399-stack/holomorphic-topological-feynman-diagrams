@@ -1,0 +1,74 @@
+\section{Periods}\label{sec:periods}
+
+\begin{definition}[Period space]\label{def:Pq}
+$G$ connected, $h_G=|E|-|V|+1$, $I_q$ of \eqref{eq:period}; kernel pole $q=n+H+m$ $(T=0)$, $q=n+H+m-\tfrac12$ $(T=1)$, $m$ = number of currents:
+\begin{equation}\label{eq:Pq}
+\mathcal P_q(G)=\operatorname{span}_\Q\Big\{I_q(G;\alpha):\ \alpha\in\mathbb Z^E_{>0},\ \textstyle\sum_e\alpha_e=qh_G,\ \sum_{e\in S}\alpha_e>q\,h(S)\ \ (\varnothing\ne S\subsetneq E)\Big\}.
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Dimension shift]\label{prop:shift}
+$\mathcal T(G)$ = spanning trees:
+\begin{equation}\label{eq:shift}
+\rbox{I_q(G;\alpha)=\sum_{\mathcal T\in\mathcal T(G)}I_{q+1}\big(G;\alpha+\mathbf 1_{E\setminus\mathcal T}\big),\qquad \mathcal P_q(G)\subseteq\mathcal P_{q+1}(G)}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$U_G=\sum_{\mathcal T}\prod_{e\notin\mathcal T}t_e$, $|E\setminus\mathcal T|=h_G$:
+\begin{equation*}
+\prod_et_e^{\alpha_e-1}U_G^{-q}=\prod_et_e^{\alpha_e-1}\,U_G\,U_G^{-q-1}=\sum_{\mathcal T}\prod_et_e^{\alpha_e+[e\notin\mathcal T]-1}U_G^{-q-1},\qquad \textstyle\sum_e(\alpha_e+[e\notin\mathcal T])=(q+1)h_G ;
+\end{equation*}
+positive integrands: each summand converges.
+\end{proof}
+
+\begin{theorem}[Finite span; Paper I]\label{thm:finite}
+$\dim_\Q\mathcal P_\infty(G)<\infty$, $\mathcal P_\infty(G)=\bigcup_q\mathcal P_q(G)\subseteq\operatorname{Per}(\mathrm{mot}_G)$; $\exists\,q_*$: $\mathcal P_q=\mathcal P_\infty$ $(q\ge q_*)$.
+\end{theorem}
+\origin{\cite{PaperI} Thm periods:finite-span (graph motive: Bloch--Esnault--Kreimer, Brown); replay \Repo{explore/circuit-general/core-period-stabilization/DERIVATION.md}.}
+
+\begin{theorem}[Wheels; Paper I]\label{thm:wheels}
+$n\ge3$, integer $q$:
+\begin{equation}\label{eq:wheels}
+\rbox{\mathcal P_2(W_n)=\Q\,\zeta(2n-3),\qquad \mathcal P_q(W_n)=\Q+\sum_{j=2}^{n-1}\Q\,\zeta(2j-1)\ \ (q\ge3)}
+\end{equation}
+$I_2(W_n;\mathbf 1)=\binom{2n-2}{n-1}\zeta(2n-3)$; $q=3$ is the first level with the full span.
+\end{theorem}
+\origin{\cite{PaperI} Thm periods:ws-span; replay \Repo{explore/circuit-general/core-period-closure/README.md}, \Repo{explore/circuit-general/wheel-sharp/REPORT.md}.}
+
+\begin{theorem}[Half-integer poles]\label{thm:half}
+$q\in\tfrac12+\mathbb Z$, $n$ even:
+\begin{equation}\label{eq:half}
+\rbox{I_q(W_n;\alpha)\in\pi^{n/2}\operatorname{span}_\Q\{1,\pi^2,\dots,\pi^{n-2}\},\qquad I_q(\mathrm{prism};\alpha),\ I_q(K_{3,3};\alpha)\in\Q\pi^2+\Q\pi^4}
+\end{equation}
+Equality of spans: $q\ge n-\tfrac12$ (wheels), $q\ge\tfrac72$ (prism, $K_{3,3}$).
+\end{theorem}
+\origin{[drv]+[chk]: \Repo{explore/circuit-general/half-integer-wheels/README.md}, \Repo{explore/circuit-general/three-point-periods/README.md}.}
+
+\begin{theorem}[Four-loop cores; conditional]\label{thm:three}
+Inputs: Chetyrkin--Tkachov reduction, Baikov--Chetyrkin depths, $\zeta(3)\notin\Q$; $G\in\{\mathrm{prism},K_5-e,K_{3,3},K_5\}$, $q\in\mathbb Z$:
+\begin{equation}\label{eq:three}
+\mathcal P_q(G)\subseteq\Q+\Q\zeta(3)+\Q\zeta(5),\quad\text{equality for }q\ge3,3,4,4;\qquad I_3(K_5;1,1,2^8)=\tfrac53\big(\zeta(3)-\zeta(5)\big).
+\end{equation}
+\end{theorem}
+\origin{\cite{PaperI} Thm periods:three-constant.}
+\origin{replay: \Repo{explore/circuit-general/k5-boundary/uniform-certificate/README.md}.}
+
+\begin{calculation}[Value ring $R_{H,T,n}$ of local kernels]\label{calc:ring}
+$R_{H,T,n}$: $\Q$-span of all source coefficients of $\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma$, $\Gamma\in\mathcal G_{H,T}(n)$, every finite current word.
+\begin{equation}\label{eq:ring}
+\begin{array}{lll}
+(H,T,n)&R_{H,T,n}&\text{status}\\\hline
+(\ast,\ge2,\ge1),\ (\ast,1,\text{odd})&0&\text{proved (Cor.~\ref{cor:vanishing})}\\
+(\ge1,1,2)&\pi\,\Q&\text{proved}\\
+(\ast,1,4)&\Q\pi^2+\Q\pi^4&\text{proved, assembled from cores}\\
+(1,0,n)&\Q&\text{proved}\\
+(\ast,0,1),\ (\ast,0,2)&\Q&\text{proved}\\
+(2,0,3)&\Q\ \text{bare};\ \Q+\Q\zeta(3)\ \text{with currents}&\text{proved}\\
+(\ge3,0,3)&\Q+\Q\zeta(3)&\text{proved}\\
+(\ast,0,4)&\subseteq\Q+\Q\zeta(3)+\Q\zeta(5)&\text{conditional (Thm.~\ref{thm:three})}\\
+(2,0,5)&\langle1,\zeta(3),\zeta(5),\zeta(7),\zeta(3)^2\rangle&\text{checked, 70 graphs}\\
+(\ge2,0,\ge5),\ (\ge2,1,\ge6)&\text{finite per graph}&\text{open}
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{record and replays: \Repo{subject/foundations/extract_structure.md} (P1--P8).}
