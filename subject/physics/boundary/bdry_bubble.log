@@ -1,0 +1,96 @@
+bdry_bubble.py  (REPO holomorphic-topological-feynman-diagrams)
+====================================================================================================
+[A] boundary factor R(C_m; eta, kappa) = int_{[0,inf)^m} (wedge_e p_e)_{du_0..du_{m-1}} prod_v c_v dmu ; cycle 0->1->..->m-1->0
+PASS A1 m=2 t=('1', '1') eta=+1  closed form = eta/2 exactly; route F   C=1/2 F=0.500000000000000
+PASS A1 m=2 t=('1', '1') eta=-1  closed form = eta/2 exactly; route F   C=-1/2 F=-0.500000000000000
+PASS A1 m=2 t=('2/3', '5/2') eta=+1  closed form = eta/2 exactly; route F   C=1/2 F=0.500000000000000
+PASS A1 m=2 t=('2/3', '5/2') eta=-1  closed form = eta/2 exactly; route F   C=-1/2 F=-0.500000000000000
+PASS A1 m=2 t=('1/7', '3') eta=+1  closed form = eta/2 exactly; route F   C=1/2 F=0.500000000000000
+PASS A1 m=2 t=('1/7', '3') eta=-1  closed form = eta/2 exactly; route F   C=-1/2 F=-0.500000000000000
+PASS A1 m=3 t=('1', '2', '1/2') eta=+1  closed form = eta/2 exactly; route F   C=1/2 F=0.500000000000000
+PASS A1 m=3 t=('1', '2', '1/2') eta=-1  closed form = eta/2 exactly; route F   C=-1/2 F=-0.500000000000000
+PASS A1 m=3 t=('3/4', '1/3', '2') eta=+1  closed form = eta/2 exactly; route F   C=1/2 F=0.500000000000000
+PASS A1 m=3 t=('3/4', '1/3', '2') eta=-1  closed form = eta/2 exactly; route F   C=-1/2 F=-0.500000000000000
+PASS A1 m=4 t=('1', '2', '1/2', '3') eta=+1  closed form = eta/2 exactly; route F   C=1/2 F=0.500000000000000
+PASS A1 m=4 t=('1', '2', '1/2', '3') eta=-1  closed form = eta/2 exactly; route F   C=-1/2 F=-0.500000000000000
+PASS A2 m=2 t=('1', '1') eta=+1  quadrature (route Q) = eta/2   Q=0.5000000000
+PASS A2 m=2 t=('1', '1') eta=-1  quadrature (route Q) = eta/2   Q=-0.5000000000
+PASS A2 m=2 t=('2/3', '5/2') eta=+1  quadrature (route Q) = eta/2   Q=0.5000000000
+PASS A2 m=2 t=('2/3', '5/2') eta=-1  quadrature (route Q) = eta/2   Q=-0.5000000000
+PASS A2 m=3 t=('1', '2', '1/2') eta=+1  quadrature (route Q) = eta/2   Q=0.5000000000
+PASS A2 m=3 t=('1', '2', '1/2') eta=-1  quadrature (route Q) = eta/2   Q=-0.5000000000
+PASS A3 m=2 t=('2/3', '5/2') kappa=('1/2', '-1/3') eta=+1  C = F = Q   C=0.380069402309 F=0.380069402309 Q=0.380069402309
+PASS A3 m=2 t=('2/3', '5/2') kappa=('1/2', '-1/3') eta=-1  C = F = Q   C=-0.380069402309 F=-0.380069402309 Q=-0.380069402309
+PASS A3 m=2 t=('1', '1') kappa=('1', '1/4') eta=+1  C = F = Q   C=0.293934836561 F=0.293934836561 Q=0.293934836561
+PASS A3 m=2 t=('1', '1') kappa=('1', '1/4') eta=-1  C = F = Q   C=-0.293934836561 F=-0.293934836561 Q=-0.293934836561
+PASS A4 m=2 closed form = calc:bdry eq:bdrybubble   0.380069402308876
+PASS A5 m=2  R(C_m; eta, 0) = eta/2 exactly (2^{m-1} unbalanced patterns, det B^s = 2)
+PASS A5 m=3  R(C_m; eta, 0) = eta/2 exactly (2^{m-1} unbalanced patterns, det B^s = 2)
+PASS A5 m=4  R(C_m; eta, 0) = eta/2 exactly (2^{m-1} unbalanced patterns, det B^s = 2)
+PASS A5 m=5  R(C_m; eta, 0) = eta/2 exactly (2^{m-1} unbalanced patterns, det B^s = 2)
+PASS A5 m=6  R(C_m; eta, 0) = eta/2 exactly (2^{m-1} unbalanced patterns, det B^s = 2)
+PASS A5 m=7  R(C_m; eta, 0) = eta/2 exactly (2^{m-1} unbalanced patterns, det B^s = 2)
+----------------------------------------------------------------------------------------------------
+[A-] negative controls
+PASS N1 m=2 no image term (eta = 0): R = 0   Q=0.00e+00
+PASS N2 m=2 mixed eta (1, -1) (no Lagrangian b.c.): R = 0   C=0 Q=0.00e+00
+PASS N1 m=3 no image term (eta = 0): R = 0   Q=0.00e+00
+PASS N2 m=3 mixed eta (1, -1, -1) (no Lagrangian b.c.): R = 0   C=0 Q=0.00e+00
+PASS N3 m=2 without images det M == 0 symbolically
+PASS N3 m=3 without images det M == 0 symbolically
+PASS N3 m=4 without images det M == 0 symbolically
+PASS N4 plain sources e^{2 i kappa u} (no parity projection) != closed form   plain Q=0.457924+0.075541i  closed=0.380069
+PASS N5 wrong eta (eta -> -eta) flips the sign
+----------------------------------------------------------------------------------------------------
+[B] interval [0,l], image group u -> +-u + 2 n l, weight (eta_0 eta_l)^n, eta_0 at the reflection: R_int = (eta_0 + eta_l)/2
+PASS B1 eta_0=-1 eta_l=-1  b.c. pullbacks vanish; R_int = -1.0 at t=(0.3,0.5),(1,2),(4,7)   -1.0000000000 -1.0000000000 -1.0000000000
+PASS B1 eta_0=+1 eta_l=+1  b.c. pullbacks vanish; R_int = +1.0 at t=(0.3,0.5),(1,2),(4,7)   1.0000000000 1.0000000000 1.0000000000
+PASS B1 eta_0=-1 eta_l=+1  b.c. pullbacks vanish; R_int = +0.0 at t=(0.3,0.5),(1,2),(4,7)   -0.0000000000 0.0000000000 -0.0000000000
+PASS B1 eta_0=+1 eta_l=-1  b.c. pullbacks vanish; R_int = +0.0 at t=(0.3,0.5),(1,2),(4,7)   0.0000000000 -0.0000000000 0.0000000000
+----------------------------------------------------------------------------------------------------
+[C] 3d N=2 chiral bubble at (H,T) = (1,1): hol root z_0 = 0, source e^{lambda z_1}; boundary u_0,u_1 in [0,inf)
+    convention: int_{X_b} f [dzbar_1][du_0 du_1] ^ omega = (int f dmu) omega  (= vertex blocks [du_0][dz_1 dzbar_1 du_1] after dz_1 ^, sign +1)
+PASS C1 t=('1', '1') lam=1 kappa=('0', '0') eta=+1  route F: omega_3d = -R(eta,kappa) * omega_2d (s = -1)   dt_a: 0.125000000000 / -0.250000000000   dt_b: -0.125000000000 / 0.250000000000
+PASS C1 t=('1', '1') lam=1 kappa=('0', '0') eta=-1  route F: omega_3d = -R(eta,kappa) * omega_2d (s = -1)   dt_a: -0.125000000000 / -0.250000000000   dt_b: 0.125000000000 / 0.250000000000
+PASS C1 t=('2/3', '5/2') lam=3/2 kappa=('0', '0') eta=+1  route F: omega_3d = -R(eta,kappa) * omega_2d (s = -1)   dt_a: 0.186980609418 / -0.373961218837   dt_b: -0.049861495845 / 0.099722991690
+PASS C2 t=('2/3', '5/2') lam=3/2 kappa=('0', '0') eta=+1  route Q (literal wedge, quadrature) = route F   Q: 0.1869806094 -0.0498614958   F: 0.1869806094 -0.0498614958
+PASS C1 t=('2/3', '5/2') lam=3/2 kappa=('0', '0') eta=-1  route F: omega_3d = -R(eta,kappa) * omega_2d (s = -1)   dt_a: -0.186980609418 / -0.373961218837   dt_b: 0.049861495845 / 0.099722991690
+PASS C2 t=('2/3', '5/2') lam=3/2 kappa=('0', '0') eta=-1  route Q (literal wedge, quadrature) = route F   Q: -0.1869806094 0.0498614958   F: -0.1869806094 0.0498614958
+PASS C1 t=('2/3', '5/2') lam=1/2 kappa=('1/2', '-1/3') eta=+1  route F: omega_3d = -R(eta,kappa) * omega_2d (s = -1)   dt_a: 0.047377072310 / -0.124653739612   dt_b: -0.012633885949 / 0.033240997230
+PASS C2 t=('2/3', '5/2') lam=1/2 kappa=('1/2', '-1/3') eta=+1  route Q (literal wedge, quadrature) = route F   Q: 0.0473770723 -0.0126338859   F: 0.0473770723 -0.0126338859
+PASS C1 t=('2/3', '5/2') lam=1/2 kappa=('1/2', '-1/3') eta=-1  route F: omega_3d = -R(eta,kappa) * omega_2d (s = -1)   dt_a: -0.047377072310 / -0.124653739612   dt_b: 0.012633885949 / 0.033240997230
+PASS C2 t=('2/3', '5/2') lam=1/2 kappa=('1/2', '-1/3') eta=-1  route Q (literal wedge, quadrature) = route F   Q: -0.0473770723 0.0126338859   F: -0.0473770723 0.0126338859
+PASS C3 omega_2d = c lambda_1 (t_b dt_a - t_a dt_b)/U^2 = c lambda_1 ds,  s = t_a/U ;  c = -1
+PASS C4 K_2d(lambda_1) = int_{RP^1} omega_2d = +1 lambda_1 ;  htk polygon(2) (root 1, lambda_0 = 1) K = -1   relabel 0<->1: (-1)^D = -1 (CONVENTIONS 2.2); lambda_0 -> lambda_1
+PASS C5 eta=+1  iota_E omega_3d = 0;  K_3d = int_{RP^1} omega_3d = -0.500000000000 = -eta/2 * K_2d
+PASS C5 eta=-1  iota_E omega_3d = 0;  K_3d = int_{RP^1} omega_3d = 0.500000000000 = -eta/2 * K_2d
+PASS C6 eta=+1  d(omega)=0: boundary of [eps,L]^2 integrates to 0; UV faces carry 0.500000 -> -(-eta/2)K_2d orientation of RP^1   faces UV=0.500000 IR=-0.500000
+PASS C6 eta=-1  d(omega)=0: boundary of [eps,L]^2 integrates to 0; UV faces carry -0.500000 -> -(-eta/2)K_2d orientation of RP^1   faces UV=-0.500000 IR=0.500000
+----------------------------------------------------------------------------------------------------
+[D] (H,1) polygon C_{H+1}, uniform eta: omega^{(H,1)}_bdry = s_H R omega^{(H,0)} with R = eta/2 (route F, exact)
+PASS D1 H=1  C_2 at (H,1) half-space / C_2 at (H,0): ratio = s_H * eta/2 for every dt-monomial, s_H = -1   monomials=2
+PASS D1 H=2  C_3 at (H,1) half-space / C_3 at (H,0): ratio = s_H * eta/2 for every dt-monomial, s_H = 1   monomials=3
+PASS D1 H=3  C_4 at (H,1) half-space / C_4 at (H,0): ratio = s_H * eta/2 for every dt-monomial, s_H = 1   monomials=4
+PASS D1 H=4  C_5 at (H,1) half-space / C_5 at (H,0): ratio = s_H * eta/2 for every dt-monomial, s_H = 1   monomials=5
+PASS D1 H=5  C_6 at (H,1) half-space / C_6 at (H,0): ratio = s_H * eta/2 for every dt-monomial, s_H = -1   monomials=6
+PASS D3 s_H = (-1)^{H^2(H+1)/2} (reorder_sign difference: C(H+1,2) H + H(H+1)), H = 1..5   {1: Fraction(-1, 1), 2: Fraction(1, 1), 3: Fraction(1, 1), 4: Fraction(1, 1), 5: Fraction(-1, 1)}
+     H=1  s_H (formula order) = -1 ; block-orientation conversion +1 ; s_H^phys = -1
+     H=2  s_H (formula order) = +1 ; block-orientation conversion +1 ; s_H^phys = +1
+     H=3  s_H (formula order) = +1 ; block-orientation conversion +1 ; s_H^phys = +1
+     H=4  s_H (formula order) = +1 ; block-orientation conversion +1 ; s_H^phys = +1
+     H=5  s_H (formula order) = -1 ; block-orientation conversion +1 ; s_H^phys = -1
+PASS D2 H=1: s_1^phys = -1 (= C1)
+----------------------------------------------------------------------------------------------------
+[E] normalization: closed slot, flux of the 3d and 2d propagators
+PASS E1 d[t^{-1/2} e^{-u^2/t}(du - c (u/t) dt)] = 0  <=>  c = 1/2  (c = 1 of BOUNDARY.md is not closed; m_d = 0 quantities are c-independent)   d-coefficient = (2*c - 1)*(t - 2*u**2)*exp(-u**2/t)/(2*t**(5/2))
+PASS E2 int_0^inf t^{-5/2} e^{-r^2/t} dt = Gamma(3/2)/r^3
+PASS E3 flux(dz^P_3, S^2) = flux(dz^P_2, S^1) = -2*I  =>  3d and 2d propagators carry the same constant   3d -2*I  2d -2*I
+----------------------------------------------------------------------------------------------------
+[F] physical value
+    Theta_bdry = s R Theta_2d = -(eta/2) Theta_2d ;  Theta_2d = 2d (1,0) bubble anomaly of the same letters (beta gamma in V)
+    N (Psi| = 0, eta = -1):  Theta_bdry = +1/2 Theta_(beta gamma) ;  D (Phi| = 0, eta = +1):  Theta_bdry = -1/2 Theta_(beta gamma)
+    kappa^tw_1(beta gamma, V) = Tr_V/(2 pi i)  [NORMALIZATION.md 1.6]  =>  kappa_bdry = -(eta/2) Tr_V/(2 pi i)
+    N-N interval: R_int = -1 => +1 beta gamma (CDG 4.2: N at both ends gives the beta gamma system);  D-D: -1 beta gamma = +1 bc
+====================================================================================================
+checks: 68 PASS, 0 FAIL;  wall 16.7 s
+GUARD: exit 0, peak rss 150 MB, wall 17.7 s

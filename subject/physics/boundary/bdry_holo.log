@@ -1,0 +1,23 @@
+bdry_holo.py
+====================================================================================================
+[H1] d'-closure of image propagators, x = (z_x,u_x), y = (z_y,u_y); phi = x - R y
+     direct      R = id            d'P mod dz: 0
+     topological R(z,u) = (z,-u)   d'P mod dz: 0
+     hol. invol. R(z,u) = (-z,-u)  d'P mod dz: 0
+     Schwarz     R(z,u) = (zb,u)   d'P mod dz: {('dux', 'dzby'): -3*(z_y - zb_x)**2/(4*(u_x**2 - 2*u_x*u_y + u_y**2 - z_x*z_y + z_x*zb_x + z_y*zb_y - zb_x*zb_y)**(5/2)), ('dzby', 'duy'): -3*(z_y - zb_x)**2/(4*(u_x**2 - 2*u_x*u_y + u_y**2 - z_x*z_y + z_x*zb_x + z_y*zb_y - zb_x*zb_y)**(5/2)), ('dzbx', 'dzby'): -3*(u_x - u_y)*(z_y - zb_x)/(8*(u_x**2 - 2*u_x*u_y + u_y**2 - z_x*z_y + z_x*zb_x + z_y*zb_y - zb_x*zb_y)**(5/2))}
+PASS H1a direct, topological image, holomorphic-involution image: d'P = 0 mod (dz_x, dz_y)
+PASS H1b Schwarz image: d'P mod dz = 3 zbar^2/(4 r^5) dzbar_y^(du_x - du_y) + 3 u zbar/(8 r^5) dzbar_x^dzbar_y != 0   components [('dux', 'dzby'), ('dzbx', 'dzby'), ('dzby', 'duy')]
+----------------------------------------------------------------------------------------------------
+[H2] HT-compatible involutions: sigma^* dz in (dz)  =>  sigma = (f(z), g(z,zb,u)), f holomorphic
+     affine involutions f and Fix(f): [(b - z, [b/2]), (z, 'C')]
+PASS H2 Fix(f) is C (f = id) or one point (f = -z + b): never the real curve Im z = 0 (codim 1 in C)
+----------------------------------------------------------------------------------------------------
+[H3] Schwarz image inside the Gaussian: real-pair form, exponent and sources
+PASS H3a min Q = 4 (Im w)^2/(t_a+t_b) = -(w - wbar)^2/(t_a+t_b): w^2, wbar^2 terms (HT class: only w wbar)   Qmin = 4*Y**2/(t_a + t_b)
+PASS H3b <z_1> = (t_b w + t_a wbar)/(t_a+t_b): antiholomorphic in the fixed point   <z_1> = (X*(t_a + t_b) + I*Y*(-t_a + t_b))/(t_a + t_b)
+PASS H3c two free vertices, Schwarz pattern: int e^{-Q + lam.z} d^2z_0 d^2z_1/pi^2 = (det A_x det A_y)^{-1/2} exp(lam(A_x^-1 - A_y^-1)lam/4)   Q=0.170084372095+0.0e+00i  closed=0.170084372095   ||A_x - A_y|| = 1.538
+PASS H3d control, no image (A_y = A_x): = 1/det A, independent of lam (HT: <z z> = 0)   0.248900144718 vs 0.248900144718
+     <z z>_c = <xx> - <yy> = (A_x^-1 - A_y^-1)/2 = [[0.173864, 0.234332], [0.234332, 0.215146]]  (nonzero: holomorphic sources contract with each other)
+====================================================================================================
+checks: 7 PASS, 0 FAIL;  wall 1.4 s
+GUARD: exit 0, peak rss 139 MB, wall 2.6 s

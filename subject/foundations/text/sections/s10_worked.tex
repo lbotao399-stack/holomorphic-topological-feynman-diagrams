@@ -25,3 +25,111 @@ U=\Big(\prod_et_e\Big)\Lambda,\qquad
 \step{4}{Value} $\int_{\Delta^n}d^nt=1/n!$. \qedhere
 \end{proof}
 \origin{check: \texttt{htk.kernel\_exact(graph.banana(n+1),[[3],[-3]])}$\,=3^n/n!$, $n=1,\dots,5$; $R_{1,0,n}=\Q$ \eqref{eq:ring}.}
+
+\begin{definition}[Physical boundary conditions]\label{def:bdryphys}
+Chiral $(\mathbf\Phi,\mathbf\Psi)$ with $e(0)=\mathbf\Phi$; gauge $(\mathbf A,\mathbf B)$ with $e(0)=\mathbf A$ \textup{[CDG \S3.6]}:
+\begin{equation}\label{eq:bdryphys}
+\begin{gathered}
+N:\ \mathbf\Psi|=0\iff\eta=-1,\qquad D:\ \mathbf\Phi|=0\iff\eta=+1,\\
+\mathscr N:\ \mathbf B|=0\iff\eta=-1,\qquad \mathscr D:\ \mathbf A|=0\iff\eta=+1 .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Boundary factor of a cycle]\label{prop:bdrycycle}
+$C_m$: $0\to1\to\dots\to m-1\to0$, all vertices on $[0,\infty)$, $V_f=\emptyset$, $\kappa=0$:
+\begin{equation}\label{eq:bdrycycle}
+\rbox{R(C_m;\eta)=2^{-m-1}\Big[\prod_e(1+\eta_e)-\prod_e(1-\eta_e)\Big]=\begin{cases}\eta/2&\eta_e\equiv\eta\\0&\eta\ \text{mixed}\end{cases}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Rank} $m_\partial=N-|V_b|=0$, $G_\partial=1$; $\det B^\sigma=1-\prod_e\sigma_e$, $\Sigma=\{\prod_e\sigma_e=-1\}$, $|\Sigma|=2^{m-1}$.
+\step{2}{Sign} $\epsilon^\sigma(U^\sigma)^{-1/2}=\operatorname{sgn}\det B^\sigma=+1$ on $\Sigma$.
+\step{3}{Sum} $2^{-m}\sum_{\sigma\in\Sigma}\prod_{\sigma_e=-1}\eta_e=2^{-m}\cdot\tfrac12\big[\prod(1+\eta_e)-\prod(1-\eta_e)\big]$.
+\step{4}{Control} Without image terms each row of $M_{ev}$ sums to $0$, so $\det M\equiv0$.
+\end{proof}
+\origin{replay: \Repo{subject/physics/boundary/bdry_bubble.py} (A1--A5 exact for $m\le7$, quadrature, controls N1--N5).}
+
+\begin{calculation}[Boundary anomaly of the 3d $\mathcal N=2$ chiral]\label{calc:bdrychiral}
+\step{1}{Graph} $a=(0,1)$, $b=(1,0)$; $\mathbb C\times[0,\infty)$; $z_0=0$, source $e^{\lambda z_1}$; $\chi_0=\chi_1=-1$.
+\step{2}{Factorization} Fiber order $[d\bar z_1][du_0du_1]$, Theorem~\ref{thm:bdry}, Proposition~\ref{prop:bdrycycle}:
+\begin{equation*}
+\omega^{(1,1)}_\partial=-R(\eta,\kappa)\,\omega^{(1,0)},\qquad \omega^{(1,0)}=-\lambda_1\frac{t_b\,dt_a-t_a\,dt_b}{(t_a+t_b)^2},\qquad \int_{\mathbb{RP}^1_{>0}}\omega^{(1,0)}=\lambda_1 .
+\end{equation*}
+\step{3}{Normalization} $\int_{S^2}dz\wedge P_3=\oint_{S^1}dz\wedge P_2=-2i$; $\kappa^{\rm tw}_1(\beta\gamma,V)=\mathrm{Tr}_V/(2\pi i)$.
+\step{4}{Value}
+\begin{equation}\label{eq:bdrychiral}
+\rbox{\kappa^\partial_1=-\frac\eta2\,\frac{\mathrm{Tr}_V}{2\pi i}:\qquad N:\ +\tfrac12\,\beta\gamma=-\tfrac12\,T_R\,\mathrm{Tr}f^2,\qquad D:\ -\tfrac12\,\beta\gamma=+\tfrac12\,T_R\,\mathrm{Tr}f^2}
+\end{equation}
+\step{5}{Comparison} DGP (47), (51): $N$: $-\tfrac12$, $D$: $+\tfrac12$ in $f^2$; agreement.
+\step{6}{Interval} Weights $(\eta_0\eta_\ell)^{|n|}$: $R_{\rm int}=\tfrac12(\eta_0+\eta_\ell)$; $N$--$N$: $+1\,\beta\gamma$ (CDG \S4.2); $D$--$D$: $+1\,bc$; $N$--$D$: $0$.
+\end{calculation}
+\origin{replay: \Repo{subject/physics/boundary/bdry_bubble.py} (C1 route F, C2 literal wedge, C4--C6 Schwinger and faces, B1 interval, E1--E3).}
+
+\begin{calculation}[Boundary level of the gauge multiplet]\label{calc:bdrygauge}
+\step{1}{Wick} $\psi_ic^a\rho_a{}^i{}_j\phi^j$, $f_{bc}{}^aB_ac^b_{\rm bg}c^c_q$; contracted pairs moved to the front:
+\begin{equation*}
+W_{\rm chiral}=+\mathrm{tr}_V(\rho_a\rho_b),\qquad W_{\rm gauge}=-\mathrm{tr}_{\rm adj}(\mathrm{ad}_a\mathrm{ad}_b)=-2h\,\mathrm{Tr}(t_at_b) .
+\end{equation*}
+\step{2}{Value} $\Theta^\partial=-\tfrac\eta2\,W\,K^{(1,0)}$, \eqref{eq:bdryphys}:
+\begin{equation}\label{eq:bdrygauge}
+\rbox{\mathscr N:\ +h\,\mathrm{Tr}f^2,\qquad \mathscr D:\ -h\,\mathrm{Tr}f^2,\qquad G_k,\ \mathscr D:\ k_\partial=k-h}
+\end{equation}
+\step{3}{Comparison} DGP (72), (75); CDG (11): $\mathrm{KM}[G_{k-h}]$; agreement. The CS inflow $+k$ is taken from DGP \S2.4.
+\end{calculation}
+\origin{replay: \Repo{subject/physics/boundary/bdry_gauge.py} (Koszul signs, su(2), su(3) structure constants).}
+
+\begin{proposition}[One-loop boundary polygon]\label{prop:bdrypoly}
+$(H,T)$, $T\ge1$, one boundary direction, uniform $\eta$, $V_f^\partial=\emptyset$:
+\begin{equation}\label{eq:bdrypoly}
+\rbox{\omega^{(H,T)}_\partial(C_m)=s_H\,\frac\eta2\,\omega^{(H,T-1)}(C_m),\qquad s_H=(-1)^{H^2(H+1)/2},\qquad \kappa^\partial_H=s_H\,\frac\eta2\,\frac{\mathcal S_H}{H!\,(2\pi i)^H}\ (T=1)}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Factor} Proposition~\ref{prop:bdrycycle}: $G_\partial=1$, scalar $\eta/2$.
+\step{2}{Sign} The reordering sign changes by $\binom{H+1}2H+H(H+1)$ when $\partial$ is added.
+\step{3}{Vanishing} $T\ge2$, $\kappa=0$: every bulk real direction has $m_r=1$ and $\langle x\rangle=0$, so the form is $0$.
+\end{proof}
+\origin{replay: \Repo{subject/physics/boundary/bdry_bubble.py} (D1--D3, $H\le5$); \Repo{subject/physics/boundary/bdry_rows.py} (T0--T2).}
+
+\begin{calculation}[Half-plane Poisson sigma model, wedge]\label{calc:bdrypsm}
+\step{1}{Parity} $\phi(p,h)=\arg(h-p)-\arg(h-\bar p)$: $\eta=+1$, $e(0)=v$, $\chi_v=+1$; at $\kappa=0$, $c_v=0$.
+\step{2}{Sign function}
+\begin{equation*}
+\int_0^\infty f\,dy=\frac1\pi\int_0^\infty\frac{d\kappa}{\kappa}\,(-2i)\,R(\kappa),\qquad c_v=i\sin2\kappa y .
+\end{equation*}
+\step{3}{Schwinger density} $I_F=-4\pi J$, $J=(t_Lt_R)^{-1/2}e^{-1/R}/(2\pi^{3/2}R^{3/2})$, $\int J=\tfrac12$; $c=1\to\tfrac12$: $\tfrac14$; measure: $\tfrac1\pi$.
+\step{4}{Value}
+\begin{equation}\label{eq:bdrypsm}
+\rbox{I_{\rm wedge}=-\tfrac12\ \ (\text{orientation of Theorem~\ref{thm:bdry}}),\qquad |I_{\rm wedge}|=\frac{4}{4\pi^2}\cdot\frac{\pi^2}2=\frac12}
+\end{equation}
+\end{calculation}
+\origin{replay: \Repo{subject/physics/boundary/bdry_rows.py} (P1--P7).}
+
+\begin{calculation}[4d Chern--Simons exchange near a topological boundary]\label{calc:bdrycs}
+\step{1}{Boundary condition} $\mathfrak g=\mathfrak l\oplus\mathfrak l'$, $A|\in\mathfrak l$: $\langle A_{\mathfrak l}A_{\mathfrak l'}\rangle$, $\eta=-1$ at $e(0)=A_{\mathfrak l}$.
+\step{2}{Geometry} Line along $w$ at height $h$ and parameter $z$; ray along $u\ge0$ at $0$; image enters with $-\eta$.
+\step{3}{Integral}
+\begin{equation*}
+\frac{\bar z}{\pi}\int_{\R}ds\int_0^\infty du\Big[\frac1{(s^2+(h-u)^2+|z|^2)^2}-\frac\eta{(s^2+(h+u)^2+|z|^2)^2}\Big]=\begin{cases}1/z&\eta=-1\\ \dfrac1z\dfrac h{\sqrt{h^2+|z|^2}}&\eta=+1\end{cases}
+\end{equation*}
+\step{4}{Value}
+\begin{equation}\label{eq:bdrycs}
+\rbox{r_\partial(z,h)=\sum_{\mathfrak l\otimes\mathfrak l'}\frac1z+\sum_{\mathfrak l'\otimes\mathfrak l}\frac1z\,\frac h{\sqrt{h^2+|z|^2}}}
+\end{equation}
+\step{5}{Reach} $\mathfrak l\otimes\mathfrak l'$: $\chi=-1$, Theorem~\ref{thm:bdry}. $\mathfrak l'\otimes\mathfrak l$: $\chi=+1$, the plain formula gives $0$.
+\end{calculation}
+\origin{replay: \Repo{subject/physics/boundary/bdry_rows.py} (W1--W6).}
+
+\begin{proposition}[No image representation for $\mathrm{Im}\,z\ge0$]\label{prop:bdryhol}
+No involution $\sigma$ of $\C\times\R$ with $\sigma^*dz\in(dz)$ has fixed set $\{\mathrm{Im}\,z=0\}$. The Schwarz image $R_S(z,u)=(\bar z,u)$ satisfies
+\begin{equation}\label{eq:bdryhol}
+\rbox{\begin{gathered}d'\,\phi_{R_S}^*P\equiv\frac{3\bar Z^2}{4r^5}\,d\bar z_y\wedge(du_x-du_y)+\frac{3u\bar Z}{8r^5}\,d\bar z_x\wedge d\bar z_y\neq0\ \ \bmod(dz),\\ \langle zz\rangle_c=\tfrac12\big(A_x^{-1}-A_y^{-1}\big)\neq0\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Involutions} $\sigma=(f(z),g)$, $f$ holomorphic, $f^2=\mathrm{id}$: $f=z$ (fixed set $\C$) or $f=-z+b$ (one point).
+\step{2}{Closure} $\phi_{R_S}^*dz=dz_x-d\bar z_y\notin(dz)$; $\partial_Za=-3\bar Z^2/(4r^5)$, $\partial_Zb=3u\bar Z/(8r^5)$.
+\step{3}{Gaussian} $\mathrm{Re}\,z$ has plain incidence and $\mathrm{Im}\,z$ has signed incidence: $A_x\neq A_y$; the exponent contains $(w-\bar w)^2$.
+\end{proof}
+\origin{replay: \Repo{subject/physics/boundary/bdry_holo.py} (H1--H3).}

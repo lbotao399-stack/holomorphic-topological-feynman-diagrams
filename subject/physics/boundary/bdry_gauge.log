@@ -1,0 +1,43 @@
+bdry_gauge.py
+====================================================================================================
+[A] Koszul signs of the bubble
+    3d chiral (psi c phi): sign +1, survivors ['c0', 'c1']
+    2d beta gamma (beta c gamma): sign +1, survivors ['c0', 'c1']
+    3d gauge (B c_bg c_q): sign -1, survivors ['cb0', 'cb1']
+PASS A1 w_1 = W_3d(chiral)/W_2d(beta gamma) = +1 (same survivors c0 c1)
+PASS A2 gauge loop Koszul sign = -1 (odd c_q in the loop: supertrace)
+PASS A3 chiral sign = +1 for every letter order in the vertex
+PASS A4 gauge sign = -1 for every letter order in the vertex
+----------------------------------------------------------------------------------------------------
+[B] trace normalization: Tr := (1/2h) tr_adj (DGP sec. 2.4.1), T_R: tr_R(t_a t_b) = T_R Tr(t_a t_b)
+PASS B1 su(2): T_fund = 1, gauge Wick weight W_g = -tr_adj = -2h Tr = -4 Tr; off-diagonal 0   diag (T_fund, W_g/Tr, W_c/Tr) = [(1, -4, 1), (1, -4, 1)]
+PASS B1 su(3): T_fund = 1, gauge Wick weight W_g = -tr_adj = -2h Tr = -6 Tr; off-diagonal 0   diag (T_fund, W_g/Tr, W_c/Tr) = [(1, -6, 1), (1, -6, 1)]
+PASS B2 u(1) charge 1: W_c = tr(rho rho) = -q^2 (rho = -i q; Tr f^2 normalization: t = -i) ;  |W_c| = q^2
+PASS B2 u(1) charge 2: W_c = tr(rho rho) = -q^2 (rho = -i q; Tr f^2 normalization: t = -i) ;  |W_c| = q^2
+PASS B2 u(1) charge -3: W_c = tr(rho rho) = -q^2 (rho = -i q; Tr f^2 normalization: t = -i) ;  |W_c| = q^2
+----------------------------------------------------------------------------------------------------
+[C] boundary anomaly coefficients, units: 2d beta gamma in V (W_bg = tr_V) and DGP f^2 (left Weyl +1, (0,2) chiral -1)
+    Theta = -(eta/2) W K_2d;  beta-gamma unit Theta_bg = W_bg K_2d with W_bg = tr_V(rho rho)
+    chiral N (Psi|=0)        eta=-1  W=tr_V      Theta = 1/2 x [tr_R-weighted beta gamma unit]
+    chiral D (Phi|=0)        eta=+1  W=tr_V      Theta = -1/2 x [tr_R-weighted beta gamma unit]
+    gauge script-N (B|=0)    eta=-1  W=-tr_adj   Theta = -1/2 x [tr_R-weighted beta gamma unit]
+    gauge script-D (A|=0)    eta=+1  W=-tr_adj   Theta = 1/2 x [tr_R-weighted beta gamma unit]
+    DGP units: chiral N (Psi|=0)        -1/2 T_R Tr f^2
+    DGP units: chiral D (Phi|=0)        1/2 T_R Tr f^2
+    DGP units: gauge script-N (B|=0)    1 h Tr f^2
+    DGP units: gauge script-D (A|=0)    -1 h Tr f^2
+PASS C1 chiral N: -1/2 T_R Tr f^2  (DGP eq. (51), N)
+PASS C2 chiral D: +1/2 T_R Tr f^2  (DGP eq. (51), D)
+PASS C3 gauge script-N: +h Tr f^2  (DGP eq. (72))
+PASS C4 gauge script-D: -h Tr f^2  (DGP eq. (75))
+----------------------------------------------------------------------------------------------------
+[D] totals with the bulk CS inflow +k Tr f^2 [lit DGP sec. 2.4, bulk on x_perp <= 0]
+PASS D1 U(1)_{1/2} + Phi(q=1), (script-N, N): k + 0 - 1/2 = 0
+PASS D2 U(1)_{-1/2} + Phi(q=1), (script-N, D): k + 0 + 1/2 = 0
+    SU(2)_k: script-D  ->  boundary G-symmetry anomaly (k - 2) Tr f^2 ;  script-N + N_f fund (N)  ->  k + 2 - N_f/2 = 0 required
+    SU(3)_k: script-D  ->  boundary G-symmetry anomaly (k - 3) Tr f^2 ;  script-N + N_f fund (N)  ->  k + 3 - N_f/2 = 0 required
+    SU(4)_k: script-D  ->  boundary G-symmetry anomaly (k - 4) Tr f^2 ;  script-N + N_f fund (N)  ->  k + 4 - N_f/2 = 0 required
+    [lit] CDG HTML v1 eq. (11): Dirichlet boundary algebra KM[G_{k-h}];  script-D column above: k - h  (agrees)
+====================================================================================================
+checks: 15 PASS, 0 FAIL;  wall 0.1 s
+GUARD: exit 0, peak rss 5 MB, wall 0.5 s

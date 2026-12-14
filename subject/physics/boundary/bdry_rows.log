@@ -1,0 +1,39 @@
+bdry_rows.py
+====================================================================================================
+[P] Poisson sigma model, (H,T) = (0,2), upper half plane y >= 0: wedge graph v -> L, v -> R, L = 0, R = 1 on the boundary
+    Kontsevich: phi(p,h) = arg(h-p) - arg(h-pbar)  <=>  image slot with eta = +1, e0 = v (tail); chi_v = (-1)^{out(v)} eta^2 = +1 (odd)
+PASS P1 d alpha_L ^ d alpha_R = y dx dy /(r_L^2 r_R^2)   y/((x**2 + y**2)*(y**2 + (x - 1)**2))
+PASS P2 route A: I_wedge = (2pi)^{-2} int_H dphi_L ^ dphi_R = 4 area/(4 pi^2) = 1/2 ; quadrature   A=1/2 Q=0.5000000000
+PASS P3 controls: no image term -> 1/8 ; eta = -1 (arg(h-p)+arg(h-pbar)) -> pullback (1+eta) = 0 ; unfolding as an even vertex (int over R^2) -> 0   no-image 0.1250000000  R^2 0.00e+00
+PASS P4 route F (thm:bdry at kappa != 0, odd vertex, sgn via kappa-integral) / J(t_L,t_R) = const = 4 pi (measure pi^{-1}, c = 1 slots)   -12.5663706144 -12.5663706144 -12.5663706144 -12.5663706144
+PASS P5 int J dt_L dt_R = B(1/2,1/2) Gamma(1/2)/(2 pi^{3/2}) = 1/2  =>  I_wedge = 1/2 (BK coefficient 1 at O(hbar))   0.5000000000
+PASS P6 control: route F with eta = -1 vanishes identically
+PASS P7 control: odd vertex, kappa = 0: thm:bdry projected source c_v = 0 => plain formula returns 0 != 1/2
+----------------------------------------------------------------------------------------------------
+[T] (H,T) = (1,2) one-loop boundary polygon: hol + bulk real (root fixed) + boundary real (all vertices in [0,inf))
+PASS T0 C_2 at (1,1) and at (1,2) half-space, topological sources 0: form = 0 identically (m_r = 1 odd, <x> = 0)
+PASS T1 C_2 at (1,1) and (1,2) half-space, bulk kappa != 0: both forms = 0 identically (ds ^ ds, rank-1 Schwinger form)
+PASS T0 C_3 at (1,1) and at (1,2) half-space, topological sources 0: form = 0 identically (m_r = 1 odd, <x> = 0)
+PASS T1 C_3 at (1,2) half-space / C_3 at (1,1), bulk kappa != 0: ratio = s eta/2 on every dt-monomial, s = [1.0]   monomials 3
+PASS T0 C_4 at (1,1) and at (1,2) half-space, topological sources 0: form = 0 identically (m_r = 1 odd, <x> = 0)
+PASS T1 C_4 at (1,2) half-space / C_4 at (1,1), bulk kappa != 0: ratio = s eta/2 on every dt-monomial, s = [1.0]   monomials 6
+PASS T2 K^(1,1)(C_3) = 0 at kappa = 0 (htk, two source points)  =>  (1,2) one-loop boundary triangle = s (eta/2) K^(1,1)(C_3) = 0   0 0
+----------------------------------------------------------------------------------------------------
+[W] 4d CS, (H,T) = (1,2), boundary u >= 0 in R^2_(w,u) x C: line 1 along w at height h, z_1 = z;  ray 2 along u from u = 0, z_2 = 0
+    Manin triple g = l + l', b.c. A| in l (A_l'| = 0): <A_l A_l'> has eta = -1 for e0 = A_l end
+PASS W1 literal wedge: direct coefficient of ds du dt = zbar/t, image = -zbar/t: relative sign -1 (times eta)
+PASS W2 int_0^inf t^{-3} e^{-r^2/t} dt = r^{-4}
+PASS W3 h=0.5 |z|^2=1.0  eta=-1 (A_l on line, A_l' on ray): full = pi/|z|^2 ;  eta=+1: strip, ratio h/sqrt(h^2+|z|^2)   Q(-1)=3.1415926536 full=3.1415926536  Q(+1)=1.4049629462 strip=1.4049629462
+PASS W4 h=0.5 |z|^2=1.0  control without image: (full + strip)/2   2.2732777999
+PASS W3 h=2.0 |z|^2=0.3  eta=-1 (A_l on line, A_l' on ray): full = pi/|z|^2 ;  eta=+1: strip, ratio h/sqrt(h^2+|z|^2)   Q(-1)=10.4719755120 full=10.4719755120  Q(+1)=10.1000700492 strip=10.1000700492
+PASS W4 h=2.0 |z|^2=0.3  control without image: (full + strip)/2   10.2860227806
+PASS W3 h=1.0 |z|^2=4.0  eta=-1 (A_l on line, A_l' on ray): full = pi/|z|^2 ;  eta=+1: strip, ratio h/sqrt(h^2+|z|^2)   Q(-1)=0.7853981634 full=0.7853981634  Q(+1)=0.3512407366 strip=0.3512407366
+PASS W4 h=1.0 |z|^2=4.0  control without image: (full + strip)/2   0.5683194500
+PASS W5 h=1/2 z=1 route F: eta=-1 (chi_ray = -1, covered) = bulk full line; times z constant   F(-1)=1.000000000000 bulk=1.000000000000  z*bulk=1.000000000000
+PASS W6 h=1/2 z=1 route F: eta=+1 (chi_ray = +1, odd) returns 0 != strip (not reached by the plain formula)   F(+1)=0.00e+00  true strip/full=0.4472135955
+PASS W5 h=2 z=3/2 route F: eta=-1 (chi_ray = -1, covered) = bulk full line; times z constant   F(-1)=0.666666666667 bulk=0.666666666667  z*bulk=1.000000000000
+PASS W6 h=2 z=3/2 route F: eta=+1 (chi_ray = +1, odd) returns 0 != strip (not reached by the plain formula)   F(+1)=0.00e+00  true strip/full=0.8000000000
+    r_bdry(z,h) = sum_{l (x) l'} (1/z) + sum_{l' (x) l} (1/z) h/sqrt(h^2+|z|^2)   (color: t_a in l on line 1, dual t^a in l' on the ray, and swapped)
+====================================================================================================
+checks: 26 PASS, 0 FAIL;  wall 1.6 s
+GUARD: exit 0, peak rss 151 MB, wall 3.2 s
