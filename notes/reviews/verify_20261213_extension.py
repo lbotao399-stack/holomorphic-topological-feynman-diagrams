@@ -4543,6 +4543,32 @@ def verify_planar_variation():
     return [b/"downset.md"]+[b/(n+e) for n in ("variation","holder_rows") for e in (".md",".py",".json")]
 
 
+def verify_cube_298_integral():
+    b=ROOT/"explore/circuit-general/bulk3-angular/cube"
+    p="2026-12-13-cube298-euler"
+    x,y,z=read(b/"result.json"),read(REV/(p+".json")),read(b/"diagonal.json")
+    m,r=x["pivot"],y["crossed"]
+    require(sum(m["initial"])==r["input"]==53134 and
+            sum(t[-1] for t in m["pivots"])==r["pivots"]==26403 and
+            m["rows"]==r["terminal"]==72652 and m["sha256"]==r["sha256"]
+            and sum(t[-1] for t in x["bridges"])==909353 and
+            z["columns"]==197 and z["rank"]==154,"Signed cube divergences")
+    require(len(x["parts"])==len(y["parts"])==8 and
+            sum(len(t["orders"]) for t in y["parts"])==53 and
+            all(a[k]==d[k] for a,d in zip(x["parts"],y["parts"],strict=True)
+                for k in ("name","rows","moment_basis","channels")),
+            "Eight separate real Euler and word evaluations")
+    t=x["total"]
+    require(t["rows"]==55206 and t["polynomial_checks"]==27 and
+            int(x["floor_at_10_28"])==-38896254174646374 and
+            t["moment_basis"]==t["channels"]==y["total"]=={
+                "1":"152431879628369/319987003392000","z3":"-33733056095591/8147817216000",
+                "z3*z3":"106/49116375","z5":"-20721857/5598720","z7":"35365361/4276800"},
+            "Cube weight seven signed answer")
+    return [b/n for n in ("README.md","diagonal.md","diagonal.json","diagonal.py","pivot.py",
+            "bridge.py","stars.py","evaluate.py","result.json")]+[REV/(p+e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4731,6 +4757,7 @@ def assessment():
     evidence += verify_disk_edges()
     evidence += verify_contact_weights()
     evidence += verify_planar_variation()
+    evidence += verify_cube_298_integral()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
