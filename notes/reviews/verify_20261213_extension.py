@@ -3950,6 +3950,17 @@ def verify_product_threshold():
             for e in (".md",".py",".json")]
 
 
+def verify_reflected_stars():
+    b=ROOT/"explore/circuit-general/bulk3-angular/wagner"
+    x,u=read(b/"obstruction.json"),read(REV/"2026-12-13-obstruction.json")
+    require(len(x["cases"])==63 and x["prime"]==u["prime"]==1000000009 and
+            [x["poles"],x["exterior"]]==u["profiles"] and u["settings"]==1620000 and
+            all(sum(h.values())==400 for h in u["profiles"]) and x["poles"]["7"]==2
+            and x["exterior"]["6"]==70,"Reflected star poles in the two representations")
+    return [d/(n+e) for d,n in ((b,"obstruction"),(REV,"2026-12-13-obstruction"))
+            for e in (".md",".py",".json")]+[REV/"2026-12-13-obstruction.cpp"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4106,6 +4117,7 @@ def assessment():
     evidence += verify_twelve_direct()
     evidence += verify_twistor_first()
     evidence += verify_product_threshold()
+    evidence += verify_reflected_stars()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

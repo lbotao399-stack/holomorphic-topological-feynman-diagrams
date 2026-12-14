@@ -17,6 +17,11 @@ a basis conjecture for periods nor a relation between different
 zeta values. The elimination succeeds on the certified input. The
 choice of pivots need not work for arbitrary powers or current words.
 
+For 400 stars with sources on the arms the [reflection rule](obstruction.md)
+moves a pole from the triangle perimeter to the exterior tree polynomial.
+The [independent certificates](../../../../notes/reviews/2026-12-13-obstruction.md)
+prove positive pole orders on both sides for the complete signed inputs.
+
 [Original scalar generation](scalar.py) · [Reduction](blocks.py) ·
 [Terminal integrals](terminal.py) · [Endpoint proof](endpoint_ext.md) ·
 [Assembly](calculate.py) · [Independent checks](../../../../notes/reviews/2026-12-13-wagner-bare.md)
