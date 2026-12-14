@@ -1,0 +1,28 @@
+part 1: I^{S1} = (-1)^{n(n+1)/2} K_htk, paper lexicographic edge order, reference = last label
+  triangle    n=1  I^{S1} - (75) = 0   I^{S1} + (75) = nonzero
+  bitriangle  n=2  I^{S1} - (96) = 0   I^{S1} + (96) = nonzero
+  tritriangle n=3  I^{S1} - (119) = nonzero   I^{S1} + (119) = 0
+  tritriangle: monomials in (a_v,b_v) of K_htk: 150 ; printed (119) monomials: 150
+part 2: relation (51) at z=0; A = terms with a 3-loop quotient (segment inner), B = all other terms;
+        I_3 = s*I^{S1}_3: s=+1 requires A+B=0, s=-1 (printed (119)) requires -A+B=0
+  (78) square, 1 loops: 4 Laman terms: S=12(m=0,n=1,sigma=+1), S=13(m=0,n=1,sigma=-1), S=24(m=0,n=1,sigma=+1), S=34(m=0,n=1,sigma=-1)
+    sources #1: sum = 0
+    sources #2: sum = 0
+    sources #3: sum = 0
+  (92) square-triangle, 2 loops: 4 Laman terms: S=23(m=0,n=2,sigma=+1), S=24(m=0,n=2,sigma=-1), S=35(m=0,n=2,sigma=+1), S=145(m=1,n=1,sigma=-1)
+    sources #1: sum = 0
+    sources #2: sum = 0
+    sources #3: sum = 0
+  (97) flying V, 2 loops: 6 Laman terms: S=14(m=0,n=2,sigma=+1), S=15(m=0,n=2,sigma=-1), S=24(m=0,n=2,sigma=+1), S=25(m=0,n=2,sigma=-1), S=34(m=0,n=2,sigma=+1), S=35(m=0,n=2,sigma=-1)
+    sources #1: sum = 0
+    sources #2: sum = 0
+    sources #3: sum = 0
+  (108) sliding, 3 loops: 4 Laman terms: S=13(m=0,n=3,sigma=+1), S=15(m=0,n=3,sigma=-1), S=36(m=0,n=3,sigma=+1), S=2456(m=2,n=1,sigma=-1)
+    sources #1: A = 0, B = 0, A+B = 0, -A+B = 0
+    sources #2: A = -323404753/2430000, B = 323404753/2430000, A+B = 0, -A+B = 323404753/1215000
+    sources #3: A = -3852821/108000, B = 3852821/108000, A+B = 0, -A+B = 3852821/54000
+  (114) sliding, 3 loops: 4 Laman terms: S=35(m=0,n=3,sigma=-1), S=46(m=0,n=3,sigma=+1), S=134(m=1,n=2,sigma=+1), S=256(m=1,n=2,sigma=-1)
+    sources #1: A = -60106525/373248, B = 60106525/373248, A+B = 0, -A+B = 60106525/186624
+    sources #2: A = 67327/108000, B = -67327/108000, A+B = 0, -A+B = -67327/54000
+    sources #3: A = 780826459/186624000, B = -780826459/186624000, A+B = 0, -A+B = -780826459/93312000
+RESULT (75), (96) = I^{S1}(lex); (119) = -I^{S1}(lex) = -K_htk(lex); (51) holds at z=0 on (78), (92), (97), (108), (114) with I_3 = +I^{S1}(lex) and fails with the printed sign of (119): PASS
