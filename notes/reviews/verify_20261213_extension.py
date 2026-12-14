@@ -3974,6 +3974,17 @@ def verify_auxiliary_frame():
             for e in (".md",".py",".json")]
 
 
+def verify_paired_triangles():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,u=[read(b/(n+".json")) for n in ("bridge61","paired_triangles")]
+    require(x["graph"]["checks"]==27 and x["graph"]["base"]["det"]==19854 and
+            Fraction(x["graph"]["base"]["jacobian"]) and x["classes"]["conics"]==13 and x["transport"]==3,
+            "Two fixed cubics on 61")
+    require(u["graph"]["settings"]==27 and u["face"]==5 and u["graph"]["base"]["cycle"]==26539
+            and u["control"]=="3*pi/4000","Two star exchanges on 64")
+    return [b/(n+e) for n in ("bridge61","paired_triangles") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4132,6 +4143,7 @@ def assessment():
     evidence += verify_product_threshold()
     evidence += verify_reflected_stars()
     evidence += verify_auxiliary_frame()
+    evidence += verify_paired_triangles()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

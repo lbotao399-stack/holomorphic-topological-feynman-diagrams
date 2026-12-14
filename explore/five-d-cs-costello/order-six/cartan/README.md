@@ -434,4 +434,6 @@ takes all twenty six-loop triangular sums to dimension four. The
 fourteen exterior marks on core 0. On six loops the [direct edge](direct.md)
 on 50, 56 and 59 leaves two variables for eight sums, and the
 [second triangle](doubled.md) on 62 leaves three for two sums.
-The integrated coefficients remain open.
+The [two fixed cubics](bridge61.md) on 61 and the
+[adjacent triangles](paired_triangles.md) on 64 give three-dimensional
+formulas for five further sums. The integrated coefficients remain open.
