@@ -1,0 +1,17 @@
+# standalone runs, one process per row: python3 subject/atlas/guard.py --rss 3000 --wall 1200 -- python3 subject/physics/bench.py ROW
+ROW anom_2d02 PASS 1.3 | GUARD: exit 0, peak rss 130 MB, wall 1.6 s
+ROW anom_2d40 PASS 0.1 | GUARD: exit 0, peak rss 5 MB, wall 0.5 s
+ROW anom_2dN0 PASS 0.1 | GUARD: exit 0, peak rss 5 MB, wall 0.5 s
+ROW anom_4dN1 PASS 1.3 | GUARD: exit 0, peak rss 129 MB, wall 1.6 s
+ROW anom_6d10 PASS 1.3 | GUARD: exit 0, peak rss 129 MB, wall 1.6 s
+ROW anom_10d PASS 1.7 | GUARD: exit 0, peak rss 129 MB, wall 2.1 s
+ROW anom_zero PASS 0.1 | GUARD: exit 0, peak rss 5 MB, wall 0.5 s
+ROW hcs3 PASS 1.0 | GUARD: exit 0, peak rss 130 MB, wall 1.6 s
+ROW sdym PASS 0.9 | GUARD: exit 0, peak rss 88 MB, wall 1.6 s
+ROW sdgr PASS 0.3 | GUARD: exit 0, peak rss 5 MB, wall 0.5 s
+ROW gkw109 FAIL 40.7 | GUARD: exit 0, peak rss 136 MB, wall 41.3 s
+ROW konishi PASS 0.7 | GUARD: exit 0, peak rss 144 MB, wall 1.0 s
+ROW operatope FAIL 0.7 | GUARD: exit 0, peak rss 160 MB, wall 1.1 s
+ROW bgcap PASS 0.4 | GUARD: exit 0, peak rss 133 MB, wall 1.0 s
+ROW ind3d FAIL 5.8 | GUARD: exit 0, peak rss 143 MB, wall 6.3 s
+ROW oz5d FAIL 0.3 | GUARD: exit 0, peak rss 5 MB, wall 0.5 s

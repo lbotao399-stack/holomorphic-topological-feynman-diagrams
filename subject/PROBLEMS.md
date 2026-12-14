@@ -76,6 +76,7 @@ Of 23 coordinates of the sixth-order bare plus decorated sum, 20 are determined;
 
 **B6 (Three-dimensional induced level)** [open] (Paper II)
 Matter representations for which one classical level $k_{\rm eff}$ reproduces the quantum dimensions at zero bare level in every spin; the discrepancy series beyond spin eleven.
+Counterexample to $k_{\rm eff}=\tfrac12\sum\operatorname{tr}XY$: $U(1)$, charges $(1,-1)$, $J=\tfrac72$: $E_\infty(k=0)=3x+5x^2+2x^3\ne H(Q_0(k_{\rm eff}))=2x+3x^2+x^3$ ([bench](physics/BENCHMARKS.md), row ind3d).
 
 **B7 (Star product and Leibniz rule beyond $(2,0)$)** [open]
 $A\star B=\sum_n\frac{\hbar^n}{n!}\{\mathcal I^n,A,B\}$ and $\mathbf Q(A\star B)=(\mathbf QA)\star B\pm A\star\mathbf QB$ are derived on $\mathbb C^2$ and checked as Moyal at $(0,1)$ for $N\le6$; no statement at $(3,0)$, $(4,0)$, $(1,1)$, $(2,1)$.
