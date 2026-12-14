@@ -1,4 +1,4 @@
-# Exact half-plane Poisson sigma model through fourth order
+# Exact half-plane Poisson sigma model through five insertions
 
 This evaluates the boundary weights left open in [the topological calculation](../REPORT.md#6-stretch-b-poisson-sigma-model-on-the-upper-half-plane-heat-kernel-gauge-with-images) and [PLAN §10](../../../../PLAN.md). The physical diagrams have two ordered boundary observables and one outgoing pair at each Poisson vertex. All Poisson tensors and boundary observables may carry arbitrary target-space jets. The weights themselves have been computed in the literature. Here they follow from a separate heat-image calculation by Fourier transformation, directed circulations and a recursion for logarithmic volumes. We use a published period lattice bound. No table of graph values or associativity equations enters their evaluation.
 
@@ -8,6 +8,9 @@ This evaluates the boundary weights left open in [the topological calculation](.
 |2|36|28|4|2|2|24|
 |3|1728|536|26|14|5|48|
 |4|160000|89136|256|145|121|23040|
+|[5](fifth/README.md)|24300000|8644192|3570|2185|1062|46080|
+
+The [fifth-order table](fifth/weights.json) uses an additional phase-boundary reduction. Its [cycle-block argument](fifth/blocks.md) applies to every odd insertion order. The derivation below covers the first four orders.
 
 The insertion order is the power of the star-product parameter. Counting both boundary vertices in a connected graph gives one fewer graph loop than this order. Only these two-observable boundary graphs in the harmonic gauge are covered here.
 

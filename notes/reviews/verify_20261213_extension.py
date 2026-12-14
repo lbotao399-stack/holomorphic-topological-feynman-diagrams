@@ -1870,6 +1870,40 @@ def verify_third_paper():
         REV/("2026-12-13-paper3-"+s+".md") for s in ("sections","transfer")]
 
 
+def verify_half_plane_five():
+    base = ROOT/"explore/circuit-general/topological/boundary-four/fifth"
+    x=read(base/"weights.json")
+    blocks=read(base/"blocks.json")["5"]
+    y=read(REV/"2026-12-13-half-plane-five.json")
+    v=x["order_5"]
+    w=x["weights"]
+    require(len(w)==v["orbits"]==3570 and v["ordered"]==y["orders"]["ordered"]==30**5
+            and v["nonzero_ordered"]==y["orders"]["nonzero_ordered"]==8644192
+            and v["counts"]["integral"]==sum(z["direct"] for z in blocks)==2185
+            and v["integral_nonzero"]==sum(z["nonzero"] for z in blocks)==1062
+            and v["associator_equal_terms"]==11860 and v["omission_defects"]==9814
+            and v["plane_monomials"]==2112, "Five harmonic insertions")
+    from math import gcd
+    for i,group in enumerate(y["groups"]):
+        entries=[Fraction(row["raw"]) for code,row in w.items()
+                 if row["method"]=="integral" and sum(c>="2" for c in code)==4+i]
+        unit=Fraction(group["unit"])
+        ratios=[z/unit for z in entries]
+        require(len(entries)==group["direct"] and sum(map(bool,entries))==group["nonzero"]
+                and all(q.denominator==1 for q in ratios)
+                and gcd(*(q.numerator for q in ratios))==1 and unit==Fraction(1,46080),
+                "Sharp common denominator by aerial loop count")
+    r=y["boundary"]
+    require(r["simplices"]==156902 and r["survivors"]==72173
+            and r["cancelled"]==r["odd_block"]==281
+            and sum(a["direct"] for a in blocks if any(n%2 for n in a["ranks"]))==281
+            and all(not a["nonzero"] for a in blocks if any(n%2 for n in a["ranks"])),
+            "Odd circulation blocks")
+    return [base/f for f in ("README.md","blocks.json","blocks.md","blocks.py","check.py",
+            "graph.py","integrate.cpp","volumes.txt","weights.json")]+[
+            REV/("2026-12-13-half-plane-five"+ext) for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1928,7 +1962,8 @@ def assessment():
     evidence += verify_horizontal()
     evidence += verify_half_plane()
     evidence += verify_third_paper()
-    increments = {"B1": Fraction(1,4), "A1": Fraction(5,16), "A2": Fraction(3,4),
+    evidence += verify_half_plane_five()
+    increments = {"B1": Fraction(1,4), "A1": Fraction(11,32), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(5,16),
                   "B5": Fraction(11,32), "B6": Fraction(23,32), "C4": Fraction(1), "A4": Fraction(15,64), "D3": Fraction(1,4)}
     for row, increment in increments.items():

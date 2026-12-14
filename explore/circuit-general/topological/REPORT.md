@@ -149,8 +149,8 @@ $$I^\star_N={\rm jump}(\theta P^N)=\tfrac12I_N+I_{N+1}=2^{-N}\quad (N\le6),\qqua
 ## 6. Stretch (b): Poisson sigma model on the upper half plane, heat-kernel gauge with images
 
 The [exact boundary calculation](boundary-four/README.md) now
-evaluates the harmonic product through four Poisson vertices for
-arbitrary jets. It gives all 160,000 ordered fourth-order weights
+evaluates the harmonic product through [five Poisson vertices](boundary-four/fifth/README.md) for
+arbitrary jets. It gives all 160,000 fourth-order and 24,300,000 fifth-order weights
 by an independent integration using the published period lattice,
 and verifies associativity on the plane.
 

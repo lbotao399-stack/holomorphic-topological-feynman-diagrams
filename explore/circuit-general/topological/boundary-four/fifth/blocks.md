@@ -1,0 +1,22 @@
+# A vanishing test at every odd insertion order
+
+Take the physical undirected multigraph with **distinct** ground vertices. Assume it is connected. Pick any spanning tree and merge the edges of every fundamental cycle into one block, including transitive merges. Edges on no cycle may be ignored. A block has rank equal to its number of chords. Indeed its fundamental cycles span a direct summand of the real circulation space, supported on those edges, and the different summands have disjoint supports.
+
+**Claim.** At any odd number \(n\) of Poisson vertices, an odd-rank block implies that the harmonic integral vanishes. The conclusion also holds if any coordinate sign change preserving the physical circulation space acts on it by determinant \(-1\).
+
+The [absolute heat integral and Fourier argument](../README.md#the-ordered-height-transform) use no upper bound on \(n\). If the identified graph has a bridge, the internal translation and dilation argument already gives zero. Otherwise use the [extra link construction](README.md#the-extra-edge-and-an-alternating-reduction), including its odd radial integration. Fix one height order and one choice of all lower signs. In signed physical frequencies \(\epsilon_e k_e\) the real coordinates on the identified circulation space are the chords \(W\) from the Fourier calculation. Write each simplex ray in these coordinates as a row of \(M_W \operatorname{diag}(\epsilon_W)\). The orientation part of the Fourier coefficient is
+\[
+ \left(\prod_e\epsilon_e\right)\det((DB)_T)
+       \operatorname{sgn}(\det M_W)
+ =\det B_T\,
+       \operatorname{sgn}\det\big(M_W\operatorname{diag}(\epsilon_W)\big).
+\]
+All other exterior signs are fixed. Thus, after placing the real determinant inside the signed logarithmic volume, the simplices are oriented by a single ambient orientation. The real linear form of any one ray uses **absolute** edge frequencies and does not depend on its orientation signs.
+
+The signs of all physical coordinates cut the half-space \(b\ge0\) into pointed cones. Choose a compatible triangulation using the pulling order on the ray edge sets. A ray has one definite sign pattern on its nonzero coordinates, and two distinct rays in the same cone have distinct supports. Ties across cones can thus be broken arbitrarily. For clarity, pulling restricts to the induced pulling on each face. If the first ray lies outside a face, some facet containing that face misses the ray, and one uses induction inside that facet. If it belongs to the face, cone to it from the face's facets missing it, each obtained by intersecting with a facet missing the ray. This proves compatibility. Equivalently one may refine the cones first, since the Fourier change of variables allows an arbitrary simplicial decomposition.
+
+Apply the alternating row deletion identity of [the fifth-order proof](README.md#the-extra-edge-and-an-alternating-reduction) with \(n\) rows. It holds pointwise on the positive height simplex, also for singular matrices. Its cofactor signs are precisely the signs of the oriented facets opposite each ray. Interior facets cancel in pairs. What remains is the boundary \(b=0\), oriented as the boundary of one half-space. Its dimension is \(n-1\). The surviving rows are computed from its rays alone. The argument works for the complete sum of the odd radial integrands at each fixed positive height ratio, before integrating that ratio, so it requires no termwise convergence at height faces.
+
+This boundary space is exactly the circulation space with the two grounds separate. Every physical bridge has identically zero coordinate there. Changing the signs of all edges in a block preserves the space and has determinant \((-1)^{\mathrm{rank}}\) on it. More generally any coordinate sign change preserving that space preserves the boundary fan, its pulling order by supports and the absolute frequencies on all rays. If it reverses orientation, every volume contribution matches its negative. This proves the claim.
+
+Running [blocks.py](blocks.py) on the stored direct integrals yields [blocks.json](blocks.json). At third order the claim detects 3 zeros with ranks \(1,1\). At fifth order it detects \(3+36+242=281\) zeros with respective ranks \(1,1,1,1\), \(1,1,2\), and \(1,3\). Even ranks do allow nonzero answers. With ranks \(2,2\) the graph 0102021212 has raw weight \(1/288\). The same rank pattern occurs on 88 vanishing representatives, so the test is one-sided.
