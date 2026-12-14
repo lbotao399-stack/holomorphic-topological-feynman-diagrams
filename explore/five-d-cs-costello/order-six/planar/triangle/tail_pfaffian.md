@@ -275,3 +275,8 @@ by another two vertices. For five active vertices the
 [uniform denominator theorem](active_poles.md) also evaluates
 three integrations on every elementary disk and proves sharpness
 on the five resulting signed densities.
+The [independent calculation](../../../../../notes/reviews/2026-12-13-active-bundles.md)
+reconstructs them by edge interpolation and Gaussian quadrature.
+The [relative scale formulas](separating_tail.md) cover all 411
+survivors with separators. The [harmonic height rank](rooted_rigidity.md)
+and its exact distribution hold for arbitrary size.

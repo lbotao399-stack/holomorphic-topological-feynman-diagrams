@@ -4850,6 +4850,19 @@ def verify_twelve_irreducible_signs():
     return [b/(s+e) for s in names for e in (".py",".json",".md")]
 
 
+def verify_separation_and_rigidity():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x,y=(read(b/(n+".json")) for n in ("rooted_rigidity","separating_tail"))
+    z=read(REV/"2026-12-13-active-bundles.json")
+    require(len(x["tower"])==12 and x["tower"][-1]==[47,169667,148189,975361,907284]
+            and sum(sum(n for i,n in r["ranks"]) for r in x["census"])==136248
+            and y["test_count"]==1233 and y["signed_stacked"]==[[-1,81],[1,81]]
+            and sum(r[1] for r in y["signature"])==411
+            and len(z)==12 and all(len(v)==3 and all(v) for _,v in z),
+            "Height rank, all separating scales and independent elementary split integrals")
+    return [a/(n+e) for a,n in ((b,"rooted_rigidity"),(b,"separating_tail"),(REV,"2026-12-13-active-bundles")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5058,6 +5071,7 @@ def assessment():
     evidence += verify_active_disk_poles()
     evidence += verify_integrated_fan()
     evidence += verify_twelve_irreducible_signs()
+    evidence += verify_separation_and_rigidity()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
