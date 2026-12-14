@@ -126,6 +126,22 @@ I_{q'}(S;\alpha)=\prod B(a_1,a_2)\;I_{q'}(K_4;\alpha'),\quad \alpha'\in\mathbb Z
 \end{proof}
 \origin{check: atlas values with $n\le3$: $1{,}026/1{,}026$ in \eqref{eq:lowloop} ($587$ at $T=0$, $562$ of them at $n=3$; $439$ at $T=1$); \Repo{subject/foundations/checks/sp_kernels.py}.}
 
+\begin{proposition}[Cost of series--parallel evaluation]\label{prop:spcost}
+$G$ $2$-connected SP, $N=|I|$; $\Gamma\in\mathcal G_{H,T}(n)$ SP, $N=Dn+1$, $|V|=(D-1)n+2$, $q'$ of Corollary~\ref{cor:spkernel}:
+\begin{equation}\label{eq:spcost}
+\rbox{I_q(G;\alpha)=\frac{\Gamma(a_1)\Gamma(a_2)}{\Gamma(q)}\prod_{j=1}^{N-2}B(x_j,y_j),\qquad
+\#\big\{\alpha:\ c_{\beta\alpha}\ne0\big\}\le\binom{nq'-1}{N-1}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Moves} Series and parallel moves of Theorem~\ref{thm:sp} lower $|I|$ by $1$; $2$-connected SP $\to$ bigon in $N-2$ moves; Step 3 of Theorem~\ref{thm:sp}.
+\step{2}{Monomials} Corollary~\ref{cor:spkernel}, Step 2; $f_k$: coefficient of $\bigwedge_{e\ne k}dt_e$, $f_k=\pm g\,t_k$ $\forall k$ $\Rightarrow$ $t_0\,|\,P$; $\Omega_\Gamma(ct)=\Omega_\Gamma(t)$:
+\begin{equation*}
+\frac{P}{t_0}\in\Q[\lambda][t]_{nq'-N},\qquad \#\{\text{monomials of degree }nq'-N\text{ in }N\text{ variables}\}=\binom{nq'-1}{N-1}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{SP recognition and decomposition tree in $O(N)$: Valdes--Tarjan--Lawler (1982); check: Beta products, \Repo{subject/foundations/checks/sp_periods.py}.}
+
 \begin{theorem}[Four-loop cores; conditional]\label{thm:three}
 Inputs: Chetyrkin--Tkachov reduction, Baikov--Chetyrkin depths, $\zeta(3)\notin\Q$; $G\in\{\mathrm{prism},K_5-e,K_{3,3},K_5\}$, $q\in\mathbb Z$:
 \begin{equation}\label{eq:three}

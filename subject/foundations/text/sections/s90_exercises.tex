@@ -113,3 +113,31 @@ $N=3$, $V^a_b=\{X,Y\}$: $m_a=3-2=1$, $k=2\cdot3-6=0$; holomorphic: $\mathcal A^a
 \end{equation*}
 \end{proof}
 \origin{check: chain term of \Repo{subject/foundations/defects/check_defect.py} ($63$ form terms, exact).}
+
+\begin{calculation}[Exercise 9: the two-loop kernel at $(H,T)=(1,1)$]\label{ex:K4e11}
+$\Gamma=K_4-e$: $e_0=01$, $e_1=02$, $e_2=21$, $e_3=03$, $e_4=31$, $v_*=3$, $\sum_v\lambda_v=0$. Show
+\begin{equation}\label{eq:ex-K4e11}
+\rbox{\mathcal K_{K_4-e}(\lambda;0)=-\frac\pi3\,\lambda_2\lambda_3}
+\end{equation}
+\end{calculation}
+\begin{proof}[Solution]
+\step{1}{Degree} $\deg_\lambda\mathcal K=nH=2$; Corollary~\ref{cor:lowloop}, $n=2$, $T=1$: $\mathcal K\in\pi\,\Q[\lambda]$.
+\step{2}{Zeros} $\lambda_2=0$: $y_{e_1}=y_{e_2}$; $\psi_r$, $M$ depend on $(t_1,t_2)$ through $s=t_1+t_2$, $\varpi(t)=(t_0,t_1+t_2,t_3,t_4)$:
+\begin{equation*}
+\Omega_\Gamma=\varpi^*\omega,\quad \deg\omega=4,\ \ \iota_E\omega=0\ \text{on}\ \R^4\ \Rightarrow\ \omega=0;\qquad \lambda_2\,|\,\mathcal K,\ \ \lambda_3\,|\,\mathcal K\ (\text{same move}).
+\end{equation*}
+\step{3}{Value} $\mathcal K=c\,\lambda_2\lambda_3$, $c\in\pi\Q$; Theorem~\ref{thm:sp} route at $\lambda=(\lambda_0,\lambda_1,\lambda_2)$, nine rational points: $c=-\pi/3$. \qedhere
+\end{proof}
+\origin{check: \Repo{subject/evaluator/evaluate.py}, route series--parallel; least-squares fit of six monomials, residual $0$.}
+
+\begin{calculation}[Exercise 10: the half-space bubble by hand]\label{ex:bdry}
+Calculation~\ref{calc:bdry} at $\kappa=0$: derive \eqref{eq:bdrybubble} from Definition~\ref{def:bdry} without unfolding.
+\end{calculation}
+\begin{proof}[Solution]
+$P_t(x)|_{du}=t^{-1/2}e^{-x^2/t}dx$; $a=e^{-(u_0-u_1)^2/t_0}$, $b=\eta e^{-(u_0+u_1)^2/t_0}$, $c=e^{-(u_0-u_1)^2/t_1}$, $d=\eta e^{-(u_0+u_1)^2/t_1}$:
+\begin{gather*}
+\sqrt{t_0t_1}\,p_0\wedge p_1=\big((a+b)du_0+(b-a)du_1\big)\wedge\big((d-c)du_0+(c+d)du_1\big)=2(ad+bc)\,du_0\wedge du_1,\\
+ad+bc\ \text{even in }u_0,\ u_1;\qquad x=u_0-u_1,\ y=u_0+u_1,\ du_0\,du_1=\tfrac12dx\,dy,\\
+\int_{[0,\infty)^2}\frac{2(ad+bc)}{\sqrt{t_0t_1}}\,\frac{du_0\,du_1}{\pi}=\frac14\cdot\frac{2\eta}{\pi\sqrt{t_0t_1}}\cdot2\cdot\frac12\,\pi\sqrt{t_0t_1}=\frac\eta2 .\qedhere
+\end{gather*}
+\end{proof}

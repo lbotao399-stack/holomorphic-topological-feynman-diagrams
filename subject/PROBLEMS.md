@@ -31,10 +31,11 @@ Known ([first irrational period](../explore/ht-families/README.md#first-irration
 - $(H\ge3,0)$: irrational from $n=3$ ($\tfrac{39-32\zeta_3}{67200}$); $\mathcal P_{H,0}(3)$ generates $\mathbb Q(\zeta_3)$.
 - $H\ge2$, $n\ge4$: the generated field contains $\mathbb Q(\zeta_3,\zeta_5)$.
 - $T=1$: $W_n$ at half-integer $q$: $\pi^{n/2}\operatorname{span}_{\mathbb Q}\{1,\pi^2,\dots,\pi^{n-2}\}$; prism and $K_{3,3}$: $\mathbb Q\pi^2+\mathbb Q\pi^4$.
-Proved 2026-12-14 for every series–parallel $G$ and every loop order ([foundations text](foundations/text/main.pdf) Theorem 8.6): $\dim_{\mathbb Q}\mathcal P_q(G)\le1$, $\mathcal P_q(G)\subseteq\mathbb Q$ or $\mathbb Q\pi^{k(G)}$; $k(C_3\Vert C_3)=4=h$, $k(\Theta)=1=h/2$. Open: the kernel statement $\mathcal K_\Gamma\in\mathcal P_q(\Gamma)$ in the canon.
+Proved 2026-12-14 for every series–parallel $G$ and every loop order ([foundations text](foundations/text/main.pdf) Theorem 8.6): $\dim_{\mathbb Q}\mathcal P_q(G)\le1$, $\mathcal P_q(G)\subseteq\mathbb Q$ or $\mathbb Q\pi^{k(G)}$; $k(C_3\Vert C_3)=4=h$, $k(\Theta)=1=h/2$. Done 2026-12-14: kernels of every SP graph at $T\le1$, all $n$, all current words (Corollary 8.8; atlas 897/897); value field of every kernel with $n\le3$ (Corollary 8.9; atlas 1,026/1,026). Open: $n=4$ non-SP cores at $T=1$ (prism, $K_{3,3}$: $\mathbb Q\pi^2+\mathbb Q\pi^4$ at the period level only); exact zero pattern of SP kernels at $T=1$ ($D=2$, $n=4$, $k=4$: 0/1 nonzero; $D=3$, $n=4$, $k=4$: 9/9 nonzero).
 
-**A6 (Cost bound)** [open]
+**A6 (Cost bound)** [partial]
 A bound $\mathrm{cost}(\Gamma,\varepsilon)\le\mathrm{poly}(|V|,\log\varepsilon^{-1})$ for the certified rational series of a fixed core (Paper I §6.2: sufficient order exists, no practical bound).
+Done 2026-12-14 for SP graphs ([foundations text](foundations/text/main.pdf) Proposition 8.10): $I_q(G;\alpha)$ = bigon $\times\prod_{j\le N-2}B(x_j,y_j)$, $\#\{\alpha\}\le\binom{nq'-1}{N-1}$. Open: non-SP cores; a bound polynomial in $|V|$ for the kernel at fixed $n$.
 
 **A7 (Topological contacts at $T=1$)** [open]
 Extend the purely holomorphic scalar period theorem to the contact distributions of a general $T=1$ theory (5d Chern–Simons): $\mathcal K^{\rm phys}_\Gamma=\mathcal K_\Gamma+\sum_{\text{contacts}}\delta$-terms; their period span.
