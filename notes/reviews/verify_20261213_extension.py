@@ -4288,6 +4288,23 @@ def verify_cube_first():
     return [b/("cube_first"+e) for e in (".py",".md",".json")]
 
 
+def verify_bulk_probe():
+    b=ROOT/"explore/twisted-holography-N4/annular-handle/unmarked"
+    m,s,g=[read(b/("bulk-"+k+".json")) for k in ("moments","support","gravitons")]
+    a,t=[read(REV/("2026-12-13-"+k+".json")) for k in ("bulk-cycle","tilted-gravitons")]
+    require(m["sphere_checks"]==969 and len(m["linking"])==5 and m["sextic"][
+                "coefficient_t7_on_w2_plus_w1_squared"]=="-8/45927"
+            and len(a["critical"])==3 and len(a["gaps"])==len(s["sharp"])==24
+            and len(s["grids"])==10 and len(s["recovery"])==20,
+            "Finite-rank scalar measurement and critical points of the cubic probe")
+    require(g["exterior"]==32 and g["counts"]["three_slot_tests"]==400 and len(g["raw"])==4
+            and (t["exterior_generators"],t["jet_momentum_degree"],t["tests"])==(7,3,3200),
+            "Cyclic three-slot pairing and rooted bracket with tangent jets")
+    return [b/"bulk-cycle.md"]+[b/("bulk-"+name+e)
+        for name in ("moments","support","gravitons") for e in (".md",".py",".json")]+[
+        REV/("2026-12-13-"+name+e) for name in ("bulk-cycle","tilted-gravitons") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4463,6 +4480,7 @@ def assessment():
     evidence += verify_odd_tetra()
     evidence += verify_cubeone()
     evidence += verify_cube_first()
+    evidence += verify_bulk_probe()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

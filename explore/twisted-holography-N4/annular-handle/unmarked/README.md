@@ -48,6 +48,17 @@ secondary bracket in this sector at finite unitary rank.
 The [order of a marked product](../../../../notes/reviews/2026-12-13-graviton-order.md)
 is sharp for every number of factors.
 
+The [compact three-slot probe](bulk-cycle.md) measures a supplied
+scalar source. A [finite-rank condition](bulk-moments.md)
+distinguishes possible formal moments. On [punctured fields](bulk-support.md)
+one can instead test regularity along affine lines. A
+[single cubic perturbation](../../../../notes/reviews/2026-12-13-bulk-cycle.md)
+suffices in the formal test. The [graded measurement](bulk-gravitons.md)
+recovers the individual normalizable graviton modes. Their
+[rooted secondary bracket](../../../../notes/reviews/2026-12-13-tilted-gravitons.md)
+retains independent tangent jets. The general interacting source
+for a composite handle insertion remains open.
+
 ## Degree and symmetry hypotheses
 
 On $X=\mathbb C^2_z\times(\mathbb C^3_w\setminus0)$ use the flat
