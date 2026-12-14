@@ -148,6 +148,12 @@ $$I^\star_N={\rm jump}(\theta P^N)=\tfrac12I_N+I_{N+1}=2^{-N}\quad (N\le6),\qqua
 
 ## 6. Stretch (b): Poisson sigma model on the upper half plane, heat-kernel gauge with images
 
+The [exact boundary calculation](boundary-four/README.md) now
+evaluates the harmonic product through four Poisson vertices for
+arbitrary jets. It gives all 160,000 ordered fourth-order weights
+by an independent integration using the published period lattice,
+and verifies associativity on the plane.
+
 Option (a) is evaluated for straight Wilson lines at separated spectral parameters in the [four-dimensional Chern–Simons crossing calculation](../../line-defects/4d-cs-crossing/README.md).
 
 $$\frac{d\phi(p,h)}{2\pi}=\int_0^\infty dt\,\big[\psi(h-p;t)-\psi(h-\bar p;t)\big],\quad \psi(Z;t)=\frac{e^{-|Z|^2/t}}{2\pi t^2}(Z^1dZ^2-Z^2dZ^1),\quad \phi(p,h)=\arg(h-p)-\arg(h-\bar p)$$

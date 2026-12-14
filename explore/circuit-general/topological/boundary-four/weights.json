@@ -1,0 +1,2056 @@
+{
+  "orders": {
+    "1": {
+      "ordered": 2,
+      "nonzero_ordered": 2,
+      "orbits": 1,
+      "counts": {
+        "integral": 1
+      },
+      "integral_nonzero": 1,
+      "plane_monomials": 2,
+      "raw_denominator": 2,
+      "associator_equal_terms": 6,
+      "omission_defects": 4
+    },
+    "2": {
+      "ordered": 36,
+      "nonzero_ordered": 28,
+      "orbits": 4,
+      "counts": {
+        "product": 1,
+        "integral": 2,
+        "scale": 1
+      },
+      "integral_nonzero": 2,
+      "plane_monomials": 15,
+      "raw_denominator": 24,
+      "associator_equal_terms": 63,
+      "omission_defects": 42
+    },
+    "3": {
+      "ordered": 1728,
+      "nonzero_ordered": 536,
+      "orbits": 26,
+      "counts": {
+        "product": 4,
+        "odd stabilizer": 4,
+        "integral": 14,
+        "scale": 4
+      },
+      "integral_nonzero": 5,
+      "plane_monomials": 58,
+      "raw_denominator": 48,
+      "associator_equal_terms": 312,
+      "omission_defects": 240
+    },
+    "4": {
+      "ordered": 160000,
+      "nonzero_ordered": 89136,
+      "orbits": 256,
+      "counts": {
+        "product": 30,
+        "odd stabilizer": 21,
+        "integral": 145,
+        "scale": 60
+      },
+      "integral_nonzero": 121,
+      "plane_monomials": 539,
+      "raw_denominator": 23040,
+      "associator_equal_terms": 2802,
+      "omission_defects": 1960
+    }
+  },
+  "weights": {
+    "01": {
+      "orbit": 1,
+      "raw": "1/2",
+      "method": "integral",
+      "coefficients": {
+        "01": "1"
+      }
+    },
+    "0101": {
+      "orbit": 1,
+      "raw": "1/4",
+      "method": "product",
+      "coefficients": {
+        "0101": "1/2"
+      }
+    },
+    "0102": {
+      "orbit": 4,
+      "raw": "1/12",
+      "method": "integral",
+      "coefficients": {
+        "0102": "1/3",
+        "0112": "-1/3"
+      }
+    },
+    "0302": {
+      "orbit": 2,
+      "raw": "0",
+      "method": "scale"
+    },
+    "0312": {
+      "orbit": 2,
+      "raw": "-1/24",
+      "method": "integral",
+      "coefficients": {
+        "0312": "-1/6"
+      }
+    },
+    "010101": {
+      "orbit": 1,
+      "raw": "1/8",
+      "method": "product",
+      "coefficients": {
+        "010101": "1/6"
+      }
+    },
+    "010102": {
+      "orbit": 12,
+      "raw": "1/24",
+      "method": "product",
+      "coefficients": {
+        "010102": "1/3",
+        "010112": "-1/3"
+      }
+    },
+    "010123": {
+      "orbit": 3,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "010202": {
+      "orbit": 6,
+      "raw": "1/24",
+      "method": "integral",
+      "coefficients": {
+        "010202": "1/6",
+        "011212": "1/6"
+      }
+    },
+    "010203": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "integral"
+    },
+    "010212": {
+      "orbit": 6,
+      "raw": "0",
+      "method": "integral"
+    },
+    "010213": {
+      "orbit": 12,
+      "raw": "-1/48",
+      "method": "integral",
+      "coefficients": {
+        "010213": "-1/6",
+        "010412": "-1/6"
+      }
+    },
+    "010223": {
+      "orbit": 12,
+      "raw": "-1/48",
+      "method": "integral",
+      "coefficients": {
+        "010223": "-1/6",
+        "011223": "-1/6"
+      }
+    },
+    "010403": {
+      "orbit": 6,
+      "raw": "0",
+      "method": "product"
+    },
+    "010413": {
+      "orbit": 6,
+      "raw": "-1/48",
+      "method": "product",
+      "coefficients": {
+        "010413": "-1/6"
+      }
+    },
+    "010423": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "integral"
+    },
+    "012423": {
+      "orbit": 3,
+      "raw": "0",
+      "method": "integral"
+    },
+    "030202": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "scale"
+    },
+    "030212": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "integral"
+    },
+    "030223": {
+      "orbit": 6,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "030402": {
+      "orbit": 4,
+      "raw": "0",
+      "method": "scale"
+    },
+    "030412": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "integral"
+    },
+    "030413": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "integral"
+    },
+    "030423": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "scale"
+    },
+    "031203": {
+      "orbit": 12,
+      "raw": "-1/48",
+      "method": "integral",
+      "coefficients": {
+        "031203": "-1/6",
+        "031212": "1/6"
+      }
+    },
+    "031223": {
+      "orbit": 6,
+      "raw": "-1/48",
+      "method": "integral",
+      "coefficients": {
+        "031223": "-1/6"
+      }
+    },
+    "031423": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "integral"
+    },
+    "032403": {
+      "orbit": 6,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "032413": {
+      "orbit": 6,
+      "raw": "0",
+      "method": "integral"
+    },
+    "032423": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "scale"
+    },
+    "342423": {
+      "orbit": 1,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "01010101": {
+      "orbit": 1,
+      "raw": "1/16",
+      "method": "product",
+      "coefficients": {
+        "01010101": "1/24"
+      }
+    },
+    "01010102": {
+      "orbit": 24,
+      "raw": "1/48",
+      "method": "product",
+      "coefficients": {
+        "01010102": "1/6",
+        "01010112": "-1/6"
+      }
+    },
+    "01010123": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "01010202": {
+      "orbit": 24,
+      "raw": "1/48",
+      "method": "product",
+      "coefficients": {
+        "01010202": "1/6",
+        "01011212": "1/6"
+      }
+    },
+    "01010203": {
+      "orbit": 24,
+      "raw": "1/144",
+      "method": "product",
+      "coefficients": {
+        "01010203": "1/18",
+        "01011213": "1/18"
+      }
+    },
+    "01010204": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "product"
+    },
+    "01010212": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "product"
+    },
+    "01010213": {
+      "orbit": 24,
+      "raw": "-1/144",
+      "method": "product",
+      "coefficients": {
+        "01010213": "-1/9"
+      }
+    },
+    "01010214": {
+      "orbit": 48,
+      "raw": "-1/96",
+      "method": "product",
+      "coefficients": {
+        "01010214": "-1/6",
+        "01010512": "-1/6"
+      }
+    },
+    "01010223": {
+      "orbit": 48,
+      "raw": "-1/144",
+      "method": "integral",
+      "coefficients": {
+        "01010223": "-1/9",
+        "01011223": "-1/9"
+      }
+    },
+    "01010224": {
+      "orbit": 48,
+      "raw": "-1/96",
+      "method": "product",
+      "coefficients": {
+        "01010224": "-1/6",
+        "01011224": "-1/6"
+      }
+    },
+    "01010234": {
+      "orbit": 48,
+      "raw": "-1/288",
+      "method": "integral",
+      "coefficients": {
+        "01010234": "-1/18",
+        "01011234": "-1/18"
+      }
+    },
+    "01010504": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "product"
+    },
+    "01010514": {
+      "orbit": 12,
+      "raw": "-1/96",
+      "method": "product",
+      "coefficients": {
+        "01010514": "-1/12"
+      }
+    },
+    "01010523": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "01010524": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "product"
+    },
+    "01012323": {
+      "orbit": 6,
+      "raw": "17/1440",
+      "method": "integral",
+      "coefficients": {
+        "01012323": "17/360"
+      }
+    },
+    "01012324": {
+      "orbit": 24,
+      "raw": "1/384",
+      "method": "integral",
+      "coefficients": {
+        "01012324": "1/24"
+      }
+    },
+    "01012524": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "product"
+    },
+    "01012534": {
+      "orbit": 12,
+      "raw": "1/1440",
+      "method": "integral",
+      "coefficients": {
+        "01012534": "1/180"
+      }
+    },
+    "01020202": {
+      "orbit": 8,
+      "raw": "1/80",
+      "method": "integral",
+      "coefficients": {
+        "01020202": "1/30",
+        "01121212": "-1/30"
+      }
+    },
+    "01020203": {
+      "orbit": 48,
+      "raw": "1/360",
+      "method": "integral",
+      "coefficients": {
+        "01020203": "2/45",
+        "01121213": "-2/45"
+      }
+    },
+    "01020212": {
+      "orbit": 24,
+      "raw": "-1/240",
+      "method": "integral",
+      "coefficients": {
+        "01020212": "-1/30",
+        "01021212": "1/30"
+      }
+    },
+    "01020213": {
+      "orbit": 48,
+      "raw": "-13/1440",
+      "method": "integral",
+      "coefficients": {
+        "01020213": "-13/90",
+        "01041212": "13/90"
+      }
+    },
+    "01020223": {
+      "orbit": 48,
+      "raw": "-7/1440",
+      "method": "integral",
+      "coefficients": {
+        "01020223": "-7/90",
+        "01121223": "7/90"
+      }
+    },
+    "01020234": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "01020303": {
+      "orbit": 24,
+      "raw": "1/240",
+      "method": "integral",
+      "coefficients": {
+        "01020303": "1/30",
+        "01121313": "-1/30"
+      }
+    },
+    "01020304": {
+      "orbit": 48,
+      "raw": "-1/720",
+      "method": "integral",
+      "coefficients": {
+        "01020304": "-1/45",
+        "01121314": "1/45"
+      }
+    },
+    "01020312": {
+      "orbit": 48,
+      "raw": "1/720",
+      "method": "integral",
+      "coefficients": {
+        "01020312": "1/45",
+        "01021214": "-1/45"
+      }
+    },
+    "01020313": {
+      "orbit": 48,
+      "raw": "1/480",
+      "method": "integral",
+      "coefficients": {
+        "01020313": "1/30",
+        "01041214": "-1/30"
+      }
+    },
+    "01020314": {
+      "orbit": 48,
+      "raw": "-1/1440",
+      "method": "integral",
+      "coefficients": {
+        "01020314": "-1/90",
+        "01041512": "1/90"
+      }
+    },
+    "01020323": {
+      "orbit": 48,
+      "raw": "1/1440",
+      "method": "integral",
+      "coefficients": {
+        "01020323": "1/90",
+        "01121323": "-1/90"
+      }
+    },
+    "01020324": {
+      "orbit": 48,
+      "raw": "-1/480",
+      "method": "integral",
+      "coefficients": {
+        "01020324": "-1/30",
+        "01121324": "1/30"
+      }
+    },
+    "01020334": {
+      "orbit": 48,
+      "raw": "-1/360",
+      "method": "integral",
+      "coefficients": {
+        "01020334": "-2/45",
+        "01121334": "2/45"
+      }
+    },
+    "01020504": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "product"
+    },
+    "01020512": {
+      "orbit": 48,
+      "raw": "-1/480",
+      "method": "integral",
+      "coefficients": {
+        "01020512": "-1/30",
+        "01021213": "1/30"
+      }
+    },
+    "01020513": {
+      "orbit": 48,
+      "raw": "-1/240",
+      "method": "integral",
+      "coefficients": {
+        "01020513": "-1/15",
+        "01041213": "1/15"
+      }
+    },
+    "01020514": {
+      "orbit": 48,
+      "raw": "-1/288",
+      "method": "product",
+      "coefficients": {
+        "01020514": "-1/18",
+        "01041312": "1/18"
+      }
+    },
+    "01020523": {
+      "orbit": 48,
+      "raw": "-1/480",
+      "method": "integral",
+      "coefficients": {
+        "01020523": "-1/30",
+        "01121523": "1/30"
+      }
+    },
+    "01020524": {
+      "orbit": 48,
+      "raw": "-1/720",
+      "method": "integral",
+      "coefficients": {
+        "01020524": "-1/45",
+        "01121524": "1/45"
+      }
+    },
+    "01020534": {
+      "orbit": 48,
+      "raw": "1/1440",
+      "method": "integral",
+      "coefficients": {
+        "01020534": "1/90",
+        "01121534": "-1/90"
+      }
+    },
+    "01021223": {
+      "orbit": 48,
+      "raw": "1/360",
+      "method": "integral",
+      "coefficients": {
+        "01021223": "2/45",
+        "01021224": "-2/45"
+      }
+    },
+    "01021234": {
+      "orbit": 24,
+      "raw": "-1/480",
+      "method": "integral",
+      "coefficients": {
+        "01021234": "-1/30"
+      }
+    },
+    "01021313": {
+      "orbit": 24,
+      "raw": "1/120",
+      "method": "integral",
+      "coefficients": {
+        "01021313": "1/15",
+        "01041204": "-1/15"
+      }
+    },
+    "01021314": {
+      "orbit": 48,
+      "raw": "1/1440",
+      "method": "integral",
+      "coefficients": {
+        "01021314": "1/90",
+        "01040512": "-1/90"
+      }
+    },
+    "01021323": {
+      "orbit": 48,
+      "raw": "1/128",
+      "method": "integral",
+      "coefficients": {
+        "01021323": "1/8",
+        "01041224": "-1/8"
+      }
+    },
+    "01021324": {
+      "orbit": 48,
+      "raw": "1/11520",
+      "method": "integral",
+      "coefficients": {
+        "01021324": "1/720",
+        "01041223": "-1/720"
+      }
+    },
+    "01021334": {
+      "orbit": 48,
+      "raw": "-11/2880",
+      "method": "integral",
+      "coefficients": {
+        "01021334": "-11/180",
+        "01041234": "-11/180"
+      }
+    },
+    "01021514": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "product"
+    },
+    "01021523": {
+      "orbit": 48,
+      "raw": "1/576",
+      "method": "integral",
+      "coefficients": {
+        "01021523": "1/36",
+        "01042512": "-1/36"
+      }
+    },
+    "01021524": {
+      "orbit": 48,
+      "raw": "1/1440",
+      "method": "integral",
+      "coefficients": {
+        "01021524": "1/90",
+        "01042312": "-1/90"
+      }
+    },
+    "01021534": {
+      "orbit": 48,
+      "raw": "-1/2880",
+      "method": "integral",
+      "coefficients": {
+        "01021534": "-1/180",
+        "01043512": "-1/180"
+      }
+    },
+    "01022323": {
+      "orbit": 24,
+      "raw": "13/2880",
+      "method": "integral",
+      "coefficients": {
+        "01022323": "13/360",
+        "01122323": "-13/360"
+      }
+    },
+    "01022324": {
+      "orbit": 48,
+      "raw": "1/11520",
+      "method": "integral",
+      "coefficients": {
+        "01022324": "1/720",
+        "01122324": "-1/720"
+      }
+    },
+    "01022334": {
+      "orbit": 48,
+      "raw": "-1/480",
+      "method": "integral",
+      "coefficients": {
+        "01022334": "-1/30",
+        "01122334": "1/30"
+      }
+    },
+    "01022524": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "integral"
+    },
+    "01022534": {
+      "orbit": 48,
+      "raw": "1/11520",
+      "method": "integral",
+      "coefficients": {
+        "01022534": "1/720",
+        "01122534": "-1/720"
+      }
+    },
+    "01023534": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "integral"
+    },
+    "01040303": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "product"
+    },
+    "01040313": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "product"
+    },
+    "01040323": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "01040334": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "01040503": {
+      "orbit": 16,
+      "raw": "0",
+      "method": "product"
+    },
+    "01040513": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "product"
+    },
+    "01040514": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "product"
+    },
+    "01040523": {
+      "orbit": 48,
+      "raw": "1/1440",
+      "method": "integral",
+      "coefficients": {
+        "01040523": "1/90",
+        "01141523": "-1/90"
+      }
+    },
+    "01040524": {
+      "orbit": 48,
+      "raw": "1/1440",
+      "method": "integral",
+      "coefficients": {
+        "01040524": "1/90",
+        "01141524": "-1/90"
+      }
+    },
+    "01040534": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "product"
+    },
+    "01041304": {
+      "orbit": 48,
+      "raw": "-1/96",
+      "method": "product",
+      "coefficients": {
+        "01041304": "-1/6",
+        "01041313": "1/6"
+      }
+    },
+    "01041323": {
+      "orbit": 48,
+      "raw": "1/288",
+      "method": "integral",
+      "coefficients": {
+        "01041323": "1/18",
+        "01041324": "-1/18"
+      }
+    },
+    "01041334": {
+      "orbit": 24,
+      "raw": "-1/96",
+      "method": "product",
+      "coefficients": {
+        "01041334": "-1/6"
+      }
+    },
+    "01041523": {
+      "orbit": 48,
+      "raw": "1/2304",
+      "method": "integral",
+      "coefficients": {
+        "01041523": "1/144",
+        "01042513": "-1/144"
+      }
+    },
+    "01041524": {
+      "orbit": 48,
+      "raw": "-1/1440",
+      "method": "integral",
+      "coefficients": {
+        "01041524": "-1/90",
+        "01042313": "1/90"
+      }
+    },
+    "01041534": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "product"
+    },
+    "01042304": {
+      "orbit": 48,
+      "raw": "-1/480",
+      "method": "integral",
+      "coefficients": {
+        "01042304": "-1/30",
+        "01142314": "1/30"
+      }
+    },
+    "01042314": {
+      "orbit": 48,
+      "raw": "-1/960",
+      "method": "integral",
+      "coefficients": {
+        "01042314": "-1/60",
+        "01042514": "1/60"
+      }
+    },
+    "01042323": {
+      "orbit": 48,
+      "raw": "19/11520",
+      "method": "integral",
+      "coefficients": {
+        "01042323": "19/720",
+        "01142323": "-19/720"
+      }
+    },
+    "01042324": {
+      "orbit": 48,
+      "raw": "-1/2880",
+      "method": "integral",
+      "coefficients": {
+        "01042324": "-1/180",
+        "01142324": "1/180"
+      }
+    },
+    "01042334": {
+      "orbit": 48,
+      "raw": "-13/5760",
+      "method": "integral",
+      "coefficients": {
+        "01042334": "-13/360",
+        "01142334": "13/360"
+      }
+    },
+    "01042523": {
+      "orbit": 48,
+      "raw": "1/11520",
+      "method": "integral",
+      "coefficients": {
+        "01042523": "1/720",
+        "01142523": "-1/720"
+      }
+    },
+    "01042524": {
+      "orbit": 48,
+      "raw": "-1/5760",
+      "method": "integral",
+      "coefficients": {
+        "01042524": "-1/360",
+        "01142524": "1/360"
+      }
+    },
+    "01042534": {
+      "orbit": 48,
+      "raw": "-1/11520",
+      "method": "integral",
+      "coefficients": {
+        "01042534": "-1/720",
+        "01142534": "1/720"
+      }
+    },
+    "01043504": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "01043514": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "product"
+    },
+    "01043523": {
+      "orbit": 48,
+      "raw": "1/1280",
+      "method": "integral",
+      "coefficients": {
+        "01043523": "1/80",
+        "01143523": "-1/80"
+      }
+    },
+    "01043524": {
+      "orbit": 48,
+      "raw": "1/2880",
+      "method": "integral",
+      "coefficients": {
+        "01043524": "1/180",
+        "01143524": "-1/180"
+      }
+    },
+    "01043534": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "product"
+    },
+    "01242323": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "01242334": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "01242523": {
+      "orbit": 8,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "01242534": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "01243524": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "01243534": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "01453534": {
+      "orbit": 4,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "03020202": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03020203": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03020204": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03020212": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03020213": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03020214": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03020223": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03020224": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03020234": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03020504": {
+      "orbit": 6,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03020512": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03020514": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "product"
+    },
+    "03020523": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "03020524": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03021212": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03021213": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03021214": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03021223": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03021224": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03021234": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03021514": {
+      "orbit": 6,
+      "raw": "0",
+      "method": "product"
+    },
+    "03021523": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "03021524": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03022323": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03022324": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03022524": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03022534": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03040202": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03040212": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03040223": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03040502": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03040512": {
+      "orbit": 48,
+      "raw": "1/1440",
+      "method": "integral",
+      "coefficients": {
+        "03040512": "1/90",
+        "03141512": "1/90"
+      }
+    },
+    "03040513": {
+      "orbit": 48,
+      "raw": "1/1440",
+      "method": "integral",
+      "coefficients": {
+        "03040513": "1/90",
+        "03141213": "1/90"
+      }
+    },
+    "03040514": {
+      "orbit": 48,
+      "raw": "1/1440",
+      "method": "integral",
+      "coefficients": {
+        "03040514": "1/90",
+        "03121314": "1/90"
+      }
+    },
+    "03040523": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03040524": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03040534": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03041203": {
+      "orbit": 48,
+      "raw": "-1/480",
+      "method": "integral",
+      "coefficients": {
+        "03041203": "-1/30",
+        "03141214": "-1/30"
+      }
+    },
+    "03041204": {
+      "orbit": 48,
+      "raw": "-1/720",
+      "method": "integral",
+      "coefficients": {
+        "03041204": "-1/45",
+        "03141212": "-1/45"
+      }
+    },
+    "03041212": {
+      "orbit": 48,
+      "raw": "-1/3840",
+      "method": "integral",
+      "coefficients": {
+        "03041212": "-1/240",
+        "03141203": "-1/240"
+      }
+    },
+    "03041213": {
+      "orbit": 48,
+      "raw": "-13/11520",
+      "method": "integral",
+      "coefficients": {
+        "03041213": "-13/720",
+        "03140513": "-13/720"
+      }
+    },
+    "03041214": {
+      "orbit": 48,
+      "raw": "-1/1440",
+      "method": "integral",
+      "coefficients": {
+        "03041214": "-1/90",
+        "03041513": "-1/90"
+      }
+    },
+    "03041223": {
+      "orbit": 48,
+      "raw": "-1/576",
+      "method": "integral",
+      "coefficients": {
+        "03041223": "-1/36",
+        "03141234": "-1/36"
+      }
+    },
+    "03041224": {
+      "orbit": 48,
+      "raw": "-1/960",
+      "method": "integral",
+      "coefficients": {
+        "03041224": "-1/60",
+        "03141223": "1/60"
+      }
+    },
+    "03041234": {
+      "orbit": 48,
+      "raw": "1/11520",
+      "method": "integral",
+      "coefficients": {
+        "03041234": "1/720",
+        "03141224": "-1/720"
+      }
+    },
+    "03041303": {
+      "orbit": 24,
+      "raw": "-1/480",
+      "method": "integral",
+      "coefficients": {
+        "03041303": "-1/60",
+        "03121313": "-1/60"
+      }
+    },
+    "03041304": {
+      "orbit": 48,
+      "raw": "-1/720",
+      "method": "integral",
+      "coefficients": {
+        "03041304": "-1/45",
+        "03121213": "-1/45"
+      }
+    },
+    "03041312": {
+      "orbit": 48,
+      "raw": "1/960",
+      "method": "integral",
+      "coefficients": {
+        "03041312": "1/60",
+        "03120513": "1/60"
+      }
+    },
+    "03041313": {
+      "orbit": 48,
+      "raw": "1/480",
+      "method": "integral",
+      "coefficients": {
+        "03041313": "1/30",
+        "03120313": "1/30"
+      }
+    },
+    "03041314": {
+      "orbit": 24,
+      "raw": "-1/1440",
+      "method": "integral",
+      "coefficients": {
+        "03041314": "-1/90"
+      }
+    },
+    "03041323": {
+      "orbit": 48,
+      "raw": "-1/720",
+      "method": "integral",
+      "coefficients": {
+        "03041323": "-1/45",
+        "03121334": "1/45"
+      }
+    },
+    "03041324": {
+      "orbit": 48,
+      "raw": "-17/11520",
+      "method": "integral",
+      "coefficients": {
+        "03041324": "-17/720",
+        "03121324": "17/720"
+      }
+    },
+    "03041334": {
+      "orbit": 48,
+      "raw": "-13/5760",
+      "method": "integral",
+      "coefficients": {
+        "03041334": "-13/360",
+        "03121323": "13/360"
+      }
+    },
+    "03041504": {
+      "orbit": 48,
+      "raw": "-1/720",
+      "method": "integral",
+      "coefficients": {
+        "03041504": "-1/45",
+        "03121214": "-1/45"
+      }
+    },
+    "03041512": {
+      "orbit": 24,
+      "raw": "1/5760",
+      "method": "integral",
+      "coefficients": {
+        "03041512": "1/360"
+      }
+    },
+    "03041523": {
+      "orbit": 48,
+      "raw": "-1/1920",
+      "method": "integral",
+      "coefficients": {
+        "03041523": "-1/120",
+        "03451214": "1/120"
+      }
+    },
+    "03041524": {
+      "orbit": 48,
+      "raw": "-1/3840",
+      "method": "integral",
+      "coefficients": {
+        "03041524": "-1/240",
+        "03241512": "1/240"
+      }
+    },
+    "03041534": {
+      "orbit": 48,
+      "raw": "1/1280",
+      "method": "integral",
+      "coefficients": {
+        "03041534": "1/80",
+        "03241214": "-1/80"
+      }
+    },
+    "03042303": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03042304": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03042312": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03042313": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03042314": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03042323": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03042324": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03042334": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03042503": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "03042504": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03042512": {
+      "orbit": 48,
+      "raw": "1/1152",
+      "method": "integral",
+      "coefficients": {
+        "03042512": "1/72",
+        "03141523": "-1/72"
+      }
+    },
+    "03042513": {
+      "orbit": 48,
+      "raw": "1/1440",
+      "method": "integral",
+      "coefficients": {
+        "03042513": "1/90",
+        "03142513": "-1/90"
+      }
+    },
+    "03042514": {
+      "orbit": 48,
+      "raw": "1/2880",
+      "method": "integral",
+      "coefficients": {
+        "03042514": "1/180",
+        "03241513": "-1/180"
+      }
+    },
+    "03042523": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03042524": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03042534": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03043504": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03043512": {
+      "orbit": 48,
+      "raw": "1/5760",
+      "method": "integral",
+      "coefficients": {
+        "03043512": "1/360",
+        "03141524": "-1/360"
+      }
+    },
+    "03043513": {
+      "orbit": 48,
+      "raw": "-1/11520",
+      "method": "integral",
+      "coefficients": {
+        "03043513": "-1/720",
+        "03142313": "1/720"
+      }
+    },
+    "03043514": {
+      "orbit": 48,
+      "raw": "1/2880",
+      "method": "integral",
+      "coefficients": {
+        "03043514": "1/180",
+        "03241314": "-1/180"
+      }
+    },
+    "03043523": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03043524": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03043534": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03120303": {
+      "orbit": 24,
+      "raw": "-1/160",
+      "method": "integral",
+      "coefficients": {
+        "03120303": "-1/20",
+        "03121212": "-1/20"
+      }
+    },
+    "03120312": {
+      "orbit": 24,
+      "raw": "13/1440",
+      "method": "integral",
+      "coefficients": {
+        "03120312": "13/90"
+      }
+    },
+    "03120314": {
+      "orbit": 48,
+      "raw": "13/2880",
+      "method": "integral",
+      "coefficients": {
+        "03120314": "13/180",
+        "03120512": "13/180"
+      }
+    },
+    "03120323": {
+      "orbit": 48,
+      "raw": "-17/2880",
+      "method": "integral",
+      "coefficients": {
+        "03120323": "-17/180",
+        "03121223": "17/180"
+      }
+    },
+    "03120324": {
+      "orbit": 48,
+      "raw": "-1/1152",
+      "method": "integral",
+      "coefficients": {
+        "03120324": "-1/72",
+        "03121234": "-1/72"
+      }
+    },
+    "03120334": {
+      "orbit": 48,
+      "raw": "7/2880",
+      "method": "integral",
+      "coefficients": {
+        "03120334": "7/180",
+        "03121224": "7/180"
+      }
+    },
+    "03120514": {
+      "orbit": 12,
+      "raw": "1/576",
+      "method": "product",
+      "coefficients": {
+        "03120514": "1/72"
+      }
+    },
+    "03120523": {
+      "orbit": 48,
+      "raw": "-7/2880",
+      "method": "integral",
+      "coefficients": {
+        "03120523": "-7/180",
+        "03121523": "7/180"
+      }
+    },
+    "03120524": {
+      "orbit": 48,
+      "raw": "-1/2880",
+      "method": "integral",
+      "coefficients": {
+        "03120524": "-1/180",
+        "03121534": "-1/180"
+      }
+    },
+    "03120534": {
+      "orbit": 48,
+      "raw": "1/1440",
+      "method": "integral",
+      "coefficients": {
+        "03120534": "1/90",
+        "03121524": "1/90"
+      }
+    },
+    "03122323": {
+      "orbit": 12,
+      "raw": "-1/320",
+      "method": "integral",
+      "coefficients": {
+        "03122323": "-1/40"
+      }
+    },
+    "03122324": {
+      "orbit": 48,
+      "raw": "-1/1152",
+      "method": "integral",
+      "coefficients": {
+        "03122324": "-1/72",
+        "03122334": "1/72"
+      }
+    },
+    "03122524": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03122534": {
+      "orbit": 24,
+      "raw": "1/5760",
+      "method": "integral",
+      "coefficients": {
+        "03122534": "1/360"
+      }
+    },
+    "03140512": {
+      "orbit": 12,
+      "raw": "1/576",
+      "method": "integral",
+      "coefficients": {
+        "03140512": "1/72"
+      }
+    },
+    "03140523": {
+      "orbit": 48,
+      "raw": "-1/1280",
+      "method": "integral",
+      "coefficients": {
+        "03140523": "-1/80",
+        "03142512": "1/80"
+      }
+    },
+    "03140524": {
+      "orbit": 48,
+      "raw": "-1/1920",
+      "method": "integral",
+      "coefficients": {
+        "03140524": "-1/120",
+        "03143512": "1/120"
+      }
+    },
+    "03140534": {
+      "orbit": 48,
+      "raw": "1/640",
+      "method": "integral",
+      "coefficients": {
+        "03140534": "1/40",
+        "03142312": "1/40"
+      }
+    },
+    "03142303": {
+      "orbit": 48,
+      "raw": "1/5760",
+      "method": "integral",
+      "coefficients": {
+        "03142303": "1/360",
+        "03241212": "-1/360"
+      }
+    },
+    "03142304": {
+      "orbit": 48,
+      "raw": "11/11520",
+      "method": "integral",
+      "coefficients": {
+        "03142304": "11/720",
+        "03241213": "-11/720"
+      }
+    },
+    "03142314": {
+      "orbit": 48,
+      "raw": "7/3840",
+      "method": "integral",
+      "coefficients": {
+        "03142314": "7/240",
+        "03241203": "-7/240"
+      }
+    },
+    "03142323": {
+      "orbit": 48,
+      "raw": "-1/960",
+      "method": "integral",
+      "coefficients": {
+        "03142323": "-1/60",
+        "03241224": "-1/60"
+      }
+    },
+    "03142324": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03142334": {
+      "orbit": 48,
+      "raw": "17/11520",
+      "method": "integral",
+      "coefficients": {
+        "03142334": "17/720",
+        "03241223": "-17/720"
+      }
+    },
+    "03142503": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "03142504": {
+      "orbit": 48,
+      "raw": "-1/2880",
+      "method": "integral",
+      "coefficients": {
+        "03142504": "-1/180",
+        "03451213": "-1/180"
+      }
+    },
+    "03142514": {
+      "orbit": 48,
+      "raw": "1/960",
+      "method": "integral",
+      "coefficients": {
+        "03142514": "1/60",
+        "03241503": "-1/60"
+      }
+    },
+    "03142523": {
+      "orbit": 48,
+      "raw": "-1/2880",
+      "method": "integral",
+      "coefficients": {
+        "03142523": "-1/180",
+        "03451224": "1/180"
+      }
+    },
+    "03142524": {
+      "orbit": 48,
+      "raw": "1/5760",
+      "method": "integral",
+      "coefficients": {
+        "03142524": "1/360",
+        "03451234": "-1/360"
+      }
+    },
+    "03142534": {
+      "orbit": 48,
+      "raw": "1/2560",
+      "method": "integral",
+      "coefficients": {
+        "03142534": "1/160",
+        "03451223": "1/160"
+      }
+    },
+    "03143504": {
+      "orbit": 48,
+      "raw": "1/1440",
+      "method": "integral",
+      "coefficients": {
+        "03143504": "1/90",
+        "03241312": "1/90"
+      }
+    },
+    "03143514": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03143523": {
+      "orbit": 48,
+      "raw": "-17/23040",
+      "method": "integral",
+      "coefficients": {
+        "03143523": "-17/1440",
+        "03242512": "17/1440"
+      }
+    },
+    "03143524": {
+      "orbit": 48,
+      "raw": "-1/5760",
+      "method": "integral",
+      "coefficients": {
+        "03143524": "-1/360",
+        "03243512": "1/360"
+      }
+    },
+    "03143534": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03240303": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "03240313": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "03240323": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03240324": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03240523": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03240524": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03240534": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03241303": {
+      "orbit": 48,
+      "raw": "-1/960",
+      "method": "integral",
+      "coefficients": {
+        "03241303": "-1/60",
+        "03241313": "1/60"
+      }
+    },
+    "03241323": {
+      "orbit": 48,
+      "raw": "-13/11520",
+      "method": "integral",
+      "coefficients": {
+        "03241323": "-13/720",
+        "03241334": "-13/720"
+      }
+    },
+    "03241324": {
+      "orbit": 24,
+      "raw": "-1/960",
+      "method": "integral",
+      "coefficients": {
+        "03241324": "-1/60"
+      }
+    },
+    "03241523": {
+      "orbit": 48,
+      "raw": "-7/11520",
+      "method": "integral",
+      "coefficients": {
+        "03241523": "-7/720",
+        "03451524": "7/720"
+      }
+    },
+    "03241524": {
+      "orbit": 24,
+      "raw": "-1/2880",
+      "method": "integral",
+      "coefficients": {
+        "03241524": "-1/180"
+      }
+    },
+    "03241534": {
+      "orbit": 48,
+      "raw": "1/2560",
+      "method": "integral",
+      "coefficients": {
+        "03241534": "1/160",
+        "03242514": "1/160"
+      }
+    },
+    "03242303": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03242304": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03242313": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03242314": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "integral"
+    },
+    "03242323": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03242324": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03242334": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03242503": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03242513": {
+      "orbit": 48,
+      "raw": "13/23040",
+      "method": "integral",
+      "coefficients": {
+        "03242513": "13/1440",
+        "03451324": "-13/1440"
+      }
+    },
+    "03242523": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03242524": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03242534": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03243503": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03243504": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03243513": {
+      "orbit": 48,
+      "raw": "-1/23040",
+      "method": "integral",
+      "coefficients": {
+        "03243513": "-1/1440",
+        "03451323": "1/1440"
+      }
+    },
+    "03243514": {
+      "orbit": 24,
+      "raw": "1/5760",
+      "method": "integral",
+      "coefficients": {
+        "03243514": "1/360"
+      }
+    },
+    "03243523": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03243524": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03243534": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03450523": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03451523": {
+      "orbit": 24,
+      "raw": "1/3840",
+      "method": "integral",
+      "coefficients": {
+        "03451523": "1/240"
+      }
+    },
+    "03452323": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "03452324": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03452334": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03452524": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "03452534": {
+      "orbit": 48,
+      "raw": "0",
+      "method": "scale"
+    },
+    "03453534": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "odd stabilizer"
+    },
+    "34242323": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "scale"
+    },
+    "34242523": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "scale"
+    },
+    "34242524": {
+      "orbit": 12,
+      "raw": "0",
+      "method": "scale"
+    },
+    "34242534": {
+      "orbit": 24,
+      "raw": "0",
+      "method": "scale"
+    },
+    "34252534": {
+      "orbit": 3,
+      "raw": "0",
+      "method": "scale"
+    },
+    "34253524": {
+      "orbit": 6,
+      "raw": "0",
+      "method": "scale"
+    }
+  }
+}

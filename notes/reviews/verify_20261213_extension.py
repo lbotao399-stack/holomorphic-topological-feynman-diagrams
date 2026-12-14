@@ -1812,6 +1812,29 @@ def verify_horizontal():
         REV/("2026-12-13-constant-forms"+e) for e in (".md",".json",".py")]
 
 
+def verify_half_plane():
+    base = ROOT/"explore/circuit-general/topological/boundary-four"
+    x = read(base/"weights.json")
+    review = read(REV/"2026-12-13-half-plane.json")
+    for i,(total,nz,reps,integrated,denominator) in enumerate((
+            (2,2,1,1,2),(36,28,4,2,24),(1728,536,26,14,48),(160000,89136,256,145,23040)),1):
+        p,q = x["orders"][str(i)],review["orders"][str(i)]
+        for key,n in zip(("ordered","nonzero_ordered","orbits","raw_denominator"),
+                         (total,nz,reps,denominator)):
+            require(p[key]==q[key]==n,"Boundary graph counts")
+        require(q["graphs"]==p["counts"]["integral"]==integrated
+                and sum(p["counts"].values())==reps
+                and i**i*(i+1)**i==total and p["omission_defects"]>0, "Harmonic boundary product")
+    require(q["determinant_checks"]==7635840 and q["simplices"]==11070
+            and p["integral_nonzero"]==121 and p["associator_equal_terms"]==2802
+            and x["weights"]["01012323"]["raw"]=="17/1440"
+            and x["weights"]["03143523"]["raw"]=="-17/23040", "Fourth-order boundary calculation")
+    return [base.parent/"REPORT.md"]+[base/f for f in (
+        "README.md","angular.py","certify.py","check.py","prepare.py","product.py","simplex.cpp",
+        "volumes.md","volumes.txt","weights.json")]+[
+        REV/("2026-12-13-half-plane"+ext) for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -1868,7 +1891,8 @@ def assessment():
     evidence += verify_annular()
     evidence += verify_punctured_annulus()
     evidence += verify_horizontal()
-    increments = {"B1": Fraction(1,4), "A1": Fraction(1,4), "A2": Fraction(3,4),
+    evidence += verify_half_plane()
+    increments = {"B1": Fraction(1,4), "A1": Fraction(5,16), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(5,16),
                   "B5": Fraction(11,32), "B6": Fraction(23,32), "C4": Fraction(1), "A4": Fraction(15,64)}
     for row, increment in increments.items():
