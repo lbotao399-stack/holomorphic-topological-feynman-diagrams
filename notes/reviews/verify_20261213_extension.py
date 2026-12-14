@@ -3406,6 +3406,18 @@ def verify_network_all():
     return [REV/("2026-12-13-networks-full"+e) for e in (".md",".py",".cpp",".json")]
 
 
+def verify_four_lengths():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y=read(b/"four_lengths.json"),read(REV/"2026-12-13-four-lengths.json")
+    require(x["counts"]==y["counts"]==dict(choices=1680,zero_C_at_origin=42,proportional=0,
+            vanishing_arm_slope=94) and x["sha256"]==y["sha256"] and len(x["trees"])==14 and
+            y["determinants"]==40320 and y["derivatives"]==10080 and x["example"]==
+            dict(terms=78,vector=["-2","-2/3","2","2"],value="5*pi/9-2*sqrt(3)/3"),
+            "Four lengths, all incident triples and fourth-edge choices")
+    return [a/(n+e) for a,n in ((b,"four_lengths"),(REV,"2026-12-13-four-lengths"))
+            for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3533,6 +3545,7 @@ def assessment():
     evidence += verify_core_tripod()
     evidence += verify_orbit_ranks()
     evidence += verify_network_all()
+    evidence += verify_four_lengths()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(7,16),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

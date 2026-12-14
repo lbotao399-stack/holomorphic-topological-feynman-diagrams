@@ -366,5 +366,11 @@ checks all 140 vertex deletions and the 26,130 moments in the controls.
 [Averaging over every graph automorphism](orbits.md) still leaves
 exactly 33 six-loop directions before the incident-length integration.
 The [independent orbit computation](../../../../notes/reviews/2026-12-13-cartan-orbits.md)
-checks the six unshifted tests and the Petersen relation. The
-integrated coefficients remain open.
+checks the six unshifted tests and the Petersen relation.
+
+The [fourth length](four_lengths.md) integrates at weight at most
+two with square-root letters for all 1,680 choices. The
+[determinant and endpoint review](../../../../notes/reviews/2026-12-13-four-lengths.md)
+also gives a separate direct integral of the scalar control. This
+leaves ten dimensions for the 33 six-loop integrals. The integrated
+coefficients remain open.
