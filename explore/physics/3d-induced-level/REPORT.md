@@ -37,6 +37,17 @@ graded spaces already differ at spin eight and count four.
 At that spin the total dimensions still agree. The
 [independent calculation](../../../notes/reviews/2026-12-13-level-three.md)
 checks the two low-spin lifts and the exceptional charge ratios.
+The [last count](level_three_bottom.md) extends the discrepancy through
+count eight and through nine outside four ratios. The
+[independent check](../../../notes/reviews/2026-12-13-level-three-bottom.md)
+includes the obstruction on four ghosts. For zero bare level at
+count at least six, the [second differential](pure_three_rank.md)
+and [resonant calculation](pure_three_resonance.md) give the exact
+third page. At count at least eight, the [fourth differential](pure_three_four.md)
+and [one-ghost lifts](pure_three_four_lift.md) leave one string
+outside the double ratios. See the independent checks of
+[the ranks](../../../notes/reviews/2026-12-13-pure-three-rank.md)
+and [the fourth differential](../../../notes/reviews/2026-12-13-pure-three-four.md).
 The all-spin comparison of unfiltered dimensions remains open.
 
 The [fourth-order calculation](fourth.md) determines both absolute

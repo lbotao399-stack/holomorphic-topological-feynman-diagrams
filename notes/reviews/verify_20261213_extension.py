@@ -3441,6 +3441,27 @@ def verify_sharp_poles():
             for e in (".md",".py",".json")]
 
 
+def verify_degree_three_d4():
+    b=ROOT/"explore/physics/3d-induced-level"
+    q,u,r,c,g=[read(b/(n+".json")) for n in
+               ("level_three_bottom","pure_three_rank","pure_three_resonance","pure_three_four","pure_three_four_lift")]
+    a,h=[read(REV/("2026-12-13-pure-three-"+n+".json")) for n in ("rank","four")]
+    require(q["factor"]=="b*k*(b + 1)/2" and [t["rank"] for t in q["spins"]]==[1,1,2,3,4] and
+            [t["spin"] for t in q["spins"]]==list(range(10,15)),"Level count-zero correction")
+    require([z["generic"]["image"] for z in u["uniform"]]==[2,3] and
+            [[s["image"] for s in t["tests"]] for t in a["ranks"]]==[[0],[2,3,3],[3,3,3],[3],[3]] and
+            r["pairing"]==10 and [s["pairing"] for s in a["resonance"]]==[10]*6,"Second-order ranks")
+    require(h["fourth"]["residues"]==c["residues"] and h["gauge"]["quartic_relation"] and
+            [t["generic"]["extension"] for t in g]==[0,2] and
+            [(t["n"],t["gain"]) for t in h["ghosts"]]==[(5,0)]*5+[(6,2)]*5,
+            "Double curls and lifts of all ghost generators")
+    return [a/(n+e) for a,n in
+            ([(b,t) for t in ("level_three_bottom","pure_three_rank","pure_three_resonance",
+                               "pure_three_four","pure_three_four_lift")]+
+             [(REV,"2026-12-13-pure-three-"+t) for t in ("rank","four")])
+            for e in (".md",".py",".json")]+[REV/"2026-12-13-level-three-bottom.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3570,6 +3591,7 @@ def assessment():
     evidence += verify_network_all()
     evidence += verify_four_lengths()
     evidence += verify_sharp_poles()
+    evidence += verify_degree_three_d4()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(7,16),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

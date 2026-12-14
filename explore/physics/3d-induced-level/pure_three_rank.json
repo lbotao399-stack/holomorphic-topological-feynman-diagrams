@@ -1,0 +1,114 @@
+{
+  "uniform": [
+    {
+      "n": 7,
+      "generic": {
+        "source": 59,
+        "target": 426,
+        "target_rank": 346,
+        "diagonal_rank": 392,
+        "combined_rank": 394,
+        "image": 2
+      },
+      "reciprocal_factors": "[(x + 2, 1), (2*x + 1, 1), (x^2 + 4*x + 1, 1), (x^2 + 1, 1), (x + (-1), 2), (x + 1, 2)]",
+      "special": {
+        "x + 2": {
+          "source": 59,
+          "target": 426,
+          "target_rank": 345,
+          "diagonal_rank": 391,
+          "combined_rank": 394,
+          "image": 3
+        },
+        "x^2 + 4*x + 1": {
+          "source": 59,
+          "target": 426,
+          "target_rank": 346,
+          "diagonal_rank": 392,
+          "combined_rank": 394,
+          "image": 2
+        },
+        "x^2 + 1": {
+          "source": 59,
+          "target": 426,
+          "target_rank": 346,
+          "diagonal_rank": 392,
+          "combined_rank": 393,
+          "image": 1
+        }
+      }
+    },
+    {
+      "n": 8,
+      "generic": {
+        "source": 93,
+        "target": 636,
+        "target_rank": 538,
+        "diagonal_rank": 616,
+        "combined_rank": 619,
+        "image": 3
+      },
+      "reciprocal_factors": "[(x + (-1), 1), (x^2 + 1, 1), (2*x + 1, 2), (x + 2, 2), (x + 1, 2)]",
+      "special": {
+        "x^2 + 1": {
+          "source": 93,
+          "target": 636,
+          "target_rank": 538,
+          "diagonal_rank": 616,
+          "combined_rank": 619,
+          "image": 3
+        },
+        "x + 2": {
+          "source": 93,
+          "target": 636,
+          "target_rank": 537,
+          "diagonal_rank": 615,
+          "combined_rank": 618,
+          "image": 3
+        }
+      }
+    }
+  ],
+  "direct": [
+    {
+      "n": 6,
+      "b": 2,
+      "source": 35,
+      "target": 267,
+      "target_rank": 203,
+      "diagonal_rank": 226,
+      "combined_rank": 226,
+      "image": 0
+    },
+    {
+      "n": 6,
+      "b": -2,
+      "source": 35,
+      "target": 267,
+      "target_rank": 203,
+      "diagonal_rank": 226,
+      "combined_rank": 226,
+      "image": 0
+    },
+    {
+      "n": 9,
+      "b": -2,
+      "source": 135,
+      "target": 916,
+      "target_rank": 796,
+      "diagonal_rank": 914,
+      "combined_rank": 917,
+      "image": 3
+    },
+    {
+      "n": 10,
+      "b": -2,
+      "source": 189,
+      "target": 1265,
+      "target_rank": 1123,
+      "diagonal_rank": 1293,
+      "combined_rank": 1296,
+      "image": 3
+    }
+  ]
+}
