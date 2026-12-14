@@ -1388,8 +1388,8 @@ def verify_additional_stars():
     require([q["index"] for q in w["rows"]]==[253,261,266,273,275,276,277,278]
             and sum(q["original"]["terms"] for q in w["rows"])==373563
             and sum(q["terminals"]["terms"] for q in w["rows"])==13979382, "All V8_2 double stars")
-    require([q["index"] for q in v["rows"]]==[323,324,329,331,332,338,340,341,342,343,351,356,358,359,369,381,384,387,402]
-            and v["bounds"]["distinct_magnitudes"]==19, "Further Wagner graphs")
+    require([q["index"] for q in v["rows"]]==[323,324,329,331,332,333,338,340,341,342,343,351,356,358,359,369,381,384,387,402]
+            and v["bounds"]["distinct_magnitudes"]==20, "Further Wagner graphs")
     files = []
     for q in v["rows"]+[w["rows"][3]]:
         i = q["index"]
@@ -1550,22 +1550,26 @@ def verify_signed_wagner():
             and p["two_point"]==q["direct"]["channels"] and q["direct"]["canonical"]==343
             and p["plane_rows"]==q["endpoints"]["rows"]+q["products"]["rows"]==49366
             and p["channels"]==q["channels"], "Signed anchor integral")
-    p = read(base/"366.json")
-    proof = REV/"2026-12-13-wagner-366.json"
-    q = read(proof)["row"]
-    r = q["terminal"]
-    require(q["original"]["calls"]==500 and q["original"]["digest"]==p["scalar_sha256"]
-            and p["scalar_terms"]==q["original"]["terms"]==103169 and r["stream"]==p["terminal_sha256"]
-            and p["terminal_terms"]==r["terms"]==6725290 and r["lower_pair"]==0 and r["triple_margin"]==1
-            and p["sectors"]==r["counts"] and p["endpoint_terms"]==r["endpoints"]["count"]==1730505
-            and p["endpoint_sha256"]==r["endpoints"]["digest"]
-            and p["endpoint_plane_sha256"]==q["endpoints"]["digest"]
-            and p["products_sha256"]==q["products"]["digest"]
-            and p["two_point"]==q["direct"]["channels"] and q["direct"]["canonical"]==218
-            and p["plane_rows"]==q["endpoints"]["rows"]+q["products"]["rows"]==47436
-            and p["channels"]==q["channels"] and read(proof)["bounds"]["cells"][0][0]>0,
-            "Spectator reduction at 366")
-    return [proof,base/"366.json"]+[base/f for f in ("401.json","signed.py","signed_check.json","signed_check.py","signed.md")]+[
+    signed = []
+    for index,terms,total,pairs,direct,rows in (
+            (366,103169,6725290,1730505,218,47436), (361,116279,13041805,3010221,170,47240)):
+        p = read(base/f"{index}.json")
+        proof = REV/f"2026-12-13-wagner-{index}.json"
+        signed += [proof,base/f"{index}.json"]
+        q = read(proof)["row"]
+        r = q["terminal"]
+        require(q["original"]["calls"]==500 and q["original"]["digest"]==p["scalar_sha256"]
+                and p["scalar_terms"]==q["original"]["terms"]==terms and r["stream"]==p["terminal_sha256"]
+                and p["terminal_terms"]==r["terms"]==total and r["lower_pair"]==0 and r["triple_margin"]==1
+                and p["sectors"]==r["counts"] and p["endpoint_terms"]==r["endpoints"]["count"]==pairs
+                and p["endpoint_sha256"]==r["endpoints"]["digest"]
+                and p["endpoint_plane_sha256"]==q["endpoints"]["digest"]
+                and p["products_sha256"]==q["products"]["digest"]
+                and p["two_point"]==q["direct"]["channels"] and q["direct"]["canonical"]==direct
+                and p["plane_rows"]==q["endpoints"]["rows"]+q["products"]["rows"]==rows
+                and p["channels"]==q["channels"] and read(proof)["bounds"]["cells"][0][0]>0,
+                f"Spectator reduction at {index}")
+    return signed+[base/f for f in ("401.json","signed.py","signed_check.json","signed_check.py","signed.md")]+[
         REV/("2026-12-13-wagner-signed"+e) for e in (".md",".py",".json")]
 
 

@@ -7,7 +7,7 @@ uses 373,563 scalar terms and 13,979,382 terminal terms across
 completes the catalog on that family. It leaves other topologies
 in the historical census. Each row below links the five coefficients
 in the [unit frame](../README.md#current-and-orientation-conventions)
-and every intermediate digest. The last 19 are Wagner graphs.
+and every intermediate digest. The last 20 are Wagner graphs.
 Placement $-1$ uses the [termwise partition](partition.md).
 
 | Index | Placement | Scalar terms | Terminal terms | Collected endpoint pairs | Plane rows |
@@ -18,6 +18,7 @@ Placement $-1$ uses the [termwise partition](partition.md).
 | [329](329.json) | −1 | 9,968 | 788,773 | 166,449 | 39,848 |
 | [331](331.json) | −1 | 40,948 | 3,253,120 | 691,020 | 34,344 |
 | [332](332.json) | −1 | 9,710 | 787,852 | 167,200 | 39,849 |
+| [333](333.json) | −1 | 48,626 | 4,903,382 | 1,044,233 | 35,482 |
 | [338](338.json) | 0 | 33,318 | 2,498,253 | 544,148 | 35,718 |
 | [340](340.json) | −1 | 41,814 | 2,089,723 | 437,363 | 38,815 |
 | [341](341.json) | −1 | 39,896 | 3,597,613 | 749,273 | 36,757 |
@@ -36,7 +37,7 @@ Placement $-1$ uses the [termwise partition](partition.md).
 For 273 the full replay is in the linked V8_2 check. The [additional
 receipt](../../../../notes/reviews/2026-12-13-wagner-more.json) uses
 the [same independent real Euler integrations](../../../../notes/reviews/2026-12-13-wagner-eight.md)
-on the product and endpoint planes of the 19 Wagner graphs.
+on the product and endpoint planes of the 20 Wagner graphs.
 Both groups have pairwise distinct absolute values within the group.
 
 Run in this directory. The real Euler calculation checkpoints
@@ -45,8 +46,8 @@ each completed graph, and accepts a final `--resume` argument.
 ~~~sh
 set -e
 export SV_WMAX=9
-python -B scalar.py /tmp/wagner-more 323 324 329 331 332 338 340 341 342 343 351 356 358 359 369 381 384 387 402
-for i in 323 324 329 331 332 338 340 341 342 343 351 356 358 359 369 381 384 387 402
+python -B scalar.py /tmp/wagner-more 323 324 329 331 332 333 338 340 341 342 343 351 356 358 359 369 381 384 387 402
+for i in 323 324 329 331 332 333 338 340 341 342 343 351 356 358 359 369 381 384 387 402
 do
   case "$i" in
     324|338|342|343|351|356|358|359|387|402) n=0 ;;
@@ -55,7 +56,7 @@ do
   python -B calculate.py "/tmp/wagner-more/$i.scalar.json" --placement "$n" --cascade --fast | cmp - "$i.json"
 done
 cd ../../../../notes/reviews
-python -B 2026-12-13-wagner-eight.py /tmp/wagner-more --indices 323 324 329 331 332 338 340 341 342 343 351 356 358 359 369 381 384 387 402 | cmp - 2026-12-13-wagner-more.json
+python -B 2026-12-13-wagner-eight.py /tmp/wagner-more --indices 323 324 329 331 332 333 338 340 341 342 343 351 356 358 359 369 381 384 387 402 | cmp - 2026-12-13-wagner-more.json
 ~~~
 
 ## A separate positive value at 366
@@ -82,3 +83,24 @@ with 366 in place of 401, followed in the review directory by
 ~~~sh
 python3 -B 2026-12-13-wagner-signed.py "$archive" --index 366 | cmp - 2026-12-13-wagner-366.json
 ~~~
+
+## Graph 361
+
+The [second signed calculation](361.json) uses placement zero.
+The 116,279 scalar terms give $4{,}347{,}122$ path terms,
+$8{,}691{,}188$ products and $3{,}495$ two-point terms. With zero
+minimum pair power and a unit triple margin, each terminal
+integrates separately. After collection there are 3,010,221 endpoint
+pairs and 170 canonical two-point integrals. Their sum with the
+products in the same normalization is
+$$
+-\frac{5370515483363531}{78219045273600000}
++\frac{1950399997225957}{3259126886400000}\zeta(3)
+-\frac{558947}{4191264000}\zeta(3)^2
++\frac{386021741873}{724250419200}\zeta(5)
+-\frac{244952633}{205286400}\zeta(7).
+$$
+The [Euler replay](../../../../notes/reviews/2026-12-13-wagner-361.json)
+has a strictly positive lower endpoint. Run the signed commands for
+366 above with 361 throughout. The 333 calculation uses the ordinary
+partitioned driver in the table, including the independent check.

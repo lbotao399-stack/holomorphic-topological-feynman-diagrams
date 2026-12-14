@@ -32,7 +32,7 @@ The [backward spectator equations](inverse.md) resolve [266](266.json). Four mor
 
 The [termwise choice of anchors](partition.md) and the earlier single placement give eight further Wagner values. They yield the [sharp fixed six-slot theorem](fixed_slots.md) on all four families.
 
-The [extended table](more.md) completes all eight double-star V8_2 inputs and gives 19 further Wagner values plus a separate signed reduction at 366. The [signed method](signed.md) handles a negative paired power in graph 401.
+The [extended table](more.md) completes all eight double-star V8_2 inputs and gives 20 further Wagner values plus signed reductions at 366 and 361. The [signed method](signed.md) handles a negative paired power in graph 401.
 
 ## Position integral and four anchors
 
