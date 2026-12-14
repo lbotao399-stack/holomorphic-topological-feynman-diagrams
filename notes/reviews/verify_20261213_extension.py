@@ -3571,6 +3571,24 @@ def verify_outer_periods():
     return [a/(n+e) for a,n in ((b,"periods"),(REV,"2026-12-13-six-lengths")) for e in (".md",".py",".json")]
 
 
+def verify_current204():
+    b=ROOT/"explore/circuit-general/bulk3-angular"
+    x,y=read(b/"current_204.json"),read(REV/"2026-12-13-current204.json")
+    require([x["index"],x["rank"],x["equations"],x["automorphisms"]]==[204,43,157,4] and
+            [len(t) for t in x["currents"]]==[3]*16 and len(x["moment_checks"])==42 and
+            all(y["tensor"]["crossings"][i][k]==v for i,r in x["crossings"].items() for k,v in r.items()) and y["tensor"]["conditional_rank"]==4 and
+            x["crossings"]["left"]["first_positive"]=={"1":3,"9":37},
+            "Graph 204 original currents and transitions")
+    require(y["solves"]==6174 and y["tree_minors"]==462 and len(x["integrals"])==len(y["integrals"])==9 and
+            [sum(len(a[t]) if t=="simple_poles" else a[t] for a in x["integrals"])
+             for t in ("scalar_terms","groups","plane_rows","simple_poles")]==
+            [910618,663813,193338,1295],"Graph 204 archive totals")
+    for a,r in zip(x["integrals"],y["integrals"]):
+        require(a["slot"]==r["slot"] and a["plane_rows"]==r["rows"] and
+                a["channels"]==r["real_euler"]["channels"],"Graph 204 terminal Euler channels")
+    return [a/(n+e) for a,n in ((b,"current_204"),(REV,"2026-12-13-current204")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3707,6 +3725,7 @@ def assessment():
     evidence += verify_triangle_six()
     evidence += verify_direct_currents()
     evidence += verify_outer_periods()
+    evidence += verify_current204()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(29,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

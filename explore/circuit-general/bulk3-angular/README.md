@@ -80,9 +80,13 @@ brought the total to 96 of 410. Its two sign changes at dipole power
 five are exact. The [joint integral](../../../notes/reviews/2026-12-13-current190.md)
 admits arbitrary simultaneous polynomial weights on four tree events
 by [chain elimination](chain_omissions.md). The [complete first tensor
-on 358](wagner/current_358.md) brings the total to 97 of 410. An
+on 358](wagner/current_358.md) brought the total to 97 of 410. An
 [independent check](../../../notes/reviews/2026-12-13-current358.md)
 recovers the transfer and the 33,063 deletion terms.
+The [complete first tensor on 204](current_204.md) brings the total
+to 98 of 410. The [direct reconstruction](../../../notes/reviews/2026-12-13-current204.md)
+checks all nine integrations and the first positive values at
+powers three and thirty-seven.
 
 ## Several dipoles
 
