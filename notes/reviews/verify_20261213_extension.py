@@ -4966,6 +4966,28 @@ def verify_two_ghosts():
     return [b/"README.md",b/"check.json",b/"check.py"]+[t.with_suffix(e) for e in (".md",".py",".json")]
 
 
+def verify_quartic_signs():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    names=("internal_pair","quartic","offset","shift_apex","last_pole")
+    x,y,z,u,v=(read(b/(n+".json")) for n in names)
+    tests={int(k):r for block in (x,y,z) for k,r in block.items()}
+    values={1552:-1727400408,2123:2504584152,1015:8657171250,2159:-25408743300,
+            1603:3766590240,2064:-10239266880,1102:23696760750,1601:-65334172500,
+            1724:15847933110,1548:-41410027980}
+    require({i:r[0]["direct"] for i,r in tests.items()}==values
+            and all(len(r)==3 and all(t["generic"] and t["direct"]*values[i]>0 for t in r)
+                    for i,r in tests.items())
+            and [t["terms"] for t in u["coefficients"]+v["coefficients"]]==[21354,34630,68056,56871,111605,1471]
+            and len(u["checks"])==3 and len(v["checks"])==6
+            and int(u["checks"][0]["direct"])==-61393386480
+            and all(int(t["direct"])==int(t["C"])+int(t["Q"])<0 for t in u["checks"])
+            and {t["disk"] for t in v["checks"]}=={551,581}
+            and all(t["direct"]==sum(int(t[k]) for k in (("L","J") if t["disk"]==581 else ("boundary","chain"))) and (t["direct"]>0)==(t["disk"]==581)
+                    for t in v["checks"]),
+            "Thirteen strict one-corner signs by interior poles and quartic contraction")
+    return [b/(name+ext) for name in names for ext in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5183,6 +5205,7 @@ def assessment():
     evidence += verify_three_ghosts()
     evidence += verify_unrooted_disks()
     evidence += verify_two_ghosts()
+    evidence += verify_quartic_signs()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

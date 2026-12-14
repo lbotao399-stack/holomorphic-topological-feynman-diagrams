@@ -494,5 +494,9 @@ The [sum on class 1099](fan_bounds.md) is strictly positive
 after full integration. The [two-vertex replacement](patch.md),
 [endpoint calculation](patch_end.md) and [terminal signs](terminal.md)
 give twelve further fixed one-corner signs in classes 648, 1903
-and 1095. The complete sixth-order coefficients
+and 1095. Thirteen more strict signs follow from
+[interior poles](internal_pair.md), a [common quartic](quartic.md),
+a [displaced exterior corner](offset.md) and the two final
+contractions in [class 647](shift_apex.md) and
+[class 1905](last_pole.md). The complete sixth-order coefficients
 remain open.
