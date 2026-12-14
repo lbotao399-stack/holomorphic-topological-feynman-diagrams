@@ -463,4 +463,8 @@ The [exterior systems](chains5.md) and [voltage slices](voltage5.md)
 cover all 62 marks on these cores. A separate
 [sector recurrence](recurrence.md) gives rational initial data
 and order bounds on all 43 directions across both loop orders.
+For the fourteen six-loop cores, [constant edge velocities](velocity.md)
+reduce the position integrations to 27 or 21 nodes on every
+placement. Each [edge insertion](edge_poles.md) separately has a
+degree-26 polynomial and integrable monomials after restoring its length.
 The integrated coefficients remain open.

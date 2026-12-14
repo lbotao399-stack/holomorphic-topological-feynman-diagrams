@@ -4447,6 +4447,23 @@ def verify_planhulls():
     return [b/("hulls"+e) for e in (".md",".py",".txt",".json",".cpp")]
 
 
+def verify_vel_edge():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    x,y=read(b/"velocity.json"),read(b/"edge_poles.json")
+    r=x["check"]
+    require(x["rows"]==1143 and x["supported"]=={"0":63,"1":46}
+            and len(x["leading"])==31 and len(r["controls"])==14 and
+            r["short"]==[27,21] and r["original"]==[123,190] and
+            r["digest"]=="23164066e7c99d0ca0f08c028b0568dba91c808c1942a2f3e9da54f341afa449",
+            "Position cubature with jump-free velocities")
+    require(y["moment_denominators"]==[21600,151200] and
+            y["velocity_counts"]==[[10163,1825,0],[10163,1822,0],[63,46,0]]
+            and set(y["cores"])==set(r["controls"]) and y["checks"]==561773070
+            and y["grid_bound"].bit_length()==y["grid_bits"]==179,
+            "Separate constant insertion bounds")
+    return [b/(n+e) for n in ("velocity","edge_poles") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4629,6 +4646,7 @@ def assessment():
     evidence += verify_pathsplan()
     evidence += verify_markedbound()
     evidence += verify_planhulls()
+    evidence += verify_vel_edge()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
