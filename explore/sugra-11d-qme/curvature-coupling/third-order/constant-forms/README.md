@@ -16,6 +16,15 @@ coupling. Each implication concerns the complete polarized symbol.
 Equality on a single cycle, or equality only up to a boundary,
 does not meet that hypothesis.
 
+[Endpoint examples](endpoint.md) show the limits of this implication.
+The [fixed-current Pfaffian](pointwise.md) controls the trivalent numerator
+before integration. After integration the [nine-form comparison](planar-nine/README.md)
+separates the graph and the mixed bracket. The [theta integral](planar-nine/theta.md),
+[minor identities](planar-nine/minors.md) and [one-form computation](planar-nine/one.md)
+give independent strict tensors in each of the five sectors.
+Their distinction at the cochain level leaves the question of a common
+local primitive open.
+
 ## Application to the graph
 
 At zero density fluctuation the ten interior vertices of each theta

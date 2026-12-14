@@ -2392,6 +2392,48 @@ def verify_fusion_general():
             for e in (".py",".json")]+[REV/"2026-12-13-fusion-general.md"]
 
 
+def verify_planar_nine():
+    base = ROOT/"explore/sugra-11d-qme/curvature-coupling/third-order/constant-forms"
+    p = base/"planar-nine"
+    def review(name):
+        return read(REV/("2026-12-13-"+name+".json"))
+    a = read(base/"endpoint.json")
+    r = review("planar-nine")
+    require(a["missing_nine"]["rank"] == r["endpoint"]["rank"] == 20
+            and a["local_anticommutators"] == 1000, "Extreme Ward components")
+    x = read(base/"pointwise.json")
+    y = review("pointwise")["dense"]
+    require(len(x) == 5 and all(v["masks"] == y[s]["1"] == y[s]["0"] == 512
+            for s,v in x.items()), "Fixed-current Pfaffian")
+    z = read(p/"sewing.json")
+    require(len(z) == len(r["cases"]) == 6 and all(
+            (j["momenta"],j["transverse"],j["mixed_bracket"],j["assignments"]) ==
+            (k["momentum"],k["shape"],k["bracket"],k["assignments"])
+            for j,k in zip(z,r["cases"])), "Strict sewing")
+    g = read(p/"theta.json")
+    h = review("planar-nine-theta")
+    require(sum(row["determinants"] for row in h["rows"]) == 4536000
+            and g["heat_coefficient"] == "-323/1366386278400"
+            and len(g["totals"]) == 2 and all(row["heat"] ==
+            h["totals"][str(row["y"])]["heat"] and
+            h["totals"][str(row["y"])]["coefficient"] == g["heat_coefficient"]
+            for row in g["totals"]), "Planar theta integral")
+    m = read(p/"minors.json")
+    require(len(review("minors")) == 15 and all(m[t]["transfers"] == 41
+            and [v["forms"] for v in m[t]["results"]] == [7,5,3]
+            for t in ("pair","cycle")), "Form transfers")
+    one = read(p/"one.json")
+    other = review("planar-one")
+    require(all(one[k] == other[k] for k in one) and one["determinant"] == "657/91520"
+            and other["ordered_products"] == 144720, "One-form determinant")
+    return ([base/(n+e) for n in ("endpoint","pointwise") for e in (".md",".py",".json")]
+            + [base/"pointwise.cpp",p/"README.md",p/"evaluate.cpp",p/"theta.cpp",
+               p/"sewing.json",p/"sewing.py",REV/"2026-12-13-planar-nine-theta.cpp"]
+            + [p/(n+e) for n in ("theta","minors","one") for e in (".md",".py",".json")]
+            + [REV/("2026-12-13-"+n+e) for n in ("planar-nine","planar-nine-theta",
+               "minors","planar-one","pointwise") for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2469,6 +2511,7 @@ def assessment():
     evidence += verify_bipartite()
     evidence += verify_signed_spoke()
     evidence += verify_fusion_general()
+    evidence += verify_planar_nine()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(31,128), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
