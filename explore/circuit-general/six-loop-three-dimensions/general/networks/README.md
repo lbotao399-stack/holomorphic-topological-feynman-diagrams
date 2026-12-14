@@ -26,6 +26,11 @@ of any single chain. At seven loops the two parallel branches may
 themselves be chains of lengths two and two. At higher loop order
 parallel and series nodes can alternate arbitrarily.
 
+The [simultaneous theorem](simultaneous.md) allows all ten networks
+at once. It gives full span for arbitrary prescribed marked edges
+when components vary, and includes fixed component lists under
+disjointness and series-split conditions.
+
 ## Effective lengths
 
 For a node of a binary series–parallel expression write $d$ for the

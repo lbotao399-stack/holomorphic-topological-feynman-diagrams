@@ -6476,6 +6476,18 @@ def verify_all_chambers():
             + [b/"README.md", b/"fifth_endpoint.py", b/"fifth_endpoint.json"])
 
 
+def verify_simultaneous_networks():
+    b=ROOT/"explore/circuit-general/six-loop-three-dimensions/general/networks"
+    x=read(b/"simultaneous.json")
+    y=read(REV/"2026-12-14-simultaneous.json")
+    require([x[n] for n in ("parents","child_loops","child_edges","chart_pairs","full_volume_determinants","scalings")]
+            ==[54,16,49,162,14256,1620] and x["positive_chart_pairs"]==81,
+            "all complete five-vertex parents and simultaneous scaling")
+    require([y["beta"][n] for n in ("tests","nonzero","coefficients")]==[10125,4237,151875]
+            and y["exterior"]==[45,245,1050,3906,13230,41910],"independent split and exterior verification")
+    return [b/"README.md"]+[q/(n+e) for q,n in ((b,"simultaneous"),(REV,"2026-12-14-simultaneous")) for e in (".md",".json",".py")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6780,8 +6792,9 @@ def assessment():
     evidence += verify_spokes_nine()
     evidence += verify_degree_one()
     evidence += verify_all_chambers()
+    evidence += verify_simultaneous_networks()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
-                  "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
+                  "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(63,128),
                   "B5": Fraction(383,1024), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
