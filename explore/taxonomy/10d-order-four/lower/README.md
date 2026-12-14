@@ -102,6 +102,10 @@ At [three inputs](three/README.md) the original operator attains
 the entire four-loop rational and odd-zeta span at every total
 jet order for ranks at least fifteen. A [direct calculation](../../../../notes/reviews/2026-12-13-three-ghost.md)
 checks all eighteen contributions.
+The [two-input calculation](two/README.md) with mixed traces
+gives the same span for ranks at least thirteen.
+The [independent sum](../../../../notes/reviews/2026-12-13-two-ghost.md)
+uses 7,555 prism orbits.
 
 ## Reproduction
 

@@ -4952,6 +4952,20 @@ def verify_unrooted_disks():
     return [b/("disk_support"+e) for e in (".py",".md",".json")]
 
 
+def verify_two_ghosts():
+    b=ROOT/"explore/taxonomy/10d-order-four/lower/two"
+    a=read(b/"check.json")
+    t=REV/"2026-12-13-two-ghost.json"
+    x=read(t)
+    require(x["prism_orbits"]==7555 and a["shapes"]==x["shapes"]
+            and sum(r["direct"]+r["leaf_halved"] for r in a["shapes"])==588016
+            and sum(r["laplace"] for r in x["counts"])==107
+            and a["determinant"]==x["determinant"]=="567373919129459681/415047449799353808462106507345920000000000"
+            and [r["total"] for r in a["rows"]]==[r["total"] for r in x["counts"]],
+            "Exact two-input period span with the full mixed trace")
+    return [b/"README.md",b/"check.json",b/"check.py"]+[t.with_suffix(e) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5168,6 +5182,7 @@ def assessment():
     evidence += verify_regular_action()
     evidence += verify_three_ghosts()
     evidence += verify_unrooted_disks()
+    evidence += verify_two_ghosts()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
