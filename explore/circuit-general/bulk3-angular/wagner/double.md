@@ -152,10 +152,14 @@ coordinates, order, cut tests and choices.
 
 ## Streaming reduction
 
-The [driver](streamed.py) takes the compact twelve-edge JSON from
+The [driver](streamed.py) takes the compact eleven- or twelve-edge JSON from
 [scalar.py](scalar.py). It checks the canonical digest without
-expanding the input into a list of lists. Each twelve-power tuple
+expanding the input into a list of lists. Each power tuple
 and its original integer coefficient are stored in 20 bytes.
+An eleven-power record has a trailing zero in the power list,
+unambiguous since all input powers belong to $1,\ldots,7$.
+The [independent packing replay](../../../../notes/reviews/2026-12-13-wagner-stream.md#eleven-and-twelve-input-powers)
+compares the full ordered seeds at both widths.
 As in the previous calculation the ordered anchor labels are
 preserved at every shift. The first sweeps are grouped by sorted
 spectator powers. Their unresolved coordinates are collected
@@ -365,3 +369,36 @@ The [independent integration](../../../../notes/reviews/2026-12-13-wagner-stream
 places $10^{28}$ times the result strictly between $-163805863010076216$
 and $-163805863010076215$. Replace 392 by 368 in the driver commands
 and compare with [368.json](368.json).
+
+## Graph 383
+
+For [383](383.json) use the eleven-edge record with placement one.
+The anchors are $2,5,7$, the spectator is $6$ and the linked pair
+is $1,3$. The 77,561 terms split into seven spectator classes,
+including 290 terms with paired sum $-1$. The 38,448 fixed-level
+systems leave 12,192 coordinates at link power one. The single,
+pooled, promoted and inverse sweeps leave 41, 14, 4 and 0 respectively.
+
+Of 2,731,075 terminal contributions, 1,778,494 are triangle products,
+936,109 are path contributions and $14037+2435$ are two-point
+products at angular orders zero and one. The collected 660,404
+endpoint coefficients and the products give $32463+16640=49103$
+plane rows with zero residual diagonal. Including the two-point sector,
+the [unit-frame](../README.md#current-and-orientation-conventions)
+answer is
+$$
+\frac{1567249476328561}{21901332676608000}
+-\frac{2837414658044257}{4562777640960000}\zeta(3)
++\frac{2172067}{234710784000}\zeta(3)^2
+-\frac{2013035676943}{3621252096000}\zeta(5)
++\frac{226634879}{182476800}\zeta(7).
+$$
+The [independent integration](../../../../notes/reviews/2026-12-13-wagner-stream.md)
+places $10^{28}$ times the value strictly between $-72348333381906084$
+and $-72348333381906083$. Run the complete sequence with
+
+~~~sh
+archive="$(mktemp -d)"
+python3 -B scalar.py "$archive" 383
+python3 -B streamed.py "$archive/383.scalar.json" --archive "$archive" --placement 1 | cmp - 383.json
+~~~

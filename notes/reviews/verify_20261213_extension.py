@@ -2017,6 +2017,13 @@ def verify_streamed_periods():
     files=[base/f for f in ("blocks.py","cascade.py","moments.py","streamed.py",
            "double_check.py","double_check.json","double.md")]+[base.parent/"path_bare.py"]+[
            REV/("2026-12-13-wagner-stream"+e) for e in (".md",".py")]
+    files.extend(REV/("2026-12-13-wagner-packing"+e) for e in (".py",".json"))
+    packed=read(REV/"2026-12-13-wagner-packing.json")
+    require([(u["index"],u["edges"],u["placement"],u["rows"]) for u in packed]
+            == [(368,12,0,168188),(383,11,0,77561),(383,11,1,77561)] and
+            all(u["rows"]==sum(k[1] for k in u["bins"]) and
+                u["source"]==read(base/f"{u['index']}.json")["scalar_sha256"] for u in packed),
+            "Both packed widths and placements")
     a=read(base/"double_check.json")
     require(a["angular"]["cases"]==108 and a["minus_two"]["coordinates"]==19272
             and a["minus_two"]["rows"]==56767, "Signed radial moments")
@@ -2026,12 +2033,13 @@ def verify_streamed_periods():
             (405,1359627,5551434,21712468,-35370774509739150),
             (396,1817415,4477872,16561977,61359042216329315),
             (368,168188,813029,3672700,-163805863010076216),
+            (383,77561,660404,2731075,-72348333381906084),
             (398,1320555,3796848,15735947,419700482742340967),):
         files.extend((base/f"{index}.json",REV/f"2026-12-13-wagner-stream-{index}.json"))
         p=read(files[-2])
         q,=read(files[-1])["rows"]
         v,t=q["source"],q["terminal"]
-        require(q["index"]==p["index"]==index and v["calls"]==({368:500}.get(index,1250))
+        require(q["index"]==p["index"]==index and v["calls"]==({368:500,383:1000}.get(index,1250))
                 and v["minimum"]>0
                 and v["digest"]==p["scalar_sha256"] and p["scalar_terms"]==v["terms"]==n
                 and t["triple_margin"]>0 and t["least_paired_sum"]>=-2

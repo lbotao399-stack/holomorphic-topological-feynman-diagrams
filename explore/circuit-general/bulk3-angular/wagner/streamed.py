@@ -41,7 +41,7 @@ def load(path):
     a = raw.rindex(b'"terms":[') + len(b'"terms":')
     b = raw.index(b']],"denominator":', a) + 2
     row, rec = json.loads(raw[:a] + b"[]" + raw[b:])
-    check(len(rec["core_edges"]) == 12 and rec["q"] == 8, "Twelve-edge chart")
+    check(len(rec["core_edges"]) in (11, 12) and rec["q"] == 8, "Two-star chart")
     head, tail = (
         json.dumps(rec, sort_keys=True, separators=(",", ":"))
         .encode()
@@ -60,7 +60,11 @@ shape = struct.Struct("<12bq")
 def distribute(raw, rec, chart):
     powers = tuple(j for j, e in enumerate(rec["core_edges"]) if chart[1] in e)
     check(len(powers) == 3, "Spectator")
+    width = len(rec["core_edges"])
+    padding = (0,) if width == 11 else ()
     pattern = rb"\[\[([1-7](?:,[1-7]){11})\],(-?[0-9]+)\]"
+    if width == 11:
+        pattern = pattern.replace(b"{11}", b"{10}")
     bins = defaultdict(bytearray)
     prev = 0
     for k in re.finditer(pattern, raw):
@@ -73,14 +77,15 @@ def distribute(raw, rec, chart):
         key = [56 - a[j * 2] for j in powers]
         key.append(16 - sum(key))
         tag = tuple(sorted(key))
-        bins[tag].extend(shape.pack(*(p - 48 for p in a[::2]), int(k[2])))
+        bins[tag].extend(shape.pack(*(p - 48 for p in a[::2]), *padding, int(k[2])))
     check(prev + 1 == len(raw) and raw[-1] == 93, "Trailing terms")
     return bins
 
 
 def expand(buf):
     for row in shape.iter_unpack(buf):
-        yield row[:12], row[-1]
+        # Original powers are strictly positive, so padding is unambiguous.
+        yield row[:11 if row[11] == 0 else 12], row[-1]
 
 
 def release():
@@ -187,10 +192,10 @@ def block_path(arc, index, tag):
     return arc / f"{index}.terms.{tag}.jsonl.gz"
 
 
-def reduce(path, arc):
+def reduce(path, arc, placement=0):
     row, rec, raw = load(path)
     i = row["index"]
-    chart = calculate.layout(rec["core_edges"], 0)
+    chart = calculate.layout(rec["core_edges"], placement)
     bins = distribute(raw, rec, chart)
     del raw
     check(
@@ -200,7 +205,7 @@ def reduce(path, arc):
         index=i,
         scalar_sha256=row["scalar_sha256"],
         scalar_terms=row["scalar_terms"],
-        placement=0,
+        placement=placement,
         anchors=chart[0],
         spectator=chart[1],
         pair=chart[2:],
@@ -217,7 +222,8 @@ def reduce(path, arc):
             stats = json.loads(book.read_text())
             check(
                 stats["scalar_sha256"] == row["scalar_sha256"]
-                and stats["name"] == name,
+                and stats["name"] == name
+                and stats.get("placement", 0) == placement,
                 "Stale block",
             )
             if tag is not None:
@@ -234,6 +240,8 @@ def reduce(path, arc):
             bins.pop(tag, None)
         else:
             stats = dict(name=name, scalar_sha256=row["scalar_sha256"], cascade=[])
+            if placement:
+                stats["placement"] = placement
             temp = output.with_suffix(".tmp")
             with gzip.open(temp, "wb", compresslevel=1) as dest:
                 record = Recorder(dest)
@@ -483,6 +491,7 @@ def main():
     p = ArgumentParser(description=__doc__)
     p.add_argument("scalar", type=Path)
     p.add_argument("--archive", type=Path, required=True)
+    p.add_argument("--placement", type=int, choices=(0, 1), default=0)
     p.add_argument("--resume", choices=("reduced", "prepared"))
     p.add_argument("--stop", choices=("reduced", "prepared"))
     ns = p.parse_args()
@@ -494,12 +503,13 @@ def main():
         proof = json.loads((arc / f"{row['index']}.{ns.resume}.json").read_text())
         check(
             proof["scalar_sha256"] == row["scalar_sha256"]
-            and proof["index"] == row["index"],
+            and proof["index"] == row["index"]
+            and proof["placement"] == ns.placement,
             "Prior scalar",
         )
         del row, rec, raw
     else:
-        proof = reduce(ns.scalar, arc)
+        proof = reduce(ns.scalar, arc, ns.placement)
     if ns.stop == "reduced":
         return
     if ns.resume != "prepared":
