@@ -23,6 +23,16 @@ On 383–385, the [original current theorem](aligned-currents/README.md) evaluat
 
 The [aligned prism calculation](aligned/README.md) now evaluates every polynomial for graphs 383–385. The [second calculation](../../../notes/reviews/2026-12-13-aligned.md) verifies all 405 periods by independent radial summation and residues. Use `shifted_finite` from [the integrated table](aligned/evaluate.json) with the two 383 lines deleted from the reduced list. There remain 8,975 labels on 3,968 graphs. The 68 leading-rank labels are all ordinary.
 
+## Reduction with one soft external leg
+
+The [three-point formula](cartan/README.md) gives the unknown powers
+at sixth order using one cyclic detector and a separate double-trace
+test with known sum. It fixes both theta contributions. An [independent
+matrix computation](../../../notes/reviews/2026-12-13-cartan.md)
+reconstructs all twenty decorated theta entries through order six.
+The four- and six-loop terms in this new representation still require
+integration.
+
 ## Full series and finite-period status
 
 The [logarithmic series](logarithmic/README.md) includes all remaining terms with geometric truncation estimates. Its first level has been [independently evaluated](../../../notes/reviews/2026-12-13-logarithmic.md) on all **37,126 assignments on 4,024 graphs**, including all eight mixed assignments. All four first-level enclosures contain zero. The [constant rank coefficient](zero-rank/README.md) now follows exactly from a different choice of four inputs. It is $-1/720$ after removing the standard sixth-order tensor and scale. The outstanding sum in that channel is strictly positive. The $N^2,N^4,N^6$ channels remain open. The [independent check](../../../notes/reviews/2026-12-13-zero-rank.md) reconstructs all 178,128 color placements and the signed subtraction.

@@ -31,7 +31,10 @@ pointwise proof of insertion. At six labels the [fifteen matching
 supports](matching.md) admit a bound at once for every positive odd
 multiplicity. The [independent pair integral](../../../../../notes/reviews/2026-12-13-matching.md)
 sharpens their joint upper bound to 409/250 in the unscaled mean.
-The other supports still contribute.
+The [stars](star_bounds.md) cover 66 more supports. The
+[independent sign and moment check](../../../../../notes/reviews/2026-12-13-star-bounds.md)
+gives sharper bounds on both kinds of star. The other supports
+still contribute.
 
 ## Disk formula
 

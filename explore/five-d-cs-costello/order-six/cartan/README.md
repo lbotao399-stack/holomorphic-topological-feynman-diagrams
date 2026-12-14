@@ -1,0 +1,305 @@
+# A three-point formula at every rank
+
+The [disk recursion](../planar/triangle/README.md) takes the largest
+rank power. Here there is an analogous recursion **before taking
+any rank coefficient**. It uses connected graphs with three labelled
+external slots. At positive loop order the summand is a single
+contraction of the holomorphic volume form, with an adjoint insertion
+summed over its internal edges. We give both the single- and
+double-trace identities, including the term due to removing the
+scalar matrix. They determine the cubic from positive-loop trivalent
+integrals involving only lower cubics.
+
+Take the [all-input local equation](../../../../notes/5d-cs-all-orders/sections/all_orders.tex)
+in its defining trace convention. Write $z=\hbar\sqrt\mu$ with
+$\mu=\epsilon\pi\nu$ and $b=a/(N\sqrt\mu)$, so $b^2=-1/4$.
+For three traceless matrices with incoming momenta of sum zero put
+$\omega=[p_0,p_1]$ using the determinant in two dimensions. The
+trilinear Taylor coefficient at a vertex is the series
+$$
+ T=\sum_{n\text{ even}} k_n(N)(z\omega)^n f+
+   bN\sum_{n\text{ odd}} k_n(N)(z\omega)^n D,\qquad k_0=k_1=1,
+$$
+where $f=\operatorname{tr}(X_0[X_1,X_2])$ and
+$D=\operatorname{tr}(X_0\{X_1,X_2\})$. The braces denote the
+anticommutator. Use a traceless diagonal matrix $H$ and a two-vector
+$v$. On input matrices satisfying $[H,X_i]=\lambda_i X_i$, write
+$$
+ c_i=[v,p_i],\qquad
+ \dot\omega=\lambda_0 c_1-\lambda_1 c_0,\qquad
+ B=\sum_{i=0}^2 c_i\operatorname{tr}(HX_i)
+                    \operatorname{tr}(X_{i+1}X_{i+2}),
+$$
+using cyclic subscripts. Only $\sum_i\lambda_i=0$ contributes.
+Extend by multilinearity.
+
+## Two coefficients per even order
+
+Let $U_n$ be the positive-loop integral below. Then for every $n\ge2$
+$$
+\boxed{
+ U_n=\omega^{n-1}
+ \begin{cases}
+  (n k_n+N^2 k_{n-1}/4)\dot\omega f + N k_{n-1} B,&n\text{ even},\\
+  bN(n k_n-k_{n-1})\dot\omega D,&n\text{ odd}.
+ \end{cases}}                                                     \tag{1}
+$$
+For all numerical extractions take $N\ge4$,
+$H=\operatorname{diag}(1,0,0,-1,0,\ldots)$ and
+$(p_0,p_1,p_2)=((1,0),(0,1),(-1,-1))$. Use the matrix units $E_{ij}$.
+
+* The first detector has $(X_0,X_1,X_2)=(E_{12},E_{23},E_{31})$
+  and $v=(1,0)$. It gives $\dot\omega f=\dot\omega D=1$, $B=0$.
+* The second has $(X_0,X_1,X_2)=(H/2,E_{23},E_{32})$ and $v=(0,-1)$.
+  It gives $\dot\omega=0$, $B=1$.
+
+The identity is in the formal trace algebra and specializes also at
+smaller rank. Extraction by the two separate tests uses the indicated
+larger ranks. At order six write $U_{6,h}^{(1)},U_{6,h}^{(2)}$ for the
+two tests at loop number $h$. In the [sixth-order table](../tensor/README.md)
+the three missing numbers consequently have the common formula
+$$
+ c_d=\frac16[N^d]\left(
+    U_{6,6}^{(1)}+U_{6,4}^{(1)}+U_{6,2}^{(1)}-N^2 k_5/4
+                      \right),\qquad d=2,4,6.                   \tag{2}
+$$
+The second detector gives $\sum_h U_{6,h}^{(2)}=N k_5$ with no unknown
+terms. [Exact theta values](cartan.json) give $U_{6,2}^{(i)}$ for
+both tests. In that file the field `higher_without_unknowns` at order
+six gives the sum of the four- and six-loop tests after subtracting
+$6\sum_{d=2,4,6}c_d N^d$ from the first test.
+In particular its constant coefficient is $179/61776$ and the
+coefficient of $N$ in the second test is $-179/61776$.
+This is a reduction, leaving the numerical integration of the
+unknown six-loop terms open.
+
+## Definition of the three-point integrals
+
+Sum over connected trivalent graphs with the three labelled slots,
+$h$ independent cycles for each positive even $h\le n$, hence
+$2h+1$ vertices and $3h$ internal edges. Include the reciprocal
+automorphism order fixing the labels. Use the trace pairing on
+traceless matrices. At one end of each edge choose an eigenbasis
+for $\operatorname{ad}_H$ and at the opposite end its trace-dual
+basis. Sum over all paired assignments. At each vertex the product
+of traces is zero unless its three weights sum to zero, since
+the trace of a commutator is zero.
+
+Direct each edge, taking the incoming momentum $p_e$ and weight
+$\lambda_e$ at the **tail slot**, with their negatives at the head.
+The edge momenta are the unique flows conserving momentum at each
+vertex and satisfying $C\operatorname{diag}(t)p=0$ for positive
+resistances $t_e$, where the rows of $C$ form an integral cycle
+basis. With a fixed particular conserved routing $p^0$, define $Y$
+by $p=p^0+C^{\mathsf T}Y$ on the internal slots, so
+$$
+ M=C\operatorname{diag}(t)C^{\mathsf T},\qquad
+ Y=-M^{-1}C\operatorname{diag}(t)p^0 .
+$$
+Write $C_e$ for a column. Use
+$$
+ \rho_h=\frac{\operatorname{Pf}(-dM\,M^{-1}\wedge dM/2)}
+                   {\sqrt{\det M}},\quad
+ \Theta_h=\bigwedge_{j=1}^h dY_j^1\wedge\bigwedge_{j=1}^h dY_j^2,
+ \quad
+ \dot Y=-M^{-1}\sum_e C_e t_e\lambda_e v.                        \tag{3}
+$$
+Insert the array $\dot Y$ into the **first** argument of the volume
+form on the $Y$ space and pull the other differentials back along
+the resistance solution. Equivalently vary the external momenta by
+$\lambda_i v$ and the particular routing by $\lambda_e v$. This
+explains why every internal edge occurs in (3). The particular
+routing at zero variation only shifts $Y$ by a constant.
+
+The summand, before the automorphism divisor, is
+$$
+ \frac{\sigma}{\pi^{h/2}}
+ \int_{t>0\,/\,\mathbb R_{>0}}
+  \left([z^{n-h}]\prod_{w\text{ vertex}} T_w\right)
+        \rho_h\wedge\iota_{\dot Y}\Theta_h.                     \tag{4}
+$$
+Use arbitrary orders of vertices, edges and the three local flags.
+Here $\sigma$ is the product of the following two signs.
+
+1. Permute the three listed external slots followed by the ordered
+   tail-head pairs to the vertex flags in order.
+2. Take the determinant sign of the incidence rows ($+1$ at a tail,
+   $-1$ at a head) omitting the last vertex, then the rows of $C$.
+
+The orientation is contraction of the edge volume form by its
+positive radial vector. Reordering edges, reversing an edge, changing
+a cycle basis, reordering vertices or changing flag orders all leave
+the signed integral unchanged. For example a cycle orientation
+change negates the Pfaffian sign and the second sign at once.
+
+## Proof by one soft external leg
+
+Use the four-point equation in external order $H,X_0,X_1,X_2$ and
+differentiate at momentum $p_H=\delta v$ with $\delta=0$, adjusting
+$p_2$ by $-\delta v$. Its positive-loop integrals have the same
+signs and metric factor as (4), with four external flags,
+$3h+1$ edges and $\Theta_h$ in place of its contraction.
+The [Wick and cycle calculation](../planar/triangle/README.md#orientation-and-the-four-point-equation)
+applies before choosing any trace word. In an arbitrary integral
+cycle basis the two voltage blocks are $-M\,dY^a$, cancelling the
+two inverse determinants. The real block and the normalization
+use only the cycle number. The two half-edge orders enter through
+the first sign, with both words retained in each $T$. Keep the
+original graph symmetry divisors.
+
+One may include all connected trivalent graphs. For a connected
+subgraph with $r>0$ cycles on at most $3r$ edges use the
+[Gaussian determinant identity](../logarithmic/count.md#a-signed-determinant-as-a-zero-count).
+Choose the first $r$ cycles inside. The first $r$ rows of both
+voltage blocks and of the differential of
+$C\operatorname{diag}(\sqrt t)g$, conditioned on this last array
+vanishing for a standard Gaussian vector $g$, are supported there
+and kill the subgraph scale. These $3r$ rows wedge to zero.
+This supplies precisely the needed extra zero graphs, also
+with vertex polynomials. Bridges give a missing resistance direction.
+The integrals are differentiable in external momenta coefficient by
+coefficient. For example order the lengths with maximum one and
+use square roots of consecutive ratios. The weighted-cycle minors
+are square-root monomials. Divide them by the minor from the greedy
+basis taking longest edges first. All ratios have nonnegative powers,
+since the basis takes as many edges as possible from each terminal
+segment. The resulting frame with this minor made the identity
+is smooth on the closed cube. Hence so is the metric Euler form in
+that frame. The flow formula uses the same squared minors by
+Cauchy–Binet, giving a smooth quotient with denominator at least one
+after the same division. This proves integrability for (3)–(4)
+as well, including derivatives. The argument is the
+[sector calculation](../planar/triangle/README.md#external-variation-and-the-three-contact-term)
+with cycle columns replacing the planar face columns.
+
+In a positive-loop graph the vertex carrying $H$ must subdivide
+an internal edge, since an additional external slot there leaves
+a bridge. Suppress that vertex and call the merged edge $e$.
+Conversely insert a vertex, last in vertex order, on any directed
+edge $e$, last in edge order, with local flags (preceding edge,
+$H$, following edge). Give the two segments resistances
+$(1-r)t_e,r t_e$ with $0<r<1$. The cycle column is duplicated.
+A particular flow on the second segment is that on the first
+minus $\delta v$. Thus
+$$
+ \partial_r Y=\delta M^{-1} C_e t_e v .
+$$
+The metric is independent of $r$, so the full form is zero at
+$\delta=0$. At first derivative only this column contributes.
+In particular every vertex weight can be taken at zero variation.
+The new vertex has determinant zero there, leaving only its
+commutator. Contracting its colors inserts $[H,\cdot]$ on the
+original tail, with eigenvalue $\lambda_e$. The remaining integrand
+is independent of $r$, giving unit mass.
+
+For the sign, the two-edge chart has positive Jacobian. In the
+new half-edge permutation, moving $H$ and the two added flags
+to the final vertex has even total parity. In the incidence
+determinant replace the last old vertex row by the sum over old
+vertices. It has entries $(1,-1)$ on the two segments and moves
+past $h$ cycle rows with even parity. Subtract the first segment
+column from the second and expand in the last row, giving
+determinant ratio $-2$. Moving the final $dr$ from the last
+argument of the holomorphic block to the first contributes $-1$.
+Finally (3) itself has a minus sign. The differentiated graph
+therefore contributes **minus** (4) at the chosen edge.
+Summing over the edges with the old automorphism divisor is exact
+by orbit-stabilizer, since a subdivided graph with labelled $H$
+remembers the chosen edge, including both of its flags as an
+unordered pair. This argument includes parallel edges.
+
+The three trees can be written with $H$ paired with slot $i$ and
+the other two labels in cyclic order. This makes each tree sign
+positive. Put
+$$
+ J_H X=\{H,X\}-2\operatorname{tr}(HX)I/N .
+$$
+If the vertex at $H$ is bare it sends $[H,X_i]$ into slot $i$.
+Differentiating the remaining vertex then gives the change of
+$T$ under $p_i\mapsto p_i+\delta\lambda_i v$ for all $i$,
+since the common adjustment of $p_2$ cancels by weight balance.
+The only other possibility is the order-one vertex at $H$,
+giving $bNz\sum_i c_i T(\ldots,J_H X_i,\ldots)$. The trace identities are
+$$
+ \sum_i c_i f(\ldots,J_H X_i,\ldots)=-\dot\omega D,\qquad
+ \sum_i c_i D(\ldots,J_H X_i,\ldots)=-\dot\omega f-4B/N .
+$$
+Indeed on a forward matrix-unit cycle $ab,bc,ca$ the three
+anticommutator weights are $H_a+H_b,H_b+H_c,H_c+H_a$.
+Their $c_i$-weighted sum is $-\dot\omega$, using
+$c_0+c_1+c_2=0$. The reversed word gives the opposite, and linear
+extension includes diagonal slots. Only the symmetric trace
+receives the scalar subtraction. Combining the trees with the
+negative contribution (4) proves (1). Thus division by $n$ in
+the recursion has no fitted normalization.
+
+## Direct theta evaluation
+
+For $h=2$ remove bridges and suppress the three labelled bivalent
+vertices. The remaining cubic core has two vertices and three
+paths between them. A self-loop would require a bridge. Orient
+the paths left to right with cycle columns
+$C_0=(1,0), C_1=(0,1), C_2=(-1,-1)$. Put $T_i$ for path totals
+in this calculation, and $r_l$ for the fraction downstream of the
+mark with label $l$. These fractions decrease along each path.
+For path $i$ let $d_i=\sum_{l\text{ on }i}r_l p_l$ and put
+$q_i=(1/T_i)/\sum_j (1/T_j)$. The beginning momentum of the path
+is $x_i=d_i-q_i\sum_j d_j$, since $T_i(x_i-d_i)$ is common to
+all three paths. Subtract $p_l$ when crossing mark $l$.
+The terminal determinants are $[x_0,x_1]$ and the corresponding
+determinant at the other end. The determinant at a mark is
+$-[x,p_l]$ for the momentum $x$ just before the mark.
+
+Write $L=\sum_{i<j}T_iT_j$. The real form is the projective
+volume of the three totals divided by $2L^{3/2}$. In the
+holomorphic determinant remove $M^{-1}$ from both blocks,
+giving $L^{-2}$. This leaves columns
+
+* $-C_i\otimes v$ for the chosen segment on path $i$, multiplied
+  by its length and the tail weight,
+* $C_i\otimes p_l$ times $T_i$ for the mark $l$ on path $i$.
+
+Here the rows are in the order of (3), component first. If $m_i$
+counts columns on path $i$ then $m_i\le2$ is necessary and
+$\sum m_i=4$. Write the chosen length as path total times segment
+fraction. The scalar projective measure after stripping fractions
+is $\prod T_i^{m_i}/(2\pi L^{7/2})$. Inverting all three totals
+and normalizing their reciprocals to sum one gives the Dirichlet
+integral in $q$ with parameters $5/2-m_i$, all strictly positive.
+Thus the moment for $\prod q_i^{a_i}$ is
+$$
+ \frac{\prod_i\Gamma(5/2-m_i+a_i)}
+ {2\pi\,\Gamma(7/2+\sum_i a_i)} .
+$$
+For the remaining fractions integrate monomials on each ordered
+interval by successive primitives. The chart sign moves all totals
+before the fractions, then the fractions to label order. Each
+path's own chart has positive determinant.
+
+There are six ordered labelings with path lengths in marks $(2,1,0)$
+and one with $(1,1,1)$ after fixing path order. Divide both sums by
+two for reversal. The $(3,0,0)$ terms vanish by the column test.
+[cartan.py](cartan.py) performs the integrations and contracts trace
+words by joining or splitting at paired flags. The scalar term
+$-1/N$ is needed only between two symmetric vertices and never on
+the adjoint insertion. A cut leaves both trace strings separate
+at that pair of flags. Each empty string contributes $N$.
+The two tests select respectively only $\operatorname{tr}(X_0X_1X_2H)$
+and $\operatorname{tr}(X_0H)\operatorname{tr}(X_1X_2)$.
+
+For odd orders the file divides the first test by $bN$. Its
+`pi2` variable denotes $\pi^2$. In particular
+$$
+ (U_{2,2}^{(1)},U_{2,2}^{(2)})=(-N^2/20-1,N),
+ \qquad U_{3,2}^{(1)}/(bN)=-N^2/20 .
+$$
+They reproduce $k_2=-(3N^2+10)/20$ and $k_3=-(2N^2+5)/30$
+independently. The remaining rows use the
+[known lower cubics](../../../../notes/5d-cs-all-orders/README.md).
+At order four, removing theta leaves the leading coefficient
+$760321/13608000-130727\pi^2/23224320$, in agreement with
+[the separate disk integral](../planar/triangle/periods.md).
+
+~~~sh
+python3 -B cartan.py | cmp - cartan.json
+~~~

@@ -2950,6 +2950,34 @@ def verify_share_series():
              + [REV/("2026-12-13-share-cones"+e) for e in (".md",".py",".json")])
 
 
+def verify_cartan_insertions():
+    b = ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    m,r = read(b/"cartan.json"),read(REV/"2026-12-13-cartan.json")
+    require(r["tree_checks"]==13500 and len(r["decorated"])==4 and
+            sum(x["color_checks"] for x in r["decorated"])==14592 and
+            all(len(x["orders_2_to_6"])==5 for x in r["decorated"])
+            and all(len(m[str(n)]["theta"])==2 for n in range(2,7)) and
+            m["6"]["higher_without_unknowns"][0].endswith("+ 179/61776") and
+            m["6"]["higher_without_unknowns"][1].endswith("- 179/61776*N"),
+            "Cartan derivative of the local equation")
+    s = b.parent/"planar/triangle"
+    a,u = read(s/"star_bounds.json"),read(REV/"2026-12-13-star-bounds.json")
+    require(a["layouts"]==u["sizes"]==[1905,36] and a["prices"]==u["prices"] and
+            u["rows"][2]==[a["orbits"],a["gap"]]==[55239,516] and
+            a["maxima"]==[v[-1] for v in u["rows"][:2]]==[30459,75] and
+            a["three_leaf_mean_square_sum"]==u["mean"]=="972374759/420000",
+            "Star supports with all odd multiplicities")
+    total = Fraction(read(REV/"2026-12-13-matching.json")["upper"])+sum(map(Fraction,u["tops"]))
+    pi_upper = 4*sum(Fraction((-1)**j,(2*j+1)*k**(2*j+1)) for k in (2,3) for j in range(13))
+    require(total==Fraction(783439,250000) and pi_upper<Fraction(355,113) and
+            Fraction(402623,4725)-Fraction(130727,16128)*Fraction(355,113)**2-total
+            == Fraction(20064067111691,9653364000000)>2, "Remaining planar sign threshold")
+    return ([b/f for f in ("cartan.py","cartan.json","README.md")]
+            + [REV/("2026-12-13-cartan"+e) for e in (".md",".py",".json")]
+            + [s/("star_bounds"+e) for e in (".md",".py",".json",".cpp",".txt")]
+            + [REV/("2026-12-13-star-bounds"+e) for e in (".md",".py",".json",".cpp")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3052,6 +3080,7 @@ def assessment():
     evidence += verify_share_ranks()
     evidence += verify_hermite()
     evidence += verify_share_series()
+    evidence += verify_cartan_insertions()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,2)}
