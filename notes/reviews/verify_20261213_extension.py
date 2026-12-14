@@ -5821,6 +5821,22 @@ def verify_nonincident_triangles():
         p/(n+e) for p,n in ((b,"v7_triangles"),(REV,v)) for e in (".py",".md",".json")]
 
 
+def verify_regular_flux_extension():
+    b=ROOT/"explore/twisted-holography-N4/symmetry"
+    p="2026-12-13-flux-extension"
+    x,y=read(b/"extension.json"),read(REV/(p+".json"))
+    t=x["before_reduction"]
+    require(x["projective"]==64 and len(t)==9 and sum(n for n,c in t.values())==576
+            and sum(c for n,c in t.values())==264 and t["1,1"]==[225,84] and t["3,3"]==[9,0],
+            "Two-flux extension and projective splitting")
+    require(y["ordered_permutation_signs"]==[1,-1,-1,1,1,-1]
+            and y["repeated_contractions_checked"]==4 and y["repeated_indices"]==3
+            and y["witness_divergence_coefficient"]=="-1/2" and y["outer_bracket_scalar"]=="1/2",
+            "Independent two-flux contraction and noncentral iterated bracket")
+    return [b/"REPORT.txt"]+[a/(n+e) for a,n in ((b,"extension"),(REV,p))
+                              for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6084,9 +6100,10 @@ def assessment():
     evidence += verify_twistor_auxiliary_overlap()
     evidence += verify_path_taylor()
     evidence += verify_nonincident_triangles()
+    evidence += verify_regular_flux_extension()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
-                  "B5": Fraction(93,256), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
+                  "B5": Fraction(93,256), "B6": Fraction(95,128), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment
     text = (ROOT / "SCORE.md").read_text()
