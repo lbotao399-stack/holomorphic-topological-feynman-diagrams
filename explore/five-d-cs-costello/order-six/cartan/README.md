@@ -448,4 +448,6 @@ leaves one ratio on core 64. On the fixed core-one control the
 [complete five-length integral](signed5.md) has negative sixth
 power despite its positive two-angle part, with an
 [independent interval certificate](../../../../notes/reviews/2026-12-13-signed5.md).
-The integrated coefficients remain open.
+The [moving pole on 61](bridge_twelve.md) and
+[fixed cubic on 62](doubled_twelve.md) give two remaining ratios
+for four further sums. The integrated coefficients remain open.

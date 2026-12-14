@@ -4106,6 +4106,17 @@ def verify_twistor_wheels():
             for n in ("split-rule","twistor-wheels") for e in (".py",".md",".json") if e!=".json" or n=="split-rule"]
 
 
+def verify_two_bridges():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    r,s=read(b/"bridge_twelve.json"),read(b/"doubled_twelve.json")
+    require(r["classes"]==30 and r["sites"]==[17,5] and max(r["test"]["upper"])==22
+            and r["control"]["full"]=="pi**3/537600","Moving pole on core 61")
+    require([len(s["geometry"][n]) for n in ("first","box","split")]==[8,6,3]
+            and sum(s["geometry"]["degree"].values())==120 and
+            s["control"]["value"]=="4*pi**3/5625","Fixed cubic on core 62")
+    return [b/(n+e) for n in ("bridge_twelve","doubled_twelve") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4272,6 +4283,7 @@ def assessment():
     evidence += verify_signed_inner()
     evidence += verify_current_descent()
     evidence += verify_twistor_wheels()
+    evidence += verify_two_bridges()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
