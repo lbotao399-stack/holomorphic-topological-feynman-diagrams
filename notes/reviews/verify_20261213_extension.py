@@ -6646,6 +6646,19 @@ def verify_displacements():
     return [b/"README.md",b/"seeds.md",REV/"2026-12-14-displacement.md"]+[b/("displacement"+e) for e in (".py",".md",".json")]
 
 
+def verify_projective_marks():
+    b=ROOT/"explore/twistor-type-i/twistor/heat"
+    x,y=read(b/"theta4.json"),read(REV/"2026-12-14-theta4.json")
+    z=read(b/"projective.json")
+    require(x["colour"]["gauge_factor"]==y["gauge"]=="-15/32" and y["raw_colours"]==[-2304,1152,-168] and
+            x["aggregate"]["gauge_test"]=="-5/32" and x["aggregate"]["disk_test"]=="-133/2592" and
+            all(v==y["disks"]["".join(str(int(i)+1) for i in k)][2] for k,v in x["aggregate"]["disk"].items())
+            and len(x["aggregate"]["disk"])==6,"curved two-loop theta")
+    require([len(r["rows"]) for r in read(b/"theta5.json")]==[3,3] and z["two_site"]==["-1/3","-1/20","1/4","-2/5"],
+            "five sites and mixed projective formula")
+    return [a/(n+e) for a,n in ((b,"theta4"),(b,"theta5"),(b,"projective"),(REV,"2026-12-14-theta4")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6963,6 +6976,7 @@ def assessment():
     evidence += verify_z5_both()
     evidence += verify_path_groups()
     evidence += verify_displacements()
+    evidence += verify_projective_marks()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(127,256),
                   "B5": Fraction(767,2048), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(511,2048), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
