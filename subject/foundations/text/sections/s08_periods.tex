@@ -78,7 +78,8 @@ $G$ $2$-connected series--parallel, $G=N_1\Vert N_2$, $\alpha\in\mathbb Z^E_{>0}
 $q\in\mathbb Z$: every argument is an integer. Product over the decomposition tree: \eqref{eq:sp}. \qedhere
 \end{proof}
 \origin{check: Beta reduction vs DE quadrature, $\Theta$, $K_4-e$, $B_4$, $C_3\Vert C_3$ ($I_{3/2}=2\pi^4$), $q\le4$, rel.\ error $\le2.1\cdot10^{-4}$, decreasing with the grid.}
-\origin{replay: \Repo{subject/foundations/checks/sp_periods.py}; $k(G)$ is independent of the decomposition ($\pi\notin\overline{\Q}$).}
+\origin{replay: \Repo{subject/foundations/checks/sp_periods.py}; $q\in\tfrac12+\mathbb Z$: $\sum_e\alpha_e=q\,h(G)\Rightarrow h(G)$ even, $k(G)$ independent of $N_1\Vert N_2$ ($I_q>0$, $\pi\notin\overline{\Q}$).}
+\origin{$h$ odd: $k$ depends on the decomposition; edges $01,01,12,12,20$: $k=2$ (terminals $0,1$), $k=4$ (terminals $0,2$); \Repo{subject/verification/v9a_sp_periods.py}.}
 
 \begin{corollary}[Series--parallel kernels]\label{cor:spkernel}
 $\Gamma\in\mathcal G_{H,T}(n)$ series--parallel, $T\le1$, $m$ finite; every source coefficient of $\mathcal K_\Gamma(\lambda;m)$:

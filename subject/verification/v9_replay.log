@@ -1,0 +1,374 @@
+### replay v9a_sp_periods (2026-12-14, guard 2000 MB/1200 s; identical to v9a_sp_periods.log except timings)
+== def:spindex: k(G), h(G) over all terminal pairs (s,t) with G = N1 || N2, 8 random foldings each
+Theta=B3    |E|=3 h=2: terminal pairs 1, (k,h) = (1, 2) on every pair and folding
+B4          |E|=4 h=3: terminal pairs 1, (k,h) = (2, 3) on every pair and folding
+B5          |E|=5 h=4: terminal pairs 1, (k,h) = (2, 4) on every pair and folding
+C3||C3      |E|=6 h=4: terminal pairs 3, (k,h) = (4, 4) on every pair and folding
+C3+1dbl     |E|=4 h=2: terminal pairs 3, (k,h) = (1, 2) on every pair and folding
+C3+2dbl     |E|=5 h=3: DECOMPOSITION-DEPENDENT k: {(0, 1): [(2, 3)], (0, 2): [(4, 3)], (1, 2): [(2, 3)]}
+K4-e=Th122  |E|=5 h=2: terminal pairs 5, (k,h) = (1, 2) on every pair and folding
+Th113       |E|=5 h=2: terminal pairs 6, (k,h) = (1, 2) on every pair and folding
+B4sub       |E|=5 h=3: terminal pairs 3, (k,h) = (2, 3) on every pair and folding
+K23=Th222   |E|=6 h=2: terminal pairs 7, (k,h) = (1, 2) on every pair and folding
+Th123       |E|=6 h=2: terminal pairs 8, (k,h) = (1, 2) on every pair and folding
+K4-e+dbl    |E|=6 h=3: terminal pairs 5, (k,h) = (2, 3) on every pair and folding
+B3.B3||e    |E|=7 h=5: terminal pairs 3, (k,h) = (3, 5) on every pair and folding
+== def:spindex on random 2-connected SP graphs G = N1 || N2 (|E| = 4..9): k over all terminal pairs;
+   h even: pi-power of the exact Beta value at a convergent alpha, smallest half-integer q <= 9/2 found
+random SP graphs: h even 211 (decomposition-dependent k: 0; Beta pi-power tested 184, != k: 0); h odd 189 (decomposition-dependent k: 81)
+  h odd example: nv=5 edges=[(0, 1), (1, 2), (1, 2), (0, 3), (0, 4), (4, 3), (4, 3), (3, 2), (3, 2)] h=5: (k,h) per terminal pair {(0, 1): [(5, 5)], (0, 2): [(3, 5)], (0, 3): [(5, 5)], (0, 4): [(7, 5)], (1, 2): [(3, 5)], (1, 3): [(5, 5)], (2, 3): [(3, 5)], (3, 4): [(5, 5)]}
+  h odd example: nv=4 edges=[(0, 1), (0, 1), (1, 2), (0, 3), (3, 2), (3, 2)] h=3: (k,h) per terminal pair {(0, 1): [(2, 3)], (0, 2): [(2, 3)], (0, 3): [(4, 3)], (1, 2): [(4, 3)], (1, 3): [(2, 3)], (2, 3): [(2, 3)]}
+  h odd example: nv=4 edges=[(0, 1), (0, 2), (0, 2), (2, 1), (2, 3), (3, 1)] h=3: (k,h) per terminal pair {(0, 1): [(4, 3)], (0, 2): [(2, 3)], (1, 2): [(2, 3)], (1, 3): [(2, 3)], (2, 3): [(2, 3)]}
+text examples: k(Theta)=1, k(C3||C3)=4
+== thm:sp exact: every convergent alpha (eq:Pq), Beta reduction (3 random orders); pi-power vs k(G)
+Theta=B3    q=3/2: compositions     1, convergent     1, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+Theta=B3    q=2  : compositions     3, convergent     0, pi-powers [] (k=1), all r>0, min Gamma arg None, 0.0s
+Theta=B3    q=5/2: compositions     6, convergent     3, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+Theta=B3    q=3  : compositions    10, convergent     1, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+Theta=B3    q=7/2: compositions    15, convergent     6, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+Theta=B3    q=4  : compositions    21, convergent     3, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+B4          q=2  : compositions    10, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+B4          q=3  : compositions    56, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+B4          q=4  : compositions   165, convergent     1, pi-powers ['0'] (k=2), all r>0, min Gamma arg 1, 0.0s
+B5          q=3/2: compositions     5, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+B5          q=2  : compositions    35, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+B5          q=5/2: compositions   126, convergent     1, pi-powers ['2'] (k=2), all r>0, min Gamma arg 1/2, 0.0s
+B5          q=3  : compositions   330, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+B5          q=7/2: compositions   715, convergent     5, pi-powers ['2'] (k=2), all r>0, min Gamma arg 1/2, 0.0s
+B5          q=4  : compositions  1365, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+C3||C3      q=3/2: compositions     1, convergent     1, pi-powers ['4'] (k=4), all r>0, min Gamma arg 1/2, 0.0s
+C3||C3      q=2  : compositions    21, convergent     0, pi-powers [] (k=4), all r>0, min Gamma arg None, 0.0s
+C3||C3      q=5/2: compositions   126, convergent    12, pi-powers ['4'] (k=4), all r>0, min Gamma arg 1/2, 0.0s
+C3||C3      q=3  : compositions   462, convergent     1, pi-powers ['0'] (k=4), all r>0, min Gamma arg 1, 0.0s
+C3||C3      q=7/2: compositions  1287, convergent    63, pi-powers ['4'] (k=4), all r>0, min Gamma arg 1/2, 0.0s
+C3||C3      q=4  : compositions  3003, convergent    12, pi-powers ['0'] (k=4), all r>0, min Gamma arg 1, 0.1s
+C3+1dbl     q=2  : compositions     1, convergent     0, pi-powers [] (k=1), all r>0, min Gamma arg None, 0.0s
+C3+1dbl     q=5/2: compositions     4, convergent     2, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+C3+1dbl     q=3  : compositions    10, convergent     1, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+C3+1dbl     q=7/2: compositions    20, convergent     8, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+C3+1dbl     q=4  : compositions    35, convergent     5, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+C3+2dbl     q=2  : compositions     5, convergent     0, pi-powers [] (k=(2, 4)), all r>0, min Gamma arg None, 0.0s
+C3+2dbl     q=3  : compositions    70, convergent     1, pi-powers ['0'] (k=(2, 4)), all r>0, min Gamma arg 1, 0.0s
+C3+2dbl     q=4  : compositions   330, convergent     8, pi-powers ['0'] (k=(2, 4)), all r>0, min Gamma arg 1, 0.0s
+K4-e=Th122  q=5/2: compositions     1, convergent     1, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+K4-e=Th122  q=3  : compositions     5, convergent     1, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+K4-e=Th122  q=7/2: compositions    15, convergent     9, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+K4-e=Th122  q=4  : compositions    35, convergent     8, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+Th113       q=5/2: compositions     1, convergent     0, pi-powers [] (k=1), all r>0, min Gamma arg None, 0.0s
+Th113       q=3  : compositions     5, convergent     0, pi-powers [] (k=1), all r>0, min Gamma arg None, 0.0s
+Th113       q=7/2: compositions    15, convergent     3, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+Th113       q=4  : compositions    35, convergent     2, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+B4sub       q=2  : compositions     5, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+B4sub       q=3  : compositions    70, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+B4sub       q=4  : compositions   330, convergent     2, pi-powers ['0'] (k=2), all r>0, min Gamma arg 1, 0.0s
+K23=Th222   q=3  : compositions     1, convergent     1, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+K23=Th222   q=7/2: compositions     6, convergent     6, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+K23=Th222   q=4  : compositions    21, convergent    12, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+Th123       q=3  : compositions     1, convergent     0, pi-powers [] (k=1), all r>0, min Gamma arg None, 0.0s
+Th123       q=7/2: compositions     6, convergent     3, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+Th123       q=4  : compositions    21, convergent     3, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+K4-e+dbl    q=2  : compositions     1, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+K4-e+dbl    q=3  : compositions    56, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+K4-e+dbl    q=4  : compositions   462, convergent     4, pi-powers ['0'] (k=2), all r>0, min Gamma arg 1, 0.0s
+B3.B3||e    q=2  : compositions    84, convergent     0, pi-powers [] (k=3), all r>0, min Gamma arg None, 0.0s
+B3.B3||e    q=3  : compositions  3003, convergent     0, pi-powers [] (k=3), all r>0, min Gamma arg None, 0.1s
+B3.B3||e    q=4  : compositions 27132, convergent     1, pi-powers ['0'] (k=3), all r>0, min Gamma arg 1, 0.5s
+exact: 191 convergent (G,q,alpha), disagreements 0
+== thm:sp numeric: direct sector Gauss-Jacobi integral vs exact Beta value (alpha = 1 if convergent, else random)
+Theta=B3    q=3/2 alpha=[1, 1, 1]: exact 2 pi^1 = 6.28318530717959; numeric m=14 6.28318530717959, m=20 6.28318530717956; rel 4.4e-15; pi-power 1 = k(G)=1; 1.0s
+Theta=B3    q=5/2 alpha=[1, 2, 2]: exact 2/3 pi^1 = 2.0943951023932; numeric m=14 2.09439510239319, m=20 2.09439510239318; rel 5.5e-15; pi-power 1 = k(G)=1; 0.0s
+Theta=B3    q=3   alpha=[2, 2, 2]: exact 1/2 pi^0 = 0.5; numeric m=14 0.499999999999999, m=20 0.5; rel 0.0e+00; pi-power 0 = k(G)=1; 0.0s
+B4          q=4   alpha=[3, 3, 3, 3]: exact 1/6 pi^0 = 0.166666666666667; numeric m=12 0.166666666656931, m=16 0.166666666666665; rel 9.2e-15; pi-power 0 = k(G)=2; 0.0s
+B5          q=5/2 alpha=[2, 2, 2, 2, 2]: exact 4/3 pi^2 = 13.1594725347858; numeric m=10 13.1594725202127, m=13 13.1594725347575; rel 2.1e-12; pi-power 2 = k(G)=2; 0.0s
+B5          q=7/2 alpha=[3, 3, 3, 3, 2]: exact 4/15 pi^2 = 2.63189450695716; numeric m=10 2.63189448911886, m=13 2.63189450691411; rel 1.6e-11; pi-power 2 = k(G)=2; 0.0s
+C3||C3      q=3/2 alpha=[1, 1, 1, 1, 1, 1]: exact 2 pi^4 = 194.818182068005; numeric m=8 194.818179537951, m=11 194.818182062744; rel 2.7e-11; pi-power 4 = k(G)=4; 0.9s
+C3||C3      q=5/2 alpha=[2, 2, 2, 1, 1, 2]: exact 1/6 pi^4 = 16.2348485056671; numeric m=8 16.2348466544352, m=11 16.2348485005568; rel 3.1e-10; pi-power 4 = k(G)=4; 0.9s
+C3||C3      q=3   alpha=[2, 2, 2, 2, 2, 2]: exact 1/2 pi^0 = 0.5; numeric m=8 0.499999867799485, m=11 0.499999999572977; rel 8.5e-10; pi-power 0 = k(G)=4; 0.9s
+C3+1dbl     q=5/2 alpha=[1, 2, 1, 1]: exact 2/3 pi^1 = 2.0943951023932; numeric m=12 2.09439510237055, m=16 2.09439510239319; rel 2.3e-15; pi-power 1 = k(G)=1; 0.0s
+C3+1dbl     q=7/2 alpha=[1, 3, 1, 2]: exact 1/5 pi^1 = 0.628318530717959; numeric m=12 0.628318530703416, m=16 0.628318530717954; rel 7.4e-15; pi-power 1 = k(G)=1; 0.0s
+C3+1dbl     q=3   alpha=[2, 2, 1, 1]: exact 1/2 pi^0 = 0.5; numeric m=12 0.499999999949996, m=16 0.499999999999979; rel 4.3e-14; pi-power 0 = k(G)=1; 0.0s
+C3+2dbl     q=3   alpha=[2, 2, 2, 2, 1]: exact 1/2 pi^0 = 0.5; numeric m=10 0.499999996761248, m=13 0.499999999988907; rel 2.2e-11; pi-power 0 = k(G)=(2, 4); 0.0s
+K4-e=Th122  q=5/2 alpha=[1, 1, 1, 1, 1]: exact 2/3 pi^1 = 2.0943951023932; numeric m=10 2.09439510081739, m=13 2.09439510238864; rel 2.2e-12; pi-power 1 = k(G)=1; 0.0s
+K4-e=Th122  q=7/2 alpha=[1, 3, 1, 1, 1]: exact 2/15 pi^1 = 0.418879020478639; numeric m=10 0.418879013418033, m=13 0.41887902045236; rel 6.3e-11; pi-power 1 = k(G)=1; 0.0s
+K4-e=Th122  q=3   alpha=[1, 2, 1, 1, 1]: exact 1/2 pi^0 = 0.5; numeric m=10 0.499999996761248, m=13 0.499999999988905; rel 2.2e-11; pi-power 0 = k(G)=1; 0.0s
+Th113       q=7/2 alpha=[1, 3, 1, 1, 1]: exact 1/5 pi^1 = 0.628318530717959; numeric m=10 0.628318523326365, m=13 0.62831853067407; rel 7.0e-11; pi-power 1 = k(G)=1; 0.0s
+Th113       q=4   alpha=[2, 3, 1, 1, 1]: exact 1/12 pi^0 = 0.0833333333333333; numeric m=10 0.0833333234587099, m=13 0.0833333332571581; rel 9.1e-10; pi-power 0 = k(G)=1; 0.0s
+B4sub       q=4   alpha=[3, 3, 3, 2, 1]: exact 1/12 pi^0 = 0.0833333333333333; numeric m=10 0.08333332345871, m=13 0.0833333332571584; rel 9.1e-10; pi-power 0 = k(G)=2; 0.0s
+K23=Th222   q=7/2 alpha=[2, 1, 1, 1, 1, 1]: exact 1/15 pi^1 = 0.20943951023932; numeric m=8 0.209439407340857, m=11 0.209439509878; rel 1.7e-09; pi-power 1 = k(G)=1; 0.9s
+K23=Th222   q=3   alpha=[1, 1, 1, 1, 1, 1]: exact 1/2 pi^0 = 0.5; numeric m=8 0.499999867799486, m=11 0.499999999572976; rel 8.5e-10; pi-power 0 = k(G)=1; 0.8s
+Th123       q=7/2 alpha=[1, 1, 2, 1, 1, 1]: exact 1/10 pi^1 = 0.314159265358979; numeric m=8 0.314159178715715, m=11 0.31415926500328; rel 1.1e-09; pi-power 1 = k(G)=1; 0.8s
+Th123       q=4   alpha=[2, 1, 2, 1, 1, 1]: exact 1/24 pi^0 = 0.0416666666666667; numeric m=8 0.0416665911612935, m=11 0.0416666661524714; rel 1.2e-08; pi-power 0 = k(G)=1; 0.9s
+K4-e+dbl    q=4   alpha=[1, 3, 2, 2, 1, 3]: exact 1/24 pi^0 = 0.0416666666666667; numeric m=8 0.0416665434331224, m=11 0.0416666658035208; rel 2.1e-08; pi-power 0 = k(G)=2; 0.8s
+B3.B3||e    q=4   alpha=[3, 3, 3, 3, 3, 3, 2]: exact 1/24 pi^0 = 0.0416666666666667; numeric m=7 0.0416662011250633, m=9 0.0416666503991292; rel 3.9e-07; pi-power 0 = k(G)=3; 26.5s
+numeric: worst rel deviation 3.9e-07
+== second integrators (non-integer alpha included: the Beta rules themselves)
+Theta q=3/2 alpha=['7/10', '11/10', '6/5']: mpmath direct 8.717371218320799, Beta rules 8.717371234647551, sector GJ 8.71737123464758
+Theta q=5/2 alpha=['1', '2', '2']: mpmath direct 2.094395102393184, Beta rules 2.094395102393195, sector GJ 2.0943951023932
+Theta q=9/4 alpha=['3/2', '3/2', '3/2']: mpmath direct 1.624128134857797, Beta rules 1.624128134857797, sector GJ 1.6241281348578
+C3+1dbl q=1.5 alpha=[1.0, 1.0, 0.5, 0.5]: vperiod.dexp 19.7392088118, sector GJ 19.7392088021782, Beta rules (mpmath Gamma) 19.73920880217872 (0.2s)
+K4-e=Th122 q=2.5 alpha=[1, 1, 1, 1, 1]: vperiod.dexp 2.09440930532, sector GJ 2.09439510239252, Beta rules (mpmath Gamma) 2.094395102393195 (2.0s)
+total 110.5s
+GUARD: exit 0, peak rss 210 MB, wall 111.5 s
+### replay v9c_fixed_vanishing (2026-12-14, guard 2000 MB/1200 s; identical to v9c_fixed_vanishing.log except timings)
+== m_a odd (X_f=0, kappa=0): every coefficient of the fiber form vanishes; controls kappa != 0, X_f != 0
+m_a odd: 400/400 graphs with max|F_R|/scale < 1e-12 (worst 7.4e-17); (|V|,N,m_a) classes 27; controls nonzero: kappa != 0 400/400, X_f != 0 (|V_f| >= 2, dX_f components kept) 38/48
+== V^a_f = V^a'_f, m_a even, 2 m_a <= N-1 (X_f=0, kappa=0): G_a ^ G_a' = 0; controls (m_a + m_a' <= N-1) V_f != V'_f, kappa^a != kappa^a'
+same V_f, F != 0: 300/300 with max|(F^F)_R|/max|F_R|^2 < 1e-12 (worst 1.6e-14; /scale^2 worst 2.0e-15); skipped F = 0: 163; (|V|,N,m_a) classes 4 ([(4, 5, 2), (5, 5, 2), (5, 6, 2), (6, 6, 2)])
+controls nonzero (max|F^F'|/(max|F| max|F'|) > 1e-6): V_f != V'_f (max |V_f| >= 2) 26/81; kappa^a != kappa^a' 79/300
+== joint fiber integral over two real directions (D=2 block), full wedge_e (p^0_e ^ p^1_e), GH in 2|V_b| dims;
+   same V_f (claim, F != 0) and a control V'_f with F0 ^ F1 != 0 (checks the factorization sign)
+|V|=6 N=6 V_f=[1, 4] m=2: joint (same V_f) max|F|/max|F0|^2 = 2.1e-16; control V'_f=[2, 3]: max|joint| = 1.219e-03, |joint - (+-)F0^F1|/max|F0^F1| = 3.6e-16
+|V|=5 N=5 V_f=[1, 2] m=2: joint (same V_f) max|F|/max|F0|^2 = 2.2e-19; control V'_f=[3, 4]: max|joint| = 1.289e-02, |joint - (+-)F0^F1|/max|F0^F1| = 2.7e-16
+|V|=6 N=6 V_f=[0, 4] m=2: joint (same V_f) max|F|/max|F0|^2 = 6.0e-18; control V'_f=[0, 3]: max|joint| = 3.562e-03, |joint - (+-)F0^F1|/max|F0^F1| = 3.7e-16
+|V|=5 N=5 V_f=[1, 2] m=2: joint (same V_f) max|F|/max|F0|^2 = 3.9e-17; control V'_f=[3, 4]: max|joint| = 1.889e-04, |joint - (+-)F0^F1|/max|F0^F1| = 5.0e-16
+|V|=5 N=5 V_f=[0, 4] m=2: joint (same V_f) max|F|/max|F0|^2 = 7.3e-18; control V'_f=[2, 3]: max|joint| = 8.497e-03, |joint - (+-)F0^F1|/max|F0^F1| = 4.1e-16
+|V|=6 N=6 V_f=[0, 3] m=2: joint (same V_f) max|F|/max|F0|^2 = 3.8e-16; control V'_f=[1, 5]: max|joint| = 2.494e-02, |joint - (+-)F0^F1|/max|F0^F1| = 2.8e-16
+|V|=6 N=6 V_f=[1, 5] m=2: joint (same V_f) max|F|/max|F0|^2 = 1.9e-15; control V'_f=[1, 3]: max|joint| = 6.047e-03, |joint - (+-)F0^F1|/max|F0^F1| = 2.9e-16
+|V|=5 N=5 V_f=[2, 3] m=2: joint (same V_f) max|F|/max|F0|^2 = 2.1e-18; control V'_f=[1, 4]: max|joint| = 4.995e-02, |joint - (+-)F0^F1|/max|F0^F1| = 2.8e-16
+|V|=6 N=6 V_f=[2, 3] m=2: joint (same V_f) max|F|/max|F0|^2 = 2.0e-15; control V'_f=[1, 4]: max|joint| = 2.725e-02, |joint - (+-)F0^F1|/max|F0^F1| = 1.3e-16
+|V|=6 N=6 V_f=[0, 2] m=2: joint (same V_f) max|F|/max|F0|^2 = 3.5e-18; control V'_f=[3, 5]: max|joint| = 3.607e-03, |joint - (+-)F0^F1|/max|F0^F1| = 1.2e-16
+total 23.6s
+GUARD: exit 0, peak rss 61 MB, wall 23.9 s
+### replay v9d_boundary (2026-12-14, guard 2000 MB/1200 s; identical to v9d_boundary.log except timings)
+== calc:bdry half-space bubble 0->1->0, D=1, boundary direction, V_f empty: LHS (2D quadrature) vs eq:bdrybubble vs eq:bdry
+eta=+1 t=(0.7,1.9) kappa=(0.00,0.00): LHS +0.500000000000+0.000000000000i, eq:bdrybubble 0.500000000000000, eq:bdry +0.500000000000+0.000000000000i, |Sigma|=2, |LHS-closed| 7.5e-15
+eta=+1 t=(1.3,0.4) kappa=(0.00,0.00): LHS +0.500000000000+0.000000000000i, eq:bdrybubble 0.500000000000000, eq:bdry +0.500000000000+0.000000000000i, |Sigma|=2, |LHS-closed| 1.1e-14
+eta=+1 t=(0.7,1.9) kappa=(0.60,-0.25): LHS +0.381468257460+0.000000000000i, eq:bdrybubble 0.381468257460439, eq:bdry +0.381468257460+0.000000000000i, |Sigma|=2, |LHS-closed| 7.5e-15
+eta=+1 t=(2.2,0.5) kappa=(1.10,0.30): LHS +0.216143580940+0.000000000000i, eq:bdrybubble 0.216143580940275, eq:bdry +0.216143580940+0.000000000000i, |Sigma|=2, |LHS-closed| 7.7e-15
+eta=-1 t=(0.7,1.9) kappa=(0.00,0.00): LHS -0.500000000000+0.000000000000i, eq:bdrybubble -0.500000000000000, eq:bdry -0.500000000000+0.000000000000i, |Sigma|=2, |LHS-closed| 7.7e-15
+eta=-1 t=(1.3,0.4) kappa=(0.00,0.00): LHS -0.500000000000+0.000000000000i, eq:bdrybubble -0.500000000000000, eq:bdry -0.500000000000+0.000000000000i, |Sigma|=2, |LHS-closed| 1.1e-14
+eta=-1 t=(0.7,1.9) kappa=(0.60,-0.25): LHS -0.381468257460+0.000000000000i, eq:bdrybubble -0.381468257460439, eq:bdry -0.381468257460+0.000000000000i, |Sigma|=2, |LHS-closed| 7.5e-15
+eta=-1 t=(2.2,0.5) kappa=(1.10,0.30): LHS -0.216143580940+0.000000000000i, eq:bdrybubble -0.216143580940275, eq:bdry -0.216143580940+0.000000000000i, |Sigma|=2, |LHS-closed| 7.7e-15
+eta=(1, -1) t=(0.8,1.4) kappa=(0.4,0.9): LHS +0.031735225908+0.000000000000i, eq:bdry +0.031735225908+0.000000000000i
+eta=(-1, 1) t=(0.8,1.4) kappa=(0.4,0.9): LHS -0.031735225908+0.000000000000i, eq:bdry -0.031735225908+0.000000000000i
+== thm:bdry, D=2 (two real directions) with fixed vertices: every dt, dX_f coefficient, LHS direct quadrature vs eq:bdry
+A triangle, bdry={0}, V^0_f={2}, V^1_f={0}: |Sigma| per direction [8, 1], 10 coefficients, max|LHS| 0.02183, max|LHS-RHS| 5.12e-07 (rel 2.3e-05), GL 36 nodes on box 6, 5s
+    ["('X', 0, 0)", "('X', 1, 0)"] LHS +0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 0, 0)", "('t', 0)"]  LHS -0.013863764801-0.007196013455i   RHS -0.013863279634-0.007196177394i
+    ["('X', 0, 0)", "('t', 1)"]  LHS -0.005949210611-0.003088112184i   RHS -0.005949202678-0.003088123370i
+    ["('X', 0, 0)", "('t', 2)"]  LHS +0.019376232395+0.010057505842i   RHS +0.019375843583+0.010057649507i
+    ["('X', 1, 0)", "('t', 0)"]  LHS -0.000000000000-0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('t', 1)"]  LHS +0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('t', 2)"]  LHS -0.000000000000-0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('t', 0)", "('t', 1)"]     LHS -0.003493730215-0.001813448461i   RHS -0.003493633925-0.001813482101i
+    ["('t', 0)", "('t', 2)"]     LHS +0.010746046951+0.005577786642i   RHS +0.010745708408+0.005577902630i
+    ["('t', 1)", "('t', 2)"]     LHS -0.000271559138-0.000140902683i   RHS -0.000271487508-0.000140924249i
+A triangle, bdry={0}, V^0_f={2}, V^1_f={0}: |Sigma| per direction [8, 1], 10 coefficients, max|LHS| 0.02183, max|LHS-RHS| 3.61e-13 (rel 1.7e-11), GL 52 nodes on box 6, 20s
+    ["('X', 0, 0)", "('X', 1, 0)"] LHS +0.000000000000-0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 0, 0)", "('t', 0)"]  LHS -0.013863279634-0.007196177394i   RHS -0.013863279634-0.007196177394i
+    ["('X', 0, 0)", "('t', 1)"]  LHS -0.005949202678-0.003088123370i   RHS -0.005949202678-0.003088123370i
+    ["('X', 0, 0)", "('t', 2)"]  LHS +0.019375843583+0.010057649508i   RHS +0.019375843583+0.010057649507i
+    ["('X', 1, 0)", "('t', 0)"]  LHS -0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('t', 1)"]  LHS +0.000000000000-0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('t', 2)"]  LHS -0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('t', 0)", "('t', 1)"]     LHS -0.003493633925-0.001813482101i   RHS -0.003493633925-0.001813482101i
+    ["('t', 0)", "('t', 2)"]     LHS +0.010745708408+0.005577902630i   RHS +0.010745708408+0.005577902630i
+    ["('t', 1)", "('t', 2)"]     LHS -0.000271487508-0.000140924249i   RHS -0.000271487508-0.000140924249i
+A triangle, bdry={0}, V^0_f={2}, V^1_f={0}: |Sigma| per direction [8, 1], 10 coefficients, max|LHS| 0.02183, max|LHS-RHS| 5.20e-16 (rel 2.4e-14), GL 72 nodes on box 6, 72s
+    ["('X', 0, 0)", "('X', 1, 0)"] LHS +0.000000000000-0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 0, 0)", "('t', 0)"]  LHS -0.013863279634-0.007196177394i   RHS -0.013863279634-0.007196177394i
+    ["('X', 0, 0)", "('t', 1)"]  LHS -0.005949202678-0.003088123370i   RHS -0.005949202678-0.003088123370i
+    ["('X', 0, 0)", "('t', 2)"]  LHS +0.019375843583+0.010057649507i   RHS +0.019375843583+0.010057649507i
+    ["('X', 1, 0)", "('t', 0)"]  LHS -0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('t', 1)"]  LHS +0.000000000000-0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('t', 2)"]  LHS -0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('t', 0)", "('t', 1)"]     LHS -0.003493633925-0.001813482101i   RHS -0.003493633925-0.001813482101i
+    ["('t', 0)", "('t', 2)"]     LHS +0.010745708408+0.005577902630i   RHS +0.010745708408+0.005577902630i
+    ["('t', 1)", "('t', 2)"]     LHS -0.000271487508-0.000140924249i   RHS -0.000271487508-0.000140924249i
+B bigon, bdry={0,1}, V^0_f={}, V^1_f={1}: |Sigma| per direction [2, 4], 3 coefficients, max|LHS| 0.02434, max|LHS-RHS| 3.23e-16 (rel 1.3e-14), GL 60 nodes on box 8, 0s
+    ["('X', 1, 0)"]              LHS -0.024335626225+0.000000000000i   RHS -0.024335626225+0.000000000000i
+    ["('t', 0)"]                 LHS +0.004569833357+0.000000000000i   RHS +0.004569833357-0.000000000000i
+    ["('t', 1)"]                 LHS +0.007297006033+0.000000000000i   RHS +0.007297006033-0.000000000000i
+C 4 edges, bdry={0,1}, V^0_f={3}, V^1_f={0,2,3}: |Sigma| per direction [16, 16], 70 coefficients, max|LHS| 0.0575, max|LHS-RHS| 2.84e-10 (rel 4.9e-09), GL 26 nodes on box 6, 12s
+    ["('X', 0, 0)", "('X', 1, 0)", "('X', 1, 1)", "('X', 1, 2)"] LHS +0.000000000000+0.008560669746i   RHS +0.000000000000+0.008560669737i
+    ["('X', 0, 0)", "('X', 1, 0)", "('X', 1, 1)", "('t', 0)"] LHS +0.000000000000-0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 0, 0)", "('X', 1, 0)", "('X', 1, 1)", "('t', 1)"] LHS +0.000000000000+0.000409481465i   RHS -0.000000000000+0.000409481497i
+    ["('X', 0, 0)", "('X', 1, 0)", "('X', 1, 1)", "('t', 2)"] LHS +0.000000000000-0.001340004282i   RHS +0.000000000000-0.001340004278i
+    ["('X', 0, 0)", "('X', 1, 0)", "('X', 1, 1)", "('t', 3)"] LHS +0.000000000000-0.001759966374i   RHS +0.000000000000-0.001759966388i
+    ["('X', 0, 0)", "('X', 1, 0)", "('X', 1, 2)", "('t', 0)"] LHS +0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 0, 0)", "('X', 1, 0)", "('X', 1, 2)", "('t', 1)"] LHS +0.000000000000-0.000106678294i   RHS +0.000000000000-0.000106678302i
+    ["('X', 0, 0)", "('X', 1, 0)", "('X', 1, 2)", "('t', 2)"] LHS +0.000000000000+0.002211441984i   RHS +0.000000000000+0.002211441981i
+    ["('X', 0, 0)", "('X', 1, 0)", "('X', 1, 2)", "('t', 3)"] LHS +0.000000000000+0.000458507224i   RHS -0.000000000000+0.000458507228i
+    ["('X', 0, 0)", "('X', 1, 0)", "('t', 0)", "('t', 1)"] LHS +0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 0, 0)", "('X', 1, 0)", "('t', 0)", "('t', 2)"] LHS +0.000000000000-0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 0, 0)", "('X', 1, 0)", "('t', 0)", "('t', 3)"] LHS +0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 0, 0)", "('X', 1, 0)", "('t', 1)", "('t', 2)"] LHS +0.000000000000+0.000089081247i   RHS +0.000000000000+0.000089081254i
+    ["('X', 0, 0)", "('X', 1, 0)", "('t', 1)", "('t', 3)"] LHS +0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 0, 0)", "('X', 1, 0)", "('t', 2)", "('t', 3)"] LHS +0.000000000000+0.000382874469i   RHS -0.000000000000+0.000382874472i
+    ["('X', 0, 0)", "('X', 1, 1)", "('X', 1, 2)", "('t', 0)"] LHS +0.000000000000-0.005329227796i   RHS -0.000000000000-0.005329227783i
+    ["('X', 0, 0)", "('X', 1, 1)", "('X', 1, 2)", "('t', 1)"] LHS +0.000000000000-0.031790019457i   RHS +0.000000000000-0.031790019488i
+    ["('X', 0, 0)", "('X', 1, 1)", "('X', 1, 2)", "('t', 2)"] LHS +0.000000000000+0.022565422889i   RHS +0.000000000000+0.022565422886i
+    ["('X', 0, 0)", "('X', 1, 1)", "('X', 1, 2)", "('t', 3)"] LHS +0.000000000000+0.006362583231i   RHS +0.000000000000+0.006362583232i
+    ["('X', 0, 0)", "('X', 1, 1)", "('t', 0)", "('t', 1)"] LHS +0.000000000000+0.000263340658i   RHS -0.000000000000+0.000263340580i
+    ["('X', 0, 0)", "('X', 1, 1)", "('t', 0)", "('t', 2)"] LHS +0.000000000000-0.000834454969i   RHS -0.000000000000-0.000834454968i
+    ["('X', 0, 0)", "('X', 1, 1)", "('t', 0)", "('t', 3)"] LHS +0.000000000000-0.001099061458i   RHS +0.000000000000-0.001099061421i
+    ["('X', 0, 0)", "('X', 1, 1)", "('t', 1)", "('t', 2)"] LHS +0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 0, 0)", "('X', 1, 1)", "('t', 1)", "('t', 3)"] LHS +0.000000000000-0.008729708804i   RHS -0.000000000000-0.008729708864i
+    ["('X', 0, 0)", "('X', 1, 1)", "('t', 2)", "('t', 3)"] LHS +0.000000000000+0.005313047535i   RHS -0.000000000000+0.005313047536i
+    ["('X', 0, 0)", "('X', 1, 2)", "('t', 0)", "('t', 1)"] LHS +0.000000000000-0.000068605626i   RHS +0.000000000000-0.000068605605i
+    ["('X', 0, 0)", "('X', 1, 2)", "('t', 0)", "('t', 2)"] LHS +0.000000000000+0.001376747267i   RHS +0.000000000000+0.001376747265i
+    ["('X', 0, 0)", "('X', 1, 2)", "('t', 0)", "('t', 3)"] LHS +0.000000000000+0.000286327981i   RHS +0.000000000000+0.000286327971i
+    ["('X', 0, 0)", "('X', 1, 2)", "('t', 1)", "('t', 2)"] LHS +0.000000000000+0.006915806467i   RHS +0.000000000000+0.006915806474i
+    ["('X', 0, 0)", "('X', 1, 2)", "('t', 1)", "('t', 3)"] LHS +0.000000000000+0.002274267630i   RHS +0.000000000000+0.002274267645i
+    ["('X', 0, 0)", "('X', 1, 2)", "('t', 2)", "('t', 3)"] LHS +0.000000000000-0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 0, 0)", "('t', 0)", "('t', 1)", "('t', 2)"] LHS +0.000000000000-0.000057288830i   RHS -0.000000000000-0.000057288813i
+    ["('X', 0, 0)", "('t', 0)", "('t', 1)", "('t', 3)"] LHS +0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 0, 0)", "('t', 0)", "('t', 2)", "('t', 3)"] LHS +0.000000000000-0.000239096939i   RHS +0.000000000000-0.000239096931i
+    ["('X', 0, 0)", "('t', 1)", "('t', 2)", "('t', 3)"] LHS +0.000000000000-0.001899117322i   RHS -0.000000000000-0.001899117334i
+    ["('X', 1, 0)", "('X', 1, 1)", "('X', 1, 2)", "('t', 0)"] LHS +0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('X', 1, 1)", "('X', 1, 2)", "('t', 1)"] LHS +0.000000000000-0.024903056882i   RHS -0.000000000000-0.024903056853i
+    ["('X', 1, 0)", "('X', 1, 1)", "('X', 1, 2)", "('t', 2)"] LHS +0.000000000000+0.031031264340i   RHS +0.000000000000+0.031031264311i
+    ["('X', 1, 0)", "('X', 1, 1)", "('X', 1, 2)", "('t', 3)"] LHS +0.000000000000-0.010498884090i   RHS -0.000000000000-0.010498884082i
+    ["('X', 1, 0)", "('X', 1, 1)", "('t', 0)", "('t', 1)"] LHS +0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('X', 1, 1)", "('t', 0)", "('t', 2)"] LHS +0.000000000000-0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('X', 1, 1)", "('t', 0)", "('t', 3)"] LHS +0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('X', 1, 1)", "('t', 1)", "('t', 2)"] LHS +0.000000000000-0.002413768534i   RHS +0.000000000000-0.002413768406i
+    ["('X', 1, 0)", "('X', 1, 1)", "('t', 1)", "('t', 3)"] LHS +0.000000000000-0.005621948118i   RHS +0.000000000000-0.005621948196i
+    ["('X', 1, 0)", "('X', 1, 1)", "('t', 2)", "('t', 3)"] LHS +0.000000000000+0.008023032480i   RHS -0.000000000000+0.008023032526i
+    ["('X', 1, 0)", "('X', 1, 2)", "('t', 0)", "('t', 1)"] LHS +0.000000000000-0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('X', 1, 2)", "('t', 0)", "('t', 2)"] LHS +0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('X', 1, 2)", "('t', 0)", "('t', 3)"] LHS +0.000000000000-0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('X', 1, 2)", "('t', 1)", "('t', 2)"] LHS +0.000000000000+0.006046408135i   RHS +0.000000000000+0.006046408095i
+    ["('X', 1, 0)", "('X', 1, 2)", "('t', 1)", "('t', 3)"] LHS +0.000000000000+0.001464632430i   RHS -0.000000000000+0.001464632451i
+    ["('X', 1, 0)", "('X', 1, 2)", "('t', 2)", "('t', 3)"] LHS +0.000000000000-0.004374159156i   RHS +0.000000000000-0.004374159166i
+    ["('X', 1, 0)", "('t', 0)", "('t', 1)", "('t', 2)"] LHS +0.000000000000-0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('t', 0)", "('t', 1)", "('t', 3)"] LHS +0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('t', 0)", "('t', 2)", "('t', 3)"] LHS +0.000000000000+0.000000000000i   RHS +0.000000000000+0.000000000000i
+    ["('X', 1, 0)", "('t', 1)", "('t', 2)", "('t', 3)"] LHS +0.000000000000-0.001223034959i   RHS +0.000000000000-0.001223034976i
+    ["('X', 1, 1)", "('X', 1, 2)", "('t', 0)", "('t', 1)"] LHS +0.000000000000+0.015502766360i   RHS +0.000000000000+0.015502766320i
+    ["('X', 1, 1)", "('X', 1, 2)", "('t', 0)", "('t', 2)"] LHS +0.000000000000-0.019317726462i   RHS -0.000000000000-0.019317726416i
+    ["('X', 1, 1)", "('X', 1, 2)", "('t', 0)", "('t', 3)"] LHS +0.000000000000+0.006535813971i   RHS +0.000000000000+0.006535813957i
+    ["('X', 1, 1)", "('X', 1, 2)", "('t', 1)", "('t', 2)"] LHS +0.000000000000-0.049591503935i   RHS +0.000000000000-0.049591504073i
+    ["('X', 1, 1)", "('X', 1, 2)", "('t', 1)", "('t', 3)"] LHS +0.000000000000+0.057496377764i   RHS -0.000000000000+0.057496377816i
+    ["('X', 1, 1)", "('X', 1, 2)", "('t', 2)", "('t', 3)"] LHS +0.000000000000-0.050737941583i   RHS -0.000000000000-0.050737941596i
+    ["('X', 1, 1)", "('t', 0)", "('t', 1)", "('t', 2)"] LHS +0.000000000000-0.001472862094i   RHS -0.000000000000-0.001472862378i
+    ["('X', 1, 1)", "('t', 0)", "('t', 1)", "('t', 3)"] LHS +0.000000000000-0.003520141993i   RHS +0.000000000000-0.003520141788i
+    ["('X', 1, 1)", "('t', 0)", "('t', 2)", "('t', 3)"] LHS +0.000000000000+0.005007331658i   RHS -0.000000000000+0.005007331524i
+    ["('X', 1, 1)", "('t', 1)", "('t', 2)", "('t', 3)"] LHS +0.000000000000+0.016188310104i   RHS +0.000000000000+0.016188310320i
+    ["('X', 1, 2)", "('t', 0)", "('t', 1)", "('t', 2)"] LHS +0.000000000000+0.003756282763i   RHS +0.000000000000+0.003756282829i
+    ["('X', 1, 2)", "('t', 0)", "('t', 1)", "('t', 3)"] LHS +0.000000000000+0.000917068961i   RHS -0.000000000000+0.000917068908i
+    ["('X', 1, 2)", "('t', 0)", "('t', 2)", "('t', 3)"] LHS +0.000000000000-0.002726355524i   RHS -0.000000000000-0.002726355486i
+    ["('X', 1, 2)", "('t', 1)", "('t', 2)", "('t', 3)"] LHS +0.000000000000-0.016725519701i   RHS -0.000000000000-0.016725519768i
+    ["('t', 0)", "('t', 1)", "('t', 2)", "('t', 3)"] LHS +0.000000000000+0.000765794459i   RHS -0.000000000000+0.000765794415i
+worst relative deviation (D=2 examples) 4.9e-09
+total 108.6s
+GUARD: exit 0, peak rss 546 MB, wall 109.0 s
+### replay v9e_bv_identity (2026-12-14, guard 2000 MB/1200 s; identical to v9e_bv_identity.log except timings)
+(0,1) bigon kernels: K_B3 = 3.141592653590 (pi = 3.141592653590), K_B5 = 9.8696044011 (pi^2 = 9.8696044011)
+== (H,T)=(1,0), D=1: composites on 3 vertices, random labels/orientations/edge orders/lambda/insertion words
+(1,1,1) edges=[(1, 2), (0, 1), (2, 0)] lam={0: ('1/3',), 1: ('7',)} m={(0, 0): 2, (2, 0): 1}: faces 3, terms ['+1*241.0041152', '-1*238.1944444', '-1*2.809670782'], sum 3.11e-14, rel 1.3e-16, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.0s)
+(1,1,1) edges=[(1, 2), (0, 2), (1, 0)] lam={0: ('-3',), 1: ('-8',)} m={(0, 0): 1, (1, 0): 2}: faces 3, terms ['-1*1220.083333', '+1*1141.333333', '-1*-78.75'], sum -1.78e-12, rel 1.5e-15, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.0s)
+(1,1,1) edges=[(0, 1), (2, 1), (0, 2)] lam={0: ('5/4',), 1: ('3',)} m={(1, 0): 1, (0, 0): 1}: faces 3, terms ['+1*-1.505208333', '+1*4.5', '+1*-2.994791667'], sum -2.53e-14, rel 5.6e-15, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.0s)
+(2,1,0) edges=[(0, 2), (2, 1), (2, 0)] lam={0: ('1',), 1: ('-5/2',)} m={(1, 0): 2, (2, 0): 1}: faces 2, terms ['-1*3.125', '+1*3.125'], sum 8.88e-16, rel 2.8e-16, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 0} (0.0s)
+(2,1,0) edges=[(1, 2), (2, 0), (0, 2)] lam={0: ('9',), 1: ('-2',)} m={(0, 0): 2, (2, 0): 1}: faces 2, terms ['+1*-162', '-1*-162'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.0s)
+(2,1,0) edges=[(0, 2), (2, 0), (1, 2)] lam={0: ('-6',), 1: ('-3/4',)} m={(1, 0): 2, (0, 0): 1}: faces 2, terms ['+1*-108', '-1*-108'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.0s)
+(2,1,1) edges=[(2, 1), (2, 0), (2, 0), (1, 0)] lam={0: ('4',), 1: ('-9/4',)} m={(1, 0): 1, (2, 0): 1, (3, 0): 1}: faces 3, terms ['-1*1.016048177', '+1*-7.517285156', '+1*8.533333333'], sum -3.38e-14, rel 4.0e-15, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.0s)
+(2,1,1) edges=[(2, 1), (1, 0), (2, 0), (1, 2)] lam={0: ('-7/4',), 1: ('-5/3',)} m={(0, 0): 2}: faces 3, terms ['-1*11.3560997', '-1*-0.6430041152', '-1*-10.71309558'], sum -4.80e-14, rel 4.2e-15, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.0s)
+(2,1,1) edges=[(0, 1), (2, 0), (1, 2), (1, 0)] lam={0: ('3',), 1: ('1',)} m=-: faces 3, terms ['+1*4', '-1*-0.5', '-1*4.5'], sum -8.88e-15, rel 2.0e-15, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.0s)
+(2,2,0) edges=[(2, 1), (1, 0), (2, 1), (0, 1)] lam={0: ('2',), 1: ('1/2',)} m={(2, 0): 2}: faces 2, terms ['+1*-10.41666667', '-1*-10.41666667'], sum 1.78e-15, rel 1.7e-16, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.0s)
+(2,2,0) edges=[(1, 2), (2, 0), (2, 1), (2, 0)] lam={0: ('3/2',), 1: ('-8/3',)} m={(3, 0): 1}: faces 2, terms ['+1*-3', '-1*-3'], sum 4.44e-16, rel 1.5e-16, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.0s)
+(2,2,0) edges=[(1, 0), (2, 0), (0, 1), (0, 2)] lam={0: ('-3/4',), 1: ('-2/3',)} m={(0, 0): 1}: faces 2, terms ['+1*0.3148148148', '+1*-0.3148148148'], sum 1.11e-16, rel 3.5e-16, controls {'one face flipped': 1} (0.0s)
+(3,1,0) edges=[(0, 2), (1, 0), (0, 1), (1, 0)] lam={0: ('-3/4',), 1: ('-5/4',)} m={(1, 0): 2}: faces 2, terms ['+1*0.2034505208', '+1*-0.2034505208'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1} (0.0s)
+(3,1,0) edges=[(1, 0), (0, 1), (0, 2), (0, 1)] lam={0: ('4',), 1: ('4/3',)} m={(1, 0): 1, (2, 0): 1, (0, 0): 1}: faces 2, terms ['+1*0.7023319616', '+1*-0.7023319616'], sum -6.66e-16, rel 9.5e-16, controls {'one face flipped': 1} (0.0s)
+(3,1,0) edges=[(1, 2), (1, 2), (2, 0), (1, 2)] lam={0: ('-1',), 1: ('1/2',)} m={(0, 0): 1, (3, 0): 1}: faces 2, terms ['-1*0.002604166667', '+1*0.002604166667'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 0} (0.0s)
+(1,2,2) edges=[(1, 0), (0, 1), (1, 2), (0, 2), (1, 2)] lam={0: ('6',), 1: ('3/2',)} m={(1, 0): 2}: faces 3, terms ['+1*-680.2734375', '+1*-0.1265625', '-1*-680.4'], sum 1.36e-12, rel 2.0e-15, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.0s)
+(1,2,2) edges=[(1, 2), (2, 1), (2, 0), (1, 0), (0, 1)] lam={0: ('-3/2',), 1: ('-7/3',)} m=-: faces 3, terms ['+1*1.632716049', '-1*-2.117283951', '-1*3.75'], sum -1.52e-13, rel 4.1e-14, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.0s)
+(1,2,2) edges=[(0, 1), (0, 1), (1, 2), (2, 0), (1, 2)] lam={0: ('1',), 1: ('3',)} m={(2, 0): 1}: faces 3, terms ['+1*7.91033905e-16', '-1*3.375', '-1*-3.375'], sum 2.43e-13, rel 7.2e-14, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.0s)
+(3,1,1) edges=[(1, 2), (1, 0), (1, 2), (1, 2), (0, 2)] lam={0: ('4',), 1: ('-3/4',)} m={(1, 0): 1}: faces 3, terms ['-1*-18.23681641', '+1*0.01318359375', '-1*18.25'], sum -1.24e-12, rel 6.8e-14, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.0s)
+(3,1,1) edges=[(1, 0), (1, 2), (0, 1), (1, 0), (0, 2)] lam={0: ('-1/2',), 1: ('3',)} m={(2, 0): 1, (0, 0): 1}: faces 3, terms ['+1*-2.024739583', '+1*2.025', '-1*0.0002604166667'], sum 4.16e-12, rel 2.1e-12, controls {'one face flipped': 1, 'without pi_V^D': 0} (0.0s)
+(3,1,1) edges=[(0, 1), (1, 0), (0, 2), (0, 1), (2, 1)] lam={0: ('8',), 1: ('1/2',)} m=-: faces 3, terms ['+1*85.35416667', '+1*-0.02083333333', '+1*-85.33333333'], sum 5.61e-12, rel 6.6e-14, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.0s)
+(2,2,1) edges=[(0, 2), (1, 2), (2, 1), (0, 1), (0, 1)] lam={0: ('1',), 1: ('-4',)} m={(2, 0): 2}: faces 3, terms ['+1*-10.8', '+1*17.06666667', '-1*6.266666667'], sum -5.55e-11, rel 3.3e-12, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.0s)
+(2,2,1) edges=[(0, 2), (1, 0), (1, 2), (2, 0), (0, 1)] lam={0: ('-3/2',), 1: ('-8/3',)} m={(4, 0): 1, (3, 0): 1, (0, 0): 1}: faces 3, terms ['+1*-24.01265006', '+1*23.99682975', '-1*-0.0158203125'], sum -1.46e-13, rel 6.1e-15, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.0s)
+(2,2,1) edges=[(0, 1), (0, 2), (2, 1), (1, 2), (2, 0)] lam={0: ('-3/4',), 1: ('4',)} m={(1, 0): 1, (0, 0): 1}: faces 3, terms ['+1*-12.5512207', '+1*12.6', '-1*0.04877929687'], sum 1.37e-11, rel 1.1e-12, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.0s)
+(4,1,1) edges=[(2, 0), (0, 2), (1, 0), (2, 1), (0, 2), (0, 2)] lam={0: ('2',), 1: ('-6',)} m=-: faces 3, terms ['-1*10.66666678', '+1*10', '+1*0.6666666736'], sum -1.03e-07, rel 9.7e-09, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.1s)
+(4,1,1) edges=[(0, 2), (0, 2), (2, 1), (0, 2), (1, 0), (0, 2)] lam={0: ('3/2',), 1: ('-3',)} m=-: faces 3, terms ['-1*-0.2109375022', '+1*-3.700743415e-17', '+1*-0.2109375022'], sum -2.78e-17, rel 1.3e-16, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 0} (0.1s)
+(4,1,1) edges=[(2, 0), (0, 2), (1, 2), (2, 0), (1, 0), (2, 0)] lam={0: ('8/3',), 1: ('1/4',)} m={(2, 0): 1, (0, 0): 1}: faces 3, terms ['-1*0.8550436119', '+1*0.07467481825', '-1*-0.7803688184'], sum 2.48e-08, rel 2.9e-08, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.1s)
+(3,2,1) edges=[(2, 0), (2, 0), (1, 0), (0, 2), (0, 1), (2, 1)] lam={0: ('1/2',), 1: ('8',)} m={(0, 0): 1, (3, 0): 1, (2, 0): 1}: faces 3, terms ['+1*8277.657144', '+1*-8277.657143', '+1*-1.550099372e-06'], sum 6.50e-08, rel 7.9e-12, controls {'one face flipped': 1} (0.1s)
+(3,2,1) edges=[(1, 2), (0, 1), (0, 2), (1, 2), (0, 1), (0, 1)] lam={0: ('-9',), 1: ('-3/4',)} m={(0, 0): 2}: faces 3, terms ['+1*19669.33174', '+1*-0.0004943848418', '-1*19669.33125'], sum 7.80e-09, rel 4.0e-13, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.1s)
+(3,2,1) edges=[(2, 1), (1, 0), (1, 2), (0, 1), (0, 1), (0, 2)] lam={0: ('-3',), 1: ('-3/4',)} m={(4, 0): 2, (3, 0): 1}: faces 3, terms ['+1*-6.725839887', '+1*-5.296978636e-05', '-1*-6.725892857'], sum 1.08e-10, rel 1.6e-11, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.1s)
+(H,T)=(1,0): eq:bv holds (rel < 1e-6) 30/30, worst rel 2.9e-08; negative controls nonzero: {'one face flipped': '30/30', 'without pi_V^D': '25/26', 'without chi^D': '12/15'}
+== (H,T)=(0,1), D=1: composites on 3 vertices, random labels/orientations/edge orders
+(1,1,2) edges=[(1, 2), (0, 2), (0, 1), (0, 1)] lam=- m=-: faces 3, terms ['+1*0', '+1*3.141592654', '-1*3.141592654'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.0s)
+(1,1,2) edges=[(2, 1), (0, 2), (2, 1), (0, 1)] lam=- m=-: faces 3, terms ['+1*3.141592654', '+1*-3.141592654', '-1*0'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1} (0.0s)
+(1,1,2) edges=[(0, 1), (2, 1), (0, 1), (2, 0)] lam=- m=-: faces 3, terms ['+1*0', '-1*-3.141592654', '+1*-3.141592654'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 0} (0.0s)
+(1,1,4) edges=[(0, 2), (2, 1), (0, 1), (2, 1), (1, 2), (2, 1)] lam=- m=-: faces 3, terms ['+1*-9.869604401', '+1*9.869604401', '-1*0'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1} (0.2s)
+(1,1,4) edges=[(1, 0), (0, 2), (1, 2), (1, 0), (1, 0), (0, 1)] lam=- m=-: faces 3, terms ['+1*0', '+1*-9.869604401', '-1*-9.869604401'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.2s)
+(1,1,4) edges=[(1, 2), (2, 0), (0, 1), (0, 1), (1, 0), (0, 1)] lam=- m=-: faces 3, terms ['+1*0', '-1*-9.869604401', '-1*9.869604401'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.1s)
+(1,2,3) edges=[(1, 2), (0, 1), (1, 2), (0, 2), (2, 0), (1, 2)] lam=- m=-: faces 3, terms ['+1*-9.869604401', '+1*0', '-1*-9.869604401'], sum -1.75e-12, rel 1.8e-13, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.1s)
+(1,2,3) edges=[(2, 1), (1, 0), (2, 0), (0, 2), (0, 1), (2, 0)] lam=- m=-: faces 3, terms ['+1*0', '+1*9.869604401', '+1*-9.869604401'], sum -1.75e-12, rel 1.8e-13, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.1s)
+(1,2,3) edges=[(2, 1), (0, 1), (0, 1), (0, 2), (1, 2), (1, 0)] lam=- m=-: faces 3, terms ['+1*9.869604401', '+1*-9.869604401', '-1*0'], sum -1.75e-12, rel 1.8e-13, controls {'one face flipped': 1} (0.1s)
+(3,3,0) edges=[(1, 0), (0, 2), (2, 0), (1, 0), (0, 1), (2, 0)] lam=- m=-: faces 2, terms ['+1*9.869604401', '+1*-9.869604401'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1} (0.0s)
+(3,3,0) edges=[(2, 0), (2, 1), (2, 1), (0, 2), (0, 2), (2, 1)] lam=- m=-: faces 2, terms ['+1*9.869604401', '-1*9.869604401'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.0s)
+(3,3,0) edges=[(1, 2), (2, 1), (0, 1), (1, 0), (1, 2), (1, 0)] lam=- m=-: faces 2, terms ['+1*-9.869604401', '-1*-9.869604401'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.0s)
+(5,1,0) edges=[(2, 1), (1, 2), (1, 2), (2, 1), (2, 0), (1, 2)] lam=- m=-: faces 2, terms ['-1*9.869604401', '+1*9.869604401'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 0} (0.0s)
+(5,1,0) edges=[(1, 2), (1, 2), (2, 1), (1, 2), (2, 1), (0, 1)] lam=- m=-: faces 2, terms ['+1*9.869604401', '-1*9.869604401'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.1s)
+(5,1,0) edges=[(1, 2), (1, 2), (2, 0), (1, 2), (2, 1), (1, 2)] lam=- m=-: faces 2, terms ['-1*-9.869604401', '+1*-9.869604401'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 0} (0.0s)
+(3,1,2) edges=[(1, 2), (1, 2), (2, 1), (0, 1), (1, 0), (0, 2)] lam=- m=-: faces 3, terms ['+1*0', '+1*9.869604401', '-1*9.869604401'], sum 1.75e-12, rel 1.8e-13, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.1s)
+(3,1,2) edges=[(1, 0), (1, 0), (0, 1), (2, 0), (1, 2), (2, 1)] lam=- m=-: faces 3, terms ['+1*9.869604401', '-1*9.869604401', '-1*0'], sum -1.75e-12, rel 1.8e-13, controls {'one face flipped': 1, 'without chi^D': 1} (0.0s)
+(3,1,2) edges=[(2, 0), (2, 0), (1, 0), (1, 2), (1, 2), (0, 2)] lam=- m=-: faces 3, terms ['-1*9.869604401', '+1*9.869604401', '-1*0'], sum -1.75e-12, rel 1.8e-13, controls {'one face flipped': 1, 'without chi^D': 1} (0.1s)
+(1,3,2) edges=[(1, 2), (2, 1), (1, 0), (1, 0), (2, 1), (0, 2)] lam=- m=-: faces 3, terms ['+1*0', '+1*9.869604401', '-1*9.869604401'], sum 1.75e-12, rel 1.8e-13, controls {'one face flipped': 1, 'without pi_V^D': 1} (0.1s)
+(1,3,2) edges=[(1, 0), (0, 2), (0, 2), (2, 1), (2, 0), (0, 1)] lam=- m=-: faces 3, terms ['+1*0', '+1*-9.869604401', '+1*9.869604401'], sum 1.75e-12, rel 1.8e-13, controls {'one face flipped': 1, 'without pi_V^D': 1, 'without chi^D': 1} (0.0s)
+(1,3,2) edges=[(0, 1), (1, 0), (1, 2), (0, 1), (2, 0), (2, 1)] lam=- m=-: faces 3, terms ['+1*-9.869604401', '-1*-9.869604401', '-1*0'], sum 1.75e-12, rel 1.8e-13, controls {'one face flipped': 1, 'without chi^D': 1} (0.1s)
+(H,T)=(0,1): eq:bv holds (rel < 1e-6) 21/21, worst rel 1.8e-13; negative controls nonzero: {'one face flipped': '21/21', 'without pi_V^D': '14/14', 'without chi^D': '6/9'}
+== (H,T)=(2,0), D=2: extension n=1, |V|=4
+C4 edges=[(3, 0), (1, 2), (1, 0), (2, 3)] lam={0: ('-5/4', '5/2'), 1: ('1', '-3'), 2: ('5/4', '-5/3')} m=-: faces 4, terms ['+1*0.5208333333', '+1*-1.041666667', '-1*0.1041666667', '-1*-0.625'], sum -6.66e-16, rel 6.4e-16, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.0s)
+C4 edges=[(2, 1), (2, 3), (0, 1), (3, 0)] lam={0: ('-8/3', '-1'), 1: ('4', '-5'), 2: ('-8', '-2')} m={(3, 0): 1, (0, 0): 1, (3, 1): 1}: faces 4, terms ['+1*1292.562963', '-1*1757.866667', '+1*483.0222222', '-1*17.71851852'], sum 1.31e-12, rel 7.4e-16, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.0s)
+C4 edges=[(2, 1), (3, 1), (0, 3), (2, 0)] lam={0: ('2', '7/2'), 1: ('-7', '7/2'), 2: ('-1', '-2')} m=-: faces 4, terms ['-1*7', '+1*-8.75', '+1*15.5', '-1*-0.25'], sum 1.59e-14, rel 1.0e-15, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.0s)
+C4 edges=[(0, 1), (0, 2), (3, 1), (2, 3)] lam={0: ('-3', '-8'), 1: ('-2', '7/4'), 2: ('-4', '1/2')} m={(1, 0): 1}: faces 4, terms ['+1*-4.583333333', '-1*18.16666667', '+1*-5.583333333', '-1*-28.33333333'], sum -7.11e-15, rel 2.5e-16, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.0s)
+C3+pendant edges=[(3, 0), (1, 2), (0, 2), (1, 0)] lam={0: ('4', '-3'), 1: ('5/4', '4/3'), 2: ('3/2', '-4')} m={(2, 1): 1}: faces 5, terms ['-1*5.677904103e-17', '+1*-1.945559436e-17', '+1*-7.777777778', '-1*4.472173425e-17', '-1*-7.777777778'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.0s)
+C3+pendant edges=[(1, 2), (0, 1), (0, 2), (3, 0)] lam={0: ('1', '-4'), 1: ('1', '-2'), 2: ('1/2', '4/3')} m={(2, 0): 1, (1, 1): 1, (0, 1): 1}: faces 5, terms ['-1*-1.601174009e-18', '+1*0', '-1*-0.600617284', '+1*-1.89880277e-18', '+1*-0.600617284'], sum 0.00e+00, rel 0.0e+00, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.0s)
+C3+pendant edges=[(3, 0), (2, 0), (3, 2), (1, 2)] lam={0: ('1/4', '5/4'), 1: ('8/3', '9/4'), 2: ('-3/2', '-3/4')} m={(2, 1): 1}: faces 5, terms ['-1*-1.236034135e-16', '+1*1.829733641e-17', '-1*0.7673611111', '+1*1.285261486e-18', '+1*0.7673611111'], sum 1.11e-16, rel 1.4e-16, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.0s)
+C3+pendant edges=[(3, 2), (2, 0), (0, 1), (0, 3)] lam={0: ('-9', '-5'), 1: ('-1', '-1/2'), 2: ('-1', '1/3')} m={(0, 1): 1, (2, 0): 1}: faces 5, terms ['+1*7.115740741', '-1*-5.410106965e-15', '-1*-6.377305157e-19', '+1*-3.624889677e-15', '-1*7.115740741'], sum 2.66e-15, rel 3.7e-16, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.0s)
+(H,T)=(2,0): eq:bv holds (rel < 1e-6) 8/8, worst rel 1.0e-15; negative controls nonzero: {'one face flipped': '8/8', 'without eps_A^{D+1}': '8/8'}
+== (H,T)=(1,1), D=2: extension n=2, |V|=5
+K4-e+pendant edges=[(2, 0), (3, 4), (3, 2), (1, 2), (0, 1), (3, 0)] lam={0: ('5',), 1: ('9',), 2: ('6',), 3: ('2',)} m={(5, 0): 1, (0, 0): 1}: faces 9, terms ['+1*-5.435469539e-13', '+1*0', '-1*-1.03752689e-12', '-1*-1.381048177e-12', '+1*1.357873035e-15', '-1*-3683.741786', '+1*0', '+1*0', '+1*-3683.741786'], sum 1.82e-12, rel 4.9e-16, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.6s)
+K4-e+pendant edges=[(4, 2), (4, 0), (4, 3), (2, 1), (0, 3), (2, 3)] lam={0: ('-2',), 1: ('7',), 2: ('1/4',), 3: ('3/2',)} m={(4, 0): 1, (1, 0): 1, (2, 0): 1}: faces 9, terms ['+1*2.228367085e-14', '-1*7.103066146e-14', '-1*-23.5442384', '-1*-1.305756398e-14', '+1*6.327852228e-17', '+1*0', '+1*0', '+1*0', '+1*-23.5442384'], sum -3.55e-14, rel 1.5e-15, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.6s)
+K4-e subdivided edges=[(1, 4), (4, 0), (1, 3), (0, 3), (4, 2), (1, 2)] lam={0: ('5/3',), 1: ('4',), 2: ('2/3',), 3: ('-1/3',)} m={(2, 0): 1, (4, 0): 1}: faces 7, terms ['-1*0.1182021924', '-1*0.2234760206', '-1*7.747378176e-19', '+1*0.3416782129', '+1*0', '+1*5.564428471e-19', '+1*0'], sum -9.31e-12, rel 2.7e-11, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.7s)
+K4-e subdivided edges=[(2, 3), (2, 4), (0, 4), (0, 1), (2, 1), (3, 1)] lam={0: ('-3',), 1: ('1/2',), 2: ('-9/2',), 3: ('5/3',)} m=-: faces 7, terms ['-1*9.308422677', '+1*4.072434921', '+1*0', '-1*-1.314280572e-19', '+1*7.555006398e-20', '-1*-5.235987756', '+1*0'], sum -7.99e-15, rel 8.6e-16, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.8s)
+Th123 edges=[(1, 3), (0, 3), (3, 4), (1, 0), (2, 4), (1, 2)] lam={0: ('-7/4',), 1: ('3/2',), 2: ('-2/3',), 3: ('1',)} m={(2, 0): 1}: faces 7, terms ['-1*3.007124887e-21', '-1*6.17012106e-21', '-1*0.008908451391', '+1*0', '+1*0.4466952054', '+1*-0.437786754', '-1*0'], sum 3.33e-16, rel 7.5e-16, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.7s)
+Th123 edges=[(0, 4), (1, 4), (2, 3), (4, 2), (3, 0), (2, 1)] lam={0: ('-1',), 1: ('-2',), 2: ('-4',), 3: ('5/3',)} m={(4, 0): 1}: faces 7, terms ['+1*0.5585053606', '+1*9.608480678e-11', '-1*-1.353973901e-19', '-1*-5.231043711e-20', '+1*-0.5585053607', '-1*0', '+1*0'], sum 5.55e-16, rel 9.9e-16, controls {'one face flipped': 1} (0.8s)
+Th222 edges=[(1, 4), (0, 1), (2, 1), (3, 2), (3, 0), (3, 4)] lam={0: ('-5',), 1: ('3/4',), 2: ('5/3',), 3: ('-7',)} m={(4, 0): 1, (3, 0): 1, (5, 0): 1}: faces 6, terms ['-1*-33.30501649', '+1*424.9749753', '+1*1386.857968', '+1*168.031035', '-1*1835.901009', '-1*177.2679862'], sum -2.55e-07, rel 1.4e-10, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.8s)
+Th222 edges=[(2, 1), (1, 0), (0, 4), (4, 2), (1, 3), (4, 3)] lam={0: ('1',), 1: ('5/4',), 2: ('1/3',), 3: ('-4',)} m={(2, 0): 1, (4, 0): 1, (5, 0): 1}: faces 6, terms ['-1*-1.126960945', '+1*-2.692770617', '+1*6.676692411', '+1*-0.188352039', '-1*5.746496562', '-1*-0.8239658612'], sum -2.78e-10, rel 4.2e-11, controls {'one face flipped': 1, 'without eps_A^{D+1}': 1} (0.8s)
+(H,T)=(1,1): eq:bv holds (rel < 1e-6) 8/8, worst rel 1.4e-10; negative controls nonzero: {'one face flipped': '8/8', 'without eps_A^{D+1}': '7/7'}
+total 10.2s
+GUARD: exit 0, peak rss 264 MB, wall 11.6 s
+### replay v9b_sp_kernels: C0000 C0002 C0003; C0005 C0006 m=6,7; C0139 C0140 m=8 (identical values to v9b_sp_kernels.log)
+C0000 D2n1-1 (H,T)=(2,0) n=1 N=3 edges=[(0, 1), (0, 2), (1, 2)] lambda=[['-9', '-7'], ['-8', '-2'], ['17', '9']]
+   SP: (k,h) over decompositions [(1, 1)]; density vs vlib exact: max rel 9.6e-15
+   m=12 K = 19.0000000000254   (1s)
+   m=16 K = 19   (0s)
+   json 19 = 19; rel diff 0.0e+00; nearest p/q (q<=1000) to own value: 19 (|diff| 0.0e+00)
+C0002 D2n2-1 (H,T)=(2,0) n=2 N=5 edges=[(0, 2), (0, 3), (1, 2), (1, 3), (2, 3)] lambda=[['-9', '-7'], ['-8', '-2'], ['-7', '5'], ['24', '4']]
+   SP: (k,h) over decompositions [(1, 2)]; density vs vlib exact: max rel 1.0e-14
+   m=12 K = -659.166667965902   (0s)
+   m=16 K = -659.166666667786   (0s)
+   json -3955/6 = -659.166666666667; rel diff 1.7e-12; nearest p/q (q<=1000) to own value: -3955/6 (|diff| 1.1e-09)
+C0003 D2n2-1 (H,T)=(1,1) n=2 N=5 edges=[(0, 2), (0, 3), (1, 2), (1, 3), (2, 3)] lambda=[['-9'], ['-8'], ['-7'], ['24']]
+   SP: (k,h) over decompositions [(1, 2)]; density vs vlib exact: max rel 5.4e-14
+   m=12 K = -75.3982236868046   (0s)
+   m=16 K = -75.3982236861546   (1s)
+   json -24 pi^1 = -75.398223686155; rel diff 6.0e-15; own K/pi^k(Gamma) = -24, nearest p/q (q<=1000): -24 (|diff| 1.5e-13); k(Gamma)=1, json power 1
+total 3.3s
+GUARD: exit 0, peak rss 205 MB, wall 4.7 s
+C0005 D2n3-2 (H,T)=(2,0) n=3 N=7 edges=[(0, 2), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] lambda=[['-9', '-7'], ['-8', '-2'], ['-7', '5'], ['-6', '-9'], ['30', '13']]
+   SP: (k,h) over decompositions [(2, 3), (4, 3)]; density vs vlib exact: max rel 2.8e-14
+   m=6  K = -27180.2552441523   (15s)
+   m=7  K = -27180.0414552355   (38s)
+   json -11741759/432 = -27179.9976851852; rel diff 1.6e-06; nearest p/q (q<=1000) to own value: -26881061/989 (|diff| 7.8e-07)
+C0006 D2n3-3 (H,T)=(2,0) n=3 N=7 edges=[(0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] lambda=[['-9', '-7'], ['-8', '-2'], ['-7', '5'], ['-6', '-9'], ['30', '13']]
+   SP: (k,h) over decompositions [(2, 3)]; density vs vlib exact: max rel 2.1e-12
+   m=6  K = -7531.53213350534   (15s)
+   m=7  K = -7531.47721166812   (37s)
+   json -15063/2 = -7531.5; rel diff 3.0e-06; nearest p/q (q<=1000) to own value: -2809241/373 (|diff| 1.3e-07)
+total 106.4s
+GUARD: exit 0, peak rss 214 MB, wall 107.2 s
+C0139 D3n2-1 (H,T)=(2,1) n=2 N=7 edges=[(0, 1), (0, 4), (1, 5), (2, 3), (2, 4), (3, 5), (4, 5)] lambda=[['-9', '-7'], ['-8', '-2'], ['-7', '5'], ['-6', '-9'], ['-5', '2'], ['35', '11']]
+   SP: (k,h) over decompositions [(1, 2)]; density vs vlib exact: max rel 6.5e-13
+   m=8  K = 555.11948173914   (282s)
+   json 1767/10 pi^1 = 555.119421889316; rel diff 1.1e-07; own K/pi^k(Gamma) = 176.700019051, nearest p/q (q<=1000): 1767/10 (|diff| 1.9e-05); k(Gamma)=1, json power 1
+C0140 D3n2-2 (H,T)=(2,1) n=2 N=7 edges=[(0, 1), (0, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5)] lambda=[['-9', '-7'], ['-8', '-2'], ['-7', '5'], ['-6', '-9'], ['-5', '2'], ['35', '11']]
+   SP: (k,h) over decompositions [(1, 2)]; density vs vlib exact: max rel 3.8e-12
+   m=8  K = 370.079557300421   (268s)
+   json 589/5 pi^1 = 370.079614592878; rel diff 1.5e-07; own K/pi^k(Gamma) = 117.799981763, nearest p/q (q<=1000): 589/5 (|diff| 1.8e-05); k(Gamma)=1, json power 1
+total 550.2s
+GUARD: exit 0, peak rss 209 MB, wall 551.3 s

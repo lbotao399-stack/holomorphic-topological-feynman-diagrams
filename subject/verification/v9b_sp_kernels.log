@@ -1,0 +1,72 @@
+$ NUMBA_NUM_THREADS=6 python3 v9b_sp_kernels.py C0000 C0002 C0003
+C0000 D2n1-1 (H,T)=(2,0) n=1 N=3 edges=[(0, 1), (0, 2), (1, 2)] lambda=[['-9', '-7'], ['-8', '-2'], ['17', '9']]
+   SP: (k,h) over decompositions [(1, 1)]; density vs vlib exact: max rel 9.6e-15
+   m=12 K = 19.0000000000254   (1s)
+   m=16 K = 19   (0s)
+   json 19 = 19; rel diff 0.0e+00; nearest p/q (q<=1000) to own value: 19 (|diff| 0.0e+00)
+C0002 D2n2-1 (H,T)=(2,0) n=2 N=5 edges=[(0, 2), (0, 3), (1, 2), (1, 3), (2, 3)] lambda=[['-9', '-7'], ['-8', '-2'], ['-7', '5'], ['24', '4']]
+   SP: (k,h) over decompositions [(1, 2)]; density vs vlib exact: max rel 1.0e-14
+   m=12 K = -659.166667965902   (0s)
+   m=16 K = -659.166666667786   (0s)
+   json -3955/6 = -659.166666666667; rel diff 1.7e-12; nearest p/q (q<=1000) to own value: -3955/6 (|diff| 1.1e-09)
+C0003 D2n2-1 (H,T)=(1,1) n=2 N=5 edges=[(0, 2), (0, 3), (1, 2), (1, 3), (2, 3)] lambda=[['-9'], ['-8'], ['-7'], ['24']]
+   SP: (k,h) over decompositions [(1, 2)]; density vs vlib exact: max rel 5.4e-14
+   m=12 K = -75.3982236868046   (0s)
+   m=16 K = -75.3982236861546   (1s)
+   json -24 pi^1 = -75.398223686155; rel diff 6.0e-15; own K/pi^k(Gamma) = -24, nearest p/q (q<=1000): -24 (|diff| 1.5e-13); k(Gamma)=1, json power 1
+total 3.6s
+GUARD: exit 0, peak rss 215 MB, wall 4.7 s
+
+$ NUMBA_NUM_THREADS=8 python3 v9b_sp_kernels.py C0139 C0140
+C0139 D3n2-1 (H,T)=(2,1) n=2 N=7 edges=[(0, 1), (0, 4), (1, 5), (2, 3), (2, 4), (3, 5), (4, 5)] lambda=[['-9', '-7'], ['-8', '-2'], ['-7', '5'], ['-6', '-9'], ['-5', '2'], ['35', '11']]
+   SP: (k,h) over decompositions [(1, 2)]; density vs vlib exact: max rel 6.5e-13
+   m=6  K = 555.123736306356   (59s)
+   m=7  K = 555.117953030407   (144s)
+   json 1767/10 pi^1 = 555.119421889316; rel diff 2.6e-06; own K/pi^k(Gamma) = 176.699532448, nearest p/q (q<=1000): 37637/213 (|diff| 1.9e-06); k(Gamma)=1, json power 1
+C0140 D3n2-2 (H,T)=(2,1) n=2 N=7 edges=[(0, 1), (0, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5)] lambda=[['-9', '-7'], ['-8', '-2'], ['-7', '5'], ['-6', '-9'], ['-5', '2'], ['35', '11']]
+   SP: (k,h) over decompositions [(1, 2)]; density vs vlib exact: max rel 3.8e-12
+   m=6  K = 370.082146129225   (63s)
+   m=7  K = 370.079282889695   (154s)
+   json 589/5 pi^1 = 370.079614592878; rel diff 9.0e-07; own K/pi^k(Gamma) = 117.799894416, nearest p/q (q<=1000): 117682/999 (|diff| 9.5e-05); k(Gamma)=1, json power 1
+total 422.1s
+GUARD: exit 0, peak rss 215 MB, wall 423.4 s
+
+$ NUMBA_NUM_THREADS=8 python3 v9b_sp_kernels.py C0139 C0140 m=8
+C0139 D3n2-1 (H,T)=(2,1) n=2 N=7 edges=[(0, 1), (0, 4), (1, 5), (2, 3), (2, 4), (3, 5), (4, 5)] lambda=[['-9', '-7'], ['-8', '-2'], ['-7', '5'], ['-6', '-9'], ['-5', '2'], ['35', '11']]
+   SP: (k,h) over decompositions [(1, 2)]; density vs vlib exact: max rel 6.5e-13
+   m=8  K = 555.11948173914   (291s)
+   json 1767/10 pi^1 = 555.119421889316; rel diff 1.1e-07; own K/pi^k(Gamma) = 176.700019051, nearest p/q (q<=1000): 1767/10 (|diff| 1.9e-05); k(Gamma)=1, json power 1
+C0140 D3n2-2 (H,T)=(2,1) n=2 N=7 edges=[(0, 1), (0, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5)] lambda=[['-9', '-7'], ['-8', '-2'], ['-7', '5'], ['-6', '-9'], ['-5', '2'], ['35', '11']]
+   SP: (k,h) over decompositions [(1, 2)]; density vs vlib exact: max rel 3.8e-12
+   m=8  K = 370.079557300421   (307s)
+   json 589/5 pi^1 = 370.079614592878; rel diff 1.5e-07; own K/pi^k(Gamma) = 117.799981763, nearest p/q (q<=1000): 589/5 (|diff| 1.8e-05); k(Gamma)=1, json power 1
+total 598.4s
+GUARD: exit 0, peak rss 217 MB, wall 599.8 s
+
+$ NUMBA_NUM_THREADS=8 python3 v9b_sp_kernels.py C0005 C0006 m=6,7
+C0005 D2n3-2 (H,T)=(2,0) n=3 N=7 edges=[(0, 2), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] lambda=[['-9', '-7'], ['-8', '-2'], ['-7', '5'], ['-6', '-9'], ['30', '13']]
+   SP: (k,h) over decompositions [(2, 3), (4, 3)]; density vs vlib exact: max rel 2.8e-14
+   m=6  K = -27180.2552441523   (16s)
+   m=7  K = -27180.0414552355   (39s)
+   json -11741759/432 = -27179.9976851852; rel diff 1.6e-06; nearest p/q (q<=1000) to own value: -26881061/989 (|diff| 7.8e-07)
+C0006 D2n3-3 (H,T)=(2,0) n=3 N=7 edges=[(0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] lambda=[['-9', '-7'], ['-8', '-2'], ['-7', '5'], ['-6', '-9'], ['30', '13']]
+   SP: (k,h) over decompositions [(2, 3)]; density vs vlib exact: max rel 2.1e-12
+   m=6  K = -7531.53213350534   (16s)
+   m=7  K = -7531.47721166812   (44s)
+   json -15063/2 = -7531.5; rel diff 3.0e-06; nearest p/q (q<=1000) to own value: -2809241/373 (|diff| 1.3e-07)
+total 115.0s
+GUARD: exit 0, peak rss 215 MB, wall 116.2 s
+
+$ NUMBA_NUM_THREADS=8 python3 v9b_sp_kernels.py C0005 C0006 m=8,9
+C0005 D2n3-2 (H,T)=(2,0) n=3 N=7 edges=[(0, 2), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] lambda=[['-9', '-7'], ['-8', '-2'], ['-7', '5'], ['-6', '-9'], ['30', '13']]
+   SP: (k,h) over decompositions [(2, 3), (4, 3)]; density vs vlib exact: max rel 2.8e-14
+   m=8  K = -27180.0074756939   (105s)
+   m=9  K = -27180.0003000789   (200s)
+   json -11741759/432 = -27179.9976851852; rel diff 9.6e-08; nearest p/q (q<=1000) to own value: -27180 (|diff| 3.0e-04)
+C0006 D2n3-3 (H,T)=(2,0) n=3 N=7 edges=[(0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] lambda=[['-9', '-7'], ['-8', '-2'], ['-7', '5'], ['-6', '-9'], ['30', '13']]
+   SP: (k,h) over decompositions [(2, 3)]; density vs vlib exact: max rel 2.1e-12
+   m=8  K = -7531.49095120612   (94s)
+   m=9  K = -7531.49760535083   (178s)
+   json -15063/2 = -7531.5; rel diff 3.2e-07; nearest p/q (q<=1000) to own value: -1574083/209 (|diff| 2.3e-06)
+total 578.4s
+GUARD: exit 0, peak rss 215 MB, wall 579.8 s

@@ -1,0 +1,20 @@
+$ python3 v9c_fixed_vanishing.py
+== m_a odd (X_f=0, kappa=0): every coefficient of the fiber form vanishes; controls kappa != 0, X_f != 0
+m_a odd: 400/400 graphs with max|F_R|/scale < 1e-12 (worst 7.4e-17); (|V|,N,m_a) classes 27; controls nonzero: kappa != 0 400/400, X_f != 0 (|V_f| >= 2, dX_f components kept) 38/48
+== V^a_f = V^a'_f, m_a even, 2 m_a <= N-1 (X_f=0, kappa=0): G_a ^ G_a' = 0; controls (m_a + m_a' <= N-1) V_f != V'_f, kappa^a != kappa^a'
+same V_f, F != 0: 300/300 with max|(F^F)_R|/max|F_R|^2 < 1e-12 (worst 1.6e-14; /scale^2 worst 2.0e-15); skipped F = 0: 163; (|V|,N,m_a) classes 4 ([(4, 5, 2), (5, 5, 2), (5, 6, 2), (6, 6, 2)])
+controls nonzero (max|F^F'|/(max|F| max|F'|) > 1e-6): V_f != V'_f (max |V_f| >= 2) 26/81; kappa^a != kappa^a' 79/300
+== joint fiber integral over two real directions (D=2 block), full wedge_e (p^0_e ^ p^1_e), GH in 2|V_b| dims;
+   same V_f (claim, F != 0) and a control V'_f with F0 ^ F1 != 0 (checks the factorization sign)
+|V|=6 N=6 V_f=[1, 4] m=2: joint (same V_f) max|F|/max|F0|^2 = 2.1e-16; control V'_f=[2, 3]: max|joint| = 1.219e-03, |joint - (+-)F0^F1|/max|F0^F1| = 3.6e-16
+|V|=5 N=5 V_f=[1, 2] m=2: joint (same V_f) max|F|/max|F0|^2 = 2.2e-19; control V'_f=[3, 4]: max|joint| = 1.289e-02, |joint - (+-)F0^F1|/max|F0^F1| = 2.7e-16
+|V|=6 N=6 V_f=[0, 4] m=2: joint (same V_f) max|F|/max|F0|^2 = 6.0e-18; control V'_f=[0, 3]: max|joint| = 3.562e-03, |joint - (+-)F0^F1|/max|F0^F1| = 3.7e-16
+|V|=5 N=5 V_f=[1, 2] m=2: joint (same V_f) max|F|/max|F0|^2 = 3.9e-17; control V'_f=[3, 4]: max|joint| = 1.889e-04, |joint - (+-)F0^F1|/max|F0^F1| = 5.0e-16
+|V|=5 N=5 V_f=[0, 4] m=2: joint (same V_f) max|F|/max|F0|^2 = 7.3e-18; control V'_f=[2, 3]: max|joint| = 8.497e-03, |joint - (+-)F0^F1|/max|F0^F1| = 4.1e-16
+|V|=6 N=6 V_f=[0, 3] m=2: joint (same V_f) max|F|/max|F0|^2 = 3.8e-16; control V'_f=[1, 5]: max|joint| = 2.494e-02, |joint - (+-)F0^F1|/max|F0^F1| = 2.8e-16
+|V|=6 N=6 V_f=[1, 5] m=2: joint (same V_f) max|F|/max|F0|^2 = 1.9e-15; control V'_f=[1, 3]: max|joint| = 6.047e-03, |joint - (+-)F0^F1|/max|F0^F1| = 2.9e-16
+|V|=5 N=5 V_f=[2, 3] m=2: joint (same V_f) max|F|/max|F0|^2 = 2.1e-18; control V'_f=[1, 4]: max|joint| = 4.995e-02, |joint - (+-)F0^F1|/max|F0^F1| = 2.8e-16
+|V|=6 N=6 V_f=[2, 3] m=2: joint (same V_f) max|F|/max|F0|^2 = 2.0e-15; control V'_f=[1, 4]: max|joint| = 2.725e-02, |joint - (+-)F0^F1|/max|F0^F1| = 1.3e-16
+|V|=6 N=6 V_f=[0, 2] m=2: joint (same V_f) max|F|/max|F0|^2 = 3.5e-18; control V'_f=[3, 5]: max|joint| = 3.607e-03, |joint - (+-)F0^F1|/max|F0^F1| = 1.2e-16
+total 29.7s
+GUARD: exit 0, peak rss 63 MB, wall 30.3 s

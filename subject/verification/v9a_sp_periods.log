@@ -1,0 +1,111 @@
+$ NUMBA_NUM_THREADS=8 python3 v9a_sp_periods.py
+== def:spindex: k(G), h(G) over all terminal pairs (s,t) with G = N1 || N2, 8 random foldings each
+Theta=B3    |E|=3 h=2: terminal pairs 1, (k,h) = (1, 2) on every pair and folding
+B4          |E|=4 h=3: terminal pairs 1, (k,h) = (2, 3) on every pair and folding
+B5          |E|=5 h=4: terminal pairs 1, (k,h) = (2, 4) on every pair and folding
+C3||C3      |E|=6 h=4: terminal pairs 3, (k,h) = (4, 4) on every pair and folding
+C3+1dbl     |E|=4 h=2: terminal pairs 3, (k,h) = (1, 2) on every pair and folding
+C3+2dbl     |E|=5 h=3: DECOMPOSITION-DEPENDENT k: {(0, 1): [(2, 3)], (0, 2): [(4, 3)], (1, 2): [(2, 3)]}
+K4-e=Th122  |E|=5 h=2: terminal pairs 5, (k,h) = (1, 2) on every pair and folding
+Th113       |E|=5 h=2: terminal pairs 6, (k,h) = (1, 2) on every pair and folding
+B4sub       |E|=5 h=3: terminal pairs 3, (k,h) = (2, 3) on every pair and folding
+K23=Th222   |E|=6 h=2: terminal pairs 7, (k,h) = (1, 2) on every pair and folding
+Th123       |E|=6 h=2: terminal pairs 8, (k,h) = (1, 2) on every pair and folding
+K4-e+dbl    |E|=6 h=3: terminal pairs 5, (k,h) = (2, 3) on every pair and folding
+B3.B3||e    |E|=7 h=5: terminal pairs 3, (k,h) = (3, 5) on every pair and folding
+== def:spindex on random 2-connected SP graphs G = N1 || N2 (|E| = 4..9): k over all terminal pairs;
+   h even: pi-power of the exact Beta value at a convergent alpha, smallest half-integer q <= 9/2 found
+random SP graphs: h even 211 (decomposition-dependent k: 0; Beta pi-power tested 184, != k: 0); h odd 189 (decomposition-dependent k: 81)
+  h odd example: nv=5 edges=[(0, 1), (1, 2), (1, 2), (0, 3), (0, 4), (4, 3), (4, 3), (3, 2), (3, 2)] h=5: (k,h) per terminal pair {(0, 1): [(5, 5)], (0, 2): [(3, 5)], (0, 3): [(5, 5)], (0, 4): [(7, 5)], (1, 2): [(3, 5)], (1, 3): [(5, 5)], (2, 3): [(3, 5)], (3, 4): [(5, 5)]}
+  h odd example: nv=4 edges=[(0, 1), (0, 1), (1, 2), (0, 3), (3, 2), (3, 2)] h=3: (k,h) per terminal pair {(0, 1): [(2, 3)], (0, 2): [(2, 3)], (0, 3): [(4, 3)], (1, 2): [(4, 3)], (1, 3): [(2, 3)], (2, 3): [(2, 3)]}
+  h odd example: nv=4 edges=[(0, 1), (0, 2), (0, 2), (2, 1), (2, 3), (3, 1)] h=3: (k,h) per terminal pair {(0, 1): [(4, 3)], (0, 2): [(2, 3)], (1, 2): [(2, 3)], (1, 3): [(2, 3)], (2, 3): [(2, 3)]}
+text examples: k(Theta)=1, k(C3||C3)=4
+== thm:sp exact: every convergent alpha (eq:Pq), Beta reduction (3 random orders); pi-power vs k(G)
+Theta=B3    q=3/2: compositions     1, convergent     1, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+Theta=B3    q=2  : compositions     3, convergent     0, pi-powers [] (k=1), all r>0, min Gamma arg None, 0.0s
+Theta=B3    q=5/2: compositions     6, convergent     3, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+Theta=B3    q=3  : compositions    10, convergent     1, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+Theta=B3    q=7/2: compositions    15, convergent     6, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+Theta=B3    q=4  : compositions    21, convergent     3, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+B4          q=2  : compositions    10, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+B4          q=3  : compositions    56, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+B4          q=4  : compositions   165, convergent     1, pi-powers ['0'] (k=2), all r>0, min Gamma arg 1, 0.0s
+B5          q=3/2: compositions     5, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+B5          q=2  : compositions    35, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+B5          q=5/2: compositions   126, convergent     1, pi-powers ['2'] (k=2), all r>0, min Gamma arg 1/2, 0.0s
+B5          q=3  : compositions   330, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+B5          q=7/2: compositions   715, convergent     5, pi-powers ['2'] (k=2), all r>0, min Gamma arg 1/2, 0.0s
+B5          q=4  : compositions  1365, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+C3||C3      q=3/2: compositions     1, convergent     1, pi-powers ['4'] (k=4), all r>0, min Gamma arg 1/2, 0.0s
+C3||C3      q=2  : compositions    21, convergent     0, pi-powers [] (k=4), all r>0, min Gamma arg None, 0.0s
+C3||C3      q=5/2: compositions   126, convergent    12, pi-powers ['4'] (k=4), all r>0, min Gamma arg 1/2, 0.0s
+C3||C3      q=3  : compositions   462, convergent     1, pi-powers ['0'] (k=4), all r>0, min Gamma arg 1, 0.0s
+C3||C3      q=7/2: compositions  1287, convergent    63, pi-powers ['4'] (k=4), all r>0, min Gamma arg 1/2, 0.0s
+C3||C3      q=4  : compositions  3003, convergent    12, pi-powers ['0'] (k=4), all r>0, min Gamma arg 1, 0.1s
+C3+1dbl     q=2  : compositions     1, convergent     0, pi-powers [] (k=1), all r>0, min Gamma arg None, 0.0s
+C3+1dbl     q=5/2: compositions     4, convergent     2, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+C3+1dbl     q=3  : compositions    10, convergent     1, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+C3+1dbl     q=7/2: compositions    20, convergent     8, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+C3+1dbl     q=4  : compositions    35, convergent     5, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+C3+2dbl     q=2  : compositions     5, convergent     0, pi-powers [] (k=(2, 4)), all r>0, min Gamma arg None, 0.0s
+C3+2dbl     q=3  : compositions    70, convergent     1, pi-powers ['0'] (k=(2, 4)), all r>0, min Gamma arg 1, 0.0s
+C3+2dbl     q=4  : compositions   330, convergent     8, pi-powers ['0'] (k=(2, 4)), all r>0, min Gamma arg 1, 0.0s
+K4-e=Th122  q=5/2: compositions     1, convergent     1, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+K4-e=Th122  q=3  : compositions     5, convergent     1, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+K4-e=Th122  q=7/2: compositions    15, convergent     9, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+K4-e=Th122  q=4  : compositions    35, convergent     8, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+Th113       q=5/2: compositions     1, convergent     0, pi-powers [] (k=1), all r>0, min Gamma arg None, 0.0s
+Th113       q=3  : compositions     5, convergent     0, pi-powers [] (k=1), all r>0, min Gamma arg None, 0.0s
+Th113       q=7/2: compositions    15, convergent     3, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+Th113       q=4  : compositions    35, convergent     2, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+B4sub       q=2  : compositions     5, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+B4sub       q=3  : compositions    70, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+B4sub       q=4  : compositions   330, convergent     2, pi-powers ['0'] (k=2), all r>0, min Gamma arg 1, 0.0s
+K23=Th222   q=3  : compositions     1, convergent     1, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+K23=Th222   q=7/2: compositions     6, convergent     6, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+K23=Th222   q=4  : compositions    21, convergent    12, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+Th123       q=3  : compositions     1, convergent     0, pi-powers [] (k=1), all r>0, min Gamma arg None, 0.0s
+Th123       q=7/2: compositions     6, convergent     3, pi-powers ['1'] (k=1), all r>0, min Gamma arg 1/2, 0.0s
+Th123       q=4  : compositions    21, convergent     3, pi-powers ['0'] (k=1), all r>0, min Gamma arg 1, 0.0s
+K4-e+dbl    q=2  : compositions     1, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+K4-e+dbl    q=3  : compositions    56, convergent     0, pi-powers [] (k=2), all r>0, min Gamma arg None, 0.0s
+K4-e+dbl    q=4  : compositions   462, convergent     4, pi-powers ['0'] (k=2), all r>0, min Gamma arg 1, 0.0s
+B3.B3||e    q=2  : compositions    84, convergent     0, pi-powers [] (k=3), all r>0, min Gamma arg None, 0.0s
+B3.B3||e    q=3  : compositions  3003, convergent     0, pi-powers [] (k=3), all r>0, min Gamma arg None, 0.1s
+B3.B3||e    q=4  : compositions 27132, convergent     1, pi-powers ['0'] (k=3), all r>0, min Gamma arg 1, 0.5s
+exact: 191 convergent (G,q,alpha), disagreements 0
+== thm:sp numeric: direct sector Gauss-Jacobi integral vs exact Beta value (alpha = 1 if convergent, else random)
+Theta=B3    q=3/2 alpha=[1, 1, 1]: exact 2 pi^1 = 6.28318530717959; numeric m=14 6.28318530717959, m=20 6.28318530717956; rel 4.4e-15; pi-power 1 = k(G)=1; 1.0s
+Theta=B3    q=5/2 alpha=[1, 2, 2]: exact 2/3 pi^1 = 2.0943951023932; numeric m=14 2.09439510239319, m=20 2.09439510239318; rel 5.5e-15; pi-power 1 = k(G)=1; 0.0s
+Theta=B3    q=3   alpha=[2, 2, 2]: exact 1/2 pi^0 = 0.5; numeric m=14 0.499999999999999, m=20 0.5; rel 0.0e+00; pi-power 0 = k(G)=1; 0.0s
+B4          q=4   alpha=[3, 3, 3, 3]: exact 1/6 pi^0 = 0.166666666666667; numeric m=12 0.166666666656931, m=16 0.166666666666665; rel 9.2e-15; pi-power 0 = k(G)=2; 0.0s
+B5          q=5/2 alpha=[2, 2, 2, 2, 2]: exact 4/3 pi^2 = 13.1594725347858; numeric m=10 13.1594725202127, m=13 13.1594725347575; rel 2.1e-12; pi-power 2 = k(G)=2; 0.0s
+B5          q=7/2 alpha=[3, 3, 3, 3, 2]: exact 4/15 pi^2 = 2.63189450695716; numeric m=10 2.63189448911886, m=13 2.63189450691411; rel 1.6e-11; pi-power 2 = k(G)=2; 0.0s
+C3||C3      q=3/2 alpha=[1, 1, 1, 1, 1, 1]: exact 2 pi^4 = 194.818182068005; numeric m=8 194.818179537951, m=11 194.818182062744; rel 2.7e-11; pi-power 4 = k(G)=4; 1.1s
+C3||C3      q=5/2 alpha=[2, 2, 2, 1, 1, 2]: exact 1/6 pi^4 = 16.2348485056671; numeric m=8 16.2348466544352, m=11 16.2348485005568; rel 3.1e-10; pi-power 4 = k(G)=4; 1.0s
+C3||C3      q=3   alpha=[2, 2, 2, 2, 2, 2]: exact 1/2 pi^0 = 0.5; numeric m=8 0.499999867799485, m=11 0.499999999572977; rel 8.5e-10; pi-power 0 = k(G)=4; 1.1s
+C3+1dbl     q=5/2 alpha=[1, 2, 1, 1]: exact 2/3 pi^1 = 2.0943951023932; numeric m=12 2.09439510237055, m=16 2.09439510239319; rel 2.3e-15; pi-power 1 = k(G)=1; 0.0s
+C3+1dbl     q=7/2 alpha=[1, 3, 1, 2]: exact 1/5 pi^1 = 0.628318530717959; numeric m=12 0.628318530703416, m=16 0.628318530717954; rel 7.4e-15; pi-power 1 = k(G)=1; 0.0s
+C3+1dbl     q=3   alpha=[2, 2, 1, 1]: exact 1/2 pi^0 = 0.5; numeric m=12 0.499999999949996, m=16 0.499999999999979; rel 4.3e-14; pi-power 0 = k(G)=1; 0.0s
+C3+2dbl     q=3   alpha=[2, 2, 2, 2, 1]: exact 1/2 pi^0 = 0.5; numeric m=10 0.499999996761248, m=13 0.499999999988907; rel 2.2e-11; pi-power 0 = k(G)=(2, 4); 0.0s
+K4-e=Th122  q=5/2 alpha=[1, 1, 1, 1, 1]: exact 2/3 pi^1 = 2.0943951023932; numeric m=10 2.09439510081739, m=13 2.09439510238864; rel 2.2e-12; pi-power 1 = k(G)=1; 0.0s
+K4-e=Th122  q=7/2 alpha=[1, 3, 1, 1, 1]: exact 2/15 pi^1 = 0.418879020478639; numeric m=10 0.418879013418033, m=13 0.41887902045236; rel 6.3e-11; pi-power 1 = k(G)=1; 0.0s
+K4-e=Th122  q=3   alpha=[1, 2, 1, 1, 1]: exact 1/2 pi^0 = 0.5; numeric m=10 0.499999996761248, m=13 0.499999999988905; rel 2.2e-11; pi-power 0 = k(G)=1; 0.0s
+Th113       q=7/2 alpha=[1, 3, 1, 1, 1]: exact 1/5 pi^1 = 0.628318530717959; numeric m=10 0.628318523326365, m=13 0.62831853067407; rel 7.0e-11; pi-power 1 = k(G)=1; 0.0s
+Th113       q=4   alpha=[2, 3, 1, 1, 1]: exact 1/12 pi^0 = 0.0833333333333333; numeric m=10 0.0833333234587099, m=13 0.0833333332571581; rel 9.1e-10; pi-power 0 = k(G)=1; 0.0s
+B4sub       q=4   alpha=[3, 3, 3, 2, 1]: exact 1/12 pi^0 = 0.0833333333333333; numeric m=10 0.08333332345871, m=13 0.0833333332571584; rel 9.1e-10; pi-power 0 = k(G)=2; 0.0s
+K23=Th222   q=7/2 alpha=[2, 1, 1, 1, 1, 1]: exact 1/15 pi^1 = 0.20943951023932; numeric m=8 0.209439407340857, m=11 0.209439509878; rel 1.7e-09; pi-power 1 = k(G)=1; 1.0s
+K23=Th222   q=3   alpha=[1, 1, 1, 1, 1, 1]: exact 1/2 pi^0 = 0.5; numeric m=8 0.499999867799486, m=11 0.499999999572976; rel 8.5e-10; pi-power 0 = k(G)=1; 1.0s
+Th123       q=7/2 alpha=[1, 1, 2, 1, 1, 1]: exact 1/10 pi^1 = 0.314159265358979; numeric m=8 0.314159178715715, m=11 0.31415926500328; rel 1.1e-09; pi-power 1 = k(G)=1; 1.0s
+Th123       q=4   alpha=[2, 1, 2, 1, 1, 1]: exact 1/24 pi^0 = 0.0416666666666667; numeric m=8 0.0416665911612935, m=11 0.0416666661524714; rel 1.2e-08; pi-power 0 = k(G)=1; 1.0s
+K4-e+dbl    q=4   alpha=[1, 3, 2, 2, 1, 3]: exact 1/24 pi^0 = 0.0416666666666667; numeric m=8 0.0416665434331224, m=11 0.0416666658035208; rel 2.1e-08; pi-power 0 = k(G)=2; 1.0s
+B3.B3||e    q=4   alpha=[3, 3, 3, 3, 3, 3, 2]: exact 1/24 pi^0 = 0.0416666666666667; numeric m=7 0.0416662011250633, m=9 0.0416666503991292; rel 3.9e-07; pi-power 0 = k(G)=3; 32.2s
+numeric: worst rel deviation 3.9e-07
+== second integrators (non-integer alpha included: the Beta rules themselves)
+Theta q=3/2 alpha=['7/10', '11/10', '6/5']: mpmath direct 8.717371218320799, Beta rules 8.717371234647551, sector GJ 8.71737123464758
+Theta q=5/2 alpha=['1', '2', '2']: mpmath direct 2.094395102393184, Beta rules 2.094395102393195, sector GJ 2.0943951023932
+Theta q=9/4 alpha=['3/2', '3/2', '3/2']: mpmath direct 1.624128134857797, Beta rules 1.624128134857797, sector GJ 1.6241281348578
+C3+1dbl q=1.5 alpha=[1.0, 1.0, 0.5, 0.5]: vperiod.dexp 19.7392088118, sector GJ 19.7392088021782, Beta rules (mpmath Gamma) 19.73920880217872 (0.2s)
+K4-e=Th122 q=2.5 alpha=[1, 1, 1, 1, 1]: vperiod.dexp 2.09440930532, sector GJ 2.09439510239252, Beta rules (mpmath Gamma) 2.094395102393195 (2.1s)
+total 118.2s
+GUARD: exit 0, peak rss 203 MB, wall 119.6 s
