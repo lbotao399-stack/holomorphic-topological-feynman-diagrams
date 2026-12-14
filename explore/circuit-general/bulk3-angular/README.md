@@ -62,6 +62,10 @@ tensors, together with all positive dipole powers. This includes a
 general interpolation theorem for arbitrary mixed current words
 on purely holomorphic graphs.
 
+The [first tensor on 289](current_289.md) brings the total to 95 of
+410. Its two-share density has dimension 17 and the unintegrated
+four-share density has dimension 46.
+
 ## Current and orientation conventions
 
 Take the first three supported sources to be the unit vectors, and the

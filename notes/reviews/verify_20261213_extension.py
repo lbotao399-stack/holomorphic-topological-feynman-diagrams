@@ -2609,6 +2609,34 @@ def verify_ward_tower():
             + [REV/("2026-12-13-tower"+e) for e in (".md",".py",".json")])
 
 
+def verify_current289():
+    b = ROOT/"explore/circuit-general/bulk3-angular"
+    a = read(b/"current_289.json")
+    r = read(REV/"2026-12-13-current289.json")
+    t = r["tensor"]
+    require(a["rank"] == t["rank"] == 47 and a["equations"] == t["equations"] == 325
+            and a["automorphisms"] == t["automorphisms"] == 8
+            and [a["checks"]["signs"].count(i) for i in (-1,0,1)]
+            == [t["negative"],t["zero"],t["positive"]] == [24,6,18],
+            "Current equations on graph 289")
+    p = a["marked"]
+    require(p["rows_sha256"] == r["archive_sha256"] and
+            p["scalar_terms"] == r["marked"] == 1407143 and
+            p["plane_rows"] == r["plane_rows"] == 26054 and
+            p["channels"] == r["real_euler"]["channels"] and
+            p["grouped"] == 242521 and r["minimum"] == 1,
+            "Directed current integrals on graph 289")
+    m = read(REV/"2026-12-13-current289-rank.json")
+    n = read(REV/"2026-12-13-current-squares.json")
+    require(m["rank"] == len(m["basis"]) == 17 and m["moment_minor"] == 363886
+            and n["upper"]["after_identity"] == 46
+            and [(q["index"],q["minor"]) for q in n["lower"]] == [(289,138264),(334,483288)],
+            "Exact dimensions of square share polynomials")
+    return ([b/("current_289"+e) for e in (".md",".py",".json")]
+            + [REV/("2026-12-13-"+f+e) for f in ("current289","current-squares","current289-rank")
+               for e in (".md",".py",".json") if e != ".md" or f != "current289-rank"])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2697,6 +2725,7 @@ def assessment():
     evidence += verify_normal_brackets()
     evidence += verify_axis_filter()
     evidence += verify_ward_tower()
+    evidence += verify_current289()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}

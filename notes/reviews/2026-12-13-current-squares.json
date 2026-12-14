@@ -1,0 +1,101 @@
+{
+ "lower": [
+  {
+   "cyclic_pairs": 46,
+   "index": 289,
+   "jacobians": 2116,
+   "matrix_sha256": "07d9f7c5d11adb7677ed74137913788cc23b6f651ea99b21db41d9954014a6a2",
+   "minor": 138264,
+   "paths": [
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     13,
+     15
+    ]
+   ],
+   "separate_nonzero": 46
+  },
+  {
+   "cyclic_pairs": 46,
+   "index": 334,
+   "jacobians": 2116,
+   "matrix_sha256": "eb402cb87becf8aebe3219e07c501b7e1d4ed19449873469280077c753bc4b68",
+   "minor": 483288,
+   "paths": [
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     15,
+     13
+    ]
+   ],
+   "separate_nonzero": 46
+  }
+ ],
+ "prime": 1000081,
+ "upper": {
+  "after_identity": 46,
+  "matrix_sha256": "13e0f2a791f67480b5941ab3b584595e646d10354be958b1bb9b47e63c1d92a0",
+  "relation": [
+   [
+    0,
+    0,
+    1,
+    2
+   ],
+   [
+    0,
+    1,
+    1,
+    2
+   ],
+   [
+    0,
+    2,
+    1,
+    2
+   ],
+   [
+    1,
+    0,
+    2,
+    0
+   ],
+   [
+    1,
+    0,
+    2,
+    1
+   ],
+   [
+    1,
+    0,
+    2,
+    2
+   ]
+  ],
+  "terms": 326,
+  "unconstrained": 47
+ }
+}
