@@ -3909,6 +3909,25 @@ def verify_twelve_direct():
     return [b/(n+e) for n in ("direct","doubled","elliptic0") for e in (".md",".py",".json")]
 
 
+def verify_twistor_first():
+    b=ROOT/"explore/circuit-general/twistor-completion/first"
+    x,t,u=read(b/"first.json"),read(b/"readers.json"),read(REV/"2026-12-13-twistor-readers.json")
+    w=[json.loads(v) for v in (REV/"2026-12-13-twistor-first.jsonl").read_text().splitlines()]
+    require(all([z["index"] for z in rows]==[56,58,60,61,62,63] for rows in [x,t,u,w]) and
+            sum(z["terms"] for z in x)==78458 and sum(j["nodes"] for z in w for j in z["geometry"])==16200,
+            "Twistor prefix numerators")
+    from hashlib import sha256
+    for a,c,p,h in zip(x,t,u,w):
+        require(a["cotrees"]==h["cotrees"]==99 and a["bare"]==h["bare"] and
+                len(a["all_currents"])==16 and all(len(j)==3 for j in a["all_currents"]) and
+                sha256(json.dumps(a["all_currents"]).encode()).hexdigest()==h["current_sha256"]
+                and int(c["det"]) and len(set(c["six"]))==6 and p["resultant_bits"]>0,
+                "First currents, two cuts and six original edges")
+    require([p["cut_determinant"] for p in u]==[5,-9,-5,24,-10,-36],"Independent constant directions")
+    return ([b/n for n in ("README.md","first.json","readers.json","readers.py","census.py","channels.py","moments.py")]
+            + [REV/(n+e) for n in ("2026-12-13-twistor-first","2026-12-13-twistor-readers") for e in (".md",".py",".json"+("l" if n.endswith("first") else ""))])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -4063,6 +4082,7 @@ def assessment():
     evidence += verify_distinct_paths()
     evidence += verify_unit_tags()
     evidence += verify_twelve_direct()
+    evidence += verify_twistor_first()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

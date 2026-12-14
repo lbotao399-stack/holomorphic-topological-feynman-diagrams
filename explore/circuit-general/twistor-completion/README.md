@@ -10,6 +10,15 @@ original density and scalar-period checks have passed. The rational fibre
 routine is independent of the finite-field reconstruction; the two points use
 that same rational routine.
 
+## First insertions
+
+The [first-current calculation](first/README.md) gives the full signed
+tensors on the six tetrahedral graphs with two parallel pairs of
+lengths $(1,3)$ and $(1,3)$. The [independent integration](../../../notes/reviews/2026-12-13-twistor-first.md)
+uses the original grounded currents, then two cuts. The
+[edge test](../../../notes/reviews/2026-12-13-twistor-readers.md)
+certifies both period channels in every nonzero rational direction.
+
 ## Historical coverage
 
 The [verified census](census.json) covers **555 of 555** original
