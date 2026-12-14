@@ -47,6 +47,11 @@ and [cycles with one heat mark](marked_uv.md). The positive-length
 action can be chosen to have this limit in addition to both
 negative-degree limits.
 
+The [one two-form extension](one_eta.md) supplies a second
+local term that cancels the [marked disk](marked_disk.md)
+together with the mixed variation of the quadratic term.
+It allows arbitrary scalar multiplicity and open arity.
+
 ## Space, charges and domain
 
 Let

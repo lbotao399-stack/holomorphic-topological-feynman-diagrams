@@ -6140,6 +6140,20 @@ def verify_gauge_ward():
         a/(n+e) for a,n in ((b,"polygons_uv"),(b,"gauge_ward"),(REV,"2026-12-14-box-heat")) for e in (".md",".py",".json")]
 
 
+def verify_closed_leg():
+    b=ROOT/"explore/twistor-type-i/twistor/heat"
+    x,y=read(b/"marked_disk.json"),read(b/"one_eta.json")
+    require(x["matrices"]==1188 and x["gaussian"]["ordered"]=="1/24"
+            and x["gaussian"]["ordinary_forms"]=="-1/96"
+            and (x["gaussian"]["with_vertex_and_divisor"]==y["triangle_times_pi_cubed_over_lambda"]
+                =="-1/192")
+            and y["primitive_times_pi_cubed_over_i_lambda"]=="1/768"
+            and [y[t] for t in ("frames","jets","scalar_orders")]==[4,36,33]
+            and y["contractions"]==[972,324] and y["symbols"]==[27,9],
+            "Mixed curved contact and regular local primitive with a moving closed leg")
+    return [b/(n+e) for n in ("one_eta","marked_disk") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6423,6 +6437,7 @@ def assessment():
     evidence += verify_curve_h()
     evidence += verify_units_146_151()
     evidence += verify_gauge_ward()
+    evidence += verify_closed_leg()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
