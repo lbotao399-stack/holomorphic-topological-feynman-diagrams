@@ -1,0 +1,139 @@
+\subsubsection{The exceptional ratios at spins seven and eight}
+\label{sec:3d-exceptions}
+
+\begin{theorem}\label{thm:3d-exceptions}
+Keep the two abelian chirals of $R$-charge $1/2$, zero bare level,
+zero superpotential and both flavour charges zero. Let $u,v$ be
+nonzero, and allow algebraic specialization to any complex ratio
+$z=v/u$. For $J=7,8$, at each root of $(z^4-1)(z^2-z+1)$ the
+fourth and sixth differentials both vanish and $E_\infty=E_3$.
+For the relative series let $P_k=P(H(Q_0(k)))$ at any $k\ne0$.
+Then
+\begin{equation}\label{eq:3d-exception-orders}
+\begin{aligned}
+ P(E_\infty)-P_k&=x^2(1+x)\operatorname{ord}_z F_J,\\
+ F_7&=(z-1)^4(z+1)^3(z^2+1)^3(z^2-z+1),\\
+ F_8&=(z-1)^6(z+1)^6(z^2+1)^3(z^2-z+1).
+\end{aligned}
+\end{equation}
+Here $\operatorname{ord}_z$ counts root multiplicity, zero away
+from the roots. Both absolute series acquire a factor $1+x$.
+\end{theorem}
+
+\begin{proof}
+Scale to $(1,z)$ as in Theorem~\ref{thm:3d-charge}. In the table,
+$(b,c)$ denotes $3x+bx^2+cx^3$ and $m=\operatorname{ord}_z F_J$.
+Generic includes every remaining nonzero ratio.
+\[
+\begin{array}{c|c|ccc|c}
+ J&z&P(E_3)&P(E_\infty)&P_k&m\\ \hline
+ 7&\text{generic}&(25,6)&(24,5)&(24,5)&0\\
+ 7&1&(30,11)&(30,11)&(26,7)&4\\
+ 7&-1&(31,12)&(31,12)&(28,9)&3\\
+ 7&z^2+1=0&(27,8)&(27,8)&(24,5)&3\\
+ 7&z^2-z+1=0&(25,6)&(25,6)&(24,5)&1\\ \hline
+ 8&\text{generic}&(28,21)&(27,20)&(27,20)&0\\
+ 8&1&(36,29)&(36,29)&(30,23)&6\\
+ 8&-1&(39,32)&(39,32)&(33,26)&6\\
+ 8&z^2+1=0&(30,23)&(30,23)&(27,20)&3\\
+ 8&z^2-z+1=0&(28,21)&(28,21)&(27,20)&1
+\end{array}
+\]
+The polynomial specialization in the proof of
+Proposition~\ref{prop:3d-derivatives}, retaining both quadratic
+factors, gives the columns for $E_3$ and $P_k$ over the indicated fields.
+Away from $z^4=1$, the sole remaining relative source for higher
+maps is $[\partial^{J-6}X]$. Its fourth image vanishes exactly
+at $z^2-z+1=0$ in this range by \eqref{eq:3d-charge-map}.
+For the other ratios there can be additional sources. All higher
+arrows go from $R=2$ to $R=3$. The possible pairs of counts
+$(a_{\rm in},a_{\rm out})$ are $(4,0),(5,1),(6,2)$ at order four
+and $(6,0)$ at order six. We compute these maps including the
+corrections to the input.
+
+\medskip\noindent\textbf{Marked graphs.}
+In the fan coordinates of \eqref{eq:3d-marked-fan}, the path
+currents $p_i$ from $i-1$ to $i$ solve the successive dividers
+\[
+ p_4=u_1u_2u_3u_4\alpha-v_4\beta,\qquad
+ p_i=u_1\cdots u_i v_i\alpha+(1-v_i)p_{i+1}\quad(i=3,2,1).
+\]
+The spoke currents $y_i$ are
+$(\alpha-p_1,p_1-p_2,p_2-p_3,p_3-p_4,p_4+\beta)$.
+For derivative orders $d_i$ the contribution in units of $\pi^2$
+is $\alpha^2\beta^2/180$ times the mean of $\prod_i y_i^{d_i}$
+in the normalized interval and triangle measure of
+Theorem~\ref{thm:3d-charge}. Expand the polynomial and apply the
+beta integral in each variable. Take one flavour along the path,
+with $\phi$ paired to the next $\psi$. Reflection cancels the
+divisor two. The interior spokes consume three ordered $B$ positions,
+the left consumes $B$ or $\phi$ and the right consumes $B$ or
+$\psi$. Move the contracted pairs to the front in the same edge
+order as in that theorem and sort the remaining odd jets with
+their signs. For the five-cycle use the four spoke moments in
+Section~\ref{sec:3d-four} through degree two. These suffice since
+four $B$ letters and two remaining odd letters cost at least six
+units of spin. Both cycle orientations have positive Wick sign.
+
+At order six a cycle would require six $B$ letters and two
+distinct positive ghost jets, costing at least nine units.
+For the fan, the same tridiagonal argument with six triangles
+gives fifteen equal pairings. The bare factor divided by $\pi^3$
+is $\alpha^3\beta^3/56700$. Indeed, apart from
+$15(\alpha\beta)^3/8$, the density is
+\[
+ u_6^{-1/2}v_6^2\prod_{i=1}^5
+ u_i^{(5-i)/2}v_i^{1/2}(1-v_i)^{i/2-1}
+\]
+with the same terminal triangle. Both emitted ghosts have at
+least three derivatives. The only possible distinct triple
+through spin eight is $c_1c_3c_4$, with $c_1$ at the root.
+The right-source mean fractions on the two outer spokes are
+$1/84,28/84$ by the successive dividers. Thus in the displayed
+input order
+\[
+ \widehat Q_6(B^5(\partial\phi_i)\psi_i c_1)
+   =-\widehat Q_6(B^5\phi_i(\partial\psi_i)c_1)
+   =\frac{5!\,(28-1)q_i^7}{84\cdot56700}\,c_1c_3c_4
+   =\frac{q_i^7}{1470}\,c_1c_3c_4 .
+\]
+A derivative on a $B$ cancels by reflection. The sign relative
+to the lower orders can also be fixed on $B^5(\partial^2\phi_i)\psi_i$.
+On this input $\widehat Q_6Q_0$ gives $-q_i^8/735$ in the same
+target, $Q_0\widehat Q_6$ gives zero, and the two orders of
+$\widehat Q_2,\widehat Q_4$ sum to $q_i^8/735$. Thus
+$N_6=N_2^3$ by nilpotency.
+
+\medskip\noindent\textbf{Filtered ranks.}
+At fixed count parity let $F_A$ contain counts at most $A$.
+Write $\rho(A,B)$ for the rank from $R=2$ to $R=3$ on
+$F_A/F_{B-2}$ of $Q_0+\widehat Q_2+\widehat Q_4+\widehat Q_6$.
+A nonzero order parameter is absorbed by rescaling each count.
+The rank of the differential from $A$ to $B<A$ is
+\[
+ \rho(A,B)-\rho(A,B+2)-\rho(A-2,B)+\rho(A-2,B+2).
+\]
+The first difference counts the leading outputs at $B$ when
+all higher outputs vanish, precisely the lift equations.
+Subtracting the corresponding dimension from $F_{A-2}$ removes
+the earlier images and the choice of corrections. Nilpotency
+annihilates changes by input boundaries.
+
+The \ghkey{charge-special}{interval matrices} give zero in
+each of the four differences on every exceptional row.
+For example, at $J=8,z=-1$, in the order of the pairs above,
+\[
+\begin{aligned}
+ 286-286-165+165&=0,&\quad 290-256-239+205&=0,\\
+ 301-136-286+121&=0,& 301-301-286+286&=0 .
+\end{aligned}
+\]
+The computation uses exact elimination over $\QQ$ or the
+quadratic field defined by the indicated irreducible factor.
+An \ghkey{charge-special-check}{independent computation}
+checks the contractions and ranks. No larger drop is possible.
+Every emitted ghost has positive derivative order, and the
+constant ghost can neither be contracted nor occur in the
+classical gauge action on neutral words. Thus the relative
+calculation also gives the asserted absolute series.
+\end{proof}

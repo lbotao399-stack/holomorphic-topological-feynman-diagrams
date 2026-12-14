@@ -1,0 +1,69 @@
+\subsubsection{Two determinations of the even-order multiplier}
+\label{sec:3d-signs}
+
+\begin{theorem}\label{thm:3d-signs}
+In the ordered heat convention of Section~\ref{sec:3d-integral},
+at zero external topological momentum and $n=2r$ loops,
+\begin{equation}\label{eq:3d-signs}
+ \Omega^{\rm GKW}_\Gamma=(-1)^r(4\pi)^{-r}\Omega^{\htk}_\Gamma,
+ \qquad N_{2r}=N_2^r=\left(\frac{\hbar^2}{16\pi^2}\right)^r .
+\end{equation}
+The density identity holds with every finite holomorphic jet.
+Here $\widehat Q_{2r}$ uses $K_{\Gamma,\htk}/\pi^r$ and the
+ordered Wick contractions, with weight $e^{S_{\rm CDG}/\hbar}$.
+Independently, if the graph multipliers depend only on the order,
+nilpotency on a single charge-one abelian chiral with zero level
+and zero superpotential forces $N_{2r}=N_2^r$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Ordered forms.}
+There are $E=2n+1$ edges and $m=n+1$ integrated vertices.
+Write $B$ for the grounded incidence matrix, $C$ for an integral
+cycle basis, $t$ for the diagonal resistance matrix and
+$L=B^{\mathsf T}t^{-1}B$. In \eqref{eq:3d-heat} extract
+$t_e^{-3/2}$ at each edge. The two forms left are
+\[
+ d\bar z_e-(\bar z_e/t_e)dt_e,\qquad
+ du_e-(u_e/(2t_e))dt_e .
+\]
+For $X=\bar z,u$ put $J_e=(BX)_e/t_e$ and take $c=1,1/2$,
+respectively. In each direction the coefficient of
+the ordered vertex differentials in
+$\bigwedge_e((B\,dX)_e-cJ_e\,dt_e)$ is
+$\sigma(-c)^n\bigwedge_j\sum_e C_{je}J_e\,dt_e$.
+Indeed multiply the rows by the matrix formed from a tree-supported
+left inverse of $B$ above $C$. The vertex block becomes the identity
+above zero and the determinant $\sigma$ is a sign. The same matrix
+works in both directions, so $\sigma^2=1$.
+
+Separating the paired edge forms, bringing the real vertex forms
+past the first time block, interleaving the vertex coordinates and
+putting the real time block first give sign exponent
+\[
+ \binom E2+mn+\binom m2+n^2\equiv\binom{n+1}2\pmod 2 .
+\]
+The leading holomorphic volumes cross two forms per preceding
+vertex. The two extraction factors contribute $2^{-n}$.
+The real current covariance
+$\tfrac12 t^{-1}BL^{-1}B^{\mathsf T}t^{-1}$
+equals $\tfrac12(t^{-1}-C^{\mathsf T}(CtC^{\mathsf T})^{-1}C)$
+by testing on the columns of $B$ and $tC^{\mathsf T}$.
+The diagonal term drops from the wedge, giving the Pfaffian of
+\eqref{eq:rho}. Antiholomorphic covariances vanish, so every jet
+uses the mean current $t^{-1}BL^{-1}\lambda$.
+The remaining factor is
+$2^{-n}\pi^{(m-E)/2}(\det L)^{-3/2}\prod_e t_e^{-3/2}
+=(4\pi)^{-n/2}\Kir^{-3/2}$.
+The loop parameter $(\pm\hbar/(2\pi\mathrm i))^n$ then gives
+\eqref{eq:3d-signs}.
+
+For the second calculation take the coefficient of $c_1c_rc_{r+1}$
+on $B^{2r-1}\phi''\psi$ for $r\ge2$. The two orders with a
+classical factor together give
+$-6\cdot2^{2r}/((2r)!(2r+1)^2(2r+2))$ before multiplying by $N_{2r}$.
+The positive-order compositions give the opposite scalar with multiplier
+$N_2N_{2r-2}$. Supplementary Section~\ref{S:supp:3d-ward}
+computes both coefficients including the two Wick orderings.
+Their cancellation gives the recurrence and proves the theorem.
+\end{proof}

@@ -1,4 +1,4 @@
-\section{Three dimensions: the two-loop differential of \texorpdfstring{$\mathrm{GL}(2)$}{GL(2)} with one fundamental}\label{sec:3d}
+\section{Three-dimensional supercharges and induced levels}\label{sec:3d}
 
 \subsection{Local operators and \texorpdfstring{$Q_0$}{Q0}}\label{sec:3d-classical}
 On $\CC\times\RR$, $z$ holomorphic, $\partial=\partial_z$. Generators: odd ghost $c$, even dual $B$, even chiral $\phi\in V$, odd dual $\psi$, and their jets $\partial^jc,\partial^jB,\partial^j\phi,\partial^j\psi$ \cite[Sec.~3.3]{CDG}. With $f_{AB}{}^C$, $\rho_A{}^i{}_j$ and an invariant symmetric Chern--Simons form $k_{AB}$, at zero superpotential,
@@ -240,15 +240,18 @@ Counterexamples \eqref{eq:3d-witness}: $k_{\rm eff}=1$ for $(1,\pm1)$, $k_{\rm e
 
 \paragraph{What the data fix.} By \eqref{eq:3d-rescale} and \eqref{eq:3d-spin6level} only the class of $k_{\rm eff}$ is visible:
 \begin{equation}\label{eq:3d-keff}
-k_{\rm eff}\ \begin{cases}\text{nondegenerate on }\fsl_2\oplus\mathfrak u(1)\ (\text{e.g. }\tfrac12\tr_{\mathbf 2}XY),& \mathrm U(1)_q,\ \mathrm{GL}(2)+\mathbf2,\ \mathrm{GL}(2)+2\cdot\mathbf2,\\ 0,& \mathrm U(1)\,(1,\pm1),\ \mathrm{GL}(2)+\mathbf2+\bar{\mathbf2},\\ \text{undetermined}\ (d_4),& \mathrm U(1)\,(1,2),(1,-2),(1,3).\end{cases}
+k_{\rm eff}\ \begin{cases}\text{nondegenerate on }\fsl_2\oplus\mathfrak u(1)\ (\text{e.g. }\tfrac12\tr_{\mathbf 2}XY),& \mathrm U(1)_q,\ \mathrm{GL}(2)+\mathbf2,\ \mathrm{GL}(2)+2\cdot\mathbf2,\\ 0,& \mathrm U(1)\,(1,\pm1),\ \mathrm{GL}(2)+\mathbf2+\bar{\mathbf2},\\ \text{nonzero at }J=6,\ f=0,& \mathrm U(1)\,(1,2),(1,-2),(1,3).\end{cases}
 \end{equation}
 $d^V\neq0$ in every tested case with $k_{\rm eff}\neq0$; not sufficient ($(1,1)$).
 
-\paragraph{Fourth order.} First room for $d_4$: $\mathrm U(1)\,(1,2)$, $J=6$, $f=0$:
+\paragraph{Fourth order.} The first candidate for $d_4$ occurs for $\mathrm U(1)\,(1,2)$, $J=6$, $f=0$:
 \begin{equation}\label{eq:3d-d4room}
 d_4:E_3^{2,4}\to E_3^{3,0},\quad E_3^{3,4}\to E_3^{4,0},\qquad \dim=(1\to3),\ (1\to1),\qquad \rank d_4\le1,\ 1 .
 \end{equation}
-$P(E_3)-P(H(Q_0(k)))=x^2+2x^3+x^4$ at $J=6,7,8$; equality of $P(E_\infty)$ and $P(H(Q_0(k)))$ $\Leftrightarrow$ both ranks equal one. $\widehat Q_4$ with jets is not built. $\mathrm{GL}(2)+\mathbf2$: $a\le3$ on $E_3$ at $J\le6$, no room. $\mathrm U(1)_q$: $a\le1$ on $E_3$ at $J\le6$, $a\le3$ at $J=7,8$; no pair with $\Delta R=1$, $\Delta a\ge4$ at $J\le8$.
+Theorem~\ref{thm:3d-charge} gives rank one for both arrows.
+At spin six this removes exactly $x^2+2x^3+x^4$ from the
+absolute series, the difference from nonzero level.
+For $\mathrm{GL}(2)+\mathbf2$: $a\le3$ on $E_3$ at $J\le6$, no room. $\mathrm U(1)_q$: $a\le1$ on $E_3$ at $J\le6$, $a\le3$ at $J=7,8$; no pair with $\Delta R=1$, $\Delta a\ge4$ at $J\le8$.
 
 \paragraph{Parity anomaly.} $\mathrm U(2)_k$ with one $\mathbf 2$ requires $k\in\ZZ+\tfrac12$ \cite[(2.12)--(2.13)]{AHISS}; $k=0$ is not gauge invariant beyond perturbation theory. The computation of Sections~\ref{sec:3d-spin5}--\ref{sec:3d-four} is perturbative and invariant under \eqref{eq:3d-rescale}; $\mathrm U(1)$ with $q=2$ ($k=0$ allowed) gives identical $d_2$ and $E_3$. For the consistent theories $k=\pm\tfrac12$: $E_2=H(Q_0(k))$, $d_2=0$ in the tested range, and \eqref{eq:3d-halflevel} identifies their $E_3$ dimensions with those of $E_\infty$ at $k=0$.
 
@@ -292,3 +295,9 @@ the first row sums to $1232\pi^2/2910600=8\pi^2/18900$; at general source multip
 \widehat Q_2^{\,2}+u\{Q_0,\widehat Q_4^{\rm fan}\}+v\{Q_0,\widehat T_{5,0}\}=0,\qquad (u,v)=(1,\tfrac1{630}),
 \end{equation}
 which fixes the sign of $N_4=N_2^2$ and agrees with the direct tadpole integral. On one ordered five-letter input two components read $\frac4{15}-\frac4{15}u=0$, $\frac4{315}-8v=0$, \ghkey{four-rows}{four-loop rows}.
+
+\input{sec3_charge}
+\input{sec3_signs}
+\input{sec3_derivatives}
+\input{sec3_exceptions}
+\input{sec3_allspin}

@@ -1,0 +1,73 @@
+\subsubsection{The differentiated representatives}\label{sec:3d-derivatives}
+
+\begin{proposition}\label{prop:3d-derivatives}
+Keep the neutral sector and nonzero real charges of
+Theorem~\ref{thm:3d-charge}. At each of spins seven and eight
+the final series at zero level agrees with the classical series
+at nonzero level if and only if $u^2\ne v^2$. For unequal
+magnitudes the only higher arrows after $d_2$ are the two
+absolute arrows obtained by differentiating
+\eqref{eq:3d-charge-map} and its right $c_0$ multiple once or
+twice, respectively.
+\end{proposition}
+
+\begin{proof}
+Orient each edge at the root towards the root.
+In each Wick matching the derivative on an uncontracted root
+letter differentiates its output. Summing the derivatives on
+the contracted letters inserts the sum of the incoming root
+currents. By current conservation this sum is the total
+momentum of the interaction vertices, hence differentiates
+their surviving product. This argument works before integration
+with all previously inserted powers. Thus the graph operators
+commute with $\partial$. Applying $\partial^j$ to $X+N_2 y$
+gives a lift with target coefficient \eqref{eq:3d-charge-map}
+on $\partial^jY$, where $j=J-6$. The two targets are
+\[
+ \partial Y=c_1c_2c_4,\qquad
+ \partial^2 Y=c_1c_2c_5+c_1c_3c_4 .
+\]
+For $j=1,2$, $\partial^j(Yc_0)=(\partial^jY)c_0$ since every
+other term repeats an odd ghost. This proves the cochain
+formula. We still need survival on the third page.
+
+The \ghkey{charge-jets}{jet calculation} and
+\ghkey{charge-eight}{charge specialization} use $1160$ and
+$2412$ relative monomials, respectively at spins seven and eight.
+Use the same two-loop blocks as in
+Corollary~\ref{cor:3d-charge-level}. Adjoining $\partial^jX$
+to the classical map out of $(1,4)$ raises the rank by one.
+Adjoining $\widehat Q_2\partial^jX$ to the classical map out
+of $(2,2)$ leaves its rank unchanged. No two-loop arrow hits
+$(2,4)$ or $(3,0)$. These statements hold for every $z\ne0$.
+For the larger matrices, clear each pivot row by polynomial
+column operations, recording all factors inverted in the
+clearing. Repeat with a different pivot order and take the
+common exceptional factors. Retest the original matrices
+over the residue field of each such irreducible factor.
+Thus no inference of a universal rank from finite sampling
+is needed.
+
+In the table, $(m,n)$ denotes $3x+mx^2+nx^3$ and $s$ counts
+the third-page classes with $R=2$ and $a\ge4$. The entries
+refer to real nonzero charges.
+\[
+\begin{array}{c|c|cc|c}
+ J&z&P(E_3)&P_k&s\\ \hline
+ 7& z^2\ne1&(25,6)&(24,5)&1\\
+ 7&1&(30,11)&(26,7)&3\\
+ 7&-1&(31,12)&(28,9)&3\\
+ 8& z^2\ne1&(28,21)&(27,20)&1\\
+ 8&1&(36,29)&(30,23)&5\\
+ 8&-1&(39,32)&(33,26)&6
+\end{array}
+\]
+Every subsequent relative arrow starts at $R=2$ and ends at
+$R=3$ by the remaining bidegrees. If $z^2\ne1$ the nonzero
+differentiated map exhausts the sources and removes exactly
+$x^2+x^3$. If $z^2=1$, the class $[\partial^jX]$ has zero fourth
+image and cannot support a later differential because $a=4$.
+Thus all later arrows together can remove at most
+$(s-1)(x^2+x^3)$, strictly less than the discrepancy at each
+of these four entries. This proves both assertions.
+\end{proof}

@@ -1,0 +1,107 @@
+\section{A nonzero Ward coefficient at every even order}\label{supp:3d-ward}
+\begin{proof}[Second proof of Theorem~\ref{thm:3d-signs}, for the multiplier]
+Let $n=2h\ge4$ and take the coefficient of $c_1c_hc_{h+1}$ on
+$B^{n-1}\phi''\psi$, with primes denoting ordinary derivatives.
+As in Theorem~\ref{thm:3d-charge}, abelian graphs are fans or
+cycles missing one spoke. Cycle operators are ghosts times
+constant derivatives in the $B$ jets, so anticommute with all
+the operators, whose coefficients are independent of $B$ and
+which never consume ghosts.
+
+For even fan order $k\ge2$, the calculation of \eqref{eq:3d-marked-fan}
+has $(k-1)!!$ equal Gaussian pairings. With the same dividers
+up to $k$ the density divided by
+$(k-1)!!(\alpha\beta)^{k/2}/2^{k/2}$ is
+\[
+ u_k^{-1/2}v_k^{k/2-1}
+ \prod_{i=1}^{k-1}u_i^{(k-1-i)/2}v_i^{1/2}(1-v_i)^{i/2-1}.
+\]
+Its beta integrals give bare factor $K_k(\alpha\beta)^{k/2}$
+in units of $\pi^{k/2}$, where $K_k=2^k/((k+1)(k!)^2)$.
+Write $\mathbb E_k$ for expectation under the normalized divider
+density and write the end currents as $A\alpha+D\beta,D'\alpha+A'\beta$,
+with primes here denoting the opposite end. The mean coefficients
+of the right source on the spokes are
+$\binom{i+2}2/\binom{k+3}3$ by successive splitting.
+Since $Q_0(B^{n-1}\phi''\psi)=B^{n-1}(2c_1\phi'+c_2\phi)\psi$,
+the classical contribution in units of $N_n$ is
+\[
+ -2(n-1)!K_n\,\frac{\binom{n+2}2-1}{\binom{n+3}3}
+       =-\frac{6\cdot2^n}{n!(n+1)^2(n+2)} .
+\]
+The $c_2$ term would emit two copies of $c_h$. The minus sign moves $c_1$ past
+$\psi$, and the reversed classical order kills the pure ghosts.
+
+In a pair of positive orders $k,l$ summing to $n$, the first fan
+must consume just one matter letter, leaving one pair for the
+second. With $r=k/2$, its terms after removing
+$(n-1)!K_k B^{l-1}/(l-1)!$ are
+\[
+ \sum_{j=0}^2\binom2j\mathbb E_k[A^jD^{2-j}]\,
+ c_{r+j}(\partial^{r+2-j}\phi)\psi
+       -c_r\phi''\partial^r\psi .
+\]
+The two orientations are included by reflection. For the two
+choices of consumed letter the odd inversion counts are $3k$
+and $3k+2$ before commuting the second surviving $\psi$ past $c$.
+On $B^{l-1}c_g(\partial^p\phi)(\partial^q\psi)$ the next step,
+divided by $(l-1)!K_l$, gives
+\[
+ \sum_s c_g c_{l/2+s}c_{l/2+p+q-s}
+ [\alpha^s\beta^{p+q-s}]
+ \mathbb E_l[(A\alpha+D\beta)^p(D'\alpha+A'\beta)^q].
+\]
+Here moving $c_g$ behind $\psi$ cancels the sign $(-1)^{3l+1}$
+of the ordered matching. Each emitted ghost has at least half
+the order in derivatives. Thus $c_1$ is emitted either first
+with $k=2$, or last with $l=2$, disjointly even at $n=4$.
+
+Put $m=n-2$, $\mathbb E=\mathbb E_m$ and
+$f(j)=\mathbb E_2[A^j-D^j]=3j/((j+1)(2j+1))$.
+After removing $(n-1)!K_2 K_m$, the respective coefficients are
+\[
+ \begin{aligned}
+ P&=\tfrac3{35}\mathbb E[AD^2-A^2D]
+       -\mathbb E[D^2D'+2ADA'-A^2A'-2ADD'],\\
+ S&=2\mathbb E[AD] f(h)-\mathbb E[A^2]f(h-1).
+ \end{aligned}
+\]
+Indeed the first emission of $c_1$ leaves orders $(3,0)$ or
+$(2,1)$ with coefficients $\mathbb E_2[D^2]=1/35$ and $-1$,
+so take $s=1$ minus $s=2$. For $c_1$ emitted last use the two
+extreme powers.
+
+\medskip\noindent\textbf{Mixed moments.}
+Set $U=u_m,V=v_m$. The end dividers give
+$D=V\prod_{i<m}(1-v_i)$, $D'=U\prod_{i<m}u_i$, $A'=1-V$.
+The other end has $A=1-Z_1$, where successive voltage division gives
+$Z_m=U$ and $Z_i=u_i(v_i+(1-v_i)Z_{i+1})$ down to $i=1$.
+With $(s)_j=\prod_{i=0}^{j-1}(s+i)$, integration and reflection give
+\[
+\begin{aligned}
+ \mathbb E[D^b]&=\prod_{j=1}^3\frac{(j/2)_b}{((m+j)/2)_b},
+ &\mathbb E[A^aD^b]&=\frac{(3/2+b)_a}{((m+3)/2+b)_a}\mathbb E[D^b],\\
+ \mathbb E[D^bD']&=\frac{6\mathbb E[D^b]}{(m+1)(m+2)(m+3+2b)},
+ &\mathbb E[ADD']&=\frac5{m+7}\mathbb E[DD'] .
+\end{aligned}
+\]
+On the last triangle integrate by parts with vector
+$(-UV,V(1-V))$ times the density. Its flux vanishes at each side.
+The dividers give $UV\partial_U A=-DD'$ and $\partial_V A=0$.
+Consequently
+\[
+ (m+3+2b)\mathbb E[A^aD^bA']
+ =3\mathbb E[A^aD^b]-2a\mathbb E[A^{a-1}D^{b+1}D'] .
+\]
+Substitution at $(a,b)=(1,1),(2,0)$ gives
+\[
+ P+S=\frac{9(n-2)(5n^2+15n-2)-45(n^3+n^2-8n-4)}
+                 {n(n-1)(n+1)^2(n+2)(n+3)}
+     =\frac{72}{n(n-1)(n+1)^2(n+2)} .
+\]
+Restoring the common factor gives the negative of the classical
+contribution. Nilpotency therefore forces $N_n=N_2N_{n-2}$.
+The \ghkey{charge-sign}{oriented determinant and Ward calculation}
+has an \ghkey{charge-sign-check}{independent verification}
+by conditional Jacobi moments for arbitrary endpoint powers.
+\end{proof}

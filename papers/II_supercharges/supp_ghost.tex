@@ -1,0 +1,197 @@
+\section{Cancellation on three ghosts at arbitrary spin}\label{supp:3d-ghost}
+\begin{proof}[Proof of Theorem~\ref{thm:3d-allspin}]
+Use ordinary polynomial symbols, with exponent $d$ meaning
+$\partial^d$ on the indicated slot. Keep the total momentum $T$ as an
+independent variable throughout. In the proof $a,b,c$ denote individual
+ghost momenta. Write $M_i=\phi_i\psi_i$. A cochain in the source has
+terms
+\[
+ \tfrac14P(x,y;a,b)\,BBcc,\qquad
+ G_i(x,r;a)\,B M_i c,\qquad H_{ij}\,M_i M_j .
+\]
+Here $x,y$ label the two $B$'s in $P$, which is symmetric in $x,y$
+and alternating in $a,b$. The divisor is $2!2!$. In $G_i$ use momenta
+$x,r,T-x-r-a,a$ in the displayed order. The last group contains no
+$B$ and cannot contribute to a pure ghost. All outputs are pure ghosts
+by bidegree and flavour.
+
+\medskip\noindent\textbf{Classical equations.}
+Write $\Delta_a^r f(r)=f(r+a)-f(r)$, keeping the other independent
+variables fixed. Since $Q_0B=-\sum_iq_iM_i$, the coefficient of
+$BM_i cc$ for $q_i\ne0$ gives
+\begin{equation}\label{eq:3d-ghost-first}
+ P(x,T-x-a-b;a,b)=-\Delta_a^r G_i(x,r;b)+\Delta_b^r G_i(x,r;a).
+\end{equation}
+Indeed the ghost can act on the scalar or its partner with opposite
+signs, and moving it past the partner costs a minus sign. The two
+$B$ choices and the ghost alternation give the displayed normalization.
+
+Choose a polynomial $L_i(x,r)$ with
+$\partial_r L_i=\partial_aG_i(x,r;0)$, the derivative evaluated at
+zero. Adding $Q_0(L_i BM_i)/q_i$ subtracts $\Delta_a^r L_i$ from
+$G_i$. This preserves the actual output since
+$\widehat Q_2 Q_0=-Q_0\widehat Q_2$ and $Q_0$ kills pure ghosts.
+Each charged $G_i$ is now divisible by $a^2$. Differentiate
+\eqref{eq:3d-ghost-first} in $b$ at zero to obtain
+\[
+ G_i(x,r;a)=r g(x;a)+b_i(x;a),
+\]
+with the same slope $g$ for every charged species.
+
+Take two nonzero charges $u,v$ and write $H(x,r_1,r_2)$ for the
+coefficient of the single ordered term $M_1M_2$. Here $x$ is the
+first pair's total momentum and $r_i$ is the momentum of $\phi_i$.
+The $M_1M_2 c$ equation is
+\begin{equation}\label{eq:3d-ghost-pair}
+ u\Delta_a^{r_1}H(x+a,r_1,r_2)+v\Delta_a^{r_2}H(x,r_1,r_2)
+ =-vG_1(T-x-a,r_1;a)+uG_2(x,r_2;a).
+\end{equation}
+The two $G$ signs differ because $M_1,M_2$ anticommute.
+The coefficient of $a$ gives
+$(u\partial_{r_1}+v\partial_{r_2})H=0$.
+Thus $H=K(x,w)$ for $w=vr_1-ur_2$. Applying the same derivative
+to the full equation gives $g(x;a)=g(T-x-a;a)$.
+
+Set $h(x;a)=g(x;a)/a$. Then $P=ab(h(x;a)-h(x;b))$.
+Exchanging $x,y$ gives $\Delta_b^x h(x;a)=\Delta_a^x h(x;b)$.
+Differentiating in $b$ at zero and choosing a primitive $F$ of
+$\partial_b h(x;0)$ in $x$ shows
+\begin{equation}\label{eq:3d-ghost-slope}
+ h(x;a)=\Delta_a^x F(x)+P_0(a),\qquad
+ F(T-x)=-F(x),\qquad a^2\mid P_0 .
+\end{equation}
+Indeed $F'(T-x)=F'(x)$ by reflection, and the difference defining
+$P_0$ has zero constant and linear terms.
+
+\medskip\noindent\textbf{The scalar ambiguity.}
+Put $\sigma=(u+v)/2$ and let
+$\mathcal L K=u\Delta_{va}^w K(x+a,w)+v\Delta_{-ua}^w K(x,w)$.
+Equation~\eqref{eq:3d-ghost-pair} becomes
+\[
+ \mathcal L K=-wa(\Delta_a^xF(x)+P_0(a))
+               -v b_1(T-x-a;a)+u b_2(x;a).
+\]
+Differentiating the $a^2$ coefficient in $w$ gives
+$uv(\partial_x+\sigma\partial_w)\partial_w^2 K=-F'(x)$. Hence
+\[
+ K=-w^2 F(x)/(2uv)+\Psi(w-\sigma x)+wC(x)+D(x).
+\]
+The first term contributes $-wa\Delta_a^x F(x)
+-a^2(vF(x+a)+uF(x))/2$ and the last two contribute
+$uv a\Delta_a^x C(x)$. Since $\mathcal L\Psi$ depends on $x,w$
+only through $z=w-\sigma x$, comparison of the $w$ derivative
+forces $\mathcal L\Psi=-zaP_0(a)$ up to a function of $a$.
+For $u+v=0$ the two shifts on $\Psi$ cancel, proving $P_0=0$.
+
+For $u+v\ne0$ use also the terms with repeated species.
+Normalize each by $\tfrac14H_i\phi_i\psi_i\phi_i\psi_i$, symmetric
+in scalar momenta $r,r'$ and alternating in partner momenta $s,s'$.
+The first ghost derivative gives invariance under adding
+$(t,t,-t,-t)$ to $(r,r',s,s')$. Thus $H_i$ depends only on
+$x=r+s,y=r+s'$ and $T$. Put $\xi=x-T/2,\ \eta=y-T/2$ and
+$B_i(x;a)=b_i(x;a)-b_i(T-a-x;a)$. The four choices of the scalar
+pair in $Q_0B$ contribute, after dividing by $q_i$,
+\[
+ G_i(T-a-x,r;a)-G_i(x,r';a)-G_i(T-a-y,r;a)+G_i(y,r';a).
+\]
+Using $r-r'=x+y+a-T$ the resulting equation is
+\[
+ \Delta_a^x\Delta_a^y H_i
+  =B_i(x;a)-B_i(y;a)
+    -a(\xi+\eta+a)(\Delta_a^x F(x)-\Delta_a^y F(y)).
+\]
+A particular solution is
+$H^F=(\xi^2 F(y)-\eta^2 F(x))/2$,
+$B^F=a(\xi+a/2)\Delta_a^x F(x)$.
+After subtracting it, the $a^2$ coefficient makes the mixed
+derivative of $H_i-H^F$ a difference of values of one polynomial.
+Integrating gives $\eta R_i(x)-\xi R_i(y)$ up to single-variable
+terms. Substitution gives $B_i-B^F=a\Delta_a^x R_i(x)$ up to
+a term independent of $x$. Taking half the difference under
+$x\mapsto T-a-x$ removes that term and replaces $R_i(x)$ by
+$(R_i(x)+R_i(T-x))/2$.
+
+Now subtract the reflection in $x$ from the mixed equation for $K$
+at fixed $w$. The intercept on the right gives $vB_1+uB_2$.
+On the left the $\Psi$ term gives
+$(u+v)a(\xi+a/2)P_0(a)$ and the $F$ intercept gives
+$-(u+v)a^2(F(x+a)+F(x))/2$. Since
+\[
+ B^F+\tfrac12 a^2(F(x+a)+F(x))=a\Delta_a^x(\xi F(x)),
+\]
+we obtain $(u+v)a(\xi+a/2)P_0(a)=a\Delta_a^x R(x)$ for a
+polynomial $R$ independent of $a$. Its $a^2$ coefficient gives
+$R'=0$, proving $P_0=0$.
+
+\medskip\noindent\textbf{Two current distributions.}
+On a fan the intercept $b_i$ gives zero by endpoint reflection,
+as it does not distinguish the two emitted ghosts. With
+$T=a+b+c$ denote the sum over all six signed permutations of
+$a,b,c$ by $\operatorname{Alt}$. On the cycle let $h$ be the
+fraction entering one root spoke. On the fan with sources $b,c$
+let $x_0,x_1,x_2$ denote the inward currents. In both cases use
+the normalized scalar average. Removing $q_i^3abc/3$, the two
+contributions for each charged species are
+\begin{equation}\label{eq:3d-ghost-cancel}
+ \tfrac12\operatorname{Alt}\mathbb E[c(F(a+hc)-F(b+hc))]
+ -\operatorname{Alt}\mathbb E[x_0(F(a+x_1)-F(x_1))].
+\end{equation}
+The first factor is $2/4$ from assigning the two $B$'s.
+The second sign is the fan sign on $B\phi_i\psi_i c$ in that
+order, as in \eqref{eq:3d-abelian}. Rotating three ghosts costs
+no sign.
+
+In \eqref{eq:3d-beta} the variables $(C,A,AC)/(A+C+AC)$ have
+density $3/(2\pi)$ times the product of their powers
+$(-1/2,-1/2,1/2)$, independently of the two uniform path splits.
+Indeed the inverse change from the first two coordinates $r,s$
+is $A=t/r,C=t/s$ with $t=1-r-s$, of Jacobian $t/(r^2s^2)$.
+For the cycle, solving for the voltage drop on each of the
+parallel paths gives $h=sU+(1-s)V$ with $U,V$ independent uniform
+and $s$ of density $\tfrac34 s^{-1/2}(1-s)$. Conditionally the
+density is $\min(h,1-h,s,1-s)/(s(1-s))$. Integrating gives
+\[
+ \tau(h)=3(\sqrt h+\sqrt{1-h}-1),\qquad 0<h<1 .
+\]
+For the fan write $W=Ub+Vc$ with independent uniform splits.
+The inward currents are $(1-U)b+rW,tW,(1-V)c+sW$. Since
+$r,s$ have equal conditional means at fixed $t$, for any
+polynomial $L$ one obtains
+\[
+ \mathbb E[(x_0-x_2)L(x_1)]
+   =\int_0^1 \rho(h)(bL(hb)-cL(hc))\,dh,\qquad
+ \rho(h)=3(1-\sqrt h)^2.
+\]
+Indeed for $L(x)=x^n$ the uniform average of
+$((1-U)b-(1-V)c)W^n$ has cancelling mixed terms and equals
+$(b^{n+1}-c^{n+1})/((n+1)(n+2))$. Multiplication by
+$\mathbb E[t^n]=3/(2n+3)$ gives exactly the moments of $\rho$.
+
+In the second term of \eqref{eq:3d-ghost-cancel} exchange $b,c$
+to replace $x_0$ by $(x_0-x_2)/2$. The terms depending on only
+one ghost momentum and $T$ have zero alternation. The result
+of both graphs together is
+\[
+ \operatorname{Alt}\int_0^1(\tau(h)+\rho(h))c F(a+hc)\,dh .
+\]
+By $F(T-x)=-F(x)$ and exchanging $a,b$, the alternating factor
+is invariant under $h\mapsto1-h$. The symmetrized weight is
+$\tau(h)+(\rho(h)+\rho(1-h))/2=3/2$. Finally
+$c\int_0^1 F(a+hc)\,dh$ is a primitive at $T-b$ minus its value
+at $a$, whose alternation vanishes.
+
+Thus $[\partial^jY]$ has no incoming two-loop image. It has no
+classical boundary and its coefficient of $c_1c_2c_{3+j}$ is one.
+Differentiate the lift from Theorem~\ref{thm:3d-charge} using
+current conservation as in Proposition~\ref{prop:3d-derivatives}.
+This proves \eqref{eq:3d-allspin}. In the absolute complex multiply
+on the right by $c_0$ \emph{after} differentiation to obtain the
+independent second image.
+\end{proof}
+
+The \ghkey{charge-ghost}{symbolic replay} checks the shifts, moments
+and direct jet cancellations. An \ghkey{charge-ghost-check}{independent
+calculation} uses the other path coordinates. With just one charged
+species the conclusion fails. Multiply
+\eqref{eq:3d-cocycle} on the right by $c_3$ and use
+\eqref{eq:3d-abelian} to obtain a nonzero three-ghost image.
