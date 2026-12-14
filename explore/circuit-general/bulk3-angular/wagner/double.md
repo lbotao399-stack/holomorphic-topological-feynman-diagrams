@@ -339,3 +339,29 @@ The [independent calculation](../../../../notes/reviews/2026-12-13-wagner-stream
 places $10^{28}$ times the result strictly between $61359042216329315$
 and $61359042216329316$. Replace 392 by 396 in the driver commands
 and compare with [396.json](396.json).
+
+## Graph 368
+
+For [368](368.json) take anchors $1,2,7$, spectator $4$ and
+linked pair $3,5$. The 168,188 scalar terms split into six
+spectator classes. The 42,572 fixed-level systems leave 17,697
+coordinates at link power one. The single, pooled and promoted
+sweeps leave 35, 6 and 0 respectively. The 3,672,700 terminal
+contributions comprise 2,463,875 products and 1,208,825 paths.
+The latter reduce to 813,029 distinct endpoint coefficients.
+The planes have $16799+37422=54221$ rows with zero residual
+diagonal. There is no separate two-point contribution.
+
+The [unit-frame](../README.md#current-and-orientation-conventions)
+value is
+$$
+\frac{185177272501643}{2444345164800000}
+-\frac{533803210519693}{814781721600000}\zeta(3)
++\frac{23239}{653184000}\zeta(3)^2
+-\frac{98666881}{167961600}\zeta(5)
++\frac{3764694763}{2874009600}\zeta(7).
+$$
+The [independent integration](../../../../notes/reviews/2026-12-13-wagner-stream.md)
+places $10^{28}$ times the result strictly between $-163805863010076216$
+and $-163805863010076215$. Replace 392 by 368 in the driver commands
+and compare with [368.json](368.json).

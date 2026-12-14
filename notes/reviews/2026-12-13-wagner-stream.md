@@ -3,6 +3,7 @@
 [Calculation](../../explore/circuit-general/bulk3-angular/wagner/double.md) ·
 [Verifier](2026-12-13-wagner-stream.py) ·
 [Receipt for 354](2026-12-13-wagner-stream-354.json) ·
+[Receipt for 368](2026-12-13-wagner-stream-368.json) ·
 [Receipt for 392](2026-12-13-wagner-stream-392.json) ·
 [Receipt for 396](2026-12-13-wagner-stream-396.json) ·
 [Receipt for 398](2026-12-13-wagner-stream-398.json) ·
@@ -114,6 +115,7 @@ the signed bare period by $10^{28}$ using the
 | Graph | Scalar terms | Terminal rows | Path coefficients | Product plane | Path plane | Floor |
 |---|---:|---:|---:|---:|---:|---:|
 | [354](2026-12-13-wagner-stream-354.json) | 1,253,715 | 16,900,464 | 4,340,151 | 17,479 | 30,184 | −68955874431958346 |
+| [368](2026-12-13-wagner-stream-368.json) | 168,188 | 3,672,700 | 813,029 | 16,799 | 37,422 | −163805863010076216 |
 | [392](2026-12-13-wagner-stream-392.json) | 1,760,889 | 34,227,726 | 9,504,807 | 17,559 | 28,885 | −110140158454598979 |
 | [396](2026-12-13-wagner-stream-396.json) | 1,817,415 | 16,561,977 | 4,477,872 | 16,857 | 38,115 | 61359042216329315 |
 | [398](2026-12-13-wagner-stream-398.json) | 1,320,555 | 15,735,947 | 3,796,848 | 17,527 | 28,785 | 419700482742340967 |
@@ -129,6 +131,15 @@ product and endpoint Euler equations cancel negative orders
 $-4$ through $-1$ and $-5$ through $-1$, respectively. The five
 finite coefficients, including the two-point sum, agree with
 [the production value](../../explore/circuit-general/bulk3-angular/wagner/354.json).
+
+For 368 both charts pass with 500 original determinant evaluations.
+All 168,188 scalar terms have positive paired sum and the
+minimum strict margin is one. The 2,463,875 products and
+1,208,825 path contributions exhaust the terminal rows. The
+real Euler integrations cancel orders $-4$ through $-1$ on products
+and $-5$ through $-1$ on paths. The finite orders sum to
+[the production value](../../explore/circuit-general/bulk3-angular/wagner/368.json)
+in all five channels without a separate two-point contribution.
 
 For 392 the two charts require 1,250 original determinant evaluations.
 The input and terminal strict-cut margins have minimum one.
