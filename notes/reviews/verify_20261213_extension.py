@@ -5063,6 +5063,20 @@ def verify_bare_ghosts():
     return [b/"README.md",b/"check.json",b/"check.py"]+[t.with_suffix(e) for e in (".md",".py",".json")]
 
 
+def verify_marked_blocks_and_law():
+    b=ROOT/"explore/five-d-cs-costello/order-six/planar/triangle"
+    x,y,z=(read(b/(n+".json")) for n in ("marked_blocks","fixed_marked","disk_law"))
+    require(x["marked"]==1428 and x["zero_reciprocal_tests"]==1116
+            and x["removed_scales"]=={"0":312,"1":333,"2":270,"3":270,"5":243}
+            and sum(x["outside_first"].values())==1428
+            and [(v["h"],v["count"]) for v in y["moments"]]==[(2,462),(4,715),(6,2380)]
+            and y["D4_S2"]=="34946581/188795486880000" and y["D6_1"]=="-1/2330808480000"
+            and y["U6"]==["-48759652769/839091052800000","95822891/16738231910400"]
+            and z["charts"]["count"]==2530 and z["dual"]==[126]*4 and z["two"]["count"]==4410,
+            "Marked disk scale blocks, three physical integrals and the two-direction orbit law")
+    return [b/(n+e) for n in ("marked_blocks","fixed_marked","disk_law") for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5286,6 +5300,7 @@ def assessment():
     evidence += verify_chord_height()
     evidence += verify_second_ward_triangle()
     evidence += verify_bare_ghosts()
+    evidence += verify_marked_blocks_and_law()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(51,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}

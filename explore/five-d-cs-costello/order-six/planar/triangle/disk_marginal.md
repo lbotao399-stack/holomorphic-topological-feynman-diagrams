@@ -5,6 +5,8 @@ vertices. For any **one** chord $e$, integrate the six
 [directed motion densities](disk_support.md) in its positive
 length with all other lengths fixed. The resulting functions
 of the other lengths have rank six over the constants.
+The [projective integral](disk_law.md) also preserves this rank
+when two specific orbit directions are integrated together.
 
 We prove this using a projective change of the harmonic positions.
 At an interior edge the orbits of the two endpoint rescalings
