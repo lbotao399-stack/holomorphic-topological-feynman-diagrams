@@ -39,6 +39,14 @@ exceptions. These results on the simultaneous linear equations allow
 undifferentiated vectors in the seed. They leave the nonlinear
 primitive and the stronger derivative constraints separate.
 
+The [finite chain comparison](tower/README.md) computes the
+cohomology of the simultaneous kernel from two absolute groups.
+For the vacuum condition see the [constant-vector calculation](translation.md),
+its [uniform polynomial version](translation_uniform.md) and the
+[comparison retaining vanishing on constant vectors](tower/translation.md).
+The [independent checks](../../../../../notes/reviews/2026-12-13-tower.md)
+include a second treatment of the arity-eight endpoint.
+
 ## Application to the graph
 
 At zero density fluctuation the ten interior vertices of each theta

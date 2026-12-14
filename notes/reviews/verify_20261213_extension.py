@@ -2591,6 +2591,24 @@ def verify_axis_filter():
         REV/("2026-12-13-full-tests"+e) for e in (".md",".cpp",".json")]
 
 
+def verify_ward_tower():
+    b = ROOT/"explore/sugra-11d-qme/curvature-coupling/third-order/constant-forms"
+    a = read(b/"translation_uniform.json")
+    t = read(b/"tower/check.json")
+    u = read(REV/"2026-12-13-tower.json")
+    require([r[:3] for r in a["remaining"]] == [[7,3,2],[7,8,7]]
+            and all(int(x["determinant"]) for x in a["determinants"])
+            and a["checks"]["positive_fiber"] == 197568,
+            "Translation-relative polynomial lifts")
+    require(t["exterior"] == 2048 and t["transgression"] == 5120
+            and t["puncture"]["checked"] == 28512 and t["puncture"]["closest"][0] > 0
+            and u["stabilizer"] == [1,0,1,0,1,1] and u["brackets"] == [1,5,10,10,5,1]
+            and len(u["letters"]) == 8, "Ward cohomology and puncture comparison")
+    return ([b/"translation.md"] + [b/("translation_uniform"+e) for e in (".md",".py",".json")]
+            + [b/"tower"/n for n in ("README.md","eight.md","translation.md","check.py","check.json")]
+            + [REV/("2026-12-13-tower"+e) for e in (".md",".py",".json")])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -2678,6 +2696,7 @@ def assessment():
     evidence += verify_triangle_envelope()
     evidence += verify_normal_brackets()
     evidence += verify_axis_filter()
+    evidence += verify_ward_tower()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(3,4),
                   "B4": Fraction(1,16), "B2": Fraction(17,64), "A3": Fraction(13,32),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(1,4)}
