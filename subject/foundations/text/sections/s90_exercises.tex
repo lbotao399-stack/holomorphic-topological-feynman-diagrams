@@ -54,3 +54,62 @@ $X=M^{-1}dM$, $2\times2$; $Y=X^2$:
 \tr Y^2=0\ (\text{same move}),\qquad \det Y=\tfrac12\big((\tr Y)^2-\tr Y^2\big)=0 .\end{gathered}\qedhere
 \end{equation*}
 \end{proof}
+
+\begin{calculation}[Exercise 5: a series--parallel period]\label{ex:spperiod}
+$\Theta$: three edges $0\to1$; Theorem~\ref{thm:sp}, Definition~\ref{def:spindex}. Show
+\begin{equation}\label{eq:ex-sp}
+\rbox{I_{3/2}(\Theta;1,1,1)=2\pi,\qquad I_{5/2}(\Theta;2,2,1)=\tfrac23\pi,\qquad I_3(\Theta;2,2,2)=\tfrac12,\qquad k(\Theta)=1}
+\end{equation}
+\end{calculation}
+\begin{proof}[Solution]
+Parallel step on $(e_0,e_1)$, then the bigon $(a_{01},\alpha_2)$, $a_{01}=\alpha_0+\alpha_1-q$:
+\begin{gather*}
+I_q(\Theta;\alpha)=\frac{\Gamma(q-\alpha_0)\Gamma(q-\alpha_1)}{\Gamma(2q-\alpha_0-\alpha_1)}\cdot\frac{\Gamma(\alpha_0+\alpha_1-q)\Gamma(\alpha_2)}{\Gamma(q)},\\
+q=\tfrac32:\ \frac{\Gamma(\frac12)^2}{\Gamma(1)}\cdot\frac{\Gamma(\frac12)\Gamma(1)}{\Gamma(\frac32)}=\pi\cdot2,\\
+q=\tfrac52:\ \frac{\Gamma(\frac12)^2}{\Gamma(1)}\cdot\frac{\Gamma(\frac32)\Gamma(1)}{\Gamma(\frac52)}=\pi\cdot\tfrac23,\\
+q=3:\ \frac{\Gamma(1)^2}{\Gamma(2)}\cdot\frac{\Gamma(1)\Gamma(2)}{\Gamma(3)}=\tfrac12 ;
+\end{gather*}
+$k(e_0\Vert e_1)=0+0+[0,0\ \text{even}]=1$, $k(\Theta)=1+0+[1,0\ \text{even}]=1$. \qedhere
+\end{proof}
+\origin{check: \Repo{subject/foundations/checks/sp_periods.py} (DE quadrature, rel.\ $5.8\cdot10^{-7}$, $8.9\cdot10^{-11}$, $1.2\cdot10^{-8}$).}
+
+\begin{calculation}[Exercise 6: duality on the smallest pair]\label{ex:dual}
+$C_3^*=\Theta$; $\alpha\in\R^3_{>0}$, $\sum_e\alpha_e=q$, $0<\alpha_e<q$. Show \eqref{eq:duality} directly:
+\begin{equation}\label{eq:ex-dual}
+\rbox{I_q(C_3;\alpha)=\frac{\Gamma(\alpha_0)\Gamma(\alpha_1)\Gamma(\alpha_2)}{\Gamma(q)}=I_q(\Theta;q-\alpha)}
+\end{equation}
+\end{calculation}
+\begin{proof}[Solution]
+$U_{C_3}=t_0+t_1+t_2$: Dirichlet integral on $\Delta^2$. $\Theta$ with $\beta=q-\alpha$, parallel step on $(e_0,e_1)$, $\beta_0+\beta_1-q=\alpha_2$:
+\begin{equation*}
+I_q(\Theta;\beta)=\frac{\Gamma(\alpha_0)\Gamma(\alpha_1)}{\Gamma(\alpha_0+\alpha_1)}\cdot\frac{\Gamma(\alpha_2)\Gamma(q-\alpha_2)}{\Gamma(q)}
+=\frac{\Gamma(\alpha_0)\Gamma(\alpha_1)\Gamma(\alpha_2)}{\Gamma(q)}\qquad(q-\alpha_2=\alpha_0+\alpha_1).\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{calculation}[Exercise 7: dimension shift on the bigon]\label{ex:shift}
+$B_2$: edges $e_0,e_1$, $\mathcal T(B_2)=\{\{e_0\},\{e_1\}\}$, $a_0+a_1=q$. Show \eqref{eq:shift}:
+\begin{equation}\label{eq:ex-shift}
+\rbox{I_q(B_2;a_0,a_1)=I_{q+1}(B_2;a_0,a_1+1)+I_{q+1}(B_2;a_0+1,a_1)}
+\end{equation}
+\end{calculation}
+\begin{proof}[Solution]
+$I_q(B_2;a_0,a_1)=\Gamma(a_0)\Gamma(a_1)/\Gamma(q)$:
+\begin{equation*}
+\frac{\Gamma(a_0)\Gamma(a_1+1)+\Gamma(a_0+1)\Gamma(a_1)}{\Gamma(q+1)}=\frac{\Gamma(a_0)\Gamma(a_1)\,(a_1+a_0)}{q\,\Gamma(q)}=\frac{\Gamma(a_0)\Gamma(a_1)}{\Gamma(q)} .\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{calculation}[Exercise 8: degree count with fixed vertices]\label{ex:fixedcount}
+Theorem~\ref{thm:fixed}; $\C^3$ chain $w\to X\to Y\to z$, $D=3$ holomorphic, $V^a_f=\{w,z\}$; $\lambda^a=0$ $(a\ne0)$. Show
+\begin{equation}\label{eq:ex-fixedcount}
+\rbox{m_a=1,\quad k=(D-1)N-\textstyle\sum_a|V^a_b|=0,\quad G_a=\bar\psi^a_1,\quad \bar J^a_e=\dfrac{X^a_w-X^a_z}{t_0+t_1+t_2}\ \ (a\ne0)}
+\end{equation}
+\end{calculation}
+\begin{proof}[Solution]
+$N=3$, $V^a_b=\{X,Y\}$: $m_a=3-2=1$, $k=2\cdot3-6=0$; holomorphic: $\mathcal A^a=0$, $G_a=\bar\psi^a_1$. Harmonic extension, $(B\bar X)_e=\bar X_{e(0)}-\bar X_{e(1)}$:
+\begin{equation*}
+\bar X_X=X_w+\frac{t_0}{\sum t}(X_z-X_w),\quad \bar X_Y=X_w+\frac{t_0+t_1}{\sum t}(X_z-X_w),\quad \bar J_e=\frac{(B\bar X)_e}{t_e}=\frac{X_w-X_z}{t_0+t_1+t_2}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{check: chain term of \Repo{subject/foundations/defects/check_defect.py} ($63$ form terms, exact).}
