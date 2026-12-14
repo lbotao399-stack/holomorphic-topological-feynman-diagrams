@@ -1,5 +1,9 @@
 # Wilson core periods at arbitrary pole powers
 
+The [Wilson derivative formulas](jets.md) apply these integrals to all 102
+markings at fourth order, with [independent checks](../../../../../notes/reviews/2026-12-13-wilson-pole-jets.md)
+of the original two test vertices.
+
 Use the edge orders, cycle determinants $X,H,Y$ and positive
 projective convention of the [Wilson reduction](../resistance.md).
 On graphs 0 through 6 consider all integrals

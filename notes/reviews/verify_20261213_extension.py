@@ -5445,6 +5445,17 @@ def verify_second_five_spokes():
     return [h,b/"wheel_r25.json",REV/(v+"twistor-r25.md")]
 
 
+def verify_wilson_all_jets():
+    b=ROOT/"explore/line-defects/4d-cs-crossing/chambers/arbitrary-poles"
+    n="2026-12-13-wilson-pole-jets"
+    x,y=read(b/"jets.json"),read(REV/(n+".json"))
+    require(x["gaussian_checks"]==3480 and x["counts"]==[4,16,4,32,16,23,7]
+        and y["laplacian_pairs"]==7788 and len(x["rows"])==len(y["signs"])==102
+        and [(row[0],row[2],row[3]) for row in x["rows"]]==[tuple(z[:3]) for z in y["signs"]],
+        "Independent Wilson pairs through every derivative order")
+    return [a/(s+e) for a,s in ((b,"jets"),(REV,n)) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -5687,6 +5698,7 @@ def assessment():
     evidence += verify_symmetric_period()
     evidence += verify_mark_root_profiles()
     evidence += verify_second_five_spokes()
+    evidence += verify_wilson_all_jets()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(13,16),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
