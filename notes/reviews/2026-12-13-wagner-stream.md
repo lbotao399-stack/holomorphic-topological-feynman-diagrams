@@ -4,6 +4,7 @@
 [Verifier](2026-12-13-wagner-stream.py) ·
 [Receipt for 354](2026-12-13-wagner-stream-354.json) ·
 [Receipt for 392](2026-12-13-wagner-stream-392.json) ·
+[Receipt for 396](2026-12-13-wagner-stream-396.json) ·
 [Receipt for 398](2026-12-13-wagner-stream-398.json) ·
 [Receipt for 405](2026-12-13-wagner-stream-405.json)
 
@@ -114,6 +115,7 @@ the signed bare period by $10^{28}$ using the
 |---|---:|---:|---:|---:|---:|---:|
 | [354](2026-12-13-wagner-stream-354.json) | 1,253,715 | 16,900,464 | 4,340,151 | 17,479 | 30,184 | −68955874431958346 |
 | [392](2026-12-13-wagner-stream-392.json) | 1,760,889 | 34,227,726 | 9,504,807 | 17,559 | 28,885 | −110140158454598979 |
+| [396](2026-12-13-wagner-stream-396.json) | 1,817,415 | 16,561,977 | 4,477,872 | 16,857 | 38,115 | 61359042216329315 |
 | [398](2026-12-13-wagner-stream-398.json) | 1,320,555 | 15,735,947 | 3,796,848 | 17,527 | 28,785 | 419700482742340967 |
 | [405](2026-12-13-wagner-stream-405.json) | 1,359,627 | 21,712,468 | 5,551,434 | 17,580 | 28,624 | −35370774509739150 |
 
@@ -140,6 +142,18 @@ comparison. The real Euler equations eliminate orders $-4$ through
 $-1$ on products and $-5$ through $-1$ on paths. All five finite
 coefficients agree after the direct addition with
 [the production value](../../explore/circuit-general/bulk3-angular/wagner/392.json).
+
+For 396 both charts pass with 1,250 original determinant evaluations.
+The 18 spectator classes include 1,083 original terms with a
+zero paired sum. The minimum strict-cut margin is one. The
+9,836,170 triangle products and 6,721,455 path contributions
+give two real Euler integrations. All 22 path buckets pass
+coefficient comparison. The product and path integrals cancel
+negative orders $-4$ through $-1$ and $-5$ through $-1$ respectively.
+The remaining 4,352 two-point terms give 698 grouped products
+of 177 distinct factors. After this direct addition all five
+finite coefficients agree with
+[the production value](../../explore/circuit-general/bulk3-angular/wagner/396.json).
 
 For 398 the two charts require 1,250 original determinant evaluations.
 The smallest strict-cut margin equals one. There are 9,956,425

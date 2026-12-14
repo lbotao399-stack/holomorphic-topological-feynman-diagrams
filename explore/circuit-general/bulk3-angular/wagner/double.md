@@ -312,3 +312,30 @@ reproduces all five coefficients and places $10^{28}$ times this
 period strictly between $-35370774509739150$ and $-35370774509739149$.
 Replace 392 by 405 in the driver commands and compare the final
 output with [405.json](405.json).
+
+## Graph 396
+
+For [396](396.json) the anchors are $1,2,7$, the spectator is $4$
+and the linked pair is $3,5$. The 1,817,415 input terms split over
+eighteen spectator classes. The 262,550 fixed-level systems leave
+59,054 coordinates at link power one. The single, pooled and
+promoted sweeps leave 44, 6 and 0 respectively. Of 16,561,977
+terminal contributions there are 9,836,170 triangle products,
+6,721,455 path terms and 4,352 two-point products. The combined
+4,477,872 endpoint coefficients and the triangle products give
+$38115+16857=54972$ plane rows with zero residual diagonal.
+
+After the two-point contribution, the
+[unit-frame](../README.md#current-and-orientation-conventions)
+value is
+$$
+\frac{4618119886718370209}{29566799113420800000}
+-\frac{739687459294530073}{547533316915200000}\zeta(3)
++\frac{10947269647}{28165294080000}\zeta(3)^2
+-\frac{105001758585701}{86910050304000}\zeta(5)
++\frac{744230841793}{275904921600}\zeta(7).
+$$
+The [independent calculation](../../../../notes/reviews/2026-12-13-wagner-stream.md)
+places $10^{28}$ times the result strictly between $61359042216329315$
+and $61359042216329316$. Replace 392 by 396 in the driver commands
+and compare with [396.json](396.json).
