@@ -10,6 +10,7 @@
 [Receipt for 392](2026-12-13-wagner-stream-392.json) ·
 [Receipt for 396](2026-12-13-wagner-stream-396.json) ·
 [Receipt for 398](2026-12-13-wagner-stream-398.json) ·
+[Receipt for 400](2026-12-13-wagner-stream-400.json) ·
 [Receipt for 405](2026-12-13-wagner-stream-405.json)
 
 ## Checks on the input and the complete terminal stream
@@ -125,6 +126,7 @@ the signed bare period by $10^{28}$ using the
 | [392](2026-12-13-wagner-stream-392.json) | 1,760,889 | 34,227,726 | 9,504,807 | 17,559 | 28,885 | −110140158454598979 |
 | [396](2026-12-13-wagner-stream-396.json) | 1,817,415 | 16,561,977 | 4,477,872 | 16,857 | 38,115 | 61359042216329315 |
 | [398](2026-12-13-wagner-stream-398.json) | 1,320,555 | 15,735,947 | 3,796,848 | 17,527 | 28,785 | 419700482742340967 |
+| [400](2026-12-13-wagner-stream-400.json) | 317,979 | 2,459,736 | 403,484 | 16,583 | 22,283 | 203100962939939319 |
 | [405](2026-12-13-wagner-stream-405.json) | 1,359,627 | 21,712,468 | 5,551,434 | 17,580 | 28,624 | −35370774509739150 |
 
 For 322 placement one, the two charts pass in 2,500 original
@@ -209,6 +211,15 @@ of 178 distinct scalar factors. Negative orders $-4$ through $-1$ on
 the product plane and $-5$ through $-1$ on the path plane vanish
 separately. The sum of both finite orders and the direct contribution
 agrees in all five channels with [the production value](../../explore/circuit-general/bulk3-angular/wagner/398.json).
+
+For 400 the two charts pass in 500 original determinant evaluations.
+The fifteen spectator classes have minimum input paired sum three.
+The terminal records have minimum paired sum one and minimum
+strict margin one. All 403,484 collected endpoint coefficients
+agree. The two real Euler integrations cancel orders $-4$ through
+$-1$ on products and $-5$ through $-1$ on paths, and their finite
+orders sum to [the production value](../../explore/circuit-general/bulk3-angular/wagner/400.json)
+without a separate two-point correction.
 
 For 405 both charts pass with 1,250 original determinant evaluations.
 The least strict-cut margin of either the scalar inputs or the terminal

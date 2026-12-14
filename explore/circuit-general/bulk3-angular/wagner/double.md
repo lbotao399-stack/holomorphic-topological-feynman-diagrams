@@ -458,3 +458,28 @@ The [independent calculation](../../../../notes/reviews/2026-12-13-wagner-stream
 puts $10^{28}$ times the answer strictly between $11111157491026041$
 and $11111157491026042$. Replace 383 by 322 in the placement-one
 commands above and compare with [322.json](322.json).
+
+## Graph 400
+
+For [400](400.json) take anchors $1,3,6$, spectator $5$ and
+linked pair $2,4$. The 317,979 inputs split into fifteen spectator
+classes. The 8,182 fixed-level systems leave 10,241 coordinates
+at link power one. The single, pooled and promoted steps leave
+10, 3 and 0 respectively. The 2,459,736 terminal contributions
+consist of 1,869,645 triangle products and 590,091 path terms.
+The latter combine into 403,484 endpoint coefficients. The two
+planes have $16583+22283=38866$ rows with zero residual diagonal.
+
+The complete [unit-frame](../README.md#current-and-orientation-conventions)
+result is
+$$
+-\frac{11653181960329373}{39109522636800000}
++\frac{4220778793197761}{1629563443200000}\zeta(3)
+-\frac{229711}{1047816000}\zeta(3)^2
++\frac{598409189963}{258660864000}\zeta(5)
+-\frac{594454411}{114960384}\zeta(7).
+$$
+The [independent calculation](../../../../notes/reviews/2026-12-13-wagner-stream.md)
+puts $10^{28}$ times the answer strictly between $203100962939939319$
+and $203100962939939320$. Replace 392 by 400 in the driver commands
+and compare with [400.json](400.json).
