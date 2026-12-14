@@ -36,6 +36,10 @@ The [character expansion](spectrum.md) evaluates both heat lines.
 The [open polygons](polygons.md) give explicit nonzero loop
 coefficients and a [quadratic color check](../../../../notes/reviews/2026-12-14-bubble.md).
 
+The [radial propagator](radial.md) gives a [two-cutoff limit](radial_uv.md).
+The [quadratic Ward identity](ward_pair.md) then determines a
+choice of data at infinity with a local limit in that sector.
+
 ## Space, charges and domain
 
 Let

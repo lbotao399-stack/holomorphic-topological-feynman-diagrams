@@ -6064,6 +6064,24 @@ def verify_open_spectrum():
     return [b/("spectrum"+e) for e in (".py",".md",".json")]+[b/"polygons.md",REV/"2026-12-14-bubble.md"]
 
 
+def verify_ward_heat():
+    b=ROOT/"explore/twistor-type-i/twistor/heat"
+    u,v=read(b/"radial.json"),read(b/"ward_pair.json")
+    p=read(REV/"2026-12-14-radial.json")
+    q=read(REV/"2026-12-14-ward.json")
+    require((u["branching"],u["integrated_band_checks"],u["jacobi_moments"])==(58,108,24)
+            and [d["vanishing_sums"] for d in u["jets"]]==[[0]*7]*2
+            and [j[:7] for j in p]==[["0"]*7]*2
+            and [j[-1] for j in p]==["1/36","1/72"]
+            and u["test"]["uncut"]==v[0]["W"]=="1/1260" and len(v)==36
+            and v[-1]["W"]=="2/5901106728825" and sum(t["contractions"] for t in v)==22638
+            and q["angular"][0][0]=="1/22680" and q["local"][0][0]=="-1/181440"
+            and q["sum"][0][0]=="1/25920" and q["exact"]==["1/15120"]*2+["-1/15120"]*2,
+            "Off-shell bubble, independent spectral and Ward checks")
+    return [b/"radial_uv.md"]+[a/(n+e) for a,n in ((b,"radial"),(b,"ward_pair"),
+            (REV,"2026-12-14-radial"),(REV,"2026-12-14-ward")) for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6343,6 +6361,7 @@ def assessment():
     evidence += verify_forward_heat()
     evidence += verify_paired87()
     evidence += verify_open_spectrum()
+    evidence += verify_ward_heat()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(127,512), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
