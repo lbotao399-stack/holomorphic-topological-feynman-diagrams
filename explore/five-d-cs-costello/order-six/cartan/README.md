@@ -345,3 +345,11 @@ After grouping there are 1,292 sufficient scalar integrals across
 the two loop orders. The [independent calculation](../../../../notes/reviews/2026-12-13-cartan-star.md)
 checks all signs and both minimizing shifts for these grouped matrices.
 The three coefficients still require integration.
+
+[Integrating the three mark fractions](core.md) on each of the
+remaining 598 six-loop terms gives 33 sufficient scalar integrals
+on 14 cubic cores. The [independent four-node calculation](../../../../notes/reviews/2026-12-13-cartan-core.md)
+recovers all 5,382 entries. Separately the [joint area inequality](../paired-extra/sweep.md)
+improves every one of the 9,716 paired volume bounds. The
+[second computation](../../../../notes/reviews/2026-12-13-sweep.md)
+checks the resulting strict intervals, which still contain zero.

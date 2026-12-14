@@ -3308,6 +3308,30 @@ def verify_marked_replacements():
              for ext in (".md",".py",".json")]+[REV/"2026-12-13-networks.cpp"])
 
 
+def verify_core_and_sweep():
+    b=ROOT/"explore/five-d-cs-costello/order-six/cartan"
+    s,t=read(b/"core.json"),read(REV/"2026-12-13-cartan-core.json")
+    require(s["evaluations_sha256"]==t["replay_sha256"] and t["graphs"]==598 and
+            s["nodes"]==123 and len(s["cubature"])==32 and s["tests"]==t["tests"]==190 and
+            {k:x["rank"] for k,x in s["ranks"].items()}==t["ranks"] and len(t["ranks"])==14 and
+            sum(t["ranks"].values())==s["total"]==t["total"]==33,
+            "Integrate all three mark fractions on each residual six-loop graph")
+    c=b.parent/"paired-extra"
+    j,v=read(c/"sweep.json"),read(REV/"2026-12-13-sweep.json")
+    n=j["counts"]
+    require(j["digest"]==v["digest"] and j["rows"]==v["assignments"]==n["improved"]==9716 and
+            n==v["counts"] and n["product"]==190793805 and n["moment_cells"]==171080798 and
+            n["moment_excluded_millionths"]==110883581449333 and
+            [z["slack_floor_micro"] for z in v["dual"]]==[21277,8865],"Joint flow area inequality")
+    for k,z,limits in zip(("2","4"),v["dual"],([-6081043,6081041],[-714959,714958])):
+        require(j["answers"][k]["limits_milli"]==z["limits"]==limits and
+                j["answers"][k]["radius"]==z["radius"],"Paired sweep certificates")
+    return ([d/(name+e) for d,name in ((b,"core"),(c,"sweep"),
+             (REV,"2026-12-13-cartan-core"),(REV,"2026-12-13-sweep"))
+             for e in (".md",".py",".json")] + [b/"core_main.cpp",c/"sweep.cpp",
+             REV/"2026-12-13-cartan-core.cpp",REV/"2026-12-13-sweep.cpp"])
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3429,6 +3453,7 @@ def assessment():
     evidence += verify_dipole_coupling()
     evidence += verify_cartan_star()
     evidence += verify_marked_replacements()
+    evidence += verify_core_and_sweep()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
                   "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(7,16),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
