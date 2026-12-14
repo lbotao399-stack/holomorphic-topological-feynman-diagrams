@@ -3688,6 +3688,37 @@ def verify_cartan_ninth():
             for e in (".md",".py",".json")]
 
 
+def verify_source_completion():
+    b=ROOT/"explore/circuit-general/source-support"
+    names=["source-support-weight","spatial-cores","universal-frame","plane-rigidity","theta-charge","changing"]
+    a,d,r,p,t,x=[read(REV/("2026-12-13-"+n+".json")) for n in names]
+    y,u,o=[read(b/(n+".json")) for n in ("changing","universal","orders")]
+    require([sum(z[k] for z in a["summary"]) for k in ("total","planar","passed","wider")]==[76,34,30,10]
+            and sum(z["cores"] for z in d)==76 and sum(z["classes"] for z in d)==108
+            and all(Fraction(z["H3"]["density"]) for z in a["cores"])
+            and sum(bool(z["H2"] and Fraction(z["H2"]["density"])) for z in a["cores"])==43
+            and r["six"]["tested"]==119 and r["six"]["total_minors"]==2003,
+            "Common six-loop source and independent cycle bases")
+    require([sum(z[k] for z in p) for k in ("graphs","trials")]==[696,9516]
+            and sum(z["signed_cofactors"] for z in u["ladders"])==348
+            and [z["n"] for z in u["ladders"]]==list(range(2,8))
+            and all(z["common"] for z in u["ladders"]),"Mixed determinant and one prescribed column")
+    m=u["moments"]
+    require(m["bare"]==int(t["bare"])==0 and m["first"]==list(map(int,t["first"]))==[0]*21
+            and all(m[k]==t[k] for k in ("second","nonzero"))
+            and m["nonzero"]==196 and m["second"][15][16]=="1/2160" and t["rank"]==4,
+            "The first nonzero order with two prescribed charges")
+    active={z["case"] for z in y["rows"] if z["weight"] is not None}
+    require(active=={z["index"] for z in x["rows"] if z["primal"] or z["dual"]}
+            and len(active)==46 and len(x["family"])==26
+            and [z["case"] for z in o]==[17,34,38,54,61,66,71]
+            and len(active.union(z["case"] for z in o))==53
+            and [sum(s[k] for z in o for s in z["steps"]) for k in ("divisors","compatible")]==[986,4229],
+            "Three-terminal recursion and disjoint planar orders")
+    return [f/(n+e) for f,l in ((REV,["2026-12-13-"+k for k in names]),(b,["changing","universal","orders"]))
+            for n in l for e in (".md",".py",".json")]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -3830,8 +3861,9 @@ def assessment():
     evidence += verify_response_fibers()
     evidence += verify_common_angles()
     evidence += verify_cartan_ninth()
+    evidence += verify_source_completion()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(25,32),
-                  "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(15,32),
+                  "B4": Fraction(1,16), "B2": Fraction(9,32), "A3": Fraction(31,64),
                   "B5": Fraction(23,64), "B6": Fraction(47,64), "C4": Fraction(1), "A4": Fraction(63,256), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
     for row, increment in increments.items():
         scores[row] += increment

@@ -1,0 +1,2946 @@
+{
+ "family": [
+  {
+   "b": 0,
+   "k": 0,
+   "loops": 6,
+   "trees": 660,
+   "volume": 34836480,
+   "weight": 11,
+   "word": 11
+  },
+  {
+   "b": 1,
+   "k": 0,
+   "loops": 7,
+   "trees": 1752,
+   "volume": -1219276800,
+   "weight": 11,
+   "word": 13
+  },
+  {
+   "b": 0,
+   "k": 1,
+   "loops": 8,
+   "trees": 4830,
+   "volume": 1672151040,
+   "weight": 13,
+   "word": 15
+  },
+  {
+   "b": 1,
+   "k": 1,
+   "loops": 9,
+   "trees": 12225,
+   "volume": -58525286400,
+   "weight": 13,
+   "word": 16
+  },
+  {
+   "b": 0,
+   "k": 2,
+   "loops": 10,
+   "trees": 33150,
+   "volume": 80263249920,
+   "weight": 15,
+   "word": 18
+  },
+  {
+   "b": 1,
+   "k": 2,
+   "loops": 11,
+   "trees": 81150,
+   "volume": -2809213747200,
+   "weight": 15,
+   "word": 19
+  },
+  {
+   "b": 0,
+   "k": 3,
+   "loops": 12,
+   "trees": 217500,
+   "volume": 3852635996160,
+   "weight": 17,
+   "word": 21
+  },
+  {
+   "b": 1,
+   "k": 3,
+   "loops": 13,
+   "trees": 519375,
+   "volume": -134842259865600,
+   "weight": 17,
+   "word": 22
+  },
+  {
+   "b": 0,
+   "k": 4,
+   "loops": 14,
+   "trees": 1380000,
+   "volume": 184926527815680,
+   "weight": 19,
+   "word": 24
+  },
+  {
+   "b": 1,
+   "k": 4,
+   "loops": 15,
+   "trees": 3232500,
+   "volume": -6472428473548800,
+   "weight": 19,
+   "word": 25
+  },
+  {
+   "b": 0,
+   "k": 5,
+   "loops": 16,
+   "trees": 8531250,
+   "volume": 8876473335152640,
+   "weight": 21,
+   "word": 27
+  },
+  {
+   "b": 1,
+   "k": 5,
+   "loops": 17,
+   "trees": 19678125,
+   "volume": -310676566730342400,
+   "weight": 21,
+   "word": 28
+  },
+  {
+   "b": 0,
+   "k": 6,
+   "loops": 18,
+   "trees": 51656250,
+   "volume": 426070720087326720,
+   "weight": 23,
+   "word": 30
+  },
+  {
+   "b": 1,
+   "k": 6,
+   "loops": 19,
+   "trees": 117656250,
+   "volume": -14912475203056435200,
+   "weight": 23,
+   "word": 31
+  },
+  {
+   "b": 0,
+   "k": 7,
+   "loops": 20,
+   "trees": 307500000,
+   "volume": 20451394564191682560,
+   "weight": 25,
+   "word": 33
+  },
+  {
+   "b": 1,
+   "k": 7,
+   "loops": 21,
+   "trees": 693046875,
+   "volume": -715798809746708889600,
+   "weight": 25,
+   "word": 34
+  }
+ ],
+ "rows": [
+  {
+   "case": 0,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 5,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 1,
+   "dual": null,
+   "forest": 7,
+   "primal": {
+    "steps": [
+     [
+      0,
+      3,
+      []
+     ],
+     [
+      0,
+      4,
+      []
+     ],
+     [
+      0,
+      5,
+      []
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 10,
+    "weight": 7
+   },
+   "vertices": 6,
+   "weight": 7,
+   "width": 4
+  },
+  {
+   "case": 2,
+   "dual": {
+    "steps": [
+     2,
+     6,
+     [
+      1,
+      4,
+      [
+       6,
+       5,
+       [
+        0,
+        3,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 23,
+    "weight": 9
+   },
+   "forest": 7,
+   "primal": {
+    "steps": [
+     [
+      0,
+      3,
+      []
+     ],
+     [
+      1,
+      4,
+      [
+       0,
+       5,
+       []
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 11,
+    "weight": 7
+   },
+   "vertices": 6,
+   "weight": 7,
+   "width": 3
+  },
+  {
+   "case": 3,
+   "dual": {
+    "steps": [
+     0,
+     5,
+     [
+      5,
+      4,
+      [
+       1,
+       3,
+       [
+        2,
+        6,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 15,
+    "weight": 9
+   },
+   "forest": 7,
+   "primal": {
+    "steps": [
+     [
+      1,
+      2,
+      [
+       0,
+       5,
+       []
+      ]
+     ],
+     [
+      0,
+      4,
+      []
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     3
+    ],
+    "triples": 8,
+    "weight": 7
+   },
+   "vertices": 6,
+   "weight": 7,
+   "width": 3
+  },
+  {
+   "case": 4,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 6,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 5,
+   "dual": {
+    "steps": [
+     0,
+     6,
+     [
+      1,
+      3,
+      [
+       2,
+       4,
+       [
+        3,
+        5,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 21,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     1,
+     3,
+     [
+      2,
+      4,
+      [
+       3,
+       5,
+       [
+        0,
+        6,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 21,
+    "weight": 9
+   },
+   "vertices": 7,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 6,
+   "dual": {
+    "steps": [
+     0,
+     6,
+     [
+      2,
+      3,
+      [
+       3,
+       4,
+       [
+        1,
+        5,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 19,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     2,
+     6,
+     [
+      1,
+      3,
+      [
+       3,
+       4,
+       [
+        0,
+        5,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 19,
+    "weight": 9
+   },
+   "vertices": 7,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 7,
+   "dual": {
+    "steps": [
+     0,
+     6,
+     [
+      2,
+      4,
+      [
+       6,
+       5,
+       [
+        1,
+        3,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 16,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     2,
+     4,
+     [
+      4,
+      6,
+      [
+       1,
+       3,
+       [
+        0,
+        5,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 15,
+    "weight": 9
+   },
+   "vertices": 7,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 8,
+   "dual": null,
+   "forest": 9,
+   "primal": {
+    "steps": [
+     2,
+     6,
+     [
+      [
+       0,
+       3,
+       []
+      ],
+      [
+       1,
+       4,
+       [
+        0,
+        5,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 14,
+    "weight": 9
+   },
+   "vertices": 7,
+   "weight": 9,
+   "width": 4
+  },
+  {
+   "case": 9,
+   "dual": null,
+   "forest": 9,
+   "primal": {
+    "steps": [
+     [
+      0,
+      3,
+      []
+     ],
+     [
+      0,
+      4,
+      []
+     ],
+     [
+      0,
+      5,
+      []
+     ],
+     [
+      0,
+      6,
+      []
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 13,
+    "weight": 9
+   },
+   "vertices": 7,
+   "weight": 9,
+   "width": 4
+  },
+  {
+   "case": 10,
+   "dual": null,
+   "forest": 9,
+   "primal": {
+    "steps": [
+     [
+      0,
+      3,
+      []
+     ],
+     [
+      0,
+      4,
+      []
+     ],
+     [
+      1,
+      5,
+      [
+       0,
+       6,
+       []
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 14,
+    "weight": 9
+   },
+   "vertices": 7,
+   "weight": 9,
+   "width": 4
+  },
+  {
+   "case": 11,
+   "dual": {
+    "steps": [
+     1,
+     5,
+     [
+      2,
+      3,
+      [
+       3,
+       6,
+       [
+        0,
+        4,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 16,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     [
+      1,
+      3,
+      [
+       0,
+       4,
+       []
+      ]
+     ],
+     [
+      0,
+      5,
+      [
+       1,
+       6,
+       []
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 16,
+    "weight": 9
+   },
+   "vertices": 7,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 12,
+   "dual": {
+    "steps": [
+     1,
+     5,
+     [
+      5,
+      4,
+      [
+       4,
+       6,
+       [
+        0,
+        3,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 12,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     [
+      0,
+      3,
+      []
+     ],
+     [
+      1,
+      6,
+      [
+       2,
+       4,
+       [
+        0,
+        5,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 12,
+    "weight": 9
+   },
+   "vertices": 7,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 13,
+   "dual": null,
+   "forest": 9,
+   "primal": {
+    "steps": [
+     [
+      0,
+      3,
+      []
+     ],
+     [
+      1,
+      6,
+      [
+       [
+        0,
+        4,
+        []
+       ],
+       [
+        0,
+        5,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 11,
+    "weight": 9
+   },
+   "vertices": 7,
+   "weight": 9,
+   "width": 4
+  },
+  {
+   "case": 14,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 7,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 15,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 7,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 16,
+   "dual": {
+    "steps": [
+     [
+      0,
+      3,
+      [
+       1,
+       2,
+       []
+      ]
+     ],
+     [
+      0,
+      5,
+      [
+       1,
+       4,
+       []
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     6
+    ],
+    "triples": 15,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     3,
+     4,
+     [
+      0,
+      1,
+      [
+       2,
+       5,
+       [
+        1,
+        6,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     2,
+     3
+    ],
+    "triples": 16,
+    "weight": 9
+   },
+   "vertices": 7,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 17,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 7,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 18,
+   "dual": {
+    "steps": [
+     2,
+     5,
+     [
+      1,
+      3,
+      [
+       5,
+       4,
+       [
+        0,
+        6,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 17,
+    "weight": 9
+   },
+   "forest": null,
+   "primal": {
+    "steps": [
+     [
+      0,
+      3,
+      []
+     ],
+     [
+      0,
+      4,
+      [
+       1,
+       5,
+       [
+        2,
+        6,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 17,
+    "weight": 9
+   },
+   "vertices": 7,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 19,
+   "dual": null,
+   "forest": 11,
+   "primal": {
+    "steps": [
+     1,
+     7,
+     [
+      [
+       0,
+       2,
+       []
+      ],
+      [
+       6,
+       3,
+       [
+        3,
+        4,
+        [
+         0,
+         5,
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     6
+    ],
+    "triples": 19,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 11,
+   "width": 4
+  },
+  {
+   "case": 20,
+   "dual": null,
+   "forest": 11,
+   "primal": {
+    "steps": [
+     1,
+     7,
+     [
+      [
+       6,
+       2,
+       [
+        0,
+        3,
+        []
+       ]
+      ],
+      [
+       6,
+       5,
+       [
+        0,
+        4,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     6
+    ],
+    "triples": 18,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 11,
+   "width": 4
+  },
+  {
+   "case": 21,
+   "dual": {
+    "steps": [
+     5,
+     6,
+     [
+      0,
+      4,
+      [
+       1,
+       2,
+       [
+        2,
+        3,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     5
+    ],
+    "triples": 16,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     1,
+     7,
+     [
+      6,
+      2,
+      [
+       2,
+       3,
+       [
+        3,
+        4,
+        [
+         0,
+         5,
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     6
+    ],
+    "triples": 29,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 22,
+   "dual": {
+    "steps": [
+     1,
+     5,
+     [
+      5,
+      6,
+      [
+       0,
+       4,
+       [
+        2,
+        3,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 12,
+    "weight": 9
+   },
+   "forest": 11,
+   "primal": {
+    "steps": [
+     1,
+     6,
+     [
+      2,
+      7,
+      [
+       6,
+       5,
+       [
+        5,
+        4,
+        [
+         0,
+         3,
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 20,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 23,
+   "dual": {
+    "steps": [
+     5,
+     6,
+     [
+      0,
+      3,
+      [
+       3,
+       2,
+       [
+        1,
+        4,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     5
+    ],
+    "triples": 9,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     2,
+     6,
+     [
+      6,
+      5,
+      [
+       5,
+       4,
+       [
+        0,
+        3,
+        [
+         1,
+         7,
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 16,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 24,
+   "dual": {
+    "steps": [
+     5,
+     6,
+     [
+      0,
+      3,
+      [
+       6,
+       4,
+       [
+        1,
+        2,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     5
+    ],
+    "triples": 9,
+    "weight": 9
+   },
+   "forest": 11,
+   "primal": {
+    "steps": [
+     2,
+     6,
+     [
+      6,
+      5,
+      [
+       5,
+       7,
+       [
+        1,
+        3,
+        [
+         0,
+         4,
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 16,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 25,
+   "dual": {
+    "steps": [
+     [
+      0,
+      3,
+      [
+       1,
+       2,
+       []
+      ]
+     ],
+     [
+      1,
+      5,
+      [
+       0,
+       6,
+       []
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     4
+    ],
+    "triples": 15,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     2,
+     6,
+     [
+      6,
+      7,
+      [
+       1,
+       3,
+       [
+        3,
+        4,
+        [
+         0,
+         5,
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 26,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 26,
+   "dual": null,
+   "forest": 11,
+   "primal": {
+    "steps": [
+     2,
+     7,
+     [
+      [
+       0,
+       3,
+       []
+      ],
+      [
+       7,
+       5,
+       [
+        0,
+        4,
+        [
+         1,
+         6,
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 15,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 11,
+   "width": 4
+  },
+  {
+   "case": 27,
+   "dual": null,
+   "forest": 11,
+   "primal": {
+    "steps": [
+     2,
+     7,
+     [
+      [
+       0,
+       3,
+       [
+        1,
+        6,
+        []
+       ]
+      ],
+      [
+       1,
+       4,
+       [
+        0,
+        5,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 18,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 11,
+   "width": 4
+  },
+  {
+   "case": 28,
+   "dual": null,
+   "forest": 11,
+   "primal": {
+    "steps": [
+     2,
+     6,
+     [
+      [
+       6,
+       7,
+       [
+        [
+         0,
+         3,
+         []
+        ],
+        [
+         0,
+         4,
+         []
+        ]
+       ]
+      ],
+      [
+       0,
+       5,
+       []
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 14,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 11,
+   "width": 4
+  },
+  {
+   "case": 29,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 8,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 30,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 8,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 31,
+   "dual": {
+    "steps": [
+     [
+      0,
+      3,
+      [
+       1,
+       2,
+       []
+      ]
+     ],
+     [
+      0,
+      5,
+      [
+       1,
+       4,
+       []
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     6
+    ],
+    "triples": 15,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     2,
+     5,
+     [
+      3,
+      4,
+      [
+       0,
+       1,
+       [
+        4,
+        6,
+        [
+         1,
+         7,
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     2,
+     3
+    ],
+    "triples": 26,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 32,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 8,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 33,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 8,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 34,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 8,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 35,
+   "dual": null,
+   "forest": null,
+   "primal": {
+    "steps": [
+     2,
+     5,
+     [
+      1,
+      6,
+      [
+       5,
+       7,
+       [
+        [
+         0,
+         3,
+         []
+        ],
+        [
+         0,
+         4,
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 16,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 11,
+   "width": 4
+  },
+  {
+   "case": 36,
+   "dual": {
+    "steps": [
+     1,
+     4,
+     [
+      4,
+      5,
+      [
+       3,
+       2,
+       [
+        0,
+        6,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     3
+    ],
+    "triples": 13,
+    "weight": 9
+   },
+   "forest": null,
+   "primal": {
+    "steps": [
+     2,
+     5,
+     [
+      1,
+      6,
+      [
+       5,
+       4,
+       [
+        0,
+        3,
+        [
+         3,
+         7,
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 22,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 37,
+   "dual": {
+    "steps": [
+     1,
+     4,
+     [
+      4,
+      5,
+      [
+       5,
+       6,
+       [
+        0,
+        3,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 12,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     2,
+     5,
+     [
+      1,
+      6,
+      [
+       5,
+       7,
+       [
+        6,
+        4,
+        [
+         0,
+         3,
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 17,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 38,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 8,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 39,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 8,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 40,
+   "dual": null,
+   "forest": null,
+   "primal": {
+    "steps": [
+     2,
+     6,
+     [
+      [
+       0,
+       3,
+       []
+      ],
+      [
+       0,
+       4,
+       [
+        1,
+        5,
+        [
+         4,
+         7,
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 20,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 11,
+   "width": 4
+  },
+  {
+   "case": 41,
+   "dual": {
+    "steps": [
+     0,
+     5,
+     [
+      5,
+      4,
+      [
+       1,
+       3,
+       [
+        2,
+        6,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 12,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     3,
+     5,
+     [
+      1,
+      2,
+      [
+       0,
+       4,
+       [
+        2,
+        6,
+        [
+         4,
+         7,
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     3
+    ],
+    "triples": 22,
+    "weight": 11
+   },
+   "vertices": 8,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 42,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 8,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 43,
+   "dual": null,
+   "forest": null,
+   "primal": {
+    "steps": [
+     1,
+     6,
+     [
+      5,
+      4,
+      [
+       4,
+       7,
+       [
+        6,
+        8,
+        [
+         [
+          0,
+          2,
+          []
+         ],
+         [
+          0,
+          3,
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     5
+    ],
+    "triples": 22,
+    "weight": 13
+   },
+   "vertices": 9,
+   "weight": 13,
+   "width": 4
+  },
+  {
+   "case": 44,
+   "dual": null,
+   "forest": null,
+   "primal": {
+    "steps": [
+     1,
+     6,
+     [
+      [
+       5,
+       7,
+       [
+        6,
+        8,
+        [
+         [
+          0,
+          2,
+          []
+         ],
+         [
+          0,
+          3,
+          []
+         ]
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       []
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     5
+    ],
+    "triples": 16,
+    "weight": 13
+   },
+   "vertices": 9,
+   "weight": 13,
+   "width": 4
+  },
+  {
+   "case": 45,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 9,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 46,
+   "dual": {
+    "steps": [
+     [
+      0,
+      2,
+      [
+       1,
+       5,
+       []
+      ]
+     ],
+     [
+      1,
+      3,
+      [
+       0,
+       6,
+       []
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     4
+    ],
+    "triples": 10,
+    "weight": 9
+   },
+   "forest": null,
+   "primal": {
+    "steps": [
+     [
+      0,
+      3,
+      [
+       1,
+       5,
+       [
+        2,
+        7,
+        []
+       ]
+      ]
+     ],
+     [
+      0,
+      4,
+      [
+       1,
+       6,
+       [
+        2,
+        8,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 29,
+    "weight": 13
+   },
+   "vertices": 9,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 47,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 9,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 48,
+   "dual": null,
+   "forest": null,
+   "primal": {
+    "steps": [
+     1,
+     6,
+     [
+      5,
+      8,
+      [
+       6,
+       7,
+       [
+        [
+         0,
+         2,
+         []
+        ],
+        [
+         7,
+         3,
+         [
+          0,
+          4,
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     5
+    ],
+    "triples": 24,
+    "weight": 13
+   },
+   "vertices": 9,
+   "weight": 13,
+   "width": 4
+  },
+  {
+   "case": 49,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 9,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 50,
+   "dual": {
+    "steps": [
+     5,
+     6,
+     [
+      1,
+      2,
+      [
+       2,
+       3,
+       [
+        0,
+        4,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     5
+    ],
+    "triples": 9,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     1,
+     6,
+     [
+      5,
+      4,
+      [
+       4,
+       3,
+       [
+        0,
+        2,
+        [
+         3,
+         7,
+         [
+          2,
+          8,
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     5
+    ],
+    "triples": 28,
+    "weight": 13
+   },
+   "vertices": 9,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 51,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 9,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 52,
+   "dual": {
+    "steps": [
+     4,
+     5,
+     [
+      1,
+      3,
+      [
+       5,
+       6,
+       [
+        0,
+        2,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     4
+    ],
+    "triples": 9,
+    "weight": 9
+   },
+   "forest": null,
+   "primal": {
+    "steps": [
+     1,
+     6,
+     [
+      5,
+      2,
+      [
+       2,
+       7,
+       [
+        6,
+        8,
+        [
+         7,
+         4,
+         [
+          0,
+          3,
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     5
+    ],
+    "triples": 23,
+    "weight": 13
+   },
+   "vertices": 9,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 53,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 9,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 54,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 9,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 55,
+   "dual": null,
+   "forest": null,
+   "primal": {
+    "steps": [
+     1,
+     6,
+     [
+      [
+       0,
+       2,
+       []
+      ],
+      [
+       5,
+       8,
+       [
+        6,
+        7,
+        [
+         7,
+         3,
+         [
+          0,
+          4,
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     5
+    ],
+    "triples": 17,
+    "weight": 13
+   },
+   "vertices": 9,
+   "weight": 13,
+   "width": 4
+  },
+  {
+   "case": 56,
+   "dual": null,
+   "forest": null,
+   "primal": {
+    "steps": [
+     2,
+     7,
+     [
+      3,
+      4,
+      [
+       0,
+       1,
+       [
+        4,
+        8,
+        [
+         [
+          1,
+          5,
+          []
+         ],
+         [
+          1,
+          6,
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     2,
+     3
+    ],
+    "triples": 23,
+    "weight": 13
+   },
+   "vertices": 9,
+   "weight": 13,
+   "width": 4
+  },
+  {
+   "case": 57,
+   "dual": {
+    "steps": [
+     1,
+     5,
+     [
+      2,
+      3,
+      [
+       5,
+       6,
+       [
+        0,
+        4,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 12,
+    "weight": 9
+   },
+   "forest": null,
+   "primal": {
+    "steps": [
+     1,
+     6,
+     [
+      5,
+      8,
+      [
+       6,
+       7,
+       [
+        7,
+        2,
+        [
+         2,
+         3,
+         [
+          0,
+          4,
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     5
+    ],
+    "triples": 29,
+    "weight": 13
+   },
+   "vertices": 9,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 58,
+   "dual": {
+    "steps": [
+     1,
+     5,
+     [
+      2,
+      3,
+      [
+       3,
+       4,
+       [
+        0,
+        6,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 12,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     2,
+     7,
+     [
+      3,
+      4,
+      [
+       0,
+       1,
+       [
+        4,
+        5,
+        [
+         1,
+         6,
+         [
+          5,
+          8,
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     2,
+     3
+    ],
+    "triples": 29,
+    "weight": 13
+   },
+   "vertices": 9,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 59,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 9,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 60,
+   "dual": {
+    "steps": [
+     1,
+     4,
+     [
+      4,
+      6,
+      [
+       6,
+       5,
+       [
+        0,
+        3,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 9,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     1,
+     5,
+     [
+      2,
+      6,
+      [
+       5,
+       8,
+       [
+        6,
+        7,
+        [
+         7,
+         3,
+         [
+          0,
+          4,
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 18,
+    "weight": 13
+   },
+   "vertices": 9,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 61,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 9,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 62,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 10,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 63,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 10,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 64,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 10,
+   "weight": null,
+   "width": 5
+  },
+  {
+   "case": 65,
+   "dual": null,
+   "forest": null,
+   "primal": {
+    "steps": [
+     0,
+     3,
+     [
+      [
+       1,
+       4,
+       [
+        2,
+        6,
+        [
+         3,
+         8,
+         []
+        ]
+       ]
+      ],
+      [
+       1,
+       5,
+       [
+        2,
+        7,
+        [
+         3,
+         9,
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     2
+    ],
+    "triples": 30,
+    "weight": 15
+   },
+   "vertices": 10,
+   "weight": 15,
+   "width": 4
+  },
+  {
+   "case": 66,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 10,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 67,
+   "dual": null,
+   "forest": null,
+   "primal": {
+    "steps": [
+     2,
+     7,
+     [
+      6,
+      3,
+      [
+       0,
+       1,
+       [
+        3,
+        8,
+        [
+         7,
+         9,
+         [
+          [
+           1,
+           4,
+           []
+          ],
+          [
+           1,
+           5,
+           []
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     2,
+     6
+    ],
+    "triples": 26,
+    "weight": 15
+   },
+   "vertices": 10,
+   "weight": 15,
+   "width": 4
+  },
+  {
+   "case": 68,
+   "dual": {
+    "steps": [
+     [
+      0,
+      1,
+      [
+       1,
+       5,
+       []
+      ]
+     ],
+     [
+      2,
+      3,
+      [
+       0,
+       6,
+       []
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     2,
+     4
+    ],
+    "triples": 9,
+    "weight": 9
+   },
+   "forest": null,
+   "primal": {
+    "steps": [
+     [
+      0,
+      1,
+      [
+       1,
+       5,
+       [
+        2,
+        7,
+        [
+         4,
+         9,
+         []
+        ]
+       ]
+      ]
+     ],
+     [
+      0,
+      3,
+      [
+       2,
+       6,
+       [
+        3,
+        8,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     2,
+     4
+    ],
+    "triples": 32,
+    "weight": 15
+   },
+   "vertices": 10,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 69,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 10,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 70,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 10,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 71,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 10,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 72,
+   "dual": null,
+   "forest": null,
+   "primal": {
+    "steps": [
+     2,
+     7,
+     [
+      [
+       0,
+       1,
+       [
+        6,
+        8,
+        [
+         7,
+         9,
+         [
+          [
+           1,
+           4,
+           []
+          ],
+          [
+           1,
+           5,
+           []
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       0,
+       3,
+       []
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     2,
+     6
+    ],
+    "triples": 20,
+    "weight": 15
+   },
+   "vertices": 10,
+   "weight": 15,
+   "width": 4
+  },
+  {
+   "case": 73,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 10,
+   "weight": null,
+   "width": 4
+  },
+  {
+   "case": 74,
+   "dual": {
+    "steps": [
+     4,
+     5,
+     [
+      1,
+      2,
+      [
+       2,
+       3,
+       [
+        0,
+        6,
+        []
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     1,
+     4
+    ],
+    "triples": 9,
+    "weight": 9
+   },
+   "forest": 9,
+   "primal": {
+    "steps": [
+     2,
+     7,
+     [
+      6,
+      3,
+      [
+       0,
+       1,
+       [
+        3,
+        4,
+        [
+         1,
+         5,
+         [
+          4,
+          8,
+          [
+           5,
+           9,
+           []
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "terminals": [
+     0,
+     2,
+     6
+    ],
+    "triples": 32,
+    "weight": 15
+   },
+   "vertices": 10,
+   "weight": 9,
+   "width": 3
+  },
+  {
+   "case": 75,
+   "dual": null,
+   "forest": null,
+   "primal": null,
+   "vertices": 10,
+   "weight": null,
+   "width": 4
+  }
+ ]
+}

@@ -30,6 +30,25 @@ For insertions involving arbitrary original edges the
 factor in any order. The [independent check](../../../notes/reviews/2026-12-13-source-words.md)
 covers the dimension formula and all 8,680 tested physical moments.
 
+## Prescribed sources and six-loop coverage
+
+The [finite completion test](universal.md) decides whether given balanced
+charges can be extended to give a nonzero integrated current word.
+An [independent construction](../../../notes/reviews/2026-12-13-universal-frame.md)
+uses cycle bases. [One prescribed charge](../../../notes/reviews/2026-12-13-plane-rigidity.md)
+always extends on an admissible graph if it is nonzero.
+[Two prescribed charges](../../../notes/reviews/2026-12-13-theta-charge.md)
+can require nonuniform conductances even to detect the first nonzero moment.
+
+On 76 simple three-connected six-loop cores the
+[common source calculation](../../../notes/reviews/2026-12-13-source-support-weight.md)
+and [independent enumeration](../../../notes/reviews/2026-12-13-spatial-cores.md)
+give physical witnesses and an upper bound on the first nonzero word length.
+Deleting two hubs gives ordinary multiple zeta values for every finite
+word on 30 cores. [Moving the three terminals](changing.md) reaches
+46, with an [independent calculation](../../../notes/reviews/2026-12-13-changing.md).
+[Seven ordered integrations](orders.md) bring the union to 53.
+
 ## Why a small support forces a zero
 
 Use the [cycle conventions](../../../code/htk/CONVENTIONS.md).
