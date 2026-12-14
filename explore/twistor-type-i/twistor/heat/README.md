@@ -61,6 +61,12 @@ holomorphic disk in degree zero. Together with the curvature
 terms these give local initial values up to degree zero for
 arbitrarily many external two-forms in that sector.
 
+For pure closed inputs the [quadratic correction](closed_pair.md)
+joins the two propagating species. The [longer sphere loops](closed_uv.md)
+include a [triangle](sphere_triangle.md) that combines with the
+open one in the [cubic primitive](cubic_primitive.md). There is
+a [finite formula](cubic_checks.md) for the geometric part.
+
 ## Space, charges and domain
 
 Let

@@ -6315,6 +6315,21 @@ def verify_unit130():
         REV/("2026-12-14-z5-130"+e) for e in (".md",".py",".json")]
 
 
+def verify_lowclosed():
+    b=ROOT/"explore/twistor-type-i/twistor/heat"
+    names=("closed_pair","closed_uv","sphere_triangle","cubic_checks")
+    a,v,t,c=[read(b/(x+".json")) for x in names]
+    require(len(a["spectral"])==55 and a["tensor"]==9 and a["probe"]["paired_monomials"]==208
+            and a["probe"]["uncut"]=="32/135135" and len(v["closed_open"])==81
+            and v["closed_open"]["0012"]==["29/360","-1/720"] and v["rank"]==4,
+            "Pure closed heat channels, uncut pair and unrestricted vector boxes")
+    require(t["points"]==15 and t["connection"]==3
+            and t["open_area_time_closed"]["112"]==["1/45","-7/180","1/12","2/45"]
+            and len(c["terms"])==27 and c["totals"]==[2598,2790,2520,1698,1476,996,1836],
+            "The sphere and disk triangles and the full geometric cubic")
+    return [b/(n+e) for n in names for e in (".md",".py",".json")]+[b/"cubic_primitive.md"]
+
+
 def assessment():
     baseline = read(BASE)
     for name, expected in baseline["evidence_sha256"].items():
@@ -6608,6 +6623,7 @@ def assessment():
     evidence += verify_bound97()
     evidence += verify_cubetensor()
     evidence += verify_unit130()
+    evidence += verify_lowclosed()
     increments = {"B1": Fraction(1,4), "A1": Fraction(23,64), "A2": Fraction(53,64),
                   "B4": Fraction(1,16), "B2": Fraction(37,128), "A3": Fraction(31,64),
                   "B5": Fraction(95,256), "B6": Fraction(191,256), "C4": Fraction(1), "A4": Fraction(255,1024), "D1": Fraction(1,8), "D2": Fraction(1,4), "D3": Fraction(5,8)}
