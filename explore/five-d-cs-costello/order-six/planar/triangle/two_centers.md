@@ -358,8 +358,8 @@ $$
 $$
 A bound $R\le36/25$ would suffice. This includes the three other
 six-vertex trees, the four-cycle or triangle with pendant edge
-accompanied by a disjoint pair, and the larger supports. No such
-bound is inferred here.
+accompanied by a disjoint pair, and the larger supports. The [three-leaf estimate](forks.md) handles 720 more trees.
+Its bound alone exceeds the sufficient threshold.
 
 An [independent check](../../../../../notes/reviews/2026-12-13-two-centers.py)
 integrates the four rational functions in (2).
