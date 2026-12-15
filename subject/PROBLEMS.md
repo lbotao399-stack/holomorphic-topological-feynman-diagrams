@@ -100,6 +100,9 @@ $A\star B=\sum_n\frac{\hbar^n}{n!}\{\mathcal I^n,A,B\}$ and $\mathbf Q(A\star B)
 $$\sum_{A\in\mathcal A(G)}\varepsilon_A^{D+1}\pi_V^D(\chi_A\chi_{G/A})^D(-1)^{\binom H2\ell(A)(n-\ell(A))}\mathcal K_{G/A}[\mathcal K_A]=0 .$$
 Proved 2026-12-14 at $T\in\{0,1\}$, all $H$ ([foundations text](foundations/text/main.pdf) Lemma 9.4 (over-saturated pieces vanish, $D\ell(S')\ge|S'|$), Theorem 9.6, Corollary 9.7, [record](foundations/bv/BV.md), [lemma](foundations/bv/V_T1.md); 474/474 and 1826/1826 exact, replayed). Open: $T\ge2$; finite cutoff $L$ (faces $t_e=L$); operator-level check of the Wick step of Corollary 9.5.
 
+**B9 (Non-Laman graphs)** [partial]
+$\delta(\Gamma)=D|V|-D-1-(D-1)|I|$. Checked 2026-12-15 ([record](foundations/nonlaman/NONLAMAN.md), replayed identically): $\deg A_\Gamma=D(k-1)-1-\delta$ on $\mathrm{Conf}_k/\mathrm{transl}$, $\deg\Omega_\Gamma=|I|-1-\delta$ (3184 + 308 cases, 0 violations); $(0,1)$, $k=3$, $\delta=1$: $\sum_\Gamma A_\Gamma=f\star g\star h$ through $\hbar^6$, bulk $\Omega_\Gamma\equiv0$ ($N$ odd); $(1,1)$, $k=2$: $\delta=0$: $\int_{S^2}dz\,e^{\lambda_az}A_\Gamma=-2i\pi^{3/2}K^{\rm pos}_\Gamma$; $\delta=1$: $dA_\Gamma=\sum_{\rm faces}\pm A_{\Gamma_1}A_{\Gamma_2}$ (homotopy relation); no codim-1 chain of the bulk $\Omega_\Gamma$ reproduces codim-1 position data ($\Omega_\Gamma\equiv0$ with $A_\Gamma\ne0$; $\lambda$-degree $n$ vs $n+1$; $H_{N-2}(\Delta,\partial\Delta)=0$); position data $=$ top-degree Schwinger integrals with a fixed vertex: pole jump (vertex on the topological line, proved), equator (vertex on $u=0$, one instance), $S^2$ average $=\int\Omega_{\Gamma+e}$ (3/3). Open: equator rule; face signs; $|V|=5$, $n=2$; $(2,0)$, $\delta=1$.
+
 ## C. Physics
 
 **C1 (Normalized punctured bulk supercharge)** [open] (Paper III)

@@ -1,0 +1,44 @@
+# nl_delta1: (1,1), k = 2, delta = 1
+[vanish] C4_adj    delta=1  [Omega^pos]_{dt^N} = 0 exactly: True
+[vanish] paw_cp    delta=1  [Omega^pos]_{dt^N} = 0 exactly: True
+[vanish] paw_t1t2  delta=1  [Omega^pos]_{dt^N} = 0 exactly: True
+[vanish] path2     delta=2  [Omega^pos]_{dt^N} = 0 exactly: True
+[A] path     j=0  A^(j) = 0   (exact vs exp-sinh rel.err 0.0e+00, 0.0s)
+[A] path     j=1  A^(j) = -sqrt(pi)*l1*u/(2*Rs)   (exact vs exp-sinh rel.err 0.0e+00, 0.0s)
+[A] path     j=2  A^(j) = -sqrt(pi)*l1**2*u*z/(4*Rs)   (exact vs exp-sinh rel.err 0.0e+00, 0.0s)
+[A] path     j=3  A^(j) = -sqrt(pi)*l1**3*u*z**2/(12*Rs)   (exact vs exp-sinh rel.err 0.0e+00, 0.0s)
+[A] path     j=4  A^(j) = -sqrt(pi)*l1**4*u*z**3/(48*Rs)   (exact vs exp-sinh rel.err 0.0e+00, 0.0s)
+[A] C4_opp   j=0  A^(j) = 0   (exact vs exp-sinh rel.err 0.0e+00, 0.0s)
+[A] C4_opp   j=1  A^(j) = 0   (exact vs exp-sinh rel.err 0.0e+00, 0.0s)
+[A] C4_opp   j=2  A^(j) = -pi*l1*l2*u**2/(4*Rs**2)   (exact vs exp-sinh rel.err 3.4e-05, 6.4s)
+[A] C4_opp   j=3  A^(j) = -pi*l1**2*l2*u**2*z/(8*Rs**2) - pi*l1*l2**2*u**2*z/(8*Rs**2)   (exact vs exp-sinh rel.err 3.4e-05, 16.4s)
+[A] paw_t1p  j=0  A^(j) = 0   (exact vs exp-sinh rel.err 0.0e+00, 0.1s)
+[A] paw_t1p  j=1  A^(j) = pi*l1*zb/(8*Rs**2)   (exact vs exp-sinh rel.err 4.4e-05, 21.1s)
+[A] paw_t1p  j=2  A^(j) = pi*l1**2*u**2/(24*Rs**2) + 5*pi*l1**2*z*zb/(48*Rs**2) + pi*l1*l2*u**2/(12*Rs**2) + pi*l1*l2*z*zb/(12*Rs**2)   (exact vs exp-sinh rel.err 5.6e-05, 119.6s)
+[A] paw_t1p  j=3  A^(j) = pi*l1**3*u**2*z/(40*Rs**2) + 11*pi*l1**3*z**2*zb/(240*Rs**2) + 3*pi*l1**2*l2*u**2*z/(40*Rs**2) + 3*pi*l1**2*l2*z**2*zb/(40*Rs**2) + pi*l1*l2**2*u**2*z/(30*Rs**2) + pi*l1*l2**2*z**2*zb/(30*Rs**2)   (exact vs exp-sinh rel.err 1.8e-04, 298.1s)
+[path] A_path = -(sqrt(pi)/2)(u/R)(e^{l1 z}-1)/z : degrees 0..4 agree: True
+[triangle] j=0  A_tri^(j) = (0) dzb + (0) du ;  = tau P A_path^(j) for tau in [1, -1]
+[triangle] j=1  A_tri^(j) = (pi*l1*u**2/(8*Rs**4)) dzb + (-pi*l1*u*zb/(4*Rs**4)) du ;  = tau P A_path^(j) for tau in [-1]
+[triangle] j=2  A_tri^(j) = (pi*l1**2*u**2*z/(16*Rs**4)) dzb + (-pi*l1**2*u*z*zb/(8*Rs**4)) du ;  = tau P A_path^(j) for tau in [-1]
+[triangle] j=3  A_tri^(j) = (pi*l1**3*u**2*z**2/(48*Rs**4)) dzb + (-pi*l1**3*u*z**2*zb/(24*Rs**4)) du ;  = tau P A_path^(j) for tau in [-1]
+[faces] path   : d A = s1 e^{l1 z} A_edge[{a,1}] + s2 A_edge[{1,r}],  A_edge = P ; (s1,s2) solutions: [(1, -1)]
+[faces] path   : closed form d A_path = (e^{l1 z} - 1) P (all orders): True
+[C4_opp] A = kappa A_path(l1) A_path(l2), degrees 0..3: kappa in [-1]
+[faces] C4_opp : d A = s1 e^{l1 z} A_tri(l2)[{a,1}] + s2 A_tri(l2)[{1,r}] + s3 e^{l2 z} A_tri(l1)[{a,2}] + s4 A_tri(l1)[{2,r}] ; solutions (j<=3): [(1, -1, 1, -1)]
+[faces] paw_t1p: d A = s1 A_tri(l1)[{2,r}]  (faces {a,1},{a,2},{1,2}: double edge, P^P = 0; {a,1,2}: K_triangle = 0) ; solutions (j<=3): [(1,)]
+[faces] paw_t1p: closedness d A = 0 (control): False
+[avg] path     <e^{la z} A>_{S^2} = 0 ;  K^pos(triangle) = 2^{-(n+1)} K_htk = 0 ; equal: True ; flipped sign equal: False
+[avg] C4_opp   <e^{la z} A>_{S^2} = -pi*l1*l2/12 ;  K^pos(diamond_33) = 2^{-(n+1)} K_htk = -pi*l1*l2/12 ; equal: True ; flipped sign equal: False
+[avg] paw_t1p  <e^{la z} A>_{S^2} = pi*l1**2/12 + pi*l1*l2/12 + pi*l1*la/12 ;  K^pos(diamond_32) = 2^{-(n+1)} K_htk = pi*l1**2/12 + pi*l1*l2/12 + pi*l1*la/12 ; equal: True ; flipped sign equal: False
+[pole] path     weight-0 (j=1): A(N) = -sqrt(pi)*l1/2, A(S) = sqrt(pi)*l1/2, A(N)-A(S) = -sqrt(pi)*l1 ; K_uline = -l1 ; A(N)-A(S) = sqrt(pi) K_uline: True
+[pole] C4_opp   weight-0 (j=2): A(N) = -pi*l1*l2/4, A(S) = -pi*l1*l2/4, A(N)-A(S) = 0 ; K_uline = 0 ; A(N)-A(S) = sqrt(pi) K_uline: True
+[pole] paw_t1p  weight-0 (j=2): A(N) = pi*l1*(l1 + 2*l2)/24, A(S) = pi*l1*(l1 + 2*l2)/24, A(N)-A(S) = 0 ; K_uline = 0 ; A(N)-A(S) = sqrt(pi) K_uline: True
+[eq] path     n=0  E(u0) = 0 ; E(0) = 0 ; K_zplane(u=0) = 0 ; E(0)/K_zplane = None ; bulk Omega_Gamma = {'0b0': -1}
+[eq] C4_opp   n=1  E(u0) = 0 ; E(0) = 0 ; K_zplane(u=0) = 0 ; E(0)/K_zplane = None ; bulk Omega_Gamma = 0
+[eq] paw_t1p  n=1  E(u0) = -I*pi**2*l1*(u0 - 1)*(u0 + 1)/4 ; E(0) = I*pi**2*l1/4 ; K_zplane(u=0) = -pi*l1/8 ; E(0)/K_zplane = -2*I*pi ; bulk Omega_Gamma = 0
+[control c=1] path A^(1) = -sqrt(pi)*l1*u/Rs ; d A^(1) = face term: False
+[control c=1] paw_t1p A^(1) = pi*l1*zb/(2*Rs**2) ; d A^(1) = face term: False
+[control degree] path     components dt^N ^ dX (e = 1): []
+[control degree] C4_opp   components dt^N ^ dX (e = 1): []
+[control degree] paw_t1p  components dt^N ^ dX (e = 1): []
+wall 472.9s
