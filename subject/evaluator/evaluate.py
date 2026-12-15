@@ -375,28 +375,60 @@ def _graph(edges):
     return Graph(1 + max(max(e) for e in edges), edges)
 
 
-def _word(word, G, H, T):
+def _slot_index(x, e, a):
+    """Integer edge / component index of a word slot (integral rationals accepted, as for the power)."""
+    try:
+        q = Fraction(x)
+    except (TypeError, ValueError, OverflowError):
+        q = None
+    if isinstance(x, bool) or q is None or q.denominator != 1:
+        raise ValueError("word slot (%r,%r): edge and component indices must be integers" % (e, a))
+    return int(q)
+
+
+def _word_slots(word, G, H, T):
+    """Word -> tuple of (edge, index) slots: power-0 entries dropped, integer slots, edge in 0..N-1, index in
+    0..H+T-1 (ValueError)."""
     if word is None:
         return ()
     if isinstance(word, dict):
+        if word and not all(isinstance(k, tuple) for k in word):
+            raise ValueError("bulk word: {(edge, index): power} or a sequence of (edge, index)")
         out = []
         for (e, a), p in word.items():
             if isinstance(p, bool) or Fraction(p) != int(Fraction(p)) or p < 0:
                 raise ValueError("word {(edge, index): power}: power %r of slot (%s,%s) is not a nonnegative "
                                  "integer" % (p, e, a))
-            out += [(int(e), int(a))] * int(p)
+            out += [(_slot_index(e, e, a), _slot_index(a, e, a))] * int(p)
         word = out
-    word = tuple((int(e), int(a)) for e, a in word)
+    word = tuple((_slot_index(e, e, a), _slot_index(a, e, a)) for e, a in word)
     for e, a in word:
         if not 0 <= e < G.ne:
             raise ValueError("word slot (%d,%d): edge outside 0..%d" % (e, a, G.ne - 1))
-        if H <= a < H + T:
+        if not 0 <= a < H + T:
+            raise ValueError("word slot (%d,%d): holomorphic component outside 0..%d" % (e, a, H - 1))
+    return word
+
+
+def _word(word, G, H, T):
+    word = _word_slots(word, G, H, T)
+    for e, a in word:
+        if a >= H:
             raise UnsupportedCase("topological-current insertion (edge %d, real component %d): "
                                   "integrated moments of the real currents are not implemented in htk "
                                   "(sourced_locality gives them only at fixed Schwinger times)" % (e, a - H))
-        if not 0 <= a < H:
-            raise ValueError("word slot (%d,%d): holomorphic component outside 0..%d" % (e, a, H - 1))
     return word
+
+
+def check_bulk_inputs(G, H, T, lam, word=None):
+    """Input validation shared by evaluate, cost_estimate and subject/fast (fast._lam_rows, evaluate_fast).
+
+    lam -> nv-1 rows of Fractions by htk source_vectors (the bulk route's normalization): None iff H = 0; nv-1 rows,
+    nv rows summing to zero, or {vertex: row} (root row checked); rows of length H (ValueError), exact rationals
+    (TypeError for float / bool).  word -> tuple of (edge, holomorphic index) slots (_word: power-0 entries dropped,
+    integer slots, ranges; ValueError; UnsupportedCase for a topological slot)."""
+    w = _word(word, G, H, T)
+    return source_vectors(G, lam, H=H), w
 
 
 def _check_bulk(G, H, T):
@@ -500,7 +532,9 @@ def _caterpillar(G, fixed):
     return spine
 
 
-def _defect(G, H, T, lam, kappa, word, fixed, method):
+def _defect_spec(G, H, T, lam, kappa, word, fixed, method):
+    """Checks of the defect routes (shared by evaluate and cost_estimate): ("gauge-box", spine, (hol, bar, p, q)) or
+    ("ordered-fan", spine, (r, t, outputs))."""
     if method not in ("auto", "exact"):
         raise UnsupportedCase("fixed vertices: only the exact defect routes exist (method=%r)" % method)
     if T != 0 or H != 3:
@@ -526,6 +560,22 @@ def _defect(G, H, T, lam, kappa, word, fixed, method):
             raise UnsupportedCase("gauge-box numerator on a %d-loop caterpillar: chain.gauge_box is one-loop" % m)
         hol, bar = tuple(int(x) for x in word["hol"]), tuple(int(x) for x in word["bar"])
         p, q = (int(x) for x in word.get("tangent", (1, 0)))
+        return "gauge-box", spine, (hol, bar, p, q)
+    if {"r", "t", "outputs"} <= set(word):
+        r, t = tuple(int(x) for x in word["r"]), tuple(int(x) for x in word["t"])
+        outputs = tuple(tuple(int(x) for x in k) for k in word["outputs"])
+        if len(outputs) != m + 1:
+            raise ValueError("ordered fan: %d outputs for %d defect attachments" % (len(outputs), m + 1))
+        return "ordered-fan", spine, (r, t, outputs)
+    raise UnsupportedCase("fixed vertices: word keys %s name no implemented defect observable "
+                          "(gauge box: hol, bar[, tangent]; ordered fan: r, t, outputs)" % sorted(word))
+
+
+def _defect(G, H, T, lam, kappa, word, fixed, method):
+    kind, spine, data = _defect_spec(G, H, T, lam, kappa, word, fixed, method)
+    m = len(spine) - 1
+    if kind == "gauge-box":
+        hol, bar, p, q = data
         coeffs = _chain_module().gauge_box(hol, bar, p, q)
         value = {"w^%d*z^%d" % (p + q - j, j): Fraction(c) for j, c in enumerate(coeffs) if c}
         return Result(method="defect-gauge-box", kind="exact", route="chain.gauge_box", H=H, T=T, n=1,
@@ -533,21 +583,15 @@ def _defect(G, H, T, lam, kappa, word, fixed, method):
                       normalization="pi^2 (w-z) M / dbar(z0), Fernandez arXiv:2302.14292 (C.2): "
                                     "fixed[0] at (w,0,0), fixed[1] at (z,0,0)",
                       evidence={"hol": hol, "bar": bar, "tangent": (p, q), "spine": spine})
-    if {"r", "t", "outputs"} <= set(word):
-        r, t = tuple(int(x) for x in word["r"]), tuple(int(x) for x in word["t"])
-        outputs = tuple(tuple(int(x) for x in k) for k in word["outputs"])
-        if len(outputs) != m + 1:
-            raise ValueError("ordered fan: %d outputs for %d defect attachments" % (len(outputs), m + 1))
-        scaled = Fraction(_fan_module().ordered(r, t, outputs))
-        value = {"pi^%d" % (-2 * m): scaled / 16 ** m} if scaled else {}
-        return Result(method="defect-ordered-fan", kind="exact", route="higher_f.interval.ordered", H=H, T=T,
-                      n=m, N=G.ne, value=value,
-                      normalization="f^{(m)}_{(r,t)}(k_1..k_{m+1}) of Fernandez-Paquette arXiv:2412.17168; "
-                                    "fixed[i] = attachment of output k_{i+1}, fixed[0] at the P end",
-                      evidence={"r": r, "t": t, "outputs": outputs, "spine": spine,
-                                "scaled_(16pi^2)^m_f": scaled})
-    raise UnsupportedCase("fixed vertices: word keys %s name no implemented defect observable "
-                          "(gauge box: hol, bar[, tangent]; ordered fan: r, t, outputs)" % sorted(word))
+    r, t, outputs = data
+    scaled = Fraction(_fan_module().ordered(r, t, outputs))
+    value = {"pi^%d" % (-2 * m): scaled / 16 ** m} if scaled else {}
+    return Result(method="defect-ordered-fan", kind="exact", route="higher_f.interval.ordered", H=H, T=T,
+                  n=m, N=G.ne, value=value,
+                  normalization="f^{(m)}_{(r,t)}(k_1..k_{m+1}) of Fernandez-Paquette arXiv:2412.17168; "
+                                "fixed[i] = attachment of output k_{i+1}, fixed[0] at the P end",
+                  evidence={"r": r, "t": t, "outputs": outputs, "spine": spine,
+                            "scaled_(16pi^2)^m_f": scaled})
 
 
 # ---------------------------------------------------------------------------- subject/foundations modules
@@ -804,20 +848,20 @@ def _form_sympy(value, w, labels):
     return total
 
 
-def _boundary(G, H, T, lam, kappa, word, fixed, method, cutoffs, boundary):
-    """Theorem 4.7 at fixed t: 2^-k sum_{sigma in Sigma} w_eta(sigma) ... (BOUNDARY.md section 3)."""
+def _boundary_spec(G, H, T, lam, kappa, word, fixed, method, cutoffs, boundary):
+    """Checks of the boundary route (shared by evaluate and cost_estimate) -> (t, directions)."""
     if method not in ("auto", "exact"):
         raise ValueError("boundary: method 'auto' or 'exact' (one route: Theorem 4.7), not %r" % method)
     if cutoffs is not None or fixed is not None:
         raise ValueError("boundary: cutoffs and fixed are not used (fixed vertices: boundary['vertices'] or "
                          "the direction specs)")
-    if word:
+    if _word_slots(word, G, H, T):
         raise UnsupportedCase("boundary with a current word: Theorem 4.7 has vertex sources only "
                               "(vertex numerators: kappa-derivatives of the projected sources, BOUNDARY.md "
                               "section 3; not implemented)")
     cb = _boundary_module()
     t, dirs = boundary_directions(G, H, T, lam, kappa, boundary)
-    nv, N = G.nv, G.ne
+    nv = G.nv
     for a, d in enumerate(dirs):
         if d["eta"] is None:
             continue
@@ -826,6 +870,14 @@ def _boundary(G, H, T, lam, kappa, word, fixed, method, cutoffs, boundary):
                 raise UnsupportedCase("boundary direction %d, vertex %d: chi = +1 and kappa = 0; the projected "
                                       "source c = (1 - chi)/2 = 0, the plain half-line integral has erf terms "
                                       "(BOUNDARY.md section 7.1, not covered)" % (a, v))
+    return t, dirs
+
+
+def _boundary(G, H, T, lam, kappa, word, fixed, method, cutoffs, boundary):
+    """Theorem 4.7 at fixed t: 2^-k sum_{sigma in Sigma} w_eta(sigma) ... (BOUNDARY.md section 3)."""
+    t, dirs = _boundary_spec(G, H, T, lam, kappa, word, fixed, method, cutoffs, boundary)
+    cb = _boundary_module()
+    nv, N = G.nv, G.ne
     total, per, nonunimodular = cb.formula_total(nv, list(G.edges), t, dirs)
     bits = cb.assign_bits(nv, N, dirs)
     labels = _form_labels(N, dirs, bits)
@@ -921,6 +973,42 @@ def _exact_bulk(G, lam, H, T, w, method, common, budget, escalate, rss_limit, wa
     return r
 
 
+# ---------------------------------------------------------------------------- shared checks (evaluate, cost_estimate)
+
+def _common_args(method, H, T, rss_limit, wall_limit, polynomial_budget):
+    if method not in METHODS:
+        raise ValueError("method must be one of %s" % (METHODS,))
+    H, T = int(H), int(T)
+    if H < 0 or T < 0:
+        raise ValueError("H, T must be nonnegative")
+    for name, limit in (("rss_limit", rss_limit), ("wall_limit", wall_limit)):
+        if limit is not None and not limit > 0:
+            raise ValueError("%s must be positive or None" % name)
+    _budget(polynomial_budget)
+    return H, T, int(polynomial_budget)
+
+
+def _bulk_checks(G, H, T, lam, kappa, word, method, cutoffs):
+    """Bulk inputs (fixed = boundary = None): word and sources (check_bulk_inputs), kappa, cutoffs -> word slots."""
+    w = check_bulk_inputs(G, H, T, lam, word)[1]
+    if kappa is not None and T == 0:
+        raise ValueError("topological momenta kappa require T >= 1")
+    if kappa is not None:
+        source_vectors(G, kappa, H=T)
+    if cutoffs is not None and method not in ("auto", "boundary"):
+        raise ValueError("cutoffs select the heat-boundary route (method 'auto' or 'boundary'), "
+                         "not method=%r" % method)
+    if cutoffs is not None or method == "boundary":
+        if cutoffs is None:
+            raise ValueError("method='boundary' requires cutoffs=(epsilon, L or None)")
+        if T == 0:
+            raise ValueError("heat-boundary cutoffs require T >= 1")
+        if G.loops == 0:
+            raise UnsupportedCase("heat boundary of a zero-loop graph (single edge): not implemented "
+                                  "in bulk_fourier_boundary")
+    return w
+
+
 # ---------------------------------------------------------------------------- entry point
 
 def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto", *,
@@ -945,39 +1033,14 @@ def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
     Zero-loop graph: K = chi^D prod y, chi = sgn det B^T (README section 2).
     (D-1)Gamma not (D,D+1)-tight, D >= 2, kappa = 0: exact 0, route SPARSITY_ROUTE (Cor. 9.5), every method.
     """
-    if method not in METHODS:
-        raise ValueError("method must be one of %s" % (METHODS,))
-    H, T = int(H), int(T)
-    if H < 0 or T < 0:
-        raise ValueError("H, T must be nonnegative")
-    for name, limit in (("rss_limit", rss_limit), ("wall_limit", wall_limit)):
-        if limit is not None and not limit > 0:
-            raise ValueError("%s must be positive or None" % name)
-    _budget(polynomial_budget)
-    budget = int(polynomial_budget)
+    H, T, budget = _common_args(method, H, T, rss_limit, wall_limit, polynomial_budget)
     G = _graph(edges)
     if boundary is not None:
         return _boundary(G, H, T, lam, kappa, word, fixed, method, cutoffs, boundary)
     if fixed is not None:
         return _defect(G, H, T, lam, kappa, word, fixed, method)
-    if isinstance(word, dict) and word and not all(isinstance(k, tuple) for k in word):
-        raise ValueError("bulk word: {(edge, index): power} or a sequence of (edge, index)")
-    w = _word(word, G, H, T)
-    if kappa is not None and T == 0:
-        raise ValueError("topological momenta kappa require T >= 1")
-    if kappa is not None:
-        source_vectors(G, kappa, H=T)
-    if cutoffs is not None and method not in ("auto", "boundary"):
-        raise ValueError("cutoffs select the heat-boundary route (method 'auto' or 'boundary'), "
-                         "not method=%r" % method)
+    w = _bulk_checks(G, H, T, lam, kappa, word, method, cutoffs)
     if cutoffs is not None or method == "boundary":
-        if cutoffs is None:
-            raise ValueError("method='boundary' requires cutoffs=(epsilon, L or None)")
-        if T == 0:
-            raise ValueError("heat-boundary cutoffs require T >= 1")
-        if G.loops == 0:
-            raise UnsupportedCase("heat boundary of a zero-loop graph (single edge): not implemented "
-                                  "in bulk_fourier_boundary")
         _check_bulk(G, H, T)
         obj = evaluate_bulk(G, lam, H=H, T=T, word=w, momenta=kappa if kappa is not None else
                             [[0] * T for _ in range(G.nv - 1)], boundary_cutoffs=tuple(cutoffs),
@@ -1218,13 +1281,13 @@ def cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
     level: refinement level (series order) at which the series cells are evaluated; width: Fourier cutoffs.
     Nothing is integrated: graph recognition (pebble game, series-parallel reduction plan) only.
     """
-    H, T = int(H), int(T)
+    H, T, budget = _common_args(method, H, T, rss_limit, wall_limit, polynomial_budget)
     G = _graph(edges)
     n, N, D = G.loops, G.ne, H + T
     out = {"route": None, "kind": None, "statement": None, "bound": None, "measured": None, "guard": None,
            "fallback": None, "n": n, "N": N, "D": D}
     if boundary is not None:
-        t, dirs = boundary_directions(G, H, T, lam, kappa, boundary)
+        t, dirs = _boundary_spec(G, H, T, lam, kappa, word, fixed, method, cutoffs, boundary)
         out.update(route="half-space-images", kind="form",
                    statement="Theorem 4.7: 2^N sign patterns per boundary direction, 1 per other direction; per "
                              "pattern one exact elimination of |V^a_b| vertices (A^sigma, rational) and the Wick "
@@ -1234,16 +1297,14 @@ def cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
                           "m": [N - sum(1 for v in range(G.nv) if v not in d["fixed"]) for d in dirs]})
         return out
     if fixed is not None:
-        m = len(list(fixed)) - 1
-        label = "defect-gauge-box" if isinstance(word, dict) and {"hol", "bar"} <= set(word) else "defect-ordered-fan"
+        kind, spine, _ = _defect_spec(G, H, T, lam, kappa, word, fixed, method)
+        m = len(spine) - 1
+        label = "defect-" + kind
         out.update(route=label, kind="exact", measured=_measured_bench(label, m, 0),
                    statement="closed forms: gauge box (one loop, chain.gauge_box), ordered fan (iterated integral, "
                              "higher_f.interval.ordered); measured")
         return out
-    w = _word(word, G, H, T)
-    if n == 0:
-        out.update(route="single-edge", kind="exact", statement="chi^D prod y: O(|word|)", bound={"operations": 1})
-        return out
+    w = _bulk_checks(G, H, T, lam, kappa, word, method, cutoffs)
     if cutoffs is not None or method == "boundary":
         from htk.bulk_fourier_boundary import ExactFourierBoundary
         _check_bulk(G, H, T)
@@ -1255,7 +1316,7 @@ def cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
                              "polynomial first (BulkPolynomial budget)")
         return out
     _check_tight(G, H, T)
-    if D >= 2 and _zero_rows(kappa) and not sparsity_tight(G, D):
+    if _sparsity_zero(G, H, T, kappa) is not None:
         k = (D - 1) * N
         out.update(route="sparsity-zero", kind="exact",
                    statement="(D,D+1) pebble game on (D-1)Gamma: (D-1)N insertions, each <= D+2 depth-first "
@@ -1263,10 +1324,17 @@ def cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
                    bound={"pebble_insertions": k, "pebble_steps": k * (D + 2) * (G.nv + k)})
         return out
     _check_bulk(G, H, T)
+    if n == 0:
+        out.update(route="single-edge", kind="exact", statement="chi^D prod y: O(|word|)", bound={"operations": 1})
+        return out
     from htk.series import series_chains
     chains = len(series_chains(G))
     admissibility = {"pebble_insertions": (D - 1) * N, "chain_subsets": 2 ** chains - 1}
     if method == "oracle":
+        if T > 1:
+            raise UnsupportedCase("oracle with T=%d: the oracle density exists for T in {0,1}" % T)
+        if not _zero_rows(kappa):
+            raise UnsupportedCase("oracle at nonzero kappa (use the local value, method='auto')")
         out.update(route="oracle-lattice", kind="numeric", measured=_measured_bench("oracle-lattice", n, T),
                    statement="trapezoidal lattice rule in N-1 = %d log coordinates, 2 runs of <= maxpts points "
                              "(htk.oracle.kernel_lattice), guarded" % (N - 1),
@@ -1281,7 +1349,7 @@ def cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
         label, kind, statement, bound = _series_cost(G, H, T, lam, w, width, level)
         out.update(route=label, kind=kind, statement=statement, bound=bound)
         return out
-    stages = _stages(int(polynomial_budget), escalate)
+    stages = _stages(budget, escalate)
     sp = method != "periods" and _is_sp(G, D)
     attempts = len(stages) + (1 if sp and method in ("auto", "exact") else 0)
     guard = {"attempts": attempts if method != "series-parallel" else 1, "rss_limit": rss_limit,

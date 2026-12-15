@@ -39,7 +39,7 @@ c = cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
 | `H, T` | holomorphic, topological dimension |
 | `lam` | $\lambda_v\in\mathbb Q^H$: $nv-1$ non-root rows, or $nv$ rows with $\sum_v\lambda_v=0$, or `{v: row}`; `None` iff $H=0$ |
 | `kappa` | $\kappa_v\in\mathbb Q^T$, same formats, $\sum_v\kappa_v=0$; requires $T\ge1$ |
-| `word` | bulk: $((e_1,i_1),(e_2,i_2),\dots)$ or `{(e,i): p}`, $0\le i<H$, $p\in\mathbb Z_{\ge0}$; defect: dict (§4) |
+| `word` | bulk: $((e_1,i_1),(e_2,i_2),\dots)$ or `{(e,i): p}`, $e,i\in\mathbb Z$ (integral rationals accepted, as $p$), $0\le i<H$, $p\in\mathbb Z_{\ge0}$, $p=0$ entries dropped (every route); defect: dict (§4) |
 | `fixed` | `None` (bulk) or ordered list of fixed vertices (§4) |
 | `method` | `auto`, `exact`, `series-parallel`, `periods`, `series`, `boundary`, `oracle` (§3) |
 | `cutoffs` | $(\varepsilon,L)$ or $(\varepsilon,$`None`$)$: heat boundary $\min_et_e=\varepsilon$, $t\le L$; `method` $\in\{$`auto`, `boundary`$\}$ |
@@ -67,7 +67,7 @@ c = cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
 | `evidence` | htk evidence (route data, fallback reason, enclosure cells) |
 | `as_sympy()`, `float()`, `enclose(width)`, `physical(c)` | $K$ in sympy; float; certified enclosure; $F_\Gamma$ |
 
-Exceptions: `ValueError` (input outside the definition of $K_\Gamma$), `UnsupportedCase(NotImplementedError)` (case outside every htk route, message names it).
+Exceptions: `ValueError` (input outside the definition of $K_\Gamma$), `UnsupportedCase(NotImplementedError)` (case outside every htk route, message names it). Bulk inputs (`lam`, `word`) are validated by `check_bulk_inputs(G, H, T, lam, word)` (htk `source_vectors`, word slots) before any route, `sparsity-zero` included; shared with `cost_estimate` and `subject/fast`.
 
 ## 2. Conventions
 
@@ -211,7 +211,7 @@ $$
 
 Not in the API: $K_\Gamma(\lambda;z)$ at $z\ne0$ beyond Taylor coefficients (`word`); non-tight graphs ($N-1\ne n(H+T)$, `ValueError`); Schwinger integration of `boundary` graphs (BOUNDARY.md §7.6).
 
-`ValueError` also for: word power $\notin\mathbb Z_{\ge0}$; `cutoffs` with `method` $\notin\{$`auto`, `boundary`$\}$; `polynomial_budget` not a positive integer; `rss_limit`, `wall_limit` $\le0$; self-loops; isolated vertex labels; `boundary` with `cutoffs`, `fixed`, `method` $\notin\{$`auto`, `exact`$\}$, short form at $T=0$, `t` not $N$ positive rationals, $\eta\notin\{\pm1\}$, `eta` in a holomorphic direction, full form with `lam`/`kappa` or direction kinds $\ne(H,T)$ (`TypeError`: float/bool data).
+`ValueError` also for: word power $\notin\mathbb Z_{\ge0}$; word slot index not an integer; `cutoffs` with `method` $\notin\{$`auto`, `boundary`$\}$; `polynomial_budget` not a positive integer; `rss_limit`, `wall_limit` $\le0$; self-loops; isolated vertex labels; `boundary` with `cutoffs`, `fixed`, `method` $\notin\{$`auto`, `exact`$\}$, short form at $T=0$, `t` not $N$ positive rationals, $\eta\notin\{\pm1\}$, `eta` in a holomorphic direction, full form with `lam`/`kappa` or direction kinds $\ne(H,T)$ (`TypeError`: float/bool data).
 
 `auto` with default arguments on values.json entries without an exact value before the review (`tests.atlas_case` sources; [review_scan.log](review_scan.log); pre-review results: [tests.log](tests.log), [bench.log](bench.log)):
 
@@ -317,7 +317,7 @@ Review scan (this evaluator, `review_scan.py`, default arguments): every `values
 
 ### 6.1 Stated cost per route (`cost_estimate`)
 
-`cost_estimate(edges, H, T, ...)` (arguments of `evaluate`; `level`: series order $\ell$) $\to$ `{route, kind, statement, bound, measured, guard, fallback, n, N, D}` before evaluation; graph recognition only (pebble game, `sp_reduce` plan, `ExactFourierBoundary` segments), nothing integrated. `measured`: same class in [review_scan.jsonl](review_scan.jsonl) ($D,n,T$), else [bench.json](bench.json) (method, $n$, $T$). `guard`: `attempts`, `rss_limit`, `wall_limit`, `wall_bound_s` $=$ attempts $\times$ `wall_limit`.
+`cost_estimate(edges, H, T, ...)` (arguments of `evaluate`; `level`: series order $\ell$) $\to$ `{route, kind, statement, bound, measured, guard, fallback, n, N, D}` before evaluation; graph recognition only (pebble game, `sp_reduce` plan, `ExactFourierBoundary` segments), nothing integrated. `measured`: same class in [review_scan.jsonl](review_scan.jsonl) ($D,n,T$), else [bench.json](bench.json) (method, $n$, $T$). `guard`: `attempts`, `rss_limit`, `wall_limit`, `wall_bound_s` $=$ attempts $\times$ `wall_limit`. Inputs `evaluate` rejects: same exception class (same checks, same order: arguments, `boundary`, `fixed`, bulk inputs, tightness, `sparsity-zero`, admissibility, then the route).
 
 | route | stated cost, every $n$ | `bound` | c1 test |
 |---|---|---|---|
@@ -335,11 +335,11 @@ Review scan (this evaluator, `review_scan.py`, default arguments): every `values
 
 ### 6.2 Fast exact route (`subject/fast`)
 
-`fast.evaluate_fast(edges, H, T, lam)` ([FAST.md](../fast/FAST.md)): word $=\emptyset$, $n\ge1$; same exact values on the 1039 computed entries $n\le4$ (replayed 1039/1039, $\Sigma$ 573 s against 3789 s, $6.6\times$; $(T,n,H)=(1,4,2)$ K4 with $k=2$: $186$–$295\times$ per entry); $n=5$: 99/99 stored values.
+`fast.evaluate_fast(edges, H, T, lam)` ([FAST.md](../fast/FAST.md)): word $=\emptyset$ (power-0 entries only), $n\ge1$; inputs by `check_bulk_inputs` (same exceptions as `evaluate`); $T=1$ non-SP with $n\notin\{2,4\}$: `NotImplementedError`; determinant over budget: `fast.DeterminantBudget` (FAST.md 1.3); same exact values on the 1039 computed entries $n\le4$ (replayed 1039/1039, $\Sigma$ 573 s against 3789 s, $6.6\times$; after the REVIEW2.md fixes 1039/1039, $\Sigma$ 201 s, $18.8\times$; $(T,n,H)=(1,4,2)$ K4 with $k=2$: $186$–$295\times$ per entry); $n=5$: 99/99 stored values.
 
 ## 7. Tests
 
-`tests.py` (seed 20261214); `tests.log` (pre-review evaluator): 152 tests, 152 PASS, 0 FAIL, 826.8 s wall, peak RSS 938 MB (load average 70–170 on 14 cores during the run). `tests_review.log` (this evaluator, 3 guarded jobs `--rss 2000 --wall 1200`): 234 tests, 234 PASS, 0 FAIL (closed, atlas, $T=1$: 92, 188 s, 749 MB; $\kappa$, $T\ge2$, defects, series, errors: 60, 353 s, 1315 MB; review: 82, 174 s, 1032 MB). `tests_c1.log` (this evaluator with §3 `sparsity-zero`, §4b, §6.1; 3 concurrent guarded jobs `--rss 2000 --wall 1200`): 341 tests, 341 PASS, 0 FAIL (closed, atlas, $T=1$: 92, 117 s, 808 MB; $\kappa$, $T\ge2$, defects, series, errors: 60, 254 s, 1271 MB; review, c1: 189, 165 s, 976 MB). Changed expectations (inputs kept): errors banana$_3$ $(2,0)$ and review rejections dbl at $(3,0)$, $(2,1)$, $(1,2)$: `UnsupportedCase` → exact $0$ by `sparsity-zero`; at $(2,1)$, $(1,2)$ also $\kappa\ne0$ → `UnsupportedCase` (unchanged).
+`tests.py` (seed 20261214); `tests.log` (pre-review evaluator): 152 tests, 152 PASS, 0 FAIL, 826.8 s wall, peak RSS 938 MB (load average 70–170 on 14 cores during the run). `tests_review.log` (this evaluator, 3 guarded jobs `--rss 2000 --wall 1200`): 234 tests, 234 PASS, 0 FAIL (closed, atlas, $T=1$: 92, 188 s, 749 MB; $\kappa$, $T\ge2$, defects, series, errors: 60, 353 s, 1315 MB; review: 82, 174 s, 1032 MB). `tests_c1.log` (this evaluator with §3 `sparsity-zero`, §4b, §6.1; 3 concurrent guarded jobs `--rss 2000 --wall 1200`): 341 tests, 341 PASS, 0 FAIL (closed, atlas, $T=1$: 92, 117 s, 808 MB; $\kappa$, $T\ge2$, defects, series, errors: 60, 254 s, 1271 MB; review, c1: 189, 165 s, 976 MB). `tests_review2.log` (after the [REVIEW2.md](REVIEW2.md) §5 fixes; 5 sequential guarded jobs `--rss 2000 --wall 1200`): 371 tests, 371 PASS, 0 FAIL (closed, atlas, $T=1$: 92, 115 s, 1357 MB; $\kappa$, $T\ge2$, defects, series, errors: 60, 248 s, 1399 MB; review, c1: 189, 136 s, 1159 MB; cost: 15, 33 s, 869 MB; review2: 15, 62 s, 772 MB). Changed expectations (inputs kept): errors banana$_3$ $(2,0)$ and review rejections dbl at $(3,0)$, $(2,1)$, $(1,2)$: `UnsupportedCase` → exact $0$ by `sparsity-zero`; at $(2,1)$, $(1,2)$ also $\kappa\ne0$ → `UnsupportedCase` (unchanged).
 
 | group | tests | content |
 |---|---|---|
@@ -363,3 +363,5 @@ Review scan (this evaluator, `review_scan.py`, default arguments): every `values
 | c1: sparsity | 15 | $(D,n)\in\{2,3,4\}\times\{1,..,4\}$: 3 random non-admissible graphs each (spanning tree $+$ extra edges, $N=Dn+1$): brute-force $(D,D+1)$-sparsity false, `_check_admissible` rejects, $T=0..\min(D,2)$, methods cycled, words $\le2$: exact $0$; `brute.density` $=0$ at 2 rational $t$ ($T=0$, $N\le13$; $T=1$, $N\le11$; 120 densities); 225 random graphs: pebble $=$ brute force $=$ `_check_admissible`; 5 admissible atlas graphs: route unchanged, density $\ne0$; $\kappa\ne0$, `cutoffs`: rejected |
 | c1: boundary | 68 | 48 random graphs (check_boundary chk2 replay, seed 20261214): `evaluate` $=$ route 1 (half-line, residue $0$) $=$ route 2 (unfolded), keys/terms $=$ check_boundary_cases.log; 52 zero draws; bubble $\eta/2$ (3 $t$, short and full form), $\kappa\ne0$ closed form; wrong $\eta$: $\ne$ route 1 in 46/48, 2 refused ($\chi=+1$), bubble $-\frac12$; edge reversal with $\eta_e\to-\eta_e$: $(-1)^D$ 48/48; short form $=$ route 1 $=$ route 2 (3); 13 errors |
 | c1: cost | 24 | SP (6): route, $N-1$ coordinates, monomials of $P/t_0$ $\le\binom{nq'-1}{N-1}$, degree $nq'-N$; cube cells 255, 16383; Fourier cells 1083, 8748; boundary cells 512, 1152 ($=$ measured); exact non-SP (3) within guard and measured class; 6 route predictions; boundary (3): `sign_patterns`, form degree $\sum_am_a$ |
+| review2: findings 1–8 | 10 | REVIEW2.md §1 reproducers: banana $(0,1)^7$ $(0,1)$: fast default $=$ `sp` $=$ `evaluate` $=\pi^3$; non-SP $T=1$, $n=6$: `NotImplementedError`; invalid `lam` on a non-admissible graph: rejection class of $C_3$; non-integer word slots: `ValueError`; `{(0,0): 0}`: empty word (boundary, fast); fast validation $=$ `evaluate` (5 inputs); `cost_estimate` vs `evaluate`: 13 rejected inputs (same class), 2 routes; $T=1$ degenerate sources (5): $0$; prism $(1,1)$, $|a_v|\sim10^{40}$: fast $=$ `evaluate` $=$ symbolic; `_ratrec`, 1250-bit modulus |
+| review2: finding 9 | 5 | D3n4-67 $(3,0)$, 6 labellings: $<5$ s, $<600$ MB, $=\varepsilon\,K$; C0329 $(2,1)$, 4 labellings: $<30$ s, $<800$ MB, $=$ stored; $P/\mathrm{den}$ equal over 6 bases (3 graphs); Laplace $\leftrightarrow$ Bareiss fallback, `DeterminantBudget` (both routes, block product); D2n6-335 $(2,0)$: `DeterminantBudget` at 0.3 s |

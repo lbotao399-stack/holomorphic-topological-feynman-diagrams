@@ -63,3 +63,54 @@ g sweep.py D J > sweep_DJ.log 2>&1;  g sweep.py E F G > sweep_EFG.log 2>&1;  g s
 g sweep.py I > sweep_I.log 2>&1;  g sweep.py K > sweep_K.log 2>&1;  g probe5.py > probe5.log 2>&1
 cat sweep_A.log sweep_B.log sweep_C.log sweep_DJ.log sweep_EFG.log sweep_H.log sweep_I.log sweep_K.log > sweep.log
 ```
+
+## 5. Fixes (2026-12-14)
+
+Files: evaluate.py (md5 `b6bc237049cf0bd243c42706e55cf946`; before `55d7c452…`), ../fast/fast.py (`76dd7f70d40bad8539de99da754f2c1b`; before `685a22ae…`), ../fast/t1mod.py (`14b24be08a9f129e7b5f325feda22997`; before `88411a7a…`), tests.py (group `review2`, 15 tests). Logs: [tests_review2.log](tests_review2.log), review2/bugNN_after.log, [review2/bug09_table_after.log](review2/bug09_table_after.log), review2/sweep_*_after.log, [../fast/bench_fast_review2.log](../fast/bench_fast_review2.log), [../fast/bench_n5_review2.log](../fast/bench_n5_review2.log).
+
+| # | change | file:line | test (`tests.py --groups review2`) | after |
+|---|---|---|---|---|
+| 1 | SP periods-first catches `(ArithmeticError, NotImplementedError, DeterminantBudget)` → `sp`; `t1mod` $n\notin\{2,4\}$: `NotImplementedError`; non-SP $T=1$, $n\notin$ `T1_LOOPS` $=(2,4)$: `NotImplementedError` | fast.py:47, 888–893, 901–902; t1mod.py:200 | `#1 fast SP graph T=1 n=6`; `#1 fast non-SP T=1 n=6` | bug01_after: $\pi^3$ $=$ `sp` $=$ evaluate |
+| 2 | `check_bulk_inputs` (htk `source_vectors`, word) in `_bulk_checks`, before `_check_tight`, `_sparsity_zero` | evaluate.py:423–432, 991–1011, 1042–1050 | `#2 invalid sources on a non-admissible graph` | bug02_after: class $=$ $C_3$ control (4) |
+| 3 | `_slot_index`: index integral (`Fraction(x).denominator == 1`, not `bool`), else `ValueError` | evaluate.py:378–386, 389–410 | `#3 non-integer word slots` | bug03_after: `ValueError` (3) |
+| 4 | boundary route tests `_word_slots(word)` (power-0 entries dropped); fast: word through `check_bulk_inputs` | evaluate.py:858; fast.py:870–872 | `#4 word {(0,0): 0}` | bug04_after: value $=$ value without word |
+| 5 | `fast._lam_rows` $=$ `check_bulk_inputs(G, H, 0, lam)[0]` | fast.py:851–853 | `#5 fast source validation` | bug05_after: class $=$ evaluate (3); $1/10$: $-13/10$ |
+| 6 | `cost_estimate`: `_common_args`, `_boundary_spec`, `_defect_spec`, `_bulk_checks`, `_check_tight`, `_sparsity_zero`, `_check_bulk` before the $n=0$ route; oracle at $T\ge2$, $\kappa\ne0$: `UnsupportedCase` | evaluate.py:535, 851, 978–1011, 1284–1345 | `#6 cost_estimate vs evaluate` (13 rejected, 2 routes) | bug06_after: `ValueError` $=$ evaluate (5) |
+| 7 | t1mod `ArithmeticError` → polarization 1.5 (`LAST["t1mod_error"]`); re-raised in SP periods-first (→ `sp`) | fast.py:903–914 | `#7 T=1 non-SP degenerate sources` | bug07_after: `{}` $=$ evaluate (7) |
+| 8 | `_ratrec` bound `isqrt(M // 2)`; beyond 60 primes `ArithmeticError` → 1.5 (fix 7) | t1mod.py:20, 443; fast.py:908 | `#8 T=1 large rational sources`; `#8 t1mod._ratrec exact Wang bound` | bug08_after: fast $=$ evaluate $=$ symbolic, 29 s |
+| 9 | basis $(\text{tree},\text{cycle order})$ of $\mathfrak L$: est $=$ COST.md 1(iv) on the support pattern ($\sum_{\rm blocks}\sum_jw_j\,|\mathrm{supp\,row}_{j+1}|\,\mathfrak M_j$; Bareiss bound if $w_j>3000$); default basis if est $\le10^6$, else argmin over default $+24$ random (Kruskal tree, cycle order, row 0 negated if ${\rm sgn}=-1$); $P/{\rm den}$ basis-independent. Budgets: Laplace $>1.6\cdot10^7$ terms in two layers, Bareiss RSS $>1500$ MB after $\ge300$ MB growth → other route; both, or block product $\min(\prod\#,\mathfrak M_j)>1.6\cdot10^7$ → `DeterminantBudget`. U-division, polarization: exact `/` (FLINT `DomainError`) | fast.py:144–160, 166–191, 222–261, 279–311, 394–509, 530–571, 583–587, 618–623 | `#9 D3n4-67 (3,0)` (6 labellings); `#9 C0329` (4); `#9 linear minor P/den independent of the cycle basis`; `#9 determinant budget`; `#9 D2n6-335 (2,0) n=6` | table below |
+
+Choices where README/FAST.md and the reviewer differ: (3) integral rationals (`Fraction(1)`, `1.0`) accepted as indices, as for powers (README §1); (2), (5) float data → `TypeError` (README §5; sweep E expectation `ValueError` widened to `(ValueError, TypeError)` = its $C_3$ control); (1) $T=1$, $n\ge6$ non-SP: `NotImplementedError` (FAST.md §5 "not implemented"); (6) `cost_estimate` validates `lam` (README §6.1: arguments of `evaluate`).
+
+Finding 9, each case one guarded process (1800 MB, 150 s), [bug09_after.py](review2/bug09_after.py) → [bug09_table_after.log](review2/bug09_table_after.log); est: default basis (= basis before the fix) / chosen; value $=\varepsilon\,\times$ reference (C0329: values_computed.json; D3n4-67: bug09.log $=$ evaluate, sweep_H.log):
+
+| case | labelling | before (bug09.log) | est default / chosen | time | peak RSS | value |
+|---|---|---|---|---|---|---|
+| C0329 $(2,1)$ | atlas | 11.1 s, 302 MB | $4.3\cdot10^7$ / $4.9\cdot10^5$ | 4.0 s | 326 MB | equal |
+| | seed 1 | — | $8.5\cdot10^9$ / $6.7\cdot10^6$ | 5.2 s | 313 MB | equal |
+| | seed 2 | 4.8 s, 305 MB | $1.7\cdot10^8$ / $3.7\cdot10^6$ | 4.5 s | 325 MB | equal |
+| | seed 3 | — | $9.6\cdot10^{13}$ / $8.0\cdot10^6$ | 4.7 s | 329 MB | equal |
+| | seed 4 | — | $3.2\cdot10^{10}$ / $4.2\cdot10^6$ | 4.7 s | 299 MB | equal |
+| | seed 5 | killed, 150 s | $2.8\cdot10^9$ / $3.6\cdot10^6$ | 4.4 s | 328 MB | equal |
+| | seed 6 | — | $8.0\cdot10^8$ / $6.9\cdot10^6$ | 4.8 s | 323 MB | equal |
+| | seed 7 | — | $1.4\cdot10^9$ / $4.3\cdot10^6$ | 4.8 s | 340 MB | equal |
+| D3n4-67 $(3,0)$ | graphs.json | 149.9 s, 1488 MB | $1.4\cdot10^{13}$ / $8.6\cdot10^4$ | 0.3 s | 173 MB | equal |
+| | reviewer's (R) | 0.9 s, 263 MB | $2.6\cdot10^7$ / $8.6\cdot10^4$ | 0.3 s | 171 MB | equal |
+| | seeds 1–7 | — | $1.1\cdot10^7$–$1.4\cdot10^{13}$ / $8.2\cdot10^4$–$1.5\cdot10^7$ | 0.3–0.4 s | 171–175 MB | equal (7) |
+
+Seeds: random vertex permutation, reversal set, edge permutation (`random.Random(seed)`); bug09.py seeds 2, 5 are C0329 seeds of bug09_case.py (vertex and edge permutation only): 4.5 s / 304 MB, 4.3 s / 329 MB ([bug09_after.log](review2/bug09_after.log)).
+
+Values of valid inputs: bench_fast.py 1039/1039 equal, route per entry identical, $\Sigma$ fast 201.3 s (before 564.6 s), peak 1097 MB; n = 5 stored 99/99, route per entry identical, periods $\Sigma$ 111.0 s (before 170.4 s).
+
+Tests ([tests_review2.log](tests_review2.log), 5 sequential guarded jobs, 2000 MB / 1200 s): closed, atlas, t1 92/92 (1357 MB); kappa, t2, defects, series, errors 60/60 (1399 MB); review, c1 189/189 (1159 MB); cost 15/15 (869 MB); review2 15/15 (772 MB); 371/371. Closed, atlas, t1 with the pre-fix evaluate.py (scratch copy, same day): 92/92, 1337 MB; rerun after the fixes: 1204 MB.
+
+Sweep after (review2/sweep_*_after.log): A 104, B 138, C 28, D 19, J 7, E 11, F 23, G 7, H 66, I 124, K 89: 616 PASS, 0 FAIL (before 591 PASS, 26 FAIL; E check 'word (0.7, 0) silently evaluated' is emitted only on failure: 12 → 11 E lines). Excluded finding-9 cases, sweep.py sections added: D9 $=$ D $(3,4,\text{small})$: 2/2 (non-SP 2.7 s); H9 $=$ H with $T=1$ for D3n4 (configuration of runs 1, 2): 68/68, D3n4-67 $(2,1)$ fast 2.8 s $=$ evaluate, peak 1104 MB.
+
+Replay (from `review2/`, environment of §4):
+```
+for b in bug01 bug02 bug03 bug04 bug05 bug06 bug07 bug08; do g $b.py > ${b}_after.log 2>&1; done
+python3 -u bug09.py > bug09_after.log 2>&1;  python3 -u bug09_after.py > bug09_table_after.log 2>&1
+for s in A B C "D J" "E F G" H I K D9 H9; do g sweep.py ${=s} > sweep_${s// /}_after.log 2>&1; done      # zsh
+cd ..; for G in closed,atlas,t1 kappa,t2,defects,series,errors review,c1 cost review2; do g tests.py --groups $G; done
+cd ../fast; python3 ../atlas/guard.py --rss 1800 --wall 1500 -- python3 -u bench_fast.py --log bench_fast_review2.log
+```

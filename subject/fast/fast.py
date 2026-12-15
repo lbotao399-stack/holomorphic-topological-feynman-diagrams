@@ -12,6 +12,7 @@ Routes (FAST.md section 1):
             htk._bulk_period_worker (in process)
 """
 import math
+import random
 import sys
 import types
 from collections import Counter
@@ -26,19 +27,24 @@ if str(REPO / "code") not in sys.path:
     sys.path.insert(0, str(REPO / "code"))
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
+if str(REPO / "subject/evaluator") not in sys.path:
+    sys.path.insert(0, str(REPO / "subject/evaluator"))
 
 from flint import fmpq_mat, fmpz_mat, fmpz_mpoly_ctx  # noqa: E402
+from flint.utils.flint_exceptions import DomainError  # noqa: E402
 from htk.graph import Graph  # noqa: E402
 from htk.treeflow import tree_flow  # noqa: E402
 from htk.series import series_chains  # noqa: E402
 from htk.spred import sp_reduce, NotSeriesParallel  # noqa: E402
 import t1mod  # noqa: E402
+from evaluate import check_bulk_inputs  # noqa: E402  (input validation shared with evaluate / cost_estimate)
 
 __all__ = ["evaluate_fast", "canonical_label", "STATS"]
 
 T1_SYMBOLIC_MAX_EDGES = 0   # T=1: modular route first; symbolic polarization only beyond T1_MAX_SUPPORT
 SP_PERIODS_MIN_H = 6        # series-parallel graphs with T = 1 or H >= 6: periods route first, spred as fallback
 T1_MAX_SUPPORT = 50000      # lower-set size above which T=1 uses the symbolic polarization (Laplace dets)
+T1_LOOPS = (2, 4)           # T=1 Gaussian pairing / polarization implemented (odd n: zero route)
 STATS = Counter()          # route counts of the current process
 LAST = {}                  # route and sizes of the last call
 
@@ -135,16 +141,34 @@ def _ctx(N):
     return _CTX[N]
 
 
+class DeterminantBudget(RuntimeError):
+    """Both Z[t] determinant routes exceeded their budgets (DET_MAX_TERMS, DET_MAX_RSS_MB)."""
+
+
+DET_MAX_TERMS = 16_000_000  # Laplace: terms held by the finished and the current column-mask layer (~45 B/term)
+DET_MAX_RSS_MB = 1500       # Bareiss: process RSS above this, after >= DET_MIN_GROWTH_MB growth in the call
+DET_MIN_GROWTH_MB = 300
+
+
+def _rss_mb():
+    try:
+        import psutil
+    except ImportError:
+        return None
+    return psutil.Process().memory_info().rss / 2 ** 20
+
+
 def _laplace(matrix, one):
     """det by Laplace expansion over column masks (rows in order)."""
     return _layers(matrix, one).get((1 << len(matrix[0])) - 1 if matrix else 0, 0 * one)
 
 
 def _layers(matrix, one):
-    """{column mask S: det matrix[:, S]} (rows in order, columns of S ascending), |S| = rows."""
-    terms = {0: one}
+    """{column mask S: det matrix[:, S]} (rows in order, columns of S ascending), |S| = rows.
+    DeterminantBudget when a layer and its successor hold more than DET_MAX_TERMS terms."""
+    terms, held = {0: one}, 1
     for row in matrix:
-        nxt = {}
+        nxt, size = {}, 0
         for mask, minor in terms.items():
             for j, v in enumerate(row):
                 if mask >> j & 1 or not v:
@@ -154,10 +178,16 @@ def _layers(matrix, one):
                 if (mask >> (j + 1)).bit_count() & 1:
                     sv = -sv
                 if new in nxt:
+                    old = len(nxt[new])
                     nxt[new] += sv
+                    size += len(nxt[new]) - old
                 else:
                     nxt[new] = sv
-        terms = nxt
+                    size += len(sv)
+                if held + size > DET_MAX_TERMS:
+                    raise DeterminantBudget("Laplace: %d terms in two column-mask layers > DET_MAX_TERMS = %d"
+                                            % (held + size, DET_MAX_TERMS))
+        terms, held = nxt, size
     return terms
 
 
@@ -189,7 +219,11 @@ def _blocks(matrix):
     return _perm_sign(perm), [[[matrix[i][perm[j]] for j in c] for i in c] for c in comps]
 
 
-def _det(matrix, one):
+def _det(matrix, one, bounds=None):
+    """det over Z[t]: matching / SCC blocks (size > 6), then Laplace (widest layer <= LAPLACE_MAX_MASKS) or
+    Bareiss, the other route when the first exceeds its budget.  bounds[j]: support bound of a j-minor (COST.md
+    M_j); a product of block determinants above DET_MAX_TERMS terms (min(product of sizes, bounds[j])):
+    DeterminantBudget before the multiplication."""
     if not matrix:
         return one
     if len(matrix) > 6:
@@ -198,14 +232,33 @@ def _det(matrix, one):
             return 0 * one
         sign, blocks = b
         if len(blocks) > 1:
-            out = sign * one
+            out, done = sign * one, 0
             for blk in blocks:
-                out = out * _det(blk, one)
+                d = _det(blk, one, bounds)
+                done += len(blk)
+                size = len(out) * len(d)
+                if bounds is not None:
+                    size = min(size, bounds[done])
+                if size > DET_MAX_TERMS:
+                    raise DeterminantBudget("product of block determinants: up to %d terms (%d-minor of %d) > "
+                                            "DET_MAX_TERMS = %d" % (size, done, len(matrix), DET_MAX_TERMS))
+                out = out * d
             return out
     order = _row_order(matrix)
-    if _mask_profile([matrix[i] for i in order]) > LAPLACE_MAX_MASKS:
-        return _bareiss(matrix, one)
-    return _perm_sign(order) * _laplace([matrix[i] for i in order], one)
+    rows = [matrix[i] for i in order]
+    routes = ("laplace", "bareiss") if _mask_profile(rows) <= LAPLACE_MAX_MASKS else ("bareiss", "laplace")
+    for k, route in enumerate(routes):
+        try:
+            if route == "laplace":
+                return _perm_sign(order) * _laplace(rows, one)
+            return _bareiss(matrix, one)
+        except DeterminantBudget as err:
+            # budget of the first route exceeded: the other route (memory returned to the OS first)
+            STATS["det-fallback"] += 1
+            if k:
+                raise DeterminantBudget("%s; %s" % (first, err)) from None
+            first = err
+            _pressure_relief()
 
 
 LAPLACE_MAX_MASKS = 3000    # widest layer of the column-mask recursion; above it: Bareiss
@@ -224,9 +277,11 @@ def _mask_profile(rows):
 
 
 def _bareiss(matrix, one):
-    """Fraction-free elimination over Z[t] (exact divisions), pivot of fewest terms, then sparsest cross."""
+    """Fraction-free elimination over Z[t] (exact divisions), pivot of fewest terms, then sparsest cross.
+    DeterminantBudget when the process RSS exceeds DET_MAX_RSS_MB after DET_MIN_GROWTH_MB growth in this call."""
     rows = [list(r) for r in matrix]
     prev, sign = one, 1
+    rss0 = _rss_mb()
     while len(rows) > 1:
         rc = [sum(1 for x in r if x != 0) for r in rows]
         cc = [sum(1 for r in rows if r[j] != 0) for j in range(len(rows))]
@@ -242,7 +297,15 @@ def _bareiss(matrix, one):
                 r[0], r[j] = r[j], r[0]
             sign = -sign
         p, top = rows[0][0], rows[0][1:]
-        rows = [[(p * x - r[0] * y) / prev for x, y in zip(r[1:], top)] for r in rows[1:]]
+        new = []
+        for r in rows[1:]:
+            new.append([(p * x - r[0] * y) / prev for x, y in zip(r[1:], top)])
+            if rss0 is not None:
+                rss = _rss_mb()
+                if rss > DET_MAX_RSS_MB and rss - rss0 > DET_MIN_GROWTH_MB:
+                    raise DeterminantBudget("Bareiss: RSS %.0f MB > DET_MAX_RSS_MB = %d at size %d"
+                                            % (rss, DET_MAX_RSS_MB, len(rows)))
+        rows = new
         prev = p
     return sign * rows[0][0]
 
@@ -270,9 +333,16 @@ def linear_minor(C, sources, flow, n, N):
 def linear_minor_matrix(C, sources, flow, n, N):
     """U^n-normalized oriented cofactor (explore/nonSP/verify/k4_periods/current_minor.py),
     integer sources and integer tree flow; returns an fmpz_mpoly and an integer denominator."""
-    h = len(sources[0])
+    forms, scal, denom = linear_minor_forms(C, sources, flow, n, N)
+    if forms is None:
+        return None, 0, 1
     ctx = _ctx(N)
-    times = ctx.gens()
+    return [[_linform(ctx, N, f) for f in row] for row in forms], scal, denom
+
+
+def linear_minor_forms(C, sources, flow, n, N):
+    """linear_minor_matrix with the entries as {edge: integer coefficient} (linear forms in t)."""
+    h = len(sources[0])
 
     def slot(r, j):
         return n * r + j if j < n else n * n + (j - n) * n + r
@@ -314,9 +384,129 @@ def linear_minor_matrix(C, sources, flow, n, N):
                         c = b[s] * con[e]
                         if c:
                             terms[e] = c
-                    row.append(_linform(ctx, N, terms))
+                    row.append(terms)
         matrix.append(row)
     return matrix, sign * detp, denom
+
+
+# ------------------------------------------------------------------ cycle basis of the linear minor (FAST.md 1.3a)
+
+BASIS_SEED = 20261214
+BASIS_CANDIDATES = 24       # random (spanning tree, cycle order) bases scored when the default basis is not cheap
+BASIS_CHEAP = 10 ** 6       # a priori coefficient products below which the default basis is kept
+NUMERATOR_BASIS = {}        # basis of the last numerator(): tree, cycle order, estimates
+
+
+def _kruskal(G, order):
+    """Spanning tree (sorted edge indices) taking the edges in `order`."""
+    parent = list(range(G.nv))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    tree = []
+    for e in order:
+        a, b = G.edges[e]
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[ra] = rb
+            tree.append(int(e))
+    return sorted(tree)
+
+
+def _cycle_basis(G, tree, order):
+    """Fundamental cycles of `tree` in the row order `order`, positively oriented (det[B^T; C] > 0)."""
+    C = G.cycle_matrix(tree=tree)
+    C = [list(C[i]) for i in order]
+    if _perm_sign(order) < 0:
+        C[0] = [-x for x in C[0]]
+    return C
+
+
+def _minor_bounds(G):
+    """M_j (COST.md section 1 (iv)): monomials of degree j, chain sums <= n-1; support bound of a j-minor of L,
+    j = 0..n^2-1."""
+    n = G.loops
+    top = n * n - 1
+    out = [1] + [0] * top
+    for ch in series_chains(G):
+        l = len(ch.edges)
+        f = [math.comb(i + l - 1, l - 1) for i in range(n)]
+        new = [0] * (top + 1)
+        for i, x in enumerate(out):
+            if x:
+                for j, y in enumerate(f[:top + 1 - i]):
+                    new[i + j] += x * y
+        out = new
+    return out
+
+
+def _det_estimate(sizes, Mk, stop=None):
+    """A priori coefficient products of _det on the support pattern `sizes` (entry: number of terms, 0: zero),
+    COST.md section 1 (iv) on the actual pattern: per block of the matching / SCC split (size > 6), Laplace
+    sum_j w_j (sum of the terms of row j+1) M_j over _row_order (w_j column masks after j rows), or, widest layer
+    > LAPLACE_MAX_MASKS, Bareiss sum_j (m-j)^2 (2 M_j^2 + M_{j+1} M_{j-1}).  inf once above `stop`."""
+    if not sizes:
+        return 0
+    if len(sizes) > 6:
+        b = _blocks(sizes)
+        if b is None:
+            return 0
+        if len(b[1]) > 1:
+            total = 0
+            for blk in b[1]:
+                total += _det_estimate(blk, Mk, None if stop is None else stop - total)
+                if stop is not None and total > stop:
+                    return math.inf
+            return total
+    m = len(sizes)
+    rows = [sizes[i] for i in _row_order(sizes)]
+    layer, total = {0}, 0
+    for k, row in enumerate(rows):
+        cols = [j for j, x in enumerate(row) if x]
+        total += len(layer) * sum(row) * Mk[k]
+        layer = {x | (1 << j) for x in layer for j in cols if not x >> j & 1}
+        if len(layer) > LAPLACE_MAX_MASKS:
+            total = sum((m - j) ** 2 * (2 * Mk[j] ** 2 + Mk[j + 1] * Mk[j - 1]) for j in range(1, m))
+            break
+        if stop is not None and total > stop:
+            return math.inf
+    return total if stop is None or total <= stop else math.inf
+
+
+def _choose_basis(G, score):
+    """(tree, C) for the linear minors.  score(tree, C, stop) = a priori cost (_det_estimate) of the determinants
+    in that basis.  Default basis (Kruskal tree in edge order, cycles in cotree order) if its score <= BASIS_CHEAP;
+    else the cheapest of the default and BASIS_CANDIDATES random bases (Kruskal tree of a random edge order,
+    random cycle order, seed BASIS_SEED).  The numerator P does not depend on the basis (FAST.md 1.3a)."""
+    n, N = G.loops, G.ne
+    tree, order = G.spanning_tree(), list(range(n))
+    C = G.cycle_matrix()
+    best = (score(tree, C, None), tree, order, C)
+    info = {"default_estimate": best[0], "candidates": 1}
+    if best[0] > BASIS_CHEAP:
+        rng = random.Random(BASIS_SEED)
+        seen = {(tuple(tree), tuple(order))}
+        for _ in range(BASIS_CANDIDATES):
+            eo = list(range(N))
+            rng.shuffle(eo)
+            tr = _kruskal(G, eo)
+            co = list(range(n))
+            rng.shuffle(co)
+            if (tuple(tr), tuple(co)) in seen:
+                continue
+            seen.add((tuple(tr), tuple(co)))
+            Cc = _cycle_basis(G, tr, co)
+            sc = score(tr, Cc, best[0])
+            info["candidates"] += 1
+            if sc < best[0]:
+                best = (sc, tr, co, Cc)
+    NUMERATOR_BASIS.clear()
+    NUMERATOR_BASIS.update(tree=best[1], cycle_order=best[2], estimate=best[0], **info)
+    return best[1], best[3]
 
 
 def _linform(ctx, N, terms):
@@ -340,39 +530,61 @@ def _U(C, N):
 def numerator(G, lam, H, T):
     """(P in Z[t], scalar Fraction c, power q): density = c P / U^q, U maximally divided out."""
     n, N = G.loops, G.ne
-    C = G.cycle_matrix()
-    Hs = H + (1 if T == 1 else 0)
     scale = lcm(*(Fraction(x).denominator for row in lam for x in row)) if H else 1
     base = [[int(scale * Fraction(x)) for x in row] for row in lam]
+    inc = G.incidence()
 
-    def minor(extra=None):
+    def forms(tree, C, extra=None):
         src = [list(r) for r in base]
         if extra is not None:
             for r, v in zip(src, extra):
                 r.append(int(v))
         hh = len(src[0])
         src.append([-sum(r[a] for r in src) for a in range(hh)])
-        flow = [[int(x) for x in row] for row in tree_flow(G, src)]
-        return linear_minor(C, src, flow, n, N)
+        flow = [[int(x) for x in row] for row in tree_flow(G, src, tree=tree)]
+        return linear_minor_forms(C, src, flow, n, N)
 
+    # basis of least a priori determinant cost: T=0 the linear minor, T=1 the first min(N, 3) diagonal minors
+    Mk = _minor_bounds(G)
+    probes = [None] if T == 0 else inc[:3]
+
+    def score(tree, C, stop):
+        total = 0
+        for x in probes:
+            f = forms(tree, C, x)[0]
+            if f is not None:
+                total += _det_estimate([[len(v) for v in row] for row in f], Mk,
+                                       None if stop is None else stop - total)
+            if stop is not None and total > stop:
+                return math.inf
+        return total
+
+    tree, C = _choose_basis(G, score)
     ctx = _ctx(N)
+    one = ctx.constant(1)
+
+    def minor(extra=None):
+        f, scal, denom = forms(tree, C, extra)
+        if f is None:
+            return ctx.constant(0), 1
+        return scal * _det([[_linform(ctx, N, v) for v in row] for row in f], one, Mk), denom
+
     t = ctx.gens()
     if T == 0:
         P, den = minor()
         c = Fraction(1, den * scale ** (H * n))
         power = Fraction(n + H)
     else:
-        inc = G.incidence()
         diag = [minor(row) for row in inc]
         Lc = lcm(*(d for _, d in diag))
         dg = [p * (Lc // d) for p, d in diag]
         acc = ctx.constant(0)
 
         def exact(poly, mono):
-            q, r = divmod(poly, mono)
-            if r != 0:
-                raise ArithmeticError("polarization left a time denominator")
-            return q
+            try:
+                return poly / mono
+            except DomainError:
+                raise ArithmeticError("polarization left a time denominator") from None
 
         if n == 2:
             # sum_e diag_e / (2 t_e)
@@ -397,7 +609,7 @@ def numerator(G, lam, H, T):
                 acc += exact(m, t[e] * t[f])
             c = Fraction(1, 8 * Lc)
         else:
-            raise ValueError("T=1 polarization implemented for n = 2, 4 (odd n vanish)")
+            raise NotImplementedError("T=1 polarization implemented for n = 2, 4 (odd n vanish)")
         P = acc * (-1) ** (H * n * n)
         c /= scale ** (H * n)
         power = Fraction(n + H) + Fraction(1, 2)
@@ -405,10 +617,11 @@ def numerator(G, lam, H, T):
         return P, Fraction(0), Fraction(0)
     U = _U(C, N)
     while power >= 1:
-        q, r = divmod(P, U)
-        if r != 0:
+        try:
+            P = P / U             # exact division; DomainError at once if U does not divide P (divmod: full remainder)
+        except DomainError:
             break
-        P, power = q, power - 1
+        power -= 1
     # content into the scalar
     g = math.gcd(*[int(x) for x in P.coeffs()])
     if g > 1:
@@ -636,22 +849,8 @@ def _graph(edges):
 
 
 def _lam_rows(G, lam, H):
-    if H == 0:
-        return [[] for _ in range(G.nv - 1)]
-    if isinstance(lam, dict):
-        rows = [[Fraction(0)] * H for _ in range(G.nv - 1)]
-        for v, row in lam.items():
-            if int(v) < G.nv - 1:
-                rows[int(v)] = [Fraction(x) for x in row]
-        return rows
-    rows = [[Fraction(x) for x in row] for row in lam]
-    if len(rows) == G.nv:
-        if any(sum(col) != 0 for col in zip(*rows)):
-            raise ValueError("balanced rows must sum to zero")
-        rows = rows[:-1]
-    if len(rows) != G.nv - 1 or any(len(r) != H for r in rows):
-        raise ValueError("lam: nv-1 rows of length H")
-    return rows
+    """nv-1 rows of Fractions; validation of subject/evaluator check_bulk_inputs (= evaluate, cost_estimate)."""
+    return check_bulk_inputs(G, int(H), 0, lam)[0]
 
 
 def _is_sp(G, D):
@@ -662,15 +861,18 @@ def _is_sp(G, D):
 
 
 def evaluate_fast(edges, H, T, lam, word=None, route=None):
-    """K_Gamma(lam; 0) as {canonical label: Fraction}; labels as in subject/evaluator."""
-    if word:
-        raise NotImplementedError("evaluate_fast: word insertions are not implemented")
+    """K_Gamma(lam; 0) as {canonical label: Fraction}; labels as in subject/evaluator.
+
+    Inputs validated by subject/evaluator check_bulk_inputs (sources, word; same exceptions as evaluate);
+    a word with a slot of positive power: NotImplementedError (power-0 entries are the empty word)."""
     H, T = int(H), int(T)
     G = _graph(edges)
+    lamr, w = check_bulk_inputs(G, H, T, lam, word)
+    if w:
+        raise NotImplementedError("evaluate_fast: word insertions are not implemented")
     n, N, D = G.loops, G.ne, H + T
     if not G.is_connected() or N != D * n + 1:
         raise ValueError("a connected tight graph with N = (H+T)n+1 is required")
-    lamr = _lam_rows(G, lam, H)
     if n == 0:
         raise NotImplementedError("zero-loop graphs: use subject/evaluator")
     if T >= 2 or (T == 1 and n % 2):
@@ -682,11 +884,12 @@ def evaluate_fast(edges, H, T, lam, word=None, route=None):
         LAST.clear(); LAST.update(route="zero-sparsity")
         return {}
     _memory_check()
-    red = None if route == "periods" else _is_sp(G, D)
-    if red is not None and route != "sp" and (T == 1 or H >= SP_PERIODS_MIN_H):
+    red = None if route in ("periods", "periods-first") else _is_sp(G, D)
+    if red is not None and route != "sp" and ((T == 1 and n in T1_LOOPS) or H >= SP_PERIODS_MIN_H):
         try:
-            return evaluate_fast(G, H, T, lam, route="periods")
-        except ArithmeticError:
+            return evaluate_fast(G, H, T, lamr, route="periods-first")
+        except (ArithmeticError, NotImplementedError, DeterminantBudget):
+            # period missing, t1mod failure, T=1 with n not in {2, 4}, determinant budget: spred
             STATS["sp-fallback"] += 1
     if red is not None:
         res = red.integrate(lamr, T=T, check=0)
@@ -695,9 +898,20 @@ def evaluate_fast(edges, H, T, lam, word=None, route=None):
         if hasattr(res, "c"):
             return _canonical({"1" if not k else "pi^%d" % k: v for k, v in res.c.items()})
         return _canonical({"1": Fraction(res)})
+    if T == 1 and n not in T1_LOOPS:
+        raise NotImplementedError("T=1 periods route (FAST.md 1.4, 1.5): n in {2, 4}, not n = %d" % n)
+    note = {}
     if T == 1 and route != "symbolic" and N > T1_SYMBOLIC_MAX_EDGES:
         info = {}
-        res = t1mod.t1_numerator(G, lamr, H, stats=info, max_support=T1_MAX_SUPPORT)
+        try:
+            res = t1mod.t1_numerator(G, lamr, H, stats=info, max_support=T1_MAX_SUPPORT)
+        except ArithmeticError as err:
+            # degenerate sources (A_0 rank, calibration), CRT beyond the prime cap: symbolic polarization 1.5
+            if route == "periods-first":
+                raise
+            res = None
+            note = {"t1mod_error": "%s: %s" % (type(err).__name__, err)}
+            STATS["t1mod-fallback"] += 1
         if res is not None:
             terms, q = res
             core, coeffs, chains = collapse_dict(G, terms)
@@ -707,11 +921,12 @@ def evaluate_fast(edges, H, T, lam, word=None, route=None):
                 return {}
             return _canonical(periods(core, q, coeffs))
     P, c, q = numerator(G, lamr, H, T)
+    basis = dict(NUMERATOR_BASIS)
     if c == 0:
-        LAST.clear(); LAST.update(route="periods", terms=0)
+        LAST.clear(); LAST.update(route="periods", terms=0, basis=basis, **note)
         return {}
     core, coeffs, chains = collapse(G, P, c)
-    LAST.clear(); LAST.update(route="periods", terms=len(P), q=q, core=core, alphas=len(coeffs))
+    LAST.clear(); LAST.update(route="periods", terms=len(P), q=q, core=core, alphas=len(coeffs), basis=basis, **note)
     STATS["periods"] += 1
     if not coeffs:
         return {}

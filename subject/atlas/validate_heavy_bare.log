@@ -1,0 +1,10 @@
+== heavy strata: seed 20261214, first 3 entries per stratum queue (validate_db.select order); wall 1100 s, rss 1800 MB; strata bare
+H=2 T=0 n=6 exact bare     X00660 fixed    ERROR - 1.1 s | GUARD: exit 1, peak rss 109 MB, wall 1.1 s | fast.DeterminantBudget: product of block determinants: up to 189246967 terms (29-minor of 35) > DET_MAX_TERMS = 16000000
+H=2 T=0 n=6 exact bare     X32922 fixed    ERROR - 1.1 s | GUARD: exit 1, peak rss 103 MB, wall 1.1 s | fast.DeterminantBudget: product of block determinants: up to 85023433 terms (29-minor of 35) > DET_MAX_TERMS = 16000000
+H=2 T=0 n=6 exact bare     X32758 fixed    PASS  fast:periods 20.5 s | GUARD: exit 0, peak rss 1568 MB, wall 20.5 s
+H=3 T=0 n=5 exact bare     X01986 fixed    PASS  fast:periods 7.4 s | GUARD: exit 0, peak rss 1910 MB, wall 7.3 s
+H=3 T=0 n=5 exact bare     X30295 fixed    ERROR - 3.2 s | GUARD: exit 1, peak rss 808 MB, wall 3.1 s | ArithmeticError: period lookup: {'missing': 'V8_1 at q=8 not tabulated'}
+H=3 T=0 n=5 exact bare     X00314 fixed    PASS  fast:sp 1.1 s | GUARD: exit 0, peak rss 120 MB, wall 1.1 s
+== H=2 T=0 n=6 exact bare     ERROR ERROR PASS
+== H=3 T=0 n=5 exact bare     PASS ERROR PASS
+== total PASS 3, FAIL 0, other 3; strata with a PASS: 2/2

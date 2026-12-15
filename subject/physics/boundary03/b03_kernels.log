@@ -1,0 +1,70 @@
+b03_kernels.py: (H,T) = (0,3), half-space u >= 0, directions 0, 1 tangential, 2 normal
+==============================================================================================================
+[E] (MA)-admissible graphs (Definition def:mixed): sum_a m_a = N-1, sum_a ell^sig_a(A) <= |A|-1, sig in Sigma
+    n=1 root integrated in u           nv=3 N=3:    1 connected candidates,   1 admissible   (0.0 s)
+        [(0, 1), (0, 2), (1, 2)]
+    n=1 root on boundary               nv=4 N=4:    1 connected candidates,   1 admissible   (0.0 s)
+        [(0, 1), (0, 2), (1, 3), (2, 3)]
+    n=1 root on boundary, b=1          nv=5 N=5:   12 connected candidates,   3 admissible   (0.0 s)
+        [(0, 2), (0, 3), (1, 2), (1, 4), (3, 4)]
+        [(0, 2), (0, 3), (1, 2), (2, 4), (3, 4)]
+        [(0, 2), (0, 3), (1, 4), (2, 4), (3, 4)]
+    n=1 root on boundary, b=2          nv=6 N=6:  100 connected candidates,   8 admissible   (0.2 s)
+        [(0, 3), (0, 4), (1, 3), (1, 5), (2, 3), (4, 5)]
+        [(0, 3), (0, 4), (1, 3), (1, 5), (2, 4), (2, 5)]
+        [(0, 3), (0, 4), (1, 3), (1, 5), (2, 4), (4, 5)]
+        [(0, 3), (0, 4), (1, 3), (1, 5), (2, 5), (4, 5)]
+        [(0, 3), (0, 4), (1, 3), (2, 3), (3, 5), (4, 5)]
+        [(0, 3), (0, 4), (1, 3), (2, 4), (3, 5), (4, 5)]
+        [(0, 3), (0, 4), (1, 3), (2, 5), (3, 5), (4, 5)]
+        [(0, 3), (0, 4), (1, 5), (2, 5), (3, 5), (4, 5)]
+    n=2 root integrated in u           nv=5 N=6:   21 connected candidates,   2 admissible   (0.1 s)
+        [(0, 1), (0, 2), (0, 3), (1, 4), (2, 4), (3, 4)]
+        [(0, 1), (0, 2), (1, 3), (1, 4), (2, 3), (2, 4)]
+    n=2 root on boundary               nv=6 N=7:   35 connected candidates,   5 admissible   (1.0 s)
+        [(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 4), (3, 5)]
+        [(0, 1), (0, 2), (0, 3), (1, 4), (2, 4), (3, 5), (4, 5)]
+        [(0, 1), (0, 2), (1, 3), (1, 4), (2, 3), (2, 5), (4, 5)]
+        [(0, 1), (0, 2), (1, 3), (1, 4), (2, 3), (3, 5), (4, 5)]
+        [(0, 1), (0, 2), (1, 3), (1, 4), (2, 5), (3, 5), (4, 5)]
+    n=2 root integrated in u, b=1      nv=6 N=7:  293 connected candidates,  19 admissible   (3.4 s)
+    n=2 root on boundary, b=1          nv=7 N=8:  647 connected candidates,  50 admissible   (34.3 s)
+PASS E1 one loop: C_3 (root integrated in u) and C_4 (root on boundary) are the only b = 0 graphs; 3 (b=1), 8 (b=2)
+PASS E2 two loops, b = 0: Theta_222 (2 root classes, root in u), Theta_133 (2) + Theta_223 (3) (root on boundary)
+--------------------------------------------------------------------------------------------------------------
+[T] tangential factors, [N] normal factors, [F] full form
+    n=1 root integrated in u           graphs   1 | Theta_0 = 0:   1, != 0:   0 | Theta_0^Theta_1 = 0:   1 | eta     8, Theta_2 != 0:     2 | full = 0: 4/4 | 0.0 s
+    n=1 root on boundary               graphs   1 | Theta_0 = 0:   1, != 0:   0 | Theta_0^Theta_1 = 0:   1 | eta    16, Theta_2 != 0:     0 | full = 0: 4/4 | 0.1 s
+    n=1 root on boundary, b=1          graphs   3 | Theta_0 = 0:   3, != 0:   0 | Theta_0^Theta_1 = 0:   3 | eta    96, Theta_2 != 0:     2 | full = 0: 12/12 | 1.3 s
+    n=1 root on boundary, b=2          graphs   8 | Theta_0 = 0:   8, != 0:   0 | Theta_0^Theta_1 = 0:   8 | eta   512, Theta_2 != 0:     0 | full = 0: 32/32 | 14.1 s
+    n=2 root integrated in u           graphs   2 | Theta_0 = 0:   0, != 0:   2 | Theta_0^Theta_1 = 0:   2 | eta   128, Theta_2 != 0:     0 | full = 0: 8/8 | 1.7 s
+    n=2 root on boundary               graphs   5 | Theta_0 = 0:   0, != 0:   5 | Theta_0^Theta_1 = 0:   5 | eta   640, Theta_2 != 0:     8 | full = 0: 20/20 | 25.2 s
+    n=2 root integrated in u, b=1      graphs  19 | Theta_0 = 0:   0, != 0:  19 | Theta_0^Theta_1 = 0:  19 | eta  2432, Theta_2 != 0:    31 | full = 0: 76/76 | 98.4 s
+    n=2 root on boundary, b=1          graphs  50 | Theta_0 = 0:   4, != 0:  46 | Theta_0^Theta_1 = 0:  50 | eta   900, Theta_2 != 0:     0 | full = 0: 100/100 | 390.3 s
+PASS T1 n=1 root integrated in u: Theta_0 = Theta_1 = 0 (m_a = n = 1 odd, kappa = 0: (Z1))
+PASS F1 n=1 root integrated in u: full thm:bdry form = 0 (all dt, dX_f bits)   4/4
+PASS T1 n=1 root on boundary: Theta_0 = Theta_1 = 0 (m_a = n = 1 odd, kappa = 0: (Z1))
+PASS F1 n=1 root on boundary: full thm:bdry form = 0 (all dt, dX_f bits)   4/4
+PASS T1 n=1 root on boundary, b=1: Theta_0 = Theta_1 = 0 (m_a = n = 1 odd, kappa = 0: (Z1))
+PASS F1 n=1 root on boundary, b=1: full thm:bdry form = 0 (all dt, dX_f bits)   12/12
+PASS T1 n=1 root on boundary, b=2: Theta_0 = Theta_1 = 0 (m_a = n = 1 odd, kappa = 0: (Z1))
+PASS F1 n=1 root on boundary, b=2: full thm:bdry form = 0 (all dt, dX_f bits)   32/32
+PASS T2 n=2 root integrated in u: Theta_0 = Theta_1, Theta_0 ^ Theta_1 = 0 exactly (rho_2 ^ rho_2 = 0); Theta_0 = 0 iff split cycle space   Theta_0 != 0: 2, = 0: 0, split (two 1-loop blocks, rho_1 ^ rho_1 = 0): 0
+PASS F1 n=2 root integrated in u: full thm:bdry form = 0 (all dt, dX_f bits)   8/8
+PASS T2 n=2 root on boundary: Theta_0 = Theta_1, Theta_0 ^ Theta_1 = 0 exactly (rho_2 ^ rho_2 = 0); Theta_0 = 0 iff split cycle space   Theta_0 != 0: 5, = 0: 0, split (two 1-loop blocks, rho_1 ^ rho_1 = 0): 0
+PASS F1 n=2 root on boundary: full thm:bdry form = 0 (all dt, dX_f bits)   20/20
+PASS T2 n=2 root integrated in u, b=1: Theta_0 = Theta_1, Theta_0 ^ Theta_1 = 0 exactly (rho_2 ^ rho_2 = 0); Theta_0 = 0 iff split cycle space   Theta_0 != 0: 19, = 0: 0, split (two 1-loop blocks, rho_1 ^ rho_1 = 0): 0
+PASS F1 n=2 root integrated in u, b=1: full thm:bdry form = 0 (all dt, dX_f bits)   76/76
+PASS T2 n=2 root on boundary, b=1: Theta_0 = Theta_1, Theta_0 ^ Theta_1 = 0 exactly (rho_2 ^ rho_2 = 0); Theta_0 = 0 iff split cycle space   Theta_0 != 0: 46, = 0: 4, split (two 1-loop blocks, rho_1 ^ rho_1 = 0): 4
+PASS F1 n=2 root on boundary, b=1: full thm:bdry form = 0 (all dt, dX_f bits)   100/100
+PASS N1 C_4, root on boundary: Theta_2(eta)|_{dX_f=0} = 0 for all 16 eta (m_2 = 1)
+PASS N2 two loops, root on boundary: Theta_2(eta) != 0 for some eta (normal factor alone does not vanish)   8 of 640
+PASS N3 R(C_3; eta) = eta/2 (uniform), 0 (mixed): prop:bdrycycle, m = 3   {'+++': 1/2, '++-': 0, '+-+': 0, '+--': 0, '-++': 0, '-+-': 0, '--+': 0, '---': -1/2}
+--------------------------------------------------------------------------------------------------------------
+[R] route 1 (literal half-line integration; directions 0, 1 by the route-2 full-line engine)
+PASS R1 route 1 = formula per direction, total 0, residue 0 (b <= 2 one loop, b = 0 two loops)   114/114 cases (normal factor incl. dX_f != 0 in 9)
+PASS R2 root at height h in {1/2, 3}: route 1 = formula, total 0   36/36 (Theta_2 != 0 in 2)
+PASS R3 evaluate(..., boundary=...) (thm:bdry route of the evaluator), all eta: value {} (even eta), UnsupportedCase (odd vertex)   14 accepted calls, method ['half-space-images']; 386 refused
+==============================================================================================================
+checks: 24 PASS, 0 FAIL;  wall 762.5 s
+GUARD: exit 0, peak rss 95 MB, wall 762.9 s

@@ -1530,7 +1530,350 @@ def cost_nonsp():
     run("cost non-SP n=5: cost_estimate is graph data only (C0036)", five)
 
 
-GROUPS = ("closed", "atlas", "t1", "kappa", "t2", "defects", "series", "errors", "review", "c1", "cost")
+# ============================================================================ 12 second review (REVIEW2.md)
+
+def _fast():
+    if str(REPO / "subject/fast") not in sys.path:
+        sys.path.insert(0, str(REPO / "subject/fast"))
+    import fast
+    return fast
+
+
+def _graph_json(gid):
+    g = next(x for x in json.loads((REPO / "subject/atlas/graphs.json").read_text())["graphs"] if x["id"] == gid)
+    return Graph(g["nv"], [tuple(e) for e in g["edges"]])
+
+
+def _exc(fn):
+    try:
+        return None, fn()
+    except Exception as e:  # noqa: BLE001
+        return e, None
+
+
+def _same(a, b):
+    a = {k: F(v) for k, v in a.items() if v}
+    b = {k: F(v) for k, v in b.items() if v}
+    return a == b
+
+
+# D3n4-67 (3,0), sources of review2 sweep H / bug09_case_t0.py
+D3N4_67_LAM = [[F(x) for x in r] for r in [['4/3', '-1', '-3'], ['2', '-1/2', '-1/3'], ['2', '1/2', '-3/2'],
+               ['-3', '3/2', '-2'], ['-6', '-2', '2'], ['2', '2', '3/2'], ['2', '-5/2', '5/3'], ['1', '-1', '-3'],
+               ['5/3', '-5/3', '4/3']]]
+
+
+# fast before the fix, graphs.json and relabelled (review2/bug09.log) = evaluate scalar-periods on the relabelled graph
+# (review2/sweep_H.log); evaluate on the graphs.json labelling with default arguments: series after 196 s
+D3N4_67_VALUE = {"1": F(-885198419787064199, 4936942338048000), "z3": F(19275710653193, 95234227200)}
+
+
+def review2():
+    """REVIEW2.md findings 1-9: one test per reproducer (review2/bugNN.py) and the fixes of section 'Fixes'."""
+    from evaluate import cost_estimate, _run_guarded, check_bulk_inputs
+    fast = _fast()
+    import t1mod
+    tri, lam3 = polygon(3).edges, [[1, 2], [3, 4]]
+
+    # ---- 1: series-parallel, T=1, n=6: periods-first branch -> sp (bug01)
+    def b1():
+        E = [(0, 1)] * 7
+        want = evaluate(E, 0, 1, None).value
+        got, sp = fast.evaluate_fast(E, 0, 1, None), fast.evaluate_fast(E, 0, 1, None, route="sp")
+        return got == sp == want == {"pi^3": F(1)}, "banana (0,1)^7 (0,1): evaluate %s, fast %s [%s], fast sp %s" % (
+            fstr(want), fstr(got), fast.LAST.get("route"), fstr(sp))
+    run("review2 #1 fast SP graph T=1 n=6 (bug01): default = route sp = evaluate = pi^3", b1)
+    run("review2 #1 fast non-SP T=1 n=6 (D2n6-335 at (1,1)) -> NotImplementedError",
+        expect_raises(NotImplementedError, "n in {2, 4}",
+                      lambda: fast.evaluate_fast(_graph_json("D2n6-335").edges, 1, 1, [[1]] * 7)))
+
+    # ---- 2: sources validated before the sparsity-zero route (bug02)
+    def b2():
+        dbl = [(0, 1), (0, 1), (0, 2), (2, 3), (3, 4), (4, 5), (5, 1)]
+        out, ok = [], True
+        for name, l_dbl, l_tri in [("None", None, None), ("float rows", [[0.5, 1.0, 0.0]] * 5, [[0.5, 1.0], [1, 2]]),
+                                   ("2 rows", [[1, 0, 0]] * 2, [[1, 0]]), ("nv unbalanced rows", [[1, 0, 0]] * 6,
+                                                                           [[1, 0]] * 3)]:
+            e1, r1 = _exc(lambda: evaluate(dbl, 3, 0, l_dbl))
+            e2, _ = _exc(lambda: evaluate(tri, 2, 0, l_tri))
+            ok &= e1 is not None and type(e1) is type(e2) and isinstance(e1, (ValueError, TypeError))
+            out.append("%s: %s / %s" % (name, type(e1).__name__ if e1 else "value", type(e2).__name__ if e2 else "value"))
+        good = evaluate(dbl, 3, 0, [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [0, 1, 1]])
+        ok &= good.method == "sparsity-zero" and good.value == {}
+        return ok, "non-admissible (3,0) / C_3 (2,0): %s; valid sources: %s %s" % ("; ".join(out), good.method,
+                                                                                  fstr(good.value))
+    run("review2 #2 invalid sources on a non-admissible graph (bug02): same rejection as on C_3, before sparsity-zero",
+        b2)
+
+    # ---- 3: non-integer word slots (bug03)
+    def b3():
+        out, ok = [], True
+        for w in ([(0.7, 0)], [(1, 1.9)], {(F(1, 2), 0): 1}, [(True, 0)]):
+            e, _ = _exc(lambda: evaluate(tri, 2, 0, lam3, word=w))
+            ok &= isinstance(e, ValueError) and "integer" in str(e)
+            out.append("%s -> %s" % (w, type(e).__name__ if e else "value"))
+        a = evaluate(tri, 2, 0, lam3, word=[(1, 1)]).value
+        b = evaluate(tri, 2, 0, lam3, word=[(F(1), 1.0)]).value
+        ok &= a == b == {"1": F(-10, 3)}
+        return ok, "%s; integral slots (1,1) = (Fraction(1), 1.0): %s" % ("; ".join(out), fstr(a))
+    run("review2 #3 non-integer word slots (bug03) -> ValueError; integral values unchanged", b3)
+
+    # ---- 4: power-0 word = empty word on every route (bug04)
+    def b4():
+        bd = {"t": [1], "eta": 1, "vertices": [1]}
+        a = evaluate([(0, 1)], 1, 1, [[2]], boundary=bd).value
+        b = evaluate([(0, 1)], 1, 1, [[2]], word={(0, 0): 0}, boundary=bd).value
+        c = fast.evaluate_fast(tri, 2, 0, lam3, word={(0, 0): 0})
+        d = fast.evaluate_fast(tri, 2, 0, lam3)
+        e = evaluate(tri, 2, 0, lam3, word={(0, 0): 0}).value
+        err, _ = _exc(lambda: evaluate([(0, 1)], 1, 1, [[2]], word={(0, 0): 1}, boundary=bd))
+        ok = a == b and c == d == e and isinstance(err, UnsupportedCase) and "current word" in str(err)
+        return ok, "boundary word {(0,0):0} = None: %s; fast {(0,0):0} = fast None = evaluate: %s; power 1 at the " \
+            "boundary: %s" % (a == b, fstr(c), type(err).__name__)
+    run("review2 #4 word {(0,0): 0} (bug04): boundary route and fast = no word", b4)
+
+    # ---- 5: fast validation = evaluate (bug05)
+    def b5():
+        out, ok = [], True
+        for name, args in [("dict, unbalanced root", (tri, 2, 0, {0: [1, 2], 1: [3, 4], 2: [0, 0]})),
+                           ("float 0.1", (tri, 2, 0, [[0.1, 1], [3, 4]])),
+                           ("lam at H=0", ([(0, 1)] * 3, 0, 1, [[5]])),
+                           ("lam None at H=2", (tri, 2, 0, None)),
+                           ("dict vertex outside", (tri, 2, 0, {5: [1, 2]}))]:
+            e1, _ = _exc(lambda: evaluate(*args))
+            e2, _ = _exc(lambda: fast.evaluate_fast(*args))
+            ok &= e1 is not None and type(e1) is type(e2)
+            out.append("%s: %s / %s" % (name, type(e1).__name__ if e1 else "value", type(e2).__name__ if e2 else "value"))
+        v = fast.evaluate_fast(tri, 2, 0, [[F(1, 10), 1], [3, 4]])
+        ok &= v == {"1": F(-13, 10)} and fast.check_bulk_inputs is check_bulk_inputs
+        return ok, "evaluate / fast: %s; lam 1/10: %s" % ("; ".join(out), fstr(v))
+    run("review2 #5 fast source validation (bug05) = evaluate (shared check_bulk_inputs)", b5)
+
+    # ---- 6: cost_estimate rejects what evaluate rejects (bug06, sweep G)
+    def b6():
+        th = [(0, 1)] * 3
+        cases = [((([(0, 1), (1, 2)], 1, 0, [[1], [2]])), {}),
+                 ((([(0, 1), (2, 3), (2, 3)], 1, 0, [[1], [2], [3]])), {}),
+                 (((th, 0, 1, None)), dict(cutoffs=(2, 14), method="oracle")),
+                 (((tri, 2, 0, lam3)), dict(kappa=[[1], [2]])),
+                 (((tri, 2, 0, lam3)), dict(method="bogus")),
+                 (((tri, 2, 0, lam3)), dict(boundary={"t": [1, 1, 1], "eta": 1}, method="series")),
+                 (((tri, 2, 0, lam3)), dict(word=[(0, 2)])),
+                 (((tri, 2, 0, lam3)), dict(word=[(0.5, 0)])),
+                 (((polygon(4).edges, 1, 2, [[1], [0], [2]])), dict(method="oracle")),
+                 (((th, 0, 1, None)), dict(method="oracle", kappa=[[1]])),
+                 (((th, 0, 1, None)), dict(rss_limit=0)),
+                 ((([(0, 1), (1, 2), (2, 3)], 2, 1, None)), dict(fixed=[0, 3], word={"hol": (0, 1, 1, 0),
+                                                                                       "bar": (0, 0, 0, 0)})),
+                 ((([(0, 1)], 1, 1, [[2]])), dict(word={(0, 0): 1}, boundary={"t": [1], "eta": 1, "vertices": [1]}))]
+        out, ok = [], True
+        for a, kw in cases:
+            ec, c = _exc(lambda: cost_estimate(*a, **kw))
+            ee, _ = _exc(lambda: evaluate(*a, **kw))
+            ok &= ec is not None and type(ec) is type(ee)
+            out.append("%s/%s" % (type(ec).__name__ if ec else "route %s" % c["route"], type(ee).__name__ if ee else "value"))
+        for a, kw in [(((tri, 2, 0, lam3)), {}), ((([(0, 1)], 1, 1, [[2]])), dict(word={(0, 0): 0}))]:
+            c, r = cost_estimate(*a, **kw), evaluate(*a, **kw)
+            ok &= c["route"] == r.method
+            out.append("%s=%s" % (c["route"], r.method))
+        return ok, "; ".join(out)
+    run("review2 #6 cost_estimate vs evaluate (bug06, sweep G): 13 rejected inputs, same exception class; 2 routes",
+        b6)
+
+    # ---- 7: T=1 non-SP degenerate sources (bug07)
+    def b7():
+        cases = [("D2n4-1", 1, [[F(0)]] * 5, True), ("D2n4-5", 1, [[F(0)], [F(1, 3)], [F(0)], [F(0)], [F(0)]], True),
+                 ("D2n4-5", 1, [[F(0)], [F(0)], [F(3, 2)], [F(0)], [F(-3, 2)]], True),
+                 ("D2n4-12", 1, [[F(1)], [F(0)], [F(0)], [F(0)], [F(0)]], True),
+                 ("D3n4-2", 2, [[F(0), F(v + 1, 2)] for v in range(9)], False)]
+        out, ok = [], True
+        for gid, H, lam, with_eval in cases:
+            G = atlas_graph(gid)
+            got = fast.evaluate_fast(G.edges, H, 1, lam)
+            route = fast.LAST.get("route")
+            want = evaluate(G.edges, H, 1, lam).value if with_eval else {}
+            ok &= got == want == {} and route == "periods" and "t1mod_error" in fast.LAST
+            out.append("%s (%d,1): %s [%s]" % (gid, H, fstr(got), route))
+        return ok, "; ".join(out) + " (= evaluate; D3n4-2: one zero component, K = 0 by homogeneity)"
+    run("review2 #7 T=1 non-SP degenerate sources (bug07): t1mod ArithmeticError -> polarization 1.5 = evaluate = 0",
+        b7)
+
+    # ---- 8: T=1 non-SP, large rational sources (bug08)
+    def b8():
+        E = atlas_graph("D2n4-1").edges
+        qs = [1000000000039, 1000000000061, 1000000000063, 1000000000091, 1000000000121]
+        nums = [12345678901234567890123456789012345678901, -98765432109876543210987654321098765432109,
+                31415926535897932384626433832795028841971, -27182818284590452353602874713526624977572,
+                16180339887498948482045868343656381177203]
+        lam = [[F(a, q)] for a, q in zip(nums, qs)]
+        ev = evaluate(E, 1, 1, lam).value
+        sym = fast.evaluate_fast(E, 1, 1, lam, route="symbolic")
+        t0 = time.time()
+        got = fast.evaluate_fast(E, 1, 1, lam)
+        dt = time.time() - t0
+        return _same(got, ev) and _same(sym, ev) and fast.LAST.get("route") == "periods", \
+            "prism (1,1), |a| ~ 1e40, q ~ 1e12: fast = evaluate = symbolic: %s, route %s, %.1f s, t1mod: %s" % (
+                _same(got, ev), fast.LAST.get("route"), dt, fast.LAST.get("t1mod_error", "-")[:70])
+    run("review2 #8 T=1 large rational sources (bug08): t1mod past the prime cap -> polarization = evaluate", b8)
+
+    def b8r():
+        rng = random.Random(SEED + 41)
+        ps, M = [], 1
+        gen = t1mod._primes()
+        while len(ps) < 50:
+            ps.append(next(gen))
+        for p in ps:
+            M *= p
+        out = []
+        for _ in range(5):
+            num, den = rng.randrange(-2 ** 560, 2 ** 560), rng.randrange(1, 2 ** 560)
+            x = F(num, den)
+            a = x.numerator * pow(x.denominator, -1, M) % M
+            out.append(t1mod._ratrec(a, M) == x)
+        return all(out) and M > 2 ** 1200, "M = product of 50 primes (%d bits), 5 rationals of 560-bit height: %s" % (
+            M.bit_length(), out)
+    run("review2 #8 t1mod._ratrec exact Wang bound (isqrt) beyond 2^1024 (bug08 OverflowError)", b8r)
+
+    # ---- 9: labelling-independent determinant cost (bug09)
+    def relabellings(G, lam_full, D, count, seed):
+        rng = random.Random(seed)
+        out = [(G, lam_full, 1, "graphs.json")]
+        for k in range(count):
+            G2, lam2, _, eps, _ = transport(G, lam_full, [], D, rng)
+            out.append((G2, lam2, eps, "relabelling %d" % (k + 1)))
+        return out
+
+    def guarded_fast(G, H, T, lam):
+        def job():
+            t0 = time.time()
+            v = fast.evaluate_fast(G.edges, H, T, lam)
+            return v, time.time() - t0, dict(fast.NUMERATOR_BASIS), fast.LAST.get("route")
+        return _run_guarded(job, 1200, 240)
+
+    def b9_t0():
+        G = atlas_graph("D3n4-67")
+        lam = D3N4_67_LAM + [[-sum(r[a] for r in D3N4_67_LAM) for a in range(3)]]
+        want = D3N4_67_VALUE
+        rows, ok = [], True
+        for G2, lam2, eps, name in relabellings(G, lam, 3, 5, SEED + 42):
+            st, pay, info = guarded_fast(G2, 3, 0, lam2)
+            if st != "ok":
+                ok = False
+                rows.append("%s: %s %s" % (name, st, pay))
+                continue
+            v, dt, basis, route = pay
+            good = _same(v, scaled(want, eps))
+            ok &= good and dt < 5 and info["peak_mb"] < 600
+            rows.append("%s: %.2f s, %d MB, est %.3g (default %.3g), = eps K %s" % (
+                name, dt, info["peak_mb"], basis["estimate"], basis["default_estimate"], good))
+        return ok, "%s" % "; ".join(rows)
+    run("review2 #9 D3n4-67 (3,0) (bug09; graphs.json labelling was 150 s / 1.5 GB): 6 labellings < 5 s, < 600 MB, "
+        "= eps * value before the fix (review2/bug09.log)", b9_t0, limit=900)
+
+    def b9_t1():
+        e, lam, want = computed_entry("C0329")
+        G = Graph(e["graph"]["nv"], [tuple(x) for x in e["graph"]["edges"]])
+        full = lam + [[-sum(r[a] for r in lam) for a in range(2)]]
+        rows, ok = [], True
+        for G2, lam2, eps, name in relabellings(G, full, 3, 3, SEED + 43):
+            st, pay, info = guarded_fast(G2, 2, 1, lam2)
+            if st != "ok":
+                ok = False
+                rows.append("%s: %s %s" % (name, st, pay))
+                continue
+            v, dt, basis, route = pay
+            good = _same(v, scaled(want, eps))
+            ok &= good and dt < 30 and info["peak_mb"] < 800
+            rows.append("%s: %s %.1f s, %d MB, est %.3g (default %.3g), = stored %s" % (
+                name, route, dt, info["peak_mb"], basis["estimate"], basis["default_estimate"], good))
+        return ok, "; ".join(rows)
+    run("review2 #9 C0329 (D3n4-183, (2,1)) polarization (bug09: seed 5 killed at 150 s): 4 labellings < 30 s, "
+        "< 800 MB, = stored", b9_t1, limit=900)
+
+    def b9_basis():
+        out, ok = [], True
+        for gid, H, T in [("D3n4-67", 3, 0), ("D2n4-1", 2, 0), ("D3n4-183", 2, 1)]:
+            G = atlas_graph(gid)
+            rng = random.Random(SEED + 44)
+            lam = D3N4_67_LAM if gid == "D3n4-67" else rand_rows(rng, G.nv - 1, H)
+            n, N = G.loops, G.ne
+            base = [[int(x * 6) for x in r] for r in lam]
+            if T:
+                base = [r + [v] for r, v in zip(base, G.incidence()[0])]
+            src = base + [[-sum(r[a] for r in base) for a in range(len(base[0]))]]
+            Mk = fast._minor_bounds(G)
+            ref, same, sizes, tried = None, 0, set(), 0           # sizes: bases used
+            while len(sizes) < 6 and tried < 200:      # 6 bases of a priori estimate <= 10^7 (fast._det_estimate)
+                tried += 1
+                eo = list(range(N))
+                rng.shuffle(eo)
+                tree, co = fast._kruskal(G, eo), list(range(n))
+                rng.shuffle(co)
+                if (tuple(tree), tuple(co)) in sizes:
+                    continue
+                C = fast._cycle_basis(G, tree, co)
+                flow = [[int(x) for x in row] for row in fast.tree_flow(G, src, tree=tree)]
+                f = fast.linear_minor_forms(C, src, flow, n, N)[0]
+                if fast._det_estimate([[len(v) for v in row] for row in f], Mk, 10 ** 7) > 10 ** 7:
+                    continue
+                P, den = fast.linear_minor(C, src, flow, n, N)
+                ref = ref or (P, den)
+                same += P * ref[1] == ref[0] * den
+                sizes.add((tuple(tree), tuple(co)))
+            ok &= same == len(sizes) == 6 and len(ref[0]) > 0
+            out.append("%s (%d,%d): %d bases (of %d drawn), P/den equal %d, %d terms" % (
+                gid, H, T, len(sizes), tried, same, len(ref[0])))
+        return ok, "; ".join(out)
+    run("review2 #9 linear minor P/den independent of the cycle basis (spanning tree, cycle order)", b9_basis)
+
+    def b9_fallback():
+        G = atlas_graph("D3n4-67")
+        base = [[int(x * 6) for x in r] for r in D3N4_67_LAM]
+        src = base + [[-sum(r[a] for r in base) for a in range(3)]]
+        rng = random.Random(SEED + 46)
+        eo = list(range(G.ne))
+        rng.shuffle(eo)
+        tree = fast._kruskal(G, eo)
+        C = fast._cycle_basis(G, tree, list(range(G.loops)))
+        flow = [[int(x) for x in row] for row in fast.tree_flow(G, src, tree=tree)]
+        M = fast.linear_minor_matrix(C, src, flow, G.loops, G.ne)[0]
+        one = fast._ctx(G.ne).constant(1)
+        blk = max(fast._blocks(M)[1], key=len)
+        ref = fast._det(blk, one)
+        saved = fast.DET_MAX_TERMS, fast.DET_MAX_RSS_MB, fast.DET_MIN_GROWTH_MB, fast.LAPLACE_MAX_MASKS
+        n0 = fast.STATS["det-fallback"]
+        try:
+            fast.DET_MAX_TERMS = 50                                      # Laplace over budget -> Bareiss
+            a = fast._det(blk, one)
+            fa = fast.STATS["det-fallback"] - n0
+            fast.DET_MAX_TERMS = saved[0]
+            fast.DET_MAX_RSS_MB, fast.DET_MIN_GROWTH_MB, fast.LAPLACE_MAX_MASKS = -1, -10 ** 9, 0  # Bareiss first, over budget
+            b = fast._det(blk, one)
+            fb = fast.STATS["det-fallback"] - n0 - fa
+            fast.DET_MAX_TERMS = 50                                      # both over budget
+            e, _ = _exc(lambda: fast._det(blk, one))
+            fast.DET_MAX_TERMS = 1000
+            fast.DET_MAX_RSS_MB, fast.DET_MIN_GROWTH_MB, fast.LAPLACE_MAX_MASKS = saved[1:]
+            e2, _ = _exc(lambda: fast._det(M, one, fast._minor_bounds(G)))   # block product over budget
+        finally:
+            fast.DET_MAX_TERMS, fast.DET_MAX_RSS_MB, fast.DET_MIN_GROWTH_MB, fast.LAPLACE_MAX_MASKS = saved
+        ok = a == ref and b == ref and fa == 1 and fb == 1 and isinstance(e, fast.DeterminantBudget) \
+            and isinstance(e2, fast.DeterminantBudget) and "product" in str(e2) and len(ref) > 50
+        return ok, "block %dx%d, det %d terms: Laplace->Bareiss %s (%d), Bareiss->Laplace %s (%d); both: %s; " \
+            "product: %s" % (len(blk), len(blk), len(ref), a == ref, fa, b == ref, fb, str(e)[:110], str(e2)[:90])
+    run("review2 #9 determinant budget: route fallback and DeterminantBudget (no guard kill)", b9_fallback)
+
+    def b9_heavy():
+        G = _graph_json("D2n6-335")
+        rng = random.Random(SEED + 45)
+        lam = rand_rows(rng, G.nv - 1, 2)
+        st, pay, info = _run_guarded(lambda: _exc(lambda: fast.evaluate_fast(G.edges, 2, 0, lam))[0], 1200, 120)
+        ok = st == "ok" and isinstance(pay, fast.DeterminantBudget) and info["seconds"] < 60
+        return ok, "D2n6-335 (2,0) n=6: %s %s (%.1f s, %d MB)" % (st, str(pay)[:130], info["seconds"], info["peak_mb"])
+    run("review2 #9 D2n6-335 (2,0) n=6: numerator above DET_MAX_TERMS -> DeterminantBudget before the product", b9_heavy)
+
+
+GROUPS = ("closed", "atlas", "t1", "kappa", "t2", "defects", "series", "errors", "review", "c1", "cost", "review2")
 
 
 def main():
@@ -1544,7 +1887,7 @@ def main():
             sys.exit("unknown groups %s; known %s" % (sorted(unknown), GROUPS))
     table = {"closed": closed_forms, "atlas": lambda: atlas(1 if quick else 3), "t1": t_one,
              "kappa": bulk_fourier, "t2": t_two, "defects": defects, "series": series, "errors": errors,
-             "review": review, "c1": c1, "cost": cost_nonsp}
+             "review": review, "c1": c1, "cost": cost_nonsp, "review2": review2}
     t0 = time.time()
     print("# evaluator tests, seed %d, python %s, groups %s" % (SEED, sys.version.split()[0], ",".join(groups)),
           flush=True)

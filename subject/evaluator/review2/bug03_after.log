@@ -1,0 +1,5 @@
+word [(0.7, 0)]     -> ValueError word slot (0.7,0): edge and component indices must be integers
+word [(1, 1.9)]     -> ValueError word slot (1,1.9): edge and component indices must be integers
+word {(0.5, 0): 1}  -> ValueError word slot (0.5,0): edge and component indices must be integers
+RESULT no failure
+GUARD: exit 0, peak rss 5 MB, wall 0.5 s

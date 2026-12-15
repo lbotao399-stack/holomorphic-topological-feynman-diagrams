@@ -1,0 +1,43 @@
+PASS E float lam on a sparsity-zero graph expected (<class 'ValueError'>, <class 'TypeError'>), got TypeError: exact rational values are required
+PASS E lam=None at H=3 on a sparsity-zero graph expected ValueError, got ValueError: exact rational source vectors are required when H is positive
+PASS E lam with 2 rows (nv=6) on a sparsity-zero graph expected ValueError, got ValueError: need one source vector per original non-root vertex, or per vertex
+PASS E unbalanced nv rows on a sparsity-zero graph expected ValueError, got ValueError: sources do not sum to zero
+PASS E control: float lam on C_3 (2,0) expected (<class 'ValueError'>, <class 'TypeError'>), got TypeError: exact rational values are required
+PASS E control: lam=None on C_3 (2,0) expected ValueError, got ValueError: exact rational source vectors are required when H is positive
+PASS E word slot edge 0.7 (non-integer edge index) expected ValueError, got ValueError: word slot (0.7,0): edge and component indices must be integers
+PASS E boundary with word {(0,0): 0} (power 0 = empty word, README section 1) expected None, got value form
+PASS E fast: dict lam with unbalanced root row expected ValueError, got ValueError: sources do not sum to zero
+PASS E fast: float lam expected (<class 'ValueError'>, <class 'TypeError'>), got TypeError: exact rational values are required
+PASS E fast: word {(0,0): 0} expected None, got value {'1': Fraction(-1, 1)}
+PASS F one edge (0, 1), vertex 1 fixed at h, eta=1, kappa_0=4: closed form formula (1 + exp(40*I))*exp(-16 - 20*I)/2, closed form exp(-16)*cos(20), |diff| 1.01e-174 (t=1, h=5/2)
+PASS F one edge (0, 1), vertex 1 fixed at h, eta=-1, kappa_0=4: closed form formula -(1 - exp(40*I))*exp(-16 - 20*I)/2, closed form I*exp(-16)*sin(20), |diff| 1.62e-173 (t=1, h=5/2)
+PASS F one edge (0, 1), vertex 1 fixed at h, eta=1, kappa_0=-1/2: closed form formula (1 + exp(10*I))*exp(-1/2 - 5*I)/2, closed form exp(-1/2)*cos(5), |diff| 5.30e-169 (t=2, h=5)
+PASS F one edge (0, 1), vertex 1 fixed at h, eta=-1, kappa_0=-1/2: closed form formula (1 - exp(10*I))*exp(-1/2 - 5*I)/2, closed form -I*exp(-1/2)*sin(5), |diff| 4.24e-168 (t=2, h=5)
+PASS F one edge (1, 0), vertex 1 fixed at h, eta=1, kappa_0=2: closed form formula (1 - exp(16*I))*exp(-4 - 8*I)/2, closed form -I*exp(-4)*sin(8), |diff| 2.12e-168 (t=1, h=2)
+PASS F one edge (1, 0), vertex 1 fixed at h, eta=-1, kappa_0=2: closed form formula -(1 + exp(16*I))*exp(-4 - 8*I)/2, closed form -exp(-4)*cos(8), |diff| 2.65e-169 (t=1, h=2)
+PASS F one edge (1, 0), vertex 1 fixed at h, eta=1, kappa_0=-3: closed form formula -(1 - exp(4*I))*exp(-27 - 2*I)/2, closed form I*exp(-27)*sin(2), |diff| 7.71e-180 (t=3, h=1/3)
+PASS F one edge (1, 0), vertex 1 fixed at h, eta=-1, kappa_0=-3: closed form formula -(1 + exp(4*I))*exp(-27 - 2*I)/2, closed form -exp(-27)*cos(2), |diff| 1.54e-179 (t=3, h=1/3)
+PASS F one edge (0, 1), vertex 1 fixed at h, eta=1, kappa_0=-2/3: closed form formula (1 + exp(8*I/3))*exp(-4/15 - 4*I/3)/2, closed form exp(-4/15)*cos(4/3), |diff| 1.06e-168 (t=3/5, h=1)
+PASS F one edge (0, 1), vertex 1 fixed at h, eta=-1, kappa_0=-2/3: closed form formula (1 - exp(8*I/3))*exp(-4/15 - 4*I/3)/2, closed form -I*exp(-4/15)*sin(4/3), |diff| 4.24e-168 (t=3/5, h=1)
+PASS F one edge (0, 1), vertex 1 fixed at h, eta=1, kappa_0=0: closed form formula 1, closed form 1, |diff| 0.00e+00 (t=4, h=4)
+PASS F one edge (1, 0), vertex 1 fixed at h, eta=1, kappa_0=-2/3: closed form formula -(1 - exp(8*I))*exp(-4/9 - 4*I)/2, closed form I*exp(-4/9)*sin(4), |diff| 4.24e-168 (t=1, h=3)
+PASS F one edge (1, 0), vertex 1 fixed at h, eta=-1, kappa_0=-2/3: closed form formula -(1 + exp(8*I))*exp(-4/9 - 4*I)/2, closed form -exp(-4/9)*cos(4), |diff| 1.70e-167 (t=1, h=3)
+PASS F one edge (1, 0), vertex 1 fixed at h, eta=1, kappa_0=1: closed form formula 0, closed form 0, |diff| 0.00e+00 (t=3, h=0)
+PASS F one edge (1, 0), vertex 1 fixed at h, eta=-1, kappa_0=1: closed form formula -exp(-3), closed form -exp(-3), |diff| 0.00e+00 (t=3, h=0)
+PASS F one edge (1, 0), vertex 1 fixed at h, eta=1, kappa_0=-2/3: closed form formula -(1 - exp(20*I/3))*exp(-8/9 - 10*I/3)/2, closed form I*exp(-8/9)*sin(10/3), |diff| 1.66e-170 (t=2, h=5/2)
+PASS F one edge (1, 0), vertex 1 fixed at h, eta=-1, kappa_0=-2/3: closed form formula -(1 + exp(20*I/3))*exp(-8/9 - 10*I/3)/2, closed form -exp(-8/9)*cos(10/3), |diff| 8.48e-168 (t=2, h=5/2)
+PASS F one edge (0, 1), vertex 1 fixed at h, eta=1, kappa_0=1: closed form formula (1 + exp(16*I/3))*exp(-7/4 - 8*I/3)/2, closed form exp(-7/4)*cos(8/3), |diff| 2.65e-169 (t=7/4, h=4/3)
+PASS F one edge (0, 1), vertex 1 fixed at h, eta=-1, kappa_0=1: closed form formula -(1 - exp(16*I/3))*exp(-7/4 - 8*I/3)/2, closed form I*exp(-7/4)*sin(8/3), |diff| 2.12e-168 (t=7/4, h=4/3)
+PASS F one edge (0, 1), vertex 1 fixed at h, eta=1, kappa_0=4: closed form formula (1 + exp(16*I))*exp(-12 - 8*I)/2, closed form exp(-12)*cos(8), |diff| 1.62e-173 (t=3/4, h=1)
+PASS F one edge (0, 1), vertex 1 fixed at h, eta=-1, kappa_0=4: closed form formula -(1 - exp(16*I))*exp(-12 - 8*I)/2, closed form I*exp(-12)*sin(8), |diff| 1.04e-171 (t=3/4, h=1)
+PASS F one edge (0, 1), vertex 1 fixed at h, eta=1, kappa_0=4/3: closed form formula (1 + exp(32*I/3))*exp(-8/9 - 16*I/3)/2, closed form exp(-8/9)*cos(16/3), |diff| 3.39e-167 (t=1/2, h=2)
+PASS F one edge (0, 1), vertex 1 fixed at h, eta=-1, kappa_0=4/3: closed form formula -(1 - exp(32*I/3))*exp(-8/9 - 16*I/3)/2, closed form I*exp(-8/9)*sin(16/3), |diff| 8.48e-168 (t=1/2, h=2)
+PASS G cost_estimate vs evaluate: tree with 2 edges (1,0) cost_estimate ValueError: degree mismatch: |I| = 2 but (H+T)n+1 = 1; Omega_Gamma has degree n(H+ | evaluate ValueError: degree mismatch: |I| = 2 but (H+T)n+1 = 1; Omega_Gamma has degree n(H+
+PASS G cost_estimate vs evaluate: theta (0,1) cutoffs + method=oracle cost_estimate ValueError: cutoffs select the heat-boundary route (method 'auto' or 'boundary'),  | evaluate ValueError: cutoffs select the heat-boundary route (method 'auto' or 'boundary'), 
+PASS G cost_estimate vs evaluate: C_3 (2,0) kappa given at T=0 cost_estimate ValueError: topological momenta kappa require T >= 1 | evaluate ValueError: topological momenta kappa require T >= 1
+PASS G cost_estimate vs evaluate: C_3 (2,0) method='bogus' cost_estimate ValueError: method must be one of ('auto', 'exact', 'series-parallel', 'periods',  | evaluate ValueError: method must be one of ('auto', 'exact', 'series-parallel', 'periods', 
+PASS G cost_estimate vs evaluate: C_3 (2,0) boundary + method=series cost_estimate ValueError: boundary: method 'auto' or 'exact' (one route: Theorem 4.7), not 'seri | evaluate ValueError: boundary: method 'auto' or 'exact' (one route: Theorem 4.7), not 'seri
+PASS G cost_estimate vs evaluate: C_3 (2,0) word slot in a real direction index 2 >= H+T cost_estimate ValueError: word slot (0,2): holomorphic component outside 0..1 | evaluate ValueError: word slot (0,2): holomorphic component outside 0..1
+PASS G cost_estimate vs evaluate: disconnected graph (n=0 count), (1,0) cost_estimate ValueError: the graph is not connected | evaluate ValueError: the graph is not connected
+SUMMARY E:pass=11 F:pass=23 G:pass=7 wall 0.6 s
+GUARD: exit 0, peak rss 106 MB, wall 1.6 s

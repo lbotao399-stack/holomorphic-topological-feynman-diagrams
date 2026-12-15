@@ -1,0 +1,36 @@
+----------------------------------------------------------------------------------------------------
+prop:G2: connected loopless multigraphs |V|=2H, |I|=2H+1; admissible = Theta list; count formula
+   H=1: 1 classes, 1 admissible, admissible == {Theta_l1l2l3} True (0.0s)
+   H=2: 11 classes, 1 admissible, admissible == {Theta_l1l2l3} True (0.0s)
+   H=3: 110 classes, 2 admissible, admissible == {Theta_l1l2l3} True (0.0s)
+   H=4: 1067 classes, 3 admissible, admissible == {Theta_l1l2l3} True (0.9s)
+   H=5: 10218 classes, 4 admissible, admissible == {Theta_l1l2l3} True (53.2s)
+PASS prop:G2 classes (calc:anom2: 1, 11, 110, 1067, 10218) and admissible set = Theta list, H<=5  {1: (1, 1, True), 2: (11, 1, True), 3: (110, 2, True), 4: (1067, 3, True), 5: (10218, 4, True)}
+PASS |G_{H,0}(2)| = p_{<=3}(H-1) = floor((H+2)^2/12 + 1/2) = Step 5 partial fractions, H<=40
+PASS Step 5: |-7/72 + (-1)^N/8 + (2/9)c_3(N)| <= 32/72 < 1/2
+----------------------------------------------------------------------------------------------------
+thm:theta: own exact K_Theta (kernel numerator + Dirichlet integrals) vs eq:theta
+PASS eq:theta = own exact K_Theta, all Theta in G_{H,0}(2), H<=5, random rational lambda  25/25 (nonzero 25)
+PASS K_Theta111 = lambda_w^2/2  lambda_w=5/4: K=25/32
+PASS H=3, lambda_w=lambda_u=0, 4 legs with sum 0, all 24 tau: K_Theta133(lambda_tau) = -Delta^2/432
+PASS H=3: K_Theta223(lambda_tau) = 0, all 24 tau
+PASS H=3: [lambda_v21, lambda_v31, lambda_v32](lambda_tau) = sgn(tau) Delta
+----------------------------------------------------------------------------------------------------
+lem:rank: K(g lambda) = (det g)^n K(lambda); dim span < H => 0 (K level on Theta; form level on atlas graphs)
+PASS K level, Theta graphs H=2,3,4: (det g)^2 covariance; rank H-1 sources => K=0  6/6; 6/6
+PASS form level, atlas graphs (T=0, D=H<=6, N<=10): Omega(g lambda) = (det g)^n Omega(lambda) != 0; rank H-1 => Omega == 0  40/40; 40/40
+----------------------------------------------------------------------------------------------------
+thm:omega2: H=1, H=2, H=3 formula; reductive alternation
+PASS H=1: G_{1,0}(2) = {Theta111}, 2H-2 = 0 slots (omega_2 independent of x)
+PASS H=2: G_{2,0}(2) = {Theta122}; legs lambda, -lambda: K_Theta122 = 0 for both tau => omega_2 = 0
+PASS |Aut Theta133| = 4 (|Aut Theta223| = 4); G_{3,0}(2) = {Theta133, Theta223}
+PASS H=3 prefactor: N_2 * (1/|Aut|) * (-1/432) = -N_2/1728
+PASS reductive (gl2, gl3, gl4, sl2, so4), 2 random leg sets each: sum_tau sgn(tau) f_Theta133(x_tau) = 0; symmetric sum != 0  gl2: 1.2e-14 / -152; gl3: -8.5e-14 / -2.47e+03; gl4: -1.1e-13 / 7.74e+03; sl2: 0.0e+00 / 2.53e+03; so4: 2.1e-14 / -209
+   non-reductive quadratic (Nappi-Witten diamond, 4-dim): alternating sum = 0, 0
+----------------------------------------------------------------------------------------------------
+cor:anomall (ii): T=0, H=3 graphs: no leaves, b = 4 degree-2 vertices when degrees <= 3; K = c Delta^n
+PASS atlas D=3 (T=0, H=3) graphs: min degree >= 2; max degree <= 3 => exactly 4 degree-2 vertices  7105 graphs, leaves 0; degree<=3: 472/472 with b=4
+PASS n=3, H=3 atlas graphs: Omega(g lambda) = (det g)^3 Omega, degree 3n = 9 in lambda (=> K = c Delta^3)  15/15
+====================================================================================================
+v11d: 0 FAIL; wall 68.7 s
+GUARD: exit 0, peak rss 119 MB, wall 69.2 s

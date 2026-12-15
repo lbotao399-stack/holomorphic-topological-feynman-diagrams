@@ -17,7 +17,7 @@ k: largest power of U(a + z b) dividing the restriction to a random line; P inte
 import random
 from fractions import Fraction
 from itertools import combinations
-from math import lcm
+from math import isqrt, lcm
 
 import numpy as np
 from flint import fmpq_mat, fmpz_mat
@@ -197,7 +197,7 @@ class T1Setup:
                             + u[:, 2, 3] * v[:, 0, 1] - u[:, 1, 3] * v[:, 0, 2] + u[:, 1, 2] * v[:, 0, 3]) % p
                 comb = (wedge(w[0, 1], w[2, 3]) - wedge(w[0, 2], w[1, 3]) + wedge(w[0, 3], w[1, 2])) % p
             else:
-                raise ValueError("Gaussian pairing implemented for n = 2, 4")
+                raise NotImplementedError("Gaussian pairing implemented for n = 2, 4")
             val = detinv * comb % p
         M = np.einsum("be,rse->brs", t, pd["CC"]) % p
         U = _det_mod(M, p)
@@ -440,7 +440,7 @@ def _ratrec(a, M):
     a %= M
     if a == 0:
         return Fraction(0)
-    bound = int((M // 2) ** 0.5)
+    bound = isqrt(M // 2)
     r0, r1, s0, s1 = M, a, 0, 1
     while r1 > bound:
         q = r0 // r1

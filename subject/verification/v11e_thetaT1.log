@@ -1,0 +1,28 @@
+----------------------------------------------------------------------------------------------------
+prop:G2T1: connected loopless multigraphs |V|=2D, |I|=2D+1, D=H+1; eq:admissible at D; = Theta list; count
+   H=0 (D=1): 1 classes, 1 admissible, admissible == {Theta: l_k <= H+1, sum 2H+3} True (0.0s)
+   H=1 (D=2): 11 classes, 1 admissible, admissible == {Theta: l_k <= H+1, sum 2H+3} True (0.0s)
+   H=2 (D=3): 110 classes, 2 admissible, admissible == {Theta: l_k <= H+1, sum 2H+3} True (0.0s)
+   H=3 (D=4): 1067 classes, 3 admissible, admissible == {Theta: l_k <= H+1, sum 2H+3} True (0.9s)
+   H=4 (D=5): 10218 classes, 4 admissible, admissible == {Theta: l_k <= H+1, sum 2H+3} True (56.2s)
+PASS prop:G2T1: G_{H,1}(2) = Theta list (eq:G2T1), H<=4  {0: (1, 1, True), 1: (11, 1, True), 2: (110, 2, True), 3: (1067, 3, True), 4: (10218, 4, True)}
+PASS |G_{H,1}(2)| = p_{<=3}(H) = floor((H+3)^2/12 + 1/2), H<=40
+----------------------------------------------------------------------------------------------------
+thm:thetaT1: own exact K_Theta at T=1, kappa=0 (kernel numerator + path simplices + Dirichlet) vs eq:thetaT1
+   H=0: 1 graphs (0.0s)
+   H=1: 1 graphs (0.0s)
+   H=2: 2 graphs (0.5s)
+   H=3: 3 graphs (4.1s)
+   H=4: 4 graphs (11.3s)
+PASS eq:thetaT1 (both lines) = own exact K_Theta, all Theta in G_{H,1}(2), H<=4, random rational lambda (lambda_w too)  25/25; numerator valid 25; nonzero 25
+PASS prop:nspcost support at T=1, n=2: f has degree 2, one edge on each of two distinct paths  25/25
+PASS H=0: K_Theta111 = pi (calc:controls row (0,1))  K/pi = 1
+----------------------------------------------------------------------------------------------------
+thm:omega2T1: Steps 3, 4 kernel values (own K), prefactors, H=1 symmetry of f_Theta122
+PASS Step 3: K_Theta122 = -(pi/3) lambda_v21 lambda_v31 (H=1, lambda_w = lambda_u = 0)  3/3
+PASS Step 4: K_Theta133 = -(pi/20)[l21,l22][l31,l32], K_Theta223 = (pi/30)[l11,l21][l31,l32], all 24 tau, sum legs 0  144/144 (nonzero 144)
+PASS Step 4: (1/4)(-pi/20, pi/30) = (pi/240)(-3, 2)
+PASS Step 3: f_Theta122(x1,x2) = f_Theta122(x2,x1) (gl2, gl3, sl2, so4, Nappi-Witten diamond) => H=1: omega_2 = 0  gl2: diff 0.0e+00, value -5.03; gl3: diff 7.1e-15, value -32.2; sl2: diff 0.0e+00, value -0.386; so4: diff 0.0e+00, value 2.36; diamond: diff 0.0e+00, value 0
+====================================================================================================
+v11e: 0 FAIL; wall 78.4 s
+GUARD: exit 0, peak rss 34 MB, wall 78.6 s

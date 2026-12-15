@@ -1,0 +1,52 @@
+: T n H method core | count | match | old wall s | fast s | speedup
+1 4 2 scalar-periods K4 | 8 | 8 | 1705.98 | 14.833 | 115.0
+0 3 6 scalar-periods K4 | 131 | 131 | 714.68 | 73.926 | 9.7
+0 4 3 scalar-periods K4 | 21 | 21 | 466.73 | 15.662 | 29.8
+1 4 2 series-parallel SP | 66 | 66 | 274.04 | 33.918 | 8.1
+0 4 3 scalar-periods prism | 3 | 3 | 176.49 | 4.597 | 38.4
+0 3 6 series-parallel SP | 109 | 109 | 140.82 | 22.165 | 6.4
+0 3 6 scalar-periods SP | 2 | 2 | 95.17 | 1.516 | 62.8
+0 3 5 scalar-periods K4 | 56 | 56 | 93.79 | 8.194 | 11.4
+1 4 2 scalar-periods prism | 1 | 1 | 31.82 | 6.785 | 4.7
+0 4 2 scalar-periods K33 | 1 | 1 | 27.13 | 1.146 | 23.7
+0 3 5 series-parallel SP | 60 | 60 | 15.13 | 4.687 | 3.2
+0 4 3 series-parallel SP | 66 | 66 | 10.94 | 4.125 | 2.7
+0 3 4 scalar-periods K4 | 20 | 20 | 8.49 | 0.935 | 9.1
+1 4 1 scalar-periods K4 | 4 | 4 | 5.71 | 4.660 | 1.2
+1 4 1 scalar-periods W4 | 2 | 2 | 4.94 | 3.152 | 1.6
+0 4 2 scalar-periods W4 | 2 | 2 | 4.82 | 0.390 | 12.4
+0 4 2 scalar-periods K4 | 4 | 4 | 3.50 | 0.263 | 13.3
+0 3 4 series-parallel SP | 22 | 22 | 2.59 | 0.446 | 5.8
+0 4 2 scalar-periods prism | 1 | 1 | 1.85 | 1.017 | 1.8
+1 4 1 series-parallel SP | 5 | 5 | 1.53 | 0.378 | 4.0
+0 3 3 scalar-periods K4 | 6 | 6 | 1.36 | 0.134 | 10.2
+0 3 3 series-parallel SP | 10 | 10 | 0.55 | 0.053 | 10.5
+0 4 2 series-parallel SP | 5 | 5 | 0.23 | 0.021 | 11.2
+1 3 4 local-vanishing SP | 60 | 60 | 0.15 | 0.010 | 14.5
+0 3 2 scalar-periods K4 | 1 | 1 | 0.13 | 0.014 | 9.3
+1 3 5 local-vanishing SP | 111 | 111 | 0.10 | 0.034 | 3.0
+1 2 2 series-parallel SP | 2 | 2 | 0.09 | 0.006 | 14.9
+0 2 3 series-parallel SP | 2 | 2 | 0.08 | 0.004 | 18.4
+1 3 4 local-vanishing K4 | 56 | 56 | 0.07 | 0.010 | 7.2
+0 3 2 series-parallel SP | 2 | 2 | 0.06 | 0.004 | 13.7
+1 3 3 local-vanishing K4 | 20 | 20 | 0.05 | 0.002 | 23.0
+0 2 2 series-parallel SP | 1 | 1 | 0.04 | 0.001 | 32.0
+1 3 5 local-vanishing K4 | 131 | 131 | 0.04 | 0.039 | 1.0
+1 2 1 series-parallel SP | 1 | 1 | 0.03 | 0.006 | 4.9
+1 4 1 saved-source-polynomial K33 | 1 | 1 | 0.03 | 1.888 | 0.0
+0 1 3 series-parallel SP | 1 | 1 | 0.03 | 0.001 | 24.9
+0 1 2 series-parallel SP | 1 | 1 | 0.02 | 0.009 | 2.2
+1 4 1 saved-source-polynomial prism | 1 | 1 | 0.01 | 1.904 | 0.0
+1 3 2 local-vanishing K4 | 6 | 6 | 0.01 | 0.000 | 28.1
+1 3 3 local-vanishing SP | 22 | 22 | 0.01 | 0.002 | 4.3
+1 1 1 local-vanishing SP | 1 | 1 | 0.00 | 0.000 | 0.0
+1 3 1 local-vanishing K4 | 1 | 1 | 0.00 | 0.000 | 0.0
+1 3 1 local-vanishing SP | 2 | 2 | 0.00 | 0.000 | 0.0
+1 1 2 local-vanishing SP | 1 | 1 | 0.00 | 0.000 | 0.0
+1 3 2 local-vanishing SP | 10 | 10 | 0.00 | 0.001 | 0.0
+
+# equality 1039/1039
+# old wall sum 3789.24 s; fast sum over entries 206.939 s; setup 0.481 s; process total 207.566 s
+# speedup without setup 18.3; with setup (process total) 18.3
+
+GUARD: exit 0, peak rss 1022 MB, wall 208.4 s

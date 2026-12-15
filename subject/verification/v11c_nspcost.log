@@ -1,0 +1,29 @@
+----------------------------------------------------------------------------------------------------
+prop:nspcost: K4 family (n=3), T=0
+PASS K4 (2,1^5), (H,T)=(2,0), |m|=0  adm True; N=7 n=3 |Ch|=6 |m|=0; deg d=8 homogeneous True; interpolation valid True; k_U=0 b=3; a_e<=abar_c<=b-1 True; S-bounds 127 sets True; #alpha=57 <= |B|=66 <= [x^d]=90 <= b^(3n-3)=729; #t^a=133 <= 154 <= C(d+N-1,N-1)=3003; beta(supp) in B True; k_U->k_U+1 monotone True; 0.2s
+PASS K4 (1,1,1,1,1,2), (2,0), |m|=0 (other edge)  adm True; N=7 n=3 |Ch|=6 |m|=0; deg d=8 homogeneous True; interpolation valid True; k_U=0 b=3; a_e<=abar_c<=b-1 True; S-bounds 127 sets True; #alpha=57 <= |B|=66 <= [x^d]=90 <= b^(3n-3)=729; #t^a=133 <= 154 <= C(d+N-1,N-1)=3003; beta(supp) in B True; k_U->k_U+1 monotone True; 0.0s
+PASS K4 (2,1^5), (2,0), |m|=1  adm True; N=7 n=3 |Ch|=6 |m|=1; deg d=11 homogeneous True; interpolation valid True; k_U=0 b=4; a_e<=abar_c<=b-1 True; S-bounds 127 sets True; #alpha=197 <= |B|=312 <= [x^d]=456 <= b^(3n-3)=4096; #t^a=585 <= 884 <= C(d+N-1,N-1)=12376; beta(supp) in B True; k_U->k_U+1 monotone True; 0.0s
+PASS K4 (2,1^5), (2,0), |m|=2  adm True; N=7 n=3 |Ch|=6 |m|=2; deg d=14 homogeneous True; interpolation valid True; k_U=0 b=5; a_e<=abar_c<=b-1 True; S-bounds 127 sets True; #alpha=716 <= |B|=1002 <= [x^d]=1506 <= b^(3n-3)=15625; #t^a=2300 <= 3340 <= C(d+N-1,N-1)=38760; beta(supp) in B True; k_U->k_U+1 monotone True; 0.1s
+   K4 with N=10, D=3: 66 admissible subdivision patterns, 6 up to symmetry: [(1, 1, 1, 2, 2, 3), (1, 1, 2, 2, 1, 3), (1, 1, 2, 2, 2, 2), (1, 1, 2, 3, 1, 2), (1, 1, 3, 3, 1, 1), (1, 2, 2, 2, 2, 1)]
+PASS K4 (1, 1, 1, 2, 2, 3), (3,0), |m|=0  adm True; N=10 n=3 |Ch|=6 |m|=0; deg d=8 homogeneous True; interpolation valid True; k_U=0 b=3; a_e<=abar_c<=b-1 True; S-bounds 1023 sets True; #alpha=57 <= |B|=66 <= [x^d]=90 <= b^(3n-3)=729; #t^a=1101 <= 1350 <= C(d+N-1,N-1)=24310; beta(supp) in B True; k_U->k_U+1 monotone True; 0.3s
+PASS K4 (1, 1, 2, 2, 1, 3), (3,0), |m|=0  adm True; N=10 n=3 |Ch|=6 |m|=0; deg d=8 homogeneous True; interpolation valid True; k_U=0 b=3; a_e<=abar_c<=b-1 True; S-bounds 1023 sets True; #alpha=57 <= |B|=66 <= [x^d]=90 <= b^(3n-3)=729; #t^a=1138 <= 1387 <= C(d+N-1,N-1)=24310; beta(supp) in B True; k_U->k_U+1 monotone True; 0.3s
+PASS K4 (1, 1, 2, 2, 2, 2), (3,0), |m|=0  adm True; N=10 n=3 |Ch|=6 |m|=0; deg d=8 homogeneous True; interpolation valid True; k_U=0 b=3; a_e<=abar_c<=b-1 True; S-bounds 1023 sets True; #alpha=66 <= |B|=66 <= [x^d]=90 <= b^(3n-3)=729; #t^a=1720 <= 1720 <= C(d+N-1,N-1)=24310; beta(supp) in B True; k_U->k_U+1 monotone True; 0.3s
+----------------------------------------------------------------------------------------------------
+prop:nspcost: prism, K33 (n=4)
+PASS prism, (2,0), |m|=0  adm True; N=9 n=4 |Ch|=9 |m|=0; deg d=15 homogeneous True; interpolation valid True; k_U=0 b=4; a_e<=abar_c<=b-1 True; S-bounds 511 sets True; #alpha=12069 <= |B|=12633 <= [x^d]=27876 <= b^(3n-3)=262144; #t^a=12069 <= 12633 <= C(d+N-1,N-1)=490314; beta(supp) in B True; k_U->k_U+1 monotone True; 2.8s
+PASS K33, (2,0), |m|=0  adm True; N=9 n=4 |Ch|=9 |m|=0; deg d=15 homogeneous True; interpolation valid True; k_U=0 b=4; a_e<=abar_c<=b-1 True; S-bounds 511 sets True; #alpha=16482 <= |B|=16491 <= [x^d]=27876 <= b^(3n-3)=262144; #t^a=16482 <= 16491 <= C(d+N-1,N-1)=490314; beta(supp) in B True; k_U->k_U+1 monotone True; 3.9s
+PASS prism, (1,1), |m|=0 (T=1)  adm True; N=9 n=4 |Ch|=9 |m|=0; deg d=9 homogeneous True; interpolation valid True; k_U=1 b=3; a_e<=abar_c<=b-1 True; S-bounds 511 sets True; #alpha=2238 <= |B|=2742 <= [x^d]=3139 <= b^(3n-3)=19683; #t^a=2238 <= 2742 <= C(d+N-1,N-1)=24310; beta(supp) in B True; k_U->k_U+1 monotone True; 8.2s
+PASS K33, (1,1), |m|=0 (T=1)  adm True; N=9 n=4 |Ch|=9 |m|=0; deg d=9 homogeneous True; interpolation valid True; k_U=1 b=3; a_e<=abar_c<=b-1 True; S-bounds 511 sets True; #alpha=2496 <= |B|=2830 <= [x^d]=3139 <= b^(3n-3)=19683; #t^a=2496 <= 2830 <= C(d+N-1,N-1)=24310; beta(supp) in B True; k_U->k_U+1 monotone True; 8.3s
+PASS max a_e = b-1 attained (origin remark) in every run  [(2, 3), (2, 3), (3, 4), (4, 5), (2, 3), (2, 3), (2, 3), (3, 4), (3, 4), (2, 3), (2, 3)]
+----------------------------------------------------------------------------------------------------
+calc:nspcost a-priori rows (k_U=0, |m|=0): |B|, [x^d](1+..+x^{b-1})^{|Ch|}, sum_B prod binom, C(d+N-1,N-1)
+PASS calc:nspcost row K4 (2,1^5), (2,0)  computed (66, 90, 154, 3003), text (66, 90, 154, 3003)
+PASS calc:nspcost row prism, (2,0)  computed (12633, 27876, 12633, 490314), text (12633, 27876, 12633, 490314)
+PASS calc:nspcost row K33, (2,0)  computed (16491, 27876, 16491, 490314), text (16491, 27876, 16491, 490314)
+PASS row n=5, |Ch|=11, (2,0): [x^d] = 3755070, C(d+N-1,N-1) = 1.3e8 (graph-independent entries)  computed (3755070, 131128140)
+   loopless cubic multigraphs on 6 vertices: 9
+PASS row n=4 (3^2,1^7), (2,1): some admissible placement on a 6-vertex cubic skeleton (prism, K33, 9 cubic multigraphs) gives (13641, 30276, 385383, 5.2e6)  matches: [('cubic6', [(0, 1), (0, 1), (0, 2), (1, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)], 0, 8), ('cubic6', [(0, 1), (0, 1), (0, 2), (1, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)], 1, 8)]; |B|, sum values seen: [(7620, 258207), (13641, 385383), (23841, 547044), (23841, 548769), (25371, 560761)]
+PASS row n=4 (3^2,1^7), (2,1) on C0264 = D3n4-2 (edge list from atlas/values_computed.json): chains (3^2,1^7), admissible, (13641, 30276, 385383, 5200300)  computed (13641, 30276, 385383, 5200300), chain lengths [1, 1, 1, 1, 1, 1, 1, 3, 3]
+====================================================================================================
+v11c: 0 FAIL; wall 35.6 s
+GUARD: exit 0, peak rss 178 MB, wall 35.9 s

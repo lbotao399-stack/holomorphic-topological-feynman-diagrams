@@ -19,6 +19,9 @@ det L = sgn(π) Π_blocks det L_B   (perfect matching + strongly connected compo
 det L_B = M_m(full),   M_k(S) = Σ_{j∈S} (−1)^{#{i∈S: i>j}} L_{r_k j} M_{k−1}(S∖j),   M_0(∅) = 1
   rows r_1, r_2, … greedy: r_k = argmin |∪_{i≤k} supp L_{r_i}|;   widest layer > 3000 masks ⇒ fraction-free Bareiss (exact divisions)
 k = max{k : U^k | P⁽⁰⁾},   P = P⁽⁰⁾/U^k,   q = q₀ − k.
+basis (spanning tree, cycle order; P⁽⁰⁾ independent of it): default (G.spanning_tree, G.cycle_matrix) if est ≤ BASIS_CHEAP = 10⁶, else argmin est over default + 24 random bases (Kruskal tree of a random edge order, random cycle order, row 0 negated if sgn = −1; seed 20261214); LAST["basis"]
+est (fast._det_estimate) = COST.md 1(iv) on the support pattern of L: Σ_blocks Σ_j w_j |supp row_{j+1}| 𝔐_j (w_j = live column masks after j rows), Bareiss bound if w_j > 3000
+budgets: Laplace layers > DET_MAX_TERMS = 1.6·10⁷ terms, or Bareiss RSS > 1500 MB after ≥ 300 MB growth ⇒ other route; both ⇒ DeterminantBudget; product of block determinants with min(Π #terms, 𝔐_j) > DET_MAX_TERMS ⇒ DeterminantBudget
 
 ### 1.4 numerator, T = 1, modular (t1mod.py)
 H' = H+1, extra component ξ_e ~ N(0, 1/(2t_e)):
@@ -29,13 +32,13 @@ P⁽⁰⁾ = (−1)^{Hn²} σ det(A_P) E_ξ det[…] / scale^{Hn},   σ = ±1 fi
 k: largest power of U(a+zb) dividing P⁽⁰⁾(a+zb) on a random line (mod p)
 P = P⁽⁰⁾/U^k on the lattice {a : a_e ≤ n−k per chain, |a| = nq − N} (dehomogenized at an edge of a shortest chain), tensor Newton, mod p ≈ 2^25
 exactness: coefficients outside the lattice support vanish; 3 random points; CRT + rational reconstruction until two consecutive reconstructions agree, then verified on one further prime; k decreased if inconsistent
-support > 5·10⁴ ⇒ 1.5.
+support > 5·10⁴ ⇒ 1.5;   ArithmeticError (A_0 rank, calibration, CRT beyond 60 primes) ⇒ 1.5 (LAST["t1mod_error"]).
 
 ### 1.5 numerator, T = 1, symbolic polarization
 P_v = linear-minor numerator with extra source column v (incidence rows B_e):
 n = 2:  P⁽⁰⁾ = Σ_e P_{B_e}/(2t_e)
 n = 4:  P⁽⁰⁾ = Σ_e 3P_{B_e}/(4t_e²) + Σ_{e<f} (P_{B_e+B_f} + P_{B_e−B_f} − 2P_{B_e} − 2P_{B_f})/(8 t_e t_f)
-× (−1)^{Hn²},   q₀ = n + H + 1/2,   then maximal U-division as 1.3.
+× (−1)^{Hn²},   q₀ = n + H + 1/2,   then maximal U-division as 1.3;   basis of 1.3 scored on P_{B_e}, first min(N, 3) edges.
 
 ### 1.6 chain collapse
 chains c (maximal series paths),  core = Γ/{chains},  s_c = Σ_{e∈c} t_e
@@ -49,16 +52,17 @@ convergence test of the worker  Σ_{e∈S} α_e > q h(S) ∀ S ≠ ∅, proper; 
 
 ### 1.8 dispatch
 zero → (SP and T = 0 and H < 6 ⇒ 1.2) → (T = 1 ⇒ 1.4, else 1.5) or (T = 0 ⇒ 1.3) → 1.6 → 1.7;
-SP with T = 1 or H ≥ 6 ⇒ 1.3/1.4/1.5 first, 1.2 if a period is missing.
+SP with T = 1 or H ≥ 6 ⇒ 1.3/1.4/1.5 first, 1.2 on ArithmeticError (period missing, t1mod), NotImplementedError (T = 1, n ∉ {2, 4}), DeterminantBudget;
+non-SP, T = 1, n ∉ {2, 4} ⇒ NotImplementedError;   inputs (lam, word) ⇒ subject/evaluator check_bulk_inputs (exceptions of evaluate), power-0 word entries dropped.
 RSS > 1100 MB before an entry ⇒ period caches released.
 
 ## 2. Exactness
 | step | arithmetic | check |
 |---|---|---|
 | det L (1.3, 1.5) | FLINT fmpz_mpoly over Z[t]; Laplace: no division; Bareiss: `/` (raises unless exact) | — |
-| polarization (1.5) | divmod by t_e, t_e t_f | remainder = 0, else ArithmeticError |
-| U-division | divmod by U | stop at first nonzero remainder |
-| t1mod (1.4) | Z/p, p < 2^25, int64 | 1.4 exactness line |
+| polarization (1.5) | exact division `/` by t_e, t_e t_f | DomainError ⇒ ArithmeticError |
+| U-division | exact division `/` by U | stop at first DomainError (U ∤ P) |
+| t1mod (1.4) | Z/p, p < 2^25, int64; rational reconstruction bound isqrt(M/2) | 1.4 exactness line |
 | collapse, periods | Fraction; tables exact | worker convergence test, integer form |
 | sp (1.2) | spred exact plan, check=0 (old: check=2 self-check) | equality on all SP entries of §3 |
 | memory release (1.8) | cache drop only | — |
@@ -83,6 +87,8 @@ old = 'wall' of subject/evaluator/review_scan.jsonl (old evaluator, one guarded 
 (earlier run, LAPLACE_MAX_MASKS = 1200, otherwise same code: Σ fast 555.40 s, 1039/1039.)
 
 replay (lead, same command, log [bench_fast_replay.log](bench_fast_replay.log)): equal 1039/1039, route per entry identical, Σ fast 573.33 s, setup 0.48 s, process total 573.93 s, old/fast 6.6, peak RSS 1334 MB.
+
+after the REVIEW2.md fixes (basis choice 1.3, exact `/`; same command, log [bench_fast_review2.log](bench_fast_review2.log)): equal 1039/1039, route per entry identical, Σ fast 201.34 s, setup 0.30 s, process total 201.76 s, old/fast 18.8, peak RSS 1097 MB; per entry ≤ +0.12 s (C0010), C0330 32.03 → 3.24 s.
 
 by route of fast.LAST:
 
@@ -174,6 +180,7 @@ independent cross-checks of graphs without a stored value:
 
 stored nontrivial n = 5 values reproduced: 29/29 (29 graphs); with T = 1 zeros: 99/99.  ≥ 50 cross-checked new graphs: not reached.
 replay (lead, same loop, log [bench_n5_replay.log](bench_n5_replay.log)): 99/99, route per entry identical, periods Σ 172.11 s.
+after the REVIEW2.md fixes (same loop, log [bench_n5_review2.log](bench_n5_review2.log)): 99/99, route per entry identical, periods Σ 110.99 s.
 
 ## 5. Limits
 | class / case | bound (measured) |
@@ -184,11 +191,12 @@ replay (lead, same loop, log [bench_n5_replay.log](bench_n5_replay.log)): 99/99,
 | saved-source-polynomial C0023, C0024 | old reads a stored polynomial (0.01–0.03 s); fast recomputes: 1.82 s each |
 | 1000× (Σ ≤ 3.8 s) | (0,3,6) K4 determinants alone ≈ 0.75 × 279 s ≈ 2·10² s |
 | (0,3,6) K4 numerator size ([probe_numerator.log](probe_numerator.log)) | C0654, C0655, C0700, C0760, C0879: k = 0, deg P = 8, deg_{t_e} P ≤ 2, 6.8·10⁴–1.8·10⁵ terms in 19 variables; collapse 1.6 reads every term |
-| dense 15×15 blocks (e.g. C0221, widest layer 2152) | periods route > 1800 MB (Laplace and Bareiss); spred used (SP) |
-| n = 5, D = 3 | periods route > 1800 MB; spred only for SP graphs |
+| dense 15×15 blocks (e.g. C0221, widest layer 2152) | periods route > 1800 MB (Laplace and Bareiss); spred used (SP); since the basis choice of 1.3: blocks of the chosen basis (REVIEW2.md Fixes, finding 9) |
+| n = 6, D = 2, (2,0) | D2n6-335: product bound min(Π #terms, 𝔐_29) = 1.9·10⁸ > DET_MAX_TERMS ⇒ DeterminantBudget at 0.3 s; subject/atlas/validate_heavy.log: X32758 periods 20.5 s, 1568 MB, = db value; X00660, X32922 DeterminantBudget (bounds 1.9·10⁸, 8.5·10⁷) |
+| n = 5, D = 3 | periods route > 1800 MB; spred only for SP graphs; after the basis choice (validate_heavy.log): X01986 periods 7.4 s, 1910 MB, = db value; X30295: V8_1 at q = 8 not tabulated |
 | process RSS | allocator retention; ≈ 1.5 GB at end of bench; caches released above 1100 MB |
 | word ≠ ∅, n = 0 | NotImplementedError |
-| T = 1 polarization | n ∈ {2, 4} (odd n: zero route; n ≥ 6 not implemented) |
+| T = 1 polarization | n ∈ {2, 4} (odd n: zero route; n ≥ 6: NotImplementedError, SP: spred) |
 
 ## 6. Files (subject/fast/)
 | file | content |
@@ -197,6 +205,7 @@ replay (lead, same loop, log [bench_n5_replay.log](bench_n5_replay.log)): 99/99,
 | t1mod.py | T = 1 modular numerator (1.4) |
 | bench_fast.py, bench_fast.log | §3 benchmark, per-entry log and class table |
 | bench_fast_replay.log | §3 replay by the lead |
+| bench_fast_review2.log, bench_n5_review2.log | §3, §4 after the REVIEW2.md fixes |
 | probe_numerator.py, probe_numerator.log | §5 numerator size |
 | bench_n5.py, run_n5.sh, bench_n5.log, bench_n5_replay.log | §4 |
 | profile_old.py, profile_old.log, profile_old.err | stage profile of the old pipeline (timings; its match column compares raw labels, not the §3 equality) |

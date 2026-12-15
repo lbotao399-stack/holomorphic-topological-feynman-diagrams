@@ -1,0 +1,26 @@
+----------------------------------------------------------------------------------------------------
+cor:fixedvanish: R = real directions with X^a_f = 0, kappa^a = 0 (pullback to X^R_f = 0: dX^R_f = 0)
+PASS cor:fixedvanish: predicate => eq:fixed|_{dX^R_f=0} == 0 (exact), random graphs, D in {2,3}  {'inst': 400, 'pred': 148, 'pred & 0': 148, 'pred pair': 60, 'pred ctrl': 32, 'ctrl pair0': 153, 'ctrl pair0 nonzero': 153, 'ctrl ctrl': 27, 'ctrl ctrl nonzero': 3, 'pred odd': 56, 'ctrl ctrl2': 72, 'ctrl ctrl2 nonzero': 10}
+PASS cor:fixedvanish controls: pair with m_a = 0 (Pf^2 = 1) nonzero; pair with kappa^a, kappa^{a'} != 0: nonzero instances exist  m_a=0: 153/153 nonzero; kappa^a, kappa^{a'} != 0: 10/72 nonzero; only kappa^{a'} != 0: 3/27 nonzero
+----------------------------------------------------------------------------------------------------
+thm:unifvanish: (Z0)-(Z5) by own predicates (def:classes) => Omega^mix == 0; controls
+PASS thm:unifvanish: (Z0)v...v(Z5) => Omega^mix == 0 (exact, 2 random t each)  declared 5415/5415 zero; by condition {'Z0': 4326, 'Z1': 1732, 'Z2': 152, 'Z3': 4238, 'Z4': 172, 'Z5': 65}; sole condition {'Z0': 615, 'Z1': 234, 'Z3': 357, 'Z4': 13}
+   controls: no condition declared: 1445, nonzero 1390
+----------------------------------------------------------------------------------------------------
+thm:unifvanish, kernel line: (MA), (Z..)|_{kappa=mu=0} => lim_{eps->0} K^{eps,L}_mix = 0
+PASS triangle: (MA), conditions at kappa=mu=0 ['Z1'], Omega^mix|_{0} == 0, Omega^mix != 0 at kappa != 0, |K^{eps,1}| decreasing  eps=4^-1: 0.000e+00+3.945e-03i, eps=4^-3: 0.000e+00+4.629e-03i, eps=4^-5: 0.000e+00+1.511e-03i, eps=4^-7: 0.000e+00+4.011e-04i, eps=4^-9: 0.000e+00+1.017e-04i
+PASS C4: (MA), conditions at kappa=mu=0 ['Z1'], Omega^mix|_{0} == 0, Omega^mix != 0 at kappa != 0, |K^{eps,1}| decreasing  eps=4^-1: 0.000e+00-1.022e-02i, eps=4^-3: 0.000e+00-9.111e-03i, eps=4^-5: 0.000e+00-1.027e-03i, eps=4^-7: 0.000e+00-7.602e-05i
+----------------------------------------------------------------------------------------------------
+prop:bdryclass: Gamma 0-1-2-0, 0-3-2, 1-4; edges (0,1),(2,1),(2,0),(0,3),(3,2),(4,1); V_f={4}; t_e=e+1
+PASS U_1 = 63; chi_v = -1 (eta = -1)  U_1 = 63, chi = [-1, -1, -1, -1]
+DISAGREE prop:bdryclass proof 'U^sigma_0 in {215,359}'  over sigma in Sigma (|Sigma| = 64): U^sigma_0 in [63, 215, 351, 359]
+PASS eta-weighted sigma-sum: classes U^sigma_0 = 63, 351 cancel; 215, 359 survive (both (H,T))  (0,2): {Fraction(63, 1): '0', Fraction(215, 1): '-12/1505', Fraction(359, 1): '-24/2513', Fraction(351, 1): '0'}; (1,1): {Fraction(63, 1): '0', Fraction(215, 1): '1112/31605', Fraction(359, 1): '88/17591', Fraction(351, 1): '0'}
+PASS (H,T)=(0,2): [Omega^mix]_{dt_0125} = -12/(1505 sqrt(215*63)) - 24/(2513 sqrt(359*63))  computed (-4/2265025)sqrt(1505) + (-8/6315169)sqrt(2513); text (-4/2265025)sqrt(1505) + (-8/6315169)sqrt(2513)
+PASS (H,T)=(1,1), lambda = B^T chi_{e3}: [Omega^mix]_{dt_0123} = 1112/(31605*63 sqrt215) + 88/(17591*63 sqrt359)  computed (1112/428089725)sqrt(215) + (88/397855647)sqrt(359); text (1112/428089725)sqrt(215) + (88/397855647)sqrt(359)
+PASS partial = empty: Omega^mix == 0; predicates hold: (0,2) ['Z2', 'Z3'], (1,1) ['Z5', 'Z3']
+PASS partial = {0}, eta = -1: no (Z0)-(Z5) declared (consistent with Omega^mix != 0)  (0,2) [], (1,1) []; sum m_a = 4, N-1 = 5
+   Neumann eta = +1: chi_v = [1, 1, 1, -1]; (Z0) declared: True; Omega^mix == 0 for both (H,T): True; dt_0125: 0; dt_0123: 0
+DISAGREE prop:bdryclass origin 'Neumann (eta=1): same moduli, second terms with opposite sign'  eta = +1: chi = [1, 1, 1, -1], (Z0) (chi_v = 1, kappa_v = 0) holds, Omega^mix == 0 for (0,2) and (1,1): True
+====================================================================================================
+v11b: 0 FAIL, 2 DISAGREE; wall 259.4 s
+GUARD: exit 0, peak rss 186 MB, wall 259.7 s

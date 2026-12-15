@@ -205,10 +205,10 @@ def section_C():
 
 # ------------------------------------------------------------------ D: T = 1 fast routes (t1mod / symbolic / sp) with large sources
 
-def section_D():
+def section_D(plan=None):
     rng = random.Random(SEED + 4)
-    for D, n, big in [(2, 2, False), (2, 2, True), (3, 2, False), (3, 2, True), (4, 2, True), (2, 4, False),
-                      (2, 4, True)]:   # (3, 4, False): bug09 (label-dependent cost)
+    for D, n, big in plan or [(2, 2, False), (2, 2, True), (3, 2, False), (3, 2, True), (4, 2, True), (2, 4, False),
+                              (2, 4, True)]:   # (3, 4, False): bug09 (label-dependent cost); section D9
         H, T = D - 1, 1
         for rep in range(3 if n == 2 else 2):
             E = admissible_graph(rng, D, n)
@@ -261,7 +261,8 @@ def section_E():
     tri = [(0, 1), (1, 2), (2, 0)]                                   # C_3, (2,0)
     good = [[F(1), F(0)], [F(0), F(1)], [F(0)] * 2, [F(1), F(1)], [F(0), F(1)]]
     cases = [
-        ("float lam on a sparsity-zero graph", lambda: evaluate(dbl, 3, 0, [[0.5, 1.0, 0.0]] * 5), ValueError),
+        ("float lam on a sparsity-zero graph", lambda: evaluate(dbl, 3, 0, [[0.5, 1.0, 0.0]] * 5),
+         (ValueError, TypeError)),   # README section 5: TypeError for float data (= control on C_3); fixes 2026-12-14
         ("lam=None at H=3 on a sparsity-zero graph", lambda: evaluate(dbl, 3, 0, None), ValueError),
         ("lam with 2 rows (nv=6) on a sparsity-zero graph", lambda: evaluate(dbl, 3, 0, [[1, 0, 0]] * 2), ValueError),
         ("unbalanced nv rows on a sparsity-zero graph", lambda: evaluate(dbl, 3, 0, [[1, 0, 0]] * 6), ValueError),
@@ -362,12 +363,12 @@ def section_G():
 
 # ------------------------------------------------------------------ H: atlas non-SP graphs, random sources, covariance
 
-def section_H():
+def section_H(plan=None, t1_d3n4=False):
     import json
     rng = random.Random(SEED + 8)
     gs = json.load(open(common.REPO / "subject/atlas/graphs.json"))["graphs"]
-    plan = [("D2n3", 9, 120), ("D2n4", 6, 120), ("D3n3", 6, 120), ("D4n2", 3, 120), ("D4n3", 3, 120),
-            ("D5n2", 2, 120), ("D3n4", 2, 240), ("D5n3", 2, 120)]
+    plan = plan or [("D2n3", 9, 120), ("D2n4", 6, 120), ("D3n3", 6, 120), ("D4n2", 3, 120), ("D4n3", 3, 120),
+                    ("D5n2", 2, 120), ("D3n4", 2, 240), ("D5n3", 2, 120)]
     for fam, count, wall in plan:
         D, n = int(fam[1]), int(fam[3])
         pool = [g for g in gs if g["D"] == D and g["n"] == n and not g["sp"]]
@@ -377,7 +378,7 @@ def section_H():
         for rep in range(count):
             g = rng.choice(pool)
             # D3n4 at (2,1): polarization route of fast exceeds 2 GB on some labellings (bug09); T = 0 only
-            for T in ((0, 1) if n % 2 == 0 and fam != "D3n4" else (0,)):
+            for T in ((0, 1) if n % 2 == 0 and (fam != "D3n4" or t1_d3n4) else (0,)):
                 H = D - T
                 E0 = [tuple(e) for e in g["edges"]]
                 nv = g["nv"]
@@ -576,7 +577,9 @@ def section_K():
                                                           for k, (x, lab) in res.items())))
 
 
-SECTIONS = {"K": section_K, "J": section_J, "I": section_I, "H": section_H, "A": section_A, "B": section_B, "C": section_C, "D": section_D, "E": section_E, "F": section_F, "G": section_G}
+# D9, H9 (added with the fixes, REVIEW2.md 'Fixes'): the cases excluded above for finding 9
+SECTIONS = {"D9": lambda: section_D([(3, 4, False)]), "H9": lambda: section_H(t1_d3n4=True),   # H9 = runs 1, 2 of H
+            "K": section_K, "J": section_J, "I": section_I, "H": section_H, "A": section_A, "B": section_B, "C": section_C, "D": section_D, "E": section_E, "F": section_F, "G": section_G}
 
 if __name__ == "__main__":
     t0 = time.time()

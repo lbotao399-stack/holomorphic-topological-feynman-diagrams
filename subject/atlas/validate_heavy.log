@@ -1,0 +1,15 @@
+== heavy strata: seed 20261214, first 3 entries per stratum queue (validate_db.select order); wall 1100 s, rss 1800 MB; strata bare
+H=2 T=0 n=6 exact bare     X00660 fixed    ERROR - 1.1 s | GUARD: exit 1, peak rss 109 MB, wall 1.1 s | fast.DeterminantBudget: product of block determinants: up to 189246967 terms (29-minor of 35) > DET_MAX_TERMS = 16000000
+H=2 T=0 n=6 exact bare     X32922 fixed    ERROR - 1.1 s | GUARD: exit 1, peak rss 103 MB, wall 1.1 s | fast.DeterminantBudget: product of block determinants: up to 85023433 terms (29-minor of 35) > DET_MAX_TERMS = 16000000
+H=2 T=0 n=6 exact bare     X32758 fixed    PASS  fast:periods 20.5 s | GUARD: exit 0, peak rss 1568 MB, wall 20.5 s
+H=3 T=0 n=5 exact bare     X01986 fixed    PASS  fast:periods 7.4 s | GUARD: exit 0, peak rss 1910 MB, wall 7.3 s
+H=3 T=0 n=5 exact bare     X30295 fixed    ERROR - 3.2 s | GUARD: exit 1, peak rss 808 MB, wall 3.1 s | ArithmeticError: period lookup: {'missing': 'V8_1 at q=8 not tabulated'}
+H=3 T=0 n=5 exact bare     X00314 fixed    PASS  fast:sp 1.1 s | GUARD: exit 0, peak rss 120 MB, wall 1.1 s
+== H=2 T=0 n=6 exact bare     ERROR ERROR PASS
+== H=3 T=0 n=5 exact bare     PASS ERROR PASS
+== total PASS 3, FAIL 0, other 3; strata with a PASS: 2/2
+# word strata (python3 -u validate_heavy.py --rss 1800 --wall 1100 --strata word --log validate_heavy_word.log), partial at handback; full table in validate_heavy_word.log when PID 37658 ends:
+== heavy strata: seed 20261214, first 3 entries per stratum queue (validate_db.select order); wall 1100 s, rss 1800 MB; strata word
+H=2 T=0 n=6 exact word     X32831 fixed    SKIP  - 1100.6 s | GUARD: exit 0, peak rss 1545 MB, wall 1100.6 s | wall 1100 s
+H=2 T=0 n=6 exact word     X32833 fixed    SKIP  - 1978.2 s | GUARD KILL: rss 543 MB, wall 1225 s | GUARD KILL: rss 543 MB, wall 1225 s
+H=2 T=0 n=6 exact word     X32797 fixed    SKIP  - 1358.5 s | GUARD KILL: rss 571 MB, wall 1115 s | GUARD KILL: rss 571 MB, wall 1115 s

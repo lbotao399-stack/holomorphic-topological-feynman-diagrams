@@ -1,0 +1,35 @@
+----------------------------------------------------------------------------------------------------
+A. int_{X_b} Xi = Omega^mix at fixed t (eq:mixed; quadrature vs formula, all dt / dX_f coefficients)
+PASS I1 triangle: hol(Vf={1,2},X_f,mu,word e0) + real(Vf={2},kappa,X_f)  coefficients 20 (nonzero 7); rel dev 3.9e-05 (n=28) -> 5.4e-09 (n=36); 27.0s
+PASS I2 triangle: bdry real(Vf={2},eta=(+,-,-)) + hol(Vf={1,2},word e1^2,mu)  coefficients 20 (nonzero 15); rel dev 5.6e-06 (n=28) -> 2.7e-09 (n=36); 27.5s
+PASS I3 triangle: bdry real Vf=empty, eta=(+,+,-) (Sigma = unbalanced sigma)  coefficients 1 (nonzero 1); rel dev 1.4e-14 (n=48) -> 1.1e-14 (n=64); 0.1s
+PASS I4 banana (0,1),(1,0),(0,1): two bdry real Vf={1}, X_f != 0  coefficients 5 (nonzero 5); rel dev 5.7e-15 (n=60) -> 1.7e-14 (n=90); 0.0s
+PASS I5 triangle: hol Vf={2} (two bulk), words (1,1,0), mu, X_f  coefficients 4 (nonzero 3); rel dev 3.8e-06 (n=28) -> 1.1e-09 (n=36); 2.3s
+PASS I6 C4: real(Vf={1,3}) + bdry real(Vf={0,1,2}, Dirichlet eta=-1)  coefficients 126 (nonzero 85); rel dev 3.3e-14 (n=48) -> 3.5e-15 (n=64); 40.3s
+PASS I7 triangle D=3: real(Vf={0,1}) + hol(Vf={1,2}) + bdry real(Vf={0,2}, Neumann eta=+1)  coefficients 84 (nonzero 24); rel dev 1.8e-04 (n=24) -> 6.6e-07 (n=30); 101.1s
+PASS A'. triangle, all vertices on the boundary: Sigma = {sigma: s0 s1 s2 = -1} (signed-graph unbalanced), 20/20  20/20
+----------------------------------------------------------------------------------------------------
+B. Step 2 majorant: sum_e |(B^s X)_e|^2/t_e >= (1/L)(lambda_s/2 |X_b|^2 - ||B^s_f||^2 |X_f|^2)
+PASS B. random graphs, sigma in Sigma, t in [1/L,L]^I, X in C^V  8675/8675
+----------------------------------------------------------------------------------------------------
+C. bulk line (d = empty, V_f={v*}, X_f=0): Omega^mix = varsigma^ext Omega^kappa prod y^m (exact)
+PASS C. U^sigma_a = U, Phi = -P, form = varsigma^ext i^{nT} W prod y^m; atlas graphs N<=9, T in {0,1,2}, random words  78/78 (nonzero 78)
+----------------------------------------------------------------------------------------------------
+D. eq:local => (MA) on bulk lines (atlas, N <= 11)
+PASS D. admissible atlas graphs: eq:local holds and bulk line satisfies (MA)  local 117/117, (MA) 117/117
+PASS D'. control: N=5=2n+1, D=2, bigon subgraph (2 ell = 2 > |A|-1 = 1): (MA) fails  first violation A = (0, 1), sum ell = 2
+----------------------------------------------------------------------------------------------------
+E. (MA): lim_{eps->0} K^{eps,L}_mix = K^mix = int_{RP^{N-1}} Omega^mix|_{kappa=mu=0}
+PASS E1 banana (0,1),(1,0),(0,1), bdry real Vf={1}, eta=(+,-,+): (MA) holds; horizontal; |K^{eps,L}-K^mix| decreasing to < 2 pct at eps=4^-10  K^mix=-12.5663667949 (2.4e-05); L=1 eps=4^-2: -5.399175; L=1 eps=4^-4: -10.500939; L=1 eps=4^-6: -12.038948; L=1 eps=4^-8: -12.433960; L=1 eps=4^-10: -12.533236; L=2 eps=4^-2: -6.952104; L=2 eps=4^-4: -11.070748; L=2 eps=4^-6: -12.191269; L=2 eps=4^-8: -12.472608; L=2 eps=4^-10: -12.542932; 12.8s
+PASS E2 triangle, hol Vf={2} word (1,0,1), mu + hol Vf={0}, mu: (MA) holds; horizontal; |K^{eps,L}-K^mix| decreasing to < 2 pct at eps=4^-10  K^mix=0.0033750000 (7.9e-15); L=1 eps=4^-2: 0.002758; L=1 eps=4^-4: 0.003339; L=1 eps=4^-6: 0.003373; L=1 eps=4^-8: 0.003375; L=1 eps=4^-10: 0.003375; L=2 eps=4^-2: 0.003108; L=2 eps=4^-4: 0.003363; L=2 eps=4^-6: 0.003375; L=2 eps=4^-8: 0.003375; L=2 eps=4^-10: 0.003375; 0.5s
+PASS E3 triangle+pendant (0,1),(1,2),(2,0),(0,3), hol Vf={3} word e2, mu + real Vf={1,3}, kappa: (MA) holds; horizontal; |K^{eps,L}-K^mix| decreasing to < 2 pct at eps=4^-8  K^mix=-0.1256636634 (2.7e-07); L=1 eps=4^-2: -0.043957; L=1 eps=4^-4: -0.101571; L=1 eps=4^-6: -0.119540; L=1 eps=4^-8: -0.124130; 24.4s
+----------------------------------------------------------------------------------------------------
+F. cor:T2limit: polygon(H+3), (H,T)=(H,2), L=1
+PASS F. H=0  (MA) True; Omega^mix|_{kappa=0} == 0 exactly: True; K^{1/4,1}_mix = -0.0128604274 = i^{nT} x (calc:controls 0.0128604274; controls.jsonl value_pos 0.012860427372); eps=4^-k: 1:-1.286e-02, 2:-1.359e-02, 3:-7.009e-03, 4:-2.738e-03, 5:-9.365e-04, 6:-2.975e-04, 7:-9.023e-05, 9:-7.622e-06, 11:-6.003e-07; 0.3s
+PASS F. H=1  (MA) True; Omega^mix|_{kappa=0} == 0 exactly: True; K^{1/4,1}_mix = -0.0057915527 = i^{nT} x (calc:controls 0.0057915527; controls.jsonl value_pos 0.005791552661); eps=4^-k: 1:-5.792e-03, 2:-1.095e-02, 3:-7.035e-03, 4:-3.032e-03, 5:-1.091e-03, 6:-3.570e-04, 7:-1.104e-04; 5.6s
+PASS F. H=2  (MA) True; Omega^mix|_{kappa=0} == 0 exactly: True; K^{1/4,1}_mix = -0.0223617956 = i^{nT} x (calc:controls 0.0223617956; controls.jsonl value_pos 0.022361795619); eps=4^-k: 1:-2.236e-02, 2:-7.705e-02, 3:-6.196e-02, 4:-2.945e-02, 5:-1.114e-02, 6:-3.748e-03; 70.3s
+PASS F. H=3  (MA) True; Omega^mix|_{kappa=0} == 0 exactly: True
+PASS F. H=4  (MA) True; Omega^mix|_{kappa=0} == 0 exactly: True
+====================================================================================================
+v11a: 0 FAIL; wall 327.3 s
+GUARD: exit 0, peak rss 552 MB, wall 327.7 s

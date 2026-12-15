@@ -77,7 +77,7 @@ Guard: `G="python3 subject/atlas/guard.py --rss 2000 --wall 1200 --"`, run from 
 | proof ingredients of (iii) | same | same | P1 94/94, P2 94/94, P3 94/94, P4a 74/74, P4b 81/81, P4c 94/94 | |
 | thm:unifvanish on atlas db.json (33196 entries) | `$G python3 subject/foundations/unified/check_vanishing.py 0 1` | `check_vanishing_atlas.log`, `check_vanishing_atlas_cases.log` | declared 662 (Z1 491, Z3 167, Z4 4), value 0: 662/662; zeros outside hypotheses 404 (402 with $\Omega\ne0$ at a rational $t$) | 1527 MB, 220.6 s |
 | thm:unifvanish targeted random ($\kappa$, words, defects, $\partial$) | `$G python3 subject/foundations/unified/check_vanishing.py 30 0` | `check_vanishing.log`, `check_vanishing_cases.log` | Z0, Z1, Z2, Z3a, Z3b, Z3c, Z4, Z5: 30/30 each $\Omega=0$, formula = route 2; controls nonzero 25/25, 12/12, 1/1, 23/25, 13/16, 12/13, 7/8, 21/23 (114/123); Z3a doubled edge, Z3b $k\ge2$ internal families, Z3c $\partial$ term needed | 41 MB, 133.3 s |
-| prop:bdryclass | same | same | Dirichlet, Neumann: route 1 = formula = route 2 exact, coefficient $\ne0$, bulk version $=0$ | |
+| prop:bdryclass | same | same | Dirichlet; Neumann with $e_3,e_4,e_5$ reversed ($(3,0),(2,3),(1,4)$): route 1 = formula = route 2 exact, coefficient $\ne0$, bulk version $=0$; Neumann in the text's orientation: (Z0), $\Omega^{\rm mix}\equiv0$ (v11) | |
 
 ## 5. Open
 

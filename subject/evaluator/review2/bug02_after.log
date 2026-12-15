@@ -1,0 +1,6 @@
+lam=None                   non-admissible graph: ValueError                       | admissible control: ValueError (expected ValueError/TypeError)
+float rows                 non-admissible graph: TypeError                        | admissible control: TypeError (expected ValueError/TypeError)
+2 rows (nv-1 = 5 needed)   non-admissible graph: ValueError                       | admissible control: ValueError (expected ValueError/TypeError)
+nv rows, not balanced      non-admissible graph: ValueError                       | admissible control: ValueError (expected ValueError/TypeError)
+RESULT no failure
+GUARD: exit 0, peak rss 5 MB, wall 0.5 s

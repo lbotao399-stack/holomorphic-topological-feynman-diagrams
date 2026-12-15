@@ -121,6 +121,77 @@ $(H,T)$, $T\ge1$, one boundary direction, uniform $\eta$, $V_f^\partial=\emptyse
 \end{calculation}
 \origin{replay: \Repo{subject/physics/boundary/bdry_rows.py} (W1--W6).}
 
+\begin{proposition}[Two tangential topological directions]\label{prop:bdry03}
+$H=0$, data of Definition~\ref{def:mixed}, self-loops allowed, $u^b_f\ge0$ ($b\in\partial$), boundary sources $s_v\in\{1,\,c_v,\,e^{2\mathrm i\kappa_vu_v}\}$; $a\ne a'\notin\partial$:
+\begin{equation}\label{eq:bdry03}
+\rbox{\begin{gathered}
+V^a_f=V^{a'}_f,\quad X^a_f=X^{a'}_f=0,\quad dX^a_f=dX^{a'}_f=0,\quad \kappa^a=\kappa^{a'}=0,\quad m_a\ge1\\
+\Longrightarrow\quad \int_{X_b}\Big(\bigwedge_eP_e\Big)\prod_vs_v=0\ \ \text{on }\R^I_{>0},\qquad \mathcal K^{\varepsilon,L}_{\rm mix}=0\ \ (0<\varepsilon<L\le\infty)
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Self-loop} $e=(v,v)$: $(B^aX^a)_e=0$, $p^a_e=P_{t_e}(0)=0$ \eqref{eq:bdryprop}.
+\step{2}{Fubini} $\sigma\notin\Sigma$: $[dX_b]$-coefficient $\equiv0$ (Step~4 of Theorem~\ref{thm:bdry}); $\sigma\in\Sigma$: majorant of Step~2 of Theorem~\ref{thm:unified}, $|s_v|\le1$:
+\begin{equation*}
+\int_{X_b}\Big(\bigwedge_eP_e\Big)\prod_vs_v=\varsigma\,\Theta_0\wedge\dots\wedge\Theta_{D-1},\qquad \Theta_b=\int_{X^b_b}\Big(\bigwedge_ep^b_e\Big)\prod_vs^b_v .
+\end{equation*}
+\step{3}{Pair} Corollary~\ref{cor:fixedvanish} on $\{a,a'\}$: $\bar J^a=0$, $\bar\psi^a_r=0$, $U_a=U_{a'}$, $\mathcal A^a=\mathcal A^{a'}$; Theorem~\ref{thm:square}:
+\begin{equation*}
+\Theta_a=\Theta_{a'}=U_a^{-1/2}\Pf(\mathcal A^a),\qquad \Theta_a\wedge\Theta_{a'}=U_a^{-1}\Pf(\mathcal A^a)\wedge\Pf(\mathcal A^a)=0 .
+\end{equation*}
+\step{4}{Kernel} $\mathcal K^{\varepsilon,L}_{\rm mix}=\int_{\partial_{\rm UV}[\varepsilon,L]^I}0=0$. \qedhere
+\end{proof}
+\origin{(Z2) of Theorem~\ref{thm:unifvanish} at fixed $t$, with plain sources at odd vertices, self-loops and $u_f>0$; one tangential direction: Calculation~\ref{calc:bdrypsm}.}
+
+\begin{calculation}[$(0,3)$ boundary kernels, one and two loops]\label{calc:bdry03}
+\step{1}{Graph} $X=\R^2\times[0,\infty)$, $\partial=\{2\}$; root $v_*$ at $x^0=x^1=0$; $W$: $b=|W|$ vertices at $u=0$; $V^2_f\in\{W,\,W\cup\{v_*\}\}$:
+\begin{equation*}
+m_0=m_1=n,\quad m_2=N-|V^2_b|,\quad \text{(MA)}:\ |V^2_b|=2n+1;\qquad
+\begin{array}{c|c|c}
+n&V^2_f&\#\text{graphs},\ b=0,1,2\\\hline
+1&W&C_3;\ 2;\ 7\\
+1&W\cup\{v_*\}&C_4;\ 3;\ 8\\
+2&W&\Theta_{222}\ (2);\ 19\\
+2&W\cup\{v_*\}&\Theta_{133}\ (2),\ \Theta_{223}\ (3);\ 50
+\end{array}
+\end{equation*}
+\step{2}{Rules} $V^0_f=V^1_f=\{v_*\}$, $X_f=0$, $dX_f=0$, $\kappa=0$; $\eta\in\{\pm1\}^I$, $(\bar e,-\eta_e)\mapsto-P_e$; $Q^\partial_n$: \eqref{eq:Q} with $\mathcal K^{\rm mix}$ of Step~1.
+\step{3}{Integral} Proposition~\ref{prop:bdry03}, Step~2; $\Theta_2$ at $dX_f=0$, Proposition~\ref{prop:bdrycycle}; $n=2$: $\Theta_0=0$ iff the two cycles lie in different blocks:
+\begin{equation*}
+\begin{gathered}
+\Theta_0=\Theta_1\ \begin{cases}=0&n=1\ \text{(Z1)}\\ \ne0&n=2,\ \text{2-connected core}\end{cases},\qquad \Theta_0\wedge\Theta_1=0,\\
+\Theta_2(C_3)=\begin{cases}\eta/2&\eta_e\equiv\eta\\0&\text{mixed}\end{cases},\qquad \Theta_2(C_4)=0 .
+\end{gathered}
+\end{equation*}
+\step{4}{Value}
+\begin{equation}\label{eq:bdry03val}
+\rbox{\mathcal K^{\rm mix}(\Gamma;\eta)=0\ \ \text{for every graph of Step 1 and every }\eta,\qquad Q^\partial_1=Q^\partial_2=0}
+\end{equation}
+\end{calculation}
+\origin{replay: \Repo{subject/physics/boundary03/b03_kernels.py}, \Repo{subject/physics/boundary03/b03_controls.py}; record \Repo{subject/physics/boundary03/B03.md}.}
+
+\begin{calculation}[$(0,3)$ boundary rows]\label{calc:bdry03rows}
+\step{1}{Image data} Lagrangian $L=\mathcal E_\Phi\subset\mathcal E_\Phi\oplus\mathcal E_\Psi$, split by letters; edges $\Phi\to\Psi$, $\Psi|=0$, $\eta=-1$ \eqref{eq:bdryphys}.
+\step{2}{Rows} Proposition~\ref{prop:bdry03}, Calculation~\ref{calc:bdry03}:
+\begin{equation*}
+\begin{array}{l|l|l}
+\text{theory, boundary condition}&\text{image data}&Q^\partial_n,\ n\le2\\\hline
+\text{CS},\ \mathfrak g=\mathfrak l\oplus\mathfrak l'\ \text{isotropic},\ A|\in\mathfrak l&\Phi=A_{\mathfrak l},\ \Psi=A_{\mathfrak l'}&0\\
+\text{RW},\ L\subset X\ \text{holomorphic Lagrangian, trivial fibration}&\Phi\in TL,\ \Psi\in NL&0\\
+3d\ \mathcal N=4\ \text{A/B twist},\ \mathscr N,\ \mathscr D,\ \text{Lagrangian hypers}&\text{Definition~\ref{def:bdryphys}}&0\\
+\text{CS chiral},\ A_{\bar z}|=0,\ L=\Omega^{1,\bullet}(\partial X)\otimes\mathfrak g&\text{form type}&\text{not of image type}\\
+\text{DW, finite }G&\mathrm{Lie}(G)=0&\text{no propagator}
+\end{array}
+\end{equation*}
+\step{3}{Chiral level} $(1,1)$ presentation, Calculation~\ref{calc:bdrygauge}; DGP \S2.5.4: $k_{\rm bos}=k-h\,\mathrm{sgn}\,k$; EMSS: $\mathrm{CS}_{k_{\rm bos}}\to\mathrm{WZW}_{k_{\rm bos}}$:
+\begin{equation*}
+k_\partial\overset{n=1}{=}k-h=k_{\rm bos}\ \ (k>h),\qquad k=k_{\rm bos}+h\ \ \text{in}\ \ q=e^{2\pi\mathrm i/(k_{\rm bos}+h)},\qquad n=2\ \text{at}\ (1,1):\ \text{open}.
+\end{equation*}
+\step{4}{Schemes} YM regulator: $k_{\rm bos}\to k_{\rm bos}+h\,\mathrm{sgn}\,k_{\rm bos}$ at one loop, $\beta=0$ to three loops \cite{CSW}; higher covariant derivatives: no shift \cite{GMR}.
+\end{calculation}
+\origin{EMSS \cite{EMSS}; $q$: \cite{Witten1989}; KRS \cite{KRS}; DW \cite{DW}.}
+
 \begin{proposition}[No image representation for $\mathrm{Im}\,z\ge0$]\label{prop:bdryhol}
 \begin{equation*}
 \begin{gathered}P=\frac{2\bar Z\,dU-U\,d\bar Z}{4r^3},\quad Z=z_x-z_y,\quad U=u_x-u_y,\quad r^2=|Z|^2+U^2,\\ d'=\bar\partial+d_u\ \bmod(dz_x,dz_y),\quad \phi_R(x,y)=x-Ry .\end{gathered}
