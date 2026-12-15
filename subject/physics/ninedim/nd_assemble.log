@@ -1,0 +1,33 @@
+## (H,T) = (2,1), sl_3, kappa = tr; 3 ghosts + 1 top form; v_H = 4, R~ = -256
+   theta(1, 3, 3): sigma_W = -1, |Aut| = 4, K/pi = [(Fraction(-1, 20), (1, 2), (3, 4))]
+   theta(2, 2, 3): sigma_W = -1, |Aut| = 4, K/pi = [(Fraction(1, 30), (1, 2), (3, 4))]
+   seed 0 theta(1, 3, 3): sum_beta sgn C K/(pi pre) = 10368, contribution x (4pi)^{5}/pi = 41472/5
+   seed 0 theta(2, 2, 3): sum_beta sgn C K/(pi pre) = -10368, contribution x (4pi)^{5}/pi = 27648/5
+   seed 0: det(h x p) = -24;  D_O = 27/2 pi^{-4};  D_Q = -384;  a^2 = -D_O/D_Q = 9/256 pi^{-4}
+            D_O/det = -9/16 pi^{-4}, D_Q/det = 16
+   seed 1 theta(1, 3, 3): sum_beta sgn C K/(pi pre) = 55296, contribution x (4pi)^{5}/pi = 221184/5
+   seed 1 theta(2, 2, 3): sum_beta sgn C K/(pi pre) = -55296, contribution x (4pi)^{5}/pi = 147456/5
+   seed 1: det(h x p) = -128;  D_O = 72 pi^{-4};  D_Q = -2048;  a^2 = -D_O/D_Q = 9/256 pi^{-4}
+            D_O/det = -9/16 pi^{-4}, D_Q/det = 16
+## (H,T) = (4,1), sl_3, kappa = tr; 7 ghosts + 1 top form; v_H = 16, R~ = 65536
+   theta(1, 5, 5): sigma_W = -1, |Aut| = 4, K/pi = [(Fraction(1, 5184), (1, 2, 3, 4), (5, 6, 7, 8))]
+   theta(2, 4, 5): sigma_W = -1, |Aut| = 2, K/pi = [(Fraction(-1, 9072), (1, 2, 3, 4), (5, 6, 7, 8))]
+   theta(3, 3, 5): sigma_W = -1, |Aut| = 4, K/pi = [(Fraction(1, 10080), (1, 2, 3, 4), (5, 6, 7, 8))]
+   theta(3, 4, 4): sigma_W = -1, |Aut| = 4, K/pi = [(Fraction(-1, 22680), (1, 2, 3, 4), (5, 6, 7, 8)), (Fraction(1, 22680), (1, 2, 3, 5), (4, 6, 7, 8)), (Fraction(-1, 22680), (1, 2, 4, 5), (3, 6, 7, 8))]
+   seed 0 theta(1, 5, 5): sum_beta sgn C K/(pi pre) = 340867989504, contribution x (4pi)^{9}/pi = 67331948544
+   seed 0 theta(2, 4, 5): sum_beta sgn C K/(pi pre) = -340867989504, contribution x (4pi)^{9}/pi = 76950798336
+   seed 0 theta(3, 3, 5): sum_beta sgn C K/(pi pre) = 340867989504, contribution x (4pi)^{9}/pi = 173139296256/5
+   seed 0 theta(3, 4, 4): sum_beta sgn C K/(pi pre) = -511301984256, contribution x (4pi)^{9}/pi = 115426197504/5
+   seed 0: det(h x p) = -608832;  D_O = 770553 pi^{-8};  D_Q = -201995845632;  a^2 = -D_O/D_Q = 1/262144 pi^{-8}
+            D_O/det = -81/64 pi^{-8}, D_Q/det = 331776
+            cs-class: o'(x) = -49315392 (/det = 81), 1/2{j,j}(x) = 12624740352 (/det = -20736)
+            U' = D_O 1024 pi^8/(v_H o') = -1;  eps = D_Q/(v_H 1/2{j,j}) = -1;  eps U' = 1
+   seed 1 theta(1, 5, 5): sum_beta sgn C K/(pi pre) = -7668006912, contribution x (4pi)^{9}/pi = -1514668032
+   seed 1 theta(2, 4, 5): sum_beta sgn C K/(pi pre) = 7668006912, contribution x (4pi)^{9}/pi = -12117344256/7
+   seed 1 theta(3, 3, 5): sum_beta sgn C K/(pi pre) = -7668006912, contribution x (4pi)^{9}/pi = -27264024576/35
+   seed 1 theta(3, 4, 4): sum_beta sgn C K/(pi pre) = 11502010368, contribution x (4pi)^{9}/pi = -18176016384/35
+   seed 1: det(h x p) = 13696;  D_O = -17334 pi^{-8};  D_Q = 4544004096;  a^2 = -D_O/D_Q = 1/262144 pi^{-8}
+            D_O/det = -81/64 pi^{-8}, D_Q/det = 331776
+            cs-class: o'(x) = 1109376 (/det = 81), 1/2{j,j}(x) = -284000256 (/det = -20736)
+            U' = D_O 1024 pi^8/(v_H o') = -1;  eps = D_Q/(v_H 1/2{j,j}) = -1;  eps U' = 1
+# done in 35.8 s

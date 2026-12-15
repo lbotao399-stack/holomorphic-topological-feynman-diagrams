@@ -1,0 +1,23 @@
+## (A) n = 2 decorated thetas (shapes l_i + l_j >= 6, sum = 11)
+theta(1, 5, 5) |Aut| = 4: one J_1 / one I_2: 3 orbits (junction 1, bivalent 2);  two J_1: 15 orbits (#junctions occupied 0/1/2: 10/4/1)
+theta(2, 4, 5) |Aut| = 2: one J_1 / one I_2: 6 orbits (junction 1, bivalent 5);  two J_1: 25 orbits (#junctions occupied 0/1/2: 16/8/1)
+theta(3, 3, 5) |Aut| = 4: one J_1 / one I_2: 4 orbits (junction 1, bivalent 3);  two J_1: 18 orbits (#junctions occupied 0/1/2: 11/6/1)
+theta(3, 4, 4) |Aut| = 4: one J_1 / one I_2: 4 orbits (junction 1, bivalent 3);  two J_1: 16 orbits (#junctions occupied 0/1/2: 10/5/1)
+totals: hbar^3 (one J_1): 17 decorated thetas;  hbar^4: two J_1: 74, one I_2: 17
+leg types of J_1 = eps^{ijkl} T(A, d_iA, d_jA, d_kA, d_lA): junction internal legs {A,d,d} or {d,d,d}; bivalent {A,d} or {d,d}; each internal d_i = current insertion y^i_e (htk word), external d_i = p_i
+arity check: thetas 8 bivalent I_0 legs + 2 per J_1 + 4 per I_2: hbar^3 10, hbar^4 12;  trees {j,i_3}: 5+9-2 = 12, (1/2){i_2,i_2}: 7+7-2 = 12
+## (B) n = 4, pure I_0: N = 21, |V| = 18 (6 trivalent, 12 bivalent = 12 external legs)
+skeletons (cubic, loopless, connected, bridgeless, 6 vertices): 5
+skeleton 0 multi  [(0, 1), (0, 1), (0, 2), (1, 3), (2, 3), (2, 4), (3, 5), (4, 5), (4, 5)]: |Aut_edge| = 16, sparse subdivisions 2025 (labelled), 207 graphs up to iso, sum 1/|Aut| = 2025/16, SP: True, max multiplicity 2
+skeleton 1 multi  [(0, 1), (0, 1), (0, 2), (1, 3), (2, 4), (2, 4), (3, 5), (3, 5), (4, 5)]: |Aut_edge| = 48, sparse subdivisions 125 (labelled), 10 graphs up to iso, sum 1/|Aut| = 125/48, SP: True, max multiplicity 2
+skeleton 2 multi  [(0, 1), (0, 1), (0, 2), (1, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)]: |Aut_edge| = 8, sparse subdivisions 6260 (labelled), 975 graphs up to iso, sum 1/|Aut| = 6260/8, SP: False, max multiplicity 2
+skeleton 3 K33    [(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5)]: |Aut_edge| = 72, sparse subdivisions 48165 (labelled), 759 graphs up to iso, sum 1/|Aut| = 48165/72, SP: False, max multiplicity 1
+skeleton 4 prism  [(0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (2, 5), (3, 4), (3, 5), (4, 5)]: |Aut_edge| = 12, sparse subdivisions 32400 (labelled), 2826 graphs up to iso, sum 1/|Aut| = 32400/12, SP: False, max multiplicity 1
+total four-loop tight (4,1) graphs (12 bivalent external vertices): 4777
+pilot K33 subdivision [0, 0, 0, 0, 0, 2, 3, 3, 4]: N = 21, |V| = 18, loops = 4; brute.density (T=1, H=4) at one rational point: 3.65 s, D = -122475049540753868/181827759857011652358684141890117485059
+pilot prism subdivision [0, 0, 0, 3, 0, 0, 2, 3, 4]: N = 21, |V| = 18, loops = 4; brute.density (T=1, H=4) at one rational point: 3.67 s, D = 92042315179117509528/170862134255949979235417445180436996584
+pilot theta(1,5,5) word None: htk.kernel_exact (T=1, check=1) 0.013 s, K = -7/72*pi
+pilot theta(1,5,5) word {(1, 0): 1}: htk.kernel_exact (T=1, check=1) 0.013 s, K = 469/1980*pi
+pilot theta(1,5,5) word {(1, 0): 1, (2, 1): 1}: htk.kernel_exact (T=1, check=1) 0.014 s, K = -1477/2145*pi
+pilot theta(1,5,5) word {(1, 0): 1, (2, 1): 1, (6, 2): 1, (7, 3): 1}: htk.kernel_exact (T=1, check=1) 0.042 s, K = 6087053/16409250*pi
+# done in 10.6 s
