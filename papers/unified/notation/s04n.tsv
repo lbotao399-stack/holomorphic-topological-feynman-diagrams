@@ -1,0 +1,33 @@
+# regex	symbol	label	meaning
+\\operatorname\{def\}	\operatorname{def}(\Gamma)	def:nl-amplitude	deficit $D|V|-D-1-(D-1)N$
+\\mathsf P\^\{\\rm cl\}	\mathsf P^{\rm cl}_e	def:nl-amplitude	closed propagator, $c=1$ holomorphic, $c=\frac12$ real
+\\mathsf G\^\{\\rm cl\}	\mathsf G^{\rm cl}_a	def:nl-amplitude	$\mathsf G_a$ with $dt_e\mapsto c_a\,dt_e$
+\\Omega\^\{\\rm pos\}	\Omega^{\rm pos}_\Gamma	def:nl-amplitude	position form: fiber integral of closed propagators
+(?<!\\hat\{)\\mathscr A(?![A-Za-z])	\mathscr A_\Gamma, \mathscr A^{(j)}_\Gamma	def:nl-amplitude	position amplitude, its part of $\lambda$-degree $j$
+\\mathcal K\^\{\\rm cl\}	\mathcal K^{\rm cl}_\Gamma	def:nl-amplitude	Schwinger integral of $\Omega^{\rm pos}_\Gamma$, bulk
+\\Omega\^\{\\rm (line|plane)\}	\Omega^{\rm line}_\Gamma, \Omega^{\rm plane}_\Gamma	def:nl-amplitude	position form, vertex $0$ on the topological line, holomorphic plane
+\\mathcal K\^\{\\rm (line|plane)\}	\mathcal K^{\rm line}_\Gamma, \mathcal K^{\rm plane}_\Gamma	def:nl-amplitude	Schwinger integrals of $\Omega^{\rm line}_\Gamma$, $\Omega^{\rm plane}_\Gamma$
+\\mathscr B	\mathscr B_\Gamma	def:nl-amplitude	pairing of $\mathscr A_\Gamma$ with $dz\,e^{\lambda_0z}$ on $S^2$
+\\mathscr I	\mathscr I_\Gamma(u_0)	def:nl-amplitude	latitude-circle integral of $dz\,e^{\lambda_0z}\mathscr A_\Gamma$
+\\omega_\{S\^2\}	\omega_{S^2}	def:nl-amplitude	area form of the unit sphere
+(?<![A-Za-z\\])x_(\\pm|\+|-)	x_\pm	def:nl-amplitude	poles $(0,0,\pm1)$
+\[\\cdot\]_m	[\cdot]_m	def:nl-amplitude	part of degree $m$ in $(\lambda_v)_{v\ne v_*}$
+\\theta\^\{\\rm (hol|re)\}	\theta^{\rm hol}_e, \theta^{\rm re}_e	lem:nl-conv	one-form factors of $\mathsf P_e$
+\\deg_\{dX\}	\deg_{dX}	prop:nl-degrees	degree in $dX_f$
+\\partial\^a_\{V_f\}	\partial^a_{V_f}	prop:nl-degrees	simultaneous translation of the fixed vertices, direction $a$
+\\Gamma_\{abc\}	\Gamma_{abc}	calc:nl-moyal	three fixed vertices, $a$, $b$, $c$ edges $(0,1)$, $(0,2)$, $(1,2)$
+\\hat\{\\mathscr A\}	\hat{\mathscr A}_\Gamma	calc:nl-moyal	$(-\sqrt\pi)^{-N}\mathscr A_\Gamma$
+\\mathsf D_\{	\mathsf D_{ij}	calc:nl-moyal	Poisson bidifferential operator
+(?<!_)\\star(?![A-Za-z])	\star	calc:nl-moyal	Moyal product
+\[\\cdot\]_\{\\rm diag\}	[\cdot]_{\rm diag}	calc:nl-moyal	restriction $(q_i,p_i)=(q,p)$
+K_4-\(	K_4-(ij)	calc:nl-dict0	$K_4$ minus the edge $(ij)$
+C_4\^\{\\rm opp\}	C_4^{\rm opp}	fig:nl-graphs	four-cycle, fixed vertices opposite
+C_4\^\{\\rm adj\}|\{\\rm paw\}'	C_4^{\rm adj}, {\rm paw}', {\rm paw}''	calc:nl-delta1	$\operatorname{def}=1$ graphs with $\mathscr A_\Gamma=0$
+\\Gamma_A(?![A-Za-z])|\\Gamma/A	\Gamma_A, \Gamma/A	calc:nl-homotopy	piece and quotient of the face $A$
+\\epsilon_A	\epsilon_A	calc:nl-homotopy	sign of the face $A$
+(?<![A-Za-z\\])E'	E', E'_x, E'_0	prop:nl-pole	scaling field of $\mathsf P^{\rm cl}_e$, its projections
+\\Gamma\+\(0,v_\*\)	\Gamma+(0,v_*)	calc:nl-pairings	$\Gamma$ with the edge $(0,v_*)$ appended last
+\\C\[\\lambda\]_	\C[\lambda]_m	prop:nl-nodict	homogeneous polynomials of degree $m$ in $(\lambda_v)_{v\ne v_*}$
+\\Delta\^\{N-1\}	\Delta^{N-1}	prop:nl-nodict	closed simplex $\sum_et_e=1$
+Z_\\partial|(?<![A-Za-z\\])Z'	Z, Z', Z_\partial	prop:nl-nodict	chain in $\Delta^{N-1}$, filling chain, boundary part
+\\tau_\\rho	\tau_\rho	prop:nl-nodict	scaling $(t,X,\lambda)\mapsto(\rho^2t,\rho X,\lambda/\rho)$

@@ -1,0 +1,63 @@
+\begin{abstract}\label{abs:start}
+A Feynman diagram of a holomorphic--topological theory on $\C^H\times\R^T$ is one projective integral of four factors: insertions, Kirchhoff polynomial, topological Pfaffian, source currents.
+
+Part~\ref{part:A} fixes axioms, Batalin--Vilkovisky brackets, kernels and admissible graphs for fourteen pairs $(H,T)$, from $(0,1)$ to $(5,1)$.
+
+Part~\ref{part:B} gives one chapter per method: Schwinger representation, vanishing and locality, moves and reach, circuits and series, periods, values and evaluator, quantization.
+\begin{equation}\label{eq:abs}
+\begin{gathered}
+\rbox{\begin{gathered}n\ge1,\ \ T\ge2\ \text{or}\ (T=1,\ n\ \text{odd}):\ \ \mathcal K_\Gamma(\lambda;m)=0\quad(\text{Cor.~\ref{cor:vanishing}});\\
+\Gamma\in\mathcal G_{H,T}(n),\ n\ge1,\ T\le1:\ \ [\lambda^\beta]\,\mathcal K_\Gamma(\lambda;m)\in\mathcal P_{q_\Gamma}(\Gamma),\quad q_\Gamma=(n+1)\big(H+\tfrac T2\big)+|m|\quad(\text{Thm.~\ref{thm:per-expansion}});\\
+\text{every }(H,T),\ \text{superfields, zero topological momentum, quantum master equation}:\\ \textstyle\sum_{a+b=n}Q_aQ_b=0\ \ (n\ge0)\quad(\text{Thm.~\ref{thm:phy-Qall}})\end{gathered}}\\
+\mathcal K_\Gamma(\lambda;m):\ \text{kernel of a graph }\Gamma\text{ with }n\text{ loops, sources }\lambda,\ |m|\ \text{derivative insertions};\\
+\mathcal G_{H,T}(n):\ \text{admissible graphs},\ |I|=(H+T)n+1\ \text{edges};\qquad U_\Gamma:\ \text{Kirchhoff polynomial};\\
+t_e:\ \text{Schwinger parameter of edge }e;\qquad [\lambda^\beta]:\ \text{coefficient of a source monomial};\\ E=\textstyle\sum_et_e\partial_{t_e};\qquad \textstyle\sum_n\hbar^nQ_n:\ \text{quantum supercharge};\\
+\mathcal P_q(\Gamma)=\operatorname{span}_\Q\Big\{\textstyle\int_{\R^I_{>0}/\R_{>0}}\prod_et_e^{\alpha_e-1}\,U_\Gamma^{-q}\,\iota_E\bigwedge_edt_e:\ \alpha\in\Z^I_{>0},\ \text{finite}\Big\}.
+\end{gathered}
+\end{equation}
+Series--parallel kernels lie in $\Q[\lambda]$ at $T=0$ and in $\pi^k\Q[\lambda]$, one $k$ per graph, at $T=1$; wheels $W_n$ with $n$ spokes span $\Q+\sum_{j=2}^{n-1}\Q\,\zeta(2j-1)$ at integer $q\ge3$ (\ref{cor:spkernel}, \ref{thm:wheels}).
+
+At $T=0$ every admissible kernel through three loops lies in $(\Q+\Q\zeta(3))[\lambda]$; through five loops, all normal-form cores but eight give multiple zeta values of weight $\le$ edge number $-2$ (\ref{cor:lowloop}, \ref{thm:ring}).
+
+Sourced moves reduce a 2-connected graph to the two-edge cycle at sources $\operatorname{supp}\lambda$ iff a tree decomposition with bags $\le4$ has a subtree of bags $\le3$ covering $\operatorname{supp}\lambda$ (\ref{thm:reach-w}).
+
+At $(1,1)$, graphs\label{abs:nl} with $2|V|-3-|I|=1$ and two fixed points: path, four-cycle with opposite fixed points, paw obey a homotopy relation (\ref{calc:nl-homotopy}, \status{C}); no codimension-one dictionary (\ref{prop:nl-nodict}).
+
+One-loop obstruction $=-$anomaly polynomial in the fourteen holomorphic twists ($T=0$) of \cite{ESW} (\ref{calc:phy-anomaly}); two-loop theta-graph kernels in closed form at $T\le1$, every $H$ (\ref{thm:theta}, \ref{thm:thetaT1}).
+
+Parts~\ref{part:C} and~\ref{part:D} apply the methods to the theories, by dimension; status tags of Axiom~\ref{ax:status}; $\mathfrak g$: gauge Lie algebra:
+
+{\footnotesize\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabular}{@{}>{\centering\arraybackslash}p{0.025\linewidth}p{0.055\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}p{0.055\linewidth}p{0.08\linewidth}@{}}
+$d$&$(H,T)$&theory&result&&block\\\hline
+$2$&$(1,0)$&holomorphic BF, $\beta\gamma$, $bc$&quantization one-loop exact&\status{P}&\ref{cor:low-weight}\\
+$3$&$(0,3)$&Chern--Simons boundaries&kernels with two tangential topological directions of equal fixed data vanish&\status{P}&\ref{prop:bdry03}\\
+$3$&$(1,1)$&3d $\mathcal N=2$, $\mathfrak u(1)$, two chirals&neutral cohomology $=$ nonzero-level count at spins $\le10$, $\ne$ at $11$; charges $q_1^2\ne q_2^2$&\status{P+C}&\ref{thm:three-low}\\
+$4$&$(2,0)$&4d $\mathcal N=4$, $\mathrm{SU}(2)$&threshold class survives every loop order; reproduction of \cite{LiQL}&\status{P}&\ref{prop:phy-bps}\\\hline
+\end{tabular}\par
+\noindent\begin{tabular}{@{}>{\centering\arraybackslash}p{0.025\linewidth}p{0.055\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}p{0.055\linewidth}p{0.08\linewidth}@{}}
+$5$&$(2,1)$&5d Chern--Simons&bare two-loop anomaly $\ne0$ iff simple $\mathfrak g\not\cong\fsl_2$&\status{P+C}&\ref{thm:five-bare}\\
+$5$&$(2,1)$&$\mathfrak g$ semisimple&all-order local quantization iff $\mathfrak g=\bigoplus_i\fsl_{N_i}$&\status{P+C}&\ref{cor:five-semisimple}\\
+$6$&$(3,0)$&cubic theory on $\C^{3|2}$&$\sum_{a+b=n}Q_aQ_b=0$ at every order&\status{P}&\ref{thm:six-all}\\
+$6$&$(3,0)$&holomorphic Chern--Simons&Ward identity of order $\hbar^3$ for every metric $\mathfrak g$&\status{C}&\ref{calc:six-hcsalg}\\
+$8$&$(4,0)$&odd cotangent theory on $\C^{4|1}$&$\sum_{a+b=n}Q_aQ_b=0$ at every order&\status{P}&\ref{thm:high-eightall}\\\hline
+\end{tabular}\par
+\noindent\begin{tabular}{@{}>{\centering\arraybackslash}p{0.025\linewidth}p{0.055\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}p{0.055\linewidth}p{0.08\linewidth}@{}}
+$9$&$(4,1)$&9d SYM, D8-branes&D8 Chern--Simons term $=$ order-$\hbar$ counterterm on the locus of the theorem&\status{P+C}&\ref{thm:nine-omega9}\\
+$9$&$(4,1)$&D8 gauge algebras&through $\hbar^2$ consistent: $\mathfrak{su}_2$, $\mathfrak{sp}_1$, $\mathfrak{so}_4$, $\mathfrak u_1$, $\mathfrak{su}_3$ at one coefficient&\status{C}&\ref{thm:nine-consistency}\\
+$9$&$(4,1)$&$\fsl_3(\R)$&order-$\hbar$ counterterm coefficient real for weight $e^{S/\hbar}$&\status{C}&\ref{calc:nine-sign}\\
+$10$&$(5,0)$&bare holomorphic Chern--Simons&$\sum_{a+b=3}Q_aQ_b\ne0$: one component $<0$, in $\Q+\Q\zeta(3)$&\status{C}&\ref{calc:high-ten}\\
+$11$&$(5,1)$&twisted supergravity&first curvature correction has a local twist&\status{P+C}&\ref{thm:eleven-physical}\\
+$11$&$(5,1)$&twisted supergravity&cubic cancellation on the conserving cycle&\status{P+C}&\ref{prop:eleven-cancel}\\\hline
+\end{tabular}\par
+\noindent\begin{tabular}{@{}>{\centering\arraybackslash}p{0.025\linewidth}p{0.055\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}p{0.055\linewidth}p{0.08\linewidth}@{}}
+$4$&$(2,0)$&holography of 4d $\mathcal N=4$&fan polynomials at every genus; all-order determinant response&\status{P+C}&\ref{thm:holo-fanclosed}, \ref{thm:holo-det}\\
+$4$&$(2,0)$&giant gravitons&rank-two relative brane cycles with nonzero integral, every flavour number&\status{P+C}&\ref{cor:holo-allk}\\
+$4$&$(2,0)$&brane complexes&quantum brane map of square zero, intertwining the supercharge&\status{P+C}&\ref{thm:branes-qmap}\\
+$4$&$(1,2)$&Wilson lines&Yang--Baxter defect of the ordinary crossing at order $\hbar^4$&\status{P+C}&\ref{cor:lines-ybe}\\
+$4$&$(1,2)$&Wilson lines&defining quantum line through order $\hbar^2$&\status{P+C}&\ref{thm:lines-quantum}
+\end{tabular}\par
+}
+
+Part~\ref{part:E} lists every result with scope, origin and status (Tables~\ref{tab:res-method}, \ref{tab:res-dim}) and the open problems of the sources (Table~\ref{tab:open}); appendices hold supplements and certificates.
+\end{abstract}

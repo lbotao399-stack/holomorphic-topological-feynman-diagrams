@@ -1,0 +1,393 @@
+\section{Eleven dimensions: twisted supergravity}\label{sec:eleven}
+\storyline{Which exact statements about twisted eleven-dimensional supergravity follow from its further-twist symbol and its first curvature coupling?}{\eqref{eq:eleven-koszul}, \eqref{eq:eleven-nolocal}, \eqref{eq:eleven-X8}, \eqref{eq:eleven-closure}, \eqref{eq:eleven-zeroproj}, \eqref{eq:eleven-phase}, \eqref{eq:eleven-cancel}}
+
+\subsection{Fields, two-loop detector and further twist}
+
+\begin{axiom}[Twisted eleven-dimensional supergravity; \status{S}]\label{ax:eleven-sugra}
+$(H,T)=(5,1)$ (Section~\ref{sec:kernel}); fields, cubic coupling $\mathsf g$ and further-twist background of \cite{RaghavendranSaberiWilliams,HahnerPaquetteRaghavendran2025}:
+\begin{equation}\label{eq:eleven-fields}
+\begin{gathered}
+\mu\in\mathrm{PV}^{1,\bullet},\quad \mathsf n\in\mathrm{PV}^{0,\bullet},\quad \beta\in\Omega^{0,\bullet},\quad \gamma\in\Omega^{1,\bullet}\ \ \text{on}\ \C^5\times\R,\qquad \beta'=\beta+\mu^a\gamma_a,\qquad F_\gamma=\partial\gamma,\\
+\Omega_5=dz_1\wedge\cdots\wedge dz_5,\qquad \iota_{\alpha^\sharp}\Omega_5=\alpha\ \ (\alpha\ \text{a holomorphic four-form}),\\
+\text{cubic vertex}\ \ \frac{\mathsf g}{6}\int\gamma\,\partial\gamma\,\partial\gamma,\qquad \text{further twist:}\quad \partial\gamma_{\rm ft}=dz_1\wedge dz_2,\qquad \gamma_{\rm ft}=\tfrac12\big(z_1dz_2-z_2dz_1\big).
+\end{gathered}
+\end{equation}
+Strict quotient $\mathsf n=0$, $\partial_a\mu^a=0$; tree differential (\Repo{explore/sugra-11d-qme/collaboration/cohomology_11d.md}):
+\begin{equation}\label{eq:eleven-Qtw}
+Q_{\rm tw}\mu^a=-\mu^b\partial_b\mu^a+\frac{\mathsf g}2\big(F_\gamma\wedge F_\gamma\big)^{\sharp a},\qquad Q_{\rm tw}\gamma=\partial\beta'-\mathrm{Lie}_\mu\gamma .
+\end{equation}
+\end{axiom}
+
+\begin{axiom}[Two-loop detector; \status{S}]\label{ax:eleven-detector}
+Detector cycle, theta shapes (Figure~\ref{fig:eleven-theta}) and their symmetry-weighted contributions $\pi\,\mathsf c^{\rm 11d}_{abc}$:
+\begin{equation}\label{eq:eleven-detector}
+\begin{gathered}
+\elcyc{\cdot}:\ \text{balanced $60$-polarization cycle},\qquad \Theta_{abc}\in\mathcal G_{5,1}(2),\quad a+b+c=13,\quad a,b,c\le6,\\
+\text{detector inputs: $9$ divergence-free $\mu$ ($3$ planar, $6$ transverse), $1$ potential},\\
+\mathsf c^{\rm 11d}_{166}=\tfrac{3568529267}{12168702},\quad \mathsf c^{\rm 11d}_{256}=\tfrac{390374345071}{1338557220},\quad \mathsf c^{\rm 11d}_{346}=\tfrac{130687286941}{514829700},\\
+\mathsf c^{\rm 11d}_{355}=\tfrac{1673839750871}{20078358300},\quad \mathsf c^{\rm 11d}_{445}=\tfrac{344930551643}{4015671660},\\
+\sum_{a\le b\le c}\mathsf c^{\rm 11d}_{abc}=1008,\qquad [\mathsf g^1]\,\elcyc{O_2}=-\frac{1008}{4096\pi^{10}}=-\frac{63}{256\pi^{10}},\\
+\elcyc{Q_2\mathcal I}=12\,\elcyc{O_2}.
+\end{gathered}
+\end{equation}
+$-1/(4096\pi^{10})=\pi c_{5,1}^2$ (Axiom~\ref{ax:propagator}); restriction to the planar Hamiltonian vectors of the further twist: $0$.
+\end{axiom}
+\replay{exact five-shape ledger: \Repo{explore/sugra-11d-qme/collaboration/current_complex/mixed_integration/six_conserving_nodes.py}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\node[vx] (L) at (0,0) {}; \node[vx] (R) at (5,0) {};
+\draw[ed] (L) to[bend left=48] node[lab,above]{$a=1$} (R);
+\foreach \k in {1,...,5} {\node[vx] (m\k) at ({5*\k/6},0) {}; \draw[thin] (m\k)--++(0,0.38);}
+\draw[ed] (L)--(m1)--(m2)--(m3)--(m4)--(m5)--(R);
+\node[lab] at (2.5,-0.22) {$b=6$};
+\foreach \k in {1,...,5} {\node[vx] (d\k) at ({\k-0.5},-1.1) {};}
+\draw[ed] (L)--(d1)--(d2)--(d3)--(d4)--(d5)--(R);
+\foreach \k in {1,2,4,5} {\draw[thin] (d\k)--++(0,-0.38);}
+\draw[thin,dashed] (d3)--++(0,-0.38) node[lab,below]{$\gamma$};
+\node[lab] at (2.5,-0.82) {$c=6$};
+\node[font=\small,anchor=west] at (5.6,0) {$\Theta_{166}$: $13$ edges, $12$ vertices, $9$ legs $\mu$, $1$ leg $\gamma$};
+\end{tikzpicture}
+\caption{One placement of the ten detector inputs on $\Theta_{166}$; the five shapes of \eqref{eq:eleven-detector} are the partitions of $13$ into parts $\le6$.}
+\label{fig:eleven-theta}
+\end{figure}
+
+\begin{definition}[Further-twist symbol]\label{def:eleven-symbol}
+Holomorphic momentum $p\in(\C^5)^\vee$; even vector wave $\mu\,e^{p\cdot z}$, odd two-form wave $F_\gamma e^{p\cdot z}$ of the strict quotient:
+\begin{equation}\label{eq:eleven-delta}
+p(\mu)=0,\qquad p\wedge F_\gamma=0,\qquad \delta_{\rm ft}\mu=-p\wedge\iota_\mu(dz_1\wedge dz_2),\qquad \delta_{\rm ft}F_\gamma=\mathsf g\,\big(dz_1\wedge dz_2\wedge F_\gamma\big)^\sharp .
+\end{equation}
+Sign $[dz_1\wedge dz_2,\mu]=-\mathrm{Lie}_\mu(dz_1\wedge dz_2)$; constraints preserved, $\delta_{\rm ft}^2=0$:
+\begin{equation*}
+\begin{gathered}
+p\wedge\alpha=p(\alpha^\sharp)\,\Omega_5,\qquad p\wedge dz_1\wedge dz_2\wedge F_\gamma=dz_1\wedge dz_2\wedge p\wedge F_\gamma=0,\\
+\iota_\mu(dz_1\wedge dz_2)=\mu^1dz_2-\mu^2dz_1\ \ \text{planar},\qquad (dz_1\wedge dz_2\wedge F_\gamma)^\sharp\in\operatorname{span}(\partial_{z_3},\partial_{z_4},\partial_{z_5}).
+\end{gathered}
+\end{equation*}
+\end{definition}
+
+\begin{calculation}[Fibrewise cohomology; \status{C}]\label{calc:eleven-strata}
+$\mathsf g\ne0$; $p^\perp=p|_{\C^3}$: restriction to $z_3,z_4,z_5$; wave dimensions, ranks of $\delta_{\rm ft}$, cohomology:
+\begin{equation}\label{eq:eleven-strata}
+\begin{array}{l|cc|cc|cc}
+\text{stratum}&\text{even}&\text{odd}&\text{even}\to\text{odd}&\text{odd}\to\text{even}&\dim\mathrm H^{\rm ev}&\dim\mathrm H^{\rm odd}\\\hline
+p^\perp\ne0&4&4&2&2&0&0\\
+p^\perp=0,\ p\ne0&4&4&0&0&4&4\\
+p=0&5&10&0&3&2&7
+\end{array}
+\end{equation}
+\step{1}{Waves} $p\ne0$: $\dim\ker p=4$; $F_\gamma=p\wedge\eta$, $\eta\in(\C^5)^\vee/\C p$, dimension $4$.
+\step{2}{$p^\perp\ne0$} Transverse $p$: $p\wedge(\mu^1dz_2-\mu^2dz_1)=0\Leftrightarrow\mu^1=\mu^2=0$; transverse parts of $p\wedge\eta$ are $p^\perp\wedge\eta^\perp$:
+\begin{equation*}
+\ker\delta_{\rm ft}|_{\rm even}=\{\mu^1=\mu^2=0,\ p^\perp(\mu)=0\}\ \ (\dim2),\qquad \operatorname{im}\delta_{\rm ft}|_{\rm odd}=\{(dz_1\wedge dz_2\wedge p^\perp\wedge\eta^\perp)^\sharp\}\ \ (\dim2).
+\end{equation*}
+\step{3}{$p^\perp=0\ne p$} $p\wedge(\mu^1dz_2-\mu^2dz_1)=p(\mu)\,dz_1\wedge dz_2=0$; $p\wedge\eta$ has no transverse part: $\delta_{\rm ft}F_\gamma=0$.
+\step{4}{$p=0$} $\delta_{\rm ft}\mu=0$; $F_\gamma\mapsto$ its $\Lambda^2\C^3$ part, rank $3$: $\dim\mathrm H^{\rm ev}=5-3$, $\dim\mathrm H^{\rm odd}=10-3$.
+\end{calculation}
+\origin{further-twist symbol $\delta_{\rm ft}$ of the background $dz_1\wedge dz_2$, fibre by fibre.}
+\replay{all $243$ momenta in $\{-1,0,1\}^5$, three strata, $472+472$ primitive identities: \Repo{explore/sugra-11d-qme/developments_2026_11/further_twist_symbols.py}.}
+
+\begin{proposition}[Polynomial cohomology; \status{P+C}]\label{prop:eleven-koszul}
+Planar part of $p$ nonzero, area-preserving planar frame; \eqref{eq:eleven-delta} as a free complex (Figure~\ref{fig:eleven-koszul}):
+\begin{gather}
+p=dz_1+\sum_{j=3}^5p^\perp_jdz_j,\qquad A_\perp=\C[\mathsf g,p^\perp_3,p^\perp_4,p^\perp_5],\notag\\
+0\to A_\perp\xrightarrow{\ p^\perp\ }A_\perp^3\xrightarrow{\ \mathsf g\,p^\perp\wedge\ }A_\perp^3\xrightarrow{\ p^\perp\cdot\ }A_\perp\to0\ \ (\text{even, odd, even, odd}),\notag\\
+\rbox{\mathrm H^{\rm ev}=\ker(p^\perp\cdot)\big/\mathsf g\ker(p^\perp\cdot),\qquad \mathrm H^{\rm odd}=A_\perp\big/(p^\perp_3,p^\perp_4,p^\perp_5)}\label{eq:eleven-koszul}
+\end{gather}
+\end{proposition}
+\begin{proof}
+$\mathsf g=1$: Koszul complex of the regular sequence $p^\perp_3,p^\perp_4,p^\perp_5$, exact except at the last term. $\mathsf g$ is a nonzerodivisor of $A_\perp$:
+\begin{equation*}
+\begin{gathered}
+\ker(\mathsf g\,p^\perp\wedge)=\ker(p^\perp\wedge)=\operatorname{im}(p^\perp),\qquad \operatorname{im}(\mathsf g\,p^\perp\wedge)=\mathsf g\operatorname{im}(p^\perp\wedge)=\mathsf g\ker(p^\perp\cdot),\\
+\mathrm H^0=\mathrm H^1=0,\qquad \mathrm H^2=\ker(p^\perp\cdot)/\mathsf g\ker(p^\perp\cdot),\qquad \mathrm H^3=A_\perp/(p^\perp),\\
+\mathrm H^{\rm ev}=\mathrm H^0\oplus\mathrm H^2,\qquad \mathrm H^{\rm odd}=\mathrm H^1\oplus\mathrm H^3 .\qedhere
+\end{gathered}
+\end{equation*}
+\end{proof}
+\origin{Koszul complex of the further-twist symbol $\delta_{\rm ft}$; $\mathsf g\,\mathrm H^{\rm ev}=0$, so at $\mathsf g=1$ the cohomology is $\mathrm H^{\rm odd}$, supported at $p^\perp=0$; fibre ranks $1,3,3,1$ give \eqref{eq:eleven-strata}.}
+\replay{symbolic normal complex, $672$ homotopy identities: \Repo{explore/sugra-11d-qme/developments_2026_11/REPORT.md}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node (a) at (0,0) {$A_\perp$}; \node (b) at (2.8,0) {$A_\perp^3$}; \node (c) at (5.6,0) {$A_\perp^3$}; \node (d) at (8.4,0) {$A_\perp$};
+\draw[ar] (a)--node[lab,above]{$p^\perp$}(b); \draw[ar] (b)--node[lab,above]{$\mathsf g\,p^\perp\wedge$}(c); \draw[ar] (c)--node[lab,above]{$p^\perp\cdot$}(d);
+\node[lab] at (0,-0.45) {even}; \node[lab] at (2.8,-0.45) {odd}; \node[lab] at (5.6,-0.45) {even}; \node[lab] at (8.4,-0.45) {odd};
+\node[lab] at (0,-0.85) {$\mathrm H^0=0$}; \node[lab] at (2.8,-0.85) {$\mathrm H^1=0$}; \node[lab] at (5.6,-0.85) {$\ker(p^\perp\cdot)/\mathsf g\ker(p^\perp\cdot)$}; \node[lab] at (8.4,-0.85) {$A_\perp/(p^\perp)$};
+\node[lab] at (0,-1.25) {$1$}; \node[lab] at (2.8,-1.25) {$3$}; \node[lab] at (5.6,-1.25) {$3$}; \node[lab] at (8.4,-1.25) {$1$};
+\node[lab,anchor=east] at (-0.6,-1.25) {fibre $p^\perp=0$:};
+\end{tikzpicture}
+\caption{The further-twist symbol as a Koszul complex over $A_\perp$; cohomology and the fibre dimensions at $p^\perp=0$.}
+\label{fig:eleven-koszul}
+\end{figure}
+
+\begin{proposition}[No uniform local contraction; \status{P}]\label{prop:eleven-locality}
+On the line $p^\perp=(x,0,0)$:
+\begin{equation}\label{eq:eleven-line}
+\mathrm H^{\rm ev}=\big(\C[\mathsf g,x]/(\mathsf gx)\big)^2,\qquad \mathrm H^{\rm odd}=\big(\C[\mathsf g,x]/(x)\big)^2;
+\end{equation}
+constant-coefficient finite-order differential operators $\mathfrak k$ on the full normal complex:
+\begin{equation}\label{eq:eleven-nolocal}
+\rbox{\nexists\,\mathfrak k\in\operatorname{Mat}\big(\C[\partial_{z_1},\dots,\partial_{z_5}]\big):\quad \delta_{\rm ft}\mathfrak k+\mathfrak k\,\delta_{\rm ft}=\mathrm{id}\qquad(\text{each fixed }\mathsf g)}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$p^\perp\wedge(b_3,b_4,b_5)=x(0,-b_5,b_4)$, $p^\perp\cdot(b_3,b_4,b_5)=xb_3$:
+\begin{equation*}
+\begin{gathered}
+\ker(p^\perp\cdot)=\{(0,b_4,b_5)\},\qquad \mathsf g\operatorname{im}(p^\perp\wedge)=\mathsf gx\,\{(0,b_4,b_5)\},\\
+\ker(\mathsf g\,p^\perp\wedge)=\{(b_3,0,0)\},\qquad \operatorname{im}(p^\perp)=x\,\{(b_3,0,0)\}.
+\end{gathered}
+\end{equation*}
+$\mathsf g\ne0$, $x\ne0$: each pair contractible, inverse through $x^{-1}$ (two pairs also $\mathsf g^{-1}$). A uniform $\mathfrak k$ has polynomial momentum entries; at $p^\perp=0$ every arrow of \eqref{eq:eleven-koszul} vanishes:
+\begin{equation*}
+\big(\delta_{\rm ft}\mathfrak k+\mathfrak k\,\delta_{\rm ft}\big)\big|_{p^\perp=0}=0\ne\mathrm{id}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{Koszul complex of the further-twist symbol: $\mathrm H^{\rm odd}$ supported at $p^\perp=0$. With Axiom~\ref{ax:eleven-detector}: the vanishing restriction supplies no translation-invariant finite-jet primitive.}
+
+\subsection{Membrane charge on a product of K3 surfaces}
+
+\begin{axiom}[Background and characteristic classes; \status{S}]\label{ax:eleven-K3}
+$\R\times\mathcal E\times\mathrm{K3}_1\times\mathrm{K3}_2$, $\mathcal E$ elliptic; three-form $\mathcal C_3$ along $\R\times\mathcal E$: component $\gamma^{1;1}$ \cite{RaghavendranSaberiWilliams}; Chern classes $\mathrm c_i$, Pontryagin classes $\mathrm p_i$:
+\begin{equation}\label{eq:eleven-classes}
+\mathrm p_1=\mathrm c_1^2-2\mathrm c_2,\qquad \mathrm p_2=\mathrm c_2^2-2\mathrm c_1\mathrm c_3+2\mathrm c_4,\qquad X_8=\frac{\mathrm p_1^2-4\mathrm p_2}{192},\qquad \int_{\mathrm{K3}_i}\mathrm c_2=24 .
+\end{equation}
+\end{axiom}
+
+\begin{proposition}[Membrane charge; \status{P}]\label{prop:eleven-X8}
+$\mathrm c_1=0$:
+\begin{equation}\label{eq:eleven-X8}
+\rbox{X_8=-\frac{\mathrm c_4}{24},\qquad \int_{\mathrm{K3}_1\times\mathrm{K3}_2}\big(\mathrm p_1^2,\ \mathrm p_2\big)=(4608,\ 2304),\qquad \int\mathcal C_3\wedge X_8=-24\int_{\R\times\mathcal E}\mathcal C_3}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\mathrm p_1^2-4\mathrm p_2=4\mathrm c_2^2-4\mathrm c_2^2-8\mathrm c_4=-8\mathrm c_4$. Whitney, $\mathrm c_1(\mathrm{K3}_i)=0$, $\mathrm c_2^{(i)}=\mathrm c_2(\mathrm{K3}_i)$, $(\mathrm c_2^{(i)})^2=0$:
+\begin{gather*}
+\mathrm c_2=\mathrm c_2^{(1)}+\mathrm c_2^{(2)},\qquad \mathrm c_4=\mathrm c_2^{(1)}\mathrm c_2^{(2)},\qquad \textstyle\int\mathrm c_4=24^2=576,\\
+\textstyle\int\mathrm p_1^2=4\int\mathrm c_2^2=4\cdot2\cdot576=2(-48)^2,\qquad \int\mathrm p_2=2\cdot576+2\cdot576=(-48)^2,\qquad \int X_8=-\frac{576}{24}=-24 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Chern--Weil classes of $\mathrm{K3}_1\times\mathrm{K3}_2$; membrane tadpole \cite{SethiVafaWitten1996}; reduction on either circle of a product flat $\mathcal E$: same coefficient for the IIA two-form \cite{VafaWitten1995,HauptLukasStelle2008}.}
+
+\begin{proposition}[Flux checks; \status{P}]\label{prop:eleven-flux}
+Kummer resolutions \cite{Nikulin1975}; exceptional curves $\mathrm E_k\cdot\mathrm E_l=-2\delta_{kl}$; $r\in\{0,1,3\}$; flux $F_4=d\mathcal C_3$, membrane tension $\tau_{\rm M2}$:
+\begin{equation*}
+\omega_1=[\mathrm E_1]-[\mathrm E_2]\ \ \text{on}\ \mathrm{K3}_1,\qquad \omega_2=\sum_{k=1}^r\big([\mathrm E'_{2k-1}]-[\mathrm E'_{2k}]\big)\ \ \text{on}\ \mathrm{K3}_2,\qquad \Big[\frac{\tau_{\rm M2}F_4}{2\pi}\Big]=\omega_1\smile\omega_2 ;
+\end{equation*}
+$N_{\rm M2}$: membranes wrapping $\mathcal E$ \cite[(2.11), (3.3)--(3.6)]{HauptLukasStelle2008}:
+\begin{equation}\label{eq:eleven-flux}
+\int_{\mathrm{K3}_1}\omega_1^2=-4,\qquad \int_{\mathrm{K3}_2}\omega_2^2=-4r,\qquad \rbox{N_{\rm M2}=-\int X_8-\frac12\int(\omega_1\smile\omega_2)^2=24-8r\in\{24,16,0\}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Disjoint curves, \eqref{eq:eleven-X8}:
+\begin{equation*}
+\omega_1^2=\mathrm E_1^2+\mathrm E_2^2=-4,\qquad \omega_2^2=-4r,\qquad (\omega_1\smile\omega_2)^2=\omega_1^2\,\omega_2^2=16r,\qquad \textstyle-\int X_8=24 .
+\end{equation*}
+$\mathrm c_2/2$ integral: $\omega_1\smile\omega_2$ obeys shifted quantization. Two-torsion translations permute the $\mathrm E_k$ transitively; averaged K\"ahler class: $\omega_i$ primitive of type $(1,1)$. \qedhere
+\end{proof}
+\origin{cohomological source equation of the membrane charge on $\mathrm{K3}_1\times\mathrm{K3}_2$.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/README.md}.}
+
+\subsection{The flat fourth Chern form and its five-field completion}
+
+\begin{definition}[Waves and linear curvature]\label{def:eleven-waves}
+Strict quotient; conserving momenta $\sum_ip_i=0$; vector waves $\mu_ie^{p_i\cdot z}$, $p_i(\mu_i)=0$; potential waves $\gamma_ie^{p_i\cdot z}$:
+\begin{equation}\label{eq:eleven-waves}
+\det(\alpha_1,\dots,\alpha_5)=\Omega_5^{-1}\big(\alpha_1\wedge\cdots\wedge\alpha_5\big),\qquad \mathfrak R_i=-\mu_i\otimes p_i\ \ \big((\mathfrak R_i)^a{}_b=-\mu_i^ap_{ib}\big),\qquad \text{exterior factor}\ p_i .
+\end{equation}
+$\mathfrak R_i$: holomorphic exterior derivative of the tangent endomorphism $-\partial_b\mu^a$ (linear Atiyah curvature).
+\end{definition}
+
+\begin{proposition}[Fourth Chern symbol; \status{P+C}]\label{prop:eleven-c4}
+Four vector waves and one marked potential $\gamma_5$; $\mapsto$: polarized symbol of $\gamma_5\wedge(\cdot)$; $\mathrm e_4$: fourth elementary symmetric polynomial:
+\begin{equation}\label{eq:eleven-c4}
+\rbox{\begin{gathered}\mathfrak C_{4,1}=\det(\gamma_5,p_1,p_2,p_3,p_4)\,\det\big(p_i(\mu_j)\big)_{1\le i,j\le4},\\ \mathrm c_4\mapsto\Big(\frac{\ii}{2\pi}\Big)^4\mathfrak C_{4,1},\qquad X_8\mapsto-\frac1{24}\Big(\frac{\ii}{2\pi}\Big)^4\mathfrak C_{4,1}\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\mathrm c(\mathfrak R)=\det(1+\tfrac{\ii}{2\pi}\mathfrak R)$, $\mathrm c_4=(\tfrac{\ii}{2\pi})^4\mathrm e_4(\mathfrak R)$; rank-one $\mathfrak R_i$, Cauchy--Binet:
+\begin{gather*}
+\mathrm e_4\Big(\sum_{i\le4}\mathfrak R_i\Big)\Big|_{\text{multilinear}}=(-1)^4\det\big(p_i(\mu_j)\big)_{1\le i,j\le4},\\
+\gamma_5\wedge p_1\wedge\cdots\wedge p_4=\det(\gamma_5,p_1,\dots,p_4)\,\Omega_5 .
+\end{gather*}
+$X_8=-\mathrm c_4/24$ \eqref{eq:eleven-X8}. Traceless $\mathfrak R$: $\mathrm c_4=(\tfrac{\ii}{2\pi})^4\big((\tr\mathfrak R^2)^2-2\tr\mathfrak R^4\big)/8$ (Newton), checked independently. \qedhere
+\end{proof}
+\origin{Chern--Weil form $\mathrm c_4$ of the linear Atiyah curvatures $\mathfrak R_i$.}
+\replay{$48$ conserving wave tests, $44$ nonzero trace comparisons: \Repo{explore/sugra-11d-qme/curvature-coupling/verify.py}.}
+
+\begin{definition}[Five-field completion]\label{def:eleven-completion}
+Vectors in slots $1,2$ and potentials in $3,4,5$; five potentials, $30$ terms, pairs unordered:
+\begin{equation}\label{eq:eleven-V}
+\begin{gathered}
+\mathfrak C_{2,3}=\mathsf g\sum_{k\in\{3,4,5\}}(p_k\wedge\gamma_k)(\mu_1,\mu_2)\prod_{i\in\{3,4,5\}\setminus\{k\}}\det(p_1,p_2,p_3,p_4,\gamma_i),\\
+\mathfrak C_{0,5}=\frac{\mathsf g^2}5\sum_{\{i,j\}\sqcup\{k,l\}\sqcup\{m\}=\{1,\dots,5\}}\det(p_1,p_2,p_3,p_4,\gamma_i)\det(p_1,p_2,p_3,p_4,\gamma_j)\det(p_k,\gamma_k,p_l,\gamma_l,\gamma_m),\\
+\mathfrak C=\mathfrak C_{4,1}+\mathfrak C_{2,3}+\mathfrak C_{0,5}.
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Closure; \status{P+C}]\label{prop:eleven-closure}
+Strict quotient, all $\mathsf g$:
+\begin{equation}\label{eq:eleven-closure}
+\rbox{Q_{\rm tw}\,\mathfrak C=0\quad\text{at every power of }\mathsf g}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Fusions} From \eqref{eq:eleven-Qtw}, on waves:
+\begin{equation*}
+\begin{gathered}
+(\mu_i,\mu_j)\mapsto\big(p_i+p_j,\ p_j(\mu_i)\mu_j-p_i(\mu_j)\mu_i\big),\qquad \mathrm{Lie}_{\mu_i}\gamma_j\mapsto p_j(\mu_i)\gamma_j+\gamma_j(\mu_i)p_i,\\
+(\gamma_i,\gamma_j)\mapsto\mathsf g\,\big(p_i\wedge\gamma_i\wedge p_j\wedge\gamma_j\big)^\sharp .
+\end{gathered}
+\end{equation*}
+\step{2}{Frames} $p_1,\dots,p_5$ independent: a frame change takes them to $dz_1,\dots,dz_5$, $p_6=-\sum_{i\le5}p_i$; identities on a basis of all polarizations (Calculation~\ref{calc:eleven-frames}); multilinearity.
+\step{3}{Degenerate frames} $p_i(\mu_i)=0$ irreducible per vector; the dependent momentum sits on a potential: the identities extend to all conserving frames.
+\step{4}{End} $\mathfrak C_{0,5}$ has no vector for a further two-form fusion. Frame example: Calculation~\ref{calc:eleven-frame}. \qedhere
+\end{proof}
+\origin{strict tree differential $Q_{\rm tw}$ acting on the Chern--Weil symbol $\mathfrak C_{4,1}$ and its completion terms $\mathfrak C_{2,3}$, $\mathfrak C_{0,5}$.}
+
+\begin{calculation}[Six-input frame identities; \status{C}]\label{calc:eleven-frames}
+Exhaustive components of $Q_{\rm tw}\mathfrak C$ on six inputs; exact shift $\gamma_i=p_i$:
+\begin{equation}\label{eq:eleven-frames}
+\begin{array}{ccc|c}
+\#\mu\ \text{among six inputs}&\text{components}&\text{nonzero cancellations}&\gamma_i=p_i:\ \text{zeros}\\\hline
+5&4^5\cdot5=5120&360&256\\
+3&4^3\cdot5^3=8000&204&400\\
+1&4\cdot5^5=12500&552&625
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{strict tree differential $Q_{\rm tw}$ on $\mathfrak C$, all frames of Proposition~\ref{prop:eleven-closure}.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/verify.py} \texttt{--check}; \Repo{explore/sugra-11d-qme/curvature-coupling/checks.json}.}
+
+\begin{proposition}[Non-exactness; \status{P}]\label{prop:eleven-nonexact}
+Translation-invariant full-wedge holomorphic local cochains:
+\begin{equation}\label{eq:eleven-nonexact}
+[\mathfrak C_{4,1}]\ne0\ \ \text{at}\ \mathsf g=0,\qquad [\mathfrak C]\ne0\ \ \text{over}\ \C[[\mathsf g]] .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Primitive of $\mathfrak C_{4,1}$: three vectors, one potential; $\beta'=0$ commutes with $Q_{\rm tw}|_{\mathsf g=0}$; an invariant primitive needs one inverse volume (seven derivatives):
+\begin{equation*}
+\dim\operatorname{span}(p_1,\dots,p_4)\le3\ \ \big(\textstyle\sum_ip_i=0\big),\qquad \dim\operatorname{span}(p_1,\dots,p_4,\gamma_4)\le4<5\ \Longrightarrow\ \det(\cdots)=0 .
+\end{equation*}
+Invariant tensor theorem: other contractions are evaluations; $SU(5)$ averaging supplies an invariant primitive from any primitive. $\mathfrak C_{4,1}\ne0$ on the nine transverse permutation-matrix tests. \qedhere
+\end{proof}
+\origin{Chern--Weil symbol $\mathfrak C_{4,1}$ against the five-covector determinant of $\Omega_5^{-1}$.}
+
+\subsection{Self-bracket, density lift and the detector}
+
+\begin{calculation}[Eight-input self-composition; \status{C}]\label{calc:eleven-selfcomp}
+$\mathfrak j$: potential variation of $\mathfrak C_{4,1}$; $\mathcal X\triangleleft\mathcal Y$: $\mathcal Y$ inserted in the first slot of $\mathcal X$, summed over signed unshuffles:
+\begin{equation}\label{eq:eleven-selfcomp}
+\mathfrak j(\mu_1,\dots,\mu_4)=(p_1\wedge p_2\wedge p_3\wedge p_4)^\sharp\det\big(p_i(\mu_j)\big)_{1\le i,j\le4},\qquad \mathfrak j\triangleleft\mathfrak j\,\big|_{\rm frame}=+1\cdot\Big(\frac1{24}\Big(\frac{\ii}{2\pi}\Big)^4\Big)^2 .
+\end{equation}
+Seven vectors, one potential, frame of Calculation~\ref{calc:eleven-frame}; of $35$ unshuffles the inner slots $\{3,4,6,7\}$ contribute.
+\end{calculation}
+\origin{self-composition of the Chern--Weil current $\mathfrak j$.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/verify.py} with \texttt{--check}.}
+
+\begin{proposition}[Single insertion and self-bracket; \status{P}]\label{prop:eleven-zeroproj}
+$\mathrm w=\#\gamma+\#\beta$; connected one-loop graph with one insertion of $\mathfrak C$ and $n_{\rm o}$ ordinary vertices, $n_{\rm c}$ of them cubic potential vertices:
+\begin{equation}\label{eq:eleven-weight}
+\mathrm w_{\rm out}=\mathrm w_{\rm ins}+n_{\rm o}+2n_{\rm c}-(n_{\rm o}+1)=\mathrm w_{\rm ins}+2n_{\rm c}-1\in2\Z,\qquad \mathrm w_{\rm ins}\in\{1,3,5\};
+\end{equation}
+detector of Axiom~\ref{ax:eleven-detector}: $\mathrm w=1$, ten inputs; $\{\mathfrak C,\mathfrak C\}$: $5+5-2=8$ inputs:
+\begin{equation}\label{eq:eleven-zeroproj}
+\rbox{\elcyc{\text{one-loop single insertion of }\mathfrak C}=0,\qquad \elcyc{\{\mathfrak C,\mathfrak C\}}=0}
+\end{equation}
+Lift preserving $\mathrm w$-parity and determinant characters: a self-bracket reaches $\mathrm w=1$ from two $\mathrm w=1$ terms, character $\det\nolimits^{-1}\det\nolimits^{-1}=\det\nolimits^{-2}$; detector: $(23+1)-9=15$ excess covectors, $\det\nolimits^{-3}$.
+\end{proposition}
+\begin{proof}
+Weights and edges; BV pairings contract a vector with a covector or two scalar slots, so characters multiply:
+\begin{equation*}
+\begin{gathered}
+\mathrm w(\text{ordinary vertex})=1,\quad \mathrm w(\text{cubic potential vertex})=3,\quad \#(\text{internal edges})=n_{\rm o}+1,\\
+\mathrm w(\mathfrak C_{4,1},\mathfrak C_{2,3},\mathfrak C_{0,5})=(1,3,5),\\
+\mathfrak C_{4,1}:\ (8+1)-4=5\ \text{excess covectors},\ \det\nolimits^{-1}.\qedhere
+\end{gathered}
+\end{equation*}
+\end{proof}
+\origin{BV weight $\mathrm w$ and determinant character of the five-field cocycle $\mathfrak C$ (Figure~\ref{fig:eleven-brackets}).}
+
+\begin{proposition}[Lift through density and divergence; \status{P}]\label{prop:eleven-density}
+Flat translation-invariant full-wedge local potential theory: $\mathfrak C$ lifts to a $Q_{\rm tw}$-cocycle $\mathcal J_8$ at every field arity, $\mathcal J_8|_{4\mu,1\gamma}=\mathfrak C_{4,1}$; at order $\mathsf g^s$:
+\begin{equation}\label{eq:eleven-density}
+\rbox{\#\partial=8+s,\quad \mathrm w=1+2s,\quad \det\nolimits^{-(1+s)};\qquad \elcyc{\text{one-loop single insertion of }\mathcal J_8}=\elcyc{\{\mathcal J_8,\mathcal J_8\}}=0}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:eleven-tensor}; Proposition~\ref{prop:eleven-recursion}; \eqref{eq:eleven-weight} and the character count of Proposition~\ref{prop:eleven-zeroproj} at each $s$. \qedhere
+\end{proof}
+\origin{density homotopy (Lemma~\ref{lem:eleven-tensor}) applied to the five-field cocycle $\mathfrak C$; BV weight and determinant character.}
+\replay{six-field coefficients (Calculation~\ref{calc:eleven-sixfield}): \Repo{explore/sugra-11d-qme/curvature-coupling/density_lift.py} \texttt{--check}.}
+
+\subsection{The first physical correction}
+
+\begin{axiom}[Physical normalizations; \status{S}]\label{ax:eleven-physical}
+\cite[(2.2), (2.9)--(2.11)]{HauptLukasStelle2008}, common factor $1/(2\kappa_{11}^2)$ stripped; physical exponential $\exp(\sigma_{\rm ph}S_{11})$, twisted exponential $\exp(\mathcal I/\hbar)$:
+\begin{equation}\label{eq:eleven-physical}
+-\frac16\int\mathcal C_3\wedge d\mathcal C_3\wedge d\mathcal C_3,\qquad -(2\pi)^4\beta_{\rm ph}\int\mathcal C_3\wedge X_8,\qquad \beta_{\rm ph}^3=\frac{\kappa_{11}^4}{256\pi^{10}},\qquad \hbar=\frac{2\kappa_{11}^2}{\sigma_{\rm ph}} .
+\end{equation}
+$\sigma_{\rm ph}=\ii$: oscillatory convention; three-form conversion $\mathcal C_3=\mathsf a\gamma$, $\mathsf a\ne0$, on the mixed test fields; formal flat jets.
+\end{axiom}
+
+\begin{theorem}[First physical correction; \status{P+C}]\label{thm:eleven-physical}
+$-(2\pi)^4\beta_{\rm ph}\int\mathcal C_3\wedge X_8$ has a local supersymmetric completion to first order in $\beta_{\rm ph}$ at every field arity; in the minimal twist its class is $\beta_{\rm tw}[\mathcal J_8]$:
+\begin{equation}\label{eq:eleven-phase}
+\rbox{\mathsf g=-\mathsf a^3,\qquad \beta_{\rm tw}=\frac{\mathsf a\,\beta_{\rm ph}}{24}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Spinor block} On the zero scheme of the eleven spinor quadrics the curvature block has eigenvalues $0,\pm\zeta_1,\pm\zeta_2,\pm(\zeta_1+\zeta_2)$; fourth trace $=\tfrac14$(second trace)$^2$ (Lemma~\ref{lem:eleven-spinor}).
+\step{2}{Stationary action} Descent of the closed total four-form against the spinor polynomial; local stationary density with coefficient $-\beta_{\rm ph}/192$, antifield completion (Propositions~\ref{prop:eleven-stationary}, \ref{prop:eleven-lift}).
+\step{3}{Transfer} Linear contraction and tree recursion identify the twist; mass-eight classes: $\dim\le1$, spanned by $[\mathcal J_8]$ (Propositions~\ref{prop:eleven-trees}, \ref{prop:eleven-massclass}).
+\step{4}{Coefficients} Compact metric test, mixed metric curvature block $\mathfrak F$: flux terms vanish and
+\begin{equation*}
+X_8=-\frac{\mathrm e_4(\mathfrak F)}{24(2\pi)^4}\ \Longrightarrow\ \beta_{\rm tw}=\frac{\mathsf a\beta_{\rm ph}}{24}\ \ \text{on a nonzero test, hence on the class};
+\end{equation*}
+cubic tested with one real leg among three potentials; moving two-form blocks across holomorphic factors costs no sign: $\mathsf g=-\mathsf a^3$ (Calculations~\ref{calc:eleven-conversion}, \ref{calc:eleven-euler}). \qedhere
+\end{proof}
+\origin{stationary descent of $\mathcal C_3\wedge X_8$ and metric transfer to the twisted class $[\mathcal J_8]$.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/superspace/README.md}; \Repo{explore/sugra-11d-qme/curvature-coupling/walker/calibration.md}.}
+
+\begin{proposition}[Cubic cancellation on the conserving cycle; \status{P+C}]\label{prop:eleven-cancel}
+A local $\mathcal J_8^{(2)}$ with $Q_{\rm tw}\mathcal J_8^{(2)}=-\tfrac12\{\mathcal J_8,\mathcal J_8\}$ exists in the twisted theory; the mixed bracket has $5+7-2=10$ inputs, $\det\nolimits^{-3}$:
+\begin{equation}\label{eq:eleven-cancel}
+\begin{gathered}
+\elcyc{\{\mathcal J_8,\mathcal J_8^{(2)}\}}=(-60480)\Big[-\Big(-128+\frac{928}5\Big)\Big]=3\,483\,648=252\cdot24^3,\\
+\rbox{252\cdot24^3\,\beta_{\rm tw}^3+\hbar^2\mathsf g\,[\mathsf g^1]\elcyc{O_2}=-\frac{63\,\mathsf g\,\hbar^2}{256\pi^{10}}\big(1+\sigma_{\rm ph}^2\big),\qquad \sigma_{\rm ph}=\ii:\ \ 0}
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\mathcal J_8^{(2)}$, the insertion sums $-128$, $\tfrac{928}5$ and $-60480=-7\cdot3!\,6!\,2!$: Proposition~\ref{prop:eleven-second}, Calculation~\ref{calc:eleven-insertions}. \eqref{eq:eleven-phase}, \eqref{eq:eleven-physical}:
+\begin{equation*}
+\frac{\beta_{\rm tw}^3}{\mathsf g\hbar^2}=-\frac{\beta_{\rm ph}^3}{24^3}\cdot\frac{\sigma_{\rm ph}^2}{4\kappa_{11}^4}=-\frac{\sigma_{\rm ph}^2}{1024\cdot24^3\pi^{10}},\qquad 252\cdot24^3\beta_{\rm tw}^3=-\frac{63\,\mathsf g\hbar^2}{256\pi^{10}}\,\sigma_{\rm ph}^2;
+\end{equation*}
+\eqref{eq:eleven-detector}. The conversion $\mathsf a$ drops out. \qedhere
+\end{proof}
+\origin{mixed bracket $\{\mathcal J_8,\mathcal J_8^{(2)}\}$ of the curvature cocycle on the three-plus-six cycle against the theta-graph obstruction $O_2$ (Kirchhoff factor $\Uhol$, Pfaffian factor $\Ttop$, current factor $\Jl$ of $\Theta_{abc}$).}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/third-order/README.md}; \Repo{explore/sugra-11d-qme/curvature-coupling/walker/calibration.md}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\node[box] (A) at (0,0) {$\mathcal J_8$}; \node[box] (B) at (2.2,0) {$\mathcal J_8$};
+\draw[ed] (A)--node[lab,above]{BV}(B);
+\foreach \a in {110,150,210,250} \draw[thin] (A.center)++(\a:0.42)--++(\a:0.45);
+\foreach \a in {70,30,-30,-70} \draw[thin] (B.center)++(\a:0.42)--++(\a:0.45);
+\node[lab] at (1.1,-1.0) {$4+4=8$ inputs, $\det\nolimits^{-2}$};
+\begin{scope}[xshift=4.6cm]
+\node[box] (C) at (0,0) {$\mathcal J_8$}; \node[box] (D) at (2.4,0) {$\mathcal J_8^{(2)}$};
+\draw[ed] (C)--node[lab,above]{BV}(D);
+\foreach \a in {110,150,210,250} \draw[thin] (C.center)++(\a:0.42)--++(\a:0.45);
+\foreach \a in {80,50,20,-20,-50,-80} \draw[thin] (D.center)++(\a:0.5)--++(\a:0.45);
+\node[lab] at (1.2,-1.0) {$4+6=10$ inputs, $\det\nolimits^{-3}$};
+\end{scope}
+\node[font=\small,anchor=west] at (8.8,0) {detector: $10$ inputs, $\det\nolimits^{-3}$};
+\end{tikzpicture}
+\caption{Arity and character of the self-bracket (Proposition~\ref{prop:eleven-density}) and of the mixed bracket (Proposition~\ref{prop:eleven-cancel}).}
+\label{fig:eleven-brackets}
+\end{figure}

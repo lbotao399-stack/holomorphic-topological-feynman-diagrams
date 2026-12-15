@@ -1,0 +1,14 @@
+# label	name	formula	scope	origin	status
+thm:square	square of $\rho_n$	$\rho_n\wedge\rho_n=0$, $\rho_{2k+1}=0$	$n\ge1$	$\Tzero$	P
+cor:vanishing	vanishing	$\mathcal K_\Gamma=0$	$T\ge2$; $T=1$, $n$ odd	$\Tzero$	P
+calc:K4e02	first topological graph	\eqref{eq:K4e02}	$K_4-e$, $(H,T)=(0,2)$	$\Tzero$	P
+lem:column	Pfaffian against one column	\eqref{eq:column}	all graphs	$\Tzero$	P
+thm:dipole	edge dipole	$\Omega_\Gamma=0$	$T=1$, $H\ge1$, $\kappa=0$, $n$ even, non-bridge dipole in $\lambda^1$	$\Tzero$, $\Jl$	P
+cor:fixedvanish	fixed-vertex vanishing	\eqref{eq:fixed}$\,=0$	$n_a$ odd, or $V^a_f=V^{a'}_f$ with $n_a\ge1$	$\Ttop$	P
+thm:unifvanish	unified vanishing	(Z0)$\vee\dots\vee$(Z5)$\Rightarrow\Omega^{\rm mix}\equiv0$	bulk, fixed, boundary vertices	$\Ttop$, $\Jl$	P
+prop:bdryclass	boundary directions outside the classes	\eqref{eq:bdryclass}$\ne0$	one graph, $\mathcal D_{\rm bd}=\{0\}$	$\Ttop$	C
+thm:locality	locality	elimination keeps every coefficient of $\Omega^\kappa_\Gamma$	all $(H,T)$, $\kappa$, $m$	all four	P
+cor:loc-area	current area	$\Omega_\Gamma=(-1)^{\binom n2}\bigwedge_rd^2y_{c_r}$	$(H,T)=(2,0)$	$\Uhol$, $\Jl$	P
+prop:loc-kron	sourced Schur elimination on product forests	\eqref{eq:loc-kron}	product forests	$\Uhol$, $\Jl$	P
+cor:loc-twoterminal	two-terminal elimination	\eqref{eq:loc-twoterminal}	two-terminal $S$	$\Uhol$, $\Jl$	P
+prop:dressed	dressed edge	\eqref{eq:dressed}	scalar periods	$\Uhol$	P

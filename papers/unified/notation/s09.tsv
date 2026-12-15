@@ -1,0 +1,15 @@
+# NEWBIB \bibitem{FORCER} B. Ruijl, T. Ueda, J. A. M. Vermaseren, \emph{Forcer, a FORM program for the parametric reduction of four-loop massless propagator diagrams}, Comput. Phys. Commun. 253 (2020) 107198, arXiv:1704.06650.
+# regex	symbol	label	meaning
+\\mathrm\{Ban\}	$\mathrm{Ban}_{n+1}$	calc:banana	banana graph, $n+1$ parallel edges
+\\mathrm\{Fan\}	$\mathrm{Fan}_n$	calc:val-fan	fan graph: path $0\to\dots\to n$ and spokes to $n+1$
+I\^\{\\rm LLC\}	$I^{\rm LLC}$	calc:val-fan	kernel in the convention of \cite{LLC}
+C_\\theta	$C_\theta$	calc:val-thetaH	cycle basis of $\Theta_{abc}$ by chain differences
+\\mathsf D_\\theta	$\mathsf D_\theta$	calc:val-thetaH	determinant of the interior sources of $\Theta_{abc}$
+\\lambda_\{[123i],\\bullet\}	$\lambda_{i,\bullet}$	calc:val-thetaH	interior sources of chain $i$
+K_4\[	$K_4[\cdot]$	calc:val-K4sub	$K_4$ with edges replaced by chains
+x_\{jk\}	$x_{jk}$	calc:val-stars	share of centre $3$ in $g^{\rm red}_{jk}$
+\\mathsf t_[jkl](?![A-Za-z])	$\mathsf t_k$	calc:val-quartic	generators of $\mathfrak g$
+\\mathsf f\^j	$\mathsf f^j{}_{kl}$	calc:val-quartic	structure constants
+\\bar\{\\mathsf W\}	$\bar{\mathsf W}$	calc:val-quartic	quartic superpotential tensor
+\\mathsf z_s	$\mathsf z_s$	calc:val-quartic	$\zeta(3)$ coefficient per slot
+\|_\{\\rm unit\}	$\mathcal K_\Gamma|_{\rm unit}$	calc:val-bulk3	kernel at the unit frame $\lambda_{s_j}=\mathbf e_{j+1}$

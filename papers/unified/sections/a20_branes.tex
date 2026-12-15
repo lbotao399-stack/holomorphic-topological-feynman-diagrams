@@ -1,0 +1,232 @@
+\section{Brane complexes: endpoint modules, quantum charges, column records}\label{sec:app-branes}
+
+\subsection{Endpoint modules at every flavour number}\label{sec:app-branes-endpoint}
+
+\begin{axiom}[Covariant modules of $\fgl(k|k)$; imported \cite{ChengKwonLam2008}]\label{ax:branes-ckl}
+$V=\Q^{k|k}$, $\fgl(k|k)=\fgl(k|k)_{-1}\oplus\fgl(k|k)_0\oplus\fgl(k|k)_{+1}$, $\fgl(k|k)_{\ge0}=\fgl(k|k)_0\oplus\fgl(k|k)_{+1}$, Kac modules $K(\cdot)$, $\natural$ the shift; (a) \cite[\S2.3]{ChengKwonLam2008}, (b) \cite[\S3]{ChengKwonLam2008}:
+\begin{equation}\label{eq:branes-ckl}
+\begin{gathered}
+\text{(a)}\ \ \mathbb S_\mu V\ \text{simple if}\ \mu_{k+1}\le k,\ \ 0\ \text{otherwise};\qquad \text{(b)}\ \ \text{Casimir}\big|_{\mathbb S_\mu V}=\operatorname{ct}(\mu)+(2k+1)|\mu|;\\
+\text{(c)}\ \ \operatorname{Ind}_r=\mathrm{U}(\fgl(k|k))\otimes_{\mathrm{U}(\fgl(k|k)_{\ge0})}\big(\Sym^r(\fgl(k|k)/\fgl(k|k)_{\ge0})\otimes\mathbb S_\mu V\big),\\ \operatorname{Ind}_r^{[\mathbb S_\mu V]}=\bigoplus_{w}K\big((w\circ\mu)^\natural\big),
+\end{gathered}
+\end{equation}
+generalized Casimir block of $\mathbb S_\mu V$, $w$ the minimal shuffles of length $r$ of the two even blocks, once each, with the Koszul arrow $\operatorname{Ind}_r\to\operatorname{Ind}_{r-1}$ \cite[Prop.~4.1, (4.2)--(4.3), Thm.~5.1, Lemma~5.4]{ChengKwonLam2008}.
+
+(d) Positive-odd cochain cohomology of $\mathbb S_{(N^k)}(\Q^{k|q})$: the same shuffles \cite[Cor.~5.1]{ChengKwonLam2008}.
+\end{axiom}
+
+\begin{lemma}[Hom identification]\label{lem:branes-hom}
+Left endpoints: even $u_{\cdot a}$, odd $\chi_{\cdot d}$; right endpoints contragredient and parity shifted; overall parity $\varPi^{p+r}$:
+\begin{equation}\label{eq:branes-hom}
+\begin{gathered}
+\text{positive odd action}=\mathrm D_{ad},\qquad \text{negative odd action}=\sum_i\chi_{id}\partial_{u_{ia}}-\sum_j\bar\chi_{aj}\partial_{\bar u_{dj}}=[\partial_{\mathfrak m_{ad}}]\Delta_{\mathfrak m},\\
+\eqref{eq:branes-char}=\Ber^{-N},\qquad \mathcal Q_{N,k}(q)^\vee_{\mu^{\rm L},\mu^{\rm R},r}\cong\operatorname{Hom}_{\fgl(k|k)_{\ge0}}\big(\Sym^r\fgl(k|k)_{-1}\otimes\mathbb S_{\mu^{\rm L}}V,\Ber^{-N}\mathbb S_{(\mu^{\rm R})'}V\big),\\
+\operatorname{Hom}_{\fgl(k|k)_{\ge0}}\big(\Sym^r\fgl(k|k)_{-1}\otimes\mathbb S_{\mu^{\rm L}}V,\Ber^{-N}\mathbb S_{(\mu^{\rm R})'}V\big)\cong\operatorname{Hom}_{\fgl(k|k)}\big(\operatorname{Ind}_r,\Ber^{-N}\mathbb S_{(\mu^{\rm R})'}V\big),
+\end{gathered}
+\end{equation}
+cochain arrow $\operatorname{Hom}(\operatorname{Ind}_{r-1},\cdot)\to\operatorname{Hom}(\operatorname{Ind}_r,\cdot)$ $=\Delta_{\mathfrak m}^\dagger$.
+\end{lemma}
+\begin{proof}
+Odd units and external spaces:
+\begin{equation*}
+\text{left}:\ u_a\partial_{\chi_d},\ \chi_d\partial_{u_a};\qquad \text{right}:\ \bar u_d\partial_{\bar\chi_a},\ -\bar\chi_a\partial_{\bar u_d};\qquad \mathbb S_{\mu^{\rm L}}V,\quad \varPi^p\,\mathbb S_{(\mu^{\rm R})'}V^* .
+\end{equation*}
+$\mathfrak m$: $\fgl(k|k)_{-1}$ under $\fgl(k|k)_0$, zero positive odd action, as on $\fgl(k|k)/\fgl(k|k)_{\ge0}$; \eqref{eq:branes-char}: weights $(-N^k;N^k)$.
+
+Even part of the Hom condition $=$ \eqref{eq:branes-char}; positive odd part $=$ annihilation of the $\mathrm D_{ad}$-images; tensor identity, Frobenius reciprocity.
+
+Koszul arrow: a negative odd unit times removal of one symmetric factor, i.e.\ $\partial_{\mathfrak m_{ad}}$; $r$ summands, no alternating sign ($\fgl(k|k)/\fgl(k|k)_{\ge0}$ odd). \qedhere
+\end{proof}
+
+\begin{lemma}[Casimir block]\label{lem:branes-casimir}
+Target $\Ber^{-N}\mathbb S_{\mu'}V$; $\dim\operatorname{Hom}=1$ iff the Casimirs agree (scalar \eqref{eq:branes-laplacian} zero) and $(w\circ\mu^{\rm L})^\natural$ is the target weight:
+\begin{equation}\label{eq:branes-casimir}
+\begin{gathered}
+\text{h.w.}\ \big(\mu'_1-N,\dots,\mu'_k-N;\ N+\max(\mu_1-k,0),\dots,N+\max(\mu_k-k,0)\big),\\ \text{Casimir}\ -\operatorname{ct}(\mu)+(2k+1)|\mu|-2N|\mu|,\qquad
+\dim\operatorname{Hom}_{\fgl(k|k)}\big(\operatorname{Ind}_r,\Ber^{-N}\mathbb S_{(\mu^{\rm R})'}V\big)\in\{0,1\}.
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$N^2$ terms of the two blocks cancel, $N\rho$ terms cancel; change from the untwisted module $-2N|\mu|$; $\operatorname{ct}(\mu')=-\operatorname{ct}(\mu)$.
+
+Omitted odd diagonal weights are $\ge0$ in every factor of $\textstyle\bigwedge(\fgl(k|k)_{-1})\otimes\Sym^r\fgl(k|k)_{-1}\otimes\mathbb S_{\mu^{\rm L}}V$: zero truncates exactly to $\operatorname{Ind}_r$.
+
+Axiom~\ref{ax:branes-ckl}(c); a Kac module has a unique simple quotient. \qedhere
+\end{proof}
+
+\begin{lemma}[Shifted weights and shuffle length]\label{lem:branes-shuffle}
+$\mu=\mu^{\rm R}$; target Levi weight and shifted multiset:
+\begin{equation}\label{eq:branes-shifted}
+\begin{gathered}
+\big(\mu'_1-N,\dots,\mu'_k-N;\ k^N,\mu'_{k+1},\mu'_{k+2},\dots\big),\qquad \{\mu'_i-i-N:i\ge1\}\cup\{-1,\dots,-N\},
+\end{gathered}
+\end{equation}
+repetition free iff every nonnegative $\mu'_i-i$ is $\ge N$. Matching with $\{\mu^{\rm L}_i-i\}$: a unique shuffle, length $r=N(k-s)$, and \eqref{eq:branes-strands}.
+\end{lemma}
+\begin{proof}
+Nonnegative shifted entries $=$ arm lengths; missing negatives $=-1-$leg lengths.
+
+First $k$ entries of \eqref{eq:branes-shifted}: $s$ nonnegative, crossing none of $-1,\dots,-N$; $k-s$ crossing all $N$:
+\begin{equation*}
+r=N(k-s),\qquad (\mu^{\rm R})'_i=s+N+\gamma_i\ (i\le s)\ \Rightarrow\ \mu^{\rm L}_i=s+\gamma_i,\qquad g=Nk-p-r=-s^2-|\gamma|-|\rho| .\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{lemma}[One-sided endpoint complex and restriction]\label{lem:branes-onesided}
+One-sided: $\bar u=0$, \eqref{eq:branes-char}; pair $\sum\partial_{\mathfrak m_{ad}}\chi_{id}\partial_{u_{ia}}$, $\sum u_{ia}\mathfrak m_{ad}\partial_{\chi_{id}}$; groups \eqref{eq:branes-strands} with $\mu^{\rm R}_1\le k$, once each:
+\begin{equation}\label{eq:branes-onesided}
+\begin{gathered}
+\text{Laplacian}=\tfrac12\big(\operatorname{ct}(\mu^{\rm L})+\operatorname{ct}(\mu^{\rm R})+2Np\big),\qquad \deg u=p-Ns,\quad \deg\chi=Ns,\quad \deg\mathfrak m=N(k-s);\\
+\mu^{\rm R}_1\le k:\quad f\mapsto f|_{\bar u=0}\ \ \text{injective on}\ \textstyle\bigcap_{a,d}\ker\mathrm D^\dagger_{ad}.
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{Module} $(\mathfrak m,\chi)$-polynomials $=\mathbb S_{(N^k)}(\Q^{k|q})$, $u$ dual to its positive odd block: Axiom~\ref{ax:branes-ckl}(d).
+
+$\bar\chi$-factor $\mathbb S_{(\mu^{\rm R})'}\Q^k\ne0$ iff $\mu^{\rm R}_1\le k$; source and target multisets, $\{j-1-\mu'_j\}=\Z\setminus\{\mu_i-i\}$:
+\begin{equation*}
+\{N,\dots,N+k-1\}\cup\{-1,-2,\dots\},\qquad \{N+j-1-(\mu^{\rm R})'_j\}_{j\le k}\cup\{(\mu^{\rm L})'_j-j\}_{j\ge1};
+\end{equation*}
+positions $k-N-j+1+(\mu^{\rm R})'_j$ ($s$ cases) or $k-j+1+(\mu^{\rm R})'_j$, minus $k(k+1)/2$: $\deg u=|\mu^{\rm R}|-Ns$.
+\step{2}{Laplacian} $C_{\mathfrak m}=C_\chi-2N\deg\chi+kN^2$, $\deg\bar\chi=p$, $C_{\bar\chi}=-\operatorname{ct}(\mu^{\rm R})+kp$:
+\begin{equation*}
+\tfrac12\big[\operatorname{ct}(\mu^{\rm L})+kp+C_{\mathfrak m}-C_{\bar\chi}-C_\chi-kN^2+2N(\deg\bar\chi+\deg\chi)\big]=\tfrac12\big(\operatorname{ct}(\mu^{\rm L})+\operatorname{ct}(\mu^{\rm R})+2Np\big).
+\end{equation*}
+\step{3}{Restriction} In the simple $\mathbb S_{\mu^{\rm R}}(\Q^{k|k})$ (even $\bar u$, odd $\bar\chi$): $\bigcap\ker\bar\chi_a\partial_{\bar u_d}$ $=$ $\bar u$-degree zero (PBW, simplicity).
+
+$f\in\bigcap\ker\mathrm D^\dagger$, $f|_{\bar u=0}=0$: its lowest positive $\bar u$-degree part is killed by every $\bar\chi_a\partial_{\bar u_d}$, a contradiction.
+
+On $\bigcap\ker\mathrm D^\dagger$: $\Delta_{\mathfrak m}=2\sum\partial_{\mathfrak m_{ad}}\chi_{id}\partial_{u_{ia}}$. \qedhere
+\end{proof}
+
+\begin{lemma}[Duality sign]\label{lem:branes-oddsign}
+Strand $s$, decoration degree $i$: parity $s^2+i$; the supertranspose duality \cite[(47)--(48)]{AkinWeyman1997} acts on the upper odd block by $(-1)^{s^2+i}\mathbf o^{\mathsf T}$:
+\begin{equation}\label{eq:branes-oddsign}
+\frac{(-1)^{is^2+i(i+1)/2}}{(-1)^{(i-1)s^2+(i-1)i/2}}=(-1)^{s^2+i},
+\end{equation}
+so the induced maps are those of $\mathcal W^{(N+s)\times s}_\bullet$ \cite[(50), Cor.~4.2]{AkinWeyman1997}.
+\end{lemma}
+\begin{proof}
+Exponent difference $s^2+\tfrac12\big(i(i+1)-(i-1)i\big)=s^2+i$. \qedhere
+\end{proof}
+
+\subsection{Quantum charges at rank two}\label{sec:app-branes-quantum}
+
+\begin{calculation}[Quantum lifts through level 24; \status{C}]\label{calc:branes-qlift}
+$N=2$, $k=1$; $\mathfrak b_a$, $\mathrm M_\varnothing$, $\mathrm D_r$, $(mX)$: Theorem~\ref{thm:holo-chain}, Definition~\ref{def:holo-letters}; $\circledast$ the marked product of \cite{LLC}, fan weights $(-2)^{n-1}$:
+\begin{equation*}
+(i,j,l)\ \text{cyclic}:\qquad \mathsf B^{\rm d}_i=(iX^{(i)})-(jX^{(j)}),\qquad \mathsf B^-_i=(lX^{(i)}),\qquad \mathsf B^+_i=(iX^{(l)}),\qquad \mathbf Q_{{\rm ph},1}=[\hbar]\mathbf Q_{\rm ph}.
+\end{equation*}
+\step{1}{Free identities} Distinct slot labels, colour dimension $\ge$ the number of index pairs: each matching gives its own monomial.
+
+Coefficients polynomial in $N$; signed invariants exact over $\Q$: $D_\hbar^2=0$ on formal words.
+\step{2}{Spanning} Balanced weights ($61$ pairs of totals); rank inequality, equality except the threshold class:
+\begin{equation*}
+a_\ell+b_{\ell-1}+b_\ell\le d_\ell,\qquad (3,4,5;0,0):\ 28+68=96=d_7;\qquad 2{,}978\ \text{individual weights}.
+\end{equation*}
+\step{3}{Quadratic cycles} Coefficients of $\tr((\partial_iC)(\partial_jC))$; cyclic split relation on letters of parities $a,b,d$:
+\begin{equation*}
+F(AB,D')+(-1)^{a(b+d)}F(BD',A)+(-1)^{d(a+b)}F(D'A,B)=0;
+\end{equation*}
+two differentiated spoke kernels each keep $\ge2$ of $3$ odd differences: quantum closed.
+\step{4}{Threshold lift} $\mathbf y_2,\mathbf y_3,\mathbf y_{\rm D}$: $42,138,217$ terms; residuals zero per antifield count ($60,505,427,347$ at the second):
+\begin{equation*}
+\begin{gathered}
+\mathbf y_0=2\tr\big(\partial_1Z\,\partial_2\beta_1-\partial_2Z\,\partial_1\beta_1\big),\qquad \mathfrak b^\hbar=\sum_{a=0}^3\mathfrak b_a+\hbar\big(\mathrm M_\varnothing^2\mathbf y_0+\mathbf y_2+\mathbf y_3\big),\\
+[\hbar]\big(-2(\mathsf B^+_1\circledast\mathsf B^{\rm d}_1+\mathsf B^-_2\circledast\mathsf B^-_3)\big)=Q_0\mathbf y_0,\qquad \Delta_{\rm BV}\mathbf y_2=-\mathbf Q_{{\rm ph},1}\mathfrak b_1,\\
+Q_0\mathbf y_2+\Delta_{\rm BV}\mathbf y_3+\mathrm D_r\mathbf y_{\rm D}=-\mathbf Q_{{\rm ph},1}\mathfrak b_2,\qquad Q_0\mathbf y_3=\mathbf Q_{{\rm ph},1}\mathfrak b_0=0,\\
+\text{shifted weight }(0,1,2;1,1):\qquad D_\hbar\,\mathfrak b^\hbar=-2\,\mathrm M_\varnothing^2\big(\mathsf B^+_1\circledast\mathsf B^{\rm d}_1+\mathsf B^-_2\circledast\mathsf B^-_3\big).
+\end{gathered}
+\end{equation*}
+\step{5}{Closure} No top letter, no bare ghost in marked products (trees between marks, $\ge2$ spokes, bivalent top form zero): marked Leibniz, sign $(-1)^{|A|}$.
+
+Common-root operation $H$; rotations $\mathfrak b^\hbar_i$; primitive coefficients $1,-1,\tfrac12$; sorted sum zero by $\sum_i\mathsf B^{\rm d}_i=0$:
+\begin{equation*}
+\begin{gathered}
+\mathbf Q_{\rm ph}H(A,D';B)=A\circledast(D'\circledast B)-(-1)^{|A||D'|}D'\circledast(A\circledast B),\\
+D_\hbar\sum_i\mathsf B^{\rm d}_i\circledast\big(\mathsf B^-_i\circledast\mathfrak b^\hbar_i\big)=-2\mathrm M_\varnothing^2\sum_i\big(\mathsf B^{\rm d}_i\mathsf B^-_i\mathsf B^+_i\mathsf B^{\rm d}_i+\mathsf B^{\rm d}_i\mathsf B^-_i\mathsf B^-_j\mathsf B^-_l\big)\ \ (\text{right-associated}).
+\end{gathered}
+\end{equation*}
+Adding $2\mathrm M_\varnothing^2H$: a $D_\hbar$-cycle, $\hbar^0$ part the relative cycle of Theorem~\ref{thm:holo-chain}. Leading images form a basis; induction on odd weight.
+\end{calculation}
+\origin{Contact $\mathcal J_A\mathfrak G^A$ and marked products of the fan \cite{LLC} on the relative threshold cycle.}
+\replay{\Repo{explore/twisted-holography-N4/finiteN_k2/quantum-brane/one-flavour/levels.md}.}
+\replay{\Repo{explore/twisted-holography-N4/finiteN_k2/quantum-brane/one-flavour/levels.py}.}
+\replay{homotopy \Repo{explore/twisted-holography-N4/finiteN_k2/quantum-brane/one-flavour/README.md}.}
+
+\begin{calculation}[Kernel at one flavour through level 24; \status{C}]\label{calc:branes-kernel}
+\step{1}{Row} $\ker\int$ by increasing odd count, then decreasing length: auxiliary page $I_{4\times2}$ at $g=-3$ (Theorem~\ref{thm:branes-one}, $j=1$).
+
+$Q_0$ on the row: the ordinary trace split.
+\step{2}{Involution} Minus transpose on letters, row and column endpoints exchanged; on the row $(-1)^\ell$ times transposition, up to one sign:
+\begin{equation*}
+\text{character on }\pi:\ \tfrac12\sum_{\lambda\vdash\ell,\ \lambda_4\ge2}\big(\mathrm{ch}_\lambda(\pi)^2\pm(-1)^\ell\mathrm{ch}_\lambda(\pi^2)\big),\qquad \text{cycle of size $s$}:\ \sum_a(-1)^{(s-1)e_a}x^{s\deg a} .
+\end{equation*}
+\step{3}{Bounds} Weyl denominators of $SL_3\times SL_2$, absolute alternating sum in degree $\ell+\lfloor|n|/2\rfloor-3$:
+\begin{equation*}
+1{,}409\ \text{nonempty charges},\qquad 1{,}389\ \text{with a positive lower bound}.
+\end{equation*}
+\step{4}{Exceptions} $20$ charges, $\sum_iq_i=3$, one jet count $6$; sorted odd triples, lengths $8,9$:
+\begin{equation*}
+(3,0,0),\,(2,1,0),\,(1,1,1):\ \dim\ 1,2,4,\ \ \text{full minors}\ -3,-6,-54;\qquad 1{,}995-1{,}409+20=606 .
+\end{equation*}
+\end{calculation}
+\origin{Row $I_{4\times2}$ of Theorem~\ref{thm:branes-one} under the contact $\mathcal J_A\mathfrak G^A$.}
+\replay{\Repo{explore/twisted-holography-N4/finiteN_k2/quantum-brane/persistence/README.md}.}
+\replay{\Repo{explore/twisted-holography-N4/finiteN_k2/quantum-brane/persistence/index.py}.}
+
+\subsection{The ten-column record}\label{sec:app-branes-columns}
+
+\begin{lemma}[Polynomial conversion]\label{lem:branes-polynomial}
+Theorem~\ref{thm:branes-seed} signs: $h$'s first, $(-1)^{\#\{\text{odd physical letters before an }h\}}$; physical split $\times(-1)^j$ in column $j$; antifield removal $(-1)^{a-1}$:
+\begin{equation}\label{eq:branes-polynomial}
+G^+_Y(2)=\sum_\pi2^{\#{\rm cyc}(\pi)}\pi\ \ \big(\text{two-colour assignments}\big),\qquad y_{ij}=l_ir_j\ \ (l_i,r_j\in\Q^2);
+\end{equation}
+each colour group: an alternating minor of $\mathfrak m^{-1}$ $=\pm$ complementary minor of $\mathfrak m$ over $\det\mathfrak m$, polynomial against $(\det\mathfrak m)^2$.
+\end{lemma}
+\begin{proof}
+$G^-_A(18)^{-1}$ exists ($\le18$ active rows), commutes with $G^+_Y(2)$; markers $\zeta_i$ of the letter parities:
+\begin{equation*}
+\text{path between inverse links}=r_i\zeta_ih_{ij}\zeta_jl_j;
+\end{equation*}
+with \eqref{eq:branes-substitution} each $2\times2$ matrix has the parity of its letter: the rank-two boundary identity vanishes coefficientwise.
+
+Relations on the ten inverse targets: $\ker G^+_Y(2)$ on $(\Q^2)^{\otimes10}$ (Lemma~\ref{lem:app-holo-Wg}). \qedhere
+\end{proof}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+$j$ & choices & signed words & permutation classes & physical splits\\
+\midrule
+0&633&633&30&13\,116\\
+1&13\,116&11\,340&97&235\,884\\
+2&117\,942&93\,768&340&1\,816\,956\\
+3&605\,652&459\,032&977&7\,845\,984\\
+4&1\,961\,496&1\,446\,666&2\,627&20\,809\,680\\
+5&4\,161\,936&3\,022\,584&6\,437&34\,759\,872\\
+6&5\,793\,312&4\,175\,572&14\,953&35\,746\,368\\
+7&5\,106\,624&3\,681\,336&32\,680&20\,708\,352\\
+8&2\,588\,544&1\,888\,080&68\,356&5\,177\,088\\
+9&575\,232&432\,608&136\,936&0\\
+\bottomrule
+\end{tabular}
+\caption{Columns of Calculation~\ref{calc:branes-columns}: nine $y$'s, $j$ antifields; splits$_j=(j+1)\,$choices$_{j+1}$.}
+\label{tab:branes-columns}
+\end{table}
+
+\begin{calculation}[Orbit weights and summand count; \status{C}]\label{calc:branes-orbits}
+Key: a multiset of cyclic binary words; $w_j$ the signed words of Table~\ref{tab:branes-columns}; summands before collecting coincidences:
+\begin{equation}\label{eq:branes-summands}
+\begin{gathered}
+\text{orbit size}=\frac{9!\,j!}{\text{mark-preserving rotations}\times\text{multiplicities}},\qquad \sum\text{orbits}=(9+j)!,\\
+633+13{,}116\sum_{r=1}^9r!+\sum_{j=1}^9w_j\,(9+j)!=3{,}524{,}041{,}247{,}232{,}241{,}753{,}941 .
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{Coherent substitution $\operatorname{sub}$ and Jucys--Murphy conversion $\mathsf J_{Y,A}$ of Theorem~\ref{thm:branes-seed}.}
+\replay{\Repo{explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/coherent_words.py}.}
+\replay{\Repo{explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/conversion_checks.py}.}

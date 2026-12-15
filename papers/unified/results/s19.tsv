@@ -1,0 +1,19 @@
+# label	name	formula	scope	origin	status
+prop:holo-ribbon	ribbon genus law	$\hbar^nN^{\mathsf e}=(\hbar N)^nN^{2-r_{\rm in}-r_{\rm out}-2h}$	connected $Q_n$ fan, $\fgl_N$, $\fsl_N$	colour factor of the $Q_n$ fan	P+C
+calc:holo-handles	single-trace spectator fans	$P_2=N^2+6$, $P_3=N^3+12N$, $P_4=N^4+36N^2+120$	$2\le n\le9$	colour factor of the $Q_n$ fan	C
+prop:holo-B1	one handle at every order	$B_{n,1}=\tbinom{n+3}4+1-(1-(-1)^n)(n-1)$	$n\ge2$	ribbon permutation model	P+C
+thm:holo-fanclosed	fan polynomials at all genera	$(N^2-1)P_n=(n+1)!\,(\Delta^{\rm f}_{n+3}-1)$, $n$ even	all $n\ge0$; odd $n$: \eqref{eq:holo-fanclosed}	hook characters, Weingarten functions	P+C
+calc:holo-six	two-loop fan coefficient	$\frac{\ii g^2\tau^3(N^2+6)}{48(32\pi^2)^2}\mathsf f_{DEF}\cdots$	$Q_2\tr(\beta_1\beta_2\beta_3\gamma^I)$; colour factor exact	colour factor of the $Q_2$ fan; $\Jl=[pq]^2$	D
+prop:holo-gauge	invariance of $Q_2$	$Q_2'=Q_2$ on $\tr(\beta_1\beta_2\beta_3\gamma^I)$, colour $N^2+6$	$e^{\mathsf K}\in\mathsf G_{\rm loc}$, derivative-free words	connected local redefinitions	C
+prop:holo-detector	protected-product detector	colour $\Tr(\ad^{n+1}_{\mathbf X}(\mathbf D)\mathbf E)$	$n\ge2$, $\beta=b=0$	colour factor of the $Q_n$ fan; $\Jl=[pq]^n$	P+C
+cor:holo-detector	order of $Q_n$, resummation	$\mathbf Q\mathcal D^{(n)}=-(\ii g\hbar)^n/((64\pi^2)^n(n!)^2)$	$N\ge2$	colour factor of the $Q_n$ fan	P+C
+prop:holo-tree	bulk primary-tree zero	$(\pi_{12}\wedge\mathsf H_i)\wedge(\pi_{12}\wedge\mathsf H_j)=0$	linear bulk fields of $G_1,\dots,G_4$	bulk background $F_{\rm D3}$	P+C
+thm:holo-det	all-order determinant response	$\mathbf Q\det(\bar\mu\mathbf 1+\gamma^1+\cdots)$: \eqref{eq:holo-det}	all $n\ge2$, $N$	colour factor of the $Q_n$ fan; $Q_n$ alone	P+C
+prop:holo-spin	input-spin selection	$2J_L(\mathcal O)+\#_c(\mathcal O)<2n-1\Rightarrow Q_n\mathcal O=0$	all charges	spinor outputs of the $Q_n$ fan	P
+thm:holo-chain	relative brane cycle	$\int\mathfrak Z=-\frac{2!}{16}\mathcal O'_0$	$N=2$, $k=1$, level $24$	giant-graviton complex \cite{BudzikGaiotto2026}	P+C
+cor:holo-allk	all flavour numbers	$\int\mathfrak Z_k=-\frac{(2!)^k}{16}\mathcal O'_0$	$N=2$, $k\ge1$	giant-graviton complex	P+C
+prop:holo-lift	lifted translations	$[Q_{\rm rel}+\Delta_{\rm BV},\widehat{\mathsf T}]=0$	all $N$, $k$	multiplier $J_{\mathsf T}$	P+C
+prop:holo-indec	non-exactness, indecomposability	$[\mathsf T_z^{j}\mathsf T_I\mathcal O'_0]\ne0$	$\mathsf T_z^j=\mathsf T_{z_1}^{j_1}\mathsf T_{z_2}^{j_2}$; rank two, $\mathrm{SU}(2)$, centred $\mathrm{U}(2)$	lifted translations of $\mathfrak Z_k$	P+C
+prop:holo-On	closure of higher primaries	$Q_0\mathcal O^\sharp_n=0$, $[\mathcal O^\sharp_n]\ne0$	rank two, $n\ge0$	products of \cite{ChoiKimLeeLeePark2023}	P+C
+thm:holo-stable	stable surjectivity	$\int\mathfrak Z_c=\mathsf Z_k(N)\,c$; $\int$ onto on $H(Q_0)$	tree level, rank $N$, $k\ge L$	Jucys--Murphy factorization, Weingarten inverse	P+C
+prop:holo-red	reduction to multilinear sectors	$\mathrm{ml}_s$ clean, $s\le L$ $\Rightarrow$ $\int$ quasi-isomorphic	charge sectors with $\le L$ letters	letter filtration	P

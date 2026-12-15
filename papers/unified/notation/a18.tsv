@@ -1,0 +1,44 @@
+# regex	symbol	label	meaning
+\\check\\mu	\check\mu	def:eleven-density	density coordinate $\mu/(1-\mathsf n)$
+\\mathrm\{res\}(?![:^]|\\circ)	\mathrm{res}	def:eleven-density	restriction $\mathsf n,\partial_a\check\mu^a\mapsto0$
+\\mathrm d_\{\\mathsf n\}	\mathrm d_{\mathsf n}	def:eleven-density	linear density differential $\mathsf n\mapsto\partial_a\check\mu^a$
+\\mathrm d_\\gamma	\mathrm d_\gamma	def:eleven-density	linear potential differential $\gamma\mapsto\partial\beta'$
+\\delta_\{\\rm lin\}	\delta_{\rm lin}	def:eleven-density	linear part of the tree differential at fixed arity
+\\mathfrak k_(?:i|[0-9n])(?![A-Za-z])	\mathfrak k_i	lem:eleven-slot	single-slot density homotopy
+\\Pi_(?:i|n|\{n-1\})(?![A-Za-z0-9])	\Pi_i	lem:eleven-slot	trace-free projection of a vector slot
+\\mathfrak k_\\otimes	\mathfrak k_\otimes	lem:eleven-tensor	tensor density homotopy
+\\mathcal N_\\gamma	\mathcal N_\gamma	lem:eleven-tensor	nilpotent correction raising $\#\beta'$
+\\mathfrak k_\{\\rm lin\}	\mathfrak k_{\rm lin}	lem:eleven-tensor	linear homotopy on $\ker\mathrm{res}$
+\\elG	\boldsymbol\Gamma	lem:eleven-spinor	eleven-dimensional Clifford words
+\\upsilon(?![_^(]|\\in)	\upsilon	lem:eleven-spinor	commuting spinor; total spinor form
+\\mathfrak q	\mathfrak q^a	lem:eleven-spinor	eleven spinor quadrics
+\\mathfrak P	\mathfrak P	lem:eleven-spinor	quartic $\tr Z^4-\frac14(\tr Z^2)^2$
+\\mathfrak M(?!_j|_\{j)	\mathfrak M	lem:eleven-spinor	spinor-flux curvature block
+\\mathsf b\^\\mu	\mathsf b^\mu	def:eleven-gauge	diffeomorphism ghost
+\\mathfrak o	\mathfrak o,\ \mathfrak o_{\rm s}	def:eleven-gauge	Lorentz ghost and its spinor action
+\\upsilon_0	\upsilon_0	def:eleven-gauge	commuting supersymmetry ghost
+\\chi_(?:\\mu|\\nu|\\rho)(?![A-Za-z])|(?<=\\elG\^j)\\chi_j|\\chi_i(?==0)	\chi_\mu	def:eleven-gauge	gravitino
+\\mathfrak v\^	\mathfrak v^\mu	def:eleven-gauge	ghost bilinear vector
+\\mathfrak H	\mathfrak H	def:eleven-gauge	flux-dependent Lorentz parameter
+s_\{\\rm g\}	s_{\rm g}	def:eleven-gauge	gauge differential
+\\tilde d	\tilde d	def:eleven-gauge	total differential $d+s_{\rm g}$
+\\hat x	\hat x^\mu	def:eleven-gauge	total one-forms
+\\hat e	\hat e^a	def:eleven-gauge	total frame
+\\hat\\omega	\hat\omega	def:eleven-gauge	total connection
+\\hat\{\\mathfrak R\}	\hat{\mathfrak R}	def:eleven-gauge	total curvature
+\\mathbf G(?=_\{|\\,|=\\tfrac|\\big|=0|\$ in)|(?<=d)\\mathbf G|(?<=d\^2)\\mathbf G	\mathbf G	def:eleven-gauge	total four-form
+\\tau_\\upsilon	\tau_\upsilon	prop:eleven-stationary	exterior-degree lowering part
+\\hat\{\\mathcal C\}_3	\hat{\mathcal C}_3	prop:eleven-stationary	total three-form
+\\mathbb P_\{1,6\}	\mathbb P_{1,6}	prop:eleven-stationary	$\tau_\upsilon$-primitive of $\mathfrak P(\hat{\mathfrak R})_{0,8}$
+\\mathbb T(?!\()	\mathbb T	prop:eleven-stationary	gauge-invariant total eleven-form
+\\mathrm G(?![A-Za-z])	\mathrm G	prop:eleven-lift	eleven-dimensional metric
+\\delta_\{\\rm KT\}	\delta_{\rm KT}	prop:eleven-lift	Koszul--Tate differential
+\\mathfrak N	\mathfrak N	calc:eleven-linear	pairing correction raising twice the mass
+\\#_(z|\{\\bar z\}|u)	\#_z,\ \#_{\bar z},\ \#_u	calc:eleven-linear	holomorphic, antiholomorphic, real exterior counts
+\\mathrm\{fd\}	\mathrm{fd}	prop:eleven-trees	field degree $\#\check\mu+\#\gamma+2\#\beta$
+\\mathrm k(?![A-Za-z_])	\mathrm k	prop:eleven-massclass	determinant character exponent
+\\mathrm\{pb\}	\mathrm{pb}	calc:eleven-conversion	tree pullback of the physical to the twisted theory
+\\mathfrak T(?![A-Za-z])	\mathfrak T	calc:eleven-conversion	odd derivation varying the tree pullback
+\\Omega\^\\vee	\Omega^\vee	calc:eleven-conversion	top holomorphic polyvector
+\\mathfrak J(?![A-Za-z])	\mathfrak J	def:eleven-sixcurrent	six-current, $\mathrm d_{\rm ad}\mathfrak J=\mathfrak j\triangleleft\mathfrak j$
+\\mathrm d_\{\\rm ad\}	\mathrm d_{\rm ad}	def:eleven-sixcurrent	adjoint differential on currents

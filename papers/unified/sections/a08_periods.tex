@@ -1,0 +1,89 @@
+\section{Period tables}\label{sec:app-periods}
+
+\begin{calculation}[Tower of ranks through six loops; \status{C}]\label{calc:per-towerfull}
+$\zeta_k:=\zeta(k)$, basis $1,\zeta_3,\zeta_5,\zeta_3^2,\zeta_7,\zeta_3\zeta_5,\zeta_9,\zeta_3^3$; $\mathrm{rk}_q$: Calculation~\ref{calc:per-tower}; $(\cdot)$: lower bound; $q_\sharp$: first level of the top span:
+\begin{equation}\label{eq:per-towerfull}
+\footnotesize
+\begin{array}{lclllc}
+G&(|V_G|,|I_G|,h_G)&q:\ \mathrm{rk}_q(G)&\text{span}&q_\sharp&w/w_{\max}\\\hline
+K_4=W_3&(4,6,3)&2{:}1,\ 3\text{--}7{:}2&\langle1,\zeta_3\rangle&3\ \eqref{eq:wheels}&3/3\\
+W_4&(5,8,4)&2{:}1,\ 3\text{--}7{:}3&\langle1,\zeta_3,\zeta_5\rangle&3\ \eqref{eq:wheels}&5/5\\
+\mathrm{prism}&(6,9,4)&2{:}0,\ 3\text{--}9{:}3&\langle1,\zeta_3,\zeta_5\rangle&3\ \eqref{eq:three}&5/5\\
+K_{3,3}&(6,9,4)&2{:}0,\ 3{:}2,\ 4\text{--}9{:}3&\langle1,\zeta_3,\zeta_5\rangle&4\ \eqref{eq:three}&5/5\\
+W_5&(6,10,5)&2{:}1,\ 3\text{--}5{:}4&\langle1,\zeta_3,\zeta_5,\zeta_7\rangle&3\ \eqref{eq:wheels}&7/7\\
+K_5-e&(5,9,5)&2{:}0,\ 3\text{--}4{:}3&\langle1,\zeta_3,\zeta_5\rangle&3\ \eqref{eq:three}&5/5\\
+Z_5&(6,10,5)&2{:}1,\ 3\text{--}5{:}5&\langle1,..,\zeta_7\rangle&3&7/7\\
+K_{3,3}+e&(6,10,5)&2{:}1,\ 3\text{--}5{:}4&\langle1,\zeta_3,\zeta_5,\zeta_3^2\rangle&3&6/7\\
+K_4\oplus_2K_4&(6,10,5)&2{:}1,\ 3\text{--}4{:}3&\langle1,\zeta_3,\zeta_3^2\rangle&3\ \eqref{eq:per-twosum}&6/7\\
+V_7^{(0)},\ V_7^{(2)},\ V_7^{(3)}&(7,11,5)&2{:}0,\ 3\text{--}4{:}5&\langle1,..,\zeta_7\rangle&3&7/7\\
+V_7^{(1)}&(7,11,5)&2{:}0,\ 3\text{--}4{:}3&\langle1,\zeta_3,\zeta_3^2\rangle&3\ \eqref{eq:per-twosum}&6/7\\
+V_8^{(0)}&(8,12,5)&2{:}0,\ 3{:}0,\ 4{:}3&\langle1,\zeta_3,\zeta_3^2\rangle&4\ \eqref{eq:per-twosum}&6/7\\
+V_8^{(1)}&(8,12,5)&2{:}0,\ 3\text{--}4{:}5&\langle1,..,\zeta_7\rangle&3&7/7\\
+V_8^{(2)},\ V_8^{(3)},\ V_8^{(4)}&(8,12,5)&2{:}0,\ 3{:}4,\ 4{:}5&\langle1,..,\zeta_7\rangle&4&7/7\\
+W_6&(7,12,6)&2{:}1,\ 3\text{--}4{:}5&\langle1,\zeta_3,\zeta_5,\zeta_7,\zeta_9\rangle&3\ \eqref{eq:wheels}&9/9\\
+K_5&(5,10,6)&2{:}0,\ 3{:}2,\ 4\text{--}9{:}3&\langle1,\zeta_3,\zeta_5\rangle&4\ \eqref{eq:three}&5/5\\
+K_5\text{-core }146&(6,11,6)&2{:}0,\ 3{:}(5)&\langle1,..,\zeta_7\rangle&\text{--}&7/7\\
+K_5\text{-core }338&(7,12,6)&2{:}(0),\ 3{:}(7)&\langle1,..,\zeta_3\zeta_5,\zeta_9+\tfrac{72}{1063}\zeta_3^3\rangle&\text{--}&9/9\\
+K_5\text{-core }358&(7,12,6)&2{:}(0),\ 3{:}(5)&\langle1,..,\zeta_7\rangle&\text{--}&7/9\\
+K_5\text{-cores }583,588,591,601&(8,13,6)&2{:}0,\ 3{:}(7)&\langle1,..,\zeta_3\zeta_5,\zeta_9+\tfrac{72}{1063}\zeta_3^3\rangle&\text{--}&9/9\\
+K_5\text{-core }603&(8,13,6)&2{:}0,\ 3{:}(1)&\langle\zeta_3-\tfrac53\zeta_5+\tfrac12\zeta_3^2\rangle&\text{--}&6/9\\
+K_5\text{-core }594&(8,13,6)&2{:}0,\ 3{:}(0)&0&\text{--}&\text{--}/9
+\end{array}
+\end{equation}
+$\langle1,..,\zeta_k\rangle$: basis up to $\zeta_k$; $w$: top weight, $w_{\max}=\min(2h_G-3,2|V_G|-5)$; $V_7^{(j)}$, $V_8^{(j)}$: five-loop skeletons, $V_8^{(3)}$ cube, $V_8^{(4)}$ Wagner (Figure~\ref{fig:per-ucores}):
+\begin{equation}\label{eq:per-weight9}
+\rbox{\text{six-loop }K_5\text{-cores}:\quad [\text{weight }9]\,I_q(G;\alpha)\in\Q\,\big(1063\,\zeta(9)+72\,\zeta(3)^3\big)}
+\end{equation}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ at poles $q\le9$; complete orbit tables except the six-loop $K_5$-cores; spans in the products of odd single zeta values.}
+\replay{\Repo{explore/circuit-general/period-tower/tower_table.py}, \Repo{explore/circuit-general/period-tower/tower_table.log}; $K_5$-core $k$: \Repo{subject/atlas/atlas_lib.py}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\node[vx,label=left:{\small$A$}] (A) at (0,0) {}; \node[vx,label=right:{\small$B$}] (B) at (2.4,0) {}; \node[vx,label=above:{\small$C$}] (C) at (1.2,1.5) {};
+\node[vx] (a5) at (-0.6,-1.0) {}; \node[vx] (b4) at (3.0,-1.0) {};
+\draw[ed] (A)--node[lab,below]{$L_1$}(B); \draw[ed] (B)--node[lab,above right]{$L_2$}(C); \draw[ed] (A)--node[lab,above left]{$L_3$}(C);
+\draw[ed] (B)--node[lab,right]{$L_4$}(b4); \draw[ed] (A)--node[lab,left]{$L_5$}(a5);
+\draw[ed,dashed] (C)--++(0,0.8);
+\node[font=\small,anchor=west,align=left] at (4.2,0.4) {(T): $A$, $B$ cubic, $L_4$ at $B$, $L_5$ at $A$;\\ (S): \eqref{eq:per-star} at $v$ with $\sum_{e\ni v}\alpha_e=q$;\\ (B): \eqref{eq:per-delcon}; (I): cotree sums at level $q-1$.};
+\end{tikzpicture}
+\caption{Triangle of rule (T) in Calculation~\ref{calc:per-reltables}; the other rules act on a vertex, an edge or the whole graph.}
+\label{fig:per-triangle}
+\end{figure}
+
+\begin{calculation}[Regulator-free relation tables of the prism and $K_{3,3}$; \status{C}]\label{calc:per-reltables}
+Unknowns $I_q(G;\alpha)$, $\alpha$ convergent orbits; rows with every term convergent; $\check I(\alpha)=I_q(G;\alpha)/\prod_e\Gamma(\alpha_e)$; Figure~\ref{fig:per-triangle}:
+\begin{equation}\label{eq:per-relrules}
+\begin{aligned}
+&\text{(T)}\ \ \big(2q-2\alpha_{L_1}-\alpha_{L_2}-\alpha_{L_3}\big)\check I(\alpha)=\alpha_{L_2}\big[\check I(\alpha-\mathbf 1_{L_1}+\mathbf 1_{L_2})-\check I(\alpha+\mathbf 1_{L_2}-\mathbf 1_{L_4})\big]\\
+&\hspace{9.2em}+\alpha_{L_3}\big[\check I(\alpha-\mathbf 1_{L_1}+\mathbf 1_{L_3})-\check I(\alpha+\mathbf 1_{L_3}-\mathbf 1_{L_5})\big]\\ &\hspace{2.2em}(\text{unit-momentum cut, }\epsilon=0\ \cite{chetyrkin1981});\\
+&\text{(D)}\ \ \text{diamond rule \cite{ruijl2015} at the period level }(K_{3,3});\\
+&\text{(I)}\ \ \beta\in\Z^{I_G}_{\ge1},\ \textstyle\sum_e\beta_e=h_G(q-1),\ \beta_i<q-1:\\ &\hspace{2.2em}\displaystyle\sum_{\bar{\mathcal T}\not\ni i}I_q\big(G;\beta+\mathbf 1_{\bar{\mathcal T}}\big)=\frac{q-1-\beta_i}{\beta_i}\sum_{\bar{\mathcal T}\ni i}I_q\big(G;\beta+\mathbf 1_{\bar{\mathcal T}}\big);\\
+&\text{(B)}\ \ \eqref{eq:per-delcon};\qquad \text{(S)}\ \ \eqref{eq:per-star}\ \text{at }v,\ \textstyle\sum_{e\ni v}\alpha_e=q;\\
+&\text{boundary terms: }\eqref{eq:per-residuesum},\ \text{series--parallel reductions of }K_4 .
+\end{aligned}
+\end{equation}
+(I): $\bar{\mathcal T}=I_G\setminus\mathcal T$, $t_i\partial_{t_i}U=\sum_{\bar{\mathcal T}\ni i}t^{\mathbf 1_{\bar{\mathcal T}}}$, \eqref{eq:shift}:
+\begin{equation*}
+\int_{\RP}\partial_{t_i}\Big(t_i^{\beta_i}\prod_{j\ne i}t_j^{\beta_j-1}U^{1-q}\Big)\iota_E\textstyle\bigwedge_edt_e=0\ \ \Rightarrow\ \ 
+\beta_i\,I_{q-1}(G;\beta)=(q-1)\sum_{\bar{\mathcal T}\ni i}I_q\big(G;\beta+\mathbf 1_{\bar{\mathcal T}}\big).
+\end{equation*}
+Exact elimination over $\Q$: every unknown determined, every redundant row satisfied exactly:
+\begin{equation}\label{eq:per-reltables}
+\rbox{\begin{array}{l|ccccccc}
+q&3&4&5&6&7&8&9\\\hline
+\#\text{orbits, prism}&6&106&951&5416&22789&77322&223549\\
+\#\text{orbits, }K_{3,3}&3&35&279&1476&5988&19807&56407
+\end{array}}
+\end{equation}
+Controls, $0$ mismatches:
+\begin{equation*}
+\begin{gathered}
+\text{FORCER \cite{FORCER}}:\ q=6,\ 1481\ \text{prism monomials};\\ \eqref{eq:shift}\ \text{(unused in the solution)}:\ \text{all orbits},\ q=6\to7\to8\to9;\\
+\text{graphical functions in }D=2q\ \text{\cite{borinsky2022} on }K_5-e,\ \eqref{eq:duality}:\ 40,\ 30\ \text{random orbits at }q=7,8 .
+\end{gathered}
+\end{equation*}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ at poles $q\le9$: rows (T), (D) from momentum space, (I), (B), (S) from $U$; values without regulator.}
+\replay{\Repo{explore/circuit-general/cores/ibp_system.py}; $q=9$: \Repo{explore/circuit-general/assembly/check_tables_q9.log}; dual: \Repo{explore/circuit-general/period-tower/xcheck_prism_dual.py}.}

@@ -1,0 +1,28 @@
+# label	name	formula	scope	origin	status
+prop:nilp	nilpotency	$\sum_{a+b=n}Q_aQ_b=0$	$T=0$, QME	$\mathbf Q$ of \eqref{eq:Q}	P
+lem:phy-V	over-saturated pieces	$D\,h(S')\ge|S'|\Rightarrow\Omega_{\Gamma'}\equiv0$	$T=1$, $\kappa=0$	$\Tzero$, $\Jl$	P
+cor:phy-matroid	sparsity matroid	$\Gamma\in\mathcal G_{H,T}(n)\iff(D-1)\Gamma$ $(D,D+1)$-tight	all $(H,T)$	$\Tzero$, $\Jl$	P
+thm:phy-A8int	internal sources	$D\,h(S)\ge|S|-1\Rightarrow\Omega^\kappa_\Gamma\equiv0$	$T=1$, two $S$-internal of $\kappa,\lambda^i$	$\Ttop$, $\Jl$	P
+thm:phy-A8ser	series class	$\lambda^1=B^{\mathsf T}j\Rightarrow\Omega_\Gamma\equiv0$	$T=1$, $\kappa=0$, $n$ even	$\Tzero$, $\Jl$	P
+cor:phy-A8path	series paths	source on a series path $\Rightarrow\Omega_\Gamma\equiv0$	$T=1$, $\kappa=0$, $n$ even	$\Jl$	P
+calc:phy-A8atlas	zero sets on the atlas	$\Omega_\Gamma\equiv0\iff V_\lambda$ rigid or series	atlas, $T=1$, $1{,}607$ supports	$\Tzero$, $\Jl$	C
+thm:phy-bv	graph-level quadratic identity	$\sum_{S}\pm\mathcal K_{\Gamma/S}[\mathcal K_S]=0$	$T\le1$, $\kappa=0$	$\Tzero$, $\Uhol$, $\Jl$	P
+cor:phy-bv	nilpotency for $T\le1$	$\sum_{a+b=n}Q_aQ_b=0$	$T\le1$, (P1), QME	$\Tzero$	P
+cor:selection	selection	$T\ge2$: $\mathbf Q=Q_0$; $T=1$: $Q_{2k+1}=0$	all $H$	$\Tzero$	P
+lem:phy-parity	parity hypotheses	$|\mathcal L|\equiv D$, $|a|+|b|\equiv D+1$	superspace theories	$\Wm$	P
+thm:phy-Qall	nilpotency for every $(H,T)$	$\mathbf Q^2=0$	superspace, QME	$\Tzero$	P
+calc:phy-anomaly	one-loop obstruction	$\mathsf S_H=-\mathsf I_H$	fourteen twists, $T=0$	$\Jl$, $\Uhol$	C
+cor:phy-anom	anomaly selection	$\mathsf o_1=\Delta_p\mathsf S_H/(2\pi\mathrm i)^H$; $T\ge2$: $O_n=0$	all $(H,T)$	$\Tzero$, $\Jl$, $\Uhol$	P
+prop:G2	two-loop graphs	$|\mathcal G_{H,0}(2)|=p_{\le3}(H-1)$	$T=0$	$\Uhol$, $\Jl$	P
+thm:theta	theta kernels	$\pm\frac{\prod_k(H-a_k)!}{(H+1)!\prod_k(a_k-1)!}\operatorname{Spl}$	$T=0$, $n=2$	$\Jl$	P
+lem:rank	covariance and rank	$\mathcal K_\Gamma(g\lambda;0)=(\det g)^n\mathcal K_\Gamma(\lambda;0)$	$T=0$	$\Jl$	P
+lem:weight	weight	$\mathrm{wt}\,O_n\le1-n$	all $(H,T)$	$\Wm$	P
+thm:omega2	two-loop anomaly	$\mathsf o_2=0$ ($H=2$; $H=3$, $\mathfrak g$ reductive)	$T=0$	$\Jl$, colour factor	P
+cor:anomall	all loops	$\sum\hbar^nO_n=O_0+\hbar O_1$; $H=3$, $\g$ reductive: $\mathsf o_{2k}=0$	weight class; $T=0$, $H=3$	$\Wm$, $\Jl$	P
+prop:G2T1	two-loop graphs, $T=1$	$|\mathcal G_{H,1}(2)|=p_{\le3}(H)$	$T=1$	$\Uhol$, $\Tzero$, $\Jl$	P
+thm:thetaT1	theta kernels, $T=1$	$\mathcal K_{\Theta_{abc}}\in\pi\,\Q^\times\operatorname{Spl}$	$T=1$, $\kappa=0$, $n=2$	$\Tzero$, $\Jl$	P
+thm:omega2T1	two-loop anomaly, $T=1$	$H=1$: $\mathsf o_2=0$; $H=2$, $\g$ simple $\not\cong\fsl_2$: $[\mathsf o_2]\ne0$	$T=1$, $\kappa=0$, $N^{(1)}_2$ not fixed	$\Tzero$, $\Jl$, colour factor	P+C
+calc:quant-N2	loop normalization $N^{(1)}_2$	$N^{(1)}_2=-1/(64\pi^5)$ $(H=2)$, $1/(1024\pi^9)$ $(H=4)$	$T=1$, $\mathfrak{sl}_3$	$\Tzero$, $\Jl$	C
+prop:phy-bdrycycle	boundary factor of a cycle	$2^{-m-1}[\prod(1+\eta_e)-\prod(1-\eta_e)]$	$(0,1)$, one boundary direction	$\Tzero$	P
+prop:phy-bdrypoly	one-loop boundary polygon	$\mathsf o^\partial_1=\varsigma_H\frac{\eta_\partial}2\mathsf o_1$	$T=1$	$\Tzero$	P
+prop:phy-bdryhol	no holomorphic boundary	$\mathrm{Fix}(\sigma)\ne\{\mathrm{Im}\,z=0\}\times\R$	$\C\times\R$	$\Uhol$	P

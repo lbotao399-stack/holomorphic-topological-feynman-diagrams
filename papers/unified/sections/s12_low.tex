@@ -1,0 +1,55 @@
+\section{One and two dimensions}\label{sec:low}
+\storyline{What do the kernels compute at $(H,T)=(0,1)$, $(1,0)$ and $(0,2)$?}{\eqref{eq:low-rows}, \eqref{eq:low-weight}, \eqref{eq:bdrypsm}}
+
+\begin{calculation}[Rows at $d\le2$]\label{calc:low-rows}
+Theories of Definition~\ref{def:theories} with $2H+T\le2$; each row is the cited block at the stated $(H,T)$:
+\begin{equation}\label{eq:low-rows}
+\footnotesize
+\begin{array}{lll}
+(H,T)&\text{statement}&\text{block}\\\hline
+(0,1)&n\ \text{odd}:\ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma=0&\text{Cor.~\ref{cor:vanishing}}\\
+(0,1)&\mathcal K_{\Theta_{111}}=\pi&\eqref{eq:val-theta}\\
+(0,1)&\text{series--parallel kernels in }\pi^k\Q[\lambda],\ \text{one }k\ \text{per graph}&\eqref{eq:sp}\\
+(0,1)&\text{boundary factor of a cycle }C_m:\ \eta/2\ \text{or}\ 0&\eqref{eq:phy-bdrycycle}\\
+(0,1)&\text{dunce's-cap form }\alpha_{\rm cap}\ \text{equal to \cite{BaldufGaiotto}}&\text{Calc.~\ref{calc:phy-bench}}\\
+(1,0)&\mathcal K_{\mathrm{Ban}_{n+1}}(\lambda;0)=\lambda_0^{\,n}/n!&\eqref{eq:val-banana}\\
+(1,0)&\mathcal K_{C_2}(\lambda;0)=-\lambda_0&\eqref{eq:val-polygon}\\
+(1,0)&\mathsf o_1=\Delta_p\,\mathsf S_1/(2\pi\mathrm i),\ \ \mathsf S_1=-\mathsf I_1\ \text{for the 2d twists}&\eqref{eq:phy-anomaly}\\
+(1,0)&\text{2d }(0,2),(2,2),(4,4),(8,8):\ Q_{n\ge2}=0&\eqref{eq:phy-status},\ \eqref{eq:low-weight}\\
+(0,2)&n\ge1:\ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma=0&\text{Cor.~\ref{cor:vanishing}}\\
+(0,2)&\Omega_{K_4-e}=\rho_2\wedge\rho_2=0&\eqref{eq:K4e02}\\
+(0,2)&\text{half-plane Poisson sigma model wedge integral}=-\tfrac12&\eqref{eq:bdrypsm}
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{$(0,1)$, $(0,2)$: Pfaffian factor $\Tzero$; $(1,0)$: Kirchhoff factor $\Uhol$ and current factor $\Jl$ of banana and polygon.}
+
+\begin{corollary}[One-loop exactness of 2d holomorphic BF theories]\label{cor:low-weight}
+$(H,T)=(1,0)$; holomorphic BF fields $(B,A)$ with $\beta\gamma$ and $bc$ matter; $\mathrm{wt}(B,\beta,b)=1$, $\mathrm{wt}(A,\gamma,c)=0$:
+\begin{equation}\label{eq:low-weight}
+\rbox{\mathcal I=\langle B,[A,A]\rangle+\beta A\gamma+bAc:\qquad O_n=0,\quad Q_n\mathcal I=0\qquad(n\ge2)}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:weight}; propagator pairs and monomials of $\mathcal I$:
+\begin{equation*}
+\begin{gathered}\langle B,A\rangle,\ \langle\beta,\gamma\rangle,\ \langle b,c\rangle:\ 1+0=1;\qquad \mathrm{wt}\,\langle B,[A,A]\rangle=\mathrm{wt}(\beta A\gamma)=\mathrm{wt}(bAc)=1;\\ \mathrm{wt}\ge0\ \Rightarrow\ O_{n\ge2}=0,\ \ Q_{n\ge2}\mathcal I=0 .\end{gathered}\qedhere
+\end{equation*}
+\end{proof}
+\origin{loop counting of the propagator pairs: $\mathrm{wt}\,O_n\le1-n$ (Lemma~\ref{lem:weight}); no kernel value enters.}
+
+\begin{calculation}[Half-plane Poisson sigma model, wedge]\label{calc:bdrypsm}
+$(H,T)=(0,2)$, upper half-plane $y\ge0$, Definition~\ref{def:bdry}; wedge graph $v\to L$, $v\to R$, boundary points $L=0$, $R=1$:
+\step{1}{Parity} $\phi(p,h)=\arg(h-p)-\arg(h-\bar p)$: $\eta=+1$, $e(0)=v$, $\chi_v=+1$; at $\kappa=0$, $\gamma^y_v=0$ in \eqref{eq:bdryprop}.
+\step{2}{Sign function} $f$: wedge integrand in $y$; \eqref{eq:bdry}$|_\kappa$: right side of \eqref{eq:bdry} at source $\kappa$:
+\begin{equation*}
+\int_0^\infty f\,dy=\frac1\pi\int_0^\infty\frac{d\kappa}{\kappa}\,(-2\mathrm i)\,\eqref{eq:bdry}\big|_\kappa,\qquad \gamma^y_v=\mathrm i\sin2\kappa y .
+\end{equation*}
+\step{3}{Schwinger density} $I_F$: Step~2 at fixed $t_L,t_R$; $I_F=-4\pi J$, $J=(t_Lt_R)^{-1/2}e^{-1/(t_L+t_R)}/(2\pi^{3/2}(t_L+t_R)^{3/2})$, $\int J=\tfrac12$; $c=1\to\tfrac12$: $\tfrac14$; measure $\tfrac1\pi$.
+\step{4}{Value}
+\begin{equation}\label{eq:bdrypsm}
+\rbox{I_{\rm wedge}=-\tfrac12\ \ (\text{orientation of Theorem~\ref{thm:bdry}}),\qquad |I_{\rm wedge}|=\frac{4}{4\pi^2}\cdot\frac{\pi^2}2=\frac12}
+\end{equation}
+\end{calculation}
+\origin{Pfaffian factor $\Ttop$ in the boundary direction with the image sign $\eta$ (Theorem~\ref{thm:bdry}).}
+\replay{\Repo{subject/physics/boundary/bdry_rows.py} (rows P1--P7).}

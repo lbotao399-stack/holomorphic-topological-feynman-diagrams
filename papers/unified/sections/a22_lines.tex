@@ -1,0 +1,297 @@
+\section{Line defects: derivations and controls}\label{sec:app-lines}
+\storyline{Which one-dimensional integrals close the chamber, H-graph and Ward values of Section~\ref{sec:lines}?}{\eqref{eq:lines-moments}, \eqref{eq:lines-H}, \eqref{eq:lines-signed}, \eqref{eq:lines-wardint}, \eqref{eq:lines-universal}}
+
+\subsection{Correlation law and the H-graph integrals}\label{sec:app-lines-H}
+
+\begin{lemma}[Correlation law of the exchange mixture; \status{P+C}]\label{lem:lines-moments}
+$t_1,t_2,t_3$ i.i.d.\ of law $e^{-t}dt$; $r$, $w$ of Calculation~\ref{calc:lines-p0}; $M^{\rm w}_a=\langle r^{2a}\rangle_w$; $E_1(\omega)=\langle\arcsin(r\sin\omega)\rangle_w$, $E_2(\omega)=\langle\arcsin^2(r\sin\omega)\rangle_w$, $|\omega|\le\frac\pi2$:
+\par\begin{resultbox}
+\begin{gather}
+M^{\rm w}_a=\sum_{m\ge0}\frac{(m+1)(m+2)}{(m+a+1)^2(m+a+2)^2},\qquad (a+1)^2M^{\rm w}_a-a^2M^{\rm w}_{a+1}=1\quad(a\ge0),\label{eq:lines-moments}\\
+M^{\rm w}_n=2n^2\Big(\frac{\pi^2}6-\sum_{j=1}^n\frac1{j^2}\Big)-2n+1\ \ (n\ge1),\qquad M^{\rm w}_{n+\frac12}=\frac{(2n+1)^2}2\Big(\frac{\pi^2}2-\sum_{j=0}^n\frac4{(2j+1)^2}\Big)-2n,\notag\\
+\sin\omega\cos\omega\,E_1'-(1+2\sin^2\omega)E_1=-(2\sin^2\omega-1)\,\omega-\sin\omega\cos\omega,\notag\\
+\sin\omega\cos\omega\,E_2'-(1+2\sin^2\omega)E_2=\Big(\frac{\pi^2}3-2\Big)\sin^2\omega-(2\sin^2\omega-1)\,\omega^2-2\omega\sin\omega\cos\omega,\notag\\
+E_1\big(\tfrac\pi2\big)=\frac\pi6,\qquad E_2\big(\tfrac\pi2\big)=\frac23-\frac{\pi^2}{36},\qquad \langle(\arccos r)^2\rangle_w=\frac{\pi^2}{18}+\frac23 .\notag
+\end{gather}
+\end{resultbox}
+The analytic solutions $E_1$, $E_2$ are the closed forms of Calculation~\ref{calc:lines-p0}.
+\end{lemma}
+\begin{proof}
+$b_2=\frac{t_2}{t_1+t_2}$, $b_3=\frac{t_3}{t_1+t_3}$, $r^2=b_2b_3$; Jacobian $\frac{t_1^2}{(1-b_2)^2(1-b_3)^2}$, $t_1+t_2+t_3=\frac{t_1(1-b_2b_3)}{(1-b_2)(1-b_3)}$; $b_3=r^2/b_2$:
+\begin{gather*}
+\int_0^\infty\frac{t_1^2\,e^{-t_1(1-b_2b_3)/((1-b_2)(1-b_3))}}{(1-b_2)^2(1-b_3)^2}\,dt_1=\frac{2(1-b_2)(1-b_3)}{(1-b_2b_3)^3},\\
+\int_{r^2}^1\frac{2(1-b)(1-r^2/b)}{(1-r^2)^3}\,\frac{db}b=\frac{2\big[-(1+r^2)\log r^2-2(1-r^2)\big]}{(1-r^2)^3}=\frac{w(r)}{2r}.
+\end{gather*}
+$(1-b_2b_3)^{-3}=\sum_m\frac{(m+1)(m+2)}2(b_2b_3)^m$ and $\int_0^1b^{m+a}(1-b)\,db=\frac1{(m+a+1)(m+a+2)}$ give $M^{\rm w}_a$; $j=m+a+1$:
+\begin{gather*}
+\frac{(j-a)(j-a+1)}{j^2(j+1)^2}=\frac{a(a+1)}{(j+1)^2}+\frac{a(a-1)}{j^2}+(2a^2-1)\Big(\frac1{j+1}-\frac1j\Big),\\
+M^{\rm w}_a=a(a+1)\sum_{k\ge0}\frac1{(k+a+2)^2}+a(a-1)\sum_{k\ge0}\frac1{(k+a+1)^2}-\frac{2a^2-1}{a+1},
+\end{gather*}
+hence the recurrence and, at $a=n,n+\frac12$, the moment formulas; Taylor coefficients of $\arcsin$, $\arcsin^2$ times the recurrence: the two equations, with
+\begin{gather*}
+E_1\ \text{odd},\ \ E_1'(0)=M^{\rm w}_{1/2}=\tfrac{\pi^2}4-2;\qquad E_2\ \text{even},\ \ E_2(0)=0;\\
+\text{homogeneous solution }\tfrac{\sin\omega}{\cos^3\omega}:\ \text{odd, derivative }\ne0\text{ at }0;\\
+\text{one analytic solution each};\qquad \omega\to\tfrac\pi2:\ \text{bounded convergence};\qquad \arccos r=\tfrac\pi2-\arcsin r .
+\end{gather*}
+\end{proof}
+\origin{Pfaffian factor $\Ttop$ of the exchanges: Gaussian mixture over edge times, correlation density $w$.}
+\replay{original positive series, $96$ terms, Machin bounds on $\pi$, enclosures of width $<10^{-27}$ at $\frac\pi3,\frac{2\pi}3,\frac\pi4,\frac{3\pi}4$:}
+\replay{$\frac{175474084311}{5\cdot10^{11}}<p_0(\frac\pi3)<\frac{350948168623}{10^{12}}$, $\frac{78552041409}{10^{12}}<p_0(\frac{2\pi}3)<\frac{7855204141}{10^{11}}$; \Repo{explore/line-defects/4d-cs-crossing/angular-exchanges.md},}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/angular_exchanges.py}; $20$-term review: \Repo{notes/reviews/verify_angular_exchange_measure.py}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\begin{scope}[xshift=-3.2cm,yshift=0.4cm]
+\draw[-{Stealth[length=2mm]}] (0,0)--(1.8,0) node[right]{\small $s'$};
+\draw[-{Stealth[length=2mm]}] (0,0)--(1.35,1.15) node[above right]{\small $s$};
+\draw (0.6,0) arc (0:40:0.6); \node[font=\small] at (0.85,0.25) {$\theta$};
+\end{scope}
+\node[vx,label=below left:{\small $\vec x_1$}] (a) at (0,0) {};
+\node[vx,label=right:{\small $\vec x_2$}] (b) at (3.4,0.5) {};
+\node[vx,label=above:{\small $\vec x_3$}] (c) at (1.2,2.1) {};
+\draw[ed] (a)--(b)--(c)--(a);
+\draw (0.75,0.11) arc (8:60:0.75); \node[font=\small] at (0.95,0.55) {$\beta$};
+\end{tikzpicture}
+\caption{Left: projection directions of the two rankings; right: the three exchange points; the pairwise ties cut the directions mod $\pi$ into the interior angles.}
+\label{fig:app-lines-triangle}
+\end{figure}
+
+\begin{calculation}[Unsigned H-graph integral; \status{P+C}]\label{calc:lines-Hint}
+Notation of Calculation~\ref{calc:lines-bulk}; compact positive Schwinger cutoffs on all five propagators, removed by monotone exhaustion ($0\le j_{\rm H}\le\frac23$).
+\step{1}{Graph} Figure~\ref{fig:lines-cubic}(b),(c) without ordering signs; legs $L_1$: $\tau_1a_1,\tau_1(1-a_1)$; $L_2$: $\tau_2a_2,\tau_2(1-a_2)$; edge $XY$: $\tau_0$.
+\step{2}{Rules} Vertices $\frac\ii{2\pi}d\zeta$, $\frac\ii{2\pi}d\zeta'$; a tangent integral turns the weight $t$ into a constant times $\sqrt t$; four factors $\Gamma(\frac32)^{-1}$; $\tau_{12}=\frac{\tau_1\tau_2}{\tau_1+\tau_2}$:
+\begin{equation*}
+\text{$h_i$-Gaussians}:\ N^{\rm H}_i\mapsto d_i\big(\bar\zeta'+a_i(\bar\zeta-\bar\zeta')-\bar z_i\big),\ \ \text{mass }\frac\pi{\sqrt{\tau_1\tau_2}};\qquad D_{\rm H}=c_{\rm H}+\tau_{12}(a_1-a_2)^2 .
+\end{equation*}
+\step{3}{Integral} Spectral integral $-\pi^2\tau_1\tau_2\,\bar z^2c_{\rm H}^2(\tau_1+\tau_2)^{-3}D_{\rm H}^{-3}e^{-|z|^2\tau_{12}c_{\rm H}/D_{\rm H}}$ and the real moment of Calculation~\ref{calc:lines-bulk}:
+\begin{gather}
+\frac{I_{\rm H}(\theta)}{z^3}=\frac{\bar z^3\cos\theta}{8\pi}\int\frac{(\tau_1\tau_2)^{5/2}\sqrt{f_1f_2}\,\tau_0^2c_{\rm H}^2}{(\tau_1+\tau_2)^3(\det G_{\rm H})^{3/2}D_{\rm H}^3}\,e^{-|z|^2\tau_{12}c_{\rm H}/D_{\rm H}}\,d\tau_0\,d\tau_1\,d\tau_2\,da_1\,da_2,\label{eq:lines-Hint}\\
+\tau_1=\ell x,\ \ \tau_2=\ell(1-x),\ \ \tau_0=\ell\kappa,\ \ \bar f=xf_1+(1-x)f_2,\qquad \int_0^\infty\ell^2e^{-b\ell}d\ell=\frac2{b^3},\notag\\
+I_{\rm H}(\theta)=\frac{\cos\theta}{4\pi}\int_0^1\!\!\int_0^1da_1da_2\int_0^1\frac{\sqrt{f_1f_2}\,dx}{\sqrt{x(1-x)}}\int_0^\infty\frac{\kappa^2\,d\kappa}{(\kappa+\bar f)\big[\kappa(\kappa+\bar f)+x(1-x)f_1f_2\sin^2\theta\big]^{3/2}};\notag
+\end{gather}
+$\kappa=\bar f\,t$, $\tan\frac\omega2=\sqrt{xf_1/((1-x)f_2)}$, $v=\frac t{1+t}$; the share integrals $da_1da_2$ give $1$:
+\begin{gather*}
+\frac{\sqrt{f_1f_2}\,dx}{\bar f\sqrt{x(1-x)}}=d\omega,\qquad \frac{x(1-x)f_1f_2}{\bar f^2}=\frac{\sin^2\omega}4,\qquad I_{\rm H}(\theta)=\frac{\cos\theta}{4\pi}\int_0^\pi j_{\rm H}(\sin\theta\sin\omega)\,d\omega,\\
+j_{\rm H}(k)=\int_0^1\frac{v^2\,dv}{\big[v+\frac{k^2}4(1-v)^2\big]^{3/2}}=8\int_0^1\frac{t^2\,dt}{1+kt}-\frac2{1+k}.
+\end{gather*}
+\step{4}{Value} $s=\sin\theta$, $\varphi_s=\arccos s$:
+\begin{gather*}
+\int_0^\pi\frac{d\omega}{1+b\sin\omega}=\frac{2\arccos b}{\sqrt{1-b^2}},\qquad \int_0^s\frac{x^2\arccos x}{\sqrt{1-x^2}}\,dx=\frac{\pi^2}{16}-\frac{\varphi_s^2}4-\frac{\varphi_s s\sqrt{1-s^2}}2-\frac{s^2}4,\\
+I_{\rm H}=\frac{\cos\theta}\pi\Big[\frac4{s^3}\Big(\frac{\pi^2}{16}-\frac{\varphi_s^2}4-\frac{\varphi_s s\sqrt{1-s^2}}2-\frac{s^2}4\Big)-\frac{\varphi_s}{\sqrt{1-s^2}}\Big],\qquad \frac{\pi^2}4-\varphi_s^2=\theta(\pi-\theta),
+\end{gather*}
+which is \eqref{eq:lines-H} for $0<\theta<\pi$ ($\varphi_s\sqrt{1-s^2}/\cos\theta=\frac\pi2-\theta$ on both sides of $\frac\pi2$).
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ of the H-graph (spectral Gaussian, $D_{\rm H}$) with the real moment of its two transverse normals.}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/cubic-trace.md},}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/cubic_trace.py}.}
+
+\begin{calculation}[Signed H-graph moment; \status{P+C}]\label{calc:lines-signed}
+Notation of Calculations~\ref{calc:lines-bulk}, \ref{calc:lines-Hint}; $\langle\cdot\rangle_{\mathcal N}$: centred Gaussian expectation; $g=\sgn\Delta_1\sgn\Delta_2$; $D_\Delta=\operatorname{var}\Delta_1\operatorname{var}\Delta_2-\operatorname{cov}(\Delta_1,\Delta_2)^2$.
+\step{1}{Graph} H-graph with both endpoint signs; terms with one sign are odd under simultaneous reversal of both lines.
+\step{2}{Rules} $X-Y$ of covariance $\frac12G_{\rm H}^{-1}$; $\Delta_i=v_i\cdot(X-Y)+$ noise of variance $\frac1{2\tau_if_i}$; $2\det G_{\rm H}\cdot\operatorname{cov}$:
+\begin{gather*}
+\operatorname{var}\Delta_i:\ \frac{c_{\rm H}(\tau_0+\tau_if_i)}{\tau_if_i},\qquad (\Delta_1,\Delta_2):\ c_{\rm H}\cos\theta,\qquad (d_1,d_2):\ \tau_0\cos\theta,\\
+(d_1,\Delta_1):\ \tau_2f_2\sin\theta\cos\theta,\qquad (d_2,\Delta_2):\ -\tau_1f_1\sin\theta\cos\theta,\\
+(d_1,\Delta_2):\ (\tau_0+\tau_2f_2)\sin\theta,\qquad (d_2,\Delta_1):\ -(\tau_0+\tau_1f_1)\sin\theta .
+\end{gather*}
+\step{3}{Integral} Gaussian integration by parts twice, $\partial_i\sgn\Delta_i=2\delta_0(\Delta_i)$:
+\begin{gather*}
+\langle d_1d_2\,g\rangle_{\mathcal N}=\operatorname{cov}(d_1,d_2)\langle g\rangle_{\mathcal N}+\sum_{i,k=1}^2\operatorname{cov}(d_1,\Delta_i)\operatorname{cov}(d_2,\Delta_k)\langle\partial_i\partial_kg\rangle_{\mathcal N},\\
+\langle g\rangle_{\mathcal N}=\tfrac2\pi\arcsin(\rho_{\rm H}\cos\theta),\qquad \langle\partial_1\partial_2g\rangle_{\mathcal N}=\frac2{\pi\sqrt{D_\Delta}},\qquad \langle\partial_i^2g\rangle_{\mathcal N}=-\frac{2\operatorname{cov}(\Delta_1,\Delta_2)}{\pi\operatorname{var}\Delta_i\sqrt{D_\Delta}},
+\end{gather*}
+times $\pi(\det G_{\rm H})^{-1/2}$: the signed real moment of Calculation~\ref{calc:lines-bulk}. In \eqref{eq:lines-Hint} with that moment, $q=x f_1/\bar f$, $t=\kappa/\bar f$; $\ell$-integral against $D_{\rm H}^3$:
+\par\begin{resultbox}
+\begin{gather}
+I^{\rm s}_{\rm H}(\theta)=\frac1{2\pi^2}\int_0^1\!dq\int_0^\infty\!dt\,\Big[\frac{t^2\cos\theta\,\arcsin(r_{q,t}\cos\theta)}{(t+1)\sqrt{q(1-q)}\,(L^{\rm s}_{q,t})^{3/2}}-\frac{t\sin^2\theta}{(t+1)^2L^{\rm s}_{q,t}}\Big],\label{eq:lines-signed}\\
+r_{q,t}^2=\frac{q(1-q)}{(t+q)(t+1-q)},\qquad L^{\rm s}_{q,t}=t(t+1)+q(1-q)\sin^2\theta,\notag\\
+\theta\to0^+:\ \ I^{=}_{\rm H}=\frac1{18}-\frac1{12\pi^2},\ \ I^{\times}_{\rm H}=\frac1{36}+\frac1{12\pi^2};\notag\\
+\theta\to\pi^-:\ \ I^{=}_{\rm H}=-\frac1{36}-\frac1{12\pi^2},\ \ I^{\times}_{\rm H}=-\frac1{18}+\frac1{12\pi^2}.\notag
+\end{gather}
+\end{resultbox}
+Correlation variable: $(2t+1)^2=1+4q(1-q)(r^{-2}-1)$, $|\partial t/\partial r|=\frac{2q(1-q)}{(2t+1)r^3}$; $2q-1=\frac{\sin\alpha}{\sqrt{1-r^2}}$, $2t+1=\frac{\cos\alpha}r$, $0\le\alpha\le\arccos r$:
+\begin{gather*}
+\int_0^{\arccos r}\frac{d\alpha}{\cos\alpha+r}=-\frac{\log r}{\sqrt{1-r^2}},\qquad \int_0^{\arccos r}\frac{d\alpha}{(\cos\alpha+r)^2}=\frac1{2r\sqrt{1-r^2}}+\frac{r\log r}{(1-r^2)^{3/2}},\\
+\int_0^1\frac{2t\,dq}{r(2t+1)(t+1)^2}=\frac{4r\big[-(1+r^2)\log r-(1-r^2)\big]}{(1-r^2)^2}=\frac{1-r^2}2\,w(r)
+\end{gather*}
+give the moment form of Calculation~\ref{calc:lines-bulk}. Summation, $x=r\cos\theta$, $\arcsin^2x=\sum_{n\ge1}c^{\rm as}_nx^{2n}$, $c^{\rm as}_n=\frac{4^n}{2n^2\binom{2n}n}$:
+\begin{gather*}
+\tfrac12(\arcsin^2)''(x)=\frac1{1-x^2}+\frac{x\arcsin x}{(1-x^2)^{3/2}}\ \Rightarrow\ 4\pi^2\times\text{integrand}=\frac{(1-r^2)^2}{2r^2}(\arcsin^2)''(x)-\frac{1-r^2}{r^2},\\
+M^{\rm w}_{n-1}-2M^{\rm w}_n+M^{\rm w}_{n+1}=\frac2{n^2}M^{\rm w}_n,\qquad c^{\rm as}_{n+1}(n+1)(2n+1)=2n^2c^{\rm as}_n,\\
+4\pi^2I^{\rm s}_{\rm H}=\underbrace{M^{\rm w}_1-1}_{n=1\ \text{and rational}}+\sum_{n\ge2}c^{\rm as}_nn(2n-1)\cos^{2n-2}\theta\,\big(M^{\rm w}_{n-2}-2M^{\rm w}_{n-1}+M^{\rm w}_n\big)\\
+=M^{\rm w}_1-1+4\langle\arcsin^2(r\cos\theta)\rangle_w .
+\end{gather*}
+\step{4}{Value} $M^{\rm w}_1=\frac{\pi^2}3-3$: $I^{\rm s}_{\rm H}=\frac1{12}-\frac1{\pi^2}+\frac1{\pi^2}\langle\arcsin^2(r\cos\theta)\rangle_w$, Lemma~\ref{lem:lines-moments}; right angle, first term $0$:
+\begin{equation*}
+\int_0^1\!\!\int_0^\infty\frac{t\,dt\,dq}{(t+q)(t+1-q)(t+1)^2}=\int_0^\infty\frac{2t\log\frac{t+1}t}{(2t+1)(t+1)^2}\,dt=2\int_0^1\frac{-v\log v}{1+v}\,dv=2-\frac{\pi^2}6,
+\end{equation*}
+$I^{\rm s}_{\rm H}(\frac\pi2)=\frac1{12}-\frac1{\pi^2}$; endpoints: $E_2(\frac\pi2)$ of Lemma~\ref{lem:lines-moments}, $I^{\rm s}_{\rm H}(0^+)=I^{\rm s}_{\rm H}(\pi^-)=\frac1{18}-\frac1{3\pi^2}$, $I_{\rm H}(0^+)=-I_{\rm H}(\pi^-)=\frac16$.
+\end{calculation}
+\origin{Pfaffian factor $\Ttop$ of the endpoint signs on the H-graph (signed Gaussian moment) and correlation density $w$; Kirchhoff factor $\Uhol$.}
+\replay{$-10273797891369222193070\cdot10^{-24}<I^{\rm s}_{\rm H}(\frac\pi3)<-10273797891369222193069\cdot10^{-24}$; $I^{\rm s}_{\rm H}(\frac\pi4)$, reflected values, ranks $2,3,4$:}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/individual-bulk/verify_two_vertex.py}, \Repo{explore/line-defects/4d-cs-crossing/individual-bulk/two_vertex.md}.}
+
+\subsection{Ward integrals, zeros and the universal finite term}\label{sec:app-lines-ward}
+
+\begin{calculation}[Ward chain scalars; \status{P+C}]\label{calc:lines-wardint}
+Calculation~\ref{calc:lines-ward}, Step 3; scaling degrees $3,5,8$ (numerator, measure, denominator): $\epsilon=1$.
+\step{1}{Graph} Figure~\ref{fig:lines-ward}; middle scalar: squared denominator at $p$; outer scalars: squared denominator at $0$ or $1$.
+\step{2}{Rules} Feynman parameters $\alpha,\beta,\gamma>0$ at $0,p,1$, $\alpha+\beta+\gamma=1$; positive integrands, Tonelli:
+\begin{equation*}
+\frac{\Gamma(4)}{\Gamma(1)\Gamma(2)\Gamma(1)}=6,\qquad \int_{\R^4}\frac{y^2\,d^4\mathrm x}{(|\mathrm x|^2+\Delta)^4}=\frac{\pi^2}{12\Delta}\quad(\mathrm x=(x,y,\Re z,\Im z)).
+\end{equation*}
+\step{3}{Integral} $\alpha=ts$, $\gamma=t(1-s)$, $\beta=1-t$ (Jacobian $t$), denominator $t\{s(1-s)+(1-t)(p-1+s)^2\}$; $p$-integral, $s=\sin^2\omega$, $1-t=a^2$:
+\begin{gather*}
+g_{\rm W}(a)=\int_0^{\pi/2}\arctan(a\tan\omega)\,d\omega,\qquad g_{\rm W}(1)=\frac{\pi^2}8,\qquad g_{\rm W}'(a)=\int_0^{\pi/2}\frac{\tan\omega\,d\omega}{1+a^2\tan^2\omega}=-\frac{\log a}{1-a^2},\\
+\text{middle}=\frac1{\pi^2}\int_0^1a^2g_{\rm W}\,da=\frac1{3\pi^2}\Big\{\frac{\pi^2}8+\int_0^1\frac{a^3\log a}{1-a^2}\,da\Big\}=\frac1{3\pi^2}\Big\{\frac{\pi^2}8+\frac14-\frac{\pi^2}{24}\Big\},\\
+\text{sum of three (numerator }\alpha+\beta+\gamma=1)=\frac1{\pi^2}\int_0^1g_{\rm W}\,da\\
+=\frac1{\pi^2}\Big\{\frac{\pi^2}8+\int_0^1\frac{a\log a}{1-a^2}\,da\Big\}=\frac1{\pi^2}\Big(\frac{\pi^2}8-\frac{\pi^2}{24}\Big).
+\end{gather*}
+Radial check: angular integral in $(y,\Re z,\Im z)$, $l_0=|x|$, $l_p=|x-p|$, $l_1=|x-1|$, four regions paired by reflection:
+\begin{gather*}
+\int_0^\infty\frac{r^4\,dr}{(r^2+l_0^2)(r^2+l_p^2)^2(r^2+l_1^2)}=\frac\pi4\,\frac{l_p(l_0+l_1)+2l_0l_1}{(l_0+l_1)(l_0+l_p)^2(l_p+l_1)^2},\\
+\int_0^1\!dx\!\int_0^x\!\frac{(3x-p-2x^2)\,dp}{(2x-p)^2(1-p)^2}=\frac12+\frac{\pi^2}8,\qquad \int_1^\infty\!dx\!\int_0^1\!\frac{\big((x-p)(2x-1)+2x(x-1)\big)dp}{(2x-1)(2x-p)^2(2x-p-1)^2}=\frac{\pi^2}{24},\\
+\text{middle}=\frac2{12\pi^2}\Big(\frac12+\frac{\pi^2}8+\frac{\pi^2}{24}\Big).
+\end{gather*}
+\step{4}{Value} Outer scalars equal by reflection:
+\begin{equation}\label{eq:lines-wardint}
+\rbox{\text{middle}=\frac1{36}+\frac1{12\pi^2},\qquad \text{each outer}=\frac12\Big(\frac1{12}-\text{middle}\Big)=\frac1{36}-\frac1{24\pi^2},\qquad \text{sum}=\frac1{12}}
+\end{equation}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ of the Ward chain: Feynman-parameter form of the three-propagator line convolution.}
+\replay{$64$ terms of $\frac1{3\pi^2}\sum_{k\ge0}\big(\frac1{(2k+1)^2}-\frac1{(2k+4)^2}\big)$, $\pi=16\arctan\frac15-4\arctan\frac1{239}$, rational bounds:}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/quantum-line/verify.py}, \Repo{explore/line-defects/4d-cs-crossing/quantum-line/README.md}.}
+
+\begin{lemma}[Ward zeros; \status{P+C}]\label{lem:lines-wardzeros}
+Span prescription of Calculation~\ref{calc:lines-ward}, two external fields, order $\hbar^2$, full gauge-plus-ghost forms; $\alpha,\beta>0$ the Schwinger parameters of one outer convolution:
+\begin{gather}
+\text{regulated outer convolution}=-\ii\,\frac{\alpha\beta}{(\alpha+\beta)^3}\,e^{-\frac{\alpha\beta}{\alpha+\beta}(x^2+y^2+|z|^2)}\,(x\,dy-y\,dx)\,d\alpha\,d\beta,\label{eq:lines-wardzeros}\\
+(x\,dy-y\,dx)\wedge\big(x\,dy\wedge d\bar z+y\,d\bar z\wedge dx+2\bar z\,dx\wedge dy\big)=0,\notag\\
+\text{four-cycle }0123,\ \text{line legs at }0,j\in\{3,2\}:\quad\text{top coefficient}=4(y_0\bar z_j-y_j\bar z_0)\det\big(\mathbf 1,x,y,\bar z\big);\notag
+\end{gather}
+every graph other than the Ward chain of Calculation~\ref{calc:lines-ward} gives $0$, on every compact heat interval.
+\end{lemma}
+\begin{proof}
+Scale and share of $\alpha,\beta$ in \eqref{eq:lines-wardzeros}: $\int_0^1\!\int_0^\infty a(1-a)e^{-\ell a(1-a)Q}d\ell\,da=\frac1Q$, the outer convolution of Calculation~\ref{calc:lines-ward}. Contacts and graphs:
+\begin{gather*}
+\text{middle point}\to\text{outer point}:\ \text{second identity};\qquad \text{outer points meet}:\ \text{equal one-forms};\\
+\text{bulk contacts}:\ \text{external }z=0;\ \ \text{Lemma~\ref{lem:lines-zeros}(b)};\ \ \text{same-line subgraph \cite[\S8.3.4]{CWY}};\\
+v+m=6:\quad (v,m)=(2,4):\ \text{same-line pair};\qquad (3,3):\ \text{Ward chain};\\
+(4,2):\ \text{triangle or four-cycle};\qquad (5,1):\ \text{degree }12=\dim,\ \text{kernel }E_{\rm w}.
+\end{gather*}
+Four-cycle: points $p,p+\epsilon$, bulk shifted by $p$; the $dp$ term of $z_a\delta_0(x_a+p)(dx_a+dp)$ gives $z_a$, the ghost $z_b$; $M$ positive precision matrix:
+\begin{gather*}
+M\mathbf 1=\alpha e_0+\beta e_j,\qquad \langle x\rangle=\beta M^{-1}e_j,\qquad \langle yy^{\mathsf T}\rangle=\tfrac12M^{-1},\qquad \langle z\bar z^{\mathsf T}\rangle=M^{-1},\\
+\text{Wick columns }(\mathbf 1,\beta M^{-1}e_j,M^{-1}e_0)\ \text{or}\ (\mathbf 1,\beta M^{-1}e_j,M^{-1}e_j),\qquad \mathbf 1=\alpha M^{-1}e_0+\beta M^{-1}e_j\ \Rightarrow\ \det=0;
+\end{gather*}
+reversed order: $\langle x\rangle=\alpha M^{-1}e_0$, same dependence. Contracted cycle edge: triangle, Lemma~\ref{lem:lines-zeros}(e); contracted line edge: degree $10$ in $10$ relative differentials, kernel $E_{\rm w}$.
+\end{proof}
+\origin{Pfaffian factor $\Tzero$: weighted Euler kernel and linear dependence of the Wick columns.}
+\replay{regulated contacts, all attachment types, both four-cycle polynomials, $64$ generic and $192$ grounded Wick moments: \Repo{explore/line-defects/4d-cs-crossing/quantum-line/verify.log}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+\begin{scope}
+\draw[thick,-{Stealth[length=2mm]}] (-0.6,0)--(3.6,0);
+\node[vx,label=left:{\small $0$}] (v0) at (0.6,1.2) {}; \node[vx,label=above:{\small $1$}] (v1) at (0.6,2.6) {};
+\node[vx,label=above:{\small $2$}] (v2) at (2.4,2.6) {}; \node[vx,label=right:{\small $3$}] (v3) at (2.4,1.2) {};
+\draw[ed] (v0)--(v1)--(v2)--(v3)--(v0);
+\draw[ed] (v0)--(0.6,0); \draw[ed] (v3)--(2.4,0);
+\node[font=\small] at (0.6,-0.35) {$p$}; \node[font=\small] at (2.4,-0.35) {$p+\epsilon$};
+\node[font=\small] at (1.5,-0.9) {(a) adjacent, $j=3$};
+\end{scope}
+\begin{scope}[xshift=5.5cm]
+\draw[thick,-{Stealth[length=2mm]}] (-0.6,0)--(3.6,0);
+\node[vx,label=left:{\small $0$}] (w0) at (0.6,1.2) {}; \node[vx,label=above:{\small $1$}] (w1) at (0.6,2.6) {};
+\node[vx,label=above:{\small $2$}] (w2) at (2.4,2.6) {}; \node[vx,label=right:{\small $3$}] (w3) at (2.4,1.2) {};
+\draw[ed] (w0)--(w1)--(w2)--(w3)--(w0);
+\draw[ed] (w0)--(0.6,0); \draw[ed] (w2) to[bend left=35] (3.1,0);
+\node[font=\small] at (0.6,-0.35) {$p$}; \node[font=\small] at (3.1,-0.35) {$p+\epsilon$};
+\node[font=\small] at (1.5,-0.9) {(b) opposite, $j=2$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two four-cycle types of Lemma~\ref{lem:lines-wardzeros}; external fields at two cycle vertices, arrow: the line.}
+\label{fig:app-lines-cycle}
+\end{figure}
+
+\begin{proposition}[Universal finite term of the Ward chain; \status{P+C}]\label{prop:lines-universal}
+$\g$ simple, line representation $\rho$, words $klm,\dots$ of Calculation~\ref{calc:lines-ward} in the enveloping algebra; $Q^{\rm W}_{ab}$: six-word average of \cite[(8.24)--(8.25)]{CWY}:
+\begin{gather}
+\textstyle\sum_c\ad(\mathsf t_c)\ad(\mathsf t^c)=2h^\vee\mathrm{id}_\g,\qquad \delta_{\rm Ward}=\sum_{a,b}\partial_zc^a\,\partial_zA^b\,c^{\rm W}_{ab},\notag\\
+\rbox{c^{\rm W}_{ab}=\hbar^2\Big(\frac1{12}Q^{\rm W}_{ab}+\frac{(h^\vee)^2}{24\pi^2}\,\rho([\mathsf t_a,\mathsf t_b])\Big),\qquad \fsl_N,\ \C^N:\ \ Q^{\rm W}_{ab}=\frac{N^2+6}6\,[\mathsf t_a,\mathsf t_b]}\label{eq:lines-universal}
+\end{gather}
+the second term is a finite derivative counterterm; $Q^{\rm W}_{ab}$ carries the representation-dependent obstruction.
+\end{proposition}
+\begin{proof}
+Half-scalars of \eqref{eq:lines-wardint} on the words; associative identity and adjoint Casimir:
+\begin{gather*}
+c^{\rm W}_{ab}-\frac{\hbar^2}{12}Q^{\rm W}_{ab}=\frac{\hbar^2}{48\pi^2}\big(2(klm+mlk)-(kml+lkm+lmk+mkl)\big)=\frac{\hbar^2}{48\pi^2}\big([k,[l,m]]+[m,[l,k]]\big),\\
+\sum_c\ad(\mathsf t_c)\ad(x)\ad(\mathsf t^c)=h^\vee\ad(x)\ \Rightarrow\ \text{each nested term}=(h^\vee)^2\rho([\mathsf t_a,\mathsf t_b]);
+\end{gather*}
+defining line: the six operators of Calculation~\ref{calc:lines-ward} sum to $(N^2+6)[\mathsf t_a,\mathsf t_b]$; $h^\vee=N$: $\frac{N^2+6}{72}+\frac{N^2}{24\pi^2}=c_{\rm W}$.
+\end{proof}
+\origin{colour words of the Ward chain with the Kirchhoff factor $\Uhol$ of \eqref{eq:lines-wardint}; source object: the six-word average of \cite{CWY}.}
+
+\subsection{Determinant product and three-line residues}\label{sec:app-lines-det}
+
+\begin{calculation}[Determinant product; \status{D}]\label{calc:lines-det}
+Assumptions (i)--(iv) of Proposition~\ref{prop:lines-fusion}; defining line $\mathbb V=\C^N$, matrix units $E_{ik}$; auxiliary line $j$, $0\le j<N$, spectral argument $u+j\hbar$.
+\step{1}{Graph} Figure~\ref{fig:app-lines-det}: $N$ auxiliary lines fused by the alternating tensor into the trivial line, crossing $L_1$.
+\step{2}{Rules} Adjacent auxiliary arguments differ by $-\hbar$: crossing with scalar removed $\mathbb 1-\mathbb P$; Yang--Baxter moves $\frac12(\mathbb 1-\mathbb P)$ to the inputs.
+\step{3}{Integral} Product through ${\textstyle\bigwedge^N}\mathbb V$: a scalar on $\mathbb V$; block $j$ (scalar removed), input $i$, output $k$: $\delta_{ik}\mathbb 1+\frac{\hbar E_{ik}}{u+j\hbar}$; last basis vector:
+\begin{equation*}
+\text{block }N-1\ \text{forces output }N-1\ \Rightarrow\ \text{outputs}=\text{inputs}\ \Rightarrow\ \text{contraction}=1+\frac\hbar{u+(N-1)\hbar} .
+\end{equation*}
+\step{4}{Value} Restoring scalars, $x=\frac\hbar u$, $\log r^{\rm det}_{\mathbb 1}=\sum_nc_nx^n$:
+\par\begin{resultbox}
+\begin{gather}
+\prod_{j=0}^{N-1}r^{\rm det}_{\mathbb 1}(u+j\hbar)=\frac{u+(N-1)\hbar}{u+N\hbar},\qquad \frac{r^{\rm det}_{\mathbb 1}(u+N\hbar)}{r^{\rm det}_{\mathbb 1}(u)}=\frac{(u+N\hbar)^2}{(u+(N-1)\hbar)(u+(N+1)\hbar)},\label{eq:lines-det}\\
+\sum_nc_nx^n\big((1+Nx)^{-n}-1\big)=-\log\Big(1-\frac{x^2}{(1+Nx)^2}\Big):\quad -Nc_1=1,\ \ N^2c_1-2Nc_2=-2N,\notag\\
+-N^3c_1+3N^2c_2-3Nc_3=3N^2+\tfrac12\ \Rightarrow\ c_1=-\frac1N,\ \ c_2=\frac12,\ \ c_3=-\frac{N^2+1}{6N};\notag
+\end{gather}
+\end{resultbox}
+$\mathscr R^{\rm det}=r^{\rm det}_{\mathbb 1}(u)(\mathbb 1+x\mathbb P)$ expanded at fixed $z=u+a_\theta\hbar$ gives \eqref{eq:lines-fusion}.
+\end{calculation}
+\origin{determinant vertex of \cite{CWY2} with the framed spectral shift (source objects).}
+\replay{$5558$ integer matrix columns at ranks $2$--$5$; matrix-unit colours of all cubic chambers at ranks $2$--$6$: \Repo{explore/line-defects/4d-cs-crossing/fusion.py}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.75]
+\draw[thick,-{Stealth[length=2mm]}] (-0.5,1.5)--(8.5,1.5); \node[font=\small] at (8.9,1.5) {$L_1$};
+\foreach \j/\x in {0/1.0,1/2.6,2/4.2} {\draw[ed] (\x,0)--(\x+0.5,3.2); \node[font=\small] at (\x,-0.35) {$\j$};}
+\node at (5.6,0.6) {$\cdots$};
+\draw[ed] (7.0,0)--(7.5,3.2); \node[font=\small] at (7.0,-0.35) {$N-1$};
+\draw[ed] (1.5,3.2)--(4.4,4.3); \draw[ed] (3.1,3.2)--(4.4,4.3); \draw[ed] (4.7,3.2)--(4.4,4.3); \draw[ed] (7.5,3.2)--(4.4,4.3);
+\node[vx,label=above:{\small alternating tensor}] at (4.4,4.3) {};
+\end{tikzpicture}
+\caption{Determinant product of Calculation~\ref{calc:lines-det}: auxiliary defining line $j$ at spectral argument $u+j\hbar$ crosses $L_1$.}
+\label{fig:app-lines-det}
+\end{figure}
+
+\begin{calculation}[Three-line residues and ordered exchanges; \status{P+C}]\label{calc:lines-residues}
+Notation of Proposition~\ref{prop:lines-three}; $d^2\zeta=\frac\ii2d\zeta\wedge d\bar\zeta$; $A=\frac{|z_i-z_j|}{|n_j\cdot v_i|}$, $B=\frac{|z_i-z_k|}{|n_k\cdot v_i|}$, $\delta_s=s_{ik}-s_{ij}$; $\lambda\in[0,1]$:
+\step{1}{Graph} Figure~\ref{fig:lines-three}: cubic vertex with the three line-integrated propagators; ordered two-propagator graphs on $L_i$.
+\step{2}{Rules} Tangent integral of $(s^2+h_i^2+|\zeta-z_i|^2)^{-2}$ equals $\frac\pi2(h_i^2+|\zeta-z_i|^2)^{-3/2}$; $\int|\partial_{\bar\zeta}\hat h_i|\,dh_i=1$, $\int\partial_{h_i}\hat h_i\,dh_i=2$.
+\step{3}{Integral} Differences of the three expressions for $F_3$ integrate $d_X(\hat h_i\hat h_jd_X\hat h_k)$; on $h_j=\pm R$ the two limits of $\hat h_i\hat h_j$ agree:
+\begin{gather*}
+F_3\ \text{independent of the cyclic triple},\qquad |F_3|\le\int|\partial_{h_j}\hat h_j|\,dh_j\int|\partial_{h_k}\hat h_k|\,dh_k=4,\\
+\frac\ii{2\pi}\int d\zeta\wedge\mathsf P'_1\wedge\mathsf P'_2\wedge\mathsf P'_3=\frac1{8\pi}\int_\C\frac{\partial_{\bar\zeta}F_3(\zeta)}{\prod_{i=1}^3(\zeta-z_i)}\,d^2\zeta=-\frac18\sum_{\text{cyclic}}\frac{F_3(z_i)}{(z_i-z_j)(z_i-z_k)},
+\end{gather*}
+Stokes on punctured disks: $|\zeta-z_i|\,|\partial_{\bar\zeta}F_3|$ bounded near $z_i$, $|\zeta|\,|\partial_{\bar\zeta}F_3|$ bounded at infinity.
+Ordered exchanges: after $\int_{L_j}$, exchange on $L_i$ $=\frac{\sigma_{ij}}{z_i-z_j}\cdot\frac{A^2}{2(s^2+A^2)^{3/2}}$, centred at $s_{ij}$:
+\par\begin{resultbox}
+\begin{gather}
+\frac{d\,\Pch_i}{d\delta_s}=\frac{3A^2B^2}4\int_0^1\frac{\sqrt{\lambda(1-\lambda)}\,d\lambda}{(D_\lambda+\lambda(1-\lambda)\delta_s^2)^{5/2}},\qquad D_\lambda=\lambda A^2+(1-\lambda)B^2,\label{eq:lines-residues}\\
+\Pch_i=\frac12+\frac{A^2B^2\delta_s}4\int_0^1\frac{\sqrt{\lambda(1-\lambda)}\,\big(3D_\lambda+2\lambda(1-\lambda)\delta_s^2\big)}{D_\lambda^2\big(D_\lambda+\lambda(1-\lambda)\delta_s^2\big)^{3/2}}\,d\lambda .\notag
+\end{gather}
+\end{resultbox}
+\step{4}{Value} At $\zeta=z_i$: $\hat h_i=\sgn h_i$; $h_j,h_k$ independent of measures $\frac12d\hat h_j$, $\frac12d\hat h_k$; endpoints on $L_i$ at $s_{ij}+\frac{h_j}{n_j\cdot v_i}$, $s_{ik}+\frac{h_k}{n_k\cdot v_i}$:
+\begin{equation*}
+F_3(z_i)=4\sigma_{ij}\sigma_{ik}(2\,\Pch_i-1)\quad\text{(Proposition~\ref{prop:lines-three})};
+\end{equation*}
+cyclic commutators equal by invariance of the pairing.
+\end{calculation}
+\origin{Pfaffian factor $\Ttop$ of the three line-integrated propagators: Stokes residues of $F_3$ at $z_i$.}
+\replay{direct Feynman-parameter integral, six orderings, outward-rounded interval bounds: \Repo{explore/line-defects/wilson-cubic/three_lines.py}.}

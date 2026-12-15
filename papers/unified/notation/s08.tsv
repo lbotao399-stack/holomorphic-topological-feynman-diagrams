@@ -1,0 +1,72 @@
+# regex	symbol	label	meaning
+U_\{\\mathbf e\}|U_\\mathbf e	U_{\mathbf e}	lem:per-greedy	sector polynomial
+\\theta\(S	\theta(S)	prop:per-conv	margin of $S$
+\\mathcal P_(?:q|\\infty|[0-9]|\{)	\mathcal P_q(G), \mathcal P_\infty(G)	eq:abs|def:Pq	period space at level $q$, at all levels
+\\mathrm\{mot\}	\mathrm{mot}_G	ax:per-motive	graph motive
+q_\{\\rm st\}	q_{\rm st}	thm:finite	stabilization level
+\\Pi_G	\Pi_G	thm:per-effective	cotree polytope
+\\mathrm\{Cone\}	\mathrm{Cone}_G	thm:per-effective	cone over $\Pi_G$
+U\^\{\(s\)\}	U^{(s)}	thm:per-effective	height-deformed Kirchhoff polynomial
+q_\{\\rm eff\}	q_{\rm eff}	thm:per-effective	level of the effective reduction
+\\hat\\alpha	\hat\alpha	thm:per-effective	exponent point $(q,\alpha)$
+\\bar\{\\mathcal T\}|\\hat\{\\mathbf 1\}	\mathbf 1_{\bar{\mathcal T}}, \hat{\mathbf 1}_{\mathcal T}	thm:per-effective	cotree indicator, lifted
+\\mathrm\{ht\}	\mathrm{ht}_{\mathcal T}	thm:per-effective	generic heights
+I\^\{\(s\)\}	I^{(s)}(\hat\beta)	thm:per-effective	height-deformed period
+\\mathsf l(?![A-Za-z])	\mathsf l	thm:per-effective	linear functional
+\\sigma(?![_A-Za-z])	\sigma	thm:per-effective	simplicial cone of the triangulation
+\\mathrm V_G	\mathrm V_G	thm:per-effective	$(N-1)!\operatorname{vol}\Pi_G$
+(?<!boldsymbol)\\varpi(?![A-Za-z])	\varpi(G)	def:spindex	series--parallel index of a decomposition
+(?<![A-Za-z\\])W_(?:n|[0-9]|\{)	W_n	eq:abs|def:per-wheel	wheel with $n$ spokes
+\\bar a_|\\bar b_|\\bar d_	\bar a_i, b_i, \bar b_i, \bar d_i	def:per-wheel	rim power and complements
+\\mathsf c_\{\\min\}|\\mathsf c_\{i-1\}	\mathsf c_i, \mathsf c_{\min}	def:per-wheel	wheel drift
+\\mathsf N(?![A-Za-z])	\mathsf N_j	def:per-wheel	node multiplicities
+\\mathsf L(?![A-Za-z])	\mathsf L	def:per-wheel	top node
+S_\{ij\}	S_{ij}	def:per-wheel	fan of the wheel
+\\mathrm\{mult\}_	\mathrm{mult}_q(s)	ax:per-gegenbauer	multiplicity of angular degree $s$
+(?<![A-Za-z\\])Z_s(?![A-Za-z])	Z_s	ax:per-gegenbauer	zonal harmonic
+\\mathsf e_\{\\bar b	\mathsf e_{\bar b}(s;r)	ax:per-gegenbauer	radial Gegenbauer coefficient
+\\Upsilon\(	\Upsilon(\varphi)	prop:per-wheelupper	node function
+\\gamma_\{[^}]*,	\gamma_{j,k}	prop:per-wheelupper	principal coefficients of $\Upsilon$
+\\mathsf F(?![A-Za-z])	\mathsf F(s)	prop:per-wheelupper	spectral function
+\\mathsf b_	\mathsf b_{h,u}	prop:per-wheelupper	pole coefficients of $\mathrm{mult}_q\mathsf F$
+\\mathcal V_n	\mathcal V_n	prop:per-wheelupper	$\Q+\sum_{j=2}^{n-1}\Q\zeta(2j-1)$
+(?<![A-Za-z\\])Z_(?:n|[0-9])	Z_n	calc:per-classical	zigzag graph
+\\Xi(?![A-Za-z])	\Xi(\mathsf N_0,\mathsf N_1)	def:per-xi	multiplicity values at $q=3$
+\\mathcal H_n	\mathcal H_n	lem:per-hist	admissible multiplicity pairs
+\\vartheta	\vartheta	thm:per-xiclosed	$\sqrt{(1+x+y)^2-4xy}$
+\\mathsf A_	\mathsf A_0, \mathsf A_k	thm:per-xiclosed	zeta generating polynomials
+\\mathcal Z_n	\mathcal Z_n	thm:wheels	formal zeta indices
+\\theta_r	\theta_r	prop:per-twosum	margins of the two sides
+\\mathrm\{rk\}_	\mathrm{rk}_q(G)	calc:per-tower	rank of convergent orbits
+R_\{H,	R_{H,T,n}	calc:ring	value ring of local kernels
+A_\{\\mathbf e\}|X_\{\\mathbf e\}|B_\{\\mathbf e\}	A_{\mathbf e}, X_{\mathbf e}, B_{\mathbf e}	def:per-relative	sector ring, complement of $U_{\mathbf e}=0$, boundary of the sector cube
+\\Omega\^p\(X	\Omega^p(X_{\mathbf e},B_{\mathbf e})	def:per-relative	relative algebraic $p$-forms of a sector
+_\{\\rm dR\}	H^{N-1}_{\rm dR}(X_{\mathbf e},B_{\mathbf e};\Q)	lem:per-relative	relative de Rham cohomology of a sector
+\\mathsf\{Ch\}	\mathsf{Ch}	prop:nspcost	maximal series chains
+\\Gamma\^\{\\rm s\}	\Gamma^{\rm s}	prop:nspcost	graph with each maximal chain one edge
+r\^\*\(|\\operatorname\{cc\}\^\*	r^*(S), \operatorname{cc}^*(S)	prop:nspcost	rank and number of components of the cycle columns on $S$
+\\mathring\{\\mathbf a\}	\mathring{\mathbf a}_{\mathsf c}	prop:nspcost	chain sum of a monomial exponent
+\\mathfrak f(?![A-Za-z_]|\^o)	\mathfrak f	prop:nspcost	numerator of $\Omega_\Gamma$ at pole $n+H+\frac T2$
+U\^\{\\mathsf k\}	\mathsf k	prop:nspcost	power of $U$ dividing $\mathfrak f$
+\\mathfrak e(?![A-Za-z])	\mathfrak e	prop:nspcost	degree of $\mathfrak p$
+\\mathfrak p(?![A-Za-z])	\mathfrak p	prop:nspcost	reduced numerator $\mathfrak f\prod_mUy/U^{\mathsf k}$
+\\mathfrak M_	\mathfrak M_j	prop:nspcost	monomial bound of a $j$-minor
+\\mathfrak B(?![A-Za-z])	\mathfrak B	prop:nspcost	admissible chain-degree vectors
+\\mathfrak L(?![A-Za-z])	\mathfrak L	prop:nspcost	linear matrix with $\mathfrak f=c_{\mathfrak A}\det\mathfrak L$
+c_\{\\mathfrak A\}	c_{\mathfrak A}	prop:nspcost	constant factor of $\mathfrak f$ from $\mathfrak A$
+\\mathfrak E(?![A-Za-z])	\mathfrak E	prop:nspcost	support superset of $\mathfrak p$
+\\mathfrak h(?=\^\{2N\}|\\big\)|=n\|C\|)	\mathfrak h	prop:nspcost	height bound
+\\mathfrak X(?![A-Za-z])|\\mathfrak V(?![A-Za-z])	\mathfrak X(t), \mathfrak V	prop:nspcost	linear period map, volume form pulled back to $\Omega_\Gamma$
+\\mathfrak A(?![A-Za-z])|\\mathfrak y(?![A-Za-z])	\mathfrak A, \mathfrak y	prop:nspcost	constant and linear blocks of $\mathfrak f=\pm\det$
+\\mathbf E_\{ab\}|\\mathbf E_\{[0-9na]	\mathbf E_{ab}	prop:nspcost	matrix units of $\mathfrak{gl}_n$
+\\Omega'_	\Omega'_\Gamma	prop:nspcost	kernel form at $(H+1,0)$, sources $(\lambda,B^{\mathsf T}\xi)$
+L_\{2n\}	L_{2n}	calc:per-q3	Lucas numbers
+V_7\^|V_8\^	V_7^{(j)}, V_8^{(j)}	calc:per-tower	five-loop skeletons with $7$, $8$ vertices; $V_8^{(3)}$ cube, $V_8^{(4)}$ Wagner
+(?<!\\Delta_[12])(?<!\\Delta)(?<!\\Delta,)(?<!the \$)\\mathcal S(?![A-Za-z_]|\\Delta|:=|\$ of)|\\mathcal S_\{[\(\[]|\\mathcal S_\{\\langle	\mathcal S, \mathcal S_{(r)}, \mathcal S_{[1\dots k]}	ax:linred	polynomial set and its reductions
+\\mathfrak R_	\mathfrak R_k	ax:linred	ring of the $k$-th integration
+\\mathcal Z_\{\\le	\mathcal Z_{\le w}	ax:linred	multiple zeta values of weight $\le w$
+\\mathfrak w(?![A-Za-z])	\mathfrak w	lem:ring-window	window width
+w\(H,n\)	w(H,n)	thm:ring	weight bound of $R^{\rm F}_{H,0,n}$
+R\^\{\\rm F\}	R^{\rm F}_{H,0,n}	thm:ring	span of kernels with certified cores
+\\mathfrak C_\{\\rm [FU]\}	\mathfrak C_{\rm F}, \mathfrak C_{\rm U}	thm:ring	certified, uncertified cores with $h\le5$
+C_\{5,	C_{5,k}	thm:ring	$k$-th simple core of rank $5$

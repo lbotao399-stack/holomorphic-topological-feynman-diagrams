@@ -1,0 +1,227 @@
+\Needspace{22\baselineskip}
+\section{Bulk side and type IIB tests}\label{sec:bulk}
+\storyline{Which bulk coefficients are exact: the flux bracket, the first flat type IIB scalar response, the period-free Ward combinations, the compact routing?}{\eqref{eq:bulk-flux}, \eqref{eq:bulk-genus4}, \eqref{eq:bulk-ward}, \eqref{eq:bulk-moyal}, \eqref{eq:bulk-compact}}
+
+\subsection{Flux brackets of the D3 background}\label{sec:bulk-flux}
+
+\begin{proposition}[Twice-derived flux bracket; \status{C}]\label{prop:bulk-flux}
+Axiom~\ref{ax:holo-bulk}; $z_1=x^{+\dot+}$, $z_2=x^{+\dot-}$, $\epsilon^{\dot+\dot-}=-1$, $[pq]=p_{+\dot a}q_+{}^{\dot a}$; $h_1,h_2$ functions on $\C^5\setminus\C^2$:
+\begin{equation}\label{eq:bulk-flux}
+\rbox{\begin{gathered}
+\{\{NF_{\rm D3},h_1\},h_2\}=-\frac N{w_1w_2w_3}\big(\partial_{z_1}h_1\,\partial_{z_2}h_2-\partial_{z_2}h_1\,\partial_{z_1}h_2\big),\\
+\{\{NF_{\rm D3},e^{-p_{+\dot a}x^{+\dot a}/2}\},e^{-q_{+\dot a}x^{+\dot a}/2}\}=\frac N4\,[pq]\,\frac{e^{-(p+q)_{+\dot a}x^{+\dot a}/2}}{w_1w_2w_3}
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+First line: Schouten bracket with $\pi_{12}=\partial_{z_1}\wedge\partial_{z_2}$, computed. Second line, $h=e^{-p_{+\dot a}x^{+\dot a}/2}$:
+\begin{equation*}
+\begin{gathered}
+\partial_{z_1}h=-\tfrac12p_{+\dot+}h,\qquad \partial_{z_2}h=-\tfrac12p_{+\dot-}h,\qquad q_+{}^{\dot+}=-q_{+\dot-},\qquad q_+{}^{\dot-}=q_{+\dot+},\\
+\tfrac14\big(p_{+\dot+}q_{+\dot-}-p_{+\dot-}q_{+\dot+}\big)=-\tfrac14[pq] .
+\end{gathered}\qedhere
+\end{equation*}
+\end{proof}
+\origin{bulk background $F_{\rm D3}$: Schouten bracket with $\pi_{12}$; current factor $\Jl$: $[pq]$, the same factor as the $Q_1$ fan \eqref{eq:holo-kappa}.}
+\replay{inputs not $D_{\rm B}$-cocycles; no boundary coefficient inserted;}
+\replay{\Repo{explore/twisted-holography-N4/quantum_bulk_effects/bulk/flux_derived_kernel.py}.}
+
+\begin{calculation}[Curved D3 linking; \status{D}]\label{calc:bulk-curved}
+$\mathcal M_r$: level-$r$ genus-one linking measurement; $\mathsf q(w)$ a test function; $\tilde s$ the volume parameter of $\mathscr K_1=\mathscr K_2=0$:
+\begin{equation}\label{eq:bulk-curved}
+\begin{gathered}
+\mathscr K=z_1\mathscr K_1(w)+z_2\mathscr K_2(w),\qquad d\mathscr K_1\wedge d\mathscr K_2|_0\ne0,\qquad \iota_v(dw_1dw_2dw_3)=d\mathscr K_1\wedge d\mathscr K_2,\\
+\mathcal M_2(\mathscr K^4,\mathsf q;NF_{\rm D3})-\mathcal M_1(\mathscr K^4;N\mathsf qF_{\rm D3})=-\frac N{12}\Res v^iv^j(\partial_i\mathsf q)(\partial_jF_{\rm D3})=\frac N{12}\frac{d^2}{d\tilde s^2}\mathsf q(w(\tilde s))\Big|_{\tilde s=0}.
+\end{gathered}
+\end{equation}
+$D_{\tilde s}$: Koszul matrix factorization of the D3 at $w(\tilde s)$:
+\begin{equation*}
+\begin{gathered}
+\mathscr K_1=w_1-\tfrac12w_3^2,\ \ \mathscr K_2=w_2,\ \ \mathsf q=w_1:\qquad w(\tilde s)=(\tfrac12\tilde s^2,0,\tilde s),\qquad \text{value}\ \frac N{12};\\
+D_{\tilde s}^2=\mathscr K\,\mathrm{id}\ \text{on}\ \wedge^\bullet\C^3 .
+\end{gathered}
+\end{equation*}
+Componentwise puncture prescription and matched-graph hypotheses assumed; defect counterterms and quantum Ward completion \status{O}.
+\end{calculation}
+\origin{bulk background $F_{\rm D3}$ on a curved brane: second derivative of $\mathsf q$ along the brane curve.}
+\replay{\Repo{explore/twisted-holography-N4/curved-linking/README.md}; \Repo{explore/twisted-holography-N4/curved-linking/check.py}.}
+
+\subsection{Type IIB: a scalar response beginning at genus four}\label{sec:bulk-iib}
+
+\begin{axiom}[Flat type IIB vertices and planar periods; imported \cite{LiWang2026}; \status{S}]\label{ax:bulk-iib}
+$\varphi_{\rm IIB}$ scalar, $\mathscr D_k$ minimal fivefold descendants ($0\le k\le4$), $Q^{\rm B}_g$ genus-$g$ bulk operation, $\mathrm V_{g;(k_1,k_2,k_3)}$ planar periods:
+\begin{equation}\label{eq:bulk-periods}
+\begin{gathered}
+\mathrm V_{4;(4,0,0)}=\tfrac{731}{1024192512000},\qquad \mathrm V_{4;(3,1,0)}=\tfrac{1493}{438939648000},\\
+\mathrm V_{4;(2,2,0)}=\tfrac{157}{29262643200},\qquad \mathrm V_{4;(2,1,1)}=\tfrac{433}{37623398400}.
+\end{gathered}
+\end{equation}
+\end{axiom}
+\replay{inherited period tables: \Repo{notes/twisted-sugra-bulk-tests/README.md}.}
+
+\begin{definition}[Level-four polarization]\label{def:bulk-polar}
+Coefficient linear in each hard wave and in the vector:
+\begin{equation}\label{eq:bulk-polar}
+\begin{gathered}
+\mathscr D_{k_1},\mathscr D_{k_2},\mathscr D_{k_3},\qquad k_1+k_2+k_3=4,\qquad \text{planar momenta}\ e_1,\ e_2,\ -e_1-e_2;\\
+\text{hard momenta}\ e_1-4e_3-4e_4-4e_5,\ e_2,\ -e_1-e_2;\\
+\text{primary scalar}\ e^{z_3}+e^{z_4}+e^{z_5},\qquad \text{primary vector}\ e^{z_4}\partial_{z_3};\\
+\begin{array}{c|rrrr}
+(k_1,k_2,k_3)&(4,0,0)&(3,1,0)&(2,2,0)&(2,1,1)\\\hline
+\mathsf c_{k_1k_2k_3}&2&-1&1&0\\
+\text{distinct permutations}&3&6&3&3
+\end{array}
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Donor cancellation; \status{P+C}]\label{prop:bulk-donor}
+\begin{equation}\label{eq:bulk-donor}
+\rbox{\begin{gathered}
+\mathsf c_{\ell_1+1,\ell_2,\ell_3}+\mathsf c_{\ell_1,\ell_2+1,\ell_3}+\mathsf c_{\ell_1,\ell_2,\ell_3+1}=0\qquad(\ell_1+\ell_2+\ell_3=3),\\
+3\cdot2\cdot\tfrac{4!}{4!}-6\cdot\tfrac{4!}{3!\,1!}+3\cdot\tfrac{4!}{2!\,2!}=0
+\end{gathered}}
+\end{equation}
+Every nonempty donor set cancels (string-equation donors, labelled multinomial multiplicities).
+Symmetric polarizations, $0\le k_j\le4$, obeying \eqref{eq:bulk-donor}: total levels $0,2,3,4,6$, one dimension each \status{C}.
+\end{proposition}
+\begin{proof}
+Orbits of $(\ell_1,\ell_2,\ell_3)$:
+\begin{equation*}
+\begin{gathered}
+(3,0,0):\ 2-1-1=0,\qquad (2,1,0):\ \mathsf c_{310}+\mathsf c_{220}+\mathsf c_{211}=-1+1+0=0,\\
+(1,1,1):\ 3\,\mathsf c_{211}=0;\qquad 6-24+18+0=0 .
+\end{gathered}\qedhere
+\end{equation*}
+\end{proof}
+\origin{flat type IIB vertices (Axiom~\ref{ax:bulk-iib}): string-equation donors of the polarization $\mathsf c$.}
+
+\begin{calculation}[First nonzero response; \status{D}]\label{calc:bulk-genus4}
+\step{1}{Graph} Genus $g$, three hard marks retained; donor cancellation \eqref{eq:bulk-donor} forgets $2g+4$ primary marks.
+\step{2}{Rules} Forgotten momenta enter the three transverse Abel maps, each Jacobian of dimension $g$:
+\begin{equation*}
+\text{vertical rank}\le3g,\qquad (2g+4)-3g=4-g>0\ \ (g=1,2,3)\ \Rightarrow\ \text{top-degree coefficient}=0 .
+\end{equation*}
+\step{3}{Integral} Genus four, \eqref{eq:bulk-periods}, \eqref{eq:bulk-polar}:
+\begin{equation*}
+\begin{gathered}
+6\,\mathrm V_{4;(4,0,0)}-6\,\mathrm V_{4;(3,1,0)}+3\,\mathrm V_{4;(2,2,0)}=-\frac{31}{1024192512000};\\
+(4!)^3=13824,\qquad 3!\,3!\,4!=864,\qquad \text{root-vector pairing }1,\qquad \text{sign}\ -(-1)^4=-1 .
+\end{gathered}
+\end{equation*}
+\step{4}{Value}
+\begin{equation}\label{eq:bulk-genus4}
+\rbox{\begin{gathered}
+Q^{\rm B}_0\varphi_{\rm IIB}(0)=Q^{\rm B}_1\varphi_{\rm IIB}(0)=Q^{\rm B}_2\varphi_{\rm IIB}(0)=Q^{\rm B}_3\varphi_{\rm IIB}(0)=0,\\
+(2\pi\ii)^{20}\,Q^{\rm B}_4\varphi_{\rm IIB}(0)=\frac{31}{64012032000}
+\end{gathered}}
+\end{equation}
+Scalar multiplicities $(3,3,4)$; level six: lower genera zero, genus-six period \status{O}; boundary image \status{O}.
+\end{calculation}
+\origin{flat type IIB vertices: Abel-map rank $3g$ against $2g+4$ forgotten marks; genus-four periods \eqref{eq:bulk-periods}.}
+\replay{\Repo{explore/twisted-holography-N4/developments_2026_11/REPORT.md};}
+\replay{\Repo{explore/twisted-holography-N4/developments_2026_11/delayed_bulk_response.py}.}
+
+\subsection{Ward identities without unknown higher-genus periods}\label{sec:bulk-ward}
+
+\begin{axiom}[Binary primary operations; inherited; \status{S}]\label{ax:bulk-binary}
+Normal cubic background $\mathfrak n$, quartic invariant $\mathrm s(\mathfrak n)$; positive-genus primary tangent operations binary, coefficients $q_g\,(-1)^g(2\pi\ii)^{-5g}$:
+\begin{equation}\label{eq:bulk-binary}
+\begin{gathered}
+\mathcal F(a)=\sum_{g\ge0}q_g\hbar^ga^{2g+1}\qquad (a\ \text{planar determinant},\ \hbar\ \text{genus variable}),\\
+q_0=1,\qquad q_1=0,\qquad q_2=\frac{\mathrm s(\mathfrak n)}{51840}.
+\end{gathered}
+\end{equation}
+\end{axiom}
+\replay{\Repo{notes/twisted-sugra-bulk-tests/README.md}.}
+
+\begin{proposition}[Period-free combinations; \status{C}]\label{prop:bulk-ward}
+$\mathbb J^{(1)}_g,\mathbb J^{(2)}_g$: genus-$g$ coefficients of the cyclic Jacobiator on $(p,q,r)=((1,0),(0,1),(1,2))$, $((1,0),(0,1),(2,3))$, every ordered genus split:
+\begin{equation}\label{eq:bulk-ward}
+\rbox{\begin{gathered}
+\mathbb J^{(1)}_4=17640q_4-780q_2^2,\qquad \mathbb J^{(2)}_4=408240q_4-26280q_2^2,\\
+7\mathbb J^{(2)}_4-162\mathbb J^{(1)}_4=-57600q_2^2=-\frac{\mathrm s(\mathfrak n)^2}{46656},\\
+32\mathbb J^{(2)}_5-1389\mathbb J^{(1)}_5=-5040000\,q_2q_3,\qquad 13\mathbb J^{(2)}_6-1038\mathbb J^{(1)}_6=4838400\,q_2q_4-20180160\,q_3^2
+\end{gathered}}
+\end{equation}
+$\mathrm s(\mathfrak n)=0$: genus-six right side $-20180160q_3^2$, free of $q_4,q_6$; the isolated binary cannot cancel these targets.
+\end{proposition}
+\begin{proof}
+$7\cdot408240-162\cdot17640=0$, $-7\cdot26280+162\cdot780=-57600$, $57600/51840^2=1/46656$; genus five, six: computed. \qedhere
+\end{proof}
+\origin{binary primary operations (Axiom~\ref{ax:bulk-binary}): cyclic Jacobiator of $\mathcal F$.}
+
+\begin{proposition}[Strict Jacobi forces Moyal coefficients; \status{P}]\label{prop:bulk-moyal}
+$a,b,c$ cyclic pairwise determinants of three planar momenta, $\mathcal F$ odd, $\mathcal F'(0)=1$:
+\begin{equation}\label{eq:bulk-moyal}
+\rbox{\begin{gathered}
+\mathcal F(a)\mathcal F(b-c)+\mathcal F(b)\mathcal F(c-a)+\mathcal F(c)\mathcal F(a-b)=0\\
+\iff\ \mathcal F(a)=\sum_{g\ge0}\frac{(6q_1\hbar)^g}{(2g+1)!}a^{2g+1},\qquad q_g=\frac{(6q_1)^g}{(2g+1)!}
+\end{gathered}}
+\end{equation}
+$q_1=0$ \eqref{eq:bulk-binary}: strict Jacobi forces $q_g=0$ $(g>0)$; \eqref{eq:bulk-ward} measures the required completion.
+\end{proposition}
+\begin{proof}
+$\partial_c|_{c=0}$, $\mathcal F(0)=0$:
+\begin{equation*}
+\mathcal F(a-b)=\mathcal F(a)\mathcal F'(b)-\mathcal F(b)\mathcal F'(a);\qquad \partial_b^2|_{b=0}:\ \mathcal F''(a)=\mathcal F'''(0)\,\mathcal F(a),\qquad \mathcal F'''(0)=6q_1\hbar .
+\end{equation*}
+Odd solution with $\mathcal F'(0)=1$: $\mathcal F(a)=\sinh(\sqrt{6q_1\hbar}\,a)/\sqrt{6q_1\hbar}$; addition formula of $\sinh$. \qedhere
+\end{proof}
+\origin{binary primary operations: Jacobi identity of the determinant-only binary.}
+\replay{\Repo{explore/iib-bcov/developments_2026_11/REPORT.md}, \Repo{explore/iib-bcov/developments_2026_11/planar_ward_rigidity.py}, \Repo{notes/twisted-sugra-bulk-tests/checks/cross_sector_checks.py}.}
+
+\subsection{Compact directions: support and routing}\label{sec:bulk-compact}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\node[vx] (a) at (0,0) {}; \node[vx] (b) at (4,0) {};
+\node[lab,left] at (a.west) {$v_+$}; \node[lab,right] at (b.east) {$v_*$};
+\draw[oe] (a) .. controls (1.3,1.2) and (2.7,1.2) .. node[lab,above]{chain 1 $=A$: $(p_i,0)$, $a=1$} (b);
+\draw[oe] (a)--node[lab,above]{chain 2 $=B$: $(p_i,p_i)$, $b=6$} (b);
+\draw[oe] (a) .. controls (1.3,-1.2) and (2.7,-1.2) .. node[lab,below]{chain 3 $=C$: $(0,p_i)$, $c=6$} (b);
+\foreach \x in {0.8,1.4,2.0,2.6,3.2}{\node[vx,fill=BurntOrange] at (\x,0) {};}
+\foreach \x in {0.9,1.5,2.0,2.5,3.1}{\node[vx,fill=BurntOrange] at (\x,-0.89) {};}
+\end{tikzpicture}
+\caption{Theta graph $\Theta_{166}$ at $(H,T)=(5,1)$: chain momenta in two copies of $\C^5$; interior sources: standard basis of $\C^5$ on $B$, its negative on $C$.}
+\label{fig:bulk-theta}
+\end{figure}
+
+\begin{definition}[Compact routing]\label{def:bulk-compact}
+$\Theta_{abc}$ at $(H,T)=(5,1)$ (Calculation~\ref{calc:val-thetaH}, Figure~\ref{fig:bulk-theta}); $r$ compact directions:
+\begin{equation*}
+\begin{gathered}
+\text{chains }A,B,C=1,2,3:\ (p_i,0),\ (p_i,p_i),\ (0,p_i)\in\C^5\oplus\C^5;\\
+\mathbb W_A,\mathbb W_B,\mathbb W_C:\ \text{spans of compact covectors on }A,B,C .
+\end{gathered}
+\end{equation*}
+\end{definition}
+
+\begin{proposition}[Routing rank and sharp support; \status{P+C}]\label{prop:bulk-compact}
+(i) compact rank; (ii) nonzero full determinant; (iii) shape $(1,6,6)$, $(p_i)_B=(e_1,\dots,e_5)$, $(p_i)_C=(-e_1,\dots,-e_5)$, $1\le r\le5$:
+\begin{equation}\label{eq:bulk-compact}
+\rbox{\begin{gathered}
+\text{(i)}\ \operatorname{rk}=\dim\mathbb W_A+\dim\mathbb W_B+\dim\mathbb W_C-\dim(\mathbb W_A\cap\mathbb W_B\cap\mathbb W_C);\\
+\text{(ii)}\ \ge2r\ \text{compact slots},\quad \text{covectors independent per chain},\quad \mathbb W_A\cap\mathbb W_B\cap\mathbb W_C=0;\\
+\text{(iii)}\ D_\theta=\det\begin{pmatrix}\mathrm{id}_5&0\\\mathrm{id}_5&-\mathrm{id}_5\end{pmatrix}=-1,\qquad K_{166}:=\frac{D_\theta}2\,\frac{\Gamma(\frac{11}2)\Gamma(\frac12)^2}{\Gamma(\frac{13}2)(5!)^2}=-\frac\pi{158400}=-\mathcal K_{\Theta_{166}}(\lambda;0)
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+(i) $(a,b,c)\mapsto(a+b,b+c)$ on $\mathbb W_A\oplus\mathbb W_B\oplus\mathbb W_C$, kernel $\{(-b,b,-b):b\in\mathbb W_A\cap\mathbb W_B\cap\mathbb W_C\}$; rank--nullity.
+
+(ii) Noncompact columns span $\le2(5-r)$ dimensions: compact rank $2r$; (i).
+
+(iii) Momentum conservation; any $r$ of the five directions compact: $2r$ slots, rank $2r$;
+\begin{equation*}
+\frac{\Gamma(\frac{11}2)}{\Gamma(\frac{13}2)}=\frac2{11},\quad \Gamma(\tfrac12)^2=\pi,\quad (5!)^2=14400:\quad K_{166}=-\frac12\cdot\frac2{11}\cdot\frac\pi{14400} .
+\end{equation*}
+\eqref{eq:val-thetaH} at $H=5$, $(a,b,c)=(1,6,6)$, $\mathsf D_\theta=D_\theta$:
+\begin{equation*}
+(-1)^{\binom62+6\cdot7}=-1,\qquad \mathcal K_{\Theta_{166}}(\lambda;0)=-\frac{\mathsf D_\theta\,\pi}{158400}=\frac\pi{158400} .\qedhere
+\end{equation*}
+\end{proof}
+\origin{current factor $\Jl$: compact rank of $(\mathbb W_A,\mathbb W_B,\mathbb W_C)$ and $D_\theta$; Pfaffian factor $\Tzero=\rho_2$: $\Gamma(\frac{11}2)\Gamma(\frac12)^2/\Gamma(\frac{13}2)$.}
+\replay{$120$ rational examples: \Repo{notes/twisted-sugra-bulk-tests/checks/compact_momentum_rank.py};}
+\replay{\Repo{notes/twisted-sugra-bulk-tests/compact_momenta.md}; full supergravity coefficient \status{O}.}

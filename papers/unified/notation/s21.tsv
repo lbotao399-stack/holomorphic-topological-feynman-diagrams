@@ -1,0 +1,15 @@
+# regex	symbol	label	meaning
+\\mathscr K(?![A-Za-z])	\mathscr K,\ \mathscr K_1,\ \mathscr K_2	calc:bulk-curved	curved D3 equation
+\\mathcal M_[12r]	\mathcal M_r	calc:bulk-curved	level-$r$ genus-one linking measurement
+\\tilde s	\tilde s	calc:bulk-curved	volume parameter of $\mathscr K_1=\mathscr K_2=0$
+D_\{\\tilde s\}	D_{\tilde s}	calc:bulk-curved	Koszul matrix factorization of the D3 at $w(\tilde s)$
+\\varphi_\{\\rm IIB\}	\varphi_{\rm IIB}	ax:bulk-iib	type IIB scalar
+\\mathscr D_(?:k|[0-4])(?![0-9A-Za-z])	\mathscr D_k	ax:bulk-iib	minimal fivefold descendants
+Q\^\{\\rm B\}_	Q^{\rm B}_g	ax:bulk-iib	genus-$g$ bulk operation
+\\mathrm V_\{[g4];	\mathrm V_{g;(k_1,k_2,k_3)}	ax:bulk-iib	planar genus-$g$ periods
+\\mathsf c_\{(?:k_1|\\ell_1|[0-4]{3}\})	\mathsf c_{k_1k_2k_3}	def:bulk-polar	level-four polarization coefficients
+\\mathrm s\(\\mathfrak n\)	\mathfrak n,\ \mathrm s(\mathfrak n)	ax:bulk-binary	normal cubic background, quartic invariant
+\\mathcal F\([abc]|\\mathcal F'	\mathcal F(a)	ax:bulk-binary	generating function of binary primary operations
+\\mathbb J\^\{\([12]\)\}	\mathbb J^{(1)}_g,\ \mathbb J^{(2)}_g	prop:bulk-ward	genus-$g$ Jacobiator coefficients
+\\mathbb W_	\mathbb W_A,\ \mathbb W_B,\ \mathbb W_C	def:bulk-compact	compact covector spans of the three chains
+K_\{166\}	K_{166}	prop:bulk-compact	compact $\Theta_{166}$ coefficient

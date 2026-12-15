@@ -1,0 +1,9 @@
+# label	name	formula	scope	origin	status
+prop:nl-degrees	degree identities	\deg_{dX}\mathscr A_\Gamma=D(|V_f|-1)-1-\operatorname{def}(\Gamma)	all $(H,T)$, $V^a_f=V_f$	$\mathsf G_a$ of Theorem~\ref{thm:fixed}	P
+calc:nl-moyal	Moyal product	\eqref{eq:nl-moyal}: $\hat{\mathscr A}_\Gamma=\prod_e\frac12\sgn(u_e)$	$(0,1)$, three fixed vertices, mod $\hbar^7$	$\mathsf P^{\rm cl}_e$	C
+calc:nl-dict0	$\lambda$-bracket and kernel	\mathscr B_\Gamma=-2\ii\pi^{3/2}\mathcal K^{\rm cl}_\Gamma	$(1,1)$, $\operatorname{def}=0$, $5$ graphs	$\Uhol$, $\Jl$, $\Tzero$	C
+calc:nl-delta1	position amplitudes	\mathscr A^{(1)}_{\rm paw}=\frac\pi8\,\frac{\lambda_1\bar z}{|x|^2}	$(1,1)$, $\operatorname{def}=1$, $|V|\le4$, $j\le3$	Theorem~\ref{thm:fixed}, $V_f=\{0,v_*\}$	C
+calc:nl-homotopy	homotopy relation	d\mathscr A_{\rm path}=(e^{\lambda_1z}-1)\mathscr A_{\rm edge}	path, $C_4^{\rm opp}$, paw, $j\le3$	faces $\Gamma_A$, $\Gamma/A$	C
+prop:nl-pole	pole jump	\mathscr A(x_+)-\mathscr A(x_-)=\sqrt\pi\,\mathcal K^{\rm line}_\Gamma	$(1,1)$, $\operatorname{def}=1$	$E'$, $\mathsf P^{\rm cl}_e$	P
+calc:nl-pairings	sphere average, equator	\eqref{eq:nl-pairings}, $\mathcal K^{\rm cl}_{\Gamma+(0,v_*)}$	path, $C_4^{\rm opp}$, paw; equator: paw	$\mathcal K^{\rm cl}_{\Gamma+(0,v_*)}$, $\mathcal K^{\rm plane}_\Gamma$	C
+prop:nl-nodict	no bulk dictionary	\mathscr A^{(j)}_\Gamma(\rho x)=\rho^{j-n-1}\mathscr A^{(j)}_\Gamma(x)	$(1,1)$, $\operatorname{def}=1$; $n$ odd: $\Omega_\Gamma=0$	$\Tzero=\rho_n$, $\Jl$	P

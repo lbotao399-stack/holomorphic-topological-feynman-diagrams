@@ -1,0 +1,932 @@
+\section{Five dimensions}\label{sec:five}
+\storyline{For which gauge algebras has Chern--Simons theory on $\R\times\C^2$, $(H,T)=(2,1)$, a local quantization, and with which counterterms?}{\eqref{eq:five-o2}, \eqref{eq:five-bare}, \eqref{eq:five-nogo}, \eqref{eq:five-allorders}, \eqref{eq:five-i4}, \eqref{eq:five-branch}, \eqref{eq:five-central}}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[box] (o2) at (0,1.3) {two-loop anomaly, Calc.~\ref{calc:five-theta}};
+\node[box] (bare) at (4.0,1.3) {class $\ne0$, Thm.~\ref{thm:five-bare}};
+\node[box] (nogo) at (8.4,1.3) {no-go, Thms.~\ref{thm:five-nogo}, \ref{thm:five-localnogo}};
+\node[box] (cen) at (12.8,1.3) {central, Thm.~\ref{thm:five-central}};
+\node[box] (loc) at (0,0) {local cohomology, Thm.~\ref{thm:five-loccoh}};
+\node[box] (h4) at (4.0,0) {$H^4_{\rm inv}$, Prop.~\ref{prop:five-h4}};
+\node[box] (all) at (8.4,0) {$\fsl_N$, Thms.~\ref{thm:five-allorders}, \ref{thm:five-i4}};
+\node[box] (moy) at (12.8,0) {Moyal, Thm.~\ref{thm:five-twoparam}};
+\draw[ar] (o2)--(bare); \draw[ar] (bare)--(nogo); \draw[ar] (nogo)--(cen);
+\draw[ar] (loc)--(h4); \draw[ar] (h4)--(all); \draw[ar] (all)--(moy);
+\draw[ar] (loc)--(o2); \draw[ar] (o2)--(all);
+\end{tikzpicture}
+\caption{Dependencies of Section~\ref{sec:five}; general $T=1$ two-loop anomaly: Theorem~\ref{thm:omega2T1}.}\label{fig:five-map}
+\end{figure}
+
+\subsection{Theory, origin and local cohomology}\label{sec:five-theory}
+
+\begin{axiom}[Chern--Simons theory on $\R\times\C^2$; imported \cite{WangWilliams,CostelloOmega}; \status{S}]\label{ax:five-theory}
+$(\tau,z_1,z_2)$; $\g$ complex Lie algebra, $\kappa_\g$ nondegenerate invariant symmetric, $f(X_0,X_1,X_2)=\kappa_\g(X_0,[X_1,X_2])$:
+\begin{equation}\label{eq:five-action}
+\begin{gathered}
+A\in\Omega^\bullet(\R)\otimes\Omega^{0,\bullet}(\C^2)\otimes\g[1],\qquad \mathcal DA=d\tau\,\partial_\tau A+\dbar A,\\
+S_{\rm cl}(A)=\int dz_1dz_2\wedge\Big(\tfrac12\kappa_\g(A,\mathcal DA)+\tfrac16\kappa_\g(A,[A,A])\Big),\\
+\mathcal I=\tfrac16\textstyle\int dz_1dz_2\wedge\kappa_\g(A,[A,A]),\qquad \text{BV pairing }\int dz_1dz_2\wedge\kappa_\g(A,B).
+\end{gathered}
+\end{equation}
+\end{axiom}
+
+\begin{definition}[Local functionals, Taylor cochains, weights]\label{def:five-loc}
+$\mathcal X=\{\tau,\bar1,\bar2\}$, $x_\tau=\tau$, $x_{\bar i}=\bar z_i$, $\eta_v=\iota_{\partial/\partial x_v}$ on jets; $x_i=X_ie^{p_i\cdot z}$:
+\begin{equation}\label{eq:five-loc}
+\begin{gathered}
+\mathrm{Loc}=\frac{\{\text{constant-coefficient local functionals}\}}{\{\text{constant-coefficient total derivatives}\}},\qquad \mathrm{Loc}^\eta=\{F\in\mathrm{Loc}:\eta_vF=0,\ v\in\mathcal X\},\\
+\mathrm{Loc}_{\rm ht}=\Big\{\textstyle\int dz_1dz_2\,P(\partial^{(1)}_z,\dots,\partial^{(k)}_z)\,W(A,\dots,A)\Big\}\\
+(\text{degree-3 part of the exterior product}),\\
+\mathcal C^r_\g=\big\{w(x_1,\dots,x_r)\ \text{alternating, polynomial in the }p_i,\ \textstyle\sum_ip_i=0\big\},\\
+\fvb ij=p_i^1p_j^2-p_i^2p_j^1,\\
+(dw)(x_0,\dots,x_r)=\sum_{i<j}(-1)^{i+j}w([x_i,x_j],x_0,\dots,\widehat{x_i},\dots,\widehat{x_j},\dots,x_r),\\
+\fvAlt w=\sum_\sigma\sgn(\sigma)\,w\circ\sigma,\\
+\{a,b\}=\frac{\fvAlt\big(a(x_1,\dots,x_{m-1},X_e)\,\kappa_\g^{ee'}\,b(X_{e'},x_m,\dots,x_{m+n-2})\big)}{(m-1)!\,(n-1)!}\qquad(a\in\mathcal C^m_\g,\ b\in\mathcal C^n_\g),\\
+\mathbf F[w]=\frac1{r!}\int dz_1dz_2\wedge w(A,\dots,A),\qquad \mathrm u_k=\fvb01^kf,\qquad \{\mathrm u_0,w\}=-dw;\\
+\mathbb G=\R_{>0}\times(\C^\times)^2\ni\gamma:\ (\tau,z_1,z_2)\mapsto(r\tau,l_1z_1,l_2z_2),\qquad F(\gamma^*A)=r^{w_\tau}l_1^{a-1}l_2^{b-1}\bar l_1^{\,w_{\bar1}}\bar l_2^{\,w_{\bar2}}F(A),\\
+\mathbf w=(w_\tau,w_{\bar1},w_{\bar2}),\quad (a,b):\ \text{holomorphic bidegree};\\
+\mathbb G_0=\{(r,ru_1,ru_2):|u_i|=1\},\quad \det:=r^2u_1u_2 .
+\end{gathered}
+\end{equation}
+$\mathrm{Loc}_{\mathbf w,(a,b)}$: span of the monomials of weight $\mathbf w$, bidegree $(a,b)$; $\mathcal C_\g=\bigoplus_r\mathcal C^r_\g$, bigraded by $(a,b)$.
+\end{definition}
+
+\begin{definition}[Local quantization, obstruction, signs]\label{def:five-quant}
+$\mathcal I_k\in\mathrm{Loc}_{\rm ht}$, ghost number $0$ (cubic); $\mathrm{rot}_g$: action of $g\in U(2)$ on $\C^2$:
+\begin{equation}\label{eq:five-quant}
+\begin{gathered}
+S=S_{\rm cl}+\textstyle\sum_{k\ge1}\hbar^k\mathcal I_k:\ \text{heat-kernel effective interactions solve the QME at every scale};\\
+\text{equivariant}:\ S/\hbar\ \text{invariant under}\ (A,\hbar)\mapsto(\mathrm{rot}_g^*A,(\det g)^{-1}\hbar)\\
+\iff \mathcal I_k(\mathrm{rot}_g^*A)=(\det g)^{k-1}\mathcal I_k(A)\iff\ \text{bidegree }(k,k)\ \text{and }SL_2(\C)\text{-invariance};\\
+\mathcal I_1=\mathbf F[j],\quad \mathcal I_w=\mathbf F[i_w]\ (w\ge2);\qquad \mathfrak O_n:\ \text{order-}\hbar^n\ \text{local obstruction (quartic)};\\
+\{\mathbf F[a],\mathbf F[b]\}=\varsigma_{\rm br}\,\mathbf F[\{a,b\}],\quad \varsigma_{\rm br}=\pm1;\\
+\varsigma_{\rm W}=\pm1:\ \text{Wick sign of the two-loop heat integrals}.
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{axiom}[Minimal twist of 5d $\mathcal N=2$ SYM; imported \cite{ESW,Yoo,WangWilliams}; \status{S}]\label{ax:five-twist}
+\cite[Thm.~9.4]{ESW}, \cite[Prop.~2.22(d), Table~5]{Yoo}: rank-one HT twist on $\C^2\times\R$, perturbatively
+\begin{equation}\label{eq:five-twist-ax}
+\begin{gathered}
+\mathbf A\in\Omega^{0,\bullet}(\C^2)\otimes\Omega^\bullet(\R)\otimes\g[\epsilon][1],\qquad \mathbf B\in\Omega^{2,\bullet}(\C^2)\otimes\Omega^\bullet(\R)\otimes\g[\epsilon]^\vee,\qquad |\epsilon|=1,\\
+S=\textstyle\int\langle\mathbf B,(\dbar+d_\tau)\mathbf A+\tfrac12[\mathbf A,\mathbf A]\rangle\ \ \big(=\text{Chern--Simons for }\g\otimes\C[\epsilon_1,\epsilon_2],\ \epsilon_1\epsilon_2\mapsto1\big);\\
+\text{one-loop local contacts}=0\ \ \text{\cite[Props.~3.21, 3.23]{WangWilliams}}.
+\end{gathered}
+\end{equation}
+\end{axiom}
+
+\begin{proposition}[Quantization of the minimal twist]\label{prop:five-twist}
+Theory \eqref{eq:five-twist-ax}, $\g$ with nondegenerate invariant form (every $ADE$ type); $\Gamma$ connected, $n$ loops:
+\begin{equation}\label{eq:five-twist}
+\rbox{N^{\rm ext}_{\mathbf B}=|V|-|I|=1-n\ge0\ \Rightarrow\ n\le1;\qquad \mathcal I_k=0\ (k\ge1)\ \text{solves the QME to all orders}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+One $\mathbf B$ per vertex, one consumed per edge; $n=|I|-|V|+1$; order $\hbar$: one-loop contact $=0$; orders $\hbar^{n\ge2}$: no graph.
+\end{proof}
+\origin{antifield count of the BF vertex (Lemma~\ref{lem:weight} at $T=1$); \eqref{eq:five-twist-ax} differs from \eqref{eq:five-action}.}
+
+\begin{axiom}[Origin of \eqref{eq:five-action}; imported \cite{CostelloOmega}; \status{S}]\label{ax:five-origin}
+$\mu$: Moyal parameter ($c$ of \cite{Costello1705}); $V_{\rm TN}$: triholomorphic circle action of $TN_k$:
+\begin{equation}\label{eq:five-origin}
+\begin{array}{ll}
+\text{\cite[§§8.1, 8.4]{CostelloOmega}}&\text{HT twist of 7d maximal SYM on }\R^3\times\C^2,\\
+&\Omega\text{-background in one plane, parameter }\hbar\ \Rightarrow\ \eqref{eq:five-action};\\
+\text{\cite[Prop.~6.0.2, Thm.~8.4.1]{CostelloOmega}}&\text{M-theory on }TN_k\times\R^2_{\hbar}\times\R\times\C^2,\ C=-\mu V_{\rm TN}^\flat\wedge dz_1dz_2\\
+&\Rightarrow\ \text{Moyal theory},\ \g=\fgl_k,\ \Omega\text{-parameter }\hbar .
+\end{array}
+\end{equation}
+\end{axiom}
+
+\begin{corollary}[$D$, $E$ and the $\Omega$-background]\label{cor:five-DE}
+$\Gamma_{\rm fin}\subset SU(2)$ finite, $Z(\Gamma_{\rm fin})$: centralizer in $SU(2)$; orientifold $(-1)^{F_L}\Omega I_3$ \cite{Sen}:
+\begin{equation}\label{eq:five-DE}
+\begin{gathered}
+Z(\Gamma_{\rm fin})=U(1)\ (A),\qquad Z(\Gamma_{\rm fin})=\{\pm1\}\ (D,E);\\
+V_{\rm TN}\mapsto-V_{\rm TN}:\ -\mu V_{\rm TN}^\flat\wedge dz_1dz_2\ \text{invariant}\iff\mu=0;\\
+\g\ \text{of type }D,E,\ \mu=0:\\ \eqref{eq:five-action}\ \text{has no translation-invariant local quantization through }\hbar^2;\\
+\fgl_k,\ \mu\ne0:\ \text{pole counterterm of Corollary~\ref{cor:five-branch}};\\
+\int\Tr\big(A\,dA\,dA+\tfrac32A^3dA+\tfrac35A^5\big)\Big|_{\Omega^{0,\bullet}(\C^2)\otimes\Omega^\bullet(\R)\otimes\fsl_N}=-3\,\mathbf F[\mathrm D_1],\\
+\mathrm D_1=\fvb01\tr(X_0\{X_1,X_2\});
+\end{gathered}
+\end{equation}
+cubic Chern--Simons term of 5d gauge theory: $SU(N)$, $N\ge3$ \cite[§2.2]{IMS}.
+\end{corollary}
+\begin{proof}
+Triholomorphic isometries of $\C^2/\Gamma_{\rm fin}$ lift to $Z(\Gamma_{\rm fin})$; non-abelian $\Gamma_{\rm fin}$ lies in no maximal torus.
+\begin{equation*}
+\begin{gathered}
+V_{\rm TN}\mapsto-V_{\rm TN}:\ \text{\cite{Sen}, \cite[Prop.~6.0.2]{CostelloOmega}};\qquad \text{line 2: Theorem~\ref{thm:five-localnogo}};\\
+dz_1dz_2\ \text{from }\partial\ \text{alone};\ A^3dA,\ A^5:\ \le1\ \partial;\\
+\Tr(A\,\partial A\,\partial A)=-dz_1dz_2\,d_{abc}A^a\partial_{z_1}A^b\partial_{z_2}A^c,\quad d_{abc}=\tr(X_a\{X_b,X_c\}).
+\end{gathered}\qedhere
+\end{equation*}
+\end{proof}
+\origin{centralizer of $\Gamma_{\rm fin}$ in $SU(2)$; obstruction: Theorem~\ref{thm:five-localnogo}.}
+\replay{Grassmann restriction: \Repo{notes/interpretation/cs_restriction_check.py}.}
+
+\begin{theorem}[Local cohomology; \status{P+C}]\label{thm:five-loccoh}
+$\g$ finite-dimensional; $\psi_S(\zeta)=\int dz_1dz_2\wedge dx_{\mathcal X\smallsetminus S}\wedge\zeta(A)$, $S\subseteq\mathcal X$; $g$: ghost number:
+\begin{equation}\label{eq:five-loccoh}
+\rbox{\begin{gathered}
+H^g(\mathrm{Loc})=\bigoplus_{S\subseteq\mathcal X}\psi_S\,H^{g+|S|}(\mathcal C_\g)\ \ (\text{holomorphic-derivative representatives});\\
+\mathrm{Loc}^\eta\cap\mathrm{Loc}_{\mathbf w=0}=\mathrm{Loc}_{\rm ht};\qquad \psi_{\mathcal X},\ \mathbf F:\mathcal C_\g\to\mathrm{Loc}_{\rm ht}\ \text{bijective, degree }-3;\\
+\psi_{\mathcal X}\ \text{chain map};\qquad H^g(\mathrm{Loc}^\eta)=H^{g+3}(\mathcal C_\g);\qquad \g\ \text{reductive}:\ H(\mathcal C_\g)=H\big((\mathcal C_\g)^G\big)
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Theorems~\ref{thm:five-appA}--\ref{thm:five-appC}: Koszul model \cite{GW18}, local cochains \cite{Williams}, shearing, Reynolds projection.
+\end{proof}
+\origin{Koszul complex of the translations on the jet Chevalley--Eilenberg complex \cite{Williams,GW18}.}
+\replay{certificates C26--C28, C33 of \Repo{notes/flagship/flagship.tex}.}
+
+\begin{corollary}[Obstruction classes; \status{P+C}]\label{cor:five-obstr}
+$\mathfrak O\in\mathrm{Loc}^1$ closed, $\mathbb G_0$-character $\det^{n-1}$; $o$: derivative-free full-wedge coefficient of $\mathfrak O^{(0)}$:
+\begin{equation}\label{eq:five-obstr}
+\begin{gathered}
+\mathfrak O=\psi_{\mathcal X}(o)+\sum_{\mathbf w\ne0}\mathfrak O^{(\mathbf w)},\qquad \mathfrak O^{(\mathbf w)}\ \text{exact};\\
+[\mathfrak O]=0\in H^1(\mathrm{Loc})\iff[o]=0\in H^4(\mathcal C_\g)\iff[o]=0\in H^4\big((\mathcal C_\g)^G\big)
+\end{gathered}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:five-sectors}(ii), Lemma~\ref{lem:five-ev}(iii), \eqref{eq:five-loccoh}.
+\end{proof}
+\origin{$\mathbb G_0$-characters (Lemma~\ref{lem:five-cov}); Koszul complex of Theorem~\ref{thm:five-loccoh}.}
+
+\subsection{Heat normalization and contacts}\label{sec:five-heat}
+
+\begin{axiom}[Heat kernel on $\R\times\C^2$; imported \cite{WangWilliams}; \status{S}]\label{ax:five-heat}
+$\mathcal D^*=-\iota_{\partial_\tau}\partial_\tau-4\sum_i\iota_{\partial_{\bar z_i}}\partial_{z_i}$; edge $e$: $z_e=z_{e(0)}-z_{e(1)}$, $\tau_e=\tau_{e(0)}-\tau_{e(1)}$, $r^2=\tau^2+|z|^2$:
+\begin{equation}\label{eq:five-heat}
+\begin{gathered}
+[\mathcal D,\mathcal D^*]=-\Delta_{\R^5},\qquad \mathsf k_t=\frac{e^{-(\tau^2+|z|^2)/4t}}{4\,(4\pi t)^{5/2}}\,d\tau\,d^2\bar z,\\
+\int dz_1dz_2\wedge\mathsf k_t=1,\qquad \mathsf P^{\varepsilon,L}=\int_\varepsilon^L\mathcal D^*\mathsf k_t\,dt,\\
+\mathsf P^{0,\infty}=\frac{3}{16\pi^2r^5}\Big[\frac\tau2\,d\bar z_1\wedge d\bar z_2-d\tau\wedge(\bar z_1d\bar z_2-\bar z_2d\bar z_1)\Big],\\
+\Pi_e=\mathsf k_{t_e}-dt_e\wedge\mathcal D^*\mathsf k_{t_e}=\frac{e^{-\eta_e^2-y_e\cdot z_e}}{4\pi^{5/2}}\,d\eta_e\wedge dy^1_e\wedge dy^2_e,\qquad y_e=\frac{\bar z_e}{4t_e},\qquad \eta_e=\frac{\tau_e}{2\sqrt{t_e}};
+\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:five-WW}
+\begin{array}{ll}
+\text{\cite[Prop.~3.18, Cor.~3.19]{WangWilliams}}&\text{limiting contacts continuous on compactly supported test forms};\\
+\text{\cite[Prop.~3.21]{WangWilliams}}&\text{total collision: constant-coefficient holomorphic operator},\\
+&\text{order}\le\text{decoration}+|I|-1;\\
+\text{\cite[Props.~3.22, 3.23]{WangWilliams}}&\text{factorization on proper collision faces};\ \ \text{odd-loop vanishing at }T=1 .
+\end{array}
+\end{equation}
+\end{axiom}
+
+\begin{lemma}[Covariance]\label{lem:five-cov}
+$\mathrm{dil}_{r,u}(\tau,z_1,z_2)=(r\tau,ru_1z_1,ru_2z_2)$, $r>0$, $|u_1|=|u_2|=1$; $0<\varepsilon<L$:
+\begin{equation}\label{eq:five-cov}
+\mathrm{dil}_{r,u}^*\mathsf k_{r^2t}=\frac{\mathsf k_t}{r^2u_1u_2},\qquad \mathrm{dil}_{r,u}^*\mathcal D^*\mathsf k_{r^2t}=\frac{\mathcal D^*\mathsf k_t}{r^4u_1u_2},\qquad \mathrm{dil}_{r,u}^*\mathsf P^{r^2\varepsilon,r^2L}=\frac{\mathsf P^{\varepsilon,L}}{r^2u_1u_2}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\eqref{eq:five-heat}, $\bar u_i=u_i^{-1}$:
+\begin{equation*}
+(4\pi r^2t)^{-\frac52}\,d(r\tau)\,d(r\bar u_1\bar z_1)\,d(r\bar u_2\bar z_2)=\frac{(4\pi t)^{-\frac52}d\tau\,d^2\bar z}{r^2u_1u_2},\quad \iota_{\partial_\tau}\partial_\tau,\ \iota_{\partial_{\bar z_i}}\partial_{z_i}\mapsto r^{-2}(\cdot),\quad dt\mapsto r^2dt .\qedhere
+\end{equation*}
+\end{proof}
+\origin{scaling of the heat kernel $\mathsf k_t$.}
+
+\begin{proposition}[Heat normalization at two loops; \status{P+C}]\label{prop:five-raw}
+$\Gamma\in\{\Theta_{133},\Theta_{223}\}$, root $v_*$ or trivalent; $G_\Gamma(\lambda)$: regularized integral of $e^{\lambda_v\cdot z_v}\mathcal D\bigwedge_e\mathsf P_e$ at the UV boundary:
+\begin{equation}\label{eq:five-raw}
+\rbox{G_\Gamma(\lambda)=-\frac1{64\pi^5}\,\mathcal K_\Gamma(\lambda;0)}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\Lambda=B^{\mathsf T}t^{-1}B$, $\det\Lambda=U/\prod_et_e$; holomorphic Gaussian: $\bar z\mapsto4\Lambda^{-1}\lambda$ in polynomials:
+\begin{gather*}
+\bigwedge_e\mathsf P_e=(-1)^{|I|}\int_t\bigwedge_e\Pi_e,\qquad \mathcal D\bigwedge_e\Pi_e=-d_t\bigwedge_e\Pi_e,\\
+\int d^{2(|V|-1)}\bar z\ (\text{Gaussian})=(4\pi)^{2(|V|-1)}(\det\Lambda)^{-2},\\
+(4\pi^{5/2})^{-|I|}\big(4(4\pi)^{5/2}\big)^{|V|-1}4^{2n}\prod_e\frac{t_e^{5/2}}{2\sqrt{t_e}\,(4t_e)^2}=(8\pi^{5/2})^{-n}\ \overset{n=2}{=}\ \frac1{64\pi^5};\qquad (-1)^{\binom72}=-1 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{heat-edge form $\Pi_e$; Kirchhoff factor $\Uhol=U^{-2}$ from the holomorphic Gaussian.}
+\replay{$-1/(64\pi^5)$ at every heat mark, C1--C9 of \Repo{notes/flagship/flagship.tex}; \Repo{notes/flagship/arith_check.py}.}
+
+\begin{calculation}[Heat normalization at $n$ loops; \status{D}]\label{calc:five-heatn}
+$\Gamma$ tight at $(2,1)$: $|I|=3n+1$, $|V|-1=2n+1$, per edge $t_e^{5/2}t_e^{-1/2}t_e^{-2}=1$; face signs $s_1,s_2$:
+\begin{equation}\label{eq:five-heatn}
+\begin{gathered}
+(4\pi^{5/2})^{-|I|}\big(4(4\pi)^{5/2}\big)^{|V|-1}4^{2n}32^{-|I|}=2^{-7(|I|-|V|+1)+4n}\pi^{-\frac52(|I|-|V|+1)}=(8\pi^{5/2})^{-n},\\
+\varsigma^{\rm ext}s_1s_2=(-1)^{\binom{3n+1}2}(-1)^{2n}=(-1)^{\frac{n(n-1)}2},\qquad \rbox{G_\Gamma=(-1)^{\frac{n(n-1)}2}\,(8\pi^{5/2})^{-n}\,\mathcal K_\Gamma(\lambda;0)}
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{heat-edge form $\Pi_e$ and Kirchhoff factor $\Uhol$; odd $n$: Pfaffian factor $\Tzero=0$ (Corollary~\ref{cor:selection}).}
+\replay{$n=2$: four graphs; $n=4$: fifty graphs, $1911$ facet values, ratio $\frac1{4096\pi^{10}}$; $n=6$: Petersen, $-\frac1{262144\pi^{15}}$; \Repo{explore/five-d-cs-i4-check/heat_constant.py}.}
+
+\begin{lemma}[Contacts]\label{lem:five-contacts}
+Total-collapse contact, connected cubic graph, $n$ loops, vertices in $\mathrm{Loc}_{\rm ht}$; $m_\tau,m_i,\bar m_i$: real, holomorphic, antiholomorphic derivative counts:
+\begin{equation}\label{eq:five-contacts}
+\rbox{\begin{gathered}
+\text{contact}\in\mathrm{Loc}_{\rm ht};\qquad n\ \text{odd}\Rightarrow\text{contact}=0;\\
+\text{contact}\ne0\Rightarrow 2|I|=3|V|-4,\ |I|=3n+1,\ |V|=2n+2;\\
+4\ \text{external fields};\qquad m_\tau=\bar m_1=\bar m_2=0,\quad m_1=m_2=w:=n+\textstyle\sum_v(\text{vertex derivatives})
+\end{gathered}}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Vertex derivatives by parts onto kernels and test fields (\eqref{eq:five-WW}); support on the diagonal; $|I|-1$ Schwinger differentials:
+\begin{gather*}
+3|I|-(|I|-1)=2|I|+1=3(|V|-1)\ \ (\text{relative real, antiholomorphic directions saturated}),\\
+\text{arity}=3|V|-2|I|=4;\\
+\text{self-loops}=0;\qquad \tau_{\rm rel}\mapsto-\tau_{\rm rel}:\ \text{contact}\mapsto(-1)^n\,\text{contact};\\
+\eqref{eq:five-cov}:\ m_\tau+m_1+m_2+\bar m_1+\bar m_2=2w,\quad m_1-\bar m_1=m_2-\bar m_2=w\ \Rightarrow\ m_\tau+2(\bar m_1+\bar m_2)=0 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero$ at odd $n$ (Corollary~\ref{cor:phy-anom}); degrees of the edge forms $\Pi_e$; covariance \eqref{eq:five-cov}.}
+
+\subsection{The two-loop anomaly}\label{sec:five-anomaly}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\node[vx,label=left:{\small$v_+$}] (N) at (0,0) {};
+\node[rt,label=right:{\small$v_*$}] (R) at (4.2,0) {};
+\node[vx] (b1) at (1.4,1.1) {}; \node[vx] (b2) at (2.8,1.1) {};
+\node[vx] (c1) at (1.4,-1.1) {}; \node[vx] (c2) at (2.8,-1.1) {};
+\draw[oe] (N)--node[lab,above]{$e_0$}(R);
+\draw[oe] (N)--node[lab,above left]{$e_1$}(b1); \draw[oe] (b1)--node[lab,below]{$e_2$}(b2); \draw[oe] (b2)--node[lab,above right]{$e_3$}(R);
+\draw[oe] (N)--node[lab,below left]{$e_4$}(c1); \draw[oe] (c1)--node[lab,above]{$e_5$}(c2); \draw[oe] (c2)--node[lab,below right]{$e_6$}(R);
+\draw[densely dashed] (b1)--++(0,0.45) node[lab,above]{$X_0e^{p_0z}$}; \draw[densely dashed] (b2)--++(0,0.45) node[lab,above]{$X_1e^{p_1z}$};
+\draw[densely dashed] (c1)--++(0,-0.45) node[lab,below]{$X_2e^{p_2z}$}; \draw[densely dashed] (c2)--++(0,-0.45) node[lab,below]{$X_3e^{p_3z}$};
+\node at (2.1,-2.3) {$\Theta_{133}$};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\node[vx,label=left:{\small$v_+$}] (N) at (0,0) {};
+\node[rt,label=right:{\small$v_*$}] (R) at (4.2,0) {};
+\node[vx] (a1) at (2.1,1.25) {}; \node[vx] (m1) at (2.1,0) {};
+\node[vx] (c1) at (1.4,-1.1) {}; \node[vx] (c2) at (2.8,-1.1) {};
+\draw[oe] (N)--node[lab,above left]{$e_0$}(a1); \draw[oe] (a1)--node[lab,above right]{$e_1$}(R);
+\draw[oe] (N)--node[lab,above]{$e_2$}(m1); \draw[oe] (m1)--node[lab,above]{$e_3$}(R);
+\draw[oe] (N)--node[lab,below left]{$e_4$}(c1); \draw[oe] (c1)--node[lab,above]{$e_5$}(c2); \draw[oe] (c2)--node[lab,below right]{$e_6$}(R);
+\draw[densely dashed] (a1)--++(0,0.45) node[lab,above]{$X_0e^{p_0z}$}; \draw[densely dashed] (m1)--++(0,0.45) node[lab,above]{$X_1e^{p_1z}$};
+\draw[densely dashed] (c1)--++(0,-0.45) node[lab,below]{$X_2e^{p_2z}$}; \draw[densely dashed] (c2)--++(0,-0.45) node[lab,below]{$X_3e^{p_3z}$};
+\node at (2.1,-2.3) {$\Theta_{223}$};
+\end{scope}
+\end{tikzpicture}
+\caption{$\mathcal G_{2,1}(2)$: chains oriented $v_+\to v_*$, edges $e_0,\dots,e_6$, legs at the bivalent vertices (Calculation~\ref{calc:five-theta}).}\label{fig:five-theta}
+\end{figure}
+
+\begin{calculation}[The two theta contacts; \status{P+C}]\label{calc:five-theta}
+\step{1}{Graph} Lemma~\ref{lem:five-contacts}, $n=2$: $|V|=6$, $|I|=7$; $\{\Theta_{133},\Theta_{223}\}$ (Proposition~\ref{prop:G2T1}), Figure~\ref{fig:five-theta}, $|\Aut|=4$.
+\step{2}{Rules} heat kernel on edge $j$, $\mathcal D^*\mathsf k_{t_e}$ on $e\ne j$; each of $d\tau,d\bar z_1,d\bar z_2$ omitted by two propagators:
+\begin{gather*}
+\Big\langle\frac{\tau_e}{2t_e}\frac{\tau_f}{2t_f}\Big\rangle=\frac{(B\Lambda^{-1}B^{\mathsf T})_{ef}}{2t_et_f}\ \ (\text{real omissions on }e,f),\\
+\Big\langle\frac{\bar z_e}{t_e}\Big\rangle=4y_e,\qquad \text{antiholomorphic covariances}=0;\\
+t_j=\varepsilon:\ \ \frac{4^4}{2\cdot4^2(4\pi)^5}\,\frac{t_j\,\fvb01\fvb23}{U^{7/2}}\cdot(+1,\ -1)\ \ (\Theta_{133},\ \Theta_{223});\\
+\text{seven faces}:\ \Big(\frac1{1280\pi^4},-\frac1{1920\pi^4}\Big)\fvb01\fvb23 .
+\end{gather*}
+\step{3}{Integral} Theorem~\ref{thm:thetaT1} at $H=2$ (Calculation~\ref{calc:val-thetaH}); $-\frac1{64\pi^5}(-\frac\pi{20},\frac\pi{30})=(\frac1{1280\pi^4},-\frac1{1920\pi^4})$:
+\begin{gather*}
+\mathcal K_{\Theta_{133}}=-\frac12\frac{\Gamma(\frac52)\Gamma(\frac12)^2}{4\,\Gamma(\frac72)}\fvb01\fvb23=-\frac\pi{20}\fvb01\fvb23,\\
+\mathcal K_{\Theta_{223}}=\frac12\frac{\Gamma(\frac32)^2\Gamma(\frac12)}{2\,\Gamma(\frac72)}\fvb01\fvb23=\frac\pi{30}\fvb01\fvb23 .
+\end{gather*}
+\step{4}{Value} $\mathsf W_\Theta$: six tensors $f$ contracted by $\kappa_\g^{-1}$ on the seven edges, external ordering sign included; $\mathfrak c:=-\frac{\varsigma_{\rm W}}{64\pi^5}$:
+\begin{gather}
+F_\Theta=\fvAlt\big(\fvb01\fvb23\,\mathsf W_\Theta\big)\ \ (F_{133},F_{223}),\qquad \tfrac14\big(-\tfrac\pi{20},\tfrac\pi{30}\big)=\tfrac\pi{240}(-3,2),\notag\\
+\rbox{o_2=\frac{\pi\mathfrak c}{240}\big(-3F_{133}+2F_{223}\big)=-\frac{\varsigma_{\rm W}}{15360\,\pi^4}\big(-3F_{133}+2F_{223}\big)}\label{eq:five-o2}\\
+\text{Theorem~\ref{thm:omega2T1}}:\ \ \mathfrak f_\Theta=-\mathsf W_\Theta,\qquad \omega_2=-\big(N^{(1)}_2/\mathfrak c\big)\,o_2\ \ (N^{(1)}_2\ \text{unfixed there};\ \mathfrak c\ \text{fixed by }\eqref{eq:five-raw}).\notag
+\end{gather}
+\end{calculation}
+\origin{Pfaffian factor $\Tzero$ and Kirchhoff factor $\Uhol=U^{-2}$ of the thetas; colour factor $\mathsf W_\Theta$ of the theta networks.}
+\replay{$14$ face integrals, $60\,160$ signs, $29\,403$ contraction equations: \Repo{notes/5d-cs-all-orders/checks/heat_contacts/verify.py}; gamma constants: \Repo{notes/5d-cs-all-orders/checks/paper_coefficients.py}.}
+
+\begin{proposition}[Real leading coupling; \status{P+C}]\label{prop:five-sign}
+Edge forms \eqref{eq:five-heat}, common ordering of the four external fields:
+\begin{equation}\label{eq:five-sign}
+\rbox{\varsigma_{\rm br}\,\varsigma_{\rm W}=1}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Ordered basis $d\tau,d\bar z_1,d\bar z_2$; $A_S$: coefficient with direction set $S$; $k_e$: spatial degree of the pair on $e$:
+\begin{gather*}
+|A_S|\equiv1-|S|;\qquad A_T\ \text{past the tail form}:\ (-1)^{|S|(1-|T|)};\\
+\text{ordered edge differences}:\ (-1)^{|T|}\sgn(S,T);\\
+\text{surviving cubic}:\ |\text{coefficient}|\equiv3-3=0;\\
+k_e=1\iff e\ \text{heat edge};\qquad \text{external block}:\ 4-3=1;\\
+\text{tree: heat integral }1;\quad \Theta_{133},\Theta_{223}:\ \text{one heat edge},\ \text{six even propagators}\ \Rightarrow\ \varsigma_{\rm W}/\varsigma_{\rm br}=1,\\
+\varsigma_{\rm br}^2=1 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Koszul signs of the ordered edge forms $\Pi_e$; parity of the heat edge.}
+\replay{$64$, $29\,952$, $30\,144$ component assignments: \Repo{notes/5d-cs-all-orders/checks/heat_contacts/verify.py}.}
+
+\begin{corollary}[Orders $\hbar$ and $\hbar^2$]\label{cor:five-order2}
+Definition~\ref{def:five-quant}; one-loop contacts $=0$ including differentiated vertices (Lemma~\ref{lem:five-contacts}):
+\begin{equation}\label{eq:five-order2}
+dj=0,\qquad \varsigma_{\rm br}\big(-d\,i_2+\tfrac12\{j,j\}\big)+o_2=0,\qquad do_2=0
+\end{equation}
+\end{corollary}
+\begin{proof}
+QME at $\hbar,\hbar^2$; $\{S_{\rm cl},\mathbf F[w]\}=\varsigma_{\rm br}\mathbf F[\{\mathrm u_0,w\}]=-\varsigma_{\rm br}\mathbf F[dw]$; two-loop contact $\mathbf F[o_2]$; $d\{j,j\}=2\{dj,j\}$.
+\end{proof}
+\origin{tree bracket $\{j,j\}$ and the theta contact $o_2$.}
+
+\begin{definition}[Formal trace complex]\label{def:five-formal}
+$\g=\fsl_N,\fgl_N$, $\kappa_\g=\tr$; $\mathcal C_{\fsl_N},\mathcal C_{\fgl_N}$: invariant cochains in the trace basis, distinct trace products independent:
+\begin{equation}\label{eq:five-formal}
+\begin{gathered}
+\mathcal C_{\fsl_N}:\ \tr X=0;\qquad d:\ \text{inserts a commutator, preserves the number of traces};\\
+\deg4:\ \mathcal C_{\fsl_N}=(\mathcal C_\g)^G\ (N\ge5);\\
+\mathrm{Prim}\,H_\bullet(\fgl(A))\cong HC_{\bullet-1}(A)\ \ \cite{LodayQuillen,Tsygan,FeiginTsygan};\qquad \mathrm D_k=\fvb01^k\tr(X_0\{X_1,X_2\}),\\
+\mathrm T_{1,k}=\fvb01^k\big(\tr X_0\tr X_1X_2+\tr X_1\tr X_0X_2+\tr X_2\tr X_0X_1\big),\\
+\mathrm T_{0,k}=\fvb01^k\tr X_0\tr X_1\tr X_2 .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{calculation}[Colour tensors for traceless matrices; \status{C}]\label{calc:five-colour}
+$\g=\fsl_N$, $\kappa_\g=\tr$, external matrices and momenta unconstrained; $(abcd)=\tr(X_aX_bX_cX_d)$, $(ab)=\tr(X_aX_b)$:
+\begin{equation}\label{eq:five-colour}
+\begin{aligned}
+\mathsf W_{133}&=2(0123)+(2+N^2)(0132)-4(0213)+(2+N^2)(0231)-4(0312)+2(0321)+6N(01)(23),\\
+\mathsf W_{223}&=-2(0123)-2(0132)+4(0213)-2(0231)+4(0312)-2(0321)\\
+&\quad-4N(01)(23)+2N(02)(13)+2N(03)(12);
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:five-colour-class}
+\rbox{F_{133}+F_{223}=2N^2\,d\mathrm u_2,\qquad o_2=\pi\mathfrak c\Big(\frac{F_{223}}{48}-\frac{N^2\,d\mathrm u_2}{40}\Big),\qquad [o_2]=-\frac{\varsigma_{\rm W}}{3072\,\pi^4}[F_{223}]}
+\end{equation}
+$F_{223}=F_0+NF_1$, $F_0,F_1$ independent of $N$; bidegree $(2,2)$, formal and at fixed rank:
+\begin{equation}\label{eq:five-H4-22}
+\begin{gathered}
+(\dim\mathcal C^3,\dim\mathcal C^4,\rank d_3,\rank d_4)=(3,15,3,11),\\
+H^4_{(2,2)}(\mathcal C_{\fsl_N})=\C[F_1],\qquad [F_{223}]=N[F_1]=-[F_{133}];\\
+(\dim\mathcal C^4,\dim Z^4,\dim B^4,\dim H^4)=(5,2,2,0)\ \fsl_2,\quad(14,4,3,1)\ \fsl_3,\quad(15,4,3,1)\ \fsl_4,\fsl_5;\\
+[F_{223}]\ne0\iff N\ge3 .
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{colour factor $\mathsf W_\Theta$ of the theta networks with the traceless completeness relation.}
+\replay{formal and fixed-rank trace complexes: certificate C15 of \Repo{notes/flagship/flagship.tex}.}
+
+\begin{definition}[Detector]\label{def:five-detector}
+$\g$ simple, $\kappa_\g$ Killing; $w\in(\mathcal C^4_\g)^G$ of momentum degree $4$, $[w]_{02}$: coefficient of $\fvb01\fvb02$; $\mathrm{Fl}$: exchange on $\g\otimes\g$:
+\begin{equation}\label{eq:five-detector}
+\begin{gathered}
+\mathfrak d_{\kappa\kappa}(w):\ [w]_{02}\ \text{contracted with}\ \kappa_\g(X_0,X_1)\kappa_\g(X_2,X_3);\\ \mathfrak d_{ff}(w):\ [w]_{02}\ \text{contracted with}\ \kappa_\g([X_0,X_1],[X_2,X_3]);\\
+\mathfrak D=(\dim\g)\,\mathfrak d_{\kappa\kappa}-2(\dim\g)\,\mathfrak d_{ff},\qquad \mathrm{Cas}=\sum_b\ad(\mathsf t_b)\otimes\ad(\mathsf t^b),\qquad \mathfrak n_4=\Tr_{\g\otimes\g}\big(\mathrm{Fl}\,\mathrm{Cas}^4\big).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Detector values; \status{P+C}]\label{prop:five-detector}
+Definition~\ref{def:five-detector}; $(\mathfrak v_1,\mathfrak v_2,\mathfrak v_3)$: Vogel parameters \cite{Vogel,LandsbergManivel,MSV}, $\mathfrak t=\mathfrak v_1+\mathfrak v_2+\mathfrak v_3$:
+\begin{equation}\label{eq:five-detval}
+\begin{gathered}
+\mathfrak D\big|_{\text{invariant boundaries}}=0;\qquad \mathfrak d_{\kappa\kappa}(d\mathrm u_2)=2\dim\g,\qquad \mathfrak d_{ff}(d\mathrm u_2)=\dim\g;\\
+\mathfrak d_{\kappa\kappa}(F_{223})=-6\dim\g,\qquad \mathfrak d_{ff}(F_{223})=-8\mathfrak n_4,\\
+\mathfrak D(F_{223})=2\dim\g\,(8\mathfrak n_4-3\dim\g)=-\mathfrak D(F_{133}),
+\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:five-n4}
+\rbox{8\mathfrak n_4-3\dim\g=-\frac{3\dim\g\,(\mathfrak t+\mathfrak v_1)(\mathfrak t+\mathfrak v_2)(\mathfrak t+\mathfrak v_3)}{2\,\mathfrak t^3}}
+\end{equation}
+\begin{equation}\label{eq:five-vogel-table}
+\begin{array}{lll@{\qquad}lll}
+\g&(\mathfrak v_1,\mathfrak v_2,\mathfrak v_3)&8\mathfrak n_4-3\dim\g&\g&(\mathfrak v_1,\mathfrak v_2,\mathfrak v_3)&8\mathfrak n_4-3\dim\g\\\hline
+\fsl_N&(-2,2,N)&-\frac{3(N^2-1)(N^2-4)}{N^2}&G_2&(-2,\frac{10}3,\frac83)&-\frac{385}{12}\\[3pt]
+\fso_N&(-2,4,N-4)&-\frac{3N(N-1)(N-3)(N-4)(N+2)}{2(N-2)^3}&F_4&(-2,5,6)&-\frac{12740}{81}\\[3pt]
+\fsp_N&(-2,1,\frac{N+4}2)&-\frac{3N(N-2)(N+1)(N+3)(N+4)}{2(N+2)^3}&E_6&(-2,6,8)&-\frac{975}4\\[3pt]
+&&&E_7&(-2,8,12)&-\frac{34580}{81}\\[3pt]
+&&&E_8&(-2,12,20)&-\frac{12152}{15}
+\end{array}
+\end{equation}
+$\fsp_N$: $N$ even; zeros in the simple families: $\fsl_2=\fso_3=\fsp_2$.
+\end{proposition}
+\begin{proof}
+Invariant exact cochains have invariant primitives ($G\times SL_2$ reductive); invariant cubic of degree $4$: $\fvb01^2\times$ alternating invariant $\in\C f$:
+\begin{gather*}
+\text{invariant boundaries}=\C\,d\mathrm u_2,\qquad \mathfrak D(d\mathrm u_2)=2(\dim\g)^2-2(\dim\g)^2=0;\\
+\mathsf W_{223}\ \text{on }(01)(23),(02)(13),(03)(12):\ \ \kappa\kappa:\ \big(-\tfrac{\dim\g}2,\tfrac{\dim\g}4,\tfrac{\dim\g}4\big),\\
+ff:\ (0,\mathfrak n_4,\mathfrak n_4);\quad \fvAlt:\ (8,-4,-4);\\
+\mathfrak d_{\kappa\kappa}(F_{223})=-4\dim\g-\dim\g-\dim\g,\qquad \mathfrak d_{ff}(F_{223})=-4\mathfrak n_4-4\mathfrak n_4;\\
+\Theta_{133}\ \text{network}:\ \mathfrak D(F_{133})=-\mathfrak D(F_{223});\\
+\eqref{eq:five-n4}:\ \text{Lemma~\ref{lem:five-vogel}};\qquad \text{table}:\ \eqref{eq:five-n4}\ \text{at the listed parameters}.\qedhere
+\end{gather*}
+\end{proof}
+\origin{colour factor $\mathsf W_\Theta$ through the split Casimir $\mathrm{Cas}$ (Vogel's decomposition of $S^2\g$).}
+\replay{$\Tr(\mathrm{Fl}\,\mathrm{Cas}^4)$ on $25$ simple algebras: \Repo{explore/physics/vogel-n4/verify_n4.py}; Weyl sums: \Repo{notes/5d-cs-all-orders/verify_lie_classification.py}.}
+
+\begin{theorem}[Nontriviality of the bare anomaly; \status{P+C}]\label{thm:five-bare}
+$\g$ complex simple, $\kappa_\g$ nondegenerate invariant:
+\begin{equation}\label{eq:five-bare}
+\rbox{\mathfrak D(o_2)=\frac{\pi\mathfrak c}{24}\,\dim\g\,(8\mathfrak n_4-3\dim\g),\qquad [o_2]\ne0\in H^4(\mathcal C_\g)\iff\g\not\cong\fsl_2}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\eqref{eq:five-o2}, \eqref{eq:five-detval}; $\mathfrak D$ vanishes on invariant boundaries (Theorem~\ref{thm:five-loccoh}); \eqref{eq:five-vogel-table}:
+\begin{gather*}
+\mathfrak D(o_2)=\frac{\pi\mathfrak c}{240}(3+2)\,\mathfrak D(F_{223});\qquad \fsl_2,\ \text{Killing}:\ F_{133}=\tfrac72\,d\mathrm u_2,\quad F_{223}=-3\,d\mathrm u_2\ \Rightarrow\ o_2\ \text{exact};\\
+\kappa_\g\to c\,\kappa_\g:\ \text{six-vertex, seven-edge theta}\to c^{-1}(\cdot) .\qedhere
+\end{gather*}
+\end{proof}
+\origin{colour factor $\mathsf W_\Theta$ detected by $\mathfrak D$; Pfaffian factor $\Tzero$ and Kirchhoff factor $\Uhol$ in $-\frac\pi{20},\frac\pi{30}$.}
+\replay{Vogel substitutions: \Repo{notes/5d-cs-all-orders/checks/paper_coefficients.py}.}
+
+\subsection{Gauge-algebra restriction and the first counterterms}\label{sec:five-lie}
+
+\begin{proposition}[Invariant cubic tensors; \status{P+C}]\label{prop:five-cubic}
+$\g$ complex simple, $\theta_{\rm h}$ highest root, $\rho_{\rm W}$ Weyl vector, $W_\g$ Weyl group, $\beta_i$ simple roots, $\operatorname{wm}(x)$: weight multiplicity in $\g$:
+\begin{equation}\label{eq:five-cubic}
+\rbox{\dim(\g^{*\otimes3})^\g=\#\{i:\langle\theta_{\rm h},\beta_i^\vee\rangle\ne0\}=\begin{cases}2,&\g=\fsl_N,\ N\ge3,\\1,&\text{every other simple }\g;\end{cases}\qquad \begin{gathered}(\Lambda^3\g^*)^\g=\C f,\\ \fsl_N:\ \tr(X\{Y,Z\})\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Weyl character formula; $\operatorname{wm}(0)=\rank\g$, weight zero from $s=1$ only:
+\begin{gather*}
+\dim(\g^{*\otimes3})^\g=\dim\operatorname{Hom}_\g(\g,\g\otimes\g)=\sum_{s\in W_\g}\det(s)\,\operatorname{wm}\big(\theta_{\rm h}+\rho_{\rm W}-s(\theta_{\rm h}+\rho_{\rm W})\big);\\
+\alpha=\theta_{\rm h}+\rho_{\rm W}-s(\theta_{\rm h}+\rho_{\rm W})\ \text{a root}\ \Rightarrow\ 2(\theta_{\rm h}+\rho_{\rm W},\alpha)=(\alpha,\alpha),\quad \langle\theta_{\rm h}+\rho_{\rm W},\alpha^\vee\rangle=1\\
+\Rightarrow\ \alpha=\beta_i,\ \langle\theta_{\rm h},\beta_i^\vee\rangle=0,\ s=s_{\beta_i},\ \text{contribution }-1;\\
+\#\{i:\langle\theta_{\rm h},\beta_i^\vee\rangle\ne0\}=2\ \ (A_r,\ r\ge2:\ i=1,r),\qquad 1\ \ (A_1,\ B_{r\ge3},\ C_r,\ D_{r\ge4},\ E_{6,7,8},\ F_4,\ G_2)\ \ \cite{UrichukWalton}.\qedhere
+\end{gather*}
+\end{proof}
+\origin{Weyl character of $\operatorname{Hom}_\g(\g,\g\otimes\g)$; support of the highest root.}
+\replay{$32$ root systems, $14$ Weyl sums, $27$ colour triples: \Repo{notes/5d-cs-all-orders/verify_lie_classification.py}.}
+
+\begin{lemma}[Cubic cocycles in the alternating channel; \status{P+C}]\label{lem:five-fchannel}
+$\g$ simple, $(\g^{*\otimes3})^\g=\C f$; no rotation or dilation equivariance:
+\begin{equation}\label{eq:five-fchannel}
+H^3(\mathcal C_\g)_{(0,0)}=\C[\mathrm u_0],\qquad H^3(\mathcal C_\g)_{(a,b)}=0\quad(a+b>0)
+\end{equation}
+\end{lemma}
+\begin{proof}
+Invariant representatives ($X\in\g$ acts by $d\iota_X+\iota_Xd$); $\mathrm m(p,q)f(X,Y,Z)$, $p+q+r=0$; contractions $\kappa_\g([X_1,X_i],[X_j,X_k])$: Jacobi alone:
+\begin{gather*}
+\fvAlt:\ \mathrm m(p,q)=\mathrm m(q,p)=\mathrm m(p,-p-q);\\
+d(\mathrm mf)=0\iff \mathrm m(p,q)+\mathrm m(p+q,r)=\mathrm m(q,r)+\mathrm m(p,q+r);\\
+q=0:\ \mathrm m(p,0)=\mathrm m(0,0);\qquad \partial_r:\ D_2\mathrm m(p,q)[u]=D_2\mathrm m(p+q,0)[u]-D_2\mathrm m(q,0)[u];\\
+\mathrm n(v)=\int_0^1D_2\mathrm m(tv,0)[v]\,dt:\quad \mathrm m(p,q)=\mathrm m(0,0)+\mathrm n(p+q)-\mathrm n(p)-\mathrm n(q),\quad \mathrm n(-v)=-\mathrm n(v);\\
+d\big(-\mathrm n(p)\kappa_\g(X,Y)\big)=\big[\mathrm n(p+q)-\mathrm n(p)-\mathrm n(q)\big]f .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Jacobi identity of the bracket contractions of $f$; additive cocycles in the momenta.}
+\replay{all $25$ bidegrees $\le(4,4)$: \Repo{notes/5d-cs-all-orders/verify_lie_classification.py}.}
+
+\begin{theorem}[Uniform two-loop obstruction; \status{P+C}]\label{thm:five-nogo}
+$\g$ complex simple, $\g\notin\{\fsl_N\}_{N\ge2}$, $\kappa_\g$ nondegenerate invariant; closed $j$ arbitrary (no adjoint or $U(2)$-equivariance):
+\begin{equation}\label{eq:five-nogo}
+\rbox{\text{no }i_2\in\mathcal C^3_\g\ \text{solves \eqref{eq:five-order2}: no solution in }\mathrm{Loc}_{\rm ht}\ \text{of the master equation through order }\hbar^2}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:five-cubic}, Lemma~\ref{lem:five-fchannel}: $j=c\,\mathrm u_0+d(\cdot)$; $\{\mathrm u_0,\mathrm u_0\}=0$ $\Rightarrow$ $[\frac12\{j,j\}]=0$; \eqref{eq:five-order2} $\Rightarrow$ $[o_2]=0$, against \eqref{eq:five-bare}.
+\end{proof}
+\origin{colour factor $\mathsf W_\Theta$ ($[o_2]\ne0$) against the single invariant cubic $f$.}
+
+\begin{theorem}[No-go for translation-invariant counterterms; \status{P+C}]\label{thm:five-localnogo}
+$\g$ complex simple, $\g\notin\{\fsl_N\}_{N\ge2}$, nondegenerate invariant form; $\mathcal I_1,\mathcal I_2\in\mathrm{Loc}^0$ arbitrary (no $\eta$-, adjoint, $U(2)$ or dilation equivariance):
+\begin{equation}\label{eq:five-localnogo}
+\rbox{S_{\rm cl}+\hbar\,\mathcal I_1+\hbar^2\mathcal I_2\ \text{solves the QME through }\hbar^2\ \text{for no }(\mathcal I_1,\mathcal I_2)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Section~\ref{sec:five-app-nogo}: $\det^1$ component of the order-$\hbar^2$ equation $=$ theta contacts $+$ classical BRST variation of $\mathcal I_2$; class $\psi_{\mathcal X}[o_2]\ne0$.
+\end{proof}
+\origin{$\mathbb G_0$-character selection of the theta contacts (Lemma~\ref{lem:five-obsector}); colour factor $\mathsf W_\Theta$.}
+\replay{sector enumeration, checks L1--L6: \Repo{explore/five-d-cs-costello/locality_check.py}.}
+
+\begin{calculation}[First counterterms for $\fsl_N$; \status{P+C}]\label{calc:five-i2i3}
+$\g=\fsl_N$, $\kappa_\g=\tr$; invariant bidegree-$(1,1)$ cubics: $j=a\,\mathrm D_1$, $d\mathrm D_1=0$; traceless completeness; \eqref{eq:five-order2}:
+\begin{gather}
+\tfrac12\{\mathrm D_1,\mathrm D_1\}=\frac{F_{223}}{12N^2}+\frac{N^2+4}{2N^2}\,d\mathrm u_2,\label{eq:five-DD}\\
+d\,i_2=\Big(\frac{a^2}{12N^2}+\frac{\varsigma_{\rm br}\pi\mathfrak c}{48}\Big)F_{223}+\Big(\frac{a^2(N^2+4)}{2N^2}-\frac{\varsigma_{\rm br}\pi\mathfrak c\,N^2}{40}\Big)d\mathrm u_2 .\notag
+\end{gather}
+Order $\hbar^3$: marked-theta contact $a\,\pi\mathfrak c\,\Theta_{\rm m}(\mathrm D_1)$, thetas with $\mathrm D_1$ at one vertex (Calculation~\ref{calc:five-kernels}); bare one- and three-loop contacts $=0$:
+\begin{equation*}
+\{\mathrm D_1,\mathrm u_2\}=\tfrac13\,d\mathrm D_3,\qquad \Theta_{\rm m}(\mathrm D_1)=-\frac{N^2}{60}\,d\mathrm D_3,\qquad d\,i_3=\{j,i_2\}+\varsigma_{\rm br}\pi\mathfrak c\,a\,\Theta_{\rm m}(\mathrm D_1);
+\end{equation*}
+\begin{equation}\label{eq:five-i2i3}
+\rbox{\begin{gathered}
+N\ge3:\quad a^2=\frac{\varsigma_{\rm br}\varsigma_{\rm W}N^2}{256\pi^4},\\ i_2=\frac{\varsigma_{\rm br}\varsigma_{\rm W}(3N^2+10)}{1280\pi^4}\,\mathrm u_2,\qquad i_3=\frac{a\,\varsigma_{\rm br}\varsigma_{\rm W}(2N^2+5)}{1920\pi^4}\,\mathrm D_3
+\end{gathered}}
+\end{equation}
+\begin{equation}\label{eq:five-rank2}
+\rbox{N=2:\quad \mathrm D_k=0,\quad j=0,\quad i_2=\frac{11\,\varsigma_{\rm br}\varsigma_{\rm W}}{640\pi^4}\,\mathrm u_2,\quad i_3=0}
+\end{equation}
+\begin{gather*}
+F_{223}\text{-coefficient}=0\ \Rightarrow\ a^2;\qquad i_3=\frac{a\varsigma_{\rm br}\varsigma_{\rm W}}{\pi^4}\Big(\frac{3N^2+10}{3840}+\frac{N^2}{3840}\Big)\mathrm D_3;\qquad \eqref{eq:five-sign}:\ a=\pm\frac N{16\pi^2};\\
+N=3,4,5:\quad \frac{i_2}{\varsigma_{\rm br}\varsigma_{\rm W}}=\Big(\frac{37}{1280\pi^4},\frac{29}{640\pi^4},\frac{17}{256\pi^4}\Big)\mathrm u_2,\\
+\frac{i_3}{a\varsigma_{\rm br}\varsigma_{\rm W}}=\Big(\frac{23}{1920\pi^4},\frac{37}{1920\pi^4},\frac{11}{384\pi^4}\Big)\mathrm D_3 .
+\end{gather*}
+\end{calculation}
+\origin{tree bracket $\frac12\{\mathrm D_1,\mathrm D_1\}$ against the theta contact $o_2$; marked thetas $\Theta_{\rm m}(\mathrm D_1)$ and tree $\{j,i_2\}$.}
+\replay{C38, C41--C45 of \Repo{notes/flagship/flagship.tex}; assembly: \Repo{notes/5d-cs-all-orders/checks/paper_coefficients.py}.}
+
+\subsection{All orders and the fourth-order coefficient}\label{sec:five-all}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \k/\a in {0/90,1/18,2/-54,3/-126,4/162} {\node[vx,label={[lab]\a:$x_{\k}$}] (v\k) at (\a:1.3) {};}
+\draw[oe] (v0)--node[lab,above right]{$p_0$}(v1); \draw[oe] (v1)--node[lab,right]{$p_1$}(v2); \draw[oe] (v2)--node[lab,below]{$p_2$}(v3);
+\draw[oe] (v3)--node[lab,left]{$p_3$}(v4); \draw[oe] (v4)--node[lab,above left]{$p_4$}(v0);
+\draw[densely dashed,ar] (v1)--node[lab,left]{$p_1+p_2$}(v3);
+\node[lab,anchor=west] at (2.0,0.3) {$\tr(X_0X_1X_2X_3X_4)$, side $i$: $X_ie^{p_i z}$, $p_i=x_{i+1}-x_i$};
+\node[lab,anchor=west] at (2.0,-0.3) {$d$: $[X_1,X_2]$ on the dashed side, vertex $x_2$ deleted};
+\end{tikzpicture}
+\caption{One-trace cochain as a closed polygon; the CE differential deletes a vertex (Proposition~\ref{prop:five-h4}).}\label{fig:five-polygon}
+\end{figure}
+
+\begin{proposition}[The obstruction module; \status{P+C}]\label{prop:five-h4}
+Formal $\mathcal C_{\fsl_N}$ (Definition~\ref{def:five-formal}), momentum degree $2w$, $w\ge2$; $p_{01}=p_0+p_1=-p_2-p_3$, $\mathrm h$ homogeneous of degree $2w-4$:
+\begin{equation}\label{eq:five-h4}
+\rbox{\begin{gathered}
+H^3(\mathcal C_{\fsl_N})_{2w}=0,\\
+H^4(\mathcal C_{\fsl_N})_{2w}\cong\Sym^{2w-4}(\C^2)\ni\langle p_0,p_{01}\rangle\langle p_2,p_{01}\rangle\,\mathrm h(p_{01})\,\tr(X_0X_1)\tr(X_2X_3),\\
+\dim H^4(\mathcal C_{\fsl_N})_{2w}=2w-3,\qquad \dim\big(H^4(\mathcal C_{\fsl_N})_{2w}\big)^{SL_2}=1\ (w=2),\quad 0\ (w\ge3)
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{One trace} Figure~\ref{fig:five-polygon}; coefficient: translation-invariant polynomial in $x_0,\dots,x_{k-1}$, cyclic with sign $(-1)^{k-1}$:
+\begin{gather*}
+j=k-1\ \text{increments, degree }m:\ \text{dual reduced bar complex of }\C[y_1,y_2],\ \text{Koszul resolution};\\
+HH^j_m=\Lambda^j(\C^2)\ (m=j\le2),\quad 0\ \text{otherwise};\qquad HC^{j-2}_m\to HC^j_m\to HH^j_m;\\
+m=2w>2\ \Rightarrow\ HC^j_m=0;\\
+\text{one-trace summand}=HC^{k-1}_m;\quad \text{one-letter traces deleted: arities }3,4\ \text{unchanged}.
+\end{gather*}
+\step{2}{Two traces} Arity $4$: $(01)(23)$ alone; coefficient $\mathrm c(r,q,p_{01})$ on momenta $(r,p_{01}-r,q,-p_{01}-q)$:
+\begin{gather*}
+\mathrm c(p_{01}-r,q,p_{01})=-\mathrm c(r,q,p_{01})=\mathrm c(r,-p_{01}-q,p_{01}),\qquad \mathrm c(q,r,-p_{01})=\mathrm c(r,q,p_{01});\\
+dF\ \text{on }\tr^{(3)}\tr^{(2)}:\ \mathrm c(r,q,p_{01})+\mathrm c(s,q,p_{01})+\mathrm c(p_{01}-r-s,q,p_{01})=0\\ \Rightarrow\ \mathrm c(r+s,q,p_{01})=\mathrm c(r,q,p_{01})+\mathrm c(s,q,p_{01});\\
+\text{linear in }r,\ \mathrm c(p_{01},q,p_{01})=0,\ \text{coprime coordinates}\ \Rightarrow\ \mathrm c=\langle r,p_{01}\rangle\langle q,p_{01}\rangle\,\mathrm h(p_{01}),\\
+\mathrm h(-p_{01})=\mathrm h(p_{01});\\
+\text{no arity-3 two-trace word on traceless matrices}\ \Rightarrow\ \text{not exact};\\
+SL_2\text{-invariant binary forms of degree }2w-4:\ w=2 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{cyclic cohomology of $\C[y_1,y_2]$ (Loday--Quillen--Tsygan) for one trace; additivity of the two-trace coefficient.}
+\replay{cyclic dimensions $(1,0)$, $(0,0)$ at degrees $2$, $3$--$5$ over two primes: \Repo{notes/5d-cs-all-orders/checks/cyclic_polynomial_referee.py}.}
+
+\begin{theorem}[All-order traceless quantization; \status{P+C}]\label{thm:five-allorders}
+$\g=\fsl_N$, $\kappa_\g=\tr$, flat heat-kernel scheme, $\varsigma_{\rm br}\varsigma_{\rm W}=1$, counterterms in $\mathrm{Loc}_{\rm ht}$; $\mathcal I_1=a\,\mathbf F[\mathrm D_1]$:
+\begin{equation}\label{eq:five-allorders}
+\rbox{\begin{gathered}
+a^2=\frac{N^2}{256\pi^4}:\\
+S=S_{\rm cl}+\hbar\,a\,\mathbf F[\mathrm D_1]+\sum_{w\ge2}\hbar^w\mathbf F[i_w]\ \ \text{solves the QME},\quad i_w\ \text{of bidegree }(w,w);\\
+i_w=\text{unique invariant cubic of the order-}w\text{ equation}\in\C\,\fvb01^w\begin{cases}\tr(X_0[X_1,X_2]),&w\ \text{even},\\\tr(X_0\{X_1,X_2\}),&w\ \text{odd};\end{cases}\\
+\text{every }N\ge2;\qquad N=2:\ j=0,\ \text{existence}
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Orders $1,2$} \eqref{eq:five-i2i3}, \eqref{eq:five-rank2}.
+\step{2}{Induction} orders $<w$ solved, $w\ge3$; $Q_{\rm free}$: free differential, $\Delta_L$: regularized contraction, $S[L]$: effective interaction:
+\begin{gather*}
+\mathfrak O[L]=Q_{\rm free}S[L]+\hbar\Delta_LS[L]+\tfrac12\{S[L],S[L]\}_L,\qquad \big(Q_{\rm free}+\hbar\Delta_L+\{S[L],-\}_L\big)\mathfrak O[L]=0;\\
+\text{first unsolved order: classically closed \cite[Prop.~12.0.3(3), Lemmas~12.0.4, 14.4.2]{CostelloBV}};\\
+\text{local}=\text{effective \cite[Prop.~3.22]{WangWilliams}};\\
+\eqref{eq:five-contacts}:\ \mathfrak O_w\in\mathrm{Loc}_{\rm ht},\ \text{cochain in }\mathcal C^4_{\fsl_N},\ \text{degree }2w,\ SL_2\text{-invariant};\\
+\eqref{eq:five-h4}:\ \text{class }0;\quad \text{invariant primitive }i_w.
+\end{gather*}
+\step{3}{Uniqueness} $SL_2$-invariants of two momenta: $\C[\fvb01]$; no invariant two-cochain of positive degree; $H^3_{2w}=0$.
+\step{4}{Specialization} fix $a/N$; every graph in $\C[N,N^{-1}]$; $d$ rational, $N$-independent; at $N=2$: $\mathrm D_k=0$:
+\begin{gather*}
+\sum_b\tr(X\mathsf t_b)\tr(\mathsf t^bY)=\tr(XY)-\tfrac1N\tr X\tr Y;\\ \text{evaluation at }N\ge2\ \text{commutes with }d,\ \text{contractions, composition}.\qedhere
+\end{gather*}
+\end{proof}
+\origin{invariant degree-four cohomology of the formal trace complex (Proposition~\ref{prop:five-h4}); contacts of Lemma~\ref{lem:five-contacts}.}
+
+\begin{calculation}[Extraction]\label{calc:five-extract}
+$N\ge4$; $(X_0,\dots,X_3)=(E_{12},E_{23},E_{34},E_{41})$, $(p_0,\dots,p_3)=((1,0),(0,1),(1,1),(-2,-2))$:
+\begin{equation}\label{eq:five-extract}
+\begin{gathered}
+\fvb01=1,\quad \fvb12=-1,\quad \fvb23=0,\quad \fvb30=2;\\
+d\big(\text{unscaled cubic of \eqref{eq:five-allorders}}\big)=-\fvb23^w+\fvb12^w+\fvb30^w-\fvb01^w\\ =2^w+(-1)^w-1\ne0\ \ (w\ge2);\\
+i_w=(\text{evaluated right-hand side})/(2^w+(-1)^w-1).
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{one evaluation of $d(\text{unscaled cubic})$; uniqueness in Theorem~\ref{thm:five-allorders}.}
+
+\begin{theorem}[Fourth-order counterterm; \status{P+C}]\label{thm:five-i4}
+$\g=\fsl_N$, $\kappa_\g=\tr$, $\varsigma_{\rm br}\varsigma_{\rm W}=1$, scheme of Theorem~\ref{thm:five-allorders}; both roots $a$; traceless colours, conserved momenta, $N\ge2$:
+\begin{equation}\label{eq:five-i4}
+\rbox{\begin{gathered}i_4=\frac1{4096\pi^8}\Big[\frac1{24}+N^2\Big(\frac{1102559}{5443200}-\frac{35701\pi^2}{1935360}\Big)\\ +N^4\Big(\frac{4216}{212625}-\frac{130727\pi^2}{92897280}\Big)\Big]\fvb01^4\tr(X_0[X_1,X_2])\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Graph} order $\hbar^4$: trees, marked thetas, bare four-loop graphs:
+\begin{gather*}
+\text{tight}:\ |V|=10,\ |I|=13,\ 4\ \text{legs};\qquad \text{bivalent vertices suppressed}:\\ 50\ \text{biconnected loopless cubic multigraphs on }6\ \text{vertices};\quad 3,8,28,11\ \text{by core type}.
+\end{gather*}
+\step{2}{Rules} \eqref{eq:five-extract}; marked thetas with coupling and $\pi\mathfrak c$ removed:
+\begin{gather*}
+d(\text{unscaled})=16,\qquad \{\mathrm D_1,\mathrm D_3\}=10,\qquad \tfrac12\{\mathrm u_2,\mathrm u_2\}=-4;\\
+\begin{array}{lcc}
+&\text{one }\mathrm u_2\ \text{vertex}&\text{two }\mathrm D_1\ \text{vertices}\\\hline
+\Theta_{133}&-\frac{499N^2}{2835}-\frac{256}{105}&\frac{431N^2}{11340}+\frac{718}{2835}\\[3pt]
+\Theta_{223}&-\frac{34}{27}&\frac5{63}
+\end{array}\\
+\text{trees}+\text{marked}:\ (\varsigma_{\rm br}\pi\mathfrak c)^2\,\frac{21221N^4+85304N^2+192480}{3628800}.
+\end{gather*}
+\step{3}{Integral} periods $\int\prod_et_e^{\alpha_e-1}U^{-11/2}\Omega$ (three-point integrals); core sums$/\pi^2$:
+\begin{equation*}
+\arraycolsep=3pt
+\begin{array}{llll}
+\text{graphs}&1&N^2&N^4\\\hline
+0\text{--}2&0&0&\frac1{10500}\\[3pt]
+3\text{--}10&\frac{101}{945}-\frac{1241\pi^2}{45360}&\frac{73903}{1020600}-\frac{37\pi^2}{3402}&\frac{34259}{20412000}-\frac{11\pi^2}{829440}\\[3pt]
+11\text{--}38&\frac{9796575\pi^2-96791482}{12247200}&\frac{88921725\pi^2-884922356}{734832000}&\frac{144949856-14698125\pi^2}{653184000}\\[3pt]
+39\text{--}49&\frac{93253402-9461505\pi^2}{12247200}&\frac{734213669-74453325\pi^2}{183708000}&0
+\end{array}
+\end{equation*}
+\step{4}{Value} heat factor \eqref{eq:five-heatn}, $n=4$: $(8\pi^{5/2})^{-4}=(\varsigma_{\rm br}\pi\mathfrak c)^2/\pi^2$; weight $\frac1{16}$:
+\begin{gather*}
+\sum_{\Gamma}=-\frac{172}{945}+N^2\Big(\frac{139229}{48600}-\frac{35701\pi^2}{120960}\Big)+N^4\Big(\frac{760981}{3402000}-\frac{130727\pi^2}{5806080}\Big),\\
+\frac{192480}{3628800}-\frac{172}{16\cdot945}=\frac1{24},\qquad \frac{85304}{3628800}+\frac{139229}{16\cdot48600}=\frac{1102559}{5443200},\\
+\frac{21221}{3628800}+\frac{760981}{16\cdot3402000}=\frac{4216}{212625};
+\end{gather*}
+closedness and uniqueness: Theorem~\ref{thm:five-allorders}; one evaluation fixes the coefficient.
+\end{proof}
+\origin{Kirchhoff factor $\Uhol=U^{-2}$ in the periods with $U^{-11/2}$, Pfaffian factor $\Tzero$; $\pi^2$ from the four-loop periods.}
+\replay{census: \Repo{notes/5d-cs-all-orders/checks/four_loop_census.py}, \Repo{deepen/o3/higher_orders/four-loop-graphs.json}; periods: \Repo{explore/five-d-cs-i4-check/cyclic_threepoint.py}.}
+\replay{numerators: \Repo{explore/five-d-cs-i4-check/numerator_check.py}; facets: \Repo{explore/five-d-cs-i4-check/raw_four_ext.py}.}
+\replay{$300+300$ coordinates of $d\,i_4$: \Repo{deepen/o3/higher_orders/four_loop_reduction/verify_four_point.py}.}
+
+\begin{corollary}[Sign and transcendence of $i_4$; \status{P+C}]\label{cor:five-i4pos}
+Coefficients of $(\varsigma_{\rm br}\pi\mathfrak c)^2\,\mathrm u_4$ in $i_4$, integer $N\ge2$; $\pi^2<10$, $\pi^2\notin\Q$:
+\begin{equation}\label{eq:five-i4pos}
+\begin{gathered}
+\frac{1102559}{5443200}-\frac{35701\pi^2}{1935360}>\frac{787747}{43545600}>0,\qquad \frac{4216}{212625}-\frac{130727\pi^2}{92897280}>\frac{2864617}{497664000}>0,\\
+\frac{35701N^2}{1935360}+\frac{130727N^4}{92897280}\ne0
+\end{gathered}
+\end{equation}
+\end{corollary}
+\begin{proof}
+$\pi^2<10$ in \eqref{eq:five-i4}.
+\end{proof}
+\origin{four-loop periods of Theorem~\ref{thm:five-i4}.}
+
+\begin{corollary}[Action through order four; \status{P+C}]\label{cor:five-S4}
+$\g=\fsl_N$, $\kappa_\g=\tr$, $\varsigma_{\rm br}\varsigma_{\rm W}=1$, $\hbar'=\hbar/8\pi^2$, $a=\pm\frac N{16\pi^2}$:
+\begin{equation}\label{eq:five-S4}
+\rbox{\begin{aligned}
+S&=S_{\rm cl}+\hbar\,a\,\mathbf F[\mathrm D_1]+\hbar^2\frac{3N^2+10}{1280\pi^4}\mathbf F[\mathrm u_2]+\hbar^3a\frac{2N^2+5}{1920\pi^4}\mathbf F[\mathrm D_3]+\hbar^4\mathbf F[i_4]+O(\hbar^5)\\
+&=S_{\rm cl}\pm\frac N2\hbar'\mathbf F[\mathrm D_1]+\frac{3N^2+10}{20}\hbar'^2\mathbf F[\mathrm u_2]\pm\frac{N(2N^2+5)}{60}\hbar'^3\mathbf F[\mathrm D_3]+O(\hbar'^4)
+\end{aligned}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\eqref{eq:five-i2i3}, \eqref{eq:five-i4}, \eqref{eq:five-sign}; $\hbar\,a=\pm\frac N2\hbar'$, $\frac{64}{1280}=\frac1{20}$, $\frac{512}{16\cdot1920}=\frac1{60}$.
+\end{proof}
+\origin{tree brackets and theta contacts at orders $1$--$3$; four-loop periods at order $4$.}
+
+\begin{corollary}[Semisimple classification; \status{P+C}]\label{cor:five-semisimple}
+$\g$ semisimple, $\kappa_\g$ split over the simple ideals, scheme of Theorem~\ref{thm:five-allorders}:
+\begin{equation}\label{eq:five-semisimple}
+\rbox{\begin{gathered}
+\text{all-order }U(2)\text{-equivariant quantization in }\mathrm{Loc}_{\rm ht}\iff\g=\textstyle\bigoplus_i\fsl_{N_i},\ N_i\ge2;\\
+\text{non-type-}A\ \text{simple ideal}:\ \text{obstruction at }\hbar^2,\\ \text{arbitrary translation-invariant local counterterms}
+\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+$\kappa_\g(\g_i,\g_j)=0$ $(i\ne j)$, $(\g_i^*)^{\g_i}=0$; $\kappa_\g^{-1}$ block diagonal, bare thetas in one ideal:
+\begin{gather*}
+(\g^{*\otimes3})^\g=\textstyle\bigoplus_i(\g_i^{*\otimes3})^{\g_i};\qquad \text{four arguments in one ideal}:\ \text{Theorems~\ref{thm:five-nogo}, \ref{thm:five-localnogo}, Lemmas~\ref{lem:five-sectors}--\ref{lem:five-obsector}};\\
+\Leftarrow:\ \text{sum of Theorem~\ref{thm:five-allorders}};\quad \kappa_\g=c\tr:\ S(\hbar)\to cS(\hbar/c),\ \text{graph}\times c^{|V|-|I|},\ \hbar^n\text{-coefficient}\times c^{1-n}.\qedhere
+\end{gather*}
+\end{proof}
+\origin{block-diagonal $\kappa_\g^{-1}$: colour factor $\mathsf W_\Theta$ within one ideal.}
+
+\subsection{\texorpdfstring{$\fgl_N$ and the Moyal family}{gl(N) and the Moyal family}}\label{sec:five-moyal}
+
+\begin{definition}[$\fgl_N$ cochains]\label{def:five-gl}
+Formal $\fgl_N$, $\kappa_\g=\tr$, $N\ge3$; $\mathrm{pr}X=X-\frac{\tr X}N$, $\mathrm{pr}^*$: pullback of $\fsl_N$ cochains; $\mathrm q[j]=[\frac12\{j,j\}]\in H^4_{(2,2)}$:
+\begin{equation}\label{eq:five-gl}
+\begin{gathered}
+H^3_{(1,1)}=\langle\mathrm D_1,\mathrm T_{1,1},\mathrm T_{0,1}\rangle,\qquad \mathrm M_1=\mathrm T_{1,1}-\tfrac3N\mathrm T_{0,1},\qquad \mathrm{pr}^*\mathrm D_k=\mathrm D_k-\tfrac2N\mathrm T_{1,k}+\tfrac4{N^2}\mathrm T_{0,k},\\
+c_O=[o_2]/[F_{223}]=-\varsigma_{\rm W}/(3072\pi^4).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[$\fgl_N$ through order $\hbar^3$; \status{P+C}]\label{prop:five-gl}
+$\fgl_N$, $N\ge3$, $U(2)$-equivariant; $j=\alpha\,\mathrm{pr}^*\mathrm D_1+\chi\mathrm M_1+\gamma\mathrm T_{0,1}=a\mathrm D_1+b\mathrm T_{1,1}+c\mathrm T_{0,1}$:
+\begin{resultbox}
+\begin{gather}
+\mathrm q[j]=\mathrm q_{223}[F_{223}]+\mathrm q_1[F_1],\qquad \mathrm q_{223}=\frac{4\alpha^2-2N^2\chi^2+N^3\chi\gamma}{48N^2},\qquad \mathrm q_1=-\frac{N\chi(N\gamma-\chi)}{48};\label{eq:five-glq}\\
+\text{order }\hbar^2\ \text{solvable}\iff\chi(N\gamma-\chi)=0,\quad \frac{\alpha^2}{12N^2}-\frac{\chi^2}{48}=-\varsigma_{\rm br}c_O;\notag\\
+i_2=\mathrm k_2\,\mathrm u_2,\quad \mathrm k_2=\tfrac12(a^2+2ac+b^2+Nbc)-\tfrac1{40}\varsigma_{\rm br}\pi\mathfrak cN^2;\qquad [\mathfrak O_3]=0;\notag\\
+i_3=\frac{\mathrm k_2}3\big(a\mathrm D_3+b\mathrm T_{1,3}\big)+\varsigma_{\rm br}\pi\mathfrak c\,a\Big(-\frac{N^2}{60}\mathrm D_3+\frac N{30}\mathrm T_{1,3}\Big)+c_3\mathrm T_{0,3},\quad c_3\ \text{free}\notag
+\end{gather}
+\end{resultbox}
+$\fsl_2$, $\fgl_1$, $\fgl_2$: $[\mathfrak O_2]=0$, $j=0$ solves through $\hbar^3$.
+\end{proposition}
+\begin{proof}
+Theorems~\ref{thm:five-quad}, \ref{thm:five-o3gl}: trace-basis identities (faithful for $N\ge5$), coefficients in $\C[N]$:
+\begin{equation*}
+(a,b,c)=\big(\alpha,\ \chi-\tfrac{2\alpha}N,\ \gamma-\tfrac{3\chi}N+\tfrac{4\alpha}{N^2}\big);\qquad \mathrm q[j]+\varsigma_{\rm br}c_O[F_{223}]=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{tree bracket of the $H^3_{(1,1)}$ classes against the theta contact $o_2$.}
+\replay{certificates C38, C46 of \Repo{notes/flagship/flagship.tex}.}
+
+\begin{definition}[Moyal cochains; imported \cite{CostelloOmega}; \status{S}]\label{def:five-moyal}
+$f\ast_\mu g=fg+\frac\mu2\epsilon^{ij}\partial_if\partial_jg+O(\mu^2)$; cubic cochain of $\frac16\int dz_1dz_2\,\kappa_\g(A,[A,A]_\ast)$, $\fgl_N$, $\kappa_\g=\tr$:
+\begin{equation}\label{eq:five-moyal}
+\begin{gathered}
+s_\mu=\mathrm u_0+\mu\,j_M+\mu^2i_M+\tfrac{\mu^3}{48}\mathrm D_3+O(\mu^4),\\ j_M=\tfrac12\mathrm D_1,\qquad i_M=\tfrac18\mathrm u_2,\qquad \tfrac12\{j_M,j_M\}=d\,i_M .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{calculation}[Order-$\mu$ Moyal term; \status{D}]\label{calc:five-moyal}
+\eqref{eq:five-gl}, \eqref{eq:five-glq}; family $s\,j_M+(\alpha-\frac s2)\,\mathrm{pr}^*\mathrm D_1$:
+\begin{equation}\label{eq:five-moyal-q}
+\begin{gathered}
+j_M=\tfrac12\mathrm{pr}^*\mathrm D_1+\tfrac1N\mathrm M_1+\tfrac1{N^2}\mathrm T_{0,1},\qquad \mathrm q[s\,j_M]=0;\\ (\alpha,\chi,\gamma)=\big(\alpha,\tfrac sN,\tfrac s{N^2}\big):\ \mathrm q_1=0,\quad \mathrm q_{223}=\frac{\alpha^2-s^2/4}{12N^2}.
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{tree bracket of the Moyal cubic $j_M$: $\mathrm q[s\,j_M]=0$, the order-$\mu$ term leaves $[\mathfrak O_2]$.}
+
+\begin{theorem}[Two-parameter quantization through bidegree $(3,3)$; \status{P+C}]\label{thm:five-twoparam}
+$\fgl_N$, $N\ge3$, $\kappa_\g=\tr$, $\varsigma_{\rm br}\varsigma_{\rm W}=1$; $S_{\rm cl}+\sum_{w\ge1}\mathbf F[J_w]$, $J_w$ of bidegree $(w,w)$, coefficients in $(\mu,\alpha,\hbar)$; $c_3$ free:
+\begin{gather}
+J_1=\mu j_M+\big(\alpha-\tfrac\mu2\big)\mathrm{pr}^*\mathrm D_1,\qquad J_2=\mathrm k_2\mathrm u_2,\qquad \mathrm k_2=\tfrac12\alpha^2+\frac{2\alpha^2-\mu^2/2}{N^2}+\frac{N^2\hbar^2}{2560\pi^4},\notag\\
+J_3=\frac{\mathrm k_2}3\Big(\alpha\mathrm D_3-\frac{2\alpha-\mu}N\mathrm T_{1,3}\Big)+\frac{\alpha\hbar^2}{64\pi^4}\Big(\frac{N^2}{60}\mathrm D_3-\frac N{30}\mathrm T_{1,3}\Big)+c_3\mathrm T_{0,3};\qquad o_2'=\tfrac1{48}F_{223}-\tfrac{N^2}{40}d\mathrm u_2:\notag\\
+dJ_1=0,\qquad \tfrac12\{J_1,J_1\}-dJ_2-\frac{\hbar^2}{64\pi^4}o_2'=\Big(\alpha^2-\frac{\mu^2}4-\frac{N^2\hbar^2}{256\pi^4}\Big)\frac{F_{223}}{12N^2},\label{eq:five-tp22}\\
+\{J_1,J_2\}-dJ_3-\frac{\hbar^2}{64\pi^4}\,\alpha\,\Theta_{\rm m}(\mathrm D_1)=0;\label{eq:five-tp33}
+\end{gather}
+\begin{equation}\label{eq:five-branch}
+\rbox{\begin{gathered}
+\text{bidegrees }\le(3,3)\ \text{solved}\iff \alpha^2=\frac14\Big(\mu^2+\Big(\frac{N\hbar}{8\pi^2}\Big)^2\Big);\\
+J_1=\alpha\,\mathrm{pr}^*\mathrm D_1+\mu\Big(\frac{\mathrm M_1}N+\frac{\mathrm T_{0,1}}{N^2}\Big),\qquad J_2=\Big(\frac{\mu^2}8+\frac{(3N^2+10)\hbar^2}{1280\pi^4}\Big)\mathrm u_2,\\
+J_3=\alpha\Big(\frac{\mu^2}{24}+\frac{(2N^2+5)\hbar^2}{1920\pi^4}\Big)\mathrm{pr}^*\mathrm D_3\\ +\frac\mu6\Big(\frac{\mu^2}8+\frac{(3N^2+10)\hbar^2}{1280\pi^4}\Big)\big(\mathrm D_3-\mathrm{pr}^*\mathrm D_3\big)+c_3'\mathrm T_{0,3}
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$J_1=a\mathrm D_1+b\mathrm T_{1,1}+c\mathrm T_{0,1}$, Theorem~\ref{thm:five-quad}, $\varsigma_{\rm br}\pi\mathfrak c=-\frac1{64\pi^4}$:
+\begin{gather*}
+(a,b,c)=\big(\alpha,-\tfrac{2\alpha-\mu}N,\tfrac{2(2\alpha-\mu)}{N^2}\big),\quad 2a+Nb=\mu,\quad 2b+Nc=0;\\
+\tfrac12\{J_1,J_1\}=\mathrm q_{223}F_{223}+\mathrm q_1F_1+k_\beta\,d\mathrm u_2,\quad \mathrm q_{223}=\frac{\alpha^2-\mu^2/4}{12N^2},\\
+\mathrm q_1=0,\quad k_\beta=\tfrac12\alpha^2+\frac{2\alpha^2-\mu^2/2}{N^2}\ \Rightarrow\ \eqref{eq:five-tp22};\\
+\eqref{eq:five-tp33}:\ \text{Theorem~\ref{thm:five-o3gl}(ii), (iii)};\qquad [F_{223}]\ne0\ (N\ge3)\ \Rightarrow\ \eqref{eq:five-branch};\\
+\eqref{eq:five-branch}:\ \frac{2\alpha^2-\mu^2/2}{N^2}=\frac{\hbar^2}{128\pi^4},\quad \tfrac12\alpha^2=\frac{\mu^2}8+\frac{N^2\hbar^2}{512\pi^4},\\
+\mathrm k_2=\frac{\mu^2}8+\frac{(5N^2+20+N^2)\hbar^2}{2560\pi^4};\quad [J_3]_{\mathrm{pr}^*\mathrm D_3}=\frac{\mathrm k_2\alpha}3+\frac{N^2\hbar^2\alpha}{3840\pi^4} .\qedhere
+\end{gather*}
+\end{proof}
+\origin{tree brackets of $J_1$ against the theta contact $o_2'$ and the marked thetas $\Theta_{\rm m}(\mathrm D_1)$.}
+\replay{identities on the full cochains: \Repo{explore/five-d-cs-costello/branch_check.py}.}
+
+\begin{corollary}[One branch, two ends; \status{P+C}]\label{cor:five-branch}
+Theorem~\ref{thm:five-twoparam}; $x_{\rm M}=\frac{N\hbar}{8\pi^2\mu}$; branch through $(\mu,0)$ with $\alpha=\frac\mu2$; $|\hbar|<\frac{8\pi^2}N|\mu|$ in line 2:
+\begin{equation}\label{eq:five-branch-cor}
+\begin{gathered}
+\mu=0:\ \alpha=\pm\frac{N\hbar}{16\pi^2},\ (J_1,J_2,J_3)=(\hbar a\mathrm D_1,\hbar^2i_2,\hbar^3i_3)\ \text{of \eqref{eq:five-S4}};\\
+\hbar=0:\ J_w=(w,w)\text{-part of }s_\mu;\\
+\alpha-\frac\mu2=\frac\mu2\big(\sqrt{1+x_{\rm M}^2}-1\big)=\frac{N^2\hbar^2}{256\pi^4\mu}-\frac{N^4\hbar^4}{65536\pi^8\mu^3}+\frac{N^6\hbar^6}{8388608\pi^{12}\mu^5}-\cdots,\\
+[J_3]_{\mathrm D_3}=\frac{\mu^3}{48}+\frac{(21N^2+40)\mu\hbar^2}{30720\pi^4}+\frac{N^2(27N^2+80)\hbar^4}{7864320\pi^8\mu}+O\Big(\frac{\hbar^6}{\mu^3}\Big),\qquad [\hbar^{2k+1}\mu^{-r}]=0,\\
+\alpha=\frac{\sgn\mu}2\sqrt{\mu^2+\big(\tfrac{N\hbar}{8\pi^2}\big)^2}:\ \text{degree }1,\ \text{branch points }\mu=\pm\frac{\mathrm iN\hbar}{8\pi^2},\qquad \rbox{\lim_{\mu\to0^\pm}\alpha=\pm\frac{N|\hbar|}{16\pi^2}};\\
+\{j_M,\mathrm{pr}^*\mathrm D_1\}=\frac{F_{223}}{12N^2}+\Big(\frac12+\frac2{N^2}\Big)d\mathrm u_2:\\ [F_{223}]\ \text{exact for }d+\mu\{j_M,-\}\ \text{after inverting }\mu\ \text{\cite[App.~B]{CostelloOmega}};
+\end{gathered}
+\end{equation}
+$c_3'=\frac{\mu\hbar^2}{2560\pi^4}+O(\hbar^4\mu^{-1})$, fixed at bidegree $(4,4)$; terms $\hbar^{2k}\mu^{-r}$, $r\le2k$: base ring of \cite[Thms.~9.0.2--9.0.3]{CostelloOmega}.
+\end{corollary}
+\begin{proof}
+\eqref{eq:five-branch}, closed forms; series of $\sqrt{1+x_{\rm M}^2}$; last line: $\mu\alpha$-coefficient of \eqref{eq:five-tp22}.
+\end{proof}
+\origin{forced pole counterterm $(\alpha-\frac\mu2)\mathrm{pr}^*\mathrm D_1$ at $\hbar^2\mu^{-1}$; $\mu\to0^\pm$: Theorem~\ref{thm:five-allorders} with $\mu_{\rm eff}=2\alpha|_{\mu=0}$.}
+\replay{\Repo{explore/five-d-cs-costello/branch_check.py}; $c_3'$, Laurent solution: \Repo{deepen/moyal/solve_laurent.py}, \Repo{deepen/moyal/README.md}.}
+
+\begin{calculation}[Costello's normalization; \status{D}]\label{calc:five-costello}
+\cite[§§5, 7]{Costello1705}: $\hbar^{-1}\int dz_1dz_2\Tr(\frac12A\ast_cdA+\frac13A\ast_cA\ast_cA)$, $[z_1,z_2]_\ast=c$, $\hbar=\hbar_{\rm QFT}$, $\mu=c$; \cite[Prop.~9.3.1, Thm.~16.0.1]{Costello1705}:
+\begin{equation}\label{eq:five-costello}
+\begin{gathered}
+\hbar_{\rm QFT}=2^5\pi^2\hbar_{\rm comb}+f^{\rm C}_2(\kappa_\g)\hbar_{\rm comb}^2+\cdots\ (\text{leading factor up to sign});\\
+4\alpha^2=\mu^2+16N^2\hbar_{\rm comb}^2,\qquad \mu_{\rm eff}=\pm4N\hbar_{\rm comb},\\
+\big(\alpha-\tfrac\mu2\big)\mathrm{pr}^*\mathrm D_1=\frac{\hbar_{\rm comb}^2}\mu\big(4N^2\mathrm D_1-8N\mathrm T_{1,1}+16\mathrm T_{0,1}\big)+O\Big(\frac{\hbar_{\rm comb}^4}{\mu^3}\Big),\\
+\mathrm k_2=\frac{\mu^2}8+\frac45(3N^2+10)\hbar_{\rm comb}^2,\qquad [J_3]_{\mathrm{pr}^*\mathrm D_3}=\alpha\Big(\frac{\mu^2}{24}+\frac8{15}(2N^2+5)\hbar_{\rm comb}^2\Big);\\
+\text{bulk ambiguities }\hbar^2\mu^{-2}s_\mu,\ \hbar^2\mu^{-1}\partial_\mu s_\mu\ \text{\cite[Thm.~7.0.2]{Costello1705}}:\\ \mathrm k_2\to\mathrm k_2+\tfrac{\lambda_1}8+\tfrac{\lambda_2}4\ \Rightarrow\ \kappa_\g\text{-linear part of }f^{\rm C}_2\ \text{free}.
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{leading factor $\hbar_{\rm QFT}/\hbar_{\rm comb}$; multi-trace part $-8N\mathrm T_{1,1}+16\mathrm T_{0,1}$ couples to the generator lifting $\kappa_\g$.}
+
+\begin{theorem}[Charge conjugation; \status{P+C}]\label{thm:five-cc}
+$\mathrm{cc}(X)=-X^{\mathsf T}$ on $\fgl_N$, $\fsl_N$, $\kappa_\g=\tr$; on cochains $\mathrm{cc}\tr(X_{i_1}\cdots X_{i_k})=(-1)^k\tr(X_{i_k}\cdots X_{i_1})$:
+\begin{equation}\label{eq:five-cc}
+\rbox{\begin{gathered}
+\mathrm{cc}\,\mathrm u_k=\mathrm u_k,\quad \mathrm{cc}\,\mathrm D_k=-\mathrm D_k,\quad \mathrm{cc}\,\mathrm T_{1,k}=-\mathrm T_{1,k},\\
+\mathrm{cc}\,\mathrm T_{0,k}=-\mathrm T_{0,k},\quad \mathrm{cc}\,o_2'=o_2',\quad \mathrm{cc}\,\Theta_{\rm m}(\mathrm D_1)=-\Theta_{\rm m}(\mathrm D_1);\\
+H^3(\mathcal C_\g)^{\mathrm{cc}}=\C[\mathrm u_0];\\
+N\ge3:\ \text{no cc-invariant local quantization through }\hbar^2\ (\text{counterterms in }\mathrm{Loc});\\
+\text{Theorem~\ref{thm:five-allorders}}:\ \mathrm{cc}^*S_a=S_{-a},\ \mathcal I_{2k}\ \text{even},\ \mathcal I_{2k+1}\ \text{odd};\qquad \eqref{eq:five-branch}:\ \mathrm{cc}^*J_w(\mu,\alpha)=J_w(-\mu,-\alpha);\\
+\fgl_N^{\mathrm{cc}}=\fso_N,\\
+\fgl_N^{\mathrm{cc}_J}=\fsp_N\ (\mathrm{cc}_J=\mathrm{Ad}_J\circ\mathrm{cc},\ \mathrm{cc}_J^*\mathrm D_1=-\mathrm D_1):\ \text{obstructed at }\hbar^2\ \text{except }\fso_3,\fsp_2,\fso_4,\fso_6
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Parities} cc automorphism, $\tr(\mathrm{cc}X\,\mathrm{cc}Y)=\tr XY$, $\tr(X^{\mathsf T}Y^{\mathsf T}Z^{\mathsf T})=\tr(XZY)$; $\Theta_{\rm m}$: one $\mathrm D_1$.
+\step{2}{Even cubics} $\sum_\sigma P_\sigma\tr(X_\sigma)+\sum Q\tr\cdot\tr+R\tr\tr\tr$ even $\iff P_{(012)}=-P_{(021)}$, $Q=R=0$: Lemma~\ref{lem:five-fchannel}, primitive $-\mathrm n(p)\kappa_\g$ even.
+\step{3}{No-go} average over cc; Section~\ref{sec:five-app-nogo} is cc-equivariant: $\mathcal I_1\simeq c\,\psi_{\mathcal X}(\mathrm u_0)$, $[o_2]\ne0$ $(N\ge3)$.
+\step{4}{Branch} cc preserves $a^2=\frac{N^2}{256\pi^4}$, $a\mathrm D_1\mapsto-a\mathrm D_1$, uniqueness; $\alpha^2-\frac{\mu^2}4$ invariant under $(\mu,\alpha)\mapsto(-\mu,-\alpha)$.
+\step{5}{Projections} $\fso_3\cong\fsp_2\cong\fsl_2$, $\fso_4\cong\fsl_2^2$, $\fso_6\cong\fsl_4$, $\operatorname{Out}(\fsl_4)=\Z/2\leftrightarrow O(6)\smallsetminus SO(6)$; Theorems~\ref{thm:five-nogo}, \ref{thm:five-localnogo}.
+\end{proof}
+\origin{cc-parity of the tree bracket ($\mathrm D_1$ odd) and of the theta contact ($o_2'$ even).}
+\replay{parities, $\fgl_N$ bidegrees $a+b\le4$: \Repo{explore/five-d-cs-costello/locality_check.py}.}
+
+\subsection{Cancellation by a central field}\label{sec:five-central}
+
+\begin{definition}[Central extension]\label{def:five-central}
+$\g$ simple, $\mathbf 1$ central, $\kappa_\g(X,\mathbf 1)=0$, $\kappa_\g(\mathbf 1,\mathbf 1)=\ell_{\mathbf 1}\ne0$; symmetric invariant cubic $c_{\mathbf 1}$; $X,Y,Z\in\g$:
+\begin{equation}\label{eq:five-central-def}
+\begin{gathered}
+c_{\mathbf 1}(X,Y,\mathbf 1)=\chi_{\mathbf 1}\kappa_\g(X,Y),\quad c_{\mathbf 1}(\mathbf 1,\mathbf 1,\mathbf 1)=\gamma_{\mathbf 1},\quad c_{\mathbf 1}(X,Y,Z)=c_{\mathbf 1}(X,\mathbf 1,\mathbf 1)=0,\\
+j=\fvb01\,c_{\mathbf 1}(X_0,X_1,X_2),\\
+G_{kk}=\fvAlt\big(\fvb01\fvb23\kappa_\g(X_0,X_1)\kappa_\g(X_2,X_3)\big).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[The central square]\label{prop:five-centralsq}
+Definition~\ref{def:five-central}; $\frac12\{j,j\}$ by the number of central inputs:
+\begin{equation}\label{eq:five-centralsq}
+\rbox{\begin{gathered}dj=0;\qquad 0:\ \frac{\chi_{\mathbf 1}^2}{8\ell_{\mathbf 1}}G_{kk};\qquad 1,3,4:\ 0;\\ 2:\ \chi_{\mathbf 1}\Big(\frac{\gamma_{\mathbf 1}}{\ell_{\mathbf 1}}-\chi_{\mathbf 1}\Big)\fvb01\fvb23\,\kappa_\g(X_0,X_1)\ \text{at}\ (X_2,X_3)=(\mathbf 1,\mathbf 1)\end{gathered}}
+\end{equation}
+$\chi_{\mathbf 1}\ne0$: the two-central row forces $\gamma_{\mathbf 1}=\ell_{\mathbf 1}\chi_{\mathbf 1}$.
+\end{proposition}
+\begin{proof}
+Bracket: three pair partitions, signs $+,-,+$:
+\begin{gather*}
+dj\big|_{3\ \text{simple},\ 1\ \text{central}}=-\chi_{\mathbf 1}\kappa_\g([X_0,X_1],X_2)\big(\fvb03+\fvb13+\fvb23\big)=0;\\
+\text{four simple}:\ \text{contracted field central},\ \text{inverse pairing }\ell_{\mathbf 1}^{-1},\ G_{kk}=8\times(\text{three pairings});\\
+(X_0,X_1,\mathbf 1,\mathbf 1):\ \tfrac{\chi_{\mathbf 1}\gamma_{\mathbf 1}}{\ell_{\mathbf 1}}\kappa_\g(X_0,X_1),\ \ 2\times\chi_{\mathbf 1}^2\kappa_\g(X_0,X_1);\\
+\fvb01\fvb23-\fvb02\fvb13+\fvb03\fvb12=0;\\
+X_0=X_1=X,\ \kappa_\g(X,X)\ne0:\ \text{classical boundaries and bare diagrams vanish}\\ \Rightarrow\ \text{two-central row}=0 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{tree bracket through the central propagator $\ell_{\mathbf 1}^{-1}$; Pl\"ucker relation of the momentum brackets.}
+
+\begin{theorem}[Two-loop central cancellation; \status{P+C}]\label{thm:five-central}
+$\kappa_\g$ Killing on $\g$; $x_\g,y_\g\in\Q$ with $F_{133}+F_{223}=\frac12d\mathrm u_2$, $F_{223}=x_\g\,d\mathrm u_2+y_\g G_{kk}$ as cochains:
+\begin{equation}\label{eq:five-central}
+\rbox{\begin{gathered}
+\g\oplus\C\mathbf 1\ \text{solves the local QME through }\hbar^2:\\
+\gamma_{\mathbf 1}=\ell_{\mathbf 1}\chi_{\mathbf 1},\qquad \chi_{\mathbf 1}^2=\frac{\varsigma_{\rm br}\varsigma_{\rm W}\,\ell_{\mathbf 1}y_\g}{384\pi^4},\qquad i_2=\frac{\varsigma_{\rm br}\varsigma_{\rm W}}{\pi^4}\Big(\frac1{10240}-\frac{x_\g}{3072}\Big)\mathrm u_2
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Central leg: every bare graph $=0$; \eqref{eq:five-o2}, $F_{133}=\frac12d\mathrm u_2-F_{223}$; one-loop contacts with $j$: $0$ (Lemma~\ref{lem:five-contacts}):
+\begin{gather*}
+o_2=-\frac{\varsigma_{\rm W}}{64\pi^4}\Big[\Big(\frac{x_\g}{48}-\frac1{160}\Big)d\mathrm u_2+\frac{y_\g}{48}G_{kk}\Big];\qquad \text{two-central row}=0:\ \gamma_{\mathbf 1}=\ell_{\mathbf 1}\chi_{\mathbf 1};\\
+G_{kk}:\ \frac{\chi_{\mathbf 1}^2}{8\ell_{\mathbf 1}}-\frac{\varsigma_{\rm br}\varsigma_{\rm W}y_\g}{3072\pi^4}=0;\qquad \text{rest}=d\,i_2 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{tree bracket through the central field cancels the $G_{kk}$ part of the colour factor $\mathsf W_{223}$.}
+
+\begin{corollary}[$\fso_5\oplus\C$; \status{P+C}]\label{cor:five-so5}
+$\fso_5$, Killing form, $F_{223}=-d\mathrm u_2-\frac1{18}G_{kk}$:
+\begin{equation}\label{eq:five-so5}
+\rbox{\begin{gathered}
+\chi_{\mathbf 1}^2=-\frac{\varsigma_{\rm br}\varsigma_{\rm W}\ell_{\mathbf 1}}{6912\pi^4},\qquad \gamma_{\mathbf 1}=\ell_{\mathbf 1}\chi_{\mathbf 1},\qquad i_2=\frac{13\,\varsigma_{\rm br}\varsigma_{\rm W}}{30720\pi^4}\mathrm u_2;\\
+\ell_{\mathbf 1}=1,\ \varsigma_{\rm br}\varsigma_{\rm W}=1:\ \chi_{\mathbf 1}=\gamma_{\mathbf 1}=\pm\frac{\mathrm i}{48\sqrt3\,\pi^2}
+\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\eqref{eq:five-central} at $(x_\g,y_\g)=(-1,-\frac1{18})$: $\frac{1}{10240}+\frac1{3072}=\frac{13}{30720}$, $48^2\cdot3=6912$.
+\end{proof}
+\origin{Theorem~\ref{thm:five-central} at the colour factor of $\fso_5$.}
+\replay{integral arithmetic on $E_{ij}-E_{ji}$, $\kappa_\g=-6\,\mathrm{id}$: \Repo{notes/5d-cs-all-orders/checks/central_extension_exact.py}.}
+
+\begin{calculation}[Exceptional algebras; \status{P+C}]\label{calc:five-centraltab}
+Theorem~\ref{thm:five-central}, $\gamma_{\mathbf 1}=\ell_{\mathbf 1}\chi_{\mathbf 1}$; classical algebras: Theorem~\ref{thm:five-simple}; Vogel parameters:
+\begin{equation}\label{eq:five-centraltab}
+y_\g=\frac{3\mathfrak v_1\mathfrak v_2\mathfrak v_3}{16\mathfrak t^3},\quad x_\g=-3-4(\dim\g-1)y_\g;\qquad
+\begin{array}{lccc}
+\g&(x_\g,y_\g)&\frac{\chi_{\mathbf 1}^2\pi^4}{\varsigma_{\rm br}\varsigma_{\rm W}\ell_{\mathbf 1}}&\frac{\pi^4i_2}{\varsigma_{\rm br}\varsigma_{\rm W}\mathrm u_2}\\\hline
+G_2&(-\frac7{24},-\frac5{96})&-\frac5{36864}&\frac{71}{368640}\\[3pt]
+F_4&(\frac4{27},-\frac5{324})&-\frac5{124416}&\frac{41}{829440}\\[3pt]
+E_6&(\frac5{24},-\frac1{96})&-\frac1{36864}&\frac{11}{368640}\\[3pt]
+E_7&(\frac7{27},-\frac1{162})&-\frac1{62208}&\frac{11}{829440}\\[3pt]
+E_8&(\frac{22}{75},-\frac1{300})&-\frac1{115200}&\frac1{460800}
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{colour factor $\mathsf W_{223}$ in Vogel's parameters.}
+\replay{certificates C16, C18, C20 of \Repo{notes/flagship/flagship.tex}.}
+
+\begin{calculation}[Reality of the central coupling; \status{D}]\label{calc:five-reality}
+Every entry of \eqref{eq:five-centraltab} and \eqref{eq:five-xy} has $y_\g<0$:
+\begin{equation}\label{eq:five-reality}
+\chi_{\mathbf 1}\in\R\iff\varsigma_{\rm br}\varsigma_{\rm W}\ell_{\mathbf 1}y_\g>0\iff\varsigma_{\rm br}\varsigma_{\rm W}\ell_{\mathbf 1}<0;\qquad \varsigma_{\rm br}\varsigma_{\rm W}=1,\ \ell_{\mathbf 1}>0:\ \chi_{\mathbf 1},\gamma_{\mathbf 1}\in\mathrm i\R
+\end{equation}
+\end{calculation}
+\origin{sign of $y_\g$ in the colour factor $\mathsf W_{223}$; two-loop statement.}

@@ -1,0 +1,20 @@
+# label	name	formula	scope	origin	status
+prop:lines-one	one exchange	\eqref{eq:lines-one}: $[\hbar]\mathscr R=\mathsf C/z$	two lines, $0<\theta<\pi$	$\Ttop$, $\Uhol$	P+C
+calc:phy-wilson	two Wilson lines at $\hbar^2$	\eqref{eq:phy-wilson}: weights $\pi-\theta$, $\theta$ over $2\pi z^2$	two lines, $0<\theta<\pi$	$\Ttop$	P+C
+prop:lines-abelian	abelian crossing	\eqref{eq:lines-abelian}: $\mathscr R=\exp(\hbar\mathsf C/z)$	abelian $\g$, all orders	$\Ttop$	P+C
+calc:lines-p0	aligned chamber	\eqref{eq:lines-p0}: closed form of $p_0(\theta)$	three exchanges, $0<\theta<\pi$	$\Ttop$, density $w$	P+C
+prop:lines-six	six cubic chambers	\eqref{eq:lines-ex}: $\sum_{abc}\frac16\Pch_{abc}\mathsf C^{(abc)}$	$\fsl_N$ on $\C^N$, exchanges	$\Ttop$	P+C
+calc:lines-bulk	ordered H-graph	\eqref{eq:lines-H}, \eqref{eq:lines-bulk}: H-graph chambers	bulk pair, $0<\theta<\pi$	$\Uhol$, $\Ttop$	P+C
+thm:lines-bare	ordinary cubic crossing	\eqref{eq:lines-bare}, \eqref{eq:lines-trace}	$\fsl_N$ on $\C^N$, order $\hbar^3$	$\Ttop$, $\Uhol$, $E_{\rm w}$	P+C
+cor:lines-ybe	Yang--Baxter defect	\eqref{eq:lines-ybe}: $\Delta_{\rm q}[\mathbb P_{12},\mathbb P_{23}]$	ordinary lines, order $\hbar^4$	remainder $\Delta_{\rm q}$	P+C
+calc:lines-ward	Ward variation	$c_{\rm W}=\frac{N^2}{72}+\frac{N^2}{24\pi^2}+\frac1{12}$	$\fsl_N$, span prescription	$\Uhol$	P+C
+thm:lines-quantum	defining quantum line	\eqref{eq:lines-quantum}, \eqref{eq:lines-qcubic}	$\fsl_N$ defining, mod $\hbar^5$	$\Uhol$, Ward chain	P+C
+prop:lines-fusion	determinant fusion	\eqref{eq:lines-fusion}: Yang form in $u=z-a_\theta\hbar$	assumptions (i)--(iv)	determinant vertex	D
+prop:lines-parallel	nearly parallel lines	\eqref{eq:lines-parallel}: $\mathscr R_{\rm ex}(z,0^+)=e^{x\mathsf C}$	exchanges, $\theta\to0,\pi$	$\Ttop$	P+C
+prop:lines-three	three-line cancellation	\eqref{eq:lines-three}: residues of $F_3$	three lines, order $\hbar^2$	$\Ttop$ of $\mathsf P'_i$	P+C
+lem:lines-moments	exchange correlation law	\eqref{eq:lines-moments}	density $w$ on $(0,1)$	$\Ttop$	P+C
+calc:lines-signed	signed H-graph moment	\eqref{eq:lines-signed}: $I^{\rm s}_{\rm H}$ as $(q,t)$ integral	$0<\theta<\pi$	$\Ttop$, $\Uhol$	P+C
+calc:lines-wardint	Ward chain scalars	\eqref{eq:lines-wardint}: sum $\frac1{12}$	three-vertex chain	$\Uhol$	P+C
+prop:lines-universal	universal Ward term	\eqref{eq:lines-universal}	$\g$ simple, any $\rho$	$\Uhol$, colour words	P+C
+calc:lines-det	determinant product	\eqref{eq:lines-det}: product over $u+j\hbar$	assumptions (i)--(iv)	determinant vertex	D
+calc:lines-residues	three-line residues	\eqref{eq:lines-residues}: $\Pch_i$ as $\lambda$ integral	three lines, generic heights	$\Ttop$	P+C

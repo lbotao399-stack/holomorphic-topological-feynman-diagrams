@@ -1,0 +1,32 @@
+# regex	symbol	label	meaning
+\\mathbb X(?![A-Za-z])	\mathbb X_{ij}	def:branes-polarized	polarized matrix $v_i\bar v_j$
+\\mathfrak m_\{|\\mathfrak m\^|\\det\\mathfrak m	\mathfrak m_{ad}	def:branes-polarized	polarized empty meson $\mathrm M^{ad}_\varnothing$
+\\Delta_\{\\mathbb X\}|\\Delta_\{\\mathfrak m\}	\Delta_{\mathbb X}, \Delta_{\mathfrak m}	def:branes-polarized	two parts of the endpoint-complex differential
+\\mathrm D_\{a|\\mathrm D_\{11|\\mathrm D\^\\dagger	\mathrm D_{ad}	def:branes-polarized	relative operator
+\\mathcal Q_\{N|\\mathcal Q_\{0|\\mathcal Q_\{1	\mathcal Q_{N,k}(q)	def:branes-polarized	polarized endpoint complex
+\\mathcal Q\^\{\\min\}	\mathcal Q^{\min}	thm:branes-general	minimal free $\Q[\mathbb X]$-model
+\\mathbb S_(?:\\mu|\{)	\mathbb S_\mu	def:branes-ideals	Schur functor
+\\mathrm\{Sp\}_	\mathrm{Sp}_\mu	def:branes-ideals	Specht module
+\\operatorname\{ct\}	\operatorname{ct}(\mu)	def:branes-ideals	content sum
+I_\{(?:r|\(N)	I_{r\times s}	def:branes-ideals	rectangular ideal
+\\mathcal W\^\{\(N	\mathcal W^{(N+s)\times s}_\bullet	ax:branes-rw	Akin--Weyman linear complex
+\\mathcal F_\\bullet|\\mathcal F_\{\\le|\\mathcal F/\\mathcal F	\mathcal F_\bullet, \mathcal F_{\le k}	ax:branes-rw	Lascoux resolution, truncation at strand $k$
+(?<![A-Za-z\\])P\(a,b;	P(a,b;l)	ax:branes-rw	partitions of $l$ in an $a\times b$ box
+\\operatorname\{Ind\}	\operatorname{Ind}_r	prop:branes-endpoints	induced $\fgl(k|k)$-module
+\\wp\(	\wp(t)	prop:branes-width	width polynomial
+\\mathbf o_\{|\\mathbf o\^\\partial	\mathbf o_{ij}, \mathbf o^\partial_{ij}	lem:branes-odd	odd operators
+\\mathbf t_[s0](?![A-Za-z])	\mathbf t_s	thm:branes-general	diagonal scalar of strand $s$
+\\gbinom	\gbinom{a}{b}	prop:branes-negative	Gaussian binomial
+\\mathbf Q_\{\\rm ph|\\mathbf Q_\{\{\\rm ph	\mathbf Q_{\rm ph}	lem:branes-ghost	part of $\mathbf Q$ free of $c_\circ$
+c_\\circ	c_\circ	lem:branes-ghost	constant ghost coefficient
+\\mathfrak G\^	\mathfrak G^A	lem:branes-ghost	fan spoke on $c_\circ$
+\\ad\^\{\\rm aux\}	\ad^{\rm aux}_A	thm:branes-qmap	auxiliary adjoint action
+\\mathcal J_A	\mathcal J_A	thm:branes-qmap	contact operator
+D_\\hbar	D_\hbar	thm:branes-qmap	quantum brane differential
+\\ell_\{\\max\}	\ell_{\max}	prop:branes-charge	maximal letter number
+\\widehat\{\\mathcal O\}\^\\sharp	\widehat{\mathcal O}^\sharp_1	def:branes-substitution	centred trace representative
+\\partial_h	\partial_h, \partial^x_h, \partial^y_h	def:branes-substitution	formal derivation in $h$
+\\mathsf\{U\}_	\mathsf{U}_i(a)	def:branes-substitution	commutator of the two other matrices
+\\operatorname\{sub\}	\operatorname{sub}	def:branes-substitution	coherent substitution
+\\mathsf J_\{	\mathsf J_{Y,A}	lem:branes-convert	Jucys--Murphy conversion factor
+\\mathbf C_(?:j|[0-9]|\{j|\{\\rm cor)	\mathbf C_j, \mathbf C_{\rm cor}	thm:branes-seed	columns, correction

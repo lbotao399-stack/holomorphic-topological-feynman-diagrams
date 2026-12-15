@@ -1,0 +1,809 @@
+\section{Quantization}\label{sec:quantization}
+\storyline{Which quantum supercharges and anomalies do the kernels compute, at which loop order and normalization?}{\eqref{eq:phy-Qall}, \eqref{eq:phy-anom}, \eqref{eq:omega2}, \eqref{eq:omega2T1}, \eqref{eq:phy-bdrypoly}}
+
+\subsection{Quantum supercharge}\label{sec:phy-Q}
+
+\begin{axiom}[Quadratic identities at $T=0$; imported \cite{Wang}; \status{S}]\label{ax:phy-linf}
+Brackets \eqref{eq:Q} with a heat edge on one edge and $\int_\varepsilon^L\mathsf P_e$ on the others, $\varepsilon\downarrow0$; $T=0$; $\upsilon\in\mathrm{Sh}(i,k-i)$:
+\begin{equation}\label{eq:phy-linf}
+\sum_{i+j=k+1}\ \sum_{\upsilon\in\mathrm{Sh}(i,k-i)}\pm\big\{\{\mathscr U_{\upsilon(1)},\dots,\mathscr U_{\upsilon(i)}\},\mathscr U_{\upsilon(i+1)},\dots,\mathscr U_{\upsilon(k)}\big\}=0 .
+\end{equation}
+\end{axiom}
+\origin{\cite{Wang} Thm.~7; \cite{Operatope} §3.2; \cite{GKW} §§4.3, 4.5; $\pm$: Koszul signs of the shuffles.}
+
+\begin{proposition}[Nilpotency; \cite{LLC}]\label{prop:nilp}
+\eqref{eq:phy-linf} and the QME of \eqref{eq:Q} imply
+\begin{equation}\label{eq:nilp}
+\rbox{\mathbf Q^2=0:\qquad \sum_{a+b=n}Q_aQ_b=0\quad(n\ge0)}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\eqref{eq:phy-linf} on $(\mathcal I^{K},\mathcal O)$, $K=k_a+k_b$, outer loop order $a$, inner $b$; shuffle counts; $O_b=0$:
+\begin{gather*}
+\frac1{K!}\binom K{k_b}=\frac1{k_a!\,k_b!},\qquad \frac1{K!}\binom K{k_b+1}=\frac1{(k_a-1)!\,(k_b+1)!},\\
+0=\sum_{a+b=n}\Big(Q_aQ_b\mathcal O+\frac{\{\mathcal I^{k_a-1},O_b,\mathcal O\}^{(a)}}{(k_a-1)!}\Big)=\sum_{a+b=n}Q_aQ_b\mathcal O .\qedhere
+\end{gather*}
+\end{proof}
+\origin{\cite{LLC} Lemma b-00452, eqs.~(2-46), (2-48), Thm.~b-00465.}
+
+\Needspace{13\baselineskip}
+\begin{definition}[Composite graph, saturated face, composition]\label{def:phy-composite}
+$\Gamma$ connected, rooted, vertices and edges ordered; $h(S)$: cycle rank of $S\subset I$; $V_S$: vertices of $S$, $v_S=\max V_S$:
+\begin{equation}\label{eq:phy-composite}
+\begin{gathered}
+N=Dn+2,\qquad |V|=(D-1)n+3,\qquad D\,h(S)\le|S|-1\ \ (\varnothing\ne S\subsetneq I),\\
+\mathscr S(\Gamma)=\big\{S\subsetneq I:\ S\ne\varnothing\ \text{connected, vertex-induced},\ |S|=D\,h(S)+1\big\},\\
+\Gamma_S=(V_S,S),\qquad \Gamma/S=\big((V\setminus V_S)\cup\{v_S\},\,I\setminus S\big),\\
+\mathsf s^I_S=\operatorname{sgn}(S,I\setminus S),\qquad \mathsf s^V_S=\operatorname{sgn}\big(V_S\setminus v_S,\,(V\setminus V_S\cup v_S)\setminus v_*\big),\\
+\lambda^S_v=\lambda_v-\sum_{f\notin S}B_{fv}\,y^{\Gamma/S}_f\ \ (v\in V_S\setminus v_S),\qquad \lambda^{\Gamma/S}_{v_S}=\sum_{v\in V_S}\lambda_v,\\
+\mathcal K_{\Gamma/S}[\mathcal K_S](\lambda;m)=\int_{\mathbb{RP}^{|I\setminus S|-1}_{>0}}\prod_{f\notin S,\,i}(y^i_f)^{m_{f,i}}\,\mathcal K_S(\lambda^S;m_S)\,\Omega_{\Gamma/S}.
+\end{gathered}
+\end{equation}
+$\Gamma_S$ rooted at $v_S$; $\mathsf s^I_S$, $\mathsf s^V_S$: edge and non-root vertex shuffle signs; $\mathsf s_X$ of \eqref{eq:Q} for $X=\Gamma_S,\Gamma/S$.
+\end{definition}
+
+\begin{lemma}[Over-saturated pieces vanish at $T=1$]\label{lem:phy-V}
+$T=1$, $D=H+1$, $\kappa=0$; $\Gamma'$ connected, edges $I'$, $n$ loops, all $\lambda$; $\varnothing\ne S'\subset I'$, $h'=h(S')$:
+\begin{equation}\label{eq:phy-V}
+\rbox{D\,h(S')\ge|S'|\ \Longrightarrow\ \Omega_{\Gamma'}=U^{-H}\rho_n\wedge\prod_{i,r}\psi^i_r\equiv0\quad\text{on }\R^{I'}_{>0}}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\deg_{S'}$: number of factors $dt_e$, $e\in S'$; $\mathrm{vol}_{S'}=\bigwedge_{e\in S'}dt_e$; $\rho_n=\pm U^{-1/2}\Pf(\mathcal A)$, \eqref{eq:cycles}: $\mathcal A_{rs}=-\frac12\sum_{e,f}C_{re}C_{sf}(C^{\mathsf T}M^{-1}C)_{ef}\,dt_e\wedge dt_f$.
+\step{1}{Adapted basis} Spanning tree taking $S'$-edges first; rows $r\le h'$ of $C'=\mathsf gC$: cycles in $S'$; $\mathsf g\in GL_n(\Z)$:
+\begin{gather*}
+C'_{re}=0\ \ (r\le h',\ e\notin S'),\qquad U'=(\det\mathsf g)^2U,\qquad \Pf(\mathsf g\mathcal A\mathsf g^{\mathsf T})=\det\mathsf g\,\Pf(\mathcal A),\\
+\Omega'_{\Gamma'}=\operatorname{sgn}(\det\mathsf g)\,(\det\mathsf g)^{-H}\,\Omega_{\Gamma'} .
+\end{gather*}
+\step{2}{Degree on $S'$} $\psi'^i_r=\sum_{e\in S'}C'_{re}y^i_e\,dt_e$ $(r\le h')$; $\deg_{S'}\mathcal A'_{rs}\ge[r\le h']+[s\le h']$:
+\begin{gather*}
+\mathscr Z=\Pf(\mathcal A')\wedge\prod_{i=1}^H\prod_{r\le h'}\psi'^i_r,\qquad \deg_{S'}\mathscr Z\ge h'+Hh'=Dh'\ge|S'|,\\
+\mathscr Z=\mathrm{vol}_{S'}\wedge\mathscr Y,\qquad \mathscr Y\in\Lambda\langle dt_{I'\setminus S'}\rangle .
+\end{gather*}
+\step{3}{Basic form} $\iota_E\mathcal A'=0$, $\iota_E\psi'^i_r=\sum_eC'_{re}t_ey^i_e=0$ (KVL); $t_e>0$:
+\begin{equation*}
+0=\big[\iota_E\mathscr Z\big]_{\deg_{S'}=|S'|-1}=\sum_{e\in S'}\pm\,t_e\,\mathrm{vol}_{S'\setminus e}\wedge\mathscr Y\ \Longrightarrow\ \mathscr Y=0\ \Longrightarrow\ \Omega'_{\Gamma'}=\pm\,U'^{-H-\frac12}\,\mathscr Z\wedge\prod_{i,\,r>h'}\psi'^i_r=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero=\rho_n$ and current factor $\Jl$: $S'$-degree $Dh'$ against $|S'|$ slots; record \Repo{subject/foundations/bv/V_T1.md}.}
+\replay{each step, $1826/1826$ cases, $H\le3$; controls at $Dh'=|S'|-1$ nonzero: \Repo{subject/foundations/bv/check_V.py}, \Repo{subject/foundations/bv/check_V.log}.}
+
+\begin{corollary}[Support is a sparsity matroid]\label{cor:phy-matroid}
+$D\ge2$; $(D-1)\Gamma$: each edge of $\Gamma$ taken $D-1$ times; $V_F$ as in \eqref{eq:local}; $(D,D+1)$-tight: $|F|\le D|V_F|-D-1$ for $\varnothing\ne F\subseteq(D-1)\Gamma$, $=$ at $F=(D-1)\Gamma$:
+\begin{equation}\label{eq:phy-matroid}
+\rbox{\begin{gathered}\Gamma\in\mathcal G_{H,T}(n)\iff(D-1)\Gamma\ \text{is }(D,D+1)\text{-tight};\\ N=Dn+1,\ \Gamma\notin\mathcal G_{H,T}(n)\ \Rightarrow\ \Omega_\Gamma\equiv0\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\step{1}{Tightness} $F$ on the edges $I_F$ of $\Gamma$: $|F|\le(D-1)|I_F|$, $V_F=V_{I_F}$; components of $F$ have disjoint vertex sets; all copies of a connected induced $S$:
+\begin{gather*}
+(D-1)|I_S|\le D|V_S|-D-1\iff D\,h(S)\le|I_S|-1\quad\eqref{eq:local},\\
+(D-1)N=D|V|-D-1\iff N=Dn+1\quad\eqref{eq:count};\qquad \text{both}\iff\eqref{eq:admissible}.
+\end{gather*}
+\step{2}{Support} $\Gamma\notin\mathcal G_{H,T}(n)$, $N=Dn+1$: a connected induced $S$ with $D\,h(S)\ge|I_S|$; $T\ge2$: \eqref{eq:square}; $T=1$: Lemma~\ref{lem:phy-V}, $S'=I_S$; $T=0$, $D=H$: Steps 1--3 of Lemma~\ref{lem:phy-V}, $S'=I_S$, $\Pf(\mathcal A')\to1$:
+\begin{gather*}
+\mathscr Z=\textstyle\prod_{i,\,r\le h(S)}\psi'^i_r,\qquad \deg_{S'}\mathscr Z=H\,h(S)\ge|S'|\ \Rightarrow\ \mathscr Z=\mathrm{vol}_{S'}\wedge\mathscr Y,\\
+\iota_E\mathscr Z=0,\ \ t_e>0\ \Rightarrow\ \mathscr Y=0\ \Rightarrow\ \Omega_\Gamma=0 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero$ ($T\ge1$) and current factor $\Jl$: $S$-degree $D\,h(S)$ against $|I_S|$ slots; $0\le D+1<2D$: matroid, pebble game \cite{LeeStreinu}; $D=2$: Laman graphs \cite{OEISLaman}, row $D=2$ of \eqref{eq:census}.}
+\replay{pebble game $=$ \eqref{eq:admissible} on all $17{,}236$ graphs of \eqref{eq:census}, $=$ brute force on $3{,}600$ random multigraphs: \Repo{subject/foundations/checks/pebble.py}.}
+
+\begin{theorem}[Internal sources]\label{thm:phy-A8int}
+$T=1$, $D=H+1$, $H\ge1$; $\Gamma$ connected, $n$ loops; $S\subset I$, $h(S)<n$; $S_j$: components of $S$:
+\begin{equation}\label{eq:phy-A8int}
+\begin{gathered}
+S\text{-internal vector of }\C^V:\ \text{support in }V(S),\ \text{sum }0\text{ over each }V(S_j);\\ \text{two of }(\kappa,\lambda^1,\dots,\lambda^H)\ S\text{-internal}\ \ (\kappa=0\ \text{included}):\\
+\rbox{D\,h(S)\ge|S|-1\ \Longrightarrow\ \Omega^\kappa_\Gamma\equiv0\quad\text{on }\R^I_{>0}}
+\end{gathered}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$h=h(S)$, $R=I\setminus S$; \eqref{eq:factors}: $\Omega^\kappa_\Gamma=e^{-P_\kappa}U^{-H-\frac12}\mathscr W$, $\mathscr W=\mathsf G^1\wedge\prod_{i,r}\psi^i_r$; $\vec c_e=(C'_{re})_{r>h}$, $d_RM'=\sum_{e\in R}\vec c_e\vec c_e^{\,\mathsf T}dt_e$.
+\step{1}{Basis} Step 1 of Lemma~\ref{lem:phy-V}, $S'=S$: $C'=\mathsf gC$, $C'_{re}=0$ $(r\le h,\ e\in R)$; $\mathrm i\bar\psi'^1+\delta\psi'=\mathsf g(\mathrm i\bar\psi^1+\delta\psi)$:
+\begin{equation*}
+\mathsf G'=\det\mathsf g\,\mathsf G^1,\qquad U'=(\det\mathsf g)^2U,\qquad \textstyle\bigwedge_r\psi'^i_r=\det\mathsf g\bigwedge_r\psi^i_r,\qquad \mathscr W'=(\det\mathsf g)^{D}\,\mathscr W .
+\end{equation*}
+\step{2}{Wick} Lemma~\ref{lem:column}, Step 1, $\xi$ Gaussian, $\mathbb E\,\xi\xi^{\mathsf T}=M'^{-1}$, $c^2=-\frac12$, $\mathbb E[c^2(dM'\xi)_r\wedge(dM'\xi)_s]=\mathcal A'_{rs}$, $\vec\xi=(\xi_r)_{r>h}$:
+\begin{equation*}
+\mathscr W'=\mathbb E\big[\mathscr F\big],\qquad \mathscr F=\textstyle\bigwedge_r\big(\mathrm i\bar\psi'^1_r+c\,(dM'\xi)_r\big)\wedge\prod_{i,r}\psi'^i_r .
+\end{equation*}
+\step{3}{Rows in $S$} $r\le h$: $\bar\psi'^1_r,\ (dM'\xi)_r,\ \psi'^i_r\in\langle dt_e:e\in S\rangle$, $\deg_S\mathscr F\ge(H+1)h=Dh$.
+\step{4}{Rows off $S$} $[\,\cdot\,]_R$: the terms in $dt_R$; $(C'^{\mathsf T}\xi)_e=\vec c_e\cdot\vec\xi$ $(e\in R)$; $S$-internal sources: $(B/S)^{\mathsf T}y^i_R=0$, $(B/S)^{\mathsf T}\bar w_R=0$; $r>h$:
+\begin{gather*}
+\lambda^i\ S\text{-internal}:\ y^i_R=C'^{\mathsf T}_{>h,R}\,\vec a^{\,i},\quad \big[\psi'^i_r\big]_R=(d_RM'\,\vec a^{\,i})_r;\\
+\kappa\ S\text{-internal}:\ \bar w_R=C'^{\mathsf T}_{>h,R}\,\vec a^{\,0},\quad \big[\mathrm i\bar\psi'^1_r+c\,(dM'\xi)_r\big]_R=\big(d_RM'(\mathrm i\,\vec a^{\,0}+c\,\vec\xi)\big)_r .
+\end{gather*}
+\step{5}{Reciprocity} Two internal families with coordinates $\vec a,\vec b$ (Step 4); $\vec b^{\,\mathsf T}d_RM'\,\vec a=\vec a^{\,\mathsf T}d_RM'\,\vec b$: one linear relation among the $2(n-h)\ge2$ one-forms:
+\begin{equation*}
+\textstyle\bigwedge_{r>h}(d_RM'\vec a)_r\wedge\bigwedge_{r>h}(d_RM'\vec b)_r=0\ \Rightarrow\ [\mathscr F]_{\deg_S=Dh}=0\ \Rightarrow\ \deg_S\mathscr W'\ge Dh+1\ge|S| .
+\end{equation*}
+\step{6}{Basic} Step 3 of Lemma~\ref{lem:phy-V}, $\mathscr Z\to\mathscr W'$: $\iota_E\mathcal A'=\iota_E\bar\psi'^1_r=\iota_E\psi'^i_r=0$, $\mathscr W'=\mathrm{vol}_S\wedge\mathscr Y$, $t_e>0$ $\Rightarrow$ $\mathscr Y=0$ $\Rightarrow$ $\Omega^\kappa_\Gamma=0$. \qedhere
+\end{proof}
+\origin{Pfaffian factor $\Ttop$ and current factor $\Jl$: off $S$ both internal families are images of the one symmetric form $d_RM'$; $S=\{e_0\}$, $\kappa=0$: Theorem~\ref{thm:dipole}.}
+\replay{$833/833$ cases ($\kappa=0$; $\kappa$ $S$-internal; $\lambda^1,\lambda^2$ internal, $\kappa$ generic), controls: \Repo{subject/foundations/dipole/check_A8.py}, \Repo{subject/foundations/dipole/check_A8.log}, \Repo{subject/foundations/dipole/A8.md}.}
+
+\begin{corollary}[Dipoles in tight subgraphs]\label{cor:A8int}
+$T=1$, $\Gamma$ bridgeless, $S\subsetneq I$, $p,q\in V_S$; $\mathbf e_v\in\C^V$: unit vector at $v$:
+\begin{gather*}
+\text{(a)}\ \ D=2,\ \kappa=0,\ |S|=2|V_S|-3,\ \lambda^1=\mathbf e_p-\mathbf e_q\ \Longrightarrow\ \Omega_\Gamma\equiv0;\\
+\text{(b)}\ \ H\ge1,\ \kappa=0,\ S\ \text{connected},\ |S|=D\,h(S)+1,\ \lambda^1=\mathbf e_p-\mathbf e_q,\ \lambda^{i\ge2}\ \text{arbitrary}\ \Longrightarrow\ \Omega_\Gamma\equiv0;\\
+\text{(c)}\ \ S=\{e_0\}:\ \text{Theorem~\ref{thm:dipole}};\qquad \kappa,\ \lambda^1\in\C\,(\mathbf e_{e_0(0)}-\mathbf e_{e_0(1)})\ \Longrightarrow\ \Omega^\kappa_\Gamma\equiv0 .
+\end{gather*}
+\end{corollary}
+\begin{proof}
+$k$ components $S_j$ of $S$:
+\begin{gather*}
+k\ge2:\ \textstyle\sum_j\big(|S_j|-2|V_{S_j}|+3\big)=3(k-1)\ \Rightarrow\ \exists j:\ 2h(S_j)\ge|S_j|\ \Rightarrow\ \text{Lemma~\ref{lem:phy-V}};\\
+k=1:\ h(S)=|V_S|-2,\ \ D\,h(S)=|S|-1;\qquad h(S)=n\ \Rightarrow\ I\setminus S\ \text{bridges of }\Gamma/S,\ \text{hence of }\Gamma;\\
+\mathbf e_p-\mathbf e_q,\ \kappa=0\ \ S\text{-internal};\qquad \text{(c)}:\ h(S)=0<n\ \Rightarrow\ \eqref{eq:phy-A8int} .\qedhere
+\end{gather*}
+\end{proof}
+\origin{current factor $\Jl$ of a dipole source inside a tight subgraph (Theorem~\ref{thm:phy-A8int}); over-saturated components: Pfaffian factor $\Tzero$ (Lemma~\ref{lem:phy-V}).}
+\replay{Corollary A of \Repo{subject/foundations/dipole/A8.md}; \Repo{subject/foundations/dipole/check_A8.py}.}
+
+\begin{theorem}[Series class]\label{thm:phy-A8ser}
+$T=1$, $\kappa=0$, $H\ge1$, $n$ even; $I_\sigma\subset I$ non-bridges, $C_{\cdot e}=\sigma_eC_{\cdot e_1}$, $\sigma_e=\pm1$ $(e\in I_\sigma)$; $j\in\R^I$, $\operatorname{supp}j\subset I_\sigma$:
+\begin{equation}\label{eq:phy-A8ser}
+\rbox{\lambda^1=B^{\mathsf T}j\ \Longrightarrow\ \Omega_\Gamma\equiv0\quad\text{on }\R^I_{>0}\qquad(\lambda^2,\dots,\lambda^H\ \text{arbitrary})}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Basis} Spanning tree $\supset I_\sigma\setminus e_1$, $\not\ni e_1$; the other cotree cycles avoid $I_\sigma$; $c_0$: cycle of $e_1$: $C_{re}=\delta_{rc_0}\sigma_e$ $(e\in I_\sigma)$.
+\step{2}{Network} \eqref{eq:network}: $y^1=j+C^{\mathsf T}\ell$, $Cty^1=0$; $r\ne c_0$: $C_{re}j_e=0$:
+\begin{equation*}
+Ct\,j=\mathsf j_\sigma\,\mathbf e_{c_0},\qquad \mathsf j_\sigma=\textstyle\sum_{e\in I_\sigma}\sigma_et_ej_e,\qquad \ell=-\mathsf j_\sigma M^{-1}\mathbf e_{c_0},\qquad \psi^1_r=(dM\,\ell)_r=-\mathsf j_\sigma\,(dM\,M^{-1}\mathbf e_{c_0})_r .
+\end{equation*}
+\step{3}{Column} \eqref{eq:column}, as in the proof of Theorem~\ref{thm:dipole}:
+\begin{equation*}
+\Omega_\Gamma=\pm U^{-H-\frac12}(-\mathsf j_\sigma)^{n-1}\Pf(\mathcal A)\wedge\textstyle\bigwedge_{r\ne c_0}(dM\,M^{-1}\mathbf e_{c_0})_r\wedge\psi^1_{c_0}\wedge\prod_{i\ge2,r}\psi^i_r=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero$ against the current factor $\Jl$ of a source carried by a series class; $I_\sigma=\{e_0\}$: Theorem~\ref{thm:dipole}.}
+\replay{$239/239$ $(I_\sigma,j)$ cases on $37$ graphs, control: \Repo{subject/foundations/dipole/check_A8.py}.}
+
+\begin{corollary}[Series paths]\label{cor:phy-A8path}
+$T=1$, $\kappa=0$, $H\ge1$, $n$ even; path $u_0e_1u_1\cdots e_su_s$, $u_0\ne u_s$, $\deg u_k=2$ $(0<k<s)$, $e_k$ non-bridges:
+\begin{equation}\label{eq:phy-A8path}
+\rbox{\operatorname{supp}\lambda^1\subset\{u_0,\dots,u_s\}\ \Longrightarrow\ \Omega_\Gamma\equiv0}
+\end{equation}
+\end{corollary}
+\begin{proof}
+A cycle through $e_k$ passes $u_1,\dots,u_{s-1}$: $C_{\cdot e_k}=\pm C_{\cdot e_1}$; $\sum_v\lambda^1_v=0$, the path is a tree: $\lambda^1=B^{\mathsf T}j$, $\operatorname{supp}j\subset\{e_1,\dots,e_s\}$; \eqref{eq:phy-A8ser}. \qedhere
+\end{proof}
+\origin{current factor $\Jl$ of a source on a chain of bivalent vertices.}
+
+\begin{calculation}[Zero sets on the atlas at $T=1$; \status{C}]\label{calc:phy-A8atlas}
+$\kappa=0$; atlas graphs at $(1,1)$, $n=2,4$; $(2,1)$, $(3,1)$, $n=2$; $\operatorname{supp}\lambda^1=V_\lambda$, $|V_\lambda|\ge2$, $\lambda^1$ generic on $V_\lambda$, $\lambda^2,\dots,\lambda^H$ generic:
+\begin{equation}\label{eq:phy-A8atlas}
+\begin{gathered}
+V_\lambda\ \text{rigid}:\ V_\lambda\subset V(S),\ S\subsetneq I\ \text{connected},\ |S|=D\,h(S)+1;\\ V_\lambda\ \text{series}:\ V_\lambda\subset V(K),\ K\subset I_\sigma\ \text{connected};\\
+\rbox{1{,}607\ \text{supports}:\ \ \Omega_\Gamma\equiv0\iff V_\lambda\ \text{rigid or series};\qquad D\ge3:\ 14\ \text{series pairs not rigid}}
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{$\Leftarrow$: \eqref{eq:phy-A8int}, \eqref{eq:phy-A8ser}; $\Rightarrow$: exact nonzero values over $\Q$; the $14$ pairs lie on D3n2-2, D4n2-1, D4n2-2.}
+\replay{$315/315$ dipoles against the engine density; all supports: \Repo{subject/foundations/dipole/check_A8.log}, \Repo{subject/foundations/dipole/check_A8_replay.log}.}
+
+\begin{theorem}[Graph-level quadratic identity]\label{thm:phy-bv}
+$T\in\{0,1\}$, $H\ge0$, $\kappa=0$, $\Gamma$ as in \eqref{eq:phy-composite}, all $\lambda$, $m$:
+\begin{equation}\label{eq:phy-bv}
+\rbox{\sum_{S\in\mathscr S(\Gamma)}(\mathsf s^I_S)^{D+1}(\mathsf s^V_S)^{D}(\mathsf s_{\Gamma_S}\mathsf s_{\Gamma/S})^D\,(-1)^{\binom H2h(S)(n-h(S))}\;\mathcal K_{\Gamma/S}[\mathcal K_S]=0}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Closed form} \eqref{eq:loop}, \eqref{eq:horizontal}; $\rho_n$: Euler form of $\operatorname{im}(t^{1/2}C^{\mathsf T})$ with its projection connection; $h=h(S)$:
+\begin{gather*}
+d\rho_n=0,\qquad dy^i_e=\sum_rC_{re}\,d\ell^i_r,\qquad \Omega_\Gamma=\epsilon(n,H)\,\rho_n^{\,T}\wedge\bigwedge_rd^H\ell_r\quad\Longrightarrow\quad
+d\big(e^{-\sum_ey_e\cdot z_e}\,\Omega_\Gamma\big)=0 .
+\end{gather*}
+\step{2}{Stokes} Permutohedral compactification $\overline{\mathbb{RP}}_\Gamma$, facets $\partial_S\cong\overline{\mathbb{RP}}_S\times\overline{\mathbb{RP}}_{I\setminus S}$; \eqref{eq:phy-composite}, \eqref{eq:sector}: $\Omega_\Gamma$ smooth up to the boundary:
+\begin{equation*}
+0=\int_{\overline{\mathbb{RP}}_\Gamma}d\big(e^{-y\cdot z}\Omega_\Gamma\big)=\sum_{\varnothing\ne S\subsetneq I}\mathsf s^I_S(-1)^{|S|+1}\int_{\partial_S}e^{-y\cdot z}\,\Omega_\Gamma,\qquad t_e=\beta s_e\ \ (e\in S),\ \ \beta\downarrow0 .
+\end{equation*}
+\step{3}{Face restriction} Lemma~\ref{lem:elimination}; lattice basis: cycles of $S$, lifts of cycles of $\Gamma/S$; $\operatorname{sgn}\det\binom{B^{\mathsf T}}{C}$ by \eqref{eq:signs}:
+\begin{gather*}
+y_f\to y^{\Gamma/S}_f,\qquad y_e\to y^S_e(\lambda^S),\qquad U_\Gamma=\beta^{h}\big(U_SU_{\Gamma/S}+O(\beta)\big),\qquad \rho_n\to\rho_h\wedge\rho_{n-h}\ \ (T=1),\\
+\Omega_\Gamma|_{\partial_S}=\mathsf f_S\,\Omega_S(\lambda^S)\wedge\Omega_{\Gamma/S},\qquad \mathsf f_S=(-1)^{\binom H2h(n-h)}\big[\mathsf s^I_S\,\mathsf s^V_S\,(-1)^{h(|V_{\Gamma/S}|-1)}\,\mathsf s_{\Gamma_S}\mathsf s_{\Gamma/S}\big]^D;
+\end{gather*}
+$(-1)^{\binom H2h(n-h)}$: $\psi^i_r$ from the order $(i,r)$ to the blocks $(S,\Gamma/S)$.
+\step{4}{Vanishing faces} $c$ components of $S$; $S'$ over-saturated in a piece, $D\,h(S')=|S'|$; $\mathsf r$: a function:
+\begin{gather*}
+c\ge2:\ |S|-1>|S|-c;\qquad |S|>Dh+1:\ D(n-h)>|I\setminus S|-1;\\
+S\ \text{not induced}:\ y_{\rm tadpole}=0;\qquad T=1,\ h\ \text{odd}:\ \rho_h=0;\qquad T=1,\ S':\ \text{Lemma~\ref{lem:phy-V}};\\
+T=0,\ S':\ \textstyle\prod_{i,\,r\subset S'}\psi^i_r=\mathsf r\bigwedge_{e\in S'}dt_e,\ \ \iota_{E_{S'}}\psi^i_r=0\ \Rightarrow\ \mathsf r=0 .
+\end{gather*}
+\step{5}{Assembly} $|S|=Dh+1$, $|V_{\Gamma/S}|=(D-1)(n-h)+2$, $D(D-1)$ even; Fubini on $\partial_S$; $\mathcal K_S(\lambda^S)$ polynomial in $y^{\Gamma/S}$:
+\begin{equation*}
+\mathsf s^I_S(-1)^{|S|+1}\mathsf f_S=(\mathsf s^I_S)^{D+1}(\mathsf s^V_S)^D(\mathsf s_{\Gamma_S}\mathsf s_{\Gamma/S})^D(-1)^{\binom H2h(n-h)}\cdot(-1)^{D(D-1)h(n-h)}\ \Longrightarrow\ \eqref{eq:phy-bv}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero$: $d\rho_n=0$, $\rho_n\to\rho_h\wedge\rho_{n-h}$; Kirchhoff factor $\Uhol$: $U_\Gamma\to\beta^hU_SU_{\Gamma/S}$; current factor $\Jl$: closed $\bigwedge d^H\ell_r$, sources $\lambda^S$.}
+\replay{$474/474$ on six $(H,T)$, one face flipped: $0/435$; faces: $135$ saturated, $0$ mismatches: \Repo{subject/foundations/bv/check_quadratic.py}, \Repo{subject/foundations/bv/check_faces.py}.}
+
+\begin{calculation}[Exact checks of Theorem~\ref{thm:phy-bv}; \status{C}]\label{calc:bv}
+random labels, orientations, edge orders, rational $\lambda$, insertion words; $(H,T)\in\{(1,0),(2,0),(3,0),(0,1),(1,1),(2,1)\}$:
+\begin{equation}\label{eq:bv-checks}
+\footnotesize
+\begin{array}{lll}
+\text{identity}&\text{holds}&\text{negative control fails}\\\hline
+d\Omega_\Gamma=0,\ \iota_E\Omega_\Gamma=0,\ dy\wedge\Omega_\Gamma=0&67/67&6/6\ \ (\text{no }U^{-1/2})\\
+\mathsf f_S\ \text{(saturated faces)}&135/135&\\
+U_\Gamma=\beta^{h}\big(U_SU_{\Gamma/S}+O(\beta)\big)&606/606&\\
+\text{non-saturated faces}\to0&932/932&\\
+\text{disconnected / non-induced}\to0&228/228&\\
+\eqref{eq:phy-bv},\ \texttt{htk.kernel\_exact},\ n\le3&474/474&435/435\ \ (\text{one face flipped})\\
+\text{without }(-1)^{\binom H2h(S)(n-h(S))}&&22/22\\
+\text{without }(\mathsf s^I_S)^{D+1}&&174/174\\
+\text{without }(\mathsf s^V_S)^D&&193/193\\
+\text{without }(\mathsf s_{\Gamma_S}\mathsf s_{\Gamma/S})^D&&113/113\\
+\text{without }(-1)^{|S|+1}&&48/48
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{Pfaffian factor $\Tzero$, Kirchhoff factor $\Uhol$, current factor $\Jl$: the face restrictions of Theorem~\ref{thm:phy-bv}, Steps 1--5.}
+\replay{\Repo{subject/foundations/bv/check_closed.py}, \Repo{subject/foundations/bv/check_faces.py}, \Repo{subject/foundations/bv/check_quadratic.py} (logs alongside).}
+
+\begin{corollary}[Quadratic identities and nilpotency for $T\le1$]\label{cor:phy-bv}
+$T\in\{0,1\}$; (P1) contracted letter pairs of parity $D+1$; (P2) vertex weights of parity $D$; brackets and QME \eqref{eq:Q}:
+\begin{equation}\label{eq:phy-nilp}
+\rbox{\eqref{eq:phy-linf}\ \text{holds},\qquad \sum_{a+b=n}Q_aQ_b=0\qquad(n\ge0,\ H\ge0)}
+\end{equation}
+\end{corollary}
+\begin{proof}
+(P1), (P2): edge permutations act by $\operatorname{sgn}^{D+1}$, non-root vertex permutations by $\operatorname{sgn}^D$; $\binom n2-\binom h2-\binom{n-h}2=h(n-h)$:
+\begin{gather*}
+\eqref{eq:phy-bv}\iff\sum_{S\in\mathscr S(\Gamma)}(\mathsf s^I_S)^{D+1}(\mathsf s^V_S)^D\,\hat{\mathcal K}_{\Gamma/S}[\hat{\mathcal K}_S]=0,\\
+\mathcal W_\Gamma=(\mathsf s^I_S)^{D+1}(\mathsf s^V_S)^D\,\mathcal W_{\Gamma/S}\circ_{v_S}\mathcal W_{\Gamma_S},\qquad \frac1{N!}\binom N{|S|}=\frac1{|S|!\,(N-|S|)!},\\
+v_*\in V_S:\ \big\{\mathcal I^{k_a},\{\mathcal I^{k_b},\mathcal O\}\big\},\qquad v_*\notin V_S:\ \big\{\mathcal I^{k_a-1},\{\mathcal I^{k_b+1}\},\mathcal O\big\};
+\end{gather*}
+summed over composites: \eqref{eq:phy-linf}; Proposition~\ref{prop:nilp}.
+\end{proof}
+\origin{Wick factorization of $\mathcal W_\Gamma$, count $\binom N{|S|}$; $\mathcal F_\Gamma$ of \eqref{eq:weight} in place of $\hat{\mathcal K}_\Gamma$: sign $(-1)^{(\binom H2+1)h(n-h)}$, $=1$ for $H\equiv2,3\ (4)$ and for $T=1$ ($h$, $n-h$ even); record \Repo{subject/foundations/bv/BV.md}.}
+
+\begin{corollary}[Selection]\label{cor:selection}
+$Q_n$: graph sum over $n$-loop graphs \eqref{eq:Q}; Corollary~\ref{cor:vanishing}:
+\begin{equation}\label{eq:selection}
+\rbox{T\ge2:\ \mathbf Q=Q_0;\qquad T=1:\ Q_{2k+1}=0\ \ (k\ge0)}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\eqref{eq:Q}: $Q_n\mathcal O$ is a sum of $\hat{\mathcal K}_\Gamma$ with $n(\Gamma)=n$; \eqref{eq:vanishing}: $\mathcal K_\Gamma=0$ for $T\ge2$, $n\ge1$ and for $T=1$, $n$ odd.
+\end{proof}
+\origin{Pfaffian factor $\Tzero=\rho_n^{\,T}$: $\rho_n\wedge\rho_n=0$, $\rho_{2k+1}=0$.}
+\replay{generic $M$, $n\le8$; admissible graphs at $n=3$, $D\le6$: \Repo{explore/taxonomy/one-loop/c4_s3.py}, \Repo{explore/taxonomy/one-loop/c4_s4.py}.}
+
+\begin{lemma}[Parity hypotheses from superspace]\label{lem:phy-parity}
+Superfields in the $D$ odd coordinates $d\bar z^i$, $dx^\mu$; $\int_{\rm B}$: Berezin integral over them; $\mathcal L$: Lagrangian density:
+\begin{equation}\label{eq:phy-parity}
+\begin{gathered}
+S=\int d^Hz\,d^H\bar z\,d^Tx\int_{\rm B}\mathcal L\ \ \text{even},\qquad \omega(a,b)=\int d^Hz\,d^H\bar z\,d^Tx\int_{\rm B}ab\ \ \text{odd}\quad\Longrightarrow\\
+\rbox{|\mathcal L|\equiv D\ \ \text{(P2)},\qquad |a|+|b|\equiv D+1\ \ \text{for every contracted letter pair }(a,b)\ \ \text{(P1)}}
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\int_{\rm B}d\bar z^1\cdots d\bar z^H\,dx^1\cdots dx^T=\pm1$: $\int_{\rm B}$ has parity $D$; propagator $=\omega^{-1}$ \eqref{eq:Q}:
+\begin{equation*}
+0\equiv|S|\equiv|\mathcal L|+D,\qquad \omega(a,b)\ne0\ \Rightarrow\ 1\equiv|a|+|b|+D .\qedhere
+\end{equation*}
+\end{proof}
+\origin{word factor $\Wm$: the letters contracted along edges carry the Berezin parity $D$.}
+
+\begin{theorem}[Nilpotency for every $(H,T)$]\label{thm:phy-Qall}
+$H,T\ge0$, $\kappa=0$; superfields of Lemma~\ref{lem:phy-parity}, polynomial local interaction $\mathcal I$, brackets and QME \eqref{eq:Q}:
+\begin{equation}\label{eq:phy-Qall}
+\rbox{\mathbf Q^2=0:\qquad \sum_{a+b=n}Q_aQ_b=0\quad(n\ge0)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{$T\le1$} \eqref{eq:phy-parity}: (P1), (P2); Corollary~\ref{cor:phy-bv}.
+\step{2}{$T\ge2$} \eqref{eq:selection}: $\mathbf Q=Q_0=\{\mathcal I,\cdot\}^{(0)}$, the BV antibracket \cite{LLC}; QME at $\hbar^0$: $\{\mathcal I,\mathcal I\}^{(0)}=0$; Jacobi, $|\mathcal I|=0$:
+\begin{equation*}
+Q_0^2\mathcal O=\{\mathcal I,\{\mathcal I,\mathcal O\}^{(0)}\}^{(0)}=\tfrac12\big\{\{\mathcal I,\mathcal I\}^{(0)},\mathcal O\big\}^{(0)}=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero$: quadratic identity at $T\le1$ (Theorem~\ref{thm:phy-bv}), $\Tzero=0$ at $T\ge2$, $n\ge1$; Jacobi identity of the antibracket \cite{LLC}.}
+
+\begin{calculation}[Status of $\mathbf Q^2=0$ by theory; \status{C}]\label{calc:phy-status}
+proof: all orders; check: exact at the listed orders, residual $0$ on the stated functionals; $\mathsf R$: chiral representation:
+\begin{equation}\label{eq:phy-status}
+\footnotesize
+\begin{array}{llll}
+\text{theory}&(H,T)&\text{orders}&\text{type}\\\hline
+\text{4d }\mathcal N=1,\ \bar W\text{ gauge invariant},\ \mathrm{Tr}_{\mathsf R}(\mathsf t\{\mathsf t,\mathsf t\})=0&(2,0)&\text{all}&\text{proof \cite{LLC}}\\
+\text{4d }\mathcal N=4&(2,0)&\text{all};\ \hbar^{\le3}&\text{proof \cite{LLC}; check}\\
+\text{4d }\mathcal N=1:\ \mathfrak{sl}_2,\ \mathfrak{sl}_2+\text{fund},\ \mathfrak{sl}_3+\text{fund}+\overline{\text{fund}}&(2,0)&\hbar^{\le3}&\text{check}\\
+\text{4d }\mathcal N=2:\ \mathfrak{sl}_2+N_f\ \text{fund}\ (N_f\le4),\ \mathfrak{sp}_4+\tfrac12\mathbf 4&(2,0)&\hbar^{\le4}\ (N_f=1);\ \hbar^{\le3}&\text{check}\\
+\text{2d }(0,2),(2,2),(4,4),(8,8):\ Q_{n\ge2}=0&(1,0)&\text{all};\ \hbar^{\le2}&\text{proof; check}\\
+\text{cubic theory on }\C^{3|2}\ \text{(6d }(1,1))&(3,0)&\text{all};\ \hbar^{\le5}&\text{proof, Sec.~\ref{sec:six}; check}\\
+\text{6d }(1,0),\ \mathfrak{sl}_2+16\ \text{fund}&(3,0)&\hbar^{\le2}&\text{check, Calc.~\ref{calc:phy-6d}}\\
+\text{hCS on }\C^3:\ Q_2O_1+Q_0O_3=0&(3,0)&\hbar^3&\text{check, Calc.~\ref{calc:phy-hcs}}\\
+\text{odd cotangent on }\C^{4|1}\ \text{(8d }\mathcal N=1)&(4,0)&\text{all};\ \hbar^{\le3}&\text{proof, Sec.~\ref{sec:higher}; check}\\
+\text{hCS on }\C^5\ \text{(10d)}:\ (\mathbf Q^2)_{\hbar^n}\ne0&(5,0)&\hbar^1,\ \hbar^3&\text{check};\ O_1\ne0\ \text{(Calc.~\ref{calc:phy-anomaly})}\\
+\text{3d }\mathcal N=2\ (8\text{ families});\ \mathcal N=4,\ \mathcal N=8\ (4\text{ theories})&(1,1)&\hbar^2,\ \hbar^4\ (z=0)&\text{check}\\
+\text{5d }\mathcal N=1,\ \mathcal N=2;\ \text{7d }\mathcal N=1&(2,1),(3,1)&\hbar^2&\text{check}\\
+\text{QME: 5d CS},\ \mathfrak g=\textstyle\bigoplus_i\mathfrak{sl}_{N_i};\ \ \text{5d }\mathcal N=2\ \text{(BF)}&(2,1)&\text{all}&\text{proof, Sec.~\ref{sec:five}}\\
+\text{every superspace theory with QME}&(H,T)&\text{all}&\text{Thm.~\ref{thm:phy-Qall}}
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{one-loop rows: Kirchhoff factor $\Uhol$ and current factor $\Jl$ of the polygon; higher rows: Theorem~\ref{thm:phy-bv} and the cited proofs.}
+\replay{record with per-row replays (B2): \Repo{subject/foundations/extract_structure.md}.}
+
+\subsection{One-loop anomaly}\label{sec:phy-anomaly}
+
+\begin{calculation}[One-loop obstruction of the fourteen holomorphic twists]\label{calc:phy-anomaly}
+$T=0$, twisted actions of \cite{ESW}; gauge multiplet $\mathbf A$, $\mathbf B$; matter pairs $(\varphi,\varphi^\vee)$, self-paired fields $\varphi_\circ$, representations $\mathbb V$:
+\begin{equation*}
+\mathcal I\supset\tfrac12\langle\mathbf B,[\mathbf A,\mathbf A]\rangle+\sum_{\rm pairs}\langle\varphi^\vee,\mathbf A\cdot\varphi\rangle+\sum_{\rm self}\tfrac12\langle\varphi_\circ,\mathbf A\cdot\varphi_\circ\rangle,\qquad
+\mathbf A=\sum_{j=0}^H\eta_jx_je^{p_j\cdot z},\qquad \mathsf o_1=[\eta_0\cdots\eta_H]\,O_1 .
+\end{equation*}
+\step{1}{Graph} $C_{H+1}$ (Figure~\ref{fig:phy-polygon}): a directed $\mathbb V$-loop with $H+1$ gauge legs; $\Delta_p=\det(p_0,\dots,p_{H-1})$.
+\step{2}{Rules} Colour $\mathrm{Str}_{\mathbb V}(x_{s(0)}\cdots x_{s(H)})$, $s\in\mathfrak S_{H+1}$; $|\mathrm{Aut}|=H+1$ (pairs), $2(H+1)$ (self); normalization $\varkappa_H$.
+\step{3}{Integral} Calculation~\ref{calc:polygon}, $\sum_jp_j=0$: $\mathcal K_{C_{H+1}}=\frac{(-1)^H}{H!}\Delta_p$, $\operatorname{sgn}(s)\det(p_{s(0)},\dots)=\Delta_p$.
+\step{4}{Value} $x_j=x$; $(H+1)!\,\frac{(-1)^H}{H!\,(H+1)}=(-1)^H$; $\mathrm{Tr}_{\mathbb V}:=\mathrm{Tr}_{\mathbb V}\,x^{H+1}$; $\mathsf I_H$: physical anomaly polynomial, curvature $\to x$ \cite{AGW}; $\mathbb V_\pm$: Weyl fermions of chirality $\pm$:
+\begin{gather*}
+\mathsf o_1=\varkappa_H\sum_\Gamma\frac1{|\mathrm{Aut}\,\Gamma|}\sum_{s\in\mathfrak S_{H+1}}\operatorname{sgn}(s)\,\mathcal K_\Gamma(p_s)\,\mathrm{Str}_{\mathbb V}(x_s)=(-1)^H\varkappa_H\Delta_p\,\mathsf S_H,\\
+\mathsf S_H=\sum_{\rm pairs}\mathrm{Str}_{\mathbb V}+\tfrac12\sum_{\rm self}\mathrm{Str}_{\mathbb V},\qquad
+\mathsf I_H=\tfrac12\big(\mathrm{Tr}_{\mathbb V_+}-\mathrm{Tr}_{\mathbb V_-}\big),\\
+\varkappa_H=(-2\pi\mathrm i)^{-H}\ \ (H\le5)\quad\Longrightarrow\quad \mathsf o_1=\frac{\Delta_p\,\mathsf S_H}{(2\pi\mathrm i)^H},\\
+\mathrm i^{-H}\varkappa_H=(2\pi)^{-H}:\ \ \mathrm i^{-H}\mathsf o_1=\frac{(-1)^H\Delta_p\,\mathsf S_H}{(2\pi)^H};\\ \text{hCS on }\C^3\ (\text{self-paired adjoint}):\ \mathsf S_3=-\tfrac12\mathrm{Tr}_{\rm adj},\ \ \mathrm i^{-3}\mathsf o_1=\frac{\Delta_p\,\mathrm{Tr}_{\rm adj}}{16\pi^3},
+\end{gather*}
+\begin{equation}\label{eq:phy-anomaly}
+\footnotesize
+\begin{array}{lcll}
+\text{twist \cite{ESW}}&H&\mathsf S_H&\mathsf I_H\\\hline
+\text{2d }(2,2);\ (4,4);\ (8,8)&1&0&0\\
+\text{2d }(0,2),\ \text{chirals }\mathsf R,\ \text{Fermis }\mathsf R'&1&-\mathrm{Tr}_{\rm adj}+\mathrm{Tr}_{\mathsf R}-\mathrm{Tr}_{\mathsf R'}&\mathrm{Tr}_{\rm adj}-\mathrm{Tr}_{\mathsf R}+\mathrm{Tr}_{\mathsf R'}\\
+\text{2d }(4,0),\ \text{hypers }\mathsf U&1&-2\mathrm{Tr}_{\rm adj}+\mathrm{Tr}_{\mathsf U}&2\mathrm{Tr}_{\rm adj}-\mathrm{Tr}_{\mathsf U}\\
+\text{2d }(N_+,0)&1&-\tfrac{N_+}2\mathrm{Tr}_{\rm adj}&\tfrac{N_+}2\mathrm{Tr}_{\rm adj}\\
+\text{4d }\mathcal N=1,\ \text{chirals }\mathsf R&2&\mathrm{Tr}_{\mathsf R}-\mathrm{Tr}_{\rm adj}=\mathrm{Tr}_{\mathsf R}&-\mathrm{Tr}_{\mathsf R}\\
+\text{4d }\mathcal N=2,\ \text{hypers }\mathsf U;\ \ \text{4d }\mathcal N=4&2&\mathrm{Tr}_{\mathsf U}=0;\ \ 0&0\\
+\text{6d }(1,0),\ \mathsf U/\!\!/\mathfrak g&3&-\mathrm{Tr}_{\rm adj}+\tfrac12\mathrm{Tr}_{\mathsf U}&\mathrm{Tr}_{\rm adj}-\tfrac12\mathrm{Tr}_{\mathsf U}\\
+\text{6d }(1,0),\ \text{BF form }\mathsf R/\mathfrak g&3&-\mathrm{Tr}_{\rm adj}+\mathrm{Tr}_{\mathsf R}&\mathrm{Tr}_{\rm adj}-\mathrm{Tr}_{\mathsf R}\\
+\text{6d }(1,1)&3&0&0\\
+\text{8d }\mathcal N=1&4&-\mathrm{Tr}_{\rm adj}=0&0\\
+\text{10d},\ \text{hCS on }\C^5&5&-\tfrac12\mathrm{Tr}_{\rm adj}&\tfrac12\mathrm{Tr}_{\rm adj}
+\end{array}
+\qquad\quad \rbox{\mathsf S_H=-\mathsf I_H}
+\end{equation}
+\end{calculation}
+\origin{current factor $\Jl$: $\Delta_p$, the determinant of the sources; Kirchhoff factor $\Uhol=U^{-H}$, $U=\sum_jt_{e_j}$; colour: supertrace over the BV fields.}
+\replay{$38/38$ on $\mathfrak{sl}_3$, $\mathfrak{sl}_2$, rational $x$: \Repo{explore/taxonomy/one-loop/supertrace.py}; $\varkappa_H$, $H\le5$, $37$ checks: \Repo{subject/physics/norm_anomaly.py}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+\node[vx,label={[lab]above right:$0$}] (v0) at (0,0) {};
+\node[vx,label={[lab]above left:$1$}] (v1) at (1.8,0) {};
+\node[vx,label={[lab]below left:$2$}] (v2) at (1.8,1.6) {};
+\node[rt,label={[lab]below right:$3$}] (v3) at (0,1.6) {};
+\draw[oe] (v0)--node[lab,below]{$e_0$}(v1); \draw[oe] (v1)--node[lab,right]{$e_1$}(v2);
+\draw[oe] (v2)--node[lab,above]{$e_2$}(v3); \draw[oe] (v3)--node[lab,left]{$e_3$}(v0);
+\draw[decorate,decoration={snake,amplitude=1.2pt,segment length=5pt}] (v0)--++(-0.6,-0.55) node[lab,anchor=north east,inner sep=1pt]{$\eta_0x_0e^{p_0\cdot z}$};
+\draw[decorate,decoration={snake,amplitude=1.2pt,segment length=5pt}] (v1)--++(0.6,-0.55) node[lab,anchor=north west,inner sep=1pt]{$\eta_1x_1e^{p_1\cdot z}$};
+\draw[decorate,decoration={snake,amplitude=1.2pt,segment length=5pt}] (v2)--++(0.6,0.55) node[lab,anchor=south west,inner sep=1pt]{$\eta_2x_2e^{p_2\cdot z}$};
+\draw[decorate,decoration={snake,amplitude=1.2pt,segment length=5pt}] (v3)--++(-0.6,0.55) node[lab,anchor=south east,inner sep=1pt]{$\eta_3x_3e^{p_3\cdot z}$};
+\node[font=\small,align=left,anchor=west] at (4.6,0.8) {$C_{H+1}$, $H=3$: $e_j=(j\to j+1\bmod H+1)$, root $H$\\[2pt]
+sources $\lambda_j=p_j$ $(j<H)$, $\sum_jp_j=0$, $U=\sum_jt_{e_j}$\\[2pt]
+KCL: $y_{e_j}=\ell+\sum_{u\le j}p_u\ (j<H)$, $y_{e_H}=\ell$;\quad KVL: $\sum_jt_{e_j}y_{e_j}=0$};
+\end{tikzpicture}
+\caption{The $(H+1)$-gon with its $H+1$ gauge legs: the one-loop graph of the obstruction $O_1$ (Calculation~\ref{calc:phy-anomaly}).}
+\label{fig:phy-polygon}
+\end{figure}
+
+\begin{corollary}[Anomaly selection]\label{cor:phy-anom}
+$O_n$: $n$-loop obstruction \eqref{eq:Q}, a sum of $\hat{\mathcal K}_\Gamma$ over $n$-loop graphs with $k_n+1$ vertices; QME $\Rightarrow\mathbf Q^2=0$ (Theorem~\ref{thm:phy-Qall}):
+\begin{equation}\label{eq:phy-anom}
+\rbox{\begin{gathered}T\ge2:\ O_n=0\ \ (n\ge1);\qquad T=1:\ O_{2k+1}=0\ \ (k\ge0);\\
+T=0:\ \ \mathcal G_{H,0}(1)=\{C_{H+1}\},\qquad \mathsf o_1=\frac{\Delta_p\,\mathsf S_H}{(2\pi\mathrm i)^H},\qquad \mathsf o_1=0\iff\mathsf I_H=0\ \ \text{(fourteen twists)}\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+$T\ge1$: \eqref{eq:vanishing}; $T=0$, $D=H$: \eqref{eq:smallgraphs}; Calculation~\ref{calc:phy-anomaly}; $\Delta_p\ne0$ for generic $p$, \eqref{eq:phy-anomaly}: $\mathsf S_H=-\mathsf I_H$. \qedhere
+\end{proof}
+\origin{Pfaffian factor $\Tzero$: vanishing at $T\ge2$ and at odd $n$; $T=0$, one loop: current factor $\Jl$ ($\Delta_p$) and Kirchhoff factor $\Uhol$ of the polygon.}
+\replay{polygon, $H\le8$; $\mathsf S_H=-\mathsf I_H$, $38/38$: \Repo{explore/taxonomy/one-loop/REPORT.md}.}
+
+
+\subsection{Two-loop anomaly}\label{sec:quant-two}
+
+\begin{proposition}[Two-loop graphs]\label{prop:G2}
+$T=0$; $\Theta_{abc}$ of \eqref{eq:smallgraphs}; $p_{\le3}(N)$: number of partitions of $N$ into at most three parts:
+\begin{equation}\label{eq:G2}
+\rbox{\begin{gathered}
+\mathcal G_{H,0}(2)=\big\{\Theta_{abc}:\ 1\le a\le b\le c\le H,\ \ a+b+c=2H+1\big\},\\
+|\mathcal G_{H,0}(2)|=p_{\le3}(H-1)=\Big\lfloor\frac{(H+2)^2}{12}+\frac12\Big\rfloor
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Graphs} \eqref{eq:smallgraphs} at $D=H$.
+\step{2}{Number} $(a,b,c)\mapsto(H-a,H-b,H-c)$; partial fractions of $\sum_Np_{\le3}(N)X^N=\prod_{j=1}^3(1-X^j)^{-1}$:
+\begin{gather*}
+H-a\ge H-b\ge H-c\ge0,\qquad (H-a)+(H-b)+(H-c)=H-1;\\ p_{\le3}(N)=\frac{(N+3)^2}{12}-\frac7{72}+\frac{(-1)^N}8+\frac29\,c_3(N),\\
+c_3(N)=1\ \ (3\mid N),\qquad c_3(N)=-\tfrac12\ \ (3\nmid N),\qquad \Big|{-\frac7{72}}+\frac{(-1)^N}8+\frac29\,c_3(N)\Big|\le\frac{32}{72}<\frac12 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{counts of $\Uhol\wedge\Jl$ ($T=0$) on every induced subgraph, \eqref{eq:admissible}; $p_{\le3}$: \cite{OEISp3}.}
+\replay{all multigraphs with $|V|=2H$, $|I|=2H+1$, $H\le5$, pebble game; count $H\le40$: \Repo{subject/foundations/anomaly2/check_enum.py}.}
+
+\begin{theorem}[Theta kernels]\label{thm:theta}
+$\Theta_{abc}\in\mathcal G_{H,0}(2)$, $(a_1,a_2,a_3)=(a,b,c)$; chain $k$: $v_+\to(k,1)\to\dots\to(k,a_k-1)\to v_*$, sources $\lambda_{k,j}$ (Figure~\ref{fig:quant-theta}); vertex order $(1,1),\dots,(3,c-1),v_+,v_*$; edges chain by chain:
+\begin{equation}\label{eq:theta-data}
+\begin{gathered}
+\bar\lambda_\star=\lambda_{v_+}+\sum_{k,j}\frac{a_k-j}{a_k}\,\lambda_{k,j},\qquad \mathbf u,\mathbf v,\mathbf h\ \text{sequences in }\C^H,\ \ |\mathbf u|+|\mathbf v|+|\mathbf h|=2H,\\
+\operatorname{Spl}(\mathbf u;\mathbf v\,|\,\mathbf h)=\sum_{Y\subset\{1,\dots,|\mathbf h|\},\ |Y|=H-|\mathbf u|}\operatorname{sgn}(Y,Y^{\rm c})\,\det(\mathbf u,\mathbf h_Y)\,\det(\mathbf v,\mathbf h_{Y^{\rm c}})
+\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:theta}
+\rbox{\mathcal K_{\Theta_{abc}}(\lambda;0)=(-1)^{\binom{H+1}2+ab}\,\frac{(H-a)!\,(H-b)!\,(H-c)!}{(H+1)!\,(a-1)!\,(b-1)!\,(c-1)!}\,\operatorname{Spl}\big(\bar\lambda_\star,\lambda_{1,\bullet};\,\bar\lambda_\star,\lambda_{2,\bullet}\,\big|\,\lambda_{3,\bullet}\big)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Currents} \eqref{eq:spmove}, $v_-=v_*$: $R_k$, $t^{\rm red}$, $\mathsf w_k$, $\sigma_{k,j}$, $\hat\lambda_k$; $J_k$: current entering chain $k$:
+\begin{equation*}
+\lambda_\star=\lambda_{v_+}+\hat\lambda_1+\hat\lambda_2+\hat\lambda_3,\qquad J_k=\mathsf w_k\lambda_\star-\hat\lambda_k,\qquad \textstyle\sum_kJ_k=\lambda_{v_+},\qquad \sum_k\mathsf w_k=1 .
+\end{equation*}
+\step{2}{Form} $\mathbf 1_k\in\{0,1\}^I$: chain $k$; rows $(-1)^{b-1}(\mathbf 1_1-\mathbf 1_3)$, $\mathbf 1_2-\mathbf 1_3$ of $C$; columns $(k,j)\mapsto\sum_{i\le j}(k,i)$, expansion along rows $(k,j)$; \eqref{eq:loop}:
+\begin{gather*}
+\det\tbinom{B^{\mathsf T}}{\mathbf 1_1-\mathbf 1_3,\ \mathbf 1_2-\mathbf 1_3}=(-1)^{b-1}\det\begin{pmatrix}1&1&1\\a&0&-c\\0&b&-c\end{pmatrix}=(-1)^{b-1}(ab+ac+bc),\\
+d\ell_1=(-1)^{b-1}dJ_1,\qquad d\ell_2=dJ_2,\qquad \Omega_{\Theta_{abc}}=\epsilon(2,H)\,d^H\ell_1\wedge d^H\ell_2=(-1)^{(b-1)H+\binom H2}\,d^HJ_1\wedge d^HJ_2 .
+\end{gather*}
+\step{3}{Orientation} $\sigma_{k,0}=1$, $\sigma_{k,a_k}=0$, $\mathsf w_3=1-\mathsf w_1-\mathsf w_2$; $d\sigma_{k,\bullet}$ in label order:
+\begin{gather*}
+t_{k,j}=R_k(\sigma_{k,j-1}-\sigma_{k,j}),\qquad R_k=\frac{t^{\rm red}}{\mathsf w_k},\qquad \frac{\partial(t_{k,\bullet})}{\partial(R_k,\sigma_{k,\bullet})}=R_k^{a_k-1},\qquad \frac{\partial(R_1,R_2,R_3)}{\partial(t^{\rm red},\mathsf w_1,\mathsf w_2)}=\frac{(t^{\rm red})^2}{(\mathsf w_1\mathsf w_2\mathsf w_3)^2},\\
+(R_1,R_2,R_3,\sigma_{1,\bullet},\sigma_{2,\bullet},\sigma_{3,\bullet})\mapsto(R_1,\sigma_{1,\bullet},R_2,\sigma_{2,\bullet},R_3,\sigma_{3,\bullet}):\ (-1)^{2(a-1)+(b-1)},\\
+\iota_E\textstyle\bigwedge_edt_e\in(-1)^{b-1}\,\R_{>0}\,d\mathsf w_1\wedge d\mathsf w_2\wedge d\sigma_{1,\bullet}\wedge d\sigma_{2,\bullet}\wedge d\sigma_{3,\bullet} .
+\end{gather*}
+\step{4}{Jacobian} Rows: block $1$: $J^1_1,\dots,J^H_1$; block $2$: $J^1_2,\dots,J^H_2$; columns $\alpha_c\otimes u_c\in\C^2\otimes\C^H$; $\hat{\mathsf w}=(\mathsf w_1,\mathsf w_2)$, $\hat{\mathbf e}_1=(1,0)$, $\hat{\mathbf e}_2=(0,1)$, $\hat{\mathbf e}_3=0$, $|\mathsf w|=\mathsf w_1+\mathsf w_2+\mathsf w_3$:
+\begin{gather*}
+\mathcal J_\Theta(\mathsf w)=\det\Big[\hat{\mathbf e}_1\otimes\lambda_\star,\ \hat{\mathbf e}_2\otimes\lambda_\star,\ (\hat{\mathsf w}-|\mathsf w|\,\hat{\mathbf e}_k)\otimes\lambda_{k,j}\Big],\qquad \deg\mathcal J_\Theta=2H-2,\\
+\det\big[\alpha_c\otimes u_c\big]_{c\le2H}=\sum_{|Y|=H}\operatorname{sgn}(Y,Y^{\rm c})\prod_{c\in Y}\alpha^1_c\prod_{c\notin Y}\alpha^2_c\,\det(u_Y)\,\det(u_{Y^{\rm c}}),\\
+\mathsf w_1^{H-a}\mid\mathcal J_\Theta:\ \alpha^1\in\mathsf w_1\C[\mathsf w]\ \text{off chain }1,\ \ H-1\ \text{chain columns in block }1;\\ \mathsf w_2^{H-b}\mid\mathcal J_\Theta:\ \alpha^2\in\mathsf w_2\C[\mathsf w]\ \text{off chain }2;\\
+\mathsf w_3^{H-c}\mid\mathcal J_\Theta:\ \text{rows }(\alpha^1+\alpha^2,\,\alpha^2),\ \ \alpha^1+\alpha^2=-\mathsf w_3\ \text{on chains }1,2;\\
+|\mathsf w|^{H-1}\mid\mathcal J_\Theta:\ K\ \text{chain columns }\hat{\mathsf w}\otimes\lambda\ \text{and}\ \hat{\mathsf w}\otimes\lambda_\star\ \Rightarrow\ K+1\ \text{columns in }\hat{\mathsf w}\otimes\C^H;\\
+\mathcal J_\Theta=c_\Theta\,\mathsf w_1^{H-a}\mathsf w_2^{H-b}\mathsf w_3^{H-c}|\mathsf w|^{H-1},\qquad c_\Theta=\big[\mathsf w_1^{H-a}\mathsf w_2^{H-b}\mathsf w_3^{a+b-2}\big]\mathcal J_\Theta;\\
+\text{chain }1\subset\text{block }1,\ \ \text{chain }2\subset\text{block }2,\ \ |\text{chain }3\cap\text{block }1|=H-a:\\
+c_\Theta=(-1)^{a+b}(-1)^{H-1+(b-1)(H-a)}\operatorname{Spl}\big(\lambda_\star,\lambda_{1,\bullet};\lambda_\star,\lambda_{2,\bullet}\,\big|\,\lambda_{3,\bullet}\big).
+\end{gather*}
+\step{5}{Average} Uniform measure on $\prod_k\{1>\sigma_{k,1}>\dots>\sigma_{k,a_k-1}>0\}$; $p\ne q$: interior vertices of chain $3$:
+\begin{gather*}
+\mathscr B(x,y)=\operatorname{Spl}(x,\lambda_{1,\bullet};y,\lambda_{2,\bullet}\,|\,\lambda_{3,\bullet}),\qquad \textstyle\bigwedge\lambda_{3,\bullet}=\epsilon_{pq}\,\lambda_p\wedge\lambda_q\wedge\omega_{pq},\\
+\mathrm{cop}(h_1\wedge\dots\wedge h_r)=\textstyle\sum_Y\operatorname{sgn}(Y,Y^{\rm c})\,h_Y\otimes h_{Y^{\rm c}},\\
+\mathbb E\,\sigma_{k,j}=\frac{a_k-j}{a_k},\qquad \mathbb E\,\lambda_\star=\bar\lambda_\star,\qquad \operatorname{Cov}(\sigma_{k,j},\sigma_{k',j'})=0\ \ (k\ne k'),\\ \mathscr B(\lambda_{1,j},\cdot)=0,\qquad \mathscr B(\cdot,\lambda_{2,j})=0,\\
+\mathscr B(\lambda_p,\lambda_q)=-\epsilon_{pq}\big\langle(\lambda_p\wedge\lambda_{1,\bullet}\wedge\cdot)\otimes(\lambda_q\wedge\lambda_{2,\bullet}\wedge\cdot),\,(\lambda_q\otimes\lambda_p)\,\mathrm{cop}\,\omega_{pq}\big\rangle,\\
+p\leftrightarrow q:\ \text{one transposition per determinant},\ \ \epsilon_{qp}=-\epsilon_{pq}\ \Rightarrow\ \mathscr B(\lambda_p,\lambda_q)=-\mathscr B(\lambda_q,\lambda_p);\\ \mathscr B(\lambda_p,\lambda_p)=0\ \ (\mathrm{cop}\,\lambda_p=\lambda_p\otimes1+1\otimes\lambda_p),\\
+\mathbb E\,\mathscr B(\lambda_\star,\lambda_\star)=\mathscr B(\bar\lambda_\star,\bar\lambda_\star)+\sum_{p,q\ \text{on chain }3}\operatorname{Cov}(\sigma_p,\sigma_q)\,\mathscr B(\lambda_p,\lambda_q)=\mathscr B(\bar\lambda_\star,\bar\lambda_\star).
+\end{gather*}
+\step{6}{Integral} Volume $1/(a_k-1)!$ per chain; \eqref{eq:dirichlet}; signs of Steps 2, 3, 4:
+\begin{gather*}
+\int_{\mathsf w_1,\mathsf w_2>0,\ \mathsf w_1+\mathsf w_2<1}\mathsf w_1^{H-a}\mathsf w_2^{H-b}\mathsf w_3^{H-c}\,d\mathsf w_1d\mathsf w_2=\frac{(H-a)!\,(H-b)!\,(H-c)!}{(H+1)!},\\
+(b-1)H+\tbinom H2+(b-1)+a+b+H-1+(b-1)(H-a)\equiv\tbinom{H+1}2+ab\pmod 2 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{current factor $\Jl$: $\Uhol\Jl=\epsilon(2,H)\,d^H\ell_1\wedge d^H\ell_2$ \eqref{eq:loop}, the Jacobian $\mathcal J_\Theta$ of the chain currents $J_k$ in the current divisions $\mathsf w_k$; Kirchhoff factor $\Uhol$ cancelled.}
+\replay{Steps 1--5 exact at random points; \eqref{eq:theta} $=$ \texttt{evaluate()}, $H\le5$; \cite{Operatope} eq.~(96) $=-\mathcal K_{\Theta_{122}}$: \Repo{subject/foundations/anomaly2/check_kernels.py}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\node[vx,label=left:{\small$v_+$}] (p) at (0,0) {};
+\node[rt,label=right:{\small$v_*$}] (q) at (6.4,0) {};
+\node[vx] (u1) at (1.3,1.3) {}; \node[vx] (u2) at (5.1,1.3) {};
+\node[vx] (m1) at (1.4,0) {}; \node[vx] (m2) at (5.0,0) {};
+\node[vx] (d1) at (1.3,-1.3) {}; \node[vx] (d2) at (5.1,-1.3) {};
+\draw[oe] (p)--(u1); \draw[dotted,thick] (u1)--(u2); \draw[oe] (u2)--(q);
+\draw[oe] (p)--(m1); \draw[dotted,thick] (m1)--(m2); \draw[oe] (m2)--(q);
+\draw[oe] (p)--(d1); \draw[dotted,thick] (d1)--(d2); \draw[oe] (d2)--(q);
+\foreach \v/\a/\t in {u1/90/{x_{1,1}},u2/90/{x_{1,a-1}},m1/90/{x_{2,1}},m2/90/{x_{2,b-1}},d1/270/{x_{3,1}},d2/270/{x_{3,c-1}}}{
+\draw[decorate,decoration={snake,amplitude=1.1pt,segment length=4.5pt}] (\v)--++(\a:0.6) node[lab,anchor={\a+180},inner sep=1pt]{$\t$};}
+\node[lab] at (3.2,1.55) {chain $1$: $a$ edges, $J_1$};
+\node[lab] at (3.2,0.25) {chain $2$: $b$ edges, $J_2$};
+\node[lab] at (3.2,-1.05) {chain $3$: $c$ edges, $J_3$};
+\node[font=\small,align=left,anchor=west] at (8.0,0) {vertices $(k,j)$: source $\lambda_{k,j}$, leg $x_{k,j}$\\[2pt]
+$R_k=\sum_jt_{k,j}$, $\mathsf w_k=t^{\rm red}/R_k$\\[2pt]
+$O_2$: $\lambda_{v_+}=\lambda_{v_*}=0$, $|\Aut\Theta_{133}|=|\Aut\Theta_{223}|=4$};
+\end{tikzpicture}
+\caption{$\Theta_{abc}$ with one leg at each bivalent vertex: the graphs of $O_2$ (Proposition~\ref{prop:G2}, Theorems~\ref{thm:theta}, \ref{thm:omega2}).}
+\label{fig:quant-theta}
+\end{figure}
+
+\begin{lemma}[Covariance and rank]\label{lem:rank}
+$T=0$, $\Gamma\in\mathcal G_{H,0}(n)$, $g\in GL_H(\C)$ acting on every $\lambda_v$:
+\begin{equation}\label{eq:rank}
+\rbox{\mathcal K_\Gamma(g\lambda;0)=(\det g)^n\,\mathcal K_\Gamma(\lambda;0);\qquad \dim\operatorname{span}\{\lambda_v\}<H\ \Rightarrow\ \mathcal K_\Gamma(\lambda;0)=0}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\eqref{eq:network}: $ty=B\Lambda^{-1}\lambda$ in every component $i$; \eqref{eq:loop}:
+\begin{gather*}
+y(g\lambda)=g\,y(\lambda),\qquad \ell_r(g\lambda)=g\,\ell_r(\lambda),\qquad \textstyle\bigwedge_rd^H\ell_r(g\lambda)=(\det g)^n\bigwedge_rd^H\ell_r(\lambda);\\
+\operatorname{span}\{\lambda_v\}\ne\C^H:\ \ g|_{\operatorname{span}\{\lambda_v\}}=1,\ \det g=2\ \Rightarrow\ \mathcal K_\Gamma(\lambda;0)=2^n\,\mathcal K_\Gamma(\lambda;0) .\qedhere
+\end{gather*}
+\end{proof}
+\origin{current factor $\Jl$: $\Uhol\Jl=\epsilon(n,H)\bigwedge_rd^H\ell_r$ is a determinant in the $H$ holomorphic directions.}
+\replay{$(\det g)^n$: $14/14$; rank $<H$: $10/10$; $H\le5$: \Repo{subject/foundations/anomaly2/check_lemmas.py}.}
+
+\begin{lemma}[Weight]\label{lem:weight}
+$H,T\ge0$; grading $\mathrm{wt}$ of field letters; $\omega$ of \eqref{eq:phy-parity}, $\omega(a,b)\ne0\Rightarrow\mathrm{wt}\,a+\mathrm{wt}\,b=1$ for every propagator pair, each monomial of $\mathcal I$ of weight $\le1$:
+\begin{equation}\label{eq:quant-weight}
+\rbox{\mathrm{wt}\,O_n\le1-n,\qquad \mathrm{wt}\,Q_n\mathcal O\le\mathrm{wt}\,\mathcal O-n;\qquad \mathrm{wt}\ge0\ \Rightarrow\ O_n=0,\ \ Q_n\mathcal I=0\quad(n\ge2)}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Connected graph, $k$ vertices, $N$ propagators, $n=N-k+1$; $Q_n\mathcal O$: $k_n$ vertices $\mathcal I$, one vertex $\mathcal O$ \eqref{eq:Q}:
+\begin{equation*}
+\mathrm{wt}\,O_n\le k-N=1-n,\qquad \mathrm{wt}\,Q_n\mathcal O\le\mathrm{wt}\,\mathcal O+k_n-N=\mathrm{wt}\,\mathcal O-n,\qquad n\ge2:\ \mathrm{wt}\,O_n,\ \mathrm{wt}\,Q_n\mathcal I<0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{word factor $\Wm$: each propagator pair removes weight $1$; $(2,0)$: \cite{LLC} Thm.~b-00465, antifield count, $\mathrm{wt}(b,\beta)=1$; $(1,0)$: holomorphic BF with $\beta\gamma$, $bc$ matter, $\mathrm{wt}(B,\beta,b)=1$.}
+
+\begin{theorem}[Two-loop anomaly]\label{thm:omega2}
+$T=0$; $\mathfrak g$ quadratic Lie superalgebra, invariant form $\langle\cdot,\cdot\rangle$, dual bases $\mathsf t_\alpha,\mathsf t^\alpha$; legs $x_i\in\mathfrak g$, sources $\lambda_i$ $(i\le2H-2)$; $\tau$: slots $\to$ legs (Figure~\ref{fig:quant-theta}):
+\begin{equation}\label{eq:omega2-def}
+\begin{gathered}
+\mathcal I=\tfrac16\textstyle\int\langle\boldsymbol\Phi,[\boldsymbol\Phi,\boldsymbol\Phi]\rangle,\ \ \boldsymbol\Phi\ \text{odd},\qquad \sum_i\lambda_i=0,\qquad \Delta_\lambda=\det(\lambda_1,\lambda_2,\lambda_3)\ \ (H=3),\\ x_{k,j}=x_{\tau(k,j)},\qquad N_2=-(-1)^{\binom H2}(2\pi\mathrm i)^{-2H},\\
+\ad_{x_{k,\bullet}}=\ad_{x_{k,1}}\cdots\ad_{x_{k,a_k-1}},\qquad \mathfrak f_\Theta(x)=\sum_{\alpha,\beta,\gamma}\langle\mathsf t^\alpha,[\mathsf t^\beta,\mathsf t^\gamma]\rangle\,\big\langle\ad_{x_{1,\bullet}}\mathsf t_\alpha,[\ad_{x_{2,\bullet}}\mathsf t_\beta,\ad_{x_{3,\bullet}}\mathsf t_\gamma]\big\rangle,\\
+\mathsf o_2=N_2\sum_{\Theta\in\mathcal G_{H,0}(2)}\frac1{|\Aut\Theta|}\sum_\tau\sgn(\tau)\,\mathcal K_\Theta(\lambda_\tau;0)\,\mathfrak f_\Theta(x_\tau)
+\end{gathered}
+\end{equation}
+$N_2$: loop normalization chosen after $\mathsf o_1$ in \eqref{eq:phy-anom}; it fixes the overall factor of $\mathsf o_2$ and enters no statement below.
+\begin{equation}\label{eq:omega2}
+\rbox{\begin{gathered}
+\mathsf o_2=\text{polarization of }O_2\ \ (\text{as }\mathsf o_1\text{ of }O_1,\ \text{Calculation~\ref{calc:phy-anomaly}}),\\
+\sum_{a+b=n}Q_aO_b=0\ \ (n\ge0),\qquad O_0=O_1=0\ \Rightarrow\ Q_0O_2=0,\\
+H=1:\ \partial_x\mathsf o_2=0;\qquad H=2:\ \mathsf o_2=0;\qquad \mathfrak g\ \text{reductive Lie algebra},\ H=3:\ \mathsf o_2=0,\\
+H=3:\ \ \mathsf o_2=-\frac{N_2}{1728}\,\Delta_\lambda^2\sum_{\tau\in\mathfrak S_4}\sgn(\tau)\,\mathfrak f_{\Theta_{133}}(x_\tau)
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Graphs} \eqref{eq:Q}; Corollary~\ref{cor:phy-matroid}; Proposition~\ref{prop:G2}; valence $3$:
+\begin{gather*}
+O_2=\frac{\{\mathcal I^{2H}\}^{(2)}}{(2H)!},\qquad \deg v_+=\deg v_*=3:\ \lambda_{v_+}=\lambda_{v_*}=0,\qquad \deg(k,j)=2:\ \text{one leg},\\
+\sum_{\text{labelled graphs}}\frac1{(2H)!}=\sum_\Theta\frac1{|\Aut\Theta|}\sum_\tau,\qquad \boldsymbol\Phi\ \text{odd}:\ \sgn(\tau).
+\end{gather*}
+\step{2}{Consistency} \eqref{eq:phy-linf} at $\mathscr U_1=\dots=\mathscr U_K=\mathcal I$, $\mathcal I$ even; brackets with $\ge2$ inputs; \eqref{eq:Q}:
+\begin{gather*}
+K=(D-1)n+3,\qquad i=(D-1)b+2=k_b+1,\qquad K-i=(D-1)a+1=k_a,\\
+\sum_i\binom Ki\big\{\{\mathcal I^i\},\mathcal I^{K-i}\big\}=0\ \xrightarrow{\ \div K!\ }\ \sum_{a+b=n}\frac1{k_a!}\Big\{\mathcal I^{k_a},\frac{\{\mathcal I^{k_b+1}\}^{(b)}}{(k_b+1)!}\Big\}^{(a)}=\sum_{a+b=n}Q_aO_b=0 .
+\end{gather*}
+\step{3}{$H\le2$} $\Theta_{111}$: no slot. $\Theta_{122}$: legs $\lambda,-\lambda$, $\dim\operatorname{span}=1<2$, Lemma~\ref{lem:rank}.
+\step{4}{$H=3$} $\mathcal G_{3,0}(2)=\{\Theta_{133},\Theta_{223}\}$; \eqref{eq:theta} at $\lambda_{v_+}=0$, $\sum\lambda=0$:
+\begin{gather*}
+\det(\lambda_{2,1},\lambda_{3,1},\lambda_{3,2})=\Delta_\lambda(\lambda_\tau)=\sgn(\tau)\Delta_\lambda;\\
+\Theta_{133}:\ \bar\lambda_\star=\tfrac13(2\lambda_{2,1}+\lambda_{2,2}+2\lambda_{3,1}+\lambda_{3,2}),\\
+\operatorname{Spl}=\det(\bar\lambda_\star,\lambda_{3,\bullet})\det(\bar\lambda_\star,\lambda_{2,\bullet})=\tfrac19\Delta_\lambda^2,\qquad \mathcal K_{\Theta_{133}}=-\tfrac1{48}\cdot\tfrac19\Delta_\lambda^2=-\tfrac1{432}\Delta_\lambda^2,\\ |\Aut\Theta_{133}|=4;\\
+\Theta_{223}:\ \bar\lambda_\star=\tfrac16(\lambda_{3,1}-\lambda_{3,2}),\\ \operatorname{Spl}=\tfrac1{36}\big(\det(\lambda_{1,1},\lambda_{3,\bullet})\det(\lambda_{2,1},\lambda_{3,\bullet})-\det(\lambda_{1,1},\lambda_{3,\bullet})\det(\lambda_{2,1},\lambda_{3,\bullet})\big)=0;\\
+\mathfrak g=\mathfrak z\oplus\mathfrak s:\ \ \ad_{\mathfrak z}=0;\\ \sum_\tau\sgn(\tau)\,\mathfrak f_\Theta(x_\tau)\in(\Lambda^4\mathfrak s^*)^{\mathfrak s}\cong\mathrm H^4(\mathfrak s)=0\ \ (\text{primitive degrees }2d_i-1\ge3) .\qedhere
+\end{gather*}
+\end{proof}
+\origin{current factor $\Jl$ of the theta kernels (Theorem~\ref{thm:theta}) times the colour factor $\mathfrak f_\Theta$ of the theta graph; $H=3$: $(\Lambda\mathfrak s^*)^{\mathfrak s}\cong\mathrm H^\bullet(\mathfrak s)$, exterior on primitive classes \cite{ChevalleyEilenberg}.}
+\replay{Calculation~\ref{calc:anom2}; record \Repo{explore/physics/anomalies/REPORT.md} §4.}
+
+\begin{corollary}[All loops]\label{cor:anomall}
+(i): class of Lemma~\ref{lem:weight}, every $(H,T)$. (ii): $T=0$, $H=3$, $\mathcal I$ of \eqref{eq:omega2-def}, $\mathsf o_n$: polarization of $O_n$:
+\begin{equation}\label{eq:anomall}
+\rbox{\begin{gathered}\text{(i)}\ \ \sum_{n\ge0}\hbar^nO_n=O_0+\hbar\,O_1;\\ \text{(ii)}\ \ \mathsf o_n=\Delta_\lambda^n\,\mathfrak c_n(x),\qquad \mathfrak c_n(x_\tau)=\sgn(\tau)^{n+1}\mathfrak c_n(x),\qquad \mathfrak g\ \text{reductive}:\ \mathsf o_{2k}=0\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+(i) \eqref{eq:quant-weight}, \eqref{eq:Q}. (ii) Proposition~\ref{prop:small}, Step 1: no leaf; $V_2$, $V_3$: vertices of degree $2$, $3$; Lemma~\ref{lem:rank}; $\mathfrak f_\Gamma$: colour factor of $\Gamma$:
+\begin{gather*}
+|V_2|+|V_3|=2n+2,\qquad 2|V_2|+3|V_3|=6n+2\ \Rightarrow\ |V_2|=4;\\ \deg_\lambda\mathcal K_\Gamma=3n,\qquad \C[(\C^3)^3]^{SL_3}=\C[\Delta_\lambda],\\
+\mathcal K_\Gamma\in\C\,\Delta_\lambda^n,\qquad \Delta_\lambda(\lambda_\tau)^n=\sgn(\tau)^n\Delta_\lambda^n;\\ n\ \text{even}:\ \textstyle\sum_\tau\sgn(\tau)\,\mathfrak f_\Gamma(x_\tau)=0\ \ (\text{Theorem~\ref{thm:omega2}, Step 4}) .\qedhere
+\end{gather*}
+\end{proof}
+\origin{(i) propagator pairs (Lemma~\ref{lem:weight}); (ii) current factor $\Jl$ ($SL_3$-covariance, Lemma~\ref{lem:rank}) and colour factor $\mathfrak f_\Gamma$; $n=3$: $Q_2O_1=-Q_0O_3$ is \eqref{eq:omega2} with $O_0=O_2=0$.}
+\replay{$n\ge3$: $K_4$-subdivisions in $\mathcal G_{H,0}(n)$, $\zeta(3)$; $n=3$: \Repo{explore/physics/anomalies/REPORT.md} §§2, 5; hCS on $\C^5$: \eqref{eq:phy-status}.}
+
+\begin{calculation}[Two-loop checks; \status{C}]\label{calc:anom2}
+input: scripts in \Repo{subject/foundations/anomaly2}, exact rationals; output: passed/run:
+\begin{equation}\label{eq:anom2-checks}
+\footnotesize
+\begin{array}{lll}
+\text{statement}&\text{range}&\text{result}\\\hline
+\text{Prop.~\ref{prop:G2}, multigraphs }|V|=2H,\ |I|=2H+1&H\le5&1,11,110,1067,10218\ \text{classes}\\
+|\mathcal G_{H,0}(2)|=p_{\le3}(H-1),\ \text{Step 2 identity}&H\le40&40/40\\
+\text{Thm.~\ref{thm:theta}, Steps 1, 2, 3, 4, 5}&H\le5;\ H\le4&22,23,7,33,7\ \text{(all)}\\
+\eqref{eq:theta}=\texttt{evaluate()},\ \text{general; anomaly}&H\le5&33/33;\ 33/33\\
+\text{\cite{Operatope} eq.~(96)}=-\mathcal K_{\Theta_{122}}&H=2&4/4\\
+\text{Lemma~\ref{lem:rank}: }(\det g)^n;\ \text{rank}<H&H\le5&14/14;\ 10/10\\
+\text{Lemma~\ref{lem:weight}: typings on }\Theta\ (C_{H+1})&H\le5&0\ (2)\\
+\mathcal K_{\Theta_{111}}=\tfrac12\lambda_{v_+}^2;\ \ \mathcal K_{\Theta_{133}}=-\tfrac1{432}\Delta_\lambda^2,\ \mathcal K_{\Theta_{223}}=0&H=1;\ 3&3/3;\ 6/6\\
+\textstyle\sum_\tau\sgn(\tau)\,\mathfrak f_\Theta(x_\tau)=0\ \ (\text{control}\ne0)&\mathfrak{gl}_{2,3,4},\mathfrak{sl}_2,\mathfrak{so}_4&10/10\ (10/10)\\
+\mathcal K_\Theta\not\equiv0\ \text{at }\lambda_{v_+}=\lambda_{v_*}=0,\ \text{all }\Theta&4\le H\le9&37/37
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{current factor $\Jl$ of the theta kernels and colour factor $\mathfrak f_\Theta$.}
+\replay{\texttt{check\_enum.py}, \texttt{check\_kernels.py}, \texttt{check\_lemmas.py}, logs, record \texttt{ANOMALY2.md} in \Repo{subject/foundations/anomaly2}.}
+
+\begin{proposition}[Two-loop graphs, $T=1$]\label{prop:G2T1}
+$T=1$, $D=H+1$; $\Theta_{abc}$, $p_{\le3}$ as in Proposition~\ref{prop:G2}:
+\begin{equation}\label{eq:G2T1}
+\rbox{\begin{gathered}
+\mathcal G_{H,1}(2)=\mathcal G_{H+1,0}(2)=\big\{\Theta_{abc}:\ 1\le a\le b\le c\le H+1,\ \ a+b+c=2H+3\big\},\\
+|\mathcal G_{H,1}(2)|=p_{\le3}(H)=\Big\lfloor\frac{(H+3)^2}{12}+\frac12\Big\rfloor
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\eqref{eq:admissible} depends on $(H,T)$ through $D$; Proposition~\ref{prop:G2}, Steps 1--2, with $H\to D$:
+\begin{equation*}
+|V|=2D,\qquad |I|=2D+1,\qquad (D-a)+(D-b)+(D-c)=D-1=H .\qedhere
+\end{equation*}
+\end{proof}
+\origin{counts of $\Uhol\,\Tzero\wedge\Jl$ on every subgraph depend on $D$ alone.}
+\replay{all multigraphs with $|V|=2D$, $|I|=2D+1$, $H\le4$, pebble game at $D$; count $H\le40$: \Repo{subject/foundations/anomaly2/check_enum_T1.py}.}
+
+\begin{theorem}[Theta kernels, $T=1$]\label{thm:thetaT1}
+$\Theta_{abc}\in\mathcal G_{H,1}(2)$; labels, $\lambda_{k,\bullet}$, $\operatorname{Spl}$ of Theorem~\ref{thm:theta}; $\kappa=0$:
+\begin{equation}\label{eq:thetaT1}
+\rbox{\begin{aligned}
+\mathcal K_{\Theta_{abc}}(\lambda;0)&=\frac{(-1)^{\binom H2+ab+1}}2\,\frac{\Gamma(H+\frac32-a)\,\Gamma(H+\frac32-b)\,\Gamma(H+\frac32-c)}{\Gamma(H+\frac32)\,(a-1)!\,(b-1)!\,(c-1)!}\,\operatorname{Spl}\big(\lambda_{1,\bullet};\lambda_{2,\bullet}\,\big|\,\lambda_{3,\bullet}\big)\\
+&=(-1)^{\binom H2+ab+1}\,\frac{2\pi\,(H+1)!}{(2H+2)!}\,\prod_{k=1}^3\frac{(2D-2a_k)!}{(D-a_k)!\,(a_k-1)!}\,\operatorname{Spl}\big(\lambda_{1,\bullet};\lambda_{2,\bullet}\,\big|\,\lambda_{3,\bullet}\big)
+\end{aligned}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Data} Theorem~\ref{thm:theta}, Steps 1--3 ($T$-independent); \eqref{eq:loop}, $n=2$; $\epsilon_\Theta=(-1)^{b-1}$:
+\begin{gather*}
+\Omega_{\Theta_{abc}}=\epsilon(2,H)\,\rho_2\wedge d^H\ell_1\wedge d^H\ell_2=(-1)^{(b-1)H+\binom H2}\,\rho_2\wedge d^HJ_1\wedge d^HJ_2,\\
+\iota_E\textstyle\bigwedge_edt_e\in\epsilon_\Theta\,\R_{>0}\,d\mathsf w_1\wedge d\mathsf w_2\wedge d\sigma_{1,\bullet}\wedge d\sigma_{2,\bullet}\wedge d\sigma_{3,\bullet} .
+\end{gather*}
+\step{2}{Euler form} $C$ of Theorem~\ref{thm:theta}, Step 2; $(\mathbf 1_1-\mathbf 1_3)^{\mathsf T}t\,(\mathbf 1_2-\mathbf 1_3)=R_3$; \eqref{eq:forms}; $R_k=t^{\rm red}/\mathsf w_k$, $E=t^{\rm red}\partial_{t^{\rm red}}$:
+\begin{gather*}
+M=\begin{pmatrix}R_1+R_3&\epsilon_\Theta R_3\\\epsilon_\Theta R_3&R_2+R_3\end{pmatrix},\qquad U=R_1R_2+R_1R_3+R_2R_3=\frac{(t^{\rm red})^2}{\mathsf w_1\mathsf w_2\mathsf w_3},\\
+\Pf\mathcal A=\mathcal A_{12}=\frac{\epsilon_\Theta}{2U}\,\iota_E\big(dR_1\wedge dR_2\wedge dR_3\big)=\frac{\epsilon_\Theta}{2U}\,\iota_E\frac{(t^{\rm red})^2\,dt^{\rm red}\wedge d\mathsf w_1\wedge d\mathsf w_2}{(\mathsf w_1\mathsf w_2\mathsf w_3)^2},\\
+\rho_2=U^{-\frac12}\Pf\mathcal A=\frac{\epsilon_\Theta\,d\mathsf w_1\wedge d\mathsf w_2}{2\sqrt{\mathsf w_1\mathsf w_2\mathsf w_3}} .
+\end{gather*}
+\step{3}{Jacobian} $\rho_2\wedge d\mathsf w_q=0$: the $d\sigma$-components of $dJ_q$; columns $(k,j)$ in label order; $\hat{\mathsf w}$, $\hat{\mathbf e}_k$, $|\mathsf w|$, blocks of Theorem~\ref{thm:theta}, Step 4:
+\begin{gather*}
+d_\sigma J_q=\sum_{k,j}(\mathsf w_q-\delta_{qk})\,\lambda_{k,j}\,d\sigma_{k,j},\qquad \mathcal J_\Theta(\mathsf w)=\det\big[(\hat{\mathsf w}-|\mathsf w|\,\hat{\mathbf e}_k)\otimes\lambda_{k,j}\big],\qquad \deg\mathcal J_\Theta=2H,\\
+\mathsf w_1^{D-a}\mid\mathcal J_\Theta:\ \alpha^1\in\mathsf w_1\C[\mathsf w]\ \text{off chain }1,\ \ H\ \text{columns in block }1;\\ \mathsf w_2^{D-b}\mid\mathcal J_\Theta:\ \alpha^2\in\mathsf w_2\C[\mathsf w]\ \text{off chain }2;\\
+\mathsf w_3^{D-c}\mid\mathcal J_\Theta:\ \text{rows }(\alpha^1+\alpha^2,\,\alpha^2),\ \ \alpha^1+\alpha^2=-\mathsf w_3\ \text{on chains }1,2;\\
+|\mathsf w|^H\mid\mathcal J_\Theta:\ \text{fewer than }H\ \text{factors }|\mathsf w|\ \Rightarrow\ \text{more than }H\ \text{columns in }\hat{\mathsf w}\otimes\C^H;\\
+\mathcal J_\Theta=c_\Theta\,\mathsf w_1^{D-a}\mathsf w_2^{D-b}\mathsf w_3^{D-c}|\mathsf w|^H,\qquad c_\Theta=\big[\mathsf w_1^{D-a}\mathsf w_2^{D-b}\mathsf w_3^{a+b-2}\big]\mathcal J_\Theta;\\
+\text{chain }1\subset\text{block }1,\ \ \text{chain }2\subset\text{block }2:\qquad c_\Theta=(-1)^{a+b+(b-1)(D-a)}\operatorname{Spl}\big(\lambda_{1,\bullet};\lambda_{2,\bullet}\,\big|\,\lambda_{3,\bullet}\big).
+\end{gather*}
+\step{4}{Integral} $|\mathsf w|=1$, volume $1/(a_k-1)!$ per chain; \eqref{eq:dirichlet}; $\Gamma(\frac12+\Z_{\ge0})\subset\Q\sqrt\pi$ (Theorem~\ref{thm:sp}, Step~4):
+\begin{gather*}
+\mathcal K_{\Theta_{abc}}(\lambda;0)=\epsilon_\Theta(-1)^{(b-1)H+\binom H2}\,\frac{\epsilon_\Theta\,c_\Theta}{2\prod_k(a_k-1)!}\int_{\mathsf w_1,\mathsf w_2>0,\ \mathsf w_1+\mathsf w_2<1}\prod_k\mathsf w_k^{D-a_k-\frac12}\,d\mathsf w_1d\mathsf w_2,\\
+\int\prod_k\mathsf w_k^{D-a_k-\frac12}\,d\mathsf w_1d\mathsf w_2=\frac{\prod_k\Gamma(D-a_k+\frac12)}{\Gamma(H+\frac32)},\qquad \Gamma(m+\tfrac12)=\frac{(2m)!\,\sqrt\pi}{4^m\,m!};\\
+2(b-1)+(b-1)H+\tbinom H2+a+b+(b-1)(D-a)\equiv\tbinom H2+ab+1\pmod 2 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero=\rho_2$: half-integer Dirichlet exponents, one factor $\pi$; current factor $\Jl$: $\operatorname{Spl}$ of the interior sources.}
+\replay{Steps 1--4 exact at random points; \eqref{eq:thetaT1} $=$ \texttt{evaluate()}, $H\le4$: \Repo{subject/foundations/anomaly2/check_kernels_T1.py}; $\Gamma$-factor: \Repo{explore/twoloop-universal/VERIFY.md} (C5).}
+
+\begin{theorem}[Two-loop anomaly, $T=1$; \status{P+C}]\label{thm:omega2T1}
+$T=1$, $\kappa=0$; $\mathfrak g$, $\langle\cdot,\cdot\rangle$, $\mathcal I$, $\mathfrak f_\Theta$, $\tau$, $\sgn(\tau)$ as in Theorem~\ref{thm:omega2}; legs $x_1,\dots,x_{2H}$, sources $\lambda_1,\dots,\lambda_{2H}$; $N^{(1)}_2\ne0$:
+\begin{equation}\label{eq:omega2T1-def}
+\mathsf o_2=N^{(1)}_2\sum_{\Theta\in\mathcal G_{H,1}(2)}\frac1{|\Aut\Theta|}\sum_\tau\sgn(\tau)\,\mathcal K_\Theta(\lambda_\tau;0)\,\mathfrak f_\Theta(x_\tau)
+\end{equation}
+$N^{(1)}_2$: loop normalization, not fixed by the theorem ($H=2,4$: Calculation~\ref{calc:quant-N2}); it fixes the overall factor of $\mathsf o_2$ and enters no statement below.
+\begin{equation}\label{eq:omega2T1}
+\rbox{\begin{gathered}
+\mathsf o_2=\text{polarization of }O_2;\qquad O_0=0\ \Rightarrow\ Q_0O_2=0;\qquad \text{class of Lemma~\ref{lem:weight}}:\ O_2=0;\\
+H=0:\ \partial_x\mathsf o_2=0;\qquad \mathfrak g\ \text{Lie algebra},\ H=1:\ \mathsf o_2=0;\\
+H=2:\ \ \mathsf o_2=\frac{\pi N^{(1)}_2}{240}\sum_{\tau\in\mathfrak S_4}\sgn(\tau)\,\det(\lambda_{\tau1},\lambda_{\tau2})\det(\lambda_{\tau3},\lambda_{\tau4})\,\big(2\,\mathfrak f_{\Theta_{223}}-3\,\mathfrak f_{\Theta_{133}}\big)(x_\tau);\\
+H=2,\ \mathfrak g\ \text{simple},\ \mathfrak g\not\cong\mathfrak{sl}_2:\ \ [\mathsf o_2]\ne0\ \ (\text{Theorem~\ref{thm:five-bare}})
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Graphs} Theorem~\ref{thm:omega2}, Step 1, with Proposition~\ref{prop:G2T1}: $O_2=\{\mathcal I^{2H+2}\}^{(2)}/(2H+2)!$, slots $(k,j)$, $\sum_k(a_k-1)=2H$.
+\step{2}{Consistency} Corollary~\ref{cor:phy-bv}: \eqref{eq:phy-linf} at $T=1$; Theorem~\ref{thm:omega2}, Step 2; Corollary~\ref{cor:selection}: $Q_1=0$:
+\begin{equation*}
+Q_0O_2+Q_1O_1+Q_2O_0=0\ \Rightarrow\ Q_0O_2=-Q_2O_0 .
+\end{equation*}
+\step{3}{$H\le1$} Lemma~\ref{lem:weight}. $\Theta_{111}$: no slot. $\Theta_{122}$: slots $(2,1)$, $(3,1)$; \eqref{eq:thetaT1}; $\langle\cdot,[\cdot,\cdot]\rangle$ alternating, $\beta\leftrightarrow\gamma$:
+\begin{gather*}
+\mathcal K_{\Theta_{122}}(\lambda;0)=-\tfrac\pi3\,\lambda_{2,1}\lambda_{3,1},\qquad
+\mathfrak f_{\Theta_{122}}(x_1,x_2)=\sum\langle\mathsf t^\alpha,[\mathsf t^\beta,\mathsf t^\gamma]\rangle\,\big\langle\mathsf t_\alpha,\big[[x_1,\mathsf t_\beta],[x_2,\mathsf t_\gamma]\big]\big\rangle=\mathfrak f_{\Theta_{122}}(x_2,x_1),\\
+\textstyle\sum_{\tau\in\mathfrak S_2}\sgn(\tau)\,\mathcal K_{\Theta_{122}}(\lambda_\tau;0)\,\mathfrak f_{\Theta_{122}}(x_\tau)=\mathcal K_{\Theta_{122}}(\lambda;0)\big(\mathfrak f_{\Theta_{122}}(x_1,x_2)-\mathfrak f_{\Theta_{122}}(x_2,x_1)\big)=0 .
+\end{gather*}
+\step{4}{$H=2$} $\mathcal G_{2,1}(2)=\{\Theta_{133},\Theta_{223}\}$, $|\Aut|=4$; \eqref{eq:thetaT1}; $\det(a,c)\det(b,d)-\det(a,d)\det(b,c)=\det(a,b)\det(c,d)$; slots in label order:
+\begin{gather*}
+\mathcal K_{\Theta_{133}}=-\tfrac\pi{20}\,\det(\lambda_{2,1},\lambda_{2,2})\det(\lambda_{3,1},\lambda_{3,2}),\qquad
+\mathcal K_{\Theta_{223}}=\tfrac\pi{30}\,\det(\lambda_{1,1},\lambda_{2,1})\det(\lambda_{3,1},\lambda_{3,2}),\\
+\tfrac14\big({-\tfrac\pi{20}},\tfrac\pi{30}\big)=\tfrac\pi{240}(-3,2);\\
+\text{same network},\ \langle\cdot,[\cdot,\cdot]\rangle\ \text{alternating}:\ \ \mathfrak f_\Theta=\varsigma_\Theta\cdot\big(\text{colour contraction of }\Theta,\ \text{Section~\ref{sec:five}}\big),\\ \varsigma_\Theta\in\{\pm1\}\ \text{independent of }\mathfrak g;\\
+\mathfrak{sl}_3:\ \varsigma_{\Theta_{133}}=\varsigma_{\Theta_{223}}=-1\ \Rightarrow\ \mathsf o_2\in\C^\times\cdot\big(\text{bare two-loop anomaly of Section~\ref{sec:five}}\big),\\ \text{a nonzero class for simple }\mathfrak g\not\cong\mathfrak{sl}_2 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero=\rho_2$ and current factor $\Jl$ of the theta kernels (Theorem~\ref{thm:thetaT1}) times the colour factor $\mathfrak f_\Theta$; $[\mathsf o_2]\ne0$ and the weight class at $T=1$ (5d $\mathcal N=2$ minimal twist): Section~\ref{sec:five}.}
+
+\begin{calculation}[Two-loop checks, $T=1$; \status{C}]\label{calc:anom2T1}
+input: scripts in \Repo{subject/foundations/anomaly2}, exact rationals, $\pi$ as a label; output: passed/run:
+\begin{equation}\label{eq:anom2T1-checks}
+\footnotesize
+\begin{array}{lll}
+\text{statement}&\text{range}&\text{result}\\\hline
+\text{Prop.~\ref{prop:G2T1}, multigraphs }|V|=2D,\ |I|=2D+1&H\le4&1,11,110,1067,10218\ \text{classes}\\
+|\mathcal G_{H,1}(2)|=p_{\le3}(H)&H\le40&41/41\\
+\text{Thm.~\ref{thm:thetaT1}, Steps 1 (orientation), 2, 3; density }\Omega_{\Theta_{abc}}&H\le4&22,11,33;\ 22\ \text{(all)}\\
+\text{Dirichlet integral, half-integer exponents}&H\le4&11/11\\
+\eqref{eq:thetaT1}=\texttt{evaluate()},\ \text{general; anomaly}&H\le4&33/33;\ 33/33\\
+\text{Calc.~\ref{calc:controls}: }\Theta_{1DD}&(0,1)\text{--}(5,1)&6/6\\
+\text{Sec.~\ref{sec:five}}:\ \mathcal K_{\Theta_{133}},\,\mathcal K_{\Theta_{223}};\ \ \mathfrak f_\Theta=-(\text{colour contraction})&\mathfrak{sl}_{2,3,4}&6/6;\ 3/3\\
+\text{record }(1,1):\ \mathcal K_{\Theta_{122}}=\tfrac\pi3\mathsf l^2\ \ (\lambda_{2,1}=-\lambda_{3,1}=\mathsf l)&H=1&3/3\\
+H=1:\ \mathsf o_2=0\ \ (\text{unsigned sum}\ne0)&\mathfrak{gl}_{2,3},\mathfrak{sl}_{2,3},\mathfrak{so}_4&10/10\ (10/10)\\
+H=2:\ \eqref{eq:omega2T1-def}=\text{boxed formula};\ \mathsf o_2\ne0&\mathfrak{sl}_2,\mathfrak{sl}_3,\mathfrak{gl}_2&3/3;\ 3/3
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{Pfaffian factor $\Tzero=\rho_2$ and current factor $\Jl$ of the theta kernels; colour factor $\mathfrak f_\Theta$.}
+\replay{\texttt{check\_enum\_T1.py}, \texttt{check\_kernels\_T1.py}, \texttt{check\_omega2\_T1.py}, logs, record \texttt{ANOMALY2.md} in \Repo{subject/foundations/anomaly2}.}
+
+\begin{calculation}[Loop normalization $N^{(1)}_2$ at $H=2,4$; \status{C}]\label{calc:quant-N2}
+$T=1$, $\mathfrak g=\mathfrak{sl}_3$; dictionary $F_c\mapsto v_H\,c|_C$ ($c$ on the Cartan plane waves) of Section~\ref{sec:nine}; $(-1)_\xi$, $\sigma_W$: reordering signs:
+\begin{equation}\label{eq:quant-N2}
+\begin{gathered}
+v_H=(-1)^{\binom H2}(-2\mathrm i)^H=2^H,\qquad (-1)_\xi=(-1)^{2H-1},\qquad \sigma_W=-1,\qquad \tilde R=(-1)^{H/2}16^H;\\
+\rbox{N^{(1)}_2=v_H^{-2}\,(-1)_\xi\,\sigma_W\,\tilde R\,(4\pi)^{-(2H+1)}=-\frac1{64\pi^5}\ \ (H=2),\qquad \frac1{1024\pi^9}\ \ (H=4)}
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{Pfaffian factor $\Tzero=\rho_2$ and current factor $\Jl$ of \eqref{eq:thetaT1} on test fields; calibration $H=2$: the same code gives $a^2=\frac9{256\pi^4}$, the two-loop value of Section~\ref{sec:five}; 9d use: Section~\ref{sec:nine}.}
+\replay{\Repo{subject/physics/ninedim/nd_route2.log}; record \Repo{subject/physics/ninedim/NINEDIM.md} §3; calibration \Repo{subject/physics/ninedim/nd_assemble.log}.}
+
+\subsection{Boundaries}\label{sec:phy-bdry}
+
+\begin{definition}[Physical boundary conditions]\label{def:phy-bdryphys}
+$T\ge1$, $\mathcal D_{\rm bd}=\{a_\partial\}$, uniform sign $\eta^{a_\partial}_e\equiv\eta_\partial$ (Definition~\ref{def:bdry}); matter pair $(\varphi,\varphi^\vee)$, $e(0)=\varphi$; gauge multiplet $(\mathbf A,\mathbf B)$, $e(0)=\mathbf A$; $u=u^{a_\partial}$ \cite{CDG}:
+\begin{equation}\label{eq:phy-bdryphys}
+\begin{array}{l|cc}
+&\text{Neumann}&\text{Dirichlet}\\\hline
+\text{matter}&\varphi^\vee|_{u=0}=0\iff\eta_\partial=-1&\varphi|_{u=0}=0\iff\eta_\partial=+1\\
+\text{gauge}&\mathbf B|_{u=0}=0\iff\eta_\partial=-1&\mathbf A|_{u=0}=0\iff\eta_\partial=+1
+\end{array}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Boundary factor of a cycle]\label{prop:phy-bdrycycle}
+$(H,T)=(0,1)$, $\mathcal D_{\rm bd}=\{0\}$; $C_m$: edges $(k\to k+1\bmod m)$, $V_b=V$, $V_f=\varnothing$, $\kappa=0$:
+\begin{equation}\label{eq:phy-bdrycycle}
+\rbox{\int_{X_b}\Big(\bigwedge_e\mathsf P^{\rm bd}_e\Big)e^{\rm src}_{\rm bd}=2^{-m-1}\Big[\prod_e(1+\eta_e)-\prod_e(1-\eta_e)\Big]=\begin{cases}\eta/2&\eta_e\equiv\eta\\ 0&\eta\ \text{mixed}\end{cases}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Rank} $B^o$ square, $\det B^o=1-\prod_eo_e$; $\mathcal S_{\rm adm}=\{o:\prod_eo_e=-1\}$, $|\mathcal S_{\rm adm}|=2^{m-1}$; $N-|V_b|=0$: $\mathsf G^o=1$.
+\step{2}{Weights} $U^o=(\det B^o)^2=4$, $\mathsf e^o=\det B^o=2$, $\mathsf e^o(U^o)^{-1/2}=1$, $\Phi^o=0$; \eqref{eq:bdry} as in Calculation~\ref{calc:bdry}:
+\begin{equation*}
+2^{-m}\sum_{o\in\mathcal S_{\rm adm}}\ \prod_{e:\,o_e=-1}\eta_e=2^{-m}\cdot\tfrac12\Big[\sum_o\prod_{o_e=-1}\eta_e-\sum_o\prod_eo_e\prod_{o_e=-1}\eta_e\Big]=2^{-m-1}\Big[\prod_e(1+\eta_e)-\prod_e(1-\eta_e)\Big].\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero$ in the boundary direction: image signs weighted by $\eta(o)$; $m=2$: \eqref{eq:bdrybubble}.}
+\replay{exact for $m\le7$, quadrature, controls: \Repo{subject/physics/boundary/bdry_bubble.py}, \Repo{subject/physics/boundary/bdry_bubble.log}.}
+
+\begin{proposition}[One-loop boundary polygon]\label{prop:phy-bdrypoly}
+$T\ge1$, Definition~\ref{def:phy-bdryphys}, $V_b=V$, $\kappa=0$; $\Omega^{(H,T)}$, $\Omega^{(H,T)}_\partial$: $\Omega_{C_m}$ at $(H,T)$ without, with the boundary; $\mathsf o^\partial_1$: $\mathsf o_1$ of Calculation~\ref{calc:phy-anomaly} with $\Omega^{(H,0)}\to\Omega^{(H,1)}_\partial$:
+\begin{equation}\label{eq:phy-bdrypoly}
+\rbox{\begin{gathered}\Omega^{(H,T)}_\partial=\varsigma_H\,\frac{\eta_\partial}2\,\Omega^{(H,T-1)},\qquad \varsigma_H=(-1)^{H^2(H+1)/2};\\ T=1:\ \ \mathsf o^\partial_1=\varsigma_H\,\frac{\eta_\partial}2\,\mathsf o_1;\qquad T\ge2:\ \ \Omega^{(H,T)}_\partial=0\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Factor} \eqref{eq:phy-bdrycycle} in the direction $a_\partial$; the other directions as in \eqref{eq:bdry}.
+\step{2}{Sign} The fibre reordering sign of Theorem~\ref{thm:bdry} changes by $\binom{H+1}2H+H(H+1)\equiv\frac{H^2(H+1)}2\pmod2$.
+\step{3}{Sums} $T=1$: the sum of Calculation~\ref{calc:phy-anomaly}, term by term; $T\ge2$: $\Omega^{(H,T-1)}\ni\rho_1=0$ \eqref{eq:square}. \qedhere
+\end{proof}
+\origin{Pfaffian factor $\Tzero$: boundary direction $\to\frac{\eta_\partial}2$; bulk real directions at one loop $\to0$.}
+\replay{$H=1,\dots,5$; $(H,T)=(1,2)$: \Repo{subject/physics/boundary/bdry_bubble.log}, \Repo{subject/physics/boundary/bdry_rows.log}.}
+
+\begin{proposition}[No boundary in a holomorphic direction]\label{prop:phy-bdryhol}
+$\sigma$ an involution of $\C\times\R$ with $\sigma^*dz\in C^\infty(\C\times\R)\,dz$:
+\begin{equation}\label{eq:phy-bdryhol}
+\rbox{\mathrm{Fix}(\sigma)\ne\{\mathrm{Im}\,z=0\}\times\R}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\sigma^*z=f(z)$, $f$ holomorphic, $f\circ f=\mathrm{id}$, $f$ affine; $\sigma=(f(z),g(z,u))$, $h=g-u$:
+\begin{equation*}
+f=-z+b:\ \mathrm{Fix}(\sigma)\subset\{\tfrac b2\}\times\R;\qquad f=z:\ h\circ\sigma=-h\ \Rightarrow\ \forall z\ \exists u:\ h(z,u)=0\ \Rightarrow\ \mathrm{pr}_\C\,\mathrm{Fix}(\sigma)=\C .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: a holomorphic direction admits no image sign, so $\mathcal D_{\rm bd}$ of Definition~\ref{def:bdry} consists of real directions.}
+\replay{the Schwarz image $(z,u)\mapsto(\bar z,u)$: propagator not closed mod $dz$, Gaussian not real-diagonal: \Repo{subject/physics/boundary/bdry_holo.py}, \Repo{subject/physics/boundary/bdry_holo.log}.}
+

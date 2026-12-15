@@ -1,0 +1,15 @@
+# regex	symbol	label	meaning
+\\nu(?![A-Za-z])	$\nu$	prop:chain	number of chains
+v_\\pm|v_\+|v_-	$v_\pm$	prop:loc-kron|prop:chain	terminals
+(?<![A-Za-z\\])R_i(?![A-Za-z])	$R_i$	prop:spmove	chain resistance
+t\^\{\\rm red\}	$t^{\rm red}$	prop:spmove	reduced time
+\\mathsf w_i	$\mathsf w_i$	prop:spmove	current division
+\\sigma_\{i,k\}	$\sigma_{i,k}$	prop:spmove	barycentric weight
+\\hat\\lambda_i	$\hat\lambda_i$	prop:spmove	chain source
+Q_\{i,j\}	$Q_{i,j}$	prop:spmove	partial source sums
+\\varrho	$\varrho$	ax:ear	ear parameter
+t_\*	$t_*$	def:loc-contracted|ax:ear	retained time
+G\^\*	$G^*$	thm:duality	planar dual
+\\mathrm\{Y0\}|\\mathrm\{Y1\}	$\mathrm{Y0}$, $\mathrm{Y1}$	calc:reach	star moves
+\\mathcal R(?![A-Za-z])	$\mathcal R$	calc:reach	class reducible by S, P, Y0
+\\varsigma_\{\\rm ear\}	$\varsigma_{\rm ear}$	ax:ear	edge-permutation sign of the ear

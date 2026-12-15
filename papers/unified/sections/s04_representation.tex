@@ -1,0 +1,407 @@
+\section{Unified Schwinger representation: bulk, fixed and boundary vertices}\label{sec:representation}
+\storyline{Why is the kernel the graph integral with bulk, fixed and boundary vertices, what is it in loop currents, and why does the topological momentum drop out?}{\eqref{eq:fixed}, \eqref{eq:bdry}, \eqref{eq:loop}, \eqref{eq:uv}, \eqref{eq:unified}}
+
+\begin{definition}[Fixed vertices]\label{def:fixed}
+$V=V^a_b\sqcup V^a_f$ per direction $a$, $X^a_f$ prescribed, $B=(B^a_b\ B^a_f)$, $\Lambda^a=B^{\mathsf T}t^{-1}B$ in blocks $bb,bf,ff$; antiholomorphic sources $\tilde\lambda_v\in\C^H$:
+\begin{gather}
+e^{\rm src}=\prod_{\rm hol}e^{\mathsf j_a^{\mathsf T}z^a_b+\tilde{\mathsf j}_a^{\mathsf T}\bar z^a_b}\prod_{\rm real}e^{2\mathsf j_a^{\mathsf T}u^a_b},\notag\\
+\mathsf j_a=(\lambda^i_v)_{v\in V^a_b},\ \ \tilde{\mathsf j}_a=(\tilde\lambda^i_v)_{v\in V^a_b}\ \ (a=T+i-1),\qquad \mathsf j_a=(\mathrm i\kappa^\mu_v)_{v\in V^a_b}\ \ (a=\mu-1),\notag\\
+\mathsf h_a=-(\Lambda^a_{bb})^{-1}\Lambda^a_{bf},\qquad \Sigma_a=\Lambda^a_{ff}-\Lambda^a_{fb}(\Lambda^a_{bb})^{-1}\Lambda^a_{bf},\qquad
+\bar J^a=t^{-1}\big(B_b(\Lambda^a_{bb})^{-1}\mathsf j_a+(B_f+B_b\mathsf h_a)X^a_f\big),\notag\\
+C^aB^a_b=0,\quad n_a=N-|V^a_b|,\quad M_a=C^atC^{a\mathsf T},\quad U_a=\det M_a,\quad
+\Psi^a_r=\sum_eC^a_{re}\big((B_f\,dX^a_f)_e-\bar J^a_e\,dt_e\big),\notag\\
+\mathcal A^a=-\tfrac12\,dM_aM_a^{-1}\wedge dM_a\ (\text{real}),\quad \mathcal A^a=0\ (\text{hol}),\qquad
+\mathsf G_a=\Big\langle\bigwedge_{r=1}^{n_a}\big(\Psi^a_r+\delta\psi^a_r\big)\Big\rangle_{\langle\delta\psi_r\delta\psi_s\rangle=\mathcal A^a_{rs}},\notag\\
+\varsigma_{\rm fix}=(-1)^{\binom N2\binom D2+\sum_{a<a'}n_a|V^{a'}_b|}\prod_a\frac{\det(B_b^{a\mathsf T}B^a_b)}{\det\binom{B_b^{a\mathsf T}}{C^a}},\notag\\
+\Phi=\sum_{\rm hol}\big[-z^{a\mathsf T}_f\Sigma_a\bar z^a_f+\mathsf j_a^{\mathsf T}\mathsf h_az^a_f+\tilde{\mathsf j}_a^{\mathsf T}(\Lambda^a_{bb})^{-1}\mathsf j_a+\tilde{\mathsf j}_a^{\mathsf T}\mathsf h_a\bar z^a_f\big]
++\sum_{\rm real}\big[-u^{a\mathsf T}_f\Sigma_au^a_f+2\mathsf j_a^{\mathsf T}\mathsf h_au^a_f+\mathsf j_a^{\mathsf T}(\Lambda^a_{bb})^{-1}\mathsf j_a\big].\label{eq:fixedprop}
+\end{gather}
+$\mathsf h_a$: harmonic extension; $\Sigma_a$: Schur complement on fixed vertices; $n_a$: relative loop number.
+\end{definition}
+
+\begin{theorem}[Fixed-vertex representation]\label{thm:fixed}
+Every component of $\Gamma$ meets $V^a_f$ for every $a$; $t\in\R^I_{>0}$ fixed; no self-loops; measure $\int_\C e^{-|z|^2}=\int_\R e^{-u^2}=1$:
+\begin{equation}\label{eq:fixed}
+\rbox{\int_{X_b}\Big(\bigwedge_{e}\mathsf P_e\Big)e^{\rm src}=\varsigma_{\rm fix}\prod_aU_a^{-w_a}\;e^{\Phi}\;\mathsf G_0\wedge\mathsf G_1\wedge\dots\wedge\mathsf G_{D-1}}
+\end{equation}
+\begin{equation*}
+\begin{gathered}
+V^a_f=\{v_*\},\ X_f=0,\ \tilde\lambda=0:\quad \mathsf G_{\mu-1}=(-1)^n\mathsf G^\mu,\quad \mathsf G_{T+i-1}=(-1)^n\textstyle\prod_r\psi^i_r,\\
+\text{\eqref{eq:fixed}}=\varsigma^{\rm ext}\,\Omega^\kappa_\Gamma,\qquad
+\varsigma^{\rm ext}=(-1)^{\binom N2\binom D2+nD+(|V|-1)\,n\binom D2}.
+\end{gathered}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+\step{1}{Top component} One direction; $\theta_e=(B_bdX_b)_e+\varphi_e$, $\varphi_e=(B_fdX_f)_e-\bar J_edt_e$, $G=\binom{B_b^{\mathsf T}}{C}$; Kirchhoff forest count $|\det G|=\det B_b^{\mathsf T}B_b$:
+\begin{equation*}
+\Big(\bigwedge_e\theta_e\Big)_{{\rm top}\ dX_b}=\frac{\det(B_b^{\mathsf T}B_b)}{\det G}\,[dX_b]\wedge\bigwedge_r(C\varphi)_r ;
+\end{equation*}
+reordering $\bigwedge_e\bigwedge_a\to\bigwedge_a\bigwedge_e$ and $[dX^a_b]$ to the left: $(-1)^{\binom N2\binom D2+\sum_{a<a'}n_a|V^{a'}_b|}$.
+\step{2}{Gaussian} $\sum_e|X_e|^2/t_e=X^{\mathsf T}\Lambda\bar X$; completing the square in $X_b$, $\Lambda_{bb}:=\Lambda^a_{bb}$, $\mathsf j:=\mathsf j_a$, $\tilde{\mathsf j}:=\tilde{\mathsf j}_a$:
+\begin{gather*}
+\int e^{-z_b^{\mathsf T}\Lambda_{bb}\bar z_b+(\mathsf j-\Lambda_{bf}\bar z_f)^{\mathsf T}z_b+(\tilde{\mathsf j}-\Lambda_{bf}z_f)^{\mathsf T}\bar z_b}=\det\Lambda_{bb}^{-1}\,e^{(\tilde{\mathsf j}-\Lambda_{bf}z_f)^{\mathsf T}\Lambda_{bb}^{-1}(\mathsf j-\Lambda_{bf}\bar z_f)},\\
+\langle u_b\rangle=\Lambda_{bb}^{-1}\mathsf j+\mathsf hu_f,\qquad \operatorname{Cov}u_b=\tfrac12\Lambda_{bb}^{-1};
+\end{gather*}
+holomorphic: exponent linear in $\tilde{\mathsf j}$, so $\langle\prod\bar z\rangle=\prod\langle\bar z\rangle$ and $\mathsf G^{\rm hol}_a=\bigwedge_r\Psi^a_r$.
+\step{3}{Covariance} $\Pi_1=t^{-\frac12}B_b\Lambda_{bb}^{-1}B_b^{\mathsf T}t^{-\frac12}$, $\Pi_2=t^{\frac12}C^{\mathsf T}M^{-1}Ct^{\frac12}$, $\Pi_1\Pi_2=0$, $\operatorname{rk}\Pi_1+\operatorname{rk}\Pi_2=N$:
+\begin{equation*}
+\operatorname{Cov}(\bar J)=\tfrac12\big(t^{-1}-C^{\mathsf T}M^{-1}C\big),\qquad \langle\delta\psi_r\delta\psi_s\rangle=-\tfrac12\big(dM\,M^{-1}\wedge dM\big)_{rs}=\mathcal A_{rs};\quad \eqref{eq:isserlis}\Rightarrow\mathsf G_a .
+\end{equation*}
+\step{4}{Normalization} $K=(B_b,\ tC^{\mathsf T})$: $GK=\big(\begin{smallmatrix}B_b^{\mathsf T}B_b&*\\0&M\end{smallmatrix}\big)$, $K^{\mathsf T}t^{-1}K=\operatorname{diag}(\Lambda_{bb},M)$:
+\begin{equation*}
+U_a=\Big(\prod_et_e\Big)\det\Lambda^a_{bb},\qquad \prod_et_e^{-w_a}(\det\Lambda^a_{bb})^{-w_a}=U_a^{-w_a};
+\end{equation*}
+exponents of Step 2 sum to $\Phi$. Bulk: $\Phi=-P_\kappa$, $U_a=U$, $\det G=\det(B^{\mathsf T}B)$ (Step~1, $\det G>0$ by Definition~\ref{def:cycles}); direction order of Axiom~\ref{ax:spacetime}:
+\begin{equation*}
+\begin{gathered}
+\bar J^{T+i-1}=y^i,\quad \bar J^{\mu-1}=\mathrm i\bar w^\mu,\quad \Psi^{T+i-1}_r=-\psi^i_r,\quad \Psi^{\mu-1}_r=-\mathrm i\bar\psi^\mu_r,\quad \delta\psi\mapsto-\delta\psi,\\
+\varsigma_{\rm fix}=(-1)^{\binom N2\binom D2+(|V|-1)n\binom D2}=(-1)^{nD}\varsigma^{\rm ext}.
+\end{gathered}\qedhere
+\end{equation*}
+\end{proof}
+\origin{$\prod_aU_a^{-w_a}$ produces $\Uhol$ and the $U^{-T/2}$ of $\Ttop$; $\mathsf G_a$ produces $\Jl$ (hol) and $\mathsf G^\mu$ (real).}
+\replay{exact identity of all $dt$, $dX_f$ coefficients on $60$ random graphs and the $\C^3$ chain; bulk case against the engine density on $17$ graphs: \Repo{subject/foundations/defects/check_defect.py}.}
+
+\Needspace{13\baselineskip}
+\begin{definition}[Boundary directions]\label{def:bdry}
+$\mathcal D_{\rm bd}\subseteq\{a:\ w_a=\tfrac12\}$; $a\in\mathcal D_{\rm bd}$: $u^a_v\in[0,\infty)$ for $v\in V^a_b$, $\eta^a\in\{\pm1\}^I$ (scalar image signs, Definition~\ref{def:phy-bdryphys}); image signs $o^a\in\{\pm1\}^I$, $o^a\equiv1$ for $a\notin\mathcal D_{\rm bd}$:
+\begin{equation}\label{eq:bdryprop}
+\begin{gathered}
+B^{o}_{ev}=\delta_{v,e(0)}-o_e\,\delta_{v,e(1)},\qquad \mathcal H_t(x)=t^{-\frac12}e^{-x^2/t}\Big(dx-\frac xt\,dt\Big),\qquad \mathsf P^{\rm bd}_e=p^0_e\wedge\dots\wedge p^{D-1}_e,\\
+p^a_e=\mathcal H_{t_e}\big((B^{+}u^a)_e\big)+\eta^a_e\,\mathcal H_{t_e}\big((B^{-}u^a)_e\big)\ \ (a\in\mathcal D_{\rm bd}),\\
+p^a_e=\text{factor $a$ of }\mathsf P_e\text{ in \eqref{eq:propagator}}\ \ (a\notin\mathcal D_{\rm bd}),\qquad
+\chi^a_v=(-1)^{|\{e:\,e(0)=v\}|}\prod_{e\ni v}\eta^a_e,\\
+\gamma^a_v=\tfrac12\big(e^{2\mathrm i\kappa^a_vu^a_v}-\chi^a_v\,e^{-2\mathrm i\kappa^a_vu^a_v}\big),\qquad
+e^{\rm src}_{\rm bd}=e^{\rm src}\big|_{e^{2\mathrm i\kappa^a_vu^a_v}\to\gamma^a_v\ (a\in\mathcal D_{\rm bd})},\qquad
+\eta(o)=\prod_{a\in\mathcal D_{\rm bd}}\ \prod_{e:\,o^a_e=-1}\eta^a_e,\\
+\mathcal S_{\rm adm}=\big\{o:\ \Lambda^{o}_{a,bb}:=(B^{o^a}_b)^{\mathsf T}t^{-1}B^{o^a}_b\succ0\ \ \forall a\big\},\qquad
+\varsigma^o_{\rm fix},\ \Phi^o,\ \mathsf G^o_a:\ \text{Definition~\ref{def:fixed} with }B\to B^{o^a},\\
+U^o_a=\prod_et_e\,\det\Lambda^o_{a,bb}=(\mathsf e^o_a)^2\det M^o_a,\qquad
+\mathsf e^o_a=\frac{\det(B^{o\mathsf T}_bB^o_b)}{\det\binom{B^{o\mathsf T}_b}{C^o_a}}\in\Q^\times .
+\end{gathered}
+\end{equation}
+$B^\pm=B^o$ at $o\equiv\pm1$; $\mathcal H_t$: half-line heat form; $\gamma^a_v$: boundary source factor.
+\end{definition}
+
+\begin{theorem}[Boundary representation]\label{thm:bdry}
+$t\in\R^I_{>0}$ fixed; no self-loops; $u^a_f\in\R$; measure $d\mu=\prod_{v\in V^a_b}\pi^{-\frac12}du^a_v$ on $[0,\infty)^{V^a_b}$ and on $\R^{V^a_b}$:
+\begin{equation}\label{eq:bdry}
+\rbox{\int_{X_b}\Big(\bigwedge_e\mathsf P^{\rm bd}_e\Big)e^{\rm src}_{\rm bd}=2^{-\sum_{a\in\mathcal D_{\rm bd}}|V^a_b|}\sum_{o\in\mathcal S_{\rm adm}}\eta(o)\,\varsigma^o_{\rm fix}\prod_a(U^o_a)^{-w_a}\;e^{\Phi^o}\;\mathsf G^o_0\wedge\dots\wedge\mathsf G^o_{D-1}}
+\end{equation}
+\begin{equation*}
+\begin{gathered}
+o\in\mathcal S_{\rm adm}\iff\text{every component of }\Gamma\text{ disjoint from }V^a_f\text{ has a cycle with }\textstyle\prod_{e}o^a_e=-1\ \ \forall a,\\
+\mathcal D_{\rm bd}=\emptyset:\ \eqref{eq:bdry}=\eqref{eq:fixed}.
+\end{gathered}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+\step{1}{Images} Expand each $p^a_e$; $\mathsf P^o_e$: $p^a_e\mapsto\mathcal H_{t_e}\big((B^{o^a}u^a)_e\big)$ $(a\in\mathcal D_{\rm bd})$; $R_v:u^a_v\mapsto-u^a_v$, $o'_e=-o_e$ for $e\ni v$, $\mathcal H_t(-x)=-\mathcal H_t(x)$:
+\begin{equation*}
+\begin{gathered}
+\bigwedge_e\mathsf P^{\rm bd}_e=\sum_o\eta(o)\bigwedge_e\mathsf P^o_e,\qquad
+R_v^*\mathcal H_{t_e}\big((B^ou)_e\big)=(-1)^{[v=e(0)]}\mathcal H_{t_e}\big((B^{o'}u)_e\big),\\
+\eta(o')=\eta(o)\prod_{e\ni v}\eta^a_e,\qquad R_v^*\Big(\bigwedge_e\mathsf P^{\rm bd}_e\Big)=\chi^a_v\bigwedge_e\mathsf P^{\rm bd}_e .
+\end{gathered}
+\end{equation*}
+\step{2}{Parity} $\bigwedge_e\mathsf P^{\rm bd}_e=\sum_\omega f_\omega\,[dX_b]\wedge\omega+(\text{lower in }du^a_b)$, $R_v^*[du^a_b]=-[du^a_b]$, $R_v^*\omega=\omega$:
+\begin{equation*}
+f_\omega\circ R_v=-\chi^a_v\,f_\omega,\qquad \gamma^a_v\circ R_v=-\chi^a_v\,\gamma^a_v\quad\Longrightarrow\quad f_\omega\,\gamma^a_v\ \text{even in }u^a_v .
+\end{equation*}
+\step{3}{Unfolding} $\prod_v\gamma^a_v=2^{-|V^a_b|}\sum_{\rho\in\{\pm1\}^{V^a_b}}\prod_{\rho_v=-1}(-\chi^a_v)\,e^{2\mathrm i(\rho\kappa^a)^{\mathsf T}u^a_b}$, substitution $u\to\rho u$:
+\begin{equation*}
+\int_{[0,\infty)^{V^a_b}}f_\omega\prod_v\gamma^a_v\,d\mu=2^{-|V^a_b|}\int_{\R^{V^a_b}}f_\omega\prod_v\gamma^a_v\,d\mu=2^{-|V^a_b|}\int_{\R^{V^a_b}}f_\omega\,e^{2\mathrm i\kappa^{a\mathsf T}u^a_b}\,d\mu .
+\end{equation*}
+\step{4}{Rank} $\ker B^o_b=\{x:\ x_{e(0)}=o_ex_{e(1)},\ x|_{V_f}=0\}$; $o\notin\mathcal S_{\rm adm}$: all maximal minors of $B^o_b$ vanish, $f^o_\omega=0$; $o\in\mathcal S_{\rm adm}$: $\Lambda^o_{a,bb}\succ0$.
+\step{5}{Normalization} $G=\binom{B^{o\mathsf T}_b}{C^o}$, $K=(B^o_b,\ tC^{o\mathsf T})$; Step~1 of Theorem~\ref{thm:fixed} with $\det G\ne\pm\det B_b^{\mathsf T}B_b$:
+\begin{equation*}
+\begin{gathered}
+\Big(\bigwedge_e\theta^o_e\Big)_{{\rm top}\ dX_b}=\mathsf e^o\,[dX_b]\wedge\bigwedge_r(C^o\varphi)_r,\\
+\det G\det K=\det(B_b^{\mathsf T}B_b)\det M^o,\qquad (\det K)^2=\prod_et_e\det\Lambda^o_{bb}\det M^o .
+\end{gathered}
+\end{equation*}
+\step{6}{Assembly} $(\mathsf e^o)^2\det M^o=U^o$; Steps~2--4 of Theorem~\ref{thm:fixed} per $o\in\mathcal S_{\rm adm}$; Steps~1--5 give \eqref{eq:bdry}. \qedhere
+\end{proof}
+\origin{Pfaffian factor $\Ttop$ of the boundary directions: image sum over $o$, $(U^o_a)^{-1/2}$, $\mathsf G^o_a$; $\mathcal D_{\rm bd}=\emptyset$ recovers Theorem~\ref{thm:fixed}.}
+\replay{every $dt$, $dX_f$ coefficient against exact half-line integration, $48/48$ random graphs; record \Repo{subject/foundations/boundary/BOUNDARY.md}, \Repo{subject/foundations/boundary/check_boundary.py}.}
+
+\begin{calculation}[Half-space bubble]\label{calc:bdry}
+\step{1}{Graph} Figure~\ref{fig:bdry}: $e_0=(0,1)$, $e_1=(1,0)$, $(H,T)=(0,1)$, $\mathcal D_{\rm bd}=\{0\}$, $V_f=\emptyset$, $\eta^0\equiv\eta\in\{\pm1\}$.
+\step{2}{Rules} \eqref{eq:bdryprop}:
+\begin{equation*}
+\chi_0=\chi_1=-1,\quad \mathcal S_{\rm adm}=\{(+,-),(-,+)\},\quad \det B^o=1-o_0o_1=2,\quad \mathsf e^o=2,\quad U^o=4,\quad \eta(o)=\eta .
+\end{equation*}
+\step{3}{Integral} Theorem~\ref{thm:bdry}, $n_0=0$, $\Phi^o=-\kappa^{\mathsf T}(\Lambda^o_{bb})^{-1}\kappa$, $(B^{(+,-)})^{-\mathsf T}\kappa=\tfrac12(\kappa_0-\kappa_1,\kappa_0+\kappa_1)$:
+\begin{equation*}
+\int_{[0,\infty)^2}\big(p_{e_0}\wedge p_{e_1}\big)\,\gamma_0\gamma_1\,d\mu=2^{-2}\sum_{o\in\mathcal S_{\rm adm}}\eta\,\mathsf e^o(U^o)^{-\frac12}e^{\Phi^o}=\frac\eta4\sum_{o\in\mathcal S_{\rm adm}}e^{-\kappa^{\mathsf T}(\Lambda^o_{bb})^{-1}\kappa} .
+\end{equation*}
+\step{4}{Value}
+\begin{equation}\label{eq:bdrybubble}
+\rbox{\frac\eta4\Big[e^{-\frac14(t_0(\kappa_0-\kappa_1)^2+t_1(\kappa_0+\kappa_1)^2)}+e^{-\frac14(t_0(\kappa_0+\kappa_1)^2+t_1(\kappa_0-\kappa_1)^2)}\Big]\ \overset{\kappa=0}{=}\ \frac\eta2}
+\end{equation}
+\end{calculation}
+\origin{Pfaffian factor $\Ttop$ of the boundary direction at $n_0=0$: the image determinant $\mathsf e^o=2$ and $U^o=4$.}
+\replay{\Repo{subject/foundations/boundary/check_boundary.py} (quadrature on $[0,\infty)^2$, $\mathcal D_{\rm bd}=\{0\}$).}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[thick] (0,-1.1)--(0,1.1); \node[lab,above] at (0,1.1) {$u=0$};
+\fill[gray!15] (0,-1.1) rectangle (-0.15,1.1);
+\node[vx,label=above:$0$] (a) at (1.2,0.5) {}; \node[vx,label=below:$1$] (b) at (2.8,-0.5) {};
+\draw[oe] (a) to[bend left=40] node[lab,above right]{$e_0$} (b); \draw[oe] (b) to[bend left=40] node[lab,below left]{$e_1$} (a);
+\node[circle,draw,densely dashed,inner sep=2.4pt,label=above:$\bar0$] (ai) at (-1.2,0.5) {}; \node[circle,draw,densely dashed,inner sep=2.4pt,label=below:$\bar1$] (bi) at (-2.8,-0.5) {};
+\draw[dashed] (a)--(bi); \draw[dashed] (b)--(ai);
+\node[lab,anchor=west] at (3.3,0) {$o=(+,-)$: $u_0-u_1$, $u_1+u_0$};
+\end{tikzpicture}
+\caption{Half-space bubble: image vertices $\bar v$ at $-u_v$; an edge with $o_e=-1$ joins a vertex to the image of its partner (Calculation~\ref{calc:bdry}).}
+\label{fig:bdry}
+\end{figure}
+
+
+\begin{axiom}[Graph weight; imported \cite{LLC,GKW,WangWilliams}; \status{S}]\label{ax:weight}
+$n$-loop weight of $\Gamma$ in the theory of Axiom~\ref{ax:propagator}, regulated propagators $\int_\varepsilon^L\mathsf P_e$:
+\begin{equation}\label{eq:weight}
+\mathcal F^{\varepsilon,L}_\Gamma=(-1)^{\frac{n(n+1)}2}c_{H,T}^{\,n}\,\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m).
+\end{equation}
+\end{axiom}
+\origin{source conventions: $(-1)^{n(n+1)/2}$ from \cite{LLC} ($H=2$), Section~\ref{sec:six} ($H=3$), twisted 11d supergravity \cite{RaghavendranSaberiWilliams} ($H=5$, $T=1$; source S3): \Repo{code/htk/CONVENTIONS.md} §3.}
+\replay{\Repo{code/tests/test_known.py} (\texttt{test\_S1\_fans}, \texttt{test\_S2\_box}, \texttt{test\_S3\_extraction\_signs}).}
+
+\begin{lemma}[Loop currents]\label{lem:loop}
+$y=y^0+C^{\mathsf T}\ell$, $y^0$ independent of $t$ with $B^{\mathsf T}y^0=\lambda$; $\ell_r\in\C^H$ the loop currents; $d^H\ell_r=d\ell^1_r\wedge\dots\wedge d\ell^H_r$:
+\begin{equation}\label{eq:loop}
+\rbox{\Uhol\,\Jl=\epsilon(n,H)\bigwedge_{r=1}^nd^H\ell_r,\qquad \epsilon(n,H)=(-1)^{nH+\binom n2\binom H2},\qquad \Omega_\Gamma=\epsilon(n,H)\,\rho_n^{\,T}\wedge\bigwedge_rd^H\ell_r}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$Cty=CB\Lambda^{-1}\lambda=0$; $d$ of it, $dy=C^{\mathsf T}d\ell$:
+\begin{equation*}
+\begin{gathered}
+\psi_r=\sum_eC_{re}y_e\,dt_e=-\sum_eC_{re}t_e\,dy_e=-(M\,d\ell)_r,\\
+\prod_{i=1}^H\prod_{r=1}^n\psi^i_r=\big((-1)^nU\big)^H\prod_i\bigwedge_rd\ell^i_r=(-1)^{nH}(-1)^{\binom n2\binom H2}U^H\bigwedge_rd^H\ell_r .\qedhere
+\end{gathered}
+\end{equation*}
+\end{proof}
+\origin{$\Uhol$ cancels against the Jacobian of $\Jl$: at $T=0$ the kernel integrates the pull-back of $\bigwedge_rd^H\ell_r$ along $t\mapsto\ell(t)$, weighted by $e^{-y\cdot z}$ (operatope \cite{Operatope}).}
+\replay{\Repo{code/tests/test_engine.py} (\texttt{test\_tree\_independence}, Jacobian density).}
+
+\begin{theorem}[Ultraviolet limit at every topological momentum]\label{thm:uv}
+$\Gamma\in\mathcal G_{H,T}(n)$ connected, $n\ge1$, $T\ge0$, $\lambda$, $\kappa$ balanced, $m$ finite, $0<L\le\infty$:
+\begin{equation}\label{eq:uv}
+\rbox{\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=\mathcal K_\Gamma(\lambda;m)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Face integral} Figure~\ref{fig:uvface}; \eqref{eq:horizontal}: $\Wm\Omega^\kappa_\Gamma=\mathsf d(t)\,\iota_E\bigwedge_edt_e$; cofactor of $dt_e$: $(-1)^et_e\mathsf d(t)$:
+\begin{equation}\label{eq:face}
+\mathcal K^{\varepsilon,L}_\Gamma=\sum_e\int_{\{t_e=\varepsilon\}\cap[\varepsilon,L]^I}\varepsilon\,\mathsf d(t)\prod_{f\neq e}dt_f .
+\end{equation}
+\step{2}{Scale} $t=rs$, $\max_es_e=1$; $j$ unpaired real slots (means $\mathrm i\bar w$); \eqref{eq:scaling}, $N-1=nD$:
+\begin{equation}\label{eq:rscale}
+r^{N-1-n(H+T/2)-(nT-j)/2}\,e^{-rP_\kappa(s)}=r^{j/2}\,e^{-rP_\kappa(s)},\qquad r=\varepsilon/\min_es_e .
+\end{equation}
+\step{3}{Sector} $s_{e_1}\le\dots\le s_{e_N}=1$, $x_k=s_{e_k}/s_{e_{k+1}}\in(0,1]$, $F_k=\{e_1,\dots,e_k\}$; greedy spanning tree:
+\begin{equation}\label{eq:sector}
+U(s)\ge\prod_{k=1}^{N-1}x_k^{h(F_k)},\qquad
+\Big|\frac{\partial(s_{e_1},\dots,s_{e_{N-1}})}{\partial(x_1,\dots,x_{N-1})}\Big|=\prod_{k=1}^{N-1}x_k^{k-1}.
+\end{equation}
+\step{4}{Currents} Tree average with weights $\prod_{e\notin\mathcal T}s_e/U(s)$; projector $\Pi=s^{1/2}C^{\mathsf T}M^{-1}Cs^{1/2}$, $\Pi^2=\Pi=\Pi^{\mathsf T}$:
+\begin{equation}\label{eq:currentbound}
+\begin{gathered}|y^i_e|\le\sum_{v\neq v_*}|\lambda^i_v|,\qquad |\bar w^\mu_e|\le\sum_{v\neq v_*}|\kappa^\mu_v|,\qquad
+\big|(C^{\mathsf T}M^{-1}C)_{ef}\big|\le\frac{1}{\sqrt{s_es_f}},\\
+r^{j/2}e^{-rP_\kappa}\prod_{\text{unpaired}}|\bar w_e|\le\Big\lceil\frac j2\Big\rceil!\prod_{\text{unpaired}}s_e^{-1/2}.\end{gathered}
+\end{equation}
+\step{5}{Exponent} $\det C_{[:,S]}\neq0\Rightarrow S$ a cotree, $|S\cap F_k|\ge h(F_k)$; disjoint holomorphic blocks: $\#(\text{real slots in }F_k)\le k-H\,h(F_k)$; \eqref{eq:local}:
+\begin{equation}\label{eq:exponent}
+\big(\text{exponent of }x_k\big)+1\ \ge\ k-\Big(H+\frac T2\Big)h(F_k)-\frac12\big(k-H\,h(F_k)\big)=\frac12\big(k-Dh(F_k)\big)\ \ge\ \frac12 .
+\end{equation}
+\step{6}{Limit} Majorant $\mathrm{const}\cdot\prod_kx_k^{-1/2}$ on each of the $N!$ sectors; dominated convergence; $r^{j/2}e^{-rP_\kappa}\to\delta_{j0}$, and $j=0$ is the $\kappa=0$ form:
+\begin{equation*}
+L<\infty:\quad \int_{\prod_kx_k<\varepsilon/L}\prod_{k=1}^{N-1}x_k^{-1/2}\,d^{N-1}x\le\Big(\frac\varepsilon L\Big)^{1/4}\prod_{k=1}^{N-1}\int_0^1x_k^{-3/4}dx_k=4^{N-1}\Big(\frac\varepsilon L\Big)^{1/4}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Ttop\to\Tzero$: $e^{-P_\kappa}$ and the means $\mathrm i\bar\psi$ scale out at $\varepsilon\to0$. Proof record: \Repo{explore/circuit-general/bulk-fourier/README.md}.}
+\replay{$\Theta_{111}$ at $(0,1)$ and $K_4-e$ at $(1,1)$, $\varepsilon\to10^{-8}$: \Repo{subject/verification/v2_uv_limit.py}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[->] (0,0)--(3.3,0) node[right,font=\small]{$t_0$};
+\draw[->] (0,0)--(0,3.0) node[above,font=\small]{$t_1$};
+\fill[black!6] (0.5,0.5) rectangle (2.7,2.5);
+\draw[very thick,red!70!black] (0.5,2.5)--(0.5,0.5)--(2.7,0.5);
+\draw[dashed] (2.7,0.5)--(2.7,2.5)--(0.5,2.5);
+\node[font=\scriptsize,rotate=90] at (0.28,1.75) {$t_0=\varepsilon$};
+\node[font=\scriptsize,below] at (1.6,0.5) {$t_1=\varepsilon$};
+\node[font=\scriptsize] at (2.15,2.75) {$t_e\le L$};
+\draw[gray] (0,0)--(3.0,2.25) node[font=\scriptsize,gray,anchor=south west]{ray $\R_{>0}t$}; \draw[gray] (0,0)--(1.3,2.9);
+\node[font=\small,align=left,anchor=west] at (3.9,1.4) {$\partial_{\rm UV}[\varepsilon,L]$ (red) meets each ray once;\\ $\Omega^\kappa_\Gamma$ basic: $\int_{\partial_{\rm UV}}\to\int_{\RP}$ as $\varepsilon\downarrow0$};
+\end{tikzpicture}
+\caption{Heat boundary of Definition~\ref{def:boundary} for $N=2$; Theorem~\ref{thm:uv} trades it for the projective simplex.}
+\label{fig:uvface}
+\end{figure}
+
+\begin{calculation}[Ultraviolet controls; \status{C}]\label{calc:uv}
+\step{1}{Graph} (a) $C_2$, $0\to1\to0$, $v_*=0$, $(H,T)=(0,1)$, $\kappa_1=1$; (b) $K_{3,3}$, $(H,T)=(1,1)$, edges $\{0,1,2\}\to\{3,4,5\}$.
+\step{2}{Rules}
+\begin{equation*}
+\begin{gathered}
+\text{(a)}\ U=t_0+t_1,\ P_\kappa=\frac{t_0t_1}{U},\ \mathrm i^{-1}\mathsf d=-\frac{e^{-P_\kappa}}{U^{3/2}};\\
+\text{(b)}\ v_*=5,\ (\lambda_v)_{v\le4}=(1,-1,0,1,0),\ (\kappa_v)_{v\le4}=(2,-1,3,1,-2),\ m_{e,1}=\delta_{e,0},\ e_0=(0\to3).
+\end{gathered}
+\end{equation*}
+\step{3}{Integral}
+\begin{equation*}
+\text{(a)}\ \ -2\varepsilon\int_\varepsilon^L\frac{e^{-\varepsilon t/(\varepsilon+t)}}{(\varepsilon+t)^{3/2}}\,dt=-4e^{-\varepsilon}\int_{\varepsilon/\sqrt{\varepsilon+L}}^{\sqrt{\varepsilon/2}}e^{v^2}dv\qquad\big(v=\varepsilon/\sqrt{\varepsilon+t}\big).
+\end{equation*}
+(b) \eqref{eq:uv}: $\kappa$-independent limit $\mathcal K_{K_{3,3}}(\lambda;m)$, $n=4$; exact evaluator of Section~\ref{sec:evaluator} (Theorem~\ref{thm:per-expansion}).
+\step{4}{Value}
+\begin{equation}\label{eq:uvcontrols}
+\rbox{\begin{gathered}\text{(a)}\ (\varepsilon,L)=(2,14):\ \ \mathrm i^{-1}\mathcal K^{\varepsilon,L}\in\Big(\tfrac{-496769616816}{10^{12}},\tfrac{-496769616815}{10^{12}}\Big);\\
+\text{(b)}\ \ \mathcal K_{K_{3,3}}(\lambda;m)=\tfrac{2243}{4725}\pi^2-\tfrac{121}{2520}\pi^4\end{gathered}}
+\end{equation}
+\end{calculation}
+\origin{(a): $\Ttop$ at finite cutoff, limit $0$ ($n$ odd); (b): $\Tzero$ with one insertion $\Wm$.}
+\replay{\Repo{explore/circuit-general/bulk-fourier/checks.py}, \Repo{code/tests/test_bulk_momentum.py}; (a) to $20$ digits by \Repo{subject/verification/v2_uv_limit.py}; (b) exact: \Repo{subject/evaluator/tests.py} (\texttt{k33\_readme}).}
+
+\begin{calculation}[Direct-integration controls, $D\le6$, $T\le2$; \status{C}]\label{calc:controls}
+Position integral \eqref{eq:fixed} at $V^a_f=\{v_*\}$, $X_f=0$, $\tilde\lambda=0$, $m=0$; $\lambda$, $\kappa$: \Repo{subject/foundations/defects/controls.jsonl}; Theorem~\ref{thm:fixed}:
+\begin{equation*}
+\begin{gathered}
+\mathcal K_{\rm pos}=\begin{cases}\displaystyle\int_{\RP}\int_{X_b}\Big(\bigwedge_e\mathsf P_e\Big)e^{\rm src}=\varsigma^{\rm ext}\mathcal K_\Gamma(\lambda;0),&T\le1,\ \kappa=0,\\[2pt]
+\displaystyle\int_{\partial_{\rm UV}[\frac14,1]}\int_{X_b}\Big(\bigwedge_e\mathsf P_e\Big)e^{\rm src}=\varsigma^{\rm ext}\mathcal K^{\frac14,1}_\Gamma(\lambda,\kappa;0),&T=2;\end{cases}\\
+I_{\rm cert}\ni\mathrm i^{-nT}\mathcal K^{\frac14,1}_\Gamma\ \ (\text{certified interval of the engine}).
+\end{gathered}
+\end{equation*}
+Rows $T=2$ ($n=1$) list $\mathrm i^{-nT}\mathcal K_{\rm pos}=-\mathcal K_{\rm pos}$; agree: digits, or $\varsigma^{\rm ext}\cdot(\text{entry})\in I_{\rm cert}$:
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{llll|llll}
+$(H,T)$&$\Gamma$&$\mathcal K_{\rm pos}$&agree&$(H,T)$&$\Gamma$&$\mathcal K_{\rm pos}$&agree\\\hline
+$(1,0)$&$C_2$&$-5$&exact&$(0,1)$&$\Theta_{111}$&$\pi$&$15.5$\\
+$(2,0)$&$C_3$&$1/6$&exact&$(1,1)$&$\Theta_{122}$&$-3\pi/4$&$14.9$\\
+$(3,0)$&$C_4$&$-911/162$&exact&$(2,1)$&$\Theta_{133}$&$65\pi/216$&$14.5$\\
+$(4,0)$&$C_5$&$2015/576$&exact&$(3,1)$&$\Theta_{144}$&$361\pi/1512$&$14.2$\\
+$(5,0)$&$C_6$&$37/30$&exact&$(4,1)$&$\Theta_{155}$&$-3768425\pi/22674816$&$14.0$\\
+$(6,0)$&$C_7$&$-158369/933120$&exact&$(5,1)$&$\Theta_{166}$&$-240004793\pi/923788800$&$14.2$\\\hline
+$(0,2)$&$C_3$&$0.0128604274$&$\in I_{\rm cert}$&$(3,2)$&$C_6$&$0.0425204131$&$\in I_{\rm cert}$\\
+$(1,2)$&$C_4$&$0.0057915527$&$\in I_{\rm cert}$&$(4,2)$&$C_7$&$-1.276728\cdot10^{-4}$&$\in I_{\rm cert}$\\
+$(2,2)$&$C_5$&$0.0223617956$&$\in I_{\rm cert}$&&&&
+\end{tabular}
+\end{center}
+\end{calculation}
+\origin{all four factors through \eqref{eq:fixed}.}
+\replay{\Repo{subject/foundations/defects/controls.py}, records \Repo{subject/foundations/defects/controls.jsonl}, \Repo{subject/foundations/defects/CONTROLS.md}.}
+
+\begin{calculation}[Degree count with fixed vertices]\label{calc:fixedcount}
+$\C^3$ chain $0\to1\to2\to3$, edge $e$: $e\to e+1$, three holomorphic directions, $V^a_f=\{0,3\}$, $\mathsf j_a=0$ $(a\ne0)$:
+\begin{equation}\label{eq:fixedcount}
+\rbox{n_a=1,\quad \deg_{dX_f}=(D-1)N-\textstyle\sum_a|V^a_b|=0,\quad \mathsf G_a=\Psi^a_1,\quad \bar J^a_e=\dfrac{X^a_0-X^a_3}{t_0+t_1+t_2}\ \ (a\ne0)}
+\end{equation}
+\end{calculation}
+\begin{proof}
+$N=3$, $V^a_b=\{1,2\}$: $n_a=3-2=1$, $\deg_{dX_f}=2\cdot3-6=0$; holomorphic: $\mathcal A^a=0$, $\mathsf G_a=\Psi^a_1$. Means (Step 2 of Theorem~\ref{thm:fixed}, $\mathsf j_a=0$):
+\begin{equation*}
+\langle X^a_1\rangle=X^a_0+\frac{t_0}{\sum t}(X^a_3-X^a_0),\quad \langle X^a_2\rangle=X^a_0+\frac{t_0+t_1}{\sum t}(X^a_3-X^a_0),\quad \bar J^a_e=\frac{(B\langle X^a\rangle)_e}{t_e}=\frac{X^a_0-X^a_3}{t_0+t_1+t_2}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{fixed-vertex current $\bar J^a$ replaces the current factor $\Jl$ in the directions with $\mathsf j_a=0$.}
+\replay{chain term of \Repo{subject/foundations/defects/check_defect.py} ($63$ form terms, exact).}
+
+\begin{definition}[Mixed data]\label{def:mixed}
+Definitions~\ref{def:fixed} and~\ref{def:bdry} jointly (Figure~\ref{fig:representation-mixed}); word $m=(m_{e,a})$ on the holomorphic $a$; $o\in\mathcal S_{\rm adm}$, $S\subset I$:
+\begin{equation}\label{eq:mixed}
+\begin{gathered}
+\mathsf J^a_e=t_e^{-1}(BX^a)_e,\qquad \mathcal X_{\rm mix}=\Big(\bigwedge_e\mathsf P^{\rm bd}_e\Big)e^{\rm src}_{\rm bd}\prod_{e,\,a\ \rm hol}(\mathsf J^a_e)^{m_{e,a}},\qquad h^o_a(S)=|S|-\rank B^{o^a}_b[S,:],\\
+\Omega^{\rm mix}=2^{-\sum_{a\in\mathcal D_{\rm bd}}|V^a_b|}\sum_{o\in\mathcal S_{\rm adm}}\eta(o)\,\varsigma^o_{\rm fix}\prod_a(U^o_a)^{-w_a}\,e^{\Phi^o}\prod_{e,\,a\ \rm hol}(\bar J^a_e)^{m_{e,a}}\;\mathsf G^o_0\wedge\dots\wedge\mathsf G^o_{D-1},\\
+\text{(MA)}:\quad X_f=0,\ \ dX_f=0,\ \ \sum_an_a=N-1,\ \ \sum_ah^o_a(S)\le|S|-1\ \ (o\in\mathcal S_{\rm adm},\ \varnothing\ne S\subsetneq I),\\
+\text{(MA)},\ L=\infty:\ \tilde\lambda=0;\qquad\mathcal K^{\varepsilon,L}_{\rm mix}=\int_{\partial_{\rm UV}[\varepsilon,L]}\int_{X_b}\mathcal X_{\rm mix},\qquad
+\mathcal K^{\rm mix}=\int_{\RP}\Omega^{\rm mix}\big|_{\kappa=0,\ \tilde\lambda=0}.
+\end{gathered}
+\end{equation}
+$\mathsf J^a_e$: current of direction $a$ before integration; $\mathcal X_{\rm mix}$: mixed integrand; $h^o_a(S)$: cycle rank of $S$ relative to $B^{o^a}_b$.
+\end{definition}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\fill[gray!15] (-0.15,-1.1) rectangle (0,1.1); \draw[thick] (0,-1.1)--(0,1.1); \node[lab,below] at (0,-1.1) {$u^a=0$, $a\in\mathcal D_{\rm bd}$};
+\node[vx,label=above:{\small$v_1$}] (a) at (1.3,0.6) {}; \node[vx,label=below:{\small$v_2$}] (b) at (1.3,-0.6) {};
+\node[fx,label=above:{\small$f_1$}] (f1) at (3.2,0.8) {}; \node[fx,label=below:{\small$f_2$}] (f2) at (3.2,-0.8) {};
+\draw[oe] (a)--(b); \draw[oe] (a)--(f1); \draw[oe] (b)--(f2); \draw[oe] (a)--(f2); \draw[oe] (b)--(f1);
+\node[circle,draw,densely dashed,inner sep=2.4pt,label=above:{\small$\bar v_1$}] (ai) at (-1.3,0.6) {};
+\node[circle,draw,densely dashed,inner sep=2.4pt,label=below:{\small$\bar v_2$}] (bi) at (-1.3,-0.6) {};
+\draw[dashed] (a)--(bi);
+\node[lab,anchor=west,align=left] at (4.0,0) {$v\in V^a_b$: integrated, $X^a_v\in X_b$;\quad $f\in V^a_f$: $X^a_f$ prescribed;\\ edge with $o^a_e=-1$: joins $v$ to the image $\bar v'$ of its partner};
+\end{tikzpicture}
+\caption{Mixed data of Definition~\ref{def:mixed}: integrated vertices, fixed vertices (squares) and image vertices of a boundary direction (dashed).}
+\label{fig:representation-mixed}
+\end{figure}
+
+\begin{theorem}[Unified representation]\label{thm:unified}
+Data of Definition~\ref{def:mixed}; no self-loops; bulk, fixed and boundary vertices; $\lambda$, $\tilde\lambda$, $\kappa$, $m$ arbitrary; $\mathcal U\subset\R^I_{>0}$ compact:
+\begin{equation}\label{eq:unified}
+\rbox{\int_{X_b}\mathcal X_{\rm mix}=\Omega^{\rm mix}\ \ \text{on }\R^I_{>0};\qquad \text{(MA)}:\ \ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_{\rm mix}=\mathcal K^{\rm mix}}
+\end{equation}
+\begin{equation*}
+\begin{gathered}
+\int_{\mathcal U}\int_{X_b}\big|[\mathcal X_{\rm mix}]_\omega\big|<\infty\ \ \text{for every coefficient }[\mathcal X_{\rm mix}]_\omega,\qquad \int_{\mathcal U}\int_{X_b}\mathcal X_{\rm mix}=\int_{X_b}\int_{\mathcal U}\mathcal X_{\rm mix};\\
+\mathcal D_{\rm bd}=\varnothing,\ V^a_f=\{v_*\},\ X_f=0,\ \tilde\lambda=0:\quad \eqref{eq:local}\Rightarrow\text{(MA)},\qquad \Omega^{\rm mix}=\varsigma^{\rm ext}\,\Wm\,\Omega^\kappa_\Gamma,\\
+\mathcal K^{\rm mix}=\varsigma^{\rm ext}\,\mathcal K_\Gamma(\lambda;m).
+\end{gathered}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+\step{1}{Words} Holomorphic $a$, $\Lambda_{bb}:=\Lambda^a_{bb}$, $\Lambda_{bf}:=\Lambda^a_{bf}$; $\Pi_{\rm w}(\bar z_b)$: product of the one-forms $dX^a_e-\frac{X^a_e}{t_e}dt_e$ and the $\mathsf J^a_e$, a polynomial in $\bar z_b$; $\mathsf j'=\mathsf j_a-\Lambda_{bf}\bar z_f$, $\tilde{\mathsf j}'=\tilde{\mathsf j}_a-\Lambda_{bf}z_f$:
+\begin{gather*}
+\int\Pi_{\rm w}(\bar z_b)\,e^{-z_b^{\mathsf T}\Lambda_{bb}\bar z_b+\mathsf j'^{\mathsf T}z_b+\tilde{\mathsf j}'^{\mathsf T}\bar z_b}=\Pi_{\rm w}(\partial_{\tilde{\mathsf j}'})\,\frac{e^{\tilde{\mathsf j}'^{\mathsf T}\Lambda_{bb}^{-1}\mathsf j'}}{\det\Lambda_{bb}},\\
+\Pi_{\rm w}(\partial_{\tilde{\mathsf j}'})\,e^{\tilde{\mathsf j}'^{\mathsf T}\Lambda_{bb}^{-1}\mathsf j'}=\Pi_{\rm w}(\Lambda_{bb}^{-1}\mathsf j')\,e^{\tilde{\mathsf j}'^{\mathsf T}\Lambda_{bb}^{-1}\mathsf j'},\qquad \Lambda_{bb}^{-1}\mathsf j'=\langle\bar z_b\rangle\ \Rightarrow\ \mathsf J^a_e\mapsto\bar J^a_e ;
+\end{gather*}
+$o^a\equiv1$ for $a\notin\mathcal D_{\rm bd}$; directions factorize (Step~1 of Theorem~\ref{thm:fixed}); Theorem~\ref{thm:bdry}: $\int_{X_b}\mathcal X_{\rm mix}=\Omega^{\rm mix}$.
+\step{2}{Majorant} $o\notin\mathcal S_{\rm adm}$: $[dX_b]$-coefficient $0$ (Step~4 of Theorem~\ref{thm:bdry}); $o\in\mathcal S_{\rm adm}$, $\mathcal U\subset[c^{-1},c]^I$, $\epsilon_o=\min\operatorname{spec}(B^{o\mathsf T}_bB^o_b)>0$:
+\begin{gather*}
+\sum_e\frac{|(B^oX)_e|^2}{t_e}\ge\frac1c\Big(\frac{\epsilon_o}2|X_b|^2-\|B^o_f\|^2|X_f|^2\Big),\qquad |\gamma^a_v|\le1,\qquad \big|e^{2\mathrm i\kappa^{a\mathsf T}u^a_b}\big|=1,\\
+\big|e^{\mathsf j_a^{\mathsf T}z_b+\tilde{\mathsf j}_a^{\mathsf T}\bar z_b}\big|\le e^{(|\mathsf j_a|+|\tilde{\mathsf j}_a|)|z_b|},\qquad
+\big|[\mathcal X_{\rm mix}]_\omega\big|\le\mathrm{const}\cdot(1+|X_b|)^{ND+|m|}\,e^{\sum_a(|\mathsf j_a|+|\tilde{\mathsf j}_a|)|X_b|-\epsilon_o|X_b|^2/2c},\\
+\int_{\mathcal U}\int_{X_b}\big|[\mathcal X_{\rm mix}]_\omega\big|<\infty\ \Rightarrow\ \text{Fubini--Tonelli}.
+\end{gather*}
+\step{3}{Basic form} $X_f=0$, $dX_f=0$; per $o$: $C^o_aB^{o^a}_b=0$, $\iota_EdM^o_a=M^o_a$; $t\mapsto\tau t$, $\tau>0$:
+\begin{gather*}
+\iota_E\Psi^a_r=-\big(C^o_a\,t\,\bar J^a\big)_r=-\big(C^o_aB^{o^a}_b(\Lambda^o_{a,bb})^{-1}\mathsf j_a\big)_r=0,\qquad \iota_E\mathcal A^a=0,\\
+U^o_a\mapsto\tau^{n_a}U^o_a,\quad \bar J^a\mapsto\bar J^a,\quad \Phi^o\mapsto\tau\,\Phi^o,\quad \mathsf G^o_a|_{\kappa=0}\mapsto\tau^{w_an_a}\mathsf G^o_a|_{\kappa=0}\ \Rightarrow\ \Omega^{\rm mix}|_{\kappa=\tilde\lambda=0}\ \text{basic of degree }0 .
+\end{gather*}
+\step{4}{Sectors} Steps 1--3 of Theorem~\ref{thm:uv}; Cauchy--Binet, $\det B^{o^a}_b[S,:]\in\Z$; greedy basis $S_0$ of the rows of $B^{o^a}_b$, $S_0\cap F_k$ maximal independent in $F_k$:
+\begin{equation*}
+U^o_a=\sum_{|S|=|V^a_b|}\det B^{o^a}_b[S,:]^2\prod_{e\notin S}t_e\ \ \Longrightarrow\ \ U^o_a(s)\ge\prod_{e\notin S_0}s_e=\prod_{k=1}^{N-1}x_k^{h^o_a(F_k)} .
+\end{equation*}
+\step{5}{Slots} $\mathsf J^a=\bar J^a+\delta\mathsf J^a$, $\operatorname{Cov}\delta\mathsf J^a=\frac12(t^{-1}-C^{\mathsf T}M^{-1}C)$ (real), $\delta\mathsf J^a=0$ (hol); $\det C^o_a[:,S]\ne0\Rightarrow I\setminus S$ a basis of the rows of $B^{o^a}_b$:
+\begin{gather*}
+\mathsf G^o_a=\sum_{|S|=n_a}\pm\det C^o_a[:,S]\;\Big\langle\prod_{e\in S}\mathsf J^a_e\Big\rangle\bigwedge_{e\in S}dt_e,\qquad |S\cap F_k|\ge h^o_a(F_k),\\
+|\bar J^a_e|\le\sum_v|\lambda_v|\ (\text{hol}),\qquad \big|(C^{\mathsf T}M^{-1}C)_{ef}\big|\le(t_et_f)^{-\frac12},\qquad \kappa^{a\mathsf T}(\Lambda^o_{a,bb})^{-1}\kappa^a=\sum_et_e|\bar J^a_e|^2\ \Rightarrow\ \eqref{eq:currentbound}.
+\end{gather*}
+\step{6}{Exponent} Real slots in $F_k$: $k-\sum_{\rm hol}|S_a\cap F_k|\le k-\sum_{\rm hol}h^o_a(F_k)$, $S_a$: the set $S$ of direction $a$; (MA):
+\begin{equation*}
+\big(\text{exponent of }x_k\big)+1\ \ge\ k-\sum_aw_ah^o_a(F_k)-\frac12\Big(k-\sum_{\rm hol}h^o_a(F_k)\Big)=\frac12\Big(k-\sum_ah^o_a(F_k)\Big)\ \ge\ \frac12 .
+\end{equation*}
+\step{7}{Limit} $s_e\le1\Rightarrow\Lambda^a_{bb}(s)\succeq B^{a\mathsf T}_bB^a_b$ (hol); $r\le L$; majorant $\mathrm{const}\cdot\prod_kx_k^{-1/2}$; Step~6 of Theorem~\ref{thm:uv}, $P^o=\sum_{\rm real}\kappa^{a\mathsf T}(\Lambda^o_{a,bb})^{-1}\kappa^a$:
+\begin{gather*}
+\big|e^{\tilde{\mathsf j}_a^{\mathsf T}\Lambda^a_{bb}(rs)^{-1}\mathsf j_a}\big|\le e^{L\|(B^{a\mathsf T}_bB^a_b)^{-1}\|\,|\tilde{\mathsf j}_a||\mathsf j_a|},\\
+r^{j/2}e^{-rP^o(s)}\prod_{\rm hol}e^{r\tilde{\mathsf j}_a^{\mathsf T}\Lambda^a_{bb}(s)^{-1}\mathsf j_a}\ \xrightarrow{\ \varepsilon\downarrow0\ }\ \delta_{j0}\ \Rightarrow\ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_{\rm mix}=\mathcal K^{\rm mix} .
+\end{gather*}
+\step{8}{Bulk} $h^o_a(S)=h(S)$, $\sum_an_a=Dn=N-1$; \eqref{eq:local}: $D\,h(S)\le|S|-\#\mathrm{comp}(S)\le|S|-1$; bulk line of Theorem~\ref{thm:fixed}, $\bar J^{T+i-1}=y^i$; \eqref{eq:uv}. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ and Pfaffian factor $\Ttop$ through $(U^o_a)^{-w_a}$ and $\mathsf G^o_a$ of each image term $o$; word factor $\Wm$ through $\mathsf J^a_e\mapsto\bar J^a_e$; current factor $\Jl$ through $\Psi^a_r$.}
+\replay{formula $=$ quadrature of $\mathcal X_{\rm mix}$ $=$ image sum, $136/136$, $D\le6$, $T\le2$; $9$ wrong-sign variants fail: \Repo{subject/foundations/unified/check_unified.py}.}
+
+\begin{corollary}[Limit of the $T=2$ controls]\label{cor:T2limit}
+Rows $(H,2)$ of Calculation~\ref{calc:controls}; $\mathcal K^{\varepsilon,1}_{\rm pos}$: $\mathcal K_{\rm pos}$ there with $\partial_{\rm UV}[\frac14,1]\to\partial_{\rm UV}[\varepsilon,1]$:
+\begin{equation}\label{eq:T2limit}
+\rbox{\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,1}_{\rm pos}=0}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Fubini of Theorem~\ref{thm:unified} on $[\varepsilon,1]^I$; bulk line of \eqref{eq:unified}; \eqref{eq:uv}; \eqref{eq:vanishing}:
+\begin{equation*}
+\mathcal K^{\varepsilon,1}_{\rm pos}=\int_{\partial_{\rm UV}[\varepsilon,1]}\int_{X_b}\mathcal X_{\rm mix}=\varsigma^{\rm ext}\,\mathcal K^{\varepsilon,1}_\Gamma(\lambda,\kappa;0)\ \xrightarrow{\ \varepsilon\downarrow0\ }\ \varsigma^{\rm ext}\,\mathcal K_\Gamma(\lambda;0)\overset{T=2}{=}0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero=\rho_n^{\,2}$, zero by \eqref{eq:square}: the finite-cutoff entries $\mathcal K_{\rm pos}$ at $T=2$ tend to $0$.}

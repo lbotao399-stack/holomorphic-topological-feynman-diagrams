@@ -1,0 +1,18 @@
+# regex	symbol	label	meaning
+L_0(?![0-9])	L_0	def:five-jets	jet dg Lie algebra
+Q_\{\\rm cl\}	Q_{\rm cl}	def:five-jets	classical BRST differential on jets
+(?<![A-Za-z\\])D_(?:u|v|\{z|\\tau|\{\\bar)	D_u	def:five-jets	jet translations
+\\psi_(?:S|\{\\mathcal X|\\mathcal X|\{\\\{)	\psi_S	thm:five-loccoh|def:five-jets	full-wedge embedding of cochains
+\\eta_(?:v|w|\\tau|\{\\bar|\\mathcal X|S)	\eta_v	def:five-loc|def:five-jets	contraction with $\partial/\partial x_v$ on jets
+\\mathfrak u(?![A-Za-z(_])	\mathfrak u	thm:five-appB	translations and $\eta$'s, $\C^{5|3}$
+\\mathrm\{sd\}	\mathrm{sd}	prop:five-outside|lem:five-sectors	$w_\tau+2w_{\bar1}+2w_{\bar2}$
+\\mathrm\{char\}	\mathrm{char}	lem:five-sectors	$\mathbb G_0$-character
+\\mathrm\{ev\}(?![($]|\\big)	\mathrm{ev}	lem:five-ev	derivative-free full-wedge evaluation
+G_\\epsilon|G_\{\\ell\}	G_\epsilon,\ G_\ell	prop:five-outside	classes outside $\mathrm{Loc}^\eta$
+\\mathfrak s_[23]|\\mathfrak p_[0-9k]	\mathfrak s_2,\ \mathfrak s_3,\ \mathfrak p_k	lem:five-vogel	symmetric functions of $\mathfrak v_i$, weighted power sums
+\\widehat\{\\mathrm\{Cas\}\}	\widehat{\mathrm{Cas}}	lem:five-vogel	$2\mathfrak t\,\mathrm{Cas}$
+\\Theta_\{\\rm m\}	\Theta_{\rm m}	calc:five-i2i3|def:five-marked	marked-theta cochain
+\\mathsf K\^\{\(v\)\}	\mathsf K^{(v)}_G	def:five-marked	kernel with the vertex insertion $\langle q_{h_1},q_{h_2}\rangle$
+(?<!\\mathrm )b_\{[0-9]{2}\}	b_{ij}	calc:five-kernels	$\langle p_i,p_j\rangle$
+\\mathrm r_3	\mathrm r_3	thm:five-o3sl	primitive of $o_3$
+\\mathfrak h_[12]|\\mathfrak e_[1-4]	\mathfrak h_i,\ \mathfrak e_i	prop:five-o3glgen	non-invariant $H^3_{(2,2)}$ classes, $H^4_{(3,3)}$ classes

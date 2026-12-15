@@ -1,0 +1,28 @@
+# regex	symbol	label	meaning
+# NEWBIB \bibitem{Rosen} A. Rosen, \emph{A new network theorem}, J. Inst. Electr. Eng. 62 (1924) 916--918.
+# NEWBIB \bibitem{Kron} G. Kron, \emph{Tensor Analysis of Networks}, Wiley, New York, 1939.
+# NEWBIB \bibitem{DorflerBullo} F. D\"orfler, F. Bullo, \emph{Kron reduction of graphs with applications to electrical networks}, IEEE Trans. Circuits Syst. I 60 (2013) 150--163, arXiv:1102.2950.
+R'(?![A-Za-z])	$\circ$, $R'$	lem:elimination	eliminated and retained vertices
+\\mathsf h(?![A-Za-z_]|_a)	$\mathsf h$	lem:elimination	harmonic extension into $\circ$
+\\Lambda'	$\Lambda'$	lem:elimination	Schur complement on $R'$
+\\lambda'	$\lambda'$	lem:elimination	transferred sources
+\\kappa'	$\kappa'$	lem:elimination	transferred topological sources
+(?<!boldsymbol)\\phi(?![A-Za-z])	$\phi$	lem:elimination	vertex potentials $\Lambda^{-1}\lambda$
+\\mathbb E_\{\\Lambda	$\mathbb E_{\Lambda,\kappa}$	thm:locality	normalized Gaussian vertex average
+\\langle a,b\\rangle	$\langle a,b\rangle$	cor:loc-area	bracket $a^1b^2-a^2b^1$
+d\^2y	$d^2y_e$	cor:loc-area	area form $dy^1_e\wedge dy^2_e$
+C_\{\\mathcal T\}	$C_{\mathcal T}$	cor:loc-area	fundamental cycles of $\mathcal T$
+y\^\{\\mathcal T	$y^{\mathcal T}$	cor:loc-area	tree flow of $\lambda$
+f_0(?![0-9])	$f_0$	cor:loc-area	reference edge of the cofactor
+g_\{uv\}|g_\{vu|g_v(?![A-Za-z])	$g_{uv}$, $g_v$	prop:loc-kron	conductances
+g\^\{\\rm red\}|g\^\{\(	$g^{\rm red}$, $g^{(j)}$	prop:loc-kron	conductances after an elimination step, after step $j$
+y\^\{\\rm old\}	$y^{\rm old}$	prop:loc-kron	current of the pre-existing parallel edge
+I_q\(	$I_q(G;\alpha)$	def:period	scalar period
+\\hat S	$\hat S$, $U_{\hat S}$	def:loc-contracted	$S$ plus the edge $e_*$
+S/v_\\pm	$S/v_\pm$	def:loc-contracted	terminals identified
+e_\*	$e_*$	def:loc-contracted	added terminal edge
+R_\{\\rm eff\}	$R_{\rm eff}$	def:loc-contracted	effective resistance
+(?<![A-Za-z\\])O(?![A-Za-z])	$O$	cor:loc-twoterminal	edges outside $S$
+q_S|q_\*	$q_S$, $q_*$	prop:dressed	dressed-edge pole orders
+\\mathbf b_e|\\mathbf b_f	$\mathbf b_e$	lem:loc-derivative	row $e$ of $B$
+\\Gamma\^\{\(	$\Gamma^{(j)}$	prop:loc-kron	network after $j$ elimination steps

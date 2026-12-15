@@ -1,0 +1,42 @@
+# regex	symbol	label	meaning
+X_\{m,n,S\}	X_{m,n,S}	def:holo-letters	boundary letter: coefficient of $z_1^mz_2^n\theta^S$ in $C$
+Q_\{\\rm rel\}	Q_{\rm rel}	def:holo-letters	$Q_0|_{c=0}$
+\([m123][XYZ]\)	(mX)	def:holo-letters	$\tr(\beta_mX)-\frac12\tr\beta_m\tr X$
+\\pi_\{12\}	\pi_{12}	ax:holo-bulk	bivector $\partial_{z_1}\wedge\partial_{z_2}$
+F_\{\\rm D3\}	F_{\rm D3}	ax:holo-bulk	D3 flux $\pi_{12}/(w_1w_2w_3)$
+D_\{\\rm B\}	D_{\rm B}	ax:holo-bulk	bulk differential on $\C^5\setminus\C^2$
+\\mathrm T_w|\\mathrm M_w|\\mathrm P_w|\\mathrm\{MM\}_|\\mathrm R_w|\\mathrm R_\\varnothing	\mathrm T_w,\ \mathrm M_w,\ \mathrm P_w,\ \mathrm{MM}_w,\ \mathrm R_w	ax:holo-bg	giant-graviton words
+R_N\(k\)|R_2\(k\)	R_N(k)	ax:holo-bg	relative giant-graviton complex, $k$ flavours
+\\mathrm D_r	\mathrm D_r	ax:holo-bg	relative differential $\{\mathrm R_\varnothing,-\}$
+r_\{\\rm in\}|r_\{\\rm out\}	r_{\rm in},\ r_{\rm out}	prop:holo-ribbon	input and output traces of a fan
+\\mathrm\{sw\}	\mathrm{sw}	def:holo-fanmodel	spoke weight of $\rho\in C_m$
+P_n\(N\)	P_n(N)	def:holo-fanmodel	single-trace fan polynomial
+B_\{n,[h1]\}	B_{n,h}	def:holo-fanmodel	genus-$h$ coefficient of $P_n$
+\\mathbb H(?![A-Za-z])	\mathbb H,\ \bar{\mathbb H}	lem:holo-fanmodel	complex Gaussian matrix
+\\mathbf L_	\mathbf L_j	lem:holo-fanmodel	operator in gap $j$
+\\Delta\^\{\\rm f\}	\Delta^{\rm f}_k	thm:holo-fanclosed	$(N^{\overline k}-N^{\underline k})/k!$
+\\Psi_\{m,r\}|\\epsilon\^\{\([12]\)\}	\Psi_{m,r},\ \epsilon^{(1)}_r,\ \epsilon^{(2)}_r	thm:holo-fanclosed	hook weights
+\\mathcal\{U\}_	\mathcal{U}_m	cor:holo-fanclosed	$\sum_{\rho\in C_m}N^{\#\mathrm{cyc}(\rho\varsigma)}$
+\\mathcal G_N	\mathcal G_N	cor:holo-fanclosed	$(1-x)^{-N}-(1+x)^N$
+\\mathsf G_\{\\rm loc\}	\mathsf G_{\rm loc}	def:holo-Gloc	connected local redefinitions
+\\mathfrak I_0	\mathfrak I_0	calc:holo-genus1	boundary--bulk dictionary at one handle
+\\mathcal H_0	\mathcal H_0	calc:holo-genus1	homotopy of $Q_0$
+\\mathcal D\^\{\(n\)\}	\mathcal D^{(n)}	prop:holo-detector	protected-product detector
+\\delta_X	\delta_X	cor:holo-detector	$\mathbf X_{11}-\mathbf X_{22}$
+\\mathsf H_	\mathsf H_i	prop:holo-tree	bulk polyvector of $G_i$
+\\Delta_\{\\rm aux\}	\Delta_{\rm aux}	calc:holo-detscope	auxiliary-fermion differential
+\\#_c	\#_c	prop:holo-spin	number of constant-ghost letters
+\\mathcal O'	\mathcal O'_0	calc:holo-O0	threshold representative (2.3) of \cite{ChoiKimLeePark2022}
+\\mathfrak Z(?![A-Za-z])	\mathfrak Z,\ \mathfrak Z_k,\ \mathfrak Z_c	thm:holo-chain	relative brane cycle; $k$ flavours; lift of $c$
+\\mathfrak b_(?:[0-3aj]|\{[aj][+-]1\}|\{\\rm ctr\})	\mathfrak b_a,\ \mathfrak b_{\rm ctr}	thm:holo-chain	columns of $\mathfrak Z$ (antifield number $a$), central column
+\\mathring c_	\mathring c_n	calc:holo-completion	relative normalization of $Q_n$
+\\mathsf T_(?:[iI]|\{z_[12]\})|\\mathfrak a_\{\\mathsf T\}	\mathsf T_i,\ \mathsf T_{z_1},\ \mathsf T_{z_2},\ \mathfrak a_{\mathsf T}	def:holo-transl	supertranslations on letters
+\\widehat\{\\mathsf T\}|J_\{\\mathsf T\}	\widehat{\mathsf T},\ J_{\mathsf T}	prop:holo-lift	lifted translation, multiplier
+\\mathcal O\^\\sharp	\mathcal O^\sharp_n	def:holo-On	higher primaries
+\\mathbb Y_[12]	\mathbb Y_1,\ \mathbb Y_2	def:holo-On	(3.19), (3.30) of \cite{ChoiKimLeeLeePark2023}
+J\^\{?[AY]|J\^\{A\\setminus	J^A_i	def:holo-polar	Jucys--Murphy element $\sum_{j\in A}(ij)$
+G\^\\pm_|G\^\+_|G\^-_	G^\pm_A(t)	def:holo-polar	$\prod(t\pm J)$
+\\mathsf Z_k	\mathsf Z_k(N)	def:holo-polar	vacuum value $\int(\det\mathrm M_\varnothing)^N$
+\\mathcal T\((?:v|\\rho|Q_0)|\\mathcal T=0|\\mathcal T\|_|\\mathcal H(?:v|Q_0)	\mathcal H,\ \mathcal T	thm:holo-stable	homotopy sum, terminal term
+\\mathrm\{ml\}	\mathrm{ml}_s	def:holo-ml	multilinear sector
+H\^\{\\rm BG\}	H^{\rm BG}	calc:holo-onematrix	$H(R_2(k))$

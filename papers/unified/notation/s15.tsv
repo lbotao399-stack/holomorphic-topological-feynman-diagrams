@@ -1,0 +1,56 @@
+# regex	symbol	label	meaning
+\\fvb(?![A-Za-z])	\langle p_i,p_j\rangle	def:five-loc	momentum bracket $p_i^1p_j^2-p_i^2p_j^1$
+\\fvAlt	\operatorname{Alt}	def:five-loc	signed sum over permutations of the arguments
+\\mathrm\{Loc\}(?![_^]\{?\\rm ht|\^\\eta)	\mathrm{Loc}	def:five-loc	constant-coefficient local functionals modulo total derivatives
+\\mathrm\{Loc\}_\{\\rm ht\}	\mathrm{Loc}_{\rm ht}	def:five-loc	holomorphic-derivative full-wedge local functionals
+\\mathrm\{Loc\}\^\\eta	\mathrm{Loc}^\eta	def:five-loc	$\eta$-invariant local functionals
+\\mathcal C(?:\^[0-9r,]+)?_(?:\\g|\{\\f(?:sl|gl)_N\})	\mathcal C^r_\g	def:five-loc	alternating momentum-polynomial cochains, CE differential $d$
+\\mathbf F\[	\mathbf F[w]	def:five-loc	local functional $\frac1{r!}\int dz_1dz_2\wedge w(A,\dots,A)$
+\\mathrm u_(?:[0-9k])	\mathrm u_k	def:five-loc	$\langle p_0,p_1\rangle^kf$
+(?<!M|\+)(?<!\\,)\\mathbf w(?![A-Za-z_/]|\)_|=M|=\\mathbf|\\in)	\mathbf w	def:five-loc	weight $(w_\tau,w_{\bar1},w_{\bar2})$ under $\mathbb G$
+\\mathbb G_0|\\mathbb G(?=[=\\ ]|\$|\\text)	\mathbb G,\ \mathbb G_0	def:five-loc	dilation-rotation group, its subgroup with character $\det$
+\\varsigma_\{\\rm br\}	\varsigma_{\rm br}	def:five-quant	sign of $\{\mathbf F[a],\mathbf F[b]\}=\varsigma_{\rm br}\mathbf F[\{a,b\}]$
+\\varsigma_\{\\rm W\}	\varsigma_{\rm W}	def:five-quant	Wick sign of the two-loop heat integrals
+\\mathfrak O(?![A-Za-z])	\mathfrak O_n	def:five-quant	order-$\hbar^n$ local obstruction
+(?<![A-Za-z\\^])i_(?:[2-9w]|\{w)	i_w	def:five-quant	cochain of the order-$\hbar^w$ counterterm $\mathbf F[i_w]$
+\\mathrm\{rot\}	\mathrm{rot}_g	def:five-quant	$U(2)$ action on $\C^2$
+\\mathsf k_t|\\mathsf k_\{t	\mathsf k_t	ax:five-heat	heat kernel on $\R\times\C^2$
+\\Pi_e(?![A-Za-z])	\Pi_e	ax:five-heat	heat-edge form $\mathsf k_{t_e}-dt_e\wedge\mathcal D^*\mathsf k_{t_e}$
+\\mathsf P\^\{(?:\\varepsilon|0)	\mathsf P^{\varepsilon,L}	ax:five-heat	heat-kernel propagator
+\\mathrm\{dil\}	\mathrm{dil}_{r,u}	lem:five-cov	dilation-rotation of $\R\times\C^2$
+\\mathfrak c(?![A-Za-z_])	\mathfrak c	calc:five-theta	$-\varsigma_{\rm W}/(64\pi^5)$
+\\mathsf W_\{?(?:\\Theta|133|223)	\mathsf W_\Theta	calc:five-theta	theta colour tensor with external ordering sign
+F_\{(?:133|223)\}|F_\\Theta(?==\\fvAlt|,o_2)	F_{133},\ F_{223}	calc:five-theta	$\operatorname{Alt}(\langle p_0,p_1\rangle\langle p_2,p_3\rangle\mathsf W_\Theta)$
+(?<![A-Za-z\\])(?<!\\mathsf )o_2(?!')	o_2	calc:five-theta	two-loop anomaly cochain
+F_[01](?![0-9])	F_0,\ F_1	calc:five-colour	$N$-independent parts of $F_{223}=F_0+NF_1$
+\\mathfrak D(?=\(|=)	\mathfrak D	def:five-detector	detector $(\dim\g)\mathfrak d_{\kappa\kappa}-2(\dim\g)\mathfrak d_{ff}$
+\\mathfrak d_\{(?:\\kappa\\kappa|ff)\}	\mathfrak d_{\kappa\kappa},\ \mathfrak d_{ff}	def:five-detector	contractions of the $\langle p_0,p_1\rangle\langle p_0,p_2\rangle$ coefficient
+\\mathrm\{Cas\}	\mathrm{Cas}	def:five-detector	split Casimir on $\g\otimes\g$
+\\mathrm\{Fl\}	\mathrm{Fl}	def:five-detector	exchange on $\g\otimes\g$
+\\mathfrak n_4(?!=\\mathfrak n_2)	\mathfrak n_4	def:five-detector	$\Tr_{\g\otimes\g}(\mathrm{Fl}\,\mathrm{Cas}^4)$
+\\mathfrak v_(?:[123i])	\mathfrak v_i	prop:five-detector	Vogel parameters
+\\mathfrak t(?=[+)^\\ ,;=]|\\mathfrak|_)(?!\\ |\^[jk])	\mathfrak t	prop:five-detector	$\mathfrak v_1+\mathfrak v_2+\mathfrak v_3$
+\\mathrm D_(?:[0-9k])	\mathrm D_k	cor:five-DE|def:five-formal	$\langle p_0,p_1\rangle^k\tr(X_0\{X_1,X_2\})$
+\\mathrm T_\{[01],	\mathrm T_{1,k},\ \mathrm T_{0,k}	def:five-formal	double- and triple-trace cubics
+\\theta_\{\\rm h\}|\\rho_\{\\rm W\}|\\operatorname\{wm\}	\theta_{\rm h},\ \rho_{\rm W},\ \operatorname{wm}	prop:five-cubic	highest root, Weyl vector, weight multiplicity
+\\mathrm [mn]\(	\mathrm m,\ \mathrm n	lem:five-fchannel	momentum coefficient of $f$, its additive primitive
+p_\{01\}	p_{01}	prop:five-h4	$p_0+p_1=-p_2-p_3$
+\\mathrm [ch]\((?=[rqpsv-])	\mathrm c,\ \mathrm h	prop:five-h4	two-trace coefficient, binary form of degree $2w-4$
+\\hbar'	\hbar'	cor:five-S4	$\hbar/8\pi^2$
+\\mathrm\{pr\}\^\*|\\mathrm\{pr\}X	\mathrm{pr},\ \mathrm{pr}^*	def:five-gl	traceless projection, pullback of $\fsl_N$ cochains
+\\mathrm M_1	\mathrm M_1	def:five-gl	$\mathrm T_{1,1}-\frac3N\mathrm T_{0,1}$
+\\mathrm q(?:\[|_)	\mathrm q[j],\ \mathrm q_{223},\ \mathrm q_1	def:five-gl|prop:five-gl	class of $\frac12\{j,j\}$ and its coordinates
+c_O(?![A-Za-z])	c_O	def:five-gl	$[o_2]/[F_{223}]$
+\\mathrm k_2	\mathrm k_2	prop:five-gl	coefficient of $\mathrm u_2$ in $i_2$
+(?<![A-Za-z\\])s_\\mu	s_\mu	def:five-moyal	Moyal cubic cochain
+[ij]_M(?![A-Za-z])	j_M,\ i_M	def:five-moyal	order-$\mu$, order-$\mu^2$ Moyal cochains
+(?<![A-Za-z\\])(?<!\\mathscr )(?<!\\mathcal )J_(?:[0-9w])(?!\$\})	J_w	thm:five-twoparam	bidegree-$(w,w)$ counterterm cochain in $(\mu,\alpha,\hbar)$
+o_2'	o_2'	thm:five-twoparam	$\frac1{48}F_{223}-\frac{N^2}{40}d\mathrm u_2$
+x_\{\\rm M\}	x_{\rm M}	cor:five-branch	$N\hbar/(8\pi^2\mu)$
+\\hbar_\{\\rm (?:comb|QFT)\}	\hbar_{\rm comb},\ \hbar_{\rm QFT}	calc:five-costello	combinatorial and Costello's loop parameters
+V_\{\\rm TN\}	V_{\rm TN}	ax:five-origin	triholomorphic circle action of $TN_k$
+\\Gamma_\{\\rm fin\}	\Gamma_{\rm fin}	cor:five-DE	finite subgroup of $SU(2)$
+\\mathrm\{cc\}	\mathrm{cc}	thm:five-cc	$X\mapsto-X^{\mathsf T}$
+\\(?:chi|gamma|ell)_\{\\mathbf 1\}|c_\{\\mathbf 1\}	\chi_{\mathbf 1},\ \gamma_{\mathbf 1},\ \ell_{\mathbf 1},\ c_{\mathbf 1}	def:five-central	central-field couplings and pairing
+G_\{kk\}	G_{kk}	def:five-central	$\operatorname{Alt}(\langle p_0,p_1\rangle\langle p_2,p_3\rangle\kappa_\g\kappa_\g)$
+[xy]_\\g	x_\g,\ y_\g	thm:five-central	$F_{223}=x_\g\,d\mathrm u_2+y_\g G_{kk}$

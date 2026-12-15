@@ -1,0 +1,306 @@
+\subsection{Non-Laman graphs}\label{sec:nonlaman}
+
+\begin{definition}[Deficit, closed propagator, position amplitude]\label{def:nl-amplitude}
+$\Gamma=(V,I)$ connected without self-loops; fixed sets $V^a_f\ni v_*$ and sources of Definition~\ref{def:fixed}, $\tilde\lambda=0$:
+\begin{equation}\label{eq:nl-deficit}
+\operatorname{def}(\Gamma)=D|V|-D-1-(D-1)N,\qquad \operatorname{def}(\Gamma)=0\iff(D-1)|I|=D|V|-D-1\ \ (\text{Definition~\ref{def:admissible}}).
+\end{equation}
+Closed propagator ($c_a=1$ holomorphic, $c_a=\frac12$ real) and position form; directions $a_1,\dots,a_D$ ordered holomorphic first:
+\begin{equation}\label{eq:nl-pos}
+\begin{gathered}
+\mathsf P^{\rm cl}_e=t_e^{-\sum_aw_a}e^{-\sum_a|X^a_e|^2/t_e}\bigwedge_{\rm hol}\Big(d\bar z^a_e-\frac{\bar z^a_e}{t_e}dt_e\Big)\wedge\bigwedge_{\rm real}\Big(du^a_e-\frac{u^a_e}{2t_e}dt_e\Big),\qquad d\mathsf P^{\rm cl}_e=0\ \ (d=d_t+\dbar+d_u),\\
+\Omega^{\rm pos}_\Gamma=\int_{X_b}\Big(\bigwedge_e\mathsf P^{\rm cl}_e\Big)e^{\rm src}=\varsigma_{\rm fix}\prod_aU_a^{-w_a}e^{\Phi}\,\mathsf G^{\rm cl}_{a_1}\wedge\dots\wedge\mathsf G^{\rm cl}_{a_D},\qquad \mathsf G^{\rm cl}_a=\mathsf G_a\big|_{dt_e\mapsto c_a\,dt_e},\\
+V^a_f=V_f\ \forall a:\qquad \mathscr A_\Gamma=\int_{\R^I_{>0}}\Omega^{\rm pos}_\Gamma\ \ \Big(\textstyle\bigwedge_edt_e\ \text{on the left}\Big),\qquad \mathscr A^{(j)}_\Gamma:\ \text{degree }j\text{ in }(\lambda_v)_{v\in V_b}.
+\end{gathered}
+\end{equation}
+$\varsigma_{\rm fix}$, $U_a$, $\Phi$, $\mathsf G_a$: Theorem~\ref{thm:fixed} in the order $a_1,\dots,a_D$; in direction $a$ every $dt_e$ enters through $-c_aX^a_e\,dt_e/t_e$.
+
+$(H,T)=(1,1)$: $x=(z,\bar z,u)\ne0$, $|x|^2=z\bar z+u^2$, $S^2=\{|x|=1\}$ oriented outward, area form $\omega_{S^2}$, $x_\pm=(0,0,\pm1)$, $X_{v_*}=0$:
+\begin{equation}\label{eq:nl-sites}
+\begin{gathered}
+\begin{array}{lllll}
+\text{site of }0&V^{\rm hol}_f&V^{\rm real}_f&\text{source at }0&\text{object}\\\hline
+\text{point }x&\{0,v_*\},\ z_0=z&\{0,v_*\},\ u_0=u&-&\Omega^{\rm pos}_\Gamma[x],\ \ \mathscr A_\Gamma(x)\\
+\text{topological line}&\{0,v_*\},\ z_0=0&\{v_*\}&-&\mathcal K^{\rm line}_\Gamma=\int_{\RP}\Omega^{\rm line}_\Gamma\\
+\text{holomorphic plane}&\{v_*\}&\{0,v_*\},\ u_0=0&\lambda_0&\mathcal K^{\rm plane}_\Gamma=\int_{\RP}\Omega^{\rm plane}_\Gamma\\
+\text{bulk}&\{v_*\}&\{v_*\}&\lambda_0&\mathcal K^{\rm cl}_\Gamma=\int_{\RP}\Omega^{\rm pos}_\Gamma
+\end{array}\\
+\mathscr B_\Gamma(\lambda_0,\lambda)=\Big[\int_{S^2}dz\,e^{\lambda_0z}\wedge\mathscr A_\Gamma\Big]_n,\qquad
+\mathscr I_\Gamma(u_0)=\Big[\oint_{u=u_0,\ |z|^2=1-u_0^2}dz\,e^{\lambda_0z}\,\mathscr A_\Gamma\Big]_n .
+\end{gathered}
+\end{equation}
+$[\cdot]_m$: part of degree $m$ in $(\lambda_v)_{v\ne v_*}$; $\Omega^{\rm line}_\Gamma$, $\Omega^{\rm plane}_\Gamma$: $\Omega^{\rm pos}_\Gamma$ at these fixed sets with $dX_f=0$; circle counterclockwise.
+\end{definition}
+
+\begin{lemma}[Closed normalization; \status{D}]\label{lem:nl-conv}
+$(H,T)\in\{(0,1),(1,1)\}$, $V^a_f=\{v_*\}$, $X_f=0$, $\kappa=0$; $\varsigma^{\rm ext}$ of Theorem~\ref{thm:fixed}, $\mathcal K_\Gamma(\lambda;0)$ of \eqref{eq:kernel}:
+\begin{equation}\label{eq:nl-conv}
+\Omega^{\rm pos}_\Gamma=2^{-n}\varsigma^{\rm ext}\,\Omega_\Gamma,\qquad \mathcal K^{\rm cl}_\Gamma=2^{-n}\varsigma^{\rm ext}\,\mathcal K_\Gamma(\lambda;0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Bulk line of Theorem~\ref{thm:fixed}: $\mathsf G_{\mu-1}=(-1)^n\Pf(\mathcal A)$, $n$ factors $dt$; holomorphic $c_a=1$; $\theta^{\rm hol}_e$, $\theta^{\rm re}_e$: one-form factors of $\mathsf P_e$ \eqref{eq:propagator}; order (hol, real) against (real, hol) at $(1,1)$:
+\begin{gather*}
+\mathsf G^{\rm cl}_{\mu-1}=2^{-n}\mathsf G_{\mu-1},\qquad \bigwedge_e(\theta^{\rm hol}_e\wedge\theta^{\rm re}_e)=(-1)^N\bigwedge_e(\theta^{\rm re}_e\wedge\theta^{\rm hol}_e),\\
+\bigwedge_{v\in V_b}d\bar z_v\wedge\bigwedge_{v\in V_b}du_v=(-1)^{(|V|-1)^2}\bigwedge_{v\in V_b}du_v\wedge\bigwedge_{v\in V_b}d\bar z_v,
+\end{gather*}
+\begin{equation*}
+(-1)^{N+(|V|-1)^2}\,\Omega_\Gamma=(-1)^n\,\Omega_\Gamma=\Omega_\Gamma\qquad(\rho_n=0\ \text{for }n\ \text{odd, Definition~\ref{def:forms}}).\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero=\rho_n^{\,T}$: $dt\mapsto c\,dt$ gives $\mathcal A\mapsto c^2\mathcal A$, $\Pf(\mathcal A)\mapsto c^n\Pf(\mathcal A)$, $c=\frac12$.}
+\replay{density ratio $2^{-n}\varsigma^{\rm ext}$ against the engine, $3/3$ per graph: \Repo{subject/foundations/nonlaman/nl_dict0.py}; two implementations of $\Omega^{\rm pos}_\Gamma$, $48/48$: \Repo{subject/foundations/nonlaman/nl_ht_check.log}.}
+
+\begin{proposition}[Degree identities]\label{prop:nl-degrees}
+$(H,T)$ arbitrary, $V^a_f=V_f$, $X_f$ and $dX_f$ free, $\partial^a_{V_f}=\sum_{v\in V_f}\partial/\partial X^a_v$; $\deg_{dX}$: degree in $dX_f$:
+\begin{equation}\label{eq:nl-degrees}
+\rbox{\begin{gathered}
+\deg\Omega^{\rm pos}_\Gamma=D(N-|V_b|),\qquad \iota_{\partial^a_{V_f}}\Omega^{\rm pos}_\Gamma=0,\qquad \deg_{dX}\mathscr A_\Gamma=D(|V_f|-1)-1-\operatorname{def}(\Gamma),\\
+\mathscr A_\Gamma\ne0\ \Rightarrow\ -1\le\operatorname{def}(\Gamma)\le D(|V_f|-1)-1,\\
+V_f=\{v_*\},\ X_f=0:\qquad \deg\Omega^{\rm pos}_\Gamma=Dn=N-1-\operatorname{def}(\Gamma),\qquad \iota_E\Omega^{\rm pos}_\Gamma=0
+\end{gathered}}
+\end{equation}
+Bulk: $\operatorname{def}(\Gamma)<0\Rightarrow\Omega^{\rm pos}_\Gamma=0$; $\operatorname{def}(\Gamma)=0$: top degree on $\RP$; $\operatorname{def}(\Gamma)=1$: degree $N-2$.
+\end{proposition}
+\begin{proof}
+\step{1}{Degree} Theorem~\ref{thm:fixed}: $U_a$, $\Phi$ of degree $0$, $\deg\mathsf G^{\rm cl}_a=n_a=N-|V^a_b|$; the fiber integral over $\R^I_{>0}$ removes $N$; \eqref{eq:nl-deficit}:
+\begin{equation*}
+\deg\Omega^{\rm pos}_\Gamma=\sum_an_a=D(N-|V_b|),\qquad \deg_{dX}\mathscr A_\Gamma=(D-1)N-D|V_b|=D(|V_f|-1)-1-\operatorname{def}(\Gamma).
+\end{equation*}
+\step{2}{Translations} $B\mathbf 1=0$, $C^aB^a_b=0$, $\mathcal A^a$ free of $dX$; basis $dX^a_v-dX^a_{v_*}$, $dX^a_{v_*}$ dual to $\partial^a_{V_f}$:
+\begin{equation*}
+\iota_{\partial^a_{V_f}}\Psi^a_r=(C^aB^a_f\mathbf 1_f)_r=-(C^aB^a_b\mathbf 1_b)_r=0\ \Rightarrow\ \iota_{\partial^a_{V_f}}\Omega^{\rm pos}_\Gamma=0\ \Rightarrow\ 0\le\deg_{dX}\mathscr A_\Gamma\le D(|V_f|-1)\ \ (\mathscr A_\Gamma\ne0).
+\end{equation*}
+\step{3}{Euler} $V_f=\{v_*\}$, $X_f=0$: $|V_b|=|V|-1$, $D(N-|V|+1)=Dn=N-1-\operatorname{def}(\Gamma)$; $\bar J^a=t^{-1}B_b(\Lambda^a_{bb})^{-1}\mathsf j_a$, $\iota_EdM_a=M_a$:
+\begin{equation*}
+\begin{gathered}
+\iota_E\Psi^a_r=-(C^aB_b(\Lambda^a_{bb})^{-1}\mathsf j_a)_r=0,\qquad \iota_E\mathcal A^a=-\tfrac12\big(M_aM_a^{-1}dM_a-dM_aM_a^{-1}M_a\big)=0,\\
+\deg\Omega^{\rm pos}_\Gamma\ge N:\ \ \Omega^{\rm pos}_\Gamma=f\textstyle\bigwedge_edt_e,\qquad \iota_E\Omega^{\rm pos}_\Gamma=0\ \Rightarrow\ f=0 .
+\end{gathered}\qedhere
+\end{equation*}
+\end{proof}
+\origin{fixed-vertex Gaussian moments $\mathsf G_a$ of Theorem~\ref{thm:fixed}: $\deg\mathsf G_a=n_a$; translations and Euler field annihilate the current one-forms $\Psi^a_r$.}
+\replay{$77$ graphs, $(H,T)\in\{(0,1),(1,0),(1,1),(2,0)\}$, all fixed sets mod $\Aut$, exact at $2$ points: $3184+308$ cases, $0$ violations: \Repo{subject/foundations/nonlaman/nl_degrees.py}.}
+
+\begin{calculation}[Nonzero position forms; \status{C}]\label{calc:nl-census}
+Graphs of Proposition~\ref{prop:nl-degrees}; entries: cases with nonzero $\bigwedge_edt_e$-component of $\Omega^{\rm pos}_\Gamma$ / cases:
+\begin{equation}\label{eq:nl-census}
+\footnotesize
+\begin{array}{ll}
+(1,1)\ \text{and}\ (2,0),\ |V_f|=2&\operatorname{def}=0:\ 19/58,\quad \operatorname{def}=1:\ 12/48,\quad \operatorname{def}\ge2:\ 0/48\\
+(1,1)\ \text{and}\ (2,0),\ |V_f|=3&\operatorname{def}=0,1,2,3:\ \ 17/43,\ \ 22/40,\ \ 12/31,\ \ 2/15\\
+(0,1),\ (1,0)&\operatorname{def}=|V|-2,\ \ \deg_{dX}\mathscr A_\Gamma=-|V_b|:\ \ \text{nonzero}\iff V_b=\varnothing\\
+(1,1),\ V_f=\{v_*\},\ \operatorname{def}=1&n=0:\ 1/1,\quad n=1:\ 0/5,\quad n=2:\ 4/5
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{degree window of Proposition~\ref{prop:nl-degrees}; inside it, nonvanishing of the Gaussian moments $\mathsf G^{\rm cl}_a$; last row: Pfaffian factor $\Tzero=\rho_n$, $\rho_1=0$.}
+\replay{\Repo{subject/foundations/nonlaman/nl_degrees.log} (rows P1, P2).}
+
+\begin{calculation}[$(0,1)$, three fixed vertices: Moyal product; \status{C}]\label{calc:nl-moyal}
+\step{1}{Graph} $\Gamma_{abc}$: vertices $0,1,2$ fixed at $u_0,u_1,u_2$ ($V_b=\varnothing$); $a$, $b$, $c$ edges $(0,1)$, $(0,2)$, $(1,2)$; $N=a+b+c$, $\operatorname{def}=1$, $\deg_{dX}\mathscr A=0$.
+\step{2}{Rules} $\Omega^{\rm pos}_{\Gamma_{abc}}=\bigwedge_e\mathsf P^{\rm cl}_e$, $u_e=u_{e(0)}-u_{e(1)}$; top-$dt$ part $\prod_e\big(-\frac{u_e}2\big)t_e^{-3/2}e^{-u_e^2/t_e}\bigwedge_edt_e$.
+\step{3}{Integral}
+\begin{equation*}
+\begin{gathered}
+\mathscr A_\Gamma=\prod_e\int_0^\infty\Big(-\frac{u_e}2\Big)t^{-3/2}e^{-u_e^2/t}\,dt=(-\sqrt\pi)^N\prod_e\tfrac12\sgn(u_e)=:(-\sqrt\pi)^N\hat{\mathscr A}_\Gamma,\\
+|V_b|\ge1:\ \ \deg_{dX}\mathscr A_\Gamma=-|V_b|,\ \ \mathscr A_\Gamma=0 .
+\end{gathered}
+\end{equation*}
+\step{4}{Value} $f_i=f_i(q_i,p_i)$; $[\cdot]_{\rm diag}$: $(q_i,p_i)=(q,p)$:
+\begin{equation*}
+\mathsf D_{ij}=\partial_{q_i}\partial_{p_j}-\partial_{p_i}\partial_{q_j},\qquad f\star g=\big[e^{\frac\hbar2\mathsf D_{01}}f(q_0,p_0)\,g(q_1,p_1)\big]_{\rm diag},
+\end{equation*}
+\begin{equation}\label{eq:nl-moyal}
+\rbox{\sum_{a,b,c\ge0}\frac{\hbar^{a+b+c}}{a!\,b!\,c!}\,\hat{\mathscr A}_{\Gamma_{abc}}\big[\mathsf D_{01}^{\,a}\mathsf D_{02}^{\,b}\mathsf D_{12}^{\,c}\,f_0f_1f_2\big]_{\rm diag}=f_{s_0}\star f_{s_1}\star f_{s_2}\ \ \bmod\hbar^7,\qquad u_{s_0}>u_{s_1}>u_{s_2}}
+\end{equation}
+Bulk: $\Omega_{\Gamma_{abc}}=\rho_{N-2}$, zero for $N$ odd ($25/25$), nonzero for $N$ even ($31/40$); $\hat{\mathscr A}_{\Gamma_{abc}}=\pm2^{-N}$.
+\end{calculation}
+\origin{closed propagator $\mathsf P^{\rm cl}_e$ between two fixed vertices: $\int_0^\infty$ of its $dt$-part is $-\frac{\sqrt\pi}2\sgn(u_e)$; Pfaffian factor $\Tzero$ absent ($V_b=\varnothing$).}
+\replay{$6/6$ orderings, $(f\star g)\star h=f\star(g\star h)$; $65/65$ graphs $N\le6$; controls $\mathsf D_{ij}\to-\mathsf D_{ij}$, $c=1$ fail $6/6$: \Repo{subject/foundations/nonlaman/nl_moyal.py}.}
+
+\begin{calculation}[$(1,1)$, $\operatorname{def}=0$: $\lambda$-bracket and kernel; \status{C}]\label{calc:nl-dict0}
+\step{1}{Graph} edge, triangle, $K_4-(03)$, $K_4-(12)$, $K_4-(13)$; $v_*$ the last vertex; edges in lexicographic order.
+\step{2}{Rules} Proposition~\ref{prop:nl-degrees}: $\mathscr A_\Gamma=f_1\,d\bar z+f_2\,du$; on $S^2$, and for the edge:
+\begin{equation*}
+(dz\wedge\mathscr A_\Gamma)|_{S^2}=(-2\ii uf_1+\ii zf_2)\,\omega_{S^2},\qquad \mathscr A_{\rm edge}=\frac{\sqrt\pi}4\,\frac{u\,d\bar z-2\bar z\,du}{|x|^3},\qquad (dz\wedge\mathscr A_{\rm edge})|_{S^2}=-\frac{\ii\sqrt\pi}2\,\omega_{S^2}.
+\end{equation*}
+\step{3}{Integral} Monomial $c(t)\bar z^\alpha u^\beta$ of the top-$dt$ part, weight $w=1$ ($d\bar z$), $w=\frac12$ ($du$); $\Sigma_a$ of \eqref{eq:fixedprop} on $\{0\}$, equal in both directions; $z=x_1+\ii x_2$:
+\begin{gather*}
+\int_{\R^I_{>0}}c\,e^{-\Sigma_a|x|^2}d^Nt=\Gamma(p)\,|x|^{-2p}\int_{\RP}c\,\Sigma_a^{-p},\qquad p=w+\alpha+\tfrac\beta2,\\
+\int_{S^2}x_1^{p_1}x_2^{p_2}u^\beta\,\omega_{S^2}=\frac{2\,\Gamma(\frac{p_1+1}2)\Gamma(\frac{p_2+1}2)\Gamma(\frac{\beta+1}2)}{\Gamma(\frac{p_1+p_2+\beta+3}2)} .
+\end{gather*}
+\step{4}{Value} Projective densities equal at $3$ rational points of $\RP$ per graph, every $\lambda$-monomial; $\varsigma^{\rm ext}=1$ at $N=1,5$; edge: $\RP$ a point:
+\begin{equation}\label{eq:nl-dict0}
+\rbox{\mathscr B_\Gamma=-2\ii\pi^{3/2}\,\mathcal K^{\rm cl}_\Gamma=-2\ii\pi^{3/2}\,2^{-n}\varsigma^{\rm ext}\,\mathcal K_\Gamma(\lambda;0)}
+\end{equation}
+\begin{equation*}
+\footnotesize
+\begin{array}{llll}
+\Gamma&n&\mathcal K_\Gamma(\lambda;0)&\mathscr B_\Gamma\\\hline
+\text{edge}&0&1&-2\ii\pi^{3/2}\\
+\text{triangle}&1&0&0\\
+K_4-(03)&2&\frac\pi3\lambda_0(\lambda_0+\lambda_1+\lambda_2)&-\frac{\ii\pi^{5/2}}6\lambda_0(\lambda_0+\lambda_1+\lambda_2)\\
+K_4-(12)&2&\frac\pi3\lambda_1\lambda_2&-\frac{\ii\pi^{5/2}}6\lambda_1\lambda_2\\
+K_4-(13)&2&\frac\pi3\lambda_1(\lambda_0+\lambda_1+\lambda_2)&-\frac{\ii\pi^{5/2}}6\lambda_1(\lambda_0+\lambda_1+\lambda_2)
+\end{array}
+\end{equation*}
+$dz\,e^{\lambda_0z}$ on $[S^2]$: $\lambda$-bracket weight of \cite{OhYagi,CDG}; comparison of their propagator constants: Section~\ref{sec:open}.
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ and current factor $\Jl$ of $\mathcal K_\Gamma$ on $[\RP]$ against $dz\,e^{\lambda_0z}$ on $[S^2]$; $2^{-n}$: Pfaffian factor $\Tzero$ at $c=\frac12$ (Lemma~\ref{lem:nl-conv}).}
+\replay{controls $c=1$ and reversed $S^2$ fail $3/3$ per graph: \Repo{subject/foundations/nonlaman/nl_dict0.py}, \Repo{subject/foundations/nonlaman/nl_dict0.log}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\node[fx,label=left:{\small$0:\,x$}] (a) at (0,0) {};
+\node[vx,label=above:{\small$1,\,\lambda_1$}] (b) at (1.3,0.8) {};
+\node[vx,label=below left:{\small$2,\,\lambda_2$}] (c) at (1.3,-0.8) {};
+\node[rt,label=right:{\small$v_*:\,0$}] (r) at (2.9,-0.8) {};
+\draw[oe] (a)--node[lab,above left]{$e_0$}(b); \draw[oe] (a)--node[lab,below left]{$e_1$}(c);
+\draw[oe] (b)--node[lab,right]{$e_2$}(c); \draw[oe] (c)--node[lab,above]{$e_3$}(r);
+\draw[densely dashed,rounded corners=5pt] (1.05,-1.12) rectangle (3.15,-0.5); \node[lab] at (2.2,-1.3) {face $\{2,v_*\}$};
+\node at (1.3,-1.75) {\small paw};
+\begin{scope}[xshift=5.6cm]
+\node[fx,label=left:{\small$0:\,x$}] (a) at (0,0) {};
+\node[vx,label=above:{\small$1,\,\lambda_1$}] (b) at (1.2,0.8) {};
+\node[vx,label=below:{\small$2,\,\lambda_2$}] (c) at (1.2,-0.8) {};
+\node[rt,label=right:{\small$v_*:\,0$}] (r) at (2.4,0) {};
+\draw[oe] (a)--node[lab,above left]{$e_0$}(b); \draw[oe] (b)--node[lab,above right]{$e_1$}(r);
+\draw[oe] (a)--node[lab,below left]{$e_2$}(c); \draw[oe] (c)--node[lab,below right]{$e_3$}(r);
+\node at (1.2,-1.75) {\small $C_4^{\rm opp}$};
+\end{scope}
+\begin{scope}[xshift=11.4cm]
+\draw (0,0) circle (1.0);
+\draw[densely dashed] (-1.0,0) arc (180:360:1.0 and 0.3); \draw[dotted] (1.0,0) arc (0:180:1.0 and 0.3);
+\draw[thick,densely dashed] (0,-1.45)--(0,1.45) node[above,lab]{$z=0$};
+\node[rt] at (0,0) {}; \node[lab,anchor=north west] at (0.05,-0.02) {$v_*$};
+\node[fx,label=right:{\small$x_+$}] at (0,1.0) {}; \node[fx,label=right:{\small$x_-$}] at (0,-1.0) {};
+\node[lab,anchor=west] at (1.05,-0.25) {$u=0$}; \node[lab] at (-0.95,0.95) {$S^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{$\operatorname{def}=1$ graphs with fixed vertex $0$ (square, at $x$) and root $v_*$ (circle, at $0$); right: sites of vertex $0$ in \eqref{eq:nl-sites}.}
+\label{fig:nl-graphs}
+\end{figure}
+
+\begin{calculation}[$(1,1)$, $\operatorname{def}=1$: position amplitudes; \status{C}]\label{calc:nl-delta1}
+\step{1}{Graph} Figure~\ref{fig:nl-graphs}; $v_*$ the last vertex; edges $e_0,e_1,\dots$ in the order listed:
+\begin{equation*}
+\footnotesize
+\begin{array}{lllllll}
+\text{path}&C_4^{\rm opp}&\text{paw}&C_4^{\rm adj}&{\rm paw}'&{\rm paw}''&\text{chain},\ \operatorname{def}=2\\
+(01)(12)&(01)(13)(02)(23)&(01)(02)(12)(23)&(03)(31)(12)(20)&(03)(01)(02)(12)&(03)(02)(32)(21)&(01)(12)(23)
+\end{array}
+\end{equation*}
+\step{2}{Rules} Proposition~\ref{prop:nl-degrees}: $\deg_{dX}\mathscr A_\Gamma=0$; $t$-integral of the $\bigwedge_edt_e$-coefficient of $\Omega^{\rm pos}_\Gamma[x]$, $e^{z(\cdot)}$ to degree $j$.
+\step{3}{Integral} As in Calculation~\ref{calc:nl-dict0} ($w=0$); $\RP$ exact on $\sum_{e\le1}t_e=1$ (path, $C_4^{\rm opp}$), $\sum_{e\le2}t_e=1$ (paw); exp-sinh check: relative error $\le2\cdot10^{-4}$.
+\step{4}{Value} path: closed form, checked $j\le4$; $C_4^{\rm opp}$, paw: $j\le3$; remaining graphs: $\bigwedge_edt_e$-coefficient $0$:
+\begin{equation}\label{eq:nl-delta1}
+\rbox{\begin{gathered}
+\mathscr A_{\rm path}(\lambda_1)=-\frac{\sqrt\pi}2\,\frac u{|x|}\,\frac{e^{\lambda_1z}-1}z,\qquad \mathscr A_{C_4^{\rm opp}}=-\mathscr A_{\rm path}(\lambda_1)\,\mathscr A_{\rm path}(\lambda_2),\qquad \mathscr A^{(0)}_{\rm paw}=0,\\
+\mathscr A^{(1)}_{\rm paw}=\frac\pi8\,\frac{\lambda_1\bar z}{|x|^2},\qquad
+\mathscr A^{(2)}_{\rm paw}=\frac{\lambda_1^2\big(\frac{5\pi}{48}z\bar z+\frac\pi{24}u^2\big)}{|x|^2}+\frac\pi{12}\lambda_1\lambda_2,\\
+\mathscr A^{(3)}_{\rm paw}=\frac z{|x|^2}\Big[\lambda_1^3\big(\tfrac{11\pi}{240}z\bar z+\tfrac\pi{40}u^2\big)+\big(\tfrac{3\pi}{40}\lambda_1^2\lambda_2+\tfrac\pi{30}\lambda_1\lambda_2^2\big)|x|^2\Big],\\
+\mathscr A_{C_4^{\rm adj}}=\mathscr A_{{\rm paw}'}=\mathscr A_{{\rm paw}''}=\mathscr A_{\rm chain}=0,\\
+|x|=1,\ j=n+1:\quad \mathscr A_{\rm path}=-\tfrac{\sqrt\pi}2\lambda_1u,\quad \mathscr A_{C_4^{\rm opp}}=-\tfrac\pi4\lambda_1\lambda_2u^2,\quad \mathscr A_{\rm paw}=\tfrac\pi{48}\lambda_1^2(5-3u^2)+\tfrac\pi{12}\lambda_1\lambda_2
+\end{gathered}}
+\end{equation}
+\end{calculation}
+\origin{fixed-vertex representation of Theorem~\ref{thm:fixed} with $V_f=\{0,v_*\}$: Schur complement $\Sigma_a$ and harmonic extension $\mathsf h_a$ of the sources; $C_4^{\rm opp}$ factorizes through its two fixed vertices.}
+\replay{\Repo{subject/foundations/nonlaman/nl_delta1.py}, \Repo{subject/foundations/nonlaman/nl_delta1.log} (rows [vanish], [A], [path], [C4\_opp]).}
+
+\begin{calculation}[$(1,1)$, $\operatorname{def}=1$: homotopy relation; \status{C}]\label{calc:nl-homotopy}
+\step{1}{Graph} Faces $A\subset V$: $\operatorname{def}(\Gamma_A)=0$, $\{0,v_*\}\not\subset A$, $\operatorname{def}(\Gamma/A)=\operatorname{def}(\Gamma)-1-\operatorname{def}(\Gamma_A)=0$; triangle $(01)(0v_*)(1v_*)$ with $\lambda$ at $1$.
+\step{2}{Rules} Face term of $A$: quotient amplitude, times $e^{\lambda_vz}$ for $v\in A\setminus\{0\}$ when $0\in A$; signs $\epsilon_A\in\{\pm1\}$ solved over $\{\pm1\}^{\#\text{faces}}$.
+\step{3}{Integral} Quotient amplitudes of Calculations~\ref{calc:nl-dict0},~\ref{calc:nl-delta1}; triangle computed for $j\le3$:
+\begin{gather*}
+\mathscr A_{\rm tri}(\lambda)=-\mathscr A_{\rm edge}\,\mathscr A_{\rm path}(\lambda),\\
+\text{paw, faces }\{0,1\},\{0,2\},\{1,2\}:\ \ \mathscr A_{\rm edge}\wedge\mathscr A_{\rm edge}=0;\qquad \text{face }\{0,1,2\}:\ \ \mathcal K_{\rm triangle}(\lambda;0)=0 .
+\end{gather*}
+\step{4}{Value} Unique sign vector; $d=\dbar+d_u$; $d\mathscr A_{\rm paw}=0$ fails:
+\begin{equation}\label{eq:nl-homotopy}
+\rbox{\begin{gathered}
+d\mathscr A_{\rm path}=(e^{\lambda_1z}-1)\,\mathscr A_{\rm edge}\ \ (\text{all }j),\qquad
+d\mathscr A_{C_4^{\rm opp}}=(e^{\lambda_1z}-1)\,\mathscr A_{\rm tri}(\lambda_2)+(e^{\lambda_2z}-1)\,\mathscr A_{\rm tri}(\lambda_1)\ \ (j\le3),\\
+d\mathscr A_{\rm paw}=\mathscr A_{\rm tri}(\lambda_1)=-\mathscr A_{\rm edge}\,\mathscr A_{\rm path}(\lambda_1)\ \ (j\le3;\ \text{face }\{2,v_*\})
+\end{gathered}}
+\end{equation}
+paw: $\frac\pi{12}\lambda_1\lambda_2$ closed; $d\big[\frac\pi{48}\lambda_1^2(5-3u^2)\big]$ on the cone over $S^2$ equals the face term.
+\end{calculation}
+\origin{codimension-one faces $A$ of the configuration space of the integrated vertices: piece $\Gamma_A$ with $\operatorname{def}=0$ times quotient $\Gamma/A$; closed propagator $\mathsf P^{\rm cl}_e$.}
+\replay{\Repo{subject/foundations/nonlaman/nl_delta1.log} (rows [triangle], [faces]); control $c=1$: face relation fails for path and paw.}
+
+\begin{proposition}[Pole jump: vertex on the topological line]\label{prop:nl-pole}
+$(H,T)=(1,1)$, $V_f=\{0,v_*\}$, $\operatorname{def}(\Gamma)=1$, $\kappa=0$; sites of \eqref{eq:nl-sites}:
+\begin{equation}\label{eq:nl-pole}
+\rbox{\mathscr A_\Gamma(x_+)-\mathscr A_\Gamma(x_-)=\sqrt\pi\,\mathcal K^{\rm line}_\Gamma,\qquad \mathscr A_\Gamma(0,0,u)\ \text{constant on }u>0\ \text{and on }u<0}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Closed, horizontal} $E'=\sum_e2t_e\partial_{t_e}+\sum_v\big(2\bar z_v\partial_{\bar z_v}+u_v\partial_{u_v}\big)$; on the factors of \eqref{eq:nl-pos}:
+\begin{equation*}
+\iota_{E'}\Big(d\bar z_e-\frac{\bar z_e}{t_e}dt_e\Big)=2\bar z_e-2\bar z_e=0,\qquad \iota_{E'}\Big(du_e-\frac{u_e}{2t_e}dt_e\Big)=u_e-u_e=0,\qquad d\mathsf P^{\rm cl}_e=0 .
+\end{equation*}
+$E'$ projects to $E'_x=\sum_e2t_e\partial_{t_e}+2\bar z\partial_{\bar z}+u\partial_u$; Fubini of Theorem~\ref{thm:unified}; $E'_0=E'_x|_{z=\bar z=0}$:
+\begin{equation*}
+d\,\Omega^{\rm pos}_\Gamma[x]=0,\qquad \iota_{E'_x}\Omega^{\rm pos}_\Gamma[x]=0,\qquad (d\iota_{E'_0}+\iota_{E'_0}d)\,\Omega^{\rm pos}_\Gamma[(0,0,u)]=0:\ \ \text{basic on }(\R^I_{>0}\times\R_\gtrless)/\R_{>0} .
+\end{equation*}
+\step{2}{Sections} $\rho\in\R_{>0}$ acts by $(t,u)\mapsto(\rho^2t,\rho u)$; sections $\{u=\pm\rho\}$, $\rho>0$, and $\RP\times\R_\gtrless$, $\RP=\{\sum_et_e=1\}$, oriented as in Step~3:
+\begin{gather*}
+\pm\mathscr A_\Gamma(0,0,\pm\rho)=\int_{\RP\times\R_\gtrless}\big[\Omega^{\rm pos}_\Gamma[(0,0,u)]\big]_{(N-1,\,du)}\quad\text{for every }\rho>0,\\
+\mathscr A_\Gamma(x_+)-\mathscr A_\Gamma(x_-)=\int_{\RP\times\R}\big[\Omega^{\rm pos}_\Gamma[(0,0,u)]\big]_{(N-1,\,du)} .
+\end{gather*}
+\step{3}{Line} Fubini in $u_0$ with the measure $\pi^{-1/2}du_0$ of Theorem~\ref{thm:fixed}:
+\begin{equation*}
+\int_{\RP\times\R}\big[\Omega^{\rm pos}_\Gamma[(0,0,u)]\big]_{(N-1,\,du)}=\sqrt\pi\int_{\RP}\Omega^{\rm line}_\Gamma=\sqrt\pi\,\mathcal K^{\rm line}_\Gamma .\qedhere
+\end{equation*}
+\end{proof}
+\origin{scaling field $E'$ of the closed propagator $\mathsf P^{\rm cl}_e$ ($c=\frac12$ in the real direction) and the real-direction Gaussian of Theorem~\ref{thm:fixed} at $V^{\rm real}_f=\{v_*\}$.}
+\replay{$3/3$ graphs (Calculation~\ref{calc:nl-pairings}): \Repo{subject/foundations/nonlaman/nl_delta1.log} (rows [pole]); $d\Omega^{\rm pos}=0$, $\iota_{E'}\Omega^{\rm pos}=0$ exact, failing at $c=1$: \Repo{subject/foundations/nonlaman/nl_ht_check.py}.}
+
+\begin{calculation}[$(1,1)$, $\operatorname{def}=1$: pairings with Schwinger integrals; \status{C}]\label{calc:nl-pairings}
+\step{1}{Graph} path, $C_4^{\rm opp}$, paw of Calculation~\ref{calc:nl-delta1}; $\Gamma+(0,v_*)$: edge $(0,v_*)$ appended last, $\operatorname{def}(\Gamma+(0,v_*))=0$.
+\step{2}{Rules} Edge between the two fixed vertices: $\Omega^{\rm pos}_{\Gamma+(0,v_*)}=\Omega^{\rm pos}_\Gamma\wedge\mathsf P^{\rm cl}_{(0,v_*)}$, $\mathscr A_{\Gamma+(0,v_*)}=\mathscr A_\Gamma\,\mathscr A_{\rm edge}$; $\mathcal K^{\rm line}_\Gamma$, $\mathcal K^{\rm plane}_\Gamma$ on Cheng--Wu sections.
+\step{3}{Integral} \eqref{eq:nl-dict0} at $\Gamma+(0,v_*)$ and $(dz\wedge\mathscr A_{\rm edge})|_{S^2}=-\frac{\ii\sqrt\pi}2\omega_{S^2}$; poles and circles from \eqref{eq:nl-delta1}:
+\begin{equation*}
+\footnotesize
+\begin{array}{llllll}
+\Gamma&\frac1{4\pi}\big[\int_{S^2}e^{\lambda_0z}\mathscr A_\Gamma\,\omega_{S^2}\big]_{n+1}&\mathscr A_\Gamma(x_+),\ \mathscr A_\Gamma(x_-)&\mathcal K^{\rm line}_\Gamma&\mathscr I_\Gamma(u_0)&\mathcal K^{\rm plane}_\Gamma\\\hline
+\text{path}&0&-\frac{\sqrt\pi}2\lambda_1,\ \ \frac{\sqrt\pi}2\lambda_1&-\lambda_1&0&0\\
+C_4^{\rm opp}&-\frac\pi{12}\lambda_1\lambda_2&-\frac\pi4\lambda_1\lambda_2,\ \ -\frac\pi4\lambda_1\lambda_2&0&0&0\\
+\text{paw}&\frac\pi{12}\lambda_1(\lambda_0+\lambda_1+\lambda_2)&\frac\pi{24}\lambda_1(\lambda_1+2\lambda_2),\ \ \frac\pi{24}\lambda_1(\lambda_1+2\lambda_2)&0&\frac{\ii\pi^2}4\lambda_1(1-u_0^2)&-\frac\pi8\lambda_1
+\end{array}
+\end{equation*}
+\step{4}{Value} $\mathcal K^{\rm cl}_{\Gamma+(0,v_*)}$ (engine, \eqref{eq:nl-conv}): $0$, $-\frac\pi{12}\lambda_1\lambda_2$, $\frac\pi{12}\lambda_1(\lambda_0+\lambda_1+\lambda_2)$; one nonzero equator instance:
+\begin{equation}\label{eq:nl-pairings}
+\rbox{\frac1{4\pi}\Big[\int_{S^2}e^{\lambda_0z}\mathscr A_\Gamma\,\omega_{S^2}\Big]_{n+1}=\mathcal K^{\rm cl}_{\Gamma+(0,v_*)}\ \ (3/3),\qquad \mathscr I_{\rm paw}(0)=-2\pi\ii\,\mathcal K^{\rm plane}_{\rm paw}}
+\end{equation}
+\end{calculation}
+\origin{bulk kernel of $\Gamma+(0,v_*)$ (Kirchhoff factor $\Uhol$, current factor $\Jl$, Pfaffian factor $\Tzero$); line and plane: fixed-vertex Gaussian of Theorem~\ref{thm:fixed} in one direction.}
+\replay{average with the opposite sign fails ($C_4^{\rm opp}$, paw): \Repo{subject/foundations/nonlaman/nl_delta1.log} (rows [avg], [pole], [eq]).}
+
+\begin{proposition}[No codimension-one dictionary for the bulk form]\label{prop:nl-nodict}
+$(H,T)=(1,1)$, $\operatorname{def}(\Gamma)=1$; $\mathscr A_\Gamma$ at $V_f=\{0,v_*\}$; $\Omega_\Gamma$ of \eqref{eq:Omega}, $\lambda_0$ at $0$, degree $N-2$; $Z$: $(N-2)$-chain in $\Delta^{N-1}=\{t\in\R^I_{\ge0}:\sum_et_e=1\}$:
+\begin{equation}\label{eq:nl-nodict}
+\rbox{\begin{gathered}
+\text{(O1)}\ \ n\ \text{odd}:\ \ \Omega_\Gamma=0,\ \ \int_Z\Omega_\Gamma=0;\qquad n=1:\ \ \mathscr A^{(1)}_{\rm paw}\ne0,\ \ \mathscr A_{C_4^{\rm opp}}(x_+)\ne0,\ \ \mathscr I_{\rm paw}(0)=\tfrac{\ii\pi^2}4\lambda_1,\\
+\text{(O2)}\ \ \mathscr A^{(j)}_\Gamma(\rho x)=\rho^{\,j-n-1}\mathscr A^{(j)}_\Gamma(x),\qquad \int_Z\Omega_\Gamma\in\C[\lambda]_n,\qquad \mathscr A^{(n+1)}_\Gamma(x)\in\C[\lambda]_{n+1},\\
+\text{(O3)}\ \ \partial Z\subset\partial\Delta^{N-1}:\ \ Z=\partial Z'+Z_\partial,\ \ Z_\partial\subset\partial\Delta^{N-1},\ \ \int_Z\Omega_\Gamma=\int_{Z_\partial}\Omega_\Gamma
+\end{gathered}}
+\end{equation}
+$\C[\lambda]_m$: degree $m$ in $(\lambda_v)_{v\ne v_*}$; $\mathscr A^{(n+1)}_\Gamma$: scale-invariant part of $\mathscr A_\Gamma$; (O3): $\Omega_\Gamma$ integrable on $Z_\partial$, smooth on the $(N-1)$-chain $Z'$.
+\end{proposition}
+\begin{proof}
+\step{1}{(O1)} Definitions~\ref{def:forms},~\ref{def:kernel}: $\Omega_\Gamma=U^{-1}\rho_n\wedge\prod_r\psi_r$, $\rho_n=0$ for $n$ odd; nonzero values: \eqref{eq:nl-delta1}, \eqref{eq:nl-pairings}.
+\step{2}{(O2)} $\tau_\rho:(t,X,\lambda)\mapsto(\rho^2t,\rho X,\lambda/\rho)$; per integrated vertex the measure contributes $dz_v\mapsto\rho\,dz_v$; $e^{\lambda_vz_v}$ invariant:
+\begin{equation*}
+\tau_\rho^*\mathsf P^{\rm cl}_e=\rho^{-3}\rho^2\,\mathsf P^{\rm cl}_e\ \Rightarrow\ \mathscr A_\Gamma(\rho x;\lambda/\rho)=\rho^{|V_b|-N}\mathscr A_\Gamma(x;\lambda),\qquad |V_b|=|V|-2=n+1,\ \ N=2|V|-4 ;
+\end{equation*}
+$\psi_r=\sum_eC_{re}y_edt_e$, $y=t^{-1}B\Lambda^{-1}\lambda$ linear in $\lambda$ (Definition~\ref{def:network}): $\int_Z\Omega_\Gamma\in\C[\lambda]_n$.
+\step{3}{(O3)} Lemma~\ref{lem:nl-conv}, $d\mathsf P^{\rm cl}_e=0$, Fubini of Theorem~\ref{thm:unified}: $d\Omega_\Gamma=0$; $H_{N-2}(\Delta^{N-1},\partial\Delta^{N-1})=\tilde H_{N-3}(S^{N-2})=0$; Stokes:
+\begin{equation*}
+\int_Z\Omega_\Gamma=\int_{Z'}d\Omega_\Gamma+\int_{Z_\partial}\Omega_\Gamma=\int_{Z_\partial}\Omega_\Gamma .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero=\rho_n$ (O1) and current factor $\Jl$, $\lambda$-degree $n$ (O2); position data carry $\lambda$-degree $n+1=|V_b|$; the $(0,1)$ instance is $\Omega_{\Gamma_{abc}}=\rho_{N-2}=0$ against $\hat{\mathscr A}_{\Gamma_{abc}}=\pm2^{-N}$.}
+\replay{bulk: $\Omega^{\rm pos}_{\rm path}=-1$, $\Omega^{\rm pos}_\Gamma=0$ for $C_4^{\rm opp}$, $C_4^{\rm adj}$, paw, ${\rm paw}'$, ${\rm paw}''$; two implementations: \Repo{subject/foundations/nonlaman/nl_delta1.log} (rows [eq]), \Repo{subject/foundations/nonlaman/nl_ht_check.log}.}

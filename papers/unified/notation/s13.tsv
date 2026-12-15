@@ -1,0 +1,25 @@
+# regex	symbol	label	meaning
+\\mathscr J_	\mathscr J_b	prop:bdry03	factor of boundary direction $b$ in a $(0,3)$ boundary graph
+Q\^\\partial_	Q^\partial_n	calc:bdry03	$n$-loop boundary differential at $(H,T)=(0,3)$
+\\mathfrak m_(?:\\pm|\+|-)	\mathfrak m_\pm	calc:bdry03rows	isotropic subalgebras, $\mathfrak g=\mathfrak m_+\oplus\mathfrak m_-$
+Y_\{\\rm RW\}	Y_{\rm RW}	calc:bdry03rows	Rozansky--Witten target
+\\mathbb L(?![A-Za-z])	\mathbb L	calc:bdry03rows	holomorphic Lagrangian boundary condition
+k_\{\\rm bos\}	k_{\rm bos}	calc:bdry03rows	bosonic boundary level
+w_\{\\rm (?:chiral|gauge)\}	w_{\rm chiral},\ w_{\rm gauge}	calc:phy-bdry	boundary anomaly weights of chiral and gauge multiplets
+\\mathsf k_\{AB\}	\mathsf k_{AB}	ax:three-gauge	Chern--Simons level form; $\mathsf k$ for $\mathfrak u(1)$
+\\mathfrak n_(?:\{2r\}|2|4|6|n|\{n-2\})	\mathfrak n_{2r}	thm:three-signs	multiplier $\hbar^{2r}Q_{2r}=\mathfrak n_{2r}\widehat Q_{2r}$
+N_\{\\rm d\}	N_{\rm d}	def:three-ss	number of $\mathbf B$ and $\boldsymbol\psi$ letters
+\\mathrm\{hs\}	\mathrm{hs},\ \mathrm{hs}_{\mathsf k}	def:three-ss|def:three-two	series $\sum_{\mathrm R}x^{\mathrm R}\dim$; of $H(Q_0(\mathsf k))$
+\\mathscr E_(?:2|3|r|\{?2m\}?)(?![0-9])	\mathscr E_r	def:three-ss	pages of the loop spectral sequence
+\\mathscr E_\\infty	\mathscr E_\infty	def:three-ss|calc:phy-disagree|prop:phy-bps	limit page
+\\mathbf d_	\mathbf d_{2m}	def:three-ss	differential of page $2m$
+d\^\{\\mathbb V\}_\{ABC\}|d\^\{\\mathbf 2\}_\{ABC\}	d^{\mathbb V}_{ABC}	calc:three-color	cubic invariant of the matter representation
+\\delta_\{\\mathsf k\}|\\iota_\{\\mathsf k\}|\\mathrm T_\{\\mathsf k\}	\delta_{\mathsf k},\ \iota_{\mathsf k},\ \mathrm T_{\mathsf k}	calc:three-level	level derivation, transferred inclusion, transferred level differential
+\\mathsf k_\{\\rm eff\}	\mathsf k_{\rm eff}	prop:three-induced	induced level
+\\mathfrak r(?![A-Za-z])	\mathfrak r	def:three-two	charge ratio $q_2/q_1$
+\\mathbf m_i|\\mathbf m_1|\\mathbf m_2	\mathbf m_i	def:three-two	$\boldsymbol\phi_i\boldsymbol\psi_i$
+\\mathbf u_i|\\mathbf u_1|\\mathbf u_2	\mathbf u_i	def:three-two	$\boldsymbol\phi_{i,1}\boldsymbol\psi_i$
+\\mathcal X(?!_\{\\rm mix\})	\mathcal X,\ \mathcal X_a,\ \mathcal X'	def:three-two	two-flavour source at $N_{\rm d}=a$; its correction
+\\boldsymbol\\Upsilon	\boldsymbol\Upsilon	def:three-two	pure three-ghost class $\mathbf c_1\mathbf c_2\mathbf c_3$
+\\mathsf T_n|\\mathsf T_\{n	\mathsf T_n	thm:three-cycle	bare cycle scalar
+\\mathsf m(?![A-Za-z_])	\mathsf m	thm:three-low	spin variable of the series

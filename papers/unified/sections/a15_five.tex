@@ -1,0 +1,450 @@
+\section{Five dimensions: local cohomology, marked thetas, Lie data}\label{sec:app-five}
+
+\subsection{Local cohomology}\label{sec:five-app-loc}
+
+\begin{definition}[Jets]\label{def:five-jets}
+$\mathcal X$, $x_v$ of Definition~\ref{def:five-loc}; $dx_S$ ordered $\tau<\bar1<\bar2$; $\alpha\in\N^5$: orders in $\tau,z_1,z_2,\bar z_1,\bar z_2$:
+\begin{equation}\label{eq:five-jets}
+\begin{gathered}
+L_0=\C[[\tau,z,\bar z]]\otimes\Lambda[dx_{\mathcal X}]\otimes\g\ \ni c^a_{S,\alpha},\quad \operatorname{gh}c^a_{S,\alpha}=1-|S|,\\
+A^a=\textstyle\sum_Sc^a_{S,0}dx_S,\quad M=C^*_{\rm red}(L_0),\quad d_L=\textstyle\sum_vdx_v\partial_v,\\
+Q_{\rm cl}c^a_{S,\alpha}=\partial^\alpha\big[(d_LA^a+\tfrac12f^a{}_{bc}A^bA^c)_S\big],\qquad D_uc^a_{S,\alpha}=c^a_{S,\alpha+e_u},\\
+\eta_vc^a_{S,\alpha}=(\iota_{\partial/\partial x_v}A^a)_{S,\alpha},\qquad Q_{\rm cl}^2=0,\quad [Q_{\rm cl},D_u]=0,\\
+Q_{\rm cl}\eta_v+\eta_vQ_{\rm cl}=-D_v,\quad \eta_v\eta_w+\eta_w\eta_v=0;\qquad \mathrm{Loc}=M\big/\textstyle\sum_uD_uM,\\
+C_\g=C^*_{\rm red}(\g[[z_1,z_2]]),\qquad \mathcal C_\g=C_\g/(D_{z_1}C_\g+D_{z_2}C_\g),\\
+\psi_S(\zeta)=\textstyle\int dz_1dz_2\wedge dx_{\mathcal X\smallsetminus S}\wedge\zeta|_{c^a_\alpha\to\partial^\alpha A^a},\qquad \eta_{\mathcal X}=\eta_\tau\eta_{\bar1}\eta_{\bar2};\\
+\textstyle\int\prod_jc_{S_j,\alpha_j}:\ w_v=\sum_j(\alpha_{j,v}+[v\in S_j])-1;\qquad \psi_S(\zeta):\ \mathbf w=-1_{\mathcal X\smallsetminus S}.
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Translation-invariant local cohomology; \status{P+C}]\label{thm:five-appA}
+$\g$ finite-dimensional:
+\begin{equation}\label{eq:five-appA}
+\begin{gathered}
+\text{(A1)}\ H^g(\mathrm{Loc})=\bigoplus_{S\subseteq\mathcal X}\psi_SH^{g+|S|}(\mathcal C_\g),\ \psi_S\ \text{injective on cohomology};\\
+\text{(A3)}\ \text{representatives }\psi_S(\zeta);\\
+\text{(A2)}\ H(\mathrm{Loc}_{\mathbf w,(a,b)})=\psi_SH(\mathcal C_\g)_{(a,b)}\ \ (\mathbf w=-1_{\mathcal X\smallsetminus S}),\\
+H(\mathrm{Loc}_{\mathbf w,(a,b)})=0\ \ (\mathbf w\notin\{0,-1\}^3).
+\end{gathered}
+\end{equation}
+\end{theorem}
+\origin{Koszul complex of the translations on the jet CE complex; proof after Theorem~\ref{thm:five-appC}.}
+
+\begin{theorem}[$\eta$-invariant local cohomology; \status{P+C}]\label{thm:five-appB}
+$\mathfrak u=\operatorname{span}\{D_u\}\oplus\operatorname{span}\{\eta_v\}=\C^{5|3}$:
+\begin{equation}\label{eq:five-appB}
+\begin{gathered}
+\text{(B1)}\ \mathrm{Loc}^\eta=\eta_{\mathcal X}\mathrm{Loc}\subset\textstyle\bigoplus_{\mathbf w\ge0}\mathrm{Loc}_{\mathbf w},\quad \mathrm{Loc}^\eta\cap\mathrm{Loc}_{\mathbf w=0}=\mathrm{Loc}_{\rm ht};\\
+\text{(B3)}\ H(\mathrm{Loc}^\eta)\hookrightarrow H(\mathrm{Loc}),\ \text{image }\psi_{\mathcal X}H(\mathcal C_\g)=H(\mathrm{Loc}_{\mathbf w=0});\\
+\text{(B2)}\ \psi_{\mathcal X}:\mathcal C_\g\to\mathrm{Loc}_{\rm ht}\ \text{bijective chain map, degree }-3;\\
+H^g(\mathrm{Loc}^\eta)=H^{g+3}(\mathcal C_\g)=H^{g+3}\big(\C\,dz_1dz_2\otimes^{\mathbb L}_{\C[\partial_{z_1},\partial_{z_2}]}C^*_{\rm red}(\g[[z]])\big);\\
+\text{(B4)}\ \eta_{\bar1},\eta_{\bar2}\ \text{imposed}:\ H^g=H^{g+3}(\mathcal C_\g)\oplus H^{g+2}(\mathcal C_\g)\\
+=H^{g+2}\big(\C\,d\tau\,dz_1dz_2\otimes^{\mathbb L}_{\C[\partial_\tau,\partial_z]}C^*_{\rm red}(\g[[z]])\big),\quad \partial_\tau\mapsto0 .
+\end{gathered}
+\end{equation}
+\end{theorem}
+\origin{shearing over $\Lambda[\eta]$; proof after Theorem~\ref{thm:five-appC}.}
+
+\begin{theorem}[Invariants; \status{P+C}]\label{thm:five-appC}
+$\g$ reductive, $G$ connected, $\operatorname{Lie}G=\g$, acting by $\operatorname{Ad}$:
+\begin{equation}\label{eq:five-appC}
+\begin{gathered}
+\mathcal C_\g=\bigoplus_{(a,b)}\mathcal C_{\g,(a,b)},\quad \dim\mathcal C^n_{\g,(a,b)}<\infty,\qquad H(\mathcal C_\g)=H\big((\mathcal C_\g)^G\big),\\
+H(\mathrm{Loc})=H(\mathrm{Loc})^G,\quad H(\mathrm{Loc}^\eta)=H(\mathrm{Loc}^\eta)^G
+\end{gathered}
+\end{equation}
+\end{theorem}
+\begin{proof}[Proof of Theorems~\ref{thm:five-appA}--\ref{thm:five-appC}]
+\step{P1}{Cited} \cite[Def.~2.5, Prop.~2.8, eq.~(12)]{Williams}, \cite[Def.~1.14, Lemma~A.7]{GW18}:
+\begin{gather*}
+\{S_{\rm cl},\cdot\}=\text{CE differential of the jets};\\ \mathrm{Loc}=\text{top-form quotient of the Koszul complex }K(D;M)\text{ of }(D_u).
+\end{gather*}
+\step{P2}{Freeness} $E_0=\operatorname{span}\{c^a_S\}$, $p_j\in\C^5$, $P_{\rm tot}=\sum_jp_j$, $P_{\rm rel}=\{\sum_jc_jp_j:\sum_jc_j=0\}$:
+\begin{gather*}
+M^{(k)}=\big(\C[p_1..p_k]\otimes E_0^{\otimes k}\big)^{S_k,\pm}=\C[P_{\rm tot}]\otimes\big(\Sym P_{\rm rel}\otimes E_0^{\otimes k}\big)^{S_k,\pm}\\
+\Rightarrow\ K(D;M)\xrightarrow{\simeq}\mathrm{Loc},\quad K(D_z;C_\g)\xrightarrow{\simeq}\mathcal C_\g .
+\end{gather*}
+\step{P3}{Slices} cost of $c^a_{S,\alpha}$; cost-$0$ generators odd:
+\begin{equation*}
+\big(\alpha_\tau+[\tau\in S],\alpha_{\bar1}+[\bar1\in S],\alpha_{\bar2}+[\bar2\in S],\alpha_{z_1},\alpha_{z_2}\big);\qquad \mathrm{Loc}_{\mathbf w,(a,b)}:\ \text{cost }(\mathbf w+1,a,b),\ \dim<\infty .
+\end{equation*}
+\step{P4}{Reduction} $\mathrm{inc}:\g[[z]]\to L_0$, $\mathrm{res}:L_0\to\g[[z]]$ dg Lie, $\mathrm{res}\circ\mathrm{inc}=\mathrm{id}$; $\mathrm{dR}_v=\C[[x_v]]\oplus\C[[x_v]]dx_v$:
+\begin{gather*}
+d\,x_v^n=nx_v^{n-1}dx_v,\quad H(\mathrm{dR}_v)=\C\ \Rightarrow\ H(L_0)=\mathrm{inc}(\g[[z]]),\qquad \mathrm{inc}^*:M\xrightarrow{\simeq} C_\g\\
+(\text{finite arity filtration per slice},\ \operatorname{gr}\mathrm{inc}^*=\Sym^k(\mathrm{inc}^\vee[-1])).
+\end{gather*}
+\step{P5}{Koszul} $\upsilon_v$: Koszul generators of degree $-1$; $D_v=0$ on $C_\g$ $(v\in\mathcal X)$:
+\begin{gather*}
+K(D;M)\xrightarrow{\simeq} K(D;C_\g)=\Lambda[\upsilon_{\mathcal X}]\otimes K(D_z;C_\g)\simeq\Lambda[\upsilon_{\mathcal X}]\otimes\mathcal C_\g\\
+\Rightarrow\ H^g(\mathrm{Loc})=\textstyle\bigoplus_S\upsilon_S\otimes H^{g+|S|}(\mathcal C_\g).
+\end{gather*}
+\step{P6}{Representatives} $\tilde\zeta$: Koszul cycle with $\upsilon^0_z$-part $\zeta$:
+\begin{gather*}
+D_0=Q_{\rm cl}+\textstyle\sum_iD_{z_i}\partial_{\upsilon_{z_i}},\quad \mathbf D=D_0+\sum_{v}D_v\partial_{\upsilon_v},\quad \mathcal Y=-\sum_v\eta_v\partial_{\upsilon_v};\\
+[[D_0,\mathcal Y],\mathcal Y]=0\ \Rightarrow\ e^{-\mathcal Y}D_0e^{\mathcal Y}=\mathbf D;\qquad Y_S=e^{-\mathcal Y}(\upsilon_S\otimes\mathrm{res}^*\tilde\zeta),\quad \mathbf DY_S=0;\\
+\text{augmentation }\pm\eta_S\mathrm{res}^*\zeta=\pm\psi_S(\zeta)\ \Rightarrow\ \text{(A1), (A3)}.
+\end{gather*}
+\step{P7}{Weights} $\gamma\in\mathbb G$; characters pairwise distinct; with P3: (A2):
+\begin{equation*}
+S_{\rm cl}(\gamma^*A)=(l_1l_2)^{-1}S_{\rm cl}(A),\quad \text{pairing}\times(l_1l_2)^{-1};\qquad \mathrm{Loc}=\textstyle\bigoplus\mathrm{Loc}_{\mathbf w,(a,b)}\ \text{as complexes}.
+\end{equation*}
+\step{P8}{$\eta$} shearing $h\otimes n\mapsto\sum h_{(1)}\otimes h_{(2)}n$ over $\Lambda[\eta]$: free; $d\eta_v=-D_v$:
+\begin{gather*}
+U(\mathfrak u)=\C[D_\tau,D_z,D_{\bar z}]\otimes\Lambda[\eta_{\mathcal X}]\xrightarrow{\simeq}\C[D_z];\qquad \mathrm{Loc}^\eta=\textstyle\bigcap_v\ker\eta_v=\eta_{\mathcal X}\mathrm{Loc};\\
+\mathrm{Loc}\big/\textstyle\sum_v\eta_v\mathrm{Loc}=\C\otimes_{U(\mathfrak u)}M\xrightarrow{\simeq}\C\otimes^{\mathbb L}_{\C[D_z]}C_\g=\mathcal C_\g\ \Rightarrow\ \text{(B1)--(B3)};\\
+U(\mathfrak u')\simeq\C[D_\tau,D_z]\ \Rightarrow\ \text{(B4)}.
+\end{gather*}
+\step{P9}{Reductive} $\mathcal C_\g=(\mathcal C_\g)^G\oplus C'$:
+\begin{equation*}
+\iota_X=X^a\partial/\partial c^a_{\emptyset,0},\quad L_X=Q_{\rm cl}\iota_X+\iota_XQ_{\rm cl}\ \text{coadjoint};\qquad \g\ \text{acts on }H(C')\ \text{by }[Q_{\rm cl},\iota_X]\ \Rightarrow\ H(C')=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Koszul complex \cite{GW18} on the jet CE complex \cite{Williams}; $T=0$ analogue of (B1), (B2): \cite[Cor.~2.30]{Williams}; (B2) for $\fgl_N$: \cite[App.~B]{CostelloOmega}.}
+\replay{certificates C26, C27, C28, C33 of \Repo{notes/flagship/flagship.tex}.}
+
+\begin{proposition}[Classes outside $\mathrm{Loc}^\eta$; \status{P+C}]\label{prop:five-outside}
+$\kappa_\g\ne0$; $\epsilon$: antisymmetric $2\times2$ matrix; $\ell_{\rm ab}\in(\g/[\g,\g])^*$:
+\begin{equation}\label{eq:five-outside}
+\begin{gathered}
+\zeta_i=\kappa_\g(\partial_{z_i}c,c),\quad d\zeta_i=f(X_0,X_1,X_2)(p_0+p_1+p_2)^i=0,\quad [\zeta_i]\ne0\in H^2(\mathcal C_\g)_{e_i};\\
+G_\epsilon=\textstyle\int dz_1dz_2\wedge\big(d\bar z_1\wedge\kappa_\g(\partial_{z_2}A,A)-d\bar z_2\wedge\kappa_\g(\partial_{z_1}A,A)\big)\\
+=\pm\psi_{\{\tau,\bar2\}}(\zeta_2)\pm\psi_{\{\tau,\bar1\}}(\zeta_1),\quad U(2)\text{-invariant};\\
+G_{\ell}=\textstyle\int d\tau\,d^2z\,d^2\bar z\,\ell_{\rm ab}(A_\tau)=\psi_{\{\tau\}}(\ell_{\rm ab}(c));\\
+H^g(\mathrm{Loc})=H^{g+3}\oplus3H^{g+2}\oplus3H^{g+1}\oplus H^g\ \text{of}\ \mathcal C_\g;\\
+\mathbb G\text{-characters}:\ G_\epsilon:\ r^{-2},\ \mathrm{sd}=-2;\qquad G_\ell:\ r^{-4},\ \mathrm{sd}=-4\ \ (\mathrm{sd}(\mathbf w)=w_\tau+2w_{\bar1}+2w_{\bar2}).
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\eqref{eq:five-appA}; weights $\mathbf w=(0,-1,0),(0,0,-1)$ and $(0,-1,-1)$:
+\begin{equation*}
+G_c(\mathrm{rot}_g^*A)=G_{c'}(A),\qquad c'=\det(g)^{-1}gcg^{\mathsf T},\qquad g\epsilon g^{\mathsf T}=\det(g)\epsilon .\qedhere
+\end{equation*}
+\end{proof}
+\origin{summands $S\ne\mathcal X$ of \eqref{eq:five-appA}.}
+\replay{certificate C29 of \Repo{notes/flagship/flagship.tex}.}
+
+\begin{lemma}[$\mathbb G_0$-sectors]\label{lem:five-sectors}
+$\mathrm{char}_{\mathbf w,(a,b)}$: $\mathbb G_0$-character of $\mathrm{Loc}_{\mathbf w,(a,b)}$; $\mathrm{Loc}^{[\chi]}$: $\chi$-isotypic part:
+\begin{equation}\label{eq:five-sectors}
+\begin{gathered}
+\mathrm{sd}(\mathbf w)=w_\tau+2w_{\bar1}+2w_{\bar2},\qquad \mathrm{char}_{\mathbf w,(a,b)}=r^{w_\tau+w_{\bar1}+w_{\bar2}+a+b-2}u_1^{a-1-w_{\bar1}}u_2^{b-1-w_{\bar2}};\\
+\text{(i)}\ \mathrm{Loc}=\textstyle\bigoplus_\chi\mathrm{Loc}^{[\chi]},\ \{\mathrm{Loc}^{[\chi]},\mathrm{Loc}^{[\chi']}\}\subset\mathrm{Loc}^{[\chi\chi'\det]},\ \mathrm{sd}\ \text{additive};\\
+\text{(ii)}\ \mathrm{Loc}^{[\det^{n-1}]}=\textstyle\bigoplus_{\mathrm{sd}(\mathbf w)=0}\mathrm{Loc}_{\mathbf w,(n+w_{\bar1},n+w_{\bar2})},\\
+H(\mathrm{Loc}^{[\det^{n-1}]})=\psi_{\mathcal X}H(\mathcal C_\g)_{(n,n)};\qquad \text{(iii)}\ \mathrm{sd}(\psi_S\zeta)=0\iff S=\mathcal X
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+(i) P7 on $\mathbb G_0$, $l_1l_2=\det$, one contraction per bracket; (ii) (A2); (iii):
+\begin{gather*}
+\mathrm{char}=\det^{n-1}\iff a=n+w_{\bar1},\ b=n+w_{\bar2},\ \mathrm{sd}(\mathbf w)=0;\qquad \mathrm{sd}=0\ \text{on }\{0,-1\}^3\iff\mathbf w=0;\\
+\mathrm{sd}(-1_{\mathcal X\smallsetminus S})=-[\tau\notin S]-2[\bar1\notin S]-2[\bar2\notin S] .\qedhere
+\end{gather*}
+\end{proof}
+\origin{covariance \eqref{eq:five-cov} restricted to $\mathbb G_0$.}
+
+\begin{lemma}[Evaluation]\label{lem:five-ev}
+$k$: number of $\partial_\tau,\partial_{\bar z_1},\partial_{\bar z_2}$ in a monomial; $\mathrm{Loc}_0^{(k)}$: weight-$0$ span; $\mathrm{pr}_0$: projection on $k=0$:
+\begin{equation}\label{eq:five-ev}
+\begin{gathered}
+\text{(i)}\ \mathrm{Loc}_0=\textstyle\bigoplus_k\mathrm{Loc}_0^{(k)},\ \mathrm{Loc}_0^{(0)}=\mathrm{Loc}_{\rm ht};\qquad \text{(ii)}\ \mathrm{ev}=\psi_{\mathcal X}^{-1}\circ\mathrm{pr}_0\ \text{chain map},\ \mathrm{ev}\circ\psi_{\mathcal X}=\mathrm{id};\\
+\text{(iii)}\ X\in\mathrm{Loc}_0\ \text{closed}:\ [X]=\psi_{\mathcal X}[\mathrm{ev}X]
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$D_v$ raises $k$, $D_{z_i}$ preserves it; (B2), P6, (A2):
+\begin{equation*}
+Q_{\rm cl}=Q_D+Q_{\rm CE},\qquad Q_Dc_{S,\alpha}=\textstyle\sum_{v\in S}\pm c_{S-v,\alpha+e_v}\ \text{raises }k\ \Rightarrow\ \mathrm{pr}_0Q_{\rm cl}=Q_{\rm CE}\mathrm{pr}_0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{full-wedge, derivative-free coefficient of a weight-$0$ contact.}
+
+\begin{lemma}[Sectors of the local obstruction]\label{lem:five-obsector}
+$\mathcal I=\mathcal I_0+\sum_{k\ge1}\hbar^k\mathcal I_k$, $\mathcal I_k\in\mathrm{Loc}^0$ arbitrary; parameter $s_{k,\chi}$ per $\mathcal I_k^{[\chi]}$; $\mathfrak O_n=\sum_ms^m\mathfrak O_{n,m}$:
+\begin{equation}\label{eq:five-obsector}
+\mathfrak O_{n,m}\in\mathrm{Loc}^{[\chi_{n,m}]},\qquad \chi_{n,m}=\det^{\,n-1}\prod_{k,\chi}\big(\chi\det^{1-k}\big)^{m_{k,\chi}}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Connected graph, vertices $\mathcal I_{k_v}^{[\chi_v]}$; \eqref{eq:five-cov}; $\mathrm u_0$: $\det^{-1}$; $\mathbb G_0$ diagonalizable:
+\begin{gather*}
+|I|-|V|=n_{\rm loop}-1,\quad \textstyle\sum_vk_v+n_{\rm loop}=n;\qquad \text{value}\times\prod_v\chi_v\det^{|I|}=\chi_{n,m};\\
+\mathrm{dil}^*\mathfrak O_{n,m}=\chi_{n,m}(\mathfrak O_{n,m}+\log r\,Y)\ \Rightarrow\ Y=0 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{covariance \eqref{eq:five-cov} of the regulated graphs.}
+
+\subsubsection{Proof of Theorem~\ref{thm:five-localnogo}}\label{sec:five-app-nogo}
+\begin{proof}
+\step{1}{Order $\hbar$} bare one-loop contact $=0$ \cite[Prop.~3.23]{WangWilliams}; Lemma~\ref{lem:five-sectors}(i), P7, (A2), (A3), \cite[§§12--13]{CostelloBV}:
+\begin{gather*}
+\{S_{\rm cl},\mathcal I_1\}=0,\ \text{components closed};\quad \eqref{eq:five-cubic},\ \eqref{eq:five-fchannel}:\\
+\mathcal I_1=c\,\psi_{\mathcal X}(\mathrm u_0)+\textstyle\sum_{S\ne\mathcal X}\psi_S(\zeta_S)\quad(\text{up to }Q_{\rm cl}\text{-exact terms, same order-}\hbar^2\text{ class}).
+\end{gather*}
+\step{2}{Sector $\det^1$} \eqref{eq:five-obsector}; one-loop and tree graphs in $\det^1$ do not occur:
+\begin{gather*}
+\mathrm{char}(\psi_{\mathcal X}\mathrm u_0)=\det^{-1};\qquad \mathrm{sd}(\psi_S\zeta)<0\ (S\ne\mathcal X);\\
+\text{one-loop, one }\psi_S(\zeta_{(a,b)}):\ \det^1\iff S=\mathcal X,\ (a,b)=(1,1);\\
+\text{tree}:\ \det^1\iff S=S'=\mathcal X,\ (a+a',b+b')=(2,2);\\
+\mathfrak O_2^{\rm bare}-\varsigma_{\rm br}\{S_{\rm cl},\mathcal I_2^{[\det^1]}\}=0,\qquad [\mathfrak O_2^{\rm bare}]=\psi_{\mathcal X}[\mathrm{ev}\,\mathfrak O_2^{{\rm bare},(0)}]=\psi_{\mathcal X}[o_2]\ne0;\\
+\text{Lemmas~\ref{lem:five-sectors}(ii), \ref{lem:five-ev}(iii);\ \eqref{eq:five-bare}}.\qedhere
+\end{gather*}
+\end{proof}
+\replay{checks L1--L6: \Repo{explore/five-d-cs-costello/locality_check.py}.}
+
+\begin{calculation}[Scope of the sector argument; \status{D}]\label{calc:five-scope}
+Components of $\mathcal I_k$ with $\mathbf w\ne0$, $\mathrm{sd}(\mathbf w)=0$ (check L4):
+\begin{equation}\label{eq:five-scope}
+\begin{gathered}
+\mathbf w\in\{(0,\pm1,\mp1),(2,-1,0),(2,0,-1),\dots\}:\ \text{acyclic};\\
+\text{propagators preserve }\mathrm{sd}\ \text{and the }u\text{-characters, change }\mathbf w;\\
+\text{such vertices feed }\mathrm{Loc}_0\ \text{at order}\ge3
+\end{gathered}
+\end{equation}
+uniqueness in Theorem~\ref{thm:five-allorders} and the orders $\ge3$ stay for $\mathcal I_k\in\mathrm{Loc}_{\rm ht}$.
+\end{calculation}
+\origin{$\mathbb G_0$-character bookkeeping of Lemma~\ref{lem:five-obsector}.}
+
+\subsection{Vogel's parameters and the detector}\label{sec:five-app-vogel}
+
+\begin{lemma}[$\mathfrak n_4$ in Vogel's parameters; \status{P+C}]\label{lem:five-vogel}
+$\kappa_\g$ Killing, $\mathsf a_b=\ad(\mathsf t_b)$, $C_R$: Casimir of $\kappa_\g$ on $R$, $C_\g=1$:
+\begin{equation}\label{eq:five-vogel}
+\begin{gathered}
+\mathfrak s_2=\mathfrak v_1\mathfrak v_2+\mathfrak v_2\mathfrak v_3+\mathfrak v_3\mathfrak v_1,\qquad \mathfrak s_3=\mathfrak v_1\mathfrak v_2\mathfrak v_3;\\
+\mathfrak n_4=-\frac{3\dim\g\,(\mathfrak t\mathfrak s_2+\mathfrak s_3)}{16\,\mathfrak t^3},\qquad \mathfrak s_3\dim\g=(\mathfrak v_1-2\mathfrak t)(\mathfrak v_2-2\mathfrak t)(\mathfrak v_3-2\mathfrak t)
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{Traces} $(-\kappa_\g)$-orthonormal compact basis, $\mathrm{Cas}$ real symmetric:
+\begin{gather*}
+\Tr_\g(\mathsf a_a\mathsf a_b)=\kappa_\g(\mathsf t_a,\mathsf t_b),\quad \Tr_\g(\mathsf a_a\mathsf a_b\mathsf a_c)=\tfrac12\kappa_\g(\mathsf t_a,[\mathsf t_b,\mathsf t_c]),\quad \textstyle\sum_b\mathsf a_b\mathsf a_a\mathsf a^b=\frac12\mathsf a_a;\\
+\textstyle\sum_{b,c}\kappa_\g([\mathsf t_b,\mathsf t_c],[\mathsf t^b,\mathsf t^c])=-\dim\g;\qquad C_{\g\otimes\g}=C_\g\otimes1+1\otimes C_\g+2\,\mathrm{Cas},\quad \mathrm{Cas}|_R=\tfrac12C_R-1;\\
+\Tr_{\g\otimes\g}(\mathrm{Fl}\,X\otimes Y)=\Tr_\g(XY);\qquad \Tr\mathrm{Cas}=0,\quad \Tr\mathrm{Fl}\,\mathrm{Cas}=\dim\g,\quad \Tr\mathrm{Cas}^2=\dim\g;\\
+\Tr\mathrm{Fl}\,\mathrm{Cas}^2=\tfrac{\dim\g}2,\quad \Tr\mathrm{Cas}^3=-\tfrac{\dim\g}4;\qquad \Lambda^2\g=\g\oplus X_2,\quad \mathrm{Cas}|_\g=-\tfrac12;\\
+\Tr_{X_2}\mathrm{Cas}=\Tr_{X_2}\mathrm{Cas}^2=0\ \Rightarrow\ \mathrm{Cas}|_{X_2}=0 .
+\end{gather*}
+\step{2}{Vogel} \cite{Vogel,LandsbergManivel,MSV}; $\widehat{\mathrm{Cas}}=2\mathfrak t\,\mathrm{Cas}$, $y_i=\dim Y_2(\mathfrak v_i)$, $\mathfrak p_k=\sum_iy_i\mathfrak v_i^k$:
+\begin{gather*}
+S^2\g=\C\oplus\textstyle\bigoplus_iY_2(\mathfrak v_i),\quad C_{Y_2(\mathfrak v_i)}=2-\mathfrak v_i/\mathfrak t;\qquad \widehat{\mathrm{Cas}}\big|_{\C,\ Y_2(\mathfrak v_i),\ \g,\ X_2}=-2\mathfrak t,\ -\mathfrak v_i,\ -\mathfrak t,\ 0;\\
+\mathfrak p_0=\tfrac{(\dim\g-1)(\dim\g+2)}2,\quad \mathfrak p_k=(-1)^k\big(\Tr\widehat{\mathrm{Cas}}^k-(-\mathfrak t)^k\dim\g-(-2\mathfrak t)^k\big);\\
+\mathfrak p_1=-\mathfrak t(\dim\g+2),\quad \mathfrak p_2=\mathfrak t^2(3\dim\g-4),\quad \mathfrak p_3=\mathfrak t^3(\dim\g-8);\\
+0=\textstyle\sum_iy_i\prod_j(\mathfrak v_i-\mathfrak v_j)=\mathfrak p_3-\mathfrak t\mathfrak p_2+\mathfrak s_2\mathfrak p_1-\mathfrak s_3\mathfrak p_0=-(\dim\g+2)\big(2\mathfrak t^3+\mathfrak s_2\mathfrak t+\tfrac12\mathfrak s_3(\dim\g-1)\big).
+\end{gather*}
+\step{3}{Fourth power} $\mathfrak v_i^4=\mathfrak t\mathfrak v_i^3-\mathfrak s_2\mathfrak v_i^2+\mathfrak s_3\mathfrak v_i$; $(\mathfrak t+\mathfrak v_1)(\mathfrak t+\mathfrak v_2)(\mathfrak t+\mathfrak v_3)=2\mathfrak t^3+\mathfrak t\mathfrak s_2+\mathfrak s_3$ gives \eqref{eq:five-n4}:
+\begin{gather*}
+(2\mathfrak t)^4\mathfrak n_4=\Tr_{S^2\g}\widehat{\mathrm{Cas}}^4-\Tr_{\Lambda^2\g}\widehat{\mathrm{Cas}}^4=16\mathfrak t^4+\mathfrak t\mathfrak p_3-\mathfrak s_2\mathfrak p_2+\mathfrak s_3\mathfrak p_1-\mathfrak t^4\dim\g\\
+=8\mathfrak t^4+4\mathfrak s_2\mathfrak t^2-2\mathfrak s_3\mathfrak t-\dim\g\,(3\mathfrak s_2\mathfrak t^2+\mathfrak s_3\mathfrak t)=-3\dim\g\,\mathfrak t(\mathfrak t\mathfrak s_2+\mathfrak s_3) .\qedhere
+\end{gather*}
+\end{proof}
+\origin{split Casimir $\mathrm{Cas}$ on $S^2\g$ and $\Lambda^2\g$ (Vogel's universal decomposition).}
+\replay{$\Tr(\mathrm{Fl}\,\mathrm{Cas}^4)$ exact on $25$ simple algebras including $E_8$, dense check $\dim\g\le52$: \Repo{explore/physics/vogel-n4/verify_n4.py}.}
+
+\subsection{Marked thetas}\label{sec:five-app-marked}
+
+\begin{proposition}[Vertex and derivative rules; \status{P+C}]\label{prop:five-rules}
+$\g=\fgl_N,\fsl_N$, $\kappa_\g=\tr$, $d_{abc}=\tr(\mathsf t_a\{\mathsf t_b,\mathsf t_c\})$; local order $(h_1,h_2,h_3)$, $q_h$: momentum into the vertex:
+\begin{equation}\label{eq:five-rules}
+\begin{gathered}
+\mathbf F[\mathrm D_1]=\tfrac13\textstyle\int dz_1dz_2\,d_{abc}\,\partial_{z_1}A^a\partial_{z_2}A^bA^c,\qquad \fvAlt\big(\tfrac13p_1^1p_2^2\,d\big)=\mathrm D_1,\\
+\tfrac13d_{h_1h_2h_3}\textstyle\sum_s\sgn(s)\,q^1_{h_{s1}}q^2_{h_{s2}}=\langle q_{h_1},q_{h_2}\rangle d_{h_1h_2h_3};\\
+\text{vertex factor }a\langle q_{h_1},q_{h_2}\rangle d_{h_1h_2h_3},\quad q_{x_v}=p_v,\quad q_{(e,0)}=-y_e,\quad q_{(e,1)}=y_e;\\
+\partial_{z^i_{e(0)}}\Pi_e=-y^i_e\Pi_e,\quad \partial_{z^i_{e(1)}}\Pi_e=y^i_e\Pi_e;\qquad y_e\mapsto\text{Kirchhoff current of }B^{\mathsf T}y=\lambda,\ ty=B\varphi;\\
+\textstyle\sum_hq_h=\lambda_v-\sum_{e(0)=v}y_e+\sum_{e(1)=v}y_e=0;\\
+\text{Wick sign: same graph with }f\ \text{at the marked vertex}.
+\end{gathered}
+\end{equation}
+\end{proposition}
+\origin{holomorphic Gaussian of the edge forms $\Pi_e$: $\bar z\mapsto4\Lambda^{-1}\lambda$.}
+\replay{certificates C39, C40 of \Repo{notes/flagship/flagship.tex}.}
+
+\begin{definition}[Marked theta]\label{def:five-marked}
+$G\in\{\Theta_{133},\Theta_{223}\}$, marked vertex $v$ carrying $\mathsf T\in\{d,t_1,t_0\}$; $L'$: local order; $\mathsf K^{(v)}_G$: kernel with the insertion $\langle q_{h_1},q_{h_2}\rangle$:
+\begin{equation}\label{eq:five-marked-def}
+\begin{gathered}
+t_1=\tr1\tr23+\tr2\tr13+\tr3\tr12,\qquad t_0=\tr1\tr2\tr3;\\
+\mathsf W^{(v,\mathsf T)}_G=\sgn(L\to L')\prod_{u\ne v}f(L'_u)\,\mathsf T(L'_v)\prod_e\kappa^{-1}_{(e,0)(e,1)},\\
+\Theta_{\rm m}(\mathsf T)=\sum_G\frac1{|\Aut G|}\sum_{v\in V(G)}\fvAlt\Big(\frac{\mathsf K^{(v)}_G}\pi\,\mathsf W^{(v,\mathsf T)}_G\Big);\qquad \text{marked-theta contact}=a\,\pi\mathfrak c\,\Theta_{\rm m}(\mathrm D_1);\\
+\Theta_{\rm m}(\mathrm D_1):=\Theta_{\rm m}(d),\quad \Theta_{\rm m}(\mathrm T_{1,1}):=\Theta_{\rm m}(t_1),\quad \Theta_{\rm m}(\mathrm T_{0,1}):=\Theta_{\rm m}(t_0)
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{calculation}[Twelve marked kernels; \status{P+C}]\label{calc:five-kernels}
+\step{1}{Graph} Figure~\ref{fig:five-theta}, legs $1,2,3,4$, $p_4=-p_1-p_2-p_3$, $b_{ij}=\langle p_i,p_j\rangle$, $\langle p_3,p_4\rangle=b_{13}+b_{23}$.
+\step{2}{Rules} \eqref{eq:five-rules}; $(h_1,h_2)$: first two entries of $L'_v$.
+\step{3}{Integral} $\mathsf K^{(v)}_G(\lambda;0)/\pi$, common factor $b_{12}(b_{13}+b_{23})$ removed:
+\begin{equation}\label{eq:five-kernels}
+\arraycolsep=3pt
+\begin{array}{lll@{\qquad}lll}
+\multicolumn{3}{l}{\Theta_{133}\ (\mathcal K/\pi=-b_{12}(b_{13}+b_{23})/20)}&\multicolumn{3}{l}{\Theta_{223}\ (\mathcal K/\pi=b_{12}(b_{13}+b_{23})/30)}\\\hline
+0&(e_0,0),(e_1,0),(e_4,0)&\frac{b_{12}-2b_{13}-b_{23}}{252}&0&(e_0,0),(e_2,0),(e_4,0)&\frac{5b_{12}-2b_{13}+2b_{23}}{840}\\[2pt]
+1&x_1,(e_1,1),(e_2,0)&\frac{7b_{12}-b_{13}}{420}&1&x_1,(e_0,1),(e_1,0)&\frac{b_{12}+2b_{13}}{420}\\[2pt]
+2&x_2,(e_2,1),(e_3,0)&\frac{8b_{12}-b_{23}}{420}&2&x_2,(e_2,1),(e_3,0)&-\frac{b_{12}-2b_{23}}{420}\\[2pt]
+3&x_3,(e_4,1),(e_5,0)&\frac{8b_{13}+7b_{23}}{420}&3&x_3,(e_4,1),(e_5,0)&-\frac{b_{13}+b_{23}}{84}\\[2pt]
+4&x_4,(e_5,1),(e_6,0)&-\frac{b_{12}-7b_{13}-8b_{23}}{420}&4&x_4,(e_5,1),(e_6,0)&-\frac{b_{13}+b_{23}}{84}\\[2pt]
+5&(e_0,1),(e_3,1),(e_6,1)&-\frac{2b_{12}-b_{13}-2b_{23}}{252}&5&(e_1,1),(e_3,1),(e_6,1)&\frac{9b_{12}+2b_{13}-2b_{23}}{840}
+\end{array}
+\end{equation}
+\begin{gather*}
+\text{all }12:\ \langle q_{h_1},q_{h_2}\rangle=\langle q_{h_2},q_{h_3}\rangle=\langle q_{h_3},q_{h_1}\rangle\ \mathrm{mod}\ \textstyle\sum p=0;\\ L'\to L'':\ \text{uniform sign, compensated in }\mathsf W^{(v,\mathsf T)}.
+\end{gather*}
+\step{4}{Value} $\sgn(L\to L')=-1$; pieces $|\Aut G|^{-1}\fvAlt(\cdot)=d(x\,\mathrm D_3+y\,\mathrm T_{1,3})$, constant on $\Aut$-orbits:
+\begin{gather}
+\fsl_N:\ \mathsf W^{(v,d)}_{133}=\pm N^2\big((1342)-(1243)\big)\ (+:\ v=0,1,2;\ -:\ v=3,4,5),\qquad \mathsf W^{(v,d)}_{223}=0;\notag\\
+\fsl_N\ \text{propagators}:\ \kappa^{-1}_{\fsl}=\kappa^{-1}_{\fgl}-\tfrac1N\mathbf 1\otimes\mathbf 1,\quad f(\mathbf 1,\cdot,\cdot)=0;\notag\\
+\Theta_{133}:\ v\in\{0,5\}:\ (x,y)=\big(-\tfrac{N^2}{504},\tfrac N{252}\big),\notag\\
+v\in\{1,2,3,4\}:\ \big(-\tfrac{N^2}{315},\tfrac{13N}{2520}\big),\quad \text{total }\big(-\tfrac{N^2}{60},\tfrac N{35}\big);\notag\\
+\Theta_{223}:\ v\in\{1,2\}:\ \big(0,\tfrac N{420}\big),\quad v\in\{0,3,4,5\}:\ (0,0),\quad \text{total }\big(0,\tfrac N{210}\big);\notag\\
+\rbox{\begin{gathered}\Theta_{\rm m}(\mathrm D_1)=d\Big(-\frac{N^2}{60}\mathrm D_3+\frac N{30}\mathrm T_{1,3}\Big)\ (\fgl_N),\qquad \Theta_{\rm m}(\mathrm D_1)\big|_{\fsl_N}=-\frac{N^2}{60}\,d\mathrm D_3,\\ \Theta_{\rm m}(\mathrm T_{1,1})=\Theta_{\rm m}(\mathrm T_{0,1})=0\end{gathered}}\label{eq:five-marked}\\
+d\mathrm D_3(x_0,\dots,x_3)=\sum_{i<j}(-1)^{i+j}\fvb kl^3\tr\big([X_i,X_j]\{X_k,X_l\}\big),\quad \{k<l\}=\{0,1,2,3\}\smallsetminus\{i,j\};\notag\\
+\mathrm{cc}\,\Theta_{\rm m}=-\Theta_{\rm m}.\notag
+\end{gather}
+\end{calculation}
+\origin{Kirchhoff currents $y_e$ of the heat-edge forms $\Pi_e$ in the marked vertex; colour factor $\mathsf W^{(v,d)}$.}
+\replay{certificates C41--C43 of \Repo{notes/flagship/flagship.tex}.}
+
+\begin{theorem}[Order $\hbar^3$ for $\fsl_N$; \status{P+C}]\label{thm:five-o3sl}
+$\fsl_N$, $N\ge3$, $\kappa_\g=\tr$; $\iota=-\frac{3N^2+10}{20}\mathrm u_2$ ($i_2=\varsigma_{\rm br}\pi\mathfrak c\,\iota$):
+\begin{equation}\label{eq:five-o3sl}
+\begin{gathered}
+\text{(i)}\ (3,3),\ G\text{-invariant}:\ \dim\mathcal C^{2,3,4}=0,6,39\ (\fsl_3:\ 35),\\
+\rank d_3=6,\ \rank d_4=32\ (\fsl_3:\ 28);\\
+H^3_{(3,3)}=0,\quad H^4_{(3,3)}=\C[\mathfrak h],\ \mathfrak h\ \text{double-trace, cc-even};\\
+\dim H^4\ \text{at}\ (3,3),(4,2),(5,1),(6,0)=1,1,0,0\ \Rightarrow\ (H^4_{(3,3)})^{SL_2}=0;\\
+\text{cc-odd}:\ \dim\mathcal C^{3,4}=3,13,\ \text{ranks }3,10,\ H^4_-=0;\\
+\text{(ii)}\ \{\mathrm D_1,\mathrm u_2\}=d\big(\tfrac13\mathrm D_3\big),\quad \{\mathrm D_1,\iota\}=d\Big(-\frac{3N^2+10}{60}\mathrm D_3\Big),\quad \Theta_{\rm m}(\mathrm D_1)=d\Big(-\frac{N^2}{60}\mathrm D_3\Big);\\
+\text{(iii)}\ o_3=a\,\pi\mathfrak c\big(\{\mathrm D_1,\iota\}+\Theta_{\rm m}(\mathrm D_1)\big)=a\,\pi\mathfrak c\,d\mathrm r_3,\quad \mathrm r_3=-\frac{2N^2+5}{30}\mathrm D_3;\\
+[\mathfrak O_3]=0\ \ \forall\,\varsigma_{\rm W},\varsigma_{\rm br},\sgn a;\qquad \text{(iv)}\ i_3=a\varsigma_{\rm br}\pi\mathfrak c\,\mathrm r_3=\frac{a\varsigma_{\rm br}\varsigma_{\rm W}(2N^2+5)}{1920\pi^4}\mathrm D_3,\\
+\mathcal I_3=\frac{a\varsigma_{\rm br}\varsigma_{\rm W}(2N^2+5)}{5760\pi^4}\int dz_1dz_2\,d_{abc}\big(\partial^3_{z_1}A^a\partial^3_{z_2}A^b-3\partial^2_{z_1}\partial_{z_2}A^a\,\partial_{z_1}\partial^2_{z_2}A^b\big)A^c
+\end{gathered}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Formal trace basis, coefficients in $\C[N,N^{-1}]$; $\fsl_3,\fsl_4,\fsl_5$ in faithful coordinates:
+\begin{equation*}
+\text{uniqueness}:\ H^3_{(3,3)}=0,\ \mathcal C^2_{(3,3)}=0;\qquad j\ \text{odd},\ i_2\ \text{even},\ \Theta_{\rm m}\ \text{odd}\ \Rightarrow\ o_3\ \text{cc-odd},\ H^4_{(3,3)}\ \text{cc-even}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{tree $\{j,i_2\}$ and the marked thetas $\Theta_{\rm m}(\mathrm D_1)$; cc-parity.}
+\replay{certificates C43, C45 of \Repo{notes/flagship/flagship.tex}.}
+
+\subsection{\texorpdfstring{$\fgl_N$ brackets}{gl(N) brackets}}\label{sec:five-app-gl}
+
+\begin{theorem}[Brackets of $H^3$ classes; \status{P+C}]\label{thm:five-quad}
+Formal $\fgl_N$, $\kappa_\g=\tr$; $H^4_{(2,2)}$ basis $\{[F_1],[F_0],[\mathfrak z_8],[\mathfrak z_9]\}$; exact cochain identities:
+\begin{equation}\label{eq:five-quad}
+\begin{gathered}
+\tfrac12\{\mathrm D_1,\mathrm D_1\}=\tfrac12d\mathrm u_2,\quad \{\mathrm D_1,\mathrm T_{1,1}\}=-\tfrac1{12}F_1,\quad \{\mathrm D_1,\mathrm T_{0,1}\}=\tfrac1{24}F_0+d\mathrm u_2,\\
+\tfrac12\{\mathrm T_{1,1},\mathrm T_{1,1}\}=\tfrac1{48}F_0-\tfrac N{48}F_1+\tfrac12d\mathrm u_2,\quad \{\mathrm T_{1,1},\mathrm T_{0,1}\}=\tfrac N{48}F_0+\tfrac N2d\mathrm u_2,\\
+\{\mathrm T_{0,1},\mathrm T_{0,1}\}=0;\qquad j=a\mathrm D_1+b\mathrm T_{1,1}+c\mathrm T_{0,1}:\ \ \tfrac12\{j,j\}=\mathrm q_{223}F_{223}+\mathrm q_1F_1+k_\beta\,d\mathrm u_2,\\
+\mathrm q_{223}=\frac{2ac+b^2+Nbc}{48},\quad \mathrm q_1=-\frac{(2a+Nb)(2b+Nc)}{48},\quad k_\beta=\frac{a^2+2ac+b^2+Nbc}2;\\
+\text{formal }\fsl_N:\ \tfrac12\{\mathrm D_1,\mathrm D_1\}_{\fsl}=\frac{F_{223}}{12N^2}+d\Big(\frac{N^2+4}{2N^2}\mathrm u_2\Big),\\
+\big[\fvAlt(\fvb12\fvb34\tr12\tr34)\big]=-\frac{[F_{223}]}{6N};\qquad \text{fixed }N:\ \fsl_{3,4,5}:\ \mathrm q=\tfrac{x_0^2}{108},\tfrac{x_0^2}{192},\tfrac{x_0^2}{300}[F_{223}];\\
+\fgl_2\ (j=x_0\mathrm D_1+x_1\mathrm T_{1,1}):\ \mathrm q=-\tfrac{x_1(x_0+x_1)}{12}[F_1],\ [F_1]\ne0=[F_{223}];\quad \fgl_1:\ \mathrm q=0
+\end{gathered}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Expansion of $\frac12\{j,j\}$; variables of Proposition~\ref{prop:five-gl}:
+\begin{gather*}
+F_0:\ \tfrac{ac}{24}+\tfrac{b^2}{48}+\tfrac{Nbc}{48},\qquad F_1:\ -\tfrac{ab}{12}-\tfrac{Nb^2}{48}=N\mathrm q_{223}+\mathrm q_1;\\
+(a,b,c)=\big(\alpha,\chi-\tfrac{2\alpha}N,\gamma-\tfrac{3\chi}N+\tfrac{4\alpha}{N^2}\big)\ \Rightarrow\ \eqref{eq:five-glq} .\qedhere
+\end{gather*}
+\end{proof}
+\origin{tree bracket of the $H^3_{(1,1)}$ classes through $\kappa_\g^{-1}=\tr^{-1}$.}
+\replay{certificates C38, C46 of \Repo{notes/flagship/flagship.tex}.}
+
+\begin{theorem}[Order $\hbar^3$ for $\fgl_N$, $SL_2$-invariant $i_2$; \status{P+C}]\label{thm:five-o3gl}
+Formal $\fgl_N$ (faithful for $N\ge5$), $j=a\mathrm D_1+b\mathrm T_{1,1}+c\mathrm T_{0,1}$; $o_2'=\frac1{48}F_{223}-\frac{N^2}{40}d\mathrm u_2$:
+\begin{equation}\label{eq:five-o3gl}
+\begin{gathered}
+\text{(i)}\ \mathcal C^3_{\rm inv}(2,2)=\C\mathrm u_2,\ d\mathrm u_2\ne0;\quad i_2=\mathrm k_2\mathrm u_2,\ \ \mathrm k_2=\frac{a^2+2ac+b^2+Nbc}2-\frac{\varsigma_{\rm br}\pi\mathfrak cN^2}{40};\\
+\text{(ii)}\ H^4_{\rm inv}(3,3)=\C\ (\dim\mathcal C^{3,4}_{\rm inv}=3,11,\ \text{ranks }2,8),\ \text{quadruple-trace, cc-even};\\
+\{\mathrm D_1,\mathrm u_2\}=d\big(\tfrac13\mathrm D_3\big),\quad \{\mathrm T_{1,1},\mathrm u_2\}=d\big(\tfrac13\mathrm T_{1,3}\big),\\
+\{\mathrm T_{0,1},\mathrm u_2\}=0,\quad d\mathrm T_{0,3}=0,\quad \Theta_{\rm m}(\mathrm D_1)\ \text{of \eqref{eq:five-marked}};\qquad \text{(iii)}\ [\mathfrak O_3]=0\ \forall(a,b,c);\\
+i_3=\frac{\mathrm k_2}3\big(a\mathrm D_3+b\mathrm T_{1,3}\big)+\varsigma_{\rm br}\pi\mathfrak c\,a\Big(-\frac{N^2}{60}\mathrm D_3+\frac N{30}\mathrm T_{1,3}\Big)+c_3\mathrm T_{0,3},\quad c_3\ \text{free}
+\end{gathered}
+\end{equation}
+\end{theorem}
+\origin{tree $\{j,i_2\}$ and marked thetas $\Theta_{\rm m}(\mathrm D_1)$ on the $\fgl_N$ trace basis.}
+\replay{certificate C46 of \Repo{notes/flagship/flagship.tex}.}
+
+\begin{proposition}[$\fgl_N$, non-invariant $i_2$; \status{P+C}]\label{prop:five-o3glgen}
+Formal $N$ (faithful for $N\ge5$); $\mathfrak h_1$, $\mathfrak h_2$ of types $\tr\cdot\tr$, $\tr\cdot\tr\cdot\tr$, cc-odd, not $SL_2$-invariant; $\mathfrak e_1,\dots,\mathfrak e_4\in H^4_{(3,3)}$:
+\begin{equation}\label{eq:five-o3glgen}
+\begin{gathered}
+H^3_{(2,2)}=Z^3_{(2,2)}=\C\mathfrak h_1\oplus\C\mathfrak h_2\ (\dim\mathcal C^3=8,\ \rank d_3=6);\\
+H^4_{(3,3)}:\ \dim\mathcal C^{3,4}=17,101,\ \rank d_{3,4}=13,79,\ \dim=9,\ \text{cc-even};\\
+\mathfrak e_1,\dots,\mathfrak e_4\ \text{independent};\\
+[\{\mathrm D_1,\mathfrak h_1\}]=-3\mathfrak e_1,\ \ [\{\mathrm T_{1,1},\mathfrak h_1\}]=-\tfrac{3N}2\mathfrak e_1-2\mathfrak e_3,\ \ [\{\mathrm T_{0,1},\mathfrak h_1\}]=-N\mathfrak e_3,\\
+[\{\mathrm D_1,\mathfrak h_2\}]=2\mathfrak e_2,\ \ [\{\mathrm T_{1,1},\mathfrak h_2\}]=N\mathfrak e_2+2\mathfrak e_4,\ \ [\{\mathrm T_{0,1},\mathfrak h_2\}]=N\mathfrak e_4;\\
+i_2=\mathrm k_2\mathrm u_2+y_1\mathfrak h_1+y_2\mathfrak h_2:\\
+[\mathfrak O_3]=\varsigma_{\rm br}\Big(y_1\big[-\tfrac32N\chi\,\mathfrak e_1-(N\gamma-\chi)\mathfrak e_3\big]+y_2\big[N\chi\,\mathfrak e_2+(N\gamma-\chi)\mathfrak e_4\big]\Big);\\
+[\mathfrak O_3]=0\iff y=0\ \text{or}\ \chi=\gamma=0;\qquad s\,j_M+t\,\mathrm{pr}^*\mathrm D_1:\ [\mathfrak O_3]=\varsigma_{\rm br}s\big(-\tfrac32y_1\mathfrak e_1+y_2\mathfrak e_2\big)
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Variables of Proposition~\ref{prop:five-gl}:
+\begin{equation*}
+2a+Nb=N\chi,\quad 2b+Nc=N\gamma-\chi;\qquad s\,j_M+t\,\mathrm{pr}^*\mathrm D_1:\ 2a+Nb=s,\quad 2b+Nc=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{tree $\{j,i_2\}$ with the non-invariant $H^3_{(2,2)}$ classes.}
+\replay{certificate C47 of \Repo{notes/flagship/flagship.tex}.}
+
+\subsection{Simple algebras}\label{sec:five-app-simple}
+
+\begin{theorem}[Classes for the computed simple algebras; \status{P+C}]\label{thm:five-simple}
+$\kappa_\g$ Killing:
+\begin{equation}\label{eq:five-simple}
+\begin{gathered}
+\g\in\{\fsl_{3..7},\fso_5{=}\fsp_4,\fso_7,\fsp_6,\fso_8,\fso_9,\fsp_8,\fso_{10},\fso_{11},\fsp_{10},\fso_{12},G_2,F_4,E_6,E_7,E_8\}\ \ (\fso_6=\fsl_4);\\
+F_{133}+F_{223}=\tfrac12d\mathrm u_2,\quad F_{133},\ F_{223},\ -3F_{133}\pm2F_{223},\ G_{kk}\notin\C\,d\mathrm u_2,\\
+dG_{kk}=0,\quad F_{223}=x_\g\,d\mathrm u_2+y_\g\,G_{kk};\\
+o_2=\pi\mathfrak c\Big(\frac{F_{223}}{48}-\frac{d\mathrm u_2}{160}\Big),\qquad [o_2]=\frac{\pi\mathfrak c}{48}[F_{223}]=\frac{\pi\mathfrak c\,y_\g}{48}[G_{kk}]\ne0;\\
+\fsl_2:\ F_{133}=\tfrac72d\mathrm u_2,\ F_{223}=-3d\mathrm u_2,\ [o_2]=0;
+\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:five-xy}
+\begin{array}{llllll}
+\g&(x_\g,y_\g)&\g&(x_\g,y_\g)&\g&(x_\g,y_\g)\\\hline
+\fsl_3&(-\frac23,-\frac1{12})&\fsl_4&(-\frac38,-\frac3{64})&\fsl_5&(-\frac6{25},-\frac3{100})\\[2pt]
+\fsl_6&(-\frac16,-\frac1{48})&\fso_5=\fsp_4&(-1,-\frac1{18})&\fso_7&(-\frac3{25},-\frac9{250})\\[2pt]
+\fsp_6&(-\frac{21}{32},-\frac{15}{512})&\fso_8&(0,-\frac1{36})&\fso_9&(\frac3{49},-\frac{15}{686})\\[2pt]
+\fsp_8&(-\frac{12}{25},-\frac9{500})&\fso_{10}&(\frac3{32},-\frac9{512})&G_2,F_4,E_{6,7,8}&\eqref{eq:five-centraltab}
+\end{array}
+\end{equation}
+\begin{gather*}
+\kappa_\g=\mathrm{Killing}/r:\ F_{133}+F_{223}=\tfrac{r^2}2d\mathrm u_2;\qquad \kappa_\g\to c\kappa_\g:\ \mathsf W_\Theta,F_\Theta,o_2\to c^{-1}(\cdot),\quad d\mathrm u_2\to c\,d\mathrm u_2;\\
+\tfrac{r^2}2\ \text{in trace forms}:\ \fso_5\ \tfrac92\ (\tr_5),\ \fsp_4\ 18\ (\tr_4),\ \fso_6\ 8,\ \fso_7\ \tfrac{25}2,\ \fsp_6\ 32,\ \fso_8\ 18,\ G_2\ 8\ (\tr_7),\ \fsl_{3,4,5}\ 18,32,50
+\end{gather*}
+\end{theorem}
+\origin{colour factor $\mathsf W_{223}$ at fixed rank.}
+\replay{certificates C16, C18, C20 of \Repo{notes/flagship/flagship.tex}.}
+
+\begin{proposition}[Invariant dimensions; \status{P+C}]\label{prop:five-inv}
+Weyl-formula dimensions of $(\cdot)^\g$, $T^k=\g^{*\otimes k}$:
+\begin{equation}\label{eq:five-inv}
+\begin{array}{lcccccccc}
+&S^2&\Lambda^2&S^3&\Lambda^3&T^3&S^4&\Lambda^4&T^4\\\hline
+\fsl_2&1&0&0&1&1&1&0&3\\
+\fsl_3&1&0&1&1&2&1&0&8\\
+\fsl_4=\fso_6,\ \fsl_5&1&0&1&1&2&2&0&9\\
+\fso_5=\fsp_4,\ \fso_7,\ \fsp_6&1&0&0&1&1&2&0&6\\
+\fso_8&1&0&0&1&1&3&0&7\\
+G_2,\ F_4&1&0&0&1&1&1&0&5
+\end{array}
+\end{equation}
+\begin{gather*}
+(S^3,\Lambda^3,T^3)=(0,1,1):\ \fso_N\ (5\le N\le40,\ N\ne6),\ \fsp_N\ (N\ \text{even},\ 4\le N\le40),\ G_2,\ F_4,\ E_{6,7,8};\\
+(1,1,2):\ \fsl_N,\ 3\le N\le30;\qquad \text{over the table}:\ [o_2]\ne0\iff\dim T^4>3;\qquad \fsl_2:\ \mathcal C^4_{\rm inv}=\C\,d\mathrm u_2
+\end{gather*}
+\end{proposition}
+\origin{Weyl character formula.}
+\replay{certificates C17, C19 of \Repo{notes/flagship/flagship.tex}.}

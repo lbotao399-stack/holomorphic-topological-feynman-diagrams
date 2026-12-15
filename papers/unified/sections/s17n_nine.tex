@@ -1,0 +1,439 @@
+\subsection{Nine dimensions: \texorpdfstring{$(H,T)=(4,1)$}{(H,T)=(4,1)}}\label{sec:nine}
+
+\begin{axiom}[Twisted nine-dimensional super Yang--Mills theory; imported \cite{ESW,CostelloLi2016}; \status{S}]\label{ax:nine-theory}
+$\g$ reductive, $\kappa_\g$ invariant, dual bases $\mathsf t_a,\mathsf t^a$; $(z_1,\dots,z_4,u)\in\C^4\times\R_u$; $v_4=16$ (Calculation~\ref{calc:quant-N2}):
+\begin{equation}\label{eq:nine-theory}
+\begin{gathered}
+\mathbf A\in\Omega^{0,\bullet}(\C^4)\hat\otimes\Omega^\bullet(\R_u)\otimes\g[1],\qquad \mathbf A^{(1)}=A_{\bar z_i}d\bar z_i+(A_u+\ii A_{10})\,du\ \ \text{\cite[Thm.~5.1, 5.2]{ESW}},\\
+S_{\rm cl}=\int d^4z\wedge\Big(\tfrac12\kappa_\g\big(\mathbf A,(\dbar+d_u)\mathbf A\big)+\tfrac16\kappa_\g\big(\mathbf A,[\mathbf A,\mathbf A]\big)\Big),\qquad d^4z\wedge du\wedge d^4\bar z=v_4\,d^9x,\\
+S=S_{\rm cl}+\sum_{k\ge1}\hbar^kI_k,\qquad I_1=:J_1,\qquad \text{weight }e^{S/\hbar};\qquad \text{arity }r\ \leftrightarrow\ \text{ghost number }r-5\ (\mathrm{mod}\ 2).
+\end{gathered}
+\end{equation}
+$\Z/2$-graded; $A^{1,0}$ and the four gaugini: $Q$-acyclic pairs \cite[Thm.~4.4]{ESW}, \cite{CostelloLi2016}; $A_{10}$: transverse D8 position; $I_k$: local, ghost number $0$.
+\end{axiom}
+
+\begin{definition}[Cochains, bracket, evaluation]\label{def:nine-cochains}
+Legs $x_v=X_ve^{p_v\cdot z}$, $X_v\in\g$, $p_v\in\C^4$, $\sum_vp_v=0$; $\mathfrak h\subset\g$ Cartan; $\epsilon_1,\dots,\epsilon_7$ odd constants; $\chi\in C^\infty_c(\R^9)$:
+\begin{equation}\label{eq:nine-cochains}
+\begin{gathered}
+[ijkl]=\det(p_i,p_j,p_k,p_l),\qquad \mathrm{CE}^r=\{w(x_1,\dots,x_r)\ \text{alternating, polynomial in the }p_v\},\\
+\operatorname{alt}w=\sum_{\tau\in\mathfrak S_r}\sgn(\tau)\,w\circ\tau,\qquad (\delta_{\rm CE}w)(x_0,\dots,x_r)=\sum_{i<j}(-1)^{i+j}w\big([x_i,x_j],x_0,\dots,\widehat{x_i},\dots,\widehat{x_j},\dots,x_r\big),\\
+\{a,b\}=\frac{\operatorname{alt}\big(a(x_1,\dots,x_{m-1},\mathsf t_s)\,b(\mathsf t^s,x_m,\dots,x_{m+n-2})\big)}{(m-1)!\,(n-1)!}\quad(a\in\mathrm{CE}^m,\ b\in\mathrm{CE}^n),\\
+\mathbf F[w]=\frac1{r!}\int d^4z\wedge w(\mathbf A,\dots,\mathbf A),\qquad \{\mathbf F[a],\mathbf F[b]\}=\varsigma_{\rm b}\,\mathbf F[\{a,b\}],\qquad \varsigma_{\rm b}=\pm1,\\
+\mathrm{CE}^r_{\rm inv}=(\mathrm{CE}^r)^{\g\times SL_4}\supset Z^r\ (\text{cocycles}),\qquad B^r=\delta_{\rm CE}\,\mathrm{CE}^{r-1}_{\rm inv},\qquad H^r_{\rm inv}=Z^r/B^r,\\
+\mathbf A_{\rm test}=\sum_{m=1}^7\epsilon_mX_me^{p_m\cdot z}+X_8e^{p_8\cdot z}\chi\,du\,d\bar z_1\cdots d\bar z_4\ \ (X_m\in\mathfrak h),\qquad \mathrm{ev}(F)=\big[\epsilon_1\cdots\epsilon_7{\textstyle\int}\chi\,d^9x\big]\,F[\mathbf A_{\rm test}],\\
+c|_C=c\big(X_1e^{p_1\cdot z},\dots,X_8e^{p_8\cdot z}\big),\qquad \mathrm{ev}\big(\mathbf F[c]\big)=v_4\,c|_C,\qquad \mathrm{ev}\big(\mathbf F[\delta_{\rm CE}w]\big)=0 .
+\end{gathered}
+\end{equation}
+$(k^4)$: multidegree $(k,k,k,k)$ in $p$; $\mathsf o_n$: polarization of $O_n$ \eqref{eq:Q}, $O_n=\mathbf F[\mathsf o_n]$; $I_k=\mathbf F[i_k]$; $\mathrm{ev}$ sign: a convention; commuting inputs: a cycle.
+\end{definition}
+
+\begin{proposition}[Local cohomology and weights at $(4,1)$; \status{D}]\label{prop:nine-loccoh}
+$\mathrm{Loc}^\eta$: local functionals annihilated by $\iota_{\partial/\partial x}$, $x\in\{u,\bar z_1,\dots,\bar z_4\}$; $S$ $U(4)$-equivariant as in \eqref{eq:five-quant}:
+\begin{equation}\label{eq:nine-loccoh}
+\begin{gathered}
+H^g(\mathrm{Loc}^\eta)=H^{g+5}(\mathrm{CE}),\qquad [O_n]=0\iff[\mathsf o_n]=0\in H^{2n+4}_{{\rm inv},(n^4)};\\
+\mathsf o_n:\ \text{arity }2n+4,\ (n^4);\qquad i_k:\ \text{arity }2k+3,\ (k^4);\qquad J_1:\ \text{arity }5,\ (1^4) .
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\eqref{eq:five-loccoh} with the five odd directions $u,\bar z_1,\dots,\bar z_4$; no step uses $H=2$. \eqref{eq:Q}, $D=5$: $|V|=k_n+1=4n+2$, $N=5n+1$; $\mathcal K_\Gamma(\lambda;0)$: degree $4n$, $SL_4$-invariant:
+\begin{equation*}
+\text{arity}(\mathsf o_n)=3|V|-2N=2n+4,\qquad \text{multidegree }(n^4);\qquad \delta_{\rm CE}:\ \text{arity}+1\ \Rightarrow\ \text{arity}(i_n)=2n+3 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Koszul complex of the five odd translations; current factor $\Jl$: degree $4n$ of the kernels.}
+\replay{record \Repo{explore/taxonomy/cs-class/REPORT.md} \S0; \Repo{subject/physics/ninedim/NINEDIM.md} \S5.1.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[xshift=0cm]
+\node[vx] (P) at (0,0) {}; \node[rt] (R) at (3.4,0) {};
+\draw[ed] (P)--(0.3,0.75)--(3.1,0.75)--(R); \draw[ed] (P)--(R); \draw[ed] (P)--(0.3,-0.75)--(3.1,-0.75)--(R);
+\foreach \x/\l in {0.86/1,1.42/2,1.98/3,2.54/4} \node[vx,label=above:{\scriptsize$\l$}] at (\x,0) {};
+\foreach \x/\l in {0.86/5,1.42/6,1.98/7,2.54/8} \node[vx,label=below:{\scriptsize$\l$}] at (\x,-0.75) {};
+\node at (1.7,-1.4) {\small$\Theta_{155}$};
+\end{scope}
+\begin{scope}[xshift=4.3cm]
+\node[vx] (P) at (0,0) {}; \node[rt] (R) at (3.4,0) {};
+\draw[ed] (P)--(0.3,0.75)--(3.1,0.75)--(R); \draw[ed] (P)--(R); \draw[ed] (P)--(0.3,-0.75)--(3.1,-0.75)--(R);
+\node[vx,label=above:{\scriptsize$1$}] at (1.7,0.75) {};
+\foreach \x/\l in {1.0/2,1.7/3,2.4/4} \node[vx,label=above:{\scriptsize$\l$}] at (\x,0) {};
+\foreach \x/\l in {0.86/5,1.42/6,1.98/7,2.54/8} \node[vx,label=below:{\scriptsize$\l$}] at (\x,-0.75) {};
+\node at (1.7,-1.4) {\small$\Theta_{245}$};
+\end{scope}
+\begin{scope}[xshift=8.6cm]
+\node[vx] (P) at (0,0) {}; \node[rt] (R) at (3.4,0) {};
+\draw[ed] (P)--(0.3,0.75)--(3.1,0.75)--(R); \draw[ed] (P)--(R); \draw[ed] (P)--(0.3,-0.75)--(3.1,-0.75)--(R);
+\foreach \x/\l in {1.233/1,2.167/2} \node[vx,label=above:{\scriptsize$\l$}] at (\x,0.75) {};
+\foreach \x/\l in {1.233/3,2.167/4} \node[vx,label=above:{\scriptsize$\l$}] at (\x,0) {};
+\foreach \x/\l in {0.86/5,1.42/6,1.98/7,2.54/8} \node[vx,label=below:{\scriptsize$\l$}] at (\x,-0.75) {};
+\node at (1.7,-1.4) {\small$\Theta_{335}$};
+\end{scope}
+\begin{scope}[xshift=12.9cm]
+\node[vx] (P) at (0,0) {}; \node[rt] (R) at (3.4,0) {};
+\draw[ed] (P)--(0.3,0.75)--(3.1,0.75)--(R); \draw[ed] (P)--(R); \draw[ed] (P)--(0.3,-0.75)--(3.1,-0.75)--(R);
+\foreach \x/\l in {1.233/1,2.167/2} \node[vx,label=above:{\scriptsize$\l$}] at (\x,0.75) {};
+\foreach \x/\l in {1.0/3,1.7/4,2.4/5} \node[vx,label=above:{\scriptsize$\l$}] at (\x,0) {};
+\foreach \x/\l in {1.0/6,1.7/7,2.4/8} \node[vx,label=below:{\scriptsize$\l$}] at (\x,-0.75) {};
+\node at (1.7,-1.4) {\small$\Theta_{344}$};
+\end{scope}
+\end{tikzpicture}
+\caption{$\mathcal G_{4,1}(2)$: chains $A$ (top), $B$, $C$ from $v_+$ (left) to $v_*$ (open circle); interior vertices carry the slots $1,\dots,8$ of $\lambda$ (Calculation~\ref{calc:nine-kernels}).}\label{fig:nine-theta}
+\end{figure}
+
+\begin{calculation}[Two-loop kernels at $(4,1)$; \status{P+C}]\label{calc:nine-kernels}
+\step{1}{Graph} Proposition~\ref{prop:G2T1}, $H=4$: $\mathcal G_{4,1}(2)=\{\Theta_{155},\Theta_{245},\Theta_{335},\Theta_{344}\}$, $|V|=10$, $|I|=11$, eight legs; $|\Aut\Theta|=(4,2,4,4)$; Figure~\ref{fig:nine-theta}.
+\step{2}{Rules} \eqref{eq:thetaT1}, $H=4$, $D=5$: prefactor, products $\prod_k\frac{(10-2a_k)!}{(5-a_k)!(a_k-1)!}$, signs $(-1)^{7+ab}$ for $(\Theta_{155},\Theta_{245},\Theta_{335},\Theta_{344})$:
+\begin{equation*}
+\frac{2\pi\cdot5!}{10!}=\frac\pi{15120},\qquad \Big(\frac{35}{12},\ \frac53,\ \frac32,\ \frac23\Big),\qquad (+,-,+,-).
+\end{equation*}
+\step{3}{Integral} $\operatorname{Spl}=\mathsf D_\theta$ \eqref{eq:val-Dtheta}, $\lambda_{1,\bullet}=A$, $\lambda_{2,\bullet}=B$, $\lambda_{3,\bullet}=C$; Laplace expansion along the first four rows; $[ijkl]$ on $\lambda_i,\lambda_j,\lambda_k,\lambda_l$:
+\begin{equation*}
+\mathsf D_\theta=[1234][5678]\ \ (\Theta_{155},\Theta_{245},\Theta_{335}),\qquad \mathsf D_\theta=[1234][5678]-[1235][4678]+[1245][3678]\ \ (\Theta_{344}).
+\end{equation*}
+\step{4}{Value} the $H=4$ row of \eqref{eq:val-thetaH}:
+\begin{equation}\label{eq:nine-kernels}
+\mathcal K_\Theta(\lambda;0)=\pi\,\mathsf k_\Theta\,\mathsf D_\theta(\lambda),\qquad (\mathsf k_{155},\mathsf k_{245},\mathsf k_{335},\mathsf k_{344})=\Big(\frac1{5184},-\frac1{9072},\frac1{10080},-\frac1{22680}\Big)
+\end{equation}
+\end{calculation}
+\origin{Pfaffian factor $\Tzero=\rho_2$ (half-integer Dirichlet exponents, one factor $\pi$) and current factor $\Jl$ ($\operatorname{Spl}=\mathsf D_\theta$).}
+\replay{\eqref{eq:thetaT1} $=$ heat-kernel code $=\pi\mathsf k_\Theta\mathsf D_\theta$ at three source points: \Repo{subject/physics/ninedim/nd_kernels.log}; \Repo{explore/taxonomy/cs-class/k41_kernels.log}.}
+
+\begin{definition}[Two-loop cochain]\label{def:nine-oprime}
+$\mathfrak f_\Theta$: colour factor \eqref{eq:omega2-def}; $N^{(1)}_2$: loop normalization of \eqref{eq:omega2T1-def}; slots $1,\dots,8$ $\mapsto$ legs $x_0,\dots,x_7$:
+\begin{equation}\label{eq:nine-oprime}
+\begin{gathered}
+F_\Theta=-\operatorname{alt}\big(\mathsf D_\theta\,\mathfrak f_\Theta\big),\qquad o'=\sum_\Theta\frac{\mathsf k_\Theta}{|\Aut\Theta|}\,F_\Theta,\qquad \varsigma_{\rm h}=-1024\,\pi^9N^{(1)}_2,\\
+\mathcal T_\pi=\operatorname{alt}\Big([0123][4567]\prod_{(v_1\cdots v_m)\ \text{cycle of }\pi}\tr(x_{v_1}\cdots x_{v_m})\Big)\qquad(\g=\fsl_N,\ \fgl_N).
+\end{gathered}
+\end{equation}
+$\mathcal T_{44},\mathcal T_{224},\mathcal T_{233},\mathcal T_{2222}$: $\pi=(0123)(4567)$, $(01)(23)(4567)$, $(01)(234)(567)$, $(01)(23)(45)(67)$.
+\end{definition}
+
+\begin{calculation}[Polarization of $O_2$; \status{C}]\label{calc:nine-o2}
+\step{1}{Graph} \eqref{eq:omega2T1-def} over $\mathcal G_{4,1}(2)$ (Calculation~\ref{calc:nine-kernels}); $\tau$: slots $\to$ legs, all of $\mathfrak S_8$.
+\step{2}{Rules} \eqref{eq:nine-kernels}: $\mathcal K_\Theta(\lambda_\tau;0)=\pi\mathsf k_\Theta\mathsf D_\theta(\lambda_\tau)$; $\sum_\tau\sgn(\tau)(\cdot)\circ\tau=\operatorname{alt}$.
+\step{3}{Integral} $\sum_\tau\sgn(\tau)\,\mathcal K_\Theta(\lambda_\tau;0)\,\mathfrak f_\Theta(x_\tau)=\pi\mathsf k_\Theta\operatorname{alt}(\mathsf D_\theta\mathfrak f_\Theta)=-\pi\mathsf k_\Theta F_\Theta$.
+\step{4}{Value} sum over the four thetas:
+\begin{equation}\label{eq:nine-o2}
+\rbox{\mathsf o_2=-\pi N^{(1)}_2\,o'=\frac{\varsigma_{\rm h}}{1024\,\pi^8}\,o'}
+\end{equation}
+\end{calculation}
+\origin{Pfaffian factor $\Tzero$ and current factor $\Jl$ of \eqref{eq:nine-kernels}; colour factor $\mathfrak f_\Theta$ of the theta networks.}
+\replay{$\sum_\Theta|\Aut\Theta|^{-1}\operatorname{alt}(\mathfrak f_\Theta\mathcal K_\Theta/\pi)=-o'$: \Repo{subject/physics/ninedim/nd_route2.log}; colour $=$ explicit $\fsl_3,\fsl_4$: \Repo{explore/taxonomy/cs-class/wick_colour.log}.}
+
+\begin{calculation}[Class of $o'$, formal $\fsl_N$; \status{C}]\label{calc:nine-class}
+input: $\kappa_\g=\tr$, trace basis (faithful for $N\ge9$), exact arithmetic modulo two primes; output: closedness, dimensions, classes:
+\begin{gather}
+\delta_{\rm CE}F_\Theta=0\ \ (N=9,\dots,15);\qquad \dim\mathrm{CE}^{6,7,8}_{\rm inv}=4,37,179,\qquad \rank\delta_{\rm CE}=3,34,141;\notag\\
+H^7_{\rm inv}=0,\qquad \dim H^8_{\rm inv}=4;\notag\\
+[F_\Theta]=r_\Theta[F_{155}],\qquad (r_{155},r_{245},r_{335},r_{344})=\big(1,-1,1,-\tfrac32\big)\ \ (N=9,\dots,17);\notag\\
+\rbox{\begin{gathered}{}[o']=\Big(\frac1{20736}+\frac1{18144}+\frac1{40320}+\frac1{60480}\Big)[F_{155}]=\frac{[F_{155}]}{6912},\\ [o']=\frac N{1152}[\mathcal T_{44}]+\frac1{192}[\mathcal T_{224}]-\frac1{48}[\mathcal T_{233}]\ \ (N=9,12,15),\qquad [\mathsf o_2]=\frac{\varsigma_{\rm h}}{7077888\,\pi^8}\,[F_{155}]\ne0\end{gathered}}\label{eq:nine-class}
+\end{gather}
+$B^8$ independent of $N$ for $N\ge9$.
+\end{calculation}
+\origin{colour factor $\mathfrak f_\Theta$ in $F_\Theta$; Pfaffian factor $\Tzero$ and current factor $\Jl$ in $\mathsf k_\Theta$: four positive terms in $[o']$.}
+\replay{logs \texttt{o2\_9d\_slN}, \texttt{h8\_dims}, \texttt{o2\_class\_N}, \texttt{family\_slN} in \Repo{explore/taxonomy/cs-class}; \Repo{subject/physics/d8/d8_q2_formal.log}; replays in \Repo{subject/physics/ninedim/replay_cs}.}
+
+\begin{calculation}[Trace filtration of $H^8_{\rm inv}$; \status{C}]\label{calc:nine-filtration}
+formal $\fsl_N$; $\pi$: fixed-point-free permutation of $\{0,\dots,7\}$, $T_\pi$: product of traces over its cycles; $I,J$: four-element subsets:
+\begin{gather}
+S_k=\operatorname{span}\big\{\operatorname{alt}([I][J]\,T_\pi):\ \pi\ \text{with}\le k\ \text{cycles}\big\},\qquad \mathcal F_k=(S_k\cap Z^8+B^8)/B^8,\notag\\
+(\dim S_k)_{k=1}^4=(64,151,177,179),\qquad \big(\dim(S_k\cap Z^8)\big)_{k=1}^4=(14,31,37,38),\notag\\
+\rbox{\begin{gathered}\mathcal F_1=0,\qquad \mathcal F_2=\langle[\mathcal T_{44}]\rangle,\qquad \mathcal F_3=\langle[\mathcal T_{44}],[\mathcal T_{224}],[\mathcal T_{233}]\rangle,\qquad \mathcal F_4=H^8_{\rm inv}\ni[\mathcal T_{2222}];\\ [o']\in\mathcal F_3,\qquad [o']\bmod\mathcal F_2=\tfrac1{192}[\mathcal T_{224}]-\tfrac1{48}[\mathcal T_{233}]\ne0\end{gathered}}\label{eq:nine-filtration}
+\end{gather}
+$[o']\bmod\mathcal F_2$: independent of $N$; two-trace classes: $34$ orbit representatives, each a multiple of $[\mathcal T_{44}]$.
+\end{calculation}
+\origin{colour factor $\mathfrak f_\Theta$: ribbon trace structures of the four theta networks.}
+\replay{\Repo{subject/physics/d8/d8_q3_ktrace.log}; \texttt{d8\_q3\_traces.log}, \texttt{d8\_q3\_decomp.log} in \Repo{subject/physics/d8}.}
+
+\begin{calculation}[Exactness per algebra; \status{C}]\label{calc:nine-exact}
+Cartan detector: the cycle $h_1e^{p_1\cdot z}\wedge\cdots\wedge h_8e^{p_8\cdot z}$, $h_v\in\mathfrak h$; $o'|_{\mathfrak h}\in(S_{(4,4)}\mathfrak h^*)^W$; rank $2$: $o'|_C=c_\g\det(h\otimes p)$:
+\begin{equation}\label{eq:nine-exact}
+\small
+\begin{array}{lll}
+\g&[\mathsf o_2]&\text{data}\\\hline
+\fsl_2&0&o'\in\delta_{\rm CE}(\mathrm{CE}^7_{\rm inv}),\ \dim\mathrm{CE}^7_{\rm inv}=\rank B^8=1\\
+\fsl_3&\ne0&c_{\fsl_3}=81,\ \rank B^8=13\\
+\fsl_4,\ \fsl_5&\ne0&\rank B^8=32,\ 34\\
+\fsl_N,\ N=6,\dots,16;\ \text{formal }N\ge9&\ne0&\text{detector; Calculation~\ref{calc:nine-class}}\\
+\fso_5,\ G_2&\ne0&c_\g=32,\ \tfrac{256}3\\
+\fso_7,\dots,\fso_{18};\ \fsp_6,\dots,\fsp_{16}&\ne0&\text{detector}\\
+\fso_{2n},\fso_{2n+1},\fsp_{2n},\ n=4,\dots,12&\ne0&\text{detector linear in }n,\ \text{roots}\notin\Z\\
+F_4,E_6,E_7,E_8&\ne0&\text{detector}
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{colour factor $\mathfrak f_\Theta$ on the Cartan detector; $\fsl_2$: rank one, $o'|_{\mathfrak h}=0$.}
+\replay{logs \texttt{cartan\_detector*}, \texttt{check\_cartan\_vs\_trace}, \texttt{family\_sosp}, \texttt{small\_N\_p1\_N*} in \Repo{explore/taxonomy/cs-class}.}
+
+\begin{definition}[Order-$\hbar$ counterterm and brackets]\label{def:nine-J1}
+$\mathscr P\in(\Sym^5\g^*)^\g$, $\mathscr P(X,\dots,X)$ a quintic polynomial; $\fgl_N=\fsl_N\oplus\C\mathbf 1$, $\kappa_\g=\tr$; $E_{ij}$: matrix units:
+\begin{equation}\label{eq:nine-J1}
+\begin{gathered}
+J_1=a_{\mathscr P}\int d^4z\,\varepsilon^{ijkl}\,\mathscr P(\mathbf A,\partial_i\mathbf A,\partial_j\mathbf A,\partial_k\mathbf A,\partial_l\mathbf A)=a_{\mathscr P}\,\mathbf F[j_{\mathscr P}],\\
+j_{\mathscr P}=\operatorname{alt}\big([1234]\,\mathscr P\big)=120\,[1234]\,\mathscr P(x_0,\dots,x_4),\quad \mathscr P_5=\Sym\tr X^5,\quad \mathscr P_{23}=\Sym(\tr X^2\,\tr X^3),\\
+\mathscr Q_{\mathscr P}=\tfrac12\{j_{\mathscr P},j_{\mathscr P}\},\qquad \mathscr Q_{55}=\tfrac12\{j_5,j_5\},\qquad \mathscr Q_{5,23}=\{j_5,j_{23}\},\qquad \mathscr Q_{23,23}=\tfrac12\{j_{23},j_{23}\},\\
+\textstyle\sum_s\mathsf t_s\otimes\mathsf t^s=\sum_{i,j}E_{ij}\otimes E_{ji}\ \ (\fgl_N),\quad \sum_{i,j}E_{ij}\otimes E_{ji}-\frac1N\mathbf 1\otimes\mathbf 1\ \ (\fsl_N),\quad \mathscr Q^{\rm g}=\mathscr Q^{\rm s}+\tfrac1N\mathscr Q^{\mathbf 1} .
+\end{gathered}
+\end{equation}
+$\mathscr Q^{\rm g},\mathscr Q^{\rm s},\mathscr Q^{\mathbf 1}$: brackets through the $\fgl_N$, $\fsl_N$ Casimirs and $\mathbf 1\otimes\mathbf 1$; no superscript: $\mathscr Q^{\rm s}$; $j_5,j_{23},a_5,a_{23}$: at $\mathscr P_5,\mathscr P_{23}$.
+\end{definition}
+
+\begin{calculation}[Arity five; \status{C}]\label{calc:nine-arity5}
+$U(4)$-equivariant $J_1$ (Proposition~\ref{prop:nine-loccoh}); Newton identities with $e_1=0$ ($e_m$: elementary symmetric functions of the eigenvalues):
+\begin{gather}
+\mathrm{CE}^4_{{\rm inv},(1^4)}=0\ \Rightarrow\ H^5_{{\rm inv},(1^4)}=(\Sym^5\g^*)^\g\ni\mathscr P,\qquad \delta_{\rm CE}j_{\mathscr P}=0;\notag\\
+\tr X^2=-2e_2,\qquad \tr X^3=3e_3,\qquad \tr X^5=-5e_2e_3+5e_5=\tfrac56\tr X^2\tr X^3+5e_5;\notag\\
+\mathscr P_5=\tfrac56\mathscr P_{23}\ \ (\fsl_3,\fsl_4);\qquad \mathscr P_5\equiv0:\ \ \fsl_2,\ \ \fso_n\ (n\le18),\ \ \fsp_{2n}\ (2n\le18);\label{eq:nine-arity5}\\
+\text{quintics}\ \status{D}:\ \ \fsl_{N\ge3}:\ \mathscr P_{23};\quad \fsl_{N\ge5}:\ \mathscr P_5;\quad \fso_{10}:\ \Pf;\quad E_6:\ \tr_{27}X^5.\notag
+\end{gather}
+$\fgl_N$: $\mathrm{CE}^4_{{\rm inv},(1^4)}=0$, since $\sum_{v=1}^4p_v=0$ gives $[1234]=0$.
+\end{calculation}
+\origin{tree vertex $J_1$: invariant quintic $\mathscr P$ times the current $[1234]$.}
+\replay{\texttt{d8\_q2\_small.log}, \texttt{d8\_q2\_sosp.log} in \Repo{subject/physics/d8}; \Repo{explore/taxonomy/cs-class/o2_9d_slN.log}.}
+
+\begin{proposition}[Quantum master equation through $\hbar^2$; \status{D}]\label{prop:nine-qme}
+Axiom~\ref{ax:nine-theory}, Definition~\ref{def:nine-J1}, Proposition~\ref{prop:nine-loccoh}:
+\begin{equation}\label{eq:nine-qme}
+\begin{gathered}
+\hbar:\ \ \delta_{\rm CE}j_{\mathscr P}=0;\qquad \hbar^2:\ \ \varsigma_{\rm b}\big(-\delta_{\rm CE}i_2+a_{\mathscr P}^2\mathscr Q_{\mathscr P}\big)+\mathsf o_2=0,\\
+\rbox{a_{\mathscr P}^2[\mathscr Q_{\mathscr P}]=-\frac{\varsigma_{\rm b}\varsigma_{\rm h}}{1024\,\pi^8}\,[o']\in H^8_{\rm inv}}
+\end{gathered}
+\end{equation}
+formal $\fsl_N$: $i_2$ unique modulo $B^7$.
+\end{proposition}
+\begin{proof}
+\eqref{eq:Q}: $\sum_n\hbar^nO_n=0$; \eqref{eq:phy-anom}, $T=1$: $O_1=0$; \eqref{eq:selection}: $Q_1=0$; Definition~\ref{def:nine-cochains}, \eqref{eq:nine-loccoh}, \eqref{eq:nine-o2}:
+\begin{equation*}
+\hbar:\ Q_0J_1=0;\qquad \hbar^2:\ Q_0I_2+\tfrac12\{J_1,J_1\}+O_2=0;\qquad \varsigma_{\rm b}^2=1;\qquad H^7_{\rm inv}=0\ \eqref{eq:nine-class}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{tree bracket $\tfrac12\{J_1,J_1\}$ of the order-$\hbar$ counterterm against the two-loop obstruction $\mathsf o_2$.}
+\replay{record \Repo{explore/taxonomy/cs-class/REPORT.md} \S2.7.}
+
+\begin{calculation}[Sign $\varsigma_{\rm b}\varsigma_{\rm h}$ and $a_{23}$ for $\fsl_3$; \status{C}]\label{calc:nine-sign}
+$\g=\fsl_3(\R)$, $\kappa_\g=\tr$, weight $e^{S/\hbar}$; $J_1=a\,\mathbf F[j_{23}]$; $D_{\mathsf o}=\mathrm{ev}(O_2)$, $D_{\mathscr Q}=\mathrm{ev}(\tfrac12\{\mathbf F[j_{23}],\mathbf F[j_{23}]\})$; $\det=\det(h\otimes p)$:
+\step{1}{Graph} thetas of Figure~\ref{fig:nine-theta}, heat kernel on one edge, propagators elsewhere; tree: one heat-kernel contraction of two $J_1$ vertices.
+\step{2}{Rules} superfield Wick rules on $\mathbf A_{\rm test}$; reordering sign $\sigma_W=-1$, face constant $\tilde R$, $v_4$ (Calculation~\ref{calc:quant-N2}).
+\step{3}{Integral} route 2: Berezin pair determinants $=2\times2$ cycle minors ($4950/4950$ per theta), sign $(-1)^{\mathrm{inv}(a)}$ ($113400/113400$), $\tilde R=65536$, $D_{\mathscr Q}=-v_4\,\tfrac12\{j_{23},j_{23}\}|_C$.
+\step{4}{Value} $a^2=-D_{\mathsf o}/D_{\mathscr Q}$ by \eqref{eq:nine-qme} and $\mathrm{ev}(\text{exact})=0$; cochains on the same $(h,p)$: $o'|_C=81\det$, $\tfrac12\{j_{23},j_{23}\}|_C=-20736\det$:
+\begin{gather}
+\begin{array}{c|ccc}
+(H,T)&D_{\mathsf o}/\det&D_{\mathscr Q}/\det&a^2\\\hline
+(2,1)&-\frac9{16}\pi^{-4}&16&\frac9{256\pi^4}\\[2pt]
+(4,1)&-\frac{81}{64}\pi^{-8}&331776&\frac1{2^{18}\pi^8}
+\end{array}\qquad
+\varsigma_{\rm h}=\frac{1024\pi^8D_{\mathsf o}}{v_4\,o'|_C}=-1,\qquad \varsigma_{\rm b}=\frac{D_{\mathscr Q}}{v_4\,\frac12\{j_{23},j_{23}\}|_C}=-1,\notag\\
+\rbox{\varsigma_{\rm b}\varsigma_{\rm h}=+1,\qquad a_{23}^2=\frac1{2^{18}\pi^8},\qquad a_{23}=\pm\frac1{512\,\pi^4}\in\R}\label{eq:nine-sign}
+\end{gather}
+$\mathrm{ev}(\mathbf F[c])=-v_4c|_C$: $(\varsigma_{\rm b},\varsigma_{\rm h})=(+1,+1)$. Row $(2,1)$: $a^2$ of \eqref{eq:five-i2i3} at $N=3$, $\varsigma_{\rm br}\varsigma_{\rm W}=1$ (Proposition~\ref{prop:five-sign}).
+\begin{gather*}
+\hbar\to\ii\hbar:\ a^2\to-a^2;\qquad d^4z\to e^{\ii\varphi}d^4z:\ a^2\to e^{-2\ii\varphi}a^2;\\
+\text{orientation},\quad d^4z\to c\,d^4z\ (c>0),\quad \kappa_\g\to-\kappa_\g,\quad \mathbf A\to-\mathbf A:\quad a^2\ \text{fixed};\\
+G_\Gamma=c_{4,1}^{\,n}\,\mathcal K_\Gamma\ \eqref{eq:propagator},\ \ |c_{4,1}|=(32\pi^{9/2})^{-1}:\ \ n=2\ \status{C};\quad n=4:\ \text{magnitude }\status{D},\ \text{sign of }G_\Gamma/\mathcal K_\Gamma\ \status{O}.
+\end{gather*}
+\end{calculation}
+\origin{Pfaffian factor $\Tzero$ (face constant $\tilde R$, Berezin signs) against the tree bracket of $J_1$; $\varsigma_{\rm h}=-1024\pi^9N^{(1)}_2$ with $N^{(1)}_2=\frac1{1024\pi^9}$ (Calculation~\ref{calc:quant-N2}).}
+\replay{route 1 \texttt{nd\_assemble.log}, route 2 \texttt{nd\_route2.log}, faces \texttt{nd\_face.log}, record \texttt{NINEDIM.md} \S\S2--4 in \Repo{subject/physics/ninedim}.}
+
+\begin{calculation}[Bracket classes; \status{C}]\label{calc:nine-brackets}
+formal $\fsl_N$, $N=9,12,15$, and $\fsl_2,\dots,\fsl_5$; exact modulo $1048573$, $1048571$, CRT, fresh-sample residuals $0$:
+\begin{gather}
+[\mathscr Q^{\rm s}_{55}]=-\tfrac{25}{2N}[\mathcal T_{44}],\quad [\mathscr Q^{\mathbf 1}_{55}]=\tfrac{25}2[\mathcal T_{44}],\quad [\mathscr Q^{\rm s}_{5,23}]=-\tfrac{15}N[\mathcal T_{224}],\quad [\mathscr Q^{\rm g}_{55}]=[\mathscr Q^{\rm g}_{5,23}]=0,\notag\\
+[\mathscr Q^{\rm s}_{23,23}]=\tfrac34[\mathcal T_{224}]+3[\mathcal T_{233}]-\tfrac9{2N}[\mathcal T_{2222}],\qquad [\mathscr Q^{\rm g}_{23,23}]=\tfrac34[\mathcal T_{224}]+3[\mathcal T_{233}],\notag\\
+[o']=-\tfrac1{32N}[\mathcal T_{2222}]+\tfrac N{1152}[\mathcal T_{44}]-\tfrac1{144}[\mathscr Q_{23,23}]-\tfrac N{1440}[\mathscr Q_{5,23}];\quad \fsl_2:\ [o']=[\mathscr Q^{\rm s}_{55}]=[\mathscr Q^{\rm g}_{55}]=[\mathcal T_\pi]=0;\notag\\
+\fsl_3:\ \big([\mathscr Q^{\rm s}_{55}],[\mathscr Q^{\rm s}_{23,23}],[\mathcal T_{44}],[\mathcal T_{224}],[\mathcal T_{233}],[\mathcal T_{2222}]\big)=\big(-\tfrac{1600}9,-256,\tfrac{128}3,\tfrac{256}3,-\tfrac{64}3,\tfrac{512}3\big)[o'];\notag\\
+\fsl_4:\ [o']\in\operatorname{span}([\mathcal T_{44}],[\mathcal T_{224}],[\mathcal T_{233}])\ (\text{rank }2);\ \ [o']\notin\operatorname{span}[\mathscr Q^{\rm s}_{55}],\ \operatorname{span}[\mathscr Q^{\rm s}_{23,23}],\ \operatorname{span}([\mathscr Q^{\rm g}_{55}],[\mathcal T_{44}]);\notag\\
+\fsl_5:\ [o']=\tfrac5{1152}[\mathcal T_{44}]+\tfrac1{192}[\mathcal T_{224}]-\tfrac1{48}[\mathcal T_{233}]=-\tfrac{25}{576}[\mathscr Q_{55}]+\tfrac5{144}[\mathscr Q_{5,23}]-\tfrac5{144}[\mathscr Q_{23,23}].\label{eq:nine-brackets}
+\end{gather}
+$\fsl_3$: $[\mathscr Q^{\rm g}_{55}]=[\mathscr Q^{\rm g}_{23,23}]=0$; \eqref{eq:nine-class} at $N=3$: $\frac{3}{1152}\cdot\frac{128}3+\frac1{192}\cdot\frac{256}3+\frac1{48}\cdot\frac{64}3=\frac19+\frac49+\frac49=1$.
+\end{calculation}
+\origin{tree bracket $\tfrac12\{J_1,J_1\}$: one Casimir contraction of two quintic vertices.}
+\replay{\texttt{d8\_q3\_decomp.log}, \texttt{d8\_q2\_formal.log}, \texttt{d8\_q2\_small.log} in \Repo{subject/physics/d8}; \Repo{explore/taxonomy/cs-class/h8_basis.log}.}
+
+\begin{proposition}[$\fgl_N$ bracket; \status{P+C}]\label{prop:nine-gl}
+$\g=\fgl_N$; cochains without $\mathbf 1$-legs: a quotient complex; $Y\in\fsl_N$, $y\in\C$; $\mathscr P$ single-trace:
+\begin{equation}\label{eq:nine-gl}
+\begin{gathered}
+\mathscr P_5(Y+y\mathbf 1)=\tr Y^5+5y\tr Y^4+10y^2\tr Y^3+10y^3\tr Y^2+Ny^5,\\ \tfrac12\{j_5,j_5\}\big|_{\fsl\text{ legs}}=\mathscr Q^{\rm s}_{55}+\tfrac1N\mathscr Q^{\mathbf 1}_{55}=\mathscr Q^{\rm g}_{55},\\
+\rbox{\begin{gathered}{}[\mathscr Q^{\rm g}_{\mathscr P}]=0\ \ (\text{every }N);\\ U(N),\ \hbar^2,\ \fsl\ \text{sector}:\ a_5^2[\mathscr Q^{\rm g}_{55}]=-\frac{\varsigma_{\rm b}\varsigma_{\rm h}}{1024\pi^8}[o']\ \text{requires}\ [o']=0\end{gathered}}
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\mathbf 1$ central, $f(\mathbf 1,\cdot,\cdot)=0$: $o'$ has no $\mathbf 1$-leg. $\fgl_N$ Casimir: $\tr(X\mathsf t_s)\tr(\mathsf t^sX')=\tr(XX')$, so $\mathscr Q^{\rm g}_{\mathscr P}$ is single-trace, closed, $N$-free; $\mathcal F_1=0$ \eqref{eq:nine-filtration}: exact formally; formal $\to\fsl_N$ is a chain map. \qedhere
+\end{proof}
+\origin{tree bracket through the $\fgl_N$ Casimir: the $\mathbf 1$-exchange $\mathscr Q^{\mathbf 1}_{55}$ cancels the double trace of $\mathscr Q^{\rm s}_{55}$.}
+\replay{$N=2,\dots,5$ explicit: \Repo{subject/physics/d8/d8_q2_small.log}.}
+
+\begin{calculation}[Quantization through $\hbar^2$ for every quintic; \status{C}]\label{calc:nine-anyP}
+\eqref{eq:nine-qme}, $J_1=\mathbf F[a\,j_5+b\,j_{23}]$, $\varsigma_{\rm b}\varsigma_{\rm h}=1$ \eqref{eq:nine-sign}; sampled ranks; $M(N)=(l_i(o'),l_i(\mathscr Q_{55}),l_i(\mathscr Q_{5,23}),l_i(\mathscr Q_{23,23}))_{i\le4}$, $l_i|_{B^8}=0$:
+\begin{gather*}
+\text{formal }\fsl_N\ (N\ge9),\ [\mathcal T_{2222}]\text{-coefficient}:\ \ a^2[\mathscr Q_{55}]+ab[\mathscr Q_{5,23}]+b^2[\mathscr Q_{23,23}]\mapsto0,\quad [o']\mapsto-\tfrac1{32N};\\
+\rank[B;\mathscr Q]=37,\quad \rank[B;\mathscr Q;o']=38;\qquad N^3\det M(N)\ \text{a nonzero constant}\ (N=9,\dots,22);\\
+\fsl_3:\ o'=-\tfrac1{256}\mathscr Q_{23,23}+\delta_{\rm CE}\eta;\quad \fsl_4:\ o'\notin\operatorname{span}(B^8,\mathscr Q_{23,23});\quad \fsl_5:\ \big(\tfrac5{144}\big)^2-\tfrac{25}{576}\cdot\tfrac5{144}=-\tfrac{25}{82944}\ne0;\\
+\fsl_6,\dots,\fsl_9,\ E_6,\ \fso_{10}:\ o'|_C\notin\operatorname{span}\{\mathscr Q|_C\};\qquad \fso_N\ (N\ne10),\ \fsp_N,\ G_2,F_4,E_7,E_8:\ \text{no }J_1,\ [\mathsf o_2]\ne0;
+\end{gather*}
+\begin{equation}\label{eq:nine-anyP}
+\rbox{\g\ \text{simple, }U(4)\text{-equivariant through }\hbar^2:\ \ \fsl_2\ (J_1=0),\qquad \fsl_3\ \Big(\mathscr P=\mathscr P_{23},\ a_{23}=\pm\frac1{512\pi^4}\Big)}
+\end{equation}
+\end{calculation}
+\origin{tree bracket $\tfrac12\{J_1,J_1\}$ against the colour factor $\mathfrak f_\Theta$ of $o'$; $\fsl_5$: the Veronese condition on $(a^2,ab,b^2)$.}
+\replay{logs \texttt{h8\_basis}, \texttt{family\_slN}, \texttt{small\_N\_p2\_N23}, \texttt{cartan\_sl3\_check}, \texttt{cartan\_j1} in \Repo{explore/taxonomy/cs-class}; \Repo{subject/physics/ninedim/replay_cs/small_N_nd_p1.log}.}
+
+\begin{calculation}[Orders $\hbar^3$ and $\hbar^4$ for $\fsl_3$; \status{D}]\label{calc:nine-higher}
+$J_1=\mathbf F[j]$, $j=a\,j_{23}$; $\mathsf o_3^{(2,J)}$: thetas with one $J_1$ vertex; $\mathsf o_4^{(2,JJ)},\mathsf o_4^{(2,I_2)},\mathsf o_4^{(4)}$: thetas with two $J_1$, with one $I_2$, four loops:
+\begin{gather}
+\hbar^3:\ \ \varsigma_{\rm b}\big(-\delta_{\rm CE}i_3+\{j,i_2\}\big)+\mathsf o_3^{(2,J)}=0\qquad(\text{arity }10,\ (3^4));\notag\\
+\hbar^4:\ \ \varsigma_{\rm b}\big(-\delta_{\rm CE}i_4+\{j,i_3\}+\tfrac12\{i_2,i_2\}\big)+\mathsf o_4^{(2,JJ)}+\mathsf o_4^{(2,I_2)}+\mathsf o_4^{(4)}=0\label{eq:nine-higher}\\
+(\text{arity }12,\ (4^4));\qquad \eqref{eq:selection}:\ \text{loop numbers }1,3\ \text{vanish};\notag\\
+\hbar^3\ \text{solvable}\iff\big[\varsigma_{\rm b}\{j,i_2\}+\mathsf o_3^{(2,J)}\big]\in\varsigma_{\rm b}\{j,H^7_{\rm inv}\}\subset H^{10}_{{\rm inv},(3^4)}(\fsl_3).\notag
+\end{gather}
+$H^5_{{\rm inv},(1^4)}(\fsl_3)=\C[j_{23}]$; $\dim\mathrm{CE}^7_{\rm inv}(\fsl_3)\ge14$, $\rank B^8=13$; selection: bridge $\Rightarrow\mathcal K_\Gamma=0$, cut vertex $\Rightarrow\rho_2=0$, subgraphs $|I_S|\ge5\ell(S)+1$:
+\begin{equation}\label{eq:nine-hbar4}
+\footnotesize
+\begin{array}{llll}
+\text{class}&\text{graphs}&\text{input}&1500\,\text{MB}/1200\,\text{s}\\\hline
+\hbar^3:\ \Theta+J_1&17\ (3,6,4,4)&\text{Cartan, }0.02\,\text{s/point},\ 10!&\text{per graph}\\
+\hbar^4:\ \Theta+2J_1;\ \Theta+I_2&74\ (15,25,18,16);\ 17&\text{degree }16,\ 12\ \text{sources}&\text{no}\\
+\hbar^4:\ \text{four loops}&4777;\ 5\ \text{cubic skeletons}&20\text{-dim.\ periods}&\text{no}\\
+\text{trees}&\{j,i_3\},\ \tfrac12\{i_2,i_2\}:\ 5+9-2=7+7-2&i_3,\ i_2\ \text{explicit}&\\
+H^7_{{\rm inv},(2^4)}(\fsl_3),\ \dim B^7&\mathrm{CE}^6:\ 44\ \text{generators}&\text{sampling, 1 min}&\text{yes}\\
+H^9_{(3^4)},\ H^{10}_{(3^4)}(\fsl_3)&\mathrm{CE}^{9,10}\ \text{not enumerated}&>3649\ \text{generators}&\text{no (est.)}
+\end{array}
+\end{equation}
+Reduced problem: $H^7_{{\rm inv},(2^4)}(\fsl_3)$; the $\hbar^3$ class; the class of the $\hbar^4$ left side of \eqref{eq:nine-higher} in $H^{12}_{(4^4)}/\varsigma_{\rm b}\{j,Z^9\}$.
+\end{calculation}
+\origin{two-loop thetas with $J_1$ and $I_2$ vertices (current factor $\Jl$ with words) and the four-loop kernels; tree brackets of $J_1,I_2,I_3$.}
+\replay{graph classes, pilots: \Repo{subject/physics/ninedim/nd_hbar4.log}; record \Repo{subject/physics/ninedim/NINEDIM.md} \S5.}
+
+\begin{theorem}[Twisted Chern--Simons term $\omega_9$; \status{P+C}]\label{thm:nine-omega9}
+$\mathscr P_5$: polarization of $\tr F^5$; locus $A^{1,0}=0$, $A_{10}=0$, fermions $0$; plane waves $\mathbf A=\sum_v x_ve^{q_v\cdot\bar z+w_vu}\beta_v$, $\beta_v$ odd one-forms:
+\begin{equation}\label{eq:nine-omega9}
+\begin{gathered}
+\omega_9=5\int_0^1dt\,\mathscr P_5(\mathbf A,F_t,F_t,F_t,F_t),\qquad F_t=t\,d\mathbf A+t^2\mathbf A^2,\qquad d\omega_9=\tr F^5;\\
+\rbox{\begin{gathered}{}[\omega_9]_{d^4z}=d^4z\wedge\varepsilon^{ijkl}\mathscr P_5(\mathbf A,\partial_i\mathbf A,\partial_j\mathbf A,\partial_k\mathbf A,\partial_l\mathbf A)=J_1\big|_{a_{\mathscr P}=1,\ \mathscr P=\mathscr P_5},\\ [\omega_9]^{\rm multilinear}_{d^4z\,d^4\bar z\,du}=j_5\det\beta\end{gathered}}
+\end{gathered}
+\end{equation}
+Class off the locus: $\mathscr P=\mathscr P_5$, given a $Q$-closed completion (Axiom~\ref{ax:nine-D8}).
+\end{theorem}
+\begin{proof}
+\step{1}{Arity} $\mathscr P_5(\mathbf A,F_t^{\otimes4})\ni\mathbf A(d\mathbf A)^{4-b}(\mathbf A^2)^b$, arity $5+b$; $b=0$: $5\int_0^1t^4dt=1$.
+\step{2}{Forms} $d\mathbf A=\partial\mathbf A+(\dbar+d_u)\mathbf A$, $\partial\mathbf A=dz_i\wedge\partial_i\mathbf A$; one $dz$ per $\partial\mathbf A$: $\#dz\le4-b$, so $b\ge1$ terms have no $d^4z$ part.
+\step{3}{Plane waves} $\sum_v p_v=0$; \eqref{eq:nine-J1}:
+\begin{equation*}
+\sum_{\tau\in\mathfrak S_5}\sgn(\tau)\,[p_{\tau1}p_{\tau2}p_{\tau3}p_{\tau4}]\,\mathscr P_5(x)\det\beta=120\,[p_1p_2p_3p_4]\,\mathscr P_5(x_0,\dots,x_4)\det\beta=j_5\det\beta .
+\end{equation*}
+\step{4}{Class} $H^5_{{\rm inv},(1^4)}=(\Sym^5\g^*)^\g$ \eqref{eq:nine-arity5}, also for $\fgl_N$: the class is fixed by $\mathscr P$ and read off on the locus. \qedhere
+\end{proof}
+\origin{D8 Chern--Simons form $\omega_9$: its $\mathbf A(\partial\mathbf A)^4$ term is the tree vertex $J_1$ with $\mathscr P=\mathscr P_5$.}
+\replay{exterior algebra on nine generators, $\fgl_2$, $\fgl_3$, $6/6$ exact; arity-$6$ term free of $dz_1\cdots dz_4$: \Repo{subject/physics/d8/d8_omega9.log}.}
+
+\begin{axiom}[D8 Chern--Simons term; imported \cite{GHT}; \status{S}]\label{ax:nine-D8}
+$m_{\rm R}$: Romans mass; $\mu_p$: D$p$-brane tension; $F$: worldvolume field strength \cite[\S1, \S4]{GHT}:
+\begin{equation}\label{eq:nine-D8}
+L\ni m_{\rm R}\sum_r\frac1{(r+1)!}\,\omega_{2r+1},\qquad d\omega_{2r+1}=\tr\Big(\frac{\alpha'F}{2\pi}\Big)^{r+1},\qquad m_{\rm R}\,\mu_p\,\alpha'^{1+p/2}=2\pi k_9,\quad k_9\in\Z .
+\end{equation}
+Assumption: $m_{\rm R}\omega_9$ on the D8 has a $Q$-closed completion ($\kappa$-symmetry of the massive type IIA D8 action).
+\end{axiom}
+
+\begin{corollary}[Twisted D8 counterterm; \status{D}]\label{cor:nine-D8}
+Theorem~\ref{thm:nine-omega9}, Axiom~\ref{ax:nine-D8}, $p=8$; $\varsigma_{\rm D8}\in\{\pm1,\pm\ii\}$: phase convention of the weight:
+\begin{equation}\label{eq:nine-cor-D8}
+\begin{gathered}
+m_{\rm R}\,\mu_8\Big(\frac{\alpha'}{2\pi}\Big)^5\frac1{5!}=\frac{k_9}{1920\pi^4}=\Big|2\pi\ii k_9\,\frac{(\ii/2\pi)^5}{5!}\Big|,\\
+\rbox{J_1^{\rm D8}=\varsigma_{\rm D8}\,\frac{k_9}{1920\pi^4}\int d^4z\,\varepsilon^{ijkl}\mathscr P_5(\mathbf A,\partial_i\mathbf A,\partial_j\mathbf A,\partial_k\mathbf A,\partial_l\mathbf A),\qquad |a_5|=\frac{|k_9|}{1920\pi^4}},\\
+a_5\in\R\iff\varsigma_{\rm D8}^2\,\varsigma_{\rm b}\varsigma_{\rm h}=1\iff\varsigma_{\rm D8}^2=1\qquad(\fsl_3(\R),\ \kappa_\g=\tr,\ e^{S/\hbar},\ \eqref{eq:nine-sign}).
+\end{gathered}
+\end{equation}
+$|a_5|$: independent of the normalization of $S_{\rm cl}$ (absorbed in $\hbar$) and of $\kappa_\g$; $\mathbf A$: the connection of $\dbar+\mathbf A$.
+\end{corollary}
+\begin{proof}
+$\mu_8\alpha'^5=2\pi k_9/m_{\rm R}$, $(2\pi)^{-5}\cdot2\pi/5!=1/(1920\pi^4)$, \eqref{eq:nine-omega9}. Twisted type IIA \cite[eq.~(16)]{CostelloLi}, D8 $=\R\times\C^4$ \cite[\S10.2]{CostelloLi2016}: constant $\gamma=\partial_{z_1}\wedge\cdots\wedge\partial_{z_4}\in\mathrm{PV}^{4,0}$ gives $\int d^4z\,\varepsilon\Tr(\mathbf A(\partial\mathbf A)^4)$, class $J_1(\mathscr P_5)$. \qedhere
+\end{proof}
+\origin{D8 Chern--Simons term $m_{\rm R}\omega_9$ (Romans flux $k_9$) as the tree vertex $J_1$.}
+\replay{\Repo{subject/physics/d8/d8_q4_norm.log}; record \Repo{subject/physics/d8/D8.md} \S2, \S5.}
+
+\begin{theorem}[Consistency of the D8 term through $\hbar^2$; \status{C}]\label{thm:nine-consistency}
+D8 stack with gauge algebra $\g$, $J_1=J_1^{\rm D8}$ alone \eqref{eq:nine-cor-D8}; \eqref{eq:nine-qme}, \eqref{eq:nine-sign}:
+\begin{resultbox}\upshape
+\begin{equation}\label{eq:nine-consistency}
+\small
+\begin{array}{llll}
+\text{stack}&\mathscr P_5\ \text{on }\g&\text{through }\hbar^2&\\\hline
+SU(2),\ Sp(1)\ (\mathrm{O8}^+),\ SO(4)&0&\text{consistent, every }m_{\rm R}&\status{C}\\
+U(1),\ SO(2)&\text{abelian}&\text{consistent, every }m_{\rm R}&\status{C}\\
+SU(3)&\tfrac56\mathscr P_{23}&\text{consistent}\iff|a_5|=\tfrac3{1280\pi^4}&\status{C}\\
+U(N),\ N\ge3&\text{on }\fgl_N&\text{inconsistent: }[\mathscr Q^{\rm g}_{55}]=0\ne[o']&\status{P+C}\\
+U(2)&\text{on }\fgl_2&\fsl\ \text{sector: no condition; }\mathbf 1\text{-leg sectors open}&\status{O}\\
+SU(N),\ N\ge4&\mathscr P_5&\text{inconsistent: residual in }\mathcal F_3\setminus\mathcal F_2&\status{C}\\
+SO(2n)\ (\mathrm{O8}^-),\ n\ge3&\tr_VX^5\equiv0&\text{inconsistent: }[\mathsf o_2]\ne0&\status{C}\\
+Sp(n)\ (\mathrm{O8}^+),\ n\ge2&\tr_VX^5\equiv0&\text{inconsistent: }[\mathsf o_2]\ne0&\status{C}\\
+E_7,\ E_8&\text{no quintic}&\text{inconsistent}&\status{C}\\
+E_6&\text{every }\mathscr P&\text{inconsistent}&\status{C}
+\end{array}
+\end{equation}
+\end{resultbox}
+\end{theorem}
+\begin{proof}
+\step{1}{Abelian, $J_1\equiv0$} $\fgl_1$: $\operatorname{alt}([\cdot][\cdot])=0$; $\mathscr P_5\equiv0$ and $[\mathsf o_2]=0$ on $\fsl_2$, $\fsp_2$, $\fso_4$ \eqref{eq:nine-arity5}, \eqref{eq:nine-exact}.
+\step{2}{$SU(3)$} $[o']=-\frac9{1600}[\mathscr Q_{55}]$ \eqref{eq:nine-brackets}; \eqref{eq:nine-qme}, $\varsigma_{\rm b}\varsigma_{\rm h}=1$: $a_5^2=\frac9{1600\cdot1024\,\pi^8}$.
+\step{3}{$U(N)$, $SU(N)$} Proposition~\ref{prop:nine-gl}, $[o']\ne0$ for $\fsl_{N\ge3}$ \eqref{eq:nine-exact}; $[o']+\frac{N^2}{14400}[\mathscr Q^{\rm s}_{55}]=\frac1{192}[\mathcal T_{224}]-\frac1{48}[\mathcal T_{233}]\ne0$ ($N=4,5,9,12,15$), \eqref{eq:nine-filtration}; $N=6,7,8$: \eqref{eq:nine-anyP}.
+\step{4}{Orthogonal, symplectic, exceptional} \eqref{eq:nine-arity5}, \eqref{eq:nine-exact}, \eqref{eq:nine-anyP}. \qedhere
+\end{proof}
+\origin{D8 Chern--Simons term $J_1^{\rm D8}$ (tree bracket) against the two-loop obstruction $\mathsf o_2$ (colour factor $\mathfrak f_\Theta$).}
+\replay{\texttt{d8\_q2\_small.log}, \texttt{d8\_q3\_decomp.log}, \texttt{d8\_q2\_sosp.log}, record \texttt{D8.md} \S3 in \Repo{subject/physics/d8}.}
+
+\begin{corollary}[Romans level of the D8 stack; \status{D}]\label{cor:nine-level}
+Theorem~\ref{thm:nine-consistency}, Corollary~\ref{cor:nine-D8}; $\mathcal F_2$ channel: the $[\mathcal T_{44}]$ coefficient of \eqref{eq:nine-qme} at $\mathscr P=\mathscr P_5$, formal $SU(N)$:
+\begin{equation}\label{eq:nine-level}
+\rbox{SU(3):\ |k_9|=1920\cdot\frac3{1280}=\frac92\notin\Z;\qquad \text{formal }SU(N),\ \mathcal F_2:\ |a_5|=\frac N{3840\pi^4},\ \ |k_9|=\frac N2}
+\end{equation}
+Mean-flux assumption $k_9=\frac12(n_{\rm L}+n_{\rm R})$, $n_{\rm R}-n_{\rm L}=N$: $SU(3)$: $(n_{\rm L},n_{\rm R})=(3,6)$ or $(-6,-3)$; $\mathcal F_2$: $(0,N)$ or $(-N,0)$.
+\end{corollary}
+\begin{proof}
+$|k_9|=1920\pi^4|a_5|$ \eqref{eq:nine-cor-D8}; \eqref{eq:nine-class}, \eqref{eq:nine-brackets}: $-\frac{25}{2N}a_5^2=-\frac N{1152\cdot1024\pi^8}$, $a_5^2=\frac{N^2}{14400\cdot1024\pi^8}$, $\sqrt{14400\cdot1024}=3840$; $\frac{n_{\rm L}+n_{\rm R}}2=n_{\rm L}+\frac N2$. \qedhere
+\end{proof}
+\origin{D8 Chern--Simons term (level $k_9$) against the double-trace part $\mathcal F_2$ of $\mathsf o_2$.}
+\replay{\Repo{subject/physics/d8/d8_q4_norm.log}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\draw[black!40,line width=2pt] (-0.4,0)--(4.4,0); \node[lab] at (4.75,0) {D8};
+\node[fx] (a) at (0.8,0) {}; \node[fx] (b) at (3.2,0) {};
+\draw[ed,decorate,decoration={snake,amplitude=1.2pt,segment length=5pt}] (a) .. controls (1.4,1.3) and (2.6,1.3) .. (b);
+\node[lab] at (2,1.25) {$(\partial\otimes1)\delta_{\rm Diag}$};
+\node[lab,below] at (a.south) {$\mathrm{PV}^k$: arity $k+1$}; \node[lab,below] at (b.south) {$\mathrm{PV}^{3-k}$: arity $4-k$};
+\end{scope}
+\begin{scope}[xshift=7.2cm]
+\draw[black!40,line width=2pt] (-0.4,0)--(5.4,0); \node[lab] at (5.75,0) {D8};
+\node[fx] (a) at (0.4,0) {}; \node[fx] (b) at (2.5,0) {}; \node[fx] (c) at (4.6,0) {};
+\node[rt] (v) at (2.5,1.5) {}; \node[lab,above] at (v.north) {$\int\alpha_0^3$};
+\foreach \p in {a,b,c} \draw[ed,decorate,decoration={snake,amplitude=1.2pt,segment length=5pt}] (\p)--(v);
+\node[lab,below] at (a.south) {$\mathrm{PV}^1$}; \node[lab,below] at (b.south) {$\mathrm{PV}^1\,|\,\mathrm{PV}^2$}; \node[lab,below] at (c.south) {$\mathrm{PV}^3\,|\,\mathrm{PV}^2$};
+\node at (2.5,-0.85) {\small $\mathcal T_{224}\,|\,\mathcal T_{233}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Closed-string exchange between D8 vertices: one propagator (left, double trace of arity $5$); three D8 vertices on one closed cubic vertex (right, triple traces).}\label{fig:nine-exchange}
+\end{figure}
+
+\begin{proposition}[Closed exchange; \status{D}]\label{prop:nine-exchange}
+Twisted type IIA \cite{CostelloLi,CostelloLi2016} on $\R^2\times\C^4$, D8 $=\R\times\C^4$; linear D8 couplings $\gamma\in\mathrm{PV}^k$; Figure~\ref{fig:nine-exchange}:
+\begin{equation}\label{eq:nine-exchange}
+\begin{gathered}
+\gamma\in\mathrm{PV}^k\ \leftrightarrow\ \Tr\big(\mathbf A(\partial\mathbf A)^k\big),\ \text{arity }k+1;\qquad (\partial\otimes1)\delta_{\rm Diag}:\ \mathrm{PV}^k\times\mathrm{PV}^{3-k}\ \text{on }\C^4;\\
+\rbox{\begin{gathered}\text{one exchange}:\ \text{arity }(k+1)+(4-k)=5,\ \text{types }(1|4),(2|3);\\ \mathcal T_{224},\ \mathcal T_{233}:\ (\mathrm{PV}^1,\mathrm{PV}^1,\mathrm{PV}^3),\ (\mathrm{PV}^1,\mathrm{PV}^2,\mathrm{PV}^2)\ \text{on }{\textstyle\int}\alpha_0^3\end{gathered}}
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Bulk ends $3-k$: $(2,2,0)$, $(2,1,1)$, total polyvector degree $4$, the top degree on $\C^4$; D8 legs $(2|2|4)$, $(2|3|3)$. One exchange: arity $5\ne8$; \eqref{eq:nine-filtration}: the residual of Theorem~\ref{thm:nine-consistency} lies in $\mathcal F_3\setminus\mathcal F_2$. \qedhere
+\end{proof}
+\origin{closed-string propagator $(\partial\otimes1)\delta_{\rm Diag}$ and cubic vertex $\int\alpha_0^3$ of twisted type IIA; triple-trace part of $\mathsf o_2$.}
+\replay{record \Repo{subject/physics/d8/D8.md} \S4.}

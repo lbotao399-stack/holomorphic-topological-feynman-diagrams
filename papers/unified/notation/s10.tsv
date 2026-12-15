@@ -1,0 +1,37 @@
+# NEWBIB \bibitem{Fernandez} V. E. Fernández, \emph{One-loop corrections to the celestial chiral algebra from Koszul duality}, arXiv:2302.14292.
+# NEWBIB \bibitem{FernandezPaquette} V. E. Fernández, N. M. Paquette, \emph{Associativity is enough: an all-orders 2d chiral algebra for 4d form factors}, arXiv:2412.17168.
+# regex	symbol	label	meaning
+\\Gamma_\{\\rm sk\}	$\Gamma_{\rm sk}=(V_{\rm sk},I_{\rm sk})$	lem:ev-skeleton	skeleton of an admissible graph
+(?<![\^A-Za-z\\ ])a_e(?![A-Za-z])	$a_e$	lem:ev-skeleton	chain length of skeleton edge $e$
+\\operatorname\{sl\}(?!_)	$\operatorname{sl}(V')$	lem:ev-skeleton	slack of a vertex set
+\\operatorname\{sl\}_\{\\rm sk\}	$\operatorname{sl}_{\rm sk}$	lem:ev-skeleton	skeleton slack
+\\operatorname\{cs\}	$\operatorname{cs}(a)$	lem:ev-skeleton	chain slack
+I_\{\\rm sk\}\[	$I_{\rm sk}[V'_{\rm sk}]$	lem:ev-skeleton	skeleton edges inside $V'_{\rm sk}$
+\\mathscr L\(\\Gamma\)	$\mathscr L(\Gamma)$	def:ev-id	leaf labellings of individualization--refinement
+\\operatorname\{cert\}	$\operatorname{cert}(\Gamma)$	def:ev-id	canonical certificate
+\\Gamma_\{\\rm can\}	$\Gamma_{\rm can}$	def:ev-id	canonical graph
+\\mathrm\{ID\}	$\mathrm{ID}(\Gamma)$	def:ev-id	graph ID \texttt{D}$D$\texttt{n}$n$\texttt{-}$k$
+\\mathrm r\(\\Gamma\)	$\mathrm r(\Gamma)$	def:ev-id	graph record
+\\Gamma_\{\\rm src\}	$\Gamma_{\rm src}$	def:ev-record	graph in source labelling
+\\pi_V(?![A-Za-z])	$\pi_V$	def:ev-record	vertex map onto $\Gamma_{\rm can}$
+\\pi_I(?![A-Za-z])	$\pi_I$	def:ev-record	edge order map
+k_\{\\rm rev\}	$k_{\rm rev}$	def:ev-record	number of reversed edges
+\\varsigma_\{\\rm htk\}	$\varsigma_{\rm htk}$	def:ev-record	sign between stored value and kernel
+\\mathsf q_	$\mathsf q_{\mathsf x}$, $\mathsf q_{b,v}$, $\mathsf q_t$, $\mathsf q_\alpha$	def:ev-record	rational coefficients
+\\mathscr V(?![A-Za-z])	$\mathscr V$	def:ev-record	value labels
+\\varsigma_\{\\rm can\}	$\varsigma_{\rm can}$	def:ev-record|prop:ev-transport	sign to the canonical graph
+\\lambda\^\{\\rm cat\}	$\lambda^{\rm cat}$	calc:ev-values	catalogue sources
+\\lambda\^\{K_5\}	$\lambda^{K_5}$	calc:ev-values	sources of V0659
+\\mathrm\{wd\}	$\mathrm{wd}$	ax:ev-enclosure	enclosure width
+\\underline K|\\overline K	$\underline K,\overline K$	ax:ev-enclosure	rational enclosure bounds
+\\mathsf\{Ev\}	$\mathsf{Ev}$	def:ev-entry	evaluator entry point
+\\mathscr D_\{\\rm ev\}	$\mathscr D_{\rm ev}$	def:ev-entry	evaluator domain
+\\mathsf s_j	$\mathsf s_j$	def:ev-entry	series terms
+\\operatorname\{tail\}	$\operatorname{tail}_J$	def:ev-entry	certified tail bound
+X_\{d_	$X_{d_i}$	def:ev-entry	line coordinates of fixed vertices
+\\mathsf p_\\star|q_\\star	$\mathsf p_\star$, $q_\star$	calc:ev-fast	numerator and pole of the fast evaluator
+(?<![A-Za-z\\])k_U(?![A-Za-z])	$k_U$	calc:ev-fast	maximal power of $U$ dividing $\mathsf p_\star$
+\\alpha'_c	$\alpha'_c$	calc:ev-fast	chain exponent on $G$
+\\mathsf y(?![A-Za-z])	$\mathsf y$	calc:phy-disagree	index fugacity
+\\omega_\{\\rm bitri\}	$\omega_{\rm bitri}$	calc:phy-disagree	bitriangle form
+\\mathrm v(?![A-Za-z])	$\mathrm v$	calc:phy-disagree	circle variable of \cite{OhZhou}

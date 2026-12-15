@@ -1,0 +1,454 @@
+\section{Vanishing and locality}\label{sec:vanishing}
+\storyline{Which kernels vanish identically, also with fixed and boundary vertices, and which data of a subnetwork survive its elimination?}{\eqref{eq:square}, \eqref{eq:vanishing}, \eqref{eq:dipole}, \eqref{eq:fixedvanish}, \eqref{eq:unifvanish}, \eqref{eq:locality}}
+
+\begin{lemma}[Graded traces]\label{lem:traces}
+$\mathsf X=M^{-1}dM$ (matrix of one-forms), $\mathsf Y=\mathsf X^2$ (matrix of two-forms):
+\begin{equation}\label{eq:traces}
+\tr\mathsf X^{2j}=0\ \ (j\ge1),\qquad \tr\mathsf Y^j=0\ \ (j\ge1),\qquad \det\mathsf Y=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Moving the first one-form factor of $\tr\mathsf X^{2j}$ across $2j-1$ one-form factors:
+\begin{equation*}
+\tr\mathsf X^{2j}=(-1)^{2j-1}\tr\mathsf X^{2j}=-\tr\mathsf X^{2j}=0 .
+\end{equation*}
+Entries of $\mathsf Y$ commute (even forms); elementary symmetric functions $\sigma_k$ of $\mathsf Y$, Newton: $k\,\sigma_k=\sum_{i=1}^k(-1)^{i-1}\sigma_{k-i}\tr\mathsf Y^i$, $\sigma_0=1$, gives $\sigma_k=0$ $(k\ge1)$; $\det\mathsf Y=\sigma_n$. \qedhere
+\end{proof}
+
+\begin{theorem}[Square of the topological form]\label{thm:square}
+For every graph with $n\ge1$ loops:
+\begin{equation}\label{eq:square}
+\rbox{\rho_n\wedge\rho_n=0,\qquad \rho_n=0\ \ (n\ \text{odd})}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$\mathcal A^{\mathsf T}=-\mathcal A$ \eqref{eq:cycles}; $n$ odd: $\Pf(\mathcal A)=0$. $n$ even: $\Pf(\mathcal A)^2=\det\mathcal A$ (Axiom~\ref{ax:forms}), $U=\det M$:
+\begin{equation*}
+\rho_n\wedge\rho_n=U^{-1}\det\big(-\tfrac12\,dM\,M^{-1}dM\big)=\big(-\tfrac12\big)^nU^{-1}\det M\,\det\mathsf Y\overset{\eqref{eq:traces}}=0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero=\rho_n^{\,T}$.}
+\replay{exact Pfaffians, $n\le6$, ten graph families: \Repo{subject/verification/v3_vanishing.py}.}
+
+\begin{corollary}[Vanishing of local kernels]\label{cor:vanishing}
+$\Gamma\in\mathcal G_{H,T}(n)$, $n\ge1$, all $\lambda$, $\kappa$, $m$:
+\begin{equation}\label{eq:vanishing}
+\rbox{T\ge2:\ \ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=0;\qquad T=1,\ n\ \text{odd}:\ \ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=0}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\eqref{eq:uv}, \eqref{eq:Omega}: $\Omega_\Gamma\ni\Tzero=\rho_n^{\,T}$; \eqref{eq:square}.
+\end{proof}
+\origin{Pfaffian factor $\Tzero$. Proof record: \Repo{explore/circuit-general/period-theorem-audit/README.md}; literature: \cite{BaldufGaiotto} (Theorem 2), \cite{WangWilliams} (Propositions 3.23, 3.26).}
+
+\begin{calculation}[The first topological graph]\label{calc:K4e02}
+$(H,T)=(0,2)$, $\Gamma=K_4-e$, $n=2$; Lemma~\ref{lem:traces} written out:
+\begin{equation}\label{eq:K4e02}
+\begin{gathered}
+\tr\mathsf Y=\sum_{a,b}\mathsf X_{ab}\wedge\mathsf X_{ba}=-\sum_{a,b}\mathsf X_{ba}\wedge\mathsf X_{ab}=-\tr\mathsf Y=0,\qquad
+\det\mathsf Y=\tfrac12\big((\tr\mathsf Y)^2-\tr\mathsf Y^2\big)=0,\\
+\rbox{\Omega_{K_4-e}=\rho_2\wedge\rho_2=0}
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{Pfaffian factor $\Tzero=\rho_2^{\,2}$.}
+
+\begin{lemma}[Pfaffian against one column]\label{lem:column}
+$M$ a smooth family of positive definite symmetric $n\times n$ matrices, $n$ even, $\mathcal A=-\tfrac12\,dM\,M^{-1}\wedge dM$, $\mathbf w=M^{-1}\mathbf e_c$:
+\begin{equation}\label{eq:column}
+\rbox{\Pf(\mathcal A)\wedge\textstyle\bigwedge_{r\ne c}(dM\,\mathbf w)_r=0}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{Wick} $\xi\sim N(0,M^{-1})$, $\mathbb E[(dM\xi)_r\wedge(dM\xi)_s]=(dM\,M^{-1}\wedge dM)_{rs}$:
+\begin{equation*}
+\Pf(\mathcal A)=\big(-\tfrac12\big)^{n/2}\,\mathbb E\Big[\textstyle\bigwedge_r(dM\xi)_r\Big].
+\end{equation*}
+\step{2}{Regression} $s=\xi_c/\mathbf w_c$, $\xi^\perp=\xi-s\,\mathbf w$, $\mathbb E[\xi s]=\mathbf w/\mathbf w_c$, $\mathbb E[s^2]=1/\mathbf w_c$: $\xi^\perp_c=0$, $\mathbb E[\xi^\perp s]=\mathbf w/\mathbf w_c-\mathbf w/\mathbf w_c=0$; $\xi^\perp=(\xi',0)$.
+\step{3}{Blocks} $c=n$ (a simultaneous permutation of rows and columns multiplies \eqref{eq:column} by $\pm1$); $M=\begin{pmatrix}M'&\mathbf m\\\mathbf m^{\mathsf T}&\mathsf k\end{pmatrix}$, $\mathbf v=M'^{-1}\mathbf m$, $M\mathbf w=\mathbf e_c$:
+\begin{equation*}
+\begin{gathered}
+\mathbf w=\mathbf w_c\begin{pmatrix}-\mathbf v\\1\end{pmatrix},\qquad (dM\,\mathbf w)_r=\mathbf w_c\big(d\mathbf m-dM'\mathbf v\big)_r=\mathbf w_c\big(M'd\mathbf v\big)_r\ \ (r\ne c),\\
+\textstyle\bigwedge_{r\ne c}(dM\,\mathbf w)_r=\pm \mathbf w_c^{\,n-1}\det M'\bigwedge_kd\mathbf v_k .
+\end{gathered}
+\end{equation*}
+\step{4}{Expansion} $s\,(dM\mathbf w)_r\in\operatorname{span}(d\mathbf v_k)$ $(r\ne c)$; $\mathbb E[s\,f(\xi^\perp)]=\mathbb E[s]\,\mathbb E[f(\xi^\perp)]=0$:
+\begin{gather*}
+\mathbb E\Big[\textstyle\bigwedge_r(dM\xi)_r\Big]\wedge\bigwedge_kd\mathbf v_k=\mathbb E\Big[\bigwedge_r(dM\xi^\perp)_r\Big]\wedge\bigwedge_kd\mathbf v_k,\\
+(dM\xi^\perp)_c=d\mathbf m^{\mathsf T}\xi'=\mathbf v^{\mathsf T}dM'\xi'+d\mathbf v^{\mathsf T}M'\xi',\\
+\textstyle\bigwedge_r(dM\xi^\perp)_r\wedge\bigwedge_kd\mathbf v_k=\pm\bigwedge_{r\ne c}(dM'\xi')_r\wedge\sum_{r'\ne c}\mathbf v_{r'}(dM'\xi')_{r'}\wedge\bigwedge_kd\mathbf v_k=0 .\qedhere
+\end{gather*}
+\end{proof}
+\replay{exact, $n=2,4,6$, $30$ columns: \Repo{subject/foundations/checks/pfaffian_column.py}.}
+
+\begin{theorem}[Edge dipole]\label{thm:dipole}
+$T=1$, $\kappa=0$, $H\ge1$, $n$ even; $e_0=(a\to b)\in I$ not a bridge; $\lambda^1_a=-\lambda^1_b$, $\lambda^1_v=0$ $(v\ne a,b)$; $\lambda^i$ $(i\ge2)$ arbitrary:
+\begin{equation}\label{eq:dipole}
+\rbox{\Omega_\Gamma=0\quad\text{on }\R^I_{>0}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Tree $\not\ni e_0$: $C_{c_0e_0}=1$, $C_{re_0}=0$ $(r\ne c_0)$; \eqref{eq:network}: $y^1=\lambda^1_a\,j$, $B^{\mathsf T}j=\mathbf e_a-\mathbf e_b$, $Ct\,j=0$:
+\begin{gather*}
+j=\mathbf e_{e_0}+C^{\mathsf T}\ell,\qquad Ct\mathbf e_{e_0}+M\ell=0\ \Rightarrow\ \ell=-t_0M^{-1}\mathbf e_{c_0},\\
+\psi^1_r=\lambda^1_a\big(\delta_{rc_0}dt_0+(dM\ell)_r\big)=\lambda^1_a\big(\delta_{rc_0}dt_0-t_0\,(dM\,M^{-1}\mathbf e_{c_0})_r\big),\\
+\Omega_\Gamma=U^{-H-\frac12}\Pf(\mathcal A)\wedge\textstyle\prod_{i,r}\psi^i_r=\pm U^{-H-\frac12}\big(-\lambda^1_at_0\big)^{n-1}\,\Pf(\mathcal A)\wedge\bigwedge_{r\ne c_0}(dM\,M^{-1}\mathbf e_{c_0})_r\wedge\cdots\overset{\eqref{eq:column}}=0 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero$ against the current factor $\Jl$ of a dipole source (Figure~\ref{fig:dipole}).}
+\replay{$1121/1121$ placements, $H\le3$, $n\le6$: \Repo{subject/foundations/checks/edge_dipole.py}, \Repo{subject/verification/v3_vanishing.py}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\node[vx] (a) at (0,0) {}; \node[vx] (b) at (2,0) {};
+\node[vx] (c) at (1,1.3) {}; \node[vx] (d) at (1,-1.3) {}; \node[rt] (r) at (3.4,0) {};
+\draw[oe,very thick,red!70!black] (a)--node[lab,above=1.5pt,pos=.3]{$e_0$}(b);
+\draw[ed] (a)--(c)--(b); \draw[ed] (a)--(d)--(b); \draw[ed] (c)--(r); \draw[ed] (d)--(r); \draw[ed] (c) to[bend left=20] (r);
+\node[font=\small,left] at (a.west) {$+\lambda^1$};
+\node[font=\small,right] at (b.east) {$-\lambda^1$};
+\node[font=\small,align=left,anchor=west] at (4.0,0) {$y^1=\lambda^1_a(\mathbf e_{e_0}-t_0C^{\mathsf T}M^{-1}\mathbf e_{c_0})$:\\ $n-1$ rows of $\psi^1$ lie on one column of $dM\,M^{-1}$};
+\end{tikzpicture}
+\caption{Edge dipole of Theorem~\ref{thm:dipole}: the first holomorphic source sits on the two ends of a non-bridge edge.}
+\label{fig:dipole}
+\end{figure}
+
+\begin{corollary}[Vanishing with fixed vertices]\label{cor:fixedvanish}
+Data of Theorem~\ref{thm:fixed}; $\mathcal D_0$: real directions $a$ with $X^a_f=0$, $\mathsf j_a=0$; holomorphic data and $t\in\R^I_{>0}$ arbitrary:
+\begin{equation}\label{eq:fixedvanish}
+\rbox{\exists\,a\in\mathcal D_0:\ n_a\ \text{odd},\quad\text{or}\quad \exists\,a\ne a'\in\mathcal D_0:\ V^a_f=V^{a'}_f,\ n_a\ge1\quad\Longrightarrow\quad \text{\eqref{eq:fixed}}=0}
+\end{equation}
+\end{corollary}
+\begin{proof}
+$a\in\mathcal D_0$: $\mathsf j_a=0$, $X^a_f=0$, $dX^a_f=0$; \eqref{eq:fixedprop}, \eqref{eq:isserlis}, $\mathcal A^{a\mathsf T}=-\mathcal A^a$:
+\begin{equation*}
+\bar J^a=0,\qquad \Psi^a_r=0,\qquad \mathsf G_a=\Pf(\mathcal A^a),\qquad n_a\ \text{odd}:\ \mathsf G_a=0 .
+\end{equation*}
+$V^a_f=V^{a'}_f$: $B^a_b=B^{a'}_b$, $C^{a'}=\mathsf gC^a$, $\mathsf g\in GL_{n_a}(\Z)$, $\mathcal A^{a'}=\mathsf g\mathcal A^a\mathsf g^{\mathsf T}$; Lemma~\ref{lem:traces} with $\mathsf X=M_a^{-1}dM_a$:
+\begin{equation*}
+\mathsf G_a\wedge\mathsf G_{a'}=\det\mathsf g\,\Pf(\mathcal A^a)^2=\det\mathsf g\,\det\big(-\tfrac12M_a\mathsf Y\big)=\det\mathsf g\,\big(-\tfrac12\big)^{n_a}U_a\det\mathsf Y\overset{n_a\ge1}{=}0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Ttop$ of the fixed-vertex directions, $\Pf(\mathcal A^a)$; $n_a=0$: $\Pf(\mathcal A^a)^2=1$; $(H,T)=(1,2)$, real directions $a=0,1$ with $V^0_f=V^1_f$, $X^0_f=X^1_f=0$, $\kappa=0$: \eqref{eq:fixed}$\,=0$ for every graph with $n_0\ge1$.}
+\replay{direct fiber integration, $300/300$ and $701/701$, nonzero controls at $\kappa^a\ne\kappa^{a'}$: \Repo{subject/foundations/checks/fixed_vanishing.py}.}
+
+\begin{definition}[Classes]\label{def:classes}
+Data of Definition~\ref{def:mixed}, $X_f=0$, $dX_f=0$; $\kappa^a=(\kappa^\mu_v)_v$ $(a=\mu-1)$; $F\subset V$; $\mathbf n\in\C^{V\setminus F}$ extended by $\mathbf n_{r_F}=-\sum_v\mathbf n_v$; $S\subset I$ with components $S_j$ in $\Gamma^F$:
+\begin{equation}\label{eq:classes}
+\begin{gathered}
+\mathcal C_F=\{a\notin\mathcal D_{\rm bd}:\ V^a_f=F\},\quad D_F=|\mathcal C_F|=H_F+T_F,\quad \Gamma^F=\Gamma/(F\to r_F),\quad B_F=B[:,V\setminus F],\\
+n_F=N-|V\setminus F|,\qquad h_F(S)=|S|-\rank B_F[S,:],\\
+\operatorname{Int}_F(S)=\Big\{\mathbf n:\ \operatorname{supp}\mathbf n\subset\textstyle\bigcup_jV(S_j),\ \sum_{v\in V(S_j)}\mathbf n_v=0\ \forall j\Big\},\\
+k_F(S)=\dim\big(\operatorname{span}\{\mathsf j_a\}_{a\in\mathcal C_F,\,w_a=1}\cap\operatorname{Int}_F(S)\big)+\big|\{a\in\mathcal C_F:\ w_a=\tfrac12,\ \mathsf j_a\in\operatorname{Int}_F(S)\}\big|,\\
+\mathfrak d(k,s)=\tbinom k2-\tbinom{(k-s)_+}2 .
+\end{gathered}
+\end{equation}
+$\mathcal C_F$: class of $F$; $H_F$, $T_F$: its holomorphic and real directions; $\Gamma^F$: $F$ identified to one vertex $r_F$; $\operatorname{Int}_F(S)$: $S$-internal source vectors.
+\end{definition}
+
+\begin{theorem}[Unified vanishing]\label{thm:unifvanish}
+Data of Definition~\ref{def:classes}; all $\lambda$, $\tilde\lambda$, $\kappa$, words $m$, $t\in\R^I_{>0}$; some direction $a$, edge $e$, vertex $v$, set $F$:
+\begin{equation*}
+\begin{array}{ll}
+\text{(Z0)}&e\subset V^a_f,\ \ \text{or}\ \ a\in\mathcal D_{\rm bd},\ |e\cap V^a_f|=1,\ \eta^a_e=(-1)^{[e(0)\in V^a_b]},\\
+&\text{or}\ \ a\in\mathcal D_{\rm bd},\ v\in V^a_b,\ \chi^a_v=1,\ \kappa^a_v=0;\\
+\text{(Z1)}&w_a=\tfrac12\ (a\in\mathcal D_{\rm bd}\ \text{included}),\ \ \kappa^a=0,\ \ n_a\in2\Z+1;\\
+\text{(Z2)}&a\ne a'\in\mathcal C_F,\ \ w_a=w_{a'}=\tfrac12,\ \ \kappa^a=\kappa^{a'}=0,\ \ n_F\ge1;\\
+\text{(Z3)}&\varnothing\ne S\subset I:\ \ \sum_ah^o_a(S)+\sum_F\mathfrak d\big(k_F(S),\,n_F-h_F(S)\big)\ge|S|\ \ \forall o\in\mathcal S_{\rm adm};\\
+\text{(Z4)}&n_F\ge1,\ \ \rank\{\mathsf j_a\}_{a\in\mathcal C_F,\,w_a=1}<H_F;\\
+\text{(Z5)}&T_F=1,\ \ \kappa^{a_0}=0\ (a_0\in\mathcal C_F,\ w_{a_0}=\tfrac12),\ \ n_F\in2\Z,\ \ \mathsf j_a=B_F^{\mathsf T}j\ \text{for one }a\in\mathcal C_F\ \text{with}\ w_a=1,\\
+&\operatorname{supp}j\ \text{in a series class of }\Gamma^F\ \text{(Theorem~\ref{thm:phy-A8ser})}:
+\end{array}
+\end{equation*}
+\begin{equation}\label{eq:unifvanish}
+\rbox{\text{(Z0)}\vee\dots\vee\text{(Z5)}\ \Longrightarrow\ \Omega^{\rm mix}\equiv0\ \text{on }\R^I_{>0};\qquad
+\text{(MA)},\ \big(\text{(Z0)}\vee\dots\vee\text{(Z5)}\big)\big|_{\kappa=\tilde\lambda=0}\ \Longrightarrow\ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_{\rm mix}=0}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Direction factors} $\mathfrak f^o_a=(U^o_a)^{-w_a}e^{\Phi^o_a}\mathsf G^o_a$, $\Phi^o_a$: the summand of direction $a$ in $\Phi^o$; $a\notin\mathcal D_{\rm bd}$: $o^a\equiv1$, $\mathfrak f_a$ independent of $o$; word factors are functions:
+\begin{equation*}
+\Omega^{\rm mix}=2^{-\sum_{a\in\mathcal D_{\rm bd}}|V^a_b|}\sum_{o\in\mathcal S_{\rm adm}}\eta(o)\,\varsigma^o_{\rm fix}\prod_{e,\,a\ \rm hol}(\bar J^a_e)^{m_{e,a}}\bigwedge_{a\in\mathcal D_{\rm bd}}\mathfrak f^o_a\wedge\bigwedge_F\bigwedge_{a\in\mathcal C_F}\mathfrak f_a .
+\end{equation*}
+\step{2}{(Z0)} $X_f=0$, $dX_f=0$; $v\in e\cap V^a_b$; \eqref{eq:fixedprop}, \eqref{eq:bdryprop}; each case gives $\mathcal X_{\rm mix}\equiv0$, then \eqref{eq:unified}:
+\begin{gather*}
+e\subset V^a_f:\ \ dX^a_e-\tfrac{X^a_e}{t_e}dt_e=0,\ \ \mathcal H_t(0)=0;\qquad \chi^a_v=1,\ \kappa^a_v=0:\ \ \gamma^a_v=\tfrac12(1-\chi^a_v)=0;\\
+|e\cap V^a_f|=1:\ \ p^a_e=\mathcal H_{t_e}\big((B^+u^a)_e\big)+\eta^a_e\,\mathcal H_{t_e}\big((B^-u^a)_e\big)=\big(\eta^a_e-(-1)^{[e(0)\in V^a_b]}\big)\mathcal H_{t_e}(u^a_v)=0 .
+\end{gather*}
+\step{3}{(Z1)} $\kappa^a=0$, $X_f=0$, per $o$: $\bar J^a=0$, $\Psi^a_r=0$, $\mathsf G^o_a=\Pf(\mathcal A^a)$, $\mathcal A^{a\mathsf T}=-\mathcal A^a$ of odd size $n_a$: $\mathsf G^o_a=0$ for every $o$.
+\step{4}{Class factor} $a\in\mathcal C_F$: $B^a_b=B_F$, the grounded incidence matrix of $\Gamma^F$ at $r_F$; bulk line of Theorem~\ref{thm:fixed} on $\Gamma^F$, $\Omega^{\kappa}_{\Gamma^F}|_{(H_F,T_F)}$: \eqref{eq:Omega} of $\Gamma^F$ at $(H_F,T_F)$:
+\begin{equation*}
+\bigwedge_{a\in\mathcal C_F}\mathfrak f_a=\pm\,e^{\sum_{\rm hol}\tilde{\mathsf j}_a^{\mathsf T}(\Lambda^a_{bb})^{-1}\mathsf j_a}\;\Omega^{\kappa}_{\Gamma^F}\big|_{(H_F,T_F)},\qquad \deg=D_Fn_F .
+\end{equation*}
+\step{5}{(Z2), (Z4)} (Z2): Corollary~\ref{cor:fixedvanish}, $n_a=n_F\ge1$. (Z4): $\mathsf g\in GL_{H_F}(\C)$ on the holomorphic $a\in\mathcal C_F$, $\mathsf j'_a=\sum_{a'}\mathsf g_{aa'}\mathsf j_{a'}$, $\mathsf j'_{a_1}=0$:
+\begin{equation*}
+\bigwedge_{a\ \rm hol}\bigwedge_r\Psi^a_r(\mathsf j'_a)=(\det\mathsf g)^{n_F}\bigwedge_{a\ \rm hol}\bigwedge_r\Psi^a_r(\mathsf j_a),\qquad \Psi^a_r(0)=0 .
+\end{equation*}
+\step{6}{(Z3): rows in $S$} Change of basis of Step 5: $\mathsf j'_{a_1},\dots,\mathsf j'_{a_{k'}}\in\operatorname{Int}_F(S)$; Lemma~\ref{lem:phy-V}, Steps 1--3, and Theorem~\ref{thm:phy-A8int}, Steps 1--3, on $\Gamma^F$; rows $Z^a_r$ of direction $a$:
+\begin{equation*}
+\mathcal Y_F:=\mathbb E_\xi\Big[\bigwedge_{a\in\mathcal C_F}\bigwedge_{r=1}^{n_F}Z^a_r\Big],\qquad Z^a_r=[Z^a_r]_S+[Z^a_r]_R,\qquad r\le h:\ [Z^a_r]_R=0,\qquad h=h_F(S),\ \ s=n_F-h .
+\end{equation*}
+\step{7}{(Z3): rows off $S$} $k=k_F(S)$ internal families, vectors $\mathbf z^j\in\C^s$ (Theorem~\ref{thm:phy-A8int}, Steps 3--4); $p=\dim\operatorname{span}\{\mathbf z^j\}\le\min(k,s)$; $p\mapsto ps-\binom p2$ increasing on $p\le s$:
+\begin{gather*}
+[Z^j_r]_R=\big([dM']_R\,\mathbf z^j\big)_r,\qquad \sum_r\mathbf z^i_r\big([dM']_R\mathbf z^j\big)_r=\sum_r\mathbf z^j_r\big([dM']_R\mathbf z^i\big)_r\quad(i<j),\\
+\dim\operatorname{span}\big\{([dM']_R\mathbf z^j)_r\big\}\le ps-\tbinom p2\le ks-\mathfrak d(k,s),\\
+\deg_S\mathcal Y_F\ge D_Fn_F-\big((D_F-k)s+ks-\mathfrak d(k,s)\big)=D_Fh+\mathfrak d(k,s) .
+\end{gather*}
+\step{8}{(Z3): sum, basic} Steps 3, 5 of Theorem~\ref{thm:unified}; Lemma~\ref{lem:phy-V}, Step 3; $a\in\mathcal C_F$: $h^o_a=h_F$:
+\begin{gather*}
+a\in\mathcal D_{\rm bd}:\ \deg_S\mathsf G^o_a\ge h^o_a(S);\qquad \deg_S\big(\text{term }o\text{ of Step 1}\big)\ge\sum_{a\in\mathcal D_{\rm bd}}h^o_a(S)+\sum_F\big(D_Fh_F(S)+\mathfrak d\big)\ge|S|,\\
+\Omega^{\rm mix}=\Big(\bigwedge_{e\in S}dt_e\Big)\wedge\omega_S,\qquad \iota_E\Omega^{\rm mix}=0\ \Rightarrow\ \omega_S=0 .
+\end{gather*}
+\step{9}{(Z5), kernel} (Z5): Theorem~\ref{thm:phy-A8ser} on $\Gamma^F$ through Step 4. Kernel: \eqref{eq:unified}, $\mathcal K^{\rm mix}=\int\Omega^{\rm mix}|_{\kappa=\tilde\lambda=0}=0$. \qedhere
+\end{proof}
+\origin{Pfaffian factor $\Ttop$: (Z1), (Z2) through $\Pf(\mathcal A^a)$; Pfaffian factor against the current factor $\Jl$ of a class: (Z3)--(Z5); boundary images $\eta(o)$, $\gamma^a_v$: (Z0); $\mathfrak d(2,s)=1$ $(s\ge1)$: Theorem~\ref{thm:phy-A8int}; $\mathfrak d(k,0)=0$: Lemma~\ref{lem:phy-V} at every $\kappa$.}
+\replay{atlas: $662/662$ declared entries $=0$ ((Z1) $491$, (Z3) $167$, (Z4) $4$); random graphs with $\kappa$, words, fixed vertices, $\mathcal D_{\rm bd}$: $240/240$ declared forms $=0$, controls $\ne0$ $114/123$: \Repo{subject/foundations/unified/check_vanishing.py}.}
+
+\begin{proposition}[Boundary directions outside the classes; \status{C}]\label{prop:bdryclass}
+$\Gamma$: $0\text{--}1\text{--}2\text{--}0$, $0\text{--}3\text{--}2$, $1\text{--}4$ (Figure~\ref{fig:vanishing-bdryclass}); $V^a_f=\{4\}$, $X_f=0$, $\kappa=0$, $t_e=e+1$, $D=2$, $\mathcal D_{\rm bd}=\{0\}$, $\eta^0\equiv-1$; edges $e_0,\dots,e_5$:
+\begin{equation}\label{eq:bdryclass}
+\rbox{\begin{gathered}
+(H,T)=(0,2):\quad [\Omega^{\rm mix}]_{dt_{0125}}=-\frac{12}{1505\sqrt{215\cdot63}}-\frac{24}{2513\sqrt{359\cdot63}}\ne0,\\
+(H,T)=(1,1),\ \lambda=B^{\mathsf T}\mathbf e_{e_3}:\quad [\Omega^{\rm mix}]_{dt_{0123}}=\frac{1112}{31605\cdot63\sqrt{215}}+\frac{88}{17591\cdot63\sqrt{359}}\ne0
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\mathcal D_{\rm bd}=\varnothing$: (Z2), (Z3), resp.\ (Z3), (Z5) hold, $\Omega^{\rm mix}=0$; $\mathcal D_{\rm bd}=\{0\}$: $\mathcal C_{\{4\}}$ loses direction $0$; $U^o_0\in\{63,215,351,359\}$, $U_1=63$; exact sum \eqref{eq:unified}, the terms with $U^o_0\in\{63,351\}$ cancel. \qedhere
+\end{proof}
+\origin{Pfaffian factor $\Ttop$ of the boundary direction: image terms $o$ with $U^o_0\in\{215,359\}$; $\eta^0\equiv1$: (Z0), $\Omega^{\rm mix}\equiv0$; $\sum_an_a=4<N-1$: statement at form level.}
+\replay{orientation $(0,1),(2,1),(2,0),(0,3),(3,2),(4,1)$, $\chi^0_v=-1$; half-line integration $=$ \eqref{eq:unified}, exact: \Repo{subject/foundations/unified/check_vanishing.log}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\node[vx,label=left:{\small$0$}] (v0) at (0,0) {}; \node[vx,label=above left:{\small$1$}] (v1) at (1.4,1.0) {};
+\node[vx,label=right:{\small$2$}] (v2) at (2.8,0) {}; \node[vx,label=below:{\small$3$}] (v3) at (1.4,-1.0) {};
+\node[fx,label=above:{\small$4$}] (v4) at (1.4,2.2) {};
+\draw[oe] (v0)--node[lab,above left]{$e_0$}(v1); \draw[oe] (v2)--node[lab,above right]{$e_1$}(v1); \draw[oe] (v2)--node[lab,above]{$e_2$}(v0);
+\draw[oe] (v0)--node[lab,below left]{$e_3$}(v3); \draw[oe] (v3)--node[lab,below right]{$e_4$}(v2); \draw[oe] (v4)--node[lab,right]{$e_5$}(v1);
+\node[lab,anchor=west,align=left] at (3.6,0.5) {$V^0_f=V^1_f=\{4\}$, $t_e=e+1$;\\ $\mathcal D_{\rm bd}=\varnothing$: $\Omega^{\rm mix}=0$;\ \ $\mathcal D_{\rm bd}=\{0\}$: \eqref{eq:bdryclass}};
+\end{tikzpicture}
+\caption{Graph of Proposition~\ref{prop:bdryclass}: oriented edges $e_0,\dots,e_5$ and the fixed vertex $4$ (square).}
+\label{fig:vanishing-bdryclass}
+\end{figure}
+
+\subsection{Locality: elimination of a subnetwork}\label{sec:locality}
+
+\begin{lemma}[Sourced Gaussian elimination]\label{lem:elimination}
+$V\setminus v_*=\circ\sqcup R'$; $\Lambda$, $\lambda$, $\kappa$ of \eqref{eq:network}, $t\in\R^I_{>0}$, potentials $\phi=\Lambda^{-1}\lambda$; $(t^{-1}B)_\circ$: the columns in $\circ$:
+\begin{equation}\label{eq:elimination}
+\begin{gathered}
+\mathsf h=-\Lambda_{\circ\circ}^{-1}\Lambda_{\circ R'},\qquad \Lambda'=\Lambda_{R'R'}-\Lambda_{R'\circ}\Lambda_{\circ\circ}^{-1}\Lambda_{\circ R'},\qquad
+\lambda'=\lambda_{R'}+\mathsf h^{\mathsf T}\lambda_\circ,\qquad \kappa'=\kappa_{R'}+\mathsf h^{\mathsf T}\kappa_\circ,\\
+\det\Lambda=\det\Lambda_{\circ\circ}\det\Lambda',\qquad
+\tr\big(\kappa^{\mathsf T}\Lambda^{-1}\kappa\big)=\tr\big(\kappa_\circ^{\mathsf T}\Lambda_{\circ\circ}^{-1}\kappa_\circ\big)+\tr\big(\kappa'^{\mathsf T}\Lambda'^{-1}\kappa'\big),\\
+\phi_{R'}=\Lambda'^{-1}\lambda',\qquad \phi_\circ=\mathsf h\phi_{R'}+\Lambda_{\circ\circ}^{-1}\lambda_\circ,\qquad
+y=\big((t^{-1}B)_{R'}+(t^{-1}B)_\circ\mathsf h\big)\Lambda'^{-1}\lambda'+(t^{-1}B)_\circ\Lambda_{\circ\circ}^{-1}\lambda_\circ .
+\end{gathered}
+\end{equation}
+$\mathsf h$: harmonic extension ($\mathsf h_a$ of \eqref{eq:fixedprop} with $V^a_b\to\circ$, $V^a_f\to R'$); $\Lambda'$: Schur complement; $\lambda'$, $\kappa'$: transferred sources.
+\end{lemma}
+\begin{proof}
+$\Lambda^{\mathsf T}=\Lambda$ and $\Lambda_{\circ\circ}$ positive definite:
+\begin{gather*}
+\Lambda=\begin{pmatrix}1&0\\-\mathsf h^{\mathsf T}&1\end{pmatrix}\begin{pmatrix}\Lambda_{\circ\circ}&0\\0&\Lambda'\end{pmatrix}\begin{pmatrix}1&-\mathsf h\\0&1\end{pmatrix},\qquad
+\Lambda^{-1}=\begin{pmatrix}1&\mathsf h\\0&1\end{pmatrix}\begin{pmatrix}\Lambda_{\circ\circ}^{-1}&0\\0&\Lambda'^{-1}\end{pmatrix}\begin{pmatrix}1&0\\\mathsf h^{\mathsf T}&1\end{pmatrix},\\
+\Lambda^{-1}\begin{pmatrix}\lambda_\circ\\\lambda_{R'}\end{pmatrix}=\begin{pmatrix}\Lambda_{\circ\circ}^{-1}\lambda_\circ+\mathsf h\Lambda'^{-1}\lambda'\\\Lambda'^{-1}\lambda'\end{pmatrix},\qquad
+\kappa^{\mathsf T}\Lambda^{-1}\kappa=\kappa_\circ^{\mathsf T}\Lambda_{\circ\circ}^{-1}\kappa_\circ+\kappa'^{\mathsf T}\Lambda'^{-1}\kappa',\qquad y=t^{-1}B\phi .\qedhere
+\end{gather*}
+\end{proof}
+\origin{current factor $\Jl$: the sources $\lambda_\circ$ move to $R'$ through $\mathsf h^{\mathsf T}$; Kirchhoff factor $\Uhol$: $U=(\prod_et_e)\det\Lambda_{\circ\circ}\det\Lambda'$ by \eqref{eq:kirchhoff}.}
+\replay{$261$ elimination orders, $1{,}905$ Gaussian entries: \Repo{explore/circuit-general/sourced-locality/verify.py}.}
+
+\begin{theorem}[Locality of the heat form]\label{thm:locality}
+All $(H,T)$, balanced $\lambda$, real $\kappa$, finite words $m$, $\circ\subset V\setminus v_*$, $0<\varepsilon<L<\infty$; normalized Gaussian averages:
+\begin{equation*}
+\mathbb E_{\Lambda,\kappa}[F]=\frac{\int F(u)\,e^{-u^{\mathsf T}\Lambda u+2\mathrm i\kappa^{\mathsf T}u}du}{\int e^{-u^{\mathsf T}\Lambda u+2\mathrm i\kappa^{\mathsf T}u}du},\qquad
+\langle\xi\rangle=0,\quad \langle\xi\xi^{\mathsf T}\rangle=\tfrac12\Lambda_{\circ\circ}^{-1},\qquad (C\,dt\,v)_r:=\sum_eC_{re}v_e\,dt_e ;
+\end{equation*}
+\begin{equation}\label{eq:locality}
+\rbox{\begin{aligned}
+&\mathsf G^\mu=\mathbb E_{\Lambda,\kappa^\mu}\Big[\bigwedge_{r=1}^n\big(C\,dt\,t^{-1}Bu\big)_r\Big]
+=\mathbb E_{\Lambda',\kappa'^\mu}\,\mathbb E_\xi\Big[\bigwedge_{r=1}^n\big(C\,dt\,t^{-1}Bu\big)_r\Big]_{u_\circ=\mathsf hu_{R'}+\mathrm i\Lambda_{\circ\circ}^{-1}\kappa^\mu_\circ+\xi},\\
+&\Wm\,\Omega^\kappa_\Gamma=\Wm\,\Big[\Big(\prod_et_e\Big)\det\Lambda_{\circ\circ}\det\Lambda'\Big]^{-H-\frac T2}
+e^{-\tr(\kappa_\circ^{\mathsf T}\Lambda_{\circ\circ}^{-1}\kappa_\circ)-\tr(\kappa'^{\mathsf T}\Lambda'^{-1}\kappa')}\,
+\mathsf G^1\wedge\dots\wedge\mathsf G^T\wedge\Jl
+\end{aligned}}
+\end{equation}
+$\Wm$, $\Jl$ from $y$ of \eqref{eq:elimination}; every coefficient on $\R^I_{>0}$, and $\mathcal K^{\varepsilon,L}_\Gamma$, follow from $(\Lambda',\lambda',\kappa')$ and $(\mathsf h,\Lambda_{\circ\circ},\lambda_\circ,\kappa_\circ)$.
+\end{theorem}
+\begin{proof}
+\step{1}{Vertex field} $u$: real vertex coordinates; Steps 2--3 of the proof of Theorem~\ref{thm:fixed} at $V^a_f=\{v_*\}$: mean $\mathrm i\Lambda^{-1}\kappa$, covariance $\frac12\Lambda^{-1}$; $dt_e\wedge dt_e=0$:
+\begin{gather*}
+\mathbb E[t^{-1}Bu]=\mathrm i\bar w,\qquad \operatorname{Cov}(t^{-1}Bu)=\tfrac12\big(t^{-1}-C^{\mathsf T}M^{-1}C\big),\\
+\operatorname{Cov}\big((C\,dt\,t^{-1}Bu)_r,(C\,dt\,t^{-1}Bu)_s\big)=-\tfrac12\big(dM\,M^{-1}\wedge dM\big)_{rs}=\mathcal A_{rs};
+\end{gather*}
+\eqref{eq:isserlis} with means $\mathrm i\bar\psi^\mu_r$ and covariance $\mathcal A$ is $\mathsf G^\mu$ of \eqref{eq:factors}: first equality.
+\step{2}{Fubini at fixed $t$} $\check u_\circ=u_\circ-\mathsf hu_{R'}$, unit triangular Jacobian; the factorization in the proof of Lemma~\ref{lem:elimination}:
+\begin{gather*}
+u^{\mathsf T}\Lambda u=\check u_\circ^{\mathsf T}\Lambda_{\circ\circ}\check u_\circ+u_{R'}^{\mathsf T}\Lambda'u_{R'},\qquad \kappa^{\mathsf T}u=\kappa_\circ^{\mathsf T}\check u_\circ+\kappa'^{\mathsf T}u_{R'},\\
+-\check u_\circ^{\mathsf T}\Lambda_{\circ\circ}\check u_\circ+2\mathrm i\kappa_\circ^{\mathsf T}\check u_\circ=-\big(\check u_\circ-\mathrm i\Lambda_{\circ\circ}^{-1}\kappa_\circ\big)^{\mathsf T}\Lambda_{\circ\circ}\big(\check u_\circ-\mathrm i\Lambda_{\circ\circ}^{-1}\kappa_\circ\big)-\kappa_\circ^{\mathsf T}\Lambda_{\circ\circ}^{-1}\kappa_\circ .
+\end{gather*}
+Moments of $e^{\mathbf j^{\mathsf T}u}$ (entire in $\mathbf j$) for every polynomial $F$; normalizations $\pi^{\frac{|V|-1}2}(\det\Lambda)^{-\frac12}e^{-\kappa^{\mathsf T}\Lambda^{-1}\kappa}$ split by \eqref{eq:elimination}:
+\begin{equation*}
+\mathbb E_{\Lambda,\kappa}\big[F(u_\circ,u_{R'})\big]=\mathbb E_{\Lambda',\kappa'}\,\mathbb E_\xi\big[F\big(\mathsf hu_{R'}+\mathrm i\Lambda_{\circ\circ}^{-1}\kappa_\circ+\xi,\ u_{R'}\big)\big].
+\end{equation*}
+\step{3}{Forms} Coefficient of $dt_{e_1}\wedge\dots\wedge dt_{e_n}$: $\det C_{[:,e_1\dots e_n]}\prod_j(t^{-1}Bu)_{e_j}$, a polynomial $F$; Step 2 gives the first line. Second line: \eqref{eq:factors}, \eqref{eq:Omega}, $U=(\prod_et_e)\det\Lambda$, $P_\kappa=\tr(\kappa^{\mathsf T}\Lambda^{-1}\kappa)$ and \eqref{eq:elimination}.
+\step{4}{Cutoff, composition} \eqref{eq:locality}: equal smooth forms on $[\varepsilon,L]^I$, integrated over $\partial_{\rm UV}[\varepsilon,L]$ \eqref{eq:boundary}; $\circ_1\sqcup\circ_2$: product of the two unit triangular changes. \qedhere
+\end{proof}
+\origin{$\Uhol$ via $\det\Lambda_{\circ\circ}\det\Lambda'$; $\Ttop$ via the reduced Gaussian, internal energy, contact field $\xi$; $\Wm$, $\Jl$ via $y$. Record: \Repo{explore/circuit-general/sourced-locality/README.md}.}
+\replay{$189$ form coefficients, $1{,}680$ Wick words; omitting $\xi$, energy, affine current or $\kappa'$ fails: \Repo{explore/circuit-general/sourced-locality/verify.log}.}
+
+\begin{lemma}[Transfer differentials]\label{lem:loc-derivative}
+$\mathbf b_e$: row $e$ of $B$; original sources $\lambda$ fixed; componentwise in $i\le H$:
+\begin{equation}\label{eq:loc-derivative}
+\frac{\partial\phi}{\partial t_f}=\Lambda^{-1}\mathbf b_f^{\mathsf T}\,\frac{y_f}{t_f},\qquad
+\frac{\partial y_e}{\partial t_f}=\Big(\frac{\mathbf b_e\Lambda^{-1}\mathbf b_f^{\mathsf T}}{t_e}-\delta_{ef}\Big)\frac{y_f}{t_f}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\Lambda=\sum_e\mathbf b_e^{\mathsf T}\mathbf b_e\,t_e^{-1}$, $y_e=\mathbf b_e\phi/t_e$:
+\begin{equation*}
+\partial_{t_f}\Lambda=-\frac{\mathbf b_f^{\mathsf T}\mathbf b_f}{t_f^2},\qquad \partial_{t_f}\phi=-\Lambda^{-1}(\partial_{t_f}\Lambda)\phi=\Lambda^{-1}\mathbf b_f^{\mathsf T}\frac{\mathbf b_f\phi}{t_f^2},\qquad
+\partial_{t_f}y_e=\frac{\mathbf b_e\,\partial_{t_f}\phi}{t_e}-\delta_{ef}\frac{\mathbf b_e\phi}{t_e^2}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{current factor $\Jl$: the differentials of every transferred source of \eqref{eq:elimination} are contained in \eqref{eq:loc-derivative}.}
+\replay{every response derivative against the spanning-tree flows: \Repo{code/tests/test_forest_kron.py}.}
+
+\begin{corollary}[Current area at $(H,T)=(2,0)$]\label{cor:loc-area}
+$\mathcal T$ a spanning tree, chords $c_1<\dots<c_n$; $C_{\mathcal T}$: row $r$ the cycle of $c_r$ in $\mathcal T$; $y^{\mathcal T}$: tree flow; $\beta_v$ functions of $t$, $f_0$ any edge:
+\begin{equation}\label{eq:loc-area}
+\begin{gathered}
+(C_{\mathcal T})_{rc_s}=\delta_{rs},\qquad B^{\mathsf T}y^{\mathcal T}=\lambda,\quad y^{\mathcal T}_{c_r}=0,\\ \langle a,b\rangle=a^1b^2-a^2b^1,\qquad d^2y_e=dy^1_e\wedge dy^2_e,\\
+\Omega_\Gamma[C_{\mathcal T}]=\Omega_\Gamma,\qquad y_e=y^{\mathcal T}_e+\sum_{r=1}^n(C_{\mathcal T})_{re}\,y_{c_r},\qquad
+\rbox{\Omega_\Gamma=(-1)^{\binom n2}\bigwedge_{r=1}^nd^2y_{c_r}},\\
+\Omega_\Gamma=\mathsf d\,\iota_E\textstyle\bigwedge_edt_e,\quad \mathsf d=\dfrac{(-1)^{f_0+\binom n2}}{t_{f_0}}\det\Big(\dfrac{\partial y^i_{c_r}}{\partial t_f}\Big)_{(r,i),\,f\ne f_0},\\
+d^2\Big(\sum_v\beta_v\lambda_v\Big)=\sum_{u<v}\langle\lambda_u,\lambda_v\rangle\,d\beta_u\wedge d\beta_v ,
+\end{gathered}
+\end{equation}
+\end{corollary}
+\begin{proof}
+$C_{\mathcal T}=\mathsf aC$, $\det\mathsf a=\pm1$; \eqref{eq:signs} at $D=2$: factor $(\det\mathsf a)^2=1$. $y-y^{\mathcal T}\in\ker B^{\mathsf T}$; at $e=c_s$, $y^{\mathcal T}_{c_s}=0$:
+\begin{equation*}
+y=y^{\mathcal T}+C_{\mathcal T}^{\mathsf T}\ell,\ \ell_s=y_{c_s};\quad \text{Lemma~\ref{lem:loop}},\ y^0=y^{\mathcal T},\ \rho_n^{\,0}=1:\ \
+\Omega_\Gamma=\epsilon(n,2)\textstyle\bigwedge_rd^2\ell_r,\ \epsilon(n,2)=(-1)^{\binom n2}.
+\end{equation*}
+$\iota_E\bigwedge_edt_e=\sum_f(-1)^ft_f\bigwedge_{f'\ne f}dt_{f'}$ ($f$ numbered $0,\dots,N-1$); the coefficient of $\bigwedge_{f\ne f_0}dt_f$ in $\bigwedge_r(dy^1_{c_r}\wedge dy^2_{c_r})$ is the determinant. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol=U^{-2}$ against the Jacobian of $\Jl$; the current-area form of Section~\ref{sec:series} with its raw $C_{\mathcal T}$ is \eqref{eq:loc-area}.}
+\replay{six-variable current-area determinant: \Repo{notes/methods-paper/checks/fork_control.py}; basis independence: \Repo{code/tests/test_engine.py}.}
+
+\begin{proposition}[Sourced Schur elimination on product forests; Section~\ref{sec:series}]\label{prop:loc-kron}
+Marked product forest: terminals $v_\pm$, marked edge $v_+v_-$, $v_*=v_-$, $n$ interaction vertices, every component meets $v_+$ and $v_-$:
+\begin{equation*}
+\Gamma\setminus\{v_\pm\}\ \text{a forest};\ \ \text{component with $k$ vertices}:\ k-1\ \text{edges},\ k+1\ \text{spokes};\qquad
+g_{uv}=\sum_{e:\,u\leftrightarrow v}t_e^{-1},\ \ g_v=\sum_ug_{vu}.
+\end{equation*}
+Elimination order $v_1,\dots,v_n$, descendants first (Figure~\ref{fig:loc-elim}), at most three retained neighbours per step; $\Gamma^{(j)}$: network after $v_1,\dots,v_j$:
+\begin{equation*}
+\begin{gathered}
+\Gamma^{(0)}=\Gamma,\quad \Gamma^{(n)}=\text{marked edge};\qquad g^{(j)},\ \lambda^{(j)},\ y^{(j)}:\ \text{conductances, sources, currents of}\ \Gamma^{(j)};\\
+\text{step }j:\quad v=v_j,\quad (g,\lambda,y)=\big(g^{(j-1)},\lambda^{(j-1)},y^{(j-1)}\big),\quad (g^{\rm red},\lambda^{\rm red},y^{\rm red})=\big(g^{(j)},\lambda^{(j)},y^{(j)}\big):
+\end{gathered}
+\end{equation*}
+\begin{gather}
+\rbox{g^{\rm red}_{uw}=g_{uw}+\frac{g_{vu}g_{vw}}{g_v},\qquad \lambda^{\rm red}_u=\lambda_u+\frac{g_{vu}}{g_v}\lambda_v,\qquad
+U=\Big(\prod_et_e\Big)\,g^{(n)}_{v_+v_-}\prod_{j=1}^ng^{(j-1)}_{v_j}}\label{eq:loc-kron}\\
+\phi_v=\frac{\lambda_v}{g_v}+\sum_u\frac{g_{vu}}{g_v}\phi_u,\qquad
+y_{vu}=\frac{g_{vu}}{g_v}\lambda_v-\sum_{w\ne u}\frac{g_{vu}g_{vw}}{g_v\,g^{\rm red}_{uw}}\,y^{\rm red}_{uw},\qquad y^{\rm old}_{uw}=\frac{g_{uw}}{g^{\rm red}_{uw}}\,y^{\rm red}_{uw}.\notag
+\end{gather}
+\end{proposition}
+\begin{proof}
+\eqref{eq:elimination} with $\circ=\{v\}$: $\Lambda_{vv}=g_v$, $\Lambda_{vu}=-g_{vu}$, $\sum_ug_{vu}/g_v=1$:
+\begin{equation*}
+\mathsf h_{vu}=\frac{g_{vu}}{g_v},\qquad \Lambda'_{uw}=-g_{uw}-\frac{g_{uv}g_{vw}}{g_v},\qquad \lambda'_u=\lambda_u+\frac{g_{vu}}{g_v}\lambda_v\quad(\text{total source conserved}).
+\end{equation*}
+Star currents, $y_{vu}=g_{vu}(\phi_v-\phi_u)$ with $\phi_v$ inserted and $y^{\rm red}_{uw}=g^{\rm red}_{uw}(\phi_u-\phi_w)$:
+\begin{equation*}
+y_{vu}=\frac{g_{vu}}{g_v}\lambda_v+\sum_w\frac{g_{vu}g_{vw}}{g_v}(\phi_w-\phi_u)=\frac{g_{vu}}{g_v}\lambda_v-\sum_{w\ne u}\frac{g_{vu}g_{vw}}{g_v}(\phi_u-\phi_w).
+\end{equation*}
+After the descendants of $v$: retained neighbours $\subset\{\text{parent},v_+,v_-\}$; a step adds edges among the retained neighbours of $v$; induction. Pivots: $\det\Lambda=g^{(n)}_{v_+v_-}\prod_jg^{(j-1)}_{v_j}$ by \eqref{eq:elimination}; \eqref{eq:kirchhoff}. \qedhere
+\end{proof}
+\origin{current factor $\Jl$: sources transfer with harmonic weights $g_{vu}/g_v$; Kirchhoff factor $\Uhol$: product of pivots. Star--mesh \cite{Rosen}, Kron reduction \cite{Kron,DorflerBullo}.}
+\replay{$1{,}135$ forests through six loops, $190{,}326$ source-response coefficients: \Repo{explore/circuit-general/all-product-forests/certify_kron.py}, \Repo{code/tests/test_forest_kron.py}.}
+
+\begin{definition}[Scalar period]\label{def:period}
+$G$ a connected graph with edge set $I_G$, $h_G=|I_G|-|V_G|+1$, Kirchhoff polynomial $U_G$, exponents $\alpha\in\R^{I_G}_{>0}$:
+\begin{equation}\label{eq:period}
+I_q(G;\alpha)=\int_{\mathbb{RP}^{|I_G|-1}_{>0}}\prod_et_e^{\alpha_e-1}\,U_G^{-q}\,\iota_E\textstyle\bigwedge_edt_e,\qquad \sum_e\alpha_e=h_G\,q .
+\end{equation}
+\end{definition}
+
+\begin{definition}[Contracted polynomial and effective resistance]\label{def:loc-contracted}
+$S$ a connected network with terminals $v_\pm$; $S/v_\pm$: $v_+$ and $v_-$ identified; $\hat S=S+e_*$, $e_*:v_+\to v_-$ of time $t_*$:
+\begin{equation}\label{eq:loc-contracted}
+U_{\hat S}=t_*\,U_S+U_{S/v_\pm},\qquad R_{\rm eff}(t_S)=\frac{U_{S/v_\pm}}{U_S}.
+\end{equation}
+\end{definition}
+
+\begin{corollary}[Two-terminal elimination]\label{cor:loc-twoterminal}
+$S\subset I$ connected, terminals $v_\pm$: its vertices met by $O=I\setminus S$; $\circ$: the other vertices of $S$, $v_*\notin\circ$; $\mathsf h_{vv_+}$: potential at $v\in\circ$ in $S$ with $v_+$ at $1$, $v_-$ at $0$:
+\begin{equation}\label{eq:loc-twoterminal}
+\rbox{\begin{gathered}\Lambda'=\Lambda_{O+e_*}\big|_{t_*=R_{\rm eff}},\qquad U_\Gamma=U_S\,U_{O+e_*}\big|_{t_*=R_{\rm eff}},\\
+\lambda'_{v_+}=\lambda_{v_+}+\sum_{v\in\circ}\mathsf h_{vv_+}\lambda_v,\qquad \lambda'_{v_-}=\lambda_{v_-}+\sum_{v\in\circ}(1-\mathsf h_{vv_+})\lambda_v\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+$\Lambda=\Lambda_S+\Lambda_O$ (sum over edges); $\circ$ meets edges of $S$ alone; constants are harmonic in $S$:
+\begin{gather*}
+\Lambda_{\circ\circ}=(\Lambda_S)_{\circ\circ},\quad \Lambda_{\circ R'}=(\Lambda_S)_{\circ R'},\quad \Lambda'=\Lambda_O+(\Lambda_S)',\quad \mathsf h_{vv_+}+\mathsf h_{vv_-}=1,\\
+(\Lambda_S)'=g_*\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\qquad
+g_*=\frac{\det\Lambda_S|_{v_-\ \rm grounded}}{\det(\Lambda_S)_{\circ\circ}}\overset{\eqref{eq:kirchhoff}}=\frac{U_S/\prod_{e\in S}t_e}{U_{S/v_\pm}/\prod_{e\in S}t_e}=\frac1{R_{\rm eff}} ,
+\end{gather*}
+$(\Lambda_S)_{\circ\circ}$ being the grounded Laplacian of $S/v_\pm$. Spanning trees of $\hat S$ avoid $e_*$ (trees of $S$) or contain it (trees of $S/v_\pm$): \eqref{eq:loc-contracted}. Determinants:
+\begin{equation*}
+U_\Gamma=\Big(\prod_{e\in S}t_e\Big)\det(\Lambda_S)_{\circ\circ}\cdot\Big(\prod_{e\in O}t_e\Big)\det\Lambda'=U_{S/v_\pm}\,\frac{U_{O+e_*}}{t_*}\Big|_{t_*=R_{\rm eff}}=U_S\,U_{O+e_*}\big|_{t_*=R_{\rm eff}} .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ factorizes through $U_S$; current factor $\Jl$: interior sources reach $v_\pm$ with harmonic weights.}
+\replay{form, chart and current identities, $H=2,3$, $2$--$4$ terminals: \Repo{explore/circuit-general/locality/check_locality.py}.}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.92]
+\node[vx] (v) at (0,0) {}; \node[lab] at (0.42,0.12) {$\lambda_v$};
+\node[vx,label=left:{\small$u_1$}] (a) at (-1.2,-0.9) {}; \node[vx,label=right:{\small$u_2$}] (b) at (1.2,-0.9) {}; \node[vx,label=above:{\small$u_3$}] (c) at (0,1.3) {};
+\draw[ed] (v)--node[lab,above left]{$g_{vu_1}$}(a); \draw[ed] (v)--node[lab,above right,pos=0.7]{$g_{vu_2}$}(b); \draw[ed] (v)--node[lab,left]{$g_{vu_3}$}(c);
+\draw[ar,thick] (1.9,0.1)--(2.7,0.1);
+\begin{scope}[xshift=4.4cm]
+\node[vx,label=left:{\small$u_1$}] (a2) at (-1.2,-0.9) {}; \node[vx,label=right:{\small$u_2$}] (b2) at (1.2,-0.9) {}; \node[vx,label=above:{\small$u_3$}] (c2) at (0,1.3) {};
+\draw[ed,dashed] (a2)--(b2); \draw[ed,dashed] (a2)--(c2); \draw[ed,dashed] (b2)--(c2);
+\node[lab] at (0,-1.35) {$g^{\rm red}_{u_iu_j}=g_{u_iu_j}+g_{vu_i}g_{vu_j}/g_v$};
+\node[lab] at (0,-1.8) {$\lambda_{u_i}\mapsto\lambda_{u_i}+(g_{vu_i}/g_v)\lambda_v$};
+\end{scope}
+\begin{scope}[xshift=9.4cm]
+\draw[fill=black!5] (0,0) ellipse (1.15 and 0.7);
+\node[vx,label=left:{\small$v_+$}] (p) at (-1.15,0) {}; \node[vx,label=right:{\small$v_-$}] (q) at (1.15,0) {};
+\node[vx] (i1) at (-0.35,0.3) {}; \node[vx] (i2) at (0.35,-0.25) {};
+\draw[ed] (p)--(i1)--(q); \draw[ed] (p)--(i2)--(q); \draw[ed] (i1)--(i2);
+\node[lab] at (0,-0.95) {$S$, interior $\circ$};
+\draw[ed] (p) to[bend left=75] node[lab,above=1pt]{$O$} (q);
+\draw[ar,thick] (2.0,0)--(2.8,0);
+\node[vx,label=left:{\small$v_+$}] (p2) at (3.6,0) {}; \node[vx,label=right:{\small$v_-$}] (q2) at (5.6,0) {};
+\draw[ed] (p2)--node[lab,below=2pt]{$t_*=R_{\rm eff}(t_S)$}(q2);
+\draw[ed] (p2) to[bend left=60] node[lab,above=1pt]{$O$} (q2);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a star eliminated by the Schur complement \eqref{eq:loc-kron}. Right: a two-terminal subnetwork $S$ replaced by one edge of time $R_{\rm eff}$ (Corollary~\ref{cor:loc-twoterminal}).}
+\label{fig:loc-elim}
+\end{figure}
+
+
+\begin{proposition}[Dressed edge]\label{prop:dressed}
+$q_S,q_*>0$, $q=q_S+q_*$, $\sum_{e\in S}\alpha_e+q_S=h_{\hat S}\,q$:
+\begin{equation}\label{eq:dressed}
+\rbox{\int_{\mathbb{RP}^{|S|-1}_{>0}}\frac{\prod_{e\in S}t_e^{\alpha_e-1}}{U_S^{\,q_S}\,U_{S/v_\pm}^{\,q_*}}\,\iota_E\textstyle\bigwedge_{e\in S}dt_e=\dfrac{\Gamma(q)}{\Gamma(q_S)\Gamma(q_*)}\,I_q\big(\hat S;\alpha,\alpha_*=q_S\big)}
+\end{equation}
+\end{proposition}
+\begin{proof}
+In $I_q(\hat S)$ integrate $t_*$ first, at fixed $t_S$; \eqref{eq:loc-contracted}, $t_*=s\,U_{S/v_\pm}/U_S$:
+\begin{equation*}
+\int_0^\infty t_*^{\,q_S-1}\big(t_*U_S+U_{S/v_\pm}\big)^{-q}dt_*=U_S^{-q_S}U_{S/v_\pm}^{-q_*}\int_0^\infty\frac{s^{q_S-1}ds}{(1+s)^{q}}=\frac{\Gamma(q_S)\Gamma(q_*)}{\Gamma(q)}\,U_S^{-q_S}U_{S/v_\pm}^{-q_*}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: the power $R_{\rm eff}^{-q_*}$ of a dressed edge is the weight $q_S$ on the closing edge of $\hat S$.}
+\replay{dressed two-terminal $S$, all $H$, periods of $\hat S$: \Repo{explore/circuit-general/locality/routeA_general.py}.}

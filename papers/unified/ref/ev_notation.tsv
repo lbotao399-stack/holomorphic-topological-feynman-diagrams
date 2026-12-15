@@ -1,0 +1,323 @@
+\(H,T\)	(H,T)	eq:abs|ax:spacetime	holomorphic and topological dimensions
+D:=H\+T|D=H\+T	D	ax:spacetime	total dimension $H+T$
+(?<![A-Za-z\\])w_a(?![A-Za-z])	w_a	ax:spacetime	direction weight
+v_\*	v_*	ax:graph	root vertex
+B_\{ev\}	B	ax:graph	grounded incidence matrix
+\\lambda_v	\lambda_v	eq:origin|ax:graph	holomorphic momentum (source) at $v$
+\\kappa_v	\kappa_v	ax:graph	topological momentum at $v$
+m_\{e,i\}	m=(m_{e,i}), |m|	eq:origin|ax:graph	current word, number of insertions
+(?<![A-Za-z\\])t_e(?![A-Za-z])	t_e	eq:abs|eq:origin|ax:forms	edge time (resistance)
+\\iota_E	E	eq:abs|ax:forms	Euler field
+\\RP(?![A-Za-z])	\RP	eq:origin|ax:forms	positive projective simplex
+\\Pf(?![A-Za-z])	\Pf	eq:origin|ax:forms	Pfaffian
+\\xi(?![A-Za-z])	\xi	ax:isserlis	centred Gaussian variable
+\\mathsf P_e	\mathsf P_e	ax:propagator	heat-kernel propagator
+c_\{H,T\}	c_{H,T}	ax:propagator	theory factor per loop
+\\Lambda(?![A-Za-z])	\Lambda	eq:origin|def:network	weighted Laplacian $B^{\mathsf T}t^{-1}B$
+(?<![A-Za-z\\])y_e(?![A-Za-z])|(?<![A-Za-z\\])y\^i_e	y_e	eq:origin|def:network	holomorphic current
+\\bar w	\bar w	def:network	topological current
+(?<![A-Za-z\\])C_\{re\}|C\\in\\Z\^	C	def:cycles	cycle matrix
+(?<![A-Za-z\\])M=CtC	M	eq:origin|def:cycles	loop matrix $CtC^{\mathsf T}$
+(?<![A-Za-z\\{])U(?![A-Za-z])	U	eq:abs|eq:origin|def:cycles	Kirchhoff polynomial
+\\mathcal A(?![A-Za-z])	\mathcal A	eq:origin|def:cycles	curvature form
+P_\\kappa	P_\kappa	def:cycles	topological quadratic form
+\\mathcal T\(\\Gamma\)	\mathcal T(\Gamma)	ax:kirchhoff	spanning trees
+(?<!bar)\\psi\^i_r	\psi^i_r	eq:origin|def:forms	current one-forms
+\\bar\\psi	\bar\psi^\mu_r	def:forms	topological current one-forms
+\\rho_n|\\rho_2	\rho_n	eq:origin|def:forms	topological form
+\\mathsf G\^\\mu	\mathsf G^\mu	def:factors	Gaussian moment of direction $\mu$
+\\Wm(?![A-Za-z])	\Wm	eq:origin|def:factors	word factor of the insertions
+\\Uhol(?![A-Za-z])	\Uhol	eq:origin|def:factors	Kirchhoff factor $U^{-H}$
+\\Ttop(?![A-Za-z])	\Ttop	def:factors	Pfaffian factor
+\\Tzero(?![A-Za-z])	\Tzero	eq:origin|def:factors	Pfaffian factor at $\kappa=0$
+\\Jl(?![A-Za-z])	\Jl	eq:origin|def:factors	current factor of the sources
+\\Omega\^\\kappa_\\Gamma|\\Omega_\\Gamma	\Omega^\kappa_\Gamma, \Omega_\Gamma	def:kernel	kernel form
+\\mathcal K_\\Gamma	\mathcal K_\Gamma(\lambda;m)	eq:abs|eq:origin|def:kernel	kernel
+\\partial_\{\\rm UV\}	\partial_{\rm UV}[\varepsilon,L]	def:boundary	ultraviolet boundary
+\\mathcal K\^\{\\varepsilon,L\}	\mathcal K^{\varepsilon,L}_\Gamma	def:boundary	cutoff kernel
+\\mathcal G_\{H,T\}	\mathcal G_{H,T}(n)	eq:abs|def:admissible	admissible graphs
+(?<![A-Za-z\\])h\((S|F)	h(S)	prop:local	cycle rank of a subgraph
+\\Theta_\{abc\}|\\Theta_\{[0-9]	\Theta_{abc}	prop:small	theta graph with chain lengths $a,b,c$
+(?<![A-Za-z\\])C_\{D\+1\}|(?<![A-Za-z\\])C_k(?![A-Za-z])	C_k	prop:small	$k$-cycle graph
+\\mathrm\{SP\}	\mathrm{SP}	calc:census	series--parallel graphs
+V\^a_f|V\^a_b	V^a_b, V^a_f	def:fixed	integrated and fixed vertices
+\\mathsf h_a	\mathsf h_a	def:fixed	harmonic extension
+\\Sigma_a	\Sigma_a	def:fixed	Schur complement on fixed vertices
+\\mathsf j_a	\mathsf j_a, \tilde{\mathsf j}_a	def:fixed	sources of direction $a$ (holomorphic, antiholomorphic)
+\\varsigma_\{\\rm fix\}	\varsigma_{\rm fix}	def:fixed	fixed-vertex sign
+\\mathsf G_a|\\mathsf G_0	\mathsf G_a	def:fixed	Gaussian moment of direction $a$
+(?<![A-Za-z\\])\\Phi(?![A-Za-z])	\Phi	def:fixed	fixed-vertex exponent
+\\Psi\^a_r|\\Psi\^a_1|\\Psi\^\{	\Psi^a_r	def:fixed	fixed-vertex current one-forms
+\\varsigma\^\{\\rm ext\}	\varsigma^{\rm ext}	thm:fixed	bulk sign
+\\mathcal D_\{\\rm bd\}	\mathcal D_{\rm bd}	def:bdry	boundary directions
+\\mathcal H_t|\\mathcal H_\{t	\mathcal H_t	def:bdry	half-line heat form
+\\mathsf P\^\{\\rm bd\}	\mathsf P^{\rm bd}_e	def:bdry	boundary propagator
+\\chi\^a_v|\\chi_0	\chi^a_v	def:bdry	vertex parity
+\\gamma\^a_v	\gamma^a_v	def:bdry	boundary source factor
+(?<![A-Za-z\\])o\^a	o^a	def:bdry	image signs
+\\mathcal S_\{\\rm adm\}	\mathcal S_{\rm adm}	def:bdry	admissible image signs
+\\mathsf e\^o	\mathsf e^o_a	def:bdry	image normalization
+\\eta\^a|\\eta\(o\)	\eta^a, \eta(o)	def:bdry	Neumann/Dirichlet signs, image weight
+(?<![A-Za-z\\])d\\mu(?![A-Za-z])	d\mu	thm:bdry	normalized vertex measure $\prod_v\pi^{-1/2}du^a_v$
+\\mathcal F\^\{\\varepsilon,L\}	\mathcal F^{\varepsilon,L}_\Gamma	ax:weight	graph weight
+\\ell_r|d\^H\\ell	\ell_r	lem:loop	loop currents
+\\epsilon\(n,H\)	\epsilon(n,H)	lem:loop	loop-current sign
+\\mathsf d(?![A-Za-z])	\mathsf d	thm:uv	kernel density on the simplex
+\\mathsf X(?![A-Za-z])	\mathsf X	lem:traces	$M^{-1}dM$
+\\mathsf Y(?![A-Za-z])	\mathsf Y	lem:traces	$\mathsf X^2$
+\\mathbb E(?![A-Za-z])	\mathbb E	lem:column	Gaussian expectation
+\\mathbf e_c|\\mathbf e_\{c	\mathbf e_c	lem:column	unit vector
+\\mathcal D_0	\mathcal D_0	cor:fixedvanish	real directions with zero data
+R'(?![A-Za-z])	\circ, R'	lem:elimination	eliminated and retained vertices
+\\mathsf h(?![A-Za-z_]|_a)	\mathsf h	lem:elimination	harmonic extension into $\circ$
+\\Lambda'	\Lambda'	lem:elimination	Schur complement on $R'$
+\\lambda'	\lambda'	lem:elimination	transferred sources
+\\kappa'	\kappa'	lem:elimination	transferred topological sources
+(?<!boldsymbol)\\phi(?![A-Za-z])	\phi	lem:elimination	vertex potentials $\Lambda^{-1}\lambda$
+\\mathbb E_\{\\Lambda	\mathbb E_{\Lambda,\kappa}	thm:locality	normalized Gaussian vertex average
+\\langle a,b\\rangle	\langle a,b\rangle	cor:loc-area	bracket $a^1b^2-a^2b^1$
+d\^2y	d^2y_e	cor:loc-area	area form $dy^1_e\wedge dy^2_e$
+C_\{\\mathcal T\}	C_{\mathcal T}	cor:loc-area	fundamental cycles of $\mathcal T$
+y\^\{\\mathcal T	y^{\mathcal T}	cor:loc-area	tree flow of $\lambda$
+f_0(?![0-9])	f_0	cor:loc-area	reference edge of the cofactor
+\\mathbf b_e|\\mathbf b_f	\mathbf b_e	lem:loc-derivative	row $e$ of $B$
+g_\{uv\}|g_\{vu|g_v(?![A-Za-z])	g_{uv}, g_v	prop:loc-kron	conductances
+g\^\{\\rm red\}|g\^\{\(	g^{\rm red}, g^{(j)}	prop:loc-kron	conductances after an elimination step, after step $j$
+y\^\{\\rm old\}	y^{\rm old}	prop:loc-kron	current of the pre-existing parallel edge
+I_q\(	I_q(G;\alpha)	def:period	scalar period
+\\hat S	\hat S, U_{\hat S}	def:loc-contracted	$S$ plus the edge $e_*$
+S/v_\\pm	S/v_\pm	def:loc-contracted	terminals identified
+e_\*	e_*	def:loc-contracted	added terminal edge
+R_\{\\rm eff\}	R_{\rm eff}	def:loc-contracted	effective resistance
+\\Gamma\^\{\(	\Gamma^{(j)}	prop:loc-kron	network after $j$ elimination steps
+(?<![A-Za-z\\])O(?![A-Za-z])	O	cor:loc-twoterminal	edges outside $S$
+q_S|q_\*	q_S, q_*	prop:dressed	dressed-edge pole orders
+\\nu(?![A-Za-z])	\nu	prop:chain	number of chains
+v_\\pm|v_\+|v_-	v_\pm	prop:loc-kron|prop:chain	terminals
+(?<![A-Za-z\\])R_i(?![A-Za-z])	R_i	prop:spmove	chain resistance
+t\^\{\\rm red\}	t^{\rm red}	prop:spmove	reduced time
+\\mathsf w_i	\mathsf w_i	prop:spmove	current division
+\\sigma_\{i,k\}	\sigma_{i,k}	prop:spmove	barycentric weight
+\\hat\\lambda_i	\hat\lambda_i	prop:spmove	chain source
+Q_\{i,j\}	Q_{i,j}	prop:spmove	partial source sums
+\\varrho	\varrho	ax:ear	ear parameter
+t_\*	t_*	def:loc-contracted|ax:ear	retained time
+G\^\*	G^*	thm:duality	planar dual
+\\varsigma_\{\\rm ear\}	\varsigma_{\rm ear}	ax:ear	edge-permutation sign of the ear
+\\mathrm\{Y0\}|\\mathrm\{Y1\}	\mathrm{Y0}, \mathrm{Y1}	calc:reach	star moves
+\\mathcal R(?![A-Za-z])	\mathcal R	calc:reach	class reducible by S, P, Y0
+B_\{\\mathcal T\}|P_\{\\mathcal T\}	B_{\mathcal T}, P_{\mathcal T}	lem:ser-tree	tree rows of $B$, restriction to $\mathcal T$
+\\mathsf p\^\\circ	\mathsf p^\circ	prop:ser-numerator	scalar numerator $U^{n+H}\mathsf d$
+s_j(?![A-Za-z])	s_j	prop:ser-chain	chain-edge orientation
+\\Gamma_i(?![A-Za-z])|e_i(?![A-Za-z])	\Gamma_i, e_i	prop:ser-chain	chain replaced by one edge
+\\alpha_i(?![A-Za-z])	\alpha_i	prop:ser-chain	chain exponent
+\\tau_\\Gamma	\tau_\Gamma	prop:ser-atlas	number of spanning trees
+j\(f\)	j(f)	prop:ser-atlas	first chord over $f$
+\\theta_k|\\theta_\{n	\theta_k	prop:ser-atlas	chord ratios
+\\mathbf x(?![A-Za-z])	\mathbf x	prop:ser-atlas	cube coordinates
+\\mathsf n_\{ej\}	\mathsf n_{ej}	prop:ser-atlas	monomial exponents of the chart
+U_\\square	U_\square	prop:ser-atlas	cube Kirchhoff polynomial
+\\varsigma_\\square	\varsigma_\square	prop:ser-atlas	cube orientation
+\\mathsf p_\\gamma|q_\\gamma	\mathsf p_\gamma, q_\gamma	lem:ser-augmented	cube components and poles
+\\mathcal M_\\gamma	\mathcal M_\gamma	thm:ser-series	absolute moment
+\\mathcal S_\{\\bar k\}	\mathcal S_{\bar k}	thm:ser-series	partial sum
+\\mathcal B_\{	\mathcal B_{\bar k}	thm:ser-series	tail bound
+\\bar k(?![A-Za-z])	\bar k	thm:ser-series	truncation order
+\\delta(?![A-Za-z_\\])	\delta	thm:ser-series	certified width
+\\mathsf s_(?:k(?![A-Za-z])|\{2j)	\mathsf s_k	calc:ser-triangle	series terms
+\\mathsf K_e	\mathsf K_e	calc:ser-fork	normalized fork currents
+\\Gamma_\{\\rm five\}	\Gamma_{\rm five}	lem:ser-degree	five-loop forest
+\\mathsf Q(?![A-Za-z])	\mathsf Q	lem:ser-degree	frame change in $GL_H$
+\\mathsf u|\\mathsf v(?![A-Za-z])	\mathsf u, \mathsf v	lem:ser-degree	frame coordinates of $\lambda_5$
+\\mathrm [fgh]_e	\mathrm f_e, \mathrm g_e, \mathrm h_e	lem:ser-degree	frame polynomials
+\\langle uv\\rangle|\\langle12\\rangle	\langle uv\rangle	calc:ser-five	$\langle\lambda_u,\lambda_v\rangle$
+\\mathrm b_\{	\mathrm b_{ij}	calc:ser-five	bare five-loop coefficients
+\\mathsf B_	\mathsf B_j, \mathsf B_{i,\mathbf a,r}	prop:ser-cert	certificate coefficients
+U_\{\\mathbf e\}|U_\\mathbf e	U_{\mathbf e}	lem:per-greedy	sector polynomial
+\\mathsf p(?![A-Za-z_\^])	\mathsf p	prop:ser-cert|prop:per-conv	numerator polynomial
+\\theta\(S	\theta(S)	prop:per-conv	margin of $S$
+\\mathcal P_(?:q|\\infty|[0-9]|\{)	\mathcal P_q(G), \mathcal P_\infty(G)	eq:abs|def:Pq	period space at level $q$, at all levels
+\\mathrm\{mot\}	\mathrm{mot}_G	ax:per-motive	graph motive
+q_\{\\rm st\}	q_{\rm st}	thm:finite	stabilization level
+\\Pi_G	\Pi_G	thm:per-effective	cotree polytope
+\\mathrm\{Cone\}	\mathrm{Cone}_G	thm:per-effective	cone over $\Pi_G$
+U\^\{\(s\)\}	U^{(s)}	thm:per-effective	height-deformed Kirchhoff polynomial
+q_\{\\rm eff\}	q_{\rm eff}	thm:per-effective	level of the effective reduction
+\\hat\\alpha	\hat\alpha	thm:per-effective	exponent point $(q,\alpha)$
+\\bar\{\\mathcal T\}|\\hat\{\\mathbf 1\}	\mathbf 1_{\bar{\mathcal T}}, \hat{\mathbf 1}_{\mathcal T}	thm:per-effective	cotree indicator, lifted
+\\mathrm\{ht\}	\mathrm{ht}_{\mathcal T}	thm:per-effective	generic heights
+I\^\{\(s\)\}	I^{(s)}(\hat\beta)	thm:per-effective	height-deformed period
+\\mathsf l(?![A-Za-z])	\mathsf l	thm:per-effective	linear functional
+\\sigma(?![_A-Za-z])	\sigma	thm:per-effective	simplicial cone of the triangulation
+\\mathrm V_G	\mathrm V_G	thm:per-effective	$(N-1)!\operatorname{vol}\Pi_G$
+\\varpi(?![A-Za-z])	\varpi(G)	def:spindex	series--parallel index of a decomposition
+\\mathscr G_\{\\rm bc\}	\mathscr G_{\rm bc}	def:per-moves	$2$-connected loopless multigraphs
+\\mathrm\{nb\}	\mathrm{nb}(v)	def:per-moves	neighbours of $v$
+\\mathrm\{nf\}	\mathrm{nf}(G)	def:per-moves	normal form under $\mathrm S$, $\mathrm P$
+\\mathrm S_\{?[v0-9]|\\mathrm P_\{?ef	\mathrm S_v, \mathrm P_{ef}	def:per-moves	series and parallel moves
+\\mathcal N_c	\mathcal N_c	thm:per-nf	network substituted at the core edge $c$
+\\alpha_C	\alpha_C	thm:per-nf	core powers
+\\mathscr C	\mathscr C	thm:per-reach	class closed under $\mathrm S$, $\mathrm P$
+\\mathrm\{Be\}	\mathrm{Be}_\Gamma(\alpha)	cor:per-nfkernel	product of Gamma ratios
+G_\{6,10\}	G_{6,10}	calc:per-nfatlas	core with $6$ vertices, $10$ edges
+(?<![A-Za-z\\])W_(?:n|[0-9]|\{)	W_n	eq:abs|def:per-wheel	wheel with $n$ spokes
+\\bar a_|\\bar b_|\\bar d_	\bar a_i, b_i, \bar b_i, \bar d_i	def:per-wheel	rim power and complements
+\\mathsf c_\{\\min\}|\\mathsf c_\{i-1\}	\mathsf c_i, \mathsf c_{\min}	def:per-wheel	wheel drift
+\\mathsf N(?![A-Za-z])	\mathsf N_j	def:per-wheel	node multiplicities
+\\mathsf L(?![A-Za-z])	\mathsf L	def:per-wheel	top node
+S_\{ij\}	S_{ij}	def:per-wheel	fan of the wheel
+\\mathrm\{mult\}	\mathrm{mult}_q(s)	ax:per-gegenbauer	multiplicity of angular degree $s$
+(?<![A-Za-z\\])Z_s(?![A-Za-z])	Z_s	ax:per-gegenbauer	zonal harmonic
+\\mathsf e_\{\\bar b	\mathsf e_{\bar b}(s;r)	ax:per-gegenbauer	radial Gegenbauer coefficient
+\\Upsilon\(	\Upsilon(\varphi)	prop:per-wheelupper	node function
+\\gamma_\{[^}]*,	\gamma_{j,k}	prop:per-wheelupper	principal coefficients of $\Upsilon$
+\\mathsf F(?![A-Za-z])	\mathsf F(s)	prop:per-wheelupper	spectral function
+\\mathsf b_	\mathsf b_{h,u}	prop:per-wheelupper	pole coefficients of $\mathrm{mult}_q\mathsf F$
+\\mathcal V_n	\mathcal V_n	prop:per-wheelupper	$\Q+\sum_{j=2}^{n-1}\Q\zeta(2j-1)$
+(?<![A-Za-z\\])Z_(?:n|[0-9])	Z_n	calc:per-classical	zigzag graph
+\\Xi(?![A-Za-z])	\Xi(\mathsf N_0,\mathsf N_1)	def:per-xi	multiplicity values at $q=3$
+\\mathcal H_n	\mathcal H_n	lem:per-hist	admissible multiplicity pairs
+\\vartheta	\vartheta	thm:per-xiclosed	$\sqrt{(1+x+y)^2-4xy}$
+\\mathsf A_	\mathsf A_0, \mathsf A_k	thm:per-xiclosed	zeta generating polynomials
+\\mathcal Z_n	\mathcal Z_n	thm:wheels	formal zeta indices
+\\theta_r	\theta_r	prop:per-twosum	margins of the two sides
+\\mathrm\{rk\}_	\mathrm{rk}_q(G)	calc:per-tower	rank of convergent orbits
+R_\{H,	R_{H,T,n}	calc:ring	value ring of local kernels
+\\mathrm\{Ban\}	\mathrm{Ban}_{n+1}	calc:banana	banana graph, $n+1$ parallel edges
+C_\\theta	C_\theta	calc:val-thetaH	cycle basis of $\Theta_{abc}$ by chain differences
+\\mathsf D_\\theta	\mathsf D_\theta	calc:val-thetaH	determinant of the interior sources of $\Theta_{abc}$
+\\lambda_\{[123i],\\bullet\}	\lambda_{i,\bullet}	calc:val-thetaH	interior sources of chain $i$
+\\mathrm\{Fan\}	\mathrm{Fan}_n	calc:val-fan	fan graph: path $0\to\dots\to n$ and spokes to $n+1$
+I\^\{\\rm LLC\}	I^{\rm LLC}	calc:val-fan	kernel in the convention of \cite{LLC}
+K_4\[	K_4[\cdot]	calc:val-K4sub	$K_4$ with edges replaced by chains
+x_\{jk\}	x_{jk}	calc:val-stars	share of centre $3$ in $g^{\rm red}_{jk}$
+\\mathsf t_[jkl](?![A-Za-z])	\mathsf t_k	calc:val-quartic	generators of $\mathfrak g$
+\\mathsf f\^j	\mathsf f^j{}_{kl}	calc:val-quartic	structure constants
+\\bar\{\\mathsf W\}	\bar{\mathsf W}	calc:val-quartic	quartic superpotential tensor
+\\mathsf z_s	\mathsf z_s	calc:val-quartic	$\zeta(3)$ coefficient per slot
+\|_\{\\rm unit\}	\mathcal K_\Gamma|_{\rm unit}	calc:val-bulk3	kernel at the unit frame $\lambda_{s_j}=\mathbf e_{j+1}$
+\\mathcal W_\\Gamma	\mathcal W_\Gamma	def:Q	word map of $\Gamma$
+\\hat\{\\mathcal K\}	\hat{\mathcal K}_\Gamma	def:Q	signed kernel
+\\mathsf s_\\Gamma|\\mathsf s_\{\\Gamma	\mathsf s_\Gamma	def:Q	tree orientation sign
+\\mathscr U_	\mathscr U_i	def:Q	bracket entries
+(?<![A-Za-z\\])k_[nab](?![A-Za-z])	k_n	def:Q	interaction count $(D-1)n+1$
+\\mathbf Q(?![A-Za-z])	\mathbf Q	def:Q	quantum supercharge
+(?<![A-Za-z\\])Q_(?:[0-9nab]|\{n)	Q_n	def:Q	$n$-loop supercharge
+(?<![A-Za-z\\])O_(?:[0-9nb])	O_n	def:Q	$n$-loop obstruction
+\\mathcal I(?![A-Za-z])	\mathcal I	def:Q	interaction
+\\mathcal O(?![A-Za-z_])	\mathcal O	def:Q	local operator
+QME	QME	def:Q	quantum master equation
+\\mathrm\{Sh\}	\mathrm{Sh}(i,k-i)	ax:phy-linf	shuffles
+\\mathscr S\(\\Gamma\)	\mathscr S(\Gamma)	def:phy-composite	saturated faces
+\\Gamma_S(?![A-Za-z])|\\Gamma/S	\Gamma_S, \Gamma/S	def:phy-composite	piece and quotient
+\\mathsf s\^I_S|\\mathsf s\^V_S	\mathsf s^I_S, \mathsf s^V_S	def:phy-composite	edge and vertex shuffle signs
+\\lambda\^S|\\lambda\^\{\\Gamma/S\}	\lambda^S, \lambda^{\Gamma/S}	def:phy-composite	piece and quotient sources
+\\mathcal K_\{\\Gamma/S\}\[	\mathcal K_{\Gamma/S}[\mathcal K_S]	def:phy-composite	composition
+\\deg_\{S'\}	\deg_{S'}	lem:phy-V	number of $dt_e$, $e\in S'$
+\\mathrm\{vol\}_	\mathrm{vol}_{S'}	lem:phy-V	edge volume form
+\\mathscr Z	\mathscr Z	lem:phy-V	$S'$-part of $\Omega'$
+\\mathscr Y	\mathscr Y	lem:phy-V	cofactor of $\mathrm{vol}_{S'}$
+\(D-1\)\\Gamma	(D-1)\Gamma	cor:phy-matroid	edges of $\Gamma$ taken $D-1$ times
+\\vec c	\vec c_e	thm:phy-A8int	cycle coordinates of $e\in R$ off $S$
+d_RM'	d_RM'	thm:phy-A8int	$\sum_{e\in R}\vec c_e\vec c_e^{\,\mathsf T}dt_e$
+\\vec a	\vec a	thm:phy-A8int	circulation coordinates of $y^1_R$
+\\vec\\xi	\vec\xi	thm:phy-A8int	rows $r>h$ of $\xi$
+\\mathscr W	\mathscr W	thm:phy-A8int	Pfaffian times all currents
+\\mathscr F	\mathscr F	thm:phy-A8int	Wick integrand
+I_\\sigma	I_\sigma, \sigma_e	thm:phy-A8ser	series class, signs
+\\mathsf j_\\sigma	\mathsf j_\sigma	thm:phy-A8ser	current through the series class
+\\overline\{\\mathbb\{RP\}\}	\overline{\mathbb{RP}}_\Gamma	thm:phy-bv	permutohedral compactification
+\\partial_S(?![A-Za-z])	\partial_S	thm:phy-bv	facet of $S$
+\\mathsf f_S	\mathsf f_S	thm:phy-bv	face sign
+\\mathsf r(?![A-Za-z_])	\mathsf r	thm:phy-bv	coefficient function
+V_\\lambda	V_\lambda	calc:phy-A8atlas	support of $\lambda^1$
+\\mathsf R(?![A-Za-z])	\mathsf R	calc:phy-status	chiral representation
+\\int_\{\\rm B\}	\int_{\rm B}	lem:phy-parity	Berezin integral over $d\bar z^i$, $dx^\mu$
+\\mathcal L(?![A-Za-z])	\mathcal L	lem:phy-parity	Lagrangian density
+\\mathbf A|\\mathbf B	\mathbf A, \mathbf B	calc:phy-anomaly	gauge multiplet
+\\varphi\^\\vee|\\varphi_\\circ	\varphi, \varphi^\vee, \varphi_\circ	calc:phy-anomaly	matter fields
+\\mathbb V	\mathbb V, \mathbb V_\pm	calc:phy-anomaly	representations
+\\eta_(?:[0-9jH])	\eta_j	calc:phy-anomaly	odd parameters of the gauge legs
+\\mathsf o_	\mathsf o_1, \mathsf o_3	calc:phy-anomaly	obstruction coefficients
+\\Delta_p	\Delta_p	calc:phy-anomaly	source determinant
+\\mathfrak S_	\mathfrak S_{H+1}	calc:phy-anomaly	symmetric group
+\\varkappa_H	\varkappa_H	calc:phy-anomaly	normalization
+\\mathsf S_	\mathsf S_H	calc:phy-anomaly	one-loop supertrace
+\\mathsf I_H	\mathsf I_H	calc:phy-anomaly	physical anomaly polynomial
+\\eta_\\partial	\eta_\partial	def:phy-bdryphys	uniform boundary sign
+a_\\partial	a_\partial	def:phy-bdryphys	boundary direction
+\\varsigma_(H|1)(?![A-Za-z])	\varsigma_H	prop:phy-bdrypoly	boundary fibre sign
+\\Omega\^\{\(	\Omega^{(H,T)}, \Omega^{(H,T)}_\partial	prop:phy-bdrypoly	polygon form without, with boundary
+\\mathsf o\^\\partial	\mathsf o^\partial_1	prop:phy-bdrypoly	one-loop boundary obstruction
+\\mathsf S\^\\partial	\mathsf S^\partial	calc:phy-bdry	boundary anomaly coefficient
+\\mathrm\{ind\}	\mathrm{ind}_{\mathbb V}	calc:phy-bdry	Dynkin index
+h\^\\vee	h^\vee	calc:phy-bdry	dual Coxeter number
+k_\{\\rm CS\}	k_{\rm CS}, k_\partial	calc:phy-bdry	bulk, boundary levels
+\\mathrm\{Fix\}	\mathrm{Fix}	prop:phy-bdryhol	fixed set
+\\boldsymbol\\psi|\\boldsymbol\\phi	\mathbf c, \mathbf B, \boldsymbol\phi, \boldsymbol\psi	ax:phy-3d	3d twisted fields
+\\mathsf P\^\{\\rm GKW\}|\\Omega\^\{\\rm GKW\}	\mathsf P^{\rm GKW}, \Omega^{\rm GKW}_\Gamma	ax:phy-3d	propagator and form of \cite{GKW}
+\\widehat Q	\widehat Q_n	calc:phy-assembly	unnormalized Wick sum
+\\mathsf V_	\mathsf V_1, \mathsf V_3	calc:phy-hcs	one- and three-loop insertions
+\\mathsf M_	\mathsf M_i	calc:phy-hcs	coordinates of $p_3$
+\\mathsf m_	\mathsf m_{ij}	calc:phy-hcs	matrix units
+\\mathsf t\^k	\mathsf t^k	calc:phy-wilson	dual basis of $\mathfrak g$
+\\mathsf x(?![A-Za-z])	\mathsf x	calc:phy-wilson	relative position
+\\mathsf C(?![A-Za-z])	\mathsf C, \mathsf C^{\,2}, \mathsf C^{\,2}_{\rm op}	calc:phy-wilson	exchange operators
+\\mathscr R	\mathscr R	calc:phy-wilson	crossing operator
+\\mathsf c_\{\\rm fan\}|\\mathsf c_\{\\rm tad\}	\mathsf c_{\rm fan}, \mathsf c_{\rm tad}	calc:phy-tadpole	four-loop weights
+\\mathsf c\^\{\\rm 6d\}	\mathsf c^{\rm 6d}_\Gamma	calc:phy-6d	6d two-loop weights
+\\mathscr X	\mathscr X	calc:phy-6d	test functionals
+\\boldsymbol\\xi	\boldsymbol\xi, \mathbf a	calc:phy-n2	4d $\mathcal N=2$ letters
+(?<![A-Za-z\\])b_0	b_0	calc:phy-n2	one-loop $\beta$-function coefficient
+\\mathsf E(?![A-Za-z])	\mathsf E	calc:phy-n2	lift of $\mathrm{tr}(\boldsymbol\xi\mathbf a)$
+\\mathcal O_J	\mathcal O_J	calc:phy-n2	lowest lift
+\\boldsymbol\\gamma|\\boldsymbol\\beta	\boldsymbol\gamma^i, \boldsymbol\beta_i	def:phy-bps	$\mathcal N=4$ letters
+\\tilde Q	\tilde Q_n	def:phy-bps	rescaled supercharge components
+\\tilde\{\\mathcal O\}	\tilde{\mathcal O}_n	def:phy-bps	rescaled corrections
+\\mathscr T	\mathscr T^j_{[k]}	def:phy-bps	threshold sectors
+\\mathscr E_1	\mathscr E_1	def:phy-bps	first page
+\\mathrm d_[12]	\mathrm d_1, \mathrm d_2	def:phy-bps	differentials of the spectral sequence
+\\mathcal O_0	\mathcal O_0	calc:phy-bps	black-hole class
+\\mathsf x_n	\mathsf x_n	calc:phy-bpscontrols	trial factor on $\tilde Q_n$
+\\mathbb\{PT\}	\mathbb{PT}	calc:phy-celestial	twistor space
+\\tilde J	J_a[\mathbf s], \tilde J_a[\mathbf r]	calc:phy-celestial	defect currents
+\\mathbf [rsk](?![A-Za-z])	\mathbf r,\mathbf s,\mathbf k_i	calc:phy-celestial	multi-indices in $\Z^2_{\ge0}$
+\\mathsf H\^\{\(	\mathsf H^{(m)}_{\mathbf r\mathbf s}	calc:phy-celestial	$\hbar^m$ OPE coefficient
+\\mathrm K	\mathrm K^{c_0\cdots c_m}_{ab}	calc:phy-celestial	colour chain
+\\Gamma\^\{\\rm d\}	\Gamma^{\rm d}_m	calc:phy-celestial	defect fan
+\\mathbf [pq](?![A-Za-z])	\mathbf p,\mathbf q	calc:phy-celestial	defect source spinors
+\\mathsf y(?![A-Za-z])	\mathsf y	calc:phy-disagree	index fugacity
+\\omega_\{\\rm bitri\}	\omega_{\rm bitri}	calc:phy-disagree	bitriangle form
+\\mathscr E_\\infty	\mathscr E_\infty	prop:phy-bps|calc:phy-disagree	limit page
+\\mathrm v(?![A-Za-z])	\mathrm v	calc:phy-disagree	circle variable of \cite{OhZhou}
+\\Gamma_\{\\rm sk\}	\Gamma_{\rm sk}=(V_{\rm sk},I_{\rm sk})	lem:ev-skeleton	skeleton of an admissible graph
+(?<![\^A-Za-z\\ ])a_e(?![A-Za-z])	a_e	lem:ev-skeleton	chain length of skeleton edge $e$
+\\operatorname\{sl\}(?!_)	\operatorname{sl}(V')	lem:ev-skeleton	slack of a vertex set
+\\operatorname\{sl\}_\{\\rm sk\}	\operatorname{sl}_{\rm sk}	lem:ev-skeleton	skeleton slack
+\\operatorname\{ch\}	\operatorname{ch}(a)	lem:ev-skeleton	chain slack
+I_\{\\rm sk\}\[	I_{\rm sk}[V'_{\rm sk}]	lem:ev-skeleton	skeleton edges inside $V'_{\rm sk}$
+\\mathscr L\(\\Gamma\)	\mathscr L(\Gamma)	def:ev-id	leaf labellings of individualization--refinement
+\\operatorname\{cert\}	\operatorname{cert}(\Gamma)	def:ev-id	canonical certificate
+\\Gamma_\{\\rm can\}	\Gamma_{\rm can}	def:ev-id	canonical graph
+\\mathrm\{ID\}	\mathrm{ID}(\Gamma)	def:ev-id	graph ID \texttt{D}$D$\texttt{n}$n$\texttt{-}$k$
+\\mathrm r\(\\Gamma\)	\mathrm r(\Gamma)	def:ev-id	graph record
+\\Gamma_\{\\rm src\}	\Gamma_{\rm src}	def:ev-record	graph in source labelling
+\\pi_V(?![A-Za-z])	\pi_V	def:ev-record	vertex map onto $\Gamma_{\rm can}$
+\\pi_I(?![A-Za-z])	\pi_I	def:ev-record	edge order map
+k_\{\\rm rev\}	k_{\rm rev}	def:ev-record	number of reversed edges
+\\varsigma_\{\\rm htk\}	\varsigma_{\rm htk}	def:ev-record	sign between stored value and kernel
+\\mathsf q_	\mathsf q_{\mathsf x}, \mathsf q_{b,v}, \mathsf q_t, \mathsf q_\alpha	def:ev-record	rational coefficients
+\\mathscr V(?![A-Za-z])	\mathscr V	def:ev-record	value labels
+\\varsigma_\{\\rm can\}	\varsigma_{\rm can}	def:ev-record|prop:ev-transport	sign to the canonical graph
+\\lambda\^\{\\rm cat\}	\lambda^{\rm cat}	calc:ev-values	catalogue sources
+\\lambda\^\{K_5\}	\lambda^{K_5}	calc:ev-values	sources of V0659
+\\mathrm\{wd\}	\mathrm{wd}	ax:ev-enclosure	enclosure width
+\\underline K|\\overline K	\underline K,\overline K	ax:ev-enclosure	rational enclosure bounds
+\\mathsf\{Ev\}	\mathsf{Ev}	def:ev-entry	evaluator entry point
+\\mathscr D_\{\\rm ev\}	\mathscr D_{\rm ev}	def:ev-entry	evaluator domain
+\\mathsf s_j	\mathsf s_j	def:ev-entry	series terms
+\\operatorname\{tail\}	\operatorname{tail}_J	def:ev-entry	certified tail bound
+X_\{d_	X_{d_i}	def:ev-entry	line coordinates of fixed vertices
+\\mathsf p_\\star|q_\\star	\mathsf p_\star, q_\star	calc:ev-fast	numerator and pole of the fast evaluator
+(?<![A-Za-z\\])k_U(?![A-Za-z])	k_U	calc:ev-fast	maximal power of $U$ dividing $\mathsf p_\star$
+\\alpha'_c	\alpha'_c	calc:ev-fast	chain exponent on $G$

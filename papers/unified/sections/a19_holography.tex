@@ -1,0 +1,279 @@
+\Needspace{22\baselineskip}
+\section{Twisted holography: fan polynomials, brane columns, stable inverse}\label{sec:app-holography}
+\storyline{Which derivations stand behind Theorems~\ref{thm:holo-fanclosed}, \ref{thm:holo-chain}, \ref{thm:holo-stable}?}{Calculation~\ref{calc:app-holo-fanclosed}, Theorem~\ref{thm:app-holo-onesided}}
+
+\subsection{Fan polynomials at all genera}\label{sec:app-holo-fan}
+
+\begin{calculation}[Proof of Theorem~\ref{thm:holo-fanclosed}; \status{P+C}]\label{calc:app-holo-fanclosed}
+$n=0$: $P_0=1$. $m\ge2$, $V=\C^N$, $P_\rho$ on $V^{\otimes m}$, $\Sigma_{C_m}=\sum_{\rho\in C_m}P_\rho$, $\mathbf F^{(i)}=\mathbf F$ on factor $i$.
+
+\step{1}{Operator form} Lemma~\ref{lem:holo-fanmodel}; $\mathbf K$: $\tr(\bar{\mathbb H}^{\otimes m}\mathbf K)=\tr(\ad^m_{\bar{\mathbb H}}(\mathbf D)\mathbf E)$; $\mathbf T_w$: $\tr w(\bar{\mathbb H})=\tr(\bar{\mathbb H}^{\otimes m}\mathbf T_w)$:
+\begin{equation*}
+\begin{gathered}
+\langle\tr(\mathbb H^{\otimes m}A)\tr(\bar{\mathbb H}^{\otimes m}B)\rangle=\textstyle\sum_\eta\tr(AP_\eta^{-1}BP_\eta),\qquad \tr(\mathbb H^m\mathbf F)=\tr(\mathbb H^{\otimes m}\mathbf F^{(1)}P_\varsigma),\\
+G=\sum_{i=1}^m\tr\big(\mathbf F^{(i)}\Sigma_{C_m}\mathbf K\big)=\sum_{k=0}^m\mathrm s_k\sum_{i=1}^m\langle\!\langle w_{k,i}\rangle\!\rangle,\qquad w_{k,i}=\prod_{j=1}^m\big(\mathbf F^{\delta_{ij}}\bar{\mathbb H}\mathbf L_j\big),\qquad \langle\!\langle w\rangle\!\rangle=\tr(\Sigma_{C_m}\mathbf T_w).
+\end{gathered}
+\end{equation*}
+\step{2}{Hook characters} $\chi^\lambda(\Sigma_{C_m})=0$ unless $\lambda=(m-r,1^r)$; $f^{(m-r,1^r)}=\binom{m-1}r$, $\dim S_{(m-r,1^r)}V=A_r/(m\,r!\,(m-1-r)!)$:
+\begin{equation*}
+\begin{gathered}
+\Sigma_{C_m}=\sum_{r=0}^{m-1}(-1)^rr!\,(m-1-r)!\,e_{(m-r,1^r)},\\
+\tr(\Sigma_{C_m}P_\rho)=\frac1m\sum_{r=0}^{m-1}A_r\,\hat\chi_r(\mu(\rho)),\qquad \sum_r\hat\chi_r(\mu)y^r=\frac{\prod_a(1-y^{\mu_a})}{1-y}.
+\end{gathered}
+\end{equation*}
+\step{3}{Weingarten} $w=\mathbf V_1\bar{\mathbb H}^{e_1}\cdots\mathbf V_g\bar{\mathbb H}^{e_g}$, $e_a\ge1$; $GL(N)$-invariance, $\mathbf V_a$ followed by $\mathbf V_{\rho(a)+1}$:
+\begin{equation*}
+\begin{gathered}
+\langle\!\langle w\rangle\!\rangle=\textstyle\sum_{\rho\in S_g}c_\rho\prod\tr(\cdots),\qquad \sum_\rho N^{\#\mathrm{cyc}(\pi\rho)}c_\rho=\tr(\Sigma_{C_m}P_{\pi}),\\ \mu(\pi)=\big(\textstyle\sum_{a\in\gamma}e_a\big)_{\gamma\in\mathrm{cyc}(\pi)},\\
+\mathrm{Wg}(1^3)=\tfrac{N^2-2}{N(N^2-1)(N^2-4)},\qquad \mathrm{Wg}(21)=\tfrac{-1}{(N^2-1)(N^2-4)},\qquad \mathrm{Wg}(3)=\tfrac2{N(N^2-1)(N^2-4)},\\
+\mathrm{Wg}(1^2)=\tfrac1{N^2-1},\qquad \mathrm{Wg}(2)=\tfrac{-1}{N(N^2-1)}.
+\end{gathered}
+\end{equation*}
+$S_1=\sum_a[r\ge e_a]$, $S_2=\sum_a[r\ge m-e_a]$, $\hat\chi_r(e)=1-S_1+S_2$, $\langle\!\langle\cdot\rangle\!\rangle_{\mathbf D\mathbf E\mathbf F}:=m[\tr\mathbf D\mathbf E\mathbf F]\langle\!\langle\cdot\rangle\!\rangle$, $(\mathbf V,\mathbf V')\in\{(\mathbf D,\mathbf E\mathbf F),(\mathbf F,\mathbf D\mathbf E)\}$:
+\begin{equation*}
+\begin{aligned}
+\langle\!\langle(\mathbf F,\mathbf D,\mathbf E)\rangle\!\rangle_{\mathbf D\mathbf E\mathbf F}&=\textstyle\sum_rA_r\Big(\tfrac1{N(N+1)(N+2)}-\tfrac{S_1}{N(N-1)(N+2)}+\tfrac{S_2}{N(N+1)(N-2)}\Big),\\
+\langle\!\langle(\mathbf D,\mathbf F,\mathbf E)\rangle\!\rangle_{\mathbf D\mathbf E\mathbf F}&=\textstyle\sum_rA_r\Big(\tfrac1{N(N+1)(N+2)}+\tfrac{S_1}{N(N^2-1)(N+2)}+\tfrac{S_2}{N(N^2-1)(N-2)}\Big),\\
+\langle\!\langle(\mathbf V,\mathbf V')^{(e,m-e)}\rangle\!\rangle_{\mathbf D\mathbf E\mathbf F}&=\textstyle\sum_rA_r\Big(\tfrac{1-[r\ge e]-[r\ge m-e]}{N^2-1}-\tfrac1{N(N^2-1)}\Big),\\
+\langle\!\langle\mathbf D\mathbf E\mathbf F\,\bar{\mathbb H}^m\rangle\!\rangle_{\mathbf D\mathbf E\mathbf F}&=\textstyle\sum_rA_r\,\tfrac1N,\qquad (\mathbf D\mathbf F,\mathbf E),\ k=0:\ 0 .
+\end{aligned}
+\end{equation*}
+\step{4}{Runs} $\Sigma'=\sum_{k=1}^{m-1}\mathrm s_k$, $(\cdot)_+=\max(\cdot,0)$; run lengths:
+\begin{equation*}
+\begin{gathered}
+(\mathbf F,\mathbf D,\mathbf E)=(k-j,m-k,j),\ 1\le j<k;\qquad (\mathbf D,\mathbf F,\mathbf E)=(l,m-k-l,k),\ 1\le l<m-k;\\
+(\mathbf D,\mathbf E\mathbf F)=(m-k,k),\ i=1;\qquad k=m:\ (\mathbf F,\mathbf D\mathbf E)=(m-j,j),\ 1\le j<m,\ \text{and}\ \mathbf D\mathbf E\mathbf F\,\bar{\mathbb H}^m;\\
+\textstyle\sum_jS_1=2\min(r,k-1)+(k-1)[k\ge m-r],\qquad \sum_jS_2=2(k+r-m)_++(k-1)[k\le r],\\
+\textstyle\sum_lS_1=2\min(r,m-k-1)+(m-k-1)[k\le r],\qquad \sum_lS_2=2(r-k)_++(m-k-1)[k\ge m-r],\\
+\textstyle\sum_{k=0}^m\mathrm s_k(k-a)_+=(-1)^{m-1-a}\binom{m-2}{a-1},\qquad \sum_{k=0}^m\mathrm s_k[k\ge a]=(-1)^{m-a}\binom{m-1}{a-1},\\
+\textstyle\sum_{k=0}^m\mathrm s_kq(k)\big|_{\deg q<m}=0;
+\end{gathered}
+\end{equation*}
+\begin{equation*}
+\begin{aligned}
+&\Sigma'(k-1)=(-1)^m-m+1,\quad \Sigma'(m-k-1)=1-(-1)^m(m-1),\quad \Sigma'1=-(-1)^m-1,\\
+&\Sigma'2\min(r,k-1)=2(-1)^m-2r-2(-1)^{m-r}\tbinom{m-2}r,\quad \Sigma'2(k+r-m)_+=-2(-1)^r\tbinom{m-2}{r-1}-2r,\\
+&\Sigma'(k-1)[k\ge m-r]=-(-1)^r\tbinom{m-2}{r-1}+(m-r-1)\epsilon^{(1)}_r-(m-1),\\
+&\Sigma'(k-1)[k\le r]=(-1)^m-(-1)^{m-r}\tbinom{m-2}r+(-1)^{m-r}r\tbinom{m-1}r,\\
+&\Sigma'2\min(r,m-k-1)=2-2r(-1)^m-2\epsilon^{(2)}_r,\quad \Sigma'2(r-k)_+=-2r(-1)^m-2(-1)^{m-r}\tbinom{m-2}{r-1},\\
+&\Sigma'(m-k-1)[k\le r]=-(-1)^m(m-1)+(m-r-2)(-1)^{m-r}\tbinom{m-1}r+(-1)^{m-r}\tbinom{m-2}r,\\
+&\Sigma'(m-k-1)[k\ge m-r]=(r-1)\epsilon^{(1)}_r+1+(-1)^r\tbinom{m-2}{r-1},\quad \Sigma'[k\ge m-r]=\epsilon^{(1)}_r-1,\\
+&\Sigma'[k\le r]=-(-1)^m+(-1)^{m-r}\tbinom{m-1}r,\quad \textstyle\sum_{j=1}^{m-1}\big(1-[r\ge j]-[r\ge m-j]\big)=m-1-2r;
+\end{aligned}
+\end{equation*}
+Step 3 summed over Step 4: $\Psi_{m,r}$ of \eqref{eq:holo-hook}.
+
+\step{5}{Sum over hooks} $B^{\rm h}_r=N^{\overline{m+1-r}}(N-1)^{\underline r}$, $(-1)^r(N-1)^{\underline r}=(1-N)^{\overline r}$, Vandermonde for rising factorials:
+\begin{equation*}
+\begin{gathered}
+(m+1)A_r=B^{\rm h}_r-B^{\rm h}_{r+1},\qquad \textstyle\sum_r\binom Mrx^{\overline{M-r}}y^{\overline r}=(x+y)^{\overline M},\qquad \sum_r\binom Mrx^{\overline{M+1-r}}y^{\overline r}=x(x+y+1)^{\overline M},\\
+\textstyle\sum_rA_r=\frac{N^{\overline{m+1}}-N^{\underline{m+1}}}{m+1},\qquad \sum_rrA_r=\frac1{m+1}\Big(\frac{N^{\overline{m+2}}-N^{\underline{m+2}}}{m+2}-N^{\overline{m+1}}-mN^{\underline{m+1}}\Big),\\
+\textstyle\sum_rA_r\epsilon^{(1)}_r=N\,m!,\qquad \sum_rrA_r\epsilon^{(1)}_r=\frac{(m-1)N(1-N)}2m!,\qquad \sum_rA_r\epsilon^{(2)}_r=\frac{N(N+1)}2m!;\\
+m\ \text{odd}:\ (m+1)(m+2)(N^2-1)P_n=(N+m+1)N^{\overline{m+1}}-(N-m-1)N^{\underline{m+1}}-(m+2)!,\\
+m\ \text{even}:\ (m+1)(m+2)(N^2-1)(N^2-4)P_n\\
+=N^2\big(N^{\overline{m+2}}-N^{\underline{m+2}}\big)-2(m+2)N\big(N^{\overline{m+1}}-N^{\underline{m+1}}\big)-(m+2)!\,N(N^2-2);
+\end{gathered}
+\end{equation*}
+$m=n+1$: \eqref{eq:holo-fanclosed}.
+\end{calculation}
+\origin{colour factor of the $Q_n$ fan: hook characters of $\Sigma_{C_m}$ and Weingarten functions \cite{Collins2003,CollinsSniady2006}.}
+\replay{\Repo{explore/twisted-holography-N4/handle-polynomials/hook_weingarten.py}; \Repo{explore/twisted-holography-N4/handle-polynomials/closed_form.py}.}
+
+\subsection{Columns of the relative brane cycle; lifted translates}\label{sec:app-holo-columns}
+
+\begin{calculation}[Column layout of Theorem~\ref{thm:holo-chain}; \status{C}]\label{calc:app-holo-columns}
+Pauli basis $\sigma_i/2$; scalar components $=$ vectors of \cite{ChoiKimLeePark2022}, $\beta_m$ components $=\ii\times$ fermions there; subset $13$ enters $\beta_2$ with sign $-1$:
+\begin{equation*}
+\begin{gathered}
+\tr(t_it_j)=\tfrac12\delta_{ij},\qquad \tr(t_it_jt_l)=\tfrac{\ii}4\epsilon_{ijl};\\
+\begin{array}{l|ccccc}
+\text{column}&\mathfrak b_0&\mathfrak b_1&\mathfrak b_2&\mathfrak b_3&\mathfrak b_{\rm ctr}\\\hline
+\text{nonzero rational coefficients}&1&61&184&118&144\\
+\text{physical letters, fermions}&3,3&4,2&5,1&6,0&\\
+\text{terms of }\mathfrak Z&24&1374&4380&2832&
+\end{array}\\
+(Q_0+\Delta_{\rm BV})\mathfrak Z=-\mathrm D_r(\text{three }\mathfrak b_{\rm ctr}):\ 7{,}944\ \text{coefficients};\qquad \textstyle\int\mathfrak Z:\ 624\ \text{components}\ (\fgl_2),\ 81\ (\fsl_2);\\
+\text{cochains}=\text{products of quadratic traces and}\le1\ \text{cubic trace};\\
+\dim(\text{singlets})=\dim(\text{weight }0)-\dim(\text{weight }1).
+\end{gathered}
+\end{equation*}
+$\mathrm{U}(2)$: central letters free graded-commutative, zero differential; $182$ graviton classes at $\ell=7$.
+\end{calculation}
+\replay{\Repo{explore/twisted-holography-N4/finiteN_k2/threshold/primitive.json}; types $\mathrm T,\mathrm M,\mathrm P,\mathrm{MM},\mathrm R$: \Repo{code/holography/bg_complex.py}.}
+
+\begin{lemma}[Descent and relations of $\widehat{\mathsf T}$; \status{P}]\label{lem:app-holo-descent}
+\begin{equation*}
+[\widehat{\mathsf T},\{\mathrm P_\varnothing,-\}]=[\widehat{\mathsf T},\{\mathrm{MM}_\varnothing,-\}]=[\widehat{\mathsf T},\mathrm D_r]=0\ \ \text{on }R_N(k);\qquad [\widehat{\mathsf T},\widehat{\mathsf T}']=\widehat{[\mathsf T,\mathsf T']}=0 .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Empty $\mathrm P,\mathrm{MM}$: flavour commutators, diagonal traces of $J_{\mathsf T}$ zero; empty $\mathrm R$: opposite copies of $\mathrm R_{\mathfrak a}$; $J_{\mathsf T}$ flavour-neutral.
+\begin{equation*}
+\mathsf TJ_{\mathsf T'}-(-1)^{|\mathsf T||\mathsf T'|}\mathsf T'J_{\mathsf T}=0\qquad\big(\text{sign }(-1)^{|\mathsf T|}\text{ through }\bar\chi\text{ in }\mathsf T\mathrm P_{\mathsf T'c};\ [\mathsf T,\mathsf T']c=0\big).\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{calculation}[Lifted chains and translates; \status{C}]\label{calc:app-holo-chains}
+\begin{equation*}
+\begin{gathered}
+\begin{array}{l|l|r|r|r}
+\text{chain}&\text{terms at }a=0,\dots,4&\text{relative preimage}&\text{differential terms}&\text{residual}\\\hline
+\widehat{\mathsf T}_1\mathfrak Z&53,\ 4043,\ 18872,\ 22536,\ 5224&24{,}542&55{,}409&0\\
+\widehat{\mathsf T}_{z_1}\mathfrak Z&165,\ 10887,\ 41532,\ 36630,\ 5664&40{,}872&94{,}071&0
+\end{array}\\
+\begin{array}{r|r|r|r}
+|I|&\text{subsets}&\text{monomials of }\mathsf T_I\mathcal O'_0&\text{scalar-free}\\\hline
+0&1&81&0\\ 1&3&159&0\\ 2&3&272&3\\ 3&1&406&19
+\end{array}\qquad
+\begin{gathered}
+\text{charge of flavour }i:\ 4+\mathbf 1_{i\in I};\\
+(m+1)\,\mathrm{jet}(X_{m+1,n,S})=|S|\,\mathrm{jet}(X_{m,n,S});\\
+300\ \text{letter},\ 420\ \text{Taylor},\ 80\ \text{trace identities}
+\end{gathered}
+\end{gathered}
+\end{equation*}
+$Q_{\rm rel}$, derivative-free: two-index $\mapsto$ scalar commutators, three-index $\mapsto$ scalar--fermion commutators.
+\end{calculation}
+\replay{\Repo{explore/twisted-holography-N4/finiteN_k2/supertranslations/verify.py}; \Repo{explore/twisted-holography-N4/finiteN_k2/supertranslations/jet_checks.py}.}
+
+\subsection{The stable inverse}\label{sec:app-holo-stable}
+
+\begin{definition}[One-sided complex]\label{def:app-holo-onesided}
+$\mathcal V$: graded-symmetric polynomials in $\mathrm T_w$ ($w\ne\varnothing$), $\mathrm M^{ab}_w$ (all $w$), $\mathrm P^{ab}_w$ ($w\ne\varnothing$), charge $(N^k;N^k)$; $\mathcal W\subset\mathcal V$: $\det^N\otimes\det^N$ semi-invariants of $GL_k\times GL_k$:
+\begin{equation*}
+\begin{gathered}
+d_{\mathcal W}=Q_0+\Delta,\qquad \Delta=\textstyle\sum_a\Tr\,\partial_{\bar\chi_a}\partial_{u_a},\qquad \mathcal W\hookrightarrow\mathcal V\twoheadrightarrow R_N(k)\ \text{chain maps};\\
+a=\#\mathrm P:\ Q_0:a\mapsto a,\ \ \Delta:a\mapsto a-1;\qquad Q_0:\ell\mapsto\ell+1,\ \ \Delta:\ell\mapsto\ell;\\
+D_s=\operatorname{span}\{(\rho,\mu)\}\ \eqref{eq:holo-polar},\quad R_s\subset D_s\ \text{polynomial},\quad \varepsilon_i=(-1)^{\#\{j<i:\,j\in H\}}.
+\end{gathered}
+\end{equation*}
+\end{definition}
+
+\begin{lemma}[Jucys--Murphy; \status{P}]\label{lem:app-holo-JM}
+$A=\{a_1<\dots<a_r\}$, $J_{a_t}:=J^{\{a_1,\dots,a_{t-1}\}}_{a_t}$, $p_r(t)=\prod_{v=-r}^r(t-v)$, $c(\square)$ the content:
+\begin{equation*}
+\begin{gathered}
+\text{(i)}\ G^\pm_A(t)=\textstyle\prod_{t'=1}^r(t\pm J_{a_{t'}})\ \text{(every order)},\quad G^\pm_{A\cup\{i\}}(t)=G^\pm_A(t)(t\pm J^A_i),\quad [J^A_i,\C[S_A]]=0;\\
+\text{(ii)}\ J_{a_t}\ \text{diagonal on the seminormal basis, eigenvalue}\ c(\text{box of }a_t);\\ \text{(iii)}\ G^\pm_A(t)|_{\mathbb S_\lambda}=\textstyle\prod_{\square\in\lambda}(t\pm c(\square));\\
+\text{(iv)}\ k>|A|:\ (k-J^A_i)^{-1}=\frac{p_r(k)-p_r(t)}{(k-t)\,p_r(k)}\Big|_{t=J^A_i}\in\Q[J^A_i];\\
+\text{(v)}\ G^-_A(k)\ \text{invertible}\iff k\ge|A|,\qquad \ker\big(\cdot\,G^+_{[s]}(N)\big)=\textstyle\bigoplus_{\ell(\lambda)>N}\C[S_s]_\lambda .
+\end{gathered}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+(i) $i$ inserted into $\pi\in S_A$ as a fixed point (factor $t$) or after $j$, $\pi\mapsto\pi(j\,i)$ (factor $\pm1$) \cite{Jucys1974}. (ii) \cite{Jucys1974,Murphy1981}. (iii) (i), (ii).
+\begin{equation*}
+\begin{gathered}
+\text{(iv)}\ c(\text{box added to }\mu\vdash r)\in[-r,r]:\ p_r(J^A_i)=0,\ p_r(k)\ne0;\\
+\text{(v)}\ \textstyle\prod(k-c)=0\iff\lambda_1\ge k+1,\qquad \prod(N+c)=0\iff\ell(\lambda)\ge N+1 .
+\end{gathered}\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{lemma}[Gram kernel; Weingarten; \status{P}]\label{lem:app-holo-Wg}
+$\Upsilon_N:\C[S_s]\to\operatorname{End}((\C^N)^{\otimes s})$, $\rho\mapsto P_\rho$; $\mathsf t_\rho(X_1,\dots,X_s)=\Tr(P_\rho X_1\otimes\cdots\otimes X_s)$; $\varepsilon(\pi)=\sgn(\pi)\pi$:
+\begin{equation*}
+\begin{gathered}
+\Tr(P_\rho^{-1}P_\pi)=N^{\#\mathrm{cyc}(\rho^{-1}\pi)},\qquad \ker\Upsilon_N=\textstyle\bigoplus_{\ell(\lambda)>N}\C[S_s]_\lambda=\{\rho:\rho\,G^+_{[s]}(N)=0\},\\
+\mathsf t_\rho|_{N\times N}=0\iff\rho\in\ker\Upsilon_N;\qquad N\ge s:\ G^+(N)^{-1}=\mathrm{Wg}(\cdot,N)=\frac1{s!^2}\sum_\lambda\frac{f_\lambda^2\chi^\lambda}{s_\lambda(1^N)};\\
+k\ge s:\ G^-(k)^{-1}=\varepsilon\,\mathrm{Wg}(\cdot,k)=(-1)^s\mathrm{Wg}(\cdot,-k).
+\end{gathered}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+$\Tr P_\pi=N^{\#\mathrm{cyc}(\pi)}$; Schur--Weyl $\Upsilon_N=\bigoplus_{\ell(\lambda)\le N}\operatorname{End}\mathbb S_\lambda$; Lemma~\ref{lem:app-holo-JM}(iii); trace pairing \cite{Procesi1976,Razmyslov1974,Collins2003,CollinsSniady2006}; $\varepsilon G^+(k)=G^-(k)$. \qedhere
+\end{proof}
+
+\begin{proposition}[Diagram basis; \status{P}]\label{prop:app-holo-FFT}
+$k\ge s$: diagrams form a basis of $\mathcal W_s[\det^{-1}]$, and $\mathcal W_s=R_s$.
+\end{proposition}
+\begin{proof}
+$f=(\det\mathrm M_\varnothing)^N\tilde f$, $\tilde f=\tilde f\big(1,\bar\chi_av_j,(\bar v_i\chi)\mathrm M_\varnothing^{-1},\bar v_iu,x\big)$ by right invariance; first fundamental theorem for $GL_k$ \cite{Howe1989}:
+\begin{equation*}
+\begin{gathered}
+\text{vectors}\ \bar\chi_av_j,\ \ \text{covectors}\ (\bar v_i\chi)\mathrm M_\varnothing^{-1},\ \bar v_iu\ \Rightarrow\ \text{polynomials in }y,h;\\
+\C[\mathrm{Bij}(A,\rho(A))]\xrightarrow{\ \pm\Upsilon_k\ }\text{invariants},\quad \text{injective}\iff k\ge|A| .
+\end{gathered}\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{lemma}[$\Delta$ on diagrams; homotopy; regularity; \status{P}]\label{lem:app-holo-Dd}
+Row $i\in H$; $\mathrm{pr}_{y^s}$ the projection on $D^{y^s}_s$:
+\begin{equation*}
+\begin{gathered}
+\mathbf g(\rho,\mu)=(\rho G^-_{A(\mu)}(k),\mu),\qquad d(\rho,\mu)=\textstyle\sum_{i\in H}\varepsilon_i(\rho,\mu_{i\to x}),\\ \mathsf s_0(\rho,\mu)=\frac1{s-|Y|}\sum_{i\in X}\varepsilon_i(\rho,\mu_{i\to h}),\\
+\Delta_1(\rho,\mu)=\varepsilon_i\big(\rho(k-J^{A\setminus i}_i),\mu_{i\to x}\big),\qquad \Delta_2(\rho,\mu)=\varepsilon_i\big(\rho(N+J^Y_i),\mu_{i\to y}\big),\\ \Delta_1^2=\Delta_2^2=[\Delta_1,\Delta_2]_+=0,\qquad
+\mathbf g\Delta_1=d\,\mathbf g,\qquad d\mathsf s_0+\mathsf s_0d=1-\mathrm{pr}_{y^s};\\ k\ge s:\ \mathcal S:=\mathbf g^{-1}\mathsf s_0\mathbf g:\ (\rho,\mu)\mapsto\tfrac1{s-|Y|}\textstyle\sum_{i\in X}\varepsilon_i\big(\rho(k-J^A_i)^{-1},\mu_{i\to h}\big),\\
+\Delta_1\mathcal S+\mathcal S\Delta_1=1-\mathrm{pr}_{y^s},\qquad \Delta R_s\subset R_s,\qquad \mathcal SR_s\subset R_s .
+\end{gathered}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+$\partial_{u}$: $h_{i\rho(i)}\to\bar\chi v_{\rho(i)}$; contributions:
+\begin{equation*}
+\begin{gathered}
+x\partial\ \text{on the same factor}:\ \textstyle\sum_a\delta_{aa}=k;\qquad \text{row }j\in A\setminus i:\ -\varepsilon_i(\rho(ij),\mu_{i\to x});\\
+\partial(\det\mathrm M_\varnothing)^N:\ N;\qquad \partial\mathrm M_\varnothing^{-1}:\ (\rho(il),\mu_{i\to y}),\ l\in Y;\qquad \text{per row}\ d_i\mathsf s_i+\mathsf s_id_i=1,\ \text{cross terms cancel}.
+\end{gathered}
+\end{equation*}
+$\mathbf g\Delta_1=d\mathbf g$, $\mathbf g^{-1}$: Lemma~\ref{lem:app-holo-JM}(i),(v). Regularity: $T_i:=\varepsilon_i\Delta^{(i)}_1:(\rho,\mu)\mapsto(\rho(k-J^{A\setminus i}_i),\mu)$ polynomial, $(k-J^A_i)^{-1}\in\Q[T_i]$ (iv). \qedhere
+\end{proof}
+
+\begin{proposition}[Terminal term; order independence; \status{P}]\label{prop:app-holo-term}
+$k\ge s$, $\Delta v=0$, $\mathrm{pr}_r$ the projection on $|Y|=r$, $\mathcal Hv$ the sum of the $\mathcal S\,\mathrm{pr}_r$-corrections:
+\begin{equation*}
+\begin{gathered}
+\mathcal T(v)=(1-\Delta\mathcal S\,\mathrm{pr}_{s-1})\cdots(1-\Delta\mathcal S\,\mathrm{pr}_0)v,\qquad v=\Delta\mathcal Hv+\mathcal T(v),\qquad \mathcal T(v)\in D^{y^s}_s;\\
+v\in R_s\Rightarrow\mathcal Hv,\mathcal T(v)\in R_s;\qquad \text{antifield}\ge1:\ \mathcal T(v)=0;\\
+\mathcal T(\rho,x^s)=(-1)^s\big(\rho\,G^+_{[s]}(N)G^-_{[s]}(k)^{-1},y^s\big),\qquad \mathcal T|_{\mathbb S_\lambda}=(-1)^s\prod_{\square}\frac{N+c(\square)}{k-c(\square)}=(-1)^s\frac{\dim \mathbb S^{GL_N}_\lambda}{\dim \mathbb S^{GL_k}_{\lambda^{\rm t}}} .
+\end{gathered}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+$\mathrm{pr}_{<r}v=0$: $\Delta_1\mathrm{pr}_rv=0$, $\mathrm{pr}_r v=\Delta_1\mathcal S\,\mathrm{pr}_rv$ (Lemma~\ref{lem:app-holo-Dd}); after $r=s-1$: $y^s$, antifield $0$. Pure $x$, each step $-\Delta_2\mathcal S$:
+\begin{equation*}
+\begin{gathered}
+\mathcal T(v)=\frac{(-1)^s}{s!}\sum_{o\in S_s}\rho\prod_{t=1}^s(k-J_{o_t})^{-1}(N+J_{o_t})=(-1)^s\rho\,G^+(N)G^-(k)^{-1}\quad\text{(Lemma~\ref{lem:app-holo-JM}(i))},\\
+s_\lambda(1^N)=\frac{\prod(N+c)}{h_\lambda} .
+\end{gathered}\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{corollary}[Stable one-sided quasi-isomorphism; \status{P}]\label{cor:app-holo-qis}
+$k\ge s$:
+\begin{equation*}
+H(R_s,\Delta)=R_s\cap D^{y^s}_s\cong\textstyle\bigoplus_{\ell(\lambda)\le N,\ \lambda_1\le k}\mathbb S_\lambda\otimes \mathbb S_\lambda\ \ (\text{antifield }0),\qquad \int:H(R_s,\Delta)\xrightarrow{\ \cong\ }(C_N)_s .
+\end{equation*}
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:app-holo-term}; $\wedge^\bullet(\C^N\otimes\C^k)=\bigoplus_{\lambda\subseteq N\times k}\mathbb S_\lambda\otimes \mathbb S_{\lambda^{\rm t}}$ \cite{Howe1989}; $\lambda_1\le s\le k$; $\int(\det\mathrm M_\varnothing)^N\mathsf t_\rho=\mathsf Z_k(N)\mathsf t_\rho$. \qedhere
+\end{proof}
+
+\begin{lemma}[Vacuum; \status{P}]\label{lem:app-holo-vac}
+\begin{equation*}
+\textstyle\int(\det\mathrm M_\varnothing)^N=\det(\partial_A)^N(\det A)^N=\prod_{t=1}^N\prod_{j=0}^{k-1}(t+j)=\mathsf Z_k(N)\ne0 .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Cayley: $\det(\partial_A)(\det A)^t=t(t+1)\cdots(t+k-1)(\det A)^{t-1}$. \qedhere
+\end{proof}
+
+\begin{theorem}[One-sided stable lift; \status{P+C}]\label{thm:app-holo-onesided}
+Tree level, rank $N$, maximal letter number $L$, $k\ge L$: every class of $H(C_N,Q_0)$ is $\int$ of a cycle of $(\mathcal W,d_{\mathcal W})$ in traces, $\mathrm M$, $\mathrm P$; $\int:(\mathcal W,d_{\mathcal W})\simeq(C_N,Q_0)$.
+\end{theorem}
+\begin{proof}
+Letter content $\mu$: $S_\mu$-invariants, $s=|\mu|\le L$; $\Delta,\mathcal S,\mathrm{pr}_r$ commute with slot relabelling: $\mathcal H,\mathcal T$ descend.
+\begin{equation*}
+\begin{gathered}
+Q_0\tilde c\mapsto(\rho,x^s),\ \ \rho\in\ker\Upsilon_N\ \text{(Lemma~\ref{lem:app-holo-Wg})}\ \Rightarrow\ \mathcal T(Q_0\mathfrak b_0)=0;\qquad \Delta Q_0\mathfrak b_j=-Q_0\Delta\mathfrak b_j=Q_0^2\mathfrak b_{j-1}=0,\\
+\text{antifield}(Q_0\mathfrak b_j)=j\ge1\ \Rightarrow\ \mathcal T(Q_0\mathfrak b_j)=0,\ \ \Delta\mathfrak b_{j+1}=-Q_0\mathfrak b_j;\qquad \mathfrak b_j\in R=\mathcal W;\qquad d_{\mathcal W}\mathfrak Z_c=0 .
+\end{gathered}
+\end{equation*}
+Lemmas~\ref{lem:app-holo-Dd}, \ref{lem:app-holo-vac}, Proposition~\ref{prop:app-holo-FFT}; Corollary~\ref{cor:app-holo-qis} on $E_1$ of the letter filtration. \qedhere
+\end{proof}
+\origin{Berezin integral of the giant-graviton complex: Jucys factorization of the polarized differential, Weingarten inverse.}
+\replay{over $\Q$: Lemma~\ref{lem:app-holo-JM}, $s\le6$; Weingarten $s\le5$; marks $3^s$, $s\le6$; orders $s!$, $s\le5$; regularity in $\Z[m_{ab}]$:}
+\replay{\Repo{explore/twisted-holography-N4/finiteN_k2/stable-proof/diagram_checks.py};}
+\replay{$4788$ identities at $(k,N)\in\{(1,1),(1,2),(1,3),(2,1),(2,2),(2,3),(3,1)\}$; lifts of $\tr(\beta_2\beta_1^2)$ at $k=6$ (columns $1,528,4242,6073$);}
+\replay{$\mathrm{Alt}_3$ at $(6,2)$, $\mathrm{Alt}_4$ at $(7,3)$; control $N=2$: $\mathcal T(Q_0\mathfrak b_0)\ne0$: \Repo{explore/twisted-holography-N4/finiteN_k2/stable-proof/native_checks.py}.}
+\replay{all certificates of Sections~\ref{sec:holography}, \ref{sec:bulk}: \Repo{notes/twisted-holography-paper/CHECKS.md}; \Repo{explore/twisted-holography-N4/boundary_bulk_all_orders/run_checks.py}.}

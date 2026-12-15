@@ -1,0 +1,14 @@
+# label	name	formula	scope	origin	status
+prop:eleven-koszul	further-twist cohomology	\mathrm H^{\rm odd}=A_\perp/(p^\perp),\ \mathsf g\mathrm H^{\rm ev}=0	planar part of $p$ nonzero, all $\mathsf g$	Koszul complex of $\delta_{\rm ft}$	P+C
+prop:eleven-locality	no uniform local contraction	\delta_{\rm ft}\mathfrak k+\mathfrak k\delta_{\rm ft}\ne\mathrm{id}	every constant-coefficient finite-order $\mathfrak k$, each $\mathsf g$	Koszul complex of $\delta_{\rm ft}$	P
+prop:eleven-X8	membrane charge	X_8=-\mathrm c_4/24,\ \int\mathcal C_3\wedge X_8=-24\int\mathcal C_3	$\R\times\mathcal E\times\mathrm{K3}_1\times\mathrm{K3}_2$	Chern--Weil classes of $\mathrm{K3}_1\times\mathrm{K3}_2$	P
+prop:eleven-flux	Kummer flux checks	N_{\rm M2}=24-8r\in\{24,16,0\}	$r\in\{0,1,3\}$ exceptional pairs	membrane source equation	P
+prop:eleven-c4	fourth Chern symbol	X_8\mapsto-\frac1{24}(\frac{\ii}{2\pi})^4\mathfrak C_{4,1}	four vector waves, one potential	Chern--Weil $\mathrm c_4$ of $\mathfrak R_i$	P+C
+prop:eleven-closure	closure of the five-field cocycle	Q_{\rm tw}\mathfrak C=0	strict quotient, every power of $\mathsf g$	tree differential $Q_{\rm tw}$	P+C
+prop:eleven-zeroproj	single insertion and self-bracket	\langle\{\mathfrak C,\mathfrak C\}\rangle_{3+6}=0	three-plus-six cycle; one-loop single insertion also $0$	BV weight $\mathrm w$, determinant character	P
+prop:eleven-density	density lift	\#\partial=8+s,\ \mathrm w=1+2s,\ \det^{-(1+s)}	order $\mathsf g^s$, flat translation-invariant local potential theory	density homotopy, Lemma~\ref{lem:eleven-tensor}	P
+thm:eleven-physical	first physical correction	\mathsf g=-\mathsf a^3,\ \beta_{\rm tw}=\mathsf a\beta_{\rm ph}/24	first order in $\beta_{\rm ph}$, every field arity, formal flat jets	stationary descent of $\mathcal C_3\wedge X_8$, metric transfer	P+C
+prop:eleven-cancel	cubic cancellation on the conserving cycle	-\tfrac{63\mathsf g\hbar^2}{256\pi^{10}}(1+\sigma_{\rm ph}^2)=0	mixed bracket plus $O_2$ on the three-plus-six cycle, $\sigma_{\rm ph}=\ii$	$\{\mathcal J_8,\mathcal J_8^{(2)}\}$ against $O_2$ ($\Uhol$, $\Ttop$, $\Jl$)	P+C
+lem:eleven-spinor	spinor ideal	\eqref{eq:eleven-spinor}	commuting spinors, arbitrary four-form	Gr\"obner basis and orbit test	P+C
+prop:eleven-massclass	unique mass-eight class	\dim\{\text{mass-eight classes}\}\le1	transferred minimal twist	mass and charge grading, integer elimination	P+C
+prop:eleven-second	second-order primitive	Q_{\rm tw}\mathcal J_8^{(2)}=-\tfrac12\{\mathcal J_8,\mathcal J_8\}	strict fields, $\mathsf g=1$ then restored	weight-fifteen Koszul vanishing	P+C

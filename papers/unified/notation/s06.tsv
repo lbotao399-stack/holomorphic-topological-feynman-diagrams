@@ -1,0 +1,49 @@
+# regex	symbol	label	meaning
+\\nu(?![A-Za-z])	$\nu$	prop:chain	number of chains
+v_\\pm|v_\+|v_-	$v_\pm$	prop:loc-kron|prop:chain	terminals
+(?<![A-Za-z\\])R_i(?![A-Za-z])	$R_i$	prop:spmove	chain resistance
+t\^\{\\rm red\}	$t^{\rm red}$	prop:spmove	reduced time
+\\mathsf w_i	$\mathsf w_i$	prop:spmove	current division
+\\sigma_\{i,k\}	$\sigma_{i,k}$	prop:spmove	barycentric weight
+\\hat\\lambda_i	$\hat\lambda_i$	prop:spmove	chain source
+Q_\{i,j\}	$Q_{i,j}$	prop:spmove	partial source sums
+\\varrho	$\varrho$	ax:ear	ear parameter
+t_\*	$t_*$	def:loc-contracted|ax:ear	retained time
+G\^\*	$G^*$	thm:duality	planar dual
+\\mathrm\{Y0\}|\\mathrm\{Y1\}	$\mathrm{Y0}$, $\mathrm{Y1}$	calc:reach	star moves
+\\mathcal R(?![A-Za-z])	$\mathcal R$	calc:reach	class reducible by S, P, Y0
+\\varsigma_\{\\rm ear\}	$\varsigma_{\rm ear}$	ax:ear	edge-permutation sign of the ear
+\\mathscr G_\{\\rm bc\}	$\mathscr G_{\rm bc}$	def:per-moves	$2$-connected loopless multigraphs
+\\mathrm\{nb\}	$\mathrm{nb}(v)$	def:per-moves	neighbours of $v$
+\\mathrm\{nf\}	$\mathrm{nf}(G)$	def:per-moves	normal form under $\mathrm S$, $\mathrm P$
+\\mathrm S_\{?[v0-9]|\\mathrm P_\{?ef	$\mathrm S_v$, $\mathrm P_{ef}$	def:per-moves	series and parallel moves
+\\mathcal N_c	$\mathcal N_c$	thm:per-nf	network substituted at the core edge $c$
+\\alpha_C	$\alpha_C$	thm:per-nf	core powers
+\\mathscr C	$\mathscr C$	thm:per-reach	class closed under $\mathrm S$, $\mathrm P$
+\\mathrm\{Be\}	$\mathrm{Be}_\Gamma(\alpha)$	cor:per-nfkernel	product of Gamma ratios
+G_\{6,10\}	$G_{6,10}$	calc:per-nfatlas	core with $6$ vertices, $10$ edges
+c_\{\\beta\\alpha\}	$c_{\beta\alpha}$	cor:per-nfkernel	coefficient of $I_q(\Gamma;\alpha)$ in $[\lambda^\beta]\mathcal K_\Gamma$
+\\boldsymbol\\theta	$\boldsymbol\theta\in\Delta_{\boldsymbol\theta}$	prop:reach-identities	fibre of a composite move
+\\varsigma_\{\\rm red\}	$\varsigma_{\rm red}$	prop:reach-identities	sign of a composite move
+\\hat z_v	$\hat z_v(\boldsymbol\theta;z)$	prop:reach-identities	vertex variables of eliminated sources
+\\mathfrak t\(	$\mathfrak t(\boldsymbol\theta)$	prop:reach-identities	source transfer
+\\mathrm\{Jac\}	$\mathrm{Jac}$	prop:reach-identities	Jacobian of loop currents
+\\mathbb T\(	$\mathbb T(G)$	prop:reach-spqr	SPQR tree
+\\Gamma_\{xy\}	$\Gamma_{xy}$	prop:reach-spqr	bridge of a separation pair
+\\mathsf W(?![A-Za-z])	$\mathsf W$, $\mathsf W(X)$	def:reach-w|lem:reach-states	sourced vertices of a state
+\\mathcal R\(	$\mathcal R(W)$	def:reach-w	reach at the source set $W$
+(?<![A-Za-z\\])K_X\(	$K_X(v)$	def:reach-w	component of $v$ in $G[X\cup v]$
+\\mathrm\{nb\}_X	$\mathrm{nb}_X(v)$	def:reach-w	neighbours of $K_X(v)$
+G\\langle	$G\langle X\rangle$	def:reach-w	torso of $V\setminus X$
+\\mathrm\{El\}	$\mathrm{El}_W(K)$	def:reach-w	eliminability
+\\operatorname\{Comp\}	$\operatorname{Comp}$	def:reach-w	vertex sets of components
+\\mathrm\{biv\}	$\mathrm{biv}$	def:reach-w	vertices of degree $2$
+\\mathfrak D(?=_|,|\$ a)|\\mathfrak b(?=_[trv](?![A-Za-z])|_\{t|_\{\\mathrm|'|\()|(?<=D,)\\mathfrak b	$(\mathfrak D,\mathfrak b)$, $\mathfrak b_t$, $\mathfrak D_0$	thm:reach-w	tree decomposition, bags, subtree
+\\mathrm\{par\}|\\mathrm\{top\}	$\mathrm{par}$, $\mathrm{top}$	thm:reach-w	parent node, topmost node
+\\operatorname\{tw\}	$\operatorname{tw}$	cor:reach-w	treewidth
+\\mathrm\{dp\}	$\mathrm{dp}_G(u,w)$	cor:reach-w	number of disjoint $u$--$w$ paths
+\\preceq_W	$\preceq_W$	cor:reach-w	rooted minor
+K_5\^[-+]|K_5\^\\pm	$K_5^\pm$	prop:reach-w-obs	obstruction graphs
+\\hat\{\\mathcal R\}	$\hat{\mathcal R}(W)$	calc:reach-w	one-step eliminable class
+K_4\^\{?P	$K_4^P$	calc:reach-w	subdivided Hamiltonian path of $K_4$
+\+_m	$+_m e$	calc:reach-w	path through $m$ added to $e$

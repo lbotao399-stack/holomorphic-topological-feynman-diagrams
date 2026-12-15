@@ -1,0 +1,5 @@
+# regex	symbol	label	meaning
+(?<![A-Za-z\\])h\((S|F)	$h(S)$	prop:local	cycle rank of a subgraph
+\\Theta_\{abc\}|\\Theta_\{[0-9]	$\Theta_{abc}$	prop:small	theta graph with chain lengths $a,b,c$
+(?<![A-Za-z\\])C_\{D\+1\}|(?<![A-Za-z\\])C_k(?![A-Za-z])	$C_k$	prop:small	$k$-cycle graph
+\\mathrm\{SP\}	$\mathrm{SP}$	calc:census	series--parallel graphs

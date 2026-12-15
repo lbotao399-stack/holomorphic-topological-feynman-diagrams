@@ -1,0 +1,43 @@
+# regex	symbol	label	meaning
+B_\{\\mathcal T\}|P_\{\\mathcal T\}	B_{\mathcal T}, P_{\mathcal T}	lem:ser-tree	tree rows of $B$, restriction to $\mathcal T$
+\\mathsf p\^\\circ	\mathsf p^\circ	prop:ser-numerator	scalar numerator $U^{n+H}\mathsf d$
+\\mathsf p(?![A-Za-z_\^])	\mathsf p	prop:ser-cert|prop:per-conv	numerator polynomial
+\\mathsf p_\\gamma|q_\\gamma	\mathsf p_\gamma, q_\gamma	lem:ser-augmented	cube components and poles
+s_j(?![A-Za-z])	s_j	prop:ser-chain	chain-edge orientation
+\\Gamma_i(?![A-Za-z])|e_i(?![A-Za-z])	\Gamma_i, e_i	prop:ser-chain	chain replaced by one edge
+\\alpha_i(?![A-Za-z])	\alpha_i	prop:ser-chain	chain exponent
+\\tau_\\Gamma	\tau_\Gamma	prop:ser-atlas	number of spanning trees
+j\(f\)	j(f)	prop:ser-atlas	first chord over $f$
+\\theta_k|\\theta_\{n	\theta_k	prop:ser-atlas	chord ratios
+\\mathbf x(?![A-Za-z])	\mathbf x	prop:ser-atlas	cube coordinates
+\\mathsf n_\{ej\}	\mathsf n_{ej}	prop:ser-atlas	monomial exponents of the chart
+U_\\square	U_\square	prop:ser-atlas	cube Kirchhoff polynomial
+\\varsigma_\\square	\varsigma_\square	prop:ser-atlas	cube orientation
+\\mathcal M_\\gamma	\mathcal M_\gamma	thm:ser-series	absolute moment
+\\mathcal S_\{\\bar k\}	\mathcal S_{\bar k}	thm:ser-series	partial sum
+\\mathcal B_\{	\mathcal B_{\bar k}	thm:ser-series	tail bound
+\\bar k(?![A-Za-z])	\bar k	thm:ser-series	truncation order
+\\delta(?![A-Za-z_\\])	\delta	thm:ser-series	certified width
+\\mathsf s_(?:k(?![A-Za-z])|\{2j)	\mathsf s_k	calc:ser-triangle	series terms
+\\mathsf K_e	\mathsf K_e	calc:ser-fork	normalized fork currents
+\\Gamma_\{\\rm five\}	\Gamma_{\rm five}	lem:ser-degree	five-loop forest
+\\mathsf Q(?![A-Za-z])	\mathsf Q	lem:ser-degree	frame change in $GL_H$
+\\mathsf u|\\mathsf v(?![A-Za-z])	\mathsf u, \mathsf v	lem:ser-degree	frame coordinates of $\lambda_5$
+\\mathrm [fgh]_e	\mathrm f_e, \mathrm g_e, \mathrm h_e	lem:ser-degree	frame polynomials
+\\langle uv\\rangle|\\langle12\\rangle	\langle uv\rangle	calc:ser-five	$\langle\lambda_u,\lambda_v\rangle$
+\\mathrm b_\{	\mathrm b_{ij}	calc:ser-five	bare five-loop coefficients
+\\mathsf B_	\mathsf B_j, \mathsf B_{i,\mathbf a,r}	prop:ser-cert	certificate coefficients
+y'_e	y'_e	prop:series-ear	currents of $\Gamma'$ at the sources $\lambda^{\rm red}$
+e_\{\\rm br\}	e_{\rm br}	lem:series-bridge	bridge edge
+\\hat\\tau_\\Gamma	\hat\tau_\Gamma	cor:series-order	ratio $(\tau_\Gamma-1)/(\tau_\Gamma+1)$
+\\Pi_\{\\bar k	\Pi_{\bar k}	cor:series-order	moment sum of the tail bound
+\\bar k_\\delta	\bar k_\delta	cor:series-order	first order of width $\delta$
+\\mathscr N_6	\mathscr N_6	lem:series-nodes	28 interpolation nodes
+\\Delta_\{\\mathsf [uv]\}|\(\\mathsf [uv]\)_[ij]	\Delta_{\mathsf u}, (\mathsf u)_i	lem:series-nodes	forward difference, falling factorial
+\\mathfrak i(?![A-Za-z])|\\pi_\{\\mathfrak i\}	\mathfrak i, \pi_{\mathfrak i}	lem:series-involution	vertex involution, edge permutation
+\\mathrm z\^[12]	\mathrm z^1_e, \mathrm z^2_e	calc:series-zero	edge coefficients at $\lambda_5=0$
+\\lambda\^\{\\rm (?:fr|dg)\}	\lambda^{\rm fr}, \lambda^{\rm dg}	calc:series-controls	fresh, degenerate source frames
+\\mathscr W	\mathscr W_{i,\mathbf a,r}	def:series-certificate	boundary primitive
+\\mathscr M(?![A-Za-z])|\\boldsymbol\\nu	\mathscr M, \boldsymbol\nu	prop:series-homog	rational matrix, rational right side
+\\boldsymbol\\omega|\\mathbb K	\boldsymbol\omega, \mathbb K	prop:series-homog	unknown vector, coefficient field
+\\boldsymbol\\varpi_k|\\mathbf z_k	\boldsymbol\varpi_k, \mathbf z_k	prop:series-homog	free coefficients, rational kernel basis

@@ -1,0 +1,22 @@
+# label	name	formula	scope	origin	status
+prop:chain	tight chains	$\sum_ia_i=D(\nu-1)+1$	admissible graphs	$\Uhol$, $\Tzero$, $\Jl$	P
+prop:spmove	series--parallel move	\eqref{eq:spmove}	all sources	$\Jl$	P
+cor:simplex	series--parallel kernels	$\Q[\lambda]$ at $T=0$, $\sum_k\Q[\lambda]\pi^k$ at $T=1$	series--parallel	$\Uhol$, $\Tzero$	P
+thm:duality	planar duality	$I_q(G^*;\alpha)=I_q(G;q-\alpha\circ\pi)$	planar, $2$-connected	$\Uhol$	P
+calc:dual	duality on the smallest pair	\eqref{eq:dualC3}	$C_3$, $\Theta_{111}$	$\Uhol$	P
+cor:bivalent	bivalent vertex	$\Omega_\Gamma\equiv0$ \eqref{eq:bivalent}	$\deg v=2$, $\lambda_v=0$, all $(H,T)$	$\Uhol$, $\Tzero$, $\Jl$	P
+thm:per-nf	normal form	\eqref{eq:per-nf}: unique, move counts	$2$-connected multigraphs	$\Uhol$	P
+thm:per-reach	reach	\eqref{eq:per-reach}: $\to^*\mathscr C\iff\mathrm{nf}\in\mathscr C$	$\mathscr C$ closed under $\mathrm S$, $\mathrm P$	$\Uhol$	P
+cor:per-nfkernel	core reduction	\eqref{eq:per-nfkernel}	$T\le1$, $\mathrm{nf}(\Gamma)\ne C_2$	$\Uhol$	P
+prop:per-y0	$\mathrm{Y0}$	confluence fails \eqref{eq:per-y0}	$\Theta_{223}$, $D=3$	$\Jl$	P
+prop:per-nfcost	cost of the normal form	\eqref{eq:per-nfcost}	$2$-connected multigraphs; $T=0$	$\Uhol$	P
+lem:reach-volume	current-volume form	$\Omega_\Gamma=(-1)^{nH}\rho_n^T\wedge\prod_id^n\ell^i$	all $(H,T)$	$\Uhol$, $\Jl$	P
+prop:reach-identities	moves as identities	\eqref{eq:reach-kernel}	$T=0$, composites of $\mathrm S$, $\mathrm P$, $\mathrm{Y0}$	$\Uhol$, $\Jl$	P
+prop:reach-spqr	SPQR form of the normal form	\eqref{eq:reach-spqr}	$2$-connected multigraphs	$\Uhol$	P
+lem:reach-states	states	\eqref{eq:reach-states}	all source sets $W$	$\Jl$	P
+thm:reach-w	reach at a source set	\eqref{eq:reach-w-main}: three equivalent criteria	all $W\subseteq V$	$\Jl$	P
+cor:reach-w-core	core sets	\eqref{eq:reach-w-core}	$\mathscr C$ closed under $\mathrm S$, $\mathrm P$	$\Jl$	P
+cor:reach-w	source patterns, cores, rooted minors	\eqref{eq:reach-w-cor}; $\mathcal R(V)=\mathrm{SP}$	all $W$	$\Jl$	P
+prop:reach-w-obs	obstructions	\eqref{eq:reach-w-obs}	$K_5^\pm$, $K_{2,2,2}$, $C_5\times K_2$	$\Jl$	P
+cor:reach-w-kernel	kernels at a source set	$\mathcal K_\Gamma(\lambda;0)\in\Q[\lambda]_{Hn}$	$T=0$, $\Gamma\in\mathcal R(\operatorname{supp}\lambda)$	$\Uhol$, $\Jl$	P
+calc:reach-w	census of sourced reach	\eqref{eq:reach-w-census}, \eqref{eq:reach-w-minimal}	atlas, $|W|\le3$; $|V|\le7$	$\Jl$	C

@@ -1,0 +1,88 @@
+\section{Sourced circuits: certificates and coefficient tables}\label{sec:app-series}
+\storyline{Which finite data certify the scalar controls and the five-loop family of Section~\ref{sec:series}?}{\eqref{eq:series-prim}, \eqref{eq:series-supp}, Table~\ref{tab:series-evidence}}
+
+\begin{calculation}[Boundary primitives of the scalar controls]\label{calc:series-prim}
+\step{1}{Graph} Cubes of Calculations~\ref{calc:series-masters} and \ref{calc:ser-banana}; banana: the same list on each of the six sectors.
+\step{2}{Rules} Definition~\ref{def:series-certificate}; a row $(\mathsf B,i,\mathbf x^{\mathbf a}U_\square^{-r})$ stands for $\mathsf B\,\partial_i\big[\mathbf x_i(1-\mathbf x_i)\,\mathbf x^{\mathbf a}U_\square^{-r}\big]$; masters with their $\mathsf B_j$ in the head row.
+\step{3}{Integral} Every row vanishes on $\mathbf x_i\in\{0,1\}$ (Proposition~\ref{prop:ser-cert}); the identity is checked by differentiation:
+\begin{equation}\label{eq:series-prim}
+\rbox{\frac{\mathsf p}{U_\square^{\,q}}-\sum_j\mathsf B_j\frac{\mathsf p_j}{U_\square^{\,q_j}}=\sum_{\text{rows}}\mathsf B\,\partial_i\Big[\mathbf x_i(1-\mathbf x_i)\frac{\mathbf x^{\mathbf a}}{U_\square^{\,r}}\Big]}
+\end{equation}
+\step{4}{Value} All primitives, with no further row:
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}rcl@{}}
+\multicolumn{3}{@{}l@{}}{$\dfrac{\mathbf x_1^7}{U_\square^5}$, $U_\square=1+\mathbf x_1$}\\
+\multicolumn{3}{@{}l@{}}{$\frac{1553}{64}\cdot1-35\cdot U_\square^{-1}$}\\\hline
+$\mathsf B$&$i$&$\mathbf x^{\mathbf a}U_\square^{-r}$\\\hline
+$\frac{13}{6}$&$1$&$1$\\
+$-\frac13$&$1$&$\mathbf x_1$\\
+$\frac{2195}{192}$&$1$&$U_\square^{-1}$\\
+$-\frac{119}{32}$&$1$&$U_\square^{-2}$\\
+$\frac{47}{48}$&$1$&$U_\square^{-3}$\\
+$-\frac18$&$1$&$U_\square^{-4}$
+\end{tabular}\qquad
+\begin{tabular}{@{}rcl@{}}
+\multicolumn{3}{@{}l@{}}{$\dfrac{\mathbf x_1^2\mathbf x_2^2}{U_\square^3}$, $U_\square=1+\mathbf x_1\mathbf x_2$}\\
+\multicolumn{3}{@{}l@{}}{$-\frac12\cdot1+1\cdot U_\square^{-1}-\frac34\cdot\mathbf x_1U_\square^{-1}$}\\\hline
+$\mathsf B$&$i$&$\mathbf x^{\mathbf a}U_\square^{-r}$\\\hline
+$-\frac34$&$1$&$U_\square^{-1}$\\
+$\frac14$&$1$&$\mathbf x_2U_\square^{-1}$\\
+$-\frac34$&$2$&$\mathbf x_1U_\square^{-1}$\\
+$\frac14$&$2$&$U_\square^{-2}$\\
+$\frac14$&$1$&$\mathbf x_2U_\square^{-2}$\\
+&&
+\end{tabular}\qquad
+\begin{tabular}{@{}rcl@{}}
+\multicolumn{3}{@{}l@{}}{$\dfrac{x_1}{U_\square^3}$, $U_\square=1+x_1+x_1x_2$}\\
+\multicolumn{3}{@{}l@{}}{$\frac1{12}\cdot1$}\\\hline
+$\mathsf B$&$i$&$x^{\mathbf a}U_\square^{-r}$\\\hline
+$\frac1{12}$&$1$&$U_\square^{-1}$\\
+$\frac1{12}$&$1$&$x_2U_\square^{-1}$\\
+$-\frac14$&$1$&$U_\square^{-2}$\\
+$\frac1{12}$&$2$&$U_\square^{-2}$\\
+$\frac1{12}$&$1$&$x_2U_\square^{-2}$\\
+&&
+\end{tabular}
+\end{center}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ through $U_\square^{-r}$; values \eqref{eq:series-masters}, \eqref{eq:ser-banana}.}
+\replay{\Repo{papers/I_circuits/generated/boundary_witnesses.tex};}
+\replay{\Repo{explore/circuit-general/core-sector-reduction/reductions.json}.}
+
+\begin{calculation}[Complete five-loop coefficients; \status{C}]\label{calc:series-supp}
+\step{1}{Graph} $\Gamma_{\rm five}$ of Lemma~\ref{lem:ser-degree}, edges numbered $0,\dots,10$ in the order $(01,13,02,24,05,06,35,36,45,46,56)$.
+\step{2}{Rules} Monomials of Calculation~\ref{calc:ser-five}, Step~2; coefficients in $\Q+\Q\zeta(3)+\Q\zeta(5)$, the free index $i$ of $y^i_e$ retained.
+\step{3}{Integral} Calculation~\ref{calc:ser-five}, Step~3; tables generated from the certificate and parsed back independently.
+\step{4}{Value} Numbers of nonzero monomials $\lambda_1$, $\lambda_2$, $\lambda_5$-terms and nonzero rational coefficients:
+\begin{equation}\label{eq:series-supp}
+\rbox{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{array}{l|c|c}
+\text{edges}&\lambda_1,\ \lambda_2,\ \lambda_5\ \text{monomials}&\text{nonzero coefficients}\\\hline
+\text{bare kernel}&16&46\\
+01,\ 13,\ 02,\ 24\ \text{(each)}&20,\ 20,\ 0&114\\
+05,\ 06,\ 56\ \text{(each)}&20,\ 20,\ 4&126\\
+35,\ 36,\ 45,\ 46\ \text{(each)}&20,\ 20,\ 4&125\\\hline
+\text{total}&16+468&46+1{,}334
+\end{array}}
+\end{equation}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ at $q=7,8$ ($\zeta(3)$, $\zeta(5)$ of the prism); current factor $\Jl$: the bracket monomials.}
+\replay{all $484$ rows: \Repo{papers/I_circuits/generated/all_currents.tex}, \Repo{explore/circuit-general/forest-source-currents/FULL_RESULTS.md}.}
+\replay{\Repo{explore/circuit-general/forest-source-currents/certificate.json};}
+\replay{parser: \Repo{notes/methods-paper/checks/printed_tables.py}.}
+
+\begin{table}[h]
+\centering\footnotesize\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{11.1cm}@{}}
+result&blocks&evidence\\\hline
+fixed-core stabilization&Theorem~\ref{thm:finite}&\Repo{explore/circuit-general/core-period-stabilization/README.md}: $908$ sectors, $12{,}700$ cotree factorizations, $430{,}388$ exponents, $2{,}082$ pole raisings\\
+wheel span&Theorem~\ref{thm:wheels}&\Repo{explore/circuit-general/wheel-sharp/REPORT.md}: closed form vs.\ spectral formula ($292$ cases); multiplicities $n\le12$; ranks $n\le24$\\
+wheel periods at $q=2$&Section~\ref{sec:periods}&\Repo{notes/methods-paper/checks/classical_wheels.py}: $3\le n\le15$, both dimension shifts, $16$ orbits of $W_5$ at $q=3$\\
+target reduction&\ref{prop:ser-cert}, \ref{def:series-certificate}, \ref{calc:ser-banana}, \ref{calc:series-masters}&\Repo{explore/circuit-general/core-sector-reduction/README.md}: $8$ certificates, $82$ faces, symbolic differentiation\\
+five-loop source polynomials&\ref{calc:ser-five}, \ref{calc:series-zero}, \ref{calc:series-controls}, \ref{calc:series-supp}&\Repo{explore/circuit-general/forest-source-currents/README.md}: $28$ nodes, finite differences, two all-edge controls\\
+rational cube series&\ref{thm:ser-series}, \ref{cor:series-order}, \ref{calc:ser-triangle}&\Repo{explore/circuit-general/forest-cube-expansion/README.md}: rational tails, triangle at all orders, sourced three-loop charts\\
+manuscript controls&\ref{calc:ser-fork}, \ref{calc:series-supp}&\Repo{notes/methods-paper/checks/fork_control.py}, \Repo{notes/methods-paper/verification/checks.json}
+\end{tabular}
+\caption{Evidence packages: each replay certifies its finite calculations; the infinite statements are proved in the cited blocks.}
+\label{tab:series-evidence}
+\end{table}

@@ -1,0 +1,50 @@
+# regex	symbol	label	meaning
+\\mathsf t[_^](?:a|s)(?![A-Za-z])	\mathsf t_a,\ \mathsf t^a	ax:nine-theory	$\kappa_\g$-dual bases of $\g$
+\\R_u	\R_u	ax:nine-theory	real line with coordinate $u$
+A_\{10\}	A_{10}	ax:nine-theory	tenth gauge-field component: transverse D8 position
+(?<![A-Za-z\\])(?<!\\mathcal )I_k(?![A-Za-z])	I_k	ax:nine-theory	order-$\hbar^k$ counterterm functional, $I_k=\mathbf F[i_k]$
+\[(?:ijkl|\d{4})\]	[ijkl]	def:nine-cochains	$\det(p_i,p_j,p_k,p_l)$ of four leg momenta in $\C^4$
+\\mathrm\{CE\}	\mathrm{CE}^r,\ \mathrm{CE}^r_{\rm inv}	def:nine-cochains	alternating cochains polynomial in the momenta; $\g\times SL_4$-invariant part
+\\operatorname\{alt\}	\operatorname{alt}	def:nine-cochains	signed sum over permutations of the arguments
+\\delta_\{\\rm CE\}	\delta_{\rm CE}	def:nine-cochains	Chevalley--Eilenberg differential on $\mathrm{CE}^r$
+\\varsigma_\{\\rm b\}	\varsigma_{\rm b}	def:nine-cochains	sign of $\{\mathbf F[a],\mathbf F[b]\}=\varsigma_{\rm b}\mathbf F[\{a,b\}]$ at $(4,1)$
+(?<![A-Za-z\\])(?<!mathbf )[ZB]\^[r789](?![0-9])	Z^r,\ B^r	def:nine-cochains	invariant cocycles and coboundaries
+H\^(?:r|\{?(?:[5-9]|10)\}?)_\{\{?\\rm inv	H^r_{\rm inv}	def:nine-cochains	invariant Chevalley--Eilenberg cohomology $Z^r/B^r$
+\((?:k|n|\d)\^4\)	(k^4)	def:nine-cochains	multidegree $(k,k,k,k)$ in the momenta
+\\mathbf A_\{\\rm test\}	\mathbf A_{\rm test}	def:nine-cochains	test field: seven odd Cartan plane waves and one top-form plane wave
+\\epsilon_m(?![A-Za-z])|\\epsilon_7(?![0-9])|\\epsilon_1(?=,\\dots|\\cdots)	\epsilon_m	def:nine-cochains	odd constants of the test field
+\\chi\\,(?:du|d\^9x)	\chi	def:nine-cochains	compactly supported test function on $\R^9$
+\|_C	c|_C	calc:quant-N2|def:nine-cochains	cochain evaluated on the Cartan plane waves $X_ve^{p_v\cdot z}$
+\\mathfrak h(?=\)|\^\*|\}|\\subset|\$)	\mathfrak h\subset\g	def:nine-cochains	Cartan subalgebra of $\g$
+\\mathsf k_(?:\\Theta|\{(?:155|245|335|344)\})	\mathsf k_\Theta	calc:nine-kernels	two-loop kernel coefficients at $(4,1)$: $\mathcal K_\Theta=\pi\mathsf k_\Theta\mathsf D_\theta$
+F_\{(?:155|245|335|344)\}	F_{155},\ F_{245},\ F_{335},\ F_{344}	def:nine-oprime	theta cochains $-\operatorname{alt}(\mathsf D_\theta\mathfrak f_\Theta)$ at $(4,1)$
+(?<![A-Za-z\\{])(?<!\\eta\()o'(?!_)	o'	def:nine-oprime	two-loop cochain $\sum_\Theta\mathsf k_\Theta F_\Theta/|\Aut\Theta|$
+\\varsigma_\{\\rm h\}	\varsigma_{\rm h}	def:nine-oprime	heat sign $-1024\pi^9N^{(1)}_2$
+\\mathcal T_(?:\\pi|\{\d)	\mathcal T_\pi,\ \mathcal T_{44},\ \mathcal T_{224},\ \mathcal T_{233},\ \mathcal T_{2222}	def:nine-oprime	alternated trace cochain of the permutation $\pi$
+r_\\Theta|r_\{(?:155|245|335|344)\}	r_\Theta	calc:nine-class	class ratio $[F_\Theta]/[F_{155}]$
+(?<![A-Za-z\\])S_k(?![A-Za-z])	S_k	calc:nine-filtration	span of alternated cochains with at most $k$ traces
+(?<!\\mathcal )T_\\pi	T_\pi	calc:nine-filtration	product of traces over the cycles of $\pi$
+\\mathcal F_(?:k|\d)	\mathcal F_k	calc:nine-filtration	trace filtration of $H^8_{\rm inv}$
+c_\\g(?![A-Za-z])|c_\{\\fsl_3\}	c_\g	calc:nine-exact	Cartan detector coefficient, $o'|_C=c_\g\det(h\otimes p)$
+\\mathscr P	\mathscr P,\ \mathscr P_5,\ \mathscr P_{23}	def:nine-J1	invariant quintic; $\Sym\tr X^5$; $\Sym(\tr X^2\tr X^3)$
+(?<![A-Za-z\\])j_(?:\{?\\mathscr P|5|\{23\})	j_{\mathscr P},\ j_5,\ j_{23}	def:nine-J1	arity-five cocycle $\operatorname{alt}([1234]\mathscr P)$
+(?<![A-Za-z\\])a_(?:\{?\\mathscr P|5|\{23\})	a_{\mathscr P},\ a_5,\ a_{23}	def:nine-J1	coefficient of $J_1=a_{\mathscr P}\mathbf F[j_{\mathscr P}]$
+\\mathscr Q	\mathscr Q_{\mathscr P},\ \mathscr Q^{\rm g},\ \mathscr Q^{\rm s},\ \mathscr Q^{\mathbf 1}	def:nine-J1	tree brackets $\tfrac12\{j,j\}$ through the $\fgl_N$, $\fsl_N$ Casimirs and $\mathbf 1\otimes\mathbf 1$
+E_\{(?:ij|ji)\}	E_{ij}	calc:three-lift|def:nine-J1	matrix units
+(?<=\(\$)e_m(?![A-Za-z])|(?<=-2|=3|-5|\+5)e_[235](?![0-9])	e_m	calc:nine-arity5	elementary symmetric functions of the eigenvalues
+D_\{\\mathsf o\}|D_\{\\mathscr Q\}	D_{\mathsf o},\ D_{\mathscr Q}	calc:nine-sign	evaluations $\mathrm{ev}(O_2)$, $\mathrm{ev}(\tfrac12\{\mathbf F[j_{23}],\mathbf F[j_{23}]\})$
+M\(N\)	M(N)	calc:nine-anyP	values of four functionals on $o',\mathscr Q_{55},\mathscr Q_{5,23},\mathscr Q_{23,23}$
+(?<![A-Za-z\\])l_i(?![A-Za-z])	l_i	calc:nine-anyP	linear functionals on $Z^8$ vanishing on $B^8$
+\\mathsf o_[34]\^\{\(	\mathsf o_3^{(2,J)},\ \mathsf o_4^{(2,JJ)},\ \mathsf o_4^{(2,I_2)},\ \mathsf o_4^{(4)}	calc:nine-higher	thetas with one $J_1$, two $J_1$, one $I_2$ vertex; four-loop part
+\\omega_(?:9|\{2r\+1\})	\omega_9,\ \omega_{2r+1}	thm:nine-omega9	Chern--Simons forms, $d\omega_{2r+1}=\tr(\cdot)^{r+1}$
+(?<![A-Za-z\\])F_t(?![A-Za-z])	F_t	thm:nine-omega9	$t\,d\mathbf A+t^2\mathbf A^2$
+\\beta_v(?=\$ odd|\$, \$\\beta_v\$ odd)|\\det\\beta	\beta_v	thm:nine-omega9	odd one-forms of the plane waves
+m_\{\\rm R\}	m_{\rm R}	ax:nine-D8	Romans mass
+\\mu_(?:p|8)(?![A-Za-z])	\mu_p	ax:nine-D8	D$p$-brane tension
+\\alpha'(?=F|\^|\}\{2\\pi\})	\alpha'	ax:nine-D8	Regge slope
+k_9	k_9	ax:nine-D8	Romans flux quantum: D8 Chern--Simons level
+\\varsigma_\{\\rm D8\}	\varsigma_{\rm D8}	cor:nine-D8	phase convention of the weight, $\varsigma_{\rm D8}\in\{\pm1,\pm\ii\}$
+J_1\^\{\\rm D8\}	J_1^{\rm D8}	cor:nine-D8	twisted D8 counterterm
+\\mathrm\{PV\}	\mathrm{PV}^k	cor:nine-D8	polyvector fields of degree $k$ on $\C^4$
+\\gamma\\in\\mathrm\{PV\}|\\gamma=\\partial	\gamma	cor:nine-D8	closed-string polyvector coupled linearly to the D8
+n_\{\\rm [LR]\}	n_{\rm L},\ n_{\rm R}	cor:nine-level	Romans fluxes on the two sides of the stack

@@ -1,0 +1,35 @@
+# regex	symbol	label	meaning
+V\^a_f|V\^a_b	$V^a_b$, $V^a_f$	def:fixed	integrated and fixed vertices
+\\mathsf h_a	$\mathsf h_a$	def:fixed	harmonic extension
+\\Sigma_a	$\Sigma_a$	def:fixed	Schur complement on fixed vertices
+\\mathsf j_a	$\mathsf j_a$, $\tilde{\mathsf j}_a$	def:fixed	sources of direction $a$ (holomorphic, antiholomorphic)
+\\varsigma_\{\\rm fix\}	$\varsigma_{\rm fix}$	def:fixed	fixed-vertex sign
+\\mathsf G_a|\\mathsf G_0	$\mathsf G_a$	def:fixed	Gaussian moment of direction $a$
+(?<![A-Za-z\\])\\Phi(?![A-Za-z])	$\Phi$	def:fixed	fixed-vertex exponent
+\\varsigma\^\{\\rm ext\}	$\varsigma^{\rm ext}$	thm:fixed	bulk sign
+\\mathcal D_\{\\rm bd\}	$\mathcal D_{\rm bd}$	def:bdry	boundary directions
+\\mathcal H_t|\\mathcal H_\{t	$\mathcal H_t$	def:bdry	half-line heat form
+\\mathsf P\^\{\\rm bd\}	$\mathsf P^{\rm bd}_e$	def:bdry	boundary propagator
+\\mathsf P\^o	$\mathsf P^o_e$	thm:bdry	image term of $\mathsf P^{\rm bd}_e$ at signs $o$
+\\chi\^a_v|\\chi_0	$\chi^a_v$	def:bdry	vertex parity
+\\gamma\^a_v	$\gamma^a_v$	def:bdry	boundary source factor
+(?<![A-Za-z\\])o\^a	$o^a$	def:bdry	image signs
+\\mathcal S_\{\\rm adm\}	$\mathcal S_{\rm adm}$	def:bdry	admissible image signs
+\\mathsf e\^o	$\mathsf e^o_a$	def:bdry	image normalization
+\\mathcal F\^\{\\varepsilon,L\}	$\mathcal F^{\varepsilon,L}_\Gamma$	ax:weight	graph weight
+\\ell_r|d\^H\\ell	$\ell_r$	lem:loop	loop currents
+\\epsilon\(n,H\)	$\epsilon(n,H)$	lem:loop	loop-current sign
+\\mathsf d(?![A-Za-z])	$\mathsf d$	thm:uv	kernel density on the simplex
+\\eta\^a|\\eta\(o\)	$\eta^a$, $\eta(o)$	def:bdry	Neumann/Dirichlet signs, image weight
+\\Psi\^a_r|\\Psi\^a_1|\\Psi\^\{	$\Psi^a_r$	def:fixed	fixed-vertex current one-forms
+(?<![A-Za-z\\])d\\mu(?![A-Za-z])	$d\mu$	thm:bdry	normalized vertex measure $\prod_v\pi^{-1/2}du^a_v$
+\\mathsf J\^a	$\mathsf J^a_e$	def:mixed	current of direction $a$ before vertex integration
+\\mathcal X_\{\\rm mix\}	$\mathcal X_{\rm mix}$	def:mixed	mixed integrand
+(?<![A-Za-z\\])h\^o_a	$h^o_a(S)$	def:mixed	cycle rank of $S$ relative to $B^{o^a}_b$
+\\Omega\^\{\\rm mix\}	$\Omega^{\rm mix}$	def:mixed	mixed Schwinger form
+\(MA\)	(MA)	def:mixed	mixed admissibility condition
+\\mathcal K\^\{\\rm mix\}|\\mathcal K\^\{\\varepsilon,L\}_\{\\rm mix\}	$\mathcal K^{\varepsilon,L}_{\rm mix}$, $\mathcal K^{\rm mix}$	def:mixed	mixed kernel at cutoff, at $\varepsilon\to0$
+\\mathcal U(?![A-Za-z])	$\mathcal U$	thm:unified	compact set of edge times
+\\Pi_\{\\rm w\}	$\Pi_{\rm w}$	thm:unified	word and propagator polynomial in $\bar z_b$
+\\epsilon_o	$\epsilon_o$	thm:unified	smallest eigenvalue of $B^{o\mathsf T}_bB^o_b$
+\\mathcal K\^\{\\varepsilon,1\}_\{\\rm pos\}	$\mathcal K^{\varepsilon,1}_{\rm pos}$	cor:T2limit	control kernel at cutoff $\varepsilon$

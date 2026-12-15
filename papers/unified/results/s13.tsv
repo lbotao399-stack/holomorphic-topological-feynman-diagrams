@@ -1,0 +1,32 @@
+# label	name	formula	scope	origin	status
+prop:bdry03	two tangential topological directions	$\mathcal K^{\varepsilon,L}_{\rm mix}=0$	$H=0$, (MA), equal fixed data on $a,a'$, $n_a\ge1$	$\Tzero$ of the tangential pair	P
+calc:bdry03	$(0,3)$ boundary kernels	$\mathcal K^{\rm mix}(\Gamma;\eta)=0$, $Q^\partial_1=Q^\partial_2=0$	$(H,T)=(0,3)$, one and two loops	$\Tzero$ of directions $0,1$	C
+calc:phy-bdry	boundary anomalies, Dirichlet level	$\mathsf S^\partial=\pm(h^\vee-\frac12\mathrm{ind}_{\mathbb V})$; $k_\partial=k_{\rm CS}-h^\vee$	$\C\times\R_{\ge0}$, $\mathrm{Tr}f^2$; Neumann $+$, Dirichlet $-$	$\Tzero$ boundary, $\Jl$, $\Uhol$	C
+calc:phy-assembly	lifted operator	$\mathbf Q\mathcal O=\frac{\hbar^2}{32\pi^2}\mathbf c_1\mathbf c_2$	3d $\mathrm U(1)$, one chiral, $\mathcal O$ of \eqref{eq:phy-assembly}	$\Jl$, $\Wm$, $\Tzero=\rho_2$	C
+thm:three-signs	ordered heat forms	$\hbar^{2r}Q_{2r}=(\hbar^2/16\pi^2)^r\widehat Q_{2r}$, $Q_{2r+1}=0$	3d $\mathcal N=2$, $\kappa=0$, every jet	$\Tzero=\rho_n$, $\Uhol$, $\Jl$	P
+prop:three-moment	two-loop current moments	$\mathcal K_\Gamma(\lambda;m)\in\pi\Q[\lambda]$	$(1,1)$, $\Theta_{122}$, every word $m$	$\Tzero=\rho_2$, $\Jl$, $\Wm$	P
+calc:three-color	two-loop tadpole on $\mathbf B_A\mathbf B_B$	$\frac23d^{\mathbb V}_{ABC}\partial^2\mathbf c^C$	$\mathsf k=0$, matter $\mathbb V$	colour factor, $\Tzero=\rho_2$, $\Jl$	C
+prop:three-spin5	two-loop differential at spin five	$\rank\mathbf d_2=16$, $\dim\mathscr E_3=32$	$\mathfrak{gl}_2+\mathbf2$, $J=5$, absolute	$\Tzero=\rho_2$, $\Jl$, colour factor	C
+calc:three-lift	$\mathbf d_2$ of $\mathcal O_{(2)}\mathcal O_{(3)}$	$-\frac12\mathcal O_{(2)}\mathrm{tr}\mathbf c_1\mathrm{tr}\mathbf c_2$	$\mathfrak{gl}_2+\mathbf2$, $J=5$	$\Tzero=\rho_2$, $\Wm$	C
+prop:three-collapse	collapse at spin five	$\mathscr E_3=\mathscr E_\infty$; $\dim H(\mathbf Q)=8$, $32$	$\mathfrak{gl}_2+\mathbf2$, $J=5$; relative, absolute	$\Tzero$: $Q_{\rm odd}=0$	P+C
+calc:three-level	Chern--Simons forms at spin five	$(s_1,s_2)\ne0$: $\mathrm{hs}\,H_{\rm rel}(Q_0(\mathsf k))=2x+6x^2$	$\mathfrak{gl}_2+\mathbf2$, $J=5$	Chern--Simons vertex	P+C
+prop:three-rescale	rescaling	$(q,\mathsf k)\mapsto(q/s,\mathsf k/s^2)$: isomorphic complexes	3d $\mathcal N=2$, $s\ne0$	word map $\mathcal W_\Gamma$	P
+prop:three-induced-data	zero against nonzero level	$\mathrm U(1)\,(1,-1)$, $J=\frac72$: $3x+5x^2+2x^3\ne2x+3x^2+x^3$	three witness sectors	$d^{\mathbb V}_{ABC}$, fan of $\widehat Q_2$	C
+calc:three-spin6	half level	$\mathrm{hs}\,\mathscr E_3(\frac12)=\mathrm{hs}\,\mathscr E_\infty(0)$	$\mathrm U(1)_{\mathsf k}+\boldsymbol\phi$, $\mathsf k=\frac12$, $0$; $J\le6$	Chern--Simons vertex, $\widehat Q_2$	C
+prop:three-induced	induced level	$\mathrm{hs}\,\mathscr E_\infty\ne\mathrm{hs}_{\mathsf k_{\rm eff}}$	bare $\mathsf k=0$; $\mathrm U(1)\,(1,\pm1)$, $\mathrm{GL}(2)+\mathbf2+\bar{\mathbf2}$	$d^{\mathbb V}$	P+C
+prop:three-nonformal	non-formality	$\dim_{\C((\hbar))}H(\mathbf Q)<\dim H(Q_0)$	$\mathrm U(1)_0+\boldsymbol\phi$, $J=3$	fan and tadpole of $\widehat Q_2$	P+C
+calc:phy-tadpole	3d four-loop tadpole	$\mathcal K_{\rm tad(5,0)}(\lambda;0)=\frac{\pi^2}{630}\lambda^4$	$(1,1)$, four loops	$\Tzero=\rho_4$, $\Jl$	C
+thm:three-charge	coefficient of $\mathbf d_4[\mathcal X]$ on $[\boldsymbol\Upsilon]$	$-\frac{(q_2^4-q_1^4)(q_2^3+q_1^3)}{6q_1q_2}$	two flavours, $J=6$	$\Wm$ on $\mathrm{Fan}_4$, $\Tzero=\rho_4$	P+C
+cor:three-charge-level	$\mathrm{hs}\,\mathscr E_\infty=\mathrm{hs}_{\mathsf k}$ at spin six	iff $|q_1|\ne|q_2|$	$q_i\in\Z\setminus\{0\}$, $J=6$	$\Wm$, two-loop lift	P+C
+thm:three-ward	Ward multipliers	$\mathfrak n_{2r}=\mathfrak n_2^{\,r}$	$\mathfrak u(1)$, one chiral, every $r$	$\Wm$ on end spokes	P+C
+prop:three-derivatives	$\mathrm{hs}\,\mathscr E_\infty=\mathrm{hs}_{\mathsf k}$ at spins seven and eight	iff $q_1^2\ne q_2^2$	two flavours, $J=7,8$	$\Jl$ at the root, $\Wm$	P+C
+thm:three-exceptions	defect $\mathrm{hs}\,\mathscr E_\infty-\mathrm{hs}_{\mathsf k}$	$x^2(1+x)\operatorname{ord}_{\mathfrak r}F_J$	$J=7,8$, $F_7$, $F_8$ of \eqref{eq:three-exceptions}	$\Wm$ on $\mathrm{Fan}_6$, $\Tzero=\rho_6$	P+C
+thm:three-allspin	three ghosts at every spin	$\mathbf d_4[\partial^j\mathcal X]\ne0$, $j\ge0$	two flavours, $q_1^2\ne q_2^2$	$\Jl$: two current laws	P
+thm:three-cycle	bare cycle scalar, $\mathcal K_{\rm cyc}=\pi^r\mathsf T_n\lambda^n$	$\mathsf T_n=\frac{2^{n-1}n}{(n-1)(2n)!}\binom nr$	$n=2r$, every jet	$\Tzero=\rho_n$, $\Jl$, $\Wm$	P
+thm:three-low	$\mathrm{hs}\,\mathscr E_\infty$ against $\mathrm{hs}_{\mathsf k}$	equal for $\mathrm R\le2$ and for $J\le10$; differ at $J=11$	$\mathrm R\le2$ every $J$; real $q_1^2\ne q_2^2$	$\Wm$ of fans and cycles	P+C
+lem:three-fan	$\mathrm{Fan}_k$ kernel at $(1,1)$	$\frac{2^k\pi^{k/2}}{(k+1)(k!)^2}(\lambda_0\lambda_k)^{k/2}$	$k$ even	$\Jl$, $\Tzero=\rho_k$	P
+prop:three-ghost	ghost image of a $(2,2)$ cycle	$\widehat Q_2=0$ on $Q_0$-cycles of bidegree $(2,2)$	$(1,1)$, charged species	$\Jl$: cycle and fan laws	P
+prop:three-cycle	cycle currents	$\overset{\rm law}=\mathsf w\,P+(1-\mathsf w)Q$	$n=2r$; $P$, $Q$ Dirichlet, $\mathsf w$ Beta	$\Tzero=\rho_n$, $\Jl$, $\Uhol$	P
+thm:three-neutral	neutral series through $\mathrm R=2$	$\dim|_{\mathrm R=2,\,J\ge5}=3\lfloor\frac{3J-5}2\rfloor$	two flavours, $\mathsf k\ne0$	$\Wm$; scalar constants	P+C
+thm:three-neutral-ten	spins nine and ten	$\mathrm{hs}\,\mathscr E_\infty=\mathrm{hs}_{\mathsf k}$ at $J=9,10$	two flavours, relative	$\Wm$, cycle sum	P+C
+thm:three-neutral-eleven	spin eleven	$\mathrm{hs}\,\mathscr E_\infty=3x+42x^2+127x^3+2x^4$	two flavours, relative, $J=11$	$\Wm$ through order four	P+C

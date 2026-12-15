@@ -1,0 +1,364 @@
+\section{Three dimensions: level forms, fans, ghosts, cycles, neutral series}\label{sec:app-three}
+
+\subsection{Chern--Simons forms at spin five}\label{sec:app-three-level}
+
+\begin{proposition}[Transfer of the level; \status{P+C}]\label{prop:three-level-transfer}
+$\mathfrak{gl}_2+\mathbf2$, $J=5$; every invariant symmetric form is $\mathsf k(a,b)=s_1\mathrm{tr}(ab)+s_2\,\mathrm{tr}\,a\,\mathrm{tr}\,b$; $\delta_{\mathsf k}=Q_0(\mathsf k)-Q_0(0)$:
+\begin{equation}\label{eq:three-level-transfer}
+\begin{gathered}
+\iota_{\mathsf k}=(1+\mathrm h\,\delta_{\mathsf k})^{-1}\iota,\qquad \mathrm T_{\mathsf k}=\mathrm p\,\delta_{\mathsf k}\,\iota_{\mathsf k},\qquad \big(Q_0(0)+\delta_{\mathsf k}\big)\iota_{\mathsf k}=\iota_{\mathsf k}\mathrm T_{\mathsf k};\\ s_1\ne0:\ \rank\mathrm T_{\mathsf k}\big|_{\mathrm R=1,\dots,6}=(3,4,1,3,4,1).
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Forms} The centre is orthogonal to $[\mathfrak{gl}_2,\mathfrak{gl}_2]$; the invariant form on $\mathfrak{sl}_2$ is unique up to scale.
+\step{2}{Derivation} $\delta_{\mathsf k}\mathbf B_A=\mathsf k_{AB}\partial\mathbf c^B$, $\delta_{\mathsf k}=0$ on the other generators; $Q_0\delta_{\mathsf k}+\delta_{\mathsf k}Q_0=\delta_{\mathsf k}^2=0$ (invariance of $\mathsf k$); conjugation by $v^{N_{\rm d}}$: $Q_0+\delta_{\mathsf k}\mapsto Q_0+v\delta_{\mathsf k}$, $v\ne0$.
+\step{3}{Homotopy} Zero level $=$ boundaries $\oplus$ $\iota H(Q_0)$ $\oplus$ $\mathcal C^\perp$ ($Q_0$ injective on $\mathcal C^\perp$); $\mathrm p$: projection to representatives; series terminating; triangular in $N_{\rm d}$:
+\begin{equation*}
+\mathrm h(Q_0l)=l\ (l\in\mathcal C^\perp),\qquad Q_0\mathrm h+\mathrm hQ_0=1-\iota\mathrm p,\qquad \mathrm h:\ N_{\rm d}\mapsto N_{\rm d},\qquad \delta_{\mathsf k}:\ N_{\rm d}\mapsto N_{\rm d}-1 .
+\end{equation*}
+\step{4}{Smith forms} $s_1=1$, $\varkappa=s_2/s_1$; an entry of $\mathrm T_{\mathsf k}$ lowering $N_{\rm d}$ by $j\le4$ has degree $\le j$ in $\varkappa$, fixed by $\varkappa=0,\dots,4$; Smith factors over $\Q[\varkappa]$ all $1$; last nonzero degree:
+\begin{equation*}
+3\cdot\frac{(2\varkappa+1)^2}{3}+\frac{3(\varkappa+1)}{2}\Big(-\frac{8\varkappa}{3}\Big)=1 .
+\end{equation*}
+\step{5}{Relative} Multiplication by $1,\mathrm{tr}\,\mathbf c,\mathrm{tr}(\mathbf c^3),\mathrm{tr}\,\mathbf c\,\mathrm{tr}(\mathbf c^3)$: chain map from four shifted relative complexes, quasi-isomorphism by the $N_{\rm d}$ filtration; division by $(1+x)(1+x^3)$ gives \eqref{eq:three-level}. \qedhere
+\end{proof}
+\origin{Koszul pairs $(\mathbf B_A,\partial\mathbf c^A)$ of the Chern--Simons vertex.}
+\replay{\Repo{notes/3d-supercharge/verification/level_comparison.json}.}
+
+\subsection{Marked fans and the Ward coefficient}\label{sec:app-three-ward}
+
+\begin{lemma}[Fan dividers]\label{lem:three-fan}
+$(H,T)=(1,1)$, $\mathrm{Fan}_k$, $k$ even: path $0,\dots,k$, resistances $t^{\rm p}_i$ ($i-1\to i$), spokes $t^{\rm s}_i$ ($i\to$ root), sources $\lambda_0,\lambda_k$ (Figure~\ref{fig:three-fan}); dividers:
+\begin{gather*}
+\tilde t_0=t^{\rm s}_0,\quad \hat u_i=\frac{\tilde t_{i-1}}{\tilde t_{i-1}+t^{\rm p}_i},\quad \hat v_i=\frac{\tilde t_{i-1}+t^{\rm p}_i}{\tilde t_{i-1}+t^{\rm p}_i+t^{\rm s}_i},\quad \tilde t_i=(1-\hat v_i)(\tilde t_{i-1}+t^{\rm p}_i)\ \ (i<k),\\ \tilde t_{k-1}+t^{\rm p}_k+t^{\rm s}_k=1,\qquad \hat u_k=\tilde t_{k-1},\quad \hat v_k=t^{\rm s}_k;
+\end{gather*}
+\begin{equation}\label{eq:three-fan}
+\rbox{\begin{gathered}
+\mathcal K_{\mathrm{Fan}_k}(\lambda;0)=\pi^{k/2}\mathfrak K_k(\lambda_0\lambda_k)^{k/2},\qquad \mathfrak K_k=\frac{2^k}{(k+1)(k!)^2},\\ \text{density }\ \hat u_k^{-1/2}\hat v_k^{k/2-1}\prod_{i=1}^{k-1}\hat u_i^{(k-1-i)/2}\hat v_i^{1/2}(1-\hat v_i)^{i/2-1},\\
+\text{mean current on spoke }i=\frac{\binom{k-i+2}2\lambda_0+\binom{i+2}2\lambda_k}{\binom{k+3}3}\qquad(k=4:\ \tfrac{w_i\lambda_0+w_{4-i}\lambda_4}{35})
+\end{gathered}}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{Gaussian} $\mathcal V$: centred potential of covariance $\Lambda^{-1}/2$; Pfaffian $=$ Gaussian pairing \eqref{eq:forms} of the triangle one-forms:
+\begin{equation*}
+\bar{\mathcal V}_i=(\Lambda^{-1})_{i0}\lambda_0+(\Lambda^{-1})_{ik}\lambda_k,\qquad \text{triangle }i:\ \mathcal V_{i-1}\,d\log\frac{t^{\rm p}_i}{t^{\rm s}_{i-1}}-\mathcal V_i\,d\log\frac{t^{\rm p}_i}{t^{\rm s}_i}.
+\end{equation*}
+\step{2}{Minors} Tridiagonal $\Lambda$: $(\Lambda^{-1})_{ij}=g_i\bar g_j$ ($i\le j$), $g_{i-1}\bar g_i-g_i\bar g_{i-1}=-t^{\rm p}_i$; for $i<j$:
+\begin{equation*}
+\mathbb E\big[(\mathcal V_{i-1}\bar{\mathcal V}_i-\mathcal V_i\bar{\mathcal V}_{i-1})(\mathcal V_{j-1}\bar{\mathcal V}_j-\mathcal V_j\bar{\mathcal V}_{j-1})\big]=-\tfrac12\lambda_0\lambda_k(\Lambda^{-1})_{0k}\,t^{\rm p}_it^{\rm p}_j;
+\end{equation*}
+all $(k-1)!!$ pairings equal; projective density $\frac{(k-1)!!\,(\lambda_0\lambda_k(\Lambda^{-1})_{0k})^{k/2}}{2^{k/2}U^{3/2}\prod_it^{\rm s}_i}$.
+\step{3}{Dividers} Series--parallel elimination; Jacobian at step $i$; Beta integrals $\mathfrak K_k$:
+\begin{equation*}
+\begin{gathered}
+(\Lambda^{-1})_{0k}=\hat v_k\textstyle\prod_i\hat u_i,\qquad U=\textstyle\prod_{i<k}(\tilde t_{i-1}+t^{\rm p}_i)/\hat v_i,\qquad \tilde t_i^{\,2}/\big((1-\hat v_i)^3\hat v_i^2\big);\\
+\mathfrak K_k:\ \ k=2:\ \tfrac13\ (\text{Calculation~\ref{calc:phy-assembly}}),\quad k=4:\ \tfrac1{180}\ \eqref{eq:phy-tadpole},\quad k=6:\ \tfrac1{56700}.
+\end{gathered}
+\end{equation*}
+\step{4}{Splitting} Right source: fraction $\frac3{k+3}$ on spoke $k$; at node $i<k$ the mean fraction leaving through the spoke is $\frac3{i+3}$, independently; product: $\binom{i+2}2/\binom{k+3}3$; reflection: left source. \qedhere
+\end{proof}
+\origin{current factor $\Jl$ on the spokes; Pfaffian factor $\Tzero=\rho_k$ as Gaussian pairing of triangle forms.}
+\replay{\Repo{notes/reviews/2026-12-13-d4fan.md}; \Repo{explore/physics/3d-induced-level/fourth.json}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\foreach \k/\x in {0/-3,1/-1.5,2/0,3/1.5,4/3}{\coordinate (p\k) at (\x,1.2); \node[vx] at (p\k){}; \node[lab,above] at (p\k){$\k$};}
+\coordinate (o) at (0,-0.6);
+\foreach \k/\l in {1/{t^{\rm p}_1},2/{t^{\rm p}_2},3/{t^{\rm p}_3},4/{t^{\rm p}_4}}{\pgfmathtruncatemacro{\j}{\k-1}\draw[ed] (p\j)--(p\k) node[midway,above,lab]{$\l$};}
+\foreach \k in {0,...,4}{\draw[ed] (p\k)--(o);}
+\node[rt,label={[lab]below:root}] at (o) {};
+\node[lab] at (-2.0,0.2) {$t^{\rm s}_0$}; \node[lab] at (2.0,0.2) {$t^{\rm s}_4$};
+\draw[ar,MidnightBlue] (-3.6,1.2)--(-3.15,1.2) node[at start,left,lab]{$\lambda_0$}; \draw[ar,MidnightBlue] (3.6,1.2)--(3.15,1.2) node[at start,right,lab]{$\lambda_4$};
+\node[lab,align=left,anchor=west] at (4.3,0.4) {$\hat u_i$: shunt fraction of the prefix\\ $\hat v_i$: path fraction at node $i$\\ right-source weights $(1,3,6,10,15)/35$};
+\end{tikzpicture}
+\caption{$\mathrm{Fan}_4$ with path and spoke resistances and the dividers of Lemma~\ref{lem:three-fan}.}
+\label{fig:three-fan}
+\end{figure}
+
+\begin{calculation}[Ward coefficient at order $n$; \status{P+C}]\label{calc:three-ward}
+Theorem~\ref{thm:three-ward}; $n=2r\ge4$, $m=n-2$; coefficient of $\mathbf c_1\mathbf c_r\mathbf c_{r+1}$ on $\mathbf B^{n-1}\partial^2\boldsymbol\phi\,\boldsymbol\psi$; $\mathbb E_k$: mean under the divider density of Lemma~\ref{lem:three-fan}.
+\step{1}{Graph} Fans and cycles missing one spoke; cycle operators: ghosts times constant derivatives in $\mathbf B$ jets, anticommuting with all operators.
+\step{2}{Rules} End currents $a_{\rm L}\lambda_0+d_{\rm L}\lambda_n$, $d_{\rm R}\lambda_0+a_{\rm R}\lambda_n$; $Q_0(\mathbf B^{n-1}\partial^2\boldsymbol\phi\,\boldsymbol\psi)=\mathbf B^{n-1}(2\mathbf c_1\partial\boldsymbol\phi+\mathbf c_2\boldsymbol\phi)\boldsymbol\psi$; first emission of $\mathbf c_1$ with $k=2$ or last with $l=2$; $e_2(j)=\mathbb E_2[a_{\rm L}^j-d_{\rm L}^j]=\frac{3j}{(j+1)(2j+1)}$.
+\step{3}{Integral} $\hat u=\hat u_m$, $\hat v=\hat v_m$, $d_{\rm L}=\hat v\prod_{i<m}(1-\hat v_i)$, $d_{\rm R}=\hat u\prod_{i<m}\hat u_i$, $a_{\rm R}=1-\hat v$, $a_{\rm L}=1-\zeta_1$, $\zeta_m=\hat u$, $\zeta_i=\hat u_i(\hat v_i+(1-\hat v_i)\zeta_{i+1})$:
+\begin{gather*}
+\mathbb E[d_{\rm L}^b]=\prod_{j=1}^3\frac{(j/2)_b}{((m+j)/2)_b},\qquad \mathbb E[a_{\rm L}^ad_{\rm L}^b]=\frac{(3/2+b)_a}{((m+3)/2+b)_a}\mathbb E[d_{\rm L}^b],\\ \mathbb E[d_{\rm L}^bd_{\rm R}]=\frac{6\,\mathbb E[d_{\rm L}^b]}{(m+1)(m+2)(m+3+2b)},\\
+\mathbb E[a_{\rm L}d_{\rm L}d_{\rm R}]=\frac5{m+7}\mathbb E[d_{\rm L}d_{\rm R}],\\ (m+3+2b)\,\mathbb E[a_{\rm L}^ad_{\rm L}^ba_{\rm R}]=3\,\mathbb E[a_{\rm L}^ad_{\rm L}^b]-2a\,\mathbb E[a_{\rm L}^{a-1}d_{\rm L}^{b+1}d_{\rm R}]
+\end{gather*}
+(last identity: flux of $(-\hat u\hat v,\hat v(1-\hat v))$ times the density, $\hat u\hat v\,\partial_{\hat u}a_{\rm L}=-d_{\rm L}d_{\rm R}$, $\partial_{\hat v}a_{\rm L}=0$).
+\step{4}{Value} Classical (factor $\mathfrak n_n$); quantum ($(n-1)!\,\mathfrak K_2\mathfrak K_m$ removed):
+\begin{gather*}
+-2(n-1)!\,\mathfrak K_n\frac{\binom{n+2}2-1}{\binom{n+3}3}=-\frac{6\cdot2^n}{n!\,(n+1)^2(n+2)};\\
+\mathrm P=\tfrac3{35}\mathbb E[a_{\rm L}d_{\rm L}^2-a_{\rm L}^2d_{\rm L}]-\mathbb E[d_{\rm L}^2d_{\rm R}+2a_{\rm L}d_{\rm L}a_{\rm R}-a_{\rm L}^2a_{\rm R}-2a_{\rm L}d_{\rm L}d_{\rm R}],\\ \mathrm S=2\,\mathbb E[a_{\rm L}d_{\rm L}]\,e_2(r)-\mathbb E[a_{\rm L}^2]\,e_2(r-1),\\
+\mathrm P+\mathrm S=\frac{9(n-2)(5n^2+15n-2)-45(n^3+n^2-8n-4)}{n(n-1)(n+1)^2(n+2)(n+3)}=\frac{72}{n(n-1)(n+1)^2(n+2)},\\ (n-1)!\,\mathfrak K_2\mathfrak K_m\cdot\frac{72}{n(n-1)(n+1)^2(n+2)}=\frac{6\cdot2^n}{n!\,(n+1)^2(n+2)} .
+\end{gather*}
+\end{calculation}
+\origin{word factor $\Wm$ on the end spokes of $\mathrm{Fan}_n$, $\mathrm{Fan}_2$, $\mathrm{Fan}_m$ with the divider moments.}
+\replay{\Repo{explore/physics/3d-induced-level/fan_sign.md}; conditional Jacobi moments \Repo{notes/reviews/2026-12-13-fan-sign.md}.}
+
+\subsection{Three ghosts}\label{sec:app-three-ghost}
+
+\begin{proposition}[Ghost image of a $(2,2)$ cycle]\label{prop:three-ghost}
+Theorem~\ref{thm:three-allspin}; symbols: exponent $d$ $=$ $\partial^d$ on the slot; ghost momenta $\mu_1,\mu_2,\mu_3$, total momentum $\mu$; a $(2,2)$ cochain:
+\begin{equation*}
+\tfrac14\mathrm P(x,y;\mu_1,\mu_2)\,\mathbf B\mathbf B\mathbf c\mathbf c+\mathrm J_i(x,\gamma;\mu_1)\,\mathbf B\mathbf m_i\mathbf c+\mathrm H_{ij}\,\mathbf m_i\mathbf m_j,\qquad \Delta^\gamma_{\mu_1}f(\gamma)=f(\gamma+\mu_1)-f(\gamma);\qquad \text{species }i:
+\end{equation*}
+\begin{equation}\label{eq:three-ghost}
+\rbox{\begin{gathered}Q_0\text{-cycle}\ \Longrightarrow\ \widehat Q_2(\cdot)=q_i^3\mu_1\mu_2\mu_3\operatorname{Alt}\int_0^1\Big(\tau(h)+\tfrac12\rho_{\rm fan}(h)+\tfrac12\rho_{\rm fan}(1-h)\Big)\mu_3F(\mu_1+h\mu_3)\,dh=0,\\ \tau(h)+\tfrac12\rho_{\rm fan}(h)+\tfrac12\rho_{\rm fan}(1-h)=\tfrac32\end{gathered}}
+\end{equation}
+\begin{equation*}
+\tau(h)=3\big(\sqrt h+\sqrt{1-h}-1\big),\qquad \rho_{\rm fan}(h)=3(1-\sqrt h)^2,\qquad 0<h<1 .
+\end{equation*}
+\end{proposition}
+\begin{proof}
+\step{1}{First equation} Coefficient of $\mathbf B\mathbf m_i\mathbf c\mathbf c$, $q_i\ne0$:
+\begin{equation*}
+\mathrm P(x,\mu-x-\mu_1-\mu_2;\mu_1,\mu_2)=-\Delta^\gamma_{\mu_1}\mathrm J_i(x,\gamma;\mu_2)+\Delta^\gamma_{\mu_2}\mathrm J_i(x,\gamma;\mu_1);
+\end{equation*}
+boundary $Q_0(L_i\mathbf B\mathbf m_i)/q_i$, $\partial_\gamma L_i=\partial_{\mu_1}\mathrm J_i(x,\gamma;0)$: $\mu_1^2\mid\mathrm J_i$; then $\mathrm J_i=\gamma\,g(x;\mu_1)+b_i(x;\mu_1)$, common slope $g$.
+\step{2}{Pair equation} Charges $q_1,q_2$, $\mathrm H(x,\gamma_1,\gamma_2)$ on $\mathbf m_1\mathbf m_2$:
+\begin{equation*}
+q_1\Delta^{\gamma_1}_{\mu_1}\mathrm H(x+\mu_1,\gamma_1,\gamma_2)+q_2\Delta^{\gamma_2}_{\mu_1}\mathrm H(x,\gamma_1,\gamma_2)=-q_2\mathrm J_1(\mu-x-\mu_1,\gamma_1;\mu_1)+q_1\mathrm J_2(x,\gamma_2;\mu_1);
+\end{equation*}
+$\mathrm H=K(x,w)$, $w=q_2\gamma_1-q_1\gamma_2$; $g(x;\mu_1)=g(\mu-x-\mu_1;\mu_1)$; with $h_g=g/\mu_1$: $\mathrm P=\mu_1\mu_2(h_g(x;\mu_1)-h_g(x;\mu_2))$,
+\begin{equation*}
+h_g(x;\mu_1)=\Delta^x_{\mu_1}F(x)+P_0(\mu_1),\qquad F(\mu-x)=-F(x),\qquad \mu_1^2\mid P_0 .
+\end{equation*}
+\step{3}{Scalar ambiguity} $\bar q=\frac{q_1+q_2}2$, $\mathscr L_{\mu_1}K=q_1\Delta^w_{q_2\mu_1}K(x+\mu_1,w)+q_2\Delta^w_{-q_1\mu_1}K(x,w)$; $\mu_1^2$-coefficient: $q_1q_2(\partial_x+\bar q\partial_w)\partial_w^2K=-F'(x)$:
+\begin{gather*}
+K=-\frac{w^2F(x)}{2q_1q_2}+\Psi(w-\bar qx)+wC(x)+D(x),\\ \mathscr L_{\mu_1}\Psi=-(w-\bar qx)\,\mu_1P_0(\mu_1);\qquad q_1+q_2=0\Rightarrow P_0=0 .
+\end{gather*}
+$q_1+q_2\ne0$: repeated species $\frac14\mathrm H_i\,\boldsymbol\phi_i\boldsymbol\psi_i\boldsymbol\phi_i\boldsymbol\psi_i$, $\tilde x=x-\frac\mu2$, $\tilde y=y-\frac\mu2$, $B_i(x)=b_i(x)-b_i(\mu-\mu_1-x)$:
+\begin{gather*}
+\Delta^x_{\mu_1}\Delta^y_{\mu_1}\mathrm H_i=B_i(x)-B_i(y)-\mu_1(\tilde x+\tilde y+\mu_1)\big(\Delta^x_{\mu_1}F(x)-\Delta^y_{\mu_1}F(y)\big)\\ \Longrightarrow\ (q_1+q_2)\mu_1\big(\tilde x+\tfrac{\mu_1}2\big)P_0(\mu_1)=\mu_1\Delta^x_{\mu_1}\mathrm r(x),\ \ \mathrm r'=0,\ \ P_0=0 .
+\end{gather*}
+\step{4}{Two graphs} Intercepts $b_i$: zero on the fan by endpoint reflection; $\operatorname{Alt}$: six signed permutations of $\mu_1,\mu_2,\mu_3$; removing $q_i^3\mu_1\mu_2\mu_3/3$:
+\begin{equation*}
+\tfrac12\operatorname{Alt}\mathbb E\big[\mu_3\big(F(\mu_1+h\mu_3)-F(\mu_2+h\mu_3)\big)\big]-\operatorname{Alt}\mathbb E\big[x_0\big(F(\mu_1+x_1)-F(x_1)\big)\big].
+\end{equation*}
+\step{5}{Cycle law} $h=s\epsilon_1+(1-s)\epsilon_2$, $\epsilon_{1,2}$ uniform, $s$ of density $\frac34s^{-1/2}(1-s)$; conditional density $\frac{\min(h,1-h,s,1-s)}{s(1-s)}$; integration: $\tau(h)$.
+\step{6}{Fan law} $(e_0,e_1,e_2)$ Dirichlet $(\frac12,\frac12,\frac32)$ (density $\frac3{2\pi}e_0^{-1/2}e_1^{-1/2}e_2^{1/2}$), $W=\epsilon_1\mu_2+\epsilon_2\mu_3$; inward currents $x_0=(1-\epsilon_1)\mu_2+e_0W$, $x_1=e_2W$, $x_2=(1-\epsilon_2)\mu_3+e_1W$:
+\begin{equation*}
+\mathbb E\big[(x_0-x_2)\,x_1^{\,j}\big]=\frac{\mu_2^{j+1}-\mu_3^{j+1}}{(j+1)(j+2)}\cdot\frac3{2j+3}=\int_0^1\rho_{\rm fan}(h)\big(\mu_2(h\mu_2)^j-\mu_3(h\mu_3)^j\big)dh .
+\end{equation*}
+\step{7}{Sum} Exchange $\mu_2,\mu_3$: $x_0\mapsto\frac12(x_0-x_2)$; $F(\mu-x)=-F(x)$: invariance under $h\mapsto1-h$; weight $\frac32$; $\mu_3\int_0^1F(\mu_1+h\mu_3)dh$ $=$ primitive at $\mu-\mu_2$ minus primitive at $\mu_1$: zero alternation. \qedhere
+\end{proof}
+\origin{current factor $\Jl$: the cycle law $\tau$ and the fan law $\rho_{\rm fan}$ add to the constant $\frac32$.}
+\replay{\Repo{explore/physics/3d-induced-level/pure_ghost.py}; \Repo{notes/reviews/2026-12-13-pure-ghost.md}.}
+
+\begin{calculation}[Proof of Theorem~\ref{thm:three-allspin}; \status{P}]\label{calc:three-allspin}
+\step{1}{Source} Proposition~\ref{prop:three-ghost}: $[\partial^j\boldsymbol\Upsilon]$ has no incoming $\mathbf d_2$; no classical boundary; coefficient of $\mathbf c_1\mathbf c_2\mathbf c_{3+j}$ equal to $1$.
+\step{2}{Lift} $\partial^j(\mathcal X+\mathfrak n_2\mathcal X')$, Theorem~\ref{thm:three-charge}, Proposition~\ref{prop:three-derivatives}, Step~1; absolute: right multiplication by $\mathbf c_0$ after differentiation.
+\step{3}{One species} $\mathcal O\,\mathbf c_3$ with $\mathcal O$ of \eqref{eq:phy-assembly}: $\widehat Q_2(\mathcal O\mathbf c_3)=\frac12\mathbf c_1\mathbf c_2\mathbf c_3\ne0$.
+\end{calculation}
+\origin{Proposition~\ref{prop:three-ghost}: the constant symmetrized current density.}
+
+\subsection{Abelian cycle with arbitrary jets}\label{sec:app-three-cycle}
+
+\begin{proposition}[Cycle scalar and transport; \status{P}]\label{prop:three-cycle}
+$n=2r$; cycle $0,\dots,n$, edges $t^{\rm p}_1$ ($0\to1$), $t^{\rm p}_i$ ($i-1\to i$), $t^{\rm p}_{n+1}$ ($0\to n$), spokes $t^{\rm s}_i$ ($i\to$ root); sources $\pm\lambda$; $\mathscr H=(\Lambda|_{\hat0})^{-1}$, $\mathsf G=\prod_et_e/\det\mathscr H$:
+\begin{equation}\label{eq:three-cycle}
+\rbox{\text{density}=\frac{(n-1)!!}{2^r}\lambda^n\frac{(\mathsf G\prod_it^{\rm s}_i)^{r-1}}{U^{n+1/2}},\quad \mathcal K_{\rm cyc}(\lambda;0)=\pi^r\mathsf T_n\lambda^n,\quad \text{currents}\ \overset{\rm law}{=}\ \mathsf w\,P+(1-\mathsf w)Q}
+\end{equation}
+$\mathsf w$: Beta$(\frac n2,\frac{n+1}2)$; $P$: Dirichlet$(\frac12,\dots,\frac12)$; $Q$: Dirichlet$(1,\dots,1)$; independent; currents averaged over the $n!$ labelled attachments.
+\end{proposition}
+\begin{proof}
+\step{1}{Pairings} $X_i=\mathcal V_i-d'_i\mathcal V_0$, $d'_i=\mathscr H_{i1}/t^{\rm p}_1+\mathscr H_{in}/t^{\rm p}_{n+1}$; $D_i=X_i\bar{\mathcal V}_{i-1}-X_{i-1}\bar{\mathcal V}_i$; $\mathscr H_{1n}=t^{\rm p}_1t^{\rm p}_{n+1}\prod_it^{\rm s}_i/\mathsf G$; $\bar{\mathcal V}_0=\lambda\mathsf G/U$:
+\begin{equation*}
+\mathbb E[D_iD_j]=-\frac{\bar{\mathcal V}_0^2\mathscr H_{1n}t^{\rm p}_it^{\rm p}_j}{2t^{\rm p}_1t^{\rm p}_{n+1}}\ \ (2\le i<j\le n),\qquad \mathbb E[D_iD_0]=-\frac{\lambda\bar{\mathcal V}_0\mathscr H_{1n}t^{\rm p}_i}2;
+\end{equation*}
+$(n-1)!!$ equal pairings, sign $(-1)^r$ against $(-1)^{\binom n2}$; $\times U^{-3/2}/\prod_et_e$.
+\step{2}{Newton integral} $p=n+\frac12$, $d=n+3$; conductances first, $x_0=x_{n+1}=e$ unit:
+\begin{equation*}
+\frac{(n-1)!!\,\Gamma(r+\frac12)^{n+1}\Gamma(\frac32)^n}{2^r\Gamma(p)\pi^{nd/2}}\int\prod_{i=1}^n\frac{d^dx_i}{|x_i|^3}\prod_{i=1}^{n+1}|x_i-x_{i-1}|^{2-d};
+\end{equation*}
+null vector $v=e+\mathrm ie'$, endpoint $e+sv$: energy $q(1+2sJ_*)$, insertion means $qJ_i$; inversion $x\mapsto x/|x|^2$: measure $d^dx/|x|$, $r_s=(1+2s)^{-1/2}$.
+\step{3}{Heat kernel} $\alpha_d=\frac{d-1}2$, $F_0(z)=\sum_kz^k/(k!(\alpha_d)_k)$, $S=|S^{d-1}|$; $\mathcal N_\theta$: heat kernel of $-|x|\Delta$ on $d^dx/|x|$:
+\begin{equation*}
+\mathcal N_\theta(x,y)=\frac{\theta^{1-d}}{S\,\Gamma(d-1)}e^{-(|x|+|y|)/\theta}F_0\Big(\frac{|x||y|+x\cdot y}{2\theta^2}\Big),\qquad \int_0^\infty\mathcal N_\theta(x,y)\,d\theta=\frac{|x-y|^{2-d}}{(d-2)S}.
+\end{equation*}
+\step{4}{Transport} $\hat X=v\cdot x$, $\hat V=|x|\,v\cdot\nabla$, $\hat B=\hat X\Delta-(d-1+2x\cdot\nabla)\,v\cdot\nabla$; $[-|x|\Delta,\hat X]=-2\hat V$, $[-|x|\Delta,\hat V]=\hat B$, $[-|x|\Delta,\hat B]=0$:
+\begin{equation*}
+\mathcal N_s\hat X\mathcal N_t=\big(\hat X+2s\hat V-s^2\hat B\big)\mathcal N_{s+t}.
+\end{equation*}
+\step{5}{Bare value} $Z$: first coordinate of a uniform unit vector in dimension $d-1$, $F_0(b^2/4)=\mathbb Ee^{bZ}$; $\mathbb E(1-Z)^{-1}=\frac n{n-1}$; unmarked integral $\frac{((d-2)S)^{n+1}}{n!\,S\Gamma(d-1)}\frac n{2(n-1)}$; with $S=2\pi^{d/2}/\Gamma(d/2)$: $\pi^r\mathsf T_n$.
+\step{6}{Laws} $Z=1-2Y$, $Y$ Beta$(\frac{n-1}2,\frac{n+1}2)$, $\tau_i$ sorted uniform, $G_i$ Gamma$(\frac32)$, $(2\tau_i-1)^2$ Beta$(\frac12,1)$:
+\begin{equation*}
+\text{spokes}\times\mathrm{Gamma}(p)\overset{\rm law}=\big(G_i(1-4Y\tau_i(1-\tau_i))\big)_i\ \Longrightarrow\ \mathsf w\,P+(1-\mathsf w)Q;\qquad \mathbb E(1-Y)^k=\frac{(\frac{n+1}2)_k}{(n)_k}:\ \eqref{eq:three-labelled-cycle}.
+\end{equation*}
+\step{7}{Wick} Odd letters in edge order: inversion counts $5n-2$, $2n$; $n!$ root assignments; unpaired ghost at $0$. \qedhere
+\end{proof}
+\origin{Pfaffian factor $\Tzero=\rho_n$ of the cycle ($(n-1)!!$ equal pairings) and current factor $\Jl$ (two simplex laws); Kirchhoff factor $\Uhol=U^{-n-1/2}$.}
+\replay{\Repo{explore/physics/3d-induced-level/tadpole.py}; \Repo{explore/physics/3d-induced-level/coulomb.py}; \Repo{notes/reviews/2026-12-13-mixing.py}; \Repo{explore/physics/3d-induced-level/mixing.py}.}
+
+\subsection{Neutral comparison through spin eleven}\label{sec:app-three-neutral}
+
+\begin{theorem}[Neutral series through $\mathrm R=2$; \status{P+C}]\label{thm:three-neutral}
+Definition~\ref{def:three-two}, $q_1^2\ne q_2^2$ real, $\mathsf k\ne0$; $Q_0(\mathsf k)=Q_0+\mathsf k\,\delta_1$, $\delta_1\mathbf B=\partial\mathbf c$; every $J$:
+\begin{equation}\label{eq:three-neutral}
+\rbox{\begin{gathered}
+\mathrm{gr}\,\mathscr E_\infty\big|_{\mathrm R\le2}=\mathrm{gr}\,H(Q_0(\mathsf k))\big|_{\mathrm R\le2}\ \ (N_{\rm d}\text{ filtration}),\\ \dim\big|_{\mathrm R=2,\,J\ge5}=3\Big\lfloor\frac{3J-5}2\Big\rfloor,\\
+\text{pure three-ghost series on }\mathscr E_\infty:\ \ \frac{\mathsf m^6}{(1-\mathsf m)(1-\mathsf m^2)(1-\mathsf m^3)}-\frac{\mathsf m^6}{1-\mathsf m}
+\end{gathered}}
+\end{equation}
+Relative $\mathrm R=2$ sources with $N_{\rm d}\ge4$ surviving two loops: the line $[\partial^{J-6}\mathcal X]$, $N_{\rm d}=4$, $J\ge6$.
+\end{theorem}
+\begin{proof}
+\step{1}{Spectators} Lemma~\ref{lem:three-spectators}; ghost ideal: Corollary~\ref{cor:three-ideal}.
+\step{2}{Poles} Lemma~\ref{lem:three-pole}: $H^{\mathrm R<2}=0$ at $N_{\rm d}\ge3$, two generators at $\mathrm R=2$; Lemma~\ref{lem:three-rank}: injective two-loop map at $N_{\rm d}\ge5$.
+\step{3}{Lowering} $\mathcal D_\downarrow(\partial^j\mathbf Y)=j(2h_{\mathbf Y}+j-1)\partial^{j-1}\mathbf Y$, $\mathbf Y$ a letter, $(h_{\mathbf B},h_{\mathbf c},h_{\boldsymbol\phi},h_{\boldsymbol\psi})=(1,0,\frac14,\frac34)$; $[\mathcal D_\downarrow,\partial]=2J$: $\partial$ injective on positive-spin classical cohomology.
+\step{4}{Zero level} $N_{\rm d}=2$: Lemma~\ref{lem:three-spectators}; $N_{\rm d}=4$: Theorem~\ref{thm:three-charge}, \eqref{eq:three-allspin}; spins $6,7$: Corollary~\ref{cor:three-charge-level}, Proposition~\ref{prop:three-derivatives}; $N_{\rm d}=3$:
+\begin{equation*}
+\widehat Q_2\mathcal X_3\in\mathrm{span}\{\mathbf u_i\mathbf c_1\mathbf c_2\},\qquad Q_0(\boldsymbol\phi_{i,2}\boldsymbol\psi_i\mathbf c_2)=-2q_i\mathbf u_i\mathbf c_1\mathbf c_2 .
+\end{equation*}
+\step{5}{Nonzero level} Counts $1,2$: explicit lifts $V+\mathsf kV_1$; counts $\ge3$: degree-zero kernel on double poles, chart $\boldsymbol\phi_{1,r}\boldsymbol\phi_{2,s}\mapsto rs\,t_1^{r-1}t_2^{s-1}$:
+\begin{equation*}
+(q_1\partial_{t_1}^j+q_2\partial_{t_2}^j)\mathscr S_h=0\ (j\ge2),\qquad (q_1\partial_{t_1}+q_2\partial_{t_2})\mathscr S_h=-(h+1)\mathsf k\,\mathscr S_{h+1};
+\end{equation*}
+\begin{gather*}
+\mathbb A_q=\C[x,y]/(q_1x^2+q_2y^2,\ q_1x^3+q_2y^3),\quad \mathrm{hs}\,\mathbb A_q=(1+\mathsf m)(1+\mathsf m+\mathsf m^2),\\ \ell_q=q_1x+q_2y,\quad \ell_q^3=q_2(q_2^2-q_1^2)\,y^3\ne0;
+\end{gather*}
+no lift over four steps; generator $q_2t_1-q_1t_2$: no lift over two steps; $\mathscr S_0$ dual to $\ell_q^3$ lifts to a multiple of $\mathcal X_3$.
+\step{6}{Counting} $\mathrm R=2$ series by count; count $2$ shifted by $\mathsf m^2$; sum: \eqref{eq:three-low}:
+\begin{equation*}
+0:\ \frac{\mathsf m^3}{(1-\mathsf m)(1-\mathsf m^2)},\quad 1:\ \frac{\mathsf m^3(1+\mathsf m)}{(1-\mathsf m)^2},\quad 2:\ \frac{\mathsf m^3(1+2\mathsf m+3\mathsf m^2-\mathsf m^3-\mathsf m^4)}{(1-\mathsf m)^2(1+\mathsf m)},\quad 3:\ \frac{\mathsf m^5}{1-\mathsf m}. \qedhere
+\end{equation*}
+\end{proof}
+\origin{fan and cycle word factors $\Wm$ (Proposition~\ref{prop:three-ghost}, Theorem~\ref{thm:three-charge}); localization at the scalar constants $\boldsymbol\phi_{i,0}$.}
+\replay{$6\,613$ kernel vectors \Repo{explore/physics/3d-induced-level/pure_all.py}; poles \Repo{explore/physics/3d-induced-level/pure_bound.py}; $16\,026$ monomials \Repo{explore/physics/3d-induced-level/level_all.py}.}
+
+\begin{lemma}[Spectators]\label{lem:three-spectators}
+$\mathfrak u(1)$, any number of chirals, at least two charged, flavour charges $0$, $\mathsf k=0$: $\widehat Q_2=0$ as a cochain on every relative neutral $Q_0$-cycle with $N_{\rm d}=2$, in every $\mathrm R$.
+\end{lemma}
+\begin{proof}
+Proposition~\ref{prop:three-ghost} with $\mathrm R-1$ alternating spectator ghosts, coefficients divisible by $\prod_j\mu_j$; slot insertion $[\mathscr LF]=\sum_j(-1)^{j-1}\mathscr L_{\mu_j}F(\dots\widehat{\mu_j}\dots)$; particular solution
+\begin{gather*}
+\mathrm P_f=\mu_1\mu_2\big(f(x+\mu_1)-f(x+\mu_2)\big),\quad \mathrm J_{i,f}=\big(\gamma+\tfrac{\tilde x+\mu_1}2\big)\mu_1\Delta^x_{\mu_1}f(x),\\ \mathrm H_{i,f}=\tfrac12\big(\tilde x^2f(y)-\tilde y^2f(x)\big),\quad K_f=\frac{(-\tfrac12w^2+\bar qw\tilde x)f(x)}{q_1q_2};
+\end{gather*}
+residual slope $g_0$: $(q_1+q_2)\tilde x\,g_0=[\mu\Delta^x\mathrm r]$ $\Rightarrow$ $g_0=0$. \qedhere
+\end{proof}
+\origin{Proposition~\ref{prop:three-ghost} with spectator ghosts on the right.}
+\replay{\Repo{explore/physics/3d-induced-level/pure_all.py}.}
+
+\begin{corollary}[Ghost ideal]\label{cor:three-ideal}
+$(\mathsf m)_m=\prod_{j=1}^m(1-\mathsf m^j)$; words of $n$ positive ghosts modulo the exterior ideal of $\partial^j\boldsymbol\Upsilon$, $j\ge0$:
+\begin{equation}\label{eq:three-ideal}
+\mathsf m^{n(n+1)/2}\sum_{2m+s=n}\frac{\mathsf m^{2m(m-1)+2ms+s(s-1)}}{(\mathsf m)_m(\mathsf m)_s};\qquad \text{upper bound after }\mathbf d_4 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Alternating generating polynomial over the Vandermonde: symmetric, vanishing on triples; restriction to $m$ equal pairs and $s$ singles:
+\begin{equation*}
+\prod_{i<j}(x_i-x_j)^4\prod_{i,k}(x_i-y_k)^2\prod_{k<l}(y_k-y_l)^2. \qedhere
+\end{equation*}
+\end{proof}
+\origin{Theorem~\ref{thm:three-allspin}: $\partial^j\boldsymbol\Upsilon$ in the image.}
+
+\begin{lemma}[Double poles]\label{lem:three-pole}
+$N_{\rm d}\ge3$: $H^{\mathrm R}(Q_0)=0$ ($\mathrm R<2$); $\mathrm R=2$: $\mathsf m^{N_{\rm d}+2}\frac{1+\mathsf m}{1-\mathsf m}$ ($q_2=q_1$ included), $\frac{\mathsf m^{N_{\rm d}+2}}{(1-\mathsf m)^2}$ ($q_2=-q_1$); generators $\mathfrak a_m=\frac{\mathbf B^{N_{\rm d}}\mathscr S_m}{\boldsymbol\phi_{1,0}\boldsymbol\phi_{2,0}}$:
+\begin{equation}\label{eq:three-pole}
+\mathscr S_0=\boldsymbol\phi_{1,1}\boldsymbol\phi_{2,1},\quad \mathscr S_1=q_2\boldsymbol\phi_{1,2}\boldsymbol\phi_{2,1}-q_1\boldsymbol\phi_{1,1}\boldsymbol\phi_{2,2},\quad \text{connecting image of }\mathfrak a_0=N_{\rm d}(N_{\rm d}-1)q_1q_2\,\mathcal X_{N_{\rm d}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{Columns} $\mathcal C_a$: count-$a$ complex; localized columns, $\mathrm R\ge N_{\rm d}$:
+\begin{gather*}
+\mathbf B_j\ \text{paired with}\ -\sum_iq_i\sum_l\tbinom jl\boldsymbol\phi_{i,l}\boldsymbol\psi_{i,j-l};\\
+\mathcal C_a\to\mathcal C_a[\boldsymbol\phi_{1,0}^{-1}]\oplus\mathcal C_a[\boldsymbol\phi_{2,0}^{-1}]\to\mathcal C_a[(\boldsymbol\phi_{1,0}\boldsymbol\phi_{2,0})^{-1}];\\ H^{l-2}(\text{poles})\to H^l(\mathcal C_a):\ \text{iso }(l<N_{\rm d}),\ \text{injective }(l=N_{\rm d}).
+\end{gather*}
+\step{2}{Kernel} $\boldsymbol\phi_{i,0}^{-1-r}\mapsto x_i^r/r!$; symbol $F$ depends on $\sum_jz_j$ only; chart $\boldsymbol\phi_{1,r}\boldsymbol\phi_{2,s}\mapsto rs\,t_1^{r-1}t_2^{s-1}$; degree $\le1$ in $q_2t_1-q_1t_2$ unless $q_2=-q_1$:
+\begin{equation*}
+\Big(\partial_{x_i}+\sum_{r\ge1}\frac{\boldsymbol\phi_{i,r}\partial_{z_j}^r}{r!}\Big)F=0,\qquad \text{gauge action}\ \frac{q_1\partial^n_{t_1}+q_2\partial^n_{t_2}}{n!}. \qedhere
+\end{equation*}
+\end{proof}
+\origin{localization at $\boldsymbol\phi_{1,0},\boldsymbol\phi_{2,0}$; classical differential.}
+\replay{\Repo{explore/physics/3d-induced-level/pure_bound.py}.}
+
+\begin{lemma}[Injectivity at higher counts]\label{lem:three-rank}
+$q_1^2\ne q_2^2$, relative: $\widehat Q_2$ is injective out of $\mathrm R=2$ at every $N_{\rm d}\ge5$;
+\begin{equation}\label{eq:three-rank}
+\widehat Q_2\mathfrak a_m=-\frac{N_{\rm d}(N_{\rm d}-1)(N_{\rm d}-2)}3\,\frac{\mathbf B^{N_{\rm d}-3}\mathscr S_m}{\boldsymbol\phi_{1,0}\boldsymbol\phi_{2,0}}\sum_iq_i^3\boldsymbol\phi_{i,1}\boldsymbol\psi_{i,1}+(\text{ghost-emitting terms}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Three-$\mathbf B$ fan; odd order $(2,1,4,3,5,0)$: seven inversions; highest momentum term $z_jZ^d$: exactness forces leading coefficient $\frac{N_{\rm d}(N_{\rm d}-1)}3q_i^2\boldsymbol\phi_{i,1}\mathscr S_m$ for both species, contradiction at $q_1^2\ne q_2^2$. \qedhere
+\end{proof}
+\origin{word factor $\Wm$ of the three-$\mathbf B$ fan.}
+
+\begin{theorem}[Spins nine and ten; \status{P+C}]\label{thm:three-neutral-ten}
+Theorem~\ref{thm:three-neutral}; relative:
+\begin{equation}\label{eq:three-neutral-ten}
+\rbox{J=9:\ \mathrm{hs}\,\mathscr E_\infty=\mathrm{hs}_{\mathsf k}=3x+33x^2+46x^3,\qquad J=10:\ \mathrm{hs}\,\mathscr E_\infty=\mathrm{hs}_{\mathsf k}=3x+36x^2+82x^3+x^4}
+\end{equation}
+$J=10$: one arrow $\mathrm R=3\to4$ at each of orders two and four, rank one.
+\end{theorem}
+\begin{proof}
+\step{1}{Detector} $(\mathrm R,N_{\rm d},J)=(n,1,\frac{n(n+1)}2)$, $n\ge3$, charges $(1,\mathfrak r)$, $b_1=-\mathfrak r$, $b_2=1$:
+\begin{gather*}
+\mathsf f_n\big(\boldsymbol\phi_{i,r}\boldsymbol\psi_{i,s}\mathbf c_1\cdots\widehat{\mathbf c_d}\cdots\mathbf c_n\big)=b_i(-1)^{d-1}\frac{r!\,s!}{d!},\quad d=r+s+1;\\ \mathsf f_n\big(\widehat Q_2(\mathfrak C_3\mathbf c_4\cdots\mathbf c_n)\big)=\frac{\mathfrak r(\mathfrak r-1)(\mathfrak r+1)^2(\mathfrak r^2+1)}2,
+\end{gather*}
+$\mathfrak C_3$: connecting image of $\frac12\mathfrak a_1$ at count three; $\mathbf v_i=\boldsymbol\phi_{i,2}\boldsymbol\psi_i$; left-spoke moments of $\mathrm{Fan}_2$, orders $0,1,2$: $\frac{\lambda_0\lambda_2}3$, $\frac{\lambda_0^2\lambda_2}5+\frac{\lambda_0\lambda_2^2}{30}$, $\frac{\lambda_0^3\lambda_2}7+\frac{\lambda_0^2\lambda_2^2}{21}+\frac{\lambda_0\lambda_2^3}{105}$:
+\begin{equation*}
+\threesmall{\begin{array}{c|r|r}
+\text{word}&\mathfrak C_3&\mathsf f_3\widehat Q_2\\\hline
+\mathbf B\mathbf u_1\mathbf v_2&-3\mathfrak r&(5-6\mathfrak r^4)/90\\
+\mathbf B\mathbf v_1\mathbf u_2&3\mathfrak r^2&(5\mathfrak r^4-6)/90\\
+\mathbf B^2\mathbf u_i\mathbf c_2&\frac32\mathfrak r\,q_i&4b_iq_i^3/45
+\end{array}}\qquad
+\threesmall{\begin{array}{c|r|r}
+\text{word}&\mathfrak C_3&\mathsf f_3\widehat Q_2\\\hline
+\mathbf B^2\mathbf v_i\mathbf c_1&-\frac32\mathfrak r\,q_{3-i}&b_i(2(1+\mathfrak r^3)-q_i^3)/9\\
+\mathbf B^3\mathbf c_1\mathbf c_2&-\frac12\mathfrak r(\mathfrak r+1)&-\sum_ib_iq_i^3/3\\
+&&
+\end{array}}
+\end{equation*}
+\step{2}{Classical ranks} Zero level, out of $\mathrm R$, by count $0,1,\dots$; last column: nonzero-level quotient:
+\begin{equation*}
+\threesmall{\begin{array}{cc|l|r}
+J&\mathrm R&Q_0&\text{quotient}\\\hline
+9&3&0,14,125,273,195,75,19,3&58\\
+&4&0,0,7,39,40,12,1&2\\
+&5&0,0,0,0,1&0\\\hline
+10&3&0,27,244,566,477,222,76,19,3&138\\
+&4&0,0,22,112,133,54,12,1&8\\
+&5&0,0,0,2,7,3&0
+\end{array}}\qquad
+\threesmall{\begin{array}{c|l}
+J&\dim,\ \mathrm R=0,\dots,6\\\hline
+9&30,441,1583,1892,803,100,1\\
+10&42,665,2685,3747,1971,346,12
+\end{array}}
+\end{equation*}
+\step{3}{Arrows} $J=10$, $\mathrm R=4$ lines at counts $0,1,4$: count $1$ hit by the detector, count $0$ by $\mathbf d_4[\mathcal X\mathbf c_4]$ \eqref{eq:three-allspin}, count $4$ survives; Euler characteristics $-16,-48$:
+\begin{equation*}
+\text{degree-three sources at counts }6,8,9:\ \dim=205,18,3,\quad \text{incoming ranks }128,15,3. \qedhere
+\end{equation*}
+\end{proof}
+\origin{fan moments (word factor $\Wm$) and cycle sum (Theorem~\ref{thm:three-cycle}).}
+\replay{\Repo{explore/physics/3d-induced-level/level_ten.py}; \Repo{explore/physics/3d-induced-level/level_all.py}.}
+
+\begin{theorem}[Spin eleven; \status{P+C}]\label{thm:three-neutral-eleven}
+Theorem~\ref{thm:three-neutral}; relative, $J=11$:
+\begin{equation}\label{eq:three-neutral-eleven}
+\rbox{\begin{gathered}\mathrm{hs}\,\mathscr E_\infty=3x+42x^2+127x^3+2x^4,\qquad \mathrm{hs}_{\mathsf k}=3x+42x^2+128x^3+3x^4;\\ \rank\big(\mathbf d_4:\ N_{\rm d}=5\to N_{\rm d}=1\big)=1\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Derivatives removed} Quotient by $\partial$ of spin ten; least-multiplicity letter type; triangular leading terms; all operators descend.
+\step{2}{Ranks} Nonzero level, $\mathrm R=3,4,5$: dimensions $264,165,22$, outgoing ranks $141,22,0$; zero level, counts $1,2,\dots$:
+\begin{equation*}
+\threetiny{\begin{array}{c|l|l}
+\mathrm R&\dim&\rank Q_0\\\hline
+3&44,349,857,913,605,310,135,52,15,3&19,180,504,539,338,152,57,16,3\\
+4&23,218,672,776,475,197,68,17,3&2,37,168,235,137,45,11,1\\
+5&2,37,176,260,152,48,11,1&0,0,8,25,15,3\\
+6&0,0,8,25,15,3&0
+\end{array}}
+\end{equation*}
+\step{3}{Coupled ranks} $\begin{pmatrix}D_a&0\\\widehat Q_2&D_{a-2}\end{pmatrix}$: $524$ ($a=3$), $720$ ($a=4$); $\begin{pmatrix}D_5&0&0\\\widehat Q_2&D_3&0\\\widehat Q_4&\widehat Q_2&D_1\end{pmatrix}$: $863$; checks: rank $504$ at $\mathfrak r=\frac{14}3$, $524$ at $\mathfrak r=-4$, $720$ at $\mathfrak r=-2$.
+\step{4}{Count four} Double poles: $68$, $535$ columns at counts $6,4$, classical ranks $23,297$, coupled $321$: $321-23-297=1$ hit.
+\step{5}{Euler} Relative dimensions $56,985,4424,7031,4420,1033,63$: $\chi=-86$; lower degrees $0,3,42$. \qedhere
+\end{proof}
+\origin{marked fan and cycle word factors $\Wm$ through order four (Theorems~\ref{thm:three-charge}, \ref{thm:three-cycle}).}
+\replay{\Repo{explore/physics/3d-induced-level/level_eleven.py}; \Repo{explore/physics/3d-induced-level/level_eleven_all.py}; \Repo{explore/physics/3d-induced-level/level_eleven_poles.py}.}

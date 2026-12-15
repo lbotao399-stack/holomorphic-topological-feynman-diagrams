@@ -1,0 +1,524 @@
+\section{Line defects in four-dimensional Chern--Simons theory}\label{sec:lines}
+\storyline{What is the complete crossing of two straight Wilson lines through order $\hbar^3$, and which line coupling restores the Yang--Baxter equation?}{\eqref{eq:phy-wilson}, \eqref{eq:lines-bare}, \eqref{eq:lines-ybe}, \eqref{eq:lines-quantum}}
+
+\subsection{Setup, exterior zeros and order \texorpdfstring{$\hbar^2$}{hbar squared}}\label{sec:lines-setup}
+
+\begin{axiom}[Four-dimensional Chern--Simons theory and two Wilson lines; \status{S}]\label{ax:lines-cs}
+\cite[\S\S3.6, 4, 8, (4.5), (8.26)]{CWY}; $\R^2_{x,y}\times\C_z$, $(H,T)=(1,2)$ (Section~\ref{sec:four}); $\g$ with invariant pairing $\langle\cdot,\cdot\rangle$:
+\begin{gather}
+[\mathsf t_k,\mathsf t_l]=\mathsf f^m{}_{kl}\,\mathsf t_m,\qquad \langle\mathsf t_k,\mathsf t^l\rangle=\delta_k^l,\qquad \mathsf C=\sum_k\mathsf t_k\otimes\mathsf t^k,\notag\\
+\mathsf P=\frac{x\,dy\wedge d\bar z+y\,d\bar z\wedge dx+2\bar z\,dx\wedge dy}{2\pi\,(x^2+y^2+|z|^2)^2}\ \mathsf C,\qquad (x,y,z)=\text{endpoint difference},\label{eq:lines-prop}\\
+\text{endpoint form degrees }(1,1):\ \text{gauge},\ \ (0,2),\,(2,0):\ \text{ghost};\qquad \text{bulk vertex }\tfrac{\ii}{2\pi}\,dz\ \mathsf f^m{}_{kl};\notag\\
+\hbar\ \text{per propagator},\quad \hbar^{-1}\ \text{per bulk vertex},\qquad m\ \text{line endpoints},\ v\ \text{bulk vertices}:\ \ \hbar^{(m+v)/2},\notag\\
+L_1=\{(s,0)\}\times\{z_1\},\qquad L_2=\{(s'\cos\theta,s'\sin\theta)\}\times\{z_2\},\qquad 0<\theta<\pi,\qquad z=z_1-z_2\ne0,\notag\\
+\mathscr R(z,\theta)=\frac{\big\langle\mathrm P\exp\!\int_{L_1}\!A\otimes\mathrm P\exp\!\int_{L_2}\!A\big\rangle}{\langle1\rangle}\in\operatorname{End}(\mathbb V_1\otimes\mathbb V_2),\label{eq:lines-R}\\
+\g=\fsl_N,\ \ \mathbb V_1=\mathbb V_2=\C^N,\ \ \text{trace pairing}:\quad \mathsf C=\mathbb P-\tfrac1N\mathbb 1,\quad \mathbb P(v\otimes v')=v'\otimes v,\quad \mathbb P^2=\mathbb 1 .\notag
+\end{gather}
+Holomorphic gauge; $\mathrm P\exp$: ordinary path-ordered exponential in $\mathbb V_i$ (increasing line parameter), no holomorphic-derivative coupling.
+\end{axiom}
+
+\begin{lemma}[Exterior zeros; \status{P+C}]\label{lem:lines-zeros}
+$E_{\rm w}=x\partial_x+y\partial_y+2\bar z\partial_{\bar z}$ (weighted Euler field of one endpoint difference); complete forms (gauge and ghost), every positive heat cutoff, before colour and line ordering:
+\begin{gather}
+\iota_{E_{\rm w}}\big(x\,dy\wedge d\bar z+y\,d\bar z\wedge dx+2\bar z\,dx\wedge dy\big)=0,\label{eq:lines-euler}\\
+\begin{array}{ll}
+\text{(a) parallel pair}: & \mathsf P\wedge\mathsf P\in{\textstyle\bigwedge^{4}}\langle dx,dy,d\bar z\rangle=0,\\
+\text{(b) same-line pair at }(X,\zeta),\ L_1: & ds\text{-part of }\mathsf P\in ds\wedge\big(y\,d\bar\zeta-2(\bar\zeta-\bar z_1)\,dy\big)\cdot\R,\ \text{square }0,\\
+\text{(c) propagator with both ends on one line}: & dy=d\bar z=0,\ \ y=\bar z=0\ \Rightarrow\ \mathsf P=0,\\
+\text{(d) tadpole}: & \mathsf f^m{}_{kl}\,\langle\mathsf t^k,\mathsf t^l\rangle=0,\\
+\text{(e) bulk triangle}: & \text{degree }6\text{ in }6\text{ relative differentials, kernel}\ni E_{\rm w}^{\rm rel}\ne0,\\
+\text{(f) }K_4-e\text{ (five internal edges)}: & \text{degree }10>9\text{ relative differentials},\\
+\text{(g) line-free components}: & \mathcal K_\Gamma=0\ \text{at }T=2\ \text{(Corollary~\ref{cor:vanishing})},\ \text{cancel against }\langle1\rangle.
+\end{array}\notag
+\end{gather}
+\end{lemma}
+\begin{proof}
+\begin{gather*}
+\iota_{E_{\rm w}}(dy\wedge d\bar z)=y\,d\bar z-2\bar z\,dy,\qquad \iota_{E_{\rm w}}(d\bar z\wedge dx)=2\bar z\,dx-x\,d\bar z,\qquad \iota_{E_{\rm w}}(dx\wedge dy)=x\,dy-y\,dx,\\
+x(y\,d\bar z-2\bar z\,dy)+y(2\bar z\,dx-x\,d\bar z)+2\bar z(x\,dy-y\,dx)=0 .
+\end{gather*}
+\begin{gather*}
+\text{(a)}\ \mathsf P\in{\textstyle\bigwedge^{2}}\langle dx,dy,d\bar z\rangle;\qquad \text{(c)}\ L_i\ \text{straight at fixed }z_i;\qquad \text{(d)}\ \mathsf f\ \text{antisymmetric, pairing symmetric};\\
+\text{(b)}\ dx=dx_X-ds,\ y=y_X,\ \bar z=\bar\zeta-\bar z_1:\ \ ds\text{-part}=ds\wedge(y\,d\bar\zeta-2\bar z\,dy)\cdot\text{scalar};\qquad \text{(g)}\ \eqref{eq:vanishing};\\
+\text{(e), (f) on }(\R^2\times\C)^k/\text{translations}:\quad \dim_\R=3(k-1),\quad E^{\rm rel}_{\rm w}=\textstyle\sum_vE_{{\rm w},v},\\ \iota_{E^{\rm rel}_{\rm w}}(\text{internal }\mathsf P)=0\ \eqref{eq:lines-euler},\\
+k=3:\ \deg=6=\dim,\ \ E^{\rm rel}_{\rm w}\ne0\ \text{off the total coincidence}\ \Rightarrow\ 0;\qquad k=4:\ \deg=10>9 ;
+\end{gather*}
+a heat cutoff multiplies each numerator by a radial scalar.
+\end{proof}
+\origin{Pfaffian factor $\Tzero$ of the bulk vertices: weighted Euler kernel $E_{\rm w}$ of $\mathsf P$ and ${\textstyle\bigwedge^{>3}}$ of one relative point; (g): Corollary~\ref{cor:vanishing}.}
+\replay{both exterior cancellations: \Repo{explore/line-defects/4d-cs-crossing/verify.py}; gauge, ghost and full triangle coefficients, $K_4-e$:}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/individual-bulk/verify_remaining_topologies.py}, \Repo{explore/line-defects/4d-cs-crossing/individual-bulk/verify_remaining_topologies.log}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}
+\draw[thick,-{Stealth[length=2mm]}] (0,-1.5)--(0,1.6); \draw[thick,-{Stealth[length=2mm]}] (3,-1.5)--(3,1.6);
+\node[vx] (a1) at (1.5,0.75) {}; \node[vx] (a2) at (1.5,-0.75) {};
+\draw[ed] (a1) to[bend left=40] (a2); \draw[ed] (a1) to[bend right=40] (a2);
+\draw[ed] (a1)--(0,1.1); \draw[ed] (a2)--(3,-1.1);
+\node[font=\small] at (1.5,-2.1) {(a)};
+\end{scope}
+\begin{scope}[xshift=4.2cm]
+\draw[thick,-{Stealth[length=2mm]}] (0,-1.5)--(0,1.6); \draw[thick,-{Stealth[length=2mm]}] (3,-1.5)--(3,1.6);
+\node[vx] (b1) at (1.4,0) {};
+\draw[ed] (b1)--(0,0.8); \draw[ed] (b1)--(0,-0.8); \draw[ed] (b1)--(3,0);
+\node[font=\small] at (1.5,-2.1) {(b)};
+\end{scope}
+\begin{scope}[xshift=8.4cm]
+\draw[thick,-{Stealth[length=2mm]}] (0,-1.5)--(0,1.6); \draw[thick,-{Stealth[length=2mm]}] (3,-1.5)--(3,1.6);
+\draw[ed] (0,0.9) to[bend left=70] (0,-0.9);
+\node[font=\small] at (1.5,-2.1) {(c)};
+\end{scope}
+\begin{scope}[xshift=12.6cm]
+\draw[thick,-{Stealth[length=2mm]}] (0,-1.5)--(0,1.6); \draw[thick,-{Stealth[length=2mm]}] (3,-1.5)--(3,1.6);
+\node[vx] (d1) at (1.0,0.7) {}; \node[vx] (d2) at (1.0,-0.7) {}; \node[vx] (d3) at (2.0,0) {};
+\draw[ed] (d1)--(d2)--(d3)--(d1); \draw[ed] (d1)--(0,0.9); \draw[ed] (d2)--(0,-0.9); \draw[ed] (d3)--(3,0);
+\node[font=\small] at (1.5,-2.1) {(d)};
+\end{scope}
+\begin{scope}[xshift=16.8cm]
+\draw[thick,-{Stealth[length=2mm]}] (0,-1.5)--(0,1.6); \draw[thick,-{Stealth[length=2mm]}] (3,-1.5)--(3,1.6);
+\node[vx] (e1) at (0.8,0) {}; \node[vx] (e2) at (1.5,0.9) {}; \node[vx] (e3) at (1.5,-0.9) {}; \node[vx] (e4) at (2.2,0) {};
+\draw[ed] (e1)--(e2)--(e4)--(e3)--(e1); \draw[ed] (e2)--(e3); \draw[ed] (e1)--(0,0); \draw[ed] (e4)--(3,0);
+\node[font=\small] at (1.5,-2.1) {(e)};
+\end{scope}
+\end{tikzpicture}
+\caption{Zeros of Lemma~\ref{lem:lines-zeros}: (a) parallel pair, (b) same-line pair, (c) same-line propagator, (d) triangle, (e) $K_4-e$; vertical arrows: the two Wilson lines.}
+\label{fig:lines-zeros}
+\end{figure}
+
+\begin{proposition}[One exchange; \status{P+C}]\label{prop:lines-one}
+$\vec x=(s-s'\cos\theta,-s'\sin\theta)$, $|\partial\vec x/\partial(s,s')|=\sin\theta$; tangent--tangent component of \eqref{eq:lines-prop}; Fourier weight $e^{\ii ks+\ii\ell s'}$, $k_\theta^2=k^2+\frac{(k\cos\theta+\ell)^2}{\sin^2\theta}>0$:
+\begin{equation}\label{eq:lines-one}
+\rbox{[\hbar]\mathscr R=\frac{\bar z\sin\theta}{\pi}\int_{\R^2}\frac{ds\,ds'\ \mathsf C}{(s^2-2ss'\cos\theta+{s'}^2+|z|^2)^2}=\frac{\mathsf C}{z},\qquad
+\bar z\int_0^\infty e^{-|z|^2t_e-\frac{k_\theta^2}{4t_e}}dt_e=\frac{|z|\,k_\theta\,K_1(|z|k_\theta)}{z}}
+\end{equation}
+for $0<\theta<\pi$; $\frac{|z|^2\,d^2\vec x}{\pi(|\vec x|^2+|z|^2)^2}$ is a rotation-invariant probability law on $\R^2$.
+\end{proposition}
+\begin{proof}
+$s^2-2ss'\cos\theta+{s'}^2=|\vec x|^2$; radial integration:
+\begin{equation*}
+\frac{\bar z}{\pi}\int_{\R^2}\frac{d^2\vec x}{(|\vec x|^2+|z|^2)^2}=2\bar z\int_0^\infty\frac{l\,dl}{(l^2+|z|^2)^2}=\frac{\bar z}{|z|^2}=\frac1z .
+\end{equation*}
+$(l^2+|z|^2)^{-2}=\int_0^\infty t_e\,e^{-t_e(l^2+|z|^2)}dt_e$; the Gaussian in $\vec x$ gives $\frac\pi{t_e}e^{-k_\theta^2/(4t_e)}$; $\int_0^\infty e^{-at-b/t}dt=2\sqrt{b/a}\,K_1(2\sqrt{ab})$, $a=|z|^2$, $b=k_\theta^2/4$.
+\end{proof}
+\origin{Pfaffian factor $\Ttop$ of the two topological directions: unit mass of the rotation-invariant law (Fourier momentum $k_\theta$); Kirchhoff factor $\Uhol$: $\bar z/|z|^2=z^{-1}$.}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/verify.py}, \Repo{explore/line-defects/4d-cs-crossing/verify.log}.}
+
+\begin{calculation}[Two Wilson lines in 4d Chern--Simons theory at order $\hbar^2$; \cite{CWY}; \status{P+C}]\label{calc:phy-wilson}
+Axiom~\ref{ax:lines-cs}; $\mathsf C^{\,2}=\sum_{k,l}\mathsf t_k\mathsf t_l\otimes\mathsf t^k\mathsf t^l$, $\mathsf C^{\,2}_{\rm op}=\sum_{k,l}\mathsf t_k\mathsf t_l\otimes\mathsf t^l\mathsf t^k$.
+\step{1}{Graph} Figure~\ref{fig:phy-wilson}; $(m,v)=(3,1)$: Lemma~\ref{lem:lines-zeros}(b); $(2,2)$: Lemma~\ref{lem:lines-zeros}(a),(d); $(4,0)$: two Wick pairings across the lines (Lemma~\ref{lem:lines-zeros}(c)).
+\step{2}{Rules} Proposition~\ref{prop:lines-one}: each exchange is $\frac{\hbar\mathsf C}{z}$ times the law of $\vec x$; two exchanges: independent $\vec x_1,\vec x_2$; $s_1<s_2$ by path ordering on $L_1$.
+\step{3}{Integral} $\vec x_2-\vec x_1=(s_2-s_1)(1,0)+(s'_2-s'_1)(-\cos\theta,-\sin\theta)$ has a rotation-invariant law (Figure~\ref{fig:phy-wilson}, right):
+\begin{gather*}
+s'_1<s'_2:\ \text{cone of opening }\pi-\theta\ \Rightarrow\ \frac{\pi-\theta}{2\pi z^2},\qquad s'_2<s'_1:\ \text{cone of opening }\theta\ \Rightarrow\ \frac{\theta}{2\pi z^2},\\
+\text{density per unit area of }\vec x_2-\vec x_1\text{ at length }l:\ \ \frac{2|z|^4}{\pi}\int_0^1\frac{a(1-a)\,da}{[|z|^2+a(1-a)l^2]^3},\\
+\int_0^\infty(\text{density})\,l\,dl=\frac1{2\pi}\ \text{per direction}.
+\end{gather*}
+\step{4}{Value} $\fgl_N$, $E_{ij}$ dual to $E_{ji}$: $\mathsf C^{\,2}=\mathbb 1$, $\mathsf C^{\,2}_{\rm op}=N\mathbb P$; the scalar generator is central: $\mathsf C^{\,2}_{\rm op}-\mathsf C^{\,2}=N\mathbb P-\mathbb 1=N\mathsf C$ on $\fsl_N$:
+\begin{equation}\label{eq:phy-wilson}
+\rbox{[\hbar^2]\mathscr R=\frac{(\pi-\theta)\,\mathsf C^{\,2}+\theta\,\mathsf C^{\,2}_{\rm op}}{2\pi z^2}}\qquad
+\fsl_N:\ \ [\hbar^2]\mathscr R=\frac{\mathsf C^{\,2}}{2z^2}+\frac{N\theta}{2\pi z^2}\,\mathsf C .
+\end{equation}
+\end{calculation}
+\origin{Pfaffian factor $\Ttop$ of the two topological directions at fixed line vertices: cone weights $\frac{\pi-\theta}{2\pi}$, $\frac\theta{2\pi}$; $\mathsf P\wedge\mathsf P=0$ at a common bulk vertex.}
+\replay{angular sectors, exterior zeros, colours $\fsl_2,\dots,\fsl_5$ in independent trace-dual bases: \Repo{explore/line-defects/4d-cs-crossing/verify.py}, \Repo{explore/line-defects/4d-cs-crossing/verify.log}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.72]
+\draw[thick,-{Stealth[length=2mm]}] (-2.2,0)--(2.6,0) node[right]{\small $L_1$ at $z_1$};
+\draw[thick,-{Stealth[length=2mm]},MidnightBlue] ({-1.9*cos(55)},{-1.9*sin(55)})--({2.1*cos(55)},{2.1*sin(55)}) node[above]{\small $L_2$ at $z_2$};
+\draw (0.55,0) arc (0:55:0.55); \node[lab] at (0.75,0.32) {$\theta$};
+\node[vx] (s1) at (-1.5,0) {}; \node[vx] (s2) at (1.6,0) {};
+\node[vx] (t1) at ({-1.2*cos(55)},{-1.2*sin(55)}) {}; \node[vx] (t2) at ({1.5*cos(55)},{1.5*sin(55)}) {};
+\draw[decorate,decoration={snake,amplitude=1.2pt,segment length=5pt},BurntOrange!90!black,thick] (s1)--(t1);
+\draw[decorate,decoration={snake,amplitude=1.2pt,segment length=5pt},BurntOrange!90!black,thick] (s2)--(t2);
+\node[lab,below] at (s1.south) {$s_1$}; \node[lab,below] at (s2.south) {$s_2$};
+\node[lab,left] at (t1.west) {$s'_1$}; \node[lab,left] at (t2.west) {$s'_2$};
+\begin{scope}[xshift=6.6cm]
+\fill[BurntOrange!20] (0,0)--(1.5,0) arc (0:55:1.5)--cycle;
+\fill[MidnightBlue!15] (0,0)--({1.5*cos(235)},{1.5*sin(235)}) arc (235:360:1.5)--cycle;
+\draw[ar] (0,0)--(1.8,0); \draw[ar] (0,0)--({1.8*cos(55)},{1.8*sin(55)}); \draw[ar] (0,0)--({1.8*cos(235)},{1.8*sin(235)});
+\node[lab] at (0.95,0.35) {$\theta$}; \node[lab] at (0.35,-0.8) {$\pi-\theta$};
+\node[font=\small,align=left,anchor=west] at (2.0,0.2) {relative plane, $s_1<s_2$:\\ $s'_2<s'_1$: cone of opening $\theta$\\ $s'_1<s'_2$: cone of opening $\pi-\theta$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two Wilson lines at angle $\theta$ and holomorphic separation $z$ with two exchanged propagators; right: the two ordered sectors of the relative plane.}
+\label{fig:phy-wilson}
+\end{figure}
+
+\begin{proposition}[Abelian crossing; \status{P+C}]\label{prop:lines-abelian}
+$\g$ abelian, zero Fourier momentum, every $n\ge0$:
+\begin{equation}\label{eq:lines-abelian}
+\rbox{[\hbar^n]\mathscr R=\frac{\mathsf C^{\,n}}{n!\,z^n},\qquad \mathscr R=\exp\Big(\frac{\hbar\,\mathsf C}{z}\Big)}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Gaussian bulk ($\mathsf f=0$); Lemma~\ref{lem:lines-zeros}(c): exchanges only; product of $n$ copies of \eqref{eq:lines-one}:
+\begin{equation*}
+\text{sorting }s_1<\dots<s_n:\ \text{divide by }n!;\qquad n!\ \text{pairings}\ \text{partition the orders of }s',\ \text{colour }\mathsf C^{\,n}\ \text{each}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Ttop$: total chamber mass $\frac1{n!}$ per sorted line; colour $\mathsf C^{\,n}$.}
+\replay{abelian order chambers through order $7$: \Repo{explore/line-defects/4d-cs-crossing/verify.py}.}
+
+\subsection{Order \texorpdfstring{$\hbar^3$}{hbar cubed}: the ordinary crossing}\label{sec:lines-cubic}
+
+\begin{definition}[Exchange chambers and the H-graph]\label{def:lines-chambers}
+$\vec x_1,\vec x_2,\vec x_3$ independent with the law of Proposition~\ref{prop:lines-one}; word $abc$: the $s'$-order after $s_1<s_2<s_3$:
+\begin{gather}
+s(\vec x)=\frac{\langle\vec x,(\sin\theta,-\cos\theta)\rangle}{\sin\theta},\qquad s'(\vec x)=\frac{\langle\vec x,(0,-1)\rangle}{\sin\theta},\notag\\
+\Pch_{abc}(\theta)=\Pch\big(s'_a<s'_b<s'_c\ \big|\ s_1<s_2<s_3\big),\qquad p_0(\theta)=\Pch_{123}(\theta),\qquad p_{\rm odd}=\Pch_{132}+\Pch_{213}+\Pch_{321},\notag\\
+\mathsf C^{(abc)}=\sum_{k_1,k_2,k_3}\mathsf t_{k_1}\mathsf t_{k_2}\mathsf t_{k_3}\otimes\mathsf t^{k_{a}}\mathsf t^{k_{b}}\mathsf t^{k_{c}},\qquad \mathscr R_{\rm ex}=\text{exchange graphs of }\mathscr R .\notag
+\end{gather}
+H-graph: bulk vertices $X,Y$ joined by one propagator, each attached once to $L_1$ and once to $L_2$ (Figure~\ref{fig:lines-cubic}); $I_{\rm H}(\theta)/z^3$: its value without symmetry factor and colour.
+\end{definition}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.75]
+\begin{scope}
+\draw[thick,-{Stealth[length=2mm]}] (0,-1.6)--(0,1.7) node[above]{\small $L_1$}; \draw[thick,-{Stealth[length=2mm]}] (3,-1.6)--(3,1.7) node[above]{\small $L_2$};
+\foreach \y/\i in {-1/1,0/2,1/3} {\draw[decorate,decoration={snake,amplitude=1.1pt,segment length=5pt},BurntOrange!90!black,thick] (0,\y)--(3,\y); \node[lab,left] at (0,\y) {$s_\i$}; \node[lab,right] at (3,\y) {$s'_\i$};}
+\node[font=\small] at (1.5,-2.2) {(a) chamber $123$};
+\end{scope}
+\begin{scope}[xshift=5.6cm]
+\draw[thick,-{Stealth[length=2mm]}] (0,-1.6)--(0,1.7); \draw[thick,-{Stealth[length=2mm]}] (3,-1.6)--(3,1.7);
+\node[vx,label={[lab]above:$X$}] (u) at (1.2,0.65) {}; \node[vx,label={[lab]below:$Y$}] (v) at (1.8,-0.65) {};
+\draw[ed] (u)--(0,0.8); \draw[ed] (u)--(3,0.8); \draw[ed] (u)--(v); \draw[ed] (v)--(0,-0.8); \draw[ed] (v)--(3,-0.8);
+\node[font=\small] at (1.5,-2.2) {(b) same order};
+\end{scope}
+\begin{scope}[xshift=11.2cm]
+\draw[thick,-{Stealth[length=2mm]}] (0,-1.6)--(0,1.7); \draw[thick,-{Stealth[length=2mm]}] (3,-1.6)--(3,1.7);
+\node[vx,label={[lab]above:$X$}] (u) at (1.2,0.65) {}; \node[vx,label={[lab]below:$Y$}] (v) at (1.8,-0.65) {};
+\draw[ed] (u)--(0,0.8); \draw[ed] (u)--(3,-0.8); \draw[ed] (u)--(v); \draw[ed] (v)--(0,-0.8); \draw[ed] (v)--(3,0.8);
+\node[font=\small] at (1.5,-2.2) {(c) opposite order};
+\end{scope}
+\end{tikzpicture}
+\caption{Order-$\hbar^3$ graphs as ordering diagrams (crossing angle $0<\theta<\pi$ arbitrary): (a) the aligned exchange chamber; (b), (c) the two endpoint orders of the H-graph.}
+\label{fig:lines-cubic}
+\end{figure}
+
+\begin{calculation}[The aligned exchange chamber $p_0(\theta)$; \status{P+C}]\label{calc:lines-p0}
+$0<\theta<\pi$, $|z|=1$ (scale invariance of the law).
+\step{1}{Graph} Figure~\ref{fig:lines-cubic}(a); three exchanges, colour $\mathsf C^{(123)}=\mathsf C^{\,3}$.
+\step{2}{Rules} Proposition~\ref{prop:lines-one}; sorted $L_1$: factor $\frac1{3!}$; $z^3\times$ integral $=\frac16\Pch_{123}=\frac16p_0(\theta)$; mixture over i.i.d.\ edge times $t_1,t_2,t_3$ of law $e^{-t_e}dt_e$:
+\begin{equation*}
+\frac1{\pi(1+|\vec x|^2)^2}=\int_0^\infty e^{-t_e}\,\frac{t_e}\pi\,e^{-t_e|\vec x|^2}\,dt_e .
+\end{equation*}
+\step{3}{Integral} Given $t$: $\vec x_2-\vec x_1$, $\vec x_3-\vec x_1$ are isotropic Gaussians with correlation $r$; $\beta$: angle of the triangle at $\vec x_1$; $\langle g\rangle_w=\int_0^1\langle g\mid r\rangle\,w(r)\,dr$:
+\begin{gather*}
+r=\sqrt{\frac{t_2t_3}{(t_1+t_2)(t_1+t_3)}},\qquad w(r)=\frac{4r}{(1-r^2)^3}\Big[-(1+r^2)\log r^2-2(1-r^2)\Big],\\
+(a+1)^2\langle r^{2a}\rangle_w-a^2\langle r^{2a+2}\rangle_w=1\ \ (a>0),\qquad \Pch(\beta\le b\mid r)=\frac1\pi\Big[b+\frac{r\sin b\,\arccos(-r\cos b)}{\sqrt{1-r^2\cos^2b}}\Big],\\
+\langle(\beta-\theta)_+\mid r\rangle=\frac{(\pi-\theta)^2+(\arccos r)^2-(\arccos(-r\cos\theta))^2}{2\pi}.
+\end{gather*}
+The three pairwise ties cut the directions mod $\pi$ into the three angles of the triangle; rotation invariance and $\arccos(-x)=\frac\pi2+\arcsin x$:
+\begin{equation*}
+p_0(\theta)=\frac3\pi\langle(\beta-\theta)_+\rangle_w=\frac{3}{2\pi^2}\Big[(\pi-\theta)^2+\langle(\arccos r)^2\rangle_w-\frac{\pi^2}4-\pi\langle\arcsin(r\cos\theta)\rangle_w-\langle\arcsin^2(r\cos\theta)\rangle_w\Big].
+\end{equation*}
+Lemma~\ref{lem:lines-moments}, $\omega=\frac\pi2-\theta$:
+\begin{gather*}
+\langle\arcsin(r\sin\omega)\rangle_w=\Big(\frac{\pi^2}4-\omega^2\Big)\frac{\sin\omega}{\cos^3\omega}-\tan\omega-\omega\,(1+2\tan^2\omega),\qquad \langle(\arccos r)^2\rangle_w=\frac{\pi^2}{18}+\frac23,\\
+\langle\arcsin^2(r\sin\omega)\rangle_w=\frac{\pi^2/6-2\omega^2}{\cos^2\omega}+\Big(\frac{\pi^2\omega}6-\frac{2\omega^3}3\Big)\frac{\sin\omega}{\cos^3\omega}-\frac{\pi^2}6-2\omega\tan\omega+\omega^2 .
+\end{gather*}
+\step{4}{Value}
+\begin{equation}\label{eq:lines-p0}
+\rbox{p_0(\theta)=\frac13+\frac1{\pi^2}+\frac{3\theta^2-6\pi\theta+2\pi^2}{\pi^2\sin^2\theta}+\frac{3(\pi-\theta)\cos\theta}{\pi^2\sin\theta}-\frac{\theta(\pi-\theta)(2\pi-\theta)\cos\theta}{\pi^2\sin^3\theta}}
+\end{equation}
+$p_0(0^+)=1$, $p_0(\frac\pi2)=\frac1{12}+\frac1{\pi^2}$, $p_0(\pi^-)=0$.
+\end{calculation}
+\origin{Pfaffian factor $\Ttop$ of three exchanges: triangle-angle law of the Gaussian mixture, correlation density $w$.}
+\replay{original-series enclosures at $\frac\pi3,\frac{2\pi}3,\frac\pi4,\frac{3\pi}4$, widths $<10^{-27}$:}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/angular_exchanges.py}, \Repo{explore/line-defects/4d-cs-crossing/angular_exchanges.log},}
+\replay{\Repo{notes/reviews/verify_angular_exchange_measure.py}.}
+
+\begin{proposition}[Six cubic exchange chambers; \status{P+C}]\label{prop:lines-six}
+$0<\theta<\pi$, $\fsl_N$ defining lines, trace pairing; $z^3\times$ integral $=\frac16\Pch_{abc}$, colour $\mathsf C^{(abc)}$, Table~\ref{tab:lines-six}:
+\begin{equation}\label{eq:lines-ex}
+\rbox{\begin{aligned}
+z^3[\hbar^3]\mathscr R_{\rm ex}={}&\sum_{abc}\tfrac16\Pch_{abc}\,\mathsf C^{(abc)}=\Big[\frac{p_0(\theta)}3+\Big(\frac{N^2}6-\frac13\Big)p_0(\pi-\theta)-\frac16+\frac1{2N^2}\Big]\mathbb P\\
+&+\Big[-\frac{N}3p_0(\theta)+\frac{N}6p_0(\pi-\theta)+N\Big(\frac13-\frac\theta{2\pi}\Big)+\frac1N\Big(\frac\theta{2\pi}-\frac12\Big)-\frac1{6N^3}\Big]\mathbb 1
+\end{aligned}}
+\end{equation}
+\end{proposition}
+\begin{table}[h]
+\centering\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$abc$ & inversions & $\frac16\Pch_{abc}$ & $\mathsf C^{(abc)}$\\
+\midrule
+$123$ & $0$ & $\frac16p_0(\theta)$ & $(1+\frac3{N^2})\mathbb P-(\frac3N+\frac1{N^3})\mathbb 1$\\
+$132$, $213$ & $1$ & $\frac1{12}\big(2-\frac{3\theta}\pi-2p_0(\theta)+p_0(\pi-\theta)\big)$ & $(-1+\frac3{N^2})\mathbb P+(N-\frac2N-\frac1{N^3})\mathbb 1$\\
+$231$, $312$ & $2$ & $\frac1{12}\big(\frac{3\theta}\pi-1+p_0(\theta)-2p_0(\pi-\theta)\big)$ & $(-1+\frac3{N^2})\mathbb P-(\frac1N+\frac1{N^3})\mathbb 1$\\
+$321$ & $3$ & $\frac16p_0(\pi-\theta)$ & $(N^2-3+\frac3{N^2})\mathbb P-\frac1{N^3}\mathbb 1$\\
+\bottomrule
+\end{tabular}
+\caption{The six ordered three-exchange chambers; first-line sorting $\frac1{3!}$ included; no trace or colour channel removed.}
+\label{tab:lines-six}
+\end{table}
+\begin{proof}
+Reversing $s'$ maps $\theta\mapsto\pi-\theta$: $\Pch_{321}(\theta)=p_0(\pi-\theta)$; each pair inverts with probability $\frac\theta\pi$ (Calculation~\ref{calc:phy-wilson}); $q_j$: probability of $j$ inversions:
+\begin{equation*}
+\textstyle\sum_jq_j=1,\quad \sum_jjq_j=\frac{3\theta}\pi\ \Rightarrow\ q_1=2-\frac{3\theta}\pi-2p_0(\theta)+p_0(\pi-\theta),\quad q_2=\frac{3\theta}\pi-1+p_0(\theta)-2p_0(\pi-\theta);
+\end{equation*}
+reversing both coordinates pairs $132\leftrightarrow213$, $231\leftrightarrow312$. Colours: $\mathsf C=\mathbb P-\frac1N\mathbb 1$ in each slot, matrix-unit completeness.
+\end{proof}
+\origin{Pfaffian factor $\Ttop$: inversion counts of the angular chambers; colour words $\mathsf C^{(abc)}$.}
+\replay{all six colours at symbolic rank and at ranks $2,3,4$: \Repo{explore/line-defects/4d-cs-crossing/angular_exchanges.py}.}
+
+\begin{calculation}[The ordered H-graph chambers; \status{P+C}]\label{calc:lines-bulk}
+$0<\theta<\pi$; tangents $v_1=(1,0)$, $v_2=(\cos\theta,\sin\theta)$, normals $n_i$ ($v_i$ turned by $\frac\pi2$); bulk points $(X,\zeta)$, $(Y,\zeta')$; $h_i=n_i\cdot X$, $d_i=n_i\cdot(X-Y)$.
+\step{1}{Graph} Figure~\ref{fig:lines-cubic}(b),(c); symmetry factor $\frac12$; the two labelled chambers of each order type are exchanged by $X\leftrightarrow Y$; $\Delta_i$: difference of the two endpoint parameters on $L_i$.
+\step{2}{Rules} Vertex $\frac{\ii}{2\pi}d\zeta$; tangent integral of \eqref{eq:lines-prop} along $L_i$ \cite[(5.4)]{CWY}; $N^{\rm H}_i=(\bar\zeta-\bar z_i)d_i-(\bar\zeta-\bar\zeta')h_i$:
+\begin{gather*}
+\mathsf P'_i=\frac{2(\bar\zeta-\bar z_i)\,dh_i-h_i\,d\bar\zeta}{4(h_i^2+|\zeta-z_i|^2)^{3/2}},\qquad
+I^{=}_{\rm H}=\tfrac14\big(I_{\rm H}+I^{\rm s}_{\rm H}\big),\qquad I^{\times}_{\rm H}=\tfrac14\big(I_{\rm H}-I^{\rm s}_{\rm H}\big),\\
+\frac{I_{\rm H}(\theta)}{z^3}=-\frac{\bar z}{64\pi^3}\int\frac{N^{\rm H}_1N^{\rm H}_2\;dh_1\,dh_2\,d^2(X-Y)\,d^2\zeta\,d^2\zeta'}{(|X-Y|^2+|\zeta-\zeta'|^2)^2\prod_{i=1}^2(h_i^2+|\zeta-z_i|^2)^{3/2}((h_i-d_i)^2+|\zeta'-z_i|^2)^{3/2}},
+\end{gather*}
+$I^{\rm s}_{\rm H}$: the same with $\sgn\Delta_1\sgn\Delta_2$ inserted; one-sign moments vanish under simultaneous reversal.
+\step{3}{Integral} Edge times of the legs: $\tau_1a_1,\tau_1(1-a_1)$ on $L_1$, $\tau_2a_2,\tau_2(1-a_2)$ on $L_2$, $\tau_0$ on $XY$; $f_i=a_i(1-a_i)$:
+\begin{gather*}
+G_{\rm H}=\tau_0\,\mathrm{id}_{\R^2}+\tau_1f_1\,n_1n_1^{\mathsf T}+\tau_2f_2\,n_2n_2^{\mathsf T},\\
+c_{\rm H}=\tau_0+\tau_1f_1+\tau_2f_2,\qquad \det G_{\rm H}=\tau_0c_{\rm H}+\tau_1\tau_2f_1f_2\sin^2\theta,\\
+\Delta_i=v_i\cdot(X-Y)+\text{centred noise of variance }\tfrac1{2\tau_if_i},\\
+\int e^{-(X-Y)^{\mathsf T}G_{\rm H}(X-Y)}d_1d_2\,d^2(X-Y)=\frac{\pi\tau_0\cos\theta}{2(\det G_{\rm H})^{3/2}},\\
+\int e^{-(X-Y)^{\mathsf T}G_{\rm H}(X-Y)}d_1d_2\,\langle\sgn\Delta_1\sgn\Delta_2\mid X-Y\rangle\,d^2(X-Y)\\
+=\frac{\tau_0\cos\theta\,\arcsin(\rho_{\rm H}\cos\theta)}{(\det G_{\rm H})^{3/2}}-\frac{\sin^2\theta\,\sqrt{\tau_1\tau_2f_1f_2}}{c_{\rm H}\det G_{\rm H}},\\
+\rho_{\rm H}^2=\frac{\tau_1\tau_2f_1f_2}{(\tau_0+\tau_1f_1)(\tau_0+\tau_2f_2)} .
+\end{gather*}
+Spectral integrals, scale and shares (Calculations~\ref{calc:lines-Hint}, \ref{calc:lines-signed}); $j_{\rm H}(k)=8\int_0^1\frac{t^2dt}{1+kt}-\frac2{1+k}$:
+\begin{gather*}
+I_{\rm H}(\theta)=\frac{\cos\theta}{4\pi}\int_0^\pi j_{\rm H}(\sin\theta\sin\omega)\,d\omega,\qquad 0\le j_{\rm H}\le\tfrac23,\\
+I^{\rm s}_{\rm H}(\theta)=\frac1{4\pi^2}\Big\langle\frac{(1-r^2)^2\cos\theta}{r}\frac{\arcsin(r\cos\theta)}{(1-r^2\cos^2\theta)^{3/2}}-\frac{(1-r^2)\sin^2\theta}{1-r^2\cos^2\theta}\Big\rangle_w\\
+=\frac1{12}-\frac1{\pi^2}+\frac1{\pi^2}\langle\arcsin^2(r\cos\theta)\rangle_w,
+\end{gather*}
+with the correlation law $w$ of Calculation~\ref{calc:lines-p0}; Lemma~\ref{lem:lines-moments} and \eqref{eq:lines-p0} close both.
+\step{4}{Value} Colour $\tr([\mathsf t_k,\mathsf t_l][\mathsf t_m,\mathsf t_n])$: same order, words $\mathbb P,N\mathbb 1,N\mathbb 1,\mathbb P$ with signs $+,-,-,+$; opposite order, $\mathbb P,N^2\mathbb P,N\mathbb 1,\mathbb P$:
+\par\begin{resultbox}
+\begin{gather}
+I_{\rm H}(\theta)=\frac1\pi\Big[\frac{\cos\theta}{\sin^3\theta}\Big(\theta(\pi-\theta)-\sin^2\theta-(\pi-2\theta)\sin\theta\cos\theta\Big)-\frac\pi2+\theta\Big],\label{eq:lines-H}\\
+\begin{aligned}
+I^{=}_{\rm H}&=\tfrac14\Big[I_{\rm H}+\tfrac7{18}-\tfrac\theta\pi+\tfrac{\theta^2}{\pi^2}-\tfrac1{3\pi^2}-\tfrac13\big(p_0(\theta)+p_0(\pi-\theta)\big)\Big],&&\text{colour }2\mathbb P-2N\mathbb 1,\\
+I^{\times}_{\rm H}&=\tfrac14\Big[I_{\rm H}-\tfrac7{18}+\tfrac\theta\pi-\tfrac{\theta^2}{\pi^2}+\tfrac1{3\pi^2}+\tfrac13\big(p_0(\theta)+p_0(\pi-\theta)\big)\Big],&&\text{colour }(2-N^2)\mathbb P-N\mathbb 1,
+\end{aligned}\label{eq:lines-bulk}
+\end{gather}
+\end{resultbox}
+$I_{\rm H}(0^+)=\frac16$, $I_{\rm H}(\frac\pi2)=0$, $I_{\rm H}(\pi^-)=-\frac16$; $\theta=\frac\pi2$: $I^{=}_{\rm H}=-I^{\times}_{\rm H}=\frac1{48}-\frac1{4\pi^2}$, interacting part $\frac{N^2}{z^3}(\frac1{48}-\frac1{4\pi^2})\mathsf C$; both colours have trace $-2N(N^2-1)$.
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ of the H-graph with the Pfaffian factor $\Ttop$ of its endpoint signs: signed Gaussian moment, correlation density $w$; colour $\tr([\mathsf t_k,\mathsf t_l][\mathsf t_m,\mathsf t_n])$.}
+\replay{both ordered integrals, enclosures of $I^{\rm s}_{\rm H}(\frac\pi3)$, $I^{\rm s}_{\rm H}(\frac\pi4)$, colours at ranks $2,3,4$:}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/individual-bulk/verify_two_vertex.py}, \Repo{explore/line-defects/4d-cs-crossing/individual-bulk/verify_two_vertex.log};}
+\replay{$I_{\rm H}$: \Repo{explore/line-defects/4d-cs-crossing/cubic_trace.py}, \Repo{explore/line-defects/4d-cs-crossing/cubic_trace.log}.}
+
+\begin{theorem}[Complete ordinary cubic crossing; \status{P+C}]\label{thm:lines-bare}
+$\fsl_N$ defining lines, trace pairing, ordinary path-ordered exponentials (Axiom~\ref{ax:lines-cs}), $0<\theta<\pi$:
+\par\begin{resultbox}
+\begin{gather}
+\begin{aligned}
+z^3[\hbar^3]\mathscr R={}&\Big[\frac{N^2\theta^2}{4\pi^2}-\frac\theta\pi+\frac13+\frac1{2N^2}-\frac{N^2}{36}-\frac{N^2}{12\pi^2}\Big]\mathbb P\\
+&+\Big[-\frac{N\theta^2}{4\pi^2}+\frac{N\theta}{2\pi}+\frac\theta{2\pi N}-\frac1{2N}-\frac1{6N^3}-\frac{5N}{36}+\frac N{12\pi^2}\Big]\mathbb 1,
+\end{aligned}\label{eq:lines-bare}\\
+z^3[\hbar^3]\Tr\mathscr R=\frac{\Tr(\mathsf C^{\,3})}6+N(N^2-1)\Big(\frac{p_{\rm odd}(\theta)}6-I_{\rm H}(\theta)\Big)=-\frac{N^2-1}{3N}+N(N^2-1)\Big(\frac\theta{2\pi}-\frac16\Big).\label{eq:lines-trace}
+\end{gather}
+\end{resultbox}
+\end{theorem}
+\begin{proof}
+$m+v=6$: Lemma~\ref{lem:lines-zeros}(a)--(d),(g) leave six exchanges, H-graph, triangle $(3,3)$, $K_4-e$ $(2,4)$; (e),(f) remove the last two. Elementary identity of \eqref{eq:lines-H}, \eqref{eq:lines-p0}:
+\begin{equation*}
+I_{\rm H}(\theta)=\frac12-\frac\theta\pi-\frac{p_0(\theta)-p_0(\pi-\theta)}3\qquad\Big(\Leftrightarrow\ p_{\rm odd}=6I_{\rm H}-1+\frac{3\theta}\pi\Big);
+\end{equation*}
+\eqref{eq:lines-ex} plus \eqref{eq:lines-bulk}:
+\begin{gather*}
+\Big(1-\frac{N^2}4\Big)\Big(\frac12-\frac\theta\pi\Big)+N^2\Big(\frac{\theta^2}{4\pi^2}-\frac\theta{4\pi}-\frac1{12\pi^2}+\frac7{72}\Big)-\frac16+\frac1{2N^2}\quad(\mathbb P),\\
+-\frac{3N}4\Big(\frac12-\frac\theta\pi\Big)+N\Big(-\frac{\theta^2}{4\pi^2}-\frac\theta{4\pi}+\frac1{12\pi^2}+\frac{17}{72}\Big)+\frac1N\Big(\frac\theta{2\pi}-\frac12\Big)-\frac1{6N^3}\quad(\mathbb 1),
+\end{gather*}
+which is \eqref{eq:lines-bare}. Trace: $\Tr\mathbb P=N$, $\Tr\mathbb 1=N^2$; even words $\Tr\mathsf C^{\,3}=-\frac{2(N^2-1)}N$, odd words add $N\Tr\mathsf C^{\,2}=N(N^2-1)$, H-graph colours $-2N(N^2-1)$, $I^{=}_{\rm H}+I^{\times}_{\rm H}=\frac12I_{\rm H}$.
+\end{proof}
+\origin{Pfaffian factor $\Ttop$ of the exchange chambers plus the H-graph chambers ($\Uhol$, $\Ttop$); triangle and $K_4-e$ removed by the weighted Euler kernel $E_{\rm w}$.}
+\replay{full ordinary-matrix assembly, all topologies with ghosts: \Repo{explore/line-defects/4d-cs-crossing/individual-bulk/verify_remaining_topologies.py};}
+\replay{trace at $N=3$, $\theta=\frac\pi3$: $-\frac89$: \Repo{explore/line-defects/4d-cs-crossing/cubic_trace.py}.}
+
+\begin{corollary}[Yang--Baxter defect of the ordinary crossing; \status{P+C}]\label{cor:lines-ybe}
+$u=z-\frac{N\theta}{2\pi}\hbar$; $\mathscr R=r_{\mathbb 1}\mathbb 1+r_{\mathbb P}\mathbb P$, $\mathcal Y_{\rm R}=r_{\mathbb P}/r_{\mathbb 1}$; $\Delta_{\rm q}=\frac{N^2}{36}+\frac{N^2}{12\pi^2}+\frac16$; crossings at spectral differences $u,u+v,v$:
+\begin{gather}
+\mathscr D_{\rm YB}[\mathscr R](u,v)=\mathscr R_{12}(u)\mathscr R_{13}(u+v)\mathscr R_{23}(v)-\mathscr R_{23}(v)\mathscr R_{13}(u+v)\mathscr R_{12}(u),\notag\\
+\mathcal Y_{\rm R}=\frac\hbar u-\Delta_{\rm q}\frac{\hbar^3}{u^3}\pmod{\hbar^4},\notag\\
+\rbox{[\hbar^4]\,\mathscr D_{\rm YB}[\mathscr R](u,v)=-\Delta_{\rm q}\,\frac{u^2+uv+v^2}{u^2v^2(u+v)^2}\,[\mathbb P_{12},\mathbb P_{23}]}\label{eq:lines-ybe}
+\end{gather}
+nonzero at generic noncoincident $u,v$ for $N\ge2$.
+\end{corollary}
+\begin{proof}
+Orders $1,2$ from \eqref{eq:lines-one}, \eqref{eq:phy-wilson}, order $3$ from \eqref{eq:lines-bare}: $z^3[\hbar^3]\mathcal Y_{\rm R}=\frac{N^2\theta^2}{4\pi^2}-\Delta_{\rm q}$; then $z=u+\frac{N\theta}{2\pi}\hbar$. Permutation algebra on $(\C^N)^{\otimes3}$:
+\begin{equation*}
+\mathscr D_{\rm YB}[\mathscr R]=r_{\mathbb 1}(u)r_{\mathbb 1}(u+v)r_{\mathbb 1}(v)\big[\mathcal Y_{\rm R}(u)\mathcal Y_{\rm R}(v)-\mathcal Y_{\rm R}(u+v)\big(\mathcal Y_{\rm R}(u)+\mathcal Y_{\rm R}(v)\big)\big][\mathbb P_{12},\mathbb P_{23}];
+\end{equation*}
+order $2$: $0$; order $4$: \eqref{eq:lines-ybe}; $[\hbar^4]\mathcal Y_{\rm R}$ first enters at order $5$; $[\hbar^0]r_{\mathbb 1}=1$.
+\end{proof}
+\origin{angle-independent remainder $\Delta_{\rm q}$ of the ordinary cubic matrix \eqref{eq:lines-bare} in the framed coordinate $u$.}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/individual-bulk/verify_remaining_topologies.py}.}
+
+\subsection{The quantum line}\label{sec:lines-quantum}
+
+\begin{calculation}[Two-loop Ward variation of the defining line; \status{P+C}]\label{calc:lines-ward}
+$\fsl_N$, defining line, trace pairing, full form \eqref{eq:lines-prop}; span prescription:
+\begin{gather*}
+p_{\max}-p_{\min}\ge\epsilon>0\ \text{on ordered line points};\qquad \text{edge times: compact intervals}\ \xrightarrow{\ \text{fixed }\epsilon\ }\ \R_{>0};\\
+\text{then }\epsilon\to0\ \text{(local line limit)};\qquad \text{coefficient of }\hbar\,\partial_zA\text{ set to }0 .
+\end{gather*}
+\step{1}{Graph} Figure~\ref{fig:lines-ward}: chain $X_1X_2X_3$, one line leg per vertex, inputs $c=z\,\mathsf t_a$, $A=z\,\delta_0(x)\,dx\,\mathsf t_b$ \cite[\S8.5.4]{CWY}; every other graph $0$ (Lemma~\ref{lem:lines-wardzeros}).
+\step{2}{Rules} Vertex $\frac\ii{2\pi}$; one $\partial_z$ per input (scaling, holomorphic rotation, cocycle equation); automorphism $\frac12$ against two external variations \cite[(8.31)--(8.32)]{CWY}.
+\step{3}{Integral} Six line orders $=$ three reflected pairs, each word half its pair scalar (factor $2$ of \cite[(8.33)--(8.34)]{CWY}); outer points $0,\epsilon$, middle $p$:
+\begin{gather*}
+\int_{X_1}\mathsf P(0,X_1)\wedge z_1dz_1\wedge\mathsf P(X_1,X_2)=\frac1\ii\,\frac{x\,dy-y\,dx}{x^2+y^2+|z|^2},\\
+\int_{X_3}\mathsf P(X_2,X_3)\wedge z_3dz_3\wedge\mathsf P(X_3,\epsilon)=-\frac1\ii\,\frac{(x-\epsilon)\,dy-y\,dx}{(x-\epsilon)^2+y^2+|z|^2};\\
+\text{middle scalar}=\frac1{4\pi^4}\int_0^\epsilon dp\int_{\R^4}\frac{\epsilon\,y^2\,dx\,dy\,d^2z}{(x^2+y^2+|z|^2)((x-p)^2+y^2+|z|^2)^2((x-\epsilon)^2+y^2+|z|^2)}\\
+=\frac1{8\pi^2}\int_0^1\!dp\int_{\alpha+\beta+\gamma=1}\frac{\beta\,d\alpha\,d\beta}{\alpha\beta p^2+\alpha\gamma+\beta\gamma(1-p)^2}=\frac1{\pi^2}\int_0^1a^2da\int_0^{\pi/2}\arctan(a\tan\omega)\,d\omega\\
+=\frac1{36}+\frac1{12\pi^2};
+\end{gather*}
+($\epsilon$-independent); numerator $\alpha$ or $\gamma$: outer scalars, equal by reflection; numerator $1$: sum $\frac1{12}$ (Calculation~\ref{calc:lines-wardint}):
+\begin{equation*}
+\text{three reflected-pair scalars}:\qquad \frac1{36}+\frac1{12\pi^2}\ (\text{middle}),\qquad \frac1{36}-\frac1{24\pi^2},\qquad \frac1{36}-\frac1{24\pi^2} .
+\end{equation*}
+\step{4}{Value} Chain colour $\sum_{k,l,m}\tr\big([[\mathsf t_a,\mathsf t_k],\mathsf t_l][\mathsf t_b,\mathsf t_m]\big)$ times the line word in $\mathsf t^k,\mathsf t^l,\mathsf t^m$; middle pair $klm,mlk$; outer pairs $kml,lmk$ and $lkm,mkl$:
+\begin{gather*}
+klm:\ (N^2+1)\mathsf t_a\mathsf t_b-\mathsf t_b\mathsf t_a,\qquad mlk:\ \mathsf t_a\mathsf t_b-(N^2+1)\mathsf t_b\mathsf t_a,\\
+kml,\ lkm:\ [\mathsf t_a,\mathsf t_b]-N\tr(\mathsf t_a\mathsf t_b)\mathbb 1_N,\qquad lmk,\ mkl:\ [\mathsf t_a,\mathsf t_b]+N\tr(\mathsf t_a\mathsf t_b)\mathbb 1_N,\\
+\rbox{c_{\rm W}=\frac{N^2+2}2\Big(\frac1{36}+\frac1{12\pi^2}\Big)+2\Big(\frac1{36}-\frac1{24\pi^2}\Big)=\frac{N^2}{72}+\frac{N^2}{24\pi^2}+\frac1{12}},\qquad \delta_{\rm Ward}=\hbar^2c_{\rm W}\,[\partial_zc,\partial_zA].
+\end{gather*}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ of the three-vertex Ward chain at the line: Feynman-parameter value $\frac1{36}+\frac1{12\pi^2}$; colour words of the chain.}
+\replay{Feynman-parameter and radial evaluations, $64$-term rational bounds, six colours at symbolic rank, $29{,}334$ matrix entries at ranks $2,3,4$:}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/quantum-line/verify.py}, \Repo{explore/line-defects/4d-cs-crossing/quantum-line/checks.json},}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/quantum-line/verify.log}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[thick,-{Stealth[length=2mm]}] (-0.8,0)--(6.8,0) node[right]{\small line};
+\node[vx,label={[lab]below:$0$}] (l0) at (0,0) {}; \node[vx,label={[lab]below:$p$}] (lp) at (3,0) {}; \node[vx,label={[lab]below:$\epsilon$}] (l1) at (6,0) {};
+\node[vx,label={[lab]above:$X_1$}] (x1) at (0.7,1.7) {}; \node[vx,label={[lab]above:$X_2$}] (x2) at (3,1.7) {}; \node[vx,label={[lab]above:$X_3$}] (x3) at (5.3,1.7) {};
+\draw[ed] (x1)--(x2)--(x3); \draw[ed] (x1)--(l0); \draw[ed] (x2)--(lp); \draw[ed] (x3)--(l1);
+\draw[dashed] (x1)--++(-1.0,0.6) node[left]{\small $c=z\,\mathsf t_a$};
+\draw[dashed] (x3)--++(1.0,0.6) node[right]{\small $A=z\,\delta_0(x)\,dx\,\mathsf t_b$};
+\end{tikzpicture}
+\caption{Ward chain of Calculation~\ref{calc:lines-ward} in the middle-attachment order; the other five orders permute the line points $0,p,\epsilon$ among $X_1,X_2,X_3$.}
+\label{fig:lines-ward}
+\end{figure}
+
+\begin{theorem}[The defining quantum line in the span prescription; \status{P+C}]\label{thm:lines-quantum}
+Data of Calculation~\ref{calc:lines-ward}; $\mathscr R^{\rm q}$: \eqref{eq:lines-R} with $\int_{L_i}A\mapsto\int_{L_i}(A+\hbar^2\gamma_{\rm q}\partial_z^2A)$ plus endpoint ghost; $u$, $r^{\rm q}_{\mathbb 1}$, $r^{\rm q}_{\mathbb P}$ as in Corollary~\ref{cor:lines-ybe}:
+\par\begin{resultbox}
+\begin{gather}
+A+\hbar^2\gamma_{\rm q}\,\partial_z^2A,\qquad \gamma_{\rm q}=\frac{N^2}{144}+\frac{N^2}{48\pi^2}+\frac1{24}\qquad(\text{defining connection through order }\hbar^2),\label{eq:lines-quantum}\\
+z^3[\hbar^3](\mathscr R^{\rm q}-\mathscr R)=\Delta_{\rm q}\,\mathsf C,\qquad \Delta_{\rm q}=4\gamma_{\rm q},\qquad [\hbar^n](\mathscr R^{\rm q}-\mathscr R)=0\ \ (n\le2),\label{eq:lines-residual}\\
+z^3[\hbar^3]\mathscr R^{\rm q}=\Big(\frac{N^2\theta^2}{4\pi^2}-\frac\theta\pi+\frac12+\frac1{2N^2}\Big)\mathbb P+\Big(-\frac{N\theta^2}{4\pi^2}+\frac{N\theta}{2\pi}+\frac\theta{2\pi N}-\frac N6-\frac2{3N}-\frac1{6N^3}\Big)\mathbb 1,\label{eq:lines-qcubic}\\
+\frac{r^{\rm q}_{\mathbb P}}{r^{\rm q}_{\mathbb 1}}=\frac\hbar u\pmod{\hbar^4},\qquad \mathscr D_{\rm YB}[\mathscr R^{\rm q}](u,v)=0\pmod{\hbar^5}.\notag
+\end{gather}
+\end{resultbox}
+\end{theorem}
+\begin{proof}
+$\delta_cA=dc+[A,c]$; the coupling with its endpoint ghost changes the classical Ward variation by
+\begin{equation*}
+\hbar^2\gamma_{\rm q}\big\{\partial_z^2[A,c]-[\partial_z^2A,c]-[A,\partial_z^2c]\big\}=-2\hbar^2\gamma_{\rm q}[\partial_zc,\partial_zA];
+\end{equation*}
+cancellation of $\delta_{\rm Ward}$ (Calculation~\ref{calc:lines-ward}): $2\gamma_{\rm q}=c_{\rm W}$. Insertion on either end of one exchange:
+\begin{equation*}
+\gamma_{\rm q}\big(\partial_{z_1}^2+\partial_{z_2}^2\big)\frac{\mathsf C}{z_1-z_2}=\frac{4\gamma_{\rm q}\,\mathsf C}{z^3},
+\end{equation*}
+lower orders unchanged; Corollary~\ref{cor:lines-ybe} with $\Delta_{\rm q}\mapsto0$; a $[\hbar^4]$ two-line matrix enters both products of $\mathscr D_{\rm YB}$ linearly and equally:
+\begin{equation*}
+\eqref{eq:lines-bare}+\Delta_{\rm q}\mathsf C=\eqref{eq:lines-qcubic},\qquad z^3[\hbar^3]\mathcal Y_{\rm R}^{\rm q}=\frac{N^2\theta^2}{4\pi^2}\ \Rightarrow\ \mathcal Y_{\rm R}^{\rm q}=\frac\hbar u\pmod{\hbar^4}.
+\end{equation*}
+\end{proof}
+\origin{Ward chain of Calculation~\ref{calc:lines-ward} (Kirchhoff factor $\Uhol$, colour words); derivative insertion $\gamma_{\rm q}(\partial_{z_1}^2+\partial_{z_2}^2)z^{-1}$ on one exchange.}
+\replay{full cubic matrix, six Yang--Baxter coefficients; dropping the ghosts or the coupling gives nonzero controls, the latter exactly \eqref{eq:lines-ybe}: \Repo{explore/line-defects/4d-cs-crossing/quantum-line/verify.py}.}
+
+\begin{proposition}[Determinant fusion; \status{D}]\label{prop:lines-fusion}
+$\mathscr R^{\rm det}=r^{\rm det}_{\mathbb 1}\mathbb 1+r^{\rm det}_{\mathbb P}\mathbb P$: crossing of quantum defining lines; $a_\theta=\frac{N\theta}{2\pi}$, $x=\frac\hbar u$; assumptions:
+\begin{gather*}
+\text{(i) line quantization and determinant vertex of \cite{CWY,CWY2}};\qquad \text{(ii) }\mathscr D_{\rm YB}[\mathscr R^{\rm det}]=0\ \text{at }\theta=0;\\
+\text{(iii) rotation of a line shifts its spectral coordinate linearly in the angle};\\
+\text{(iv) turning angle }\tfrac{2\pi}N\text{ between determinant legs}\Rightarrow\text{spacing }\hbar\text{ (trace pairing; \cite[(4.3)]{CWY2} prints }2\hbar):
+\end{gather*}
+\par\begin{resultbox}
+\begin{gather}
+u=z-a_\theta\hbar,\qquad \mathscr R^{\rm det}(z,\theta)=r^{\rm det}_{\mathbb 1}(u)\Big(\mathbb 1+\frac\hbar u\mathbb P\Big),\qquad r^{\rm det}_{\mathbb 1}(\infty)=1,\label{eq:lines-fusion}\\
+\prod_{j=0}^{N-1}r^{\rm det}_{\mathbb 1}(u+j\hbar)=\frac{u+(N-1)\hbar}{u+N\hbar},\notag\\
+[x]\log r^{\rm det}_{\mathbb 1}=-\frac1N,\qquad [x^2]\log r^{\rm det}_{\mathbb 1}=\frac12,\qquad [x^3]\log r^{\rm det}_{\mathbb 1}=-\frac{N^2+1}{6N},\notag\\
+z^3[\hbar^3]\mathscr R^{\rm det}=a_\theta^2\mathsf C+a_\theta\mathsf C^{\,2}+\frac{\mathsf C^{\,3}}6+\frac{\mathbb P}3-\frac{N^2+1}{6N}\mathbb 1 .\notag
+\end{gather}
+\end{resultbox}
+$z^3[\hbar^3]\mathscr R^{\rm det}=$ \eqref{eq:lines-qcubic} identically in $N,\theta$, trace \eqref{eq:lines-trace} \status{C}.
+\end{proposition}
+\begin{proof}
+$\mathcal Y_{\rm R}^{\rm det}=r^{\rm det}_{\mathbb P}/r^{\rm det}_{\mathbb 1}$; translation and joint scaling of $(z,\hbar)$: angular shift linear in $\hbar$; $\frac{N\theta}{2\pi}\mathsf C$ in \eqref{eq:phy-wilson} fixes $u$:
+\begin{equation*}
+\frac1{\mathcal Y_{\rm R}^{\rm det}(u+v)}=\frac1{\mathcal Y_{\rm R}^{\rm det}(u)}+\frac1{\mathcal Y_{\rm R}^{\rm det}(v)}\ \text{(ii)},\qquad \mathcal Y_{\rm R}^{\rm det}=\frac\hbar z\pmod{\hbar^2}\ \eqref{eq:lines-one}\ \Rightarrow\ \mathcal Y_{\rm R}^{\rm det}=\frac\hbar u ;
+\end{equation*}
+product and logarithm: Calculation~\ref{calc:lines-det}, with $\mathsf C=\mathbb P-\frac1N\mathbb 1$, $\mathbb P^2=\mathbb 1$.
+\end{proof}
+\origin{determinant vertex of \cite{CWY2} and the framed spectral shift $u$ (source objects).}
+\replay{scalar determinant and unitarity through order $14$ at ranks $2$--$9$; $5558$ integer matrix columns at ranks $2$--$5$; $96$ framed cubic channels:}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/fusion.py}, \Repo{explore/line-defects/4d-cs-crossing/fusion.log}, \Repo{explore/line-defects/4d-cs-crossing/fusion.md}.}
+
+\begin{proposition}[Nearly parallel exchanges; \status{P+C}]\label{prop:lines-parallel}
+$x=\frac\hbar z$; $(\cdot)^{\top_2}$: transpose in the second factor, $(\mathbb P^{\top_2})^2=N\mathbb P^{\top_2}$; coefficientwise in $\hbar$:
+\begin{equation}\label{eq:lines-parallel}
+\rbox{\mathscr R_{\rm ex}(z,0^+)=e^{x\mathsf C},\qquad \mathscr R_{\rm ex}(z,\pi^-)=e^{-x/N}\Big(\mathbb 1+\frac{e^{Nx}-1}N\,\mathbb P\Big)}
+\end{equation}
+$z^3[\hbar^3](\mathscr R^{\rm q}-\mathscr R_{\rm ex})(z,0^+)=\frac{\mathbb P}3-\frac{N^2+1}{6N}\mathbb 1$, $z^3[\hbar^3](\mathscr R-\mathscr R_{\rm ex})(z,0^+)=(\frac16-\frac{N^2}{36}-\frac{N^2}{12\pi^2})\mathbb P+(\frac N{12\pi^2}-\frac{5N}{36})\mathbb 1$; difference $\Delta_{\rm q}\mathsf C$.
+\end{proposition}
+\begin{proof}
+Definition~\ref{def:lines-chambers}: distinct $s'$ almost surely; $\theta\downarrow0$: rankings agree, $\theta\uparrow\pi$: opposite; bounded indicators, dominated convergence; order $n$: mass $\frac1{n!}$:
+\begin{equation*}
+\theta\to0:\ \mathsf C^{\,n};\qquad \theta\to\pi:\ \big((\mathsf C^{\top_2})^n\big)^{\top_2},\quad \mathsf C^{\top_2}=\mathbb P^{\top_2}-\tfrac1N\mathbb 1,\quad e^{x\mathsf C^{\top_2}}=e^{-x/N}\Big(\mathbb 1+\frac{e^{Nx}-1}N\mathbb P^{\top_2}\Big).
+\end{equation*}
+Cubic lines: \eqref{eq:lines-qcubic}, \eqref{eq:lines-bare} at $\theta=0$ minus $\frac16\mathsf C^{\,3}$.
+\end{proof}
+\origin{Pfaffian factor $\Ttop$ at $\theta\to0,\pi$: aligned and reversed rankings of the exchange law.}
+\replay{both endpoint ladders through order $6$: \Repo{explore/line-defects/4d-cs-crossing/fusion.py}.}
+
+\subsection{Three lines}\label{sec:lines-three}
+
+\begin{proposition}[Three-line cancellation; \status{P+C}]\label{prop:lines-three}
+Lines $L_1,L_2,L_3$: unit tangents $v_i$, normals $n_i$, offsets $o_i$, spectral coordinates $z_i$, pairwise transverse, $z_i$ distinct; $\mathsf P'_i$ of Calculation~\ref{calc:lines-bulk}:
+\begin{gather*}
+h_i=n_i\cdot X-o_i,\qquad \hat h_i=\frac{h_i}{\sqrt{h_i^2+|\zeta-z_i|^2}},\qquad \mathsf P'_i=\frac{d\hat h_i}{2(\zeta-z_i)}\pmod{d\zeta},\\
+\sigma_{ij}=\sgn\det(v_i,v_j),\qquad F_3(\zeta)=\int_{\R^2}\hat h_i\,d_X\hat h_j\wedge d_X\hat h_k\ \ (\text{each cyclic triple}),\qquad |F_3|\le4;
+\end{gather*}
+$\mathsf C_{ij}$: $\mathsf C$ on factors $i,j$; $s_{ij}$: point $L_i\cap L_j$ on $L_i$; $\Pch_i$: probability that the $ij$ endpoint precedes the $ik$ endpoint on $L_i$:
+\par\begin{resultbox}
+\begin{gather}
+\frac\ii{2\pi}\int d\zeta\wedge\mathsf P'_1\wedge\mathsf P'_2\wedge\mathsf P'_3=-\frac18\sum_{\text{cyclic }(i,j,k)}\frac{F_3(z_i)}{(z_i-z_j)(z_i-z_k)},\label{eq:lines-three}\\
+F_3(z_i)=4\sigma_{ij}\sigma_{ik}(2\,\Pch_i-1),\notag\\
+\text{line }i,\ \text{factor }\frac{\hbar^2\sigma_{ij}\sigma_{ik}}{(z_i-z_j)(z_i-z_k)}:\notag\\
+-\big(\Pch_i-\tfrac12\big)[\mathsf C_{ij},\mathsf C_{ik}]+\Pch_i\,\mathsf C_{ij}\mathsf C_{ik}+(1-\Pch_i)\,\mathsf C_{ik}\mathsf C_{ij}=\tfrac12\big(\mathsf C_{ij}\mathsf C_{ik}+\mathsf C_{ik}\mathsf C_{ij}\big)\notag
+\end{gather}
+\end{resultbox}
+the offset dependence cancels between the cubic graph and the ordered two-propagator graphs, which exhaust order $\hbar^2$.
+\end{proposition}
+\begin{proof}
+$\partial_{\bar\zeta}$ and integration by parts in $X$ give the $dx\wedge dy\wedge d\bar\zeta$ coefficient; residues at $z_i$ give the cyclic sum (Calculation~\ref{calc:lines-residues}). At $\zeta=z_i$, $\hat h_i=\sgn h_i$ and
+\begin{equation*}
+\sgn\det(n_j,n_k)\,\sgn h_i=\sigma_{ij}\sigma_{ik}\,\sgn\Big(s_{ik}+\frac{h_k}{n_k\cdot v_i}-s_{ij}-\frac{h_j}{n_j\cdot v_i}\Big)\ \Rightarrow\ F_3(z_i)=4\sigma_{ij}\sigma_{ik}(2\,\Pch_i-1);
+\end{equation*}
+the colour identity is linear in $\Pch_i$; $m+v=4$, three lines need three endpoints: $(4,0)$ and $(3,1)$.
+\end{proof}
+\origin{Pfaffian factor $\Ttop$ of the three line-integrated propagators $\mathsf P'_i$: residues of $F_3$ at $z_i$; ordered two-propagator graphs.}
+\replay{tangents $(1,0),(0,1),(\frac35,\frac45)$, offsets $(0,0,1)$, $z_i=(0,1,2)$: cubic scalar in $[-75669,-75555]\cdot10^{-6}$ (residues), $[-75692,-75533]\cdot10^{-6}$ (direct integral), outward rounding;}
+\replay{concurrent lines: $0$; \Repo{explore/line-defects/wilson-cubic/three_lines.py}, \Repo{explore/line-defects/wilson-cubic/README.md}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[thick,-{Stealth[length=2mm]}] (-2.4,-1.2)--(2.6,-1.2) node[right]{\small $L_1$};
+\draw[thick,-{Stealth[length=2mm]}] (-1.4,-2.2)--(-1.4,2.2) node[above]{\small $L_2$};
+\draw[thick,-{Stealth[length=2mm]}] (-0.6,-2.0)--(1.9,1.8) node[above right]{\small $L_3$};
+\node[vx,label={[lab]above:$(X,\zeta)$}] (c) at (-0.1,0.6) {};
+\draw[ed] (c)--(-0.1,-1.2); \draw[ed] (c)--(-1.4,0.6); \draw[ed] (c)--(0.95,0.36);
+\node[lab] at (3.9,0.3) {$\frac\ii{2\pi}d\zeta\wedge\mathsf P'_1\wedge\mathsf P'_2\wedge\mathsf P'_3$};
+\end{tikzpicture}
+\caption{Cubic bulk vertex on three pairwise transverse Wilson lines at distinct $z_1,z_2,z_3$ (Proposition~\ref{prop:lines-three}).}
+\label{fig:lines-three}
+\end{figure}

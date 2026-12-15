@@ -1,0 +1,12 @@
+# regex	symbol	label	meaning
+\\mathfrak K_(?:k|2|4|6|m|n)	\mathfrak K_k	lem:three-fan	bare scalar of $\mathrm{Fan}_k$
+\\hat u(?![A-Za-z])|\\hat v(?![A-Za-z])	\hat u_i,\ \hat v_i	lem:three-fan	fan dividers
+t\^\{\\rm [ps]\}	t^{\rm p}_i,\ t^{\rm s}_i	lem:three-fan	path and spoke times
+\\rho_\{\\rm fan\}	\rho_{\rm fan}	prop:three-ghost	fan current law
+\\mathcal N_(?:\\theta|s|t|\{s\+t\})	\mathcal N_\theta	prop:three-cycle	heat kernel of $-|x|\Delta$ on $d^dx/|x|$
+\\mathfrak a_(?:m|0|1)	\mathfrak a_m	lem:three-pole	double-pole generators
+\\mathscr S_	\mathscr S_m	thm:three-neutral|lem:three-pole	double-pole numerators
+\\mathsf f_(?:n|3)	\mathsf f_n	thm:three-neutral-ten	spin detector
+\\mathcal D_\\downarrow	\mathcal D_\downarrow	thm:three-neutral	lowering operator
+\\mathbb A_q	\mathbb A_q	thm:three-neutral	algebra $\C[x,y]/(q_1x^2+q_2y^2,q_1x^3+q_2y^3)$
+\\ell_q	\ell_q	thm:three-neutral	linear form $q_1x+q_2y$

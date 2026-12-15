@@ -1,0 +1,10 @@
+# label	name	formula	scope	origin	status
+thm:fixed	fixed vertices	\eqref{eq:fixed}	$t$ fixed, all $(H,T)$	$\Uhol$, $\Ttop$, $\Jl$	P
+thm:bdry	boundary vertices	\eqref{eq:bdry}: image sum over $\mathcal S_{\rm adm}$	real boundary directions	$\Ttop$	P
+calc:bdry	half-space bubble	\eqref{eq:bdrybubble}	$C_2$, one boundary direction	$\Ttop$	P
+lem:loop	loop currents	$\Uhol\,\Jl=\epsilon(n,H)\bigwedge_rd^H\ell_r$	all graphs	$\Uhol$, $\Jl$	P
+thm:uv	ultraviolet limit	\eqref{eq:uv}: $\mathcal K^{\varepsilon,L}_\Gamma\to\mathcal K_\Gamma$	every $\kappa$, $T\ge0$	$\Ttop\to\Tzero$	P
+calc:uv	ultraviolet controls	\eqref{eq:uvcontrols}	control graphs	$\Ttop\to\Tzero$	C
+calc:fixedcount	degree count with fixed vertices	\eqref{eq:fixedcount}	fixed vertices	$\Uhol$, $\Ttop$, $\Jl$	P
+thm:unified	unified representation	$\int_{X_b}\mathcal X_{\rm mix}=\Omega^{\rm mix}$; \eqref{eq:unified}	bulk, fixed, boundary vertices	$\Uhol$, $\Ttop$, $\Wm$, $\Jl$	P
+cor:T2limit	limit of the $T=2$ controls	$\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,1}_{\rm pos}=0$	rows $(H,2)$ of Calculation~\ref{calc:controls}	$\Tzero$	P

@@ -1,0 +1,12 @@
+# regex	symbol	label	meaning
+\\mathbf f(?![_A-Za-z])	\mathbf f	def:high-eight	$\theta$-component of $\mathcal C$ on $\C^{4|1}$
+\\mathfrak R\^\{4\|1\}	\mathfrak R^{4|1}_n	def:high-eight	rooted classes on $\C^{4|1}$
+\\mathcal K\^\{\(4\)\}	\mathcal K^{(4)}_\Gamma	def:high-eight	cotree kernel at $H=4$
+\\widehat Q\^\{4\|1\}	\widehat Q^{4|1}_\Gamma	def:high-eight	ordered Wick operator on $\C^{4|1}$
+\\mathsf c\^\{4\|1\}	\mathsf c^{4|1}_\Gamma	calc:high-eight	weights on $\C^{4|1}$
+(?<![A-Za-z\\])D\(t\)	D(t)	thm:high-eightall	projective density of $\bigwedge_sd^4y_{c_s}$
+\\operatorname\{or\}_\\Gamma	\operatorname{or}_\Gamma	thm:high-eightfour	chart orientation
+\\mathsf D_s	\mathsf D_s	thm:high-eightfour	cotree Jacobian times current word
+\\mathfrak x(?![A-Za-z])	\mathfrak x_1,\dots,\mathfrak x_{16}	thm:high-eightfour	barycentric ratios of the simplex blocks
+\\mathsf t_[123]	\mathsf t_1,\mathsf t_2,\mathsf t_3	calc:high-ten	colours, $[\mathsf t_1,\mathsf t_2]=\mathsf t_3$
+\\boldsymbol\\epsilon_	\boldsymbol\epsilon_i	calc:high-ten	unit vectors of $\C^5$

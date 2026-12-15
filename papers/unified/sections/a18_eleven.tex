@@ -1,0 +1,411 @@
+\section{Eleven dimensions: frames, density lift and transfer}\label{sec:app-eleven}
+\storyline{Which frames, homotopies, descents and transfer counts prove the curvature statements of Section~\ref{sec:eleven}?}{\eqref{eq:eleven-tensor}, \eqref{eq:eleven-spinor}, \eqref{eq:eleven-stationary}, \eqref{eq:eleven-massclass}, \eqref{eq:eleven-conversion}, \eqref{eq:eleven-euler}, \eqref{eq:eleven-second}, \eqref{eq:eleven-insertions}}
+
+\subsection{Frames and controls}
+
+\begin{calculation}[Frames and controls; \status{C}]\label{calc:eleven-frame}
+Values in units of the common curvature factor and of $\mathsf g$; label $a$: $\mu=\partial_{z_a}$, $\gamma=dz_a$:
+\begin{equation}\label{eq:eleven-frame}
+\begin{gathered}
+\text{closure, three vectors}:\quad p_a=dz_a\ (a\le5),\quad p_6=-\textstyle\sum_{a\le5}dz_a;\\
+\mu\text{-labels}\ (2,3,1),\ \ \gamma\text{-labels}\ (1,4,2):\quad \text{two-form fusions}\ (0,-1,0),\quad \mathrm{Lie}\ {+1},\quad \text{vector brackets}\ 0;\\
+\mathfrak j\triangleleft\mathfrak j,\ \text{seven vectors}:\quad p_a=dz_a\ (a\le5),\quad p_6=dz_1+dz_5,\quad p_7=dz_1+dz_2;\\
+\mu\text{-labels}\ (2,5,4,1,4,3,5),\ \ \gamma\text{-label}\ 4:\quad \text{inner slots}\ \{3,4,6,7\}\ \text{among}\ 35\ \text{unshuffles},\ \ {+1}.
+\end{gathered}
+\end{equation}
+Controls: $48$ curvature-symbol waves (frame determinants $-1$: $6$, $+1$: $3$), $44$ trace comparisons, $46+24$ Ward tests, $12$ last-vertex polarizations.
+\end{calculation}
+\origin{strict tree differential $Q_{\rm tw}$ on the five-field cocycle $\mathfrak C$ and on the current $\mathfrak j$.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/verify.py} \texttt{--check}.}
+
+\subsection{Lift through density and divergence}
+
+\begin{definition}[Density coordinates and linear differential]\label{def:eleven-density}
+$\check\mu^a=\mu^a/(1-\mathsf n)$, $\beta'=\beta+\check\mu^a\gamma_a$; $\mathrm{res}$: $\mathsf n,\partial_a\check\mu^a$ and their derivatives $\mapsto0$; $\mathrm w=\#\beta'+\#\gamma$:
+\begin{equation}\label{eq:eleven-densityQ}
+\begin{gathered}
+Q_{\rm tw}(1-\mathsf n)=-\partial_a\big((1-\mathsf n)\check\mu^a\big),\qquad Q_{\rm tw}\check\mu^a=-\check\mu^b\partial_b\check\mu^a+\frac{\mathsf g}{2(1-\mathsf n)}\big(F_\gamma\wedge F_\gamma\big)^{\sharp a},\\
+Q_{\rm tw}\gamma=\partial\beta'-\mathrm{Lie}_{\check\mu}\gamma;\qquad \mathrm d_{\mathsf n}:\ \mathsf n\mapsto\partial_a\check\mu^a,\qquad \mathrm d_\gamma:\ \gamma\mapsto\partial\beta',\qquad \delta_{\rm lin}=\mathrm d_{\mathsf n}+\mathrm d_\gamma .
+\end{gathered}
+\end{equation}
+$\delta_{\rm lin}$: linear part at fixed arity; $\mathrm{res}\,Q_{\rm tw}=Q_{\rm tw}\,\mathrm{res}$ by $\partial(F_\gamma\wedge F_\gamma)=0$; $\mathrm w$ preserved at $\mathsf g^0$, raised by $2$ at $\mathsf g^1$.
+\end{definition}
+
+\begin{lemma}[Single-slot homotopy]\label{lem:eleven-slot}
+$\mathrm w\ge1$, momentum of one potential or $\beta'$ slot eliminated by conservation; vector slot $i$ of momentum $p$, $\mathfrak u_a(p)$ homogeneous:
+\begin{equation}\label{eq:eleven-slot}
+\begin{gathered}
+\mathfrak k_i\big(\mathfrak u_a\check\mu^a\big)=\frac{\mathsf n}{\deg\mathfrak u+4}\,\frac{\partial\mathfrak u_a}{\partial p_a},\qquad \mathfrak k_i(f\mathsf n)=0,\qquad \Pi_i\big(\mathfrak u_a\check\mu^a\big)=\Big(\mathfrak u_a-\frac{p_a}{\deg\mathfrak u+4}\frac{\partial\mathfrak u_b}{\partial p_b}\Big)\check\mu^a,\qquad \Pi_i(f\mathsf n)=0,\\
+\mathrm d_{\mathsf n}\mathfrak k_i+\mathfrak k_i\,\mathrm d_{\mathsf n}=1-\Pi_i .
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\mathrm d_{\mathsf n}(f\mathsf n)=p_af\,\check\mu^a$, $\mathrm d_{\mathsf n}(\mathfrak u_a\check\mu^a)=0$; $f$ of degree $\deg\mathfrak u-1$:
+\begin{equation*}
+\frac{\partial(p_af)}{\partial p_a}=(5+\deg\mathfrak u-1)f,\qquad \mathfrak k_i\,\mathrm d_{\mathsf n}(f\mathsf n)=f\mathsf n,\qquad \mathrm d_{\mathsf n}\mathfrak k_i\big(\mathfrak u_a\check\mu^a\big)=\frac{p_a}{\deg\mathfrak u+4}\frac{\partial\mathfrak u_b}{\partial p_b}\check\mu^a=(1-\Pi_i)\big(\mathfrak u_a\check\mu^a\big).
+\end{equation*}
+Covectors vanishing on all $p(\check\mu)=0$: multiples of $p_a$ (coprime coordinate variables). \qedhere
+\end{proof}
+
+\begin{lemma}[Tensor homotopy]\label{lem:eleven-tensor}
+Slots $1,\dots,n$ with $\mathfrak k_i,\Pi_i$ of \eqref{eq:eleven-slot}; graded tensor signs; $\mathcal N_\gamma=\mathrm d_\gamma\mathfrak k_\otimes+\mathfrak k_\otimes\mathrm d_\gamma$:
+\begin{equation}\label{eq:eleven-tensor}
+\begin{gathered}
+\mathfrak k_\otimes=\mathfrak k_1+\Pi_1\mathfrak k_2+\cdots+\Pi_1\cdots\Pi_{n-1}\mathfrak k_n,\qquad \mathrm d_{\mathsf n}\mathfrak k_\otimes+\mathfrak k_\otimes\mathrm d_{\mathsf n}=1-\Pi_1\cdots\Pi_n,\qquad \Pi_1\cdots\Pi_n\big|_{\ker\mathrm{res}}=0,\\
+\mathfrak k_{\rm lin}=\mathfrak k_\otimes\big(1+\mathcal N_\gamma\big)^{-1},\qquad \rbox{\delta_{\rm lin}\mathfrak k_{\rm lin}+\mathfrak k_{\rm lin}\delta_{\rm lin}=1\quad\text{on }\ker\mathrm{res}}
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Telescoping \eqref{eq:eleven-slot}; $\mathcal N_\gamma$ raises $\#\beta'$ by one, nilpotent at fixed arity; $\delta_{\rm lin}^2=0$:
+\begin{equation*}
+\delta_{\rm lin}\mathfrak k_\otimes+\mathfrak k_\otimes\delta_{\rm lin}=1+\mathcal N_\gamma,\qquad \delta_{\rm lin}\mathcal N_\gamma=\mathcal N_\gamma\delta_{\rm lin},\qquad \delta_{\rm lin}\mathfrak k_{\rm lin}+\mathfrak k_{\rm lin}\delta_{\rm lin}=(1+\mathcal N_\gamma)(1+\mathcal N_\gamma)^{-1}=1 .
+\end{equation*}
+$(1+\mathcal N_\gamma)^{-1}$: finite geometric series; averaging over equivalent slots restores polarization symmetry. \qedhere
+\end{proof}
+
+\begin{proposition}[Arity recursion; \status{P}]\label{prop:eleven-recursion}
+$\mathfrak C$ on unrestricted vectors; lift $\mathcal J_8^{(\le n)}$ through arity $n$; error $\mathfrak O_{n+1}$ at arity $n+1$:
+\begin{equation}\label{eq:eleven-recursion}
+\mathrm{res}(\mathfrak O_{n+1})=0,\qquad \delta_{\rm lin}\mathfrak O_{n+1}=0,\qquad \mathcal J_8^{(\le n+1)}=\mathcal J_8^{(\le n)}-\mathfrak k_{\rm lin}\mathfrak O_{n+1};\qquad \#\partial\big(\mathcal J_8\big|_{\mathsf g^s}\big)=8+s,\quad \det\nolimits^{-(1+s)}.
+\end{equation}
+Two lifts of one representative differ by a $Q_{\rm tw}$-coboundary in $\ker\mathrm{res}$.
+\end{proposition}
+\begin{proof}
+Invariance under $\gamma_i\mapsto\gamma_i+p_i$; $Q_{\rm tw}^2=0$ gives $\delta_{\rm lin}\mathfrak O_{n+1}=0$; Lemma~\ref{lem:eleven-tensor}; derivative orders:
+\begin{equation*}
+\begin{gathered}
+\mathfrak C_{4,1}\ (\text{single determinant}),\qquad \mathfrak C_{0,5}\ (\text{five-potential Ward test}),\\
+\mathfrak C_{2,3}\ (\text{exact marked slot}\mapsto0\ \text{in}\ F_\gamma\ \text{or a determinant});\qquad \Pi_i:0,\quad \mathfrak k_\otimes,\mathfrak k_{\rm lin}:-1,\quad \mathrm d_\gamma:+1,\\
+\text{insertion at }\mathsf g^0:+1,\ \text{at }\mathsf g^1:+2;\qquad \#\partial(\mathfrak C_{4,1},\mathfrak C_{2,3},\mathfrak C_{0,5})=(8,9,10).
+\end{gathered}
+\end{equation*}
+$\mathfrak k_{\rm lin}$ contracts vector and dual slots: character preserved. \qedhere
+\end{proof}
+\origin{density homotopy $\mathfrak k_{\rm lin}$ of the kernel of restriction applied to the five-field cocycle $\mathfrak C$.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/density.md}.}
+
+\begin{calculation}[Six-field coefficients; \status{C}]\label{calc:eleven-sixfield}
+One vector (momentum $p$, polarization $\mu$), five potentials; $\mathfrak r_a(p)\mu^a$: tree variation of $\mathfrak C_{2,3}+\mathfrak C_{0,5}$:
+\begin{equation}\label{eq:eleven-sixfield}
+\begin{gathered}
+\mathfrak r_a(p)\mu^a\big|_{p(\mu)=0}=0,\qquad \mathfrak r_a=p_a\mathfrak G(p),\quad \deg\mathfrak G\le10,\qquad \mathfrak G=\mathfrak r_j/p_j\ \text{at}\ p_j=1,\dots,11;\\
+\text{six-field density coefficient}\ -\mathfrak G(p);\\
+\mu=\partial_{z_1}\ (\text{longitudinal}),\ \ \gamma\text{-labels }(1,1,1,2,3):\quad \mathrm{Lie}\ 2,\quad \text{fusions}\ 0,\quad -\mathfrak G=-2;\\
+\check\mu=z_a\partial_{z_a}:\ \ \operatorname{div}\check\mu=5,\ \ \text{dual Lie action}\ -(5+10-5)=-10;\\
+\text{recorded: constant-density coefficients}\ 10224,\ 379760,\ -253312;\ \ 4368+21840\ \text{monomials}.
+\end{gathered}
+\end{equation}
+Constant-density six-field coefficient $=2\times$ five-potential coefficient \status{P}.
+\end{calculation}
+\origin{density homotopy $\mathfrak k_{\rm lin}$ at arity six; scalar and vector monomials of degree $\le11$.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/density_lift.py} \texttt{--check}.}
+
+\subsection{From the spinor ideal to the stationary action}
+
+\begin{lemma}[Spinor block; \status{P+C}]\label{lem:eleven-spinor}
+Commuting spinor $\upsilon$, invariant skew pairing $\bar\upsilon$, four-form $F_4$, unit-weight antisymmetrized Clifford words $\elG$:
+\begin{equation}\label{eq:eleven-spinor}
+\begin{gathered}
+\mathfrak q^a(\upsilon)=\bar\upsilon\elG^a\upsilon,\qquad \mathfrak P(Z)=\tr Z^4-\tfrac14(\tr Z^2)^2,\qquad \mathfrak M_{ab}=(\bar\upsilon\elG^{cd}\upsilon)F_{4,cdab}+\tfrac1{24}(\bar\upsilon\elG_{ab}{}^{cdef}\upsilon)F_{4,cdef},\\
+\rbox{\mathfrak P(\mathfrak M)\in\big(\mathfrak q^0,\dots,\mathfrak q^{10}\big)}
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{Radical} Exterior model on five generators; $118$ noncoprime leading pairs reduce over $\Q$; Gr\"obner basis of $11,7,5,2$ elements in degrees $2,3,4,5$, squarefree initial monomials.
+\step{2}{Orbit} Scalar part $1$; degrees $1,2$ removed triangularly; degrees $4,5$ vanish; five Pl\"ucker quadrics in degree $3$:
+\begin{equation*}
+\dim=1+5+10+1+3\cdot2=23,\qquad \text{test spinor}\ \ 1+e_1\wedge e_2\wedge e_3\ \ (\text{orbit closure}).
+\end{equation*}
+\step{3}{Block} Fourth and fifth annihilators span a null plane $\mathbb L$; $\mathfrak M\mathbb L=0$, $\operatorname{im}\mathfrak M\subset\mathbb L^\perp$; $21$ of $\binom{11}4=330$ flux blades act on $\mathbb L^\perp/\mathbb L$, skew eigenvalues $\pm\zeta_i$:
+\begin{equation*}
+\begin{gathered}
+\operatorname{spec}\mathfrak M=\{0,\pm\zeta_1,\pm\zeta_2,\pm(\zeta_1+\zeta_2)\}\ \ \big(\text{a spin weight }\tfrac12(\pm\zeta_1\pm\zeta_2\pm\zeta_3)=0\big),\\
+4\tr\mathfrak M^4=(\tr\mathfrak M^2)^2=16(\zeta_1^2+\zeta_1\zeta_2+\zeta_2^2)^2 .
+\end{gathered}
+\end{equation*}
+\step{4}{Ideal} All $219$ quartic monomials in the $21$ entries; reducedness, coefficientwise in $F_4$. \qedhere
+\end{proof}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/superspace/invariant.md}.}
+
+\begin{definition}[Stationary gauge algebra and total forms]\label{def:eleven-gauge}
+\cite[(2.1)--(2.27), (3.23)--(3.32)]{Michishita2016}; ghosts $\mathsf b^\mu$, $\mathfrak o$, $\upsilon_0$ (diffeomorphism, Lorentz, commuting supersymmetry); gravitino $\chi_\mu$; supercovariant ${}^{\rm sc}$:
+\begin{equation}\label{eq:eleven-gauge}
+\begin{gathered}
+\mathfrak v^\mu=-\tfrac{\ii}8\bar\upsilon_0\elG^\mu\upsilon_0,\qquad \mathfrak H(\upsilon_0,\upsilon_0)=\tfrac{\ii}{48}\mathfrak M(\upsilon_0,F_4^{\rm sc}),\qquad \mathfrak o_{\rm s}=\tfrac14\mathfrak o_{ab}\elG^{ab},\qquad \tilde d=d+s_{\rm g},\quad \tilde d^2=0,\\
+s_{\rm g}\mathsf b^\mu=\mathsf b^\nu\partial_\nu\mathsf b^\mu+\mathfrak v^\mu,\qquad s_{\rm g}\upsilon_0=\mathsf b^\nu\partial_\nu\upsilon_0+\mathfrak o_{\rm s}\upsilon_0-\mathfrak v^\mu\chi_\mu,\qquad s_{\rm g}\mathfrak o=\mathsf b^\nu\partial_\nu\mathfrak o+\mathfrak o^2+\mathfrak v^\mu\omega^{\rm sc}_\mu-\mathfrak H(\upsilon_0,\upsilon_0),\\
+\hat x^\mu=dx^\mu+\mathsf b^\mu,\qquad \hat e^a=\hat x^\mu e_\mu{}^a,\qquad \upsilon=\upsilon_0+\hat x^\mu\chi_\mu,\qquad \hat\omega=\hat x^\mu\omega^{\rm sc}_\mu-\mathfrak o,\qquad \hat{\mathfrak R}=\tilde d\hat\omega+\hat\omega^2,\\
+\tilde d\hat e+\hat\omega\hat e=-\tfrac{\ii}8\bar\upsilon\elG\upsilon,\qquad \hat{\mathfrak R}_{0,2}=\mathfrak H(\upsilon,\upsilon),\qquad \mathbf G=\tfrac1{24}\hat e^a\hat e^b\hat e^c\hat e^dF^{\rm sc}_{4,abcd}+\tfrac{\ii}{16}\hat e^a\hat e^b\,\bar\upsilon\elG_{ab}\upsilon .
+\end{gathered}
+\end{equation}
+Bidegree: powers of $\hat e$ and of $\upsilon$; open-algebra terms vanish on stationary jets.
+\end{definition}
+
+\begin{lemma}[Closed total four-form; \status{P+C}]\label{lem:eleven-G}
+On stationary jets, in $(\hat x,\upsilon_0)$:
+\begin{equation}\label{eq:eleven-G}
+\mathbf G=\tfrac1{24}\hat x^\mu\hat x^\nu\hat x^\rho\hat x^\sigma F_{4,\mu\nu\rho\sigma}+\tfrac{\ii}8\hat x^\mu\hat x^\nu\hat x^\rho\,\bar\upsilon_0\elG_{\mu\nu}\chi_\rho+\tfrac{\ii}{16}\hat x^\mu\hat x^\nu\,\bar\upsilon_0\elG_{\mu\nu}\upsilon_0,\qquad \tilde d\,\mathbf G=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Gravitino square cancels; $\tilde d\mathbf G$ free of ghost derivatives; $\upsilon_0$-free part: $dF_4=0$. First nonzero spinor degree $j>0$, coefficient of $\partial_\mu\upsilon_0^\alpha$ in $\tilde d^2\mathbf G$:
+\begin{equation*}
+\hat x^\mu\,\partial_{\upsilon_0^\alpha}\big(\tilde d\mathbf G\big)_j=0\ \ \forall\mu,\alpha,\qquad \deg(\text{common exterior annihilator})=11>5-j .\qedhere
+\end{equation*}
+\end{proof}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/superspace/body.md}.}
+
+\begin{proposition}[Stationary density; \status{P+C}]\label{prop:eleven-stationary}
+$\tau_\upsilon=-\tfrac{\ii}8\mathfrak q^a(\upsilon)\partial_{\hat e^a}$; $\hat{\mathcal C}_3=\tfrac16\hat x^\mu\hat x^\nu\hat x^\rho\mathcal C_{3,\mu\nu\rho}$; masses $(-1,-\tfrac12,\tfrac12)$ of $(\hat x,\upsilon_0,\chi)$:
+\begin{equation}\label{eq:eleven-stationary}
+\begin{gathered}
+\mathfrak P(\hat{\mathfrak R})_{0,8}=\tau_\upsilon\mathbb P_{1,6},\qquad \exists\ \mathbb T\ \text{gauge invariant}:\ \ \tilde d\,\mathbb T=\mathbf G\,\mathfrak P(\hat{\mathfrak R}),\\
+\rbox{-\frac{\beta_{\rm ph}}{192}\Big[\hat{\mathcal C}_3\,\mathfrak P(\hat{\mathfrak R})-\mathbb T\Big]_{\text{ghost }0}\ \ \text{invariant modulo a divergence on stationary jets},\quad \text{mass }8}
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Primitive} Lemma~\ref{lem:eleven-spinor}; height $32-23=9$; nine generic $\mathfrak q$-combinations: Koszul resolution; two further generators: homology $0$ in exterior degrees $>2$.
+\step{2}{Descent} $\mathbb T_{3,8}=\mathbf G_{2,2}\mathbb P_{1,6}$; degree $p=3,\dots,10$: residual $\tau_\upsilon$-closed, primitive $\mathbb T_{p+1,10-p}$; degree $11$: kernel $0$ (Figure~\ref{fig:eleven-descent}).
+\step{3}{Density} $\tilde d\hat{\mathcal C}_3=\mathbf G$ in ghost degrees $0,1$ up to the three-form gauge variation (a divergence by Bianchi); curvature two-form $\mathrm R$:
+\begin{equation*}
+\begin{gathered}
+\mathrm p_1=-\frac{\tr\mathrm R^2}{8\pi^2},\qquad \mathrm p_2=\frac{(\tr\mathrm R^2)^2-2\tr\mathrm R^4}{128\pi^4}\quad\Longrightarrow\quad (2\pi)^4X_8=\frac{4\tr\mathrm R^4-(\tr\mathrm R^2)^2}{4\cdot192}=\frac{\mathfrak P(\mathrm R)}{192};\\
+\omega^{\rm sc}\to\text{metric connection}:\ \ d\mathsf T_7=\mathfrak P\big(\mathrm R(\omega^{\rm sc})\big)-\mathfrak P(\mathrm R),\\ \mathcal C_3\wedge d\mathsf T_7=F_4\wedge\mathsf T_7-d(\mathcal C_3\wedge\mathsf T_7)\ \ (\text{flux transgression}).\qedhere
+\end{gathered}
+\end{equation*}
+\end{proof}
+\origin{stationary descent of $\mathcal C_3\wedge X_8$ through the spinor ideal.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/superspace/README.md}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.42cm]
+\draw[->] (2.4,-0.7)--(12,-0.7) node[lab,right]{$\hat e$-degree}; \draw[->] (2.4,-0.7)--(2.4,10) node[lab,above]{$\upsilon$-degree};
+\foreach \p in {3,...,11} {\pgfmathtruncatemacro{\q}{11-\p}\node[vx] (t\p) at (\p,\q) {}; \node[lab,below left] at (\p,\q) {$\mathbb T_{\p,\q}$};}
+\foreach \p in {3,...,10} {\pgfmathtruncatemacro{\q}{12-\p}\node[rt] (r\p) at (\p,\q) {};}
+\foreach \p in {3,...,10} {\pgfmathtruncatemacro{\n}{\p+1}\draw[ar,thin] (t\n)--(r\p);}
+\node[lab,anchor=west] at (7.2,7.6) {$\circ$: residual at $(p,12-p)$; arrow: $\tau_\upsilon$};
+\end{tikzpicture}
+\caption{Descent of $\mathbb T$ (Proposition~\ref{prop:eleven-stationary}): $\tau_\upsilon$ maps $\mathbb T_{p+1,10-p}$ onto the $\tau_\upsilon$-closed residual at bidegree $(p,12-p)$.}
+\label{fig:eleven-descent}
+\end{figure}
+
+\begin{proposition}[Antifield lift without a field cutoff; \status{P+C}]\label{prop:eleven-lift}
+Master differential filtered by antifield number, lowering part $\delta_{\rm KT}$; transverse symbols over the momentum fraction field:
+\begin{equation}\label{eq:eleven-lift}
+\begin{gathered}
+\delta\mathrm G_{ij}\mapsto\delta\mathrm G_{ij}-\mathrm G_{ij}\tr\delta\mathrm G\ \ (\text{kernel }0),\qquad \elG_i\elG^j\chi_j-\chi_i=0\ \Rightarrow\ 9\,\elG^j\chi_j=0,\\
+\text{gauge kernels}\ \ p_{(a}v_{b)},\ \ p_a\epsilon;\qquad p\wedge\iota_{\vec p}(p\wedge\alpha)=p^2\,p\wedge\alpha\ \ (\vec p\ \text{metric dual of}\ p);\\
+\mathrm H_{>0}(\delta_{\rm KT})=0\ \ \text{on formal jets}.
+\end{gathered}
+\end{equation}
+The first-order stationary density has a natural first antifield derivative and a local completion at every shifted arity.
+\end{proposition}
+\begin{proof}
+Linear jets: Koszul exactness (two-form parameter and its relations); polynomial parameters (a unit component of $p$ at every height-one prime); contractible pairs; recursion in field order.
+\step{1}{First step} Variation in the supersymmetry parameter in the Euler ideal; normal coordinates, parallel frame, radial gauge for $\mathcal C_3$; radial homotopy divides by positive integers.
+\step{2}{Degree $k>0$} Residual $\delta_{\rm KT}$-closed modulo a divergence of positive pure ghost number; Euler derivative per ghost; factor $j$ on $j$ ghost letters \cite[Thms.~6.3, 7.1]{BarnichBrandtHenneaux2000}.
+\step{3}{Locality} After the spinor shift, $n$ surviving letters carry ghost number $\ge-4n$; the original term has $\le5n$ letters. \qedhere
+\end{proof}
+\origin{Koszul--Tate resolution of the stationary field equations; Euler derivative in each ghost.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/superspace/lift.md}.}
+
+\subsection{Classical transfer and the curvature coefficient}
+
+\begin{calculation}[Cyclic linear identification; \status{C}]\label{calc:eleven-linear}
+Flat pure-spinor ghost; $SU(5)$-equivariant polynomial jets; $1/(2\kappa_{11}^2)$ stripped; spin weights $2j-5$ on $\Lambda^j\C^5$:
+\begin{equation}\label{eq:eleven-linear}
+\begin{gathered}
+\text{mass}=\text{dimension}+\tfrac12\,\text{ghost number},\qquad \text{charge}=\text{spin lift of}\ (2,-2,0)+5\,\text{ghost number},\\
+(2\,\text{mass},\text{charge}):\quad \check\mu\ (-1,7),\quad \mathsf n\ (0,0),\quad \gamma\ (-2,8),\quad \beta\ (-3,15),\\
+\text{antiholomorphic and real form degrees}\ (\#_{\bar z},\#_u):\ \ +(\#_{\bar z}+\#_u,\,-3\#_{\bar z}-5\#_u);\\
+\dim\mathrm H(\text{zero momentum})=1386-2\big[2(16+121)+35\big]=768=12\cdot64,\\
+\text{holomorphic symbol}\ \ \beta\mapsto\gamma(p),\ \ \check\mu(v)\mapsto p(v)\,\mathsf n;\qquad \text{complementary pairs}\ (3,-5);\\
+\text{pulled-back pairing}\ \langle(1+\mathfrak N)\,\cdot,\cdot\rangle,\qquad \text{inclusion}\times(1+\mathfrak N)^{-1/2}\ \text{through}\ \mathfrak N^4 .
+\end{gathered}
+\end{equation}
+$\mathfrak N$ self-adjoint, raises $2\,$mass by $\ge2$ on the range $[-3,6]$.
+\end{calculation}
+\origin{linear contraction of \cite[(3.16)--(3.22), (5.1)]{Michishita2016} to the twisted fields.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/linear/symbol.md}.}
+
+\begin{proposition}[Tree recursion; \status{P+C}]\label{prop:eleven-trees}
+field degree $\mathrm{fd}=\#\check\mu+\#\gamma+2\#\beta$, $\mathrm w=\#\gamma+\#\beta$; arity $n\ge3$; $(\#_{\bar z},\#_u)$ missing transverse generators; mass two, charge zero:
+\begin{equation}\label{eq:eleven-trees}
+\begin{gathered}
+2\#\partial-\mathrm{fd}-\mathrm w+6-\#_{\bar z}-\#_u=4,\qquad 7\mathrm{fd}+\mathrm w-2\#\partial-20+3\#_{\bar z}+5\#_u=0,\\
+3\mathrm{fd}=9-\#_{\bar z}-2\#_u\quad\Longrightarrow\quad\mathrm{fd}=n=3,\qquad \#_{\bar z}=\#_u=\#\beta=0,\qquad 2\#\partial=1+\mathrm w;\\
+\text{cubics}\ \ p_2(\mu_1)\gamma_3(\mu_2)-p_1(\mu_2)\gamma_3(\mu_1),\quad \det(\gamma_1,p_2,\gamma_2,p_3,\gamma_3).
+\end{gathered}
+\end{equation}
+The physical two-derivative twist equals \cite{RaghavendranSaberiWilliams} at potential coefficient $\mathsf g$, to all orders in the fields.
+\end{proposition}
+\begin{proof}
+Six transverse Koszul complexes set $n-1$ momenta per direction to $0$; $\mathsf n$ removed by divergence; $v\mapsto p\wedge v$ embeds each vector quotient in a free module:
+\begin{equation*}
+[\partial_{z_1},z_1\partial_{z_2}]=\partial_{z_2}\ne0\ \ (\text{mixed cubic}),\qquad \text{higher first discrepancies free-closed, hence exact}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{mass and charge grading of the transferred twist; six transverse Koszul complexes.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/linear/trees.md}.}
+
+\begin{proposition}[Unique mass-eight class; \status{P+C}]\label{prop:eleven-massclass}
+Character $\det\nolimits^{-\mathrm k}$; invariant exterior counts $(\#_z,\#_{\bar z},\#_u)$ (holomorphic, antiholomorphic, real), $\#_z=\#_{\bar z}$ or $\{\#_z,\#_{\bar z}\}=\{0,5\}$:
+\begin{equation}\label{eq:eleven-massclass}
+\begin{gathered}
+\#\partial=5\mathrm k+\mathrm{fd}-2\mathrm w,\qquad 2\#\partial-\mathrm{fd}-\mathrm w+\#_z+\#_{\bar z}+\#_u=16,\qquad 5(\mathrm{fd}+\mathrm w-2\mathrm k)=7\#_z+3\#_{\bar z}+5\#_u,\\
+(\#_z,\#_{\bar z},\#_u,\mathrm{fd})\in\{(1,1,0,4),(4,4,0,8),(2,2,1,6),(0,5,1,5),(5,5,1,10)\},\\
+\rbox{\dim\{\text{mass-eight classes}\}\le(81+114+160)-(75+106+159)-4-9-1=1}
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Rows $1$--$4$, $\mathrm w>0$} Koszul filtration at a marked potential; common kernel of the other momenta:
+\begin{equation*}
+\begin{gathered}
+\mathrm{fd}-\mathrm w-\#\beta'\ge5\ \Rightarrow\ (\mathrm{fd},\mathrm w,\#\beta')\in\{(6,1,0),(8,2,0),(8,2,1)\},\\
+\dim\ker\ge11-\mathrm{fd}+\#\beta',\qquad (11-\mathrm{fd}+\#\beta')(\mathrm k+1)>\mathrm w-\#\beta'\ \ (\text{pole order}).
+\end{gathered}
+\end{equation*}
+\step{2}{$\mathrm w=0$} Degree $4$: kernel count. Degree $8$: $\mathfrak t=-\partial\check\mu(0)$, $\mathfrak a=Q_{\rm tw}\mathfrak t+\mathfrak t^2$; candidates $\tr\mathfrak a^4$, $(\tr\mathfrak a^2)^2$, $\tr\mathfrak t^3\tr\mathfrak t^5$:
+\begin{equation*}
+\mathrm{Tg}_j=j\int_0^1\tr\Big[\mathfrak t\big(\tau\mathfrak a+(\tau^2-\tau)\mathfrak t^2\big)^{j-1}\Big]d\tau,\qquad Q_{\rm tw}\mathrm{Tg}_j=\tr\mathfrak a^j,\qquad Q_{\rm tw}\big(\mathrm{Tg}_2\mathrm{Tg}_3\big)\ni\tfrac1{10}\tr\mathfrak a^2\tr\mathfrak t^5\ne0 .
+\end{equation*}
+\step{3}{Row $5$} $\mathrm{fd}=5$, $2\mathrm k=1+\mathrm w$, $(1+\#\beta')\mathrm k\le\mathrm w-\#\beta'$, so $\#\beta'=0$; $\mathrm w=1,3,5$: counts $81,114,160$; permutation and gauge equations: $75,106,159$; six-wave fusions: ranks $4,9,1$.
+\step{4}{Existence} Propositions~\ref{prop:eleven-closure}, \ref{prop:eleven-density}; leading symbol: no five-covector determinant from three momenta and one potential, hence no boundary. \qedhere
+\end{proof}
+\origin{mass and charge grading of the transferred twist; integer elimination of the five-field frame.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/rigidity/README.md}.}
+
+\begin{calculation}[Field conversions; \status{P+C}]\label{calc:eleven-conversion}
+Tree pullback $\mathrm{pb}$ varied by $\dot{\mathrm{pb}}=Q_{\rm tw}\mathfrak T+\mathfrak T\,Q_{\rm ph}$, $Q_{\rm ph}$ the physical BV differential, $\mathfrak T$ odd derivation along $\mathrm{pb}$; spinors $\Lambda^\bullet\C^5$, $\Omega^\vee=\partial_{z_1}\wedge\cdots\wedge\partial_{z_5}$:
+\begin{equation}\label{eq:eleven-conversion}
+\begin{gathered}
+\mathfrak T\chi_{\bar j}=\mathfrak m_{i\bar j}\,\iota_{dz_i}\Omega^\vee,\qquad \mathfrak T\chi_u=\mathfrak m_0\,\Omega^\vee,\qquad (\mathfrak m_{i\bar j},\mathfrak m_0)\ \text{linear in}\ \gamma^{1;1};\\
+\text{\cite[(2.8)]{HauptLukasStelle2008}}:\quad \big(\delta\mathrm G_{i\bar j},\,\delta\mathrm G_{uu},\,\delta\mathcal C_{3,i\bar ju}\big)=\big(\mathfrak m_{i\bar j},\,2\mathfrak m_0,\,-\mathfrak m_{i\bar j}-\mathfrak m_0\delta_{ij}\big),\\
+\mathcal C_3=\mathsf a\gamma+\mathsf a'\tr(\gamma)\mathbf 1:\ \ \mathsf a'=0,\ \ \mathsf a\ne0;\qquad (\text{momentum},\text{polarization}):\\
+(-dz_2-dz_4,\ dz_1d\bar z_3du),\ \ (dz_2,\ dz_3d\bar z_4d\bar z_5),\ \ (dz_4,\ dz_5d\bar z_1d\bar z_2):\qquad \rbox{\mathsf g=-\mathsf a^3}
+\end{gathered}
+\end{equation}
+\end{calculation}
+\begin{proof}
+$\mathsf a'=0$: chain identity on $dz_1du$ at momentum $d\bar z_1$; $\mathsf a\ne0$: zero-momentum injectivity; same $\mathsf a$ on trace-free $\gamma^{2;0}$ (two antiholomorphic indices \cite{RaghavendranSaberiWilliams}) via $dz_1d\bar z_3$ at $du,d\bar z_4$. Cubic:
+\begin{equation*}
+\begin{gathered}
+\text{masses of paired slots}\ 0,\tfrac32:\ \text{no derivatives};\\
+\text{six polarizations of}\ \mathcal C_3d\mathcal C_3d\mathcal C_3\ \text{positive in}\ dz_1\cdots dz_5d\bar z_1\cdots d\bar z_5du;\\
+-\tfrac16\,\mathcal C_3\,d\mathcal C_3\,d\mathcal C_3\big|_{\mathcal C_3=\mathsf a\gamma}=-\tfrac{\mathsf a^3}6\,\gamma\,\partial\gamma\,\partial\gamma\quad\text{against}\quad\tfrac{\mathsf g}6\,\gamma\,\partial\gamma\,\partial\gamma\ \ \eqref{eq:eleven-fields}.\qedhere
+\end{gathered}
+\end{equation*}
+\end{proof}
+\origin{metric homotopy $\mathfrak T$ of the tree pullback on the mixed potential $\gamma^{1;1}$.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/walker/gauge.md}.}
+
+\begin{calculation}[Local Euler test and curvature coefficient; \status{P+C}]\label{calc:eleven-euler}
+Symmetric divergence-free $\mu^i=\mu^{ij}d\bar z_j$ in directions $1$--$4$; potential variation $c\,dz_5d\bar z_5du$; first order in $c$:
+\begin{equation}\label{eq:eleven-euler}
+\begin{gathered}
+\mathrm G=2dz_id\bar z_i-2\mathfrak Y(c)\,\mu^{ij}d\bar z_id\bar z_j+du^2,\qquad \mathcal C_3=\mathsf a\,c\,dz_5d\bar z_5du,\qquad \chi^*=\mathfrak Q_0(dc)+\mathfrak Q_1(\mu,dc),\\
+\mu^{11}=\mathfrak n_1,\ \ \mu^{22}=\mathfrak n_2\big(z_1-\mathfrak n_1\bar z_1\big):\quad \mathfrak n_1\mathfrak n_2\big(\mathfrak Y^2-\mathfrak Y\big)=0\ \Rightarrow\ \mathfrak Y=1;\\
+\mathrm{Eu}(\mathrm s)\ \big(\text{pairing at K3 length rescaling }\mathrm s\big)=\mathrm{Eu}_0+\mathrm{Eu}_+\mathrm s^8+\mathrm{Eu}_-\mathrm s^{-8},\\ \frac{65537\,\mathrm{Eu}(1)-256\,\mathrm{Eu}(2)-256\,\mathrm{Eu}(\tfrac12)}{65025}=\mathrm{Eu}_0;\\
+X_8\big|_{\rm test}=-\frac{\mathrm e_4(\mathfrak F)}{24(2\pi)^4},\qquad 24^2(2\pi)^4\int_{\mathcal E\times S^1}dz_5d\bar z_5du\ne0\quad\Longrightarrow\quad \rbox{\beta_{\rm tw}=\frac{\mathsf a\,\beta_{\rm ph}}{24}}
+\end{gathered}
+\end{equation}
+\end{calculation}
+\begin{proof}
+\step{1}{Parallel spinor} Annihilator $\partial_{\bar z_j}+\mathfrak Y(c)\mu^{ij}\partial_{z_i}$ involutive for constant $c$ on shell; injectivity on $\mu^{11}$.
+\step{2}{K3 frame} Ricci-flat potentials $\phi$, $\det\partial\bar\partial\phi=1$, $z=\bar\partial\phi$, $\mu=\bar\partial^2\phi$; commuting $\mathfrak S_j=\partial_{\bar z_j}|_z+\mu^{ij}\partial_{z_i}$; antifield term: a divergence.
+\step{3}{Boundaries} Tree boundaries vary by $\int\mathfrak K^j\mathfrak S_jc$, $\mathfrak K^j$ of mass seven; on shell $-\mathfrak S_j\mathfrak K^j$, eight derivatives at the center; scales $\mathrm s^{\pm1}$ leave $\mathrm{Eu}_\pm\mathrm s^{\pm8}$.
+\step{4}{Curvature} Connection $-\partial_{z_j}\mu^{ib}d\bar z_b$; curvature $\operatorname{diag}(\mathfrak W,0,-\mathfrak W^{\mathsf T})$, $\mathfrak W\to\mathfrak F$; flux-linear covariant terms vanish (index parity, Bianchi):
+\begin{equation*}
+\tr\mathfrak F=0:\qquad \mathfrak P=2\tr\mathfrak F^4-(\tr\mathfrak F^2)^2=-8\,\mathrm e_4(\mathfrak F),\qquad -(2\pi)^4\beta_{\rm ph}\,\mathcal C_3X_8=\frac{\beta_{\rm ph}\,\mathsf a\,c}{24}\,\mathrm e_4(\mathfrak F)\,dz_5d\bar z_5du .\qedhere
+\end{equation*}
+\end{proof}
+\origin{compact metric test of $\mathcal C_3\wedge X_8$ on $\mathcal E\times S^1\times\mathrm{K3}_1\times\mathrm{K3}_2$.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/walker/boundaries.md}.}
+
+\subsection{The six-current and the two insertion sums}
+
+\begin{proposition}[Second-order primitive; \status{P+C}]\label{prop:eleven-second}
+$\mathsf g=1$; strict fields; $\mathrm w=1+2s$, $\mathrm k=2+s$:
+\begin{equation}\label{eq:eleven-second}
+\begin{gathered}
+Q_{\rm tw}\mu=-\mu\cdot\partial\mu+\tfrac12(F_\gamma\wedge F_\gamma)^\sharp,\qquad Q_{\rm tw}F_\gamma=-\mathrm{Lie}_\mu F_\gamma,\qquad 10\mathrm k-5\mathrm w=15,\\
+\rbox{\exists\ \mathcal J_8^{(2)}\ \text{local}:\quad Q_{\rm tw}\mathcal J_8^{(2)}=-\tfrac12\{\mathcal J_8,\mathcal J_8\}}
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Closed square} Exact one-form Ward identity: potential Euler derivative of $\mathcal J_8$ divergence-free; density corrections: gradients; $\tfrac12\{\mathcal J_8,\mathcal J_8\}$ closed, degree $8$.
+\step{2}{First summand} Absolute (degree, weight) $(8,15)$, $(13,5)$; marked potential, filtration by $\#\beta'$; pole order $\tfrac{\mathrm w+5}2>\mathrm w-\#\beta'$ ($\mathrm w=1,3$).
+\step{3}{Second summand} Localization at the constant skew form; invariant Hamiltonian degree lists and origin-row multiplicities:
+\begin{equation*}
+\begin{gathered}
+(3,3),\ (1,3,4),\ (1,1,3,3,4),\ (1,1,3,3,3,3):\ \text{consecutive pairs of rank one (Poisson bracket)};\\
+[-8,-7]:(1,1),\ [-5,-3]:(1,2,1),\ [-1,0]:(1,1):\ \text{rank one on}\ \partial_i\partial_j\mu\mapsto(\partial_iF_\gamma\wedge\partial_jF_\gamma)^\sharp.
+\end{gathered}
+\end{equation*}
+\step{4}{Lift} Restore $\mathsf g^{(\mathrm w-1)/2}$; Lemma~\ref{lem:eleven-tensor}. \qedhere
+\end{proof}
+\origin{weight-fifteen Koszul vanishing of $\tfrac12\{\mathcal J_8,\mathcal J_8\}$; density homotopy $\mathfrak k_{\rm lin}$.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/second-order/README.md}.}
+
+\begin{definition}[Six-current]\label{def:eleven-sixcurrent}
+$\mathfrak j$ of \eqref{eq:eleven-selfcomp}; alternating six-current $\mathfrak J$ on waves $\mu_0,\dots,\mu_6$; adjoint differential $\mathrm d_{\rm ad}$:
+\begin{equation}\label{eq:eleven-sixcurrent}
+\begin{gathered}
+\mathrm d_{\rm ad}\mathfrak J=\mathfrak j\triangleleft\mathfrak j,\qquad \operatorname{div}\mathfrak J=0,\qquad [\mu_i,\mu_k]=p_k(\mu_i)\mu_k-p_i(\mu_k)\mu_i\ \ \text{at}\ p_i+p_k,\\
+\mathrm d_{\rm ad}\mathfrak J(\mu_0,\dots,\mu_6)=\sum_i(-1)^i\big[\mu_i,\mathfrak J(\hat\imath)\big]+\sum_{i<k}(-1)^{i+k}\mathfrak J\big([\mu_i,\mu_k],\hat\imath,\hat k\big).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{calculation}[Rational six-current; \status{C}]\label{calc:eleven-certificate}
+Columns: alternated products of a five-momentum determinant, a four-momentum determinant with $\gamma$, and six $p_{f(i)}(\mu_i)$, $f(i)\ne i$:
+\begin{equation}\label{eq:eleven-certificate}
+\begin{gathered}
+368\ \text{columns};\qquad \text{ranks}\ 140,\ 71\ (\text{two equations}),\ \ 147\ (\text{jointly})\ \ \mathrm{mod}\ 1229;\\
+140\ \text{rational coefficients, denominator}\ 520;\qquad 390+95\ \text{exact tests};\\
+\text{minors}\ 358,\ 74\ \mathrm{mod}\ 1229=\text{invariant dimensions};\\
+\text{degree }7,\ \det\nolimits^{-2}:\quad \text{adjacent ranks}\ 24+140=164,\qquad \text{scalar rank}\ 7\ \text{on}\ 7\ \text{columns}.
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{one-potential current complex of $\mathfrak j\triangleleft\mathfrak j$; a boundary moves the component of $\mathcal J_8^{(2)}$ to $\mathfrak J$.}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/third-order/README.md}.}
+
+\begin{calculation}[Insertion sums; \status{C}]\label{calc:eleven-insertions}
+Vector action of $\mathcal J_8$: $\pm\mathfrak j$; current of $\mathcal J_8^{(2)}$: $\mp\mathfrak J$; $\textstyle\sum_{60}$: the $60$ weighted polarizations of $\elcyc{\cdot}$:
+\begin{equation}\label{eq:eleven-insertions}
+\begin{gathered}
+\{\mathcal J_8,\mathcal J_8^{(2)}\}\big|_{\rm current}=-\big(\mathfrak J\triangleleft\mathfrak j+\mathfrak j\triangleleft\mathfrak J\big),\qquad \textstyle\sum_{60}\mathfrak J\triangleleft\mathfrak j=-128,\qquad \textstyle\sum_{60}\mathfrak j\triangleleft\mathfrak J=\frac{928}5,\\
+\rbox{\elcyc{\{\mathcal J_8,\mathcal J_8^{(2)}\}}=-7\cdot3!\,6!\,2!\cdot\Big(-\big(-128+\tfrac{928}5\big)\Big)=3\,483\,648}
+\end{gathered}
+\end{equation}
+Both signs and every primitive give this value (the cycle kills boundaries); the $77$-polarization cycle tests the same direction.
+\end{calculation}
+\origin{mixed bracket of the curvature cocycle with its second-order primitive on the three-plus-six cycle (Figure~\ref{fig:eleven-insertions}).}
+\replay{\Repo{explore/sugra-11d-qme/curvature-coupling/third-order/README.md}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\node[box] (P1) at (0,0) {$\mathfrak J$}; \node[box] (J1) at (2.2,0) {$\mathfrak j$};
+\draw[ed] (P1)--(J1);
+\foreach \a in {110,140,170,200,230} {\draw[thin] (P1)--++(\a:0.9);}
+\foreach \a in {-50,-15,15,50} {\draw[thin] (J1)--++(\a:0.9);}
+\draw[thin,dashed] (P1)--++(0,-0.9) node[lab,below]{$\gamma$};
+\node[lab] at (1.1,-1.35) {$\mathfrak J\triangleleft\mathfrak j$: $5+4=9$ vectors};
+\begin{scope}[xshift=6.6cm]
+\node[box] (J2) at (0,0) {$\mathfrak j$}; \node[box] (P2) at (2.2,0) {$\mathfrak J$};
+\draw[ed] (J2)--(P2);
+\foreach \a in {140,180,220} {\draw[thin] (J2)--++(\a:0.9);}
+\foreach \a in {-70,-40,-12,12,40,70} {\draw[thin] (P2)--++(\a:0.9);}
+\draw[thin,dashed] (J2)--++(0,-0.9) node[lab,below]{$\gamma$};
+\node[lab] at (1.1,-1.35) {$\mathfrak j\triangleleft\mathfrak J$: $3+6=9$ vectors};
+\end{scope}
+\end{tikzpicture}
+\caption{The two insertions of Calculation~\ref{calc:eleven-insertions}; solid legs: vector inputs, dashed: the potential paired with the output current.}
+\label{fig:eleven-insertions}
+\end{figure}

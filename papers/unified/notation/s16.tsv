@@ -1,0 +1,43 @@
+# regex	symbol	label	meaning
+\\Omega\^\{\\rm hol\}	\Omega^{\rm hol}_v	def:six-cubic	holomorphic volume form at a vertex
+c_\{\\rm hol\}	c_{\rm hol}	def:six-cubic	real-volume conversion $\Omega^{\rm hol}\wedge d^H\bar x=c_{\rm hol}d^{2H}x$
+k_\{\\rm h\}	k_{\rm h}	def:six-cubic	heat-kernel normalization
+\\mathrm a_[01]	\mathrm a_0, \mathrm a_1	def:six-cubic|cor:six-facets	single-heat integral, loop constant
+\\mathrm g\^\{[a-d]	\mathrm g^{ab}	def:six-cubic	inverse invariant form
+\\mathbf f_[12\\alpha]	\mathbf f_1, \mathbf f_2	def:six-cubic	$\theta$-components of $\mathcal C$ on $\C^{3|2}$
+\\mathcal D\^[PK]	\mathcal D^P_e, \mathcal D^K_e	def:six-cubic	propagator and heat edge operators
+Q\^\{\\rm heat\}	\mathbf Q^{\rm heat}, Q^{\rm heat}_n	def:six-heat	heat-regularized differential
+\\Psi_\{\\rm hol\}	\Psi_{\rm hol}	ax:six-wang	holomorphic test form
+\\mathrm\{sh\}	\mathrm{sh}(\Gamma',G/\Gamma')	ax:six-wang	edge-shuffle number
+\\mathfrak a_W|\\mathsf Z_W	\mathfrak a_W, \mathsf Z_W	lem:six-subgraph	relative antiholomorphic forms, Euler field of $W$
+(?<![A-Za-z\\])I_W	I_W	lem:six-subgraph	edges inside a vertex set $W$
+\\varsigma_\{\\mathcal T\}	\varsigma_{\mathcal T}	def:six-tree	tree sign $\epsilon_{\mathcal T}\det B_{\mathcal T}$
+\\mathscr E_j	\mathscr E_j	def:six-tree	marked exterior coefficient
+\\mathcal J_\{\(s|\\mathcal J\^\{\(\\hat	\mathcal J, \mathcal J^{(\hat\jmath)}	def:six-tree	cotree current Jacobian
+\\mathfrak R\^\{3\|2\}	\mathfrak R^{3|2}_n	def:six-rooted	rooted classes on $\C^{3|2}$
+\\Gamma_\\circ	\Gamma_\circ	def:six-rooted	order-zero rooted class
+\\varsigma_\\Gamma	\varsigma_\Gamma	def:six-rooted	ordered odd Wick sign
+\\mathcal K\^\{\\rm ct\}	\mathcal K^{\rm ct}_\Gamma	def:six-rooted	cotree kernel
+(?<![A-Za-z\\])R_0(?![0-9])	R_0	def:six-rooted	classical bracket operator, $\widehat Q_0=\frac12R_0$
+\\widetilde B|\\widetilde C|\\widetilde A	\widetilde B, \widetilde C, \widetilde A	lem:six-marked	$B\otimes1_3$, $C_{\mathcal T}\otimes1_3$, current-weighted cycle matrix
+\\mathsf c_\{\\rm J\}	\mathsf c_{\rm J}	lem:six-marked	complementary-minor constant
+\\mathbb W\(	\mathbb W(\Gamma)	lem:six-wick	graph term of the heat differential
+(?<![A-Za-z\\])h\(W\)	h(W)	lem:six-faces	loop number of $W$
+\\mathsf c\^\{3\|2\}	\mathsf c^{3|2}_\Gamma	calc:six-checks	Ward-fitted weights on $\C^{3|2}$
+I\^\{\\rm lad\}	I^{\rm lad}_n	calc:six-matrix	box-ladder integral
+c_\{\\rm sq\}	c_{\rm sq}	calc:six-hcsalg	coefficient of $\langle X,X\rangle^2$ in $\mathsf V_1$
+\\mathrm\{Sym\}\\,W\^	\mathrm{Sym}\,W^{(i)}	calc:six-hcsalg	symmetrized three-loop colour tensors
+(?<![A-Za-z\\])C_A	C_A	calc:six-hcsalg	adjoint Casimir
+\\mathsf V_	\mathsf V_1, \mathsf V_3	calc:phy-hcs	one- and three-loop insertions
+\\mathsf M_	\mathsf M_i	calc:phy-hcs	coordinates of $p_3$
+\\mathsf m_	\mathsf m_{ij}	calc:phy-hcs	matrix units
+\\mathsf c\^\{\\rm 6d\}	\mathsf c^{\rm 6d}_\Gamma	calc:phy-6d	6d two-loop weights
+\\mathscr X	\mathscr X	calc:phy-6d	test functionals
+\\mathbb\{PT\}	\mathbb{PT}	def:celope	twistor space
+\\tilde J	J_a[\mathbf s], \tilde J_a[\mathbf r]	def:celope	defect currents
+\\mathbf [rsk](?![A-Za-z])	\mathbf r,\mathbf s,\mathbf k_i	def:celope	multi-indices in $\Z^2_{\ge0}$
+\\mathsf H\^\{\(	\mathsf H^{(m)}_{\mathbf r\mathbf s}	def:celope	$\hbar^m$ OPE coefficient
+\\mathrm K	\mathrm K^{c_0\cdots c_m}_{ab}	def:celope	colour chain
+\\Gamma\^\{\\rm d\}	\Gamma^{\rm d}_m	prop:celgraphs	defect fan
+n_\{\\mathbf B\}|n_\{\\boldsymbol\\eta\}|n_\\chi	n_{\mathbf B}, n_{\boldsymbol\eta}, n_\chi	prop:celgraphs	vertex counts by type
+\\mathbf [pq](?![A-Za-z])	\mathbf p,\mathbf q	calc:phy-celestial	defect source spinors

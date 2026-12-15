@@ -1,0 +1,13 @@
+# label	name	formula	scope	origin	status
+calc:nine-o2	polarization of $O_2$ at $(4,1)$	$\mathsf o_2=-\pi N^{(1)}_2o'=\varsigma_{\rm h}o'/(1024\pi^8)$	twisted 9d SYM, $\g$ reductive	$\Tzero$, $\Jl$; colour factor $\mathfrak f_\Theta$	C
+calc:nine-class	two-loop class, formal $\fsl_N$	$[o']=[F_{155}]/6912\ne0$ in $H^8_{\rm inv}$	formal $\fsl_N$, $N\ge9$, $\kappa_\g=\tr$	$\mathfrak f_\Theta$; $\Tzero$, $\Jl$ in $\mathsf k_\Theta$	C
+calc:nine-filtration	trace filtration of $H^8_{\rm inv}$	$[o']\in\mathcal F_3$, $[o']\notin\mathcal F_2$	formal $\fsl_N$	ribbon trace structures of the thetas	C
+prop:nine-qme	QME through $\hbar^2$	$a^2[\mathscr Q]=-\varsigma_{\rm b}\varsigma_{\rm h}[o']/(1024\pi^8)$	$U(4)$-equivariant, $J_1=a_{\mathscr P}\mathbf F[j_{\mathscr P}]$	tree bracket against $\mathsf o_2$	D
+calc:nine-sign	sign and coefficient for $\fsl_3$	$\varsigma_{\rm b}\varsigma_{\rm h}=+1$, $a_{23}=\pm1/(512\pi^4)\in\R$	$\fsl_3(\R)$, $\kappa_\g=\tr$, $e^{S/\hbar}$	$\Tzero$ (face constant, Berezin signs) vs tree bracket	C
+prop:nine-gl	$\fgl_N$ bracket	$[\mathscr Q^{\rm g}_{\mathscr P}]=0$; $U(N)$ needs $[o']=0$	$\fgl_N$, single-trace $\mathscr P$, every $N$	$\mathbf 1$-exchange cancels the double trace	P+C
+calc:nine-anyP	quantization through $\hbar^2$, every quintic	$\fsl_2$ ($J_1=0$), $\fsl_3$ ($a_{23}=\pm\frac1{512\pi^4}$) only	$\g$ simple, $U(4)$-equivariant	tree bracket vs $\mathfrak f_\Theta$; Veronese condition	C
+thm:nine-omega9	twisted Chern--Simons term $\omega_9$	$[\omega_9]_{d^4z}=J_1|_{a=1,\mathscr P=\mathscr P_5}$	locus $A^{1,0}=A_{10}=0$; class given $Q$-closed completion	$\mathbf A(\partial\mathbf A)^4$ term of $\omega_9$	P+C
+cor:nine-D8	twisted D8 counterterm	$|a_5|=|k_9|/(1920\pi^4)$	massive IIA D8, completion assumed	$m_{\rm R}\omega_9$ as tree vertex $J_1$	D
+thm:nine-consistency	consistency of the D8 term through $\hbar^2$	$SU(2),Sp(1),SO(4),U(1),SO(2)$ yes; $SU(3)$ iff $|a_5|=3/(1280\pi^4)$	D8/O8 stacks, $J_1=J_1^{\rm D8}$ alone	$J_1^{\rm D8}$ tree bracket vs $\mathsf o_2$	C
+cor:nine-level	Romans level of the D8 stack	$SU(3)$: $|k_9|=\frac92\notin\Z$; $\mathcal F_2$: $|k_9|=\frac N2$	$SU(N)$ D8 stack	level $k_9$ vs double-trace part of $\mathsf o_2$	D
+prop:nine-exchange	closed exchange counting	one exchange: arity $5\ne8$; triple traces from $\int\alpha_0^3$	twisted IIA on $\R^2\times\C^4$	closed propagator and cubic vertex	D

@@ -1,0 +1,777 @@
+\section{Three dimensions}\label{sec:three}
+\storyline{Which kernels, supercharges, spectral-sequence differentials and boundary terms occur at $(H,T)=(0,3)$ and $(1,1)$?}{\eqref{eq:bdry03val}, \eqref{eq:phy-bdry}, \eqref{eq:phy-assembly}, \eqref{eq:three-signs}, \eqref{eq:three-spin5}, \eqref{eq:three-charge-map}, \eqref{eq:three-labelled-cycle}, \eqref{eq:three-low}}
+
+\subsection{$(H,T)=(0,3)$: Chern--Simons and Rozansky--Witten theories, boundaries}\label{sec:three-03}
+
+\begin{corollary}[Bulk kernels at $(H,T)=(0,3)$]\label{cor:three-bulk03}
+Chern--Simons and Rozansky--Witten theories of Section~\ref{sec:kernel}; $\Gamma\in\mathcal G_{0,3}(n)$, $n\ge1$, all $\kappa$, $m$:
+\begin{equation}\label{eq:three-bulk03}
+\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=0,\qquad \mathbf Q=Q_0,\qquad O_n=0\ \ (n\ge1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+\eqref{eq:vanishing} at $T=3\ge2$; $Q_n$ and $O_n$ are sums of $\hat{\mathcal K}_\Gamma$ over $n$-loop graphs \eqref{eq:Q}; \eqref{eq:selection}. \qedhere
+\end{proof}
+\origin{Pfaffian factor $\Tzero=\rho_n^{\,3}$ with $\rho_n\wedge\rho_n=0$ \eqref{eq:square}.}
+
+\begin{proposition}[Two tangential topological directions]\label{prop:bdry03}
+$H=0$, Definition~\ref{def:mixed}, self-loops allowed, $u^b_f\ge0$ ($b\in\mathcal D_{\rm bd}$), vertex factors $s_v\in\{1,\,\gamma^b_v,\,e^{2\mathrm i\kappa^b_vu^b_v}\}$ \eqref{eq:bdryprop}; $a\ne a'\notin\mathcal D_{\rm bd}$:
+\begin{equation}\label{eq:bdry03}
+\rbox{\begin{gathered}
+V^a_f=V^{a'}_f,\quad X^a_f=X^{a'}_f=0,\quad dX^a_f=dX^{a'}_f=0,\quad \kappa^a=\kappa^{a'}=0,\quad n_a\ge1\\
+\Longrightarrow\quad \int_{X_b}\Big(\bigwedge_e\mathsf P^{\rm bd}_e\Big)\prod_vs_v=0\ \ \text{on }\R^I_{>0},\qquad \mathcal K^{\varepsilon,L}_{\rm mix}=0\ \ (0<\varepsilon<L\le\infty)
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Self-loop} $e=(v,v)$: $(B^aX^a)_e=0$, $(B^a\,dX^a)_e=0$, $p^a_e=0$ \eqref{eq:bdryprop}.
+\step{2}{Fubini} $o\notin\mathcal S_{\rm adm}$: $[dX_b]$-coefficient $\equiv0$ (Step~4 of Theorem~\ref{thm:bdry}); $o\in\mathcal S_{\rm adm}$: majorant of Theorem~\ref{thm:unified}, $|s_v|\le1$:
+\begin{equation*}
+\int_{X_b}\Big(\bigwedge_e\mathsf P^{\rm bd}_e\Big)\prod_vs_v=\varsigma\,\mathscr J_0\wedge\mathscr J_1\wedge\mathscr J_2,\qquad \mathscr J_b=\int_{X^b_b}\Big(\bigwedge_ep^b_e\Big)\prod_vs^b_v,\qquad \varsigma\in\{\pm1\}.
+\end{equation*}
+\step{3}{Pair} Corollary~\ref{cor:fixedvanish} on $\{a,a'\}$: $\bar J^a=0$, $\Psi^a_r=0$, $U_a=U_{a'}$; Theorem~\ref{thm:square}:
+\begin{equation*}
+\mathscr J_a=\mathscr J_{a'}=U_a^{-1/2}\Pf(\mathcal A^a),\qquad \mathscr J_a\wedge\mathscr J_{a'}=U_a^{-1}\Pf(\mathcal A^a)\wedge\Pf(\mathcal A^a)=0 .
+\end{equation*}
+\step{4}{Kernel} $\mathcal K^{\varepsilon,L}_{\rm mix}=\int_{\partial_{\rm UV}[\varepsilon,L]^I}0=0$. \qedhere
+\end{proof}
+\origin{Pfaffian factor $\Tzero$ of the tangential pair: (Z2) of Theorem~\ref{thm:unifvanish} at fixed $t$, with self-loops and $u_f>0$; one tangential direction: Calculation~\ref{calc:bdrypsm}.}
+
+\begin{calculation}[$(0,3)$ boundary kernels, one and two loops; \status{C}]\label{calc:bdry03}
+\step{1}{Graph} $X=\R^2\times[0,\infty)$, $\mathcal D_{\rm bd}=\{2\}$; root $v_*$ at $x^0=x^1=0$; $W$: $b=|W|$ vertices at $u=0$ (Figure~\ref{fig:three-03}):
+\begin{equation*}
+\begin{gathered}n_0=n_1=n,\quad n_2=N-|V^2_b|,\\ V^2_f\in\{W,\,W\cup\{v_*\}\},\\ \text{(MA)}:\ |V^2_b|=2n+1;\end{gathered}\qquad
+\begin{array}{c|c|c}
+n&V^2_f&\#\text{graphs},\ b=0,1,2\\\hline
+1&W&C_3;\ 2;\ 7\\
+1&W\cup\{v_*\}&C_4;\ 3;\ 8\\
+2&W&\Theta_{222}\ (2);\ 19\\
+2&W\cup\{v_*\}&\Theta_{133}\ (2),\ \Theta_{223}\ (3);\ 50
+\end{array}
+\end{equation*}
+\step{2}{Rules} $V^0_f=V^1_f=\{v_*\}$, $X_f=0$, $dX_f=0$, $\kappa=0$; $\eta\in\{\pm1\}^I$, $(\bar e,-\eta_e)\mapsto-\mathsf P^{\rm bd}_e$; $Q^\partial_n$: \eqref{eq:Q} with $\mathcal K^{\rm mix}$ of Step~1.
+\step{3}{Integral} Proposition~\ref{prop:bdry03}, Step~2; $\mathscr J_2$ at $dX_f=0$: Proposition~\ref{prop:phy-bdrycycle}; $n=2$: $\mathscr J_0=0$ iff the two cycles lie in different blocks:
+\begin{equation*}
+\mathscr J_0=\mathscr J_1\ \begin{cases}=0&n=1\ \text{(Z1)}\\ \ne0&n=2,\ \text{2-connected}\end{cases},\quad \mathscr J_0\wedge\mathscr J_1=0,\quad
+\mathscr J_2(C_3)=\begin{cases}\eta/2&\eta_e\equiv\eta\\0&\text{mixed}\end{cases},\quad \mathscr J_2(C_4)=0 .
+\end{equation*}
+\step{4}{Value}
+\begin{equation}\label{eq:bdry03val}
+\rbox{\mathcal K^{\rm mix}(\Gamma;\eta)=0\ \ \text{for every graph of Step 1 and every }\eta,\qquad Q^\partial_1=Q^\partial_2=0}
+\end{equation}
+\end{calculation}
+\origin{Pfaffian factor $\Tzero$ of the tangential directions $0,1$ (Proposition~\ref{prop:bdry03}); boundary factor of a cycle in direction $2$.}
+\replay{\Repo{subject/physics/boundary03/b03_kernels.py}, \Repo{subject/physics/boundary03/b03_controls.py}; record \Repo{subject/physics/boundary03/B03.md}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\fill[black!5] (-0.4,0) rectangle (8.4,2.3); \draw[thick] (-0.4,0)--(8.4,0) node[right,lab]{$u=0$};
+\node[vx] (a) at (0.6,1.0) {}; \node[vx] (b) at (1.8,1.9) {}; \node[rt,label={[lab]right:$v_*$}] (c) at (2.4,0.8) {};
+\draw[oe] (a)--(b); \draw[oe] (b)--(c); \draw[oe] (c)--(a);
+\node[lab] at (1.5,-0.35) {$C_3$, $V^2_f=W=\varnothing$};
+\node[rt,label={[lab]below:$v_*$}] (r) at (4.6,0) {}; \node[vx] (p) at (4.6,1.4) {}; \node[vx] (q) at (6.0,1.4) {}; \node[vx] (s) at (6.0,0.5) {};
+\draw[oe] (r)--(p); \draw[oe] (p)--(q); \draw[oe] (q)--(s); \draw[oe] (s)--(r);
+\node[lab] at (5.3,-0.45) {$C_4$, $V^2_f=\{v_*\}$};
+\node[fx,label={[lab]below:$w\in W$}] (w) at (7.6,0) {}; \node[vx] (t) at (7.6,1.3) {}; \draw[oe] (t)--(w);
+\node[lab,align=center] at (7.6,1.9) {$b=1$: $w$ at $u=0$};
+\end{tikzpicture}
+\caption{Graphs of Calculation~\ref{calc:bdry03} in $X=\R^2\times[0,\infty)$: dots integrated, circle the root $v_*$, square a vertex of $W$ at $u=0$.}
+\label{fig:three-03}
+\end{figure}
+
+\begin{calculation}[Boundary anomalies of 3d $\mathcal N=2$ theories on $\C\times\R_{\ge0}$; \status{C}]\label{calc:phy-bdry}
+$(H,T)=(1,1)$, Definition~\ref{def:phy-bdryphys}; $\mathrm{Tr}$: normalized trace of $\mathfrak g$; $h^\vee$: dual Coxeter number; $f$: background curvature:
+\begin{equation*}
+\mathrm{tr}_{\mathbb V}=\mathrm{ind}_{\mathbb V}\,\mathrm{Tr},\qquad \mathrm{ind}_{\rm adj}=2h^\vee .
+\end{equation*}
+\step{1}{Graph} $C_2$: edges $(0,1)$, $(1,0)$; $z_0=0$, source $e^{\lambda z_1}$; $\chi_0=\chi_1=-1$.
+\step{2}{Rules} $\mathsf S_1$ of \eqref{eq:phy-anomaly}: matter pair $+\mathrm{tr}_{\mathbb V}$, gauge multiplet $-\mathrm{tr}_{\rm adj}$; units of \cite{DGP}: a $\beta\gamma$ pair in $\mathbb V$ $=-\mathrm{ind}_{\mathbb V}\mathrm{Tr}f^2$; contracted pairs to the front:
+\begin{equation*}
+w_{\rm chiral}=+\mathrm{tr}_{\mathbb V}(\rho_a\rho_b),\qquad w_{\rm gauge}=-\mathrm{tr}_{\rm adj}(\ad_a\ad_b)=-2h^\vee\,\mathrm{Tr}(t_at_b).
+\end{equation*}
+\step{3}{Integral} \eqref{eq:phy-bdrypoly}, $H=1$, $\varsigma_1=-1$: $\mathsf o^\partial_1=-\frac{\eta_\partial}2\,\mathsf o_1$, $\mathsf S^\partial:=-\frac{\eta_\partial}2\,\mathsf S_1$ in units of \cite{DGP}; $\mathsf P_e$ of Axiom~\ref{ax:propagator}:
+\begin{equation*}
+\int_{S^2}dz\wedge\mathsf P_e\big|_{(1,1)}=\oint_{S^1}dz\wedge\mathsf P_e\big|_{(1,0)}=-2\mathrm i .
+\end{equation*}
+\step{4}{Value} Chern--Simons level $k_{\rm CS}$: inflow $+k_{\rm CS}\mathrm{Tr}f^2$ \cite{DGP} §2.4:
+\begin{equation}\label{eq:phy-bdry}
+\rbox{\begin{array}{l|cc}\mathsf S^\partial&\text{Neumann}&\text{Dirichlet}\\\hline \text{matter }\mathbb V&-\tfrac12\mathrm{ind}_{\mathbb V}\mathrm{Tr}f^2&+\tfrac12\mathrm{ind}_{\mathbb V}\mathrm{Tr}f^2\\ \text{gauge}&+h^\vee\mathrm{Tr}f^2&-h^\vee\mathrm{Tr}f^2\end{array}\qquad G_{k_{\rm CS}},\ \text{Dirichlet}:\ k_\partial=k_{\rm CS}-h^\vee}
+\end{equation}
+\step{5}{Comparison} \cite{DGP} (47), (51) (matter), (72), (75) (gauge); \cite{CDG} (11): $\mathrm{KM}[G_{k_{\rm CS}-h^\vee}]$; agreement.
+\step{6}{Interval} $\C\times[0,\ell]$, signs $\eta_\partial,\eta'_\partial$ at the two ends; image weights $(\eta_\partial\eta'_\partial)^{|j|}$, $j\in\Z$; boundary factor $\frac12(\eta_\partial+\eta'_\partial)$:
+\begin{equation*}
+\text{N--N}:\ +1\ \beta\gamma\ \ \text{\cite{CDG} §4.2},\qquad \text{D--D}:\ +1\ bc,\qquad \text{N--D}:\ 0 .
+\end{equation*}
+\end{calculation}
+\origin{Pfaffian factor $\Tzero$ of the boundary direction ($-\frac{\eta_\partial}2$ at $H=1$) times the one-loop polygon: current factor $\Jl$ and Kirchhoff factor $\Uhol$.}
+\replay{Wick signs on $\mathfrak{su}(2)$, $\mathfrak{su}(3)$: \Repo{subject/physics/boundary/bdry_gauge.py}; \Repo{subject/physics/boundary/bdry_replay.log}; record \Repo{subject/physics/boundary/BOUNDARY_THEORIES.md}.}
+\replay{normalization, interval and controls: \Repo{subject/physics/boundary/bdry_bubble.py}.}
+
+\begin{calculation}[$(0,3)$ boundary rows; \status{D}]\label{calc:bdry03rows}
+\step{1}{Image data} Lagrangian $\mathbb L$ spanned by the letters $\varphi$ of $\varphi\oplus\varphi^\vee$; edges $\varphi\to\varphi^\vee$, $\varphi^\vee|=0$, $\eta=-1$ \eqref{eq:phy-bdryphys}.
+\step{2}{Rows} Proposition~\ref{prop:bdry03}, Calculation~\ref{calc:bdry03}; $\mathfrak m_\pm$: isotropic subalgebras, $\mathfrak g=\mathfrak m_+\oplus\mathfrak m_-$; $Y_{\rm RW}$: target of the Rozansky--Witten model:
+\begin{equation*}
+\threesmall{\begin{array}{l|l|l}
+\text{theory, boundary condition}&\text{image data}&Q^\partial_n,\ n\le2\\\hline
+\text{CS},\ A|\in\mathfrak m_+&\varphi=A_{\mathfrak m_+},\ \varphi^\vee=A_{\mathfrak m_-}&0\\
+\text{RW},\ \mathbb L\subset Y_{\rm RW}\ \text{holomorphic Lagrangian, trivial fibration}&\varphi\in T\mathbb L,\ \varphi^\vee\in N\mathbb L&0\\
+3d\ \mathcal N=4\ \text{A/B twist, Neumann, Dirichlet, Lagrangian hypers}&\text{Definition~\ref{def:phy-bdryphys}}&0\\
+\text{CS chiral},\ A_{\bar z}|=0,\ \mathbb L=\Omega^{1,\bullet}(\partial X)\otimes\mathfrak g&\text{form type}&\text{of form type}\\
+\text{DW, finite }G&\mathfrak g=0&\text{propagator }0
+\end{array}}
+\end{equation*}
+\step{3}{Chiral level} $(1,1)$ presentation, Calculation~\ref{calc:phy-bdry}; \cite{DGP} §2.5.4: $k_{\rm bos}=k_{\rm CS}-h^\vee\sgn k_{\rm CS}$; \cite{EMSS}: $\mathrm{CS}_{k_{\rm bos}}\to\mathrm{WZW}_{k_{\rm bos}}$:
+\begin{equation*}
+k_\partial\overset{n=1}{=}k_{\rm CS}-h^\vee=k_{\rm bos}\ \ (k_{\rm CS}>h^\vee),\qquad k_{\rm CS}=k_{\rm bos}+h^\vee\ \ \text{in}\ \ q=e^{2\pi\mathrm i/(k_{\rm bos}+h^\vee)},\qquad n=2\ \text{at}\ (1,1):\ \text{open}.
+\end{equation*}
+\step{4}{Schemes} Yang--Mills regulator: $k_{\rm bos}\to k_{\rm bos}+h^\vee\sgn k_{\rm bos}$ at one loop, $\beta=0$ to three loops \cite{CSW}; higher covariant derivatives: shift $0$ \cite{GMR}.
+\end{calculation}
+\origin{image representation of Theorem~\ref{thm:bdry} with the Pfaffian factor $\Tzero$; \cite{EMSS}; $q$: \cite{Witten1989}; \cite{KRS}; DW: \cite{DW}.}
+
+\subsection{$(H,T)=(1,1)$: three-dimensional $\mathcal N=2$ theories}\label{sec:three-11}
+
+\begin{axiom}[Twist of 3d $\mathrm U(1)$ with one chiral field; imported \cite{CDG,GKW}]\label{ax:phy-3d}
+$(H,T)=(1,1)$, charge $+1$, level $0$, zero superpotential, zero-monopole sector; $\partial=\partial_z$; $\mathbf c,\boldsymbol\psi$ odd:
+\begin{equation}\label{eq:phy-3d}
+\begin{gathered}
+\mathcal I=\boldsymbol\psi\mathbf c\boldsymbol\phi,\qquad \langle\mathbf c,\mathbf B\rangle=\langle\mathbf B,\mathbf c\rangle=\langle\boldsymbol\phi,\boldsymbol\psi\rangle=\langle\boldsymbol\psi,\boldsymbol\phi\rangle=1,\qquad [Q_0,\partial]=0,\\
+Q_0\mathbf c=0,\qquad Q_0\mathbf B=-\boldsymbol\psi\boldsymbol\phi,\qquad Q_0\boldsymbol\phi=\mathbf c\boldsymbol\phi,\qquad Q_0\boldsymbol\psi=-\mathbf c\boldsymbol\psi,\\
+\mathsf P^{\rm GKW}=\pi^{-1/2}e^{-u^2/t-z\bar z/t}\,d(\bar z/t)\wedge d(u/\sqrt t),\\
+\text{vertex measure }\frac{dz}{2\pi\mathrm i},\qquad \text{loop parameter }\frac{\hbar}{2\pi\mathrm i},\qquad \text{bracket factor }\frac1{3!}.
+\end{gathered}
+\end{equation}
+\end{axiom}
+\origin{\cite{CDG} §3.3, eqs.~(81), (83), abelian case; propagator \cite{GKW} §3.4, eqs.~(3.13)--(3.14), App.~B; bracket \cite{GKW} eq.~(4.44).}
+
+\begin{axiom}[Twist of 3d $\mathcal N=2$ gauge theory with chiral matter; imported \cite{CDG,GKW}]\label{ax:three-gauge}
+$(H,T)=(1,1)$; $\mathfrak g$, $f_{BC}{}^A$; chirals in $\mathbb V$, $\rho_A$; invariant symmetric $\mathsf k_{AB}$; zero superpotential; $\mathsf P^{\rm GKW}$ and units of \eqref{eq:phy-3d}:
+\begin{equation}\label{eq:three-gauge}
+\begin{gathered}
+\mathcal I=\tfrac12\mathbf B_Af_{BC}{}^A\mathbf c^B\mathbf c^C+\boldsymbol\psi_i\mathbf c^A\rho_A{}^i{}_j\boldsymbol\phi^j+\tfrac12\mathsf k_{AB}\mathbf c^A\partial\mathbf c^B,\qquad \langle\mathbf c^A,\mathbf B_B\rangle=\delta_B{}^A,\quad \langle\boldsymbol\phi^i,\boldsymbol\psi_j\rangle=\delta_j{}^i,\\
+Q_0\mathbf c^A=\tfrac12f_{BC}{}^A\mathbf c^B\mathbf c^C,\qquad Q_0\boldsymbol\phi^i=\mathbf c^A\rho_A{}^i{}_j\boldsymbol\phi^j,\qquad Q_0\boldsymbol\psi_i=-\mathbf c^A\boldsymbol\psi_j\rho_A{}^j{}_i,\\
+Q_0\mathbf B_A=\mathsf k_{AB}\partial\mathbf c^B+f_{AB}{}^C\mathbf c^B\mathbf B_C-\boldsymbol\psi_i\rho_A{}^i{}_j\boldsymbol\phi^j,\qquad [Q_0,\partial]=0,\qquad Q_0^2=0;\\
+Q_0(\mathsf k):=Q_0\ \text{at the form }\mathsf k,\qquad \mathfrak g=\mathfrak u(1),\ \rho=1,\ \mathsf k=0:\ \eqref{eq:phy-3d}.
+\end{gathered}
+\end{equation}
+\end{axiom}
+\origin{\cite{CDG} §3.3; $Q_0^2=0$: Jacobi identity, representation identity, invariance of $\mathsf k$; jets $\partial^j$ of $\mathbf c^A,\mathbf B_A$ (odd, even), $\boldsymbol\phi^i,\boldsymbol\psi_i$ (even, odd).}
+
+\begin{calculation}[Physical assembly of a lifted operator; \status{C}]\label{calc:phy-assembly}
+Axiom~\ref{ax:phy-3d}; $\mathcal O=-\frac12\mathbf B^2\partial\mathbf c+\mathbf B\,\partial\boldsymbol\phi\,\boldsymbol\psi$; $\lambda_3=-\lambda_0-\lambda_1-\lambda_2$; two loops.
+\step{1}{Graph} Figure~\ref{fig:phy-3d}: $K_4$ minus edge $01,02,12$ (fan) or $03,13,23$ (tadpole); word $\mathcal I_0\mathcal I_1\mathcal I_2\mathcal O_3$.
+\step{2}{Rules} Pairs to the front in edge order, odd-letter signs, $\frac1{3!}$; $\partial\boldsymbol\phi$ at the head of spoke $e$: $+y_e$; $\lambda_v\mapsto\partial$ at $v$:
+\begin{gather*}
+\Omega^{\rm GKW}_\Gamma=-\frac{1}{4\pi}\,\Omega_\Gamma;\qquad \text{tadpole }03:\ \ \Omega^{\rm GKW}_\Gamma=\frac{\lambda_0\lambda_3}{8\pi U^{5/2}}\,\iota_E\bigwedge_edt_e,\qquad \Omega_\Gamma=-\frac{\lambda_0\lambda_3}{2U^{5/2}}\,\iota_E\bigwedge_edt_e,\\
+\Big(\frac{\hbar}{2\pi\mathrm i}\Big)^2\Big(-\frac{\mathcal K_\Gamma}{4\pi}\Big)=\frac{\hbar^2}{16\pi^2}\,\frac{\mathcal K_\Gamma}{\pi},\qquad \widehat Q_2:\ \text{Wick sum with }\frac{\mathcal K_\Gamma}{\pi},\qquad \hbar^2Q_2=\frac{\hbar^2}{16\pi^2}\,\widehat Q_2 .
+\end{gather*}
+\step{3}{Integral} $\Gamma=\Theta_{122}$: one-edge chain $t=1$; two-edge chains $R_i\sigma_{i,1}$, $R_i(1-\sigma_{i,1})$; measure $R_1R_2\,dR_1dR_2\,d\sigma_{1,1}d\sigma_{2,1}$:
+\begin{gather*}
+U=R_1+R_2+R_1R_2,\qquad \int_{\R^2_{>0}}\frac{R_1^{\mathsf a}R_2^{\mathsf b}\,dR_1dR_2}{U^q}=\frac{\Gamma(q-\mathsf a-1)\,\Gamma(q-\mathsf b-1)\,\Gamma(\mathsf a+\mathsf b+2-q)}{\Gamma(q)},\\
+\int_0^1\sigma_{i,1}^{\mathsf a}(1-\sigma_{i,1})^{\mathsf b}d\sigma_{i,1}=\frac{\mathsf a!\,\mathsf b!}{(\mathsf a+\mathsf b+1)!},\qquad |m|\ \text{insertions}:\ q=|m|+\tfrac52,\quad
+\text{bare}:\ \frac{\Gamma(\frac12)^2\Gamma(\frac32)}{\Gamma(\frac52)}=\frac{2\pi}3;
+\end{gather*}
+\begin{equation*}
+\threesmall{\begin{array}{c|cccccc}
+\text{removed edge}&01&02&03&12&13&23\\\hline
+\mathcal K_\Gamma/\pi&-\tfrac13\lambda_0\lambda_1&\tfrac13\lambda_0\lambda_2&-\tfrac13\lambda_0\lambda_3&\tfrac13\lambda_1\lambda_2&-\tfrac13\lambda_1\lambda_3&\tfrac13\lambda_2\lambda_3
+\end{array}}
+\end{equation*}
+\begin{equation*}
+\threesmall{\begin{array}{cc|l|c}
+\text{removed}&\text{spoke }e&\frac{30}{\pi}\int y_e\,\Omega_\Gamma&\text{Wick}\\\hline
+01&13&-\lambda_0\lambda_1(\lambda_0+6\lambda_1+2\lambda_2)&-\\
+01&03&-\lambda_0\lambda_1(6\lambda_0+\lambda_1+2\lambda_2)&+\\
+02&23&\lambda_0\lambda_2(\lambda_0+2\lambda_1+6\lambda_2)&+
+\end{array}}
+\qquad
+\threesmall{\begin{array}{cc|l|c}
+\text{removed}&\text{spoke }e&\frac{30}{\pi}\int y_e\,\Omega_\Gamma&\text{Wick}\\\hline
+02&03&\lambda_0\lambda_2(6\lambda_0+2\lambda_1+\lambda_2)&-\\
+12&13&\lambda_1\lambda_2(2\lambda_0+6\lambda_1+\lambda_2)&-\\
+12&23&\lambda_1\lambda_2(2\lambda_0+\lambda_1+6\lambda_2)&+
+\end{array}}
+\end{equation*}
+\step{4}{Value} Tadpoles: $12$ contractions of $\frac1{18}\partial^2\mathbf c$; fans: $6$ rows of $\frac1{36}\partial\mathbf c\,\partial^2\mathbf c$; $Q_0\mathcal O=\mathbf B\boldsymbol\psi\boldsymbol\phi\,\partial\mathbf c+\mathbf B\,\partial\mathbf c\,\boldsymbol\phi\boldsymbol\psi=0$:
+\begin{gather*}
+\widehat Q_2(\mathbf B^2)=\tfrac23\partial^2\mathbf c,\qquad \widehat Q_2(\mathbf B^2\partial\mathbf c)=-\tfrac23\partial\mathbf c\,\partial^2\mathbf c,\qquad \widehat Q_2(\mathbf B\,\partial\boldsymbol\phi\,\boldsymbol\psi)=\tfrac16\partial\mathbf c\,\partial^2\mathbf c,\\
+\widehat Q_2\mathcal O=\big(\tfrac13+\tfrac16\big)\partial\mathbf c\,\partial^2\mathbf c;\qquad Q_1=0\ \eqref{eq:selection};\\
+n\text{ loops}:\ 2n+1\ \text{edges, each consumes one }\mathbf B\text{ or }\boldsymbol\psi;\ \ \mathcal I^{n+1}\mathcal O\ \text{supplies }n+3\ \Rightarrow\ n\le2,
+\end{gather*}
+\begin{equation}\label{eq:phy-assembly}
+\rbox{\mathbf Q\Big(-\frac12\mathbf B^2\partial\mathbf c+\mathbf B\,\partial\boldsymbol\phi\,\boldsymbol\psi\Big)=\frac{\hbar^2}{16\pi^2}\cdot\frac12\,\partial\mathbf c\,\partial^2\mathbf c=\frac{\hbar^2}{32\pi^2}\,\partial\mathbf c\,\partial^2\mathbf c}
+\end{equation}
+Every monomial of a $Q_0$-boundary contains $\boldsymbol\phi$ or $\boldsymbol\psi$ \eqref{eq:phy-3d}: $[\partial\mathbf c\,\partial^2\mathbf c]\ne0$ in $Q_0$-cohomology.
+\end{calculation}
+\origin{current factor $\Jl$: source products $\lambda_u\lambda_v$ of the bare kernels; word factor $\Wm$: $\partial\boldsymbol\phi\mapsto+y_e$ in the fans; Pfaffian factor $\Tzero=\rho_2$: pole $q=\frac52$, $\Gamma(\frac12)^2=\pi$.}
+\replay{$30$ marked forms, $169$ identities $\{Q_0,\widehat Q_2\}=0$, $126$ polynomials: \Repo{explore/circuit-general/physical-assembly/verify.py}, \Repo{explore/circuit-general/physical-assembly/verify.log}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.75]
+\begin{scope}
+\node[vx,label={[lab]left:$\boldsymbol\psi\mathbf c\boldsymbol\phi$\ \ $0$}] (0) at (-1.7,0) {}; \node[vx,label={[lab]above:$1$\ \ $\boldsymbol\psi\mathbf c\boldsymbol\phi$}] (1) at (0,1) {};
+\node[vx,label={[lab]right:$2$\ \ $\boldsymbol\psi\mathbf c\boldsymbol\phi$}] (2) at (1.7,0) {}; \node[rt,label={[lab]below:$3$, $\mathcal O$}] (3) at (0,-1) {};
+\draw[oe] (0)--(1); \draw[oe] (1)--(2); \draw[oe] (2)--(3); \draw[oe] (0)--(3); \draw[oe] (1)--(3);
+\node[font=\small] at (0,-2.1) {fan: removed edge $02$};
+\end{scope}
+\begin{scope}[xshift=7.0cm]
+\node[vx,label={[lab]left:$\boldsymbol\psi\mathbf c\boldsymbol\phi$\ \ $0$}] (0) at (-1.7,0) {}; \node[vx,label={[lab]above:$1$\ \ $\boldsymbol\psi\mathbf c\boldsymbol\phi$}] (1) at (0,1) {};
+\node[vx,label={[lab]below:$2$\ \ $\boldsymbol\psi\mathbf c\boldsymbol\phi$}] (2) at (0,-1) {}; \node[rt,label={[lab]right:$3$, $\mathcal O$}] (3) at (1.7,0) {};
+\draw[oe] (0)--(1); \draw[oe] (0)--(2); \draw[oe] (1)--(2); \draw[oe] (1)--(3); \draw[oe] (2)--(3);
+\node[font=\small] at (0,-2.1) {tadpole: removed edge $03$};
+\end{scope}
+\node[font=\small,align=left,anchor=west] at (10.5,0) {$K_4$ minus one edge; edges in\\ lexicographic order, $u\to v$ for $u<v$;\\ fan: $\deg3=3$; tadpole: $\deg3=2$;\\ six labelled graphs};
+\end{tikzpicture}
+\caption{The two-loop graphs of $Q_2\mathcal O$ at $(H,T)=(1,1)$: interactions at $0,1,2$, the insertion $\mathcal O$ at the root $3$ (Calculation~\ref{calc:phy-assembly}).}
+\label{fig:phy-3d}
+\end{figure}
+
+\begin{theorem}[Ordered heat forms at every even order]\label{thm:three-signs}
+Axioms~\ref{ax:phy-3d}, \ref{ax:three-gauge}; $\kappa=0$; $n=2r$ loops, every finite holomorphic jet; $\widehat Q_{2r}$: ordered Wick sum with $\mathcal K_\Gamma/\pi^r$, weight $e^{S/\hbar}$ \cite{CDG}:
+\begin{equation}\label{eq:three-signs}
+\rbox{\Omega^{\rm GKW}_\Gamma=(-1)^r(4\pi)^{-r}\,\Omega_\Gamma,\qquad \hbar^{2r}Q_{2r}=\mathfrak n_{2r}\widehat Q_{2r},\qquad \mathfrak n_{2r}=\Big(\frac{\hbar^2}{16\pi^2}\Big)^r,\qquad Q_{2r+1}=0}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Edge forms} $E=2n+1$ edges, $n+1$ integrated vertices, $z_e=(Bz)_e$; $X\in\{\bar z,u\}$, $c_{\bar z}=1$, $c_u=\frac12$, $\jmath^X=t^{-1}BX$; rows times a tree-supported left inverse of $B$ above $C$:
+\begin{gather*}
+\mathsf P^{\rm GKW}_e=\pi^{-1/2}t_e^{-3/2}e^{-(u_e^2+|z_e|^2)/t_e}\Big(d\bar z_e-\frac{\bar z_e}{t_e}dt_e\Big)\wedge\Big(du_e-\frac{u_e}{2t_e}dt_e\Big),\\
+\Big[\bigwedge_e\big((B\,dX)_e-c_X\jmath^X_e\,dt_e\big)\Big]_{\bigwedge_v dX_v}=\epsilon_B\,(-c_X)^n\bigwedge_{j=1}^n\sum_eC_{je}\,\jmath^X_e\,dt_e,\qquad \epsilon_B\in\{\pm1\}\ \text{equal for both }X .
+\end{gather*}
+\step{2}{Sign} edge forms paired, real vertex forms past the first time block, vertex coordinates interleaved, real time block first; each $\frac{dz}{2\pi\mathrm i}$ crosses two forms per preceding vertex:
+\begin{equation*}
+\tbinom E2+(n+1)n+\tbinom{n+1}2+n^2\equiv\tbinom{n+1}2\equiv r\pmod 2 .
+\end{equation*}
+\step{3}{Gaussian} Real covariance $\frac12t^{-1}B\Lambda^{-1}B^{\mathsf T}t^{-1}=\frac12\big(t^{-1}-C^{\mathsf T}M^{-1}C\big)$ (test on the columns of $B$ and $tC^{\mathsf T}$); the diagonal term drops from the wedge; antiholomorphic covariance $0$:
+\begin{equation*}
+\text{real block}\mapsto\Pf(\mathcal A)\ \eqref{eq:forms},\qquad \text{holomorphic block}\mapsto\textstyle\prod_r\psi_r,\qquad \text{each jet}\mapsto y=t^{-1}B\Lambda^{-1}\lambda\ \eqref{eq:network}.
+\end{equation*}
+\step{4}{Constant} \eqref{eq:kirchhoff}, \eqref{eq:Omega}:
+\begin{equation*}
+2^{-n}\pi^{(n+1-E)/2}(\det\Lambda)^{-3/2}\prod_et_e^{-3/2}=(4\pi)^{-r}U^{-3/2},\qquad U^{-3/2}\Pf(\mathcal A)\wedge\textstyle\prod_r\psi_r=\Omega_\Gamma .
+\end{equation*}
+\step{5}{Multiplier} $\big(\frac{\hbar}{2\pi\mathrm i}\big)^{2r}(-1)^r(4\pi)^{-r}\mathcal K_\Gamma=\big(\frac{\hbar^2}{16\pi^2}\big)^r\frac{\mathcal K_\Gamma}{\pi^r}$; odd orders: \eqref{eq:selection}. \qedhere
+\end{proof}
+\origin{Pfaffian factor $\Tzero=\rho_n$ from the real covariance; Kirchhoff factor $\Uhol=U^{-1}$ from the holomorphic Gaussian; current factor $\Jl$ from the mean antiholomorphic current.}
+\replay{$n=2$ tadpole, five cofactors $-\frac{(-1)^et_e}{8U}(\prod_jt_j)^2\lambda_0(\lambda_0+\lambda_1+\lambda_2)$ as polynomial identities: \Repo{explore/taxonomy/higher-order-completion/epsilon2_sign.py}.}
+\replay{\cite{GKW} (109): row \texttt{gkw109} of Calculation~\ref{calc:phy-disagree}; second determination of $\mathfrak n_{2r}$: Theorem~\ref{thm:three-ward}.}
+
+\begin{definition}[Gradings, pages and series]\label{def:three-ss}
+Axiom~\ref{ax:three-gauge}, chirals of $R$-charge $\frac12$, $\mathbf c_j=\partial^j\mathbf c$; $\deg\hbar=1$; relative complex: positive ghost jets and constant gauge invariants \cite{CDG} §6.2.1; absolute: all jets:
+\begin{equation}\label{eq:three-ss}
+\begin{gathered}
+\begin{array}{c|cccc}&\partial^j\mathbf c&\partial^j\mathbf B&\partial^j\boldsymbol\phi&\partial^j\boldsymbol\psi\\\hline 4J&4j&4+4j&1+4j&3+4j\\ 4\mathrm R&4&0&2&2\end{array}\qquad N_{\rm d}=\#\mathbf B+\#\boldsymbol\psi,\qquad \mathrm{hs}(V)=\sum_{\mathrm R}x^{\mathrm R}\dim V^{\mathrm R},\\
+\mathscr E_2=H(Q_0),\quad \mathbf d_2[\mathcal O]=[\widehat Q_2\mathcal O],\quad \mathscr E_3=\ker\mathbf d_2/\operatorname{im}\mathbf d_2,\quad \mathbf d_{2m}:\mathscr E^{\mathrm R,N_{\rm d}}_{2m}\to\mathscr E^{\mathrm R+1,N_{\rm d}-2m}_{2m},\quad \mathscr E_\infty,\\
+\rank\mathbf d_2\big|_{\mathscr E_2^{\mathrm R,N_{\rm d}}}=\rank\begin{pmatrix}Q_0|_{N_{\rm d}}&0\\\widehat Q_2&Q_0|_{N_{\rm d}-2}\end{pmatrix}-\rank Q_0|_{N_{\rm d}}-\rank Q_0|_{N_{\rm d}-2},\qquad Q_0=Q_0(0).
+\end{gathered}
+\end{equation}
+$J$: spin; $\mathrm R$: $R$-degree; $N_{\rm d}$: dual-letter count; $\mathscr E_r$, $\mathbf d_{2m}$: pages and differentials of the $\hbar$-adic spectral sequence (Figure~\ref{fig:three-ss}); neutral: gauge and flavour charges $0$.
+\end{definition}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[xscale=1.25,yscale=0.62]
+\draw[->] (0,0)--(5.4,0) node[right,lab]{$\mathrm R$}; \draw[->] (0,0)--(0,6.6) node[above,lab]{$N_{\rm d}$};
+\foreach \x in {0,...,4}{\node[lab,below] at (\x+0.6,0) {$\x$};}
+\foreach \y in {0,...,6}{\node[lab,left] at (0,\y*0.9+0.45) {$\y$};}
+\foreach \x in {0,...,4}{\foreach \y in {0,...,6}{\fill[black!25] (\x+0.6,\y*0.9+0.45) circle (1.2pt);}}
+\draw[ar,MidnightBlue] (1.6,4*0.9+0.45)--(2.55,2*0.9+0.5) node[pos=0.45,lab,right]{$\mathbf d_2$};
+\draw[ar,MidnightBlue] (2.6,6*0.9+0.45)--(3.55,4*0.9+0.5) node[pos=0.45,lab,right]{$\mathbf d_2$};
+\draw[ar,BurntOrange!90!black,thick] (2.6,4*0.9+0.45)--(3.55,0*0.9+0.5) node[pos=0.55,lab,right]{$\mathbf d_4$};
+\node[lab,left] at (2.55,4*0.9+0.45) {$(2,4)$}; \node[lab,right] at (3.65,0.45) {$(3,0)$};
+\end{tikzpicture}
+\caption{Bidegrees $(\mathrm R,N_{\rm d})$ of Definition~\ref{def:three-ss}: $\mathbf d_{2m}$ raises $\mathrm R$ by $1$ and lowers $N_{\rm d}$ by $2m$; the arrow $(2,4)\to(3,0)$ of Theorem~\ref{thm:three-charge}.}
+\label{fig:three-ss}
+\end{figure}
+
+\begin{proposition}[Two-loop current moments]\label{prop:three-moment}
+$(H,T)=(1,1)$, $\Gamma=\Theta_{122}$ (fan or tadpole of Figure~\ref{fig:phy-3d}), sources $\lambda_0,\lambda_1,\lambda_2$, $\lambda_3=-\lambda_0-\lambda_1-\lambda_2$; $\mathcal K_{\Theta_{122}}$: Theorem~\ref{thm:thetaT1}; $u,v$: bivalent vertices; every $m$:
+\begin{equation}\label{eq:three-moment}
+\rbox{\mathcal K_\Gamma(\lambda;m)\in\pi\,\Q[\lambda_0,\lambda_1,\lambda_2],\qquad |\mathcal K_\Gamma(\lambda;0)|=\frac\pi3|\lambda_u\lambda_v|=|\mathcal K_{\Theta_{122}}(\lambda;0)|}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Currents} $U y_e=\sum_{\mathcal T\ni e}(\text{oriented tree flow through }e)\prod_{f\notin\mathcal T}t_f$, two omitted times per tree.
+\step{2}{Chart} Step~3 of Calculation~\ref{calc:phy-assembly}; $|m|$ currents: monomials $R_1^{1+i}R_2^{1+j}$, $0\le i,j\le|m|$, $i+j\ge|m|$, pole $q=|m|+\frac52$.
+\step{3}{Gamma values} Arguments $|m|-i+\frac12$, $|m|-j+\frac12$, $i+j-|m|+\frac32$ are positive half-integers; $\Gamma(k+\frac12)\Gamma(l+\frac12)\Gamma(p+\frac12)/\Gamma(q)\in\pi\Q$; bare: $\frac{2\pi}3$. \qedhere
+\end{proof}
+\origin{Pfaffian factor $\Tzero=\rho_2$: three half-integer Gamma values, $\Gamma(\frac12)^2=\pi$; current factor $\Jl$ and word factor $\Wm$: polynomial in $\lambda$; GKW units: $-\frac1{4\pi}\mathcal K_\Gamma$, e.g. tadpole $-\frac1{12}\lambda_0(\lambda_0+\lambda_1+\lambda_2)$.}
+\replay{$756$ labelled moments through degree four, series--parallel integration: \Repo{notes/3d-supercharge/checks/bitriangle.py}.}
+
+\begin{calculation}[Two-loop tadpole on two dual letters; \status{C}]\label{calc:three-color}
+Axiom~\ref{ax:three-gauge}, $\mathsf k=0$; tadpole $03$ of Figure~\ref{fig:phy-3d}, root letters $\mathbf B_A\mathbf B_B$; Rules of Calculation~\ref{calc:phy-assembly}, Step~2.
+\step{1}{Graph} Matter cycle $0\to1\to2\to0$ in both orientations; spokes $13$, $23$ consume $\mathbf B_A,\mathbf B_B$; the ghost at $0$ survives.
+\step{2}{Colour} Generator chains $\mathrm{tr}_{\mathbb V}(\rho_A\rho_B\rho_C)$, $\mathrm{tr}_{\mathbb V}(\rho_B\rho_A\rho_C)$; kernel and Wick weight: the abelian tadpole, $\frac13$ per orientation.
+\step{3}{Value}
+\begin{equation}\label{eq:three-color}
+\rbox{\widehat Q^{\rm tad}_2(\mathbf B_A\mathbf B_B)=\tfrac13\,\mathrm{tr}_{\mathbb V}\big(\rho_A\rho_B\rho_C+\rho_B\rho_A\rho_C\big)\,\partial^2\mathbf c^C=\tfrac23\,d^{\mathbb V}_{ABC}\,\partial^2\mathbf c^C,\qquad d^{\mathbb V}_{ABC}=\mathrm{tr}_{\mathbb V}\rho_{(A}\rho_B\rho_{C)}}
+\end{equation}
+$\mathfrak u(1)$, charge $1$: $d^{\mathbb V}=1$, $\widehat Q_2(\mathbf B^2)=\frac23\partial^2\mathbf c$ (Calculation~\ref{calc:phy-assembly}, Step~4).
+\end{calculation}
+\origin{colour factor of the tadpole matter loop, $d^{\mathbb V}_{ABC}$; Pfaffian factor $\Tzero=\rho_2$ and current factor $\Jl=\lambda_0\lambda_3$.}
+\replay{$\mathfrak{gl}_2$ Wick rules on all spin-five representatives: \Repo{explore/taxonomy/higher-order-completion/verify_cohomology.py}.}
+
+\subsubsection{Spin five: $\mathrm{GL}(2)$ with one fundamental chiral}\label{sec:three-spin5}
+
+\begin{proposition}[The two-loop differential at spin five; \status{C}]\label{prop:three-spin5}
+$\mathfrak g=\mathfrak{gl}_2$, $\mathbb V=\mathbf 2$, $\mathsf k=0$, $J=5$; absolute neutral Cartan subcomplex, $\{Q_0,\iota_h\}=\mathscr L_h$ ($h$ Cartan); $\widehat Q_2$ preserves Cartan weights and lowers $N_{\rm d}$ by $2$:
+\begin{equation}\label{eq:three-spin5}
+\begin{gathered}
+\threesmall{\begin{array}{c|rrrrrrrrrr}
+\mathrm R&0&1&2&3&4&5&6&7&8&9\\\hline
+\text{cochains}&70&716&2872&6272&8364&7042&3672&1100&158&6\\
+\rank Q_0&70&641&2216&4045&4313&2714&947&152&6&0\\
+\dim H(Q_0)&0&5&15&11&6&15&11&1&0&0\\
+\rank\mathbf d_2\ (\text{out})&0&3&4&1&3&4&1&0&0&0\\
+\dim\mathscr E_3&0&2&8&6&2&8&6&0&0&0
+\end{array}}\\[2pt]
+\rbox{\rank\mathbf d_2=16,\qquad \dim\mathscr E_3=64-2\cdot16=32}
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Cochains} Jets at $4J=20$; generating function $\prod(1-w)^{-1}\prod(1+w)$ over even and odd letters; $30\,272$ monomials.
+\step{2}{$Q_0$} Row reduction of \eqref{eq:three-gauge} over $\Q$: $Q_0^2=0$ on all columns; $64$ classical representatives.
+\step{3}{$\mathbf d_2$} Wick rules of Calculation~\ref{calc:phy-assembly} on every representative, modulo boundaries: outgoing ranks $3,4,1,3,4,1$ in $\mathrm R=1,\dots,6$.
+\step{4}{Descent} $[Q_0,\widehat Q_2]$: differential operator of order $\le3$, zero on constants and generators, zero on every pair and triple with $\ge2$ letters $\mathbf B$ or $\boldsymbol\psi$; $\mathbf d_2^2=0$ on the $64$ representatives:
+\begin{equation*}
+\dim\mathscr E_3^{\mathrm R}=\dim H^{\mathrm R}(Q_0)-\rank\mathbf d_2^{\mathrm R-1}-\rank\mathbf d_2^{\mathrm R}.\qedhere
+\end{equation*}
+\end{proof}
+\origin{Pfaffian factor $\Tzero=\rho_2$ and current factor $\Jl$ through $\widehat Q_2$; colour factor $d^{\mathbf 2}_{ABC}$ of the tadpole \eqref{eq:three-color}.}
+\replay{$30\,272$ columns, $64$ representatives: \Repo{explore/taxonomy/higher-order-completion/gl2_jw20.json}.}
+\replay{descent on $178$ pairs, $2\,248$ triples: \Repo{explore/taxonomy/higher-order-completion/verify_cohomology.py}.}
+
+\begin{calculation}[A lift on the diagonal fields; \status{C}]\label{calc:three-lift}
+Proposition~\ref{prop:three-spin5}; $\mathbf B^i{}_j$: dual field on the matrix unit $E_{ji}$; invariant odd cocycles of spin $2$ and $3$:
+\begin{equation*}
+\mathcal O_{(2)}=-\mathrm{tr}(\mathbf B\partial\mathbf c)+\boldsymbol\psi\,\partial\boldsymbol\phi,\qquad
+\mathcal O_{(3)}=-\tfrac12\mathrm{tr}(\mathbf B^2\partial\mathbf c)+\boldsymbol\psi\mathbf B\partial\boldsymbol\phi+\tfrac12\boldsymbol\psi\big(\partial\mathbf B-\partial\mathrm{tr}(\mathbf B)\mathbf 1\big)\boldsymbol\phi .
+\end{equation*}
+\step{1}{Images} $\widehat Q_2\mathcal O_{(2)}=0$, $\widehat Q_2\mathcal O_{(3)}=\frac12\partial\mathrm{tr}\mathbf c\,\partial^2\mathrm{tr}\mathbf c$; for $\mathcal O_{(2)}\mathcal O_{(3)}$ the fan contracts across both factors.
+\step{2}{Value} $124$ monomials of the full image differ from the display by an explicit $Q_0$-boundary:
+\begin{equation}\label{eq:three-arrow}
+\rbox{\mathbf d_2[\mathcal O_{(2)}\mathcal O_{(3)}]=-\tfrac12\big[\mathcal O_{(2)}\,\partial\mathrm{tr}\mathbf c\,\partial^2\mathrm{tr}\mathbf c\big]}
+\end{equation}
+\step{3}{Detection} Zero matter and off-diagonal jets: classical boundaries vanish and \eqref{eq:three-arrow} restricts to
+\begin{equation*}
+\tfrac12(\mathbf B^1{}_1-\mathbf B^2{}_2)(\partial\mathbf c^1{}_1)(\partial\mathbf c^2{}_2)\,\partial^2\mathrm{tr}\mathbf c\ne0\ \ (\mathbf B^1{}_1=-\mathbf B^2{}_2);\qquad \times\mathrm{tr}\mathbf c,\ \times(\mathrm{tr}\mathbf c^3)(\mathrm{tr}\mathbf c):\ \text{rank one at }\mathrm R=3,6 .
+\end{equation*}
+\end{calculation}
+\origin{Pfaffian factor $\Tzero=\rho_2$ and word factor $\Wm$ ($\partial\boldsymbol\phi\mapsto y_e$) of the fan across two factors; colour: traceless diagonal $\mathbf B$ to the trace ghost.}
+\replay{\Repo{notes/3d-supercharge/checks/spin_five_witness.py}.}
+
+\begin{calculation}[Relative complex at spin five; \status{C}]\label{calc:three-relative}
+Undifferentiated ghosts removed, constant $\mathrm{GL}(2)$ invariants; $488$ invariant cochains:
+\begin{equation}\label{eq:three-relative}
+\threesmall{\begin{array}{c|rrrrrr}
+\mathrm R&\text{neutral, no }\mathbf c_0&\text{invariant}&\rank Q_0&\dim H&\rank\mathbf d_2&\dim\mathscr E_3\\\hline
+0&70&18&18&0&0&0\\ 1&472&115&92&5&3&2\\ 2&866&196&94&10&1&6\\ 3&584&125&30&1&0&0\\ 4&138&32&2&0&0&0\\ 5&6&2&0&0&0&0
+\end{array}}\qquad
+\begin{gathered}\C^5\xrightarrow{\ \rank3\ }\C^{10}\xrightarrow{\ \rank1\ }\C,\\[2pt] \mathrm{hs}\,\mathscr E_3^{\rm abs}=(2x+6x^2)(1+x)(1+x^3)\end{gathered}
+\end{equation}
+The absolute classes are the relative ones times $1$, $\mathrm{tr}\mathbf c$, $\mathrm{tr}(\mathbf c^3)$ and their product; this reproduces the last row of \eqref{eq:three-spin5}.
+\end{calculation}
+\origin{as Proposition~\ref{prop:three-spin5}, restricted to invariants.}
+\replay{\Repo{notes/3d-supercharge/verification/relative_complex.json}.}
+
+\begin{proposition}[Collapse at spin five; \status{P+C}]\label{prop:three-collapse}
+$\mathfrak{gl}_2+\mathbf 2$, $\mathsf k=0$, $J=5$; perturbative cohomology $H(\mathbf Q)$ over $\C((\hbar))$ and over $\C[[\hbar]]$:
+\begin{equation}\label{eq:three-collapse}
+\rbox{\begin{gathered}\mathscr E_3=\mathscr E_\infty,\qquad \dim_{\C((\hbar))}H(\mathbf Q)=8\ (\text{relative}),\ 32\ (\text{absolute}),\\ H^{\rm rel}_{\C[[\hbar]]}=\C[[\hbar]]^8\oplus\big(\C[[\hbar]]/(\hbar^2)\big)^3_{\mathrm R=2}\oplus\big(\C[[\hbar]]/(\hbar^2)\big)_{\mathrm R=3}\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Counting} Each vertex of $\mathcal I$ ($\mathsf k=0$) carries one $\mathbf B$ or $\boldsymbol\psi$, each edge consumes one; $V$ vertices, $n$ loops: $V+n-1$ edges:
+\begin{equation*}
+O_n=0\ (n\ge2),\qquad O_1=0\ \eqref{eq:selection},\qquad O_0=0:\ \text{Jacobi \cite{GKW} §§4.1, 4.5, eq.~(4.44)}.
+\end{equation*}
+\step{2}{Count lowering} $\mathcal O$ at the root: $Q_n$ lowers $N_{\rm d}$ by $n$; bivalent vertex of zero source: equal currents on its edges, redistribution of resistance annihilated by $\Omega_\Gamma$: positive ghost jets preserved.
+\step{3}{Lift} $N_{\rm d}\le3$ on $\mathscr E_3$; survivor $x$: $\widehat Q_2x=Q_0w$, $\widehat Q_2w=0$, orders $\ge4$ vanish on $x,w$:
+\begin{equation*}
+\mathbf Q(x-\mathfrak n_2w)=0;\qquad \mathbf d_{2m}=0\ (m\ge2),\qquad Q_{\rm odd}=0 .
+\end{equation*}
+\step{4}{Torsion} Over $\C[[\hbar]]$: split off the unit pivots of $Q_0$, divide by $\hbar^2$, split the unit pivots of $\mathbf d_2$; each removed pair leaves $\C[[\hbar]]/(\hbar^2)$ in the target degree of \eqref{eq:three-relative}. \qedhere
+\end{proof}
+\origin{count of dual letters consumed by the edges; Pfaffian factor $\Tzero$: $Q_{\rm odd}=0$; bivalent source divisibility of $\Omega_\Gamma$.}
+\replay{all $32$ corrections: \Repo{notes/3d-supercharge/verification/closed_lifts.json}.}
+
+\begin{calculation}[Chern--Simons forms at spin five; \status{P+C}]\label{calc:three-level}
+$\mathfrak{gl}_2+\mathbf 2$, $J=5$; invariant forms $\mathsf k(a,b)=s_1\mathrm{tr}(ab)+s_2\mathrm{tr}\,a\,\mathrm{tr}\,b$; $\delta_{\mathsf k}=Q_0(\mathsf k)-Q_0(0)$, $\delta_{\mathsf k}\mathbf B_A=\mathsf k_{AB}\partial\mathbf c^B$:
+\step{1}{Transfer} To the $64$ classical representatives: $\iota_{\mathsf k}=(1+\mathrm h\,\delta_{\mathsf k})^{-1}\iota$, $\mathrm T_{\mathsf k}=\mathrm p\,\delta_{\mathsf k}\,\iota_{\mathsf k}$ (Appendix~\ref{sec:app-three-level}); Smith forms over $\Q[s_2/s_1]$.
+\step{2}{Value}
+\begin{equation}\label{eq:three-level}
+\rbox{\mathrm{hs}\,H_{\rm rel}(Q_0(\mathsf k))=\begin{cases}5x+10x^2+x^3,&(s_1,s_2)=(0,0),\\ 2x+6x^2=\mathrm{hs}\,\mathscr E_3^{\rm rel}(\mathsf k=0),&(s_1,s_2)\ne(0,0)\end{cases}}
+\end{equation}
+\step{3}{Degenerate form} $s_1=0$: outgoing ranks $(70,644,2220,4046,4316,2718,948,152,6,0)$ in $\mathrm R=0,\dots,9$.
+\end{calculation}
+\origin{Chern--Simons vertex $\frac12\mathsf k_{AB}\mathbf c^A\partial\mathbf c^B$ of \eqref{eq:three-gauge}: Koszul pairs $(\mathbf B_A,\partial\mathbf c^A)$.}
+\replay{Smith forms and minor identities: \Repo{notes/3d-supercharge/verification/level_comparison.json}.}
+
+\subsubsection{Zero-level page and induced Chern--Simons forms}\label{sec:three-induced}
+
+\begin{proposition}[Rescaling]\label{prop:three-rescale}
+$\mathfrak u(1)$, charges $q_i$, level $\mathsf k$; $s\in\C^\times$, $\mathbf c'=s\mathbf c$, $\mathbf B'=s^{-1}\mathbf B$, $\langle\mathbf c',\mathbf B'\rangle=\langle\mathbf c,\mathbf B\rangle$:
+\begin{equation}\label{eq:three-rescale}
+\rbox{Q_0\mathbf B'=\frac{\mathsf k}{s^2}\partial\mathbf c'-\sum_i\frac{q_i}s\boldsymbol\psi_i\boldsymbol\phi_i,\qquad (Q_0,\widehat Q_2,\dots)_{(q,\mathsf k)}\cong(Q_0,\widehat Q_2,\dots)_{(q/s,\,\mathsf k/s^2)}}
+\end{equation}
+\begin{gather*}
+q=2\ \cong\ q=1\ \ (\mathsf k=0);\qquad \mathrm{hs}\,H(Q_0(\mathsf k))\ \text{constant on }\mathsf k\ne0;\\ \mathsf k+\tfrac12\textstyle\sum_iq_i^2\in\Z\ \text{\cite{AHISS} (2.12), \cite{IS13} (2.1)}:\ \text{changes under }(q,\mathsf k)\mapsto(q/s,\mathsf k/s^2).
+\end{gather*}
+\end{proposition}
+\begin{proof}
+$\widehat Q_{2r}$ is built from $\mathcal I$ and $\langle\,,\rangle$ (Theorem~\ref{thm:three-signs}); $\mathcal I=\sum_iq_i\boldsymbol\psi_i\mathbf c\boldsymbol\phi_i+\frac{\mathsf k}2\mathbf c\partial\mathbf c=\sum_i\frac{q_i}s\boldsymbol\psi_i\mathbf c'\boldsymbol\phi_i+\frac{\mathsf k}{2s^2}\mathbf c'\partial\mathbf c'$. \qedhere
+\end{proof}
+\origin{word map $\mathcal W_\Gamma$ and bracket of \eqref{eq:Q}: the parity-anomaly quantization lies outside every graph term.}
+
+\begin{proposition}[Zero level against nonzero level; \status{C}]\label{prop:three-induced-data}
+Absolute neutral complex, flavour charges $f$, $R$-charges $\frac12$; $\mathscr E_3$ at $\mathsf k=0$; $H(Q_0(\mathsf k))$, $\mathsf k\ne0$; n.r.: no room (below); $p$: prime:
+\begin{equation}\label{eq:three-induced-data}
+\threetiny{\begin{array}{llcccl}
+\text{theory}&J&\frac12\sum q^2\in\Z&d^{\mathbb V}\ne0&\mathbf d_2\ne0&\mathrm{hs}\,\mathscr E_3\ \text{vs}\ \mathrm{hs}\,H(Q_0(\mathsf k))\\\hline
+\mathrm U(1),\ q=1&\le8&\text{no}&\text{yes}&\text{yes}&=,\ \text{n.r.}\\
+\mathrm U(1),\ q=2&\le6&\text{yes}&\text{yes}&\text{yes}&=,\ \text{n.r.}\\
+\mathrm{GL}(2)+\mathbf2&\le6&\text{no}&\text{yes}&\text{yes}&=,\ \mathsf k\ \text{nondegenerate, n.r. (mod }p)\\
+\mathrm{GL}(2)+2\cdot\mathbf2&\le5&\text{yes}&\text{yes}&\text{yes}&=\ (\text{mod two }p)\\
+\mathrm U(1),\ (1,2),(1,-2),(1,3)&\le6&\text{no, no, yes}&\text{yes}&J=6&\ne\text{ by }x^2+2x^3+x^4=\text{room of }\mathbf d_4\\
+\mathrm U(1),\ (1,1)&\le8&\text{yes}&\text{yes}&\text{no}&\ne\ \text{at }J=6,7,8\\
+\mathrm U(1),\ (1,-1)&\le6&\text{yes}&\text{no}&\text{no}&\ne\ \text{at }J=\frac72,\frac92\\
+\mathrm{GL}(2)+\mathbf2+\bar{\mathbf2}&\le4&\text{yes}&\text{no}&\text{no}&\ne\ \text{at }J=3,4\ (\text{mod two }p)\\
+\mathrm U(1),\ (1,1,1)&\le6&\text{no}&\text{yes}&\text{no}&H(Q_0(0))=H(Q_0(\mathsf k))
+\end{array}}
+\end{equation}
+n.r.: $\mathscr E_3^{\mathrm R,N_{\rm d}}$, $\mathscr E_3^{\mathrm R+1,N_{\rm d}-2m}$ ($m\ge2$) never both nonzero, so $\mathscr E_3=\mathscr E_\infty$; witnesses:
+\begin{equation}\label{eq:three-witness}
+\rbox{\threesmall{\begin{array}{l|l|l}
+\text{sector}&\mathrm{hs}\,\mathscr E_\infty&\mathrm{hs}\,H(Q_0(\mathsf k))\\\hline
+\mathrm U(1)\,(1,-1),\ J=\frac72,\ f=(-1,-1)&3x+5x^2+2x^3&2x+3x^2+x^3\\
+\mathrm U(1)\,(1,1),\ J=6,\ f=(1,-1)&x+14x^2+16x^3+3x^4&x+13x^2+14x^3+2x^4\\
+\mathrm{GL}(2)+\mathbf2+\bar{\mathbf2},\ J=3,\ f=(2,2)&5x^2+11x^3+7x^4+6x^5+11x^6+7x^7+x^8&2x^2+4x^3+2x^4+2x^5+4x^6+2x^7
+\end{array}}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Quotient} Dg ideal $(\partial^j\mathbf B_P,\,Q_0(\mathsf k)\partial^j\mathbf B_P)$, $\mathsf k_{PC}$ invertible, Koszul acyclic: quotient quasi-isomorphic; agreement with the full complex where both were run:
+\begin{equation*}
+\partial^{j+1}\mathbf c^C=(\mathsf k_{PC})^{-1}\partial^j(\boldsymbol\psi\rho_P\boldsymbol\phi)+(\text{terms in the ideal}) .
+\end{equation*}
+\step{2}{Ranks} \eqref{eq:three-ss} at each $(\mathrm R,N_{\rm d})$, exact over $\Q$ or modulo the stated primes; $d^{\mathbb V}$: \eqref{eq:three-color}. \qedhere
+\end{proof}
+\origin{tadpole colour factor $d^{\mathbb V}_{ABC}$ and fan of $\widehat Q_2$ at zero level; Koszul pairs of the Chern--Simons vertex at $\mathsf k\ne0$.}
+\replay{data and replay: \Repo{explore/physics/3d-induced-level/REPORT.md}.}
+
+\begin{calculation}[Spin six, nonzero bare level and the room of $\mathbf d_4$; \status{C}]\label{calc:three-spin6}
+\step{1}{$\mathrm{GL}(2)+\mathbf2$, $J=6$} $100\,424$ monomials; $\mathsf k(a,b)=s_1\mathrm{tr}\,ab+s_2\mathrm{tr}\,a\,\mathrm{tr}\,b$:
+\begin{equation}\label{eq:three-spin6}
+\begin{gathered}
+\mathrm{hs}\,H(Q_0)=6x+22x^2+21x^3+11x^4+22x^5+21x^6+5x^7,\qquad \rank\mathbf d_2^{\rm out}=(4,9,5,4,9,5),\\
+\mathrm{hs}\,\mathscr E_3=2x+9x^2+7x^3+2x^4+9x^5+7x^6=(1+x)(1+x^3)(2x+7x^2),\qquad N_{\rm d}\le3\ \text{on }\mathscr E_3,\\
+\frac{\mathrm{hs}\,H(Q_0(\mathsf k))}{(1+x)(1+x^3)}=\begin{cases}2x+7x^2,& s_1(s_1+2s_2)\ne0\ \ [(s_1,s_2)=(1,0),(1,1),(1,2)],\\ 2x+8x^2+x^3,& s_1=0\ \text{or}\ s_1+2s_2=0\ \ (\text{mod two primes}).\end{cases}
+\end{gathered}
+\end{equation}
+\step{2}{Nonzero bare level} $\widehat Q_2$ has no Chern--Simons vertex; $\{Q_0(\mathsf k),\widehat Q_2\}=0$ on every monomial; $\mathbf d_2=0$ on $H(Q_0(\mathsf k))$, $\mathsf k\ne0$, in the sectors
+\begin{equation*}
+\mathrm U(1):\ q=1,\ (1,1),\ (1,-1),\ (1,2),\ J\le6;\qquad \mathrm{GL}(2)+\mathbf2,\ J\le4,\ \mathsf k=\tfrac12\mathrm{tr}\,ab;
+\end{equation*}
+\begin{equation}\label{eq:three-halflevel}
+\rbox{\mathrm{hs}\,\mathscr E_3\big(\mathrm U(1)_{1/2}+\boldsymbol\phi\big)=\mathrm{hs}\,H\big(Q_0(\tfrac12)\big)=\mathrm{hs}\,\mathscr E_\infty\big(\mathrm U(1)_0+\boldsymbol\phi\big),\qquad J\le6}
+\end{equation}
+\step{3}{Parity anomaly} $\mathrm U(2)_{\mathsf k}+\mathbf2$: $\mathsf k\in\Z+\frac12$ \cite{AHISS} (2.12)--(2.13); $\mathsf k=\pm\frac12$: $\mathscr E_2=H(Q_0(\mathsf k))$, $\mathbf d_2=0$ in the tested range, dimensions of \eqref{eq:three-halflevel}.
+\step{4}{Room} $\mathrm U(1)\,(1,2)$, $J=6$, $f=0$; $\mathrm{GL}(2)+\mathbf2$: $N_{\rm d}\le3$ on $\mathscr E_3$ at $J\le6$; $\mathrm U(1)_q$: $N_{\rm d}\le1$ ($J\le6$), $\le3$ ($J=7,8$), no pair with $\Delta\mathrm R=1$, $\Delta N_{\rm d}\ge4$:
+\begin{equation}\label{eq:three-d4room}
+\mathbf d_4:\ \mathscr E_3^{2,4}\to\mathscr E_3^{3,0},\quad \mathscr E_3^{3,4}\to\mathscr E_3^{4,0},\qquad \dim=(1\to3),\ (1\to1),\qquad \rank\mathbf d_4\le1,\ 1 .
+\end{equation}
+\end{calculation}
+\origin{Chern--Simons vertex of \eqref{eq:three-gauge} on the classical side; fan and tadpole of $\widehat Q_2$ on the quantum side.}
+\replay{\Repo{explore/physics/3d-induced-level/REPORT.md}; level comparison: \Repo{notes/3d-supercharge/verification/level_comparison.json}.}
+
+\begin{proposition}[Induced level; \status{P+C}]\label{prop:three-induced}
+$\mathsf k_{\rm eff}(a,b)=\frac12\sum_f\mathrm{tr}_{\mathbb V_f}(ab)$: the one-loop level for equal-sign real masses \cite{AHISS} (2.11), \cite{IS13} (2.6):
+\begin{equation}\label{eq:three-induced}
+\rbox{\mathrm{hs}\,\mathscr E_\infty(\mathsf k=0)\ne\mathrm{hs}\,H\big(Q_0(\mathsf k_{\rm eff})\big)\quad\text{for }\mathrm U(1)\ (1,1),\ \mathrm U(1)\ (1,-1),\ \mathrm{GL}(2)+\mathbf2+\bar{\mathbf2}}
+\end{equation}
+\begin{equation*}
+\mathsf k_{\rm eff}\ \text{class}:\ \begin{cases}\text{nondegenerate on }\mathfrak{sl}_2\oplus\mathfrak u(1)\ (\text{e.g. }\frac12\mathrm{tr}_{\mathbf 2}ab),&\mathrm U(1)_q,\ \mathrm{GL}(2)+\mathbf2,\ \mathrm{GL}(2)+2\cdot\mathbf2,\\ 0,&\mathrm U(1)\,(1,\pm1),\ \mathrm{GL}(2)+\mathbf2+\bar{\mathbf2},\\ \ne0\ \text{at }J=6,\ f=0,&\mathrm U(1)\,(1,2),(1,-2),(1,3).\end{cases}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+\eqref{eq:three-witness}; no room for $\mathbf d_{2m}$, $m\ge2$, in these sectors; $\mathsf k_{\rm eff}=1$ for $(1,\pm1)$, $\mathsf k_{\rm eff}=\mathrm{tr}\,ab$ for $\mathbf2+\bar{\mathbf2}$; $\mathscr E_\infty=H(Q_0(0))$ there. Class column: Propositions~\ref{prop:three-rescale}, \eqref{eq:three-spin6}. \qedhere
+\end{proof}
+\origin{tadpole colour factor $d^{\mathbb V}$: $d^{\mathbb V}\ne0$ in every tested case with $\mathsf k_{\rm eff}\ne0$; $(1,1)$: $d^{\mathbb V}\ne0$ with $\mathbf d_2=0$.}
+\replay{Coulomb jump $\sum_iq_i|q_i|$ \cite{IS13} (2.7) and $\sum_iq_i^3$ (both $=2$ on $(1,1)$) fail on $(1,1)$: \Repo{explore/physics/3d-induced-level/REPORT.md}.}
+
+\begin{proposition}[Non-formality of the perturbative bulk complex; \status{P+C}]\label{prop:three-nonformal}
+$\mathrm{Ops}$: local operators of Axiom~\ref{ax:three-gauge}; $\mathbf Q=Q_0+\hbar^2Q_2+\dots$ over $\C((\hbar))$:
+\begin{equation}\label{eq:three-nonformal}
+\rbox{\begin{gathered}\dim_{\C((\hbar))}H(\mathrm{Ops},\mathbf Q)<\dim H(\mathrm{Ops},Q_0)\ \ \Longrightarrow\ \ (\mathrm{Ops},\mathbf Q)\not\simeq\big(H(Q_0)((\hbar)),0\big);\\ \mathrm U(1)_0+\boldsymbol\phi,\ J=3:\ 2x+2x^2<3x+4x^2+x^3\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+A quasi-isomorphism to $(H(Q_0)((\hbar)),0)$ preserves dimensions; $\mathbf d_2\ne0$ at $J=3$ (Proposition~\ref{prop:three-induced-data}, $q=1$). \qedhere
+\end{proof}
+\origin{fan and tadpole of $\widehat Q_2$; the chiral formality question of \cite{CDG} §1.4.1 has the answer \eqref{eq:three-nonformal} perturbatively.}
+
+\subsubsection{Four loops}\label{sec:three-four}
+
+\begin{calculation}[3d four-loop tadpole: nilpotency and direct integration; \status{C}]\label{calc:phy-tadpole}
+$(H,T)=(1,1)$, $z=0$, $\kappa=0$; Figure~\ref{fig:three-four}; $\widehat Q^{\rm tad}_1$: tadpole Wick sum with kernel $\lambda_0^4$:
+\begin{equation}\label{eq:phy-tadpole}
+\begin{gathered}
+\widehat Q_4=\mathsf c_{\rm fan}\widehat Q^{\rm fan(4)}+\mathsf c_{\rm tad}\widehat Q^{\rm tad}_1,\qquad \mathcal K_{\rm fan(4)}=\frac{\pi^2}{180}(\lambda_0\lambda_4)^2,\\
+\widehat Q_2^{\,2}+\{Q_0,\widehat Q_4\}=0\ \ \big(\mathrm{GL}(2)+\text{fund},\ 40\text{ monomials},\ 270\text{ equations}\big)\\ \Longrightarrow\ (\mathsf c_{\rm fan},\mathsf c_{\rm tad})=\big(1,\tfrac1{630}\big),\\
+\rbox{\mathcal K_{\rm tad(5,0)}(\lambda;0)=\pi^2\,\frac{\mathsf c_{\rm tad}}{\mathsf c_{\rm fan}}\,\lambda^4=\frac{\pi^2}{630}\,\lambda^4}\\
+\text{direct}:\ \lambda=1:\ \frac{\pi^2}{630},\quad \lambda=2:\ \frac{8\pi^2}{315}=\frac{2^4\pi^2}{630}.
+\end{gathered}
+\end{equation}
+\step{1}{Tadpole density} Sixteen nonzero wedge partitions, exact division by $4t_8U^3$, a $55$-term numerator over $U^{9/2}$; root currents $y_{i5}$ in the order $(1,5),(2,5),(3,5),(4,5)$, $\lambda_0=1$:
+\begin{equation*}
+\int\Omega\,(y_{i5})_i=\frac{\pi^2}{18900}(8,7,7,8),\qquad
+\Big(\int\Omega\,y_{i5}y_{j5}\Big)_{i,j}=\frac{\pi^2}{2910600}\begin{pmatrix}470&246&243&273\\246&370&219&243\\243&219&370&246\\273&243&246&470\end{pmatrix},
+\end{equation*}
+first row sum $\frac{1232\pi^2}{2910600}=\frac{8\pi^2}{18900}$; general source: factors $\lambda_0^5$, $\lambda_0^6$.
+\step{2}{Components} One ordered five-letter input: $\frac4{15}-\frac4{15}\mathsf c_{\rm fan}=0$, $\frac4{315}-8\mathsf c_{\rm tad}=0$; the unique solution fixes the sign of $\mathfrak n_4=\mathfrak n_2^2$ \eqref{eq:three-signs}.
+\end{calculation}
+\origin{Pfaffian factor $\Tzero=\rho_4$: $\pi^{n/2}=\pi^2$; current factor $\Jl$: $\lambda^4$; the rational $\frac1{630}$ is fixed by \eqref{eq:nilp} at order $\hbar^4$.}
+\replay{\Repo{explore/physics/3dN2-supercharge/test_q4_t4.py}, \Repo{explore/physics/3dN2-supercharge/test_q4_t4.log}; direct: \Repo{explore/circuit-general/atlas/e3_open_kernels.py} (\texttt{tadpole50}).}
+\replay{$55$ moments, $6\,089$ periods, $270$ equations: \Repo{explore/taxonomy/higher-order-completion/tadpole_all_edges.json}, \Repo{notes/3d-supercharge/checks/four_loop_rows.py}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\begin{scope}
+\foreach \k/\x/\y in {0/-2.2/0,1/-1.3/1.0,2/0/1.35,3/1.3/1.0,4/2.2/0}{\coordinate (p\k) at (\x,\y); \node[vx] at (p\k){};}
+\node[lab,left] at (p0) {$0$}; \node[lab,above] at (p1) {$1$}; \node[lab,above] at (p2) {$2$}; \node[lab,above] at (p3) {$3$}; \node[lab,right] at (p4) {$4$};
+\coordinate (o) at (0,-1.0); \draw[oe] (p0)--(p1); \draw[oe] (p1)--(p2); \draw[oe] (p2)--(p3); \draw[oe] (p3)--(p4);
+\foreach \k in {0,...,4}{\draw[oe] (p\k)--(o);}
+\node[rt,label={[lab]below:$v_*$, $\mathcal O$}] at (o) {};
+\node[lab] at (-1.55,-0.35) {$15$}; \node[lab] at (-0.85,0.15) {$10$}; \node[lab] at (0.18,0.2) {$6$}; \node[lab] at (0.85,0.15) {$3$}; \node[lab] at (1.55,-0.35) {$1$};
+\node[font=\small] at (0,-2.0) {$\mathrm{Fan}_4$: sources $\lambda_0$, $\lambda_4$; spoke weights $w_i$};
+\end{scope}
+\begin{scope}[xshift=6.8cm]
+\foreach \k/\ang in {0/90,1/162,2/234,3/306,4/18}{\coordinate (p\k) at (\ang:1.35); \node[vx] at (p\k){}; \node[lab] at (\ang:1.65){$\k$};}
+\coordinate (o) at (0,0); \draw[oe] (p0)--(p1); \draw[oe] (p1)--(p2); \draw[oe] (p2)--(p3); \draw[oe] (p3)--(p4); \draw[oe] (p4)--(p0);
+\foreach \k in {1,...,4}{\draw[oe] (p\k)--(o);}
+\node[rt,label={[lab]above right:$5$}] at (o) {};
+\node[font=\small] at (0,-2.0) {five-cycle tadpole $(5,0)$: $\lambda_0$, $-\lambda_0$ at $5$};
+\end{scope}
+\end{tikzpicture}
+\caption{Four-loop graphs on an undifferentiated input: $\mathrm{Fan}_4$ with the right-source weights $w_{4-i}/35$ of \eqref{eq:three-marked-fan}, and the five-cycle tadpole of Calculation~\ref{calc:phy-tadpole}.}
+\label{fig:three-four}
+\end{figure}
+
+\subsubsection{Higher differentials at two abelian flavours}\label{sec:three-charge}
+
+\begin{definition}[Two abelian flavours]\label{def:three-two}
+$\mathfrak u(1)$, chirals $(\boldsymbol\phi_i,\boldsymbol\psi_i)$, $i=1,2$, charges $q_1,q_2\ne0$, $R$-charge $\frac12$; $\mathsf k=0$, zero superpotential, flavour charges $0$; relative complex: no $\mathbf c_0$:
+\begin{equation}\label{eq:three-two}
+\begin{gathered}
+\mathfrak r=\frac{q_2}{q_1},\quad \mathbf m_i=\boldsymbol\phi_i\boldsymbol\psi_i,\quad \mathbf u_i=\partial\boldsymbol\phi_i\,\boldsymbol\psi_i,\\ \mathcal X_a=\mathbf B^{a-2}\mathbf u_1\mathbf u_2+\frac{\mathbf B^{a-1}(\mathbf u_2-\mathbf u_1)\mathbf c_1}{a-1}\ (a\ge3),\quad \mathcal X=\mathcal X_4,\quad \boldsymbol\Upsilon=\mathbf c_1\mathbf c_2\mathbf c_3 .
+\end{gathered}
+\end{equation}
+$Q_0\mathbf B=-\sum_iq_i\mathbf m_i$, $Q_0\mathbf u_i=q_i\mathbf c_1\mathbf m_i$, $Q_0\mathcal X_a=0$; $\mathrm{hs}_{\mathsf k}:=\mathrm{hs}\,H(Q_0(\mathsf k))$, $\mathsf k\ne0$.
+\end{definition}
+
+\begin{theorem}[The fourth differential at spin six; \status{P+C}]\label{thm:three-charge}
+Definition~\ref{def:three-two}, $J=6$; relative $\mathscr E_3^{2,4}=\C[\mathcal X]$, $\mathscr E_3^{3,0}=\C[\boldsymbol\Upsilon]$; unit $\mathfrak n_4=\mathfrak n_2^2$:
+\begin{equation}\label{eq:three-charge-map}
+\rbox{\mathbf d_4[\mathcal X]=-\frac{(q_2^4-q_1^4)(q_2^3+q_1^3)}{6q_1q_2}\,[\boldsymbol\Upsilon];\qquad \text{absolute ranks in }\eqref{eq:three-d4room}=\begin{cases}(1,1)&q_1^2\ne q_2^2\ \text{real},\\(0,0)&q_1^2=q_2^2\end{cases}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Graphs} $\mathcal I^5\mathcal O$; internal edges pair matter letters, $4$ or $5$ of them; five: a cycle missing one spoke \eqref{eq:admissible}, four root $\mathbf B$, two positive ghost jets of order sum $\le2$: none; four: $\mathrm{Fan}_4$.
+\step{2}{Marked spoke} Interior spokes consume $\mathbf B$, end spokes a matter pair of one flavour; one ghost remains at the root; Lemma~\ref{lem:three-fan}, $k=4$: a derivative at the head of spoke $i$ multiplies $\mathcal K_{\rm fan(4)}$ by
+\begin{equation}\label{eq:three-marked-fan}
+\frac{w_i\lambda_0+w_{4-i}\lambda_4}{35},\qquad (w_0,w_1,w_2,w_3,w_4)=(15,10,6,3,1).
+\end{equation}
+\step{3}{Direct term} Input $\mathbf B^3\mathbf u_i\mathbf c_1$: $13$, $16$ odd inversions in path order ($\boldsymbol\psi\mathbf c\boldsymbol\phi$ per vertex); marked $\mathbf B$: cancels by reflection; spectator $\mathbf c_2$: $\mathbf c_2^2=0$; marked $\boldsymbol\phi_i$: $\frac{2\cdot3!}2\cdot\frac{15-1}{35\cdot180}q_i^5$; marked $\boldsymbol\psi_i$: opposite sign:
+\begin{equation*}
+\widehat Q_4\mathcal X=\frac{q_2^5-q_1^5}{225}\,\boldsymbol\Upsilon .
+\end{equation*}
+\step{4}{Lift} Charges $(1,\mathfrak r)$; $Q_0,\widehat Q_2,\widehat Q_4$ homogeneous of degrees $1,3,5$; blocks by source bidegree $(\mathrm R,N_{\rm d})$, written $Q|_{(\mathrm R,N_{\rm d})}$:
+\begin{equation*}
+\threesmall{\begin{array}{c|ccc}(\mathrm R,N_{\rm d})&Q_0&\widehat Q_2&\widehat Q_4\\\hline(1,6)&\checkmark&\checkmark&\\(1,4)&\checkmark&\checkmark&\\(2,4)&\checkmark&\checkmark&\checkmark\\(2,2)&\checkmark&\checkmark&\end{array}}
+\qquad
+\begin{aligned}
+&\dim\big|_{N_{\rm d}=4,\ \mathrm R=0,\dots,4}=(2,16,30,18,3);\\
+&\text{minors of sizes }(2,14,15,3):\ \det=(2,-1728\mathfrak r^5,15552\mathfrak r^{10},4\mathfrak r^3);\\
+&\mathcal X\ \text{adjoined to }Q_0|_{(1,4)}:\ \text{size }15,\ \det=864\mathfrak r^4;\\
+&Q_0|_{(1,6)}=(5\mathfrak r,-5),\quad \widehat Q_2|_{(1,6)}(1,\mathfrak r)^{\mathsf T}\in\operatorname{im}Q_0|_{(1,4)} .
+\end{aligned}
+\end{equation*}
+Correction $\mathcal X'$ in grade $(2,2)$, functional $\mathrm F$ on grade $(3,2)$; $52\times52$ pivot block of determinant $-1492992\,\mathfrak r^{30}(\mathfrak r-1)(\mathfrak r+1)^2$; $180\mathfrak r^2\mathcal X'$, $60\mathfrak r\mathrm F$ polynomial:
+\begin{equation*}
+\begin{gathered}
+Q_0|_{(2,2)}\mathcal X'=-\widehat Q_2|_{(2,4)}\mathcal X,\qquad \mathrm F\,Q_0|_{(2,2)}=\widehat Q_2|_{(2,2)},\\ Q_0|_{(2,2)}\widehat Q_2|_{(1,4)}+\widehat Q_2|_{(2,4)}Q_0|_{(1,4)}=0,\qquad \widehat Q_2|_{(2,2)}\widehat Q_2|_{(1,4)}+\widehat Q_4|_{(2,4)}Q_0|_{(1,4)}=0,\\
+\widehat Q_2\mathcal X'=-\frac{\mathfrak r-1}{450\,\mathfrak r}\big(75\mathfrak r^6+77\mathfrak r^5+77\mathfrak r^4+152\mathfrak r^3+77\mathfrak r^2+77\mathfrak r+75\big)\,\boldsymbol\Upsilon .
+\end{gathered}
+\end{equation*}
+\step{5}{Sum} $\mathbf Q(\mathcal X+\mathfrak n_2\mathcal X')\equiv\mathfrak n_2^2(\widehat Q_4\mathcal X+\widehat Q_2\mathcal X')\pmod{\mathfrak n_2^3}$; second identity: the value is independent of $\mathcal X'$ and $\boldsymbol\Upsilon$ has no incoming $\mathbf d_2$; relative $N_{\rm d}=0$ is pure ghost:
+\begin{equation*}
+\frac{\mathfrak r^5-1}{225}-\frac{(\mathfrak r-1)(75\mathfrak r^6+\dots+75)}{450\,\mathfrak r}=-\frac{(\mathfrak r^4-1)(\mathfrak r^3+1)}{6\mathfrak r}\ \ \xrightarrow{\ \times q_1^5\ }\ \ \eqref{eq:three-charge-map}.
+\end{equation*}
+\step{6}{Absolute} $\mathbf c_0$ uncontracted, its classical action cancels on neutral words; absolute page $=$ relative page $\oplus$ its $\mathbf c_0$ multiple; opposite sign on $\mathbf c_0\mathcal X$. \qedhere
+\end{proof}
+\origin{word factor $\Wm$ on the marked spoke of $\mathrm{Fan}_4$ (weights $w_i/35$) with the Pfaffian factor $\Tzero=\rho_4$, plus the two-loop lift $\widehat Q_2\mathcal X'$.}
+\replay{spoke calculation \Repo{notes/reviews/2026-12-13-d4fan.md}; $30$ fourth-order columns, Laurent identities \Repo{explore/physics/3d-induced-level/fourth.json}.}
+\replay{$45$ lift terms: \Repo{notes/reviews/2026-12-13-d4lift.py}; independent reconstruction: \Repo{explore/physics/3d-induced-level/level_six.py}.}
+
+\begin{corollary}[Spin six against nonzero level; \status{P+C}]\label{cor:three-charge-level}
+Definition~\ref{def:three-two}, $J=6$, relative, $\mathfrak r\in\C^\times$ by algebraic specialization:
+\begin{equation}\label{eq:three-charge-level}
+\rbox{\begin{gathered}\mathrm{hs}\,\mathscr E_\infty-\mathrm{hs}_{\mathsf k}=x^2(1+x)\operatorname{ord}_{\mathfrak r}\big((\mathfrak r-1)^2(\mathfrak r+1)(\mathfrak r^2+1)^2(\mathfrak r^2-\mathfrak r+1)\big);\\ q_i\in\Z\setminus\{0\}:\ \mathrm{hs}\,\mathscr E_\infty=\mathrm{hs}_{\mathsf k}\iff|q_1|\ne|q_2|\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\step{1}{Table} Coefficients of $x,x^2,x^3$; each unit of rank removes $x^2+x^3$:
+\begin{equation*}
+\threesmall{\begin{array}{c|c|cc|c|c}
+\mathfrak r&\mathrm{hs}\,H(Q_0(0))&\rank\mathbf d_2&\rank\mathbf d_4&\mathrm{hs}\,\mathscr E_\infty&\mathrm{hs}_{\mathsf k}\\\hline
+\text{generic}&(3,20,3)&1&1&(3,18,1)&(3,18,1)\\
+1&(3,21,4)&0&0&(3,21,4)&(3,19,2)\\
+-1&(3,21,4)&0&0&(3,21,4)&(3,20,3)\\
+\mathfrak r^2+1=0&(3,20,3)&0&0&(3,20,3)&(3,18,1)\\
+\mathfrak r^2-\mathfrak r+1=0&(3,20,3)&1&0&(3,19,2)&(3,18,1)
+\end{array}}
+\end{equation*}
+\step{2}{Ranks} Blocks of \eqref{eq:three-ss}, diagonalized over $\Q[\mathfrak r]$ by invertible polynomial operations; rank loss at an irreducible factor $=$ number of diagonal entries it divides:
+\begin{equation*}
+\rank\mathbf d_2\big|_{(2,3)}=1\iff\mathfrak r^4\ne1;\qquad N_{\rm d}\ge4:\ \text{source }(2,4),\ \text{Theorem~\ref{thm:three-charge}}.
+\end{equation*}
+\step{3}{Level} $\mathbf c_{j+1}\mapsto Q_0(\mathsf k)\partial^j\mathbf B=\mathsf k\mathbf c_{j+1}-\partial^j\sum_iq_i\boldsymbol\psi_i\boldsymbol\phi_i$; filtration by new variables and $\mathbf B$ jets: contractible pairs $\otimes$ matter quotient; quotient differential: factor $\frac1{\mathsf k}$, quadratic in the charges. \qedhere
+\end{proof}
+\origin{fan word factor $\Wm$ and two-loop lift (Theorem~\ref{thm:three-charge}); Chern--Simons vertex on the classical side.}
+\replay{$536$ relative columns, all charge ratios: \Repo{explore/physics/3d-induced-level/level_six.py}; rank losses: \Repo{explore/physics/3d-induced-level/level_six.json}.}
+
+\begin{theorem}[Ward determination of the even-order multipliers; \status{P+C}]\label{thm:three-ward}
+Axiom~\ref{ax:phy-3d}; $\mathfrak n_{2r}$ depending on the order alone; $n=2r\ge4$; $[\cdot]$: coefficient of $\mathbf c_1\mathbf c_r\mathbf c_{r+1}$ on $\mathbf B^{n-1}\partial^2\boldsymbol\phi\,\boldsymbol\psi$:
+\begin{equation}\label{eq:three-ward}
+\rbox{\begin{gathered}\big[\widehat Q_nQ_0+Q_0\widehat Q_n\big]=-\frac{6\cdot2^{n}}{n!\,(n+1)^2(n+2)},\qquad \big[\widehat Q_2\widehat Q_{n-2}+\widehat Q_{n-2}\widehat Q_2\big]=+\frac{6\cdot2^{n}}{n!\,(n+1)^2(n+2)},\\ \mathfrak n_n=\mathfrak n_2\mathfrak n_{n-2}=\mathfrak n_2^{\,r}\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Appendix~\ref{sec:app-three-ward}; all other compositions $\widehat Q_k\widehat Q_l$, $k+l=n$, give $0$ on this coefficient; \eqref{eq:nilp} at order $\hbar^n$. \qedhere
+\end{proof}
+\origin{fan dividers (Lemma~\ref{lem:three-fan}): word factor $\Wm$ on the end spokes; the result agrees with the direct multiplier \eqref{eq:three-signs}.}
+\replay{oriented determinant and Ward coefficient: \Repo{explore/physics/3d-induced-level/fan_sign.md}; Jacobi integrals: \Repo{notes/reviews/2026-12-13-fan-sign.md}.}
+
+\begin{proposition}[Differentiated representatives at spins seven and eight; \status{P+C}]\label{prop:three-derivatives}
+Definition~\ref{def:three-two}, real charges, relative; $J=7,8$, $j=J-6$:
+\begin{equation}\label{eq:three-derivatives}
+\rbox{\mathrm{hs}\,\mathscr E_\infty=\mathrm{hs}_{\mathsf k}\iff q_1^2\ne q_2^2;\qquad q_1^2\ne q_2^2:\ \text{arrows after }\mathbf d_2\ \text{are}\ \mathbf d_4[\partial^j\mathcal X]\ \eqref{eq:three-allspin}\ \text{and its }\mathbf c_0\ \text{multiple}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Commutation} Root edges oriented inwards; derivatives on contracted root letters: sum of incoming root currents $=$ total momentum of the interaction vertices; $\partial^j(\mathcal X+\mathfrak n_2\mathcal X')$ lifts:
+\begin{equation*}
+[\widehat Q_n,\partial]=0,\qquad \partial\boldsymbol\Upsilon=\mathbf c_1\mathbf c_2\mathbf c_4,\qquad \partial^2\boldsymbol\Upsilon=\mathbf c_1\mathbf c_2\mathbf c_5+\mathbf c_1\mathbf c_3\mathbf c_4,\qquad \partial^j(\boldsymbol\Upsilon\mathbf c_0)=(\partial^j\boldsymbol\Upsilon)\mathbf c_0 .
+\end{equation*}
+\step{2}{Survival} $1160$ ($J=7$), $2412$ ($J=8$) relative monomials; every $\mathfrak r\ne0$, exceptional factors retested over residue fields:
+\begin{equation*}
+\rank\big(Q_0|_{(1,4)},\partial^j\mathcal X\big)=\rank Q_0|_{(1,4)}+1,\quad \rank\big(Q_0|_{(2,2)},\widehat Q_2\partial^j\mathcal X\big)=\rank Q_0|_{(2,2)},\quad \mathbf d_2\not\to(2,4),(3,0).
+\end{equation*}
+\step{3}{Table} $(m,l)$: $3x+mx^2+lx^3$; $s$: classes of $\mathscr E_3$ at $\mathrm R=2$, $N_{\rm d}\ge4$; later arrows remove at most $(s-1)(x^2+x^3)$:
+\begin{equation*}
+\threesmall{\begin{array}{c|c|cc|c}
+J&\mathfrak r&\mathrm{hs}\,\mathscr E_3&\mathrm{hs}_{\mathsf k}&s\\\hline
+7&\mathfrak r^2\ne1&(25,6)&(24,5)&1\\
+7&1&(30,11)&(26,7)&3\\
+7&-1&(31,12)&(28,9)&3
+\end{array}}\qquad
+\threesmall{\begin{array}{c|c|cc|c}
+J&\mathfrak r&\mathrm{hs}\,\mathscr E_3&\mathrm{hs}_{\mathsf k}&s\\\hline
+8&\mathfrak r^2\ne1&(28,21)&(27,20)&1\\
+8&1&(36,29)&(30,23)&5\\
+8&-1&(39,32)&(33,26)&6
+\end{array}}
+\end{equation*}
+$\mathfrak r^2=1$: $[\partial^j\mathcal X]$ has zero fourth image and $N_{\rm d}=4$; the discrepancy exceeds $(s-1)(x^2+x^3)$ in each row. \qedhere
+\end{proof}
+\origin{current conservation at the root (current factor $\Jl$): graph operators commute with $\partial$; fan word factor $\Wm$ of Theorem~\ref{thm:three-charge}.}
+\replay{differentiated lifts \Repo{explore/physics/3d-induced-level/derivatives.py}; exceptional charges \Repo{explore/physics/3d-induced-level/level_eight.py}.}
+
+\begin{theorem}[Exceptional ratios at spins seven and eight; \status{P+C}]\label{thm:three-exceptions}
+Definition~\ref{def:three-two}, $\mathfrak r\in\C^\times$ by algebraic specialization, $J=7,8$; at every root of $(\mathfrak r^4-1)(\mathfrak r^2-\mathfrak r+1)$: $\mathbf d_4=\mathbf d_6=0$, $\mathscr E_\infty=\mathscr E_3$:
+\begin{equation}\label{eq:three-exceptions}
+\rbox{\begin{gathered}
+\mathrm{hs}\,\mathscr E_\infty-\mathrm{hs}_{\mathsf k}=x^2(1+x)\operatorname{ord}_{\mathfrak r}F_J,\\ F_7=(\mathfrak r-1)^4(\mathfrak r+1)^3(\mathfrak r^2+1)^3(\mathfrak r^2-\mathfrak r+1),\qquad F_8=(\mathfrak r-1)^6(\mathfrak r+1)^6(\mathfrak r^2+1)^3(\mathfrak r^2-\mathfrak r+1);\\
+\widehat Q_6\big(\mathbf B^5\partial\boldsymbol\phi_i\boldsymbol\psi_i\mathbf c_1\big)=-\widehat Q_6\big(\mathbf B^5\boldsymbol\phi_i\partial\boldsymbol\psi_i\mathbf c_1\big)=\frac{q_i^7}{1470}\,\mathbf c_1\mathbf c_3\mathbf c_4,\qquad \mathfrak n_6=\mathfrak n_2^3
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Table} $(b,c)$: $3x+bx^2+cx^3$; columns $\mathscr E_3$, $\mathrm{hs}_{\mathsf k}$ by the specialization of Proposition~\ref{prop:three-derivatives}:
+\begin{equation*}
+\threesmall{\begin{array}{c|c|ccc|c}
+J&\mathfrak r&\mathscr E_3&\mathscr E_\infty&\mathrm{hs}_{\mathsf k}&\operatorname{ord}_{\mathfrak r}F_J\\\hline
+7&\text{generic}&(25,6)&(24,5)&(24,5)&0\\
+7&1&(30,11)&(30,11)&(26,7)&4\\
+7&-1&(31,12)&(31,12)&(28,9)&3\\
+7&\mathfrak r^2+1=0&(27,8)&(27,8)&(24,5)&3\\
+7&\mathfrak r^2-\mathfrak r+1=0&(25,6)&(25,6)&(24,5)&1\\\hline
+8&\text{generic}&(28,21)&(27,20)&(27,20)&0\\
+8&1&(36,29)&(36,29)&(30,23)&6\\
+8&-1&(39,32)&(39,32)&(33,26)&6\\
+8&\mathfrak r^2+1=0&(30,23)&(30,23)&(27,20)&3\\
+8&\mathfrak r^2-\mathfrak r+1=0&(28,21)&(28,21)&(27,20)&1
+\end{array}}
+\end{equation*}
+\step{2}{Sources} Away from $\mathfrak r^4=1$: the source $[\partial^{J-6}\mathcal X]$, fourth image $0$ iff $\mathfrak r^2-\mathfrak r+1=0$ \eqref{eq:three-charge-map}; all higher arrows $\mathrm R=2\to3$, $(N^{\rm in}_{\rm d},N^{\rm out}_{\rm d})\in\{(4,0),(5,1),(6,2)\}$ (order four), $(6,0)$ (order six).
+\step{3}{Marked graphs} Lemma~\ref{lem:three-fan}; five-cycle: moments of Calculation~\ref{calc:phy-tadpole} through degree two, Wick sign $+$; order six: $\mathrm{Fan}_6$ only, outer fractions $\frac1{84},\frac{28}{84}$:
+\begin{gather*}
+\widehat Q_6(\mathbf B^5\partial\boldsymbol\phi_i\boldsymbol\psi_i\mathbf c_1)=\frac{5!\,(28-1)\,q_i^7}{84\cdot56700}\,\mathbf c_1\mathbf c_3\mathbf c_4;\\ \mathbf B^5\partial^2\boldsymbol\phi_i\boldsymbol\psi_i:\ \widehat Q_6Q_0\mapsto-\frac{q_i^8}{735},\ Q_0\widehat Q_6\mapsto0,\ \widehat Q_2\widehat Q_4+\widehat Q_4\widehat Q_2\mapsto\frac{q_i^8}{735}.
+\end{gather*}
+\step{4}{Filtered ranks} $\mathrm{Fil}_A$: counts $\le A$ at fixed parity; $\mathrm{rk}(A,B')$: rank $\mathrm R=2\to3$ of $Q_0+\widehat Q_2+\widehat Q_4+\widehat Q_6$ on $\mathrm{Fil}_A/\mathrm{Fil}_{B'-2}$; rank of the differential from $A$ to $B'<A$:
+\begin{gather*}
+\mathrm{rk}(A,B')-\mathrm{rk}(A,B'+2)-\mathrm{rk}(A-2,B')+\mathrm{rk}(A-2,B'+2)=0\ \ \text{(every exceptional row)};\\ J=8,\ \mathfrak r=-1:\ 290-256-239+205=0 .
+\end{gather*}
+Exact elimination over $\Q$ or the quadratic field of the factor; constant ghost uncontracted: relative $\Rightarrow$ absolute. \qedhere
+\end{proof}
+\origin{fan dividers of $\mathrm{Fan}_6$ (word factor $\Wm$, Pfaffian factor $\Tzero=\rho_6$) and the five-cycle moments; nilpotency \eqref{eq:nilp} at order $\hbar^6$.}
+\replay{$120$ interval ranks: \Repo{explore/physics/3d-induced-level/special_fourth.py}; independent ranks: \Repo{notes/reviews/2026-12-13-special-fourth.py}.}
+
+\begin{theorem}[Three ghosts at arbitrary spin]\label{thm:three-allspin}
+$\mathfrak u(1)$, relative, $\mathsf k=0$, zero superpotential, $R$-charges $\frac12$, flavour charges $0$, at least two charged chirals; every $J$:
+\begin{equation}\label{eq:three-allspin}
+\rbox{\begin{gathered}\widehat Q_2\big|_{Z^{2,2}(Q_0)}=0\ \text{as a cochain};\\ \text{Definition~\ref{def:three-two}}:\ \ \mathbf d_4[\partial^j\mathcal X]=-\frac{(q_2^4-q_1^4)(q_2^3+q_1^3)}{6q_1q_2}\,[\partial^j\boldsymbol\Upsilon],\ \ [\partial^j\boldsymbol\Upsilon]\ne0\ \text{on }\mathscr E_3\ \ (j\ge0)\end{gathered}}
+\end{equation}
+$Z^{2,2}(Q_0)$: $Q_0$-cycles of bidegree $(\mathrm R,N_{\rm d})=(2,2)$; $q_1^2\ne q_2^2$ real: $\rank\mathbf d_4\ge1$ (relative), $\ge2$ (absolute) at every $J\ge6$.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:three-ghost} (Appendix~\ref{sec:app-three-ghost}): cycle and fan with one inserted polynomial, symmetrized density $\frac32$, endpoint terms of zero alternation; Calculation~\ref{calc:three-allspin}. \qedhere
+\end{proof}
+\origin{fan and two-loop cycle: current factor $\Jl$ with the two current laws of Proposition~\ref{prop:three-ghost}; one charged species: $\mathcal O\mathbf c_3$ of \eqref{eq:phy-assembly} has nonzero three-ghost image.}
+\replay{symbol identities \Repo{explore/physics/3d-induced-level/pure_ghost.py}; path averages \Repo{notes/reviews/2026-12-13-pure-ghost.md}.}
+
+\begin{theorem}[Abelian cycle with arbitrary edge currents]\label{thm:three-cycle}
+$\mathsf k=0$, zero superpotential, abelian charges $q_f$; $n=2r\ge2$; jets $m_1,\dots,m_n\ge0$ on $\mathbf B$, $|m|=\sum_im_i$; $(s)_j=s(s+1)\cdots(s+j-1)$:
+\begin{equation}\label{eq:three-labelled-cycle}
+\rbox{\begin{gathered}
+\widehat Q_n\Big(\prod_{i=1}^n\partial^{m_i}\mathbf B\Big)=\frac{n!\,\mathsf T_n\sum_fq_f^{n+1}}{(n+\frac12)_{|m|}}\Big(\sum_{k=0}^{|m|}\beta_k\frac{(\frac{n+1}2)_k}{(n)_k}\Big)\,\mathbf c_{n+|m|},\\
+\mathsf T_n=\frac{2^{n-1}n}{(n-1)(2n)!}\binom nr,\qquad \beta_k=\sum_{j_1+\dots+j_n=k,\ 0\le j_i\le m_i}\ \prod_{i=1}^n\binom{m_i}{j_i}(\tfrac12)_{m_i-j_i}\,j_i!
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:three-cycle} (Appendix~\ref{sec:app-three-cycle}): Newton kernel on $d^{n+3}x/|x|$, quadratic transport identity, two Dirichlet vectors with one Beta mixing weight. \qedhere
+\end{proof}
+\origin{current factor $\Jl$ and word factor $\Wm$ on the spokes of the cycle; $\mathsf T_n\pi^r$: Pfaffian factor $\Tzero=\rho_n$ of the bare cycle; $n=2$: $\widehat Q_2(\mathbf B^2)=\frac23\partial^2\mathbf c$.}
+\replay{example: charges $(1,2)$, jets $(0,1,2,3)$: $\widehat Q_4(\mathbf B\,\partial\mathbf B\,\partial^2\mathbf B\,\partial^3\mathbf B)=\frac{145}{529074}\mathbf c_{10}$; density through six loops \Repo{explore/physics/3d-induced-level/tadpole.py}.}
+\replay{transport \Repo{explore/physics/3d-induced-level/coulomb.py}; integer simplex \Repo{notes/reviews/2026-12-13-mixing.py}; labelled sum ($n=48,120$) \Repo{explore/physics/3d-induced-level/mixing.py}.}
+
+\begin{theorem}[Neutral comparison through spin eleven; \status{P+C}]\label{thm:three-low}
+Definition~\ref{def:three-two}, real $q_1^2\ne q_2^2$; relative series in the spin variable $\mathsf m$ and in $x$; absolute: adjoin the odd generator $\mathbf c_0$:
+\begin{equation}\label{eq:three-low}
+\rbox{\begin{gathered}
+\mathrm R\le2:\ \ \mathrm{hs}\,\mathscr E_\infty=\mathrm{hs}_{\mathsf k};\\ \sum_J\mathsf m^J\dim:\ \ \mathrm R=0:\ 1,\quad \mathrm R=1:\ \frac{2\mathsf m+\mathsf m^2}{1-\mathsf m},\quad \mathrm R=2:\ \frac{\mathsf m^3(3+4\mathsf m+5\mathsf m^2-\mathsf m^3-2\mathsf m^4)}{(1-\mathsf m)^2(1+\mathsf m)};\\
+J=9:\ 3x+33x^2+46x^3,\qquad J=10:\ 3x+36x^2+82x^3+x^4\qquad(\mathrm{hs}\,\mathscr E_\infty=\mathrm{hs}_{\mathsf k});\\
+J=11:\ \mathrm{hs}\,\mathscr E_\infty=3x+42x^2+127x^3+2x^4,\qquad \mathrm{hs}_{\mathsf k}=3x+42x^2+128x^3+3x^4;\\
+\text{no }\mathsf k\ \text{with }\mathrm{hs}\,H(Q_0(\mathsf k))=\mathrm{hs}\,\mathscr E_\infty(\mathsf k=0)\ \text{at every }J
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Through $\mathrm R=2$} Theorem~\ref{thm:three-neutral}: two scalar poles detect every relative $\mathrm R=2$ class with $N_{\rm d}\ge4$; survivor $[\partial^{J-6}\mathcal X]$; its fourth image \eqref{eq:three-allspin}.
+\step{2}{$J=9,10$} Theorem~\ref{thm:three-neutral-ten}: three classical degree-four lines at $J=10$ with counts $0,1,4$: one survives, one is hit at two loops, one at four loops.
+\step{3}{$J=11$} Theorem~\ref{thm:three-neutral-eleven}: $\mathbf d_4$ from count $5$ hits a count-one class; its lift to the full spin.
+\step{4}{Levels} $\mathsf k=0$: $\mathrm{hs}\,H(Q_0(0))\ne\mathrm{hs}\,\mathscr E_\infty$ at $J=6$ (Theorem~\ref{thm:three-charge}); $\mathsf k\ne0$: $J=11$. \qedhere
+\end{proof}
+\origin{fan and cycle word factors $\Wm$ (Theorems~\ref{thm:three-charge}, \ref{thm:three-cycle}); localization at the scalar constants $\boldsymbol\phi_{i,0}$ on the classical side.}
+\replay{two classical filtrations on $16\,026$ monomials through $J=10$ at $(1,2)$, $(1,-3)$: \Repo{explore/physics/3d-induced-level/level_all.py}; \Repo{explore/physics/3d-induced-level/level_ten.py}.}
+\replay{$J=11$: \Repo{explore/physics/3d-induced-level/level_eleven.py}, \Repo{explore/physics/3d-induced-level/level_eleven_all.py}, \Repo{explore/physics/3d-induced-level/level_eleven_poles.py}.}

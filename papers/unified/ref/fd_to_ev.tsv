@@ -1,0 +1,147 @@
+# foundations label	evaluation label (same content; cite this one) or NEW (import from foundations; keep the foundations label) or EXERCISE (not imported)	title
+ax:spacetime	ax:spacetime	same label
+ax:graph	ax:graph	same label
+ax:origin	ax:propagator	Heat-kernel origin; imported \cite{LLC,GKW,WangWilliams}
+def:network	def:network	same label
+def:cycles	def:cycles	same label
+def:forms	def:forms	same label
+def:kernel	def:kernel	same label
+def:admissible	def:admissible	same label
+def:boundary	def:boundary	same label
+prop:basic	prop:basic	same label
+prop:count	prop:count	same label
+prop:local	prop:local	same label
+thm:uv	thm:uv	same label
+calc:uv	calc:uv	same label
+def:fixed	def:fixed	same label
+thm:fixed	thm:fixed	same label
+calc:controls	calc:controls	same label
+def:bdry	def:bdry	same label
+thm:bdry	thm:bdry	same label
+calc:bdry	calc:bdry	same label
+def:mixed	NEW	Mixed data
+thm:unified	NEW	Unified representation
+cor:T2limit	NEW	Limit of the $T=2$ controls
+lem:traces	lem:traces	same label
+thm:square	thm:square	same label
+cor:vanishing	cor:vanishing	same label
+lem:column	lem:column	same label
+thm:dipole	thm:dipole	same label
+cor:fixedvanish	cor:fixedvanish	same label
+def:classes	NEW	Classes
+thm:unifvanish	NEW	Unified vanishing
+prop:bdryclass	NEW	Classes do not extend to boundary directions
+lem:elimination	lem:elimination	same label
+thm:locality	thm:locality	same label
+def:period	def:period	same label
+prop:dressed	prop:dressed	same label
+prop:chain	prop:chain	same label
+prop:ear	ax:ear	Sourced ear; Paper I
+thm:duality	thm:duality	same label
+calc:reach	calc:reach	same label
+prop:sourced-sp	prop:sourced-sp	same label
+lem:reach-volume	NEW	Current-volume form
+cor:reach-bivalent	cor:bivalent	Unsourced bivalent vertex
+def:reach-system	def:per-moves	Reduction system
+prop:reach-identities	NEW	Moves as identities
+lem:reach-critical	lem:per-critical	Critical pairs
+thm:reach-nf	thm:per-nf	Normal form
+prop:reach-spqr	NEW	SPQR form of the normal form
+thm:reach	thm:per-reach	Reach
+cor:reach-kernel	cor:per-nfkernel	Kernels reduce to the normal form
+prop:reach-y0	prop:per-y0	Y0 breaks confluence
+def:reach-w	NEW	Sourced reach
+lem:reach-states	NEW	States
+thm:reach-w	NEW	Reach at a source set
+cor:reach-w-core	NEW	Core sets
+cor:reach-w	NEW	Source patterns, cores, rooted minors
+prop:reach-w-obs	NEW	Obstructions
+cor:reach-w-kernel	NEW	Kernels at a source set
+calc:reach-w	NEW	Census of sourced reach
+prop:reach-cost	prop:per-nfcost	Cost
+calc:reach-atlas	calc:per-nfatlas	Normal forms on the atlas
+def:Pq	def:Pq	same label
+prop:shift	prop:shift	same label
+thm:finite	thm:finite	same label
+thm:wheels	thm:wheels	same label
+thm:half	thm:half	same label
+def:spindex	def:spindex	same label
+thm:sp	thm:sp	same label
+cor:spkernel	cor:spkernel	same label
+cor:lowloop	cor:lowloop	same label
+prop:spcost	prop:spcost	same label
+prop:nspcost	NEW	Cost of exact non-series--parallel evaluation
+calc:nspcost	NEW	Measured sizes against Proposition~\ref{prop:nspcost}
+thm:three	thm:three	same label
+cor:fourloop	cor:fourloop	same label
+calc:ring	calc:ring	same label
+ax:linred	NEW	Hyperlogarithmic integration; imported \cite{Brown2009}
+lem:ring-window	NEW	Window supersets
+lem:ring-weight	NEW	Weight count
+lem:ring-monomial	NEW	Convergent monomials
+thm:ring	NEW	Periods of $T=0$ kernels through five loops
+calc:ring-cores	NEW	Certificates of the cores with $h\le5$
+ax:linf	ax:phy-linf	Quadratic identities; imported
+def:Q	def:Q	same label
+def:bv-composite	def:phy-composite	Composite graph, saturated face, composition
+lem:V	lem:phy-V	Over-saturated pieces vanish
+prop:matroid	cor:phy-matroid	Support is a sparsity matroid
+thm:bv	thm:phy-bv	Graph-level quadratic identity
+cor:bv	cor:phy-bv	Quadratic identities and nilpotency for $T\le1$
+calc:bv	NEW	Exact checks of Theorem~\ref{thm:bv}
+prop:nilp	prop:nilp	same label
+cor:selection	cor:selection	same label
+lem:parity	lem:phy-parity	Parity hypotheses from superspace
+thm:Qall	thm:phy-Qall	Nilpotency for every $(H,T)$
+cor:anom	cor:phy-anom	Anomaly classification
+prop:G2	NEW	Two-loop graphs
+thm:theta	NEW	Theta kernels
+lem:rank	NEW	Covariance and rank
+lem:weight	NEW	Weight
+thm:omega2	NEW	Two-loop anomaly
+cor:anomall	NEW	All loops
+calc:anom2	NEW	Two-loop checks
+prop:G2T1	NEW	Two-loop graphs, $T=1$
+thm:thetaT1	NEW	Theta kernels, $T=1$
+thm:omega2T1	NEW	Two-loop anomaly, $T=1$
+calc:anom2T1	NEW	Two-loop checks, $T=1$
+calc:nilp	calc:phy-status	Status of $\mathbf Q^2=0$ by theory
+thm:A8int	thm:phy-A8int	Internal sources
+cor:A8int	NEW	Dipoles in tight subgraphs
+thm:A8ser	thm:phy-A8ser	Series class
+cor:A8ser	cor:phy-A8path	Series paths
+prop:A8atlas	calc:phy-A8atlas	Atlas zero sets
+calc:banana	calc:banana	same label
+def:bdryphys	def:phy-bdryphys	Physical boundary conditions
+prop:bdrycycle	prop:phy-bdrycycle	Boundary factor of a cycle
+calc:bdrychiral	calc:phy-bdry	Boundary anomaly of the 3d $\mathcal N=2$ chiral
+calc:bdrygauge	calc:phy-bdry	Boundary level of the gauge multiplet
+prop:bdrypoly	prop:phy-bdrypoly	One-loop boundary polygon
+calc:bdrypsm	NEW	Half-plane Poisson sigma model, wedge
+calc:bdrycs	NEW	4d Chern--Simons exchange near a topological boundary
+prop:bdry03	NEW	Two tangential topological directions
+calc:bdry03	NEW	$(0,3)$ boundary kernels, one and two loops
+calc:bdry03rows	NEW	$(0,3)$ boundary rows
+prop:bdryhol	prop:phy-bdryhol	No image representation for $\mathrm{Im}\,z\ge0$
+def:celope	NEW	Defect OPE data on $\mathbb{PT}$
+prop:celgraphs	NEW	Graphs at $\hbar^m$, $m\le3$
+calc:celtwoloop	calc:phy-celestial	Two-loop $\tilde JJ$ coefficient: the defect fan $\Gamma_2$
+def:bps-ss	def:phy-bps	Spectral sequence on the threshold sector
+calc:bps-ops	def:phy-bps	Operators and normalization
+calc:bps-sectors	calc:phy-bps	Threshold sectors, $G$-singlets
+prop:bps-d2	prop:phy-bps	$d_1$ and $d_2$ on $O_0$; reproduction of \cite{QL}, §S8
+prop:bps-full	prop:phy-bps	Closed completion; reproduction of \cite{QL}, §S8
+calc:bps-controls	calc:phy-bpscontrols	Controls at level $24$
+ex:polygon	EXERCISE	Exercise 1: one-loop polygon
+ex:theta	EXERCISE	Exercise 2: topological theta
+ex:K4e	EXERCISE	Exercise 3: the first admissible two-loop graph
+ex:vanish	EXERCISE	Exercise 4: vanishing on the first topological graph
+ex:spperiod	EXERCISE	Exercise 5: a series--parallel period
+ex:dual	EXERCISE	Exercise 6: duality on the smallest pair
+ex:shift	EXERCISE	Exercise 7: dimension shift on the bigon
+ex:fixedcount	EXERCISE	Exercise 8: degree count with fixed vertices
+ex:K4e11	EXERCISE	Exercise 9: the two-loop kernel at $(H,T)=(1,1)$
+ex:bdry	EXERCISE	Exercise 10: the half-space bubble by hand
+ex:theta111	EXERCISE	Exercise 11: the two-loop theta at $H=1$
+ex:weight2d	EXERCISE	Exercise 12: one-loop exactness of 2d chiral anomalies
+ex:nfK4	EXERCISE	Exercise 13: a normal form and its period
