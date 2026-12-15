@@ -1,0 +1,120 @@
+{
+ "D": 4,
+ "n": 4,
+ "slice": [
+  0,
+  900
+ ],
+ "graphs": 900,
+ "stats": {
+  "|W|=0": {
+   "instances": 900,
+   "orbits": 900,
+   "B_brute": 900,
+   "B_dp": 900,
+   "disagree": 0,
+   "states": 77806,
+   "ref_checked": 900,
+   "ref_agree": 900,
+   "tw3": 900,
+   "tw3_notB": 0,
+   "ctrl_B": 900,
+   "ctrl_B_notB": 0,
+   "sp": 121,
+   "cert_ok": 900,
+   "usesY": 900
+  },
+  "|W|=1": {
+   "instances": 12600,
+   "orbits": 11749,
+   "B_brute": 12600,
+   "B_dp": 12600,
+   "disagree": 0,
+   "states": 944932,
+   "ref_checked": 11749,
+   "ref_agree": 11749,
+   "tw3": 12600,
+   "tw3_notB": 0,
+   "ctrl_B": 12600,
+   "ctrl_B_notB": 0,
+   "sp": 1694,
+   "cert_ok": 12600,
+   "usesY": 12597
+  },
+  "|W|=2": {
+   "instances": 81900,
+   "orbits": 74895,
+   "B_brute": 79744,
+   "B_dp": 79744,
+   "disagree": 0,
+   "states": 13243842,
+   "tw3": 81900,
+   "tw3_notB": 2156,
+   "ctrl_B": 81900,
+   "ctrl_B_notB": 2156,
+   "sp": 11011,
+   "cert_ok": 79744,
+   "usesY": 79014
+  },
+  "|W|=3": {
+   "instances": 327600,
+   "orbits": 295793,
+   "B_brute": 247444,
+   "B_dp": 247444,
+   "disagree": 0,
+   "states": 193315268,
+   "tw3": 327600,
+   "tw3_notB": 80156,
+   "ctrl_B": 327600,
+   "ctrl_B_notB": 80156,
+   "sp": 44044,
+   "cert_ok": 247444,
+   "usesY": 240089
+  },
+  "biv": {
+   "instances": 900,
+   "orbits": 900,
+   "B_brute": 132,
+   "B_dp": 132,
+   "disagree": 0,
+   "states": 1054062,
+   "ref_checked": 900,
+   "ref_agree": 900,
+   "tw3": 900,
+   "tw3_notB": 768,
+   "ctrl_B": 900,
+   "ctrl_B_notB": 768,
+   "sp": 121,
+   "cert_ok": 132,
+   "usesY": 34
+  },
+  "all": {
+   "instances": 900,
+   "orbits": 900,
+   "B_brute": 121,
+   "B_dp": 121,
+   "disagree": 0,
+   "states": 346409,
+   "ref_checked": 900,
+   "ref_agree": 900,
+   "tw3": 900,
+   "tw3_notB": 779,
+   "ctrl_B": 900,
+   "ctrl_B_notB": 779,
+   "sp": 121,
+   "all_B_eq_sp": 900,
+   "cert_ok": 121,
+   "usesY": 0
+  }
+ },
+ "biv_cores": {
+  "K4": 11
+ },
+ "nonB_cores": {
+  "prism": 231,
+  "K33": 65,
+  "K4": 271,
+  "W4": 201
+ },
+ "tw4_cores": {}
+}

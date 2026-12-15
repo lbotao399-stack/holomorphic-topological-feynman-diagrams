@@ -1,0 +1,16 @@
+== control: sourceless condition dropped (Y0 map at sourced degree-3 vertices), (Gamma, W) not in R(W)
+D3n3-2     W=biv plan [('Y', 7), ('Y', 6), ('Y', 3), ('Y', 5), ('Y', 4), ('S', 2)] | dropped-source K = 0 [pointwise 0/2, Kirchhoff False] | evaluate scalar-periods (exact) = 2080/7*1 + -5120/21*z3 [0.1s] | WRONG
+D3n3-4     W=biv plan [('Y', 7), ('Y', 4), ('S', 3), ('Y', 6), ('Y', 5), ('S', 2)] | dropped-source K = 0 [pointwise 0/2, Kirchhoff False] | evaluate scalar-periods (exact) = -19430699/85050*1 + 97336/525*z3 [0.1s] | WRONG
+D3n3-5     W=biv plan [('Y', 7), ('Y', 5), ('Y', 3), ('Y', 6), ('Y', 4), ('S', 2)] | dropped-source K = 0 [pointwise 0/2, Kirchhoff False] | evaluate scalar-periods (exact) = -833/1200*1 + 441/800*z3 [0.1s] | WRONG
+D3n3-14    W=biv plan [('Y', 7), ('Y', 4), ('S', 3), ('Y', 6), ('Y', 5), ('S', 2)] | dropped-source K = 0 [pointwise 0/2, Kirchhoff False] | evaluate scalar-periods (exact) = 0 [0.1s] | EQUAL
+D3n3-15    W=biv plan [('Y', 7), ('Y', 6), ('Y', 2), ('Y', 3), ('Y', 5), ('S', 4)] | dropped-source K = 0 [pointwise 0/2, Kirchhoff False] | evaluate scalar-periods (exact) = -158171/2800*1 + 24334/525*z3 [0.1s] | WRONG
+D2n4-1     W=V   plan [('Y', 5), ('Y', 4), ('Y', 3), ('S', 2)] | dropped-source K = 0 [pointwise 0/2, Kirchhoff False] | evaluate scalar-periods (exact) = -298722859/172800*1 + -2106467/450*z3 + 21230/3*z5 [1.1s] | WRONG
+D2n4-2     W=V   plan [('Y', 5), ('Y', 4), ('Y', 3), ('S', 2)] | dropped-source K = 0 [pointwise 0/2, Kirchhoff False] | evaluate scalar-periods (exact) = 823467/1400*1 + 453843/350*z3 + -10201/5*z5 [13.9s] | WRONG
+D2n4-3     W=V   plan [('Y', 4), ('Y', 5), ('S', 3), ('S', 2)] | dropped-source K = -199171/17280 [pointwise 0/2, Kirchhoff False] | evaluate scalar-periods (exact) = -344839/18900*1 + -10539371/12600*z3 + 72383/70*z5 [1.3s] | WRONG
+D2n4-4     W=V   plan [('Y', 4), ('Y', 5), ('Y', 3), ('S', 2)] | dropped-source K = -125/216 [pointwise 0/2, Kirchhoff False] | evaluate scalar-periods (exact) = -401790491/604800*1 + -89831921/50400*z3 + 160463/63*z5 [1.6s] | WRONG
+D2n4-5     W=V   plan [('Y', 4), ('S', 3), ('Y', 5), ('S', 2)] | dropped-source K = -703/240 [pointwise 0/2, Kirchhoff False] | evaluate scalar-periods (exact) = -19361159/1209600*1 + 238801/16800*z3 [0.5s] | WRONG
+D2n4-6     W=V   plan [('Y', 3), ('Y', 2), ('Y', 5), ('S', 4)] | dropped-source K = 0 [pointwise 0/2, Kirchhoff False] | evaluate scalar-periods (exact) = -617597/1400*1 + 171356/525*z3 [0.2s] | WRONG
+D2n4-8     W=V   plan [('Y', 3), ('Y', 5), ('Y', 4), ('S', 2)] | dropped-source K = 3/512 [pointwise 0/2, Kirchhoff False] | evaluate scalar-periods (exact) = 138809/3600*1 + -851/50*z3 [0.3s] | WRONG
+D2n4-12    W=V   plan [('Y', 3), ('S', 2), ('Y', 5), ('S', 4)] | dropped-source K = -1463/3240 [pointwise 0/2, Kirchhoff False] | evaluate scalar-periods (exact) = -92112389/604800*1 + 473903/4200*z3 [1.1s] | WRONG
+D2n3-1     W=V   plan [('Y', 4), ('S', 3), ('S', 2)] | dropped-source K = -39/4 [pointwise 0/2, Kirchhoff False] | evaluate scalar-periods (exact) = 2267/288*1 [0.1s] | WRONG
+summary: 13/14 wrong without the sourceless condition

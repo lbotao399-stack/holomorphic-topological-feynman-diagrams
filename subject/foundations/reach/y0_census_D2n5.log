@@ -1,0 +1,13 @@
+== sweep D=2 n=5 graphs 70
+  all    instances      70 orbits     70  B brute      12  B dp      12  disagree 0  certified 12 (Y used 0)  tw<=3      70  tw<=3 & not B     58  ctrl(Y unrestricted) B      70  ctrl B & not B     58  states 402  python brute 70/70  reference recursion 70/70
+  biv    instances      70 orbits     70  B brute      62  B dp      62  disagree 0  certified 62 (Y used 55)  tw<=3      70  tw<=3 & not B      8  ctrl(Y unrestricted) B      70  ctrl B & not B      8  states 1314  python brute 70/70  reference recursion 70/70
+  |W|=0  instances      70 orbits     70  B brute      70  B dp      70  disagree 0  certified 70 (Y used 70)  tw<=3      70  tw<=3 & not B      0  ctrl(Y unrestricted) B      70  ctrl B & not B      0  states 1421  python brute 70/70  reference recursion 70/70
+  |W|=1  instances     490 orbits    371  B brute     490  B dp     490  disagree 0  certified 490 (Y used 490)  tw<=3     490  tw<=3 & not B      0  ctrl(Y unrestricted) B     490  ctrl B & not B      0  states 6784  python brute 371/371  reference recursion 371/371
+  |W|=2  instances    1470 orbits   1015  B brute    1422  B dp    1422  disagree 0  certified 1422 (Y used 1408)  tw<=3    1470  tw<=3 & not B     48  ctrl(Y unrestricted) B    1470  ctrl B & not B     48  states 16136  python brute 1015/1015  reference recursion 1015/1015
+  |W|=3  instances    2450 orbits   1615  B brute    2021  B dp    2021  disagree 0  certified 2021 (Y used 1903)  tw<=3    2450  tw<=3 & not B    429  ctrl(Y unrestricted) B    2450  ctrl B & not B    429  states 21430  python brute 1615/1615  reference recursion 1615/1615
+  W=V: B = SP for 70/70 graphs
+  W=biv: SP 12, B 62, B\SP 50; cores of B\SP {'K4': 15, 'W4': 12, '(6,10)': 6, '(7,11)': 4, 'K33+e': 3, 'K5-e': 3, 'W5': 2, 'K4-2K4': 2, 'prism': 2, 'K33': 1}
+  W=biv: cores of not-B {'K4': 5, 'K5-e': 2, 'W4': 1}
+  W=0: tw>=4 (not B at W=0) 0, cores {}
+  disagreements: []
+  time 0.5s

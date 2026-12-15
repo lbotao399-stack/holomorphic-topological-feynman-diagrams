@@ -1,0 +1,13 @@
+== sweep D=3 n=5 graphs 2300 slice 2300:4600
+  all    instances    2300 orbits   2300  B brute     275  B dp     275  disagree 0  certified 275 (Y used 0)  tw<=3    2298  tw<=3 & not B   2023  ctrl(Y unrestricted) B    2298  ctrl B & not B   2023  states 213844  python brute 0/0  reference recursion 2300/2300
+  biv    instances    2300 orbits   2300  B brute     339  B dp     339  disagree 0  certified 339 (Y used 129)  tw<=3    2298  tw<=3 & not B   1959  ctrl(Y unrestricted) B    2298  ctrl B & not B   1959  states 569117  python brute 0/0  reference recursion 2300/2300
+  |W|=0  instances    2300 orbits   2300  B brute    2298  B dp    2298  disagree 0  certified 2298 (Y used 2298)  tw<=3    2298  tw<=3 & not B      0  ctrl(Y unrestricted) B    2298  ctrl B & not B      0  states 131165  python brute 0/0  reference recursion 2300/2300
+  |W|=1  instances   27600 orbits  25096  B brute   27576  B dp   27576  disagree 0  certified 27576 (Y used 27568)  tw<=3   27576  tw<=3 & not B      0  ctrl(Y unrestricted) B   27576  ctrl B & not B      0  states 1323831  python brute 0/0  reference recursion 25096/25096
+  |W|=2  instances  151800 orbits 132075  B brute  143539  B dp  143539  disagree 0  certified 143539 (Y used 142255)  tw<=3  151668  tw<=3 & not B   8129  ctrl(Y unrestricted) B  151668  ctrl B & not B   8129  states 8743623  python brute 0/0  reference recursion 0/0
+  |W|=3  instances  506000 orbits 425331  B brute  355942  B dp  355942  disagree 0  certified 355942 (Y used 345497)  tw<=3  505560  tw<=3 & not B 149618  ctrl(Y unrestricted) B  505560  ctrl B & not B 149618  states 55013124  python brute 0/0  reference recursion 0/0
+  W=V: B = SP for 2300/2300 graphs
+  W=biv: SP 275, B 339, B\SP 64; cores of B\SP {'K4': 62, 'K4-2K4': 2}
+  W=biv: cores of not-B {'K4': 612, 'W4': 527, '(6,10)': 248, 'prism': 205, '(7,11)': 109, 'K5-e': 76, 'K33+e': 58, 'K33': 55, 'K4-2K4': 35, 'W5': 29, '(8,12)': 4, 'V8': 2, 'cube': 1}
+  W=0: tw>=4 (not B at W=0) 2, cores {'V8': 2}
+  disagreements: []
+  time 102.1s

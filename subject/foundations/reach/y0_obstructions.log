@@ -1,0 +1,62 @@
+== explicit graphs
+  K4, W = V                          |V|=4 |E|=6 W=[0, 1, 2, 3]: reach brute False, decision False | tw<=3 True | W-rooted K4 minor True | kappa>=3 pairs [], tw(G+pairs)<=3 True | planar True | 2-connected True
+  K4, W = 3 vertices                 |V|=4 |E|=6 W=[0, 1, 2]: reach brute True, decision True | tw<=3 True | W-rooted K4 minor False | kappa>=3 pairs [], tw(G+pairs)<=3 True | planar True | 2-connected True
+  K5-e (missing 34), W = {3,4}       |V|=5 |E|=9 W=[3, 4]: reach brute False, decision False | tw<=3 True | W-rooted K4 minor False | kappa>=3 pairs [(3, 4)], tw(G+pairs)<=3 False | planar True | 2-connected True
+  K5-e, W = {0,3} (deg 4, deg 3)     |V|=5 |E|=9 W=[0, 3]: reach brute True, decision True | tw<=3 True | W-rooted K4 minor False | kappa>=3 pairs [], tw(G+pairs)<=3 True | planar True | 2-connected True
+  K5-e, W = {0,1,2}                  |V|=5 |E|=9 W=[0, 1, 2]: reach brute True, decision True | tw<=3 True | W-rooted K4 minor False | kappa>=3 pairs [], tw(G+pairs)<=3 True | planar True | 2-connected True
+  K5-e + 5~{0,4}, W = {3,5}          |V|=6 |E|=11 W=[3, 5]: reach brute False, decision False | tw<=3 True | W-rooted K4 minor False | kappa>=3 pairs [], tw(G+pairs)<=3 True | planar True | 2-connected True
+  K5-e + 5~{0,4}, W = {3,4}          |V|=6 |E|=11 W=[3, 4]: reach brute False, decision False | tw<=3 True | W-rooted K4 minor False | kappa>=3 pairs [(3, 4)], tw(G+pairs)<=3 False | planar True | 2-connected True
+  octahedron K222, W = 0             |V|=6 |E|=12 W=[]: reach brute False, decision False | tw<=3 False | W-rooted K4 minor False | kappa>=3 pairs [], tw(G+pairs)<=3 False | planar True | 2-connected True
+  Wagner V8, W = 0                   |V|=8 |E|=12 W=[]: reach brute False, decision False | tw<=3 False | W-rooted K4 minor False | kappa>=3 pairs [], tw(G+pairs)<=3 False | planar False | 2-connected True
+  pentagonal prism C5xK2, W = 0      |V|=10 |E|=15 W=[]: reach brute False, decision False | tw<=3 False | W-rooted K4 minor None | kappa>=3 pairs [], tw(G+pairs)<=3 False | planar True | 2-connected True
+  octahedron: S, P, Y->Delta, Delta->Y (|V| <= 8) reach B_2: True, 6 moves [('D->Y', (0, 1, 2)), ('Y->D', 0), ('Y->D', 0), ('Y->D', 0), ('Y->D', 0), ('S', 0)] (53 isomorphism classes)
+  pentagonal prism: S, P, Y->Delta, Delta->Y (|V| <= 12) reach B_2: True, 10 moves [('Y->D', 0), ('Y->D', 1), ('Y->D', 4), ('Y->D', 5), ('D->Y', (0, 1, 2)), ('Y->D', 0), ('Y->D', 0), ('Y->D', 0), ('Y->D', 0), ('S', 0)] (2407 isomorphism classes)
+  K5, W = 0                          |V|=5 |E|=10 W=[]: reach brute False, decision False | tw<=3 False | W-rooted K4 minor False | kappa>=3 pairs [], tw(G+pairs)<=3 False | planar False | 2-connected True
+  K33, W = [0, 1]                    |V|=6 |E|=9 W=[0, 1]: reach brute True, decision True | tw<=3 True | W-rooted K4 minor False | kappa>=3 pairs [(0, 1)], tw(G+pairs)<=3 True | planar False | 2-connected True
+  K33, W = [0, 3]                    |V|=6 |E|=9 W=[0, 3]: reach brute True, decision True | tw<=3 True | W-rooted K4 minor False | kappa>=3 pairs [], tw(G+pairs)<=3 True | planar False | 2-connected True
+  K33, W = [0, 1, 2]                 |V|=6 |E|=9 W=[0, 1, 2]: reach brute True, decision True | tw<=3 True | W-rooted K4 minor False | kappa>=3 pairs [(0, 1), (0, 2), (1, 2)], tw(G+pairs)<=3 True | planar False | 2-connected True
+  K33, W = [0, 1, 3]                 |V|=6 |E|=9 W=[0, 1, 3]: reach brute True, decision True | tw<=3 True | W-rooted K4 minor False | kappa>=3 pairs [(0, 1)], tw(G+pairs)<=3 True | planar False | 2-connected True
+  K33, W = [0, 1, 2, 3, 4, 5]        |V|=6 |E|=9 W=[0, 1, 2, 3, 4, 5]: reach brute False, decision False | tw<=3 True | W-rooted K4 minor True | kappa>=3 pairs [(0, 1), (0, 2), (1, 2), (3, 4), (3, 5), (4, 5)], tw(G+pairs)<=3 False | planar False | 2-connected True
+== minimality of the four treewidth-4 graphs (W = 0) and of H - e, W = ends of e
+  K5     W=0 minimal True
+  K5     - (0, 1), W = ends: in R False, minimal True, kappa(ends) 3, tw(H-e)<=3 True
+  K222   W=0 minimal True
+  K222   - (0, 1), W = ends: in R False, minimal True, kappa(ends) 3, tw(H-e)<=3 True
+  V8     W=0 minimal True
+  V8     - (0, 7), W = ends: in R False, minimal True, kappa(ends) 2, tw(H-e)<=3 True
+  V8     - (0, 4), W = ends: in R False, minimal True, kappa(ends) 2, tw(H-e)<=3 True
+  C5xK2  W=0 minimal True
+  C5xK2  - (0, 1), W = ends: in R False, minimal True, kappa(ends) 2, tw(H-e)<=3 True
+  C5xK2  - (0, 5), W = ends: in R False, minimal True, kappa(ends) 2, tw(H-e)<=3 True
+== K4 subdivisions at (D, n) = (3, 3), W = bivalent vertices (four marks)
+  D3n3-2 chains [1, 1, 1, 1, 3, 3]   |V|=8 |E|=10 W=[0, 1, 2, 3]: reach brute False, decision False | tw<=3 True | W-rooted K4 minor True | kappa>=3 pairs [], tw(G+pairs)<=3 True | planar True | 2-connected True
+  D3n3-3 chains [1, 1, 1, 2, 2, 3]   |V|=8 |E|=10 W=[0, 1, 2, 3]: reach brute True, decision True | tw<=3 True | W-rooted K4 minor False | kappa>=3 pairs [], tw(G+pairs)<=3 True | planar True | 2-connected True
+  D3n3-4 chains [1, 1, 1, 2, 2, 3]   |V|=8 |E|=10 W=[0, 1, 2, 3]: reach brute False, decision False | tw<=3 True | W-rooted K4 minor True | kappa>=3 pairs [], tw(G+pairs)<=3 True | planar True | 2-connected True
+  D3n3-5 chains [1, 1, 1, 2, 2, 3]   |V|=8 |E|=10 W=[0, 1, 2, 3]: reach brute False, decision False | tw<=3 True | W-rooted K4 minor True | kappa>=3 pairs [], tw(G+pairs)<=3 True | planar True | 2-connected True
+  D3n3-14 chains [1, 1, 2, 2, 2, 2]  |V|=8 |E|=10 W=[0, 1, 2, 3]: reach brute False, decision False | tw<=3 True | W-rooted K4 minor True | kappa>=3 pairs [], tw(G+pairs)<=3 True | planar True | 2-connected True
+  D3n3-15 chains [1, 1, 2, 2, 2, 2]  |V|=8 |E|=10 W=[0, 1, 2, 3]: reach brute False, decision False | tw<=3 True | W-rooted K4 minor True | kappa>=3 pairs [], tw(G+pairs)<=3 True | planar True | 2-connected True
+== minimal rooted obstructions, connected graphs with |V| <= 7 (networkx graph atlas), every W
+  connected graphs 996, (G, W) orbits 72296, minimal obstructions 11  [13.2s]
+  |V|=4 |E|=6 K4       |W|=4 W=[0, 1, 2, 3] deg(W)=[3, 3, 3, 3] degrees=[3, 3, 3, 3] 2-conn True planar True tw<=3 True graph6 C~
+      edges 01 02 03 12 13 23
+  |V|=5 |E|=8 K5-e-e   |W|=3 W=[0, 1, 2] deg(W)=[2, 3, 3] degrees=[4, 4, 3, 3, 2] 2-conn True planar True tw<=3 True graph6 Df{
+      edges 01 03 04 13 14 23 24 34
+  |V|=5 |E|=8 W4       |W|=4 W=[0, 1, 2, 3] deg(W)=[3, 3, 3, 3] degrees=[4, 3, 3, 3, 3] 2-conn True planar True tw<=3 True graph6 Dl{
+      edges 01 03 04 12 14 23 24 34
+  |V|=5 |E|=9 K5-e     |W|=2 W=[0, 2] deg(W)=[3, 3] degrees=[4, 4, 4, 3, 3] 2-conn True planar True tw<=3 True graph6 Dn{
+      edges 01 03 04 12 13 14 23 24 34
+  |V|=5 |E|=10 K5       |W|=0 W=[] deg(W)=[] degrees=[4, 4, 4, 4, 4] 2-conn True planar False tw<=3 False graph6 D~{
+      edges 01 02 03 04 12 13 14 23 24 34
+  |V|=6 |E|=10 -        |W|=2 W=[1, 5] deg(W)=[2, 2] degrees=[4, 4, 4, 4, 2, 2] 2-conn True planar True tw<=3 True graph6 E^mG
+      edges 02 03 04 05 12 13 23 24 34 45
+  |V|=6 |E|=10 -        |W|=3 W=[1, 2, 4] deg(W)=[2, 3, 3] degrees=[4, 4, 4, 3, 3, 2] 2-conn True planar True tw<=3 True graph6 Elfo
+      edges 01 03 04 05 12 15 23 25 34 35
+  |V|=6 |E|=11 K222-e   |W|=2 W=[1, 3] deg(W)=[3, 3] degrees=[4, 4, 4, 4, 3, 3] 2-conn True planar True tw<=3 True graph6 Ep~o
+      edges 01 02 04 05 14 15 23 24 25 34 35
+  |V|=6 |E|=12 K222     |W|=0 W=[] deg(W)=[] degrees=[4, 4, 4, 4, 4, 4] 2-conn True planar True tw<=3 False graph6 EznW
+      edges 01 02 04 05 12 13 15 23 24 34 35 45
+  |V|=7 |E|=9 -        |W|=3 W=[2, 5, 6] deg(W)=[2, 2, 2] degrees=[3, 3, 3, 3, 2, 2, 2] 2-conn True planar True tw<=3 True graph6 FlO[O
+      edges 01 03 06 12 14 23 35 45 46
+  |V|=7 |E|=12 -        |W|=2 W=[5, 6] deg(W)=[2, 2] degrees=[4, 4, 4, 4, 4, 2, 2] 2-conn True planar True tw<=3 True graph6 Fl|c_
+      edges 01 03 04 06 12 14 15 23 24 25 34 36
+time 15.2s

@@ -1,0 +1,13 @@
+== sweep D=4 n=4 graphs 448 slice 1350:1798
+  all    instances     448 orbits    448  B brute     130  B dp     130  disagree 0  certified 130 (Y used 0)  tw<=3     448  tw<=3 & not B    318  ctrl(Y unrestricted) B     448  ctrl B & not B    318  states 176815  python brute 0/0  reference recursion 448/448
+  biv    instances     448 orbits    448  B brute     134  B dp     134  disagree 0  certified 134 (Y used 40)  tw<=3     448  tw<=3 & not B    314  ctrl(Y unrestricted) B     448  ctrl B & not B    314  states 455525  python brute 0/0  reference recursion 448/448
+  |W|=0  instances     448 orbits    448  B brute     448  B dp     448  disagree 0  certified 448 (Y used 448)  tw<=3     448  tw<=3 & not B      0  ctrl(Y unrestricted) B     448  ctrl B & not B      0  states 38325  python brute 0/0  reference recursion 448/448
+  |W|=1  instances    6272 orbits   5379  B brute    6272  B dp    6272  disagree 0  certified 6272 (Y used 6272)  tw<=3    6272  tw<=3 & not B      0  ctrl(Y unrestricted) B    6272  ctrl B & not B      0  states 425956  python brute 0/0  reference recursion 5379/5379
+  |W|=2  instances   40768 orbits  33599  B brute   39888  B dp   39888  disagree 0  certified 39888 (Y used 39024)  tw<=3   40768  tw<=3 & not B    880  ctrl(Y unrestricted) B   40768  ctrl B & not B    880  states 5311643  python brute 0/0  reference recursion 0/0
+  |W|=3  instances  163072 orbits 131101  B brute  130071  B dp  130071  disagree 0  certified 130071 (Y used 120309)  tw<=3  163072  tw<=3 & not B  33001  ctrl(Y unrestricted) B  163072  ctrl B & not B  33001  states 72844471  python brute 0/0  reference recursion 0/0
+  W=V: B = SP for 448/448 graphs
+  W=biv: SP 130, B 134, B\SP 4; cores of B\SP {'K4': 4}
+  W=biv: cores of not-B {'K4': 136, 'prism': 91, 'W4': 60, 'K33': 27}
+  W=0: tw>=4 (not B at W=0) 0, cores {}
+  disagreements: []
+  time 50.3s

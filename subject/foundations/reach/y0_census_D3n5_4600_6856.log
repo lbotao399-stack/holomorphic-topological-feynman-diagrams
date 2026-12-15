@@ -1,0 +1,13 @@
+== sweep D=3 n=5 graphs 2256 slice 4600:6856
+  all    instances    2256 orbits   2256  B brute     290  B dp     290  disagree 0  certified 290 (Y used 0)  tw<=3    2214  tw<=3 & not B   1924  ctrl(Y unrestricted) B    2214  ctrl B & not B   1924  states 162841  python brute 0/0  reference recursion 2256/2256
+  biv    instances    2256 orbits   2256  B brute     348  B dp     348  disagree 0  certified 348 (Y used 188)  tw<=3    2214  tw<=3 & not B   1866  ctrl(Y unrestricted) B    2214  ctrl B & not B   1866  states 529753  python brute 0/0  reference recursion 2256/2256
+  |W|=0  instances    2256 orbits   2256  B brute    2214  B dp    2214  disagree 0  certified 2214 (Y used 2214)  tw<=3    2214  tw<=3 & not B      0  ctrl(Y unrestricted) B    2214  ctrl B & not B      0  states 156547  python brute 0/0  reference recursion 2256/2256
+  |W|=1  instances   27072 orbits  24134  B brute   26568  B dp   26568  disagree 0  certified 26568 (Y used 26568)  tw<=3   26568  tw<=3 & not B      0  ctrl(Y unrestricted) B   26568  ctrl B & not B      0  states 1457652  python brute 0/0  reference recursion 24134/24134
+  |W|=2  instances  148896 orbits 126333  B brute  134901  B dp  134901  disagree 0  certified 134901 (Y used 133867)  tw<=3  146124  tw<=3 & not B  11223  ctrl(Y unrestricted) B  146124  ctrl B & not B  11223  states 10007831  python brute 0/0  reference recursion 0/0
+  |W|=3  instances  496320 orbits 406447  B brute  332105  B dp  332105  disagree 0  certified 332105 (Y used 322370)  tw<=3  487080  tw<=3 & not B 154975  ctrl(Y unrestricted) B  487080  ctrl B & not B 154975  states 55048092  python brute 0/0  reference recursion 0/0
+  W=V: B = SP for 2256/2256 graphs
+  W=biv: SP 290, B 348, B\SP 58; cores of B\SP {'K4': 56, '(8,12)': 1, '(7,11)': 1}
+  W=biv: cores of not-B {'K4': 428, 'W4': 410, '(7,11)': 395, 'prism': 158, '(6,10)': 153, '(8,12)': 117, 'K33': 47, 'K33+e': 42, 'V8': 42, 'W5': 37, 'K5-e': 35, 'K4-2K4': 26, 'cube': 18}
+  W=0: tw>=4 (not B at W=0) 42, cores {'V8': 42}
+  disagreements: []
+  time 101.0s

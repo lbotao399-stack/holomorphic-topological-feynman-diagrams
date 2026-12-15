@@ -1,0 +1,13 @@
+== sweep D=3 n=3 graphs 16
+  all    instances      16 orbits     16  B brute      10  B dp      10  disagree 0  certified 10 (Y used 0)  tw<=3      16  tw<=3 & not B      6  ctrl(Y unrestricted) B      16  ctrl B & not B      6  states 322  python brute 16/16  reference recursion 16/16
+  biv    instances      16 orbits     16  B brute      11  B dp      11  disagree 0  certified 11 (Y used 5)  tw<=3      16  tw<=3 & not B      5  ctrl(Y unrestricted) B      16  ctrl B & not B      5  states 548  python brute 16/16  reference recursion 16/16
+  |W|=0  instances      16 orbits     16  B brute      16  B dp      16  disagree 0  certified 16 (Y used 16)  tw<=3      16  tw<=3 & not B      0  ctrl(Y unrestricted) B      16  ctrl B & not B      0  states 465  python brute 16/16  reference recursion 16/16
+  |W|=1  instances     128 orbits     71  B brute     128  B dp     128  disagree 0  certified 128 (Y used 128)  tw<=3     128  tw<=3 & not B      0  ctrl(Y unrestricted) B     128  ctrl B & not B      0  states 1926  python brute 71/71  reference recursion 71/71
+  |W|=2  instances     448 orbits    234  B brute     448  B dp     448  disagree 0  certified 448 (Y used 415)  tw<=3     448  tw<=3 & not B      0  ctrl(Y unrestricted) B     448  ctrl B & not B      0  states 5852  python brute 234/234  reference recursion 234/234
+  |W|=3  instances     896 orbits    422  B brute     886  B dp     886  disagree 0  certified 886 (Y used 740)  tw<=3     896  tw<=3 & not B     10  ctrl(Y unrestricted) B     896  ctrl B & not B     10  states 9995  python brute 422/422  reference recursion 422/422
+  W=V: B = SP for 16/16 graphs
+  W=biv: SP 10, B 11, B\SP 1; cores of B\SP {'K4': 1}
+  W=biv: cores of not-B {'K4': 5}
+  W=0: tw>=4 (not B at W=0) 0, cores {}
+  disagreements: []
+  time 0.2s

@@ -1,0 +1,13 @@
+== sweep D=2 n=6 graphs 608
+  all    instances     608 orbits    608  B brute      39  B dp      39  disagree 0  certified 39 (Y used 0)  tw<=3     576  tw<=3 & not B    537  ctrl(Y unrestricted) B     576  ctrl B & not B    537  states 3609  python brute 608/608  reference recursion 608/608
+  biv    instances     608 orbits    608  B brute     426  B dp     426  disagree 0  certified 426 (Y used 404)  tw<=3     576  tw<=3 & not B    150  ctrl(Y unrestricted) B     576  ctrl B & not B    150  states 13511  python brute 608/608  reference recursion 608/608
+  |W|=0  instances     608 orbits    608  B brute     576  B dp     576  disagree 0  certified 576 (Y used 576)  tw<=3     576  tw<=3 & not B      0  ctrl(Y unrestricted) B     576  ctrl B & not B      0  states 14547  python brute 608/608  reference recursion 608/608
+  |W|=1  instances    4864 orbits   4146  B brute    4608  B dp    4608  disagree 0  certified 4608 (Y used 4608)  tw<=3    4608  tw<=3 & not B      0  ctrl(Y unrestricted) B    4608  ctrl B & not B      0  states 88278  python brute 4146/4146  reference recursion 4146/4146
+  |W|=2  instances   17024 orbits  13635  B brute   14780  B dp   14780  disagree 0  certified 14780 (Y used 14703)  tw<=3   16128  tw<=3 & not B   1348  ctrl(Y unrestricted) B   16128  ctrl B & not B   1348  states 249688  python brute 13635/13635  reference recursion 13635/13635
+  |W|=3  instances   34048 orbits  26279  B brute   22280  B dp   22280  disagree 0  certified 22280 (Y used 21708)  tw<=3   32256  tw<=3 & not B   9976  ctrl(Y unrestricted) B   32256  ctrl B & not B   9976  states 405955  python brute 26279/26279  reference recursion 26279/26279
+  W=V: B = SP for 608/608 graphs
+  W=biv: SP 39, B 426, B\SP 387; cores of B\SP {'(7,12)': 87, 'K4': 61, 'W4': 53, '(6,10)': 45, '(8,13)': 26, '(6,11)': 24, '(7,11)': 20, 'K33+e': 14, 'K4-2K4': 13, 'W5': 13, 'K5-e': 13, 'prism': 6, 'K4+2K4': 6, 'K33': 3, 'W6': 2, 'K34': 1}
+  W=biv: cores of not-B {'K4': 34, '(6,11)': 33, 'W4': 33, 'K5-e': 28, '(6,10)': 17, '(7,12)': 13, '(8,13)': 6, 'K33+e': 6, 'prism': 4, 'K5': 3, 'K4-2K4': 2, 'W5': 2, 'K33': 1}
+  W=0: tw>=4 (not B at W=0) 32, cores {'(7,12)': 13, '(6,11)': 10, '(8,13)': 6, 'K5': 3}
+  disagreements: []
+  time 11.1s

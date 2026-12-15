@@ -1,0 +1,13 @@
+== sweep D=5 n=2 graphs 4
+  all    instances       4 orbits      4  B brute       4  B dp       4  disagree 0  certified 4 (Y used 0)  tw<=3       4  tw<=3 & not B      0  ctrl(Y unrestricted) B       4  ctrl B & not B      0  states 166  python brute 4/4  reference recursion 4/4
+  biv    instances       4 orbits      4  B brute       4  B dp       4  disagree 0  certified 4 (Y used 1)  tw<=3       4  tw<=3 & not B      0  ctrl(Y unrestricted) B       4  ctrl B & not B      0  states 372  python brute 4/4  reference recursion 4/4
+  |W|=0  instances       4 orbits      4  B brute       4  B dp       4  disagree 0  certified 4 (Y used 4)  tw<=3       4  tw<=3 & not B      0  ctrl(Y unrestricted) B       4  ctrl B & not B      0  states 202  python brute 4/4  reference recursion 4/4
+  |W|=1  instances      40 orbits     17  B brute      40  B dp      40  disagree 0  certified 40 (Y used 40)  tw<=3      40  tw<=3 & not B      0  ctrl(Y unrestricted) B      40  ctrl B & not B      0  states 812  python brute 17/17  reference recursion 17/17
+  |W|=2  instances     180 orbits     74  B brute     180  B dp     180  disagree 0  certified 180 (Y used 141)  tw<=3     180  tw<=3 & not B      0  ctrl(Y unrestricted) B     180  ctrl B & not B      0  states 3256  python brute 74/74  reference recursion 0/0
+  |W|=3  instances     480 orbits    170  B brute     480  B dp     480  disagree 0  certified 480 (Y used 299)  tw<=3     480  tw<=3 & not B      0  ctrl(Y unrestricted) B     480  ctrl B & not B      0  states 6998  python brute 170/170  reference recursion 0/0
+  W=V: B = SP for 4/4 graphs
+  W=biv: SP 4, B 4, B\SP 0; cores of B\SP {}
+  W=biv: cores of not-B {}
+  W=0: tw>=4 (not B at W=0) 0, cores {}
+  disagreements: []
+  time 0.1s

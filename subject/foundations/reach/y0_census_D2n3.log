@@ -1,0 +1,13 @@
+== sweep D=2 n=3 graphs 3
+  all    instances       3 orbits      3  B brute       2  B dp       2  disagree 0  certified 2 (Y used 0)  tw<=3       3  tw<=3 & not B      1  ctrl(Y unrestricted) B       3  ctrl B & not B      1  states 19  python brute 3/3  reference recursion 3/3
+  biv    instances       3 orbits      3  B brute       3  B dp       3  disagree 0  certified 3 (Y used 2)  tw<=3       3  tw<=3 & not B      0  ctrl(Y unrestricted) B       3  ctrl B & not B      0  states 34  python brute 3/3  reference recursion 3/3
+  |W|=0  instances       3 orbits      3  B brute       3  B dp       3  disagree 0  certified 3 (Y used 3)  tw<=3       3  tw<=3 & not B      0  ctrl(Y unrestricted) B       3  ctrl B & not B      0  states 36  python brute 3/3  reference recursion 3/3
+  |W|=1  instances      15 orbits      8  B brute      15  B dp      15  disagree 0  certified 15 (Y used 15)  tw<=3      15  tw<=3 & not B      0  ctrl(Y unrestricted) B      15  ctrl B & not B      0  states 90  python brute 8/8  reference recursion 8/8
+  |W|=2  instances      30 orbits     14  B brute      30  B dp      30  disagree 0  certified 30 (Y used 29)  tw<=3      30  tw<=3 & not B      0  ctrl(Y unrestricted) B      30  ctrl B & not B      0  states 142  python brute 14/14  reference recursion 14/14
+  |W|=3  instances      30 orbits     14  B brute      30  B dp      30  disagree 0  certified 30 (Y used 23)  tw<=3      30  tw<=3 & not B      0  ctrl(Y unrestricted) B      30  ctrl B & not B      0  states 126  python brute 14/14  reference recursion 14/14
+  W=V: B = SP for 3/3 graphs
+  W=biv: SP 2, B 3, B\SP 1; cores of B\SP {'K4': 1}
+  W=biv: cores of not-B {}
+  W=0: tw>=4 (not B at W=0) 0, cores {}
+  disagreements: []
+  time 0.1s

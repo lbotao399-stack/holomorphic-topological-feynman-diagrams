@@ -1,0 +1,13 @@
+== sweep D=4 n=3 graphs 42
+  all    instances      42 orbits     42  B brute      22  B dp      22  disagree 0  certified 22 (Y used 0)  tw<=3      42  tw<=3 & not B     20  ctrl(Y unrestricted) B      42  ctrl B & not B     20  states 3508  python brute 0/0  reference recursion 42/42
+  biv    instances      42 orbits     42  B brute      23  B dp      23  disagree 0  certified 23 (Y used 8)  tw<=3      42  tw<=3 & not B     19  ctrl(Y unrestricted) B      42  ctrl B & not B     19  states 7953  python brute 0/0  reference recursion 42/42
+  |W|=0  instances      42 orbits     42  B brute      42  B dp      42  disagree 0  certified 42 (Y used 42)  tw<=3      42  tw<=3 & not B      0  ctrl(Y unrestricted) B      42  ctrl B & not B      0  states 2272  python brute 0/0  reference recursion 42/42
+  |W|=1  instances     462 orbits    324  B brute     462  B dp     462  disagree 0  certified 462 (Y used 461)  tw<=3     462  tw<=3 & not B      0  ctrl(Y unrestricted) B     462  ctrl B & not B      0  states 16586  python brute 0/0  reference recursion 324/324
+  |W|=2  instances    2310 orbits   1529  B brute    2310  B dp    2310  disagree 0  certified 2310 (Y used 2154)  tw<=3    2310  tw<=3 & not B      0  ctrl(Y unrestricted) B    2310  ctrl B & not B      0  states 73730  python brute 0/0  reference recursion 0/0
+  |W|=3  instances    6930 orbits   4397  B brute    6678  B dp    6678  disagree 0  certified 6678 (Y used 5599)  tw<=3    6930  tw<=3 & not B    252  ctrl(Y unrestricted) B    6930  ctrl B & not B    252  states 293102  python brute 0/0  reference recursion 0/0
+  W=V: B = SP for 42/42 graphs
+  W=biv: SP 22, B 23, B\SP 1; cores of B\SP {'K4': 1}
+  W=biv: cores of not-B {'K4': 19}
+  W=0: tw>=4 (not B at W=0) 0, cores {}
+  disagreements: []
+  time 0.8s

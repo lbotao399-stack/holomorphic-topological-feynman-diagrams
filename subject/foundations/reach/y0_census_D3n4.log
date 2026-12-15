@@ -1,0 +1,13 @@
+== sweep D=3 n=4 graphs 230
+  all    instances     230 orbits    230  B brute      66  B dp      66  disagree 0  certified 66 (Y used 0)  tw<=3     230  tw<=3 & not B    164  ctrl(Y unrestricted) B     230  ctrl B & not B    164  states 8048  python brute 230/230  reference recursion 230/230
+  biv    instances     230 orbits    230  B brute      77  B dp      77  disagree 0  certified 77 (Y used 33)  tw<=3     230  tw<=3 & not B    153  ctrl(Y unrestricted) B     230  ctrl B & not B    153  states 20767  python brute 230/230  reference recursion 230/230
+  |W|=0  instances     230 orbits    230  B brute     230  B dp     230  disagree 0  certified 230 (Y used 230)  tw<=3     230  tw<=3 & not B      0  ctrl(Y unrestricted) B     230  ctrl B & not B      0  states 9561  python brute 230/230  reference recursion 230/230
+  |W|=1  instances    2300 orbits   1834  B brute    2300  B dp    2300  disagree 0  certified 2300 (Y used 2297)  tw<=3    2300  tw<=3 & not B      0  ctrl(Y unrestricted) B    2300  ctrl B & not B      0  states 70619  python brute 1834/1834  reference recursion 1834/1834
+  |W|=2  instances   10350 orbits   7834  B brute   10276  B dp   10276  disagree 0  certified 10276 (Y used 10004)  tw<=3   10350  tw<=3 & not B     74  ctrl(Y unrestricted) B   10350  ctrl B & not B     74  states 286834  python brute 7834/7834  reference recursion 0/0
+  |W|=3  instances   27600 orbits  19937  B brute   23785  B dp   23785  disagree 0  certified 23785 (Y used 21953)  tw<=3   27600  tw<=3 & not B   3815  ctrl(Y unrestricted) B   27600  ctrl B & not B   3815  states 916052  python brute 19937/19937  reference recursion 0/0
+  W=V: B = SP for 230/230 graphs
+  W=biv: SP 66, B 77, B\SP 11; cores of B\SP {'K4': 11}
+  W=biv: cores of not-B {'K4': 72, 'W4': 42, 'prism': 28, 'K33': 11}
+  W=0: tw>=4 (not B at W=0) 0, cores {}
+  disagreements: []
+  time 5.9s

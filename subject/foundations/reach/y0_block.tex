@@ -1,0 +1,160 @@
+
+\begin{definition}[Sourced reach]\label{def:reach-w}
+$G\in\mathfrak G$, $W\subseteq V$; states $(G,S)$ of Proposition~\ref{prop:reach-y0}, $S_0=W$, $\mathrm{Y0}_v$ at $v\notin S$; $X\subseteq V$, $v\notin X$, $C\subseteq V$ connected; $\operatorname{Comp}(H)$: vertex sets of the components of $H$; $\mathrm{nf}(K_2):=B_2$:
+\begin{equation}\label{eq:reach-w}
+\begin{gathered}
+\mathcal R(W)=\{G:(G,W)\to^*B_2\},\qquad v\in C_X(v)\in\operatorname{Comp}(G[X\cup v]),\qquad Q_X(v)=N\big(C_X(v)\big),\\
+G\langle X\rangle=\big(V\setminus X,\ \{uw:\ u\in Q_X(w)\}\big),\\
+\mathrm{El}_W(C)\iff\big(|N(C)|\le2\ \ \text{or}\ \ |N(C)|=3,\ C\cap W=\varnothing\big)\\
+\text{and}\ \ \exists\,v\in C\ \ \forall\,C'\in\operatorname{Comp}(G[C\setminus v]):\ \mathrm{El}_W(C').
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{lemma}[States]\label{lem:reach-states}
+$(G,W)\to(G',S)$ by S, P, Y0 with eliminated set $X$; $\overline{G'}$: simple graph of $G'$:
+\begin{equation}\label{eq:reach-states}
+\begin{gathered}
+\overline{G'}=G\langle X\rangle,\qquad S=S(X):=(W\setminus X)\cup\textstyle\bigcup\big\{N(K):\ K\in\operatorname{Comp}(G[X]),\ K\cap W\ne\varnothing\big\},\\
+\mathrm S_v\ \text{or}\ \mathrm{Y0}_v\ \text{applies after P}\iff|Q_X(v)|=2\ \ \text{or}\ \ \big(|Q_X(v)|=3,\ C_X(v)\cap W=\varnothing\big),\\
+|V\setminus X|\ge2:\quad X\ \text{reachable}\iff\mathrm{El}_W(K)\ \ \forall K\in\operatorname{Comp}(G[X]).
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{P} P keeps every $N(v)$ and lowers degrees; $\mathrm S_v$, $\mathrm{Y0}_v$ need $\deg v=|N(v)|$: P applied first loses no sequence, and then $\deg v=|Q_X(v)|$.
+\step{2}{Induction on $|X|$}
+\begin{equation*}
+\begin{gathered}
+G\langle X\cup v\rangle=G\langle X\rangle-v+\tbinom{Q_X(v)}2,\qquad C_X(v)=\{v\}\cup\textstyle\bigcup\big\{K\in\operatorname{Comp}(G[X]):\ K\sim v\big\},\\
+v\in S(X)\iff C_X(v)\cap W\ne\varnothing,\\
+S(X\cup v)=S(X)\setminus v\ \cup\ \big(Q_X(v)\ \text{if}\ v\in S(X)\big)\ \ (\text{rules of }\mathrm S_v,\ \mathrm{Y0}_v).
+\end{gathered}
+\end{equation*}
+\step{3}{Components} $X'\subseteq X$, $u\in K\in\operatorname{Comp}(G[X])$ $\Rightarrow$ $C_{X'}(u)\subseteq K$: a legal order restricts to each $K$; its last vertex $v$ has $C(v)=K$; induction on $|K|$. \qedhere
+\end{proof}
+
+\begin{theorem}[Reach at a source set]\label{thm:reach-w}
+$G\in\mathfrak G$, $W\subseteq V$; $(\mathcal D,\mathcal B)$: tree decomposition of $G$ with bags $\mathcal B_t$, $\mathcal D_0\subseteq\mathcal D$ a subtree, $\mathcal B(\mathcal D_0)=\bigcup_{t\in\mathcal D_0}\mathcal B_t$:
+\begin{equation}\label{eq:reach-w-main}
+\rbox{\begin{aligned}
+G\in\mathcal R(W)&\iff\exists\,a\ne b\ \ \forall\,C\in\operatorname{Comp}(G-a-b):\ \mathrm{El}_W(C)\\
+&\iff\exists\,(\mathcal D,\mathcal B),\ \mathcal D_0:\ \ |\mathcal B_t|\le4,\ \ |\mathcal B_t|\le3\ (t\in\mathcal D_0),\ \ W\subseteq\mathcal B(\mathcal D_0)\\
+&\iff\exists\,Z\subseteq V\setminus W:\ \ \mathrm{El}_W(K)\ \ \forall K\in\operatorname{Comp}(G[Z]),\ \ \mathrm{nf}\big(G\langle Z\rangle\big)=B_2
+\end{aligned}}
+\end{equation}
+The first line is decided in time $O\big(|V|^5(|V|+|E|)\big)$.
+\end{theorem}
+\begin{proof}
+\step{1}{Recursion} Lemma~\ref{lem:reach-states} with $X=V\setminus\{a,b\}$, $\operatorname{Comp}(G[X])=\operatorname{Comp}(G-a-b)$.
+\step{2}{Decomposition} $\Rightarrow$: legal order, $C(v)=C_{X_v}(v)$, $Q(v)=N(C(v))$; node $v$ with $\mathcal B_v=v\cup Q(v)$, parent $p(v)$ = first eliminated vertex of $Q(v)$, else the root $r$, $\mathcal B_r=\{a,b\}$:
+\begin{equation*}
+\begin{gathered}
+C(p(v))\supseteq C(v)\cup p(v)\ \Rightarrow\ \big(y\in Q(v)\setminus p(v)\Rightarrow y\in Q(p(v))\big):\ \text{nodes}\ni y\ \text{connected},\\
+xy\in E,\ x\ \text{first}:\ y\in Q(x);\qquad \mathcal D_0=\{r\}\cup A,\quad A=\{v:\ C(v)\cap W\ne\varnothing\},\\
+|Q(v)|=2\ \ (v\in A,\ \text{Lemma~\ref{lem:reach-states}}),\quad p(A)\subseteq A\cup\{r\},\quad w\in C(w).
+\end{gathered}
+\end{equation*}
+\step{3}{Order} $\Leftarrow$: root $r\in\mathcal D_0$; $\mathrm{top}(x)$: node of $x$ nearest $r$; eliminate in post-order of $\mathrm{top}$; $V_t=\{x:\mathrm{top}(x)\in\mathcal D_t\}$, $\mathcal D_t$ the subtree below $t$; an edge leaving $V_t$ ends in $\mathcal B_t\cap\mathcal B_{\mathrm{parent}(t)}$, eliminated later:
+\begin{equation*}
+C(x)\subseteq V_t,\qquad Q(x)\subseteq\mathcal B_t\setminus x,\qquad t\notin\mathcal D_0\ \Rightarrow\ \mathcal D_t\cap\mathcal D_0=\varnothing\ \Rightarrow\ V_t\cap W=\varnothing;
+\end{equation*}
+$\mathrm{Y0}$ keeps $\mathfrak G$ ($G-x$ connected $\Rightarrow$ $G-v+\binom{N(v)}2-x$ connected), $\delta\ge2$ for $|V|\ge3$: every step is legal until $|V|=2$.
+\step{4}{Torso} $\Rightarrow$: $Z=V\setminus(A\cup\{a,b\})$; $Z\cap W=\varnothing$; $u\in C(v)\cap A\Rightarrow v\in A$; $v\in A\Rightarrow Q(v)\subseteq A\cup\{a,b\}$; order $Z$ first: every $C(v)$ unchanged; after $Z$ only S: Theorem~\ref{thm:reach-nf}. $\Leftarrow$: $Z$, then S, P (legal for every $S$).
+\step{5}{Cost} $\mathrm{El}_W(C)$ is called on $C\in\operatorname{Comp}(G-N(C))$, $|N(C)|\le3$: $\le|V|\sum_{k\le3}\binom{|V|}k$ sets; per set $\le|V|$ choices of $v$, components in $O(|V|+|E|)$. \qedhere
+\end{proof}
+\origin{Step 2: elimination tree; Step 3: post-order of a tree decomposition. Check: Calculation~\ref{calc:reach-w}; certificates of all three lines on every positive instance: \Repo{subject/foundations/reach/Y0REACH.md}.}
+
+\begin{corollary}[Core sets]\label{cor:reach-w-core}
+$\mathcal C\subseteq\mathfrak G$ closed under S, P:
+\begin{equation}\label{eq:reach-w-core}
+(G,W)\to^*\mathcal C\iff\exists\,X\subseteq V,\ |V\setminus X|\ge2:\ \ \mathrm{El}_W(K)\ \ \forall K\in\operatorname{Comp}(G[X]),\ \ \mathrm{nf}\big(G\langle X\rangle\big)\in\mathcal C .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:reach-states}: reachable states $=(G'\to^{\mathrm P*}G\langle X\rangle,S(X))$; S, P legal for every $S$; Theorem~\ref{thm:reach} on $G\langle X\rangle$. \qedhere
+\end{proof}
+
+\begin{corollary}[Source patterns, cores, rooted minors]\label{cor:reach-w}
+$G\in\mathfrak G$; $(H,W_H)\preceq_W(G,W)$: minor with branch sets $B_h$, $B_h\cap W\ne\varnothing$ for $h\in W_H$; $\mathrm{dp}_G(u,w)$: maximal number of internally disjoint $u$--$w$ paths:
+\begin{equation}\label{eq:reach-w-cor}
+\begin{gathered}
+\operatorname{tw}(G)=\min_{(\mathcal D,\mathcal B)}\max_t|\mathcal B_t|-1;\qquad \mathcal R(\varnothing)=\{\operatorname{tw}\le3\},\qquad \mathcal R(V)=\{\operatorname{tw}\le2\}=\{\mathrm{nf}=B_2\},\\
+W\subseteq W'\Rightarrow\mathcal R(W')\subseteq\mathcal R(W),\qquad \mathrm{nf}(G)=B_2\Rightarrow G\in\mathcal R(W)\ \forall W,\\
+G\in\mathcal R(W)\Rightarrow\operatorname{tw}\big(\mathrm{nf}(G)\big)\le3,\qquad G\in\mathcal R(\varnothing)\iff\mathrm{nf}(G)\in\mathcal R(\varnothing),\\
+G\in\mathcal R(W),\ (H,W_H)\preceq_W(G,W),\ H\in\mathfrak G\ \Rightarrow\ H\in\mathcal R(W_H),\\
+G\in\mathcal R(W)\ \Rightarrow\ \big(K_4,V(K_4)\big)\not\preceq_W(G,W),\quad \operatorname{tw}\big(G+\{uw:\ u,w\in W,\ \mathrm{dp}_G(u,w)\ge3\}\big)\le3 .
+\end{gathered}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\step{1}{Patterns} $W=\varnothing$: $\mathcal D_0=\varnothing$. $W=V$: $xy\subseteq\mathcal B_t$, $t\notin\mathcal D_0$ $\Rightarrow$ $xy\subseteq\mathcal B_{t_0}$, $t_0\in\mathcal D_0$ nearest $t$: $\mathcal D_0$ has width $\le2$; Proposition~\ref{prop:sourced-sp}. $W\subseteq W'$: same $\mathcal D_0$.
+\step{2}{Cores} Theorem~\ref{thm:reach} (S, P legal for every $S$); $\mathrm{nf}(G)\preceq G$ (S: contraction, P: deletion), $\operatorname{tw}$ minor-monotone; $G\to^*\mathrm{nf}(G)$.
+\step{3}{Rooted minors} $\mathcal B'_t=\{h:\ B_h\cap\mathcal B_t\ne\varnothing\}$: $|\mathcal B'_t|\le|\mathcal B_t|$, $W_H\subseteq\mathcal B'(\mathcal D_0)$; $K_4\notin\mathcal R(V(K_4))$ (Proposition~\ref{prop:sourced-sp}).
+\step{4}{Paths} $u,w\in W$, $t_u,t_w\in\mathcal D_0$ nearest with $u\in\mathcal B_{t_u}$, $w\in\mathcal B_{t_w}$, $t_u\ne t_w$, $t'$ next to $t_u$: $\mathcal B_{t_u}\cap\mathcal B_{t'}\not\ni u,w$ separates $u$ from $w$, size $\le2$; hence $\mathrm{dp}_G(u,w)\ge3\Rightarrow uw\subseteq\mathcal B_t$, $t\in\mathcal D_0$. \qedhere
+\end{proof}
+\origin{$\mathcal R(\varnothing)$: $\operatorname{tw}\le3$ $\iff$ no minor $K_5$, $K_{2,2,2}$, $V_8$, $C_5\times K_2$ (Arnborg--Proskurowski--Corneil 1990); $\mathcal R(\varnothing)$ is the reach of S, P, Y0, Y1 at every $W$ (Calculation~\ref{calc:reach}, last row).}
+
+\begin{proposition}[Obstructions]\label{prop:reach-w-obs}
+$K_5^-=K_5-34$; $K_5^+=K_5^-+\{05,45\}$; $K_{2,2,2}$: octahedron; $C_5\times K_2$: pentagonal prism:
+\begin{equation}\label{eq:reach-w-obs}
+\rbox{\begin{gathered}
+K_5^-\notin\mathcal R(\{3,4\}),\quad \operatorname{tw}(K_5^-)=3;\qquad K_5^+\notin\mathcal R(\{3,5\}),\quad \operatorname{tw}(K_5^+)=3,\ \ \mathrm{dp}_{K_5^+}(3,5)=2;\\
+K_{2,2,2},\ C_5\times K_2\ \text{planar},\ \notin\mathcal R(\varnothing)
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{$K_5^-$} $\deg3=\deg4=3$, $3,4\in S$; $\deg0=\deg1=\deg2=4$: no move. $\mathrm{Y0}_3\,\mathrm{Y0}_4\,\mathrm S_2$ at $W=\varnothing$.
+\step{2}{$K_5^+$} $\mathrm S_5$ is the only move; $5\in S$ sources $0,4$: $(K_5^-,\{0,3,4\})$, no move; $\mathrm{dp}(3,5)\le\deg5=2$.
+\step{3}{Planar} $K_{2,2,2}$: $4$-regular, no move at $W=\varnothing$; $C_5\times K_2$: $\operatorname{tw}=4$, Corollary~\ref{cor:reach-w}. \qedhere
+\end{proof}
+\origin{$|W|=2$, $\operatorname{tw}\le3$, no $W$-rooted $K_4$ ($K_5^-$), the $\mathrm{dp}$-completion of Corollary~\ref{cor:reach-w} ($K_5^+$): none decides $\mathcal R(W)$.}
+\origin{planar graphs are S, P, $\Delta$Y-reducible (Feo--Provan 1993), $\Delta\to$Y is not a move; $\operatorname{tw}(C_5\times K_2)=4$ (Arnborg--Proskurowski--Corneil 1990).}
+\origin{$\preceq_W$-minimal excluded pairs: $\operatorname{tw}(G-e)\le3\Rightarrow\operatorname{tw}(G)\le4$; list for $|V|\le7$: Calculation~\ref{calc:reach-w}; complete list: open.}
+
+\begin{corollary}[Kernels at a source set]\label{cor:reach-w-kernel}
+$T=0$, $\Gamma\in\mathcal G_{H,0}(n)$, $\operatorname{supp}\lambda\subseteq W$, $\Gamma\in\mathcal R(W)$; a legal sequence of Theorem~\ref{thm:reach-w}, then P on $B_2$, $\Gamma'$ one edge:
+\begin{equation}\label{eq:reach-w-kernel}
+\rbox{\mathcal K_\Gamma(\lambda;0)=o\int_\Delta J(\xi;\lambda)\,d\xi\ \in\ \Q[\lambda]_{Hn},\qquad J=\det\frac{\partial\ell_\Gamma}{\partial\xi},\quad \ell_\Gamma\ \text{linear in}\ \lambda,\ \text{polynomial in}\ \xi}
+\end{equation}
+Period level: $\mathrm{Y0}_v$ is an identity of $I_q$ on $\sum_{e\ni v}\alpha_e=q$ only \eqref{eq:reach-period}; the graph moves carry no exponent condition.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:reach-states}: $\lambda^{\rm acc}_v\in\operatorname{span}\{\lambda_x:\ x\in C_X(v)\cap W\}$, so $v\notin S(X)\Rightarrow\lambda^{\rm acc}_v\equiv0$ at every $\mathrm{Y0}_v$; Proposition~\ref{prop:reach-identities}, $N-1=Hn$, $N'-1=0=H\cdot0$; $n'=0$: no $\ell'$, $F(\xi,\lambda)$ linear in $\lambda$; $\int_\Delta\xi^k\,d\xi\in\Q$. \qedhere
+\end{proof}
+\origin{$\mathcal K_\Gamma(\lambda;0)\notin\Q[\lambda]$ $\Rightarrow$ $\Gamma\notin\mathcal R(\operatorname{supp}\lambda)$; check and control: Calculation~\ref{calc:reach-w}.}
+
+\begin{calculation}[Census of sourced reach]\label{calc:reach-w}
+Atlas graphs; $\#$: pairs $(\Gamma,W)$, $|W|\le3$; $\mathrm{biv}=\{v:\deg v=2\}$; brute force over all move sequences $=$ Theorem~\ref{thm:reach-w} on every instance:
+\begin{equation}\label{eq:reach-w-census}
+\begin{array}{c|rrrrrrrr}
+(D,n)&|\mathcal G|&|\mathrm{SP}|&|\mathcal R(\varnothing)|&|\mathcal R(\mathrm{biv})|&|\mathcal R(\mathrm{biv})\setminus\mathrm{SP}|&\#(\Gamma,W)&\#\mathcal R(W)&\#\mathcal R(\varnothing)\setminus\mathcal R(W)\\\hline
+(2,3)&3&2&3&3&1&78&78&0\\
+(2,4)&13&5&13&13&8&546&536&10\\
+(2,5)&70&12&70&62&50&4{,}480&4{,}003&477\\
+(2,6)&608&39&576&426&387&56{,}544&42{,}244&11{,}324\\
+(2,7)&7{,}222&136&6{,}097&3{,}524&3{,}388&938{,}860&536{,}679&255{,}931\\
+(3,3)&16&10&16&11&1&1{,}488&1{,}478&10\\
+(3,4)&230&66&230&77&11&40{,}480&36{,}591&3{,}889\\
+(3,5)&6{,}856&618&6{,}763&780&162&2{,}049{,}944&1{,}475{,}772&546{,}365\\
+(4,3)&42&22&42&23&1&9{,}744&9{,}492&252\\
+(4,4)&1{,}798&317&1{,}798&338&21&845{,}060&691{,}279&153{,}781\\
+(5,3)&116&60&116&61&1&54{,}520&52{,}234&2{,}286\\
+(6,3)&242&111&242&112&1&201{,}828&189{,}584&12{,}244\\
+\end{array}
+\end{equation}
+$\preceq_W$-minimal $(G,W)$, $G$ connected, $|V|\le7$, $G\notin\hat{\mathcal R}(W)$; $+_m e$: path $u\,m\,v$ added to $e=uv$:
+\begin{equation}\label{eq:reach-w-minimal}
+\begin{gathered}
+\hat{\mathcal R}(W)=\{G:\ \mathrm{El}_W(V)\},\qquad \bar e:\ \text{edge of}\ K_4\ \text{disjoint from}\ e\ \ (\text{rim edge of}\ W_4\ \text{opposite to}\ e),\\
+K_4^P:\ \text{edges of a Hamiltonian path of}\ K_4\ \text{subdivided},\ W\ \text{the three new vertices};\\
+(K_4,V),\quad (W_4,\mathrm{rim}),\quad (K_5-e,\partial e),\quad (K_{2,2,2}-e,\partial e),\quad (K_5,\varnothing),\quad (K_{2,2,2},\varnothing),\quad K_4^{P},\\
+(K_4+_m e,\ m\cup\bar e),\quad (K_4+_m e+_{m'}\bar e,\ \{m,m'\}),\quad (W_4+_m e,\ m\cup\bar e),\quad (W_4+_m e+_{m'}\bar e,\ \{m,m'\})
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{brute force $=$ Theorem~\ref{thm:reach-w} on $4{,}240{,}776$ instances (with $W=\mathrm{biv}$, $W=V$), certificates on all $3{,}049{,}570$ positive ones; $\mathcal R(V)=\mathrm{SP}$ on $17{,}236/17{,}236$.}
+\origin{$|\mathcal R(\mathrm{biv})|=|\mathrm B|$ of \eqref{eq:reach} and Proposition~\ref{prop:reach-y0}; $|\mathcal G|-|\mathcal R(\varnothing)|$: $32$ at $(2,6)$ (last row of \eqref{eq:reach}), $1{,}125$ at $(2,7)$, $93$ at $(3,5)$; $\Delta$Y: $K_{2,2,2}\to B_2$ in $6$, $C_5\times K_2\to B_2$ in $10$ moves.}
+\origin{\eqref{eq:reach-w-kernel} $=$ evaluator, exact, Y0 in every plan: $12/12$ graphs with $\mathcal K\ne0$, $20/20$ with $\mathcal K=0$; Y0 at sourced vertices, source dropped: $13/14$ wrong ($\zeta_3$, $\zeta_5$ terms in the true values).}
+\origin{replay: \Repo{subject/foundations/reach/Y0REACH.md}.}

@@ -1,0 +1,132 @@
+{
+ "D": 3,
+ "n": 5,
+ "slice": [
+  2300,
+  4600
+ ],
+ "graphs": 2300,
+ "stats": {
+  "|W|=0": {
+   "instances": 2300,
+   "orbits": 2300,
+   "B_brute": 2298,
+   "B_dp": 2298,
+   "disagree": 0,
+   "states": 131165,
+   "ref_checked": 2300,
+   "ref_agree": 2300,
+   "tw3": 2298,
+   "tw3_notB": 0,
+   "ctrl_B": 2298,
+   "ctrl_B_notB": 0,
+   "sp": 275,
+   "cert_ok": 2298,
+   "usesY": 2298
+  },
+  "|W|=1": {
+   "instances": 27600,
+   "orbits": 25096,
+   "B_brute": 27576,
+   "B_dp": 27576,
+   "disagree": 0,
+   "states": 1323831,
+   "ref_checked": 25096,
+   "ref_agree": 25096,
+   "tw3": 27576,
+   "tw3_notB": 0,
+   "ctrl_B": 27576,
+   "ctrl_B_notB": 0,
+   "sp": 3300,
+   "cert_ok": 27576,
+   "usesY": 27568
+  },
+  "|W|=2": {
+   "instances": 151800,
+   "orbits": 132075,
+   "B_brute": 143539,
+   "B_dp": 143539,
+   "disagree": 0,
+   "states": 8743623,
+   "tw3": 151668,
+   "tw3_notB": 8129,
+   "ctrl_B": 151668,
+   "ctrl_B_notB": 8129,
+   "sp": 18150,
+   "cert_ok": 143539,
+   "usesY": 142255
+  },
+  "|W|=3": {
+   "instances": 506000,
+   "orbits": 425331,
+   "B_brute": 355942,
+   "B_dp": 355942,
+   "disagree": 0,
+   "states": 55013124,
+   "tw3": 505560,
+   "tw3_notB": 149618,
+   "ctrl_B": 505560,
+   "ctrl_B_notB": 149618,
+   "sp": 60500,
+   "cert_ok": 355942,
+   "usesY": 345497
+  },
+  "biv": {
+   "instances": 2300,
+   "orbits": 2300,
+   "B_brute": 339,
+   "B_dp": 339,
+   "disagree": 0,
+   "states": 569117,
+   "ref_checked": 2300,
+   "ref_agree": 2300,
+   "tw3": 2298,
+   "tw3_notB": 1959,
+   "ctrl_B": 2298,
+   "ctrl_B_notB": 1959,
+   "sp": 275,
+   "cert_ok": 339,
+   "usesY": 129
+  },
+  "all": {
+   "instances": 2300,
+   "orbits": 2300,
+   "B_brute": 275,
+   "B_dp": 275,
+   "disagree": 0,
+   "states": 213844,
+   "ref_checked": 2300,
+   "ref_agree": 2300,
+   "tw3": 2298,
+   "tw3_notB": 2023,
+   "ctrl_B": 2298,
+   "ctrl_B_notB": 2023,
+   "sp": 275,
+   "all_B_eq_sp": 2300,
+   "cert_ok": 275,
+   "usesY": 0
+  }
+ },
+ "biv_cores": {
+  "K4": 62,
+  "K4-2K4": 2
+ },
+ "nonB_cores": {
+  "W4": 527,
+  "(6,10)": 248,
+  "K4": 612,
+  "prism": 205,
+  "W5": 29,
+  "K5-e": 76,
+  "(7,11)": 109,
+  "K4-2K4": 35,
+  "K33+e": 58,
+  "K33": 55,
+  "(8,12)": 4,
+  "V8": 2,
+  "cube": 1
+ },
+ "tw4_cores": {
+  "V8": 2
+ }
+}

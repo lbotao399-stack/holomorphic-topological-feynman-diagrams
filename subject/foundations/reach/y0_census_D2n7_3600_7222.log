@@ -1,0 +1,13 @@
+== sweep D=2 n=7 graphs 3622 slice 3600:7222
+  all    instances    3622 orbits   3622  B brute     130  B dp     130  disagree 0  certified 130 (Y used 0)  tw<=3    3194  tw<=3 & not B   3064  ctrl(Y unrestricted) B    3194  ctrl B & not B   3064  states 32926  python brute 3622/3622  reference recursion 3622/3622
+  biv    instances    3622 orbits   3622  B brute    1491  B dp    1491  disagree 0  certified 1491 (Y used 1419)  tw<=3    3194  tw<=3 & not B   1703  ctrl(Y unrestricted) B    3194  ctrl B & not B   1703  states 97202  python brute 3622/3622  reference recursion 3622/3622
+  |W|=0  instances    3622 orbits   3622  B brute    3194  B dp    3194  disagree 0  certified 3194 (Y used 3194)  tw<=3    3194  tw<=3 & not B      0  ctrl(Y unrestricted) B    3194  ctrl B & not B      0  states 97109  python brute 3622/3622  reference recursion 3622/3622
+  |W|=1  instances   32598 orbits  29193  B brute   28746  B dp   28746  disagree 0  certified 28746 (Y used 28746)  tw<=3   28746  tw<=3 & not B      0  ctrl(Y unrestricted) B   28746  ctrl B & not B      0  states 699539  python brute 29193/29193  reference recursion 29193/29193
+  |W|=2  instances  130392 orbits 110473  B brute  100988  B dp  100988  disagree 0  certified 100988 (Y used 100687)  tw<=3  114984  tw<=3 & not B  13996  ctrl(Y unrestricted) B  114984  ctrl B & not B  13996  states 2359973  python brute 110473/110473  reference recursion 110473/110473
+  |W|=3  instances  304248 orbits 249127  B brute  160799  B dp  160799  disagree 0  certified 160799 (Y used 158310)  tw<=3  268296  tw<=3 & not B 107497  ctrl(Y unrestricted) B  268296  ctrl B & not B 107497  states 4939255  python brute 249127/249127  reference recursion 249127/249127
+  W=V: B = SP for 3622/3622 graphs
+  W=biv: SP 130, B 1491, B\SP 1361; cores of B\SP {'(7,12)': 244, 'K4': 207, '(8,13)': 195, '(8,14)': 159, 'W4': 142, '(6,10)': 79, '(7,13)': 63, '(7,11)': 56, '(6,11)': 51, 'K5-e': 48, 'K4-2K4': 27, 'W5': 24, 'K33+e': 24, 'K4+2K4': 19, 'prism': 10, 'K33': 4, '(6,12)': 3, 'W6': 3, 'K34': 2, '(9,15)': 1}
+  W=biv: cores of not-B {'(6,11)': 472, 'W4': 253, 'K5-e': 251, '(6,10)': 214, 'K4': 197, '(7,13)': 152, '(7,12)': 108, '(8,14)': 102, '(6,12)': 99, 'K33+e': 51, '(7,11)': 48, 'W5': 45, '(8,13)': 40, 'K4-2K4': 32, 'K4+2K4': 21, 'K5': 21, 'prism': 16, 'K33': 5, 'K222': 4}
+  W=0: tw>=4 (not B at W=0) 428, cores {'(8,14)': 102, '(7,13)': 87, '(6,11)': 73, '(7,12)': 52, '(6,12)': 49, '(8,13)': 40, 'K5': 21, 'K222': 4}
+  disagreements: []
+  time 162.5s
