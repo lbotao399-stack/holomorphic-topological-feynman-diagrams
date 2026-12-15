@@ -1,0 +1,9 @@
+# d8_q4_norm  2026-12-15 01:13:25
+GHT: coefficient of int omega_9[tr F^5] = nu/(1920*pi**4)
+Euclidean: 2 pi i nu (i/2pi)^5/5! = -nu/(1920*pi**4)    |.| equal to GHT: True
+SU(3): |a5| from T23 route = 3/(1280*pi**4)  from x55 route = 3/(1280*pi**4)  equal: True
+SU(3): |nu| = 9/2
+formal SU(N): x55 = -N**2/14400  |a5| = N/(3840*pi**4)  |nu| = N/2
+nu_eff = (n_L + n_R)/2 = 9/2 with n_R = n_L + 3  =>  n_L = [3] ; with nu_eff = -9/2: n_L = [-6]
+nu_eff = (n_L + n_R)/2 = N/2 with n_R = n_L + N  =>  n_L = [0] ; with nu_eff = -N/2: n_L = [-N]
+# done in 0.1 s

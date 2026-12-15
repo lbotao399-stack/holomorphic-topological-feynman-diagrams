@@ -1,0 +1,70 @@
+# d8_q2_small  2026-12-15 01:09:21
+primes [1048573, 1048571]
+sl_2: T5 = (5/6) T23 on sl_N: True; T5 = 0 on sl_N: True; dim C^7_inv >= 1, rank B = 1 (S8 = 100); primes agree on ranks: True
+   rank[B;t] - rank B: {'o': 0, 'Q55s': 0, 'Q55g': 0, 'Q2323s': 0, 'Q2323g': 0, 'Q523s': 0, 'Q523g': 0, 'R44': 0, 'V': 0, 'U': 0, 'K': 0}
+   SU(N): o = x Q55s                            solvable, cols dependent mod B (rank 0); fresh residual zero: True
+   U(N) sl-sector: o = x Q55g                   solvable, cols dependent mod B (rank 0); fresh residual zero: True
+   SU(N): o = x Q2323s                          solvable, cols dependent mod B (rank 0); fresh residual zero: True
+   o = x R44 + y V + z U (<= 3 traces)          solvable, cols dependent mod B (rank 0); fresh residual zero: True
+   SU(N) + 3-trace: o = x Q55s + y V + z U      solvable, cols dependent mod B (rank 0); fresh residual zero: True
+   U(N) + (4|4): o = x Q55g + y R44             solvable, cols dependent mod B (rank 0); fresh residual zero: True
+   Q55s = y o                                   solvable, cols dependent mod B (rank 0); fresh residual zero: True
+   Q2323s = y o                                 solvable, cols dependent mod B (rank 0); fresh residual zero: True
+   R44 = y o                                    solvable, cols dependent mod B (rank 0); fresh residual zero: True
+   V = y o                                      solvable, cols dependent mod B (rank 0); fresh residual zero: True
+   U = y o                                      solvable, cols dependent mod B (rank 0); fresh residual zero: True
+   K = y o                                      solvable, cols dependent mod B (rank 0); fresh residual zero: True
+   Q55g = y o                                   solvable, cols dependent mod B (rank 0); fresh residual zero: True
+   Q2323g = y o                                 solvable, cols dependent mod B (rank 0); fresh residual zero: True
+sl_3: T5 = (5/6) T23 on sl_N: True; T5 = 0 on sl_N: False; dim C^7_inv >= 14, rank B = 13 (S8 = 100); primes agree on ranks: True
+   rank[B;t] - rank B: {'o': 1, 'Q55s': 1, 'Q55g': 0, 'Q2323s': 1, 'Q2323g': 0, 'Q523s': 1, 'Q523g': 0, 'R44': 1, 'V': 1, 'U': 1, 'K': 1}
+   SU(N): o = x Q55s                            x = [Fraction(-9, 1600)]  (fresh residual zero: True, True)
+   U(N) sl-sector: o = x Q55g                   NOT solvable (rank of cols mod B = 0); other prime: same
+   SU(N): o = x Q2323s                          x = [Fraction(-1, 256)]  (fresh residual zero: True, True)
+   o = x R44 + y V + z U (<= 3 traces)          solvable, cols dependent mod B (rank 1); fresh residual zero: True
+   SU(N) + 3-trace: o = x Q55s + y V + z U      solvable, cols dependent mod B (rank 1); fresh residual zero: True
+   U(N) + (4|4): o = x Q55g + y R44             solvable, cols dependent mod B (rank 1); fresh residual zero: True
+   Q55s = y o                                   x = [Fraction(-1600, 9)]  (fresh residual zero: True, True)
+   Q2323s = y o                                 x = [Fraction(-256, 1)]  (fresh residual zero: True, True)
+   R44 = y o                                    x = [Fraction(128, 3)]  (fresh residual zero: True, True)
+   V = y o                                      x = [Fraction(256, 3)]  (fresh residual zero: True, True)
+   U = y o                                      x = [Fraction(-64, 3)]  (fresh residual zero: True, True)
+   K = y o                                      x = [Fraction(512, 3)]  (fresh residual zero: True, True)
+   Q55g = y o                                   x = [Fraction(0, 1)]  (fresh residual zero: True, True)
+   Q2323g = y o                                 x = [Fraction(0, 1)]  (fresh residual zero: True, True)
+sl_4: T5 = (5/6) T23 on sl_N: True; T5 = 0 on sl_N: False; dim C^7_inv >= 35, rank B = 32 (S8 = 220); primes agree on ranks: True
+   rank[B;t] - rank B: {'o': 1, 'Q55s': 1, 'Q55g': 0, 'Q2323s': 1, 'Q2323g': 1, 'Q523s': 1, 'Q523g': 0, 'R44': 1, 'V': 1, 'U': 1, 'K': 1}
+   SU(N): o = x Q55s                            NOT solvable (rank of cols mod B = 1); other prime: same
+   U(N) sl-sector: o = x Q55g                   NOT solvable (rank of cols mod B = 0); other prime: same
+   SU(N): o = x Q2323s                          NOT solvable (rank of cols mod B = 1); other prime: same
+   o = x R44 + y V + z U (<= 3 traces)          solvable, cols dependent mod B (rank 2); fresh residual zero: True
+   SU(N) + 3-trace: o = x Q55s + y V + z U      solvable, cols dependent mod B (rank 2); fresh residual zero: True
+   U(N) + (4|4): o = x Q55g + y R44             NOT solvable (rank of cols mod B = 1); other prime: same
+   Q55s = y o                                   NOT solvable (rank of cols mod B = 1); other prime: same
+   Q2323s = y o                                 NOT solvable (rank of cols mod B = 1); other prime: same
+   R44 = y o                                    NOT solvable (rank of cols mod B = 1); other prime: same
+   V = y o                                      NOT solvable (rank of cols mod B = 1); other prime: same
+   U = y o                                      NOT solvable (rank of cols mod B = 1); other prime: same
+   K = y o                                      NOT solvable (rank of cols mod B = 1); other prime: same
+   Q55g = y o                                   x = [Fraction(0, 1)]  (fresh residual zero: True, True)
+   Q2323g = y o                                 NOT solvable (rank of cols mod B = 1); other prime: same
+sl_5: T5 = (5/6) T23 on sl_N: False; T5 = 0 on sl_N: False; dim C^7_inv >= 37, rank B = 34 (S8 = 220); primes agree on ranks: True
+   rank[B;t] - rank B: {'o': 1, 'Q55s': 1, 'Q55g': 0, 'Q2323s': 1, 'Q2323g': 1, 'Q523s': 1, 'Q523g': 0, 'R44': 1, 'V': 1, 'U': 1, 'K': 1}
+   SU(N): o = x Q55s                            NOT solvable (rank of cols mod B = 1); other prime: same
+   U(N) sl-sector: o = x Q55g                   NOT solvable (rank of cols mod B = 0); other prime: same
+   SU(N): o = x Q2323s                          NOT solvable (rank of cols mod B = 1); other prime: same
+   o = x R44 + y V + z U (<= 3 traces)          x = [Fraction(5, 1152), Fraction(1, 192), Fraction(-1, 48)]  (fresh residual zero: True, True)
+   SU(N) + 3-trace: o = x Q55s + y V + z U      x = [Fraction(-1, 576), Fraction(1, 192), Fraction(-1, 48)]  (fresh residual zero: True, True)
+   U(N) + (4|4): o = x Q55g + y R44             NOT solvable (rank of cols mod B = 1); other prime: same
+   Q55s = y o                                   NOT solvable (rank of cols mod B = 1); other prime: same
+   Q2323s = y o                                 NOT solvable (rank of cols mod B = 1); other prime: same
+   R44 = y o                                    NOT solvable (rank of cols mod B = 1); other prime: same
+   V = y o                                      NOT solvable (rank of cols mod B = 1); other prime: same
+   U = y o                                      NOT solvable (rank of cols mod B = 1); other prime: same
+   K = y o                                      NOT solvable (rank of cols mod B = 1); other prime: same
+   Q55g = y o                                   x = [Fraction(0, 1)]  (fresh residual zero: True, True)
+   Q2323g = y o                                 NOT solvable (rank of cols mod B = 1); other prime: same
+   SU(N): o = Q55s, Q523s, Q2323s               x = [Fraction(-25, 576), Fraction(5, 144), Fraction(-5, 144)]  (fresh residual zero: True, True)
+      Veronese x523^2 - x55 x2323 = -25/82944
+   U(N): o = Q55g, Q523g, Q2323g                NOT solvable (rank of cols mod B = 1); other prime: same
+# done in 214.0 s

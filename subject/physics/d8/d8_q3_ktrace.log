@@ -1,0 +1,16 @@
+# d8_q3_ktrace  2026-12-15 01:13:12
+types [(8,), (6, 2), (5, 3), (4, 4), (4, 2, 2), (3, 3, 2), (2, 2, 2, 2)]  (I,J) pairs 2485  rank B 34  C^9 coordinates 640
+type (8,)          : 2485 nonzero cochains, span dim 64
+type (6, 2)        : 2205 nonzero cochains, span dim 35
+type (5, 3)        : 2485 nonzero cochains, span dim 32
+type (4, 4)        : 2443 nonzero cochains, span dim 20
+type (4, 2, 2)     : 1953 nonzero cochains, span dim 15
+type (3, 3, 2)     : 2169 nonzero cochains, span dim 11
+type (2, 2, 2, 2)  : 1563 nonzero cochains, span dim 2
+dim C^8 (all types) = 179  rank d on it = 141
+F_1: dim S_k = 64, dim (S_k cap Z) = 14, dim F_k = 0; contains R44 False, V False, U False, K False
+F_2: dim S_k = 151, dim (S_k cap Z) = 31, dim F_k = 1; contains R44 True, V False, U False, K False
+F_3: dim S_k = 177, dim (S_k cap Z) = 37, dim F_k = 3; contains R44 True, V True, U True, K False
+   F_3 == span(R44, V, U): True
+F_4: dim S_k = 179, dim (S_k cap Z) = 38, dim F_k = 4; contains R44 True, V True, U True, K True
+# done in 11.7 s

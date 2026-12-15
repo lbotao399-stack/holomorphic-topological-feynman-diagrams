@@ -120,6 +120,9 @@ Higher couplings of the quantum line from ordered Ward integrals; other defect f
 **C6 (Open–closed and Kodaira–Spencer)** [open] (Paper II)
 The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange graphs on $\mathbb C^3$; fifth-order matrix elements on $\mathbb C^{3|2}$ and the fourth-order colour-valued square on $\mathbb C^{4|1}$.
 
+**C7 (Twisted D8-branes: nine-dimensional Chern–Simons and the Romans mass)** [partial]
+$(H,T)=(4,1)$, minimal twist of 9d $\mathcal N=1$ SYM (ESW Thm 5.2). Checked 2026-12-15 ([record](physics/d8/D8.md), replayed identically): $[\omega_9]_{(4,4,1)}=d^4z\wedge\varepsilon^{ijkl}\mathrm{STr}(A,\partial_iA,\partial_jA,\partial_kA,\partial_lA)=J_1|_{T=\mathrm{STr}X^5}$ (5-point term proved; Q-closed completion on the D8 assumed); $[o']=\tfrac N{1152}R_{44}+\tfrac1{192}V-\tfrac1{48}U$, $[Q^{55}_{\mathfrak{sl}}]=-\tfrac{25}{2N}R_{44}$, $[Q^{55}_{\mathfrak{gl}}]=0$ (proved); through $\hbar^2$ with $m\int\omega_9$ alone: $\mathfrak{su}_2,\mathfrak{sp}_1,\mathfrak{so}_4,\mathfrak u_1$ consistent, $\mathfrak{su}_3$ iff $a_5^2=9\varepsilon U'/(1600\cdot1024\pi^8)$, $\mathfrak u_{N\ge3}$, $\mathfrak{su}_{N\ge4}$, $\mathfrak{so}_{2n\ge6}$, $\mathfrak{sp}_{n\ge2}$, $E_{6,7,8}$ inconsistent; $\mathcal F_1=0$, $\mathcal F_2=\langle R_{44}\rangle$, $\mathcal F_3=\langle R_{44},V,U\rangle$, $\mathcal F_4=H^8$; GHT coefficient $\nu/(1920\pi^4)$ $\Rightarrow$ $|\nu|=9/2$ for $\mathfrak{su}_3$. Open: $\varepsilon U'$ (reality of $a$); absolute $(4,1)$ constant; which Romans flux enters a D8's own CS term; whether the Stückelberg $\mathfrak u_1$ is gauged in the twist; the three-D8 + one closed cubic vertex amplitude for $(1/192)V-(1/48)U$; $\mathfrak u_2$ with external $\mathfrak u_1$ legs.
+
 ## D. Computation
 
 **D1 (Universal evaluator)** [partial]
