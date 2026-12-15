@@ -1,5 +1,7 @@
 # SU(2) N=4 threshold class O_0: d_1, d_2 (and closed completion through ħ^4), exact over Q
 
+Reproduction of the author's result: [quantum-lifts-results](https://github.com/lbotao399-stack/quantum-lifts-results) (README 2026-10-21; supplement §S8 "The SU(2) threshold class and its graviton hair").
+
 Tags: [lit] = literature, [drv] = derivation here, [chk] = exact machine check here (log named).
 
 ## 0. Literature [lit]
@@ -8,7 +10,8 @@ Tags: [lit] = literature, [drv] = derivation here, [chk] = exact machine check h
 - arXiv:2304.10155: explicit representative O_0 = ε^{p1p2p3}(φ^m·ψ_{p1})(φ^n·ψ_{p2})(ψ_m·ψ_n×ψ_{p3}).
 - arXiv:2306.04693 (Budzik–Murali–Vieira), fn. 5: the first higher-loop correction of arXiv:2306.01039 preserves O_0. This is d_1 = 0. The task cites "BMV 2306.04673"; that number is Chang–Feng–Lin–Tao.
 - arXiv:2606.27955: Q_1 O_0 ∈ im Q_0 by finite-field linear algebra (d_1 = 0). No d_2.
-- LLC arXiv:2611.24160 and supplement: Q_2 O_0 ≠ 0, Q_2O_0 + Q_1O_1 = −Q_0O_2 (d_2 = 0), closed completion through ħ^4. Census: at level 24 the only non-graviton block is (4,4,4;0,0)_7, with h = 1.
+- [quantum-lifts-results](https://github.com/lbotao399-stack/quantum-lifts-results) (B. Li, README 2026-10-21; supplement §S8, eqs. eq-threshold-completion, b-00834, b-00838, b-00840): Q_2O_0 ≠ 0, Q_2O_0 + Q_1O_1 = −Q_0O_2, d_2 = 0, closed completion Σ_{r≤4}ħ^rO_r with explicit O_4 (O_1..O_3 in its archive), r ≥ 5 terminated by deg_θ = 12 − 3r, all orders [Q]; same census: P39, X40 all orders, O_1 lifted at one loop.
+- LLC arXiv:2611.24160 and supplement (= the supplement above): Q_2 O_0 ≠ 0, Q_2O_0 + Q_1O_1 = −Q_0O_2 (d_2 = 0), closed completion through ħ^4. Census: at level 24 the only non-graviton block is (4,4,4;0,0)_7, with h = 1.
 
 ## 1. Conventions
 
@@ -133,15 +136,12 @@ Joint system Σ_{a=0}^{m−1} Q̃_aÕ_{m−a} = −Q̃_mO_0, m = 1..4, unknowns 
   - rank d_1 : H(T5) → H(V5) = 0.
 - **Q² = 0 on the actual sector maps.** Q̃_0² = 0 on (4,4,4;0,0)_6→_8, S5→S7 and T5→T7. Q̃_1(ker Q̃_0|S6) is Q̃_0-closed. Q̃_2O_0 + Q̃_1Õ_1 is Q̃_0-closed.
 
-## 7. New versus literature
+## 7. Relation to the author's result
 
-- **Not new.** The statements d_1[O_0] = 0 (arXiv:2306.04693 fn. 5, arXiv:2606.27955), d_2[O_0] = 0 and the completion through ħ^4 (LLC and supplement).
-- **New here.**
-  - An independent exact-over-Q rederivation with a separate implementation of Q̃_0, …, Q̃_4: n4su2.py, which uses only the htk fan moments and the LLC formula.
-  - G-singlet reduction with E_1 dimensions 1, 5, 11 at (4,4,4;0,0)_7, S6, T6.
-  - Explicit Õ_1 and Õ_2, verified as polynomial identities in the full (non-singlet) word space.
-  - The observation that d_2 = 0 requires the cancellation of Q̃_2O_0 against Q̃_1Õ_1.
-  - Graviton d_1/d_2 controls at the same level.
+- **Prior result.** Every physical statement of §§4–5 is in [quantum-lifts-results](https://github.com/lbotao399-stack/quantum-lifts-results) §S8: d_1 = d_2 = 0, Q̃_2O_0 ≠ 0 and its cancellation against Q̃_1Õ_1, closed completion through ħ^4, termination at r ≥ 5, O_0 ∈ E_∞. The graviton classes at level 24 are in its census.
+- **Agreement.** Supplement table b-00834 (letters 7,6,5,4,3; deg_θ 12,9,6,3,0; derivatives 0,2,4,6,8) = sectors (4,4,4;0,0)_7, S6, T5, V4, W3 here.
+- **Here.** A second implementation (n4su2.py, htk fan moments) reproduces it exact over Q.
+- **O_4.** Supplement O_4 ≠ 0 (three ∂^8c^3 terms); here Õ_4 = 0. Both are admissible (Õ_3 shifts by ker Q̃_0|V4); not compared term by term.
 - **Literature correction.** "Budzik–Murali–Vieira 2306.04673" should be 2306.04693; 2306.04673 is Chang–Feng–Lin–Tao.
 
 ## 8. Limits

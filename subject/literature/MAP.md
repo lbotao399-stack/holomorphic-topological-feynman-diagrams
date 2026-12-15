@@ -10,7 +10,7 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 
 | paper | statements | reproduced (qualified) | not reproduced | inapplicable | REPO disagrees |
 |---|---|---|---|---|---|
-| arXiv:2611.24160 (sources/LLC_main.tex) | 215 | 119 (51) | 79 | 15 | 2 |
+| arXiv:2611.24160 (sources/LLC_main.tex) | 215 | 120 (51) | 78 | 15 | 2 |
 | arXiv:2207.14321 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (Operatope) | 73 | 55 (11) | 5 | 8 | 5 |
 | arXiv:2401.08113v4 Wang | 31 | 19 (8) | 6 | 5 | 1 |
 | arXiv:2403.13049 Gaiotto–Kulp–Wu | 60 | 45 (14) | 2 | 9 | 4 |
@@ -21,7 +21,7 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 | arXiv:2201.02595 Costello–Paquette | 50 | 8 (5) | 16 | 25 | 1 |
 | arXiv:2204.05301 Costello–Paquette | 36 | 12 (11) | 12 | 11 | 1 |
 | arXiv:2306.01039 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (semi-chiral) | 45 | 4 (2) | 12 | 29 | 0 |
-| total | 669 | 337 (124) | 168 | 142 | 22 |
+| total | 669 | 338 (124) | 167 | 142 | 22 |
 
 ## New reproductions (this directory)
 
@@ -134,7 +134,7 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 | A20 | charge tuples printed in tab-census-overview, local-ch9-su-classes, local-ch9-sosp-classes | 21 tuples $(E;R_I;J_L,J_R)$ and levels, e.g. $(4,4,4;0,0)_7\mapsto(\frac{19}2;\frac32^3;\frac52,0)$, level 24 | reproduced (charges; level checked for the example) · `subject/literature/repro_llc_arithmetic.log:9` · [lit_llc] PASS · eq-E-charges (code/holography/charges.py) reproduce the printed (E;R_I;J_L,J_R) of all 29 tuples (21 distinct sectors) in the three tables; level 24 for (4,4,4;0,0)_7 |
 | A21 | tab-census-overview (Table, l.450) | thresholds and lift counts per theory | not reproduced (census computation (companion repo or long runs); no replay run here) |
 | A22 | tab-su-frontier (Table, l.503) | no trace relation for $2(E+J_L)\le2N+1$; scans complete through 33, 30, 28, 28, 30, 31/33/34, 36 | not reproduced (census computation (companion repo or long runs); no replay run here) |
-| A23 | local-ch9-su-classes (Table, l.530), row $\mathcal O_0$ | $SU(2)$ $(4,4,4;0,0)_7$, level 24: completion closed through $\hbar^4$; survives $[\mathbb Q]$ | not reproduced · replay FAIL: rc 1: needs cache O{m}_p{q}.pkl (s4_chain.py output), absent from REPO |
+| A23 | local-ch9-su-classes (Table, l.530), row $\mathcal O_0$ | $SU(2)$ $(4,4,4;0,0)_7$, level 24: completion closed through $\hbar^4$; survives $[\mathbb Q]$ | reproduced (second implementation, exact over $\mathbb Q$; $\mathcal O_r$ coefficients not compared) · `subject/physics/bps/bps_full.log`, `bps_d2.log` · source: [quantum-lifts-results](https://github.com/lbotao399-stack/quantum-lifts-results) supplement §S8 |
 | A24 | local-ch9-su-classes, row $\mathcal O_1$ (l.~540) | $(6,6,6;0,0)_9$, level 36: $d_1\ne0$ $[p,p']$ | not reproduced (census computation (companion repo or long runs); no replay run here) |
 | A25 | local-ch9-su-classes, rows P39, X40, $X_7^a$ + partner $(0,0,0;5,5)_7$, $F_1$, $(5,4,4;1,1)_{10}$, $(7,4,4;1,0)_{11}$, $(6,4,4;1,1)_{11}$, $(7,5,4;1,0)_{11}$, $B_1$ | $H_Q$, $H_{QC}$, $f$, $d_r$ data, $R_k\in\mathrm{im}\,Q_0$ | not reproduced (census computation (companion repo or long runs); no replay run here) |
 | A26 | local-ch9-su-classes, $SU(4)$ row | $(4,2,2;2,2)_9$: $f=1$ $[\mathbb Q]$, $C$-odd; $d_1$ from all 453 classes of $(5,3,3;1,1)_9$ has rank 0 | not reproduced (census computation (companion repo or long runs); no replay run here) |
