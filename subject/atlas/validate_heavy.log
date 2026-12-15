@@ -13,3 +13,15 @@ H=3 T=0 n=5 exact bare     X00314 fixed    PASS  fast:sp 1.1 s | GUARD: exit 0, 
 H=2 T=0 n=6 exact word     X32831 fixed    SKIP  - 1100.6 s | GUARD: exit 0, peak rss 1545 MB, wall 1100.6 s | wall 1100 s
 H=2 T=0 n=6 exact word     X32833 fixed    SKIP  - 1978.2 s | GUARD KILL: rss 543 MB, wall 1225 s | GUARD KILL: rss 543 MB, wall 1225 s
 H=2 T=0 n=6 exact word     X32797 fixed    SKIP  - 1358.5 s | GUARD KILL: rss 571 MB, wall 1115 s | GUARD KILL: rss 571 MB, wall 1115 s
+
+# word strata, complete (PID 37658 ended):
+== heavy strata: seed 20261214, first 3 entries per stratum queue (validate_db.select order); wall 1100 s, rss 1800 MB; strata word
+H=2 T=0 n=6 exact word     X32831 fixed    SKIP  - 1100.6 s | GUARD: exit 0, peak rss 1545 MB, wall 1100.6 s | wall 1100 s
+H=2 T=0 n=6 exact word     X32833 fixed    SKIP  - 1978.2 s | GUARD KILL: rss 543 MB, wall 1225 s | GUARD KILL: rss 543 MB, wall 1225 s
+H=2 T=0 n=6 exact word     X32797 fixed    SKIP  - 1358.5 s | GUARD KILL: rss 571 MB, wall 1115 s | GUARD KILL: rss 571 MB, wall 1115 s
+H=3 T=0 n=5 exact word     X31460 fixed    SKIP  - 1115.3 s | GUARD KILL: rss 87 MB, wall 1115 s | GUARD KILL: rss 87 MB, wall 1115 s
+H=3 T=0 n=5 exact word     X07005 fixed    SKIP  - 1115.5 s | GUARD KILL: rss 85 MB, wall 1115 s | GUARD KILL: rss 85 MB, wall 1115 s
+H=3 T=0 n=5 exact word     X27789 fixed    PASS  scalar-periods 29.2 s | GUARD: exit 0, peak rss 618 MB, wall 29.1 s
+== H=2 T=0 n=6 exact word     SKIP SKIP SKIP
+== H=3 T=0 n=5 exact word     SKIP SKIP PASS
+== total PASS 1, FAIL 0, other 5; strata with a PASS: 1/2
