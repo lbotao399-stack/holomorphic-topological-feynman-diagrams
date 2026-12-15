@@ -6,12 +6,13 @@ An archive of exact Feynman-diagram calculations in holomorphic–topological fi
 
 | to | open |
 |---|---|
-| read the work as one text | [Exact Feynman diagrams of twisted supersymmetric theories](papers/unified/main.pdf) (314 pages) |
+| read the main results | [Exact Feynman diagrams of twisted supersymmetric theories, core version](papers/core/main.pdf) (102 pages): core contribution and physical results; computational steps link to the full version and to the repository |
+| read the complete text | [Exact Feynman diagrams of twisted supersymmetric theories, full version](papers/unified/main.pdf) (314 pages): every result with its calculation |
 | look up a result | [`catalogue/results.tsv`](catalogue/results.tsv): 311 records with statement, scope, status and page |
 | browse by spacetime dimension | [`catalogue/by-dimension.md`](catalogue/by-dimension.md) |
 | browse by method | [`catalogue/by-method.md`](catalogue/by-method.md) |
 | see what is open | [`catalogue/open_problems.tsv`](catalogue/open_problems.tsv): 70 records |
-| find the folder behind a result | [`catalogue/folders.tsv`](catalogue/folders.tsv): 207 folders with title, collection and paper section |
+| find the folder behind a result | [`catalogue/folders.tsv`](catalogue/folders.tsv): 208 folders with title, collection and paper section |
 | list all manuscripts | [`catalogue/documents.md`](catalogue/documents.md) |
 | re-run a check | [`catalogue/replay.md`](catalogue/replay.md) |
 | follow the work by date | [`HISTORY.md`](HISTORY.md) |
@@ -82,7 +83,7 @@ Older folder reports use [chk] exact check, [drv] derived, [src] taken from a so
 
 | folder | holds |
 |---|---|
-| [`papers/`](papers/) | the unified paper, Papers I–III, the evaluation paper, the reader converter |
+| [`papers/`](papers/) | the core and full versions of the unified paper, Papers I–III, the evaluation paper, the reader converter |
 | [`subject/`](subject/) | foundations text, graph atlas, evaluator, fast routes, physical benchmarks, independent verification, literature map, [problem list](subject/PROBLEMS.md), [score](subject/SCORE.md) |
 | [`explore/`](explore/) | research folders by topic, one folder per calculation |
 | [`deepen/`](deepen/) | 5d Chern–Simons computations |

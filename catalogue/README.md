@@ -6,7 +6,7 @@ Index of the archive. The three `.tsv` tables are records with one row per resul
 |---|---|---|
 | [`results.tsv`](results.tsv) | 311 | every result of the unified paper |
 | [`open_problems.tsv`](open_problems.tsv) | 70 | every open problem of the unified paper |
-| [`folders.tsv`](folders.tsv) | 207 | every folder to depth two, and every deeper folder with a report |
+| [`folders.tsv`](folders.tsv) | 208 | every folder to depth two, and every deeper folder with a report |
 | [`by-dimension.md`](by-dimension.md) | | results, open problems and folders of Sections 12–22, by dimension |
 | [`by-method.md`](by-method.md) | | results, open problems and folders of Sections 1–11, by method |
 | [`documents.md`](documents.md) | | all manuscripts with page counts |

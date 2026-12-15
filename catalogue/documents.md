@@ -6,9 +6,10 @@ Every manuscript in the archive, newest first within each group. Page counts are
 
 | document | pages | source | contents |
 |---|---|---|---|
-| [Exact Feynman diagrams of twisted supersymmetric theories](../papers/unified/main.pdf) | 314 | [`papers/unified/`](../papers/unified/) | the unified paper: framework, methods, theories from 1d to 11d, holography, branes, line defects; tables of all 311 results and 70 open problems |
+| [Exact Feynman diagrams of twisted supersymmetric theories, core version](../papers/core/main.pdf) | 102 | [`papers/core/`](../papers/core/) | core contribution and physical results: 121 results, 38 open problems; each computational step links to its block in the full version and its repository folder |
+| [Exact Feynman diagrams of twisted supersymmetric theories, full version](../papers/unified/main.pdf) | 314 | [`papers/unified/`](../papers/unified/) | framework, methods, theories from 1d to 11d, holography, branes, line defects; tables of all 311 results and 70 open problems |
 
-The unified paper merges the five documents marked "merged" below; it supersedes them where they differ.
+The full version merges the five documents marked "merged" below; it supersedes them where they differ.
 
 ## Papers
 
