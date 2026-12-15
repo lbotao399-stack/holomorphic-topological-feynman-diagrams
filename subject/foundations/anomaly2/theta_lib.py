@@ -130,3 +130,25 @@ def lam_list(l, lam, H):
     edges, lab = theta_graph(l)
     inv = {v: key for key, v in lab.items()}
     return [list(map(F, lam[inv[v]])) for v in range(len(lab) - 1)]
+
+
+def gamma_half(k):
+    """Gamma(k + 1/2) / sqrt(pi), k >= 0 integer."""
+    return F(factorial(2 * k), 4 ** k * factorial(k))
+
+
+def closed_form_t1(l, lam, H):
+    """T = 1 (D = H+1), kappa = 0: K_Theta(lam; 0) = pi * (returned rational); standard labelling.
+
+    K = (-1)^{C(H,2)+l1 l2+1} (1/2) prod_k Gamma(H+3/2-l_k) / (Gamma(H+3/2) prod_k (l_k-1)!) Sp(V1; V2 | V3).
+    """
+    l1, l2, l3 = l
+    D = H + 1
+    assert sum(l) == 2 * D + 1 and max(l) <= D
+    sign = -1 if (H * (H - 1) // 2 + l1 * l2 + 1) % 2 else 1
+    g = F(1)
+    for lk in l:
+        g *= gamma_half(H + 1 - lk) / factorial(lk - 1)
+    g /= gamma_half(H + 1)
+    V = [[lam[(k, j)] for j in range(1, l[k - 1])] for k in (1, 2, 3)]
+    return sign * F(1, 2) * g * split_pairing(V[0], V[1], V[2], H)

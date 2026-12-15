@@ -1,0 +1,7 @@
+rank h=4: 3 simple cores; this run: indices 0..2
+h=4 #0 |V|=5 |E|=8 W4     planar=1 vw=3 tier=F1 order=[0, 6, 3, 4, 2, 1, 5, 7] limits=[['0'], ['0'], ['0'], ['0'], ['-1', '0'], ['-1', '0'], ['-1']] tries=[('F1', True, 1)] 0.7s
+h=4 #1 |V|=6 |E|=9 prism  planar=1 vw=3 tier=F1 order=[0, 5, 6, 1, 3, 2, 4, 7, 8] limits=[['0'], ['0'], ['0'], ['-1', '0'], ['-1', '0', 'oo'], ['-1', '0'], ['-1', '0'], ['-1']] tries=[('F1', True, 1)] 6.2s
+h=4 #2 |V|=6 |E|=9 K33    planar=0 vw=4 tier=C2 order=[0, 5, 8, 1, 2, 6, 3, 4, 7] limits=[['0'], ['0'], ['0'], ['-1', '0', 'oo'], ['-1', '0', 'oo'], ['-1', '0'], ['-1', '0'], ['-1', '1']] tries=[('F1', False, 0), ('C1', False, 300), ('F2', False, 0), ('C2', True, 1)] 45.9s
+summary (h: tier counts): {"4": {"C2": 1, "F1": 2}}
+total 52.8s
+GUARD: exit 0, peak rss 827 MB, wall 53.3 s

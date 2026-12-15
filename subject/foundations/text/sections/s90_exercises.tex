@@ -144,3 +144,43 @@ ad+bc\ \text{even in }u_0,\ u_1;\qquad x=u_0-u_1,\ y=u_0+u_1,\ du_0\,du_1=\tfrac
 \int_{[0,\infty)^2}\frac{2(ad+bc)}{\sqrt{t_0t_1}}\,\frac{du_0\,du_1}{\pi}=\frac14\cdot\frac{2\eta}{\pi\sqrt{t_0t_1}}\cdot2\cdot\frac12\,\pi\sqrt{t_0t_1}=\frac\eta2 .\qedhere
 \end{gather*}
 \end{proof}
+
+\begin{calculation}[Exercise 11: the two-loop theta at $H=1$]\label{ex:theta111}
+$(H,T)=(1,0)$, $\Theta_{111}$: vertices $w=0$, $u=v_*=1$, three edges $0\to1$. Show from Theorem~\ref{thm:theta}
+\begin{equation}\label{eq:ex-theta111}
+\rbox{\mathcal K_{\Theta_{111}}(\lambda;0)=\frac{\lambda_0^2}{2}=\mathcal K_{B_3}(\lambda;0)}
+\end{equation}
+\end{calculation}
+\begin{proof}[Solution]
+\eqref{eq:theta-data}, $\ell_k=1$, $\bar\ell_k=0$, $\bm\lambda_k=\varnothing$, $\varphi_0=1$, $\varphi_1=0$:
+\begin{equation*}
+\bar\lambda_\star=\lambda_0,\qquad \operatorname{Sp}(\lambda_0;\lambda_0\,|\,\varnothing)=[\lambda_0]\,[\lambda_0]=\lambda_0^2,\qquad
+\mathcal K_{\Theta_{111}}=(-1)^{\binom22+1}\,\frac{0!^3}{2!\,0!^3}\,\lambda_0^2=\frac{\lambda_0^2}2 ;
+\end{equation*}
+Calculation~\ref{calc:banana}, $n=2$: $\lambda_0^2/2!$. \qedhere
+\end{proof}
+\origin{check: \Repo{subject/foundations/anomaly2/check_lemmas.py} ($\mathcal K_{\Theta_{111}}=\lambda_w^2/2$, $3/3$).}
+
+\begin{calculation}[Exercise 12: one-loop exactness of 2d chiral anomalies]\label{ex:weight2d}
+$(H,T)=(1,0)$, holomorphic BF $(B,A)$ with $\beta\gamma$, $bc$ matter. Show
+\begin{equation}\label{eq:ex-weight2d}
+\rbox{\mathcal I=\langle B,[A,A]\rangle+\beta A\gamma+bAc:\qquad \mathcal O_n=0,\quad Q_n\mathcal I=0\qquad(n\ge2)}
+\end{equation}
+\end{calculation}
+\begin{proof}[Solution]
+Lemma~\ref{lem:weight}, $\mathrm{wt}(B,\beta,b)=1$, $\mathrm{wt}(A,\gamma,c)=0$:
+\begin{equation*}
+\begin{gathered}\langle B,A\rangle,\ \langle\beta,\gamma\rangle,\ \langle b,c\rangle:\ 1+0=1;\qquad \mathrm{wt}\,\langle B,[A,A]\rangle=\mathrm{wt}(\beta A\gamma)=\mathrm{wt}(bAc)=1;\\ \mathrm{wt}\ge0\ \Rightarrow\ \mathcal O_{n\ge2}=0,\ \ Q_{n\ge2}\mathcal I=0 .\end{gathered}\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{calculation}[Exercise 13: a normal form and its period]\label{ex:nfK4}
+$\Gamma$: $K_4$ with edge $01$ subdivided at a vertex $v$ ($|V|=5$, $|I|=7$). Show
+\begin{equation}\label{eq:ex-nfK4}
+\rbox{\begin{gathered}\mathrm{nf}(\Gamma)=K_4,\qquad \#\text{moves}=1\le2|V|-5,\\ I_q(\Gamma;\alpha)=B(\alpha_{0v},\alpha_{v1})\,I_q\big(K_4;\alpha_C\big),\quad \alpha_C(01)=\alpha_{0v}+\alpha_{v1}\end{gathered}}
+\end{equation}
+\end{calculation}
+\begin{proof}[Solution]
+$\deg v=2$: $\mathrm S_v\Gamma=K_4$; $K_4$ simple, $\delta=3$: irreducible; Theorem~\ref{thm:reach-nf}: $\mathrm{nf}(\Gamma)=K_4$; Proposition~\ref{prop:reach-cost}: $|I|-|E_{K_4}|=1$; \eqref{eq:reach-period}, series rule. \qedhere
+\end{proof}
+\origin{check: \Repo{subject/verification/v10f_reach_kernel.py} ($K_4$ with edge $01$ subdivided, numeric, $6/6$).}

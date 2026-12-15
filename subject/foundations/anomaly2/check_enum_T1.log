@@ -1,0 +1,14 @@
+H=0 T=1 D=1 |V|=2 |I|=3: labelled tree+2 candidates 1; iso classes 1 (admissible 1)
+      admissible classes = [(1, 1, 1)] ; prop:G2T1 = [(1, 1, 1)] ; pebble game = own test on n/a/1 classes ; OK
+H=1 T=1 D=2 |V|=4 |I|=5: labelled tree+2 candidates 42; iso classes 11 (admissible 1)
+      admissible classes = [(1, 2, 2)] ; prop:G2T1 = [(1, 2, 2)] ; pebble game = own test on 11/11 classes ; OK
+H=2 T=1 D=3 |V|=6 |I|=7: labelled tree+2 candidates 720; iso classes 110 (admissible 2)
+      admissible classes = [(1, 3, 3), (2, 2, 3)] ; prop:G2T1 = [(1, 3, 3), (2, 2, 3)] ; pebble game = own test on 110/110 classes ; OK
+H=3 T=1 D=4 |V|=8 |I|=9: labelled tree+2 candidates 9338; iso classes 1067 (admissible 3)
+      admissible classes = [(1, 4, 4), (2, 3, 4), (3, 3, 3)] ; prop:G2T1 = [(1, 4, 4), (2, 3, 4), (3, 3, 3)] ; pebble game = own test on 1067/1067 classes ; OK
+H=4 T=1 D=5 |V|=10 |I|=11: labelled tree+2 candidates 109710; iso classes 10218 (admissible 4)
+      admissible classes = [(1, 5, 5), (2, 4, 5), (3, 3, 5), (3, 4, 4)] ; prop:G2T1 = [(1, 5, 5), (2, 4, 5), (3, 3, 5), (3, 4, 4)] ; pebble game = own test on 10218/10218 classes ; OK
+|G_{H,1}(2)| = p_{<=3}(H) = floor((H+3)^2/12 + 1/2), H<=40: True
+counts H=0..12: [1, 1, 2, 3, 4, 5, 7, 8, 10, 12, 14, 16, 19]
+RESULT check_enum_T1: PASS  (52.6 s)
+GUARD: exit 0, peak rss 182 MB, wall 53.4 s

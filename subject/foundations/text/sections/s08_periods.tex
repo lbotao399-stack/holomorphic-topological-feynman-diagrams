@@ -299,3 +299,141 @@ $R_{H,T,n}$: $\Q$-span of all source coefficients of $\lim_{\varepsilon\downarro
 \end{equation}
 \end{calculation}
 \origin{record and replays: \Repo{subject/foundations/extract_structure.md} (P1--P8).}
+\begin{axiom}[Hyperlogarithmic integration; imported \cite{Brown2009}]\label{ax:linred}
+$S\subset\Q[z_1,\dots,z_N]$ finite, $f=g_fz_r+h_f$, $\{\cdot\}^{\rm irr}$: irreducible factors over $\Q$, constants and monomials removed:
+\begin{equation}\label{eq:linred-sets}
+S_{(r)}=\big\{g_f,\ h_f,\ h_fg_{f'}-g_fh_{f'}\big\}^{\rm irr}_{f,f'\in S},\qquad S_{[1\dots k]}=\bigcap_{i\le k}\big(S_{[1\dots\widehat{i}\dots k]}\big)_{(i)}
+\end{equation}
+(a term with a polynomial nonlinear in $z_i$ omitted). Fubini reducible, unramified (Defs.~13, 16), $0\le k\le N-1$, $f=a\,z_{k+1}+b\in S_{[1\dots k]}$:
+\begin{equation}\label{eq:linred-hyp}
+\deg_{z_{k+1}}f\le1,\qquad \lim_{z_N\to0}\cdots\lim_{z_{k+2}\to0}\Big(-\frac ba\Big)\in\{0,-1,\infty\}.
+\end{equation}
+\begin{gather*}
+R_k=\Q\big[z_k,\dots,z_N,\ z_j^{-1},\ g^{-1}:\ g\in S_{[1\dots j-1]},\ j\ge k\big],\\ \mathcal Z_{\le w}=\operatorname{span}_\Q\big\{\zeta(n_1,\dots,n_r):\ n_r\ge2,\ \textstyle\sum_in_i\le w\big\}
+\end{gather*}
+(eq.~(37)); $L(R_k)$: Def.~28; weight of $\mathcal Z_{\le a}\otimes L(R_k)_{\le b}$: $a+b$ (Def.~29); with \eqref{eq:linred-hyp}:
+\begin{equation}\label{eq:linred}
+\begin{gathered}
+\text{Thm.~30:}\quad f\in L(R_k)_{\le n}\ \Rightarrow\ \exists!\,F\in R^+_k\otimes_{R_k}L(R_k)_{\le n+1},\quad \partial_{z_k}F=f,\quad \operatorname{Reg}_{z_k=0}F=0;\\
+\text{Thm.~31:}\quad \operatorname{RReg}_{z_k=\infty}F\in\mathcal Z\otimes_\Q L(R_{k+1});\\
+\text{§5.5:}\quad f_k\in\mathcal Z\otimes L(R_k)\ \text{of weight}\le w,\quad \int_{(0,\infty)^{N-k+1}}|f_k|<\infty:\\
+f_{k+1}=\operatorname{RReg}_{z_k=\infty}F_k\ \text{of weight}\le w+1,\qquad \int_{(0,\infty)^{N-k+1}}f_k=\int_{(0,\infty)^{N-k}}f_{k+1};\\
+\int_0^\infty f_N\,dz_N=\operatorname{Reg}_{z_N=\infty}F_N\in\mathcal Z_{\le w+1}.
+\end{gathered}
+\end{equation}
+\end{axiom}
+\origin{\cite{Brown2009}: Defs.~13, 16, 28, 29, eq.~(37), Thms.~30, 31 (any Fubini reducible $S$, §5.2); §5.5 (algorithm, unnumbered): ``the weight of the integrand increases by at most one at each integration''.}
+\origin{not imported: Thms.~18, 19 of \cite{Brown2009} (graph integrals $I(G)$ only), compatibility-graph sets \cite{Brown2010,Panzer2015,MooreYeats2017}, letters at roots of unity; scope: \Repo{subject/foundations/periods/RING.md} §1.}
+
+\begin{lemma}[Window supersets]\label{lem:ring-window}
+$w\ge1$, $A_{()}=S$, $s=(s_1,\dots,s_k)$, $J(s)$: positions $i>k-w$ with $A_{s\setminus s_i}$ defined and linear in $z_{s_i}$; $A_s$ defined iff $J(s)\ne\varnothing$:
+\begin{equation}\label{eq:ring-window}
+A_s=\bigcap_{i\in J(s)}\big(A_{s\setminus s_i}\big)_{(s_i)}\ \supseteq\ S_{[s]},\qquad \eqref{eq:linred-hyp}\ \text{for all }f\in A_{(1\dots k)}\ \Rightarrow\ \eqref{eq:linred-hyp}\ \text{for }S.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{Monotone} $S\subseteq S'$: $S_{(r)}\subseteq S'_{(r)}$ (elements and pairs of $S$ are elements and pairs of $S'$).
+\step{2}{Induction} $S_{[s\setminus s_i]}\subseteq A_{s\setminus s_i}$; $A_{s\setminus s_i}$ linear in $z_{s_i}$ $\Rightarrow$ $S_{[s\setminus s_i]}$ linear in $z_{s_i}$; $J_S(s)$: all positions whose term is defined for $S$:
+\begin{equation*}
+J(s)\subseteq J_S(s),\qquad A_s\supseteq\bigcap_{i\in J(s)}\big(S_{[s\setminus s_i]}\big)_{(s_i)}\supseteq\bigcap_{i\in J_S(s)}\big(S_{[s\setminus s_i]}\big)_{(s_i)}=S_{[s]}.
+\end{equation*}
+\step{3}{Hypotheses} \eqref{eq:linred-hyp} is a condition on each $f$; $S_{[1\dots k]}\subseteq A_{(1\dots k)}$. \qedhere
+\end{proof}
+
+\begin{lemma}[Weight count]\label{lem:ring-weight}
+$S$ with \eqref{eq:linred-hyp}, $f_2\in R_2$, $\int_{(0,\infty)^{N-1}}|f_2|<\infty$:
+\begin{equation}\label{eq:ring-weight}
+\int_{(0,\infty)^{N-1}}f_2\,dz_2\cdots dz_N\in\mathcal Z_{\le N-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{Start} $f_2\in R_2\subset L(R_2)_{\le0}$ (Def.~28, $L_\varnothing=1$).
+\step{2}{Iterate} \eqref{eq:linred}, §5.5, $k=2,\dots,N-1$: $f_k\in\mathcal Z\otimes L(R_k)$ of weight $\le k-2$, $\int f_2=\int f_k$.
+\step{3}{Last} \eqref{eq:linred}, §5.5, $k=N$: $\int f_2=\operatorname{Reg}_{z_N=\infty}F_N\in\mathcal Z_{\le N-1}$. \qedhere
+\end{proof}
+
+\begin{lemma}[Convergent monomials]\label{lem:ring-monomial}
+$T=0$, $\Gamma\in\mathcal G_{H,0}(n)$, $m$ finite, $q'=H(n+1)+|m|$, $h(S)$: cycle rank of $S\subseteq I$; every monomial $t^{\alpha-\mathbf 1}$ of $Q$:
+\begin{equation}\label{eq:ring-monomial}
+\Omega_\Gamma\prod_{(e,i)\in m}y^i_e=Q(t,\lambda)\,U^{-q'}\,\iota_E\textstyle\bigwedge_edt_e,\qquad \displaystyle\sum_{e\in S}\alpha_e\ge q'h(S)+|S|-Hh(S)\ge q'h(S)+1\quad(\varnothing\ne S\subsetneq I).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{Trees} Kirchhoff (Proposition~\ref{prop:nspcost}, Step 3), $B^{\mathsf T}y^{\mathcal T,i}=\lambda^i$ on the tree $\mathcal T$; $|\mathcal T\cap S|\le|V(S)|-c(S)$:
+\begin{equation*}
+U\,y^i_e=\sum_{\mathcal T}\prod_{f\notin\mathcal T}t_f\;y^{\mathcal T,i}_e,\qquad \deg_S\prod_{f\notin\mathcal T}t_f=|S\setminus\mathcal T|\ge h(S).
+\end{equation*}
+\step{2}{Degree} \eqref{eq:Omega}: $U^{q'}\Omega_\Gamma\prod y=\prod_{i,r}\sum_eC_{re}\,Uy^i_e\,dt_e\prod Uy$, $Hn+|m|$ factors $Uy$; Proposition~\ref{prop:spcost}, Step 2: $Q=\pm f_k/t_k$, $k\notin S$:
+\begin{equation*}
+\deg_S\big(t^{\alpha-\mathbf 1}\big)\ge(Hn+|m|)\,h(S).
+\end{equation*}
+\step{3}{Count} \eqref{eq:local}, $D=H$: $|S|\ge Hh(S)+c(S)$; $q'=Hn+|m|+H$:
+\begin{equation*}
+\sum_{e\in S}\alpha_e=\deg_S\big(t^{\alpha-\mathbf 1}\big)+|S|\ge(Hn+|m|)h(S)+Hh(S)+1=q'h(S)+1.\qedhere
+\end{equation*}
+\end{proof}
+\origin{check: $Uy=\sum_{\mathcal T}$, $Q=\pm f_0/t_0=\pm f_1/t_1$, all monomials convergent: $9/9$ cases ($H=2,3$, $n\le4$, words $|m|\le3$, $\le621{,}363$ monomials): \Repo{subject/foundations/periods/check_monomials.log}.}
+
+\begin{theorem}[Periods of $T=0$ kernels through five loops]\label{thm:ring}
+$C$ simple, $\delta(C)\ge3$, $N_C=|E_C|$; $\mathsf C_{\rm F}$: cores with $h_C\le5$ marked in \eqref{eq:ring-cores}; $\mathsf U=\{C:h_C\le5\}\setminus\mathsf C_{\rm F}=\{K_{3,3},\ K_{3,3}+e,\ C_{5,8},\ C_{5,9},\ C_{5,10},\ C_{5,11},\ Q_3,\ V_8\}$:
+\begin{equation}\label{eq:ring-thm}
+\rbox{\begin{gathered}
+w(H,n)=\max\big(0,\ \min(2n-2,(H-1)n+2)+n-3\big),\\
+C\in\mathsf C_{\rm F}:\qquad\mathcal P_q(C)\subseteq\mathcal Z_{\le N_C-2}\ \ (q\in\mathbb Z),\qquad
+[\lambda^\beta]\mathcal K_\Gamma(\lambda;m)\in\mathcal Z_{\le N_C-2}\ \ \big(\Gamma\in\mathcal G_{H,0}(n),\ \mathrm{nf}(\Gamma)=C\big),\\
+n\le5,\ H\ge1:\qquad R^{\rm F}_{H,0,n}:=\operatorname{span}_\Q\big\{[\lambda^\beta]\mathcal K_\Gamma:\ \Gamma\in\mathcal G_{H,0}(n),\ \mathrm{nf}(\Gamma)\notin\mathsf U\big\}\subseteq\mathcal Z_{\le w(H,n)},\\
+R^{\rm F}_{H,0,n}=R_{H,0,n}\ \ (n\le3),\qquad \Q\big[R^{\rm F}_{H,0,1},\dots,R^{\rm F}_{H,0,5}\big]\subseteq\mathcal Z
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{First integration} $\alpha$ convergent, \eqref{eq:Pq} at $S=\{\sigma_1\}$, $E\setminus\{\sigma_1\}$: $0<a:=\alpha_{\sigma_1}<q$; $U_C=A\,t_{\sigma_1}+B$, $A=U_{C\setminus\sigma_1}$, $B=U_{C/\sigma_1}$:
+\begin{equation*}
+\int_0^\infty t^{a-1}(At+B)^{-q}\,dt=B(a,q-a)\,A^{-a}B^{a-q},\qquad B(a,q-a)\in\Q,\qquad A,B\in t^{\mathbb Z_{\ge0}}\textstyle\prod S_{[\sigma_1]}.
+\end{equation*}
+\step{2}{Remaining} $t_{\sigma_{N_C}}=1$, $z_j=t_{\sigma_j}$, $N=N_C-1$, $S=\{U_C\}$; Tonelli; \eqref{eq:linred-hyp} by \eqref{eq:ring-cores} and Lemma~\ref{lem:ring-window}; $f_2=B(a,q-a)A^{-a}B^{a-q}\prod_{j\ge2}z_j^{\alpha_{\sigma_j}-1}\in R_2$; Lemma~\ref{lem:ring-weight}: $I_q(C;\alpha)\in\mathcal Z_{\le N_C-2}$.
+\step{3}{Kernels} \eqref{eq:reach-kernel-core}, $T=0$: $q'\in\mathbb Z$, $c_{\beta\alpha}\in\Q$, $B(x_j,y_j)$ at integers $\in\Q$, $\alpha_C$ convergent (Lemma~\ref{lem:ring-monomial}); $\mathrm{nf}(\Gamma)=B_2$: $\Q$.
+\step{4}{Cores} Theorem~\ref{thm:reach-nf}: $C$ simple, $\delta\ge3$, $2$-connected, $h_C\le n$; open ear decomposition, last ear an edge $e$; $C-e$, degree-$2$ vertices suppressed:
+\begin{equation*}
+\begin{gathered}
+C=C'+\text{ear between two points of }C',\qquad h_{C'}=h_C-1,\qquad \delta(C')\ge3,\qquad C'=B_3\ (h_C=3);\\
+\#\{C:\ h_C=3,4,5\}=1,\,3,\,14\quad\text{(Calculation~\ref{calc:ring-cores})},\qquad \mathsf U\cap\{h_C\le3\}=\varnothing.
+\end{gathered}
+\end{equation*}
+\step{5}{Weight} $2N_C\ge3|V_C|$, $N_C=|V_C|+h_C-1$, $\#\mathrm S=|V_\Gamma|-|V_C|$, $|V_\Gamma|=(H-1)n+2$:
+\begin{equation*}
+|V_C|\le\min\big(2h_C-2,\ (H-1)n+2\big),\qquad N_C-2=|V_C|+h_C-3\le w(H,n).
+\end{equation*}
+\step{6}{Ring} $\mathcal Z_{\le a}\,\mathcal Z_{\le b}\subseteq\mathcal Z_{\le a+b}$ (stuffle). \qedhere
+\end{proof}
+\origin{$\mathsf U$: $K_{3,3}$ conditional in Theorem~\ref{thm:three}; compatibility-graph certificates in \eqref{eq:ring-cores} outside Axiom~\ref{ax:linred}. $T=1$: $q'\in\tfrac12+\mathbb Z$, $U^{-q'}\notin R_1$; known: Theorems~\ref{thm:half}, \ref{thm:sp}; $(\ast,1,\ge6)$ open.}
+
+\begin{calculation}[Certificates of the cores with $h\le5$]\label{calc:ring-cores}
+$\mathrm F$: Fubini, $\mathrm C$: compatibility graphs, ${}^{(3)}$: \eqref{eq:ring-window}, $w=3$; final letters $\{0,-1,\infty\}$ ($p=1$), $\{0,\pm1,\infty\}$ ($p=2$); Thm: $\mathsf C_{\rm F}$; A4 \cite{PaperI}:
+\begin{equation}\label{eq:ring-cores}
+\begin{array}{cl|ccc|cc|c|cc}
+h&C&(|V|,|E|)&\text{planar}&\mathrm{vw}&\text{sets}&p&\text{Thm}&|E|-2&\text{A4}\\\hline
+3&K_4&(4,6)&\checkmark&3&\mathrm{F}&1&\checkmark&4&3\\
+4&W_4&(5,8)&\checkmark&3&\mathrm{F}&1&\checkmark&6&5\\
+4&\mathrm{prism}&(6,9)&\checkmark&3&\mathrm{F}&1&\checkmark&7&5\\
+4&K_{3,3}&(6,9)&&4&\mathrm{C}&2&&7&5\\
+5&K_5-e&(5,9)&\checkmark&3&\mathrm{F}&1&\checkmark&7&5\\
+5&K_{3,3}+e&(6,10)&&4&\mathrm{C}&2&&8&7\\
+5&G_{6,10}&(6,10)&\checkmark&3&\mathrm{F}&1&\checkmark&8&7\\
+5&W_5&(6,10)&\checkmark&3&\mathrm{F}&1&\checkmark&8&7\\
+5&C_{5,4}&(6,10)&\checkmark&3&\mathrm{F}&1&\checkmark&8&7\\
+5&C_{5,5}&(7,11)&\checkmark&3&\mathrm{F}&1&\checkmark&9&7\\
+5&C_{5,6}&(7,11)&\checkmark&3&\mathrm{F}&1&\checkmark&9&7\\
+5&C_{5,7}&(7,11)&\checkmark&3&\mathrm{F}&1&\checkmark&9&7\\
+5&C_{5,8}&(7,11)&&4&\text{--}&\text{--}&&9&7\\
+5&C_{5,9}&(8,12)&\checkmark&3&\mathrm{C}^{(3)}&1&&10&7\\
+5&C_{5,10}&(8,12)&\checkmark&3&\text{--}&\text{--}&&10&7\\
+5&C_{5,11}&(8,12)&&4&\text{--}&\text{--}&&10&7\\
+5&Q_3&(8,12)&\checkmark&4&\text{--}&\text{--}&&10&7\\
+5&V_8&(8,12)&&4&\text{--}&\text{--}&&10&7
+\end{array}
+\end{equation}
+$C_{5,k}$: $k$-th simple core of rank $5$ in \Repo{subject/atlas/atlas_lib.py}; $n=6$, $H\ge2$: $\mathrm{nf}(\Gamma)=K_{3,4}$ occurs, no compatibility-graph reduction of $\{U\}$ \cite{MooreYeats2017}.
+\end{calculation}
+\origin{orders, sets, limits, logs: \Repo{subject/foundations/periods/RING.md} §5.}
+\origin{atlas, $T=0$: $32{,}396$ values ($28{,}072$ in the scope of Theorem~\ref{thm:ring}): MZV labels $32{,}396$, weight $\le N_C-2$: $32{,}396$, $\le w(H,n)$: $32{,}396$, $\le$ A4: $32{,}396$; \Repo{subject/foundations/periods/check_atlas_ring.log}.}

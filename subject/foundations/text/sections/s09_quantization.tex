@@ -451,6 +451,121 @@ input: scripts in \Repo{subject/foundations/anomaly2}, exact rationals; output: 
 \end{calculation}
 \origin{replay in that folder: \texttt{check\_enum.py}, \texttt{check\_kernels.py}, \texttt{check\_lemmas.py}, logs \texttt{*.log}; record \texttt{ANOMALY2.md}.}
 
+\begin{proposition}[Two-loop graphs, $T=1$]\label{prop:G2T1}
+$T=1$, $D=H+1$; $\Theta_{\ell_1\ell_2\ell_3}$, $p_{\le3}$ as in Proposition~\ref{prop:G2}:
+\begin{equation}\label{eq:G2T1}
+\rbox{\begin{gathered}
+\mathcal G_{H,1}(2)=\mathcal G_{H+1,0}(2)=\big\{\Theta_{\ell_1\ell_2\ell_3}:\ 1\le\ell_1\le\ell_2\le\ell_3\le H+1,\ \ \ell_1+\ell_2+\ell_3=2H+3\big\},\\
+|\mathcal G_{H,1}(2)|=p_{\le3}(H)=\Big\lfloor\frac{(H+3)^2}{12}+\frac12\Big\rfloor
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\eqref{eq:admissible} depends on $(H,T)$ through $D$ only; Proposition~\ref{prop:G2}, Steps 1--5, with $H\to D$:
+\begin{equation*}
+|V|=2D,\qquad |I|=2D+1,\qquad f(V(Z_{ij}))=D-\ell_k,\qquad \bar\ell_k=D-\ell_k,\qquad \textstyle\sum_k\bar\ell_k=D-1=H .\qedhere
+\end{equation*}
+\end{proof}
+\origin{replay: \Repo{subject/foundations/anomaly2/check_enum_T1.py} (all multigraphs with $|V|=2D$, $|I|=2D+1$, $H\le4$; pebble game at $D$; count $H\le40$).}
+
+\begin{theorem}[Theta kernels, $T=1$]\label{thm:thetaT1}
+$\Theta=\Theta_{\ell_1\ell_2\ell_3}\in\mathcal G_{H,1}(2)$; labels, $\bm\lambda_k$, $\operatorname{Sp}$ of Theorem~\ref{thm:theta}; $\kappa=0$; $\bar\ell_k=H+1-\ell_k$:
+\begin{equation}\label{eq:thetaT1}
+\rbox{\begin{aligned}
+\mathcal K_\Theta(\lambda;0)&=\frac{(-1)^{\binom H2+\ell_1\ell_2+1}}2\,\frac{\Gamma(\bar\ell_1+\frac12)\,\Gamma(\bar\ell_2+\frac12)\,\Gamma(\bar\ell_3+\frac12)}{\Gamma(H+\frac32)\,(\ell_1-1)!\,(\ell_2-1)!\,(\ell_3-1)!}\,\operatorname{Sp}\big(\bm\lambda_1;\bm\lambda_2\,\big|\,\bm\lambda_3\big)\\
+&=(-1)^{\binom H2+\ell_1\ell_2+1}\,\frac{2\pi\,(H+1)!}{(2H+2)!}\,\prod_{k=1}^3\frac{(2\bar\ell_k)!}{\bar\ell_k!\,(\ell_k-1)!}\,\operatorname{Sp}\big(\bm\lambda_1;\bm\lambda_2\,\big|\,\bm\lambda_3\big)
+\end{aligned}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Data} Theorem~\ref{thm:theta}, Steps 1--3 (independent of $T$); Theorem~\ref{thm:bv}, Step 1, $n=2$; $\epsilon_\Theta=(-1)^{\ell_2-1}$:
+\begin{gather*}
+\Omega_\Theta=\rho_2\wedge U^{-H}\prod_{i,r}\psi^i_r=(-1)^{(\ell_2-1)H+\binom H2}\,\rho_2\wedge dI^1_1\wedge\cdots\wedge dI^H_1\wedge dI^1_2\wedge\cdots\wedge dI^H_2,\\
+\iota_E\textstyle\bigwedge_edt_e=\epsilon_\Theta J_+\,d\gamma_1\wedge d\gamma_2\wedge ds_{1\bullet}\wedge ds_{2\bullet}\wedge ds_{3\bullet},\qquad J_+>0 .
+\end{gather*}
+\step{2}{Euler form} $C=(\epsilon_\Theta c_1,c_2)$, $c_1^{\mathsf T}t\,c_2=T_3$; \eqref{eq:forms}; $T_k=R/\gamma_k$, $E=R\,\partial_R$:
+\begin{gather*}
+M=\begin{pmatrix}T_1+T_3&\epsilon_\Theta T_3\\\epsilon_\Theta T_3&T_2+T_3\end{pmatrix},\qquad U=T_1T_2+T_1T_3+T_2T_3=\frac{R^2}{\gamma_1\gamma_2\gamma_3},\\
+\Pf A=A_{12}=\frac{\epsilon_\Theta}{2U}\,\iota_E\big(dT_1\wedge dT_2\wedge dT_3\big)=\frac{\epsilon_\Theta}{2U}\,\iota_E\frac{R^2\,dR\wedge d\gamma_1\wedge d\gamma_2}{(\gamma_1\gamma_2\gamma_3)^2},\\
+\rho_2=U^{-\frac12}\Pf A=\frac{\epsilon_\Theta\,d\gamma_1\wedge d\gamma_2}{2\sqrt{\gamma_1\gamma_2\gamma_3}} .
+\end{gather*}
+\step{3}{Jacobian} $\rho_2\wedge d\gamma_q=0$: $ds$-components of $dI_q$; columns $(k,j)$ in label order; $\hat\gamma$, $\hat e_k$, $\pi$, blocks of Theorem~\ref{thm:theta}, Step 4:
+\begin{gather*}
+d_sI_q=\sum_{k,j}(\gamma_q-\delta_{qk})\,\lambda_{v_{k,j}}\,ds_{k,j},\qquad F(\gamma):=\det\big[(\hat\gamma-\pi\hat e_k)\otimes\lambda_{v_{k,j}}\big],\qquad \deg F=2H,\\
+\gamma_1^{\bar\ell_1}\mid F:\ a^1\in\gamma_1\C[\gamma]\ \text{off }P_1,\ \ H\ \text{columns in block }1;\qquad \gamma_2^{\bar\ell_2}\mid F:\ a^2\in\gamma_2\C[\gamma]\ \text{off }P_2;\\
+\gamma_3^{\bar\ell_3}\mid F:\ \text{rows }(a^1+a^2,\,a^2),\ \ a^1+a^2=-\gamma_3\ \text{on }P_1,P_2;\\
+\pi^H\mid F:\ \text{fewer than }H\ \text{factors }\pi\ \Rightarrow\ >H\ \text{columns in }\hat\gamma\otimes\C^H;\\
+F=c\,\gamma_1^{\bar\ell_1}\gamma_2^{\bar\ell_2}\gamma_3^{\bar\ell_3}\pi^H,\qquad c=\big[\gamma_1^{\bar\ell_1}\gamma_2^{\bar\ell_2}\gamma_3^{\ell_1+\ell_2-2}\big]F;\\
+P_1\subset\text{block }1,\quad P_2\subset\text{block }2:\qquad c=(-1)^{\ell_1+\ell_2+(\ell_2-1)\bar\ell_1}\operatorname{Sp}\big(\bm\lambda_1;\bm\lambda_2\,\big|\,\bm\lambda_3\big).
+\end{gather*}
+\step{4}{Integral} $\pi=1$, $\operatorname{vol}\triangle_m=1/m!$; Dirichlet integral; $\Gamma(\tfrac12+\mathbb Z_{\ge0})\subset\Q\sqrt\pi$ (Theorem~\ref{thm:sp}, Step 4):
+\begin{gather*}
+\mathcal K_\Theta(\lambda;0)=\epsilon_\Theta(-1)^{(\ell_2-1)H+\binom H2}\,\frac{\epsilon_\Theta\,c}{2\prod_k(\ell_k-1)!}\int_{\gamma_1,\gamma_2>0,\ \gamma_1+\gamma_2<1}\prod_k\gamma_k^{\bar\ell_k-\frac12}\,d\gamma_1d\gamma_2,\\
+\int\prod_k\gamma_k^{\bar\ell_k-\frac12}\,d\gamma_1d\gamma_2=\frac{\prod_k\Gamma(\bar\ell_k+\frac12)}{\Gamma(H+\frac32)}\quad\Big(\sum_k\bar\ell_k=H\Big),\qquad \Gamma(m+\tfrac12)=\frac{(2m)!\,\sqrt\pi}{4^m\,m!};\\
+2(\ell_2-1)+(\ell_2-1)H+\tbinom H2+\ell_1+\ell_2+(\ell_2-1)\bar\ell_1\equiv\tbinom H2+\ell_1\ell_2+1\pmod 2 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{replay: \Repo{subject/foundations/anomaly2/check_kernels_T1.py}; Steps 1--4 exact at random points; \eqref{eq:thetaT1} $=$ \texttt{evaluate()}, $H\le4$; $\Gamma$-factor: \Repo{explore/twoloop-universal/VERIFY.md} (C5).}
+
+\begin{theorem}[Two-loop anomaly, $T=1$]\label{thm:omega2T1}
+$T=1$, $\kappa=0$; $\mathfrak g$, $f$, $\mathcal I$, $\mathfrak f_\Theta$, $\tau$, $\operatorname{sgn}(\tau)$, $\mathcal O_n$ as in Theorem~\ref{thm:omega2}; legs $x_1,\dots,x_{2H}$, sources $\lambda_1,\dots,\lambda_{2H}$; $N^{(1)}_2\ne0$:
+\begin{equation}\label{eq:omega2T1-def}
+\omega_2=N^{(1)}_2\sum_{\Theta\in\mathcal G_{H,1}(2)}\frac1{|\mathrm{Aut}\,\Theta|}\sum_\tau\operatorname{sgn}(\tau)\,\mathcal K_\Theta(\lambda_\tau;0)\,\mathfrak f_\Theta(x_\tau)
+\end{equation}
+$N^{(1)}_2$: loop normalization, not fixed by the text; it fixes the overall factor of $\omega_2$ and enters no statement below.
+\begin{equation}\label{eq:omega2T1}
+\rbox{\begin{gathered}
+\mathcal O_2=\omega_2;\qquad \mathcal O_0=0\ \Rightarrow\ Q_0\mathcal O_2=0;\qquad \text{class of Lemma~\ref{lem:weight}}:\ \mathcal O_2=0;\\
+H=0:\ \partial_x\omega_2=0;\qquad \mathfrak g\ \text{Lie algebra},\ H=1:\ \omega_2=0;\\
+H=2:\ \ \omega_2=\frac{\pi N^{(1)}_2}{240}\sum_{\tau\in S_4}\operatorname{sgn}(\tau)\,[\lambda_{\tau1},\lambda_{\tau2}]\,[\lambda_{\tau3},\lambda_{\tau4}]\,\big(2\,\mathfrak f_{\Theta_{223}}-3\,\mathfrak f_{\Theta_{133}}\big)(x_\tau);\\
+H=2,\ \mathfrak g\ \text{simple},\ \mathfrak g\not\cong\mathfrak{sl}_2:\ \ [\omega_2]\ne0
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Graphs} Theorem~\ref{thm:omega2}, Step 1, with Proposition~\ref{prop:G2T1}: $\mathcal O_2=\{\mathcal I^{2H+2}\}/(2H+2)!$, slots $v_{k,j}$, $\sum_k(\ell_k-1)=2H$.
+\step{2}{Consistency} Corollary~\ref{cor:bv}: \eqref{eq:linf} at $T=1$; Theorem~\ref{thm:omega2}, Step 2; Corollary~\ref{cor:selection}: $Q_1=0$:
+\begin{equation*}
+Q_0\mathcal O_2+Q_1\mathcal O_1+Q_2\mathcal O_0=0\ \Rightarrow\ Q_0\mathcal O_2=-Q_2\mathcal O_0 .
+\end{equation*}
+\step{3}{$H\le1$} Lemma~\ref{lem:weight}. $\Theta_{111}$: no slot. $\Theta_{122}$: slots $v_{2,1},v_{3,1}$; \eqref{eq:thetaT1}; $f$ alternating, $\beta\leftrightarrow\gamma$:
+\begin{gather*}
+\mathcal K_{\Theta_{122}}(\lambda;0)=-\tfrac\pi3\,\lambda_{v_{2,1}}\lambda_{v_{3,1}},\qquad
+\mathfrak f_{\Theta_{122}}(x_1,x_2)=\sum f(t^\alpha,t^\beta,t^\gamma)\,f\big(t_\alpha,[x_1,t_\beta],[x_2,t_\gamma]\big)=\mathfrak f_{\Theta_{122}}(x_2,x_1),\\
+\textstyle\sum_{\tau\in S_2}\operatorname{sgn}(\tau)\,\mathcal K_{\Theta_{122}}(\lambda_\tau;0)\,\mathfrak f_{\Theta_{122}}(x_\tau)=\mathcal K_{\Theta_{122}}(\lambda;0)\big(\mathfrak f_{\Theta_{122}}(x_1,x_2)-\mathfrak f_{\Theta_{122}}(x_2,x_1)\big)=0 .
+\end{gather*}
+\step{4}{$H=2$} $\mathcal G_{2,1}(2)=\{\Theta_{133},\Theta_{223}\}$, $|\mathrm{Aut}|=4$; \eqref{eq:thetaT1}; $[a,c][b,d]-[a,d][b,c]=[a,b][c,d]$; slots in label order:
+\begin{gather*}
+\mathcal K_{\Theta_{133}}=-\tfrac\pi{20}\,[\lambda_{v_{2,1}},\lambda_{v_{2,2}}]\,[\lambda_{v_{3,1}},\lambda_{v_{3,2}}],\qquad
+\mathcal K_{\Theta_{223}}=\tfrac\pi{30}\,[\lambda_{v_{1,1}},\lambda_{v_{2,1}}]\,[\lambda_{v_{3,1}},\lambda_{v_{3,2}}],\\
+\tfrac14\big({-\tfrac\pi{20}},\tfrac\pi{30}\big)=\tfrac\pi{240}(-3,2);\qquad W_\Theta,\ F_\Theta,\ \nu,\ o_2\ \text{of \cite{PaperII}};\\
+\text{same network, }f\ \text{alternating}:\ \ \mathfrak f_\Theta=\sigma_\Theta W_\Theta,\quad \sigma_\Theta\in\{\pm1\}\ \text{independent of }\mathfrak g;\\
+\mathfrak{sl}_3:\ \sigma_{\Theta_{133}}=\sigma_{\Theta_{223}}=-1;\qquad \operatorname{alt}=\textstyle\sum_\tau\operatorname{sgn}(\tau)(\cdot)\circ\tau:\\
+\omega_2=-\dfrac{\pi N^{(1)}_2}{240}\big(2F_{223}-3F_{133}\big)=-\dfrac{N^{(1)}_2}\nu\,o_2,\qquad [o_2]\ne0\ \ (\cite{PaperII}) .\qedhere
+\end{gather*}
+\end{proof}
+\origin{\cite{PaperII}: \Repo{papers/II_supercharges/sec5_five_anomaly.tex} (eq:theta-kernels, eq:o2, eq:complete-theta-colors, Thm bare-anomaly); weight class at $T=1$: 5d $\mathcal N=2$ minimal twist (\cite{PaperII} Prop twist-BF).}
+
+\begin{calculation}[Two-loop checks, $T=1$]\label{calc:anom2T1}
+input: scripts in \Repo{subject/foundations/anomaly2}, exact rationals, $\pi$ as a label; output: passed/run.
+\begin{equation}\label{eq:anom2T1-checks}
+\begin{array}{lll}
+\text{statement}&\text{range}&\text{result}\\\hline
+\text{Prop.~\ref{prop:G2T1}, multigraphs }|V|=2D,\ |I|=2D+1&H\le4&1,11,110,1067,10218\ \text{classes}\\
+|\mathcal G_{H,1}(2)|=p_{\le3}(H)&H\le40&41/41\\
+\text{Thm.~\ref{thm:thetaT1}, Steps 1 (orientation), 2, 3; density }\Omega_\Theta&H\le4&22,11,33;\ 22\ \text{(all)}\\
+\text{Dirichlet integral, half-integer exponents}&H\le4&11/11\\
+\eqref{eq:thetaT1}=\texttt{evaluate()},\ \text{general; anomaly}&H\le4&33/33;\ 33/33\\
+\text{Calc.~\ref{calc:controls}: }\Theta_{1DD}&(0,1)\text{--}(5,1)&6/6\\
+\cite{PaperII}:\ \mathcal K_{\Theta_{133}},\,\mathcal K_{\Theta_{223}};\ \ \mathfrak f_\Theta=-W_\Theta&\mathfrak{sl}_{2,3,4}&6/6;\ 3/3\\
+\text{record }(1,1):\ \mathcal K_{\Theta_{122}}=\tfrac\pi3l^2\ \ (\lambda_{v_{2,1}}=-\lambda_{v_{3,1}}=l)&H=1&3/3\\
+H=1:\ \omega_2=0\ \ (\text{unsigned sum}\ne0)&\mathfrak{gl}_{2,3},\mathfrak{sl}_{2,3},\mathfrak{so}_4&10/10\ (10/10)\\
+H=2:\ \eqref{eq:omega2T1-def}=\text{boxed formula};\ \omega_2\ne0&\mathfrak{sl}_2,\mathfrak{sl}_3,\mathfrak{gl}_2&3/3;\ 3/3
+\end{array}
+\end{equation}
+\end{calculation}
+\origin{replay in that folder: \texttt{check\_enum\_T1.py}, \texttt{check\_kernels\_T1.py}, \texttt{check\_omega2\_T1.py}, logs \texttt{*\_T1.log}; record \texttt{ANOMALY2.md}.}
+
 \begin{calculation}[Status of $\mathbf Q^2=0$ by theory]\label{calc:nilp}
 proof: all orders, every $(H,T)$, QME as input: Theorem~\ref{thm:Qall}; rows below: QME status per theory; check: exact finite order.
 \begin{equation}\label{eq:nilp-table}

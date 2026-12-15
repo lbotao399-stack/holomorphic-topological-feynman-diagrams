@@ -97,3 +97,72 @@ PATH=/Users/libotao/MinerU/.venv/bin:$PATH PYTHONPATH=$HOME/Library/Python/3.13/
 3. CS-type $H\ge4$ and Lie superalgebras at $H=3$ (e.g. $\mathfrak g\otimes\Lambda[\theta_1,\theta_2]$): formula only; nonvanishing of every $\mathcal K_\Theta$ checked $H\le9$, not proved.
 4. $n\ge3$: $\mathcal G_{H,0}(n)$ not classified; $K_4$-subdivisions (non-SP, $\zeta(3)$) block the closed-form route of `thm:theta`; hCS on $\mathbb C^5$ has $\mathbf Q^2\neq0$ at $\hbar^3$. Extended to all $n$: `lem:rank`, `lem:weight`, $H=3$ even $n$.
 5. $Q_0\mathcal O_2=-Q_1\mathcal O_1$ not evaluated graph by graph here.
+
+# Two-loop anomaly at $T=1$
+
+Text: `s09_quantization.tex`, blocks after `calc:anom2`: `prop:G2T1`, `thm:thetaT1`, `thm:omega2T1`, `calc:anom2T1`.
+
+## G. Graphs — `prop:G2T1`
+
+$$
+\mathcal G_{H,1}(2)=\mathcal G_{H+1,0}(2)=\{\Theta_{\ell_1\ell_2\ell_3}:\ 1\le\ell_1\le\ell_2\le\ell_3\le H+1,\ \textstyle\sum\ell_k=2H+3\},\qquad
+|\mathcal G_{H,1}(2)|=p_{\le3}(H)=\lfloor (H+3)^2/12+1/2\rfloor .
+$$
+
+Proof: `eq:admissible` depends on $(H,T)$ only through $D$; `prop:G2` Steps 1–5 with $H\to D=H+1$ ($|V|=2D$, $|I|=2D+1$, $f(V(Z_{ij}))=D-\ell_k$, $\bar\ell_k=D-\ell_k$, $\sum\bar\ell_k=H$). Counts $H=0..12$: 1, 1, 2, 3, 4, 5, 7, 8, 10, 12, 14, 16, 19.
+
+## H. Kernels — `thm:thetaT1` ($\kappa=0$)
+
+Standard labelling of section B; $\bar\ell_k=H+1-\ell_k$:
+
+$$
+\mathcal K_\Theta(\lambda;0)=\frac{(-1)^{\binom H2+\ell_1\ell_2+1}}2\frac{\prod_k\Gamma(\bar\ell_k+\frac12)}{\Gamma(H+\frac32)\prod_k(\ell_k-1)!}\operatorname{Sp}(\boldsymbol\lambda_1;\boldsymbol\lambda_2|\boldsymbol\lambda_3)
+=(-1)^{\binom H2+\ell_1\ell_2+1}\frac{2\pi(H+1)!}{(2H+2)!}\prod_k\frac{(2\bar\ell_k)!}{\bar\ell_k!(\ell_k-1)!}\operatorname{Sp}(\boldsymbol\lambda_1;\boldsymbol\lambda_2|\boldsymbol\lambda_3).
+$$
+
+Independent of $\lambda_w,\lambda_u$; multilinear in the $2H$ slot sources; $\in\pi\,\mathbb Q[\lambda]$ ($k(\Theta)=1$, `cor:lowloop`). The $\Gamma$-factor is the PLAN/`explore/twoloop-universal` candidate $(D_\theta/2)\prod_P\Gamma(H+\frac32-n_P)/(n_P-1)!/\Gamma(H+\frac32)$ with $D_\theta=\det[(\Lambda_A;0),(\Lambda_B;\Lambda_B),(0;\Lambda_C)]=\pm\operatorname{Sp}$ (Laplace expansion on the first $H$ rows).
+
+| step | formula | check (`check_kernels_T1.log`) |
+|---|---|---|
+| 1 data | `thm:theta` Steps 1–3; $U^{-H}\prod\psi=\bigwedge dJ$ (`thm:bv` Step 1); $\iota_E\wedge dt=\epsilon_\Theta J_+d\gamma\,ds$, $\epsilon_\Theta=(-1)^{\ell_2-1}$ | U2 orientation 22/22 |
+| 2 Euler form | $C=(\epsilon_\Theta c_1,c_2)$, $\operatorname{Pf}A=A_{12}=\epsilon_\Theta\iota_E(dT_1dT_2dT_3)/(2U)$, $U=R^2/(\gamma_1\gamma_2\gamma_3)$, $\rho_2=\epsilon_\Theta\,d\gamma_1d\gamma_2/(2\sqrt{\gamma_1\gamma_2\gamma_3})$ | U1 11/11, U2 $U$ 22/22 |
+| 3 Jacobian | only $ds$-components of $dI_q$ survive; $F=\det[(\hat\gamma-\pi\hat e_k)\otimes\lambda_{v_{k,j}}]=c\,\gamma^{\bar\ell}\pi^H$, $c=(-1)^{\ell_1+\ell_2+(\ell_2-1)\bar\ell_1}\operatorname{Sp}$ | U3 33/33 |
+| 1–3 density | $U^{-H}(\operatorname{Pf}A\wedge\prod\psi)(\partial_{\gamma_1},\partial_{\gamma_2},\partial_s)=\epsilon_\Theta(-1)^{(\ell_2-1)H+\binom H2}RF/(2\gamma_1\gamma_2\gamma_3)$ (rational form of $\Omega_\Theta$, $U^{1/2}=R(\gamma_1\gamma_2\gamma_3)^{-1/2}$) | U2 22/22 |
+| 4 integral | $\operatorname{vol}\triangle_m=1/m!$; Dirichlet with exponents $\bar\ell_k-\frac12$; $\Gamma(\frac12+\mathbb Z_{\ge0})\subset\mathbb Q\sqrt\pi$ (`thm:sp` Step 4); sign sum $\equiv\binom H2+\ell_1\ell_2+1$ | U4 11/11 (mpmath, 20 digits) |
+| value | closed form $=$ `evaluate(edges,H,1,lam)`, value label `pi^1` | U5 33/33 general, 33/33 anomaly, $H\le4$ |
+| controls | `calc:controls` (s04) $\Theta_{1DD}$ at $(0,1)$–$(5,1)$: htk exact value and position-space value ($K_{\rm pos}=\varsigma K$, sign field) | U6a 6/6 |
+| | Paper II (2,1): $K_{133}=-\frac\pi{20}[p_0p_1][p_2p_3]$, $K_{223}=\frac\pi{30}[p_0p_1][p_2p_3]$ (Plücker), $K/|\mathrm{Aut}|=\frac\pi{240}(-3,2)$ = eq:o2 weights | U6b 6/6, 1/1 |
+| | `explore/circuit-general/ht-d2` §3.3 (1,1): $K_{\rm tadpole(3,0)}=\frac\pi3l^2$ $=\mathcal K_{\Theta_{122}}$ at $\lambda_{v_{2,1}}=-\lambda_{v_{3,1}}=l$ | U6c 3/3 |
+
+The proof is a direct chart computation (as at $T=0$); its only integral is the Dirichlet/Beta reduction of `thm:sp` Steps 1–2 at half-integer exponents, no averaging step: at $T=1$ the Jacobian does not depend on $s$.
+
+## I. $\omega_2$ — `thm:omega2T1`
+
+$$
+\omega_2=N^{(1)}_2\sum_{\Theta\in\mathcal G_{H,1}(2)}\frac1{|\mathrm{Aut}\,\Theta|}\sum_\tau\operatorname{sgn}(\tau)\mathcal K_\Theta(\lambda_\tau;0)\mathfrak f_\Theta(x_\tau)\quad(2H\text{ legs}).
+$$
+
+- $\mathcal O_0=0\Rightarrow Q_0\mathcal O_2=0$ (`cor:bv` gives `eq:linf` at $T=1$; $Q_1=0$).
+- Vanishing: weight class (`lem:weight`; e.g. 5d $\mathcal N=2$ minimal twist, Paper II Prop twist-BF); cubic CS-type: $H=0$ no leg ($\partial_x\omega_2=0$); $H=1$, $\mathfrak g$ Lie algebra: $\omega_2=0$ ($\mathcal K_{\Theta_{122}}=-\frac\pi3\lambda_{v_{2,1}}\lambda_{v_{3,1}}$ and $\mathfrak f_{\Theta_{122}}$ both symmetric).
+- First nonzero class: $(2,1)$, 5d CS: $\omega_2=\frac{\pi N^{(1)}_2}{240}\sum_\tau\operatorname{sgn}\tau[\lambda_{\tau1}\lambda_{\tau2}][\lambda_{\tau3}\lambda_{\tau4}](2\mathfrak f_{223}-3\mathfrak f_{133})(x_\tau)=-\frac{N^{(1)}_2}\nu o_2$, since $\mathfrak f_\Theta=-W_\Theta$ (Paper II colour tensors, checked $\mathfrak{sl}_{2,3,4}$; universal sign by the same network) and Paper II's $\operatorname{alt}=\sum\operatorname{sgn}$ without $1/r!$. Paper II Thm bare-anomaly: $[o_2]\ne0$ for simple $\mathfrak g\not\cong\mathfrak{sl}_2$; $\mathfrak{sl}_2$: exact.
+
+Conventions chosen (not fixed by the text): $\kappa=0$ ($\mathcal K_\Gamma$ of `eq:kernel` is built from $\Omega^0_\Gamma$; `thm:bv`, `lem:V`, `thm:Qall` are at $\kappa=0$; $P$ has $t$-weight $1$, so $\kappa$-terms are not scale invariant); $N^{(1)}_2\ne0$ unspecified (overall factor only; matches Paper II for $N^{(1)}_2=-\nu$); slot order, $\operatorname{sgn}(\tau)$, $|\mathrm{Aut}|$ as at $T=0$.
+
+## J. Checks ($T=1$)
+
+| script | content | result | peak RSS | wall |
+|---|---|---|---|---|
+| `check_enum_T1.py` | trees on $2D$ vertices + 2 edges, own vertex-subset test at $D=H+1$, iso classes, pebble game at $D$; $H\le4$; counts $H\le40$ | classes 1/11/110/1067/10218, admissible $=$ `prop:G2T1` list; pebble $=$ own on all classes; count 41/41; PASS | 182 MB | 53.4 s |
+| `check_kernels_T1.py` | U1–U6 above | PASS | 119 MB | 8.4 s |
+| `check_omega2_T1.py` | O1 $H=1$: $\omega_2=0$ 10/10 ($\mathfrak{gl}_{2,3},\mathfrak{sl}_{2,3},\mathfrak{so}_4$; unsigned control $\ne0$ 10/10); O2 $\mathfrak f_\Theta=-W_\Theta$ ($\mathfrak{sl}_{2,3,4}$) 3/3; O3 $H=2$ definition $=$ boxed formula 3/3, $\omega_2\ne0$ 3/3 | PASS | 98 MB | 153.5 s |
+| `build_text_F.log` | scratch build of the current text with the $T=1$ blocks | 0 `!`, 0 overfull, `prose check passed`, 58 pages | — | — |
+
+Replay: as in section E with `check_enum_T1.py`, `check_kernels_T1.py`, `check_omega2_T1.py` (logs `*_T1.log`).
+
+## K. Open ($T=1$)
+
+1. $N^{(1)}_2$ (and its relation to $N_2$, $\omega_1$) not derived from the text.
+2. $\kappa\ne0$ / topological derivatives on legs, insertion words $m\ne0$: not covered.
+3. $H\ge3$ cubic CS-type: formula only; no vanishing or nonvanishing statement. Non-cubic theories at $H\le1$ outside the weight class: not decided.
+4. $[\omega_2]\ne0$ at $H=2$ is imported (Paper II); here only $\omega_2\propto o_2$ and $\omega_2\ne0$ as a cochain are checked.
+5. $n=4$ (first even order beyond two loops at $T=1$): $\mathcal G_{H,1}(4)$ not classified; non-SP graphs ($K_4$ subdivisions and beyond) appear.

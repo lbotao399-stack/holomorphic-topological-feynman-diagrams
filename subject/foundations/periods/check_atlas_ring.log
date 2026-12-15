@@ -1,0 +1,72 @@
+T=0 checks per (D,H,T,n): values, MZV labels, weight<=|E_C|-2, weight<=w(H,n), weight<=A4(C); tiers
+  D=2 H=2 T=0 n=1: values=9 (in scope 9) mzv 9/9 core 9/9 Hn 9/9 A4 9/9 tiers {'SP': 9}
+  D=2 H=2 T=0 n=2: values=35 (in scope 35) mzv 35/35 core 35/35 Hn 35/35 A4 35/35 tiers {'SP': 35}
+  D=2 H=2 T=0 n=3: values=240 (in scope 240) mzv 240/240 core 240/240 Hn 240/240 A4 240/240 tiers {'F1': 118, 'SP': 122}
+  D=2 H=2 T=0 n=4: values=903 (in scope 900) mzv 903/903 core 903/903 Hn 903/903 A4 903/903 tiers {'C2': 3, 'F1': 448, 'SP': 452}
+  D=2 H=2 T=0 n=5: values=4665 (in scope 4608) mzv 4665/4665 core 4665/4665 Hn 4665/4665 A4 4665/4665 tiers {'C2': 56, 'F1': 3227, 'SP': 1381, 'uncertified': 1}
+  D=2 H=2 T=0 n=6: values=170 (in scope 0) mzv 170/170 core 170/170 Hn 170/170 A4 170/170 tiers {'uncertified': 170}
+  D=3 H=3 T=0 n=1: values=2 (in scope 2) mzv 2/2 core 2/2 Hn 2/2 A4 2/2 tiers {'SP': 2}
+  D=3 H=3 T=0 n=2: values=4 (in scope 4) mzv 4/4 core 4/4 Hn 4/4 A4 4/4 tiers {'SP': 4}
+  D=3 H=3 T=0 n=3: values=738 (in scope 738) mzv 738/738 core 738/738 Hn 738/738 A4 738/738 tiers {'F1': 446, 'SP': 292}
+  D=3 H=3 T=0 n=4: values=6138 (in scope 5706) mzv 6138/6138 core 6138/6138 Hn 6138/6138 A4 6138/6138 tiers {'C2': 432, 'F1': 4635, 'SP': 1071}
+  D=3 H=3 T=0 n=5: values=12237 (in scope 8575) mzv 12237/12237 core 12237/12237 Hn 12237/12237 A4 12237/12237 tiers {'--': 2407, 'C1w3': 524, 'C2': 564, 'F1': 8312, 'SP': 263, 'uncertified': 167}
+  D=4 H=4 T=0 n=1: values=1 (in scope 1) mzv 1/1 core 1/1 Hn 1/1 A4 1/1 tiers {'SP': 1}
+  D=4 H=4 T=0 n=2: values=3 (in scope 3) mzv 3/3 core 3/3 Hn 3/3 A4 3/3 tiers {'SP': 3}
+  D=4 H=4 T=0 n=3: values=42 (in scope 42) mzv 42/42 core 42/42 Hn 42/42 A4 42/42 tiers {'F1': 20, 'SP': 22}
+  D=4 H=4 T=0 n=4: values=4489 (in scope 4489) mzv 4489/4489 core 4489/4489 Hn 4489/4489 A4 4489/4489 tiers {'SP': 4489}
+  D=5 H=5 T=0 n=1: values=1 (in scope 1) mzv 1/1 core 1/1 Hn 1/1 A4 1/1 tiers {'SP': 1}
+  D=5 H=5 T=0 n=2: values=4 (in scope 4) mzv 4/4 core 4/4 Hn 4/4 A4 4/4 tiers {'SP': 4}
+  D=5 H=5 T=0 n=3: values=2467 (in scope 2467) mzv 2467/2467 core 2467/2467 Hn 2467/2467 A4 2467/2467 tiers {'F1': 112, 'SP': 2355}
+  D=6 H=6 T=0 n=1: values=1 (in scope 1) mzv 1/1 core 1/1 Hn 1/1 A4 1/1 tiers {'SP': 1}
+  D=6 H=6 T=0 n=2: values=5 (in scope 5) mzv 5/5 core 5/5 Hn 5/5 A4 5/5 tiers {'SP': 5}
+  D=6 H=6 T=0 n=3: values=242 (in scope 242) mzv 242/242 core 242/242 Hn 242/242 A4 242/242 tiers {'F1': 131, 'SP': 111}
+T=0 total: values=32396 (in scope 28072) mzv 32396 core 32396 Hn 32396 A4 32396; uncertified-core values 338
+violations (T=0): 0
+cores of atlas graphs with values, per (D,n): (core, tier): #values
+  D=2 n=1: {('B2', 'SP'): 10}
+  D=2 n=2: {('B2', 'SP'): 37}
+  D=2 n=3: {('B2', 'SP'): 124, ('K4#0', 'F1'): 119}
+  D=2 n=4: {('B2', 'SP'): 457, ('K33#2', 'C2'): 25, ('K4#0', 'F1'): 301, ('W4#0', 'F1'): 179, ('prism#1', 'F1'): 153}
+  D=2 n=5: {('B2', 'SP'): 1393, ('G610#2', 'F1'): 219, ('K33#2', 'C2'): 2, ('K33+e#1', 'C2'): 58, ('K4#0', 'F1'): 1341, ('K5-e#0', 'F1'): 308, ('W4#0', 'F1'): 1162, ('W5#3', 'F1'): 234, ('h5|V|6|E|10#4', 'F1'): 4, ('h5|V|7|E|11', 'uncertified'): 2, ('h5|V|7|E|11#5', 'F1'): 3, ('h5|V|7|E|11#6', 'F1'): 2, ('h5|V|7|E|11#7', 'F1'): 2, ('prism#1', 'F1'): 5}
+  D=2 n=6: {('h6|V|5|E|10', 'uncertified'): 169, ('h6|V|6|E|11', 'uncertified'): 1, ('h6|V|7|E|12', 'uncertified'): 3}
+  D=3 n=1: {('B2', 'SP'): 3}
+  D=3 n=2: {('B2', 'SP'): 8}
+  D=3 n=3: {('B2', 'SP'): 302, ('K4#0', 'F1'): 452}
+  D=3 n=4: {('B2', 'SP'): 1137, ('K33#2', 'C2'): 432, ('K4#0', 'F1'): 1925, ('W4#0', 'F1'): 1602, ('prism#1', 'F1'): 1117}
+  D=3 n=5: {('B2', 'SP'): 263, ('K33#2', 'C2'): 564, ('K4#0', 'F1'): 6446, ('W4#0', 'F1'): 191, ('W5#3', 'F1'): 126, ('h5|V|8|E|12', 'uncertified'): 167, ('h5|V|8|E|12#10', '--'): 2407, ('h5|V|8|E|12#9', 'C1w3'): 524, ('prism#1', 'F1'): 1549}
+  D=4 n=1: {('B2', 'SP'): 1}
+  D=4 n=2: {('B2', 'SP'): 7}
+  D=4 n=3: {('B2', 'SP'): 44, ('K4#0', 'F1'): 40}
+  D=4 n=4: {('B2', 'SP'): 4489}
+  D=5 n=1: {('B2', 'SP'): 1}
+  D=5 n=2: {('B2', 'SP'): 8}
+  D=5 n=3: {('B2', 'SP'): 2415, ('K4#0', 'F1'): 168}
+  D=6 n=1: {('B2', 'SP'): 1}
+  D=6 n=2: {('B2', 'SP'): 10}
+  D=6 n=3: {('B2', 'SP'): 222, ('K4#0', 'F1'): 262}
+T=1 label patterns per (n, core): {labels: count}
+  n=1 core=B2: {(): 2}
+  n=2 core=B2: {('pi^1',): 19}
+  n=3 core=B2: {(): 205}
+  n=3 core=K4#0: {(): 214}
+  n=4 core=B2: {('pi^2',): 61, (): 1, ('pi^4',): 9}
+  n=4 core=K33#2: {(): 13, ('pi^2', 'pi^4'): 9}
+  n=4 core=K4#0: {('pi^2', 'pi^4'): 8, ('pi^2',): 4}
+  n=4 core=W4#0: {('pi^2', 'pi^4'): 2, ('pi^2',): 30, (): 1}
+  n=4 core=prism#1: {('pi^2', 'pi^4'): 147, (): 2}
+  n=5 core=B2: {(): 12}
+  n=5 core=G610#2: {(): 6}
+  n=5 core=K33#2: {(): 1}
+  n=5 core=K33+e#1: {(): 3}
+  n=5 core=K4#0: {(): 20}
+  n=5 core=K5-e#0: {(): 5}
+  n=5 core=W4#0: {(): 13}
+  n=5 core=W5#3: {(): 2}
+  n=5 core=h5|V|6|E|10#4: {(): 2}
+  n=5 core=h5|V|7|E|11: {(): 1}
+  n=5 core=h5|V|7|E|11#5: {(): 1}
+  n=5 core=h5|V|7|E|11#6: {(): 1}
+  n=5 core=h5|V|7|E|11#7: {(): 1}
+  n=5 core=prism#1: {(): 2}
+  n=6 core=h6|V|7|E|12: {(): 1, ('pi^3', 'pi^5'): 2}
+GUARD: exit 0, peak rss 364 MB, wall 1.6 s
