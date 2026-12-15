@@ -1,0 +1,18 @@
+# regex	symbol	label	meaning
+X_\{m,n,S\}	X_{m,n,S}	def:holo-letters	boundary letter: coefficient of $z_1^mz_2^n\theta^S$ in $C$
+\([m123][XYZ]\)	(mX)	def:holo-letters	$\tr(\beta_mX)-\frac12\tr\beta_m\tr X$
+\\pi_\{12\}	\pi_{12}	ax:holo-bulk	bivector $\partial_{z_1}\wedge\partial_{z_2}$
+F_\{\\rm D3\}	F_{\rm D3}	ax:holo-bulk	D3 flux $\pi_{12}/(w_1w_2w_3)$
+D_\{\\rm B\}	D_{\rm B}	ax:holo-bulk	bulk differential on $\C^5\setminus\C^2$
+\\mathrm T_w|\\mathrm M_w|\\mathrm P_w|\\mathrm\{MM\}_|\\mathrm R_w|\\mathrm R_\\varnothing	\mathrm T_w,\ \mathrm M_w,\ \mathrm P_w,\ \mathrm{MM}_w,\ \mathrm R_w	ax:holo-bg	giant-graviton words
+R_N\(k\)|R_2\(k\)	R_N(k)	ax:holo-bg	relative giant-graviton complex, $k$ flavours
+\\mathrm D_r	\mathrm D_r	ax:holo-bg	relative differential $\{\mathrm R_\varnothing,-\}$
+\\mathrm\{sw\}	\mathrm{sw}	def:holo-fanmodel	spoke weight of $\rho\in C_m$
+P_n\(N\)	P_n(N)	def:holo-fanmodel	single-trace fan polynomial
+B_\{n,[h1]\}	B_{n,h}	def:holo-fanmodel	genus-$h$ coefficient of $P_n$
+\\mathbb H(?![A-Za-z])	\mathbb H,\ \bar{\mathbb H}	lem:holo-fanmodel	complex Gaussian matrix
+\\Delta\^\{\\rm f\}	\Delta^{\rm f}_k	thm:holo-fanclosed	$(N^{\overline k}-N^{\underline k})/k!$
+\\Psi_\{m,r\}|\\epsilon\^\{\([12]\)\}	\Psi_{m,r},\ \epsilon^{(1)}_r,\ \epsilon^{(2)}_r	thm:holo-fanclosed	hook weights
+\\mathcal O'	\mathcal O'_0	calc:holo-O0	threshold representative (2.3) of \cite{ChoiKimLeePark2022}
+\\mathfrak Z(?![A-Za-z])	\mathfrak Z,\ \mathfrak Z_k	thm:holo-chain	relative brane cycle; $k$ flavours
+\\mathfrak b_(?:[0-3aj]|\{[aj][+-]1\}|\{\\rm ctr\})	\mathfrak b_a,\ \mathfrak b_{\rm ctr}	thm:holo-chain	columns of $\mathfrak Z$ (antifield number $a$), central column

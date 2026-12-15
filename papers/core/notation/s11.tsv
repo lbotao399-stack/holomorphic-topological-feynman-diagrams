@@ -1,0 +1,47 @@
+\\mathrm\{Sh\}	\mathrm{Sh}(i,k-i)	ax:phy-linf	shuffles
+\\mathsf R(?![A-Za-z])	\mathsf R	def:theories|calc:phy-anomaly	chiral representation
+\\mathbf A|\\mathbf B	\mathbf A, \mathbf B	calc:phy-bench|calc:phy-anomaly	gauge multiplet
+\\varphi\^\\vee|\\varphi_\\circ	\varphi, \varphi^\vee, \varphi_\circ	calc:phy-anomaly	matter fields
+\\mathbb V	\mathbb V, \mathbb V_\pm	calc:phy-bench|calc:phy-anomaly	representations
+\\eta_(?:[0-9jH])	\eta_j	calc:phy-bench|calc:phy-anomaly	odd parameters of the gauge legs
+\\mathsf o_(?![34]\^\{\()	\mathsf o_1, \mathsf o_2, \mathsf o_n	calc:phy-bench|calc:phy-anomaly	polarized obstruction coefficients
+\\Delta_p	\Delta_p	calc:phy-bench|calc:phy-anomaly	source determinant
+\\mathfrak S_	\mathfrak S_{H+1}	calc:phy-anomaly	symmetric group
+\\varkappa_H	\varkappa_H	calc:phy-anomaly	normalization
+\\mathsf S_	\mathsf S_H	calc:phy-bench|calc:phy-anomaly	one-loop supertrace
+\\mathsf I_H	\mathsf I_H	calc:phy-bench|calc:phy-anomaly	physical anomaly polynomial
+\\int_\{\\rm B\}	\int_{\rm B}	lem:phy-parity	Berezin integral over $d\bar z^i$, $dx^\mu$
+\\mathcal L(?![A-Za-z])	\mathcal L	lem:phy-parity	Lagrangian density
+\\eta_\\partial	\eta_\partial	def:phy-bdryphys	uniform boundary sign
+a_\\partial	a_\partial	def:phy-bdryphys	boundary direction
+\\varsigma_(H|1)(?![A-Za-z])	\varsigma_H	prop:phy-bdrypoly	boundary fibre sign
+\\Omega\^\{\(	\Omega^{(H,T)}, \Omega^{(H,T)}_\partial	prop:phy-bdrypoly	polygon form without, with boundary
+\\mathsf o\^\\partial	\mathsf o^\partial_1	prop:phy-bdrypoly	one-loop boundary obstruction
+p_\{\\le3\}	p_{\le3}(N)	prop:G2	partitions of $N$ into at most three parts
+\\operatorname\{Spl\}	\operatorname{Spl}(\mathbf u;\mathbf v\,|\,\mathbf h)	thm:theta	split product of determinants
+\\lambda_\\star	\lambda_\star, \bar\lambda_\star	thm:theta	reduced source at $v_+$, its average
+\\mathbf 1_[k1-9]	\mathbf 1_k	thm:theta	indicator of chain $k$
+(?<![A-Za-z\\])J_(?:k|q)(?![0-9A-Za-z])|(?<![A-Za-z\\])J_[123](?=\$\})	J_k	thm:theta	current entering chain $k$
+\\mathcal J_\\Theta	\mathcal J_\Theta(\mathsf w)	thm:theta	Jacobian of the chain currents
+(?<![A-Za-z\\])c_\\Theta	c_\Theta	thm:theta	leading coefficient of $\mathcal J_\Theta$
+\\hat\{\\mathsf w\}|\|\\mathsf w\|	\hat{\mathsf w}, |\mathsf w|	thm:theta	$(\mathsf w_1,\mathsf w_2)$, $\mathsf w_1+\mathsf w_2+\mathsf w_3$
+\\hat\{\\mathbf e\}	\hat{\mathbf e}_k	thm:theta	unit vectors of $\C^2$, $\hat{\mathbf e}_3=0$
+\\mathscr S(?![A-Za-z])	\mathscr S(x,y)	thm:theta	bilinear split form
+\\epsilon_\\Theta	\epsilon_\Theta	thm:thetaT1	$(-1)^{b-1}$
+(?<![A-Za-z\\])x_\{(?:k,j|\\tau)	x_{k,j}	thm:omega2	leg at slot $(k,j)$
+\\boldsymbol\\Phi	\boldsymbol\Phi	thm:omega2	odd superfield of the cubic interaction
+\\mathsf t[_^]\\(?:alpha|beta|gamma)	\mathsf t_\alpha, \mathsf t^\alpha	thm:omega2	dual bases of $\mathfrak g$
+\\ad_\{x_\{(?:k|[123]),\\bullet\}\}	\ad_{x_{k,\bullet}}	thm:omega2	product of $\ad$ along chain $k$
+\\mathfrak f_(?!a)	\mathfrak f_\Theta, \mathfrak f_\Gamma	thm:omega2	colour factor
+(?<![A-Za-z\\])(?<!\\mathcal )N_2(?![0-9])	N_2	thm:omega2	two-loop normalization, $T=0$
+\\Delta_\\lambda	\Delta_\lambda	thm:omega2	source determinant, $H=3$
+\\mathfrak z|\\mathfrak s(?![A-Za-z])	\mathfrak z, \mathfrak s	thm:omega2	centre, semisimple part
+\\mathfrak c_	\mathfrak c_n	cor:anomall	colour polynomial of $\mathsf o_n$
+(?<![A-Za-z\\])V_3(?![0-9])|(?<![A-Za-z\\])V_2(?=\$, \$V_3|\|\+[0-9]?\|V_3|\|=4)	V_2, V_3	cor:anomall	vertices of degree $2$, $3$
+N\^\{\(1\)\}_2	N^{(1)}_2	thm:omega2T1	two-loop normalization, $T=1$
+\\varsigma_\\Theta|\\varsigma_\{\\Theta	\varsigma_\Theta	thm:omega2T1	colour sign
+\\omega\(|\\omega\^\{-1\}	\omega(a,b)	lem:phy-parity	odd pairing of superfields
+(?<![A-Za-z\\])v_H	v_H	calc:quant-N2	evaluation normalization $2^H$
+\(-1\)_\\xi	(-1)_\xi	calc:quant-N2	reordering sign of the odd test parameters
+\\sigma_W	\sigma_W	calc:quant-N2	Grassmann reordering sign
+\\tilde R	\tilde R	calc:quant-N2	face factor $(-1)^{H/2}16^H$

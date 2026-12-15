@@ -1,0 +1,153 @@
+\section{Line defects in four-dimensional Chern--Simons theory}\label{sec:lines}
+\storyline{What is the complete crossing of two straight Wilson lines through order $\hbar^3$, and which line coupling restores the Yang--Baxter equation?}{\eqref{eq:phy-wilson}, \eqref{eq:lines-bare}, \eqref{eq:lines-ybe}, \eqref{eq:lines-quantum}}
+
+\subsection{Setup, exterior zeros and order \texorpdfstring{$\hbar^2$}{hbar squared}}\label{sec:lines-setup}
+
+\begin{axiom}[Four-dimensional Chern--Simons theory and two Wilson lines; \status{S}]\label{ax:lines-cs}
+\cite[\S\S3.6, 4, 8, (4.5), (8.26)]{CWY}; $\R^2_{x,y}\times\C_z$, $(H,T)=(1,2)$ (Section~\ref{sec:four}); $\g$ with invariant pairing $\langle\cdot,\cdot\rangle$:
+\begin{gather}
+[\mathsf t_k,\mathsf t_l]=\mathsf f^m{}_{kl}\,\mathsf t_m,\qquad \langle\mathsf t_k,\mathsf t^l\rangle=\delta_k^l,\qquad \mathsf C=\sum_k\mathsf t_k\otimes\mathsf t^k,\notag\\
+\mathsf P=\frac{x\,dy\wedge d\bar z+y\,d\bar z\wedge dx+2\bar z\,dx\wedge dy}{2\pi\,(x^2+y^2+|z|^2)^2}\ \mathsf C,\qquad (x,y,z)=\text{endpoint difference},\label{eq:lines-prop}\\
+\text{endpoint form degrees }(1,1):\ \text{gauge},\ \ (0,2),\,(2,0):\ \text{ghost};\qquad \text{bulk vertex }\tfrac{\ii}{2\pi}\,dz\ \mathsf f^m{}_{kl};\notag\\
+\hbar\ \text{per propagator},\quad \hbar^{-1}\ \text{per bulk vertex},\qquad m\ \text{line endpoints},\ v\ \text{bulk vertices}:\ \ \hbar^{(m+v)/2},\notag\\
+L_1=\{(s,0)\}\times\{z_1\},\qquad L_2=\{(s'\cos\theta,s'\sin\theta)\}\times\{z_2\},\qquad 0<\theta<\pi,\qquad z=z_1-z_2\ne0,\notag\\
+\mathscr R(z,\theta)=\frac{\big\langle\mathrm P\exp\!\int_{L_1}\!A\otimes\mathrm P\exp\!\int_{L_2}\!A\big\rangle}{\langle1\rangle}\in\operatorname{End}(\mathbb V_1\otimes\mathbb V_2),\label{eq:lines-R}\\
+\g=\fsl_N,\ \ \mathbb V_1=\mathbb V_2=\C^N,\ \ \text{trace pairing}:\quad \mathsf C=\mathbb P-\tfrac1N\mathbb 1,\quad \mathbb P(v\otimes v')=v'\otimes v,\quad \mathbb P^2=\mathbb 1 .\notag
+\end{gather}
+Holomorphic gauge; $\mathrm P\exp$: ordinary path-ordered exponential in $\mathbb V_i$ (increasing line parameter), no holomorphic-derivative coupling.
+\end{axiom}
+
+Exterior zeros by the weighted Euler field $x\partial_x+y\partial_y+2\bar z\partial_{\bar z}$ of $\mathsf P$ \status{P+C}: \Uref{lem:lines-zeros}.
+
+\begin{proposition}[One exchange; \status{P+C}]\label{prop:lines-one}
+$\vec x=(s-s'\cos\theta,-s'\sin\theta)$, $|\partial\vec x/\partial(s,s')|=\sin\theta$; tangent--tangent component of \eqref{eq:lines-prop}; Fourier weight $e^{\ii ks+\ii\ell s'}$, $k_\theta^2=k^2+\frac{(k\cos\theta+\ell)^2}{\sin^2\theta}>0$:
+\begin{equation}\label{eq:lines-one}
+\rbox{[\hbar]\mathscr R=\frac{\bar z\sin\theta}{\pi}\int_{\R^2}\frac{ds\,ds'\ \mathsf C}{(s^2-2ss'\cos\theta+{s'}^2+|z|^2)^2}=\frac{\mathsf C}{z},\qquad
+\bar z\int_0^\infty e^{-|z|^2t_e-\frac{k_\theta^2}{4t_e}}dt_e=\frac{|z|\,k_\theta\,K_1(|z|k_\theta)}{z}}
+\end{equation}
+for $0<\theta<\pi$; $\frac{|z|^2\,d^2\vec x}{\pi(|\vec x|^2+|z|^2)^2}$ is a rotation-invariant probability law on $\R^2$.
+\end{proposition}
+\begin{proof}
+$s^2-2ss'\cos\theta+{s'}^2=|\vec x|^2$; $2\bar z\int_0^\infty\frac{l\,dl}{(l^2+|z|^2)^2}=\frac{\bar z}{|z|^2}=\frac1z$; Fourier form: Schwinger time $t_e$, Gaussian in $\vec x$, \Uref{prop:lines-one}.
+\end{proof}
+\origin{Pfaffian factor $\Ttop$ of the two topological directions: unit mass of the rotation-invariant law (Fourier momentum $k_\theta$); Kirchhoff factor $\Uhol$: $\bar z/|z|^2=z^{-1}$.}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/verify.py}.}
+
+\begin{calculation}[Two Wilson lines in 4d Chern--Simons theory at order $\hbar^2$; \cite{CWY}; \status{P+C}]\label{calc:phy-wilson}
+Axiom~\ref{ax:lines-cs}; $\mathsf C^{\,2}=\sum_{k,l}\mathsf t_k\mathsf t_l\otimes\mathsf t^k\mathsf t^l$, $\mathsf C^{\,2}_{\rm op}=\sum_{k,l}\mathsf t_k\mathsf t_l\otimes\mathsf t^l\mathsf t^k$.
+\step{1}{Graph} $(m,v)=(3,1)$, $(2,2)$: zero \Uref{lem:lines-zeros}; $(4,0)$: two Wick pairings across the lines.
+\step{2}{Rules} Proposition~\ref{prop:lines-one}: each exchange is $\frac{\hbar\mathsf C}{z}$ times the law of $\vec x$; independent $\vec x_1,\vec x_2$; $s_1<s_2$ on $L_1$.
+\step{3}{Integral} $\vec x_2-\vec x_1$ rotation invariant: $s'_1<s'_2$, cone of opening $\pi-\theta$; $s'_2<s'_1$, cone of opening $\theta$ (\Uref{calc:phy-wilson}).
+\step{4}{Value} $\fgl_N$, $E_{ij}$ dual to $E_{ji}$: $\mathsf C^{\,2}=\mathbb 1$, $\mathsf C^{\,2}_{\rm op}=N\mathbb P$; the scalar generator is central: $\mathsf C^{\,2}_{\rm op}-\mathsf C^{\,2}=N\mathbb P-\mathbb 1=N\mathsf C$ on $\fsl_N$:
+\begin{equation}\label{eq:phy-wilson}
+\rbox{[\hbar^2]\mathscr R=\frac{(\pi-\theta)\,\mathsf C^{\,2}+\theta\,\mathsf C^{\,2}_{\rm op}}{2\pi z^2}}\qquad
+\fsl_N:\ \ [\hbar^2]\mathscr R=\frac{\mathsf C^{\,2}}{2z^2}+\frac{N\theta}{2\pi z^2}\,\mathsf C .
+\end{equation}
+\end{calculation}
+\origin{Pfaffian factor $\Ttop$ of the two topological directions at fixed line vertices: cone weights $\frac{\pi-\theta}{2\pi}$, $\frac\theta{2\pi}$; $\mathsf P\wedge\mathsf P=0$ at a common bulk vertex.}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/verify.log}.}
+Abelian crossing $\mathscr R=\exp(\hbar\mathsf C/z)$ \status{P+C}: \Uref{prop:lines-abelian}.
+
+\subsection{Order \texorpdfstring{$\hbar^3$}{hbar cubed}: the ordinary crossing}\label{sec:lines-cubic}
+
+\begin{definition}[Exchange chambers and the H-graph]\label{def:lines-chambers}
+$\vec x_1,\vec x_2,\vec x_3$ independent with the law of Proposition~\ref{prop:lines-one}; word $abc$: the $s'$-order after $s_1<s_2<s_3$:
+\begin{gather*}
+s(\vec x)=\frac{\langle\vec x,(\sin\theta,-\cos\theta)\rangle}{\sin\theta},\qquad s'(\vec x)=\frac{\langle\vec x,(0,-1)\rangle}{\sin\theta},\\
+\Pch_{abc}(\theta)=\Pch\big(s'_a<s'_b<s'_c\ \big|\ s_1<s_2<s_3\big),\qquad p_0(\theta)=\Pch_{123}(\theta),\qquad p_{\rm odd}=\Pch_{132}+\Pch_{213}+\Pch_{321}.
+\end{gather*}
+H-graph: bulk vertices $X,Y$ joined by one propagator, each attached once to $L_1$ and once to $L_2$; $I_{\rm H}(\theta)/z^3$: its value without symmetry factor and colour.
+\end{definition}
+$p_0(\theta)$, six chambers, $I_{\rm H}(\theta)$ in closed form \status{P+C}: \Uref{calc:lines-p0}, \Uref{prop:lines-six}, \Uref{calc:lines-bulk};
+\replay{\Repo{explore/line-defects/4d-cs-crossing/individual-bulk/verify_two_vertex.py}.}
+
+\begin{theorem}[Complete ordinary cubic crossing; \status{P+C}]\label{thm:lines-bare}
+$\fsl_N$ defining lines, trace pairing, ordinary path-ordered exponentials (Axiom~\ref{ax:lines-cs}), $0<\theta<\pi$:
+\par\begin{resultbox}
+\begin{gather}
+\begin{aligned}
+z^3[\hbar^3]\mathscr R={}&\Big[\frac{N^2\theta^2}{4\pi^2}-\frac\theta\pi+\frac13+\frac1{2N^2}-\frac{N^2}{36}-\frac{N^2}{12\pi^2}\Big]\mathbb P\\
+&+\Big[-\frac{N\theta^2}{4\pi^2}+\frac{N\theta}{2\pi}+\frac\theta{2\pi N}-\frac1{2N}-\frac1{6N^3}-\frac{5N}{36}+\frac N{12\pi^2}\Big]\mathbb 1,
+\end{aligned}\label{eq:lines-bare}\\
+z^3[\hbar^3]\Tr\mathscr R=\frac{\Tr(\mathsf C^{\,3})}6+N(N^2-1)\Big(\frac{p_{\rm odd}(\theta)}6-I_{\rm H}(\theta)\Big)=-\frac{N^2-1}{3N}+N(N^2-1)\Big(\frac\theta{2\pi}-\frac16\Big).\label{eq:lines-trace}
+\end{gather}
+\end{resultbox}
+\end{theorem}
+\begin{proof}
+$m+v=6$: \Uref{lem:lines-zeros}(a)--(d),(g) leave six exchanges, H-graph, triangle $(3,3)$, $K_4-e$ $(2,4)$; (e),(f) remove the last two.
+
+$I_{\rm H}=\frac12-\frac\theta\pi-\frac{p_0(\theta)-p_0(\pi-\theta)}3$ $\big(\Leftrightarrow p_{\rm odd}=6I_{\rm H}-1+\frac{3\theta}\pi\big)$ \Uref{eq:lines-H}, \Uref{eq:lines-p0}; \Uref{eq:lines-ex} plus \Uref{eq:lines-bulk} is \eqref{eq:lines-bare}.
+
+Trace: $\Tr\mathsf C^{\,3}=-\frac{2(N^2-1)}N$, odd words add $N(N^2-1)$, H-graph colours $-2N(N^2-1)$ on the two ordered chambers, summing to $\frac12I_{\rm H}$ \Uref{calc:lines-bulk}.
+\end{proof}
+\origin{Pfaffian factor $\Ttop$ of the exchange chambers plus the H-graph chambers ($\Uhol$, $\Ttop$); triangle and $K_4-e$ removed by the weighted Euler field of $\mathsf P$.}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/individual-bulk/verify_remaining_topologies.py}.}
+
+\begin{corollary}[Yang--Baxter defect of the ordinary crossing; \status{P+C}]\label{cor:lines-ybe}
+$u=z-\frac{N\theta}{2\pi}\hbar$; $\mathscr R=r_{\mathbb 1}\mathbb 1+r_{\mathbb P}\mathbb P$, $\mathcal Y_{\rm R}=r_{\mathbb P}/r_{\mathbb 1}$; $\Delta_{\rm q}=\frac{N^2}{36}+\frac{N^2}{12\pi^2}+\frac16$; crossings at spectral differences $u,u+v,v$:
+\begin{gather}
+\mathscr D_{\rm YB}[\mathscr R](u,v)=\mathscr R_{12}(u)\mathscr R_{13}(u+v)\mathscr R_{23}(v)-\mathscr R_{23}(v)\mathscr R_{13}(u+v)\mathscr R_{12}(u),\notag\\
+\mathcal Y_{\rm R}=\frac\hbar u-\Delta_{\rm q}\frac{\hbar^3}{u^3}\pmod{\hbar^4},\notag\\
+\rbox{[\hbar^4]\,\mathscr D_{\rm YB}[\mathscr R](u,v)=-\Delta_{\rm q}\,\frac{u^2+uv+v^2}{u^2v^2(u+v)^2}\,[\mathbb P_{12},\mathbb P_{23}]}\label{eq:lines-ybe}
+\end{gather}
+nonzero at generic noncoincident $u,v$ for $N\ge2$.
+\end{corollary}
+\begin{proof}
+Orders $1,2$ from \eqref{eq:lines-one}, \eqref{eq:phy-wilson}, order $3$ from \eqref{eq:lines-bare}: $z^3[\hbar^3]\mathcal Y_{\rm R}=\frac{N^2\theta^2}{4\pi^2}-\Delta_{\rm q}$; then $z=u+\frac{N\theta}{2\pi}\hbar$. Permutation algebra on $(\C^N)^{\otimes3}$:
+\begin{equation*}
+\mathscr D_{\rm YB}[\mathscr R]=r_{\mathbb 1}(u)r_{\mathbb 1}(u+v)r_{\mathbb 1}(v)\big[\mathcal Y_{\rm R}(u)\mathcal Y_{\rm R}(v)-\mathcal Y_{\rm R}(u+v)\big(\mathcal Y_{\rm R}(u)+\mathcal Y_{\rm R}(v)\big)\big][\mathbb P_{12},\mathbb P_{23}];
+\end{equation*}
+order $2$: $0$; order $4$: \eqref{eq:lines-ybe}; $[\hbar^4]\mathcal Y_{\rm R}$ first enters at order $5$; $[\hbar^0]r_{\mathbb 1}=1$.
+\end{proof}
+\origin{angle-independent remainder $\Delta_{\rm q}$ of the ordinary cubic matrix \eqref{eq:lines-bare} in the framed coordinate $u$.}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/individual-bulk/verify_remaining_topologies.py}.}
+
+\subsection{The quantum line}\label{sec:lines-quantum}
+
+\begin{calculation}[Two-loop Ward variation of the defining line; \status{P+C}]\label{calc:lines-ward}
+$\fsl_N$, defining line, trace pairing, full form \eqref{eq:lines-prop}; span prescription:
+\begin{equation*}
+\begin{gathered}
+p_{\max}-p_{\min}\ge\epsilon>0\ \text{on ordered line points};\quad \text{edge times: compact intervals}\ \xrightarrow{\ \text{fixed }\epsilon\ }\ \R_{>0};\\
+\text{then }\epsilon\to0\ \text{(local line limit)};\quad \text{coefficient of }\hbar\,\partial_zA\text{ set to }0 .
+\end{gathered}
+\end{equation*}
+\step{1}{Graph} Chain $X_1X_2X_3$, one line leg per vertex, inputs $c=z\,\mathsf t_a$, $A=z\,\delta_0(x)\,dx\,\mathsf t_b$ \cite[\S8.5.4]{CWY}; every other graph $0$ (\Uref{lem:lines-wardzeros}).
+\step{2}{Rules} Vertex $\frac\ii{2\pi}$; one $\partial_z$ per input; automorphism $\frac12$ against two external variations \cite[(8.31)--(8.32)]{CWY}.
+\step{3}{Integral} Three reflected pairs, each word half its pair scalar \cite[(8.33)--(8.34)]{CWY}; scalars $\frac1{36}+\frac1{12\pi^2}$ (middle), $\frac1{36}-\frac1{24\pi^2}$ (outer): \Uref{calc:lines-ward}, \Uref{calc:lines-wardint}.
+\step{4}{Value} Chain colour $\sum_{k,l,m}\tr\big([[\mathsf t_a,\mathsf t_k],\mathsf t_l][\mathsf t_b,\mathsf t_m]\big)$ times the line word in $\mathsf t^k,\mathsf t^l,\mathsf t^m$; middle pair $klm,mlk$; outer pairs $kml,lmk$ and $lkm,mkl$:
+\begin{gather*}
+klm:\ (N^2+1)\mathsf t_a\mathsf t_b-\mathsf t_b\mathsf t_a,\qquad mlk:\ \mathsf t_a\mathsf t_b-(N^2+1)\mathsf t_b\mathsf t_a,\\
+kml,\ lkm:\ [\mathsf t_a,\mathsf t_b]-N\tr(\mathsf t_a\mathsf t_b)\mathbb 1_N,\qquad lmk,\ mkl:\ [\mathsf t_a,\mathsf t_b]+N\tr(\mathsf t_a\mathsf t_b)\mathbb 1_N,\\
+\rbox{c_{\rm W}=\frac{N^2+2}2\Big(\frac1{36}+\frac1{12\pi^2}\Big)+2\Big(\frac1{36}-\frac1{24\pi^2}\Big)=\frac{N^2}{72}+\frac{N^2}{24\pi^2}+\frac1{12}},\qquad \delta_{\rm Ward}=\hbar^2c_{\rm W}\,[\partial_zc,\partial_zA].
+\end{gather*}
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol$ of the three-vertex Ward chain: $\frac1{36}+\frac1{12\pi^2}$; colour words.}
+\replay{\Repo{explore/line-defects/4d-cs-crossing/quantum-line/verify.py}.}
+
+\begin{theorem}[The defining quantum line in the span prescription; \status{P+C}]\label{thm:lines-quantum}
+Data of Calculation~\ref{calc:lines-ward}; $\mathscr R^{\rm q}$: \eqref{eq:lines-R} with $\int_{L_i}A\mapsto\int_{L_i}(A+\hbar^2\gamma_{\rm q}\partial_z^2A)$ plus endpoint ghost; $u$, $r^{\rm q}_{\mathbb 1}$, $r^{\rm q}_{\mathbb P}$ as in Corollary~\ref{cor:lines-ybe}:
+\par\begin{resultbox}
+\begin{gather}
+A+\hbar^2\gamma_{\rm q}\,\partial_z^2A,\qquad \gamma_{\rm q}=\frac{N^2}{144}+\frac{N^2}{48\pi^2}+\frac1{24}\qquad(\text{defining connection through order }\hbar^2),\label{eq:lines-quantum}\\
+z^3[\hbar^3](\mathscr R^{\rm q}-\mathscr R)=\Delta_{\rm q}\,\mathsf C,\qquad \Delta_{\rm q}=4\gamma_{\rm q},\qquad [\hbar^n](\mathscr R^{\rm q}-\mathscr R)=0\ \ (n\le2),\label{eq:lines-residual}\\
+z^3[\hbar^3]\mathscr R^{\rm q}=\Big(\frac{N^2\theta^2}{4\pi^2}-\frac\theta\pi+\frac12+\frac1{2N^2}\Big)\mathbb P+\Big(-\frac{N\theta^2}{4\pi^2}+\frac{N\theta}{2\pi}+\frac\theta{2\pi N}-\frac N6-\frac2{3N}-\frac1{6N^3}\Big)\mathbb 1,\label{eq:lines-qcubic}\\
+\frac{r^{\rm q}_{\mathbb P}}{r^{\rm q}_{\mathbb 1}}=\frac\hbar u\pmod{\hbar^4},\qquad \mathscr D_{\rm YB}[\mathscr R^{\rm q}](u,v)=0\pmod{\hbar^5}.\notag
+\end{gather}
+\end{resultbox}
+\end{theorem}
+\begin{proof}
+$\delta_cA=dc+[A,c]$; the coupling with its endpoint ghost changes the classical Ward variation by
+\begin{equation*}
+\hbar^2\gamma_{\rm q}\big\{\partial_z^2[A,c]-[\partial_z^2A,c]-[A,\partial_z^2c]\big\}=-2\hbar^2\gamma_{\rm q}[\partial_zc,\partial_zA];
+\end{equation*}
+cancellation of $\delta_{\rm Ward}$ (Calculation~\ref{calc:lines-ward}): $2\gamma_{\rm q}=c_{\rm W}$. Insertion on either end of one exchange: $\gamma_{\rm q}\big(\partial_{z_1}^2+\partial_{z_2}^2\big)\frac{\mathsf C}{z_1-z_2}=\frac{4\gamma_{\rm q}\,\mathsf C}{z^3}$, lower orders unchanged.
+
+ Corollary~\ref{cor:lines-ybe} with $\Delta_{\rm q}\mapsto0$; a $[\hbar^4]$ two-line matrix enters both products of $\mathscr D_{\rm YB}$ linearly and equally:
+\begin{equation*}
+\eqref{eq:lines-bare}+\Delta_{\rm q}\mathsf C=\eqref{eq:lines-qcubic},\qquad z^3[\hbar^3]\mathcal Y_{\rm R}^{\rm q}=\frac{N^2\theta^2}{4\pi^2}\ \Rightarrow\ \mathcal Y_{\rm R}^{\rm q}=\frac\hbar u\pmod{\hbar^4}.
+\end{equation*}
+\end{proof}
+\origin{Ward chain of Calculation~\ref{calc:lines-ward}; derivative insertion $\gamma_{\rm q}(\partial_{z_1}^2+\partial_{z_2}^2)z^{-1}$ on one exchange.}
+\replay{full cubic matrix, controls: \Repo{explore/line-defects/4d-cs-crossing/quantum-line/verify.py}.}
+Fusion \status{D}, parallel exchanges, three lines \status{P+C}: \Uref{prop:lines-fusion}, \Uref{prop:lines-parallel}, \Uref{prop:lines-three}.

@@ -1,0 +1,20 @@
+# regex	symbol	label	meaning
+\\operatorname\{def\}	\operatorname{def}(\Gamma)	def:nl-amplitude	deficit $D|V|-D-1-(D-1)N$
+\\mathsf P\^\{\\rm cl\}	\mathsf P^{\rm cl}_e	def:nl-amplitude	closed propagator, $c=1$ holomorphic, $c=\frac12$ real
+\\mathsf G\^\{\\rm cl\}	\mathsf G^{\rm cl}_a	def:nl-amplitude	$\mathsf G_a$ with $dt_e\mapsto c_a\,dt_e$
+\\Omega\^\{\\rm pos\}	\Omega^{\rm pos}_\Gamma	def:nl-amplitude	position form: fiber integral of closed propagators
+(?<!\\hat\{)\\mathscr A(?![A-Za-z])	\mathscr A_\Gamma, \mathscr A^{(j)}_\Gamma	def:nl-amplitude	position amplitude, its part of $\lambda$-degree $j$
+\\mathcal K\^\{\\rm cl\}	\mathcal K^{\rm cl}_\Gamma	def:nl-amplitude	Schwinger integral of $\Omega^{\rm pos}_\Gamma$, bulk
+\\mathscr B	\mathscr B_\Gamma	def:nl-amplitude	pairing of $\mathscr A_\Gamma$ with $dz\,e^{\lambda_0z}$ on $S^2$
+\\mathscr I	\mathscr I_\Gamma(u_0)	def:nl-amplitude	latitude-circle integral of $dz\,e^{\lambda_0z}\mathscr A_\Gamma$
+\\omega_\{S\^2\}	\omega_{S^2}	def:nl-amplitude	area form of the unit sphere
+(?<![A-Za-z\\])x_(\\pm|\+|-)	x_\pm	def:nl-amplitude	poles $(0,0,\pm1)$
+\[\\cdot\]_m	[\cdot]_m	def:nl-amplitude	part of degree $m$ in $(\lambda_v)_{v\ne v_*}$
+K_4-\(	K_4-(ij)	calc:nl-dict0	$K_4$ minus the edge $(ij)$
+C_4\^\{\\rm opp\}	C_4^{\rm opp}	calc:nl-delta1	four-cycle, fixed vertices opposite
+\\Gamma_A(?![A-Za-z])|\\Gamma/A	\Gamma_A, \Gamma/A	calc:nl-homotopy	piece and quotient of the face $A$
+\\epsilon_A	\epsilon_A	calc:nl-homotopy	sign of the face $A$
+\\C\[\\lambda\]_	\C[\lambda]_m	prop:nl-nodict	homogeneous polynomials of degree $m$ in $(\lambda_v)_{v\ne v_*}$
+\\Delta\^\{N-1\}	\Delta^{N-1}	prop:nl-nodict	closed simplex $\sum_et_e=1$
+Z_\\partial|(?<![A-Za-z\\])Z'	Z, Z', Z_\partial	prop:nl-nodict	chain in $\Delta^{N-1}$, filling chain, boundary part
+\\tau_\\rho	\tau_\rho	prop:nl-nodict	scaling $(t,X,\lambda)\mapsto(\rho^2t,\rho X,\lambda/\rho)$

@@ -1,0 +1,22 @@
+# regex	symbol	label	meaning
+\\Omega\^\{\\rm hol\}	\Omega^{\rm hol}_v	def:six-cubic	holomorphic volume form at a vertex
+c_\{\\rm hol\}	c_{\rm hol}	def:six-cubic	real-volume conversion $\Omega^{\rm hol}\wedge d^H\bar x=c_{\rm hol}d^{2H}x$
+k_\{\\rm h\}	k_{\rm h}	def:six-cubic	heat-kernel normalization
+\\mathrm a_[01]	\mathrm a_0, \mathrm a_1	def:six-cubic|cor:six-facets	single-heat integral, loop constant
+\\mathrm g\^\{[a-d]	\mathrm g^{ab}	def:six-cubic	inverse invariant form
+\\mathbf f_[12\\alpha]	\mathbf f_1, \mathbf f_2	def:six-cubic	$\theta$-components of $\mathcal C$ on $\C^{3|2}$
+\\mathcal D\^[PK]	\mathcal D^P_e, \mathcal D^K_e	def:six-cubic	propagator and heat edge operators
+Q\^\{\\rm heat\}	\mathbf Q^{\rm heat}, Q^{\rm heat}_n	def:six-heat	heat-regularized differential
+(?<![A-Za-z\\])I_W	I_W	lem:six-subgraph	edges inside a vertex set $W$
+\\varsigma_\{\\mathcal T\}	\varsigma_{\mathcal T}	def:six-tree	tree sign $\epsilon_{\mathcal T}\det B_{\mathcal T}$
+\\mathcal J_\{\(s|\\mathcal J\^\{\(\\hat	\mathcal J,\ \mathcal J^{(\hat\jmath)}	def:six-tree	cotree Jacobian $\partial y_{c_s,\mu}/\partial t_e$, column $j$ deleted
+\\mathfrak R\^\{3\|2\}	\mathfrak R^{3|2}_n	def:six-rooted	rooted classes on $\C^{3|2}$
+\\Gamma_\\circ	\Gamma_\circ	def:six-rooted	order-zero rooted class
+\\varsigma_\\Gamma	\varsigma_\Gamma	def:six-rooted	ordered odd Wick sign
+\\mathcal K\^\{\\rm ct\}	\mathcal K^{\rm ct}_\Gamma	def:six-rooted	cotree kernel
+(?<![A-Za-z\\])R_0(?![0-9])	R_0	def:six-rooted	classical bracket operator, $\widehat Q_0=\frac12R_0$
+c_\{\\rm sq\}	c_{\rm sq}	calc:six-hcsalg	coefficient of $\langle X,X\rangle^2$ in $\mathsf V_1$
+\\mathrm\{Sym\}\\,W\^	\mathrm{Sym}\,W^{(i)}	calc:six-hcsalg	symmetrized three-loop colour tensors
+(?<![A-Za-z\\])C_A	C_A	calc:six-hcsalg	adjoint Casimir
+\\mathsf V_	\mathsf V_1, \mathsf V_3	calc:phy-hcs	one- and three-loop insertions
+\\tilde J	J,\ \tilde J	tab:six-further	defect currents

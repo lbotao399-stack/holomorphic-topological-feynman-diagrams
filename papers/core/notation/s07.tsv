@@ -1,0 +1,12 @@
+# regex	symbol	label	meaning
+\\mathsf p(?![A-Za-z_\^])	\mathsf p	thm:per-expansion	numerator polynomial
+\\mathsf p_\\gamma|q_\\gamma	\mathsf p_\gamma, q_\gamma	thm:ser-series	cube components and poles
+\\tau_\\Gamma	\tau_\Gamma	thm:ser-series	number of spanning trees
+\\mathbf x(?![A-Za-z])	\mathbf x	thm:ser-series	cube coordinates
+U_\\square	U_\square	thm:ser-series	cube Kirchhoff polynomial
+\\mathcal M_\\gamma	\mathcal M_\gamma	thm:ser-series	absolute moment
+\\mathcal S_\{\\bar k\}	\mathcal S_{\bar k}	thm:ser-series	partial sum
+\\mathcal B_\{	\mathcal B_{\bar k}	thm:ser-series	tail bound
+\\bar k(?![A-Za-z])	\bar k	thm:ser-series	truncation order
+\\delta(?![A-Za-z_\\])	\delta	thm:ser-series	certified width
+y'_e	y'_e	prop:series-ear	currents of $\Gamma'$ at the sources $\lambda^{\rm red}$

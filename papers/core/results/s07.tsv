@@ -1,0 +1,21 @@
+# label	name	formula	scope	origin	status
+lem:ser-tree	tree current	U\,y_e=\sum_{\mathcal T}\prod_{f\notin\mathcal T}t_f\,y^{\mathcal T}_e	all $(H,T)$, any sources	$\Uhol$, $\Jl$	P
+prop:series-ear	sourced ear	\mathcal K_\Gamma=\pm\!\int(1-\tau)\langle\lambda_v,J\rangle\Omega'	$(H,T)=(2,0)$, $\deg v=2$, $uw\in I$	$\Uhol$, $\Jl$	P
+lem:series-bridge	bridges	\Omega_\Gamma=0,\quad \mathcal K_\Gamma(\lambda;m)=0	any bridge, every word	$\Jl$	P
+prop:ser-numerator	scalar numerator	\Wm\Omega_\Gamma=\mathsf p^\circ\prod_jUy^{i_j}_{e_j}\,U^{-q}\iota_Edt	$T=0$, $q=n+H+|m|$	$\Uhol$, $\Wm$	P
+prop:ser-chain	chain factor	I_q(\Gamma;a+1)=\tfrac{\prod_ja_j!}{(\alpha-1)!}I_q(\Gamma_i;\alpha)	chains of a product forest	$\Uhol$, $\Jl$	P
+prop:ser-atlas	cube atlas	1\le U_\square\le\tau_\Gamma,\ U_\square y_e\in\Z[\mathbf x,\lambda]	bridgeless $\Gamma$	$\Uhol$, $\Jl$	P
+thm:ser-series	rational series with a finite tail	|\mathcal K_\Gamma-\mathcal S_{\bar k}|\le\mathcal B_{\bar k}	bridgeless marked product forests, rational sources	$\Uhol$, $\Wm$, $\Jl$	P
+cor:series-order	order of the series	\mathcal B_{\bar k}\le e^{-2(\bar k+1)/\tau_\Gamma}\,\Pi_{\bar k}	data of Theorem~\ref{thm:ser-series}	$\Uhol$	P
+calc:ser-triangle	triangle control	\mathsf s_{2j}=-3/2^{2j+3},\ \mathsf s_{2j+1}=0,\ \sum\mathsf s_k=-1/2	sourced triangle	$\Uhol$, $\Jl$	P
+calc:ser-fork	three-loop fork	\mathcal K_\Gamma(\lambda;0)=0,\ \mathcal K_\Gamma(\lambda;y_e)\ne0	fork, arbitrary sources	$\Wm$, $\Jl$	P
+lem:ser-degree	covariance and degree bound	\deg\mathrm f_e,\deg\mathrm g_e\le6,\ \deg\mathcal K(\lambda;0)\le5	$\Gamma_{\rm five}$	$\Jl$	P
+lem:series-nodes	interpolation nodes	\mathrm f\ \text{fixed by}\ \mathrm f|_{\mathscr N_6}	degree $\le6$ in $(\mathsf u,\mathsf v)$	$\Jl$	P
+lem:series-involution	involution of the five-loop forest	\mathrm f_e(\mathsf u,\mathsf v)=-\mathrm g_{\pi_{\mathfrak i}(e)}(\mathsf v,\mathsf u)	$\Gamma_{\rm five}$	$\Wm$, $\Jl$	P
+calc:ser-five	five-loop forest	3327759589/46656000+50942017/324000\,\zeta(3)-45619/180\,\zeta(5)	$\Gamma_{\rm five}$, $\lambda=((1,2),(3,-1),(5,3))$	$\Uhol$, $\Jl$	C
+calc:series-zero	vanishing bare kernel with nonzero currents	\mathcal K(\lambda;0)|_{\lambda_5=0}=0,\ \mathrm z^{1,2}_{01}>0	$\Gamma_{\rm five}$, $\lambda_5=0$	$\Uhol$, $\Wm$, $\Jl$	C
+calc:series-controls	fresh and degenerate frames	\mathcal K(\lambda^{\rm fr};0)=-\tfrac{674923}{53760}+\dots	$\Gamma_{\rm five}$, $\langle12\rangle=3,0$	$\Uhol$, $\Jl$	C
+calc:ser-banana	certified banana sector	I_3(\Theta_{111};2,2,2)=\tfrac12=\Gamma(1)^3/\Gamma(3)	$\Theta_{111}$, $q=3$	$\Uhol$	P
+calc:series-masters	nonrational masters	\int_0^1x^7(1+x)^{-5}dx=\tfrac{1553}{64}-35\log2	cubes $[0,1]$, $[0,1]^2$	$\Uhol$	P
+prop:series-homog	rational differential, period-valued solutions	\boldsymbol\omega_0+\mathbb K\otimes\ker_\Q\mathscr M	$\mathscr M,\boldsymbol\nu$ rational	source object: identities of $\mathbf Q$	P
+calc:series-supp	complete five-loop coefficients	16+468\ \text{monomials},\ \ 46+1334\ \text{coefficients}	$\Gamma_{\rm five}$, all edges	$\Uhol$, $\Jl$	C

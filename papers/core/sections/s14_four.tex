@@ -1,0 +1,105 @@
+\section{Four dimensions}\label{sec:four}
+\storyline{Which supercharges, lifts and boundary exchanges do the kernels give for 4d theories at $(H,T)=(2,0)$ and $(1,2)$?}{\eqref{eq:four-operatope}, \eqref{eq:phy-n2}, \eqref{eq:phy-bps}, \eqref{eq:phy-konishi}, \eqref{eq:bdrycs}}
+
+\subsection{$(H,T)=(2,0)$: holomorphic twists of 4d $\mathcal N=1$, $\mathcal N=2$, $\mathcal N=4$}\label{sec:four-hol}
+
+\begin{calculation}[Operatope integrals at $(2,0)$; \status{C}]\label{calc:four-operatope}
+Equation numbers of \cite{Operatope}; $I^{S1}$: form of a graph at $z=0$, lexicographic edge order; $\mathcal K_{\rm tritri}$: tritriangle kernel (Definition~\ref{def:kernel}); (51): \Uref{calc:four-operatope}:
+\begin{equation}\label{eq:four-operatope}
+(75):\ I^{S1}_{\rm tri}=\tfrac12\,\lambda_1\wedge\lambda_2,\qquad (96):\ I^{S1}_{\rm bi}=(96),\qquad (119):\ I^{S1}_{\rm tritri}=\mathcal K_{\rm tritri}=-(119),\qquad (137)=(150)
+\end{equation}
+\end{calculation}
+\origin{current factor $\Jl$ and Kirchhoff factor $\Uhol$ at $(2,0)$; sign of (119): row \texttt{operatope} of \Uref{calc:phy-disagree}.}
+\replay{\Repo{subject/literature/MAP.md}; \Repo{subject/literature}.}
+
+\subsection{$\mathcal N=2$ lifts and the $\mathcal N=4$ $\mathrm{SU}(2)$ threshold class}\label{sec:four-bps}
+
+\begin{calculation}[Four-dimensional $\mathcal N=2$: lowest one-loop lifts]\label{calc:phy-n2}
+$(H,T)=(2,0)$; letters $\mathbf c,\boldsymbol\xi,\boldsymbol\phi$, cotangents $\mathbf B,\mathbf a,\boldsymbol\psi$; $\operatorname{ind}$: Dynkin index, $\operatorname{ind}(\text{fund})=\frac12$; $b_0=2\operatorname{ind}(\mathrm{adj})-\operatorname{ind}(\mathsf U)$:
+\begin{equation}\label{eq:phy-n2}
+\begin{gathered}
+\mathsf E=\partial_2\mathbf c^1\partial_1\mathbf c^2-\partial_1\mathbf c^1\partial_2\mathbf c^2+2\partial_2\mathbf c^3\partial_1\mathbf c^3,\qquad Q_1\tr(\boldsymbol\xi\mathbf a)=4\mathsf E,\qquad Q_1(\boldsymbol\phi_{\mathsf R}\boldsymbol\psi_{\mathsf R})=Q_1(\boldsymbol\phi_{\mathsf R^*}\boldsymbol\psi_{\mathsf R^*})=\mathsf E,\\
+\mathcal O_J=\tr(\boldsymbol\xi\mathbf a)-\textstyle\sum_{f=1}^{N_f}\boldsymbol\phi^f_{\mathsf R}\boldsymbol\psi_{f,\mathsf R},\qquad
+\rbox{\mathfrak{sl}_2,\ N_f=1,\dots,4:\qquad Q_1\mathcal O_J=(4-N_f)\,\mathsf E=b_0\,\mathsf E}
+\end{gathered}
+\end{equation}
+$\mathfrak{sp}_4$, $\tfrac12\mathbf 4$: image coefficient $11=2b_0$ (own normalization); scope: these five theories, lowest lift sector; \Uref{calc:phy-n2}.
+\end{calculation}
+\origin{current factor $\Jl$ of the one-loop triangle, $\mathcal K_{C_3}=\frac12\det(\lambda_0,\lambda_1)$ \eqref{eq:val-polygon}: $\det(\lambda_0,\lambda_1)\to\partial_2\mathbf c\,\partial_1\mathbf c-\partial_1\mathbf c\,\partial_2\mathbf c$; colour: supertrace over adjoint and hypermultiplets.}
+\replay{\Repo{explore/taxonomy/qn-holomorphic} (\texttt{4dN2}).}
+
+\begin{definition}[Threshold complex of $\mathcal N=4$ $\mathrm{SU}(2)$]\label{def:phy-bps}
+$(H,T)=(2,0)$; $C^a(\theta)=\sum_{J\subseteq\{1,2,3\}}\theta^Jx^a_J$, $x_\varnothing=\mathrm ig\,\mathbf c$, $x_i=\boldsymbol\gamma^i$, $x_{ij}=-\varepsilon^{ijk}\boldsymbol\beta_k$, $x_{123}=\mathbf B/(\mathrm ig)$; $\tilde Q_0C^a=\mathsf f^a{}_{bc}C^bC^c$ \cite{LLC}:
+\begin{gather*}
+Q_n=\tfrac{\mathrm i}2\big(\tfrac{-\mathrm i}{32\pi^2}\big)^n\tilde Q_n,\qquad \mathcal O_n=\big(\tfrac{-\mathrm i}{32\pi^2}\big)^n\tilde{\mathcal O}_n,\qquad \tilde Q_n\ (n\ge1):\ \text{fan formula of \cite{LLC} with }\mathcal K_{\mathrm{Fan}_n}\ \eqref{eq:val-fan},\\
+(\vartheta;\vartheta')_{[k]}:\ \vartheta_i=\deg_{\theta^i},\ \vartheta'_{\dot\alpha}=\#\partial_{\dot\alpha},\ k\ \text{letters};\\ \mathscr T^j_{[k]}=(4-j,4-j,4-j;j,j)_{[k]},\qquad \tilde Q_n:\mathscr T^j_{[k]}\to\mathscr T^{j+n}_{[k+1-n]},\\
+\mathscr E_1=H(\tilde Q_0),\qquad \mathrm d_1[z]=[\tilde Q_1z],\qquad \mathrm d_2[z]=[\tilde Q_2z+\tilde Q_1\tilde{\mathcal O}_1]\ \ (\tilde Q_0\tilde{\mathcal O}_1=-\tilde Q_1z),\\
+\mathrm{inv}:\ \text{invariants of }\mathrm{SU}(2)_{\rm g}\times\mathrm{SU}(3)\times\mathrm{SU}(2)_R .
+\end{gather*}
+\end{definition}
+
+\begin{calculation}[The black-hole class and singlet cohomology]\label{calc:phy-bps}
+\step{1}{Operator} Threshold class of \cite{ChangLin}; dimension $\frac{19}2$, $J_L=\frac52$, $J_R=0$:
+\begin{equation*}
+\mathcal O_0=-\varepsilon^{ijk}(\boldsymbol\gamma^l\!\cdot\boldsymbol\beta_i)(\boldsymbol\gamma^m\!\cdot\boldsymbol\beta_j)(\boldsymbol\beta_l\!\cdot\boldsymbol\beta_m\!\times\boldsymbol\beta_k)\in\mathscr T^0_{[7]},\qquad 117\ \text{monomials},\qquad \mathcal O_0\ \text{invariant},\qquad \tilde Q_0\mathcal O_0=0 .
+\end{equation*}
+\step{2}{Rules} $[\tilde Q_n,\partial_{\rm tot}]=[\tilde Q_n,\mathfrak{su}(2)_{\rm g}\oplus\mathfrak{su}(3)\oplus\mathfrak{su}(2)_R]=0$ $(n\le4)$: invariants form an equivariant direct summand.
+\step{3}{Integral} Exact linear algebra over $\Q$ in each sector, weight $0$:
+\begin{equation}\label{eq:phy-bpsdims}
+\rbox{\begin{array}{lcccc}
+\text{sector}&\text{monomials}&\mathrm{SU}(2)_{\rm g}\text{-inv}&\text{inv}&\dim H(\tilde Q_0)^{\rm inv}\\\hline
+\mathscr T^0_{[7]}&1{,}626&153&11&1=\langle\mathcal O_0\rangle\\
+\mathscr T^1_{[6]}&30{,}600&3{,}213&124&5\\
+\mathscr T^2_{[6]}&90{,}264&9{,}530&258&11
+\end{array}}
+\end{equation}
+\end{calculation}
+\origin{word factor $\Wm$ of the $\theta$-expansion; $\tilde Q_0$: tree-level bracket of \eqref{eq:Q}; sectors $\mathscr T^j_{[7-j]}$, $j\le4$: table b-00834 of \cite{LiQL}.}
+\replay{\Repo{subject/physics/bps/bps_sizes.py}, \Repo{subject/physics/bps/bps_sizes.log}, \Repo{subject/physics/bps/n4su2.py}.}
+
+\begin{proposition}[The black-hole class beyond one loop; reproduction of \cite{LiQL}]\label{prop:phy-bps}
+Definition~\ref{def:phy-bps}, Calculation~\ref{calc:phy-bps}; $\tilde{\mathcal O}_n\in\mathscr T^n_{[7-n]}$; \cite[\S S8, eq-threshold-completion, b-00838, b-00840]{LiQL}:
+\begin{equation}\label{eq:phy-bps}
+\rbox{\begin{gathered}\tilde Q_0\tilde{\mathcal O}_1+\tilde Q_1\mathcal O_0=0,\qquad \tilde Q_0\tilde{\mathcal O}_2+\tilde Q_1\tilde{\mathcal O}_1+\tilde Q_2\mathcal O_0=0;\qquad \mathrm d_1[\mathcal O_0]=\mathrm d_2[\mathcal O_0]=0;\\
+\mathbf Q\Big(\sum_{n=0}^4\hbar^n\mathcal O_n\Big)=0,\qquad [\mathcal O_0]\ne0\ \text{in }\mathscr E_\infty\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Grading} $\deg_\theta\tilde Q_a\tilde{\mathcal O}_b=12-3(a+b)$: every order $m\ge5$ vanishes \cite[\S S8]{LiQL}; $\tilde Q_3\mathcal O_0=\tilde Q_4\mathcal O_0=0$.
+\step{2}{Orders one, two} Second implementation (\texttt{n4su2.py}, htk fan moments), exact over $\Q$; $\tilde{\mathcal O}_1$: $6{,}669$ monomials, $\tilde{\mathcal O}_2$: $29{,}513$; the cancellation of \cite[b-00838, b-00840]{LiQL}:
+\begin{equation*}
+\tilde Q_1\mathcal O_0\in\tilde Q_0(\mathscr T^1_{[6]}),\qquad \tilde Q_2\mathcal O_0\notin\tilde Q_0(\mathscr T^2_{[5]})+\tilde Q_1\big(\ker\tilde Q_0|_{\mathscr T^1_{[6]}}\big),\qquad \tilde Q_1\tilde{\mathcal O}_1\notin\tilde Q_0(\mathscr T^2_{[5]}) .
+\end{equation*}
+\step{3}{Completion} $427$ unknowns, $491$ equations, solvable, polynomial identities; here $\tilde{\mathcal O}_4=0$, \cite[eq-threshold-completion]{LiQL}: $\mathcal O_4\ne0$; the shift maps solutions to solutions:
+\begin{equation*}
+\begin{gathered}
+\textstyle\sum_{a<m}\tilde Q_a\tilde{\mathcal O}_{m-a}=-\tilde Q_m\mathcal O_0\ \ (m=1,\dots,4),\qquad \sum_a\tilde Q_a\tilde{\mathcal O}_{m-a}=0\ \ (m\le8),\\
+(\tilde{\mathcal O}_3,\tilde{\mathcal O}_4)\mapsto(\tilde{\mathcal O}_3+\delta\tilde{\mathcal O}_3,\tilde{\mathcal O}_4+\delta\tilde{\mathcal O}_4),\qquad \delta\tilde{\mathcal O}_3\in\ker\tilde Q_0|_{\mathscr T^3_{[4]}},\qquad \tilde Q_0\,\delta\tilde{\mathcal O}_4=-\tilde Q_1\,\delta\tilde{\mathcal O}_3,\ \ \delta\tilde{\mathcal O}_4\in\mathscr T^4_{[3]} .
+\end{gathered}
+\end{equation*}
+\step{4}{Limit page} A differential into $\mathscr T^0_{[7]}$ starts in $(4+n,4+n,4+n;-n,-n)$, $n\ge1$: empty; $\mathcal O_0\notin\tilde Q_0\big(\mathscr T^0_{[6]}\big)$. \qedhere
+\end{proof}
+\origin{Fan kernels $\mathcal K_{\mathrm{Fan}_n}$: current factor $\Jl$ and Kirchhoff factor $\Uhol$; $\mathrm d_2=0$: cancellation between $Q_2$ and $Q_1^2$ at the ratio fixed by Theorem~\ref{thm:phy-Qall}, \cite[\S S8]{LiQL}; $\mathrm d_1=0$: \cite{BudzikMuraliVieira}.}
+\replay{exact over $\Q$: \Repo{subject/physics/bps/bps_d2.py}, \Repo{subject/physics/bps/bps_d2.log}, \Repo{subject/physics/bps/bps_full.py}, \Repo{subject/physics/bps/bps_full.log}.}
+\replay{relation to \cite{LiQL}: \Repo{subject/physics/bps/BPS.md} (\S\S0, 7).}
+
+\begin{calculation}[Normalization and controls at level $24$]\label{calc:phy-bpscontrols}
+level $24$: Definition~\ref{def:holo-letters}; $\mathsf x_n$: trial factor on $\tilde Q_n$, forced $\mathsf x_n=1$ ($n=2,3,4$); nilpotency, equivariance, gravitons: \Uref{calc:phy-bpscontrols}; Konishi:
+\begin{equation}\label{eq:phy-konishi}
+\rbox{Q_1(\boldsymbol\gamma^1\!\cdot\boldsymbol\beta_1)=\frac{g^2}{32\pi^2}\,(\partial_{\dot\alpha}\mathbf c^a)(\partial^{\dot\alpha}\mathbf c^a)}
+\end{equation}
+\end{calculation}
+\origin{$\mathsf x_n=1$: Theorem~\ref{thm:phy-Qall} in $\mathcal N=4$; gravitons: $\mathrm d_2=0$ through the same $Q_2$, $Q_1^2$ cancellation; level-$24$ census: \cite[\S S8]{LiQL}.}
+\replay{\Repo{subject/physics/bps}.}
+
+\subsection{$(H,T)=(1,2)$: four-dimensional Chern--Simons theory}\label{sec:four-cs}
+
+\begin{calculation}[4d Chern--Simons exchange near a topological boundary]\label{calc:bdrycs}
+$(H,T)=(1,2)$, Definitions~\ref{def:bdry}, \ref{def:phy-bdryphys}; $\mathfrak g=\mathfrak l\oplus\mathfrak l'$, $A|\in\mathfrak l$, $\eta=-1$ at $e(0)=A_{\mathfrak l}$; line at height $h$, parameter $z$:
+\begin{equation}\label{eq:bdrycs}
+\rbox{r_\partial(z,h)=\sum_{\mathfrak l\otimes\mathfrak l'}\frac1z+\sum_{\mathfrak l'\otimes\mathfrak l}\frac1z\,\frac h{\sqrt{h^2+|z|^2}}}
+\end{equation}
+Image integral and reach: \Uref{calc:bdrycs}.
+\end{calculation}
+\origin{Pfaffian factor $\Ttop$ in the boundary direction with image sign $\eta$; current factor $\Jl$: $1/z$.}
+\replay{\Repo{subject/physics/boundary/bdry_rows.py} (rows W1--W6).}

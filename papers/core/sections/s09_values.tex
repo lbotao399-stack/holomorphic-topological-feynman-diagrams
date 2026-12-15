@@ -1,0 +1,56 @@
+\Needspace{22\baselineskip}
+\section{Evaluated kernels}\label{sec:values}
+\storyline{Which numbers do the kernels take on explicit graphs?}{\eqref{eq:val-banana}, \eqref{eq:val-polygon}, \eqref{eq:val-theta}, \eqref{eq:val-thetaH}, \eqref{eq:val-fan}, \eqref{eq:val-K5}}
+
+\begin{calculation}[Evaluated kernels]\label{calc:val-fields}
+Graph $\Gamma$, sources $\lambda$, edge order of each row: those of its cited block; $[jk]=\det(\lambda_j,\lambda_k)$; $\lambda_{i,\bullet}$: interior sources of chain $i$ of $\Theta_{abc}$:
+\begin{resultbox}
+\begin{align}
+(1,0),\ n\ge1\ \ \Uref{calc:banana}&\quad \mathcal K_{\mathrm{Ban}_{n+1}}(\lambda;0)=\tfrac{\lambda_0^{\,n}}{n!}\label{eq:val-banana}\\
+(H,0),\ n=1\ \ \Uref{calc:polygon}&\quad \mathcal K_{C_{H+1}}(\lambda;0)=\tfrac{(-1)^H}{H!}\,\det(\lambda_0,\dots,\lambda_{H-1})\label{eq:val-polygon}\\
+(0,1),\ n=2\ \ \Uref{calc:theta}&\quad \rho_2=\tfrac12\,U^{-3/2}\,\iota_E(dt_0\wedge dt_1\wedge dt_2),\qquad \mathcal K_{\Theta_{111}}=\pi\label{eq:val-theta}\\
+(1,1),\ n=2\ \ \Uref{calc:val-K4e11}&\quad \mathcal K_{K_4-e}(\lambda;0)=-\tfrac\pi3\,\lambda_2\lambda_3\label{eq:val-K4e11}\\
+(H,1),\ n=2\ \ \Uref{calc:val-thetaH}&\quad \mathsf D_\theta=\det\begin{pmatrix}\lambda_{1,\bullet}&\lambda_{2,\bullet}&0\\0&\lambda_{2,\bullet}&\lambda_{3,\bullet}\end{pmatrix},\qquad a+b+c=2H+3\label{eq:val-Dtheta}\\
+&\quad \mathcal K_{\Theta_{abc}}(\lambda;0)=(-1)^{\binom{H+1}2+(H+1)(b+1)}\,\frac{\mathsf D_\theta}2\notag\\
+&\qquad\qquad\times\frac{\Gamma(H+\frac32-a)\,\Gamma(H+\frac32-b)\,\Gamma(H+\frac32-c)}{\Gamma(H+\frac32)\,(a-1)!\,(b-1)!\,(c-1)!}\label{eq:val-thetaH}\\
+(2,0),\ n\ge1\ \ \Uref{calc:val-fan}&\quad \mathcal K_{\mathrm{Fan}_n}(\lambda;0)=(-1)^{\frac{n(n+1)}2}\,\frac{\det(\lambda_0,\lambda_n)^n}{(n!)^3\,(n+1)};\qquad \status{S}\ \cite{LLC}\label{eq:val-fan}
+\end{align}
+\end{resultbox}
+Instances of \eqref{eq:val-thetaH}, $H\le5$, entries $(abc):\ \mathcal K_{\Theta_{abc}}/(\pi\,\mathsf D_\theta)$:
+\begin{equation*}
+\small
+\begin{array}{l|l}
+H\le2&(111):1;\ \ (122):-1/3;\ \ (133):-1/20;\ \ (223):1/30\\
+H=3&(144):1/252;\ \ (234):1/420;\ \ (333):1/840\\
+H=4&(155):1/5184;\ \ (245):-1/9072;\ \ (335):1/10080;\ \ (344):-1/22680\\
+H=5&(166):-1/158400;\ \ (256):-1/285120;\ \ (346):-1/332640;\ \ (355):-1/798336;\ \ (445):-1/997920
+\end{array}
+\end{equation*}
+\begin{resultbox}
+\begin{align}
+(3,0),\ n=3\ \ \Uref{calc:val-K4sub}&\quad \mathcal K_{K_4[1,1,1,1,3,3]}(\lambda;0)=\tfrac{39-32\zeta(3)}{67200}\notag\\
+(2,0),\ n=3\ \ \Uref{calc:val-current3}&\quad \mathbf a=\lambda_1-\lambda_2,\ \ \mathbf b=\lambda_0-\lambda_3,\ \ \mathbf c=\lambda_0+\lambda_3,\ \ \mathbf d=\lambda_4:\notag\\
+&\quad \mathcal K_\Gamma(\lambda;0)=\tfrac{1}{2304}\langle\mathbf a,\mathbf d\rangle\big(-3\langle\mathbf a,\mathbf b\rangle^2+6\langle\mathbf b,\mathbf c\rangle^2-\langle\mathbf b,\mathbf d\rangle^2\big)\label{eq:val-current3-bare}\\
+&\quad \mathcal K_\Gamma(\lambda;0)=0,\qquad \mathcal K_\Gamma(\lambda;y^1_{01})=\tfrac{17}{9450}-\tfrac{\zeta(3)}{700},\notag\\
+&\quad \mathcal K_\Gamma(\lambda;y^2_{01})=-\tfrac{79}{50400}+\tfrac{\zeta(3)}{700}\label{eq:val-current3}\\
+(2,0),\ n=3\ \ \Uref{calc:val-stars}&\quad \mathcal K_\Gamma(\lambda;0)=0,\quad \mathcal K_\Gamma(\lambda;y^i_{03})=-\det(\lambda_0,\lambda_1)^3\big(\tfrac{\lambda_0^i}{2880}+\tfrac{\lambda_1^i}{4320}\big),\ i=1,2\label{eq:val-stars}
+\end{align}
+\end{resultbox}
+\begin{resultbox}
+\begin{align}
+(2,0),\ n=4\ \ \Uref{calc:val-four}&\quad \mathcal K_{K_{3,3}}(\lambda;0)=\tfrac{2160\zeta(5)-1414\zeta(3)-539}{14400}\,[02]\,[13]\,\big([13]^2-[02]^2\big)\label{eq:val-K33}\\
+\Uref{ax:per-three}&\quad \text{conditional on (E1--E3)}\notag\\
+(2,0),\ n=5\ \ \Uref{calc:val-five2}&\quad \mathcal K_{\rm forest}(\lambda;0)=\tfrac{1187-816\,\zeta(3)}{435456000}\label{eq:val-forest}\\
+(2,0),\ n=5\ \ \Uref{calc:ser-five}&\quad \mathcal K_\Gamma(\lambda;0)=\tfrac{3327759589}{46656000}+\tfrac{50942017}{324000}\,\zeta(3)-\tfrac{45619}{180}\,\zeta(5);\qquad\status{C}\notag\\
+(3,0),\ n=5\ \ \Uref{calc:val-twistor}&\quad \mathcal K_{\#58}(\lambda;0)=\tfrac{290848156241}{4938071040000}-\tfrac{37390357}{762048000}\,\zeta(3)\notag\\
+(2,0),\ n=6\ \ \Uref{calc:val-K5}&\quad \text{subdivided}:\ \ \mathcal K_\Gamma(\lambda;0)\notag\\
+01,23,34&\quad \tfrac{823413972469}{182891520000}-\tfrac{10923017647}{635040000}\zeta(3)+\tfrac{37445089}{2352000}\zeta(5)\label{eq:val-K5}\\
+01,02,12&\quad \tfrac{362193894187}{18289152000}+\tfrac{1985715463}{42336000}\zeta(3)-\tfrac{12884579}{176400}\zeta(5)\notag\\
+01,12,23&\quad -\tfrac{482542848959}{15240960000}-\tfrac{210499252657}{3810240000}\zeta(3)+\tfrac{20153461}{201600}\zeta(5)\notag\\
+(1,1),\ n=6\ \ \Uref{calc:val-bulk11}&\quad \text{prism}:\ -\tfrac{142943}{85050}\pi^3+\tfrac{26659}{181440}\pi^5,\qquad K_{3,3}:\ \tfrac{25610}{567}\pi^3-\tfrac{3467}{756}\pi^5\notag\\
+(1,1),\ n=8\phantom{\ \ \Uref{calc:val-bulk11}}&\quad K_{3,3}:\ -\tfrac{44936}{37125}\pi^4+\tfrac{1823}{14850}\pi^6\notag
+\end{align}
+\end{resultbox}
+\end{calculation}
+\origin{$\Q[\lambda]$: $\Jl$; $\zeta$-values: $\Uhol$ at integer pole; $\pi$-powers: $\Tzero$ at half-integer pole; $0$: $\Tzero$.}
+\replay{rows: replays of the cited blocks; rings: \Repo{subject/foundations/checks/sp_kernels.py}.}

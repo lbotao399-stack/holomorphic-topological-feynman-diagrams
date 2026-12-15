@@ -1,0 +1,46 @@
+\section*{Map}\addcontentsline{toc}{section}{Map}\label{sec:map}
+Graph $\Gamma$ on $X=\C^H\times\R^T$, sources $\lambda$, derivative insertions $m$; the kernel is one projective integral of four factors (Figure~\ref{fig:map}):
+\begin{equation}\label{eq:origin}
+\rbox{\mathcal K_\Gamma(\lambda;m)=\int_{\RP}\Wm\;\Uhol\;\Tzero\wedge\Jl}
+\end{equation}
+\begin{equation*}
+\begin{gathered}
+\Gamma=(V,I),\ \ N=|I|,\ \ n=N-|V|+1;\qquad \lambda_v\in\C^H,\ \ \textstyle\sum_v\lambda_v=0;\qquad m_{e,i}\in\Z_{\ge0};\\
+t=(t_e)\in\RP=\R^I_{>0}/\R_{>0};\qquad B:\ \text{incidence matrix, root column deleted},\quad \Lambda=B^{\mathsf T}t^{-1}B;\\
+y=t^{-1}B\Lambda^{-1}\lambda;\qquad C:\ \text{cycle matrix},\quad M=CtC^{\mathsf T},\quad U=\det M,\quad \mathcal A=-\tfrac12\,dM\,M^{-1}\wedge dM;\\
+\Pf:\ \text{Pfaffian};\qquad \Tzero:\ \text{Pfaffian factor at topological momentum }\kappa=0 .
+\end{gathered}
+\end{equation*}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lllll@{}}
+term&expression&name&source object&effect\\\hline
+$\Wm$&$\prod_{e,i}(y^i_e)^{m_{e,i}}$&word factor&insertions $m$&pole order $+|m|$\\
+$\Uhol$&$U^{-H}$&Kirchhoff factor&holomorphic Gaussian&periods, $\zeta$-values\\
+$\Tzero$&$\rho_n^{\,T}$, $\rho_n=U^{-1/2}\Pf(\mathcal A)$&Pfaffian factor&topological Gaussian&vanishing, powers of $\pi$\\
+$\Jl$&$\prod_{i,r}\psi^i_r$, $\psi^i_r=\sum_eC_{re}y^i_edt_e$&current factor&sources $\lambda$, currents $y$&source polynomials
+\end{tabular}
+\end{center}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small,
+  ob/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,minimum width=3.3cm,minimum height=0.9cm,fill=black!4},
+  eb/.style={draw,rounded corners=2pt,align=left,inner sep=3pt,text width=9.6cm,minimum height=0.8cm}]
+\node[ob] (W) at (0,4.2) {$\Wm$ word factor};
+\node[ob] (U) at (0,2.6) {$\Uhol$ Kirchhoff factor};
+\node[ob] (T) at (0,1.0) {$\Tzero$ Pfaffian factor};
+\node[ob] (J) at (0,-0.6) {$\Jl$ current factor};
+\node[eb] (e1) at (8.0,4.2) {pole order $q_\Gamma$ raised by $|m|$; current moments: \S\ref{sec:series}, \S\ref{sec:periods}};
+\node[eb] (e2) at (8.0,3.15) {periods, $\zeta(3),\zeta(5),\dots$; series--parallel, star--triangle, duality: \S\ref{sec:moves}, \S\ref{sec:periods}, \S\ref{sec:values}};
+\node[eb] (e3) at (8.0,2.1) {bulk, fixed and boundary vertices; ultraviolet limit; non-Laman graphs: \S\ref{sec:representation}};
+\node[eb] (e4) at (8.0,1.0) {vanishing at $T\ge2$ and at $T=1$, $n$ odd; $\pi$ from half-integer poles; nilpotent supercharge: \S\ref{sec:vanishing}, \S\ref{sec:periods}, \S\ref{sec:values}, \S\ref{sec:quantization}};
+\node[eb] (e5) at (8.0,-0.6) {source polynomials: elimination, sourced moves, rational series, anomaly polynomial: \S\ref{sec:locality}, \S\ref{sec:moves}, \S\ref{sec:series}, \S\ref{sec:quantization}};
+\draw[ar] (W.east)--(e1.west); \draw[ar] (U.east)--(e2.west); \draw[ar] (U.east)--(e3.west);
+\draw[ar] (T.east)--(e3.west); \draw[ar] (T.east)--(e4.west); \draw[ar] (J.east)--(e5.west);
+\end{tikzpicture}
+\caption{Origins to effects: each arrow follows the origin tags of the cited sections; \S\ref{sec:evaluator} evaluates all four factors.}
+\label{fig:map}
+\end{figure}
+Methods to theories: number of references from each theory chapter (Parts~\ref{part:C}, \ref{part:D}) into each method chapter (Part~\ref{part:B}):
+\input{sections/s00_matrix}
+Reading order: each section answers one question; the answer is the cited display.
+\input{sections/s00_reading}

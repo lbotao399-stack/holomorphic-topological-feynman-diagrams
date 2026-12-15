@@ -1,0 +1,12 @@
+# NEWBIB \bibitem{Fernandez} V. E. Fernández, \emph{One-loop corrections to the celestial chiral algebra from Koszul duality}, arXiv:2302.14292.
+# NEWBIB \bibitem{FernandezPaquette} V. E. Fernández, N. M. Paquette, \emph{Associativity is enough: an all-orders 2d chiral algebra for 4d form factors}, arXiv:2412.17168.
+# regex	symbol	label	meaning
+\\mathsf q_	$\mathsf q_{\mathsf x}$, $\mathsf q_{b,v}$, $\mathsf q_t$, $\mathsf q_\alpha$	def:ev-entry	rational coefficients
+\\mathscr V(?![A-Za-z])	$\mathscr V$	def:ev-entry	value labels
+\\mathrm\{wd\}	$\mathrm{wd}$	def:ev-entry	enclosure width
+\\underline K|\\overline K	$\underline K,\overline K$	def:ev-entry	rational enclosure bounds
+\\mathsf\{Ev\}	$\mathsf{Ev}$	def:ev-entry	evaluator entry point
+\\mathscr D_\{\\rm ev\}	$\mathscr D_{\rm ev}$	def:ev-entry	evaluator domain
+\\mathsf s_j	$\mathsf s_j$	def:ev-entry	series terms
+\\operatorname\{tail\}	$\operatorname{tail}_J$	def:ev-entry	certified tail bound
+X_\{d_	$X_{d_i}$	def:ev-entry	line coordinates of fixed vertices

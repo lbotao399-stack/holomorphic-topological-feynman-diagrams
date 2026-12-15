@@ -1,0 +1,122 @@
+\section{Periods and the period ring}\label{sec:periods}
+\storyline{Which numbers can a kernel take?}{\eqref{eq:per-expansion}, \eqref{eq:spkernel}, \eqref{eq:wheels}, \eqref{eq:lowloop}, \eqref{eq:ring-thm}, \eqref{eq:ring}}
+
+\begin{definition}[Period spaces]\label{def:Pq}
+$G$ connected, $q\in\tfrac12\Z_{>0}$; $I_q(G;\alpha)$, $\sum_e\alpha_e=h_Gq$: \eqref{eq:period}; $h(S)$: cycle rank of $(V_G,S)$; convergence iff $\theta(S)>0$ \Uref{prop:per-conv}:
+\begin{equation}\label{eq:Pq}
+\begin{gathered}
+\theta(S):=\sum_{e\in S}\alpha_e-q\,h(S),\\
+\mathcal P_q(G)=\operatorname{span}_\Q\Big\{I_q(G;\alpha):\ \alpha\in\Z^{I_G}_{>0},\ \theta(S)>0\ \ \forall\,\varnothing\ne S\subsetneq I_G\Big\},\qquad \mathcal P_\infty(G)=\bigcup_{q\in\Z_{>0}}\mathcal P_q(G).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Period expansion of kernels]\label{thm:per-expansion}
+$\Gamma\in\mathcal G_{H,T}(n)$, $n\ge1$, $T\le1$, $m$ a finite word; $\lambda^\beta$: monomials in $\lambda^i_v$, $v\ne v_*$; every $\alpha$ with $[t^{\alpha-1}\lambda^\beta]\mathsf p\ne0$ satisfies $\theta(S)>0$ of \eqref{eq:Pq}:
+\begin{equation}\label{eq:per-expansion}
+\rbox{\begin{gathered}
+q_\Gamma=(n+1)\big(H+\tfrac T2\big)+|m|,\qquad \Wm\,\Omega_\Gamma=\mathsf p(t,\lambda)\,U^{-q_\Gamma}\,\iota_E\textstyle\bigwedge_edt_e,\qquad \mathsf p\in\Q[t,\lambda],\\
+\deg_t\mathsf p=nq_\Gamma-N,\qquad \deg_\lambda\mathsf p=Hn+|m|,\\ [\lambda^\beta]\,\mathcal K_\Gamma(\lambda;m)=\displaystyle\sum_{\alpha}\big[t^{\alpha-1}\lambda^\beta\big]\mathsf p\cdot I_{q_\Gamma}(\Gamma;\alpha)\in\mathcal P_{q_\Gamma}(\Gamma)
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}\Uref{thm:per-expansion}; \Repo{subject/foundations/checks/sp_kernels.py}.\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at pole $q_\Gamma$: raised by $|m|$ ($\Wm$), $Hn$ ($\Jl$), $\tfrac T2(n+1)$ ($\Tzero$); numerator $\mathsf p$ from $\Jl$ and $\Wm$.}
+
+\begin{definition}[Series--parallel index]\label{def:spindex}
+Two-terminal networks $\mathcal N$ from single edges $e$ by $\mathcal N_1\cdot\mathcal N_2$ (series) and $\mathcal N_1\Vert\mathcal N_2$ (parallel); $[\,\cdot\,]\in\{0,1\}$; $G=\mathcal N_1\Vert\mathcal N_2$ $2$-connected, one chosen decomposition:
+\begin{equation}\label{eq:spindex}
+\begin{gathered}
+\varpi(e)=h(e)=0,\qquad h(\mathcal N_1\cdot\mathcal N_2)=h_1+h_2,\qquad h(\mathcal N_1\Vert\mathcal N_2)=h_1+h_2+1,\qquad \varpi(G):=\varpi(\mathcal N_1\Vert\mathcal N_2),\\
+\varpi(\mathcal N_1\cdot\mathcal N_2)=\varpi_1+\varpi_2+[h_1,h_2\ \text{odd}],\qquad \varpi(\mathcal N_1\Vert\mathcal N_2)=\varpi_1+\varpi_2+[h_1,h_2\ \text{even}].
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Series--parallel periods]\label{thm:sp}
+$G=\mathcal N_1\Vert\mathcal N_2$ $2$-connected series--parallel, any decomposition, $\alpha\in\Z^{I_G}_{>0}$ convergent, $q\in\tfrac12\Z_{>0}$:
+\begin{equation}\label{eq:sp}
+\rbox{I_q(G;\alpha)\in\Q_{>0}\ \ (q\in\Z),\qquad I_q(G;\alpha)\in\Q_{>0}\,\pi^{\varpi(G)}\ \ (q\in\tfrac12+\Z),\qquad \dim_\Q\mathcal P_q(G)\le1}
+\end{equation}
+$q\in\tfrac12+\Z$, $I_q(G;\alpha)<\infty$: $\sum_e\alpha_e=q\,h(G)\Rightarrow h(G)$ even, $\varpi(G)$ independent of $\mathcal N_1\Vert\mathcal N_2$.
+\end{theorem}
+\begin{proof}\Uref{thm:sp}; \Repo{subject/foundations/checks/sp_periods.py}.\end{proof}
+\origin{Kirchhoff factor $\Uhol$; the $\pi$-power from $\Tzero$ (half-integer pole) counts parallel joins of two even and series joins of two odd networks.}
+
+\begin{corollary}[Series--parallel kernels]\label{cor:spkernel}
+$\Gamma\in\mathcal G_{H,T}(n)$ series--parallel, $T\le1$, all $n\ge1$, $m$ a finite word; every source coefficient:
+\begin{equation}\label{eq:spkernel}
+\rbox{\mathcal K_\Gamma(\lambda;m)\in\Q[\lambda]\ \ (T=0),\qquad \mathcal K_\Gamma(\lambda;m)\in\pi^{\varpi(\Gamma)}\,\Q[\lambda]\ \ (T=1)}
+\end{equation}
+\end{corollary}
+\begin{proof}\Uref{cor:spkernel}; \Repo{subject/foundations/checks/sp_kernels.py}.\end{proof}
+\origin{$\Q$ from $\Uhol$ at integer pole; $\pi^{\varpi(\Gamma)}$ from the half-integer pole of $\Tzero$; source polynomial from $\Jl$.}
+
+\begin{theorem}[Sharp wheel span]\label{thm:wheels}
+$n\ge3$, $q\in\Z$; $W_n$: hub $0$, spokes $0i$, rim edges $i(i+1)$, $i\in\Z/n$:
+\begin{equation}\label{eq:wheels}
+\rbox{\begin{gathered}\mathcal P_2(W_n)=\Q\,\zeta(2n-3),\qquad \mathcal P_2(W_n)\subsetneq\mathcal P_3(W_n),\\ \mathcal P_q(W_n)=\mathcal V_n=\Q+\sum_{j=2}^{n-1}\Q\,\zeta(2j-1)\ \ (q\ge3)\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}\Uref{thm:wheels}; \Repo{explore/circuit-general/wheel-sharp}.\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at pole $q$: $q=3$ is the first level with the full span, one current letter of $\Wm$ above $q=2$.}
+
+\begin{corollary}[Value fields through three loops]\label{cor:lowloop}
+$\Gamma\in\mathcal G_{H,T}(n)$, $n\le3$, $H+T\ge1$, $m$ a finite word; every source coefficient; $T\ge2$: $\mathcal K_\Gamma=0$ \eqref{eq:vanishing}:
+\begin{equation}\label{eq:lowloop}
+\rbox{\begin{array}{c|cccc}
+&n=1&n=2&\multicolumn{2}{c}{n=3}\\\hline
+T=0&\Q[\lambda]&\Q[\lambda]&\Q[\lambda]\ \ (\text{series--parallel}),&(\Q+\Q\zeta(3))[\lambda]\ \ (\text{subdivided }K_4)\\
+T=1&0&\pi\,\Q[\lambda]&\multicolumn{2}{c}{0}
+\end{array}}
+\end{equation}
+\end{corollary}
+\begin{proof}\Uref{cor:lowloop}; \Repo{subject/foundations/checks/sp_kernels.py}.\end{proof}
+\origin{$\Q$, $\zeta(3)$ from $\Uhol$ at pole $q_\Gamma$; $\pi$ from $\Tzero$ at $n=2$; $0$ from $\Tzero$ at odd $n$; sources from $\Jl$.}
+
+\begin{theorem}[Periods of $T=0$ kernels through five loops; \status{P+C}]\label{thm:ring}
+$C$ simple, minimum degree $\ge3$, $N_C=|I_C|$; $\mathrm{nf}(\Gamma)$: normal-form core of $\Gamma$ \eqref{eq:per-nf}; $\mathfrak C_{\rm F}$: cores with $h_C\le5$ marked in \Uref{eq:ring-cores}:
+\begin{equation*}
+\begin{gathered}
+\mathfrak C_{\rm U}=\{C:\ h_C\le5\}\setminus\mathfrak C_{\rm F}=\big\{K_{3,3},\ K_{3,3}+e,\ C_{5,8},\ C_{5,9},\ C_{5,10},\ C_{5,11},\ V_8^{(3)},\ V_8^{(4)}\big\},\\
+C_{5,k}:\ \Uref{calc:ring-cores},\qquad V_8^{(3)}:\ \text{cube},\qquad V_8^{(4)}:\ \text{Wagner graph}\ \ \Uref{fig:per-ucores},\\
+\mathcal Z_{\le w}=\operatorname{span}_\Q\Big\{\zeta(n_1,\dots,n_r):\ n_r\ge2,\ \sum_in_i\le w\Big\},\quad \mathcal Z=\bigcup_w\mathcal Z_{\le w}\ \ \Uref{ax:linred}:
+\end{gathered}
+\end{equation*}
+\begin{equation}\label{eq:ring-thm}
+\rbox{\begin{gathered}
+w(H,n)=\max\big(0,\ \min(2n-2,(H-1)n+2)+n-3\big),\\
+C\in\mathfrak C_{\rm F}:\qquad\mathcal P_q(C)\subseteq\mathcal Z_{\le N_C-2}\ \ (q\in\Z),\qquad
+[\lambda^\beta]\mathcal K_\Gamma(\lambda;m)\in\mathcal Z_{\le N_C-2}\ \ \big(\Gamma\in\mathcal G_{H,0}(n),\ \mathrm{nf}(\Gamma)=C\big),\\
+n\le5,\ H\ge1:\qquad R^{\rm F}_{H,0,n}:=\operatorname{span}_\Q\big\{[\lambda^\beta]\mathcal K_\Gamma:\ \Gamma\in\mathcal G_{H,0}(n),\ \mathrm{nf}(\Gamma)\notin\mathfrak C_{\rm U}\big\}\subseteq\mathcal Z_{\le w(H,n)},\\
+R^{\rm F}_{H,0,n}=\operatorname{span}_\Q\big\{[\lambda^\beta]\mathcal K_\Gamma:\ \Gamma\in\mathcal G_{H,0}(n)\big\}\ \ (n\le3),\qquad \Q\big[R^{\rm F}_{H,0,1},\dots,R^{\rm F}_{H,0,5}\big]\subseteq\mathcal Z
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}\Uref{thm:ring}; \Repo{subject/foundations/periods}.\end{proof}
+\origin{Kirchhoff factor $\Uhol$ at pole $q_\Gamma$ on the core: one weight per Schwinger parameter of the core.}
+
+\begin{calculation}[Value ring of local kernels]\label{calc:ring}
+$R_{H,T,n}$: $\Q$-span of all source coefficients of $\mathcal K_\Gamma(\lambda;m)$ \eqref{eq:uv}, $\Gamma\in\mathcal G_{H,T}(n)$, all finite words $m$; status of each row \eqref{eq:status}:
+\setlength{\arraycolsep}{1.5pt}
+\begin{equation}\label{eq:ring}
+\rbox{\begin{array}{llll}
+(H,T,n)&R_{H,T,n}&\text{proof}&\\\hline
+T\ge2,\ n\ge1;\ \ T=1,\ n\ \text{odd}&0&\eqref{eq:vanishing}&\status{P}\\
+T=0,\ n\le2&\subseteq\Q\ (=\Q\ \text{at }n=1,\ H\le6)&\eqref{eq:lowloop},\ \text{\Uref{calc:controls}}&\status{P}\\
+(1,0,n)&\subseteq\Q&\eqref{eq:count},\ \eqref{eq:spkernel}&\status{P}\\
+T=1,\ n=2&\subseteq\pi\Q\ (=\pi\Q,\ H\le5)&\eqref{eq:lowloop},\ \text{\Uref{calc:controls}}&\status{P}\\
+\Gamma\ \text{series--parallel},\ T\le1&\Q\ (T=0),\ \ \Q\pi^{\varpi(\Gamma)}\ (T=1)&\eqref{eq:spkernel}&\status{P}\\
+T=0,\ n=3&\subseteq\Q+\Q\zeta(3)&\eqref{eq:lowloop}&\status{P}\\
+(2,0,3),\ |m|=0&\Q&\text{three graphs, exact}&\status{C}\\
+T=0,\ n=4&\subseteq\Q+\Q\zeta(3)+\Q\zeta(5)&\Uref{eq:fourloop},\ \Uref{ax:per-three}&\status{D}\\
+T=1,\ n=4&\subseteq\Q\pi^2+\Q\pi^4&\Uref{eq:half},\Uref{eq:per-halfcores},\text{record}&\status{D}\\
+T=0,\ n\le5&R^{\rm F}_{H,0,n}\subseteq\mathcal Z_{\le w(H,n)}&\eqref{eq:ring-thm}&\status{P+C}\\
+(2,0,5),\ |m|=0&=\langle1,\zeta(3),\zeta(5),\zeta(7),\zeta(3)^2\rangle&70\ \text{graphs, exact}&\status{C}\\
+T=0,\ \text{all }n&\dim_\Q R_{H,0,n}<\infty&\eqref{eq:per-expansion},\ \Uref{eq:per-finite}&\status{P}\\
+T=0,\ n\ge6;\ T=1,\ n\ge6\ \text{even}&\text{spanning constants open}&\text{---}&\status{O}
+\end{array}}
+\end{equation}
+\end{calculation}
+\origin{$0$ from $\Tzero$; $\pi$-powers from $\Tzero$ at half-integer pole; $\Q$, $\zeta(3)$, $\zeta(5)$ and multiple zeta values from $\Uhol$ at pole $q_\Gamma$ raised by $\Wm$; sources from $\Jl$.}
+\replay{$(2,0,3)$: \Repo{explore/nonSP/README.md}; $(2,0,5)$: \Repo{explore/circuit-general/fiveloop/REPORT.md}; record \Repo{subject/foundations/extract_structure.md}.}

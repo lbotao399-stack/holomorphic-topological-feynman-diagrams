@@ -1,0 +1,36 @@
+\section{Sourced circuits and rational series}\label{sec:series}
+\storyline{How is every finite current moment of a product forest evaluated exactly?}{\eqref{eq:series-ear}, \eqref{eq:ser-series}}
+
+$(H,T)=(2,0)$, $N=2n+1$ unless stated; $\langle\cdot,\cdot\rangle$, $d^2y$, $C_{\mathcal T}$, $y^{\mathcal T}$ of Corollary~\ref{cor:loc-area}; product forests of \Uref{prop:loc-kron}.
+
+\begin{proposition}[Sourced ear]\label{prop:series-ear}
+$\Gamma\in\mathcal G_{2,0}(n)$, sources $\lambda$ independent of $t$; $\deg v=2$, edges $uv:u\to v$, $vw:v\to w$, $uw:u\to w$ in $I$ \Uref{fig:series-ear}:
+\begin{gather*}
+\Gamma'=\Gamma\setminus v,\quad \{uv,vw,uw\}\mapsto uw\ \text{of time}\ t_*,\qquad I'=\big(uw,\ I\setminus\{uw,uv,vw\}\big)\ \text{in this order};\\
+n'=n-1,\quad |I'|=2n'+1;\qquad J,\ y'_e:\ \text{currents of $uw$, $e$ in $\Gamma'$ at the sources $\lambda^{\rm red}$};\\
+\Omega_{\Gamma'}:\ \text{kernel form of $\Gamma'$ at fixed $\lambda^{\rm red}$};\qquad \varsigma_{\rm ear}\ \text{of Axiom~\ref{ax:ear}}:
+\end{gather*}
+\begin{gather}
+t_{uv}=\frac{\varrho\,t_*}{\tau},\quad t_{vw}=\frac{(1-\varrho)\,t_*}{\tau},\quad t_{uw}=\frac{t_*}{1-\tau},\qquad \lambda^{\rm red}_u=\lambda_u+(1-\varrho)\lambda_v,\quad \lambda^{\rm red}_w=\lambda_w+\varrho\lambda_v,\notag\\
+y_{uv}=\tau J-(1-\varrho)\lambda_v,\quad y_{vw}=\tau J+\varrho\lambda_v,\quad y_{uw}=(1-\tau)J,\quad y_e=y'_e\ \ (e\in I'\setminus uw),\qquad 0<\varrho,\tau<1,\notag\\
+\Omega_\Gamma=(-1)^{n-1}(1-\tau)\,\langle\lambda_v,J\rangle\,d\varrho\wedge d\tau\wedge\Omega_{\Gamma'},\qquad \int_0^1\tau^{\mathsf a}(1-\tau)^{\mathsf b+1}d\tau=\frac{\mathsf a!\,(\mathsf b+1)!}{(\mathsf a+\mathsf b+2)!},\notag\\
+\rbox{\mathcal K_\Gamma(\lambda;m)=(-1)^n\varsigma_{\rm ear}\int_0^1\!\!\int_0^1d\varrho\,d\tau\,(1-\tau)\int_{\mathbb{RP}^{N-3}_{>0}}\Wm\,\langle\lambda_v,J\rangle\,\Omega_{\Gamma'}}\label{eq:series-ear}
+\end{gather}
+with the currents of $\Wm$ given by the second line.
+\end{proposition}
+\begin{proof}\Uref{prop:series-ear}; \Repo{code/htk/forest_ears.py}, \Repo{code/tests/test_forest_ears.py}.\end{proof}
+\origin{current factor $\Jl$: the transferred source $\partial_\varrho\lambda^{\rm red}_w=\lambda_v$ supplies $\langle\lambda_v,J\rangle$; Kirchhoff factor $\Uhol$ of $\Gamma'$ inside $\Omega_{\Gamma'}$.}
+
+\begin{theorem}[Rational series with a finite tail]\label{thm:ser-series}
+$\Gamma$ a bridgeless marked product forest, balanced rational $\lambda$, finite word $m$ (mixed degrees allowed); $\tau_\Gamma=|\mathcal T(\Gamma)|$; charts $(\mathcal T,c)$, cube coordinates $\mathbf x\in[0,1]^{2n}$, $U_\square=U/\prod_rt_{c_r}$, $1\le U_\square\le\tau_\Gamma$ \Uref{prop:ser-atlas}; components $\gamma$ of all charts, integrands $\mathsf p_\gamma U_\square^{-q_\gamma}$ \Uref{lem:ser-augmented}, $\mathsf p_\gamma=\sum_\beta\mathsf p_{\gamma,\beta}\mathbf x^\beta$, $\mathcal M_\gamma=\sum_\beta|\mathsf p_{\gamma,\beta}|\prod_j(\beta_j+1)^{-1}$:
+\begin{resultbox}
+\begin{gather}
+\frac{\mathsf p_\gamma}{U_\square^{\,q_\gamma}}=\sum_{k=0}^\infty\frac{\binom{q_\gamma+k-1}{k}}{\big(\frac{\tau_\Gamma+1}2\big)^{q_\gamma+k}}\,\mathsf p_\gamma\Big(\frac{\tau_\Gamma+1}2-U_\square\Big)^k,\qquad
+\int_{[0,1]^{2n}}\mathbf x^\beta\,d^{2n}\mathbf x=\prod_j\frac1{\beta_j+1},\label{eq:ser-series}\\
+\big|\mathcal K_\Gamma(\lambda;m)-\mathcal S_{\bar k}\big|\le\mathcal B_{\bar k}=\Big(\frac{\tau_\Gamma-1}{\tau_\Gamma+1}\Big)^{\bar k+1}\sum_\gamma\mathcal M_\gamma\sum_{j=0}^{q_\gamma-1}\binom{\bar k+j}{j}\Big(\frac2{\tau_\Gamma+1}\Big)^j\label{eq:ser-tail}
+\end{gather}
+\end{resultbox}
+$\mathcal S_{\bar k}\in\Q$: \Uref{eq:ser-atlas} with every summand $k\le\bar k$ of \eqref{eq:ser-series} integrated; $2\mathcal B_{\bar k}\le\delta$ certifies $\mathcal S_{\bar k}\pm\mathcal B_{\bar k}$ of width $\delta$; coefficientwise in $\lambda$.
+\end{theorem}
+\begin{proof}\Uref{thm:ser-series}; \Repo{explore/circuit-general/forest-cube-expansion}.\end{proof}
+\origin{Kirchhoff factor $\Uhol$: $U_\square^{-q_\gamma}$ expanded about $\frac{\tau_\Gamma+1}2$; current factor $\Jl$ and word factor $\Wm$: the numerators $\mathsf p_\gamma$.}

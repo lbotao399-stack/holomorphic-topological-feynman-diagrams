@@ -1,0 +1,209 @@
+\Needspace{22\baselineskip}
+\section{Twisted holography: boundary side}\label{sec:holography}
+\storyline{Which exact boundary statements follow from the fan supercharges and the giant-graviton complex?}{\eqref{eq:holo-fanclosed}, \eqref{eq:holo-det}, \eqref{eq:holo-cycle}, \eqref{eq:holo-allk}}
+
+\subsection{Letters, fan supercharges, bulk background, giant-graviton complex}\label{sec:holo-setup}
+
+\begin{definition}[Boundary letters]\label{def:holo-letters}
+$C$: $\fgl_N$-valued odd superfield on $\C^{2|3}$, coordinates $(z_1,z_2;\theta^1,\theta^2,\theta^3)$; $X_{m,n,S}$: coefficient of $z_1^mz_2^n\theta^S$, $S\subseteq\{1,2,3\}$ increasing:
+\begin{equation}\label{eq:holo-letters}
+\begin{gathered}
+Q_0C=C^2,\qquad |X_{m,n,S}|\equiv|S|+1\ (2),\qquad \text{charge}\ (\mathbf 1_{1\in S},\mathbf 1_{2\in S},\mathbf 1_{3\in S};m,n),\\
+X=X_{0,0,\{1\}},\quad Y=X_{0,0,\{2\}},\quad Z=X_{0,0,\{3\}},\quad (X^{(1)},X^{(2)},X^{(3)})=(X,Y,Z),\\
+\beta_1=X_{0,0,\{2,3\}},\quad \beta_2=-X_{0,0,\{1,3\}},\quad \beta_3=X_{0,0,\{1,2\}},\quad f=X_{0,0,\{1,2,3\}},\quad c=X_{0,0,\varnothing},\\
+Q_0\beta_1=[Y,Z],\quad Q_0\beta_2=[Z,X],\quad Q_0\beta_3=[X,Y],\quad Q_0f=-\textstyle\sum_m[X^{(m)},\beta_m],\\
+\ell=\#\text{letters},\qquad Q_0:(q_1,q_2,q_3;n_+,n_-)_\ell\to(q_1,q_2,q_3;n_+,n_-)_{\ell+1},\\
+(mX):=\tr(\beta_mX)-\tfrac12\tr\beta_m\tr X\ \ (\text{same for }Y,Z),\\
+\text{level }24:\ (4,4,4;0,0),\qquad \text{level }36:\ (6,6,6;0,0).
+\end{gathered}
+\end{equation}
+$\sigma_i/2$ basis of $\mathfrak{su}(2)$: components of $X^{(m)},\beta_m,f$ are the letters of \cite{ChoiKimLeePark2022,ChoiKimLeeLeePark2023} (fermions $\times\,\ii$).
+\end{definition}
+
+\begin{axiom}[Fan supercharges of $\mathcal N=4$; imported \cite{LLC}; \status{S}]\label{ax:holo-fan}
+Component letters of \cite{LLC}: scalars $\gamma^I$, $\beta_I$, $b$, ghost $c$, coupling $g$, $\partial_{+\dot a}$, $\tr(t_At_B)=\tau\delta_{AB}$; $\mathbf Q$, $Q_n$ of \eqref{eq:Q}; $\mathcal K_{\mathrm{Fan}_n}$ of \eqref{eq:val-fan}:
+\begin{equation}\label{eq:holo-fan}
+\begin{gathered}
+\mathbf Q=Q_0+\textstyle\sum_{n\ge1}\hbar^nQ_n,\qquad \sum_{a=0}^nQ_aQ_{n-a}=0,\qquad Q_n:\ n+1\ \text{spokes},\\
+\text{colour}\ \tr\big([t_{A_1},[t_{A_2},\dots,[t_{A_{n+1}},t_D]\dots]]\,t_E\big),\qquad \text{normalization}\ \frac1{(32\pi^2)^n(n!)^3(n+1)},\\
+\text{outputs}\ (\partial_{+\dot a_1}\!\cdots\partial_{+\dot a_n}c^D)(\partial_+{}^{\dot a_1}\!\cdots\partial_+{}^{\dot a_n}c^E),\qquad Q_n:(\lambda)_\ell\to(\lambda-n\mathbf d)_{\ell+1-n},\quad \mathbf d=(1,1,1;-1,-1),\\
+\mathrm{gh}(X_{m,n,S})=1-|S|,\qquad Q_nG=0\ \ (G\ \text{a component of }\tr(dC)^2).
+\end{gathered}
+\end{equation}
+Inherited assumption: twisting commutes with quantization of composite operators \cite[App.~B]{LLC}.
+\end{axiom}
+
+\begin{axiom}[Bulk background; imported {\cite[\S9.1]{CostelloLi2016}}; \status{S}]\label{ax:holo-bulk}
+BCOV theory on $\C^5\setminus\C^2$; tangent $z_1,z_2$, normal $w_1,w_2,w_3$; $t$ descendant level, $\partial_\Omega$ holomorphic divergence, $\{-,-\}$ Schouten bracket:
+\begin{equation}\label{eq:holo-bulk}
+\pi_{12}=\partial_{z_1}\wedge\partial_{z_2},\qquad F_{\rm D3}=\frac{\pi_{12}}{w_1w_2w_3},\qquad D_{\rm B}=\dbar+t\,\partial_\Omega+N\{F_{\rm D3},-\} .
+\end{equation}
+\end{axiom}
+
+\begin{axiom}[Giant-graviton complex; imported {\cite[\S4]{BudzikGaiotto2026}}; \status{S}]\label{ax:holo-bg}
+$\chi,\bar\chi$ odd ($k$ flavours), $u,\bar u$ even antifields, $W_w$ the matrix word $w$; $C_N$: trace polynomials on $N\times N$ matrices with $Q_0$:
+\begin{equation}\label{eq:holo-bg}
+\begin{gathered}
+\mathrm T_w=\tr W_w,\quad \mathrm M_w=\bar\chi W_w\chi,\quad \mathrm P_w=\bar\chi W_wu,\quad \mathrm{MM}_w=\bar uW_w\chi,\quad \mathrm R_w=\bar uW_wu,\\
+Q_0+\Delta_{\rm BV},\qquad \Delta_{\rm BV}=\tr\partial_{\bar\chi}\partial_u+\tr\partial_{\bar u}\partial_\chi,\\
+R_N(k):\ \mathrm P_\varnothing=\mathrm{MM}_\varnothing=\mathrm R_\varnothing=0,\quad \#\mathrm M-\#\mathrm R=N\ \text{per flavour},\quad \text{quotient by }\mathrm D_r=\{\mathrm R_\varnothing,-\},\\
+\textstyle\int:\ u=\bar u=0,\quad \int e^{\bar\chi A\chi}=(\det A)^N,\qquad \int:R_N(k)\to C_N\ \text{a chain map}\ \cite[\S4.5]{BudzikGaiotto2026}.
+\end{gathered}
+\end{equation}
+\end{axiom}
+\replay{implementation \Repo{code/holography/bg_complex.py}.}
+
+\subsection{Ribbon topology of the fans}\label{sec:holo-ribbon}
+
+Ribbon genus law of the $Q_n$ fans \status{P+C}: \Uref{prop:holo-ribbon}.
+
+\begin{definition}[Ribbon permutation model]\label{def:holo-fanmodel}
+$m=n+1$, gaps $g\in\{0,\dots,m-1\}$, $\varsigma(g)=g+1\bmod m$, $C_m\subset S_m$ the $(m-1)!$ $m$-cycles; for $\rho\in C_m$:
+\begin{equation}\label{eq:holo-fanmodel}
+\begin{gathered}
+\pi=\rho\varsigma,\qquad p=m-1,\qquad L_p=\#\{\pi^d(p)\}_d,\qquad k_d=m-1-\pi^d(p),\\
+\mathrm{sw}(\rho)=L_p+\sum_{d=1}^{L_p-1}d\,(-1)^{k_d}\binom m{k_d},\qquad
+P_n(N)=\sum_{\rho\in C_m}\mathrm{sw}(\rho)\,N^{\#\mathrm{cyc}(\pi)-1},\qquad
+B_{n,h}=\sum_{m-\#\mathrm{cyc}(\pi)=2h}\mathrm{sw}(\rho).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Fan polynomial; \status{P+C}]\label{lem:holo-fanmodel}
+$\tau=1$, traceless $\mathbf D,\mathbf E,\mathbf F\in\fgl_N$:
+\begin{equation}\label{eq:holo-G}
+\begin{gathered}
+G(\mathbf D,\mathbf E,\mathbf F):=\sum_{s\in S_m}\tr\big(t_{A_{s(1)}}\cdots t_{A_{s(m)}}\mathbf F\big)\,\tr\big([t_{A_1},[t_{A_2},\dots,[t_{A_m},\mathbf D]\dots]]\mathbf E\big),\\
+G=P_n(N)\big(\tr(\mathbf D\mathbf E\mathbf F)+(-1)^{n+1}\tr(\mathbf D\mathbf F\mathbf E)\big)+\big(\text{terms with }\tr\mathbf D,\ \tr\mathbf E\text{ or }\tr\mathbf F\big).
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\mathbb H$ complex Gaussian, $G=\langle\tr(\mathbb H^m\mathbf F)\,\tr(\ad_{\bar{\mathbb H}}^m(\mathbf D)\mathbf E)\rangle$, faces of $\pi=\rho\varsigma$: \Uref{lem:holo-fanmodel}. \qedhere
+\end{proof}
+\origin{colour factor of the $Q_n$ fan as a Gaussian matrix moment; faces of $\pi=\rho\varsigma$.}
+\replay{per-$\rho$ check $n\le8$: \Repo{explore/twisted-holography-N4/handle-polynomials/physical_wick.py}.}
+
+\begin{theorem}[Fan polynomials at all genera; \status{P+C}]\label{thm:holo-fanclosed}
+$N^{\overline k}=N(N+1)\cdots(N+k-1)$, $N^{\underline k}=N(N-1)\cdots(N-k+1)$, $\Delta^{\rm f}_k=(N^{\overline k}-N^{\underline k})/k!=\binom{N+k-1}k-\binom Nk$; all $n\ge0$:
+\begin{equation}\label{eq:holo-fanclosed}
+\rbox{\begin{aligned}
+n\ \text{even}:&\quad (N^2-1)\,P_n(N)=(n+1)!\,\big(\Delta^{\rm f}_{n+3}-1\big),\\
+n\ \text{odd}:&\quad (N^2-1)(N^2-4)\,P_n(N)=(n+1)!\,\big(N^2\Delta^{\rm f}_{n+3}-2N\Delta^{\rm f}_{n+2}-N(N^2-2)\big)
+\end{aligned}}
+\end{equation}
+Hook form, $m=n+1$, $A_r=N^{\overline{m-r}}(N-1)^{\underline r}$, $\epsilon^{(1)}_r=(-1)^r\binom{m-1}r$, $\epsilon^{(2)}_r=(-1)^r\binom{m-2}r$:
+\begin{equation}\label{eq:holo-hook}
+\begin{gathered}
+P_n=\sum_{r=0}^{m-1}A_r\Psi_{m,r},\qquad m\ \text{odd}:\ \Psi_{m,r}=\frac{N^2+(m-1-2r)N-m\epsilon^{(1)}_r}{mN(N^2-1)},\\
+m\ \text{even}:\ \Psi_{m,r}=\frac{N^3+(m-1-2r-2\epsilon^{(1)}_r)N^2+\big(2\epsilon^{(2)}_r-2m-(m-2r)\epsilon^{(1)}_r\big)N+2m\epsilon^{(1)}_r}{m(N^2-1)(N^2-4)}.
+\end{gathered}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\Uref{calc:app-holo-fanclosed}: Lemma~\ref{lem:holo-fanmodel}, central characters of hooks, Weingarten functions, alternating sums. \qedhere
+\end{proof}
+\origin{colour factor of the $Q_n$ fan: hook characters $\chi^{(m-r,1^r)}$ of the central element $\sum_{\rho\in C_m}\rho$.}
+\replay{\Repo{explore/twisted-holography-N4/handle-polynomials/closed_form.py}.}
+$P_2=N^2+6,\dots,P_9$ \Uref{calc:holo-handles}; $B_{n,1}=\binom{n+3}4+1-(1-(-1)^n)(n-1)$ \Uref{prop:holo-B1}, \Uref{lem:holo-gaps}; all $B_{n,h}$ \Uref{cor:holo-fanclosed}.
+
+Two-loop fan $Q_2\tr(\beta_1\beta_2\beta_3\gamma^I)$ \status{D}, colour $N^2+6$ \status{C}, invariant under connected local redefinitions \status{C}: \Uref{calc:holo-six}, \Uref{prop:holo-gauge}; outside them, genus one: \Uref{calc:holo-outside}, \Uref{calc:holo-genus1}.
+
+\subsection{Determinant sources at all orders}\label{sec:holo-det}
+
+Protected-product detector, $Q_n$ of differential order $n+1$, Bessel resummation, bulk primary-tree zero \status{P+C}: \Uref{prop:holo-detector}, \Uref{cor:holo-detector}, \Uref{prop:holo-tree}.
+
+\begin{definition}[Determinant sources and probes]\label{def:holo-detsrc}
+$\tr(t_At_B)=\frac12\delta_{AB}$; $[pq]=p_{+\dot a}q_+{}^{\dot a}$; $\psi_1,\psi_2,\psi_3$ odd, $v$ even; $\beta=b=0$, $\gamma^2=\gamma^3=0$; $\mathsf m_{ab}$ matrix units, $a\ne b$:
+\begin{equation}\label{eq:holo-detsrc}
+\begin{gathered}
+\bar\mu\mathbf 1+\gamma^1=\mathrm{diag}(\mu_1,\dots,\mu_N),\qquad \bar\mu=\tfrac1N\textstyle\sum_i\mu_i,\\
+c=\varepsilon_+\mathsf m_{ab}\big(e^{-p_{+\dot a}x^{+\dot a}/2}-1\big)+\varepsilon_-\mathsf m_{ba}\big(e^{-q_{+\dot a}x^{+\dot a}/2}-1\big),\\
+\mathrm e_j:\ \text{elementary symmetric polynomials of }\{\mu_i\}_{i\ne a,b},\qquad \mathrm e_j=0\ \text{outside }0\le j\le N-2 .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[All-order determinant response; \status{P+C}]\label{thm:holo-det}
+Every $n\ge2$ and $N$; $Q_n$ alone contributes:
+\begin{equation}\label{eq:holo-det}
+\rbox{\begin{aligned}
+&[\psi_1\psi_2\psi_3v^{n-2}\varepsilon_+\varepsilon_-]\ \mathbf Q\det\Big(\bar\mu\mathbf 1+\gamma^1+\textstyle\sum_I\psi_I\beta_I+vb\Big)=-\frac{(\ii g\hbar)^n[pq]^n}{(64\pi^2)^n(n!)^2(n-2)!}\\
+&\qquad\times\Big[n!\big((-1)^n\mu_b-\mu_a\big)\mathrm e_{N-n-2}-\big(1+(-1)^{n+1}\big)(n+1)(n-1)!\,\mathrm e_{N-n-1}\Big]
+\end{aligned}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Isolation} Three $\beta$, $n-2$ copies of $b$ differentiated; Berezin degree $3$, an extra scalar adds $2$: $n+1$ spokes, $Q_n$.
+\step{2}{Colour} $k$-th derivative of a diagonal determinant: $k$ rows, same columns; column permutations, nested commutators:
+\begin{equation*}
+\begin{array}{c|cccc}
+\{a,b\}\cap\text{selected}&\varnothing&\{a\}&\{b\}&\{a,b\}\\\hline
+\text{weight}&0&(-1)^{k-1}(k-1)!&-(k-1)!&-[1+(-1)^k]\,k(k-2)!
+\end{array}\qquad k=n+1 .
+\end{equation*}
+\step{3}{Normalization}
+\begin{equation*}
+\frac{2(n+1)!}{2(32\pi^2)^n(n!)^3(n+1)}=\frac1{(32\pi^2)^n(n!)^2},\qquad \text{phase and trace}\ -\big(\tfrac{\ii g}2\big)^n,\qquad \text{repeated }v:\ \frac1{(n-2)!} .
+\end{equation*} \qedhere
+\end{proof}
+\origin{colour factor of the $Q_n$ fan on a determinant: principal minors; Berezin degree isolates $Q_n$.}
+\replay{\Repo{explore/twisted-holography-N4/quantum_bulk_effects/branes/determinant_color.py}.}
+First nonzero rank $N=n+2$ ($n$ even), $N=n+1$ ($n$ odd) \Uref{cor:holo-det}; scope: off-shell source Ward coefficients \Uref{calc:holo-detscope}; input-spin selection \Uref{prop:holo-spin}.
+
+\subsection{The threshold state and its relative brane lift}\label{sec:holo-threshold}
+
+Level-$24$ boundary cohomology at rank two, $\sum_\ell\dim H(Q_0)_{\mathrm U(2)}=1{,}757$ \status{C}; reproduction, \cite[\S S8]{LiQL}: \Uref{calc:holo-bdry}.
+
+\begin{calculation}[Threshold representative; \status{C}]\label{calc:holo-O0}
+$\mathcal O'_0$: (2.3) of \cite{ChoiKimLeePark2022}, threshold class of \cite{ChangLin}, $[\mathcal O'_0]\in\Q[\mathcal O_0]$ (Calculation~\ref{calc:phy-bps}); rank two:
+\begin{equation}\label{eq:holo-O0}
+\big((1X)-(2Y)\big)(3X)\,\tr(\beta_2\beta_1^2)+\text{cyclic}=-\tfrac1{16}\mathcal O'_0,\qquad Q_0\tr(\beta_2\beta_1^2)=-2\big[(1Z)\big((1X)-(2Y)\big)+(1Y)(2Z)\big].
+\end{equation}
+Cyclic: the three scalar--fermion pairs. Right side closed in the free trace algebra; equality by the rank-two identity; $\tr\beta_1^2=0$.
+\end{calculation}
+\replay{\Repo{explore/twisted-holography-N4/finiteN_k2/threshold/boundary.py}.}
+
+\begin{theorem}[Relative brane cycle; \status{P+C}]\label{thm:holo-chain}
+$k=1$, $\mathrm M_\varnothing=\bar\chi\chi$, $\mathfrak b_0=\mathrm M_\varnothing^2\tr(\beta_2\beta_1^2)$, $\Pi=\big((1X)-(2Y)\big)(3X)$; chains $\mathfrak b_a$ of antifield number $a$, $3+a$ physical letters, $3-a$ fermions, and $\mathfrak b_{\rm ctr}$:
+\begin{equation}\label{eq:holo-chain}
+\begin{gathered}
+\#\{\text{nonzero rational coefficients of}\ \mathfrak b_0,\mathfrak b_1,\mathfrak b_2,\mathfrak b_3,\mathfrak b_{\rm ctr}\}=1,61,184,118,144,\\
+Q_0\mathfrak b_0+\Delta_{\rm BV}\mathfrak b_1=-2\mathrm M_\varnothing^2\big[(1Z)\big((1X)-(2Y)\big)+(1Y)(2Z)\big],\qquad Q_0\mathfrak b_1+\Delta_{\rm BV}\mathfrak b_2=0,\\
+Q_0\mathfrak b_2+\Delta_{\rm BV}\mathfrak b_3+\mathrm D_r\mathfrak b_{\rm ctr}=0,\qquad Q_0\mathfrak b_3=0 .
+\end{gathered}
+\end{equation}
+$\mathfrak Z=\Pi\,(\mathfrak b_0+\mathfrak b_1+\mathfrak b_2+\mathfrak b_3)+\text{cyclic}$: $24,1374,4380,2832$ terms at $a=0,1,2,3$ ($8{,}610$);
+\begin{equation}\label{eq:holo-cycle}
+\rbox{(Q_0+\Delta_{\rm BV})\,\mathfrak Z=-\mathrm D_r\big(\Pi\,\mathfrak b_{\rm ctr}+\text{cyclic}\big),\qquad \int\mathfrak Z=-\frac{2!}{16}\,\mathcal O'_0}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Construction} Exact elimination over $\Q$, $a=1,2,3$: \Uref{calc:app-holo-columns}; $\Pi$ even, $Q_0$-closed, $[\mathrm D_r,\Pi]=0$.
+\step{2}{Integration} $u=\bar u=0$ kills $a\ge1$; \eqref{eq:holo-O0}:
+\begin{equation*}
+\textstyle\int e^{\bar\chi\chi}=1,\qquad \int\mathrm M_\varnothing^2=2!,\qquad \int\mathfrak Z=2!\big(\Pi\tr(\beta_2\beta_1^2)+\text{cyclic}\big)=-\frac{2!}{16}\mathcal O'_0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Berezin integral of the giant-graviton complex (Axiom~\ref{ax:holo-bg}) on the threshold class.}
+\replay{\Repo{explore/twisted-holography-N4/finiteN_k2/threshold/reconstruct.py}.}
+
+\begin{corollary}[All flavour numbers; \status{P+C}]\label{cor:holo-allk}
+$k\ge2$, $\mathfrak Z_k=\mathfrak Z\cdot\prod_{r=2}^k(\mathrm M_\varnothing^{rr})^2$:
+\begin{equation}\label{eq:holo-allk}
+\rbox{\begin{gathered}
+\mathfrak Z_k\ \text{relative cycle},\qquad \textstyle\int\mathfrak Z_k=-\frac{(2!)^k}{16}\,\mathcal O'_0,\\
+[\mathcal O'_0]\in\operatorname{im}\textstyle\int,\qquad [\mathfrak Z_k]\ne0\quad(k\ge1)
+\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+New factors closed; flavour $r\ge2$ to flavour $1$ contractions: zero Kronecker delta; $\mathfrak b_{\rm ctr}\cdot\prod_r(\mathrm M^{rr}_\varnothing)^2$: preimage under the first diagonal $\mathrm R_\varnothing$; $\int$(relative boundaries)$=0$. \qedhere
+\end{proof}
+\origin{Berezin integral of the giant-graviton complex on the threshold class.}
+\replay{$7{,}944$ terms, $k=1,2,3$: \Repo{explore/twisted-holography-N4/finiteN_k2/threshold/brane.py}.}
+Level-$24$ surjectivity \Uref{cor:holo-surj24}; beyond tree level (reproduction, \cite{LiQL}) \Uref{calc:holo-completion}; supertranslations \Uref{prop:holo-lift}, \Uref{prop:holo-indec}.
+
+Higher primaries, stable surjectivity \status{P+C}: \Uref{prop:holo-On}, \Uref{thm:holo-stable}, \Uref{calc:holo-level36}, \Uref{calc:holo-stablechecks}.
+
+Multilinear reduction \status{P}, clean range: \Uref{prop:holo-red}, \Uref{calc:holo-clean}, \Uref{cor:holo-clean}, \Uref{calc:holo-onematrix}.

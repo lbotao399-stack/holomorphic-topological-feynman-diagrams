@@ -1,0 +1,28 @@
+# label	name	formula	scope	origin	status
+prop:five-twist	minimal twist quantizes	$n\le1$ graphs; $\mathcal I_k=0$ solves the QME	HT twist of 5d $\mathcal N=2$ SYM, $\g$ with invariant form	one $\mathbf B$ per vertex (Lemma~\ref{lem:weight})	P
+thm:five-loccoh	local cohomology	$H^g(\mathrm{Loc})=\bigoplus_S\psi_SH^{g+|S|}(\mathcal C_\g)$	$\g$ finite-dimensional; invariants for $\g$ reductive	Koszul complex of translations on jets	P+C
+prop:five-raw	two-loop heat normalization	$G_\Gamma(\lambda)=-\mathcal K_\Gamma(\lambda;0)/(64\pi^5)$	$\Theta_{133},\Theta_{223}$, heat kernel on $\R\times\C^2$	$\Pi_e$, $\Uhol$	P+C
+calc:five-heatn	$n$-loop heat normalization	$G_\Gamma=(-1)^{n(n-1)/2}(8\pi^{5/2})^{-n}\mathcal K_\Gamma$	tight graphs at $(H,T)=(2,1)$	$\Pi_e$, $\Uhol$; odd $n$: $\Tzero$	D
+lem:five-contacts	contacts	\eqref{eq:five-contacts}: $|I|=3n+1$, $n$ odd $\Rightarrow0$	total collapse, vertices in $\mathrm{Loc}_{\rm ht}$	$\Tzero$, degrees of $\Pi_e$	P
+calc:five-theta	two-loop anomaly	$o_2=\frac{\pi\mathfrak c}{240}(-3F_{133}+2F_{223})$	$(H,T)=(2,1)$, any $\g$; $\mathfrak c=-\varsigma_{\rm W}/64\pi^5$	$\Tzero$, $\Uhol$, $\mathsf W_\Theta$	P+C
+prop:five-sign	real leading coupling	$\varsigma_{\rm br}\varsigma_{\rm W}=1$	edge forms \eqref{eq:five-heat}	Koszul signs of $\Pi_e$	P+C
+calc:five-colour	traceless colour class	$[o_2]=-\varsigma_{\rm W}[F_{223}]/(3072\pi^4)$	$\fsl_N$, $\kappa_\g=\tr$	$\mathsf W_\Theta$	C
+prop:five-detector	detector in Vogel parameters	\eqref{eq:five-n4}: $8\mathfrak n_4-3\dim\g$ in Vogel parameters	$\g$ simple, Killing form	$\mathsf W_\Theta$ via $\mathrm{Cas}$	P+C
+thm:five-bare	bare anomaly nontrivial	$[o_2]\ne0\in H^4(\mathcal C_\g)\iff\g\not\cong\fsl_2$	$\g$ complex simple	$\mathsf W_\Theta$, $\Tzero$, $\Uhol$	P+C
+prop:five-cubic	invariant cubic tensors	$\dim(\g^{*\otimes3})^\g=2$ ($\fsl_{N\ge3}$), $1$ (else)	$\g$ complex simple	Weyl character formula	P+C
+thm:five-nogo	uniform two-loop obstruction	no $i_2\in\mathcal C^3_\g$ solves \eqref{eq:five-order2}	$\g$ simple, not $\fsl_N$	$\mathsf W_\Theta$ against $f$	P+C
+thm:five-localnogo	translation-invariant no-go	no $\mathcal I_1,\mathcal I_2\in\mathrm{Loc}^0$ through $\hbar^2$	$\g$ simple, not $\fsl_N$	$\mathbb G_0$-sectors, $\mathsf W_\Theta$	P+C
+calc:five-i2i3	first $\fsl_N$ counterterms	\eqref{eq:five-i2i3}: $a^2=N^2/256\pi^4$, $i_2$, $i_3$	$\fsl_N$, $N\ge3$; $N=2$: \eqref{eq:five-rank2}	tree bracket, $o_2$, $\Theta_{\rm m}$	P+C
+prop:five-h4	obstruction module	$H^4(\mathcal C_{\fsl_N})_{2w}\cong\Sym^{2w-4}(\C^2)$, $H^3_{2w}=0$	formal traceless complex, $w\ge2$	cyclic cohomology of $\C[y_1,y_2]$	P+C
+thm:five-allorders	all-order $\fsl_N$ quantization	\eqref{eq:five-allorders}: $a^2=N^2/256\pi^4$, $i_w$ unique in the formal trace algebra	$\fsl_N$, $N\ge2$, flat heat-kernel scheme	$H^4_{\rm inv}$, contacts in $\mathrm{Loc}_{\rm ht}$	P+C
+thm:five-i4	fourth-order counterterm	\eqref{eq:five-i4}: $4096\pi^8i_4/\mathrm u_4\in\Q[\pi^2][N^2]$	$\fsl_N$, $N\ge2$, both roots $a$	four-loop periods, $\Uhol$, $\Tzero$	P+C
+cor:five-S4	action through order four	\eqref{eq:five-S4}	$\fsl_N$, $\hbar'=\hbar/8\pi^2$	trees, thetas, four-loop periods	P+C
+cor:five-semisimple	semisimple classification	quantization in $\mathrm{Loc}_{\rm ht}\iff\g=\bigoplus_i\fsl_{N_i}$	$\g$ semisimple, split form	block-diagonal $\kappa_\g^{-1}$	P+C
+prop:five-gl	$\fgl_N$ quadratic class	\eqref{eq:five-glq}: $\mathrm q_1=-N\chi(N\gamma-\chi)/48$	$\fgl_N$, $N\ge3$	tree bracket against $o_2$	P+C
+thm:five-twoparam	Moyal branch	$\alpha^2=\frac14\big(\mu^2+(N\hbar/8\pi^2)^2\big)$	$\fgl_N$, $N\ge3$, bidegrees $\le(3,3)$	tree brackets, $o_2'$, $\Theta_{\rm m}$	P+C
+cor:five-branch	limits of the branch	$\lim_{\mu\to0^\pm}\alpha=\pm N|\hbar|/16\pi^2$	branch through $(\mu,0)$	pole counterterm at $\hbar^2\mu^{-1}$	P+C
+thm:five-cc	charge conjugation	$H^3_{\rm cc}=\C[\mathrm u_0]$, $\mathrm{cc}^*S_a=S_{-a}$	$\fgl_N$, $\fsl_N$, $\kappa_\g=\tr$	cc-parity of $\mathrm D_1$ and $o_2'$	P+C
+prop:five-centralsq	central square	$\frac12\{j,j\}\ni\chi_{\mathbf 1}^2G_{kk}/8\ell_{\mathbf 1}$	$\g\oplus\C\mathbf 1$	central propagator $\ell_{\mathbf 1}^{-1}$	P
+thm:five-central	central cancellation	$\chi_{\mathbf 1}^2=\ell_{\mathbf 1}y_\g/384\pi^4$	$\g$ simple, Killing, $\varsigma_{\rm br}\varsigma_{\rm W}=1$, $\hbar^2$	$G_{kk}$ part of $\mathsf W_{223}$	P+C
+cor:five-so5	$\fso_5\oplus\C$	\eqref{eq:five-so5}: $\chi_{\mathbf 1}^2=-\ell_{\mathbf 1}/6912\pi^4$	$\fso_5$, Killing, $\varsigma_{\rm br}\varsigma_{\rm W}=1$, $\hbar^2$	$\mathsf W_{223}$ of $\fso_5$	P+C
+calc:five-kernels	marked thetas	$\Theta_{\rm m}(\mathrm D_1)=-\frac{N^2}{60}d\mathrm D_3$ on $\fsl_N$	$\fgl_N$, $\fsl_N$, $\kappa_\g=\tr$	Kirchhoff currents in $\Pi_e$, $\mathsf W^{(v,d)}$	P+C

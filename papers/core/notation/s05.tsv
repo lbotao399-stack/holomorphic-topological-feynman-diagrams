@@ -1,0 +1,37 @@
+# regex	symbol	label	meaning
+\\mathsf X(?![A-Za-z])	$\mathsf X$	lem:traces	$M^{-1}dM$
+\\mathsf Y(?![A-Za-z])	$\mathsf Y$	lem:traces	$\mathsf X^2$
+\\mathbb E(?![A-Za-z])	$\mathbb E$	lem:column	Gaussian expectation
+\\mathbf e_c|\\mathbf e_\{c	$\mathbf e_c$	lem:column	unit vector
+\\mathcal D_0	$\mathcal D_0$	cor:fixedvanish	real directions with zero data
+\\mathcal C_F	$\mathcal C_F$	def:classes	class of directions fixed at $F$
+(?<![A-Za-z\\])[DHT]_F(?![A-Za-z])	$D_F$, $H_F$, $T_F$	def:classes	size, holomorphic and real directions of $\mathcal C_F$
+\\Gamma\^F	$\Gamma^F$	def:classes	$F$ identified to one vertex
+(?<![A-Za-z\\])r_F	$r_F$	def:classes	vertex of $\Gamma^F$ from $F$
+(?<![A-Za-z\\])B_F(?![A-Za-z])	$B_F$	def:classes	incidence columns off $F$
+(?<![A-Za-z\\])n_F(?![A-Za-z])	$n_F$	def:classes	loop number of $\Gamma^F$
+(?<![A-Za-z\\])h_F(?![A-Za-z])	$h_F(S)$	def:classes	cycle rank of $S$ in $\Gamma^F$
+\\operatorname\{Int\}_F	$\operatorname{Int}_F(S)$	def:classes	$S$-internal source vectors
+(?<![A-Za-z\\])k_F(?![A-Za-z])	$k_F(S)$	def:classes	number of $S$-internal sources of $\mathcal C_F$
+\\mathfrak d(?![A-Za-z])	$\mathfrak d(k,s)$	def:classes	degree excess $\binom k2-\binom{(k-s)_+}2$
+\\mathbf n(?![A-Za-z])	$\mathbf n$	def:classes	source vector on $V\setminus F$
+\(Z[0-5]\)	(Z0)--(Z5)	thm:unifvanish	vanishing conditions
+\\mathfrak f\^o_a|\\mathfrak f_a	$\mathfrak f^o_a$	thm:unifvanish	direction factor
+\\mathcal Y_F	$\mathcal Y_F$	thm:unifvanish	class factor in Gaussian rows
+\\mathbf z\^	$\mathbf z^j$	thm:unifvanish	reduced internal source vectors
+\[dM'\]_R	$[dM']_R$	thm:unifvanish	part of $dM'$ in $dt_R$
+\\omega_S	$\omega_S$	thm:unifvanish	cofactor of $\bigwedge_{e\in S}dt_e$
+R'(?![A-Za-z])	$\circ$, $R'$	lem:elimination	eliminated and retained vertices
+\\mathsf h(?![A-Za-z_]|_a)	$\mathsf h$	lem:elimination	harmonic extension into $\circ$
+\\Lambda'	$\Lambda'$	lem:elimination	Schur complement on $R'$
+\\lambda'	$\lambda'$	lem:elimination	transferred sources
+\\kappa'	$\kappa'$	lem:elimination	transferred topological sources
+(?<!boldsymbol)\\phi(?![A-Za-z])	$\phi$	lem:elimination	vertex potentials $\Lambda^{-1}\lambda$
+\\mathbb E_\{\\Lambda	$\mathbb E_{\Lambda,\kappa}$	thm:locality	normalized Gaussian vertex average
+\\langle a,b\\rangle	$\langle a,b\rangle$	cor:loc-area	bracket $a^1b^2-a^2b^1$
+d\^2y	$d^2y_e$	cor:loc-area	area form $dy^1_e\wedge dy^2_e$
+C_\{\\mathcal T\}	$C_{\mathcal T}$	cor:loc-area	fundamental cycles of $\mathcal T$
+y\^\{\\mathcal T	$y^{\mathcal T}$	cor:loc-area	tree flow of $\lambda$
+(?<![A-Za-z\\])f_0(?![0-9A-Za-z])	$f_0$	cor:loc-area	reference edge of the cofactor
+I_q\(	$I_q(G;\alpha)$	def:period	scalar period
+\\mathbf b_e|\\mathbf b_f	$\mathbf b_e$	lem:loc-derivative	row $e$ of $B$

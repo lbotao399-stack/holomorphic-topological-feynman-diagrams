@@ -1,0 +1,167 @@
+\section{The kernel, BV data and theories}\label{sec:kernel}
+\storyline{What is the integral attached to a graph, where does each factor come from, and which theories use it?}{\eqref{eq:kernel}, \eqref{eq:Q}, \eqref{eq:theories}}
+
+\begin{definition}[Network]\label{def:network}
+Edge times $t=\operatorname{diag}(t_e)$, $t_e>0$; Laplacian, holomorphic and topological currents:
+\begin{equation}\label{eq:network}
+\Lambda=B^{\mathsf T}t^{-1}B,\qquad
+y=t^{-1}B\Lambda^{-1}\lambda,\qquad \bar w=t^{-1}B\Lambda^{-1}\kappa,\qquad B^{\mathsf T}y=\lambda,\qquad B^{\mathsf T}\bar w=\kappa .
+\end{equation}
+$t_e$: resistance; $y_e\in\C^H$: current with injected currents $\lambda_v$; $\Lambda^{-1}\lambda$: node potentials.
+\end{definition}
+
+\begin{definition}[Cycle data]\label{def:cycles}
+$C\in\Z^{n\times I}$, rows a $\Z$-basis of $\ker B^{\mathsf T}$ with $\det\binom{B^{\mathsf T}}{C}>0$:
+\begin{equation}\label{eq:cycles}
+\begin{gathered}
+CB=0,\qquad M=CtC^{\mathsf T},\qquad U=\det M,\\
+\mathcal A=-\tfrac12\,dM\,M^{-1}\wedge dM,\qquad P_\kappa=\sum_et_e|\bar w_e|^2=\tr\big(\kappa^{\mathsf T}\Lambda^{-1}\kappa\big).
+\end{gathered}
+\end{equation}
+$U$: Kirchhoff polynomial; $\mathcal A$: curvature form, an antisymmetric $n\times n$ matrix of $2$-forms.
+\end{definition}
+
+\begin{axiom}[Matrix-tree theorem; imported]\label{ax:kirchhoff}
+$\mathcal T(\Gamma)$: spanning trees of $\Gamma$; Cauchy--Binet for unimodular $C$:
+\begin{equation}\label{eq:kirchhoff}
+U=\sum_{\mathcal T\in\mathcal T(\Gamma)}\prod_{e\notin\mathcal T}t_e,\qquad
+\det\Lambda=\sum_{\mathcal T\in\mathcal T(\Gamma)}\prod_{e\in\mathcal T}t_e^{-1},\qquad U=\Big(\prod_et_e\Big)\det\Lambda .
+\end{equation}
+\end{axiom}
+
+\begin{definition}[Current forms]\label{def:forms}
+\begin{equation}\label{eq:forms}
+\psi^i_r=\sum_eC_{re}\,y^i_e\,dt_e,\qquad \bar\psi^\mu_r=\sum_eC_{re}\,\bar w^\mu_e\,dt_e,\qquad
+\rho_n=U^{-1/2}\Pf(\mathcal A),\qquad i\le H,\ \ \mu\le T,\ \ r\le n .
+\end{equation}
+$\rho_n$: topological form ($\rho_n=0$ for $n$ odd, $\Pf$ of an odd matrix).
+\end{definition}
+
+\begin{definition}[The four factors]\label{def:factors}
+Gaussian moment $\mathsf G^\mu=\big\langle\prod_{r=1}^n(\mathrm i\bar\psi^\mu_r+\delta\psi_r)\big\rangle$, covariance $\langle\delta\psi_r\,\delta\psi_{r'}\rangle=\mathcal A_{rr'}$ (Axiom~\ref{ax:isserlis}):
+\begin{equation}\label{eq:factors}
+\begin{aligned}
+&\Wm=\prod_{e,i}(y^i_e)^{m_{e,i}}&&\text{word factor of the derivative insertions }m,\\
+&\Uhol=U^{-H}&&\text{Kirchhoff factor of the holomorphic Gaussian},\\
+&\Ttop=e^{-P_\kappa}\,U^{-T/2}\textstyle\prod_{\mu=1}^T\mathsf G^\mu&&\text{Pfaffian factor of the topological directions},\\
+&\Jl=\textstyle\prod_{i=1}^H\prod_{r=1}^n\psi^i_r&&\text{current factor of the sources }\lambda .
+\end{aligned}
+\end{equation}
+At $\kappa=0$: $\mathsf G^\mu=\Pf(\mathcal A)$ \eqref{eq:isserlis}, $\Tzero=\rho_n^{\,T}$.
+\end{definition}
+
+\begin{definition}[Admissible graphs]\label{def:admissible}
+\begin{equation}\label{eq:admissible}
+\mathcal G_{H,T}(n)=\Big\{\Gamma:\ (D-1)|I|=D|V|-D-1,\ \ (D-1)|I_S|\le D|V_S|-D-1\ \ \forall S\subset\Gamma\ \text{induced},\ I_S\neq\varnothing\Big\}.
+\end{equation}
+\end{definition}
+
+\begin{definition}[Kernel]\label{def:kernel}
+Factor order: $\mathsf G^1,\dots,\mathsf G^T$, then $i=1,\dots,H$ (outer), $r=1,\dots,n$ (inner); $\Gamma$ connected, $n\ge1$:
+\begin{equation}\label{eq:Omega}
+\Omega^\kappa_\Gamma=\Uhol\;\Ttop\wedge\Jl,\qquad \Omega_\Gamma:=\Omega^0_\Gamma=U^{-H}\rho_n^{\,T}\wedge\textstyle\prod_{i,r}\psi^i_r,
+\end{equation}
+\begin{equation}\label{eq:kernel}
+\rbox{\begin{gathered}\mathcal K_\Gamma(\lambda;z)=\int_{\RP}e^{-\sum_ey_e\cdot z_e}\,\Omega_\Gamma,\\
+\mathcal K_\Gamma(\lambda;m)=\prod_{e,i}\Big(-\frac{\partial}{\partial z^i_e}\Big)^{m_{e,i}}\mathcal K_\Gamma(\lambda;z)\Big|_{z=0}=\int_{\RP}\Wm\,\Omega_\Gamma\end{gathered}}
+\end{equation}
+$\Gamma\in\mathcal G_{H,T}(n)$: absolutely convergent, majorant of Theorem~\ref{thm:uv}, Step~6.
+\end{definition}
+
+\begin{definition}[Heat boundary and cutoff kernel]\label{def:boundary}
+$0<\varepsilon<L\le\infty$ (Figure~\ref{fig:network}); face $\{t_e=\varepsilon\}$ oriented by $(-1)^e\bigwedge_{f\neq e}dt_f$, edges numbered $0,\dots,N-1$:
+\begin{equation}\label{eq:boundary}
+\partial_{\rm UV}[\varepsilon,L]=\{t\in[\varepsilon,L]^I:\ \min_et_e=\varepsilon\},\qquad
+\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=\int_{\partial_{\rm UV}[\varepsilon,L]}\Wm\,\Omega^\kappa_\Gamma .
+\end{equation}
+\end{definition}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+\node[vx,label=left:{\small$\lambda_0$}] (a) at (0,0) {};
+\node[vx,label=above:{\small$\lambda_1$}] (b) at (1.6,0.9) {};
+\node[vx,label=below:{\small$\lambda_2$}] (c) at (1.6,-0.9) {};
+\node[rt,label=right:{\small$v_*$}] (d) at (3.2,0) {};
+\draw[oe] (a)--node[lab,above left,pos=.3]{$e_0$}(b); \draw[oe] (a)--node[lab,below left,pos=.3]{$e_1$}(c);
+\draw[oe] (b)--node[lab,right=1pt,pos=.3]{$e_2$}(c); \draw[oe] (b)--node[lab,above right,pos=.3]{$e_3$}(d); \draw[oe] (c)--node[lab,below right,pos=.3]{$e_4$}(d);
+\node[vx,label=below:{\small$e(0)$}] (p) at (4.4,0.3) {}; \node[vx,label=below:{\small$e(1)$}] (q) at (6.4,0.3) {};
+\draw[oe] (p)--node[lab,above=2pt]{$e,\ m_{e,1..H}$}(q);
+\begin{scope}[xshift=8.1cm]
+\node[vx,label=left:{\small$\lambda_0$}] (a) at (0,0) {};
+\node[vx,label=above:{\small$\lambda_1$}] (b) at (1.8,0.8) {};
+\node[rt,label=right:{\small$v_*$}] (c) at (3.6,0) {};
+\draw[oe] (a)--node[lab,above left]{$t_0,\,y_0$}(b); \draw[oe] (b)--node[lab,above right]{$t_1,\,y_1$}(c);
+\draw[oe] (a)--node[lab,below]{$t_2,\,y_2$}(c);
+\node[lab] at (1.8,-0.75) {$B^{\mathsf T}y=\lambda,\ \ \textstyle\sum_et_ey_e\,C_{re}=0$};
+\end{scope}
+\begin{scope}[xshift=13.1cm,yshift=-1.1cm]
+\draw[->] (0,0)--(2.6,0) node[right]{\small$t_0$}; \draw[->] (0,0)--(0,2.2) node[above]{\small$t_1$};
+\draw[dotted] (0.4,0)--(0.4,2.0); \draw[dotted] (0,0.4)--(2.4,0.4);
+\draw[dotted] (2.2,0)--(2.2,2.0); \draw[dotted] (0,1.8)--(2.4,1.8);
+\draw[very thick] (0.4,1.8)--(0.4,0.4)--(2.2,0.4);
+\node[lab,below] at (0.4,0) {$\varepsilon$}; \node[lab,below] at (2.2,0) {$L$};
+\node[lab,left] at (0,0.4) {$\varepsilon$}; \node[lab,left] at (0,1.8) {$L$};
+\node[lab] at (1.5,1.1) {$[\varepsilon,L]^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: $K_4-e$ with orientation, root $v_*$, sources $\lambda_v$, and an edge with its insertion numbers (Axiom~\ref{ax:graph}). Middle: times $t_e$, currents $y_e$ (Definition~\ref{def:network}). Right: $\partial_{\rm UV}[\varepsilon,L]$, $N=2$, thick (Definition~\ref{def:boundary}).}
+\label{fig:graphdata}\label{fig:network}
+\end{figure}
+
+\begin{proposition}[Cycle basis and relabelling]\label{prop:signs}
+$C'=\mathsf aC$, $\mathsf a\in GL_n(\Z)$; $k$ edges reversed with $z_e\to-z_e$; edges permuted by $\pi$; vertices relabelled by $\pi'$:
+\begin{equation}\label{eq:signs}
+\Omega_\Gamma[C']=(\det\mathsf a)^{D}\,\Omega_\Gamma[C],\qquad
+\mathcal K_\Gamma\mapsto(-1)^{Dk}\mathcal K_\Gamma,\qquad \mathcal K_\Gamma\mapsto\operatorname{sgn}(\pi)^{D+1}\mathcal K_\Gamma,\qquad \mathcal K_\Gamma\mapsto\operatorname{sgn}(\pi')^{D}\mathcal K_\Gamma .
+\end{equation}
+$\det\binom{B^{\mathsf T}}{C}>0$ fixes $\det\mathsf a=1$: $\mathcal K_\Gamma$ is independent of the cycle basis.
+\end{proposition}
+\begin{proof}
+$\psi'=\mathsf a\psi$, $M'=\mathsf aM\mathsf a^{\mathsf T}$, $\mathcal A'=\mathsf a\mathcal A\mathsf a^{\mathsf T}$:
+\begin{equation*}
+\textstyle\prod_r\psi'^i_r=\det\mathsf a\prod_r\psi^i_r,\qquad \Pf(\mathcal A')=\det\mathsf a\Pf(\mathcal A),\qquad U'=(\det\mathsf a)^2U=U,\qquad \Omega'=(\det\mathsf a)^{H+T}\Omega .
+\end{equation*}
+Reversal: $C_{re}y_e$, $M$ unchanged, $\det\binom{B^{\mathsf T}}{C}\to(-1)^k$, compensated by $\mathsf a$ with $\det\mathsf a=(-1)^k$. Edge order: $\iota_E\bigwedge dt_e\to\operatorname{sgn}\pi$ and $\det\binom{B^{\mathsf T}}{C}\to\operatorname{sgn}\pi$. Vertex labels: rows of $B^{\mathsf T}$ permuted. \qedhere
+\end{proof}
+\origin{current factor $\Jl$ and Pfaffian factor $\Tzero$: $\det\mathsf a$ per direction; $\Wm$ and $\Uhol$ invariant.}
+\replay{\Repo{code/tests/test_engine.py} (\texttt{test\_tree\_independence}, \texttt{test\_sign\_rules}).}
+
+\begin{definition}[Brackets, quantum supercharge, quantum master equation]\label{def:Q}
+Graphs $\Gamma$ on vertices $1,\dots,k$, root $v_*=k$, $n$ loops, $N=Dn+1$ ordered edges; $\langle\partial_{(u)},\partial_{(v)}\rangle^{-1}$: letters at $u$, $v$ paired:
+\begin{equation}\label{eq:Q}
+\begin{gathered}
+\mathcal W_\Gamma=\mathrm{mult}\circ\prod_{e\in I}^{\longrightarrow}\big\langle\partial_{(e(0))},\partial_{(e(1))}\big\rangle^{-1},\qquad
+\partial^d\ \text{at }e(0),\,e(1)\mapsto(-y_e)^d,\,(+y_e)^d,\qquad \lambda_v\mapsto\partial\ \text{at }v,\\
+\hat{\mathcal K}_\Gamma=(-1)^{\binom H2\binom n2}\mathsf s_\Gamma^{\,D}\,\mathcal K_\Gamma,\qquad \mathsf s_\Gamma=\operatorname{sgn}\det B^{\mathsf T}\ \ (n=0),\qquad \mathsf s_\Gamma=1\ \ (n\ge1),\\
+\{\mathscr U_1,\dots,\mathscr U_k\}^{(n)}=c_{H,T}^{\,n}\sum_\Gamma\frac1{N!}\,\hat{\mathcal K}_\Gamma\,\mathcal W_\Gamma(\mathscr U_1\otimes\dots\otimes\mathscr U_k),\qquad k_n=(D-1)n+1,\\
+Q_n\mathcal O=\frac1{k_n!}\{\mathcal I^{k_n},\mathcal O\}^{(n)},\qquad \mathbf Q=\sum_{n\ge0}\hbar^nQ_n,\qquad
+O_n=\frac1{(k_n+1)!}\{\mathcal I^{k_n+1}\}^{(n)},\quad\ \text{QME}:\ \sum_{n\ge0}\hbar^nO_n=0 .
+\end{gathered}
+\end{equation}
+$\mathcal I$: interaction; $\mathcal O$: local operator; $O_n$: $n$-loop obstruction; $\mathcal I^k$: $k$ entries $\mathcal I$.
+\end{definition}
+
+\begin{definition}[Theories by $(H,T)$]\label{def:theories}
+$d=2H+T$ real dimensions; twists of \cite{ESW} and theories of the cited sections; $\mathsf R$, $\mathsf U$: matter representations:
+\begin{equation}\label{eq:theories}
+\footnotesize
+\begin{array}{cclc}
+d&(H,T)&\text{theories}&\text{section}\\\hline
+1&(0,1)&\text{topological quantum mechanics}&\ref{sec:low}\\
+2&(1,0)&\text{holomorphic twists of 2d }(0,2),(2,2),(4,4),(8,8),(4,0),(N_+,0)&\ref{sec:low}\\
+2&(0,2)&\text{Poisson sigma model, 2d BF theory}&\ref{sec:low}\\
+3&(0,3)&\text{Chern--Simons theory, Rozansky--Witten theory}&\ref{sec:three}\\
+3&(1,1)&\text{HT twists of 3d }\mathcal N=2,\ \mathcal N=4,\ \mathcal N=8&\ref{sec:three}\\
+4&(2,0)&\text{holomorphic twists of 4d }\mathcal N=1,\ \mathcal N=2,\ \mathcal N=4&\ref{sec:four}\\
+4&(1,2)&\text{4d Chern--Simons theory, Wilson lines}&\ref{sec:four},\ \ref{sec:lines}\\
+5&(2,1)&\text{5d Chern--Simons theory; HT twists of 5d }\mathcal N=1,\ \mathcal N=2&\ref{sec:five}\\
+6&(3,0)&\text{hCS on }\C^3,\ \text{cubic theory on }\C^{3|2},\ \text{6d }(1,0),\ \text{twistor space}&\ref{sec:six}\\
+7&(3,1)&\text{HT twist of 7d }\mathcal N=1&\ref{sec:quantization}\\
+8&(4,0)&\text{odd cotangent theory on }\C^{4|1}\ (\text{8d }\mathcal N=1)&\ref{sec:eight}\\
+9&(4,1)&\text{HT twist of 9d super Yang--Mills theory}&\ref{sec:nine}\\
+10&(5,0)&\text{hCS on }\C^5&\ref{sec:ten}\\
+11&(5,1)&\text{twisted 11d supergravity}&\ref{sec:eleven}
+\end{array}
+\end{equation}
+Twisted holography of 4d $\mathcal N=4$, branes and line defects: Sections~\ref{sec:holography}--\ref{sec:lines}.
+\end{definition}

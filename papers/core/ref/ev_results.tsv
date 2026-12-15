@@ -1,0 +1,69 @@
+prop:signs	cycle-basis independence	$\Omega_\Gamma[\mathsf aC]=(\det\mathsf a)^D\Omega_\Gamma[C]$	all graphs	$\Jl$, $\Tzero$	P
+prop:count	global count	$\mathcal K_\Gamma\not\equiv0\Rightarrow N=Dn+1$	all $(H,T)$	$\Uhol$, $\Tzero$, $\Jl$	P
+prop:small	loop orders one, two	$\mathcal G_{H,T}(1)=\{C_{D+1}\}$, $\mathcal G_{H,T}(2)=\{\Theta_{abc}\}$, $a+b+c=2D+1$, $1\le a\le b\le c\le D$	all $D$	$\Uhol$, $\Tzero$, $\Jl$	P
+calc:census	census	$17{,}236$ admissible graphs	$D\le6$, table	$\Uhol$, $\Tzero$, $\Jl$	C
+thm:fixed	fixed vertices	\eqref{eq:fixed}	$t$ fixed, all $(H,T)$	$\Uhol$, $\Ttop$, $\Jl$	P
+thm:bdry	boundary vertices	\eqref{eq:bdry}: image sum over $\mathcal S_{\rm adm}$	real boundary directions	$\Ttop$	P
+lem:loop	loop currents	$\Uhol\,\Jl=\epsilon(n,H)\bigwedge_rd^H\ell_r$	all graphs	$\Uhol$, $\Jl$	P
+thm:uv	ultraviolet limit	$\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma=\mathcal K_\Gamma$	every $\kappa$, $T\ge0$	$\Ttop\to\Tzero$	P
+thm:square	square of $\rho_n$	$\rho_n\wedge\rho_n=0$, $\rho_{2k+1}=0$	$n\ge1$	$\Tzero$	P
+cor:vanishing	vanishing	$\mathcal K_\Gamma=0$	$T\ge2$; $T=1$, $n$ odd	$\Tzero$	P
+thm:dipole	edge dipole	$\Omega_\Gamma=0$	$T=1$, dipole source	$\Tzero$, $\Jl$	P
+cor:fixedvanish	fixed-vertex vanishing	\eqref{eq:fixed}$\,=0$	$n_a$ odd or $V^a_f=V^{a'}_f$	$\Ttop$	P
+thm:locality	locality	elimination keeps every coefficient of $\Omega^\kappa_\Gamma$	all $(H,T)$, $\kappa$, $m$	all four	P
+cor:loc-area	current area	$\Omega_\Gamma=(-1)^{\binom n2}\bigwedge_rd^2y_{c_r}$	$(H,T)=(2,0)$	$\Uhol$, $\Jl$	P
+cor:loc-twoterminal	two-terminal elimination	\eqref{eq:loc-twoterminal}	two-terminal $S$	$\Uhol$, $\Jl$	P
+prop:dressed	dressed edge	\eqref{eq:dressed}	scalar periods	$\Uhol$	P
+prop:chain	tight chains	$\sum_ia_i=D(\nu-1)+1$	admissible graphs	$\Uhol$, $\Tzero$, $\Jl$	P
+prop:spmove	series--parallel move	\eqref{eq:spmove}	all sources	$\Jl$	P
+cor:simplex	series--parallel kernels	$\Q[\lambda]$ at $T=0$, $\sum_k\Q[\lambda]\pi^k$ at $T=1$	series--parallel	$\Uhol$, $\Tzero$	P
+ax:ear	sourced ear	\eqref{eq:ear}, proved in Proposition~\ref{prop:series-ear}	$(H,T)=(2,0)$	$\Jl$	P
+thm:duality	planar duality	$I_q(G^*;\alpha)=I_q(G;q-\alpha\circ\pi)$	planar, $2$-connected	$\Uhol$	P
+prop:sourced-sp	fully sourced graphs	reducible $\iff$ series--parallel	$\lambda_v\ne0$ generic	$\Jl$	P
+cor:bivalent	bivalent vertex	$\Omega_\Gamma\equiv0$ \eqref{eq:bivalent}	$\deg v=2$, $\lambda_v=0$, all $(H,T)$	$\Uhol$, $\Tzero$, $\Jl$	P
+thm:ser-series	rational series	\eqref{eq:ser-series}, finite tail \eqref{eq:ser-tail}	product forests	$\Uhol$, $\Jl$, $\Wm$	P
+calc:ser-five	five-loop forest	\eqref{eq:ser-five}: $\Q+\Q\zeta(3)+\Q\zeta(5)$	stated sources	$\Uhol$, $\Jl$	C
+thm:per-expansion	period expansion	$[\lambda^\beta]\mathcal K_\Gamma\in\mathcal P_{q_\Gamma}(\Gamma)$, $q_\Gamma=(n+1)(H+\frac T2)+|m|$	$\Gamma\in\mathcal G_{H,T}(n)$, $n\ge1$, $T\le1$	$\Uhol$; $\Wm$, $\Jl$, $\Tzero$	P
+prop:shift	dimension shift	$\mathcal P_q(G)\subseteq\mathcal P_{q+1}(G)$	$q>0$, $\alpha$ convergent	$\Uhol$	P
+thm:finite	finite span	$\dim_\Q\mathcal P_\infty(G)<\infty$, $\mathcal P_q=\mathcal P_\infty$ for $q\ge q_*$	every $G$, $q\in\Z_{>0}$; motive imported	$\Uhol$	P
+thm:sp	series--parallel periods	$I_q\in\Q_{>0}$ $(q\in\Z)$; $\Q_{>0}\pi^{\varpi(G)}$, $h(G)$ even $(q\in\frac12+\Z)$	series--parallel $G$	$\Uhol$, $\Tzero$	P
+cor:spkernel	series--parallel kernels	$\Q[\lambda]$ $(T=0)$, $\pi^{\varpi(\Gamma)}\Q[\lambda]$ $(T=1)$	$T\le1$, all $n$	$\Uhol$, $\Tzero$, $\Jl$	P
+thm:wheels	wheels	$\mathcal P_q(W_n)=\Q+\sum_{j=2}^{n-1}\Q\zeta(2j-1)$	$q\in\Z_{\ge3}$; $q=2$: $\Q\zeta(2n-3)$	$\Uhol$	P
+thm:half	half-integer wheels	$\mathcal P_q(W_n)\subseteq\pi^{n/2}(\Q+\dots+\Q\pi^{n-2})$, $=$ at $q\ge n-\frac12$	$q\in\frac12+\Z$, $n$ even	$\Tzero$	P
+cor:lowloop	three loops	\eqref{eq:lowloop}: $\Q[\lambda]$, $(\Q+\Q\zeta(3))[\lambda]$; $T=1$: $0$, $\pi\Q[\lambda]$, $0$	$n\le3$, $T\le1$	$\Uhol$, $\Tzero$, $\Jl$	P
+thm:three	three constants	$\mathcal P_q(G)\subseteq\Q+\Q\zeta(3)+\Q\zeta(5)$	four cores; Axiom~\ref{ax:per-three}	$\Uhol$	P
+thm:per-nf	normal form	\eqref{eq:per-nf}: unique, move counts	$2$-connected multigraphs	$\Uhol$	P
+thm:per-reach	reach	\eqref{eq:per-reach}: $\to^*\mathscr C\iff\mathrm{nf}\in\mathscr C$	$\mathscr C$ closed under $\mathrm S$, $\mathrm P$	$\Uhol$	P
+cor:per-nfkernel	core reduction	\eqref{eq:per-nfkernel}	$T\le1$, $\mathrm{nf}(\Gamma)\ne C_2$	$\Uhol$	P
+prop:per-y0	$\mathrm{Y0}$	confluence fails \eqref{eq:per-y0}	$\Theta_{223}$, $D=3$	$\Jl$	P
+cor:fourloop	four loops	\eqref{eq:fourloop}, cores $C_2,K_4,W_4$, prism, $K_{3,3}$	$T=0$; prism, $K_{3,3}$ conditional	$\Uhol$, $\Jl$	P
+calc:ring	value ring	$R_{H,T,n}$, \eqref{eq:ring}	rows of \eqref{eq:ring}	all four	C
+calc:banana	banana	$\mathcal K_{\mathrm{Ban}_{n+1}}=\lambda_0^{\,n}/n!$	$(H,T)=(1,0)$	$\Jl$, $\Uhol$	C
+calc:theta	theta at $T=1$	$\mathcal K_{\Theta_{111}}=\pi$; closed form \eqref{eq:val-thetaH}	$(0,1)$; all $H$	$\Tzero$, $\Jl$	C
+calc:val-K4e11	$K_4-e$ at $(1,1)$	$\mathcal K=-\tfrac\pi3\lambda_2\lambda_3$	$(H,T)=(1,1)$	$\Tzero$, $\Jl$	C
+calc:val-current3	first $\zeta(3)$	$\tfrac{17}{9450}-\tfrac{\zeta(3)}{700}$	$(2,0)$, one current, $n=3$	$\Wm$, $\Uhol$	C
+calc:val-four	complete families	$13$, $70$, $555$ kernels	tables; \cite{FORCER} rows: Axiom~\ref{ax:per-three}	$\Uhol$, $\Jl$	C
+cor:phy-matroid	support	\eqref{eq:phy-matroid}: sparsity matroid	$D\ge2$, $N=Dn+1$	$\Tzero$, $\Jl$	P
+thm:phy-A8int	internal sources	$D\,h(S)\ge|S|-1\Rightarrow\Omega_\Gamma\equiv0$	$T=1$, $\kappa=0$, $\lambda^1$ $S$-internal	$\Tzero$, $\Jl$	P
+thm:phy-A8ser	series class	$\lambda^1=B^{\mathsf T}j$, $\operatorname{supp}j\subset I_\sigma\Rightarrow\Omega_\Gamma\equiv0$	$T=1$, $\kappa=0$	$\Tzero$, $\Jl$	P
+calc:phy-A8atlas	zero sets	$\Omega_\Gamma\equiv0\iff V_\lambda$ rigid or series	$1{,}607$ atlas supports	$\Tzero$, $\Jl$	C
+thm:phy-bv	quadratic identity	\eqref{eq:phy-bv}	$T\le1$	$\Tzero$, $\Uhol$, $\Jl$	P
+cor:phy-bv	nilpotency	$\mathbf Q^2=0$	$T\le1$, (P1), (P2), QME	$\Tzero$, $\Jl$	P
+cor:selection	selection	\eqref{eq:selection}	$T\ge2$; $T=1$	$\Tzero$	P
+lem:phy-parity	parity	(P1), (P2) \eqref{eq:phy-parity}	superfields, every $(H,T)$	$\Wm$	P
+thm:phy-Qall	nilpotency, all $(H,T)$	$\mathbf Q^2=0$ \eqref{eq:phy-Qall}	superfields, QME	$\Tzero$	P
+calc:phy-anomaly	one-loop anomaly	\eqref{eq:phy-anomaly}	$14$ twists	$\Jl$, $\Uhol$	C
+cor:phy-anom	anomaly selection	\eqref{eq:phy-anom}	$T\ge1$: all $n$; $T=0$: $n=1$	$\Tzero$; $\Jl$, $\Uhol$	P
+prop:phy-bdrycycle	boundary cycle	$2^{-m-1}\big[\prod_e(1+\eta_e)-\prod_e(1-\eta_e)\big]$	$(H,T)=(0,1)$, $\kappa=0$	$\Tzero$	P
+prop:phy-bdrypoly	boundary polygon	$\mathsf o^\partial_1=\varsigma_H\frac{\eta_\partial}2\mathsf o_1$; $T\ge2$: $0$	one boundary direction	$\Tzero$	P
+calc:phy-bdry	3d $\mathcal N=2$ boundaries	\eqref{eq:phy-bdry}; $k_\partial=k_{\rm CS}-h^\vee$	$(H,T)=(1,1)$	$\Tzero$, $\Jl$, $\Uhol$	C
+prop:phy-bdryhol	holomorphic boundary	$\mathrm{Fix}(\sigma)\ne\{\mathrm{Im}\,z=0\}\times\R$	involutions of $\C\times\R$	$\Uhol$	P
+calc:phy-assembly	3d assembly	$\frac{\hbar^2}{32\pi^2}\partial c\,\partial^2c$	$(H,T)=(1,1)$	$\Jl$, $\Wm$, $\Tzero$	C
+calc:phy-tadpole	tadpole	$\mathcal K_{\mathrm{tad}(5,0)}=\frac{\pi^2}{630}\lambda^4$	$(H,T)=(1,1)$, $n=4$	$\Tzero$, $\Jl$	C
+prop:phy-bps	black-hole class, reproduction of \cite{LiQL}	$\mathrm d_1=\mathrm d_2=0$, $[\mathcal O_0]\ne0$ in $\mathscr E_\infty$, \eqref{eq:phy-bps}	$\mathcal N=4$, $\mathrm{SU}(2)$, $(2,0)$	$\Jl$, $\Uhol$; \cite{LiQL}	P
+calc:phy-celestial	celestial $\tilde JJ$, two loops	$\mathsf H^{(2)}_{(2,0)(0,2)}(0)=-\frac1{1536\pi^4}$, \eqref{eq:phy-celestial}	SDYM $+$ axion, $(3,0)$, $m\le3$	$\Jl$	C
+lem:ev-skeleton	skeleton test	\eqref{eq:ev-skeleton}	$D\ge2$, $n\ge2$	$\Uhol$, $\Tzero$, $\Jl$	P
+calc:ev-atlas	atlas	$1{,}911$ values on $902$ IDs, $0$ disagreements	\eqref{eq:ev-computed}	$\Uhol$, $\Tzero$, $\Jl$	C
+prop:ev-dispatch	evaluator dispatch	\eqref{eq:ev-dispatch}	every route	all four	P
+calc:ev-fast	fast exact evaluator	\eqref{eq:ev-fast}; \eqref{eq:ev-fastvalues}: $1{,}039/1{,}039$ and $99/99$ equal	$n\le5$, $T\le1$	$\Uhol$, $\Tzero$, $\Jl$	C
+calc:ev-independent	independent checks	\eqref{eq:ev-independent}	$20$ statements	all four	C

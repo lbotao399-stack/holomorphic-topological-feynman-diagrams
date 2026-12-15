@@ -1,0 +1,12 @@
+# label	name	formula	scope	origin	status
+thm:branes-one	one-flavour relative cohomology	$H^{-2j-1}_\Delta=I_{(N+j+1)\times(j+1)}$ $(j\ge1)$	$k=1$, all $N\ge0$, all $q$	Akin--Weyman complex $\mathcal W^{(N+1)\times1}_\bullet$	P+C
+cor:branes-one-onset	first kernel at one flavour	$\ker\int=\mathrm{Sp}_{(2^{N+2})}^{\otimes2}$ at $2N+4$ letters	$k=1$, all $N\ge0$	rectangle $(2^{N+2})$	P+C
+calc:branes-onematrix	one-matrix sectors	\eqref{eq:branes-onematrix}	$k=1$, one letter, $Q_0=0$	diagonal $S_\ell$-invariants of $\mathrm{Sp}_\mu\otimes\mathrm{Sp}_\mu$	P+C
+lem:branes-laplacian	endpoint Laplacian	\eqref{eq:branes-laplacian}	all $N,k,q$	split Kac flag of $\operatorname{Ind}_r$	P
+prop:branes-width	width comparison	\eqref{eq:branes-width}	all $N\ge0$, $k\ge1$	Jucys--Murphy factors $k-J^A_i$, vacuum $(\det\mathfrak m)^N$	P+C
+thm:branes-general	arbitrary-flavour comparison	$\mathcal Q^{\min}\cong\mathcal F_{\le k}$ over $\Q[\mathbb X]$	$N>0$, all $k\ge1$, $q$	Lascoux resolution truncated to $k$ strands	P+C
+cor:branes-onset	first auxiliary kernel	$p=(k+1)(N+k+1)$, $g=1-(k+1)^2$, $\mu=((k+1)^{N+k+1})$	all $N\ge0$, $k\ge1$, $q\ge N+k+1$	first omitted strand $k+1$ of $\mathcal F_\bullet$	P+C
+prop:branes-negative	negative auxiliary groups	\eqref{eq:branes-negative}	$N>0$, $k\ge1$	strand filtration of $\mathcal F_{\le k}$	P+C
+thm:branes-qmap	quantum brane map	$D_\hbar^2=0$, $\int D_\hbar=\mathbf Q_{\rm ph}\int$	all $N\ge0$, $k\ge1$	fan spoke on the constant ghost $c_\circ$	P+C
+prop:branes-charge	rank-two charges to level 24	$606$ of $1{,}995$ charges with $\int$ iso on $H$	$N=2$, $k=1$, level $\le24$	contact $\mathcal J_A\mathfrak G^A$ on the row $I_{4\times2}$	P+C
+thm:branes-seed	level-36 seed	$\int\sum_{j=0}^9\mathbf C_j=18!\,19!\,\mathcal O^\sharp_1$	$N=2$, $k=18$	Jucys--Murphy conversion $\mathsf J_{Y,A}$ of $\operatorname{sub}$	P+C

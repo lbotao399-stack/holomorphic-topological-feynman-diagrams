@@ -1,0 +1,76 @@
+\section{Evaluator, atlas, fast route and benchmarks}\label{sec:evaluator}
+\storyline{How is each kernel evaluated by one entry point and checked against independent code and physics?}{\eqref{eq:ev-dispatch}, Calculation~\ref{calc:phy-bench}}
+\newcommand{\evcell}[1]{\begin{tabular}[t]{@{}l@{}}#1\end{tabular}}
+
+\begin{definition}[Evaluator entry point]\label{def:ev-entry}
+$\mathsf{Ev}=$ \texttt{evaluate(edges, H, T, lam, kappa, word, fixed, method; boundary)}, normalization \eqref{eq:kernel}; domain and value kinds:
+\begin{equation}\label{eq:ev-domain}
+\begin{aligned}
+\mathscr D_{\rm ev}=\Big\{&(\Gamma,H,T,\lambda,\kappa,m,\text{fixed},\text{method}):\ \Gamma\ \text{connected},\ N=(H+T)n+1,\\
+&\Gamma\in\mathcal G_{H,T}(n)\ \text{or}\ \kappa=0\ (n\ge1),\quad \lambda\in(\Q^H)^V,\ \kappa\in(\Q^T)^V\ \text{balanced},\quad m\in\Z_{\ge0}^{I\times\{1,\dots,H\}},\\
+&\text{fixed}\in\{\varnothing\}\cup\{\text{caterpillar at}\ (H,T)=(3,0)\},\\
+&\text{method}\in\{\text{auto},\text{exact},\text{series-parallel},\text{periods},\text{series},\text{boundary},\text{oracle}\}\Big\},\\
+\text{exact}:\ &\textstyle\sum_{\mathsf x}\mathsf q_{\mathsf x}\mathsf x,\ \ \mathsf q_{\mathsf x}\in\Q,\ \ \mathsf x\in\mathscr V\cup\{\pi^k\zeta(3),\dots\},\ \ \mathscr V=\big\{1,\ \pi^k,\ \sqrt\pi^{\,2k+1},\ \zeta(3),\ \zeta(5),\ \zeta(3)^2\big\};\\
+\text{series}:\ &(\mathsf s_j)_{j\ge0}\subset\Q,\ \ \Big|\mathcal K-\textstyle\sum_{j\le J}\mathsf s_j\Big|\le\operatorname{tail}_J\in\Q,\ \ \operatorname{tail}_J\to0;\\
+\text{interval}:\ &(\underline K,\overline K)\in\Q^2,\ \ \underline K\le\mathcal K\le\overline K;\qquad \text{numeric}:\ \text{float (method oracle)};\\
+\text{form}:\ &\eqref{eq:bdry}\ \text{at fixed }t,\ \text{coefficients in }\Q(\mathrm i)\ \ (\text{boundary data, Theorem~\ref{thm:bdry}}).
+\end{aligned}
+\end{equation}
+Keywords: cutoffs $(\varepsilon,L)$, width $\mathrm{wd}$, polynomial budget $k$; physical value $\mathcal F^{\varepsilon,L}_\Gamma$ of \eqref{eq:weight}.
+Exact attempts 1--3, each in a child process stopped above rss\_limit (MB) or wall\_limit (s):
+\begin{equation*}
+\begin{array}{l|lll}
+\text{attempt}&1&2&3\\\hline
+\text{numerator limits}&k\cdot(10^6,3\cdot10^6,10^5)&(10^7,4\cdot10^7,10^6)&(10^7,4\cdot10^7,10^6)\\
+\text{determinants}&\text{Laplace}&\text{Bareiss}&\text{Laplace}
+\end{array}
+\end{equation*}
+Route at method auto: first row that applies (order of \Uref{fig:ev-dispatch}); explicit methods force one route:
+\begin{center}\scriptsize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lllll l@{}}
+$T$&$n$&graph, data&route&kind&value\\\hline
+$0$, $H=3$&$|\text{fixed}|-1$&caterpillar, fixed vertices $d_i$&defect-gauge-box; defect-ordered-fan&exact&$\Q[X_{d_1},X_{d_2}]$; $\Q\,\pi^{-2n}$\\
+any&any&boundary data&half-space-images&form&\eqref{eq:bdry} at fixed $t$\\
+any&$0$&single edge&single-edge&exact&$\mathsf s_\Gamma^{\,D}\prod_{(e,i)}y^i_e=\hat{\mathcal K}_\Gamma$ \eqref{eq:Q}\\
+any&$\ge1$&$\Gamma\notin\mathcal G_{H,T}(n)$, $\kappa=0$, no cutoffs&sparsity-zero&exact&$0$\\
+$\ge1$&$\ge1$&cutoffs $(\varepsilon,L)$&fourier-boundary&\evcell{series;\\ $\mathrm{wd}$: interval}&$\underline K\le\mathrm{Re}\,\mathrm i^{-nT}\mathcal K^{\varepsilon,L}_\Gamma\le\overline K$\\
+$\ge2$; $1$&$\ge1$; odd&admissible&local-vanishing&exact&$0$\\
+$1$, $H=1$&$\ge6$&\evcell{odd source symmetry;\\ parallel paths}&\evcell{odd-symmetry-zero;\\ parallel-paths}&exact&\evcell{$0$;\\ $\sum_k\mathsf q_k\sqrt\pi^{\,k}$}\\
+$1$, $H=1$&$4$; $6$&\evcell{prism, $K_{3,3}$ ($|m|\le1$);\\ subdivided $K_{3,4}$ ($m=0$)}&saved-source-polynomial&exact&$\sum_k\mathsf q_k\pi^k$\\
+$1$&even&series--parallel&series-parallel&exact&$\sum_k\mathsf q_k\pi^k$\\
+$1$&even&\evcell{non-SP, numerator within\\ attempts 1--3, periods known}&scalar-periods&exact&$\sum_{\mathsf x}\mathsf q_{\mathsf x}\mathsf x$, $\mathsf x\in\{\pi^k,\pi^k\zeta(3),\dots\}$\\
+$1$&even, $\le5$&remaining graphs&local-fourier-circuit&\evcell{series;\\ $\mathrm{wd}$: interval}&$\underline K\le\mathcal K_\Gamma\le\overline K$\\
+$0$&$\ge1$&series--parallel&series-parallel&exact&$\Q$\\
+$0$&$\ge1$&\evcell{non-SP, numerator within\\ attempts 1--3, periods known}&\evcell{scalar-periods, zero-polynomial,\\ series-fibre-zero, series-fibres}&exact&$\Q+\Q\zeta(3)+\Q\zeta(5)+\Q\zeta(3)^2$\\
+$0$&$\ge1$&remaining graphs&holomorphic-cube-series&\evcell{series;\\ $\mathrm{wd}$: interval}&$\underline K\le\mathcal K_\Gamma\le\overline K$
+\end{tabular}
+\end{center}
+\end{definition}
+\replay{\Repo{subject/evaluator/evaluate.py}, \Repo{subject/evaluator/README.md} (\S\S1--5).}
+
+\begin{proposition}[Dispatch correctness]\label{prop:ev-dispatch}
+$x\in\mathscr D_{\rm ev}$, method $\ne$ oracle; $\mathcal K:=\mathcal K_\Gamma(\lambda;m)$ (bulk), $\mathrm{Re}\,\mathrm i^{-nT}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)$ (cutoffs), coefficient of \eqref{eq:fixed} (fixed):
+\begin{equation}\label{eq:ev-dispatch}
+\rbox{\begin{gathered}\text{exact}:\ \mathsf{Ev}(x)=\mathcal K\ \ (n=0:\ \hat{\mathcal K}_\Gamma);\\ \text{series}:\ \Big|\mathcal K-\sum_{j\le J}\mathsf s_j\Big|\le\operatorname{tail}_J\to0;\qquad \text{interval}:\ \underline K\le\mathcal K\le\overline K\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}\Uref{prop:ev-dispatch}; \Repo{subject/evaluator/tests.py}, \Repo{subject/evaluator/tests_c1.log}.\end{proof}
+\origin{vanishing: Pfaffian factor $\Tzero$; $\pi$-powers: $\Tzero$; periods and $\zeta$-values: Kirchhoff factor $\Uhol$ at pole $q$; sources: current factor $\Jl$; words: word factor $\Wm$.}
+
+\begin{calculation}[Atlas, fast route and benchmarks]\label{calc:phy-bench}
+Results of the cited blocks; benchmark ids: rows of \Repo{subject/physics/bench.py}:
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+check&result&block\\\hline
+atlas&$17{,}236$ graphs: $0$ violations, $0$ duplicates; $773$ values on $528$ IDs; validator $0$ FAIL&\Uref{calc:ev-atlas}\\
+computed values&$1{,}138$ values, $1{,}133$ agree, $0$ disagree; $773+1{,}138=1{,}911$ values on $902$ IDs&\Uref{calc:ev-computed}\\
+test suite&$341$ tests, $341$ PASS, $0$ FAIL; $1{,}039$ entries, exact $=$ stored&\Uref{calc:ev-tests}\\
+fast route&$n\le4$: $1{,}039/1{,}039$ equal, $\sum\text{old}/\sum\text{fast}=6.7$; $n=5$: $99/99$ equal&\Uref{calc:ev-fast}\\
+benchmarks&\phycell{\texttt{anom\_*}, \texttt{hcs3}, \texttt{sdym}, \texttt{sdgr}, \texttt{bgcap} \cite{BaldufGaiotto}, \texttt{konishi} \cite{LLC} eqs.~2-26--2-28,\\ \texttt{konishi\_abs}: all rows PASS}&\Uref{calc:phy-bench}\\
+disagreements&\texttt{gkw109}, \texttt{operatope}, \texttt{ind3d}, \texttt{oz5d}: recorded disagreements with printed values&\Uref{calc:phy-disagree}\\
+independent&$20$ statements: independent value $=$ paper value; $0$ disagreements&\Uref{calc:ev-independent}
+\end{tabular}
+\end{center}
+\end{calculation}
+\origin{anomaly rows: Kirchhoff factor $\Uhol$ and current factor $\Jl$ of the polygon; twistor rows: fixed-vertex Pfaffian and current factors, Theorem~\ref{thm:fixed}; \texttt{bgcap}: Pfaffian factor $\Tzero$.}
+\replay{\Repo{subject/atlas}, \Repo{subject/evaluator}, \Repo{subject/fast}, \Repo{subject/verification}.}

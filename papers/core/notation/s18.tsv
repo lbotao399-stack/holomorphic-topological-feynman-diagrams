@@ -1,0 +1,34 @@
+# regex	symbol	label	meaning
+(?<!\\det)\\mathsf g(?![A-Za-z]|\\in|\\mathcal|\^\{\\mathsf T\}|_\{aa'\}|\(\\mathrm i)	\mathsf g	ax:eleven-sugra	cubic coupling of the twisted eleven-dimensional potential theory
+\\mathsf n(?![A-Za-z_\]])	\mathsf n	ax:eleven-sugra	density field in $\mathrm{PV}^{0,\bullet}$
+\\beta'	\beta'	ax:eleven-sugra	shifted scalar $\beta+\mu^a\gamma_a$
+F_\\gamma	F_\gamma	ax:eleven-sugra	two-form field strength $\partial\gamma$
+\\Omega_5	\Omega_5	ax:eleven-sugra	holomorphic volume $dz_1\wedge\cdots\wedge dz_5$
+(?<=\)\^)\\sharp|(?<=\\alpha\^)\\sharp|\^\{\\sharp	\alpha^\sharp	ax:eleven-sugra	vector of a holomorphic four-form, $\iota_{\alpha^\sharp}\Omega_5=\alpha$
+\\gamma_\{\\rm ft\}	\gamma_{\rm ft}	ax:eleven-sugra	further-twist background, $\partial\gamma_{\rm ft}=dz_1\wedge dz_2$
+Q_\{\\rm tw\}	Q_{\rm tw}	ax:eleven-sugra	strict tree differential of the twisted theory
+\\mathrm\{Lie\}	\mathrm{Lie}_\mu	ax:eleven-sugra	holomorphic Lie derivative
+\\elcyc	\langle\cdot\rangle_{3+6}	ax:eleven-detector	pairing with the balanced three-plus-six detector cycle
+\\mathsf c\^\{\\rm 11d\}	\mathsf c^{\rm 11d}_{abc}	ax:eleven-detector	symmetry-weighted theta-shape contribution, units of $\pi$
+\\mathcal E(?![A-Za-z])	\mathcal E	ax:eleven-K3	flat elliptic curve
+\\mathrm\{K3\}	\mathrm{K3}_1,\ \mathrm{K3}_2	ax:eleven-K3	K3 surfaces of the compact background
+\\mathcal C_3	\mathcal C_3	ax:eleven-K3	eleven-dimensional three-form
+\\mathrm c_	\mathrm c_i	ax:eleven-K3	Chern classes
+\\mathrm p_	\mathrm p_i	ax:eleven-K3	Pontryagin classes
+X_8(?!e)	X_8	ax:eleven-K3	membrane anomaly polynomial $(\mathrm p_1^2-4\mathrm p_2)/192$
+\\gamma\^\{1;1\}	\gamma^{1;1}	ax:eleven-K3	mixed potential component along $\R\times\mathcal E$
+\\mathfrak R_i	\mathfrak R_i	def:eleven-waves	linear Atiyah curvature of a vector wave
+\\mathrm e_4	\mathrm e_4	prop:eleven-c4	fourth elementary symmetric polynomial
+\\mathfrak C_\{4,1\}	\mathfrak C_{4,1}	prop:eleven-c4	four-vector, one-potential fourth Chern symbol
+\\mathfrak C_\{(2,3|0,5)\}	\mathfrak C_{2,3},\ \mathfrak C_{0,5}	def:eleven-completion	completion terms of order $\mathsf g$, $\mathsf g^2$
+\\mathfrak C(?![A-Za-z_])	\mathfrak C	def:eleven-completion	five-field cocycle
+\\mathrm w(?![A-Za-z])	\mathrm w	prop:eleven-density	BV weight $\#\gamma+\#\beta$
+\\mathcal J_8(?!\^\{\(2\)\})	\mathcal J_8	prop:eleven-density	lifted curvature cocycle, $\mathcal J_8|_{4\mu,1\gamma}=\mathfrak C_{4,1}$
+\\sigma_\{\\rm ph\}	\sigma_{\rm ph}	ax:eleven-physical	physical phase of the action exponential
+S_\{11\}	S_{11}	ax:eleven-physical	physical eleven-dimensional action
+\\kappa_\{11\}	\kappa_{11}	ax:eleven-physical	eleven-dimensional gravitational coupling
+\\beta_\{\\rm ph\}	\beta_{\rm ph}	ax:eleven-physical	physical coefficient of $\mathcal C_3\wedge X_8$
+\\mathsf a(?=\\gamma|\\ne0|\^3|\\,\\beta|\\beta|\\,c|\$ drops|\$ on)	\mathsf a	ax:eleven-physical	three-form conversion of the mixed potential
+\\beta_\{\\rm tw\}	\beta_{\rm tw}	thm:eleven-physical	twisted coefficient of $[\mathcal J_8]$
+\\mathfrak F(?![A-Za-z])	\mathfrak F	thm:eleven-physical	mixed metric curvature block of the compact test
+\\mathcal J_8\^\{\(2\)\}	\mathcal J_8^{(2)}	prop:eleven-cancel	second-order primitive, $Q_{\rm tw}\mathcal J_8^{(2)}=-\frac12\{\mathcal J_8,\mathcal J_8\}$

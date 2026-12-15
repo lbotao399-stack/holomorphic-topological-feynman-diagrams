@@ -1,0 +1,43 @@
+\input{preamble}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\input{sections/s00_abstract}
+\input{sections/s00_map}
+\begin{proseexempt}\tableofcontents\end{proseexempt}
+\part{Framework}\label{part:A}
+\input{sections/s01_axioms}
+\input{sections/s02_kernel}
+\input{sections/s03_counting}
+\part{Methods}\label{part:B}
+\input{sections/s04_representation}
+\input{sections/s04n_nonlaman}
+\input{sections/s05_vanishing}
+\input{sections/s06_moves}
+\input{sections/s07_series}
+\input{sections/s08_periods}
+\input{sections/s09_values}
+\input{sections/s10_evaluator}
+\input{sections/s11_quantization}
+\part{Theories by dimension}\label{part:C}
+\input{sections/s12_low}
+\input{sections/s13_three}
+\input{sections/s14_four}
+\input{sections/s15_five}
+\input{sections/s16_six}
+\input{sections/s17_higher}
+\input{sections/s18_eleven}
+\part{Holography, branes and line defects}\label{part:D}
+\input{sections/s19_holography}
+\input{sections/s20_branes}
+\input{sections/s21_bulk}
+\input{sections/s22_lines}
+\part{Results and open problems}\label{part:E}
+\input{sections/s23_results}
+\input{sections/s24_open}
+
+\begin{proseexempt}
+\IfFileExists{notation_index.tex}{\input{notation_index}}{}
+\IfFileExists{bibliography_used.tex}{\input{bibliography_used}}{\input{bibliography}}
+\end{proseexempt}
+\end{document}

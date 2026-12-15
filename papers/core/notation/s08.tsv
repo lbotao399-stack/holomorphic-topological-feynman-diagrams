@@ -1,0 +1,13 @@
+# regex	symbol	label	meaning
+\\theta\(S	\theta(S)	def:Pq	margin of $S$
+\\mathcal P_(?:q|\\infty|[0-9]|\{)	\mathcal P_q(G), \mathcal P_\infty(G)	eq:abs|def:Pq	period space at level $q$, at all levels
+(?<!boldsymbol)\\varpi(?![A-Za-z])	\varpi(G)	def:spindex	series--parallel index of a decomposition
+(?<![A-Za-z\\])W_(?:n|[0-9]|\{)	W_n	eq:abs|thm:wheels	wheel with $n$ spokes
+\\mathcal V_n	\mathcal V_n	thm:wheels	$\Q+\sum_{j=2}^{n-1}\Q\zeta(2j-1)$
+R_\{H,	R_{H,T,n}	calc:ring	value ring of local kernels
+V_8\^	V_8^{(3)}, V_8^{(4)}	thm:ring	five-loop skeletons with $8$ vertices; $V_8^{(3)}$ cube, $V_8^{(4)}$ Wagner
+\\mathcal Z_\{\\le	\mathcal Z_{\le w}	thm:ring	multiple zeta values of weight $\le w$
+w\(H,n\)	w(H,n)	thm:ring	weight bound of $R^{\rm F}_{H,0,n}$
+R\^\{\\rm F\}	R^{\rm F}_{H,0,n}	thm:ring	span of kernels with certified cores
+\\mathfrak C_\{\\rm [FU]\}	\mathfrak C_{\rm F}, \mathfrak C_{\rm U}	thm:ring	certified, uncertified cores with $h\le5$
+C_\{5,	C_{5,k}	thm:ring	$k$-th simple core of rank $5$

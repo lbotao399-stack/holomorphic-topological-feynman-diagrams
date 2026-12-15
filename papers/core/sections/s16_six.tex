@@ -1,0 +1,175 @@
+\section{Six dimensions}\label{sec:six}
+\storyline{Which quantum supercharges do the holomorphic theories on $\C^3$ carry, and which coefficients do their graphs produce?}{\eqref{eq:six-all}, \eqref{eq:phy-hcs}, \eqref{eq:six-hcsalg}}
+
+\subsection{The cubic theory on \texorpdfstring{$\C^{3|2}$}{C(3|2)} and holomorphic Chern--Simons theory on \texorpdfstring{$\C^3$}{C3}}\label{sec:six-cubic}
+
+\begin{definition}[Cubic theory on $\C^{3|2}$]\label{def:six-cubic}
+$(H,T)=(3,0)$; $\g$ finite-dimensional complex Lie algebra, nondegenerate invariant form, $\mathsf f_{abc}$, inverse form $\mathrm g^{ab}$:
+\begin{gather}
+\mathcal C=\mathbf c+\theta_1\mathbf f_1+\theta_2\mathbf f_2+\theta_1\theta_2\mathbf b\ \ \text{odd},\qquad
+\Omega^{\rm hol}_v=dz^1_vdz^2_vdz^3_v,\qquad \Omega^{\rm hol}_v\wedge d^3\bar x_v=c_{\rm hol}\,d^6x_v,\notag\\
+\mathcal I=\frac{\mathrm i}6\int_{\C^{3|2}}\Omega^{\rm hol}\,\mathsf f_{abc}\,\mathcal C^a\mathcal C^b\mathcal C^c,\qquad Q_0=\mathrm i\widehat Q_0,\notag\\
+\widehat Q_0\mathbf c=\tfrac12[\mathbf c,\mathbf c],\qquad \widehat Q_0\mathbf f_\alpha=[\mathbf c,\mathbf f_\alpha],\qquad \widehat Q_0\mathbf b=[\mathbf c,\mathbf b]+[\mathbf f_1,\mathbf f_2],\notag\\
+y=x-x',\qquad K_t=k_{\rm h}\,t^{-3}e^{-|y|^2/4t}\,d^3\bar y,\qquad P_t=k_{\rm h}\,t^{-4}e^{-|y|^2/4t}\,\iota_{\bar y}d^3\bar y,\qquad \dbar P_t=-\partial_tK_t,\notag\\
+\mathrm a_0=\int_{\C^3}\Omega^{\rm hol}\wedge K_t(x,0)=k_{\rm h}c_{\rm hol}(4\pi)^3,\notag\\
+P^{ab}_\varepsilon=\mathrm g^{ab}\int_\varepsilon^\infty\!dt\,P_t\prod_{\alpha=1,2}(\theta_\alpha-\theta'_\alpha)\ \ \text{even},\qquad
+K^{ab}_\varepsilon=\mathrm g^{ab}K_\varepsilon\prod_{\alpha=1,2}(\theta_\alpha-\theta'_\alpha)\ \ \text{odd},\notag\\
+\mathcal D^P_e=P_\varepsilon(x_{e(0)},x_{e(1)})\frac{\partial_L}{\partial\mathcal C_{e(1)}}\frac{\partial_L}{\partial\mathcal C_{e(0)}},\qquad
+P_\varepsilon(x',x)=-P_\varepsilon(x,x')\ \Rightarrow\ \mathcal D^P_{\bar e}=\mathcal D^P_e,\qquad [\mathcal D^P_e,\mathcal D^P_{e'}]=0 .\label{eq:six-cubic}
+\end{gather}
+$\mathcal D^K_e$: $\mathcal D^P_e$ with $K_\varepsilon$; a holomorphic derivative on an end multiplies $P_t,K_t$ by a polynomial in $\bar y/t$.
+\end{definition}
+
+\begin{definition}[Heat differential]\label{def:six-heat}
+$G$ connected labelled graph on $\{1,\dots,s\}\cup\{v_*\}$, $x_{v_*}=0$, one heat mark $e_j$; higher brackets of \cite{LLC} on $\C^{3|2}$:
+\begin{equation}\label{eq:six-heat}
+\begin{gathered}
+\mathbf Q^{\rm heat}\mathcal O=\sum_{s\ge1}\frac1{s!}\{\mathcal I^s,\mathcal O\},\qquad Q^{\rm heat}_n=\frac1{k_n!}\{\mathcal I^{k_n},\,\cdot\,\},\\
+\{\mathcal I^s,\mathcal O\}=\lim_{\varepsilon\downarrow0}\sum_G\sum_j\int\prod_{v\le s}d^2\theta_v\,\mathcal D^K_{e_j}\prod_{e\ne e_j}\mathcal D^P_e\,(\mathcal I_1\cdots\mathcal I_s\mathcal O)\Big|_{H(\dbar)},\\
+\text{form degree }2(N-1)+3=3s\ \Rightarrow\ s=k_n=2n+1,\quad N=3n+1,\quad h(G)=n .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Subgraph bound]\label{lem:six-subgraph}
+$G$ a graph of \eqref{eq:six-heat} or of $\{\mathcal I^k\}$; $W$ a vertex set, $|W|\ge2$; $I_W$: edges of $G$ inside $W$. The integrand of $G$ vanishes at every $t$ unless
+\begin{equation}\label{eq:six-subgraph}
+2|I_W|\le3|W|-4 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\Uref{lem:six-subgraph}: the Euler field of $W$ annihilates the propagator forms on $W$; \cite[Prop.~5]{Wang} at $d=3$ (\Uref{ax:six-wang}).
+\end{proof}
+
+\begin{definition}[Tree data and marked forms]\label{def:six-tree}
+$\Gamma$ rooted, $k$ integrated vertices, edges $e=0,\dots,N-1$, $B$ of Axiom~\ref{ax:graph}, $\Lambda=B^{\mathsf T}t^{-1}B$, $y=t^{-1}B\Lambda^{-1}\lambda\in\C^{N\times3}$; $\mathcal T$ spanning tree, cotree $c_1<\dots<c_n$:
+\begin{equation}\label{eq:six-tree}
+\begin{gathered}
+C_{\mathcal T}=\big[-B_{\rm cot}B_{\mathcal T}^{-1}\ \big|\ 1_n\big]\ \text{(tree, cotree columns)},\qquad C_{\mathcal T}B=0,\qquad M=C_{\mathcal T}tC_{\mathcal T}^{\mathsf T},\\
+\varsigma_{\mathcal T}=\epsilon_{\mathcal T}\det B_{\mathcal T},\qquad \mathcal J_{(s,\mu),e}=\frac{\partial y_{c_s,\mu}}{\partial t_e}\Big|_\lambda\ \ (\text{rows }s\text{-major}) .
+\end{gathered}
+\end{equation}
+$\epsilon_{\mathcal T}$: sign of (tree increasing, cotree increasing) against edge order; $\det B_{\mathcal T}=\pm1$; $\mathcal J^{(\hat\jmath)}$: column $j$ deleted; marked forms: \Uref{def:six-tree}.
+\end{definition}
+
+\begin{definition}[Rooted classes, Wick sign, rooted operators]\label{def:six-rooted}
+$\mathfrak R^{3|2}_0=\{\Gamma_\circ\}$ (one vertex, one spoke); source word $w_v$: incoming ends in edge order, output, outgoing ends; spoke letters $X_1\cdots X_{n+1}$:
+\begin{equation}\label{eq:six-Qn}
+\begin{gathered}
+\Gamma\in\mathfrak R^{3|2}_n\ (n\ge1)\iff\Gamma\setminus v_*\ \text{tree on }2n+1\text{ vertices},\ n+1\text{ spokes},\\
+\text{spokes on distinct vertices},\quad \deg v\in\{2,3\},\quad \eqref{eq:six-subgraph}\ \forall W;\quad p:\ \text{removal position},\ e(0)\ \text{then}\ e(1),\\
+\varsigma_\Gamma=(-1)^{\sum_e(p_{e(0)}-1)+(p_{e(1)}-1)+n(n+1)/2},\qquad
+\mathcal K^{\rm ct}_\Gamma(\lambda;\phi)=\int_{\RP}\phi(y)\,\varsigma_{\mathcal T}\bigwedge_{s=1}^nd^3y_{c_s},\\
+\widehat Q_\Gamma=\Big(\textstyle\prod_v\mathsf f_{w_v}\ \text{contracted by }\mathrm g^{ab}\text{ along the edges}\Big)\otimes\mathcal K^{\rm ct}_\Gamma,\\
+R_0\mathcal O=\mathsf f_{abc}\mathrm g^{cd}\,\mathcal C^a\mathcal C^b\,\frac{\partial_L\mathcal O}{\partial\mathcal C^d},\qquad \widehat Q_0=\tfrac12R_0,\qquad
+Q_n=\frac{\mathrm i}{(8\pi^3)^n}\sum_{\Gamma\in\mathfrak R^{3|2}_n}\frac{\varsigma_\Gamma}{|\Aut(\Gamma,v_*)|}\,\widehat Q_\Gamma\quad(n\ge1).
+\end{gathered}
+\end{equation}
+$\widehat Q_\Gamma$ on the listed representative, outputs in vertex order, left derivatives in spoke order; input jets: $\phi(y)$, $-\partial/\partial z^\mu_e\mapsto y_{e,\mu}$.
+\end{definition}
+
+\begin{corollary}[Facet sum]\label{cor:six-facets}
+$\Gamma\in\mathfrak R^{3|2}_n$, $n\ge0$, outputs $e^{\lambda_v\cdot x_v}$, input jets $\phi(y)$; $\RP$ oriented by $(-1)^j\bigwedge_{e\ne j}dt_e$ on $\{t_j=\min\}$ (Definition~\ref{def:boundary}):
+\begin{equation}\label{eq:six-facets}
+\sum_j\int_{t_j=\varepsilon\le t_e}\Big(\bigwedge_v\Omega^{\rm hol}_v\Big)\wedge\bigwedge_{e\ne j}P_{t_e}dt_e\wedge K_{t_j}\,e^{\lambda\cdot x}\phi=\mathrm a_0\mathrm a_1^n\,\mathcal K^{\rm ct}_\Gamma(\lambda;\phi),\qquad \mathrm a_1=\frac{\mathrm a_0^3}{\pi^3c_{\rm hol}} .
+\end{equation}
+\end{corollary}
+\begin{proof}
+\Uref{cor:six-facets}: Gaussian \Uref{lem:six-gauss}; marked form \Uref{lem:six-marked}, $\det M=U$.
+\end{proof}
+\origin{Kirchhoff factor $\Uhol=U^{-3}$ cancelled by $(\det M)^3$ of the marked form; current factor $\Jl$ as $\bigwedge_sd^3y_{c_s}$.}
+
+\begin{lemma}[Ordered odd Wick theorem and common constant]\label{lem:six-wick}
+For every $n\ge0$, \eqref{eq:six-Qn}:
+\begin{equation}\label{eq:six-wick}
+Q^{\rm heat}_n=-\mathrm a_0\,(8\pi^3\mathrm a_1)^n\,Q_n;\qquad c_{\rm hol}=8,\ \mathrm a_0=1:\qquad Q^{\rm heat}_n=-\frac{\mathrm i}{(8\pi^3)^n}\sum_{\Gamma\in\mathfrak R^{3|2}_n}\frac{\varsigma_\Gamma}{|\Aut(\Gamma,v_*)|}\,\widehat Q_\Gamma=-Q_n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\Uref{lem:six-wick}: graphs of \eqref{eq:six-heat} $=$ rooted classes \Uref{lem:six-graphs}; slot factors $1$ ($\deg v\in\{2,3\}$), labelled graphs $k!/|\Aut(\Gamma,v_*)|$, ordered odd Wick sign $\varsigma_\Gamma$; forms: Corollary~\ref{cor:six-facets}.
+\end{proof}
+
+\begin{corollary}[Common constant]\label{cor:six-common}
+$a+b=n$: $\mathrm a_0(8\pi^3\mathrm a_1)^a\cdot\mathrm a_0(8\pi^3\mathrm a_1)^b=\mathrm a_0^2(8\pi^3\mathrm a_1)^n$, independent of the split:
+\begin{equation}\label{eq:six-common}
+\sum_{a+b=n}Q_aQ_b=\mathrm a_0^{-2}(8\pi^3\mathrm a_1)^{-n}\sum_{a+b=n}Q^{\rm heat}_aQ^{\rm heat}_b .
+\end{equation}
+\end{corollary}
+\origin{Lemma~\ref{lem:six-wick}: geometric factor $\mathrm a_0(8\pi^3\mathrm a_1)^n$ per loop order; the Ward fits of \Uref{calc:six-checks} at orders $2,3,5$ check it.}
+
+\begin{lemma}[Quadratic identity]\label{lem:six-quadratic}
+$n\ge0$, $K=2n+2$; $\{\mathcal I^k\}$: bracket without insertion:
+\begin{equation}\label{eq:six-quadratic}
+0=\sum_{r=1}^{K-1}\frac1{K!}\binom Kr\{\mathcal I^{K-r},\{\mathcal I^r,\mathcal O\}\}-\sum_{k=2}^K\frac1{K!}\binom Kk\{\mathcal I^{K-k},\{\mathcal I^k\},\mathcal O\}
+=\sum_{a+b=n}Q^{\rm heat}_aQ^{\rm heat}_b\mathcal O .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\Uref{lem:six-quadratic}: boundary identity \cite[Thm.~7, Prop.~9]{Wang} at $d=3$ (\Uref{ax:six-wang}), odd deltas \Uref{lem:six-theta}, faces \Uref{lem:six-faces}:
+\begin{equation*}
+\text{faces }W\ni v_*:\ \textstyle\sum_{a+b=n}Q^{\rm heat}_aQ^{\rm heat}_b\mathcal O;\qquad \text{faces }W\not\ni v_*:\ 0 .\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{theorem}[$\mathbf Q^2=0$ on $\C^{3|2}$ at every order]\label{thm:six-all}
+$\g$ finite-dimensional complex Lie algebra with nondegenerate invariant form; $\mathcal O$ polynomial in the holomorphic jets of $\mathbf c,\mathbf f_1,\mathbf f_2,\mathbf b$; $Q_n$ of \eqref{eq:six-Qn}:
+\begin{equation}\label{eq:six-all}
+\rbox{\sum_{a+b=n}Q_aQ_b\,\mathcal O=0\quad(n\ge0),\qquad Q_n=\frac{\mathrm i}{(8\pi^3)^n}\sum_{\Gamma\in\mathfrak R^{3|2}_n}\frac{\varsigma_\Gamma}{|\Aut(\Gamma,v_*)|}\,\widehat Q_\Gamma,\qquad Q_0=\mathrm i\widehat Q_0}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:six-wick}, Corollary~\ref{cor:six-common}, Lemma~\ref{lem:six-quadratic}; jets: Corollary~\ref{cor:six-facets}. \qedhere
+\end{proof}
+\origin{odd diagonal $\delta(\theta,\theta')$ kills every cycle off the root; Kirchhoff factor $\Uhol=U^{-3}$ against the marked form; current factor $\Jl$: $\bigwedge_sd^3y_{c_s}$; ordered odd Wick sign $\varsigma_\Gamma$.}
+
+\begin{calculation}[hCS on $\C^3$: two-loop insertion of the one-loop anomaly; \status{C}]\label{calc:phy-hcs}
+$(H,T)=(3,0)$; $\Theta_{133}$, $\Theta_{223}$ of $Q_2$ on $O_1$, root vertex: Calculation~\ref{calc:phy-anomaly}; $\mathsf V_3$: symmetric three-loop quartic (\Uref{calc:phy-hcs}):
+\begin{equation}\label{eq:phy-hcs}
+\begin{gathered}
+\tfrac{24}{8\pi^3}\Delta_p\,\mathsf V_1=\mathrm i^{-3}\mathsf o_1,\qquad \mathsf V_1(X^4)=\tfrac1{48}\mathrm{Tr}_{\rm adj}X^4,\qquad \mathsf o_3=-\frac{3\Delta_p^3\mathsf V_3}{64\pi^9},\\
+\rbox{Q_2O_1+Q_0O_3=0;\quad (Q_2O_1)_{\mathfrak{sl}_2}=-\frac1{1728\pi^9},\quad (Q_2O_1)_{\mathfrak{so}_8}=-\frac1{61440\pi^9}}
+\end{gathered}
+\end{equation}
+$(Q_2O_1)_\g$: values at the test point $p_3=(1,2,3)$ and test colours of \Uref{calc:phy-hcs}.
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol=U^{-3}$ of the thetas, root determinant from the word factor $\Wm$; current factor $\Jl$: cubed source determinants.}
+\replay{\Repo{explore/physics/anomalies/q2-insertion/matrix_controls.json}.}
+
+\begin{calculation}[Scope and the three-loop quartic on further algebras; \status{C}]\label{calc:six-hcsalg}
+$\mathrm{Sym}\,W^{(i)}$: colour tensor of three-loop graph $i$ (anomaly report below) averaged over $24$ labellings:
+\begin{equation}\label{eq:six-hcsalg}
+\begin{gathered}
+\rbox{Q_2O_1+Q_0O_3=0\quad\text{for every finite-dimensional metric Lie algebra in characteristic }0}\\
+\text{Jacobi elimination: }27{,}705\ \text{graph classes},\ 82{,}855\ \text{equations},\ \text{rank }24{,}446,\\
+\text{formal }\fgl_N,\ \fso_N:\ \text{every coefficient }0,\qquad \mathsf V_3=\frac{5\,\mathrm{Sym}\,W^{(1)}-2\,\mathrm{Sym}\,W^{(0)}}{414720},\\
+\fso_5:\ \mathsf V_1=-\frac{\tr X^4}{16}+\frac{(\tr X^2)^2}{16},\quad \mathsf V_3=-\frac{(\tr X^2)^2}{46080};\qquad \mathsf V_1=c_{\rm sq}\langle X,X\rangle^2,\ \g\ \text{perfect}\ \Rightarrow\ \mathsf V_3=-\frac{c_{\rm sq}}{90}\mathsf V_1,\\
+\text{exceptional }\g:\ c_{\rm sq}=\frac{5C_A^2}{96(\dim\g+2)},\quad \mathrm{Tr}(\ad X)^2=C_A\langle X,X\rangle,\\
+\rbox{\begin{gathered}\frac{\mathsf V_3}{C_A^2\mathsf V_1}=-\frac1{27648}\ (G_2),\quad -\frac1{93312}\ (F_{4}),\\ -\frac1{138240}\ (E_6),\quad -\frac1{233280}\ (E_7),\quad -\frac1{432000}\ (E_8)\end{gathered}}
+\end{gathered}
+\end{equation}
+$\mathsf V_3=-\frac{c_{\rm sq}}{90}\mathsf V_1$: ten-row minor $5{,}832{,}000$ on the $20$ interpolation nodes; exceptional root systems: $2(\dim\g+2)\sum_\alpha\alpha(X)^4=5\big(\sum_\alpha\alpha(X)^2\big)^2$.
+\end{calculation}
+\origin{colour factor of the nine three-loop graphs; current factor $\Jl$: cubed source determinants.}
+\replay{Ward identity, Jacobi elimination: \Repo{explore/physics/anomalies/q2-insertion/ward.json}, \Repo{explore/physics/anomalies/q2-insertion/jacobi_ward.json}.}
+\replay{$\mathsf V_3=-\frac{c_{\rm sq}}{90}\mathsf V_1$, exceptional ratios: \Repo{explore/physics/anomalies/q2-insertion/README.md}; anomaly report: \Repo{explore/physics/anomalies/REPORT.md}.}
+
+{\small\renewcommand{\arraystretch}{1.05}
+\begin{longtable}{@{}p{0.72\textwidth}lp{0.16\textwidth}@{}}
+\caption{Further results of Section~\ref{sec:six}; statements, proofs and graph-by-graph records in [U].}\label{tab:six-further}\\
+\toprule
+result&status&\\\midrule
+\endfirsthead
+\toprule
+result&status&\\\midrule
+\endhead
+order three, Ward-fitted weights $\big(-\tfrac12,\tfrac12,-1,\tfrac18,-\tfrac12\big)=\varsigma_\Gamma/|\Aut(\Gamma,v_*)|$&\status{C}&\Uref{calc:six-three}\\
+order five: $\sum_{a+b=5}Q_aQ_b\,\mathcal O=0$, $49$ five-loop operators&\status{C}&\Uref{calc:six-five}\\
+$|\mathfrak R^{3|2}_n|=1,2,5,15,49,180,694,2823$; $\sum_\Gamma|\Aut(\Gamma,v_*)|^{-1}=\frac{[t^{\,n-1}](1-t)^{-n-3}(1-t/2)^{-n}}{n(n+1)}$&\status{D}&\Uref{calc:six-count}\\
+box ladder, $\fsl_{2n+3}$, output momenta $A,B,C$: $[Q_n]=\frac{\mathrm i}{(8\pi^3)^n}\frac{(-1)^{n(n-1)/2}2^{n+1}\det(A,B,C)^n}{(n+2)!\,(n!)^2\,((n+1)!)^2}$&\status{C}&\Uref{calc:six-matrix}\\
+bulk master equation: $O_n=0$ $(n\ge1)$, $O_0=0$ (Jacobi)&\status{D}&\Uref{cor:six-bulk}\\
+hCS on $\C^3$ with Kodaira--Spencer theory: anomaly cancels at all loops \cite{CostelloLi}&\status{S}&\Uref{ax:six-oc}\\
+6d $(1,0)$, $\mathfrak{sl}_2$, $16$ fundamentals: two-loop weights $1/|\mathrm{Aut}\,\Gamma|$ from nilpotency&\status{C}&\Uref{calc:phy-6d}\\
+SDYM with axion on twistor space \cite{FernandezPaquette}: $\tilde JJ$ graphs at $\hbar^{m\le3}$: the defect fan&\status{P}&\Uref{prop:celgraphs}\\
+celestial chiral algebra, two-loop $\tilde JJ$: $-\frac1{1536\pi^4}$ at $((2,0),(0,2))$, $\frac1{3072\pi^4}$ at $((1,1),(1,1))$&\status{C}&\Uref{calc:phy-celestial}\\\bottomrule
+\end{longtable}}
+\replay{\Repo{explore/six-d-Q3/all-orders/REPORT.md}, \Repo{subject/physics/celestial/CELESTIAL.md}.}

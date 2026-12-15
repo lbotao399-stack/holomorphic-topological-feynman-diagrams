@@ -1,0 +1,422 @@
+\section{Reduction moves and reach}\label{sec:moves}
+\storyline{Which local moves shrink a graph while keeping every source and current, and which graphs reach one edge at a given source set?}{\eqref{eq:chain}, \eqref{eq:spmove}, \eqref{eq:bivalent}, \eqref{eq:per-nf}, \eqref{eq:reach-w-main}}
+
+\begin{proposition}[Tight chain move]\label{prop:chain}
+$\nu\ge2$ internally disjoint chains $v_+\to v_-$ of lengths $a_1,\dots,a_\nu$ in $\Gamma\in\mathcal G_{H,T}(n)$, replaced by one edge $v_+\to v_-$: $\Gamma'$ satisfies \eqref{eq:count} at loop order $n-\nu+1$ iff
+\begin{equation}\label{eq:chain}
+\rbox{\textstyle\sum_{i=1}^\nu a_i=D(\nu-1)+1}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$|I|-|I'|=\sum_ia_i-1$, $|V|-|V'|=\sum_i(a_i-1)$, $n-n'=\nu-1$; \eqref{eq:count}: $|I|=Dn+1$, $|I'|=Dn'+1$ $\Rightarrow$ $\sum_ia_i-1=D(\nu-1)$.
+\end{proof}
+\origin{degree of $\Uhol\,\Tzero\wedge\Jl$ on the merged chains (Figure~\ref{fig:moves}).}
+\replay{$1{,}666$ chain selections, $0$ mismatches: \Repo{subject/verification/v1_counting.py}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\node[vx,label=left:{\small$v_+$}] (p) at (0,0) {}; \node[vx,label=right:{\small$v_-$}] (q) at (3,0) {};
+\node[vx] (a1) at (1.5,0.75) {};
+\node[vx] (b1) at (1.5,-0.75) {};
+\draw[ed] (p)--(a1)--(q); \draw[ed] (p)--(b1)--(q); \draw[ed] (p)--(q);
+\node[lab] at (1.5,1.05) {$a_1=2$}; \node[lab] at (1.5,-1.05) {$a_3=2$}; \node[lab] at (1.5,0.3) {$a_2=1$};
+\draw[ar,thick] (3.9,0)--(4.7,0);
+\node[vx] (p2) at (5.1,0) {}; \node[vx] (q2) at (6.6,0) {};
+\draw[ed] (p2)--(q2);
+\node[font=\scriptsize] at (3.2,-1.4) {$D=2$, $\nu=3$: $\sum_ia_i=5=D(\nu-1)+1$};
+\end{tikzpicture}
+\caption{Three chains merged into one edge, Propositions~\ref{prop:chain} and \ref{prop:spmove}.}
+\label{fig:moves}
+\end{figure}
+
+
+\begin{proposition}[Sourced series--parallel move]\label{prop:spmove}
+Chains $i=1,\dots,\nu$ from $v_+$ to $v_-$, edges $j=1,\dots,a_i$, interior sources $\lambda_{i,k}$ $(k<a_i)$, replaced by one edge of time $t^{\rm red}$ and current $y^{\rm red}$:
+\begin{equation}\label{eq:spmove}
+\begin{gathered}
+R_i=\sum_jt_{i,j},\quad \frac1{t^{\rm red}}=\sum_i\frac1{R_i},\quad \mathsf w_i=\frac{t^{\rm red}}{R_i},\\
+\sigma_{i,k}=\frac1{R_i}\sum_{j>k}t_{i,j},\quad \hat\lambda_i=\sum_k\sigma_{i,k}\lambda_{i,k},\quad Q_{i,j}=\sum_{k<j}\lambda_{i,k},\\
+\rbox{\begin{gathered}y_{i,j}=\mathsf w_i\,y^{\rm red}-\hat\lambda_i+Q_{i,j},\\ \lambda_{v_+}^{\rm red}=\lambda_{v_+}+\sum_i\hat\lambda_i,\qquad \lambda_{v_-}^{\rm red}=\lambda_{v_-}+\sum_{i,k}(1-\sigma_{i,k})\lambda_{i,k}\end{gathered}}
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Current law along chain $i$ with entering current $J_i$; voltage law with common drop $\mathcal V$ between $v_+$ and $v_-$:
+\begin{gather*}
+y_{i,j}=J_i+Q_{i,j},\qquad \sum_jt_{i,j}y_{i,j}=R_iJ_i+\sum_k\lambda_{i,k}\sum_{j>k}t_{i,j}=R_i\big(J_i+\hat\lambda_i\big)=\mathcal V,\\
+y^{\rm red}:=\frac{\mathcal V}{t^{\rm red}}\ \Rightarrow\ J_i=\mathsf w_iy^{\rm red}-\hat\lambda_i,\qquad \sum_iJ_i=y^{\rm red}-\sum_i\hat\lambda_i ;
+\end{gather*}
+current balance at $v_+$ gives $\lambda^{\rm red}_{v_+}$; $\sum_v\lambda^{\rm red}_v=\sum_v\lambda_v=0$ gives $\lambda^{\rm red}_{v_-}$. \qedhere
+\end{proof}
+\origin{current factor $\Jl$: interior sources move to the terminals with barycentric weights $\sigma_{i,k}$, $1-\sigma_{i,k}$.}
+\replay{\Repo{code/htk/spred.py}; \Repo{code/tests/test_engine.py} (\texttt{test\_sp\_all\_tight\_graphs\_T0}).}
+
+\begin{corollary}[Simplex integration of series--parallel graphs]\label{cor:simplex}
+Ratios $x_{i,j}=t_{i,j}/R_i$ and $\mathsf w_i$ of \eqref{eq:spmove} range over products of open simplices; Dirichlet integral:
+\begin{equation}\label{eq:dirichlet}
+\begin{gathered}
+\int_{\Delta^{\mathsf k}}\prod_{j=0}^{\mathsf k}b_j^{\,\mathsf a_j}\,d^{\mathsf k}b=\frac{\prod_j\Gamma(\mathsf a_j+1)}{\Gamma\big(\mathsf k+1+\sum_j\mathsf a_j\big)},\\
+\rbox{\Gamma\ \text{series--parallel}:\ \ \mathcal K_\Gamma(\lambda;m)\in\Q[\lambda]\ (T=0),\ \ \in\textstyle\sum_{k\in\Z_{\ge0}}\Q[\lambda]\pi^k\ (T=1)}
+\end{gathered}
+\end{equation}
+\end{corollary}
+\begin{proof}
+$T=0$: \eqref{eq:spmove} iterated to one edge, $b$: all ratios $x_{i,j}$, $\mathsf w_i$; $C_{\mathcal T}$ of \eqref{eq:loc-area}, \eqref{eq:loop}, \eqref{eq:signs}: $y_e,\Wm\in\Q[b,\lambda]$, $\Omega_\Gamma=\pm\bigwedge_rd^Hy_{c_r}\in\Q[b,\lambda]\,d^{N-1}b$, \eqref{eq:dirichlet}. $T=1$: Corollary~\ref{cor:spkernel}. \qedhere
+\end{proof}
+\origin{$T=0$: $\Uhol$ cancels the Jacobian of $\Jl$, polynomial density in the ratios; $T=1$: one power of $\pi$ from $\Tzero$, Corollary~\ref{cor:spkernel}.}
+\replay{\texttt{SPReduction.integrate}: \Repo{code/htk/spred.py}; atlas values \Repo{subject/foundations/checks/sp_kernels.py}.}
+
+\begin{axiom}[Sourced ear; proved in Proposition~\ref{prop:series-ear}]\label{ax:ear}
+$(H,T)=(2,0)$; $\deg v=2$, $v$ between $u,w$, $uw\in I$, edges $u\to v\to w$, $u\to w$ (Figure~\ref{fig:ear}); $t_*$, $J$: time, current of $uw$ in $\Gamma'=\Gamma\setminus v$:
+\begin{equation}\label{eq:ear}
+\begin{gathered}
+t_{uv}=\frac{\varrho t_*}{\tau},\quad t_{vw}=\frac{(1-\varrho)t_*}{\tau},\quad t_{uw}=\frac{t_*}{1-\tau},\qquad
+\lambda^{\rm red}_u=\lambda_u+(1-\varrho)\lambda_v,\quad \lambda^{\rm red}_w=\lambda_w+\varrho\lambda_v,\\
+y_{uv}=\tau J-(1-\varrho)\lambda_v,\quad y_{vw}=\tau J+\varrho\lambda_v,\quad y_{uw}=(1-\tau)J,\qquad 0<\varrho,\tau<1,\\
+\text{edges of }\Gamma':\ \big(uw,\ I\setminus\{uw,uv,vw\}\big),\qquad \varsigma_{\rm ear}=\operatorname{sgn}\big(uw,uv,vw,\ I\setminus\{uw,uv,vw\}\big),\\
+\text{density factor}\ (-1)^n\varsigma_{\rm ear}\,(1-\tau)\,\langle\lambda_v,J\rangle\,d\varrho\,d\tau,\qquad \int_0^1\tau^{\mathsf a}(1-\tau)^{\mathsf b+1}d\tau=\frac{\mathsf a!\,(\mathsf b+1)!}{(\mathsf a+\mathsf b+2)!}\quad(\mathsf a,\mathsf b\in\Z_{\ge0}).
+\end{gathered}
+\end{equation}
+$I\setminus\{uw,uv,vw\}$ in increasing order; $\operatorname{sgn}$: sign of the permutation of $(0,\dots,N-1)$ listing the edges in that order.
+\end{axiom}
+\origin{current factor $\Jl$ of the ear source $\lambda_v$: $\langle\lambda_v,J\rangle=\det(\lambda_v,J)$.}
+\replay{$y_{vw}-y_{uv}=\lambda_v$ and $(t_{uv}+t_{vw})^{-1}+t_{uw}^{-1}=t_*^{-1}$ follow from \eqref{eq:ear}; \Repo{code/htk/forest_ears.py}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\node[vx,label=left:{\small$u$}] (u) at (0,0) {}; \node[vx,label=right:{\small$w$}] (w) at (2.4,0) {};
+\node[vx,label=above:{\small$v$}] (v) at (1.2,1.0) {};
+\draw[oe] (u)--node[lab,above left]{$\varrho t_*/\tau$}(v); \draw[oe] (v)--node[lab,above right]{$(1-\varrho)t_*/\tau$}(w);
+\draw[oe] (u)--node[lab,below]{$t_*/(1-\tau)$}(w);
+\end{tikzpicture}
+\caption{Sourced ear of Axiom~\ref{ax:ear}: times of the three edges in the coordinates $(t_*,\varrho,\tau)$.}
+\label{fig:ear}
+\end{figure}
+
+
+\begin{theorem}[Planar duality]\label{thm:duality}
+$G$ planar, $2$-connected, dual $G^*$, edge bijection $\pi$, \eqref{eq:period} convergent:
+\begin{equation}\label{eq:duality}
+\rbox{I_q(G^*;\alpha)=I_q\big(G;\,q-\alpha\circ\pi\big)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\eqref{eq:kirchhoff}; spanning trees of $G^*$ are complements of spanning trees of $G$: $U_{G^*}(t)=(\prod_et_e)\,U_G(t^{-1})$; $\iota_E\bigwedge_edt_e=(\prod_et_e)\,\omega$, $\omega=\iota_E\bigwedge_e d\log t_e$:
+\begin{equation*}
+I_q(G^*;\alpha)=\int\prod_et_e^{\alpha_e-q}\,U_G(t^{-1})^{-q}\,\omega\overset{s=t^{-1}}{=}\int\prod_es_e^{q-\alpha_e}\,U_G(s)^{-q}\,\omega=I_q(G;q-\alpha),\quad \textstyle\sum_e(q-\alpha_e)=h_Gq .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: series $\leftrightarrow$ parallel, $Y\leftrightarrow\Delta$.}
+\replay{$8{,}035$ pairs: \Repo{explore/circuit-general/symmetry/REPORT.md}, \Repo{subject/verification/v5_moves.py}.}
+
+Smallest dual pair, $C_3^*=\Theta_{111}$, $\sum_e\alpha_e=q$, $0<\alpha_e<q$: $I_q(C_3;\alpha)=\Gamma(\alpha_0)\Gamma(\alpha_1)\Gamma(\alpha_2)/\Gamma(q)=I_q(\Theta_{111};q-\alpha)$, \Uref{calc:dual}.
+
+\begin{corollary}[Unsourced bivalent vertex]\label{cor:bivalent}
+All $(H,T)$, $\kappa=0$; $v$ with edges $e_1,e_2$:
+\begin{equation}\label{eq:bivalent}
+\rbox{\deg v=2,\ \ \lambda_v=0\ \ \Longrightarrow\ \ \Omega_\Gamma\equiv0\quad\text{on }\R^I_{>0}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+$e_1,e_2$ oriented through $v$; $\Gamma'$: $e_1e_2$ one edge; $\pi(t_{e_1},t_{e_2},t_{\rm rest})=(t_{e_1}+t_{e_2},t_{\rm rest})$; $C_{re_1}=C_{re_2}$, $y_{e_1}=y_{e_2}$; \eqref{eq:loop}:
+\begin{gather*}
+M=\pi^*M',\quad \rho_n=\pi^*\rho'_n,\quad \ell=\pi^*\ell'\ \Rightarrow\ \Omega_\Gamma=\pi^*\Omega_{\Gamma'},\\
+\deg\Omega_{\Gamma'}=N-1=|I_{\Gamma'}|,\ \ \iota_E\Omega_{\Gamma'}=0\ \Rightarrow\ \Omega_{\Gamma'}=0 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$, Pfaffian factor $\Tzero$ and current factor $\Jl$ depend on $t_{e_1}+t_{e_2}$ alone; hence the sources on vertices of degree two in \Uref{calc:reach}.}
+\replay{$44/44$ exact points: \Repo{subject/foundations/reach/check_reach.py}, \Repo{subject/foundations/reach/check_reach.log}.}
+
+Atlas census, nine $(D,n)$, sources on vertices of degree two, \status{C}: series, parallel and star moves \eqref{eq:elimination} reduce all graphs to one edge but $32$ non-planar ones at $(D,n)=(2,6)$, \Uref{calc:reach}.
+\replay{\Repo{explore/circuit-general/atlas/REPORT.md}.}
+
+\subsection{Normal form of series and parallel moves}\label{sec:per-nf}
+
+\begin{definition}[Reduction system]\label{def:per-moves}
+$\mathscr G_{\rm bc}$: $2$-connected loopless multigraphs, $|I|\ge2$, up to isomorphism; edge powers $\alpha$, pole $q$; $\mathrm{nb}(v)$: neighbours of $v$:
+\begin{equation}\label{eq:per-moves}
+\begin{array}{lll}
+\mathrm S_v:&|V|\ge3,\ \deg v=2,\ \mathrm{nb}(v)=\{u,w\},\ u\ne w&G\mapsto G-v+uw,\quad \alpha_{uw}=\alpha_{uv}+\alpha_{vw},\\
+\mathrm P_{ef}:&|I|\ge3,\ e\parallel f&G\mapsto G-f,\quad \alpha_e\mapsto\alpha_e+\alpha_f-q;\\
+\mathrm{Y0}_v:&\deg v=3,\ \mathrm{nb}(v)=\{u,w,x\},\ \lambda_v=0&G\mapsto G-v+\{uw,wx,xu\};
+\end{array}
+\end{equation}
+$\mathrm{Y0}$: \eqref{eq:elimination} at $\circ=\{v\}$; $G\to G'$: one $\mathrm S$ or $\mathrm P$ move; $\to^*$: a sequence; $\mathrm{nf}(G)$: a graph reached from $G$ by $\mathrm S$, $\mathrm P$ with no further $\mathrm S$, $\mathrm P$ move.
+\end{definition}
+
+\begin{lemma}[Critical pairs]\label{lem:per-critical}
+$G\in\mathscr G_{\rm bc}$, $G\to G'$ $\Rightarrow$ $G'\in\mathscr G_{\rm bc}$, $|I_{G'}|=|I_G|-1$; $G\to G_1$, $G\to G_2$ $\Rightarrow$ $G_1\to^{\le1}G_3\leftarrow^{\le1}G_2$:
+\begin{equation}\label{eq:per-critical}
+\begin{array}{lll}
+\text{pair}&\text{configuration}&\text{join}\\\hline
+\mathrm S_{v_1},\mathrm S_{v_2}&v_1,v_2\ \text{not adjacent}&\mathrm S_{v_2}G_1=\mathrm S_{v_1}G_2\ \ (|V|\ge4)\\
+\mathrm S_{v_1},\mathrm S_{v_2}&\text{path }u\,v_1\,v_2\,w,\ u\ne w&G_1\cong G_2\\
+\mathrm S_{v_1},\mathrm S_{v_2}&u=w\ \Rightarrow\ G=C_3&G_1\cong G_2\cong C_2\\
+\mathrm S_v,\mathrm P_{ef}&v\notin\partial e&\mathrm P_{ef}G_1=\mathrm S_vG_2\ \ (|I|\ge4)\\
+\mathrm P_{ef},\mathrm P_{e'f'}&\{e,f\}\cap\{e',f'\}=\varnothing&\mathrm P_{e'f'}G_1=\mathrm P_{ef}G_2\ \ (|I|\ge4)\\
+\mathrm P_{ef},\mathrm P_{eg}&e\parallel f\parallel g&G_1\cong G_2
+\end{array}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\mathrm P$: $G-x$ and $\mathrm P_{ef}G-x$ have the same components; $\mathrm S$: $G$ subdivides $\mathrm S_vG$ at $uw$; $v\in\partial e$, $\deg v=2$ $\Rightarrow$ $|\mathrm{nb}(v)|=1$; $u=w$, $|V|\ge4$ $\Rightarrow$ $u$ a cut vertex; other rows: disjoint supports. \qedhere
+\end{proof}
+
+\begin{theorem}[Normal form]\label{thm:per-nf}
+$G\in\mathscr G_{\rm bc}$, $C=\mathrm{nf}(G)$, $h=|I|-|V|+1$; $C\ne C_2$: $\mathcal N_c$ two-terminal series--parallel network on the terminals of $c\in I_C$:
+\begin{equation}\label{eq:per-nf}
+\rbox{\begin{gathered}
+\mathrm{nf}(G)\ \text{unique},\qquad \mathrm{nf}(G)\in\{C_2\}\cup\{\text{simple, all degrees}\ge3\},\\ \#\mathrm S=|V|-|V_C|,\quad \#\mathrm P=h-h_C,\\
+C\ne C_2:\quad G=C[c\mapsto\mathcal N_c]\ \text{unique},\qquad \alpha_C(c)=\textstyle\sum_{e\in\mathcal N_c}\alpha_e-q\,h(\mathcal N_c)
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Confluence} $|I|$ decreases; \eqref{eq:per-critical}; terminating and locally confluent $\Rightarrow$ confluent \cite{Newman}.
+\step{2}{Irreducible} $|V|=2,\ |I|\ge3\Rightarrow\mathrm P$; $|V|\ge3$ without $\mathrm P$: simple, $\deg v=2\Rightarrow|\mathrm{nb}(v)|=2\Rightarrow\mathrm S_v$.
+\step{3}{Powers} \eqref{eq:per-critical} with powers joins in $\le1$ step except at $C_3$ and $\Theta_{111}$, which end in distinct bigons:
+\begin{gather*}
+(\alpha_1+\alpha_2,\alpha_3)\ \text{vs}\ (\alpha_1,\alpha_2+\alpha_3),\qquad (\alpha_1+\alpha_2-q,\alpha_3)\ \text{vs}\ (\alpha_1,\alpha_2+\alpha_3-q);\\
+C\ne C_2\ \Rightarrow\ C_3,\Theta_{111}\ \text{not reached}.
+\end{gather*}
+\step{4}{Exponent} $\mathrm S$ keeps $h$ and adds powers; $\mathrm P$: $h(\mathcal N_1\Vert\mathcal N_2)=h_1+h_2+1$ \eqref{eq:spindex}, $\alpha_e+\alpha_f-q$. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: the moves are the Gamma-ratio steps of $I_q$ (\Uref{prop:spcost}, Step 1); the normal form is independent of their order; with $\mathrm{Y0}$ it depends on the order (Figure~\ref{fig:per-y0}).}
+\replay{$17{,}236$ atlas graphs, $6$ random orders: $\mathrm{nf}$ isomorphic $17{,}236/17{,}236$, $\alpha_C$ equal $15{,}818/15{,}818$: \Repo{subject/foundations/reach/check_reach.py}, \Repo{subject/foundations/reach/check_reach.log}.}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\node[rt,label={[lab]left:$4$}] (a4) at (0,0) {};
+\node[rt,label={[lab]right:$5$}] (a5) at (3,0) {};
+\node[vx,label={[lab]above:$0$}] (a0) at (1,1) {};
+\node[vx,label={[lab]above:$1$}] (a1) at (2,1) {};
+\node[vx,label={[lab]above=1pt:$2$}] (a2) at (1.5,0) {};
+\node[vx,label={[lab]below:$3$}] (a3) at (1.5,-1) {};
+\draw[ed] (a4)--(a0)--(a1)--(a5); \draw[ed] (a4)--(a2)--(a5); \draw[ed] (a4)--(a3)--(a5);
+\node[vx] (b0) at (-4.4,0) {}; \node[vx] (b1) at (-3.0,0) {};
+\draw[ed] (b0) to[bend left=40] (b1); \draw[ed] (b0) to[bend right=40] (b1);
+\node[lab] at (-3.7,-0.8) {$C_2$};
+\draw[ar] (-0.5,0)--node[lab,above,align=center]{$\mathrm S_3$;\\ $\mathrm S$, $\mathrm P$}(-2.5,0);
+\node[vx,label={[lab]left:$1$}] (c1) at (6.0,0.8) {}; \node[vx,label={[lab]right:$2$}] (c2) at (7.6,0.8) {};
+\node[vx,label={[lab]right:$3$}] (c3) at (7.6,-0.8) {}; \node[vx,label={[lab]left:$4$}] (c4) at (6.0,-0.8) {};
+\draw[ed] (c1)--(c2)--(c3)--(c4)--(c1); \draw[ed] (c1)--(c3); \draw[ed] (c2)--(c4);
+\node[lab] at (6.8,-1.4) {$K_4$};
+\draw[ar] (3.5,0)--node[lab,above,align=center]{$\mathrm{Y0}_5$;\\ $\mathrm S_0$}(5.4,0);
+\end{tikzpicture}
+\caption{$\Theta_{223}$ with sources on $0,1,2,3$ (filled): $\mathrm S_3$ first ends in $C_2$, $\mathrm{Y0}_5$ first ends in $K_4$; \Uref{prop:per-y0}.}
+\label{fig:per-y0}
+\end{figure}
+
+\begin{theorem}[Reach]\label{thm:per-reach}
+$\mathscr C\subset\mathscr G_{\rm bc}$ closed under $\mathrm S$, $\mathrm P$; $G\in\mathscr G_{\rm bc}$; every $\Gamma\in\mathcal G_{H,T}(n)$, $n\ge1$, $D\ge2$, lies in $\mathscr G_{\rm bc}$ and is simple:
+\begin{equation}\label{eq:per-reach}
+\rbox{\begin{gathered}G\to^*\mathscr C\iff\mathrm{nf}(G)\in\mathscr C;\\ G\to^*C_2\iff\mathrm{nf}(G)=C_2\iff K_4\not\preceq G\iff G\ \text{series--parallel}\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Reach} $\Leftarrow$: $G\to^*\mathrm{nf}(G)$; $\Rightarrow$: $G\to^*C\in\mathscr C$, $C\to^*\mathrm{nf}(C)\in\mathscr C$, $\mathrm{nf}(C)=\mathrm{nf}(G)$ \eqref{eq:per-nf}.
+\step{2}{Minor} $\mathrm S_vG=G/e_1$, $\mathrm P_{ef}G=G-f$; $K_4$ has maximum degree $3$; minimum degree $\ge3$ forces $K_4$ \cite{Dirac}; \cite{duffin1965}:
+\begin{equation*}
+K_4\preceq G\iff K_4\preceq\mathrm{nf}(G),\qquad \mathrm{nf}(G)\ne C_2\ \Rightarrow\ K_4\preceq\mathrm{nf}(G) .
+\end{equation*}
+\step{3}{Admissible} \Uref{cor:spkernel}, Step 1: $2$-connected; $|V_S|=2$, \eqref{eq:admissible}: $(D-1)|I_S|\le D-1$, $|I_S|\le1$. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: $\mathrm{nf}(\Gamma)=C_2$ exactly for the graphs of Theorem~\ref{thm:sp}.}
+\replay{$\mathrm{nf}=C_2\iff$ atlas series--parallel flag $\iff$ treewidth $\le2$: $17{,}236/17{,}236$; explicit $K_4$ minors $15{,}818/15{,}818$: \Repo{subject/foundations/reach/check_reach.log}.}
+
+\begin{corollary}[Kernels reduce to the normal form]\label{cor:per-nfkernel}
+$\Gamma\in\mathcal G_{H,T}(n)$, $T\le1$, $C=\mathrm{nf}(\Gamma)\ne C_2$, $q=q_\Gamma$, $\alpha$ convergent; $c_{\beta\alpha}$ of \eqref{eq:per-expansion}; $a'_j,a''_j\in\frac12\Z_{>0}$:
+\begin{equation}\label{eq:per-nfkernel}
+\rbox{\begin{gathered}[\lambda^\beta]\,\mathcal K_\Gamma(\lambda;m)=\textstyle\sum_\alpha c_{\beta\alpha}\,I_q(\Gamma;\alpha),\qquad I_q(\Gamma;\alpha)=\mathrm{Be}_\Gamma(\alpha)\,I_q(C;\alpha_C),\qquad \\ \mathrm{Be}_\Gamma(\alpha)=\prod_{j=1}^{|I|-|I_C|}\frac{\Gamma(a'_j)\Gamma(a''_j)}{\Gamma(a'_j+a''_j)},\\
+[\lambda^\beta]\,\mathcal K_\Gamma(\lambda;m)=\sum_{\alpha_C}\Big(\sum_{\alpha\mapsto\alpha_C}c_{\beta\alpha}\,\mathrm{Be}_\Gamma(\alpha)\Big)\,I_q(C;\alpha_C)\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+\Uref{prop:spcost}, Step 1, along any $\mathrm S$, $\mathrm P$ path; $C$, $\alpha_C$ path-independent \eqref{eq:per-nf}; $I_q>0$: $\mathrm{Be}_\Gamma=I_q(\Gamma;\alpha)/I_q(C;\alpha_C)$ path-independent; \eqref{eq:per-expansion}. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$: $|I|-|I_C|$ Gamma ratios; $\mathrm{core}(\Gamma)$ of \Uref{cor:fourloop} $=\mathrm{nf}(\Gamma)$; $C=C_2$: \Uref{prop:spcost}.}
+\replay{Gamma products of all orders equal: $17{,}236/17{,}236$: \Repo{subject/foundations/reach/check_reach.log}.}
+
+$\mathrm{Y0}$ breaks confluence on $\Theta_{223}$, $D=3$, sources on the vertices of degree two, \Uref{prop:per-y0}. Cost: $|I|-|I_C|$ moves, time $O(|V|+|I|)$; $\le Dn-1\le2|V|-5$ moves on $\mathcal G_{H,0}(n)$, \Uref{prop:per-nfcost}.
+
+Normal forms of the atlas graphs, \status{C}: $504$ classes, $\mathrm{nf}=C_2$ on the series--parallel graphs, largest others $K_4$, the wheel $W_4$, a graph with $6$ vertices and $10$ edges, the prism, \Uref{calc:per-nfatlas}.
+\replay{\Repo{subject/foundations/reach/check_reach.log}.}
+
+\subsection{Reach at a source set}\label{sec:reach}
+
+\begin{lemma}[Current-volume form]\label{lem:reach-volume}
+All $(H,T)$; $y=y^0+C^{\mathsf T}\ell$, $B^{\mathsf T}y^0=\lambda$, $\ell^i\in\R^n$ the loop currents of direction $i$; factor order of \eqref{eq:Omega}:
+\begin{equation}\label{eq:reach-volume}
+\rbox{\Omega_\Gamma=(-1)^{nH}\,\rho_n^{\,T}\wedge\prod_{i=1}^{H}d\ell^i_1\wedge\cdots\wedge d\ell^i_n}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\eqref{eq:network}, \eqref{eq:cycles}, \eqref{eq:forms}; $C\,t\,y=0$ for all $t$, $B^{\mathsf T}dy=0$, $dy=C^{\mathsf T}d\ell$:
+\begin{equation*}
+\psi^i=C\,(dt)\,y^i=-C\,t\,dy^i=-M\,d\ell^i,\quad \prod_{r}\psi^i_r=(-1)^nU\,d^n\ell^i,\quad
+\Omega_\Gamma\overset{\eqref{eq:Omega}}{=}U^{-H}\rho_n^{\,T}\wedge\prod_i(-1)^nU\,d^n\ell^i .\qedhere
+\end{equation*}
+\end{proof}
+\replay{$46/46$ exact points against the $\psi$-route of \eqref{eq:Omega}, $(H,T)\in\{(2,0),(3,0),(4,0),(1,1),(2,1),(3,1)\}$, $n\le4$: \Repo{subject/foundations/reach/check_reach.py}.}
+
+\begin{proposition}[Moves as identities]\label{prop:reach-identities}
+$T\le1$, all $H$, $\lambda$, $m$; $q=q_\Gamma=(n+1)(H+\tfrac T2)+|m|$, $\alpha$ convergent (Theorem~\ref{thm:per-expansion}); $\alpha'$ of \eqref{eq:per-moves}:
+\begin{equation}\label{eq:reach-period}
+\begin{gathered}
+[\lambda^\beta]\mathcal K_\Gamma(\lambda;m)=\textstyle\sum_\alpha c_{\beta\alpha}I_q(\Gamma;\alpha)\ \ \eqref{eq:per-nfkernel},\\
+I_q(G;\alpha)=\frac{\Gamma(\alpha_{uv})\Gamma(\alpha_{vw})}{\Gamma(\alpha_{uv}+\alpha_{vw})}\,I_q(\mathrm S_vG;\alpha'),\qquad
+I_q(G;\alpha)=\frac{\Gamma(q-\alpha_e)\Gamma(q-\alpha_f)}{\Gamma(2q-\alpha_e-\alpha_f)}\,I_q(\mathrm P_{ef}G;\alpha'),\\
+\mathrm{Y0}_v,\ \ \textstyle\sum_{e\ni v}\alpha_e=q:\quad I_q(G_\star;\alpha)=I_q\big(G_\triangle;\alpha'\big),\ \ \alpha'_{{\rm opp}\,e}=q-\alpha_e\ \ (\text{\Uref{prop:per-star}}).
+\end{gathered}
+\end{equation}
+$T=0$; $\Gamma\to\Gamma'$ a composite of $\mathrm S$, $\mathrm P$, $\mathrm{Y0}$, accumulated $\lambda_v=0$ at each $\mathrm{Y0}_v$; $N-1=Hn$, $N'-1=Hn'$; fibre $\boldsymbol\theta\in\Delta_{\boldsymbol\theta}$, $\dim\Delta_{\boldsymbol\theta}=N-N'$; $\varsigma_{\rm red}=\pm1$; $\hat z_v(\boldsymbol\theta;z)$, $z'(\boldsymbol\theta)$: linear in $z$; $\mathfrak t(\boldsymbol\theta)$: source transfer:
+\begin{equation}\label{eq:reach-kernel}
+\rbox{\mathcal K_\Gamma(\lambda;z)=\varsigma_{\rm red}\int_{\Delta_{\boldsymbol\theta}}d\boldsymbol\theta\;e^{-\sum_v\lambda_v\cdot\hat z_v(\boldsymbol\theta;z)}\,\mathrm{Jac}\big(\boldsymbol\theta;\lambda,-\partial_{z'}\big)\,\mathcal K_{\Gamma'}\big(\mathfrak t(\boldsymbol\theta)\lambda;z'(\boldsymbol\theta)\big),\qquad \mathrm{Jac}=\det\frac{\partial\ell_\Gamma}{\partial(\boldsymbol\theta,\ell')}}
+\end{equation}
+\begin{equation*}
+\begin{gathered}\text{excluded}:\ \ \mathrm{Y1}:\ \eqref{eq:elimination}\ \text{at}\ \circ=\{v\},\ \deg v=3,\ \lambda_v\ne0\ \big(\mathfrak t\ \text{rational in }t'\big),\\ \text{one }\mathrm S\text{ or }\mathrm P\text{ at }H\ge2\ \big(N'-1\ne Hn'\big),\qquad T=1,\ \text{odd number of }\mathrm P\ \big(\rho_{n'}=0,\ \text{Theorem~\ref{thm:square}}\big).\end{gathered}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+\step{1}{Periods} \Uref{thm:sp}, Steps 1--3, local in $G$; $\mathrm P$: $0<\alpha_e,\alpha_f<q<\alpha_e+\alpha_f$ for convergent $\alpha$; $\mathrm{Y0}$: \Uref{prop:per-star}.
+\step{2}{Kernels} $\mathrm S$, $\mathrm P$: \eqref{eq:spmove}, $(\nu,a)=(1,2)$, $\boldsymbol\theta=\sigma_{1,1}$, and $(2,(1,1))$, $\boldsymbol\theta=\mathsf w_1$; $\mathrm{Y0}$: star--triangle bijection of $\R^3_{>0}$; $\ell_\Gamma$ affine in $(\ell',\lambda)$; \eqref{eq:reach-volume}, \Uref{prop:reach-identities}:
+\begin{equation*}
+d^{Hn}\ell_\Gamma=\mathrm{Jac}\;d\boldsymbol\theta\wedge d^{Hn'}\ell',\qquad \sum_ey_e\cdot z_e=\sum_fy'_f\cdot z'_f+\sum_v\lambda_v\cdot\hat z_v,\qquad \ell'\,e^{-y'\cdot z'}=-\partial_{z'}e^{-y'\cdot z'} .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ cancels the Jacobian of $\Jl$ \eqref{eq:reach-volume}; current factor $\Jl$ transfers sources by $\mathfrak t(\boldsymbol\theta)$; sourced ear of Axiom~\ref{ax:ear} $=\mathrm P\circ\mathrm S$ with $a_1+a_2=3$ in \eqref{eq:chain}.}
+\replay{factorization through \eqref{eq:reach-kernel}, $132/132$: \Repo{explore/circuit-general/atlas/check_factorization.log}.}
+
+SPQR form: $\mathrm{nf}(G)$ and $G$ have the same R-skeletons of the SPQR tree \cite{DiBattistaTamassia}; $\mathrm{nf}(G)=C_2$ iff the tree has no R-node, \Uref{prop:reach-spqr}.
+\replay{\Repo{subject/foundations/reach/check_reach.log}.}
+
+\begin{definition}[Sourced reach]\label{def:reach-w}
+$G\in\mathscr G_{\rm bc}$, $W\subseteq V$; states $(G,\mathsf W)$, $\mathsf W$: sourced vertices, initially $W$; $X\subseteq V$, $v\notin X$; $K\subseteq V$ connected; $\operatorname{Comp}(G_0)$: vertex sets of the components of $G_0$:
+\begin{equation}\label{eq:reach-w}
+\begin{gathered}
+\mathrm S_v,\ v\in\mathsf W:\ \mathsf W\mapsto\mathsf W\cup\mathrm{nb}(v);\qquad \mathrm{Y0}_v:\ v\notin\mathsf W;\qquad \mathrm{nb}(K)=\textstyle\bigcup_{v\in K}\mathrm{nb}(v)\setminus K;\qquad \mathrm{nf}(K_2):=C_2,\\
+\mathcal R(W)=\{G:\ (G,W)\to^*C_2\},\qquad v\in K_X(v)\in\operatorname{Comp}(G[X\cup v]),\qquad \mathrm{nb}_X(v)=\mathrm{nb}\big(K_X(v)\big),\\
+G\langle X\rangle=\big(V\setminus X,\ \{uw:\ u\in\mathrm{nb}_X(w)\}\big),\\
+\mathrm{El}_W(K)\iff\big(|\mathrm{nb}(K)|\le2\ \ \text{or}\ \ |\mathrm{nb}(K)|=3,\ K\cap W=\varnothing\big)\\
+\text{and}\ \ \exists\,v\in K\ \ \forall\,K'\in\operatorname{Comp}(G[K\setminus v]):\ \mathrm{El}_W(K').
+\end{gathered}
+\end{equation}
+$\mathcal R=\mathcal R(\mathrm{biv})$, $\mathrm{biv}=\{v:\deg v=2\}$ (\Uref{calc:reach}); $G\langle X\rangle$: torso of $V\setminus X$; $\mathrm{El}_W(K)$: $K$ eliminable.
+\end{definition}
+
+\begin{lemma}[States]\label{lem:reach-states}
+$(G,W)\to(G',\mathsf W)$ by $\mathrm S$, $\mathrm P$, $\mathrm{Y0}$ with eliminated set $X$; $\overline{G'}$: simple graph of $G'$:
+\begin{equation}\label{eq:reach-states}
+\rbox{\begin{gathered}
+\overline{G'}=G\langle X\rangle,\qquad \mathsf W=\mathsf W(X):=(W\setminus X)\cup\textstyle\bigcup\big\{\mathrm{nb}(K):\ K\in\operatorname{Comp}(G[X]),\ K\cap W\ne\varnothing\big\},\\
+\mathrm S_v\ \text{or}\ \mathrm{Y0}_v\ \text{applies after}\ \mathrm P\iff|\mathrm{nb}_X(v)|=2\ \ \text{or}\ \ \big(|\mathrm{nb}_X(v)|=3,\ K_X(v)\cap W=\varnothing\big),\\
+|V\setminus X|\ge2:\quad X\ \text{reachable}\iff\mathrm{El}_W(K)\ \ \forall K\in\operatorname{Comp}(G[X])
+\end{gathered}}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{P} $\mathrm P$ keeps every $\mathrm{nb}(v)$ and lowers degrees; $\mathrm S_v$, $\mathrm{Y0}_v$ need $\deg v=|\mathrm{nb}(v)|$: $\mathrm P$ first loses no sequence, then $\deg v=|\mathrm{nb}_X(v)|$.
+\step{2}{Induction on $|X|$} $K\sim v$: $K$ adjacent to $v$:
+\begin{equation*}
+\begin{gathered}
+G\langle X\cup v\rangle=G\langle X\rangle-v+\tbinom{\mathrm{nb}_X(v)}2,\qquad K_X(v)=\{v\}\cup\textstyle\bigcup\big\{K\in\operatorname{Comp}(G[X]):\ K\sim v\big\},\\
+v\in\mathsf W(X)\iff K_X(v)\cap W\ne\varnothing,\\
+\mathsf W(X\cup v)=\mathsf W(X)\setminus v\ \cup\ \big(\mathrm{nb}_X(v)\ \text{if}\ v\in\mathsf W(X)\big)\ \ (\text{rules of }\mathrm S_v,\ \mathrm{Y0}_v).
+\end{gathered}
+\end{equation*}
+\step{3}{Components} $X'\subseteq X$, $u\in K\in\operatorname{Comp}(G[X])$ $\Rightarrow$ $K_{X'}(u)\subseteq K$: a legal order restricts to each $K$; its last vertex $v$: $K_{X_v}(v)=K$, $X_v$: the vertices eliminated before $v$; induction on $|K|$. \qedhere
+\end{proof}
+
+\begin{theorem}[Reach at a source set]\label{thm:reach-w}
+$G\in\mathscr G_{\rm bc}$, $W\subseteq V$; $(\mathfrak D,\mathfrak b)$: tree decomposition of $G$ with bags $\mathfrak b_t$; $\mathfrak D_0\subseteq\mathfrak D$ a subtree, $\mathfrak b(\mathfrak D_0)=\bigcup_{t\in\mathfrak D_0}\mathfrak b_t$:
+\begin{equation}\label{eq:reach-w-main}
+\rbox{\begin{aligned}
+G\in\mathcal R(W)&\iff\exists\,u_1\ne u_2\ \ \forall\,K\in\operatorname{Comp}(G-u_1-u_2):\ \mathrm{El}_W(K)\\
+&\iff\exists\,(\mathfrak D,\mathfrak b),\ \mathfrak D_0:\ \ |\mathfrak b_t|\le4,\ \ |\mathfrak b_t|\le3\ (t\in\mathfrak D_0),\ \ W\subseteq\mathfrak b(\mathfrak D_0)\\
+&\iff\exists\,Z\subseteq V\setminus W:\ \ \mathrm{El}_W(K)\ \ \forall K\in\operatorname{Comp}(G[Z]),\ \ \mathrm{nf}\big(G\langle Z\rangle\big)=C_2
+\end{aligned}}
+\end{equation}
+First line: decided in time $O\big(|V|^5(|V|+|I|)\big)$.
+\end{theorem}
+\begin{proof}
+\step{1}{Recursion} Lemma~\ref{lem:reach-states} with $X=V\setminus\{u_1,u_2\}$, $\operatorname{Comp}(G[X])=\operatorname{Comp}(G-u_1-u_2)$.
+\step{2}{Decomposition} $\Rightarrow$: legal order, $K(v)=K_{X_v}(v)$; node $v$ with bag $\mathfrak b_v=v\cup\mathrm{nb}(K(v))$, parent $\mathrm{par}(v)$: first eliminated vertex of $\mathrm{nb}(K(v))$, else the root $r$, $\mathfrak b_r=\{u_1,u_2\}$:
+\begin{equation*}
+\begin{gathered}
+K(\mathrm{par}(v))\supseteq K(v)\cup\mathrm{par}(v)\ \Rightarrow\ \big(y\in\mathrm{nb}(K(v))\setminus\mathrm{par}(v)\Rightarrow y\in\mathrm{nb}(K(\mathrm{par}(v)))\big),\\
+\text{nodes}\ni y\ \text{connected};\qquad xy\in I,\ x\ \text{first}:\ y\in\mathrm{nb}(K(x));\qquad A=\{v:\ K(v)\cap W\ne\varnothing\},\\ \mathfrak D_0=\{r\}\cup A,\qquad |\mathrm{nb}(K(v))|=2\ \ (v\in A,\ \text{Lemma~\ref{lem:reach-states}}),\qquad \mathrm{par}(A)\subseteq A\cup\{r\},\qquad w\in K(w).
+\end{gathered}
+\end{equation*}
+\step{3}{Order} $\Leftarrow$: root $r\in\mathfrak D_0$; $\mathrm{top}(x)$: node of $x$ nearest $r$; elimination in post-order of $\mathrm{top}$; $\mathfrak D_{\downarrow t}$: subtree below $t$:
+\begin{equation*}
+V_t=\{x:\mathrm{top}(x)\in\mathfrak D_{\downarrow t}\},\qquad xy\in I,\ x\in V_t,\ y\notin V_t\ \Rightarrow\ y\in\mathfrak b_t\cap\mathfrak b_{\mathrm{par}(t)}\ \text{eliminated later},
+\end{equation*}
+\begin{equation*}
+K(x)\subseteq V_t,\qquad \mathrm{nb}(K(x))\subseteq\mathfrak b_t\setminus x,\qquad t\notin\mathfrak D_0\ \Rightarrow\ \mathfrak D_{\downarrow t}\cap\mathfrak D_0=\varnothing\ \Rightarrow\ V_t\cap W=\varnothing;
+\end{equation*}
+$\mathrm{Y0}$ keeps $\mathscr G_{\rm bc}$ ($G-x$ connected $\Rightarrow$ $G-v+\binom{\mathrm{nb}(v)}2-x$ connected); minimum degree $\ge2$ for $|V|\ge3$: each step legal until $|V|=2$.
+\step{4}{Torso} $\Rightarrow$: $Z=V\setminus(A\cup\{u_1,u_2\})$; $Z$ first: each $K(v)$ unchanged; after $Z$: $\mathrm S$, Theorem~\ref{thm:per-nf}. $\Leftarrow$: $Z$, then $\mathrm S$, $\mathrm P$ (legal for every $\mathsf W$):
+\begin{equation*}
+Z\cap W=\varnothing,\qquad u\in K(v)\cap A\Rightarrow v\in A,\qquad v\in A\Rightarrow\mathrm{nb}(K(v))\subseteq A\cup\{u_1,u_2\} .
+\end{equation*}
+\step{5}{Cost} $\mathrm{El}_W(K)$ is called on $K\in\operatorname{Comp}(G-\mathrm{nb}(K))$, $|\mathrm{nb}(K)|\le3$:
+\begin{equation*}
+\#K\le|V|\textstyle\sum_{k\le3}\binom{|V|}k,\qquad \#v\le|V|\ \text{per }K,\qquad \operatorname{Comp}:\ O(|V|+|I|)\ \Rightarrow\ O\big(|V|^5(|V|+|I|)\big).\qedhere
+\end{equation*}
+\end{proof}
+\origin{current factor $\Jl$: $\mathrm S_v$ transfers $\lambda_v$ onto $\mathrm{nb}(v)$, $\mathrm{Y0}_v$ needs $\lambda_v=0$ (Lemma~\ref{lem:reach-states}, Figure~\ref{fig:reach-obs}); Step 2: elimination tree; Step 3: post-order of a tree decomposition.}
+\replay{\Uref{calc:reach-w}; certificates of all three lines on every positive instance: \Repo{subject/foundations/reach/Y0REACH.md}.}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\foreach \i/\a in {0/90,1/162,2/234,3/306,4/18} {\coordinate (a\i) at (\a:1.1);}
+\foreach \i/\j in {0/1,0/2,0/3,0/4,1/2,1/3,1/4,2/3,2/4} {\draw[ed] (a\i)--(a\j);}
+\foreach \i in {0,1,2} {\node[rt] at (a\i) {};} \foreach \i in {3,4} {\node[vx] at (a\i) {};}
+\foreach \i/\a in {0/90,1/162,2/234,3/306,4/18} {\node[lab] at (\a:1.42) {$\i$};}
+\node[lab] at (0,-1.55) {$(K_5-34,\ \{3,4\})$};
+\begin{scope}[xshift=4.2cm]
+\foreach \i/\a in {0/90,1/162,2/234,3/306,4/18} {\coordinate (b\i) at (\a:1.1);}
+\coordinate (b5) at (1.45,1.55);
+\foreach \i/\j in {0/1,0/2,0/3,0/4,1/2,1/3,1/4,2/3,2/4,0/5,4/5} {\draw[ed] (b\i)--(b\j);}
+\foreach \i in {0,1,2,4} {\node[rt] at (b\i) {};} \foreach \i in {3,5} {\node[vx] at (b\i) {};}
+\foreach \i/\a in {0/90,1/162,2/234,3/306,4/18} {\node[lab] at (\a:1.42) {$\i$};}
+\node[lab,right] at (b5) {$5$};
+\node[lab] at (0,-1.55) {$(K_5-34+\{05,45\},\ \{3,5\})$};
+\end{scope}
+\end{tikzpicture}
+\caption{Pairs $(G,W)$ outside $\mathcal R(W)$, \Uref{prop:reach-w-obs}; sources filled: $3,4$ of degree $3$ admit no $\mathrm{Y0}$; $\mathrm S_5$ sources $0,4$.}
+\label{fig:reach-obs}
+\end{figure}
+
+Core sets: $(G,W)\to^*\mathscr C$ iff $\mathrm{El}_W(K)$ for all $K\in\operatorname{Comp}(G[X])$ and $\mathrm{nf}(G\langle X\rangle)\in\mathscr C$ for some $X$, \Uref{cor:reach-w-core}.
+
+\begin{corollary}[Source patterns, cores, rooted minors]\label{cor:reach-w}
+$\operatorname{tw}(G)=\min_{(\mathfrak D,\mathfrak b)}\max_t|\mathfrak b_t|-1$; cores, $W$-rooted minors, disjoint paths: \Uref{cor:reach-w}:
+\begin{equation}\label{eq:reach-w-cor}
+\rbox{\mathcal R(\varnothing)=\{\operatorname{tw}\le3\},\qquad \mathcal R(V)=\{\operatorname{tw}\le2\}=\{\mathrm{nf}=C_2\},\qquad W\subseteq W_1\Rightarrow\mathcal R(W_1)\subseteq\mathcal R(W)}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:reach-w}, second line. $W=\varnothing$: $\mathfrak D_0=\varnothing$. $W=V$: $xy\subseteq\mathfrak b_t$, $t\notin\mathfrak D_0$ $\Rightarrow$ $xy\subseteq\mathfrak b_{t_0}$, $t_0\in\mathfrak D_0$ nearest $t$: $\mathfrak D_0$ of width $\le2$; \Uref{prop:sourced-sp}; Theorem~\ref{thm:per-reach}. $W\subseteq W_1$: same $\mathfrak D_0$. \qedhere
+\end{proof}
+\origin{current factor $\Jl$ through the source pattern $W$; $\operatorname{tw}\le3$ $\iff$ no minor $K_5$, $K_{2,2,2}$, $V_8$, $C_5\times K_2$ \cite{APC}; $\mathcal R(\varnothing)$: reach of $\mathrm S$, $\mathrm P$, $\mathrm{Y0}$, $\mathrm{Y1}$ at every $W$ (\Uref{calc:reach}, last row).}
+
+Obstructions: $K_5$ minus an edge, sources on its two vertices of degree $3$, and the planar $K_{2,2,2}$, $C_5\times K_2$ at $W=\varnothing$ lie outside the reach, \Uref{prop:reach-w-obs}.
+
+
+\begin{corollary}[Kernels at a source set]\label{cor:reach-w-kernel}
+$T=0$, $\Gamma\in\mathcal G_{H,0}(n)$, $\operatorname{supp}\lambda\subseteq W$, $\Gamma\in\mathcal R(W)$; a legal sequence of Theorem~\ref{thm:reach-w}, then $\mathrm P$ on $C_2$, $\Gamma'$ one edge; $\Q[\lambda]_{Hn}$: homogeneous of degree $Hn$:
+\begin{equation}\label{eq:reach-w-kernel}
+\rbox{\mathcal K_\Gamma(\lambda;0)=\varsigma_{\rm red}\int_{\Delta_{\boldsymbol\theta}}\mathrm{Jac}(\boldsymbol\theta;\lambda)\,d\boldsymbol\theta\ \in\ \Q[\lambda]_{Hn},\qquad \mathrm{Jac}=\det\frac{\partial\ell_\Gamma}{\partial\boldsymbol\theta},\quad \ell_\Gamma\ \text{linear in}\ \lambda,\ \text{polynomial in}\ \boldsymbol\theta}
+\end{equation}
+Period level: $\mathrm{Y0}_v$ is an identity of $I_q$ on $\sum_{e\ni v}\alpha_e=q$ \eqref{eq:reach-period}; the graph moves carry no exponent condition.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:reach-states}: $\lambda^{\rm acc}_v\in\operatorname{span}\{\lambda_x:\ x\in K_X(v)\cap W\}$; $v\notin\mathsf W(X)\Rightarrow\lambda^{\rm acc}_v=0$ at every $\mathrm{Y0}_v$; Proposition~\ref{prop:reach-identities}, $N-1=Hn$, $N'-1=0=H\cdot0$; $n'=0$: no $\ell'$, $\ell_\Gamma$ linear in $\lambda$; $\int_{\Delta_{\boldsymbol\theta}}\boldsymbol\theta^k\,d\boldsymbol\theta\in\Q$. \qedhere
+\end{proof}
+\origin{Kirchhoff factor $\Uhol$ cancels the Jacobian of $\Jl$ \eqref{eq:reach-volume}; $\mathcal K_\Gamma(\lambda;0)\notin\Q[\lambda]\Rightarrow\Gamma\notin\mathcal R(\operatorname{supp}\lambda)$.}
+\replay{\eqref{eq:reach-w-kernel} $=$ evaluator, exact, $\mathrm{Y0}$ in every plan: $12/12$ with $\mathcal K\ne0$, $20/20$ with $\mathcal K=0$; $\mathrm{Y0}$ at sourced vertices, source dropped: $13/14$ wrong ($\zeta_3$, $\zeta_5$ terms): \Repo{subject/foundations/reach/Y0REACH.md}.}
+
+Census of sourced reach, \status{C}: brute force $=$ \eqref{eq:reach-w-main} on $4{,}240{,}776$ atlas pairs $(\Gamma,W)$; minimal excluded pairs known for $|V|\le7$, open for $|V|\ge8$ (Section~\ref{sec:open}), \Uref{calc:reach-w}.
+\replay{\Repo{subject/foundations/reach/Y0REACH.md}.}

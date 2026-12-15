@@ -1,0 +1,88 @@
+\section{Eight, nine and ten dimensions}\label{sec:higher}
+\storyline{Which supercharges carry the holomorphic theories on $\C^{4|1}$ and $\C^5$, which D8 counterterm the twisted 9d theory needs, and where does nilpotency stop?}{\eqref{eq:high-eightall}, \eqref{eq:nine-sign}, \eqref{eq:nine-omega9}, \eqref{eq:nine-consistency}, \eqref{eq:high-tencurv}}
+
+\subsection{Eight dimensions: the odd cotangent theory on \texorpdfstring{$\C^{4|1}$}{C(4|1)}}\label{sec:eight}
+
+\begin{definition}[Odd cotangent theory on $\C^{4|1}$]\label{def:high-eight}
+$(H,T)=(4,0)$; $\g$ finite-dimensional complex Lie algebra, nondegenerate invariant form; $\g\otimes\C[\theta]$, one odd coordinate; $y=x-x'$:
+\begin{equation}\label{eq:high-eightdef}
+\begin{gathered}
+\mathcal C=\mathbf c+\theta\mathbf f,\quad \mathbf c\ \text{odd},\ \mathbf f\ \text{even},\qquad \mathcal I=\frac16\int_{\C^{4|1}}\Omega^{\rm hol}\,\mathsf f_{abc}\,\mathcal C^a\mathcal C^b\mathcal C^c,\qquad Q_0=\tfrac12R_0\ \ \text{(Definition~\ref{def:six-rooted})},\\
+K_t=k_{\rm h}t^{-4}e^{-|y|^2/4t}d^4\bar y,\qquad P_t=k_{\rm h}t^{-5}e^{-|y|^2/4t}\iota_{\bar y}d^4\bar y,\qquad \Omega^{\rm hol}_v\wedge d^4\bar x_v=c_{\rm hol}\,d^8x_v,\quad c_{\rm hol}=16,\\
+\mathrm a_0=k_{\rm h}c_{\rm hol}(4\pi)^4,\qquad P_t(\theta-\theta')\ \text{even},\qquad K_t(\theta-\theta')\ \text{odd},\qquad \int d\theta'\,(\theta'-\theta)F(\theta')=F(\theta),\\
+\text{form degree}:\ k_n=3n+1\ \text{vertices},\quad N=4n+1\ \text{edges};\qquad
+\mathcal K^{(4)}_\Gamma(\lambda;\phi)=\int_{\RP}\phi(y)\bigwedge_{s=1}^nd^4y_{c_s}.
+\end{gathered}
+\end{equation}
+$\mathfrak R^{4|1}_n$: rooted graphs with nonzero odd diagonal and \eqref{eq:admissible}; $\widehat Q^{4|1}_\Gamma$: ordered Wick operator $\otimes\,(-1)^{n(n+1)/2}\mathcal K^{(4)}_\Gamma$; $\widehat Q^{4|1}_0=Q_0$.
+\end{definition}
+
+\begin{theorem}[$\mathbf Q^2=0$ on $\C^{4|1}$ at every order]\label{thm:high-eightall}
+$\g$ finite-dimensional complex Lie algebra with nondegenerate invariant form; $\mathcal O$ polynomial in the holomorphic jets of $\mathbf c,\mathbf f$:
+\begin{equation}\label{eq:high-eightall}
+\rbox{Q_n=\sum_{\Gamma\in\mathfrak R^{4|1}_n}\frac{(-1)^{n(n-1)/2}}{|\Aut(\Gamma,v_*)|}\,\widehat Q^{4|1}_\Gamma,\qquad \sum_{a+b=n}Q_aQ_b\,\mathcal O=0\qquad(n\ge0)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Marked form} Definition~\ref{def:six-tree}, $\mu\le4$, $\iota_{y_e}d^4\bar y_e$ $(e\ne j)$, $d^4\bar y_j$; minors of $B\otimes1_4$, $C_{\mathcal T}\otimes1_4$: constant $\epsilon_{\mathcal T}^{16}(\det B_{\mathcal T})^4=1$:
+\begin{gather*}
+\textstyle\sum_{e\ne j}\big(\mu_e-1+4-\mu_e+3(N-1-e)+\mathbf 1_{e<j}\big)=3\binom N2+4j\equiv0\pmod2,\\
+\mathscr M_j=\det\big[(C_{\mathcal T})_{se}y_{e,\mu}\big]_{(s,\mu),e\ne j},\qquad (C_{\mathcal T})_{se}y_{e,\mu}=-\sum_{s'}M_{ss'}\mathcal J_{(s',\mu),e},\\
+\mathscr M_j=\det(-M\otimes1_4)\det\mathcal J^{(\hat\jmath)}=U^4\det\mathcal J^{(\hat\jmath)} .
+\end{gather*}
+\step{2}{Form signs} Edge derivatives odd, non-heat forms of degree $3$, gathered before the derivatives; heat derivative in slot $j$:
+\begin{gather*}
+(-1)^{\sum_{e\ne j}e}=(-1)^{\binom N2-j}=(-1)^j,\qquad (-1)^jU^{-4}\mathscr M_j=(-1)^j\det\mathcal J^{(\hat\jmath)}=t_jD(t),\\
+\textstyle\bigwedge_{s=1}^nd^4y_{c_s}=D(t)\,\iota_{\sum_et_e\partial_{t_e}}\bigwedge_edt_e,\qquad \text{coordinate/cotree reordering}:\ (-1)^{\binom42\binom n2}=1 .
+\end{gather*}
+\step{3}{Gaussian} \Uref{lem:six-gauss} with $d^8x_v$, $\bar y^{\rm cl}=4t\circ y$; vertex volumes even:
+\begin{gather*}
+\int\prod_vd^8x_v\,e^{-\bar x^{\mathsf T}\Lambda x/4+\lambda^{\mathsf T}x}f(\bar x)=(4\pi)^{4k}(\det\Lambda)^{-4}f(4\Lambda^{-1}\lambda),\\
+k_{\rm h}^{4n+1}4^{4n}(4\pi)^{4(3n+1)}c_{\rm hol}^{3n+1}=\mathrm a_0\Big(\frac{\mathrm a_0^4}{16\pi^4}\Big)^n\qquad(c_{\rm hol}=16) .
+\end{gather*}
+\step{4}{Slots and symmetry} Cubic vertex even; label permutations, propagator exchanges even; edge reversal: an even and an odd derivative exchanged:
+\begin{gather*}
+\deg v\in\{2,3\}:\ \tfrac16\cdot6=1;\qquad \frac{k_n!}{|\Aut(\Gamma,v_*)|}\ \text{labellings};\\
+\deg v=1:\ \tfrac16\cdot3=\tfrac12,\qquad \partial_{\phi^A}\big(\tfrac16V_{BCD}\phi^B\phi^C\phi^D\big)=\tfrac12V_{ABC}\phi^B\phi^C .
+\end{gather*}
+\step{5}{Normalization} One-loop native kernel $-\mathcal K^{(4)}_\Gamma$, positive pentagon; $(-1)^{n(n+1)/2}=(-1)^n(-1)^{n(n-1)/2}$:
+\begin{gather*}
+Q^{\rm heat}_n=\mathrm a_0\Big(\frac{\mathrm a_0^4}{16\pi^4}\Big)^n(-1)^{n(n+1)/2}\sum_{\Gamma\in\mathfrak R^{4|1}_n}\frac{\widehat Q^{4|1}_\Gamma}{|\Aut(\Gamma,v_*)|}=\mathrm a_0\Big(-\frac{\mathrm a_0^4}{16\pi^4}\Big)^nQ_n,\\
+Q^{\rm heat}_aQ^{\rm heat}_b=\mathrm a_0^2\Big(-\frac{\mathrm a_0^4}{16\pi^4}\Big)^nQ_aQ_b\qquad(a+b=n).
+\end{gather*}
+\step{6}{Quadratic identity} \Uref{eq:six-wang}(ii), $d=4$; \Uref{lem:six-theta}, \Uref{lem:six-faces} with one odd and four holomorphic coordinates:
+\begin{gather*}
+\text{shuffle sign }(-1)^{5\,\mathrm{sh}}\cdot(-1)^{\mathrm{sh}}\ \text{(odd edge derivatives)}=1;\qquad |I_{\rm inner}|-1=4b;\\
+k\ \text{colliding vertices}:\ 3|I|=4k-5,\ k\equiv2\ (3);\qquad k=2:\ \text{Jacobi};\qquad k\ge5:\ \text{cycle},\ 0;\\
+\text{rooted faces}:\ \frac1{(3n+2)!}\binom{3n+2}{3b+1}=\frac1{(3a+1)!\,(3b+1)!}\ \Rightarrow\ \sum_{a+b=n}Q^{\rm heat}_aQ^{\rm heat}_b=0 .
+\end{gather*}
+Step 5: \eqref{eq:high-eightall}; jets: a word of holomorphic currents preserves Steps 1--3. \qedhere
+\end{proof}
+\origin{odd diagonal $\int d\theta'(\theta'-\theta)F=F$ on every bulk cycle; Kirchhoff factor $\Uhol=U^{-4}$ against $\det(-M\otimes1_4)$; heat-slot sign $(-1)^j$; \Uref{ax:six-wang} at $d=4$.}
+
+\replay{order three \Uref{calc:high-eight}, orders $1,\dots,4$ \Uref{calc:high-eightchecks}: \Repo{explore/taxonomy/8d-order-three/all-orders-sign/PROOF.md}.}
+\replay{fourth-order kernels \Uref{thm:high-eightfour}, \Uref{calc:high-eightfour}: \Repo{explore/taxonomy/8d-order-four/PROOF.md}.}
+
+\input{sections/s17n_nine}
+
+\subsection{Ten dimensions: holomorphic Chern--Simons theory on \texorpdfstring{$\C^5$}{C5}}\label{sec:ten}
+
+\begin{calculation}[Curvature of the bare theory at order three; \status{C}]\label{calc:high-ten}
+Bare hCS on $\C^5$, $(H,T)=(5,0)$, $n=3$: $k_3=13$, $N=16$, one insertion; $\boldsymbol\epsilon_i$: unit vectors; loop factor stripped:
+\begin{equation}\label{eq:high-tencurv}
+\begin{gathered}
+\Gamma\setminus v_*\ \text{connected},\ h=0,1,2\ \text{cycles}:\ 28+249+594=871\ \text{rooted classes \Uref{eq:high-tentable}},\\
+\text{cotree sign }(-1)^{5n+\binom n2\binom52}=(-1)^n;\qquad [\mathsf t_1,\mathsf t_2]=\mathsf t_3\ \text{and cyclic},\\
+\text{nine output ghosts: momenta }\boldsymbol\epsilon_1^{\times3},\boldsymbol\epsilon_2^{\times3},\boldsymbol\epsilon_3,\boldsymbol\epsilon_4,\boldsymbol\epsilon_5;\qquad \text{insertion momentum }(-3,-3,-1,-1,-1),\\
+\text{colours }\mathsf t_1,\mathsf t_2,\mathsf t_3,\mathsf t_1,\mathsf t_2,\mathsf t_3,\mathsf t_3,\mathsf t_3,\mathsf t_3;\qquad \text{ghost component paired with }\mathsf t_3:\ (Q^2)_{\hbar^3}\mathbf c=Q_3Q_0\mathbf c,\\
+\rbox{(Q^2)_{\hbar^3}=\frac{9251460773}{3017710080000}-\frac{60131}{23284800}\zeta(3)<-\frac{61138807}{7544275200000}<0}
+\end{gathered}
+\end{equation}
+$83$ rows from $7{,}099$ weighted integrals; two integrations agree graph by graph; cyclic-unit and one-loop controls: \Uref{calc:high-ten}.
+\end{calculation}
+\origin{Kirchhoff factor $\Uhol=U^{-5}$ and current factor $\Jl$ of the $871$ rooted classes.}
+\replay{\Repo{explore/taxonomy/10d-order-three/README.md}; \Repo{explore/taxonomy/10d-order-three/curvature.json}.}
+
+\begin{axiom}[Type I coupling on $\C^5$; imported \cite{CostelloLi}; \status{S}]\label{ax:high-typeI}
+Type I open--closed theory on $\C^5$: consistent coupling $\iff$ gauge group $SO(32)$ \cite{CostelloLi}; \eqref{eq:high-tencurv}: the bare open theory.
+\end{axiom}

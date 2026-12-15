@@ -1,0 +1,42 @@
+# label	name	formula	scope	origin	status
+prop:per-conv	convergence criterion	$\int|\omega|<\infty\iff\theta(S)>0$, $\varnothing\ne S\subsetneq I_G$	$q\in\tfrac12\Z_{>0}$, signed numerators	$\Uhol$, $\Tzero$	P
+lem:per-relative	relative presentation	\eqref{eq:per-relquot}: $H^{N-1}_{\rm dR}$ finite, explicit relations	each Hepp sector	$\Uhol$	P
+cor:per-sectorspan	sector spans	$\dim_\Q\mathcal P_\infty\le\sum_{\mathbf e}\dim H^{N-1}_{\rm dR}$	$G$ connected, $q\in\Z$	$\Uhol$	P
+calc:per-onedim	one-ratio sector	$H^1_{\rm dR}=\Q[1]\oplus\Q[\frac1{1+x}]$, periods $1,\log2$	$C_2$	$\Uhol$	P
+thm:per-expansion	period expansion	$[\lambda^\beta]\mathcal K_\Gamma\in\mathcal P_{q_\Gamma}(\Gamma)$	$T\le1$, all $n$, all words	$\Uhol$, $\Wm$, $\Jl$, $\Tzero$	P
+prop:shift	dimension shift	$\mathcal P_q(G)\subseteq\mathcal P_{q+1}(G)$	$q\in\tfrac12\Z_{>0}$	$\Uhol$	P
+thm:finite	finite span	$\dim_\Q\mathcal P_\infty(G)<\infty$, \eqref{eq:per-finite}	$q\in\Z$	$\Uhol$, motive	P
+prop:per-minor	minor monotonicity	$\mathcal P_q(G')\subseteq\mathcal P_{q+|I_G|-|I_{G'}|}(G)$	$G'\preceq G$, $2$-connected	$\Uhol$	P
+thm:per-effective	effective reduction	$\dim\le(N-1)!\operatorname{vol}\Pi_G$ per residue class	rational powers	$\Uhol$	P
+cor:per-first	first level	$\dim\le1$; first level by binary search over $\le N$ levels	series--parallel extensions of $C_2$	$\Uhol$	P
+calc:per-first	first-level example	$I_4(G;3,3,3,3,3,3,2)=\frac1{24}$, $\mathcal P_q=0$ $(q\le3)$	two parallel triples in series	$\Uhol$	P
+thm:sp	series--parallel periods	$I_q\in\Q_{>0}$ or $\Q_{>0}\pi^{\varpi(G)}$, \eqref{eq:sp}	$2$-connected series--parallel	$\Uhol$, $\Tzero$	P
+calc:per-theta	theta periods	$I_{3/2}(\Theta_{111};1,1,1)=2\pi$, $I_3(\Theta_{111};2,2,2)=\frac12$	$\Theta_{111}$	$\Uhol$, $\Tzero$	P
+calc:per-cycle	cycle moments	$I_q(C_N;\alpha)=\prod_e(\alpha_e-1)!/(q-1)!$	$C_N$	$\Uhol$	P
+cor:spkernel	series--parallel kernels	$\Q[\lambda]$ $(T=0)$, $\pi^{\varpi(\Gamma)}\Q[\lambda]$ $(T=1)$	series--parallel, all $n$	$\Uhol$, $\Tzero$, $\Jl$	P
+prop:spcost	series--parallel cost	$N-1$ Gamma ratios per period, $\le\binom{nq_\Gamma-1}{N-1}$ monomials	series--parallel	$\Uhol$	P
+prop:nspcost	non-series--parallel cost	$\#\{\alpha\}\le|\mathfrak B|\le b^{3n-3}$; Laplace, Bareiss counts	$T\le1$, $n\ge2$	$\Uhol$, $\Jl$, $\Wm$, $\Tzero$	P
+prop:per-star	star--triangle	$I_q(G_\star;\alpha)=I_q(G_\triangle;\alpha')$, \eqref{eq:per-star}	$a_1+a_2+a_3=q$	$\Uhol$	P
+calc:per-K4	rational $K_4$ period	$I_3(K_4;2,1,2;1,1,2)=\frac12$	$K_4$, $q=3$	$\Uhol$	P
+prop:per-wheelconv	wheel convergence	$a_i,\bar a_i<q$, $\sum\bar a_i>q$, $\mathsf L<q-1$	$W_n$	$\Uhol$	P
+prop:per-wheelupper	wheel residue sum	$I_q(W_n;\alpha)\in\mathcal V_n$, \eqref{eq:per-residuesum}	$W_n$, $q\in\Z$	$\Uhol$	P
+thm:per-wheelformula	integer-index wheel formula	\eqref{eq:per-wheelformula}	$W_n$, $q\in\Z_{\ge2}$	$\Uhol$	P
+calc:per-radial	radial masters	$I_2(W_n;\mathbf 1)=\binom{2n-2}{n-1}\zeta(2n-3)$	$W_n$	$\Uhol$	P
+calc:per-classical	level two	$\mathcal P_2(W_n)=\Q\zeta(2n-3)$; zigzag periods	$W_n$, $Z_n$, $q=2$	$\Uhol$	S
+calc:per-shiftctrl	shift controls	\eqref{eq:per-shiftctrl}: $\binom{2n-2}{n-1}\zeta(2n-3)$ at $q=3,4$	$3\le n\le7$; $Z_5$	$\Uhol$	C
+thm:per-xiclosed	closed form at $q=3$	\eqref{eq:per-xiclosed}	$W_n$, $q=3$	$\Uhol$	P
+lem:per-coeff	coefficients and $\Xi$ relations	$[x^iy^k]\vartheta^j$ finite double sum; three-term relation of $\Xi$	$q=3$	$\Uhol$	P
+calc:per-q3	controls at $q=3$	$\Xi(3,1)=-\frac16+\frac12\zeta(3)=I_3(K_4;2,1,1;1,2,2)$	$n\le11$	$\Uhol$	C
+thm:wheels	sharp wheel span	$\mathcal P_q(W_n)=\Q+\sum_{j=2}^{n-1}\Q\zeta(2j-1)$ $(q\ge3)$	$W_n$, $q\in\Z$	$\Uhol$	P
+thm:half	half-integer wheels	$\mathcal P_q(W_n)\subseteq\pi^{n/2}(\Q+\dots+\Q\pi^{n-2})$	$q\in\frac12+\Z$	$\Tzero$, $\Uhol$	P
+cor:lowloop	value fields, $n\le3$	$\Q[\lambda]$, $\pi\Q[\lambda]$, $(\Q+\Q\zeta(3))[\lambda]$	$n\le3$, $T\le1$	$\Uhol$, $\Tzero$, $\Jl$	P
+thm:three	three-constant span	$\mathcal P_q(G)\subseteq\Q+\Q\zeta(3)+\Q\zeta(5)$, \eqref{eq:three}	prism, $K_5-e$, $K_{3,3}$, $K_5$	$\Uhol$	D
+calc:per-rows	core rows	$\det=\frac5{36},-\frac{67}{38880},-\frac1{3240}$, \eqref{eq:per-rows}	prism, $K_{3,3}$, $K_5$	$\Uhol$	D
+prop:per-halfcores	half-integer cores	$\mathcal P_q(G)=\Q\pi^2+\Q\pi^4$ $(q\ge\frac72)$	prism, $K_{3,3}$, $q\in\frac12+\Z$	$\Tzero$	D
+cor:fourloop	four loops	$\mathcal K_\Gamma\in(\Q+\Q\zeta(3)+\Q\zeta(5))[\lambda]$	$n=4$, $T=0$	$\Uhol$, $\Jl$	D
+cor:per-threecore	three-constant cores	$[\lambda^\beta]\mathcal K_\Gamma\in\Q+\Q\zeta(3)+\Q\zeta(5)$	$\mathrm{nf}(\Gamma)\in\{C_2,..,K_5\}$, all $n$	$\Uhol$, $\Jl$	D
+prop:per-twosum	two-sum factorization	\eqref{eq:per-twosum}	$G=G_1\oplus_2G_2$	$\Uhol$	P
+thm:ring	periods through five loops	$R^{\rm F}_{H,0,n}\subseteq\mathcal Z_{\le w(H,n)}$	$T=0$, $n\le5$, $C\in\mathfrak C_{\rm F}$	$\Uhol$	P+C
+calc:ring	value ring	$R_{H,T,n}$ by $(H,T,n)$, status per row	local kernels	$\Uhol$, $\Tzero$, $\Wm$, $\Jl$	C
+calc:per-towerfull	tower through six loops	weight-$9$ part $\in\Q(1063\zeta(9)+72\zeta(3)^3)$	$29$ cores, $h\le6$	$\Uhol$	C
+calc:per-reltables	relation tables	all orbits $q\le9$: prism $223549$, $K_{3,3}$ $56407$ at $q=9$	prism, $K_{3,3}$	$\Uhol$	C

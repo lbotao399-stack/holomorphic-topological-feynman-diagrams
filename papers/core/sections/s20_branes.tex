@@ -1,0 +1,152 @@
+\section{Brane complexes}\label{sec:branes}
+\storyline{What is the cohomology of the relative giant-graviton complex at every rank $N$ and flavour number $k$, and how does it quantize?}{\eqref{eq:branes-one}, \eqref{eq:branes-onset}, \eqref{eq:branes-qmap}}
+
+\subsection{The polarized endpoint complex}\label{sec:branes-polar}
+
+\begin{definition}[Polarized endpoint complex]\label{def:branes-polarized}
+$R_N(k)$, $\Delta_{\rm BV}$, $\int$, $\mathrm D_r$: Axiom~\ref{ax:holo-bg}; letters: Definition~\ref{def:holo-letters}; $q$ slots, slot $i$ a dyad $v_i\bar v_i$:
+\begin{equation}\label{eq:branes-endpoints}
+\mathbb X_{ij}=\bar v_iv_j,\quad u_{ia}=\bar v_iu_a,\quad \chi_{ia}=\bar v_i\chi_a,\quad \bar u_{aj}=\bar u_av_j,\quad \bar\chi_{aj}=\bar\chi_av_j,\quad \mathfrak m_{ad}=\mathrm M^{ad}_\varnothing=\bar\chi_a\chi_d ;
+\end{equation}
+$\mathbb X,u,\bar u,\mathfrak m$ even, $\chi,\bar\chi$ odd, $g=-\deg u-\deg\bar u$, left derivatives. A word $i_1\cdots i_s$ keeps $\prod\mathbb X_{i_ri_{r+1}}$ and
+\begin{equation}\label{eq:branes-dictionary}
+\mathrm T_w\mapsto\mathbb X_{i_si_1},\quad \mathrm M^{ad}_w\mapsto\bar\chi_{ai_1}\chi_{i_sd},\quad \mathrm P^{ad}_w\mapsto\bar\chi_{ai_1}u_{i_sd},\quad \mathrm{MM}^{ad}_w\mapsto\bar u_{ai_1}\chi_{i_sd},\quad \mathrm R^{ad}_w\mapsto\bar u_{ai_1}u_{i_sd},
+\end{equation}
+\begin{equation}\label{eq:branes-Delta}
+\begin{gathered}
+\Delta=\Delta_{\mathbb X}+\Delta_{\mathfrak m},\qquad \Delta_{\mathbb X}=\sum_{i,j,a}\mathbb X_{ij}\big(\partial_{\bar\chi_{aj}}\partial_{u_{ia}}+\partial_{\chi_{ia}}\partial_{\bar u_{aj}}\big),\qquad
+\Delta_{\mathfrak m}=\sum_{a,d}\partial_{\mathfrak m_{ad}}\Big(\sum_i\chi_{id}\partial_{u_{ia}}-\sum_j\bar\chi_{aj}\partial_{\bar u_{dj}}\Big),\\
+\mathrm D_{ad}=\sum_iu_{ia}\partial_{\chi_{id}}+\sum_j\bar u_{dj}\partial_{\bar\chi_{aj}},
+\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:branes-char}
+\begin{gathered}
+\Big(\sum_j\bar\chi_{aj}\partial_{\bar\chi_{bj}}-\sum_iu_{ib}\partial_{u_{ia}}+\sum_d\mathfrak m_{ad}\partial_{\mathfrak m_{bd}}\Big)f=N\delta_{ab}f,\\
+\Big(\sum_i\chi_{ic}\partial_{\chi_{id}}-\sum_j\bar u_{dj}\partial_{\bar u_{cj}}+\sum_a\mathfrak m_{ac}\partial_{\mathfrak m_{ad}}\Big)f=N\delta_{cd}f.
+\end{gathered}
+\end{equation}
+$\mathcal Q_{N,k}(q)$: solutions of \eqref{eq:branes-char} modulo $\sum_{a,d}\mathrm D_{ad}(\cdot)$ of the weight-$(N+1)$ space; $k=1$: indices $a,d$ dropped.
+\end{definition}
+
+Faithful polarization $(R_N(k),\Delta_{\rm BV},\mathrm D_r)_{\rm multilinear}\cong(\mathcal Q_{N,k}(q),\Delta,\mathrm D_{ad})$: \Uref{lem:branes-polarization}.
+
+\begin{definition}[Schur data and rectangular ideals]\label{def:branes-ideals}
+$\mathbb S_\mu$ Schur functor, $\mu'$ transpose, $(s^r)$ the rectangle with $r$ rows of length $s$, $\mathrm{Sp}_\mu$ the Specht module of $S_{|\mu|}$.
+
+$(\mu^{\rm L},\mu^{\rm R})$: $GL_q\times GL_q$ types of the endpoints $(u,\chi)$ and $(\bar u,\bar\chi)$, $p=|\mu^{\rm L}|=|\mu^{\rm R}|$:
+\begin{equation}\label{eq:branes-ideals}
+I_{r\times s}=\Q[\mathbb X]\cdot GL_q\!\times\!GL_q\big(\text{$r$-row minor}\big)^s\subset\Q[\mathbb X] .
+\end{equation}
+\end{definition}
+
+\begin{axiom}[Linear complexes and the Lascoux resolution; imported \cite{AkinWeyman1997,RaicuWeyman2017}]\label{ax:branes-rw}
+$s\ge1$; $\gamma$ at most $s$ rows, $\rho$ at most $s$ columns, $\gamma_1,\rho'_1\le q-N-s$; $P(a,b;l)$: partitions of $l$ in an $a\times b$ box:
+\begin{equation}\label{eq:branes-AW}
+\begin{gathered}
+I_{r\times s}=\bigoplus_{\mu\supseteq(s^r)}\mathbb S_\mu\Q^q\otimes\mathbb S_\mu\Q^q\quad(I_{r\times s}=0\ \text{for }r>q),\\
+\mathcal W^{(N+s)\times s}_i=\bigoplus_{|\gamma|+|\rho|=i}\mathbb S_{(s+\gamma_1,\dots,s+\gamma_s,s^N,\rho)}\Q^q\otimes\mathbb S_{(s+\rho'_1,\dots,s+\rho'_s,s^N,\gamma')}\Q^q\otimes\Q[\mathbb X],\\
+H_{2h}\big(\mathcal W^{(N+s)\times s}_\bullet\big)=\bigoplus_{a=0}^hI_{(N+s+a)\times(s+a)}^{\oplus P(a,s-1;h-a)},\qquad H_{2h+1}=0 .
+\end{gathered}
+\end{equation}
+Differential linear in $\mathbb X$ \cite[Thm.~2.1]{RaicuWeyman2017}; terms a simple $\fgl(q|q)$-module \cite[Thm.~4.4]{AkinWeyman1997}.
+$N>0$: $\mathcal F_\bullet$ the minimal free resolution of $\Q[\mathbb X]/I_{(N+1)\times1}$ \cite[\S2.3, Thm.~3.1]{RaicuWeyman2017}:
+\begin{equation*}
+\begin{gathered}
+\text{strand }0=\Q[\mathbb X],\qquad \text{strand }s=\mathcal W^{(N+s)\times s}_\bullet\ \ (1\le s\le q-N),\\ \text{term }i\text{ of strand }s\text{ in degree }-s^2-i,\qquad \mathcal F_{\le k}:\ s\le k .
+\end{gathered}
+\end{equation*}
+Degree-zero equivariant chain endomorphisms of a strand are scalars \cite[Lemma~3.3]{RaicuWeyman2017}.
+$N=0$: Koszul resolution $\textstyle\bigwedge^\bullet(\Q^q\otimes\Q^q)\otimes\Q[\mathbb X]=\bigoplus_\mu\mathbb S_\mu\otimes\mathbb S_{\mu'}\otimes\Q[\mathbb X]$.
+\end{axiom}
+
+\subsection{One auxiliary flavour}\label{sec:branes-one}
+
+\begin{theorem}[One-flavour relative cohomology; \status{P+C}]\label{thm:branes-one}
+For every $N\ge0$, as graded $\Q[\mathbb X]$-modules with both $GL_q$ actions:
+\begin{equation}\label{eq:branes-one}
+\rbox{H^0_\Delta=\Q[\mathbb X]/I_{(N+1)\times1},\qquad H^{-2j-1}_\Delta=I_{(N+j+1)\times(j+1)}\ \ (j\ge1),\qquad H^g_\Delta=0\ \ \text{otherwise}}
+\end{equation}
+Multiplicity one exactly at $\mu^{\rm L}=\mu^{\rm R}=\mu$ with $\mu_{N+1}=0$ ($g=0$), $\mu_{N+j+1}\ge j+1$ ($g=-2j-1$).
+$\int$ identifies $H^0_\Delta$ with the rank-$N$ invariant ring and annihilates $H^{<0}_\Delta$.
+\end{theorem}
+\begin{proof}
+\step{1}{Filtration} $\mathbb X$-degree; letter degree $d$: $0\le\deg\mathbb X\le d$, $\deg\mathfrak m\le N+d$. $E_1$: $\Delta_{\mathfrak m}$ endpoint hooks \Uref{lem:branes-hook}; $E_2$: induced linear complex $\mathcal W^{(N+1)\times1}_\bullet$ \Uref{lem:branes-linear}, \eqref{eq:branes-AW}:
+\begin{equation*}
+P(a,0;h-a)=\delta_{ah}:\qquad E_2=\mathfrak m^N\Q[\mathbb X]\ (g=0)\ \oplus\ \bigoplus_{j\ge0}I_{(N+j+1)\times(j+1)}\ (g=-2j-1).
+\end{equation*}
+\step{2}{Later pages} Differentials raise $g$ by one, negative groups have odd $g$: only the delayed augmentation $I_{(N+1)\times1}\hookrightarrow\Q[\mathbb X]$, a nonzero scalar on page $N+1$ \Uref{lem:branes-augment}.
+
+Fixed letter and ghost degree: $g=N-p$ fixes one filtration degree, no extension.
+\step{3}{Integration} $\int\mathfrak m^N=N!$; $\Q[\mathbb X]/I_{(N+1)\times1}$: rank-$\le N$ matrices. Negative generators carry antifields: $\int=0$. \qedhere
+\end{proof}
+\origin{Akin--Weyman complex $\mathcal W^{(N+1)\times1}_\bullet$ of the $\Delta_{\mathfrak m}$ endpoint hooks; delayed augmentation of $\Delta_{\mathbb X}$.}
+\replay{$216$ hook pairs, $129$ highest-weight complexes: \Repo{explore/twisted-holography-N4/finiteN_k2/determinant-sector/all_partitions_check.py}.}
+
+One-flavour first kernel \status{P+C}, one-matrix sectors: \Uref{cor:branes-one-onset}, \Uref{calc:branes-onematrix}.
+
+\subsection{Every flavour number}\label{sec:branes-general}
+
+Endpoint Laplacian, cohomology, width, odd action: \Uref{lem:branes-laplacian}, \Uref{prop:branes-endpoints}, \Uref{prop:branes-width}, \Uref{lem:branes-odd}.
+
+Arbitrary-flavour comparison: a minimal free $\Q[\mathbb X]$-model of $(\mathcal Q_{N,k}(q),\Delta)$ is chain-isomorphic to $\mathcal F_{\le k}$, intertwining $\int$ with the augmentation \status{P+C}: \Uref{thm:branes-general};
+\replay{\Repo{explore/twisted-holography-N4/finiteN_k2/determinant-sector/general-flavour-endpoint/verify.py}.}
+
+\begin{corollary}[First kernel and physical range; \status{P+C}]\label{cor:branes-onset}
+For every $N\ge0$, $k\ge1$, the first auxiliary Berezin kernel, present iff $q\ge N+k+1$:
+\begin{equation}\label{eq:branes-onset}
+\rbox{\begin{gathered}p=(k+1)(N+k+1),\qquad g=1-(k+1)^2,\qquad \mu^{\rm L}=\mu^{\rm R}=\big((k+1)^{N+k+1}\big),\\ \dim_{\rm ml}=\Big(p!\prod_{j=0}^{N+k}\frac{j!}{(k+1+j)!}\Big)^2\end{gathered}}
+\end{equation}
+Multilinear $\mathrm{Sp}_\mu\otimes\mathrm{Sp}_\mu$, one-matrix multiplicity $1$; in every letter degree:
+\begin{equation*}
+\begin{gathered}
+H^0=\Q[\mathbb X]/I_{(N+1)\times1},\qquad H^g=0\ \ \big(1-(k+1)^2<g<0\big);\qquad q\le N+k:\ \int\ \text{an isomorphism};\\
+q=N+k+1:\ \ H^{1-(k+1)^2}=(\det\mathbb X)^{k+1}\Q[\mathbb X],\qquad H^{g}=0\ \ \big(g<0,\ g\ne1-(k+1)^2\big).
+\end{gathered}
+\end{equation*}
+$\int:(R_N(k),Q_0+\Delta_{\rm BV})\to(C_N,Q_0)$: quasi-isomorphic in every charge sector below $(k+1)(N+k+1)$ letters.
+\end{corollary}
+\begin{proof}
+$H(\Delta)\cong H(\mathcal F_{\le k})$ \Uref{thm:branes-general}; $\mathcal F$ exact in $g<0$; first generator of $\mathcal F/\mathcal F_{\le k}$ in degree $(k+1)(N+k+1)$, $g=-(k+1)^2$: \Uref{cor:branes-onset}. \qedhere
+\end{proof}
+\origin{First omitted strand $k+1$ of the Lascoux resolution $\mathcal F_\bullet$.}
+Rank-two thresholds, stabilization, negative groups: \Uref{calc:branes-ranktwo}, \Uref{prop:branes-stab}, \Uref{prop:branes-negative}.
+
+\subsection{The quantum brane map}\label{sec:branes-quantum}
+
+\begin{lemma}[Constant-ghost decomposition]\label{lem:branes-ghost}
+$\mathbf Q$: Axiom~\ref{ax:holo-fan}, absolute rooted fans, $\mathbf Q^2=0$; $c_\circ=c_\circ^At_A$ the constant coefficient of $C$ (with $\ii g$); $\ad_A=[t_A,-]$.
+
+$\mathbf Q_{\rm ph}$: the part of $\mathbf Q$ neither containing nor differentiating $c_\circ$:
+\begin{equation}\label{eq:branes-contact}
+\mathbf Q=(c_\circ^2)^A\partial_{c_\circ^A}+c_\circ^A\ad_A+\mathbf Q_{\rm ph}+\mathfrak G^A\partial_{c_\circ^A},\qquad \mathbf Q_{\rm ph}^2=-\mathfrak G^A\ad_A,\qquad [\mathbf Q_{\rm ph},\mathfrak G^A]=0,
+\end{equation}
+$\mathfrak G^A$ even, of order $\ge\hbar$, pairwise commuting.
+\end{lemma}
+\begin{proof}
+Spoke on $c_\circ$ exhausts $\int d^3\theta$; $\mathbf Q^2=0$ on $v$, $c_\circ^Av$, $\partial_{c_\circ}v=0$: \Uref{lem:branes-ghost}. \qedhere
+\end{proof}
+
+\begin{theorem}[Quantum brane map; \status{P+C}]\label{thm:branes-qmap}
+All $N\ge0$, $k\ge1$; colour contracted, flavours summed; on the relative complex:
+\begin{equation}\label{eq:branes-qmap}
+\rbox{\begin{gathered}\mathcal J_A=\sum_r\big(\bar u_rt_A\chi_r-\bar\chi_rt_Au_r\big),\qquad D_\hbar=\mathbf Q_{\rm ph}+\Delta_{\rm BV}+\mathcal J_A\mathfrak G^A,\\ D_\hbar^2=0\ \text{on joint invariants},\qquad \int D_\hbar=\mathbf Q_{\rm ph}\int\end{gathered}}
+\end{equation}
+$\int$ is a quasi-isomorphism on every quantum charge below $(k+1)(N+k+1)$ letters. Quantum charge: the six sums $q_i+n_\pm$ of the charge $(q_1,q_2,q_3;n_+,n_-)$ of Definition~\ref{def:holo-letters}.
+\end{theorem}
+\begin{proof}
+\step{1}{Square} $\mathcal J_A$ odd, $\mathfrak G^A$ even commuting: $(\mathcal J_A\mathfrak G^A)^2=0$. Two traces in $\Delta_{\rm BV}\mathcal J_A$ cancel; cross terms: $-t_A$ on columns, $+t_A$ on rows; $\ad^{\rm aux}_A$: adjoint action of $t_A$ on $u,\bar u,\chi,\bar\chi$:
+\begin{equation*}
+D_\hbar^2=\mathbf Q_{\rm ph}^2+\{\Delta_{\rm BV},\mathcal J_A\}\mathfrak G^A=-\mathfrak G^A\ad_A-\mathfrak G^A\ad^{\rm aux}_A=-\mathfrak G^A\big(\ad_A+\ad^{\rm aux}_A\big)=0 .
+\end{equation*}
+\step{2}{Descent} The two parts of $\mathcal J_A$ give opposite $\bar u_at_Au_d$ under $\mathrm D_r$. $u=\bar u=0$ kills $\mathcal J_A$; $\int\Delta_{\rm BV}=0$ by parts.
+\step{3}{Comparison} $\hbar^a$: $q_i\mapsto q_i-a$, $n_\pm\mapsto n_\pm+a$, also in the contact. Filter by $\sum_iq_i$:
+\begin{equation*}
+\mathrm{gr}\,D_\hbar=Q_0+\Delta_{\rm BV},\qquad \text{cone acyclic by Corollary~\ref{cor:branes-onset}};\qquad \text{finite, over }\Q,\ \Q[\hbar],\ \Q[[\hbar]] .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Contact $\mathcal J_A\mathfrak G^A$ from the fan spoke on the constant ghost $c_\circ$ (fan kernels: current factor $\Jl$, Kirchhoff factor $\Uhol$).}
+\replay{contact and signs on the original generators: \Repo{explore/twisted-holography-N4/finiteN_k2/quantum-brane/README.md}.}
+
+Rank two through level $24$: $\int$ an isomorphism on $606$ of $1{,}995$ quantum charges at $k=1$, on all at $k\ge2$ \status{P+C}: \Uref{prop:branes-charge}.
+
+Explicit level-$36$ lift at $(N,k)=(2,18)$, ten columns: \Uref{thm:branes-seed}, \Uref{calc:branes-columns}; \replay{\Repo{explore/twisted-holography-N4/finiteN_k2/stable-lift/level36-explicit/coherent-lift.md}.}

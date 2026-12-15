@@ -1,0 +1,26 @@
+\section{One and two dimensions}\label{sec:low}
+\storyline{What do the kernels compute at $(H,T)=(0,1)$, $(1,0)$ and $(0,2)$?}{\eqref{eq:low-weight}, \eqref{eq:bdrypsm}; rows at $d\le2$: \Uref{calc:low-rows}}
+
+\begin{corollary}[One-loop exactness of 2d holomorphic BF theories]\label{cor:low-weight}
+$(H,T)=(1,0)$; holomorphic BF fields $(B,A)$ with $\beta\gamma$ and $bc$ matter; $\mathrm{wt}(B,\beta,b)=1$, $\mathrm{wt}(A,\gamma,c)=0$:
+\begin{equation}\label{eq:low-weight}
+\rbox{\mathcal I=\langle B,[A,A]\rangle+\beta A\gamma+bAc:\qquad O_n=0,\quad Q_n\mathcal I=0\qquad(n\ge2)}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:weight}; propagator pairs and monomials of $\mathcal I$:
+\begin{equation*}
+\begin{gathered}\langle B,A\rangle,\ \langle\beta,\gamma\rangle,\ \langle b,c\rangle:\ 1+0=1;\qquad \mathrm{wt}\,\langle B,[A,A]\rangle=\mathrm{wt}(\beta A\gamma)=\mathrm{wt}(bAc)=1;\\ \mathrm{wt}\ge0\ \Rightarrow\ O_{n\ge2}=0,\ \ Q_{n\ge2}\mathcal I=0 .\end{gathered}\qedhere
+\end{equation*}
+\end{proof}
+\origin{loop counting of the propagator pairs: $\mathrm{wt}\,O_n\le1-n$ (Lemma~\ref{lem:weight}); no kernel value enters.}
+
+\begin{calculation}[Half-plane Poisson sigma model, wedge]\label{calc:bdrypsm}
+$(H,T)=(0,2)$, upper half-plane $y\ge0$, Definition~\ref{def:bdry}; wedge graph $v\to L$, $v\to R$, boundary points $L=0$, $R=1$; $\eta=+1$, $\chi_v=+1$:
+\begin{equation}\label{eq:bdrypsm}
+\rbox{I_{\rm wedge}=-\tfrac12\ \ (\text{orientation of Theorem~\ref{thm:bdry}}),\qquad |I_{\rm wedge}|=\frac{4}{4\pi^2}\cdot\frac{\pi^2}2=\frac12}
+\end{equation}
+Parity, sign function, Schwinger density: \Uref{calc:bdrypsm}.
+\end{calculation}
+\origin{Pfaffian factor $\Ttop$ in the boundary direction with the image sign $\eta$ (Theorem~\ref{thm:bdry}).}
+\replay{\Repo{subject/physics/boundary/bdry_rows.py} (rows P1--P7).}
