@@ -1,0 +1,33 @@
+[A] exact identity formula == route 1 == route 2 (all dt, dX_f coefficients, U_a, exponents)
+   (H,T)=(1,0): route1 8/8, route2 8/8, (U,Phi) keys 8, form terms 407, zero draws 4, non-cancelling erf/endpoint keys 0, 0.2s
+   (H,T)=(2,0): route1 8/8, route2 8/8, (U,Phi) keys 8, form terms 159, zero draws 34, non-cancelling erf/endpoint keys 0, 0.3s
+   (H,T)=(3,0): route1 8/8, route2 8/8, (U,Phi) keys 8, form terms 455, zero draws 105, non-cancelling erf/endpoint keys 0, 0.7s
+   (H,T)=(4,0): route1 8/8, route2 8/8, (U,Phi) keys 8, form terms 10568, zero draws 98, non-cancelling erf/endpoint keys 0, 1.9s
+   (H,T)=(5,0): route1 8/8, route2 8/8, (U,Phi) keys 8, form terms 1779, zero draws 100, non-cancelling erf/endpoint keys 0, 1.1s
+   (H,T)=(6,0): route1 8/8, route2 8/8, (U,Phi) keys 8, form terms 5520, zero draws 169, non-cancelling erf/endpoint keys 0, 2.4s
+   (H,T)=(0,1): route1 8/8, route2 8/8, (U,Phi) keys 23, form terms 112, zero draws 12, non-cancelling erf/endpoint keys 0, 22.2s
+   (H,T)=(1,1): route1 8/8, route2 8/8, (U,Phi) keys 20, form terms 133, zero draws 35, non-cancelling erf/endpoint keys 0, 34.4s
+   (H,T)=(2,1): route1 8/8, route2 8/8, (U,Phi) keys 18, form terms 286, zero draws 93, non-cancelling erf/endpoint keys 0, 27.5s
+   (H,T)=(3,1): route1 8/8, route2 8/8, (U,Phi) keys 21, form terms 932, zero draws 220, non-cancelling erf/endpoint keys 0, 64.1s
+   (H,T)=(4,1): route1 8/8, route2 8/8, (U,Phi) keys 14, form terms 333, zero draws 273, non-cancelling erf/endpoint keys 0, 71.3s
+   (H,T)=(5,1): route1 8/8, route2 8/8, (U,Phi) keys 12, form terms 428, zero draws 235, non-cancelling erf/endpoint keys 0, 56.9s
+   (H,T)=(0,2): route1 8/8, route2 8/8, (U,Phi) keys 92, form terms 625, zero draws 57, non-cancelling erf/endpoint keys 0, 37.0s
+   (H,T)=(1,2): route1 8/8, route2 8/8, (U,Phi) keys 15, form terms 187, zero draws 160, non-cancelling erf/endpoint keys 0, 61.2s
+   (H,T)=(2,2): route1 8/8, route2 8/8, (U,Phi) keys 47, form terms 303, zero draws 260, non-cancelling erf/endpoint keys 0, 91.1s
+   (H,T)=(3,2): route1 8/8, route2 8/8, (U,Phi) keys 14, form terms 279, zero draws 607, non-cancelling erf/endpoint keys 0, 167.0s
+   (H,T)=(4,2): route1 8/8, route2 8/8, (U,Phi) keys 12, form terms 798, zero draws 310, non-cancelling erf/endpoint keys 0, 96.8s
+   total: route1 136/136, route2 136/136; features (graphs): {'corner': 6, 'odd': 31, 'nonuni': 4, 'u0root': 88, 'hfree': 4, 'words': 111, 'kappa': 84, 'mu': 105, 'defect_hol': 103, 'Xf_nonzero': 135}
+[N] negative controls (fail = differs from route 1 / non-cancelling keys), eligible cases:
+   bc_swap        fails 88/88
+   chi_wrong      fails 62/62
+   plain          fails 77/77
+   no_half        fails 88/88
+   k_all          fails 78/78
+   unimodular     fails 4/4
+   no_cross_sign  fails 49/49
+   word_nofix     fails 86/86
+   word_neg       fails 71/71
+[W] word insertion, Gauss-Hermite quadrature over C (literal integrand, 90x90 nodes, double) vs formula: max rel diff 1.2e-15, 2.2e-15, 1.5e-14, 1.4e-11  0.0s
+[P] proof ingredients of (iii): P1 94/94, P2 94/94, P3 94/94, P4a 74/74, P4b 81/81, P4c 94/94  0.6s
+check_unified PASS; 736.9s
+GUARD: exit 0, peak rss 64 MB, wall 737.3 s

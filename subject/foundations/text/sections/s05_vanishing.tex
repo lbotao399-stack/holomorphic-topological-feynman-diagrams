@@ -83,7 +83,7 @@ j=\chi_{e_0}+C^{\mathsf T}\ell,\qquad Ct\chi_{e_0}+M\ell=0\ \Rightarrow\ \ell=-t
 \begin{corollary}[Vanishing with fixed vertices]\label{cor:fixedvanish}
 Data of Theorem~\ref{thm:fixed}; $R$: real directions $a$ with $X^a_f=0$, $\kappa^a=0$; all holomorphic data and all $t\in\R^I_{>0}$ arbitrary:
 \begin{equation}\label{eq:fixedvanish}
-\rbox{\exists\,a\in R:\ m_a\ \text{odd},\quad\text{or}\quad \exists\,a\ne a'\in R:\ V^a_f=V^{a'}_f\quad\Longrightarrow\quad \text{\eqref{eq:fixed}}=0}
+\rbox{\exists\,a\in R:\ m_a\ \text{odd},\quad\text{or}\quad \exists\,a\ne a'\in R:\ V^a_f=V^{a'}_f,\ m_a\ge1\quad\Longrightarrow\quad \text{\eqref{eq:fixed}}=0}
 \end{equation}
 \end{corollary}
 \begin{proof}
@@ -93,8 +93,95 @@ $a\in R$: $\sigma_a=\mathrm i\kappa^a=0$, $X^a_f=0$, $dX^a_f=0$; \eqref{eq:fixed
 \end{equation*}
 $V^a_f=V^{a'}_f$: $B^a_b=B^{a'}_b$, $C^{a'}=gC^a$, $\mathcal A^{a'}=g\mathcal A^ag^{\mathsf T}$; Lemma~\ref{lem:traces} with $X=M_a^{-1}dM_a$, $Y=X\wedge X$:
 \begin{equation*}
-G_a\wedge G_{a'}=\det g\,\Pf(\mathcal A^a)^2=\det g\,\det\big(-\tfrac12M_aY\big)=\det g\,\big(-\tfrac12\big)^{m_a}U_a\det Y=0 .\qedhere
+G_a\wedge G_{a'}=\det g\,\Pf(\mathcal A^a)^2=\det g\,\det\big(-\tfrac12M_aY\big)=\det g\,\big(-\tfrac12\big)^{m_a}U_a\det Y\overset{m_a\ge1}=0 .\qedhere
 \end{equation*}
 \end{proof}
 \origin{line along a holomorphic direction at $(H,T)=(1,2)$: $V^1_f=V^2_f=V_{\rm def}$, every diagram vanishes at $\kappa=0$.}
 \origin{check: direct fiber integration, two real directions $300/300$, $m_a$ odd $701/701$; nonzero controls with $\kappa^a\ne\kappa^{a'}$: \Repo{subject/foundations/checks/fixed_vanishing.py}.}
+
+\begin{definition}[Classes]\label{def:classes}
+Data of Definition~\ref{def:mixed}, $X_f=0$, $dX_f=0$; $F\subset V$; $\nu\in\C^{V\setminus F}$ extended by $\nu_{r_F}=-\sum\nu$; $S\subset I$ with components $S_j$ in $\Gamma_F$:
+\begin{equation}\label{eq:classes}
+\begin{gathered}
+\mathcal C_F=\{a\notin\partial:\ V^a_f=F\},\quad D_F=|\mathcal C_F|=H_F+T_F,\quad \Gamma_F=\Gamma/(F\to r_F),\quad B_F=B[:,V\setminus F],\\
+n_F=N-|V\setminus F|,\qquad \ell_F(S)=|S|-\operatorname{rk}B_F[S,:],\\
+\operatorname{Int}_F(S)=\Big\{\nu:\ \operatorname{supp}\nu\subset\textstyle\bigcup_jV(S_j),\ \sum_{v\in V(S_j)}\nu_v=0\ \forall j\Big\},\\
+k_F(S)=\dim\big(\operatorname{span}\{\lambda^a\}_{a\in\mathcal C_F,\,w_a=1}\cap\operatorname{Int}_F(S)\big)+\big|\{a\in\mathcal C_F:\ w_a=\tfrac12,\ \kappa^a\in\operatorname{Int}_F(S)\}\big|,\\
+\Delta(k,m)=\tbinom k2-\tbinom{(k-m)_+}2 .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Unified vanishing]\label{thm:unifvanish}
+Data of Definition~\ref{def:classes}; all $\lambda,\mu,\kappa$, words $m$, $t\in\R^I_{>0}$; some $a$, $e=(e(0),e(1))$, $F$:
+\begin{align*}
+&\text{(Z0)}\ \ e\subset V^a_f\ \ \vee\ \ \big(a\in\partial,\ |e\cap V^a_f|=1,\ \eta^a_e=(-1)^{[e(0)\in V^a_b]}\big)\ \ \vee\ \ \big(a\in\partial,\ v\in V^a_b,\ \chi^a_v=1,\ \kappa^a_v=0\big);\\
+&\text{(Z1)}\ \ w_a=\tfrac12\ (a\in\partial\ \text{allowed}),\ \ \kappa^a=0,\ \ m_a\in2\mathbb Z+1;\\
+&\text{(Z2)}\ \ a\ne a'\in\mathcal C_F,\ \ w_a=w_{a'}=\tfrac12,\ \ \kappa^a=\kappa^{a'}=0,\ \ n_F\ge1;\\
+&\text{(Z3)}\ \ \varnothing\ne S\subset I:\ \ \textstyle\sum_a\ell^\sigma_a(S)+\sum_F\Delta\big(k_F(S),\,n_F-\ell_F(S)\big)\ge|S|\ \ \forall\sigma\in\Sigma;\\
+&\text{(Z4)}\ \ n_F\ge1,\ \ \operatorname{rk}\{\lambda^a\}_{a\in\mathcal C_F,\,w_a=1}<H_F;\\
+&\text{(Z5)}\ \ T_F=1,\ \ \kappa^{a_0}=0\ (a_0\in\mathcal C_F,\ w_{a_0}=\tfrac12),\ \ n_F\in2\mathbb Z,\ \ \lambda^a=B_F^{\mathsf T}j,\ \ \operatorname{supp}j\subset Q\ \ (\text{Theorem~\ref{thm:A8ser} on }\Gamma_F):
+\end{align*}
+\begin{equation}\label{eq:unifvanish}
+\rbox{\text{(Z0)}\vee\dots\vee\text{(Z5)}\ \Longrightarrow\ \Omega^{\rm mix}\equiv0\ \text{on }\R^I_{>0};\qquad
+\text{(MA)},\ \big(\text{(Z0)}\vee\dots\vee\text{(Z5)}\big)\big|_{\kappa=\mu=0}\ \Longrightarrow\ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_{\rm mix}=0}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Direction factors} $\Theta^\sigma_a=(U^\sigma_a)^{-w_a}e^{\Phi^\sigma_a}G^\sigma_a$; $a\notin\partial$: $\sigma^a\equiv1$, $\Theta_a$ independent of $\sigma$; word factors are functions:
+\begin{equation*}
+\Omega^{\rm mix}=2^{-k}\sum_{\sigma\in\Sigma}w_\eta(\sigma)\,\varsigma^\sigma_{\rm fix}\prod(\bar J^a_e)^{m_{e,a}}\bigwedge_{a\in\partial}\Theta^\sigma_a\wedge\bigwedge_F\bigwedge_{a\in\mathcal C_F}\Theta_a .
+\end{equation*}
+\step{2}{(Z0)} $X_f=0$, $dX_f=0$; $v\in e\cap V^a_b$; \eqref{eq:fixedprop}, \eqref{eq:bdryprop}; each case gives $\Xi\equiv0$, then \eqref{eq:unified}:
+\begin{equation*}
+\begin{gathered}
+e\subset V^a_f:\ \ \theta^a_e=0,\ \ P_t(0)=0;\qquad \chi^a_v=1,\ \kappa^a_v=0:\ \ c^a_v=\tfrac12(1-\chi^a_v)=0;\\
+|e\cap V^a_f|=1:\ \ p^a_e=P_{t_e}\big((B^+u)_e\big)+\eta^a_eP_{t_e}\big((B^-u)_e\big)=\big(\eta^a_e-(-1)^{[e(0)\in V^a_b]}\big)P_{t_e}(u_v)=0 .
+\end{gathered}
+\end{equation*}
+\step{3}{(Z1)} $\kappa^a=0$, $X_f=0$: $\bar J^{\sigma,a}=0$, $\bar\psi^{\sigma,a}=0$, $G^\sigma_a=\Pf(\mathcal A^\sigma_a)$, $(\mathcal A^\sigma_a)^{\mathsf T}=-\mathcal A^\sigma_a$ of odd size: $G^\sigma_a=0$ for every $\sigma$.
+\step{4}{Class factor} $a\in\mathcal C_F$: $B^a_b=B_F$ = grounded incidence of $\Gamma_F$ at $r_F$; Theorem~\ref{thm:fixed} (bulk line) on $\Gamma_F$:
+\begin{equation*}
+\bigwedge_{a\in\mathcal C_F}\Theta_a=\pm\,e^{\sum_{\rm hol}\mu^{\mathsf T}A_F^{-1}\lambda^a}\;\Omega^{\kappa_F}_{\Gamma_F}\big[H_F,T_F\big],\qquad \deg=D_Fn_F .
+\end{equation*}
+\step{5}{(Z2), (Z4)} (Z2): Corollary~\ref{cor:fixedvanish}, $m_a=n_F\ge1$. (Z4): $h\in GL_{H_F}$, $\lambda'^a=\sum_bh_{ab}\lambda^b$, $\lambda'^1=0$:
+\begin{equation*}
+\bigwedge_{a\ \rm hol}\bigwedge_r\bar\psi_r(\lambda'^a)=(\det h)^{n_F}\bigwedge_{a\ \rm hol}\bigwedge_r\bar\psi_r(\lambda^a),\qquad \bar\psi_r(0)=0 .
+\end{equation*}
+\step{6}{(Z3): rows in $S$} Step~5 change of basis: $\lambda'^1,\dots,\lambda'^{k_h}\in\operatorname{Int}_F(S)$; Lemma~\ref{lem:V}, steps 1--3, Theorem~\ref{thm:A8int}, steps 1--3, on $\Gamma_F$:
+\begin{equation*}
+\Xi_F:=E_\xi\Big[\bigwedge_{a\in\mathcal C_F}\bigwedge_{r=1}^{n_F}Z^a_r\Big],\qquad Z^a_r=[Z^a_r]_S+[Z^a_r]_R,\qquad r\le\ell:\ [Z^a_r]_R=0,\qquad \ell=\ell_F(S),\ m=n_F-\ell .
+\end{equation*}
+\step{7}{(Z3): rows off $S$} $k=k_F(S)$ internal families, vectors $a^j\in\C^m$ (Theorem~\ref{thm:A8int}, step 4); $p=\dim\operatorname{span}\{a^j\}\le\min(k,m)$:
+\begin{equation*}
+\begin{gathered}
+[Z^j_r]_R=(d_RX\,a^j)_r,\qquad \sum_ra^i_r(d_RXa^j)_r=\sum_ra^j_r(d_RXa^i)_r\quad(i<j),\\
+\dim\operatorname{span}\{(d_RXa^j)_r\}\le pm-\tbinom p2\le km-\Delta(k,m),\\
+\deg_S\Xi_F\ge D_Fn_F-\big((D_F-k)m+km-\Delta(k,m)\big)=D_F\ell+\Delta(k,m) .
+\end{gathered}
+\end{equation*}
+\step{8}{(Z3): sum, basic} $a\in\partial$: $\deg_S G^\sigma_a\ge\ell^\sigma_a(S)$ (Step~5 of Theorem~\ref{thm:unified}); $a\in\mathcal C_F$: $\ell^\sigma_a=\ell_F$; $\iota_E\Omega^{\rm mix}=0$ (Step~3 there); Lemma~\ref{lem:V}, step 5:
+\begin{equation*}
+\begin{gathered}
+\deg_S\big(\text{term }\sigma\text{ of Step 1}\big)\ge\sum_{a\in\partial}\ell^\sigma_a(S)+\sum_F\big(D_F\ell_F(S)+\Delta\big)\ge|S|,\\
+\Omega^{\rm mix}=\mathrm{vol}_S\wedge\beta,\qquad \iota_E\Omega^{\rm mix}=0\ \Rightarrow\ \beta=0 .
+\end{gathered}
+\end{equation*}
+\step{9}{(Z5), kernel} (Z5): Theorem~\ref{thm:A8ser} on $\Gamma_F$ via Step~4. Kernel: \eqref{eq:unified}, $\mathcal K^{\rm mix}=\int\Omega^{\rm mix}|_{\kappa=\mu=0}=0$. \qedhere
+\end{proof}
+\origin{$pm-\binom p2$ increases on $p\le m$; $\Delta(2,m\ge1)=1$: Theorem~\ref{thm:A8int}; $\Delta(k,0)=0$: Lemma~\ref{lem:V} at every $\kappa$; $m_a\ge1$ in Corollary~\ref{cor:fixedvanish}: $m_a=0$ gives $\Pf^2=1$.}
+\origin{check \Repo{subject/foundations/unified/check_vanishing.py}: atlas $662/662$ declared entries $=0$ (Z1 $491$, Z3 $167$, Z4 $4$); random graphs with $\kappa$, words, defects, $\partial$: $240/240$ declared forms $=0$, controls $\ne0$: $114/123$.}
+
+\begin{proposition}[Classes do not extend to boundary directions]\label{prop:bdryclass}
+$\Gamma$: $0\text{--}1\text{--}2\text{--}0$, $0\text{--}3\text{--}2$, $1\text{--}4$; $V_f=\{4\}$, $X_f=0$, $\kappa=0$, $t_e=e+1$, $D=2$, $\partial=\{0\}$, $\eta\equiv-1$; edges $e_0,\dots,e_5$ in this order:
+\begin{equation}\label{eq:bdryclass}
+\rbox{\begin{gathered}
+(H,T)=(0,2):\quad [\Omega^{\rm mix}]_{dt_{0125}}=-\frac{12}{1505\sqrt{215\cdot63}}-\frac{24}{2513\sqrt{359\cdot63}}\ne0,\\
+(H,T)=(1,1),\ \lambda=B^{\mathsf T}\chi_{e_3}:\quad [\Omega^{\rm mix}]_{dt_{0123}}=\frac{1112}{31605\cdot63\sqrt{215}}+\frac{88}{17591\cdot63\sqrt{359}}\ne0
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\partial=\varnothing$: (Z2), (Z3), resp.\ (Z3), (Z5) hold, $\Omega^{\rm mix}=0$; $\partial=\{0\}$: $\mathcal C_{\{4\}}$ loses direction $0$; $U^\sigma_0\in\{215,359\}$, $U_1=63$; exact sum of \eqref{eq:unified}. \qedhere
+\end{proof}
+\origin{orientation $(0,1),(2,1),(2,0),(0,3),(3,2),(4,1)$, $\chi_v=-1$; Neumann ($\eta\equiv1$): same moduli, second terms with opposite sign; route 1 (half-line integration) and route 2 agree exactly; $\sum_am_a=4<N-1$: form level only.}

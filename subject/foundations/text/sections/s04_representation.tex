@@ -212,3 +212,85 @@ GK=\begin{pmatrix}B_b^{\mathsf T}B_b&*\\0&M\end{pmatrix},\qquad K^{\mathsf T}t^{
 \end{equation}
 \end{calculation}
 \origin{replay: \Repo{subject/foundations/boundary/check_boundary.py} (quadrature q3 on $[0,\infty)^2$).}
+
+\begin{definition}[Mixed data]\label{def:mixed}
+Definitions~\ref{def:fixed} and~\ref{def:bdry} jointly; word $m=(m_{e,a})$ on holomorphic $a$; $\sigma\in\Sigma$, $A\subset I$:
+\begin{equation}\label{eq:mixed}
+\begin{gathered}
+J^a_e=t_e^{-1}(B\bar z^a)_e,\qquad \Xi=\Big(\bigwedge_eP_e\Big)e^{\rm src}\prod_{e,\,a\ \rm hol}(J^a_e)^{m_{e,a}},\qquad \ell^\sigma_a(A)=|A|-\operatorname{rk}B^{\sigma^a}_b[A,:],\\
+\Omega^{\rm mix}=2^{-k}\sum_{\sigma\in\Sigma}w_\eta(\sigma)\,\varsigma^\sigma_{\rm fix}\prod_a(U^\sigma_a)^{-w_a}\,e^{\Phi^\sigma}\prod_{e,\,a\ \rm hol}(\bar J^a_e)^{m_{e,a}}\;G^\sigma_0\wedge\dots\wedge G^\sigma_{D-1},\\
+\text{(MA)}:\quad X_f=0,\ \ dX_f=0,\ \ \sum_am_a=N-1,\ \ \sum_a\ell^\sigma_a(A)\le|A|-1\ \ (\sigma\in\Sigma,\ \varnothing\ne A\subsetneq I),\\
+\mu=0\ \text{if}\ L=\infty,\qquad
+\mathcal K^{\varepsilon,L}_{\rm mix}=\int_{\partial_{\rm UV}[\varepsilon,L]^I}\int_{X_b}\Xi,\qquad
+\mathcal K^{\rm mix}=\int_{\R P^{N-1}_{>0}}\Omega^{\rm mix}\big|_{\kappa=0,\ \mu=0}.
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Unified representation]\label{thm:unified}
+Data of Definition~\ref{def:mixed}; no self-loops; bulk, fixed and boundary vertices, $\lambda,\mu,\kappa$ and $m$ arbitrary:
+\begin{equation}\label{eq:unified}
+\rbox{\int_{X_b}\Xi=\Omega^{\rm mix}\ \ \text{on }\R^I_{>0};\qquad \text{(MA)}:\ \ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_{\rm mix}=\mathcal K^{\rm mix}}
+\end{equation}
+\begin{equation*}
+\begin{gathered}
+\mathcal K\subset\R^I_{>0}\ \text{compact}:\ \int_{\mathcal K}\int_{X_b}|\Xi_\omega|<\infty\ \ \text{for every coefficient }\Xi_\omega,\qquad \int_{\mathcal K}\int_{X_b}\Xi=\int_{X_b}\int_{\mathcal K}\Xi;\\
+\partial=\varnothing,\ V^a_f=\{v_*\}:\quad \eqref{eq:local}\Rightarrow\text{(MA)},\qquad \Omega^{\rm mix}=\varsigma^{\rm ext}\,\Omega^\kappa_\Gamma\prod_{e,i}(y^i_e)^{m_{e,i}},\qquad \mathcal K^{\rm mix}=\varsigma^{\rm ext}\,\mathcal K_\Gamma(\lambda;m).
+\end{gathered}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+\step{1}{Words} Holomorphic $a$: $p(\bar z_b)$ = product of $\theta^a_e$ and $J^a_e$, polynomial in $\bar z_b$; $\alpha=\lambda-\Lambda_{bf}\bar z_f$, $\beta=\mu-\Lambda_{bf}z_f$:
+\begin{equation*}
+\int d\mu\;p(\bar z_b)\,e^{-z_b^{\mathsf T}A\bar z_b+\alpha^{\mathsf T}z_b+\beta^{\mathsf T}\bar z_b}=p(\partial_\beta)\,\frac{e^{\beta^{\mathsf T}A^{-1}\alpha}}{\det A}=p(A^{-1}\alpha)\,\frac{e^{\beta^{\mathsf T}A^{-1}\alpha}}{\det A},\qquad A^{-1}\alpha=\langle\bar z_b\rangle\ \Rightarrow\ J^a_e\mapsto\bar J^a_e ;
+\end{equation*}
+$\sigma^a\equiv1$ off $\partial$; directions factorize (Step~1 of Theorem~\ref{thm:fixed}); Theorem~\ref{thm:bdry} $\Rightarrow$ $\int_{X_b}\Xi=\Omega^{\rm mix}$.
+\step{2}{Majorant} $\sigma\notin\Sigma$: $[dX_b]$-coefficient $\equiv0$ (Step~4 of Theorem~\ref{thm:bdry}); $\sigma\in\Sigma$, $\mathcal K\subset[L^{-1},L]^I$, $\lambda_\sigma=\lambda_{\min}(B^{\sigma\mathsf T}_bB^\sigma_b)>0$:
+\begin{equation*}
+\begin{gathered}
+\sum_e\frac{|(B^\sigma X)_e|^2}{t_e}\ge\frac1L\Big(\frac{\lambda_\sigma}2|X_b|^2-\|B^\sigma_f\|^2|X_f|^2\Big),\qquad |c^a_v|\le1,\quad |e^{2\mathrm i\kappa^{\mathsf T}u}|=1,\quad |e^{\lambda^{\mathsf T}z+\mu^{\mathsf T}\bar z}|\le e^{(|\lambda|+|\mu|)|z|},\\
+|\Xi_\omega|\le C_{\mathcal K}(1+|X|)^de^{c|X_b|-\lambda_\sigma|X_b|^2/2L}\ \Rightarrow\ \int_{\mathcal K}\int_{X_b}|\Xi_\omega|<\infty\ \Rightarrow\ \text{Fubini--Tonelli}.
+\end{gathered}
+\end{equation*}
+\step{3}{Basic form} $X_f=0$, $dX_f=0$; $C^\sigma_aB^\sigma_b=0$, $\iota_EdM=M$; $t\mapsto ct$:
+\begin{equation*}
+\begin{gathered}
+\iota_E\bar\psi^\sigma_r=-\big(C^\sigma tJ^\sigma\big)_r=-\big(C^\sigma B^\sigma_b(A^\sigma)^{-1}\sigma_a\big)_r=0,\qquad \iota_E\mathcal A^\sigma=0,\\
+U^\sigma_a\mapsto c^{m_a}U^\sigma_a,\quad \bar J\mapsto\bar J,\quad \Phi^\sigma\mapsto c\,\Phi^\sigma,\quad G^\sigma_a|_{\kappa=0}\mapsto c^{w_am_a}G^\sigma_a|_{\kappa=0}\ \Rightarrow\ \Omega^{\rm mix}|_{\kappa=\mu=0}\ \text{basic of degree }0 .
+\end{gathered}
+\end{equation*}
+\step{4}{Sectors} Steps 1--3 of Theorem~\ref{thm:uv}; Cauchy--Binet, $\det B^\sigma_b[S,:]\in\mathbb Z$; greedy basis $S_0\supset$ maximal independent $A_k\cap S_0$:
+\begin{equation*}
+U^\sigma_a=\sum_{|S|=|V^a_b|}\det B^\sigma_b[S,:]^2\prod_{e\notin S}t_e\ \ \Longrightarrow\ \ U^\sigma_a(s)\ge\prod_{e\notin S_0}s_e=\prod_{k=1}^{N-1}x_k^{\ell^\sigma_a(A_k)} .
+\end{equation*}
+\step{5}{Slots} $Z=\bar J+\delta J$, $\operatorname{Cov}\delta J=\frac12(t^{-1}-C^{\mathsf T}M^{-1}C)$ (real), $\delta J=0$ (hol); $\det C[:,S]\ne0\Rightarrow I\setminus S$ basis of the rows of $B^\sigma_b$:
+\begin{equation*}
+\begin{gathered}
+G^\sigma_a=\sum_{|S|=m_a}\pm\det C^\sigma_a[:,S]\;E\Big[\prod_{e\in S}Z_e\Big]dt_S,\qquad |S\cap A_k|\ge\ell^\sigma_a(A_k),\\
+|\bar J^{\rm hol}_e|\le\sum_v|\lambda_v|,\qquad \big|(C^{\mathsf T}M^{-1}C)_{ef}\big|\le(t_et_f)^{-\frac12},\qquad P^\sigma_a=\kappa^{\mathsf T}(A^\sigma_a)^{-1}\kappa=\sum_et_e|\bar w_e|^2\ \Rightarrow\ \eqref{eq:currentbound}.
+\end{gathered}
+\end{equation*}
+\step{6}{Exponent} Real slots in $A_k$: $k-\sum_{\rm hol}|S_a\cap A_k|\le k-\sum_{\rm hol}\ell^\sigma_a(A_k)$; (MA):
+\begin{equation*}
+\big(\text{exponent of }x_k\big)+1\ \ge\ k-\sum_aw_a\ell^\sigma_a(A_k)-\frac12\Big(k-\sum_{\rm hol}\ell^\sigma_a(A_k)\Big)=\frac12\Big(k-\sum_a\ell^\sigma_a(A_k)\Big)\ \ge\ \frac12 .
+\end{equation*}
+\step{7}{Limit} $s_e\le1\Rightarrow A^{\rm hol}(s)\succeq B_b^{\mathsf T}B_b$; $r\le L$; majorant $\mathrm{const}\cdot\prod_kx_k^{-1/2}$; Step~6 of Theorem~\ref{thm:uv}:
+\begin{equation*}
+\big|e^{\mu^{\mathsf T}A(rs)^{-1}\lambda}\big|\le e^{L\|(B_b^{\mathsf T}B_b)^{-1}\|\,|\mu||\lambda|},\qquad r^{j/2}e^{-rP}e^{r\mu^{\mathsf T}A(s)^{-1}\lambda}\ \xrightarrow{\ \varepsilon\downarrow0\ }\ \delta_{j0}\ \Rightarrow\ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_{\rm mix}=\mathcal K^{\rm mix} .
+\end{equation*}
+\step{8}{Bulk} $\ell^\sigma_a=\ell$, $\sum_am_a=Dn=N-1$; \eqref{eq:local}: $D\ell(A)\le|A|-c(A)\le|A|-1$; Theorem~\ref{thm:fixed} (bulk line), $\bar J^{\rm hol}=y$; \eqref{eq:uv}. \qedhere
+\end{proof}
+\origin{check \Repo{subject/foundations/unified/check_unified.py}: formula $=$ route 1 $=$ route 2, $136/136$, all $D\le6$, $T\le2$; $9$ wrong-sign variants fail.}
+
+\begin{corollary}[Limit of the $T=2$ controls]\label{cor:T2limit}
+Rows $(H,2)$ of Calculation~\ref{calc:controls}, $L=1$:
+\begin{equation}\label{eq:T2limit}
+\rbox{\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,1}_{\rm pos}=0}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Fubini of Theorem~\ref{thm:unified} on $[\varepsilon,1]^I$; bulk line of \eqref{eq:unified}; \eqref{eq:uv}; \eqref{eq:vanishing}:
+\begin{equation*}
+\mathcal K^{\varepsilon,1}_{\rm pos}=\int_{\partial_{\rm UV}[\varepsilon,1]}\int_{X_b}\Xi=\varsigma^{\rm ext}\,\mathcal K^{\varepsilon,1}_\Gamma\ \xrightarrow{\ \varepsilon\downarrow0\ }\ \varsigma^{\rm ext}\,\mathcal K_\Gamma(\lambda;m)\overset{T=2}{=}0 .\qedhere
+\end{equation*}
+\end{proof}

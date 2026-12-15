@@ -1,0 +1,20 @@
+[Rand] targeted instances (form at one rational t, dX_f = 0; route 2 and formula):
+   Z0: declared 30, form = 0: 30, formula = route 2: 30; with kappa 26, words 14, boundary dirs 22, defects 15, other hypotheses also 13 | controls outside hypotheses: nonzero 25/25 {'edge in V_f': [8, 8], 'wall edge': [9, 9], 'odd vertex': [8, 8]} (control still declared: 5); 9.4s
+   Z1: declared 30, form = 0: 30, formula = route 2: 30; with kappa 7, words 19, boundary dirs 9, defects 16, other hypotheses also 18 | controls outside hypotheses: nonzero 12/12 {'kappa^a != 0': [12, 12]} (control still declared: 18); 5.6s
+   Z2: declared 30, form = 0: 30, formula = route 2: 30; with kappa 5, words 12, boundary dirs 0, defects 12, other hypotheses also 30 | controls outside hypotheses: nonzero 1/1 {'kappa': [1, 1]} (control still declared: 20); 0.6s
+   Z3a: declared 30, form = 0: 30, formula = route 2: 30; with kappa 24, words 14, boundary dirs 0, defects 1, other hypotheses also 0 | controls outside hypotheses: nonzero 23/25 {'edge removed': [23, 25]} (control still declared: 5); 1.4s
+   Z3b: declared 30, form = 0: 30, formula = route 2: 30; with kappa 16, words 21, boundary dirs 0, defects 8, other hypotheses also 4 | controls outside hypotheses: nonzero 13/16 {'family off S': [13, 16]} (control still declared: 14); 1.2s
+   Z3c: declared 30, form = 0: 30, formula = route 2: 30; with kappa 30, words 12, boundary dirs 30, defects 9, other hypotheses also 0 | controls outside hypotheses: nonzero 12/13 {'doubled edge off V_f': [12, 13]} (control still declared: 17); 109.1s
+   Z4: declared 30, form = 0: 30, formula = route 2: 30; with kappa 17, words 29, boundary dirs 0, defects 12, other hypotheses also 22 | controls outside hypotheses: nonzero 7/8 {'independent families': [7, 8]} (control still declared: 22); 0.8s
+   Z5: declared 30, form = 0: 30, formula = route 2: 30; with kappa 0, words 24, boundary dirs 0, defects 0, other hypotheses also 19 | controls outside hypotheses: nonzero 21/23 {'kappa': [12, 12], 'off': [9, 11]} (control still declared: 7); 1.2s
+[Bdry] counterexamples on the theta graph 0-1-2, 0-3-2 + root edge (1,4), X_f = 0, t = (1,...,6), kappa = 0, Sum m_a = 4 < N - 1 = 5 (form level):
+   Z2-fail Dirichlet bulk (no boundary) declared ['Z2', 'Z3'], bulk form = 0: True | boundary: declared [], route1 = formula True, route2 = formula True, (U,Phi) keys 2, coefficient of dt-mask 0b100111 = (-0.00013201422618971078725 + 0.0j)
+      edges [(0, 1), (2, 1), (2, 0), (0, 3), (3, 2), (4, 1)], series class None; exact coefficient: {'((Fraction(215, 1), Fraction(63, 1)), 0)': {39: '-12/1505'}, '((Fraction(359, 1), Fraction(63, 1)), 0)': {39: '-24/2513'}}
+   Z2-fail Neumann   bulk (no boundary) declared ['Z2', 'Z3'], bulk form = 0: True | boundary: declared [], route1 = formula True, route2 = formula True, (U,Phi) keys 2, coefficient of dt-mask 0b100111 = (-5.0061757309449099532e-6 + 0.0j)
+      edges [(0, 1), (2, 1), (2, 0), (3, 0), (2, 3), (1, 4)], series class None; exact coefficient: {'((Fraction(215, 1), Fraction(63, 1)), 0)': {39: '-12/1505'}, '((Fraction(359, 1), Fraction(63, 1)), 0)': {39: '24/2513'}}
+   Z5-fail Dirichlet bulk (no boundary) declared ['Z3', 'Z5'], bulk form = 0: True | boundary: declared [], route1 = formula True, route2 = formula True, (U,Phi) keys 3, coefficient of dt-mask 0b1111 = (0.000042278963363296312008 + 0.0j)
+      edges [(0, 1), (2, 1), (2, 0), (0, 3), (3, 2), (4, 1)], series class [3, 4]; exact coefficient: {'((Fraction(215, 1), Fraction(63, 1)), 0)': {15: '1112/31605'}, '((Fraction(359, 1), Fraction(63, 1)), 0)': {15: '88/17591'}}
+   Z5-fail Neumann   bulk (no boundary) declared ['Z3', 'Z5'], bulk form = 0: True | boundary: declared [], route1 = formula True, route2 = formula True, (U,Phi) keys 3, coefficient of dt-mask 0b1111 = (0.000033897219879878143166 + 0.0j)
+      edges [(0, 1), (2, 1), (2, 0), (3, 0), (2, 3), (1, 4)], series class [3, 4]; exact coefficient: {'((Fraction(215, 1), Fraction(63, 1)), 0)': {15: '1112/31605'}, '((Fraction(359, 1), Fraction(63, 1)), 0)': {15: '-88/17591'}}
+check_vanishing PASS; 133.2s
+GUARD: exit 0, peak rss 41 MB, wall 133.3 s
