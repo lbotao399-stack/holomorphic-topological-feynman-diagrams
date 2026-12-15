@@ -238,35 +238,35 @@ $\Gamma\in\mathcal G_{H,T}(n)$, $T\le1$, $C=\mathrm{nf}(\Gamma)\ne B_2$, \eqref{
 \begin{proposition}[Y0 breaks confluence]\label{prop:reach-y0}
 States $(G,S)$, $S$ sourced, $\mathrm S_v$ with $v\in S$ adds $u,w$ to $S$; $\Theta_{3,2,2}$, edges $01$, $04$, $15$, $24$, $25$, $34$, $35$, $D=3$, $S=\{0,1,2,3\}$:
 \begin{equation}\label{eq:reach-y0}
-\rbox{\Theta_{3,2,2}\xrightarrow{\ \mathrm S_3\ }(S=V)\xrightarrow{\ \mathrm S_2\mathrm S_5\mathrm S_4\ }B_2,\qquad
-\Theta_{3,2,2}\xrightarrow{\ \mathrm{Y0}_5\ }\xrightarrow{\ \mathrm{Y0}_4\ }K_4\ (S=V,\ \text{irreducible})}
+\rbox{\Theta_{3,2,2}\xrightarrow{\ \mathrm S_3\ }(S=V)\xrightarrow{\ \mathrm S_2\,\mathrm P\,\mathrm S_5\mathrm S_4\ }B_2,\qquad
+\Theta_{3,2,2}\xrightarrow{\ \mathrm{Y0}_5\ }\xrightarrow{\ \mathrm{Y0}_4\,\mathrm P\ }K_4\ (S=V,\ \text{irreducible})}
 \end{equation}
 \end{proposition}
 \begin{proof}
 \step{1}{Left} $\mathrm S_3$ sources $4,5$; $S=V$: Y0 never applies; Theorem~\ref{thm:reach-nf}: $\{B_2\}$.
-\step{2}{Right} $\mathrm{Y0}_5$: edges $01,04,24,34,12,23,13$; moves $\mathrm S_0$, $\mathrm{Y0}_4$, each $\to K_4$, $S=V$, $\delta=3$.
+\step{2}{Right} $\mathrm{Y0}_5$: edges $01,04,24,34,12,23,13$; $\mathrm S_0\to K_4$; $\mathrm{Y0}_4\to K_4+\{23\}$, $\mathrm P\to K_4$; $S=V$, $\delta=3$.
 \step{3}{Pair} $(\mathrm S_3,\mathrm{Y0}_5)$, $3\sim5$: not joinable. Unsourced graph \texttt{D2n5-11} ($D=2$, $n=5$):
 \begin{equation*}
-\mathrm{Y0}_4\,\mathrm{Y0}_3\,\mathrm{Y0}_6\,\mathrm{Y0}_5\,\mathrm S_2:\ \to B_2,\qquad \mathrm{Y0}_2\,\mathrm S_0:\ \to K_5\ (\delta=4).\qedhere
+\mathrm{Y0}_4\mathrm P^*\mathrm{Y0}_3\mathrm P^*\mathrm{Y0}_6\mathrm P^*\mathrm{Y0}_5\mathrm P^*\mathrm S_2\mathrm P^*:\ \to B_2\ \ (\mathrm P^*:\ \text{every parallel pair}),\qquad \mathrm{Y0}_2\,\mathrm S_0:\ \to K_5\ (\delta=4).\qedhere
 \end{equation*}
 \end{proof}
 \origin{non-joinable types: $(\mathrm S_w,\mathrm{Y0}_v)$, $w\sim v$, $w\in S$ (source transfer); $(\mathrm{Y0}_v,\mathrm{Y0}_{v'})$, $v\sim v'$ ($\deg v'$: $3\to4$).}
 \origin{exhaustive search over eliminated sets, sources on bivalent vertices: $|\mathrm B|$ of Calculation~\ref{calc:reach} at all $9$ columns; $(2,7)$: $3524$, $(3,5)$: $780$, $(4,4)$: $338$.}
 
 \begin{proposition}[Cost]\label{prop:reach-cost}
-$G\in\mathfrak G$, $C=\mathrm{nf}(G)$; $\Gamma\in\mathcal G_{H,T}(n)$, $N=Dn+1$, $q'$ of \eqref{eq:reach-period}:
+$G\in\mathfrak G$, $C=\mathrm{nf}(G)$; $\Gamma\in\mathcal G_{H,T}(n)$, $N=Dn+1$, $q'$ of \eqref{eq:reach-period}, $m_C=\#\{c\in E_C:\alpha_C(c)\in\tfrac12+\mathbb Z\}$ ($T=0$: $m_C=0$):
 \begin{equation}\label{eq:reach-cost}
 \rbox{\begin{gathered}
 \#\text{moves}=|E|-|E_C|\le|E|-2,\quad \Gamma,\ D\ge2:\ \#\text{moves}\le Dn-1\le2|V|-5,\quad \text{time }O(|V|+|E|),\\
-\#\{\alpha_C\}\le\binom{q'h_C-1}{|E_C|-1},\qquad
-\mathrm{cost}\big([\lambda^\beta]\mathcal K_\Gamma\big)\le\binom{nq'-1}{N-1}\mathrm{poly}(|V|,q')+\binom{q'h_C-1}{|E_C|-1}\mathrm{cost}(C,q')
+\#\{\alpha_C\}\le\binom{q'h_C+m_C/2-1}{|E_C|-1},\\
+\mathrm{cost}\big([\lambda^\beta]\mathcal K_\Gamma\big)\le\binom{nq'-1}{N-1}\mathrm{poly}(|V|,q')+\binom{q'h_C+m_C/2-1}{|E_C|-1}\mathrm{cost}(C,q')
 \end{gathered}}
 \end{equation}
 \end{proposition}
 \begin{proof}
 \step{1}{Moves} Theorem~\ref{thm:reach-nf}; $|E|=D(|V|-2)/(D-1)+1\le2|V|-3$; worklists of degree-$2$ vertices and parallel pairs, $O(1)$ updates per move.
 \step{2}{Beta factors} $\le2|V|-5$ factors per $\alpha$, arguments in $\tfrac12\mathbb Z_{>0}$, $\le q'n$; Theorem~\ref{thm:sp}, Step 4: $\Q_{>0}$ or $\Q_{>0}\pi$.
-\step{3}{Counts} $\alpha_C\in\mathbb Z^{E_C}_{>0}$, $\sum_c\alpha_C(c)=q'h_C$; Proposition~\ref{prop:spcost}: $\binom{nq'-1}{N-1}$ monomials. \qedhere
+\step{3}{Counts} $\alpha_C(c)\in\tfrac12\mathbb Z_{>0}$; $b_c=\alpha_C(c)+\tfrac12\in\mathbb Z_{>0}$ ($m_C$ edges), $b_c=\alpha_C(c)$ (others), $\sum_cb_c=q'h_C+\tfrac{m_C}2$: $\#\{\alpha_C\}\le\binom{q'h_C+m_C/2-1}{|E_C|-1}$; Proposition~\ref{prop:spcost}: $\binom{nq'-1}{N-1}$ monomials. \qedhere
 \end{proof}
 \origin{check: $\#$moves $\le2|V|-5$ on $17{,}236/17{,}236$; $K_4$ core, $D=2$, $n=6$, $q'=14$: $\le749{,}398$ core periods, $\le9.7\cdot10^{13}$ monomials; polynomial bound on the monomials: open.}
 
@@ -276,7 +276,7 @@ Counts of $\mathrm{nf}(\Gamma)$; $G_{6,10}$: edges $01$, $02$, $04$, $13$, $15$,
 \begin{array}{c|rrrl}
 (D,n)&|\mathcal G|&B_2&\#\text{classes}&\text{largest other classes}\\\hline
 (2,4)&13&5&5&K_4\ 4,\ W_4\ 2,\ K_{3,3}\ 1\\
-(2,5)&70&12&14&K_4\ 20,\ W_4\ 13,\ K_5-e\ 5\\
+(2,5)&70&12&14&K_4\ 20,\ W_4\ 13,\ G_{6,10}\ 6\\
 (2,6)&608&39&69&K_4\ 95,\ W_4\ 86,\ G_{6,10}\ 62\\
 (2,7)&7222&136&499&W_4\ 513,\ G_{6,10}\ 508,\ K_4\ 478\\
 (3,4)&230&66&5&K_4\ 83,\ W_4\ 42,\ \text{prism}\ 28\\

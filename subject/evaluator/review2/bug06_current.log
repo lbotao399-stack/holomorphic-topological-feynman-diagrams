@@ -1,0 +1,7 @@
+2-edge tree (1,0)            cost_estimate: route single-edge        evaluate: ValueError: degree mismatch: |I| = 2 but (H+T)n+1 = 1; Omega_Gamma has d
+disconnected, loops=0 (1,0)  cost_estimate: route single-edge        evaluate: ValueError: the graph is not connected
+theta (0,1) cutoffs+oracle   cost_estimate: route fourier-boundary   evaluate: ValueError: cutoffs select the heat-boundary route (method 'auto' or 'bo
+C_3 (2,0) kappa at T=0       cost_estimate: route series-parallel    evaluate: ValueError: topological momenta kappa require T >= 1
+C_3 (2,0) method='bogus'     cost_estimate: route series-parallel    evaluate: ValueError: method must be one of ('auto', 'exact', 'series-parallel', '
+RESULT BUG reproduced (5 mismatches)
+GUARD: exit 0, peak rss 98 MB, wall 1.0 s

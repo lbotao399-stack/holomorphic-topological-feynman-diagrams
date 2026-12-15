@@ -1370,7 +1370,167 @@ def c1():
     c1_cost()
 
 
-GROUPS = ("closed", "atlas", "t1", "kappa", "t2", "defects", "series", "errors", "review", "c1")
+# ============================================================================ 11 cost of the exact non-SP routes
+
+def cost_nonsp():
+    """s08 Prop. 'Cost of exact non-series-parallel evaluation' (subject/fast/COST.md): cost_estimate bound of the
+    route 'exact-attempts' against the numerator of the route (LaplaceBulkPolynomial = attempt 1, word inserted)."""
+    from evaluate import cost_estimate, _NON_SP_EXACT, LaplaceBulkPolynomial, ESCALATION_OPTIONS
+    from htk.series import series_chains
+    from htk.bulk_kernels import _scalar_components
+    cb = _load("htk_fast_cost_bound", REPO / "subject/fast/cost_bound.py")
+    rng = random.Random(SEED + 31)
+
+    def numerator_sizes(G, H, T, lam, word):
+        bp = LaplaceBulkPolynomial(G, lam, H=H, T=T, **ESCALATION_OPTIONS)
+        num, power = bp.inserted(word)
+        n, N = G.loops, G.ne
+        k = F(n + H) + F(T, 2) + len(word) - power
+        chains = series_chains(G)
+        of = {x: i for i, ch in enumerate(chains) for x in ch.edges}
+        exps = [tuple(int(x) for x in ex[:N]) for ex in num.to_dict()]
+        betas = set()
+        for ex in exps:
+            bb = [0] * len(chains)
+            for e, a in enumerate(ex):
+                bb[of[e]] += a
+            betas.add(tuple(bb))
+        _, coeffs, _, _ = _scalar_components(bp, tuple(word))
+        return dict(k=k, exps=exps, betas=betas, terms=len(exps), alphas=len(coeffs),
+                    degs=sorted({sum(ex) for ex in exps}), edge=max((max(ex) for ex in exps), default=0),
+                    chain=max((max(bb) for bb in betas), default=0), chains=chains)
+
+    cases = [("D2n3-1", 2, 0, 0), ("D2n3-1", 2, 0, 1), ("D3n3-2", 3, 0, 0), ("D3n3-2", 3, 0, 2),
+             ("D2n4-1", 2, 0, 0), ("D2n4-2", 2, 0, 0), ("D2n4-3", 2, 0, 0), ("D2n4-5", 2, 0, 1),
+             ("D2n4-3", 1, 1, 0), ("D2n4-5", 1, 1, 1)]
+    for gid, H, T, wl in cases:
+        def f(gid=gid, H=H, T=T, wl=wl):
+            G = atlas_graph(gid)
+            n, N = G.loops, G.ne
+            lam = rand_rows(rng, G.nv - 1, H)
+            word = [(rng.randrange(N), rng.randrange(H)) for _ in range(wl)]
+            c = cost_estimate(G.edges, H, T, lam, word=word)
+            b = c["bound"]
+            s = numerator_sizes(G, H, T, lam, word)
+            k = s["k"]
+            if k.denominator != 1 or k < 0:
+                return False, "U-division exponent k = %s" % k
+            k = int(k)
+            ref = cb.apriori(G, H, T, k=k, wl=wl)
+            rk, kap = cb.matroid_tables(cb.chain_structure(G)[2])
+            m = len(s["chains"])
+            slack = min([(n - k + wl) * rk[S] - kap[S] - sum(bb[i] for i in range(m) if S >> i & 1)
+                         for bb in s["betas"] for S in range(1, 1 << m)] or [0])
+            ok = c["route"] == "exact-attempts" and s["degs"] in ([], [ref["degree"]]) \
+                and s["edge"] <= ref["edge_degree_max"] and s["chain"] <= ref["chain_degree_max"] and slack >= 0 \
+                and s["terms"] <= ref["monomials"] <= b["monomials"] and s["alphas"] <= len(s["betas"]) \
+                and len(s["betas"]) <= ref["alpha"] <= b["exponent_vectors"] \
+                and b["exponent_vectors"] <= b["exponent_vectors_chain"] <= b["exponent_vectors_power"] \
+                and b["core_edges"] <= b["core_edges_max"] and b["numerator_degree"] == ref["degree"] + n * k
+            return ok, "k=%d: degree %s = %d; edge/chain degree %d/%d <= %d; matroid slack %d >= 0; monomials %d <= " \
+                "%d (k) <= %d (a priori); alpha %d (nonzero %d) <= |B| %d (k) <= %d (a priori) <= chain %d <= " \
+                "n^m %d; previous %s" % (
+                    k, s["degs"], ref["degree"], s["edge"], s["chain"], ref["chain_degree_max"], slack, s["terms"],
+                    ref["monomials"], b["monomials"], len(s["betas"]), s["alphas"], ref["alpha"],
+                    b["exponent_vectors"], b["exponent_vectors_chain"], b["exponent_vectors_power"],
+                    b["previous_bound"]["exponent_vectors_s07"])
+        run("cost non-SP %s (H,T)=(%d,%d) |w|=%d: numerator degree, support, exponent vectors <= bound"
+            % (gid, H, T, wl), f)
+
+    def sharp():
+        e, lam, want = computed_entry("C0879")
+        G = Graph(e["graph"]["nv"], [tuple(x) for x in e["graph"]["edges"]])
+        c = cost_estimate(G.edges, e["H"], e["T"], lam)
+        s = numerator_sizes(G, e["H"], e["T"], lam, [])
+        b = c["bound"]
+        ok = s["k"] == 0 and s["terms"] == b["monomials"] and len(s["betas"]) == s["alphas"] == b["exponent_vectors"]
+        return ok, "C0879 %s (6,0), K4 core, chains %s: monomials %d = bound %d; alpha %d = |B| %d (chain %d, " \
+            "previous %d)" % (e["id"], b["chain_lengths"], s["terms"], b["monomials"], s["alphas"],
+                              b["exponent_vectors"], b["exponent_vectors_chain"],
+                              b["previous_bound"]["exponent_vectors_s07"])
+    run("cost non-SP sharpness: values_computed C0879 attains both bounds", sharp, limit=300)
+
+    def monotone():
+        out = []
+        for gid, H, T in [("D2n3-1", 2, 0), ("D2n4-1", 2, 0), ("D2n4-3", 2, 0), ("D2n4-5", 1, 1), ("D3n3-2", 3, 0)]:
+            G = atlas_graph(gid)
+            n = G.loops
+            seq = [cb.apriori(G, H, T, k=k) for k in range(n)]
+            a = [x["alpha"] for x in seq]
+            mo = [x["monomials"] for x in seq]
+            if any(a[i + 1] > a[i] or mo[i + 1] > mo[i] for i in range(n - 1)):
+                return False, "%s: not monotone %s %s" % (gid, a, mo)
+            out.append("%s %s" % (gid, a))
+        return True, "|B(k)| nonincreasing in k: " + "; ".join(out)
+    run("cost non-SP a priori: |B(k)|, monomial bound nonincreasing in k (k = 0 worst case)", monotone)
+
+    def height():
+        from math import lcm, log10
+        out = []
+        for gid, H, T in [("D2n3-1", 2, 0), ("D3n3-2", 3, 0), ("D2n4-1", 2, 0), ("D2n4-3", 1, 1), ("D3n2-1", 2, 1)]:
+            G = atlas_graph(gid)
+            n, N = G.loops, G.ne
+            for _ in range(5):                                       # a zero numerator (e.g. lambda_v = 0) is redrawn
+                lam = rand_rows(rng, G.nv - 1, H)
+                bp = LaplaceBulkPolynomial(G, lam, H=H, T=T, **ESCALATION_OPTIONS)
+                if bp.numerator:
+                    break
+            k = int(F(n + H) + F(T, 2) - bp.power)
+            scale = 1
+            for row in lam:
+                for x in row:
+                    scale = lcm(scale, F(x).denominator)
+            f = bp.numerator * bp.U ** k * scale ** (H * n)
+            norm = sum(abs(F(str(c))) for c in f.to_dict().values())
+            rows = [[int(scale * F(x)) for x in row] for row in lam]
+            rows.append([-sum(r[a] for r in rows) for a in range(H)])
+            Cinf = max(abs(int(x)) for row in G.cycle_matrix() for x in row)
+            u = n * Cinf + F(sum(abs(x) for row in rows for x in row), 2) + T
+            dfac = 1
+            for j in range(n - 1, 0, -2):
+                dfac *= j
+            bound = (F(dfac, 2 ** (n // 2)) if T else 1) * u ** (2 * N) * (N * Cinf * u) ** (n * n - 1)
+            if norm.denominator != 1 or not 0 < norm <= bound:
+                return False, "%s (%d,%d): ||f||_1 = %s, bound %s" % (gid, H, T, norm, bound)
+            out.append("%s(%d,%d) k=%d: 10^%.1f <= 10^%.1f" % (gid, H, T, k, log10(norm), log10(bound)))
+        return True, "||U^k P scale^(Hn)||_1 integral, <= (n-1)!!^T 2^(-nT/2) u^(2N) (N|C| u)^(n^2-1): " + "; ".join(out)
+    run("cost non-SP height of the linear-minor numerator f = U^k P (integral sources)", height)
+
+    def flats():
+        out = []
+        for gid in ("D2n3-1", "D2n4-1", "D2n4-2", "D2n4-3", "D3n3-2"):
+            G = atlas_graph(gid)
+            n = G.loops
+            _, lengths, cols, _ = cb.chain_structure(G)
+            rk, kap = cb.matroid_tables(cols)
+            fl = cb.connected_flats(rk, kap, len(cols))
+            for k in range(n):
+                f_ = [(n - k) * rk[S] - kap[S] if S else 0 for S in range(len(rk))]
+                d = n * n - 1 - n * k
+                a = cb.matroid_count(lengths, f_, d, n - 1 - k, flats=fl)
+                z = cb.matroid_count(lengths, f_, d, n - 1 - k, flats=list(range(1, len(rk))))
+                if a != z:
+                    return False, "%s k=%d: connected flats %s, all subsets %s" % (gid, k, a, z)
+            out.append("%s: %d flats of %d sets" % (gid, len(fl), len(rk) - 1))
+        return True, "|B| over connected flats = over all chain sets: " + "; ".join(out)
+    run("cost non-SP: constraint reduction to connected flats (count unchanged)", flats)
+
+    def five():
+        e, lam, want = computed_entry("C0036")
+        G = Graph(e["graph"]["nv"], [tuple(x) for x in e["graph"]["edges"]])
+        t0 = time.time()
+        c = cost_estimate(G.edges, e["H"], e["T"], lam)
+        dt = time.time() - t0
+        b = c["bound"]
+        ok = c["route"] == "exact-attempts" and dt < 30 and b["numerator_degree"] == 24 and \
+            b["exponent_vectors"] <= b["exponent_vectors_chain"] <= 5 ** b["core_edges"] and b["core_edges"] <= 12
+        return ok, "C0036 %s (2,0) n=5: %.2f s; d=%d, m=%d, |B| %s, chain %d, previous %d" % (
+            e["id"], dt, b["numerator_degree"], b["core_edges"], b["exponent_vectors_matroid"],
+            b["exponent_vectors_chain"], b["previous_bound"]["exponent_vectors_s07"])
+    run("cost non-SP n=5: cost_estimate is graph data only (C0036)", five)
+
+
+GROUPS = ("closed", "atlas", "t1", "kappa", "t2", "defects", "series", "errors", "review", "c1", "cost")
 
 
 def main():
@@ -1384,7 +1544,7 @@ def main():
             sys.exit("unknown groups %s; known %s" % (sorted(unknown), GROUPS))
     table = {"closed": closed_forms, "atlas": lambda: atlas(1 if quick else 3), "t1": t_one,
              "kappa": bulk_fourier, "t2": t_two, "defects": defects, "series": series, "errors": errors,
-             "review": review, "c1": c1}
+             "review": review, "c1": c1, "cost": cost_nonsp}
     t0 = time.time()
     print("# evaluator tests, seed %d, python %s, groups %s" % (SEED, sys.version.split()[0], ",".join(groups)),
           flush=True)

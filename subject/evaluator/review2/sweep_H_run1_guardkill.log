@@ -1,0 +1,65 @@
+PASS H fast covariance D2n3-1 (H,T)=(2,0) [periods/periods] fast {1: 18473/34992}, transformed {1: 18473/34992}, factor 1
+PASS H fast = evaluate D2n3-1 (H,T)=(2,0) [scalar-periods] evaluate {1: 18473/34992} [0.1s] fast {1: 18473/34992} [0.0s]
+PASS H fast covariance D2n3-1 (H,T)=(2,0) [periods/periods] fast {}, transformed {}, factor 1
+PASS H fast = evaluate D2n3-1 (H,T)=(2,0) [scalar-periods] evaluate {} [0.1s] fast {} [0.0s]
+PASS H fast covariance D2n3-1 (H,T)=(2,0) [periods/periods] fast {1: 2176493/995328}, transformed {1: -2176493/995328}, factor -1
+PASS H fast = evaluate D2n3-1 (H,T)=(2,0) [scalar-periods] evaluate {1: -2176493/995328} [0.1s] fast {1: -2176493/995328} [0.0s]
+PASS H fast covariance D2n3-1 (H,T)=(2,0) [periods/periods] fast {1: 12835/2592}, transformed {1: -12835/2592}, factor -1
+PASS H fast = evaluate D2n3-1 (H,T)=(2,0) [scalar-periods] evaluate {1: -12835/2592} [0.1s] fast {1: -12835/2592} [0.0s]
+PASS H fast covariance D2n3-1 (H,T)=(2,0) [periods/periods] fast {1: 169175/373248}, transformed {1: -169175/373248}, factor -1
+PASS H fast = evaluate D2n3-1 (H,T)=(2,0) [scalar-periods] evaluate {1: -169175/373248} [0.1s] fast {1: -169175/373248} [0.0s]
+PASS H fast covariance D2n3-1 (H,T)=(2,0) [periods/periods] fast {1: 77575/1024}, transformed {1: -77575/1024}, factor -1
+PASS H fast = evaluate D2n3-1 (H,T)=(2,0) [scalar-periods] evaluate {1: -77575/1024} [0.1s] fast {1: -77575/1024} [0.0s]
+PASS H fast covariance D2n3-1 (H,T)=(2,0) [periods/periods] fast {1: 79195/1728}, transformed {1: 79195/1728}, factor 1
+PASS H fast = evaluate D2n3-1 (H,T)=(2,0) [scalar-periods] evaluate {1: 79195/1728} [0.1s] fast {1: 79195/1728} [0.0s]
+PASS H fast covariance D2n3-1 (H,T)=(2,0) [periods/periods] fast {1: -5875/128}, transformed {1: 5875/128}, factor -1
+PASS H fast = evaluate D2n3-1 (H,T)=(2,0) [scalar-periods] evaluate {1: 5875/128} [0.1s] fast {1: 5875/128} [0.0s]
+PASS H fast covariance D2n3-1 (H,T)=(2,0) [periods/periods] fast {1: -13699/13824}, transformed {1: 13699/13824}, factor -1
+PASS H fast = evaluate D2n3-1 (H,T)=(2,0) [scalar-periods] evaluate {1: 13699/13824} [0.1s] fast {1: 13699/13824} [0.0s]
+PASS H fast covariance D2n4-8 (H,T)=(2,0) [periods/periods] fast {1: 994157449/17418240, z3: 87780761/2903040}, transformed {1: 994157449/17418240, z3: 87780761/2903040}, factor 1
+PASS H fast = evaluate D2n4-8 (H,T)=(2,0) [scalar-periods] evaluate {1: 994157449/17418240, z3: 87780761/2903040} [0.2s] fast {1: 994157449/17418240, z3: 87780761/2903040} [0.1s]
+PASS H fast covariance D2n4-8 (H,T)=(1,1) [periods-t1mod/periods-t1mod] fast {pi^2: -242/105, pi^4: 31/70}, transformed {pi^2: 242/105, pi^4: -31/70}, factor -1
+PASS H fast = evaluate D2n4-8 (H,T)=(1,1) [scalar-periods] evaluate {pi^2: 242/105, pi^4: -31/70} [0.7s] fast {pi^2: 242/105, pi^4: -31/70} [2.1s]
+PASS H fast covariance D2n4-6 (H,T)=(2,0) [periods/periods] fast {1: -4894861/100800, z3: 42193/1050}, transformed {1: 4894861/100800, z3: -42193/1050}, factor -1
+PASS H fast = evaluate D2n4-6 (H,T)=(2,0) [scalar-periods] evaluate {1: 4894861/100800, z3: -42193/1050} [0.2s] fast {1: 4894861/100800, z3: -42193/1050} [0.1s]
+PASS H fast covariance D2n4-6 (H,T)=(1,1) [periods-t1mod/periods-t1mod] fast {pi^2: 64/63, pi^4: -4/63}, transformed {pi^2: 64/63, pi^4: -4/63}, factor 1
+PASS H fast = evaluate D2n4-6 (H,T)=(1,1) [scalar-periods] evaluate {pi^2: 64/63, pi^4: -4/63} [1.0s] fast {pi^2: 64/63, pi^4: -4/63} [2.0s]
+PASS H fast covariance D2n4-5 (H,T)=(2,0) [periods/periods] fast {1: -511691063/522547200, z3: 260711/604800}, transformed {1: -511691063/522547200, z3: 260711/604800}, factor 1
+PASS H fast = evaluate D2n4-5 (H,T)=(2,0) [scalar-periods] evaluate {1: -511691063/522547200, z3: 260711/604800} [0.6s] fast {1: -511691063/522547200, z3: 260711/604800} [0.2s]
+PASS H fast covariance D2n4-5 (H,T)=(1,1) [periods-t1mod/periods-t1mod] fast {pi^2: 569/13608, pi^4: -13/5670}, transformed {pi^2: -569/13608, pi^4: 13/5670}, factor -1
+PASS H fast = evaluate D2n4-5 (H,T)=(1,1) [scalar-periods] evaluate {pi^2: -569/13608, pi^4: 13/5670} [1.1s] fast {pi^2: -569/13608, pi^4: 13/5670} [2.4s]
+PASS H fast covariance D2n4-3 (H,T)=(2,0) [periods/periods] fast {1: 16940676667/32659200, z3: 1031692283/680400, z5: -40880033/18144}, transformed {1: -16940676667/32659200, z3: -1031692283/680400, z5: 40880033/18144}, factor -1
+PASS H fast = evaluate D2n4-3 (H,T)=(2,0) [scalar-periods] evaluate {1: -16940676667/32659200, z3: -1031692283/680400, z5: 40880033/18144} [0.4s] fast {1: -16940676667/32659200, z3: -1031692283/680400, z5: 40880033/18144} [0.4s]
+PASS H fast covariance D2n4-3 (H,T)=(1,1) [periods-t1mod/periods-t1mod] fast {pi^2: -3809/840, pi^4: 2943/8960}, transformed {pi^2: -3809/840, pi^4: 2943/8960}, factor 1
+PASS H fast = evaluate D2n4-3 (H,T)=(1,1) [scalar-periods] evaluate {pi^2: -3809/840, pi^4: 2943/8960} [2.4s] fast {pi^2: -3809/840, pi^4: 2943/8960} [2.4s]
+PASS H fast covariance D2n4-4 (H,T)=(2,0) [periods/periods] fast {1: -21393800237/2508226560, z3: -21830971/17418240, z5: 1102975/108864}, transformed {1: 21393800237/2508226560, z3: 21830971/17418240, z5: -1102975/108864}, factor -1
+PASS H fast = evaluate D2n4-4 (H,T)=(2,0) [scalar-periods] evaluate {1: 21393800237/2508226560, z3: 21830971/17418240, z5: -1102975/108864} [0.9s] fast {1: 21393800237/2508226560, z3: 21830971/17418240, z5: -1102975/108864} [0.4s]
+PASS H fast covariance D2n4-4 (H,T)=(1,1) [periods-t1mod/periods-t1mod] fast {pi^2: -1927/270, pi^4: 2261/2880}, transformed {pi^2: 1927/270, pi^4: -2261/2880}, factor -1
+PASS H fast = evaluate D2n4-4 (H,T)=(1,1) [scalar-periods] evaluate {pi^2: 1927/270, pi^4: -2261/2880} [1.5s] fast {pi^2: 1927/270, pi^4: -2261/2880} [3.1s]
+PASS H fast covariance D2n4-4 (H,T)=(2,0) [periods/periods] fast {1: 221806211/544320, z3: 342650597/680400, z5: -1270957/1215}, transformed {1: 221806211/544320, z3: 342650597/680400, z5: -1270957/1215}, factor 1
+PASS H fast = evaluate D2n4-4 (H,T)=(2,0) [scalar-periods] evaluate {1: 221806211/544320, z3: 342650597/680400, z5: -1270957/1215} [0.6s] fast {1: 221806211/544320, z3: 342650597/680400, z5: -1270957/1215} [0.2s]
+PASS H fast covariance D2n4-4 (H,T)=(1,1) [periods-t1mod/periods-t1mod] fast {pi^2: -9812/8505, pi^4: 10769/60480}, transformed {pi^2: -9812/8505, pi^4: 10769/60480}, factor 1
+PASS H fast = evaluate D2n4-4 (H,T)=(1,1) [scalar-periods] evaluate {pi^2: -9812/8505, pi^4: 10769/60480} [2.8s] fast {pi^2: -9812/8505, pi^4: 10769/60480} [3.1s]
+PASS H fast covariance D3n3-4 (H,T)=(3,0) [periods/periods] fast {1: -1740720678947/50791587840, z3: 34145561/1959552}, transformed {1: -1740720678947/50791587840, z3: 34145561/1959552}, factor 1
+PASS H fast = evaluate D3n3-4 (H,T)=(3,0) [scalar-periods] evaluate {1: -1740720678947/50791587840, z3: 34145561/1959552} [0.1s] fast {1: -1740720678947/50791587840, z3: 34145561/1959552} [0.0s]
+PASS H fast covariance D3n3-3 (H,T)=(3,0) [periods/periods] fast {1: 6508361527/43545600, z3: -35059433/268800}, transformed {1: -6508361527/43545600, z3: 35059433/268800}, factor -1
+PASS H fast = evaluate D3n3-3 (H,T)=(3,0) [scalar-periods] evaluate {1: -6508361527/43545600, z3: 35059433/268800} [0.1s] fast {1: -6508361527/43545600, z3: 35059433/268800} [0.0s]
+PASS H fast covariance D3n3-15 (H,T)=(3,0) [periods/periods] fast {1: -1879967209301/12093235200, z3: 2951381233/20995200}, transformed {1: 1879967209301/12093235200, z3: -2951381233/20995200}, factor -1
+PASS H fast = evaluate D3n3-15 (H,T)=(3,0) [scalar-periods] evaluate {1: 1879967209301/12093235200, z3: -2951381233/20995200} [0.1s] fast {1: 1879967209301/12093235200, z3: -2951381233/20995200} [0.1s]
+PASS H fast covariance D3n3-14 (H,T)=(3,0) [periods/periods] fast {1: -555667469713/1058158080, z3: -49791389/90720}, transformed {1: -555667469713/1058158080, z3: -49791389/90720}, factor 1
+PASS H fast = evaluate D3n3-14 (H,T)=(3,0) [scalar-periods] evaluate {1: -555667469713/1058158080, z3: -49791389/90720} [0.1s] fast {1: -555667469713/1058158080, z3: -49791389/90720} [0.0s]
+PASS H fast covariance D3n3-2 (H,T)=(3,0) [periods/periods] fast {1: 15726588583/5971968, z3: -4725268189/2239488}, transformed {1: 15726588583/5971968, z3: -4725268189/2239488}, factor 1
+PASS H fast = evaluate D3n3-2 (H,T)=(3,0) [scalar-periods] evaluate {1: 15726588583/5971968, z3: -4725268189/2239488} [0.1s] fast {1: 15726588583/5971968, z3: -4725268189/2239488} [0.0s]
+PASS H fast covariance D3n3-2 (H,T)=(3,0) [periods/periods] fast {1: -437354489/39191040, z3: -408857/120960}, transformed {1: 437354489/39191040, z3: 408857/120960}, factor -1
+PASS H fast = evaluate D3n3-2 (H,T)=(3,0) [scalar-periods] evaluate {1: 437354489/39191040, z3: 408857/120960} [0.1s] fast {1: 437354489/39191040, z3: 408857/120960} [0.0s]
+SKIP H D4n2: no non-SP graph
+PASS H fast covariance D4n3-11 (H,T)=(4,0) [periods/periods] fast {1: -294051416946127389377/7109196966789120, z3: 248634805615900783/6856864358400}, transformed {1: 294051416946127389377/7109196966789120, z3: -248634805615900783/6856864358400}, factor -1
+PASS H fast = evaluate D4n3-11 (H,T)=(4,0) [scalar-periods] evaluate {1: 294051416946127389377/7109196966789120, z3: -248634805615900783/6856864358400} [0.2s] fast {1: 294051416946127389377/7109196966789120, z3: -248634805615900783/6856864358400} [0.2s]
+PASS H fast covariance D4n3-8 (H,T)=(4,0) [periods/periods] fast {1: 1561584632785729577/31596430963507200, z3: -104353149993059/1523747635200}, transformed {1: -1561584632785729577/31596430963507200, z3: 104353149993059/1523747635200}, factor -1
+PASS H fast = evaluate D4n3-8 (H,T)=(4,0) [scalar-periods] evaluate {1: -1561584632785729577/31596430963507200, z3: 104353149993059/1523747635200} [0.2s] fast {1: -1561584632785729577/31596430963507200, z3: 104353149993059/1523747635200} [0.1s]
+PASS H fast covariance D4n3-22 (H,T)=(4,0) [periods/periods] fast {1: -3742512602593697/601974374400, z3: 21442335918469/4180377600}, transformed {1: 3742512602593697/601974374400, z3: -21442335918469/4180377600}, factor -1
+PASS H fast = evaluate D4n3-22 (H,T)=(4,0) [scalar-periods] evaluate {1: 3742512602593697/601974374400, z3: -21442335918469/4180377600} [0.3s] fast {1: 3742512602593697/601974374400, z3: -21442335918469/4180377600} [0.2s]
+SKIP H D5n2: no non-SP graph
+PASS H fast covariance D3n4-67 (H,T)=(3,0) [periods/periods] fast {1: -885198419787064199/4936942338048000, z3: 19275710653193/95234227200}, transformed {1: -885198419787064199/4936942338048000, z3: 19275710653193/95234227200}, factor 1
+PASS H fast = evaluate D3n4-67 (H,T)=(3,0) [scalar-periods] evaluate {1: -885198419787064199/4936942338048000, z3: 19275710653193/95234227200} [1.9s] fast {1: -885198419787064199/4936942338048000, z3: 19275710653193/95234227200} [150.5s]
+GUARD KILL: rss 2034 MB, wall 757 s

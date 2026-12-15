@@ -1,0 +1,5 @@
+expected (evaluate):         {'pi^3': Fraction(1, 1)}
+fast route='sp':             {'pi^3': Fraction(1, 1)}
+fast default: ValueError     Gaussian pairing implemented for n = 2, 4
+RESULT BUG reproduced
+GUARD: exit 0, peak rss 113 MB, wall 2.1 s

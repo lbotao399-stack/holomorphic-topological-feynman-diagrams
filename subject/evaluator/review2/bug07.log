@@ -1,0 +1,9 @@
+D2n4-1 sp=False (H,T)=(1,1) sources all zero          evaluate {} [saved-source-polynomial] | fast ArithmeticError: calibration failed
+D3n2-1 sp=True (H,T)=(2,1) sources all zero          evaluate {} [series-parallel] | fast {} [sp]
+D3n2-1 sp=True (H,T)=(2,1) sources component 0 zero  evaluate {} [series-parallel] | fast {} [sp]
+D3n4-2 sp=False (H,T)=(2,1) sources component 0 zero  expected {} | fast ArithmeticError: A_0 not of full rank
+D2n4-5 sp=False (H,T)=(1,1) lam=['0', '1/3', '0', '0', '0']  evaluate {} [zero-polynomial] | fast ArithmeticError: A_0 not of full rank
+D2n4-5 sp=False (H,T)=(1,1) lam=['0', '0', '3/2', '0', '-3/2']  evaluate {} [zero-polynomial] | fast ArithmeticError: A_0 not of full rank
+D2n4-12 sp=False (H,T)=(1,1) lam=['1', '0', '0', '0', '0']  evaluate {} [zero-polynomial] | fast ArithmeticError: A_0 not of full rank
+RESULT BUG reproduced (5)
+GUARD: exit 0, peak rss 171 MB, wall 1.0 s

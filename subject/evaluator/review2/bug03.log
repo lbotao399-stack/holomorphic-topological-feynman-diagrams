@@ -1,0 +1,5 @@
+word [(0.7, 0)]     -> {'1': Fraction(2, 3)}  (= word [(0, 0)]: {'1': Fraction(2, 3)}); expected ValueError
+word [(1, 1.9)]     -> {'1': Fraction(-10, 3)}  (= word [(1, 1)]: {'1': Fraction(-10, 3)}); expected ValueError
+word {(0.5, 0): 1}  -> {'1': Fraction(2, 3)}  (= word [(0, 0)]: {'1': Fraction(2, 3)}); expected ValueError
+RESULT BUG reproduced
+GUARD: exit 0, peak rss 5 MB, wall 0.5 s

@@ -1171,6 +1171,39 @@ def _series_cost(G, H, T, lam, w, width, level):
     return (None, None, "no certified series (T=%d, n=%d)" % (T, n), None)
 
 
+NONSP_COUNT_BUDGET = 200_000   # DP states per level of the count |B|; above it the chain count bounds |B|
+
+
+def _nonsp_bound(G, H, T, w):
+    """A priori sizes of the exact non-SP polynomial routes (s08 Prop. 'Cost of exact non-series-parallel
+    evaluation', subject/fast/COST.md): BulkPolynomial numerator P = N0/U^k with the word factors (k = 0 worst
+    case), chain collapse of _scalar_components, period table.  Graph data only, nothing integrated."""
+    cb = _load("htk_fast_cost_bound", REPO / "subject/fast/cost_bound.py")
+    n, N = G.loops, G.ne
+    b = cb.apriori(G, H, T, k=0, wl=len(w), budget=NONSP_COUNT_BUDGET)
+    size = n * n - 1
+    if T == 0 or (n in (2, 4) and H >= 2):
+        algorithm = {"method": "linear_minor" if T == 0 else "gaussian_minor", "size": size,
+                     "determinants": 1 if T == 0 else (N if n == 2 else N * N),
+                     "entries": "linear forms in N times", "minor_terms_max": b["minor_terms_max"]}
+        if size <= LAPLACE_MAX:
+            algorithm.update(laplace_steps_max=b["laplace_steps_full"], laplace_products_max=b["laplace_products_full"])
+        else:
+            algorithm.update(bareiss_products_max=b["bareiss_products_max"])
+    else:
+        algorithm = {"method": "pfaffian", "topological_minors": comb(N - 1, n), "holomorphic_minor_size": N - 1 - n}
+    return {"numerator_degree": b["degree"], "numerator_degree_formula": "n^2-1-nT/2-nk+n|w|, k = U-division exponent",
+            "edge_degree_max": b["edge_degree_max"], "chain_degree_max": b["chain_degree_max"],
+            "core_edges": b["chains"], "core_edges_max": 3 * n - 3 if n >= 2 else 1, "chain_lengths": b["lengths"],
+            "exponent_vectors": b["alpha"], "exponent_vectors_matroid": b["alpha_matroid"],
+            "exponent_vectors_chain": b["alpha_chain"], "exponent_vectors_power": b["alpha_power"],
+            "period_table_entries": b["alpha"], "monomials": b["monomials"], "monomials_chain": b["monomials_chain"],
+            "beta_factors_per_monomial": b["beta_factors_per_monomial"],
+            "collapse_operations": (N + b["chains"]) * b["monomials"], "determinant": algorithm,
+            "previous_bound": {"exponent_vectors_s07": b["alpha_old_s07"], "monomials_s08": b["monomials_old_s08"],
+                               "q'": b["q_old"]}}
+
+
 def cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, method="auto", *, cutoffs=None,
                   width=None, level=None, boundary=None, polynomial_budget=1, escalate=True, rss_limit=1500,
                   wall_limit=None):
@@ -1267,10 +1300,15 @@ def cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
                    measured=_measured(D, n, T, ("series-parallel",)))
         return out
     label, kind, statement, bound = _series_cost(G, H, T, lam, w, width, level)
-    out.update(route="exact-attempts", kind="exact", guard=guard,
+    out.update(route="exact-attempts", kind="exact", guard=guard, bound=_nonsp_bound(G, H, T, w),
                statement="BulkPolynomial (budget polynomial_budget*(1e6, 3e6, 1e5) terms, then ESCALATION_OPTIONS) and "
-                         "scalar periods, each attempt in a guarded child: wall <= wall_limit, RSS <= rss_limit; "
-                         "no a priori bound: measured",
+                         "scalar periods, each attempt in a guarded child: wall <= wall_limit, RSS <= rss_limit. "
+                         "A priori sizes (s08 Prop. 'Cost of exact non-series-parallel evaluation', "
+                         "subject/fast/COST.md): numerator P = N0/U^k homogeneous of degree n^2-1-nT/2-nk+n|w|; "
+                         "sum_{e in S} a_e <= (n-k+|w|) r*(S) - cc*(S) for every edge set S, chain sums "
+                         "<= n-1-k+|w|; period-table entries #alpha <= |B| <= [x^d](1+...+x^(n-1+|w|))^m, m <= 3n-3 "
+                         "core edges; monomials <= sum_B prod_c binom(beta_c+l_c-1, l_c-1); N-m Beta factors per "
+                         "monomial; k = 0 worst case. Wall/RSS: guard and measured class",
                measured=_measured(D, n, T, _NON_SP_EXACT))
     if method == "auto" and label is not None:
         out["fallback"] = {"route": label, "kind": kind, "statement": statement, "bound": bound}

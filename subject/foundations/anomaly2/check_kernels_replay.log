@@ -1,0 +1,21 @@
+H=1 done (0.1 s)
+H=2 done (0.2 s)
+   S5 control (1, 3, 3) split terms 1 covariance in a single term: False
+   S5 control (2, 2, 3) split terms 2 covariance in a single term: True
+H=3 done (0.6 s)
+   S5 control (1, 4, 4) split terms 1 covariance in a single term: False
+   S5 control (2, 3, 4) split terms 3 covariance in a single term: True
+   S5 control (3, 3, 3) split terms 2 covariance in a single term: True
+H=4 done (3.2 s)
+H=5 done (4.2 s)
+S1 currents                                          22/22
+S2 cycle sign                                        23/23
+S3 orientation                                       7/7
+S4 Jacobian                                          33/33
+S5 averages                                          7/7
+S5 control: |split| >= 2, single split term not mean-averaged 3/3
+S6 closed form = evaluate (anomaly sources)          33/33
+S6 closed form = evaluate (general sources)          33/33
+S7 Operatope (96) = -K                               4/4
+RESULT check_kernels: PASS  (4.3 s)
+GUARD: exit 0, peak rss 126 MB, wall 5.2 s

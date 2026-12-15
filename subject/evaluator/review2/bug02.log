@@ -1,0 +1,6 @@
+lam=None                   non-admissible graph: value {} (sparsity-zero)         | admissible control: ValueError (expected ValueError/TypeError)
+float rows                 non-admissible graph: value {} (sparsity-zero)         | admissible control: TypeError (expected ValueError/TypeError)
+2 rows (nv-1 = 5 needed)   non-admissible graph: value {} (sparsity-zero)         | admissible control: ValueError (expected ValueError/TypeError)
+nv rows, not balanced      non-admissible graph: value {} (sparsity-zero)         | admissible control: ValueError (expected ValueError/TypeError)
+RESULT BUG reproduced (4 inputs accepted)
+GUARD: exit 0, peak rss 5 MB, wall 0.5 s

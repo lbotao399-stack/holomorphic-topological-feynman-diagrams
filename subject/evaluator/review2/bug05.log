@@ -1,0 +1,6 @@
+dict, unbalanced root    evaluate: ValueError   fast: value {'1': Fraction(-1, 1)}
+float 0.1                evaluate: TypeError    fast: value {'1': Fraction(-23418718062326579, 18014398509481984)}
+lam at H=0               evaluate: ValueError   fast: value {'pi^1': Fraction(1, 1)}
+exact value at lam=[[1/10,1],[3,4]]: {'1': Fraction(-13, 10)}
+RESULT BUG reproduced (3 inputs accepted by fast, rejected by evaluate)
+GUARD: exit 0, peak rss 6 MB, wall 0.5 s

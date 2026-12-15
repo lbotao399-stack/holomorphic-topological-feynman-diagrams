@@ -1,0 +1,5 @@
+evaluate (exact): pi^2 coefficient has 321-digit numerator  [0.0 s]
+fast route='symbolic' = evaluate: True  [5.4 s]
+fast default (t1mod): OverflowError: int too large to convert to float  [17.5 s]
+RESULT BUG reproduced
+GUARD: exit 0, peak rss 495 MB, wall 23.9 s

@@ -1,0 +1,38 @@
+----------------------------------------------------------------------------------------------------
+Step 1: sigma = (f, g), sigma^* dz = df in (dz) <=> df/dzbar = df/du = 0;  sigma^2 = id => f o f = id, f in Aut(C) = affine
+   f, Fix(f): [(b - z, [b/2]), (z, 'C')]
+PASS Step 1a: f = z (Fix C) or f = -z + b (Fix one point)
+PASS Step 1b: f = id, h = g - u: h(g(u)) = -h(u) (g^2 = id) => g(z,.) has a fixed point (IVT), Fix(sigma) -> C onto  proof Step 1 lists only f; the g-part needs this (continuity of g)
+   Fix id        : all
+   Fix (z,-u)    : [{u: 0}]
+   Fix (-z,-u)   : [{u: 0, x: 0, y: 0}]
+   Fix (-z+b,-u) : [{u: 0, x: b/2 - I*y}]
+PASS Step 1c: R_S(z,u) = (zbar,u): R_S^* dz = dzbar not in (dz)
+----------------------------------------------------------------------------------------------------
+Step 2: d' phi_R^* P mod (dz_x, dz_y), phi_R(x,y) = x - R y
+   P_text, d' = dbar + 1 d_u, R = id         : d'phi^*P mod dz = 0
+   P_text, d' = dbar + 1 d_u, R = (z,-u)     : d'phi^*P mod dz = 0
+   P_text, d' = dbar + 1 d_u, R = (-z,-u)    : d'phi^*P mod dz = 0
+   P_text, d' = dbar + 1 d_u, R = (-z+b,-u)  : d'phi^*P mod dz = 0
+   P_text, d' = dbar + 1 d_u, R_S = (zbar,u) : d'phi^*P mod dz = {('du_x', 'dzb_y'): -3*(z_y - zb_x)**2/(4*(u_x**2 - 2*u_x*u_y + u_y**2 - z_x*z_y + z_x*zb_x + z_y*zb_y - zb_x*zb_y)**(5/2)), ('dzb_y', 'du_y'): -3*(z_y - zb_x)**2/(4*(u_x**2 - 2*u_x*u_y + u_y**2 - z_x*z_y + z_x*zb_x + z_y*zb_y - zb_x*zb_y)**(5/2)), ('dzb_x', 'dzb_y'): -3*(u_x - u_y)*(z_y - zb_x)/(8*(u_x**2 - 2*u_x*u_y + u_y**2 - z_x*z_y + z_x*zb_x + z_y*zb_y - zb_x*zb_y)**(5/2))}
+   P_heat, d' = dbar + 1/2 d_u, R = id         : d'phi^*P mod dz = 0
+   P_heat, d' = dbar + 1/2 d_u, R = (z,-u)     : d'phi^*P mod dz = 0
+   P_heat, d' = dbar + 1/2 d_u, R = (-z,-u)    : d'phi^*P mod dz = 0
+   P_heat, d' = dbar + 1/2 d_u, R = (-z+b,-u)  : d'phi^*P mod dz = 0
+   P_heat, d' = dbar + 1/2 d_u, R_S = (zbar,u) : d'phi^*P mod dz = {('dzb_x', 'dzb_y'): 3*(u_x - u_y)*(z_y - zb_x)/(2*(u_x**2 - 2*u_x*u_y + u_y**2 - z_x*z_y + z_x*zb_x + z_y*zb_y - zb_x*zb_y)**(5/2)), ('du_x', 'dzb_y'): 3*(z_y - zb_x)**2/(2*(u_x**2 - 2*u_x*u_y + u_y**2 - z_x*z_y + z_x*zb_x + z_y*zb_y - zb_x*zb_y)**(5/2)), ('dzb_y', 'du_y'): 3*(z_y - zb_x)**2/(2*(u_x**2 - 2*u_x*u_y + u_y**2 - z_x*z_y + z_x*zb_x + z_y*zb_y - zb_x*zb_y)**(5/2))}
+PASS Step 2a: direct, (z,-u), (-z,-u), (-z+b,-u) images: d'phi^*P == 0 mod (dz) (both propagator conventions)
+PASS Step 2b: eq:bdryhol line 1 (u read as U = u_x - u_y): d'phi_{R_S}^*P mod dz = stated, every component  components [('du_x', 'dzb_y'), ('dzb_x', 'dzb_y'), ('dzb_y', 'du_y')]
+PASS Step 2c: heat-kernel convention (d' = dbar + 1/2 d_u): Schwarz image also != 0 mod dz  {('dzb_x', 'dzb_y'): 3*(u_x - u_y)*(z_y - zb_x)/(2*(u_x**2 - 2*u_x*u_y + u_y**2 - z_x*z_y + z_x*zb_x + z_y*zb_y - zb_x*zb_y)**(5/2)), ('du_x', 'dzb_y'): 3*(z_y - zb_x)**2/(2*(u_x**2 - 2*u_x*u_y + u_y**2 - z_x*z_y + z_x*zb_x + z_y*zb_y - zb_x*zb_y)**(5/2)), ('dzb_y', 'du_y'): 3*(z_y - zb_x)**2/(2*(u_x**2 - 2*u_x*u_y + u_y**2 - z_x*z_y + z_x*zb_x + z_y*zb_y - zb_x*zb_y)**(5/2))}
+PASS Step 2d: d_Z a = -3Zb^2/(4r^5), d_Z b = 3U Zb/(8r^5), a = Zb/(2r^3), b = -U/(4r^3)
+PASS Step 2e: phi_{R_S}^* dz = dz_x - dzb_y
+PASS Step 2f: int_0^oo t^{-5/2} e^{-r^2/t} dt = sqrt(pi)/(2 r^3)  heat-kernel P = (sqrt(pi)/2)(u dzb - zb du)/r^3; the text P = (2 zb du - u dzb)/(4 r^3) is the d'=dbar+d_u normalisation
+----------------------------------------------------------------------------------------------------
+Step 3: Gaussian, Re z plain incidence, Im z signed incidence on Schwarz edges
+PASS Step 3a: one free vertex, direct + Schwarz edge to w: min Q = -(w - wbar)^2/(t_a+t_b) (w^2, wbar^2 present)  min Q = 4*Y**2/(t_a + t_b)
+PASS Step 3b: exact <x x^T> = A_x^-1/2, <y y^T> = A_y^-1/2 (sympy integration)
+PASS Step 3c: eq:bdryhol line 2: <z z>_c = (A_x^-1 - A_y^-1)/2 != 0  A_x - A_y = [0, -20/13, -20/13, 0], <zz>_c = [869211/4999385, 2343033/9998770, 2343033/9998770, 1075599/4999385]
+PASS Step 3d: control, edge b direct (By = Bx): <z z>_c = 0
+PASS Step 3e: random graphs, Schwarz edge between free vertices <=> <zz>_c != 0  123/123 (56 with Schwarz)
+====================================================================================================
+v10e: 0 FAIL; wall 3.9 s
+GUARD: exit 0, peak rss 84 MB, wall 4.7 s

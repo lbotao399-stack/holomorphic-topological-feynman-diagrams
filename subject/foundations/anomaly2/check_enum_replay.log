@@ -1,0 +1,15 @@
+H=1 |V|=2 |I|=3: labelled tree+2 candidates 1; iso classes of connected 2-loop multigraphs 1 (admissible 1, not admissible 0)
+      admissible labelled candidates 1; admissible classes = [(1, 1, 1)] ; Theorem A = [(1, 1, 1)] ; pebble game = own test on n/a/1 classes ; OK
+H=2 |V|=4 |I|=5: labelled tree+2 candidates 42; iso classes of connected 2-loop multigraphs 11 (admissible 1, not admissible 10)
+      admissible labelled candidates 6; admissible classes = [(1, 2, 2)] ; Theorem A = [(1, 2, 2)] ; pebble game = own test on 11/11 classes ; OK
+H=3 |V|=6 |I|=7: labelled tree+2 candidates 720; iso classes of connected 2-loop multigraphs 110 (admissible 2, not admissible 108)
+      admissible labelled candidates 17; admissible classes = [(1, 3, 3), (2, 2, 3)] ; Theorem A = [(1, 3, 3), (2, 2, 3)] ; pebble game = own test on 110/110 classes ; OK
+H=4 |V|=8 |I|=9: labelled tree+2 candidates 9338; iso classes of connected 2-loop multigraphs 1067 (admissible 3, not admissible 1064)
+      admissible labelled candidates 41; admissible classes = [(1, 4, 4), (2, 3, 4), (3, 3, 3)] ; Theorem A = [(1, 4, 4), (2, 3, 4), (3, 3, 3)] ; pebble game = own test on 1067/1067 classes ; OK
+H=5 |V|=10 |I|=11: labelled tree+2 candidates 109710; iso classes of connected 2-loop multigraphs 10218 (admissible 4, not admissible 10214)
+      admissible labelled candidates 85; admissible classes = [(1, 5, 5), (2, 4, 5), (3, 3, 5), (3, 4, 4)] ; Theorem A = [(1, 5, 5), (2, 4, 5), (3, 3, 5), (3, 4, 4)] ; pebble game = own test on 10218/10218 classes ; OK
+count |G_{H,0}(2)| = sum_c (c+1-ceil((2H+1-c)/2)) = round((H+2)^2/12), H<=40: True
+|G_{H,0}(2)| = p_{<=3}(H-1) = (H+2)^2/12 - 7/72 + (-1)^(H-1)/8 + (2/9)c_3(H-1), H<=40: True
+counts H=1..12: [1, 1, 2, 3, 4, 5, 7, 8, 10, 12, 14, 16]
+RESULT check_enum: PASS  (54.7 s)
+GUARD: exit 0, peak rss 167 MB, wall 55.8 s

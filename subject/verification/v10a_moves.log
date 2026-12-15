@@ -1,0 +1,136 @@
+----------------------------------------------------------------------------------------------------
+A. enumeration of frak G (2-connected loopless multigraphs, |E|>=2) by ear augmentation, own IR canonical form   [t=0.0s]
+counts |E|=2..12: [1, 2, 3, 6, 14, 32, 90, 279, 942, 3468, 13777]
+PASS A1 every enumerated graph 2-connected, loopless
+PASS A2 brute force (all multisets, networkx multigraph isomorphism) = ear enumeration, |E|<=7  bf [1, 2, 3, 6, 14, 32]
+PASS A3 simple members with |V|<=7 = networkx graph atlas biconnected graphs, every |E|<=12  [(3, 1), (4, 1), (5, 2), (6, 4), (7, 7), (8, 15), (9, 35), (10, 63), (11, 90), (12, 99)]
+----------------------------------------------------------------------------------------------------
+B. lem:reach-critical: closure, local confluence (<=1 step each side), table rows; labelled joins   [t=5.2s]
+graphs |E|<=11: 4837; moves (closure checks): 24873; move pairs: 72142
+row counts: {'S,S adjacent u=w': 3, 'P,P sharing an edge': 17310, 'S,S adjacent u!=w': 2316, 'S,S nonadjacent': 7755, 'S,P': 20758, 'P,P disjoint': 24000}
+PASS B1 closure: G'in frak G, |E'|=|E|-1  24873/24873
+PASS B2 every pair joinable in <=1 step each side (up to isomorphism)  72142/72142
+PASS B3 row: S,S nonadjacent: S_v2 G1 = S_v1 G2, |V|>=4  failures 0
+PASS B3 row: S,S adjacent u!=w: G1 iso G2  failures 0
+PASS B3 row: S,S u=w: G=C3, G1 iso G2 iso B2  failures 0
+PASS B3 row: S,P: v in boundary of e  failures 0
+PASS B3 row: S,P: P_ef G1 = S_v G2, |E|>=4  failures 0
+PASS B3 row: P,P disjoint: P_e'f' G1 = P_ef G2, |E|>=4  failures 0
+PASS B3 row: P_ef,P_eg: G1 iso G2  failures 0
+PASS B4 labelled (edge sets, alpha labels) joins in <=1 step except exactly at C3 and B3  failing classes ['C3', 'B3']
+----------------------------------------------------------------------------------------------------
+C. thm:reach-nf over isomorphism classes, all move orders (DP over the reduction graph), |E|<=12   [t=7.7s]
+PASS C1 nf unique for every G (all orders)  18614 graphs, 17867 with >=2 distinct successor classes
+PASS C2 irreducible <=> B2 or (simple, min degree >=3)  46 irreducible classes
+PASS C3 #S = |V|-|V_C|, #P = h-h_C on every path
+----------------------------------------------------------------------------------------------------
+C'. labelled normal form, all orders (DFS with memo), |E|<=9: unique C[c->N_c], alpha_C, Beta products   [t=12.2s]
+{'graphs': 427, 'states': 71543, 'products equal as free linear forms': 72, 'B2': 363, 'B2 product unique': 363, 'C!=B2': 64, 'C!=B2 labelled final unique': 64, 'C!=B2 product unique': 64, 'C!=B2 product unique as free linear forms': 64, 'C!=B2 alpha_C, N_c SP, partition': 64}
+PASS C4 C!=B2: labelled nf (V_C, edge sets N_c, labels) identical over all orders  64/64
+PASS C5 C!=B2: alpha_C(c) = sum_{N_c} alpha - q h(N_c), N_c two-terminal SP (v9lib.sp_tree), G = C[c->N_c]
+PASS C6 formal Beta products (Gamma multisets, modulo sum alpha = q h) path-independent: C!=B2 (beta_Gamma), B2 (bigon included)  64 + 363 classes
+----------------------------------------------------------------------------------------------------
+C''. atlas graphs (17,236; graphs.json as data): 6 random orders each   [t=23.7s]
+{'graphs': 17236, 'nf iso over orders': 17236, 'product equal': 17236, 'C!=B2': 15818, 'labelled equal': 15818, 'alpha_C ok': 15818}
+PASS C7a atlas graphs with |E|<=12: random-order nf = DP nf (all orders)  117/117
+PASS C7 atlas: nf isomorphic over 6 orders  17236/17236
+PASS C8 atlas C!=B2: labelled nf and alpha_C equal over orders  15818/15818
+PASS C9 atlas: formal Gamma products (modulo sum alpha = q h) equal over orders (bigon factor included)  17236/17236
+   eq:reach-atlas (D,n)=(2,3): |G|=3, B2=2, #classes=2, other classes (name or (|V|,|E|)): [(1, 'K4')]
+PASS C10 eq:reach-atlas row (2,3): |G|, B2, #classes, listed class counts
+   eq:reach-atlas (D,n)=(2,4): |G|=13, B2=5, #classes=5, other classes (name or (|V|,|E|)): [(4, 'K4'), (2, 'W4'), (1, 'prism'), (1, 'K33')]
+PASS C10 eq:reach-atlas row (2,4): |G|, B2, #classes, listed class counts
+   eq:reach-atlas (D,n)=(2,5): |G|=70, B2=12, #classes=14, other classes (name or (|V|,|E|)): [(20, 'K4'), (13, 'W4'), (6, 'G610'), (5, 'K5-e'), (3, '(6,10)')]
+PASS C10 eq:reach-atlas row (2,5): |G|, B2, #classes, listed class counts
+DISAGREE eq:reach-atlas row (2,5) 'largest other classes' [('K4', 20), ('W4', 13), ('K5-e', 5)]  omits [('G610', 6)]
+   eq:reach-atlas (D,n)=(2,6): |G|=608, B2=39, #classes=69, other classes (name or (|V|,|E|)): [(95, 'K4'), (86, 'W4'), (62, 'G610'), (41, 'K5-e'), (23, '(6,11)')]
+PASS C10 eq:reach-atlas row (2,6): |G|, B2, #classes, listed class counts
+   eq:reach-atlas (D,n)=(2,7): |G|=7222, B2=136, #classes=499, other classes (name or (|V|,|E|)): [(513, 'W4'), (508, 'G610'), (478, 'K4'), (330, 'K5-e'), (323, '(6,11)')]
+PASS C10 eq:reach-atlas row (2,7): |G|, B2, #classes, listed class counts
+   eq:reach-atlas (D,n)=(3,3): |G|=16, B2=10, #classes=2, other classes (name or (|V|,|E|)): [(6, 'K4')]
+PASS C10 eq:reach-atlas row (3,3): |G|, B2, #classes, listed class counts
+   eq:reach-atlas (D,n)=(3,4): |G|=230, B2=66, #classes=5, other classes (name or (|V|,|E|)): [(83, 'K4'), (42, 'W4'), (28, 'prism'), (11, 'K33')]
+PASS C10 eq:reach-atlas row (3,4): |G|, B2, #classes, listed class counts
+   eq:reach-atlas (D,n)=(3,5): |G|=6856, B2=618, #classes=19, other classes (name or (|V|,|E|)): [(1391, 'K4'), (1190, 'W4'), (681, 'G610'), (652, 'prism'), (456, '(7,11)')]
+PASS C10 eq:reach-atlas row (3,5): |G|, B2, #classes, listed class counts
+   eq:reach-atlas (D,n)=(4,3): |G|=42, B2=22, #classes=2, other classes (name or (|V|,|E|)): [(20, 'K4')]
+PASS C10 eq:reach-atlas row (4,3): |G|, B2, #classes, listed class counts
+   eq:reach-atlas (D,n)=(4,4): |G|=1798, B2=317, #classes=5, other classes (name or (|V|,|E|)): [(622, 'K4'), (388, 'prism'), (358, 'W4'), (113, 'K33')]
+PASS C10 eq:reach-atlas row (4,4): |G|, B2, #classes, listed class counts
+   eq:reach-atlas (D,n)=(5,3): |G|=116, B2=60, #classes=2, other classes (name or (|V|,|E|)): [(56, 'K4')]
+PASS C10 eq:reach-atlas row (5,3): |G|, B2, #classes, listed class counts
+   eq:reach-atlas (D,n)=(6,3): |G|=242, B2=111, #classes=2, other classes (name or (|V|,|E|)): [(131, 'K4')]
+PASS C10 eq:reach-atlas row (6,3): |G|, B2, #classes, listed class counts
+----------------------------------------------------------------------------------------------------
+D. prop:reach-spqr: own triconnected components (split pairs + merge)   [t=44.6s]
+  frak G |E|<=10: {'graphs': 1369, 'R-skeletons equal': 1369, 'nf=B2 <=> no R': 1369, 'R nodes simple 3-connected': 1369, 'leaves R': 294, 'S: no consecutive real': 294, 'P: <=1 real': 294, 'C!=B2': 294}; R-node count distribution {0: 1075, 1: 293, 2: 1}
+  atlas: {'graphs': 17236, 'R-skeletons equal': 17236, 'nf=B2 <=> no R': 17236, 'R nodes simple 3-connected': 17236, 'leaves R': 15818, 'S: no consecutive real': 15818, 'P: <=1 real': 15818, 'C!=B2': 15818}; R-node count distribution {0: 1418, 1: 14809, 2: 996, 3: 13}
+  random 2-sums of K4/W4/prism/K33/K5 + subdivisions/parallels: {'nf iso (2 orders)': 400, 'graphs': 400, 'R-skeletons equal': 400, 'nf=B2 <=> no R': 400, 'leaves R': 400, 'S: no consecutive real': 400, 'P: <=1 real': 400, 'R nodes simple 3-connected': 400, 'C!=B2': 400}; R-node count distribution {2: 207, 3: 193}
+PASS D1 R-skeletons equal  failures 0
+PASS D1 nf=B2 <=> no R  failures 0
+PASS D1 leaves R  failures 0
+PASS D1 S: no consecutive real  failures 0
+PASS D1 P: <=1 real  failures 0
+PASS D1 R nodes simple 3-connected  failures 0
+PASS D2 Step 3: every bridge beta (|E(beta)|>=2) of a separation pair {x,y} of an irreducible C: K4 minor in beta+xy  706 non-bigon nf classes, 559 separation pairs, 1132 bridges
+----------------------------------------------------------------------------------------------------
+E. thm:reach: closed classes, closure counterexample, nf=B2 <=> no K4 minor <=> SP; admissible graphs in frak G   [t=56.0s]
+PASS E1 G ->* Cl <=> nf(G) in Cl, Cl = S/P-closure of random sets  6000/6000 (400 graphs x 15 classes)
+PASS E2 nf(H) = nf(G) for every H in Reach(G) (500 random G)
+PASS E3 closure needed: Cl={K4 with one edge subdivided once}, G (subdivided twice): G -> Cl, nf(G)=K4 not in Cl, Cl not closed
+PASS E4 frak G |E|<=10: nf=B2 <=> no K4 minor (deletion/contraction search) <=> SP (TTSP at every edge)  1369/1369, nf=B2: 1075
+{'graphs': 17236, 'in frak G (2-conn, simple)': 17236, 'nf=B2 <=> SP': 17236, 'K4 tested': 721, 'nf=B2 <=> no K4': 721}
+PASS E5 atlas: every admissible graph 2-connected and simple (in frak G)
+PASS E6 atlas: nf=B2 <=> SP (TTSP); nf=B2 <=> no K4 minor (|V|<=8)  17236/17236; 721/721
+----------------------------------------------------------------------------------------------------
+F. prop:reach-cost: #moves, linear-time worklist, #alpha_C   [t=63.4s]
+PASS F1 frak G |E|<=12: #moves = |E|-|E_C| <= |E|-2 (every path)
+PASS F2 atlas: #moves <= Dn-1 <= 2|V|-5  17236/17236; equality #moves=Dn-1 (nf=B2): 1418
+PASS F3 worklist algorithm = labelled reduction (|V_C|, |E_C|, #moves), 3000 random 2-connected multigraphs
+   |E|~   100: ops/(|V|+|E|) = [3.06, 3.0, 2.53] ; microseconds/(|V|+|E|) = [0.33, 0.27, 0.27]
+   |E|~  1000: ops/(|V|+|E|) = [2.71, 2.52, 2.69] ; microseconds/(|V|+|E|) = [0.31, 0.27, 0.26]
+   |E|~ 10000: ops/(|V|+|E|) = [2.66, 2.67, 2.62] ; microseconds/(|V|+|E|) = [0.3, 0.28, 0.27]
+   |E|~100000: ops/(|V|+|E|) = [2.65, 2.64, 2.64] ; microseconds/(|V|+|E|) = [0.35, 0.36, 0.39]
+PASS F4 #alpha_C <= binom(q h_C - 1, |E_C|-1), K4, edge 01 subdivided, q=3  8 convergent alpha, 8 distinct alpha_C (all in Z_{>0}), bound 56
+PASS F4 #alpha_C <= binom(q h_C - 1, |E_C|-1), K4, edge 01 doubled, q=3  8 convergent alpha, 8 distinct alpha_C (all in Z_{>0}), bound 56
+PASS F4 #alpha_C <= binom(q h_C - 1, |E_C|-1), K4, edge 01 doubled, q=4  101 convergent alpha, 70 distinct alpha_C (all in Z_{>0}), bound 462
+   D2n3-1 (2,0), q'=8, h(N_c)=[0, 0, 0, 0, 0, 0]: 18249 convergent alpha, #alpha_C=5425, alpha_C in Z: True, >0: True, binom(q'h_C-1,5)=33649.0
+PASS F5 T=0 admissible (D2n3 K4 core, q'=8): alpha_C in Z_{>0}, #alpha_C <= binom(q'h_C-1,|E_C|-1)
+   D2n4-5 (1,1), q'=7.5, h(N_c)=[0, 0, 1, 0, 0, 0]: 346974 convergent alpha, #alpha_C=5222, alpha_C in Z: False, >0: True, binom(q'h_C-1,5)=23187.6
+PASS F6 T=1 (D2n4 K4 core, q'=15/2): alpha_C > 0, #alpha_C <= Gamma-binomial binom(q'h_C-1,|E_C|-1)
+DISAGREE prop:reach-cost Step 3 'alpha_C in Z^{E_C}_{>0}': false at T=1  D2n4-5, q'=15/2: alpha_C(c) = alpha(N_c) - q' h(N_c) in 1/2+Z for the N_c with h(N_c)=1; q'h_C = 45/2, binom(q'h_C-1,|E_C|-1) has non-integer top 43/2
+----------------------------------------------------------------------------------------------------
+H. prop:reach-y0: states (G,S); S_v (v in S adds N(v) to S), P, Y0_v (deg 3, |N(v)|=3, v not in S)   [t=73.7s]
+   left  S3 S2 S5 S4 (P moves not inserted): ['S3', 'S2', "('S', 5) not applicable"] -> None
+   right Y0_5 Y0_4 (P moves not inserted): ['Y05', 'Y04'] -> ([(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (2, 3)], [0, 1, 2, 3])
+   left  S3 S2 S5 S4 (P moves inserted): ['S3', 'S2', 'S5', 'S4'] -> ('B2', [0, 1])
+   right Y0_5 Y0_4 (P moves inserted): ['Y05', 'Y04'] -> ('K4', [0, 1, 2, 3])
+PASS H0 eq:reach-y0 sequences reach B2 and K4 once P moves are interleaved
+DISAGREE eq:reach-y0 left 'S_3, then S_2 S_5 S_4 -> B2'  S_5 not applicable after S_3 S_2 (vertex 5 has edges 15,45,45: degree 3); a P move on the doubled edge 45 is needed: S_3 S_2 P S_5 S_4 -> B2
+DISAGREE eq:reach-y0 right 'Y0_5 Y0_4 -> K4' (and Step 2 'Y0_4 -> K4')  Y0_4 gives K4 plus a second edge 23 (7 edges); K4 after one P move
+PASS H1 Y0_5 Theta_{3,2,2}: edges 01,04,24,34,12,23,13
+PASS H2 after Y0_5: S_0 -> K4 (S=V); Y0_4 -> K4 + parallel edge 23, then P -> K4 (S=V)  Y0_4 result edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (2, 3)]
+PASS H3 S_3: sources 4,5 added, S=V
+PASS H4 Theta_{3,2,2}, S={0,1,2,3}: reachable irreducible states include B2 and K4 (S=V)  13 states, irreducible: [('B2', True), ('K4', True)]
+PASS H4b Step 1/3: from S_3 only B2, from Y0_5 only K4 (pair (S_3, Y0_5) not joinable)
+   D2n5-11 Y0_4 Y0_3 Y0_6 Y0_5 S_2 (left to right, P moves not inserted): ['Y04', 'Y03', "('Y0', 6) not applicable"] -> None
+   D2n5-11 Y0_4 Y0_3 Y0_6 Y0_5 S_2 (left to right, P moves inserted): ['Y04', 'Y03', 'Y06', 'Y05', 'S2'] -> B2
+   D2n5-11 Y0_2 S_0 (left to right, P moves not inserted): ['Y02', 'S0'] -> K5
+   D2n5-11 Y0_2 S_0 (left to right, P moves inserted): ['Y02', 'S0'] -> K5
+PASS H5 D2n5-11 (S empty): reachable irreducible states include B2 and K5  62 states, irreducible classes ['B2', 'K5']
+DISAGREE prop:reach-y0 Step 3, D2n5-11 'Y0_4 Y0_3 Y0_6 Y0_5 S_2 -> B2'  Y0_6 not applicable after Y0_4 Y0_3 (doubled edges 25, 56, 26); with P moves interleaved the sequence reaches B2
+PASS H6 D2n5-11: Y0_2 then S_0 gives K5 (min degree 4) without P moves
+   calc:reach (D,n)=(2,3): |G|=3, |SP|=2 (text 2), |B|=3 (text 3)   [t=74s]
+   calc:reach (D,n)=(2,4): |G|=13, |SP|=5 (text 5), |B|=13 (text 13)   [t=74s]
+   calc:reach (D,n)=(2,5): |G|=70, |SP|=12 (text 12), |B|=62 (text 62)   [t=74s]
+   calc:reach (D,n)=(2,6): |G|=608, |SP|=39 (text 39), |B|=426 (text 426)   [t=75s]
+   calc:reach (D,n)=(3,3): |G|=16, |SP|=10 (text 10), |B|=11 (text 11)   [t=75s]
+   calc:reach (D,n)=(3,4): |G|=230, |SP|=66 (text 66), |B|=77 (text 77)   [t=78s]
+   calc:reach (D,n)=(4,3): |G|=42, |SP|=22 (text 22), |B|=23 (text 23)   [t=78s]
+   calc:reach (D,n)=(5,3): |G|=116, |SP|=60 (text 60), |B|=61 (text 61)   [t=89s]
+   calc:reach (D,n)=(6,3): |G|=242, |SP|=111 (text 111), |B|=112 (text 112)   [t=202s]
+PASS H7 calc:reach rows |SP|, |B| (S,P,Y0; sources = bivalent vertices) = text, 9 columns
+====================================================================================================
+v10a: 0 FAIL, 5 DISAGREE; wall 201.8 s
+GUARD: exit 0, peak rss 648 MB, wall 203.2 s
+EXIT 0

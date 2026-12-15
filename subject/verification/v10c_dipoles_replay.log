@@ -1,0 +1,34 @@
+----------------------------------------------------------------------------------------------------
+thm:A8int: two of (kappa, lambda^1..lambda^H) S-internal, l(S) < n, D l(S) >= |S|-1 => Omega^kappa == 0   [t=0.1s]
+   {'instances': 600, 'zero': 600, 'kappa != 0': 509, 'D l(S) = |S|-1 (beyond Lemma V)': 600, 'discarded (W=0 for generic sources)': 292}
+   kinds (H, pair, S): {(1, 'k01', 'tight'): 65, (1, 'k1', 'tight'): 92, (2, 'k01', 'tight'): 4, (2, 'k1', 'tight'): 36, (2, 'k2', 'tight'): 39, (2, 'l2', 'tight'): 45, (3, 'k01', 'tight'): 2, (3, 'k1', 'tight'): 88, (3, 'k2', 'tight'): 82, (3, 'l2', 'tight'): 76, (4, 'k01', 'tight'): 11, (4, 'k1', 'tight'): 7, (4, 'k2', 'tight'): 4, (4, 'l2', 'tight'): 11, (5, 'k01', 'tight'): 9, (5, 'k1', 'tight'): 9, (5, 'k2', 'tight'): 12, (5, 'l2', 'tight'): 8}
+   controls: {'one internal': 600, 'one internal nonzero': 586, 'D l(S) = |S|-2': 583, 'D l(S) = |S|-2 nonzero': 383}
+PASS thm:A8int: Omega^kappa == 0 on every instance  600/600
+PASS thm:A8int controls nonzero (one internal; D l(S) = |S|-2)  586/600; 383/583
+----------------------------------------------------------------------------------------------------
+cor:A8int (a): D=2, kappa=0, |I_S| = 2|V_S|-3, S proper => Omega[e_p - e_q] == 0, p,q in V_S   [t=129.1s]
+   {'dipoles in tight S': 377, 'zero': 377, 'controls (no tight S)': 67, 'controls nonzero': 54, 'graphs': 25}
+PASS cor:A8int (a): every dipole inside a tight edge set vanishes  377/377 on 25 graphs (atlas D2n2, D2n4, 8 x D2n6, 25 random bridgeless)
+----------------------------------------------------------------------------------------------------
+cor:A8int (b): H>=1, kappa=0, S connected, |S| = D l(S)+1, lambda^1 = e_p - e_q, lambda^{i>=2} arbitrary   [t=131.8s]
+   {'dipoles': 278, 'dipoles H=1': 174, 'zero': 278, 'graphs': 23, 'dipoles H=2': 62, 'dipoles H=3': 42, 'discarded (generic W = 0)': 26}
+PASS cor:A8int (b): Omega == 0  278/278 dipoles on 23 graphs (H=1,2,3)
+----------------------------------------------------------------------------------------------------
+cor:A8int (c): S = {e0}, e0 not a bridge; kappa ∝ e_{e0(0)} - e_{e0(1)}   [t=132.2s]
+   {'graphs': 60, '(c1) zero': 60, '(c2) zero': 5, '(c0) n even': 45, '(c0) zero': 45}
+PASS cor:A8int (c) with lambda^1 also a dipole on e0 (two S-internal): Omega^kappa == 0  60/60
+PASS cor:A8int (c) S={e0}, kappa=0, lambda^1 dipole (Theorem dipole), n even: Omega == 0  45/45
+   (c2) kappa dipole on e0 alone, lambda generic: Omega^kappa == 0 in 5/60 graphs
+----------------------------------------------------------------------------------------------------
+thm:A8ser: n even, kappa=0, Q in a series class (non-bridges, C columns equal up to sign), lambda^1 = B^T j, supp j in Q   [t=136.5s]
+   series class: {'discarded (generic W = 0)': 544, 'instances': 506, 'instances H=1': 443, '|Q|>=2': 195, 'zero': 506, 'control (two classes)': 138, 'control nonzero': 48, 'instances H=2': 57, 'instances H=3': 6}
+   series paths: {'paths': 138, 'zero': 138, 'control (+1 vertex)': 138, 'control nonzero': 80}
+PASS thm:A8ser: Omega == 0 for lambda^1 = B^T j, supp j in a series class  506/506 (|Q|>=2: 195); control nonzero 48/138
+PASS cor:A8ser (a): supp lambda^1 in V(P), P a path of degree-2 interior vertices: Omega == 0  138/138; control (one vertex outside V(P)) nonzero 80/138
+----------------------------------------------------------------------------------------------------
+cor:A8ser (b): D=2 atlas (n<=7): series classes by 2-edge cuts   [t=140.0s]
+   {'graphs': 7917, 'classes |Q|>=2': 16587, 'ok': 7917}
+PASS cor:A8ser (b): |Q|>=2 => Q={e_a,e_b} at a degree-2 vertex; I-Q, {e_a}, {e_b} connected with |S| = 2l(S)+1  7917/7917 graphs (D=2, 2<=n<=7, all n; the corollary assumes n even); n=1 (C3): |Q|=3
+====================================================================================================
+v10c: 0 FAIL; wall 142.6 s
+GUARD: exit 0, peak rss 174 MB, wall 143.1 s

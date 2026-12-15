@@ -122,17 +122,23 @@ $(H,T)$, $T\ge1$, one boundary direction, uniform $\eta$, $V_f^\partial=\emptyse
 \origin{replay: \Repo{subject/physics/boundary/bdry_rows.py} (W1--W6).}
 
 \begin{proposition}[No image representation for $\mathrm{Im}\,z\ge0$]\label{prop:bdryhol}
+\begin{equation*}
+\begin{gathered}P=\frac{2\bar Z\,dU-U\,d\bar Z}{4r^3},\quad Z=z_x-z_y,\quad U=u_x-u_y,\quad r^2=|Z|^2+U^2,\\ d'=\bar\partial+d_u\ \bmod(dz_x,dz_y),\quad \phi_R(x,y)=x-Ry .\end{gathered}
+\end{equation*}
 No involution $\sigma$ of $\C\times\R$ with $\sigma^*dz\in(dz)$ has fixed set $\{\mathrm{Im}\,z=0\}$. The Schwarz image $R_S(z,u)=(\bar z,u)$ satisfies
 \begin{equation}\label{eq:bdryhol}
 \rbox{\begin{gathered}d'\,\phi_{R_S}^*P\equiv\frac{3\bar Z^2}{4r^5}\,d\bar z_y\wedge(du_x-du_y)+\frac{3u\bar Z}{8r^5}\,d\bar z_x\wedge d\bar z_y\neq0\ \ \bmod(dz),\\ \langle zz\rangle_c=\tfrac12\big(A_x^{-1}-A_y^{-1}\big)\neq0\end{gathered}}
 \end{equation}
 \end{proposition}
 \begin{proof}
-\step{1}{Involutions} $\sigma=(f(z),g)$, $f$ holomorphic, $f^2=\mathrm{id}$: $f=z$ (fixed set $\C$) or $f=-z+b$ (one point).
-\step{2}{Closure} $\phi_{R_S}^*dz=dz_x-d\bar z_y\notin(dz)$; $\partial_Za=-3\bar Z^2/(4r^5)$, $\partial_Zb=3u\bar Z/(8r^5)$.
+\step{1}{Involutions} $\sigma=(f(z),g(z,u))$, $f$ holomorphic, $f^2=\mathrm{id}$, $g$ continuous, $h=g-u$:
+\begin{equation*}
+f=-z+b:\ \mathrm{Fix}\,\sigma\subset\{\tfrac b2\}\times\R;\qquad f=z:\ h\circ g=-h\ \Rightarrow\ \forall z\ \exists u:\ h(z,u)=0\ \Rightarrow\ \mathrm{pr}_\C\,\mathrm{Fix}\,\sigma=\C .
+\end{equation*}
+\step{2}{Closure} $\phi_{R_S}^*dz=dz_x-d\bar z_y\notin(dz)$; $u$ in \eqref{eq:bdryhol} $=U$; $\partial_Za=-3\bar Z^2/(4r^5)$, $\partial_Zb=3u\bar Z/(8r^5)$.
 \step{3}{Gaussian} $\mathrm{Re}\,z$ has plain incidence and $\mathrm{Im}\,z$ has signed incidence: $A_x\neq A_y$; the exponent contains $(w-\bar w)^2$.
 \end{proof}
-\origin{replay: \Repo{subject/physics/boundary/bdry_holo.py} (H1--H3).}
+\origin{replay: \Repo{subject/physics/boundary/bdry_holo.py} (H1--H3); independent: \Repo{subject/verification/v10e_bdryhol.py}.}
 
 \begin{definition}[Defect OPE data on $\mathbb{PT}$]\label{def:celope}
 $\mathbb C^3\ni(z,v^1,v^2)$, $(H,T)=(3,0)$, $C=\{v=0\}$; vertex $\mathcal B\mathcal A\mathcal A$; $J_a[t]\leftrightarrow\tfrac1{t!}\partial_v^t\mathcal A^a|_C$, $\tilde J_a[t]\leftrightarrow\tfrac1{t!}\partial_v^t\mathcal B^a|_C$ \textup{[\href{https://arxiv.org/abs/2412.17168}{arXiv:2412.17168} (50)]}:
@@ -245,7 +251,7 @@ W_3,\ W_4&175,\ 325&29,\ 51&3,\ 8&(\cdot,3)&
 \end{calculation}
 \origin{\Repo{subject/physics/bps/bps_sizes.py}, \Repo{subject/physics/bps/bps_d2.py} (logs alongside).}
 
-\begin{proposition}[$d_1$ and $d_2$ on $O_0$; as claimed in LLC, independent check]\label{prop:bps-d2}
+\begin{proposition}[$d_1$ and $d_2$ on $O_0$; reproduction of \cite{QL}, §S8]\label{prop:bps-d2}
 Exact over $\Q$:
 \begin{gather}
 \tilde Q_1O_0\in\tilde Q_0(S_6),\qquad \tilde Q_2O_0\neq0,\qquad \tilde Q_2O_0\notin\tilde Q_0(T_5)+\tilde Q_1(\ker\tilde Q_0|_{S_6}),\qquad \tilde Q_1\tilde O_1\notin\tilde Q_0(T_5),\notag\\
@@ -253,9 +259,9 @@ Exact over $\Q$:
 \end{gather}
 with $\tilde O_1\in S_6$ ($6669$ monomials) and $\tilde O_2\in T_5$ ($29513$ monomials), checked as polynomial identities in the full word space.
 \end{proposition}
-\origin{\Repo{subject/physics/bps/bps_d2.py} (log alongside).}
+\origin{\cite{QL} §S8, eq.~b-00838; second implementation: \Repo{subject/physics/bps/bps_d2.py} (log alongside).}
 
-\begin{proposition}[Closed completion; as claimed in LLC, independent check]\label{prop:bps-full}
+\begin{proposition}[Closed completion; reproduction of \cite{QL}, §S8]\label{prop:bps-full}
 Joint system $\sum_{a=0}^{m-1}\tilde Q_a\tilde O_{m-a}=-\tilde Q_mO_0$, $m=1,\dots,4$, $\tilde O_n\in S_6,T_5,V_4,W_3$: $427$ unknowns, $491$ equations,
 \begin{equation}\label{eq:bps-full}
 \rbox{\mathbf Q\Big(\sum_{n=0}^{4}\hbar^nO_n\Big)=0\ \ \text{exactly}},\qquad \tilde Q_3O_0=\tilde Q_4O_0=0,\qquad m\ge5:\ \deg_\theta=12-3m<0
@@ -267,7 +273,7 @@ m\le1,2,3,4\ \text{solvable},\qquad (|\tilde O_1|,\dots,|\tilde O_4|)=(23757,239
 \Longrightarrow\quad\rbox{[O_0]\neq0\ \text{in }E_\infty,\qquad d_r[O_0]=0\ \ (r\ge1)}\label{eq:bps-Einf}
 \end{gather}
 \end{proposition}
-\origin{\Repo{subject/physics/bps/bps_full.py} (log alongside).}
+\origin{\cite{QL} §S8, eqs.~eq-threshold-completion, b-00840; second implementation: \Repo{subject/physics/bps/bps_full.py} (log alongside).}
 
 \begin{calculation}[Controls at level $24$]\label{calc:bps-controls}
 \begin{equation}\label{eq:bps-controls}

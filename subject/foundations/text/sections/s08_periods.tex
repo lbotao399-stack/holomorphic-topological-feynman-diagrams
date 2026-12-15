@@ -143,6 +143,109 @@ $G$ $2$-connected SP, $N=|I|$; $\Gamma\in\mathcal G_{H,T}(n)$ SP, $N=Dn+1$, $|V|
 \end{proof}
 \origin{SP recognition and decomposition tree in $O(N)$: Valdes--Tarjan--Lawler (1982); check: Beta products, \Repo{subject/foundations/checks/sp_periods.py}.}
 
+\begin{proposition}[Cost of exact non-series--parallel evaluation]\label{prop:nspcost}
+$\Gamma\in\mathcal G_{H,T}(n)$, $n\ge2$, $T\le1$, $N=|I|=Dn+1$, word $m$; $\mathsf c\in\mathsf{Ch}$: maximal series paths; $\Gamma^{\rm s}$: each $\mathsf c$ one edge; $S\subseteq I$:
+\begin{equation*}
+\begin{gathered}
+r^*(S)=\operatorname{rk}\{C_{\cdot e}\}_{e\in S},\qquad \operatorname{cc}^*(S)=\#\text{components of the vector matroid }\{C_{\cdot e}\}_{e\in S},\qquad \bar a_{\mathsf c}=\textstyle\sum_{e\in\mathsf c}a_e,\\
+\Omega_\Gamma=\frac{\mathfrak f}{U^{n+H+\frac T2}}\,\iota_E\textstyle\bigwedge_edt_e,\qquad U^{k_U}\mid\mathfrak f,\qquad b=n-k_U+|m|,\qquad q=n+H+\tfrac T2+|m|-k_U,\\
+\mathfrak d=n^2-1-\tfrac{nT}2+n\big(|m|-k_U\big),\qquad
+\mathfrak M_j=[x^j]\displaystyle\prod_{\mathsf c}\sum_{i=0}^{n-1}\binom{i+|\mathsf c|-1}{|\mathsf c|-1}x^i,\\
+\mathfrak B=\Big\{\beta\in\mathbb Z^{\mathsf{Ch}}_{\ge0}:\ |\beta|=\mathfrak d,\ \ \textstyle\sum_{\mathsf c\subseteq S}\beta_{\mathsf c}\le b\,r^*(S)-\operatorname{cc}^*(S)\ \ (S\subseteq I)\Big\}:
+\end{gathered}
+\end{equation*}
+\begin{equation}\label{eq:nspcost}
+\rbox{\begin{gathered}
+\Omega_\Gamma\prod_{(e,i)\in m}y^i_e=\frac{\mathfrak p}{U^{q}}\,\iota_E\textstyle\bigwedge_edt_e,\qquad \mathfrak p=\dfrac{\mathfrak f\prod_mUy^i_e}{U^{k_U}}\in\Q[\lambda][t]_{\mathfrak d},\\
+t^a\in\mathfrak p:\ \ \textstyle\sum_{e\in S}a_e\le b\,r^*(S)-\operatorname{cc}^*(S),\qquad a_e\le\bar a_{\mathsf c}\le b-1,\\
+\dfrac{\mathfrak p}{U^q}\ \overset{\int_{\mathsf c}}\longmapsto\ \sum_\alpha c_\alpha\dfrac{\prod_{\mathsf c}t_{\mathsf c}^{\alpha_{\mathsf c}-1}}{U_{\Gamma^{\rm s}}^{\,q}},\qquad N-|\mathsf{Ch}|\ \text{Beta factors per }t^a,\\
+\#\{\alpha:c_\alpha\ne0\}\le|\mathfrak B|\le[x^{\mathfrak d}]\big(1+x+\dots+x^{b-1}\big)^{|\mathsf{Ch}|}\le b^{\,3n-3},\\
+\#\{t^a\in\mathfrak p\}\le\sum_{\beta\in\mathfrak B}\prod_{\mathsf c}\binom{\beta_{\mathsf c}+|\mathsf c|-1}{|\mathsf c|-1}\le\binom{\mathfrak d+N-1}{N-1}
+\end{gathered}}
+\end{equation}
+Coefficient products, $\mathfrak f=c_{\mathfrak A}\det\mathfrak L$, $\mathfrak L\in\mathrm{Mat}_{n^2-1}(\Q[t]_1)$; heights at $\lambda$ integral, $\lambda_{v_*}=-\sum_{v\ne v_*}\lambda_v$:
+\begin{equation}\label{eq:nspops}
+\rbox{\begin{gathered}
+\text{Laplace}\le\sum_{j=0}^{n^2-2}\binom{n^2-1}{j}\big(n^2-1-j\big)N\mathfrak M_j,\qquad
+\text{Bareiss}\le\sum_{j=1}^{n^2-2}\big(n^2-1-j\big)^2\big(2\mathfrak M_j^2+\mathfrak M_{j+1}\mathfrak M_{j-1}\big),\\
+\#\det\mathfrak L=1\ (T=0),\ N\ (T=1,\,n=2),\ N^2\ (T=1,\,n=4),\qquad \text{collapse}\le\big(N+|\mathsf{Ch}|\big)\,\#\{t^a\in\mathfrak p\},\\
+\mathfrak S=\big\{a\in\mathbb Z^{I\setminus e_0}_{\ge0}:\ \bar a_{\mathsf c}\le b-1,\ |a|\le\mathfrak d\big\}\supseteq\operatorname{supp}\mathfrak p|_{t_{e_0}=1},\\
+\#\mathfrak S=\sum_{j\le\mathfrak d}[x^j]\prod_{\mathsf c\not\subseteq\{e_0\}}\sum_{i<b}\binom{i+|\mathsf c\setminus e_0|-1}{|\mathsf c\setminus e_0|-1}x^i,\\
+\|\mathfrak f\|_1\le\Big(\frac{(n-1)!!}{2^{n/2}}\Big)^T\mathfrak h^{2N}\big(N|C|_\infty\mathfrak h\big)^{n^2-1},\qquad \mathfrak h=n|C|_\infty+\tfrac12\textstyle\sum_{v\in V,i}|\lambda^i_v|+T,\\
+k_U\mapsto k_U+1:\ |\mathfrak B|\ \text{and the bound on }\#\{t^a\in\mathfrak p\}\ \text{do not increase}
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Linear minor, $T=0$} $B^{\mathsf T}y_0=\lambda$, $u_e=\binom{C_{\cdot e}}{y_{0,e}}\in\Q^{n+H}$, $\mathfrak X(t)=\sum_et_eu_eC_{\cdot e}^{\mathsf T}\in\mathrm{Mat}_{(n+H)\times n}$, $\mathbf e_{ab}\in\mathfrak{gl}_n$; Lemma~\ref{lem:reach-volume}:
+\begin{gather*}
+\ell^i=-M^{-1}Ct\,y^i_0\ \Rightarrow\ \mathfrak X=\binom{g}{-\ell^{\mathsf T}g},\ \ g=M;\\ \textstyle\bigwedge d\mathfrak X=\pm(\det g)^H\bigwedge dg\wedge\bigwedge d\ell,\qquad \mathfrak X\mathbf e_{ab}\overset{(g,\ell)}=(g\mathbf e_{ab},0),\\
+\vartheta:=\iota_{\mathfrak X\mathbf e_{nn}}\cdots\iota_{\mathfrak X\mathbf e_{11}}\textstyle\bigwedge d\mathfrak X=\pm(\det g)^{n+H}\bigwedge_{i,r}d\ell^i_r\ \overset{\eqref{eq:reach-volume}}\Rightarrow\ \Omega_\Gamma=\pm U^{-n-H}\,\mathfrak X^*\vartheta,\\
+\mathfrak X_*E=\mathfrak X=\textstyle\sum_a\mathfrak X\mathbf e_{aa}\ \Rightarrow\ \iota_E\mathfrak X^*\vartheta=0,\qquad \mathfrak X^*\vartheta=\mathfrak f\,\iota_E\bigwedge_edt_e,\qquad \mathfrak X_*\partial_e=u_eC_{\cdot e}^{\mathsf T},\\
+t_1\mathfrak f=\mathfrak X^*\vartheta(\partial_2,\dots,\partial_N)=\det\big[\mathfrak X\mathbf e_{11},\dots,\mathfrak X\mathbf e_{nn},u_2C_{\cdot2}^{\mathsf T},\dots,u_NC_{\cdot N}^{\mathsf T}\big],\\
+\mathfrak X\equiv t_1u_1C_{\cdot1}^{\mathsf T}\ \operatorname{mod}\ \big(u_eC_{\cdot e}^{\mathsf T}\big)_{e\ge2}\ \Rightarrow\
+\mathfrak f=\pm\det\binom{\mathfrak A}{\mathfrak z(t)},\qquad \mathfrak A=\big(u_eC_{\cdot e}^{\mathsf T}\big)_{e\in I},\qquad \mathfrak z=\big(\mathfrak X(t)\mathbf e_{ab}\big)_{(a,b)\ne(n,n)} .
+\end{gather*}
+\step{2}{$T=1$} $\xi\in\R^I$ Gaussian, $\mathbb E\,\xi_e\xi_f=\delta_{ef}/2t_e$, source $B^{\mathsf T}\xi$, particular flow $\xi$; Corollary~\ref{cor:spkernel}, Step 2; \eqref{eq:forms}, \eqref{eq:Omega}, Wick:
+\begin{gather*}
+y^\xi=(1-C^{\mathsf T}M^{-1}Ct)\,\xi,\qquad \mathbb E\,y^\xi y^{\xi\mathsf T}=\tfrac12\big(t^{-1}-C^{\mathsf T}M^{-1}C\big),\\
+\mathbb E\,\psi^\xi_r\wedge\psi^\xi_{r'}=-\tfrac12\big(dM\,M^{-1}\wedge dM\big)_{rr'}=A_{rr'},\\
+\Omega_\Gamma=U^{-H-\frac12}\,\mathbb E\textstyle\prod_r\psi^\xi_r\wedge\prod_{i,r}\psi^i_r=\pm U^{\frac12}\,\mathbb E\,\Omega^{(H+1,0)}_\Gamma(\lambda,B^{\mathsf T}\xi)\\ \overset{\text{Step 1}}=\pm\dfrac{\mathbb E\,\mathfrak f^\xi}{U^{n+H+\frac12}}\,\iota_E\textstyle\bigwedge_edt_e,\\
+u^\xi_e=(C_{\cdot e};y_{0,e};\xi_e):\ \ \xi_e\in\mathfrak A_e,\ \ t_e\xi_e\in\mathfrak z\ \Rightarrow\ [\xi^\alpha]\mathfrak f^\xi\in\textstyle\prod_{\alpha_e>0}t_e^{\alpha_e-1}\,\Q[t],\\
+\mathbb E\,\xi^\alpha=\prod_e\dfrac{(\alpha_e-1)!!}{(2t_e)^{\alpha_e/2}}\ \ (\alpha\ \text{even})\ \Rightarrow\ \mathfrak f:=\mathbb E\,\mathfrak f^\xi\in\Q[\lambda][t].
+\end{gather*}
+\step{3}{Support} Over $\Q(t,\lambda)$, $t_e\mapsto\mu t_e$ $(e\in S)$; components $S=S_1\sqcup\dots\sqcup S_{\operatorname{cc}^*(S)}$; $\pi_j\in\mathfrak{gl}_n$, $C_{\cdot e}^{\mathsf T}\pi_j=[e\in S_j]\,C_{\cdot e}^{\mathsf T}$ $(e\in S)$:
+\begin{gather*}
+\mathfrak z=\mathfrak z_0+\mu\,\mathfrak z_S,\qquad \mathfrak z_S\subset V_S:=\mathfrak X_S\,\mathfrak{gl}_n,\qquad \dim V_S\le n\,r^*(S),\\
+\mathfrak X_S\pi_j=\mathfrak X_{S_j}\in V_S\cap\operatorname{span}\mathfrak A\ \text{independent},\\
+\mathfrak z_S\ \operatorname{mod}\ \operatorname{span}\mathfrak A:\quad \deg_\mu\mathfrak f\le\dim V_S-\dim\big(V_S\cap\operatorname{span}\mathfrak A\big)\le n\,r^*(S)-\operatorname{cc}^*(S),\\
+T=1:\ \text{each }[\xi^\alpha]\mathfrak f^\xi,\ \mathbb E\ \text{lowers }\deg_\mu,\\
+\text{Kirchhoff: }y=\frac{\sum_{\mathcal T}t^{I\setminus\mathcal T}y^{\mathcal T}}{\sum_{\mathcal T}t^{I\setminus\mathcal T}},\quad U\propto\textstyle\sum_{\mathcal T}t^{I\setminus\mathcal T}\ \Rightarrow\ \deg_\mu U=r^*(S),\quad \deg_\mu Uy^i_e\le r^*(S),\\
+\deg_\mu\mathfrak p=\deg_\mu\mathfrak f+\textstyle\sum_m\deg_\mu Uy^i_e-k_U\deg_\mu U\le b\,r^*(S)-\operatorname{cc}^*(S),\\ \Omega_\Gamma,\ y\ \text{invariant under }t\mapsto st:\ \deg\mathfrak p=nq-N=\mathfrak d;\qquad
+C_{\cdot e}=\pm C_{\cdot\mathsf c}\ (e\in\mathsf c)\ \Rightarrow\ r^*(\mathsf c)=\operatorname{cc}^*(\mathsf c)=1 .
+\end{gather*}
+\step{4}{Counts} $U_\Gamma=U_{\Gamma^{\rm s}}(t_{\mathsf c})$, $t_{\mathsf c}=\sum_{e\in\mathsf c}t_e$; Theorem~\ref{thm:sp}, Step 1, $|\mathsf c|-1$ times per chain; $K$ a cotree: $|K\cap\mathsf c|\le1$, $|K\cap S|\le r^*(S)$:
+\begin{gather*}
+c_\alpha=\sum_{\bar a_{\mathsf c}+|\mathsf c|=\alpha_{\mathsf c}}\mathfrak p_a\frac{\prod_ea_e!}{\prod_{\mathsf c}(\alpha_{\mathsf c}-1)!},\qquad \bar a\in\mathfrak B,\\ \#\{a:\bar a=\beta\}=\prod_{\mathsf c}\binom{\beta_{\mathsf c}+|\mathsf c|-1}{|\mathsf c|-1},\qquad \textstyle\sum_{\mathsf c}(|\mathsf c|-1)=N-|\mathsf{Ch}|,\\
+\deg_{\Gamma^{\rm s}}\ge3,\ \ |\mathsf{Ch}|=|V^{\rm s}|+n-1\le\tfrac23|\mathsf{Ch}|+n-1\ \Rightarrow\ |\mathsf{Ch}|\le3n-3,\\
+\beta\mapsto\beta+\big(|K\cap\mathsf c|\big)_{\mathsf c}:\ \mathfrak B(k_U)\hookrightarrow\mathfrak B(k_U-1).
+\end{gather*}
+\step{5}{Operations} $\mathfrak L$: rows of $\mathfrak z$ modulo $\operatorname{span}\mathfrak A$; Step 3 per chain on any minor; Sylvester: Bareiss entries after step $j$ are $(j+1)$-minors:
+\begin{gather*}
+\#\{t^a\in j\text{-minor}\}\le\mathfrak M_j;\qquad \text{Laplace: }\tbinom{n^2-1}j\ \text{column sets after }j\ \text{rows},\ \ (\le N)\times(\le\mathfrak M_j)\ \text{per step};\\
+T=1:\ \mathbb E\ \text{of a form of degree }\tfrac n2\ \text{in }(\xi_e^2):\ N\ (n=2),\ N+2\tbinom N2\ (n=4)\ \text{values},\\
+\big\|\det(x_{ij})\big\|_1\le\textstyle\prod_i\sum_j\|x_{ij}\|_1,\qquad y_0=y^{\mathcal T}:\ |y^i_{0,e}|\le\tfrac12\textstyle\sum_{v\in V}|\lambda^i_v|,\qquad \prod_e(\alpha_e-1)!!\le(n-1)!! .\qedhere
+\end{gather*}
+\end{proof}
+\origin{check: \Repo{subject/fast/cost_bound.log}, $465/465$ numerator runs, $n\le5$: $\deg\mathfrak p$, $a_e$, $\bar a_{\mathsf c}$, $S$-sums (chain unions), counts within \eqref{eq:nspcost}; determinant operations $379/379$; $\max a_e=b-1$: $465/465$.}
+\origin{exact non-SP routes and \texttt{cost\_estimate}: \Repo{subject/evaluator/evaluate.py}; derivation and logs: \Repo{subject/fast/COST.md}.}
+
+\begin{calculation}[Measured sizes against Proposition~\ref{prop:nspcost}]\label{calc:nspcost}
+values\_computed entries with a numerator route, $|m|=0$, measured $k_U$; $(=)$: entries attaining the bound:
+\begin{equation}\label{eq:nspmeasured}
+\begin{array}{c|c|r|c|rc|rc}
+(T,n)&H&\#&k_U&\max\#\{t^a\in\mathfrak p\}&\max\text{ ratio }(=)&\max\#\{\alpha\}&\max\#\{\alpha\}/|\mathfrak B|\ (=)\\\hline
+(0,3)&2\text{--}6&325&0&203580&1\ \ (221)&66&1\ \ (221)\\
+(0,4)&2,3&32&0&413964&1\ \ (3)&16480&1\ \ (3)\\
+(0,5)&2&17&0&612479&0.973\ \ (0)&612479&0.979\ \ (0)\\
+(1,2)&1,2&3&1&1&1\ \ (3)&1&1\ \ (3)\\
+(1,4)&1,2&88&1,2&21435&1\ \ (7)&2496&1\ \ (7)
+\end{array}
+\end{equation}
+A priori, $k_U=0$, $|m|=0$, against \eqref{eq:reach-cost} and \eqref{eq:spcost}, $q'=H(n+1)+\tfrac T2(n+1)$:
+\begin{equation*}
+\begin{array}{l|rrr|rrr}
+\Gamma^{\rm s},\ (H,T)&|\mathfrak B|&[x^{\mathfrak d}](\cdot)^{|\mathsf{Ch}|}&\binom{q'h_C-1}{|E_C|-1}&\sum_{\mathfrak B}\prod\binom{\cdot}{\cdot}&\binom{\mathfrak d+N-1}{N-1}&\binom{nq'-1}{N-1}\\\hline
+K_4\ (2,1^5),\ (2,0)&66&90&33649&154&3003&100947\\
+\text{prism},\ (2,0)&12633&27876&6.2\cdot10^7&12633&490314&6.2\cdot10^7\\
+K_{3,3},\ (2,0)&16491&27876&6.2\cdot10^7&16491&490314&6.2\cdot10^7\\
+n=5,\ |\mathsf{Ch}|=11,\ (2,0)&742754&3755070&6.3\cdot10^{10}&742754&1.3\cdot10^8&6.3\cdot10^{10}\\
+n=4\ (3^2,1^7),\ (2,1)&13641&30276&4.5\cdot10^8&385383&5.2\cdot10^6&9.2\cdot10^{10}
+\end{array}
+\end{equation*}
+\end{calculation}
+\origin{rows: C0004, C0010, C0011, C0036 ($n=5$), C0264; per class: \Repo{subject/fast/cost_bound.log}; both counts $=$ bound: C0700 (SP, $(6,0)$), C0879 ($K_4$ core, $(6,0)$).}
+
 \begin{theorem}[Four-loop cores; conditional]\label{thm:three}
 Inputs: Chetyrkin--Tkachov reduction, Baikov--Chetyrkin depths, $\zeta(3)\notin\Q$; $G\in\{\mathrm{prism},K_5-e,K_{3,3},K_5\}$, $q\in\mathbb Z$:
 \begin{equation}\label{eq:three}

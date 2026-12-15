@@ -1,0 +1,8 @@
+evaluate (exact): pi^2 coefficient has 321-digit numerator  [0.0 s]
+fast route='symbolic' = evaluate: True  [6.2 s]
+fast default (t1mod): OverflowError: int too large to convert to float  [18.2 s]
+RESULT BUG reproduced
+D3n4-2 (2,1) lam = [['-134/95', '194/77'], ['-371/99', '443/45'], ['-826/141', '-494/831'], ['37/215', '-90/329'], ['-938/471', '-2/465'], ['-67/169', '173/197'], ['837/851', '-44/23'], ['-7/240', '554/21'], ['435/274', '65/418']]
+fast route='symbolic': 1 labels  [168.5 s]
+fast default = symbolic: True [periods-t1mod]  [3.9 s]
+GUARD: exit 0, peak rss 969 MB, wall 197.7 s

@@ -1,0 +1,33 @@
+----------------------------------------------------------------------------------------------------
+(i) eq:matroid tightness <=> admissibility   [t=0.0s]
+   (D,n)=(2,1): 2 connected multigraph classes with N=Dn+1, |V|=(D-1)n+2; admissible 1; pebble agrees 2; edge-multiset brute force agrees 2
+   (D,n)=(2,2): 11 connected multigraph classes with N=Dn+1, |V|=(D-1)n+2; admissible 1; pebble agrees 11; edge-multiset brute force agrees 11
+   (D,n)=(2,3): 85 connected multigraph classes with N=Dn+1, |V|=(D-1)n+2; admissible 3; pebble agrees 85; edge-multiset brute force agrees 85
+   (D,n)=(3,1): 5 connected multigraph classes with N=Dn+1, |V|=(D-1)n+2; admissible 1; pebble agrees 5; edge-multiset brute force agrees 5
+   (D,n)=(3,2): 110 connected multigraph classes with N=Dn+1, |V|=(D-1)n+2; admissible 2; pebble agrees 110; edge-multiset brute force agrees 110
+   (D,n)=(4,1): 11 connected multigraph classes with N=Dn+1, |V|=(D-1)n+2; admissible 1; pebble agrees 11; edge-multiset brute force agrees 11
+   (D,n)=(4,2): 806 connected multigraph classes with N=Dn+1, |V|=(D-1)n+2 (6000 random draws); admissible 2; pebble agrees 806; edge-multiset brute force agrees 806
+   (D,n)=(5,1): 29 connected multigraph classes with N=Dn+1, |V|=(D-1)n+2; admissible 1; pebble agrees 29; edge-multiset brute force agrees 29
+   (D,n)=(2,4): 945 connected multigraph classes with N=Dn+1, |V|=(D-1)n+2 (20000 random draws); admissible 13; pebble agrees 945; edge-multiset brute force agrees 945
+PASS (i-a) pebble game tight <=> eq:admissible <=> (D-1)Gamma (D,D+1)-tight by edge multisets  {'graphs': 2004, 'pebble=admissible': 2004, 'edge-bf=admissible': 2004}
+PASS (i-b) atlas: (D-1)Gamma (D,D+1)-tight by pebble game for every admissible graph  17236/17236
+PASS (i-c) pebble game = brute-force (k,l)-sparsity, 4000 random multigraphs, 0<=l<2k  4000/4000
+----------------------------------------------------------------------------------------------------
+(ii) N = Dn+1, not admissible => Omega == 0 (exact, every component)   [t=2.5s]
+   (H,T)=(2,0), D=2, n=1: non-admissible 1 (of 1 classes): Omega=0 in 1; admissible controls 1: Omega!=0 in 1
+   (H,T)=(2,0), D=2, n=2: non-admissible 10 (of 10 classes): Omega=0 in 10; admissible controls 1: Omega!=0 in 1
+   (H,T)=(2,0), D=2, n=3: non-admissible 82 (of 82 classes): Omega=0 in 82; admissible controls 3: Omega!=0 in 3
+   (H,T)=(1,1), D=2, n=2: non-admissible 10 (of 10 classes): Omega=0 in 10; admissible controls 1: Omega!=0 in 1
+   (H,T)=(3,0), D=3, n=1: non-admissible 4 (of 4 classes): Omega=0 in 4; admissible controls 1: Omega!=0 in 1
+   (H,T)=(3,0), D=3, n=2: non-admissible 108 (of 108 classes): Omega=0 in 108; admissible controls 2: Omega!=0 in 2
+   (H,T)=(2,1), D=3, n=2: non-admissible 108 (of 108 classes): Omega=0 in 108; admissible controls 2: Omega!=0 in 2
+   (H,T)=(4,0), D=4, n=1: non-admissible 10 (of 10 classes): Omega=0 in 10; admissible controls 1: Omega!=0 in 1
+   (H,T)=(3,1), D=4, n=2: non-admissible 400 (of 804 classes): Omega=0 in 400; admissible controls 2: Omega!=0 in 2
+   (H,T)=(1,1), D=2, n=4: 150 random non-admissible classes: Omega=0 in 150
+PASS (ii-a) N=Dn+1, Gamma not admissible: Omega_Gamma == 0 (T in {0,1})  883/883
+PASS (ii-b) controls: admissible graphs, generic sources: Omega != 0  14/14
+PASS (ii-c) T>=2 branch: rho_n ^ rho_n = 0 (Pf(A)^Pf(A) = 0), 60 random multigraphs
+====================================================================================================
+v10b: 0 FAIL; wall 5.5 s
+GUARD: exit 0, peak rss 100 MB, wall 5.7 s
+EXIT 0

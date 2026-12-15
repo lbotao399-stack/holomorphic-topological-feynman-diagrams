@@ -1,0 +1,10 @@
+N=3 evaluate series-parallel {'pi^1': Fraction(1, 1)} 0.0 s
+   fast route=None {'pi^1': Fraction(1, 1)} periods-t1mod 0.0 s
+   fast route=sp {'pi^1': Fraction(1, 1)} sp 0.0 s
+N=5 evaluate series-parallel {'pi^2': Fraction(1, 1)} 0.0 s
+   fast route=None {'pi^2': Fraction(1, 1)} periods-t1mod 0.0 s
+   fast route=sp {'pi^2': Fraction(1, 1)} sp 0.0 s
+N=7 evaluate series-parallel {'pi^3': Fraction(1, 1)} 0.6 s
+   fast route=None EXC ValueError Gaussian pairing implemented for n = 2, 4 0.0 s
+   fast route=sp {'pi^3': Fraction(1, 1)} sp 0.6 s
+GUARD: exit 0, peak rss 132 MB, wall 2.1 s
