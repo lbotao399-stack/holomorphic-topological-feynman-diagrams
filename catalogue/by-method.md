@@ -156,7 +156,6 @@ product forests, current moments, cube atlas, certificates. Unified paper, Secti
 
 | block | result | scope | status | page |
 |---|---|---|---|---|
-| Calculation A.2 | complete five-loop coefficients | $\Gamma_{\rm five}$, all edges | C | 249 |
 | Lemma 7.1 | tree current | all $(H,T)$, any sources | P | 45 |
 | Proposition 7.2 | sourced ear | $(H,T)=(2,0)$, $\deg v=2$, $uw\in I$ | P | 46 |
 | Lemma 7.3 | bridges | any bridge, every word | P | 47 |
@@ -176,6 +175,7 @@ product forests, current moments, cube atlas, certificates. Unified paper, Secti
 | Calculation 7.21 | certified banana sector | $\Theta_{111}$, $q=3$ | P | 56 |
 | Calculation 7.22 | nonrational masters | cubes $[0,1]$, $[0,1]^2$ | P | 56 |
 | Proposition 7.24 | rational differential, period-valued solutions | $\mathscr M,\boldsymbol\nu$ rational | P | 58 |
+| Calculation A.2 | complete five-loop coefficients | $\Gamma_{\rm five}$, all edges | C | 249 |
 
 Open problems:
 
@@ -221,8 +221,6 @@ Hepp sectors, convergence, finite span, wheels, three-constant cores. Unified pa
 
 | block | result | scope | status | page |
 |---|---|---|---|---|
-| Calculation B.1 | tower through six loops | $29$ cores, $h\le6$ | C | 250 |
-| Calculation B.2 | relation tables | prism, $K_{3,3}$ | C | 251 |
 | Proposition 8.3 | convergence criterion | $q\in\tfrac12\mathbb Z_{>0}$, signed numerators | P | 58 |
 | Lemma 8.7 | relative presentation | each Hepp sector | P | 60 |
 | Corollary 8.8 | sector spans | $G$ connected, $q\in\mathbb Z$ | P | 60 |
@@ -262,6 +260,8 @@ Hepp sectors, convergence, finite span, wheels, three-constant cores. Unified pa
 | Proposition 8.54 | two-sum factorization | $G=G_1\oplus_2G_2$ | P | 80 |
 | Theorem 8.60 | periods through five loops | $T=0$, $n\le5$, $C\in\mathfrak C_{\rm F}$ | P+C | 82 |
 | Calculation 8.62 | value ring | local kernels | C | 84 |
+| Calculation B.1 | tower through six loops | $29$ cores, $h\le6$ | C | 250 |
+| Calculation B.2 | relation tables | prism, $K_{3,3}$ | C | 251 |
 
 Open problems:
 
@@ -345,7 +345,7 @@ one entry point, graph atlas, fast routes, independent checks. Unified paper, Se
 
 Folders:
 
-- [`code`](../code) Kernel engine htk, solvers and tests
+- [`code`](../code/README.md) Kernel engine htk, solvers and tests
 - [`code/htk`](../code/htk/CONVENTIONS.md) htk: exact kernel engine (graphs, reductions, periods, bulk evaluator)
 - [`code/tests`](../code/tests) Unit tests of htk
 - [`explore/circuit-general/atlas`](../explore/circuit-general/atlas/REPORT.md) Circuit cores, census of admissible graphs, atlas of diagrams by theory

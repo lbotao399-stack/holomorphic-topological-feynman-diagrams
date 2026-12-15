@@ -11,6 +11,7 @@ Inputs (read only):
 Outputs:
   catalogue/results.tsv, catalogue/open_problems.tsv, catalogue/folders.tsv
 """
+import csv
 import glob
 import os
 import re
@@ -315,8 +316,11 @@ def build_results():
         table.append([label, blockname(label), clean(name), clean(f), clean(scope), clean(origin).replace('$', ''), status,
                       SECTION_DIM.get(sec, ''), str(sec) if sec else '', clean(SECTION_TITLE.get(sec, '')),
                       part_of(sec), page])
-    table.sort(key=lambda r: (int(r[8]) if r[8] else 99, [int(x) if x.isdigit() else 0 for x in
-                                                          (AUX.get(r[0], ('',))[0]).split('.')]))
+    def order(r):
+        num = AUX.get(r[0], ('',))[0]
+        return (int(r[8]) if r[8] else 99, 1 if num[:1].isalpha() else 0, num.split('.')[0],
+                [int(x) if x.isdigit() else 0 for x in num.split('.')])
+    table.sort(key=order)
     head = ['label', 'block', 'result', 'statement', 'scope', 'origin', 'status', 'dimension', 'section',
             'section title', 'part', 'page']
     write(os.path.join(OUT, 'results.tsv'), head, table)
@@ -510,10 +514,11 @@ def build_cards(folders):
 
 
 def write(path, head, table):
-    with open(path, 'w') as fh:
-        fh.write('\t'.join(head) + '\n')
+    with open(path, 'w', newline='') as fh:
+        w = csv.writer(fh, delimiter='\t', quoting=csv.QUOTE_MINIMAL, lineterminator='\n')
+        w.writerow(head)
         for r in table:
-            fh.write('\t'.join(x.replace('\t', ' ').replace('\n', ' ') for x in r) + '\n')
+            w.writerow([x.replace('\t', ' ').replace('\n', ' ') for x in r])
 
 
 if __name__ == '__main__':

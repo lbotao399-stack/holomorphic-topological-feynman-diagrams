@@ -31,12 +31,6 @@ $(0,3)$ Chern-Simons and Rozansky-Witten theories and their boundaries; $(1,1)$ 
 
 | block | result | scope | status | page |
 |---|---|---|---|---|
-| Lemma C.2 | $\mathrm{Fan}_k$ kernel at $(1,1)$ | $k$ even | P | 252 |
-| Proposition C.4 | ghost image of a $(2,2)$ cycle | $(1,1)$, charged species | P | 254 |
-| Proposition C.6 | cycle currents | $n=2r$; $P$, $Q$ Dirichlet, $\mathsf w$ Beta | P | 255 |
-| Theorem C.7 | neutral series through $\mathrm R=2$ | two flavours, $\mathsf k\ne0$ | P+C | 256 |
-| Theorem C.12 | spins nine and ten | two flavours, relative | P+C | 258 |
-| Theorem C.13 | spin eleven | two flavours, relative, $J=11$ | P+C | 259 |
 | Proposition 13.2 | two tangential topological directions | $H=0$, (MA), equal fixed data on $a,a'$, $n_a\ge1$ | P | 122 |
 | Calculation 13.3 | $(0,3)$ boundary kernels | $(H,T)=(0,3)$, one and two loops | C | 123 |
 | Calculation 13.4 | boundary anomalies, Dirichlet level | $\mathbb C\times\mathbb R_{\ge0}$, $\mathrm{Tr}f^2$; Neumann $+$, Dirichlet $-$ | C | 123 |
@@ -62,6 +56,12 @@ $(0,3)$ Chern-Simons and Rozansky-Witten theories and their boundaries; $(1,1)$ 
 | Theorem 13.30 | three ghosts at every spin | two flavours, $q_1^2\ne q_2^2$ | P | 136 |
 | Theorem 13.31 | bare cycle scalar, $\mathcal K_{\rm cyc}=\pi^r\mathsf T_n\lambda^n$ | $n=2r$, every jet | P | 137 |
 | Theorem 13.32 | $\mathrm{hs}\,\mathscr E_\infty$ against $\mathrm{hs}_{\mathsf k}$ | $\mathrm R\le2$ every $J$; real $q_1^2\ne q_2^2$ | P+C | 137 |
+| Lemma C.2 | $\mathrm{Fan}_k$ kernel at $(1,1)$ | $k$ even | P | 252 |
+| Proposition C.4 | ghost image of a $(2,2)$ cycle | $(1,1)$, charged species | P | 254 |
+| Proposition C.6 | cycle currents | $n=2r$; $P$, $Q$ Dirichlet, $\mathsf w$ Beta | P | 255 |
+| Theorem C.7 | neutral series through $\mathrm R=2$ | two flavours, $\mathsf k\ne0$ | P+C | 256 |
+| Theorem C.12 | spins nine and ten | two flavours, relative | P+C | 258 |
+| Theorem C.13 | spin eleven | two flavours, relative, $J=11$ | P+C | 259 |
 
 Open problems:
 
@@ -111,7 +111,6 @@ $(2,1)$ Chern-Simons theory on $\mathbb R\times\mathbb C^2$: two-loop anomaly, c
 
 | block | result | scope | status | page |
 |---|---|---|---|---|
-| Calculation D.13 | marked thetas | $\mathfrak{gl}_N$, $\mathfrak{sl}_N$, $\kappa_\mathfrak g=\mathrm{tr}$ | P+C | 265 |
 | Proposition 15.5 | minimal twist quantizes | HT twist of 5d $\mathcal N=2$ SYM, $\mathfrak g$ with invariant form | P | 142 |
 | Theorem 15.8 | local cohomology | $\mathfrak g$ finite-dimensional; invariants for $\mathfrak g$ reductive | P+C | 143 |
 | Proposition 15.12 | two-loop heat normalization | $\Theta_{133},\Theta_{223}$, heat kernel on $\mathbb R\times\mathbb C^2$ | P+C | 144 |
@@ -138,6 +137,7 @@ $(2,1)$ Chern-Simons theory on $\mathbb R\times\mathbb C^2$: two-loop anomaly, c
 | Proposition 15.44 | central square | $\mathfrak g\oplus\mathbb C\mathbf 1$ | P | 157 |
 | Theorem 15.45 | central cancellation | $\mathfrak g$ simple, Killing, $\varsigma_{\rm br}\varsigma_{\rm W}=1$, $\hbar^2$ | P+C | 158 |
 | Corollary 15.46 | $\mathfrak{so}_5\oplus\mathbb C$ | $\mathfrak{so}_5$, Killing, $\varsigma_{\rm br}\varsigma_{\rm W}=1$, $\hbar^2$ | P+C | 158 |
+| Calculation D.13 | marked thetas | $\mathfrak{gl}_N$, $\mathfrak{sl}_N$, $\kappa_\mathfrak g=\mathrm{tr}$ | P+C | 265 |
 
 Open problems:
 
@@ -149,7 +149,7 @@ Open problems:
 
 Folders:
 
-- [`deepen`](../deepen) 5d Chern-Simons theory on R x C^2: deformations, normalization, higher orders
+- [`deepen`](../deepen/README.md) 5d Chern-Simons theory on R x C^2: deformations, normalization, higher orders
 - [`deepen/deform`](../deepen/deform/REPORT.txt) Order-hbar deformations J_1 and the two-loop class [O_2], 5d Chern-Simons theory
 - [`deepen/h1`](../deepen/h1/REPORT.txt) Cochain model of local functionals (hypothesis H1), 5d Chern-Simons theory
 - [`deepen/moyal`](../deepen/moyal/README.md) Laurent counterterms for the Moyal vertex
@@ -268,9 +268,6 @@ $(5,1)$ twisted eleven-dimensional supergravity. Unified paper, Section 18, page
 
 | block | result | scope | status | page |
 |---|---|---|---|---|
-| Lemma E.7 | spinor ideal | commuting spinors, arbitrary four-form | P+C | 270 |
-| Proposition E.14 | unique mass-eight class | transferred minimal twist | P+C | 273 |
-| Proposition E.17 | second-order primitive | strict fields, $\mathsf g=1$ then restored | P+C | 274 |
 | Proposition 18.5 | further-twist cohomology | planar part of $p$ nonzero, all $\mathsf g$ | P+C | 184 |
 | Proposition 18.6 | no uniform local contraction | every constant-coefficient finite-order $\mathfrak k$, each $\mathsf g$ | P | 185 |
 | Proposition 18.8 | membrane charge | $\mathbb R\times\mathcal E\times\mathrm{K3}_1\times\mathrm{K3}_2$ | P | 185 |
@@ -281,6 +278,9 @@ $(5,1)$ twisted eleven-dimensional supergravity. Unified paper, Section 18, page
 | Proposition 18.18 | density lift | order $\mathsf g^s$, flat translation-invariant local potential theory | P | 188 |
 | Theorem 18.20 | first physical correction | first order in $\beta_{\rm ph}$, every field arity, formal flat jets | P+C | 189 |
 | Proposition 18.21 | cubic cancellation on the conserving cycle | mixed bracket plus $O_2$ on the three-plus-six cycle, $\sigma_{\rm ph}=i$ | P+C | 189 |
+| Lemma E.7 | spinor ideal | commuting spinors, arbitrary four-form | P+C | 270 |
+| Proposition E.14 | unique mass-eight class | transferred minimal twist | P+C | 273 |
+| Proposition E.17 | second-order primitive | strict fields, $\mathsf g=1$ then restored | P+C | 274 |
 
 Open problems:
 
@@ -409,12 +409,6 @@ $(1,2)$ Wilson lines in 4d Chern-Simons theory: crossing, quantum line, three li
 
 | block | result | scope | status | page |
 |---|---|---|---|---|
-| Lemma H.1 | exchange correlation law | density $w$ on $(0,1)$ | P+C | 285 |
-| Calculation H.3 | signed H-graph moment | $0<\theta<\pi$ | P+C | 287 |
-| Calculation H.4 | Ward chain scalars | three-vertex chain | P+C | 288 |
-| Proposition H.6 | universal Ward term | $\mathfrak g$ simple, any $\rho$ | P+C | 290 |
-| Calculation H.7 | determinant product | assumptions (i)--(iv) | D | 290 |
-| Calculation H.8 | three-line residues | three lines, generic heights | P+C | 291 |
 | Proposition 22.3 | one exchange | two lines, $0<\theta<\pi$ | P+C | 223 |
 | Calculation 22.4 | two Wilson lines at $\hbar^2$ | two lines, $0<\theta<\pi$ | P+C | 223 |
 | Proposition 22.5 | abelian crossing | abelian $\mathfrak g$, all orders | P+C | 224 |
@@ -428,6 +422,12 @@ $(1,2)$ Wilson lines in 4d Chern-Simons theory: crossing, quantum line, three li
 | Proposition 22.14 | determinant fusion | assumptions (i)--(iv) | D | 230 |
 | Proposition 22.15 | nearly parallel lines | exchanges, $\theta\to0,\pi$ | P+C | 231 |
 | Proposition 22.16 | three-line cancellation | three lines, order $\hbar^2$ | P+C | 232 |
+| Lemma H.1 | exchange correlation law | density $w$ on $(0,1)$ | P+C | 285 |
+| Calculation H.3 | signed H-graph moment | $0<\theta<\pi$ | P+C | 287 |
+| Calculation H.4 | Ward chain scalars | three-vertex chain | P+C | 288 |
+| Proposition H.6 | universal Ward term | $\mathfrak g$ simple, any $\rho$ | P+C | 290 |
+| Calculation H.7 | determinant product | assumptions (i)--(iv) | D | 290 |
+| Calculation H.8 | three-line residues | three lines, generic heights | P+C | 291 |
 
 Open problems:
 
