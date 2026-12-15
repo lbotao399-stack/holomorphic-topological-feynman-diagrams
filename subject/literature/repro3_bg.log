@@ -1,0 +1,14 @@
+psi(1,...,1) = 75 (theta(5,5,5): 5*5+5*5+5*5 = 75 spanning trees) True
+X_T(e2,e8) = x2*x7 - x2*x8 - x3*x7 + x3*x8 True
+X_T(e10,e15) = x10**2 - x10*x9 True
+psi^{e2,e8} coefficients of a1..a15: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1] True
+psi^{e10,e15} coefficients of a1..a15: [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] True
+row 32a: sum_s Y = -2(psi^{v3,v8}+psi^{v2,v8}+psi^{v3,v7}+psi^{v2,v7}) True
+row 32a: sum_s Y = 2a2a8(a11+a12+a13+a14+a15) True ; = -2a2a8 psi^{e2,e8} True
+row 32b: sum_s Y = 2(psi^{v10,v10}+psi^{v9,v10}) True
+row 32b: sum_s Y = 2a10a15(a1+a2+a3+a4+a5) True ; = 2a10a15 psi^{e10,e15} True
+homogeneity: psi^{e,f} degree 1 True ; psi^{v,w} degree 3 True
+checks: graph read from the figure; Dodgson minors of M computed directly (Lemmas 8, 11, 12 not used); 25 random points
+notes: intermediate line writes psi^{e3,e8} etc. for vertex indices psi^{v3,v8}; sum index printed Y_{T,j} for Y_{T,s}
+RESULT BG Ex19 (row 32): PASS
+GUARD: exit 0, peak rss 67 MB, wall 23.4 s

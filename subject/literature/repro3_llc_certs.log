@@ -1,0 +1,8 @@
+A47 (9;1,1;-4) r=2: singlet_cubic_self [9, 1, 1, -4, [0], [0]] r=2 PRIME=0 rc=0 verified=True phi_r(t)=1 V2 stage monomials [867, 404] (sum 1271) 0.3 s
+A47/A48 (16;1,1;-8) r=4: singlet_cubic_self [16, 1, 1, -8, [0], [0]] r=4 PRIME=0 rc=0 verified=True phi_r(t)=1 V2 stage monomials [5505, 33711, 52511, 14860] (sum 106587) 75.7 s ; LLC count 106587: match
+cert_dr.py (verifier of n2su2_10_0_0_m5_m2_d2_cert.json.gz) imports ['nonab', 'elim', 'hunt2', 'hunt3', 'nonab_hunt']; absent from the clone: ['nonab', 'elim', 'hunt2', 'hunt3', 'nonab_hunt']
+ls_su3_P14_d2_cert.json.gz: no verifier shipped (stored self-reported checks only)
+mass_su2_O7_cert.json.gz: no verifier shipped (stored self-reported checks only)
+checks: A47 (9;1,1;-4) r=2=True A47/A48 (16;1,1;-8) r=4=True
+RESULT LLC certificate replay (A47 rows (9;1,1;-4), (16;1,1;-8); A48 four-loop clause): PASS
+GUARD: exit 0, peak rss 220 MB, wall 76.5 s

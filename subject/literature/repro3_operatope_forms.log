@@ -1,0 +1,18 @@
+== rows 65, 71: direct fibre integral vs prod_i rho(lambda^i) ^ eta^T
+  triangle   (H,T)=(2,0), n=1: full = eps * prod rho ^ eta^T with eps = ['1']; single-component form / htk (rho: e^{-y.z}U^{-1}prod psi, eta: pi^{-n/2}U^{-1/2}Pf) = ['-1']; nonzero dt-components of full: [3, 3]  (0.0 s)
+  triangle   (H,T)=(1,1), n=1: full = eps * prod rho ^ eta^T with eps = ['both 0']; single-component form / htk (rho: e^{-y.z}U^{-1}prod psi, eta: pi^{-n/2}U^{-1/2}Pf) = ['-1', 'both 0']; nonzero dt-components of full: [0, 0]  (0.0 s)
+  triangle   (H,T)=(0,2), n=1: full = eps * prod rho ^ eta^T with eps = ['both 0']; single-component form / htk (rho: e^{-y.z}U^{-1}prod psi, eta: pi^{-n/2}U^{-1/2}Pf) = ['both 0']; nonzero dt-components of full: [0, 0]  (0.0 s)
+  bitriangle (H,T)=(2,0), n=2: full = eps * prod rho ^ eta^T with eps = ['-1']; single-component form / htk (rho: e^{-y.z}U^{-1}prod psi, eta: pi^{-n/2}U^{-1/2}Pf) = ['1']; nonzero dt-components of full: [5, 5]  (0.1 s)
+  bitriangle (H,T)=(1,1), n=2: full = eps * prod rho ^ eta^T with eps = ['-1']; single-component form / htk (rho: e^{-y.z}U^{-1}prod psi, eta: pi^{-n/2}U^{-1/2}Pf) = ['1', '1/4']; nonzero dt-components of full: [5, 5]  (0.1 s)
+  bitriangle (H,T)=(0,2), n=2: full = eps * prod rho ^ eta^T with eps = ['both 0']; single-component form / htk (rho: e^{-y.z}U^{-1}prod psi, eta: pi^{-n/2}U^{-1/2}Pf) = ['1/4']; nonzero dt-components of full: [0, 0]  (0.2 s)
+  square     (H,T)=(3,0), n=1: full = eps * prod rho ^ eta^T with eps = ['1']; single-component form / htk (rho: e^{-y.z}U^{-1}prod psi, eta: pi^{-n/2}U^{-1/2}Pf) = ['-1']; nonzero dt-components of full: [4, 4]  (0.2 s)
+  square     (H,T)=(2,1), n=1: full = eps * prod rho ^ eta^T with eps = ['both 0']; single-component form / htk (rho: e^{-y.z}U^{-1}prod psi, eta: pi^{-n/2}U^{-1/2}Pf) = ['-1', 'both 0']; nonzero dt-components of full: [0, 0]  (0.3 s)
+  square     (H,T)=(1,2), n=1: full = eps * prod rho ^ eta^T with eps = ['both 0']; single-component form / htk (rho: e^{-y.z}U^{-1}prod psi, eta: pi^{-n/2}U^{-1/2}Pf) = ['-1', 'both 0']; nonzero dt-components of full: [0, 0]  (0.3 s)
+  topological factor eta vanishes for odd loop number (triangle, square): True
+  side (136): bitriangle, (H,T)=(0,2): eta != 0: True; eta ^ eta = 0: True; direct omega^2d = 0: True
+== (152): omega_tri = rho(lambda^1) ^ rho(lambda^2)
+  rho(lambda^1) ^ rho(lambda^2) / (152) [edges e1 = x1+z1, e2 = x2+z2, e3 = x1-x2+z3; dt^_i omits dt_i]; and / htk D(t) iota_E vol at z=0: [1, ('htk', 1), 1, ('htk', 1), 1, ('htk', 1)]
+checks: Grassmann algebra (sympy exact), delta-function and Gaussian fibre integrals, htk cycle matrices and brute.density
+rows PASS: ['65', '71'] ; FAIL: []
+RESULT Operatope (137), (150): replay PASS
+GUARD: exit 0, peak rss 98 MB, wall 1.0 s

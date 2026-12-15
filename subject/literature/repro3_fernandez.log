@@ -1,0 +1,28 @@
+F11 (34)->(35): coefficient of dzb0 dxb0 dxb1 dxb2 dyb1 dyb2 = 8*(zb1 - zb2)*(xb1*yb2 - xb2*yb1) = 8[xb,yb]zb12; no other dzb0-terms without dyb0: True True
+F10 (31)->(32): P chi d3X P d3Y (y1 dyb0) P = dzb0 d6X d6Y x0 x2 y1 [xb,yb] zb12 * (-8)  [d6X = prod dx^i dxb^i or d3X d3Xb]: True
+F10 prefactor: (1/2)^2 (1/2 pi i)^2 (1/4 pi^2)^3 from (24),(26); overall sign -1 from the form reordering
+F14: (48) 5!/(2!)^2 = 30 ; (49) invariant piece = -u1*ub1*x0*x2*xb2 (x2 xb2 = |x^2|^2, u1 ub1 = |y~^1|^2)
+F14: (50) int r_1/(sum r+M)^6 = 1/(120*M**2) (printed r_2: same by symmetry); (51) prefactor = -24*I*pi**3 = -4!(-2pi i)^3/(2!)^3
+F14: (52) = 4*pi**6*(2*z1 + z2)/(3*Q) ; (53) I = 2*pi**6*(h + 6*z0)/(3*Q) True
+F10 (32)->(36): M_0000(x0x2, y1 dyb0) = (h + 6*z0)/(192*pi**2*h) dzb0 = (1/96pi^2)(3z0/z12+1/2)dzb0 True
+F22: M_0000(x0x1, y2 dyb0) = -M_0000(x0x2, y1 dyb0): True
+F9: (k1,k2,l1,l2) in {0,1,2}^4 with nonzero M for J[0,1]J[1,0] and Jt[1,0]J[0,1] test functions: [((0, 1, 1, 0), (0, 0, 0, 0)), ((1, 0, 0, 1), (0, 0, 0, 0))] True
+F23 (60)-(61): D_{k1k2}|Z-X|^-6 = (2+k)!/(2 k1!k2!) (xb1)^k1 (xb2)^k2 |Z-X|^{-6-2k}, k1,k2<=2: True ; times the (32) form factor gives (60)
+F24/F25 (C.3)-(C.6): Y-step (Feynman (5+l)!/(2!(2+l)!), phase projection a=b,c=d+1 / a=b+1,c=d, t-integral) = printed (64) x (65) integrand, 60 cases: True
+F26 (66)-(67): X-step of each (65) monomial = printed I_C3 with C(z1,z2), 60 cases: True
+F27: I != 0 => m+r = k1+l1+1 and n+s = k2+l2+1, all 256 cases in {0,1}^8: True ; nonzero: 12 ; selected but vanishing (Sigma_ac cancels): [(0, 0, 1, 1, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0, 0, 0), (1, 1, 1, 1, 0, 0, 1, 1), (1, 1, 1, 1, 1, 1, 0, 0)]
+colour sl2: (39) K^{ab}f^e_{ad}f^d_{bc} = 2h^v delta: True ; K^{ef}f^d_{ae}f^c_{bf}f^l_{cd} = +h^v f^l_{ab}: True ; with f^l_{dc} as in (38): -h^v f^l_{ab}: True ; K(f^d_{ae}f^c_{bf} - f^c_{ae}f^d_{bf}) != 0: True
+colour sl3: (39) K^{ab}f^e_{ad}f^d_{bc} = 2h^v delta: True ; K^{ef}f^d_{ae}f^c_{bf}f^l_{cd} = +h^v f^l_{ab}: True ; with f^l_{dc} as in (38): -h^v f^l_{ab}: True ; K(f^d_{ae}f^c_{bf} - f^c_{ae}f^d_{bf}) != 0: True
+F16 (37): residue of both orderings = (1/96pi^2)(3 z0 (G^{cd}+G^{dc}):J_cJt_d: + G^{cd}f^l_{cd}Jt_l), dJt cancels: True ; G f = +h^v f (sl2, sl3); (38) LHS with f^l_{dc} = -h^v f (intermediate sign slip, (40) correct): True
+(43)-(44): alpha = 1/(32*pi**2) , beta/h^v = 1/(48*pi**2) ; alpha = -3/(2(2pi i)^2 12): True True
+F22 Jt_b[0, 1] J_a[1, 0] ~ (1/(32*pi**2))/(z-w) K f f :JtJt:  (alpha*1) True
+F22 Jt_b[1, 0] J_a[0, 1] ~ (-1/(32*pi**2))/(z-w) K f f :JtJt:  (alpha*-1) True
+F29: J_b[0,2]J_a[1,0]: M1^{k=(0,0),l=(0,1)} = -1/3 (printed formula -1/3 ); M1^{k=(0,1),l=(0,0)} = -2/3 (printed formula -2/3 )
+F29: :J_c[k]Jt_d[l]: coefficient from (29) + (J<->Jt) term: K(f^d_{ae}f^c_{bf} M1^{kl} + f^c_{ae}f^d_{bf} M1^{lk}); printed K(f^c_{ae}f^d_{bf} M1^{kl} + f^d_{ae}f^c_{bf} M1^{lk})
+F29: :Jt_c[k]Jt_d[l]: coefficient from (54): K f^d_{ae}f^c_{bf} M1^{kl}; printed K f^c_{ae}f^d_{bf} M1^{kl}
+F29: difference = (M1^{kl}-M1^{lk}) K(f^d_{ae}f^c_{bf}-f^c_{ae}f^d_{bf}) = 1/3 x (nonzero colour tensor, sl2 and sl3): True -> printed FAIL
+F29: double-pole part -M2/(8pi^2) h^v f (1/(z-w)^2 + d/(2(z-w))) Jt: colour G^{cd} f^l_{cd} = h^v f: True
+checks: Grassmann (34)-(35), full form sign (32); Feynman+phase+radial engine for (48)-(53), (C.3)-(C.9); sl2, sl3 colour; Laurent residues in the z0 frame
+rows PASS: ['F9', 'F10', 'F11', 'F14', 'F16', 'F22', 'F23', 'F24', 'F25', 'F26', 'F27'] ; FAIL: []
+RESULT Fernandez rows: replay PASS (row F29 FAIL recorded: True)
+GUARD: exit 0, peak rss 76 MB, wall 4.7 s

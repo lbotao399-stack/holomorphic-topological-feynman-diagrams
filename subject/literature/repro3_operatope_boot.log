@@ -1,0 +1,30 @@
+f_tri[l1,l2;Z] = (l1^l2) sum_{p,q} (l2.Z)^p (-l1.Z)^q/(p+q+2)!  [(72) relabelled 1->2->3->1] = I^S1_tri(z12 = Z) to O(Z^6): True
+== row 39: (84) + (76) + weight 2 + SU(2) (85) order by order
+  m=0: SU(2)+weight dim 1; with (76): 1; with (76)+(84) homogeneous kernel: 1; inhomogeneous system consistent: True
+  m=1: SU(2)+weight dim 2; with (76): 1; with (76)+(84) homogeneous kernel: 0; inhomogeneous system consistent: True
+  m=2: SU(2)+weight dim 3; with (76): 2; with (76)+(84) homogeneous kernel: 0; inhomogeneous system consistent: True
+  m=3: SU(2)+weight dim 4; with (76): 2; with (76)+(84) homogeneous kernel: 0; inhomogeneous system consistent: True
+  m=4: SU(2)+weight dim 5; with (76): 3; with (76)+(84) homogeneous kernel: 0; inhomogeneous system consistent: True
+  m=5: SU(2)+weight dim 6; with (76): 3; with (76)+(84) homogeneous kernel: 0; inhomogeneous system consistent: True
+  m=6: SU(2)+weight dim 7; with (76): 4; with (76)+(84) homogeneous kernel: 0; inhomogeneous system consistent: True
+  (84) [third term f[l1+l3,l2;-Z], as recorded in lit_op] + (76) + SU(2) + weight 2: kernel 1 at m=0 (normalization), 0 for 1<=m<=6; bootstrapped f_tri = I^S1_tri = (75) to O(Z^6): True
+  printed (84) (third term f[l1+l3,l2;+Z]) + (76) + SU(2): kernels [1, 0]; system inconsistent at m = 1
+== row 46: (95) + SU(2) + reflections (90), (91) to O(z^2)
+  source term of (95) computed for 60 sample points (0.3 s)
+  m=0: SU(2)+weight dim 6; kernel with (90),(91): 3; with (95) alone: 0; with (90),(91),(95): 0; consistent: True (180 sampled equations, 0.3 s)
+  m=1: SU(2)+weight dim 30; kernel with (90),(91): 7; with (95) alone: 2; with (90),(91),(95): 0; consistent: True (180 sampled equations, 0.4 s)
+  m=2: SU(2)+weight dim 91; kernel with (90),(91): 27; with (95) alone: 31; with (90),(91),(95): 0; consistent: True (180 sampled equations, 0.9 s)
+  (95) as printed + (90) + (91) + SU(2) + weight 4: unique solution for m = 0..2: True; = I^S1_bi (htk, z34 = Z1, z24 = Z2) to O(z^2): True; m = 0 part = (96): True
+== row 54: (113) at z = 0 + SU(2): free coefficients; (107); (118) at z = 0; (119)
+  SU(2) invariants of degree 6 in l1..l4: dim 50
+  (113) at z=0: homogeneous kernel 1, system consistent True;  + (107) printed sign: kernel 0, consistent False;  + (107) with the minus sign (lit_op): kernel 1, consistent True
+  (113)_hom kernel vector verified symbolically (degree 6 in l1..l5): True; it obeys (107) with the minus sign identically: True -> (107) adds no constraint
+  + (118) as printed at z=0 [first term f_tri[l2, l_{2+6} - d_{Z1'}], second term with -]: kernel 0, consistent False (no solution)
+  + (118) with f_tri[l2, l_{2+6} + d_{Z1'}] and + on the second term: kernel 0, consistent True; + (107) (minus) as well: kernel 0, consistent True
+  scan of the 8 sign choices (d-sign in each f_tri slot, sign of the second term): consistent with (113) only for ['T1: l26 + d, T2: l235 + d, sign of T2 +1']
+  unique z=0 solution of (113)+(118, signs as above)+SU(2): = printed (119): True; = -(119): False; = I^S1_tritri (htk, lexicographic edges of (102)): False
+  sample (solution, (119), I^S1): [('-42013/432', '-42013/432', '42013/432'), ('-19649/54', '-19649/54', '19649/54')]
+checks: generic weight-0 monomial ansatz, X+ nullspace (flint), exact sampled equations, htk I^S1 comparisons
+rows PASS: ['39', '46', '54'] ; FAIL: []
+RESULT Operatope bootstrap counts: replay PASS (printed (84) third term, (107) sign, (118) d-sign and second-term sign recorded)
+GUARD: exit 0, peak rss 151 MB, wall 2.1 s

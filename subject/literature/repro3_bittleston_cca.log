@@ -1,0 +1,36 @@
+== B17: (B.8)-(B.13)
+(B.4) linear deformation needs m,n >= 5; (B.6) bilinear needs m,n >= 4 (rep dims 1..13): True True
+double-pole ansatz c(p,q,r,s) wt[p+r-4,q+s-4], p+q, r+s <= 7: 426 unknowns, 1432 equations (sl2_+ x Heisenberg zero modes); solution space dim = 1; R4(p,q,r,s) solves: True; nonzero only for p+q, r+s >= 4: True
+(B.9) holds identically with alpha_{m,n} = alpha_{5,5} (m,n <= 9): True
+R4/(4!)^2 at (4,0,0,4), (2,2,2,2), (3,2,2,2), (0,4,4,0): [1, 1/6, 1/2, 1]
+skew-symmetry with R4(r,s,p,q) = R4(p,q,r,s) (True): d wt coefficient kappa must obey kappa(b,a) = 1 - kappa(a,b) -> kappa = 1/2; printed (4.6): wt[p+r-4, r+s-4] and (1/z) d wt [kappa = 1] DISAGREE; (B.13): wt[p+r-4,q+s-4], (1/2z) d wt agree
+== B19, B20, B21: (4.7)-(4.16)
+(4.9) w[3,0]_(0) w[0,3] = (beta44) w[0,0]:wt[0,0] + (9) w[2,2]
+(4.10) w[2,2]_(1) w[2,2] = (alpha/6) wt[0,0] ; (4.11) lhs = (3*alpha/2) wt[0,0]
+rhs: w[0,3]_(1)w[2,2] = 0 ; (4.12) w[3,0]_(0)w[2,2] = (6) w[4,1] ; (4.13) w[0,3]_(1)w[4,1] = 0 ; Prop. 1 lhs - rhs = (3*alpha/2) wt[0,0] : True
+(4.14) lhs = (6*alpha) wt[1,0] ; rhs = 0 : True
+(4.15) lhs = (-2*beta22_55) wt[0,0] ; rhs = (-4*alpha) wt[0,0] ; associativity => beta22_55 = [2*alpha] : True
+     values: alpha = 2/(5pi^2), beta22_55 = 7/(5pi^2) (lit_bitt, (5.25)) give lhs - rhs = (-14 + 8)/(5pi^2) wt[0,0] != 0: (4.16) is the associativity condition the pure-gravity values violate (Sec. 4.2-4.3), not a computed value
+== B34, B35: (6.5), (6.6) Jacobi identity at O(mu^0), O(mu^1)
+skew-symmetry of (2.21)+(6.6a) on w,w and of (6.5d) on f,f (indices 0..3): violations [0, 0]
+tree algebra (2.21)+(6.5a-d): Jacobi identity on 533871 (a,b,c,m,n), a,b,c in {w,wt,e,f}, levels <= 3, m,n <= 2: violations 0
+     with the (D.15) index e[p+q,r+s] in the w,f double pole: violations 9612, e.g. [(('w', 0, 1), ('w', 0, 1), ('f', 0, 1), 0, 1)]: (D.15) misprint
+tree + counterterm (6.6a,b) + (6.6c as printed, -mu R2 (1/z) d wt): Jacobi identity through O(mu^1) on 533871: violations 1682, e.g. [(('w', 0, 1), ('w', 0, 2), ('f', 3, 0), 1, 0), (('w', 0, 1), ('w', 0, 3), ('f', 3, 0), 0, 0)]
+tree + counterterm (6.6a,b) + (6.6c with the (D.28) simple pole carried over by skew-symmetry, -mu R2 (p+q-2)/(r+s+2) (1/z) d wt): Jacobi identity through O(mu^1) on 533871: violations 0
+B35: (6.6a), (6.6b), (D.23), (D.28) consistent at O(mu); printed (6.6c) simple pole -mu R2 d wt/z DISAGREES, corrected -mu R2 (p+q-2)/(r+s+2) d wt/z: True
+== B36: (D.9)-(D.10), (D.13)-(D.14), (D.24)-(D.25)
+(D.10) first -> second form: coefficients (p+q)(r+1)/(r+s+2), -(p+q)(s+1)/(r+s+2): True; (r+1)D_{r+1,s}g2 - (s+1)D_{r,s+1}g1 = D_{r,s}eta_12: True; (D.14) from (D.13): True; (D.25) from (D.24): (1 + (r+s-2)/(p+q+2)) = (p+q+r+s)/(p+q+2): True
+     (D.10) last line prints d e[p+q,r+s] (should be e[p+r,q+s], as in its first form); (D.5), (D.20) themselves not recomputed
+== B37: (6.13)-(6.22)
+(6.13) w[3,0]_(0)w[0,3] = (-zeta22_44) e[0,1]:d1e[1,0] + (eps22_44 + zeta22_44) e[1,0]:d1e[0,1] + (eps22_44) d1e[1,0]:e[0,1] + (18*mu) d1e[1,1] + (-36*mu) f[0,0] + (beta44) w[0,0]:wt[0,0] + (9) w[2,2] : True
+(6.14) w[2,2]_(1)w[2,2] = (-24*mu) e[2,2] + ((alpha + gamma)/6) wt[0,0] ; f[0,0]_(1)w[2,2] = (2) e[2,2]
+(6.15) lhs mod e^2 = (-288*mu) e[2,2] + (3*(alpha + gamma)/2) wt[0,0]
+(6.16) w[0,3]_(1)w[2,2] mod e^2 = (12*mu) e[0,3] ; (6.17) w[3,0]_(0)e[0,3] = (9) e[2,2] + (-36*mu) wt[0,0] ; (6.18) = (108*mu) e[2,2] + (-432*mu**2) wt[0,0]
+(6.19) w[3,0]_(0)w[2,2] mod e^2 = (4*mu) d1e[3,0] + (6) w[4,1] ; ee part: (eps32_54 - zeta23_54) e[1,0]:d1e[2,0] + (eps32_54 - zeta32_54) e[2,0]:d1e[1,0]
+(6.20) w[0,3]_(1)w[4,1] = (72*mu) e[2,2] ; w[0,3]_(1) d e[3,0] = (-9) e[2,2] + (36*mu) wt[0,0] ; (6.21) -w[0,3]_(1)(...) = (-396*mu) e[2,2] + (-144*mu**2) wt[0,0]
+(6.22) lhs - rhs = (3*(alpha + gamma + 384*mu**2)/2) wt[0,0] ; e[2,2] terms cancel: True ; (6.23) alpha + gamma = [-384*mu**2] = 4/(5*pi**2) : True
+     (6.6c) variant used here does not enter (6.13)-(6.22); with the printed (6.6c): True
+checks: vertex-algebra n-th products from (2.21), (B.13), (4.2)-(4.4), (6.5), (6.6), (6.9)-(6.10); Jacobi scans; flint rank for (B.8)
+rows PASS: ['B17', 'B19', 'B20', 'B21', 'B34', 'B35', 'B36', 'B37'] ; FAIL: []
+RESULT Bittleston chiral algebra: replay PASS (B17 (4.6) misprints, B34 (D.15) index, B35 (6.6c) simple pole recorded)
+GUARD: exit 0, peak rss 113 MB, wall 15.6 s

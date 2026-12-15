@@ -1,0 +1,13 @@
+characters su3: 6 roots, |W| = 6, dim g = 8, dim S_222 g = 1176, dim S_211 g = 378 ; dim C^5 = 4, dim C^6 = 3
+characters g2: 12 roots, |W| = 12, dim g = 14, dim S_222 g = 41405, dim S_211 g = 4095 ; dim C^5 = 3, dim C^6 = 4
+characters so5: 8 roots, |W| = 8, dim g = 10, dim S_222 g = 4950, dim S_211 g = 990 ; dim C^5 = 4, dim C^6 = 4
+characters su4: 12 roots, |W| = 24, dim g = 15, dim S_222 g = 63700, dim S_211 g = 5460 ; dim C^5 = 5, dim C^6 = 5
+su3: 8 basis matrices (dim 8, closed under [,]: True); C^6 candidates rank 3 (characters 3); images rank 3 (<= dim C^5 = 4); images in span of C^6 candidates: True; Gram det in images: True; Gram det = (1/6) eps eps tr tr tr: True
+   => rank Q_0 = 3, H_Q = dim C^6 - rank Q_0 = 0 ; supplement (C^5, C^6) = (4, 3), characters (4, 3)
+g2: 14 basis matrices (dim 14, closed under [,]: True); C^6 candidates rank 4 (characters 4); images rank 3 (<= dim C^5 = 3); images in span of C^6 candidates: True; Gram det in images: False; Gram det = (1/6) eps eps tr tr tr: True
+   => rank Q_0 = 3, H_Q = dim C^6 - rank Q_0 = 1 ; supplement (C^5, C^6) = (3, 4), characters (3, 4)
+characters equal the supplement (C^5, C^6) for su3, so5, g2, su4: True
+A30 Cartan restriction: tr_7(g^I g^J) for g^I in a 2-dim Cartan is the Gram matrix of 3 vectors in a 2-dim space, rank <= 2, det = 0 identically; images of Q_0 vanish on commuting triples; H spanned by the Gram class => H_QC = 0
+checks: g2=True characters=True
+RESULT LLC A30 local-ch9-g2-gram-class: dim C^6 = 4, rank Q_0 = 3, H_Q = 1, H_QC = 0, det = (1/6) eps eps tr tr tr: PASS
+GUARD: exit 0, peak rss 68 MB, wall 3.6 s

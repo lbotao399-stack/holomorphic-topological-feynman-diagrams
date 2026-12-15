@@ -1,0 +1,89 @@
+A15: agrees LS sum_{E+J_L<=11} #(d_2 != 0): companion 12, LLC 12 ; supplement/supplement.tex:1201-1221
+A32: agrees LS sum_{E+J_L<=11} #(d_2 != 0): companion 12, LLC 12 ; supplement/supplement.tex:1201-1221
+B101: agrees LS sum_{E+J_L<=11} #(d_2 != 0): companion 12, LLC 12 ; supplement/supplement.tex:1201-1221
+A32: agrees LS sum #(d_1 != 0): companion 53, LLC 53 ; supplement/supplement.tex:1201-1221
+B101: agrees LS sum #(d_1 != 0): companion 53, LLC 53 ; supplement/supplement.tex:1201-1221
+A32: agrees LS #d_3 pairs: companion 0, LLC 0 ; supplement/supplement.tex:1201-1221
+A15: agrees LS top level 2(E+J_L): companion 22, LLC 22 ; supplement/supplement.tex:1201-1221
+A15: agrees beta sum #(d_2 != 0) through E+J_L=21/2: companion 1, LLC 1 ; supplement/supplement.tex:1421-1440
+A15: agrees beta lift at level 21 ; supplement/supplement.tex:1464
+A32: agrees rho = 12345/678 (beta line; LS h_e in the P14 certificate) ; supplement/supplement.tex:1414
+A32: agrees P14 certificate field rho (self-reported; no verifier shipped): companion 12345/678, LLC 12345/678 ; certificates/ls_su3_P14_d2_cert.json.gz
+A32: agrees P14 certificate field h_e (self-reported; no verifier shipped): companion 4321/97, LLC 4321/97 ; certificates/ls_su3_P14_d2_cert.json.gz
+A36: agrees P14 certificate field E1_src (self-reported; no verifier shipped): companion 5, LLC 5 ; certificates/ls_su3_P14_d2_cert.json.gz
+A36: agrees P14 certificate field rank_d1_out (self-reported; no verifier shipped): companion 3, LLC 3 ; certificates/ls_su3_P14_d2_cert.json.gz
+A36: agrees P14 certificate field E2_src (self-reported; no verifier shipped): companion 2, LLC 2 ; certificates/ls_su3_P14_d2_cert.json.gz
+A36: agrees P14 certificate field rank_d2 (self-reported; no verifier shipped): companion 1, LLC 1 ; certificates/ls_su3_P14_d2_cert.json.gz
+B102: agrees P14 certificate field field (self-reported; no verifier shipped): companion Q, LLC Q ; certificates/ls_su3_P14_d2_cert.json.gz
+A33: own: W terms have Theta = 3 and c = theta2 + 2 theta3 = 0 mod 3; differences span L with Z^3/L = Z (Theta) + Z/3 (c), invariant factors [1, 3]; d = (1,1,1) shifts Theta by 3 and c by 0 mod 3; h = 0 keeps every theta_I: True
+A29: agrees SO7 discrepant charges, levels [18, 19, 20, 21, 22]: companion [2, 2, 6, 7, 12], LLC [2, 2, 6, 7, 12] ; data/sdual_SO7_Sp3.txt:17-21
+A29: agrees SO7 d_1 != 0 sectors (SO side): companion [1, 1, 3, 4, 7], LLC [1, 1, 3, 4, 7] ; data/sdual_SO7_Sp3.txt:17-21
+A16: agrees SO7 d_1 != 0 sectors (Sp side): companion [0, 0, 0, 0, 0], LLC [0, 0, 0, 0, 0] ; data/sdual_SO7_Sp3.txt:17-21
+   SO7 data file last level: 22
+A29: agrees SO9 discrepant charges, levels [18, 19]: companion [0, 0], LLC [0, 0] ; data/sdual_SO9_Sp4.txt:17-18
+A29: agrees SO9 d_1 != 0 sectors (SO side): companion [0, 0], LLC [0, 0] ; data/sdual_SO9_Sp4.txt:17-18
+A16: agrees SO9 d_1 != 0 sectors (Sp side): companion [0, 0], LLC [0, 0] ; data/sdual_SO9_Sp4.txt:17-18
+   SO9 data file last level: 19
+A29: agrees SO(7)/Sp(3) supplement discrepant, levels 18-22: companion [2, 2, 6, 7, 12], LLC [2, 2, 6, 7, 12] ; supplement/supplement.tex:742-751
+A16: agrees SO(7) d_1 sectors, sum levels 18-22: companion 16, LLC 16 ; supplement/supplement.tex
+A29: agrees SO(9)/Sp(4) supplement discrepant, levels 20-22: companion [0, 0, 2], LLC [0, 0, 2] ; supplement/supplement.tex
+A16: agrees SO(9) d_1 sectors, levels 20-22: companion [0, 0, 1], LLC [0, 0, 1] ; supplement/supplement.tex
+A29: agrees d_2 candidate pairs (SO7, SO9): companion 8, LLC 8 ; every row: --- or rank 0
+A16: agrees SO(11) level-26 d_1 ; supplement/supplement.tex:703
+B100: agrees SU(2) 1 (O_1), SO(11) 1; SO(7) 16, SO(9) 1 as in A16 ; supplement/supplement.tex:607, supplement/supplement.tex:703
+A22: agrees complete-through levels 2(E+J_L): companion {'SU(2)': 33, 'SU(3)': 30, 'SU(4)': 28, 'SU(5)': 28, 'SU(6)': 30, 'SU(7)': 30, 'SU(8)': 31, 'SU(9)': 33, 'SU(10)': 34, 'SU(11)--SU(15)': 36}, LLC {'SU(2)': 33, 'SU(3)': 30, 'SU(4)': 28, 'SU(5)': 28, 'SU(6)': 30, 'SU(7)': 30, 'SU(8)': 31, 'SU(9)': 33, 'SU(10)': 34, 'SU(11)--SU(15)': 36} ; supplement/supplement.tex:497-506
+A17: agrees no fortuitous class SU(5)-SU(15): companion ['none', 'none', 'none', 'none', 'none', 'none', 'none'], LLC ['none', 'none', 'none', 'none', 'none', 'none', 'none'] ; supplement/supplement.tex
+A17: agrees levels of X_7 (2,2,2;2,2)_7 and SU(4) (4,2,2;2,2)_9 (arithmetic): companion (24, 28), LLC (24, 28) ; eq. after "Sectors, conserved charges"
+A17: agrees  ; supplement/supplement.tex:567, supplement/supplement.tex:575
+A22: agrees  ; README.md:22
+A18: agrees  ; supplement/supplement.tex:566, supplement/supplement.tex:567
+A24: agrees  ; supplement/supplement.tex:607, supplement/supplement.tex:564
+A25: agrees  ; supplement/supplement.tex:565, supplement/supplement.tex:608, supplement/supplement.tex:609, supplement/supplement.tex:568, supplement/supplement.tex:610, supplement/supplement.tex:611, supplement/supplement.tex:571, supplement/supplement.tex:572, supplement/supplement.tex:573, supplement/supplement.tex:574, supplement/supplement.tex:570, README.md:20
+A26: agrees  ; supplement/supplement.tex:575, supplement/supplement.tex:613, supplement/supplement.tex:595
+A27: agrees  ; supplement/supplement.tex:658, supplement/supplement.tex:699, supplement/supplement.tex:661, supplement/supplement.tex:662, supplement/supplement.tex:663, data/N4_SO_Sp_levels.csv:70
+A30: agrees dim C^6 = 4, rank Q_0 = 3, h = 1, rho = 0 ; supplement/supplement.tex:1132, supplement/supplement.tex:1138
+A31: agrees  ; supplement/supplement.tex:1166
+   data/N4_G2_levels.txt stops at level 20 (LLC: 23; supplement table carries 21-23)
+A34: agrees P16: h = 4, SU(7) value 2 from the gauge-rank table ; supplement/supplement.tex:1379, supplement/supplement.tex:1380, supplement/supplement.tex:1381, supplement/supplement.tex:1382, supplement/supplement.tex:1383, supplement/supplement.tex:1384, supplement/supplement.tex:1385, supplement/supplement.tex:1400
+A35: agrees #rows of the LS d_2 table (c=0,1 counted twice): companion 12, LLC 12 ; supplement/supplement.tex:1232-1242
+A35: agrees rank d_2 list: companion ['1', '1', '1', '1', '1', '1', '6 each', '5', '1', '5', '1'], LLC ['1', '1', '1', '1', '1', '1', '6 each', '5', '1', '5', '1'] ; supplement/supplement.tex
+B102: agrees LS d_2 rows marked [Q] (positions in the E+J_L-ordered table): companion [0, 1, 2], LLC [0, 1, 2] ; supplement/supplement.tex:1232-1234
+A36: agrees  ; supplement/supplement.tex:1246
+A37: agrees  ; supplement/supplement.tex:1464, supplement/supplement.tex:1467
+A38: agrees quiver SU(2)^2: (sum d_1 != 0, sum d_2 pairs, top level, max rank d_2): companion (61, 37, 21, 0), LLC (61, 37, 21, 0) ; supplement/supplement.tex
+A38: agrees quiver SU(3)^2: (sum d_1 != 0, sum d_2 pairs, top level, max rank d_2): companion (43, 26, 18, 0), LLC (43, 26, 18, 0) ; supplement/supplement.tex
+A40: agrees SQCD SU(2): (sum d_1 != 0, sum d_2 pairs, top level, max rank d_2): companion (0, 42, 24, 0), LLC (0, 42, 24, 0) ; supplement/supplement.tex
+A40: agrees SQCD SU(3): (sum d_1 != 0, sum d_2 pairs, top level, max rank d_2): companion (8, 13, 18, 0), LLC (8, 13, 18, 0) ; supplement/supplement.tex
+A38: agrees  ; supplement/supplement.tex:1481
+A42: agrees  ; supplement/supplement.tex:1597, supplement/supplement.tex:1598, supplement/supplement.tex:1599, supplement/supplement.tex:1669
+A42: agrees N4_SU2_one_mass complete through w, d_1 != 0 at w, max rank d_r: companion (16, [16], 0), LLC (16, [16], 0) ; data/massive_flows_levels.csv
+A42: agrees N4_SU3_one_mass complete through w, d_1 != 0 at w, max rank d_r: companion (13, [], 0), LLC (13, [], 0) ; data/massive_flows_levels.csv
+A42: agrees SCQCD_SU2_plus_mass complete through w, d_1 != 0 at w, max rank d_r: companion (15, [], 0), LLC (15, [], 0) ; data/massive_flows_levels.csv
+A42: agrees SCQCD_SU3_plus_mass complete through w, d_1 != 0 at w, max rank d_r: companion (13, [], 0), LLC (13, [], 0) ; data/massive_flows_levels.csv
+A42: agrees Z2_quiver_SU2_masses_KW_UV complete through w, d_1 != 0 at w, max rank d_r: companion (13, [8, 10, 12], 0), LLC (13, [8, 10, 12], 0) ; data/massive_flows_levels.csv
+A44: agrees  ; supplement/supplement.tex:1911, supplement/supplement.tex:1916, supplement/supplement.tex:1917, supplement/supplement.tex:1921
+A45: agrees same prefactor and jet structure as local-ch9-sqed-lift ; supplement/supplement.tex:1939, supplement/supplement.tex:1931
+A47: agrees ('massive_singlet', '12', '1', '1', '-4', '2', '2') (wt;n+,n-;gh) r R rank 1 ; data/abelian_primary_lifts.csv:2
+A47: agrees ('massive_singlet', '14', '1', '0', '-5', '2', '2') (wt;n+,n-;gh) r R rank 1 ; data/abelian_primary_lifts.csv:3
+A47: agrees ('sqed_quartic', '12', '1', '1', '-4', '2', '2') (wt;n+,n-;gh) r R rank 1 ; data/abelian_primary_lifts.csv:9
+A47: agrees ('singlet', '11', '1', '1', '-5', '3', '7/3') (wt;n+,n-;gh) r R rank 1 ; data/abelian_primary_lifts.csv:31
+A47: agrees ('singlet_cubic_self', '9', '1', '1', '-4', '2', '2') (wt;n+,n-;gh) r R rank 1 ; data/abelian_primary_lifts.csv:13
+A47: agrees ('singlet_cubic_self', '11', '1', '0', '-5', '3', '7/3') (wt;n+,n-;gh) r R rank 1 ; data/abelian_primary_lifts.csv:38
+A47: agrees ('singlet_cubic_self', '16', '1', '1', '-8', '4', '8/3') (wt;n+,n-;gh) r R rank 1 ; data/abelian_primary_lifts.csv:42
+A47: agrees ('singlet_quartic', '11', '1', '1', '-3', '2', '5/2') (wt;n+,n-;gh) r R rank 1 ; data/abelian_primary_lifts.csv:18
+A47: agrees ('triangle', '10', '1', '1', '-4', '2', '8/3') (wt;n+,n-;gh) r R rank 1 ; data/abelian_primary_lifts.csv:24
+A47: agrees ('triangle_massive', '12', '0', '0', '-4', '2', '2') (wt;n+,n-;gh) r R rank 1 ; data/abelian_primary_lifts.csv:27
+A47: agrees ('n2_quiver2', '11', '1', '1', '-4', '2', '10/3') (wt;n+,n-;gh) r R rank 1 ; data/abelian_primary_lifts.csv:44
+A47: agrees ('n2su2', '10', '0', '0', '-5', '-2', '2') ; data/su2_lifts.csv:2
+A47: agrees ('n2su3', '11', '0', '0', '-5', '-1', '2') ; data/su2_lifts.csv:22
+A47: agrees ('su2flip', '9', '1', '1', '-3', '0', '2') ; data/su2_lifts.csv:14
+A47: agrees ('su2flip', '14', '1', '0', '-6', '2', '3') ; data/su2_lifts.csv:21
+A47: agrees su2flip (13;1,1;-5)_1 d_3 certificate record ; data/daily/harvest_2026-11-11.json:723
+A48: agrees pure N=2 SU(2): #blocks with d_2 != 0 (wt <= 14), #exact over Q: companion (12, 5), LLC (12, 5) ; data/su2_lifts.csv, certificates/exact_runs_2026-11-12/su2_exact_rank_runs.log
+A48: agrees SU(2)+flip: #blocks with d_2 != 0 (wt <= 12), #exact over Q: companion (7, 5), LLC (7, 5) ; data/su2_lifts.csv, certificates/exact_runs_2026-11-12/su2_exact_rank_runs.log
+A48: agrees flip d_3 at weights 13, 14 ; data/su2_lifts.csv:21, data/daily/harvest_2026-11-11.json:723
+A21: agrees theory table of the README; per-theory numbers as in A15-A48 ; README.md:19, README.md:20, README.md:21, README.md:24, README.md:27, README.md:26
+A49: agrees composite of A15-A48 ; README.md:19, README.md:29, README.md:29, README.md:30
+checks: A15=True A32=True B101=True A36=True B102=True A33=True A29=True A16=True B100=True A22=True A17=True A18=True A24=True A25=True A26=True A27=True A30=True A31=True A34=True A35=True A37=True A38=True A40=True A42=True A44=True A45=True A47=True A48=True A21=True A49=True
+RESULT LLC census rows vs companion data (agreement, not reproduction; A33 own): PASS (all agree)
+GUARD: exit 0, peak rss 6 MB, wall 0.5 s

@@ -1,0 +1,26 @@
+B25 (5.16): [N12 N23 N34]_{dvb2^1 dvb2^2 dvb3^1 dvb3^2} = 8[vb2 vb3](zb12 dzb23 dzb34 - zb23 dzb12 dzb34 + zb34 dzb12 dzb23)dvb^4, [vb2 vb3] = vb2^1 vb3^2 - vb2^2 vb3^1 (convention of (5.12)): True (6 form components)
+     remaining components of N12 N23 N34 carry 3 dvb's (do not saturate d^6Z2 d^6Z3): True 16
+B26 (5.15) I_1001: {D P12, chi}_2 = 48*a1**3*ab1*ab2*z2 N12/(4pi^2|Z12|^10) ; {h', D P34}_3 = 48*b2**3*bb1*bb2 dzb3 N34/(4pi^2|Z34|^10)
+     form = K zb14 dzb0 d^6Z2 d^6Z3 x [(5.17) integrand], d^6Z = dz dzb dv1 dvb1 dv2 dvb2: K = 72/pi**8 ; constant (structure as printed): True
+B26 (5.15) I_0110: {D P12, chi}_2 = 48*a1**3*ab2**2*z2 N12/(4pi^2|Z12|^10) ; {h', D P34}_3 = 48*b2**3*bb1**2 dzb3 N34/(4pi^2|Z34|^10)
+     form = K zb14 dzb0 d^6Z2 d^6Z3 x [(5.17) integrand], d^6Z = dz dzb dv1 dvb1 dv2 dvb2: K = 72/pi**8 ; constant (structure as printed): True
+B26: |K| = 2^3 3^2/pi^8 for both integrands ((C.14) middle prints 2^3 3^2), printed (5.17), (C.3), (C.12): 2^2 3^2/pi^8; factor 2 = True ; DISAGREE with (5.17) prefactor
+     factor chain: {D_{1,0}P12, chi} = 48 z2 (v2^1)^3 vb2^1 vb2^2 N12/(4pi^2|Z12|^10), same 48 at vertex 3; |(i/2pi)^2 (4pi^2)^-3 48^2 x 8| = 72/pi^8 (sign fixed by the form reordering)
+B49 (C.4): 1/(A^3 B^5) = 7!/(2!4!) int t^2(1-t)^4 (tA+(1-t)B)^-8; t|Y-X|^2+(1-t)|Y-Z|^2 = |Yt|^2+t(1-t)|X-Z|^2; (C.3) Y-numerator [xb yb](y^2)^3 yb^1 yb^2 = (C.4) numerator at y = yt + tX + (1-t)Z: True
+B50 (C.6) = invariant part of the (C.5) right side = (C.4) numerator: True
+B50 (C.5) printed left side [xb yb](y^1)^3(yb^2)^2 has invariant part -3*t**4*x1**2*xb2**3*y1*yb1 != (C.6): misprint for [xb yb](y^2)^3 yb^1 yb^2: True
+B51 (C.7) prefactor 7!3/(2!4!), t^4(1-t)^4; (C.8) line 2 integrand and line 3 = (-2pi i)^3 x^2 (xb^1)^2/4! (|X-Z|^-6 + 3|x^2|^2|X-Z|^-8): True
+B52 (C.9): Feynman 7!/(4!2!), 8!/(4!3!) with 1/4!, 3/4! from (C.8); shift Xt = X - sW - (1-s)Z; X integral = -pi^6(22w+13z)/(1260|w-z|^2) and with 2^2 3^2 (wb-zb)/pi^8 the value (C.11): True
+     side note (row B53): (C.10) line 1 with powers (9, 8) as printed -> s^4(1-s)^2 x radial = line 2: False; with (8, 9) as in (C.9): True
+     (C.14) with 2^2 3^2: 2*(4*w + 3*z)/(35*pi**2*(-w + z)) ; printed final -2(4w+3z)/(35 pi^2 (w-z)): True
+     (C.14) with 2^3 3^2: 4*(4*w + 3*z)/(35*pi**2*(-w + z)) ; printed final -2(4w+3z)/(35 pi^2 (w-z)): False
+B55 (C.13): invariant part of [xb yb](yt^2+tx^2)^3(ybt^1+t xb^1)^2 = 3*t**4*x2**2*xb1**3*y2*yb2 (printed 3t^2(x^2)^2(xb^1)^3|yt^2|^2: t-power misprint); (C.12) numerator must carry (yb^1)^2 (from (5.17)), printed (y^1)^2; Y integral (-2pi i)^3 (x^2)^2(xb^1)^3/(8|X-Z|^8); X integral -pi^6(4w+3z)/(630|w-z|^2) as printed in (C.14): True
+B10 (2.30) = (2.33): with s^a_b = -d^a d_b h (traceless), tr(s ds ds ds) = d^d d_a h d^a d_b dh d^b d_c dh d^c d_d dh: True ; the coefficient 1/(4.5!)(i/2pi)^3 is quoted from [28] (2208.12701, family index + direct box), not derived in 2211.06417
+B12 (2.38): O(mu^2) part of delta S = (mu/4pi i) int (-(mu/2) tr(ds^2)) tr(s ds) = -mu^2/(8 pi i) int tr(s ds) tr(ds^2) (tr(ds^2) even); delta eta coefficient mu/2 = (mu/4pi i)/(2 x 1/(4 pi i)) from the quadratic kinetic term (2.34): True
+B14 (2.40): with 2A (eta loop doubles (2.33)) and tr(s ds^3) = (1/2)tr(s ds)tr(ds^2): delta S = 2A gives mu^2 = -1/(480*pi**2) ; delta S + 2A = 0 gives 1/(480*pi**2) ; printed (1/5!)(i/2pi)^2 = -1/(480 pi^2) is the first: True
+     sign cross-check: (6.23) alpha+gamma = -384 mu^2 = 4/(5pi^2) > 0 needs mu^2 < 0, consistent with alpha = 2/(5pi^2) of the defect route (lit_bitt)
+B40 (6.27): mu_1^2/mu^2 = (anomaly with h, eta1, eta2)/(anomaly with h, eta) = 3A/2A = 3/2; dof form of (6.31): (2+2x2)/(2+2) = 3/2; (3/2)mu^2 = 3/(5!2)(i/2pi)^2: True
+checks: Grassmann (5.16) and (5.15) with explicit D_{m,n}, Poisson brackets, propagators; Feynman/phase/radial engine for (C.4)-(C.14); sl2 trace identities
+rows PASS: ['B10', 'B12', 'B14', 'B25', 'B26', 'B40', 'B49', 'B50', 'B51', 'B52', 'B55'] ; FAIL: []
+RESULT Bittleston App. C / Sec. 2.3 / (5.15)-(5.17): replay PASS (B26 prefactor 2^3 3^2 vs printed 2^2 3^2; B50 (C.5) lhs, B55 (C.12) (y^1)^2 and (C.13) t^2 misprints recorded)
+GUARD: exit 0, peak rss 91 MB, wall 2.1 s
