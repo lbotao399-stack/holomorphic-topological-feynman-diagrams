@@ -1,0 +1,208 @@
+folder	title	main document	files	collection	paper section
+code	Kernel engine htk, solvers and tests		90	Evaluator engine	10
+code/holography	Census input and output for twisted holography	code/holography/README.md	23	Twisted holography	19
+code/htk	htk: exact kernel engine (graphs, reductions, periods, bulk evaluator)	code/htk/CONVENTIONS.md	39	Evaluator engine	10
+code/tests	Unit tests of htk		25	Evaluator engine	10
+deepen	5d Chern-Simons theory on R x C^2: deformations, normalization, higher orders		526	5d Chern-Simons theory	15
+deepen/deform	Order-hbar deformations J_1 and the two-loop class [O_2], 5d Chern-Simons theory	deepen/deform/REPORT.txt	52	5d Chern-Simons theory	15
+deepen/h1	Cochain model of local functionals (hypothesis H1), 5d Chern-Simons theory	deepen/h1/REPORT.txt	78	5d Chern-Simons theory	15
+deepen/lit	Literature check for 5d Chern-Simons theory	deepen/lit/REPORT.txt	6	Literature	
+deepen/moyal	Laurent counterterms for the Moyal vertex	deepen/moyal/README.md	8	5d Chern-Simons theory	15
+deepen/normalization	Normalization and Wick sign of the two-loop obstruction, 5d Chern-Simons theory	deepen/normalization/REPORT.txt	31	5d Chern-Simons theory	15
+deepen/o3	Order hbar^3 of the J_1-deformed 5d Chern-Simons theory	deepen/o3/REPORT.txt	212	5d Chern-Simons theory	15
+deepen/o3/higher_orders	Higher orders of five-dimensional commutative Chern–Simons theory	deepen/o3/higher_orders/README.md	111	5d Chern-Simons theory	15
+deepen/orientifold	M4. Five-dimensional Moyal brackets and the orientifold	deepen/orientifold/README.md	2	5d Chern-Simons theory	15
+deepen/simple-all	Two-loop obstruction for every simple Lie algebra (Vogel parameters), 5d Chern-Simons theory	deepen/simple-all/REPORT.txt	63	5d Chern-Simons theory	15
+deepen/simple-g	Two-loop obstruction for simple Lie algebras, invariant spaces, 5d Chern-Simons theory	deepen/simple-g/REPORT.txt	73	5d Chern-Simons theory	15
+explore	Research folders by topic		8860		
+explore/anomaly-structure	Structure of the two-loop obstruction: polynomiality, hCS on C^3, formal N	explore/anomaly-structure/VERIFY.md	51	Quantization and anomalies	11
+explore/circuit-general	Product forests and core periods: current evidence and remaining gates	explore/circuit-general/STATUS.md	3086	Sourced circuits	7
+explore/circuit-general/all-product-forests	Solve product forests with the existing exact sourced rule	explore/circuit-general/all-product-forests/README.md	23	Sourced circuits	7
+explore/circuit-general/assembly	Assembly: kernels with current insertions through the series reduction	explore/circuit-general/assembly/REPORT.md	80	Evaluated kernels	9
+explore/circuit-general/atlas	Circuit cores, census of admissible graphs, atlas of diagrams by theory	explore/circuit-general/atlas/REPORT.md	34	Graph atlas	3, 10
+explore/circuit-general/bulk-fourier	Bulk kernels at external topological momentum	explore/circuit-general/bulk-fourier/README.md	2	Vanishing and locality	5
+explore/circuit-general/bulk-fourier-api	One bulk entry point with complete Fourier boundaries	explore/circuit-general/bulk-fourier-api/README.md	13	Evaluator engine	10
+explore/circuit-general/bulk3-angular	Finite bulk3 formulas on three eight-vertex families	explore/circuit-general/bulk3-angular/README.md	407	Evaluated kernels	9
+explore/circuit-general/bulk3-star	Five-loop bulk3 on eight-vertex cores	explore/circuit-general/bulk3-star/README.md	41	Evaluated kernels	9
+explore/circuit-general/composite-topological-response	Integrated response of sourced composite networks	explore/circuit-general/composite-topological-response/README.md	11	Sourced circuits	7
+explore/circuit-general/core-period-closure	A uniform wheel-period stabilization theorem	explore/circuit-general/core-period-closure/README.md	3	Periods	8
+explore/circuit-general/core-period-stabilization	Every integer pole order belongs to one finite fixed-core period span	explore/circuit-general/core-period-stabilization/README.md	6	Periods	8
+explore/circuit-general/core-sector-reduction	Exact relative-period reductions with complete boundary witnesses	explore/circuit-general/core-sector-reduction/README.md	5	Periods	8
+explore/circuit-general/cores	Cores: exact periods of circuit-irreducible graphs	explore/circuit-general/cores/REPORT.md	79	Periods	8
+explore/circuit-general/five-loop-completion	Five-loop bulk3: complete supported-source polynomials and full currents	explore/circuit-general/five-loop-completion/README.md	87	Evaluated kernels	9
+explore/circuit-general/five-loop-forest-census	Complete finite five-loop product-forest census	explore/circuit-general/five-loop-forest-census/README.md	13	Evaluated kernels	9
+explore/circuit-general/five-loop-prism-currents	Five-loop prism currents in three holomorphic dimensions	explore/circuit-general/five-loop-prism-currents/README.md	37	Evaluated kernels	9
+explore/circuit-general/five-loop-twistor-polynomial	The 29 five-loop polynomial twistor graphs	explore/circuit-general/five-loop-twistor-polynomial/README.md	62	Evaluated kernels	9
+explore/circuit-general/five-loop-twistor-sp	All 85 five-loop series-parallel twistor kernels	explore/circuit-general/five-loop-twistor-sp/README.md	6	Evaluated kernels	9
+explore/circuit-general/fiveloop	Five-loop cores: periods and kernels	explore/circuit-general/fiveloop/REPORT.md	147	Evaluated kernels	9
+explore/circuit-general/forest-cube-expansion	Every product forest as an explicit geometric rational series	explore/circuit-general/forest-cube-expansion/README.md	9	Sourced circuits	7
+explore/circuit-general/forest-finite-jets	Complete five-loop kernel with arbitrary supported source spinors	explore/circuit-general/forest-finite-jets/README.md	10	Sourced circuits	7
+explore/circuit-general/forest-finite-target	Finite completion of the sourced five-loop product forest	explore/circuit-general/forest-finite-target/README.md	10	Sourced circuits	7
+explore/circuit-general/forest-general-reduction	Sourced ears on general product-forest cores	explore/circuit-general/forest-general-reduction/README.md	13	Sourced circuits	7
+explore/circuit-general/forest-jet-identities	Rational boundary evaluation of arbitrary finite input jets	explore/circuit-general/forest-jet-identities/README.md	10	Sourced circuits	7
+explore/circuit-general/forest-leibniz	Forest periods and the quantum Leibniz rule	explore/circuit-general/forest-leibniz/README.md	14	Sourced circuits	7
+explore/circuit-general/forest-moments	Exact cubic forests at arbitrary loop order	explore/circuit-general/forest-moments/README.md	10	Sourced circuits	7
+explore/circuit-general/forest-source-currents	Eleven complete five-loop current spinors at arbitrary supported sources	explore/circuit-general/forest-source-currents/README.md	14	Sourced circuits	7
+explore/circuit-general/forest-target-reduction	Reduce the whole sourced numerator before solving scalar periods	explore/circuit-general/forest-target-reduction/README.md	8	Sourced circuits	7
+explore/circuit-general/four-loop-product	Complete four-loop product with two original antighosts	explore/circuit-general/four-loop-product/README.md	13	Sourced circuits	7
+explore/circuit-general/graphical	Graphical functions in d = 2q: exact core periods beyond circuit moves	explore/circuit-general/graphical/REPORT.md	99	Periods	8
+explore/circuit-general/half-integer-wheels	Wheel periods at half-integer pole order	explore/circuit-general/half-integer-wheels/README.md	3	Periods	8
+explore/circuit-general/high-four	Four loops in complex dimensions four and five	explore/circuit-general/high-four/README.md	24	Sourced circuits	7
+explore/circuit-general/holomorphic-cube-api	Complete holomorphic integration in every dimension	explore/circuit-general/holomorphic-cube-api/README.md	8	Evaluator engine	10
+explore/circuit-general/ht-d2	Circuit reduction at $D=H+T=2$, $T=1$: star–triangle moves, families, 3d $\mathcal N=2$ HT classification	explore/circuit-general/ht-d2/REPORT.md	38	3d theories	13
+explore/circuit-general/integrated-topological-locality	Integrated three-terminal locality at H = T = 1	explore/circuit-general/integrated-topological-locality/README.md	10	Vanishing and locality	5
+explore/circuit-general/k5	K5 (six-loop core): all weighted periods, generic weights included	explore/circuit-general/k5/REPORT.md	72	Periods	8
+explore/circuit-general/k5-boundary	Boundary integrals for the complete five-vertex graph	explore/circuit-general/k5-boundary/README.md	24	Periods	8
+explore/circuit-general/k5-uniform	K5: an exact dimension-lowering relation and the missing input identity	explore/circuit-general/k5-uniform/README.md	9	Periods	8
+explore/circuit-general/locality	Locality of Ohm's law at kernel level: Kron reduction of subnetworks	explore/circuit-general/locality/REPORT.md	29	Vanishing and locality	5
+explore/circuit-general/missing-core-scalar-20261209	Four-loop scalar cuts for the unresolved five-loop kernels	explore/circuit-general/missing-core-scalar-20261209/README.md	33	Periods	8
+explore/circuit-general/multi-terminal-fibres	Integrated response of composite multi-terminal stars	explore/circuit-general/multi-terminal-fibres/README.md	4	Sourced circuits	7
+explore/circuit-general/nonrenormalizable-product	Complete products with a higher superpotential	explore/circuit-general/nonrenormalizable-product/README.md	12	Sourced circuits	7
+explore/circuit-general/parallel-path-kernels	Adding pairs of parallel paths on the real line times the complex line	explore/circuit-general/parallel-path-kernels/README.md	9	Periods	8
+explore/circuit-general/period-dispatch	Existing K5 periods in the public reduction pipeline	explore/circuit-general/period-dispatch/README.md	4	Periods	8
+explore/circuit-general/period-theorem-audit	All-order proof audit of the universal period statements	explore/circuit-general/period-theorem-audit/README.md	4	Periods	8
+explore/circuit-general/period-tower	The period tower $P_q(G)$ of primitive cores	explore/circuit-general/period-tower/REPORT.md	24	Periods	8
+explore/circuit-general/physical-assembly	Complete physical assembly of a three-dimensional local operator	explore/circuit-general/physical-assembly/README.md	4	Sourced circuits	7
+explore/circuit-general/rational-pole-closure	Effective finite reduction at every rational pole on a fixed graph	explore/circuit-general/rational-pole-closure/README.md	37	Periods	8
+explore/circuit-general/series-fibres	Exact chain integration and graph-rank numerator bounds	explore/circuit-general/series-fibres/README.md	25	Sourced circuits	7
+explore/circuit-general/six-loop-source-polynomials	Six-loop kernels on the three $K_5$ subdivisions with arbitrary sources	explore/circuit-general/six-loop-source-polynomials/README.md	30	Evaluated kernels	9
+explore/circuit-general/six-loop-three-dimensions	A complete six-loop kernel on three complex coordinates	explore/circuit-general/six-loop-three-dimensions/README.md	29	Evaluated kernels	9
+explore/circuit-general/source-support	How few edges can carry the sources?	explore/circuit-general/source-support/README.md	46	Sourced circuits	7
+explore/circuit-general/sourced-forests	Source-complete product forests in four dimensions	explore/circuit-general/sourced-forests/README.md	13	Sourced circuits	7
+explore/circuit-general/sourced-locality	Subnetwork locality with nonzero Fourier sources at finite cutoffs	explore/circuit-general/sourced-locality/README.md	4	Vanishing and locality	5
+explore/circuit-general/subdivided-bipartite	The six-loop physical kernel on the subdivided $K_{3,4}$	explore/circuit-general/subdivided-bipartite/README.md	16	Evaluated kernels	9
+explore/circuit-general/symmetry	Symmetry engine for weighted core periods	explore/circuit-general/symmetry/REPORT.md	49	Periods	8
+explore/circuit-general/tetrahedral-residue	A determinant for the irrational part of every integer tetrahedron	explore/circuit-general/tetrahedral-residue/README.md	16	Sourced circuits	7
+explore/circuit-general/three-point-periods	Four-loop prism and bipartite periods in odd dimension	explore/circuit-general/three-point-periods/README.md	3	Periods	8
+explore/circuit-general/three-stars	Three complete five-loop integrals on $\mathbb C^2$	explore/circuit-general/three-stars/README.md	27	Periods	8
+explore/circuit-general/topological	Topological directions in the circuit picture: $T\ge2$, $H=0$	explore/circuit-general/topological/REPORT.md	46	Evaluated kernels	9
+explore/circuit-general/topological-completion	Complete bulk kernels with one topological direction	explore/circuit-general/topological-completion/README.md	52	Evaluated kernels	9
+explore/circuit-general/twistor-completion	Complete original five-loop twistor kernels	explore/circuit-general/twistor-completion/README.md	987	Evaluated kernels	9
+explore/circuit-general/twistor-linear-height	A new five-loop twistor integral and a smaller exact coefficient bound	explore/circuit-general/twistor-linear-height/README.md	10	Evaluated kernels	9
+explore/circuit-general/twistor-wheel-periods	Finite wheel periods for original twistor currents	explore/circuit-general/twistor-wheel-periods/README.md	17	Periods	8
+explore/circuit-general/universal-product-jets	Complete product tensors with arbitrary finite input jets	explore/circuit-general/universal-product-jets/README.md	19	Sourced circuits	7
+explore/circuit-general/universal-quartic-product	Universal cancellation in a complete higher-superpotential product	explore/circuit-general/universal-quartic-product/README.md	12	Sourced circuits	7
+explore/circuit-general/wheel-sharp	Wheels: $\mathcal P_q(W_n)$ at every integer $q$	explore/circuit-general/wheel-sharp/REPORT.md	17	Periods	8
+explore/circuit-general/zigzag-angular	Five-loop kernels on the complex plane	explore/circuit-general/zigzag-angular/README.md	53	Evaluated kernels	9
+explore/fans-ht	Fan graphs in holomorphic-topological theories: general kernels	explore/fans-ht/VERIFY.md	68	3d theories	13
+explore/five-d-cs-costello	Commutative 5d CS on the Costello branch; twist origin; C; locality	explore/five-d-cs-costello/REPORT.md	1244	5d Chern-Simons theory	15
+explore/five-d-cs-costello/order-five	The fifth-order cubic from the original five-dimensional contacts	explore/five-d-cs-costello/order-five/README.md	124	5d Chern-Simons theory	15
+explore/five-d-cs-costello/order-six	Sixth-order original contributions in five-dimensional Chern–Simons theory	explore/five-d-cs-costello/order-six/README.md	1107	5d Chern-Simons theory	15
+explore/five-d-cs-i4-check	Fourth-order counterterm $i_4$ (5d CS on $\mathbb R\times\mathbb C^2$): independent checks	explore/five-d-cs-i4-check/REPORT.md	40	5d Chern-Simons theory	15
+explore/ht-families	Convergence and the power of $\pi$ for series–parallel kernels	explore/ht-families/README.md	91	Periods	8
+explore/iib-bcov	Local loop corrections in minimal BCOV theory on the fivefold	explore/iib-bcov/README.md	343	Bulk side and type IIB	21
+explore/iib-bcov/developments_2026_11	Exact Ward targets for planar bulk currents in twisted type IIB theory	explore/iib-bcov/developments_2026_11/REPORT.md	3	Bulk side and type IIB	21
+explore/iib-bcov/operator	Marked operators in minimal BCOV theory on $\mathbb C^5$	explore/iib-bcov/operator/README.md	196	Bulk side and type IIB	21
+explore/kodaira-spencer	Bulk Kodaira–Spencer graphs on the Calabi–Yau threefold patch	explore/kodaira-spencer/README.md	19	6d theories	16
+explore/line-defects	Line defects: fixed defect vertices and Wilson lines	explore/line-defects/README.md	232	Line defects	22
+explore/line-defects/4d-cs-crossing	Two straight Wilson lines in four-dimensional Chern–Simons theory	explore/line-defects/4d-cs-crossing/README.md	189	Line defects	22
+explore/line-defects/costello_f2	Quadratic coupling coefficient in the formal PBW center	explore/line-defects/costello_f2/README.md	4	Line defects	22
+explore/line-defects/curve-chain	Holomorphic curve defects on the threefold	explore/line-defects/curve-chain/README.md	21	Line defects	22
+explore/line-defects/higher_f	Fixed-line graph for the ordered OPE coefficient	explore/line-defects/higher_f/README.md	6	Line defects	22
+explore/line-defects/wilson-cubic	A cubic bulk vertex on three Wilson lines	explore/line-defects/wilson-cubic/README.md	4	Line defects	22
+explore/msym-D8	Maximally supersymmetric Yang-Mills theory in 8d: holomorphic twist on C^4	explore/msym-D8/VERIFY.md	46	8d, 9d, 10d theories	17
+explore/msym-odd	Maximally supersymmetric Yang-Mills theory in odd dimensions: HT twists	explore/msym-odd/VERIFY.md	66	8d, 9d, 10d theories	17
+explore/nonSP	Non-series-parallel holomorphic graph periods	explore/nonSP/README.md	397	4d theories	14
+explore/physics	Physical calculations: 3d N=2, 6d nilpotency, hCS anomalies, Vogel detector		820	Quantization and anomalies	11
+explore/physics/3d-induced-level	Zero-level page and induced Chern–Simons forms (3d N=2 HT twist)	explore/physics/3d-induced-level/REPORT.md	570	3d theories	13
+explore/physics/3dN2-supercharge	3d N=2 HT twist: all-loop supercharge Q = Σ_n ħ^n Q_n (item B3)	explore/physics/3dN2-supercharge/REPORT.md	60	3d theories	13
+explore/physics/6d-nilpotency	hCS on C^{3|2}: Q_4 and (Q²)_{ħ⁴} = 0	explore/physics/6d-nilpotency/REPORT.md	115	6d theories	16
+explore/physics/anomalies	B5: multi-loop obstruction classes of holomorphic Chern–Simons theory on C^3	explore/physics/anomalies/REPORT.md	68	6d theories	16
+explore/physics/vogel-n4	The detector $n_4=\operatorname{Tr}_{\mathfrak g\otimes\mathfrak g}(P\Omega_{\rm ad}^4)$ in Vogel parameters	explore/physics/vogel-n4/REPORT.md	7	4d theories	14
+explore/poisson-bf	Poisson BF triangle on the holomorphic plane of complex dimension two	explore/poisson-bf/README.md	5	4d theories	14
+explore/six-d-Q3	The local differential on $\mathbb C^{3|2}$	explore/six-d-Q3/README.md	157	6d theories	16
+explore/six-d-Q3/all-orders	$Q^2=0$ on $\mathbb C^{3|2}$ at every order	explore/six-d-Q3/all-orders/REPORT.md	15	6d theories	16
+explore/six-d-Q3/direct-color	Fifth-order Ward calculation in physical colors	explore/six-d-Q3/direct-color/README.md	3	6d theories	16
+explore/six-d-Q3/lifting	Permanent scalar-jet classes on $\mathbb C^{3|2}$	explore/six-d-Q3/lifting/README.md	46	6d theories	16
+explore/six-d-Q3/moving-colors	Fifth-order Ward identity with eight moving ghost waves [chk]	explore/six-d-Q3/moving-colors/README.md	10	6d theories	16
+explore/six-d-Q3/native-face-composition	Native current composition at every collision face	explore/six-d-Q3/native-face-composition/README.md	5	6d theories	16
+explore/sugra-11d-qme	Twisted 11d supergravity: quantum master equation at two loops	explore/sugra-11d-qme/VERIFY.md	547	11d supergravity	18
+explore/sugra-11d-qme/cohomology	Exact cohomology of the strict 11d model	explore/sugra-11d-qme/cohomology/REPORT.txt	43	11d supergravity	18
+explore/sugra-11d-qme/collaboration	Twisted eleven-dimensional supergravity — shared calculations	explore/sugra-11d-qme/collaboration/README.md	280	11d supergravity	18
+explore/sugra-11d-qme/curvature-coupling	The eleven-dimensional curvature coupling on a compact background and on flat jets	explore/sugra-11d-qme/curvature-coupling/README.md	198	11d supergravity	18
+explore/sugra-11d-qme/developments_2026_11	Further twisting: the exact normal-momentum complex and its locality test	explore/sugra-11d-qme/developments_2026_11/REPORT.md	3	11d supergravity	18
+explore/taxonomy	Twists of SYM (Elliott–Safronov–Williams) in the $(H,T)$ circuit formalism	explore/taxonomy/TAXONOMY.md	730	Twists of SYM (all dimensions)	11-17
+explore/taxonomy/10d-order-four	Fourth order and the exact order of curvature on the fivefold	explore/taxonomy/10d-order-four/README.md	22	8d, 9d, 10d theories	17
+explore/taxonomy/10d-order-three	The third-order supercharge and its curvature on the holomorphic fivefold	explore/taxonomy/10d-order-three/README.md	28	8d, 9d, 10d theories	17
+explore/taxonomy/8d-order-four	Complete fourth-order C⁴ rooted kernels	explore/taxonomy/8d-order-four/REPORT.md	17	8d, 9d, 10d theories	17
+explore/taxonomy/8d-order-three	The eight-dimensional supercharge at order three	explore/taxonomy/8d-order-three/README.md	19	8d, 9d, 10d theories	17
+explore/taxonomy/b3-round2	3d N=2 round 2: non-abelian $d_2$ with $d^V\ne0$; $Q_4$ with derivative letters; $\epsilon_2$	explore/taxonomy/b3-round2/REPORT.md	35	3d theories	13
+explore/taxonomy/b4-round2	8d order 3 and 6d (1,0) order 2 with unicyclic graphs	explore/taxonomy/b4-round2/REPORT.md	251	4d theories	14
+explore/taxonomy/cs-class	Chern–Simons-type twists: 10d hCS on $\mathbb C^5$ $(5,0)$ and 9d $\mathrm{Map}(\mathbb C^4\times\mathbb R_{\rm dR},B\mathfrak g)$ $(4,1)$	explore/taxonomy/cs-class/REPORT.md	56	8d, 9d, 10d theories	17
+explore/taxonomy/higher-order-completion	Higher-order physical calculations	explore/taxonomy/higher-order-completion/README.md	74	Twists of SYM (all dimensions)	11-17
+explore/taxonomy/one-loop	One-loop obstructions of all holomorphic twists; vanishing at $T\ge2$ and odd loops at $T=1$	explore/taxonomy/one-loop/REPORT.md	16	Quantization and anomalies	11
+explore/taxonomy/qn-holomorphic	$Q_n=c^n\sum_\Gamma\kappa_\Gamma\hat Q_\Gamma$ for the holomorphic ($T=0$) twists, any $H$, any quadratic Lie superalgebra	explore/taxonomy/qn-holomorphic/REPORT.md	138	Twists of SYM (all dimensions)	11-17
+explore/taxonomy/qn-ht	$Q=\sum\hbar^nQ_n$ on local operators, HT twists at $(H,1)$	explore/taxonomy/qn-ht/REPORT.md	73	Twists of SYM (all dimensions)	11-17
+explore/twisted-holography-N4	Twisted holography of 4d N=4 super Yang-Mills theory	explore/twisted-holography-N4/README.md	721	Twisted holography	19
+explore/twisted-holography-N4/annular-handle	A one-handle coefficient from two marked angular responses	explore/twisted-holography-N4/annular-handle/README.md	121	Twisted holography	19
+explore/twisted-holography-N4/annular-ward	A normalized D3 annulus for the matter rescaling	explore/twisted-holography-N4/annular-ward/README.md	10	Twisted holography	19
+explore/twisted-holography-N4/boundary_bulk_all_orders	All boundary supercharges as bulk multiparticle tests	explore/twisted-holography-N4/boundary_bulk_all_orders/README.md	16	Twisted holography	19
+explore/twisted-holography-N4/curved-linking	A genus-one linking measurement on a curved D3 family	explore/twisted-holography-N4/curved-linking/README.md	3	Twisted holography	19
+explore/twisted-holography-N4/developments_2026_11	A finite descendant polarization with first nonzero scalar response at genus four	explore/twisted-holography-N4/developments_2026_11/REPORT.md	3	Twisted holography	19
+explore/twisted-holography-N4/dictionary	Twisted-holography dictionary: bulk complex, source-operator pairing, index	explore/twisted-holography-N4/dictionary/REPORT.txt	9	Twisted holography	19
+explore/twisted-holography-N4/finiteN	Finite-N test of the Budzik-Gaiotto giant-graviton conjecture	explore/twisted-holography-N4/finiteN/REPORT.txt	33	Twisted holography	19
+explore/twisted-holography-N4/finiteN_k2	Budzik-Gaiotto meson complex at k = 2 for U(2); brane complexes	explore/twisted-holography-N4/finiteN_k2/REPORT.txt	338	Brane complexes	20
+explore/twisted-holography-N4/handle-polynomials	Single-trace spectator fan at every order and genus	explore/twisted-holography-N4/handle-polynomials/REPORT.md	16	Twisted holography	19
+explore/twisted-holography-N4/independent_bulk_reconstruction	Reconstructing the N=4 quantum supercharge from the bulk	explore/twisted-holography-N4/independent_bulk_reconstruction/README.md	4	Twisted holography	19
+explore/twisted-holography-N4/local-scheme	Local schemes and the $n=2$ one-handle coefficient	explore/twisted-holography-N4/local-scheme/REPORT.md	14	Twisted holography	19
+explore/twisted-holography-N4/quantum_bulk_effects	Quantum Supercharge Effects in Brane Sources and Twisted Holography	explore/twisted-holography-N4/quantum_bulk_effects/README.md	19	Twisted holography	19
+explore/twisted-holography-N4/six-over-N2	Boundary 6/N² and the punctured bulk supercharge	explore/twisted-holography-N4/six-over-N2/REPORT.md	10	Twisted holography	19
+explore/twisted-holography-N4/symmetry	Bulk symmetry algebra of twisted IIB on C^5 minus C^2 with flux	explore/twisted-holography-N4/symmetry/REPORT.txt	27	Twisted holography	19
+explore/twistor-bulk	Twistor bulk boxes	explore/twistor-bulk/README.md	6	4d theories	14
+explore/twistor-bulk/operators	Twistor BF local operators	explore/twistor-bulk/operators/README.md	4	4d theories	14
+explore/twistor-type-i	Two-loop WZW₄ on flat space	explore/twistor-type-i/README.md	119	4d theories	14
+explore/twistor-type-i/twistor	Twistor type I with both divisors	explore/twistor-type-i/twistor/README.md	114	4d theories	14
+explore/twoloop-universal	Universal two-loop theta kernels at T = 0, 1	explore/twoloop-universal/VERIFY.md	46	Quantization and anomalies	11
+explore/type-i	Type I Kodaira–Spencer theory and holomorphic Chern–Simons theory on $\mathbb C^5$	explore/type-i/README.md	26	8d, 9d, 10d theories	17
+explore/type-i/descendant-second-disk	Every scalar descendant in the second Type I disk	explore/type-i/descendant-second-disk/README.md	6	8d, 9d, 10d theories	17
+notes	Manuscripts, monographs and dated reviews		1606	Manuscripts	
+notes/3d-supercharge	Two-loop lifts of local operators in three-dimensional holomorphic–topological gauge theory	notes/3d-supercharge/README.md	14	3d theories	13
+notes/3d-supercharge/verification	Internal review of the spin-five calculation	notes/3d-supercharge/verification/REVIEW.md	5	3d theories	13
+notes/5d-cs-all-orders	Anomalies and All-Order Quantization of Commutative Five-Dimensional Chern–Simons Theory	notes/5d-cs-all-orders/README.md	51	5d Chern-Simons theory	15
+notes/5d-cs-lecture-monograph	Five-Dimensional Holomorphic–Topological Chern–Simons Theory: Self-Contained Lecture Monograph & 50-Graph Atlas	notes/5d-cs-lecture-monograph/README.md	5	5d Chern-Simons theory	15
+notes/flagship	5d Chern-Simons manuscript and referee reports	notes/flagship/REPORT.txt	21	5d Chern-Simons theory	15
+notes/flagship/referee	Referee report on the 5d Chern-Simons manuscript	notes/flagship/referee/REPORT.txt	6	5d Chern-Simons theory	15
+notes/interpretation	Five-dimensional Chern–Simons theory	notes/interpretation/README.md	9	5d Chern-Simons theory	15
+notes/lecture-monograph	Perturbative Holomorphic and Holomorphic–Topological Feynman Diagrams: Self-Contained Reference Handbook	notes/lecture-monograph/README.md	17	Manuscripts	
+notes/methods-paper	Exact sourced circuits and fixed-core periods	notes/methods-paper/README.md	63	Sourced circuits	7
+notes/methods-paper/verification	Independent mathematical and provenance review	notes/methods-paper/verification/INDEPENDENT_REVIEW.md	35	Sourced circuits	7
+notes/reviews	Dated internal reviews of individual calculations		1399	Verification	
+notes/twisted-holography-paper	Twisted holography manuscript and certificate replays	notes/twisted-holography-paper/CHECKS.md	14	Twisted holography	19
+notes/twisted-sugra-bulk-tests	Exact Bulk Tests in Twisted Supergravity	notes/twisted-sugra-bulk-tests/README.md	9	Bulk side and type IIB	21
+papers	Papers: the unified paper, Papers I-III, the evaluation paper	papers/SPLIT_PLAN.md	315	Manuscripts	
+papers/III_holography	Paper III: twisted holography, branes and line defects	papers/III_holography/README.md	51	Manuscripts	
+papers/II_supercharges	Paper II: quantum supercharges, anomalies and all-order quantization	papers/II_supercharges/README.md	46	Manuscripts	
+papers/I_circuits	Paper I: sourced circuits and finite period spaces	papers/I_circuits/README.md	30	Manuscripts	
+papers/evaluation	Evaluation paper (merged into the unified paper)		38	Manuscripts	
+papers/reader_build	Converter from LaTeX to the narrated reader		4	Manuscripts	
+papers/unified	Exact Feynman diagrams of twisted supersymmetric theories (unified paper, 314 pp)	papers/unified/CONTRACT.md	144	Manuscripts	
+refs	Reference list		1	Literature	
+results	Graph counts		1	Graph atlas	3
+sources	Source paper: Li-Liu-Chang, holomorphic Feynman diagrams in four dimensions		2	Literature	
+subject	Foundations: problem list, score, foundations text, atlas, evaluator, benchmarks	subject/PROBLEMS.md	733	Foundations	1-11
+subject/atlas	Atlas of admissible graphs	subject/atlas/README.md	71	Graph atlas	3, 10
+subject/evaluator	evaluate(): single entry point for $K_\Gamma$	subject/evaluator/README.md	100	Evaluator engine	10
+subject/fast	Fast exact routes for non-series-parallel graphs and their cost	subject/fast/COST.md	26	Evaluator engine	10
+subject/foundations	Foundations text and its exact checks		262	Foundations	1-11
+subject/foundations/anomaly2	Two-loop anomaly at $T=0$	subject/foundations/anomaly2/ANOMALY2.md	22	Quantization and anomalies	11
+subject/foundations/boundary	Boundary vertices: image-propagator representation	subject/foundations/boundary/BOUNDARY.md	7	Schwinger representation	4
+subject/foundations/bv	Graph-level quadratic identity and $\mathbf Q^2=0$, uniform in $(H,T)$, $T\le1$	subject/foundations/bv/BV.md	17	Quantization and anomalies	11
+subject/foundations/defects	Controls: circuit representation (htk) vs direct integration, $H+T\le6$, $T\le2$	subject/foundations/defects/CONTROLS.md	16	Schwinger representation	4
+subject/foundations/dipole	A8: zero kernels at $T=1$ (dipoles, internal sources, series classes)	subject/foundations/dipole/A8.md	5	Vanishing and locality	5
+subject/foundations/nonlaman	Non-Laman Schwinger forms: deficit, position amplitudes, Schwinger dictionary	subject/foundations/nonlaman/NONLAMAN.md	19	Schwinger representation	4
+subject/foundations/periods	Period ring of $T=0$ kernels through five loops (F3)	subject/foundations/periods/RING.md	45	Periods	8
+subject/foundations/reach	Reach theorem for the reduction calculus (F2 / A2, A6)	subject/foundations/reach/REACH.md	75	Reduction moves	6
+subject/foundations/unified	Unified representation and vanishing (F1, F4)	subject/foundations/unified/UNIFIED.md	14	Schwinger representation	4, 5
+subject/literature	Literature map: holomorphic–topological Feynman diagrams	subject/literature/MAP.md	60	Literature	
+subject/physics	S2: physical quantities reproduced by the $(H,T)$ Feynman-diagram framework	subject/physics/BENCHMARKS.md	143	Physical benchmarks	10
+subject/physics/boundary	Open boundaries in HT theories: one-loop boundary quantities from thm:bdry	subject/physics/boundary/BOUNDARY_THEORIES.md	11	Quantization and anomalies	11
+subject/physics/boundary03	B03. (H,T) = (0,3) boundary kernels on the half-space	subject/physics/boundary03/B03.md	8	3d theories	13
+subject/physics/bps	SU(2) N=4 threshold class O_0: d_1, d_2 (and closed completion through ħ^4), exact over Q	subject/physics/bps/BPS.md	18	4d theories	14
+subject/physics/celestial	Celestial chiral algebra of SDYM (+ axion), two loops: $f^{(2)}$ from the defect fan	subject/physics/celestial/CELESTIAL.md	5	6d theories	16
+subject/physics/d8	D8: twisted Romans-mass Chern–Simons term vs the 9d two-loop obstruction	subject/physics/d8/D8.md	30	8d, 9d, 10d theories	17
+subject/physics/ninedim	Twisted 9d SYM, $\mathfrak{sl}_3$: sign $\epsilon U'$, absolute $(4,1)$ constant, orders $\hbar^3,\hbar^4$	subject/physics/ninedim/NINEDIM.md	57	8d, 9d, 10d theories	17
+subject/physics/sign	Overall sign of the twisted polygon anomaly from the twisted–physical dictionary	subject/physics/sign/SIGN.md	4	Quantization and anomalies	11
+subject/verification	Independent verification of the foundations text (sections s03–s08, s90)	subject/verification/INDEPENDENT.md	69	Verification	10
+writing_score	Manuscript writing and scoring suite	writing_score/README.md	7	Manuscripts	
+writing_score/references	References of the scoring suite		2	Manuscripts	
+writing_score/scripts			2	Manuscripts	
