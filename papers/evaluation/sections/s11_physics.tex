@@ -730,27 +730,34 @@ Q_n=\tfrac{\mathrm i}2\big(\tfrac{-\mathrm i}{32\pi^2}\big)^n\tilde Q_n,\qquad \
 \end{array}}
 \end{equation}
 \end{calculation}
-\origin{word factor $\Wm$ of the $\theta$-expansion; $\tilde Q_0$: tree-level bracket of \eqref{eq:Q}.}
+\origin{word factor $\Wm$ of the $\theta$-expansion; $\tilde Q_0$: tree-level bracket of \eqref{eq:Q}; sectors $\mathscr T^j_{[7-j]}$, $j\le4$: table b-00834 of \cite{LiQL}.}
 \replay{\Repo{subject/physics/bps/bps_sizes.py}, \Repo{subject/physics/bps/bps_sizes.log}, \Repo{subject/physics/bps/n4su2.py}.}
 
-\begin{proposition}[The black-hole class beyond one loop; check of \cite{LLC}]\label{prop:phy-bps}
-Definition~\ref{def:phy-bps}, Calculation~\ref{calc:phy-bps}; $\tilde{\mathcal O}_n\in\mathscr T^n_{[7-n]}$:
+\begin{proposition}[The black-hole class beyond one loop; reproduction of \cite{LiQL}]\label{prop:phy-bps}
+Definition~\ref{def:phy-bps}, Calculation~\ref{calc:phy-bps}; $\tilde{\mathcal O}_n\in\mathscr T^n_{[7-n]}$; \cite[\S S8, eq-threshold-completion, b-00838, b-00840]{LiQL}:
 \begin{equation}\label{eq:phy-bps}
 \rbox{\begin{gathered}\tilde Q_0\tilde{\mathcal O}_1+\tilde Q_1\mathcal O_0=0,\qquad \tilde Q_0\tilde{\mathcal O}_2+\tilde Q_1\tilde{\mathcal O}_1+\tilde Q_2\mathcal O_0=0;\qquad \mathrm d_1[\mathcal O_0]=\mathrm d_2[\mathcal O_0]=0;\\
 \mathbf Q\Big(\sum_{n=0}^4\hbar^n\mathcal O_n\Big)=0,\qquad [\mathcal O_0]\ne0\ \text{in }\mathscr E_\infty\end{gathered}}
 \end{equation}
 \end{proposition}
 \begin{proof}
-\step{1}{Grading} $\deg_\theta\tilde Q_a\tilde{\mathcal O}_b=12-3(a+b)$: every order $m\ge5$ vanishes; $\tilde Q_3\mathcal O_0=\tilde Q_4\mathcal O_0=0$.
-\step{2}{Orders one, two} Solutions over $\Q$, $\tilde{\mathcal O}_1$: $6{,}669$ monomials, $\tilde{\mathcal O}_2$: $29{,}513$; both summands of $\mathrm d_2$ fail alone:
+\step{1}{Grading} $\deg_\theta\tilde Q_a\tilde{\mathcal O}_b=12-3(a+b)$: every order $m\ge5$ vanishes \cite[\S S8]{LiQL}; $\tilde Q_3\mathcal O_0=\tilde Q_4\mathcal O_0=0$.
+\step{2}{Orders one, two} Second implementation (\texttt{n4su2.py}, htk fan moments), exact over $\Q$; $\tilde{\mathcal O}_1$: $6{,}669$ monomials, $\tilde{\mathcal O}_2$: $29{,}513$; the cancellation of \cite[b-00838, b-00840]{LiQL}:
 \begin{equation*}
 \tilde Q_1\mathcal O_0\in\tilde Q_0(\mathscr T^1_{[6]}),\qquad \tilde Q_2\mathcal O_0\notin\tilde Q_0(\mathscr T^2_{[5]})+\tilde Q_1\big(\ker\tilde Q_0|_{\mathscr T^1_{[6]}}\big),\qquad \tilde Q_1\tilde{\mathcal O}_1\notin\tilde Q_0(\mathscr T^2_{[5]}) .
 \end{equation*}
-\step{3}{Completion} $\sum_{a<m}\tilde Q_a\tilde{\mathcal O}_{m-a}=-\tilde Q_m\mathcal O_0$, $m=1,\dots,4$: $427$ unknowns, $491$ equations, solvable; $\sum_a\tilde Q_a\tilde{\mathcal O}_{m-a}=0$ $(m\le8)$ as polynomial identities.
+\step{3}{Completion} $427$ unknowns, $491$ equations, solvable, polynomial identities; here $\tilde{\mathcal O}_4=0$, \cite[eq-threshold-completion]{LiQL}: $\mathcal O_4\ne0$; the shift maps solutions to solutions:
+\begin{equation*}
+\begin{gathered}
+\textstyle\sum_{a<m}\tilde Q_a\tilde{\mathcal O}_{m-a}=-\tilde Q_m\mathcal O_0\ \ (m=1,\dots,4),\qquad \sum_a\tilde Q_a\tilde{\mathcal O}_{m-a}=0\ \ (m\le8),\\
+(\tilde{\mathcal O}_3,\tilde{\mathcal O}_4)\mapsto(\tilde{\mathcal O}_3+\delta\tilde{\mathcal O}_3,\tilde{\mathcal O}_4+\delta\tilde{\mathcal O}_4),\qquad \delta\tilde{\mathcal O}_3\in\ker\tilde Q_0|_{\mathscr T^3_{[4]}},\qquad \tilde Q_0\,\delta\tilde{\mathcal O}_4=-\tilde Q_1\,\delta\tilde{\mathcal O}_3,\ \ \delta\tilde{\mathcal O}_4\in\mathscr T^4_{[3]} .
+\end{gathered}
+\end{equation*}
 \step{4}{Limit page} A differential into $\mathscr T^0_{[7]}$ starts in $(4+n,4+n,4+n;-n,-n)$, $n\ge1$: empty; $\mathcal O_0\notin\tilde Q_0\big(\mathscr T^0_{[6]}\big)$. \qedhere
 \end{proof}
-\origin{Fan kernels $\mathcal K_{\mathrm{Fan}_n}$: current factor $\Jl$ and Kirchhoff factor $\Uhol$; $\mathrm d_2=0$: cancellation between $Q_2$ and $Q_1^2$ at the ratio fixed by Theorem~\ref{thm:phy-Qall}; $\mathrm d_1=0$: \cite{BudzikMuraliVieira}.}
+\origin{Fan kernels $\mathcal K_{\mathrm{Fan}_n}$: current factor $\Jl$ and Kirchhoff factor $\Uhol$; $\mathrm d_2=0$: cancellation between $Q_2$ and $Q_1^2$ at the ratio fixed by Theorem~\ref{thm:phy-Qall}, \cite[\S S8]{LiQL}; $\mathrm d_1=0$: \cite{BudzikMuraliVieira}.}
 \replay{exact over $\Q$: \Repo{subject/physics/bps/bps_d2.py}, \Repo{subject/physics/bps/bps_d2.log}, \Repo{subject/physics/bps/bps_full.py}, \Repo{subject/physics/bps/bps_full.log}.}
+\replay{relation to \cite{LiQL}: \Repo{subject/physics/bps/BPS.md} (\S\S0, 7).}
 
 \begin{calculation}[Normalization and controls at level $24$]\label{calc:phy-bpscontrols}
 $\mathsf x_n$: a trial factor on $\tilde Q_n$; Konishi $\sum_i\boldsymbol\gamma^i\!\cdot\boldsymbol\beta_i$; $z$: the five invariant classes of $H(\tilde Q_0)^{\rm inv}$ in $\mathscr T^1_{[6]}$ (gravitons):
@@ -769,7 +776,7 @@ $\mathsf x_n$: a trial factor on $\tilde Q_n$; Konishi $\sum_i\boldsymbol\gamma^
 \rbox{Q_1(\boldsymbol\gamma^1\!\cdot\boldsymbol\beta_1)=\frac{g^2}{32\pi^2}\,(\partial_{\dot\alpha}\mathbf c^a)(\partial^{\dot\alpha}\mathbf c^a)}
 \end{equation}
 \end{calculation}
-\origin{$\mathsf x_n=1$: Theorem~\ref{thm:phy-Qall} in $\mathcal N=4$; gravitons: $\mathrm d_2=0$ through the same $Q_2$, $Q_1^2$ cancellation.}
+\origin{$\mathsf x_n=1$: Theorem~\ref{thm:phy-Qall} in $\mathcal N=4$; gravitons: $\mathrm d_2=0$ through the same $Q_2$, $Q_1^2$ cancellation; level-$24$ census: \cite[\S S8]{LiQL}.}
 \replay{\Repo{subject/physics/bps/bps_kernels.py}, \Repo{subject/physics/bps/bps_nilp.py}, \Repo{subject/physics/bps/bps_nilp34.py}, \Repo{subject/physics/bps/bps_controls.py}, \Repo{subject/physics/bps/BPS.md}.}
 
 \begin{calculation}[Two-loop $\tilde JJ$ coefficient of the celestial chiral algebra]\label{calc:phy-celestial}
