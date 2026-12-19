@@ -11,7 +11,7 @@ An archive of exact Feynman-diagram calculations in holomorphic–topological fi
 | look up a result | [`catalogue/results.tsv`](catalogue/results.tsv): 311 records with statement, scope, status and page |
 | browse by spacetime dimension | [`catalogue/by-dimension.md`](catalogue/by-dimension.md) |
 | browse by method | [`catalogue/by-method.md`](catalogue/by-method.md) |
-| check work after the paper | [Twisted D8 stacks](subject/physics/d8/roots/), the [current problems](subject/PROBLEMS.md) and the [subject score](subject/SCORE.md) |
+| check work after the paper | [Twisted D8 stacks](subject/physics/d8/roots/), [BV products and anomalies](subject/foundations/bv/marked/), the [current problems](subject/PROBLEMS.md) and the [subject score](subject/SCORE.md) |
 | see what is open in the paper | [`catalogue/open_problems.tsv`](catalogue/open_problems.tsv): 70 records |
 | find the folder behind a result | [`catalogue/folders.tsv`](catalogue/folders.tsv): 208 folders with title, collection and paper section |
 | list all manuscripts | [`catalogue/documents.md`](catalogue/documents.md) |

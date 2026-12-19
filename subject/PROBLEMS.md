@@ -69,7 +69,7 @@ $\mathcal P_q(K_5)$, $\mathcal P_q(K_5-e)$ at $q\in\tfrac12+\mathbb Z$; $R_{H,1,
 
 ## B. Structure
 
-**B1 (Uniform quantization)** [partial: $\Leftarrow$ for every $(H,T)$]
+**B1 (Uniform quantization)** [resolved for local jets, with a counterexample to the class criterion]
 For every $(H,T)$ and polynomial local interaction $\mathcal I$ with $\{\mathcal I,\mathcal I\}=0$: construct $\mathbf Q=\sum_{n\ge0}\hbar^nQ_n$, $A\star B=AB+\sum_{n\ge1}\hbar^n\mathsf P_n(A,B)$ by the same graph sums, and prove
 $$\mathbf Q^2=0\iff[\mathcal O_{\rm anom}]=0,\qquad\mathbf Q(A\star B)=(\mathbf QA)\star B+(-1)^{|A|}A\star\mathbf QB .$$
 Proved theory by theory: 4d (LLC), $\mathbb C^{3|2}$ at every order, 3d, 5d, 8d, 10d to stated orders (Paper II).
@@ -81,8 +81,12 @@ Proved 2026-12-19 for ordinary cubic Chern–Simons theory at $T=1$, every posit
 
 Proved 2026-12-19 ([heat normalization](foundations/bv/heat/README.md), [face replay](foundations/bv/heat/heat.log)). At $T=1$, even $n$, the ordered physical heat integral is $(-1)^{(n/2)\binom H2}(2^{H+1}\pi^{H+1/2})^{-n}\mathcal K_\Gamma$. This fixes the sign in OP-043. For $\mathfrak{gl}_{N\ge3}$ the [two-trace family](foundations/bv/heat/unitary.md) solves the local order-two equation precisely at $H=2,4$ among positive even $H$. At $H=6$ the residual coefficient of the product of three squared minors is $360$.
 
-**B2 (Invariant content of $Q_n$)** [open]
+Proved 2026-12-19 ([identity](foundations/bv/marked/README.md), [coefficient tests](foundations/bv/marked/anomalies.md), [replay](foundations/bv/marked/tqm.log)). For the full algebra of holomorphic jet operators with nondegenerate pairing, $\mathbf Q^2=0$ iff the fixed-action curvature vanishes modulo total derivatives and field-independent densities. Replacing it by its obstruction class fails even on the worldline. For $\mathcal I=q^2(\xi_1\xi_2\xi_3+c)$, the anomaly is $-\hbar^2 Q_0(bq^2/8)$ but $\mathbf Q^2p=-\hbar^2q^3/2$. The class instead detects existence of a correction at the current order. Individual cohomology computations in other theories remain separate.
+
+**B2 (Invariant content of $Q_n$)** [partial]
 Individual $Q_n$ depend on the scheme. Identify the scheme-invariant data, e.g. the differentials $d_r$ of the spectral sequence of $(\mathbf Q,\hbar)$, and prove their independence of the regulator.
+
+Proved 2026-12-19 ([regulator and transport](foundations/bv/marked/cutoffs.md)). Independent positive heat intervals and their bounded normalized averages give the same local operators at every fixed topological momentum. BV paths generated in positive filtration degree identify all spectral sequence differentials and the cohomology product. Equivalence to a regulator outside this class requires its own comparison.
 
 **B3 (Uniqueness with weighted counterterms)** [open] (Paper II)
 Uniqueness in the all-order theorem for counterterms with components of weight $w\ne0$, $\delta(w)=0$; periods of $i_w$ for $w\ge5$, including the complete sixth-order counterterm.
@@ -97,12 +101,16 @@ Of 23 coordinates of the sixth-order bare plus decorated sum, 20 are determined;
 Matter representations for which one classical level $k_{\rm eff}$ reproduces the quantum dimensions at zero bare level in every spin; the discrepancy series beyond spin eleven.
 Counterexample to $k_{\rm eff}=\tfrac12\sum\operatorname{tr}XY$: $U(1)$, charges $(1,-1)$, $J=\tfrac72$: $E_\infty(k=0)=3x+5x^2+2x^3\ne H(Q_0(k_{\rm eff}))=2x+3x^2+x^3$ ([bench](physics/BENCHMARKS.md), row ind3d).
 
-**B7 (Star product and Leibniz rule beyond $(2,0)$)** [open]
+**B7 (Star product and Leibniz rule beyond $(2,0)$)** [resolved for the local marked product]
 $A\star B=\sum_n\frac{\hbar^n}{n!}\{\mathcal I^n,A,B\}$ and $\mathbf Q(A\star B)=(\mathbf QA)\star B\pm A\star\mathbf QB$ are derived on $\mathbb C^2$ and checked as Moyal at $(0,1)$ for $N\le6$; no statement at $(3,0)$, $(4,0)$, $(1,1)$, $(2,1)$.
 
-**B8 (Quadratic identities at $T\ge1$)** [partial: $T=1$ done]
+Proved 2026-12-19 ([marked product](foundations/bv/marked/product.md), [actual interactions](foundations/bv/marked/chain.log), [four-channel replay](foundations/bv/marked/marked.log)). The arity is $(D-1)n$ interaction entries. Leibniz holds at every order on reduced solutions. One mark gives the graded symmetric Moyal product at $(0,1)$, and the [ordered product](foundations/bv/marked/tqm.md) additionally uses the ordinary bracket.
+
+**B8 (Quadratic identities at $T\ge1$)** [resolved for bulk heat graphs]
 $$\sum_{A\in\mathcal A(G)}\varepsilon_A^{D+1}\pi_V^D(\chi_A\chi_{G/A})^D(-1)^{\binom H2\ell(A)(n-\ell(A))}\mathcal K_{G/A}[\mathcal K_A]=0 .$$
 Proved 2026-12-14 at $T\in\{0,1\}$, all $H$ ([foundations text](foundations/text/main.pdf) Lemma 9.4 (over-saturated pieces vanish, $D\ell(S')\ge|S'|$), Theorem 9.6, Corollary 9.7, [record](foundations/bv/BV.md), [lemma](foundations/bv/V_T1.md); 474/474 and 1826/1826 exact, replayed). Open: $T\ge2$; finite cutoff $L$ (faces $t_e=L$); operator-level check of the Wick step of Corollary 9.5.
+
+Proved 2026-12-19 ([local proof](foundations/bv/marked/README.md), [finite-box identity](foundations/bv/marked/cutoffs.md), [replay](foundations/bv/marked/cutoffs.log)). At $T\ge2$ positive-loop compositions vanish locally. At finite upper scale and nonzero momentum the surviving cluster is local and the outer graph is on $\max t=L$. Their signed sum is the integral of the exterior derivative of the composite form. The two-edge tree has remainder $e^{-vL}-e^{-uL}$ for squared currents $u,v$.
 
 **B9 (Non-Laman graphs)** [partial]
 $\delta(\Gamma)=D|V|-D-1-(D-1)|I|$. Checked 2026-12-15 ([record](foundations/nonlaman/NONLAMAN.md), replayed identically): $\deg A_\Gamma=D(k-1)-1-\delta$ on $\mathrm{Conf}_k/\mathrm{transl}$, $\deg\Omega_\Gamma=|I|-1-\delta$ (3184 + 308 cases, 0 violations); $(0,1)$, $k=3$, $\delta=1$: $\sum_\Gamma A_\Gamma=f\star g\star h$ through $\hbar^6$, bulk $\Omega_\Gamma\equiv0$ ($N$ odd); $(1,1)$, $k=2$: $\delta=0$: $\int_{S^2}dz\,e^{\lambda_az}A_\Gamma=-2i\pi^{3/2}K^{\rm pos}_\Gamma$; $\delta=1$: $dA_\Gamma=\sum_{\rm faces}\pm A_{\Gamma_1}A_{\Gamma_2}$ (homotopy relation); no codim-1 chain of the bulk $\Omega_\Gamma$ reproduces codim-1 position data ($\Omega_\Gamma\equiv0$ with $A_\Gamma\ne0$; $\lambda$-degree $n$ vs $n+1$; $H_{N-2}(\Delta,\partial\Delta)=0$); position data $=$ top-degree Schwinger integrals with a fixed vertex: pole jump (vertex on the topological line, proved), equator (vertex on $u=0$, one instance), $S^2$ average $=\int\Omega_{\Gamma+e}$ (3/3). Open: equator rule; face signs; $|V|=5$, $n=2$; $(2,0)$, $\delta=1$.
