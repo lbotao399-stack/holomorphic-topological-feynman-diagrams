@@ -47,7 +47,7 @@ __all__ = ["evaluate", "Result", "UnsupportedCase", "METHODS", "canonical_label"
            "LaplaceBulkPolynomial", "ESCALATION_OPTIONS", "sparsity_tight", "boundary_directions",
            "cost_estimate", "SPARSITY_ROUTE", "BOUNDARY_ROUTE"]
 
-METHODS = ("auto", "exact", "series-parallel", "periods", "series", "boundary", "oracle")
+METHODS = ("auto", "exact", "series-parallel", "periods", "series", "g-series", "boundary", "oracle")
 
 # Second polynomial attempt after a budget failure: the options of subject/atlas/build_values_computed.py
 # (POLY), with which every entry of subject/atlas/values_computed.json was computed.
@@ -429,6 +429,12 @@ def check_bulk_inputs(G, H, T, lam, word=None):
     integer slots, ranges; ValueError; UnsupportedCase for a topological slot)."""
     w = _word(word, G, H, T)
     return source_vectors(G, lam, H=H), w
+
+
+def _check_g_channel(G, D, kappa):
+    """At zero momenta _sparsity_zero already checked. D=1 has two vertices."""
+    if D >= 2 and not _zero_rows(kappa) and not sparsity_tight(G, D):
+        raise UnsupportedCase("non-admissible graph at nonzero Fourier momenta")
 
 
 def _check_bulk(G, H, T):
@@ -1022,7 +1028,7 @@ def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
     kappa   balanced rational T-vectors (topological Fourier momenta), same formats; requires T>=1
     word    sequence of (edge, holomorphic index) or {(edge, index): power >= 0}; fixed: dict (README)
     fixed   ordered list of fixed vertices on one holomorphic line (defect routes), else None
-    method  auto | exact | series-parallel | periods | series | boundary | oracle
+    method  auto | exact | series-parallel | periods | series | g-series | boundary | oracle
     cutoffs (epsilon, L or None): heat-boundary integral at kappa (method auto or boundary)
     width   if given, certified series are enclosed to this rational width
     polynomial_budget  integer k: BulkPolynomial limits max_terms, max_total_terms, max_minors times k
@@ -1050,6 +1056,16 @@ def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
     zero = _sparsity_zero(G, H, T, kappa)
     if zero is not None:
         return zero
+    if method == "g-series" and G.loops:
+        _check_g_channel(G, H + T, kappa)
+        if T >= 2 or (T == 1 and G.loops % 2):
+            return Result(method="local-vanishing", kind="exact", route="exact bulk vanishing",
+                          H=H, T=T, n=G.loops, N=G.ne, value={})
+        from htk.g_kernel import GKernel
+        obj = GKernel(G, source_vectors(G, lam, H=H), T, w)
+        result = _from_series(obj, H, T, G, width, max_cells, method)
+        result.evidence.update(bound=obj.bound, local_fourier_independence=kappa is not None)
+        return result
     _check_bulk(G, H, T)
     common = dict(H=H, T=T, word=w, momenta=kappa, period_timeout=period_timeout)
 
@@ -1322,6 +1338,16 @@ def cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
                    statement="(D,D+1) pebble game on (D-1)Gamma: (D-1)N insertions, each <= D+2 depth-first "
                              "searches over |V| + (D-1)N vertices and edges",
                    bound={"pebble_insertions": k, "pebble_steps": k * (D + 2) * (G.nv + k)})
+        return out
+    if method == "g-series" and n:
+        _check_g_channel(G, D, kappa)
+        if T >= 2 or (T == 1 and n % 2):
+            out.update(route="local-vanishing", kind="exact", statement="local real form vanishes")
+            return out
+        from htk.g_kernel import cost_bound
+        out.update(route="g-series", kind="series", bound=cost_bound(G, T, len(w), level),
+                   statement="rational Newton samples, one beta integral per core monomial, "
+                             "accelerated G-series with rational a priori error (periods/ALL_ORDERS.md)")
         return out
     _check_bulk(G, H, T)
     if n == 0:

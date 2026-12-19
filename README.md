@@ -19,6 +19,7 @@ An archive of exact Feynman-diagram calculations in holomorphic–topological fi
 | see what is open in the paper | [`catalogue/open_problems.tsv`](catalogue/open_problems.tsv): 70 records |
 | find the folder behind a result | [`catalogue/folders.tsv`](catalogue/folders.tsv): 208 folders with title, collection and paper section |
 | list all manuscripts | [`catalogue/documents.md`](catalogue/documents.md) |
+| enclose a local kernel at any loop order | [Evaluator](subject/evaluator/README.md#31-rational-enclosures-at-all-loop-orders), [period ring](subject/foundations/periods/ALL_ORDERS.md) and [cancelled pole](subject/foundations/periods/cost.md) |
 | query integrated current pairs | [Canonical atlas](subject/atlas/), [matrix decoder](subject/atlas/currents.md) and [validation](subject/atlas/certify.log) |
 | re-run a check | [`catalogue/replay.md`](catalogue/replay.md) |
 | follow the work by date | [`HISTORY.md`](HISTORY.md) |
@@ -104,7 +105,7 @@ A research folder holds a report (`README.md` or `REPORT.md`) whose claims carry
 
 ## Requirements
 
-Python ≥ 3.10 with `numpy`, `sympy`, `networkx`; `python-flint>=0.9.0` for exact forest messages and sourced core periods; a C compiler for the `*.c` and `*.cpp` solvers. Scripts find the repository root through `.htp-root` or `HTP_ROOT`. Details: [`catalogue/replay.md`](catalogue/replay.md).
+Python ≥ 3.10 with `numpy`, `sympy`, `networkx`; `python-flint>=0.9.0` for exact forest messages and sourced core periods; `psutil` for the fast determinant memory guard and its regression test; a C compiler for the `*.c` and `*.cpp` solvers. Scripts find the repository root through `.htp-root` or `HTP_ROOT`. Details: [`catalogue/replay.md`](catalogue/replay.md).
 
 ## About
 

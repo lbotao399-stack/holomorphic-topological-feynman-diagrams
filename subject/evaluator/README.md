@@ -2,6 +2,8 @@
 
 [evaluate.py](evaluate.py) · [tests.py](tests.py) → [tests.log](tests.log), [tests_review.log](tests_review.log), [tests_c1.log](tests_c1.log) · [bench.py](bench.py) → [bench.log](bench.log), [bench.json](bench.json) · [review_scan.py](review_scan.py) → [review_scan.log](review_scan.log) · [REVIEW.md](REVIEW.md) · [htk conventions](../../code/htk/CONVENTIONS.md)
 
+The [full suite](tests_all_orders.log) requires `psutil` for the determinant memory guard and the forced-budget tests. The [all-order route](../foundations/periods/check_kernel.log) has a separate exact replay.
+
 ```
 export PATH=/Users/libotao/MinerU/.venv/bin:$PATH
 export PYTHONPATH=$HOME/Library/Python/3.13/lib/python/site-packages:REPO/code
@@ -41,7 +43,7 @@ c = cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
 | `kappa` | $\kappa_v\in\mathbb Q^T$, same formats, $\sum_v\kappa_v=0$; requires $T\ge1$ |
 | `word` | bulk: $((e_1,i_1),(e_2,i_2),\dots)$ or `{(e,i): p}`, $e,i\in\mathbb Z$ (integral rationals accepted, as $p$), $0\le i<H$, $p\in\mathbb Z_{\ge0}$, $p=0$ entries dropped (every route); defect: dict (§4) |
 | `fixed` | `None` (bulk) or ordered list of fixed vertices (§4) |
-| `method` | `auto`, `exact`, `series-parallel`, `periods`, `series`, `boundary`, `oracle` (§3) |
+| `method` | `auto`, `exact`, `series-parallel`, `periods`, `series`, `g-series`, `boundary`, `oracle` (§3) |
 | `cutoffs` | $(\varepsilon,L)$ or $(\varepsilon,$`None`$)$: heat boundary $\min_et_e=\varepsilon$, $t\le L$; `method` $\in\{$`auto`, `boundary`$\}$ |
 | `width` | rational: enclose certified series to this width |
 | `max_cells` | cell budget of the enclosure |
@@ -160,10 +162,57 @@ Explicit `method`:
 | `series-parallel` | `spred.sp_reduce(G, D).integrate` (2 random density controls) in a guarded child; `UnsupportedCase` if not SP or killed |
 | `periods` | attempts 1–3 with `evaluate_bulk(route="periods")`: `BulkPolynomial` + scalar periods, no SP / saved-bank shortcut; `UnsupportedCase` if no exact value |
 | `series` | `evaluate_bulk(route="circuit")`: `HolomorphicCubes` ($T=0$), `ExactLocalFourierKernel` ($T=1$, $n$ even); exact zero routes unchanged |
+| `g-series` | [Rational coefficient series](../foundations/periods/ALL_ORDERS.md) at every loop order, with or without local Fourier momenta. No finite heat cutoffs or fixed vertices. |
 | `boundary` | `ExactFourierBoundary` (requires `cutoffs`) |
 | `oracle` | `htk.oracle.kernel` lattice rule in a guarded child, $T\in\{0,1\}$, $\kappa=0$; numeric, not certified |
 
 Admissibility: $(D-1)|I_S|\le D|V_S|-D-1$ on every subgraph ([atlas](../atlas/README.md)) $\iff$ $(D-1)\Gamma$ $(D,D+1)$-tight. $D\ge2$, $\kappa=0$, no `cutoffs`: $(D,D+1)$ pebble game on $(D-1)\Gamma$ first (`sparsity_tight`, [pebble.py](../foundations/checks/pebble.py) `pebble_tight`); not tight → `sparsity-zero`, `route="sparsity (Cor. 9.5)"`, before any other method. Then `bulk_kernels._check_admissible` (chain subsets, $\le20$ chains).
+
+### 3.1. Rational enclosures at all loop orders
+
+For the local bulk limit with rational balanced momenta and a
+finite holomorphic word, `method="g-series"` bypasses both the
+period table and the twenty-chain guard. It uses the pebble
+test for $D\ge2$, including when $\kappa\ne0$. In that case
+non-admissible graphs are rejected. Local Fourier independence
+does not hold for the finite heat integral.
+
+From this directory, with python-flint,
+
+```python
+from evaluate import evaluate, cost_estimate
+from fractions import Fraction
+
+edges = [(0, 1), (1, 3), (0, 2), (2, 3), (0, 3)]
+args = dict(H=1, T=1, lam=[[1], [1], [1]], kappa={0: [2]}, method="g-series")
+r = evaluate(edges, **args)
+width = Fraction(1, 2**32)
+j = r.series.required_order(width, max_cells=100)
+cost = cost_estimate(edges, level=j, **args)["bound"]
+lo, hi = r.enclose(width, max_cells=cost["series_cells"])
+assert hi - lo <= width
+```
+
+The exact result here is $-\pi/3$. A positive-loop series is
+lazy until preparation, enclosure or iteration. The tree,
+sparsity and parity rules can return `kind="exact"` directly.
+The object `r.series` exposes `prepare()`, `interval(level)`,
+`terms(last)` and `enclose(width)`. Levels begin at zero.
+`required_order` uses a rational error formula without computing
+polynomial moments. The returned order suffices without any
+empirical convergence criterion.
+
+In [the cost bound](../foundations/periods/cost.md), read
+`samples` as the exact number of Newton nodes, `periods`
+as an upper bound after all chain integrations, and
+`series_cells` at a specified level as samples plus an upper
+bound on the number of ordered sector coefficients.
+`max_cells` checks this work count with the actual number of
+surviving periods once known. A rejected call may be retried
+with a higher cap. These counters do not limit RAM. Use
+`cost_estimate` before attempting a large graph. The number of
+orders of the remaining edges can be factorial.
+[Tests and replay](../foundations/periods/cost.md#replay).
 
 ## 4. Fixed vertices (line defects), $(H,T)=(3,0)$
 

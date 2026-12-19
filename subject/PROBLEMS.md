@@ -26,9 +26,11 @@ Proved: $K_4,W_4,W_5$, prism, $K_{3,3}$, $K_5-e$, $K_4\oplus_2K_4$, $V_7^{(1)}$,
 **A4 (Weight bound)** [conj] (Paper I, Conjecture periods:weight-bound)
 $$\mathcal P_\infty(G)\subset\operatorname{span}_{\mathbb Q}\{\text{MZV of weight}\le\min(2h_G-3,\,2|V_G|-5)\}.$$
 
-**A5 (Period ring of a loop order)** [open]
+**A5 (Period ring of a loop order)** [proved by finite generators]
 $$\mathcal P_{H,T}(n):=\operatorname{span}_{\mathbb Q}\{\mathcal K_\Gamma(\lambda;0):\ \Gamma\in\mathcal G_{H,T}(n),\ \lambda\in\mathbb Q^{V\times H},\ m\in\mathbb Z_{\ge0}^I\}:\ \text{determine for all }(H,T,n).$$
-Known ([first irrational period](../explore/ht-families/README.md#first-irrational-bare-period)):
+The [finite generating list](foundations/periods/ALL_ORDERS.md) gives equality of spans using $G$-functions with rational coefficients, a bound on geometric weight and computable tails. The construction retains only actual kernel coefficients at exceptional orders of the displacement equation. It does not settle A4 or A11. [Replay](foundations/periods/check_g.log).
+
+Earlier special cases ([first irrational period](../explore/ht-families/README.md#first-irrational-bare-period)):
 - $\mathcal P_{1,0}(n)=\mathbb Q$.
 - $\mathcal P_{H,T}(n)=0$ for $T\ge2$, $n\ge1$, and for $T=1$, $n$ odd ([proof](../explore/circuit-general/period-theorem-audit/README.md)).
 - $(2,0)$: bare kernels rational for $n\le3$, irrational from $n=4$ ($K_{3,3}$: $-\tfrac{789}{640}+\tfrac{59}{80}\zeta_3$); with one current, irrational from $n=3$ ($\tfrac{17}{9450}-\tfrac{\zeta_3}{700}$).
@@ -38,11 +40,13 @@ Known ([first irrational period](../explore/ht-families/README.md#first-irration
 Proved 2026-12-14 for every series–parallel $G$ and every loop order ([foundations text](foundations/text/main.pdf) Theorem 8.6): $\dim_{\mathbb Q}\mathcal P_q(G)\le1$, $\mathcal P_q(G)\subseteq\mathbb Q$ or $\mathbb Q\pi^{k(G)}$; $k(C_3\Vert C_3)=4=h$, $k(\Theta)=1=h/2$. Done 2026-12-14: kernels of every SP graph at $T\le1$, all $n$, all current words (Corollary 8.8; atlas 897/897); value field of every kernel with $n\le3$ (Corollary 8.9; atlas 1,026/1,026). Open: $n=4$ non-SP cores at $T=1$ (prism, $K_{3,3}$: $\mathbb Q\pi^2+\mathbb Q\pi^4$ at the period level only); exact zero pattern of SP kernels at $T=1$ ($D=2$, $n=4$, $k=4$: 0/1 nonzero; $D=3$, $n=4$, $k=4$: 9/9 nonzero).
 Done 2026-12-14 ([foundations text](foundations/text/main.pdf) Axiom 8.16 (Brown 0804.1660 Thms 30, 31), Lemmas 8.17–8.19, Theorem 8.20, Calculation 8.21; [RING](foundations/periods/RING.md)): $T=0$, $n\le5$: $R^{\rm F}_{H,0,n}\subseteq\mathcal Z_{\le w(H,n)}$, $w=\max(0,\min(2n-2,(H-1)n+2)+n-3)$, over kernels with $\mathrm{nf}\notin\mathsf U=\{K_{3,3},K_{3,3}+e,C_{5,8},\dots,C_{5,11},Q_3,V_8\}$; $n\le3$ all kernels; Fubini certificates of 10 cores verified along stored orders (lead replay 11/11); atlas 28,072/28,072 in scope. Open: $\mathsf U$ (no numbered theorem for compatibility-graph sets; F1 search exceeds 2800 MB), $n\ge6$ ($K_{3,4}$ is nf for every $H\ge2$), $T=1$ ($U^{-q'}$, $q'\in\tfrac12+\mathbb Z$).
 
-**A6 (Cost bound)** [partial]
+**A6 (Cost bound)** [proved for fixed core and for fixed loop number with bounded word length]
 A bound $\mathrm{cost}(\Gamma,\varepsilon)\le\mathrm{poly}(|V|,\log\varepsilon^{-1})$ for the certified rational series of a fixed core (Paper I §6.2: sufficient order exists, no practical bound).
 Done 2026-12-14 for SP graphs ([foundations text](foundations/text/main.pdf) Proposition 8.10): $I_q(G;\alpha)$ = bigon $\times\prod_{j\le N-2}B(x_j,y_j)$, $\#\{\alpha\}\le\binom{nq'-1}{N-1}$. Open: non-SP cores; a bound polynomial in $|V|$ for the kernel at fixed $n$.
 Done 2026-12-14 (Proposition 7.24): #moves $=|E|-|E_C|\le2|V|-5$ ($D\ge2$), nf in $O(|V|+|E|)$, $\le2|V|-5$ Beta factors per exponent vector; open: number of exponent vectors polynomial in $|V|$.
 Done 2026-12-14 ([foundations text](foundations/text/main.pdf) Proposition prop:nspcost, [COST](fast/COST.md)): non-SP exact routes, $T\le1$: $\deg\mathfrak p=\mathfrak d=n^2-1-\tfrac{nT}2+n(|m|-k_U)$, $\sum_{e\in S}a_e\le b\,r^*(S)-\operatorname{cc}^*(S)$, $\#\alpha\le|\mathfrak B|\le b^{3n-3}$ ($H$-independent), monomials $\le\binom{\mathfrak d+N-1}{N-1}$; measured 1138/1138 within bounds, edge bound attained 465/465 (replayed). Open: coefficient height after division by $U^{k_U}$; $U\mid\mathfrak f$ at $T=1$; determinant counts at $T=1$, $n\ge6$.
+
+2026-12-19 — [Fixed-core bit cost](foundations/periods/ALL_ORDERS.md) and [signed kernel cost](foundations/periods/cost.md) with source bit length included. The first Kirchhoff factor at $T=1$ always cancels. Unbounded words with variable dimension already encode the zero-one permanent at one loop. [Reconstruction](foundations/periods/permanent.log).
 
 **A7 (Topological contacts at $T=1$)** [open]
 Extend the purely holomorphic scalar period theorem to the contact distributions of a general $T=1$ theory (5d Chern–Simons): $\mathcal K^{\rm phys}_\Gamma=\mathcal K_\Gamma+\sum_{\text{contacts}}\delta$-terms; their period span.
@@ -189,6 +193,8 @@ For $U(N)_k\times U(N)_{-k}$, $k\ne0$, [one-fermion classes](physics/abjm/fortui
 **D1 (Universal evaluator)** [partial]
 $\mathtt{evaluate}(\Gamma,\lambda,m,\kappa,V_{\rm def})$ for all $n$, returning an exact value or a certified series with stated cost. Done: bulk, $n\le5$, $\kappa=0$ ([evaluate_bulk](../code/htk/bulk_kernels.py)). Done 2026-12-14: [evaluate()](evaluator/README.md) with domain, cost table, 152 tests. Open: exact values for 11 atlas entries (certified series not enclosed at $n\ge2$; V0444, V0319 exceed 3000 MB); fixed vertices beyond $(3,0)$ caterpillars; topological-current words; oracle at $T\ge2$.
 2026-12-14: fast exact route `subject/fast` ($6.6\times$, replayed); a priori bound in `cost_estimate` (Proposition prop:nspcost); independent review [REVIEW2](evaluator/REVIEW2.md): 9 findings with reproducers (crashes in fast T=1 fallbacks, validation gaps, labelling-dependent determinant cost $>100\times$).
+
+2026-12-19 — [Rational series route](evaluator/README.md#31-rational-enclosures-at-all-loop-orders) for all admissible local bulk graphs, finite holomorphic words and fixed rational Fourier momenta. [Regression checks](foundations/periods/check_kernel.log) include a graph beyond the twenty-chain guard. General defect integrations and real-current contacts remain open.
 
 **D2 (Five-loop skeletons)** [open]
 Stable spans of $Z_5$, $K_{3,3}+e$, $V_7^{(0,2,3)}$, $V_8^{(1\ldots4)}$ (tables to $q\le5$ or $q\le4$, all containing $\zeta(3)^2$); level-eight current reduction for the source family with core $K_{3,3}+e$.
