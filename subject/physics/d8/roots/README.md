@@ -25,6 +25,7 @@ internal propagator and the conclusion.
 
 - [Theta sum for every positive even holomorphic dimension](cartan.md)
 - [Uniqueness and several stacks](stacks.md)
+- [All invariant quintics at every rank](quintics.md)
 - [Independent calculation from the type IIA phase](phase.md)
 - [Local primitive](primitive.json) and [replay](replay.log)
 

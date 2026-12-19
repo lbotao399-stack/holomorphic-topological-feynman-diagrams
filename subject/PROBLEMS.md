@@ -134,7 +134,9 @@ $$
 \left(N\operatorname{tr}X^5-5\operatorname{tr}X\,\operatorname{tr}X^4
 +10\operatorname{tr}X^2\operatorname{tr}X^3\right).
 $$
-This agrees locally with the [quadratic term of the type IIA phase](physics/d8/roots/phase.md). In the indicated [product gauge theory](physics/d8/roots/stacks.md), contact signs must order the blocks. The background flux inference depends on the lift. The supersymmetric completion and the coupled bulk calculation remain open.
+The [complete classification](physics/d8/roots/quintics.md) allows every product of traces. For $N\ge4$ the real solutions differ only by the overall sign and central reflection. There is also a complex branch at five and a conic at three.
+
+The displayed coupling agrees locally with the [quadratic term of the type IIA phase](physics/d8/roots/phase.md). In the indicated [product gauge theory](physics/d8/roots/stacks.md), contact signs must order the blocks. The background flux inference depends on the lift. The supersymmetric completion and the coupled bulk calculation remain open.
 
 ## D. Computation
 

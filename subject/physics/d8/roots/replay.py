@@ -6,7 +6,13 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-SCRIPTS = ("verify_roots.py", "primitive.py", "verify_words.py", "verify_levels.py")
+SCRIPTS = (
+    "verify_roots.py",
+    "primitive.py",
+    "verify_words.py",
+    "verify_levels.py",
+    "verify_quintics.py",
+)
 
 
 def main():
