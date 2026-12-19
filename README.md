@@ -11,7 +11,7 @@ An archive of exact Feynman-diagram calculations in holomorphic–topological fi
 | look up a result | [`catalogue/results.tsv`](catalogue/results.tsv): 311 records with statement, scope, status and page |
 | browse by spacetime dimension | [`catalogue/by-dimension.md`](catalogue/by-dimension.md) |
 | browse by method | [`catalogue/by-method.md`](catalogue/by-method.md) |
-| test the eleven-dimensional anomaly after further twisting | [Nonlinear primitive](explore/sugra-11d-qme/further-twist/), [recursion and forced ten-input coefficient](explore/sugra-11d-qme/further-twist/recursion.md) |
+| test the eleven-dimensional anomaly after further twisting | [Nonlinear primitive](explore/sugra-11d-qme/further-twist/), [recursion and forced ten-input coefficient](explore/sugra-11d-qme/further-twist/recursion.md), [obstruction to gluing](explore/sugra-11d-qme/further-twist/puncture.md) |
 | construct rank-dependent ABJM operators | [All-rank construction](subject/physics/abjm/fortuity.md), [collision test](subject/physics/abjm/collision.md), [level-two monopoles](subject/physics/abjm/completion.md) |
 | compare twisted ABJM with its massive deformations | [Rank-one cohomology](subject/physics/abjm/), [quantum dimensions](subject/physics/abjm/levels.md), [magnetic index](subject/physics/abjm/index.md) |
 | follow the ABJM and massive IIA calculations | [Scalar cohomology and fluxes](subject/physics/abjm/flux.md), [finite-rank baryons](subject/physics/abjm/baryons.md), [index and D2–D0 charges](subject/physics/abjm/massive.md) |

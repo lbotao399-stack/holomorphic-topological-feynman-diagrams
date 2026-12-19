@@ -37,9 +37,12 @@ rules out that form of the counterterm.
 
 The arguments are for the holomorphic full-wedge local functional.
 They identify the image of the obstruction after further twisting.
-They leave open equality of the two-loop and cubic curvature classes
-**at the origin**, regularity at $g=0$ and a global choice of primitives
-on the punctured space. The construction permits poles in $g$.
+The [global calculation](puncture.md) proves that the primitives
+cannot agree modulo total derivatives on the puncture. They can
+be chosen to agree up to $Q_g$ boundaries with higher overlap
+terms, and coupling powers $-2$ through $5$. Equality of the
+two-loop and cubic curvature classes at the origin and regularity
+of the single-chart primitive at $g=0$ remain open.
 
 ## 1. The two gradings and the descent
 
@@ -302,7 +305,8 @@ formula. In a term of vector count $v$ the signed number of
 form letters is $9-v$, giving the integer exponent $(10-v)/2$.
 There is no square-root choice in the answer. This gives a
 Laurent bound from $-12$ through $5$, without claiming those
-extremes occur.
+extremes occur. The [overlap construction](puncture.md#4-the-coupling)
+improves the lower bound to $-2$ for a suitable choice.
 
 ## Exact checks
 
