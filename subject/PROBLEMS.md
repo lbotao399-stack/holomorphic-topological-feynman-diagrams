@@ -131,6 +131,8 @@ Survival of the negative modules at arbitrary matrix size against the $(k+1)$-gi
 
 2026-12-19 — $[Q_1\mathcal O_n]\ne0$ for every $n\ge1$, $2J_L(\mathcal O_n)=5+4n$. [Proof and replay](physics/bps/tower/). At length $Y=7+2n$ and $0\le3Y-\deg_\theta\le9$, the rank on derivative-free classical cohomology in all flavours is $0/8$ at zero, $8/20$ at one and $20/20$ thereafter. [Exact coefficient](physics/bps/tower/ward.md), [flavour multiplicities](physics/bps/tower/band.md). The independent bulk calculation in C1 is open.
 
+2026-12-19 — [All derivative-free lengths](physics/bps/tower/spectrum.md). Even lengths are the Cartan graviton algebra. At length $7+2n$ the classical dimension is $8\binom{n+3}{3}$ with $8\binom{n+2}{2}$ independent all-order completions from the threshold multiplet. [Triple overlap and Cartan injection](physics/bps/tower/chart.md), [index and ranks](physics/bps/tower/spectrum.log). The quantum rank for arbitrary powers dressing an excited core remains to be determined.
+
 **C4 (Eleven dimensions)** [partial] (Paper III)
 Nonlinear further-twisted local primitive of the two-loop density; does the mixed bracket cancel the class $-\tfrac{63g}{256\pi^{10}}$?
 

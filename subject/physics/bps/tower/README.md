@@ -36,6 +36,12 @@ particular at $Y=9$, a graviton multiplying a descendant survives
 at the same charges where the core lifts. At $Y\ge11$ that
 distinction disappears in the indicated range.
 
+The [complete derivative-free spectrum](spectrum.md) removes the
+spin cut for the classical count. At $Y=7+2n$ it gives
+$8\binom{n+3}{3}$ classes. The threshold multiplet with arbitrary
+graviton powers gives $8\binom{n+2}{2}$ independent all-order
+survivors. [Even lengths and the nilpotent orbit](chart.md).
+
 ## The primary
 
 Use the [ordered trace realization](../../../../explore/twisted-holography-N4/finiteN_k2/stable-lift/)
@@ -223,6 +229,7 @@ Use Python with `python-flint` and `sympy` in this directory.
 ```sh
 python3 ward.py
 python3 descendants.py
+python3 spectrum.py
 python3 band.py
 ```
 
