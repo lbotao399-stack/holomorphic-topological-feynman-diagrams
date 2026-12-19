@@ -2,9 +2,41 @@
 
 The calculations here run from local operators to the gravitational action.
 
+* [Rank-dependent states at every rank](fortuity.md), [the collision condition](collision.md) and [the full zero-flux calculation at $x^3$](cubic.md).
+* [Scalar trace relations at level two](relations.md) and [charged states from localization and current multiplets](completion.md).
 * [Jet cohomology](isotropic.md), [changing the levels](levels.md) and [magnetic completion](index.md).
 * [Conifold baryons](baryons.md), [unequal ranks](rectangular.md), [scalar cohomology and fluxes](flux.md) and [the massive IIA index](massive.md).
 * [Wrapped D2 mass](geometry.md), [Page periods](periods.md), [sphere free energy](free_energy.md) and [continuum matrix saddle](saddle.md).
+
+## The first rank-dependent states
+
+For the relative bulk differential, the first one-fermion
+derivative-free classes requiring a rank-$N$ trace identity
+occur at $x^{N+1}$. Their representation is
+$\operatorname{Sym}^{N-1}(\mathbf2,\mathbf2)$, of dimension
+$\binom{N+2}{3}$. [Two colour determinants](fortuity.md)
+construct all of them. A [collision of two branes](collision.md)
+tests non-exactness modulo universal classes, including formal
+graph corrections. [Exact determinant checks](fortuity.log)
+and [direct matrix cohomology](cubic.log).
+
+At level two the [compact spectrum](completion.md) at $x^3$
+uses the scalar prescription and superconformal current
+multiplets. At rank two this gives 450 even and 230 odd states,
+including both signs of magnetic charge. The [localization
+calculation](completion.log) checks every refined signed weight.
+[All 136 scalar relations](relations.md) have a separate
+[replay](relations.log). The charged accidental-current line
+has coefficients $1,-3$ in the diagonal flavour orbit. Identifying
+an individual disorder operator by this line requires the
+restriction hypothesis stated there.
+
+```sh
+python subject/physics/abjm/fortuity.py
+python subject/physics/abjm/cubic.py
+python subject/physics/abjm/relations.py
+python subject/physics/abjm/completion.py
+```
 
 ## Rank-one ABJM
 

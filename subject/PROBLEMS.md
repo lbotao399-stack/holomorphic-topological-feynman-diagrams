@@ -180,6 +180,10 @@ Checked for the [two-derivative geometry](physics/abjm/free_energy.md) and [cont
 
 For inverse-isotropic charge rows, $q\mathsf k^{-1}q^{\mathsf T}=0$, [the quantum relative complex](physics/abjm/isotropic.md) reduces to the invariant superpotential theory at every spin and loop order. For the four rank-one chirals at $J=7/2$, the [ranks](physics/abjm/levels.md) at opposite levels, nonzero level sum with $W=0$, and nonzero level sum with the $\mathcal N=3$ quartic are $1552,928,234$. The signed difference is $-16$ in each case. [Two nodes](physics/abjm/jets.log), [marked product](physics/abjm/product.log), [formal ranks](physics/abjm/levels.log), [index](physics/abjm/index.log), [compact fluxes](physics/abjm/index.md). Open for the two nonzero-sum theories is whether $\operatorname{rank}_{\mathbb C[[\hbar]]}H(\mathbf Q)_J=\dim_{\mathbb C}H(Q_0)_J$ for all $J$.
 
+**C12 (Rank dependence and compact monopoles)** [partial]
+
+For $U(N)_k\times U(N)_{-k}$, $k\ne0$, [one-fermion classes](physics/abjm/fortuity.md) modulo universal mesonic cycles first occur at $x^{N+1}$ in $\operatorname{Sym}^{N-1}(\mathbf2,\mathbf2)$. The [collision condition](physics/abjm/collision.md) is necessary in every degree and sufficient through this first order. [Matrix tests](physics/abjm/fortuity.log) and [order $x^3$](physics/abjm/cubic.md). For $k=2$ the [compact calculation](physics/abjm/completion.md) gives $450-230=220$ at rank two and $664+6-220=450$ at larger ranks at $x^3$ with the stated scalar and multiplet inputs. [Refined index](physics/abjm/completion.log) and [trace relations](physics/abjm/relations.md). Open is a microscopic computation of the restriction of the two monopole dressings with the accidental current, testing the ratio $1:-3$ in the diagonal flavour orbit.
+
 ## D. Computation
 
 **D1 (Universal evaluator)** [partial]
