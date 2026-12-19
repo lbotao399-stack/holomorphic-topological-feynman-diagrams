@@ -160,6 +160,8 @@ Proved 2026-12-19 ([semisimple factors](foundations/bv/heat/semisimple.md), [exc
 
 2026-12-19 — [OP-041 and OP-042](physics/d8/higher/fourth.md) are solved. For $\mathfrak{sl}_3$ the invariant $H^{12}_{(4,4,4,4)}$ is zero, including undifferentiated ghosts. Both roots extend for every third-order coefficient. There are two independent positive-jet fourth-order choices modulo classical boundaries and three with all ghosts. None is detected on diagonal inputs. For complex semisimple algebras the same necessary and sufficient list of factors now holds through $\hbar^4$. [Exact ranks](physics/d8/higher/fourth.log). The next question is the fifth-order condition on these choices and the fourth-order unitary equation.
 
+2026-12-19 — [Three D8 disks on the closed cubic](physics/d8/exchange/) (OP-046). The ordinary graph has zero local limit. The marked graph is order $\hbar^2$ with [heat factor $1/12$ per edge](physics/d8/exchange/normal.md). In symmetric heat it supplies the triple-trace class and the rank jump supplies the double trace. [Seven primitives](physics/d8/exchange/wall.json) give the correction for the two normal boundary choices. In this model with the central exchange active at $N\ge2$ the [level is forced to the arithmetic mean](physics/d8/exchange/quintic.md). The mixed scalar test requires a source if the open centre is deleted. These tests for OP-044 and OP-045 assume the specified top-polyvector jump and disk couplings. The full coupled equation and the supersymmetric lift remain open.
+
 **C8 (Conifold F-terms and the ABJM scalar count)** [chk]
 
 $$
