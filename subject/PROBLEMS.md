@@ -167,6 +167,15 @@ $$
 
 [Index proof and smooth D2 curvature obstruction](physics/abjm/massive.md), [direct localization](physics/abjm/massive_index.log) and [all multiplicities in the scalar prescription](physics/abjm/flux.md). Open here are the disorder-operator product and a derivation of the complete physical magnetic lattice from the twist.
 
+**C10 (Massive $\mathbb{CP}^3$ and the two-node matrix saddle)** [partial]
+
+For $n_0>0$, signed levels $(k+n_0,-k)$, $k>0$, equal ranks $N$ and $4Y^3-3k^2Y=k^3+3n_0^2N$, $Y>k$,
+$$
+ F_{\rm grav}=\operatorname{Re}F_{\rm saddle}
+ =\frac{\sqrt{3}\pi}{10n_0^3}(Y^2-k^2)^{3/2}(4Y^2+k^2).
+$$
+Checked for the [two-derivative geometry](physics/abjm/free_energy.md) and [continuum critical point](physics/abjm/saddle.md) at fixed positive limiting $k/N^{1/3}$. The [mass prefactor](physics/abjm/geometry.md) in AJTZ (5.42) is one. [Page periods](physics/abjm/periods.md), [geometry](physics/abjm/geometry.log), [matrix](physics/abjm/saddle.log) and [finite determinant](physics/abjm/discrete.log) checks. Dominance on the original localization contour is open.
+
 ## D. Computation
 
 **D1 (Universal evaluator)** [partial]

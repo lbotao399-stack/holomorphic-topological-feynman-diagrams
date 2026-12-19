@@ -218,6 +218,8 @@ $k_1\sigma I_\ell/(2\pi)$ and $-k_2\sigma I_{\ell+1}/(2\pi)$.
 The quartic F-terms vanish and the determinant is nonzero by
 the same triangular recurrence as for $\Delta_A$.
 
+The [four-cycle integral](geometry.md) gives the classical mass exactly in this ansatz.
+
 These are tests of the specified scalar dressing and the
 smooth central-curvature ansatz. They do not exclude branes
 with other world-volume degrees of freedom, string endpoints,
