@@ -1,0 +1,45 @@
+verify_roots.py
+theta orbits with original Wick order 191
+A1 0 0 0
+A2 42842753280 -56112821280 78766494336
+A3 1283406139584 80085991168 3012600960
+A5 380179645626 483852116736 -6801899840
+B2 16925532160 -22168028160 31117627392
+B4 429841936644 -132795991584 -734894549120
+C3 2559559279008 199333670400 -4196725440
+C4 -31236041010 -129384009696 -422858345600
+D4 -274886647344 336109933568 -5689126400
+D5 -4882118760960 586087855232 36849300608
+G2 135404257280/3 -59114741760 82980339712
+F4 -3140912512959/2 -5101556065384 -5677407387360
+E6 -16636181197644 -399164427232 -598036192504
+E7 -8487605860560 -72718266476 -4905822701990
+E8 -2931413488872 -1010847661480 76299642002668
+ordered nonzero root triples 21576 original graph sums 45
+D old probe slope 14357569536 zero 267538073/149558016
+B old probe slope 14357569536 zero 192759065/149558016
+C old probe slope 14357569536 zero -2125390183/149558016
+A old probe slope 20415669408 zero -4094010517/212663223
+primitive.py
+mixed terms 26 epsilon relations 22
+single terms 2 epsilon relations 1
+theta 155 terms 17
+theta 245 terms 35
+theta 335 terms 39
+theta 344 terms 33
+bare 46 tree 12 sum 46
+primitive certificate verified
+verify_words.py
+single concrete nonzero words 174 residual 0 flipped primitive residual 246
+mixed concrete nonzero words 1194 residual 0 flipped primitive residual 246
+bare words 1266 tree words 951 empty traces retained
+mixed trace lengths [(0, 0, 8), (0, 1, 7), (0, 2, 6), (0, 4, 4), (1, 1, 6), (1, 2, 5), (2, 2, 4), (8,)]
+verify_levels.py
+two traces, N >= 3 [a - c/10, b + c/2, c**2 - 100]
+polarized block checks including incoming flux 9
+orientations 3 pass 6 fail 2
+orientations 4 pass 24 fail 40
+orientations 5 pass 120 fail 904
+direct three-cycle residual -4
+unshifted RR phase density N*c1*p1**2/2304 - N*c3*p1/24 + N*c5 - c1*c4 + c2*c3
+split gauge bundle, ranks 2 through 8, integral 1, phase -1
