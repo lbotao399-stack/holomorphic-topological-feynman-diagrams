@@ -42,6 +42,13 @@ $8\binom{n+3}{3}$ classes. The threshold multiplet with arbitrary
 graviton powers gives $8\binom{n+2}{2}$ independent all-order
 survivors. [Even lengths and the nilpotent orbit](chart.md).
 
+The [two-graviton primitive](dressing.md) determines the rank on
+the **entire** derivative-free input. Every excitation $m\ge1$
+lifts with zero or one graviton. With two or more gravitons the
+first obstruction vanishes. Thus the rank at $Y=7+2n$ is $0,8,32$
+for $n=0,1,\ge2$, respectively. Higher obstructions for the
+multiply dressed excitations remain open.
+
 ## The primary
 
 Use the [ordered trace realization](../../../../explore/twisted-holography-N4/finiteN_k2/stable-lift/)
@@ -230,6 +237,7 @@ Use Python with `python-flint` and `sympy` in this directory.
 python3 ward.py
 python3 descendants.py
 python3 spectrum.py
+python3 dressing.py
 python3 band.py
 ```
 
