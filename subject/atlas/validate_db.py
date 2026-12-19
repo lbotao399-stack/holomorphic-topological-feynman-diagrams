@@ -2,7 +2,7 @@
 
 python3 validate_db.py [--seed S] [--sample K] [--timeout SEC] [--budget SEC] [--jobs J] [--rss MB]
 python3 validate_db.py --uids X00001,X00002        recompute these entries only
-python3 validate_db.py --check NAME                one check in this process (schema | canonicity | coverage | projections | select)
+python3 validate_db.py --check NAME                one check in this process (schema | canonicity | coverage | projections | moments | select)
 python3 validate_db.py --one < job.json            worker: recompute one entry (job on stdin), prints one JSON line
 
 Checks (each in its own process; the orchestrator never loads db.json):
@@ -34,7 +34,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-FLINT = Path.home() / "Library/Python/3.13/lib/python/site-packages"
 LOG = []
 
 
@@ -48,7 +47,7 @@ def load():
     return json.loads((HERE / "db.json").read_text())
 
 
-TOP = ["schema", "built", "summary", "graphs_meta", "legacy", "conflicts", "coverage", "harvest", "graphs", "values", "provenance"]
+TOP = ["moments", "schema", "built", "summary", "graphs_meta", "legacy", "conflicts", "coverage", "harvest", "graphs", "values", "provenance"]
 LABEL_ZETA = {"z3", "z5", "z7", "z9", "z11"}
 
 
@@ -486,7 +485,7 @@ def B_label(label):
 
 def run_job(job, timeout, rss):
     env = dict(os.environ)
-    env["PYTHONPATH"] = ":".join([str(FLINT), str(REPO / "code")] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+    env["PYTHONPATH"] = os.pathsep.join([str(REPO / "code")] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
     cmd = [sys.executable, str(HERE / "guard.py"), "--rss", str(rss + 250), "--wall", str(timeout + 15), "--",
            sys.executable, str(HERE / "validate_db.py"), "--one"]
     t = time.time()
@@ -508,7 +507,7 @@ def run_job(job, timeout, rss):
 
 def run_check(name, args=()):
     env = dict(os.environ)
-    env["PYTHONPATH"] = ":".join([str(FLINT), str(REPO / "code")] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+    env["PYTHONPATH"] = os.pathsep.join([str(REPO / "code")] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
     t = time.time()
     p = subprocess.run([sys.executable, str(HERE / "validate_db.py"), "--check", name] + list(args), capture_output=True, text=True,
                        env=env)
@@ -533,6 +532,9 @@ def one_check(name, args):
         check_coverage(db, res)
     elif name == "projections":
         check_projections(db, res)
+    elif name == "moments":
+        import moments
+        res.update(ok=True, detail=json.dumps(moments.verify(db), sort_keys=True), failures=[])
     elif name == "select":
         res = select(db, args.seed, args.sample)
     elif name == "uids":
@@ -571,7 +573,7 @@ def main():
             for r in ex.map(lambda j: run_job(j, args.timeout, args.rss), jobs):
                 out(json.dumps(r))
         return
-    for name in ("schema", "canonicity", "coverage", "projections"):
+    for name in ("schema", "canonicity", "coverage", "projections", "moments"):
         r = run_check(name)
         verdict[name] = r["ok"]
         out("== %s: %s (%ss) %s" % (name, "PASS" if r["ok"] else "FAIL", r["seconds"], r["detail"]))

@@ -1,15 +1,16 @@
-build_db.py 2026-12-14 09:25:55
+build_db.py 2026-12-19 11:12:00
 legacy: 1911 records -> 1911 entries; duplicate-key agreements 0, det_sum agreements 36, Aut-forced zeros 10, conflicts 0
-harvest h_twistor    records  1106, new entries   6284, 0.6s
+harvest h_twistor    records  1106, new entries   6284, 0.5s
 harvest h_d2_five    records   141, new entries     89, 0.0s
-harvest h_assembly   records   371, new entries   8843, 1.5s
-harvest h_8d         records    65, new entries   4489, 0.2s
-harvest h_forests    records   328, new entries   5418, 0.7s
-harvest h_bulk3      records   455, new entries   5724, 0.3s
+harvest h_assembly   records   371, new entries   8843, 1.8s
+harvest h_8d         records    65, new entries   4489, 0.1s
+harvest h_forests    records   328, new entries   5418, 0.8s
+harvest h_bulk3      records   455, new entries   5724, 0.4s
 harvest h_sixloop    records    16, new entries    232, 0.0s
 harvest h_t1         records    23, new entries    203, 0.0s
 harvest h_anomalies  records     3, new entries      3, 0.0s
-summary: {"values": 33196, "ids": 1606, "legacy_entries": 1911, "legacy_records": 1911, "harvested_records": 2508, "harvested_new_values": 31285, "harvested_new_ids": 704, "harvested_agreeing": 9081, "harvested_agreeing_legacy": 572, "harvested_poly_agreeing": 90, "harvest_families": 34, "harvest_skipped_values": 17, "skipped_files": 812, "skipped_folders": 150, "conflicts": 0, "conflicts_legacy": 0, "bare": 2900, "words": 30296, "det_sum": 144, "status": {"exact": 33196, "certified interval": 0, "numeric": 0}, "duplicate_key_agreements": 9081, "det_sum_agreements": 126, "aut_forced_zeros": 10}
+moments: {"order_two_sources": 211, "source_pairs": 220406, "blocks": 211, "upper_entries": 19633, "edge_pairs": 226215}
+summary: {"values": 33196, "ids": 1606, "legacy_entries": 1911, "legacy_records": 1911, "harvested_records": 2508, "harvested_new_values": 31285, "harvested_new_ids": 704, "harvested_agreeing": 9081, "harvested_agreeing_legacy": 572, "harvested_poly_agreeing": 90, "harvest_families": 34, "harvest_skipped_values": 17, "skipped_files": 811, "skipped_folders": 149, "conflicts": 0, "conflicts_legacy": 0, "bare": 2900, "words": 30296, "det_sum": 144, "status": {"exact": 33196, "certified interval": 0, "numeric": 0}, "duplicate_key_agreements": 9081, "det_sum_agreements": 126, "aut_forced_zeros": 10}
 family polygon                            legacy  records     5 values      5 new      5 agree     0 (legacy    0) poly   0 conflict   0 skipped    0 IDs    5 
 family theta                              legacy  records    30 values     30 new     30 agree     0 (legacy    0) poly   0 conflict   0 skipped    0 IDs   15 
 family nonSP-C2-n3                        legacy  records     3 values      3 new      3 agree     0 (legacy    0) poly   1 conflict   0 skipped    0 IDs    1 
@@ -85,5 +86,5 @@ coverage D=5 n=3 graphs   116 IDs  116 (bare  116) values   2583 bare   343 word
 coverage D=6 n=1 graphs     1 IDs    1 (bare    1) values      1 bare     1 words      0 {"(6,0)": 1}
 coverage D=6 n=2 graphs     5 IDs    5 (bare    5) values     10 bare    10 words      0 {"(5,1)": 5, "(6,0)": 5}
 coverage D=6 n=3 graphs   242 IDs  242 (bare  242) values    484 bare   484 words      0 {"(6,0)": 242, "(5,1)": 242}
-skipped: 812 files, 150 folders (scanned 2506 tables, 179 folders)
-db.json 29.3 MB, 7s, peak RSS 612 MB
+skipped: 811 files, 149 folders (scanned 2506 tables, 178 folders)
+db.json 30.5 MB, 10s, peak RSS 631 MB

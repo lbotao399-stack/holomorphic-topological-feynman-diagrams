@@ -1,5 +1,9 @@
 # Atlas of admissible graphs
 
+[Current moments](currents.md) gives the decoder and the full-stratum
+[validation command](certify.py). The tests cover all 50 populated
+strata and include 211 second-moment matrices in `db.json`.
+
 ## Definition
 
 $$
@@ -279,7 +283,8 @@ values.json + values_computed.json + harvested report tables. Writer `build_db.p
 | `schema` | field documentation |
 | `built`, `summary` | date; counts |
 | `graphs_meta`, `graphs[]` | graphs.json verbatim |
-| `values[]` | one record per key |
+| `values[]` | one record per individual key |
+| `moments` | 211 matrices anchored to bare UIDs, covering 226,215 pairs with the [decoder](moments.py) |
 | `provenance[]` | one record per source record (legacy entry or harvested record) |
 | `conflicts[]` | disagreeing values; empty |
 | `coverage[]` | per $(D,n)$ |
@@ -322,7 +327,7 @@ Insertion: new key: new entry; equal key and equal value: pid appended (agree); 
 | IDs with values | 1606 of 17236 |
 | legacy | 1911 records → 1911 entries; `det_sum` agreements 36; Aut-forced zeros 10; conflicts 0 |
 | harvest | 34 families, 2508 records; 31285 new values on 704 new IDs; 9081 agreeing with an existing key (572 with a legacy entry); 90 `fixed` agreeing with a `det_sum` polynomial; conflicts 0; 17 values skipped |
-| scan | 2506 JSON/JSONL/CSV tables in explore/, notes/, results/, papers/*/verification; 812 skipped files, 150 folders without imported values |
+| scan | 2506 JSON/JSONL/CSV tables in explore/, notes/, results/, papers/*/verification; 811 skipped files, 149 folders without imported values |
 | provenance | 4419 records |
 
 | D | n | graphs | IDs with values | values | bare | words | `det_sum` | (H,T): values |
@@ -395,7 +400,7 @@ Skipped (`harvest.skipped[]`, one reason per file or folder):
 |---|---|---|
 | file | (H,T)=(2,1), n=6 > stored bound n<=5 for D=3 | 376 |
 | file | records with edge lists but no source rows … | 248 |
-| folder | no value imported: text reports / logs only, no machine-readable graph+sources+value table | 99 |
+| folder | no value imported: text reports / logs only, no machine-readable graph+sources+value table | 98 |
 | file | per-case certificate of five-loop-completion/certificate.json (bare: values.json bulk3-completion-C3-n5; first currents: imported from certificate.json) | 69 |
 | folder | no value imported: machine-readable files listed individually above | 51 |
 | file | records with edge lists and source fields … | 44 |
@@ -411,7 +416,6 @@ Skipped (`harvest.skipped[]`, one reason per file or folder):
 | file | pointwise densities and one-loop controls; no stored kernel value | 2 |
 | file | current source polynomials (monomial format) | 2 |
 | file | covariance constraint system, no values | 2 |
-| file | second moments m_{ei,fj} (\|word\|=2): 220406 values in 371 records not imported (volume: about 20 x db.json); bare and first moments of the same records imported | 1 |
 | file | (D,n)=(2,9) beyond stored bound n<=7 | 1 |
 | file | (D,n)=(2,13) beyond stored bound n<=7 | 1 |
 | file | (D,n)=(2,19) beyond stored bound n<=7 | 1 |
@@ -431,6 +435,12 @@ Skipped (`harvest.skipped[]`, one reason per file or folder):
 
 ### Validation
 
+Run `python certify.py` for the [fixed sample](currents.md)
+and [full log](certify.log). The graph, provenance and scalar-entry
+checks are joined by reconstruction of **all** stored second
+moments. The seeded validation below records the original budgeted
+run of 2026-12-14.
+
 `validate_db.py`: each check in its own process; per check PASS / FAIL.
 
 | check | content | result |
@@ -449,7 +459,7 @@ Run: build_db.py 8.4 s, peak RSS 612 MB; validate_db.py 399 s, peak RSS 1136 MB 
 
 ```
 cd subject/atlas
-export PATH=/Users/libotao/MinerU/.venv/bin:$PATH PYTHONPATH=$HOME/Library/Python/3.13/lib/python/site-packages:../../code
+export PYTHONPATH=../../code
 python3 guard.py --rss 2000 --wall 1200 -- python3 build_db.py                 # -> db.json, build_db.log
 python3 guard.py --rss 2000 --wall 1200 -- python3 validate_db.py              # -> validate_db.log
 python3 guard.py --rss 2000 --wall 600 -- python3 validate_db.py --check projections

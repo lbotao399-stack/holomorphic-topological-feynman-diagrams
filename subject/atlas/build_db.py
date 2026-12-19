@@ -16,6 +16,8 @@ harvest    harvested families (counts) and skipped files / folders with reasons.
 import ast
 import csv
 import glob
+import hashlib
+from functools import lru_cache
 import json
 import os
 import sys
@@ -32,7 +34,8 @@ CG = REPO / "explore/circuit-general"
 OUT = HERE / "db.json"
 LOGFILE = HERE / "build_db.log"
 LOG = []
-DATE = "2026-12-14"
+DATE = "2026-12-19"
+SOURCE_DATES = json.loads((HERE / "source_dates.json").read_text())
 
 
 def out(*args):
@@ -45,8 +48,15 @@ def rel(p):
     return str(Path(p).resolve().relative_to(REPO))
 
 
+@lru_cache(None)
 def mdate(p):
-    return time.strftime("%Y-%m-%d", time.localtime(os.path.getmtime(p)))
+    # A clone resets mtimes. Preserve the original harvest date only
+    # when the source bytes still match the archived file.
+    path = Path(p)
+    date, digest = SOURCE_DATES.get(rel(path), (None, None))
+    if digest == hashlib.sha256(path.read_bytes()).hexdigest():
+        return date
+    return time.strftime("%Y-%m-%d", time.localtime(path.stat().st_mtime))
 
 
 # ====================================================================== labels and values
@@ -642,9 +652,6 @@ def h_d2_five():
 
 # ---------------------------------------------------------------------- assembly (D=3 n=3,4; D=5 n=3): bare + first moments
 
-ASSEMBLY_SECOND = [0, 0]
-
-
 def h_assembly():
     a = CG / "assembly"
     HSET = {"bulk3": 3, "twistor4": 3, "twistor3": 3, "bulk3_5": 5, "cone5": 5, "bulk3_4": 4, "cone4": 4}
@@ -657,9 +664,6 @@ def h_assembly():
                 t = ast.literal_eval(k)
                 if len(t) == 2:
                     items.append(((t,), norm(v)))
-                else:
-                    ASSEMBLY_SECOND[0] += 1
-            ASSEMBLY_SECOND[1] += 1
             harvest("assembly-%s" % r["set"], q, "line %d (%s #%d)" % (i, r["set"], r["idx"]), H, 0, r["nv"], r["edges"],
                     r["sources"], items,
                     dict(section=rel(a / "REPORT.md") + " §0, §5", status="[chk] REPORT.md §5 (spred_match %s)" % r.get("spred_match"),
@@ -1057,6 +1061,8 @@ def coverage():
 
 
 SCHEMA = {
+    "moments.blocks[]": "bare = uid fixing graph and sources, provenance = source pids, chords = canonical edge indices, "
+                        "upper = row-major upper triangle for 1 and all chord components (moments.py)",
     "graphs[]": "graphs.json records verbatim: id D{D}n{n}-{k}, edges = canonical certificate (README §Definition)",
     "values[]": "uid; id; H, T; sources; word; kappa; kind; status; value; provenance (pids); conflict (cid, if any)",
     "values[].sources": "fixed: rows lambda_v (v = canonical vertex 0..nv-1, root nv-1, sum 0), strings; det_sum: {support: [canonical "
@@ -1083,9 +1089,12 @@ SCHEMA = {
 def write(db):
     with open(OUT, "w") as f:
         f.write("{\n")
-        keys = [k for k in db if k not in ("graphs", "values", "provenance")]
+        keys = [k for k in db if k not in ("graphs", "values", "provenance", "moments")]
         for k in keys:
             f.write(json.dumps(k) + ": " + json.dumps(db[k], separators=(",", ":")) + ",\n")
+        f.write('"moments": {"summary":' + json.dumps(db["moments"]["summary"]) + ',"blocks":[\n')
+        f.write(",\n".join(json.dumps(b, separators=(",", ":")) for b in db["moments"]["blocks"]))
+        f.write("\n]},\n")
         for k in ("graphs", "values", "provenance"):
             f.write(json.dumps(k) + ": [\n")
             f.write(",\n".join(json.dumps(x, separators=(",", ":")) for x in db[k]))
@@ -1108,11 +1117,6 @@ def main():
         n0, p0 = len(VALUES), len(PROV)
         h()
         out("harvest %-12s records %5d, new entries %6d, %.1fs" % (h.__name__, len(PROV) - p0, len(VALUES) - n0, time.time() - t))
-    for fpath, reason in (("explore/circuit-general/assembly/results", "second moments m_{ei,fj} (|word|=2): %d values in %d records "
-                                                                        "not imported (volume: about 20 x db.json); bare and first moments "
-                                                                        "of the same records imported"),):
-        SKIPPED.insert(0, dict(file=fpath + "/*.jsonl", family="assembly", values=ASSEMBLY_SECOND[0],
-                               reason=reason % tuple(ASSEMBLY_SECOND)))
     nscan, nfold = scan_rest(legacy_files)
     fams = []
     for name, f in FAMILY.items():
@@ -1139,6 +1143,9 @@ def main():
               legacy=legacy_src, conflicts=CONFLICTS, coverage=coverage(),
               harvest=dict(families=fams, skipped=SKIPPED, scanned_files=nscan, folders=nfold),
               graphs=GRAPHS["graphs"], values=VALUES, provenance=PROV)
+    import moments
+    db["moments"] = moments.pack(db, sys.modules[__name__])
+    out("moments: " + json.dumps(db["moments"]["summary"]))
     write(db)
     out("summary: " + json.dumps(summary))
     for x in fams:

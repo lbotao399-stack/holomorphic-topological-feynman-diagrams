@@ -1,0 +1,87 @@
+schema 33196 values, 17236 graphs, 4419 provenance records, 0 conflicts; 0 failures PASS
+canonicity graphs: 17236 certificates idempotent, |Aut| recomputed, IDs in certificate order (1s); values: 33196 keys Aut-minimal (1s); provenance: 4419 source graphs map to the IDs of their entries; harvested sources transport to entry sources (1s) PASS
+coverage 22 (D,n) rows; 1606 of 17236 graphs carry a value PASS
+projections values.json byte-identical (1432073 bytes, sha256 796d6f160116b5a4); values_computed.json byte-identical (2289189 bytes, sha256 1ffddf70f30edd10); graphs.json byte-identical (7962006 bytes, sha256 724b61b2a6ad8533); 1911 legacy records: transport (to_canonical, sign, to_htk, Aut) = db entry PASS
+moments {"all_transports": 228555, "blocks": 211, "edge_pairs": 226215, "order_two_sources": 211, "source_pairs": 220406, "upper_entries": 19633} PASS
+M08284-cross D3n4-1 H=3 T=0 n=4 exact word series-parallel PASS
+M08284-square D3n4-1 H=3 T=0 n=4 exact word series-parallel PASS
+M00662-cross D5n3-102 H=5 T=0 n=3 exact word series-parallel PASS
+M00662-square D5n3-102 H=5 T=0 n=3 exact word series-parallel PASS
+M00461-cross D3n3-3 H=3 T=0 n=3 exact word scalar-periods PASS
+M00461-square D3n3-3 H=3 T=0 n=3 exact word scalar-periods PASS
+M13366-cross D3n4-95 H=3 T=0 n=4 exact word series-parallel PASS
+M13366-square D3n4-95 H=3 T=0 n=4 exact word series-parallel PASS
+X00774 D2n1-1 H=1 T=1 n=1 exact bare local-vanishing PASS
+X00776 D2n2-1 H=1 T=1 n=2 exact bare series-parallel PASS
+X00780 D2n3-1 H=1 T=1 n=3 exact bare local-vanishing PASS
+X33130 D2n4-1 H=1 T=1 n=4 exact bare saved-source-polynomial PASS
+X33054 D2n4-1 H=1 T=1 n=4 exact word saved-source-polynomial PASS
+X00892 D2n5-55 H=1 T=1 n=5 exact bare local-vanishing PASS
+X00000 D2n1-1 H=2 T=0 n=1 exact bare series-parallel PASS
+X33191 D2n6-103 H=1 T=1 n=6 exact bare saved-source-polynomial PASS
+X21618 D2n1-1 H=2 T=0 n=1 exact word series-parallel PASS
+X21623 D2n2-1 H=2 T=0 n=2 exact bare series-parallel PASS
+X21731 D2n3-3 H=2 T=0 n=3 exact bare series-parallel PASS
+X21653 D2n2-1 H=2 T=0 n=2 exact word series-parallel PASS
+X21743 D2n3-3 H=2 T=0 n=3 exact word series-parallel PASS
+X22227 D2n4-5 H=2 T=0 n=4 exact bare scalar-periods PASS
+X22658 D2n4-13 H=2 T=0 n=4 exact word series-parallel PASS
+X00221 D2n5-34 H=2 T=0 n=5 exact bare scalar-periods PASS
+X00909 D3n1-1 H=2 T=1 n=1 exact bare local-vanishing PASS
+X00006 D3n2-1 H=2 T=1 n=2 exact bare series-parallel PASS
+X00936 D3n3-7 H=2 T=1 n=3 exact bare local-vanishing PASS
+X01060 D3n4-114 H=2 T=1 n=4 exact bare series-parallel PASS
+X00908 D3n1-1 H=3 T=0 n=1 exact bare series-parallel PASS
+X00911 D3n2-2 H=3 T=0 n=2 exact bare series-parallel PASS
+X00921 D3n3-8 H=3 T=0 n=3 exact bare series-parallel PASS
+X12636 D3n3-3 H=3 T=0 n=3 exact word scalar-periods PASS
+X00534 D3n4-74 H=3 T=0 n=4 exact bare scalar-periods PASS
+X15226 D3n4-144 H=3 T=0 n=4 exact word series-parallel PASS
+X00009 D4n2-1 H=3 T=1 n=2 exact bare series-parallel PASS
+X33021 D4n2-2 H=3 T=1 n=2 exact word series-parallel PASS
+X01161 D4n3-9 H=3 T=1 n=3 exact bare local-vanishing PASS
+X00002 D4n1-1 H=4 T=0 n=1 exact bare series-parallel PASS
+X00023 D4n2-3 H=4 T=0 n=2 exact bare series-parallel PASS
+X01132 D4n3-22 H=4 T=0 n=3 exact bare scalar-periods PASS
+X21236 D4n4-1379 H=4 T=0 n=4 exact word series-parallel PASS
+X00013 D5n2-1 H=4 T=1 n=2 exact bare series-parallel PASS
+X01386 D5n3-76 H=4 T=1 n=3 exact bare local-vanishing PASS
+X00003 D5n1-1 H=5 T=0 n=1 exact bare series-parallel PASS
+X00026 D5n2-3 H=5 T=0 n=2 exact bare series-parallel PASS
+X01215 D5n3-21 H=5 T=0 n=3 exact bare scalar-periods PASS
+X10957 D5n3-85 H=5 T=0 n=3 exact word series-parallel PASS
+X00019 D6n2-4 H=5 T=1 n=2 exact bare series-parallel PASS
+X01874 D6n3-206 H=5 T=1 n=3 exact bare local-vanishing PASS
+X00004 D6n1-1 H=6 T=0 n=1 exact bare series-parallel PASS
+X00032 D6n2-1 H=6 T=0 n=2 exact bare series-parallel PASS
+X01662 D6n3-236 H=6 T=0 n=3 exact bare series-parallel PASS
+X26433 D2n5-46 H=2 T=0 n=5 exact word series-parallel PASS
+X00005 D2n2-1 H=1 T=1 n=2 exact bare series-parallel PASS
+X00782 D2n3-3 H=1 T=1 n=3 exact bare local-vanishing PASS
+X33113 D2n4-1 H=1 T=1 n=4 exact bare saved-source-polynomial PASS
+X21405 D4n4-754 H=4 T=0 n=4 exact bare series-parallel PASS
+X00314 D3n5-3684 H=3 T=0 n=5 exact bare series-parallel PASS
+X27789 D3n5-1016 H=3 T=0 n=5 exact word scalar-periods PASS
+X32831 three-cycle fixed edge 12 component 1 PASS
+triangle 8 primes 248 bits bare {'1': '5079989/60963840', 'z3': '37589/151200', 'z5': '-361/980'}
+X32909 order 0 factor 1 PASS
+X32910 order 1 factor 1/4 PASS
+X32911 order 2 factor 1/12 PASS
+X32912 order 3 factor 1/30 PASS
+X32913 order 12 factor 1/3876 PASS
+X32914 order 100 factor 1/258177946 PASS
+two_edge_path_plus_disjoint_edge 9 primes 279 bits bare {'1': '-97028111/914457600', 'z3': '-1724063/5443200', 'z5': '49663/105840'}
+X32903 order 0 factor 1 PASS
+X32904 order 1 factor 1/4 PASS
+X32905 order 2 factor 1/12 PASS
+X32906 order 3 factor 1/30 PASS
+X32907 order 12 factor 1/3876 PASS
+X32908 order 100 factor 1/258177946 PASS
+three_edge_path 9 primes 279 bits bare {'1': '6302881/29030400', 'z3': '6719287/12700800', 'z5': '-7237/8820'}
+X32915 order 0 factor 1 PASS
+X32916 order 1 factor -1/4 PASS
+X32917 order 2 factor 1/12 PASS
+X32918 order 3 factor -1/30 PASS
+X32919 order 12 factor 1/3876 PASS
+X32920 order 100 factor 1/258177946 PASS
+all 50 strata, 70 individual entries and 8 matrix entries, exact

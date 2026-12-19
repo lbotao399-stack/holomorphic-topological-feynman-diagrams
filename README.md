@@ -18,6 +18,7 @@ An archive of exact Feynman-diagram calculations in holomorphic–topological fi
 | see what is open in the paper | [`catalogue/open_problems.tsv`](catalogue/open_problems.tsv): 70 records |
 | find the folder behind a result | [`catalogue/folders.tsv`](catalogue/folders.tsv): 208 folders with title, collection and paper section |
 | list all manuscripts | [`catalogue/documents.md`](catalogue/documents.md) |
+| query integrated current pairs | [Canonical atlas](subject/atlas/), [matrix decoder](subject/atlas/currents.md) and [validation](subject/atlas/certify.log) |
 | re-run a check | [`catalogue/replay.md`](catalogue/replay.md) |
 | follow the work by date | [`HISTORY.md`](HISTORY.md) |
 

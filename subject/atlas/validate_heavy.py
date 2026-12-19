@@ -21,7 +21,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-FLINT = Path.home() / "Library/Python/3.13/lib/python/site-packages"
 HEAVY = ["H=2 T=0 n=6 exact bare", "H=2 T=0 n=6 exact word", "H=3 T=0 n=5 exact bare", "H=3 T=0 n=5 exact word"]
 LOG = []
 
@@ -64,7 +63,7 @@ def worker_fast():
 
 def run(job, wall, rss, fast):
     env = dict(os.environ)
-    env["PYTHONPATH"] = ":".join([str(FLINT), str(REPO / "code")] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+    env["PYTHONPATH"] = os.pathsep.join([str(REPO / "code")] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
     tail = [str(HERE / "validate_heavy.py"), "--one-fast"] if fast else [str(HERE / "validate_db.py"), "--one"]
     cmd = [sys.executable, str(HERE / "guard.py"), "--rss", str(rss + 250), "--wall", str(wall + 15), "--", sys.executable] + tail
     t = time.time()
