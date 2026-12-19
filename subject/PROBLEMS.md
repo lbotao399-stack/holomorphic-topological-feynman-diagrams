@@ -176,6 +176,10 @@ $$
 $$
 Checked for the [two-derivative geometry](physics/abjm/free_energy.md) and [continuum critical point](physics/abjm/saddle.md) at fixed positive limiting $k/N^{1/3}$. The [mass prefactor](physics/abjm/geometry.md) in AJTZ (5.42) is one. [Page periods](physics/abjm/periods.md), [geometry](physics/abjm/geometry.log), [matrix](physics/abjm/saddle.log) and [finite determinant](physics/abjm/discrete.log) checks. Dominance on the original localization contour is open.
 
+**C11 (Rank-one jets and changing the levels)** [partial]
+
+For inverse-isotropic charge rows, $q\mathsf k^{-1}q^{\mathsf T}=0$, [the quantum relative complex](physics/abjm/isotropic.md) reduces to the invariant superpotential theory at every spin and loop order. For the four rank-one chirals at $J=7/2$, the [ranks](physics/abjm/levels.md) at opposite levels, nonzero level sum with $W=0$, and nonzero level sum with the $\mathcal N=3$ quartic are $1552,928,234$. The signed difference is $-16$ in each case. [Two nodes](physics/abjm/jets.log), [marked product](physics/abjm/product.log), [formal ranks](physics/abjm/levels.log), [index](physics/abjm/index.log), [compact fluxes](physics/abjm/index.md). Open for the two nonzero-sum theories is whether $\operatorname{rank}_{\mathbb C[[\hbar]]}H(\mathbf Q)_J=\dim_{\mathbb C}H(Q_0)_J$ for all $J$.
+
 ## D. Computation
 
 **D1 (Universal evaluator)** [partial]

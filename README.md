@@ -11,6 +11,7 @@ An archive of exact Feynman-diagram calculations in holomorphic–topological fi
 | look up a result | [`catalogue/results.tsv`](catalogue/results.tsv): 311 records with statement, scope, status and page |
 | browse by spacetime dimension | [`catalogue/by-dimension.md`](catalogue/by-dimension.md) |
 | browse by method | [`catalogue/by-method.md`](catalogue/by-method.md) |
+| compare twisted ABJM with its massive deformations | [Rank-one cohomology](subject/physics/abjm/), [quantum dimensions](subject/physics/abjm/levels.md), [magnetic index](subject/physics/abjm/index.md) |
 | follow the ABJM and massive IIA calculations | [Scalar cohomology and fluxes](subject/physics/abjm/flux.md), [finite-rank baryons](subject/physics/abjm/baryons.md), [index and D2–D0 charges](subject/physics/abjm/massive.md) |
 | compare a matrix model with supergravity | [Sphere free energy](subject/physics/abjm/free_energy.md), [complex saddle](subject/physics/abjm/saddle.md), [Page periods](subject/physics/abjm/periods.md), [D2 mass](subject/physics/abjm/geometry.md) |
 | check work after the paper | [Twisted D8 stacks](subject/physics/d8/roots/), [BV products and anomalies](subject/foundations/bv/marked/), the [current problems](subject/PROBLEMS.md) and the [subject score](subject/SCORE.md) |
