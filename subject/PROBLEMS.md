@@ -130,8 +130,10 @@ Survival of the negative modules at arbitrary matrix size against the $(k+1)$-gi
 **C3 (Genus-one Ward coefficient)** [open] (Paper III)
 $[Q_1\mathcal O_n]$, $n\ge1$, $2J_L(\mathcal O_n)=5+4n$, in the rank-two classical cohomology.
 
-**C4 (Eleven dimensions)** [open] (Paper III)
+**C4 (Eleven dimensions)** [partial] (Paper III)
 Nonlinear further-twisted local primitive of the two-loop density; does the mixed bracket cancel the class $-\tfrac{63g}{256\pi^{10}}$?
+
+2026-12-19 — For the consistent two-loop sum at fixed $g\ne0$ the [nonlinear local primitive](../explore/sugra-11d-qme/further-twist/) exists on $F_{12}\ne0$, including the density field. The [formal construction](../explore/sugra-11d-qme/further-twist/recursion.md) starts in order ten with a forced $63g/(256t\pi^{10})$ on the converted cycle for background $t\,dz_1\wedge dz_2$. [Exact check](../explore/sugra-11d-qme/further-twist/pairing.log). A finite polynomial primitive at the origin is excluded. Open are regularity at $g=0$ and the full mixed bracket comparison before the further twist.
 
 **C5 (Defect families)** [open] (Paper III)
 Higher couplings of the quantum line from ordered Ward integrals; other defect families admitting the construction.

@@ -2,6 +2,8 @@
 
 Date: 2026-11-26.
 
+The subsequent [nonlinear calculation](../further-twist/) gives a local primitive at nonzero coupling in the background chart and a [translation-resolved recursion](../further-twist/recursion.md). The calculation below retains its original linear scope.
+
 This calculation concerns the strict field-strength model of twisted
 eleven-dimensional supergravity. It determines the complete linear
 further-twist complex at every holomorphic momentum, its polynomial
