@@ -150,6 +150,23 @@ The displayed coupling agrees locally with the [quadratic term of the type IIA p
 
 Proved 2026-12-19 ([semisimple factors](foundations/bv/heat/semisimple.md), [exceptional checks](foundations/bv/heat/semisimple.log)). OP-051 is settled for semisimple gauge algebras. Even allowing translation-invariant local counterterms of every multidegree without rotation symmetry, solvability through $\hbar^2$ requires and suffices that each simple factor be $\mathfrak{sl}_2$ or $\mathfrak{sl}_3$.
 
+**C8 (Conifold F-terms and the ABJM scalar count)** [chk]
+
+$$
+g_r(t,x,y;rB)=\operatorname{Sym}^r g_1(t,x,y;B).
+$$
+
+[Proof for all charges and ranks](physics/abjm/baryons.md) in the matrix quotient, [unequal ranks](physics/abjm/rectangular.md), [direct ideal tests](physics/abjm/baryons.log), [ABJ(M) flux sum](physics/abjm/flux.md), [replay](physics/abjm/flux.log). This proves the algebraic input to CMZ (4.50) and their Appendix A. The monopole prescription is imported.
+
+**C9 (Charged local operators at nonzero Romans mass)** [partial]
+
+At levels $h(\ell+1,-\ell)$ and equal ranks $N\ge\ell+1$, the first term in the index at charges $(\ell m,(\ell+1)m)$ has coefficient one at
+$$
+ |m|\left(1+\frac{|h|\ell(\ell+1)}{2}\right),\qquad m\ne0 .
+$$
+
+[Index proof and smooth D2 curvature obstruction](physics/abjm/massive.md), [direct localization](physics/abjm/massive_index.log) and [all multiplicities in the scalar prescription](physics/abjm/flux.md). Open here are the disorder-operator product and a derivation of the complete physical magnetic lattice from the twist.
+
 ## D. Computation
 
 **D1 (Universal evaluator)** [partial]
