@@ -25,7 +25,7 @@ def denom(t):
 
 @lru_cache(None)
 def sl3(t):
-    c = {(0, 0, 0): 1}
+    c = Counter({(0, 0, 0): 1})
     r = {(0, 0, 0): 2}
     r.update({k: 1 for k in permutations((-1, 0, 1))})
     for j in t:
@@ -69,11 +69,23 @@ def jets(t, k, balanced):
     return ans
 
 
-def dimension(n, k, balanced=True, positive=True):
+@lru_cache(None)
+def sl2(t):
+    c = Counter({0: 1})
+    for a in t:
+        new = Counter()
+        for i, j in c.items():
+            for k in (-a, 0, a):
+                new[i + k] += j
+        c = new
+    return c[0] - c[1]
+
+
+def dimension(n, k, balanced=True, positive=True, colour=sl3):
     d = Fraction(0)
     for t in types(n):
         scalar = (jets if positive else jet0)(t, k, balanced)
         if scalar:
-            d += Fraction((-1) ** (n - len(t)) * scalar * sl3(t), denom(t))
+            d += Fraction((-1) ** (n - len(t)) * scalar * colour(t), denom(t))
     assert d.denominator == 1 and d >= 0
     return int(d)

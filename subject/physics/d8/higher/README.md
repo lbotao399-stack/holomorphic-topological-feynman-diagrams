@@ -1,4 +1,13 @@
-# The third-order equation on D8 stacks
+# Higher orders on D8 stacks
+
+The [fourth-order equation](fourth.md) is solvable for both
+$\mathfrak{sl}_3$ roots at every value of the third-order freedom.
+The semisimple classification below persists through $\hbar^4$.
+The [replay](fourth.log) detects two new rank-dependent
+counterterms, and a third class if the ghost can be undifferentiated.
+The unitary result below is through $\hbar^3$.
+
+## The third-order equation
 
 In the [nine-dimensional heat scheme](../../ninedim/NINEDIM.md)
 the local quantum master equation on $\mathbb C^4\times\mathbb R$

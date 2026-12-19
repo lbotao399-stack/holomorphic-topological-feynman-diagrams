@@ -75,7 +75,7 @@ def line(t):
     return " ".join(map(str, t))
 
 
-def matrix(binary, k, words, pts, derive=True, charge=-1, exact=False):
+def matrix(binary, k, words, pts, derive=True, charge=-1, exact=False, *, sl2=False):
     n = len(pts[0])
     terms = []
     for index, w in enumerate(words):
@@ -96,9 +96,9 @@ def matrix(binary, k, words, pts, derive=True, charge=-1, exact=False):
         )
         + "\n"
     )
-    out = subprocess.check_output(
-        [binary] + (["--exact"] if exact else []), input=data, text=True
-    )
+    assert not (exact and sl2)
+    flags = ["--exact"] if exact else ["--sl2"] if sl2 else []
+    out = subprocess.check_output([binary, *flags], input=data, text=True)
     return [list(map(int, t.split())) for t in out.splitlines()]
 
 

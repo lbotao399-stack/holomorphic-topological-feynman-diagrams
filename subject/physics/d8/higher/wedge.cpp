@@ -12,7 +12,8 @@
 
 using namespace std;
 using ll = long long;
-constexpr int P = 1009, M = 12;
+constexpr int M = 13;
+int P = 1009, colours = 3;
 bool exact;
 struct Point {
     int a[M], b[M], p[M][4];
@@ -21,7 +22,7 @@ struct Point {
         int sum[4] = {};
         for (int i=0; i<n; ++i) {
             cin>>a[i]>>b[i];
-            assert(cin && a[i]>=0 && a[i]<3 && b[i]>=0 && b[i]<3);
+            assert(cin && a[i]>=0 && a[i]<colours && b[i]>=0 && b[i]<colours);
             for(int j=0;j<4;++j) {
                 cin>>p[i][j];
                 assert(cin && abs(p[i][j])<=(exact?10:100));
@@ -56,9 +57,9 @@ struct Point {
 };
 
 struct Term {
-    int row, scale, vol[3][4];
-    int eval(const int* order,const int* det,int k) const {
-        int d=1;
+    int row, scale, vol[4][4];
+    ll eval(const int* order,const int* det,int k) const {
+        ll d=1;
         for (int j=0;j<k;++j) {
             auto v = vol[j];
             int x=det[order[v[0]] | order[v[1]]<<4 | order[v[2]]<<8 | order[v[3]]<<12];
@@ -94,14 +95,14 @@ struct Test {
             if(__builtin_parity(left&((1<<slot)-1))) t=-t;
             ord[pos]=slot;
             bool diag=pt.a[slot]==pt.b[slot];
-            int lo=diag?0:pt.a[slot], hi=diag?2:pt.a[slot];
+            int lo=diag?0:pt.a[slot], hi=diag?colours-1:pt.a[slot];
             for(int i=lo;i<=hi;++i) {
                 if(next!=-1 && next!=i) continue;
                 int j=diag?i:pt.b[slot];
                 int h=(first==-1?i:first);
                 bool cut=pos==end[pos];
                 if(cut && j!=h) continue;
-                int val=diag?(i==pt.a[slot]?2:-1):1;
+                int val=diag?(i==pt.a[slot]?colours-1:-1):1;
                 fill_mask(pos+1,cut?-1:j,cut?-1:h,left^(1<<slot),t*val);
             }
         }
@@ -124,10 +125,15 @@ struct Test {
 
 int main(int argc, char** argv) {
     exact = argc==2 && string(argv[1])=="--exact";
-    assert(argc==1 || exact);
+    if(argc==2 && string(argv[1])=="--sl2") colours=2;
+    assert(argc==1 || exact || colours==2);
     int n,k,charge,r,ns,nt;
     cin>>n>>k>>charge>>r>>ns>>nt;
-    assert(cin && n>=4 && n<=12 && (2==k || 3==k));
+    assert(cin && n>=4 && n<=M && k>=2 && k<=4);
+    if(k==4) {
+        assert(!exact);
+        P=19;
+    }
     assert(abs(charge)<=1 && r>=1 && ns>=1 && nt>=1);
     map<vector<int>,vector<Term>> cases;
     for(int a=0;a<nt;++a) {
