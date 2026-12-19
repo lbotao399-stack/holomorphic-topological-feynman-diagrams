@@ -79,6 +79,8 @@ Done 2026-12-14 ($T=1$; text Proposition 9.21, Theorem 9.22, Theorem 9.23): $\ma
 
 Proved 2026-12-19 for ordinary cubic Chern–Simons theory at $T=1$, every positive even $H$, zero topological momentum ([ordered roots](physics/d8/roots/cartan.md), [replay](physics/d8/roots/replay.log)). The Cartan restriction of the normalized two-loop sum is the weighted root-string determinant divided by twelve. It detects a nonzero bare anomaly on every simple factor of rank at least two. This settles OP-052 of the unified paper.
 
+Proved 2026-12-19 ([heat normalization](foundations/bv/heat/README.md), [face replay](foundations/bv/heat/heat.log)). At $T=1$, even $n$, the ordered physical heat integral is $(-1)^{(n/2)\binom H2}(2^{H+1}\pi^{H+1/2})^{-n}\mathcal K_\Gamma$. This fixes the sign in OP-043. For $\mathfrak{gl}_{N\ge3}$ the [two-trace family](foundations/bv/heat/unitary.md) solves the local order-two equation precisely at $H=2,4$ among positive even $H$. At $H=6$ the residual coefficient of the product of three squared minors is $360$.
+
 **B2 (Invariant content of $Q_n$)** [open]
 Individual $Q_n$ depend on the scheme. Identify the scheme-invariant data, e.g. the differentials $d_r$ of the spectral sequence of $(\mathbf Q,\hbar)$, and prove their independence of the regulator.
 
@@ -137,6 +139,8 @@ $$
 The [complete classification](physics/d8/roots/quintics.md) allows every product of traces. For $N\ge4$ the real solutions differ only by the overall sign and central reflection. There is also a complex branch at five and a conic at three.
 
 The displayed coupling agrees locally with the [quadratic term of the type IIA phase](physics/d8/roots/phase.md). In the indicated [product gauge theory](physics/d8/roots/stacks.md), contact signs must order the blocks. The background flux inference depends on the lift. The supersymmetric completion and the coupled bulk calculation remain open.
+
+Proved 2026-12-19 ([semisimple factors](foundations/bv/heat/semisimple.md), [exceptional checks](foundations/bv/heat/semisimple.log)). OP-051 is settled for semisimple gauge algebras. Even allowing translation-invariant local counterterms of every multidegree without rotation symmetry, solvability through $\hbar^2$ requires and suffices that each simple factor be $\mathfrak{sl}_2$ or $\mathfrak{sl}_3$.
 
 ## D. Computation
 

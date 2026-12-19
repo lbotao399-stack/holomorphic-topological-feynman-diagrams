@@ -22,9 +22,9 @@ eigenvalues, a dense set. The symmetric polynomials on the traceless
 diagonal are freely generated in degrees $2,\ldots,N$ by the traces,
 by the elementary symmetric generators and Newton identities.
 Omit terms containing a trace of $Y$ above degree $N$ in this basis.
-For example $\operatorname{tr}Y^5=\frac56\operatorname{tr}Y^2
+For example $\operatorname{tr}Y^5=\frac{5}{6}\operatorname{tr}Y^2
 \operatorname{tr}Y^3$ for $N\le4$, and $\operatorname{tr}Y^4=
-\frac12(\operatorname{tr}Y^2)^2$ for $N\le3$.
+\frac{1}{2}(\operatorname{tr}Y^2)^2$ for $N\le3$.
 
 ## Solution set
 

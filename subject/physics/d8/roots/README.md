@@ -27,6 +27,8 @@ internal propagator and the conclusion.
 - [Uniqueness and several stacks](stacks.md)
 - [All invariant quintics at every rank](quintics.md)
 - [Independent calculation from the type IIA phase](phase.md)
+- [All-loop heat sign](../../../foundations/bv/heat/README.md) and [dimension restriction](../../../foundations/bv/heat/unitary.md)
+- [Semisimple obstruction for arbitrary translation-invariant local counterterms](../../../foundations/bv/heat/semisimple.md)
 - [Local primitive](primitive.json) and [replay](replay.log)
 
 ## The equation with the original signs

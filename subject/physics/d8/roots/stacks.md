@@ -96,7 +96,7 @@ Cyclically averaging the ordered sum gives
 
 $$
 \frac{\mathscr Q^{\rm g}_{\mathscr P}|_C}{14400}+o'|_C
-=\frac16
+=\frac{1}{6}
 \sum_{\substack{1\le i,j,k\le N\\ \mathrm{ordered\ eigenvalue\ labels}}}
 \ \sum_{\substack{r+s+t=4\\ \mathrm{multinomial\ terms}}}
 \frac{4!}{r!s!t!}\xi^r\eta^s\zeta^t

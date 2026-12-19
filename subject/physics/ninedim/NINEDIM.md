@@ -228,3 +228,7 @@ $G python3 nd_kernels.py; $G python3 nd_face.py; $G python3 nd_assemble.py; $G p
 cd replay_cs && export LOG_SUFFIX=_nd && for s in k41_kernels wick_colour test_complex_5d test_bracket_5d cartan_sl3_check h8_dims h8_basis o2_class_N; do $G python3 $s.py; done; $G python3 o2_9d_slN.py 9
 LOG_SUFFIX=_nd_p1 SMALLN_P=1048573 $G python3 small_N.py 2 3; LOG_SUFFIX=_nd_p2 SMALLN_P=1048571 $G python3 small_N.py 2 3
 ```
+
+## Follow-up, 2026-12-19
+
+[The heat normalization](../../foundations/bv/heat/README.md) fixes the sign in §5 at every loop order. At four loops the multiplier is $+1/(2^{20}\pi^{18})$ on both of the tested subdivisions and on all other tight graphs. [Replay](../../foundations/bv/heat/heat.log). The [semisimple theorem](../../foundations/bv/heat/semisimple.md) now allows all translation-invariant local first corrections at order two. [Keeping the centre](../d8/roots/README.md) gives a different classification.
