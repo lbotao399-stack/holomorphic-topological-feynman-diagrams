@@ -34,7 +34,7 @@ $k\ge5$: sector $q<0$ empty ⇒ $\mathbf Q\mathcal O=0$ to all orders. Non-exact
 
 BMV 2306.04693 fn. 5 (one-loop survival): agrees at $\hbar^1$. Chang–Lin 2510.24008 (survival from absent partners): $E_1$ targets are nonzero (632, 4); conclusion agrees. Choi–Lee 2511.09519 (Konishi $Q_K$, $Q_0$-exact): different deformation. Budzik–Kulp 2512.07771: survival scheme-independent ($\nu_2,\nu_3$ fixed by $\mathbf Q^2=0$).
 
-[open] $[Q_1\mathcal O_n]$, $n\ge1$; brane-side operation on $\Xi_k$.
+[chk] $[Q_1\mathcal O_n]\ne0$ for every $n\ge1$ in the [boundary calculation](../../../../subject/physics/bps/tower/). [open] Brane-side operation on $\Xi_k$.
 
 ## Replay (python-flint on `PYTHONPATH`; caches rebuilt in scratch)
 

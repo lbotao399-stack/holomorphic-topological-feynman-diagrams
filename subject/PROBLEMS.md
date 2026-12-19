@@ -127,8 +127,9 @@ $$\sum_{a+b=n}Q_{{\rm bulk},a}\mathcal I_b=\sum_{a+b=n}\mathcal I_bQ_a\ (n\ge0),
 **C2 (Giant gravitons)** [open] (Paper III)
 Survival of the negative modules at arbitrary matrix size against the $(k+1)$-giant-graviton index; level-36 lift at $k=3$ and $k=1$; the term $J_AF^A$ from a bulk brane action.
 
-**C3 (Genus-one Ward coefficient)** [open] (Paper III)
-$[Q_1\mathcal O_n]$, $n\ge1$, $2J_L(\mathcal O_n)=5+4n$, in the rank-two classical cohomology.
+**C3 (Genus-one Ward coefficient)** [proved for the boundary differential] (Paper III)
+
+2026-12-19 — $[Q_1\mathcal O_n]\ne0$ for every $n\ge1$, $2J_L(\mathcal O_n)=5+4n$. [Proof and replay](physics/bps/tower/). At length $Y=7+2n$ and $0\le3Y-\deg_\theta\le9$, the rank on derivative-free classical cohomology in all flavours is $0/8$ at zero, $8/20$ at one and $20/20$ thereafter. [Exact coefficient](physics/bps/tower/ward.md), [flavour multiplicities](physics/bps/tower/band.md). The independent bulk calculation in C1 is open.
 
 **C4 (Eleven dimensions)** [partial] (Paper III)
 Nonlinear further-twisted local primitive of the two-loop density; does the mixed bracket cancel the class $-\tfrac{63g}{256\pi^{10}}$?

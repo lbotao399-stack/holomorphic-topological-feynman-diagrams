@@ -10,7 +10,7 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 
 | paper | statements | reproduced (qualified) | not reproduced | inapplicable | REPO disagrees |
 |---|---|---|---|---|---|
-| arXiv:2611.24160 (sources/LLC_main.tex) | 215 | 124 (52) | 74 | 15 | 2 |
+| arXiv:2611.24160 (sources/LLC_main.tex) | 215 | 125 (52) | 73 | 15 | 2 |
 | arXiv:2207.14321 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (Operatope) | 73 | 59 (11) | 0 | 8 | 6 |
 | arXiv:2401.08113v4 Wang | 31 | 20 (8) | 3 | 5 | 3 |
 | arXiv:2403.13049 Gaiotto–Kulp–Wu | 60 | 47 (15) | 0 | 9 | 4 |
@@ -21,7 +21,11 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 | arXiv:2201.02595 Costello–Paquette | 50 | 19 (12) | 4 | 25 | 2 |
 | arXiv:2204.05301 Costello–Paquette | 36 | 22 (16) | 0 | 11 | 3 |
 | arXiv:2306.01039 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (semi-chiral) | 45 | 8 (2) | 6 | 29 | 2 |
-| total | 669 | 402 (146) | 90 | 142 | 35 |
+| total | 669 | 403 (146) | 89 | 142 | 35 |
+
+## Subsequent reproductions
+
+2026-12-19 — LLC A24 is now reproduced independently. [Rank-two proof](../physics/bps/tower/), including the first excitation. Run `python3 ward.py`, `python3 descendants.py` and `python3 band.py` there. Counts above include this update. The earlier pass descriptions retain their original scopes.
 
 ## New reproductions (this directory)
 
@@ -172,7 +176,7 @@ Companion repo = local read-only clone ~/claude_work/qlr_repo of quantum-lifts-r
 | A21 | tab-census-overview (Table, l.450) | thresholds and lift counts per theory | not reproduced (agrees with companion repo data, not recomputed: README.md:19-21,24,26-27) · `subject/literature/repro3_llc_census_data.log:85` · [lit3_llc_data] PASS · README theory table; per-theory entries as in A15-A48 |
 | A22 | tab-su-frontier (Table, l.503) | no trace relation for $2(E+J_L)\le2N+1$; scans complete through 33, 30, 28, 28, 30, 31/33/34, 36 | not reproduced (agrees with companion repo data, not recomputed: supplement/supplement.tex:497-506; README.md:22) · `subject/literature/repro3_llc_census_data.log:34,38` · [lit3_llc_data] PASS · complete-through levels 33,30,28,28,30,30,31,33,34,36 |
 | A23 | local-ch9-su-classes (Table, l.530), row $\mathcal O_0$ | $SU(2)$ $(4,4,4;0,0)_7$, level 24: completion closed through $\hbar^4$; survives $[\mathbb Q]$ | reproduced (second implementation, exact over $\mathbb Q$; $\mathcal O_r$ coefficients not compared) · `subject/physics/bps/bps_full.log`, `bps_d2.log` · source: [quantum-lifts-results](https://github.com/lbotao399-stack/quantum-lifts-results) supplement §S8 |
-| A24 | local-ch9-su-classes, row $\mathcal O_1$ (l.~540) | $(6,6,6;0,0)_9$, level 36: $d_1\ne0$ $[p,p']$ | not reproduced (agrees with companion repo data, not recomputed: supplement/supplement.tex:564,607) · `subject/literature/repro3_llc_census_data.log:40` · [lit3_llc_data] PASS · (6,6,6;0,0)_9 d_1 != 0 [p,p'] |
+| A24 | local-ch9-su-classes, row $\mathcal O_1$ (l.~540) | $(6,6,6;0,0)_9$, level 36: $d_1\ne0$ $[p,p']$ | reproduced · [seven-coefficient test](../physics/bps/tower/ward.md) after [odd translations](../physics/bps/tower/README.md), exact in characteristic zero, [replay](../physics/bps/tower/descendants.log) |
 | A25 | local-ch9-su-classes, rows P39, X40, $X_7^a$ + partner $(0,0,0;5,5)_7$, $F_1$, $(5,4,4;1,1)_{10}$, $(7,4,4;1,0)_{11}$, $(6,4,4;1,1)_{11}$, $(7,5,4;1,0)_{11}$, $B_1$ | $H_Q$, $H_{QC}$, $f$, $d_r$ data, $R_k\in\mathrm{im}\,Q_0$ | not reproduced (agrees with companion repo data, not recomputed: supplement/supplement.tex:565,568,570-574,608-611; README.md:20) · `subject/literature/repro3_llc_census_data.log:41` · [lit3_llc_data] PASS · all listed rows located |
 | A26 | local-ch9-su-classes, $SU(4)$ row | $(4,2,2;2,2)_9$: $f=1$ $[\mathbb Q]$, $C$-odd; $d_1$ from all 453 classes of $(5,3,3;1,1)_9$ has rank 0 | not reproduced (agrees with companion repo data, not recomputed: supplement/supplement.tex:575,595,613) · `subject/literature/repro3_llc_census_data.log:42` · [lit3_llc_data] PASS · f = 1 [Q], C-odd; incoming d_1 rank 0 from 453 sources |
 | A27 | local-ch9-sosp-classes (Table, l.571) | $SO(5)$ $(3,2,2;1,1)_7$ $f=1$; $SO(7)$ rk $d_1=1$; $Sp(3)$ $(5,0,0;3,3)_9$ $H_Q=1,H_{QC}=0$; $SO(9)$ $H_Q=6$; $SO(11)$ $H_Q=23$ | not reproduced (agrees with companion repo data, not recomputed: supplement/supplement.tex:658,661-663,699; data/N4_SO_Sp_levels.csv:70) · `subject/literature/repro3_llc_census_data.log:43` · [lit3_llc_data] PASS · SO(5) f=1, SO(7) rank d_1 1, Sp(3) h=1 rho=0, SO(9) h=6, SO(11) h=23 |
