@@ -16,6 +16,7 @@ An archive of exact Feynman-diagram calculations in holomorphic–topological fi
 | compare twisted ABJM with its massive deformations | [Rank-one cohomology](subject/physics/abjm/), [quantum dimensions](subject/physics/abjm/levels.md), [magnetic index](subject/physics/abjm/index.md) |
 | follow the ABJM and massive IIA calculations | [Scalar cohomology and fluxes](subject/physics/abjm/flux.md), [finite-rank baryons](subject/physics/abjm/baryons.md), [index and D2–D0 charges](subject/physics/abjm/massive.md) |
 | compare a matrix model with supergravity | [Sphere free energy](subject/physics/abjm/free_energy.md), [complex saddle](subject/physics/abjm/saddle.md), [Page periods](subject/physics/abjm/periods.md), [D2 mass](subject/physics/abjm/geometry.md) |
+| test D8 quantization through third order | [Unitary stacks](subject/physics/d8/higher/stable.md), [rank-three equation](subject/physics/d8/higher/three.md), [replay](subject/physics/d8/higher/certify.log) |
 | check work after the paper | [Twisted D8 stacks](subject/physics/d8/roots/), [BV products and anomalies](subject/foundations/bv/marked/), the [current problems](subject/PROBLEMS.md) and the [subject score](subject/SCORE.md) |
 | see what is open in the paper | [`catalogue/open_problems.tsv`](catalogue/open_problems.tsv): 70 records |
 | find the folder behind a result | [`catalogue/folders.tsv`](catalogue/folders.tsv): 208 folders with title, collection and paper section |

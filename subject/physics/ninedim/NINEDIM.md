@@ -232,3 +232,5 @@ LOG_SUFFIX=_nd_p1 SMALLN_P=1048573 $G python3 small_N.py 2 3; LOG_SUFFIX=_nd_p2 
 ## Follow-up, 2026-12-19
 
 [The heat normalization](../../foundations/bv/heat/README.md) fixes the sign in §5 at every loop order. At four loops the multiplier is $+1/(2^{20}\pi^{18})$ on both of the tested subdivisions and on all other tight graphs. [Replay](../../foundations/bv/heat/heat.log). The [semisimple theorem](../../foundations/bv/heat/semisimple.md) now allows all translation-invariant local first corrections at order two. [Keeping the centre](../d8/roots/README.md) gives a different classification.
+
+[Order three](../d8/higher/README.md) is solvable. The [finite-colour calculation](../d8/higher/three.md) gives $\dim B^7=1$, $H^7=0$, $H^9=\mathbb C$, $H^{10}=0$ in the full invariant quotient at the weights of §5. The four-term representative exhausts the freedom in $i_3$ modulo exact terms.

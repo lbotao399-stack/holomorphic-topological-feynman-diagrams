@@ -156,6 +156,8 @@ The displayed coupling agrees locally with the [quadratic term of the type IIA p
 
 Proved 2026-12-19 ([semisimple factors](foundations/bv/heat/semisimple.md), [exceptional checks](foundations/bv/heat/semisimple.log)). OP-051 is settled for semisimple gauge algebras. Even allowing translation-invariant local counterterms of every multidegree without rotation symmetry, solvability through $\hbar^2$ requires and suffices that each simple factor be $\mathfrak{sl}_2$ or $\mathfrak{sl}_3$.
 
+2026-12-19 — OP-040 is solved. The [third-order equation](physics/d8/higher/) is solvable for the two $\mathfrak{sl}_3$ roots and the Ramond–Ramond $\mathfrak{gl}_N$ branch at every rank. The [odd-order argument](physics/d8/higher/stable.md) applies whenever the lower formal trace equations have been solved in the specified sector. At $\mathfrak{sl}_3$, [OP-042](physics/d8/higher/three.md) gives $\dim B^7=1$, $\dim H^7=0$, $\dim H^9=1$ and $\dim H^{10}=0$ at the stated weights. [Integral and modular certificates](physics/d8/higher/certify.log). Order four remains open.
+
 **C8 (Conifold F-terms and the ABJM scalar count)** [chk]
 
 $$

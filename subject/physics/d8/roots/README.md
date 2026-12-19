@@ -166,5 +166,5 @@ python subject/physics/d8/roots/replay.py
 The replay reads the archived primitive and checks its reconstruction.
 Only `primitive.py --write` regenerates the certificate. The [source
 comparison](phase.md) specifies which physical inputs are conditional.
-This calculation leaves the higher orders of the quantum master equation
-and the coupled type IIA path integral open.
+The [third-order extension](../higher/README.md) uses this primitive.
+The coupled type IIA path integral remains open.
