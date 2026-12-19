@@ -34,6 +34,10 @@ be included separately.
 The applications classify the [two-trace solution in every even $H$](unitary.md)
 and the [nine-dimensional semisimple theory without rotation symmetry](semisimple.md).
 
+With [arbitrary trace products](multitrace.md), the obstruction for
+$H\ge6$ persists at $N\ge3H/2$. At $H=6$ the full unitary
+transgression test has solutions exactly for $N\le4$.
+
 ## Differential forms and the volume
 
 For edge $e$ let $t_e>0$ be its time, and $\tau_e,z_e^i,\bar z_e^i$
