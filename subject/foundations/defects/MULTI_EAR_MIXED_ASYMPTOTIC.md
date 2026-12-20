@@ -1,15 +1,15 @@
 # Exact first mixed-to-reference correction in the named multi-ear family
 
-> **Normalization audit:** Absolute prefactors of articulated assemblies are provisional pending a comparison between the original real Schwinger measure and the closed surrogate. Relative ratios and standalone blocks are separate. See the [index notice](../../../HT_EXACT_REDUCTIONS.md).
+> **Normalization correction:** The absolute values here use the original real Schwinger convention. See the [measure conversion](ARTICULATION_ORIGINAL_MEASURE_NORMALIZATION.md); relative ratios and whole-graph finite-width error bounds are unchanged.
 
 
 For the fixed reference local sources and the named physical D/N family from MULTI_EAR_NAMED_PHYSICAL_FAMILY.md, let r_k=M_k/E_k be the oriented mixed-to-reference ratio of its central marked K4, positive in the common gauge. Its sharp asymptotic is
 
     r_k = 1/2 − 6/(5k) + o(1/k).
 
-The named normalized **localized physical magnitude** is exactly R_k(1+2r_k)/(9·6^k). Its relative factor against the signed reference part is therefore 2−12/(5k)+o(1/k), and in particular
+The named normalized **localized physical magnitude** is exactly R_k(1+2r_k)/(9·3^k). Its relative factor against the signed reference part is therefore 2−12/(5k)+o(1/k), and in particular
 
-    |K_named,k| ~ 5/[6^k k² (k+3)!].
+    |K_named,k| ~ 5/[3^k k² (k+3)!].
 
 No uniform statement in finite tent width, and no first correction of the separate reference ratio R_k beyond its known leading asymptotic, is claimed. The leading mixed deficit is a heavy-tail effect at a core boundary, not a Taylor coefficient of an ordinary first core moment.
 
