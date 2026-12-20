@@ -9,6 +9,7 @@ The calculations here run from local operators to the gravitational action.
 * [The magnetic gap at positive levels](magnetic.md), [the first charged character](positive.md) and [the half-integral D2 slope](half.md).
 * [Wrapped D2 mass](geometry.md), [Page periods](periods.md), [wrapped charges and rank duality](page.md), [static brane projections](static.md), [sphere free energy](free_energy.md) and [continuum matrix saddle](saddle.md).
 * [Spin-two spectrum](graviton.md), [index and three-mode interactions](overlap.md) and [coupling to the full even radial tower](radial.md).
+* [Supersymmetric strings and fluctuation masses](strings.md), [a pole-to-equator string](string_flow.md) and [pulsating strings and scattering](pulsating.md).
 
 ## The first rank-dependent states
 
