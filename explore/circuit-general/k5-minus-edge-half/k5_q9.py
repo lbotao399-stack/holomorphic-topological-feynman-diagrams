@@ -43,7 +43,7 @@ def choose_orbits():
     return reps
 
 
-def main(export=False,eq_export=False):
+def main(export=False,eq_export=False,return_rows=False):
     previous.q=F(7,2)
     previous.stars.cache_clear()
     with redirect_stdout(StringIO()):
@@ -114,6 +114,9 @@ def main(export=False,eq_export=False):
     al,ah=atan_bound(F(1,5)); bl,bh=atan_bound(F(1,239))
     low,high=(16*al-4*bh)**2,(16*ah-4*bl)**2
     assert all(a+low*b>0 and a+high*b>0 for a,b in output.values())
+
+    if return_rows:
+        return labels,[output[i] for i in range(len(labels))],reps
 
     if eq_export:
         print("rule\tinput\tmark_or_center_and_partner\tlhs_orbit_times_multiplicity\trhs_pi5\trhs_pi7")
