@@ -173,6 +173,8 @@ Proved 2026-12-19 ([semisimple factors](foundations/bv/heat/semisimple.md), [exc
 
 2026-12-19 — [Three D8 disks on the closed cubic](physics/d8/exchange/) (OP-046). The ordinary graph has zero local limit. The marked graph is order $\hbar^2$ with [heat factor $1/12$ per edge](physics/d8/exchange/normal.md). In symmetric heat it supplies the triple-trace class and the rank jump supplies the double trace. [Seven primitives](physics/d8/exchange/wall.json) give the correction for the two normal boundary choices. In this model with the central exchange active at $N\ge2$ the [level is forced to the arithmetic mean](physics/d8/exchange/quintic.md). The mixed scalar test requires a source if the open centre is deleted. These tests for OP-044 and OP-045 assume the specified top-polyvector jump and disk couplings. The full coupled equation and the supersymmetric lift remain open.
 
+2026-12-20 — C7, OP-044 in the primary model. The [one- and two-primary equations](physics/d8/exchange/mixed.md) determine the entire wall quintic, including $\nu_*=(n_{\rm L}+n_{\rm R})/2$ at any rank and at symmetric heat. [Explicit corrections](physics/d8/exchange/mixed.log) include all 256 ordered pairs. The [constant Poisson test](physics/d8/exchange/poisson.md) rules out extending any purely open quintic solution at $N\ge3$ to this deformation, including the exceptional finite-rank branches. The top-polyvector identification and other closed sectors remain separate.
+
 **C8 (Conifold F-terms and the ABJM scalar count)** [chk]
 
 $$

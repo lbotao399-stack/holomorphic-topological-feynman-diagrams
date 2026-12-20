@@ -80,6 +80,9 @@ wall contribution to this test. In particular a point value of a
 discontinuous field has not been assigned by distributional
 multiplication.
 
+Adding the [one-primary scalar equation](mixed.md#necessity-of-the-mean-and-uniqueness)
+determines the mean also for $\sigma_1=0$ and $N=1$.
+
 ## Separated stacks
 
 Consider the normal Green function on tangentially harmonic data,

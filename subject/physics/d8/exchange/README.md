@@ -37,6 +37,13 @@ The four tensors together cancel the open two-loop class.
 Changing the two normal boundary values transfers a calculable
 part of this cancellation into the open quintic.
 
+The [mixed calculation](mixed.md) includes one and two external
+primary closed fields and constructs the corrections before
+restricting to commuting matrices. A scalar and a constant
+bivector fix the full quintic, even at symmetric heat and rank
+one, in this model. The [Poisson test](poisson.md) also gives an
+obstruction to a purely open deformation on $U(N)$ for $N\ge3$.
+
 ## Order and slot count
 
 Use the string grading of [Costello–Li](https://arxiv.org/abs/1905.09269)
