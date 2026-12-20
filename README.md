@@ -11,6 +11,7 @@ An archive of exact Feynman-diagram calculations in holomorphic–topological fi
 | look up a result | [`catalogue/results.tsv`](catalogue/results.tsv): 311 records with statement, scope, status and page |
 | browse by spacetime dimension | [`catalogue/by-dimension.md`](catalogue/by-dimension.md) |
 | browse by method | [`catalogue/by-method.md`](catalogue/by-method.md) |
+| compute a quantum correction to a vanishing product | [Massless electrodynamics](subject/physics/chiral/), [matter contacts at any order](subject/physics/chiral/products.md), [absolute anomaly](subject/physics/chiral/triangle.md) |
 | test the rank-two black-hole tower | [Two-loop lifts in undeformed $\mathcal N=4$](subject/physics/bps/tower/second.md), [one-loop lifting at every excitation](subject/physics/bps/tower/), [seven-coefficient test](subject/physics/bps/tower/ward.md), [all flavours at high spin](subject/physics/bps/tower/band.md) |
 | test the eleven-dimensional anomaly after further twisting | [Nonlinear primitive](explore/sugra-11d-qme/further-twist/), [recursion and forced ten-input coefficient](explore/sugra-11d-qme/further-twist/recursion.md), [obstruction to gluing](explore/sugra-11d-qme/further-twist/puncture.md) |
 | construct rank-dependent ABJM operators | [All-rank construction](subject/physics/abjm/fortuity.md), [collision test](subject/physics/abjm/collision.md), [level-two monopoles](subject/physics/abjm/completion.md) |
