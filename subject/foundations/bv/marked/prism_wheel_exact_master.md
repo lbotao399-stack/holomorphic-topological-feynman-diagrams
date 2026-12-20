@@ -1,5 +1,7 @@
 # Exact triangular-prism master combination via a four-rim wheel
 
+> The [independent dual-period calculation](prism_q_exact_and_four_loop_bare_closure.md) now fixes the second master and closes the full bare four-loop table. This note retains the independently useful one-combination calculation.
+
 Pinned canonical prism edge order 01,02,03,12,14,25,34,35,45, vertex 5 anchored, normalized by iπ^(19/2). Let p,q be the affine master coefficients from the four-loop reduction. The tested master combination is
   J = 26/45 − 12p − q = 352/315 − 73π²/630.
 Equivalently 12p+q=−34/63+73π²/630. Numerically J=−0.026160509967497109801456894… . This fixes only one linear combination; q remains unresolved by this method alone. In particular all audited normalized bare connected four-loop coefficients now lie in Q + Qζ(2) + Qq. See the [paired Ward-obstruction derivation](prism_conformal_pair_defect.md) for the exact conformal, distributional and cutoff reduction (do not substitute a naive anomaly-free Ward). The following gives the lower-dimensional evaluation, independent sign/finite-band checks, and Abel justification.
