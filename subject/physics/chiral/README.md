@@ -118,6 +118,8 @@ $$
 $$
 The tensor product of the $r$ functionals above kills every boundary and takes value $(-1)^r$ on the last bracket. The exact power of $\hbar$ is therefore $r$. This conclusion uses decoupled gauge factors. The separate [cochain coefficient](products.md#saturation) uses a different order of the external fermions.
 
+[Independent check of signs and the detector](../../verification/v12meson/README.md) · [Explicit primitive for the mixed derivatives in two factors](../../verification/v12meson/tensor.md).
+
 ## Replay
 
 Run here with SymPy and the repository evaluator dependencies:
