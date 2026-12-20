@@ -8,7 +8,7 @@ because V=L−Σ L0. Thus the potential extra poles V=0 and Σ=0 disappear from 
 
 Write C_h for the J density and C̃_h for the density underlying K. Across σ=-h, the usual upper-minus-lower jump divided by −2πi is
 C + 4h C' + (4/3)h² C'' − (2/3)h C̃'
-(h derivatives). For C̃ this follows from K=−∂σ of its first-power Cauchy transform; the first-power transform converges (large h density bound follows from the explicit square-root/variance kernel) and the h derivative is taken on a smooth support interval. In local coordinate w the jump is C+(5/3)w ∂_w C+(w²/3) ∂_w² C−(2/3)w² C̃'.
+(h derivatives). For C̃ this follows from K=−∂σ of its first-power Cauchy transform; the first-power transform is defined by one off-support subtraction, since its density tends to a positive constant; this subtraction does not change the derivative or the jump and the h derivative is taken on a smooth support interval. In local coordinate w the jump is C+(5/3)w ∂_w C+(w²/3) ∂_w² C−(2/3)w² C̃'.
 
 ## Common six-period system and exact nonvanishing
 
@@ -104,3 +104,5 @@ Suppose F satisfies an algebraic-coefficient linear homogeneous ODE of order k. 
 
 ### Explicit no-hidden-sign check for the norm
 In the monic root chart the two-cover equation reads 𝒲²=[U/(C1 Γ_γ)] f(ξ1)f(ξ2), with Γ_γ=∏γ_i. Using γ_i=(w+d_i)∏_{j≠i}(1−u_i/u_j), the signed product is Γ_γ=−Δ_u²(2w)^3/(U² V_Π). Consequently U/(C1 Γ_γ)=−[U²/(2w Δ_u)]²: the only square root needed to identify covers is the rational function ±i U²/(2w Δ_u). The normalization determinant, root Jacobian and cut rows are rational in w and the u_i, while interchanging ξ1,ξ2 is already absorbed by the alternating exterior pairing. Replacing the real second-interval sqrt|f| by the fixed complex Y multiplies one chosen initial cycle by a constant phase, not by a parameter-dependent radical. The cycle is a compact wedge period; the only formerly relative density has been replaced by the exact differentiated form, so no relative-chain sheet factor remains. Thus in a neighbourhood of the common regular basepoint W is the image of a globally defined exterior-square local system on the punctured w-plane under the rational cut row. The g loop lifts closed because its net winding about h=0 is zero; the image W is g-stable, and its Tate component is fixed because every compact curve continuation preserves the cup pairing (a possible hyperelliptic sign is squared away in the exterior square). This verifies the sign and stability requirements for the finite-index norm.
+
+At the fixed base (1,2,3), the [full uncut calculation](MIXED_FOUR_TERMINAL_DISPLACED_UNCUT_ORDER_SEVEN.md) finds exact minimal order seven and makes the subtraction at infinity explicit.
