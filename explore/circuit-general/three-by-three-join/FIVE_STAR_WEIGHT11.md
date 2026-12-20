@@ -57,8 +57,17 @@ The additional ordinary \(\zeta(3)\zeta(5)\) term is \(32/81\) after removing th
 \]
 All six ordered choices of the fixed hub pair agree coefficientwise. The replay checks the separate \(P_{6,4}\) multiplier and the full expanded coefficient dictionary. The depth-three MZV occurs with nonzero **formal** coefficient in the fixed algebraic MZV representation; nothing here proves that its real value is independent of other real constants.
 
-A second exact q4 example with hub edges \(01,02\) uses indices \((3,2,3,3,3,3,3,3,3,3,3,3,1,1,1,1,1)\); its ordinary \(\zeta(3)\zeta(5)\) coefficient after removing the identified \(P_{6,4}\) multiple is \(62/15\), and its \(\Omega_{10}\) coefficient is \(-42/11\). Its full vector is checked in the same replay. No whole-level exhaustion or full-rank claim is made for five leaves.
+A second exact q4 example with hub edges \(01,02\) uses indices \((3,2,3,3,3,3,3,3,3,3,3,3,1,1,1,1,1)\); its ordinary \(\zeta(3)\zeta(5)\) coefficient after removing the identified \(P_{6,4}\) multiple is \(62/15\), and its \(\Omega_{10}\) coefficient is \(-42/11\). Its full vector is checked in the same replay. The example is not a whole-level table.
 
 Run `python3 period_five_stars_weight11_replay.py` for both exact six-anchor witnesses, and `python3 period_five_stars_ordinary11_reference_thin.py <pinned-checkout>` for the 124 reference residue checks.
 
 As an independent normalization and sign check, all five leaves of the full-triangle witness have triangle powers \((1,1,3)\) in eight dimensions. The [positive simplex quadrature](period_five_stars_high_direct.py) integrates the third Feynman parameter using \(\frac12\int_0^1 u^2/[c+(a-c)u]du\), then raises the result to the fifth power before the remaining anchor integration. It gives approximately \(0.00067763058332723\), agreeing with the cold evaluation of the exact combination within \(3\times10^{-14}\). The quadrature does not identify the constants; the residue reduction does.
+
+## Sharpness for two and three extra hub edges
+
+The `--rank-two` and `--rank` replay options verify eleven exact formal coefficient vectors at \(q=4\) for the two-extra-edge and full-hub-triangle graphs, respectively. The determinants, in the generator order displayed above, are
+\[
+\frac{7734959749}{1974776935219200000000000000},\qquad
+\frac{1700563792957}{544850675489141654814720000000000000}.
+\]
+These are nonzero rational determinants. Hence for either graph the real span of the periods equals the span of the eleven displayed generators at \(q=4\). For every higher integer level, inserting \(U/U\) expresses each lower value as a sum of the convergent upper values, so equality persists for every \(q\ge4\). As throughout, no numerical linear independence of the eleven numbers is needed or claimed.
