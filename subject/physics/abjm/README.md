@@ -6,6 +6,7 @@ The calculations here run from local operators to the gravitational action.
 * [Scalar trace relations at level two](relations.md) and [charged states from localization and current multiplets](completion.md).
 * [Jet cohomology](isotropic.md), [changing the levels](levels.md) and [magnetic completion](index.md).
 * [Conifold baryons](baryons.md), [unequal ranks](rectangular.md), [scalar cohomology and fluxes](flux.md), [the massive IIA index](massive.md) and [its unequal-rank coefficients](unequal.md).
+* [The magnetic gap at positive levels](magnetic.md) and [the first charged character](positive.md).
 * [Wrapped D2 mass](geometry.md), [Page periods](periods.md), [wrapped charges and rank duality](page.md), [sphere free energy](free_energy.md) and [continuum matrix saddle](saddle.md).
 
 ## The first rank-dependent states

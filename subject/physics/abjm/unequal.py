@@ -115,7 +115,15 @@ def integrate(u, v, level, k, bound, A=2, B=2):
 
     @lru_cache(30000)
     def transfer(cell, left, right, available):
-        if max(negative_sum(left), negative_sum(right)) > available:
+        reverse = max(negative_sum(left), negative_sum(right))
+        if reverse > available:
+            return {}
+        # Dot the outstanding electric currents with their fluxes. Each
+        # matter transfer can pay at most its gap toward this signed sum.
+        imbalance = sum(m * p for m, p in zip(u, left, strict=True)) - sum(
+            m * p for m, p in zip(v, right, strict=True)
+        )
+        if abs(imbalance) + reverse > available:
             return {}
         if cell == n * t:
             assert not any(left + right)
