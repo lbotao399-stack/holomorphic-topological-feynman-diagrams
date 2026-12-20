@@ -187,6 +187,8 @@ Higher couplings of the quantum line from ordered Ward integrals; other defect f
 
 2026-12-20 — The [four-point matrix](physics/m5/scatter.md) follows from the two crossings and ribbon traces at every coprime pair. [Ten explicit basis changes](physics/m5/scatter.log) match the projected paths. At arbitrary common divisor the [vacuum growth and charged characters](physics/m5/growth.md) distinguish the real and integer ground minima. [Alternating sums and interpolation](physics/m5/growth.log).
 
+2026-12-20 — For coprime ranks the [charge-even four-point image](physics/m5/closure.md) is projectively Zariski dense, with ordinary projective unitary density exactly in the positive case. The odd image is finite. [Spectra and signatures](physics/m5/closure.log).
+
 **C6 (Open–closed and Kodaira–Spencer)** [partial] (Paper II)
 The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange graphs on $\mathbb C^3$; fifth-order matrix elements on $\mathbb C^{3|2}$ and the fourth-order colour-valued square on $\mathbb C^{4|1}$.
 
