@@ -1,5 +1,8 @@
 # A positive ensemble of four fully physical assignments isolates the marked switch
 
+> **Normalization audit:** Absolute prefactors of articulated assemblies are provisional pending a comparison between the original real Schwinger measure and the closed surrogate. Relative ratios and standalone blocks are separate. See the [index notice](../../../HT_EXACT_REDUCTIONS.md).
+
+
 Use the three-K4 detachable path from [the distinct-articulation rule](DISTINCT_ARTICULATION_SIGN_CORRELATION.md), mark the middle block at its two distinct articulation sites 0,1, and keep the leaf reference sources and their physical winning chord labels fixed. In the middle use λ=(-μ,+μ,ℓ,−ℓ). This note proves a sign switch for a positive equal-weight ensemble of four full physical image-summed assignments, and identifies precisely the obstruction to isolating the reflected endpoint contribution by a single label using these permutation identities. It makes no claim that any one assignment in the ensemble has opposite signs.
 
 ## Exact marked symmetry decomposition at this source
