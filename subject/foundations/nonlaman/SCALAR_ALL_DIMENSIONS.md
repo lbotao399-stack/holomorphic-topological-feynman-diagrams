@@ -14,7 +14,7 @@ There is an elementary necessary sparsity test, and graphs failing it have ident
 \qquad
 (D-1)e'\le Dn-2D \quad\text{when both lie in it}.
 \]
-No sufficiency for angular rigidity is used or asserted in higher dimensions. Every graph passing this necessary test satisfies the compact absolute convergence result, whether or not the angular polynomial happens to vanish. In \(D=2\) [the pinned planar rigidity theorem](PINNED_RIGIDITY.md) gives exact sufficiency for generic unintegrated nonvanishing, and [the separate pure-topological \((0,2)\) Stokes proof](PURE_TOPOLOGICAL_ZERO.md) then supplies an additional integrated zero.
+No sufficiency for angular rigidity is used or asserted in higher dimensions. Every graph passing this necessary test satisfies the compact absolute convergence result, whether or not the angular polynomial happens to vanish. In \(D=2\) [the pinned planar rigidity theorem](PINNED_RIGIDITY.md) gives exact sufficiency for generic unintegrated nonvanishing, and [the separate pure-topological \((0,2)\) Stokes proof](PURE_TOPOLOGICAL_ZERO.md) then supplies an additional integrated zero. In higher purely topological dimensions, [conditional two-edge collapse](DEGREE_TWO_COLLAPSE.md) gives the same Gaussian-first zero by a degree count. The [form-dimension-three coupled benchmark](D3_SQUARE_WITH_TAILS.md) shows that nonzero mixed and pure holomorphic amplitudes can instead have different leading degrees.
 
 ## Angular structure and projective formula
 
