@@ -156,8 +156,10 @@ Nonlinear further-twisted local primitive of the two-loop density; does the mixe
 
 2026-12-20 — In [unrestricted potentials](../explore/sugra-11d-qme/further-twist/coherence/translations/) on the same puncture the additional choices at $\lambda^4,\lambda\hbar^2$ vanish precisely when one nonzero holomorphic translation admits a quantum homotopy. Ordinary translation invariance persists. The fourth-order deformation allows [holomorphic sources](../explore/sugra-11d-qme/further-twist/coherence/translations/profiles.md) at all orders. The [planar area map](../explore/sugra-11d-qme/further-twist/coherence/translations/area.md) has rank one and kernel dimension two. It yields the [order-six stabilizer](../explore/sugra-11d-qme/further-twist/coherence/translations/stabilizer.md). The polynomial continuation at the origin beyond third order remains open.
 
-**C5 (Defect families)** [open] (Paper III)
+**C5 (Defect families)** [partial] (Paper III)
 Higher couplings of the quantum line from ordered Ward integrals; other defect families admitting the construction.
+
+2026-12-20 — For M2 lines in five-dimensional holomorphic Chern–Simons theory the [ordered jump](../explore/line-defects/m2-fusion/jump.md) and [arbitrary profiles](../explore/line-defects/m2-fusion/profiles.md) agree on $\epsilon_1=\hbar/(4\pi^2)$. The first two transverse jets and all single determinant vertices are explicit. Under the [supported formal-disc hypotheses](../explore/line-defects/m2-fusion/rigidity.md) the filtered algebra is fixed. [Isotypic lines](../explore/line-defects/m2-fusion/modules.md), [polynomial collisions](../explore/line-defects/m2-fusion/collision/), [determinant multiplicities](../explore/line-defects/m2-fusion/collision/count.md). Direct ordered integrals for general higher transverse jets and analytic extension across coincident lines remain open.
 
 **C6 (Open–closed and Kodaira–Spencer)** [partial] (Paper II)
 The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange graphs on $\mathbb C^3$; fifth-order matrix elements on $\mathbb C^{3|2}$ and the fourth-order colour-valued square on $\mathbb C^{4|1}$.

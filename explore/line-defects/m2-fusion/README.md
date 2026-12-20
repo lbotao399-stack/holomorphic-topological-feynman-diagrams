@@ -62,6 +62,13 @@ weights, including singular ones. Symmetric and exterior powers
 require opposite signs of the [transverse commutator](oscillators.md).
 Rank two admits a central square-zero extension at the double root.
 
+The [collision calculation](collision/) realizes these powers
+by restricting a polynomial extension of defining lines.
+It gives the full signed image for arbitrarily many remaining
+sites, the two opposite pole choices of the matrix-model
+pairing, and the physical invariant subspaces and excitation
+threshold at the determinant specialization.
+
 ## Replay
 
 Run with Python 3 and SymPy in this directory from a checkout
