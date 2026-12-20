@@ -110,3 +110,68 @@ for(let n=1;n<=6;n++){
 console.log(JSON.stringify(rows));
 
 ```
+## Equilateral specialization: exact cyclotomic dilogarithm in the one-loop graph
+
+Let all three distances equal \(L>0\), take \(a=b=0,\ c=n\), and retain the source direction \([X,\nu]=[Y,\nu]=1\). The normalized coefficient is \(\epsilon_n n(n+1) I_n\) after dividing out \([X,Y]/L^{2n+4}\), where the positive simplex integral reduces to
+\[
+I_n=\int_0^1\int_0^1\frac{w^n(1-w)}{1-w+w\,t(1-t)}\,dw\,dt.
+\]
+Indeed use relative ratios \(p=(1-s)t,\ q=(1-s)(1-t)\), then \(w=s/[s+(1-s)t(1-t)]\); the Jacobians cancel the other numerator/denominator powers. For \(n=2\) (one loop) we obtain exactly
+\[
+\boxed{\displaystyle
+[\alpha_1\alpha_2]\mathcal A=
+\frac{[X,Y]}{L^8}\left(
+\frac{20}{9}-\frac{16}{9\sqrt3}\operatorname{Cl}_2(\pi/3)\right)
+=\frac{[X,Y]}{L^8}\left(\frac{20}{9}-\frac43 L(2,\chi_{-3})\right).}
+\]
+The two expressions use only the standard \(\operatorname{Cl}_2(\theta)=\operatorname{Im}\operatorname{Li}_2(e^{i\theta})\), the series relation \(\operatorname{Cl}_2(\pi/3)=\tfrac32\operatorname{Cl}_2(2\pi/3)\), and \(\operatorname{Cl}_2(2\pi/3)=\tfrac{\sqrt3}2 L(2,\chi_{-3})\), where \(\chi_{-3}\) has values \(1,-1,0\) on residues \(1,2,0\bmod3\). This is a graph occurrence of a cyclotomic dilogarithm, not an irrationality or linear independence theorem for the constant.
+
+## All-order classical-constant reduction for this subfamily
+
+Set \(r=t^2-t+1,\ T=1-r=t(1-t)\). Integrating \(w\) gives
+\[
+J_n(r)=\frac{T}{r^{n+2}}\left(\log T+\sum_{j=1}^n\frac{r^j}{j}\right)
+        +\frac1{(n+1)r},\qquad I_n=\int_0^1 J_n(r(t))dt.
+\]
+Locally at the roots of \(r\), \(J_n(r)\) is analytic using the branch \(\log(1-r)=0\) at \(r=0\). This also follows immediately from its original \(w\)-integral. To reduce all \(n\), put \(x_0=t-\frac12\), so \(r=x_0^2+\frac34\), and use
+\[
+r^{-m-1}=
+\frac{d(x_0r^{-m})/dt+(2m-1)r^{-m}}{(3/2)m}.
+\]
+It gives rational \(A_n(t)\) and \(c_n\in\mathbb Q\) such that \((1-r)r^{-n-2}=A_n'+c_n/r\). Write \(J_n=(A_n\log T)'+c_n\log T/r+G_n\) with \(G_n\) rational. At the two roots of \(r\), the first term is the derivative of a meromorphic function (hence has vanishing residue), the second is analytic, and the whole \(J_n\) is analytic. Therefore \(G_n\) has no simple residue at either nonreal root: there is no independent arctangent constant from integrating it. At \(t=0,1\) the only possible poles of \(G_n\) are simple from \((\log T)'\); their cutoff logs cancel the explicit endpoint term \(A_n\log T\), with zero residual log constants because \(T\sim t\) or \(1-t\). Removing these two simple poles leaves a rational function with zero residues at all finite poles and hence a rational primitive with rational endpoint values. Thus the only nonelementary constant is
+\[
+\int_0^1\frac{\log T}{r}\,dt=-\frac{4}{\sqrt3}\operatorname{Cl}_2(\pi/3),
+\]
+which follows by symmetric splitting of \(\log T\), partial fractions at the sixth roots of unity and termwise integration of the dilogarithm series (or dominated Abel limit). This proves \(I_n\in\mathbb Q+\mathbb Q\,\operatorname{Cl}_2(\pi/3)/\sqrt3\) for this equilateral leading subfamily only. The rational residual coefficient is explicit: if \(b_m=(4/3)^{m-1}(2m-3)!!/(2m-2)!!\) is the coefficient of \(r^{-1}\) in the Hermite reduction of \(r^{-m}\), \(c_n=b_{n+2}-b_{n+1}=b_{n+1}(n-1)/(3(n+1))\). For all \(n\ge2\) this multiplicative Clausen coefficient is nonzero (not a claim of rational independence).
+
+For \(n=2\) the derivative term is explicit:
+\[
+A_2(t)=\frac{(2t-1)(2t^4-4t^3+7t^2-5t+9)}{54r^3},\qquad c_2=2/27.
+\]
+The rational remainder after removing the endpoint poles \(1/(6t)+1/(6(1-t))\) is
+\[
+-\frac{4}{27r}-\frac4{9r^2}+\frac2{3r^3},
+\]
+whose integral is \(10/27\) by the same recurrence (all arc terms cancel). Therefore \(I_2=10/27-(8/27\sqrt3)\operatorname{Cl}_2(\pi/3)\), proving the one-loop coefficient. An independent positive two-dimensional 50-digit mpmath quadrature gives \(I_2=0.19674761194892897106655094156501651340034051780475\), matching the closed constant to the displayed precision; the normalized loop coefficient is \(1.18048567169357382639930564939\ldots\).
+
+Exact Hermite-reduction replay (SymPy), printing the rational, spurious arc coefficient, and true Clausen coefficient for \(n=1,\ldots,8\); the no-residue argument establishes the formula for arbitrary \(n\), not the finite replay:
+
+```python
+
+import sympy as s
+r=s.symbols('r');a=s.Rational(3,4)
+V=[None,(0,s.Integer(1))]
+# primitive x*A_m(r)+c_m * integral r^-1; upper-lower endpoint x difference =1 and r=1
+for m in range(1,11):
+ A,c=V[m]
+ V.append((1/r**m/(2*m*a)+(2*m-1)*A/(2*m*a),(2*m-1)*c/(2*m*a)))
+for n in range(1,9):
+ A=V[n+2][0]-V[n+1][0];c=V[n+2][1]-V[n+1][1]
+ G=s.apart(2*(r-a)*A/(1-r)+(1-r)*sum(1/(j*r**(n+2-j)) for j in range(1,n+1))+1/((n+1)*r),r)
+ ep=s.limit((1-r)*G,r,1)
+ R=s.apart(G-ep/(1-r),r)
+ ar=s.simplify(sum(s.expand(R).coeff(r,-j)*V[j][1] for j in range(1,n+3)))
+ rat=s.simplify(sum(s.expand(R).coeff(r,-j)*V[j][0].subs(r,1) if hasattr(V[j][0],'subs') else 0 for j in range(1,n+3)))
+ print(n, 'R',R,'rat',rat,'arc',ar,'Cl2/√3',-4*c,'l',ep)
+
+```
