@@ -146,6 +146,8 @@ Nonlinear further-twisted local primitive of the two-loop density; does the mixe
 
 2026-12-20 — OP-053, OP-054 and OP-055. The [two bracket ranks](../explore/sugra-11d-qme/curvature-coupling/third-order/uniqueness/brackets/) give $\dim H^{15}(E(5|10))_{15}=1055-355-699=1$. The conserving cycle has zero kernel on the translation-relative integrated cohomology. The [full local comparison](../explore/sugra-11d-qme/curvature-coupling/third-order/comparison.md) gives a primitive for the two-loop graph plus mixed bracket precisely at $\lambda^3=g\hbar^2/(14\,155\,776\pi^{10})$ on the indicated branch. The primitive extends through arbitrary density multiplicity with no negative coupling powers. Regularity in $g$ of the further-twisted **bare** primitive remains a separate question.
 
+2026-12-20 — The [all-order solution after further twisting](../explore/sugra-11d-qme/further-twist/orders.md) allows independent $\hbar^2$ and $\lambda$ on $F_{12}\ne0$ at fixed $g\ne0$. [Local rigidity](../explore/sugra-11d-qme/further-twist/rigidity.md) and [absolute planar ranks](../explore/sugra-11d-qme/further-twist/orders.log) give equivalence in the stated degrees. The higher orders at the origin are separate.
+
 **C5 (Defect families)** [open] (Paper III)
 Higher couplings of the quantum line from ordered Ward integrals; other defect families admitting the construction.
 

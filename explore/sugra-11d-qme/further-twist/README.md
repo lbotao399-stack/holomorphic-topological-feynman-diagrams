@@ -44,6 +44,12 @@ terms, and coupling powers $-2$ through $5$. The [calibrated graph plus curvatur
 admits a primitive at the origin polynomial in $g$. Regularity at
 $g=0$ for the single-chart primitive of the bare graph is separate.
 
+**All orders.** On this chart the [local master equation](orders.md)
+has a solution for independent curvature and loop parameters, with
+the vacuum fixed. The [vanishing proof](rigidity.md) also controls
+equivalence of solutions in the specified degrees.
+[Integer planar differentials](orders.log).
+
 ## 1. The two gradings and the descent
 
 Write $\rho=1-\nu$ and $X^a=\mu^a/\rho$ with $a$ a vector slot.

@@ -92,8 +92,8 @@ def connect():
 
 def horizontal():
     # Each tuple records the remaining Koszul index and internal degree
-    # shift in jet derivatives plus exterior degree. In the untruncated
-    # form embedding there is one extra power of momentum from the potential.
+    # shift in jet derivatives plus exterior degree. The untruncated
+    # form and the potential each map by one momentum.
     positive = set()
     for i in range(1, 6):
         for v, n in product(range(6), repeat=2):
@@ -101,7 +101,10 @@ def horizontal():
                 end = i + 4 * v + sum(path)
                 if end > 5:
                     continue
-                degree = end - 4 * v - sum(a - 1 for a in path)
+                degree = end - 4 * v - 2 * path.count(2)
+                if 2 in path:
+                    assert degree - i < n  # impossible on differentiated slots
+                    continue
                 assert degree == i + n
                 cost = 2 * (degree - i) - v + i
                 positive.add((i, v, n, cost))

@@ -72,14 +72,18 @@ other independent slots.
    slots. Each map to the next image multiplies by one momentum.
 2. For unrestricted closed two-forms, the embedding into potential
    coefficients sends a two-form to a symbol of one higher order.
-   Its cokernel is the momentum ideal, which embeds into $P$ with
-   quotient $P/(p)$. Thus the index increases by two and the
-   internal degree by one.
+   The next map from the five potential coefficients to $P$ is
+   contraction with momentum, also of degree one, with image
+   the momentum ideal and quotient $P/(p)$. Thus the index and
+   the internal degree both increase by two.
 3. For forms of order at least one, take the exact sequence into
    unrestricted forms with quotient the constant forms. The long
-   exact sequence permits either the second route or the homology
-   of the remaining slots with index increased by one and internal
-   degree unchanged.
+   exact sequence gives two possible contributions. With $n$
+   differentiated slots the unrestricted route in step 2 would
+   require only $n-1$ derivatives by induction, impossible in
+   the original module. The constant quotient increases the
+   index by one with no change in internal degree. It therefore
+   requires $n$ derivatives.
 
 With no slots left the differential is zero, the index is at most
 five and equals the internal degree. This proves (1) by induction.
