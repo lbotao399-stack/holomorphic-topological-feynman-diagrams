@@ -8,7 +8,7 @@ All **149,925** strict canonical positive-deficit labels have exact coefficients
 | 2 | 45,853 | `6a0f597fcd0b5cfb1fc82243ec02fb30d988214413cbd6173ebb2c497d8d4051` |
 | 3 | 6,732 | `c5987f9ecc20989aeb76a4d5d0801186a3e7751d9a216017ec4ae03b70dc5b32` |
 
-The sorted full 149,925-row table produced by two independent cold executions has SHA-256 `131afeabdc234c53e1efb1285e4636da55c135b4287dfe87a27bf3ffdf38994a`. Columns are the ten-digit canonical label and two exact rational coefficients. Earlier sample tables overlap this table and do not increase its count.
+Two independent cold executions agreed on all three stratum digests. The sorted full 149,925-row table materialized by the second run has SHA-256 `131afeabdc234c53e1efb1285e4636da55c135b4287dfe87a27bf3ffdf38994a`. Columns are the ten-digit canonical label and two exact rational coefficients. Earlier sample tables overlap this table and do not increase its count.
 
 At minimum deficit one, 68,755 values use the direct inverse-triangle evaluation and 28,585 use **strict rational original position equations**. For the latter the replay reconstructs 28,585 selected rows, verifies all 1,022 proper cuts of 137,876 uncombined inputs (minimum doubled slack one), and solves without using a numerically unknown old anchor. It uses the two exact higher strata and inverse-triangle or zero-deficit leaves. The entire minimum-deficit-one check uses 79,776 analytic inputs and 70,781 reduced integration signatures. Three established exact coefficient controls and strictly positive final-channel combinations are replayed. The inverse and noninverse subtables have respective SHA-256 `ca9abd86b9d1b337e15f139afe5cd683adb3b739f2423e763b64ed3a7cf7b8bf` and `a3a50b5e1a1376df1585194da6472b666246bcce264ac185bb2fc343638fd381`.
 
