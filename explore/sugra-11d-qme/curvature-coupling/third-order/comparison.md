@@ -259,3 +259,7 @@ orders. The rank certificates do not tabulate the nine-input
 coefficients of $B$. Identifying an entire untwisted quantum
 effective action, or solving the next order of the mixed
 deformation, requires additional input.
+
+[Independent dimension bound](../../../../subject/verification/v12sugra/README.md)
+and [coefficient and phase checks](../../../../subject/verification/v12sugra/coefficient.md)
+use the stored large determinant residues and the individual Wick integrals.
