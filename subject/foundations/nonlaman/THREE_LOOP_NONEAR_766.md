@@ -13,7 +13,7 @@ Let the complex separation between \(x,r\) be \(z_{\rm ext}\), write \(X=\overli
 K=\int_{(0,1)^4}\frac{W^2\omega(1-\omega)^3s_2(1-s_2)h(1-h)}{Q_0^4}\,
       ds_1\,ds_2\,d\omega\,dh.
 \]
-Here \(W^2=s_1(1-s_1)s_2(1-s_2)\), \(p=\omega s_1+(1-\omega)s_2\), and \(Q_0=p(1-p)-(1-h)\omega(1-\omega)(s_1-s_2)^2\). The normalized coefficient is strictly negative, since the positive \(K\) integral is finite (also by prior low/low diamond bounds), so this demonstrates an actual nonzero integrated amplitude in a no-native-degree-two orbit. This same \(K\) occurs in the old two-loop low/low diamond with pendant, but the present graph and inner normal form are different. No classical constant evaluation of \(K\) is claimed here.
+Here \(W^2=s_1(1-s_1)s_2(1-s_2)\), \(p=\omega s_1+(1-\omega)s_2\), and \(Q_0=p(1-p)-(1-h)\omega(1-\omega)(s_1-s_2)^2\). The normalized coefficient is strictly negative, since the positive \(K\) integral is finite (also by prior low/low diamond bounds), so this demonstrates an actual nonzero integrated amplitude in a no-native-degree-two orbit. This same \(K\) occurs in the old two-loop low/low diamond with pendant, but the present graph and inner normal form are different. The [exact diamond current distribution](DIAMOND_CURRENT_DISTRIBUTION.md) evaluates \(K=1/24\); hence the normalized quartic is \(-D_0^4/(48R^8)\).
 
 ## Positive reduction and analytical factor \(1/2\)
 
