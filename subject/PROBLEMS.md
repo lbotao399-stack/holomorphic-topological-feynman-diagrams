@@ -165,6 +165,8 @@ Higher couplings of the quantum line from ordered Ward integrals; other defect f
 
 2026-12-20 — On a [holomorphic M5 defect](physics/m5/) the two independent degree-seven classes of $E(3|6)$ distinguish free matter from tensor exchange. The [protected coplanar cycle](physics/m5/CYCLES.md) pairs to zero with every positive-loop four-wave heat graph. Its stack value $-(Q_5^3-Q_5)/12$ comes from the [linear tensor source](physics/m5/branch.md) with the physical tensor-branch matching. [Shifted cotangent gauging](physics/m5/M5_HEAT.md) cancels 26 free tensors, with [a formula for all supergravity levels](physics/m5/tower.md). Run `bash replay.sh` in [the calculation directory](physics/m5/). A full untwisted bulk-to-defect transfer remains open.
 
+2026-12-20 — For separated M5-branes, [unit angular flux](physics/m5/M5_TRANSFER.md) fixes the local linear tensor coupling without fitting the stack anomaly. The [line current calculation](physics/m5/M5_LINE.md) yields $c_L=Q_5+(Q_5^3-Q_5)(x+y)^2/(xy)$ including the centre at nonzero transverse weights $x,y$. The [cutoff calculation](physics/m5/radial.md) gives 73 channel splits with one common bracket. This is the Heisenberg contribution at resonance.
+
 **C6 (Open–closed and Kodaira–Spencer)** [partial] (Paper II)
 The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange graphs on $\mathbb C^3$; fifth-order matrix elements on $\mathbb C^{3|2}$ and the fourth-order colour-valued square on $\mathbb C^{4|1}$.
 

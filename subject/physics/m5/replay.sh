@@ -21,7 +21,7 @@ c++ -O3 -std=c++17 -Wall -Wextra -ftrapv ward/all.cpp -o "$tmp/independent"
 ) | cmp - ward/check.log
 cmp ward/frame.in "$tmp/ward/frame.in"
 printf '%s\n' "Ward identities and independent frame passed"
-for check in words heat inflow branch cycles restriction m5_heat m5_gs; do
+for check in words heat inflow branch cycles restriction m5_heat m5_gs transfer radial; do
     set --
     if [[ "$check" == cycles ]]; then
         set -- ward/frame.in currents.txt ../../../code

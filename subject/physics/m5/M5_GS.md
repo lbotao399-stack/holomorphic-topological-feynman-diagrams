@@ -50,7 +50,7 @@ $$
 
 For $A_i=\operatorname{diag}(1,-1)$ every $n_{ij}=-1$, giving $-48\Delta$. As a sign control use three such matrix inputs and odd inputs $e^1\otimes(1,0)$ and $e^2\otimes(0,1)$ with momenta $(e^1,e^2,e^3,e^1,-2e^1-e^2-e^3)$. The CE differential of the scalar is zero. Reversing the displayed doublet sign gives $16$.
 
-This is the local algebraic coupling in the free-field normalization. A separate identification of the physical field and coupling is required for transfer to an untwisted theory. No heat factor multiplies the classical Poisson square.
+This is the local algebraic coupling in the free-field normalization. The [local transfer](M5_TRANSFER.md) identifies the physical field and coupling for the abelian source in the primitive polarization. A full nonlinear untwisted transfer is separate. No heat factor multiplies the classical Poisson square.
 
 Run `python3 -B m5_gs.py` with [m5_heat.py](m5_heat.py) in the same directory. [Observed output](m5_gs.log). The script uses the Python standard library. SHA-256 `bcadcd0430e65773db352de322f1898278fc978cd83825fce9a0fff775e1356d`.
 

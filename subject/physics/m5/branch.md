@@ -45,7 +45,7 @@ The first lifted column of [the independent frame](ward/frame.in) is **exactly**
 $$
  -\frac{\hbar}{4(2\pi i)^3}\langle\rho,\rho\rangle .
 $$
-This matching uses the physical descent law. No square root or physical field redefinition is determined by the four-current test. A linear vertex at order $\hbar^{1/2}$ gives precisely this loop order in the square. Its inclusion cannot change the four-gon. In a connected graph of quadratic and linear vertices a linear vertex precludes a loop. With cotangent gauging, each additional gauge vertex supplies at most one additional internal edge.
+This matching uses the physical descent law. The four-current test is insensitive to the field sign. The [separate source calculation](M5_TRANSFER.md) fixes the ratio of the linear coefficient to the field conversion using unit angular flux, with an [independent check](radial.md) from the projected Bianchi equation. A linear vertex at order $\hbar^{1/2}$ gives precisely this loop order in the square. Its inclusion cannot change the four-gon. In a connected graph of quadratic and linear vertices a linear vertex precludes a loop. With cotangent gauging, each additional gauge vertex supplies at most one additional internal edge.
 
 For $Q_5$ branes in the ordered chamber, the charges and their norm are
 $$

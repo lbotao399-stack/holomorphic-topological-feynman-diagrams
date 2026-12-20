@@ -32,7 +32,22 @@ $$
 $$
 The actual four-gon equals $(P-4Q)/1152$ on **every** component, including the odd slots. For the [independent frame](ward/frame.in), its first two columns after the seven input labels are the lifts of $16n^2$ and $4(c_2n-c_1c_3)$. The tensor four-gon gives the first divided by $384$ minus the second divided by $96$. The [tree square](M5_GS.md) is $-1/8$ of that first column. Combining the loop and tree with the [matched squared coupling](branch.md#tensor-branch-charges) gives the first column times $Q_5^3/384$ minus the second times $Q_5/96$. This last equality holds before passage to cohomology in that frame.
 
-The physical inputs are the sourced tensor Bianchi identity and the descent convention. The local calculation fixes the required square of the coupling. It leaves the sign of each free field and the untwisted transfer separate. The construction is perturbative on the tensor branch. It does not assume a local Lagrangian for coincident nonabelian branes.
+### From a separated brane to a line
+
+In the [unit-flux source calculation](M5_TRANSFER.md) the $i$th brane in decreasing position has $dH_i=\rho_i n$ with $\rho_i=(Q_5+1-2i)/2$. On a primitive tensor mode the free two-point function fixes the field conversion $b$ and the local gauge variation fixes the linear coefficient $\lambda_i$,
+$$
+ b^2=-\hbar(2\pi i),\qquad
+ \frac{\lambda_i}{b}=-\frac{\rho_i}{2(2\pi i)^2},\qquad
+ \lambda_i^2=-\frac{\hbar\rho_i^2}{4(2\pi i)^3}.
+$$
+The last equality reproduces the required tree coefficient independently of stack anomaly matching. This uses the abelian Bianchi law, the coupled chirality and the linear current ansatz. A nonlinear transfer from coincident branes is open.
+
+For nonzero transverse weights $x,y$, [compact descent](M5_LINE.md) gives the level $\kappa$ of the line current in each orthonormal direction and the total Heisenberg stress tensor central charge of the stack,
+$$
+ \kappa=\frac{\hbar xy}{(2\pi i)^3},\qquad
+ c_L=Q_5+(Q_5^3-Q_5)\frac{(x+y)^2}{xy}.
+$$
+[Independent cutoffs and modes](radial.md) give the same answer. Removing the free centre subtracts one. At equal weights $c_L=4Q_5^3-3Q_5$, and at opposite weights the current improvement vanishes but extra constant modes survive.
 
 ### Gauging and higher levels
 
@@ -42,4 +57,4 @@ Each [supergravity level](tower.md) $p\ge2$ contributes $-2(6p(p-1)+1)$ free fou
 
 ### Recompute
 
-Run `bash replay.sh` here. The checks use Python 3, python-flint, SymPy, the repository's `htk` package and a C++17 compiler. Assertions must be enabled. [Ward check](ward.log), [word reconstruction](words.log) and [independent audit](ward/check.log), [heat](heat.log) and [field-strength replay](m5_heat.log), [cycle tests](cycles.log), [linear current](branch.log) and [sign control](m5_gs.log), [finite tower](restriction.log), [inflow](inflow.log). The independent audits are AI calculations. [Source versions](sources.sha256) can be checked against the respective arXiv PDFs.
+Run `bash replay.sh` here. The checks use Python 3, python-flint, SymPy, the repository's `htk` package and a C++17 compiler. Assertions must be enabled. [Ward check](ward.log), [word reconstruction](words.log) and [independent audit](ward/check.log), [heat](heat.log) and [field-strength replay](m5_heat.log), [cycle tests](cycles.log), [linear current](branch.log) and [sign control](m5_gs.log), [finite tower](restriction.log), [inflow](inflow.log), [source and line](transfer.log), [separate cutoffs](radial.log). The independent audits are AI calculations. [Source versions](sources.sha256) can be checked against the respective arXiv PDFs.
