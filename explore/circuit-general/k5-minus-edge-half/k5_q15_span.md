@@ -2,6 +2,8 @@
 
 **Result (20 December 2026).** All strictly convergent positive integer-index \(K_5\) scalar projective periods at \(q=15/2\) lie in \(\mathbb Q\pi^5+\mathbb Q\pi^7\), and both channels occur in the span. The exact census has 66,248 orbits and 7,723,136 labeled inputs. This is the sixth nonempty half-integer pole for this lattice, and **this is a span theorem, not a rational coefficient table for individual orbits**.
 
+The [independent cotree-shift-only proof](k5_q15_shift_two_adic.md) reaches the same sharp span without any same-pole position equations; its two-adic lifting replay is separate from the earlier route below.
+
 ## Exact rank reduction
 
 The [direct-sector proof](k5_q15_direct_scope.md) gives 33,055 exact arithmetic inclusions: 19,103 absent-inter-star-edge contexts and 13,952 quadratic numerator contexts. The quadratic Laurent cancellation is proved uniformly by analyzing the three distinct-real-collinear boundary divisors, not inferred from numerical samples or from extrapolating the q13 table. All 28 independent evaluated samples are supplementary to this proof.
