@@ -113,3 +113,36 @@ For the moment calculation put \(r=|1-u|/(1+u)\). The Neumann radial integral at
 One derivation expands the cubic and integrates \(\int_0^\infty(s+r^2)^{-P}(s+1)^{-Q}ds\) with \(P+Q=3\); the substitution \(s=r^2 t/(1-t)\) reduces it to a two-term elementary integral. Transform the two u ranges to \(0<r<1\), using Jacobian-weighted u factors \(2(1-r)/(1+r)^3\) and \(2(1+r)/(1-r)^3\). Integration by parts of the combined log terms leaves the simple poles \(\tfrac34[\log r/(1+r)+\log r/(1-r)]\), with integral \(-3\pi^2/16\), and the rational endpoint difference \(8/3\). Doubling gives the stated positive moment. This nonanalytic \(|pA|^3\) term and the Dirichlet \(|pA|\) term are new rank-three source signatures, not extrapolated two-loop logarithms.
 
 The companion checks exact dense Gaussian base-slot coefficients (all signs at ranks two and three), signs of the time chart and incidence minors, the rank-three moment reduction, and independent scalar numerical cusp trends. No multi-site real momentum result is implied: the unsourced branch convolution is essential.
+
+## All-rank classification of the first small-momentum nonanalytic term
+
+Let \(s_m=(-1)^{m(m+1)/2}\), \(\lambda=\prod_i\lambda_i\), \(v=|pA|\), and
+\[
+c_{+,m}=-2^m B(m+1,(m+1)/2),\qquad
+c_{-,m}=(-2)^m\frac{-4m}{(m+1)(m+3)}.
+\]
+For Neumann the lower even powers arise from the finite odd moments
+\(M_j=\int_\mathbb R x^{2j+1}k_{+,m}(1;x)\,dx\) for \(2j+1<m-1\), with coefficient
+\(-s_m\pi^{m/2}\lambda\,(-1)^jM_j/[4(2j+1)!]\) multiplying \(v^{2j+2}\).
+Their first nonanalytic successor is exactly
+\[
+\begin{cases}
+\dfrac{\pi^{m/2}c_{+,m}}{2(m-1)!}\lambda\,v^m\log(1/v),&m\text{ even},\\[4pt]
+\dfrac{\pi^{m/2+1}c_{+,m}}{4(m-1)!}\lambda\,v^m,&m\text{ odd}.
+\end{cases}
+\]
+In the even case the remaining error is \(O(v^m)\), and in the odd case it is \(o(v^m)\). For even m, after subtracting the finite lower Taylor moments, the first unintegrable sine Taylor term has degree \(m-1\); its integral against the tail over \(1<x<1/v\) produces the stated logarithm. For odd \(m=2q+1\), subtract the lower sine polynomial and use
+\[
+\int_0^\infty \frac{\sin z-\sum_{j=0}^{q-1}(-1)^j z^{2j+1}/(2j+1)!}{z^{2q+1}}\,dz
+=\frac{(-1)^q\pi}{2(2q)!}
+\]
+by repeated integration by parts. The \(O(x^{-m-2})\) scalar tail error is harmless at these orders by the same subtraction and dominated convergence. The factor from differentiating the projected source then gives the coefficients above.
+
+For Dirichlet the first small-momentum term itself is nonanalytic:
+\[
+\begin{cases}
+s_m i\,\dfrac{\pi^{m/2}c_{-,m}}2\,\lambda\,(pA)\log(1/v)+O(v),&m\text{ even},\\[4pt]
+-s_m\,\dfrac{\pi^{m/2+1}c_{-,m}}4\,\lambda\,v+o(v),&m\text{ odd}.
+\end{cases}
+\]
+Indeed the \(1/|x|\) scalar tail gives a two-sided cosine logarithm for even m and the odd \(1/x\) tail gives the two-sided sine integral \(\pi c_{-,m}\) for positive v when m is odd. These are different parity sectors of the same image-kernel formula. The [exact m=2 finite parts](TWO_LOOP_FOURIER_FINITE_PARTS.md) and m=3 first moment above provide controlled examples of the lower-order coefficients, not a general claim about their arithmetic.
