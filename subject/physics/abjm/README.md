@@ -14,6 +14,7 @@ The calculations here run from local operators to the gravitational action.
 * [Massless RR and NS vector](vector.md) and [the bulk relative current and its contact term](contact.md).
 * [Sphere rotations and their sourced fluxes](flavour.md) and [the full flavour kinetic integral](flavour_norm.md).
 * [Finite Einstein–Maxwell uplift](uplift.md) and [spin-two couplings of the three types of photons](vector_tower.md).
+* [Magnetic horizon, entropy and Page lattice](horizon.md) and [common-centre fluxes and Bethe signs](twist.md).
 
 ## The first rank-dependent states
 
