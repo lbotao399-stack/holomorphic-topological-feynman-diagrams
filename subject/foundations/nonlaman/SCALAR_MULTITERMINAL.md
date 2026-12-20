@@ -4,7 +4,7 @@
 
 Let \(D=H+T\ge2\), \(k\ge2\) fixed terminals, \(m\) integrated vertices, \(n=m+k\), and a simple connected graph of \(E\) bare edges in the closed heat convention. Select all edge time differentials and project to the scalar position component; the necessary size is \((D-1)E=Dm\) (repository deficit \(D(k-1)-1\)). No marked propagators, point collisions, or lower-time-form observables are included.
 
-1. For **generic fixed terminal positions**, the angular polynomial is nonzero exactly when every induced subset \(U\) of at least two vertices with \(t\) terminals satisfies
+1. For **all pairwise distinct fixed terminal positions**, the angular polynomial is nonzero exactly when every induced subset \(U\) of at least two vertices with \(t\) terminals satisfies
 \[
 (D-1)|E[U]|\le
 \begin{cases}
@@ -12,10 +12,10 @@ D|U|-(D+1), & t\le1,\\
 D(|U|-t), & t\ge2 .
 \end{cases}
 \]
-For a prescribed affinely independent terminal tuple this equivalence also holds, via an affine change from a generic tuple. With more than two terminals a special degenerate tuple is not asserted to satisfy the generic sufficiency statement. Bare loops, raw repeated propagators and edges between pinned terminals are pointwise zero as before.
+The [all-geometries hyperplane argument](PINNED_ANGULAR_DILWORTH.md) removes the earlier generic/affine-independence assumption; genericity is required only of the integrated vertex positions. Bare loops, raw repeated propagators and edges between pinned terminals are pointwise zero as before.
 2. For every **pairwise distinct physical terminal tuple**, even if geometrically nongeneric, the bare scalar Gaussian-first amplitude has compact absolutely convergent projective integrals and is entire in its holomorphic sources. If the subset test fails, the angular coefficient is identically zero; otherwise the convergence proof below applies regardless of additional angular rank loss or later cancellations. No integrated nonvanishing follows merely from this result.
 
-## Terminal clique contraction for the angular test
+## Terminal clique contraction: alternate proof for generic terminal tuples
 
 Use rescaled positions \(P_v=K(\bar z_v,u_v)\) where \(K=\mathrm{diag}(1^H,(1/2)^T)\). The \(D-1\) angular covectors on an edge annihilate exactly the line of the rescaled displacement. As before, this is a parallel-drawing constraint block on the formal \(D-1\) edge copies, not a bar-distance constraint and not repeated naked propagators.
 
