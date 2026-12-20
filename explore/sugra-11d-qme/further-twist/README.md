@@ -50,6 +50,14 @@ the vacuum fixed. The [vanishing proof](rigidity.md) also controls
 equivalence of solutions in the specified degrees.
 [Integer planar differentials](orders.log).
 
+On all ten charts the [compatible quantum equation](coherence/)
+extends to every order. In differentiated vectors and field strengths
+the [curvature term](coherence/low.md) is globally nontrivial.
+After adjoining potential generators it is exact at first order.
+A [fifth-order class](coherence/potentials.md) survives even in
+potentials and restricts to zero on every individual chart.
+[Planar representative and ranks](coherence/planar.md).
+
 ## 1. The two gradings and the descent
 
 Write $\rho=1-\nu$ and $X^a=\mu^a/\rho$ with $a$ a vector slot.

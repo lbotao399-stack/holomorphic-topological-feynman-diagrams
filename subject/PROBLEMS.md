@@ -148,6 +148,8 @@ Nonlinear further-twisted local primitive of the two-loop density; does the mixe
 
 2026-12-20 — The [all-order solution after further twisting](../explore/sugra-11d-qme/further-twist/orders.md) allows independent $\hbar^2$ and $\lambda$ on $F_{12}\ne0$ at fixed $g\ne0$. [Local rigidity](../explore/sugra-11d-qme/further-twist/rigidity.md) and [absolute planar ranks](../explore/sugra-11d-qme/further-twist/orders.log) give equivalence in the stated degrees. The higher orders at the origin are separate.
 
+2026-12-20 — The [compatible equation](../explore/sugra-11d-qme/further-twist/coherence/) holds to all orders on the puncture at fixed $g\ne0$. The [first curvature class](../explore/sugra-11d-qme/further-twist/coherence/low.md) becomes exact on admitting scalar potentials. The [fifth-order difference](../explore/sugra-11d-qme/further-twist/coherence/potentials.md) at $\lambda^5,\lambda^2\hbar^2$ survives in the potential complex. It needs the tenfold intersection. [Planar cochain](../explore/sugra-11d-qme/further-twist/coherence/planar.md), [relative ranks](../explore/sugra-11d-qme/further-twist/coherence/verify/check_relative.log) and [central extension](../explore/sugra-11d-qme/further-twist/coherence/verify/check_central.log).
+
 **C5 (Defect families)** [open] (Paper III)
 Higher couplings of the quantum line from ordered Ward integrals; other defect families admitting the construction.
 
