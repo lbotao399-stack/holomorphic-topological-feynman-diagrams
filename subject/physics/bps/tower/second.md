@@ -1,8 +1,18 @@
 # Two-loop lifting in undeformed $\mathcal N=4$ Yang–Mills theory
 
 [LLC, concluding questions](../../../../sources/LLC_main.tex#L4742)
-asks whether a lift beyond one loop occurs in this theory. In the
-relative holomorphic twist with gauge group $SU(2)$ the answer is yes.
+asks whether lifting beyond one loop occurs in this theory.
+The [quantum-lifts $G_2$ calculation](https://github.com/lbotao399-stack/quantum-lifts-results/blob/89c6476a8b36e419f9e6c550fc71c69989f712ef/algorithms/g2_d2_20261219/README.md)
+already gives a positive answer at level 36. Its length-thirteen
+singlet has charges $(6,6,6;0,0)$ in the order used here, and
+both terms contribute on the reported dual.
+
+Here the gauge group is $SU(2)$. The [original census](https://github.com/lbotao399-stack/quantum-lifts-results/blob/89c6476a8b36e419f9e6c550fc71c69989f712ef/data/N4_SU2_levels.csv)
+covers all levels through 33. The
+[threshold products](https://github.com/lbotao399-stack/quantum-lifts-results/blob/89c6476a8b36e419f9e6c550fc71c69989f712ef/supplement/supplement.tex#L2241-L2273)
+use the closed core $O_0$. Below the core is excited, the first
+example has level 52, and the detecting functional vanishes on
+the direct two-loop fan.
 
 Use the [ordered primary $O_m$, odd translations $L_i$ and gravitons
 $(w_2)^i$](README.md). At each excitation $m\ge1$ take **two**
