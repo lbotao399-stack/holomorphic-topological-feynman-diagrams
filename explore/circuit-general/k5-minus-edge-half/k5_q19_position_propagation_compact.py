@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strict-position exact membership propagation, bounded to three waves by default."""
+"""Strict-position exact membership propagation, with five exact waves."""
 from collections import Counter,defaultdict
 from itertools import combinations
 from pathlib import Path
@@ -15,11 +15,12 @@ def nrm(r):
     if not A:return ()
     g=gcd(*(v for i,v in A));g*=1 if A[0][1]>0 else -1
     return tuple((i,c//g) for i,c in A)
-import sys
-if len(sys.argv)>1:
-    data=Path(sys.argv[1]).read_bytes()
-else:
-    data=Path(__file__).with_name("k5-q19-pocket-477-labels.txt").read_bytes()
+import argparse
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("seeds", nargs="?", type=Path, default=Path(__file__).with_name("k5-q19-pocket-477-labels.txt"))
+parser.add_argument("--emit-known", type=Path, help="write exact sorted canonical membership labels")
+args = parser.parse_args()
+data = args.seeds.read_bytes()
 assert sha256(data).hexdigest()=="596f14997449cbd3cee8cbd86a25e16d8ab33635eb3c1ebd64204e0991fb1d62"
 U=[tuple(map(int,a)) for a in data.decode().split()]
 assert len(U)==477 and all(orbit(a)==a and converges(a,n) for a in U)
@@ -110,3 +111,9 @@ for wave in range(5):
     prof=Counter(tuple(sorted(deficits(a,n))) for a in layer)
     print('RESULT',wave,len(layer),len(known),len(allrows),cycle,anchor,dig,'maxrssKiB',getrusage(RUSAGE_SELF).ru_maxrss,sorted(prof.items()),flush=True)
     if not layer:break
+
+if args.emit_known is not None:
+    labels = "\n".join(map(str, sorted(known)))+"\n"
+    assert len(known) == 31220
+    assert sha256(labels.encode()).hexdigest() == "251f94c622462786c5d5aeb40732787f49c5d88c9de2c14c2987827813b0de45"
+    args.emit_known.write_bytes(labels.encode())
