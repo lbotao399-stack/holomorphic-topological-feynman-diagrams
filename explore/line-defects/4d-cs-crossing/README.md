@@ -16,6 +16,8 @@ Here $P$ exchanges the two defining representations and $I$ is their identity. T
 
 The [fourth-order matrix](fourth/assembly.md) includes all 57 ordinary chambers and the derivative terms for two identical [quantum lines](quantum-line/README.md). Its [independent checks](../../../notes/reviews/2026-12-13-crossing-assembly.md) give strict bounds on both coefficients at a right angle and a zero swap coefficient at rank two. The comparison with determinant fusion leaves two scalar identities at that angle for general rank.
 
+For an [arbitrary irreducible line](representations/README.md), the ordered two-loop contact fixes the first jet up to translation and a twofold choice for nonrectangular diagrams. The [defining probe](representations/crossing.md) gives the full matrix and tests when its scalar is rational.
+
 ## Powers and individual ordered integrals
 
 The [symmetric and exterior crossings](powers/README.md) give the
