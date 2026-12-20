@@ -19,8 +19,8 @@ for k in range(1,8):
     for i in range(n):
         assert prod(z for z,e in zip(chi,edges) if i in e)==(-1)**(1+sum(p==i for p,q in edges))
 r2=Q(1,20*3*2*12**3)
-assert r2/(9*6**2)==Q(1,67184640)
-assert Q(1,67184640)>Q(1,10**12)
+assert r2/(9*3**2)==Q(1,16796160)
+assert Q(1,16796160)>Q(1,10**12)
 E,n,h=23,12,11
 B=3+8*n*(E-1);H=8*E*h*comb(E,h)
 C=(2**E*factorial(E)*2**h*comb(E-1,h)*factorial(h)*H**h
