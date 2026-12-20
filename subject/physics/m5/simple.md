@@ -73,6 +73,6 @@ $$
  \sum_{\substack{1\le h\le N-1\\\mathrm{positive\ root\ heights}}}
  (N-h)\left\lfloor\frac{h-1}q\right\rfloor>0.
 $$
-For example $(9,12)$ gives one and $(8,12)$ gives three. The argument here does not decide simplicity in that range.
+For example $(9,12)$ gives one and $(8,12)$ gives three. The [two-row proof](twist.md) handles overlapping rows through $N=2q+1$. The [adjoint calculation](adjoint.md) and [arbitrary-rank descent](descent.md) remove the restriction.
 
 Independent AI calculation by Codex m5_sign_audit, 2026-12-20.

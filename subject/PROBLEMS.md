@@ -181,6 +181,8 @@ Higher couplings of the quantum line from ordered Ward integrals; other defect f
 
 2026-12-20 — At all coprime ranks the [ordered screening periods](physics/m5/valleys.md) span the full fusion of the highest-root line with every simple charge. [A finite upper bound](physics/m5/bound.md) and [the independent null tests on the walls](physics/m5/walls.md) give descent even at intersections. [Exact replay](physics/m5/valleys.log) and [three-sheet wall ratios](physics/m5/general.md).
 
+2026-12-20 — [Simplicity for arbitrary common divisor](physics/m5/descent.md) removes the denominator restriction using the same affine presentation. The [reduced adjoint](physics/m5/adjoint.md) is cyclic. At $\gcd(N,M)>1$ the simple algebra has a positive-dimensional family of point leaves. [Crossings](physics/m5/twist.log), [descendant ranks](physics/m5/adjoint.log), [strict lower terms](physics/m5/descent.log).
+
 **C6 (Open–closed and Kodaira–Spencer)** [partial] (Paper II)
 The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange graphs on $\mathbb C^3$; fifth-order matrix elements on $\mathbb C^{3|2}$ and the fourth-order colour-valued square on $\mathbb C^{4|1}$.
 
