@@ -1,5 +1,8 @@
 # Exact reductions and remaining gaps in holomorphic–topological diagrams
 
+> **Boundary normalization audit (in progress):** The absolute prefactor for articulated assemblies of separately normalized detached boundary blocks is being checked against the original real Schwinger measure. Until this audit is resolved, treat absolute glued amplitudes, their numerical enclosures, and corresponding quoted finite-width margins as provisional. Standalone block coefficients, normalized mixed-to-reference ratios, and the separate scalar period and differential-order results are not part of this check.
+
+
 [New frontiers and exact amplitudes](figures/ht-exact-frontiers.svg) · [Earlier benchmark graphs](figures/ht-exact-benchmarks.svg)
 
 This index separates three different objects: bare separated scalar amplitudes, normalized boundary Schwinger chains, and local signed contact functionals. A result about one is not automatically a result about the others, or about the physical untwisted BV theory.
