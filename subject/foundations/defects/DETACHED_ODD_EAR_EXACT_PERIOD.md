@@ -1,5 +1,8 @@
 # Exact evaluation of the odd ear-marked block: magnitude 1/84
 
+> **Normalization audit:** Absolute prefactors of articulated assemblies are provisional pending a comparison between the original real Schwinger measure and the closed surrogate. Relative ratios and standalone blocks are separate. See the [index notice](../../../HT_EXACT_REDUCTIONS.md).
+
+
 Use the signed simple five-vertex K4-plus-ear block of DETACHED_ODD_EAR_MARK_GLUING.md, with reference endpoint source, sole reflected edge 01, direct passive ear 0→4→1, and sign(x4) mark. In the normalized convention of the detached K4 reference, its magnitude is
 
     |J_odd,marked| = 1/84 = (3/28) |J_K4,reference|.
