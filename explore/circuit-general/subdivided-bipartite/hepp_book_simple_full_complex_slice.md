@@ -34,4 +34,21 @@ For n=8, the pinned outer-source product is −80129311311209144307129276061361/
 
 Replay: python hepp_book_simple_full_complex_slice.py d, with d=5,7,9,11 and n=d−1. The default small degree is 7.
 
-In the same book examples the first physical one-dimensional integration itself is rigorously nonzero, not merely its differential class. The independent rational replay hepp_book_actual_interval.py reconstructs U and P over Q, fixes the interval from neighboring physical potentials, and supplies outward exact rational enclosures from 1,024 equal coordinate subintervals by Horner ranges and integer square-root bounds. In loop orders 4,6,8,10 respectively the physical q intervals are (1,4), (9,16), (25,36), (25,36), and the enclosing decimal ranges rounded outward are [1.35691e−5,1.38055e−5], [−1.47757e−10,−1.46762e−10], [4.37489e−14,4.62612e−14], [−1.01635e−19,−9.35413e−20] in the chosen ordered potential-coefficient sign convention. The eight-loop example thus has a nonvanishing actual intermediate physical subintegration and a nonzero final even-zeta value, despite its geometrically simple genus-three de Rham differential in that intermediate coordinate.
+In the same book examples the first physical one-dimensional integration itself is rigorously nonzero, not merely its differential class. The independent rational replay hepp_book_actual_interval.py reconstructs U and P over Q, fixes the interval from neighboring physical potentials, and supplies outward exact rational enclosures from 1,024 equal subintervals of the normalized physical q coordinate by Horner ranges and integer square-root bounds. In loop orders 4,6,8,10 respectively the physical q intervals are (1,4), (9,16), (25,36), (25,36), and the enclosing decimal ranges rounded outward are [1.35691e−5,1.38055e−5], [−1.47757e−10,−1.46762e−10], [4.37489e−14,4.62612e−14], [−1.01635e−19,−9.35413e−20] in the chosen ordered potential-coefficient sign convention. The eight-loop example thus has a nonvanishing actual intermediate physical subintegration and a nonzero final even-zeta value, despite its geometrically simple genus-three de Rham differential in that intermediate coordinate.
+
+## Global closure for every finite polynomial current word
+
+The same integration removes higher arithmetic complexity for all finite ordinary current words on this book graph, not just the unmarked example. Define x_i=1/s_i, γ₀=1/(1+Σx_i), and γ_i=x_i γ₀ for i≥1. Under the positive measure appearing in the bare calculation, the split fractions r_i are independent uniform variables and γ is independently Dirichlet(3/2,1/2,…,1/2) on the n-simplex. This follows directly from the x-to-γ Jacobian γ₀^(−n−1). Write D=λ₀+Σ_i λ_i(1−r_i), where λ₀ is the injection at terminal 0. The original oriented currents along the shared link and the first and second halves are, respectively,
+
+    y_shared = γ₀ D,
+    y_first,i = γ_i D − λ_i(1−r_i),
+    y_second,i = γ_i D + λ_i r_i.
+
+These follow from y_second−y_first=λ_i and the terminal voltage identity, followed by Kirchhoff at 0. They are polynomials in the integration variables, with no extra denominator. Thus compute any word by substituting those expressions, expanding, and applying the exact normalized moment rule
+
+    E[ (product γ_i^a_i) (product r_i^b_i (1-r_i)^c_i) ]
+       = (3/2)_(a_0) * product_(i≥1)(1/2)_(a_i)
+           / ((n+3)/2)_(sum a_i)
+         * product_i b_i! c_i! / (b_i+c_i+1)!.
+
+Here (a)_k is the rising factorial. Multiplication by the original bare coefficient gives the full answer, including its vanishing at some sources where the normalized measure remains well defined independently. Hence for every finite ordinary word the completed kernel is π^(n/2) times a rational polynomial in the injections. For example, with m=λ₀+(Σ_i λ_i)/2, the normalized shared-current moments are 3m/(n+3) and 15[m²+Σ_i λ_i²/12]/[(n+3)(n+5)]. The standalone hepp_book_marked_dirichlet.py checks 32 independent grounded-Laplacian configurations and the symbolic first and second marked moments across n=2,4,6,8. An arbitrary word can enrich the same original local hyperelliptic slice, but the global coefficient stays in this fixed elementary arithmetic class.
