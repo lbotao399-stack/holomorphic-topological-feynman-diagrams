@@ -1,6 +1,6 @@
 # Exact reductions and remaining gaps in holomorphic–topological diagrams
 
-> **Boundary normalization audit (in progress):** The absolute prefactor for articulated assemblies of separately normalized detached boundary blocks is being checked against the original real Schwinger measure. Until this audit is resolved, treat absolute glued amplitudes, their numerical enclosures, and corresponding quoted finite-width margins as provisional. Standalone block coefficients, normalized mixed-to-reference ratios, and the separate scalar period and differential-order results are not part of this check.
+> **Boundary normalization corrected:** The [original-measure articulation conversion](subject/foundations/defects/ARTICULATION_ORIGINAL_MEASURE_NORMALIZATION.md) supplies one factor of two per shared real site when assembling already normalized standalone blocks. A [direct digon-star calculation](subject/foundations/defects/DIGON_STAR_EXACT_FINITE_WIDTH.md) independently checks it and is exact at finite width. Standalone coefficients, relative ratios and the whole-graph error constants are unchanged.
 
 
 [New frontiers and exact amplitudes](figures/ht-exact-frontiers.svg) · [Earlier benchmark graphs](figures/ht-exact-benchmarks.svg)
@@ -88,3 +88,5 @@ These are selective graph-family results with pinned inputs and replays. They do
 
 - For the named boundary family, [certified finite-width nonzero profiles](subject/foundations/defects/MULTI_EAR_SPARSE_PROFILE_LOCALIZATION.md) require only two narrowed sites at rank eleven. The [centered bridge-source kernel and leaf cones](subject/foundations/defects/BRIDGE_SOURCE_BROAD_LEAF_CONES.md) give independent compatible source freedom. The [mixed-image asymptotic](subject/foundations/defects/MULTI_EAR_MIXED_ASYMPTOTIC.md) computes the leading heavy-tail correction to the reference ratio at increasing rank in the localization limit.
 - A [pure leading weight-15 graph combination](explore/circuit-general/three-by-three-join/period_q5_fixed_anchor_weight15_isolation.md) is constructed from three strict graph periods. An exact offline coaction determinant separates its new homogeneous direction without assuming numerical independence of ungraded graph values.
+
+- The [complete minimum-deficit-two direct cohort](explore/circuit-general/k5-minus-edge-half/k5_q19_min2_inverse_direct_values.md) contains 33,355 inverse-triangle coefficient pairs, independently replayed. The noninverse complement is a separate task.
