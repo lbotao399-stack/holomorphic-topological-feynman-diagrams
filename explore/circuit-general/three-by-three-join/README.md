@@ -111,4 +111,19 @@ Run `python3 explore/circuit-general/three-by-three-join/verify_join.py`. It rec
 
 The exhaustive positive-index census finds **1,071 labelled inputs**, representing **42** orbits under permutations preserving each of the two triples. Of these orbits, 28 have zero total deficit and 14 have unit total deficit. Every row in the [coefficient bank](k6_q5_slice.json) is exact. For 39 rows all three inversion vertices give the same result; the other three have one evaluated anchor each, and the unavailable routes require other prism values rather than giving disagreements. The three-channel rational coefficient matrix has rank three on the unit-deficit rows alone. Thus the scalar period span at this pole in this slice is exactly the rational span of \(1,\zeta(3),\zeta(5)\), without claiming the three numbers are linearly independent.
 
-Run `python3 explore/circuit-general/three-by-three-join/verify_k6_q5_slice.py`. In the [cold replay](k6_q5_slice.log), the program recomputed the labelled census, the anchor comparisons and the full coefficient bank. All 73 imported positive K5 leaf coefficient objects were also verified against the pinned q=5 table cited above. No completeness claim at q>5 or for other deficit signs.
+Run `python3 explore/circuit-general/three-by-three-join/verify_k6_q5_slice.py`. In the [cold replay](k6_q5_slice.log), the program recomputed the labelled census, the anchor comparisons and the full coefficient bank. All 73 imported positive K5 leaf coefficient objects were also verified against the pinned q=5 table cited above. This subsection concerns q=5 only.
+
+## Complete ten-loop K6 table at q=6 on the same slice
+
+There are **31,159 labelled inputs** and **976** orbits: 460 with zero total deficit, 388 with one, and 128 with two. All periods have exact coefficient vectors in the [first](k6_q6_slice_part1.json), [second](k6_q6_slice_part2.json) and [third](k6_q6_slice_part3.json) bank files. Direct inversion and stored smaller-core values cover 955 orbits. For the other 21, complete the signed five-position weights with an infinity vertex so each completed star sums to \(2q\). Moving a suitable vertex to infinity by inversion is an equality of the normalized unit-distance integrals and gives a frame using the available K5 or prism values. Every one of these 21 rows agrees across all three distinct outer inversion vertices; in the whole table the cold replay completes 862 rows at three vertices, 36 at two, and 78 at one. Unavailable comparisons do not signal disagreements.
+
+Run from the repository root, using the baseline commit named above for the K5 and prism data:
+
+```sh
+python3 explore/circuit-general/three-by-three-join/verify_k6_q6_slice.py \
+  explore/circuit-general/k5/tables/K5_q6.json \
+  explore/nonSP/verify/prism_forcer/periods.json \
+  explore/circuit-general/three-by-three-join/k6_q6_slice_part{1,2,3}.json
+```
+
+The input blobs are `e93d6a7f655d0f6541d8a112b0eb891855da89f9` and `1deb9de3e84350254d7b0264ecb79e6d748162cf`. The [cold receipt](k6_q6_slice.log) verifies the entire sorted rational bank, SHA-256 `9522c7a1834f3d272d4cc28543b3c09555189a6b31f5927ac5ce6544be4c0578`. Coverage means the three-nonnegative-deficit slice only; it is not a complete table of all K6 integrals.
