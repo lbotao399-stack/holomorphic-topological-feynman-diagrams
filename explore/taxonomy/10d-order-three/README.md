@@ -16,6 +16,8 @@ Together with [the cyclic case](sl2/README.md) and the
 [larger matrices](ce/README.md), the bare third-order anomaly
 fails the classical cocycle test for every $\mathfrak{sl}_N$ with $N\ge2$.
 
+The [closed-exchange calculation](exchange/) separates the rational and irrational parts. The coefficient of $\zeta(3)$ admits a [positive-jet counterterm in formal matrix traces](exchange/zeta.md), with [three explicit terms for the cyclic basis](exchange/primitive.md). For the rational part the two annulus insertions cancel root by root on a balanced stack. A [one-closed-field tree](exchange/lift.md) cancels the bare four-trace projection on a common momentum plane. The remaining coupled equations are open.
+
 ## Classical differential of the integrated term
 
 The [integrated third-order term](ce/README.md) fails the classical
