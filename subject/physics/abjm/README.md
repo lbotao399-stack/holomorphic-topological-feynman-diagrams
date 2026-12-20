@@ -11,6 +11,7 @@ The calculations here run from local operators to the gravitational action.
 * [Spin-two spectrum](graviton.md), [index and three-mode interactions](overlap.md) and [coupling to the full even radial tower](radial.md).
 * [Supersymmetric strings and fluctuation masses](strings.md), [a pole-to-equator string](string_flow.md) and [pulsating strings and scattering](pulsating.md).
 * [Positive Fermi gas at large rank](fermi.md) and [trial charges and the crossover Hessian](response.md).
+* [Massless RR and NS vector](vector.md) and [the bulk relative current and its contact term](contact.md).
 
 ## The first rank-dependent states
 
