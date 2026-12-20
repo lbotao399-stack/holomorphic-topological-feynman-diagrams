@@ -512,7 +512,7 @@ $T=1$, $D=H+1$; $\Theta_{\ell_1\ell_2\ell_3}$, $p_{\le3}$ as in Proposition~\ref
 \begin{proof}
 \eqref{eq:admissible} depends on $(H,T)$ via $D$; Proposition~\ref{prop:G2}, Steps 1--5, with $H\to D$:
 \begin{equation*}
-|V|=2D,\qquad |I|=2D+1,\qquad f(V(Z_{ij}))=D-\ell_k,\qquad \bar\ell_k=D-\ell_k,\qquad \textstyle\sum_{\substack{k\\\mathrm{paths}}}\bar\ell_k=D-1=H .\qedhere
+|V|=2D,\quad |I|=2D+1,\quad f(V(Z_{ij}))=(D-\ell_k)[\ell_k\ge2],\quad \bar\ell_k=D-\ell_k,\quad \textstyle\sum_{\substack{k\\\mathrm{paths}}}\bar\ell_k=D-1=H .\qedhere
 \end{equation*}
 \end{proof}
 \origin{replay: \Repo{subject/foundations/anomaly2/check_enum_T1.py} (all multigraphs with $|V|=2D$, $|I|=2D+1$, $H\le4$; pebble game at $D$; count $H\le40$).}
@@ -709,7 +709,7 @@ e_p-e_q,\ \kappa=0\ S\text{-internal}\ \Rightarrow\ \eqref{eq:A8int}. \qedhere
 \begin{theorem}[Series class]\label{thm:A8ser}
 $T=1$, $\kappa=0$, $H\ge1$, $n$ even; $\lambda^{i\ge2}$ arbitrary:
 \begin{equation*}
-Q\subset I\ \text{non-bridges},\qquad C_{\cdot e}=\sigma_eC_{\cdot e'},\ \ \sigma_e=\pm1\ \ (e,e'\in Q),\qquad j\in\R^I,\ \ \operatorname{supp}j\subset Q:
+Q\subset I\ \text{non-bridges},\quad e'\in Q\ \text{fixed},\quad C_{\cdot e}=\sigma_e C_{\cdot e'},\quad\sigma_e=\pm1\ \ (e\in Q),\quad j\in\R^I,\ \ \operatorname{supp}j\subset Q:
 \end{equation*}
 \begin{equation}\label{eq:A8ser}
 \rbox{\lambda^1=B^{\mathsf T}j\ \Longrightarrow\ \Omega_\Gamma\equiv0\quad\text{on }\R^I_{>0}}
@@ -741,7 +741,7 @@ $T=1$, $\kappa=0$, $H\ge1$, $n$ even:
 \begin{gather*}
 \text{(a)}\ \ P=u_0e_1u_1\cdots e_su_s,\ \ u_0\ne u_s,\ \ \deg u_k=2\ (0<k<s),\ \ e_k\ \text{non-bridges}:\\
 \operatorname{supp}\lambda^1\subset V(P)\ \Rightarrow\ \Omega_\Gamma\equiv0;\\
-\text{(b)}\ \ D=2,\ N=2n+1,\ 2\ell(S)<|S|\ \forall S:\ \ |Q|\ge2\ \Rightarrow\ Q=\{e_a,e_b\},\ \deg v=2;\\
+\text{(b)}\ \ D=2,\ N=2n+1,\ 2\ell(S)<|S|\ \forall S\ne\varnothing:\ \ |Q|\ge2\ \Rightarrow\ Q=\{e_a,e_b\},\ \deg v=2;\\
 \{p,q\}\subset\{a,v,b\}\ \Rightarrow\ \{p,q\}\subset V_S,\quad S\in\big\{I\setminus\{e_a,e_b\},\{e_a\},\{e_b\}\big\},\quad |S|=2\ell(S)+1 .
 \end{gather*}
 \end{corollary}

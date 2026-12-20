@@ -8,7 +8,7 @@ import math
 import re
 from collections import Counter, defaultdict
 from fractions import Fraction
-from itertools import combinations, permutations, product
+from itertools import combinations, pairwise, permutations, product
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -168,6 +168,37 @@ def split_orientation():
     )
 
 
+def theta_induced():
+    """Enumerate actual induced edges, including length-one omitted paths."""
+    cases = single = 0
+    for d in range(1, 42):
+        total = 0
+        for i in range(1, d + 1):
+            for j in range(i, d + 1):
+                k = 2 * d + 1 - i - j
+                if not j <= k <= d:
+                    continue
+                total += 1
+                cases += 1
+                lengths = (i, j, k)
+                paths = [
+                    [0] + [(a, v) for v in range(1, w)] + [1]
+                    for a, w in enumerate(lengths)
+                ]
+                edges = [(x, y) for p in paths for x, y in pairwise(p)]
+                assert len(edges) == 2 * d + 1
+                for a, w in enumerate(lengths):
+                    vertices = {v for b, p in enumerate(paths) if b != a for v in p}
+                    count = sum(x in vertices and y in vertices for x, y in edges)
+                    slack = d * len(vertices) - d - 1 - (d - 1) * count
+                    assert slack == (d - w) * (w >= 2)
+                    if w == 1:
+                        assert count == len(edges)
+                        single += 1
+        assert total == ((d + 2) ** 2 + 6) // 12
+    print("theta triples D=1..41", cases, "omitted single edges", single)
+
+
 def wall_order():
     """Triangle 0→1→2→0, root 0, unit times, only direction 1 a wall.
 
@@ -219,5 +250,6 @@ if __name__ == "__main__":
     manuscript()
     coefficients()
     split_orientation()
+    theta_induced()
     wall_order()
     d8()
