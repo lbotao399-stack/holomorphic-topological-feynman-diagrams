@@ -6,7 +6,7 @@ Use the two-site Neumann graph and its fully removed Ward kernel as in [the two-
 \mathcal K(p,q)
 =-\frac{8\pi}{105}\lambda_2
  \left[4\lambda_1(pA)^2+(\lambda_1+10\lambda_0+5\lambda_2)(qA)^2\right]\log(1/v)
-+ o\!\left(v^2\log(1/v)\right).
++ O(v^2).
 \quad}
 \]
 This is uniform in the direction of approach, including the diagonals and axes. The \(q\)-axis coefficient is computed below independently of the previously known junction coefficient. The leading logarithm need not have a definite sign in the two holomorphic sources, and if its quadratic coefficient happens to cancel this estimate does not identify the next term. This is a fully removed normalized Schwinger amplitude, not a contact prescription.
@@ -48,7 +48,7 @@ Put \(\bar U_A(x)=\int_\mathbb R U(x,u)du\), odd in x. For positive x, scale \(x
 \tag{*}
 \]
 The factor −4 comes from the leading two centered sums and the two identical image terms after integrating u. This limit is not a pointwise expansion at a degenerating angular boundary only. To justify it, for \(|u|\ge\delta>0\) the standard Laplace majorant supplies domination; for large \(|u|\) it gives \(O(u^{-2})\) after dividing by \(\epsilon_x^2\). Near u=0, the distances \(1\pm u\) stay away from zero. In the first term use
-\(Y/\Delta\le X^{-1}Y/(Y+b)\) and \(\int D_b^+Y/(Y+b)\,db\le C\sqrt Y\) for \(Y\le1\); for \(Y\ge1\) instead use \(Y/\Delta\le1/(X+b)\), whose D integral is \(O(X^{-1/2})\). If \(|u|\ge2\epsilon_x\), the resulting small-Y estimate grows at most as \(1+|\log|u||\). If \(|u|\le2\epsilon_x\), the u-integral of \(|S_Y|/\epsilon_x\) is bounded by \(C\min(Y^{-1/2}/\epsilon_x,\epsilon_x Y^{-3/2})\); after multiplication by \(\sqrt Y\) its small-Y integral is \(O(\epsilon_x[1+|\log\epsilon_x|])\). For the second term the D difference supplies \(C|u|d^{-3/2}e^{-c/d}\), and the Y time-integral of \(|S_Y|/\epsilon_x\) is \(O(1/|u|)\) outside that thin collar and \(O(1/\epsilon_x)\) inside it. The b time integral of \(|F_b^-|\) is bounded. These estimates make the neighborhood of u=0 uniformly negligible in the limit. The remaining a,d times have endpoint-separated Gaussian factors and are integrable. Thus (*) is a valid scaled spatial tail coefficient.
+\(Y/\Delta\le X^{-1}Y/(Y+b)\) and \(\int D_b^+Y/(Y+b)\,db\le C\sqrt Y\) for \(Y\le1\); for \(Y\ge1\) instead use \(Y/\Delta\le1/(X+b)\), whose D integral is \(O(X^{-1/2})\). If \(|u|\ge2\epsilon_x\), the resulting small-Y estimate grows at most as \(1+|\log|u||\). If \(|u|\le2\epsilon_x\), the u-integral of \(|S_Y|/\epsilon_x\) is bounded by \(C\min(Y^{-1/2}/\epsilon_x,\epsilon_x Y^{-3/2})\); after multiplication by \(\sqrt Y\) its small-Y integral is \(O(\epsilon_x[1+|\log\epsilon_x|])\). For the second term the D difference supplies \(C|u|d^{-3/2}e^{-c/d}\), and the Y time-integral of \(|S_Y|/\epsilon_x\) is \(O(1/|u|)\) outside that thin collar and \(O(1/\epsilon_x)\) inside it. The b time integral of \(|F_b^-|\) is bounded. These estimates make the neighborhood of u=0 uniformly negligible in the limit. The remaining a,d times have endpoint-separated Gaussian factors and are integrable. Thus (*) is a valid scaled spatial tail coefficient. Quantitatively, on \(|u|\ge\delta>2\epsilon_x\) the centered Taylor remainders cost at most C(ε_x/δ)^2 times the same integrable envelopes: the extra heat derivative powers are absorbed by the Gaussian at cost 1/u². On the complement the displayed estimates give C[δ(1+log(1/δ))+ε_x(1+log(1/ε_x))]. Taking δ=ε_x^(2/3) therefore bounds the error in the normalized tail coefficient by O(ε_x^(2/3)(1+log(1/ε_x))).
 
 ## Exact evaluation of the tail coefficient
 
@@ -68,9 +68,9 @@ In (*) the factor \(h_b\delta(1-u)-h_d\beta u\) equals \(-\beta\delta(C-Bu)/D\),
 The inner two integrals give \(\sqrt\pi(3\kappa\mu-21\kappa-2\lambda_1)/105\); the final integral gives \(-8\pi^2(10\kappa+\lambda_1)/105\). Hence
 \[
 \bar U_A(x)=-\frac{8\pi^2}{105}(10\lambda_0+5\lambda_2+\lambda_1)\,\frac{A^2}{x^2}
-+o(A^2/x^2)\qquad (x\to+\infty).
++O\!\left(\frac{A^2}{x^2}(A/x)^{2/3}[1+\log(x/A)]\right)\qquad (x\to+\infty).
 \]
-The branch-axis Ward sign is \(+\lambda_2q/(2\pi)\int\sin(qx)\bar U_A(x)dx\). For an odd tail \(c/x^2\), the sine integral has leading \(2c q\log(1/|q|)\) by splitting at \(1/|q|\) and using the linear sine term. The spatial core remainder is lower order. This proves the new logarithmic coefficient with its orientation and supplies the joint formula above. Replacing the two axis logarithms by the common \(\log(1/v)\) changes at most \(O(v^2)\), since \(s^2\log(1/s)\) is bounded for \(0<s\le1\).
+The branch-axis Ward sign is \(+\lambda_2q/(2\pi)\int\sin(qx)\bar U_A(x)dx\). For an odd tail \(c/x^2\), the sine integral has leading \(2c q\log(1/|q|)\) by splitting at \(1/|q|\) and using the linear sine term. After subtraction of the explicit inverse-square tail, the spatial remainder has a finite first absolute moment; its sine integral is therefore \(O(q)\). This gives an \(O((qA)^2)\) amplitude remainder. This proves the new logarithmic coefficient with its orientation and supplies the joint formula above. Replacing the two axis logarithms by the common \(\log(1/v)\) changes at most \(O(v^2)\), since \(s^2\log(1/s)\) is bounded for \(0<s\le1\).
 
 ## Replay
 
