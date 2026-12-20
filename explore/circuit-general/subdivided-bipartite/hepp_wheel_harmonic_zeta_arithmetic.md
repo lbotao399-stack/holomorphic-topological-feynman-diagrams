@@ -128,3 +128,7 @@ The [exact harmonic quadrature replay](hepp_wheel_exact_harmonic_quadrature.py) 
     ].
 
 Its terms cancel to a small positive value, about 3.59809·10^−13. The rational functional reproduces the independent high-precision Laurent modular value 20175407 at modulus 100000007 with assigned sqrt(pi)=137 and corresponding even zeta powers, and the simpler exact controls match full Laurent arithmetic. The remaining weighted six-loop W5 combination can be evaluated by applying the **same** 80-mode functional to the actual summed mode values. The large weighted coefficient extraction is in progress and is not represented as already evaluated.
+
+## Relation to existing wheel evaluations
+
+[Borinsky and Schnetz, *Recursive computation of Feynman periods*, §3.9 and equation (3.9)](https://doi.org/10.1007/JHEP08(2022)291) already derive a Gegenbauer one-mode evaluation and the odd/even zeta parity for a specific dimension-dependent weighted wheel family. The parity phenomenon itself is not a novelty claim. The calculation here allows arbitrary compatible positive integral rim raw Schwinger powers at half-integral q, gives a finite pole-order bound for the one-half-spoke case, and applies it to the original signed holomorphic–topological six-loop amplitude. An ordinary-wheel period and the signed graph after summing all its Wick and Schwinger boundary terms are different objects.
