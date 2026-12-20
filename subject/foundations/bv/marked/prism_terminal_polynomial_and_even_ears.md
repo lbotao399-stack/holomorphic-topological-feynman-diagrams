@@ -1,5 +1,7 @@
 # Exact full terminal polynomial of the four-loop prism and a nonzero even-loop ear family
 
+[Diagram and exact angular density](../../../../figures/prism-terminal-angular-kernel.svg)
+
 Use ordered prism edges \(01,02,03,12,14,25,34,35,45\), root 5, physical mark 25, relative holomorphic test \((z_0-z_2)^2z_4^2\), and divide the normalized pairing by two, exactly as for bare q. The terminal normal is \(t=(u_2-u_5)/r_{25}\). For a scalar angular test \(f(t)\) the normalized value is \(\int_{-1}^1 f(t)P(t)\,dt/2\), where the complete even polynomial is
 \[
 \begin{split}
