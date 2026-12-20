@@ -60,6 +60,12 @@ Here $J_j$ is the current on sheet $j$ and derivatives act to the right. Both re
 
 For three sheets with the free centre removed, the [cubic current](spin3.md) has a sixth pole in its self-product with coefficient $\kappa(12d^2-\kappa)(15d^2-4\kappa)/9$. At $x/y=-5/3,-3/5$ only poles two and one survive. At $x/y=-4/3,-3/4$ the fourth pole also survives. These calculations use the charged Heisenberg factor of the boundary and impose no simple quotient.
 
+### Compact M2 chains
+
+For the $z_1$ boundary put $N=Q_5$ and $a=-1-y/x$. Take a chain of adjacent endpoints with opposite total charge at the origin. If $\ell=Na+1$ is an integer at least two and $a$ is nonintegral, its [compact period](PERIOD.md) equals the [$\partial^{-1}$ coefficient of the fractional operator](chain.md) divided by the rising factorial $(-(N-1)a)_\ell$. This is a nonzero singular state in the [vacuum radical](radical.md). A contour keeping every insertion distinct exists for this state exactly when $\gcd(N,\ell-1)=1$.
+
+At [positive integer order](INTEGER.md) the same chain instead produces $N-1$ independent highest states outside the ordinary vacuum algebra. In a basis of successive differences, the same-plane screening matrix is the type-$A_{N-1}$ Cartan matrix. The opposite-plane screenings all vanish.
+
 ### Gauging and higher levels
 
 For the [shifted cotangent theory](M5_HEAT.md#local-perturbative-equation) of $E(3|6)$ with free tensor matter and the stated classical currents, a connected contact has at most one loop. The shifted adjoint cancels exactly 26 tensors. The [two higher classical currents](M5_HEAT.md#explicit-correction-at-arbitrary-gauge-functions) are needed off shell. At 26 tensors the flat local graph master equation holds at every order. An interacting tensor-branch anomaly of nonzero total squared Weyl vector cannot be cancelled by changing the number of these ghosts or free tensors.
@@ -68,4 +74,4 @@ Each [supergravity level](tower.md) $p\ge2$ contributes $-2(6p(p-1)+1)$ free fou
 
 ### Recompute
 
-Run `bash replay.sh` here. The checks use Python 3, python-flint, SymPy, the repository's `htk` package and a C++17 compiler. Assertions must be enabled. [Ward check](ward.log), [word reconstruction](words.log) and [independent audit](ward/check.log), [heat](heat.log) and [field-strength replay](m5_heat.log), [cycle tests](cycles.log), [linear current](branch.log) and [sign control](m5_gs.log), [finite tower](restriction.log), [inflow](inflow.log), [source and line](transfer.log), [separate cutoffs](radial.log), [M2 source](m2_charge.log), [screenings](screening.log), [cubic](spin3.log), [fractional product](fractional.log), [singlets](resonance.log). The independent audits are AI calculations. [Source versions](sources.sha256) can be checked against the respective arXiv PDFs.
+Run `bash replay.sh` here. The checks use Python 3, python-flint, SymPy, the repository's `htk` package and a C++17 compiler. Assertions must be enabled. [Ward check](ward.log), [word reconstruction](words.log) and [independent audit](ward/check.log), [heat](heat.log) and [field-strength replay](m5_heat.log), [cycle tests](cycles.log), [linear current](branch.log) and [sign control](m5_gs.log), [finite tower](restriction.log), [inflow](inflow.log), [source and line](transfer.log), [separate cutoffs](radial.log), [M2 source](m2_charge.log), [screenings](screening.log), [cubic](spin3.log), [fractional product](fractional.log), [singlets](resonance.log), [compact contours](period.log), [local currents](chain.log), [integral orders](integer.log), [quartic](radical.log). The independent audits are AI calculations. [Source versions](sources.sha256) can be checked against the respective arXiv PDFs.

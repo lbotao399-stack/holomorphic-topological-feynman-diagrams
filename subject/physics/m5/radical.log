@@ -1,0 +1,10 @@
+single 0 -3*kappa*(N - 3)*(N**2*d**2 - 9*N*d**2 + 3*kappa)/(2*N)
+single 1 9*d**2*kappa*(N - 5)*(N - 3)*(N - 2)/(2*N)
+single 2 -3*d**2*kappa*(N - 3)*(N**2 - 15*N + 30)/(2*N)
+double -9*kappa**2*(N - 3)/N
+fourth pole / cubic 3*kappa*(N - 3)*(N**2*d**2 + 3*N*d**2 - 9*kappa)/(2*N)
+sheets 2 central -22/5 W terms 0 spin four terms 5 all poles pass
+sheets 3 central -10 W terms 6 spin four terms 0 all poles pass
+sheets 4 central -114/7 W terms 17 spin four terms 50 all poles pass
+sheets 5 central -23 W terms 34 spin four terms 105 all poles pass
+sheets 6 central -30 W terms 58 spin four terms 188 all poles pass

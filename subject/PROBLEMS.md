@@ -169,6 +169,8 @@ Higher couplings of the quantum line from ordered Ward integrals; other defect f
 
 2026-12-20 — On the separated branch the [M2 boundary](physics/m5/M2_CHARGE.md) fixes the two line charges by the sourced propagator and by the surface exponential. Both require the same [ordering of the elementary factors](physics/m5/screening.md) and annihilate the [fractional product](physics/m5/fractional.md) at every order. The [three-sheet calculation](physics/m5/spin3.md) separates the cubic degeneracies at $c_L=0,-22/5$ after removing the free centre. At opposite weights the [joint kernel](physics/m5/resonance.md) in the neutral current sector is freely spanned by ordered products of derivatives of the ordinary coefficients.
 
+2026-12-20 — A [compact chain of adjacent M2 endpoints](physics/m5/PERIOD.md) at nonintegral order $a=-1-y/x$ and positive integer $Q_5a$ gives the [fractional Miura residue](physics/m5/chain.md) with its exact gap integral. This is a vacuum singular state. The [spin-four relation](physics/m5/radical.md) retains the finite Wick term. At [positive integer order](physics/m5/INTEGER.md) the compact periods are instead detected outside the vacuum algebra by a matrix of determinant $Q_5$.
+
 **C6 (Open–closed and Kodaira–Spencer)** [partial] (Paper II)
 The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange graphs on $\mathbb C^3$; fifth-order matrix elements on $\mathbb C^{3|2}$ and the fourth-order colour-valued square on $\mathbb C^{4|1}$.
 
