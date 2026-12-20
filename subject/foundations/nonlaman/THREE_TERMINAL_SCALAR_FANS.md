@@ -268,3 +268,83 @@ for n in [0,1,2,3,5,8]:
     assert abs(mpq(A[n])+mpq(B[n])*Lstar-checked) < mp.mpf('1e-32')
     print(n, mp.nstr(checked,30))
 ```
+
+## Isosceles extension: two different cyclotomic constants at 90 and 120 degrees
+
+Take \(a=b=0,c=n\) in the graph and set \(B=\|x-r\|^2=\|y-r\|^2>0\), \(h=\|x-y\|^2/B\). Write \(d=1-h/4\), distinct from the path count \(a\) above. The result applies to \(0<h<4\) and \([X,Y]\ne0\). Its exact coefficient is
+\[
+[\alpha_1\cdots\alpha_n]\mathcal A
+=\frac{\epsilon_n[X,Y]}{B^{n+2}}\frac{n(n+1)}{h}\,I_n(h),
+\quad
+I_n(h)=\int_0^1dt\int_0^1dw\,\frac{w^n(1-w)}{1-w+w\,h t(1-t)}.
+\]
+Indeed \(p=(1-s)t,q=(1-s)(1-t)\) has absolute Jacobian \(1-s\); factor \(Q=B(1-s)[s+(1-s)h t(1-t)]\). With \(w=s/[s+(1-s)h t(1-t)]\), put \(T=h t(1-t)\) and \(g=1-w+wT\), so \(s=wT/g\), \(1-s=(1-w)/g\), and \(ds=T\,dw/g^2\). Direct substitution leaves \(B^{-n-2}h^{-1}w^n(1-w)/g\).
+
+Set \(R=1-T=d+h(t-1/2)^2\) and \(C_h=\int_0^1(\log T)/R\,dt\). The rational moment recurrence is
+\[
+2d(n+3)I_{n+2}(h)
+=[2(d+1)(n+2)+1-2d]I_{n+1}(h)-(2n+1)I_n(h)-\frac1{(n+1)(n+2)}.
+\]
+To derive it, generalize the equilateral \(F\) above to \(\int_{-1/2}^{1/2}dx/[1-w(d+hx^2)]\). The very same integration of \(\partial_x[x/(1-w(d+hx^2))]\) gives \((1-2dw)F+2w(1-dw)F'=1/(1-w)\). Integrate the resulting \(G=(1-w)F\) equation against \(w^n\), with the same zero endpoint products. Initial values are
+\[
+I_0=\frac{\log h}{2d}+\left(\frac{1}{2d}-1\right)C_h,
+\qquad
+I_1=\frac{1}{4d}+(P+Q_1)\log h+Q_1 C_h,
+\quad P=\frac1{4d},\quad Q_1=\frac{3-4d}{8d^2}.
+\]
+For direct verification, take \(x=t-1/2\). The derivatives of \(U_0=x/(2dR)\) and \(U_1=x(P/R^2+Q_1/R)\) are the logarithmic prefactors \(T/R^2\) and \(T/R^3\) minus, respectively, \((1/(2d)-1)/R\) and \(Q_1/R\). Expand \(J_n=(U_n\log T)'+c_n\log T/R+G_n\) for these two values only. For \(n=0\), \(G_0=1/[4d\,t(1-t)]\). For \(n=1\), \(G_1=(P+Q_1)/[2t(1-t)]+1/(2R^2)-1/(4dR)\). The endpoint poles cancel the logs in the explicit derivative term, leaving \([U_n(1)-U_n(0)]\log h\), since \(T\sim ht\) and \(h(1-t)\). The remaining rational integral for \(n=1\) is \(1/(4d)\), from \(\partial_t(x/R)=-1/R+2d/R^2\).
+
+For the period, put \(\phi=\arcsin(\sqrt h/2)\in(0,\pi/2)\), and on the positive half of the centered interval use \(t-\frac12=\sqrt{d/h}\tan u\). The range is \(0<u<\phi\). Then \(dt/R=du/\sqrt{dh}\) and
+\[
+T=\frac{\sin(\phi+u)\sin(\phi-u)}{\cos^2u},\qquad
+C_h=\frac2{\sqrt{dh}}\left[\int_0^{2\phi}\log\sin v\,dv-2\int_0^\phi\log\cos v\,dv\right].
+\]
+Both logarithms are ordinary real logs on the open intervals because \(0<2\phi<\pi\); endpoints have only integrable logarithms. The Clausen derivative \(d\operatorname{Cl}_2(v)/dv=-\log|2\sin(v/2)|\) gives
+\[
+C_h=-\frac{\operatorname{Cl}_2(4\phi)+2\operatorname{Cl}_2(\pi-2\phi)}{\sqrt{dh}}
+=-\frac{2\operatorname{Cl}_2(2\phi)}{\sqrt{dh}},
+\]
+using \(\operatorname{Cl}_2(\pi-v)=\operatorname{Cl}_2(v)-\tfrac12\operatorname{Cl}_2(2v)\). There is no complex logarithm branch choice. The endpoint \(h=4\) is excluded: \(d=0\), the pinned triangle is diametric and collinear, and \([X,Y]=0\). Neither the displayed recurrence divided by \(d\) nor its initial-value expressions should be evaluated at \(h=4\). The integral for each \(I_n(h)\) itself has a finite limit as \(h\to4^-\), by \(0<(1-w)/(1-w+wT)\le1\); individual constituent expressions with \(1/d\) are ill-conditioned there. The \(h=0\) configuration has coincident terminals and is also excluded.
+
+Examples for one loop, each normalized by \([X,Y]/B^4\):
+\[
+\begin{array}{c|c|l}
+h&\text{angle at }r&\text{coefficient}\\\hline
+1&60^\circ&20/9-(4/3)L(2,\chi_{-3})\\
+2&90^\circ&5/2+5\log2-6\,\operatorname{Cl}_2(\pi/2)\\
+3&120^\circ&20/3+34\log3-56L(2,\chi_{-3})
+\end{array}
+\]
+At \(h=2\), \(\operatorname{Cl}_2(\pi/2)\) is Catalan's constant by its sine series. For each rational \(h\in(0,4)\), all coefficients lie in the rational span of \(1,\log h,C_h\). This is a constructive evaluation of this oriented source coefficient only, not a statement about arithmetic independence.
+
+### Isosceles verification replay
+
+The following reproduces elementary one-dimensional quadratures independently of the moment recurrence at \(h=2/5,1,2,3,18/5\) and \(n=0,1,2,5,8\). It independently checks the \(C_h\) identity by direct quadrature and hard-checks the three exact symbolic one-loop reductions against their independently quadrature-verified recurrence values. Expected normalized values in increasing \(h\) begin \(3.66308971130211566855,\ 1.18048567169357382639,\ 0.46994233773641245675,\ 0.26654935917916354954,\ 0.20512714649898369001\).
+
+```python
+import mpmath as m
+m.mp.dps = 45
+Gcat = m.catalan
+Lstar = 2*m.im(m.polylog(2,m.exp(2j*m.pi/3)))/m.sqrt(3)
+exact = {1:m.mpf(20)/9-m.mpf(4)/3*Lstar,
+         2:m.mpf(5)/2+5*m.log(2)-6*Gcat,
+         3:m.mpf(20)/3+34*m.log(3)-56*Lstar}
+for h in map(m.mpf, ['0.4','1','2','3','3.6']):
+    d = 1-h/4
+    C = -2*m.im(m.polylog(2,m.exp(2j*m.asin(m.sqrt(h)/2))))/m.sqrt(d*h)
+    assert abs(C-m.quad(lambda t:m.log(h*t*(1-t))/(1-h*t*(1-t)),[0,m.mpf('.5'),1])) < m.mpf('1e-40')
+    P, Q1 = 1/(4*d), (3-4*d)/(8*d*d)
+    I = [m.log(h)/(2*d)+(1/(2*d)-1)*C, 1/(4*d)+(P+Q1)*m.log(h)+Q1*C]
+    for n in range(7):
+        I.append(((2*(d+1)*(n+2)+1-2*d)*I[-1]-(2*n+1)*I[-2]-1/(m.mpf(n+1)*(n+2)))/(2*d*(n+3)))
+    def G(w):
+        if w == 0: return m.mpf(1)
+        if w == 1: return m.mpf(0)
+        a = 1-d*w
+        return 2*(1-w)*m.atanh(m.sqrt(h*w/a)/2)/m.sqrt(h*w*a)
+    for n in [0,1,2,5,8]:
+        assert abs(m.quad(lambda w:w**n*G(w),[0,m.mpf('.5'),1])-I[n]) < m.mpf('1e-37')
+    if h in exact:
+        assert abs(6*I[2]/h-exact[h]) < m.mpf('1e-40')
+    print(m.nstr(h),m.nstr(6*I[2]/h,33))
+```
