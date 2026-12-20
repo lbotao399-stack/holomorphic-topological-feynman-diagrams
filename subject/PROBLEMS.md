@@ -183,6 +183,8 @@ Higher couplings of the quantum line from ordered Ward integrals; other defect f
 
 2026-12-20 — [Simplicity for arbitrary common divisor](physics/m5/descent.md) removes the denominator restriction using the same affine presentation. The [reduced adjoint](physics/m5/adjoint.md) is cyclic. At $\gcd(N,M)>1$ the simple algebra has a positive-dimensional family of point leaves. [Crossings](physics/m5/twist.log), [descendant ranks](physics/m5/adjoint.log), [strict lower terms](physics/m5/descent.log).
 
+2026-12-20 — The [two-line exchange](physics/m5/exchange.md), [arbitrary number of crossings](physics/m5/braid.md) and [two-screening connection](physics/m5/recouple.md) determine the M2 braid action. For all coprime $N,M\ge2$ the [four-point projective image](physics/m5/infinite.md) is infinite. [Cyclotomic matrices](physics/m5/braid.log), [growing commutators](physics/m5/infinite.log).
+
 **C6 (Open–closed and Kodaira–Spencer)** [partial] (Paper II)
 The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange graphs on $\mathbb C^3$; fifth-order matrix elements on $\mathbb C^{3|2}$ and the fourth-order colour-valued square on $\mathbb C^{4|1}$.
 
