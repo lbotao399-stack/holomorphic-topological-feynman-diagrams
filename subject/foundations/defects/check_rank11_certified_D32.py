@@ -50,10 +50,10 @@ def calc(n):
  den=n**10*L
  return Q(lo,den),Q(hi,den),Q(mlo,den),Q(mhi,den)
 for n in (32,):
- t=time.time();a,b,c,d=calc(n);print(n,a,b,c,d, *map(float,(a/20,b/20,c/b,d/a,(a+2*c)/6480,(b+2*d)/6480)),time.time()-t,flush=True)
+ t=time.time();a,b,c,d=calc(n);print(n,a,b,c,d, *map(float,(a/20,b/20,c/b,d/a,(a+2*c)/1620,(b+2*d)/1620)),time.time()-t,flush=True)
 
 assert (a,b,c,d)==(Q(120549532733590594701,590295810358705651712),Q(333677212094715038509,1180591620717411303424),Q(345706461806179835,73786976294838206464),Q(52028981248465748155,295147905179352825856))
 assert Q('0.01021094260014')<a/Q(20)<b/Q(20)<Q('0.01413177961961')
 assert c/b>Q('0.0165768')
-assert Q('0.00003296130315')<(a+2*c)/6480<(b+2*d)/6480<Q('0.00009802433381')
+assert Q('0.00013184521260')<(a+2*c)/1620<(b+2*d)/1620<Q('0.00039209733524')
 print('Exact D32 integer certificates verified.')
