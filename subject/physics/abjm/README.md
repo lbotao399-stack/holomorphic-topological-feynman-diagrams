@@ -18,6 +18,7 @@ The calculations here run from local operators to the gravitational action.
 * [Bethe root complementation](complement.md), [the extra pole branches](branches.md) and [a genus-two character](characters.md).
 * [Octahedron recurrence](octahedron.md), [generic vacua at arbitrary ABJ ranks](vacua.md) and [rectangular and mobile mass-deformed vacua](mass_vacua.md).
 * [Mobile Bethe roots and the MacMahon bound](mobile.md), [Hermite splitting and the two conifold chambers](mobile_lift.md) and [three mobile pairs](intersection.md).
+* [All-rank polynomial continuation](continuation.md) and [the matrix at a Bethe collision](inner.md).
 
 ## The first rank-dependent states
 
