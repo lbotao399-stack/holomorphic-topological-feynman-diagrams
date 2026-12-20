@@ -20,10 +20,12 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 | arXiv:2211.06417 Bittleston | 59 | 34 (13) | 0 | 22 | 3 |
 | arXiv:2201.02595 Costello–Paquette | 50 | 19 (12) | 4 | 25 | 2 |
 | arXiv:2204.05301 Costello–Paquette | 36 | 22 (16) | 0 | 11 | 3 |
-| arXiv:2306.01039 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (semi-chiral) | 45 | 8 (2) | 6 | 29 | 2 |
-| total | 669 | 418 (145) | 65 | 142 | 44 |
+| arXiv:2306.01039 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (semi-chiral) | 45 | 10 (4) | 2 | 29 | 4 |
+| total | 669 | 420 (147) | 61 | 142 | 46 |
 
 ## Subsequent reproductions
+
+2026-12-20 — [Semi-chiral planar and open-adjoint checks](../verification/v12planar/). At weight $pq$ two even classes and one odd class contribute to the same index coefficient. The proof of bootstrap uniqueness states the extra hypothesis on open colour slots.
 
 2026-12-20 — [Wang–Williams](../verification/v12orientation/README.md). Direct heat integration and the one-edge boundary update 8–10. Row 16 holds after correcting the inverse power in the proof and using derivatives in the boundary charts.
 
@@ -867,19 +869,19 @@ Companion repo = local read-only clone ~/claude_work/qlr_repo of quantum-lifts-r
 | 19 | (187) | $Q_1(b_Ac^B)=-(\partial_\alpha c^A\partial^\alpha c^B-\delta^B_A\partial_\alpha c_D\partial^\alpha c^D)$ | reproduced · `subject/literature/repro3_semichiral.log:4` · [lit3_sc] PASS · (187), same Q_1 normalization as (186) |
 | 20 | (188)–(190) | $Q_1(\partial^nb_A\partial^mc_B)=-C_2\mathcal F+C_1\frac{2\epsilon_{ADE}\epsilon_{BCE}}{m_1+m_2+2}\mathcal G$, $\mathcal G=\sum_{k,l}\binom{m_1}k\binom{m_2}l\frac{[\dots]}{k+l+1}$; $C_2=0$, $C_1=-2$ | REPO disagrees · `subject/literature/repro3_semichiral.log:6-9` · [lit3_sc] PASS · C_2 = 0 and (188) at n=0 reproduced (81/81, (189) 36/36); prefactor: printed 2C_1, computed C_1 εε/(m1+m2+2) ((C.4)/(C.5)); n ≠ 0: printed G fails 363/369, computed Σ_j C(n,j)(−1)^\|j\|∂^{n−j}[(188) at n=0, m+j] 369/369 (e.g. ∂₁²c∂₁∂₂c in Q_1(∂₁b₁∂₁c₁): printed (2/3)C_1, computed C_1/2) |
 | 21 | §3.2.3, (191), (192) | $Q_1^2\ne0\Rightarrow Q_2\ne0$; $Q_2(b_Ab^Ab_Bb^B)=\frac{20C_1^2}3\epsilon_{ABC}b^A\partial_\alpha\partial_\beta b^B\partial^\alpha\partial^\beta c^C$; $Q_2(b^2\partial c\cdot\partial c)=-\frac{10C_1^2}9\epsilon_{ABC}\partial_\alpha c^A\partial^\alpha[\dots]$ | REPO disagrees · `subject/literature/repro3_semichiral.log:11,13-14` · [lit3_sc] PASS · Q_1² ≠ 0 ⇒ Q_2 ≠ 0 reproduced; (191): printed 20C_1²/3, computed 5C_1²/3 (representative-independent; ratio 4 = square of the row-20 factor 2); (192): representative-dependent, engine 5C_1²/18 vs printed −10C_1²/9 |
-| 22 | §3.2.3 | $\{Q_0,Q_1\}=0$ fixes $Q_1$ up to 2 coefficients; (72)/(73) solved uniquely through 3 loops for $SU(2)$ | not reproduced (ansatz space behind "up to 2 coefficients" not specified; partial: one solution with C_2 = 0 satisfies (73) for n ≤ 2, `subject/literature/repro3_semichiral.log:11` · [lit3_sc] PASS) |
+| 22 | §3.2.3 | $\{Q_0,Q_1\}=0$ fixes $Q_1$ up to 2 coefficients; (72)/(73) solved uniquely through 3 loops for $SU(2)$ | reproduced (qualified) · [Open-colour proof](../verification/v12planar/bootstrap.md) uses translation covariance, the subset rule and the equation on open adjoint jets. Relative invariants alone are a weaker hypothesis. [Ranks](../verification/v12planar/checks.log). |
 | 23 | (79), §4.1 | SQCD flavour symmetry enhanced to $SU(N_f\lvert N_f)$, or $P(2N_f-1)$ for $SU(2)$; $\mathrm{Tr}\,b^2$ not closed | inapplicable (symmetry algebra) |
 | 24 | (80)–(82) | $C=c+\varepsilon_i\gamma^i-\frac12\epsilon^{ijk}\varepsilon_i\varepsilon_j\beta_k-\varepsilon_1\varepsilon_2\varepsilon_3b$, $Q_0C=\frac12[C,C]$ | inapplicable (tree-level superfield) |
 | 25 | (83)–(105) | brane $A_\infty$ presentations; KW $W=x_1y_1x_2y_2-x_1y_2x_2y_1$; $\mathcal N=2$ algebra $T^*[2]\mathfrak g\oplus\Pi R$ | inapplicable (algebraic presentations) |
 | 26 | (112)–(117) | $\mathrm{Tr}[dC]^n=d\varepsilon^nA_n+dz_\alpha d\varepsilon^{n-1}B_{n-1,\alpha}+dz^1dz^2d\varepsilon^{n-2}C_{n-2}+\dots\frac1n\partial A_n+\dots\frac1{n-1}\partial B$ | inapplicable (tree-level algebra) |
 | 27 | (118)–(125) | LQT $H(\mathfrak{gl}_\infty(A'))\cong\mathrm{Sym}(HC^\vee[-1])$; relative large-$N$ cohomology $=\mathrm{Sym}^\bullet(V^\vee[-1])$, $V$ as in (125) | inapplicable (cyclic homology) |
-| 28 | (128), (129) | $Q_1A_n\sim n\,\mathrm{Tr}\,b^{n-2}\partial_\alpha b\partial^\alpha c$; planar $Q_1A_n=\frac{2n}{n-1}\partial_\alpha B^\alpha_{n-1}$ | not reproduced (planar large-N computation; not run) |
-| 29 | §5.2 | planar $SU(N)$: $Q_1C_n=0$; only $C_n$ survive; derivatives of $C_n$ exact | not reproduced (planar large-N computation; not run) |
+| 28 | (128), (129) | $Q_1A_n\sim n\,\mathrm{Tr}\,b^{n-2}\partial_\alpha b\partial^\alpha c$; planar $Q_1A_n=\frac{2n}{n-1}\partial_\alpha B^\alpha_{n-1}$ | REPO disagrees · [Adjacent colour contraction](../verification/v12planar/README.md) in the normalization of (C.3–4) with the stated planar scaling gives $-n/(n-1)$, requiring an extra overall factor $-2$ to obtain (5.21). [Replay](../verification/v12planar/checks.log). |
+| 29 | §5.2 | planar $SU(N)$: $Q_1C_n=0$; only $C_n$ survive; derivatives of $C_n$ exact | reproduced (qualified) · [Planar single traces](../verification/v12planar/README.md). $B_{n,\alpha}$ maps to a derivative of $C_{n-1}$. Coprimality leaves the undifferentiated $C_n$. [Replay](../verification/v12planar/checks.log). |
 | 30 | (130)–(139) | $\pi_{br}=N\,w^{-1}\partial_{z_1}\wedge\partial_{z_2}$; couplings $\frac N{n!}\mathrm{Tr}\,b^n\partial_w^{n-1}\beta$, $\frac1{(n-1)!}B_{n,\alpha}\partial_w^{n-1}\mu_\alpha$, $\frac1{(n-1)!}C_n\partial_w^{n-1}\pi$ | inapplicable (bulk KS couplings, no boundary kernel) |
 | 31 | (141)–(143) | $b$: $\prod_{n,m\ge0}(1-p^{m+1}q^{n+1}z)^{-1}$; $c$: $\prod_{(n,m)\ne0}(1-p^mq^nz)$; product $\prod_{m\ge1}(1-p^mz)\prod_{n\ge1}(1-q^nz)$ | inapplicable (index combinatorics) |
 | 32 | (144)–(146) | $I^G_{\rm pert}=\sum_{\lambda\in\Lambda^+_G}(pq)^{(\lambda,\lambda+2\rho)/2h_G}$; for $SU(2)$, $\sum_{\ell\ge0}(pq)^{\ell(\ell+1)/2}$ | inapplicable (representation theory) |
 | 33 | (147)–(150) | $1-f=\frac{1-x}{(1-p)(1-q)}$; $I^\infty=\prod_n\frac{(1-p^n)(1-q^n)}{1-x^n}$; $I_{\rm single}=\frac x{1-x}-\frac p{1-p}-\frac q{1-q}$; primaries $\frac{x-px-qx+pq}{1-x}$ | inapplicable (plethystic combinatorics) |
-| 34 | §7.1 end | one-loop $U(N)$ large-$N$ classes $=\{C_n\}\cup\{\partial\,\mathrm{Tr}\,c\}$, one per term of (149) at $x=pq$ | not reproduced (planar large-N computation; not run) |
+| 34 | §7.1 end | one-loop $U(N)$ large-$N$ classes $=\{C_n\}\cup\{\partial\,\mathrm{Tr}\,c\}$, one per term of (149) at $x=pq$ | REPO disagrees · [Central jets](../verification/v12planar/README.md) give three classes of weight $pq$, signed dimension one. [Replay](../verification/v12planar/checks.log). |
 | 35 | Table 1 | charges $(R,M_{\dot+\dot-},M_R,C_R,C)$: $Q(-1,-1,0,1,1)$, $b(0,2,2,0,-2)$, $c(-1,-1,0,1,1)$, $\partial_\alpha(0,1,1,0,-1)$ | inapplicable (charge assignment) |
 | 36 | (153), (156), (157) | for $SU(2)$ to $M_R=14$ and $SU(3)$ to $M_R=8$: $Q_{n\ge2}=0$ on $H(H(Q_0),Q_1)$, so the result is exact to all orders | not reproduced (needs the full SU(2) Q_0/Q_1 cohomology to M_R = 14 and SU(3) to M_R = 8; enumeration not run) |
 | 37 | (158) | $Q_{1\text{-inst}}:H^i(n_1,n_2)\to H^{i+1}(n_1-N,n_2-N)$ | inapplicable (non-perturbative) |
