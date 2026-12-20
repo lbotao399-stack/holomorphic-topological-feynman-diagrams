@@ -17,4 +17,14 @@ On the locus λ4=λ5=λ6, bare and all 13 first words vanish by odd satellite sw
 
 ## Replay
 
-Run `python3 -B explore/circuit-general/subdivided-bipartite/k34_second.py . --quick` from the repository root. The script checks the five input files against the pinned baseline SHA-256 digests. The quick route independently checks ten original grounded-inverse values, the signed counts, both terminal dimensions for the nonvanishing witness, and coefficientwise equality of the rank-six and literal contractions. The full suite reruns the other named integrated coefficient controls. The optional axis evaluation is experimental and no complete numerical axis value is claimed here. See [the root's clean quick replay](k34_second.log).
+Run `python3 -B explore/circuit-general/subdivided-bipartite/k34_second.py . --quick` from the repository root. The script checks the five input files against the pinned baseline SHA-256 digests. The quick route independently checks ten original grounded-inverse values, the signed counts, both terminal dimensions for the nonvanishing witness, and coefficientwise equality of the rank-six and literal contractions. The full suite reruns the other named integrated coefficient controls. See [the root's clean quick replay](k34_second.log).
+
+## A finite rational source witness
+
+At original source coordinates \((\lambda_0,\ldots,\lambda_7)=(-3/2,1,0,-1/2,0,0,0,1)\), the split averages the virtual terminal source \(\lambda_3\) uniformly from \(-1/2\) to \(1/2\). Write \(a_j\) for the degree-\(j\) coefficient on that one source axis in the virtual core's mixed chord word. The average is \(a_0+a_2/12+a_4/80+a_6/448\). All four exact coefficients were reproduced in a single pinned-source run, in both terminal dimensions. The full value is
+\[
+M=\frac{1175947543}{311351040000}\pi^3-\frac{66683819}{174356582400}\pi^5>0.
+\]
+Indeed the positive coefficient ratio is \(16463265602/1667095475>(1571/500)^2>\pi^2\). Thus the full thirteen-edge second-current tensor has real rank exactly four at this finite rational source, not only generically, while the bare and first-current tensors vanish. This example does not exhaust the full second-current tensor away from the coalesced-source locus.
+
+Run `python3 -B explore/circuit-general/subdivided-bipartite/k34_second.py . --case 1 --axis-even` to reproduce the finite witness. The recorded independent Linux run exited zero in 132.877 seconds.
