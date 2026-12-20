@@ -4,7 +4,7 @@ Graph edge order \(04,05,14,15,23,24,25,34,35\), root 5, in the anti-\(d'\)-then
 \[
 [\lambda_0\lambda_1\lambda_4^2]A_G=2/21 .
 \]
-The other two ordinary master coefficients reduce to explicit compact rational-function Dirichlet expectations below; no closed period class is claimed for them. This fixes one of the five four-loop master jets, leaving four values without closed evaluations.
+The other two ordinary master coefficients reduce to explicit compact rational-function Dirichlet expectations below; no closed period class is claimed for them. The [elementary follow-up](crossed_multitheta_elementary_periods.md) evaluates both of those expectations exactly as well: only the two prism jets are now open.
 
 ## Geometry, orientation, and normalizations
 
