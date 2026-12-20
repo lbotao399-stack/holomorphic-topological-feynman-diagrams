@@ -50,3 +50,33 @@ To replay, substitute \(\cos\phi=-1+2\sin^2\vartheta\) on the folded four quadra
 Both displayed coefficients are nonzero. The corresponding algebraic differential belongs to the elliptic family \(Y^2=(1-C^2)(17-9C)\) with three distinct finite branch points. In this formal first-/second-kind basis the reduction is genuinely elliptic; it is not a statement about numerical independence of \(K(9/13),E(9/13)\). The direct angular quadrature and the reduced expression agree at 38 digits. The outer retained shape integration is still open; identities or cancellations there may change the final arithmetic class.
 
 [Exact orientation and elliptic replay](verify_prism_elliptic_azimuth_slice.py) · [Matching-edge identity](verify_perimeter_star_mod_matching_edge.py)
+
+## Entire second prism master as a compact four-dimensional elliptic integral
+
+A more efficient absolute probe is \(T_q=z_\delta^2(z_x-z_y)^2\). In chart 1 its normalized contact is exactly \(-2q\), where \(q=[\lambda_0^2\lambda_3\lambda_4]A_{\rm prism}\) in the canonical sorted prism convention (chart 2 gives \(+2q\)). This follows by substituting the exact affine jet matrix; constant and first-prism-direction terms cancel. It improves both dangerous source zero factors to order two. The chart-1 integrand can additionally be averaged under \(y\leftrightarrow\delta\), preserving the sphere measure and the azimuth denominator while cancelling the leading odd \(y-\delta\) ordinary-edge cusp.
+
+For the angular sphere, write the three squared norms \(d_x,d_y,d_\delta\ge0\) with sum 1. They have Dirichlet \((3/2,3/2,3/2)\) law. Conditional on them and up to common orientation, take \(t=\cos\angle(x,y)\), \(u=\cos\angle(x,\delta)\), both uniform on \([-1,1]\), and independent uniform azimuth \(\phi\). Then \(|y-\delta|^2=A-B\cos\phi\), where
+\[
+A=d_y+d_\delta-2\sqrt{d_y d_\delta}\,t u,\qquad
+B=2\sqrt{d_y d_\delta(1-t^2)(1-u^2)}.
+\]
+At every nondegenerate shape, the exactly orientation-averaged numerator \(P_{\rm shape}(\cos\phi)\) is a degree-at-most-seven polynomial, by the same O(3)-invariant argument and exact cubature as for the fixed slice. This holds also for the symmetrized \(T_q\) numerator, because interchanging \(y,\delta\) does not change \(A,B\) and simply permutes the triangle shapes. The \(\phi\) integral reduces to the \(K,E\) basis at \(m=2B/(A+B)\) with coefficient functions obtained by the recurrence. Fubini is justified by the absolute probe bounds in the two-star reduction. Including all sphere and Dirichlet constants, the exact second master is
+\[
+q=\frac1{512\pi}\int_{d_x+d_y+d_\delta=1}
+\sqrt{d_xd_yd_\delta}\,dd_x\,dd_y
+\int_{-1}^1\!\int_{-1}^1 dt\,du
+\int_{0}^{2\pi}
+\frac{P_{\rm shape}(\cos\phi)}{(A-B\cos\phi)^{3/2}}\,d\phi .
+\]
+This is an exact compact **four-dimensional** representation after explicit azimuth integration, not a claim that those four outer integrations have been performed analytically.
+
+At the same rational reference shape as before and without symmetrizing \(y,\delta\), the optimized \(T_q\) numerator is exactly
+\[
+\frac{512}{398671875}\left(18225C^5+271836C^4-48267C^3+707036C^2-118758C+142328\right).
+\]
+The coefficients of \((K(9/13),E(9/13))\) before the common \(4/(13/4)^{3/2}\) factor are \((-116675176364032,\ 201892189517824)/3390704296875\). This independently certifies elliptic structure for the probe which directly isolates \(q\), rather than a probe with a known additive contact term.
+
+
+The chart-1 affine rows for the coefficients of \(\lambda_0^2\lambda_4^2\), \(\lambda_0\lambda_1\lambda_4^2\), and \(\lambda_1^2\lambda_4^2\) are respectively \((1/30,-1/4,0)\), \((7/90,-1/2,-1/12)\), and \((2/45,-1/4,-1/4)\) in the particular/first-null/second-null coordinates of the [affine reduction](four_loop_quadratic_contact_reduction.md); the second null coordinate is \(3q\). The test weights \(4,-4,4\) already include the monomial factorials and give \((0,0,-2/3)\). The sphere-area times Dirichlet normalization is \(16\pi^3\), and the \(t,u,\phi\) densities divide by \(8\pi\). Combining with the determinant normalization above and the \(-2q\) coefficient gives \(1/(512\pi)\).
+
+[Exact optimized-probe slice replay](verify_prism_elliptic_q_probe.py).
