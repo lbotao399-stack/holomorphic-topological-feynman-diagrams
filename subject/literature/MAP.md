@@ -20,10 +20,12 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 | arXiv:2211.06417 Bittleston | 59 | 34 (13) | 0 | 22 | 3 |
 | arXiv:2201.02595 Costello–Paquette | 50 | 22 (15) | 0 | 25 | 3 |
 | arXiv:2204.05301 Costello–Paquette | 36 | 22 (16) | 0 | 11 | 3 |
-| arXiv:2306.01039 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (semi-chiral) | 45 | 10 (4) | 2 | 29 | 4 |
-| total | 669 | 445 (150) | 35 | 142 | 47 |
+| arXiv:2306.01039 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (semi-chiral) | 45 | 11 (4) | 0 | 29 | 5 |
+| total | 669 | 446 (150) | 33 | 142 | 48 |
 
 ## Subsequent reproductions
+
+2026-12-20 — [Semi-chiral finite ranks](../verification/v12finite/README.md) · 1,276 nonempty blocks with reflection understood, rational ranks, independent character projections. The higher differentials vanish throughout the stated ranges. The printed SU(2) representative at 12 has a Cartan coefficient 32 in its one-loop variation.
 
 2026-12-20 — LLC B68. [All cubic forest moments](../verification/v12charts/) checked independently against the 14 pinned public tables in KernelRepo. The [additional test](../verification/v12charts/repository.log) includes all 13,268 first-derivative words at six and seven loops with fixed root sources.
 
@@ -889,10 +891,10 @@ Companion repo = local read-only clone ~/claude_work/qlr_repo of quantum-lifts-r
 | 33 | (147)–(150) | $1-f=\frac{1-x}{(1-p)(1-q)}$; $I^\infty=\prod_n\frac{(1-p^n)(1-q^n)}{1-x^n}$; $I_{\rm single}=\frac x{1-x}-\frac p{1-p}-\frac q{1-q}$; primaries $\frac{x-px-qx+pq}{1-x}$ | inapplicable (plethystic combinatorics) |
 | 34 | §7.1 end | one-loop $U(N)$ large-$N$ classes $=\{C_n\}\cup\{\partial\,\mathrm{Tr}\,c\}$, one per term of (149) at $x=pq$ | REPO disagrees · [Central jets](../verification/v12planar/README.md) give three classes of weight $pq$, signed dimension one. [Replay](../verification/v12planar/checks.log). |
 | 35 | Table 1 | charges $(R,M_{\dot+\dot-},M_R,C_R,C)$: $Q(-1,-1,0,1,1)$, $b(0,2,2,0,-2)$, $c(-1,-1,0,1,1)$, $\partial_\alpha(0,1,1,0,-1)$ | inapplicable (charge assignment) |
-| 36 | (153), (156), (157) | for $SU(2)$ to $M_R=14$ and $SU(3)$ to $M_R=8$: $Q_{n\ge2}=0$ on $H(H(Q_0),Q_1)$, so the result is exact to all orders | not reproduced (needs the full SU(2) Q_0/Q_1 cohomology to M_R = 14 and SU(3) to M_R = 8; enumeration not run) |
+| 36 | (153), (156), (157) | for $SU(2)$ to $M_R=14$ and $SU(3)$ to $M_R=8$: $Q_{n\ge2}=0$ on $H(H(Q_0),Q_1)$, so the result is exact to all orders | reproduced · [exact relative complex](../verification/v12finite/README.md) · no higher arrows on 8 and 6 survivors respectively. The assertion concerns induced obstructions. |
 | 37 | (158) | $Q_{1\text{-inst}}:H^i(n_1,n_2)\to H^{i+1}(n_1-N,n_2-N)$ | inapplicable (non-perturbative) |
 | 38 | (159), fn 50, Table 2 | tree level: $H_{SU(\infty)}\twoheadrightarrow H_{SU(N)}$ for $N=2,3$; no non-multitrace tree classes; $SU(2)$: $C_{\rm odd}=0$; tree characters for $M_R\le6$ | inapplicable (tree-level CE / trace relations) |
-| 39 | Table 3, (160)–(163) | $\chi^{SU(2)}_1=1+pqu^2+p^3q^3u^2+p^5q^5(u^2-u^5)+p^6q^6u^4+p^7q^7(u^2-u^5)+\dots$; $\chi^{SU(3)}_1=1+pqu^2+p^2q^2(u^2+u^4)+\dots$; $\chi^\infty_1=\prod(1-p^nq^nu^2)^{-1}$ | not reproduced (needs the full SU(2) Q_0/Q_1 cohomology to M_R = 14 and SU(3) to M_R = 8; enumeration not run) |
+| 39 | Table 3, (160)–(163) | $\chi^{SU(2)}_1=1+pqu^2+p^3q^3u^2+p^5q^5(u^2-u^5)+p^6q^6u^4+p^7q^7(u^2-u^5)+\dots$; $\chi^{SU(3)}_1=1+pqu^2+p^2q^2(u^2+u^4)+\dots$; $\chi^\infty_1=\prod(1-p^nq^nu^2)^{-1}$ | REPO disagrees · [exact ranks and Cartan test](../verification/v12finite/README.md) · all three characters agree. The Table 3 SU(2) product at 12 is not a cycle, and two stable products have incorrect degrees. [Corrected representative](../verification/v12finite/checks.log). |
 | 40 | (164)–(167) | $v$-graded $\chi^{SU(2)}$; conjectured pairing of $p^{2n+1}q^{2n+1}v^{-4n}$ ($C_{2n}$) with $-p^{2n+3}q^{2n+3}v^{-4n-1}$ | inapplicable (non-perturbative conjecture) |
 | 41 | (168)–(170), App A | λ-bracket axioms | inapplicable (algebraic axioms) |
 | 42 | (171)–(181) | $\{b^A,c^B\}=\delta^{AB}$; $\{f_{m,n},f_{m',n'}\}=[(m+1)(n'+1)-(m'+1)(n+1)]f_{m+m',n+n'}$ (same for $g_{m,n}$); $\partial_\alpha S^\alpha=2\mathrm{Tr}\,\partial b\partial c=-\partial b_A\partial c^A$ | inapplicable (tree-level / Poisson algebra) |
