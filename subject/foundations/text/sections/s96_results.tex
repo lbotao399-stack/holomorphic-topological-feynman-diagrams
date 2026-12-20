@@ -1,62 +1,81 @@
+\Needspace{8\baselineskip}
 \section{Results}\label{sec:results}
 
-\begin{center}\footnotesize\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lll|ll}
-block&statement&status&independent check&instances\\\hline
+\begingroup\footnotesize\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}lll|ll@{}}
+origin&statement&status&check&instances\\\hline\endhead
 \ref{prop:count}&$|I|=Dn+1,\ |V|=(D-1)n+2$&proof&enumeration, all subsets&$(2,n\le6)$, $(3,n\le4)$, $(4,3)$\\
-\ref{prop:local}&$(D-1)|I_S|\le D|V_S|-D-1$&proof&induced subgraphs, edge subsets&$202{,}753$; $7{,}375{,}069$\\
+\ref{prop:local}&$(D-1)|I_S|\le D|V_S|-D-1$&proof&subgraphs, subsets&$202{,}753$; $7{,}375{,}069$\\
 \ref{thm:uv}&\eqref{eq:uv}&proof&faces, $\varepsilon\to10^{-8}$&$\Theta_{111}$, $K_4-e$\\
 \ref{thm:fixed}&\eqref{eq:fixed}, $t$ fixed&proof&position integral, exact&$60$ graphs, $\C^3$ chain\\
-\ref{calc:controls}&$\mathcal K_{\rm pos}=\varsigma^{\rm ext}\mathcal K_\Gamma$&calculation&GM cubature, GL$\times$GJ&$17$ pairs $(H,T)$\\
-\ref{thm:square}&$\rho_n\wedge\rho_n=0$&proof&exact Pfaffians&$n\le6$, $10$ families\\
-\ref{lem:column}&$\Pf(A)\wedge\bigwedge_{r\ne c}(dMw)_r=0$&proof&exact&$30$ columns, $n\le6$\\
-\ref{thm:dipole}&$\Omega_\Gamma=0$&proof&exact, all components&$1121$ placements\\
+\ref{calc:controls}&projective and cutoff tests&calculation&GM cubature, GL$\times$GJ&$17$ pairs $(H,T)$\\
+\ref{thm:square}&$n>0$, $\rho_n\wedge\rho_n=0$&proof&exact Pfaffians&$n\le6$, $10$ families\\
+\ref{lem:column}&even $n$, Pfaffian \eqref{eq:column}&proof&exact&$30$ columns, $n\le6$\\
+\ref{thm:dipole}&$T=1$, even $n$, nonbridge dipole&proof&exact, all components&$1121$ placements\\
 \ref{thm:bdry}&boundary vertices, images&proof&half-line exact, quadrature&$48$; $8$\\
-\ref{cor:fixedvanish}&fixed vertices, $\kappa=0$&proof&direct fiber integral&$1{,}001$ cases\\
+\ref{cor:fixedvanish}&zero pullback, \eqref{eq:fixedvanish}&proof&direct fiber integral&$1{,}001$ cases\\
 \ref{lem:elimination}&\eqref{eq:elimination}&proof&exact rationals&$300$\\
-\ref{thm:locality}&locality of $\Omega^\kappa_\Gamma$&[drv]+replay&$261$ orders, $1{,}905$ entries&---\\
+\ref{thm:locality}&locality of $\Omega^\kappa_\Gamma$&proof&$261$ orders, $1{,}905$ entries&---\\
 \ref{prop:dressed}&\eqref{eq:dressed}&proof&$(N{-}1)$ vs $N$ dim&$5$ graphs $\times3$\\
-\ref{prop:chain}&$\sum a_i=D(k-1)+1$&proof&all chain selections&$1{,}666$\\
+\ref{prop:chain}&\eqref{eq:chain}&proof&all chain selections&$1{,}666$\\
 \ref{thm:duality}&\eqref{eq:duality}&proof&own dual, two quadratures&$C_3,C_4,C_5,K_4-e$\\
-\ref{prop:sourced-sp}&S,P,Y0 $\iff$ SP&proof&---&---\\
+\ref{prop:sourced-sp}&generic full sources, S/P/Y0 $\iff$ SP&proof&---&---\\
 \ref{prop:shift}&\eqref{eq:shift}&proof&two quadratures, closed forms&$\Theta$, $C_4$, $K_4-e$\\
-\ref{thm:sp}&$\mathcal P_q(G)\subseteq\Q$, $\Q\pi^{k(G)}$&proof&Beta vs DE quadrature&$4$ graphs, $10$ cases\\
-\ref{cor:fourloop}&fields, $n=4$, $T=0$&proof, \ref{thm:three}&atlas values&$266$\\
+\ref{thm:sp}&integer and half-integer \eqref{eq:sp}&proof&Beta vs DE quadrature&$4$ graphs, $10$ cases\\
+\ref{cor:fourloop}&fields, $n=4$, $T=0$&conditional, \ref{thm:three}&atlas values&$266$\\
 \ref{cor:lowloop}&value fields, $n\le3$, all $(H,T)$&proof&atlas values&$1{,}026$\\
-\ref{cor:spkernel}&SP kernels: $\Q[\lambda]$, $\pi^{k}\Q[\lambda]$&proof&atlas values, period route&$897$ values\\
+\ref{cor:spkernel}&SP kernel bounds, $T=0,1$&proof&atlas values, period route&$897$ values\\
 \ref{thm:wheels}&$I_2(W_3;1)=6\zeta(3)$&\cite{PaperI}&2 analytic $+$ 3D&$|\Delta|=1.1\cdot10^{-13}$\\
-\ref{thm:half}&$\pi^{n/2}\Q[\pi^2]$&[drv]+[chk]&---&---\\
-\ref{thm:three}&$1,\zeta_3,\zeta_5$&\cite{PaperI}&certificate replay&---\\
+\ref{thm:half}&half-integer poles, \eqref{eq:half}&\cite{PaperI}&---&---\\
+\ref{thm:three}&$1,\zeta(3),\zeta(5)$&conditional&certificate replay&---\\
 \ref{lem:V}&over-saturated pieces, $T=1$&proof&exact forms&$1{,}826$\\
-\ref{thm:bv}&quadratic identity, $T\le1$&proof&exact kernels&$474$\\
-\ref{cor:bv}&$\mathbf Q^2=0$, $T\le1$&proof (P1, P2)&---&---\\
-\ref{prop:nilp}&$\mathbf Q^2=0$&\cite{LLC,PaperII}&---&---\\
-\ref{cor:selection}&$T\ge2$: $\mathbf Q=Q_0$&proof&---&---\\
+\ref{thm:bv}&$\kappa=0,\ T\le1$, \eqref{eq:bv}&proof&exact kernels&$474$\\
+\ref{cor:bv}&$\mathbf Q^2=0$, $\kappa=0,\ T\le1$&proof (QME)&---&---\\
+\ref{prop:nilp}&quadratic identities and QME&\cite{LLC,PaperII}&---&---\\
+\ref{cor:selection}&$T\ge2$, fixed density, $\mathbf Q=Q_0$&proof&---&---\\
 \ref{lem:parity}&(P1), (P2) from superspace&proof&---&---\\
-\ref{thm:Qall}&$\mathbf Q^2=0$, every $(H,T)$&proof (QME)&---&---\\
-\ref{cor:anom}&anomalies: selection, polygon&proof&$H\le8$&$38$\\
-\ref{calc:banana}&$\lambda_0^n/n!$&calculation&\texttt{kernel\_exact}&$n\le5$\\
-\ref{thm:unified}&mixed vertices; $\varepsilon\to0$&proof&two routes, exact&$136$, $17$ $(H,T)$\\
-\ref{cor:T2limit}&$T=2$: $\lim_{\varepsilon\to0}\mathcal K^{\varepsilon,1}_{\rm pos}=0$&proof&---&---\\
+\ref{thm:Qall}&$\mathbf Q^2=0$, $\kappa=0$, all $(H,T)$&proof (QME)&---&---\\
+\ref{cor:anom}&selection, linear gauge vertex&proof&$H\le8$&$38$\\
+\ref{calc:banana}&$(1,0)$, $\lambda_0^n/n!$&calculation&\texttt{kernel\_exact}&$n\le5$\\
+\ref{thm:unified}&mixed limit under (MA)&proof&two routes, exact&$136$, $17$ $(H,T)$\\
+\ref{cor:T2limit}&$T=2$ controls, local limit zero&proof&---&---\\
 \ref{thm:unifvanish}&(Z0)--(Z5) $\Rightarrow\Omega^{\rm mix}\equiv0$&proof&atlas; random forms&$662$; $240$\\
-\ref{prop:bdryclass}&(Z2), (Z3), (Z5) fail at $\partial$&proof&exact&$\Theta$\\
+\ref{prop:bdryclass}&(Z2), (Z3), (Z5) beyond their domain&proof&exact&$\Theta$\\
 \ref{thm:reach-nf}&unique S/P normal form&proof&own code (v10)&$18{,}614$; $17{,}236$\\
-\ref{thm:reach}&$G\to^*\mathcal C\iff\mathrm{nf}(G)\in\mathcal C$&proof&own code (v10)&$6{,}000$; $17{,}236$\\
-\ref{prop:reach-cost}&$\#$moves $\le2|V|-5$&proof&own code (v10)&$17{,}236$\\
-\ref{prop:nspcost}&non-SP degrees, $\#\alpha$, monomials&proof&measured&$1{,}138$\\
-\ref{prop:matroid}&support $=$ sparsity matroid&proof&own pebble game (v10)&$2{,}004$; $17{,}236$\\
-\ref{thm:A8int}&internal sources: $\Omega\equiv0$&proof&own code (v10)&$600$\\
-\ref{thm:A8ser}&series class: $\Omega\equiv0$&proof&own code (v10)&$506$\\
+\ref{thm:reach}&S/P-closed targets, \eqref{eq:reach-main}&proof&own code (v10)&$6{,}000$; $17{,}236$\\
+\ref{thm:reach-w}&sourced elimination with Y0&proof&state recursion&\ref{lem:reach-states}\\
+\ref{cor:reach-w}&necessary rooted minor condition&proof&treewidth&\ref{thm:reach-w}\\
+\ref{prop:reach-cost}&admissible $D\ge2$, moves $\le2|V|-5$&proof&own code (v10)&$17{,}236$\\
+\ref{prop:nspcost}&non-SP degrees, $\#\alpha$, monomials&proof&measured, v11&$465$ and $11$\\
+\ref{prop:matroid}&repeated tightness \eqref{eq:matroid}&proof&own pebble game (v10)&$2{,}004$; $17{,}236$\\
+\ref{thm:A8int}&$T=1$, two internal, \eqref{eq:A8int}&proof&own code (v10)&$600$\\
+\ref{thm:A8ser}&$T=1,\ \kappa=0$, series source&proof&own code (v10)&$506$\\
 \ref{prop:G2}&$\mathcal G_{H,0}(2)=\{\Theta_{\ell_1\ell_2\ell_3}\}$&proof&enumeration&$H\le5$\\
 \ref{thm:theta}&\eqref{eq:theta}&proof&\texttt{evaluate}&$66$\\
 \ref{lem:weight}&$\mathrm{wt}\,\mathcal O_n\le1-n$&proof&---&---\\
-\ref{thm:omega2}&$\omega_2$; $H=2$: $\omega_2=0$&proof&exact&$H\le5$\\
-\ref{cor:anomall}&weight class: $\mathcal O_{\rm anom}=\mathcal O_0+\mathcal O_1$&proof&---&---\\
-\ref{prop:bdryhol}&no image for $\mathrm{Im}\,z\ge0$&proof&own sympy (v10)&$123$\\
+\ref{thm:omega2}&cubic $T=0$, $\omega_2=0$ at $H=2$&proof&exact&$H\le5$\\
+\ref{cor:anomall}&nonnegative class, \eqref{eq:anomall}&proof&---&---\\
+\ref{prop:bdryhol}&no $dz$-preserving reflection&proof&own sympy (v10)&$123$\\
 \ref{prop:G2T1}&$\mathcal G_{H,1}(2)=\mathcal G_{H+1,0}(2)$&proof&enumeration&$H\le4$\\
 \ref{thm:thetaT1}&\eqref{eq:thetaT1}&proof&\texttt{evaluate}, controls&$66$\\
-\ref{thm:omega2T1}&$\omega_2$, $T=1$; $H=1$: $0$&proof, \cite{PaperII}&exact&$16$\\
+\ref{thm:omega2T1}&$T=1$, ordinary Lie, $H=1$: $0$&proof, \cite{PaperII}&exact&$16$\\
 \ref{thm:ring}&$R^{\rm F}_{H,0,n}\subseteq\mathcal Z_{\le w}$, $n\le5$&proof, \ref{ax:linred}&atlas&$28{,}072$
-\end{tabular}
-\end{center}
-\origin{independent checks: own code without \texttt{htk}, \Repo{subject/verification/INDEPENDENT.md}; fixed vertices: \Repo{subject/foundations/defects/CONTROLS.md}.}
+\\
+\ref{lem:wordpole}&$T=0$ or $T=1$ with even $n$&proof&scalar periods&\ref{calc:gbanana}\\
+\ref{lem:orthant}&reduction at fixed residues&proof&triangular system&all fixed supports\\
+\ref{thm:allorders}&$G$-values, realization weight $\le2d$&proof&beta coefficients&$0\le j\le120$\\
+\ref{thm:orderedheat}&ordered heat sign&proof&physical heat faces&$102$\\
+\ref{thm:reduced}&full holomorphic jet algebra&proof&worldline&\ref{calc:removable}\\
+\ref{cor:correction}&correction in reduced quotient&proof&curvature test&\ref{calc:removable}\\
+\ref{thm:marked}&marked Leibniz defect&proof&two contractions&$160$ identities\\
+\ref{calc:worldline}&ordered and marked products&calculation&Weyl--Clifford&$128$ identities\\
+\ref{thm:cutoffs}&$0<L<\infty$, \eqref{eq:upper}&proof&box identities&$288$ boxes, $3456$ faces\\
+\ref{cor:profiles}&admissible bulk, $L_e\ge L_0>0$&proof&sector estimate&\eqref{eq:exponent}\\
+\ref{prop:transport}&$\mathbf Q$-exact paths, $X|_{\hbar=0}=0$&proof&variation&\eqref{eq:leibniz}\\
+\ref{calc:rr}&D8 quintic from the flux phase&calculation&tree contraction&\ref{calc:d8cartan}\\
+\ref{prop:d8}&$\mathfrak{gl}_N$ D8 correction through $\hbar^2$&proof&trace residual&$0$ of $1194$\\
+\end{longtable}
+\endgroup
+\origin{Heat signs in \Repo{subject/foundations/bv/heat/heat.log}. Marked and worldline tests in \Repo{subject/foundations/bv/marked/product.md} and \Repo{subject/foundations/bv/marked/tqm.md}.}
+\origin{Trace coefficients in \Repo{subject/physics/d8/roots/replay.log}.}
+\origin{Independent checks: own code without \texttt{htk}, \Repo{subject/verification/INDEPENDENT.md}; fixed vertices: \Repo{subject/foundations/defects/CONTROLS.md}.}

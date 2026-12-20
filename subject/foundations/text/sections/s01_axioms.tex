@@ -1,8 +1,9 @@
 \section{Axioms}\label{sec:axioms}
 
 \begin{axiom}[Spacetime]\label{ax:spacetime}
+$H,T$ are nonnegative integers. The coordinates are holomorphic $z^i$ and real $x^\mu$.
 \begin{equation}
-X=\C^H\times\R^T,\qquad D:=H+T,\qquad (z^1,\dots,z^H;\,x^1,\dots,x^T)\in X .
+X=\C^H\times\R^T,\qquad D:=H+T\ge1,\qquad (z^1,\dots,z^H;\,x^1,\dots,x^T)\in X .
 \end{equation}
 \end{axiom}
 
@@ -12,15 +13,15 @@ X=\C^H\times\R^T,\qquad D:=H+T,\qquad (z^1,\dots,z^H;\,x^1,\dots,x^T)\in X .
 \end{equation}
 Sources and insertions:
 \begin{equation}
-\lambda_v\in\C^H,\quad \kappa_v\in\R^T,\quad \sum_{v\in V}\lambda_v=0,\quad \sum_{v\in V}\kappa_v=0,\qquad m=(m_{e,i})\in\mathbb Z_{\ge0}^{I\times\{1,\dots,H\}} .
+\lambda_v\in\C^H,\quad \kappa_v\in\R^T,\quad \sum_{\substack{v\in V\\\mathrm{vertices}}}\lambda_v=0,\quad \sum_{\substack{v\in V\\\mathrm{vertices}}}\kappa_v=0,\qquad m=(m_{e,i})\in\mathbb Z_{\ge0}^{I\times\{1,\dots,H\}} .
 \end{equation}
 \end{axiom}
 
 \begin{axiom}[Heat-kernel origin; imported \cite{LLC,GKW,WangWilliams}]\label{ax:origin}
-A position-space graph integral of a theory on $X$ with Schwinger-parametrized propagators, integrated over all non-root vertices, equals
+The source convention for a graph weight uses a loop factor $c_{H,T}$ and an orientation sign. For the ordered composition law see Theorem~\ref{thm:orderedheat}.
 \begin{equation}
-\mathcal F_\Gamma=(-1)^{\frac{n(n+1)}2}c_{H,T}^{\,n}\,\mathcal K_\Gamma(\lambda,\kappa;m)\quad\text{(Definition~\ref{def:kernel})},\qquad
+\mathcal F_\Gamma=(-1)^{\frac{n(n+1)}2}c_{H,T}^{\,n}\,\mathcal K_\Gamma(\lambda;m)\quad\text{(Definition~\ref{def:kernel})},\qquad
 c_{2,0}=-\tfrac{1}{8\pi^2},\quad c_{3,0}=-\tfrac{1}{8\pi^3},\quad c_{5,1}=-\tfrac{i}{64\pi^{11/2}},
 \end{equation}
-with $\lambda_v$ the holomorphic momentum injected at $v$ and $\kappa_v$ the topological Fourier momentum; sign conversions to the source notations: \Repo{code/htk/CONVENTIONS.md} §3.
+Here $\lambda_v,\kappa_v$ are holomorphic and topological Fourier momenta. The local kernel drops $\kappa$ by Theorem~\ref{thm:uv}. Signs follow \Repo{code/htk/CONVENTIONS.md} §3.
 \end{axiom}

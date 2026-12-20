@@ -1,6 +1,7 @@
 \ifdefined\pdfoutput\pdfoutput=1\fi
 \ifdefined\pdfsuppresswarningpagegroup\pdfsuppresswarningpagegroup=1\fi
 % Preamble: Foundations of holomorphic--topological Feynman diagrams.
+\RequirePackage{fix-cm}
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[T1]{fontenc}
@@ -16,12 +17,17 @@
 \usepackage{enumitem}
 \usepackage{float}
 \usepackage{placeins}
+\usepackage{needspace}
 \usepackage{caption}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc,decorations.markings,decorations.pathmorphing,decorations.pathreplacing,shapes.geometric}
 \usepackage[most]{tcolorbox}
 \usepackage{axiomatic}
 \usepackage[hyphens]{url}
+% Keep theorem anchors inside the breakable box when its heading starts a display.
+\makeatletter
+\providecommand\hyper@nopatch@thm{}
+\makeatother
 \usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=PineGreen!80!black,urlcolor=RoyalBlue]{hyperref}
 
 \graphicspath{{figures/}}
@@ -42,12 +48,15 @@
 
 \makeatletter
 \renewcommand\section{\@startsection{section}{1}{\z@}{-3.4ex \@plus -0.8ex \@minus -0.2ex}{1.6ex \@plus 0.3ex}{\normalfont\Large\bfseries}}
+\makeatother
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\R}{\mathbb R}
 \newcommand{\C}{\mathbb C}
 \newcommand{\Pf}{\operatorname{Pf}}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\Repo}[1]{\href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/#1}{\nolinkurl{#1}}}
+\hypersetup{pdftitle={Foundations of holomorphic-topological Feynman diagrams},
+pdfsubject={Heat kernels, periods, quantum supercharges and D8-brane interactions}}
 \title{Foundations of holomorphic--topological Feynman diagrams}
 \author{}
-\date{2026-12-14}
+\date{2026-12-19}

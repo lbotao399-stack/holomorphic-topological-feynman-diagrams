@@ -1,0 +1,86 @@
+(?<![A-Za-z\\])(?:H|T|D)(?![A-Za-z0-9])	H,T,D	map:origin|ax:spacetime	Holomorphic, topological and total direction counts
+\\Gamma\b	\Gamma=(V,I)	map:origin|ax:graph	Graph with vertices $V$ and ordered edges $I$
+(?<!\w)(?:v_\*|N|n)\b	v_*,N,n	map:origin|ax:graph	Root, edge count and loop number
+\\lambda_v	\lambda_v	ax:graph	Holomorphic momentum at vertex $v$
+\\kappa_v	\kappa_v	ax:graph	Real Fourier momentum
+m_\{e,i\}	m_{e,i}	ax:graph	Multiplicity of current $(e,i)$ in a word
+\\mathcal F_\\Gamma	\mathcal F_\Gamma	ax:origin	Graph weight in the source orientation
+c_\{H,T\}	c_{H,T}	ax:origin	Heat normalization per loop
+t_e	t_e	def:network	Positive time on edge $e$
+\\Lambda\b	B,\Lambda	def:network	Grounded incidence and weighted Laplacian
+(?<![A-Za-z])y_e	y_e,\bar w_e	def:network	Holomorphic and real currents
+(?<![A-Za-z\\])M(?![a-zA-Z])	C,M	def:cycles	Integral cycle basis and its time Gram matrix
+(?<![A-Za-z\\])U(?![A-Za-z])	U	map:origin|def:cycles	Kirchhoff polynomial $\det M$
+(?<![A-Za-z\\])P=	A,P	def:cycles	Cycle curvature and real source energy
+\\psi\^i_r	\psi^i_r,\bar\psi^\mu_r	map:origin|def:forms	Complex and real current forms
+\\rho_n	\rho_n	map:origin|def:forms	Topological block $U^{-1/2}\Pf(A)$
+G\^\\mu	G^\mu	def:kernel	Moment in a real direction
+\\Omega\^\\kappa_\\Gamma	\Omega^\kappa_\Gamma	def:kernel	Heat form with real momenta
+\\Omega_\\Gamma	\Omega_\Gamma	def:kernel	Zero-momentum heat form
+\\mathcal K_\\Gamma	\mathcal K_\Gamma	map:origin|def:kernel	Projective local kernel
+\\mathcal G_\{H,T\}	\mathcal G_{H,T}(n)	def:admissible	Admissible graphs at $n$ loops
+\\partial_\{\\rm UV\}	\partial_{\rm UV}	def:boundary	Heat faces at the lower cutoff
+\\mathcal K\^\{\\varepsilon,L\}_\\Gamma	\mathcal K^{\varepsilon,L}_\Gamma	def:boundary	Kernel on the cutoff faces
+\\ell\(A\)	\ell(A),c(A)	prop:local	Cycle rank and component count of the edge set
+V\^a_[bf]	V^a_b,V^a_f	def:fixed	Integrated and fixed vertices in direction $a$
+X\^a_f	X^a_f	def:fixed	Fixed positions
+(?<![a-zA-Z])A_a	A_a,S_a	def:fixed	Grounded matrix and its boundary Schur complement
+\\bar J\^a	\bar J^a,G_a	def:fixed	Conditional current and exterior moment
+\\varsigma_\{\\rm fix\}	m_a,\varsigma_{\rm fix}	def:fixed	Relative cycle count and orientation factor
+\\Phi	\Phi	def:fixed	Exponent after integration
+\\eta\^a	\eta^a_e,B^\sigma	def:bdry	Reflection signs and signed incidence
+\\Sigma(?![a-zA-Z])	\Sigma	def:bdry	Image assignments with positive grounded matrices
+\\Xi\b	J^a_e,\Xi	def:mixed	Inserted current and position form
+\\ell\^\\sigma_a\(A\)	\ell^\sigma_a(A)	def:mixed	Nullity of the signed rows on $A$
+\\Omega\^\{\\rm mix\}	\Omega^{\rm mix}	def:mixed	Mixed form for bulk, fixed and boundary vertices
+\\mathcal K\^\{\\rm mix\}	\mathcal K^{\rm mix}	def:mixed	Local integral under the mixed admissibility conditions
+\\mathcal C_F	\mathcal C_F,D_F	def:classes	Class of directions with fixed set $F$ and its size
+\\Gamma_F	\Gamma_F,n_F	def:classes	Graph with $F$ identified and its loop number
+\\ell_F	\ell_F,k_F,\Delta	def:classes	Internal cycles, source rank and additional degree
+\\Lambda'	\Lambda'	lem:elimination	Reduced Laplacian
+R_\{\\rm eff\}	R_{\rm eff}	def:period	Response of a two-terminal network
+(?<![a-zA-Z])I_q\(	I_q(G;\alpha)	def:period	Projective scalar period at pole $q$
+(?<![a-zA-Z])G\^\*	G^*	thm:duality	Planar dual
+\\mathrm\{nf\}	\mathrm{nf}(G)	def:reach-system	Irreducible graph after series and parallel moves
+\\mathcal R\(W\)	\mathcal R(W)	def:reach-w	Graphs reducible with sources supported in $W$
+\\mathrm\{El\}_W	\mathrm{El}_W	def:reach-w	Recursion testing legal elimination
+G\\langle X\\rangle	G\langle X\rangle	def:reach-w	Filled graph after eliminating $X$
+\\preceq_W	\operatorname{tw},\preceq_W	cor:reach-w	Treewidth and rooted minor relation
+\\mathcal P_q\b	\mathcal P_q(G)	def:Pq	Rational space of convergent scalar periods
+(?<![A-Za-z])k\(G\)	k(G)	def:spindex	Index of a series--parallel decomposition
+N_1\\cdot N_2	N_1\cdot N_2,N_1\Vert N_2	def:spindex	Series and parallel composition
+\\mathsf\{Ch\}	\mathsf{Ch}	prop:nspcost	Maximal series paths
+\\operatorname\{cc\}\^\*	r^*,\operatorname{cc}^*	prop:nspcost	Cycle-column rank and matroid components
+(?<![a-zA-Z])k_U	\mathfrak f,k_U	prop:nspcost	Common numerator and removed Kirchhoff power
+\\mathfrak d\b	\mathfrak d,\mathfrak p	prop:nspcost	Degree and numerator after cancellation
+\\mathfrak B	\mathfrak B	prop:nspcost	Admissible path exponents in the cost bound
+R_\{H,T,n\}	R_{H,T,n}	calc:ring	Rational span of local kernel coefficients
+(?<![a-zA-Z])D_j	D_j	def:gseries	Least common multiple of $1,\ldots,j$
+\\mathcal G_d	\mathcal G_d	def:gseries	Denominator filtration on rational $G$-functions
+\\mathbf Q\b	k_n,\mathbf Q	def:Q	Interaction count and quantum supercharge
+\\mathcal O_\{\\rm anom\}	\mathcal O_{\rm anom}	def:Q	Integrated curvature of the action
+\\hat\{\\mathcal K\}_\\Gamma	\hat{\mathcal K}_\Gamma	def:Q	Ordered graph kernel
+\\mathcal A\(G\)	\mathcal A(G)	def:bv-composite	Connected saturated faces
+\\Theta_\{\\ell_1	\Theta_{\ell_1\ell_2\ell_3}	calc:controls|prop:G2	Two-loop graph with three paths
+\\bar\\ell_k	\bar\ell_k,\varphi_v	prop:G2|thm:theta	Complementary lengths and interpolation weights
+\\bar\\lambda_\\star	\bar\lambda_\star	thm:theta	Weighted source at the junction
+\\operatorname\{Sp\}	\operatorname{Sp}	thm:theta	Signed split determinant
+\\mathrm\{wt\}	\mathrm{wt}	lem:weight	Field grading with paired weights adding to one
+\\omega_2	\omega_2,N_2	thm:omega2	Two-loop functional and holomorphic prefactor
+N\^\{\(1\)\}_2	N^{(1)}_2	thm:omega2T1	Two-loop prefactor with one real direction
+(?<![a-zA-Z])G_\\Gamma	G_\Gamma	thm:orderedheat	Physical heat integral with one real direction
+\[F\]_\{\\rm red\}	[F]_{\rm red}	def:reduced	Density modulo constants and total derivatives
+\\\{X,Y\\\}_\{\\mathcal I\}	\{X,Y\}_{\mathcal I}	def:reduced	Bracket with interaction insertions
+A\\star B	A\star B	def:marked	Product with one auxiliary edge
+\\mathcal K\^\{\\max=L\}	\mathcal K^{\max=L}	thm:cutoffs	Upper-section integral without the lower cutoff
+VY=\(-1\)	V,U(t)	prop:transport	Generator and transport along the path
+h_X\(A,B\)	h_X(A,B)	prop:transport	Homotopy transporting the marked product
+\\Theta_b	s_v,\Theta_b	prop:bdry03	Boundary source and direction factor
+Q\^\\partial_n	Q^\partial_n	calc:bdry03	Boundary supercharge at order $n$
+k_\{\\rm bos\}	k_{\rm bos}	calc:bdry03rows	Bosonic Chern--Simons level
+x\^A_\{J,\(p,q\)\}	x^A_{J,(p,q)}	def:bps-ss	Jet of the component of the odd adjoint field
+\\tilde Q_n	\tilde Q_n,d_r	def:bps-ss	Normalized loop operator and spectral differential
+(?<![a-zA-Z\\])(?<!\\mathcal )O_0\b	O_0	calc:bps-sectors	Threshold primary for gauge group $SU(2)$
+G_\{2q\}	G_{2q}	ax:rr	Ramond--Ramond field strength of degree $2q$
+\\mathscr P(?![a-zA-Z])	\mathscr P,J_1	calc:rr	Degree-five trace polynomial and D8 interaction
+(?<![a-zA-Z])P_i=\\sum	P_i	calc:d8cartan	Diagonal component of the polarized D8 gradient

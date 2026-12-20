@@ -24,20 +24,48 @@ $\Lambda^{\mathsf T}=\Lambda$:
 \begin{theorem}[Locality of the heat-kernel form]\label{thm:locality}
 All $(H,T)$, balanced $\lambda$, real $\kappa$, every finite word of currents, $0<\varepsilon<L<\infty$: elimination \eqref{eq:elimination} preserves every coefficient of $\Omega^\kappa_\Gamma$ on $\R^I_{>0}$ and $\mathcal K^{\varepsilon,L}_\Gamma$.
 \end{theorem}
-\origin{[drv] generating-integral proof and replay (261 orders, 1{,}905 entries, 1{,}680 Wick words, 4 negative controls): \Repo{explore/circuit-general/sourced-locality/README.md}.}
+\begin{proof}
+\step{1}{Original currents} For one real coordinate let $x$ collect integrated positions. Couple a real source $u$ to $w=t^{-1}Bx$. With $h=\mathrm i\kappa+B^{\mathsf T}t^{-1}u/2$,
+\begin{gather*}
+\pi^{-(|V|-1)/2}\int_{\R^{|V|-1}}\exp\big(-x^{\mathsf T}\Lambda x+2h^{\mathsf T}x\big)\,dx
+=\frac{\exp(h^{\mathsf T}\Lambda^{-1}h)}{\sqrt{\det\Lambda}},\\
+\langle w\rangle=\mathrm i\bar w,\qquad
+\langle(w-\mathrm i\bar w)(w-\mathrm i\bar w)^{\mathsf T}\rangle
+=\tfrac12 t^{-1}B\Lambda^{-1}B^{\mathsf T}t^{-1}
+=\tfrac12(t^{-1}-C^{\mathsf T}M^{-1}C).
+\end{gather*}
+Here the brackets are normalized moments at $u=0$. The complementary projections follow from $CB=0$ and $\operatorname{rk}B+\operatorname{rk}C=N$.
+
+The diagonal term has $dt_e\wedge dt_e=0$ in the covariance of $C\,dt\,w$, with $dt=\operatorname{diag}(dt_e)$. Keep it in contacts with inserted currents.
+\begin{equation*}
+\langle C\,dt\,(w-\mathrm i\bar w)\wedge(C\,dt\,(w-\mathrm i\bar w))^{\mathsf T}\rangle
+=-\tfrac12 dM M^{-1}\wedge dM=A .
+\end{equation*}
+\step{2}{Elimination} Apply Lemma~\ref{lem:elimination} to $h$. The real integration over the removed vertices acts on insertions by the following Gaussian substitution:
+\begin{gather*}
+x_\circ=E x_{R'}+\mathrm i\Lambda_{\circ\circ}^{-1}\kappa_\circ+\eta,\qquad
+\langle\eta\rangle=0,\qquad\langle\eta\eta^{\mathsf T}\rangle=\tfrac12\Lambda_{\circ\circ}^{-1},\\
+w=\big((t^{-1}B)_{R'}+(t^{-1}B)_\circ E\big)x_{R'}
++(t^{-1}B)_\circ\big(\mathrm i\Lambda_{\circ\circ}^{-1}\kappa_\circ+\eta\big).
+\end{gather*}
+All derivatives at $u=0$ commute with integration by Gaussian domination. Independent real coordinates multiply, and the holomorphic currents are the affine solutions in \eqref{eq:elimination}.
+
+The cycle matrix and time differentials are unchanged. Successive substitutions preserve the same generating integral, hence every coefficient on the compact heat faces.\qedhere
+\end{proof}
+\origin{Generating-integral proof and replay (261 orders, 1{,}905 entries, 1{,}680 Wick words, 4 negative controls): \Repo{explore/circuit-general/sourced-locality/README.md}.}
 
 \begin{definition}[Contracted polynomial and graph period]\label{def:period}
 $S$ a network with terminals $p,q$; $S/pq$: $p$ and $q$ identified; $\hat S=S+e_*$, $e_*:p\to q$:
 \begin{equation}\label{eq:period}
 \begin{gathered}
 U_{\hat S}=t_*U_S+U_{S/pq},\qquad R_{\rm eff}(t_S)=\frac{U_{S/pq}}{U_S},\\
-I_q(G;\alpha)=\int_{\R P^{|I_G|-1}_{>0}}\prod_et_e^{\alpha_e-1}\,U_G^{-q}\,\iota_E\textstyle\bigwedge_edt_e,\qquad \sum_e\alpha_e=n(G)\,q .
+I_q(G;\alpha)=\int_{\R P^{|I_G|-1}_{>0}}\prod_et_e^{\alpha_e-1}\,U_G^{-q}\,\iota_E\textstyle\bigwedge_edt_e,\qquad \sum_{\substack{e\\\mathrm{edges}}}\alpha_e=n(G)\,q .
 \end{gathered}
 \end{equation}
 \end{definition}
 
 \begin{proposition}[Dressed edge]\label{prop:dressed}
-$A,B>0$, $\sum_{e\in S}\alpha_e+A=n(\hat S)(A+B)$:
+$A,B>0$, $\sum_{\substack{e\in S\\\mathrm{edges}}}\alpha_e+A=n(\hat S)(A+B)$:
 \begin{equation}\label{eq:dressed}
 \rbox{\int_{\R P^{|S|-1}_{>0}}\frac{\prod_{e\in S}t_e^{\alpha_e-1}}{U_S^{A}\,U_{S/pq}^{B}}\,\iota_E\textstyle\bigwedge_{e\in S}dt_e=\frac{\Gamma(A+B)}{\Gamma(A)\Gamma(B)}\,I_{A+B}\big(\hat S;\alpha,\alpha_*=A\big)}
 \end{equation}

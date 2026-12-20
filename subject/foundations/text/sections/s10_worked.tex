@@ -1,4 +1,4 @@
-\section{Worked calculation}\label{sec:worked}
+\section{Worked calculations}\label{sec:worked}
 
 \begin{calculation}[Banana at $(H,T)=(1,0)$]\label{calc:banana}
 $\Gamma=B_{n+1}$: vertices $0,1$, $v_*=1$, edges $e_0,\dots,e_n$, all $0\to1$; source $\lambda_0=-\lambda_1$:
@@ -11,10 +11,10 @@ $\Gamma=B_{n+1}$: vertices $0,1$, $v_*=1$, edges $e_0,\dots,e_n$, all $0\to1$; s
 \begin{equation*}
 \det\begin{pmatrix}B^{\mathsf T}\\C\end{pmatrix}\Big|_{\epsilon=1}=(-1)^n(n+1)\ \Rightarrow\ \epsilon_0=(-1)^n,\ \epsilon_{r\ge1}=1 .
 \end{equation*}
-\step{2}{Rules} \eqref{eq:network}, $\Lambda=\sum_et_e^{-1}$, $\phi=\lambda_0/\Lambda$, $a_e=d\log t_e$:
+\step{2}{Rules} \eqref{eq:network}, $\Lambda=\sum_{\substack{e\\\mathrm{edges}}}t_e^{-1}$, $\phi=\lambda_0/\Lambda$, $a_e=d\log t_e$:
 \begin{gather*}
 y_e=\frac{\phi}{t_e},\qquad \psi_r=\epsilon_r\,\phi\,(a_r-a_{r+1}),\\
-\textstyle\bigwedge_{r=0}^{n-1}(a_r-a_{r+1})=\sum_k(-1)^{n-k}\bigwedge_{j\ne k}a_j=(-1)^n\big(\prod_et_e\big)^{-1}\iota_E\bigwedge_edt_e,\\
+\textstyle\bigwedge_{r=0}^{n-1}(a_r-a_{r+1})=\sum_{\substack{k\\\mathrm{edges}}}(-1)^{n-k}\bigwedge_{j\ne k}a_j=(-1)^n\big(\prod_et_e\big)^{-1}\iota_E\bigwedge_edt_e,\\
 U=\Big(\prod_et_e\Big)\Lambda,\qquad
 \Omega_\Gamma=U^{-1}\prod_r\psi_r=\lambda_0^{\,n}\Big(\prod_et_e\Big)^{n-1}U^{-n-1}\,\iota_E\textstyle\bigwedge_edt_e .
 \end{gather*}
@@ -27,7 +27,7 @@ U=\Big(\prod_et_e\Big)\Lambda,\qquad
 \origin{check: \texttt{htk.kernel\_exact(graph.banana(n+1),[[3],[-3]])}$\,=3^n/n!$, $n=1,\dots,5$; $R_{1,0,n}=\Q$ \eqref{eq:ring}.}
 
 \begin{definition}[Physical boundary conditions]\label{def:bdryphys}
-Chiral $(\mathbf\Phi,\mathbf\Psi)$ with $e(0)=\mathbf\Phi$; gauge $(\mathbf A,\mathbf B)$ with $e(0)=\mathbf A$ \textup{[CDG \S3.6]}:
+Orient chiral edges from $\mathbf\Phi$ and gauge edges from $\mathbf A$ \cite[\S3.6]{CDG}. Here $\eta$ is the image sign for the indicated field condition.
 \begin{equation}\label{eq:bdryphys}
 \begin{gathered}
 N:\ \mathbf\Psi|=0\iff\eta=-1,\qquad D:\ \mathbf\Phi|=0\iff\eta=+1,\\
@@ -45,7 +45,7 @@ $C_m$: $0\to1\to\dots\to m-1\to0$, all vertices on $[0,\infty)$, $V_f=\emptyset$
 \begin{proof}
 \step{1}{Rank} $m_\partial=N-|V_b|=0$, $G_\partial=1$; $\det B^\sigma=1-\prod_e\sigma_e$, $\Sigma=\{\prod_e\sigma_e=-1\}$, $|\Sigma|=2^{m-1}$.
 \step{2}{Sign} $\epsilon^\sigma(U^\sigma)^{-1/2}=\operatorname{sgn}\det B^\sigma=+1$ on $\Sigma$.
-\step{3}{Sum} $2^{-m}\sum_{\sigma\in\Sigma}\prod_{\sigma_e=-1}\eta_e=2^{-m}\cdot\tfrac12\big[\prod(1+\eta_e)-\prod(1-\eta_e)\big]$.
+\step{3}{Sum} $2^{-m}\sum_{\substack{\sigma\in\Sigma\\\mathrm{images}}}\prod_{\sigma_e=-1}\eta_e=2^{-m}\cdot\tfrac12\big[\prod(1+\eta_e)-\prod(1-\eta_e)\big]$.
 \step{4}{Control} Without image terms each row of $M_{ev}$ sums to $0$, so $\det M\equiv0$.
 \end{proof}
 \origin{replay: \Repo{subject/physics/boundary/bdry_bubble.py} (A1--A5 exact for $m\le7$, quadrature, controls N1--N5).}
@@ -80,7 +80,7 @@ W_{\rm chiral}=+\mathrm{tr}_V(\rho_a\rho_b),\qquad W_{\rm gauge}=-\mathrm{tr}_{\
 \origin{replay: \Repo{subject/physics/boundary/bdry_gauge.py} (Koszul signs, su(2), su(3) structure constants).}
 
 \begin{proposition}[One-loop boundary polygon]\label{prop:bdrypoly}
-$(H,T)$, $T\ge1$, one boundary direction, uniform $\eta$, $V_f^\partial=\emptyset$:
+Take $m=H+T$, $T\ge1$, $m\ge2$, $\kappa=0$. Use one boundary direction with uniform $\eta$, $V_f^\partial=\emptyset$, and the same zero root in all remaining directions.
 \begin{equation}\label{eq:bdrypoly}
 \rbox{\omega^{(H,T)}_\partial(C_m)=s_H\,\frac\eta2\,\omega^{(H,T-1)}(C_m),\qquad s_H=(-1)^{H^2(H+1)/2},\qquad \kappa^\partial_H=s_H\,\frac\eta2\,\frac{\mathcal S_H}{H!\,(2\pi i)^H}\ (T=1)}
 \end{equation}
@@ -94,20 +94,37 @@ $(H,T)$, $T\ge1$, one boundary direction, uniform $\eta$, $V_f^\partial=\emptyse
 
 \begin{calculation}[Half-plane Poisson sigma model, wedge]\label{calc:bdrypsm}
 \step{1}{Parity} $\phi(p,h)=\arg(h-p)-\arg(h-\bar p)$: $\eta=+1$, $e(0)=v$, $\chi_v=+1$; at $\kappa=0$, $c_v=0$.
-\step{2}{Sign function}
-\begin{equation*}
-\int_0^\infty f\,dy=\frac1\pi\int_0^\infty\frac{d\kappa}{\kappa}\,(-2i)\,R(\kappa),\qquad c_v=i\sin2\kappa y .
-\end{equation*}
-\step{3}{Schwinger density} $I_F=-4\pi J$, $J=(t_Lt_R)^{-1/2}e^{-1/R}/(2\pi^{3/2}R^{3/2})$, $\int J=\tfrac12$; $c=1\to\tfrac12$: $\tfrac14$; measure: $\tfrac1\pi$.
+\step{2}{Sign function} Place the boundary points at $0,1$. At fixed times $t_L,t_R$ let $f(y)$ be the odd density at height $y$, integrated in the horizontal coordinate $x$. Its sine transform gives
+\begin{gather*}
+R(\kappa)=\mathrm i\int_0^\infty f(y)\sin(2\kappa y)\,dy,\qquad
+\int_0^\infty f(y)\,dy
+=\lim_{\delta\downarrow0}\frac{-2\mathrm i}{\pi}\int_0^\infty e^{-\delta\kappa}R(\kappa)\,\frac{d\kappa}\kappa ,\\
+\int_0^\infty e^{-\delta\kappa}\sin(2\kappa y)\,\frac{d\kappa}\kappa
+=\arctan(2y/\delta)\longrightarrow\pi/2\quad(y>0).
+\end{gather*}
+\step{3}{Schwinger density} Each image doubles the vertical factor. In the order $dx,dy,dt_L,dt_R$, with $R=t_L+t_R$, the two reduced edges give
+\begin{gather*}
+\det\begin{pmatrix}
+1&0&-x/t_L&0\\ 0&1&-y/t_L&0\\
+1&0&0&-(x-1)/t_R\\ 0&1&0&-y/t_R
+\end{pmatrix}=-\frac{y}{t_Lt_R},\\
+f(y)=-\frac{4y}{\pi(t_Lt_R)^2}\sqrt{\frac{\pi t_Lt_R}{R}}
+\exp\left(-\frac1R-\frac{R y^2}{t_Lt_R}\right),\qquad
+\int_0^\infty f(y)\,dy=-4\pi J,\\
+J=\frac{e^{-1/R}}{2\pi^{3/2}R^{3/2}\sqrt{t_Lt_R}},\qquad
+\int_0^\infty\!\!\int_0^\infty J\,dt_Ldt_R
+=\frac{B(1/2,1/2)\Gamma(1/2)}{2\pi^{3/2}}=\frac12 .
+\end{gather*}
+The closed heat propagators contribute $1/2$ per time slot. Their measure contributes $1/\pi$.
 \step{4}{Value}
 \begin{equation}\label{eq:bdrypsm}
-\rbox{I_{\rm wedge}=-\tfrac12\ \ (\text{orientation of Theorem~\ref{thm:bdry}}),\qquad |I_{\rm wedge}|=\frac{4}{4\pi^2}\cdot\frac{\pi^2}2=\frac12}
+\rbox{I_{\rm wedge}=-4\pi\cdot\tfrac12\cdot\tfrac14\cdot\tfrac1\pi=-\tfrac12\ \ (\text{orientation of Theorem~\ref{thm:bdry}}),\qquad |I_{\rm wedge}|=\frac{4}{4\pi^2}\cdot\frac{\pi^2}2=\frac12}
 \end{equation}
 \end{calculation}
 \origin{replay: \Repo{subject/physics/boundary/bdry_rows.py} (P1--P7).}
 
 \begin{calculation}[4d Chern--Simons exchange near a topological boundary]\label{calc:bdrycs}
-\step{1}{Boundary condition} $\mathfrak g=\mathfrak l\oplus\mathfrak l'$, $A|\in\mathfrak l$: $\langle A_{\mathfrak l}A_{\mathfrak l'}\rangle$, $\eta=-1$ at $e(0)=A_{\mathfrak l}$.
+\step{1}{Boundary condition} $\mathfrak g=\mathfrak l\oplus\mathfrak l'$, $A|\in\mathfrak l$, dual $t_i\in\mathfrak l$, $t^i\in\mathfrak l'$: $\langle A_{\mathfrak l}A_{\mathfrak l'}\rangle$, $\eta=-1$ at $e(0)=A_{\mathfrak l}$.
 \step{2}{Geometry} Line along $w$ at height $h$ and parameter $z$; ray along $u\ge0$ at $0$; image enters with $-\eta$.
 \step{3}{Integral}
 \begin{equation*}
@@ -115,7 +132,7 @@ $(H,T)$, $T\ge1$, one boundary direction, uniform $\eta$, $V_f^\partial=\emptyse
 \end{equation*}
 \step{4}{Value}
 \begin{equation}\label{eq:bdrycs}
-\rbox{r_\partial(z,h)=\sum_{\mathfrak l\otimes\mathfrak l'}\frac1z+\sum_{\mathfrak l'\otimes\mathfrak l}\frac1z\,\frac h{\sqrt{h^2+|z|^2}}}
+\rbox{r_\partial(z,h)=\frac{t_i\otimes t^i}{z}+\frac{t^i\otimes t_i}{z}\,\frac h{\sqrt{h^2+|z|^2}}}
 \end{equation}
 \step{5}{Reach} $\mathfrak l\otimes\mathfrak l'$: $\chi=-1$, Theorem~\ref{thm:bdry}. $\mathfrak l'\otimes\mathfrak l$: $\chi=+1$, the plain formula gives $0$.
 \end{calculation}
@@ -169,14 +186,15 @@ n&V^2_f&\#\text{graphs},\ b=0,1,2\\\hline
 \rbox{\mathcal K^{\rm mix}(\Gamma;\eta)=0\ \ \text{for every graph of Step 1 and every }\eta,\qquad Q^\partial_1=Q^\partial_2=0}
 \end{equation}
 \end{calculation}
-\origin{replay: \Repo{subject/physics/boundary03/b03_kernels.py}, \Repo{subject/physics/boundary03/b03_controls.py}; record \Repo{subject/physics/boundary03/B03.md}.}
+\origin{replay: \Repo{subject/physics/boundary03/b03_kernels.py}.}
+\origin{Controls in \Repo{subject/physics/boundary03/b03_controls.py} and \Repo{subject/physics/boundary03/B03.md}.}
 
 \begin{calculation}[$(0,3)$ boundary rows]\label{calc:bdry03rows}
 \step{1}{Image data} Lagrangian $L=\mathcal E_\Phi\subset\mathcal E_\Phi\oplus\mathcal E_\Psi$, split by letters; edges $\Phi\to\Psi$, $\Psi|=0$, $\eta=-1$ \eqref{eq:bdryphys}.
 \step{2}{Rows} Proposition~\ref{prop:bdry03}, Calculation~\ref{calc:bdry03}:
 \begin{equation*}
 \begin{array}{l|l|l}
-\text{theory, boundary condition}&\text{image data}&Q^\partial_n,\ n\le2\\\hline
+\text{theory, boundary condition}&\text{image data}&Q^\partial_n,\ n=1,2\\\hline
 \text{CS},\ \mathfrak g=\mathfrak l\oplus\mathfrak l'\ \text{isotropic},\ A|\in\mathfrak l&\Phi=A_{\mathfrak l},\ \Psi=A_{\mathfrak l'}&0\\
 \text{RW},\ L\subset X\ \text{holomorphic Lagrangian, trivial fibration}&\Phi\in TL,\ \Psi\in NL&0\\
 3d\ \mathcal N=4\ \text{A/B twist},\ \mathscr N,\ \mathscr D,\ \text{Lagrangian hypers}&\text{Definition~\ref{def:bdryphys}}&0\\
@@ -184,7 +202,7 @@ n&V^2_f&\#\text{graphs},\ b=0,1,2\\\hline
 \text{DW, finite }G&\mathrm{Lie}(G)=0&\text{no propagator}
 \end{array}
 \end{equation*}
-\step{3}{Chiral level} $(1,1)$ presentation, Calculation~\ref{calc:bdrygauge}; DGP \S2.5.4: $k_{\rm bos}=k-h\,\mathrm{sgn}\,k$; EMSS: $\mathrm{CS}_{k_{\rm bos}}\to\mathrm{WZW}_{k_{\rm bos}}$:
+\step{3}{Chiral level} $(1,1)$ presentation, Calculation~\ref{calc:bdrygauge}; \cite[\S2.5.4]{DGP}: $k_{\rm bos}=k-h\,\mathrm{sgn}\,k$; EMSS: $\mathrm{CS}_{k_{\rm bos}}\to\mathrm{WZW}_{k_{\rm bos}}$:
 \begin{equation*}
 k_\partial\overset{n=1}{=}k-h=k_{\rm bos}\ \ (k>h),\qquad k=k_{\rm bos}+h\ \ \text{in}\ \ q=e^{2\pi\mathrm i/(k_{\rm bos}+h)},\qquad n=2\ \text{at}\ (1,1):\ \text{open}.
 \end{equation*}
@@ -196,9 +214,9 @@ k_\partial\overset{n=1}{=}k-h=k_{\rm bos}\ \ (k>h),\qquad k=k_{\rm bos}+h\ \ \te
 \begin{equation*}
 \begin{gathered}P=\frac{2\bar Z\,dU-U\,d\bar Z}{4r^3},\quad Z=z_x-z_y,\quad U=u_x-u_y,\quad r^2=|Z|^2+U^2,\\ d'=\bar\partial+d_u\ \bmod(dz_x,dz_y),\quad \phi_R(x,y)=x-Ry .\end{gathered}
 \end{equation*}
-No involution $\sigma$ of $\C\times\R$ with $\sigma^*dz\in(dz)$ has fixed set $\{\mathrm{Im}\,z=0\}$. The Schwarz image $R_S(z,u)=(\bar z,u)$ satisfies
+No involution $\sigma$ of $\C\times\R$ with $\sigma^*dz\in(dz)$ has fixed set $\{\mathrm{Im}\,z=0\}$. On the Schwarz image $R_S(z,u)=(\bar z,u)$ evaluate at $Z=z_x-\bar z_y$.
 \begin{equation}\label{eq:bdryhol}
-\rbox{\begin{gathered}d'\,\phi_{R_S}^*P\equiv\frac{3\bar Z^2}{4r^5}\,d\bar z_y\wedge(du_x-du_y)+\frac{3u\bar Z}{8r^5}\,d\bar z_x\wedge d\bar z_y\neq0\ \ \bmod(dz),\\ \langle zz\rangle_c=\tfrac12\big(A_x^{-1}-A_y^{-1}\big)\neq0\end{gathered}}
+\rbox{\begin{gathered}d'\,\phi_{R_S}^*P\equiv\frac{3\bar Z^2}{4r^5}\,d\bar z_y\wedge(du_x-du_y)+\frac{3U\bar Z}{8r^5}\,d\bar z_x\wedge d\bar z_y\neq0\ \ \bmod(dz),\\ \langle zz\rangle_c=\tfrac12\big(A_x^{-1}-A_y^{-1}\big)\neq0\quad(A_x\ne A_y)\end{gathered}}
 \end{equation}
 \end{proposition}
 \begin{proof}
@@ -206,8 +224,8 @@ No involution $\sigma$ of $\C\times\R$ with $\sigma^*dz\in(dz)$ has fixed set $\
 \begin{equation*}
 f=-z+b:\ \mathrm{Fix}\,\sigma\subset\{\tfrac b2\}\times\R;\qquad f=z:\ h\circ g=-h\ \Rightarrow\ \forall z\ \exists u:\ h(z,u)=0\ \Rightarrow\ \mathrm{pr}_\C\,\mathrm{Fix}\,\sigma=\C .
 \end{equation*}
-\step{2}{Closure} $\phi_{R_S}^*dz=dz_x-d\bar z_y\notin(dz)$; $u$ in \eqref{eq:bdryhol} $=U$; $\partial_Za=-3\bar Z^2/(4r^5)$, $\partial_Zb=3u\bar Z/(8r^5)$.
-\step{3}{Gaussian} $\mathrm{Re}\,z$ has plain incidence and $\mathrm{Im}\,z$ has signed incidence: $A_x\neq A_y$; the exponent contains $(w-\bar w)^2$.
+\step{2}{Closure} $\phi_{R_S}^*dz=dz_x-d\bar z_y\notin(dz)$; for the coefficients of $dU,d\bar Z$ in $P$, $\partial_Za=-3\bar Z^2/(4r^5)$, $\partial_Zb=3U\bar Z/(8r^5)$.
+\step{3}{Gaussian} $\mathrm{Re}\,z$ has plain incidence and $\mathrm{Im}\,z$ has signed incidence: $A_x\neq A_y$; the two real Gaussian covariances are $A_x^{-1}/2,A_y^{-1}/2$.
 \end{proof}
 \origin{replay: \Repo{subject/physics/boundary/bdry_holo.py} (H1--H3); independent: \Repo{subject/verification/v10e_bdryhol.py}.}
 
@@ -215,7 +233,7 @@ f=-z+b:\ \mathrm{Fix}\,\sigma\subset\{\tfrac b2\}\times\R;\qquad f=z:\ h\circ g=
 $\mathbb C^3\ni(z,v^1,v^2)$, $(H,T)=(3,0)$, $C=\{v=0\}$; vertex $\mathcal B\mathcal A\mathcal A$; $J_a[t]\leftrightarrow\tfrac1{t!}\partial_v^t\mathcal A^a|_C$, $\tilde J_a[t]\leftrightarrow\tfrac1{t!}\partial_v^t\mathcal B^a|_C$ \textup{[\href{https://arxiv.org/abs/2412.17168}{arXiv:2412.17168} (50)]}:
 \begin{equation}\label{eq:celope}
 \begin{gathered}
-\tilde J_a[r](z)J_b[t](0)\supset\frac{\hbar^m}{z}f^{(m)}_{(r,t)}(k_0,\dots,k_m)\,K^{d_0\cdots d_m}_{ab}{:}\tilde J_{d_0}[k_0]\cdots\tilde J_{d_m}[k_m]{:},\qquad \textstyle\sum_ik_i=r+t-(m,m),\\
+\tilde J_a[r](z)J_b[t](0)\supset\frac{\hbar^m}{z}f^{(m)}_{(r,t)}(k_0,\dots,k_m)\,K^{d_0\cdots d_m}_{ab}{:}\tilde J_{d_0}[k_0]\cdots\tilde J_{d_m}[k_m]{:},\qquad \textstyle\sum_{\substack{i\\\mathrm{slots}}}k_i=r+t-(m,m),\\
 K^{d_0\cdots d_m}_{ab}=-f^{d_0}{}_{ae_1}K^{e_1e_2}f^{d_1}{}_{e_2e_3}\cdots f^{d_m}{}_{e_{2m}b} .
 \end{gathered}
 \end{equation}
@@ -239,20 +257,20 @@ t_ey^a_e=t_{e'}y^a_{e'}=\phi^a_V\ \Rightarrow\ \psi^a_r=\phi^a_V\,\omega,\quad\o
 \origin{check: typed enumeration $m=1,2,3$: $4,13,40$ graphs, one fan each; \texttt{posspace.fiber\_exact} at rational $t$, double spoke $=0$ in $24/24$: \Repo{subject/physics/celestial/celestial_twoloop.py} ([G], [PS]).}
 
 \begin{calculation}[Two-loop $\tilde JJ$ coefficient: the defect fan $\Gamma_2$]\label{calc:celtwoloop}
-$\lambda_0=P$, $\lambda_m=Q$, $\det(P,Q)=P_1Q_2-P_2Q_1$, $I^{\rm S1}=(-1)^{\frac{m(m+1)}2}\mathcal K$, $\kappa=1/(16\pi^2)$:
+For $1\le m\le3$, $\lambda_0=P$, $\lambda_m=Q$, $\det(P,Q)=P_1Q_2-P_2Q_1$, $I^{\rm S1}=(-1)^{\frac{m(m+1)}2}\mathcal K$, $\kappa=1/(16\pi^2)$:
 \begin{equation}\label{eq:celfan}
 \rbox{f^{(m)}_{(r,t)}(k)=-\kappa^m\,r!\,t!\,[P^rQ^t]\;I^{\rm S1}_{{\rm fan}_m}\Big(P,Q;\ \prod_{i=0}^m\frac{y_{s_i}^{k_i}}{k_i!}\Big)}
 \end{equation}
 \end{calculation}
 \begin{proof}
-\step{1}{Graph} $\Gamma_m$, $N=2m+1$; $|V^z_b|=2m+1$ ($y_0$ fixed), $|V^{v^a}_b|=m+1$; $m_z=0$, $m_{v^1}=m_{v^2}=m$, $\sum_am_a=N-1$.
+\step{1}{Graph} $\Gamma_m$, $N=2m+1$; $|V^z_b|=2m+1$ ($y_0$ fixed), $|V^{v^a}_b|=m+1$; $m_z=0$, $m_{v^1}=m_{v^2}=m$, $\sum_{\substack{a\\\mathrm{directions}}}m_a=N-1$.
 \step{2}{Rules} $v^r=r![P^r]e^{P\cdot v}$ at $V_0$, $v^t=t![Q^t]e^{Q\cdot v}$ at $V_m$, $\tilde J[k_i]\to y_{s_i}^{k_i}/k_i!$; colour $f^{d_0}{}_{ae_1}K^{e_1e_2}\cdots f^{d_m}{}_{e_{2m}b}=-K^{d_0\cdots d_m}_{ab}$.
 \step{3}{Integral} Theorem~\ref{thm:fixed} (direction-major fiber orientation), longitudinal tree, $y_i\to$ one root in $v$:
 \begin{equation*}
 D^{(3,0)}_{\Gamma_m}=\det B_z\,U_z^{-1}\,D^{(2,0)}_{{\rm fan}_m}=\det B_z\,\varsigma^{\rm ext}D_{\rm htk},\qquad U_z=1,\quad|\det B_z|=1,\quad\varsigma^{\rm ext}=(-1)^m;
 \end{equation*}
-Axiom~\ref{ax:origin}: $c_{2,0}^n\,I^{\rm S1}$, uniform in $n$; $\kappa$ from $m=1$: $f^{(1)}_{(0,1),(1,0)}(0,0)=\kappa/2=1/(32\pi^2)$.
-\step{4}{Value} $I^{\rm S1}_{{\rm fan}_m}(P,Q;1)=\det(P,Q)^m/((m!)^3(m+1))$, $\det(P,Q)^m=\sum_j\binom mj(-1)^j(P_1Q_2)^{m-j}(P_2Q_1)^j$:
+At $m=1$, $f^{(1)}_{(0,1),(1,0)}(0,0)=\kappa/2=1/(32\pi^2)$. The defect normalization converts $c_{2,0}^m$ of Axiom~\ref{ax:origin} by $(\kappa/c_{2,0})^m=(-1/2)^m$.
+\step{4}{Value} $I^{\rm S1}_{{\rm fan}_m}(P,Q;1)=\det(P,Q)^m/((m!)^3(m+1))$, $\det(P,Q)^m=\sum_{\substack{j\\\mathrm{binomial\ terms}}}\binom mj(-1)^j(P_1Q_2)^{m-j}(P_2Q_1)^j$:
 \begin{equation}\label{eq:celvalue}
 \rbox{\begin{gathered}f^{(m)}_{(m-j,j),(j,m-j)}(0)=\frac{(-1)^{j+1}j!\,(m-j)!}{(m!)^2(m+1)(16\pi^2)^m},\\
 f^{(2)}_{(2,0),(0,2)}=f^{(2)}_{(0,2),(2,0)}=-\frac1{1536\pi^4},\qquad f^{(2)}_{(1,1),(1,1)}=\frac1{3072\pi^4}\end{gathered}}
@@ -264,20 +282,46 @@ f^{(2)}_{(2,0),(0,2)}=f^{(2)}_{(0,2),(2,0)}=-\frac1{1536\pi^4},\qquad f^{(2)}_{(
 \origin{check: $(3,0)$ defect fan $=\det B_z\times(2,0)$ fan, $6/6$: \Repo{subject/physics/celestial/celestial_twoloop.py} ([K], [1L], [2L], [AS], [PS]).}
 
 \begin{definition}[Spectral sequence on the threshold sector]\label{def:bps-ss}
-$\mathbf Q=\sum_n\hbar^nQ_n$, $Q_n=\tfrac i2\big(\tfrac{-i}{32\pi^2}\big)^{n}\tilde Q_n$ \cite{LLC}; sectors $(\theta;n_+,n_-)_Y$, $d=(1,1,1;-1,-1)$, $\Theta=\sum_I\theta_I$:
+Use the odd adjoint field $C$ of twisted $\mathcal N=4$ Yang--Mills \cite{LLC}, with $\theta^J=\prod_{I\in J}\theta_I$ in increasing order.
+\begin{gather*}
+C^A=\sum_{\substack{J\subseteq\{1,2,3\}\\\mathrm{exterior\ monomials}}}\theta^J x^A_J,\qquad
+x_\emptyset=\mathrm i g c,\quad x_I=\gamma^I,\quad x_{IJ}=-\varepsilon^{IJK}\beta_K\quad(I<J),\quad x_{123}=b/(\mathrm i g),\\
+x^A_{J,(p,q)}=\partial_{+\dot+}^p\partial_{+\dot-}^q x^A_J,\qquad
+|x^A_{J,(p,q)}|=1+|J|\pmod 2 .
+\end{gather*}
+Here $g$ is the coupling, $c$ the ghost, $b$ its conjugate field and $\gamma^I,\beta_I$ the three matter pairs. Relative operators are gauge invariants without the undifferentiated ghost.
+
+In a sector $\lambda=(\theta;n_+,n_-)$, $\theta$ counts each odd index across all letters, $n_\pm$ count the two derivatives and $Y$ counts letters. Write $E$ for energy, $J_L,J_R$ for spins and $R_I$ for the three R-charges.
+\begin{gather*}
+d=(1,1,1;-1,-1),\qquad \Theta=\sum_{\substack{I\\\mathrm{flavours}}}\theta_I,\\
+Q_n=\tfrac{\mathrm i}2\big(\tfrac{-\mathrm i}{32\pi^2}\big)^n\tilde Q_n,\qquad
+G=SU(2)_{\rm gauge}\times SU(3)\times SU(2)_R,\\
+S_Y=(3,3,3;1,1)_Y,\quad T_Y=(2,2,2;2,2)_Y,\quad V_Y=(1,1,1;3,3)_Y,\quad W_Y=(0,0,0;4,4)_Y .
+\end{gather*}
+On classes $[z]$ in $(4,4,4;0,0)_7$, $d_r$ denotes the differential on page $E_r$ of the $\hbar$ filtration. For $d_2$ take $d_1[z]=0$.
 \begin{gather}
 \tilde Q_n:(\lambda)_Y\to(\lambda-n d)_{Y+1-n},\qquad 2(E+J_L)=2\Theta+3(n_++n_-),\qquad \deg_\theta\tilde Q_n X=\deg_\theta X-3n,\label{eq:bps-grading}\\
 E_1=H(\tilde Q_0)\ (\text{relative}),\qquad d_1[z]=[\tilde Q_1z],\qquad d_2[z]=[\tilde Q_2z+\tilde Q_1\tilde O_1]\ \ (\tilde Q_0\tilde O_1=-\tilde Q_1z),\label{eq:bps-d2}\\
 d_2[z]=0\iff \tilde Q_2z+\tilde Q_1\tilde O_1\in\tilde Q_0(T_5)+\tilde Q_1(\ker\tilde Q_0|_{S_6}),\qquad O_n=\big(\tfrac{-i}{32\pi^2}\big)^n\tilde O_n .\notag
 \end{gather}
-$S_Y=(3,3,3;1,1)_Y$, $T_Y=(2,2,2;2,2)_Y$, $V_Y=(1,1,1;3,3)_Y$, $W_Y=(0,0,0;4,4)_Y$; $G=SU(2)_{\rm gauge}\times SU(3)\times SU(2)_R$.
 \end{definition}
 
 \begin{calculation}[Operators and normalization]\label{calc:bps-ops}
-\step{1}{Rules}
+\step{1}{Rules} In the colour basis $e,h,f$ of $\mathfrak{sl}_2$, the bracket and scalar product use $f^A{}_{BC}$ and the symmetric metric $g_{AB}$. Dots on colour fields use this metric and crosses use the bracket.
+\begin{gather*}
+[h,e]=2e,\qquad[h,f]=-2f,\qquad[e,f]=h,\\
+g_{ef}=g_{fe}=-2,\quad g_{hh}=-4,\quad g_{AB}=0\ \text{otherwise},\\
+c_{ABC}=g_{AD}f^D{}_{BC},\qquad c_D=g_{DE}c^E,\\
+\partial_1\!\cdot\partial_2=\partial_{1,+\dot+}\partial_{2,+\dot-}-\partial_{1,+\dot-}\partial_{2,+\dot+}.
+\end{gather*}
+The derivative labels $1,2$ act on $C^D,C^E$. For spoke $j$ of the fan, $\alpha_j=(p_j,q_j)$ selects an input jet, and $w^f_j,w^l_j$ are its first and last endpoint weights.
+
+Use the normalized endpoint expectation $\mathbb E_{\rm fan}$ and the even functional derivative with kernel $\delta^B_A\prod_{I=1}^3(\theta_I-\theta'_I)$ against $C^B(\theta')$.
 \begin{gather}
-\tilde Q_0C^A=f^A{}_{BC}C^BC^C,\qquad g=-2\kappa_{\rm std},\qquad \mathbb E_{\rm fan}=\texttt{htk.fan\_moments.fan\_endpoint\_moment},\notag\\
-\tilde Q_{n\ge1}=\frac{1}{(n!)^3(n+1)}\int d^3\theta\;c_{A_0DR_1}g^{R_1R_1'}\cdots c_{A_nR_n'E}\,(\partial_1\!\cdot\partial_2)^n\notag\\
+\tilde Q_0 C^A=f^A{}_{BC}C^BC^C,\notag\\
+\tilde Q_{n\ge1}=\frac{1}{(n!)^3(n+1)}
+\sum_{\substack{\alpha_0,\ldots,\alpha_n\\\mathrm{jet\ orders}}}\int d^3\theta\;
+c_{A_0DR_1}g^{R_1R_1'}\cdots c_{A_nR_n'E}\,(\partial_1\!\cdot\partial_2)^n\notag\\
 \times\,\mathbb E_{\rm fan}\Big[\prod_{j=0}^n(w^f_j\partial_1+w^l_j\partial_2)^{\alpha_j}\Big]C^DC^E\prod_{j=0}^n\frac{\delta}{\delta\,\partial^{\alpha_j}C^{A_j}} .\label{eq:bps-Qn}
 \end{gather}
 \step{2}{Checks}
@@ -287,16 +331,16 @@ $S_Y=(3,3,3;1,1)_Y$, $T_Y=(2,2,2;2,2)_Y$, $V_Y=(1,1,1;3,3)_Y$, $W_Y=(0,0,0;4,4)_
 \mathbb E_{\rm fan}=\texttt{htk.kernel\_exact}(\text{fan}(n)),\ n=1,2&462/462\\
 \mathbb E_{\rm fan}=\text{LLC endpoint weights }x_1,x_{n+1};\ \textstyle\int\text{density}=\frac1{(n!)^3(n+1)},\ n=1,2&154/154\\
 \text{LLC (2.26), (2.27), (2.28)}&\text{exact}\\
-\sum_{a+b=n}\tilde Q_a\tilde Q_b=0:\ n\le2\ /\ n=3,4\ \text{(random words)}&150/150\ /\ 60/60\\
-\kappa_n(\tilde Q_0\tilde Q_n+\tilde Q_n\tilde Q_0)+\sum_{0<a<n}\tilde Q_a\tilde Q_{n-a}=0\ \Rightarrow\ \kappa_n=1,\ n=2,3,4&\text{forced}\\
+\sum_{\substack{a+b=n\\\mathrm{loop\ splits}}}\tilde Q_a\tilde Q_b=0:\ n\le2\ /\ n=3,4\ \text{(random words)}&150/150\ /\ 60/60\\
+\kappa_n(\tilde Q_0\tilde Q_n+\tilde Q_n\tilde Q_0)+\sum_{\substack{0<a<n\\\mathrm{loop\ splits}}}\tilde Q_a\tilde Q_{n-a}=0\ \Rightarrow\ \kappa_n=1,\ n=2,3,4&\text{forced}\\
 {}[\tilde Q_n,\partial_{\rm tot}]=0,\ [\tilde Q_n,\mathfrak g]=0,\ n\le4&5100/5100
 \end{array}
 \end{equation}
 \step{3}{Konishi}
 \begin{gather}
 \tilde Q_1(g_{AB}x^A_1x^B_{23})=2\,g_{DE}\,\partial x^D_\emptyset\!\cdot\partial x^E_\emptyset
-\ \Rightarrow\ \rbox{Q_1(\gamma^1\!\cdot\beta_1)=\frac{g^2}{32\pi^2}\,(\partial_{+\dot\alpha}c^D)(\partial_+{}^{\dot\alpha}c^D)},\label{eq:bps-konishi}\\
-\tilde Q_0\textstyle\sum_I\gamma^I\!\cdot\beta_I=-6\,c_{ABC}\gamma^{1A}\gamma^{2B}\gamma^{3C}\neq0 .\notag
+\ \Rightarrow\ \rbox{Q_1(\gamma^1\!\cdot\beta_1)=\frac{g^2}{32\pi^2}\,(\partial_{+\dot\alpha}c^D)(\partial_+{}^{\dot\alpha}c_D)},\label{eq:bps-konishi}\\
+\tilde Q_0(\gamma^I\!\cdot\beta_I)=-6\,c_{ABC}\gamma^{1A}\gamma^{2B}\gamma^{3C}\neq0 .\notag
 \end{gather}
 \end{calculation}
 \origin{\Repo{subject/physics/bps/n4su2.py}, \Repo{subject/physics/bps/bps_kernels.py}, \Repo{subject/physics/bps/bps_nilp.py},}
@@ -333,14 +377,14 @@ with $\tilde O_1\in S_6$ ($6669$ monomials) and $\tilde O_2\in T_5$ ($29513$ mon
 \origin{\cite{QL} §S8, eq.~b-00838; second implementation: \Repo{subject/physics/bps/bps_d2.py} (log alongside).}
 
 \begin{proposition}[Closed completion; reproduction of \cite{QL}, §S8]\label{prop:bps-full}
-Joint system $\sum_{a=0}^{m-1}\tilde Q_a\tilde O_{m-a}=-\tilde Q_mO_0$, $m=1,\dots,4$, $\tilde O_n\in S_6,T_5,V_4,W_3$: $427$ unknowns, $491$ equations,
+Joint system $\sum_{\substack{a=0\\\mathrm{orders}}}^{m-1}\tilde Q_a\tilde O_{m-a}=-\tilde Q_mO_0$, $m=1,\dots,4$, $\tilde O_n\in S_6,T_5,V_4,W_3$: $427$ unknowns, $491$ equations,
 \begin{equation}\label{eq:bps-full}
-\rbox{\mathbf Q\Big(\sum_{n=0}^{4}\hbar^nO_n\Big)=0\ \ \text{exactly}},\qquad \tilde Q_3O_0=\tilde Q_4O_0=0,\qquad m\ge5:\ \deg_\theta=12-3m<0
+\rbox{\mathbf Q\Big(\sum_{\substack{n=0\\\mathrm{orders}}}^{4}\hbar^nO_n\Big)=0\ \ \text{exactly}},\qquad \tilde Q_3O_0=\tilde Q_4O_0=0,\qquad m\ge5:\ \deg_\theta=12-3m<0
 \end{equation}
 \begin{gather}
 m\le1,2,3,4\ \text{solvable},\qquad (|\tilde O_1|,\dots,|\tilde O_4|)=(23757,23993,850,0)\ \text{monomials},\notag\\
-\textstyle\sum_a\tilde Q_a\tilde O_{m-a}=0\quad(m=0,\dots,8)\ \ \text{as polynomial identities},\notag\\
-(\lambda+nd)_{Y-1+n}\ni n_\pm<0\ (n\ge1),\qquad O_0\notin\tilde Q_0\big((4,4,4;0,0)_6\big)\notag\\
+\textstyle\sum_{\substack{\max(0,m-4)\le a\le m\\\mathrm{orders}}}\tilde Q_a\tilde O_{m-a}=0\quad(m=0,\dots,8)\ \ \text{as polynomial identities},\notag\\
+\lambda=(4,4,4;0,0):\quad(\lambda+nd)_{Y-1+n}\ \text{requires }n_\pm=-n<0\ (n\ge1),\qquad O_0\notin\tilde Q_0\big((4,4,4;0,0)_6\big)\notag\\
 \Longrightarrow\quad\rbox{[O_0]\neq0\ \text{in }E_\infty,\qquad d_r[O_0]=0\ \ (r\ge1)}\label{eq:bps-Einf}
 \end{gather}
 \end{proposition}

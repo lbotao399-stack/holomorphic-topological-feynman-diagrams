@@ -1,0 +1,144 @@
+\subsection{The D8 interaction from the type IIA phase}\label{sec:d8}
+
+\begin{axiom}[Ramond--Ramond phase, imported \cite{DMW,MW}]\label{ax:rr}
+For the rank-$N$ jump $E$ (right minus left) set left flux, tangent curvature and Neveu--Schwarz two-form to zero.
+\begin{equation}\label{eq:rr}
+\operatorname{ch}_q(E)=\frac{(\mathrm i/2\pi)^q}{q!}\tr F^q,\qquad
+G_{2q}=2\pi\operatorname{ch}_q(E),\qquad
+\mathrm i\pi\operatorname{Re}\tau(E)=\frac{\mathrm i\pi}{(2\pi)^2}
+\int_X(G_0G_{10}-G_2G_8+G_4G_6).
+\end{equation}
+Here $F$ is anti-Hermitian, $X$ the ten-dimensional extension and $G_{2q}$ the flux of degree $2q$. This phase term is quadratic in the class jump.
+\end{axiom}
+
+\begin{calculation}[The three trace coefficients]\label{calc:rr}
+\step{1}{Phase} In form degree ten the three contributions add to
+\begin{align*}
+\mathrm i\pi(N\operatorname{ch}_5-\operatorname{ch}_1\operatorname{ch}_4
++\operatorname{ch}_2\operatorname{ch}_3)
+&=\frac{\mathrm i^6\pi}{(2\pi)^5\,5!}
+\left(N\tr F^5-5\tr F\tr F^4+10\tr F^2\tr F^3\right).
+\end{align*}
+\step{2}{Descent} Write $\mathscr P$ for the homogeneous polynomial inside the parentheses and also its symmetric polarization. For connection $A$, let $F_t=t\,dA+t^2A^2$.
+\begin{gather*}
+\partial_t F_t=dA+[tA,A],\qquad dF_t+[tA,F_t]=0,\qquad
+\partial_t\mathscr P(F_t)=5\,d\mathscr P(A,F_t,F_t,F_t,F_t),\\
+\mathscr P(F)=d\left(5\int_0^1\mathscr P(A,F_t,F_t,F_t,F_t)\,dt\right),\qquad
+5\int_0^1t^4dt=1 .
+\end{gather*}
+\step{3}{Twisted vertex} The term with four holomorphic derivatives of the odd superfield $\mathbf A$ has $\varepsilon^{1234}=1$ in the coordinate frame. With the wall orientation of Axiom~\ref{ax:rr},
+\begin{equation}\label{eq:rrvertex}
+\rbox{\begin{gathered}
+\mathscr P(X)=N\tr X^5-5\tr X\tr X^4+10\tr X^2\tr X^3,\\
+J_1=-\frac{1}{3840\pi^4}\int d^4z\wedge
+\varepsilon^{ijkl}\mathscr P(\mathbf A,\partial_i\mathbf A,\partial_j\mathbf A,\partial_k\mathbf A,\partial_l\mathbf A).
+\end{gathered}}
+\end{equation}
+The classical differential distributes the derivatives of each commutator. For any four differentiated positions the sum is the simultaneous adjoint action on $\mathscr P$, zero by invariance.
+\end{calculation}
+\origin{The quadratic phase $\mathrm i\pi\operatorname{Re}\tau(E)$ fixes the ratios $1,-5,10$. Reversing the wall reverses the sign of $J_1$.}
+
+\begin{calculation}[Cancellation on the Cartan subalgebra]\label{calc:d8cartan}
+\step{1}{Graphs} Take the cubic theory on $\C^4\times\R$ with defining trace pairing on $\mathfrak{gl}_N$. The two competing terms are the theta graphs and the tree joining two $J_1$ vertices.
+\begin{center}
+\begin{tikzpicture}[scale=.86,thick,>=Stealth,every node/.style={font=\small}]
+\foreach \x/\captiontext/\firstnum/\secondnum/\thirdnum in {0/155/0/4/4,3.6/245/1/3/4,7.2/335/2/2/4,10.8/344/2/3/3}{
+\begin{scope}[shift={(\x,0)}]
+\draw[MidnightBlue] (0,0) .. controls (0,1.5) and (2.5,1.5) .. (2.5,0);
+\draw[MidnightBlue] (0,0)--(2.5,0);
+\draw[MidnightBlue] (0,0) .. controls (0,-1.5) and (2.5,-1.5) .. (2.5,0);
+\foreach \lev/\nn in {1/\firstnum,0/\secondnum,-1/\thirdnum}{
+\ifnum\nn>0
+\foreach \i in {1,...,\nn}{
+\pgfmathsetmacro{\uvalue}{\i/(\nn+1)}
+\pgfmathsetmacro{\px}{2.5*(3*\uvalue^2-2*\uvalue^3)}
+\pgfmathsetmacro{\py}{\lev*4.5*\uvalue*(1-\uvalue)}
+\fill[BurntOrange] (\px,\py) circle (2.2pt);
+}
+\fi}
+\fill (0,0) circle (2.5pt);\fill (2.5,0) circle (2.5pt);
+\node at (1.25,-1.61) {$\Theta_{\captiontext}$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+Each dot on a path carries one external leg. Give the first four legs diagonal colour $x$ and the last four colour $y$, with the four coordinate momenta followed by their negatives.
+
+\step{2}{Rules} For $i<j<k$ put $u_i=(x_i,y_i)$, $[u_i,u_j]=x_i y_j-y_i x_j$ and $\xi=[u_j,u_k]$, $\eta=[u_k,u_i]$, $\zeta=[u_i,u_j]$.
+
+The three paths carry the matrix units $E_{ij},E_{jk},E_{ki}$ at the first junction and their trace duals at the second. The two junctions and a diagonal insertion $x$ give
+\begin{gather*}
+\tr([E_{ij},E_{jk}]E_{ki})\,\tr([E_{ji},E_{kj}]E_{ik})=-1,
+\qquad [x,E_{ij}]=(x_i-x_j)E_{ij},\\
+\det\begin{pmatrix}x_i-x_j&x_j-x_k\\ y_i-y_j&y_j-y_k\end{pmatrix}^4
+=(\xi+\eta+\zeta)^4 .
+\end{gather*}
+A zero root leaves at most one independent charge, with zero determinant. The three roots admit $3!$ orders and two orientations. The products of the two junction signs are unchanged.
+
+\step{3}{Integral} Put $r=\ell_1-1$, $s=\ell_2-1$, $t=\ell_3-1$, $\bar\ell=(4-r,4-s,4-t)$. The three path charges are $\alpha,\beta,-\alpha-\beta$. Weight the path choices by $z_1,z_2,z_3$.
+
+Alternating over the slots stacks the two momentum blocks of the split determinant. A column on path three occurs in both blocks. The change from the $\alpha,\beta$ blocks has determinant
+\begin{equation*}
+\det\left(\begin{pmatrix}z_1-z_3&-z_3\\-z_3&z_2-z_3\end{pmatrix}\otimes1_4\right)
+=(z_1 z_2-z_1 z_3-z_2 z_3)^4 .
+\end{equation*}
+Its coefficient at $z_1^rz_2^sz_3^t$ is $(-1)^t4!/\prod_j\bar\ell_j!$. Moving $\bar\ell_1$ chosen columns across the second path gives $(-1)^{s\bar\ell_1}$. The kernel sign gives
+\begin{equation*}
+\binom42+\ell_1\ell_2+1+s\bar\ell_1+t\equiv0\pmod2.
+\end{equation*}
+The path permutations cancel $r!s!t!$. Divide the ordered sum by $2\cdot3!$ for junction reversal and path permutations. The four kernels of Theorem~\ref{thm:thetaT1}, divided by $\pi$ before the junction sign, give
+\begin{equation*}
+\frac{2\cdot5!\,4!}{12\cdot10!}
+\sum_{\substack{\bar\ell_1+\bar\ell_2+\bar\ell_3=4\\\mathrm{ordered\ path\ complements}}}
+\prod_{j=1}^3\binom{2\bar\ell_j}{\bar\ell_j}
+=\frac1{36}+\frac2{63}+\frac1{70}+\frac1{105}=\frac1{12}.
+\end{equation*}
+For the heat weight the three paired ends require three transpositions. Moving the eight external fields across the last junction is even. The top-form test crosses seven odd coefficients.
+
+Thus the two minus signs cancel, and Theorem~\ref{thm:orderedheat} gives $N_2^{(1)}=1/(1024\pi^9)$. The tree retains the top-form minus sign. Two polarizations give $(5!/3840\pi^4)^2=1/(1024\pi^8)$.
+
+\step{4}{Value} For binary quartics use the pairing determined by $\langle u^4,v^4\rangle=[u,v]^4$ and polarization. Let $P_i$ be the $i$th diagonal entry of $\nabla\mathscr P/5$, evaluated on $sx+ty$.
+\begin{gather*}
+\tfrac15\nabla\mathscr P(X)=N X^4-4\tr(X)X^3+6\tr(X^2)X^2+4\tr(X^3)X-\tr(X^4)\mathbf1,\\
+P_i=\sum_{\substack{1\le j\le N\\\mathrm{eigenvalues}}}
+\big(u_i^4-4u_i^3u_j+6u_i^2u_j^2+4u_i u_j^3-u_j^4\big),\qquad u_i\ \text{in a product denotes }s x_i+t y_i .
+\end{gather*}
+Write the coefficient of $u_i^a u_j^{4-a}$ as $(-1)^a\binom4a w_a$, so $(w_0,\dots,w_4)=(-1,-1,1,1,1)$. Here $a$ counts powers.
+\begin{gather*}
+[u_i+z u_j,u_i+v u_k]^4=(zv\xi-v\eta-z\zeta)^4,\\
+[\xi^r\eta^s\zeta^t]:\quad
+\frac{4!}{r!s!t!}\big(1+w_rw_s+w_sw_t+w_tw_r\big)=0
+\qquad(r+s+t=4).
+\end{gather*}
+Indeed exactly one or two of $r,s,t$ are at least two. The three products come from the three choices of contracted index. Repeated labels are included by taking the ordered sum divided by six.
+\begin{equation}\label{eq:d8cartan}
+\rbox{-\frac1{1024\pi^8}\left(
+\sum_{\substack{i<j<k\\\mathrm{eigenvalue\ triples}}}(\xi+\eta+\zeta)^4+
+\tfrac12\sum_{\substack{i\\\mathrm{trace\ metric}}}\langle P_i,P_i\rangle\right)=0 .}
+\end{equation}
+\end{calculation}
+\origin{Bare theta term $\mathcal O_2$ and tree correction from $J_1$. The $-\tr(X^4)\mathbf1$ term contributes even on traceless external fields.}
+
+\begin{proposition}[Order-two cancellation at every rank]\label{prop:d8}
+For $\mathfrak{gl}_N$ with the defining trace, $J_1$ admits a local correction solving the master equation through $\hbar^2$.
+\end{proposition}
+\begin{proof}
+\step{1}{First jets} Both representatives have eight first jets of the odd ghost $c$. With $\delta_{\rm CE}c=-c^2$ the Chevalley--Eilenberg differential obeys
+\begin{equation*}
+\delta_{\rm CE}(\partial_i\partial_jc)=-[c,\partial_i\partial_jc]
+-(\partial_i c)(\partial_j c)-(\partial_j c)(\partial_i c).
+\end{equation*}
+In invariant traces the simultaneous adjoint action drops out. Thus adjacent first jets anticommute modulo exact terms and each word reduces to an exterior monomial in four symbols.
+
+\step{2}{Restriction} Contract $k$ words against the antisymmetrizer of $k$ colour indices. Its identity term is the original product of traces, and each other permutation has fewer traces.
+
+Induction gives a spanning set with $k\le N$. In a relation choose the largest such $k$ and retain diagonal terms supported on $k$ distinct labels.
+
+Each label then carries exactly one nonempty exterior word. Repeated odd words vanish already in the trace product. Each remaining multiset has its own support and nonzero multiplicity.
+
+\step{3}{Plane tests} The alternating projector on eight colour-direction pairs couples transposed Young diagrams. The $SL_4$ singlet has diagram $(2,2,2,2)$ on directions, hence $(4,4)$ on colours.
+
+Plane evaluations span a nonzero invariant subspace of the dual irreducible module when the Cartan dimension is at least two. In dimension one that module is zero.
+
+Thus the vanishing on planes in Calculation~\ref{calc:d8cartan} makes the first-jet residual exact. Corollary~\ref{cor:correction} supplies the counterterm.\qedhere
+\end{proof}
+\origin{The tree from $J_1$ cancels the class of $\mathcal O_2$. Explicit primitive and coefficient verification in \Repo{subject/physics/d8/roots/README.md}.}

@@ -1,7 +1,7 @@
 \section{Local kernel at topological momentum}\label{sec:representation}
 
 \begin{theorem}[Ultraviolet limit at every topological momentum]\label{thm:uv}
-$\Gamma\in\mathcal G_{H,T}(n)$ connected, $n\ge1$, $T\ge1$, $\lambda$, $\kappa$ balanced, $m$ finite, $0<L\le\infty$:
+$\Gamma\in\mathcal G_{H,T}(n)$ connected, $n\ge1$, $T\ge0$, $\lambda$, $\kappa$ balanced, $m$ finite, $0<L\le\infty$:
 \begin{equation}\label{eq:uv}
 \rbox{\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=\mathcal K_\Gamma(\lambda;m)}
 \end{equation}
@@ -9,7 +9,7 @@ $\Gamma\in\mathcal G_{H,T}(n)$ connected, $n\ge1$, $T\ge1$, $\lambda$, $\kappa$ 
 \begin{proof}
 \emph{Step 1 (face integral).} \eqref{eq:horizontal}: $\Omega^\kappa_\Gamma\prod(y^i_e)^{m_{e,i}}=D(t)\,\iota_E\bigwedge_edt_e$; cofactor of $dt_e$: $(-1)^et_eD(t)$; on $\{t_e=\varepsilon\}$:
 \begin{equation}\label{eq:face}
-\mathcal K^{\varepsilon,L}_\Gamma=\sum_e\int_{\{t_e=\varepsilon\}\cap[\varepsilon,L]^I}\varepsilon\,D(t)\prod_{f\neq e}dt_f .
+\mathcal K^{\varepsilon,L}_\Gamma=\sum_{\substack{e\\\mathrm{edges}}}\int_{\{t_e=\varepsilon\}\cap[\varepsilon,L]^I}\varepsilon\,D(t)\prod_{f\neq e}dt_f .
 \end{equation}
 \emph{Step 2 (scale).} $t=rs$, $\max_es_e=1$; $j$ unpaired real slots (means $\mathrm i\bar w$); \eqref{eq:scaling}, $N-1=nD$:
 \begin{equation}\label{eq:rscale}
@@ -22,7 +22,7 @@ U(s)\ge\prod_{k=1}^{N-1}x_k^{\ell(A_k)},\qquad
 \end{equation}
 \emph{Step 4 (currents).} Tree average with weights $\prod_{e\notin\tau}s_e/U(s)$; projector $\Pi=s^{1/2}C^{\mathsf T}M^{-1}Cs^{1/2}$, $\Pi^2=\Pi=\Pi^{\mathsf T}$, $\|\Pi\|=1$:
 \begin{equation}\label{eq:currentbound}
-\begin{gathered}|y^i_e|\le\sum_{v\neq v_*}|\lambda^i_v|,\qquad |\bar w^\mu_e|\le\sum_{v\neq v_*}|\kappa^\mu_v|,\qquad
+\begin{gathered}|y^i_e|\le\sum_{\substack{v\neq v_*\\\mathrm{vertices}}}|\lambda^i_v|,\qquad |\bar w^\mu_e|\le\sum_{\substack{v\neq v_*\\\mathrm{vertices}}}|\kappa^\mu_v|,\qquad
 \big|(C^{\mathsf T}M^{-1}C)_{ef}\big|\le\frac{1}{\sqrt{s_es_f}},\\
 r^{j/2}e^{-rP}\prod_{\text{unpaired}}|\bar w_e|\le\Big\lceil\frac j2\Big\rceil!\prod_{\text{unpaired}}s_e^{-1/2}.\end{gathered}
 \end{equation}
@@ -64,20 +64,27 @@ r^{j/2}e^{-rP}\prod_{\text{unpaired}}|\bar w_e|\le\Big\lceil\frac j2\Big\rceil!\
 \origin{replay: \Repo{explore/circuit-general/bulk-fourier/checks.py}, \Repo{code/tests/test_bulk_momentum.py}.}
 
 \begin{definition}[Fixed vertices]\label{def:fixed}
-Directions $a=0,\dots,D-1$, $w_a=1$ (hol, $X=\bar z$), $w_a=\tfrac12$ (real, $X=u$); $V=V^a_b\sqcup V^a_f$, $X^a_f$ prescribed, $B=(B^a_b\ B^a_f)$:
+Each direction has its own vertex partition. Restore all columns in $B$ and use the full $\Lambda=B^{\mathsf T}t^{-1}B$. The external label $a$ orders the factors, real first.
+\begin{gather*}
+V=V^a_b\sqcup V^a_f,\qquad B=(B^a_b\ B^a_f),\qquad
+(w_a,X^a)=\begin{cases} (1/2,u^a)&0\le a<T,\\(1,\bar z^a)&T\le a<D.\end{cases}
+\end{gather*}
+Prescribe $X^a_f$ and assign independent sources $\lambda,\mu,\kappa$ to $z_b,\bar z_b,u_b$ respectively. The rows of $C^a$ form a lattice basis of $\ker(B_b^{a\mathsf T})\cap\mathbb Z^I$.
+
+Use the reduced time form $\theta^a_e=dX^a_e-X^a_e\,dt_e/t_e$ and the current $J^a_e=X^a_e/t_e$. The physical heat form is evaluated in Theorem~\ref{thm:orderedheat}.
 \begin{equation}\label{eq:fixedprop}
 \begin{gathered}
-P_e=t_e^{-\sum_aw_a}\exp\Big(-\sum_{\rm hol}\frac{z^a_e\bar z^a_e}{t_e}-\sum_{\rm real}\frac{(u^a_e)^2}{t_e}\Big)\bigwedge_a\Big(dX^a_e-\frac{X^a_e}{t_e}dt_e\Big),\qquad X^a_e=(BX^a)_e,\\
+P_e=t_e^{-\sum_{\substack{a\\\mathrm{directions}}}w_a}\exp\Big(-\sum_{\substack{a\\\mathrm{hol.}}}\frac{z^a_e\bar z^a_e}{t_e}-\sum_{\substack{a\\\mathrm{real}}}\frac{(u^a_e)^2}{t_e}\Big)\bigwedge_a\Big(dX^a_e-\frac{X^a_e}{t_e}dt_e\Big),\qquad X^a_e=(BX^a)_e,\\
 e^{\rm src}=\prod_{\rm hol}e^{\lambda^{\mathsf T}z^a_b+\mu^{\mathsf T}\bar z^a_b}\prod_{\rm real}e^{2\mathrm i\kappa^{\mathsf T}u^a_b},\qquad \sigma_a=\lambda^a\ (\text{hol}),\quad \sigma_a=\mathrm i\kappa^a\ (\text{real}),\\
 A_a=\Lambda_{bb},\quad E_a=-A_a^{-1}\Lambda_{bf},\quad S_a=\Lambda_{ff}-\Lambda_{fb}A_a^{-1}\Lambda_{bf},\quad
 \bar J^a=t^{-1}\big(B_bA_a^{-1}\sigma_a+(B_f+B_bE_a)X^a_f\big),\\
 C^aB^a_b=0,\quad m_a=N-|V^a_b|,\quad \epsilon_a=\frac{\det(B_b^{\mathsf T}B_b)}{\det\binom{B_b^{\mathsf T}}{C^a}},\quad M_a=C^atC^{a\mathsf T},\quad U_a=\det M_a,\\
-\bar\psi^a_r=\sum_eC^a_{re}\big((B_f\,dX^a_f)_e-\bar J^a_e\,dt_e\big),\qquad
+\bar\psi^a_r=\sum_{\substack{e\\\mathrm{edges}}}C^a_{re}\big((B_f\,dX^a_f)_e-\bar J^a_e\,dt_e\big),\qquad
 \mathcal A^a=-\tfrac12\,dM_aM_a^{-1}\wedge dM_a\ (\text{real}),\quad \mathcal A^a=0\ (\text{hol}),\\
 G_a=\Big\langle\bigwedge_{r=1}^{m_a}\big(\bar\psi^a_r+\delta\psi^a_r\big)\Big\rangle_{\langle\delta\psi_r\delta\psi_s\rangle=\mathcal A^a_{rs}},\qquad
-\varsigma_{\rm fix}=(-1)^{\binom N2\binom D2+\sum_{a<a'}m_a|V^{a'}_b|}\prod_a\epsilon_a,\\
-\Phi=\sum_{\rm hol}\big[-z_f^{\mathsf T}S_a\bar z_f+\lambda^{\mathsf T}E_az_f+\mu^{\mathsf T}A_a^{-1}\lambda+\mu^{\mathsf T}E_a\bar z_f\big]
-+\sum_{\rm real}\big[-u_f^{\mathsf T}S_au_f+2\mathrm i\kappa^{\mathsf T}E_au_f-\kappa^{\mathsf T}A_a^{-1}\kappa\big].
+\varsigma_{\rm fix}=(-1)^{\binom N2\binom D2+\sum_{\substack{a<a'\\\mathrm{directions}}}m_a|V^{a'}_b|}\prod_a\epsilon_a,\\
+\Phi=\sum_{\substack{a\\\mathrm{hol.}}}\big[-z_f^{\mathsf T}S_a\bar z_f+\lambda^{\mathsf T}E_az_f+\mu^{\mathsf T}A_a^{-1}\lambda+\mu^{\mathsf T}E_a\bar z_f\big]
++\sum_{\substack{a\\\mathrm{real}}}\big[-u_f^{\mathsf T}S_au_f+2\mathrm i\kappa^{\mathsf T}E_au_f-\kappa^{\mathsf T}A_a^{-1}\kappa\big].
 \end{gathered}
 \end{equation}
 \end{definition}
@@ -88,16 +95,24 @@ Every component of $\Gamma$ meets $V^a_f$ for every $a$; $t\in\R^I_{>0}$ fixed; 
 \rbox{\int_{X_b}\Big(\bigwedge_{e}P_e\Big)e^{\rm src}=\varsigma_{\rm fix}\prod_aU_a^{-w_a}\;e^{\Phi}\;G_0\wedge G_1\wedge\dots\wedge G_{D-1}}
 \end{equation}
 \begin{equation*}
-\deg_{dX_f}=k=(D-1)N-\sum_a|V^a_b|\ \ \text{on}\ \deg_{dt}=N;\qquad V^a_f=\{v_*\},\ X_f=0:\ \ \text{\eqref{eq:fixed}}=\varsigma^{\rm ext}\,\Omega^\kappa_\Gamma .
+\begin{gathered}\deg_{dX_f}=k=(D-1)N-\sum_{\substack{a\\\mathrm{directions}}}|V^a_b|\ \ \text{on}\ \deg_{dt}=N,\\ V^a_f=\{v_*\},\ X_f=dX_f=\mu=0:\ \ \text{\eqref{eq:fixed}}=\varsigma^{\rm ext}\,\Omega^\kappa_\Gamma .\end{gathered}
 \end{equation*}
+For the last identity take the same oriented cycle basis in all directions. Here $\varsigma^{\rm ext}=\varsigma_{\rm fix}(-1)^{nD}$.
 \end{theorem}
 \begin{proof}
-\step{1}{Top component} One direction; $\theta=B_bdX_b+\varphi$, $\varphi_e=(B_fdX_f)_e-J_edt_e$, $G=\binom{B_b^{\mathsf T}}{C}$; Kirchhoff forest: $|\det G|=\det B_b^{\mathsf T}B_b$:
+\step{1}{Top component} One direction; $\theta=B_bdX_b+\varphi$, $\varphi_e=(B_fdX_f)_e-J_edt_e$, $G=\binom{B_b^{\mathsf T}}{C}$. Identifying the fixed vertices makes $B_b$ a grounded incidence matrix.
+
+Take a tree after identification. In its row order write $B_b=\binom{B_1}{B_2}$, $|\det B_1|=1$. For the corresponding fundamental cycles,
+\begin{gather*}
+C=(-B_2B_1^{-1},1),\qquad
+|\det G|=\left|\det\big(B_1^{\mathsf T}+B_2^{\mathsf T}B_2B_1^{-1}\big)\right|=\det(B_b^{\mathsf T}B_b).
+\end{gather*}
+Integral basis changes preserve this absolute determinant. Multiplying the ordered factors by $G$ gives
 \begin{equation*}
 \Big(\bigwedge_e\theta_e\Big)_{{\rm top}\ dX_b}=\frac{\det(B_b^{\mathsf T}B_b)}{\det G}\,[dX_b]\wedge\bigwedge_r(C\varphi)_r=\epsilon\,[dX_b]\wedge\bigwedge_r\psi_r ;
 \end{equation*}
-reordering $\bigwedge_e\bigwedge_a\to\bigwedge_a\bigwedge_e$ and $[dX^a_b]$ to the left: $(-1)^{\binom N2\binom D2+\sum_{a<a'}m_a|V^{a'}_b|}$.
-\step{2}{Gaussian} $\sum_e|X_e|^2/t_e=X^{\mathsf T}\Lambda\bar X$; completing the square in $X_b$:
+reordering $\bigwedge_e\bigwedge_a\to\bigwedge_a\bigwedge_e$ and $[dX^a_b]$ to the left: $(-1)^{\binom N2\binom D2+\sum_{\substack{a<a'\\\mathrm{directions}}}m_a|V^{a'}_b|}$.
+\step{2}{Gaussian} $\sum_{\substack{e\\\mathrm{edges}}}|X_e|^2/t_e=X^{\mathsf T}\Lambda\bar X$; completing the square in $X_b$:
 \begin{gather*}
 \int d\mu\,e^{-z_b^{\mathsf T}A\bar z_b+(\lambda-\Lambda_{bf}\bar z_f)^{\mathsf T}z_b+(\mu-\Lambda_{bf}z_f)^{\mathsf T}\bar z_b}=\det A^{-1}e^{(\mu-\Lambda_{bf}z_f)^{\mathsf T}A^{-1}(\lambda-\Lambda_{bf}\bar z_f)},\\
 \langle u_b\rangle=A^{-1}\mathrm i\kappa+Eu_f,\qquad \operatorname{Cov}u_b=\tfrac12A^{-1};
@@ -117,7 +132,14 @@ exponents of Step 2 sum to $\Phi$. Bulk: $\bar J^{\rm hol}=y$, $\bar J^{\rm real
 \origin{record: \Repo{subject/foundations/defects/DEFECT.md}.}
 
 \begin{calculation}[Direct-integration controls, $D\le6$, $T\le2$]\label{calc:controls}
-Position integral \eqref{eq:fixed} at $V^a_f=\{v_*\}$, $X_f=0$, then $\int_{\R^N_{>0}}$; $\mathcal K_{\rm pos}=\varsigma^{\rm ext}\mathcal K_\Gamma$; $T=2$: $(\varepsilon,L)=(\tfrac14,1)$:
+Integrate \eqref{eq:fixed} over projective times for $T\le1$ and cutoff faces for $T=2$. The last five entries are rounded.
+\begin{equation*}
+\mathcal K_{\rm pos}=\varsigma^{\rm ext}\begin{cases}
+\mathcal K_\Gamma(\lambda;m)&T\le1,\\
+\mathcal K^{1/4,1}_\Gamma(\lambda,\kappa;m)&T=2.
+\end{cases}
+\end{equation*}
+Here $C_j$ is a cycle of $j$ edges. In $\Theta_{\ell_1\ell_2\ell_3}$ three internally disjoint paths of the indicated lengths join the same two vertices.
 \begin{center}\small\renewcommand{\arraystretch}{1.15}
 \begin{tabular}{llll|llll}
 $(H,T)$&$\Gamma$&$\mathcal K_{\rm pos}$&agree&$(H,T)$&$\Gamma$&$\mathcal K_{\rm pos}$&agree\\\hline
@@ -143,8 +165,8 @@ B^{\sigma}_{ev}=\delta_{v,e(0)}-\sigma_e\,\delta_{v,e(1)},\quad P_t(x)=t^{-\frac
 p^a_e=P_{t_e}\big((B^{+}u^a)_e\big)+\eta^a_e\,P_{t_e}\big((B^{-}u^a)_e\big)\ (a\in\partial),\qquad p^a_e=t_e^{-w_a}e^{-|X^a_e|^2/t_e}\,\theta^a_e\ (a\notin\partial),\\
 \chi^a_v=(-1)^{|\{e:\,e(0)=v\}|}\prod_{e\ni v}\eta^a_e,\qquad e^{\rm src}_a=\prod_{v\in V^a_b}c^a_v,\qquad
 c^a_v=\tfrac12\big(e^{2\mathrm i\kappa_vu_v}-\chi^a_v\,e^{-2\mathrm i\kappa_vu_v}\big)\ \ (a\in\partial),\\
-w_\eta(\sigma)=\prod_{a\in\partial}\prod_{e:\,\sigma^a_e=-1}\eta^a_e,\quad k=\sum_{a\in\partial}|V^a_b|,\quad \Sigma=\big\{\sigma:\ A^\sigma_a=\Lambda^{\sigma^a}_{bb}\succ0\ \ \forall a\big\},\\
-\text{Definition~\ref{def:fixed} with }B^a\to B^{\sigma^a};\quad
+w_\eta(\sigma)=\prod_{a\in\partial}\prod_{e:\,\sigma^a_e=-1}\eta^a_e,\quad k=\sum_{\substack{a\in\partial\\\mathrm{walls}}}|V^a_b|,\quad \Sigma=\big\{\sigma:\ A^\sigma_a=\Lambda^{\sigma^a}_{bb}\succ0\ \ \forall a\big\},\\
+\text{Definition~\ref{def:fixed} with }B\to B^{\sigma^a};\quad
 U^\sigma_a=\prod_et_e\,\det A^\sigma_a=(\epsilon^\sigma_a)^2\det M^\sigma_a,\quad
 \epsilon^\sigma_a=\frac{\det(B^{\sigma\mathsf T}_bB^\sigma_b)}{\det\binom{B^{\sigma\mathsf T}_b}{C^\sigma_a}}\in\Q^\times .
 \end{gathered}
@@ -154,12 +176,12 @@ U^\sigma_a=\prod_et_e\,\det A^\sigma_a=(\epsilon^\sigma_a)^2\det M^\sigma_a,\qua
 \begin{theorem}[Boundary representation]\label{thm:bdry}
 $t\in\R^I_{>0}$ fixed; no self-loops; $u^a_f\in\R$; measure $\pi^{-\frac12}du$ on $[0,\infty)$ and $\R$:
 \begin{equation}\label{eq:bdry}
-\rbox{\int_{X_b}\Big(\bigwedge_eP_e\Big)e^{\rm src}=2^{-k}\sum_{\sigma\in\Sigma}w_\eta(\sigma)\,\varsigma^\sigma_{\rm fix}\prod_a(U^\sigma_a)^{-w_a}\;e^{\Phi^\sigma}\;G^\sigma_0\wedge G^\sigma_1\wedge\dots\wedge G^\sigma_{D-1}}
+\rbox{\int_{X_b}\Big(\bigwedge_eP_e\Big)e^{\rm src}=2^{-k}\sum_{\substack{\sigma\in\Sigma\\\mathrm{images}}}w_\eta(\sigma)\,\varsigma^\sigma_{\rm fix}\prod_a(U^\sigma_a)^{-w_a}\;e^{\Phi^\sigma}\;G^\sigma_0\wedge G^\sigma_1\wedge\dots\wedge G^\sigma_{D-1}}
 \end{equation}
 \begin{equation*}
 \begin{gathered}
 \sigma\in\Sigma\iff\text{every component of }\Gamma\text{ disjoint from }V^a_f\text{ has a cycle with }\textstyle\prod_{e}\sigma^a_e=-1\ \ \forall a;\\
-\deg_{dX_f}=(D-1)N-\sum_a|V^a_b|\ \ \text{on}\ \deg_{dt}=N;\qquad \partial=\emptyset:\ \eqref{eq:bdry}=\eqref{eq:fixed}.
+\deg_{dX_f}=(D-1)N-\sum_{\substack{a\\\mathrm{directions}}}|V^a_b|\ \ \text{on}\ \deg_{dt}=N;\qquad \partial=\emptyset:\ \eqref{eq:bdry}=\eqref{eq:fixed}.
 \end{gathered}
 \end{equation*}
 \end{theorem}
@@ -167,16 +189,16 @@ $t\in\R^I_{>0}$ fixed; no self-loops; $u^a_f\in\R$; measure $\pi^{-\frac12}du$ o
 \step{1}{Images} Per $a\in\partial$, $w_\eta(\sigma)$ collects the image terms; $R_v:u^a_v\mapsto-u^a_v$, $\sigma'_e=-\sigma_e$ for $e\ni v$, $P_t(-x)=-P_t(x)$:
 \begin{equation*}
 \begin{gathered}
-\bigwedge_eP_e=\sum_\sigma w_\eta(\sigma)\bigwedge_eP^\sigma_e,\qquad
+\bigwedge_eP_e=\sum_{\substack{\sigma\\\mathrm{images}}} w_\eta(\sigma)\bigwedge_eP^\sigma_e,\qquad
 R_v^*P_{t_e}\big((B^\sigma u)_e\big)=(-1)^{[v=e(0)]}P_{t_e}\big((B^{\sigma'}u)_e\big),\\
 w_\eta(\sigma')=w_\eta(\sigma)\prod_{e\ni v}\eta^a_e,\qquad R_v^*\Big(\bigwedge_eP_e\Big)=\chi^a_v\bigwedge_eP_e .
 \end{gathered}
 \end{equation*}
-\step{2}{Parity} $\bigwedge_eP_e=\sum_\omega f_\omega\,[dX_b]\wedge\omega+(\text{lower in }du^a_b)$, $R_v^*[du^a_b]=-[du^a_b]$, $R_v^*\omega=\omega$:
+\step{2}{Parity} $\bigwedge_eP_e=\sum_{\substack{\omega\\\mathrm{forms}}} f_\omega\,[dX_b]\wedge\omega+(\text{lower in }du^a_b)$, $R_v^*[du^a_b]=-[du^a_b]$, $R_v^*\omega=\omega$:
 \begin{equation*}
 f_\omega\circ R_v=-\chi^a_v\,f_\omega,\qquad c^a_v\circ R_v=-\chi^a_v\,c^a_v\quad\Longrightarrow\quad f_\omega\,c^a_v\ \text{even in }u^a_v .
 \end{equation*}
-\step{3}{Unfolding} $\prod_vc_v=2^{-|V_b|}\sum_\rho\prod_{\rho_v=-1}(-\chi_v)\,e^{2\mathrm i(\rho\kappa)^{\mathsf T}u}$, $u\to\rho u$:
+\step{3}{Unfolding} $\prod_vc_v=2^{-|V_b|}\sum_{\substack{\rho\\\mathrm{reflections}}}\prod_{\rho_v=-1}(-\chi_v)\,e^{2\mathrm i(\rho\kappa)^{\mathsf T}u}$, $u\to\rho u$:
 \begin{equation*}
 \int_{[0,\infty)^{V^a_b}}f_\omega\prod_vc^a_v\,d\mu=2^{-|V^a_b|}\int_{\R^{V^a_b}}f_\omega\prod_vc^a_v\,d\mu=2^{-|V^a_b|}\int_{\R^{V^a_b}}f_\omega\,e^{2\mathrm i\kappa^{\mathsf T}u^a_b}\,d\mu .
 \end{equation*}
@@ -196,7 +218,7 @@ GK=\begin{pmatrix}B_b^{\mathsf T}B_b&*\\0&M\end{pmatrix},\qquad K^{\mathsf T}t^{
 \end{equation*}
 \step{7}{Assembly} Reordering signs of Theorem~\ref{thm:fixed} unchanged ($\deg\Psi^\sigma_a=m_a$); Steps 1--6 $\Rightarrow$ \eqref{eq:bdry}. \qedhere
 \end{proof}
-\origin{$|\det B^\sigma_b[S]|\in\{0,2^{c(S)}\}$, $c(S)$ = unbalanced unicyclic components: $U^\sigma_a=\sum_S4^{c(S)}\prod_{e\notin S}t_e$; unimodularity fails iff some $c(S)\ge1$.}
+\origin{$|\det B^\sigma_b[S]|\in\{0,2^{c(S)}\}$, $c(S)$ = unbalanced unicyclic components: $U^\sigma_a=\sum_{\substack{S\\\mathrm{bases}}}4^{c(S)}\prod_{e\notin S}t_e$. Sum over nonsingular maximal minors.}
 \origin{check: exact identity of every $dt$, $dX_f$ coefficient vs exact half-line integration; record \Repo{subject/foundations/boundary/BOUNDARY.md}.}
 
 \begin{calculation}[Half-space bubble]\label{calc:bdry}
@@ -204,7 +226,7 @@ GK=\begin{pmatrix}B_b^{\mathsf T}B_b&*\\0&M\end{pmatrix},\qquad K^{\mathsf T}t^{
 \step{2}{Rules} $\Sigma=\{(+,-),(-,+)\}$, $\det B^\sigma=2$, $\epsilon^\sigma=2$, $U^\sigma=4$, $m=0$, $w_\eta(\sigma)=\eta$.
 \step{3}{Integral}
 \begin{equation*}
-\int_{[0,\infty)^2}\big(p_0\wedge p_1\big)_{du_0du_1}\,c_0c_1\,d\mu=2^{-2}\sum_{\sigma\in\Sigma}\eta\,\epsilon^\sigma(U^\sigma)^{-\frac12}e^{-\kappa^{\mathsf T}(A^\sigma)^{-1}\kappa}=\frac\eta4\sum_{\sigma\in\Sigma}e^{-\kappa^{\mathsf T}(A^\sigma)^{-1}\kappa} .
+\int_{[0,\infty)^2}\big(p_0\wedge p_1\big)_{du_0du_1}\,c_0c_1\,d\mu=2^{-2}\sum_{\substack{\sigma\in\Sigma\\\mathrm{images}}}\eta\,\epsilon^\sigma(U^\sigma)^{-\frac12}e^{-\kappa^{\mathsf T}(A^\sigma)^{-1}\kappa}=\frac\eta4\sum_{\substack{\sigma\in\Sigma\\\mathrm{images}}}e^{-\kappa^{\mathsf T}(A^\sigma)^{-1}\kappa} .
 \end{equation*}
 \step{4}{Value}
 \begin{equation}\label{eq:bdrybubble}
@@ -218,8 +240,8 @@ Definitions~\ref{def:fixed} and~\ref{def:bdry} jointly; word $m=(m_{e,a})$ on ho
 \begin{equation}\label{eq:mixed}
 \begin{gathered}
 J^a_e=t_e^{-1}(B\bar z^a)_e,\qquad \Xi=\Big(\bigwedge_eP_e\Big)e^{\rm src}\prod_{e,\,a\ \rm hol}(J^a_e)^{m_{e,a}},\qquad \ell^\sigma_a(A)=|A|-\operatorname{rk}B^{\sigma^a}_b[A,:],\\
-\Omega^{\rm mix}=2^{-k}\sum_{\sigma\in\Sigma}w_\eta(\sigma)\,\varsigma^\sigma_{\rm fix}\prod_a(U^\sigma_a)^{-w_a}\,e^{\Phi^\sigma}\prod_{e,\,a\ \rm hol}(\bar J^a_e)^{m_{e,a}}\;G^\sigma_0\wedge\dots\wedge G^\sigma_{D-1},\\
-\text{(MA)}:\quad X_f=0,\ \ dX_f=0,\ \ \sum_am_a=N-1,\ \ \sum_a\ell^\sigma_a(A)\le|A|-1\ \ (\sigma\in\Sigma,\ \varnothing\ne A\subsetneq I),\\
+\Omega^{\rm mix}=2^{-k}\sum_{\substack{\sigma\in\Sigma\\\mathrm{images}}}w_\eta(\sigma)\,\varsigma^\sigma_{\rm fix}\prod_a(U^\sigma_a)^{-w_a}\,e^{\Phi^\sigma}\prod_{e,\,a\ \rm hol}(\bar J^a_e)^{m_{e,a}}\;G^\sigma_0\wedge\dots\wedge G^\sigma_{D-1},\\
+\text{(MA)}:\quad X_f=0,\ \ dX_f=0,\ \ \sum_{\substack{a\\\mathrm{directions}}}m_a=N-1,\ \ \sum_{\substack{a\\\mathrm{directions}}}\ell^\sigma_a(A)\le|A|-1\ \ (\sigma\in\Sigma,\ \varnothing\ne A\subsetneq I),\\
 \mu=0\ \text{if}\ L=\infty,\qquad
 \mathcal K^{\varepsilon,L}_{\rm mix}=\int_{\partial_{\rm UV}[\varepsilon,L]^I}\int_{X_b}\Xi,\qquad
 \mathcal K^{\rm mix}=\int_{\R P^{N-1}_{>0}}\Omega^{\rm mix}\big|_{\kappa=0,\ \mu=0}.
@@ -228,14 +250,14 @@ J^a_e=t_e^{-1}(B\bar z^a)_e,\qquad \Xi=\Big(\bigwedge_eP_e\Big)e^{\rm src}\prod_
 \end{definition}
 
 \begin{theorem}[Unified representation]\label{thm:unified}
-Data of Definition~\ref{def:mixed}; no self-loops; bulk, fixed and boundary vertices, $\lambda,\mu,\kappa$ and $m$ arbitrary:
+Take Definition~\ref{def:mixed} on a loopless graph. Let $\Xi_\omega$ denote any coefficient containing the full integrated volume $[dX_b]$.
 \begin{equation}\label{eq:unified}
 \rbox{\int_{X_b}\Xi=\Omega^{\rm mix}\ \ \text{on }\R^I_{>0};\qquad \text{(MA)}:\ \ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_{\rm mix}=\mathcal K^{\rm mix}}
 \end{equation}
 \begin{equation*}
 \begin{gathered}
-\mathcal K\subset\R^I_{>0}\ \text{compact}:\ \int_{\mathcal K}\int_{X_b}|\Xi_\omega|<\infty\ \ \text{for every coefficient }\Xi_\omega,\qquad \int_{\mathcal K}\int_{X_b}\Xi=\int_{X_b}\int_{\mathcal K}\Xi;\\
-\partial=\varnothing,\ V^a_f=\{v_*\}:\quad \eqref{eq:local}\Rightarrow\text{(MA)},\qquad \Omega^{\rm mix}=\varsigma^{\rm ext}\,\Omega^\kappa_\Gamma\prod_{e,i}(y^i_e)^{m_{e,i}},\qquad \mathcal K^{\rm mix}=\varsigma^{\rm ext}\,\mathcal K_\Gamma(\lambda;m).
+\mathcal K\subset\R^I_{>0}\ \text{compact}:\ \int_{\mathcal K}\int_{X_b}|\Xi_\omega|<\infty,\qquad \int_{\mathcal K}\int_{X_b}\Xi=\int_{X_b}\int_{\mathcal K}\Xi;\\
+\partial=\varnothing,\ V^a_f=\{v_*\},\ X_f=dX_f=\mu=0,\ \Gamma\in\mathcal G_{H,T}(n)\quad\Longrightarrow\quad\text{(MA)},\\ \Omega^{\rm mix}=\varsigma^{\rm ext}\,\Omega^\kappa_\Gamma\prod_{e,i}(y^i_e)^{m_{e,i}},\qquad \mathcal K^{\rm mix}=\varsigma^{\rm ext}\,\mathcal K_\Gamma(\lambda;m).
 \end{gathered}
 \end{equation*}
 \end{theorem}
@@ -248,7 +270,7 @@ $\sigma^a\equiv1$ off $\partial$; directions factorize (Step~1 of Theorem~\ref{t
 \step{2}{Majorant} $\sigma\notin\Sigma$: $[dX_b]$-coefficient $\equiv0$ (Step~4 of Theorem~\ref{thm:bdry}); $\sigma\in\Sigma$, $\mathcal K\subset[L^{-1},L]^I$, $\lambda_\sigma=\lambda_{\min}(B^{\sigma\mathsf T}_bB^\sigma_b)>0$:
 \begin{equation*}
 \begin{gathered}
-\sum_e\frac{|(B^\sigma X)_e|^2}{t_e}\ge\frac1L\Big(\frac{\lambda_\sigma}2|X_b|^2-\|B^\sigma_f\|^2|X_f|^2\Big),\qquad |c^a_v|\le1,\quad |e^{2\mathrm i\kappa^{\mathsf T}u}|=1,\quad |e^{\lambda^{\mathsf T}z+\mu^{\mathsf T}\bar z}|\le e^{(|\lambda|+|\mu|)|z|},\\
+\sum_{\substack{e\\\mathrm{edges}}}\frac{|(B^\sigma X)_e|^2}{t_e}\ge\frac1L\Big(\frac{\lambda_\sigma}2|X_b|^2-\|B^\sigma_f\|^2|X_f|^2\Big),\qquad |c^a_v|\le1,\quad |e^{2\mathrm i\kappa^{\mathsf T}u}|=1,\quad |e^{\lambda^{\mathsf T}z+\mu^{\mathsf T}\bar z}|\le e^{(|\lambda|+|\mu|)|z|},\\
 |\Xi_\omega|\le C_{\mathcal K}(1+|X|)^de^{c|X_b|-\lambda_\sigma|X_b|^2/2L}\ \Rightarrow\ \int_{\mathcal K}\int_{X_b}|\Xi_\omega|<\infty\ \Rightarrow\ \text{Fubini--Tonelli}.
 \end{gathered}
 \end{equation*}
@@ -256,29 +278,29 @@ $\sigma^a\equiv1$ off $\partial$; directions factorize (Step~1 of Theorem~\ref{t
 \begin{equation*}
 \begin{gathered}
 \iota_E\bar\psi^\sigma_r=-\big(C^\sigma tJ^\sigma\big)_r=-\big(C^\sigma B^\sigma_b(A^\sigma)^{-1}\sigma_a\big)_r=0,\qquad \iota_E\mathcal A^\sigma=0,\\
-U^\sigma_a\mapsto c^{m_a}U^\sigma_a,\quad \bar J\mapsto\bar J,\quad \Phi^\sigma\mapsto c\,\Phi^\sigma,\quad G^\sigma_a|_{\kappa=0}\mapsto c^{w_am_a}G^\sigma_a|_{\kappa=0}\ \Rightarrow\ \Omega^{\rm mix}|_{\kappa=\mu=0}\ \text{basic of degree }0 .
+U^\sigma_a\mapsto c^{m_a}U^\sigma_a,\quad \bar J\mapsto\bar J,\quad \Phi^\sigma\mapsto c\,\Phi^\sigma,\quad G^\sigma_a|_{\kappa=0}\mapsto c^{w_am_a}G^\sigma_a|_{\kappa=0}\\ \Rightarrow\ \Omega^{\rm mix}|_{\kappa=\mu=0}\ \text{horizontal of scale weight }0 .
 \end{gathered}
 \end{equation*}
 \step{4}{Sectors} Steps 1--3 of Theorem~\ref{thm:uv}; Cauchy--Binet, $\det B^\sigma_b[S,:]\in\mathbb Z$; greedy basis $S_0\supset$ maximal independent $A_k\cap S_0$:
 \begin{equation*}
-U^\sigma_a=\sum_{|S|=|V^a_b|}\det B^\sigma_b[S,:]^2\prod_{e\notin S}t_e\ \ \Longrightarrow\ \ U^\sigma_a(s)\ge\prod_{e\notin S_0}s_e=\prod_{k=1}^{N-1}x_k^{\ell^\sigma_a(A_k)} .
+U^\sigma_a=\sum_{\substack{|S|=|V^a_b|\\\mathrm{row\ sets}}}\det B^\sigma_b[S,:]^2\prod_{e\notin S}t_e\ \ \Longrightarrow\ \ U^\sigma_a(s)\ge\prod_{e\notin S_0}s_e=\prod_{k=1}^{N-1}x_k^{\ell^\sigma_a(A_k)} .
 \end{equation*}
 \step{5}{Slots} $Z=\bar J+\delta J$, $\operatorname{Cov}\delta J=\frac12(t^{-1}-C^{\mathsf T}M^{-1}C)$ (real), $\delta J=0$ (hol); $\det C[:,S]\ne0\Rightarrow I\setminus S$ basis of the rows of $B^\sigma_b$:
 \begin{equation*}
 \begin{gathered}
-G^\sigma_a=\sum_{|S|=m_a}\pm\det C^\sigma_a[:,S]\;E\Big[\prod_{e\in S}Z_e\Big]dt_S,\qquad |S\cap A_k|\ge\ell^\sigma_a(A_k),\\
-|\bar J^{\rm hol}_e|\le\sum_v|\lambda_v|,\qquad \big|(C^{\mathsf T}M^{-1}C)_{ef}\big|\le(t_et_f)^{-\frac12},\qquad P^\sigma_a=\kappa^{\mathsf T}(A^\sigma_a)^{-1}\kappa=\sum_et_e|\bar w_e|^2\ \Rightarrow\ \eqref{eq:currentbound}.
+G^\sigma_a=\sum_{\substack{|S|=m_a\\\mathrm{minors}}}\pm\det C^\sigma_a[:,S]\;E\Big[\prod_{e\in S}Z_e\Big]dt_S,\qquad |S\cap A_k|\ge\ell^\sigma_a(A_k),\\
+|\bar J^{\rm hol}_e|\le\sum_{\substack{v\\\mathrm{vertices}}}|\lambda_v|,\qquad \big|(C^{\mathsf T}M^{-1}C)_{ef}\big|\le(t_et_f)^{-\frac12},\qquad P^\sigma_a=\kappa^{\mathsf T}(A^\sigma_a)^{-1}\kappa=\sum_{\substack{e\\\mathrm{edges}}}t_e|\bar w_e|^2\ \Rightarrow\ \eqref{eq:currentbound}.
 \end{gathered}
 \end{equation*}
-\step{6}{Exponent} Real slots in $A_k$: $k-\sum_{\rm hol}|S_a\cap A_k|\le k-\sum_{\rm hol}\ell^\sigma_a(A_k)$; (MA):
+\step{6}{Exponent} Real slots in $A_k$: $k-\sum_{\substack{a\\\mathrm{hol.}}}|S_a\cap A_k|\le k-\sum_{\substack{a\\\mathrm{hol.}}}\ell^\sigma_a(A_k)$; (MA):
 \begin{equation*}
-\big(\text{exponent of }x_k\big)+1\ \ge\ k-\sum_aw_a\ell^\sigma_a(A_k)-\frac12\Big(k-\sum_{\rm hol}\ell^\sigma_a(A_k)\Big)=\frac12\Big(k-\sum_a\ell^\sigma_a(A_k)\Big)\ \ge\ \frac12 .
+\big(\text{exponent of }x_k\big)+1\ \ge\ k-\sum_{\substack{a\\\mathrm{directions}}}w_a\ell^\sigma_a(A_k)-\frac12\Big(k-\sum_{\substack{a\\\mathrm{hol.}}}\ell^\sigma_a(A_k)\Big)=\frac12\Big(k-\sum_{\substack{a\\\mathrm{directions}}}\ell^\sigma_a(A_k)\Big)\ \ge\ \frac12 .
 \end{equation*}
-\step{7}{Limit} $s_e\le1\Rightarrow A^{\rm hol}(s)\succeq B_b^{\mathsf T}B_b$; $r\le L$; majorant $\mathrm{const}\cdot\prod_kx_k^{-1/2}$; Step~6 of Theorem~\ref{thm:uv}:
+\step{7}{Limit} $s_e\le1\Rightarrow A^{\rm hol}(s)\succeq B_b^{\mathsf T}B_b$; $r\le L$ (for $L=\infty$ the $\mu$-factor equals $1$); majorant $\mathrm{const}\cdot\prod_kx_k^{-1/2}$; Step~6 of Theorem~\ref{thm:uv}:
 \begin{equation*}
 \big|e^{\mu^{\mathsf T}A(rs)^{-1}\lambda}\big|\le e^{L\|(B_b^{\mathsf T}B_b)^{-1}\|\,|\mu||\lambda|},\qquad r^{j/2}e^{-rP}e^{r\mu^{\mathsf T}A(s)^{-1}\lambda}\ \xrightarrow{\ \varepsilon\downarrow0\ }\ \delta_{j0}\ \Rightarrow\ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_{\rm mix}=\mathcal K^{\rm mix} .
 \end{equation*}
-\step{8}{Bulk} $\ell^\sigma_a=\ell$, $\sum_am_a=Dn=N-1$; \eqref{eq:local}: $D\ell(A)\le|A|-c(A)\le|A|-1$; Theorem~\ref{thm:fixed} (bulk line), $\bar J^{\rm hol}=y$; \eqref{eq:uv}. \qedhere
+\step{8}{Bulk} $\ell^\sigma_a=\ell$, $\sum_{\substack{a\\\mathrm{directions}}}m_a=Dn=N-1$; \eqref{eq:local}: $D\ell(A)\le|A|-c(A)\le|A|-1$; Theorem~\ref{thm:fixed} (bulk line), $\bar J^{\rm hol}=y$; \eqref{eq:uv}. \qedhere
 \end{proof}
 \origin{check \Repo{subject/foundations/unified/check_unified.py}: formula $=$ route 1 $=$ route 2, $136/136$, all $D\le6$, $T\le2$; $9$ wrong-sign variants fail.}
 

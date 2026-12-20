@@ -1,0 +1,448 @@
+\subsection{From heat edges to ordered brackets}\label{sec:orderedheat}
+
+\begin{theorem}[Ordered heat integral]\label{thm:orderedheat}
+Take $N=Dn+1$, $m=|V|-1=N-n$, $\kappa=0$. Order the rows by edge then direction, the integrated columns by vertex then direction, followed by times.
+
+Write $G_\Gamma$ for the physical heat integral at $T=1$, with each integrated vertex carrying $d^Hz$ and each edge carrying the form below. Here $\tau,z$ are its real and complex differences.
+\begin{gather*}
+v_H=(-1)^{H+\binom H2}(-2\mathrm i)^H,\qquad
+\frac{e^{-(\tau^2+|z|^2)/(4t)}}{v_H(4\pi t)^{H+1/2}}
+\left(d\tau-\frac{\tau}{2t}dt\right)
+\wedge\bigwedge_{i=1}^H\left(d\bar z^i-\frac{\bar z^i}{t}dt\right).
+\end{gather*}
+At $T=0$, $G_\Gamma$ denotes the reduced integral with positive propagators, heat edge $j$ carrying $(-1)^{(H+1)j}$, $0\le j<N$.
+\begin{equation}\label{eq:orderedheat}
+\rbox{\begin{aligned}
+T=0:\quad G_\Gamma&=(-1)^{(H-1)\binom{Hn}2}\hat{\mathcal K}_\Gamma,\\
+T=1:\quad G_\Gamma&=(2^{H+1}\pi^{H+1/2})^{-n}\hat{\mathcal K}_\Gamma .
+\end{aligned}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Extraction} Let $R$ project onto a spanning tree followed by its inverse incidence matrix. Tree and complementary cycle minors have unit absolute determinant.
+\begin{gather*}
+RB=1_m,\quad CB=0,\quad \det\binom{R}{C}=\chi_\Gamma,\qquad
+R-(B^{\mathsf T}B)^{-1}B^{\mathsf T}\ \text{has rows in the span of }C .
+\end{gather*}
+Group rows and integrated columns by direction. In each direction apply $\binom R C$, move $n$ cycle rows past the later vertex rows and extract $n$ minus signs.
+\begin{equation*}
+(-1)^{nD+(\binom N2+\binom m2+mn)\binom D2}\chi_\Gamma^D
+=(-1)^{nD+\binom n2\binom D2}\chi_\Gamma^D .
+\end{equation*}
+\step{2}{Complex directions} The time component is $-dt\wedge P$ with $P$ the positive interior contraction. Moving times to the end and including the omitted-column sign gives exponent
+\begin{equation*}
+Hn+(H-1)Hn+(H-1)\binom{Hn}2+Hj+j
+\equiv nH+(H-1)\binom{Hn}2+(H+1)j\pmod2 .
+\end{equation*}
+The term $nH$ cancels its counterpart in Step 1. The remaining cycle character is $(-1)^{\binom n2\binom H2}\chi_\Gamma^H$.
+
+\step{3}{One real direction} The factors $d^Hz$ cross $D$ forms at each preceding vertex, $HD$ even. Completing the square with $\det\Lambda=U/\prod_e t_e$ gives
+\begin{gather*}
+\left\langle\frac{\bar z_e^i}{t_e}\right\rangle=4y_e^i,\qquad
+\operatorname{Cov}\left(\frac{\tau_e}{2t_e},\frac{\tau_f}{2t_f}\right)
+=\tfrac12(t^{-1}-C^{\mathsf T}M^{-1}C)_{ef},\\
+t^{-1/2}B\Lambda^{-1}B^{\mathsf T}t^{-1/2}
++t^{1/2}C^{\mathsf T}M^{-1}Ct^{1/2}=1_N,\qquad dt_e\wedge dt_e=0 .
+\end{gather*}
+The two summands are complementary orthogonal projections. Thus the real cycle covariance is $A$ and the moment is $\Pf(A)$, zero for odd $n$.
+\begin{equation*}
+n\text{ even}:\quad
+(-1)^{\frac n2\binom{H+1}2}v_H^{-n}(4\pi)^{-(H+1/2)n}4^{Hn}
+=\frac{(-1)^{\binom n2\binom H2}}{(2^{H+1}\pi^{H+1/2})^n} .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Ordered heat edge $G_\Gamma$. For $n>0$, the source weight is $\mathcal F_\Gamma=(-1)^{n+(1+\binom H2)\binom n2}c_{H,T}^n\hat{\mathcal K}_\Gamma$.}
+
+\begin{definition}[Reduced local equation]\label{def:reduced}
+Use all holomorphic jets with constant coefficients and a constant nondegenerate BV pairing. Take $[F]_{\rm red}$ modulo total derivatives and constants.
+\begin{equation}\label{eq:dressedbracket}
+\{X,Y\}_{\mathcal I}=
+\sum_{\substack{n\ge0\\\mathrm{loop\ orders}}}
+\frac{\hbar^n}{(k_n-1)!}\{\mathcal I^{k_n-1},X,Y\}^{(n)},\qquad
+k_n=(D-1)n+1,\qquad |\mathcal I|=D\bmod 2 .
+\end{equation}
+Here $Y$ is rooted. For a formal series $\mathcal I$ of polynomial densities, expand the inserted entries separately in $\hbar$.
+\end{definition}
+
+\begin{theorem}[Fixed interaction]\label{thm:reduced}
+For every $D\ge1$ at zero topological momentum, with $Y$ any polynomial in these jets,
+\begin{equation}\label{eq:reduced}
+\rbox{\begin{gathered}
+\mathbf Q^2Y=(-1)^{D+1}\{\mathcal O_{\rm anom},Y\}_{\mathcal I},
+\qquad [\mathbf Q\mathcal O_{\rm anom}]_{\rm red}=0,\\
+\mathbf Q^2=0\quad\Longleftrightarrow\quad [\mathcal O_{\rm anom}]_{\rm red}=0 .
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Two collapses} In an integrated slot a derivative multiplies by $\lambda_v^i-(B^{\mathsf T}y)_v^i=0$ and a scalar admits no contraction. At the root surviving letters carry no source derivative.
+
+For $T\le1$ use Theorem~\ref{thm:bv}. The factor $(-1)^{\binom H2rs}$ for outer and inner orders $r,s$ is absorbed by $\binom{r+s}2-\binom r2-\binom s2=rs$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,scale=0.93,every node/.style={font=\small}]
+\foreach \x/\v/\w in {0/{$\mathcal I^{k_r}$}/{$\mathcal I^{k_s}$},7/{$\mathcal I^{k_r-1}$}/{$\mathcal I^{k_s+1}$}}{
+\draw[MidnightBlue,rounded corners] (\x,0) rectangle +(5.8,1.5);
+\node at (\x+1.05,0.75) {\v};
+\node at (\x+5.22,0.75) {$Y$};
+\node at (\x+3.32,0.75) {\w};
+\draw[->] (\x+1.65,0.75)--(\x+2.44,0.75);
+}
+\draw[BurntOrange,rounded corners] (2.24,0.17) rectangle (5.62,1.33);
+\draw[BurntOrange,rounded corners] (9.24,0.17) rectangle (11.29,1.33);
+\draw[->] (11.32,0.75)--(11.85,0.75);
+\node at (2.9,-.36) {root inside the inner collapse};
+\node at (9.9,-.36) {root outside the inner collapse};
+\end{tikzpicture}
+\end{center}
+Order outer edges first, so inner derivatives act first. The edge sign is $(-1)^{(Dr+1)(Ds+1)(D+1)}=(-1)^{D+1}$. The remaining factors are
+\begin{equation*}
+\begin{array}{c|ccc}
+ &\text{vertex shuffle}&\text{coefficient after shuffling}&\text{total sign}\\\hline
+Y\ \text{inside}&(-1)^{Dk_rk_s}=(-1)^D&1/(k_r!k_s!)&-1\\
+Y\ \text{outside}&1&1/((k_r-1)!(k_s+1)!)&(-1)^{D+1}
+\end{array}
+\end{equation*}
+Indeed the input multiplicities are $\binom{k_r+k_s}{k_s}$ and $\binom{k_r+k_s}{k_s+1}$ divided by $(k_r+k_s)!$. In the second case the collapsed slot crosses $k_r-1$ interactions.
+\begin{equation*}
+D(k_r-1)\equiv D(D+1)\equiv0\pmod2,\quad
+\binom{D(r+s)+2}{Ds+1}\frac1{(D(r+s)+2)!}=\frac1{(Dr+1)!(Ds+1)!}.
+\end{equation*}
+For $T\ge2$ all positive-loop composites vanish. For two tree edges, adding the inner columns at the collapsed vertex factors the incidence determinant.
+\begin{equation*}
+\chi_A\chi_{G/A}=\varepsilon_A\pi_V\chi_G,\qquad
+\varepsilon_A^{D+1}\pi_V^D(\chi_A\chi_{G/A})^D=\varepsilon_A\chi_G^D,\qquad
+\varepsilon_{\{1\}}+\varepsilon_{\{2\}}=0 .
+\end{equation*}
+The same current occurs in both terms. In every case the two channels give $-\mathbf Q^2Y+(-1)^{D+1}\{\mathcal O_{\rm anom},Y\}_{\mathcal I}=0$.
+
+\step{2}{Faithfulness on the full jet algebra} Suppose $\hbar^j F$ is the first nonzero reduced term. At this order the square on a single letter tests the tree contraction with $F$.
+\begin{equation*}
+\mathbf Q^2=0\ \Longrightarrow\
+\sum_{\substack{J\\\mathrm{jet\ multi\text{-}indices}}}
+(-\partial)^J\frac{\partial_L F}{\partial(\partial^J X)}=0
+\qquad\text{for every letter }X .
+\end{equation*}
+Here $\partial_L$ is a left derivative. The edge carries the surviving momentum, so the jet at its integrated end supplies $(-\partial)^J$. The inverse pairing is nonsingular.
+
+In every homogeneous field degree $k>0$, integration by parts gives
+\begin{equation*}
+kF_k=
+\sum_{\substack{X,J\\\mathrm{letters,\ jets}}}(\partial^J X)\frac{\partial_L F_k}{\partial(\partial^J X)}
+\equiv
+\sum_{\substack{X\\\mathrm{letters}}}X
+\sum_{\substack{J\\\mathrm{jet\ multi\text{-}indices}}}
+(-\partial)^J\frac{\partial_L F_k}{\partial(\partial^J X)}=0
+\quad\bmod\ \text{total derivatives}.
+\end{equation*}
+Thus $[F]_{\rm red}=0$, a contradiction. The reverse implication follows from Step 1.
+
+\step{3}{Integrated consistency} Insert $Y=\mathcal I$ and integrate. Moving the inner curvature to the root contributes $(-1)^D$ and the density interchange contributes $(-1)^{D(D+1)}=1$.
+\begin{gather*}
+U_{r,s}=\frac{\{\mathcal I^{k_r},\{\mathcal I^{k_s+1}\}^{(s)}\}^{(r)}}{k_r!(k_s+1)!},\\
+0=\sum_{\substack{r+s=n\\\mathrm{loop\ splits}}}(k_s+1+k_r)U_{r,s}
+=((D-1)n+3)\sum_{\substack{r+s=n\\\mathrm{loop\ splits}}}U_{r,s} .
+\end{gather*}
+Each loop coefficient vanishes before collecting interaction orders. This gives the integrated identity.\qedhere
+\end{proof}
+\origin{Two collapses of the ordered kernel $\hat{\mathcal K}_\Gamma$. The converse tests elementary fields as well as composite operators.}
+
+\begin{corollary}[Local counterterms]\label{cor:correction}
+Let $\mathcal I_0$ solve the reduced classical equation. At order $j>0$ write $F$ for the curvature coefficient after solving all earlier orders, before inserting $\hbar^j\mathcal I_j$.
+\begin{equation}\label{eq:correction}
+\rbox{[Q_0F]_{\rm red}=0,\qquad
+\text{corrections}=\{\mathcal I_j:[Q_0\mathcal I_j+F]_{\rm red}=0\},\quad
+Q_0=\{\mathcal I_0,\cdot\}^{(0)} .}
+\end{equation}
+For a homogeneous classical interaction with $p$ letters and $d^i$ derivatives in each direction $i$, existence reduces to a finite matrix test at each order for finitely many species.
+\end{corollary}
+\begin{proof}
+\step{1}{Order} At the first uncancelled order, integrated consistency gives $Q_0F=0$ in the quotient. A new order-$j$ entry contributes once through either tree slot with the factor $1/2$.
+
+\step{2}{Blocks} For vertices of degrees $p_v,d_v^i$, one edge removes two fields, a differentiated contraction returns its current, and each holomorphic direction supplies $n$ current forms.
+\begin{gather*}
+p_{\rm out}=\sum_{\substack{v\in V\\\mathrm{vertices}}}p_v-2(Dn+1),\qquad
+d_{\rm out}^i=n+\sum_{\substack{v\in V\\\mathrm{vertices}}}d_v^i,\qquad
+Q_0:(p',d'^i)\longmapsto(p'+p-2,d'^i+d^i).
+\end{gather*}
+The shift is injective on degrees. For solvability retain the inverse shifts of the occupied blocks of $F$. On the branch containing the classical vertex and its matching corrections these are
+\begin{equation*}
+p+j((D-1)p-2D),\qquad d^i+j(1+(D-1)d^i) .
+\end{equation*}
+Substitution into the output degrees proves this by induction. Additional closed terms may occupy different blocks.
+
+\step{3}{Quotient} Polarize each positive field degree in plane waves and eliminate the last momentum by balance. Division by the total momenta generates the kernel of restriction to this plane.
+
+Graded symmetrization preserves the ideal. For $M$ the resulting matrix of $Q_0$, the condition is $\operatorname{rank}M=\operatorname{rank}(M\mid F)$.\qedhere
+\end{proof}
+\origin{The integrated curvature $\mathcal O_{\rm anom}$ defines an obstruction class at the next order. The vanishing of this class tests existence of a correction.}
+
+\subsection{The marked product}
+
+\begin{definition}[Auxiliary edge]\label{def:marked}
+Adjoin $a,b_{\rm aux}$ of parities $0,D+1$ with unit contraction $a\to b_{\rm aux}$. Write $|A|$ for parity. At $\mathrm{aux}=0$ remove the pair and its jets.
+\begin{equation}\label{eq:marked}
+\rbox{A\star B=(-1)^{(D+1)|A|}
+\left.\{Aa,b_{\rm aux}B\}_{\mathcal I}\right|_{\mathrm{aux}=0},
+\qquad (A\star B)|_{\hbar=0}=AB .}
+\end{equation}
+Every surviving term has one auxiliary edge. The tree derivative $\partial_{L,a}\partial_{L,b_{\rm aux}}(Aa\,b_{\rm aux}B)$ equals $(-1)^{(D+1)|A|}AB$.
+\end{definition}
+\origin{Auxiliary pair from \cite{LLC}, with parity fixed by the BV pairing in dimension $D$.}
+
+\begin{theorem}[Leibniz defect]\label{thm:marked}
+For all $H,T$ with $D\ge1$,
+\begin{equation}\label{eq:leibniz}
+\rbox{\begin{aligned}
+&\mathbf Q(A\star B)-(\mathbf QA)\star B-(-1)^{|A|}A\star\mathbf QB\\
+&\quad=-(-1)^{(D+1)|A|}
+\sum_{\substack{n\ge0,\ k_n\ge2\\\mathrm{loop\ orders}}}\frac{\hbar^n}{(k_n-2)!}
+\left.\{\mathcal I^{k_n-2},\mathcal O_{\rm anom},Aa,b_{\rm aux}B\}^{(n)}\right|_{\mathrm{aux}=0}.
+\end{aligned}}
+\end{equation}
+Thus the marked product descends to cohomology for every reduced solution, with unit $1$.
+\end{theorem}
+\begin{proof}
+\step{1}{Vary one integrated slot} Take a coefficient $s$ with $s^2=0$, $|s|=|X|+D\bmod2$. The two interaction transposition signs cancel. Put $sX$ in the last integrated slot.
+\begin{align*}
+\mathbf Q_{\mathcal I+sX}Y
+&=\mathbf QY+(-1)^{(D+1)|s|}s\{X,Y\}_{\mathcal I},\\
+\mathcal O_{\rm anom}(\mathcal I+sX)
+&=\mathcal O_{\rm anom}+(-1)^{|s|}s\mathbf QX
+\quad\bmod\ \text{total derivatives}.
+\end{align*}
+The coefficient crosses $k_n-1$ or $k_n$ densities and the Wick operator of parity $D+1$. Re-rooting is allowed in the second line by total momentum balance.
+
+\step{2}{Vary the square} In the ordinary slots preceding the curvature, place $sX$ immediately before it. Bring $s$ left and transpose $X$ with the curvature.
+\begin{gather*}
+(D(k_n-2)+D+1)|s|+D+(D+1)|X|\equiv D|X|\pmod2,\qquad
+\mathbf Q(sZ)=(-1)^{|s|}s\,\mathbf QZ .
+\end{gather*}
+Compare the coefficients of $s$ in the two collapses of Theorem~\ref{thm:reduced}, multiplying by $(-1)^{D|s|}$.
+\begin{align*}
+\mathbf Q\{X,Y\}_{\mathcal I}
+={}&(-1)^{D+1}\{\mathbf QX,Y\}_{\mathcal I}
++(-1)^{D+1+|X|}\{X,\mathbf QY\}_{\mathcal I}\\
+&-\sum_{\substack{n\ge0,\ k_n\ge2\\\mathrm{loop\ orders}}}\frac{\hbar^n}{(k_n-2)!}
+\{\mathcal I^{k_n-2},\mathcal O_{\rm anom},X,Y\}^{(n)} .
+\end{align*}
+\step{3}{Project} No interaction contracts the auxiliary letters. Hence projection commutes with $\mathbf Q$ and
+\begin{equation*}
+\mathbf Q(Aa)=(\mathbf QA)a,\qquad
+\mathbf Q(b_{\rm aux}B)=(-1)^{D+1}b_{\rm aux}\mathbf QB .
+\end{equation*}
+Substitution proves the formula. A unit input would be a leaf on the auxiliary edge. Removing it at $n>0$ leaves $Dn$ edges and $n$ loops, violating admissibility.\qedhere
+\end{proof}
+\origin{One auxiliary edge in $\hat{\mathcal K}_\Gamma$. The product has $(D-1)n$ interaction vertices at loop order $n$.}
+
+\begin{calculation}[Worldline algebra]\label{calc:worldline}
+\step{1}{Graph} For $(H,T)=(0,1)$ every tight graph has $N=n+1$ edges on two vertices. The mark selects a contraction independently of the heat edge.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,scale=.92,every node/.style={font=\small}]
+\foreach \x/\t in {0/{$N=1$},5/{$N=3$},10/{$N=5$}}{
+\fill (\x,0) circle (2pt) node[left] {$A$};
+\fill (\x+2.55,0) circle (2pt) node[right] {$B$};
+\draw[->,BurntOrange] (\x,0)--(\x+2.55,0);
+\node at (\x+1.28,-1.14) {\t};}
+\foreach \x in {5,10}{
+\draw[->,MidnightBlue] (\x,0) to[bend left=25] (\x+2.55,0);
+\draw[->,MidnightBlue] (\x,0) to[bend right=25] (\x+2.55,0);}
+\draw[->,MidnightBlue] (10,0) to[bend left=49] (12.55,0);
+\draw[->,MidnightBlue] (10,0) to[bend right=49] (12.55,0);
+\end{tikzpicture}
+\end{center}
+\step{2}{Rules} Use the odd primitive $P$ of the heat kernel $K$ at real separation $\tau$. Let $\mathcal W$ be the constant pair contraction before multiplication.
+\begin{equation*}
+K=\frac{e^{-\tau^2/(4\varepsilon)}}{\sqrt{4\pi\varepsilon}},\qquad
+P=\tfrac12\operatorname{erf}\left(\frac{\tau}{2\sqrt\varepsilon}\right),\qquad
+\partial_\tau P=K,\qquad
+A\star_{\rm ord} B=\operatorname{mult}\circ e^{\hbar\mathcal W/2}(A\otimes B).
+\end{equation*}
+\step{3}{Integral} The ordered product is that of \cite{GKW}. Interchange reverses $\mathcal W$ after the graded sign. The mark changes the edge-order factor $1/N!$ to $N/N!$.
+\begin{equation*}
+N\int_{\R}P^{N-1}K\,d\tau=[P^N]_{-\infty}^{+\infty}=2^{-N}(1-(-1)^N),\qquad
+\mathcal K_\Gamma=\begin{cases}\pi^{n/2}&n\ \mathrm{even},\\0&n\ \mathrm{odd}.\end{cases}
+\end{equation*}
+\step{4}{Value} The unmarked bracket takes the odd contraction powers and the product takes the even ones.
+\begin{equation}\label{eq:worldline}
+\rbox{\begin{aligned}
+\{A,B\}_{\mathcal I}&=\frac{A\star_{\rm ord}B-(-1)^{|A||B|}B\star_{\rm ord}A}{\hbar},\\
+A\star B&=\frac{A\star_{\rm ord}B+(-1)^{|A||B|}B\star_{\rm ord}A}{2}.
+\end{aligned}}
+\end{equation}
+For a bosonic pair $q,p$ with $q\star_{\rm ord}p-p\star_{\rm ord}q=\hbar$,
+\begin{equation*}
+(q\star q)\star p^2-q\star(q\star p^2)
+=(q^2p^2+\hbar^2/2)-q^2p^2=\hbar^2/2 .
+\end{equation*}
+\end{calculation}
+\origin{Marked heat integral $G_\Gamma$. The ordered product is associative since the three constant even pair contractions on three inputs commute.}
+
+\begin{calculation}[An exact obstruction with nonzero square]\label{calc:removable}
+Odd sectors $(\xi_1,\xi_2,\xi_3)$ and $(b,c)$ have anticommutators $\hbar\delta_{ij}$ and $\{b,c\}_{\rm ord}=\hbar$. All others vanish.
+\begin{gather*}
+\gamma=\xi_1\xi_2\xi_3,\qquad
+\gamma\star_{\rm ord}\gamma=(-1)^3(\hbar/2)^3,\qquad
+\mathcal I=\gamma\ \Longrightarrow\ \mathcal O_{\rm anom}=-\hbar^2/8,\quad\mathbf Q^2=0 .
+\end{gather*}
+With the independent bosonic pair $q,p$, take instead $\mathcal I=q^2(\gamma+c)$. The mixed terms cancel.
+\begin{gather*}
+\mathcal O_{\rm anom}=\frac{\mathcal I\star_{\rm ord}\mathcal I}{\hbar}
+=-\frac{\hbar^2q^4}{8},\qquad
+Q_0(bq^2/8)=q^4/8,\qquad
+\mathbf Q^2p=-\frac{\hbar^2}{8}\partial_q(q^4)=-\frac{\hbar^2q^3}{2}.
+\end{gather*}
+The correction cancels the full curvature.
+\begin{equation}\label{eq:removable}
+\rbox{\mathcal I_{\rm corr}=q^2(\gamma+c+\hbar^2b/8),\quad
+\mathcal I_{\rm corr}\star_{\rm ord}\mathcal I_{\rm corr}
+=q^4(-\hbar^3/8+\hbar^3/8)=0 .}
+\end{equation}
+\end{calculation}
+\origin{Curvature $\mathcal O_{\rm anom}$ on the worldline. Exact replays in \Repo{subject/foundations/bv/marked/tqm.md}.}
+
+\subsection{Finite heat boundaries and changes of interaction}\label{sec:cutoffs}
+
+\begin{theorem}[Upper heat section]\label{thm:cutoffs}
+Take a composite graph as in Definition~\ref{def:bv-composite} and put $\omega=\Omega^\kappa_G\prod_{e,i}(y^i_e)^{m_{e,i}}$. Its degree is $N-2$.
+
+For $0<\varepsilon<L<\infty$ orient $\min t=\varepsilon$ and $\max t=L$ in $[\varepsilon,L]^I$ radially. Use increasing edge order on mixed corners.
+\begin{equation}\label{eq:boxstokes}
+\int_{\min t=\varepsilon}d\omega
+=\sum_{\substack{j\ne f\\\mathrm{ordered\ edge\ pairs}}}
+(-1)^{j+f-\mathbf1_{j<f}}
+\int_{t_j=\varepsilon,\,t_f=L}\omega
+=\int_{\max t=L}d\omega .
+\end{equation}
+For every connected graph with $|I|=Dn+1$ define the upper integral $\mathcal K^{\max=L}$, including quotients failing the local count.
+\begin{equation*}
+\mathcal K_\Gamma^{\max=L}(\lambda,\kappa;m)=
+\int_{\max t=L,\,t>0}\prod_{e,i}(y^i_e)^{m_{e,i}}\,\Omega^\kappa_\Gamma .
+\end{equation*}
+With the orientation and restriction signs $o_A,\sigma_A$ of Theorem~\ref{thm:bv},
+\begin{equation}\label{eq:upper}
+\rbox{\begin{aligned}\lim_{\varepsilon\downarrow0}\int_{\min t=\varepsilon}d\omega&=\int_{\max t=L,\,t>0}d\omega\\&
+=\sum_{\substack{A\in\mathcal A(G)\\\mathrm{saturated\ faces}}}o_A\sigma_A\,
+\mathcal K_{G/A}^{\max=L}(\lambda^{G/A},\kappa^{G/A};m_{I\setminus A})
+[\mathcal K_A(\lambda^A;m_A)]
+.\end{aligned}}
+\end{equation}
+At the collapsed vertex add both momenta. The inner kernel has zero real momentum. The outer integral retains all its currents and all powers arising from the inner kernel.
+\end{theorem}
+\begin{proof}
+\step{1}{Corners} On face $j$ the orientation is $(-1)^j$ and its upper endpoint in coordinate $f$ has sign $(-1)^{f-\mathbf1_{j<f}}$. Exchange $j,f$ and take the lower endpoint for the upper section.
+\begin{equation*}
+(-1)^{j+f-\mathbf1_{j<f}}=-(-1)^{j+f-\mathbf1_{f<j}}.
+\end{equation*}
+Corners with two lower or two upper endpoints cancel in pairs. For the two-edge tree with squared real currents $u,v$ the mixed sum is
+\begin{equation*}
+e^{-u\varepsilon-vL}-e^{-uL-v\varepsilon}\longrightarrow e^{-vL}-e^{-uL}.
+\end{equation*}
+
+\step{2}{Smooth sectors} Order times as $t_{e_1}\le\cdots\le t_{e_N}=L$ and put $s_i=\sqrt{t_{e_i}/t_{e_{i+1}}}$. In the tree average divide by the greedy cotree monomial of \eqref{eq:sector}.
+
+All remaining exponents are nonnegative and the denominator has constant term one. Thus $y,\bar w,P$ and the holomorphic differentials of Lemma~\ref{lem:reach-volume} are smooth on the closed cube.
+
+Use fundamental cycles of the greedy tree in chord order, oriented as in Definition~\ref{def:cycles}. Divide each column of $S=t^{1/2}C^{\mathsf T}$ by the square root of its chord time.
+
+Path edges precede their chord. The entries are signed monomials with signed identity chord minor. Orthogonalization gives a smooth frame $F=SR$ with $\det R=U^{-1/2}$ in the interior.
+\begin{gather*}
+dM=2\,dS^{\mathsf T}S=2S^{\mathsf T}dS,\qquad dS^{\mathsf T}\wedge dS=0,\qquad
+(1-FF^{\mathsf T})S=0,\\
+\mathrm i R^{\mathsf T}C\,dt\,\bar w^\mu=2\mathrm iF^{\mathsf T}d\sqrt t\,\bar w^\mu,\qquad
+R^{\mathsf T}A R=2\,dF^{\mathsf T}(1-FF^{\mathsf T})\wedge dF .
+\end{gather*}
+Changing cycle slots by $R^{\mathsf T}$ absorbs $U^{-1/2}$ per real direction. Both the new mean and covariance are smooth, including where several ratios vanish.
+
+\step{3}{Support} For a nonempty edge set $S'$ choose the first $\ell(S')$ cycles inside $S'$. Each such slot gives one differential there in $\psi$, $\bar\psi$ or a row or column of $A$.
+\begin{gather*}
+D\ell(S')\ge|S'|\quad\Longrightarrow\quad
+\Omega^\kappa_\Gamma=\Big(\bigwedge_{e\in S'}dt_e\Big)\wedge\beta,\qquad
+\iota_E\Omega^\kappa_\Gamma=0\quad\Longrightarrow\quad\Omega^\kappa_\Gamma=0 .
+\end{gather*}
+Choose $\beta$ free of $dt_e$ in $S'$. In \eqref{eq:horizontal} the component missing just $dt_e$ gives $\pm t_e\beta=0$. This includes all nonadmissible quotients of the required global degree.
+
+\step{4}{Restriction} Now $A$ denotes the first $k$ edges at $s_k=0$. Columns with chords in $A$ lie inside it. The other rescaled columns vanish on $A$.
+
+Tangential derivatives preserve this splitting. On $A$, $d\sqrt{t_e}$ restricts to zero, killing the inner means. The exponential reduces to that of $G/A$.
+
+By \eqref{eq:bv-composite}, $d\lambda^A$ is a combination of the outer $dJ$. These terms drop out against their full exterior product.
+\begin{gather*}
+\deg_{\rm outer}=D(n-\ell(A)),\qquad
+\dim_{\rm outer}=N-|A|-1,\\
+\deg_{\rm outer}\le\dim_{\rm outer}\quad\Longleftrightarrow\quad
+|A|\le D\ell(A)+1 .
+\end{gather*}
+The local count forces equality and connectivity. A missing induced edge gives a self-loop, excluded by Step 3.
+
+At $T=1$ the inner loop number is even on a nonzero face. At $T\ge2$ Theorem~\ref{thm:square} forces $\ell(A)=0$. The permutations therefore have the signs of Theorem~\ref{thm:bv}.
+
+Stokes on the closed cubes cancels all common ordering faces. Smoothness on each cube permits the lower cutoff to tend to zero in the upper integral.\qedhere
+\end{proof}
+\origin{Cutoff kernel $\mathcal K^{\max=L}$ and local inner kernel. Exact checks in \Repo{subject/foundations/bv/marked/cutoffs.log}.}
+
+\begin{corollary}[Independent edge cutoffs]\label{cor:profiles}
+On an admissible bulk graph use the box $\prod_e[\varepsilon_e,L_e]$ and the radially oriented union of its lower faces $t_e=\varepsilon_e$. Then
+\begin{equation*}
+\rbox{\max_e\varepsilon_e\longrightarrow0,\quad \inf_e L_e\ge L_0>0
+\quad\Longrightarrow\quad
+\mathcal K_\Gamma^{\varepsilon,L}(\lambda,\kappa;m)\longrightarrow\mathcal K_\Gamma(\lambda;m).}
+\end{equation*}
+This holds for averages of mass one and bounded total variation with $\inf_{\rm supp}\min_e L_e\ge L_0$ and $\sup_{\rm supp}\max_e\varepsilon_e\to0$.
+\end{corollary}
+\begin{proof}
+On a ray $t=rq$, $\max q=1$, use horizontality and Theorem~\ref{thm:uv}. For $j$ unpaired means,
+\begin{gather*}
+r=\max_e(\varepsilon_e/q_e)\le\min_e(L_e/q_e),\qquad
+r^{j/2}e^{-rP(q)}\longrightarrow \mathbf1_{j=0}.
+\end{gather*}
+The domain restriction eventually holds at every interior point. The majorant in \eqref{eq:exponent} is bounded in the square-root ratios and convergence is uniform away from their zero faces.
+
+The omitted volume tends to zero. This proves uniformity and allows averaging. At fixed order it applies termwise to $\mathbf Q$, curvature and $\star$.\qedhere
+\end{proof}
+
+\Needspace{11\baselineskip}
+\begin{proposition}[Transport of the marked product]\label{prop:transport}
+Let $t$ parametrize a smooth path of reduced solutions. In an integrated slot use a density $X$ of parity $D+1$ and positive $\hbar$ order.
+
+Assume the first equality in the reduced quotient. Define the generator $V$ and transport $U(t)$, distinct from the graph polynomial, by the remaining equations.
+\begin{gather*}
+\dot{\mathcal I}=\mathbf QX,\qquad VY=(-1)^{D+1}\{X,Y\}_{\mathcal I},
+\qquad \dot U=-VU,\quad U(0)=1 .
+\end{gather*}
+For closed $A,B$ at $t=0$, square brackets denoting cohomology and a subscript on $\star$ denoting the path value,
+\begin{equation}\label{eq:transport}
+\rbox{\mathbf Q(t)U(t)=U(t)\mathbf Q(0),\qquad
+[U(t)(A\star_0 B)]=[(U(t)A)\star_t(U(t)B)].}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Differential} The variation of Theorem~\ref{thm:marked} gives
+\begin{equation*}
+\dot{\mathbf Q}Y=\{\mathbf QX,Y\}_{\mathcal I}
+=(\mathbf QV-V\mathbf Q)Y,\qquad
+\frac{d}{dt}\big(U^{-1}\mathbf Q U\big)=0 .
+\end{equation*}
+Every iterated integral gains at least one power of $\hbar$ per factor of $V$, defining $U$ and its inverse coefficientwise.
+
+\step{2}{Product} As in \eqref{eq:leibniz}, set
+\begin{equation*}
+\{X,Y,Z\}_{\mathcal I}=
+\sum_{\substack{n\ge0,\ k_n\ge2\\\mathrm{loop\ orders}}}
+\frac{\hbar^n}{(k_n-2)!}\{\mathcal I^{k_n-2},X,Y,Z\}^{(n)} .
+\end{equation*}
+Define the homotopy by auxiliary projection.
+\begin{equation*}
+h_X(A,B)=(-1)^{(D+1)|A|}
+\left.\{X,Aa,b_{\rm aux}B\}_{\mathcal I}\right|_{\mathrm{aux}=0}.
+\end{equation*}
+Vary by $sX$ with $s$ odd, $s^2=0$. The left coefficients of $s$ in the differential, bracket and curvature are $V$, $-\{X,\cdot,\cdot\}_{\mathcal I}$ and $-\mathbf QX$.
+
+In the defect the last coefficient crosses an odd ternary operation. At fixed inputs the resulting identity is
+\begin{align*}
+\frac{d}{dt}(A\star B)+V(A\star B)-(VA)\star B-A\star(VB)
+&=-\mathbf Q h_X(A,B)-h_X(\mathbf QA,B)\\
+&\quad-(-1)^{|A|}h_X(A,\mathbf QB).
+\end{align*}
+Substitute the transported closed inputs. After applying $U^{-1}$ the derivative of the pulled-back product is $-\mathbf Q(0)U^{-1}h_X(UA,UB)$. Integrate in $t$.\qedhere
+\end{proof}
+\origin{Marked product $A\star B$ under an interaction variation generated by $X$.}

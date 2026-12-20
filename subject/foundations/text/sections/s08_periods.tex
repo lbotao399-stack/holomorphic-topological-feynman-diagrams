@@ -1,48 +1,49 @@
 \section{Periods}\label{sec:periods}
 
 \begin{definition}[Period space]\label{def:Pq}
-$G$ connected, $h_G=|E|-|V|+1$, $I_q$ of \eqref{eq:period}; kernel pole $q=n+H+m$ $(T=0)$, $q=n+H+m-\tfrac12$ $(T=1)$, $m$ = number of currents:
+For connected $G$ let $h_G=|E|-|V|+1$ and $h(S)=\ell(S)$. Use $I_q$ from \eqref{eq:period}. Lemma~\ref{lem:wordpole} gives the common pole.
 \begin{equation}\label{eq:Pq}
-\mathcal P_q(G)=\operatorname{span}_\Q\Big\{I_q(G;\alpha):\ \alpha\in\mathbb Z^E_{>0},\ \textstyle\sum_e\alpha_e=qh_G,\ \sum_{e\in S}\alpha_e>q\,h(S)\ \ (\varnothing\ne S\subsetneq E)\Big\}.
+\mathcal P_q(G)=\operatorname{span}_\Q\Big\{I_q(G;\alpha):\ \alpha\in\mathbb Z^E_{>0},\ \textstyle\sum_{\substack{e\\\mathrm{edges}}}\alpha_e=qh_G,\ \sum_{\substack{e\in S\\\mathrm{edges}}}\alpha_e>q\,h(S)\ \ (\varnothing\ne S\subsetneq E)\Big\}.
 \end{equation}
 \end{definition}
 
 \begin{proposition}[Dimension shift]\label{prop:shift}
 $\mathcal T(G)$ = spanning trees:
 \begin{equation}\label{eq:shift}
-\rbox{I_q(G;\alpha)=\sum_{\mathcal T\in\mathcal T(G)}I_{q+1}\big(G;\alpha+\mathbf 1_{E\setminus\mathcal T}\big),\qquad \mathcal P_q(G)\subseteq\mathcal P_{q+1}(G)}
+\rbox{I_q(G;\alpha)=\sum_{\substack{\mathcal T\in\mathcal T(G)\\\mathrm{trees}}}I_{q+1}\big(G;\alpha+\mathbf 1_{E\setminus\mathcal T}\big),\qquad \mathcal P_q(G)\subseteq\mathcal P_{q+1}(G)}
 \end{equation}
 \end{proposition}
 \begin{proof}
-$U_G=\sum_{\mathcal T}\prod_{e\notin\mathcal T}t_e$, $|E\setminus\mathcal T|=h_G$:
+$U_G=\sum_{\substack{\mathcal T\\\mathrm{trees}}}\prod_{e\notin\mathcal T}t_e$, $|E\setminus\mathcal T|=h_G$:
 \begin{equation*}
-\prod_et_e^{\alpha_e-1}U_G^{-q}=\prod_et_e^{\alpha_e-1}\,U_G\,U_G^{-q-1}=\sum_{\mathcal T}\prod_et_e^{\alpha_e+[e\notin\mathcal T]-1}U_G^{-q-1},\qquad \textstyle\sum_e(\alpha_e+[e\notin\mathcal T])=(q+1)h_G ;
+\prod_et_e^{\alpha_e-1}U_G^{-q}=\prod_et_e^{\alpha_e-1}\,U_G\,U_G^{-q-1}=\sum_{\substack{\mathcal T\\\mathrm{trees}}}\prod_et_e^{\alpha_e+[e\notin\mathcal T]-1}U_G^{-q-1},\qquad \textstyle\sum_{\substack{e\\\mathrm{edges}}}(\alpha_e+[e\notin\mathcal T])=(q+1)h_G ;
 \end{equation*}
 positive integrands: each summand converges.
 \end{proof}
 
 \begin{theorem}[Finite span; Paper I]\label{thm:finite}
-$\dim_\Q\mathcal P_\infty(G)<\infty$, $\mathcal P_\infty(G)=\bigcup_q\mathcal P_q(G)\subseteq\operatorname{Per}(\mathrm{mot}_G)$; $\exists\,q_*$: $\mathcal P_q=\mathcal P_\infty$ $(q\ge q_*)$.
+For positive integer poles, $\dim_\Q\mathcal P_\infty(G)<\infty$, $\mathcal P_\infty(G)=\bigcup_q\mathcal P_q(G)\subseteq\operatorname{Per}(\mathrm{mot}_G)$; $\exists\,q_*$: $\mathcal P_q=\mathcal P_\infty$ $(q\ge q_*)$.
 \end{theorem}
 \origin{\cite{PaperI} Thm periods:finite-span (graph motive: Bloch--Esnault--Kreimer, Brown); replay \Repo{explore/circuit-general/core-period-stabilization/DERIVATION.md}.}
 
 \begin{theorem}[Wheels; Paper I]\label{thm:wheels}
 $n\ge3$, integer $q$:
 \begin{equation}\label{eq:wheels}
-\rbox{\mathcal P_2(W_n)=\Q\,\zeta(2n-3),\qquad \mathcal P_q(W_n)=\Q+\sum_{j=2}^{n-1}\Q\,\zeta(2j-1)\ \ (q\ge3)}
+\rbox{\mathcal P_2(W_n)=\Q\,\zeta(2n-3),\qquad \mathcal P_q(W_n)=\Q+\sum_{\substack{j=2\\\mathrm{weights}}}^{n-1}\Q\,\zeta(2j-1)\ \ (q\ge3)}
 \end{equation}
 $I_2(W_n;\mathbf 1)=\binom{2n-2}{n-1}\zeta(2n-3)$; $q=3$ is the first level with the full span.
 \end{theorem}
 \origin{\cite{PaperI} Thm periods:ws-span; replay \Repo{explore/circuit-general/core-period-closure/README.md}, \Repo{explore/circuit-general/wheel-sharp/REPORT.md}.}
 
 \begin{theorem}[Half-integer poles]\label{thm:half}
-$q\in\tfrac12+\mathbb Z$, $n$ even:
+Use positive integral convergent powers, $q\in\tfrac12+\mathbb Z$, and even $n\ge4$ for wheels. The following bounds are inputs from \cite{PaperI}.
 \begin{equation}\label{eq:half}
 \rbox{I_q(W_n;\alpha)\in\pi^{n/2}\operatorname{span}_\Q\{1,\pi^2,\dots,\pi^{n-2}\},\qquad I_q(\mathrm{prism};\alpha),\ I_q(K_{3,3};\alpha)\in\Q\pi^2+\Q\pi^4}
 \end{equation}
 Equality of spans: $q\ge n-\tfrac12$ (wheels), $q\ge\tfrac72$ (prism, $K_{3,3}$).
 \end{theorem}
-\origin{[drv]+[chk]: \Repo{explore/circuit-general/half-integer-wheels/README.md}, \Repo{explore/circuit-general/three-point-periods/README.md}.}
+\origin{Even wheels in \Repo{explore/circuit-general/half-integer-wheels/README.md}.}
+\origin{Prism and $K_{3,3}$ in \Repo{explore/circuit-general/three-point-periods/README.md}.}
 
 \begin{definition}[Series--parallel index]\label{def:spindex}
 Two-terminal series--parallel networks $N$; $h(N)$ loop number; $[\,\cdot\,]\in\{0,1\}$ the indicator:
@@ -70,7 +71,7 @@ $G$ $2$-connected series--parallel, $G=N_1\Vert N_2$, $\alpha\in\mathbb Z^E_{>0}
 \int t_1^{a_1-1}t_2^{a_2-1}U_G^{-q}\,dt_1dt_2=\frac{\Gamma(q-a_1)\Gamma(q-a_2)}{\Gamma(2q-a_1-a_2)}\int_0^\infty t^{a_1+a_2-q-1}\,U_{G'}^{-q}\,dt .
 \end{equation*}
 \step{3}{Finiteness} Positive integrands, Tonelli: $I_q(G;\alpha)<\infty$ forces every inner integral finite, every argument $>0$; bigon: $I_q=\Gamma(a_1)\Gamma(a_2)/\Gamma(q)$.
-\step{4}{Parity} Exponent of $N$: $a_N=\sum_{e\in N}\alpha_e-q\,h(N)$; $q\in\tfrac12+\mathbb Z$: $a_N\in\mathbb Z\iff h(N)$ even; $\Gamma(\mathbb Z_{>0})\subset\Q$, $\Gamma(\tfrac12+\mathbb Z_{\ge0})\subset\Q\sqrt\pi$:
+\step{4}{Parity} Exponent of $N$: $a_N=\sum_{\substack{e\in N\\\mathrm{edges}}}\alpha_e-q\,h(N)$; $q\in\tfrac12+\mathbb Z$: $a_N\in\mathbb Z\iff h(N)$ even; $\Gamma(\mathbb Z_{>0})\subset\Q$, $\Gamma(\tfrac12+\mathbb Z_{\ge0})\subset\Q\sqrt\pi$:
 \begin{equation*}
 \frac{\Gamma(a_1)\Gamma(a_2)}{\Gamma(a_1+a_2)}\in\Q_{>0}\pi^{[h_1,h_2\ \text{odd}]},\qquad
 \frac{\Gamma(q-a_1)\Gamma(q-a_2)}{\Gamma(2q-a_1-a_2)}\in\Q_{>0}\pi^{[h_1,h_2\ \text{even}]};
@@ -78,7 +79,7 @@ $G$ $2$-connected series--parallel, $G=N_1\Vert N_2$, $\alpha\in\mathbb Z^E_{>0}
 $q\in\mathbb Z$: every argument is an integer. Product over the decomposition tree: \eqref{eq:sp}. \qedhere
 \end{proof}
 \origin{check: Beta reduction vs DE quadrature, $\Theta$, $K_4-e$, $B_4$, $C_3\Vert C_3$ ($I_{3/2}=2\pi^4$), $q\le4$, rel.\ error $\le2.1\cdot10^{-4}$, decreasing with the grid.}
-\origin{replay: \Repo{subject/foundations/checks/sp_periods.py}; $q\in\tfrac12+\mathbb Z$: $\sum_e\alpha_e=q\,h(G)\Rightarrow h(G)$ even, $k(G)$ independent of $N_1\Vert N_2$ ($I_q>0$, $\pi\notin\overline{\Q}$).}
+\origin{replay: \Repo{subject/foundations/checks/sp_periods.py}; $q\in\tfrac12+\mathbb Z$: $\sum_{\substack{e\\\mathrm{edges}}}\alpha_e=q\,h(G)\Rightarrow h(G)$ even, $k(G)$ independent of $N_1\Vert N_2$ ($I_q>0$, $\pi\notin\overline{\Q}$).}
 \origin{$h$ odd: $k$ depends on the decomposition; edges $01,01,12,12,20$: $k=2$ (terminals $0,1$), $k=4$ (terminals $0,2$); \Repo{subject/verification/v9a_sp_periods.py}.}
 
 \begin{corollary}[Series--parallel kernels]\label{cor:spkernel}
@@ -97,7 +98,7 @@ q'=H(n+1)+\tfrac T2(n+1)+|m|\in\tfrac12\mathbb Z,\qquad T=1,\ n\ \text{even}\ (\
 \end{gather*}
 \step{3}{Periods} \eqref{eq:exponent} at $j=0$, unisolvent grid in $\lambda$, \cite{PaperI} Prop.\ periods:integer-convergence, Theorem~\ref{thm:sp}:
 \begin{equation*}
-[\lambda^\beta]\,\mathcal K_\Gamma(\lambda;m)=\sum_\alpha c_{\beta\alpha}\,I_{q'}(\Gamma;\alpha),\qquad c_{\beta\alpha}\in\Q,\quad \alpha\in\mathbb Z^E_{>0}\ \text{convergent}.\qedhere
+[\lambda^\beta]\,\mathcal K_\Gamma(\lambda;m)=\sum_{\substack{\alpha\\\mathrm{powers}}} c_{\beta\alpha}\,I_{q'}(\Gamma;\alpha),\qquad c_{\beta\alpha}\in\Q,\quad \alpha\in\mathbb Z^E_{>0}\ \text{convergent}.\qedhere
 \end{equation*}
 \end{proof}
 \origin{check: atlas SP values, $589/589$ in $\Q$ $(T=0)$, $308/308$ in $\Q\pi^{k}$, $k=1,\dots,5$ $(T=1)$: \Repo{subject/foundations/checks/sp_kernels.py}; $B_5$ subdivided at $(1,1)$: $6\pi^2$, $k=2$.}
@@ -147,44 +148,44 @@ $G$ $2$-connected SP, $N=|I|$; $\Gamma\in\mathcal G_{H,T}(n)$ SP, $N=Dn+1$, $|V|
 $\Gamma\in\mathcal G_{H,T}(n)$, $n\ge2$, $T\le1$, $N=|I|=Dn+1$, word $m$; $\mathsf c\in\mathsf{Ch}$: maximal series paths; $\Gamma^{\rm s}$: each $\mathsf c$ one edge; $S\subseteq I$:
 \begin{equation*}
 \begin{gathered}
-r^*(S)=\operatorname{rk}\{C_{\cdot e}\}_{e\in S},\qquad \operatorname{cc}^*(S)=\#\text{components of the vector matroid }\{C_{\cdot e}\}_{e\in S},\qquad \bar a_{\mathsf c}=\textstyle\sum_{e\in\mathsf c}a_e,\\
+r^*(S)=\operatorname{rk}\{C_{\cdot e}\}_{e\in S},\qquad \operatorname{cc}^*(S)=\#\text{components of the vector matroid }\{C_{\cdot e}\}_{e\in S},\qquad \bar a_{\mathsf c}=\textstyle\sum_{\substack{e\in\mathsf c\\\mathrm{edges}}}a_e,\\
 \Omega_\Gamma=\frac{\mathfrak f}{U^{n+H+\frac T2}}\,\iota_E\textstyle\bigwedge_edt_e,\qquad U^{k_U}\mid\mathfrak f,\qquad b=n-k_U+|m|,\qquad q=n+H+\tfrac T2+|m|-k_U,\\
 \mathfrak d=n^2-1-\tfrac{nT}2+n\big(|m|-k_U\big),\qquad
-\mathfrak M_j=[x^j]\displaystyle\prod_{\mathsf c}\sum_{i=0}^{n-1}\binom{i+|\mathsf c|-1}{|\mathsf c|-1}x^i,\\
-\mathfrak B=\Big\{\beta\in\mathbb Z^{\mathsf{Ch}}_{\ge0}:\ |\beta|=\mathfrak d,\ \ \textstyle\sum_{\mathsf c\subseteq S}\beta_{\mathsf c}\le b\,r^*(S)-\operatorname{cc}^*(S)\ \ (S\subseteq I)\Big\}:
+\mathfrak M_j=[x^j]\displaystyle\prod_{\mathsf c}\sum_{\substack{i=0\\\mathrm{degrees}}}^{n-1}\binom{i+|\mathsf c|-1}{|\mathsf c|-1}x^i,\\
+\mathfrak B=\Big\{\beta\in\mathbb Z^{\mathsf{Ch}}_{\ge0}:\ |\beta|=\mathfrak d,\ \ \textstyle\sum_{\substack{\mathsf c\subseteq S\\\mathrm{chains}}}\beta_{\mathsf c}\le b\,r^*(S)-\operatorname{cc}^*(S)\ \ (S\subseteq I)\Big\}:
 \end{gathered}
 \end{equation*}
 \begin{equation}\label{eq:nspcost}
 \rbox{\begin{gathered}
 \Omega_\Gamma\prod_{(e,i)\in m}y^i_e=\frac{\mathfrak p}{U^{q}}\,\iota_E\textstyle\bigwedge_edt_e,\qquad \mathfrak p=\dfrac{\mathfrak f\prod_mUy^i_e}{U^{k_U}}\in\Q[\lambda][t]_{\mathfrak d},\\
-t^a\in\mathfrak p:\ \ \textstyle\sum_{e\in S}a_e\le b\,r^*(S)-\operatorname{cc}^*(S),\qquad a_e\le\bar a_{\mathsf c}\le b-1,\\
-\dfrac{\mathfrak p}{U^q}\ \overset{\int_{\mathsf c}}\longmapsto\ \sum_\alpha c_\alpha\dfrac{\prod_{\mathsf c}t_{\mathsf c}^{\alpha_{\mathsf c}-1}}{U_{\Gamma^{\rm s}}^{\,q}},\qquad N-|\mathsf{Ch}|\ \text{Beta factors per }t^a,\\
+t^a\in\mathfrak p:\ \ \textstyle\sum_{\substack{e\in S\\\mathrm{edges}}}a_e\le b\,r^*(S)-\operatorname{cc}^*(S),\qquad a_e\le\bar a_{\mathsf c}\le b-1,\\
+\dfrac{\mathfrak p}{U^q}\ \overset{\int_{\mathsf c}}\longmapsto\ \sum_{\substack{\alpha\\\mathrm{powers}}} c_\alpha\dfrac{\prod_{\mathsf c}t_{\mathsf c}^{\alpha_{\mathsf c}-1}}{U_{\Gamma^{\rm s}}^{\,q}},\qquad N-|\mathsf{Ch}|\ \text{Beta factors per }t^a,\\
 \#\{\alpha:c_\alpha\ne0\}\le|\mathfrak B|\le[x^{\mathfrak d}]\big(1+x+\dots+x^{b-1}\big)^{|\mathsf{Ch}|}\le b^{\,3n-3},\\
-\#\{t^a\in\mathfrak p\}\le\sum_{\beta\in\mathfrak B}\prod_{\mathsf c}\binom{\beta_{\mathsf c}+|\mathsf c|-1}{|\mathsf c|-1}\le\binom{\mathfrak d+N-1}{N-1}
+\#\{t^a\in\mathfrak p\}\le\sum_{\substack{\beta\in\mathfrak B\\\mathrm{powers}}}\prod_{\mathsf c}\binom{\beta_{\mathsf c}+|\mathsf c|-1}{|\mathsf c|-1}\le\binom{\mathfrak d+N-1}{N-1}
 \end{gathered}}
 \end{equation}
-Coefficient products, $\mathfrak f=c_{\mathfrak A}\det\mathfrak L$, $\mathfrak L\in\mathrm{Mat}_{n^2-1}(\Q[t]_1)$; heights at $\lambda$ integral, $\lambda_{v_*}=-\sum_{v\ne v_*}\lambda_v$:
+Coefficient products, $\mathfrak f=c_{\mathfrak A}\det\mathfrak L$, $\mathfrak L\in\mathrm{Mat}_{n^2-1}(\Q[t]_1)$; heights at $\lambda$ integral, $\lambda_{v_*}=-\sum_{\substack{v\ne v_*\\\mathrm{vertices}}}\lambda_v$:
 \begin{equation}\label{eq:nspops}
 \rbox{\begin{gathered}
-\text{Laplace}\le\sum_{j=0}^{n^2-2}\binom{n^2-1}{j}\big(n^2-1-j\big)N\mathfrak M_j,\qquad
-\text{Bareiss}\le\sum_{j=1}^{n^2-2}\big(n^2-1-j\big)^2\big(2\mathfrak M_j^2+\mathfrak M_{j+1}\mathfrak M_{j-1}\big),\\
+\text{Laplace}\le\sum_{\substack{j=0\\\mathrm{minors}}}^{n^2-2}\binom{n^2-1}{j}\big(n^2-1-j\big)N\mathfrak M_j,\qquad
+\text{Bareiss}\le\sum_{\substack{j=1\\\mathrm{minors}}}^{n^2-2}\big(n^2-1-j\big)^2\big(2\mathfrak M_j^2+\mathfrak M_{j+1}\mathfrak M_{j-1}\big),\\
 \#\det\mathfrak L=1\ (T=0),\ N\ (T=1,\,n=2),\ N^2\ (T=1,\,n=4),\qquad \text{collapse}\le\big(N+|\mathsf{Ch}|\big)\,\#\{t^a\in\mathfrak p\},\\
 \mathfrak S=\big\{a\in\mathbb Z^{I\setminus e_0}_{\ge0}:\ \bar a_{\mathsf c}\le b-1,\ |a|\le\mathfrak d\big\}\supseteq\operatorname{supp}\mathfrak p|_{t_{e_0}=1},\\
-\#\mathfrak S=\sum_{j\le\mathfrak d}[x^j]\prod_{\mathsf c\not\subseteq\{e_0\}}\sum_{i<b}\binom{i+|\mathsf c\setminus e_0|-1}{|\mathsf c\setminus e_0|-1}x^i,\\
-\|\mathfrak f\|_1\le\Big(\frac{(n-1)!!}{2^{n/2}}\Big)^T\mathfrak h^{2N}\big(N|C|_\infty\mathfrak h\big)^{n^2-1},\qquad \mathfrak h=n|C|_\infty+\tfrac12\textstyle\sum_{v\in V,i}|\lambda^i_v|+T,\\
-k_U\mapsto k_U+1:\ |\mathfrak B|\ \text{and the bound on }\#\{t^a\in\mathfrak p\}\ \text{do not increase}
+\#\mathfrak S=\sum_{\substack{j\le\mathfrak d\\\mathrm{degrees}}}[x^j]\prod_{\mathsf c\not\subseteq\{e_0\}}\sum_{\substack{i<b\\\mathrm{degrees}}}\binom{i+|\mathsf c\setminus e_0|-1}{|\mathsf c\setminus e_0|-1}x^i,\\
+\|\mathfrak f\|_1\le\Big(\frac{(n-1)!!}{2^{n/2}}\Big)^T\mathfrak h^{2N}\big(N|C|_\infty\mathfrak h\big)^{n^2-1},\qquad \mathfrak h=n|C|_\infty+\tfrac12\textstyle\sum_{\substack{v\in V,i\\\mathrm{entries}}}|\lambda^i_v|+T,\\
+k_U\mapsto k_U+1:\ |\mathfrak B|\ \text{and the bound on }\#\{t^a\in\mathfrak p\}\ \text{are nonincreasing}
 \end{gathered}}
 \end{equation}
 \end{proposition}
 \begin{proof}
-\step{1}{Linear minor, $T=0$} $B^{\mathsf T}y_0=\lambda$, $u_e=\binom{C_{\cdot e}}{y_{0,e}}\in\Q^{n+H}$, $\mathfrak X(t)=\sum_et_eu_eC_{\cdot e}^{\mathsf T}\in\mathrm{Mat}_{(n+H)\times n}$, $\mathbf e_{ab}\in\mathfrak{gl}_n$; Lemma~\ref{lem:reach-volume}:
+\step{1}{Linear minor, $T=0$} $B^{\mathsf T}y_0=\lambda$, $u_e=\binom{C_{\cdot e}}{y_{0,e}}\in\Q^{n+H}$, $\mathfrak X(t)=\sum_{\substack{e\\\mathrm{edges}}}t_eu_eC_{\cdot e}^{\mathsf T}\in\mathrm{Mat}_{(n+H)\times n}$, $\mathbf e_{ij}\in\mathfrak{gl}_n$; Lemma~\ref{lem:reach-volume}:
 \begin{gather*}
-\ell^i=-M^{-1}Ct\,y^i_0\ \Rightarrow\ \mathfrak X=\binom{g}{-\ell^{\mathsf T}g},\ \ g=M;\\ \textstyle\bigwedge d\mathfrak X=\pm(\det g)^H\bigwedge dg\wedge\bigwedge d\ell,\qquad \mathfrak X\mathbf e_{ab}\overset{(g,\ell)}=(g\mathbf e_{ab},0),\\
+\ell^i=-M^{-1}Ct\,y^i_0\ \Rightarrow\ \mathfrak X=\binom{g}{-\ell^{\mathsf T}g},\ \ g=M;\\ \textstyle\bigwedge d\mathfrak X=\pm(\det g)^H\bigwedge dg\wedge\bigwedge d\ell,\qquad \mathfrak X\mathbf e_{ij}\overset{(g,\ell)}=(g\mathbf e_{ij},0),\\
 \vartheta:=\iota_{\mathfrak X\mathbf e_{nn}}\cdots\iota_{\mathfrak X\mathbf e_{11}}\textstyle\bigwedge d\mathfrak X=\pm(\det g)^{n+H}\bigwedge_{i,r}d\ell^i_r\ \overset{\eqref{eq:reach-volume}}\Rightarrow\ \Omega_\Gamma=\pm U^{-n-H}\,\mathfrak X^*\vartheta,\\
-\mathfrak X_*E=\mathfrak X=\textstyle\sum_a\mathfrak X\mathbf e_{aa}\ \Rightarrow\ \iota_E\mathfrak X^*\vartheta=0,\qquad \mathfrak X^*\vartheta=\mathfrak f\,\iota_E\bigwedge_edt_e,\qquad \mathfrak X_*\partial_e=u_eC_{\cdot e}^{\mathsf T},\\
+\mathfrak X_*E=\mathfrak X=\textstyle\sum_{\substack{i\\\mathrm{diagonal}}}\mathfrak X\mathbf e_{ii}\ \Rightarrow\ \iota_E\mathfrak X^*\vartheta=0,\qquad \mathfrak X^*\vartheta=\mathfrak f\,\iota_E\bigwedge_edt_e,\qquad \mathfrak X_*\partial_e=u_eC_{\cdot e}^{\mathsf T},\\
 t_1\mathfrak f=\mathfrak X^*\vartheta(\partial_2,\dots,\partial_N)=\det\big[\mathfrak X\mathbf e_{11},\dots,\mathfrak X\mathbf e_{nn},u_2C_{\cdot2}^{\mathsf T},\dots,u_NC_{\cdot N}^{\mathsf T}\big],\\
 \mathfrak X\equiv t_1u_1C_{\cdot1}^{\mathsf T}\ \operatorname{mod}\ \big(u_eC_{\cdot e}^{\mathsf T}\big)_{e\ge2}\ \Rightarrow\
-\mathfrak f=\pm\det\binom{\mathfrak A}{\mathfrak z(t)},\qquad \mathfrak A=\big(u_eC_{\cdot e}^{\mathsf T}\big)_{e\in I},\qquad \mathfrak z=\big(\mathfrak X(t)\mathbf e_{ab}\big)_{(a,b)\ne(n,n)} .
+\mathfrak f=\pm\det\binom{\mathfrak A}{\mathfrak z(t)},\qquad \mathfrak A=\big(u_eC_{\cdot e}^{\mathsf T}\big)_{e\in I},\qquad \mathfrak z=\big(\mathfrak X(t)\mathbf e_{ij}\big)_{(i,j)\ne(n,n)} .
 \end{gather*}
 \step{2}{$T=1$} $\xi\in\R^I$ Gaussian, $\mathbb E\,\xi_e\xi_f=\delta_{ef}/2t_e$, source $B^{\mathsf T}\xi$, particular flow $\xi$; Corollary~\ref{cor:spkernel}, Step 2; \eqref{eq:forms}, \eqref{eq:Omega}, Wick:
 \begin{gather*}
@@ -200,13 +201,13 @@ u^\xi_e=(C_{\cdot e};y_{0,e};\xi_e):\ \ \xi_e\in\mathfrak A_e,\ \ t_e\xi_e\in\ma
 \mathfrak X_S\pi_j=\mathfrak X_{S_j}\in V_S\cap\operatorname{span}\mathfrak A\ \text{independent},\\
 \mathfrak z_S\ \operatorname{mod}\ \operatorname{span}\mathfrak A:\quad \deg_\mu\mathfrak f\le\dim V_S-\dim\big(V_S\cap\operatorname{span}\mathfrak A\big)\le n\,r^*(S)-\operatorname{cc}^*(S),\\
 T=1:\ \text{each }[\xi^\alpha]\mathfrak f^\xi,\ \mathbb E\ \text{lowers }\deg_\mu,\\
-\text{Kirchhoff: }y=\frac{\sum_{\mathcal T}t^{I\setminus\mathcal T}y^{\mathcal T}}{\sum_{\mathcal T}t^{I\setminus\mathcal T}},\quad U\propto\textstyle\sum_{\mathcal T}t^{I\setminus\mathcal T}\ \Rightarrow\ \deg_\mu U=r^*(S),\quad \deg_\mu Uy^i_e\le r^*(S),\\
-\deg_\mu\mathfrak p=\deg_\mu\mathfrak f+\textstyle\sum_m\deg_\mu Uy^i_e-k_U\deg_\mu U\le b\,r^*(S)-\operatorname{cc}^*(S),\\ \Omega_\Gamma,\ y\ \text{invariant under }t\mapsto st:\ \deg\mathfrak p=nq-N=\mathfrak d;\qquad
+\text{Kirchhoff: }y=\frac{\sum_{\substack{\mathcal T\\\mathrm{trees}}}t^{I\setminus\mathcal T}y^{\mathcal T}}{\sum_{\substack{\mathcal T\\\mathrm{trees}}}t^{I\setminus\mathcal T}},\quad U=\textstyle\sum_{\substack{\mathcal T\\\mathrm{trees}}}t^{I\setminus\mathcal T}\ \Rightarrow\ \deg_\mu U=r^*(S),\quad \deg_\mu Uy^i_e\le r^*(S),\\
+\deg_\mu\mathfrak p=\deg_\mu\mathfrak f+\textstyle\sum_{\substack{e,i\\\mathrm{word\ entries}}}m_{e,i}\deg_\mu(Uy^i_e)-k_U\deg_\mu U\le b\,r^*(S)-\operatorname{cc}^*(S),\\ \Omega_\Gamma,\ y\ \text{invariant under }t\mapsto st:\ \deg\mathfrak p=nq-N=\mathfrak d;\qquad
 C_{\cdot e}=\pm C_{\cdot\mathsf c}\ (e\in\mathsf c)\ \Rightarrow\ r^*(\mathsf c)=\operatorname{cc}^*(\mathsf c)=1 .
 \end{gather*}
-\step{4}{Counts} $U_\Gamma=U_{\Gamma^{\rm s}}(t_{\mathsf c})$, $t_{\mathsf c}=\sum_{e\in\mathsf c}t_e$; Theorem~\ref{thm:sp}, Step 1, $|\mathsf c|-1$ times per chain; $K$ a cotree: $|K\cap\mathsf c|\le1$, $|K\cap S|\le r^*(S)$:
+\step{4}{Counts} $U_\Gamma=U_{\Gamma^{\rm s}}(t_{\mathsf c})$, $t_{\mathsf c}=\sum_{\substack{e\in\mathsf c\\\mathrm{edges}}}t_e$; Theorem~\ref{thm:sp}, Step 1, $|\mathsf c|-1$ times per chain; $K$ a cotree: $|K\cap\mathsf c|\le1$, $|K\cap S|\le r^*(S)$:
 \begin{gather*}
-c_\alpha=\sum_{\bar a_{\mathsf c}+|\mathsf c|=\alpha_{\mathsf c}}\mathfrak p_a\frac{\prod_ea_e!}{\prod_{\mathsf c}(\alpha_{\mathsf c}-1)!},\qquad \bar a\in\mathfrak B,\\ \#\{a:\bar a=\beta\}=\prod_{\mathsf c}\binom{\beta_{\mathsf c}+|\mathsf c|-1}{|\mathsf c|-1},\qquad \textstyle\sum_{\mathsf c}(|\mathsf c|-1)=N-|\mathsf{Ch}|,\\
+c_\alpha=\sum_{\substack{\bar a_{\mathsf c}+|\mathsf c|=\alpha_{\mathsf c}\\\mathrm{powers}}}\mathfrak p_a\frac{\prod_ea_e!}{\prod_{\mathsf c}(\alpha_{\mathsf c}-1)!},\qquad \bar a\in\mathfrak B,\\ \#\{a:\bar a=\beta\}=\prod_{\mathsf c}\binom{\beta_{\mathsf c}+|\mathsf c|-1}{|\mathsf c|-1},\qquad \textstyle\sum_{\substack{\mathsf c\\\mathrm{chains}}}(|\mathsf c|-1)=N-|\mathsf{Ch}|,\\
 \deg_{\Gamma^{\rm s}}\ge3,\ \ |\mathsf{Ch}|=|V^{\rm s}|+n-1\le\tfrac23|\mathsf{Ch}|+n-1\ \Rightarrow\ |\mathsf{Ch}|\le3n-3,\\
 \beta\mapsto\beta+\big(|K\cap\mathsf c|\big)_{\mathsf c}:\ \mathfrak B(k_U)\hookrightarrow\mathfrak B(k_U-1).
 \end{gather*}
@@ -214,7 +215,7 @@ c_\alpha=\sum_{\bar a_{\mathsf c}+|\mathsf c|=\alpha_{\mathsf c}}\mathfrak p_a\f
 \begin{gather*}
 \#\{t^a\in j\text{-minor}\}\le\mathfrak M_j;\qquad \text{Laplace: }\tbinom{n^2-1}j\ \text{column sets after }j\ \text{rows},\ \ (\le N)\times(\le\mathfrak M_j)\ \text{per step};\\
 T=1:\ \mathbb E\ \text{of a form of degree }\tfrac n2\ \text{in }(\xi_e^2):\ N\ (n=2),\ N+2\tbinom N2\ (n=4)\ \text{values},\\
-\big\|\det(x_{ij})\big\|_1\le\textstyle\prod_i\sum_j\|x_{ij}\|_1,\qquad y_0=y^{\mathcal T}:\ |y^i_{0,e}|\le\tfrac12\textstyle\sum_{v\in V}|\lambda^i_v|,\qquad \prod_e(\alpha_e-1)!!\le(n-1)!! .\qedhere
+\big\|\det(x_{ij})\big\|_1\le\textstyle\prod_i\sum_{\substack{j\\\mathrm{columns}}}\|x_{ij}\|_1,\qquad y_0=y^{\mathcal T}:\ |y^i_{0,e}|\le\tfrac12\textstyle\sum_{\substack{v\in V\\\mathrm{vertices}}}|\lambda^i_v|,\\ \prod_e(\alpha_e-1)!!\le(n-1)!! .\qedhere
 \end{gather*}
 \end{proof}
 \origin{check: \Repo{subject/fast/cost_bound.log}, $465/465$ numerator runs, $n\le5$: $\deg\mathfrak p$, $a_e$, $\bar a_{\mathsf c}$, $S$-sums (chain unions), counts within \eqref{eq:nspcost}; determinant operations $379/379$; $\max a_e=b-1$: $465/465$.}
@@ -235,7 +236,7 @@ values\_computed entries with a numerator route, $|m|=0$, measured $k_U$; $(=)$:
 A priori, $k_U=0$, $|m|=0$, against \eqref{eq:reach-cost} and \eqref{eq:spcost}, $q'=H(n+1)+\tfrac T2(n+1)$:
 \begin{equation*}
 \begin{array}{l|rrr|rrr}
-\Gamma^{\rm s},\ (H,T)&|\mathfrak B|&[x^{\mathfrak d}](\cdot)^{|\mathsf{Ch}|}&\binom{q'h_C-1}{|E_C|-1}&\sum_{\mathfrak B}\prod\binom{\cdot}{\cdot}&\binom{\mathfrak d+N-1}{N-1}&\binom{nq'-1}{N-1}\\\hline
+\Gamma^{\rm s},\ (H,T)&|\mathfrak B|&[x^{\mathfrak d}](\cdot)^{|\mathsf{Ch}|}&\binom{q'h_C-1}{|E_C|-1}&\sum_{\substack{\mathfrak B\\\mathrm{powers}}}\prod\binom{\cdot}{\cdot}&\binom{\mathfrak d+N-1}{N-1}&\binom{nq'-1}{N-1}\\\hline
 K_4\ (2,1^5),\ (2,0)&66&90&33649&154&3003&100947\\
 \text{prism},\ (2,0)&12633&27876&6.2\cdot10^7&12633&490314&6.2\cdot10^7\\
 K_{3,3},\ (2,0)&16491&27876&6.2\cdot10^7&16491&490314&6.2\cdot10^7\\
@@ -246,7 +247,7 @@ n=4\ (3^2,1^7),\ (2,1)&13641&30276&4.5\cdot10^8&385383&5.2\cdot10^6&9.2\cdot10^{
 \end{calculation}
 \origin{rows: C0004, C0010, C0011, C0036 ($n=5$), C0264; per class: \Repo{subject/fast/cost_bound.log}; both counts $=$ bound: C0700 (SP, $(6,0)$), C0879 ($K_4$ core, $(6,0)$).}
 
-\begin{theorem}[Four-loop cores; conditional]\label{thm:three}
+\begin{theorem}[Three-point integrals at four to six loops, conditional]\label{thm:three}
 Inputs: Chetyrkin--Tkachov reduction, Baikov--Chetyrkin depths, $\zeta(3)\notin\Q$; $G\in\{\mathrm{prism},K_5-e,K_{3,3},K_5\}$, $q\in\mathbb Z$:
 \begin{equation}\label{eq:three}
 \mathcal P_q(G)\subseteq\Q+\Q\zeta(3)+\Q\zeta(5),\quad\text{equality for }q\ge3,3,4,4;\qquad I_3(K_5;1,1,2^8)=\tfrac53\big(\zeta(3)-\zeta(5)\big).
@@ -279,26 +280,27 @@ c(\Gamma)\in\{B_2,\ K_4,\ W_4,\ \text{prism},\ K_{3,3}\},\\
 \end{proof}
 \origin{check: atlas values $n=4$, $T=0$: $266/266$ (cores $B_2$ $84$, $K_4$ $84$, $W_4$ $48$, prism $36$, $K_{3,3}$ $14$); \Repo{subject/foundations/checks/sp_kernels.py}.}
 
-\begin{calculation}[Value ring $R_{H,T,n}$ of local kernels]\label{calc:ring}
-$R_{H,T,n}$: $\Q$-span of all source coefficients of $\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma$, $\Gamma\in\mathcal G_{H,T}(n)$, every finite current word.
+\begin{calculation}[Coefficient space $R_{H,T,n}$ of local kernels]\label{calc:ring}
+$R_{H,T,n}$: $\Q$-span of all source coefficients of $\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma$, $\Gamma\in\mathcal G_{H,T}(n)$, every finite holomorphic word. Its generated ring is $\Q[R_{H,T,n}]$.
 \begin{equation}\label{eq:ring}
 \begin{array}{lll}
 (H,T,n)&R_{H,T,n}&\text{status}\\\hline
 (\ast,\ge2,\ge1),\ (\ast,1,\text{odd})&0&\text{proved (Cor.~\ref{cor:vanishing})}\\
-(\ge1,1,2)&\pi\,\Q&\text{proved}\\
-(\ast,1,4)&\Q\pi^2+\Q\pi^4&\text{proved, assembled from cores}\\
-(1,0,n)&\Q&\text{proved}\\
-\text{series--parallel},\ T\le1,\ \text{all }n&\Q,\ \Q\pi^{k(\Gamma)}&\text{proved (Cor.~\ref{cor:spkernel})}\\
-(\ast,0,1),\ (\ast,0,2)&\Q&\text{proved}\\
-(2,0,3)&\Q\ \text{bare};\ \Q+\Q\zeta(3)\ \text{with currents}&\text{proved}\\
-(\ge3,0,3)&\Q+\Q\zeta(3)&\text{proved}\\
+(\ge1,1,2)&\pi\,\Q&\text{Theorem~\ref{thm:thetaT1}}\\
+(0,1,2j)&\Q\pi^j&\text{Calculation~\ref{calc:worldline}}\\
+(\ge1,1,4)&\subseteq\Q\pi^2+\Q\pi^4&\text{core bound}\\
+(1,0,n)&\Q&\text{Calculation~\ref{calc:banana}}\\
+\text{series--parallel},\ T\le1,\ \text{all }n&\subseteq\Q,\ \subseteq\Q\pi^{k(\Gamma)}&\text{proved (Cor.~\ref{cor:spkernel})}\\
+(\ast,0,1),\ (\ast,0,2)&\Q&\text{Corollary~\ref{cor:lowloop} and \S\ref{sec:quantization}}\\
+(2,0,3)&\subseteq\Q+\Q\zeta(3)&\text{Corollary~\ref{cor:lowloop}}\\
+(\ge3,0,3)&\subseteq\Q+\Q\zeta(3)&\text{Corollary~\ref{cor:lowloop}}\\
 (\ast,0,4)&\subseteq\Q+\Q\zeta(3)+\Q\zeta(5)&\text{conditional (Thm.~\ref{thm:three})}\\
-(2,0,5)&\langle1,\zeta(3),\zeta(5),\zeta(7),\zeta(3)^2\rangle&\text{checked, 70 graphs}\\
-(\ge2,0,\ge5),\ (\ge2,1,\ge6)&\text{finite per graph}&\text{open}
+(2,0,5)&\text{sample in }\langle1,\zeta(3),\zeta(5),\zeta(7),\zeta(3)^2\rangle_\Q&\text{checked, 70 graphs}\\
+(\ast,\ast,n)&\text{finite rational }G\text{-values}&\text{Theorem~\ref{thm:allorders}}
 \end{array}
 \end{equation}
 \end{calculation}
-\origin{record and replays: \Repo{subject/foundations/extract_structure.md} (P1--P8).}
+\origin{Record and replays in \Repo{subject/foundations/extract_structure.md} (P1--P8).}
 \begin{axiom}[Hyperlogarithmic integration; imported \cite{Brown2009}]\label{ax:linred}
 $S\subset\Q[z_1,\dots,z_N]$ finite, $f=g_fz_r+h_f$, $\{\cdot\}^{\rm irr}$: irreducible factors over $\Q$, constants and monomials removed:
 \begin{equation}\label{eq:linred-sets}
@@ -309,7 +311,7 @@ S_{(r)}=\big\{g_f,\ h_f,\ h_fg_{f'}-g_fh_{f'}\big\}^{\rm irr}_{f,f'\in S},\qquad
 \deg_{z_{k+1}}f\le1,\qquad \lim_{z_N\to0}\cdots\lim_{z_{k+2}\to0}\Big(-\frac ba\Big)\in\{0,-1,\infty\}.
 \end{equation}
 \begin{gather*}
-R_k=\Q\big[z_k,\dots,z_N,\ z_j^{-1},\ g^{-1}:\ g\in S_{[1\dots j-1]},\ j\ge k\big],\\ \mathcal Z_{\le w}=\operatorname{span}_\Q\big\{\zeta(n_1,\dots,n_r):\ n_r\ge2,\ \textstyle\sum_in_i\le w\big\}
+R_k=\Q\big[z_k,\dots,z_N,\ z_j^{-1},\ g^{-1}:\ g\in S_{[1\dots j-1]},\ j\ge k\big],\\ \mathcal Z_{\le w}=\Q+\operatorname{span}_\Q\big\{\zeta(n_1,\dots,n_r):\ n_r\ge2,\ \textstyle\sum_{\substack{i\\\mathrm{zeta\ entries}}}n_i\le w\big\}
 \end{gather*}
 (eq.~(37)); $L(R_k)$: Def.~28; weight of $\mathcal Z_{\le a}\otimes L(R_k)_{\le b}$: $a+b$ (Def.~29); with \eqref{eq:linred-hyp}:
 \begin{equation}\label{eq:linred}
@@ -323,7 +325,7 @@ f_{k+1}=\operatorname{RReg}_{z_k=\infty}F_k\ \text{of weight}\le w+1,\qquad \int
 \end{equation}
 \end{axiom}
 \origin{\cite{Brown2009}: Defs.~13, 16, 28, 29, eq.~(37), Thms.~30, 31 (any Fubini reducible $S$, §5.2); §5.5 (algorithm, unnumbered): ``the weight of the integrand increases by at most one at each integration''.}
-\origin{not imported: Thms.~18, 19 of \cite{Brown2009} (graph integrals $I(G)$ only), compatibility-graph sets \cite{Brown2010,Panzer2015,MooreYeats2017}, letters at roots of unity; scope: \Repo{subject/foundations/periods/RING.md} §1.}
+\origin{not imported: Thms.~18, 19 of \cite{Brown2009} (restricted to graph integrals $I(G)$), compatibility-graph sets \cite{Brown2010,Panzer2015,MooreYeats2017}, letters at roots of unity; scope: \Repo{subject/foundations/periods/RING.md} §1.}
 
 \begin{lemma}[Window supersets]\label{lem:ring-window}
 $w\ge1$, $A_{()}=S$, $s=(s_1,\dots,s_k)$, $J(s)$: positions $i>k-w$ with $A_{s\setminus s_i}$ defined and linear in $z_{s_i}$; $A_s$ defined iff $J(s)\ne\varnothing$:
@@ -355,24 +357,24 @@ $S$ with \eqref{eq:linred-hyp}, $f_2\in R_2$, $\int_{(0,\infty)^{N-1}}|f_2|<\inf
 \begin{lemma}[Convergent monomials]\label{lem:ring-monomial}
 $T=0$, $\Gamma\in\mathcal G_{H,0}(n)$, $m$ finite, $q'=H(n+1)+|m|$, $h(S)$: cycle rank of $S\subseteq I$; every monomial $t^{\alpha-\mathbf 1}$ of $Q$:
 \begin{equation}\label{eq:ring-monomial}
-\Omega_\Gamma\prod_{(e,i)\in m}y^i_e=Q(t,\lambda)\,U^{-q'}\,\iota_E\textstyle\bigwedge_edt_e,\qquad \displaystyle\sum_{e\in S}\alpha_e\ge q'h(S)+|S|-Hh(S)\ge q'h(S)+1\quad(\varnothing\ne S\subsetneq I).
+\Omega_\Gamma\prod_{(e,i)\in m}y^i_e=Q(t,\lambda)\,U^{-q'}\,\iota_E\textstyle\bigwedge_edt_e,\qquad \displaystyle\sum_{\substack{e\in S\\\mathrm{edges}}}\alpha_e\ge q'h(S)+|S|-Hh(S)\ge q'h(S)+1\quad(\varnothing\ne S\subsetneq I).
 \end{equation}
 \end{lemma}
 \begin{proof}
 \step{1}{Trees} Kirchhoff (Proposition~\ref{prop:nspcost}, Step 3), $B^{\mathsf T}y^{\mathcal T,i}=\lambda^i$ on the tree $\mathcal T$; $|\mathcal T\cap S|\le|V(S)|-c(S)$:
 \begin{equation*}
-U\,y^i_e=\sum_{\mathcal T}\prod_{f\notin\mathcal T}t_f\;y^{\mathcal T,i}_e,\qquad \deg_S\prod_{f\notin\mathcal T}t_f=|S\setminus\mathcal T|\ge h(S).
+U\,y^i_e=\sum_{\substack{\mathcal T\\\mathrm{trees}}}\prod_{f\notin\mathcal T}t_f\;y^{\mathcal T,i}_e,\qquad \deg_S\prod_{f\notin\mathcal T}t_f=|S\setminus\mathcal T|\ge h(S).
 \end{equation*}
-\step{2}{Degree} \eqref{eq:Omega}: $U^{q'}\Omega_\Gamma\prod y=\prod_{i,r}\sum_eC_{re}\,Uy^i_e\,dt_e\prod Uy$, $Hn+|m|$ factors $Uy$; Proposition~\ref{prop:spcost}, Step 2: $Q=\pm f_k/t_k$, $k\notin S$:
+\step{2}{Degree} \eqref{eq:Omega}: $U^{q'}\Omega_\Gamma\prod y=\prod_{i,r}\sum_{\substack{e\\\mathrm{edges}}}C_{re}\,Uy^i_e\,dt_e\prod Uy$, $Hn+|m|$ factors $Uy$; Proposition~\ref{prop:spcost}, Step 2: $Q=\pm f_k/t_k$, $k\notin S$:
 \begin{equation*}
 \deg_S\big(t^{\alpha-\mathbf 1}\big)\ge(Hn+|m|)\,h(S).
 \end{equation*}
 \step{3}{Count} \eqref{eq:local}, $D=H$: $|S|\ge Hh(S)+c(S)$; $q'=Hn+|m|+H$:
 \begin{equation*}
-\sum_{e\in S}\alpha_e=\deg_S\big(t^{\alpha-\mathbf 1}\big)+|S|\ge(Hn+|m|)h(S)+Hh(S)+1=q'h(S)+1.\qedhere
+\sum_{\substack{e\in S\\\mathrm{edges}}}\alpha_e=\deg_S\big(t^{\alpha-\mathbf 1}\big)+|S|\ge(Hn+|m|)h(S)+Hh(S)+1=q'h(S)+1.\qedhere
 \end{equation*}
 \end{proof}
-\origin{check: $Uy=\sum_{\mathcal T}$, $Q=\pm f_0/t_0=\pm f_1/t_1$, all monomials convergent: $9/9$ cases ($H=2,3$, $n\le4$, words $|m|\le3$, $\le621{,}363$ monomials): \Repo{subject/foundations/periods/check_monomials.log}.}
+\origin{check: $Uy=\sum_{\substack{\mathcal T\\\mathrm{trees}}}$, $Q=\pm f_0/t_0=\pm f_1/t_1$, all monomials convergent: $9/9$ cases ($H=2,3$, $n\le4$, words $|m|\le3$, $\le621{,}363$ monomials): \Repo{subject/foundations/periods/check_monomials.log}.}
 
 \begin{theorem}[Periods of $T=0$ kernels through five loops]\label{thm:ring}
 $C$ simple, $\delta(C)\ge3$, $N_C=|E_C|$; $\mathsf C_{\rm F}$: cores with $h_C\le5$ marked in \eqref{eq:ring-cores}; $\mathsf U=\{C:h_C\le5\}\setminus\mathsf C_{\rm F}=\{K_{3,3},\ K_{3,3}+e,\ C_{5,8},\ C_{5,9},\ C_{5,10},\ C_{5,11},\ Q_3,\ V_8\}$:
@@ -406,7 +408,7 @@ C=C'+\text{ear between two points of }C',\qquad h_{C'}=h_C-1,\qquad \delta(C')\g
 \end{equation*}
 \step{6}{Ring} $\mathcal Z_{\le a}\,\mathcal Z_{\le b}\subseteq\mathcal Z_{\le a+b}$ (stuffle). \qedhere
 \end{proof}
-\origin{$\mathsf U$: $K_{3,3}$ conditional in Theorem~\ref{thm:three}; compatibility-graph certificates in \eqref{eq:ring-cores} outside Axiom~\ref{ax:linred}. $T=1$: $q'\in\tfrac12+\mathbb Z$, $U^{-q'}\notin R_1$; known: Theorems~\ref{thm:half}, \ref{thm:sp}; $(\ast,1,\ge6)$ open.}
+\origin{$\mathsf U$: $K_{3,3}$ conditional in Theorem~\ref{thm:three}; compatibility-graph certificates in \eqref{eq:ring-cores} outside Axiom~\ref{ax:linred}. $T=1$: $q'\in\tfrac12+\mathbb Z$, $U^{-q'}\notin R_1$; known: Theorems~\ref{thm:half}, \ref{thm:sp}; general filtration in Theorem~\ref{thm:allorders}.}
 
 \begin{calculation}[Certificates of the cores with $h\le5$]\label{calc:ring-cores}
 $\mathrm F$: Fubini, $\mathrm C$: compatibility graphs, ${}^{(3)}$: \eqref{eq:ring-window}, $w=3$; final letters $\{0,-1,\infty\}$ ($p=1$), $\{0,\pm1,\infty\}$ ($p=2$); Thm: $\mathsf C_{\rm F}$; A4 \cite{PaperI}:

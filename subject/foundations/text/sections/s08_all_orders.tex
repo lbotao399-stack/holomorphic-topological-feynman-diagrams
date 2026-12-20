@@ -1,0 +1,302 @@
+\subsection{A finite set of values at every loop order}\label{sec:allorders}
+
+\begin{lemma}[Pole of a bulk word]\label{lem:wordpole}
+Take $\Gamma\in\mathcal G_{H,T}(n)$, $n>0$, $|m|$ the word length. For $T=0$, or $T=1$ and $n$ even, each coefficient is a rational combination of convergent $I_q(\Gamma;\alpha)$ with integer $\alpha_e>0$ and
+\begin{equation}\label{eq:wordpole}
+\rbox{q=H+n+|m|-T/2,\qquad H=0,\ T=1:\quad q=(n+1)/2\ \text{also suffices}.}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{A simple pole of the inverse} The cotree polynomial $U$ is multiaffine and squarefree. At the generic point of each component of $U=0$, $dU\ne0$ forces corank one.
+
+The symmetric rank-one adjugate has a nonzero diagonal entry there. After permuting the basis, take the corresponding invertible minor $B_0$ and write
+\begin{gather*}
+M=\begin{pmatrix}d_0&r^{\mathsf T}\\r&B_0\end{pmatrix},\quad
+z=d_0-r^{\mathsf T}B_0^{-1}r=U/\det B_0,\quad
+v=\binom{1}{-B_0^{-1}r},\\
+R=\operatorname{diag}(0,B_0^{-1}),\quad M^{-1}=R+vv^{\mathsf T}/z .
+\end{gather*}
+For a particular flow $y_0^i$ put $\alpha=dM\,v$. Then
+\begin{align*}
+y^i&=y_0^i-C^{\mathsf T}M^{-1}Ct\,y_0^i,\\
+\psi^i&=C\,dt\,(y_0^i-C^{\mathsf T}RCt\,y_0^i)-\alpha(v^{\mathsf T}Ct\,y_0^i)/z,\\
+A&=A_0-\alpha\wedge\alpha^{\mathsf T}/(2z),\qquad A_0=-\tfrac12dM\,R\wedge dM .
+\end{align*}
+\step{2}{The extra cancellation} Taking $j$ singular holomorphic rows and $l$ singular Pfaffian entries wedges $j+2l$ members of an $n$-dimensional span.
+\begin{gather*}
+j+2l\le n,\qquad l>0\ \Longrightarrow\ j+l\le n-1,\qquad
+v^{\mathsf T}A_0=-\tfrac12\alpha^{\mathsf T}R\wedge dM .
+\end{gather*}
+Modulo the ideal of entries of $\alpha$, congruence with columns $v,e_2,\dots,e_n$ kills the first row of $A_0$. Hence $\Pf(A_0)$ belongs to that ideal.
+\begin{equation*}
+T=1,\ j=n,\ l=0:\quad \alpha_1\wedge\cdots\wedge\alpha_n\wedge\Pf(A_0)=0 .
+\end{equation*}
+Adding the outside pole $H+T/2$ and at most $|m|$ simple poles proves the bound. For $H=0$ the Pfaffian has $n/2$ entries.
+
+\step{3}{Individual convergence} Clearing those poles gives a polynomial form. Horizontality makes all signed maximal components divided by $t_e$ equal. Coprimality makes the common quotient polynomial.
+\begin{equation*}
+\frac{\prod_e t_e^{\alpha_e}}{U^q}\prod_{e\ne e_*}\frac{dt_e}{t_e}
+\quad(t_{e_*}=1),\qquad
+\alpha_e\ge1,\qquad \sum_{\substack{e\in I\\\mathrm{edges}}}\alpha_e=nq .
+\end{equation*}
+Collect equal monomials. Scale any proper nonempty $S\subset I$ by $u$, fixing a time outside $S$ and using ratios inside $S$. The leading numerator is nonzero on some open set of ratios.
+
+The integral of its absolute value bounds a positive multiple of
+\begin{equation*}
+\int_0^1 u^{\min_\alpha\sum_{\substack{e\in S\\\mathrm{edges}}}\alpha_e-q\ell(S)}\,\frac{du}{u}.
+\end{equation*}
+Indeed $U$ has minimal $S$-degree $\ell(S)$ by extending a maximal forest in $S$. Absolute convergence from Theorem~\ref{thm:uv} forces every exponent in the minimum to be positive.
+
+Conversely, ordering times gives exactly these powers on successive prefixes, with a bounded residual factor. Thus each monomial converges.\qedhere
+\end{proof}
+\origin{The singular part of the cycle covariance $A$ and that of the currents $\psi^i$ share the same $n$ one-forms.}
+
+\begin{lemma}[Finite orthant reduction]\label{lem:orthant}
+Take distinct integral support vectors $v$ in $l$ variables, columns $u_v=(1,v)$, positive coefficients $c_v$, and write $x=(q,a)$ with $q>0$.
+\begin{equation*}
+F=\sum_{\substack{v\\\mathrm{support}}}c_v t^v,\quad
+I(x)=\int_{(0,\infty)^l}t^a F^{-q}\prod_{i=1}^l\frac{dt_i}{t_i},\qquad
+P=\operatorname{conv}\{v\},\qquad C=\operatorname{cone}\{u_v\}.
+\end{equation*}
+Fix the support and one rational residue $x\bmod\mathbb Z^{l+1}$. With fixed rational $c_v$ the convergent integrals have a computable finite spanning list.
+
+For the order bound take one family of positive rational functions $c_v(z)$ on a common interval. A lower-dimensional $P$ gives no convergent integrals.
+\begin{equation}\label{eq:orthant}
+\rbox{I(x)<\infty\iff x\in\operatorname{int}C,\qquad
+\operatorname{ord}_z\ \text{for a finite rational combination}\ \le l!\operatorname{vol}P .}
+\end{equation}
+Here $\operatorname{ord}_z$ is the least order of an annihilating linear differential operator over $\Q(z)$ on an interval of fixed support. Volumes use the coordinate lattice.
+\end{lemma}
+\begin{proof}
+\step{1}{Convergence} Set $t_i=e^{r_i}$. Bound the largest monomial from below and the sum by a multiple of it from above.
+\begin{equation*}
+\left(\sum_{\substack{v\\\mathrm{support}}}c_v\right)^{-q}
+e^{a\cdot r-q\max_v v\cdot r}
+\le t^a F^{-q}\le
+(\min_v c_v)^{-q}e^{a\cdot r-q\max_v v\cdot r}.
+\end{equation*}
+Interiority gives strict exponential decay by compactness of the sphere. Otherwise a separating ray has nonnegative exponent. Its fixed-width tube diverges by the Lipschitz bound.
+
+\step{2}{Lowering equations} Give each support point an integer height $w_v>0$ avoiding a fixed nonzero dependence of the heights for every dependent column set.
+
+Powers of a sufficiently large integer work by the polynomial root bound. Replace $c_v$ by $c_v y^{w_v}$ and denote the integral by $I_y$. For $x'=(p,b)$ interior and $L$ linear,
+\begin{equation}\label{eq:lowering}
+\sum_{\substack{v\\\mathrm{support}}}
+L(u_v)c_v y^{w_v} I_y(x'+u_v)=L(x'/p)I_y(x') .
+\end{equation}
+The first coordinate follows by multiplying by the deformed polynomial. Each remaining one follows by integrating its logarithmic derivative, with boundary terms zero by Step 1.
+
+\step{3}{Half-open boxes} Minimize height over all representations with nonnegative coefficients.
+\begin{equation*}
+H(x)=\min_{\substack{d_v\ge0\\\sum_{\substack{v\\\mathrm{support}}} d_v u_v=x}}
+\sum_{\substack{v\\\mathrm{support}}}d_v w_v .
+\end{equation*}
+The slice is compact since the coefficients sum to $q$. A dependence on a minimizing support allows two-sided variation decreasing the height. Thus the support is independent.
+
+Let $M$ be a full minimizing basis and $L_M$ its linear interpolant of the heights. Inserting a small amount of any unused column gives $w_v>L_M(u_v)$ by minimality and genericity.
+\begin{equation*}
+H=\max_M L_M,\qquad H(x)=L_M(x)\iff M^{-1}x\ge0 .
+\end{equation*}
+Indeed lower-dimensional supports lie in finitely many proper subspaces, so the closed full cones cover $C$. Choose rational $\delta\in-\operatorname{int}C$ outside all facet spans.
+
+Assign $x$ by the open cone containing $x+\epsilon\delta$ for small $\epsilon>0$. This picks the largest $L_M(\delta)$ among the active forms. For $\lambda=M^{-1}x$, $\eta=M^{-1}\delta$, retain
+\begin{equation*}
+0<\lambda_i\le1\ \ (\eta_i<0),\qquad
+0\le\lambda_i<1\ \ (\eta_i>0),\qquad
+\#\text{retained}=\sum_{\substack{M\\\mathrm{lower\ cones}}}|\det M|=l!\operatorname{vol}P .
+\end{equation*}
+The first equality counts cosets modulo $M\mathbb Z^{l+1}$ in the given translate. The second slices the cones at height coordinate $q=1$. Retained levels satisfy $q\le l+1$.
+
+\step{4}{Triangular system} At a fixed level each point $x$ outside the boxes has a violating coordinate $i$. Subtract $u_i$ in its basis, leaving $x'=x-u_i$ assigned to $M$.
+
+In the lowering equation take $L$ dual to $u_i$ in $M$. Keep non-box columns $x''$, multiplying rows by $y^{H(x')}$ and columns by $y^{-H(x'')}$.
+\begin{equation*}
+x''=x'+u_v:\quad H(x')+w_v-H(x'')\ge0,\qquad
+x''=x:\quad\text{scaled diagonal}=c_i .
+\end{equation*}
+At equality off the diagonal the assigned form at $x''$ is active at $x'$ and interpolates $w_v$. It differs from $L_M$ since $u_v$ is outside $M$.
+
+Its slope along $\delta$ is strictly smaller. Ordering by decreasing slope gives a triangular limit at $y=0$ with nonzero diagonal. Thus inversion over the rational function field lowers the level.
+
+\step{5}{Parameter equation} Derivatives add support columns, preserving interiority. On compact parameter subintervals the relative variations of $F$ are bounded, justifying differentiation.
+\begin{equation*}
+\partial_z I_y(x)=-q
+\sum_{\substack{v\\\mathrm{support}}}c'_v(z)y^{w_v}I_y(x+u_v),\qquad
+R=l!\operatorname{vol}P .
+\end{equation*}
+The first $R+1$ derivatives, counting order zero, reduce to $R$ rows of data. Clear denominators in a dependence, divide out all common powers of $y-1$ and specialize.
+
+Analyticity at $y=1$ follows from the same relative bound. At least one polynomial coefficient survives, even if a lowering matrix at $y=1$ is singular.
+
+\step{6}{Fixed coefficients} With rational $c_v$, differentiation in $y$ gives a rational system on the box integrals. For a component $f$ eliminate the other entries as in Step 5, now in $w=y-1$.
+\begin{gather*}
+\sum_{\substack{i,j\\\mathrm{operator\ terms}}}d_{ij}w^j f^{(i)}=0,\qquad
+h=\max_{d_{ij}\ne0}(i-j),\\
+[w^{k-h}]:\quad
+\left(\sum_{\substack{i-j=h\\\mathrm{operator\ terms}}}d_{ij}\prod_{s=0}^{i-1}(k-s)\right)[w^k]f
+=\text{rational combination of earlier coefficients}.
+\end{gather*}
+The polynomial is nonzero by distinct falling factorial degrees. Its nonnegative integer roots are computable. At each such $k$ binomial expansion supplies periods at levels $q$ through $q+k$.
+
+All shifts are sums of support columns. For any target use the constant term of its rational reduction times the box vector, expanding through the pole order. This proves finiteness.\qedhere
+\end{proof}
+\origin{Height deformation of the cotree integral $I_q$ in \cite{PaperI}. The same argument includes support points in the interior of $P$.}
+
+\begin{definition}[Denominator filtration of \cite{FR}]\label{def:gseries}
+Write $D_j=\operatorname{lcm}(1,\ldots,j)$, $D_0=1$. A rational series $g$ of positive radius belongs to $\mathcal G_d$ if it solves a nonzero linear differential equation over $\Q(z)$ and
+\begin{equation}\label{eq:gfilter}
+C^{j+1}D_{bj}^{\,d}[z^j]g\in\mathbb Z\qquad(j\ge0)
+\quad\text{for some integers }C,b>0.
+\end{equation}
+This gives a $G$-function. Indeed $D_{2k}\mid D_k\binom{2k}{k}$ by prime powers in $(k,2k]$, so iteration to a power of two bounds $D_j$ by $16^j$.
+\end{definition}
+
+\begin{axiom}[Geometric weight, imported \cite{Deligne,BrownWeight}]\label{ax:deligne}
+Relative cohomology and the alternating resolution of a union of faces carry mixed Hodge structures. For smooth algebraic $X$,
+\begin{equation*}
+\operatorname{wt}\Q(-1)=2,\qquad \operatorname{wt}H^j(X)\le2j .
+\end{equation*}
+\end{axiom}
+
+\begin{theorem}[All local bulk words]\label{thm:allorders}
+For $n=0,1$ put $d=0$, and otherwise $d=\min(Dn-1,3n-5)$. For each $(H,T,n)$ one can construct finitely many $g_i\in\mathcal G_d$ of radius greater than one such that
+\begin{equation}\label{eq:allorders}
+\rbox{\begin{gathered}
+R_{H,T,n}=\operatorname{span}_{\Q}\{g_1(1),\ldots,g_r(1)\},\qquad
+\Q[R_{H,T,n}]=\Q[g_1(1),\ldots,g_r(1)],\\
+b=2n+1,\qquad\text{geometric weight of a realization of }g_i(1)\le 2d .
+\end{gathered}}
+\end{equation}
+At fixed $n$ one finite ambient space works in all dimensions. For products the bounds on filtration level and weight add.
+\end{theorem}
+\begin{proof}
+\step{1}{Reduce to a cube} Trees are rational. The selection theorem handles $T\ge2$ and odd $n$ at $T=1$. Polygons reduce by a Dirichlet integral since $U$ is the sum of all times.
+
+For $n\ge2$ use Lemma~\ref{lem:wordpole}. Suppress every series path by adding its times and powers. If the path has total power $\alpha_{\rm path}$ its factor is
+\begin{equation*}
+\frac{\prod_{e\in\mathrm{path}}(\alpha_e-1)!}{(\alpha_{\rm path}-1)!}\in\Q .
+\end{equation*}
+A cut vertex or bridge would split $Dn+1$ edges into proper nonempty parts of additive loop ranks, requiring at least $Dn+2$ edges. The core therefore has minimum degree three.
+\begin{equation*}
+N_C=\#\text{core edges},\qquad 2N_C\ge3(N_C-n+1),\qquad N_C\le\min(Dn+1,3n-3).
+\end{equation*}
+Fix a time at one. At a different edge $e$, $U=t_eA+B$ has both terms nonzero. Put $a=\alpha_e$, $b'=q-a$. Convergence at zero and infinity gives $a,b'>0$.
+\begin{equation*}
+\int_0^\infty t_e^{a-1}(t_eA+B)^{-q}dt_e
+=\frac{(a-1)!}{(b')_a}A^{-a}B^{-b'},\qquad
+(b')_a=\prod_{j=0}^{a-1}(b'+j).
+\end{equation*}
+The coefficient is rational because $a$ is an integer. In each ordering of the remaining times set the largest to one. This change of logarithmic differences has determinant of absolute value one.
+
+Use successive ratios $x_j$ of earlier to later times. Among cotrees containing or avoiding $e$, let $u_j,v_j$ be the respective minimum counts in the first $j$ edges after omitting $e$.
+
+These minima occur simultaneously in each family. Greedy selection from the largest time down gives a maximal independent subset in each suffix of the contracted or deleted cographic matroid.
+\begin{gather*}
+A=x^uP,\quad B=x^v Q,\quad P(0)=Q(0)=1,\qquad
+P,Q\in\mathbb Z_{\ge0}[x],\quad \deg_{x_i}P,\deg_{x_i}Q\le n,\\
+l=N_C-2\le d,\qquad
+s_j=\sum_{\substack{f\ \mathrm{in\ first}\ j\\\mathrm{ordered\ edges}}}\alpha_f-au_j-b'v_j,\qquad
+\int_{[0,1]^l}\prod_{i=1}^l x_i^{s_i-1}P^{-a}Q^{-b'}\,d^l x .
+\end{gather*}
+Since the two polynomials are bounded above and below by positive constants, $s_i>0$ and $2s_i\in\mathbb Z$.
+
+\step{2}{Rational coefficients} Choose $L=P(\mathbf1)$ and an integer square $M\ge Q(\mathbf1)$. Factor out $L^{-a}M^{-b'}$ and put
+\begin{gather*}
+V=1-P/L,\quad W=1-Q/M,\quad 0\le V,W\le\rho=1-1/\max(L,M)<1,\\
+g(z)=\int_{[0,1]^l}\prod_{i=1}^l x_i^{s_i-1}(1-zV)^{-a}(1-zW)^{-b'}\,d^lx\qquad(|z|\rho<1).
+\end{gather*}
+Let $H_j$ be the degree-$j$ Taylor coefficient of the last two factors. Logarithmic differentiation and monomial integration give
+\begin{gather*}
+H_{-1}=0,\quad H_0=1,\qquad
+(j+1)H_{j+1}=((j+a)V+(j+b')W)H_j-(j+q-1)VW H_{j-1},\\
+c_j=[z^j]g=\sum_{\substack{\nu\\\mathrm{monomials\ of}\ H_j}}[x^\nu]H_j
+\prod_{i=1}^l\frac{2}{2s_i+2\nu_i}.
+\end{gather*}
+The half-power coefficients $4^{-j}\binom{2j}{j}$ and the integer binomial expansion imply $(4LM)^jH_j\in\mathbb Z[x]$. Thus for $l>0$,
+\begin{equation*}
+\nu_i\le nj,\qquad
+(4LM)^jD_{2nj+\max_i 2s_i}^{\,l}c_j\in\mathbb Z,\qquad
+j\ge\max_i 2s_i\ \Longrightarrow\ 2nj+\max_i2s_i\le(2n+1)j .
+\end{equation*}
+Absorb earlier denominators and rational factors in $C$. For $l=0$ there are no integration denominators. Distinguishing one inserted factor in the binomial expansion gives
+\begin{gather*}
+0\le(j+1)c_{j+1}\le \rho(j+q)c_j,\qquad
+\theta_k=\rho\frac{k+q}{k+1}<1\ \Longrightarrow\
+0\le g(1)-\sum_{\substack{0\le j\le k\\\mathrm{Taylor\ orders}}}c_j
+\le\frac{\theta_k c_k}{1-\theta_k}.
+\end{gather*}
+Indeed the two choices at bidegree $(i,j-i)$ give $a+i$ and $b'+j-i$, and $q>1$ makes the ratio bound decreasing.
+
+\step{3}{An equation over $\Q(z)$} For $0<z<1$ set $x_i=t_i/(1+t_i)$. Let $r_i,r'_i$ be the degrees of $P,Q$ in $x_i$ and set
+\begin{gather*}
+A_z=(1-z+zP/L)\prod_i(1+t_i)^{r_i},\qquad
+B_z=(1-z+zQ/M)\prod_i(1+t_i)^{r'_i},\\
+h_i=2(s_i+1-ar_i-b'r'_i+k_i)\ge0\quad(k_i\in\mathbb Z_{\ge0}\ \text{sufficiently large}),\\
+g(z)=\int_{(0,\infty)^l}t^s\prod_i(1+t_i)^{k_i}
+\left(A_z^{2a}B_z^{2b'}\prod_i(1+t_i)^{h_i}\right)^{-1/2}\prod_i\frac{dt_i}{t_i}.
+\end{gather*}
+Expand the numerator. Positivity gives convergence for each term. The polynomial in parentheses has fixed support with positive coefficients. Lemma~\ref{lem:orthant} gives the equation.
+
+Analyticity at zero continues it to the Taylor series after denominators are cleared. Thus $g\in\mathcal G_l$.
+
+\step{4}{Geometric weight} In the original cube set $x_i=w_i^2$. Over $P(w^2)Q(w^2)\ne0$ in affine $l$-space take the cover $y^2=Q(w^2)$ for nonintegral $b'$, and the base itself otherwise.
+\begin{equation*}
+\omega=2^l\prod_i w_i^{2s_i-1}P(w^2)^{-a}Q(w^2)^{-b'}\,d^lw,\qquad
+Q(w^2)^{-b'}=y^{-2b'}\quad\text{on the cover}.
+\end{equation*}
+The cover is étale. On the resulting smooth $X$, $\omega$ is regular, the positive cube lifts with $y>0$, and $\omega$ restricts to zero on each face of the inverse image $D_{\rm face}$ of $w_i=0,1$.
+\begin{equation*}
+H^{l-1}(D_{\rm face})\longrightarrow H^l(X,D_{\rm face})\longrightarrow H^l(X).
+\end{equation*}
+All face intersections are smooth. In the alternating resolution the contributing cohomology degrees are at most $l-1$. The outer weights are at most $2l-2$ and $2l$ by Axiom~\ref{ax:deligne}.
+
+Thus the relative period has weight at most $2l$. At $l=0$ use weight zero.
+
+\step{5}{Recover the exact span} Return to the original graph. Take $P$ now to be the displacement numerator for formal balanced sources and direction $Z$. For a spanning tree $\mathcal T$ denote its flow by $y^{\mathcal T}$.
+\begin{gather*}
+P=-\sum_{\substack{\mathcal T\\\mathrm{spanning\ trees}}}t^{I\setminus\mathcal T}
+\sum_{\substack{e\in I\\\mathrm{edges}}}y_e^{\mathcal T}\cdot Z_e,\qquad
+-\sum_{\substack{e\in I\\\mathrm{edges}}}y_e\cdot Z_e=P/U .
+\end{gather*}
+Take the bare pole $q_0$ of Lemma~\ref{lem:wordpole}, and write its numerator as $A(t)$ in logarithmic measure. The tree average bounds $|P/U|$ on the integration chain.
+\begin{equation*}
+J(s)=\sum_{\substack{k\ge0\\\mathrm{Taylor\ orders}}}
+(q_0)_k[s^k]\mathcal K_\Gamma(\lambda;sZ)\,s^k
+=\int_{t_{e_*}=1} A(t)(U-sP)^{-q_0}
+\prod_{e\ne e_*}\frac{dt_e}{t_e}.
+\end{equation*}
+For small real $s$ the coefficients of $U-sP$ are positive at real specializations. All lowering operations are rational in the formal sources. Apply Lemma~\ref{lem:orthant} with parameter $s$.
+\begin{equation*}
+\sum_{\substack{0\le j\le B\\\mathrm{operator\ terms}}}
+s^jQ_j(s\partial_s)J(s)=0,\qquad Q_0\ne0,\qquad Q_j\in\Q[\lambda,Z][X].
+\end{equation*}
+Indeed $s^i\partial_s^i=\prod_{h=0}^{i-1}(s\partial_s-h)$, so clearing negative powers and removing the lowest power gives this form. Nonnegative integer roots of $Q_0(k)$ in the formal ring are finite.
+
+At exceptional orders retain every source and direction coefficient of $[s^k]J$. Each is a rational multiple of a word coefficient, represented by one series by Steps 1--4.
+
+At every other order, multiplication by $Q_0(k)$ is an injective rational matrix on the finite monomial space. A rational left inverse recovers all coefficients from earlier orders.
+\begin{equation*}
+Q_0(k)[s^k]J=-\sum_{\substack{1\le j\le\min(B,k)\\\mathrm{operator\ terms}}}Q_j(k-j)[s^{k-j}]J .
+\end{equation*}
+Induction gives equality of spans. The number of graphs at fixed $D,n$ is finite. Taking products gives equality of rings, with additive bounds by convolution and tensor products.
+
+\step{6}{Uniformity in dimension} Enumerate all cores with at most $3n-3$ edges. Use Lemma~\ref{lem:orthant} on each with integral powers and pole residues $0,1/2$ compatible with $nq\in\mathbb Z$.
+
+Apply Steps 1--4 to its finite list, giving level at most $3n-5$ and weight at most $6n-10$ for $n\ge2$.\qedhere
+\end{proof}
+\origin{Bulk kernel $\mathcal K_\Gamma$ with any finite holomorphic word. The construction uses the local limit at fixed Fourier momentum.}
+
+\begin{calculation}[An integral with half-integral pole]\label{calc:gbanana}
+On $B_3$ set $t_3=1$. The $t_1$ pivot gives $A=1+t_2$, $B=t_2$ and beta factor $2$. Inversion interchanges the two sectors.
+\begin{equation}\label{eq:gbanana}
+\rbox{I_{3/2}(B_3;\mathbf1)
+=4\int_0^1\frac{x^{-1/2}}{1+x}\,dx
+=8\int_0^1\frac{du}{1+u^2}=2\pi .}
+\end{equation}
+With $L=2$ and $V=(1-x)/2$ the integrated coefficients are
+\begin{equation*}
+2^{1-j}\int_0^1 x^{-1/2}(1-x)^j\,dx
+=\frac{4\cdot2^j}{(2j+1)\binom{2j}{j}} .
+\end{equation*}
+\end{calculation}
+\origin{The pivot in $I_q$ removes one integration. Checks through $j=120$ in \Repo{subject/foundations/periods/check_g.log}.}

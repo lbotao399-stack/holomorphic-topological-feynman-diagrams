@@ -7,13 +7,13 @@ $(H,T)=(H,0)$, $\Gamma=C_{H+1}$, $e_k=(k,k+1)$ $(0\le k<H)$, $e_H=(H,0)$, $v_*=H
 \end{equation}
 \end{calculation}
 \begin{proof}[Solution]
-\eqref{eq:network}: $y_{e_k}-y_{e_{k-1}}=\lambda_k$; $C=(1,\dots,1)$, $\det\binom{B^{\mathsf T}}{C}=H+1>0$; chart $\sum_et_e=1$, $U=1$, $\sum_kdt_k=0$:
+\eqref{eq:network}: $y_{e_k}-y_{e_{k-1}}=\lambda_k$; $C=(1,\dots,1)$, $\det\binom{B^{\mathsf T}}{C}=H+1>0$; chart $\sum_{\substack{e\\\mathrm{edges}}}t_e=1$, $U=1$, $\sum_{\substack{k\\\mathrm{edges}}}dt_k=0$:
 \begin{align*}
-&y_{e_k}=\ell+Q_k,\quad Q_k=\sum_{j\le k}\lambda_j\ (k<H),\quad Q_H=0;\qquad
-\psi^i=\sum_k(\ell^i+Q^i_k)\,dt_k=\sum_{k<H}Q^i_k\,dt_k,\\
+&y_{e_k}=\ell+Q_k,\quad Q_k=\sum_{\substack{j\le k\\\mathrm{vertices}}}\lambda_j\ (k<H),\quad Q_H=0;\qquad
+\psi^i=\sum_{\substack{k\\\mathrm{edges}}}(\ell^i+Q^i_k)\,dt_k=\sum_{\substack{k<H\\\mathrm{edges}}}Q^i_k\,dt_k,\\
 &\prod_{i=1}^H\psi^i=\det[Q^i_k]\,dt_0\wedge\dots\wedge dt_{H-1}=\det(\lambda_0,\dots,\lambda_{H-1})\,dt_0\wedge\dots\wedge dt_{H-1},\\
-&\iota_E\textstyle\bigwedge_{k=0}^Hdt_k\big|_{\sum t=1}=\sum_k(-1)^Ht_k\,dt_0\wedge\dots\wedge dt_{H-1}=(-1)^H\,dt_0\wedge\dots\wedge dt_{H-1},\qquad
-\int_{\Delta^H}d^Ht=\frac1{H!}.\qedhere
+&\iota_E\textstyle\bigwedge_{k=0}^Hdt_k\big|_{\sum_{\substack{e\\\mathrm{edges}}} t_e=1}=\sum_{\substack{k\\\mathrm{edges}}}(-1)^Ht_k\,dt_0\wedge\dots\wedge dt_{H-1}=(-1)^H\,dt_0\wedge\dots\wedge dt_{H-1},\\
+&\int_{\Delta^H}d^Ht=\frac1{H!}.\qedhere
 \end{align*}
 \end{proof}
 \origin{check: \texttt{htk.kernel\_exact(graph.polygon(H+1),lam)}, $H=2,\dots,5$.}
@@ -50,7 +50,7 @@ $(H,T)=(0,2)$, $\Gamma=K_4-e$: show $\Omega_\Gamma=\rho_2\wedge\rho_2=0$ from Le
 \begin{proof}[Solution]
 $X=M^{-1}dM$, $2\times2$; $Y=X^2$:
 \begin{equation*}
-\begin{gathered}\tr Y=\sum_{a,b}X_{ab}\wedge X_{ba}=-\sum_{a,b}X_{ba}\wedge X_{ab}=-\tr Y=0,\\
+\begin{gathered}\tr Y=X^i{}_j\wedge X^j{}_i=-X^j{}_i\wedge X^i{}_j=-\tr Y=0,\\
 \tr Y^2=0\ (\text{same move}),\qquad \det Y=\tfrac12\big((\tr Y)^2-\tr Y^2\big)=0 .\end{gathered}\qedhere
 \end{equation*}
 \end{proof}
@@ -73,8 +73,9 @@ $k(e_0\Vert e_1)=0+0+[0,0\ \text{even}]=1$, $k(\Theta)=1+0+[1,0\ \text{even}]=1$
 \end{proof}
 \origin{check: \Repo{subject/foundations/checks/sp_periods.py} (DE quadrature, rel.\ $5.8\cdot10^{-7}$, $8.9\cdot10^{-11}$, $1.2\cdot10^{-8}$).}
 
+\Needspace{8\baselineskip}
 \begin{calculation}[Exercise 6: duality on the smallest pair]\label{ex:dual}
-$C_3^*=\Theta$; $\alpha\in\R^3_{>0}$, $\sum_e\alpha_e=q$, $0<\alpha_e<q$. Show \eqref{eq:duality} directly:
+$C_3^*=\Theta$; $\alpha\in\R^3_{>0}$, $\sum_{\substack{e\\\mathrm{edges}}}\alpha_e=q$, $0<\alpha_e<q$. Show \eqref{eq:duality} directly:
 \begin{equation}\label{eq:ex-dual}
 \rbox{I_q(C_3;\alpha)=\frac{\Gamma(\alpha_0)\Gamma(\alpha_1)\Gamma(\alpha_2)}{\Gamma(q)}=I_q(\Theta;q-\alpha)}
 \end{equation}
@@ -103,19 +104,19 @@ $I_q(B_2;a_0,a_1)=\Gamma(a_0)\Gamma(a_1)/\Gamma(q)$:
 \begin{calculation}[Exercise 8: degree count with fixed vertices]\label{ex:fixedcount}
 Theorem~\ref{thm:fixed}; $\C^3$ chain $w\to X\to Y\to z$, $D=3$ holomorphic, $V^a_f=\{w,z\}$; $\lambda^a=0$ $(a\ne0)$. Show
 \begin{equation}\label{eq:ex-fixedcount}
-\rbox{m_a=1,\quad k=(D-1)N-\textstyle\sum_a|V^a_b|=0,\quad G_a=\bar\psi^a_1,\quad \bar J^a_e=\dfrac{X^a_w-X^a_z}{t_0+t_1+t_2}\ \ (a\ne0)}
+\rbox{m_a=1,\quad k=(D-1)N-\textstyle\sum_{\substack{a\\\mathrm{directions}}}|V^a_b|=0,\quad G_a=\bar\psi^a_1,\quad \bar J^a_e=\dfrac{X^a_w-X^a_z}{t_0+t_1+t_2}\ \ (a\ne0)}
 \end{equation}
 \end{calculation}
 \begin{proof}[Solution]
 $N=3$, $V^a_b=\{X,Y\}$: $m_a=3-2=1$, $k=2\cdot3-6=0$; holomorphic: $\mathcal A^a=0$, $G_a=\bar\psi^a_1$. Harmonic extension, $(B\bar X)_e=\bar X_{e(0)}-\bar X_{e(1)}$:
 \begin{equation*}
-\bar X_X=X_w+\frac{t_0}{\sum t}(X_z-X_w),\quad \bar X_Y=X_w+\frac{t_0+t_1}{\sum t}(X_z-X_w),\quad \bar J_e=\frac{(B\bar X)_e}{t_e}=\frac{X_w-X_z}{t_0+t_1+t_2}.\qedhere
+\bar X_X=X_w+\frac{t_0}{t_0+t_1+t_2}(X_z-X_w),\quad \bar X_Y=X_w+\frac{t_0+t_1}{t_0+t_1+t_2}(X_z-X_w),\quad \bar J_e=\frac{(B\bar X)_e}{t_e}=\frac{X_w-X_z}{t_0+t_1+t_2}.\qedhere
 \end{equation*}
 \end{proof}
 \origin{check: chain term of \Repo{subject/foundations/defects/check_defect.py} ($63$ form terms, exact).}
 
 \begin{calculation}[Exercise 9: the two-loop kernel at $(H,T)=(1,1)$]\label{ex:K4e11}
-$\Gamma=K_4-e$: $e_0=01$, $e_1=02$, $e_2=21$, $e_3=03$, $e_4=31$, $v_*=3$, $\sum_v\lambda_v=0$. Show
+$\Gamma=K_4-e$: $e_0=01$, $e_1=02$, $e_2=21$, $e_3=03$, $e_4=31$, $v_*=3$, $\sum_{\substack{v\\\mathrm{vertices}}}\lambda_v=0$. Show
 \begin{equation}\label{eq:ex-K4e11}
 \rbox{\mathcal K_{K_4-e}(\lambda;0)=-\frac\pi3\,\lambda_2\lambda_3}
 \end{equation}

@@ -1,17 +1,39 @@
-\begin{figure}[h]
+\begin{equation*}\label{map:origin}
+\rbox{\underbrace{\mathcal K_\Gamma(\lambda;0)}_{\text{local graph integral}}=
+\int_{\text{positive projective times}}
+\underbrace{U^{-H}}_{\text{cycle determinant}}
+\underbrace{\rho_n^{\,T}}_{\text{real moments}}
+\wedge\underbrace{\prod_{i,r}\psi^i_r}_{\text{complex current forms}}}
+\end{equation*}
+Take a connected graph $\Gamma$ with $n$ loops, $N=(H+T)n+1$ edges and balanced complex sources $\lambda$. The word is empty.
+
+There are $H$ complex and $T$ real directions. Wedge the edge-time forms $\psi^i_r$ in direction order $i$, then cycle order $r$. The determinant $U$ and real Pfaffian factor $\rho_n$ are given in \S\ref{sec:definitions}.
+
+\begin{figure}[H]
 \centering\small
-\begin{tikzpicture}[node distance=7mm and 6mm, box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,minimum width=24mm}, ar/.style={-{Stealth[length=2mm]}}]
-\node[box] (ax) {\S\ref{sec:axioms} axioms\\ \S\ref{sec:definitions} $\Omega_\Gamma$, $\mathcal K_\Gamma$};
-\node[box,right=of ax] (cnt) {\S3 counting\\ $|I|=Dn+1$};
-\node[box,right=of cnt] (rep) {\S\ref{sec:representation} UV limit \eqref{eq:uv}\\ fixed vertices \eqref{eq:fixed}};
-\node[box,below=of ax] (loc) {\S6 locality\\ elimination, dressed edge};
-\node[box,right=of loc] (mov) {\S7 moves\\ chain, duality \eqref{eq:duality}};
-\node[box,right=of mov] (van) {\S5 vanishing\\ $\rho_n\wedge\rho_n=0$, dipole};
-\node[box,below=of loc] (per) {\S\ref{sec:periods} periods\\ shift, SP \eqref{eq:sp}, wheels};
-\node[box,right=of per] (q) {\S9 quantization\\ $\mathbf Q^2=0$, selection};
-\node[box,right=of q] (res) {\S\ref{sec:results} results\\ checks, exercises};
+\begin{tikzpicture}[node distance=7mm and 6mm,box/.style={draw=MidnightBlue,rounded corners=2pt,align=center,inner sep=3pt,text width=41mm,minimum height=11mm},ar/.style={-{Stealth[length=2mm]},draw=MidnightBlue}]
+\node[box] (ax) {\S\ref{sec:axioms}--\ref{sec:definitions} Heat data\\local graph integral};
+\node[box,right=of ax] (cnt) {\S\ref{sec:counting} Counting\\global and local bounds};
+\node[box,right=of cnt] (rep) {\S\ref{sec:representation} Ultraviolet limit\\fixed vertices and walls};
+\node[box,below=of ax] (loc) {\S6 Locality\\elimination};
+\node[box,right=of loc] (mov) {\S7 Moves\\reach and duality};
+\node[box,right=of mov] (van) {\S5 Vanishing\\real moment identities};
+\node[box,below=of loc] (per) {\S\ref{sec:periods} Periods\\all loop orders};
+\node[box,right=of per] (q) {\S9 Quantization\\curvature and product};
+\node[box,right=of q] (res) {\S\ref{sec:worked} Applications\\boundaries, states, D8};
 \draw[ar] (ax)--(cnt); \draw[ar] (cnt)--(rep); \draw[ar] (ax)--(loc); \draw[ar] (loc)--(mov);
-\draw[ar] (rep)--(van); \draw[ar] (mov)--(per); \draw[ar] (loc)--(per); \draw[ar] (van)--(q); \draw[ar] (per)--(q); \draw[ar] (q)--(res);
+\draw[ar] (rep)--(van); \draw[ar] (mov)--(per); \draw[ar] (loc)--(per); \draw[ar] (van)--(q);
+\draw[ar] (q)--(res); \draw[ar] (van)--(res);
 \end{tikzpicture}
-\caption{Dependencies of the sections; equation numbers name the main results.}
+\par\smallskip Heat data for graph integration and quantization.
 \end{figure}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Question&Reading order\\\midrule
+Which graphs contribute?&\S\S1--5, then the worked boundary calculations in \S10\\
+Which numbers occur?&\S\S6--8, ending with Theorem~\ref{thm:allorders}\\
+When does the supercharge square to zero?&Theorems~\ref{thm:reduced}, \ref{thm:marked}, then \S\ref{sec:d8}\\
+\bottomrule
+\end{tabular}
+\end{table}

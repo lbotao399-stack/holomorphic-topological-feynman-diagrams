@@ -1,7 +1,7 @@
 \section{Definitions}\label{sec:definitions}
 
 \begin{definition}[Network]\label{def:network}
-Edge times $t=\operatorname{diag}(t_e)$, $t_e>0$; grounded incidence $B\in\{0,\pm1\}^{I\times(V\setminus v_*)}$:
+Let $t=\operatorname{diag}(t_e)$ with $t_e>0$. Delete the root column from the incidence matrix and the root row from $\lambda,\kappa$ in grounded products.
 \begin{equation}\label{eq:network}
 B_{ev}=\delta_{v,e(0)}-\delta_{v,e(1)},\qquad \Lambda=B^{\mathsf T}t^{-1}B,\qquad
 y=t^{-1}B\Lambda^{-1}\lambda,\qquad \bar w=t^{-1}B\Lambda^{-1}\kappa,\qquad B^{\mathsf T}y=\lambda .
@@ -10,30 +10,33 @@ $t_e$: resistance; $y_e\in\C^H$: holomorphic current; $\bar w_e\in\R^T$: topolog
 \end{definition}
 
 \begin{definition}[Cycle data]\label{def:cycles}
-$C\in\mathbb Z^{n\times I}$, rows a basis of $\ker B^{\mathsf T}$ with $\det\binom{B^{\mathsf T}}{C}>0$:
+$C\in\mathbb Z^{n\times I}$, rows a lattice basis of $\ker B^{\mathsf T}\cap\mathbb Z^I$. For $n>0$ choose $\det\binom{B^{\mathsf T}}{C}>0$:
 \begin{equation}\label{eq:cycles}
 \begin{gathered}CB=0,\qquad M=CtC^{\mathsf T},\qquad U=\det M,\\
-A=-\tfrac12\,dM\,M^{-1}\wedge dM,\qquad P=\sum_et_e|\bar w_e|^2=\tr\big(\kappa^{\mathsf T}\Lambda^{-1}\kappa\big).\end{gathered}
+A=-\tfrac12\,dM\,M^{-1}\wedge dM,\qquad P=\sum_{\substack{e\\\mathrm{edges}}}t_e|\bar w_e|^2=\tr\big(\kappa^{\mathsf T}\Lambda^{-1}\kappa\big).\end{gathered}
 \end{equation}
 \end{definition}
 
 \begin{definition}[Current forms]\label{def:forms}
+Here $r$ labels cycles, $\Pf$ denotes the Pfaffian (zero in odd size, one in size zero), and $E$ generates simultaneous rescaling.
 \begin{equation}\label{eq:forms}
-\psi^i_r=\sum_eC_{re}\,y^i_e\,dt_e,\qquad \bar\psi^\mu_r=\sum_eC_{re}\,\bar w^\mu_e\,dt_e,\qquad
-\rho_n=U^{-1/2}\Pf(A),\qquad E=\sum_et_e\partial_{t_e}.
+\psi^i_r=\sum_{\substack{e\\\mathrm{edges}}}C_{re}\,y^i_e\,dt_e,\qquad \bar\psi^\mu_r=\sum_{\substack{e\\\mathrm{edges}}}C_{re}\,\bar w^\mu_e\,dt_e,\qquad
+\rho_n=U^{-1/2}\Pf(A),\qquad E=\sum_{\substack{e\\\mathrm{edges}}}t_e\partial_{t_e}.
 \end{equation}
 \end{definition}
 
 \begin{definition}[Kernel]\label{def:kernel}
+The independent edge variables $z_e$ record current insertions through the bilinear pairing $y_e\cdot z_e$. Products of one-forms are exterior products.
+
 $G^\mu$: Gaussian moment with mean $\mathrm i\bar\psi^\mu_r$ and covariance $\langle\delta\psi_r\,\delta\psi_{r'}\rangle=A_{rr'}$, in each real direction $\mu$:
 \begin{align}
 G^\mu&=\Big\langle\prod_{r=1}^n\big(\mathrm i\bar\psi^\mu_r+\delta\psi_r\big)\Big\rangle,\qquad G^\mu\big|_{\kappa=0}=\Pf(A),\label{eq:Gmu}\\
 \Omega^\kappa_\Gamma&=e^{-P}\,U^{-H-\frac T2}\prod_{\mu=1}^TG^\mu\wedge\prod_{i=1}^H\prod_{r=1}^n\psi^i_r,\qquad
 \Omega_\Gamma:=\Omega^0_\Gamma=U^{-H}\rho_n^{\,T}\wedge\prod_{i,r}\psi^i_r,\label{eq:Omega}\\
-\mathcal K_\Gamma(\lambda;z)&=\int_{\R P^{N-1}_{>0}}e^{-\sum_ey_e\cdot z_e}\,\Omega_\Gamma,\qquad
+\mathcal K_\Gamma(\lambda;z)&=\int_{\R P^{N-1}_{>0}}e^{-\sum_{\substack{e\\\mathrm{edges}}}y_e\cdot z_e}\,\Omega_\Gamma,\qquad
 \mathcal K_\Gamma(\lambda;m)=\prod_{e,i}\Big(-\frac{\partial}{\partial z^i_e}\Big)^{m_{e,i}}\mathcal K_\Gamma(\lambda;z)\Big|_{z=0}.\label{eq:kernel}
 \end{align}
-$\R P^{N-1}_{>0}$ oriented by $\iota_E\bigwedge_edt_e$; factor order: $G^1,\dots,G^T$, then $i=1,\dots,H$ (outer), $r=1,\dots,n$ (inner).
+The positive times modulo common rescaling form $\R P^{N-1}_{>0}$, oriented by $\iota_E\bigwedge_edt_e$; factor order: $G^1,\dots,G^T$, then $i=1,\dots,H$ (outer), $r=1,\dots,n$ (inner).
 \end{definition}
 
 \begin{definition}[Admissible graph]\label{def:admissible}
