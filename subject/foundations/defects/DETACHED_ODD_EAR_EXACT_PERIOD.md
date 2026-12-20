@@ -1,13 +1,13 @@
 # Exact evaluation of the odd ear-marked block: magnitude 1/84
 
-> **Normalization audit:** Absolute prefactors of articulated assemblies are provisional pending a comparison between the original real Schwinger measure and the closed surrogate. Relative ratios and standalone blocks are separate. See the [index notice](../../../HT_EXACT_REDUCTIONS.md).
+> **Normalization correction:** The absolute values here use the original real Schwinger convention. See the [measure conversion](ARTICULATION_ORIGINAL_MEASURE_NORMALIZATION.md); relative ratios and whole-graph finite-width error bounds are unchanged.
 
 
 Use the signed simple five-vertex K4-plus-ear block of DETACHED_ODD_EAR_MARK_GLUING.md, with reference endpoint source, sole reflected edge 01, direct passive ear 0→4→1, and sign(x4) mark. In the normalized convention of the detached K4 reference, its magnitude is
 
     |J_odd,marked| = 1/84 = (3/28) |J_K4,reference|.
 
-Its unmarked period is zero. Glued at its ear site to one reference even K4 the normalized signed rank-seven localized magnitude is 1/1512. The local reference sign and the relative projective orientation are fixed as in the odd-ear determinant proof, but only the magnitude is asserted here.
+Its unmarked period is zero. Glued at its ear site to one reference even K4 the normalized signed rank-seven localized magnitude is 1/756. The local reference sign and the relative projective orientation are fixed as in the odd-ear determinant proof, but only the magnitude is asserted here.
 
 ## Reduce to two conductances and the ear split
 
@@ -47,4 +47,4 @@ The resulting ratio is 3/28 and the claimed magnitude follows. The arithmetic an
 
 ## Consequence for an explicit finite width
 
-The physically image-summed rank-seven glued graph has 2^7 parity-compatible assignments. By the inverse Walsh transform, at least one actual physical assignment has localized magnitude at least the fixed signed magnitude 1/1512. The finite-width high-pivot estimate applies with E=15,n=8,h=7 and source norm at most four; its integer constant has H=5405400, B=899 and C_bound<10^159. Therefore 0<δ/A≤10^-330 gives error <10^-6, preserving nonzero for this (not identified) physical label. The exact 1/1512 is the fixed signed localized magnitude only, not the value of a given physical label or finite-width amplitude.
+The physically image-summed rank-seven glued graph has 2^7 parity-compatible assignments. By the inverse Walsh transform, at least one actual physical assignment has localized magnitude at least the fixed signed magnitude 1/756. The finite-width high-pivot estimate applies with E=15,n=8,h=7 and source norm at most four; its integer constant has H=5405400, B=899 and C_bound<10^159. Therefore 0<δ/A≤10^-330 gives error <10^-6, preserving nonzero for this (not identified) physical label. The exact 1/756 is the fixed signed localized magnitude only, not the value of a given physical label or finite-width amplitude.
