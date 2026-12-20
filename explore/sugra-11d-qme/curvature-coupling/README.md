@@ -8,7 +8,7 @@ The [bosonic metric calculation](walker/README.md) gives the normalized physical
 $$
  3\,483\,648\,\lambda^3 - \frac{63g\hbar^2}{256\pi^{10}}
 $$
-after including the unrooted graph. This vanishes on the measured line with the [oscillatory calibration](walker/calibration.md). The [independent phase check](../../../notes/reviews/2026-12-13-walker-phase.md) lists the required volume and component normalizations. The two cycles test the same direction. Matching the whole obstruction class remains a separate question.
+after including the unrooted graph. This vanishes on the measured line with the [oscillatory calibration](walker/calibration.md). The [independent phase check](../../../notes/reviews/2026-12-13-walker-phase.md) lists the required volume and component normalizations. The two cycles test the same direction. The [bracket ranks](third-order/uniqueness/brackets/) now prove that the cycle detects the full translation-relative group. The [class identity](third-order/comparison.md) holds also after restoring the density.
 
 ## The classical twist on all flat jets
 

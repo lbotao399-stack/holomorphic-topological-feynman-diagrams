@@ -23,6 +23,9 @@ determines the entire strict obstruction. By the
 this would give the calibrated cancellation modulo unrestricted
 strict local boundaries, assuming consistency of the graph sum.
 
+The [two minors](brackets/) give the required ranks $355,699$.
+In particular the remaining dimension is exactly one.
+
 ## Dual complex at fixed length
 
 Dualize the balanced row. A test is a graded symmetric product of $m$

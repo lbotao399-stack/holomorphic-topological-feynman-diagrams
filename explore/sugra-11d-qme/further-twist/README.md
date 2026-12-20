@@ -40,9 +40,9 @@ They identify the image of the obstruction after further twisting.
 The [global calculation](puncture.md) proves that the primitives
 cannot agree modulo total derivatives on the puncture. They can
 be chosen to agree up to $Q_g$ boundaries with higher overlap
-terms, and coupling powers $-2$ through $5$. Equality of the
-two-loop and cubic curvature classes at the origin and regularity
-of the single-chart primitive at $g=0$ remain open.
+terms, and coupling powers $-2$ through $5$. The [calibrated graph plus curvature bracket](../curvature-coupling/third-order/comparison.md)
+admits a primitive at the origin polynomial in $g$. Regularity at
+$g=0$ for the single-chart primitive of the bare graph is separate.
 
 ## 1. The two gradings and the descent
 

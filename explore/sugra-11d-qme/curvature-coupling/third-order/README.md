@@ -35,8 +35,11 @@ eliminates all 12,994 relative cochains in degree twelve from
 cohomology. The [incoming minors](uniqueness/penultimate.md)
 reduce the relative support to degrees thirteen through eighteen.
 They also reduce the degree-fifteen calculation to one positive-jet
-cohomology group on the five-translation row. The measured line
-still need not span the full group.
+cohomology group on the five-translation row. The [orbit calculation](uniqueness/orbit.md) and
+[bracket minors](uniqueness/brackets/) complete the calculation,
+giving dimension one. The [full local comparison](comparison.md)
+gives cancellation in cohomology at the calibrated coupling,
+including all five sectors and the density lift.
 
 The [constant two-form restriction](constant-forms/README.md)
 determines the higher sectors of a closed horizontal ten-input graph
@@ -240,8 +243,8 @@ This is an equality on a relation among the parameters. It differs
 from adding an ordinary integer-loop one-loop counterterm, which
 was tested in the [odd-weight theorem](../weight-two/README.md).
 The physical comparison requires the [normalization hypotheses](../walker/calibration.md).
-The two cycle values do not classify the unrestricted obstruction
-space or establish a full master-equation solution at this order.
+The [dimension computation and lift](comparison.md) supply the
+additional input needed for the local master equation at this order.
 
 The [independent dual calculation](../../../../notes/reviews/2026-12-13-curvature-cube.md)
 recovers both summands on each cycle without solving for the current.

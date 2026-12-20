@@ -137,10 +137,12 @@ Survival of the negative modules at arbitrary matrix size against the $(k+1)$-gi
 
 2026-12-20 — [Two-loop lifting](physics/bps/tower/second.md) in undeformed $\mathcal N=4$ at every $m\ge1$ with $r=2$. The level-52 example is $d_2:(8,8,10;0,0)_{13}\to(6,6,8;2,2)_{12}$. At length 13 exactly $160-32-48=80$ derivative-free leading classes survive. [Dual certificate](physics/bps/tower/second.tsv), [replay](physics/bps/tower/second.log). Open for $m\ge1$ and $r\ge3$ is survival of $\big((w_2)^3\big)^r O_m$ beyond $d_1$.
 
-**C4 (Eleven dimensions)** [partial] (Paper III)
+**C4 (Eleven dimensions)** [solved in the stated heat convention] (Paper III)
 Nonlinear further-twisted local primitive of the two-loop density; does the mixed bracket cancel the class $-\tfrac{63g}{256\pi^{10}}$?
 
 2026-12-19 — For the consistent two-loop sum at fixed $g\ne0$ the [nonlinear local primitive](../explore/sugra-11d-qme/further-twist/) exists on $F_{12}\ne0$, including the density field. The [formal construction](../explore/sugra-11d-qme/further-twist/recursion.md) starts in order ten with a forced $63g/(256t\pi^{10})$ on the converted cycle for background $t\,dz_1\wedge dz_2$. [Exact check](../explore/sugra-11d-qme/further-twist/pairing.log). The [overlap calculation](../explore/sugra-11d-qme/further-twist/puncture.md) rules out ordinary gluing even modulo divergences. Gluing up to $Q_g$ boundaries needs a nonzero tenfold residue. Its order in the constant field strengths is at most two, and the coupling powers on a chart can be bounded by $-2$ and $5$. Open are regularity at $g=0$ and the full mixed bracket comparison before the further twist.
+
+2026-12-20 — OP-053, OP-054 and OP-055. The [two bracket ranks](../explore/sugra-11d-qme/curvature-coupling/third-order/uniqueness/brackets/) give $\dim H^{15}(E(5|10))_{15}=1055-355-699=1$. The conserving cycle has zero kernel on the translation-relative integrated cohomology. The [full local comparison](../explore/sugra-11d-qme/curvature-coupling/third-order/comparison.md) gives a primitive for the two-loop graph plus mixed bracket precisely at $\lambda^3=g\hbar^2/(14\,155\,776\pi^{10})$ on the indicated branch. The primitive extends through arbitrary density multiplicity with no negative coupling powers. Regularity in $g$ of the further-twisted **bare** primitive remains a separate question.
 
 **C5 (Defect families)** [open] (Paper III)
 Higher couplings of the quantum line from ordered Ward integrals; other defect families admitting the construction.

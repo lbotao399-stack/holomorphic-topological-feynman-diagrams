@@ -26,7 +26,10 @@ A [common primitive](planar-nine/simultaneous.md) now handles the
 four planar families, with [shifted Ward checks](../../../../../notes/reviews/2026-12-13-double-boundary.md).
 The [third seed and degree filter](planar-nine/full-tests/README.md)
 include the one-form coordinate waves and the calibrated positive-jet
-tests. Existence on unrestricted inputs remains open.
+tests. On unrestricted inputs the [cohomology calculation](../comparison.md)
+now gives a primitive with differentiated vectors and all ten
+linear Ward identities. Requiring every field strength in the
+primitive to be differentiated is a further condition.
 
 ### Polynomial lifts
 

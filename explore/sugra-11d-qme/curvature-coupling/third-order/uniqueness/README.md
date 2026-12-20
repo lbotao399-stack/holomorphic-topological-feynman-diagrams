@@ -16,9 +16,10 @@ $$
  H^{12}(E)_{15}=0,\qquad
  H^{15}(E,\mathfrak h)_{15}\cong H^{15}(E)_{15}.
 $$
-The upper bound for the latter dimension is 36,774. The
-[measured obstruction](../README.md) proves that the dimension is
-positive. The question of uniqueness remains open.
+The initial upper bound below is 36,774. The [positive-jet
+reduction](orbit.md) and [bracket calculation](brackets/) now
+give dimension **one** for both degree-fifteen groups. This proves
+the [calibrated two-loop cancellation](../comparison.md).
 
 ## The puncture with translations
 
