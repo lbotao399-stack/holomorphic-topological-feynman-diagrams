@@ -1,6 +1,6 @@
-# Five-vertex two-loop position amplitudes, through leading order
+# Five-vertex two-loop mixed scalar position amplitudes
 
-In the simple connected deficit-one family with two fixed terminal vertices there are 26 unordered terminal orbits. Seventeen vanish by exterior degree and the bow-tie also vanishes. For the other eight, the first nonzero source order is given exactly. This does not cover multigraphs, further loop orders, or the full higher-source series of the low/low pendant case.
+In the simple connected deficit-one family with two fixed terminal vertices there are 26 unordered terminal orbits. Seventeen vanish by exterior degree and the bow-tie also vanishes. For the other eight, the first nonzero source order is given exactly and compact all-source formulas are supplied here or in the linked notes. In particular see [the formerly missing low/low pendant formula](MIXED_PENDANT_ALL_SOURCES.md). This does not classify higher-loop graphs or evaluate every surviving Taylor coefficient to named constants.
 
 The coupled and parallel K₂,₃ results are in [COUPLED_K23.md](COUPLED_K23.md), [COUPLED_K23_ALL_SOURCES.md](COUPLED_K23_ALL_SOURCES.md), and [EQUATOR.md](EQUATOR.md). Normalizations, Gaussian-first convention and heat orientation agree with [NONLAMAN.md](NONLAMAN.md).
 
@@ -18,7 +18,7 @@ Canonical edge lists from lexicographic edge-bitmask minimization under S_5, wit
 | 01,02,03,04,14,23 | 3 | 12 |
 | 01,03,04,12,14,23 | 6 | 02, 24 |
 
-The second row is K_{2,3}: 01 is the parallel-path result and 23 the coupled result. Fourth-row 12 is the bow-tie cross-terminal vanishing. Fifth-row 02 is equivalent to the fixed-terminal-factorized theta. The coupled and pendant cases are supplied below and in the linked exact calculations. The count does not include repeated edges, arbitrary endpoint assignments to the oriented data, finite cutoff observables not scalar, or higher numbers of vertices.
+The second row is K_{2,3}: 01 is the parallel-path result and 23 the coupled result. Fourth-row 12 is the bow-tie cross-terminal vanishing. Fifth-row 02 is equivalent to the fixed-terminal-factorized theta. The coupled and pendant cases are supplied below and in the linked exact calculations. The count is for simple graphs. A repeated bare edge contributes, after its time selection, the same angular one-form as its parallel copy up to scalar time factors, so their wedge vanishes. A self-loop vanishes because its edge displacement and differential are zero. This argument does not extend to arbitrary decorated edges. The count does not include arbitrary endpoint assignments to the oriented data, finite cutoff observables not scalar, or higher numbers of vertices.
 
 ## An additional coupled stratum: diamond with a pendant edge
 
