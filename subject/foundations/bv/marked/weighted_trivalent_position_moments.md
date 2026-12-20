@@ -60,3 +60,22 @@ Receipt:
 ```
 "0 closed moment 0.022210155475332755084567065614944458254 Schwinger np.complex128(0.022210155475332748+0j) difference 6.938893903907228e-18\n1 closed moment -0.005088883100823687154856660455762247266 - 0.039964864738945224995713440642175065631*I Schwinger np.complex128(-0.005088883100823796-0.039964864738945144j) difference 1.3739404179415138e-16\n2 closed moment 0.017032587071236868921384081976269752567 - 0.040804974289123237021816874847841899241*I Schwinger np.complex128(0.01703258707123659-0.04080497428912326j) difference 2.7833528704240246e-16\n"
 ```
+## Cubic extension for the actual fiber-projected one-form
+For any n, the scalar finite part modulo holomorphic endpoint polynomials is
+  Iₙ ≡ −4π (K_ext+Q)ⁿ log L / (3·5···(2n+1)).
+The denominator is one for n=0. In each far-field order k, the coefficient in f is a polynomial in the angular variables of degree at most k, so that null harmonic degree n kills all lower orders. The log coefficient at k=n is a holomorphic polynomial in the zᵢ: only the top angular part can contribute, and integrating (e·ω)ⁿ times a degree-n product of ω·aᵢ pairs each e with an endpoint vector, since e²=0. Exactly the same argument makes the finite flux Bₙ a holomorphic polynomial of degree n+1. These statements prove the recurrence modulo holomorphic polynomials, not modulo arbitrary endpoint polynomials.
+
+In particular with S₂=∑zᵢ² and S₃=∑zᵢ³, define Jᵢⱼ=zᵢ+zⱼ and M₃=∑[Jᵢⱼ³+6Jᵢⱼ(zᵢ²+zⱼ²)+8(zᵢ³+zⱼ³)]rᵢⱼ/L. Then I₃ equals, modulo holomorphic polynomials,
+  −(4π/105)[(Q³+6QS₂+8S₃)log L+3(Q²+2S₂)M₁+3Q(M₂−M₁²)+M₃−3M₁M₂+2M₁³].
+In the unprojected scalar problem the cubic log ambiguity can matter: its mixed derivative ∂z₁∂z₂∂z₃ is 8π/35, since the only cross-term is the angular integral of (e·ω)³(ω·a₁)(ω·a₂)(ω·a₃). But every term in the projected star after taking both fiber anti-differentials has at least one endpoint ∂uᵢ: otherwise every one-form factor would be a du displacement and no dbar(z_y) leg would occur. This kills the holomorphic cutoff polynomials identically.
+
+The projected star with test (e·y)³ is in fact absolutely convergent at infinity. For each pair of propagators supplying the two fiber legs, their fiber two-vectors have identical leading term up to edge reversal, so the pair's determinant vanishes to leading order and is O(|y|⁻⁵), uniformly for centers in a fixed compact set. The third one-form is O(|y|⁻²), hence the tested projected coefficient is O(|y|⁻⁴) in three real fiber dimensions. At finite separated centers the local bound is still a single |y−aᵢ|⁻² pole. Projection of the differentiated finite-part expression is therefore equal to the ordinary fiber integral for n=3. For n≥4 this bound alone does not justify absolute integration or interchange with outer graph integrations; only the specified radial finite part is asserted.
+
+Independent numerical check for the cubic formula: extend the weighted Schwinger script above with
+```python
+N3=sum(((Z[i]+Z[j])**3+6*(Z[i]+Z[j])*(Z[i]**2+Z[j]**2)+8*(Z[i]**3+Z[j]**3))*r for (i,j),r in zip(pair,R))/P
+s2=sum(t*t for t in Z); s3=sum(t**3 for t in Z)
+forms += [-4*q.pi/105*((S**3+6*S*s2+8*s3)*q.log(P)+3*(S*S+2*s2)*N1+3*S*(N2-N1*N1)+N3-3*N1*N2+2*N1**3)]
+
+```
+The same loop then gives the cubic triple-real derivative 0.025375104244180829660704085355439812204−0.020674879451479130749720972866483442298 i, vs direct Schwinger 0.02537510424418059−0.0206748794514793 i, discrepancy 2.92×10⁻¹⁶.
