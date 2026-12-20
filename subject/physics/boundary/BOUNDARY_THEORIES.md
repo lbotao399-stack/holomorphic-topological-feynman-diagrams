@@ -28,7 +28,7 @@ $$R(C_m;\eta,0)=2^{-m}\sum_{\sigma\in\Sigma}\ \prod_{\sigma_e=-1}\eta_e=\tfrac12
 
 $$\eta_e\equiv\eta:\ R=\tfrac\eta2;\qquad \eta\ \text{mixed}:\ R=0;\qquad \text{no image}:\ \det M\equiv0\ (\text{rows sum to }0)\qquad\text{[drv]}$$
 
-[chk] A1, A5: exact $=\eta/2$ for $m=2..7$. A2: quadrature of the literal image forms. A3: $\kappa\neq0$, closed form = route F = quadrature, e.g. `C=0.293934836561 F=0.293934836561 Q=0.293934836561`. A4 = calc:bdry eq:bdrybubble.
+[chk] A1, A5: exact $=\eta/2$ for $m=2..7$. A2 uses the literal image forms with the source prescription of §0. For mixed signs the zero applies to the projected sources. Without projection the two-edge cycle with times $(3,1)$ and signs $(+,-)$ gives $1/6$ by the [two Gaussian sectors](../../verification/v12physical/wall.md). A3: $\kappa\neq0$, closed form = route F = quadrature, e.g. `C=0.293934836561 F=0.293934836561 Q=0.293934836561`. A4 = calc:bdry eq:bdrybubble.
 Controls: N1 ($\eta=0$) `Q=0.00e+00`; N2 (mixed) `C=0 Q=0.00e+00`; N3 symbolic $\det M=0$; N4 plain sources `plain Q=0.457924+0.075541i closed=0.380069`; N5 $\eta\to-\eta$ flips the sign.
 
 ### 1.2 Bubble form
@@ -106,9 +106,17 @@ CDG §3.6 [lit]: "the gauge symmetry on a Neumann b.c. is anomalous" in the pres
 
 $$\omega^{(H,T)}_{\partial}(C_m)=s_H\,\tfrac\eta2\,\omega^{(H,T-1)}(C_m),\qquad s_H=(-1)^{H^2(H+1)/2}\ \text{(thm:bdry fiber order)}\qquad\text{[chk D1 }H=1..5\text{, D3; T1 at (1,2)]}$$
 
-$s_1=-1$, $s_2=s_3=s_4=+1$, $s_5=-1$. Conversion to the per-vertex blocks $[d^Hz_vd^H\bar z_vdu_v]$ ($d^Hz_v$ in front): $+1$ (D, combinatorial). Literal check only at $H=1$ (C2).
+$s_1=-1$, $s_2=s_3=s_4=+1$, $s_5=-1$. Conversion to the per-vertex blocks $[d^Hz_vd^H\bar z_vdu_v]$ ($d^Hz_v$ in front): $+1$ (D, combinatorial). [Independent ordered determinant replay](../../verification/v12physical/replay.log) for $H=1,\ldots,6$.
 
-$$T=1:\quad \kappa^\partial_H=s_H\,\tfrac\eta2\,\kappa^{\rm tw}_H,\qquad \kappa^{\rm tw}_H=\frac{\mathcal S_H}{H!\,(2\pi i)^H}\qquad\text{[lit NORMALIZATION.md §1.4]}$$
+At $T=1$, $\mathcal S_H$ is the colour supertrace polynomial. The ordered coefficient in 10.6 and the ghost-number-one coefficient in [convention U](../NORMALIZATION.md) are related by
+
+$$
+\kappa^\partial_H=s_H\,\frac{\eta}{2}\frac{\mathcal S_H}{H!\,(2\pi i)^H}
+=s_H\,\frac{\eta}{2}(-1)^{H+1}\kappa_H^{\rm tw},\qquad
+\kappa_H^{\rm tw}=\frac{(-1)^{H+1}\mathcal S_H}{H!\,(2\pi i)^H}.
+$$
+
+Thus $H=2$ with unit trace gives $-\eta/(16\pi^2)$ in the ordered heat formula. The ghost-number-one conversion supplies another minus. For the [product with the normal de Rham complex](../../verification/v12physical/wall.md#inverse-dolbeault-determinant) and tangential backgrounds independent of the normal coordinate, the normal supertrace gives $-\eta\kappa_H^{\rm tw}/2$. This last identity requires the product-complex assumption.
 
 $$T\ge2,\ \kappa=0:\quad \omega^{(H,T-1)}(C_m)\equiv0\quad(m_r=1\text{ per bulk real direction},\ \langle x\rangle=0)\qquad\text{[chk T0 at (1,2), }m=2,3,4]$$
 
@@ -150,7 +158,7 @@ Lines parallel to the boundary: $dw_1dw_2$ does not occur in $P$, so the exchang
 | $(0,1)$ TQM, half line | topological | $R(C_m)=\eta/2$, all $m$ [A5] | reached |
 | $(1,1)$ 3d $\mathcal N=2$ | N/D, $\mathscr N/\mathscr D$ | §1, §2; $m\ge3$: $K^{(1,0)}(C_m)=0$ | reached |
 | $(2,1)$ 5d CS / 5d $\mathcal N=1$ | paired letters | $\kappa^\partial_2=+\tfrac\eta2\,\mathcal S_2/(2(2\pi i)^2)$ | reached (formula); no source comparison |
-| $(3,1),(4,1)$ | paired letters | $\kappa^\partial_H=+\tfrac\eta2\kappa^{\rm tw}_H$ | reached (formula) |
+| $(3,1),(4,1)$ | paired letters | $\kappa^\partial_H=\tfrac\eta2\mathcal S_H/(H!(2\pi i)^H)$ | ordered heat formula |
 | $(5,1)$ 11d sugra | paired letters | $\kappa^\partial_5=-\tfrac\eta2\kappa^{\rm tw}_5$ | formula only; twisted Hořava–Witten b.c. unknown |
 | $(H,1)$ | uniform $\eta$ | §3.1 | reached |
 | $(1,2)$ 4d CS, 4d $\mathcal N=2$ HT | Manin triple | one loop $=0$ [T0, T2]; exchange §3.3 | reached ($\mathfrak l\otimes\mathfrak l'$); odd channel by quadrature |
@@ -189,7 +197,6 @@ Verdict: obstruction. Replacement: treat $\mathbb C=\mathbb R^2$ as two real net
 ## 6. Open
 
 - R-symmetry terms $(\rho-1)r$, $\pm\tfrac12r^2$ of DGP (47), (72), (75).
-- The literal orientation check of $s_H$ for $H\ge2$.
 - 5d and 11d boundary comparison with sources.
 - Odd vertices in thm:bdry as a theorem: the $\kappa$-integral (§3.2) or an auxiliary $\tau$-edge.
 - Separate form-component b.c. (3d CS with WZW, self-paired 4d CS).

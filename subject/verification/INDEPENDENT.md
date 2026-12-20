@@ -1,4 +1,8 @@
-# Independent verification of the foundations text (sections s03–s08, s90)
+# Independent verification of the foundations text
+
+The current [v12 review](CANON.md) covers the 95 theorem environments, with the corrected star inverse, sign and parity qualifications, and wall census. The following reports retain the scope and failure records of their respective dates.
+
+## First pass (sections s03–s08, s90)
 
 Code: `vlib.py` (exact rational forms, own Ω^κ), `vnum.py` (vectorised Ω^κ, Kirchhoff tree-averaged currents), `vperiod.py` (projective DE / mpmath periods). No import of `code/htk` except `v8_htk_column.py`.
 Time: wall seconds under `atlas/guard.py`, shared machine (load average 40–180 on 14 cores).

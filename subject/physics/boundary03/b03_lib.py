@@ -90,10 +90,13 @@ def admissible(nv, E, root, W, rho):
     if 2 * n + m2 != N - 1:
         return False
     full = N - (nv - len(F2))
-    sigs = [s for s in product((1, -1), repeat=N) if ell_signed(range(N), E, s, F2) == full]
+    plus = (1,) * N
+    # With a fixed normal vertex the all-positive image has full rank
+    # on the connected graph and minimum rank on every subset.
+    sigs = [plus] if F2 else [s for s in product((1, -1), repeat=N)
+                             if ell_signed(range(N), E, s, F2) == full]
     if not sigs:
         return False
-    plus = (1,) * N
     for r in range(1, N):
         for A in combinations(range(N), r):
             l01 = ell_signed(A, E, plus, {root})
@@ -121,17 +124,18 @@ def canon(nv, E, root, W):
 
 def enumerate_class(nv, N, b, rho):
     r"""all connected loopless multigraphs, nv vertices, N edges, root 0, boundary-plane vertices W = 1..b,
-    non-W degree >= 2 (a bulk leaf violates (MA)), up to role-preserving isomorphism; returns (admissible, #candidates).
+    degree >= 2 outside the normal fixed set (a bulk leaf violates (MA)), up to role-preserving isomorphism; returns (admissible, #candidates).
     Edges oriented low -> high (orientation is absorbed by eta: (e, eta_e) ~ (reversed e, -eta_e) up to (-1)^D)."""
     pairs = [(i, j) for i in range(nv) for j in range(i + 1, nv)]
     W = tuple(range(1, 1 + b))
+    fixed = roles(nv, 0, W, rho)
     seen, out = set(), []
     for E in combinations_with_replacement(pairs, N):
         deg = [0] * nv
         for a, c in E:
             deg[a] += 1
             deg[c] += 1
-        if any(deg[v] < 2 for v in range(nv) if v not in W) or any(deg[v] < 1 for v in W):
+        if any(deg[v] < (1 if v in fixed else 2) for v in range(nv)):
             continue
         if not connected(nv, E):
             continue

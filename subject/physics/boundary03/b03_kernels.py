@@ -74,10 +74,10 @@ for (lab, n, nv, N, b, rho) in CLASSES:
     if len(out) <= 8:
         for E in out:
             print("        %s" % E)
-check("E1 one loop: C_3 (root integrated in u) and C_4 (root on boundary) are the only b = 0 graphs; 3 (b=1), 8 (b=2)",
-      [len(graphs[c[0]][5]) for c in CLASSES[:4]] == [1, 1, 3, 8])
-check("E2 two loops, b = 0: Theta_222 (2 root classes, root in u), Theta_133 (2) + Theta_223 (3) (root on boundary)",
-      len(graphs[CLASSES[4][0]][5]) == 2 and len(graphs[CLASSES[5][0]][5]) == 5)
+check("E1 one loop: C_3 (root integrated in u) and C_4 (root on boundary) are the only b = 0 graphs; 5 (b=1), 15 (b=2)",
+      [len(graphs[c[0]][5]) for c in CLASSES[:4]] == [1, 1, 5, 15])
+check("E2 two loops: 2 and 5 rooted theta graphs (b=0), 19 and 69 graphs (b=1)",
+      [len(graphs[c[0]][5]) for c in CLASSES[4:]] == [2, 5, 19, 69])
 
 print("-" * 110)
 print("[T] tangential factors, [N] normal factors, [F] full form")
@@ -98,7 +98,6 @@ def cycle_split(nv, E):
 
 
 stats = {}
-eta_cap = 7          # all 2^N eta for N <= 7; N = 8: uniform eta and 16 random eta
 for (lab, n, nv, N, b, rho) in CLASSES:
     out = graphs[lab][5]
     W = tuple(range(1, 1 + b))
@@ -119,9 +118,11 @@ for (lab, n, nv, N, b, rho) in CLASSES:
             s["split_match"] += (not th0) == sp_
         tab2 = sigma_table(nv, E, t, d[2])
         k = nfree(nv, d[2])
-        etas = list(product((1, -1), repeat=N)) if N <= eta_cap else \
-            [(1,) * N, (-1,) * N] + [tuple(rng.choice((1, -1)) for _ in range(N)) for _ in range(16)]
-        for eta in etas:
+        # Drop exterior components before the Walsh sum for dX_f = 0.
+        tab2 = {sig: (u, ex, {m: c for m, c in form.items() if m < 1 << N})
+                for sig, (u, ex, form) in tab2.items()}
+        tab2 = {sig: row for sig, row in tab2.items() if row[2]}
+        for eta in product((1, -1), repeat=N):
             th2 = direction_factor(tab2, eta, k, N)
             s["eta"] += 1
             s["normal_nonzero"] += bool(th2)

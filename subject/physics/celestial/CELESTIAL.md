@@ -137,5 +137,5 @@ Graph list at $\hbar^2$ with values:
 
 - Grassmann-orientation derivation of the per-loop sign of the defect fan from the BV action: here fixed by the Axiom ax:origin form and by associativity (NC1).
 - $c^{(2)}$ (bulk-box polygon), $b$, $\hat\lambda$-, $E$-, $F$-dependent $\hbar^2$ terms, $JJ$-type $\hbar^2$ terms: not computed.
-- $m\ge4$: axion and matter graphs (§3).
+- [All orders in the ordered gluon pole](polarized.md) excludes the extra axion and matter graphs allowed by the leg count in §3. Other channels remain open.
 - Three-loop form factors for an amplitude test of $f^{(2)}$.

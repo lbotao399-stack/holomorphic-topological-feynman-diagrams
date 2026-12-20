@@ -7,7 +7,7 @@ r"""Controls for B03.md (section 5).
     image propagators (odd vertex, plain source, exact Gamma moments), Schwinger integral exact (sympy): |I| = 1/2;
     wrong image sign eta = -1 -> 0, no image -> 1/8, thm:bdry at kappa = 0 (projected source) -> 0;
 [X] (0,3) failing controls: BC weight swapped (formula 'bc_swap') vs route 1, parity rule without (-1)^out;
-    quarter space with the root on the corner (one loop (Z1); two loops observed zeros);
+    quarter space with the root on the corner (one loop (Z1); two loops by the common time reduction in corner.md);
 [S] two-loop normal factors at even eta.
 
 usage (REPO root): PATH=/Users/libotao/MinerU/.venv/bin:$PATH \
@@ -214,7 +214,7 @@ for name, (nv, E, roots) in GRAPHS.items():
                     qz["fullnz"] += tot != {}
 check("X3 quarter space x^0 >= 0, u >= 0, root on the corner, one loop (C_4): Theta_0^img ^ Theta_1 = 0, all 16 eta ((Z1): Theta_1 = 0)",
       qz["n1z"] == qz["n1"], "%d/%d" % (qz["n1z"], qz["n1"]))
-check("X4 quarter space, root on the corner, two loops (observed, no proof here): Theta_0^img(eta) ^ Theta_1 = 0, full corner form = 0",
+check("X4 quarter space, root on the corner, two loops (common time reduction in corner.md): Theta_0^img(eta) ^ Theta_1 = 0, full corner form = 0",
       qz["n2nz"] == 0 and qz["fullnz"] == 0, "pair: %d/%d nonzero; full: %d/%d nonzero" % (qz["n2nz"], qz["n2"], qz["fullnz"], qz["full"]))
 print("-" * 110)
 print("[S] normal factors Theta_2(eta) of the two-loop root-on-boundary graphs at even eta (chi_v = -1 on V^2_b), dX_f = 0")
