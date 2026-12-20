@@ -115,3 +115,16 @@ The closed b formula actually works at every integer n≥0: its base k=0 is exac
 
 The exact interval recursion and closed rim coefficient have also been replayed at the physical q=17/2 pole, including a nonunit rim index. The four powers of pi above bound the space of possible values; this theorem alone does not give the complete weighted W5 difference.
 
+## Exact finite harmonic quadrature
+
+Set y=(n+λ)² and put D(y)=∏_(a≥0)(y−a²)^(m_a), with the half-grid pole set 0≤a<λ. At a=0 take m₀=floor([d+floor(d/2)]/2), because the rational mode is even in x; at positive integer a use m+floor(d/2), at other positive half-grid a use d=m−1. Then D(y)R(n)=P(y) is a polynomial of degree less than deg D (because the mode series is summable). Interpolate P at y_j=(j+λ)² for j=0,…,deg D−1. The mode sum is a finite exact quadrature: weight w_j is the ordinary harmonic sum of D(y_j) times the j-th Lagrange basis polynomial over D(y). Each such harmonic sum is evaluated once by partial fractions in y, then by splitting (x²−a²)^(-k) into opposite x poles. Their odd-order pieces telescope and their even-order pieces use only the explicit ζ(2), ζ(4), ζ(6), … basis. No symbolic guesswork or regulator is necessary.
+
+The [exact harmonic quadrature replay](hepp_wheel_exact_harmonic_quadrature.py) implements this functional with exact rational arithmetic and caches it for a fixed (q,m). At physical q=17/2 and m=5, the common template has degree 80. A single actual mode evaluates by the interval dynamic with closed Gegenbauer coefficients; no symbolic partial fractions are repeated for each scalar input. The guarded replay compares four exact masters. In particular, the heavy convergent q=17/2 example with spokes (3,3,7/2,3,3) and rims (5,5,5,5,7), for which the under-precise Laurent exploration incorrectly showed zero, is
+
+    pi² [
+      5280902423512222592/44166999751875
+      − (29298986534912/1011635625) ζ(2)
+      − (63411934205007/954204160) ζ(4)
+    ].
+
+Its terms cancel to a small positive value, about 3.59809·10^−13. The rational functional reproduces the independent high-precision Laurent modular value 20175407 at modulus 100000007 with assigned sqrt(pi)=137 and corresponding even zeta powers, and the simpler exact controls match full Laurent arithmetic. The remaining weighted six-loop W5 combination can be evaluated by applying the **same** 80-mode functional to the actual summed mode values. The large weighted coefficient extraction is in progress and is not represented as already evaluated.
