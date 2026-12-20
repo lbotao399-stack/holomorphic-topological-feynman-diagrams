@@ -17,7 +17,7 @@ The calculations here run from local operators to the gravitational action.
 * [Magnetic horizon, entropy and Page lattice](horizon.md) and [common-centre fluxes and Bethe signs](twist.md).
 * [Bethe root complementation](complement.md), [the extra pole branches](branches.md) and [a genus-two character](characters.md).
 * [Octahedron recurrence](octahedron.md), [generic vacua at arbitrary ABJ ranks](vacua.md) and [rectangular and mobile mass-deformed vacua](mass_vacua.md).
-* [Mobile Bethe roots and the MacMahon bound](mobile.md), [Hermite splitting and the two conifold chambers](mobile_lift.md).
+* [Mobile Bethe roots and the MacMahon bound](mobile.md), [Hermite splitting and the two conifold chambers](mobile_lift.md) and [three mobile pairs](intersection.md).
 
 ## The first rank-dependent states
 

@@ -106,7 +106,8 @@ $C_g+\ell_g-1$. For two pairs in total the lengths are both
 one, so $2k/h$ must be a positive even integer for the
 orbits to agree. The gap is at least two. Thus the construction
 exhausts the bound through two mobile pairs. It also proves
-equality through three pairs unless $h=2k$.
+equality through three pairs unless $h=2k$. The
+[intersection calculation](intersection.md) treats that case.
 
 For (1) there are three possibilities using only odd intervals.
 They give the first three terms. A single mobile pair and
