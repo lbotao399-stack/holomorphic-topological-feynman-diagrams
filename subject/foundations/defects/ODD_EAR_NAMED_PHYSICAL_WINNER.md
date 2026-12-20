@@ -1,5 +1,8 @@
 # Named rank-seven physical assignment with a strict finite-width certificate
 
+> **Normalization audit:** Absolute prefactors of articulated assemblies are provisional pending a comparison between the original real Schwinger measure and the closed surrogate. Relative ratios and standalone blocks are separate. See the [index notice](../../../HT_EXACT_REDUCTIONS.md).
+
+
 Use the simple rank-seven glued topology of [the odd-ear gluing proof](DETACHED_ODD_EAR_MARK_GLUING.md). The first K4 has edge order (01,02,03,12,13,23), passive ear directed (04,41), and reference hol source (−1,+1,0,0,0). The second K4 has edge order (45,46,47,56,57,67) with local reference source at 4,5; append high edge r0. The following **single** set of physical edge labels has a nonzero full inward lower-chain amplitude:
 
     odd core K4:  (D,D,N,D,D,N),
