@@ -1,6 +1,6 @@
 # Reduced exact closed integral and rigorous interval for the named rank-eleven coefficient
 
-> **Normalization audit:** Absolute prefactors of articulated assemblies are provisional pending a comparison between the original real Schwinger measure and the closed surrogate. Relative ratios and standalone blocks are separate. See the [index notice](../../../HT_EXACT_REDUCTIONS.md).
+> **Normalization correction:** The absolute values here use the original real Schwinger convention. See the [measure conversion](ARTICULATION_ORIGINAL_MEASURE_NORMALIZATION.md); relative ratios and whole-graph finite-width error bounds are unchanged.
 
 
 Use the named fully image-summed k=2 graph and reference source of MULTI_EAR_NAMED_PHYSICAL_FAMILY.md. The closed formula below is for the actual named label's **localized** coefficient, not just its purely signed reference term. It contains the mixed term in a bounded normalized expectation with no remaining Gaussian integrals or Schwinger cutoff. No elementary evaluation of that expectation is asserted. An independent one-dimensional conductance elimination gives a standard beta–hypergeometric representation if preferred for quadrature.
@@ -48,10 +48,10 @@ This normalization is exact from DETACHED_K4_EXACT_E_COEFFICIENT.md and the elem
 
 Then the exact **named physical rank-eleven localized magnitude** is the closed formula
 
-    |K_named| = (R₂/324)(1+2r)
-              = [E G₂ + 2 E(G₂ F_M)]/6480.
+    |K_named| = (R₂/81)(1+2r)
+              = [E G₂ + 2 E(G₂ F_M)]/1620.
 
-Here the physical central stencil E+2M and two doubling ear chords cancel the factor 1/4 from gluing, and the two named leaf magnitudes each equal 1/6. In particular this is not a formula for the old fixed singly reflected signed coefficient. The cube/simplex domains, positivity and explicit elementary integrands determine the mixed addition without an open choice of regulator or normalization.
+Here the physical central stencil E+2M and two doubling ear chords each contribute a factor two; the original-measure articulation factor is one, and the two named leaf magnitudes each equal 1/6. In particular this is not a formula for the old fixed singly reflected signed coefficient. The cube/simplex domains, positivity and explicit elementary integrands determine the mixed addition without an open choice of regulator or normalization.
 
 For an optional further analytic elimination before the normalized expectation, fix the other conductances and angles and set A0=C+Σ c_i, Δ0=Δ_M|_{a=0}, S0=4x+4z+p+q. The exact mixed integrand in the remaining original a variable is proportional to the sum of I0 and I1 with the two positive coefficients of N(a), where
 
@@ -71,4 +71,4 @@ There is also a simple completely explicit positive lower margin, not merely str
 
     r > (9/256)(5/576)(1/9)(1/10)(1/7938) > 10^−10.
 
-Thus the named localized magnitude is strictly bracketed by R₂(1+2·10^−10)/324 and R₂(1+sqrt 2)/324. The lower margin is deliberately conservative; no numerical quadrature was used in this bracket. The exact algebra, probabilities and hypergeometric parameters are checked by check_rank11_named_mixed_reduction.py. At the previously specified finite width δ/A≤10^-610 the omitted-prefix error is still <10^-12; none of the exact integral identities asserts equality to the finite-width amplitude.
+Thus the named localized magnitude is strictly bracketed by R₂(1+2·10^−10)/81 and R₂(1+sqrt 2)/81. The lower margin is deliberately conservative; no numerical quadrature was used in this bracket. The exact algebra, probabilities and hypergeometric parameters are checked by check_rank11_named_mixed_reduction.py. At the previously specified finite width δ/A≤10^-610 the omitted-prefix error is still <10^-12; none of the exact integral identities asserts equality to the finite-width amplitude.
