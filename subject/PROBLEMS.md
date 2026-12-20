@@ -179,6 +179,8 @@ Higher couplings of the quantum line from ordered Ward integrals; other defect f
 
 2026-12-20 — The [M2 fusion calculation](physics/m5/fusion.md) recovers the two exchanged line spectra as signed complements among the $(N+M)$th roots of unity. At three sheets the [screening orders](physics/m5/channels.md) distinguish the two highest-root copies, including after taking simple quotients. At $(3,4)$ their exchange eigenvalues are $\pm\exp(5\pi\mathrm i/7)$. [Cyclotomic checks](physics/m5/fusion.log) and [charged null relations](physics/m5/channels.log).
 
+2026-12-20 — At all coprime ranks the [ordered screening periods](physics/m5/valleys.md) span the full fusion of the highest-root line with every simple charge. [A finite upper bound](physics/m5/bound.md) and [the independent null tests on the walls](physics/m5/walls.md) give descent even at intersections. [Exact replay](physics/m5/valleys.log) and [three-sheet wall ratios](physics/m5/general.md).
+
 **C6 (Open–closed and Kodaira–Spencer)** [partial] (Paper II)
 The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange graphs on $\mathbb C^3$; fifth-order matrix elements on $\mathbb C^{3|2}$ and the fourth-order colour-valued square on $\mathbb C^{4|1}$.
 

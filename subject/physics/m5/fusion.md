@@ -20,7 +20,7 @@ $$
  h_\lambda=\frac t2\langle\lambda,\lambda\rangle-(1-t)\langle\rho,\lambda\rangle .
 $$
 
-**The fusion multiplicities of the irreducible line modules are the level-$M$ affine multiplicities on these labels.** There is an integer screening count for every channel. When the sum of the input weights remains at level $M$, the unscreened channel occurs once. [Three sheets](channels.md) give explicit contour representatives, including two inequivalent intertwiners with the same output charge.
+**The fusion multiplicities of the irreducible line modules are the level-$M$ affine multiplicities on these labels.** There is an integer screening count for every channel. When the sum of the input weights remains at level $M$, the unscreened channel occurs once. With $\lambda=\theta$ the [ordered periods](valleys.md) span every allowed simple channel by [the universal bound](bound.md) and [the wall calculation](walls.md). [Three sheets](channels.md) give two inequivalent intertwiners with the same output charge.
 
 ## Identification and the sheet polynomial
 
