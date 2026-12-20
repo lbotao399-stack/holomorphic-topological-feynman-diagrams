@@ -10,7 +10,7 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 
 | paper | statements | reproduced (qualified) | not reproduced | inapplicable | REPO disagrees |
 |---|---|---|---|---|---|
-| arXiv:2611.24160 (sources/LLC_main.tex) | 215 | 164 (54) | 33 | 15 | 3 |
+| arXiv:2611.24160 (sources/LLC_main.tex) | 215 | 171 (55) | 26 | 15 | 3 |
 | arXiv:2207.14321 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (Operatope) | 73 | 59 (11) | 0 | 8 | 6 |
 | arXiv:2401.08113v4 Wang | 31 | 18 (6) | 0 | 5 | 8 |
 | arXiv:2403.13049 Gaiotto–Kulp–Wu | 60 | 47 (15) | 0 | 9 | 4 |
@@ -21,9 +21,11 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 | arXiv:2201.02595 Costello–Paquette | 50 | 22 (15) | 0 | 25 | 3 |
 | arXiv:2204.05301 Costello–Paquette | 36 | 22 (16) | 0 | 11 | 3 |
 | arXiv:2306.01039 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (semi-chiral) | 45 | 11 (4) | 0 | 29 | 5 |
-| total | 669 | 446 (150) | 33 | 142 | 48 |
+| total | 669 | 453 (151) | 26 | 142 | 48 |
 
 ## Subsequent reproductions
+
+2026-12-20 — [Multi-gravitons](../physics/gravitons/README.md) · B81, B84, B86–B87, B90–B91, B95. Corrected the extra scalar in the MAP transcription of B80. The [sharp bound at fixed rank](../physics/gravitons/fixed.md) is an additional calculation. The 26 remaining rows at this stage concern published sector data.
 
 2026-12-20 — [Semi-chiral finite ranks](../verification/v12finite/README.md) · 1,276 nonempty blocks with reflection understood, rational ranks, independent character projections. The higher differentials vanish throughout the stated ranges. The printed SU(2) representative at 12 has a Cartan coefficient 32 in its one-loop variation.
 
@@ -357,22 +359,22 @@ Companion repo = local read-only clone ~/claude_work/qlr_repo of quantum-lifts-r
 | B77 | eq-2-27 (8.7) | $\frac{ig}{64\pi^2}(C_{ARD}C_{BRE}+C_{BRD}C_{ARE})\partial c^D\delta^{EF}\partial\gamma^3_F$ | reproduced (ratio) · `n4_llc_check.log:7` · [n4_llc] PASS · b_1/a_1=−1 |
 | B78 | footnote, l.4077 | $\frac{i\sqrt2g^2}{16\pi^2}C^A{}_{RD}C^{BR}{}_E\bar\lambda^D\bar\lambda^E$ | reproduced (magnitude; phase via the LLC dictionary) · `subject/physics/norm_konishi.log:16-18` · [phys_konishi] PASS · \|Q_-(phibar psi_+)\| = \|kappa_K\|/(2 sqrt2) = sqrt2 g^2 T/(16 pi^2) from the Wess-Bagger Konishi anomaly; (g^2/64pi^2)*2*2/(-i/sqrt2) = i sqrt2 g^2/(16pi^2) |
 | B79 | l.4079 | $Q_2\|_{z=0}\ \text{prefactor}\ -\frac i{48(32\pi^2)^2};\ \deg_\theta 6-6=0$ | `n4_llc_check.log:5 (a_2=−1/48); ternary_product.py:286,403` · [n4_llc] PASS · [tern_prod] PASS |
-| B80 | eq-2-28 (8.8) | $Q_2(\beta_1\beta_2\beta_3)=-\frac{ig^2}{48(32\pi^2)^2}\sum_{S_3}CCC\,\partial\partial c\,\partial\partial c\,\gamma$ | `n4_llc_check.log:6; explore/twisted-holography-N4/README.md:2058` · [n4_llc] PASS · [tern_tree] PASS · a_2a_0/a_1²=−1/24; SU(2) check on 168 coefficients |
-| B81 | l.4086 | $-\frac{\sqrt2g^2}{6(32\pi^2)^2}\sum_\sigma\dots$ | not reproduced (N=4 two-loop component coefficient; no replay) |
+| B80 | eq-2-28 (8.8) | $Q_2(\beta_1\beta_2\beta_3)=-\frac{ig^2}{48(32\pi^2)^2}\sum_{S_3}CCC\,\partial\partial c\,\partial\partial c$ | `n4_llc_check.log:6; explore/twisted-holography-N4/README.md:2058` · [n4_llc] PASS · [tern_tree] PASS · a_2a_0/a_1²=−1/24; SU(2) check on 168 coefficients · [corrected MAP transcription](../physics/gravitons/components.md). No residual scalar in (8.8). |
+| B81 | l.4086 | $-\frac{\sqrt2g^2}{6(32\pi^2)^2}\sum_\sigma\dots$ | reproduced (qualified) · [physical conversion](../physics/gravitons/components.md) and [six signs](../physics/gravitons/components.log) using the printed field dictionary. |
 | B82 | eq-2-58 (9.3) | $Q_0\mathrm{Tr}(dC)^p=0$ | inapplicable (trace-cyclicity identity at tree level; no loop kernel) |
 | B83 | eq-graviton-odd-factor (9.4) | $3n-(n+1)=2n-1>0;\ \ge2(n+1)>3$ | reproduced (arithmetic) · `subject/literature/repro_llc_arithmetic.log:5` · [lit_llc] PASS · 3n-(n+1) = 2n-1 > 0 and 2(n+1) > 3 for n >= 1 |
-| B84 | b-00630, eq-2-60 (9.5) | $Q_nG=0\ \forall n$ | not reproduced (graviton closure at all orders; no replay) |
+| B84 | b-00630, eq-2-60 (9.5) | $Q_nG=0\ \forall n$ | reproduced · [all orders and jets](../physics/gravitons/README.md), [odd delta replay](../verification/v12graviton/checks.log). |
 | B85 | eq-multigraviton-closure (9.2) | $\mathbf Q(G_1\star\cdots\star G_m)=0,\ \mathcal O\|_{\hbar=0}=\prod G_i$ | reproduced (instance) · `ternary_product.py:382-407; explore/twisted-holography-N4/README.md:2076-2100` · [tern_prod] PASS · m=3, SU(2), through ħ³ |
-| B86 | eq-scalarfermionQ1 (9.10) | $Q_1(AB)=\frac{g^2}{32\pi^2}C^X{}_{RD}C^{YR}{}_E\gamma^1_X\gamma^2_Y\partial c^D\partial c^E$ | not reproduced (N=4 component coefficient; no replay) |
-| B87 | local-ch8-graviton-component-extraction (9.8) | $factor -\tfrac12$ | not reproduced (component extraction factor; no replay) |
+| B86 | eq-scalarfermionQ1 (9.10) | $Q_1(AB)=\frac{g^2}{32\pi^2}C^X{}_{RD}C^{YR}{}_E\gamma^1_X\gamma^2_Y\partial c^D\partial c^E$ | reproduced · [two assignments and two scalar choices](../physics/gravitons/components.md), [replay](../physics/gravitons/components.log). |
+| B87 | local-ch8-graviton-component-extraction (9.8) | $factor -\tfrac12$ | reproduced · [left derivative and both slots](../physics/gravitons/components.md), [replay](../physics/gravitons/components.log). |
 | B88 | b-00658 (9.9) | $Q_0B=-iC^{XYZ}\gamma^2\gamma^2\gamma^3=0$ | inapplicable (tree-level identity; no loop kernel) |
 | B89 | eq-2-65 (9.11) | $\frac g{32\pi^2}C_D{}^{XY}\partial c^D\partial\gamma^1_X\gamma^2_Y;\ \frac i{32\pi^2}\cdot\tfrac12\cdot ig\cdot(-2)(-1)(-1)$ | `ternary_product.py:144-150` · [tern_prod] PASS · SU(2) component value −1 → +g/(32π²) |
-| B90 | eq-2-66 (9.14) | $Q_0[\hbar](A\star B)=-Q_1\mathcal O_0$ | not reproduced (ħ^1 descent relation; no replay) |
-| B91 | l.4223 | $\deg_\theta\mathcal O_0=5,\ \mathcal O_1=2$ | not reproduced (theta-degree count of a specific operator; no replay) |
+| B90 | eq-2-66 (9.14) | $Q_0[\hbar](A\star B)=-Q_1\mathcal O_0$ | reproduced · [Jacobi and spinor symmetry](../physics/gravitons/components.md), [all SU(2) and SU(3) colour entries](../physics/gravitons/components.log). |
+| B91 | l.4223 | $\deg_\theta\mathcal O_0=5,\ \mathcal O_1=2$ | reproduced · [component counts](../physics/gravitons/components.log) and [proof](../physics/gravitons/components.md). |
 | B92 | eq-finiteexample (9.15) | $A\star B=AB+\hbar\frac g{32\pi^2}C_D{}^{XY}\partial c^D\partial\gamma^1_X\gamma^2_Y\ \text{exactly}$ | reproduced (partial) · `ternary_product.py:144-150` · [tern_prod] PASS · ħ¹ term only |
 | B93 | b-00699 (9.33), eq-first-page-series (9.32) | $d_1=\pi_0Q_1i_0,\ d_2=\pi_1\pi_0(Q_2-Q_1h_0Q_1)i_0i_1,\ d_3=\dots$ | inapplicable (homological-perturbation definition of d_r) |
 | B94 | eq-page-transfer (9.22) | $\hbar\mathbf Q^{(r+1)}=\pi_r(\mathbf Q^{(r)}-d_r)[1+h_r(\cdot)]^{-1}i_r$ | inapplicable (homological-perturbation transfer formula (definition)) |
-| B95 | eq-ch9-canonical-subquotient (9.40), eq-ch9-fortuitous-rank-bound (9.42) | $\sum_r\mathrm{rk}\,d_r^k\le\dim\mathrm{BPS}^k_{\hbar^0}-\dim M^k=\dim F^k$ | not reproduced (general rank bound; no replay) |
+| B95 | eq-ch9-canonical-subquotient (9.40), eq-ch9-fortuitous-rank-bound (9.42) | $\sum_r\mathrm{rk}\,d_r^k\le\dim\mathrm{BPS}^k_{\hbar^0}-\dim M^k=\dim F^k$ | reproduced · [canonical quotient from divisible cochains](../physics/gravitons/pages.md), [mixed bases and exact ranks](../physics/gravitons/pages.log). |
 | B96 | ch9-general-graph-bound (9.43), ch9-antifield-count (9.44) | graph and antifield bounds | reproduced · [Cycle rank on the passive subnetwork including the marked edge and componentwise antifield counts](../physics/chiral/selection.md). [Replay](../physics/chiral/selection.log). |
 | B97 | eq-ch8-transfer-lowering (9.45) | $\ell r+(m+1)-(\ell-1)r=r+m+1$ | reproduced (arithmetic) · `subject/literature/repro_llc_arithmetic.log:5` · [lit_llc] PASS · symbolic |
 | B98 | l.4613 | $2(E+J_L)=2\Theta+3(n_++n_-);\ w_{IR}=q_A+q_B+2(n_++n_-)$ | reproduced (first part) · `code/holography/charges.py:22-35` · [charges] PASS · w_IR not |

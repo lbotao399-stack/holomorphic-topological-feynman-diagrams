@@ -1,0 +1,19 @@
+incidence and dx tests 460082, forbidden 458542, independent 310
+two-base graphs m=2..50 saturate and every tested extra repeated link vanishes
+negative control on 2 leaves at 2 loops: changing dtheta within leaf 1 restores full rank
+LLC delta 8 coefficients, propagator, b-c and 9 scalar-fermion channels passed
+9 ordered polarizations give the oriented odd difference or zero
+one-loop odd sign -1, two-loop ordered signs before tr(t_A t_B): [0, 2, -2, 0]
+interchanging integration order alone reverses the two nonzero signs
+fan transfer with independent final X,Y momenta: m=2..12 passed
+individual derivative slots: m=2..7 passed, 5 sign and 4 factorial controls failed as required
+32 matrix power derivatives through d=8, including zero tests, passed
+SU(2) m=2 coefficient in units of -i (g/(32 pi^2))^(2m-3): 2
+SU(3) m=3 coefficient in units of -i (g/(32 pi^2))^(2m-3): 4
+SU(4) m=4 coefficient in units of -i (g/(32 pi^2))^(2m-3): 243/5
+SU(5) m=5 coefficient in units of -i (g/(32 pi^2))^(2m-3): 12288/7
+SU(6) m=6 coefficient in units of -i (g/(32 pi^2))^(2m-3): 1953125/14
+SU(7) m=7 coefficient in units of -i (g/(32 pi^2))^(2m-3): 226748160/11
+SU(8) m=8 coefficient in units of -i (g/(32 pi^2))^(2m-3): 1453335156105/286
+SU(9) m=9 coefficient in units of -i (g/(32 pi^2))^(2m-3): 277076930199552/143
+SU(3) quartic, quartic, quadratic direct contraction in units of i (g/(32 pi^2))^3: -2 -2 sum -4
