@@ -4,7 +4,7 @@ from sympy import QQ, I, cancel, expand_complex, factor, im, pi, re, rem, symbol
 from sympy.polys.fields import field
 
 
-def mode():
+def background():
     # z = i psi_1. After extracting explicit factors of i each rational
     # coefficient lives in QQ(y,z); conjugation sends z to -z.
     F, y, z = field("y,z", QQ)
@@ -43,6 +43,37 @@ def mode():
     assert not (G + a * b / z**2).diff(y) + (H + a * d / z**2 - J - b * d / z**2) / 2
     assert (1 + 3 * s * y**4 + C) / (1 + C) * w1 * w2 / 16 == (1 - y * y) * R / 4
 
+    return (
+        F,
+        y,
+        z,
+        bar,
+        real,
+        sq,
+        s,
+        R,
+        q,
+        D,
+        C,
+        b2,
+        P,
+        w1,
+        w2,
+        V,
+        a,
+        b,
+        d,
+        G,
+        H,
+        J,
+        K,
+    )
+
+
+def mode():
+    _, y, z, bar, real, sq, s, R, _, D, _, b2, P, w1, w2, V, a, b, d, G, H, J, K = (
+        background()
+    )
     A = (1 - s) / (1 + z)
     X = A * y * (z / R + 3 / D)
     U = 2 * A / R

@@ -205,5 +205,8 @@ in [Closset et al. (1.7)–(1.8)](https://arxiv.org/abs/1205.4142).
 The positive operator proof alone does not supply these extra
 physical inputs.
 
+The [relative mode](contact.md) and [sphere rotations](flavour_norm.md)
+give both real responses independently in massive IIA.
+
 Run `python subject/physics/abjm/fermi.py` with SymPy.
 [Algebra](fermi.py) · [Results](fermi.log)

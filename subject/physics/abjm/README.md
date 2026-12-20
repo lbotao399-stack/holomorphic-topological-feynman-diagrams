@@ -12,6 +12,7 @@ The calculations here run from local operators to the gravitational action.
 * [Supersymmetric strings and fluctuation masses](strings.md), [a pole-to-equator string](string_flow.md) and [pulsating strings and scattering](pulsating.md).
 * [Positive Fermi gas at large rank](fermi.md) and [trial charges and the crossover Hessian](response.md).
 * [Massless RR and NS vector](vector.md) and [the bulk relative current and its contact term](contact.md).
+* [Sphere rotations and their sourced fluxes](flavour.md) and [the full flavour kinetic integral](flavour_norm.md).
 
 ## The first rank-dependent states
 
