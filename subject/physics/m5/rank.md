@@ -110,6 +110,8 @@ The inverse assignment identifies this quotient with the continued source divide
 
 The additional ideal on $N$ sheets has no weight below $M+1$, and its weight-$M+1$ part is at most one-dimensional, by the word description of $I_M$. If $a$ is nonintegral, the coefficient of $:(J_1/d)^{M+1}:$ in $F_{a,M+1}$ is $\binom a{M+1}a^{M+1}\ne0$. This proves independently that the membrane state is nonzero and singular. If $a$ is a positive integer, $F_{a,M+1}=0$ as an operator coefficient, so the **whole** additional ideal is zero.
 
+At coprime ranks the [ground-state bound](zhu.md) proves that these quotients are already simple. At general ranks see the [full zero-mode algebra](common.md) and the [integer membrane spectrum](segments.md).
+
 ## Wick replay
 
 [rank.py](rank.py) takes factors with scalar derivative one and computes the vacuum products without using the exchange map. On the fractional side the current in an exponential derivative is $C J_j$ of level $1+a$, on the ordinary side it is $J_j'/d'$ of level $a(a+1)$. For the exponential derivative of order $s$ on one sheet the recursion starts at one and applies the sum of the derivative and multiplication by that sheet's current. For a prefix at derivative power $p$, an additional drop $h$ weights the order-$s$ result by $\binom{a}{s}\binom p{h-s}$ and differentiates it $h-s$ times. On the ordinary side use order one in place of $a$ in the binomial. Pair derivatives of orders $i,j$ at distinct points with the sheet level times $(-1)^i(i+j+1)!/(z-w)^{2+i+j}$. The check keeps every prefix power at every point until the last sheet.

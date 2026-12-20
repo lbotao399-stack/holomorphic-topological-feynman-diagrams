@@ -173,6 +173,8 @@ Higher couplings of the quantum line from ordered Ward integrals; other defect f
 
 2026-12-20 — For [stacks of ranks $N,M$](physics/m5/rank.md), $y/x=-(N+M)/N$, the oriented M2 period identifies the single ideal to impose on each side for rank exchange. The two current algebras modulo these ideals are isomorphic. No coprimality or simple-quotient assumption enters. [Wick replay](physics/m5/rank.log) at two, three and four points.
 
+2026-12-20 — The [ground-state equations](physics/m5/zhu.md) show that this quotient is simple for coprime ranks. The [zero-mode algebra](physics/m5/common.md) is reduced at all ranks, including intersections. The [oriented M2 spectrum](physics/m5/segments.md) selects its integral characters. At ranks three and four the two weight $-3/7$ states have monic cubic eigenvalues $-15/32,-21/32$.
+
 **C6 (Open–closed and Kodaira–Spencer)** [partial] (Paper II)
 The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange graphs on $\mathbb C^3$; fifth-order matrix elements on $\mathbb C^{3|2}$ and the fourth-order colour-valued square on $\mathbb C^{4|1}$.
 
