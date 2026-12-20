@@ -28,3 +28,21 @@ Every retained summand is algebraic and has only removable measure-weighted axis
 
 The [Python replay](remaining_nonplanar_entry10_fourier_tail.py) compares 68 coefficients to direct independent quadrature over four shapes, including a near-coincident and an axis-endpoint shape, and checks the pointwise finite-prefix enclosure numerically. The integrated error estimate above is analytic, not inferred from the comparison.
 An independent periodic trapezoid replay on five shapes also agrees with the coefficient series; worst absolute residual is below 5e-13, including a near-diagonal distance 0.0003. The inequality itself is analytic and does not rely on numerics.
+
+## Faster bound using the normal numerator (entry 10 specifically)
+
+The estimate improves to order \(N^{-3}\) without changing the truncation. Assume \(C_1\) bounds the numerator at zero azimuth in the form \(|\sum_m f_m|\le C_1d\), and \(C_M\ge\sup\sum_m |m f_m|\). The former bound holds here directly: the explicit normal numerator at \(\phi=0\) is the projection of the difference of two vectors at distance \(d\); the remaining numerator is bounded uniformly in orientation on every compact focal-trimmed chart. No smoothness across an axial endpoint is needed.
+
+For each \(j\), subtract the coefficient with \(m=0\) before bounding the signed sum. The elementary inequalities
+\[
+0\le c_j-r^m c_{j+m}\le c_j\,m\bigl(1-r+1/[2(j+1)]\bigr),\qquad m\ge0,
+\]
+follow by telescoping the \(m\) factors \(c_{j+k+1}/c_{j+k}=1-1/(2(j+k+1))\) and bounding \(1-r^m\le m(1-r)\). Consequently, denoting \(W=\rho_u\rho_v/h\), the affine tail integrand before the factor \(1/128\) is bounded at order \(j\) by
+\[
+c_j^2 e^{-4jd/L}\{(RC_1+C_M)d+RC_M/[2(j+1)]\}.
+\]
+Here \(W\le D/2\) by \(\rho_u\rho_v\le D^2/4\) and \(h\ge D/2\); hence \(W(1-r)\le d\) even as \(D\to0\). The two-plane integral of \(d\,e^{-4jd/L}\) is \(\pi L^3/(16j^3)\). Together with the previous two-plane integral without \(d\), and with \(c_j^2\le1/(j+1)\) and \(\sum_{j>N}j^{-4}\le1/(3N^3)\), this gives the stronger affine remainder
+\[
+\frac{\pi R^2}{3072N^3}\left[(RC_1+C_M)L^3+RC_M L^2\right].
+\]
+This bound uses the signed combination of Fourier modes at *each common* truncation index, not separate tolerances on differently truncated modes.
