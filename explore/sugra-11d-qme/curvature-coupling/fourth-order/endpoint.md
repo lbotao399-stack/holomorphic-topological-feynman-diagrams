@@ -14,7 +14,7 @@ Use [the relative comparison](STRONG.md) at unit coupling. The integrated symbol
 | 13 | 11,438,011 | 4 | 11,438,015 |
 | 14 | 22,900,075 | 8 | 22,900,083 |
 
-The quotient complex is exact at $m=11,12,13$. In particular every class of the [fourth-order residual](README.md) has a representative given by the ten operators on one positive twelve-input seed. The upper bound on the relative obstruction space is $4\,175\,046$. The [seven-input minor](SEVEN.md) gives $H^{12}(E(5|10),\mathfrak{sl}_5)_{25}=0$.
+The quotient complex is exact at $m=11,12,13$. In particular every class of the [fourth-order residual](README.md) has a representative given by the ten operators on one positive twelve-input seed. The upper bound on the relative obstruction space is $4\,175\,046$. The [seven-input minor](SEVEN.md) and the [eight-input minor](eight/) give $H^{12}(E(5|10),\mathfrak{sl}_5)_{25}=H^{13}(E(5|10),\mathfrak{sl}_5)_{25}=0$.
 
 ## Fixed positive length
 

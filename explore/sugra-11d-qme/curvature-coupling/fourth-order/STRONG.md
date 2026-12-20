@@ -10,7 +10,7 @@ $$
  H^{11}(E,\mathfrak h)_{25}=0.
 $$
 
-Thus the calibrated nine-input primitive **can** be taken with all of these conditions simultaneously. At the fourth order a relative boundary admits an eleven-input primitive with all the same conditions. An absolute boundary need not be a relative boundary. The distinction in degree seventeen is the image of $[\operatorname{tr}\Omega^2]H^{13}(E,\mathfrak h)_{25}$ for the curvature of the linear projection, by the [linear-field transgressions](README.md#relative-and-absolute-obstructions) and the degree-eleven vanishing below.
+Thus the calibrated nine-input primitive **can** be taken with all of these conditions simultaneously. At the fourth order a relative boundary admits an eleven-input primitive with all the same conditions. The [linear-field transgressions](README.md#relative-and-absolute-obstructions) leave a possible kernel $[\operatorname{tr}\Omega^2]H^{13}(E,\mathfrak h)_{25}$ in degree seventeen. The [eight-input calculation](eight/) now proves that this kernel is zero.
 
 ## The two filtrations
 

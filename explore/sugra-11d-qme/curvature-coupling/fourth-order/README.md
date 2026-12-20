@@ -1,6 +1,6 @@
 # Fourth order at the eleven-dimensional origin
 
-Independent Ward replay against [the source checkout](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/tree/a1dc46a2f5eaa455c510a14ff6879061e005c84d). The calculations use the flat holomorphic full-wedge heat contacts, no one-loop vertex, the scalar-free density lifts, and the volume and signs of the [third-order comparison](../third-order/comparison.md). The heat contact identity and translation cohomology comparison are inputs. The [degree-fourteen vanishing](../third-order/uniqueness/ambiguity.md) makes the class independent of the third primitive in the given grading. The [subdivision identity](subdivision.md) kills every linear vector insertion in the complete positive-loop contact. The [relative comparison](STRONG.md) allows the third primitive to obey the same derivative bounds as the second. This puts the fourth-order residual directly in a relative group of dimension at most $4\,175\,046$ by the [ten-operator calculation](endpoint.md). Fourth-order cancellation remains open.
+Independent Ward replay against [the source checkout](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/tree/a1dc46a2f5eaa455c510a14ff6879061e005c84d). The calculations use the flat holomorphic full-wedge heat contacts, no one-loop vertex, the scalar-free density lifts, and the volume and signs of the [third-order comparison](../third-order/comparison.md). The heat contact identity and translation cohomology comparison are inputs. The [degree-fourteen vanishing](../third-order/uniqueness/ambiguity.md) makes the class independent of the third primitive in the given grading. The [subdivision identity](subdivision.md) kills every linear vector insertion in the complete positive-loop contact. The [relative comparison](STRONG.md) allows the third primitive to obey the same derivative bounds as the second. This puts the fourth-order residual directly in a relative group of dimension at most $4\,175\,046$ by the [ten-operator calculation](endpoint.md). The [degree-thirteen vanishing](eight/) makes the passage to absolute cohomology injective on this group. Fourth-order cancellation remains open.
 
 ## The fourth coefficient
 
@@ -107,16 +107,21 @@ $$
 $$
 Indeed differentiation in $t$ of the trace of the $j$th curvature power at $t\omega$ gives this integrand after applying $Q$, by the Bianchi identity and cyclicity. On $\mathfrak h$ the primitives restrict to $-\operatorname{tr}(\omega^3)/3$ and $\operatorname{tr}(\omega^5)/10$, generating the scalar classes of degrees three and five.
 
-Filter by slots outside $\mathfrak h$. The second page consists of $H^p(E,\mathfrak h)_{25}\otimes H^q(\mathfrak h)$. The relative degrees below eleven vanish by the [momentum calculation](../third-order/uniqueness/weight25/#reduction-to-a-finite-laurent-complex), and [degree eleven](STRONG.md#degree-eleven-at-weight-twenty-five) and [degree twelve](SEVEN.md) vanish as well. Thus the only incoming arrow at $(17,0)$ starts at $(13,3)$ on page four. No earlier incoming differential reaches that source, and its earlier targets have scalar degree one or two. Multiplying the first transgression by a closed relative cochain computes the image. No differential leaves $(17,0)$. Consequently the obstruction in the original strict Ward problem vanishes exactly when the class of $R_4$ vanishes in
+Filter by slots outside $\mathfrak h$. The second page consists of $H^p(E,\mathfrak h)_{25}\otimes H^q(\mathfrak h)$. The relative degrees below eleven vanish by the [momentum calculation](../third-order/uniqueness/weight25/#reduction-to-a-finite-laurent-complex). [Degree eleven](STRONG.md#degree-eleven-at-weight-twenty-five), [degree twelve](SEVEN.md) and [degree thirteen](eight/) vanish as well. In particular the page-four source $(13,3)$ for the quadratic curvature transgression to $(17,0)$ is zero. All later sources vanish, and the earlier ones have scalar degree one or two. No differential leaves $(17,0)$. At total degree seventeen the only other possible contribution is $(14,3)$. It has no incoming differentials and only the indicated page-four transgression out. Thus there is an exact sequence
 $$
- \frac{H^{17}(E,\mathfrak h)_{25}}
- {[\operatorname{tr}\Omega^2]\,H^{13}(E,\mathfrak h)_{25}}.
+ 0\longrightarrow H^{17}(E,\mathfrak h)_{25}
+ \longrightarrow H^{17}(E)_{25}
+ \longrightarrow \ker\!\left(
+ H^{14}(E,\mathfrak h)_{25}
+ \xrightarrow{\ [\operatorname{tr}\Omega^2]\ }
+ H^{18}(E,\mathfrak h)_{25}
+ \right)\longrightarrow0 .
 $$
-Vanishing before the quotient would also give an eleven-input primitive obeying the simultaneous derivative conditions. No such primitive is assumed.
+In particular $\dim H^{17}(E)_{25}\le4\,175\,046+18\,096=4\,193\,142$. For the relative representative of $R_4$ cancellation in the original strict Ward problem is equivalent to the existence of an eleven-input primitive in $S$. This removes the curvature ambiguity without deciding whether $R_4$ is exact.
 
 ## Replay
 
-Run here with Python 3 and a SHA-256 checksum utility.
+Run here with Python 3, `python-flint`, a C++17 compiler and a SHA-256 checksum utility.
 
 ```sh
 python3 -I -B check.py | cmp - check.log
@@ -124,6 +129,7 @@ python3 -I -B strong.py | cmp - strong.log
 python3 -IB endpoint.py | cmp - endpoint.log
 c++ -O3 -std=c++17 seven.cpp -o /tmp/strict-seven
 /tmp/strict-seven < seven.txt | cmp - seven.log
+bash eight/replay.sh | cmp - eight/verify.log
 PYTHONPATH=../../../../code python3 -B subdivision.py | cmp - subdivision.log
 (cd ../.. && shasum -a 256 -c curvature-coupling/fourth-order/inputs.sha256)
 ```
