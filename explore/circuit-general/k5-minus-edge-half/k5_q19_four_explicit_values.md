@@ -27,3 +27,22 @@ Vertices are zero-based. In every row used, all 1,022 proper nonempty edge-subse
 - `k5_q19_explicit_two_more_values.py` reconstructs, evaluates, and asserts the first two values against the exact table; the normalized physical RHS manifest `k5-q19-two-more-exact-rhs.tsv` has SHA256 `548184a27cc881315a3d59be6bfa3911c1de7fbfbb4bc85086b4d1f6d3179eba`.
 - `k5_q19_explicit_second_value_layer.py` reconstructs, evaluates, and asserts the second two values; manifest `k5-q19-second-value-layer-rhs.tsv`, SHA256 `d024c438163f0e94eeb51b7bb9fd47417894a9b6e878ec3e3bed32d408158a3d`.
 - The position checker imports the established direct evaluator `k5_nonpositive_deficit_examples.py` and the geometry and cotree helpers. No global rank replay is required.
+
+## Two additional exact values from marked shifts
+
+Two further labels reduce by exact combinations of original marked rows. The first combination has two marks and the second has three. All lower-pole and upper-pole inputs in these identities are evaluated exactly.
+
+| q19 label | pi^5 coefficient | pi^7 coefficient |
+|---|---:|---:|
+| 2288837739 | -1583513921711/863345603248128000 | 14450391857/77757462316318720 |
+| 2279837829 | -14148896087/53959100203008000 | 635666009/23925373020405760 |
+
+For 2288837739 use M_4−2M_2 of q17 source 1188727728. The lower coefficient is −18/17 and its lower direct coefficient pair is (3933649/38843449344000, 61347/1202590842880). The 40 non-target upper terms include only two positive labels, 2288828739 and 2288828829 (unprojected left-side coefficients 2 and 1); the other 38 are direct. Physical RHS SHA256 `bdf7c7bdc37ca5cdc5831fbaa7b868d47838664c05a34c0299948e13bbb01dc7`, stored in `k5-q19-exact-marked-2288837739-rhs.tsv`.
+
+For 2279837829 use M_0−M_7−M_8 of q17 source 1178727828. The lower coefficient is also −18/17 and its lower direct coefficient pair is (162019/41104179200, −14624181/43980465111040). The 76 other upper terms include exactly three positive labels, 2279828829, 2288828739, and 2288828829, with unprojected left-side coefficient one each; the other 73 are direct. Physical RHS SHA256 `91cec574b0cbbc2f4c1d6c5d40788150d0601a4f760bd3230d6d5929485e23d2`, stored in `k5-q19-exact-marked-2279837829-rhs.tsv`.
+
+Both lower sources have exactly two zero deficits. The verifier tests all 125 original upper cotree tuples and the lower source against all 1,022 proper nonempty edge subsets, regardless of whether a particular mark combination cancels its contribution; minimum doubled margin is one in each case. Replay `k5_q19_two_explicit_marked_values.py 2288837739` and `k5_q19_two_explicit_marked_values.py 2279837829` (separate arguments pin the appropriate per-target RHS manifest).
+
+The later target 2279837829 is exactly 8/7 times 2288828739 in both coordinates. Together with 1289989272 vs 1289889282 these give two exact equalities after dividing by the product of the factorial factors Gamma(a_e). In both pairs the edge-index multiset replaces two 8s by 7 and 9, and the ratio Gamma(7)Gamma(9)/Gamma(8)^2 is 8/7. This is a verified pattern in two exact pairs, not a general equality or symmetry claim. Both marked targets were already members of the original 477, so the membership count remains 31,741; the improvement is six explicit new rational coefficient pairs.
+
+As an additional arithmetic check, replacing the direct conformal reference vertex 1 by vertex 2 reproduces every coordinate for the direct inputs 1189928892, 1279838919, and 2278828992. This is recorded in `k5_q19_exact_rhs_alternate_reference.py`.
