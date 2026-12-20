@@ -1,5 +1,7 @@
 # A convergent endpoint IBP reaching five negative-deficit orbits
 
+The [older all-integer span theorem](../three-stars/periods.md) already covers these periods. The five additional cases are additional to the screened reductions in this directory, not additional to that theorem.
+
 Use the same scalar graph \(G=K_{3,3}+01\), label order, and exact position-projective normalization as in [weighted factorization](WEIGHTED_SEPARATOR.md). This is a finite \(q=4\) reduction beyond the nonnegative-deficit angular route. Each of the five additional graph periods reduces exactly to previously covered three/four-constant classes. No new class of constants, and no complete negative-deficit algorithm, is asserted.
 
 ## Position identity and convergence
