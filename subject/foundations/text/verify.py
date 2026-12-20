@@ -8,6 +8,7 @@ import math
 import re
 from collections import Counter, defaultdict
 from fractions import Fraction
+from itertools import combinations, permutations, product
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -107,7 +108,62 @@ def d8():
     )
 
 
+def wall_order():
+    """Triangle 0→1→2→0, root 0, unit times, only direction 1 a wall.
+
+    The real source pairs on vertices 1,2 are (0,1) and (1,0). The wall
+    has eta=(-1,+1,+1). Suppress the common exponential exp(-4/3).
+    """
+    text = expand("main.tex")
+    assert r"\bigwedge_{a=0}^{D-1}\Theta^\sigma_a" in text
+
+    def det(rows):
+        result = 0
+        for perm in permutations(range(len(rows))):
+            sign = (-1) ** sum(x > y for x, y in combinations(perm, 2))
+            result += sign * math.prod(rows[i][j] for i, j in enumerate(perm))
+        return result
+
+    def direction(s, k):
+        b = [(-s[0], 0), (1, -s[1]), (0, 1)]
+        gram = [[sum(r[i] * r[j] for r in b) for j in range(2)] for i in range(2)]
+        assert det(gram) == 3
+        mean = [
+            Fraction(gram[1 - i][1 - i] * k[i] - gram[i][1 - i] * k[1 - i], 3)
+            for i in range(2)
+        ]
+        assert sum(x * y for x, y in zip(k, mean)) == Fraction(2, 3)
+        # Mean divided by i. Each term uses just one entry per direction.
+        flow = [sum(x * y for x, y in zip(row, mean)) for row in b]
+        c = (1, s[0], s[0] * s[1])
+        assert det([*zip(*b), c]) == 3
+        return b, flow, [x * y for x, y in zip(c, flow)]
+
+    total = defaultdict(Fraction)
+    for s in product((-1, 1), repeat=3):
+        data = [direction((1, 1, 1), (0, 1)), direction(s, (1, 0))]
+        for pair in combinations(range(3), 2):
+            rows = []
+            for e in range(3):
+                for a, (b, flow, _) in enumerate(data):
+                    row = [0] * 4
+                    row[2 * a : 2 * a + 2] = b[e]
+                    rows.append(row + [-flow[e] * int(e == j) for j in pair])
+            # Direct six-form: i squared, image weight, two half spaces,
+            # then the inverse square roots of the two Gram determinants.
+            raw = -s[0] * det(rows) / 12
+            # Cycle formula: the exterior order sign is (-1)^(3+2).
+            u, v = (d[2] for d in data)
+            i, j = pair
+            projected = s[0] * (u[i] * v[j] - u[j] * v[i]) / 12
+            assert raw == projected and raw != 0
+            total[pair] += raw
+    assert list(total.values()) == [Fraction(-2, 9), Fraction(2, 9), Fraction(-2, 9)]
+    print("wall triangle, 8 images, 3 time pairs, exp(-4/3) times", *total.values())
+
+
 if __name__ == "__main__":
     manuscript()
     coefficients()
+    wall_order()
     d8()
