@@ -27,8 +27,8 @@ $$
 The kernel has dimension $8\binom{n+3}{3}$ minus that rank. For
 example at length 13 the kernel has 128 classes. Of these 80
 dress the threshold and 48 dress the first excitation with exactly
-two gravitons. The latter 48 pass the first-order test. No assertion
-about their higher obstructions is used here.
+two gravitons. The latter 48 pass the first-order test and
+[lift at second order](second.md).
 
 ## A polynomial primitive
 

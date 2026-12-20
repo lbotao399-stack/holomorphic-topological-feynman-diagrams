@@ -191,7 +191,9 @@ $8\binom{n+2}{2}$ independent all-order survivors.
 This concerns leading terms without derivatives in the four-dimensional
 theory. The [one-loop obstruction](ward.md) to the excited cores
 takes values in the full jet complex. The [two-graviton calculation](dressing.md)
-determines its rank on all the above basis states.
+determines its rank on all the above basis states. At exactly two
+gravitons the [second differential](second.md) lifts every excitation
+above threshold.
 
 Run `python3 spectrum.py` here with `python-flint` and `sympy`.
 [Record](spectrum.log).

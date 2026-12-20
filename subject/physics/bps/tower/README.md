@@ -1,10 +1,10 @@
-# One-loop lifting of the rank-two black-hole tower
+# One-loop and two-loop lifting of the rank-two black-hole tower
 
 In the relative holomorphic twist of four-dimensional $\mathcal N=4$
 $SU(2)$ Yang–Mills theory let $O_n$ be the derivative-free primary
 of [Choi et al., (3.35)](https://arxiv.org/pdf/2304.10155v4).
-Here $n$ counts excitations. The order in the quantum differential
-is one throughout the lifting calculation.
+Here $n$ counts excitations. For the primary alone the
+first quantum differential gives
 
 $$
  [Q_1 O_0]=0,\qquad [Q_1 O_n]\ne0\quad(n\ge1)
@@ -46,8 +46,13 @@ The [two-graviton primitive](dressing.md) determines the rank on
 the **entire** derivative-free input. Every excitation $m\ge1$
 lifts with zero or one graviton. With two or more gravitons the
 first obstruction vanishes. Thus the rank at $Y=7+2n$ is $0,8,32$
-for $n=0,1,\ge2$, respectively. Higher obstructions for the
-multiply dressed excitations remain open.
+for $n=0,1,\ge2$, respectively.
+
+With **exactly two gravitons** the [second differential](second.md)
+is injective at every positive excitation. At length 13 the 160
+derivative-free classical classes split into 32 lifts at first order,
+48 lifts at second order and 80 all-order survivors. Higher obstructions
+with three or more gravitons remain open.
 
 ## The primary
 
@@ -238,6 +243,7 @@ python3 ward.py
 python3 descendants.py
 python3 spectrum.py
 python3 dressing.py
+python3 second.py
 python3 band.py
 ```
 
