@@ -1,5 +1,7 @@
 # Exact signed-line tetrahedra by a tensor chain
 
+The [older all-integer span theorem](../three-stars/periods.md) already covers these scalar periods by a common finite-part triangle reduction. The census below measures coverage of this independent termwise-convergent tensor-chain route, not first evaluation or first knowledge of the period span.
+
 The positive/zero-edge screen in [the previous packet](ZERO_EDGE.md) is not the last possible exact route. In the angular-moment reduction, a negative integer position power \(-m\) is the numerator \(|x-y|^{2m}\); it is **not** interpreted as a negative propagator variance or an undefined gamma factor. This packet evaluates the previously identified \(q=6\) example through this extra route.
 
 ## An explicit two-point tensor reduction
