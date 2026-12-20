@@ -62,6 +62,8 @@ $$
 $$
 In particular the two equal-weight states are separated by a cubic zero-mode difference of $3/16$.
 
+The [fusion calculation](fusion.md) identifies the corresponding simple modules and gives the [two independent ordered periods](channels.md) for the repeated sector.
+
 ## Lowest weight on the integer lattice
 
 Define $\delta=1$ if $g$ is even and $m,n$ are both odd, and $\delta=0$ otherwise. The lowest weight among the integer characters is

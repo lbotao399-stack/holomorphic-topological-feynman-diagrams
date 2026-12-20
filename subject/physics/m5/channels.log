@@ -1,0 +1,10 @@
+out 1 1 weight (-2*D + p)/(D + p) W0 0 power -(-2*D + p)/(D + p)
+out 2 2 weight 4*(-D + p)/(D + p) W0 0 power 2*p/(D + p)
+out 1 2 weight 3*(-D + p)/(D + p) W0 -p*(-D + p)*(-D + 2*p) power 1
+out 2 1 weight 3*(-D + p)/(D + p) W0 p*(-D + p)*(-D + 2*p) power 1
+out 0 0 weight 0 W0 0 power -2*(-2*D + p)/(D + p)
+W[-1] -p*x2*(-D + 2*p)/2 both level-two nulls vanish in the charged Fock module
+outgoing W[1] -p*(-3*D + 2*p)*(-2*D + p)*(u - v)/2
+W[1] W[-1] p**2*(-3*D + 2*p)*(-2*D + p)*(-D + 2*p)*(D + p)/6
+Selberg shift p*(-D + 2*p)/((-3*D + 2*p)*(-2*D + p))
+three choices of surviving W[-1] give full rank

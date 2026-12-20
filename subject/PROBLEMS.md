@@ -177,6 +177,8 @@ Higher couplings of the quantum line from ordered Ward integrals; other defect f
 
 2026-12-20 — The [single M2 relation](physics/m5/simple.md) generates the full maximal vacuum ideal at nonintegral order for $\gcd(N,M)>1$ and $(N+M)/\gcd(N,M)\ge\min(N,M)-1$, taking the smaller stack first. This uses the affine presentation in Jin, Theorem 1.1. [Root and mode checks](physics/m5/simple.log) include the boundary case and the three-component spectrum at $(4,6)$.
 
+2026-12-20 — The [M2 fusion calculation](physics/m5/fusion.md) recovers the two exchanged line spectra as signed complements among the $(N+M)$th roots of unity. At three sheets the [screening orders](physics/m5/channels.md) distinguish the two highest-root copies, including after taking simple quotients. At $(3,4)$ their exchange eigenvalues are $\pm\exp(5\pi\mathrm i/7)$. [Cyclotomic checks](physics/m5/fusion.log) and [charged null relations](physics/m5/channels.log).
+
 **C6 (Open–closed and Kodaira–Spencer)** [partial] (Paper II)
 The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange graphs on $\mathbb C^3$; fifth-order matrix elements on $\mathbb C^{3|2}$ and the fourth-order colour-valued square on $\mathbb C^{4|1}$.
 
