@@ -5,7 +5,7 @@ The calculations here run from local operators to the gravitational action.
 * [Rank-dependent states at every rank](fortuity.md), [the collision condition](collision.md) and [the full zero-flux calculation at $x^3$](cubic.md).
 * [Scalar trace relations at level two](relations.md) and [charged states from localization and current multiplets](completion.md).
 * [Jet cohomology](isotropic.md), [changing the levels](levels.md) and [magnetic completion](index.md).
-* [Conifold baryons](baryons.md), [unequal ranks](rectangular.md), [scalar cohomology and fluxes](flux.md) and [the massive IIA index](massive.md).
+* [Conifold baryons](baryons.md), [unequal ranks](rectangular.md), [scalar cohomology and fluxes](flux.md), [the massive IIA index](massive.md) and [its unequal-rank coefficients](unequal.md).
 * [Wrapped D2 mass](geometry.md), [Page periods](periods.md), [wrapped charges and rank duality](page.md), [sphere free energy](free_energy.md) and [continuum matrix saddle](saddle.md).
 
 ## The first rank-dependent states
