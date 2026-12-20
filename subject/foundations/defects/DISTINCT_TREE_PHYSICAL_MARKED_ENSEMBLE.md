@@ -32,9 +32,9 @@ where + is N and − is D. In particular the first entry has been changed from t
 
 Average the four actual physical amplitudes with positive weights 1/4. In the localized value, the mean coefficient vector of (E,U,V,W) is (1,0,0,0). Thus both leaves contribute their actual image-summed localized magnitude 1/6, the middle uses the marked E (normalized magnitude 1/24 at ℓ=0), and the distinct-site tree has surrogate factor 1/4 and original-measure factor one. At μ=1 the ensemble amplitude is, up to the same fixed common sign for all ℓ,
 
-    (1−κℓ²)/3456.
+    (1−κℓ²)/864.
 
-By [the exact marked-κ bracket](DETACHED_K4_MARKED_KAPPA_BRACKET.md), it has strict opposite signs at ℓ=1/2 and ℓ=1, with respective magnitude lower bounds (7/512)/3456 and (835/860160)/3456. The whole inward lower-chain error at fixed δ is bounded by the same high-pivot estimate applied separately to each actual physical label (not assigned to an already summed approximate coefficient). The positive average error is therefore <10^-9 for 0<δ/A≤10^-466, smaller than both localized margins. Hence the ensemble switches signs also at that named finite width. The exact constant is the subsequent localization limit, and the result is not a switch for any one fixed label.
+By [the exact marked-κ bracket](DETACHED_K4_MARKED_KAPPA_BRACKET.md), it has strict opposite signs at ℓ=1/2 and ℓ=1, with respective magnitude lower bounds (7/512)/864 and (835/860160)/864. The whole inward lower-chain error at fixed δ is bounded by the same high-pivot estimate applied separately to each actual physical label (not assigned to an already summed approximate coefficient). The positive average error is therefore <10^-9 for 0<δ/A≤10^-466, smaller than both localized margins. Hence the ensemble switches signs also at that named finite width. The exact constant is the subsequent localization limit, and the result is not a switch for any one fixed label.
 
 Exact combinatorial and arithmetic check: check_distinct_tree_physical_marked_ensemble.py verifies the global parity, the fixed-label bracket obstruction, the ensemble stencil, and both finite-width margin comparisons.
 
