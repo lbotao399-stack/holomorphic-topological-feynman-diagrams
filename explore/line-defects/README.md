@@ -1,5 +1,7 @@
 # Schwinger currents with fixed defect vertices
 
+The [M2 line calculation](m2-fusion/) fixes the five-dimensional Wilson fusion through the second transverse mode with arbitrary polynomial separation profiles. The ordered ghost jump recovers the two-loop bulk parameter relation.
+
 The [holomorphic curve calculation](curve-chain/README.md) gives the curved two-endpoint kernel, all-loop pole support and a finite series and parallel recursion.
 
 In four-dimensional Chern–Simons theory the [cubic Wilson-line calculation](wilson-cubic/README.md) evaluates the interaction touching three straight lines, including the transverse Fourier response and collision of a parallel pair.

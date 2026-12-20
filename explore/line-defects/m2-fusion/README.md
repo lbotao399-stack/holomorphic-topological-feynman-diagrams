@@ -1,0 +1,82 @@
+# M2 line fusion in five-dimensional holomorphic Chern–Simons theory
+
+Two real Wilson lines sit at $z=0$ and $w=0,\tilde w$.
+Use $dz\wedge dw$, the defining trace of rank $K$, and later
+times on the left. For the bulk loop parameter $\hbar$, Moyal
+parameter $e$ and traceless cubic coefficient $\alpha$, matching
+to [Gaiotto–Rapčák–Zhou](https://arxiv.org/abs/2309.16929v3)
+gives
+$$
+ \epsilon_1=\frac{\hbar}{4\pi^2},\qquad
+ \epsilon_2+\epsilon_3=-K\epsilon_1,\qquad
+ \alpha=\frac{\epsilon_2-\epsilon_3}{4},\qquad
+ e^2=-\epsilon_2\epsilon_3 .
+$$
+In particular the one-loop ghost jump and the first Wilson
+fusion coefficient give the same $\epsilon_1$. The linear and
+scalar commutators then recover the two-loop bulk equation
+$\alpha^2-e^2/4=K^2\hbar^2/(256\pi^4)$ for $K\ge3$. In rank two
+the traceless symmetric tensor vanishes.
+
+## Direct integrals
+
+* [Wilson graphs](kernels.md) give the complete mixed response
+  to $z,z^2$, with arbitrary line jets, and the single vertex
+  at every determinant power. Each of the two time orders of
+  a repeated line contributes half of the symmetrized result.
+* [Colour and coproduct](coproduct.md) derive the same answer
+  from the first commutator. The identity matrix couples to
+  $e\,t_{m,n}$. The [profile calculation](profiles.md)
+  extends the agreement to $zh(w),z^2h(w)$ for every polynomial
+  $h$, including regular terms in $\tilde w$.
+* [Ordered jump](jump.md) gives the full binary tensor on
+  arbitrary ghost polynomials and separates the two orientation
+  and normalization issues in earlier formulas.
+* [Scalar cubic](projection.md) determines the third-order
+  coefficient from two independent expansions of the fourth-order
+  equation. In the projected basis it is $-e\hbar^2/(1280\pi^4)$.
+
+## All orders
+
+The [bulk interaction](bulk.md) and [regular algebra](regular.md)
+are polynomial in each homogeneous degree on the same surface.
+At either $e=0$ specialization the scalar modes form a free
+central polynomial factor. Setting $e=0$ directly in the larger
+algebra would lose those observables.
+
+For the [supported formal-disc model](formal.md), the
+[filtration](filtered.md) and [rotation argument](rigidity.md)
+determine the restricted line algebra from the first-order
+calculation. The hypotheses on the supported observable model
+are explicit. The algebraic fusion homomorphism is determined
+by the low modes over the torsion-free family. The direct
+integrals do not establish existence of analytic Wilson fusion
+at arbitrary multiplicity and transverse order.
+
+## Replay
+
+Run with Python 3 and SymPy in this directory from a checkout
+including `deepen/moyal`, `deepen/deform/code` and `deepen/o3/code`.
+
+```bash
+set -eo pipefail
+for t in kernels coproduct heat moments sites projection chain
+do
+  python3 -B "$t.py" | cmp - "$t.log"
+done
+```
+
+| Check | Recorded output |
+|---|---|
+| Exterior products, beta moments and determinant derivatives | [kernels](kernels.log) |
+| Cyclic words, both orders, scalar shifts | [coproduct](coproduct.log) |
+| Heat normalization, Wick signs, colour units through rank four | [heat](heat.log) |
+| Ordered triangle and Laurent coefficients | [moments](moments.log) |
+| Independent site representation and triple coefficients | [sites](sites.log) |
+| Two theta topologies before trace reduction | [projection](projection.log) |
+| Exterior assignments, differential, cubical signs | [chain](chain.log) |
+
+Independent AI checks supplied the time-order, matrix-unit and
+site tests, the separate fourth-order contraction and the
+interval comparison. Each executable check above was replayed
+after integration.
