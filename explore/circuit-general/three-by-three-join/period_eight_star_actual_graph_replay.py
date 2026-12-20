@@ -63,7 +63,12 @@ def stripped(q,triples):
 
 q=4
 G=G6(8)
-for W in [[(2,2,1)]*8]:
+checks=[
+ {(3,0,0):Fraction(19721,11901391722000),(2,1,0):Fraction(-190764757,1771943803344000),(1,2,0):Fraction(808997221,1544690347200000)},
+ {(3,0,0):Fraction(45479,618872369544000),(2,1,0):Fraction(565021,477061793208000),(1,2,0):Fraction(-1595727409,12357522777600000)},
+ {(3,0,0):Fraction(-3581,69872686884000),(2,1,0):Fraction(3257167,534309208392960),(1,2,0):Fraction(-938899459,12357522777600000)}]
+for swapped in range(3):
+ W=[(2,2,1)]*(8-swapped)+[(2,1,2)]*swapped
  alpha=tuple(q-W[j-3][i] for i,j in G)
  for count in range(2,11):
   for H in combinations(range(11),count):
@@ -75,6 +80,12 @@ for W in [[(2,2,1)]*8]:
     pp,a,b,d=stripped(q,triples)
     rr=((int(i)-a,int(j)-b,-d,int(z),int(x),int(y),str(Fraction(str(c))*norm)) for (i,j,x,y,z),c in pp.terms())
     ans=highest_only8(combine.plane(q,rr))
-    assert ans=={(3,0,0):Fraction(19721,11901391722000),(2,1,0):Fraction(-190764757,1771943803344000),(1,2,0):Fraction(808997221,1544690347200000)},(p,ans)
+    assert ans==checks[swapped],(p,ans)
     R.append(ans)
     print(W,p,ans,flush=True)
+
+from sympy import Matrix
+cols=[(1,2,0),(2,1,0),(3,0,0)]
+d=Matrix([[R[k] for k in cols] for R in checks]).det()
+assert d==Fraction(-2363247851478922361,21860608709314259313534852118570598400000000)
+print('Exact formal rank-three determinant:',d)
