@@ -2,9 +2,9 @@
 
     evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto", *,
              cutoffs=None, width=None, max_cells=None, period_timeout=180, polynomial_budget=1,
-             escalate=True, rss_limit=1500, wall_limit=None, boundary=None) -> Result
+             escalate=True, rss_limit=1500, wall_limit=None, boundary=None, mixed=None) -> Result
     cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, method="auto", *,
-                  cutoffs=None, width=None, level=None, boundary=None, ...) -> dict
+                  cutoffs=None, width=None, level=None, boundary=None, mixed=None, ...) -> dict
 
 Bulk graphs (fixed=None) dispatch to htk.bulk_kernels.evaluate_bulk, htk.spred,
 htk.bulk_fourier_boundary and htk.oracle; (D-1)Gamma not (D,D+1)-tight (pebble game,
@@ -1017,9 +1017,108 @@ def _bulk_checks(G, H, T, lam, kappa, word, method, cutoffs):
 
 # ---------------------------------------------------------------------------- entry point
 
+
+def _mixed_spec(G, H, T, lam, kappa, word, fixed, method, cutoffs, width, boundary, mixed):
+    """The mixed route is opt-in. Axis labels always refer to the supplied direction order."""
+    if not isinstance(mixed, dict) or "directions" not in mixed:
+        raise ValueError("mixed requires an ordered directions list")
+    if any(x is not None for x in (lam, kappa, fixed, boundary)):
+        raise ValueError("mixed carries all positions and sources inside directions")
+    domain = mixed.get("domain", "local")
+    if domain not in ("fibre", "local", "box", "uv", "ir"):
+        raise ValueError("mixed domain must be fibre, local, box, uv or ir")
+    fibre = domain == "fibre"
+    if method != "auto" and method != ("exact" if fibre else "series"):
+        raise ValueError("use auto or the domain's exact (fibre) / series (integrated) method")
+    if set(mixed) - ({"directions", "domain", "t"} if fibre else
+                     {"directions", "domain", "part", "exterior"}):
+        raise ValueError("unknown or incompatible mixed key")
+    if fibre and ("t" not in mixed or width is not None):
+        raise ValueError("fibre requires t, without a width")
+    part = mixed.get("part", "real")
+    if part not in ("real", "imag"):
+        raise ValueError("mixed part must be real or imag")
+    if width is not None and _rat(width, "mixed width") <= 0:
+        raise ValueError("positive width required")
+    if not G.ne or not H + T:
+        raise ValueError("mixed requires edges and directions")
+    limits = None
+    if domain in ("fibre", "local"):
+        if cutoffs is not None:
+            raise ValueError("cutoffs apply only to uv, ir, box")
+    else:
+        if cutoffs is None:
+            raise ValueError("finite cutoffs required")
+        lo, hi = (_rat(t, "mixed cutoff") for t in cutoffs)
+        if not 0 < lo < hi:
+            raise ValueError("mixed requires 0 < epsilon < L")
+        limits = lo, hi
+    specs = list(mixed["directions"])
+    for d in specs:
+        if not isinstance(d, dict):
+            raise ValueError("direction must be a dict")
+        for key in ("fixed", "source", "anti"):
+            rows = d.get(key, {})
+            if not isinstance(rows, dict) or any(type(v) is not int for v in rows):
+                raise ValueError("mixed positions and sources need integer vertex keys")
+        if set(d.get("fixed", {})) & (set(d.get("source", {})) | set(d.get("anti", {}))):
+            raise ValueError("no sources on fixed vertices")
+    t, dirs = boundary_directions(G, H, T, None, None,
+                                  {"directions": specs, "t": mixed.get("t", [1] * G.ne)})
+    slots = _word_slots(word, G, H, T)
+    words = [tuple(e for e, j in slots if j == a) for a in range(H + T)]
+    cb = _boundary_module()
+    bits = cb.assign_bits(G.nv, G.ne, dirs)
+    ext = 0
+    for a, v in mixed.get("exterior", ()):
+        if type(a) is not int or type(v) is not int or not 0 <= a < len(bits) or v not in bits[a]:
+            raise ValueError("mixed exterior selects (axis, fixed vertex) pairs")
+        slot = 1 << bits[a][v]
+        if ext & slot:
+            raise ValueError("repeated mixed exterior slot")
+        ext |= slot
+    if not fibre:
+        degree = sum(G.ne - G.nv + len(d["fixed"]) for d in dirs)
+        if degree != G.ne - int(domain != "box") + ext.bit_count():
+            raise ValueError("mixed time and exterior degree mismatch")
+    if domain == "local":
+        # Theorem 4.10: local UV specialization only after imposing (MA).
+        for a, d in enumerate(dirs):
+            real = d["kind"] == "real"
+            if ext or any((bool(x) if real else any(x)) for x in d["fixed"].values()):
+                raise ValueError("mixed local requires zero fixed values and empty exterior")
+            if real:
+                if words[a]:
+                    raise UnsupportedCase("real current contacts require fibre or finite cutoffs"
+                                          " (a tree square already diverges)")
+                d["source"] = {}
+            else:
+                d["anti"] = {}
+    module = _load_foundation("htk_mixed_heat", Path(__file__).with_name("mixed_heat.py"))
+    return module, dirs, words, domain, ext, limits, int(part == "imag"), t
+
+
+def _mixed(G, H, T, spec, width, max_cells):
+    module, dirs, words, domain, ext, limits, part, t = spec
+    evidence = {"directions": dirs, "words": words, "domain": domain,
+                "w": [Fraction(1, 2) if d["kind"] == "real" else Fraction(1) for d in dirs],
+                "bits": _form_labels(G.ne, dirs, module.assign_bits(G.nv, G.ne, dirs))}
+    params = dict(method="mixed-" + domain, route="mixed_heat", H=H, T=T, n=G.loops, N=G.ne,
+                  evidence=evidence, normalization="mixed position-space heat form in supplied axis order")
+    if domain == "fibre":
+        evidence.update(t=t)
+        return Result(**params, kind="form", value=module.fibre(G, dirs, words, t))
+    series = module.integrate(G, dirs, words, domain, ext, limits, part)
+    evidence.update(charts=len(series.charts), part="imag" if part else "real", exterior=ext, cutoffs=limits)
+    result = Result(**params, kind="series", series=series)
+    if width is not None:
+        result.enclose(width, max_cells=max_cells)
+    return result
+
+
 def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto", *,
              cutoffs=None, width=None, max_cells=None, period_timeout=180, polynomial_budget=1,
-             escalate=True, rss_limit=1500, wall_limit=None, boundary=None):
+             escalate=True, rss_limit=1500, wall_limit=None, boundary=None, mixed=None):
     """K_Gamma(lam; 0) or its moment prod_{(e,i) in word} y^i_e, normalization of CONVENTIONS.md section 2.
 
     edges   list of (tail, head), vertices 0..nv-1, root nv-1; or an htk Graph
@@ -1036,11 +1135,15 @@ def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
     rss_limit, wall_limit  MB, s: exact bulk routes and the oracle run in a child process that is killed
                            beyond these limits (None, None: in process, unguarded)
     boundary  dict: fixed-t image-propagator fibre integral of Theorem 4.7 (README section 4b), kind 'form'
+    mixed     dict: directions, domain, component and exterior selection (README section 4c)
     Zero-loop graph: K = chi^D prod y, chi = sgn det B^T (README section 2).
     (D-1)Gamma not (D,D+1)-tight, D >= 2, kappa = 0: exact 0, route SPARSITY_ROUTE (Cor. 9.5), every method.
     """
     H, T, budget = _common_args(method, H, T, rss_limit, wall_limit, polynomial_budget)
     G = _graph(edges)
+    if mixed is not None:
+        spec = _mixed_spec(G, H, T, lam, kappa, word, fixed, method, cutoffs, width, boundary, mixed)
+        return _mixed(G, H, T, spec, width, max_cells)
     if boundary is not None:
         return _boundary(G, H, T, lam, kappa, word, fixed, method, cutoffs, boundary)
     if fixed is not None:
@@ -1284,7 +1387,7 @@ def _nonsp_bound(G, H, T, w):
 
 
 def cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, method="auto", *, cutoffs=None,
-                  width=None, level=None, boundary=None, polynomial_budget=1, escalate=True, rss_limit=1500,
+                  width=None, level=None, boundary=None, mixed=None, polynomial_budget=1, escalate=True, rss_limit=1500,
                   wall_limit=None):
     """Cost statement of the route evaluate() takes, before evaluation (README section 6.1).
 
@@ -1302,6 +1405,13 @@ def cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
     n, N, D = G.loops, G.ne, H + T
     out = {"route": None, "kind": None, "statement": None, "bound": None, "measured": None, "guard": None,
            "fallback": None, "n": n, "N": N, "D": D}
+    if mixed is not None:
+        module, dirs, words, domain, *_ = _mixed_spec(
+            G, H, T, lam, kappa, word, fixed, method, cutoffs, width, boundary, mixed)
+        out.update(route="mixed-" + domain, kind="form" if domain == "fibre" else "series",
+                   statement="mixed_heat: signed incidence minors, Wick states and coefficient supports",
+                   bound=module.cost(G, dirs, words, domain, level))
+        return out
     if boundary is not None:
         t, dirs = _boundary_spec(G, H, T, lam, kappa, word, fixed, method, cutoffs, boundary)
         out.update(route="half-space-images", kind="form",

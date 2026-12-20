@@ -29,9 +29,9 @@ python3 bench.py                                                                
 from evaluate import evaluate, cost_estimate, Result, UnsupportedCase
 r = evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto", *,
              cutoffs=None, width=None, max_cells=None, period_timeout=180, polynomial_budget=1,
-             escalate=True, rss_limit=1500, wall_limit=None, boundary=None)
+             escalate=True, rss_limit=1500, wall_limit=None, boundary=None, mixed=None)
 c = cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, method="auto", *,
-                  cutoffs=None, width=None, level=None, boundary=None, polynomial_budget=1,
+                  cutoffs=None, width=None, level=None, boundary=None, mixed=None, polynomial_budget=1,
                   escalate=True, rss_limit=1500, wall_limit=None)           # §6.1, nothing integrated
 ```
 
@@ -52,6 +52,7 @@ c = cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
 | `escalate` | after a polynomial budget failure ($k<10$): attempts with `ESCALATION_OPTIONS` $=(10^7,4\cdot10^7,10^6)$, Bareiss then Laplace determinants (§3) |
 | `rss_limit`, `wall_limit` | MB, s (`None`: no limit): every exact bulk attempt, `series-parallel`, `oracle` run in a forked child (own process group, period workers included), killed beyond either limit; RSS of the child tree (`ps`, every 0.2 s, every 0.05 s above `rss_limit`/2; parent not counted); both `None`: in process |
 | `boundary` | dict: boundary vertices, image propagators, fixed $t$ (§4b); `method` $\in\{$`auto`, `exact`$\}$ |
+| `mixed` | ordered axes, position-space heat kernels and real words (§4c) |
 
 `Result`:
 
@@ -242,7 +243,42 @@ $$
 
 `value` $=\{(U,\Phi):\{{\rm mask}:c\}\}$; $\omega_{\rm mask}$: wedge of `evidence["bits"]` (`dt e`, `du[a,v]`, `dzb[a,v]`) in increasing bit order; `as_sympy()`: one commuting symbol per wedge. `evidence`: `w`, `bits`, `boundary_directions`, `k` $=\sum_{a\in\partial}|V^a_b|$, `sign_patterns` $=\sum_{a\in\partial}2^N+\#\{a\notin\partial\}$, `nonunimodular_patterns`. Bubble $(0,1),(1,0)$, $(H,T)=(0,1)$, $\kappa=0$: $\eta/2$ (Calc. 4.8).
 
+## 4c. General mixed kernels and real currents (`mixed=`)
+
+[Derivation, convergence, cost and two defect measurements](mixed.md) · [implementation](mixed_heat.py) · [checks](check_mixed.py) · [replay](check_mixed.log).
+
+```python
+from fractions import Fraction
+from evaluate import evaluate, cost_estimate
+data = dict(edges=[(0, 1), (1, 2)], H=1, T=1, lam=None,
+            mixed={"directions": [
+                {"kind": "hol", "fixed": {0: (0, 0), 2: (0, 0)}, "source": {1: 1}},
+                {"kind": "real", "fixed": {2: 0}}]})
+local = evaluate(**data, width=Fraction(1, 10**6))
+assert local.interval[0] <= -1 <= local.interval[1]
+data["mixed"]["domain"] = "uv"
+data.update(cutoffs=(1, 2), word={(0, 1): 2})
+bound = cost_estimate(**data, level=100)["bound"]
+square = evaluate(**data, width=Fraction(1, 10**10))
+assert square.interval[1] < 0
+```
+
+Pass `lam=None`, with `fixed`, `kappa` and `boundary` omitted. Give `mixed["directions"]` in the full §4b format. Each fixed set, source and anti-source is a dictionary keyed by integer vertex. Give sources only on integrated vertices. Use exact rational values, or Gaussian rationals as pairs on holomorphic axes. The supplied direction order sets the wedge orientation **and** the component labels of `word`. A wall word uses its own signed difference on each image and the [corresponding parity projection](mixed.md#direct-elimination). Choose `method="auto"`.
+
+| `mixed["domain"]` | data | answer |
+|---|---|---|
+| `fibre` | `mixed["t"]`, one positive rational per edge | exact form as in §4b, every finite real and holomorphic word |
+| `local` (default) | (MA) in [UNIFIED](../foundations/unified/UNIFIED.md), zero fixed positions, no fixed differentials, holomorphic word | projective integral in position-space orientation, with the prescribed UV specialization of Fourier and anti-sources |
+| `box` | top-level `cutoffs=(epsilon,L)`, both finite and positive in increasing order | integral over all times |
+| `uv`, `ir` | same cutoffs | sum over faces at minimum epsilon or maximum L, respectively, both oriented radially |
+
+For integrated results choose `mixed["part"]` as `real` (default) or `imag`. At finite cutoffs select any compatible fixed exterior component with `mixed["exterior"]`, a set of (axis, fixed vertex) pairs, default empty. The basis order is times first, then pairs in increasing order. All finite-cutoff domains retain every source, all real-current contacts and nonzero fixed positions. They require the total form degree to equal the number of free times plus the chosen exterior degree. No renormalized local limit of a divergent word is assigned.
+
+The response is a series with `.series.interval(level)` returning a bound object, or an interval if `width` is given. A cell is one chart at one coefficient order. The optional `max_cells` bounds these steps after symbolic preparation. This route runs in process. Consult `cost_estimate(..., level=...)` before large inputs. The local subset test runs in evaluation. The returned costs bound the work even if the test rejects a graph.
+
 ## 5. Unsupported (`UnsupportedCase`)
+
+The table below describes the original bulk, `fixed=` and `boundary=` routes. See [§4c](mixed.md) for the mixed domains.
 
 | case | message names |
 |---|---|
