@@ -21,7 +21,7 @@ The **triangular prism is provably nonzero** without evaluating its two unknown 
 \]
 Equivalently the pairing on \(z_0^3(z_1+z_4)\) divided by \(i\pi^{19/2}\) is \(-8/15\).
 
-Five ordinary polynomial coefficients can parameterize the residual freedom: those of \(\lambda_0\lambda_1\lambda_2^2,\lambda_0\lambda_1\lambda_2\lambda_3,\lambda_0\lambda_1\lambda_4^2\) for the crossed multitheta with sorted edges \(04,05,14,15,23,24,25,34,35\); and those of \(\lambda_0^3\lambda_1,\lambda_0^2\lambda_3\lambda_4\) for the canonically relabelled prism with sorted edges \(01,02,03,12,14,25,34,35,45\). Root 5 in both. The ordinary-jet affine matrix in the [exact replay](verify_four_loop_quadratic_contact_reduction.py) has invertible \(5\times5\) homogeneous part. In particular only two master directions affect the prism; it is not the sole master graph.
+Five ordinary polynomial coefficients can parameterize the residual freedom: those of \(\lambda_0\lambda_1\lambda_2^2,\lambda_0\lambda_1\lambda_2\lambda_3,\lambda_0\lambda_1\lambda_4^2\) for the crossed multitheta with sorted edges \(04,05,14,15,23,24,25,34,35\); and those of \(\lambda_0^3\lambda_1,\lambda_0^2\lambda_3\lambda_4\) for the canonically relabelled prism with sorted edges \(01,02,03,12,14,25,34,35,45\). Root 5 in both. The ordinary-jet affine matrix in the [exact replay](verify_four_loop_quadratic_contact_reduction.py) has invertible \(5\times5\) homogeneous part. Only two directions of this identity system affect the prism. The [exact crossed-master calculation](crossed_multitheta_elementary_periods.md) independently fixes the three crossed directions, so the two prism jets are the only remaining unknown values.
 
 ## Quadratic identities and signs
 
