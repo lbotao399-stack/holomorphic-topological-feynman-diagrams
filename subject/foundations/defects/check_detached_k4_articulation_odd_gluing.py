@@ -11,8 +11,8 @@ for k in range(1,10):
     # Parity product at shared s: each block product is +1; highest edge alone fixes it.
     assert (-1)**(1+3*k)==(1 if k%2 else -1)
 
-assert Fraction(1,4)*Fraction(1,9)**3==Fraction(1,2916)
-assert Fraction(1,4)*Fraction(1,6)**3==Fraction(1,864)
+assert 2**2*Fraction(1,4)*Fraction(1,9)**3==Fraction(1,729)
+assert 2**2*Fraction(1,4)*Fraction(1,6)**3==Fraction(1,216)
 def c2(n):
     k=isqrt(n)
     return k+int(k*k!=n)
