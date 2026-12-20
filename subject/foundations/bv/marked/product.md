@@ -119,8 +119,8 @@ is $(D-1)n$, so it is $n$ only at $D=2$ for $n>0$.
 At $T\ge2$ the product is ordinary multiplication, and at $T=1$
 its odd-loop graphs vanish. At $H=0,T=1$ the distinction between
 the marked and ordered products is [explicit](tqm.md).
-The calculation establishes the chain map property. Associativity
-requires a separate argument and fails in general for one mark.
+For $D\ge2$ the [two-mark identity](common.md) proves
+associativity on cohomology. The worldline case is exceptional.
 
 ## A nonzero interacting example
 

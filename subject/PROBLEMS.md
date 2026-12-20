@@ -112,6 +112,8 @@ $A\star B=\sum_n\frac{\hbar^n}{n!}\{\mathcal I^n,A,B\}$ and $\mathbf Q(A\star B)
 
 Proved 2026-12-19 ([marked product](foundations/bv/marked/product.md), [actual interactions](foundations/bv/marked/chain.log), [four-channel replay](foundations/bv/marked/marked.log)). The arity is $(D-1)n$ interaction entries. Leibniz holds at every order on reduced solutions. One mark gives the graded symmetric Moyal product at $(0,1)$, and the [ordered product](foundations/bv/marked/tqm.md) additionally uses the ordinary bracket.
 
+2026-12-20 — [Several marks](foundations/bv/marked/common.md) give associativity and graded commutativity on cohomology for $D\ge2$. The commutator of left multiplications is explicitly null-homotopic for cocycles. [Six signed channels](foundations/bv/marked/verify_common.log).
+
 **B8 (Quadratic identities at $T\ge1$)** [resolved for bulk heat graphs]
 $$\sum_{A\in\mathcal A(G)}\varepsilon_A^{D+1}\pi_V^D(\chi_A\chi_{G/A})^D(-1)^{\binom H2\ell(A)(n-\ell(A))}\mathcal K_{G/A}[\mathcal K_A]=0 .$$
 Proved 2026-12-14 at $T\in\{0,1\}$, all $H$ ([foundations text](foundations/text/main.pdf) Lemma 9.4 (over-saturated pieces vanish, $D\ell(S')\ge|S'|$), Theorem 9.6, Corollary 9.7, [record](foundations/bv/BV.md), [lemma](foundations/bv/V_T1.md); 474/474 and 1826/1826 exact, replayed). Open: $T\ge2$; finite cutoff $L$ (faces $t_e=L$); operator-level check of the Wick step of Corollary 9.5.
@@ -204,6 +206,8 @@ Checked for the [two-derivative geometry](physics/abjm/free_energy.md) and [cont
 **C11 (Rank-one jets and changing the levels)** [partial]
 
 For inverse-isotropic charge rows, $q\mathsf k^{-1}q^{\mathsf T}=0$, [the quantum relative complex](physics/abjm/isotropic.md) reduces to the invariant superpotential theory at every spin and loop order. For the four rank-one chirals at $J=7/2$, the [ranks](physics/abjm/levels.md) at opposite levels, nonzero level sum with $W=0$, and nonzero level sum with the $\mathcal N=3$ quartic are $1552,928,234$. The signed difference is $-16$ in each case. [Two nodes](physics/abjm/jets.log), [marked product](physics/abjm/product.log), [formal ranks](physics/abjm/levels.log), [index](physics/abjm/index.log), [compact fluxes](physics/abjm/index.md). Open for the two nonzero-sum theories is whether $\operatorname{rank}_{\mathbb C[[\hbar]]}H(\mathbf Q)_J=\dim_{\mathbb C}H(Q_0)_J$ for all $J$.
+
+2026-12-20 — [Higher flavour contacts](physics/abjm/contacts.md) distinguish the marked module from ordinary multiplication. For a nonnilpotent repeated flavour matrix, $2m+1$ marks give a class of exact torsion order $\hbar^{2m}$ in the auxiliary complex for every $m\ge1$. [Block multiplicities](physics/abjm/blocks.md), [Wick](physics/abjm/triple.log) and [rank](physics/abjm/contacts.log) tests.
 
 **C12 (Rank dependence and compact monopoles)** [partial]
 

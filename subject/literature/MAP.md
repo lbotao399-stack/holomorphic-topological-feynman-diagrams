@@ -10,7 +10,7 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 
 | paper | statements | reproduced (qualified) | not reproduced | inapplicable | REPO disagrees |
 |---|---|---|---|---|---|
-| arXiv:2611.24160 (sources/LLC_main.tex) | 215 | 125 (52) | 73 | 15 | 2 |
+| arXiv:2611.24160 (sources/LLC_main.tex) | 215 | 131 (51) | 67 | 15 | 2 |
 | arXiv:2207.14321 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (Operatope) | 73 | 59 (11) | 0 | 8 | 6 |
 | arXiv:2401.08113v4 Wang | 31 | 20 (8) | 3 | 5 | 3 |
 | arXiv:2403.13049 Gaiotto–Kulp–Wu | 60 | 47 (15) | 0 | 9 | 4 |
@@ -21,9 +21,11 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 | arXiv:2201.02595 Costello–Paquette | 50 | 19 (12) | 4 | 25 | 2 |
 | arXiv:2204.05301 Costello–Paquette | 36 | 22 (16) | 0 | 11 | 3 |
 | arXiv:2306.01039 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (semi-chiral) | 45 | 8 (2) | 6 | 29 | 2 |
-| total | 669 | 403 (146) | 89 | 142 | 35 |
+| total | 669 | 409 (145) | 83 | 142 | 35 |
 
 ## Subsequent reproductions
+
+2026-12-20 — LLC B13–B17, B19, B20 follow from the [six-term cochain identity](../foundations/bv/marked/common.md) and product prefactor. Run §BT§python3 -B verify_common.py | cmp - verify_common.log§BT§ in that directory. The previous B13 check was for one example.
 
 2026-12-19 — LLC A24 is now reproduced independently. [Rank-two proof](../physics/bps/tower/), including the first excitation. Run `python3 ward.py`, `python3 descendants.py` and `python3 band.py` there. Counts above include this update. The earlier pass descriptions retain their original scopes.
 
@@ -272,14 +274,14 @@ Companion repo = local read-only clone ~/claude_work/qlr_repo of quantum-lifts-r
 | B10 | after b-00478, l.2808 | $antifield count \le1-n<0\Rightarrow Q_{n\ge2}\mathcal I=0$ | not reproduced (antifield-count lemma; no replay) |
 | B11 | eq-chain (6.13) | $\mathbf Q(A\star B)=(\mathbf QA)\star B+(-1)^{\|A\|}A\star\mathbf QB$ | reproduced (instance) · `explore/twisted-holography-N4/code/ternary_product.py:382-407; explore/twisted-holography-N4/README.md:2080` · [tern_prod] PASS · Q_0O_1=−Q_1O_0, Q_0O_2=−Q_1O_1−Q_2O_0, Q_1O_2=0; SU(2), 3 gravitons |
 | B12 | eq-2-55 (6.17), eq-2-32 (6.18), eq-2-33 (6.19) | $O_1=A_1B_0+A_0B_1+\{\mathcal I,A_0,B_0\},\ O_2=\dots$ | reproduced (instance) · `ternary_product.py:304-311,401-407` · [tern_prod] PASS · inputs with A_{≥1}=B_{≥1}=0 |
-| B13 | eq-ring-associativity (6.20) | $(A\star B)\star C=A\star(B\star C)\ \text{in}\ \mathrm{BPS}_\hbar$ | reproduced (instance) · `explore/twisted-holography-N4/code/ternary_associator.py:83-103; explore/twisted-holography-N4/README.md:2084` · [tern_assoc] PASS · explicit primitive with 72, 315, 6 monomials at ħ¹, ħ², ħ³ |
-| B14 | eq-ring-commutativity (6.21) | $A\star B=(-1)^{\|A\|\|B\|}B\star A\ \text{(cohomology)}$ | not reproduced (ring-structure proof step; no replay) |
-| B15 | eq-ring-unit (6.22) | $1\star A=A;\ \text{unit graphs violate } 2n\le2(n+1)-3$ | not reproduced (ring-structure proof step; no replay) |
-| B16 | eq-ring-root-contractions (6.24) | signs (-1)^{\|A\|},\ (-1)^{\|D\|+1} | not reproduced (ring-structure proof step; no replay) |
-| B17 | eq-ring-parallel-channel (6.25) | parallel-mark channel =0 | not reproduced (ring-structure proof step; no replay) |
+| B13 | eq-ring-associativity (6.20) | $(A\star B)\star C=A\star(B\star C)\ \text{in}\ \mathrm{BPS}_\hbar$ | reproduced · [common root](../foundations/bv/marked/common.md) · [Wick replay](../foundations/bv/marked/verify_common.log) · associativity from (1) for all classes |
+| B14 | eq-ring-commutativity (6.21) | $A\star B=(-1)^{\|A\|\|B\|}B\star A\ \text{(cohomology)}$ | reproduced · [common root](../foundations/bv/marked/common.md) · [Wick replay](../foundations/bv/marked/verify_common.log) · (1) with unit at the root |
+| B15 | eq-ring-unit (6.22) | $1\star A=A;\ \text{unit graphs violate } 2n\le2(n+1)-3$ | reproduced · [common root](../foundations/bv/marked/common.md) · [Wick replay](../foundations/bv/marked/verify_common.log) · deleting the unit violates the local bound |
+| B16 | eq-ring-root-contractions (6.24) | signs (-1)^{\|A\|},\ (-1)^{\|D\|+1} | reproduced · [common root](../foundations/bv/marked/common.md) · [Wick replay](../foundations/bv/marked/verify_common.log) · both spectator signs before imposing closure |
+| B17 | eq-ring-parallel-channel (6.25) | parallel-mark channel =0 | reproduced · [common root](../foundations/bv/marked/common.md) · [Wick replay](../foundations/bv/marked/verify_common.log) · the exterior pair has two parallel marks |
 | B18 | after eq-ring-twisted-jacobi, l.2944 | $ternary graphs\|V\|=n+3,\ \|I\|=2n+3,\ \text{loop order } n+1$ | reproduced (arithmetic) · `subject/literature/repro_llc_arithmetic.log:5` · [lit_llc] PASS · \|I\| = 2\|V\|-3 and loops n+1 for \|V\| = n+3, \|I\| = 2n+3 |
-| B19 | after eq-ring-common-root-homotopy, l.3001 | $2n+1 physical contractions vs \le n antifields ⇒ termination$ | not reproduced (ring-structure proof step; no replay) |
-| B20 | eq-2-31 (6.28) | $[\hbar^n](A\star B)=\frac{(-1)^n}{n!(8\pi^2)^n}\sum_\Gamma\int\dots,\ \|V\|=n+2,\|I\|=2n+1,\ n\ \text{chords}$ | not reproduced (product prefactor at general n; no replay) |
+| B19 | after eq-ring-common-root-homotopy, l.3001 | $2n+1 physical contractions vs \le n antifields ⇒ termination$ | reproduced · [common root](../foundations/bv/marked/common.md) · [Wick replay](../foundations/bv/marked/verify_common.log) · the two-mark count at loop order $n+1$ |
+| B20 | eq-2-31 (6.28) | $[\hbar^n](A\star B)=\frac{(-1)^n}{n!(8\pi^2)^n}\sum_\Gamma\int\dots,\ \|V\|=n+2,\|I\|=2n+1,\ n\ \text{chords}$ | reproduced · [common root](../foundations/bv/marked/common.md) · [Wick replay](../foundations/bv/marked/verify_common.log) · mark ordered last, tree Jacobian one, $(k_n-1)!=n!$ |
 | B21 | local-ch8-finite-product-bound (6.30) | $[\hbar^n](A\star B)=0\ \text{for}\ n>\#_{b,\beta}(A)+\#_{b,\beta}(B)$ | reproduced (instance) · `explore/twisted-holography-N4/README.md:2080,2088` · [tern_prod] PASS · 3 gravitons: β counts in O_1 ≤ 2, in O_2 ≤ 1; terminates at ħ³ |
 | B22 | eq-2-34 (6.31) | $[\hbar](A\star B)=\frac{i\hbar}{32\pi^2}\int_\Delta d^3\theta\,C\,\partial\tfrac{\delta A}{\delta C}\tfrac{\delta B}{\delta C}$ | reproduced (instance) · `ternary_product.py:110-136,153-158` · [tern_prod] PASS · moments 1/2; derivative transfer 1/6, −1/6, 2/6, 1/6; normalization tied by the Ward check of row 3 |
 | B23 | after eq-2-34, l.3096 | $\frac{i\hbar}{64\pi^2}\int d^3\theta\,C_X{}^{YZ}\dots\ \text{(no derivatives)}$ | reproduced (instance) · `ternary_product.py:131` · [tern_prod] PASS |

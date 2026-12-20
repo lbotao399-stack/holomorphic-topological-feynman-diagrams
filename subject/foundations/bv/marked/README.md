@@ -34,7 +34,10 @@ $$
 \mathbf Q(A\star B)=(\mathbf QA)\star B+(-1)^{|A|}A\star\mathbf QB
 $$
 
-at every order. Here $|A|$ is the fermion parity. The theorem is
+at every order. For $D\ge2$ the [several-mark calculation](common.md)
+proves associativity and graded commutativity on cohomology.
+At $n$ loops at most $n+1$ edges are marked at one root.
+Here $|A|$ is the fermion parity. The theorem is
 about the local graph operations, with the zero topological momentum
 limit in the paper. The [cutoff calculation](cutoffs.md) treats
 external topological momenta, the finite upper faces and changes
