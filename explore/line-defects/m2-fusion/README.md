@@ -53,6 +53,15 @@ by the low modes over the torsion-free family. The direct
 integrals do not establish existence of analytic Wilson fusion
 at arbitrary multiplicity and transverse order.
 
+## Line representations
+
+At nonzero $\hbar$ no finite state space carries nonzero
+[traceless colour](modules.md). With arbitrary multiplicity,
+the [isotypic classification](highest.md) covers complex highest
+weights, including singular ones. Symmetric and exterior powers
+require opposite signs of the [transverse commutator](oscillators.md).
+Rank two admits a central square-zero extension at the double root.
+
 ## Replay
 
 Run with Python 3 and SymPy in this directory from a checkout
@@ -60,7 +69,7 @@ including `deepen/moyal`, `deepen/deform/code` and `deepen/o3/code`.
 
 ```bash
 set -eo pipefail
-for t in kernels coproduct heat moments sites projection chain
+for t in kernels coproduct heat moments sites projection chain modules
 do
   python3 -B "$t.py" | cmp - "$t.log"
 done
@@ -75,8 +84,11 @@ done
 | Independent site representation and triple coefficients | [sites](sites.log) |
 | Two theta topologies before trace reduction | [projection](projection.log) |
 | Exterior assignments, differential, cubical signs | [chain](chain.log) |
+| Highest weights, matrix units, all-jet relations and rank two | [modules](modules.log) |
 
 Independent AI checks supplied the time-order, matrix-unit and
 site tests, the separate fourth-order contraction and the
-interval comparison. Each executable check above was replayed
+interval comparison. An independent representation check extended
+the finite-colour argument to complex highest weights.
+Each executable check above was replayed
 after integration.

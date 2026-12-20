@@ -13,9 +13,10 @@ Use a unital filtered interval algebra of observables as in
 the present parameter ring. We need these properties.
 
 * Start with an uncurved unital interval algebra. Require
-  equivariantly split underlying filtered modules, given before
-  the differential by the completed sum of field-arity spaces
-  tensored with homogeneous parameter pieces. The unit lies at
+  rotation-equivariant operations and comparisons and
+  equivariantly split filtered modules. Before the differential
+  the modules are completed scalar extensions of the field-arity
+  spaces, with parameters acting by ordinary multiplication. The unit lies at
   field arity zero. Take the rotation-finite part at each quotient. Use
   the complete filtration giving weight one to each field
   and two to each parameter. The differential, disjoint products
@@ -89,7 +90,7 @@ transfer the resulting algebra and comparison morphisms. A separate splitting at
 supply a natural transformation of diagrams. The localized
 classical restriction is the given map to the constant
 Chevalley–Eilenberg algebra. Transfer on one interval uses
-only split complexes. They apply also to the comparison
+only split complexes. The same construction applies to the comparison
 maps from the weakly ordered interval chains in
 [the first-order calculation](formal.md). The affine contraction
 does not change the field labels, and the collision correction
@@ -110,7 +111,7 @@ field-graded part, the identity on the jets. This fixes both
 the classical differential and the exterior product.
 
 After transfer the degree-zero space consists of the unit
-over the base. Every positive exterior letter has degree one.
+over the base. Each ghost generator has degree one.
 The operation with $r\ge1$ inputs has degree $2-r$, so on
 positive inputs its output has degree at least two. Projection
 to the unit is therefore a strict augmentation. The uncurved
