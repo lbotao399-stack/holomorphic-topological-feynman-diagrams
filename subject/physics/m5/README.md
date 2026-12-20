@@ -1,0 +1,45 @@
+# M5 currents, tensor exchange and the holomorphic conformal gravity anomaly
+
+Take $Q_5$ parallel M5-branes, including the free centre. The symmetry on the flat complex threefold $Z=\mathbb C^3$ is the [local Lie superalgebra](ward/REVIEW.md#bulk-bracket) $E(3|6)$. Use the [four-gon heat convention](../NORMALIZATION.md#14-twisted-anomaly-in-convention-u), stripping $(2\pi i)^{-3}$ from a local four-current value. Here and below a characteristic polynomial is evaluated in the curvature variables before the Chern–Weil factors. Its four-wave value includes the determinant of the first three momenta and **unnormalized** polarization, the coefficient of the product of four independent parameters.
+
+For $T=TZ$ let $c_i=c_i(T)$ be its Chern classes. The normal complex doublet is $E=K_Z^{1/2}\otimes\mathbb C^2$ with $K_Z$ the canonical bundle. For opposite spin weights $\pm u$ write $n=c_2(E)=c_1^2/4-u^2$. The [inflow and free index](inflow.md) give
+$$
+ c_4(T\oplus E)=c_2 n-c_1c_3,\qquad
+ I_8^{\rm zm}(Q_5)=
+ \frac{Q_5^3n^2-Q_5(c_2n-c_1c_3)}{24}.
+$$
+
+**What the graphs determine.** The two [seven-cycles](CYCLES.md) evaluate the four-current anomaly after inserting the three tangent translations. The first uses four commuting currents. The second uses two currents and two odd inputs, with all momenta in a plane. The planar chain includes the factor $-1/8$ in the linked calculation.
+
+| Contribution | Commuting | Coplanar |
+|---|---:|---:|
+| One [free tensor four-gon](heat.log) | $1$ | $0$ |
+| [Shifted adjoint four-gon](m5_heat.log) | $-26$ | $0$ |
+| [Linear tensor exchange](branch.md) at unit squared physical charge | $12$ | $-1$ |
+| $Q_5$ tensors with the tensor-branch charges | $Q_5^3$ | $-(Q_5^3-Q_5)/12$ |
+
+Every positive-loop holomorphic heat graph on these four waves contains the momentum determinant to at least the loop power, including arbitrary finite holomorphic current words. Thus **no sum of these loops and exact background counterterms can reproduce the second value at $Q_5\ge2$**. Every separately closed sum at loop numbers at least two pairs to zero on both cycles. See the [all-order proof and hypotheses](CYCLES.md#all-positive-loop-numbers). The eight-term cycle is essential if counterterms need not be covariant.
+
+### Supersymmetric completion
+
+The [translation calculation](ward/REVIEW.md) keeps all linear vector fields, constant currents and odd jets. For continuous cohomology with trivial complex coefficients,
+$$
+ \dim H^7_{\rm cont}(E(3|6),\mathbb C)=57-53-2=2 .
+$$
+The even restrictions distinguish the two classes. Write $P,Q$ for the two integer columns of [currents.txt](currents.txt), with [contraction rules](currents.md). Their even restrictions are the four-wave evaluations of $48n^2$ and $12(c_2n-c_1c_3)$. Hence the stack class is uniquely fixed by the even anomaly as
+$$
+ \frac{Q_5^3}{1152}[P]-\frac{Q_5}{288}[Q].
+$$
+The actual four-gon equals $(P-4Q)/1152$ on **every** component, including the odd slots. For the [independent frame](ward/frame.in), its first two columns after the seven input labels are the lifts of $16n^2$ and $4(c_2n-c_1c_3)$. The tensor four-gon gives the first divided by $384$ minus the second divided by $96$. The [tree square](M5_GS.md) is $-1/8$ of that first column. Combining the loop and tree with the [matched squared coupling](branch.md#tensor-branch-charges) gives the first column times $Q_5^3/384$ minus the second times $Q_5/96$. This last equality holds before passage to cohomology in that frame.
+
+The physical inputs are the sourced tensor Bianchi identity and the descent convention. The local calculation fixes the required square of the coupling. It leaves the sign of each free field and the untwisted transfer separate. The construction is perturbative on the tensor branch. It does not assume a local Lagrangian for coincident nonabelian branes.
+
+### Gauging and higher levels
+
+For the [shifted cotangent theory](M5_HEAT.md#local-perturbative-equation) of $E(3|6)$ with free tensor matter and the stated classical currents, a connected contact has at most one loop. The shifted adjoint cancels exactly 26 tensors. The [two higher classical currents](M5_HEAT.md#explicit-correction-at-arbitrary-gauge-functions) are needed off shell. At 26 tensors the flat local graph master equation holds at every order. An interacting tensor-branch anomaly of nonzero total squared Weyl vector cannot be cancelled by changing the number of these ghosts or free tensors.
+
+Each [supergravity level](tower.md) $p\ge2$ contributes $-2(6p(p-1)+1)$ free four-gons in its shifted cotangent system. The result is an identity of local cochains. Its even restriction agrees with [Beccaria–Tseytlin (4.7)–(4.8)](https://arxiv.org/abs/1510.02685v4). The finite tower of such ghosts is distinct from the interacting M5 anomaly.
+
+### Recompute
+
+Run `bash replay.sh` here. The checks use Python 3, python-flint, SymPy, the repository's `htk` package and a C++17 compiler. Assertions must be enabled. [Ward check](ward.log), [word reconstruction](words.log) and [independent audit](ward/check.log), [heat](heat.log) and [field-strength replay](m5_heat.log), [cycle tests](cycles.log), [linear current](branch.log) and [sign control](m5_gs.log), [finite tower](restriction.log), [inflow](inflow.log). The independent audits are AI calculations. [Source versions](sources.sha256) can be checked against the respective arXiv PDFs.
