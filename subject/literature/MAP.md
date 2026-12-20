@@ -10,7 +10,7 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 
 | paper | statements | reproduced (qualified) | not reproduced | inapplicable | REPO disagrees |
 |---|---|---|---|---|---|
-| arXiv:2611.24160 (sources/LLC_main.tex) | 215 | 163 (54) | 34 | 15 | 3 |
+| arXiv:2611.24160 (sources/LLC_main.tex) | 215 | 164 (54) | 33 | 15 | 3 |
 | arXiv:2207.14321 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (Operatope) | 73 | 59 (11) | 0 | 8 | 6 |
 | arXiv:2401.08113v4 Wang | 31 | 18 (6) | 0 | 5 | 8 |
 | arXiv:2403.13049 Gaiotto–Kulp–Wu | 60 | 47 (15) | 0 | 9 | 4 |
@@ -21,9 +21,11 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 | arXiv:2201.02595 Costello–Paquette | 50 | 22 (15) | 0 | 25 | 3 |
 | arXiv:2204.05301 Costello–Paquette | 36 | 22 (16) | 0 | 11 | 3 |
 | arXiv:2306.01039 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (semi-chiral) | 45 | 10 (4) | 2 | 29 | 4 |
-| total | 669 | 444 (150) | 36 | 142 | 47 |
+| total | 669 | 445 (150) | 35 | 142 | 47 |
 
 ## Subsequent reproductions
+
+2026-12-20 — LLC B68. [All cubic forest moments](../verification/v12charts/) checked independently against the 14 pinned public tables in KernelRepo. The [additional test](../verification/v12charts/repository.log) includes all 13,268 first-derivative words at six and seven loops with fixed root sources.
 
 2026-12-20 — LLC A79–A80, A84–A90 and twelve B rows. [Graph selection and the two transfer gradings](../physics/chiral/selection.md), [absolute anomaly](../physics/chiral/triangle.md) and [matter products](../physics/chiral/products.md). The [one-flavour quantum product](../physics/chiral/) is a separate application.
 
@@ -341,7 +343,7 @@ Companion repo = local read-only clone ~/claude_work/qlr_repo of quantum-lifts-r
 | B65 | eq-ch7-fork-kernel (7.35) | $\langle\lambda_1,\lambda_A\rangle^3\int(r_1-r_2)(1-r_3-r_4)r_5(1-r_5-r_6)e^{-\sum yz};\ y^{red}\to r_5,(1-r_5-r_6)$ | reproduced · `subject/literature/repro2_llc_forests.log:13,15` · [lit2_forests] PASS · spoke currents satisfy KCL, <y1A,yAB><y1B,yAB> = r5(1-r5-r6)<>^2; chart moments of eq-ch7-fork-kernel = evaluate() on 120/120 words of length <= 2 |
 | B66 | eq-ch7-fork-first-jet (7.36) | $-\partial_{z^{+\dot c}_{2A}}\mathcal I\|_0=\tfrac1{8640}\langle\lambda_1,\lambda_A\rangle^3(2\lambda_1-\lambda_A)_{+\dot c}$ | `explore/circuit-general/forest-moments/tests_exact.py:183-215; explore/circuit-general/forest-moments/DERIVATION.md:455-478; explore/circuit-general/forest-moments/README.md:61` · [fm_tests] PASS · general sources; REPO child vertex 1 corresponds to LLC vertex 2; the twin edge gives − |
 | B67 | l.3941 | $\#\text{forests},\ n=1..7:\ 1,3,8,23,65,194,576$ | `test_forest_model.py:27; atlas/check_llc_forests.log` · [forest_model] PASS · [llc_forests] PASS · REPO extends to 1753, 5369 |
-| B68 | l.3941 | tree charts and moments through 7 loops (companion repo) | not reproduced (tree charts and moments through 7 loops (companion repo); no replay) |
+| B68 | l.3941 | tree charts and moments through 7 loops (companion repo) | reproduced · [Global conductance calculation](../verification/v12charts/README.md) recovers all 381 tree charts, 870 forest topologies and 5,856,897 rational coefficients at the seven published orders in KernelRepo. Line 3941 cites Repo. [Replay](../verification/v12charts/moments.log). |
 | B69 | eq-2-3 (8.1) | $Q_n=\frac{(-1)^n}{(n+1)!(8\pi^2)^n}\sum_\Gamma\int\dots$ | reproduced (n≤2, ratios) · `explore/taxonomy/qn-holomorphic/n4_llc_check.log:5-7` · [n4_llc] PASS |
 | B70 | after eq-2-3 | $Q_n:(d_+,d_-)\mapsto(d_++n,d_-+n)$ | reproduced (instance) · `lifts_4dN2_sl2_pure_d0.log:3-5` · [lifts_pure_k3] PASS · d_1: d+(1,1); d_2: d+(2,2) |
 | B71 | eq-2-8 (8.3) | $\frac{(-1)^ni^{n+1}}{2(32\pi^2)^n}\int\prod_{j<n}r_{2j-1}^{n-j}r_{2j}(1-r_{2j})^{j-1}r_{2n}^{n-1}\dots$ | reproduced (kernel) · `test_known.py:95-163` · [known] PASS · density and currents for n≤4; the prefactor is not reproduced |
