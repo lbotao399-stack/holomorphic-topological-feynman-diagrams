@@ -64,6 +64,12 @@ Keeping the scalar and one-form potentials gives an additional
 [third-order choice](coherence/scalar.md). Its coefficient in
 the two-loop correction is fixed by [preservation of the volume
 observable](coherence/quantum.md#the-volume-test).
+Dropping the derivative restriction on vectors adds precisely
+[two fourth-order choices](coherence/translations/). A quantum
+homotopy for any nonzero holomorphic translation fixes both.
+They admit [space-dependent sources](coherence/translations/profiles.md).
+The [order-six symmetry](coherence/translations/stabilizer.md)
+acts nontrivially on translation homotopies at $\lambda=0$.
 
 ## 1. The two gradings and the descent
 

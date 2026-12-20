@@ -154,6 +154,8 @@ Nonlinear further-twisted local primitive of the two-loop density; does the mixe
 
 2026-12-20 — The [local equation in potentials](../explore/sugra-11d-qme/further-twist/coherence/quantum.md) at fixed $g\ne0$ on the puncture admits one [scalar choice](../explore/sugra-11d-qme/further-twist/coherence/scalar.md) at each of $\lambda^3,\hbar^2,\lambda^5,\lambda^2\hbar^2$ in the indicated coordinates. A quantum extension of the volume observable fixes the first two and permits the last two. [Integer seven-cycle](../explore/sugra-11d-qme/further-twist/coherence/verify/area7.log) and [two-prime ranks](../explore/sugra-11d-qme/further-twist/coherence/verify/check_positive.log).
 
+2026-12-20 — In [unrestricted potentials](../explore/sugra-11d-qme/further-twist/coherence/translations/) on the same puncture the additional choices at $\lambda^4,\lambda\hbar^2$ vanish precisely when one nonzero holomorphic translation admits a quantum homotopy. Ordinary translation invariance persists. The fourth-order deformation allows [holomorphic sources](../explore/sugra-11d-qme/further-twist/coherence/translations/profiles.md) at all orders. The [planar area map](../explore/sugra-11d-qme/further-twist/coherence/translations/area.md) has rank one and kernel dimension two. It yields the [order-six stabilizer](../explore/sugra-11d-qme/further-twist/coherence/translations/stabilizer.md). The polynomial continuation at the origin beyond third order remains open.
+
 **C5 (Defect families)** [open] (Paper III)
 Higher couplings of the quantum line from ordered Ward integrals; other defect families admitting the construction.
 

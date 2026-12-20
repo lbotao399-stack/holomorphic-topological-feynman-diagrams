@@ -58,6 +58,15 @@ a quantum extension of $\int\nu$ fixes both third-order
 coefficients and leaves the two fifth-order coefficients free.
 [Scalar cohomology](scalar.md) and [integer pairing](verify/area7.log).
 
+With undifferentiated vectors the [full classification](translations/)
+gives two further choices at $\lambda^4,\lambda\hbar^2$. Either
+nonzero coefficient obstructs the quantum homotopy for every
+nonzero holomorphic translation. Both admit [holomorphic source
+profiles](translations/profiles.md) to all orders. The first
+[infinitesimal stabilizer](translations/stabilizer.md) has order
+six. Its construction uses the [rank-one area map](translations/area.md)
+from planar weight 24 to weight 22.
+
 Ordinary gluing still fails for the bare two-loop term. At the
 origin the graph and the curvature bracket give on the conserving
 cycle
