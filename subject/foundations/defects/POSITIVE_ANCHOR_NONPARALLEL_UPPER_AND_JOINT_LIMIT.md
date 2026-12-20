@@ -5,7 +5,7 @@ Use the all-D, nine-edge nonparallel rank-four graph and fixed hol data of TOTAL
 2. For \(pq(p-q)(p+q)\ne0\), combine this with POSITIVE_ANCHOR_NONPARALLEL_WARD_BULK_LIMIT.md: the full lower chain has a jointly removed value, exactly minus that convergent Ward bulk in the declared Stokes orientation. This is a full-integral representation, **not** the sum of the separated corner periods, and is not a closed scalar evaluation of generic p,q.
 3. At literal \(p=q=0\), the full positive-height lower chain has the exact joint limit \(-16\pi^2/9\), and explicit tail \(O((A/\sqrt L)^{1/9}+\sqrt{\varepsilon/L}[1+\log^7(L/\varepsilon)])\) for large L. This zero-mode result uses closedness, not an unproved continuity in frequencies.
 
-The remaining nonzero resonant cases (p=0, q=0 or \(p=\pm q\)) still need a corresponding **bulk** proof; the upper flux estimate already includes them.
+The [resonance and continuity sequel](NONPARALLEL_RANK4_RESONANCES_AND_ORIGIN_CONTINUITY.md) now treats the remaining nonzero resonant cases in the bulk; the upper-flux estimate here already includes them.
 
 ## Strict proper subgraph counting on the upper face
 
