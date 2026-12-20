@@ -1,5 +1,8 @@
 # Named multi-ear physical family; explicit new rank-eleven case
 
+> **Normalization audit:** Absolute prefactors of articulated assemblies are provisional pending a comparison between the original real Schwinger measure and the closed surrogate. Relative ratios and standalone blocks are separate. See the [index notice](../../../HT_EXACT_REDUCTIONS.md).
+
+
 Take a central K4 at sites 0,1,2,3, with k passive simple two-segment ears 0→s_i→1, i=1,...,k, all ear sites distinct. Attach one even K4 leaf to each s_i, sharing no other sites. Append one high root edge r→0 with fixed real A>0. Give the center source (-1,+1,0,0) on its old sites, zero ear sources, and each leaf the reference K4 source with its shared site first. The source assigned to a shared site is the sum of the local sources. These are simple detached low graphs, with n=4+4k free sites, 6+8k low edges, and h=3+4k ordinary cycles.
 
 The following is one **named single physical label** for every k≥1:
