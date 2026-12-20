@@ -40,9 +40,12 @@ They identify the image of the obstruction after further twisting.
 The [global calculation](puncture.md) proves that the primitives
 cannot agree modulo total derivatives on the puncture. They can
 be chosen to agree up to $Q_g$ boundaries with higher overlap
-terms, and coupling powers $-2$ through $5$. The [calibrated graph plus curvature bracket](../curvature-coupling/third-order/comparison.md)
-admits a primitive at the origin polynomial in $g$. Regularity at
-$g=0$ for the single-chart primitive of the bare graph is separate.
+terms. The [two projected ranks](coupling/) give a **polynomial**
+primitive in the cubic coupling, of degree at most five. The
+class after dividing the graph by $g$ is killed precisely by $(g)$.
+The [calibrated graph plus curvature bracket](../curvature-coupling/third-order/comparison.md)
+admits a primitive at the origin polynomial in $g$. The bare graph still needs
+field-strength denominators.
 
 **All orders.** On this chart the [local master equation](orders.md)
 has a solution for independent curvature and loop parameters, with
@@ -320,7 +323,8 @@ form letters is $9-v$, giving the integer exponent $(10-v)/2$.
 There is no square-root choice in the answer. This gives a
 Laurent bound from $-12$ through $5$, without claiming those
 extremes occur. The [overlap construction](puncture.md#4-the-coupling)
-improves the lower bound to $-2$ for a suitable choice.
+first improves the lower bound to $-2$. The [coupled calculation](coupling/)
+raises it to zero for a suitable choice.
 
 ## Exact checks
 

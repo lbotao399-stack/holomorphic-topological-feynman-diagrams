@@ -21,7 +21,9 @@ as in the original calculation.
   modulo $g$. Its class over the ring is killed by $g^3$.
 
 All assertions concern holomorphic full-wedge functionals. The last
-one does not decide regularity of the unreduced primitive on one chart.
+bound here is preliminary. The [projected minors](coupling/)
+improve the powers to **zero through five** on charts and give
+annihilator $(g)$ for the reduced defect, including in potentials.
 
 ## 1. Total derivatives on the puncture
 
@@ -266,13 +268,12 @@ Therefore the last term vanishes. Equation (2) again reduces the
 primitive to a polynomial one on the full affine space, excluded
 by the same pairing now equal to $-63/(256\pi^{10})$. Thus the
 class is nonzero even after specialization. The smallest power
-of $g$ killing it lies between one and three.
+of $g$ killing it lies between one and three. The [sharp calculation](coupling/) attains one.
 
 Run `python puncture.py | diff - puncture.log`.
 The [integer replay](puncture.py) checks all 59,049 negative-support
 and intersection pairs, the signs of the ten connecting steps on
 the exterior Koszul model, the horizontal degree shifts, and the
 [residue profiles](puncture.log). The physical input is the
-[separate graph replay](pairing.py). The overlap test does not
-determine whether the calibrated curvature bracket cancels the
-entire residue.
+[separate graph replay](pairing.py). The [mixed comparison](../curvature-coupling/third-order/comparison.md)
+determines cancellation of the entire residue.

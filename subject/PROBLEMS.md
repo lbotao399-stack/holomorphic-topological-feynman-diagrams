@@ -150,6 +150,8 @@ Nonlinear further-twisted local primitive of the two-loop density; does the mixe
 
 2026-12-20 — The [compatible equation](../explore/sugra-11d-qme/further-twist/coherence/) holds to all orders on the puncture at fixed $g\ne0$. The [first curvature class](../explore/sugra-11d-qme/further-twist/coherence/low.md) becomes exact on admitting scalar potentials. The [fifth-order difference](../explore/sugra-11d-qme/further-twist/coherence/potentials.md) at $\lambda^5,\lambda^2\hbar^2$ survives in the potential complex. It needs the tenfold intersection. [Planar cochain](../explore/sugra-11d-qme/further-twist/coherence/planar.md), [relative ranks](../explore/sugra-11d-qme/further-twist/coherence/verify/check_relative.log) and [central extension](../explore/sugra-11d-qme/further-twist/coherence/verify/check_central.log).
 
+2026-12-20 — [Regularity at zero cubic coupling](../explore/sugra-11d-qme/further-twist/coupling/). The [incoming](../explore/sugra-11d-qme/further-twist/coupling/into5.log) and [outgoing](../explore/sugra-11d-qme/further-twist/coupling/into6.log) ranks exhaust $20144+4622=24766$. With all overlaps the bare two-loop primitive has powers zero through five in $g$. The reduced defect $[\mathcal O_g/g]$ has annihilator $(g)$, even in potentials.
+
 **C5 (Defect families)** [open] (Paper III)
 Higher couplings of the quantum line from ordered Ward integrals; other defect families admitting the construction.
 
