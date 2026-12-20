@@ -13,7 +13,7 @@
 #include <vector>
 using namespace std;
 using Bits = uint64_t;
-constexpr int P = 251, N = 12;
+constexpr int P = 251, N = 14;
 int eps(int i, int j, int k, int l, int m) {
   int a[] = {i, j, k, l, m};
   int v = 1;

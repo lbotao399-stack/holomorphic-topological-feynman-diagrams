@@ -17,6 +17,8 @@ integrated group](../../constant-forms/tower/translation.md)
 at ten inputs and weight 25. See the [two-loop
 equation](../../comparison.md) for the precise scope.
 
+The [adjacent-rank replay](../ambiguity.md#checking-the-new-minors) adds lengths nine, twelve and thirteen. Together with the [exceptional shear map](../ambiguity.md#the-exceptional-positive-laurent-term) it gives the entire weight-fifteen cohomology. The length-nine minor also uses mixed Taylor directions in the closed two-form tests.
+
 ## Computing before conservation
 
 Use the positive jets of the [Laurent calculation](../positive.md).

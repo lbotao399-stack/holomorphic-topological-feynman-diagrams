@@ -1,4 +1,4 @@
-# A relative Euler characteristic at weight fifteen
+# Cohomology at principal weight fifteen
 
 Let $E=E(5|10)$ in the [field-strength convention](../../second-order/README.md).
 The subscript below is principal weight. Include translations and
@@ -9,7 +9,7 @@ $$
  \boxed{\displaystyle
  \sum_d(-1)^d\dim H^d(E,\mathfrak h)_{15}=-1.}
 $$
-It is supported in $13\le d\le18$. In particular there is an odd
+The [complete calculation](ambiguity.md) sharpens the support $13\le d\le18$ to **degree fifteen alone**. In particular there is an odd
 relative class independently of the graph. In the ordinary cochain
 grading the [degree-twelve calculation](relative12/README.md) gives
 $$
@@ -20,6 +20,16 @@ The initial upper bound below is 36,774. The [positive-jet
 reduction](orbit.md) and [bracket calculation](brackets/) now
 give dimension **one** for both degree-fifteen groups. This proves
 the [calibrated two-loop cancellation](../comparison.md).
+
+For $t$ recording ordinary degree, the resulting absolute dimension series is
+$$
+ t^{15}(1+t^3)(1+t^5)(1+t^7)(1+t^9).
+$$
+In the [strict integrated Ward complex](../constant-forms/tower/translation.md), for arities at least eight and principal weight twenty-five the series is therefore
+$$
+ t^{10}(1+t^3)(1+t^5)(1+t^7)(1+t^9).
+$$
+In particular, the nine-input primitive is unique modulo strict boundaries. The [fourth-order equation](../../fourth-order/) uses a different weight, with [separate bounds](weight25/).
 
 ## The puncture with translations
 
@@ -491,8 +501,8 @@ $$
 The [integrated detector](../../../collaboration/current_complex/README.md#nonzero-absolute-arity-fifteen-projection)
 supplies a lower bound one in that exact absolute degree.
 
-In particular a numerical agreement on the detector does not
-yet prove equality of the entire obstruction classes. Also,
+The Euler and character bounds alone are insufficient for an
+equality test. The [two bracket ranks](brackets/) supply that test. Also,
 the row dual to the two-translation Koszul generator $\kappa$
 cannot be removed merely by observing that this generator
 becomes exact on potentials. Multiplication by it on a

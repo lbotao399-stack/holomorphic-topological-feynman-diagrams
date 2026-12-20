@@ -12,7 +12,7 @@ Jets testDecode(string w) {
   while (j < int(w.size())) {
     Jet y{};
     y.c = w.at(j++) - '0';
-    assert(y.c >= 1 && y.c <= 6);
+    assert(y.c >= 1 && y.c <= 7);
     for (int i = 0; i < y.d(); i++) {
       y.deriv[i] = w.at(j++) - '0';
       assert(y.deriv[i] >= 0 && y.deriv[i] < 5);
@@ -27,8 +27,6 @@ Jets testDecode(string w) {
     } else {
       y.q = w.at(j++) - '0';
       assert(y.q >= 0 && y.q < 5 && y.p != y.q);
-      for (int k = 0; k < y.d(); k++)
-        assert(y.deriv[k] == y.p || y.deriv[k] == y.q);
     }
     v.push_back(y);
   }
@@ -55,6 +53,36 @@ Word wordDecode(string code) {
   assert(w.code() == code);
   return w;
 }
+// A form with derivative multiset R and skew pair p,q is the exterior
+// derivative of the monomial one-form with derivatives R+p and index q.
+// For R supported in p,q there is just the original term.
+template <class Read> void eachTerm(Jets &x, int h, const Read &read) {
+  if (h == int(x.size())) {
+    read(x);
+    return;
+  }
+  Jet base = x[h];
+  if (base.X()) {
+    eachTerm(x, h + 1, read);
+    return;
+  }
+  int counts[5] = {};
+  ++counts[base.p];
+  for (int i = 0; i < base.d(); ++i)
+    ++counts[base.deriv[i]];
+  for (int p = 0; p < 5; ++p) {
+    if (p == base.q || !counts[p])
+      continue;
+    x[h].p = p;
+    int id = 0;
+    for (int i = 0; i < 5; ++i)
+      for (int j = 0; j < counts[i] - (i == p); ++j)
+        x[h].deriv[id++] = i;
+    assert(id == base.d());
+    eachTerm(x, h + 1, read);
+  }
+  x[h] = base;
+}
 struct SampleSet {
   map<string, vector<pair<int, Term>>> terms;
   vector<string> ids;
@@ -67,16 +95,19 @@ struct SampleSet {
     for (auto &t : x)
       s += t.c;
     assert(s == 15 && int(x.size()) == n);
-    for (int b : {1, 0}) {
-      Panel a;
-      if (b)
-        a.D(x);
-      else
-        a.Q(x);
-      for (auto &t : a.terms)
-        if (t.k)
-          terms[t.profile()].emplace_back(i, t);
-    }
+    Jets expanded(x);
+    eachTerm(expanded, 0, [&](const Jets &letters) {
+      for (int b : {1, 0}) {
+        Panel a;
+        if (b)
+          a.D(letters);
+        else
+          a.Q(letters);
+        for (auto &t : a.terms)
+          if (t.k)
+            terms[t.profile()].emplace_back(i, t);
+      }
+    });
   }
   // Check a bound before evaluating denominators, signs or contractions.
   void check_bound() const {

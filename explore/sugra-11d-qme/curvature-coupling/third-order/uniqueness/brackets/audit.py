@@ -4,7 +4,7 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 from functools import cache
-from itertools import combinations, permutations
+from itertools import combinations, permutations, product
 from math import factorial, prod
 from pathlib import Path
 
@@ -67,7 +67,22 @@ def combine(x, y):
 
 
 def entry(r, s):
-    X = list(rows(r))
+    return sum(component(X, s) for X in product(*(expand(d, v) for d, v in rows(r))))
+
+
+def expand(d, v):
+    if len(v) == 1:
+        return ((d, v),)
+    p, q = v
+    powers = d + (p,)
+    terms = []
+    for i in sorted(set(powers) - {q}):
+        j = powers.index(i)
+        terms.append((powers[:j] + powers[j + 1 :], (i, q)))
+    return terms
+
+
+def component(X, s):
     marked, h, w = word(s)
     full = (1 << len(X)) - 1
     odd = sum(1 << l for l, (_, v) in enumerate(X) if len(v) == 1)
@@ -207,6 +222,23 @@ def checks(filename, exe):
                         group[len(group) * (5 - 2 * l) // 6],
                     )
                 )
+    for key, group in inputs.items():
+        for x in group:
+            if any(len(expand(d, v)) > 1 for d, v in rows(x)):
+                for (_, profile), words in cols.items():
+                    if not any(
+                        sorted(key[:j] + key[j + 1 :] + (k - 1,)) == list(profile)
+                        for j, k in enumerate(key)
+                    ) and not any(
+                        sorted(
+                            tuple(v for l, v in enumerate(key) if l != i and l != j)
+                            + (key[i] + key[j],)
+                        )
+                        == list(profile)
+                        for i, j in combinations(range(m), 2)
+                    ):
+                        continue
+                    pairs.extend((x, w) for w in words[:4])
     data = "".join(f"{r} {s}\n" for r, s in pairs)
     actual = list(
         map(

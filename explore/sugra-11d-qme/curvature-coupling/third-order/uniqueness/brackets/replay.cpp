@@ -1,4 +1,4 @@
-// Two combined minors in the unbalanced positive jet algebra.
+// Combined minors in the unbalanced positive jet algebra.
 #include "driver.hpp"
 #ifdef NDEBUG
 #error "Assertions are required to check the certificate."
@@ -27,7 +27,10 @@ int main(int argc, char **argv) {
   assert(threads >= 1 && threads <= 64);
   int m, n, gauge;
   cin >> m >> n >> gauge;
-  assert(cin && ((m == 10 && gauge == 16076) || (m == 11 && gauge == 10192)) &&
+  assert(cin &&
+         ((m == 9 && gauge == 16287) || (m == 12 && gauge == 4013) ||
+          (m == 13 && gauge == 888) || (m == 10 && gauge == 16076) ||
+          (m == 11 && gauge == 10192)) &&
          gauge <= n && n < 18000);
   SampleSet tests(m);
   for (int i = 0; i < n; i++) {
