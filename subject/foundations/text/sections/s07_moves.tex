@@ -133,9 +133,9 @@ I_q(G;\alpha)=B(q-\alpha_e,q-\alpha_f)\,I_q(\mathrm P_{ef}G;\alpha'),\\
 \end{equation}
 For $T=0$ compose S, P, Y0 with zero accumulated source at each star centre. Assume both graphs admissible, $N-1=Hn$, $N'-1=Hn'$.
 
-Let $\xi\in\Delta=(0,1)^{N-N'}$ collect split parameters and $o$ be the orientation sign of the projective time substitution. Write $L\lambda$ for transferred sources.
+Let $\xi\in\Delta=(0,1)^{N-N'}$ collect split parameters. Write $o=\operatorname{sgn}\det\frac{\partial t}{\partial(\xi,t')}$ on full times and $L\lambda$ for transferred sources.
 
-Collect coefficients of retained currents and original momenta in $y\cdot z$ as $z'$ and $X$. Use the retained chord displacements for derivatives in the Jacobian.
+Collect current and source coefficients in $y\cdot z=y'\cdot z'+\lambda\cdot X$. Differentiate in the signed chord displacements dual to $\ell'$.
 \begin{equation}\label{eq:reach-kernel}
 \rbox{\mathcal K_\Gamma(\lambda;z)=o\int_\Delta d\xi\;e^{-\sum_{\substack{v\\\mathrm{vertices}}}\lambda_v\cdot X_v(\xi;z)}\,J\big(\xi;\lambda,-\partial_{z'}\big)\,\mathcal K_{\Gamma'}\big(L(\xi)\lambda;z'(\xi)\big),\qquad J=\det\frac{\partial\ell_\Gamma}{\partial(\xi,\ell')}}
 \end{equation}
@@ -143,7 +143,7 @@ Collect coefficients of retained currents and original momenta in $y\cdot z$ as 
 \begin{proof}
 \step{1}{Periods} Steps 1--3 of Theorem~\ref{thm:sp} are local in $G$. For parallel edges convergence gives $0<\alpha_e,\alpha_f<q<\alpha_e+\alpha_f$.
 
-On the star write $t_1,t_2,t_3$ for branch times and $R=t_1t_2+t_2t_3+t_3t_1$. Elimination gives opposite times $t'_i=R/t_i$.
+Star times $t_1,t_2,t_3$ give opposite times $t'_i=R/t_i$ with $R=t_1t_2+t_2t_3+t_3t_1$.
 \begin{gather*}
 \frac{U_\Delta}{U_Y}=\frac{\prod_i t'_i}{t_1t_2t_3(1/t_1+1/t_2+1/t_3)}=\frac{R^2}{t_1t_2t_3},
 \qquad
@@ -161,19 +161,22 @@ y_{e_1}=Y-(1-\sigma)\lambda_v,\quad y_{e_2}=Y+\sigma\lambda_v,\quad \lambda'_u=\
 y_e=wY,\quad y_f=(1-w)Y .
 \end{gathered}
 \end{equation*}
-For the star take currents pointing out and triangle currents $y'_{uw}=-y'_{wu}$. The eliminated branch to $u$ carries the negative sum of the two new currents pointing out of $u$.
+On the star the current toward $u$ is minus the sum of the triangle currents leaving $u$.
 
-\step{3}{Jacobian} Choose fundamental cycles with identity chord block and a particular flow supported on the tree. Thus $\ell'$ is the retained chord current vector.
+\step{3}{Jacobian} Use oriented fundamental cycles and tree-supported flows. The $\ell'$ are signed chord currents.
 
 $\ell_\Gamma=F(\xi,\ell',\lambda)$ affine in $(\ell',\lambda)$, polynomial in $\xi$, free of $t'$; \eqref{eq:reach-volume}, $T=0$:
 \begin{equation*}
 \begin{gathered}
-d^{Hn}\ell_\Gamma=\det\frac{\partial F}{\partial(\xi,\ell')}\,d\xi\wedge d^{Hn'}\ell'\quad(N-N'+Hn'=Hn),\\
+d^{Hn}\ell_\Gamma=\det\frac{\partial F}{\partial(\xi,\ell')}\,d\xi\wedge d^{Hn'}\ell',\quad
+\Omega_\Gamma=(-1)^{N-N'}J\,d\xi\wedge\Omega_{\Gamma'}\quad(N-N'=H(n-n')),\\
+\operatorname{sgn}\frac{\iota_E\bigwedge_e dt_e}{d\xi\wedge\iota_{E'}\bigwedge_f dt'_f}
+=(-1)^{N-N'}o,\qquad (-1)^{N-N'}(-1)^{N-N'}o=o,\\
 \sum_{\substack{e\\\mathrm{edges}}}y_e\cdot z_e=\sum_{\substack{f\\\mathrm{edges}}}y'_f\cdot z'_f+\sum_{\substack{v\\\mathrm{vertices}}}\lambda_v\cdot X_v,\quad \ell'e^{-y'\cdot z'}=-\partial_{z'_{\rm chord}}e^{-y'\cdot z'} .
 \end{gathered}\qedhere
 \end{equation*}
 \end{proof}
-\origin{fails exactly for: Y1 ($L$ depends on $t'$, rational transfer); single S or P at $H\ge2$ ($N'-1\ne Hn'$); $T=1$ with an odd number of P ($\rho_{n'}=0$, Theorem~\ref{thm:square}).}
+\origin{fails exactly for: Y1 ($L$ depends on $t'$, rational transfer); single S or P at $H\ge2$ ($N'-1\ne Hn'$); $T=1$ with $n$ even, $n'$ odd ($\rho_{n'}=0$, Theorem~\ref{thm:square}).}
 \origin{sourced ear (Proposition~\ref{prop:ear}) $=\mathrm P\circ\mathrm S$ with $a_1+a_2=3$ in \eqref{eq:chain}; factorization check: \Repo{explore/circuit-general/atlas/check_factorization.log} ($132/132$).}
 
 \begin{lemma}[Critical pairs]\label{lem:reach-critical}

@@ -56,7 +56,7 @@ I_q(G;\alpha)=B(q-\alpha_e,q-\alpha_f)\,I_q(\mathrm P_{ef}G;\alpha'),\\
 I_q(G_Y;\alpha)=I_q\big(G_\Delta;(q-\alpha_{e_i})_i\big)\ \ \text{only if}\ \ \textstyle\sum_{e\ni v}\alpha_e=q .
 \end{gathered}
 \end{equation}
-$T=0$, $\Gamma\to\Gamma'$ a composite of S, P, Y0 (accumulated $\lambda_v=0$), $N-1=Hn$, $N'-1=Hn'$, fibre $\xi\in\Delta$, $\dim\Delta=N-N'$:
+$T=0$, $\Gamma\to\Gamma'$ a composite of S, P, Y0 (accumulated $\lambda_v=0$), $N-1=Hn$, $N'-1=Hn'$, fibre $\xi\in\Delta$, $\dim\Delta=N-N'$, full time sign $o=\operatorname{sgn}\det\frac{\partial t}{\partial(\xi,t')}$:
 \begin{equation}\label{eq:reach-kernel}
 \rbox{\mathcal K_\Gamma(\lambda;z)=o\int_\Delta d\xi\;e^{-\sum_v\lambda_v\cdot X_v(\xi;z)}\,J\big(\xi;\lambda,-\partial_{z'}\big)\,\mathcal K_{\Gamma'}\big(L(\xi)\lambda;z'(\xi)\big),\qquad J=\det\frac{\partial\ell_\Gamma}{\partial(\xi,\ell')}}
 \end{equation}
@@ -70,15 +70,18 @@ y_{e_1}=Y-(1-\sigma)\lambda_v,\quad y_{e_2}=Y+\sigma\lambda_v,\quad \lambda'_u=\
 y_e=wY,\quad y_f=(1-w)Y .
 \end{gathered}
 \end{equation*}
-\step{3}{Jacobian} $\ell_\Gamma=F(\xi,\ell',\lambda)$ affine in $(\ell',\lambda)$, polynomial in $\xi$, free of $t'$; \eqref{eq:reach-volume}, $T=0$:
+\step{3}{Jacobian} Use signed chord currents from oriented fundamental cycles and the dual displacements. $\ell_\Gamma=F(\xi,\ell',\lambda)$ affine in $(\ell',\lambda)$, polynomial in $\xi$, free of $t'$; \eqref{eq:reach-volume}, $T=0$:
 \begin{equation*}
 \begin{gathered}
 d^{Hn}\ell_\Gamma=\det\frac{\partial F}{\partial(\xi,\ell')}\,d\xi\wedge d^{Hn'}\ell'\quad(N-N'+Hn'=Hn),\\
+\Omega_\Gamma=(-1)^{N-N'}J\,d\xi\wedge\Omega_{\Gamma'},\qquad
+\operatorname{sgn}\frac{\iota_E\bigwedge_e dt_e}{d\xi\wedge\iota_{E'}\bigwedge_f dt'_f}
+=(-1)^{N-N'}o,\\
 \sum_ey_e\cdot z_e=\sum_fy'_f\cdot z'_f+\sum_v\lambda_v\cdot X_v,\quad \ell'e^{-y'\cdot z'}=-\partial_{z'}e^{-y'\cdot z'} .
 \end{gathered}\qedhere
 \end{equation*}
 \end{proof}
-\origin{fails exactly for: Y1 ($L$ depends on $t'$, rational transfer); single S or P at $H\ge2$ ($N'-1\ne Hn'$); $T=1$ with an odd number of P ($\rho_{n'}=0$, Theorem~\ref{thm:square}).}
+\origin{fails exactly for: Y1 ($L$ depends on $t'$, rational transfer); single S or P at $H\ge2$ ($N'-1\ne Hn'$); $T=1$ with $n$ even, $n'$ odd ($\rho_{n'}=0$, Theorem~\ref{thm:square}).}
 \origin{sourced ear (Proposition~\ref{prop:ear}) $=\mathrm P\circ\mathrm S$ with $a_1+a_2=3$ in \eqref{eq:chain}; factorization check: \Repo{explore/circuit-general/atlas/check_factorization.log} ($132/132$).}
 
 \begin{lemma}[Critical pairs]\label{lem:reach-critical}

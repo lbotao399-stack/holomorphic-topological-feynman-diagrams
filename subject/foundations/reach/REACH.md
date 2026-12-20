@@ -65,7 +65,7 @@ $$\lambda'=L(\xi)\lambda,\qquad y=A(\xi)\,y'+K(\xi)\,\lambda,\qquad L,A,K\ \text
 
 $$\boxed{\ \mathcal K_\Gamma(\lambda;z)=o\int_\Delta d\xi\;e^{-\sum_v\lambda_v\cdot X_v(\xi;z)}\,J\big(\xi;\lambda,-\partial_{z'}\big)\,\mathcal K_{\Gamma'}\big(L(\xi)\lambda;z'(\xi)\big),\qquad J=\det\frac{\partial\ell_\Gamma}{\partial(\xi,\ell')}\ }$$
 
-$z'_f=\sum_eA_{ef}z_e$, $X_v=\sum_eK_{ev}z_e$, $o=\pm1$.
+$z'_f=\sum_{\substack{e\\\mathrm{edges}}}A_{ef}z_e$, $X_v=\sum_{\substack{e\\\mathrm{edges}}}K_{ev}z_e$, $o=\operatorname{sgn}\det\frac{\partial t}{\partial(\xi,t')}$ on **full** times. Use oriented fundamental cycles and tree-supported particular flows. The chord coordinates and their dual displacements carry the corresponding signs.
 
 1. Local maps [drv; lit atlas REPORT §1.1]:
    - S ($e_1:u\to v$, $e_2:v\to w$, $t_{e_1}=\sigma R$, $t_{e_2}=(1-\sigma)R$): $y_{e_1}=Y-(1-\sigma)\lambda_v$, $y_{e_2}=Y+\sigma\lambda_v$, $\lambda'_u=\lambda_u+(1-\sigma)\lambda_v$, $\lambda'_w=\lambda_w+\sigma\lambda_v$; checks $y_{e_2}-y_{e_1}=\lambda_v$, $t_{e_1}y_{e_1}+t_{e_2}y_{e_2}=RY$.
@@ -73,7 +73,20 @@ $z'_f=\sum_eA_{ef}z_e$, $X_v=\sum_eK_{ev}z_e$, $o=\pm1$.
    - Y0: $r_a=x_bx_c/(x_1+x_2+x_3)$ bijective on $\mathbb R^3_{>0}$ [lit: Paper I periods:star-map]; star currents = $\pm$ sums of triangle-branch currents.
 2. R1.1 for $\Gamma,\Gamma'$: $\ell_\Gamma\circ\Phi=F(\xi,\ell',\lambda)$, affine in $(\ell',\lambda)$, polynomial in $\xi$, $t'$-free. [drv]
 3. $\Phi^*d^{Hn}\ell_\Gamma=\det[\partial F/\partial(\xi,\ell')]\,d^f\xi\wedge d^{Hn'}\ell'$; square Jacobian $\iff f+Hn'=Hn\iff N'-1=Hn'$. [drv]
-4. $\sum_ey_e\cdot z_e=\sum_fy'_f\cdot z'_f+\sum_v\lambda_v\cdot X_v$; $\ell'_s\,e^{-y'\cdot z'}=-\partial_{z'_{c_s}}e^{-y'\cdot z'}$. [drv]
+4. The Euler contraction crosses $f$ split differentials and $f=H(n-n')$. Thus
+
+   $$\operatorname{sgn}\frac{\Phi^*(\iota_E\bigwedge_e dt_e)}{d^f\xi\wedge\iota_{E'}\bigwedge_e dt'_e}=(-1)^fo,\qquad
+   \Phi^*\Omega_\Gamma=(-1)^f J\,d^f\xi\wedge\Omega_{\Gamma'}.$$
+
+   With $H=1$, merge the first two parallel edges of $B_3$ by $t=(T_*/w,T_* /(1-w),s)$. Both incidence columns are all ones, with the first edge on each tree. At $T_*=1$,
+
+   $$o=-1,\qquad\ell'=\frac{\lambda}{1+s},\qquad \ell=\big((1-w)(\lambda-\ell'),\ell'\big),\qquad
+   J=-(\lambda-\ell'),\qquad
+   \Phi^*\Omega_{B_3}=\frac{\lambda^2s}{(1+s)^3}dw\wedge ds,\qquad
+   \mathcal K_{B_3}(\lambda;0)=\frac{\lambda^2}{2}.$$
+
+   The projective sign alone would negate this answer. [Exact signed permutations and the final bigon](../text/verify.py).
+5. $\sum_{\substack{e\\\mathrm{edges}}}y_e\cdot z_e=\sum_{\substack{f\\\mathrm{edges}}}y'_f\cdot z'_f+\sum_{\substack{v\\\mathrm{vertices}}}\lambda_v\cdot X_v$; $\ell'_s\,e^{-y'\cdot z'}=-\partial_{z'_{c_s}}e^{-y'\cdot z'}$. [drv]
 
 [chk, lit] atlas `explore/circuit-general/atlas/check_factorization.log`: 132/132 points, 44 reductions; `test_polyreduce.log` (Y0 included).
 
@@ -83,7 +96,7 @@ $$\begin{array}{ll}
 \text{Y1 }(\lambda_v^{\rm acc}\ne0,\ \deg v=3)&g_a\ \text{depends on }t'\Rightarrow L\ \text{not }t'\text{-free: rational transfer}\\
 \text{forest elimination (Paper I networks:kron-theorem)}&\deg^{\rm ret}_v=2:\ \mathrm S;\ =3:\ \mathrm{Y0}\ (\lambda_v^{\rm acc}=0)\ \text{or Y1};\ \ge4:\ g_{vu}/g_v\ t'\text{-dependent}\\
 \text{single S or P},\ H\ge2&N'-1\ne Hn'\ \Rightarrow\ \text{step 3 gives }(Hn-f)\text{-minors of }d^{Hn'}\ell',\ \text{not }\Omega_{\Gamma'}\\
-T=1,\ \text{odd number of P}&n'=n-\#\mathrm P\ \text{odd}\Rightarrow\rho_{n'}=0\ (\text{s05 Thm. 5.2})\Rightarrow\mathcal K_{\Gamma'}=0\\
+T=1,\ n\ \text{even, odd number of P, no Y0}&n'=n-\#\mathrm P\ \text{odd}\Rightarrow\rho_{n'}=0\ (\text{s05 Thm. 5.2})\Rightarrow\mathcal K_{\Gamma'}=0\\
 T=1,\ \mathrm S&M\circ\Phi=M'\Rightarrow\rho_n=\Phi^*\rho'_n\ (\text{pullback, no fibre factor})
 \end{array}$$
 

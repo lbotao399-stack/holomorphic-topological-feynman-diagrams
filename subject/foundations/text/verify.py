@@ -108,6 +108,66 @@ def d8():
     )
 
 
+def det(rows):
+    result = 0
+    for perm in permutations(range(len(rows))):
+        sign = (-1) ** sum(x > y for x, y in combinations(perm, 2))
+        result += sign * math.prod(rows[i][j] for i, j in enumerate(perm))
+    return result
+
+
+def split_orientation():
+    """Compare the raw current form to a parallel merge at H=1, T=0.
+
+    Ground the head and use the first edge in each ordering as tree.
+    The two split edges have times (T/w,T/(1-w)). Set T=1 after
+    differentiating, and keep s as the third time for the three-edge case.
+    """
+    assert r"o=\operatorname{sgn}\det\frac{\partial t}{\partial(\xi,t')}" in expand(
+        "main.tex"
+    )
+    tested = 0
+    for size in (2, 3):
+        for order, lam, w, s in product(
+            permutations(range(size)),
+            (Fraction(1), Fraction(-7, 3)),
+            (Fraction(1, 3), Fraction(3, 5)),
+            (Fraction(1, 2), Fraction(3)),
+        ):
+            # Columns (w,T,s) on full times and (E,w,s) for the contraction.
+            times = (1 / w, 1 / (1 - w), s)
+            deriv = (
+                (-1 / w**2, 1 / w, 0),
+                (1 / (1 - w) ** 2, 1 / (1 - w), 0),
+                (0, 0, 1),
+            )
+            dt = [deriv[e][:size] for e in order]
+            full = det(dt)
+            proj = det([(times[e], r[0], *r[2:]) for e, r in zip(order, dt)])
+            assert proj == -full and full != 0
+            # Raw Omega = wedge of psi divided by the cotree polynomial.
+            weights = [1 / times[e] for e in order]
+            y = [lam * a / sum(weights) for a in weights]
+            u = math.prod(times[e] for e in order) * sum(weights)
+            psi = [
+                [y[i] * dt[i][j] - y[0] * dt[0][j] for j in (0, 2)[: size - 1]]
+                for i in range(1, size)
+            ]
+            raw = det(psi) / u
+            # Reduced form, then signed chord Jacobian in (w,ell').
+            retained = lam * s / (1 + s) if size == 3 else lam
+            omega = lam / (1 + s) ** 2 if size == 3 else 1
+            currents = ((retained, -w), (-retained, w - 1), (0, 1))
+            jac = det([currents[e][: size - 1] for e in order[1:]])
+            oriented = raw * (1 if proj > 0 else -1)
+            assert oriented == (1 if full > 0 else -1) * jac * omega
+            assert oriented == retained * omega != 0
+            tested += 1
+    print(
+        "parallel merges, signed permutations and projective negative controls", tested
+    )
+
+
 def wall_order():
     """Triangle 0→1→2→0, root 0, unit times, only direction 1 a wall.
 
@@ -116,13 +176,6 @@ def wall_order():
     """
     text = expand("main.tex")
     assert r"\bigwedge_{a=0}^{D-1}\Theta^\sigma_a" in text
-
-    def det(rows):
-        result = 0
-        for perm in permutations(range(len(rows))):
-            sign = (-1) ** sum(x > y for x, y in combinations(perm, 2))
-            result += sign * math.prod(rows[i][j] for i, j in enumerate(perm))
-        return result
 
     def direction(s, k):
         b = [(-s[0], 0), (1, -s[1]), (0, 1)]
@@ -165,5 +218,6 @@ def wall_order():
 if __name__ == "__main__":
     manuscript()
     coefficients()
+    split_orientation()
     wall_order()
     d8()
