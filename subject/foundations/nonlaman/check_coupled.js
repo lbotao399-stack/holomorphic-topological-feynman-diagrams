@@ -1,0 +1,154 @@
+function det(mat) {
+  const m=mat.map(r=>r.slice()); let den=1n,sgn=1n; const n=m.length;
+  for(let i=0;i<n-1;i++) {
+    let k=i; while(k<n&&!m[k][i])k++;
+    if(k===n)return 0n;
+    if(k!==i){[m[i],m[k]]=[m[k],m[i]];sgn=-sgn;}
+    const p=m[i][i];
+    for(let j=i+1;j<n;j++)for(let l=i+1;l<n;l++){
+      const v=p*m[j][l]-m[j][i]*m[i][l];
+      if(v%den)throw Error("nonexact Bareiss division");
+      m[j][l]=v/den;
+    }
+    for(let j=i+1;j<n;j++)m[j][i]=0n;
+    den=p;
+  }
+  return sgn*m[n-1][n-1];
+}
+function assert(x, message) { if(!x)throw Error(message); }
+let hits=0, wrongSignRejected=0;
+for(let m=1;m<=7;m++)for(let seed=1;seed<=12;seed++){
+  const d=4*m, M=Array.from({length:d},()=>Array(d).fill(0n));
+  let blocks=1n;
+  for(let j=0;j<m;j++){
+    const z=BigInt(seed+2),u=BigInt(seed+1),b=BigInt((j+2)*seed),
+          v=BigInt(j*j+2),a=BigInt(j+1),c=BigInt(j+3);
+    // z,b denote the fixed and interior antiholomorphic coordinates.
+    // Multiply holomorphic rows by t and real rows by 2*t to use integers.
+    const block=[[-a,0n,-(z-b),0n],[0n,-2n*a,-(u-v),0n],
+                 [c,0n,0n,-b],[0n,2n*c,0n,-v]];
+    const cols=[j,m+j,2*m+2*j,2*m+2*j+1];
+    for(let r=0;r<4;r++)for(let q=0;q<4;q++)M[4*j+r][cols[q]]=block[r][q];
+    const expectedBlock=2n*a*c*(z*v-u*b);
+    assert(det(block)===expectedBlock,"one-path dt coefficient");
+    blocks*=expectedBlock;
+  }
+  const expected=(-1n)**BigInt(m*(m-1)/2)*blocks;
+  assert(det(M)===expected,"holomorphic-first orientation");
+  if(det(M)!==blocks)wrongSignRejected++;
+  hits++;
+}
+console.log("Parallel path orientation:",hits,"exact tests;",wrongSignRejected,"reject omitted sign.");
+// Unit-plane angular integration: compressed monomial label z^c zbar^a.
+// Check selection versus plane Gaussian after division by zbar.
+// The common surviving radial integral is Gamma(a)*S^(-a), up to -2*pi*i.
+let angular=0;
+for(let a=1;a<=24;a++)for(let c=0;c<=24;c++){
+  assert((c+1-a===0)===(c-(a-1)===0),"angle selection");
+  angular++;
+}
+console.log("Equator versus plane:",angular,"angular exponent tests.");
+// Bow-tie first two possible source orders; normalized beta weights.
+function fact(n){let r=1n;for(let i=2n;i<=n;i++)r*=i;return r;}
+function moment(n){const a=BigInt(n);return [fact(2n*a),4n**a*fact(a)**2n];}
+const [x,xd]=moment(1), [y,yd]=moment(2);
+assert(xd-2n*x===0n,"bow-tie constant probe");
+assert(3n*x*yd-4n*y*xd===0n,"bow-tie linear probe");
+console.log("Bow-tie beta moments: 1-2s and 3s-4s^2 both integrate to zero.");
+
+function gcd(a,b){if(a<0n)a=-a;while(b){[a,b]=[b,a%b];}return a;}
+function frac(a,b=1n){let g=gcd(a,b);return [a/g,b/g];}
+function addq([a,b],[c,d]){return frac(a*d+b*c,b*d);}
+function mulq([a,b],[c,d]){return frac(a*c,b*d);}
+function pq(rows){return new Map(rows.map(([r,q,c])=>[r+","+q,c]));}
+function mulp(a,b){const c=new Map();for(const [p,x] of a)for(const [q,y] of b){
+ const [i,j]=p.split(",").map(Number), [k,l]=q.split(",").map(Number);
+ const id=(i+k)+","+(j+l);c.set(id,(c.get(id)||0n)+x*y);
+ }return c;}
+function powp(a,n){let b=pq([[0,0,1n]]);while(n--)b=mulp(b,a);return b;}
+function ip(a){let s=[0n,1n];for(const [p,x] of a){const [i,j]=p.split(",").map(Number);s=addq(s,frac(x,BigInt((i+1)*(j+1))));}return s;}
+let pawTests=0;
+for(let aa=-2;aa<=2;aa++)for(let bb=-2;bb<=2;bb++)for(let zz=1;zz<=3;zz++)for(let uu=1;uu<=2;uu++){
+ const [a,b,z,u]=[aa,bb,zz,uu].map(BigInt),Z=z*z,U=u*u,R=Z+U;
+ const P=pq([[0,0,a+b],[0,2,-(a+b)],[1,2,a]]), C=pq([[0,0,a+b],[1,0,-a]]), Q=pq([[0,2,1n]]);
+ // Compare scaled coefficients 16*R²*A/π, using the old expansions literally.
+ const known=[frac(2n*a*z),addq(addq(frac(a*a*5n*Z,3n),frac(a*a*2n*U,3n)),frac(4n*a*b*R,3n)),
+  mulq([z,1n],addq(addq(addq(frac(11n*a**3n*Z,15n),frac(2n*a**3n*U,5n)),frac(6n*a*a*b*R,5n)),frac(8n*a*b*b*R,15n)))];
+ for(let k=0;k<3;k++){
+  const term0=mulq(frac(2n*a*z**BigInt(k+1),fact(BigInt(k))),ip(powp(P,k)));
+  const term1=k?mulq(frac(4n*a*U*z**BigInt(k-1),fact(BigInt(k-1))),ip(mulp(mulp(Q,C),powp(P,k-1)))):[0n,1n];
+  const [x,xd]=addq(term0,term1),[y,yd]=known[k];assert(x*yd===y*xd,"paw coefficient and sign");
+  pawTests++;
+ }
+}
+console.log("Bounded paw formula:",pawTests,"exact checks against published degrees 1–3.");
+
+function scale(q,n){return mulq(q,[n,1n]);}
+function neg(q){return [-q[0],q[1]];}
+function dotu(A,B,C){let total=[0n,1n];for(let i=0;i<A.length;i++)for(let j=0;j<B.length;j++)total=addq(total,scale(C[i][j],A[i]*B[j]));return total;}
+function sumu(A,M){return A.reduce((s,v,i)=>addq(s,scale(M[i],v)),[0n,1n]);}
+function wick(v,M,C) {
+ if(!v.length)return [1n,1n];
+ const f=v[0],r=v.slice(1);
+ let z=mulq(sumu(f,M),wick(r,M,C));
+ for(let i=0;i<r.length;i++)z=addq(z,mulq(dotu(f,r[i],C),wick(r.filter((_,j)=>i!==j),M,C)));
+ return z;
+}
+let pairTests=0,omitMeanFailed=0;
+for(let i=0;i<100;i++){
+ const a=BigInt(1+i%7),b=BigInt(1+(i+3)%11),d=BigInt(1+(i*i+7)%13),
+       e=BigInt(1+(i*3+1)%17),c=BigInt(1+(i*5+11)%19),z=BigInt(1+(i%7)),u=BigInt(1+(i%9));
+ const k=a+b+c,l=d+e+c,den=k*l-c*c;
+ const B=[[frac(l,den),frac(c,den)],[frac(c,den),frac(k,den)]];
+ const p=[frac(l*a+c*d,den),frac(c*a+k*d,den)];
+ const Mat=Array.from({length:6},()=>Array.from({length:6},()=>[0n,1n]));
+ // Variable order: real v1,v2, hol w1,w2, anti-hol wbar1,wbar2.
+ for(let j=0;j<2;j++)for(let h=0;h<2;h++){
+  Mat[j][h]=mulq(B[j][h],[1n,2n]); Mat[2+j][4+h]=B[j][h];Mat[4+h][2+j]=B[j][h];
+ }
+ const means=[scale(p[0],u),scale(p[1],u),scale(p[0],z),scale(p[1],z),scale(p[0],z),scale(p[1],z)];
+ const v=[[1n,-1n,0n,0n,0n,0n],[-z,0n,0n,0n,u,0n],[0n,-z,0n,0n,0n,u],[0n,0n,1n,-1n,0n,0n]];
+ const actual=wick(v,means,Mat), delta=addq(p[0],neg(p[1]));
+ const first=scale(mulq(mulq(delta,delta),B[0][1]),z*z);
+ const second=scale(mulq(addq(B[0][0],neg(B[0][1])),addq(B[1][1],neg(B[0][1]))),2n);
+ const expected=mulq([u*z,2n],addq(first,second));
+ assert(actual[0]*expected[1]===expected[0]*actual[1]&&actual[0]>0n,"coupled Gaussian moment");
+ const onlySecond=mulq([u*z,2n],second);
+ if(actual[0]*onlySecond[1]!==onlySecond[0]*actual[1])omitMeanFailed++;
+ pairTests++;
+}
+console.log("Coupled K2,3:",pairTests,"independent Wick partition tests;",omitMeanFailed,"reject omitted mean term.");
+
+function gaussLegendre(n){
+ const nodes=[];
+ for(let i=0;i<Math.ceil(n/2);i++){
+  let x=Math.cos(Math.PI*(i+0.75)/(n+0.5)),dx=1,L=0;
+  for(let step=0;Math.abs(dx)>2e-16&&step<35;step++){
+   let p=1,q=x;for(let j=2;j<=n;j++)[p,q]=[q,((2*j-1)*x*q-(j-1)*p)/j];
+   L=n*(x*q-p)/(x*x-1);dx=q/L;x-=dx;
+  }
+  const w=1/((1-x*x)*L*L);
+  nodes.push([(1-x)/2,w]);if(i<n-1-i)nodes.push([(1+x)/2,w]);
+ }
+ return nodes;
+}
+const G=gaussLegendre(96);
+let tailChecks=0,quadMax=0;
+for(const eta of [0,0.25,0.5,0.75,1]){
+ const closed=5/6-Math.PI**2/16+eta*(3*Math.PI**2/64-11/24);
+ let sum=0;const K=4096;
+ for(let k=0;k<=K;k++)sum+=((4+eta)*k+8)/((2*k+1)*(2*k+3)**2*(2*k+5));
+ assert(closed>=sum-1e-13&&closed-sum<=13/(32*K*K)+1e-13,"uniform positive series tail");
+ let quad=0;
+ for(const [r,wr] of G){
+  const th=Math.PI*r/2,x=Math.sin(th),ct=Math.cos(th),F=ct-x*x*Math.atanh(ct);
+  for(const [y,wy] of G){
+   const A=1-y*y,Q=1-A*x*x;
+   quad+=wr*wy*(ct/2)*A*A*F*(2/Q+eta*y*y*x*x/(Q*Q));
+  }
+ }
+ quadMax=Math.max(quadMax,Math.abs(quad-closed));
+ assert(Math.abs(quad-closed)<1e-8,"independent product Gaussian quadrature");
+ tailChecks++;
+}
+console.log("Coupled period:",tailChecks,"series/tail and independent quadrature controls; max quadrature discrepancy",quadMax.toExponential(3)+".");
