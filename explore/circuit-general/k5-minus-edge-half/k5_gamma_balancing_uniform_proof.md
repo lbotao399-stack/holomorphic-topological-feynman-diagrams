@@ -11,6 +11,8 @@ Obtain \(B_p\) by replacing the entries on \(03,04\) by \(m,m-2\). Write \(I(A_p
 \]
 No extrapolation beyond this index family is made. In particular the known distinct asymmetric and reverse-balancing examples do not satisfy this formula.
 
+[Index move and three-star factorization](../../../figures/k5-symmetric-tip-bessel-exchange.svg).
+
 ## Strict geometry and conventions
 
 The source and target deficits \(\sum_{e\ni i}\alpha_e-n\) are \((1,1,1,m-2,m)\) and \((1,1,1,m-1,m-1)\). Each edge has \(0<\alpha_e<q\); all ten triangles have sum at least \(m+1>q\) by substitution; any induced \(K_4\) has sum \(2n-d_i>3q\). These verify all proper Schwinger cuts: deleting any edge from a complete graph on the same vertex set increases its margin \(\sum\alpha-q h\) by \(q-\alpha_e>0\) when the remaining graph is connected, with \(h\) its cycle rank. For disconnected cuts add the connected margins; a proper connected spanning cut deletes at least one edge from the full \(K_5\), which has zero margin. The complete graph on two vertices already has positive margin. Thus no boundary regularization is used below.
@@ -44,7 +46,7 @@ For a star with terminal weights \(\beta_i\), put \(D_\beta=n-\sum_i\beta_i\), \
       {\Gamma(D_\beta)\prod_i\Gamma(\beta_i)}
  \int_0^\infty t^{q-1}\prod_i K_{\nu_i}(t s_i)\,dt.
 \]
-The constant depends on \(q\) alone. To see this directly, start with positive Schwinger variables \(t_i\), set \(u_i=t_jt_k/(t_0+t_1+t_2)\), and put \(S=u_0u_1+u_1u_2+u_2u_0\). The inverse is \(t_i=S/u_i\) and the absolute Jacobian is \(S^3/(u_0u_1u_2)^2\). Extracting \(u_0u_1u_2\) from \(S\) leaves \((\sum_i u_i^{-1})^{-D_\beta}\). Its Gamma representation separates the three \(u_i\) integrals. The residual parameter has exponent \(D_\beta-1+\tfrac12\sum_i\nu_i=q/2-1\); replacing that parameter by \(t^2/4\) gives the stated radial integral. For these half-integer Bessel orders this is also seen directly from the exact three-point kernel: the coefficient of the term indexed by \(k_i\in[0,|\nu_i|-1/2]\) is, before the Gamma denominator,
+For the stated normalized Euclidean measure, \(C(q)=2^{4-q}\). To see this directly, start with positive Schwinger variables \(t_i\), set \(u_i=t_jt_k/(t_0+t_1+t_2)\), and put \(S=u_0u_1+u_1u_2+u_2u_0\). The inverse is \(t_i=S/u_i\) and the absolute Jacobian is \(S^3/(u_0u_1u_2)^2\). Extracting \(u_0u_1u_2\) from \(S\) leaves \((\sum_i u_i^{-1})^{-D_\beta}\). Its Gamma representation separates the three \(u_i\) integrals. The residual parameter has exponent \(D_\beta-1+\tfrac12\sum_i\nu_i=q/2-1\); replacing that parameter by \(t^2/4\) gives the stated radial integral. For these half-integer Bessel orders this is also seen directly from the exact three-point kernel: the coefficient of the term indexed by \(k_i\in[0,|\nu_i|-1/2]\) is, before the Gamma denominator,
 \[
  2^{5/2-q-\sum_i k_i}(q-5/2-\sum_i k_i)!
  \prod_i\frac{(|\nu_i|-1/2+k_i)!}
