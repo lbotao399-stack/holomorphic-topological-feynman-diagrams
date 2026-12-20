@@ -20,7 +20,7 @@ Scope: connected simple graphs on six vertices with eight edges in form dimensio
 | 5941 | 01,03,05,12,15,23,24,34 | 45 |  |
 | 5948 | 03,04,05,12,15,23,24,34 | 01 | 5 |
 
-Seven candidates allow one immediate conditional two-edge collapse, leaving eight with no original interior degree-two vertex. In \((0,2)\) all vanish after position integration, like every bare scalar graph of that type. In pure \((2,0)\), [763/35](THREE_LOOP_NONEAR_763.md) and [766/45](THREE_LOOP_NONEAR_766.md) have strictly nonzero normalized quartics. No other entry is marked integrated-nonzero here.
+Seven candidates allow one immediate conditional two-edge collapse, leaving eight with no original interior degree-two vertex. In \((0,2)\) all vanish after position integration, like every bare scalar graph of that type. In pure \((2,0)\), seven of these orbits now have exact integrated nonzero witnesses: [763/35](THREE_LOOP_NONEAR_763.md), [766/45](THREE_LOOP_NONEAR_766.md), [1781/25 and 5911/14](DIAMOND_CURRENT_DISTRIBUTION.md#additional-non-ear-three-loop-orbits-obtained), [955/34](THREE_LOOP_NONEAR_955.md), and [766/15 and 5948/01](THREE_LOOP_NONEAR_NONPARALLEL.md). The last of these factorizes after fixing terminals; the 955/34 witness carries a longitudinal source. No claim about integrated survival is made for the remaining eight.
 
 Standalone reproducibility: output directly matches the rows above. It enumerates graph and terminal automorphism orbits, proves any deleted case fails the sparsity test or has an ear order, and uses the separate pinned-Laman equivalence for angular survival.
 
