@@ -1,13 +1,13 @@
 # Certified deterministic enclosure for the named rank-eleven localized amplitude
 
-> **Normalization audit:** Absolute prefactors of articulated assemblies are provisional pending a comparison between the original real Schwinger measure and the closed surrogate. Relative ratios and standalone blocks are separate. See the [index notice](../../../HT_EXACT_REDUCTIONS.md).
+> **Normalization correction:** The absolute values here use the original real Schwinger convention. See the [measure conversion](ARTICULATION_ORIGINAL_MEASURE_NORMALIZATION.md); relative ratios and whole-graph finite-width error bounds are unchanged.
 
 
 Using the exact compact integral of RANK11_NAMED_MIXED_REDUCTION.md, combining D64 reference cells and D32 mixed cells gives the enclosure
 
     0.01115030424803 < R₂ < 0.01312238702731,
     0.0178519 < r < 1/sqrt(2),
-    0.00003586056749 < |K_named| < 0.00009490892457.
+    0.00014344226996 < |K_named| < 0.00037963569828.
 
 The decimal endpoints are outward; the replay checks exact integer certificates underneath them. This is a uniform-cell deterministic interval enclosure, not a sampling or quadrature convergence estimate. The mixed bound uses h_lo with numerator s (not 2s), and the two exact grids are identified below. The last interval refers to the named localized **full physical label**, incorporating both reference and mixed terms. Its previously established finite-width error must be added separately.
 
@@ -51,12 +51,12 @@ The four resulting exact fractions, lower/upper for E G and for E(G F_M), are re
     c=345706461806179835/73786976294838206464,
     d=52028981248465748155/295147905179352825856.
 
-Therefore a/20<R₂<b/20, r>c/b, and (a+2c)/6480<|K_named|<(b+2d)/6480, exactly. Use check_rank11_certified_D32.py to regenerate and assert these D32 fractions. The D64 reference run uses the same method with n=64 and L=2^20, and gives sharper reference lower/upper limits a64=33699726755031412791977/151115727451828646838272 and b64=19829990615358102377979/75557863725914323419136. Reproduce these using check_rank11_certified_R2_D64.py. Substitute a64,b64 for a,b in the previous inequalities while keeping c,d from D32 to obtain the displayed combined intervals. The exact c/b64 is 354003416889528151040/19829990615358102377979 and the combined named interval is bounded by 35115740422589525396137/979229913887849631512002560 and 46468829014572565433339/489614956943924815756001280.
+Therefore a/20<R₂<b/20, r>c/b, and (a+2c)/1620<|K_named|<(b+2d)/1620, exactly. Use check_rank11_certified_D32.py to regenerate and assert these D32 fractions. The D64 reference run uses the same method with n=64 and L=2^20, and gives sharper reference lower/upper limits a64=33699726755031412791977/151115727451828646838272 and b64=19829990615358102377979/75557863725914323419136. Reproduce these using check_rank11_certified_R2_D64.py. Substitute a64,b64 for a,b in the previous inequalities while keeping c,d from D32 to obtain the displayed combined intervals. The exact c/b64 is 354003416889528151040/19829990615358102377979 and the combined named interval is bounded by 35115740422589525396137/244807478471962407878000640 and 46468829014572565433339/122403739235981203939000320.
 
 ## Sharper ratio via same-cell residuals
 
 For a proposed ratio r_*, bound the signed integral of (h−r_*)G directly rather than dividing two independent Darboux bounds. In each t,w cell the scalar h bound does not depend on the other three variables; aggregate their positive G cell bounds first. If the scalar upper coefficient is negative, its upper product uses G lower, and conversely. Treat the lower coefficient symmetrically. This keeps the cancellation between reference and mixed terms within every cell. Quantize h separately on the same dyadic grid and perform the remaining signed products entirely in integer arithmetic. check_rank11_certified_ratio_residual.py reproduces the two strict residual signs: for lower at r_*=21/1000 the integer is +2650291786137639105953791360 (positive denominator suppressed), and for upper at r_*=16/25 it is −4252534094291713105578034576. Thus 0.021<r<0.64. Combining with D64 and retaining the best lower bound from the direct D32 mixed numerator, the named localized magnitude satisfies the sharper interval
 
-    0.00003586056749 < |K_named| < 0.00009234272353.
+    0.00014344226996 < |K_named| < 0.00036937089412.
 
 No independent mixed lower/upper endpoint has been used to infer a stochastic error. The finite-width error is still separate.
