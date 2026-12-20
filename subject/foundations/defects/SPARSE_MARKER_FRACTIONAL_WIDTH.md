@@ -1,5 +1,8 @@
 # Sharper explicit sparse-marker width by slot counting and fractional moments
 
+> **Normalization audit:** Absolute prefactors of articulated assemblies are provisional pending a comparison between the original real Schwinger measure and the closed surrogate. Relative ratios and standalone blocks are separate. See the [index notice](../../../HT_EXACT_REDUCTIONS.md).
+
+
 Retain the named rank-eleven graph, independent compatible complex source cones, and sparse profile family of MULTI_EAR_SPARSE_PROFILE_LOCALIZATION.md. Both marker profiles are even continuous, supported in [-δ,δ], equal to one at zero, and bounded by one in absolute value; the ten unshrunk profiles are even continuous, bounded by one in absolute value, and satisfy |g_v(0)|≥1/2. The same actual full inward lower chain is nonzero at every
 
     0<δ/A≤10^-255,
