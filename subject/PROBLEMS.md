@@ -167,6 +167,8 @@ Higher couplings of the quantum line from ordered Ward integrals; other defect f
 
 2026-12-20 — For separated M5-branes, [unit angular flux](physics/m5/M5_TRANSFER.md) fixes the local linear tensor coupling without fitting the stack anomaly. The [line current calculation](physics/m5/M5_LINE.md) yields $c_L=Q_5+(Q_5^3-Q_5)(x+y)^2/(xy)$ including the centre at nonzero transverse weights $x,y$. The [cutoff calculation](physics/m5/radial.md) gives 73 channel splits with one common bracket. This is the Heisenberg contribution at resonance.
 
+2026-12-20 — On the separated branch the [M2 boundary](physics/m5/M2_CHARGE.md) fixes the two line charges by the sourced propagator and by the surface exponential. Both require the same [ordering of the elementary factors](physics/m5/screening.md) and annihilate the [fractional product](physics/m5/fractional.md) at every order. The [three-sheet calculation](physics/m5/spin3.md) separates the cubic degeneracies at $c_L=0,-22/5$ after removing the free centre. At opposite weights the [joint kernel](physics/m5/resonance.md) in the neutral current sector is freely spanned by ordered products of derivatives of the ordinary coefficients.
+
 **C6 (Open–closed and Kodaira–Spencer)** [partial] (Paper II)
 The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange graphs on $\mathbb C^3$; fifth-order matrix elements on $\mathbb C^{3|2}$ and the fourth-order colour-valued square on $\mathbb C^{4|1}$.
 

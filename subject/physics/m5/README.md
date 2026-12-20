@@ -49,6 +49,17 @@ $$
 $$
 [Independent cutoffs and modes](radial.md) give the same answer. Removing the free centre subtracts one. At equal weights $c_L=4Q_5^3-3Q_5$, and at opposite weights the current improvement vanishes but extra constant modes survive.
 
+### Oriented M2 endpoints
+
+On the separated branch let $\alpha_i=e_i-e_{i+1}$ be the charge direction from the incoming end on sheet $i$ and the outgoing end on sheet $i+1$. With $\lambda_0=-b/[2(2\pi i)^2]$, the [Bianchi law and the surface exponential](M2_CHARGE.md) both give simple-pole charges $-2\lambda_0 y\,\alpha_i$ and $-2\lambda_0 x\,\alpha_i$ for boundaries on planes $z_1$ and $z_2$. Their [screening residues](screening.md) fix the ordered Miura product
+$$
+ :\!\prod_{\substack{1\le j\le Q_5\\\mathrm{sheet\ order}}}
+ (d\partial+J_j)\!:,\qquad d=-2\lambda_0(x+y).
+$$
+Here $J_j$ is the current on sheet $j$ and derivatives act to the right. Both residues also annihilate the [fractional product](fractional.md) at every order. At $x+y=0$ the [neutral joint kernel](resonance.md) in the Heisenberg vacuum has exactly the ordered basis of derivatives and normal products of the $Q_5$ ordinary coefficients.
+
+For three sheets with the free centre removed, the [cubic current](spin3.md) has a sixth pole in its self-product with coefficient $\kappa(12d^2-\kappa)(15d^2-4\kappa)/9$. At $x/y=-5/3,-3/5$ only poles two and one survive. At $x/y=-4/3,-3/4$ the fourth pole also survives. These calculations use the charged Heisenberg factor of the boundary and impose no simple quotient.
+
 ### Gauging and higher levels
 
 For the [shifted cotangent theory](M5_HEAT.md#local-perturbative-equation) of $E(3|6)$ with free tensor matter and the stated classical currents, a connected contact has at most one loop. The shifted adjoint cancels exactly 26 tensors. The [two higher classical currents](M5_HEAT.md#explicit-correction-at-arbitrary-gauge-functions) are needed off shell. At 26 tensors the flat local graph master equation holds at every order. An interacting tensor-branch anomaly of nonzero total squared Weyl vector cannot be cancelled by changing the number of these ghosts or free tensors.
@@ -57,4 +68,4 @@ Each [supergravity level](tower.md) $p\ge2$ contributes $-2(6p(p-1)+1)$ free fou
 
 ### Recompute
 
-Run `bash replay.sh` here. The checks use Python 3, python-flint, SymPy, the repository's `htk` package and a C++17 compiler. Assertions must be enabled. [Ward check](ward.log), [word reconstruction](words.log) and [independent audit](ward/check.log), [heat](heat.log) and [field-strength replay](m5_heat.log), [cycle tests](cycles.log), [linear current](branch.log) and [sign control](m5_gs.log), [finite tower](restriction.log), [inflow](inflow.log), [source and line](transfer.log), [separate cutoffs](radial.log). The independent audits are AI calculations. [Source versions](sources.sha256) can be checked against the respective arXiv PDFs.
+Run `bash replay.sh` here. The checks use Python 3, python-flint, SymPy, the repository's `htk` package and a C++17 compiler. Assertions must be enabled. [Ward check](ward.log), [word reconstruction](words.log) and [independent audit](ward/check.log), [heat](heat.log) and [field-strength replay](m5_heat.log), [cycle tests](cycles.log), [linear current](branch.log) and [sign control](m5_gs.log), [finite tower](restriction.log), [inflow](inflow.log), [source and line](transfer.log), [separate cutoffs](radial.log), [M2 source](m2_charge.log), [screenings](screening.log), [cubic](spin3.log), [fractional product](fractional.log), [singlets](resonance.log). The independent audits are AI calculations. [Source versions](sources.sha256) can be checked against the respective arXiv PDFs.
