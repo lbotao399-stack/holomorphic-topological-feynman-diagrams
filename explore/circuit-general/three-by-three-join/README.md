@@ -106,3 +106,9 @@ The signed geometric proof only needs three exterior vertices and is unchanged f
 ## Replay and pinned inputs
 
 Run `python3 explore/circuit-general/three-by-three-join/verify_join.py`. It recomputes the exact anchor comparisons and the six-loop span determinant. The four positive K5 leaves in the replay were compared byte for byte with the coefficient objects of [the q=5 table at the starting revision](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/a2a2f09724735498075b8050a9ec0b02d33f87c7/explore/circuit-general/k5/tables/K5_q5.json), blob `7a03bc5f6c4c1ed1484718a74b7c63a96547b2b4`. The other leaves used here have direct Star–Triangle and wheel reductions. See [the replay receipt](join_checks.log).
+
+## Complete ten-loop K6 table at q=5 on the stated slice
+
+The exhaustive positive-index census finds **1,071 labelled inputs**, representing **42** orbits under permutations preserving each of the two triples. Of these orbits, 28 have zero total deficit and 14 have unit total deficit. Every row in the [coefficient bank](k6_q5_slice.json) is exact. For 39 rows all three inversion vertices give the same result; the other three have one evaluated anchor each, and the unavailable routes require other prism values rather than giving disagreements. The three-channel rational coefficient matrix has rank three on the unit-deficit rows alone. Thus the scalar period span at this pole in this slice is exactly the rational span of \(1,\zeta(3),\zeta(5)\), without claiming the three numbers are linearly independent.
+
+Run `python3 explore/circuit-general/three-by-three-join/verify_k6_q5_slice.py`. In the [cold replay](k6_q5_slice.log), the program recomputed the labelled census, the anchor comparisons and the full coefficient bank. All 73 imported positive K5 leaf coefficient objects were also verified against the pinned q=5 table cited above. No completeness claim at q>5 or for other deficit signs.
