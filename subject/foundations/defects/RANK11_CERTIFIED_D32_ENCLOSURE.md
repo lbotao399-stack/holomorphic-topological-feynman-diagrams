@@ -1,5 +1,8 @@
 # Certified deterministic enclosure for the named rank-eleven localized amplitude
 
+> **Normalization audit:** Absolute prefactors of articulated assemblies are provisional pending a comparison between the original real Schwinger measure and the closed surrogate. Relative ratios and standalone blocks are separate. See the [index notice](../../../HT_EXACT_REDUCTIONS.md).
+
+
 Using the exact compact integral of RANK11_NAMED_MIXED_REDUCTION.md, combining D64 reference cells and D32 mixed cells gives the enclosure
 
     0.01115030424803 < R₂ < 0.01312238702731,
