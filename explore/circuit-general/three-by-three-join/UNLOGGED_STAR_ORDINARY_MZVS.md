@@ -36,3 +36,19 @@ A second full streaming replay obtained all 1,612 required words from 236,196 fi
 -705.97537731057842922886199346676659041891540737235\ldots .
 \]
 An independent direct-plane quadrature gives \(-705.9753773105792\) at the reported finite resolution. These numerical checks are not used to infer an exact relation.
+
+## Compact ordinary expression and independent numeric check
+
+A change of basis through the much smaller [ordinary weight-twelve table](https://www.nikhef.nl/~form/datamine/mzv/complete/mzv12.prc.bz2) (20,436 bzip2 bytes, SHA-256 `8fe0becf43f842eaf0f6dbecf930f536c25dc80848ccd06dc6c118b8a78c89b5`) gives the equivalent expression
+\[
+\begin{aligned}
+\mathcal B_{2,0,0}={}&\frac{22327727760}{691}\zeta(12)
+ -20736000\zeta(2)\zeta(3)\zeta(7)-7257600\zeta(2)\zeta(5)^2
+ -6220800\zeta(2)\zeta(7,3)\\
+ &+414720\zeta(2)^2\zeta(3)\zeta(5)-1244160\zeta(2)^2\zeta(5,3)
+ +\frac{7464960}{7}\zeta(2)^3\zeta(3)^2\\
+ &+23067360\zeta(3)\zeta(9)-172800\zeta(3)^4-13031280\zeta(5)\zeta(7)
+ +2073600\zeta(6,4,1,1)+8536320\zeta(9,3).
+\end{aligned}
+\]
+The thin `period_even_dilog_bare_ordinary_weight12_compact_replay.py` uses ordinary duality (reverse the binary word and interchange 0,1) for table entries suppressed by duality; it checks every coefficient of the compact vector. The zeta symbols are in the descending convention, including \(z6z4z1z1=\zeta(6,4,1,1)\). An independent numerical evaluation of the Hoffman ordinary words by midpoint Chen composition at 48 and 55 working digits agrees on \(-705.97537731057842922886199346676659041891540737\ldots\), versus the direct plane quadrature \(-705.9753773105792\). This control uses convergent half-point Taylor/log series and no integer-relation fit; it is not a rigorous 45-digit error enclosure. The supporting script is `period_even_dilog_bare_ordinary_weight12_numeric.py`.
