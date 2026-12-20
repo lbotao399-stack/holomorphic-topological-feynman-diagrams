@@ -1,0 +1,26 @@
+LLC_main.tex sha256 97c470530a1965a7bb1fcf7dfa28e5c02dccf19d1879e459be54775af05032bb
+A56 d/dx identity = -2 I4, norm^2 = x_E^2, det = -4 volume = -8
+A55 literal Weinberg Q_-(V_+,lambda_+,phi,psi_+) = (-2 bar_lambda,-D+i f_+-,+i sqrt(2) psi_-,+i sqrt(2) F)
+A55 literal mismatch at phi. No matter phase conversion imposed.
+A57 literal Weinberg anti-matter expansion coefficients = (+sqrt(2),-1)
+A57 literal free Q_-(bar_psi,bar_F) derivative coefficients = (-sqrt(2),-sqrt(2))
+A59 W_R: bottom, D, six independent f_mu_nu and four derivative matrices agree
+A60 w = (1/2) partial_+ c in all degrees, divergence coefficient = -1/16
+A61 literal -delta_R S_phys/d lambda_- coefficients = (+i divergence,+i sqrt(2) g bar_phi t psi_+)
+A61 literal Yukawa sign disagrees with LLC 1382. BV completion checked separately.
+A55 gauge coefficients / primed shifts = [-2, -1, -sqrt(2)*I, sqrt(2)*I] and both doublet signs agree
+A57 canonical free density, variables as in bv.py
+-sqrt(2) * F* +p  -sqrt(2) * F* -q  1 * +h x*  1 * -h y*  I * l* -x  -I * l* +y  sqrt(2) * p* -r  -sqrt(2) * q* +r
+A57 c degree 1/2 ratios to dbar = +1, -1
+A57 b degree 1/2 ratios to dbar = +1, -1
+A57 gamma degree 1/2 ratios to dbar = +1, -1
+A57 beta degree 1/2 ratios to dbar = +1, -1
+A57 gauge monomials with c_gh* and bar_phi* give minus their input coefficients
+A58 canonical translations = -sqrt(2)*I/2 1/4
+A59 degree one = (-1/2,-sqrt(2)/4,+sqrt(2)/4,1/4), degree two = (i/4,1/8,1/8,1/8)
+A67 16 ordered pairs: cb=bc=+1, gamma beta=beta gamma=-1, all others zero
+A61 LLC antifield inputs: F and divergence cancel, both Q0 images agree
+A62 factors = i sqrt(2), 4, 2. Symmetrizer controls = 36 for n=0..7
+A63 all four dotted slots: ordered variation, complement, curvature and gaugino coboundary agree
+A67 dbar dbar* K_t = -d_t K_t and integral Omega K_t = 1
+B114 and B115 projector = 1/8 on K and K^dagger, 16 exterior basis states, mixed terms vanish modulo spacetime derivatives
