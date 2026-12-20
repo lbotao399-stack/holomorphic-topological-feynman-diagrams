@@ -171,6 +171,8 @@ Higher couplings of the quantum line from ordered Ward integrals; other defect f
 
 2026-12-20 — A [compact chain of adjacent M2 endpoints](physics/m5/PERIOD.md) at nonintegral order $a=-1-y/x$ and positive integer $Q_5a$ gives the [fractional Miura residue](physics/m5/chain.md) with its exact gap integral. This is a vacuum singular state. The [spin-four relation](physics/m5/radical.md) retains the finite Wick term. At [positive integer order](physics/m5/INTEGER.md) the compact periods are instead detected outside the vacuum algebra by a matrix of determinant $Q_5$.
 
+2026-12-20 — For [stacks of ranks $N,M$](physics/m5/rank.md), $y/x=-(N+M)/N$, the oriented M2 period identifies the single ideal to impose on each side for rank exchange. The two current algebras modulo these ideals are isomorphic. No coprimality or simple-quotient assumption enters. [Wick replay](physics/m5/rank.log) at two, three and four points.
+
 **C6 (Open–closed and Kodaira–Spencer)** [partial] (Paper II)
 The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange graphs on $\mathbb C^3$; fifth-order matrix elements on $\mathbb C^{3|2}$ and the fourth-order colour-valued square on $\mathbb C^{4|1}$.
 
