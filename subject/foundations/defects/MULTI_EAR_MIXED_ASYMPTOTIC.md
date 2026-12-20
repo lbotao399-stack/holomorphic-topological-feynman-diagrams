@@ -1,5 +1,8 @@
 # Exact first mixed-to-reference correction in the named multi-ear family
 
+> **Normalization audit:** Absolute prefactors of articulated assemblies are provisional pending a comparison between the original real Schwinger measure and the closed surrogate. Relative ratios and standalone blocks are separate. See the [index notice](../../../HT_EXACT_REDUCTIONS.md).
+
+
 For the fixed reference local sources and the named physical D/N family from MULTI_EAR_NAMED_PHYSICAL_FAMILY.md, let r_k=M_k/E_k be the oriented mixed-to-reference ratio of its central marked K4, positive in the common gauge. Its sharp asymptotic is
 
     r_k = 1/2 − 6/(5k) + o(1/k).
