@@ -1,5 +1,8 @@
 # A positive-jet filtration of the weight-fifteen obstruction
 
+The [decomposable orbit calculation](orbit.md) computes the endpoint
+quotients below and reduces the obstruction to two bracket ranks.
+
 Use [the relative and absolute comparison](README.md) at unit
 cubic coupling. The group at issue is the ordinary degree-fifteen
 cohomology of the formal field-strength Lie superalgebra
