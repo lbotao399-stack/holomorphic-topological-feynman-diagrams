@@ -175,6 +175,8 @@ Higher couplings of the quantum line from ordered Ward integrals; other defect f
 
 2026-12-20 — The [ground-state equations](physics/m5/zhu.md) show that this quotient is simple for coprime ranks. The [zero-mode algebra](physics/m5/common.md) is reduced at all ranks, including intersections. The [oriented M2 spectrum](physics/m5/segments.md) selects its integral characters. At ranks three and four the two weight $-3/7$ states have monic cubic eigenvalues $-15/32,-21/32$.
 
+2026-12-20 — The [single M2 relation](physics/m5/simple.md) generates the full maximal vacuum ideal at nonintegral order for $\gcd(N,M)>1$ and $(N+M)/\gcd(N,M)\ge\min(N,M)-1$, taking the smaller stack first. This uses the affine presentation in Jin, Theorem 1.1. [Root and mode checks](physics/m5/simple.log) include the boundary case and the three-component spectrum at $(4,6)$.
+
 **C6 (Open–closed and Kodaira–Spencer)** [partial] (Paper II)
 The coupled open–closed square on $\mathbb C^5$; Kodaira–Spencer exchange graphs on $\mathbb C^3$; fifth-order matrix elements on $\mathbb C^{3|2}$ and the fourth-order colour-valued square on $\mathbb C^{4|1}$.
 

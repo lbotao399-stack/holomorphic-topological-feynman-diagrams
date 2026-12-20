@@ -110,7 +110,7 @@ The inverse assignment identifies this quotient with the continued source divide
 
 The additional ideal on $N$ sheets has no weight below $M+1$, and its weight-$M+1$ part is at most one-dimensional, by the word description of $I_M$. If $a$ is nonintegral, the coefficient of $:(J_1/d)^{M+1}:$ in $F_{a,M+1}$ is $\binom a{M+1}a^{M+1}\ne0$. This proves independently that the membrane state is nonzero and singular. If $a$ is a positive integer, $F_{a,M+1}=0$ as an operator coefficient, so the **whole** additional ideal is zero.
 
-At coprime ranks the [ground-state bound](zhu.md) proves that these quotients are already simple. At general ranks see the [full zero-mode algebra](common.md) and the [integer membrane spectrum](segments.md).
+At coprime ranks the [ground-state bound](zhu.md) proves that these quotients are already simple. For $g=\gcd(N,M)>1$ and $(N+M)/g\ge\min(N,M)-1$ the same conclusion follows by [principal reduction](simple.md). At general ranks see the [full zero-mode algebra](common.md) and the [integer membrane spectrum](segments.md).
 
 ## Wick replay
 
