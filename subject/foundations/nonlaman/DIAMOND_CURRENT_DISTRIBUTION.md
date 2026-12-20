@@ -157,3 +157,92 @@ for(let k=0;k<=6;k++){
 }
 
 ```
+
+## Joint current law: attaching new paths to any of the six old edges
+
+The computation before marginalizing \(w\) gives more than one current. Keep \(u,w\) as above, so the normalized oriented diamond currents on the four side edges and the bridge, in the base edge order \((x,A),(A,y),(x,B),(B,y),(A,B)\), are exactly
+\[
+(1-w,\ 1-u,\ w,\ u,\ u-w).
+\]
+Indeed \(u=b_2f_2/S_D\), \(w=a_2(1-f_2)/S_D\), and the two side-complement currents follow from conservation at the low terminals. At the star center \(A\), the difference between incoming \(x-A\) current and outgoing \(A-y\) current is \(u-w\), in the \(A\to B\) orientation. The additional base pendant edge \(y\to r\) carries all of the effective current, i.e. normalized current 1. Precisely, its extra harmonic factor multiplied by pendant conductance \(b_6\) is \(b_6 p_y = s S_D\), with \(s=b_6/(S_D+b_6)\), the same common scale factor as for the five inner diamond edges.
+
+The joint positive measure is
+\[
+d\mu(u,w)
+=\frac12(1-\max(u,w))\frac{\min(u,w)^2}{1-\min(u,w)}
+\,du\,dw\quad (0<u,w<1).
+\]
+In fact **every polynomial current moment is rational**. To make this computationally explicit, for nonnegative \(i,j\) define
+\[
+M_{ij}=\int u^i w^j\,d\mu
+=\frac12\sum_{\ell=0}^i \binom i\ell
+  \frac{B(i+j+3-\ell,\ell+2)}{(\ell+1)(\ell+2)}
++\frac12\sum_{\ell=0}^j \binom j\ell
+  \frac{B(i+j+3-\ell,\ell+2)}{(\ell+1)(\ell+2)}.
+\]
+On \(u\ge w\), the substitution \(u=w+(1-w)t\) cancels the measure's remaining \(1/(1-w)\): the resulting product density is \(\frac12w^2(1-w)(1-t)\,dw\,dt\). Expanding \(u^i\) gives the first beta sum, and symmetry gives the second. This is a finite positive rational evaluation, including the polynomial products with signed bridge factors after linear combination.
+
+In the parallel-path leading-source construction, now append \(k_e\) new length-two blocks to **any** of the six ordered base edges, each in the same orientation as that base edge. Use that base order, then place the new path blocks grouped by the index of their base edge, then group the fibre coordinates as before. For \(k=\sum_e k_e\), the leading coefficient is
+\[
+\epsilon_k\,\frac{(k+2)!}{\prod_e(k_e+1)!}\,
+ \frac{D_0^{k+3}}{R^{2k+6}}
+ \int (1-w)^{k_{xA}}(1-u)^{k_{Ay}}w^{k_{xB}}u^{k_{By}}
+              (u-w)^{k_{AB}}\,d\mu.
+\]
+The pendant exponent affects the factorial and total \(k\), but not the integrand since its normalized current is 1. This uses the identical Schwinger and fibre regrouping proof. Thus it is an exact rational formula for all these leading amplitudes; when the bridge exponent is odd the answer can cancel.
+
+For only bridge insertions of order \(k\), the moment is zero when \(k\) is odd by symmetry. For even \(k\) it equals
+\[
+\int (u-w)^k\,d\mu
+=\frac{2}{(k+1)(k+2)^2(k+3)(k+4)}.
+\]
+To check this expression, restrict to \(u\ge w\), double, integrate \(u\) first, and use \(\int_w^1(u-w)^k(1-u)du=(1-w)^{k+2}/[(k+1)(k+2)]\). In particular the two-bridge-path four-loop normalized coefficient is \(1/180\). This does not say every source tensor on the one-bridge-path orbit vanishes; it only diagnoses the specified \(\alpha\beta^2\varepsilon\) monomial.
+
+### Additional non-ear three-loop orbits obtained
+
+Add a single path \(x\to w'\to A\), or to the alternative \(x\to w'\to B\). Both give the same unordered terminal orbit **1781/25**, with the labels/source placement as specified above. Their normalized coefficients in the two oriented presentations are respectively \(+1/24\) and \(+1/12\), from \(\int (1-w)d\mu=1/72\), \(\int w\,d\mu=1/36\) and prefactor 3. Appending one path \(y\to w'\to r\) gives orbit **5911/14** and normalized coefficient \(+1/8\), from the pendant unit current and \(K=1/24\). These are actual integrated pure-holomorphic witnesses at two additional distinct non-ear terminal strata, not claims about all source monomials there.
+
+The bridge insertion gives orbit **955/34** and zero for this selected coefficient; an [independent longitudinal coefficient](THREE_LOOP_NONEAR_955.md) instead proves that this orbit has a nonzero integrated amplitude.
+
+Independent fixed-angle orientation control for every base edge placement (including the bridge and pendant): directly compare the full (8	imes8) angle to the grouped core times the path bracket at 32 deterministic integer fixtures per edge. All 192 fixtures match and are nonzero. This tests orientation, not integrated survival. Standalone Node replay:
+
+```javascript
+
+function determinant(A){
+ let sign=1n, previous=1n; A=A.map(row=>row.slice());
+ for(let j=0;j<A.length-1;j++){
+  let p=j;while(p<A.length&&A[p][j]===0n)p++;
+  if(p===A.length)return 0n;
+  if(p!==j){[A[p],A[j]]=[A[j],A[p]];sign=-sign;}
+  for(let k=j+1;k<A.length;k++)for(let l=j+1;l<A.length;l++){
+   let b=A[j][j]*A[k][l]-A[k][j]*A[j][l];
+   if(b%previous!==0n)throw Error("nonexact Bareiss division");
+   A[k][l]=b/previous;
+  }
+  previous=A[j][j];
+ }
+ return sign*A[A.length-1][A.length-1];
+}
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+const det2=(a,b)=>a[0]*b[1]-a[1]*b[0];
+
+function ang(X,E,I){
+ const M=E.map(([a,b])=>{
+  const w=sub(X[a],X[b]),h=I.map(j=>BigInt(+(j===a)- +(j===b)));
+  return [...h.map(v=>v*w[1]),...h.map(v=>-v*w[0])];
+ });
+ return (-1n)**BigInt(E.length*(E.length-1)/2)*determinant(M);
+}
+
+let counts=Array(6).fill(0);
+for(let edge=0;edge<6;edge++)for(let k=1;k<=32;k++){
+ const E=[[0,1],[1,3],[0,2],[2,3],[1,2],[3,5]],I=[1,2,3],w=4;
+ const X=Array.from({length:6},(_,i)=>[BigInt(((i+2)**3+k*(i+5)**2)%157),BigInt(((i+2)**4+k*(i+2)**4)%199)]);
+ let [a,b]=E[edge], primitive=ang(X,E,I),biv=det2(sub(X[a],X[b]),sub(X[w],X[b]));
+ let v=ang(X,[...E,[a,w],[w,b]],[...I,w]);
+ if(v!==-primitive*biv)throw Error("arm orientation mismatch");
+ if(v)counts[edge]++;
+}
+console.log(JSON.stringify({placements:6,checks:192,nonzero:counts}));
+
+```
