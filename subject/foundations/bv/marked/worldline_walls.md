@@ -1,6 +1,8 @@
 # Worldline collision contacts and the mixed bridge
 
-Baseline: a2a2f09724735498075b8050a9ec0b02d33f87c7. This extends the two-vertex equal-heat calculation in [Worldline product](tqm.md). The all-graph statement below is for the real worldline, \((H,T)=(0,1)\), with one exterior derivative. The final bridge statement is for \((1,1)\). Neither statement classifies overlapping loop contacts in a mixed theory.
+Baseline: a2a2f09724735498075b8050a9ec0b02d33f87c7. This extends the two-vertex equal-heat calculation in [Worldline product](tqm.md). The all-graph statement below is for the real worldline, \((H,T)=(0,1)\), with one exterior derivative. The bridge statement is for \((1,1)\); the undecorated polygon theorem
+applies to every \((H,1)\), \(H\ge1\). We do not classify overlapping
+multiloop contacts in a mixed theory.
 
 ## Collision walls at arbitrary multiplicity
 
@@ -145,14 +147,134 @@ introduce new period constants beyond those in the two components.
 This does not pass to a nonbridge edge, where the remaining
 propagators share the same singular normal coordinate.
 
+## Mixed nonbridge polygons: no hidden single-mark contact
+
+For every \(H\ge1\), the one-loop admissible polygon on
+\(\mathbb C^H\times\mathbb R\) has \(H+2\) edges. In its
+undecorated position amplitude, **each single lower heat mark
+separately** tends to zero as a distribution, with all other
+lower cutoffs arbitrary. In particular the statement includes the
+square for \((H,T)=(2,1)\), the geometry used in five-dimensional
+Chern–Simons theory. This is a stronger check than the vanishing
+of the integrated local kernel with holomorphic current probes, as
+we do not restrict the test functions in this assertion.
+
+Use real dimension \(d=2H+1\), and consider the \(D=H+1\) dimensional
+space of \(d'\)-differentials \(d\bar z_1,\ldots,d\bar z_H,du\) with
+volume form \(\omega\). The unmarked edge form has scalar radial
+factor
+\[
+ R_t(r)=\frac{\gamma(d/2,r^2/(4t))}{\Gamma(d/2) r^d}
+\]
+multiplying \(\iota_{v(p)}\omega\), where \(p=(z,u)\),
+\(r=|p|\), and \(v(p)=(\bar z_1,\ldots,\bar z_H,u/2)\).
+The overall scalar is independent of the positions and the cutoffs.
+These factors follow by integrating the \(dt\) coefficient of the
+[Schwinger edge form](../../nonlaman/NONLAMAN.md#0-conventions)
+from \(t\) to infinity, with heat time rescaled so the exponential
+is \(e^{-r^2/(4t)}\). For fixed upper cutoff replace \(R_t\) by
+\(R_t-R_L\). In both cases the absolute radial coefficient is
+at most \(r^{-d}\). The \(d'\)-derivative of the lower primitive
+is a multiple of the normalized real \(d\)-dimensional Gaussian
+\(G_t^{(d)}\) times \(\omega\). In fact, with \(q=r^2\),
+\(\iota_v d'q=q\) and \(\operatorname{div}_{d'}v=d/2\), so the
+derivative coefficient before the overall scalar is
+\[
+ q\,\frac{d}{dq}R_t(\sqrt q)+\frac d2 R_t(\sqrt q)
+     =\frac{e^{-q/(4t)}}{\Gamma(d/2)(4t)^{d/2}}.
+\]
+
+Fix one endpoint of the marked edge at zero and use its displacement
+\(x\) as the normal coordinate. The remaining path has \(D\) edge
+differences \(p_1,\ldots,p_D\) with \(\sum_i p_i=x\), choosing their
+orientations along the path (other orientations only affect a fixed
+sign). Choose any \(D-1\) of these as independent relative
+coordinates. The heat mark fills the \(D\) \(d'\)-slots on \(x\).
+The remaining path wedge has coefficient, up to a fixed sign,
+\[
+ \det(v(p_1),\ldots,v(p_D))\prod_i R_{t_i}(|p_i|).
+ \tag{4}
+\]
+One way to verify the exterior identity is to work in the full
+space of the \(D\) independent path vectors, wedge the contracted
+volume forms with the pullback of \(\omega\) under addition, and
+evaluate on products of coordinate bases. This applies the sum
+volume to the \(D\) row vectors. On the fixed-sum face it then
+gives the determinant with a fixed orientation sign. The holomorphic
+top form on the relative positions supplies the remaining \(dz\)'s.
+
+To test the distribution, remove the Taylor polynomial through order
+\(H\) at the full collision, multiplied by a compact bump equal to one
+near zero and invariant under simultaneous complex rotations and
+reflection of all \(u\)'s. The determinant has total antiholomorphic
+weight \(H\) and is odd under simultaneous real reflection. The only
+Taylor monomials of degree at most \(H\) surviving the rotation
+selection rule would have exactly \(H\) holomorphic variables and no
+real ones, so those also integrate to zero by reflection. The
+contribution of the removed polynomial is therefore exactly zero at
+positive lower cutoffs. This leaves a compact test remainder bounded
+by \(C(|x|+\max_i |p_i|)^{H+1}\).
+
+Put \(R=\max_i|p_i|\). Since \(v\) is linear, replacing any one row
+of the determinant by \(v(x)=\sum_i v(p_i)\) leaves it unchanged.
+Omit a row of maximal length to get the pointwise bound
+\[
+ |\det(v(p_i))|\le C_H\min(1,|x|/R)\prod_i|p_i|.
+\]
+In a shell \(R\) comparable to \(\rho\), eliminate one maximal
+edge via the sum constraint. The other \(H\) variables are independent;
+each has a locally integrable majorant \(|p|^{1-d}\) with integral
+\(O(\rho)\) in a ball of radius \(O(\rho)\), and the maximal edge
+contributes \(O(\rho^{1-d})\). Hence the path coefficient in
+absolute integral is bounded by
+\(C_H\rho^{-H}\min(1,|x|/\rho)\).
+Near the collision, \(|x|/D\le R\lesssim|x|\) restricts the shells
+to a bounded number; multiplying by the test remainder gives
+\(O(|x|)\). Each far shell also gives \(O(|x|)\); on the compact
+support there are \(O(1+|\log |x||)\) far shells. The \(x\)-integration
+with the marked Gaussian therefore bounds the whole distribution
+on this test by \(O(\sqrt t(1+|\log t|))\). This proves the zero
+limit uniformly in the other lower cutoffs. An upper heat term at
+fixed positive time is not a new contact; it has a smooth Gaussian
+mark and is locally integrable by the same bound. Extra derivative
+insertions can increase scaling degree and are not covered.
+
+### Triangle in real orientation
+
+For \(H=1\) the position-normalized choice is
+\(P_t=(\sqrt\pi/4)R_t(r)(u\,d\bar z-2\bar z\,du)\).
+One obtains \(d'P_t=-(4t)^{-3/2}e^{-r^2/(4t)}d\bar z\wedge du\).
+Orient the marked edge on \(x\), then the other edges on \(y\)
+and \(x-y\). In the real orientation
+\((\Re z_x,\Im z_x,u_x,\Re z_y,\Im z_y,u_y)\),
+\(dz_x\wedge dz_y\wedge d'P_a(x)\wedge P_b(y)\wedge P_c(x-y)\)
+has coefficient
+\[
+ \frac{\pi^{5/2}}2\,G_a^{(3)}(x)R_b(|y|)R_c(|x-y|)
+      (u_y\bar z_x-u_x\bar z_y).
+ \tag{5}
+\]
+This provides an independent normalization/sign check on (4);
+switching the mark corresponds to relabeling vertices.
+
+For a direct check of the normalization in (3), in real coordinates
+\((x_1,x_2,u)\), the normalized two-form is contraction of
+\(dx_1\wedge dx_2\wedge du\) with
+\((x_1-i x_2,x_2+i x_1,u)/(4\pi r^3)\). Its dot product with the
+radial coordinate vector is \(1/(4\pi r)\); the imaginary
+tangential part makes exactly zero contribution to the flux.
+
 ## Reproduction and open scope
 
 Run `python subject/foundations/bv/marked/verify_worldline_walls.py`.
 The exact chamber tests include a reversed edge and repeated edges.
+The exact mixed controls also verify the bridge flux, triangle
+exterior signs, and polygon determinant through \(H=5\). An independent
+Gaussian moment calculation gives a positive finite-cutoff triangle
+pairing that decays to zero in the tested range.
 The numerical checks integrate the Gaussian directly, without the
 orthant formula, at several distinct profile ratios. Equation (1)
 is a distributional theorem; the checks are not its proof. The
-remaining A7 problem is the contact analysis in genuinely mixed
-nonbridge graphs, starting with intertwined collisions in a
-positive-loop \((H,1)\) graph. None of these calculations address
+remaining A7 problem is the contact analysis of decorated and higher-loop mixed
+nonbridge graphs, even at \((1,1)\). None of these calculations address
 \(\zeta(5)\) or the higher odd zeta values.
