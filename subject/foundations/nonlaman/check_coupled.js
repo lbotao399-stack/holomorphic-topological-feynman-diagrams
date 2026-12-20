@@ -152,3 +152,64 @@ for(const eta of [0,0.25,0.5,0.75,1]){
  tailChecks++;
 }
 console.log("Coupled period:",tailChecks,"series/tail and independent quadrature controls; max quadrature discrepancy",quadMax.toExponential(3)+".");
+
+let S=0, U=0;
+for(const [x,wx] of G)for(const [y,wy] of G){
+ const x2=x*x,y2=y*y,d=1-y2,H=wx*wy*x2*(1-x2)**1.5/(1-d*x2);
+ S+=H*d**4; U+=H*y2*d**3;
+}
+const er=Math.max(Math.abs(S-19*Math.PI/840),Math.abs(U-Math.PI/420));
+assert(er<1e-8,"independent quartic two-integral quadrature");
+for(let k=0;k<100;k++){
+ const m=2n*BigInt(k)+3n;
+ const [n,d]=addq(addq(frac(5n,48n*m),frac(-9n,48n*(m+2n))),
+                   addq(frac(3n,48n*(m+4n)),frac(1n,48n*(m+6n))));
+ assert(n*m*(m+2n)*(m+4n)*(m+6n)===(m+5n)*d,"quartic partial fractions");
+}
+console.log("Coupled quartic: 100 exact partial fractions and 2 independent quadratures; max discrepancy",er.toExponential(3)+".");
+
+function twoAngularMasters(a,b,c,n) {
+ const E=a+b+c, r=Math.sqrt(E),s=Math.sqrt(c),del=b*b-4*a*c, v=b/s-(2*a+b)/r;
+ const M=[2*v/del];
+ const k=-b/(2*a),q=Math.sqrt(c-b*b/(4*a)),u=Math.sqrt(-a);
+ const J=(Math.asin(u*(1-k)/q)-Math.asin(u*(0-k)/q))/u;
+ const bd=(j,p)=>(E**(-p))-(j===0?c**(-p):0);
+ M[1]=(bd(0,0.5)+b*M[0]/2)/(-a);
+ M[2]=(J-b*M[1]-c*M[0])/a;
+ for(let j=2;j<n;j++)M[j+1]=(bd(j,0.5)-b*(j-0.5)*M[j]-c*j*M[j-1])/(a*(j-1));
+ const vC=-b/(2*s**3)+(2*a+b)/(2*r**3);
+ const N=[-(4/3)*(vC*del+4*a*v)/(del*del)];
+ for(let j=0;j<3;j++)N[j+1]=(bd(j,1.5)-b*(j-1.5)*N[j]-c*j*(N[j-1]??0))/(a*(j-3));
+ N[4]=(M[2]-b*N[3]-c*N[2])/a;
+ for(let j=4;j<n;j++)N[j+1]=(bd(j,1.5)-b*(j-1.5)*N[j]-c*j*N[j-1])/(a*(j-3));
+ return {M,N};
+}
+let angularMasterChecks=0, worstMaster=0;
+for(let i=0;i<18;i++){
+ const a=-(0.4+(i%3)*0.2),b=0.12+(i%5)*0.14,c=0.9+(i%4)*0.1;
+ const C=twoAngularMasters(a,b,c,8);
+ for(let k=0;k<=8;k++){
+  for(const [fam,p] of [["M",1.5],["N",2.5]]){
+   const v=G.reduce((z,[w,h])=>z+h*w**k/(a*w*w+b*w+c)**p,0);
+   const err=Math.abs(v-C[fam][k]);worstMaster=Math.max(worstMaster,err);
+   assert(err<1e-8,"generic angular two-master recurrence");
+   angularMasterChecks++;
+  }
+ }
+}
+console.log("All-order angular masters:",angularMasterChecks,"independent quadrature checks; max discrepancy",worstMaster.toExponential(3)+".");
+
+const Gmix=gaussLegendre(160);let sums2=[0,0,0];
+for(const [t,wx] of Gmix){
+ const th=Math.PI*t/2,X=Math.sin(th),C=Math.cos(th),F=2*(C-X*X*Math.atanh(C)),M=4*C**3/3;
+ for(const [y,wy] of Gmix){
+  const h=y*y,L=1-h,D=1-L*X*X,m=wx*wy*(Math.PI/2)*C;
+  sums2[0]+=m*(2*L*(3*h-1)*(1/D-1)*F+(L*L*(6-2*h)/D-L*L*(4+12*h))*M);
+  sums2[1]+=m*(L*L*(1+1/D)*F+(2*L*L*(3*h-1)-L**3/D)*M);
+  sums2[2]+=m*((7*L*L-6*L+(3*L*L-2*L)/D)*F+(-2*L**3+16*h*L*L+(2*L*L-3*L**3)/D)*M);
+ }
+}
+const ref2=[48/35-Math.PI**2/8,5/7-Math.PI**2/16,-193/315+Math.PI**2/16].map(x=>x*Math.PI);
+const maxGamma2=Math.max(...sums2.map((x,i)=>Math.abs(x-ref2[i])));
+console.log("Coupled mixed quartic reduced:",sums2,ref2,maxGamma2);
+assert(maxGamma2<1e-8,"independent reduced double quadrature");
