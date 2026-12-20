@@ -10,7 +10,7 @@ import k34_second as base
 
 def use_base(root):
     base.bootstrap(root)
-    names=("F det inverse Graph perm_sign combinations permutations prod factorial lcm "
+    names=("F det inverse Graph perm_sign combinations permutations product prod factorial lcm "
            "perf_counter Counter lru_cache matmul solve require marked_local star filt "
            "enckey B intmul lincomb dekey Proxy derivative_groups reduced_moments "
            "integrate_moments add_at").split()
@@ -122,12 +122,15 @@ def calc(m,mode):
         denom*=scale
     term={dekey(k+shift):F(v,denom) for k,v in out.items() if v}
     print('contraction',m,len(term),perf_counter()-start,flush=True)
+    if mode=='polynomial':
+        return term
     groups=derivative_groups(Proxy(term),(0,)*10)
     m0=reduced_moments(groups); m1=reduced_moments(groups,True)
     a=integrate_moments(m0); b=integrate_moments(m1)
     print('attempt',m,len(m0),len(m1),*map(str,a),*map(str,b),perf_counter()-start,flush=True)
     require(a==b,"dimension raise")
     return a
+
 
 
 def ground_rational(edges,times):
@@ -153,7 +156,20 @@ def test_point(m,seed):
     C=Graph(m+3,core).cycle_matrix()
     @lru_cache(maxsize=None)
     def minor(cols):
+        old=set(cols)
+        if len(old)!=len(cols): return 0
+        par=list(range(m+3))
+        def get(i):
+            while par[i]!=i:
+                i=par[i]
+            return i
+        for e,(a,b) in enumerate(core):
+            if e in old: continue
+            a=get(a); b=get(b)
+            if a==b: return 0
+            par[a]=b
         return int(det([[row[e] for e in cols] for row in C]))
+
     def coefficient(indices,current,mon,cols):
         p={(0,)*len(mon):F(1)}
         for e in indices:
@@ -186,7 +202,10 @@ def test_point(m,seed):
     gv0,wick0=ground_rational(orig,newtimes)
     marks0=tuple(orig.index(core[e]) for e in marks)
     val=F(0)
-    for top in combinations(range(1,len(orig)),n):
+    for selected in product(*(range(2*j,2*j+2) for j in range(1,x))):
+      for remaining in combinations((1,)+tuple(range(2*x,len(orig))),n-x+1):
+        top=selected+remaining
+
         a=minor(tuple(lift[e] for e in top))
         if not a: continue
         hol=tuple(e for e in range(1,len(orig)) if e not in top)
@@ -195,8 +214,10 @@ def test_point(m,seed):
         sg=perm_sign(tuple(e-1 for e in top+hol))
         factor=coefficient(hol+marks0,gv0,(m+3,)+(1,)*x,(0,)+tuple(m+2+j for j in spl))
         val+=sg*a*b*wick0(top)*factor
+    print('raw ratio',m,seed,val/newtimes[0]/red if red else None,flush=True)
     require(val/newtimes[0]==(-1)**(x*(x-1)//2)*red and red,"original to virtual chart sign/scale")
     print("raw original split check",m,seed,"raw_chart",*[str(z) for z in (val,newtimes[0],red)],flush=True)
+
 
 def replay():
     parser=ArgumentParser(description=__doc__)
