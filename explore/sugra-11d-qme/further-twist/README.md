@@ -60,6 +60,10 @@ After adjoining potential generators it is exact at first order.
 A [fifth-order class](coherence/potentials.md) survives even in
 potentials and restricts to zero on every individual chart.
 [Planar representative and ranks](coherence/planar.md).
+Keeping the scalar and one-form potentials gives an additional
+[third-order choice](coherence/scalar.md). Its coefficient in
+the two-loop correction is fixed by [preservation of the volume
+observable](coherence/quantum.md#the-volume-test).
 
 ## 1. The two gradings and the descent
 

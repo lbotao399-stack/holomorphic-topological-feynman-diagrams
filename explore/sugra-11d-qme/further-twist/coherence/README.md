@@ -52,7 +52,11 @@ to every higher order. With $\lambda=0$ the possible orders
 are multiples of three, so this ambiguity is absent altogether.
 The table refers to the specified field-strength algebra.
 [Allowing potential generators](potentials.md) changes the
-first-order answer.
+first-order answer. The [full potential calculation](quantum.md)
+gives a new third-order choice at $\lambda^3,\hbar^2$. Requiring
+a quantum extension of $\int\nu$ fixes both third-order
+coefficients and leaves the two fifth-order coefficients free.
+[Scalar cohomology](scalar.md) and [integer pairing](verify/area7.log).
 
 Ordinary gluing still fails for the bare two-loop term. At the
 origin the graph and the curvature bracket give on the conserving

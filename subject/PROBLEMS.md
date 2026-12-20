@@ -152,6 +152,8 @@ Nonlinear further-twisted local primitive of the two-loop density; does the mixe
 
 2026-12-20 — [Regularity at zero cubic coupling](../explore/sugra-11d-qme/further-twist/coupling/). The [incoming](../explore/sugra-11d-qme/further-twist/coupling/into5.log) and [outgoing](../explore/sugra-11d-qme/further-twist/coupling/into6.log) ranks exhaust $20144+4622=24766$. With all overlaps the bare two-loop primitive has powers zero through five in $g$. The reduced defect $[\mathcal O_g/g]$ has annihilator $(g)$, even in potentials.
 
+2026-12-20 — The [local equation in potentials](../explore/sugra-11d-qme/further-twist/coherence/quantum.md) at fixed $g\ne0$ on the puncture admits one [scalar choice](../explore/sugra-11d-qme/further-twist/coherence/scalar.md) at each of $\lambda^3,\hbar^2,\lambda^5,\lambda^2\hbar^2$ in the indicated coordinates. A quantum extension of the volume observable fixes the first two and permits the last two. [Integer seven-cycle](../explore/sugra-11d-qme/further-twist/coherence/verify/area7.log) and [two-prime ranks](../explore/sugra-11d-qme/further-twist/coherence/verify/check_positive.log).
+
 **C5 (Defect families)** [open] (Paper III)
 Higher couplings of the quantum line from ordered Ward integrals; other defect families admitting the construction.
 

@@ -13,7 +13,9 @@ complex has the following effect.
 
 These statements concern the linearized equation at a fixed
 order. In particular the first one does not eliminate the entire
-nonlinear dependence on the curvature parameter.
+nonlinear dependence on the curvature parameter. For the [nonlinear
+classification](quantum.md) use differentiated vectors in the
+coordinates $\beta',\gamma,X,\nu$.
 
 ## The scalar differential
 
