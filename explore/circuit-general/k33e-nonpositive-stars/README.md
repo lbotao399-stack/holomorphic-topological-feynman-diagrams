@@ -1,5 +1,7 @@
 # Exact five-loop periods on nonpositive-defect stars of \(K_{3,3}+e\)
 
+The repository's [existing all-integer scalar span theorem](../three-stars/periods.md), already present in commit `4039247`, uses a different triangle-function reduction with common finite parts. The results here give independent direct and termwise absolutely convergent routes on screened inputs. They neither claim a new determination of the span nor presume that the older exact values were unknown.
+
 **Scope.** Let \(G\) have bipartition \(\{0,1,2\}\sqcup\{3,4,5\}\) and extra edge \(01\); let \(U_G=\sum_{\mathcal T}\prod_{f\notin\mathcal T}t_f\) be the cotree polynomial. Use the scalar convention of [Period normalization](../../../papers/I_circuits/sections/periods.tex): \(I_q(G;\alpha)=\int t^\alpha U_G^{-q}\,d\log t\) in a positive projective edge chart, with integer \(q,\alpha_f\ge1\), \(\sum_f\alpha_f=5q\), and absolute convergence. We require a trivalent vertex whose three incident powers sum to at most \(q\). This is an exact scalar subfamily, not an all-word or full-core reduction. No regulator and no numerical recognition of constants are used.
 
 ## Reduction
