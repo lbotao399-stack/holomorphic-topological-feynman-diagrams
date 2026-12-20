@@ -1,6 +1,6 @@
 # Fourth order at the eleven-dimensional origin
 
-Independent Ward replay against [the source checkout](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/tree/a1dc46a2f5eaa455c510a14ff6879061e005c84d). The calculations use the flat holomorphic full-wedge heat contacts, no one-loop vertex, the scalar-free density lifts, and the volume and signs of the [third-order comparison](../third-order/comparison.md). The heat contact identity and translation cohomology comparison are inputs. The [degree-fourteen vanishing](../third-order/uniqueness/ambiguity.md) makes the class independent of the third primitive in the given grading. The [subdivision identity](subdivision.md) kills every linear vector insertion in the complete positive-loop contact. The [relative comparison](STRONG.md) allows the third primitive to obey the same derivative bounds as the second. This puts the fourth-order residual directly in a relative group of dimension at most $4\,175\,066$. Fourth-order cancellation remains open.
+Independent Ward replay against [the source checkout](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/tree/a1dc46a2f5eaa455c510a14ff6879061e005c84d). The calculations use the flat holomorphic full-wedge heat contacts, no one-loop vertex, the scalar-free density lifts, and the volume and signs of the [third-order comparison](../third-order/comparison.md). The heat contact identity and translation cohomology comparison are inputs. The [degree-fourteen vanishing](../third-order/uniqueness/ambiguity.md) makes the class independent of the third primitive in the given grading. The [subdivision identity](subdivision.md) kills every linear vector insertion in the complete positive-loop contact. The [relative comparison](STRONG.md) allows the third primitive to obey the same derivative bounds as the second. This puts the fourth-order residual directly in a relative group of dimension at most $4\,175\,046$ by the [ten-operator calculation](endpoint.md). Fourth-order cancellation remains open.
 
 ## The fourth coefficient
 
@@ -98,7 +98,7 @@ at unit coupling. Here $A'$ imposes vanishing on constant vectors and $B'$ adds 
 
 ## Relative and absolute obstructions
 
-At unit coupling denote by $\mathfrak h$ the special-linear fields and put $E=E(5|10)$. For the [relative primitive](STRONG.md) the two tree terms of $R_4$ retain the derivative conditions on every remaining field. For the loop term the [linear insertion](subdivision.md) and constant-form calculations give the same conditions, imposed simultaneously by the depth argument in [the relative comparison](STRONG.md#application-to-the-primitive). Thus $R_4$ is in the integrated complex $S$ of that comparison. In particular its class lifts to $H^{17}(E,\mathfrak h)_{25}$, the last row of the [bound](../third-order/uniqueness/weight25/#bounds).
+At unit coupling denote by $\mathfrak h$ the special-linear fields and put $E=E(5|10)$. For the [relative primitive](STRONG.md) the two tree terms of $R_4$ retain the derivative conditions on every remaining field. For the loop term the [linear insertion](subdivision.md) and constant-form calculations give the same conditions, imposed simultaneously by the depth argument in [the relative comparison](STRONG.md#application-to-the-primitive). Thus $R_4$ is in the integrated complex $S$ of that comparison. In particular its class lifts to $H^{17}(E,\mathfrak h)_{25}$, the last row of the [initial bound](../third-order/uniqueness/weight25/#bounds). The [balanced planar complex](endpoint.md#the-induced-differential-on-the-quotient) reduces its test to the tenfold product on one positive seed.
 
 The following transgression test uses the independent linear-field calculation by Codex `bulk_four`. Write $\omega:E\to\mathfrak h$ for projection to the linear part and $\Omega=Q\omega+\omega^2$ for its curvature, where $Q$ is the ordinary Chevalley–Eilenberg differential. Use the matrix representation $\omega(X)=-A$ for linear fields $X(z)=Az$, since the field bracket of matrices $A,B$ has matrix $BA-AB$. Then $Q\omega|_{\mathfrak h}=-\omega^2$. Equivariance and Cartan's identity make the curvature horizontal. For $j=2,3$,
 $$
@@ -107,7 +107,7 @@ $$
 $$
 Indeed differentiation in $t$ of the trace of the $j$th curvature power at $t\omega$ gives this integrand after applying $Q$, by the Bianchi identity and cyclicity. On $\mathfrak h$ the primitives restrict to $-\operatorname{tr}(\omega^3)/3$ and $\operatorname{tr}(\omega^5)/10$, generating the scalar classes of degrees three and five.
 
-Filter by slots outside $\mathfrak h$. The second page consists of $H^p(E,\mathfrak h)_{25}\otimes H^q(\mathfrak h)$. The relative degrees below eleven vanish by the [momentum calculation](../third-order/uniqueness/weight25/#reduction-to-a-finite-laurent-complex), and [degree eleven vanishes](STRONG.md#degree-eleven-at-weight-twenty-five) as well. Thus the only incoming arrow at $(17,0)$ starts at $(13,3)$ on page four. No earlier incoming differential reaches that source, and its earlier targets have scalar degree one or two. Multiplying the first transgression by a closed relative cochain computes the image. No differential leaves $(17,0)$. Consequently the obstruction in the original strict Ward problem vanishes exactly when the class of $R_4$ vanishes in
+Filter by slots outside $\mathfrak h$. The second page consists of $H^p(E,\mathfrak h)_{25}\otimes H^q(\mathfrak h)$. The relative degrees below eleven vanish by the [momentum calculation](../third-order/uniqueness/weight25/#reduction-to-a-finite-laurent-complex), and [degree eleven](STRONG.md#degree-eleven-at-weight-twenty-five) and [degree twelve](SEVEN.md) vanish as well. Thus the only incoming arrow at $(17,0)$ starts at $(13,3)$ on page four. No earlier incoming differential reaches that source, and its earlier targets have scalar degree one or two. Multiplying the first transgression by a closed relative cochain computes the image. No differential leaves $(17,0)$. Consequently the obstruction in the original strict Ward problem vanishes exactly when the class of $R_4$ vanishes in
 $$
  \frac{H^{17}(E,\mathfrak h)_{25}}
  {[\operatorname{tr}\Omega^2]\,H^{13}(E,\mathfrak h)_{25}}.
@@ -121,6 +121,9 @@ Run here with Python 3 and a SHA-256 checksum utility.
 ```sh
 python3 -I -B check.py | cmp - check.log
 python3 -I -B strong.py | cmp - strong.log
+python3 -IB endpoint.py | cmp - endpoint.log
+c++ -O3 -std=c++17 seven.cpp -o /tmp/strict-seven
+/tmp/strict-seven < seven.txt | cmp - seven.log
 PYTHONPATH=../../../../code python3 -B subdivision.py | cmp - subdivision.log
 (cd ../.. && shasum -a 256 -c curvature-coupling/fourth-order/inputs.sha256)
 ```
