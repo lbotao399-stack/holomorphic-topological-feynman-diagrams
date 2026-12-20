@@ -153,6 +153,27 @@ def numerical_words(R,N=70):
     assert abs(atone((-1,))-log(2))<1e-14
     return sum(float(c)*atone(a)*atone(b) for (a,b),c in R.items())
 
+
+def first_ramification_cut(R):
+    """Coefficient of motivic log(2) in the one-letter coaction cut.
+
+    Flatten endpoint products by shuffle, and leave the remaining word formal.
+    In G ordering the left neighboring endpoint is 1 and right endpoint is 0.
+    Unit tangents send all zero-distance log constants to zero.
+    """
+    W=Counter()
+    for (a,b),c in R.items():
+        for w,d in sh(a,b).items():W[w]+=c*d
+    out=Counter()
+    for w,c in W.items():
+        if not c:continue
+        for i,x in enumerate(w):
+            l=w[i-1] if i else 1
+            r=w[i+1] if i+1<len(w) else 0
+            d=(abs(l-x)==2)-(abs(r-x)==2)
+            if d:out[w[:i]+w[i+1:]]+=c*d
+    return {w:c for w,c in out.items() if c}
+
 if __name__=='__main__':
     import hashlib,json,sys
     assert transform((2,))=={((),(1,)):1}
@@ -167,6 +188,8 @@ if __name__=='__main__':
     digest=hashlib.sha256(data.encode()).hexdigest()
     assert len(R)==751 and digest=='b2d7497971b8ca2e0ac96218d4abbd031e90c0a9e608cf561cb7c9e22aa03e0a'
     print(len(R),digest)
+    assert first_ramification_cut(R)=={}
+    print('First log(2) coaction cut cancels word by word.')
     v=numerical_words(R)
     assert abs(v-185.1427106500198)<2e-8
     print('Separate midpoint path-composition numerical control:', v)
