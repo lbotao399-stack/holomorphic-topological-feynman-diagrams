@@ -20,7 +20,7 @@ from types import SimpleNamespace
 from flint import fmpq, fmpq_mpoly_ctx
 
 from . import brute
-from .forest_cubes import _integer, _rational
+from ._inputs import _integer, _rational, source_vectors
 from .linalg import det, inverse
 from .forest_periods import _research_module
 from .treeflow import tree_flow
@@ -45,41 +45,6 @@ def _q(value):
 
 def _sign(order):
     return (-1) ** sum(a > b for i, a in enumerate(order) for b in order[i + 1:])
-
-
-def source_vectors(graph, sources, H=None):
-    """Validate every supplied vertex and component before normalization.
-
-    In particular the conserved root row is checked in full, and unknown
-    dictionary vertices cannot be silently discarded by the older helper.
-    """
-    dimension = None if H is None else _integer(H, "holomorphic dimension")
-    if sources is None:
-        if dimension not in (None, 0):
-            raise ValueError("exact rational source vectors are required when H is positive")
-        return [[] for _ in range(graph.nv-1)]
-    if isinstance(sources, dict):
-        supplied = {}
-        for vertex, row in sources.items():
-            vertex = _integer(vertex, "original source vertex")
-            if vertex >= graph.nv:
-                raise ValueError("source vertex outside the original graph")
-            supplied[vertex] = list(row)
-        rows = list(supplied.values())
-    else:
-        supplied = [list(row) for row in sources]
-        if len(supplied) not in (graph.nv-1, graph.nv):
-            raise ValueError("need one source vector per original non-root vertex, or per vertex")
-        rows = supplied
-    if dimension is None:
-        dimension = len(rows[0]) if rows else 0
-    for row in rows:
-        if len(row) != dimension:
-            raise ValueError("every supplied source row, including the root, must have H components")
-        for value in row:
-            _rational(value)
-    return [[_rational(value) for value in row]
-            for row in brute.sources(graph, supplied, H=dimension)]
 
 
 class BulkPolynomial:

@@ -18,7 +18,7 @@ $\varepsilon_T$ the sign of the permutation (tree edges, cotree edges), each in 
 
 $$\det\begin{pmatrix}B^{\mathsf T}\\ C_T\end{pmatrix}=\varepsilon_T\det\begin{pmatrix}B_T^{\mathsf T}&-B_T^{\mathsf T}X^{\mathsf T}\\X&1\end{pmatrix}=\sigma_T\det(1+XX^{\mathsf T})=\sigma_T\,\#\{\text{spanning trees}\}.$$
 
-Cycle matrix of the kernel, `Graph.cycle_matrix()`: $C=C_T$ with its first row multiplied by $\sigma_T$, so that $\det\binom{B^{\mathsf T}}{C}>0$. [t: e test_tree_independence]
+For $n>0$ the cycle matrix of the kernel is `Graph.cycle_matrix()`, $C=C_T$ with its first row multiplied by $\sigma_T$, so that $\det\binom{B^{\mathsf T}}{C}>0$. [t: e test_tree_independence]
 
 ## 2. Reduced kernel
 
@@ -47,6 +47,16 @@ $C'=AC$: $\psi'=A\psi$, $M'=AMA^{\mathsf T}$, $\rho_n(M')=\mathrm{sgn}(\det A)\,
 $$\Omega_\Gamma[C']=(\det A)^{H+T}\,\Omega_\Gamma[C],\qquad K_\Gamma=\sigma_T^{\,H+T}\,K_\Gamma[C_T]\ \text{ for every spanning tree }T .$$
 
 [t: e test_tree_independence]
+
+At $n=0$ there is no cycle to reorient. Tightness gives one edge with $\chi=\det B^{\mathsf T}=\sigma_T$.
+The empty cycle wedge equals $1$ before the factor $\sigma_T^{H+T}$.
+Since $\iota_E dt_0=t_0$, the oriented density and current are
+
+$$
+D(t_0)=\chi^{H+T}/t_0,\qquad y_0^i=\chi\lambda_0^i .
+$$
+
+This convention includes `brute.density`, `SeriesReduction`, `kernel_exact`, `oracle` and `evaluate_bulk`. The unsigned empty Jacobian in `brute.jacobian_density` still evaluates to $1/t_0$. [Replay](../../subject/evaluator/check_orientation.py).
 
 ### 2.2 Edge reversal, edge order, vertex labels ($D=H+T$)
 

@@ -254,6 +254,9 @@ class GKernel:
         return self
 
     def error_bound(self, level):
+        level = _integer(level, "level")
+        if level < 0:
+            raise ValueError("negative level")
         self.prepare()
         return sum((abs(c) * p.error(level) for c, p in self._periods), F(0))
 

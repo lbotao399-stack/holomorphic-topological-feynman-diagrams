@@ -35,11 +35,10 @@ REPO = Path(__file__).resolve().parents[2]
 if str(REPO / "code") not in sys.path:
     sys.path.insert(0, str(REPO / "code"))
 
-from htk.graph import Graph  # noqa: E402
+from htk.graph import Graph, _natural  # noqa: E402
 import htk.bulk_kernels as _BK  # noqa: E402
 from htk.bulk_kernels import evaluate_bulk, BulkKernelValue, _check_admissible, _complete_integral  # noqa: E402
 from htk.topological_polynomial import BulkPolynomial, source_vectors  # noqa: E402
-from htk.linalg import det  # noqa: E402
 from htk.simplex import PiNumber  # noqa: E402
 from htk.spred import sp_reduce, NotSeriesParallel  # noqa: E402
 
@@ -70,9 +69,7 @@ def tree_sign(G, D):
     """chi^D, chi = sgn det B^T for a tree (n=0): Omega_tree = chi^D (README section 2)."""
     if G.loops != 0:
         raise ValueError("tree_sign is defined for zero-loop graphs")
-    B = G.incidence()
-    d = det([[Fraction(B[e][v]) for v in range(G.nv - 1)] for e in range(G.ne)])
-    return 1 if d > 0 or D % 2 == 0 else -1
+    return G.sigma() ** _natural(D, "dimension")
 
 
 # ---------------------------------------------------------------------------- Laplace determinants
@@ -335,7 +332,7 @@ class Result:
         """Certified rational enclosure of the real number K (series/interval kinds)."""
         if self.series is None:
             raise ValueError("kind=%s has no certified series" % self.kind)
-        r = self.series.enclose(Fraction(width), **kw)
+        r = self.series.enclose(_positive_width(width), **kw)
         self.interval = (Fraction(r.lower), Fraction(r.upper))
         self.kind = "interval"
         self.evidence["enclosure"] = {k: getattr(r, k) for k in ("level", "order", "cells", "evaluations")
@@ -350,6 +347,8 @@ class Result:
 
 _ROUTES = {
     "single edge": "single-edge",
+    "worldline heat primitive": "worldline",
+    "conductance simplex": "conductance-simplex",
     "exact bulk vanishing": "local-vanishing",
     "odd source-preserving transposition": "odd-symmetry-zero",
     "integrated parallel paths": "parallel-paths",
@@ -367,7 +366,7 @@ _ROUTES = {
 def _graph(edges):
     if isinstance(edges, Graph):
         return edges
-    edges = [tuple(int(x) for x in e) for e in edges]
+    edges = [tuple(_natural(x, "vertex") for x in e) for e in edges]
     if not edges:
         raise ValueError("at least one edge is required")
     if any(len(e) != 2 or min(e) < 0 for e in edges):
@@ -444,8 +443,6 @@ def _check_bulk(G, H, T):
     try:
         _check_admissible(G, H + T)
     except ValueError as err:
-        if "limit" in str(err):
-            raise UnsupportedCase("admissibility check: %s" % err)
         raise UnsupportedCase("non-admissible graph (%s): the Schwinger integral has a UV "
                               "subdivergence; no renormalized evaluator exists in htk" % err)
 
@@ -516,7 +513,9 @@ def _adjacency(G):
 
 def _caterpillar(G, fixed):
     """Spine s_1..s_{m+1} (bulk), spokes s_i - d_i, d_i = fixed[i-1]; None if G is not of this form."""
-    fixed = [int(v) for v in fixed]
+    fixed = [_natural(v, "fixed vertex") for v in fixed]
+    if any(v >= G.nv for v in fixed):
+        raise ValueError("fixed vertex outside graph")
     if len(set(fixed)) != len(fixed) or len(fixed) < 2:
         return None
     m = len(fixed) - 1
@@ -536,6 +535,13 @@ def _caterpillar(G, fixed):
         if spine[i + 1] not in adj[spine[i]]:
             return None
     return spine
+
+
+def _exponents(values, size):
+    row = tuple(_natural(x, "defect exponent") for x in values)
+    if len(row) != size:
+        raise ValueError(f"expected {size} defect exponents")
+    return row
 
 
 def _defect_spec(G, H, T, lam, kappa, word, fixed, method):
@@ -564,12 +570,12 @@ def _defect_spec(G, H, T, lam, kappa, word, fixed, method):
     if {"hol", "bar"} <= set(word):
         if m != 1:
             raise UnsupportedCase("gauge-box numerator on a %d-loop caterpillar: chain.gauge_box is one-loop" % m)
-        hol, bar = tuple(int(x) for x in word["hol"]), tuple(int(x) for x in word["bar"])
-        p, q = (int(x) for x in word.get("tangent", (1, 0)))
+        hol, bar = _exponents(word["hol"], 4), _exponents(word["bar"], 4)
+        p, q = _exponents(word.get("tangent", (1, 0)), 2)
         return "gauge-box", spine, (hol, bar, p, q)
     if {"r", "t", "outputs"} <= set(word):
-        r, t = tuple(int(x) for x in word["r"]), tuple(int(x) for x in word["t"])
-        outputs = tuple(tuple(int(x) for x in k) for k in word["outputs"])
+        r, t = _exponents(word["r"], 2), _exponents(word["t"], 2)
+        outputs = tuple(_exponents(k, 2) for k in word["outputs"])
         if len(outputs) != m + 1:
             raise ValueError("ordered fan: %d outputs for %d defect attachments" % (len(outputs), m + 1))
         return "ordered-fan", spine, (r, t, outputs)
@@ -685,6 +691,23 @@ def _rat(x, what):
     return Fraction(x)
 
 
+def _positive_width(width):
+    width = _rat(width, "width")
+    if width <= 0:
+        raise ValueError("positive width required")
+    return width
+
+
+def _vertex_map(rows, nv, name):
+    result = {}
+    for key, row in rows.items():
+        v = _natural(key, name + " vertex")
+        if v >= nv or v in result:
+            raise ValueError(f"{name}: repeated vertex or vertex outside 0..{nv - 1}")
+        result[v] = row
+    return result
+
+
 def _gauss(x, what):
     QI = _boundary_module().QI
     if isinstance(x, QI):
@@ -710,7 +733,7 @@ def _vertex_rows(rows, nv, width, name, allow_nonroot):
     if rows is None:
         return out
     if isinstance(rows, dict):
-        items = rows.items()
+        items = _vertex_map(rows, nv, name).items()
     else:
         rows = list(rows)
         if len(rows) == nv - 1 and allow_nonroot:
@@ -720,8 +743,7 @@ def _vertex_rows(rows, nv, width, name, allow_nonroot):
                              % (name, "nv-1 or nv" if allow_nonroot else "nv"))
         items = enumerate(rows)
     for v, row in items:
-        v = int(v)
-        if not 0 <= v < nv or len(row) != width:
+        if len(row) != width:
             raise ValueError("boundary: %s row of vertex %s: vertex outside 0..%d or length != %d"
                              % (name, v, nv - 1, width))
         out[v] = [_rat(x, name) for x in row]
@@ -759,9 +781,9 @@ def boundary_directions(G, H, T, lam, kappa, boundary):
             if not isinstance(d, dict) or d.get("kind") not in ("hol", "real") or \
                     set(d) - {"kind", "fixed", "source", "anti", "eta"}:
                 raise ValueError("%s: dict with kind 'hol' | 'real' and keys fixed, source, anti, eta" % what)
-            fixed, source = dict(d.get("fixed") or {}), dict(d.get("source") or {})
-            if any(not 0 <= int(v) < nv for v in list(fixed) + list(source) + list(d.get("anti") or {})):
-                raise ValueError("%s: vertex outside 0..%d" % (what, nv - 1))
+            fixed, source, anti = (
+                _vertex_map(dict(d.get(key) or {}), nv, what) for key in ("fixed", "source", "anti")
+            )
             if d["kind"] == "hol":
                 if d.get("eta") is not None:
                     raise ValueError("%s: boundary conditions eta exist in real directions only" % what)
@@ -769,17 +791,17 @@ def boundary_directions(G, H, T, lam, kappa, boundary):
                 for v, X in fixed.items():
                     if not isinstance(X, (tuple, list)) or len(X) != 2:
                         raise ValueError("%s: holomorphic fixed vertex %s needs (z, zbar)" % (what, v))
-                    fx[int(v)] = (_gauss(X[0], what), _gauss(X[1], what))
+                    fx[v] = (_gauss(X[0], what), _gauss(X[1], what))
                 dirs.append(dict(kind="hol", fixed=fx,
-                                 source={int(v): _gauss(x, what) for v, x in source.items()},
-                                 anti={int(v): _gauss(x, what) for v, x in (d.get("anti") or {}).items()},
+                                 source={v: _gauss(x, what) for v, x in source.items()},
+                                 anti={v: _gauss(x, what) for v, x in anti.items()},
                                  eta=None))
             else:
-                if d.get("anti"):
+                if anti:
                     raise ValueError("%s: anti-holomorphic sources exist in holomorphic directions only" % what)
                 eta = None if d.get("eta") is None else _eta(d["eta"], N, what)
-                dirs.append(dict(kind="real", fixed={int(v): _rat(x, what) for v, x in fixed.items()},
-                                 source={int(v): _rat(x, what) for v, x in source.items()}, eta=eta))
+                dirs.append(dict(kind="real", fixed={v: _rat(x, what) for v, x in fixed.items()},
+                                 source={v: _rat(x, what) for v, x in source.items()}, eta=eta))
         if sum(d["kind"] == "hol" for d in dirs) != H or sum(d["kind"] == "real" for d in dirs) != T:
             raise ValueError("boundary: the direction specs must contain H=%d holomorphic and T=%d real "
                              "directions" % (H, T))
@@ -795,10 +817,9 @@ def boundary_directions(G, H, T, lam, kappa, boundary):
     j = int(j)
     eta = _eta(boundary["eta"], N, "boundary")
     verts = boundary.get("vertices") or {}
-    verts = {int(v): _rat(h, "boundary height") for v, h in verts.items()} if isinstance(verts, dict) \
-        else {int(v): Fraction(0) for v in verts}
-    if any(not 0 <= v < nv for v in verts):
-        raise ValueError("boundary: vertex outside 0..%d" % (nv - 1))
+    if not isinstance(verts, dict):
+        verts = dict.fromkeys(verts, 0)
+    verts = {v: _rat(h, "boundary height") for v, h in _vertex_map(verts, nv, "boundary").items()}
     if H == 0 and lam is not None:
         raise ValueError("sources lam given at H=0")
     lam_rows = _vertex_rows(lam, nv, H, "lam", True)
@@ -981,12 +1002,14 @@ def _exact_bulk(G, lam, H, T, w, method, common, budget, escalate, rss_limit, wa
 
 # ---------------------------------------------------------------------------- shared checks (evaluate, cost_estimate)
 
+def _dimensions(H, T):
+    return _natural(H, "H"), _natural(T, "T")
+
+
 def _common_args(method, H, T, rss_limit, wall_limit, polynomial_budget):
     if method not in METHODS:
         raise ValueError("method must be one of %s" % (METHODS,))
-    H, T = int(H), int(T)
-    if H < 0 or T < 0:
-        raise ValueError("H, T must be nonnegative")
+    H, T = _dimensions(H, T)
     for name, limit in (("rss_limit", rss_limit), ("wall_limit", wall_limit)):
         if limit is not None and not limit > 0:
             raise ValueError("%s must be positive or None" % name)
@@ -1009,9 +1032,6 @@ def _bulk_checks(G, H, T, lam, kappa, word, method, cutoffs):
             raise ValueError("method='boundary' requires cutoffs=(epsilon, L or None)")
         if T == 0:
             raise ValueError("heat-boundary cutoffs require T >= 1")
-        if G.loops == 0:
-            raise UnsupportedCase("heat boundary of a zero-loop graph (single edge): not implemented "
-                                  "in bulk_fourier_boundary")
     return w
 
 
@@ -1038,8 +1058,6 @@ def _mixed_spec(G, H, T, lam, kappa, word, fixed, method, cutoffs, width, bounda
     part = mixed.get("part", "real")
     if part not in ("real", "imag"):
         raise ValueError("mixed part must be real or imag")
-    if width is not None and _rat(width, "mixed width") <= 0:
-        raise ValueError("positive width required")
     if not G.ne or not H + T:
         raise ValueError("mixed requires edges and directions")
     limits = None
@@ -1140,6 +1158,12 @@ def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
     (D-1)Gamma not (D,D+1)-tight, D >= 2, kappa = 0: exact 0, route SPARSITY_ROUTE (Cor. 9.5), every method.
     """
     H, T, budget = _common_args(method, H, T, rss_limit, wall_limit, polynomial_budget)
+    if width is not None:
+        width = _positive_width(width)
+    if max_cells is not None:
+        max_cells = _natural(max_cells, "max_cells")
+        if not max_cells:
+            raise ValueError("positive max_cells required")
     G = _graph(edges)
     if mixed is not None:
         spec = _mixed_spec(G, H, T, lam, kappa, word, fixed, method, cutoffs, width, boundary, mixed)
@@ -1173,10 +1197,8 @@ def evaluate(edges, H, T, lam, kappa=None, word=None, fixed=None, method="auto",
     common = dict(H=H, T=T, word=w, momenta=kappa, period_timeout=period_timeout)
 
     if G.loops == 0:
-        # htk returns prod y (Omega_tree = 1); the kernel convention det(B^T; C) > 0 at n = 0 is chi^D.
         r = _from_bulk_value(evaluate_bulk(G, lam, **common), H, T, G)
         chi = tree_sign(G, H + T)
-        r.value = {k: chi * v for k, v in r.value.items()}
         r.evidence.update(tree_sign=chi, tree_convention="Omega_tree = (sgn det B^T)^(H+T)")
         return r
 
@@ -1316,6 +1338,8 @@ def _fourier_cells(obj, N, width, level):
     """ExactFourierBoundary cells at refinement level l: N (s 2^l)^(N-1), s = base segments of [eps, L]."""
     out = {"epsilon": obj.epsilon}
     limit = obj.upper_cutoff
+    if limit is None and N == 1:
+        limit = obj.epsilon
     if limit is None and width is not None:
         constant = obj.tail_bound(obj.epsilon)
         quotient = 8 * constant / Fraction(width)
@@ -1401,6 +1425,10 @@ def cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
     Nothing is integrated: graph recognition (pebble game, series-parallel reduction plan) only.
     """
     H, T, budget = _common_args(method, H, T, rss_limit, wall_limit, polynomial_budget)
+    if width is not None:
+        width = _positive_width(width)
+    if level is not None:
+        level = _natural(level, "level")
     G = _graph(edges)
     n, N, D = G.loops, G.ne, H + T
     out = {"route": None, "kind": None, "statement": None, "bound": None, "measured": None, "guard": None,
@@ -1461,11 +1489,10 @@ def cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
         return out
     _check_bulk(G, H, T)
     if n == 0:
-        out.update(route="single-edge", kind="exact", statement="chi^D prod y: O(|word|)", bound={"operations": 1})
+        out.update(route="single-edge", kind="exact", statement="chi^D prod y: multiply each slot and the sign",
+                   bound={"operations": len(w) + 1})
         return out
-    from htk.series import series_chains
-    chains = len(series_chains(G))
-    admissibility = {"pebble_insertions": (D - 1) * N, "chain_subsets": 2 ** chains - 1}
+    admissibility = {"pebble_insertions": (D - 1) * N, "capacity_searches": 4 * D * N if D >= 2 else 0}
     if method == "oracle":
         if T > 1:
             raise UnsupportedCase("oracle with T=%d: the oracle density exists for T in {0,1}" % T)
@@ -1479,11 +1506,17 @@ def cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
         return out
     if T >= 2 or (T == 1 and n % 2):
         out.update(route="local-vanishing", kind="exact", bound=admissibility,
-                   statement="admissibility check (pebble game, <= 2^chains - 1 chain subsets), then 0")
+                   statement="admissibility by endpoint capacities (two checks of at most 2DN searches), then 0")
         return out
     if method == "series":
         label, kind, statement, bound = _series_cost(G, H, T, lam, w, width, level)
         out.update(route=label, kind=kind, statement=statement, bound=bound)
+        return out
+    if D == 1 and method in ("auto", "exact"):
+        out.update(route="worldline" if T else "conductance-simplex", kind="exact",
+                   statement="two vertices: heat primitive or Dirichlet moment, O(N+|word|) arithmetic operations",
+                   bound={"edges": N, "slots": len(w), "factorial_argument_max": n + len(w) if H else 0},
+                   guard={"attempts": 1, "rss_limit": rss_limit, "wall_limit": wall_limit})
         return out
     stages = _stages(budget, escalate)
     sp = method != "periods" and _is_sp(G, D)

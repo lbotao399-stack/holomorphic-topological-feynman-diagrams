@@ -626,6 +626,9 @@ def cost(G, dirs, words, domain, level=None):
             for b in fields
         ],
         "wick_states_per_minor": [2**r for r in slots],
+        "admission_minors_per_direction_image": [
+            comb(n, b) if domain == "local" else 0 for b in fields
+        ],
         "subset_tests": (2**n - 2) if domain == "local" else 0,
     }
     if domain != "fibre":

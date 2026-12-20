@@ -76,8 +76,8 @@ class ExactFourierBoundary:
         self.T = _integer(T, "topological dimension", 1)
         self.sources = tuple(map(tuple, source_vectors(graph, sources, H=self.H)))
         self.momenta = tuple(map(tuple, source_vectors(graph, momenta, H=self.T)))
-        if not graph.is_connected() or graph.loops < 1 or graph.ne != (self.H+self.T)*graph.loops+1:
-            raise ValueError("a connected positive-loop tight bulk graph is required")
+        if not graph.is_connected() or graph.loops < 0 or graph.ne != (self.H+self.T)*graph.loops+1:
+            raise ValueError("a connected tight bulk graph is required")
         _check_admissible(graph, self.H+self.T)
         if len(cutoffs) != 2:
             raise ValueError("cutoffs must be (epsilon, upper_cutoff)")
@@ -98,6 +98,7 @@ class ExactFourierBoundary:
         self.polynomial_options = dict(polynomial_options or {})
         self.method = None
         self.polynomial = None
+        self._inserted = None
         self.fallback_reason = None
         self.phase_power = graph.loops*self.T % 4
         self.cycles = graph.cycle_matrix()
@@ -109,17 +110,24 @@ class ExactFourierBoundary:
     def prepare(self):
         if self.method is not None:
             return self
+        if not self.graph.loops:
+            # With one edge the numerator is constant and the face is a point.
+            self.method = "single-edge"
+            return self
         # Above nine edges a global polynomial is not required even as a
         # speculative first step.  The caller can explicitly request it.
         if self.requested_method == "polynomial" or (self.requested_method == "auto" and self.graph.ne <= 9):
             try:
-                self.polynomial = FourierBulkKernel(self.graph, self.sources, self.momenta,
-                                                    H=self.H, T=self.T, **self.polynomial_options)
+                density = FourierBulkKernel(self.graph, self.sources, self.momenta,
+                                            H=self.H, T=self.T, **self.polynomial_options)
+                # The current word may exceed the budget even if the bare density fits.
+                self._inserted = density.inserted(self.word)
             except BulkPolynomialBudgetExceeded as error:
                 if self.requested_method == "polynomial":
                     raise
                 self.fallback_reason = str(error)
             else:
+                self.polynomial = density
                 self.method = "polynomial"
                 return self
         self.method = "circuit"
@@ -186,6 +194,10 @@ class ExactFourierBoundary:
 
     def _cofactor(self, lower, upper, marked):
         graph, cycles, n = self.graph, self.cycles, self.graph.loops
+        if not n:
+            c = graph.sigma() ** (self.H + self.T)
+            c *= prod(self.particular[e][self.T + a] for e, a in self.word)
+            return _Interval.exact(c) / _Interval(lower[0], upper[0]), _Interval.exact(1)
         currents, centre, response, determinant = self._circuit(lower, upper)
 
         @lru_cache(maxsize=None)
@@ -222,6 +234,8 @@ class ExactFourierBoundary:
         return coefficient, determinant
 
     def _energy_at(self, point):
+        if not self.graph.loops:
+            return point[0] * sum(k*k for k in self.momenta[0])
         inverse_period = inverse(brute.period_matrix(self.graph, point, self.cycles))
         n = self.graph.loops
         energy = Fraction(0)
@@ -270,6 +284,8 @@ class ExactFourierBoundary:
         if upper_cutoff < self.epsilon:
             raise ValueError("upper_cutoff must be at least epsilon")
         n, edges = self.graph.loops, self.graph.ne
+        if not n:
+            return Fraction()
         current_bounds = [sum(abs(row[a]) for row in self.sources) for a in range(self.H)]
         source_bound = prod(value**n for value in current_bounds)
         insertion_bound = prod(current_bounds[a] for _, a in self.word)
@@ -300,6 +316,8 @@ class ExactFourierBoundary:
         level = _integer(level, "refinement level")
         bits = max(32, level+16) if bits is None else _integer(bits, "bits", 1)
         if self.upper_cutoff is None:
+            if upper_cutoff is None and not self.graph.loops:
+                upper_cutoff = self.epsilon
             if upper_cutoff is None:
                 raise ValueError("unbounded interval() requires an explicit upper_cutoff; enclose() chooses it")
             limit = _rational(upper_cutoff)
@@ -315,16 +333,19 @@ class ExactFourierBoundary:
         if max_cells is not None and cells > _integer(max_cells, "max_cells", 1):
             raise FourierBoundaryBudgetExceeded("the complete original heat boundary exceeds max_cells")
         self.prepare()
-        if limit == self.epsilon:
+        if not self.graph.loops:
+            # min(t) = epsilon fixes the only time even when L = epsilon.
+            answer = self.epsilon * self.density_interval([self.epsilon], [self.epsilon], bits=bits)
+        elif limit == self.epsilon:
             answer = _Interval.exact(0)
         elif self.method == "polynomial" and self.mesh == "uniform":
-            answer = _Interval(*self.polynomial.interval(self.epsilon, limit, word=self.word,
-                                                        subdivisions=count, bits=bits, max_cells=cells))
+            answer = _Interval(*self.polynomial._integrate_boundary(
+                self.epsilon, limit, count, bits, cells, *self._inserted))
         else:
             segments = [(a+j*(b-a)/count, a+(j+1)*(b-a)/count)
                         for a, b in base_segments for j in range(count)]
             if self.method == "polynomial":
-                polynomial, power = self.polynomial.inserted(self.word)
+                polynomial, power = self._inserted
                 positive = self.polynomial.context.from_dict({p: c for p, c in polynomial.terms() if c > 0})
                 negative = polynomial-positive
             answer = _Interval.exact(0)

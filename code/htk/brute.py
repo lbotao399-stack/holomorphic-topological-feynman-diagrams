@@ -228,7 +228,8 @@ def density_T0_det(G, t, y, C, e0=None):
     cols = [e for e in range(N) if e != e0]
     Psi = [[C[r][e] * y[e][i] for e in cols] for i in range(H) for r in range(n)]
     U = symanzik_U(G, t, C)
-    d = det(Psi)
+    # The empty cycle basis has no row on which to absorb the orientation.
+    d = det(Psi) if n else G.sigma() ** H
     return (-d if e0 & 1 else d) / (Fr(t[e0]) * U ** H)
 
 
@@ -264,6 +265,8 @@ def density(G, t, lam, T=0, kappa=None, C=None, tree=None, check_basic=False):
     form = wedge(top, wedge_all(psi_forms(G, t, y, C)))
     U = symanzik_U(G, t, C)
     coeff = basic_coefficient(form, t, None if check_basic else N - 1)
+    if not n:
+        coeff *= G.sigma() ** (H + T)
     return Density(coeff / U ** H, U, expo)
 
 

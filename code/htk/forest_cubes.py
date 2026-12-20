@@ -31,9 +31,9 @@ from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations, permutations, product
 from math import comb, factorial, prod
-from operator import index
 
 from . import brute
+from ._inputs import _integer, _rational
 from .forest_contractions import normalize_forest_sources
 from .forest_model import recognize_product_forest
 from .graph import Graph
@@ -47,24 +47,6 @@ __all__ = ["ForestCubes", "GreedyCube", "ExactCubeSeries", "CubeSeriesTerm",
 
 class ForestCubeBudgetExceeded(RuntimeError):
     """A complete computation exceeds an explicitly supplied resource budget."""
-
-
-def _integer(value, name, minimum=0):
-    if isinstance(value, bool):
-        raise TypeError(name + " must be an integer")
-    try:
-        value = index(value)
-    except TypeError as error:
-        raise TypeError(name + " must be an integer") from error
-    if value < minimum:
-        raise ValueError(name + " must be at least " + str(minimum))
-    return value
-
-
-def _rational(value):
-    if isinstance(value, (float, complex, bool)):
-        raise TypeError("exact rational values are required")
-    return Fraction(value)
 
 
 @dataclass(frozen=True)

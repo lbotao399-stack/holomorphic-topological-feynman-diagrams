@@ -9,6 +9,7 @@ Feynman period.  T=0 and finite monomials in original edge currents only.
 from dataclasses import dataclass
 from fractions import Fraction
 
+from ._inputs import _rational
 from .dirichlet import product_simplex_rule
 from .series import SeriesReduction
 
@@ -41,7 +42,7 @@ def integrate_fibre(reduction, resistances, powers=None, *,
     """
     if not isinstance(reduction, SeriesReduction):
         raise TypeError("reduction must be a SeriesReduction")
-    resistances = tuple(Fraction(value) for value in resistances)
+    resistances = tuple(_rational(value) for value in resistances)
     dimensions = tuple(chain.length - 1 for chain in reduction.chains)
     # Validate the core point even when the source columns certify zero.
     centre = tuple(tuple(Fraction(1, chain.length) for _ in chain.edges)

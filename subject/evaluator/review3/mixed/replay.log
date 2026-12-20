@@ -1,0 +1,32 @@
+evaluate rejects fractional endpoint, fractional H, negative fractional T, bool H [1, 1, 1, 1]
+cost_estimate rejects fractional endpoint, fractional H, negative fractional T, bool H [1, 1, 1, 1]
+Result.enclose rejects bool and float widths [1, 1]
+reversed tree H=1 powers 0..2 [-1, 2, -4]
+reversed tree H=2 powers 0..2 [1, -2, 4]
+reversed tree H=3 powers 0..2 [-1, 2, -4]
+SeriesReduction rejects foreign vertex, long root, float source [1, 1, 1]
+SeriesReduction rejects bool gauge [1]
+integrate_fibre rejects bool and float resistance [1, 1]
+integrate_fibre rejects bool edge, axis, power [1, 1, 1]
+edge-major expansion and sequential integration: 14 cases, 12 nonzero, 286 coefficient entries
+direct half-line: 48 cases, 36 nonzero, 480 coefficient entries
+endpoint and erf contributions: 2944 nonzero before collecting, 0 after
+invalid mixed requests: 28 rejected by each public dispatcher
+fibre cost b=0: 8 scalar, 160 exterior determinants
+fibre cost b=1: 32 scalar, 80 exterior determinants
+fibre cost b=2: 72 scalar, 32 exterior determinants
+local admission determinants counted: 4801
+direct joint-image rank checks: {'admitted': 31, 'rejected': 54, 'singular': 12, 'pattern-dependent': 3}
+oriented polygons: 48 beta integrals, lengths 2..5
+two-loop theta: 12 product integrals, all three gauges
+parallel 2: charts 2, level 30, width <= 2/1215
+parallel 3: charts 6, level 54, width <= 1/1215
+overlapping defects: charts 6, level 31, width <= 1/40
+real wall star: charts 48, level 52, width <= 1/4
+uv exterior 1: charts 2, level 60, width <= 1/1000000000
+uv exterior 2: charts 2, level 56, width <= 1/1000000000
+ir exterior 1: charts 2, level 58, width <= 1/1000000000
+ir exterior 2: charts 2, level 52, width <= 1/1000000000
+wall box real: charts 2, level 190, width <= 1/10000000
+wall box imag: charts 2, level 190, width <= 1/10000000
+nonsquare constant denominator: positive tail, squared interval contains 1/2

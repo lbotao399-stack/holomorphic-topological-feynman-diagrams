@@ -32,12 +32,11 @@ if str(REPO / "subject/evaluator") not in sys.path:
 
 from flint import fmpq_mat, fmpz_mat, fmpz_mpoly_ctx  # noqa: E402
 from flint.utils.flint_exceptions import DomainError  # noqa: E402
-from htk.graph import Graph  # noqa: E402
 from htk.treeflow import tree_flow  # noqa: E402
 from htk.series import series_chains  # noqa: E402
 from htk.spred import sp_reduce, NotSeriesParallel  # noqa: E402
 import t1mod  # noqa: E402
-from evaluate import check_bulk_inputs  # noqa: E402  (input validation shared with evaluate / cost_estimate)
+from evaluate import check_bulk_inputs, _graph, _dimensions  # noqa: E402  (input validation shared with evaluate / cost_estimate)
 
 __all__ = ["evaluate_fast", "canonical_label", "STATS"]
 
@@ -840,17 +839,9 @@ def periods(core, q, coefficients):
 
 # ------------------------------------------------------------------ entry point
 
-def _graph(edges):
-    if isinstance(edges, Graph):
-        return edges
-    edges = [tuple(map(int, e)) for e in edges]
-    nv = 1 + max(max(e) for e in edges)
-    return Graph(nv, edges)
-
-
 def _lam_rows(G, lam, H):
     """nv-1 rows of Fractions; validation of subject/evaluator check_bulk_inputs (= evaluate, cost_estimate)."""
-    return check_bulk_inputs(G, int(H), 0, lam)[0]
+    return check_bulk_inputs(G, *_dimensions(H, 0), lam)[0]
 
 
 def _is_sp(G, D):
@@ -865,7 +856,7 @@ def evaluate_fast(edges, H, T, lam, word=None, route=None):
 
     Inputs validated by subject/evaluator check_bulk_inputs (sources, word; same exceptions as evaluate);
     a word with a slot of positive power: NotImplementedError (power-0 entries are the empty word)."""
-    H, T = int(H), int(T)
+    H, T = _dimensions(H, T)
     G = _graph(edges)
     lamr, w = check_bulk_inputs(G, H, T, lam, word)
     if w:

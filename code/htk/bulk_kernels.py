@@ -21,7 +21,6 @@ import weakref
 
 from . import brute
 from .bulk_series import ExactBulkSeries
-from .core_sector_periods import _cycle_count
 from .forest_cubes import _integer, _rational
 from .forest_periods import (_PeriodWorker, _stop_process, MissingForestPeriod,
                              ForestPeriodBudgetExceeded)
@@ -147,37 +146,52 @@ def _scalar_components(density, word):
 
 
 def _check_admissible(graph, dimension):
-    """All Laman inequalities, after exact contraction of bivalent chains.
+    """Check all local Laman inequalities by endpoint capacities.
 
-    An offending subgraph can be stripped of its degree-one vertices;
-    the remaining subgraph consists of whole maximal chains.  For a
-    connected subgraph its inequality is E >= dimension*loops+1.  Testing
-    every chain subset includes each connected component separately.
-    A bridgeless graph of at most five loops has at most twelve chains
-    unless it is a polygon (one chain), irrespective of dimension.
+    Assign D-1 copies of each processed edge to endpoints of capacity D.
+    Before inserting (u, v), empty BOTH endpoints by reversing directed
+    paths to spare capacity. A failed search gives a violating set: all
+    vertices reachable from u or v, except these two, are full, and at
+    least one old charge remains at u or v. All charges in the set are
+    internal. Adding D-1 exceeds D*|S|-D-1. Conversely, on success every
+    set containing the edge meets this bound. Other sets are unchanged.
     """
-    if dimension == 2:
-        paths = find_paths(graph)
-        if paths:
-            # Each removed degree-two vertex has distinct old neighbours.
-            # On a set of at least three vertices its two edges add at most
-            # two to the Laman bound 2|V|-3. Pairs carry at most one edge.
-            if paths.parent.nv == 2 and paths.parent.ne == 1:
-                return True
-            return _check_admissible(paths.parent, dimension)
-    cycles = graph.fundamental_cycles()
-    if any(all(not row[e] for row in cycles) for e in range(graph.ne)):
-        raise ValueError("a positive-loop admissible tight graph cannot have a bridge")
-    chains = series_chains(graph)
-    if len(chains) > 20:
-        raise ValueError("admissibility verification exceeds the explicit twenty-chain limit")
-    endpoints = [(chain.vertices[0], chain.vertices[-1]) for chain in chains]
-    core = SimpleNamespace(nv=graph.nv, edges=endpoints)
-    for mask in range(1, 1 << len(chains)):
-        selected = tuple(i for i in range(len(chains)) if mask & (1 << i))
-        cycles = _cycle_count(core, selected)
-        if cycles and sum(chains[i].length for i in selected) < dimension*cycles+1:
-            raise ValueError("the graph violates a local Laman inequality on original chains %s" % (selected,))
+    if dimension == 1:
+        return True
+    used = [0] * graph.nv
+    # A charged copy at x on {x,y} can be reassigned from x to y.
+    out = [{} for _ in used]
+    for i, (u, v) in enumerate(graph.edges):
+        while used[u] or used[v]:
+            parent = {u: None, v: None}
+            queue = [u, v]
+            for x in queue:
+                if x != u and x != v and used[x] < dimension:
+                    break
+                for y in out[x]:
+                    if y not in parent:
+                        parent[y] = x
+                        queue.append(y)
+            else:
+                raise ValueError(f"local Laman inequality violated at edge {i} on {sorted(parent)}")
+            # Send a whole batch along the path, limited by each multiplicity.
+            amount = dimension - used[x]
+            y = x
+            while parent[y] is not None:
+                p = parent[y]
+                amount = min(amount, out[p][y])
+                y = p
+            used[x] += amount
+            used[y] -= amount
+            while parent[x] is not None:
+                p = parent[x]
+                out[p][x] -= amount
+                if not out[p][x]:
+                    del out[p][x]
+                out[x][p] = out[x].get(p, 0) + amount
+                x = p
+        used[u] = dimension - 1
+        out[u][v] = dimension - 1
     return True
 
 
@@ -271,7 +285,8 @@ def evaluate_bulk(graph, sources=None, *, H=None, T=0, word=(), route="auto",
         raise ValueError("fourier_options requires boundary_cutoffs")
     if graph.loops == 0:
         current = brute.currents(graph, [1], lam)
-        return _value({"1": prod(current[e][a] for e, a in word)}, "single edge")
+        orientation = graph.sigma() ** (H + T)
+        return _value({"1": orientation * prod(current[e][a] for e, a in word)}, "single edge")
     _check_admissible(graph, H+T)
     if T >= 2 or (T == 1 and graph.loops % 2):
         return _value({}, "exact bulk vanishing", reason="rho squared" if T >= 2 else "odd Gaussian moment",
@@ -284,6 +299,19 @@ def evaluate_bulk(graph, sources=None, *, H=None, T=0, word=(), route="auto",
     reduced_word, factor = word, Fraction(1)
     dipole_evidence = {}
     if route == "auto":
+        if H + T == 1:
+            # Tightness forces two vertices. All-forward orientation is
+            # positive in both the conductance simplex and the heat primitive.
+            signs = [1 if u == 0 else -1 for u, _ in graph.edges]
+            orientation = prod(signs)
+            if T:
+                return _value({f"pi^{graph.loops // 2}": orientation}, "worldline heat primitive",
+                              local_fourier_independence=momenta is not None)
+            degree = graph.loops + len(word)
+            moment = prod(factorial(m) for m in Counter(word).values())
+            coefficient = (orientation * prod(signs[e] for e, _ in word)
+                           * lam[0][0] ** degree * moment / factorial(degree))
+            return _value({"1": coefficient}, "conductance simplex", original_current_slots=word)
         if H == T == 1 and graph.loops >= 6:
             sources = [row[0] for row in lam]
             sources.append(-sum(sources))

@@ -356,10 +356,14 @@ $$
           \binom{2q+j-1}{j}r^j\right).
 $$
 For $r=0$ only the constant is needed. This estimate uses
-rational arithmetic. The transformed coefficient of order $j$
-is the sum over $0\le i\le j$ of
-$c_i(1+r)^{2q}(-r)^{j-i}\binom{2q+i+j-1}{j-i}$, so the same
-denominator filtration applies.
+rational arithmetic. In the substituted term of degree $i$, the
+argument contributes another $(1+r)^{2i}z^i/(1+rz)^{2i}$. Thus
+$$
+ [z^j]\widetilde g =
+ \sum_{\substack{0\le i\le j\\\mathrm{original\ Taylor\ orders}}}
+ c_i(1+r)^{2q+2i}(-r)^{j-i}\binom{2q+i+j-1}{j-i}.
+$$
+The same denominator filtration applies.
 
 At fixed core, $r$ is bounded away from one independently of
 the powers. Choose any fixed rational $R>1$ with $rR<1$. The

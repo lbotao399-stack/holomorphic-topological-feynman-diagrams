@@ -215,19 +215,20 @@ For $U(N)_k\times U(N)_{-k}$, $k\ne0$, [one-fermion classes](physics/abjm/fortui
 
 ## D. Computation
 
-**D1 (Universal evaluator)** [partial]
+**D1 (Universal evaluator)** [resolved on the admissible domain, 2026-12-20]
 $\mathtt{evaluate}(\Gamma,\lambda,m,\kappa,V_{\rm def})$ for all $n$, returning an exact value or a certified series with stated cost. Done: bulk, $n\le5$, $\kappa=0$ ([evaluate_bulk](../code/htk/bulk_kernels.py)). Done 2026-12-14: [evaluate()](evaluator/README.md) with domain, cost table, 152 tests. Open: exact values for 11 atlas entries (certified series not enclosed at $n\ge2$; V0444, V0319 exceed 3000 MB); fixed vertices beyond $(3,0)$ caterpillars; topological-current words; oracle at $T\ge2$.
 2026-12-14: fast exact route `subject/fast` ($6.6\times$, replayed); a priori bound in `cost_estimate` (Proposition prop:nspcost); independent review [REVIEW2](evaluator/REVIEW2.md): 9 findings with reproducers (crashes in fast T=1 fallbacks, validation gaps, labelling-dependent determinant cost $>100\times$).
 
 2026-12-19 — [Rational series route](evaluator/README.md#31-rational-enclosures-at-all-loop-orders) for all admissible local bulk graphs, finite holomorphic words and fixed rational Fourier momenta. [Regression checks](foundations/periods/check_kernel.log) include a graph beyond the twenty-chain guard.
 
-2026-12-20 — [Mixed evaluator](evaluator/mixed.md) for any loop order. Local (MA) kernels with holomorphic words, arbitrary fixed positions and real-current words on positive fibres and finite boxes or either radial face. The tree square gives $-\log(4/3)/2$ on the lower face and $-\log(3/2)/4$ on the upper face at cutoffs $1,2$. [Tests](evaluator/check_mixed.log). Independent review is open. Real words need not have a bare local limit.
+2026-12-20 — [Mixed evaluator](evaluator/mixed.md) for any loop order. Local (MA) kernels with holomorphic words, arbitrary fixed positions and real-current words on positive fibres and finite boxes or either radial face. The tree square gives $-\log(4/3)/2$ on the lower face and $-\log(3/2)/4$ on the upper face at cutoffs $1,2$. [Tests](evaluator/check_mixed.log). [Independent review](evaluator/review3/) covers the bulk, fixed and wall routes. All sizes are admitted by the endpoint-capacity test or the mixed rank test. Real words need not have a bare local limit. Exact finite expressions for all atlas entries and the numerical oracle beyond $T=1$ are separate questions.
 
 **D2 (Five-loop skeletons)** [open]
 Stable spans of $Z_5$, $K_{3,3}+e$, $V_7^{(0,2,3)}$, $V_8^{(1\ldots4)}$ (tables to $q\le5$ or $q\le4$, all containing $\zeta(3)^2$); level-eight current reduction for the source family with core $K_{3,3}+e$.
 
-**D4 (Tree normalization in htk)** [partial: evaluator done]
-`htk.brute.density` gives $\Omega_{\rm tree}=1$, the reduced route of `htk.kernel_exact` gives $\chi^D=(\operatorname{sgn}\det B^{\mathsf T})^D$; edge $(1,0)$ at odd $D$: self-check raises "density mismatch 1 vs -1" ([record](foundations/bv/BV.md)). 2026-12-14: `evaluate()` uses $\chi^{H+T}$ for every method (reversal and relabelling rules hold at odd $D$; [review](evaluator/REVIEW.md) §2, 8 tests). Open: the same convention in `htk.brute.density` and `evaluate_bulk`.
+**D4 (Tree normalization in htk)** [resolved 2026-12-20]
+
+At zero loops the empty cycle basis cannot absorb $\chi=\operatorname{sgn}\det B^{\mathsf T}$. The missing factor at odd $D=H+T$ caused the [earlier density mismatch](foundations/bv/BV.md). Now $D(t_0)=\chi^D/t_0$ in htk, with a separate factor of $\chi$ for each current. The public dispatcher applies no second sign. [Derivation](../code/htk/CONVENTIONS.md#21-change-of-cycle-basis) and [replay](evaluator/check_orientation.py).
 
 **D3 (One convention set)** [open]
 Unify across sources: heat normalization $e^{-|x|^2/2t}$, $y=\Delta\bar x/2t$ (LLC) vs $e^{-|x|^2/4t}$, $y=\Delta\bar z/4t$ (Paper II); sign of $Q_n$ (LLC $+$, Paper II $Q^{\rm heat}_n=-Q_n$); $I_q$ vs $p_q=I_q/\prod\Gamma(\alpha_e)$; κ Laplace vs Fourier ($\kappa_{\rm L}=\mathrm i\kappa_{\rm F}$); stale wheel threshold $\max(3,n-1)$ in four files (sharp: $q=3$). List: [extract_structure](foundations/extract_structure.md) (g) fields, [extract_analysis](foundations/extract_analysis.md) conflicts.

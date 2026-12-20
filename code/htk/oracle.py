@@ -113,6 +113,15 @@ def scaled_density_batch(G, t, lam, T=0, C=None, powers=None, z=None, _setup=Non
     H = lam.shape[1]
     if n * (H + T) != N - 1:
         raise ValueError("degree mismatch")
+    if not n:
+        # No loop solve and no Pfaffian. The unique current is the tree flow.
+        y = st.Y0 @ lam
+        value = float(G.sigma() ** (H + T))
+        for (e, i), p in (powers or {}).items():
+            value *= y[e, i] ** p
+        if z is not None:
+            value *= np.exp(-np.einsum("ei,ei->", y, np.asarray(z, dtype=float)))
+        return np.full(Bn, value)
     with np.errstate(all="ignore"):
         Mf = np.einsum("re,be,se->brs", st.Cf, t, st.Cf)
         M = np.einsum("re,be,se->brs", st.C, t, st.C)
@@ -298,7 +307,7 @@ def kernel(G, lam, T=0, powers=None, z=None, method="lattice", h=None, tol=None,
     N = G.ne
     dim = N - 1
     lamf = None if lam is None else np.asarray(lam, dtype=float)
-    if method == "lattice":
+    if method == "lattice" or (dim == 0 and method in ("gauss", "qmc")):
         val, err, _info = kernel_lattice(G, lamf, T, powers, z, h, tol, maxpts=maxpts, C=C)
         return val, err
     st = _Setup(G, C)

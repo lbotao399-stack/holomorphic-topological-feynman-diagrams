@@ -14,7 +14,7 @@ simplex cubature.  Arbitrary finite current monomials are supported.
 from dataclasses import dataclass
 from fractions import Fraction as F
 
-from . import brute
+from ._inputs import _rational, source_vectors
 from .linalg import det, inverse, perm_sign
 from .treeflow import tree_flow
 
@@ -148,7 +148,7 @@ class SeriesReduction:
         self.G = G
         self.chains = series_chains(G)
         self.n = G.loops
-        self.lam = brute.sources(G, lam)
+        self.lam = source_vectors(G, lam)
         self.H = len(self.lam[0]) if self.lam else 0
         if any(len(row) != self.H for row in self.lam):
             raise ValueError("source vectors must have a common dimension")
@@ -156,7 +156,7 @@ class SeriesReduction:
             raise ValueError("requires H >= 1 and n H = ne-1 (T = 0)")
         self.full_sources = self.lam + [[-sum(row[i] for row in self.lam)
                                         for i in range(self.H)]]
-        if not isinstance(gauge, int) or not 0 <= gauge < len(self.chains):
+        if isinstance(gauge, bool) or not isinstance(gauge, int) or not 0 <= gauge < len(self.chains):
             raise ValueError("gauge must index a maximal chain")
         self.gauge = gauge
         self.C = G.cycle_matrix()
@@ -192,6 +192,8 @@ class SeriesReduction:
         self.fixed_rank, multiplier, self.elimination_rows = _contract_constant_columns(
             fixed, G.ne - 1)
         self.determinant_factor = self.column_sign * multiplier
+        if not self.n:
+            self.determinant_factor *= G.sigma() ** self.H
         self.zero = multiplier == 0
         self.determinant_size = len(self.chains) - 1
         self._core_key = None
@@ -204,9 +206,9 @@ class SeriesReduction:
         out = dict(powers)
         for key, power in out.items():
             if (not isinstance(key, tuple) or len(key) != 2
-                    or any(not isinstance(x, int) for x in key)
+                    or any(isinstance(x, bool) or not isinstance(x, int) for x in key)
                     or not 0 <= key[0] < self.G.ne or not 0 <= key[1] < self.H
-                    or not isinstance(power, int) or power < 0):
+                    or isinstance(power, bool) or not isinstance(power, int) or power < 0):
                 raise ValueError("powers must map (edge, component) to nonnegative integers")
         return out
 
@@ -215,7 +217,7 @@ class SeriesReduction:
         return self.determinant_size + sum(self._check_powers(powers).values())
 
     def core_resistances(self, t):
-        t = tuple(F(x) for x in t)
+        t = tuple(_rational(x) for x in t)
         if len(t) != self.G.ne or any(x < 0 for x in t):
             raise ValueError("need one nonnegative time per original edge")
         resistances = tuple(sum(t[e] for e in chain.edges) for chain in self.chains)
@@ -224,14 +226,14 @@ class SeriesReduction:
         return resistances
 
     def fractions(self, t):
-        t = tuple(F(x) for x in t)
+        t = tuple(_rational(x) for x in t)
         resistances = self.core_resistances(t)
         return tuple(tuple(t[e] / resistance for e in chain.edges)
                      for chain, resistance in zip(self.chains, resistances))
 
     def times(self, resistances, fractions):
-        resistances = tuple(F(x) for x in resistances)
-        fractions = tuple(tuple(F(x) for x in row) for row in fractions)
+        resistances = tuple(_rational(x) for x in resistances)
+        fractions = tuple(tuple(_rational(x) for x in row) for row in fractions)
         if len(resistances) != len(self.chains) or len(fractions) != len(self.chains):
             raise ValueError("need one resistance and fraction tuple per chain")
         if any(x <= 0 for x in resistances):
@@ -262,7 +264,7 @@ class SeriesReduction:
         currents are affine in all chain fractions.  Zero fractions use the
         polynomial boundary value; no inverse zero edge time is formed.
         """
-        t = tuple(F(x) for x in t)
+        t = tuple(_rational(x) for x in t)
         resistances = self.core_resistances(t)
         inverse_matrix, _ = self._core_inverse(resistances)
         rhs = [[-sum(self.C[r][e] * t[e] * self.y0[e][i] for e in range(self.G.ne))
@@ -275,7 +277,7 @@ class SeriesReduction:
     def density(self, t, powers=None):
         """Exact D(t) times a specified monomial in original edge currents."""
         powers = self._check_powers(powers)
-        t = tuple(F(x) for x in t)
+        t = tuple(_rational(x) for x in t)
         resistances = self.core_resistances(t)
         if self.zero:
             return F(0)

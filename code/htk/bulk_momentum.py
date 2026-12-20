@@ -227,7 +227,10 @@ class FourierBulkKernel(BulkPolynomial):
         count = _integer(subdivisions, "subdivisions", 1)
         bits = _integer(bits, "bits", 1)
         max_cells = _integer(max_cells, "max_cells", 1)
-        polynomial, power = self.inserted(word)
+        return self._integrate_boundary(epsilon, L, count, bits, max_cells, *self.inserted(word))
+
+    def _integrate_boundary(self, epsilon, L, count, bits, max_cells, polynomial, power):
+        """Integrate a prepared word on the validated uniform grid."""
         if not polynomial or epsilon == L:
             return Fraction(), Fraction()
         m = self.graph.ne

@@ -314,6 +314,7 @@ class GPeriod:
         """Sufficient truncation order computable without any moments."""
         if isinstance(width, (float, bool)) or F(width) <= 0:
             raise ValueError("positive rational width required")
+        width = F(width)
         if not self.radius_parameter:
             return 0
         low, high = -1, 1

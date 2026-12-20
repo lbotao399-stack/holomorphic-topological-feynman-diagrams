@@ -74,9 +74,28 @@ class FourierBoundaryChecks(unittest.TestCase):
             with self.assertRaises((TypeError,ValueError)):
                 evaluate_bulk(graph,[[1],[2]],momenta=[[2],[-1]],word=word,**args)
         with self.assertRaises(ValueError):
-            evaluate_bulk(Graph(2,[(0,1)]),[[1]],H=1,T=1,momenta=[[1]],boundary_cutoffs=(1,2))
+            evaluate_bulk(Graph(2,[(0,1)]),[[1]],H=1,T=1,momenta=[[1],[1]],boundary_cutoffs=(1,2))
         with self.assertRaises(ValueError):
             evaluate_bulk(graph,[[1],[2]],H=1,T=1,fourier_options={"method":"circuit"})
+
+    def test_single_edge_face_is_a_point(self):
+        # The one-time boundary has mass one. The Fourier phase damps
+        # it by exp(-1) and reversing the current changes the word's sign.
+        for edge, sign in [((0,1),1), ((1,0),-1)]:
+            for limit in (1,2,None):
+                r = evaluate_bulk(Graph(2,[edge]),[[1]],H=1,T=1,momenta=[[1]],
+                                  word=((0,0),),boundary_cutoffs=(1,limit))
+                self.assertEqual(r.point_data([1]), (sign,1,1))
+                self.assertEqual(r.tail_bound(1), 0)
+                enc = r.enclose(F(1,10**12), max_cells=1)
+                self.assertEqual(enc.cells,1)
+                self.assertLessEqual(enc.upper-enc.lower,F(1,10**12))
+                # Alternating Taylor bounds for exp(-1).
+                from math import factorial
+                upper = sum(F((-1)**k,factorial(k)) for k in range(33))
+                lower = upper - F(1,factorial(33))
+                self.assertLessEqual(enc.lower,min(sign*lower,sign*upper))
+                self.assertGreaterEqual(enc.upper,max(sign*lower,sign*upper))
 
     def test_local_original_circuit_survives_a_global_numerator_limit(self):
         graph = theta(2,2,1)[0]

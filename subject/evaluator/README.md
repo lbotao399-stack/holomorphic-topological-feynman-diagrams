@@ -1,5 +1,7 @@
 # evaluate(): single entry point for $K_\Gamma$
 
+[Third review, fixes and replay](review3/README.md) · [bulk](review3/bulk/) · [mixed](review3/mixed/)
+
 [evaluate.py](evaluate.py) · [tests.py](tests.py) → [tests.log](tests.log), [tests_review.log](tests_review.log), [tests_c1.log](tests_c1.log) · [bench.py](bench.py) → [bench.log](bench.log), [bench.json](bench.json) · [review_scan.py](review_scan.py) → [review_scan.log](review_scan.log) · [REVIEW.md](REVIEW.md) · [htk conventions](../../code/htk/CONVENTIONS.md)
 
 The [full suite](tests_all_orders.log) requires `psutil` for the determinant memory guard and the forced-budget tests. The [all-order route](../foundations/periods/check_kernel.log) has a separate exact replay.
@@ -38,14 +40,14 @@ c = cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
 | argument | value |
 |---|---|
 | `edges` | list of $(e(0),e(1))$, vertices $0..nv-1$, $nv=1+\max$ label; or `htk.Graph` |
-| `H, T` | holomorphic, topological dimension |
+| `H, T` | nonnegative integral holomorphic and topological dimensions |
 | `lam` | $\lambda_v\in\mathbb Q^H$: $nv-1$ non-root rows, or $nv$ rows with $\sum_v\lambda_v=0$, or `{v: row}`; `None` iff $H=0$ |
 | `kappa` | $\kappa_v\in\mathbb Q^T$, same formats, $\sum_v\kappa_v=0$; requires $T\ge1$ |
 | `word` | bulk: $((e_1,i_1),(e_2,i_2),\dots)$ or `{(e,i): p}`, $e,i\in\mathbb Z$ (integral rationals accepted, as $p$), $0\le i<H$, $p\in\mathbb Z_{\ge0}$, $p=0$ entries dropped (every route); defect: dict (§4) |
 | `fixed` | `None` (bulk) or ordered list of fixed vertices (§4) |
 | `method` | `auto`, `exact`, `series-parallel`, `periods`, `series`, `g-series`, `boundary`, `oracle` (§3) |
 | `cutoffs` | $(\varepsilon,L)$ or $(\varepsilon,$`None`$)$: heat boundary $\min_et_e=\varepsilon$, $t\le L$; `method` $\in\{$`auto`, `boundary`$\}$ |
-| `width` | rational: enclose certified series to this width |
+| `width` | positive exact rational for certified enclosures. Floats and booleans are rejected. |
 | `max_cells` | cell budget of the enclosure |
 | `period_timeout` | seconds, scalar-period worker |
 | `polynomial_budget` | positive integer $k$: `BulkPolynomial` limits $(\texttt{max\_terms},\texttt{max\_total\_terms},\texttt{max\_minors})=k\cdot(10^6,3\cdot10^6,10^5)$ (first exact attempt) |
@@ -63,7 +65,7 @@ c = cost_estimate(edges, H, T, lam=None, kappa=None, word=None, fixed=None, meth
 | `route` | htk route string / class |
 | `value` | `exact`: `{label: Fraction}`, $K=\sum_{\rm label}q_{\rm label}\cdot{\rm label}$, label $\in\{1,\ \pi^k,\ \sqrt\pi^{\,2k+1},\ \zeta_3,\ \zeta_5,\ \zeta_3^2,\ \pi^k\zeta_m,\dots\}$ written `1`, `pi^k`, `sqrtpi^k`, `z3`, `z3*z3`, `pi^2*z3`; `numeric`: `{"1": float}` |
 | `interval` | $(\ell,u)\in\mathbb Q^2$, $\ell\le K\le u$ (certified) |
-| `series` | htk object: `.enclose(width)`, `.interval(level)`, `.terms(last)` |
+| `series` | `.enclose(width)` and `.interval(level)`. Local bulk series also have `.terms(last)`. Unbounded positive-loop `fourier-boundary` intervals require `upper_cutoff`. |
 | `error` | oracle error estimate (not certified) |
 | `phase_power` | `fourier-boundary`: interval bounds the real coefficient of $i^{\,nT\bmod 4}$ |
 | `n, N, H, T` | loops, edges |
@@ -102,7 +104,11 @@ $$
 \Omega_{\rm tree}=\chi^{H+T},\qquad K_{\rm tree}[\text{word}]=\chi^{H+T}\prod_{(e,i)}y^i_e ,
 $$
 
-the only $n=0$ normalization for which the three rules above hold (`tree_sign`; = `htk.kernel_exact` reduced route; `htk.brute.density` and `evaluate_bulk` give $\Omega_{\rm tree}=1$, [BV.md §3](../foundations/bv/BV.md) item 6).
+the only $n=0$ normalization for which the three rules above hold. The sign is included once in htk. At finite cutoffs $\min t=\varepsilon$ fixes the single time, so the result for Fourier momentum $\kappa_0$ on vertex 0 is
+$$
+K_{\rm tree}[\text{word}]\exp\left(-\varepsilon\|\kappa_0\|^2\right).
+$$
+It has no tail and is independent of $L\ge\varepsilon$. [Orientation checks](check_orientation.py).
 
 Topological momenta: local value ($\varepsilon\to0$) $K_\Gamma(\lambda,\kappa)=K_\Gamma(\lambda,0)$; with `cutoffs`
 
@@ -167,13 +173,26 @@ Explicit `method`:
 | `boundary` | `ExactFourierBoundary` (requires `cutoffs`) |
 | `oracle` | `htk.oracle.kernel` lattice rule in a guarded child, $T\in\{0,1\}$, $\kappa=0$; numeric, not certified |
 
-Admissibility: $(D-1)|I_S|\le D|V_S|-D-1$ on every subgraph ([atlas](../atlas/README.md)) $\iff$ $(D-1)\Gamma$ $(D,D+1)$-tight. $D\ge2$, $\kappa=0$, no `cutoffs`: $(D,D+1)$ pebble game on $(D-1)\Gamma$ first (`sparsity_tight`, [pebble.py](../foundations/checks/pebble.py) `pebble_tight`); not tight → `sparsity-zero`, `route="sparsity (Cor. 9.5)"`, before any other method. Then `bulk_kernels._check_admissible` (chain subsets, $\le20$ chains).
+Admissibility: $(D-1)|I_S|\le D|V_S|-D-1$ on every subgraph ([atlas](../atlas/README.md)) $\iff$ $(D-1)\Gamma$ $(D,D+1)$-tight. $D\ge2$, $\kappa=0$, no `cutoffs`: $(D,D+1)$ pebble game on $(D-1)\Gamma$ first (`sparsity_tight`, [pebble.py](../foundations/checks/pebble.py) `pebble_tight`); not tight → `sparsity-zero`, `route="sparsity (Cor. 9.5)"`, before any other method. The htk check uses endpoint capacities for arbitrary graph size, including finite cutoffs.
+
+Charge $D-1$ copies of each processed edge to its endpoints with capacity $D$ per vertex. Orient a copy from the charged endpoint. Before adding an edge $uv$, move all charges off $u,v$ by reversing paths from either endpoint to spare capacity elsewhere. On success charge the new copies to $u$. Any vertex set containing both endpoints has at most $D-1$ charges on that pair and $D$ on each other vertex, which proves its inequality. Other sets keep their old internal edges. If blocked, take all vertices reachable from the pair. Every charge there is internal, every vertex except $u,v$ is full, and the pair retains at least one charge. The new edge would give at least $D(|V_S|-2)+1+(D-1)=D|V_S|-D$ internal copies, proving rejection. Each transfer removes at least one charge from the pair. This gives at most $2DN$ searches of the oriented support. At $D=1$ the inequality is automatic.
+
+For $D=1$ the only connected tight graphs have two vertices. Let $m_e$ count slots of edge $e$ in the word, $|m|$ their total, and $R$ the set of reversed edges relative to $0\to1$. For `auto` and `exact` the two evaluations cost $O(N+|m|)$ arithmetic operations.
+
+* At $(1,0)$ the conductances $1/t_e$ normalized to sum to one are the fractions of the total current. Their simplex measure is the positive current Jacobian times $\lambda_0^n$ in the all-forward orientation. Dirichlet integration gives
+$$
+K=(-1)^{|R|+\sum_{\substack{e\in R\\\mathrm{reversed\ edges}}}m_e}
+  \lambda_0^{n+|m|}\frac{\prod_e m_e!}{(n+|m|)!}.
+$$
+* At $(0,1)$ the [heat primitive](../foundations/bv/marked/tqm.md) gives $(-1)^{|R|}\pi^{n/2}$ at even $n$ and zero at odd $n$. The local result is independent of balanced Fourier momenta.
+
+The [Fourier implementation](../../code/htk/bulk_fourier_boundary.py) prepares both the bare polynomial and every current insertion in one budget. Failure in either step selects the complete circuit for `auto`. An explicit `polynomial` request propagates the budget exception.
 
 ### 3.1. Rational enclosures at all loop orders
 
 For the local bulk limit with rational balanced momenta and a
-finite holomorphic word, `method="g-series"` bypasses both the
-period table and the twenty-chain guard. It uses the pebble
+finite holomorphic word, `method="g-series"` bypasses the
+period table. It uses the pebble
 test for $D\ge2$, including when $\kappa\ne0$. In that case
 non-admissible graphs are rejected. Local Fourier independence
 does not hold for the finite heat integral.
@@ -284,12 +303,10 @@ The table below describes the original bulk, `fixed=` and `boundary=` routes. Se
 |---|---|
 | word slot $(e,a)$ with $H\le a<H+T$ (topological-current insertion) | `topological-current insertion` |
 | tight non-admissible graph (UV subdivergence) at $\kappa\ne0$ or with `cutoffs` ($\kappa=0$: `sparsity-zero`, §3) | `non-admissible graph` |
-| more than 20 series chains in the admissibility check | `admissibility check` |
 | `method="exact"`/`"periods"` where htk has only a series, or every attempt killed | `no exact value` (+ `rss_limit` / `wall_limit`) |
 | `method="series-parallel"`, `"oracle"`: child killed | `stopped`, `rss_limit` / `wall_limit` |
 | `method="series-parallel"` on a non-SP graph | `not series-parallel` |
 | `method="oracle"` at $T\ge2$ or $\kappa\ne0$ | `oracle` |
-| heat boundary of a zero-loop graph | `zero-loop` |
 | `boundary` with a current word | `current word` |
 | `boundary`: integrated boundary vertex with $\chi_v=+1$, $\kappa_v=0$ ($c_v=0$; erf terms, BOUNDARY.md §7.1) | `chi = +1` |
 | fixed vertices: $(H,T)\ne(3,0)$; $\kappa$; `lam`; graph not a caterpillar; gauge box at $m\ge2$; other numerators (e.g. `chain.integrated` gravity boxes, wilson-cubic, 4d-cs-crossing) | `fixed vertices`; `gauge-box numerator` |
@@ -406,9 +423,10 @@ Review scan (this evaluator, `review_scan.py`, default arguments): every `values
 
 | route | stated cost, every $n$ | `bound` | c1 test |
 |---|---|---|---|
-| `single-edge` | $O(|w|)$ | `operations` | route |
+| `single-edge` | $1+|w|$ multiplications for the sign and current slots | `operations` | route |
 | `sparsity-zero` | $(D-1)N$ pebble insertions, each $\le D+2$ searches over $|V|+(D-1)N$ | `pebble_insertions`, `pebble_steps` | route |
-| `local-vanishing` | admissibility: pebble game, $\le2^{\#\rm chains}-1$ chain subsets | `pebble_insertions`, `chain_subsets` | route |
+| `local-vanishing` | admissibility by the pebble game and two capacity checks, each with at most $2DN$ searches | `pebble_insertions`, `capacity_searches` | route |
+| `worldline`, `conductance-simplex` | closed forms at $D=1$ | `edges`, `slots`, `factorial_argument_max` | route |
 | `series-parallel` | Prop. 8.10: $\le\binom{nq'-1}{N-1}$ periods, each $N-2$ Beta factors and one bigon factor; $q'=H(n+1)+\frac T2(n+1)+|w|$ | `q'`, `periods`, `beta_factors_per_period`, `beta_factors` | 6 graphs: `sp_reduce` $N-1$ coordinates; $P/t_0=\mathcal D\,U^{q'-{\rm power}}$: monomials $\le$ `periods`, degree $nq'-N$ |
 | `holomorphic-cube-series` | ${\rm cells}(\ell)=\tau(\Gamma)\,n!\,2^{\ell(N-1)}$, levels $0..\ell$ refined; one interval determinant of size $nH$ per cell | `charts`, `cells`, `cells_cumulative` | $C_3$ width $\frac12$, $\frac1{10}$: 255, 16383 $=$ measured |
 | `local-fourier-circuit` | ${\rm cells}(\ell)=N(s2^\ell)^{N-1}$, $\varepsilon=1$, $L=\lceil8\,{\rm tail}(1)/\text{width}\rceil^4$, $s$ dyadic segments of $[1,L]$ | `cells`, `segments`, `upper_cutoff` | $\theta(1,1,1)$ width 64, 16: 1083, 8748 $=$ measured |

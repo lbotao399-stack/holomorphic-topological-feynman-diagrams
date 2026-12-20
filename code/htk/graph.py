@@ -3,6 +3,8 @@
 Graph(nv, edges): vertices 0..nv-1, root = nv-1 (grounded vertex, position of the insertion),
 edges = ordered list of oriented pairs (tail, head) = (e(0), e(1)).
 """
+from fractions import Fraction
+
 from .linalg import det, perm_sign
 
 __all__ = [
@@ -11,10 +13,25 @@ __all__ = [
 ]
 
 
+def _natural(x, name):
+    """Accept integral rationals and integer strings without truncating labels."""
+    if type(x) is int and x >= 0:
+        return x
+    if not isinstance(x, (bool, float, complex)):
+        try:
+            q = Fraction(x)
+        except (TypeError, ValueError, OverflowError, ZeroDivisionError):
+            pass
+        else:
+            if q.denominator == 1 and q >= 0:
+                return int(q)
+    raise ValueError(f"{name} must be a nonnegative integer")
+
+
 class Graph:
     def __init__(self, nv, edges, name=None):
-        self.nv = int(nv)
-        self.edges = [(int(a), int(b)) for a, b in edges]
+        self.nv = _natural(nv, "vertex count")
+        self.edges = [(_natural(a, "tail"), _natural(b, "head")) for a, b in edges]
         self.name = name
         for a, b in self.edges:
             if not (0 <= a < self.nv and 0 <= b < self.nv):
@@ -149,7 +166,8 @@ class Graph:
         """Cycle matrix used in the definition of the reduced kernel K.
         positive=True: the fundamental cycle matrix of T with its first row multiplied by
         sigma_T, so that det[B^t ; C] > 0 (positively oriented basis of the cycle lattice).
-        positive=False: the plain fundamental cycle matrix C_T."""
+        positive=False: the plain fundamental cycle matrix C_T.
+        For a tree there is no cycle to reorient. The density carries sigma_T**(H+T)."""
         C = self.fundamental_cycles(tree)
         if positive and C and self.sigma(tree) < 0:
             C[0] = [-x for x in C[0]]
