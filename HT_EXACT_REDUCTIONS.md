@@ -50,3 +50,10 @@ This index separates three different objects: bare separated scalar amplitudes, 
 - For an unwindowed mixed boundary graph a [genuine three-source leading coefficient](subject/foundations/defects/MIXED_RANK3_GENUINE_QUADRATIC_ANGULAR.md) is nonzero although it vanishes on every frequency axis. Its [uniform cubic error bound and independent normal-face check](subject/foundations/defects/MIXED_RANK3_QUADRATIC_REMAINDER_AND_FACE_AUDIT.md) include a literal spectator frequency $10^{-4}$ for which an open set in the other two frequencies survives.
 
 These are selective graph-family results with pinned inputs and replays. They do not constitute a full solution of holomorphic–topological graph integration or of the physical twist–quantization comparison.
+
+## Additional exact benchmarks
+
+- [Five selected six-loop contact values](subject/foundations/bv/marked/six_loop_tight_diamond_five_selected.md) follow from an oriented tight-diamond replacement and an independent cold replay. Each has a nonzero pi-fourth-power channel. This evaluates five of the fifty squarefree probe values, not the full six-loop census.
+- [An all-even-rank nonparallel boundary family](subject/foundations/defects/HIGHER_RANK_NONPARALLEL_HOMOGENEOUS_EXACT_FAMILY.md) has an elementary signed Beta evaluation at zero anchor; the rank-six example is $64\pi^3/15$. This does not assert a positive-height limit or renormalized contact.
+- [The continued fixed-source physical jump is irregular also at zero displacement](subject/foundations/nonlaman/MIXED_FOUR_TERMINAL_ZERO_DISPLACEMENT_IRREGULAR_BRANCH.md), not just at infinity. This does not increase the proven minimal-order lower bound.
+- [A narrowly scoped Gamma-balancing identity](explore/circuit-general/k5-minus-edge-half/k5_gamma_balancing_family.md) passes twelve exact finite tests. Four new q=19/2 entries have evaluated coefficients; the membership count does not change. The all-pole proof fixes the sum, not the ratio, and two direct counterexamples disprove broader versions.
