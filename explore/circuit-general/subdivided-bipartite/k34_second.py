@@ -4,7 +4,7 @@ Run: python k34_second.py /path/to/pinned/checkout --quick
 All scripts require Python standard library only. --quick evaluates the new
 coalesced-source coefficient and the ten raw-integrand controls. With no mode
 flag, evaluate all archived controls; --case N selects a single case.
-Use --axis-even to finish the exact source evaluation at lambda3 = -lambda7/2.
+Use --axis-even to reproduce the exact finite-source evaluation.
 """
 from argparse import ArgumentParser
 from hashlib import sha256
@@ -344,11 +344,28 @@ def run(args, source_reader=read_pinned):
     p,q=map(F,cases[1][2])
     require(p/(-q)>F(22,7)**2,"coalesced nonvanishing sign check")
     if args.axis_even:
-        coefficients=[]
-        for m in (0,2,4,6):
-            coefficients.append(fast((7-m,0,m,0,0,0),mixed))
-        ans=tuple(sum(coefficients[j][k]/(2**(2*j)*(2*j+1)) for j in range(4)) for k in range(2))
-        print("lambda1=lambda7=1, lambda3=-1/2, lambda2=lambda4=...=lambda6=0",*map(str,ans))
+        d4=((3,0,4,0,0,0),mixed,("87016373/1250964000","-23038121/3269185920"))
+        d6=((1,0,6,0,0,0),mixed,("8753131/6254820000","-82741/583783200"))
+        axis=[cases[1],cases[6],d4,d6]
+        coeff=[]
+        for j,(d,w,expected) in enumerate(axis):
+            start=perf_counter()
+            if j:
+                for seed in (1,3):
+                    exact_time(seed,d,w)
+            result=fast(d,w)
+            require(result==tuple(map(F,expected)),"axis integrated coefficient mismatch")
+            coeff.append(result)
+            print("axis checkpoint",2*j,"seconds",round(perf_counter()-start,3),flush=True)
+        from math import comb
+        weights=[sum(F(comb(m,k),k+1)*F(-1,2)**(m-k) for k in range(m+1)) for m in (0,2,4,6)]
+        require(weights==[1,F(1,12),F(1,80),F(1,448)],"shift integration check")
+        ans=tuple(sum(v[k]*weight for v,weight in zip(coeff,weights)) for k in range(2))
+        require(ans==(F(1175947543,311351040000),-F(66683819,174356582400)),"finite-source result")
+        # Machin's identity and the indicated alternating arctan bounds give pi < bound.
+        bound=16*(F(1,5)-F(1,3*5**3)+F(1,5*5**5))-4*(F(1,239)-F(1,3*239**3))
+        require(bound<F(1571,500) and ans[0]/(-ans[1])>F(1571,500)**2,"finite sign")
+        print("finite sources (-3/2,1,0,-1/2,0,0,0,1); nonzero channels",*map(str,ans))
     print("total seconds",round(perf_counter()-tick,3),flush=True)
 
 if __name__=="__main__":
