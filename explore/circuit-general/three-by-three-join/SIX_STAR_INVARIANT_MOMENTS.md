@@ -64,3 +64,21 @@ Numerical check from independent direct positive-measure Gauss integration at th
 The error of simultaneous cutoff n_i≤N has an explicit loose bound decreasing as N⁻² in the unlogged case or N⁻⁴ in the logged one. In bounding the tail use the union of m choices n_r>N, apply two angular L² sine-ratio bounds at indices other than r, and reserve a power S^t with t=1 (unlogged) or 3 (logged) before distributing the other S powers to the J indices. Then the tail sums are bounded by ζ(3/2)^2 ζ(2)^{m−3}/((1+t)N^{1+t}) for each maximal-index choice; multiply by m times 4^m/2 times the finite binomial/factorial radial sum, and by 6 for the logged case. This bound is only useful for proving quantitative convergence; the quoted low-noise quadrature comparisons are not claimed as rigorous numerical error bars.
 
 [The rational cutoff replay](period_six_star_first_moments_rational_cutoff.py) uses only the Python standard library. It groups permutation-equivalent index tuples and carries out every finite cutoff sum over exact fractions.
+
+
+## These moments occur in actual scalar graphs
+
+Consider the bare \(K_{3,6}\) graph at its convergent \(q=3\) scalar slice. Order the 18 edges first by hub and then by leaf. The two rows below give the 18 indices in that order and the coefficients after the universal invariant-moment reduction, in the original scalar normalization of the replay.
+
+| Graph indices (blocks of six) | \(\mathcal B_{1,1,0}\) | \(\mathcal B_{2,0,0}\) | \(\mathcal B_{1,0,0}\) |
+|:--|--:|--:|--:|
+| \(111111\,222222\,222222\) | \(-19/189\) | \(-4/9009\) | \(13567/11340\) |
+| \(111112\,222221\,222222\) | \(-5/432\) | \(-1/3861\) | \(7627/90720\) |
+
+The [exact replay](period_six_star_new_moment_coefficient_replay.py) checks induced-subgraph convergence and matches each row in all six anchor orders. The determinant on the first two columns is \(61/2918916\). Thus both new moments are needed to span these two **formal correction coordinates**. This does not establish real-number linear independence; the ordinary residue parts of these two graphs have not been evaluated in this test.
+
+## Faster rational cutoff replay
+
+The [standalone exact implementation](period_six_star_fast_rational_certificate.py) instead cuts on the total frequency \(S\le L\). It prepares Fourier coefficients using shuffles of the words \(01\) and \(1\) and finite harmonic recurrences. In the signed angular sum, exchange the positive and negative frequency groups and restrict their sums to \(A>B\), multiplying by two after the even-power signed sum. A dyadic bisection assigns each pair \(A>B\) to a unique rectangle crossing its first separating midpoint \(M\). On that rectangle \(A-B=(A-M)+(M-B)\), so two ordinary convolutions give the weighted coefficient. The implementation scales by powers of \(\operatorname{lcm}(1,\ldots,L)\), packs each nonnegative input into carry-free digits, and computes each convolution by exact integer multiplication.
+
+For fixed moment order and an \(O(n\log n)\) convolution primitive the dyadic construction uses \(O(L\log^2 L)\) ring operations; this is **not** a bit bound for the growing integer coefficients. For the tail use \(n_i>\lfloor L/m\rfloor\) for at least one index, then apply the same absolute majorant above. Four exact rational digests are pinned in the script. This is a certified evaluation procedure, not a new zeta identity.
