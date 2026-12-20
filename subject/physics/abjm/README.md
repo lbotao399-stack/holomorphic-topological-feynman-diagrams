@@ -15,6 +15,7 @@ The calculations here run from local operators to the gravitational action.
 * [Sphere rotations and their sourced fluxes](flavour.md) and [the full flavour kinetic integral](flavour_norm.md).
 * [Finite Einstein–Maxwell uplift](uplift.md) and [spin-two couplings of the three types of photons](vector_tower.md).
 * [Magnetic horizon, entropy and Page lattice](horizon.md) and [common-centre fluxes and Bethe signs](twist.md).
+* [Bethe root complementation](complement.md), [the extra pole branches](branches.md) and [a genus-two character](characters.md).
 
 ## The first rank-dependent states
 

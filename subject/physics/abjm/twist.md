@@ -176,7 +176,7 @@ at every genus by simultaneous Fourier diagonalization.
 
 The [replay](twist.py) compares both routes at genera one
 through seven. These are regular sums at the displayed
-fugacities. Taking a limit from generic fugacities can
-require tracking additional roots approaching matter poles.
+fugacities. The [limit from generic fugacities](branches.md) adds eleven
+more branches. The genus-two sum becomes $-34445/12$.
 
 [Results](twist.log) · [Horizon lattice](horizon.md)
