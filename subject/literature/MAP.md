@@ -10,7 +10,7 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 
 | paper | statements | reproduced (qualified) | not reproduced | inapplicable | REPO disagrees |
 |---|---|---|---|---|---|
-| arXiv:2611.24160 (sources/LLC_main.tex) | 215 | 171 (55) | 26 | 15 | 3 |
+| arXiv:2611.24160 (sources/LLC_main.tex) | 215 | 173 (55) | 24 | 15 | 3 |
 | arXiv:2207.14321 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (Operatope) | 73 | 59 (11) | 0 | 8 | 6 |
 | arXiv:2401.08113v4 Wang | 31 | 18 (6) | 0 | 5 | 8 |
 | arXiv:2403.13049 Gaiotto–Kulp–Wu | 60 | 47 (15) | 0 | 9 | 4 |
@@ -21,9 +21,11 @@ Path abbreviations: QH/ = explore/taxonomy/qn-holomorphic/, TH/ = explore/twiste
 | arXiv:2201.02595 Costello–Paquette | 50 | 22 (15) | 0 | 25 | 3 |
 | arXiv:2204.05301 Costello–Paquette | 36 | 22 (16) | 0 | 11 | 3 |
 | arXiv:2306.01039 Budzik–Gaiotto–Kulp–Williams–Wu–Yu (semi-chiral) | 45 | 11 (4) | 0 | 29 | 5 |
-| total | 669 | 453 (151) | 26 | 142 | 48 |
+| total | 669 | 455 (151) | 24 | 142 | 48 |
 
 ## Subsequent reproductions
+
+2026-12-20 — [Leigh–Strassler](../verification/v12ls/README.md) · A36 and B102. Reconstructed three fixed blocks, including the translated source. Checked the published P14 cochains and both dual equations independently. The aggregate LS scan is separate.
 
 2026-12-20 — [Multi-gravitons](../physics/gravitons/README.md) · B81, B84, B86–B87, B90–B91, B95. Corrected the extra scalar in the MAP transcription of B80. The [sharp bound at fixed rank](../physics/gravitons/fixed.md) is an additional calculation. The 26 remaining rows at this stage concern published sector data.
 
@@ -208,7 +210,7 @@ Companion repo = local read-only clone ~/claude_work/qlr_repo of quantum-lifts-r
 | A33 | LS selection rule (unlabelled, l.636) | conserved $\Theta$ and $c=\theta_2+2\theta_3\bmod3$ | reproduced · `subject/literature/repro3_llc_census_data.log:18` · [lit3_llc_data] PASS · own: all W terms have Theta = 3, c = 0 mod 3; differences span L with Z^3/L = Z (Theta) + Z/3 (c) |
 | A34 | local-ch9-ls-fortuity (Table, l.640) | $h$, stable $h$, $f$, rk $d_2$ for $P_{14}$–$P_{21}$ | not reproduced (agrees with companion repo data, not recomputed: supplement/supplement.tex:1379-1385,1400) · `subject/literature/repro3_llc_census_data.log:47` · [lit3_llc_data] PASS · P14-P21 rows; P16 h = 4 |
 | A35 | local-ch9-ls-lifts (Table, l.667) | 12 $d_2$ lift rows | not reproduced (agrees with companion repo data, not recomputed: supplement/supplement.tex:1232-1242) · `subject/literature/repro3_llc_census_data.log:48-49` · [lit3_llc_data] PASS · 12 rows (c=0,1 counted twice), ranks 1,1,1,1,1,1,6,6,5,1,5,1 |
-| A36 | local-ch9-ls-first-pages (l.699) | $P_{14}$: $5\xrightarrow{3}2\xrightarrow{1}1$; $Q_2\mathcal O_0=0$ | not reproduced (agrees with companion repo data, not recomputed: certificates/ls_su3_P14_d2_cert.json; supplement/supplement.tex:1246) · `subject/literature/repro3_llc_census_data.log:13-16,51` · [lit3_llc_data] PASS · 5 -> 3 -> 2 -> 1 -> 1, Q_2 O_0 = 0; P14 certificate fields self-reported, no verifier shipped (`repro3_llc_certs.log:4`) |
+| A36 | local-ch9-ls-first-pages (l.699) | $P_{14}$: $5\xrightarrow{3}2\xrightarrow{1}1$; $Q_2\mathcal O_0=0$ | reproduced · [exact certificate](../verification/v12ls/certificate.log) and [page ranks](../verification/v12ls/level14.log) from the cubic vertex, including all first corrections. The direct two-loop fan vanishes by degree. |
 | A37 | local-ch9-beta-first-lift (l.719) | rk $d_2=1$, $(5,2,2;1,0)_8\to(3,0,0;3,2)_7$; $\dim\mathrm{BPS}_\hbar=4$ | not reproduced (agrees with companion repo data, not recomputed: supplement/supplement.tex:1464,1467) · `subject/literature/repro3_llc_census_data.log:52` · [lit3_llc_data] PASS · source h = 1, target dim E_2 = 4, Q_2 O_0 = 0 |
 | A38 | local-ch9-quiver-couplings, -results (l.734,742) | $\kappa$-independence; 61/43 blocks; 37 and 26 $d_2$ candidates | not reproduced (agrees with companion repo data, not recomputed: supplement/supplement.tex:1481) · `subject/literature/repro3_llc_census_data.log:53-54,57` · [lit3_llc_data] PASS · quiver SU(2)^2: 61 d_1, 37 d_2 candidates; SU(3)^2: 43, 26; all d_2 rank 0; kappa-independence statement located |
 | A39 | local-ch9-sqcd-results (l.766), $SU(2)$ | $\mathcal N=2$ $SU(2)$, $N_f=4$: $d_1=0$, $d_2$ rank 0 | reproduced (stored log replayed in two runs) · `explore/taxonomy/qn-holomorphic/REPORT.md:46; a_lifts_4dN2_sl2_nf4_*.log` · [lifts_nf4] FAIL · [lifts_nf4_last] PASS · lines 1–136 by [lifts_nf4], lines 136–137 by [lifts_nf4_last]; all d_1, d_2 ranks 0 |
@@ -381,7 +383,7 @@ Companion repo = local read-only clone ~/claude_work/qlr_repo of quantum-lifts-r
 | B99 | local-ch8-finite-correction-degree (9.47) | $\deg_\theta\mathcal O_s=\deg_\theta\mathcal O_0-3s$ | reproduced (instance) · `explore/twisted-holography-N4/README.md:2088` · [tern_prod] PASS · 9−3n |
 | B100 | §10, l.4742 | $N=4: d_1\ne0 in 19 sectors (SU(2) 1, SO(7) 16 \le22, SO(9) 1, SO(11) 1); no d_{r\ge2}$ | not reproduced (agrees with companion repo data, not recomputed: supplement/supplement.tex:607,703) · `subject/literature/repro3_llc_census_data.log:33` · [lit3_llc_data] PASS · SU(2) O_1, SO(7) 16, SO(9) 1, SO(11) 1 |
 | B101 | l.4742 | $SU(3) Leigh–Strassler \le22: 53 pairs with d_1\ne0, 12 with d_2\ne0$ | not reproduced (agrees with companion repo data, not recomputed: supplement/supplement.tex:1201-1221) · `subject/literature/repro3_llc_census_data.log:3,5` · [lit3_llc_data] PASS · 53, 12 |
-| B102 | l.4742 | $[\mathbb Q] three lowest LS two-loop lifts$ | not reproduced (agrees with companion repo data, not recomputed: certificates/ls_su3_P14_d2_cert.json; supplement/supplement.tex:1232-1234) · `subject/literature/repro3_llc_census_data.log:17,50` · [lit3_llc_data] PASS · the three lowest rows of the LS d_2 table carry [Q]; P14 certificate field Q (no verifier) |
+| B102 | l.4742 | $[\mathbb Q] three lowest LS two-loop lifts$ | reproduced · [independent rational operators](../verification/v12ls/README.md) at 14, 16 and 17. The respective target ranks change from 12, 138 and 27 to 13, 139 and 28. |
 | B103 | l.4742 | lowest 2-, 3-, 4-loop lifts, abelian and N=2 SU(2) | reproduced (partial) · `explore/taxonomy/qn-holomorphic/lifts_4dN2_sl2_pure_d0.log; explore/taxonomy/qn-holomorphic/REPORT.md:45` · [lifts_pure_k3] PASS · only the N=2 SU(2) two-loop case, rk d_2=1 |
 | B104 | eq-A-15 (A.3) | $Q_0C=\tfrac i2CCC$ | `n4_llc_check.py:4; .log:1` · [n4_llc] PASS · a_0=1/2 |
 | B105 | eq-2-63 (A.8), eq-graviton-differential-degree (A.9) | $\deg_\theta(Q_nX)=\deg_\theta X-3n$ | reproduced (instance) · `explore/twisted-holography-N4/README.md:2080,2088` · [tern_prod] PASS |
