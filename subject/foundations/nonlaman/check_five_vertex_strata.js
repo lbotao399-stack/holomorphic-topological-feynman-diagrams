@@ -319,3 +319,18 @@ for(let m=0;m<1024;m++){
 if(graphs!==5||orbits!==26||locallyZero!==17||unexcluded.length!==5||
    unexcluded.join(";")!=="14,24;01,23;14,34;12;02,24")throw Error("five-vertex terminal census");
 console.log("Census: 5 topologies, 26 unordered terminal orbits, 17 local zeros; remaining 14,24;01,23;14,34;12;02,24.");
+
+let finalAllDet=0;
+for(let i=1n;i<=100n;i++){
+ const nb=[3n+i%11n,1n+(i*7n)%17n,1n+(i*13n)%19n,1n+(i*3n)%23n,0n];
+ const re=[2n+i%13n,2n+(i*3n)%19n,2n+(i*7n)%23n,1n+(i*11n)%29n,0n];
+ const M=[[0,1],[1,3],[0,2],[2,3],[1,2],[3,4]].map(([x,y])=>{
+   const inc=[1,2,3].map(j=>BigInt(+(x===j)- +(y===j)));
+   return [...inc.map(j=>(re[x]-re[y])*j),...inc.map(j=>-(nb[x]-nb[y])*j)];
+ });
+ const X=re[0]-re[3],a=re[1]-re[3],b=re[2]-re[3],Z=nb[0]-nb[3],A=nb[1]-nb[3],B=nb[2]-nb[3];
+ const L=(Z-A)*b-(Z-B)*a+(A-B)*X,K=B*a-A*b;
+ assert(det(M)===(nb[3]*X-re[3]*Z)*L*K,"all-source pendant diamond determinant");
+ finalAllDet++;
+}
+console.log("Final pendant diamond all-source: "+finalAllDet+" complete angular factorization controls.");
