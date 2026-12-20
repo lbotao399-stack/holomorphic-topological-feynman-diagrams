@@ -8,6 +8,7 @@ The calculations here run from local operators to the gravitational action.
 * [Conifold baryons](baryons.md), [unequal ranks](rectangular.md), [scalar cohomology and fluxes](flux.md), [the massive IIA index](massive.md) and [its unequal-rank coefficients](unequal.md).
 * [The magnetic gap at positive levels](magnetic.md), [the first charged character](positive.md) and [the half-integral D2 slope](half.md).
 * [Wrapped D2 mass](geometry.md), [Page periods](periods.md), [wrapped charges and rank duality](page.md), [static brane projections](static.md), [sphere free energy](free_energy.md) and [continuum matrix saddle](saddle.md).
+* [Spin-two spectrum](graviton.md), [index and three-mode interactions](overlap.md) and [coupling to the full even radial tower](radial.md).
 
 ## The first rank-dependent states
 
