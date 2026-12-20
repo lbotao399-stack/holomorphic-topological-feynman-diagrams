@@ -168,7 +168,7 @@ inequality for the reported low-pole inputs, all nine uniform-lattice
 placements, the two independent sharp determinants, and the cotree
 shifts. At \(q=5/2\) the single-fractional lattice has 78 convergent
 labelled inputs with exceptional edge on the triangle and 372 with it
-on a spoke. The generic spoke case is not covered: one position star
+on a spoke. An [additional uniqueness sector](spoke.md) evaluates 18 of the 372 spoke cases at this pole; 354 remain. The generic spoke case is not covered: one position star
 then has mixed parity and its two integer-order Bessel factors do not
 terminate by the formula used here. The 372 count is a domain count,
 not an evaluation. The general spoke case, more than one fractional
