@@ -20,6 +20,7 @@ The calculations here run from local operators to the gravitational action.
 * [Mobile Bethe roots and the MacMahon bound](mobile.md), [Hermite splitting and the two conifold chambers](mobile_lift.md) and [three mobile pairs](intersection.md).
 * [All-rank polynomial continuation](continuation.md) and [the matrix at a Bethe collision](inner.md).
 * [Regularity from added rectangular blocks](spectator.md) and [the vacuum entropy and typical mobile fraction](entropy.md).
+* [An all-rank ABJM Bethe orbit and the magnetic entropy coefficient](universal.md) and [the microscopic spacing and Jacobian estimates](spacing.md).
 
 ## The first rank-dependent states
 
