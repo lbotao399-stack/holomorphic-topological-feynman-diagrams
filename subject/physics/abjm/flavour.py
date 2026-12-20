@@ -147,10 +147,18 @@ def mode():
         [g, mu / 4, -y * (1 + s - 2 * s * y * y) / 2],
     ]
     flow = [zero, dell, dx]
-    for i in ids:
-        for k in ids:
-            change = sum(flow[n][i] * m[n][k] + m[i][n] * bar(flow[n][k]) for n in ids)
-            assert m[i][k].diff(y) + change == density[i][k]
+
+    def check_derivative(coefficients, result):
+        for i in ids:
+            for k in ids:
+                change = sum(
+                    flow[n][i] * coefficients[n][k]
+                    + coefficients[i][n] * bar(flow[n][k])
+                    for n in ids
+                )
+                assert coefficients[i][k].diff(y) + change == result[i][k]
+
+    check_derivative(m, density)
     print(
         "Full Einstein, NS and RR stress is an on-shell derivative, all nine coefficients"
     )
@@ -172,6 +180,28 @@ def mode():
     assert single.subs(z, 0) == 1
     print("Cartan norm / (32 pi^3) =", norm)
     print("Paired w susceptibility agrees with the continued gas and 3 Jww - Jvv = 4 F")
+
+    # Second primitive. Its two boundary values and the first primitive
+    # determine the projection onto the neutral spin-two mode y.
+    p0 = 15 * (4 + y - y * y)
+    p1 = -(10 * y**5 - 15 * y**4 - 93 * y**3 - 86 * y**2 - 88 * y + 20)
+    p2 = -y * (5 * y**6 - 11 * y**5 - 28 * y**4 - 104 * y**3 - 53 * y * y - 36 * y + 15)
+    p3 = y**3 * (y * y + y + 1) * (3 * y**4 - 6 * y**3 + 7 * y * y - 11 * y + 3)
+    second = (1 + y) ** 3 * (p0 + s * p1 + s**2 * p2 + s**3 * p3) / (240 * W**2)
+    f2 = P * w1 / 32
+    g2 = -y * s * (1 - y * y) ** 2 * w1 * (2 - s * (1 + y * y)) / (48 * R)
+    m2 = [[second, f2, g2], [f2, F(0), F(0)], [g2, F(0), mu / 4]]
+    check_derivative(m2, m)
+    for pole in (-1, 1):
+        assert not f2.subs(y, pole) and not g2.subs(y, pole)
+    assert not second.subs(y, -1)
+    assert second.subs(y, 1) == boundary(1, north)
+    # At the north pole on Y=0 the angular RR terms vanish. Compare
+    # with the projection of the full density onto constant functions.
+    equator = north**2 / w1.subs(y, 1) + w1.subs(y, 1) / 16
+    mean = norm * 15 / (4 * (5 - s))
+    assert equator - mean == -2 * s * (9 - s) / (3 * (1 + 3 * s) * (5 - s))
+    print("Flavour projection onto y vanishes, angular profile differs from the mean")
 
 
 if __name__ == "__main__":

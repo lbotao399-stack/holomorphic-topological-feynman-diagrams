@@ -71,7 +71,7 @@ def background():
 
 
 def mode():
-    _, y, z, bar, real, sq, s, R, _, D, _, b2, P, w1, w2, V, a, b, d, G, H, J, K = (
+    F, y, z, bar, real, sq, s, R, _, D, _, b2, P, w1, w2, V, a, b, d, G, H, J, K = (
         background()
     )
     A = (1 - s) / (1 + z)
@@ -130,6 +130,24 @@ def mode():
     assert ns
     print("RR plus NS stress agrees pointwise up to a derivative and after integration")
     print("Kinetic norm / (32 pi^3) =", norm)
+
+    # Spin-two source with the physical amplitude of contact.md.
+    mu = (1 - y * y) * R
+
+    def lap(h):
+        return -(P * h.diff(y)).diff(y) / mu
+
+    source = -((1 - s) ** 2) * (rr + ns) / (4 * z * z * mu)
+    assert source == (1 - s) ** 2 * (lap(1 / R) + 4 / R) / (4 * (1 + 3 * s))
+    assert lap(y * y) == F(28) * y * y / 3 - 2 * (1 + s) / (3 * s) + 2 * (
+        1 - s
+    ) ** 2 / (3 * s * R)
+    assert source == 3 * s * (
+        lap(lap(y * y)) - F(16) * lap(y * y) / 3 - F(112) * y * y / 3
+    ) / (8 * (1 + 3 * s)) + (1 + s) / (1 + 3 * s)
+    print(
+        "Signed relative stress equals the quadratic spin-two operator on y squared plus a constant"
+    )
 
 
 def equal(x, y=0):

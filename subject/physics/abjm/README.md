@@ -13,6 +13,7 @@ The calculations here run from local operators to the gravitational action.
 * [Positive Fermi gas at large rank](fermi.md) and [trial charges and the crossover Hessian](response.md).
 * [Massless RR and NS vector](vector.md) and [the bulk relative current and its contact term](contact.md).
 * [Sphere rotations and their sourced fluxes](flavour.md) and [the full flavour kinetic integral](flavour_norm.md).
+* [Finite Einstein–Maxwell uplift](uplift.md) and [spin-two couplings of the three types of photons](vector_tower.md).
 
 ## The first rank-dependent states
 
