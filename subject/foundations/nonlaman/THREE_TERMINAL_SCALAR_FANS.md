@@ -175,3 +175,96 @@ for n in range(1,9):
  print(n, 'R',R,'rat',rat,'arc',ar,'Cl2/√3',-4*c,'l',ep)
 
 ```
+## Short exact recurrence for every equilateral coefficient
+
+Write \(L_*=L(2,\chi_{-3})\) and \(I_n=A_n+B_n L_*\); the normalized graph coefficient is \(\epsilon_n n(n+1)I_n\) for \(n\ge1\). An explicit constant-order recurrence computes the rational coefficient without symbolic Hermite reduction. With \(A_0=0,A_1=1/3\), \(B_0=1,B_1=0\), it is
+\[
+\begin{aligned}
+(3n+9)A_{n+2}&=(7n+13)A_{n+1}-(4n+2)A_n-\frac{2}{(n+1)(n+2)},\\
+(3n+9)B_{n+2}&=(7n+13)B_{n+1}-(4n+2)B_n,\qquad n\ge0.
+\end{aligned}
+\]
+Equivalently the homogeneous coefficient has the closed form
+\[
+B_n=\frac{1-n}{3^n(n+1)}\binom{2n}{n}.
+\]
+It follows either by substitution in the recurrence or by converting the Hermite coefficient \(-4c_n/\sqrt3\) of \(\operatorname{Cl}_2(\pi/3)\) to \(-3c_n L_*\).
+
+To derive the recurrence, put
+\[
+F(w)=\int_{-1/2}^{1/2}\frac{dx}{1-w(3/4+x^2)},\qquad G(w)=(1-w)F(w).
+\]
+Then \(I_n=\int_0^1 w^nG(w)dw\). Integrating \(\partial_x[x/(1-w(3/4+x^2))]\) first for \(0<w<1\) gives
+\[
+(1-3w/2)F+2w(1-3w/4)F'=\frac1{1-w},\qquad
+2w(1-3w/4)(1-w)G'+(1-w/2)G=1-w.
+\]
+Multiply the second equation by \(w^n\) and integrate by parts. Since \(0<G(w)\le1\), the boundary product \(2w^{n+1}(1-3w/4)(1-w)G\) tends to zero at both ends. Integrating its first derivative by parts produces precisely the stated inhomogeneous moment recurrence. The first physical moment is \(I_1=1/3\): the Hermite primitive for \(T/r^3\) is \((t-1/2)/(3r^2)\), and the rational remainder after removing the canceling endpoint poles is \(1/(2r^2)-1/(3r)\); its integral is \(1/3\) from the derivative identity already displayed. The previously evaluated \(I_2=10/27-(2/9)L_*\) then implies \(I_0=L_*\) by the moment recurrence at \(n=0\). This auxiliary moment need not correspond to a graph.
+
+For the graph normalization (including the orientation sign), the first values by loop order \(n-1\) are
+\[
+\begin{array}{c|r|r}
+\text{loops}&\text{rational term}&\text{coefficient of }L_*\\\hline
+0&2/3&0\\
+1&20/9&-4/3\\
+2&-137/27&40/9\\
+3&-815/81&280/27\\
+4&2993/162&-560/27\\
+5&78379/2430&-3080/81
+\end{array}
+\]
+Here the coefficient still multiplies \([X,Y]/L^{2n+4}\), with \(L\) the equilateral side length, distinct from \(L_*\).
+
+### Stable integral representation and large-loop behavior
+
+Evaluation by subtracting \(A_n\) and \(-B_nL_*\) becomes ill-conditioned at large \(n\), though the recurrence remains exact over the rationals. The direct positive integral can instead use
+\[
+G(w)=\frac{2(1-w)}{\sqrt{w(1-3w/4)}}
+\operatorname{artanh}\!\left(\frac12\sqrt{\frac{w}{1-3w/4}}\right),\quad 0<w<1.
+\]
+Writing \(s=1-w\) shows \(G(1-s)=2s\log(1/s)+O(s^2\log(1/s))\): the artanh argument is \(1-2s+O(s^2)\) and the prefactor is \(4s+O(s^2)\). An error bound on \(w\ge1/2\) follows by Taylor bounds near 1 and boundedness on the remaining compact interval; \(w\le1/2\) contributes exponentially in \(n\). The beta integral differentiated in its second parameter gives
+\[
+I_n=\frac{2(H_{n+2}-1)}{(n+1)(n+2)}
+   +O\!\left(\frac{\log n}{n^3}\right),\qquad
+n(n+1)I_n=2\log n+2\gamma-2+O\!\left(\frac{\log n}{n}\right).
+\]
+Thus the sign-stripped, dimensionless graph coefficient grows logarithmically rather than exponentially. For \(n\ge2\), the cruder bound \(0<I_n<1/(n+1)\) gives the certified rational enclosure
+\[
+\frac{A_n-1/(n+1)}{|B_n|}< L_* < \frac{A_n}{|B_n|}.
+\]
+This is an approximation, not an irrationality result.
+
+### Independent replay
+
+The first loop rows above follow by exact rational arithmetic in this complete script. The numerical test integrates the distinct one-dimensional elementary representation of \(G\), without using the moment ODE or Hermite reduction in the quadrature:
+
+```python
+from fractions import Fraction as Q
+from math import comb
+A = [Q(0), Q(1,3)]
+B = [Q(1), Q(0)]
+for n in range(7):
+    A.append(((7*n+13)*A[-1]-(4*n+2)*A[-2]-Q(2,(n+1)*(n+2)))/(3*n+9))
+    B.append(((7*n+13)*B[-1]-(4*n+2)*B[-2])/(3*n+9))
+for n, (a, b) in enumerate(zip(A, B)):
+    assert b == Q((1-n)*comb(2*n,n), (n+1)*3**n)
+    if n:
+        sign = (-1)**(1+n*(n+1)//2)
+        print(n-1, sign*n*(n+1)*a, sign*n*(n+1)*b)
+import mpmath as mp
+mp.mp.dps = 35
+Lstar = 2*mp.im(mp.polylog(2, mp.exp(2j*mp.pi/3)))/mp.sqrt(3)
+def mpq(q):
+    return mp.mpf(q.numerator)/q.denominator
+def G(w):
+    if not w:
+        return mp.mpf(1)
+    if w == 1:
+        return mp.mpf(0)
+    d = 1-3*w/4
+    return 2*(1-w)*mp.atanh(mp.sqrt(w/d)/2)/mp.sqrt(w*d)
+for n in [0,1,2,3,5,8]:
+    checked = mp.quad(lambda w: w**n*G(w), [0,mp.mpf('.5'),1])
+    assert abs(mpq(A[n])+mpq(B[n])*Lstar-checked) < mp.mpf('1e-32')
+    print(n, mp.nstr(checked,30))
+```
