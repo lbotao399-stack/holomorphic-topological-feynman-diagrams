@@ -1,6 +1,6 @@
 # Sharp \(K_5\) scalar span at \(q=13/2\)
 
-**Result (20 December 2026).** In the projective Schwinger normalization pinned below, the convergent scalar \(K_5\) integrals with positive integer Schwinger indices at \(q=13/2\) span exactly \(\mathbb Q\pi^5+\mathbb Q\pi^7\). There are 17,979 automorphism orbits and 2,061,390 labeled inputs. This result proves span membership and sharpness, not an individual coefficient table at this pole.
+**Result (20 December 2026).** In the projective Schwinger normalization pinned below, the convergent scalar \(K_5\) integrals with positive integer Schwinger indices at \(q=13/2\) span exactly \(\mathbb Q\pi^5+\mathbb Q\pi^7\). There are 17,979 automorphism orbits and 2,061,390 labeled inputs. This argument proves span membership and sharpness. The subsequent [complete exact sparse reconstruction](k5_q13_sparse_full.md) supplies all individual coefficient pairs.
 
 ## Rank certificate and algebra
 
