@@ -1,5 +1,8 @@
 # Reduced exact closed integral and rigorous interval for the named rank-eleven coefficient
 
+> **Normalization audit:** Absolute prefactors of articulated assemblies are provisional pending a comparison between the original real Schwinger measure and the closed surrogate. Relative ratios and standalone blocks are separate. See the [index notice](../../../HT_EXACT_REDUCTIONS.md).
+
+
 Use the named fully image-summed k=2 graph and reference source of MULTI_EAR_NAMED_PHYSICAL_FAMILY.md. The closed formula below is for the actual named label's **localized** coefficient, not just its purely signed reference term. It contains the mixed term in a bounded normalized expectation with no remaining Gaussian integrals or Schwinger cutoff. No elementary evaluation of that expectation is asserted. An independent one-dimensional conductance elimination gives a standard beta–hypergeometric representation if preferred for quadrature.
 
 ## Loaded core Schur complement
