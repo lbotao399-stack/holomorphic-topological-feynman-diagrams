@@ -1,6 +1,6 @@
 # Named rank-seven physical assignment with a strict finite-width certificate
 
-> **Normalization audit:** Absolute prefactors of articulated assemblies are provisional pending a comparison between the original real Schwinger measure and the closed surrogate. Relative ratios and standalone blocks are separate. See the [index notice](../../../HT_EXACT_REDUCTIONS.md).
+> **Normalization correction:** The absolute values here use the original real Schwinger convention. See the [measure conversion](ARTICULATION_ORIGINAL_MEASURE_NORMALIZATION.md); relative ratios and whole-graph finite-width error bounds are unchanged.
 
 
 Use the simple rank-seven glued topology of [the odd-ear gluing proof](DETACHED_ODD_EAR_MARK_GLUING.md). The first K4 has edge order (01,02,03,12,13,23), passive ear directed (04,41), and reference hol source (−1,+1,0,0,0). The second K4 has edge order (45,46,47,56,57,67) with local reference source at 4,5; append high edge r0. The following **single** set of physical edge labels has a nonzero full inward lower-chain amplitude:
@@ -10,7 +10,7 @@ Use the simple rank-seven glued topology of [the odd-ear gluing proof](DETACHED_
     even K4:     (D,D,N,D,D,N),
     high edge:   N.
 
-Its normalized localized magnitude is strictly greater than 1/504. In particular the cited width modulus proves its actual full inward lower chain nonzero at every 0<δ/A≤10^-330. This is not an exact evaluation of that label's magnitude and is unrelated to the still unresolved single-assignment sign switch of the earlier rank-nine topology.
+Its normalized localized magnitude is strictly greater than 1/252. In particular the cited width modulus proves its actual full inward lower chain nonzero at every 0<δ/A≤10^-330. This is not an exact evaluation of that label's magnitude and is unrelated to the still unresolved single-assignment sign switch of the earlier rank-nine topology.
 
 ## The ear image is label-selected exactly
 
@@ -41,7 +41,7 @@ Switching into direct core tree gauge introduces the same orientation signs as t
 
 ## Complete physical rank-seven period
 
-All eight integrated-vertex parity constraints product incident χ=(-1)^(1+outdegree) for even profiles hold for the explicit full label vector. In particular the odd ear's labels (D,N) implement the required odd marked-block parity once the even K4 is glued at site 4. The high tree edge is direct in the gauge and does not introduce a separate image sign. The complete image transform under localization separates the odd marked physical block and the even unmarked physical block by the two-block sign rule. The alternate product, odd unmarked times even singly marked, is identically zero by spatial sign parity. The even named block has normalized localized magnitude 1/6, so the complete named localized value has magnitude > (1/2)(1/42)(1/6)=1/504. Only the full low set survives the near-zero tent localization for this topology by the previous rank-seven affine exhaustion argument; there is no dropped signed subset. For δ/A≤10^-330 the previous E=15 norm bound gives error <10^-6, below this certified localized margin. No equality at finite width and no identification with a renormalized contact term are implied.
+All eight integrated-vertex parity constraints product incident χ=(-1)^(1+outdegree) for even profiles hold for the explicit full label vector. In particular the odd ear's labels (D,N) implement the required odd marked-block parity once the even K4 is glued at site 4. The high tree edge is direct in the gauge and does not introduce a separate image sign. The complete image transform under localization separates the odd marked physical block and the even unmarked physical block by the two-block sign rule. The alternate product, odd unmarked times even singly marked, is identically zero by spatial sign parity. The even named block has normalized localized magnitude 1/6, so the complete named localized value has magnitude > (1/2)(1/42)(1/6)=1/252. Only the full low set survives the near-zero tent localization for this topology by the previous rank-seven affine exhaustion argument; there is no dropped signed subset. For δ/A≤10^-330 the previous E=15 norm bound gives error <10^-6, below this certified localized margin. No equality at finite width and no identification with a renormalized contact term are implied.
 
 The exact checker check_odd_ear_named_physical_winner.py verifies the mixed Wick polynomial after passive substitution, every full graph parity constraint, and the arithmetic comparison. Together with the previous odd-ear and exact normalization replays this supplies a fully reproducible strict nonzero certificate for the named label.
 
