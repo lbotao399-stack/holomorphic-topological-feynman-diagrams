@@ -16,6 +16,7 @@ The calculations here run from local operators to the gravitational action.
 * [Finite Einstein–Maxwell uplift](uplift.md) and [spin-two couplings of the three types of photons](vector_tower.md).
 * [Magnetic horizon, entropy and Page lattice](horizon.md) and [common-centre fluxes and Bethe signs](twist.md).
 * [Bethe root complementation](complement.md), [the extra pole branches](branches.md) and [a genus-two character](characters.md).
+* [Octahedron recurrence](octahedron.md), [generic vacua at arbitrary ABJ ranks](vacua.md) and [rectangular and mobile mass-deformed vacua](mass_vacua.md).
 
 ## The first rank-dependent states
 
