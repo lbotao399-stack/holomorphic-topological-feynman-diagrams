@@ -79,18 +79,19 @@ def beta(i, j):
 
 @cache
 def y_terms(y):
+    """Expand the last occupied y-slot and merge equal (power, gap) states."""
     # y_i = t_i sum_{j<=i} u_j prod_{j<=k<i}(1-t_k).
     r = len(y)
-    slots = [i for i, count in enumerate(y) for _ in range(count)]
+    if not any(y):
+        return {((0,) * r, (0,) * r): 1}
+    i = max(j for j, h in enumerate(y) if h)
+    src = y_terms(y[:i] + (y[i] - 1,) + y[i + 1 :])
     out = Counter()
-    for sources in product(*(range(i + 1) for i in slots)):
-        power = [0] * r
-        gap = [0] * r
-        for i, j in zip(slots, sources):
-            power[j] += 1
-            for k in range(j, i):
-                gap[k] += 1
-        out[tuple(power), tuple(gap)] += 1
+    for (powers, gaps), c in src.items():
+        for j in range(i + 1):
+            p = powers[:j] + (powers[j] + 1,) + powers[j + 1 :]
+            g = gaps[:j] + tuple(k + 1 for k in gaps[j:i]) + gaps[i:]
+            out[p, g] += c
     return out
 
 
