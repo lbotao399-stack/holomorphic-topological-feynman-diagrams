@@ -1,5 +1,8 @@
 # Broad localization of physical triple-root degeneracy
 
+> **Correction — phase normalization correction (2026-12-21).** The triple-root exclusion claims in this note, including the all-pin monotone-domain closure, are withdrawn pending a corrected phase replay. The independent density results are not affected. The shared phase replay used the same power of the common tilt for four different numerator weights; the required power in term \(j\) is \(1/2-p_j\), with \(p=(2,2,1,0)\). An exact replay of the wrong expression does not certify the original amplitude.
+
+
 Let b_sh=1.5262191694... be the exact sharp all-pin decreasing-density threshold. In the physical separated domain with b≥b_sh, every zero of multiplicity at least three, if it exists, is confined to
 **8/5 < b < 4 and 0 < t < 9/100.**
 Any such zero has exactly multiplicity three. In particular the entire unbounded ratio region b≥4 is free of triple zeros for every finite pin; the distant maximum-fold branch cannot change to a minimum fold while it stays there. This statement does not exclude simple finite folds and does not apply below b_sh.
