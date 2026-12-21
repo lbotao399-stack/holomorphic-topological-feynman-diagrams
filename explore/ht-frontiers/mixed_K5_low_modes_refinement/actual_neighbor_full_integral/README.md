@@ -1,0 +1,7 @@
+# Certified whole integral for the actual neighboring K5 label 2334343332
+
+In the original Schwinger normalization the full physical integral is strictly between **4.201030534350891** and **7.414779013916989332**. The corresponding position integral in the J/4 normalization lies between **0.565838237718020** and **0.998699118227574342**.
+
+The [independent whole positive spectral enclosure](ht_mixed_K5_neighbor_2334343332_global_modes01_bounds_20261221.md) certifies the lower by summing only modes 0 and 1. The [conformal exchange](ht_mixed_K5_neighbor_2334343332_exchange_and_adaptive_budget_20261221.md) preserves the actual positive paired kernel and places the neighbor inside the convex hull of three physical canonical orbit labels. The [matched AM–GM and directed mode-zero gap](ht_mixed_K5_neighbor_2334343332_exchange_gap_upper_20261221.md) subtracts a genuine strictly positive contribution from the unchanged canonical non-base upper, not from a lower surrogate. Both regenerated gap scripts and the independent lower script were cold replayed, with byte-identical generated sources and equivalent directed numeric receipts after excluding timing. The exact rational readbacks use the included frozen receipt bytes. No claim is made about the arithmetic class of this complete definite period.
+
+The matching [strict-cut census](../positive_modezero_two_way/ht_mixed_K5_actual_same_phase_ten_label_census_20261221.md) defines the original labels and exact Schwinger-to-position normalization.
