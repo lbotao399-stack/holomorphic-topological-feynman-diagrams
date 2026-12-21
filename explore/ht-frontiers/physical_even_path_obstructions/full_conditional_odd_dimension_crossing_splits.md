@@ -30,7 +30,7 @@ For H=T=1, κ=0 the actual kernel form is
 (det M)^(-3/2) Pf(−½ dM M^-1 ∧ dM) ∧ ∏_r ψ_r,
 ψ_r=Σ_e C_re y_e dt_e .
 ```
-This is the [general network kernel](../../../../papers/unified/sections/s02_kernel.tex), not the rank-one selected numerator assumed off its support. The full variable chart before taking a coefficient is (old times,r1,...,rm,g1,...,gm); all g_i are independent there. Since M depends only on old times and r_i, dM and the Pfaffian contain no dg_i. In the current wedge the contribution in the new cycle direction on path i is
+This is the [general network kernel](../../../papers/unified/sections/s02_kernel.tex), not the rank-one selected numerator assumed off its support. The full variable chart before taking a coefficient is (old times,r1,...,rm,g1,...,gm); all g_i are independent there. Since M depends only on old times and r_i, dM and the Pfaffian contain no dg_i. In the current wedge the contribution in the new cycle direction on path i is
 ```
 e_i [(y_cross,i+y_internal,i) dg_i − y_internal,i dr_i].
 ```
