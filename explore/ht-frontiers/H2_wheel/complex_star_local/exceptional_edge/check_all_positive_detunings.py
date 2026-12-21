@@ -32,4 +32,4 @@ assert S.cancel(ans[1]*30030-e**10*(e+i)**5*qs,extension=i)==0
 a=S.Poly(S.im(S.expand(-ps*S.conjugate((e+i)**4*qs))),e)
 assert a.degree()==9 and all(c<0 for c in a.all_coeffs())
 assert a.nth(0)==-7848096 and a.nth(9)==-463473850
-print("PASS: universal negative-edge logarithmic anchor and all 10 strict sign coefficients")
+print("PASS: exact negative-edge source polynomials and all 10 ratio sign coefficients")

@@ -16,8 +16,8 @@ def det(W,where):
     return S.cancel(M.subs(where).det())
 assert S.cancel(det(D,dark)-(1+e)*(1-X/2)**2/2)==0
 assert S.cancel(det(B,bright)-(1+e)*X**2/8)==0
-N8=I*(-3552-1856*I)/90090+I*(489+2465*I)/30030
-assert S.expand(N8)==(-5539-2085*I)/90090
-assert S.expand(-I*N8)==(-2085+5539*I)/90090
+N8=I*(-3552-1856*I)/90090
+assert S.expand(N8)==(1856-3552*I)/90090
+assert S.expand(-I*N8)==(-3552-1856*I)/90090
 assert S.exp(I*11*S.pi/2)==-I
-print("PASS: both exact normalized stars, both poles and angular determinants, negative-edge log-anchor scaling")
+print("PASS: both exact normalized stars, both poles and angular determinants, negative-edge reduced log-anchor scaling with the physical angular branch")

@@ -10,15 +10,17 @@ The actual source jets start at degree six. After stripping X^6 and including th
 
 ## Actual nonzero scale anomaly on a regular conic patch
 
-On the test ray t=1,v=0 (x=0,y=1/3,z=X), both stars are exactly linear, with U1=−(1+i)/4, V1=(1−i)/2, off both principal cuts. Let Φ=atan(√T)/√T on its angular branch. The exact numerator coefficients N6,N7,N8 are:
+On the test ray t=1,v=0 (x=0,y=1/3,z=X), both stars are exactly linear, with U1=−(1+i)/4, V1=(1−i)/2, off both principal cuts. Let Φ=√T atan(1/√T) on its angular branch. The exact numerator coefficients N6,N7,N8 are:
 
 * N6=−1/1281280−i/3843840.
 * N7=9953/295206912+907i/22708224+Φ(−283−881i)/14057472.
 * N8=−644515/1180827648−39691i/168689664+Φ(343201/656015360+1062121i/1968046080).
 
-On that ray the ordinary G_j equal N_{6+j} U1^−11/2 V1^−11/2/2. The N8 coefficient of Φ is nonzero. Since exp(2i√T Φ)=(1+i√T)/(1−i√T) is algebraic and not one, Hermite–Lindemann makes Φ transcendental, and N8 cannot vanish. Hence G2 is a nonzero smooth function on some adjacent interior regular conic patch. The replay certifies the exact Gaussian rational coefficients from the signed compact rows.
+On that ray the ordinary G_j equal N_{6+j} U1^−11/2 V1^−11/2/2. The N8 coefficient of Φ is nonzero. Since exp(2i Φ/√T)=(1+i/√T)/(1−i/√T) is algebraic and not one, Hermite–Lindemann makes Φ transcendental, and N8 cannot vanish. Hence G2 is a nonzero smooth function on some adjacent interior regular conic patch. The replay certifies the exact Gaussian rational coefficients from the signed compact rows.
 
 Even restricting to such a regular patch, the finite part is not invariant under arbitrary smooth homogeneous changes of radial defining function. For positive A(t,v), changing to X'=A(t,v)X imposes lower cutoff X=δ/A. The two power counterterms become respectively A² and A times their original angular coefficients and leave no finite shift. The logarithmic subtraction leaves exactly ⟨G2,χ log A⟩. A positive A equal to one outside a small regular patch can give a nonzero shift, by the nonzero smooth anchor. This does not negate the common-X angular gluing theorem; it identifies compatibility data required for gluing using independent radial conventions. No general radial-coordinate-independence or negative exceptional limit is claimed.
 
 Replay with `python check_bounded_edge_finite_part.py source_cache.pkl` against the validated compact Rows cache reconstructed as in README.md. It asserts all six Gaussian rational N6,N7,N8 coefficients and the minimum source degree.
 Normalization check: the physical V/X is 3/2 times the rescaled dark star used in some intermediate angular calculations. The statement here uses the physical star. Verify the exact quadratic expansion with `python check_physical_edge_stars.py`.
+
+Angular normalization: the displayed P+QΦ coefficients are the reduced numerator before the common nonzero factor √T[(1+a)(1+b)]^(7/2). Restore its reciprocal for the physical coefficient. This factor does not alter the fixed T=−i/2 nonvanishing argument.
