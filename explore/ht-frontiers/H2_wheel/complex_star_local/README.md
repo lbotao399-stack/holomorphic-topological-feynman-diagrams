@@ -1,0 +1,5 @@
+# An actual complex split pole and its local finite part
+
+The [signed-source audit](ht-contact-H2-wheel-actual-uncancelled-complex-split-pole-off-angular-cut-2026-12-21.md) proves that an actual fixed H2 numerator does not cancel one transverse split-star pole at complex rates away from the real angular cut. The [four-counterterm local family](ht-contact-H2-wheel-local-complex-star-finite-part-four-counterterms-and-sharp-holder-2026-12-21.md) distinguishes radial and fractional cutoff changes. The [entire complex-power family and Ward jump](ht-contact-H2-wheel-branch-complex-power-entire-distribution-and-exact-ward-jump-2026-12-21.md) identify the transverse distribution at physical exponent 11/2 and prove its fixed-branch contact is supported on a cut ray, not merely at the star point.
+
+Run each namesake Python replay; the first uses SymPy and reconstructs the exact original signed source. All three were independently replayed. These are local fixed-cut results, not a contour prescription, a regulator-independent exterior Ward identity, or a proof of singularity of the full analytically continued integrated period.
