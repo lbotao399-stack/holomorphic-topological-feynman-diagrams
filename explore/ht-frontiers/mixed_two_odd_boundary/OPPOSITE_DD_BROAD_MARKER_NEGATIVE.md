@@ -1,0 +1,27 @@
+# Both actual opposite-chord DD constant-marker amplitudes are negative
+
+With DD ears and original N,N,D exterior, the actual opposite-chord cores (D,N,N,N,D,N) and (D,D,D,D,N,N) in the established γ=+ orientation have strictly negative broad constant-marker amplitude. The same proof covers the opposite γ sign since it gives absolute mixed domination. In common signed ratio normalization, active E_DD total >.0319 and |K_DD total|<.01583, so −E_DD±2K_DD<−.00024. Restore the positive exterior factor 5/48 to obtain original physical amplitude <−.000025. Therefore centered sufficiently broad Gaussians are negative. Unlike in NN, negative weak ratio endpoint C_- alone does not sign the actual small Gaussian width, and we do not infer an intermediate sign or crossover.
+
+## Exact DD minus comparison with Gaussian Laplace integration
+
+Use the same swapped canonical chart as OPPOSITE_CHORD_BROAD_MIXED_NATIVE_SIGN_OBSTRUCTION.md. Fix positive times, and set r=|b|/α≤1. For the estimates take b≥0 by reflection/exchanging the two ears if necessary. Let s be the ear Laplace variable, V_±=P+α±2b, B₀=1+2s(P+α), d=4sb/B₀, so 0≤d≤r because P≥α. The positive bare NN sum consists of the factors c_±/(1+2sV_±) with c_±=α±b, times the same positive function of s. The ratio of the DD bare difference to the NN sum is (r−d)/(1−rd)∈[0,r]. After insertion of X², the Gaussian identity gives the same pair with denominators squared times one common positive factor. The DD Wick difference to NN Wick sum ratio becomes
+   q(d)=(r−2d+rd²)/(1−2rd+d²).
+It belongs to [−r,r]: varying d from 0 to r monotonically decreases the relative plus/minus term ratio (the NN pair ratio is proportional to [(1−d)/(1+d)]²), and the endpoints give r and −r. Further q(d)≥r−2d, since the difference after multiplication by the positive denominator is 2d(r−d)². Thus the negative Wick difference is bounded relatively by r k where
+   k=(4α/(P+α)−1)_+ = (t−2l y)_+/(t+2l y),  y=tR/(1+t²R).
+Here we used d/r≤2α/(P+α). Singular endpoint formulas are interpreted by limits; all bounds hold on the open native chart.
+
+There is an important additional cap for the bare difference. Being pointwise nonnegative in Laplace s, it increases as Λ decreases to 0. At Λ=0 it equals the difference of sign correlations. For d₀=P/α≥1 these are (2/π) arcsin((1±r)/√(1+d₀±2r)). Their positive difference is decreasing in d₀: the derivative sign follows from
+   (1+r)/(1+d₀+2r)−(1−r)/(1+d₀−2r)=2r(d₀−1)/[(1+d₀)^2−4r²]≥0
+and the common negative factor 1/(2√(d₀−r²)). At d₀=1 the difference is (2/π)arcsin(r)≤r by convexity. This yields a sharp useful uniform cap r rather than 2r.
+
+The Gaussian-noise contraction of the bare/Wick NN plus ears in OPPOSITE_NN_BROAD_MARKER_NEGATIVE.md gives NN bare upper min(2,B), B=5α/(16√R), after Γ(4) averaging. The NN Wick upper is ell min(2,2B), ell=lα, because E[|Z|³]=2E|Z| for normalized Gaussian Z, and otherwise bound the positive ear by 2. Thus the absolute DD mixed total at given shape is bounded in magnitude by
+   r max{ min(1,B)+k ell min(2,2B), ell min(2,2B) }.
+For the positive side, use the capped nonnegative bare plus adverse negative Wick; for the negative side use only the absolute positive Wick. This explains why it was insufficient simply to sum independent bare and Wick absolute bounds. No sign is asserted for a fixed conditional net mixed response.
+
+## Directed active and mixed masses
+
+The same established 16-cell positive native phase majorant as the NN broad certificate is used, with the above algebraic caps by directed corners on a 192×384 grid. In the mixed expression, r=|1−2y|, ell=z²/(1−ty), B=(5/16)√[t/(y(1−ty))], t=1−z², and k as above, all with positive clipped upper endpoints. The standalone BigInt replay gives strict mixed upper 69980871254595/4423680000000000 <.01583.
+
+For active reciprocal v=1/w, use the existing DD L_E(v) lower on w³ f_E(w) from DD_ORIGINAL_TENTS_ALL_GAUSSIAN_CENTERS.md. Its integral against v dv contributes to the broad mass. Direct v=w has bare marginal 5v/96, and the normal precision b after positive interpolation has mean b̄=1−v²/3, exactly as reciprocal: active standardized variances are equal, so exchanging radial anchor leaves the bare/interpolation law unchanged. The angular identities J2=π/16, J1=π(1−v²/3)/16 in that note, together with J0=∫₀¹ q²√(1−q²)dq=π/16, show the b-tilted mean b=1/b̄. Under the Γ(2) radial law, the direct difference is the integral from 1−v to 1+v of the derivative of F₂(b/u²) in u. Write F₂(b/u²)=F₂(1)·u E[((1-U)u²+Ub)^−1/2] for U~Beta(4,5/2). Derivative equals F₂(1) E[Ub((1-U)u²+Ub)^−3/2]. Tilt U by U (old mean 8/13, new mean 2/3) and precision law by b, and apply Jensen; uniform u has mean u²=1+v²/3. The resulting rigorous direct density lower is
+   (5/48)(8/13)(128/231) v² b̄ / [(1+v²/3)/3+(2/3)/b̄]^(3/2).
+All constants here refer to the actual derivative (the factor 2v from integrating u has already been included). The 1024-cell positive rational lower box combination of the direct density and v L_E(v) is 326912233814/10240000000000>.0319. The strict comparisons complete the two physical broad signs. Replay takes roughly 18 seconds in hosted V8; no numerical quadrature is used as evidence.
