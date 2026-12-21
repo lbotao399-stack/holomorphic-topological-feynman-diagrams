@@ -91,7 +91,7 @@ $$
 $$
 has rank at most $15$. This proves $39-15=24$ as a lower bound on $U$.
 
-For the whole pencil space $B$ one still needs the kernel of
+The [unmixed calculation](CROSSING.md) shows that at least thirteen independent classes fail the next extension test. For the whole pencil space $B$ one still needs the kernel of
 $$
  H^{17}(U,\mathcal C_0)\longrightarrow
  H^{18}_{B\setminus U}(B,\mathcal C_0).
