@@ -1,0 +1,41 @@
+charge 1 masses 0 with levels 0 period pairs 0 max denominator 0
+charge 2 masses 0 with levels 0 period pairs 0 max denominator 0
+charge 3 masses 1 with levels 1 period pairs 1 max denominator 3
+charge 4 masses 1 with levels 1 period pairs 1 max denominator 2
+charge 5 masses 1 with levels 1 period pairs 1 max denominator 7
+charge 6 masses 1 with levels 2 period pairs 2 max denominator 6
+charge 7 masses 2 with levels 2 period pairs 2 max denominator 11
+charge 8 masses 3 with levels 4 period pairs 5 max denominator 10
+charge 9 masses 4 with levels 7 period pairs 8 max denominator 15
+charge 10 masses 3 with levels 8 period pairs 9 max denominator 14
+charge 11 masses 4 with levels 6 period pairs 8 max denominator 19
+charge 12 masses 4 with levels 13 period pairs 22 max denominator 18
+charge 13 masses 5 with levels 9 period pairs 10 max denominator 23
+charge 14 masses 5 with levels 19 period pairs 27 max denominator 22
+charge 15 masses 7 with levels 14 period pairs 21 max denominator 27
+charge 16 masses 7 with levels 20 period pairs 41 max denominator 26
+charge 17 masses 6 with levels 16 period pairs 26 max denominator 31
+charge 18 masses 7 with levels 32 period pairs 69 max denominator 30
+charge 19 masses 7 with levels 14 period pairs 23 max denominator 35
+charge 20 masses 9 with levels 34 period pairs 94 max denominator 34
+charge 21 masses 10 with levels 21 period pairs 45 max denominator 39
+charge 22 masses 10 with levels 40 period pairs 87 max denominator 38
+charge 23 masses 10 with levels 17 period pairs 39 max denominator 43
+charge 24 masses 10 with levels 47 period pairs 148 max denominator 42
+  squares 2 44 levels [(1, 1, 1), (1, 1, 2)]
+  squares 4 40 levels [(1, 1, 1), (1, 1, 2), (1, 1, 4), (1, 2, 2)]
+  squares 6 36 levels [(1, 1, 1), (1, 1, 2), (1, 1, 3), (1, 1, 6), (1, 1, 9), (1, 1, 18), (1, 3, 3)]
+  squares 8 32 levels [(1, 1, 1), (1, 1, 2), (1, 1, 4), (1, 1, 8), (1, 1, 16), (1, 2, 2), (1, 2, 4), (1, 2, 8), (1, 4, 4), (2, 2, 2), (2, 2, 4)]
+  squares 10 28 levels [(1, 1, 1), (1, 1, 2), (1, 1, 5)]
+  squares 12 24 levels [(1, 1, 1), (1, 1, 2), (1, 1, 3), (1, 1, 4), (1, 1, 6), (1, 1, 12), (1, 2, 2), (1, 2, 6)]
+  squares 14 20 levels [(1, 1, 1), (1, 1, 7)]
+  squares 18 12 levels [(1, 1, 1), (1, 1, 3), (1, 3, 3)]
+  squares 20 8 levels [(1, 1, 1), (1, 1, 2), (1, 1, 4), (1, 1, 5), (1, 1, 10), (1, 2, 2)]
+  squares 22 4 levels [(1, 1, 1)]
+charge 24 denominators [1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 15, 18, 24, 30, 36, 42]
+example (2, 44, (1, 1, 1), 42, ((11, 2, 2), (21, 0, 1))) (((11, 2, 2), 84, 42, 2, 41), ((21, 0, 1), 924, 42, 41, 21), (2, 0, -1, 21), 1, 42, (2, 1, -2, 40, 21, -41, -41, -21, 42))
+example (22, 4, (1, 1, 1), 18, ((5, 2, 2), (99, 0, 11))) (((5, 2, 2), 36, 18, 2, 17), ((99, 0, 11), 36, 18, 17, 9), (2, 0, -1, 9), 1, 18, (2, 1, -2, 16, 9, -17, -17, -9, 18))
+all charges, distinct unordered unoriented period pairs 435
+mass and level spectra 328
+largest reduced entry 99
+largest denominator 43

@@ -17,6 +17,8 @@ The thirteen surface pairs with $N_{\mathrm{M2}}=0$ have identical nonzero vecto
 | $(1,3)$ | 1 | 9 | $[2\,0\,1],[2\,0\,1]$ |
 | $(2,2)$ | 1 | 16 | $[2\,2\,2],[1\,1\,1]$ |
 
+For total integral flux with a primitive $(1,1)$ contribution, the [rank-three classification](rank_three.md) uses the saturated image on each factor.
+
 ## Integral normalization
 
 Write $q=\int G^2/2$. The two transcendental planes are the real spans of the real and imaginary parts of the holomorphic forms. For their primitive integral bases $(p_i,q_i)$, use the Gram matrices and periods

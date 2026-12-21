@@ -5,7 +5,7 @@ $$
  \boxed{M_{\rm vector}^2=M_{\rm scalar}^2
        =\frac{24(2\pi\ell_p)^6}{V_1V_2}=4f_2^2}
 $$
-for the four massive vectors and the 76 lifted metric modes. The remaining forty vectors and forty metric modes have zero mass at this order. This counts the harmonic fields only. The Euler term supplies the tadpole subtraction. The [higher local flux terms](k3.md) use more powers of the inverse radii.
+for the four massive vectors and the 76 lifted metric modes. The remaining forty vectors and forty metric modes have zero mass at this order. This counts the harmonic fields only. The [mixed-flux calculation](rank_three.md) adds an anti-self-dual pair. The Euler term supplies the tadpole subtraction. The [higher local flux terms](k3.md) use more powers of the inverse radii.
 
 ## A factor in the gauge equation
 
