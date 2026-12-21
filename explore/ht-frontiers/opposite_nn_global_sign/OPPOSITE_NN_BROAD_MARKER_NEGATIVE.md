@@ -1,0 +1,21 @@
+# Both actual opposite-chord NN constant-marker amplitudes are negative
+
+Use the original NN ears, exterior N,N,D and positive-active calibration. Both distinct opposite-chord cores (N,N,N,N,D,N) and (N,D,D,D,N,N) (γ=+), and the corresponding other γ sign, have strictly negative physical constant-marker amplitude. In the signed ratio normalization of NN_RANK5_OPPOSITE_CHORD_NEGATIVE_PIN.md,
+   E_NN total > 0.055,  −0.025 < K_NN total < 0.0266
+in the canonical swapped plus-ear convention. Thus −E_NN±2K_NN<−0.0018 for both signs, and the physical constant-marker amplitude after the exterior mass 5/48 is <−0.0001875. In particular centered sufficiently broad original Gaussian amplitudes are negative by convergence to that strictly negative constant. This does not prove intermediate sign or all-profile negativity; the independently negative narrow signs do not rule out intermediate crossings.
+
+## Analytical mixed comparison before all native averaging
+
+At fixed native t,R,p, let (X,Y)=(old0,old1) have variances α=1+t²R, P=1+(2−t)²R and covariance b=α−2tR in the swapped chart, Λ=8pR/α. The plus ear is H=E[(1−lX²)sgn(X){f_Λ(X+Y)+f_Λ(X−Y)}], where f_Λ(x)=x/(Λ+x²)^(1/2), l=1−t. The conditional means of X±Y given X are (1±b/α)X, both with nonnegative slopes: −α≤b≤α follows from tlR≤1. Given |X|, the sign-compensated ear expectation h(|X|) is nonnegative increasing and ≤2 by Gaussian regression, oddness and monotonicity of f_Λ. Consequently the decreasing Wick factor gives H≤(1−ell) E[h] by the two-copy covariance identity, with ell=lα∈[0,1]. Also H≥−2 E[(ell Z²−1)_+]≥−2ell for standard real normal Z.
+
+The upper is materially sharper after the exact scale comparison. For all m,u≥0,
+   f_Λ(m+u)+f_Λ(m−u)≤2 f_Λ(m).
+If u≤m this is concavity on the positive axis; if u>m integrate the decreasing f'_Λ from u−m to u+m, bound by its integral on [0,2m], then apply concavity and f_Λ(0)=0. Hence adding symmetric conditional Gaussian noise cannot increase f_Λ at a nonnegative conditional mean. Use f_Λ(x)≤min(1,x/√Λ) on x≥0, E|X|=√(2α/π), sum of both regression slopes equal to 2, and E[p^−1/2]=5√π/16 for p~Γ(4,1). The averaged h is thus at most min(2,5α/(16√R)). This yields the exact signed conditional averaged cap
+   −2ell ≤ H ≤ (1−ell) min(2,5α/(16√R)).
+No unproved pointwise conditional sign or sign of total K is assumed.
+
+## Directed two-dimensional native integration and active bound
+
+Use standard native shape z=√l and y=tR/(1+t²R). Here t=1−z², α=1/(1−ty), ell=z²/(1−ty), and α/√R=√[t/(y(1−ty))]. The companion replay uses only existing exact native phase upper and positive finite integration; content up to runK is the independent native K implementation from DD_ORIGINAL_TENTS_IMPROVED_NARROW_MOMENT_CERTIFICATE_REPLAY.js. On each box, use monotone upper corners of (1−ell)=t(1−y)/(1−ty) and ell (both factors separately), and the upper for t/[y(1−ty)] from upper t, lower y and upper y in the subtracted term. Use saturating cap 2 where a denominator corner vanishes. No corner deleted: if the native D lower is zero, multiply its fallback bound by 2 (positive H upper) or 1 (ell upper). One and the same positive phase bound works for either mark. Directed 96×192 ordinary shape boxes and 16 positive phase cells (BigInt) give respectively numerator/denominator 29349071467060/1105920000000000 and 13667404744355/1105920000000000. The latter is for ell, then doubled to give the stated strict lower. The code runs directly in Node, without dependencies.
+
+The active direct and reciprocal estimates are the already established NN Jensen bounds (NN_RANK5_CONTRAST_COAREA_PRESERVING_LOWER.md and NN_RANK5_THIRD_NAMED_POSITIVE_RATIO_DENSITY.md). Direct w∈[0,1] is ≥(10/189)(1−w²/2). In reciprocal coordinate v=1/w, the density is ≥(80/2079)v/(1+(11/13)v²)^(3/2). Jensen for v² with probability density 2v uses mean 1/2, yielding integrated reciprocal lower (80/2079)/(2(37/26)^(3/2)) > (80/2079)(2/7). The active combined lower is therefore >0.055 by exact rational arithmetic. Together with 2 max(0.025,0.0266)=0.0532 this completes both signs. The old single-label opposite signs and actual directed map remain unchanged; absolute domination here makes relative mixed sign irrelevant to this theorem.
