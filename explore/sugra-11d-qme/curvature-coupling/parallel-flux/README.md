@@ -16,7 +16,7 @@ In the parallel, purely magnetic, flat ansatz the order-$\ell_p^6$ equations adm
 
 A [real magnetic family](ads.md) instead has negative external curvature. The 522 scalar contractions split its equal-radius central charges at fixed integer periods. The [abelian levels](levels.md) and [rotation levels](helicity.md) each determine the splitting. The [full classical scalar spectrum](mixed.md) and [higher spins](helicity.md#transverse-modes) give the same stability criterion as the four radii alone.
 
-On [two K3 surfaces](k3.md) the mixed term measures the determinant on the four parallel spinors. The pointwise determinant may vanish while the integrated flux response is nonzero.
+On [two K3 surfaces](k3.md) the mixed term measures the determinant on the four parallel spinors. The pointwise determinant may vanish while the integrated flux response is nonzero. The [volume equation](volume.md) obstructs a continuation even on K3 times a flat four-torus with no membrane sources.
 
 ## All 147 contractions
 
