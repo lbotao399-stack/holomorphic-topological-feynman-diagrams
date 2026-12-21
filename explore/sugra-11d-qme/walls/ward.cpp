@@ -50,12 +50,10 @@ Coeffs bernoulli() {
   return out;
 }
 
-// Gradient for a current at one end sourced by a current at the same or other
-// end.
+// Unknown quarter coefficients of the two series. Solve in increasing degree.
+Coeffs plus{}, minus_side{};
 int factor(int degree, bool same) {
-  static const auto c = bernoulli();
-  int ratio = (1 << (degree + 1)) - 1;
-  return reduce(Wide(c[degree + 1]) * (1 + (same ? ratio : -ratio)));
+  return reduce(plus[degree] + (same ? 1 : -1) * minus_side[degree]);
 }
 
 int unshuffle(unsigned mask, unsigned rest) {
@@ -89,7 +87,7 @@ void check(int n) {
   std::array<std::vector<Row>, 3> direct;
   for (int k = 0; k < 3; ++k)
     direct[k] = chain(j[k], waves);
-  std::array<int, 2> variation{}, bracket{};
+  std::array<int, 2> col_P{}, col_R{}, bracket{};
   for (int k = 0; k < 3; ++k) {
     // Replace b by the curvature of j[k] at every position.
     int i = (k + 1) % 3, l = (k + 2) % 3;
@@ -100,8 +98,8 @@ void check(int n) {
       auto same = [&](int a, int b) {
         return !split || ((a == 2) == (b == 2));
       };
-      variation[split] =
-          reduce(variation[split] + Wide(paired) * factor(n + 1, same(i, l)));
+      col_P[split] = reduce(col_P[split] + paired);
+      col_R[split] = reduce(col_R[split] + (same(i, l) ? paired : -paired));
       for (unsigned mask = 1; mask < all; ++mask) {
         if (!__builtin_parity(mask))
           continue;
@@ -118,7 +116,26 @@ void check(int n) {
       }
     }
   }
-  std::cout << n << " b";
+  const Wide d = reduce(Wide(col_P[0]) * col_R[1] - Wide(col_P[1]) * col_R[0]);
+  if (n < 18) {
+    assert(d);
+    Wide r0 = reduce((n == 0 ? expected : 0) - bracket[0]),
+         r1 = reduce(-bracket[1]);
+    plus[n + 1] = reduce((r0 * col_R[1] - r1 * col_R[0]) * inverse(d));
+    minus_side[n + 1] = reduce((col_P[0] * r1 - col_P[1] * r0) * inverse(d));
+    const auto c = bernoulli();
+    assert(plus[n + 1] == c[n + 2]);
+    assert(minus_side[n + 1] == reduce(Wide(c[n + 2]) * ((1 << (n + 2)) - 1)));
+  } else {
+    assert(!d);
+    for (int i = 0; i < 2; ++i)
+      assert(!col_P[i] && !col_R[i]);
+  }
+  std::cout << n << " b, det " << d;
+  std::array<int, 2> variation{};
+  for (int i = 0; i < 2; ++i)
+    variation[i] = reduce(Wide(col_P[i]) * plus[n + 1] +
+                          Wide(col_R[i]) * minus_side[n + 1]);
   for (int split = 0; split <= 1; ++split) {
     int source = (!n && !split) ? expected : 0;
     assert(reduce(variation[split] + bracket[split]) == source);

@@ -43,4 +43,4 @@ The heat calculation imposes the linear Raghavendran–Saberi–Williams boundar
 
 ## Replay
 
-Run `./replay.sh` with Python 3.10 or newer, SymPy and a C++17 compiler. [Wall signs](physical.log) · [integrated profiles](transfer.log) · [sharp alternating identities](chain.log) · [direct open and closed insertions](ward.log).
+Run `./replay.sh` with Python 3.10 or newer, SymPy and a C++17 compiler. [Wall signs](physical.log) · [integrated profiles](transfer.log) · [sharp alternating identities](chain.log) · [direct open and closed insertions](ward.log) · [independent rational reconstruction](direct.log).
