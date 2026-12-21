@@ -24,7 +24,7 @@ All estimates are uniform on compact b intervals in (1,∞) and small ε≥0. Th
 
 For negative phase s=−ξ>0 define mathcalC(b,t)=lim s mathcalH, the same actual finite-part constant with its overall positive normalization. The signed rational weights (-2/(1+b))^j U_j/x^j take x=0 values (−b²ε/3,2b²ε/3,0,0) and first x derivatives zero, so the nominal s^-1/2 term in the incomplete-gamma/Watson expansion cancels exactly. In y=s^-1/2 this gives
 s mathcalH(b,t,−s)=mathcalC(b,t)−ε K1(b,t)y−K2(b)y³+O(ε y³+y⁵).
-Here K1=b²/[3√π√L(0)] = (2b²/3)√L(0)·[(b−t)/(2(1+t))]/√π>0 comes from the next normalized x coefficient. At collision the x² coefficients of the three signed rational weights are (−(b²−1)/2,(b²−1)/2,−(b²−1)/12), whose gamma-weighted sum with weights (1/2,5/4,35/8) is (b²−1)/96. Thus
+Here K1=b²/[3√π√L(0)] = (2b²/3)√L(0)·[(b−t)/(2b(1+t))]/√π>0 comes from the next normalized x coefficient. At collision the x² coefficients of the three signed rational weights are (−(b²−1)/2,(b²−1)/2,−(b²−1)/12), whose gamma-weighted sum with weights (1/2,5/4,35/8) is (b²−1)/96. Thus
 K2(b)=√[2b/(b−1)] (b²−1)/(96√π)>0.
 The expansion holds with y derivative error O(ε y²+y⁴), by the same fixed endpoint split and one derivative of the Laplace integral used in the earlier b=2 escape proof. Explicitly after expanding the x-dependent prefactor near zero, each s derivative either inserts x under the integral or hits a power of s in the incomplete-gamma term; the corresponding error gains one inverse power. Analyticity of the renormalized exact weights on the fixed x interval gives uniform estimates. The constant term mathcalC is unaffected by that endpoint expansion, and its known sign is used separately.
 
