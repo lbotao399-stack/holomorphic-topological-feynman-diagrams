@@ -8,7 +8,7 @@ Tags: [chk] exact (script, `.log` here); [drv]; [src]; [open]. Arithmetic: integ
 - 9d: closed (Vogel-type) formula for the Cartan detector in $(S_{(4,4)}\mathfrak h^*)^W$; so/sp polynomiality in $n$ only fitted.
 - 9d: order $\hbar^4$ with $J_1$ for $\mathfrak{sl}_3$ ($\hbar^3=0$ by S4).
 - 10d: evaluate $Q_{(1)}o_1$ and check $d\,o_2^\theta=-Q_{(1)}o_1$.
-- 10d: closed sectors for $\mathfrak{sl}_2,\mathfrak{so}_5,E_8$; coupled KS Ward equation with external closed fields for $\mathfrak{so}_{32}$.
+- 10d. The [six-field gravitational test](../../type-i/gravity/classification.md) excludes $\mathfrak{sl}_2,\mathfrak{so}_5$ and a single $E_8$ in the specified primary field content. $\mathfrak{so}_{32}$ and $E_8\oplus E_8$ pass that projection. Higher arities require separate tests.
 - $Q_2$ on local operators and $\{Q_0,Q_2\}=0$, both theories.
 
 ## 0. Setting
