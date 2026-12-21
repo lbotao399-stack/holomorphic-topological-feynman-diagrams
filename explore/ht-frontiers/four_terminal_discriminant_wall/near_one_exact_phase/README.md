@@ -1,0 +1,5 @@
+# Near-one four-terminal phase and a separated moving-pin wedge
+
+The [positive phase](near_one_explicit_positive_phase_cutoff.md) plus [negative ray exclusion](near_one_negative_ray_exclusion.md) give exactly two real phase roots, both strictly positive and simple, for the stated explicit tiny near-one collar. Their scaled locations are in `(1/3,1/2)` and `(11/4,13/4)`. The [analytic moving-pin wedge](MOVING_PIN_WEDGE.md) tracks the remaining tilt denominator and gives an explicit sufficient condition even as the pin moves toward one, away from the collision scaling. No fold or finite-part zero occurs in that wedge. The separate [excluded zero-pin face census](zero_pin_small_ratio_census.md) is a boundary result rather than an assertion about arbitrary positive pins.
+
+The three Python replays reconstruct the exact original source expressions and verified the stated strict symbolic/rational guards. The wedge extends those same bounds analytically. This does not bridge to the finite-ratio no-fold collar or classify every smaller-ratio pin.
