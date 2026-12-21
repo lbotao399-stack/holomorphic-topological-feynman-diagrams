@@ -1,0 +1,7 @@
+# An exact lower-ratio obstruction to one-change density control
+
+At the actual separated physical pin (b,t)=(13/10,63/100), the pushed density has **exactly three sign changes** on the open source interval. This excludes extending the one-change-density argument to the entire old minimum-branch region by continuity or extrapolation from t≤.41. It is not a certificate of three or five physical source roots, and the pin is not asserted to lie exactly on the old fold.
+
+The exact signs are C>0 at the left endpoint, rho(9/25)<−29/1000, rho(3/4)>1/200, and rho→−infinity at the right endpoint. At the fixed rational pins the replay encloses the two interior values by the exact density formula
+rho(u)=∫_u^1 A(x)/sqrt(x(1−x)L(x)) dx+B(u)/sqrt(u(1−u)L(u)).
+The proof substitutes x=1−v² in the integral, uses coefficient-ratio Bernstein bounds on the rational A, and outward integer square-root brackets in each x panel. For C, the positive tilted arcsine numerator and denominator each have explicit geometric tails; their exact rational ratio enclosure proves A_poly+B_poly m<0 in the established sign convention for C. Both strict interior signs and C pass the exact checks. The established global two-turn bound for the density derivative gives at most three sign changes when C>0, so the alternating signs attain it. The same sign pattern (and hence three density sign changes) persists in an open neighborhood by continuity; no explicit width is claimed.
