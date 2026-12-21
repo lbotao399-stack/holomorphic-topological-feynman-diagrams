@@ -1,5 +1,7 @@
 # Certified nonzero local h=4 monodromy of the direct physical divided jump
 
+> **Normalization correction:** The [exact matching-jet erratum](MIXED_FOUR_TERMINAL_H4_MATCHING_JET_ERRATUM.md) corrects the displayed zeroth logarithmic multiplier and value below. The corrected R0 is positive, approximately 0.1512789823632, and the new first coefficient R1 is approximately −0.1374448845014 in this orientation. The strict nonvanishing and the contour argument in this note are unchanged. Use the erratum’s coefficient table and replay; the older numerical table below is historical.
+
 Use beta=1 on one fourth-terminal source arm and d=(a,b,c)=(1,2,3). Write e=h-4 and continue the direct divided lowest jump Delta to h just below 4 along its physical cut. In the onset v=1/U formula put y=v-3, u=1-theta, and r=u/y. Then 0<=r<=1 in the endpoint region y>0 small (because v starts at V=3+u). Let epsilon=3+e, E=e/y, P0=1+3r/2, c_*=1/sqrt(2), and
 K=(6+y+Ey)(1-r)/(4+y-E).
 The exterior differential densities for C and already differentiated Kprime, written with dy in increasing orientation, are F(y,E;r) and H(y,E;r)/y below. The physical v path runs from +infinity to V, hence each actual endpoint contribution is **minus** the increasing dy integral used in the checker. With this explicit convention,
