@@ -1,5 +1,7 @@
 # Exact profile kernel at every positive core width on the simple K4-plus-triangle graph
 
+![Named simple K4-plus-triangle graph and exact amplitude](../../../figures/simple-exact-finite-width-profile.svg)
+
 On the simple graph and named physical D/N assignment of [SIMPLE_K4_TRIANGLE_BROAD_PROFILE.md](SIMPLE_K4_TRIANGLE_BROAD_PROFILE.md), the earlier localized profile kernel is in fact **exact at every fixed 0<δ<A**, after the joint Schwinger cutoff limit. All four old core profiles are even bounded continuous, supported in [−δ,δ], and equal to one at zero. The broad profile g at the high vertex u is arbitrary bounded continuous even, with no shrinkage or support assumption. Under the reference source, the complete original normalized physical value is exactly
 
     K_δ[g] = ε · (A/12) ∫_0∞ [g(A+y)−g(y)]/(A+y)^2 dy.
