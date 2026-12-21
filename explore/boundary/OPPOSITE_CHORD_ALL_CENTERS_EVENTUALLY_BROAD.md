@@ -1,0 +1,17 @@
+# Sufficiently broad original Gaussian markers have strictly negative sign at every center
+
+For all four actual original opposite-chord labels (both NN with NN ears, and both DD with DD ears, retaining original exterior), there exists a finite L₀/A such that the physical Gaussian marker amplitude is strictly negative for every L≥L₀ and every real center ξ, even if the center depends arbitrarily on L. This requires neither a global pointwise density sign nor uniform scaled-center convergence. The onset L₀ here is qualitative because the far-density remainder lacks a certified onset radius. It is stronger than a statement at each fixed center, or only |ξ| bounded by a specified multiple of L.
+
+## General signed-density lemma
+
+Rescale old1 coordinate by A, write x=ξ/A, h=L/A, and use the finite physical signed measure density r(u)=A ρ(Au). Suppose its total mass is negative, and beyond some radius R₀ one has r(u)≤−c|u|^−p for some constants c>0 and p>1. Choose R≥R₀ so large that the signed compact mass is −m<0, possible by finiteness of the signed measure and its negative total mass. Let T be the absolute compact mass. For a sufficiently small fixed β>0 and all sufficiently large h, uniformly for |u|≤R and |x|≤β h²,
+   |exp(2xu/h²−u²/h²)−1| ≤ exp(2βR+R²/h²)−1 < m/(2T).
+Take for example any β with exp(2βR)−1<m/(4T). Factor the Gaussian by exp(−x²/h²) on the compact contribution to obtain a signed compact integral at most −(m/2) exp(−x²/h²). The remainder has nonpositive integrand because it lies in the negative tail. This proves strict sign in the entire first region, including centers up to order h².
+
+For |x|≥β h², take h so large that |x|≥2R, |x|−h≥R and |x|≥h. The possible positive compact contribution is bounded by T exp[−(|x|−R)²/h²]≤T exp[−x²/(4h²)]. Retain only the tail interval [x−h,x+h] (entirely outside the core), whose negative contribution has magnitude at least
+   2 c h e^−1 / (|x|+h)^p.
+All other tail terms are nonpositive. The ratio of the compact upper to that retained negative lower is at most a fixed constant times |x|^p h^−1 exp[−x²/(4h²)], which tends to zero uniformly for |x|≥β h²: the function in |x| decreases beyond √(2p)h, and at βh² it is at most β^p h^(2p−1) exp(−β²h²/4). Thus the negative term dominates for all sufficiently broad h in the second region as well, furnishing the claimed common large-width sign.
+
+## Input from the actual labels
+
+The signed total-mass bounds are independently established for both ears in OPPOSITE_NN_BROAD_MARKER_NEGATIVE.md and OPPOSITE_DD_BROAD_MARKER_NEGATIVE.md. Both DD densities and negative-cubic NN density have strict negative cubic tails; the other NN density has the proved strictly negative quartic tail from NN_RANK5_OPPOSITE_CHORD_FAR_CANCELLATION_NEXT_TERM.md. Exact conversion from ratio tails into physical density tails is in OPPOSITE_CHORD_BROAD_GAUSSIAN_SIGNED_CONTRAST.md. These give the required r(u)≤−c |u|^−p eventually for p=3 or 4. An NN logarithmic pin is locally integrable and causes no difficulty for the finite compact-variation argument. Nothing here claims that the intermediate density gap is negative, that all centers at moderate/narrow widths are negative, or that an observed absolutely normalized amplitude is a broad-limit-subtracted contrast.
