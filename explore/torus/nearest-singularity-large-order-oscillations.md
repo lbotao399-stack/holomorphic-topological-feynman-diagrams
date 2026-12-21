@@ -1,0 +1,15 @@
+# Nearest-surviving Borel lattice points give an exact large-order oscillation expansion
+
+Write b_N=d_N/N! for Borel Taylor coefficients, and let R be the nearest genuine singular radius. Take the finite set S_R of nonremovable endpoints V on |v|=R, with pole coefficients P_V and exact entire log coefficients L_V(v) given in the global lattice classification. For any fixed integer K≥1,
+b_N = Σ_{V∈S_R} V^−N [ P_V − Σ_{k=0}^{K−1} ((v∂_v)^k L_V)(V)/N^(k+1) ] + O(R^−N N^(−K−1)).
+This formula includes pole cancellations, lazy phases, and true log-only endpoints automatically. It is a quantitative invariant of the full nearest complex set, not an assumption about nearest phases from formal saddle heuristics.
+
+Proof: pick any R₂>R below the next genuine radius. Subtract the finite set of meromorphic terms P_V/(1−v/V) and entire-coefficient logs L_V(v)log(1−v/V), initially with their local branch from zero. The remainder is single-valued and holomorphic in |v|<R₂: the explicit per-mode global continuation shows only these finitely many endpoints can contribute monodromy in the disk, and the subtractions remove their singular parts on every sheet, with normal convergence for the remaining infinite terms. Its coefficients decay O(r^−N) for any R<r<R₂. For a log term set L_V(Vz)=Σ ℓ_j z^j entire. Its nth coefficient in z is exactly −Σ_{j=0}^{N−1}ℓ_j/(N−j). For j≤N/2 expand the geometric denominator in 1/N with K terms and suitable uniform remainder; the absolute moments Σ j^K|ℓ_j| are finite. For j>N/2 entire coefficients make the tail exponentially small. Summing j^kℓ_j produces the Euler derivative (v∂_v)^k at V. This gives the stated expansion to arbitrary fixed inverse-power order without requiring global Borel growth.
+
+## Generic single-shell four-point oscillation
+Suppose the unique shortest reciprocal pair and unique dominant source i satisfy the nonreal-effective-phase hypotheses in the generic theorem. Write V=R e^(iθ) for one of its primary points with explicit lattice formula, M=q(i), and σ=−1 for i=a, +1 for i=b. Its nearest set is exactly {V,−V,conj V,−conj V}; the four are distinct and genuine. Then
+R^N d_N/N! =
+2 Re[(πσU/V)e^(−iNθ)(e^(−MV)−(−1)^N e^(MV))]
++(2πσ/N) Re[U W e^(−iNθ)(e^(−MV)+(−1)^N e^(MV))]
++O(N⁻²).
+The first line is the paired simple-pole residue; the second comes from the sum of the nearest log coefficients with the opposite parity sign at −V. This supplies an explicit large-order prediction at every generic fixed Gram, including irrational angular oscillations. If θ/π is irrational, on each parity separately the leading normalized coefficients have the arcsine empirical distribution on [−2|A_parity|,2|A_parity|] with A_parity=(πσU/V)(e^(−MV)−(−1)^N e^(MV)); both widths are strictly positive since U≠0 and Re V≠0. This last conclusion follows by irrational rotation equidistribution and the uniform o(1) correction, with no assertion about any distribution over shapes. For rational angle the same formula gives its finite periodic leading profile and possible subsequence cancellations; the displayed next term is then available.
