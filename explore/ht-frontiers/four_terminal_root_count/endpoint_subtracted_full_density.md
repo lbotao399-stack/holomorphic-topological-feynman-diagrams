@@ -1,0 +1,13 @@
+# Full-endpoint subtraction for the localized negative-phase density
+
+Let Φ(s)=sF_s(−s) for the corrected physical normalized source, and let A(x)=N(x)/[(1−x)^(7/2)(1−qx)^(5/2)] be the exact left-density factor. There is a cutoff-free Hadamard finite-part identity
+πΦ(s)=πC−FP ∫_0^1 e^(−sx) x^(−1/2) A(x) dx
+for every separated pin and s>0. At x=0 the density x^(−1/2)A is integrable; the only finite part here is at x=1.
+
+Proof: use the exact w-integrated formula with M0=P0/x, M1,M2,M3. Split the convergent M0(1−e^(−sx)) term into a difference of left finite parts; its constant part is πC as before. Transfer each s^m from the exponential by exactly m integrations by parts on a doubly truncated x interval, then take the two finite parts. The W-weighted M_j terms at x=1 and their derivatives have expansions in half-integer powers only and therefore no finite boundary constants. At x=0 the m=1 boundary trace is again a half-integer series (leading x^−1/2), and m=2,3 traces at x=0 vanish; consequently all integration-by-parts boundary finite parts vanish. The x^−3/2 left poles of the M0 exponential term and the derivative of x^−1/2 W M1 cancel exactly by M1(0)=2P0(0). The resulting bulk factor is exactly the polynomial N derived by differentiation in the earlier localized proof. This also explains why the 2a e^−s term in the left-subtractor convention cancels against the smooth right endpoint trace of that subtractor.
+
+Now set r=1−x and define the exact elliptic moments D_i=FP∫_0^1 r^i x^−1/2 A(x) dx (i=0,1,2). Then an ordinary convergent one-dimensional integral represents the entire remaining source:
+πΦ(s)=πC−e^(−s)(D0+sD1+s² D2/2)−∫_0^1 [e^(−sx)−e^(−s)(1+sr+s²r²/2)] x^−1/2 A(x) dx.
+The bracket has cubic vanishing at r=0 and is between zero and e^(−sx) min(1,(sr)^3/6), by the elementary exponential Taylor remainder. Differentiated variants likewise follow by exact product differentiation; no regulated x cutoff is required. The moments are D0=πC, D1=π(C−F_s(0)), D2=π(C−2F_s(0)+2∂ξ F_s(0)), as follows by matching the value and first two phase-source derivatives at s=0 in the finite-part identity. The two low phase coefficients F_s(0) and ∂ξF_s(0) are themselves beta polynomials U0 and (xU0+U1)/2 with common (1−qx)^−3/2; the same exact beta total derivative reduces both to K_e,E_e. The standalone algebra replay prints the exact normalized C,F0,F1,D1,D2 coefficient rows.
+
+This gives a second cutoff-free representation, with a fully regular endpoint-subtracted tail and explicit elliptic endpoint polynomial. It is useful when a large-cut boundary trace would swamp the estimates. It does not yet supply stricter phase fences or overlap by itself.
