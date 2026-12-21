@@ -1,0 +1,7 @@
+# Interpretation of a certified r=2 zero
+
+Physical xi=2w, reciprocal gauge y=1/g>0. For fixed gauge the restoring factor between the real stripped polynomial A and the actual fully integrated amplitude is nonzero and source-independent. Stripping cannot create or destroy roots or change their multiplicity. The scaling A=10^28 2^(-7)Q is positive; Q=-F, and signs refer to the real stripped convention, not an ordered complex amplitude. The isolator already returns xi, not w.
+
+The pure top coefficient c7 is strictly negative. Cube averaging a translated seventh power preserves its monic term in w, for every gauge; no lower degree can contribute. Thus A tends to minus infinity at the positive source end. A strictly positive value at a physical source forces at least one later odd-multiplicity crossing, not necessarily simple or unique. A negative witness and the negative tail alone imply no exclusion. A strictly positive boundary value at w=0 also forces a later positive crossing by continuity, but a zero at w=0 itself is not a physical positive-source root.
+
+At a fixed gauge a simple root has nonzero A_w and locally persists under varying gauge. Higher multiplicity may not persist. A finite root is a zero of the actual fully definite integral for this graph and source, not a cohomology lift, a zero of a sum of graphs, or a mere numerical cancellation. Keep existence, isolation, multiplicity, and completeness of a phase diagram separate.
