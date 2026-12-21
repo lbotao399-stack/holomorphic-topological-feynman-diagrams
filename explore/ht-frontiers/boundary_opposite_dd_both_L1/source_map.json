@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "theorem": "Both calibrated opposite rank-five DD ratio laws strict negative for all real w>0; uniform transformed ratio bound and arbitrary scalar radial old0 L1 exterior sign.",
+  "coverage": {
+    "direct": [
+      [
+        "0",
+        "571/1000"
+      ],
+      [
+        "571/1000",
+        "811/1000"
+      ],
+      [
+        "811/1000",
+        "1"
+      ]
+    ],
+    "reciprocal": [
+      [
+        "0",
+        "608/1000"
+      ],
+      [
+        "608/1000",
+        "811/1000"
+      ],
+      [
+        "811/1000",
+        "1"
+      ]
+    ]
+  },
+  "priority": [
+    "Audit calibrated DD covariance fold, opposite length signs in direct vs reciprocal and active Jensen.",
+    "Run unified endpoint pair check and absolute y/z/Beta strip first.",
+    "Run four independent lower/extension replays.",
+    "Original DD Gaussian/tent shift proofs not required by the exterior-independent result."
+  ],
+  "dependencies": [
+    {
+      "basename": "README.md",
+      "kind": "result",
+      "scope": "Main static theorem, exact direct and reciprocal coverage."
+    },
+    {
+      "basename": "OPPOSITE_DD_DIRECT_DOUBLE_DERIVATIVE.md",
+      "kind": "result",
+      "scope": "Direct DD covariance and length derivative; exact precision elimination and analytic strip."
+    },
+    {
+      "basename": "OPPOSITE_DD_DIRECT_DOUBLE_DERIVATIVE_REPLAY.js",
+      "kind": "code",
+      "scope": "Direct near to .571.",
+      "execute": "node OPPOSITE_DD_DIRECT_DOUBLE_DERIVATIVE_REPLAY.js",
+      "imports": "none"
+    },
+    {
+      "basename": "OPPOSITE_DD_DIRECT_EXACT_PRECISION_EXTENSION_REPLAY.js",
+      "kind": "code",
+      "scope": "Direct .571 to .811.",
+      "execute": "node OPPOSITE_DD_DIRECT_EXACT_PRECISION_EXTENSION_REPLAY.js",
+      "imports": "none"
+    },
+    {
+      "basename": "OPPOSITE_DD_RECIPROCAL_FAR_POINTWISE.md",
+      "kind": "result",
+      "scope": "Reciprocal precision derivative and far strip."
+    },
+    {
+      "basename": "OPPOSITE_DD_RECIPROCAL_FAR_POINTWISE_REPLAY.js",
+      "kind": "code",
+      "scope": "Reciprocal near v=0 to .608.",
+      "execute": "node OPPOSITE_DD_RECIPROCAL_FAR_POINTWISE_REPLAY.js",
+      "imports": "none"
+    },
+    {
+      "basename": "OPPOSITE_DD_RECIPROCAL_PRECISION_ELIMINATION.md",
+      "kind": "result",
+      "scope": "Factored exact precision average and continuation."
+    },
+    {
+      "basename": "OPPOSITE_DD_RECIPROCAL_EXACT_PRECISION_EXTENSION_REPLAY.js",
+      "kind": "code",
+      "scope": "Reciprocal .608 to .811.",
+      "execute": "node OPPOSITE_DD_RECIPROCAL_EXACT_PRECISION_EXTENSION_REPLAY.js",
+      "imports": "none"
+    },
+    {
+      "basename": "OPPOSITE_DD_ALL_RATIO_ENDPOINT_PAIR.md",
+      "kind": "result",
+      "scope": "Both high charts, pointwise uniform weight and arbitrary L¹ exterior."
+    },
+    {
+      "basename": "OPPOSITE_DD_ALL_RATIO_ENDPOINT_PAIR_REPLAY.js",
+      "kind": "code",
+      "scope": "Both high angle charts .811 to 1, separate direction signs and directed omitted strips.",
+      "execute": "node OPPOSITE_DD_ALL_RATIO_ENDPOINT_PAIR_REPLAY.js",
+      "imports": "none"
+    },
+    {
+      "basename": "DD_RANK5_OPPOSITE_CHORD_SIGNED_ENDPOINTS.md",
+      "kind": "calibration",
+      "scope": "Physical Fourier minus-active and opposite mixed signs; literal old image/native chart mapping."
+    },
+    {
+      "basename": "DD_RANK5_OPPOSITE_CHORD_EXACT_FAR_COEFFICIENTS.md",
+      "kind": "calibration",
+      "scope": "Exact physical reciprocal endpoint coefficients and pairing."
+    },
+    {
+      "basename": "DD_ORIGINAL_TENTS_ALL_GAUSSIAN_CENTERS.md",
+      "kind": "calibration",
+      "scope": "Independent positive active DD reciprocal Jensen formula provenance."
+    },
+    {
+      "basename": "OPPOSITE_DD_BROAD_MARKER_NEGATIVE.md",
+      "kind": "calibration",
+      "scope": "Positive active DD direct Jensen formula; constant marker sign not needed."
+    },
+    {
+      "basename": "OPPOSITE_DD_SHIFTED_DENSITY_AND_NEGATIVE_NEIGHBORHOODS.md",
+      "kind": "calibration",
+      "scope": "Finite normalized ratio total variation and exact scalar exterior pushforward formula; old shift claims not needed."
+    },
+    {
+      "basename": "DD_ORIGINAL_TENTS_IMPROVED_NARROW_MOMENT_CERTIFICATE_REPLAY.js",
+      "kind": "auxiliary code",
+      "scope": "Shared native shape phase routine provenance; each new replay contains its own stand-alone copy.",
+      "execute": "node DD_ORIGINAL_TENTS_IMPROVED_NARROW_MOMENT_CERTIFICATE_REPLAY.js",
+      "imports": "none"
+    }
+  ],
+  "notes": "Run the standalone Node.js scripts locally. The geometric singleton-face proof is stated separately from the parity check."
+}
