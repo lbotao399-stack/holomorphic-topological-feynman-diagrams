@@ -48,3 +48,19 @@ There is a stronger rule for J=1 at any fixed u≠1. All states then have a=0, s
 exact order = ceil[(n+1)(p+1)/2], with n+p even.
 At u=1 the two fixed groups really merge; the moment is the single one-outlier M_(n+p) with exact order (n+p)/2+1, which can be strictly lower (for n=2,p=4, it is 4 rather than 8). This is an actual order drop by collapsing load types, not by an isolated repeated precision. No analogous all-rational claim for J>1 is made here.
 
+
+
+## Resonant J=3 example with a duplicate edge signature resolved by alternate poles
+Take u=2, l=2,n=2,p=4 (m=9,J=3). The reachable depth sets of removed triples (a,b,c), writing triples as three digits, are:
+* 0: 000.
+* 1: 002,011,020,101,110.
+* 2: 004,013,022,103,112,121,202,211,220.
+* 3: 024,114,123,204,213,222.
+* 4: 224.
+Thus R=22. There are repeated nonconstant precision roots in adjacent blocks, so the generic theorem alone cannot decide this profile.
+
+The exact edge-character audit is small. For each receiving triple S, add any two indices of {a,b,c}, respecting bounds and omitting the fixed-fixed edge at b=c=0. If T is the resulting deeper triple, its arrow is T→S. Put σ(a,b,c)=(2b+c)/(1+a); for σ>0 the root of D is −2/σ, and σ=0 contributes no radical character. The character of an arrow is the symmetric difference of the two σ labels, plus a separate t tag precisely when adding one fixed and one variable index. Distinct positive rational σ values give independent sign bits by their distinct simple roots. This recipe, using exact rational equality, gives the following counts per adjacent block (receiving depths 0,1,2,3): edge counts 5,23,26,6; signature class counts 5,22,26,6. The unique repeated class consists of 112→002 and 211→110, both tagged t with no precision sign bits. This class originates from two distinct proportional endpoint pairs, not from identical states.
+
+These two arrows separate at different poles. In 112→002 one has D=1+t and loads x=1,y=t; the ordinary denominator roots D+x=0,D+y=0 are t=−2,−1/2. In 211→110 one has D=2+t and loads x=1,y=t/2; its corresponding roots are t=−3,−4/3. Thus choose −1/2 for the first arrow and −3 for the second, so within the common character class the other arrow is regular. At each chosen root both endpoint precisions are nonzero and the relevant bracket term has simple nonzero residue as in the generic proof. No extra residue is hidden at a repeated endpoint root: more generally if D and D_new vanish together at t₀ then x+y=0 there, x,y are nonzero, and the covariance derivative bracket is −D′(1/x+1/y)=0 at that point. This cancels the simple inverse factor from the shared precision radicals; separate single-root radical singularities do not carry residues after pullback. In the two chosen alternate-pole tests one can already see directly that the other arrow has neither endpoint root there.
+
+One can reproduce the edge table with just two ascending indices per state: iterate k=1,2,3 and h=k,...,3; append an edge if S+e_k+e_h stays in bounds, compute each σ as a reduced fraction, toggle equal labels, and append t iff k=1<h. The sole duplicate identified above has disjoint pole supports. Thus every single needed arrow can be isolated by character projection at a selected pole. The general reachability and scalar-observability path proof then gives full continuation dimension and exact order 22 for this specific exceptional J>1 profile, even over finite algebraic coefficient extensions. This is not an exhaustive rational-u rank classification.
