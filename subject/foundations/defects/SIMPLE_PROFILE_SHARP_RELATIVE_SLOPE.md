@@ -1,5 +1,7 @@
 # Exact cumulative identity and sharp relative-slope bounds
 
+**Later exact result.** For this particular graph, [the full cutoff-removed finite-width response](SIMPLE_PROFILE_EXACT_FINITE_WIDTH.md) equals the localized kernel for every core width below the anchor height. The bounds below remain valid but are not the strongest result for this topology; the exact theorem does not apply at finite Schwinger cutoffs.
+
 For the named simple noncollapsed K4-plus-triangle physical graph and sparse-in-scale core markers of [SIMPLE_PROFILE_WEAK_SLOPE_SIGN.md](SIMPLE_PROFILE_WEAK_SLOPE_SIGN.md), one can sharpen the finite-width slope comparison substantially. The underlying new fact is an **exact paired cumulative identity** for the localized log kernel, rather than a Taylor bound by its absolute second moment.
 
 Use the normalized oriented multiplier measure convention μ_ρ (physical amplitude multiplied by the common orientation and by 12), and let h(t)=g(A exp t) be the actual broad even profile in log position. Assume h is bounded, strictly monotone, continuously differentiable with nowhere zero derivative, and log|h'| is locally absolutely continuous with derivative bounded by 0<γ≤1/32 in absolute value. This includes every shifted broad tanh profile in the earlier theorem. For scaled width 0<ρ≤10^-74 in the previous graph setup the named normalized finite-width response satisfies
