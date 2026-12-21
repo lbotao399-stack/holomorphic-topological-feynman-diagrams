@@ -26,3 +26,7 @@ The five independently spanning rows are \(A_8[1],A_6[X^4],A_6[X^2Y^2],A_4[X^8],
 The result is a precise obstruction to spanning ordinary arithmetic with only fixed-letter simple-pole cells at this weight. It is not an obstruction for the diagonal universal periods or for complete graph integrals, whose lower sectors and diagonal masters are separate. Numerical interpretation of the homogeneous quotient uses the independently replayed external numerical Hoffman theorem; the exact cut certificate is motivic/formal and does not assert algebraic or ungraded independence of graph scalars.
 
 Replay: period_weight17_simple_pole_exact_obstruction_replay.py (Python, NumPy and SymPy; no network or external file required).
+
+## Fully table-free replay
+
+The [standalone exact replay](period_weight17_simple_pole_tablefree_replay.py) obtains all 512 weight-eleven indecomposable word coordinates by extended double shuffle. It removes the auxiliary authenticated table from this proof, checks annihilation of the weight-eleven product space, and independently cold-reproduces all 28 columns, rank five and the full six-dimensional determinant after appending the missing direction.
