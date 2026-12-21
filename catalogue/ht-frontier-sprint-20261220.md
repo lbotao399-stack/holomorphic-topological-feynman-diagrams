@@ -2,6 +2,16 @@
 
 > **Four-terminal correction.** The claimed three-root corridor and broad triple-root exclusions are withdrawn. The [corrected phase replay](../explore/circuit-general/subdivided-bipartite/hepp_ht_mixed_four_terminal_large_ratio_second_saddle_corrected_kernel.md) restores the distant narrow-strip fold only. The initial rectangle and independent density proofs are unaffected.
 
+## Verified frontier updates (06:34 UTC)
+
+- [Canonical mixed contact master](../subject/foundations/bv/marked/WORLDLINE_MIXED_PROJECTIVE_WICK_TENSOR.md): absolute convergence **after Wick pairing** at arbitrary independent sharp heat-width ratios for critical ordered, unweighted radial mixed diagrams. The independent [H=2 theta replay](../subject/foundations/bv/marked/WORLDLINE_H2_THETA223_PROJECTIVE_NORMALIZATION.md) checks sign and normalization. For the prism, the [fifth quartic](../subject/foundations/bv/marked/WORLDLINE_L4_PRISM_FIFTH_QUARTIC.md) has strict negative-imaginary contact even though it does not vanish when a triangle collapses.
+- [Actual pinned W6 sixth endpoint](../subject/foundations/periods/period_w6_sixth_full_actual_weight4_projection.md): a nonzero formal weight-four projection after six exact integrations with five outside parameters fixed. The [maximum-weight seventh reduction](../subject/foundations/periods/period_w6_seventh_top_residue_reduction_and_sixth_cold_audit.md) gives a three-kernel span, not a full diagram period.
+- [Skew-torus sign reversals](../explore/circuit-general/subdivided-bipartite/hepp_HT_torus_skew_local_unique_crossings.md): exactly one simple zero in each of two certified narrow brackets, without a global root count. This is the orientation-odd directed bulk, not a physical anomaly.
+- [Mixed K5 whole-cube loss](../explore/circuit-general/k5-minus-edge-half/K5_MIXED_CYCLE_WRAPPED_CAUCHY_AZIMUTH_MAJORANT.md): finite physical loss below 2.684 at K=100 and below 0.315 at K=1000; includes the complete rim. This is not an evaluation of the uncut period.
+- Both original DD tent signs have [narrow](../subject/foundations/bv/marked/DD_ORIGINAL_TENTS_IMPROVED_NARROW_MOMENT_CERTIFICATE.md) and [broad](../subject/foundations/bv/marked/DD_ORIGINAL_TENTS_MULTISHELL_WIDTH_CERTIFICATE.md) certified intervals. The intervening ranges remain open.
+- The corrected four-terminal source has [no triple zero for b≥4](../explore/circuit-general/subdivided-bipartite/hepp_ht_mixed_four_terminal_corrected_triple_free_large_ratio_4.md) at finite physical pins. The [separate corrected sector tests](../explore/circuit-general/subdivided-bipartite/hepp_ht_mixed_four_terminal_corrected_triple_exclusion_sectors.md) do not restore the withdrawn exact-three corridor claim.
+
+
 
 This index describes the independently replayed results on the research branch. It is not a universal solution for all holomorphic–topological Feynman diagrams, nor a completed twist–quantization comparison. The exact data and proof scopes are in the linked receipts.
 
