@@ -1,0 +1,29 @@
+# Differentiated physical Gaussian far layer and uniqueness in a far collar
+
+Same original Gaussian, same signed source a=−b, same normalization A=(96 sqrt(pi)/5)xF_H. Put t=1/w>0 and U(b,t)=A(−b,1/t)/t². Under the native rescaling and exact even-ray factorization of the [matched amplitude layer](README.md), the following stronger limit holds uniformly on compact source intervals:
+`partial_t U(b,t) → − D(b)`,
+where D(b) is the strictly positive magnitude already displayed there (positive for the far source near b_infinity). This is a direct differentiated calculation, not differentiation of a bare o(t) expansion.
+
+## Hold native z,y,theta fixed when differentiating
+
+Write E=theta(1−theta)+t²y, B=theta, M=t(1−theta), F=1+b(theta−1/2), and G_E(m)=E^(-1/2)exp(−y m²/E), which includes angular density. The exact active derivative ray pair is F^4/2 [exp(2ty) G_E(B+M)+exp(−2ty) G_E(B−M)]. Shape factors have the common exp(−2tz) already removed. Differentiating the remaining even Poisson shape gives a bound C t z² exp(2tz), from the positive exact even-mode series with each pin coefficient at most 1. The derivative of the common exp(−(1+t²)(y+z)) is also O(t). Both yield vanishing integrated contribution under native radial damping. Restrict 0<t<=1/4 so every exp(2ty) and exp(2tz) allowance still leaves at least e^(-(y+z)/2).
+
+Decompose the phase pair into cosh(2ty) times the symmetric sum and sinh(2ty) times the antisymmetric difference. Differentiating the explicit cosh and sinh coefficients gives vanishing angular limits by pointwise convergence, with integrable angular majorant C y exp(2ty)/sqrt(d), d=theta(1−theta). For the sinh times derivative of the difference, variance terms have angular norm bounded by C sqrt(y), and the individual mean derivatives are bounded by C sqrt(y)/E. Its multiplication by sinh(2ty) gives angular majorant C y exp(2ty)/sqrt(d), using t sqrt(y)/E<=1/sqrt(d); each pointwise term tends to zero. Hence no phase derivative contributes to the layer constant.
+
+For the unphased symmetric mean derivative use `|∂_m² G_E|<=C y E^(-3/2)`, so the chain-rule mean term after cancellation of opposite derivatives has bound C t y (1−theta)² E^(-3/2). The variance derivative of each ray has bound C t y E^(-3/2), since polynomial factors in y m²/E are absorbed by exp(−y m²/E). On each angular half these bounds after endpoint substitution distance=t²y u, dtheta=t²y du, have integrable common envelope C sqrt(y)(1+u)^(-3/2). At the upper endpoint each actual ray derivative tends to zero under this substitution for y>0, from the divergent positive Gaussian exponent; the mean derivative also has (1−theta)² in its integrated bound. On the lower endpoint both differentiated rays have the same scaled limit.
+
+For verification of the lower layer constant, differentiate one raw G_E(m) at fixed theta:
+`d_t G_E(m)=G_E(m)[ −t y/E − 2y m m'/E + 2t y²m²/E² ]`.
+At theta=t²y u, the actual means in the even-G form are theta±t(1−theta), hence m/t→±1 and m'→±1. After the angular Jacobian the derivative-density limit is
+`F(0)^4 sqrt(y) exp(−1/(1+u)) [−3(1+u)^(-3/2)+2(1+u)^(-5/2)]`.
+Substituting r=(1+u)^(-1/2) gives the scalar integral integral_0^1 (−6+4r²)exp(−r²) dr = −2 exp(−1)−4 integral_0^1 exp(−r²) dr, by derivative of r exp(−r²). This independently reproduces the undifferentiated layer constant. No log term survives in the slope limit.
+
+## Primitive derivative and outer domination
+
+With J_E(m)=E^(-1/2) integral_0^m exp(−y v²/E)dv, the primitive pair is (t−1)e^(2ty)J_E(B+M)−(t+1)e^(−2ty)J_E(B−M). Its coefficients have even sum and odd difference; that sum's derivative tends to 0, and the derivative of the difference multiplies an antisymmetric primitive tending pointwise to 0. All these pointwise products are dominated by C(1+y)^2 exp(2ty)/sqrt(d), using |J_E(m)|<=|m|/sqrt(d). For the symmetric mean-differentiated combination, the two derivatives oppose, each bounded by 1/sqrt(d); their difference tends pointwise to zero. Terms with an extra odd coefficient tending to zero are dominated by the same bound.
+
+For the variance contribution to J_E(m), absolute derivative in t is t y |m| E^(-3/2)exp(−y m²/E). On theta<=1/2 use |m|<=theta+t: the theta term integrates O(t y) and the t term integrates O(t sqrt(y)), because integral E^(-3/2) on this half is O((t sqrt(y))^-1). On theta>=1/2, |m|>=1/4, so x exp(−x)<=1 at x=y m²/E bounds the same integral by C t integral d^(-1/2). Therefore the entire primitive derivative tends to zero in the outer integral. Kernel K_D has y mass 1/4 and K_P has y mass z/3, so all derivative estimates with fixed powers of y,z are controlled under the retained e^(-(y+z)/2) bound and S<=2. Differentiation at every t>0 is legitimate by the same derivative majorants, and compact-source uniformity follows from finite polynomial factors in b throughout.
+
+## Exact local branch statement
+
+Choose a small compact source collar about b_infinity inside (.562,.568) with inf D(b)>0. There is a common t0>0 such that U_t<−(inf D)/2 for all b in that collar and 0<t<=t0. Since U(b,0)=L(b), at b=b_infinity we have U(b_infinity,t0)<0, and by source continuity the strict upper-endpoint sign holds in a smaller collar. For b<b_infinity in it, U(b,0)>0, so exactly one root lies in 0<t<t0. It is simple and smooth locally at every b<b_infinity by the ordinary implicit-function theorem (real differentiability only at positive t needed), and its original width derivative at a root is A_w=−t^4 U_t>0. As b↑b_infinity it obeys w=D(b_infinity)/(|L'(b_infinity)|(b_infinity−b)) times (1+o(1)). For b>=b_infinity in that collar strict decrease and U(b,0)<=0 exclude all roots on the same near-zero t interval. This is uniqueness in the escaping far collar only, not a total number of right-side roots. The independent bounded sign-changing root persists as in the predecessor note, but we do not claim it is simple or unique.
