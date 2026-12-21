@@ -19,11 +19,12 @@ using Pair = array<int, 2>;
 
 using Seed = array<int, 29>;
 Pair pairs[6], bpairs[15];
-// The one- and two-action coefficients on a doubled volume row.
+// Coefficients on eta_d theta_A, theta_A theta_B, eta_0 eta_1.
 struct Row {
   Form a[2];
   Two b;
   bool valid;
+  int both;
 };
 Row M[11][11][11];
 Vec q[11], u[11];
@@ -57,6 +58,12 @@ void preprocess() {
     for (int j = i + 1; j < 6; j++)
       bpairs[k++] = {i, j};
 }
+
+struct Vector {
+  int e[2];
+  Form b;
+};
+Vector U[11][11];
 void read() {
   for (int i = 0; i < 11; i++) {
     for (int &x : q[i])
@@ -97,6 +104,15 @@ void read() {
   for (int i = 0; i < 4; i++)
     units[i][i] = 1;
   for (int i = 0; i < 11; i++)
+    for (int j = 0; j < 11; j++) {
+      for (int z = 0; z < 2; z++)
+        U[i][j].e[z] = mod(R[i][z] * dot(q[j], u[i]));
+      for (int t = 0; t < 6; t++) {
+        auto [a, b] = pairs[t];
+        U[i][j].b[t] = dot(dual(units[a], units[b], q[i]), q[j]);
+      }
+    }
+  for (int i = 0; i < 11; i++)
     for (int j = 0; j < 11; j++)
       for (int k = 0; k < 11; k++) {
         Vec w = dual(q[i], q[j], q[k]);
@@ -112,7 +128,7 @@ void read() {
             auto [v, t] = pairs[a];
             int y = R[j][z] * (u[j][v] * w[t] - u[j][t] * w[v]) -
                     R[i][z] * (u[i][v] * w[t] - u[i][t] * w[v]);
-            r.a[z][a] = mod(y);
+            r.a[z][a] = mod(2 * y);
           }
         Vec x;
         for (int z = 0; z < 4; z++)
@@ -160,7 +176,7 @@ void makews() {
       }
   assert(terms.size() == 90);
 }
-// Wedge two one-action rows with the other two two-action rows.
+// Select the two eta-linear rows and wedge the other two two-forms.
 int combine(const Row &x, const Row &y, const Row &v, const Row &w) {
   Two u{};
   for (int i = 0; i < 15; i++) {
@@ -173,26 +189,52 @@ int combine(const Row &x, const Row &y, const Row &v, const Row &w) {
     t += q.s * u[q.a] * v.b[q.b] * w.b[q.c];
   return t;
 }
-int combined(const Row &a, const Row &b, const Row &c, const Row &d) {
-  return mod(combine(a, b, c, d) + combine(a, c, b, d) + combine(a, d, b, c) +
-             combine(b, c, a, d) + combine(b, d, a, c) + combine(c, d, a, b));
+Row vectorrow(const Vector &x, const Vector &y) {
+  Row t{};
+  for (int i = 0; i < 2; i++)
+    for (int j = 0; j < 6; j++)
+      t.a[i][j] = mod(x.e[i] * y.b[j] - y.e[i] * x.b[j]);
+  for (int i = 0; i < 15; i++) {
+    auto [a, b] = bpairs[i];
+    t.b[i] = mod(x.b[a] * y.b[b] - x.b[b] * y.b[a]);
+  }
+  t.both = mod(x.e[0] * y.e[1] - x.e[1] * y.e[0]);
+  return t;
 }
-// Enumerate the full symmetric orbit. Test the five-rowed minor first,
+int tripleform(const Row &a, const Row &b, const Row &c) {
+  int out = 0;
+  for (auto q : terms)
+    out += q.s * a.b[q.a] * b.b[q.b] * c.b[q.c];
+  return mod(out);
+}
+// Minus the eta_0 eta_1 theta_0 ... theta_5 coefficient.
+int combined(const Row &a, const Row &b, const Row &c, const Row &d,
+             int &both) {
+  both = mod(a.both ? a.both * tripleform(b, c, d) : 0);
+  return mod(combine(a, b, c, d) + combine(a, c, b, d) + combine(a, d, b, c) +
+             combine(b, c, a, d) + combine(b, d, a, c) + combine(c, d, a, b) -
+             both);
+}
+// Enumerate the full signed orbit. Test the five-rowed minor first,
 // then the three ordinary four-rowed minors, skipping zero branches.
 struct Choice {
   Seed seed;
-  int seq[11], at[11], stage[8], total = 0;
-
+  int seq[11], at[11], stage[8], total = 0, direct = 0;
+  int nv;
   void init() {
-    for (int &i : seed) {
-      cin >> i;
-      assert(0 <= i && i < 11);
+    cin >> nv;
+    assert(nv == 0 || nv == 2);
+    for (int j = 0; j < 29; j++) {
+      if (nv == 2 && j == 2)
+        continue;
+      cin >> seed[j];
+      assert(0 <= seed[j] && seed[j] < 11);
     }
     assert(cin);
     int mask = 0, k = 0;
     for (int i : {7, 4, 5, 6, 0, 1, 2, 3}) {
       int start = i < 4 ? 3 * i : 12 + 4 * (i - 4);
-      int n = i < 4 ? 3 : i < 7 ? 4 : 5;
+      int n = i < nv / 2 ? 2 : i < 4 ? 3 : i < 7 ? 4 : 5;
       for (int j = start; j < start + n; j++) {
         int z = seed[j];
         if (!(mask >> z & 1))
@@ -209,6 +251,10 @@ struct Choice {
       if (stage[i] > k)
         break;
       int t = i < 4 ? 3 * i : 12 + 4 * (i - 4);
+      if (i < nv / 2) {
+        idx++;
+        continue;
+      }
       int a = at[w[t]], b = at[w[t + 1]], c = at[w[t + 2]];
       if (i < 4) {
         if (!M[a][b][c].valid)
@@ -225,7 +271,12 @@ struct Choice {
       auto row = [&](int i) -> const Row & {
         return M[at[w[i]]][at[w[i + 1]]][at[w[i + 2]]];
       };
-      total = mod(total + scale * combined(row(0), row(3), row(6), row(9)));
+
+      Row a =
+          nv == 2 ? vectorrow(U[at[0]][at[w[0]]], U[at[1]][at[w[1]]]) : row(0);
+      int both;
+      total = mod(total + scale * combined(a, row(3), row(6), row(9), both));
+      direct = mod(direct + scale * both);
       return;
     }
     for (int rest = mask; rest; rest &= rest - 1) {
@@ -246,7 +297,8 @@ int main() {
   int t;
   cin >> t;
   while (t--) {
-    vector<int> r(n);
+    vector<int> r(n + 1);
+    assert(V.back().nv == 2);
     int count;
     cin >> count;
     while (count--) {
@@ -257,9 +309,13 @@ int main() {
         continue;
       for (int i = 0; i < n; i++) {
         auto &x = V[i];
-        x.total = 0;
+        x.total = x.direct = 0;
         x.step(0, 2047, 1, 0);
         r[i] = mod(r[i] + sign * fac * x.total);
+        if (i == n - 1)
+          r[n] = mod(r[n] + sign * fac * (x.total + 2 * x.direct));
+        else
+          assert(x.direct == 0);
       }
     }
     for (int x : r)

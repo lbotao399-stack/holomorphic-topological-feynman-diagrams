@@ -1,4 +1,4 @@
-"""Five independent corrections on the separately balanced eight-plus-four family."""
+"""Six independent corrections on the separately balanced eight-plus-four family."""
 
 import subprocess
 from itertools import combinations
@@ -16,6 +16,9 @@ HIGH = [
     [[2, 2, 0], [-2, 2, 1], [-1, 2, -1], [1, -6, 0]],
     [[-1, 2, 0], [1, 2, -1], [2, 1, 2], [-2, -5, -1]],
     [[1, 0, 0], [0, 1, 0], [-1, 0, 1], [0, -1, -1]],
+    [[1, 0, 1], [-2, 1, 0], [0, -2, 2], [1, 1, -3]],
+    [[-1, 2, 0], [-2, 1, 1], [-2, 0, -1], [5, -3, 0]],
+    [[-2, 1, 2], [-1, 0, -1], [2, 1, 0], [1, -2, -1]],
 ]
 SEEDS = [
     [
@@ -67,6 +70,16 @@ SEEDS = [
         [9, 3, 5, 8],
         [10, 1, 2, 5],
         [0, 3, 5, 7, 9],
+    ],
+    [
+        [3, 9],
+        [2, 3, 7],
+        [4, 5, 0],
+        [6, 7, 5],
+        [8, 5, 3, 6],
+        [9, 5, 4, 2],
+        [10, 1, 3, 8],
+        [3, 4, 1, 10, 0],
     ],
 ]
 
@@ -123,18 +136,21 @@ def fusions(W):
 def main():
     if not __debug__:
         raise RuntimeError("Assertions required")
-    pol = nmod_mat([polynomial_row(h) for h in HIGH], P)
+    profiles = [polynomial_row(h) for h in HIGH]
+    pol = nmod_mat(profiles[:6], P)
     print("polynomial determinant modulo", P, int(pol.det()))
     assert pol.det()
     lines = [str(len(SEEDS))]
     for S in SEEDS:
-        assert list(map(len, S)) == [3] * 4 + [4] * 3 + [5]
-        assert [i for t in S[:4] for i in t[:2]] + [t[0] for t in S[4:7]] == list(
-            range(11)
-        )
+        nvec = 2 if len(S[0]) == 2 else 0
+        assert list(map(len, S)) == [3 - nvec // 2] + [3] * 3 + [4] * 3 + [5]
+        assert 2 * (sum(map(len, S)) - 11) - (11 - nvec) == 25
+        assert [i for t in S[nvec // 2 : 4] for i in t[:2]] + [
+            t[0] for t in S[4:7]
+        ] == list(range(nvec, 11))
         assert all(len(t) == len(set(t)) and all(0 <= i < 11 for i in t) for t in S)
         assert min(sum(i in t for t in S) for i in range(11)) >= 2
-        lines.append(" ".join(str(i) for t in S for i in t))
+        lines.append(str(nvec) + " " + " ".join(str(i) for t in S for i in t))
     lines.append(str(len(HIGH)))
     for h in HIGH:
         B = list(fusions(waves(h, LOW)))
@@ -160,13 +176,20 @@ def main():
             check=True,
         )
         out = subprocess.check_output([exe], input="\n".join(lines) + "\n", text=True)
-    A = nmod_mat([list(map(int, x.split())) for x in out.splitlines()], P)
-    assert A.nrows() == 6 and A.ncols() == 5
-    det = nmod_mat(A.tolist()[:5], P).det()
-    assert det
-    for row in A.tolist():
+    rows = [list(map(int, x.split())) for x in out.splitlines()]
+    assert all(len(row) == 7 for row in rows)
+    A = nmod_mat([row[:6] for row in rows], P)
+    bad = nmod_mat([prof + [row[-1]] for prof, row in zip(profiles, rows)], P)
+    assert bad.rank() == 7
+    assert A.nrows() == len(HIGH) and A.ncols() == 6
+    test = nmod_mat(A.tolist()[:6], P)
+    assert test.det()
+    assert nmod_mat(profiles, P) * (pol.inv() * test) == A
+    for row in test.tolist():
         print(*row)
-    print("first five rows determinant modulo", P, int(det))
+    print("boundary determinant modulo", P, int(test.det()))
+    print("additional profiles checked", len(HIGH) - 6)
+    print("augmented rank with reversed relative sign", bad.rank())
 
 
 if __name__ == "__main__":
