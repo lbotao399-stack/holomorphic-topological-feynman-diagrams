@@ -1,5 +1,7 @@
 # Transverse Gaussian concentration: a nonzero logarithmic width correction
 
+**Physical parity correction.** In the even-block attached graph, the direct exterior chord `r0` is **D**, not N; both exterior ear legs are N. This supplies the shared-vertex switch sign and multiplies the two surviving singleton faces by the same sign. The magnitudes and the oriented Gram/tomography formulas are unchanged. The local detached one-block coarea calculations themselves do not use an exterior label.
+
 Use the native active K4 block with singly reflected 01, source (-1,1,0,0), and fixed articulation real slice x0=0. An inverse-width vector b refers to the norm in the leading small shared-width coarea, not to the marker width itself. Write E_unmarked for its signed original unmarked detached coefficient, of magnitude 1/9. Then for a transverse small *passive* inverse width η,
 \[
  T_E(1,\eta,0)=\frac{15}{32}E_\mathrm{unmarked}
