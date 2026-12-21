@@ -65,3 +65,9 @@ Save static or rebuilt rows as array rows.json; run node solve_unrestricted_ten_
 3. This certificate alone is a ten-loop result, not an assertion for every even graph in the family.
 
 An independent cold execution recomputed **all 47 source rows** in three disjoint ranges. The first 46 matched the immutable table exactly and the last row matched the full-check value. The recomputed array gave a unit pivot rank of 46 and the same nonzero pair ((714319,395639)). The rank plus the rational degree bounds exclude exactness in characteristic zero; the two residues are finite-field coordinates, not approximations to the period.
+
+## Independent second good prime
+
+All 47 signed source rows were generated at p=1000033 in a separate source run. The [immutable second-prime data](unrestricted_ten_loop_compact_class_p1000033_rows.json) give rank 46, compact coordinates (665996,443894), and an exact zero extra-row residual. The source and compact normalization are unchanged. Independently at the parent level, the exact final solve was replayed and both z=16 and z=47 were regenerated from the signed graph, including the extended nested degree checks at z=47. All coordinates in both rows matched exactly. The first prime above was independently regenerated for all 47 rows.
+
+Run `node solve_unrestricted_ten_loop_compact_class.js unrestricted_ten_loop_compact_class_p1000033_rows.json 1000033`; use `node sample_unrestricted_ten_loop_compact_class.js 1000033 47 47 check` for the heldout. This corroborates the characteristic-zero nonzero class; it is neither floating-point agreement nor an arithmetic claim about a fully definite period.
