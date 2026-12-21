@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 tmpdir=$(mktemp -d)
 trap 'rm -rf "$tmpdir"' EXIT
-for name in physical transfer direct
+for name in physical transfer direct k3 estring usp ewheel
 do
     python3 -IB "$name.py" | cmp - "$name.log"
     printf '%s PASS\n' "$name"

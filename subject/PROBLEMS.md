@@ -164,6 +164,8 @@ Nonlinear further-twisted local primitive of the two-loop density; does the mixe
 
 2026-12-21 — The [two mixed hexagons](../explore/type-i/exceptional/measure.md) separately give $\lambda/(g\rho^2)=-1/6$ in the strict interval model. The gauge hexagon then gives $\lambda^3/(g\hbar^2)=1/(14\,155\,776\pi^{10})$, using no downstairs magnetic normalization. [Direct simplex sums](../explore/type-i/exceptional/measure.log).
 
+2026-12-21 — [K3 wall reduction](../explore/sugra-11d-qme/walls/k3.md) matches the six-dimensional gauge and gravitational indices separately. At a charge-$Q$ small instanton the [Thom reduction](../explore/sugra-11d-qme/walls/estring.md) gives the full local E-string anomaly. [Circle weights](../explore/sugra-11d-qme/walls/usp.md) fix each magnetic source. On a complex threefold, the [two free wheels and tensor exchange](../explore/sugra-11d-qme/walls/ewheel.md) agree on every even background wave. [196 charge assignments](../explore/sugra-11d-qme/walls/k3.log), [120 proper splits](../explore/sugra-11d-qme/walls/usp.log), [6561 tree components](../explore/sugra-11d-qme/walls/ewheel.log). The magnetic source and physical tangent trace are inputs.
+
 **C5 (Defect families)** [partial] (Paper III)
 Higher couplings of the quantum line from ordered Ward integrals; other defect families admitting the construction.
 
