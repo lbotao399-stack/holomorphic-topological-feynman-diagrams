@@ -2,6 +2,8 @@
 
 The [constant rank-five disk](top.md) extends for every exchange-even sextic. The [closed descendants](descendants.md) include a family on all negative diagonals, with a [ten-gauge disk of value 50](descent.md#a-ten-gauge-measurement) at level two in the stated trace convention.
 
+The [six higher primitive disks](higher/) coexist through order five, including their mixed terms. This gives a [necessary and sufficient condition](higher/README.md#criterion-for-all-ordered-trace-disks) for the ordered trace family. The [smallest nontrivial representation](higher/trace.md) has dimension 8091. [All seven primitive Fourier series](higher/series.md).
+
 At [order five](order5.md) the two integrated differential ranks are $3,67$ in a space of dimension 70. The [colour calculation](fifth.md) proves the reduction to these currents. [Two mixed hexagons](measure.md) fix the pure gravitational quintic in the chosen mixed representative. With the strict interval vertices they reproduce the eleven-dimensional bulk coupling independently of the downstairs normalization.
 
 At [order four](ward4.md) the obstruction space has dimension four. A fifth-order identity forces the four graph coefficients to vanish. The seven-trivector interval coupling stays fixed. [Colour tensors through length thirteen](fourth.md), [direct trace separation](fourth.md#restriction-to-sixteen-dimensional-rotations), [integrated dimensions](current4.log) and [Ward determinant](ward4.log).

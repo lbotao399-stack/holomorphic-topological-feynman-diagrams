@@ -35,4 +35,6 @@ $$
 
 The [level-two disk test](../exceptional/octic/index.md) gives an independent meaning to the first row. For the candidate colour $8![Z]_8$, this coefficient multiplies the primitive third-order obstruction. Subtracting the two adjoint terms leaves only products of quadratics. Their first mixed Fourier coefficient reproduces the [two ten-gauge readings](../exceptional/octic/waves.md).
 
+The [full series of primitive coefficients](../exceptional/higher/series.md) extends the calculation to degrees twelve through thirty. In the single lattice block with all 24 oscillator towers the $q^1$ trace agrees in every positive degree with that of $3875\oplus17\cdot248$.
+
 [Direct charge products](spin.py) and [replay](spin.log) sum the two parities separately, without using the triple product to generate the charges.

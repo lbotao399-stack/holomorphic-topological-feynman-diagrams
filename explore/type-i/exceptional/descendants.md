@@ -2,7 +2,7 @@
 
 Use the type I projection of [Costello–Li (76)](https://arxiv.org/pdf/1905.09269#page=32) on flat $\mathbb C^5$ with gauge algebra $\mathfrak e_8\oplus\mathfrak e_8$. The closed field $B_{r,\ell}$ is the form dual by volume to a polyvector of rank $k=5-r$ and level $\ell\ge0$, with $k+\ell$ odd. Its weight is $r$ and length $r-1-2\ell$. On each diagonal $s=r-\ell$ this retains all its components. The primary vector, trivector and constant rank-five field occur at $s=4,2,0$.
 
-**The local integrated solution through order five extends to these fields.** It retains the [exceptional terms](order5.md), any exchange-symmetric [top sextic](top.md), and the [mixed trace disks](descent.md) with independent coefficients for every $s<0$. The proof applies through any order for which the underlying two-primary solution is known. For $s<0$ the choice of first disks matters. This result does not prescribe arbitrary primitive higher traces on these diagonals.
+**The local integrated solution through order five extends to these fields.** It retains the [exceptional terms](order5.md), any exchange-symmetric [top sextic](top.md), and the [mixed trace disks](descent.md) with independent coefficients for every $s<0$. The proof applies through any order for which the underlying two-primary solution is known. For $s<0$ the choice of first disks matters. The [higher primitive calculation](higher/README.md#criterion-for-all-ordered-trace-disks) classifies the ordered trace choices through fifth order. Precisely the two primitive octic coefficients must vanish.
 
 ## First disks
 
