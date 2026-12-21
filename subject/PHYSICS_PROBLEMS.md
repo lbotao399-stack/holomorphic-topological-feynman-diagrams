@@ -65,12 +65,14 @@ Source links use PDF page numbers. The baseline records what was left open in th
 
 ### 7. The two-loop protected ABJM mixing matrix at any length
 
-**0/100** · [Bianchi (6.1)–(6.3)](https://arxiv.org/pdf/2608.27701v1#page=17) infers the answer through dimension four and [tests it at five](https://arxiv.org/pdf/2608.27701v1#page=21). [The proposed effective-operator derivation](https://arxiv.org/pdf/2608.27701v1#page=22) addresses rapid trace and color growth. [The rank-two spectral solution (5)](https://arxiv.org/pdf/2609.05653v1#page=2) takes the mixing rule as input.
+**100/100** · [Bianchi (6.1)–(6.3)](https://arxiv.org/pdf/2608.27701v1#page=17) infers the answer through dimension four and [tests it at five](https://arxiv.org/pdf/2608.27701v1#page=21). [The proposed effective-operator derivation](https://arxiv.org/pdf/2608.27701v1#page=22) addresses rapid trace and color growth. [The rank-two spectral solution (5)](https://arxiv.org/pdf/2609.05653v1#page=2) takes the mixing rule as input.
 
 - **20** Construct an operator on gauge-invariant polynomials with the proposed Young-diagram matrix elements.
 - **45** Prove a complete bound on the color operators allowed by two-loop diagrams, including disconnected insertions.
 - **75** Fix their action at arbitrary length from exact diagram data with no undetermined operator.
 - **100** Derive the full result for both gauge ranks and all trace structures in the source scheme, with finite-rank null relations, planar limit and an independent check beyond dimension five.
+
+[All-length derivation](physics/abjm/mixing.md) · [Reconstruction](physics/abjm/mixing.log) · [Independent Wick contractions](physics/abjm/mixing_wick.log). The interacting three-line block is a single-trace tree. The five possible color operators reduce to three nonzero coefficients from (4.27) and the last entry of (4.28). All 121 dimension-six entries agree as polynomials in both ranks. The source supplies the low-dimension spacetime integrals.
 
 ### 8. Odd loops of the planar six-point ABJM amplitude
 

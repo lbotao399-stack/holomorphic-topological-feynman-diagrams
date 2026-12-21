@@ -2,6 +2,7 @@
 
 The calculations here run from local operators to the gravitational action.
 
+* [Two-loop scalar two-point functions at all lengths](mixing.md), [reconstruction from dimension three and four](mixing.log) and [direct finite-rank contractions through dimension six](mixing_wick.log).
 * [Rank-dependent states at every rank](fortuity.md), [their protected pair products](pairs.md), [the collision condition](collision.md) and [the full zero-flux calculation at $x^3$](cubic.md).
 * [Scalar trace relations at level two](relations.md) and [charged states from localization and current multiplets](completion.md).
 * [All-order flavour contacts at one root](contacts.md) and [the full repeated-input module](blocks.md).
