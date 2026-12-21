@@ -6,7 +6,7 @@ $$
  +\underbrace{\frac{195013432425244}{212238718696695338106834375}}_{
     h=4,\ L=2,\ \text{series-parallel}} .
 $$
-The [second term](interval_sp.md) consists of two graphs. Adding [the seven tetrahedral pairs](interval_k4.md) and [four pairs with both ghosts on one edge](interval_pairs.md) accounts for thirteen integrals at $h=4$. There remain seven integrals at $h=3$ and 82 at $h=4$. The [degree-thirteen line result](quantum.md) is independent of these computations. A comparison with the bulk would also test the endpoint relation beyond its [proved order](endpoint-stokes.md).
+The [second term](interval_sp.md) consists of two graphs. Adding [the seven tetrahedral pairs](interval_k4.md) and [four pairs with both ghosts on one edge](interval_pairs.md) accounts for thirteen integrals at $h=4$. There remain seven integrals at $h=3$ and 82 at $h=4$. The [degree-thirteen line result](quantum.md) is independent of these computations. The [all-order relation](interval_all.md) fixes the sum of all shifts from the difference of the bulk and line coefficients. The individual integrations give an independent test.
 
 ## Word projections
 

@@ -52,6 +52,9 @@ checks the terms at two loops through determinant power nineteen.
 The [point-split interval](../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/endpoint.md)
 reproduces these coefficients from the affine Yangian and the two
 endpoint integrals under the stated local prescription.
+The [two-ghost relation](../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/interval_all.md)
+holds at every order with arbitrary time-independent holomorphic
+jets, before projecting to a fixed word length.
 
 For the [supported formal-disc model](formal.md), the
 [filtration](filtered.md) and [rotation argument](rigidity.md)
