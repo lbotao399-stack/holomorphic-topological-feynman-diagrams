@@ -6,7 +6,7 @@ $$
  +\underbrace{\frac{195013432425244}{212238718696695338106834375}}_{
     h=4,\ L=2,\ \text{series-parallel}} .
 $$
-The [second term](interval_sp.md) consists of two graphs. Adding [the seven tetrahedral pairs](interval_k4.md) accounts for nine integrals at $h=4$. There remain seven integrals at $h=3$ and 86 at $h=4$. The [degree-thirteen line result](quantum.md) is independent of these computations. A comparison with the bulk would also test the endpoint relation beyond its [proved order](endpoint-stokes.md).
+The [second term](interval_sp.md) consists of two graphs. Adding [the seven tetrahedral pairs](interval_k4.md) and [four pairs with both ghosts on one edge](interval_pairs.md) accounts for thirteen integrals at $h=4$. There remain seven integrals at $h=3$ and 82 at $h=4$. The [degree-thirteen line result](quantum.md) is independent of these computations. A comparison with the bulk would also test the endpoint relation beyond its [proved order](endpoint-stokes.md).
 
 ## Word projections
 
@@ -135,7 +135,7 @@ $$
  \frac{(\widetilde P-27\lambda\widetilde D)\prod_{i=1}^{9}(U A_i)}
       {(U+\lambda S)^{31/2}} .                                  \tag{2}
 $$
-Here $\Omega_{13}$ is positive projective volume including $\lambda$. The numerator has degree 49. Each $U A_i$ is polynomial by the bordered Kirchhoff determinant. The two terms converge separately by the preceding sector argument for three means and for one mean with one pair. Each collected monomial therefore passes the [lowest-degree test](../../../../circuit-general/three-point-periods/). The [graph matching](interval_four.log) places all 44 terms on 29 of the fifty four-input graphs. Thus (2) uses exactly the [bulk scalar map](soft_core.md#the-two-rational-coordinates) and takes values in $\mathbb Q+\mathbb Q\pi^2$. After [two series-parallel pairs](interval_sp.md) and [seven tetrahedral pairs](interval_k4.md), the sum on 35 pair graphs remains open.
+Here $\Omega_{13}$ is positive projective volume including $\lambda$. The numerator has degree 49. Each $U A_i$ is polynomial by the bordered Kirchhoff determinant. The two terms converge separately by the preceding sector argument for three means and for one mean with one pair. Each collected monomial therefore passes the [lowest-degree test](../../../../circuit-general/three-point-periods/). The [graph matching](interval_four.log) places all 44 terms on 29 of the fifty four-input graphs. Thus (2) uses exactly the [bulk scalar map](soft_core.md#the-two-rational-coordinates) and takes values in $\mathbb Q+\mathbb Q\pi^2$. After [two series-parallel pairs](interval_sp.md), [seven tetrahedral pairs](interval_k4.md) and [four same-edge pairs](interval_pairs.md), the sum on 31 pair graphs remains open.
 
 Run with python-flint, SymPy and NetworkX.
 
@@ -143,4 +143,5 @@ Run with python-flint, SymPy and NetworkX.
 python3 -IB interval_four.py | cmp - interval_four.log
 python3 -IB interval_sp.py | cmp - interval_sp.log
 python3 -IB interval_k4.py | cmp - interval_k4.log
+python3 -IB interval_pairs.py | cmp - interval_pairs.log
 ~~~
