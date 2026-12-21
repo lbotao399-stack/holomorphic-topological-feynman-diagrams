@@ -1,5 +1,7 @@
 # Quantitative high-frequency decay at actual scaled width with Lipschitz core profiles
 
+**Later exact result.** For this particular graph, [the full cutoff-removed finite-width response](SIMPLE_PROFILE_EXACT_FINITE_WIDTH.md) equals the localized kernel for every core width below the anchor height. The bounds below remain valid but are not the strongest result for this topology; the exact theorem does not apply at finite Schwinger cutoffs.
+
 For the named noncollapsed simple K4-plus-outer-triangle physical graph, keep the fixed source and fixed D/N assignment, even core marker profiles supported in [−δ,δ] with sup norm at most one and equal to one at zero, and the scale family δ/A=ρ<1. Assume now that the four **actual core profiles in dimensionless position** are Lipschitz, with finite sum of Lipschitz constants L_ρ (scaled tents are examples, with L_ρ=4/ρ). Then for the true joint-cutoff-removed profile multiplier, in the normalization of [SIMPLE_PROFILE_MELLIN_INVERSE.md](SIMPLE_PROFILE_MELLIN_INVERSE.md),
 
     |m_ρ(ξ)| ≤ C (1+L_ρ) (log |ξ|)^8 / |ξ|       for |ξ|≥e²,
