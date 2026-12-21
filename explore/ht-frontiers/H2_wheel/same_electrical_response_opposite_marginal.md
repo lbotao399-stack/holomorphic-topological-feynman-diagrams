@@ -1,0 +1,12 @@
+# Same full electrical three-terminal response, opposite physical marginal signs
+Exact counterexample to a response-only criterion for the D4-averaged projected H2/T1 wheel. Scope: opposite-spoke complete two-rate marginal (edge indices 3 and 5), retaining six positive rates. Does not claim sign of the final five-dimensional shape integral.
+
+Deleting those spokes leaves two independent trivalent stars at vertices 2 and 4, with common terminal set (0,1,3). Eliminating a star with conductances (x0,x1,x3) gives terminal triangle (x0 x1/s,x0 x3/s,x1 x3/s), s=x0+x1+x3, and multiplies the rooted determinant by s. The inverse is rational: for triangle conductances (a,b,c), use star (S/c,S/b,S/a), S=ab+ac+bc. Thus the retained network determines an effective triangle by summing the contributions from both stars, but that triangle does not fix the relative splitting into the two stars.
+
+Choose retained rates from (10,10,19990,1,19980,20,1,10000), where entries 3 and 5 are disregarded because those spokes are integrated. Its exact effective triangle in channels (01,03,13) is
+(30961009/2999100, 31960009/2999100, 39980029991/5998200).
+The complete physical D4-average marginal has strictly positive sign at this shape. Instead assign half of this triangle to each of the two stars, and reconstruct each star by the inverse formula. This gives six different positive rational retained rates and the **identical** terminal triangle and Schur matrix. After dividing each full determinant by its positive product of satellite diagonal factors, the four coefficients in A+Bu+Cv+Duv agree individually, not just the correlation. In particular parameter z agrees exactly and equals 1598402798081259460081/1603437924511173118081. The complete two-spoke marginal at this equal split is strictly negative.
+
+The replay checks the full determinant coefficient identity in exact rationals, then computes the two complete marginal signs using exact outward square-root and arctangent bounds. Integer normalization of the two retained shapes, separately for evaluation, is purely projective and preserves sign; the response equality is checked on the original unscaled rational shapes. This proves that *even complete star–triangle electrical reduction through the natural three-terminal separator loses sign-relevant tensor information*. The projected Wick weights retain internal topology/shape data. No conclusion about integrated sign on the whole domain follows.
+
+Replay: same_electrical_response_opposite_marginal_replay.py.
