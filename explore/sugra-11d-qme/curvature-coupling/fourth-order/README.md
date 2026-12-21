@@ -1,6 +1,8 @@
 # Fourth order at the eleven-dimensional origin
 
-Independent Ward replay against [the source checkout](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/tree/a1dc46a2f5eaa455c510a14ff6879061e005c84d). The calculations use the flat holomorphic full-wedge heat contacts, no one-loop vertex, the scalar-free density lifts, and the volume and signs of the [third-order comparison](../third-order/comparison.md). The heat contact identity and translation cohomology comparison are inputs. The [degree-fourteen vanishing](../third-order/uniqueness/ambiguity.md) makes the class independent of the third primitive in the given grading. The [subdivision identity](subdivision.md) kills every linear vector insertion in the complete positive-loop contact. The [relative comparison](STRONG.md) allows the third primitive to obey the same derivative bounds as the second. This puts the fourth-order residual directly in a relative group of dimension at most $4\,175\,046$ by the [ten-operator calculation](endpoint.md). The [degree-thirteen vanishing](eight/) makes the passage to absolute cohomology injective on this group. The [first-jet filtration](pencils/) reduces the associated degree-seventeen calculation to common-factor pencils whose transverse quadratic has rank at most two. In the polynomial complex the [fixed-count calculation](affine/) proves that solving the equations with one, three, five and seven form letters is sufficient. The [origin comparison](affine/origin.md) gives a separate bound on the form counts of punctured primitives that lift. Fourth-order cancellation remains open.
+Independent Ward replay against [the source checkout](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/tree/a1dc46a2f5eaa455c510a14ff6879061e005c84d). The calculations use the flat holomorphic full-wedge heat contacts, no one-loop vertex, the scalar-free density lifts, and the volume and signs of the [third-order comparison](../third-order/comparison.md). The heat contact identity and translation cohomology comparison are inputs. The [degree-fourteen vanishing](../third-order/uniqueness/ambiguity.md) makes the class independent of the third primitive in the given grading. The [subdivision identity](subdivision.md) kills every linear vector insertion in the complete positive-loop contact. The [relative comparison](STRONG.md) allows the third primitive to obey the same derivative bounds as the second. This puts the fourth-order residual directly in a relative group of dimension at most $4\,175\,046$ by the [ten-operator calculation](endpoint.md). The [degree-thirteen vanishing](eight/) makes the passage to absolute cohomology injective on this group. The [first-jet filtration](pencils/) reduces the associated degree-seventeen calculation to common-factor pencils whose transverse quadratic has rank at most two. In the polynomial complex the [fixed-count calculation](affine/) proves that solving the equations with one, three, five and seven form letters is sufficient. The [origin comparison](affine/origin.md) gives a separate bound on the form counts of punctured primitives that lift. For a candidate with all derivative and Ward conditions it suffices to test the [single five-form equation](rank-four/#a-single-equation-in-the-full-ward-complex) on unrestricted momenta.
+
+On momentum lists spanning a four-plane, the [fourth residual is nonzero](rank-four/) and the [projected correction](rank-four/separate.md) is unique. A [Hodge integral](rank-four/hodge/) solves the restricted scalar equations at every order. Full five-dimensional cancellation remains open.
 
 ## The fourth coefficient
 
@@ -121,13 +123,14 @@ In particular $\dim H^{17}(E)_{25}\le4\,175\,046+18\,096=4\,193\,142$. For the r
 
 ## Replay
 
-Run here with Python 3, `python-flint`, a C++17 compiler and a SHA-256 checksum utility.
+Run here with Python 3.10 or newer, NumPy, `python-flint`, Clang with C++17 support and a SHA-256 checksum utility.
 
 ```sh
 python3 -I -B check.py | cmp - check.log
 python3 -I -B strong.py | cmp - strong.log
 python3 -IB endpoint.py | cmp - endpoint.log
 bash affine/replay.sh
+bash rank-four/replay.sh
 c++ -O3 -std=c++17 seven.cpp -o /tmp/strict-seven
 /tmp/strict-seven < seven.txt | cmp - seven.log
 bash eight/replay.sh | cmp - eight/verify.log
