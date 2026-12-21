@@ -1,0 +1,6 @@
+# Exact endpoint count on the joined four-terminal minimum
+
+Along the identified older minimum where `0 < α=1−1/b ≤ .010`, the actual physical source has exactly two distinct real phase roots: its known negative double minimum, and one positive simple root. The conclusion is for pins **on that branch**, not for the full rectangle in the pin parameters or for other components.
+
+Use the [exact division by the known double zero](actual_double_zero_tilted_primitive.md), [right endpoint finite-part criterion](double_division_right_tail_criterion.md), and [the normalized endpoint density](endpoint_subtracted_full_density.md). The [literal overlap with the older finite component](../four_terminal_bridge/older_minimum_elliptic_tube_099615.md) is already certified. The physical rail condition is essential: one must not reuse an unrestricted rectangular α–D bound. The standalone `verify_endpoint_physical_rail.py` uses rational and Bernstein bounds to exclude 97 nonphysical tiles and certify 183 physical-rail tiles with 732 auxiliary boxes. The strict scaled inequalities are J₀(.60)<−.0230003, J₀(.82)>.00004613 and J₁<−.0176949; the positive origin sign is separately asserted in the same script. A cold replay exited successfully. This does not assert a root count for intermediate or unrelated pins.
+
