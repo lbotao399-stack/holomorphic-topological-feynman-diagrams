@@ -1,6 +1,6 @@
 # Tighter brackets and a fixed-source amplitude
 
-> **Audit notice: fourteen-loop coefficient box under correction.** The old fourteen-loop enclosure used one rather than two copies of the exact first jet in its normalized fifth coefficient. Its independent exact numerator anchor already used the correct factor. The old enclosure and derived fourteen-loop numerical thresholds and crossing claims are temporarily withdrawn pending exact replay with the corrected enclosure. The separately certified ten-, twelve-, and sixteen-loop phases and crossings not involving fourteen loops do not use this coefficient.
+> **Superseded fourteen-loop numeric evidence.** The missing fifth-coefficient term is corrected in the [erratum and cold phase replay](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/research/ht-kernel-frontiers-20261220/explore/ht-frontiers/physical_even_path_obstructions/n14_complete_source_phase/C5_ERRATUM_AND_REPAIRED_PHASE.md). The old numerical brackets below are historical, not the corrected certificates. Corrected upper-branch pair results are in [the new replay](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/research/ht-kernel-frontiers-20261220/explore/ht-frontiers/physical_even_path_obstructions/n16_source_recovery_design/CORRECTED_FOUR_LOOP_CROSSINGS.md).
 
 Using the same exact directed box, the two reciprocal-gauge boundary values satisfy
 ```
