@@ -1,16 +1,16 @@
 # Uniform log-detuned transition at the diagonal reciprocal-shell tie
 
-Let C(b,ρ)=D_{diag(1,b)}(ρ)−ρ²F_med,diag(1,b)(ρ²), with the same fixed-height real average. There is ε>0 such that uniformly for b∈[1−ε,1+ε] and ρ↓0,
+Let C(b,ρ)=D_{diag(1,b)}(ρ)−ρ²F_med,diag(1,b)(ρ²), with the same fixed-height real average and the corrected horizontal Watson coefficient. There is ε>0 such that uniformly for b∈[1−ε,1+ε] and ρ↓0,
 C(b,ρ) = C_v(b)ρ^(3/2)e^(−2π/(√bρ))[1+O_{C¹(b)}(ρ)]
          − C_h ρ^(5/2)e^(−2π/ρ)[1+O_{C¹(b)}(ρ)] + E_gap,
-C_v(b)=5π²/(9 b^(1/4)), C_h=26π/27,
+C_v(b)=5π²/(9 b^(1/4)), C_h=61π/54,
 and |E_gap|+|∂_b E_gap|≤C e^(−(2π+δ)/ρ) for a fixed δ>0 and small ρ. Here the C¹ error inside brackets is after factoring the indicated exact exponential and its prefactor, not a bound on differentiation of the exponential itself. This superposes the two physical reciprocal shells and is neither a statement about the location of Borel singularities nor a zero of D_Q itself.
 
 Define s=(2π/ρ)(b^−1/2−1)−log(1/ρ). Uniformly for bounded s,
-C(b(s,ρ),ρ)/[ρ^(5/2)e^(−2π/ρ)] = (5π²/9)e^−s−26π/27+O_{C¹(s)}(ρ log(1/ρ)),
+C(b(s,ρ),ρ)/[ρ^(5/2)e^(−2π/ρ)] = (5π²/9)e^−s−61π/54+O_{C¹(s)}(ρ log(1/ρ)),
 where b(s,ρ)=[1+(ρ/(2π))(log(1/ρ)+s)]^−2. Thus the transition occurs on the **horizontal-dominant side** b<1, displaced by order ρ log(1/ρ), not right at the reciprocal shell tie. For every sufficiently small ρ there is exactly one simple zero b_crit(ρ) in this fixed shape neighborhood for the actual-minus-median correction. It satisfies
-s_crit=log(15π/26)+O(ρ log(1/ρ)),
-b_crit(ρ)=1−(ρ/π)[log(1/ρ)+log(15π/26)] + O(ρ² log²(1/ρ)).
+s_crit=log(30π/61)+O(ρ log(1/ρ)),
+b_crit(ρ)=1−(ρ/π)[log(1/ρ)+log(30π/61)] + O(ρ² log²(1/ρ)).
 The correction is negative below and positive above this b_crit within the neighborhood.
 
 ## Why the two fixed-shell computations are legitimately uniform together
@@ -18,4 +18,4 @@ Keep both reciprocal axis pairs in the exact mode-wise physical–median decompo
 
 For each of the two retained pairs the massive x-contour saddle uses a fixed y cutoff, a fixed mass-one versus next-mass gap, and bounded common complex neighborhoods of the local multipliers for b near one. The Feynman simplex is compact and all source positions, Gaussian saddle coefficients, phase derivatives, and mass-one pole slopes vary smoothly in b. The previous computations of first nonzero coefficients use phases 2π times integer projections, exactly independent of b along either axial branch. Consequently the vanished leading horizontal moments remain zero after differentiation, and the retained saddle expansions have uniform remainder O(ξ⁻¹) relative to the first nonzero coefficient, including one b derivative after factoring the exact e^−ξ and ξ-power. This can be seen directly by the same residue/Taylor proof with ξ=2πλ(b)/ρ: differentiating the smooth integrand coefficients and the Gaussian-scaled expansion preserves the integrable polynomial majorants; differentiating ξ⁻¹ costs only O(ξ⁻¹) since λ'/λ bounded. The m2 contribution on the vertical pair is one relative ρ order smaller and uniformly so, while on the horizontal pair it was already incorporated in C_h. Differentiation of the longer-mode contour bound may cost polynomial factors in |k| and ρ⁻¹, absorbed by decreasing δ. For the Borel massless rays in these estimates the contour side can be kept fixed under b variation; uniform denominator separation on the ray and ellipticity show the same differentiated exponential bound. This justifies the two-shell C¹ statement rather than an interchange of two one-sided fixed-shape asymptotics.
 
-To prove uniqueness, divide by the horizontal physical scale. On bounded s the displayed C¹ expansion has negative s derivative bounded away from zero near s_* = log[(5π²/9)/(26π/27)]. It has opposite signs at s_*±η for fixed small η. Outside a sufficiently large fixed bounded s interval, the ratio of positive to negative shell terms is [C_v(b)/C_h]e^−s(1+O(ρ)); one term dominates uniformly there because C_v(b) stays bounded above and below. The gap is smaller than the horizontal term uniformly on the fixed b neighborhood, so it cannot create extra zeros. The remaining bounded interval away from s_* is resolved by the leading limiting signs. This proves exactly one simple zero and the stated asymptotics, with no claim that the actual amplitude D changes sign there.
+To prove uniqueness, divide by the horizontal physical scale. On bounded s the displayed C¹ expansion has negative s derivative bounded away from zero near s_* = log[(5π²/9)/(61π/54)]. It has opposite signs at s_*±η for fixed small η. Outside a sufficiently large fixed bounded s interval, the ratio of positive to negative shell terms is [C_v(b)/C_h]e^−s(1+O(ρ)); one term dominates uniformly there because C_v(b) stays bounded above and below. The gap is smaller than the horizontal term uniformly on the fixed b neighborhood, so it cannot create extra zeros. The remaining bounded interval away from s_* is resolved by the leading limiting signs. This proves exactly one simple zero and the stated asymptotics, with no claim that the actual amplitude D changes sign there.
