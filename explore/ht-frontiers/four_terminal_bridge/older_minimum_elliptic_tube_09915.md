@@ -1,0 +1,5 @@
+# Older physical minimum graph through t=.9915
+
+The tightened exact curved elliptic tube .988–.9915 passed all seven rational checks. In affine K∈[-1,1] for k=t/(1+t), z-center endpoints .97500,.98155 and quadratic correction −.00005(1−K²); phase-center endpoints −16.052,−19.092 and correction (.232+.047K)(1−K²). Transverse widths .000027 in z and .105 in phase. Phase weight exp(−λξ) with λ=(11456−968K−72K²)/200000. At t=.988 the new section is contained in the previous .988 face (phase center shift .002 and total halfwidth .107<.11), so this is the same older branch.
+
+The smallest exact phase derivative margin exceeds 9.05e−12 against 1e−13 guard; weighted curvature >8.94e−11. Physical F_k>.02489 and F_z<−.003242 show b'(t)<0; C>0 persists. Exact trimmed Horner model loss <7.91e−26, analytic tail <7.60e−26, all positivity and ratio edge checks EXIT 0. Its finite endpoint α≈.01845 is still outside the quantified α≤.010 endpoint window. The remaining proposed tubes are separately pending. No all-real count is inferred.
