@@ -50,4 +50,27 @@ At any fixed physical r, the leading \(\xi^7\) coefficient is nonzero constant. 
 
 Similarly at fixed positive g, coefficients of \(\xi^j\) have degree at most \(7-j\) in r. If the ordinary discriminant in r is identically zero due to permanent repeated factors, remove identically present \(\xi=0\) factors and take the monic squarefree part of the source polynomial over \(\mathbb R(r)\). The resulting monic factors in fact belong to \(\mathbb R[r][\xi]\) by Gauss's primitive polynomial lemma (the original polynomial is monic after constant leading rescaling). Every root of the original polynomial is O(r) for large positive real r by monic coefficient scaling \(\xi/r\), so each coefficient in a monic factor of degree d, being an elementary symmetric sum of a subset of roots, has degree at most \(d-j\) in r. The monic squarefree part then has discriminant degree≤d(d−1), endpoint degree≤d, and both are nonzero polynomials. This gives at most \(d^2\le49\) exceptional real r along a fixed g slice, even in the permanently repeated case. Outside them, multiplicities remain the tags from the original squarefree factorization. This finite upper bound is not a computation of offending values or eventual root counts.
 
-An independent exact cleared-integer check evaluated the cubic discriminant identity at the seven distinct integer r values from 0 through 6; both cleared sides have degree at most six. This verifies the stated identity without numerical discriminant root solving.
+
+## Stronger arithmetic refinement: even discriminant, at most 28 positive-source-scale candidates
+
+For each fixed r, put the source centroid variable \(x=\xi+r y\), and \(W=V_r-r\) as above. Then the whole **finite** source polynomial, not just its leading scaling part, is
+\[
+ \widehat Q(r,x,y)=Q(r,x-r y,y)=\mathbb E\,R_r(x+yW),
+ \qquad R_r(q)=\sum_k S_k(r)q^k.
+\]
+The exact symmetric law \(W\overset{d}{=}-W\) makes \(\widehat Q\) a polynomial in \(y^2\). Translation invariance of the ξ discriminant implies
+\(\operatorname{Disc}_\xi Q(r,\xi,y)=\operatorname{Disc}_x\widehat Q(r,x,y)\), hence the discriminant is an **even** polynomial in y. Together with its degree exactly 42, this gives degree exactly 21 in \(y^2\) and no more than 21 distinct positive y collision candidates. The original \(\xi=0\) endpoint polynomial is not centered and still has degree at most (indeed exactly) 7 in y. Therefore the earlier fixed-r upper bound sharpens from 49 to **28 real positive candidate scales** where positive-source topology can change. This is a bound on candidates, not realized physical bifurcations. The separate fixed-g bound in r is unchanged without an additional r symmetry.
+
+The exact limiting discriminant has another simple factorization. If \(G(w)=w^3+bw^2+cw+d\) is the centered cubic above, the limiting monic seven-root polynomial is \(xG(x^2)\). Intra-pair differences \(+\sqrt{w_j}\) versus \(-\sqrt{w_j}\) contribute \(64\prod_j w_j=-64d\); differences to x=0 contribute \(d^2\); the cross-pair terms give \(\operatorname{Disc}(G)^2\). Thus
+\[
+ \operatorname{Disc}(xG(x^2))=-64d^3\operatorname{Disc}(G)^2 .
+\]
+In particular the nonzero leading coefficient of \(\Delta_\xi Q\) in y is precisely \(-64\ell_7^{12}d^3\operatorname{Disc}(G)^2\); its \(y^{41}\) coefficient vanishes and in fact all odd-degree coefficients vanish by the exact centered symmetry.
+
+The centroid of the seven algebraic source roots, counted with multiplicity, is exactly \(-r y-S_6(r)/(7\ell_7)\) by Vieta. More precisely, if \(z_j\) is any one of the seven simple roots of \(H_7(z)=\mathbb E(z+V_r)^7\), its corresponding large-y actual root is
+\[
+ \xi_j(y)=y z_j-\frac{S_6(r)}{7\ell_7}+O(y^{-1}),
+\]
+the same real constant displacement for every root. This follows directly from \(H'_7=7H_6\) in the simple-root implicit derivative. These formulas describe exact finite polynomial structure and asymptotic source zeros, not arithmetic independence of fixed period values.
+
+An independent exact cleared-integer check evaluated the cubic discriminant identity at the seven distinct integer r values from 0 through 6; both cleared sides have degree at most six. The full seventh-degree centered discriminant follows independently by multiplying derivatives at its seven simple roots: the derivative at zero is d, and the paired derivatives at ±√w_i contribute 4 w_i² G'(w_i)^2.
