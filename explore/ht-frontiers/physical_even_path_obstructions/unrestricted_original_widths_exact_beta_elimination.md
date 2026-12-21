@@ -4,7 +4,7 @@ For every even m=2r≥2 in the strict signed single-return (8+m)-loop family, at
 
 ## Derived directly from the full fixed-source signed form
 
-Keep the actual fixed source references ξ0,g0>0 and old cut currents as in the full-dimensional band proof ([full-dimensional band proof](full_dimension_rational_band_fixed_source_obstruction.md)). Here give the original widths **no band or equality restriction**. Here (c) is the original return width, and (g_i,t_i) are the two original widths on the (i)-th added path. The coordinate change is global:
+Keep the actual fixed source references ξ0,g0>0 and old cut currents as in the [full-dimensional band proof](full_dimension_rational_band_fixed_source_obstruction.md). Impose **no band or equality restriction** on the original widths. Here `c` is the original return width, and `g_i,t_i` are the two original widths on the `i`-th added path. The coordinate change is global:
 ```
 0<b<∞, 0<v<m, g>bv,
 u_i>0, Σu_i=1, q_i∈(0,1), Σq_i=v,
