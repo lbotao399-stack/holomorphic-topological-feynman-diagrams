@@ -1,0 +1,9 @@
+# Compact signed-density collar around b=43/40
+
+For 859/800≤b≤861/800 (width 1/400, centered at 43/40) and 0<t≤1/200, the corrected four-terminal source has exactly two real roots, both positive and simple, in (0,12) and (12,∞). There is no finite fold anywhere in this rectangle; this does not imply overlap with any other certified ratio region.
+
+Apply the signed-density mass-domination proof of the preceding fixed-ratio theorem. The interval replay proves C<0 on the whole rectangle and fences the only possible late density maximum in [.93,.97] by strict opposite slopes and negative values at both fences, using the exact physical density two-turn bound. The two t panels give upper bounds 4.193394e−6 and 4.189702e−6 for the entire positive weighted mass of (1−x)^2ρ in [.93,.97]. Independent negative weighted mass provides both a left witness from [.85,.90] (>7.72e−4) and a right witness from [.977,.989] (>2.097e−5), uniformly on both panels. The appropriate witness dominates by monotonicity of the exponential Laplace weight for either sign of the phase, giving G″<0 on the entire phase line. The former positive density witness at the central physical pin remains valid; strict negative pointwise density is not being substituted.
+
+The exact corrected source checker now covers the whole z∈[800/861,800/859] and k=t/(1+t)≤1/201 box. It proves F_s(0)<−5.419 and F_s(12)>42761 in its positive normalization. Both physical far tails are negative by C<0 and the separated right coefficient. These strict signs and concavity prove the stated root positions and simplicity. The t=0 face is only an algebraic checking boundary. No extrapolation below or above this explicit b box is made.
+
+Final author replay EXIT0, transport and independent angular source guards run serially. Standalone exact source regeneration; about three minutes on shared CPU.

@@ -1,0 +1,9 @@
+# Signed-density lower bridge to b=53/50
+
+For every physical pin with 53/50≤b≤859/800 and 0<t≤1/200, the corrected four-terminal source has exactly two real roots, both positive and simple: one in (0,12), one above 12. There is no finite fold. Together with the previously proved exact adjacent mass and finite-ratio collars, this yields the continuous rectangle 53/50≤b≤6/5, 0<t≤1/200 with that same classification. The lower gap to the near-one wedge remains open.
+
+The strict corrected C<0 row, the two-turn bound, opposite density derivative signs at .935 and .975 and negative density at both tests confine any positive part of ρ to [.935,.975]. For all four closed b tiles covering [53/50,859/800] and all 0≤t≤1/200, the exact positive mass upper bound for (1−x)^2ρ in this window is <7.034e−6. Independently, its negative masses on [.85,.90] and [.978,.992] exceed 1.445e−5 on every tile. The Laplace weight is monotone in x at every fixed phase, so the appropriate left or right negative slab strictly dominates the complete positive contribution. Thus the finite-part-regularized G″ is strictly negative on the whole real phase line, whether or not ρ is itself pointwise negative. The precise difference between the worst upper and lower mass bounds is still more than 7.4e−6.
+
+The directly corrected angular source checker certifies F_s(0)<−5.511 and F_s(12)>29068 in its positive normalization on the full rectangle. With the two strict negative far tails and strict concavity this gives exactly the two simple roots and excludes all finite folds. The t=0 face is included only as a checking boundary. No claim below b=53/50, at C=0 or for a larger t range is implied.
+
+Both exact standalone replays EXIT0 in a single low-priority CPU process. Their only analytical predecessors are the physical exact finite-part/two-turn identities and the signed-mass comparison lemma from the adjacent b=43/40 result.
