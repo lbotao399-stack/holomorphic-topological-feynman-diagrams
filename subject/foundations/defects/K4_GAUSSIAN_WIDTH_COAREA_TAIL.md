@@ -1,5 +1,7 @@
 # Sharp tail control and a coarea formula for the first Gaussian width correction
 
+**Physical parity correction.** In the even-block attached graph, the direct exterior chord `r0` is **D**, not N; both exterior ear legs are N. This supplies the shared-vertex switch sign and multiplies the two surviving singleton faces by the same sign. The magnitudes and the oriented Gram/tomography formulas are unchanged. The local detached one-block coarea calculations themselves do not use an exterior label.
+
 Use the actual signed normalized detached named K4 block of [the even Gaussian tomography theorem](EVEN_GAUSSIAN_WIDTH_GRAM_TOMOGRAPHY.md). For a vector b_i≥0 of inverse profile widths, let U_b=(Σ b_i²(x_i/x0)^2)^(1/2) on the positive articulation projective half-space, and let μ be the undifferentiated finite signed projective measure including the half-space conversion 2. Define B_b(a)=∫exp(−a²U_b²)dμ, a≥0, so B_b(0)=K_ref. Then the tail of the total variation is O_b(1/R), and the following finite signed limits exist:
 \[
  T(b)=\lim_{R\to\infty}R \mu(U_b>R),\qquad
