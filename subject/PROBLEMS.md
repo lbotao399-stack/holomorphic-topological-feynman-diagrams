@@ -166,6 +166,8 @@ Nonlinear further-twisted local primitive of the two-loop density; does the mixe
 
 2026-12-21 — [K3 wall reduction](../explore/sugra-11d-qme/walls/k3.md) matches the six-dimensional gauge and gravitational indices separately. At a charge-$Q$ small instanton the [Thom reduction](../explore/sugra-11d-qme/walls/estring.md) gives the full local E-string anomaly. [Circle weights](../explore/sugra-11d-qme/walls/usp.md) fix each magnetic source. On a complex threefold, the [two free wheels and tensor exchange](../explore/sugra-11d-qme/walls/ewheel.md) agree on every even background wave. [196 charge assignments](../explore/sugra-11d-qme/walls/k3.log), [120 proper splits](../explore/sugra-11d-qme/walls/usp.log), [6561 tree components](../explore/sugra-11d-qme/walls/ewheel.log). The magnetic source and physical tangent trace are inputs.
 
+2026-12-21 — [Interval charge lattice](../explore/sugra-11d-qme/walls/lattice.md). With the specified separated tensor charges, 73 assignments admit a second unimodular completion with a characteristic gravitational vector. A level-one interval membrane selects a unique completion in all 196 cases. [Chiral two-point diagrams](../explore/sugra-11d-qme/walls/worldsheet.md) give the sum of squared jumps of the membrane multiplicities, including the adjacent link term. This tests local anomalies and leaves the bound-state index open.
+
 **C5 (Defect families)** [partial] (Paper III)
 Higher couplings of the quantum line from ordered Ward integrals; other defect families admitting the construction.
 
