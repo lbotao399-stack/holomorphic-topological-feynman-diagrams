@@ -39,6 +39,8 @@ The following rows span the result. The permutation action is on the $n$ pairs i
 | $\tfrac13:\operatorname{Tr}((Y^1\partial_{Y^1})^3):$ | Sum of three-cycles |
 | $p_1\operatorname{Tr}(\partial_{\bar Y_2}\partial_{Y^1})$ | Remove one contracted pair and multiply by $p_1$ |
 
+An [independent normal-order enumeration](mixing_symbols.py) retains every lower-order contraction in the generator exchanges. It reduces the two order-one words, eight order-two products and eight single-trace order-three words to these five operators. Direct deletion of the chosen scalar slots and closure of both gauge index loops checks all [7,812 matrix entries](mixing_symbols.log) through dimension seven.
+
 For the two permutation rows the derivatives choose distinct $Y^1$ slots and cyclically reconnect their unhatted indices. Each cycle is counted once for each starting slot. For the last row the derivative trace is the free adjoint of multiplication by $p_1$ by Wick contraction.
 
 ## Fixing the coefficients
@@ -138,4 +140,5 @@ $$
 ~~~sh
 python3 -IB mixing.py | cmp - mixing.log
 python3 -IB mixing_wick.py | cmp - mixing_wick.log
+python3 -IB mixing_symbols.py | cmp - mixing_symbols.log
 ~~~

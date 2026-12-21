@@ -1,0 +1,29 @@
+derivative order 1 symbols 2
+('Xx',) n
+('yY',) n
+derivative order 2 symbols 8
+('XY', 'yx') U
+('XYyx',) N2*n + q2
+('Xx', 'Xx') n*(n - 1)
+('Xx', 'yY') n**2
+('XxXx',) q2
+('XxyY',) N1*n + q2
+('yY', 'yY') n**2 - n
+('yYyY',) q2
+derivative order 3 symbols 8
+('XYXxyx',) N1*N2*n + N1*q2 + N2*q2 - U + n**2 - n + q3
+('XYyYyx',) N2*q2 + n**2 - n + q3
+('XYyxXx',) N2*q2 + n**2 - n + q3
+('XYyxyY',) N1*N2*n + N1*q2 + N2*q2 - U + n**2 - n + q3
+('XxXxXx',) q3
+('XxXxyY',) N1*q2 + n**2 - n + q3
+('XxyYyY',) N1*q2 + n**2 - n + q3
+('yYyYyY',) q3
+symbols 18
+dimension 1 cumulative matrix entries 18
+dimension 2 cumulative matrix entries 90
+dimension 3 cumulative matrix entries 252
+dimension 4 cumulative matrix entries 702
+dimension 5 cumulative matrix entries 1584
+dimension 6 cumulative matrix entries 3762
+dimension 7 cumulative matrix entries 7812
