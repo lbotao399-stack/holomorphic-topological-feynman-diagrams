@@ -2,6 +2,8 @@
 
 Use the two gauge choices in the [six-field heat calculation](../gravity/classification.md). In the same Cartan coordinates a difference of quartic gauge tensors fixes the difference of the two heterotic index series through degree six **at every Fourier level**. The constant term gives the [two exceptional walls](../../sugra-11d-qme/walls/) and the [orthogonal charge product](../gravity/charge.md). The [spinor test](spin.md) detects information at degrees eight and sixteen that the hexagons do not supply.
 
+On [K3](compact.md) a single instanton transfer has a determinant of the two $E_7$ theta components as its complete gauge character. The seven [primitive traces](primitive.md) detect the two lattice cosets through degree eighteen. On [K3 times a two-torus](threshold.md) the same charge insertions give the individual gauge and gravitational thresholds, including the enhanced gauge loci.
+
 ## What is counted
 
 Write $q=e^{2\pi i\tau}$ with $\operatorname{Im}\tau>0$. Take the even self-dual gauge lattices $\Lambda=E_8\oplus E_8$ and $\Lambda=D_{16}^+$ in Euclidean root coordinates. In rank $r=8,16$ let $D_r$ be the integer vectors of even coordinate sum and $D_r^+$ its union with the translate by $(1/2,\ldots,1/2)$. In rank eight $D_8^+=E_8$. The two cosets give an integral even lattice since the shift has norm squared $r/4$ and pairs integrally with $D_r$. The extension has index two in the sense $[D_r^+:D_r]=2$, canceling the covolume two of $D_r$.
@@ -122,4 +124,4 @@ $$
 $$
 For the same charge and tangent roots $(1,-1,0,0,0)$ the difference in degree six vanishes identically, although the difference in degree four remains $-3$.
 
-The [direct replay](moments.py) counts integral and half-integral charges by squared norm and parity, multiplies out each oscillator tower and inverts the hyperbolic sine series before comparing with modular forms. It tests [784 coefficients](moments.log) on seven gauge and tangent choices, from $q^{-1}$ through $q^{12}$. Run `./replay.sh` here with Python 3 and NumPy.
+The [direct replay](moments.py) counts integral and half-integral charges by squared norm and parity, multiplies out each oscillator tower and inverts the hyperbolic sine series before comparing with modular forms. It tests [784 coefficients](moments.log) on seven gauge and tangent choices, from $q^{-1}$ through $q^{12}$. Run `./replay.sh` here with Python 3, NumPy and SymPy.
