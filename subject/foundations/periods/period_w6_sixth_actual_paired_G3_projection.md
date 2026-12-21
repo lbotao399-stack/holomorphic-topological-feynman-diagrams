@@ -1,6 +1,6 @@
 # Sixth fixed W6 endpoint: actual paired G3 channel and a finite residue certificate
 
-> **Coproduct correction (2026-12-21).** The old internal-cut shortcut below is superseded; do not use its projection or numerical factor. The [corrected direct moving-letter calculation](period_w6_sixth_replacement_and_seventh_fixed_word_projection.md) proves fixed sixth and seventh formal nonvanishing with different separating rows. The rational forest residues and finite-field replay below are unchanged.
+> **Direct cross-check reconciled (2026-12-21).** The temporary discrepancy came from a missing multiplicity in the independent sixth-specialization adapter. Restoring it exactly reproduces the original complete sixth projection. See [the reconciled moving-letter replay and the independent seventh projection](period_w6_sixth_replacement_and_seventh_fixed_word_projection.md). The rational forest residues were unaffected.
 
 Scope: actual frozen W6 signed numerator on the same pinned outside slice as the preceding fifth/sixth notes; x=t02, y=t12, z=t23, t=t03, u=t34, v=t04 are integrated, t01=1 and the other fixed resistances equal 1 except t06=2. This treats the sum of the G3g and G3b channels exactly, not the sum with G1 and G2. Numerical arithmetic independence is not asserted.
 
