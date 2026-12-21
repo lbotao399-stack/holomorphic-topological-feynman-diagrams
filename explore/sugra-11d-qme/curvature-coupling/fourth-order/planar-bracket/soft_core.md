@@ -15,7 +15,7 @@ $$
  A\pi^2+B\pi^4
  =-10500\left(A-\frac{640}{9}B\right)K_0+322560 B K_4. \tag{1}
 $$
-Below the series-parallel contribution is evaluated and the remaining two rational numbers are specified by a finite coefficient formula. The final rational summation over graphs 3–49 has not been performed.
+Below the series-parallel contribution is evaluated and the remaining two rational numbers are specified by a finite coefficient formula. The [eight tetrahedral integrals](soft_k4.md) additionally evaluate graphs 3–10. The sum over graphs 11–49 has not been evaluated.
 
 ## Three complete integrals
 
@@ -142,7 +142,7 @@ Here $F_j=[V^j]F$ and $[\pi^2]$ selects the second rational coordinate after nor
 
 ## Replay
 
-Run with Python, python-flint and SymPy. The first calculation integrates graphs 0–2. The second checks the master values, three monomial maps, residue formula and all fifty polynomial point tests. It leaves the large coefficient sums in (3) unevaluated.
+Run with Python, python-flint and SymPy. The first calculation integrates graphs 0–2. The second checks the master values, three monomial maps, residue formula and all fifty polynomial point tests. Use [the tetrahedron replay](soft_k4.py) for graphs 3–10.
 
 ~~~sh
 python3 -IB soft_sp.py | cmp - soft_sp.log
