@@ -30,7 +30,7 @@ base=replace(base,I("-0.000000073672955999","0.000000071215880999"),
 # Radius-1/8 old same-marker physical focal ball (not the PP annulus).
 # Exact unchanged degree-9 signed prefix; only the complex disk remainder changed.
 base=replace(base,I("-0.000006743376499","0.000006222104599"),
-             tail(I("-0.00000026063594869584827","-0.00000026063594869584825"),
+             tail(I("-0.00000026063594869584830","-0.00000026063594869584825"),
                   F(21998405341028,10**20)))
 # Keep the original exact annular degree-10 prefix, replace just its analytic guard.
 base=replace(base,I("0.000009640153626","0.000049505749337"),
