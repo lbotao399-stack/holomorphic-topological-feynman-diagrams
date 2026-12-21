@@ -1,5 +1,7 @@
 # Three upper-branch crossings of the definite sixteen-loop signed graph
 
+> **Audit notice: fourteen-loop coefficient box under correction.** The old fourteen-loop enclosure used one rather than two copies of the exact first jet in its normalized fifth coefficient. Its independent exact numerator anchor already used the correct factor. The old enclosure and derived fourteen-loop numerical thresholds and crossing claims are temporarily withdrawn pending exact replay with the corrected enclosure. The separately certified ten-, twelve-, and sixteen-loop phases and crossings not involving fourteen loops do not use this coefficient.
+
 Compare raw source ξ, not the path-scaled variable w=ξ/r. For each pair (10,16), (12,16), (14,16), the complete certified phase proofs supply the distinguished upper positive-source simple branch on its domain. No assertion concerns the lower branches or arbitrary path counts. At the exact gauge g₀=1/5 the raw upper branches have strict order ξ₁₆<ξ₁₄<ξ₁₂<ξ₁₀. At g₀=2/5 this reverses strictly.
 
 | pair | unique crossing gauge bracket (exact rational) |

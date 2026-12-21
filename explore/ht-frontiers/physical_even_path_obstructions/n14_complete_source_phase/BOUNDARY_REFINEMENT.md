@@ -1,5 +1,7 @@
 # Tighter brackets and a fixed-source amplitude
 
+> **Audit notice: fourteen-loop coefficient box under correction.** The old fourteen-loop enclosure used one rather than two copies of the exact first jet in its normalized fifth coefficient. Its independent exact numerator anchor already used the correct factor. The old enclosure and derived fourteen-loop numerical thresholds and crossing claims are temporarily withdrawn pending exact replay with the corrected enclosure. The separately certified ten-, twelve-, and sixteen-loop phases and crossings not involving fourteen loops do not use this coefficient.
+
 Using the same exact directed box, the two reciprocal-gauge boundary values satisfy
 ```
 0.00231445 < y_low  < 0.00231803

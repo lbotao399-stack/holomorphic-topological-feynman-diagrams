@@ -1,5 +1,7 @@
 # Pairwise crossings of the three definite signed upper source branches
 
+> **Audit notice: fourteen-loop coefficient box under correction.** The old fourteen-loop enclosure used one rather than two copies of the exact first jet in its normalized fifth coefficient. Its independent exact numerator anchor already used the correct factor. The old enclosure and derived fourteen-loop numerical thresholds and crossing claims are temporarily withdrawn pending exact replay with the corrected enclosure. The separately certified ten-, twelve-, and sixteen-loop phases and crossings not involving fourteen loops do not use this coefficient.
+
 The actual 10-,12-,14-loop complete source phase proofs supply one distinguished upper branch for each signed graph, simple and strictly increasing in g₀ on its domain. Compare the raw physical source ξ, never the internal scale w=ξ/r. The q average is X=Σ_(1 to 2r)U_i/r for r=1,2,3. The ten-loop stored pure source coefficients are in ξ/1000, so reconstruct their exact directed intervals from the frozen dyadic centers, envelope caps and arithmetic remainder, and divide the kth coefficient by 1000^k. This does not change phase or orientation. Internal new centering is z=ξ/r+y with y=1/g₀; the curve's raw derivative is y² r(1+G_y/G_z) for centered G(z,y)=E P(z+y(X−1)).
 
 All three raw upper roots obey the strict order ξ₁₄<ξ₁₂<ξ₁₀ at g₀=1/5 and the reverse order at g₀=2/5. The three exact narrowed rational crossing brackets are

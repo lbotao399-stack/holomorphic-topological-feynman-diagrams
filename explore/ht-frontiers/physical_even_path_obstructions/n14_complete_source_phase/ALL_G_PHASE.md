@@ -1,5 +1,7 @@
 # Complete positive-source phase of the definite fourteen-loop HT graph
 
+> **Audit notice: fourteen-loop coefficient box under correction.** The old fourteen-loop enclosure used one rather than two copies of the exact first jet in its normalized fifth coefficient. Its independent exact numerator anchor already used the correct factor. The old enclosure and derived fourteen-loop numerical thresholds and crossing claims are temporarily withdrawn pending exact replay with the corrected enclosure. The separately certified ten-, twelve-, and sixteen-loop phases and crossings not involving fourteen loops do not use this coefficient.
+
 This is the actual signed graph in the same strict return family, now with six added paths (r=3). The seventeen retained Schwinger widths are integrated over their full positive axes, with the old held widths and the gauge width prescribed. With w=ξ/3, y=1/g₀, and X=(U₁+⋯+U₆)/3 for independent unit uniforms, the complete result after stripping its known nonzero common factors is A(w,y)=E[P(w+yX)], where P is the degree-seven pure source polynomial. This is a fixed external source direction, not a statement about all directions, arbitrary graph families, or the physical spectrum.
 
 There are exactly two positive boundary roots of B(y)=A(0,y). Exact outward brackets are
