@@ -1,0 +1,21 @@
+# Growing-v overlap of the negative-imaginary exceptional edge
+
+Fix a=i, T=−i/2, b=−3(1+i)/4, y0=1/3. Use common radial X=x+z, t=(z−x)/X, Y=y−y0=Xv. In the bounded-v blowup proof the physical density is X^−3 G(X,t,v) dX dt dv, with all angular dark finite parts included and G having smooth distribution-valued jets G0,G1,G2. Here the growing-v overlap within a fixed physical neighborhood |Y|≤η is shown not to create any extra divergent radial power or logarithm. The result is at fixed exceptional T, not uniform as T approaches zero.
+
+## Exact row count and differential majorant
+
+For an exact compact source row write d=i+k+p, with i,k outgoing powers of x,z, and p,q the remaining bright and dark positive powers. The exact source inventory gives d≥5, d+q≥6. All 48 rows with d+q=6 have q=0. Take η small and a fixed large V0. In |v|≥V0 and |Xv|≤η, U/X is bounded away from zero and its cut: the limiting expression is −(t+i)/4 and its difference is O(X(1+|v|)). Also |V/X| is comparable to |v|, and its imaginary part has sign v, uniformly for sufficiently small X. Both normalized stars are affine in X at fixed t,v and their X derivatives are O(1+|v|). The other outgoing and incoming precursor factors, after stripping x,z powers of X, are bounded and each X derivative contributes at most a factor 1+|v|.
+
+After extracting the radial X^−3, each row therefore has form X^h H(X,t,v), h=d+q−6≥0. On this regular region, derivative order j of H is O(|v|^(q−11/2+j)) for j≤3. To differentiate X^h H, fix a term with ℓ derivatives on X^h (necessarily ℓ≤h). Then X^(h−ℓ)≤C |v|^(−h+ℓ) when |Xv|≤η. Thus for 0≤j≤3 the contribution of each row to ∂_X^j G obeys
+O(|v|^(q−11/2+j−h)) = O(|v|^(j+1/2−d)) ≤ O(|v|^(j−9/2)).
+This is an ordinary bound away from cuts. In bounded v the earlier smooth distribution-valued Taylor proof still applies.
+
+At X=0 only the 48 h=0 rows survive; they all have q=0 and their stripped precursor factors are independent of v. Thus G0 improves to O(|v|^−11/2), while G1=O(|v|^−7/2), G2=O(|v|^−5/2), uniformly in t. The Taylor remainder satisfies |G−G0−XG1−X²G2| ≤ C X³ |v|^−3/2 on the regular tail by integrating ∂_X³ from zero to X. The whole angular remainder is therefore integrable with radial density O(1).
+
+## Expanding windows and the radial subtractions
+
+For a bounded smooth angular t test on the physical wedge (and a local Y cutoff equal to one near zero if desired), integrate v up to |v|≤η/X. The three counterterm coefficients are now genuine finite angular pairings on the entire v line; they include the bounded-v dark-pole distribution and absolutely convergent tails. Extending each of the three coefficients from |v|≤η/X to all v changes the radial density by an integrable term, specifically O(X^3/2), O(X^1/2), O(X^1/2) respectively. Thus the physical growing overlap has the same three subtractions 1/(2δ²), 1/δ and −logδ with their full angular coefficients, and no additional divergent power or logarithm. Changing the angular profile at fixed physical Y away from zero can change its ordinary finite mass, not these coefficients.
+
+More quantitatively, for a growing chart stopping at |v|≤X^−α, 4/9<α<1, compare with the full local window. The omitted end of the angular tail is absolutely integrable in the physical radial integral near zero: the three jet contributions to |X|<δ are O(δ^(9α/2−2)), O(δ^(5α/2−1)), O(δ^(3α/2)), plus O(δ^(1+α/2)) from the regular Taylor remainder. In particular α=1/2 gives total O(δ^1/4). This is about the overlap near X=0; it does not equate finite values of physically different support windows away from X=0. It uses the same radial X in both charts. The nonzero logarithmic scheme change under radial redefinition from the bounded blowup proof still holds. At α≤4/9 the displayed sufficient estimate alone no longer guarantees tightness; no new exponent is asserted there.
+
+No estimate here is uniform in ε=|T| as T approaches zero, nor does it cover other edge segments, the pure vertices, or the full split cube. Run `python check_growing_edge_overlap.py source_cache.pkl` on the reconstructed exact compact Rows cache to verify the row minima, degree-six improvement, and exponents.
