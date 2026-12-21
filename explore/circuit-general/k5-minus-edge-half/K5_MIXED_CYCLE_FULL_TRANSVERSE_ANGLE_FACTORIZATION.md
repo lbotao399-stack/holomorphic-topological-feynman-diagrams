@@ -1,5 +1,7 @@
 # Exact full transverse-angle factorization and a positive planar Jensen lower
 
+> **Checker assignment correction in progress.** The numerical lower replay below puts the half edge on site-index pair `[0,2]`; for `J[2122212422]` with the stated site order its pair is `[1,2]`. Do not use the printed lower bound for that target until the corrected replay is available. The general angular-factorization identities are unaffected.
+
 This identity applies directly to the **entire original mixed spherical norm**, not an individual high-edge sector and not a chord proxy. It integrates all three independent transverse \(S^3\) directions in closed form. It also gives a separate full lower scheme by tilting and conditioning planar moments, so its output (if useful) must be compared, not added, to the old spherical polynomial lower.
 
 Write the three moving directions as \((p_i,R_i n_i)\), \(p_i\in D^2\), \(R_i=\sqrt{1-|p_i|^2}\), and \(n_i\) independent uniform on \(S^3\). Retain the full original three planar site measures \(\mu_i\) including anchor factors. For edge \(ij\) put \(A_{ij}=(1+p_i\cdot p_j)/2,\ B_{ij}=R_iR_j/2,\ z_{ij}=A_{ij}+B_{ij}\ell_{ij}\), \(\ell_{ij}=n_i\cdot n_j\). On the two doubled-weight-two edges set \(t_{ij}=1\). On the remaining doubled-weight-one edge use \(t=\sin^2\theta,\theta\) uniform on \([0,\pi/2]\), the exact beta mixture of \((1-z)^{-1/2}\) as \((1-tz)^{-1}\). Define
