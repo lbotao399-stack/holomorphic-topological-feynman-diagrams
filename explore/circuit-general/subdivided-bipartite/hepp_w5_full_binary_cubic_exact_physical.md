@@ -22,3 +22,7 @@ PYTHONPATH=../cores python hepp_w5_uv_bundle_crt_replay.py v hepp_w5_v_inner_cub
   --bundle-sha256 431438c1f23fa1d5a2e47cedf8f28d33818e8960c8f559e5fc0c0d336f1f6768
 ```
 The other three probes are separately documented in the [diagonal](hepp_w5_source_cubic_exact_physical.md), [orthogonal](hepp_w5_orthogonal_exact_physical_cubic.md), and [outer](hepp_w5_u_outer_exact_physical_cubic.md) receipts.
+
+## A unique real cubic-null source direction
+
+All four U/V coefficients are strictly negative. The real cubic P(U+rV) has negative discriminant, so exactly one of its three projective zeros is real. A [rational interval replay](hepp_w5_cubic_real_direction_verify.py), using the alternating Machin arctangent series to bound π, isolates that slope in (−0.378094351934027,−0.378094351934026). The point U=0 is not a projective root because P(V)≠0. This cancels the homogeneous cubic only; it is not a real zero of the full amplitude along that direction unless the linear term also vanishes.
