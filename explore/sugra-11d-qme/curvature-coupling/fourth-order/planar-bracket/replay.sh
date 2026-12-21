@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export OPENBLAS_NUM_THREADS=1
-for name in ward bracket yangian vanishing quotient reduced projections triality
+for name in ward bracket yangian vanishing quotient reduced projections soft_sp soft_core triality
 do
     python3 -IB "$name.py" | cmp - "$name.log"
     printf '%s PASS\n' "$name"
