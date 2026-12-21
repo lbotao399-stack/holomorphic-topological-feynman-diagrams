@@ -11,13 +11,37 @@ $$
 $$
 The integral uses the vertex factors $F$, the sign of [the folded kernel](interval_four.md#folded-kernel-including-time-order) and the indicated probes in decreasing time order. Sum over orders before using an automorphism group that permutes probes. Equivalently keep the order as part of the graph and divide only by order-preserving automorphisms. The equality holds coefficientwise in both parameters, before projecting the words. The [matrix calculation](../../../../line-defects/m2-fusion/ordered.md) extends this endpoint relation to every rank. It requires no assertion about factorization at general transverse separations.
 
-For example $[s^6V^2]$ in the scalar multiplying $T(p+q)$ at $z=1$ has the [bulk value](soft_core.md#the-second-period-in-the-physical-bracket). Subtracting the [degree-thirteen symmetric line value](quantum.md) now computes the entire fourth-order interval contribution in terms of the two rational period coordinates $A,B$,
+## The degree-thirteen coefficient
+
+At $z=1$ take $[s^6V^2]$ in the scalar multiplying $T(p+q)$. By (1), the [bulk value](soft_distinct.md) minus the [symmetric line value](quantum.md) gives the sum of all ordered interval terms,
 $$
- \frac{1875129833153}{1645998260226445125000}
- -\frac{1428253}{1825268867296875}
- -\frac{12288}{13}(A+B\pi^2).
+ \begin{aligned}
+ [V^2]c_6-\frac{1536^2\cdot74269156}{5775(13!)^2}
+ &=
+ \frac{1269563784636886882122931253}{798918882210190353743381250000}\\
+ &\quad-\frac{797704860384712945817527}{4954395385692089745408000000}\pi^2 .
+ \end{aligned}
 $$
-In particular all nonrational terms at this order in the linear projection must come from the intervals. The [individual pair integrals](interval_four.md#two-probes-at-four-loops) give a separate test.
+The conversion uses $\sigma_3^2=-1536s^3V$. The interval sum is positive and irrational.
+
+Subtract the [two-cycle terms and 44 four-cycle pairs](interval_four.md), the [six three-cycle triples](interval_collision.md) and the [two four-cycle triples](interval_angles.md), including both radial boundaries. For the remaining tree at three cycles and $35+13+1$ graphs at four cycles, the sum in the same units is
+$$
+ \begin{aligned}
+ &-\frac{181150980733860069383485787040830740280666047207}
+ {774739301700511207480187144272896000000000}\\
+ &+\frac{235563537795289587300322940408178839011215727}
+ {9943120012603049361092183605641216000000}\pi^2\\
+ &-\frac{6012292765473653}{1999045830253215744}
+ \left(\pi^2\log 2-\frac76\zeta(3)\right).
+ \end{aligned}
+$$
+This fixes one sum by subtraction. The 50 individual integrals remain open. No linear independence of the three periods is assumed.
+
+The [rational check](interval_balance.py) adds the grouped graph entries in the [logs](interval_balance.log). Multiplying by $10^{10}$, the full interval sum lies strictly between 18 and 19, the directly evaluated part between 25 and 26, and the remainder between $-7$ and $-6$. For $\pi$ use the [alternating bounds](soft_distinct.md). For $\log 2$ use 24 terms of twice the inverse hyperbolic tangent series at $1/3$, with tail bounded by $9/(4\cdot49\cdot3^{49})$. For the Riemann zeta value $\zeta(3)$ the tail after 2,048 terms is between $1/(2\cdot2049^2)$ and $1/(2\cdot2048^2)$ by integration.
+
+~~~sh
+python3 -IB interval_balance.py | cmp - interval_balance.log
+~~~
 
 ## The common form
 

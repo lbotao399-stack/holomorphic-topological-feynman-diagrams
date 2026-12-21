@@ -40,7 +40,20 @@ The [scalar master equation](all-orders.md) has a unique solution at fixed $c_0=
 
 The [ordered interval trees](path-heat.md) determine the [maximal symmetric length](highest.md) at every power of both parameters. In the classical limit the central Poisson matrix has finite rank $2N$ precisely at positive triangular M2 charges $N=k(k+1)/2$. The [Calogero–Moser calculation](triangular.md) constructs the unique rotation-fixed orbit at each such charge. The [quantum calculation](quantum.md) determines the first correction below maximal length and the linear degree-thirteen line coefficient at $\sigma_3^4$. The [fourth-order Wilson calculation](interval_four.md) determines all terms with two folded cycles and all 44 pairs at four cycles, comprising [two series-parallel](interval_sp.md), [seven tetrahedral](interval_k4.md), [four same-edge](interval_pairs.md) and [31 distinct-edge](interval_distinct.md) pairs. The [three-probe integral](interval_collision.md) gives all six graphs at three cycles with one internal loop. The [two parallel-layer terms](interval_angles.md) at four cycles each contain the period $\pi^2\log 2-7\zeta(3)/6$. A single four-probe tree at three cycles and 49 integrals at four cycles remain to be integrated separately.
 
-The [four-loop projections](projections.md) show that the integrated four-loop terms at orders six and seven are both nonzero. Seven of their nine joint polynomial coordinates follow from the two-loop calculation. Two scalar integrals remain. The [period reduction](soft_core.md) confines the sector quadratic in $V$ to $\mathbb Q+\mathbb Q\pi^2$. The [angular calculation](angular.md) evaluates both channels for large prism and bipartite expansions. [Summing the soft vertices](soft_sites.md) leaves 34 integrands at four loops and [1,972 at six](soft_support.md). The [tetrahedral calculation](soft_k4.md) and [prism integrations](soft_prism.md) evaluate 20 of the 34 classes at order six. The [paired marks](soft_pairs.md), [remaining placements on double edges](soft_double.md) and [three hard edges meeting at one vertex](soft_common.md) extend the strictly negative subtotal to 25 classes, accounting for 109 of the 200 choices of graph and soft input.
+The [four-loop projections](projections.md) give seven of the nine joint polynomial coordinates at orders six and seven. The [complete unmarked integral](soft_distinct.md) fixes the eighth. In particular, combining the [Moyal term](#quadratic-normal-potential), [two-loop theta terms](theta.md) and four-loop result gives
+$$
+ \begin{aligned}
+ c_6={}&\frac{3d^6}{400400}
+ -\frac{13310506579}{12175014514162500}\,d^3 V\\
+ &+\left(
+ \frac{1269564409782206959376506853}{798918882210190353743381250000}
+ -\frac{797704860384712945817527}{4954395385692089745408000000}\pi^2
+ \right)V^2 .
+ \end{aligned}
+$$
+Thus the coefficient of $V^2$ at area power thirteen is positive and irrational. The [Wilson interval sum](interval_all.md#the-degree-thirteen-coefficient) accounts for its difference from the rational symmetric line projection. The marked four-loop scalar at order seven remains open.
+
+The [period reduction](soft_core.md) confines the sector quadratic in $V$ to $\mathbb Q+\mathbb Q\pi^2$. [Summing the soft vertices](soft_sites.md) leaves 34 integrands at four loops and [1,972 at six](soft_support.md). The [series-parallel](soft_core.md), [tetrahedral](soft_k4.md), [prism](soft_prism.md), [paired](soft_pairs.md), [double-edge](soft_double.md) and [common-vertex](soft_common.md) contributions cover 109 of 200 choices of graph and soft input. The [nine remaining classes](soft_distinct.md) cover the other 91 using the [two angular channels](angular.md).
 
 The [positive-weight vanishing](vanishing.md) and [strict Ward quotient](quotient.md) place this scalar solution in the eleven-dimensional complex. Every coefficient lifts to a strict action symbol. The remaining equations are in the image of the product of all ten constant-form operations. Their exactness in the full complex is open.
 
@@ -171,6 +184,6 @@ python3 -IB ward.py | cmp - ward.log
 python3 -IB bracket.py | cmp - bracket.log
 ```
 
-For all checks including the fifth-order integrals and the ribbon comparison run `./replay.sh` with GMP and its C++ headers installed. Set `GMP_PREFIX` for a nonstandard installation.
+For the checks through the fifth-order integrals, the ribbon comparison and the four-loop projections run `./replay.sh` with GMP and its C++ headers installed. Set `GMP_PREFIX` for a nonstandard installation. The [four-loop coefficient](soft_distinct.md#replay) and [ordered interval sum](interval_all.md#the-degree-thirteen-coefficient) have separate replays.
 
-The [marked insertion](marked.md), [fifth order](fifth.md), [four-loop projections](projections.md), [M2 endpoint integrals](endpoint.md), [Stokes comparison](endpoint-stokes.md), [path and matrix calculations](highest.md) [quantum line recurrence](quantum.md) and [positive-weight calculation](vanishing.md) are by `m5_sign_audit`. The [Yangian comparison](comparison.md), [normal determinant calculation](reduction.md) [four-loop integral reduction](soft_core.md), [soft insertion sum](soft_sites.md), [support bounds](soft_support.md) and [prism integrations](soft_prism.md) are by `bulk_four`. Both checked the planar restriction independently.
+The [marked insertion](marked.md), [fifth order](fifth.md), [four-loop projections](projections.md), [M2 endpoint integrals](endpoint.md), [Stokes comparison](endpoint-stokes.md), [path and matrix calculations](highest.md) [quantum line recurrence](quantum.md) and [positive-weight calculation](vanishing.md) are by `m5_sign_audit`. The [Yangian comparison](comparison.md), [normal determinant calculation](reduction.md) [four-loop integral reduction](soft_core.md), [soft insertion sum](soft_sites.md), [support bounds](soft_support.md) [prism integrations](soft_prism.md) and [complete four-loop integral](soft_distinct.md) are by `bulk_four`. Both checked the planar restriction independently.

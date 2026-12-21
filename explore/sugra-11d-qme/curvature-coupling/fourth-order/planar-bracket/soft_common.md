@@ -14,7 +14,7 @@ $$
  -\frac{15897123068501776752691455529}
  {40142092649278302529517518848000000}\pi^4<0 .
 $$
-For both signs substitute the lower bound on $\pi$ given by twelve and five terms respectively in the alternating series for $16\arctan(1/5)-4\arctan(1/239)$. These 25 classes cover 109 of 200 slots.
+For both signs substitute the lower bound on $\pi$ given by twelve and five terms respectively in the alternating series for $16\arctan(1/5)-4\arctan(1/239)$. These 25 classes cover 109 of 200 slots. The [last nine classes](soft_distinct.md) give the full sum.
 
 ## A common position factor
 

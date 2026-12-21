@@ -15,7 +15,7 @@ $$
  A\pi^2+B\pi^4
  =-10500\left(A-\frac{640}{9}B\right)K_0+322560 B K_4. \tag{1}
 $$
-Below the series-parallel contribution is evaluated and the remaining two rational numbers are specified by a finite coefficient formula. The [eight tetrahedral integrals](soft_k4.md) additionally evaluate graphs 3–10. The sum over graphs 11–49 has not been evaluated.
+The [complete evaluation](soft_distinct.md) fixes both rational coordinates. The three series-parallel contributions are given below, followed by the coefficient formula. The [eight tetrahedral integrals](soft_k4.md) cover graphs 3–10. Reorganizing the rest by [soft insertion](soft_sites.md) accounts for all 200 choices of graph and soft slot.
 
 ## Three complete integrals
 

@@ -94,7 +94,7 @@ $$
  &=\frac{69021433724841975719}{2108582388870423672612656250}.
  \end{aligned}
 $$
-At each new order in the $V^2$ sector one more four-loop scalar is needed beyond lower orders. Neither $u_6$ nor $u_7$ is fixed by these projections alone.
+At each new order in the $V^2$ sector one more four-loop scalar is needed beyond lower orders. Neither $u_6$ nor $u_7$ is fixed by these projections alone. The [direct integral](soft_distinct.md) now fixes $u_6$ and all four coordinates of $K_6$. Only $u_7$ remains in the second equation.
 
 ## Five-dimensional normalization and replay
 
