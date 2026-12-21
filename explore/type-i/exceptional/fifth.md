@@ -112,4 +112,6 @@ It follows that the kernel of the augmentation has no cohomology below degree si
 
 Finally tensor the two gauge algebras, include the primary fields and filter by their number as at [fourth order](fourth.md#the-integrated-comparison). The disk variations involve only the quadratic currents. Each sector with an extra generator is thus preserved, and its leading calculation through length fourteen vanishes as above. The sector with only $C_2$ reduces to the two free current algebras. Taking the exchange projection is exact. This proves the stated comparison.
 
+The [independent count](review/degree5/pieri.py) expands $h_6[L]^2-h_7[L]h_5[L]$ by horizontal and vertical strips, with $h_i,e_i$ the complete and elementary symmetric polynomials. For excess at most three the nontrivial free Lie characters used are $e_2,h_2h_1-h_3,h_2e_2$ in lengths two through four. The second and third symmetric powers of $e_2$ have shapes $(2,2),(1^4)$ and $(3,3),(2,2,1,1),(1^6)$ respectively. The [six rows](review/degree5/pieri.log) give $2+10+34+97+14+50=207$ shapes counted with their tests, with the stated multiplicity in each minor.
+
 Run `python3 -IB fifth.py | cmp - fifth.log` with NumPy and a C++17 compiler.

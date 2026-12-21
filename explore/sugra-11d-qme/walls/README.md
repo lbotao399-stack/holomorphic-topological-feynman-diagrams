@@ -1,6 +1,6 @@
 # Two exceptional walls of twisted eleven-dimensional supergravity
 
-There are three calculations with independent normalizations.
+The heat kernel and the interval action give independent normalization tests.
 
 * The heat kernel of the [classical slab](half.md) assigns half the constrained gravitational hexagon to each endpoint. Adding the [gauge hexagon](../../type-i/gravity/) of one $E_8$ gives the Hořava–Witten polynomial on that end.
 * With the [downstairs flux condition](physical.md), cancellation fixes the same ratio of the curvature coupling $\lambda$, the three-form cubic coupling $g$ and the loop parameter $\hbar$ as the [bulk two-loop class](../curvature-coupling/third-order/comparison.md).
