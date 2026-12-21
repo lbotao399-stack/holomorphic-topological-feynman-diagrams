@@ -1,5 +1,7 @@
 # Reduced mixed coarea sign flip and quantitative active monotonicity
 
+**Physical parity correction.** In the even-block attached graph, the direct exterior chord `r0` is **D**, not N; both exterior ear legs are N. This supplies the shared-vertex switch sign and multiplies the two surviving singleton faces by the same sign. The magnitudes and the oriented Gram/tomography formulas are unchanged. The local detached one-block coarea calculations themselves do not use an exterior label.
+
 Use the anisotropic K4 Gaussian coarea conventions and original heat normalizations in [K4_ANISOTROPIC_GAUSSIAN_COAREA_EXACT_ENDPOINT.md](K4_ANISOTROPIC_GAUSSIAN_COAREA_EXACT_ENDPOINT.md). This note concerns (i) a stronger obstruction on the exact four-dimensional deleted-network reduction, and (ii) a quantitative improvement on the active-coarea lower bound. Neither decides the integrated named physical mixed sum.
 
 ## Mixed sign survives exact integration of the reflected edge
