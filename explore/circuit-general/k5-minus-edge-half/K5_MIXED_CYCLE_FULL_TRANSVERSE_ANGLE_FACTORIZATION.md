@@ -1,6 +1,6 @@
 # Exact full transverse-angle factorization and a positive planar Jensen lower
 
-> **Checker assignment correction in progress.** The numerical lower replay below puts the half edge on site-index pair `[0,2]`; for `J[2122212422]` with the stated site order its pair is `[1,2]`. Do not use the printed lower bound for that target until the corrected replay is available. The general angular-factorization identities are unaffected.
+> **Verified checker assignment.** In `for (const [i,j] of [[0,1],[0,2],[1,2]])`, `i` is the first endpoint, not the loop counter. The half edge is therefore `[1,2]`, as required for `J[2122212422]` in the stated site order. The explicit redundant test `i===1&&j===2` reproduces the same bound.
 
 This identity applies directly to the **entire original mixed spherical norm**, not an individual high-edge sector and not a chord proxy. It integrates all three independent transverse \(S^3\) directions in closed form. It also gives a separate full lower scheme by tilting and conditioning planar moments, so its output (if useful) must be compared, not added, to the old spherical polynomial lower.
 
@@ -164,7 +164,7 @@ function evalAll(B0,J0,NM){
      return Math.max(0,dn(inv[0]*power));
     };
     let g=0;
-    if(i===1){for(const t of ts)g=Math.max(0,dn(g+f(t)));g=dn(g/bins);}else g=f(1);
+    if(i===1&&j===2){for(const t of ts)g=Math.max(0,dn(g+f(t)));g=dn(g/bins);}else g=f(1);
     T[h++]=g;
    }M0.push(T);
   }
