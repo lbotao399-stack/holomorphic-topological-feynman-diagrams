@@ -68,3 +68,12 @@ For any real \(N>1\), define \(H_N,A_N^{+},M_N^{+}\) by the three displayed **po
  0<A_N^{+}<3H_N,\qquad 0<M_N^{+}<3\sqrt3\,H_N
 \]
 hold, and both upper constants are sharp as \(N\to\infty\). For the first, angular symmetry averages the multiplier \(4\sin^2\alpha\) to \(4(\sin^2\alpha+\sin^2\beta+\sin^2\gamma)/3\); this is at most 3. Indeed the sum of squared sines equals \(2+2\cos\alpha\cos\beta\cos\gamma\), and on acute triangles strict concavity of \(\log\cos\) bounds the latter product by \(1/8\), while obtuse and right triangles give nonpositive product. For the second, the relative multiplier \(8\sin\alpha\sin\beta\sin\gamma\) is bounded by \(3\sqrt3\) by strict concavity of \(\log\sin\). Equality could occur only at the equilateral point, a set of zero measure. The two-unit inequality compares genuine graph sums for every even \(N\ge4\), after multiplying by their different factorials. For the three-unit and no-edge families the physical graph counts have opposite parities; their same-\(N\) inequality is stated solely for the positive analytic continuation of the moments.
+
+## The fourth pure family: one fixed unit edge
+
+The pure one-fixed-edge family (\(N=2q-1\)) uses the exact [radial Stokes reduction](period_one_fixed_edge_single_valued.md). Its positive upper-half-plane density for \(f_q\mathscr G_{q,N}\) is \(1/y\) rather than \(1/(2y^2)\), in the same measure. Its ratio to the bare integrand is \(2y=2\sin\alpha\sin\beta/\sin\gamma\), with saddle value \(\sqrt3\). The dominant asymptotic is
+\[
+ f_q\mathscr G_{q,N}=\frac{8D_*}{3}\frac{(4D_*)^N}{N}
+ \left[1+\frac{32\tau/27-1}{N}+O(N^{-2})\right].
+\]
+The normalized extra multiplier has a linear part \(-2u_\gamma/\sqrt3\) and quadratic part \(-2p_2/3+2u_\gamma^2\). The quadratic Gaussian expectation is zero, and the linear-cubic contraction vanishes by permutation symmetry, leaving the bare first relative correction. Away from the saddle the positive multiplier itself need not be bounded: exponential localization follows instead by extracting one finite \(D^3/y\) integral. Its finiteness follows from \(D=O(y(1+|\log r|))\) near the finite punctures and \(D=O(y(1+\log|z|)/|z|^2)\) at infinity, and by smoothness across the other real points. This result concerns exact weighted sums, not individual allocations.
