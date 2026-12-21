@@ -89,7 +89,7 @@ $$
  -4,\qquad 0,\qquad
  \begin{pmatrix}12&96\\96&-96\end{pmatrix}.
 $$
-The three relative radius derivatives vanish also in the correction. The flux pattern is invariant up to orientation signs under the transitive double transpositions. Equivalently, differentiate the off-shell polynomial separately on each sphere as in the [replay](ads.log). Terms linear in $\nabla F$ vary by integration by parts against parallel coefficients. The parity-odd curvature source vanishes. The common radii therefore continue by the invertible Hessian. Their shifts drop out of the first correction to the critical value,
+The three relative radius derivatives vanish also in the correction. The double transposition $(14)(23)$ fixes the flux. Each of $(12)(34)$ and $(13)(24)$ flips only the two coefficients $f_{14},f_{23}$. Reversing spheres two and three then gives $-F$. All six scalar classes are even in $F$, so their radius derivatives agree by transitivity. Equivalently, differentiate the off-shell polynomial separately on each sphere as in the [replay](ads.log). Terms linear in $\nabla F$ vary by integration by parts against parallel coefficients. The parity-odd curvature source vanishes. The common radii therefore continue by the invertible Hessian. Their shifts drop out of the first correction to the critical value,
 $$
  c^{(0)}=\frac{3L(4\pi L^2)^4}{2G_{11}},\qquad
  \frac{\delta c}{c^{(0)}}=-\frac{\pi^2\ell_p^6 L^2}{73728}\mathcal L_8.
