@@ -1,0 +1,17 @@
+# Exact convergent formula for the finite short-circle coefficient
+
+With Q, ρ, δ_Q, d=(1,−1), a=(1,1), b=(0,1), J=q_Q(w)+m² and J_±=q_Q(w)+(m±1)² as in the uniform/no-log notes, let A=⟨w,a⟩_Q, B=⟨w,b⟩_Q and set
+V=(2J[q_Q(a)+q_Q(b)]−4[A²+B²])/J²,
+f_{m,2}(w)=−2m²(d·w)[q_Q(a)B+q_Q(b)A−J(A+B)V]/(J⁴J_-J_+).
+Define h_Q(w)=(d·w)(A+B)/q_Q(w), a smooth degree-zero function off zero. For any smooth degree-zero h and C_k=k+[−1/2,1/2]², define the square-lattice constant
+L[h]= −∫_{C_0}h + (1/24)∮_{∂C_0} ∂_νh + Σ_{k≠0}(h(k)−∫_{C_k}h +(1/24)∫_{C_k}Δh).
+Here ν is the outward normal to C_0, and derivatives are Euclidean lattice-coordinate derivatives. The absolutely convergent sum does not require a choice of summation order.
+Then, in C¹ locally in the SPD cone,
+D_Q(ρ)= C_*ρ² + ρ⁴ δ_Q [Σ_{m≥1}∫_{R²} f_{m,2}(w)dw − L[h_Q]/2] + o(ρ⁴).
+This evaluates the correction as a convergent continuum radial/angular sum and genuine lattice stencil functional; no numerical value or nonvanishing claim is made. The lattice term records assigning the omitted origin value zero; as a normalization check L[c]=−c for every constant c, so inversion-even angular data alone need not give zero.
+
+Proof of lattice constant. For u_ρ(y)=χ(ρy)h(y) and fixed smooth radial χ equal to one near zero and compactly supported, let e_k[v]=v(k)−∫_{C_k}v+(1/24)∫_{C_k}Δv for k≠0. Midpoint Taylor and a second midpoint bound on Δv give |e_k[u_ρ]|≤C|k|^−4 for |k|≥2, uniformly as ρ→0: off the transition this follows by homogeneity, and on the transition ρ≈1/|k| gives the same fourth-derivative bound. For fixed k, e_k[u_ρ]→e_k[h]. The omitted k=0 term is −∫_{C_0}h for all small ρ. Finally ∫_{R²∖C_0}Δu_ρ=−∮_{∂C_0}∂_νh by compact support; moving this term to the other side gives the plus sign in L. Rescaling w=ρy thus proves that [ρ²∑_{k≠0}χ(ρk)h(ρk)−∫χ(w)h(w)dw]/ρ²→L[h]. All dominated bounds work after one shape derivative.
+
+For the m=1 limiting integrand use f_{1,0}=−χh_Q/2+u, where u=O(|w|²) near zero and has bounded second derivatives there; its second derivatives decay integrably at infinity. The O(ρ²) midpoint error of u is in fact o(ρ²): its weighted leading second derivative trace tends to ∫Δu=0 (origin flux vanishes), and the rescaled residual tends to zero off any fixed disk around zero by continuity of the Hessian; inside the disk it is uniformly O(disk area) by the bounded-Hessian estimate. Smooth m≥2 terms obey the same statement without a hole, and sum by the uniform O(m^−6) scaled midpoint bound in the earlier note. Their first shape derivatives obey identical estimates.
+
+Finally expand the exact paired f_{m,ρ} from the uniform gradient note at ρ²=0. The coefficient is precisely the displayed f_{m,2}. Divided pointwise differences are dominated uniformly by C m²|w|²/(J⁴J_-J_+) including one shape derivative. As previously, the massless m=1 factor is harmless in value (the bound is uniform near zero), with arbitrary values at that point irrelevant for the integral. To pass to weighted Riemann lattice sums, first remove any fixed disk about the origin for m=1 and any large spatial/m tail, where all estimates are uniform. On the resulting compact set the divided differences converge smoothly, while the omitted disk contributes at most its area times a uniform constant. The differentiated formula follows by the same proof. For each continuum integral substitute x=Q^{1/2}w if a one-dimensional radial evaluation is desired; only degree-two and degree-four angular Gaussian moments occur.
