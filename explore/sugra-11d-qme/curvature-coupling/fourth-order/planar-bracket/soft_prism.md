@@ -187,6 +187,8 @@ $$
 $$
 At $d_i=0$ the other two deficits sum to $d_i$, so the radial power is $m_i+30$. The replay checks $m_i>-31$ and uses the [two-side moments](../../../../circuit-general/three-point-periods/#the-last-position-integral). This proves the two-channel formula for these shifted moments.
 
+The [paired graphs](soft_pairs.md) supply additional placements on the remaining classes.
+
 ## Replay
 
 For all ten graphs the vertex and column terms are checked separately at three rational points against [the original site sum](soft_sites.py). As independent checks on (3), expand the shifted powers in two examples, then write the remaining positive integer power of $A$ as the corresponding power of the sum of the three original lengths. These give 253 and 194 unshifted prism periods at $31/2$. Both rational channels agree in each check. The [receipt](soft_prism.log) gives the individual values after division by $4|\operatorname{Aut}\Gamma|$ and the two subtotals. The replay processes 8,261,182 monomials after cyclic alignment. It used 2,436,464,640 bytes peak resident memory on the test host. Run from this directory with Python, python-flint, SymPy and NetworkX.
