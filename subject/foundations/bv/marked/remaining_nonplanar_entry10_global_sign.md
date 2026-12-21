@@ -1,9 +1,9 @@
 # The complete signed nonplanar entry 10 is positive
 
 This is the normalized oriented coefficient specified in the [four-variable entry-10 reduction](remaining_nonplanar_entry10_four_variable.md), not a sign rule for all graphs. Its full integral satisfies
-[
- 0.0009832242785085036 le I_{10} le 0.004616543420237180 .
-]
+$$
+ 0.0009832242785085036 \le I_{10} \le 0.004616543420237180 .
+$$
 
 The previously covered disjoint domains contribute within [0.00128882838, 0.00219355671]. The remaining both-radii-below-two domain is cut into nine disjoint ordinary/translated/regular focal classes. Only the two same-focus class intervals have negative lower endpoints; their full absolute budget is at most 0.000723233987835164. The independently evaluated adjacent classes and the double-unfocused class have positive combined lower bounds. The complete square and across-radius-two domains are already included in the first subtotal; no collision tube is counted as a separate signed contribution.
 
