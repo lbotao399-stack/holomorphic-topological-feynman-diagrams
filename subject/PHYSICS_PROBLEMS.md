@@ -19,11 +19,13 @@ Source links use PDF page numbers. The baseline records what was left open in th
 
 ### 2. Does every closed chain of five-dimensional propagators vanish?
 
-**0/100** · [Oh and Zhou (38)–(39)](https://arxiv.org/pdf/2103.00963v2#page=16), [§3.8, (117)–(119)](https://arxiv.org/pdf/2103.00963v2#page=30). The proposed cancellation would remove entire loop integrands before integration. [Ashwinkumar (3.1)–(3.2)](https://arxiv.org/pdf/2408.15732v2#page=15) also uses the two- and three-edge cases.
+**100/100** · [Oh and Zhou (38)–(39)](https://arxiv.org/pdf/2103.00963v2#page=16), [§3.8, (117)–(119)](https://arxiv.org/pdf/2103.00963v2#page=30). The proposed cancellation would remove entire loop integrands before integration. [Ashwinkumar (3.1)–(3.2)](https://arxiv.org/pdf/2408.15732v2#page=15) also uses the two- and three-edge cases.
 
 - **25** Reduce the general question to a rank test on edge differences on configuration space.
 - **60** Evaluate the full four-edge pullback with the closing-edge differential imposed.
 - **100** Decide (119) exactly with the stated propagator away from coincident endpoints. Integrated fusion and contact terms are separate questions.
+
+[Exact counterexample, full square and all-length criterion](../explore/line-defects/cycles.md) · [Replay](../explore/line-defects/cycles.log). The square has a component $-1/(9\sqrt3)$. The two- and three-edge identities survive.
 
 ### 3. M5 stress tensor and spin-three Ward terms from five dimensions
 
