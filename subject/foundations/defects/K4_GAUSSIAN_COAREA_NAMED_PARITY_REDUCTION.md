@@ -1,5 +1,7 @@
 # Equal-width K4 coarea: exact parity reduction and a mixed sign obstruction
 
+**Physical parity correction.** In the even-block attached graph, the direct exterior chord `r0` is **D**, not N; both exterior ear legs are N. This supplies the shared-vertex switch sign and multiplies the two surviving singleton faces by the same sign. The magnitudes and the oriented Gram/tomography formulas are unchanged. The local detached one-block coarea calculations themselves do not use an exterior label.
+
 Use the equal-Gaussian-width leading coarea coefficient from [K4_GAUSSIAN_WIDTH_COAREA_TAIL.md](K4_GAUSSIAN_WIDTH_COAREA_TAIL.md). The numerator of the observable is the Euclidean norm of the three non-articulation coordinates. We classify two native signed terms of the actual named physical assignment (D,D,N,D,D,N), with local source (-1,1,0,0). A complete sign of the named coefficient remains open.
 
 ## Exact named parity reduction
