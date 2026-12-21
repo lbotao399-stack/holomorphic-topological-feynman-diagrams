@@ -6,6 +6,8 @@ For skew matrices at $N=2^d$ in odd complex dimension $d\ge3$, the [primary loca
 
 For the exceptional pair, the [coupled equation through order five](exceptional/order5.md) has a local solution including the [eight-gauge preimage](exceptional/eight.md) and a [forced three-trivector term](exceptional/tree.md). The [second](exceptional/columns.md), [third](exceptional/three.md), [fourth](exceptional/ward4.md) and [fifth](exceptional/fifth.md) order calculations fix the corrections up to the leading differential in the exchange-invariant positive-jet complex. A [marked variation](exceptional/top.md) and a [relative lift](exceptional/descendants.md) add the top primary and the specified descendant disks.
 
+For both gauge choices the [heterotic index](heterotic/) gives the same six-field heat polynomial. Its two degree-six series differ at each positive Fourier level by a divisor sum times the difference of the measured hexagons. [Lattice and oscillator sums](heterotic/moments.log), [signed spinor moments](heterotic/spin.md).
+
 ### The hexagon
 
 Use the repository's cyclic edge order $e=(0,1),\ldots,(5,0)$, vertex $5$ at the origin, with incoming holomorphic covectors $p_0,\ldots,p_5$ of zero sum. Set $U=\sum_e t_e$ for the positive edge times. The solution of current conservation has $y_e-y_{e-1}=p_e$ and $\sum_e t_e y_e=0$. For the last heat edge, take the independent differences $w_e=z_e-z_{e+1}$, $0\le e<5$. The last difference has $d\bar w_5=-\sum_{e<5}d\bar w_e$. In the exterior product of five propagator numerators and one heat form the coefficient is
