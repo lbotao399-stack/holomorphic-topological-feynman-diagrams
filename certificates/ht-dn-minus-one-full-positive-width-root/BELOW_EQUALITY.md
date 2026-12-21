@@ -1,0 +1,17 @@
+# Exactly one physical observation root below equality, fixed Gaussian a = −1
+
+Use the physical normalization and same compensated Gaussian DN observable in MIXED_EAR_DN_GAUSSIAN_MINUS_ONE_ACTUAL_UNIQUE_ROOT.md. That theorem gives one simple downward root in (.94,.988) and no other root on [.9,1]. Here the response is strictly positive on (0,.9], so the uniqueness extends to the entire open below-equality branch. Nothing about the separate w>1 branch is implied.
+
+## Structural small-width positivity
+
+In the actual ear primitive, set d=theta(1-theta), F=1/2+theta, Q=L/(L+d), and h(mu)=mu times the integral of exp(-Q mu² t²) over 0<=t<=1. The signed P is the negative of the angular integral of F³ [(1-w)h(mu+) + (1+w) exp(-4wL) h(mu-)] / sqrt(L+d), with mu+=1-(1-w)theta and mu-=1-(1+w)theta. Multiply the integral by sqrt(L+1/4). The angular multiplier then lies between 1 and 1/(2 sqrt(d)). For 0<w<=1/10 the helpful plus ray is bounded below by (1-w)/3 times the integral of F³(1-theta), since 0<=Q<=1, 0<=mu+<=1, and exp(-1)>1/3. The polynomial integral is 29/80, yielding >=87/800.
+
+Only theta>1/(1+w) can be adverse. With t=1-theta in [0,w/(1+w)], use F³<=27/8, exp(-4wL)<=1, abs(h(mu-))<=w-(1+w)t, and (1-t)^(-1/2)<=sqrt(1+w). Integrate (w-(1+w)t)t^(-1/2) exactly: its integral on that interval is (4/3)w^(3/2)/sqrt(1+w). The adverse term is <=(9/4)(1+w)w^(3/2) <=33/400, using sqrt(1/10)<1/3. Therefore P<0 for every active L at these widths. The D term is strictly positive and the actual native shape mass is nonnegative and nontrivial, giving the claimed sign without a small-w asymptotic.
+
+## Remaining finite widths
+
+Replay the companion JS via nice -n 19 node FILE.js. Its 18 outward whole-width boxes on [.1,.9] give every lower >.004 (worst >.0042749). Core engine is the already independently replayed ACTUAL_UNIQUE_ROOT checker with the identical physical orientation, angle parametrization and exact BigInt covariance/pin histogram; here it integrates U itself, not its derivative. Same validated directed padded binary64 and series conventions. Coarse b>=12 mass uses zero lower (positivity) instead of the lower-tail formulas; its upper bound is the previous w=1 envelope using B_w<=B_1. The clamp of the interval mass lower to 0 uses its intrinsic nonnegativity. Interval lower summation is padded; per-ear radial and final tail slacks are conservative. Native angle and radial input boxes cover every real w in the output bands.
+
+Explicit b and L omissions: unattenuated D<=17 and |P|<=22 by F<=3/2, |h|<=1, |mu±|<=1, and integral d^(-1/2) dtheta=pi. Below b=1/256 drop D>=0, use K_P full L mass v/3=b/(3w), B_w<=4.125 sqrt(b), and w^-1 outside the ear. Its adverse mass is <.0000325/w_min². Above b=12 use B_w<=2b^(-3/2) as implied by the displayed upper envelope. For b>=1 the integrated ear satisfies |U|<=17/4+22b/(3w)<=80b for w>=.1. The omitted b-tail is <=160000 exp(-63.99), since w^-1<=10, alpha>=(1-w_max)^2>=.01 and BZ*(1-w_max)^2>=63.99. At b>=1/256, v>=1/256, so L-tail is bounded in the ear by 5000 times exp(-s_min² LMAX)/s_min², below 10^-20; the replay allows 10^-6 per ear. The final 10^-5 slack far exceeds passive radial truncation. All signs use the true normalized A=(96 sqrt(pi)/5)xF_H.
+
+The finite replay ran all 18 boxes to EXIT0. Dependencies for combining into exact root count: ACTUAL_UNIQUE_ROOT.md and its left collar/exact endpoint proof dependencies. The present lower no-root extension does not rerun or otherwise need the .94/.988 point computations.
