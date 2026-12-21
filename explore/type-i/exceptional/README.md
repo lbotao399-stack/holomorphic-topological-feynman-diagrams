@@ -1,6 +1,10 @@
-# The exceptional pair through order two
+# The exceptional pair through order three
 
-Take the odd gauge field $A$ of $\mathfrak e_8\oplus\mathfrak e_8$, the divergence-free vector $\mu$ and the divergence-free trivector $\eta$ on flat $\mathbb C^5$. Use the [primary grading](../../taxonomy/10d-order-three/exchange/primary/recursion.md#order-of-a-contact), the heat contacts, the holomorphic divergence on the closed edge and the [Hamiltonian convention](../README.md#signed-primary-bv-sewing) $Q_0 A=+A^2$. The integrated local master equation has a solution through order two with the ordinary gauge cubic, Lie action and closed cubic $\eta\mu^2/2$. In particular the two-loop theta graphs with exceptional colour do not eliminate the second solution of the [six-field test](../gravity/classification.md).
+The [third-order equation](third.md) has a local solution with the five-trivector coupling from the interval and the mixed gauge and gravity coefficient. The [three-column theorem](three.md) gives a single extra class at length fifteen, while the required interaction has length nine. [Independent character and minor checks](review/AUDIT.md). The explicit lower terms are given below.
+
+## Order two
+
+Take the odd gauge field $A$ of $\mathfrak e_8\oplus\mathfrak e_8$, the divergence-free vector $\mu$ and the divergence-free trivector $\eta$ on flat $\mathbb C^5$. Use the [primary grading](../../taxonomy/10d-order-three/exchange/primary/recursion.md#order-of-a-contact), the heat contacts, the holomorphic divergence on the closed edge and the [Hamiltonian convention](../README.md#signed-primary-bv-sewing) $Q_0 A=+A^2$. The integrated local master equation has a solution through order two with the ordinary gauge cubic and Lie action. The vector cubic paired with the trivector has tensor $\eta\mu^2/2$ at unit closed kernel and its coefficient scales inversely with the kernel. In particular the two-loop theta graphs with exceptional colour do not eliminate the second solution of the [six-field test](../gravity/classification.md).
 
 On factor $i$ use $B_i=\operatorname{Tr}_{\rm ad}/30$ and let $B=B_1+B_2$. If $X$ is a gauge argument, write $a_i=B_i(X,X)/2$. The first disk linear in the trivector uses the polarization of
 $$
@@ -42,8 +46,8 @@ At order two the number of external fields is $8-2u$ for $u$ external vectors. E
 
 For clarity, the bracket of the closed cubic with itself would have three vectors, one trivector and weight fifteen, at order three. At order two only its sewing to a first disk occurs. With eight external slots a two-loop cubic graph cannot leave any trivector when no vector survives. For the one-loop graph the sole quintic is $\eta A^4$ and thus at most one trivector survives. The two-quintic tree uses an open edge. The cubic-septic trees are the two variations in the table. With six external slots a cubic wheel cannot leave a trivector alongside one vector, since each cubic with a trivector has two vectors. The trees use one cubic and the quintic. With four external slots the trees use two cubics. These counts use that each closed edge removes exactly one field of each closed type.
 
-[The Cartan test](tree.md#a-test-forcing-a-nonzero-correction) forces a nonzero three-trivector interaction even allowing other local representatives. In the exchange-invariant complex with all gauge slots differentiated, [the two-column calculation](columns.md) proves that the length-seven and length-eight cohomologies both vanish at this weight. Thus for fixed first couplings this correction is unique modulo $Q_0+\delta$ in that complex. The calculation uses only these two closed fields. Constant top polyvectors, descendants and higher orders require separate equations.
+[The Cartan test](tree.md#a-test-forcing-a-nonzero-correction) forces a nonzero three-trivector interaction even allowing other local representatives. In the exchange-invariant complex with all gauge slots differentiated, [the two-column calculation](columns.md) proves that the length-seven and length-eight cohomologies both vanish at this weight. Thus for fixed first couplings this correction is unique modulo $Q_0+\delta$ in that complex. The calculation uses only these two closed fields. Constant top polyvectors, descendants and orders above three require separate equations.
 
 ## Replay
 
-Install the repository package with NumPy and SymPy, then run `./replay.sh` in this directory.
+Use a C++17 compiler and install the repository package with NumPy and SymPy, then run `./replay.sh` in this directory.
