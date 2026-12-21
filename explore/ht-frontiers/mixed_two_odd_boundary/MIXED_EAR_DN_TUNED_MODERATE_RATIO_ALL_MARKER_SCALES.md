@@ -16,7 +16,7 @@ Use the exact finite formula, exact \(z\)-marginal loss, and signed shape decomp
 \[
 \epsilon\le1/4,\qquad \Delta\epsilon\le1/4,\qquad 2a\ge21/25.
 \]
-In the Gaussian marker exponent the upper displacement is thus \(\theta+(1-\theta+j/2)/4\) for the \(j\)-th absolute tanh bin, and the logistic primitive allowance is \((1-\theta+\log2)/4\). There is no bound on \(B/x\) itself. The same directed \(64^3\) core and positive two-variable shape loss table with these uniform parameters give a lower greater than \(53\Delta/1000\) before the common factor \(8/189\); the replay value is approximately \(0.053272627\Delta\).
+In the Gaussian marker exponent the upper displacement is thus \(\theta+(1-\theta+j/2)/4\) for the \(j\)-th absolute tanh bin, and the logistic primitive allowance is \((1-\theta+\log2)/4\). There is no bound on \(B/x\) itself. The same directed \(64^3\) core and positive two-variable shape loss table with these uniform parameters give a lower greater than \(58\Delta/1000\) before the common factor \(8/189\); the replay value is approximately \(0.058114352\Delta\).
 
 ## Uniform adverse bounds
 
@@ -26,6 +26,8 @@ For the positive ear shape error the new elementary cap is \(e^{2\lambda R\epsil
 \[
 \frac{\Delta}{200}\sum_{j\ge9}[6+13(j+1)](1/4)^j<\Delta/100000.
 \]
-The two adverse bounds sum to less than \(36\Delta/1000\), strictly below the positive core. In particular \(w^2 xF_{\rm DN}>(8/189)(17/1000)\Delta>0\) on the specified actual finite window.
+The two adverse bounds sum to less than \(36\Delta/1000\), strictly below the positive core. In particular \(w^2 xF_{\rm DN}>(8/189)(22/1000)\Delta>0\) on the specified actual finite window.
 
 The companion `_CORE_REPLAY.js` and `_ADVERSE_REPLAY.js` verify both directed rational bounds. They use the same finite positive-domain quadratures, outward binary64/checked square roots, exponential series table, and exact Beta moment arithmetic as the earlier near-unity companions. No actual mixed shape/covariance independence is used.
+
+Replay convention: with `a=-gamma`, the core uses `F_gamma=1+a(1/2-theta)`. The corrected interval signs strengthen the original positive-core lower bound; the absolute adverse bounds are unchanged.

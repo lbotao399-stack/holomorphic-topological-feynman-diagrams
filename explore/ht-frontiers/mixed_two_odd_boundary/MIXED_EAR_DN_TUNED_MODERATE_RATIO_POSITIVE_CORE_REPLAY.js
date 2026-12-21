@@ -35,7 +35,7 @@ for(let j=0;j<N;j++){let y=[rat(N+11*j,16*N)[0],rat(N+11*(j+1),16*N)[1]],R=sq(y)
 let b=mul(lam,r0)[0],ib=Math.max(0,Math.min(BN,Math.floor(dn(b*BS)))),Lg=[SB[ib],SB[ib]];
 let norm=mul(rat(3,4*N),mul(gm,mul(rm,Lg)));
 for(let k=0;k<N;k++){
- let th=[rat(N+6*k,8*N)[0],rat(N+6*(k+1),8*N)[1]],m=sub(ONE,th),ds=mul(th,m),s=fsqrt(div(mul(lam,R),ds)[0],div(mul(lam,R),ds)[1]),F=add(ONE,mul(a,sub(th,at))),s2=sq(s),sum=ZERO;
+ let th=[rat(N+6*k,8*N)[0],rat(N+6*(k+1),8*N)[1]],m=sub(ONE,th),ds=mul(th,m),s=fsqrt(div(mul(lam,R),ds)[0],div(mul(lam,R),ds)[1]),F=add(ONE,mul(a,sub(at,th))),s2=sq(s),sum=ZERO;
  for(let j=1;j<=4;j++){let u=add(th,mul(eps,add(m,mul(Dmax,rat(j,2)))));sum=add(sum,mul(HH[j-1],expneg(mul(sq(u),s2))));}
  let deriv=mul(rat(14,25),mul(pow(F,4),mul(s,sum)));
  let qer=expneg(mul(sq(th),s2)), Uer=add(m,mul(Dmax,rat(7,10))); let H1=mul(rat(28,25),mul(th,mul(s,qer))),H2=mul(rat(6,5),mul(s,mul(eps,Uer)));let primitive=sub(H1,H2);
