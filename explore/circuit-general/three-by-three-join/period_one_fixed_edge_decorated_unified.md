@@ -92,3 +92,16 @@ For \(P=(X-Y)^d\), the reducing term \(J_N[P_X+P_Y]\) vanishes identically. The 
 times the graph normalization, because \(P_{XY}=-d(d-1)(X-Y)^{d-2}\). At \(q=2,d=2\) this gives the primitive component \(+B(4,1)/2\) in a single nonnegative contrast-decorated graph. At \(q=4,d=4\), averaging \((X-Y)^2\) over the same diagonal symmetries gives \(2I_2/3\), so the normalized pure weight-eighteen graph sum has primitive \(+B(8,I_2)/720\). Neither statement transfers the primitive to the undeformed one-edge scalar.
 
 The exact q2 mixed-log arithmetic, rational enclosure and independent position quadrature were each cold-replayed.
+
+## Exact collapse of the full contrast power
+
+For \(d\ge2\) the contrast formula is stronger than its primitive projection: the entire period is diagonal,
+\[
+ J_N[(X-Y)^d]=-\frac{4(d-1)}{N+1}B(N+1,X^{d-2}).
+\]
+Indeed \(z=w/(w-1)\) converts the logarithmic contrast to \(X(w)\), sends \(s\) to \(-s/B_0\), and sends \(F\) to \(-F\); the Jacobian contributes \(B_0^{-2}\). Since \(N\) is odd, this gives the integral of \(F^N X^d/(sB_0)\). In its radial integration, the divergence of the radial vector times \(s^{-2}\) is zero. Applying it to \(F^{N+1}X^{d-1}/s^2\) instead gives
+\[
+ 0=-(N+1)\int F^N X^d/(sB_0)
+      +2(d-1)\int F^{N+1}X^{d-2}/s^2.
+\]
+The same puncture estimates control the boundary terms; the quotient is smooth across the remaining real line. Thus the claimed coefficient uses the complete diagonal, with no fixed-letter remainder. In particular \(q=2,d=2\) gives \(B(4,1)/2\) for the *whole* decorated period, \(q=2,d=4\) gives \(B(4,I_2)\), and \(q=4,d=4\) gives \(B(8,I_2)/720\) for the whole positive weighted contrast-decorated sum. For these comparisons reflection and inversion give \(B(m,X^2)=2B(m,I_2)/3\).
