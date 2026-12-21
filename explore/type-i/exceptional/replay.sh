@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export OPENBLAS_NUM_THREADS=1
-for name in characters eight pfaffian signed columns audit integrated three review/chars review/minors review/gl5 review/maps mixed fourth current4 review/transposed review/variation
+for name in characters eight pfaffian signed columns audit integrated three review/chars review/minors review/gl5 review/maps mixed fourth current4 review/transposed review/variation pair104 fifth current5 review/degree5/counts review/degree5/check measure review/degree5/all_waves
 do
     python3 -IB "$name.py" | cmp - "$name.log"
     printf '%s PASS\n' "$name"

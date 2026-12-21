@@ -35,7 +35,7 @@ def times(a, b, p):
 @cache
 def pbw(p):
     """Coefficient in Sym^k(free Lie), for all k, by PBW and Mobius inversion."""
-    mu = {1: 1, 2: -1, 3: -1, 5: -1, 6: 1, 7: -1, 10: 1, 11: -1, 13: -1}
+    mu = {1: 1, 2: -1, 3: -1, 5: -1, 6: 1, 7: -1, 10: 1, 11: -1, 13: -1, 14: 1, 15: 1}
     t = Counter({0: F(1)})
     for r, k in Counter(p).items():
         b = {r // i: F(v, r) for i, v in mu.items() if r % i == 0}

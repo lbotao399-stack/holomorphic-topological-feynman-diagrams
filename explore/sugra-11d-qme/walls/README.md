@@ -4,6 +4,7 @@ There are three calculations with independent normalizations.
 
 * The heat kernel of the [classical slab](half.md) assigns half the constrained gravitational hexagon to each endpoint. Adding the [gauge hexagon](../../type-i/gravity/) of one $E_8$ gives the Hořava–Witten polynomial on that end.
 * With the [downstairs flux condition](physical.md), cancellation fixes the same ratio of the curvature coupling $\lambda$, the three-form cubic coupling $g$ and the loop parameter $\hbar$ as the [bulk two-loop class](../curvature-coupling/third-order/comparison.md).
+* With the strict interval vertices, the [mixed hexagons](../../type-i/exceptional/measure.md) fix $\lambda/(g\rho^2)=-1/6$ before using a magnetic normalization. The [order-five equation](../../type-i/exceptional/order5.md) requires the gravitational quintic in this representative.
 * [Interval propagation](slab.md) gives both the [heterotic relative sign](../../type-i/gravity/wick.md) and the coefficient of the [three-trivector interaction](../../type-i/exceptional/tree.md) required by open sewing. The [four-gauge terms](chains.md) end at seventeen trivectors. Their [six-gauge Ward identity](ward.md) holds at arbitrary momentum and any number of external trivectors.
 
 ## Per-wall polynomial

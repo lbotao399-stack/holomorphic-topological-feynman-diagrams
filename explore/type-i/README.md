@@ -4,7 +4,7 @@ The [six-field calculation](gravity/) now includes the closed loop. A single set
 
 For skew matrices at $N=2^d$ in odd complex dimension $d\ge3$, the [primary local equation](orthogonal/) and its [descendant extension](orthogonal/descendants.md) admit solutions at every string order. This keeps the five computed seven-gauge terms at $N=32$. [Independent annulus and sphere signs](orthogonal/signcheck.log).
 
-For the exceptional pair, the [coupled equation through order four](exceptional/ward4.md) has a local solution including the [eight-gauge preimage](exceptional/eight.md) and a [forced three-trivector term](exceptional/tree.md). The [second](exceptional/columns.md), [third](exceptional/three.md) and [fourth](exceptional/fourth.md) order calculations fix the corrections up to the leading differential in the exchange-invariant positive-jet complex.
+For the exceptional pair, the [coupled equation through order five](exceptional/order5.md) has a local solution including the [eight-gauge preimage](exceptional/eight.md) and a [forced three-trivector term](exceptional/tree.md). The [second](exceptional/columns.md), [third](exceptional/three.md), [fourth](exceptional/ward4.md) and [fifth](exceptional/fifth.md) order calculations fix the corrections up to the leading differential in the exchange-invariant positive-jet complex.
 
 ### The hexagon
 
