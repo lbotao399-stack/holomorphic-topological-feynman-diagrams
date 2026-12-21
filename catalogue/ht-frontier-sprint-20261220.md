@@ -1,5 +1,8 @@
 # Holomorphic–topological frontier checks: research branch index
 
+> **Four-terminal correction.** The distant finite-pin saddle, the claimed three-root corridor, and the new triple-root exclusions are withdrawn pending replacement of a common-tilt phase replay. The separate lower/upper rectangle proofs and the independent density certificates are unaffected.
+
+
 This index describes the independently replayed results on the research branch. It is not a universal solution for all holomorphic–topological Feynman diagrams, nor a completed twist–quantization comparison. The exact data and proof scopes are in the linked receipts.
 
 | Area | Result and proof scope |
