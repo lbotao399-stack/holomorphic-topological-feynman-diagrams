@@ -44,3 +44,28 @@ The lower bound follows term by term, since \(u^2/y+(1-u)^2/(1-y)\ge1\). The two
 In the other branch \(\sigma\ge m\tau/(8M)\) and \(\sigma_1\le M\), so the rank-two estimate has denominator at most \(M(1+\delta)\le3M/2\). This proves the stated uniform lower bound there as well. In the near-real branch, it is weaker than the previous bound because \(m\tau\le M^2\) and \(\delta\le1/2\). No inequality uses numerical phase sampling.
 
 Run `python ht-contact-H2-wheel-quantitative-trimmed-split-separation-on-angular-cut-2026-12-21-replay.py`. The independent replay checks the determinant/Cauchy–Binet and harmonic-minimizer identities, and stress-tests the final inequality over 50,760 exact rational cut-rate and trimmed-split fixtures. The fixtures use rational lower and upper proxies for \(m\) and \(M\), respectively, so the sample comparisons involve only exact rationals. The proof above, not the fixtures, is uniform.
+
+## Quantitative local split charts
+
+There is also a uniform sublevel estimate, useful when applying the separation to local integrals. In the original trimmed cube set \(Q=(xy,xz,yz)\), so \(U=(ab,a,b)\cdot Q\). The map \(Q\) is injective on the positive octant by the same square-root inverse used in the cone proof. Its Jacobian factors as
+\[
+ DQ=\operatorname{diag}(xy,xz,yz)
+ \begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}
+ \operatorname{diag}(1/x,1/y,1/z).
+\]
+The middle singular values are \(2,1,1\) and \(|\det DQ|=2xyz\). Thus \(DQ\) has least singular value at least \(\delta^2/(1-\delta)\). For complex rank two, \(DU\) has least nonzero singular value at least \(\sigma\delta^2/(1-\delta)\), uniformly over the trimmed cube. Irrespective of rank, since \(|\Re\sum C_i|=\tau\), \(\|\nabla\Re U\|\ge\tau\delta^2/(\sqrt3(1-\delta))\).
+
+More explicitly, let \(\mathcal S_\epsilon=\{(x,y,z)\in[\delta,1-\delta]^3:|U|\le\epsilon\}\). The real bound holds even near rank one:
+\[
+ \operatorname{vol}(\mathcal S_\epsilon)\le
+ \min\left(\frac{3\epsilon}{\tau\delta^3},
+ \frac{18(1-\delta)\epsilon}{\tau\delta^2}\right).
+\]
+For the first inequality, some real coefficient of \(U=(ab,a,b)\cdot Q\) has modulus at least \(\tau/3\). On the enclosing \(Q\) unit cube its real strip has volume at most \(6\epsilon/\tau\). Pull back with inverse Jacobian at most \(1/(2\delta^3)\). For the second, at every point one of the three original coordinate derivatives of \(\Re U\) has modulus at least \(\tau\delta^2/(3(1-\delta))\). On each of the three regions where a designated derivative is this large, integrate along that coordinate: its derivative is independent of that coordinate and the real strip cuts an interval of length at most twice \(\epsilon\) divided by the lower bound. Sum the three strips.
+
+If the complex rank is two there is the additional sharper-for-small-\(\epsilon\) estimate
+\[
+ \operatorname{vol}(\mathcal S_\epsilon)\le
+ \frac{\pi\sqrt3\,\epsilon^2}{2\delta^3\sigma_1\sigma}.
+\]
+Indeed, after an orthogonal decomposition of the enclosing \(Q\) unit cube into the kernel line and its orthogonal plane, the admissible plane section lies over an ellipse of area \(\pi\epsilon^2/(\sigma_1\sigma)\). Each line fibre through the cube has length at most its diameter \(\sqrt3\). The same inverse Jacobian applies. The reflected star has identical bounds. These estimates do not construct a contour through the split boundary; they quantify why the two original singular chart families can be treated separately on the interior.

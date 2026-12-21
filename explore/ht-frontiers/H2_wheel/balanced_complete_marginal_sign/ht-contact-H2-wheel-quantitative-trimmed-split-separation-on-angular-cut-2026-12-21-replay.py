@@ -33,3 +33,12 @@ for T,a0,a1 in product(map(F,['-.99','-.5','-.25','-.001']),map(F,['-2','-1.5','
    assert max(sq(U),sq(V))>=bound**2
    rows+=1
 print('Exact matrix and harmonic identities and',rows,'rational split comparisons passed.')
+
+
+x,y,z=S.symbols('x y z',positive=True)
+D=S.Matrix([x*y,x*z,y*z]).jacobian([x,y,z])
+H=S.Matrix([[1,1,0],[1,0,1],[0,1,1]])
+assert D==S.diag(x*y,x*z,y*z)*H*S.diag(1/x,1/y,1/z)
+assert D.det()==-2*x*y*z
+assert H.singular_values()==[2,1,1]
+print('Exact original split chart Jacobian and singular values pass.')
