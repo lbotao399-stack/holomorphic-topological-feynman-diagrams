@@ -1,0 +1,3 @@
+# Audit notice for the rectangular torus coefficients
+
+An independent weighted endpoint replay found an omitted variance-times-Watson term on the horizontal axis. The draft value `−26π/27` for the first horizontal axial physical coefficient and constants derived from it should not be used. The recalculated candidate is `−61π/54`; the zero-label mixed-orbit formulas and deductions that depend on them are undergoing a separate check. Until that check is complete, treat those numerical coefficients and tied-shell transition constants as provisional. The fixed `diag(1,4)` shortest vertical example and the exact-action contour bound are separate from the horizontal input.
