@@ -4,6 +4,8 @@ Independent Ward replay against [the source checkout](https://github.com/lbotao3
 
 On momentum lists spanning a four-plane, the [fourth residual is nonzero](rank-four/) and the [projected correction](rank-four/separate.md) is unique. A [Hodge integral](rank-four/hodge/) solves the restricted scalar equations at every order. Every such eleven-input scalar has a [strict Ward lift](rank-four/lift.md). Subtracting the lifted correction and matching the remaining puncture class leaves a [rank-five equation](rank-four/kernel.md) on a source of dimension $1\,071\,199$. Full five-dimensional cancellation remains open.
 
+On a linear normal two-form background the [planar Hamiltonians](planar-bracket/) give a Moyal bracket when the normal matrix is singular. For a nonsingular matrix the [theta integrals](planar-bracket/#the-two-loop-correction-to-jacobi) cancel its Jacobiator. The [marked calculation](planar-bracket/marked.md) gives the fourth coefficient even off the singular locus.
+
 ## The fourth coefficient
 
 Let $u=\hbar^2$, $I$ be the tree action, $Q_g=\{I,-\}$, and $\mathcal O_g=\mathcal O_2(I)$ the unrooted two-loop contact. For the unit curvature vertex $J$, second correction $K$ and third primitive $B$, the input equations are
@@ -123,7 +125,7 @@ In particular $\dim H^{17}(E)_{25}\le4\,175\,046+18\,096=4\,193\,142$. For the r
 
 ## Replay
 
-Run here with Python 3.10 or newer, NumPy, `python-flint`, Clang with C++17 support and a SHA-256 checksum utility.
+Run here with Python 3.10 or newer, NumPy, `python-flint`, SymPy and GMP with C++ headers, Clang with C++17 support and a SHA-256 checksum utility.
 
 ```sh
 python3 -I -B check.py | cmp - check.log
@@ -131,6 +133,7 @@ python3 -I -B strong.py | cmp - strong.log
 python3 -IB endpoint.py | cmp - endpoint.log
 bash affine/replay.sh
 bash rank-four/replay.sh
+bash planar-bracket/replay.sh
 c++ -O3 -std=c++17 seven.cpp -o /tmp/strict-seven
 /tmp/strict-seven < seven.txt | cmp - seven.log
 bash eight/replay.sh | cmp - eight/verify.log

@@ -1,0 +1,157 @@
+# The planar Hamiltonian bracket in eleven-dimensional twisted supergravity
+
+Work at the [strict origin](../README.md#strict-reduction-and-translations) with $\nu=0$, volume $dw\wedge dz\wedge\omega$ and normal volume $\omega$ in three complex directions. On the normal coordinates take the linear field strength
+$$
+ F=\iota_{Mx}\omega,\qquad
+ \partial F=(\operatorname{tr} M)\omega=0,\qquad F\wedge F=0 .
+$$
+Here $x$ in $Mx$ is the normal position and $M$ is any traceless endomorphism of the three-space. On the plane use Hamiltonian vector fields
+$$
+ X_P=(\partial_w P)\partial_z-(\partial_z P)\partial_w .
+$$
+Constants in the Hamiltonian have zero vector field. For exponentials $P,Q$ of planar covectors $p,q$ put $[p,q]=p_wq_z-p_zq_w$. The classical commutator is $[p,q]X_{PQ}$.
+
+The corrected binary operation is the vector output of the action with two vector inputs and all other unvaried inputs equal to the background. Write $F(x)$ for its multiplier on $X_{PQ}$, with scalar argument $x=[p,q]$ as in the [scalar sewing calculation](../rank-four/hodge/#a-nonzero-value-at-every-order). Use the cubic coupling $g$ and [curvature coupling](../README.md#the-fourth-coefficient) $\lambda^3=g\hbar^2/(1024\cdot24^3\pi^{10})$, with canonical sign $+1$. For $d=-\operatorname{tr}M^2/2$ and $V=(\operatorname{tr}M^3)^2$ the action through order three gives
+$$
+ \boxed{\displaystyle
+ F(x)=x+\lambda g d\,x^3+\frac3{10}(\lambda g d)^2x^5
+ +(\lambda g)^3\left(\frac3{70}d^3-\frac{323}{675675}V\right)x^7
+ \pmod{\lambda^4}.}                                           \tag{1}
+$$
+
+For singular $M$ the scalar equations give the Moyal commutator at every order. For invertible $M$ the binary operation fails Jacobi at order three. The five two-loop theta integrals give precisely its compensating term. The [marked integrals](marked.md) fix the coefficient multiplying $(\lambda g)^4x^9$ on this family to
+$$
+ \frac{d^4}{280}-\frac{6200209}{45831035250}dV .
+$$
+These two heat coefficients [test the one-shifted affine Yangian](comparison.md). The symmetric projection fails their ratio. The first nonlinear term admits a triangle integral and gives explicit shifts that account for the discrepancy.
+
+## Closure on these fields
+
+For the order-$k$ interaction let $w'$ count form inputs among the $2k+3$ slots, including a varied slot. The [degree count](../rank-four/#restriction-to-a-four-plane) gives $(2k-1+w')/2$ determinants. Eliminate the varied momentum by conservation. At every other form slot only the first derivative of the field strength survives, with three normal covectors counting the derivative. This uses positivity for $k\ge2$ and the [Euler derivative bound](../README.md#the-ten-constant-two-form-actions) for $J$. For the same computation on conserving waves, take the coefficient of the lowest two powers of each normal potential momentum. A compensating shift of the varied momentum or its transverse polarization cannot enter this coefficient.
+
+The normal covector count minus normal vector count must be three times the determinant exponent. A single normal test potential or vector fails this condition modulo three. A planar test potential requires
+$$
+ w'-1=(2k-1+w')/2,\qquad w'=2k+1.
+$$
+This leaves exactly two planar vectors. A planar test vector requires $w'=2k-1$, leaving three other planar vectors. This last response is zero. Replace the test by a wave of momentum $p$ and normal potential $\alpha$. Use the constant two-form equation with $f=\iota_b\omega$ and $\alpha(b)=1$. Every spectator is killed by $f\wedge F=0$ or $\iota_X f=0$. The remaining vector is $g u_p$, with $\iota_{u_p}(dw\wedge dz)=p$. It spans the allowed planar test line at nonzero $p$. Thus the potential output is a gradient and the field-strength output vanishes. The identity extends polynomially, using the [coupling powers](../README.md#orders-and-the-remaining-group) at $g=0$. In the classical term $\iota_X F=0$ directly.
+
+For the vector output, a test potential $\ell$ at $-p-q$ evaluates the classical symbol on vector polarizations $u,v$ as
+$$
+ ((-p-q)\wedge\ell)(u,v)
+ =-\ell\big(q(u)v-p(v)u\big).
+$$
+Use this same minus pairing at every order. In particular $X_P=-P u_p$. On two vector tests $u_p,u_q$ and a unit planar form $dw\wedge dz$ the value is $[p,q]$ classically. Planar invariance and degree give the power $[p,q]^{2k+1}$ at order $k$.
+
+## Quadratic normal potential
+
+Take two normal covectors $e^0,e^1$, the two plane covectors $e^2=dw,e^3=dz$ and last normal covector $e^4$, preserving the volume order. Use $F=\partial\phi\wedge e^4$ for a quadratic $\phi$ in the first two variables with symmetric Hessian $H$. In normal order $0,1,4$,
+$$
+ M=\begin{pmatrix}
+ H_{01}&H_{11}&0\\
+ -H_{00}&-H_{01}&0\\
+ 0&0&0
+ \end{pmatrix},\qquad d=\det H,\qquad V=0.
+$$
+All potential momenta now lie in a four-plane. The [exceptional form formula (1)](../rank-four/#ward-equations-on-the-restricted-interaction) multiplies the classical response by the action scalar $L_{2k+3}$. In a frame diagonalizing the binary quadratic form, exactly $k$ slots of each normal direction contribute by the determinant weight. The [repeated coefficient](../rank-four/hodge/#a-nonzero-value-at-every-order) is $a_k=6^k(k!)^2/(2k+1)!$. The $2k$ background insertions give
+$$
+ \frac1{(2k)!}\binom{2k}{k}a_k(\det H)^k
+ =\frac{6^k d^k}{(2k+1)!}.
+$$
+The [sign of the action](../rank-four/hodge/#signs-on-the-known-primitives) is positive for $J,K$ and negative on the tabulated third and fourth primitives. With $2k+1$ forms the coupling is $(\lambda g)^k$. Conjugation invariants of traceless $M$ are polynomials in $\operatorname{tr}M^2,\operatorname{tr}M^3$, by restriction to diagonal matrices with distinct eigenvalues. Hence these values hold whenever $3\det M=\operatorname{tr}M^3=0$, including every nilpotent orbit.
+
+Use the Moyal product of [Costello, §5](https://arxiv.org/pdf/1610.04144#page=19) in the variables of [Ashwinkumar, (1.2)](https://arxiv.org/pdf/2408.15732#page=2). On exponentials $P\star Q=e^{\epsilon_2[p,q]/2}PQ$. The parameter and bracket obey
+$$
+ \begin{aligned}
+ \epsilon_2^2&=24\lambda g\,d,&
+ \epsilon_2^6&=\frac{g^4\hbar^2 d^3}{1024\pi^{10}},\\
+ F(x)&=\sum_{\substack{k\ge0\\\mathrm{curvature\ orders}}}
+ \frac{6^k(\lambda g d)^k x^{2k+1}}{(2k+1)!}
+ =\frac{2\sinh(\epsilon_2 x/2)}{\epsilon_2},&
+ \epsilon_2[X_P,X_Q]_{\rm def}&=X_{P\star Q-Q\star P}.
+ \end{aligned}                                                   \tag{2}
+$$
+Division here is by formal cancellation. The result extends to polynomials by differentiating exponentials. This is a comparison of brackets. It does not identify the two spacetime backgrounds. Equation (2) holds through fourth order for the [strict four-plane solution](../rank-four/lift.md) and to all orders for the scalar equations. Its implication for higher unrestricted interactions is conditional on their existence with the stated bounds.
+
+A nontrivial vector output survives even modulo constants. Writing $[P,Q]_\star=P\star Q-Q\star P$, direct differentiation gives
+$$
+ \begin{aligned}
+ [w^3,z^4]_\star/\epsilon_2&=12w^2z^3+6\epsilon_2^2z,\\
+ [wz^2,w^2z^2]_\star/\epsilon_2&=-2w^2z^3+\epsilon_2^2z,\\
+ [X_{w^3},X_{z^4}]_{\rm def}+6[X_{wz^2},X_{w^2z^2}]_{\rm def}
+ &=-12\epsilon_2^2\partial_w .
+ \end{aligned}
+$$
+A linear first-order redefinition $T$ regular at the origin gives the coboundary $\{T(P),Q\}+\{P,T(Q)\}-T(\{P,Q\})$ for the classical Poisson bracket. The last terms cancel in this combination. Each other term has degree at least two since both original Hamiltonians have degree at least three. It cannot produce the linear Hamiltonian $12z$.
+
+## Normal polarizations and the Ward sign
+
+At order $k$ hold $2k$ normal first jets fixed. Take three hard planar momenta for an action or four for its master equation. A hard input can be the planar vector $u_p$, a form with normal potential $\alpha$, a normal vector $t$, or a planar form $h\,dw\wedge dz$. Assign the respective exterior degrees $0,1,2,3$. If $n_1,n_2,n_3$ count the last three types, the normal balance for either arity is
+$$
+ 6k+n_1-n_2=3\left(2k+\frac{n_1+n_3-1}{2}\right),
+ \qquad n_1+2n_2+3n_3=3.
+$$
+
+Identify the four input types in that order with the following elements of the exterior algebra of normal covectors, for $g\ne0$:
+$$
+ 1,\qquad g\alpha,\qquad g\,\iota_t\omega,\qquad g^2h\,\omega .
+$$
+The [constant form actions](../README.md#the-ten-constant-two-form-actions) for $f=\iota_b\omega$ become $\iota_b$ on this algebra. In fact on the three positive degrees the successive changes of input are $g\alpha(b)u_p$, $-\iota_t\iota_b\omega$, $ghb$. A mixed $f=\beta\wedge\delta$ with $\beta$ planar and $\delta$ normal acts by exterior multiplication by $-g\beta(u_p)\delta$. A planar $f$ acts by zero. These formulas include the derivative of the potential and its exact-shift quotient.
+
+For a list ordered from position $0$ the parity of a slot is its exterior degree plus one modulo two. In the exterior algebra of the direct sum of the normal covector spaces the normal Ward action is contraction by the vector with entries $(-1)^i b$ at the positions $i$. A degree-three functional annihilating these contractions must be a scalar times evaluation on the ordered three diagonal vectors with these signs. Indeed its representing three-vector wedges to zero with each such diagonal vector, so contains all three independent ones as factors. The mixed Ward identity on this functional follows from $\sum_{\substack{i\\\mathrm{hard\ inputs}}}\beta(u_{p_i})=0$. Normal actions kill every normal spectator separately. For positive vector jets the mixed action on a linear form gives a discarded linear vector. Only the normal actions are needed for uniqueness.
+
+For three hard slots with three normal potentials, the diagonal evaluation is $-g^3W$, where $W$ is the coefficient of $\omega$ in their ordered wedge. For four slots with $u_{p_0}$ first, the value is $g^3W$. With unit planar form last and all earlier inputs planar vectors the respective values are $g^2,-g^2$. Therefore **both** transfers from $W=1$ to the planar test multiply by $-1/g$. The [direct five-dimensional test](ward.py) checks all ten operators on an eight-element basis.
+
+## The two-loop correction to Jacobi
+
+Take $x=[01],y=[12],z=[20]$, where $[ij]=[p_i,p_j]$ and the fourth momentum restores balance. For the [alternating polynomial](../../third-order/constant-forms/planar-nine/#six-transverse-waves-and-four-planar-labels) use
+$$
+ t=(y,z,x,0),\qquad R=\prod_{i<j}(t_i-t_j)
+ \sum_{\substack{i<j\\\mathrm{pairs\ of\ entries}}}(t_i-t_j)^2 .
+$$
+For $W=1$ the [five theta graphs](../../third-order/constant-forms/planar-nine/theta.md) at $R=2880$ have labelled value $72$ of the polarized $V$. With the same order of shapes $166,256,346,355,445$ their coefficient is
+$$
+ \begin{aligned}
+ &-\frac{1}{4096\cdot2880\cdot72}
+ \left(\frac{138744}{1300075}+\frac{1700552}{26558675}
+ +\frac{4259128}{185910725}+\frac{3449764}{557732175}
+ +\frac{1559632}{1673196525}\right)\\
+ &\hspace{1cm}=-\frac{323}{1366386278400}.
+ \end{aligned}
+$$
+Putting the six jets equal and dividing by $6!$ replaces the polarization by $V$. Restoring $g^5\hbar^2/\pi^{10}$ and transferring to the planar unit form gives **positive** $323g^4\hbar^2 V R/(1366386278400\pi^{10})$.
+
+The classical part of the master equation on this family is
+$$
+ F(x)F(y-z)+F(y)F(z-x)+F(z)F(x-y).
+$$
+Indeed closure allows just the binary sewings. In the first, $[p_0+p_1,p_2]=y-z$ and the orientation follows from the minus pairing above. Equivalently the [ordered differential](../../third-order/constant-forms/planar-nine/simultaneous.md#differential-on-ten-inputs) gives $7WR$ times the three-input coefficient on the mixed tests. The two identities needed for (1) are
+$$
+ \begin{aligned}
+ \sum_{\mathrm{cyclic}\ (x,y,z)}\!\big(x(y-z)^7+x^7(y-z)\big)&=7R,\\
+ \sum_{\mathrm{cyclic}\ (x,y,z)}\!\big(x^3(y-z)^5+x^5(y-z)^3\big)&=-R.
+ \end{aligned}
+$$
+Thus the $d^3$ coefficient cancels by $7\cdot3/70-3/10=0$. The $V$ coefficient multiplying $(\lambda g)^3 x^7$ is forced to be
+$$
+ -\frac{323\cdot1024\cdot24^3}{7\cdot1366386278400}
+ =-\frac{323}{675675}.
+$$
+This uses the [existence of the simultaneous third primitive](../STRONG.md#application-to-the-primitive) and applies to every such choice. Its binary Jacobiator is
+$$
+ -\frac{323}{96525}(\lambda g)^3 V R
+ =-\frac{323g^4\hbar^2}{1366386278400\pi^{10}} V R .
+$$
+For $M=\left(\begin{smallmatrix}0&1&0\\0&0&1\\1&0&0\end{smallmatrix}\right)$ and $p_0=(1,0),p_1=(0,1),p_2=(2,3)$ one gets $d=0,V=9,R=2880$. In units of $(\lambda g)^3$ the binary Jacobiator is $-62016/715$ and the graph is $+62016/715$. This is a quantum master equation cancellation. An ordinary Lie bracket for this invertible background would fail this test.
+
+## Replay
+
+Run here with Python 3.10 or later, SymPy, python-flint and Clang. The [coefficient replay](bracket.py) contracts the stored determinant columns against all $6+15+28+45=94$ monomials of a general Hessian in the basis of squares of $e^0,e^1,e^0+e^1$. It also sums both independently integrated planar profiles of [theta.json](../../third-order/constant-forms/planar-nine/theta.json) and checks the Jacobi polynomials identically. Minors have magnitude at most eight, so $11!\,8^8<2^{63}$ bounds the column sums. The Ward calculation and coefficient calculation use independent representations.
+
+```sh
+python3 -IB ward.py | cmp - ward.log
+python3 -IB bracket.py | cmp - bracket.log
+```
+
+For all checks including the fourth-order integrals run `./replay.sh` with GMP and its C++ headers installed. Set `GMP_PREFIX` for a nonstandard installation.
+
+The [marked insertion](marked.md) is by `m5_sign_audit`, and the [Yangian comparison](comparison.md) by `bulk_four`. The planar reduction was checked independently by `m5_sign_audit` and `bulk_four`.
