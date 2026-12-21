@@ -1,0 +1,27 @@
+# Vanishing full-height bounded first-scale cap, θ=π/4
+
+Fix a=i, T=ε exp(iπ/4), b=(T−i)/(1+i), and the original principal split finite part. Let ψ(Y,Z) be a fixed smooth compactly supported profile on the quadrant, Y=y/ε and Z=z/ε, and keep the **full physical height** x∈[0,1]. The corresponding signed cap pairing is Oψ(ε(1+|log ε|)^2). In particular it has no finite correction. The proof uses the actual signed compact source; it does not infer this angle's behavior by analogy with 3π/4.
+
+## Second-scale chart and first-scale cap overlap
+
+Near the exceptional point write x=√2ε+ε²ξ, y=ε²η, z=ε²ζ. Let S=η+ζ. The limiting bright star is B=√2[(1−i)η/2+iζ], which has no principal-cut intersection in the positive wedge away from B=0, and the limiting dark star is D=−(1+i)ξ/2+iη+(1−i)ζ/2−i. Its zero ray satisfies ξ=ζ, η=1+ζ. The compact signed-source theorem gives O(ε) on bounded second-scale boxes; the exact support and tail bounds below make this vanish through the whole bounded first-scale cap.
+
+Use smooth dyadic shells S of order L on 1≲L≤δ/ε for a small fixed δ. In the central window |x−√2ε|≤κε, first use |ξ|≤K L. Divide all three second-scale coordinates by L, and normalize bright and dark stars by ε³L and ε²L respectively. Perturbations are O(εL) in normalized smooth norms. The dark zero ray lies near η=ζ with both normalized transverse coordinates positive on large S shells; the bright phase is regular and separated from zero on the shell. Thus the canonical finite-part norms are uniformly bounded once δ is small. The finitely bounded shells and S=0 are handled by the previously proved compact charts: pair degree at least five makes the bright wedge absolute and the dark zero is separated. The same central geometry holds if the bounded first-scale profile is present, with uniformly bounded normalized derivatives.
+
+For each source row the central shell is O(ε^E L^H), where E=i+2j+2k+3p+2q+min(r+s,9/2)−43/2, H=j+k+p+q−8. The exact minimum E=1 has 32 rows (23 at (H,q)=(−2,0), 9 at (−1,2)); the finite bound on all rows is E−max(H,0)≥1. On |ξ|≥K L within the same physical central height window, |Dε| is comparable to |ξ| and |Bε| to L. Integrating the large-|ξ| tail for q≤4 gives the same shell weights; for q≥5 the exact minimum exponent after integrating out to κ/ε is 9/2. At S bounded including zero the same argument uses the five-unit pair margin and the integrable q=0 and q=2 leading tails. All these central portions therefore vanish.
+
+## Off-central height: the two scale exponents are coupled
+
+Still on a transverse L shell, outside the central window, for x≥K'ε²L the exact estimates are |U| comparable to ε² x L and |V| comparable to max(ε,x). Indeed U=x(ab y+i z)+b yz, with two adjacent non-antipodal generators and controlled quadratic error, while at y=z=0 the dark star is T−(ab+i)x with root at √2ε+O(ε²) in its real part; transverse perturbations are O(ε²L). Choose δ small relative to the central gap. Put x of order ε^γ and L of order ε^−λ. One must not allow γ=2 and λ=1 independently: the validity range x≥K'ε²L implies γ+λ≤2 up to harmless fixed shell constants. The row exponent is
+2(j+k)+γi+(2+γ)p+hq+min(r+s,9/2)+4+γ−(11/2)(2+γ+h)−λ(j+k+p−7/2),
+where h=min(γ,1). It is affine on either side of γ=1. On the polygon 0≤λ≤1, 0≤γ≤2−λ, the exact row minima at (λ,γ)=(0,0),(0,1),(0,2),(1,0),(1,1) are 4,7/2,3,5/2,2. This yields a uniform O(ε²) large-height shell bound. The uncoupled square estimate would have incorrectly missed this bound.
+
+For x≤K'ε²L scale all coordinates by ε²L. The dark star normalized by ε stays near exp(iπ/4), and the bright quadratic has the standard uniformly nondegenerate pole and non-antipodal axis wedges (normal pair degrees at least five, bright radial degree at least nine when the scaled vertex occurs). Use a smooth height partition. After the full three-dimensional height weight the smallest row exponent after L≤δ/ε is 2. Counting the transverse and height shells now gives the stated ε(1+|log ε|)^2 upper bound up to the small first-scale cap.
+
+## Fixed first-scale annulus and phase comparison
+
+On a remaining fixed annulus δ0≤Y+Z≤C, bounded X=x/ε has the separated first-scale zero rays. The limiting dark ray is (X,Y,Z)=(t+√2,t,t); its bright companion is (1+i)t/√2, off the cut, and t=0 is excluded by the annulus. The bright ray's companion is exp(iπ/4), also regular. The standard first-scale source row minimum ε² applies on these bounded charts. For x≥Kε, |U| comparable to εx and |V| comparable to x; the exact dyadic endpoint exponents for x of order ε^γ, γ=0,1, are 5/2 and 2, giving O(ε²(1+|log ε|)). This closes the actual full-height paired cap bound.
+
+The reflected cap is identical by the exact signed-source reflection already checked. In the large first-scale diagonal-tube complement, direct fixed-angle principal cut lines have the same 1/√2 separation, and the companion at either normal pole has phase π/4, off cut. The phase-normalized *tangent benchmark* is therefore +13808π exp(3iπ/8)/567567 for ε^−1/2 and π²(−72+290i)/80640 for the finite regular source term. This cap proof supplies zero extra selected-sector finite correction. It does not on its own assert the complete expansion before the other partitions are stitched and reviewed.
+
+Replay with `python check_quarter_phase_cap.py source_cache.pkl` using the exact compact source cache rebuilt as in README.md. It asserts central sample-free valuations, the coupled off-central shell polygon minima, first-scale high-height margins and the finite tangent normalization.
