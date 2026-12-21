@@ -1,4 +1,6 @@
-# The exceptional pair through order three
+# The exceptional pair through order four
+
+At [order four](ward4.md) the obstruction space has dimension four. A fifth-order identity forces the four graph coefficients to vanish. The seven-trivector interval coupling stays fixed. [Colour tensors through length thirteen](fourth.md), [direct trace separation](fourth.md#restriction-to-sixteen-dimensional-rotations), [integrated dimensions](current4.log) and [Ward determinant](ward4.log).
 
 The [third-order equation](third.md) has a local solution with the five-trivector coupling from the interval and the mixed gauge and gravity coefficient. The [three-column theorem](three.md) gives a single extra class at length fifteen, while the required interaction has length nine. [Independent character and minor checks](review/AUDIT.md). The explicit lower terms are given below.
 
@@ -46,7 +48,7 @@ At order two the number of external fields is $8-2u$ for $u$ external vectors. E
 
 For clarity, the bracket of the closed cubic with itself would have three vectors, one trivector and weight fifteen, at order three. At order two only its sewing to a first disk occurs. With eight external slots a two-loop cubic graph cannot leave any trivector when no vector survives. For the one-loop graph the sole quintic is $\eta A^4$ and thus at most one trivector survives. The two-quintic tree uses an open edge. The cubic-septic trees are the two variations in the table. With six external slots a cubic wheel cannot leave a trivector alongside one vector, since each cubic with a trivector has two vectors. The trees use one cubic and the quintic. With four external slots the trees use two cubics. These counts use that each closed edge removes exactly one field of each closed type.
 
-[The Cartan test](tree.md#a-test-forcing-a-nonzero-correction) forces a nonzero three-trivector interaction even allowing other local representatives. In the exchange-invariant complex with all gauge slots differentiated, [the two-column calculation](columns.md) proves that the length-seven and length-eight cohomologies both vanish at this weight. Thus for fixed first couplings this correction is unique modulo $Q_0+\delta$ in that complex. The calculation uses only these two closed fields. Constant top polyvectors, descendants and orders above three require separate equations.
+[The Cartan test](tree.md#a-test-forcing-a-nonzero-correction) forces a nonzero three-trivector interaction even allowing other local representatives. In the exchange-invariant complex with all gauge slots differentiated, [the two-column calculation](columns.md) proves that the length-seven and length-eight cohomologies both vanish at this weight. Thus for fixed first couplings this correction is unique modulo $Q_0+\delta$ in that complex. The calculation uses only these two closed fields. Constant top polyvectors, descendants and orders above four require separate equations.
 
 ## Replay
 

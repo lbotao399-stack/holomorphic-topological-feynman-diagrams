@@ -65,4 +65,4 @@ On the first set of waves the four reduced wheel coefficients at zero, two, four
 $$
                   282,\qquad 77/2,\qquad 5/24,\qquad 3/2 .
 $$
-The four tree contributions are their negatives. The last two projections check the indicated wall couplings at orders four and five only. They do not settle those complete equations. [All twelve tests and the null line](mixed.log). Run `./replay.sh` in this directory.
+The four tree contributions are their negatives. The last two projections check the indicated wall couplings at orders five and seven only, since six external slots with $u$ vectors have length $6+2u=2n+4$. They do not settle those complete equations. [All twelve tests and the null line](mixed.log). Run `./replay.sh` in this directory.

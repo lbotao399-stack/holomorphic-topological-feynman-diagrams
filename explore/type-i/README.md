@@ -2,7 +2,7 @@
 
 The [six-field calculation](gravity/) now includes the closed loop. A single set of waves measures $(496-\dim\mathfrak g)/60480$ and kills every local tree term in this projection. The [gauge classification](gravity/classification.md), [D9 and O9 charge product](gravity/charge.md) and [heterotic signs](gravity/wick.md) use the heat normalization below.
 
-For the exceptional pair, the [coupled equation through order three](exceptional/third.md) has a local solution including the [eight-gauge preimage](exceptional/eight.md) and a [forced three-trivector term](exceptional/tree.md). The [two-column](exceptional/columns.md) and [three-column](exceptional/three.md) calculations fix the corrections up to the leading differential in the exchange-invariant positive-jet complex.
+For the exceptional pair, the [coupled equation through order four](exceptional/ward4.md) has a local solution including the [eight-gauge preimage](exceptional/eight.md) and a [forced three-trivector term](exceptional/tree.md). The [second](exceptional/columns.md), [third](exceptional/three.md) and [fourth](exceptional/fourth.md) order calculations fix the corrections up to the leading differential in the exchange-invariant positive-jet complex.
 
 ### The hexagon
 
