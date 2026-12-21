@@ -44,6 +44,12 @@ At either $e=0$ specialization the scalar modes form a free
 central polynomial factor. Setting $e=0$ directly in the larger
 algebra would lose those observables.
 
+At rank one the [normalized bulk cubic](../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/triality.md)
+is invariant under all permutations of $\epsilon_1,\epsilon_2,\epsilon_3$.
+The same cubic solves the planar restriction of the eleven-dimensional
+master equation. The [ribbon calculation](../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/triality.log)
+checks the terms at two loops through determinant power seventeen.
+
 For the [supported formal-disc model](formal.md), the
 [filtration](filtered.md) and [rotation argument](rigidity.md)
 determine the restricted line algebra from the first-order

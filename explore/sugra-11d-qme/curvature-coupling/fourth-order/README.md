@@ -4,7 +4,7 @@ Independent Ward replay against [the source checkout](https://github.com/lbotao3
 
 On momentum lists spanning a four-plane, the [fourth residual is nonzero](rank-four/) and the [projected correction](rank-four/separate.md) is unique. A [Hodge integral](rank-four/hodge/) solves the restricted scalar equations at every order. Every such eleven-input scalar has a [strict Ward lift](rank-four/lift.md). Subtracting the lifted correction and matching the remaining puncture class leaves a [rank-five equation](rank-four/kernel.md) on a source of dimension $1\,071\,199$. Full five-dimensional cancellation remains open.
 
-On a linear normal two-form background the [planar Hamiltonians](planar-bracket/) give a Moyal bracket when the normal matrix is singular. For a nonsingular matrix the [theta integrals](planar-bracket/#the-two-loop-correction-to-jacobi) cancel its Jacobiator. The [marked calculation](planar-bracket/marked.md) gives the fourth coefficient even off the singular locus.
+On a linear normal two-form background the [planar Hamiltonians](planar-bracket/) give a Moyal bracket when the normal matrix is singular. For a nonsingular matrix the [theta integrals](planar-bracket/#the-two-loop-correction-to-jacobi) cancel its Jacobiator. The [marked calculation](planar-bracket/marked.md) gives the fourth coefficient even off the singular locus. The [fifth coefficient](planar-bracket/fifth.md) and the [all-loop reduction](planar-bracket/reduction.md) lead to a [unique reduced solution](planar-bracket/all-orders.md) with [rank-one triality](planar-bracket/triality.md). The [strict quotient](planar-bracket/quotient.md) confines the residual to tenfold products at every order.
 
 ## The fourth coefficient
 

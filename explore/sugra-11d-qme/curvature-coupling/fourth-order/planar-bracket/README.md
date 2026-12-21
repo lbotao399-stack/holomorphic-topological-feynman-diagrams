@@ -25,6 +25,23 @@ $$
 $$
 These two heat coefficients [test the one-shifted affine Yangian](comparison.md). The symmetric projection fails their ratio. The first nonlinear term admits a triangle integral and gives explicit shifts that account for the discrepancy.
 
+## From eleven dimensions to five
+
+Set $s=\lambda g$ and write $c_k$ for the coefficient of $s^kx^{2k+1}$ in $F(x)$. The [fifth-order integrals](fifth.md) give
+$$
+ c_5=\frac{3d^5}{15400}-\frac{19736083}{1229799445875}d^2V .
+$$
+
+At $n=2r$ loops the [normal determinant calculation](reduction.md) removes $3n$ insertions. With $L$ the graph period matrix, the Schwinger and spinor determinants sum to $(\det M)^n(\det L)^3$. This cancels three holomorphic directions. The remaining graphs are precisely the scalar five-dimensional Chern–Simons contacts with four external legs and loop parameter
+$$
+ \hbar_5^2=-\frac{g^4(\det M)^2\hbar^2}{64\pi^6}.
+$$
+The [scalar master equation](all-orders.md) has a unique solution at fixed $c_0=1,c_1=d$. One cubic Taylor coefficient of the four-input contact suffices at each order. The [two reduced theta graphs](theta.md) give the coefficient of $d^{k-3}V$ at every $k\ge3$. The [rank-one bulk calculation](triality.md) gives the same series in the symmetric M2 line parameters $\sigma_2=24sd,\ \sigma_3^2=-1536s^3V$. It checks all six theta coefficients through order eight independently by ribbon phases.
+
+The [four-loop projections](projections.md) show that the integrated four-loop terms at orders six and seven are both nonzero. Seven of their nine joint polynomial coordinates follow from the two-loop calculation. Two scalar integrals remain.
+
+The [positive-weight vanishing](vanishing.md) and [strict Ward quotient](quotient.md) place this scalar solution in the eleven-dimensional complex. Every coefficient lifts to a strict action symbol. The remaining equations are in the image of the product of all ten constant-form operations. Their exactness in the full complex is open.
+
 ## Closure on these fields
 
 For the order-$k$ interaction let $w'$ count form inputs among the $2k+3$ slots, including a varied slot. The [degree count](../rank-four/#restriction-to-a-four-plane) gives $(2k-1+w')/2$ determinants. Eliminate the varied momentum by conservation. At every other form slot only the first derivative of the field strength survives, with three normal covectors counting the derivative. This uses positivity for $k\ge2$ and the [Euler derivative bound](../README.md#the-ten-constant-two-form-actions) for $J$. For the same computation on conserving waves, take the coefficient of the lowest two powers of each normal potential momentum. A compensating shift of the varied momentum or its transverse polarization cannot enter this coefficient.
@@ -152,6 +169,6 @@ python3 -IB ward.py | cmp - ward.log
 python3 -IB bracket.py | cmp - bracket.log
 ```
 
-For all checks including the fourth-order integrals run `./replay.sh` with GMP and its C++ headers installed. Set `GMP_PREFIX` for a nonstandard installation.
+For all checks including the fifth-order integrals and the ribbon comparison run `./replay.sh` with GMP and its C++ headers installed. Set `GMP_PREFIX` for a nonstandard installation.
 
-The [marked insertion](marked.md) is by `m5_sign_audit`, and the [Yangian comparison](comparison.md) by `bulk_four`. The planar reduction was checked independently by `m5_sign_audit` and `bulk_four`.
+The [marked insertion](marked.md), [fifth order](fifth.md), [four-loop projections](projections.md) and [positive-weight calculation](vanishing.md) are by `m5_sign_audit`. The [Yangian comparison](comparison.md) and [normal determinant calculation](reduction.md) are by `bulk_four`. Both checked the planar restriction independently.
