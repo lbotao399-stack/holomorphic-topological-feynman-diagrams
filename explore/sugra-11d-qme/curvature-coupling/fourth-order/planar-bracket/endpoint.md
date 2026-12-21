@@ -2,7 +2,7 @@
 
 Take the rank-one [line parameters](triality.md), the [later-left order](../../../../line-defects/m2-fusion/jump.md) and the [symmetric word basis](comparison.md). The normalized bulk multiplier is $J(z)/e$, where $z=[p,q]$. Its term at $\sigma_3=0$ is $m(z)=2\sinh(\sqrt{\sigma_2}z/2)/\sqrt{\sigma_2}$. Write $T(p)=t(\exp(p_x x+p_y y))$.
 
-At $\sigma_2^n\sigma_3^2z^{2n+7}$ write $B_n$ for the coefficient of $T(p+q)$ in the symmetric Yangian bracket. Two ordered endpoint graphs give corrections $R_{2,n},R_{3,n}$ indexed by the number of probes on the line. The resulting coefficient of the bulk multiplier is
+At $\sigma_2^n\sigma_3^2z^{2n+7}$ write $B_n$ for the coefficient of $T(p+q)$ in the symmetric Yangian bracket. Two families of ordered endpoint graphs give corrections $R_{2,n},R_{3,n}$ indexed by the number of probes on the line. The [Stokes identity](endpoint-stokes.md) gives the coefficient of the bulk multiplier
 $$
  \boxed{\displaystyle B_n+R_{2,n}-R_{3,n}.}                         \tag{1}
 $$
@@ -26,7 +26,7 @@ $$
  dC+\lim_{\tau\downarrow0} C(\tau)\,
        \mathcal P\exp\left(-\int_0^\tau A_t\,dt\right) C(0)=0.      \tag{2}
 $$
-Here $dC$ uses the bulk differential with the minus sign on the bracket. The later endpoint is on the left. Use connected heat contractions in the interval term, together with the ordinary product of the two ghost letters. Take holomorphic time-independent tests in the two ghost slots. These rules specify the finite calculation, without a choice of map on composite modes. Using (2) to reconstruct a bulk coupling assumes the endpoint Ward identity in this prescription, with no extra local line counterterm. The [first-order formal-disc theorem](../../../../line-defects/m2-fusion/formal.md) alone does not establish such an identity at second order.
+Here $dC$ uses the bulk differential with the minus sign on the bracket. The later endpoint is on the left. Use connected heat contractions in the interval term, together with the ordinary product of the two ghost letters. Take holomorphic time-independent tests in the two ghost slots. These rules specify the finite calculation, without a choice of map on composite modes. The [Stokes calculation](endpoint-stokes.md) verifies (2) on these tests through $\sigma_3^2$, with no additional line counterterm. This equality of integrals does not construct a full supported interval algebra beyond the [first-order formal-disc theorem](../../../../line-defects/m2-fusion/formal.md).
 
 For $L$ line probes, $h$ internal cycles, $N$ bulk cubic vertices and $E$ propagators including the probe edges, the count with two external ghosts is
 $$
