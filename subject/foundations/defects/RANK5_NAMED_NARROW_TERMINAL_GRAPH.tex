@@ -1,0 +1,46 @@
+\documentclass[tikz,border=9pt]{standalone}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  actual/.style={circle,draw=black,fill=white,inner sep=2.4pt,font=\small},
+  dline/.style={draw=red!80!black,densely dashed,thick,->,shorten <=2pt,shorten >=2pt},
+  nline/.style={draw=blue!70!black,thick,->,shorten <=2pt,shorten >=2pt},
+  elab/.style={font=\scriptsize,fill=white,inner sep=1pt,text=black},
+  plab/.style={font=\scriptsize,align=center}
+]
+\node[actual] (v0) at (0,0) {$0$};
+\node[actual] (v1) at (4.9,0) {$1$};
+\node[actual] (v2) at (2.45,3.25) {$2$};
+\node[actual] (v3) at (2.45,1.30) {$3$};
+\node[actual] (se) at (2.45,-1.8) {$s$};
+\node[actual] (uu) at (-2.00,-0.92) {$u$};
+\node[actual] (rr) at (-2.75,1.75) {$r$};
+
+\draw[dline] (v0)--node[elab,below,pos=.55] {$t_{01}$}(v1);
+\draw[dline] (v0)--node[elab,above left,pos=.48] {$t_{02}$}(v2);
+\draw[nline] (v0)--node[elab,below right,pos=.58] {$t_{03}$}(v3);
+\draw[dline] (v1)--node[elab,above right,pos=.47] {$t_{12}$}(v2);
+\draw[dline] (v1)--node[elab,below left,pos=.58] {$t_{13}$}(v3);
+\draw[nline] (v2)--node[elab,right,pos=.48] {$t_{23}$}(v3);
+
+\draw[nline] (v0)--node[elab,below left,pos=.54] {$t_{0s}$}(se);
+\draw[nline] (se)--node[elab,below right,pos=.60] {$t_{s1}$}(v1);
+\draw[nline] (rr)--node[elab,left,pos=.55] {$t_{ru}$}(uu);
+\draw[nline] (uu)--node[elab,below,pos=.60] {$t_{u0}$}(v0);
+\draw[dline] (rr)--node[elab,above,pos=.53] {$t_{r0}$}(v0);
+
+\node[plab,above left=2pt of rr] {$x_r=A,\ z_r=0$\\global hol source $-1$};
+\node[plab,below left=2pt of uu] {$g(x_u)=\max(1-|x_u|/A,0)$\\hol source $0$};
+\node[plab,above left=7pt and 2pt of v0] {$f_0(x_0)=\max(1-|x_0|/\delta,0)$\\global hol source $-1/2$};
+\node[plab,right=2pt of v1] {$\exp[-(x_1/L)^2]$\\global hol source $+1/2$};
+\node[plab,above=2pt of v2] {constant profile, hol source $0$};
+\node[plab,below=2pt of v3] {constant profile, hol source $0$};
+\node[plab,below=2pt of se] {constant profile, hol source $+1$};
+
+\draw[nline] (5.9,2.50)--(6.52,2.50);
+\node[plab,right] at (6.58,2.50) {Neumann (N)};
+\draw[dline] (5.9,2.03)--(6.52,2.03);
+\node[plab,right] at (6.58,2.03) {Dirichlet (D)};
+\end{tikzpicture}
+\end{document}
