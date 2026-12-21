@@ -8,5 +8,9 @@ D=np.imag(spence(1-z))+np.angle(1-z)*np.log(abs(z))
 zz=np.exp(1j*np.pi/3)
 Dm=np.imag(spence(1-zz))+np.angle(1-zz)*np.log(abs(zz))
 weight=np.pi*(np.pi-a)*w[:,None]*w[None,:]/(np.sin(a)*np.sin(b)*np.sin(c))
-for N in [4,10,20,50,100,200,400]:
- print(N,np.sum(weight*(D/Dm)**N)*N/(4*np.pi),4*Dm/(3*np.sqrt(3)))
+
+tau=np.sqrt(3)*Dm
+for name,fac,k,j in [('none',.5,8*Dm/(3*np.sqrt(3)),32/27),('two',2*np.sin(a)**2,8*Dm/np.sqrt(3),20/27),('three',4*np.sin(a)*np.sin(b)*np.sin(c),8*Dm,-4/27)]:
+ for N in [100,200,400]:
+  val=np.sum(weight*fac*(D/Dm)**N)*N/np.pi
+  print(name,N,val,k,N*(val/k-1),j*tau-1)
