@@ -6,7 +6,7 @@ $$
  +\underbrace{\frac{195013432425244}{212238718696695338106834375}}_{
     h=4,\ L=2,\ \text{series-parallel}} .
 $$
-The [second term](interval_sp.md) consists of two graphs. Adding [the seven tetrahedral pairs](interval_k4.md) and [four pairs with both ghosts on one edge](interval_pairs.md) accounts for thirteen integrals at $h=4$. The [three-probe calculation](interval_collision.md) integrates all six graphs with $h=L=3$. The four-probe tree at $h=3$ and 82 integrals at $h=4$ remain. The [degree-thirteen line result](quantum.md) is independent of these computations. The [all-order relation](interval_all.md) fixes the sum of all shifts from the difference of the bulk and line coefficients. The individual integrations give an independent test.
+The [second term](interval_sp.md) consists of two graphs. Adding [the seven tetrahedral pairs](interval_k4.md), [four pairs with both ghosts on one edge](interval_pairs.md) and [31 pairs on three distinct edges](interval_distinct.md) gives all 44 two-probe integrals at $h=4$. The [three-probe calculation](interval_collision.md) integrates all six graphs with $h=L=3$. The four-probe tree at $h=3$ and 51 integrals at $h=4$ remain. The [degree-thirteen line result](quantum.md) is independent of these computations. The [all-order relation](interval_all.md) fixes the sum of all shifts from the difference of the bulk and line coefficients. The individual integrations give an independent test.
 
 ## Word projections
 
@@ -135,9 +135,9 @@ $$
  \frac{(\widetilde P-27\lambda\widetilde D)\prod_{i=1}^{9}(U A_i)}
       {(U+\lambda S)^{31/2}} .                                  \tag{2}
 $$
-Here $\Omega_{13}$ is positive projective volume including $\lambda$. The numerator has degree 49. Each $U A_i$ is polynomial by the bordered Kirchhoff determinant. The two terms converge separately by the preceding sector argument for three means and for one mean with one pair. Each collected monomial therefore passes the [lowest-degree test](../../../../circuit-general/three-point-periods/). The [graph matching](interval_four.log) places all 44 terms on 29 of the fifty four-input graphs. Thus (2) uses exactly the [bulk scalar map](soft_core.md#the-two-rational-coordinates) and takes values in $\mathbb Q+\mathbb Q\pi^2$. After [two series-parallel pairs](interval_sp.md), [seven tetrahedral pairs](interval_k4.md) and [four same-edge pairs](interval_pairs.md), the sum on 31 pair graphs remains open.
+Here $\Omega_{13}$ is positive projective volume including $\lambda$. The numerator has degree 49. Each $U A_i$ is polynomial by the bordered Kirchhoff determinant. The two terms converge separately by the preceding sector argument for three means and for one mean with one pair. Each collected monomial therefore passes the [lowest-degree test](../../../../circuit-general/three-point-periods/). The [graph matching](interval_four.log) places all 44 terms on 29 of the fifty four-input graphs. Thus (2) uses exactly the [bulk scalar map](soft_core.md#the-two-rational-coordinates) and takes values in $\mathbb Q+\mathbb Q\pi^2$. The [total in $s^6V^2$ units](interval_distinct.md) includes both terms in (2) with their relative sign. The remaining four-cycle terms split as $37+13+1=51$ at $L=3,4,5$.
 
-Run with python-flint, SymPy and NetworkX.
+Run with python-flint, SymPy, NetworkX, a C++20 compiler and GMP.
 
 ~~~sh
 python3 -IB interval_four.py | cmp - interval_four.log
@@ -145,4 +145,5 @@ python3 -IB interval_collision.py | cmp - interval_collision.log
 python3 -IB interval_sp.py | cmp - interval_sp.log
 python3 -IB interval_k4.py | cmp - interval_k4.log
 python3 -IB interval_pairs.py | cmp - interval_pairs.log
+python3 -IB interval_distinct.py | cmp - interval_distinct.log
 ~~~
