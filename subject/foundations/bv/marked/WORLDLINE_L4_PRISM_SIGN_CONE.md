@@ -1,0 +1,11 @@
+# Prism: a second independent quartic direction and exact certified sign cone
+
+Use the same canonical prism, exterior orientation, and unnormalized signed sum of its 12 automorphisms as in the first projective rigidity certificate. Let f be the signed sum of 5z_a³z_y+z_a³z_b−8z_a²z_y²+4z_a z_y³ and h the signed sum of z_y² z_x(z_w−z_y).
+
+The two projected quartics are linearly independent and vanish on both collapsed triangle strata. Their projective Q_f,Q_h have the same positive measure and scalar phase −iπ^(15/2)/2 from the first proof. A clean exact replay obtains all Q_h coefficients by independent Wick pairing and GMP forest substitution: 10,011 positive, 6,894 negative, coefficient ℓ¹ norm 2,038,104. Its support lies wholly in Q_f support, and all six negative Q_f monomials have zero coefficient in Q_h. On every other monomial the sharp interval for coefficientwise nonnegativity of Q_f+tQ_h is [−11/3,1]. The negative-direction endpoint is limited by coefficients (Q_f,Q_h)=(176,48) at exponent (0,0,3,3,2,1,0,3,2), and the other endpoint by (16,−16) at (0,0,0,2,3,3,3,3,0).
+
+The six negative terms remain −24 in Q_f+Q_h and −72 in 3Q_f−11Q_h. In each endpoint independently the replay finds complementary positive exponent pairs b,d with b+d=2a for each negative a and debits the positive coefficient budget. The remainders have strictly positive coefficient sums, 28,971,000 and 68,391,000 respectively. This proves strictly positive projective density on the open simplex for both endpoints and by convexity all intermediate t. Equivalently Λ(f+t h) is strictly negative imaginary for −11/3≤t≤1; in particular the real ratio obeys
+
+    −1 < Λ(h)/Λ(f) < 3/11.
+
+This is a rigorous inequality between distinct tensor directions, not a closed form or a standalone sign for h. Sharpness describes the *coefficient test before broader AM–GM repair*, not the maximal interval of integrated negativity or even the maximal pointwise positive cone. The clean exact script [WORLDLINE_L4_PRISM_SIGN_CONE_REPLAY.py](WORLDLINE_L4_PRISM_SIGN_CONE_REPLAY.py) passed both full Wick reconstructions and AM–GM checks. Standalone prism uses only the undecorated ordered exterior sum and makes no graph or field-theory weight claim.
