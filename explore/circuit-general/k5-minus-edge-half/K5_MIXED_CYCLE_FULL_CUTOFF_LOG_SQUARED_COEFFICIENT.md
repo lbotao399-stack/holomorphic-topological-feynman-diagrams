@@ -1,5 +1,7 @@
 # Full mixed-K5 positive cube cutoff: the second term is log squared
 
+> **Scope correction.** This derivation applies only to the explicit anchor and moving-edge assignment in this note, in particular exponent-one edge \(yu\) with the stated \(A_3\) powers. Its identification with the physical mixed kernel `2244343341` is under review. Do not apply this subleading coefficient to that kernel unless the assignment is verified. The earlier leading coefficient alone is unchanged by exchanging the two sites of equal dominant-anchor power.
+
 In physical \(P+Q\) units, let \(L_K\) be the full difference between the exact norm and the positive cube truncation of the three moving-edge binomial factors at \(K\). With the established conventions (moving doubled powers \(2,2,1\), moving sites \(x,y,u\), exponent-two edges \(xy,xu\)), the expansion is
 \[
  L_K=\frac{2\sqrt{\pi}}{3K}
