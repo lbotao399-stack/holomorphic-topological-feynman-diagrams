@@ -1,5 +1,8 @@
 # A certified saddle-free finite rectangle above the density threshold
 
+> **Correction — phase normalization correction (2026-12-21).** The claimed finite-pin three-root corridor is withdrawn pending a corrected replay. The result below must not be used. The shared phase replay used the same power of the common tilt for four different numerator weights; the required power in term \(j\) is \(1/2-p_j\), with \(p=(2,2,1,0)\). An exact replay of the wrong expression does not certify the original amplitude.
+
+
 The actual separated four-terminal source has **exactly three simple real zeros** for
 1.53≤b≤3 and 1/5≤t≤6/25.
 Two are negative and one is positive. In particular, this is a finite no-saddle strip away from both previously certified fold prisms. This result alone does not separate the complete connected components of the full two-parameter saddle locus.
