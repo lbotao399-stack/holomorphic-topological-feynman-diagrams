@@ -148,4 +148,5 @@ for(let j=0;j<=26;j++){
  R=(R+ppj*bin(mod(-21*half),26-j)%P*pow(de*inv(ds)%P,26-j))%P;
 }
 R=R*pow(ds,-11)%P*pow(le,-27)%P;
+if(R!==({1000003:520717,1000033:477406}[P]))throw ['actual secondary residue',R];
 OUTPUT({P,anchor:u[0],resY:R,ys,ds,last:samples.at(-1)});

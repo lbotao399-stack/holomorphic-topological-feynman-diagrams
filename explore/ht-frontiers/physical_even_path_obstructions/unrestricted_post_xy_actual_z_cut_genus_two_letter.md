@@ -28,7 +28,7 @@ The x residue in the fully signed kernel is rational times √d1(y,z). Use y var
 W=(V_d−V_ℓ)(V_0+V_ℓ)/[(V_d+V_ℓ)(V_0−V_ℓ)],
 V_d=√d1(y_d,z), V_0=√d1(0,z).
 ```
-This uses finite rational primitives on the V sphere; W→1 at z_d on the local branches, and the fixed branches give the cut's local logarithm. At z_d, y_d′≠0, d1_y>0, V_0,V_ℓ>0 with V_ℓ>V_0, so W is nonconstant (its first derivative through V_d−V_0 is nonzero). The exact signed finite-field replay shows τ is **not identically zero**, with normalized residue 520717 mod 1000003 at z=w=1. Since the branch locus is algebraic, the same actual coefficient remains nonzero as a germ near z_d. No algebraic residue from A or rational part can cancel the nonconstant log with nonzero algebraic coefficient; after finite base change the log has additive continuation around a divisor of W. This is a function-level assertion.
+This uses finite rational primitives on the V sphere; W→1 at z_d on the local branches, and the fixed branches give the cut's local logarithm. At z_d, y_d′≠0, d1_y>0, V_0,V_ℓ>0 with V_ℓ>V_0, so W is nonconstant (its first derivative through V_d−V_0 is nonzero). The exact signed finite-field replay shows τ is **not identically zero**, with normalized residues 520717 mod 1000003 and 477406 mod 1000033 at z=w=1. Since the branch locus is algebraic, the same actual coefficient remains nonzero as a germ near z_d. No algebraic residue from A or rational part can cancel the nonconstant log with nonzero algebraic coefficient; after finite base change the log has additive continuation around a divisor of W. This is a function-level assertion.
 
 The two squared ratios s1²=V_ℓ²/V_0² and s2²=V_ℓ²/V_d² have each four simple odd-order branch places and share exactly three. Exact roots:
 ```
@@ -56,7 +56,7 @@ In the x Taylor coefficient, an x monomial p≥j contributes (−d0/d1)^(p−j).
 
 [Standalone replay](replay_unrestricted_post_xy_z_cut_geometry.py).
 
-2. Complete signed finite-field replay, portable JavaScript. Run with Node as `node checker.js 1000003`; old incidence-derived integer C is explicitly given and earlier Python source checks pin its graph and sign. Expected P=1000003, anchor=511407, resY=520717, ys=165490, ds=925345. One lane runs a few minutes; algorithms evaluate two extra b nodes per x, one extra x node per y, and three extra y nodes. The output is an exact residue, not a floating-point quadrature.
+2. Complete signed finite-field replay, portable JavaScript. Run with Node as `node checker.js 1000003`; old incidence-derived integer C is explicitly given and earlier Python source checks pin its graph and sign. Expected P=1000003, anchor=511407, resY=520717, ys=165490, ds=925345 at p=1000003; anchor=926309, resY=477406, ys=149300, ds=160065 at p=1000033. Both exact replays passed. One lane runs a few minutes; algorithms evaluate two extra b nodes per x, one extra x node per y, and three extra y nodes. The output is an exact residue, not a floating-point quadrature.
 
 [Standalone replay](replay_unrestricted_post_xy_z_cut_signed_residue.js).
 
