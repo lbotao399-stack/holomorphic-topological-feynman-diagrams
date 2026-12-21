@@ -25,4 +25,12 @@ r=4
 terms=[2**l for l in range(5)]
 for l in range(1,5): terms[l]*=__import__('math').prod(range(r-l+1,r+1))
 assert terms==[1,8,48,192,384]
-print("PASS: every Hermite weight, heat functional/null basis, and new r=4 grouped factors")
+import json
+from pathlib import Path
+src=Path(__file__).with_name('candidate_unlaunched.cjs').read_text()
+mat=json.loads(next(v for v in src.splitlines() if v.startswith('const input=')).split('=',1)[1].rstrip(';'))['C']
+def det(M):
+ if len(M)==1:return M[0][0]
+ return sum((-1)**k*a*det([r[:k]+r[k+1:] for r in M[1:]]) for k,a in enumerate(M[0]) if a)
+assert det([[r[j] for j in (1,4,5,6,8,9,10,11)] for r in mat])==1
+print("PASS: residual Gram minor +1; every Hermite weight, heat functional/null basis, and new r=4 grouped factors")
