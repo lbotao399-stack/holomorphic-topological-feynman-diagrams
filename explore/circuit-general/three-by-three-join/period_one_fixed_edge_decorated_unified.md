@@ -105,3 +105,14 @@ Indeed \(z=w/(w-1)\) converts the logarithmic contrast to \(X(w)\), sends \(s\) 
       +2(d-1)\int F^{N+1}X^{d-2}/s^2.
 \]
 The same puncture estimates control the boundary terms; the quotient is smooth across the remaining real line. Thus the claimed coefficient uses the complete diagonal, with no fixed-letter remainder. In particular \(q=2,d=2\) gives \(B(4,1)/2\) for the *whole* decorated period, \(q=2,d=4\) gives \(B(4,I_2)\), and \(q=4,d=4\) gives \(B(8,I_2)/720\) for the whole positive weighted contrast-decorated sum. For these comparisons reflection and inversion give \(B(m,X^2)=2B(m,I_2)/3\).
+
+### Cold exact quadratic and quartic controls
+
+For the unit \(q=2\) graph the complete quadratic and quartic contrast scalars are, respectively,
+\[
+\frac{200448}{875}\zeta(2)^4-1296\zeta(3)\zeta(5)-\frac{3456}{5}\zeta(5,3),
+\]
+\[
+\frac{21924864}{2695}\zeta(2)^5-82296\zeta(3)\zeta(7)+\frac{13392}{7}\zeta(5)^2-\frac{81216}{7}\zeta(7,3).
+\]
+The [quadratic exact](period_q2_fixed_edge_quadratic_contrast_EDS.py) and [quartic exact](period_q2_fixed_edge_quartic_contrast_EDS.py) replays were cold-executed. Separate [quadratic position](period_q2_fixed_edge_quadratic_contrast_position.py) and [quartic position](period_q2_fixed_edge_quartic_contrast_position.py) quadratures gave approximately \(35.75304089828\) and \(185.14271065002\). These are independent numerical checks of the full scalar, not part of the exact zeta reduction.
