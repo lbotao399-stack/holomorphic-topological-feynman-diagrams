@@ -1,5 +1,8 @@
 # A crossing-forest overlap criterion for elliptic inheritance, with a two-return physical fixture
 
+> **Finite fixture replay correction.** The originally printed higher-loop coordinate pairs are withdrawn: a later line in the old replay reset the beta exponent to its eight-loop value. See [the erratum]( FINITE_FIXTURE_BETA_EXPONENT_ERRATUM.md ). The correctly computed eight-loop boundary anchors and the analytic even-family existence proof are unaffected.
+
+
 This generalizes the fixed-cut-tree decoupling beyond independent paths all sharing a single return edge. It is conditional on an exactly verified nonexact old boundary; it is not a classification of arbitrary even decorations or a claim about definite graph periods.
 
 ## General local sufficient criterion

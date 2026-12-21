@@ -1,5 +1,8 @@
 # Arbitrarily many even cross-cut paths: a strict physical moving-cutoff family
 
+> **Finite fixture replay correction.** The originally printed higher-loop coordinate pairs are withdrawn: a later line in the old replay reset the beta exponent to its eight-loop value. See [the erratum]( FINITE_FIXTURE_BETA_EXPONENT_ERRATUM.md ). The correctly computed eight-loop boundary anchors and the analytic even-family existence proof are unaffected.
+
+
 This proves an existence family of actual strict physical graph kernels with the specified algebraic-dlog no-go, and provides a separate exact finite 12-loop witness. It concerns the four-variable partial amplitude and a moving cutoff in the last variable, not final periods, all graphs, or arbitrary elliptic-polylogarithm bases.
 
 ## Graph, strict cuts and a single exterior source term

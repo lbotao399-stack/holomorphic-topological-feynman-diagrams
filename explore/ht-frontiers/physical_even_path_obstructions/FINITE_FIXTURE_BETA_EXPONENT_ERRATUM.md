@@ -1,0 +1,5 @@
+# Higher-loop finite fixture beta-exponent replay correction
+
+The first finite ten- and twelve-loop replay scripts contained a second assignment to the beta exponent \(\nu\) in their modular residue sections. Although their initial setup used the correct value, the later assignment erroneously set it to \(11/2\), the eight-loop value. The correctly signed physical integrals require \(\nu=13/2\) at ten loops and \(\nu=15/2\) at twelve loops. Consequently the old printed finite-fixture coordinate pairs are withdrawn. A full corrected replay and rank-coordinate table will follow after cold verification.
+
+The issue is in the finite higher-loop residue checks, not the exact contour inequalities or strict graph counting. It does not affect the eight-loop physical obstruction, the eight-loop boundary anchors where \(\nu=11/2\) is correct, or the analytic existence proof for every even loop rank \(\ge8\), which uses exact signed factorization and continuity from those anchors. None of these claims evaluates a final definite graph period.

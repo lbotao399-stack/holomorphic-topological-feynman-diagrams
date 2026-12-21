@@ -1,5 +1,8 @@
 # A strict ten-loop physical dlog obstruction from two cross-cut path attachments
 
+> **Finite fixture replay correction.** The originally printed higher-loop coordinate pairs are withdrawn: a later line in the old replay reset the beta exponent to its eight-loop value. See [the erratum]( ../physical_even_path_obstructions/FINITE_FIXTURE_BETA_EXPONENT_ERRATUM.md ). The correctly computed eight-loop boundary anchors and the analytic even-family existence proof are unaffected.
+
+
 This concerns the four-time moving-cutoff partial amplitude, not the final graph period after all Schwinger integrations. It is a direct new finite-parameter check; it does not treat the added paths as independent spectators.
 
 ## Exact signed graph and source
