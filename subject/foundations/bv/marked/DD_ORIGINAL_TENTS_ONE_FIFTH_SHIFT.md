@@ -1,0 +1,22 @@
+# Uniform displaced-center stability through one-fifth of the Gaussian width
+
+Both specific original physically normalized DD tent amplitudes remain strictly positive for every L>0 and |ξ|≤L/5, with the explicit uniform lower
+  K_±(L,ξ)> min(L/A,1)/70000.
+These are the same two actual labels and same exterior tents as the centered all-width result. Only the old1 Gaussian has been displaced. The sign is reversed by the established exterior reflection, if that is the chosen convention. There is no general label or exterior assertion.
+
+## Shift attenuation decreases, though the signed amplitude need not
+
+Reflect the old real variables simultaneously, retaining exact even original exterior weight, to replace the shifted Gaussian by h_a(R)=[e^(−(R−a)^2)+e^(−(R+a)^2)]/2, a=ξ/L. In the factorization of DD_ORIGINAL_TENTS_ALL_WIDTH_BRIDGE.md, the shifted normalized exterior factor divided by d=L/A has form C H_{d,a}(w)/w, with C=(12/5)√π and H_{d,a}(w)=E[p(d|Z+a|/w)], Z∼N(0,1/2). The tent p(x)=(1−2x)(1−x) on [0,1/2], zero beyond, is nonnegative decreasing. For t≥0, d/da Pr(|Z+a|≤t)=φ(t+a)−φ(t−a)≤0 when a≥0, because the normal density φ is even and decreases with absolute argument. Therefore H_{d,a}(w)≤H_{d,0}(w) and all previous positive mixed-adverse inverse shell envelopes remain valid for the shifted amplitude. This conclusion is used only for the positive adverse measure, not a signed comparison of J.
+
+Pointwise h_a(R)=e^(−a²)e^(−R²)cosh(2aR)≥(24/25)e^(−R²) if |a|≤1/5. As the active measure is positive, its lower in the centered proof is retained after multiplication by 24/25. These are complementary one-sided facts: attenuation decreases for all, but the active contraction admits a rigorous lower factor.
+
+## Three overlapping width regions
+
+1. For 0<d≤3/64, use physical active-only taper loss: active/d ≥ (√π/4)E_inv−(3/4)M_E d with M_E=(5/24)(1/3+111/1600). Multiply this active lower by 24/25; adverse mixed/d remains bounded by 2(√π/4)β, β<.007991 or <.007668. Strict E_inv>.0262 and √π/4>17/40 give more than min(d,1)/70000 in physical normalization by a rational test.
+2. For intermediate d, use exactly the centered bridge's shell attenuation and directed normalized active positive Beta lower, now on the dyadic set j/128 for j=6..65. Divide the active lower at the slab's right endpoint by that endpoint and multiply by 24/25; bound adverse at the left endpoint using the unchanged shell ceiling. The executed finite checks cover j=6..64 (minus) and j=6..47 (plus). Every combined shifted lower for normalized amplitude/d exceeds 7/50000, numerical minimum .0001459726059175, so restoring 5/48 gives the requested strict physical scale.
+3. For d≥65/128 minus, d≥3/8 plus, use the already certified centered broad absolute margin with the same multishell positive loss comparator; endpoint values exceed .000940 and .001738, respectively (both exact directed rational comparisons), and the positive loss comparator is decreasing. To control additive shift changes for this region write h_a=e^(−a²)[e^(−R²)+e^(−R²)(cosh(2aR)−1)]; the additive correction is nonnegative, so only the same adverse total mass costs. The inequality cosh t−1≤(t²/2)exp(t²/12) follows from sinh s/s≤exp(s²/6), whose positive series comparison is (2n+1)!≥6^n n!. Thus the additive correction is ≤2a²/[e(1−a²/3)] ≤9/296 uniformly in R, using e>8/3 and a²≤1/25. The earlier exact normalized total adverse bounds are .010979 minus and .020273 plus. Deduct twice the product with 9/296 from the corresponding centered margin, multiply by 24/25 and restore 5/48; each stays >1/70000. This uniform absolute lower implies the same coefficient times min(d,1).
+
+The middle active replay performs the exact outward-rounded finite Beta and monotone marker calculations (same 128² active rectangles and degree-36 positive series, more dyadic widths). The broad replay checks the two exact endpoint losses. The rational replay verifies every width slab and the other two regions from those directed data and the previously certified centered inverse measures. These are directed finite calculations, not a scan of actual signs.
+
+
+Replays: [DD_ORIGINAL_TENTS_ONE_FIFTH_SHIFT_ACTIVE_REPLAY.js](DD_ORIGINAL_TENTS_ONE_FIFTH_SHIFT_ACTIVE_REPLAY.js), [DD_ORIGINAL_TENTS_ONE_FIFTH_SHIFT_BROAD_REPLAY.js](DD_ORIGINAL_TENTS_ONE_FIFTH_SHIFT_BROAD_REPLAY.js), [DD_ORIGINAL_TENTS_ONE_FIFTH_SHIFT_RATIONAL_REPLAY.js](DD_ORIGINAL_TENTS_ONE_FIFTH_SHIFT_RATIONAL_REPLAY.js).
