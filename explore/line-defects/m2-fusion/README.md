@@ -48,7 +48,10 @@ At rank one the [normalized bulk cubic](../../sugra-11d-qme/curvature-coupling/f
 is invariant under all permutations of $\epsilon_1,\epsilon_2,\epsilon_3$.
 The same cubic solves the planar restriction of the eleven-dimensional
 master equation. The [ribbon calculation](../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/triality.log)
-checks the terms at two loops through determinant power seventeen.
+checks the terms at two loops through determinant power nineteen.
+The [point-split interval](../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/endpoint.md)
+reproduces these coefficients from the affine Yangian and the two
+endpoint integrals under the stated local prescription.
 
 For the [supported formal-disc model](formal.md), the
 [filtration](filtered.md) and [rotation argument](rigidity.md)

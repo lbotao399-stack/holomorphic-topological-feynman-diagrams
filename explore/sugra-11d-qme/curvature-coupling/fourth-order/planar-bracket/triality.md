@@ -49,7 +49,7 @@ $$
  =\frac{\sigma_2^3}{322560}
  +\frac{323\,\sigma_3^2}{1037836800}.
 $$
-This also fixes the common scaling used to [test the Yangian projections](comparison.md) at the level of the selected bulk and line parameters. It does not choose a projection from nonlinear line operators to single ones.
+This also fixes the common scaling used to [test the Yangian projections](comparison.md) at the level of the selected bulk and line parameters. The [ordered Wilson calculation](endpoint.md) tests the relation to nonlinear line operators separately.
 
 ## Independent ribbon check
 
@@ -69,4 +69,4 @@ $$
 $$
 The first summand removes the variation of the classical Moyal parameter. For $k=1,2$ the same parenthesis is zero with $C_1=-1/6$ and $C_3=-1/240$.
 
-The [replay](triality.py) uses the original collinear ribbon probe with 40 genus-one phases per shape and its original Dirichlet functional. It computes powers in FLINT and checks the low orders against the original polynomial implementation. All entries through $e^{15}\delta^2$ reproduce the [soft calculation](reduced.log) exactly. Run `python3 -IB triality.py | cmp - triality.log` with SymPy, python-flint and the repository directories `deepen/moyal`, `deepen/deform/code` and `deepen/o3/code`.
+The [replay](triality.py) uses the original collinear ribbon probe with 40 genus-one phases per shape and its original Dirichlet functional. It computes powers in FLINT and checks the low orders against the original polynomial implementation. All entries through $e^{17}\delta^2$ reproduce the [soft calculation](reduced.log) exactly. Run `python3 -IB triality.py | cmp - triality.log` with SymPy, python-flint and the repository directories `deepen/moyal`, `deepen/deform/code` and `deepen/o3/code`.

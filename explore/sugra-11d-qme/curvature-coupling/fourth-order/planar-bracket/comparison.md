@@ -150,6 +150,6 @@ $$
  =\frac{8356}{218243025},
  \qquad v=\frac{2089}{399072960}.
 $$
-This determines the projection through these two terms from the bulk integrals. The freedom in (2) prevents using the Yangian relations alone to predict the next bulk term.
+This determines the projection through these two terms from the bulk integrals. The freedom in (2) prevents using the Yangian relations alone to predict the next bulk term. The [ordered Wilson interval](endpoint.md) fixes the missing terms from an independent prescription, without fitting the two parameters. Its first seven coefficients agree with the soft integrals.
 
 Run `python3 -IS yangian.py` and compare with [the recorded output](yangian.log).

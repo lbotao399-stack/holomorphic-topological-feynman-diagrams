@@ -77,7 +77,7 @@ $$
  \sum_{\substack{3\le h\le k\\\mathrm{curvature\ orders}}}
  6^{k-h}(2h-1)!\,L_{h-3}.}
 $$
-For the first six orders the result is
+For the first seven orders the result is
 
 | $k$ | $384L_{k-3}$ | $b_k$ |
 |---:|---:|---:|
@@ -87,5 +87,6 @@ For the first six orders the result is
 | 6 | $75342974677/1014584542846875$ | $-13310506579/12175014514162500$ |
 | 7 | $6582131521417/1756659192926137500$ | $-97767466371161/1992051524778239925000$ |
 | 8 | $810632612445407/6086824103489066437500$ | $-8833833130939/5618606864759138250000$ |
+| 9 | $350828043496352417/99543921388460192518875000$ | $-4243004405093089/111986911562017716583734375$ |
 
 Run `python3 -IB reduced.py | cmp - reduced.log` with python-flint. The [matrix ribbon calculation](triality.md) checks these numbers independently.

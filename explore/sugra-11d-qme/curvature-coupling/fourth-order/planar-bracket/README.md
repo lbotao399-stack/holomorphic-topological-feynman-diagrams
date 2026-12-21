@@ -36,7 +36,7 @@ At $n=2r$ loops the [normal determinant calculation](reduction.md) removes $3n$ 
 $$
  \hbar_5^2=-\frac{g^4(\det M)^2\hbar^2}{64\pi^6}.
 $$
-The [scalar master equation](all-orders.md) has a unique solution at fixed $c_0=1,c_1=d$. One cubic Taylor coefficient of the four-input contact suffices at each order. The [two reduced theta graphs](theta.md) give the coefficient of $d^{k-3}V$ at every $k\ge3$. The [rank-one bulk calculation](triality.md) gives the same series in the symmetric M2 line parameters $\sigma_2=24sd,\ \sigma_3^2=-1536s^3V$. It checks all six theta coefficients through order eight independently by ribbon phases.
+The [scalar master equation](all-orders.md) has a unique solution at fixed $c_0=1,c_1=d$. One cubic Taylor coefficient of the four-input contact suffices at each order. The [two reduced theta graphs](theta.md) give the coefficient of $d^{k-3}V$ at every $k\ge3$. The [rank-one bulk calculation](triality.md) gives the same series in the symmetric M2 line parameters $\sigma_2=24sd,\ \sigma_3^2=-1536s^3V$. It checks all seven theta coefficients through order nine independently by ribbon phases. The [ordered M2 calculation](endpoint.md) gives the same seven values by adding two endpoint contributions to the symmetric Yangian coefficient. The full endpoint Ward identity is an assumption of that reconstruction.
 
 The [four-loop projections](projections.md) show that the integrated four-loop terms at orders six and seven are both nonzero. Seven of their nine joint polynomial coordinates follow from the two-loop calculation. Two scalar integrals remain. The [period reduction](soft_core.md) gives the first three contributions to the order-six scalar and confines the entire sector quadratic in $V$ to $\mathbb Q+\mathbb Q\pi^2$.
 
@@ -171,4 +171,4 @@ python3 -IB bracket.py | cmp - bracket.log
 
 For all checks including the fifth-order integrals and the ribbon comparison run `./replay.sh` with GMP and its C++ headers installed. Set `GMP_PREFIX` for a nonstandard installation.
 
-The [marked insertion](marked.md), [fifth order](fifth.md), [four-loop projections](projections.md) and [positive-weight calculation](vanishing.md) are by `m5_sign_audit`. The [Yangian comparison](comparison.md), [normal determinant calculation](reduction.md) and [four-loop integral reduction](soft_core.md) are by `bulk_four`. Both checked the planar restriction independently.
+The [marked insertion](marked.md), [fifth order](fifth.md), [four-loop projections](projections.md), [M2 endpoint integrals](endpoint.md) and [positive-weight calculation](vanishing.md) are by `m5_sign_audit`. The [Yangian comparison](comparison.md), [normal determinant calculation](reduction.md) and [four-loop integral reduction](soft_core.md) are by `bulk_four`. Both checked the planar restriction independently.
