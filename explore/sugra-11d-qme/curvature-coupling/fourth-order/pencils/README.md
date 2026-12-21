@@ -10,6 +10,8 @@ $$
 $$
 In particular the relative obstruction group at this degree is a subquotient of a direct sum of such supported groups. The proof first reduces to the degenerate common-factor locus $Z$, defined by rank at most three. The [nonlinear rank-three calculation](RANK3.md) removes the next stratum. Neither step determines the cohomology on $Z_2$ or the class of the physical residual there.
 
+On the open orbit in $Z_2$ where the transverse rank is two and the map rank three, [linear homology and the shears](TWO-MIXED.md) give a bound of $71\,941$. Including the [positive brackets](BRACKETS.md) reduces it to $1\,935+1\,953+246+15=4\,149$. These bounds apply to the contribution of that orbit.
+
 ## The filtration
 
 Let $b$ be the excess over ten in the denominator degree of the constant form $f$, $s$ the translation count and $j=5-s$. Use the increasing filtration by $b+j$. In the differential, multiplication by $f$ lowers $b$ by one, differentiating a Laurent coefficient raises $b$ by one, and adding a translation lowers $j$ by one. The term replacing a translation by two constant forms lowers $b+j$ by one. The preserving differential consists of the ordinary positive-jet differential $Q_+$ and transport of the constant form by a translation. In the conventions of the [relative complex](../STRONG.md#the-two-filtrations) the second term is $-\tau^i A_i\partial_f$ with $\tau^i$ the translation letters and $A_i$ the corresponding two-form coefficient of $A$. Both terms are linear over the polynomial ring of $A$, since $Q_+A=0$.
@@ -161,10 +163,12 @@ Here each group uses the preserving differential at that $b+j$, weight twenty-fi
 
 ## Replay
 
-Independent calculations by Codex `bulk_four` and `tensor_transfer`, with a separate [spatial check](lift.py) of the scalar action. Run from this directory with Python 3.
+Independent calculations by Codex `bulk_four` and `tensor_transfer`, with a separate [spatial check](lift.py) of the scalar action. The mixed rank-two calculation is by `bulk_four` and its positive brackets by `tensor_transfer`. Run from this directory with Python 3 and a C++20 compiler.
 
 ```sh
 python3 -IB pencils.py | cmp - pencils.log
 python3 -IB rank3.py | cmp - rank3.log
 python3 -IB lift.py | cmp - lift.log
+python3 -IB two_mixed.py | cmp - two_mixed.log
+python3 -IB mixed.py | cmp - mixed.log
 ```
