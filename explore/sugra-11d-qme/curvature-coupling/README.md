@@ -2,6 +2,8 @@
 
 The physical coupling $C\wedge X_8$ gives 24 units of membrane charge on the product of two K3 surfaces. Its leading flat curvature vertex admits an explicit five-field completion in the strict divergence-free twist. The completed classical cocycle has a nonzero self-composition on eight inputs. The direct self-bracket has no ten-input term.
 
+In the proposed full bosonic action the [147 eight-flux terms](parallel-flux/README.md) reduce on flat complex self-dual solutions to $9/64$ times the determinant on positive spinors. Its vanishing is equivalent both to a leading constant supersymmetry parameter and to continuation of the flat magnetic solution through the first correction.
+
 ## The third-order term on the two-loop cycle
 
 The [bosonic metric calculation](walker/README.md) gives the normalized physical curvature response on finite symmetric metric jets. The [second-order equation](second-order/README.md) then admits a local primitive in the twisted theory. Bracketing that primitive with the original vertex gives the first relevant ten-input term. The [third-order calculation](third-order/README.md) and [dual calculation](../../../notes/reviews/2026-12-13-curvature-cube.md) both give
