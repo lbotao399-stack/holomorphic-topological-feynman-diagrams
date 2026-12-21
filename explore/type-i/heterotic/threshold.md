@@ -137,4 +137,6 @@ $$
 $$
 Their combination in (4) is $-2\log M^2$. At $T=U$ a root satisfies $n_2U^2+(n_1-m_1)U+m_2=0$. For generic $U$ there are two. At $U=\mathrm i$ the norm condition is $m_1^2+n_2^2=1$, giving four. At $U=\rho=e^{2\pi\mathrm i/3}$ it is $m_1^2+m_1n_2+n_2^2=1$, giving six. Consequently at fixed $U$ the coefficients of $\log|T-U|$ in (4) are $-8,-16,-24$, in agreement with the branching orders $1,2,3$ of $j$. The separate gauge threshold is finite there.
 
+The [elliptic values](elliptic.md) give the finite gauge thresholds at both enhancements and the separate gravitational result at distinct elliptic points.
+
 [Exact replay](threshold.py) · [Output](threshold.log). The replay derives the insertions from the external Hessians on all 19 smooth charge assignments. It checks the modular differential identity through $q^{12}$, the seed, the radial equation and the three sets of massless charges.
