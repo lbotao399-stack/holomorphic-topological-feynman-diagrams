@@ -1,0 +1,21 @@
+# Direct actual fixed-source interior existence bracket (.94,.988)
+
+For the original compensated DN Gaussian a=−1, \(\mathcal A=(96\sqrt\pi/5)xF_H\), the two actual directed interior values satisfy
+\[
+\mathcal A(.94)>.003,\qquad \mathcal A(.988)<-.0115 .
+\]
+Thus at least one root lies in the substantial narrower bracket \((.94,.988)\). This does not exclude roots elsewhere in the global bracket, nor count roots within the new bracket. It is independent of the proven local monotonicity on [.992,1), and no sampled derivative is used.
+
+Run adjacent MIXED_EAR_DN_GAUSSIAN_REFLECTED_MINUS_ONE_OBSERVATION_094_REPLAY.js and MIXED_EAR_DN_GAUSSIAN_REFLECTED_MINUS_ONE_OBSERVATION_0988_REPLAY.js sequentially (each standalone, nice -n 19). Directed outputs in the local runs were lower .003548307916… for .94 before adding <10^-6 additional padding in the frozen source and upper −.012033835484… for .988. Both have strict displayed safety margins. These scripts use the same padded directed binary64 ear operations and exact BigInt positive covariance polynomial masses as the independent verified .9/eqone evaluations, not the temporary exploratory point estimates.
+
+## Compact and high-b bounds
+
+Reconstruct both actual \(\mathcal B_w\) with the native phase-weighted covariance polynomial and nonnegative Poisson series \(n≤18\), retaining exact shape correlations. The positive missing tail is bounded by the first omitted Poisson weight and a geometric ratio <1 on b≤12. There are 512 passive bins, 128 pin-coordinate bins, 256 angular bins, and positive scalar pin-deficit quadrature on both halves of T via the established BetaPrime rule, with outward guards as in the .9 proof. Only w differs; kernel factors remain \(v=b/w\) and \(\alpha=(1-w)^2/w\). The upper sign demands the actual upper U per b-bin, not the midpoint of a signed integrand.
+
+The exact angular derivative ear Dflat is decreasing in v: rescale L=vλ against the same positive normalized rational b kernel and note the Gaussian divided by sqrt L and its damping decrease as L grows for fixed w. Thus the lower uses v_right and upper v_left; at v_left=0 use its analytic cap 1.394. For the signed primitive each directed angular-L cell multiplies its endpoint sign by the favorable extreme of its increasing radial kernel to obtain the requested upper/lower. Each radial cell kernel mass is elementary exact formula in v,L before outward evaluation. Proper signed products with the B and attenuation intervals are then selected on whole b-bins.
+
+For b≥12 combine the active tangent lower minus mixed unpinned upper with the sharper independent fair rate bound from MIXED_EAR_DN_GAUSSIAN_MINUS_ONE_LEFT_MONOTONE_SIX_THOUSANDTHS.md (maximum of the two integrated lowers), and use the already verified active + half-adverse mixed upper. Only the integrated physical b^-powers and endpoint factors of \(e^{-\alpha b}\) are used. This preserves correlated Φ in the compact; for tails only the proved absolute, lower and half-adverse caps apply.
+
+For .94 omit only favorable D and plus L tails in the lower; the uncounted minus L remainder keeps its true e^(-4wL) and monotone rational cutoff. The outer b≥1600 lower subtracts Pminus plateau bound and the whole residual upper mass; D and Pplus there are favorable. For .988, to upper bound U beyond L=8192 omit the favorable actual minus contribution only because its angular integral is negative in original I_- orientation, which was proved for all w≥.9 in MIXED_EAR_DN_GAUSSIAN_MINUS_ONE_IMPROVED_LEFT_ENDPOINT_COLLAR.md. The omitted positive Gaussian tail is at most \(6/(4\sqrt{8192})(1+8192/v)^{-4}\), and the positive plus tail is at most \((15/16)\sqrt\pi\, .17(1+8192/v)^{-4}\), using the strict Gaussian Mills bound \(\operatorname{erfc}(.012\sqrt{8192})<.17\). A genuine b≥50000 upper is \(3.1/w\) times the full analytic attenuated upper B mass; the value bound U≤3.1 follows from the same positive/minus decomposition, not from its numerical sample. The frozen extended-region file includes independent additive 10^-6 padding and 10^-7 per-ear bound guard for outward arithmetic.
+
+This is an actual opposite-sign observation-pair bracket, not a claim based on an asymptotic finite-part sign, root parity, or source tuning.
