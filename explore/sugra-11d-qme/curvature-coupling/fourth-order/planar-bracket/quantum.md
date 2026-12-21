@@ -12,7 +12,7 @@ $$
  \frac{74269156}{5775(13!)^2}
  =\frac{1428253}{4306349537538048000000}.
 $$
-Under the [triality dictionary](triality.md) this gives $1428253/1825268867296875$ multiplying $s^6V^2$ in the **symmetric line projection**. To determine the [bulk coefficient](projections.md) one would also need the order-four Wilson interval correction.
+Under the [triality dictionary](triality.md) this gives $1428253/1825268867296875$ multiplying $s^6V^2$ in the **symmetric line projection**. To determine the [bulk coefficient](projections.md) one would also need the [order-four Wilson interval correction](interval_four.md).
 
 ## The first correction at every length
 
