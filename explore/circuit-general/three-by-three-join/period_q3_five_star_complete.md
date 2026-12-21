@@ -23,7 +23,7 @@ Raise to the fifth power and apply the usual normalized angular measure; the pla
 That previously established weight-eight diagonal input is also called \(P_{64}\) in the arithmetic-rank packet. The replay independently regenerates this input as well by the normalized ordinary square branch-jump polynomial, two-sided Mellin recurrence, and exact weight-eight EDS. No external table or prior hardcoded diagonal value is needed.
 
 ## Independent strictly positive direct check
-Do not evaluate the recurrence formula near the real line numerically: it subtracts terms of order one in a numerator vanishing quadratically at fixed \(z\) approaching the real line. A prior tentative disagreement came from such a numerical evaluation and is superseded by a cancellation-free calculation.
+Do not evaluate the recurrence formula near the real line numerically: it subtracts terms of order one in a numerator vanishing quadratically at fixed \(z\) approaching the real line. Use the cancellation-free formula below and retain the order of hubs explicitly: the approximately 0.206709 value in the all-allocation checks belongs to a fixed-hub-heavy graph, not to this moving-hub-heavy graph.
 
 The independent one-star positive parameter integral is
 \[
