@@ -1,5 +1,7 @@
 # Exact Mellin inverse, sharp support caps, and an actual finite-width spectral band
 
+**Later exact result.** For this particular graph, [the full cutoff-removed finite-width response](SIMPLE_PROFILE_EXACT_FINITE_WIDTH.md) equals the localized kernel for every core width below the anchor height. The bounds below remain valid but are not the strongest result for this topology; the exact theorem does not apply at finite Schwinger cutoffs.
+
 Use the named noncollapsed simple K4-plus-outer-triangle graph, fixed source and physical labels of [the simple broad-profile graph](SIMPLE_K4_TRIANGLE_BROAD_PROFILE.md). Write ε for its common orientation sign and normalize its localized response as L(A)=12 ε K_loc(A). For independent bounded continuous even broad profiles g this is exactly
 
     L(A)=∫_0∞ k(x) g(Ax) dx,
