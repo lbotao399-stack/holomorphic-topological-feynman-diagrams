@@ -1,5 +1,8 @@
 # No physical triple zero for every b≥1.49, including nonmonotone density
 
+> **Correction — phase normalization correction (2026-12-21).** The b ≥ 1.49 triple-root exclusion and corresponding fold-connectivity implication are withdrawn pending a corrected phase replay. The independent density sign-change certificates remain valid. The shared phase replay used the same power of the common tilt for four different numerator weights; the required power in term \(j\) is \(1/2-p_j\), with \(p=(2,2,1,0)\). An exact replay of the wrong expression does not certify the original amplitude.
+
+
 For the original finite separated source no real zero of multiplicity three or more exists anywhere with **b≥149/100, 0<t<1**. This improves the sharp-monotone-density cutoff b_sh≈1.5262 by using the number of density sign changes rather than density monotonicity itself. On 149/100≤b≤153/100, although the pushed density can increase in part of the interval at low pin, it has exactly one positive-to-negative sign change at pins with C>0, and otherwise is strictly negative on the interior. This result rules out a minimum-to-maximum saddle connection staying in b≥149/100. It does not show that the full saddle locus is disconnected.
 
 ## Exact density bridge
