@@ -1,5 +1,7 @@
 # Exact constant null and a simple finite-width Mellin zero at the origin
 
+**Later exact result.** For this particular graph, [the full cutoff-removed finite-width response](SIMPLE_PROFILE_EXACT_FINITE_WIDTH.md) equals the localized kernel for every core width below the anchor height. The bounds below remain valid but are not the strongest result for this topology; the exact theorem does not apply at finite Schwinger cutoffs.
+
 Use the simple K4-plus-outer-triangle named physical graph, fixed reference source, and bounded continuous even core marker shapes scaled to δ=ρA, δ<A. The broad site u is the only noncollapsed profiled site in the localized quotient. In this setting:
 
 1. The constant broad profile has **exactly zero response at any fixed core-marker width**, indeed at every paired rectangular time cutoff in the full-real signed representatives. Thus the actual finite-width Mellin multiplier satisfies m_ρ(0)=0.
