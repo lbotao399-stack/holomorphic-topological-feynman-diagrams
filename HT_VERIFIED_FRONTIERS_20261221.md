@@ -26,3 +26,5 @@ These results exclude ordinary dlog as a universal output language. They do not 
 ## Arithmetic is a distinct question
 
 A [pointwise positive combination of three convergent scalar graph periods](docs/period_q4_positive_graph_zeta3_zeta5.md) isolates \(\zeta(5)\) exactly. The [arithmetic consequence note](docs/period_q4_zeta5_arithmetic_consequences_dec2026.md) identifies what follows using the external formal irrationality and independently replayed numerical odd-zeta independence theorems, and what the graph calculation alone does not prove. In particular, detecting a motivic component or fitting a linear combination numerically is not itself an irrationality proof.
+
+- **Torus with two shortest reciprocal pairs of distinct/zero label types.** An [exact repeated-pair numerator cancellation](explore/ht-frontiers/torus_integer_two_pair_certificate/hepp_HT_torus_DZ_exact_partial_fraction_full_action_no_gap.md) restores the shortest geometric action, uniformly in the sense of a relative-jet cap of 50 at each fixed Gram. The proof does not classify fourth-jet zeros or imply uniform bounds as the Gram varies.
