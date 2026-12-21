@@ -1,0 +1,9 @@
+# Both phase-origin crossings on the entire physical fixed-q line
+
+On q=162/215, z=1/b∈(109/215,1), the corrected real coefficient at ξ=0 vanishes at exactly two pins:
+`z∈(.572553,.572555),qquad z∈(.84618,.84619).`
+The first crosses from negative to positive as z increases and the second from positive to negative. Both are simple in the pin coordinate and both are simple in the phase coordinate. In both cases the local actual real phase root moves strictly from negative phase to positive phase as z increases. This is a complete origin-intersection census, not a census of all bounded or complex roots outside the separately certified phase intervals.
+
+Use the true corrected angular source, normalized by the fixed positive K(q), and multiply by the strictly positive S=(1+z)^5. The physical origin row is then a degree-eight polynomial in z, with coefficients linear in E(q)/K(q). Integrate its finite x-polynomial and the first source derivative with the exact recurrence for the two complete elliptic masters; enclose E/K by a rational positive-series bracket. Transform the origin row to exact Bernstein form over the whole physical z interval. Its coefficient signs are `−,−,+,+,+,+,+,−,−`, so the variation bound gives at most two pin roots counted with multiplicity. Exact rational endpoint signs match the two stated brackets, yielding both regular pin roots. Under the same normalization set H_1=∂_s[S G(−s)] at zero, G=exp(−ξ)F_s. On the first pin bracket H_1>0, so the actual phase derivative at its simple origin zero is negative. On the second bracket H_1<0, so the actual phase derivative is positive there. The zero-function derivative formula `dξ/dz=−F_z/F_ξ` is strictly positive in both cases. No claim of global monotonicity away from these neighborhoods is made.
+
+Independent exact replay author EXIT0. The second crossing agrees with the separately certified full physical origin-strip atlas.
