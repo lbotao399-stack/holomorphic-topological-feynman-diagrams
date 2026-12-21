@@ -1,0 +1,24 @@
+# Full overlap: scaled signed-mass transport from b→1 to the finite collar
+
+For the corrected physical source, all 1<b≤26/25 and 0<t≤1/200 have exactly two real roots, both positive and simple, one on either side of ξ=1/(1−1/b). There is no finite fold or C=0 transition on this rectangle. This supplies literal overlap with the earlier explicit near-one moving wedge (for each t in the stated range, its ratio interval is inside this new rectangle), and a common b face with the exact [26/25,6/5] finite collar. Thus the combined physical pin band is **1<b≤6/5, 0<t≤1/200**, with exactly two positive simple real roots/no folds. The separating witness phase is allowed to differ by packet. Neither excluded b=1 nor t=0 is counted.
+
+## Exact scaled pushed density
+
+Write δ=1−1/b, λ=(1−x)/δ, q=(1+1/b)t/(1+t), and ρ for the corrected endpoint-subtracted signed density. In the usual rational formula
+ρ(x)=∫_x^1 A(v)/sqrt(v(1−v)L(v)) dv+B(x)/sqrt(x(1−x)L(x)),
+substitute x=1−δλ. The replay regenerates the raw source and uses the exact scaled functions A_l=δ A(1−δλ), B_l=B(1−δλ), D_l=δ[d(B)−A](1−δλ), where d(B)=B′−B P′/(2P), P=x(1−x)L. The apparent factor δ^−1 cancels symbolically in these rational functions. If Q_l=(1−δλ)L, then
+sqrt(δ)ρ(1−δλ)=∫₀^λ A_l(u)/sqrt(u Q_l(u)) du+B_l(λ)/sqrt(λ Q_l(λ)).
+Over all λ cells used, 1−δλ≤Q_l≤1 because L=1+δλ(b+1)t/(b−t) and 0≤(b+1)t/(b−t)≤1. This gives a fast exact one-sided bound on the integral using an upper Bernstein range of A_l and the rational formula for ∫u^−1/2 du; the last fractional interval contributes only its possible positive part. Bernstein paired coefficient ratios bound the rational functions, with positive denominators asserted; square roots are rounded outwards.
+
+The exact C row is strictly negative throughout. For each of four closed δ tiles covering [0,1/26], the auditable slope and density edge tests at λ=.40 and 1.10, with the all-pin physical two-turn bound, place every possible positive density point in the scaled λ interval [.40,1.10]. The exact transport computes an upper bound for its scaled positive weighted mass ∫λ² max(sqrt(δ)ρ,0)dλ, and lower bounds for the two opposite negative masses on λ∈[.001,.39] and [1.5,2.4]. The physical mass common factor is δ^(5/2)>0; thus all comparisons transfer unchanged. The appropriate negative interval dominates all positive mass for either sign of ξ through monotonicity of the Laplace weight. This proves strict concavity of the whole phase-normalized profile using the convergent G″ transform; it does not assume negative pointwise density. The compactified δ=0 coefficient face is used only for enclosure, not as a physical profile.
+
+## One moving positive source witness and exact origin sign
+
+Let y=xv, where x has the arcsine and v the uniform angular law. At the moving phase ξ=1/δ the corrected angular source, before the common positive tilt factors, is the polynomial W(x,y,z,q)=Σ_j [R_j(x,z,q)/x^j] y^j, where z=1/b and P_j=δ^j R_j. Exact coefficient Bernstein bounds over 25/26≤z≤1, 0≤q≤1/100, 0≤x,y≤1 give W(1,1)>62, W_x<392, W_y<129. Therefore W≥62−521(1−y) on the actual angular domain (x≥y). The projected untilted density of u=1−y is 2 sqrt(u/(1−u))/π. Under e^(−ξu), ξ≥26, E[u]≤9/(4ξ) by splitting the numerator at u=1/2, using sqrt(2)Γ(5/2)ξ^(−5/2)+(π/2)e^(−ξ/2) above, and bounding the denominator below by Γ(3/2)ξ^(−3/2)−e^(−ξ/2)[3/(2ξ)+1/ξ²]. The exact inequalities √2<10/7, √π<2, √26<6, Γ(3/2)>.8 and e^13>10^5 certify this bound at the monotone worst ξ=26. The added factor (1−qx)^−3/2 increases the upper expectation bound by at most 51/50 because it takes values in [1,51/50]. Hence the moving witness is strictly positive: 62−521·(51/50)·9/(4·26)>0. This is a uniform analytic witness, not evaluation at a sampled phase.
+
+At ξ=0 only P_0 contributes. The independent exact checker integrates the first eleven ordinary tilt terms with exact arcsine moments and bounds the geometric tail, giving strict negative source at zero over the entire δ,t band. Both separated far tails are negative by C<0 and the nonzero physical right coefficient. Strict global concavity and the two witnesses force exactly two real simple positive roots; no other phase can fold.
+
+The standalone density and source replays regenerate the corrected raw formulas, with no numerical geometry fitting or imported data. The earlier true positive density witnesses near ratio one are fully consistent with this transported strict concavity.
+
+
+Independently cold replayed: `python source.py` and `python density.py` (Python 3, SymPy, NumPy). The shipped .ok logs are the exact check transcripts; their floating printed margins are diagnostics. The [adjacent verified finite band](../transport_join_b1040/README.md) is the only input needed for the combined rectangle beyond b=26/25.
