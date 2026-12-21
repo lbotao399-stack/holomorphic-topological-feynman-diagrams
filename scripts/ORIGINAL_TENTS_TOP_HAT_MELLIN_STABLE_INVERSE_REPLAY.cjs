@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const mul=(a,b)=>{const c=Array(a.length+b.length-1).fill(0);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]+=a[i]*b[j];return c;};
+const prod=xs=>xs.reduce(mul,[1]);
+const N=prod([[81,1],[4,1],[4,1],[4,1]]);
+const D=prod([[1,1],[1,1],[9,1],[25,1]]);
+assert.deepEqual(N.map((v,i)=>v-D[i]),[4959,3468,726,57,0]);
+assert.deepEqual(N.map((v,i)=>576*D[i]-25*v),[0,179984,143844,18411,551]);
+assert.equal(N[0]*25,576*D[0]);
+assert.equal(N[4],D[4]);
+console.log("sharp top-hat Mellin norm comparisons checked exactly");
