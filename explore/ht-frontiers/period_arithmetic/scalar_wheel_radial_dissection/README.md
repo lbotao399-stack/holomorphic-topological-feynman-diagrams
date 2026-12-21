@@ -1,0 +1,3 @@
+# Positive original-domain dissections of scalar wheel periods
+
+The [derivation](PROOF.md) cuts the original scalar wheel by total logarithmic radial variation at `log 2`, before any angular integration. For four spokes the positive complementary pieces sum to `20 zeta(5)`; their canonical level-two iterated-integral lifts have opposite fivefold weight-one cuts, `+120` and `-120`. The ordinary scalar wheel formula extends to all counts of at least three spokes. Run `python replay.py` for the chamber and exact derivation checks for spokes 3–12. The motivic statement does not establish irrationality, numerical independence, or a corresponding cut of the distinct K3,3+e integrand.
