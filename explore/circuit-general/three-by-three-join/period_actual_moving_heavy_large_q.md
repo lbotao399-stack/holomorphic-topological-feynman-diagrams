@@ -69,3 +69,37 @@ The same calculation independently extends to fixed nonnegative integer hub powe
 The dominant point remains \(z_*=(1+i)/2\). To check the correction, the smooth amplitude relative to the one-fixed-unit-edge case is proportional to \(y^{\delta-1}A^{-a}B^{-b}\). After normalization at the saddle its logarithm has linear term \(2(c-1)\eta+2(b-a)\xi\), and quadratic term \(-2(\delta-1)\eta^2+4(a-b)\xi\eta\). Replacing \(q=(N+1)/2\) by \(q=(N+\delta)/2\) adds \(-4(\delta-1)/3\) to the local beta correction. The quadratic amplitude, linear amplitudes, and the phase's cubic term then give precisely the displayed change from \(53/30\) by Gaussian Wick contraction. The positive tail localization still follows by extracting a fixed sufficiently high power of \(yL\); all extra factors have only fixed power behavior at the punctures, real line, and infinity.
 
 The one-fixed-unit-edge positive position and exact Wick checks were independently cold-replayed.
+
+The [five-configuration direct check](period_actual_moving_heavy_large_q_general_position.py) also tests the fixed hub-power formula.
+
+## Equal heavy-arm counts in one actual graph
+
+
+Let \(N=2q-\delta\) be a multiple of three and choose precisely \(N/3\) maximal heavy arms at each of the three hubs, with the same fixed hub powers \(a,b,c\), not a multinomial sum. The distinct local positive stars are \(S_{q,i}\), with limiting \((q-1)S_{q,i}\to L_i\) obtained by replacing \(C\) by the convex combination of the two squared distances incident at heavy hub \(i\). The opposite hub distance multiplies the \(u(1-u)\) term in each positive leaf. The rescaled whole integrand now uses
+\[
+ T(z)=\big[(yL_0)(yL_1)(yL_z)\big]^{1/3}.
+\]
+Write the three triangle angles as \(\theta_i\) and \(h_i\) as the logarithm of the ratio of the two side lengths incident at hub \(i\), with either sign convention. Then \(yL_i=\sin\theta_i\,(h_i/\sinh h_i)\), and hence \(T\le\sqrt3/2\) by concavity of \(\log\sin\), with unique maximum at the equilateral shape. The global bound \(S_{q,i}\le L_i/(q-2)\) and endpoint integrability localize the large-\(N\) integral: all three \(L_i=O(r^{-2}\log r)\) at infinity and grow at worst logarithmically at the fixed finite punctures. A sufficiently large fixed power of \(T\) therefore dominates the singular density, and the angle-bound function tends to zero at the angle-simplex boundary.
+
+At the saddle all three squared distances are one, so each beta coefficient \(k_i=5/6\). The \(N/3\)-fold powers therefore produce \(e^{5/3}\). For centered angle offsets \(u_i=\theta_i-\pi/3\) with sum zero, one has \(\log(h/\sinh h)=-h^2/6+O(h^4)\) and \(\sum_i h_i^2=\sum_i u_i^2+O(|u|^3)\); the latter follows by writing side length ratios as sine ratios and differentiating \(\log\sin\theta\) at \(\pi/3\). Thus
+\[
+ \log(T/(\sqrt3/2))
+ =-\frac5{18}\sum_i u_i^2+O(|u|^3).
+\]
+The angular \(2\times2\) Hessian has determinant \(25/27\). Combining the two-dimensional Gaussian factor with the density \(g\,2^{\delta-1}y^\delta/(\pi A^aB^b \sin\alpha\sin\beta\sin\gamma)\) in angular coordinates gives
+\[
+ f_q G_q^{\rm equal\,counts}
+ \sim \frac{8g\,3^{\delta/2}e^{5/3}}{5N}
+       \left(\frac{\sqrt3}{q-1}\right)^N .
+\]
+This graph has a strictly smaller exponential base than the all-heavy-at-one-hub graph, despite the same number of leaves and total hub power. The independent positive simplex quadrature [the independent positive quadrature](period_actual_balanced_heavies_large_q_position.py) for \(a=b=0,c=1\) gives prefactor \(14.7609242259\) at \(q=257\), approaching \(8\sqrt3e^{5/3}/5=14.6725212281\).
+
+### Exponential rate for any convergent heavy fractions
+
+For integer allocations \(N_i\) with \(N_i/N\to p_i\), the \(N\)-th root of the factorial- and Gamma-normalized integral after removing the scale \((2/(q-1))^N\) converges to
+\[
+ M(p)=\max_{y>0}\prod_i(yL_i(z))^{p_i}.
+\]
+The same uniform beta upper envelope and the positive lower bound in a neighborhood of a maximizing shape give the Laplace principle. Each \(yL_i\) vanishes at the fixed punctures, at infinity and along the other real points, so a sufficiently large fixed power controls the amplitude's endpoint factors uniformly also when some \(p_i=0\).
+
+The equilateral point gives \(\sqrt3/2\) for every allocation. Its log first variation in centered angle offsets is \(\sum_i p_i u_i/\sqrt3\), so unequal weights strictly improve on that value. Conversely each \(yL_i\le1\) is maximized at its own right-isosceles shape, different for the three heavy hubs. A strict mixture of at least two hubs therefore cannot attain 1. The uniform allocation uniquely minimizes \(M\), and a single heavy hub is necessary and sufficient for \(M=1\). This is a rate theorem, not a uniqueness or prefactor theorem for a general mixture of fixed allocations.
