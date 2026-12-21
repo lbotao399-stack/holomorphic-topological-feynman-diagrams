@@ -12,7 +12,7 @@ $$
  \left(20+132\frac{m^2n^2}{p^4}-81\frac{m^4n^4}{p^8}\right).
  \end{aligned}}
 $$
-The calculation uses the [proposed eleven-dimensional action](README.md). The [integral Chern–Simons levels](levels.md) determine the splitting at fixed $p$. These are local gravitational observables of nonsupersymmetric solutions. The homogeneous stability test below excludes part of the family.
+The calculation uses the [proposed eleven-dimensional action](README.md). The [integral Chern–Simons levels](levels.md) determine the splitting at fixed $p$. These are local gravitational observables of nonsupersymmetric solutions. The [complete two-derivative bosonic test](helicity.md) reduces to the homogeneous criterion below.
 
 ## Magnetic family and quantization
 

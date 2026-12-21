@@ -14,7 +14,7 @@ $$
 $$
 In the parallel, purely magnetic, flat ansatz the order-$\ell_p^6$ equations admit a continuation exactly when the leading background admits a nonzero constant supersymmetry parameter. The nonzero flat tests are complex. There is no nonzero real Euclidean self-dual flux of zero norm.
 
-A [real magnetic family](ads.md) instead has negative external curvature. The 522 scalar contractions split its equal-radius central charges at fixed integer periods. The [abelian current levels](levels.md) determine this splitting and the homogeneous scalar stability condition.
+A [real magnetic family](ads.md) instead has negative external curvature. The 522 scalar contractions split its equal-radius central charges at fixed integer periods. The [abelian levels](levels.md) and [rotation levels](helicity.md) each determine the splitting. The [full classical scalar spectrum](mixed.md) and [higher spins](helicity.md#transverse-modes) give the same stability criterion as the four radii alone.
 
 On [two K3 surfaces](k3.md) the mixed term measures the determinant on the four parallel spinors. The pointwise determinant may vanish while the integrated flux response is nonzero.
 
