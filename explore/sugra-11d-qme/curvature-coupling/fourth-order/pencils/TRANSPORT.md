@@ -4,7 +4,7 @@ For the degree-seventeen supported group of the [mixed orbit](TWO-MIXED.md), the
 $$
  68,\quad 0,\quad 1,\quad 0,\quad 0 .
 $$
-The total bound is $69$. For $h=2$ there is exactly one dimension **on the action algebroid cohomology page**. There remains a possible incoming differential on the full Koszul filtration. All these statements concern the associated graded at fixed $h$.
+The total bound is $69$. For $h=2$ there is exactly one dimension **on the action algebroid cohomology page**. The [next Koszul calculation](TRANSFER.md) rules out the remaining incoming differential. All these statements concern the associated graded at fixed $h$.
 
 ## The relative ideal
 
@@ -114,6 +114,6 @@ In the [Koszul filtration](SLICE.md), after the three-degree support shift the f
 $$
  d-25-3+K+u-j=2d+2M+2h-61 .
 $$
-The algebroid operator raises this by two. All subsequent arrows increase $M$. For $h=2$, degree eighteen has $e\le18$ and hence $k\le9$ because only five positive exterior letters have excess one and the rest cost at least three. Thus $M\le13$. The fixed-$v$ tests at $10\le M\le13$ leave zero in degree eighteen. At degree sixteen and $0\le M\le8$ the same tests leave at most five dimensions, all at $M=8,g=-2$. The map from these possible sources to the one-dimensional target has not been determined here. The calculation imposes no condition on the physical residual.
+The algebroid operator raises this by two. All subsequent arrows increase $M$. For $h=2$, degree eighteen has $e\le18$ and hence $k\le9$ because only five positive exterior letters have excess one and the rest cost at least three. Thus $M\le13$. The fixed-$v$ tests at $10\le M\le13$ leave zero in degree eighteen. At degree sixteen and $0\le M\le8$ the same tests leave at most five dimensions, all at $M=8,g=-2$. The [transfer calculation](TRANSFER.md) shows that the map from these sources to the one-dimensional target is zero. The calculation imposes no condition on the physical residual.
 
 Run `python3 -IB transport.py | cmp - transport.log` with a C++20 compiler. The replay includes the bracket and nonlinear scalar calculations.

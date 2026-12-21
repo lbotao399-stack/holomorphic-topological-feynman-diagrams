@@ -10,7 +10,7 @@ $$
 $$
 In particular the relative obstruction group at this degree is a subquotient of a direct sum of such supported groups. The proof first reduces to the degenerate common-factor locus $Z$, defined by rank at most three. The [nonlinear rank-three calculation](RANK3.md) removes the next stratum. Neither step determines the cohomology on $Z_2$ or the class of the physical residual there.
 
-On the open orbit in $Z_2$ where the transverse rank is two and the map rank three, [linear homology and the shears](TWO-MIXED.md) give a bound of $71\,941$. Including the [positive brackets](BRACKETS.md) reduces it to $1\,935+1\,953+246+15=4\,149$. The [nonlinear slice](SLICE.md) gives $247$ and [translation transport](TRANSPORT.md) gives $68+0+1+0+0=69$. The last positive count is exactly one on the action algebroid page. These bounds concern this orbit alone. They do not identify the image of the physical residual.
+On the open orbit in $Z_2$ where the transverse rank is two and the map rank three, [linear homology and the shears](TWO-MIXED.md) give a bound of $71\,941$. Including the [positive brackets](BRACKETS.md) reduces it to $1\,935+1\,953+246+15=4\,149$. The [nonlinear slice](SLICE.md) gives $247$ and [translation transport](TRANSPORT.md) gives $68+0+1+0+0=69$. The [higher Koszul differential](TRANSFER.md) leaves exactly one class at $h=2$ on this orbit. At $h=0$, [the adjacent degrees](ADJACENT.md) give lower bounds of 39 with support there and 24 on the open of map rank at least three. These bounds do not determine the image of the physical residual or extension to the whole pencil space.
 
 ## The filtration
 

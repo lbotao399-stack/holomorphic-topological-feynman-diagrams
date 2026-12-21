@@ -46,8 +46,13 @@ void load_ops() {
 
 struct Test {
     int full, g, v, lo, hi, K, lmin, lmax, N, r0, r1;
+    // 0 denotes a fixed-pole string. 1 uses the full scalar and
+    // primitive modules at degree 17, 2 a shifted scalar. The other
+    // positive modes are the ordinary degree of an adjacent test.
+    bool ordinary() const { return full == 1 || full == 16 || full == 18; }
+    int degree() const { return full >= 16 ? full : 17; }
     bool primitive() const {
-        return full == 1 && g == 2;
+        return ordinary() && g == 2;
     }
 };
 struct Block {
@@ -73,7 +78,7 @@ Basis basis(const Test &q, bool read) {
                 int m = L + r, g = q.g + E;
                 int low = q.full ? -int(q.primitive()) : q.lo,
                     high = q.full ? int(q.primitive()) : q.hi;
-                int mid = q.full == 1 ? (g == 0 ? -3 : g == 2 ? -4 : g == 3 ? -5 : -6) : q.v;
+                int mid = q.ordinary() ? (g == 0 ? -3 : g == 2 ? -4 : g == 3 ? -5 : -6) : q.v;
                 for (int dr = -1; dr <= 1; dr++) {
                     int degree = dr + 1;
                     z.off[degree] = out.size[degree];
@@ -82,7 +87,7 @@ Basis basis(const Test &q, bool read) {
                             for (int t = low; t <= high; t++)
                                 for (int j = 0; j < 4; j++) {
                                     int B = r - A - C, a = j & 1, b = j >> 1;
-                                    int e = 16 + g - dr + a + b, k = q.K - E + dr - a - b;
+                                    int e = 33 - q.degree() + g - dr + a + b, k = q.K - E + dr - a - b;
                                     if (k < 0 || 2 * m + k > e)
                                         continue;
                                     int x = 10 - 2 * t + 2 * A - 2 * C - 2 * a + 2 * b;
