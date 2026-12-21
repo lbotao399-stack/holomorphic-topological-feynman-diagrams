@@ -1,5 +1,7 @@
 # Actual finite-width sign for arbitrarily weak shifted monotone profiles
 
+**Later exact result.** For this particular graph, [the full cutoff-removed finite-width response](SIMPLE_PROFILE_EXACT_FINITE_WIDTH.md) equals the localized kernel for every core width below the anchor height. The bounds below remain valid but are not the strongest result for this topology; the exact theorem does not apply at finite Schwinger cutoffs.
+
 Use the named **simple noncollapsed K4-plus-triangle** physical graph, fixed reference hol source, even bounded core markers supported in [−δ,δ], and exact finite-width profile response from [SIMPLE_PROFILE_LOW_MELLIN_MOMENTS.md](SIMPLE_PROFILE_LOW_MELLIN_MOMENTS.md). Put ρ=δ/A. At every 0<ρ≤10^-84 there is a sign theorem uniform over an independent broad monotone profile family; its error is **relative to the profile slope**, so no minimum slope is required. This is not a localized comparison with a fixed additive error.
 
 Let h(t)=g(A exp t), where g is the actual broad even profile. Assume h is bounded C² on the real line and its derivative has one strict sign and no zeros. If
