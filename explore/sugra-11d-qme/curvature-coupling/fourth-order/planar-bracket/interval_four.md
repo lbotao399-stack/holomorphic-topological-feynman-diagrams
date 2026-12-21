@@ -6,7 +6,7 @@ $$
  +\underbrace{\frac{195013432425244}{212238718696695338106834375}}_{
     h=4,\ L=2,\ \text{series-parallel}} .
 $$
-The [second term](interval_sp.md) consists of two graphs. Adding [the seven tetrahedral pairs](interval_k4.md) and [four pairs with both ghosts on one edge](interval_pairs.md) accounts for thirteen integrals at $h=4$. There remain seven integrals at $h=3$ and 82 at $h=4$. The [degree-thirteen line result](quantum.md) is independent of these computations. The [all-order relation](interval_all.md) fixes the sum of all shifts from the difference of the bulk and line coefficients. The individual integrations give an independent test.
+The [second term](interval_sp.md) consists of two graphs. Adding [the seven tetrahedral pairs](interval_k4.md) and [four pairs with both ghosts on one edge](interval_pairs.md) accounts for thirteen integrals at $h=4$. The [three-probe calculation](interval_collision.md) integrates all six graphs with $h=L=3$. The four-probe tree at $h=3$ and 82 integrals at $h=4$ remain. The [degree-thirteen line result](quantum.md) is independent of these computations. The [all-order relation](interval_all.md) fixes the sum of all shifts from the difference of the bulk and line coefficients. The individual integrations give an independent test.
 
 ## Word projections
 
@@ -141,6 +141,7 @@ Run with python-flint, SymPy and NetworkX.
 
 ~~~sh
 python3 -IB interval_four.py | cmp - interval_four.log
+python3 -IB interval_collision.py | cmp - interval_collision.log
 python3 -IB interval_sp.py | cmp - interval_sp.log
 python3 -IB interval_k4.py | cmp - interval_k4.log
 python3 -IB interval_pairs.py | cmp - interval_pairs.log
