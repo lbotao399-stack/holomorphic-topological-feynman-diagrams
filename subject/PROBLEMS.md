@@ -1,5 +1,7 @@
 # Problems of the subject
 
+[Results ranked by physical importance](RESULTS.md) · [Evidence by result](ranked_results.tsv) · [Subject score](SCORE.md)
+
 [Physics problems from the literature and individual 0–100 scores](PHYSICS_PROBLEMS.md) cover direct diagram calculations, supergravity anomalies and the ABJM twisted index.
 
 Setting: $\mathbb C^H\times\mathbb R^T$, $D=H+T$; admissible graph $\Gamma$: $(D-1)|I|=D|V|-D-1$, $(D-1)|I_S|\le D|V_S|-D-1$; loop number $n$, $|I|=Dn+1$, $|V|=(D-1)n+2$; kernel $\mathcal K_\Gamma(\lambda;z)$ with vertex sources $\lambda_v$, current words $\prod_ey_e^{m_e}$, topological momenta $\kappa_v$. Status: [open], [partial] (with the proved part), [conj] (a stated conjecture).
