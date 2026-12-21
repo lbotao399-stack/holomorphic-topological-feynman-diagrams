@@ -1,6 +1,6 @@
 # Arbitrarily many even cross-cut paths: a strict physical moving-cutoff family
 
-> **Finite fixture replay correction.** The originally printed higher-loop coordinate pairs are withdrawn: a later line in the old replay reset the beta exponent to its eight-loop value. See [the erratum]( FINITE_FIXTURE_BETA_EXPONENT_ERRATUM.md ). The correctly computed eight-loop boundary anchors and the analytic even-family existence proof are unaffected.
+> **Corrected finite fixture.** The values below use the physical beta exponent and agree with the independent [standardized checker](standardized_four_time_checker.py). The [erratum](FINITE_FIXTURE_BETA_EXPONENT_ERRATUM.md) records what was corrected.
 
 
 This proves an existence family of actual strict physical graph kernels with the specified algebraic-dlog no-go, and provides a separate exact finite 12-loop witness. It concerns the four-variable partial amplitude and a moving cutoff in the last variable, not final periods, all graphs, or arbitrary elliptic-polylogarithm bases.
@@ -44,7 +44,7 @@ The resulting elliptic differential is R dw/Y, Y²=g L1. Its rational denominato
 
 ## Independent finite 12-loop check
 
-For m=4, one fixed integer-scale tuple uses old internal times 10^6, old crossing time t04=1 and all other crossing times 10^3, plus new crossing times 10^3 and new internal times 1000000001. In this precise tuple the checker verifies all strict cuts and source tree; the signed polynomial has 1296 nonzero coefficients all positive in its basis convention. For h=6 the rational denominator is L1^11 g^16 with numerator degree at most 42. The actual de Rham systems have rank 45 and reduced coordinates (458428,374112) modulo 1000003 and (704827,675168) modulo 1000033. Both exact contour sign patterns and the strict second-endpoint ratio are checked again. This witness does not rely on knowing the threshold from the preceding existence proof.
+For m=4, one fixed integer-scale tuple uses old internal times 10^6, old crossing time t04=1 and all other crossing times 10^3, plus new crossing times 10^3 and new internal times 1000000001. In this precise tuple the checker verifies all strict cuts and source tree; the signed polynomial has 1296 nonzero coefficients all positive in its basis convention. For h=6 the rational denominator is L1^11 g^16 with numerator degree at most 42. The actual de Rham systems have rank 45 and reduced coordinates (468997,495373) modulo 1000003 and (414573,566045) modulo 1000033. Both exact contour sign patterns and the strict second-endpoint ratio are checked again. This witness does not rely on knowing the threshold from the preceding existence proof.
 
 ## Replay A: old c=0 boundary anchor, run both primes
 

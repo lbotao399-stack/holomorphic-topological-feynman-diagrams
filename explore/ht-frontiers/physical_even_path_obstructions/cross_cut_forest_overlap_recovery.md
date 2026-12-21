@@ -1,6 +1,6 @@
 # A crossing-forest overlap criterion for elliptic inheritance, with a two-return physical fixture
 
-> **Finite fixture replay correction.** The originally printed higher-loop coordinate pairs are withdrawn: a later line in the old replay reset the beta exponent to its eight-loop value. See [the erratum]( FINITE_FIXTURE_BETA_EXPONENT_ERRATUM.md ). The correctly computed eight-loop boundary anchors and the analytic even-family existence proof are unaffected.
+> **Corrected finite fixture.** The values below use the physical beta exponent and agree with the independent [standardized checker](standardized_four_time_checker.py). The [erratum](FINITE_FIXTURE_BETA_EXPONENT_ERRATUM.md) records what was corrected.
 
 
 This generalizes the fixed-cut-tree decoupling beyond independent paths all sharing a single return edge. It is conditional on an exactly verified nonexact old boundary; it is not a classification of arbitrary even decorations or a claim about definite graph periods.
@@ -26,7 +26,7 @@ The condition Haf(Q)≠0 is a finite graph-current test depending only on signed
 
 Use old crossing edges e1=(0,4), e2=(1,7). Add two two-edge paths returning through e1 and two returning through e2, with each private vertex on the 4 or 7 side respectively. The strict cut argument is the same rank increment as for all independent ears; the four new crossing edges are leaves. Shrink only the two return times along with the new crossing times for the abstract criterion. Q has two independent pair blocks on the off-diagonal because the old return edges are distinct and the new leaf edges private; the Hafnian is α_e1 α_e2 up to sign, nonzero. The old boundary now sets both t04 and t17 (edge endpoints 1 and 7) to zero. Its physical contour signatures and squarefree cubic hold exactly, and the rank-29 old active class is (524443,247275) mod1000003 and (729190,210890) mod1000033. Thus this is a direct multireturn existence result, and any pair-even multiplicities on these two return edges give the same kind of rooted overlap test with higher block Hafnians.
 
-Independently, a finite strict 12-loop physical tuple uses old internal widths 10^6, old crossing widths 10^3 except each return width is 1, new crossing widths 10^3 and new internal widths 1000000001. The same source and `(x,y,z,w)` variable edges as before are used. The exact finite replay gives both physical contour signs, strict positive endpoint ratio, squarefree cubic, and rank45 reduced classes (624344,947314) and (290151,457311) at the two primes. This confirms actual parameters beyond the leading ε argument; it does not conflate the new finite contraction with the previous single-return 12-loop one.
+Independently, a finite strict 12-loop physical tuple uses old internal widths 10^6, old crossing widths 10^3 except each return width is 1, new crossing widths 10^3 and new internal widths 1000000001. The same source and `(x,y,z,w)` variable edges as before are used. The exact finite replay gives both physical contour signs, strict positive endpoint ratio, squarefree cubic, and rank45 reduced classes (336673,466242) and (520146,177744) at the two primes. This confirms actual parameters beyond the leading ε argument; it does not conflate the new finite contraction with the previous single-return 12-loop one.
 
 ## Replay A: two-return old boundary (both primes)
 

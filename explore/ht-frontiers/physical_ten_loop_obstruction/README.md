@@ -1,6 +1,6 @@
 # A strict ten-loop physical dlog obstruction from two cross-cut path attachments
 
-> **Finite fixture replay correction.** The originally printed higher-loop coordinate pairs are withdrawn: a later line in the old replay reset the beta exponent to its eight-loop value. See [the erratum]( ../physical_even_path_obstructions/FINITE_FIXTURE_BETA_EXPONENT_ERRATUM.md ). The correctly computed eight-loop boundary anchors and the analytic even-family existence proof are unaffected.
+> **Corrected finite fixture.** The values below use the physical beta exponent and agree with the independent [standardized checker](../physical_even_path_obstructions/standardized_four_time_checker.py). The [erratum](../physical_even_path_obstructions/FINITE_FIXTURE_BETA_EXPONENT_ERRATUM.md) records what was corrected.
 
 
 This concerns the four-time moving-cutoff partial amplitude, not the final graph period after all Schwinger integrations. It is a direct new finite-parameter check; it does not treat the added paths as independent spectators.
@@ -42,8 +42,8 @@ Set g=d0 L1−d1 L0, q=g L1. Removing half-power d_* from the exact z residue le
 
 The principal-part identity R=q S′+q′ S/2+A0+B0 w uses S with numerator degree≤34 over that same denominator. After clearing denominators it has degree≤36; exact full-rank modular samples (more than 37 at each prime) verify the resulting quotient coordinates:
 ```
-1000003: rank 37, (A0,B0)=(966661,439546)
-1000033: rank 37, (A0,B0)=(440077,174082)
+1000003: rank 37, (A0,B0)=(606410,458907)
+1000033: rank 37, (A0,B0)=(725755,610294)
 ```
 Both are nonzero. Poles in S away from branch points could not create a holomorphic right side (the derivative would have a strictly higher pole), and the branch leading principal coefficient is nonzero because its order is a half-integer shift; this is the same independent de Rham reduction as the eight-loop case. Thus the differentiated double variation of the physical moving-cutoff germ gives a genuinely nonexact elliptic differential, not merely an elliptic letter in a denominator. After a finite cover, suitable powers close the loops, retain the nonzero single log discontinuities, and remove algebraic branch variations. Normalized trace preserves nonexactness. The [established algebraic-dlog word-field lemma](../physical_eight_loop_obstruction/rational_and_algebraic_dlog_no_go.md) then excludes the same specified class for this new graph's moving primitive. No assertion follows for a definite graph endpoint, general eMPL bases, or all ten-loop graphs.
 

@@ -117,7 +117,7 @@ print('g at L1 root',S.sign(g.subs(w,-S.Rational(Z[4],ZW[4]))))
 
 
 from math import comb
-nu=S.Rational(11,2)
+
 def mk_f(w):
  u=[(int(a)+w*int(b))%P for a,b in zip(A,W)]
  v=[(int(a)+w*int(b))%P for a,b in zip(Z,ZW)]
@@ -191,7 +191,7 @@ def solve(T):
   k+=1
  assert k==len(T[0])-1 and all(not any(row) for row in T[k:])
  return [r[-1] for r in T[:k]]
-v=tuple(solve(Q)[-2:]);rk=rank([r[:-1] for r in Q]);assert rk==37 and v=={1000003:(966661,439546),1000033:(440077,174082)}[P]
+v=tuple(solve(Q)[-2:]);rk=rank([r[:-1] for r in Q]);assert rk==37 and v=={1000003:(606410,458907),1000033:(725755,610294)}[P]
 print('canonical de Rham residues p, rank, A, B',P,rk,*v)
 
 w0=-S.Rational(A[1],W[1]); ws=-S.Rational(A[4],W[4])
