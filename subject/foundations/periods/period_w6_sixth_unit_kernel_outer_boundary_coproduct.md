@@ -1,6 +1,6 @@
 # Sixth endpoint unit-kernel coproduct and a low-degree actual residue target
 
-> **Coproduct comparison under review (2026-12-21).** A direct moving-letter replay agrees on the endpoint words but does not currently reproduce the internal-cut contribution below. Do not cite the stated fixed-endpoint projection as established. The rational Laurent bounds, finite-field residue data and exact replay remain independent of this discrepancy.
+> **Coproduct correction (2026-12-21).** The old internal-cut shortcut below is superseded; do not use its projection or numerical factor. The [corrected direct moving-letter calculation](period_w6_sixth_replacement_and_seventh_fixed_word_projection.md) proves fixed sixth and seventh formal nonvanishing with different separating rows. The rational forest residues and finite-field replay below are unchanged.
 
 Scope: the single actual G3g channel of the fixed fifth W6 endpoint, transported to the sixth edge v=t04 at the pinned remaining outside slice (all remaining resistances one except t06=2). This note (i) bounds the rational actual coefficient as a function of the sixth resistance, and (ii) computes a concrete **complete boundary projection of the unit sixth kernel**, including the interior-locus monodromy cut. It does not compute the needed actual sixth residue or eliminate other numerator channels, so no global sixth weight-four claim.
 
