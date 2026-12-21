@@ -159,7 +159,7 @@ Lines parallel to the boundary: $dw_1dw_2$ does not occur in $P$, so the exchang
 | $(1,1)$ 3d $\mathcal N=2$ | N/D, $\mathscr N/\mathscr D$ | §1, §2; $m\ge3$: $K^{(1,0)}(C_m)=0$ | reached |
 | $(2,1)$ 5d CS / 5d $\mathcal N=1$ | paired letters | $\kappa^\partial_2=+\tfrac\eta2\,\mathcal S_2/(2(2\pi i)^2)$ | reached (formula); no source comparison |
 | $(3,1),(4,1)$ | paired letters | $\kappa^\partial_H=\tfrac\eta2\mathcal S_H/(H!(2\pi i)^H)$ | ordered heat formula |
-| $(5,1)$ 11d sugra | paired letters | $\kappa^\partial_5=-\tfrac\eta2\kappa^{\rm tw}_5$ | formula only; twisted Hořava–Witten b.c. unknown |
+| $(5,1)$ 11d sugra | paired letters | $\kappa^\partial_5=-\tfrac\eta2\kappa^{\rm tw}_5$ | [RSW slab heat proof](../../../explore/sugra-11d-qme/walls/half.md), [Hořava–Witten source and inflow](../../../explore/sugra-11d-qme/walls/). Full quantum boundary condition open |
 | $(H,1)$ | uniform $\eta$ | §3.1 | reached |
 | $(1,2)$ 4d CS, 4d $\mathcal N=2$ HT | Manin triple | one loop $=0$ [T0, T2]; exchange §3.3 | reached ($\mathfrak l\otimes\mathfrak l'$); odd channel by quadrature |
 | $(0,2)$ PSM | Kontsevich $\eta=+1$ | wedge $\tfrac12$ §3.2 | reached at $\kappa\neq0$ + $\kappa$-integral |

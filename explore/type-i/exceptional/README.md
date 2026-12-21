@@ -21,6 +21,8 @@ $$
 \end{aligned}
 $$
 
+The [eleven-dimensional interval](../../sugra-11d-qme/walls/slab.md) determines the last line independently. [The whole response](../../sugra-11d-qme/walls/chains.md) at four gauge inputs ends at seventeen trivectors. The [six-gauge Ward identity](../../sugra-11d-qme/walls/ward.md) holds at every order.
+
 ## Exhaustion of the contacts
 
 Count the lengths of $A,\eta,\mu$ as $1,1,3$ and their weights before holomorphic derivatives as $0,2,4$. The obstruction at order $n$ has length $2n+4$ and weight $5n$. At order zero use Jacobi. At order one the tree equations with one closed field are gauge invariance and the cyclic multiderivation identity. For the latter, varying a differentiated input gives the bracket with $A$ and varying the spectator gives $A^2$. Moving one derivative off a differentiated slot by parts gives the remaining spectator term, with no derivative of the closed form. The six-gauge cancellation is the [disk product](tree.md).

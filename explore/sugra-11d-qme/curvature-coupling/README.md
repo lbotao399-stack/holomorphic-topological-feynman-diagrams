@@ -10,6 +10,8 @@ $$
 $$
 after including the unrooted graph. This vanishes on the measured line with the [oscillatory calibration](walker/calibration.md). The [independent phase check](../../../notes/reviews/2026-12-13-walker-phase.md) lists the required volume and component normalizations. The two cycles test the same direction. The [bracket ranks](third-order/uniqueness/brackets/) now prove that the cycle detects the full translation-relative group. The [class identity](third-order/comparison.md) holds also after restoring the density.
 
+The [exceptional wall calculation](../walls/) gives the same ratio from one gauge hexagon and half a closed hexagon per wall with the downstairs magnetic flux. The [interval solution](../walls/slab.md) also recovers the signed mixed and gravitational terms of the ten-dimensional quartic.
+
 ## The classical twist on all flat jets
 
 The [algebraic differential](linear/zero.md) leaves 768 components.

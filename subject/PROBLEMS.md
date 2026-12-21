@@ -160,6 +160,8 @@ Nonlinear further-twisted local primitive of the two-loop density; does the mixe
 
 2026-12-21 — The [fourth-order equation](../explore/sugra-11d-qme/curvature-coupling/fourth-order/affine/) only needs simultaneous polynomial tests at form counts $1,3,5,7$. The [support shift](../explore/sugra-11d-qme/curvature-coupling/fourth-order/affine/origin.md) at zero constant form is at least fifteen. [Local residues](../explore/sugra-11d-qme/curvature-coupling/fourth-order/affine/rank2.log), [extension](../explore/sugra-11d-qme/curvature-coupling/fourth-order/affine/chart.log), [translation ranks](../explore/sugra-11d-qme/curvature-coupling/fourth-order/affine/origin.log).
 
+2026-12-21 — Each exceptional wall carries [half the gravitational hexagon](../explore/sugra-11d-qme/walls/half.md). With the stated magnetic sources [inflow](../explore/sugra-11d-qme/walls/physical.md) gives the same curvature coefficient as the bulk two-loop test. The [interval calculation](../explore/sugra-11d-qme/walls/slab.md) determines the ten-dimensional quartic and the [four-gauge interactions](../explore/sugra-11d-qme/walls/chains.md) through seventeen trivectors. The [six-gauge equation](../explore/sugra-11d-qme/walls/ward.md) holds at all orders. Run `./replay.sh` in the [calculation directory](../explore/sugra-11d-qme/walls/). The full quantum boundary condition remains open.
+
 **C5 (Defect families)** [partial] (Paper III)
 Higher couplings of the quantum line from ordered Ward integrals; other defect families admitting the construction.
 
