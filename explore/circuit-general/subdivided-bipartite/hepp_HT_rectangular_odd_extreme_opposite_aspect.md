@@ -1,0 +1,15 @@
+# Positive extreme-aspect asymptotic in the opposite rectangular ordering
+For the same axis-assigned reflected odd bulk with dimensionless reciprocal Gram diag(α²,β²) and circle radius one, fix α>0 and let β→∞. Then
+D(α,β) = (π/4) β⁻³ log β + O_α(β⁻³).
+So the opposite ordered family is positive for sufficiently extreme β at each fixed α. This does not give a numerical threshold or prove positivity at intermediate β>α. Along with the ordered-axes theorem, it is a second rigorous rectangular sign regime rather than an asserted global result.
+
+Proof. Write the exact quantity as αβ times the raw signed sum
+Σ_(m≥1,u,v∈Z) m²(u−v)/(A B C_- C_+),
+A=α²(u+1)²+β²(v+1)²+m², B=α²u²+β²(v+1)²+m², C_±=α²u²+β²v²+(m±1)². As usual u=v=0 is omitted when its zero numerator meets the harmonic denominator. Below constants may depend on fixed α, and all intermediate lattice estimates are absolute after the indicated pairing.
+The distinguished v=−1 strip contributes the logarithm. Pair u≥0 with −u−1. Since the product AB is unchanged, its numerator becomes
+f_β(u)+u[f_β(u)−f_β(u+1)],
+f_β(u)=1/[(α²u²+β²+(m−1)²)(α²u²+β²+(m+1)²)].
+For m≤β, replace this numerator by β⁻⁴. Indeed |1−β⁴ f_β(u)|≤C[(αu)²+(m+1)²]/β², and β⁴ u|f_β(u)−f_β(u+1)|≤Cα²u(u+1)/β² by differentiating. Multiplying by m²/(AB) and summing u≥0 makes the resulting error after pulling β⁻⁴ at most C_α m/β² per m, since AB is comparable to (α²u²+m²)² and the elementary one-dimensional resolvent sum is O_α(1/m). Sum over m≤β, obtaining O_α(β⁻⁴) raw error. For m>β, f and u times its unit difference are both O_α((α²u²+m²)^−2), using m≥2; this tail contributes O_α(Σ_(m>β)m⁻⁵)=O_α(β⁻⁴). The main strip is therefore β⁻⁴ Σ_(m≤β)m² Σ_(u≥0)(AB)^−1. Set v=αu/m in its inner Riemann sum. The unit shift is α/m in v, integrable rational derivatives give O_α(m⁻⁴) discretization and shift error, and ∫_0∞(1+v²)^−2dv=π/4. Hence the inner sum is π/(4αm³)+O_α(m⁻⁴), proving the main logarithm.
+
+For v=0 pair u↔−u. Only A changes, giving the numerator gain O(α²u²) and one more high denominator. Since (u,m)=(0,1) is omitted, C_-C_+≥c_α(α²u²+m²)^2; A A′ B are comparable to (α²u²+m²+β²)^3. Thus the absolute numerator bound m²α²u² cancels the two low-denominator powers, leaving the summable lattice bound O_α(Σ_(u,m)(α²u²+m²+β²)^−3)=O_α(β⁻⁴).
+For all v≠0,−1 set d_v=min(|v|,|v+1|)≥1. Pair u as above for the odd-u part, and treat −v separately. The odd-u term gains one denominator and at most O(α²u²); every remaining denominator is bounded below by c_α(α²u²+m²+β² d_v²). Summing u,m in two dimensions gives respectively O_α((β d_v)^−4) for the u-paired part and O_α(|v|(β d_v)^−4) for the −v part. These are summable over v and O_α(β⁻⁴) in total. The elementary bounds use Σ_(u,m)(R²+α²u²+m²)^−p=O_α(R^{2−2p}) at R≥1. Multiplying the raw sum by αβ yields the displayed asymptotic and sign. At a general fixed radius, put dimensionless α=ρ√a, β=ρ√b and multiply the radius-one response by ρ²; no extra sign arises.
