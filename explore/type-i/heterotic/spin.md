@@ -33,4 +33,6 @@ $$
                               -115920,534612,-370944 .
 $$
 
+The [level-two disk test](../exceptional/octic/index.md) gives an independent meaning to the first row. For the candidate colour $8![Z]_8$, this coefficient multiplies the primitive third-order obstruction. Subtracting the two adjoint terms leaves only products of quadratics. Their first mixed Fourier coefficient reproduces the [two ten-gauge readings](../exceptional/octic/waves.md).
+
 [Direct charge products](spin.py) and [replay](spin.log) sum the two parities separately, without using the triple product to generate the charges.

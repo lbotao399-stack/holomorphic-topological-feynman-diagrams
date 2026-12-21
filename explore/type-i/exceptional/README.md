@@ -8,6 +8,8 @@ At [order four](ward4.md) the obstruction space has dimension four. A fifth-orde
 
 The [third-order equation](third.md) has a local solution with the five-trivector coupling from the interval and the mixed gauge and gravity coefficient. The [three-column theorem](three.md) gives a single extra class at length fifteen, while the required interaction has length nine. [Independent character and minor checks](review/AUDIT.md). The explicit lower terms are given below.
 
+The [level-two disk test](octic/) separates the primitive octic from those mixed terms. Precisely the products of quadratics extend past order two. [Two ten-gauge measurements](octic/waves.md) extract the forbidden coefficient on each factor. For [heterotic index colours](octic/index.md) this coefficient is $E_4$.
+
 ## Order two
 
 Take the odd gauge field $A$ of $\mathfrak e_8\oplus\mathfrak e_8$, the divergence-free vector $\mu$ and the divergence-free trivector $\eta$ on flat $\mathbb C^5$. Use the [primary grading](../../taxonomy/10d-order-three/exchange/primary/recursion.md#order-of-a-contact), the heat contacts, the holomorphic divergence on the closed edge and the [Hamiltonian convention](../README.md#signed-primary-bv-sewing) $Q_0 A=+A^2$. The integrated local master equation has a solution through order two with the ordinary gauge cubic and Lie action. The vector cubic paired with the trivector has tensor $\eta\mu^2/2$ at unit closed kernel and its coefficient scales inversely with the kernel. In particular the two-loop theta graphs with exceptional colour do not eliminate the second solution of the [six-field test](../gravity/classification.md).

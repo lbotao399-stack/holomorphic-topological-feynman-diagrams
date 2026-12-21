@@ -1,6 +1,6 @@
 # Nonzero exceptional disks above the primary diagonals
 
-Use the [fivefold one-disk operation](../../taxonomy/10d-order-three/exchange/primary/onedisk.md). When the closed rank is five and the level $\ell$ is positive and even, its constant mode is the odd scalar $B_{0,\ell}$ of length $-1-2\ell$. The ordered gauge arity is $6+2\ell$. The following family has nonzero couplings and allows all its constants to be included in the [exceptional primary solution](top.md).
+Use the [fivefold one-disk operation](../../taxonomy/10d-order-three/exchange/primary/onedisk.md). When the closed rank is five and the level $\ell$ is positive and even, its constant mode is the odd scalar $B_{0,\ell}$ of length $-1-2\ell$. The ordered gauge arity is $6+2\ell$. The following family extends the [exceptional primary solution](top.md). At level two it gives a nonzero ten-gauge coupling. Arbitrary formal coefficients on the higher diagonals need not yield distinct or even nonzero evaluated disks by [finite colour](descendants.md#restriction-at-finite-colour).
 
 For the adjoint representations $V_i$ of the two simple factors, take the trace on $V_1\otimes V_2$ minus $248$ times each of the two individual traces. This is a linear combination of disk operations. On the Lie algebra its degree-$m$ invariant at $m=6+\ell$ is
 $$
@@ -62,7 +62,7 @@ $$
 $$
 The gauge variation of $G_\ell$ is the displayed disk modulo total derivatives, with the minus from the odd constant. The $5+2\ell$ gauge fields give length four after including the constant and the five derivatives give weight five.
 
-Use [the integrated marked correction](top.md#the-correction-at-higher-orders) once per constant, in increasing order of $\ell$. This generator has no contractible closed flag. At order one only the gauge cubic acts. Every new term has the new odd constant as an external factor and its square is zero. No term alters the restriction to previous constants. The finite bound in [the relative lifting argument](descendants.md) makes the construction coefficientwise finite. The same proof works for any degree-$m$ invariant expressed as the indicated sum of products. It does not assert that a primitive octic is decomposable.
+Use [the integrated marked correction](top.md#the-correction-at-higher-orders) once per constant, in increasing order of $\ell$. This generator has no contractible closed flag. At order one only the gauge cubic acts. Every new term has the new odd constant as an external factor and its square is zero. No term alters the restriction to previous constants. The finite bound in [the relative lifting argument](descendants.md) makes the construction coefficientwise finite. The same proof works for any degree-$m$ invariant expressed as the indicated sum of products. The [primitive adjoint octic](octic/) has a nonzero obstruction at order three.
 
 ## A ten-gauge measurement
 

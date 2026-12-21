@@ -14,3 +14,4 @@ trap 'rm -rf "$scratch"' EXIT
 "${CXX:-c++}" -std=c++17 -O3 ward4.cpp -o "$scratch/ward4"
 "$scratch/ward4" | cmp - ward4.log
 printf 'ward4 PASS\n'
+./octic/replay.sh
