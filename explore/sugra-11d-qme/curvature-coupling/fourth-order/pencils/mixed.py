@@ -208,7 +208,7 @@ def coeff(lmax=4):
                 assert x % 2 == 0
                 t = x // 2
                 v = u - 2 * p - i + 2 * c - d + n - 2 * k - a + 2 * b + 3 * t
-                sign = (-1) ** (i + n + j + k + b + t)
+                sign = (-1) ** ((i + n + j + k + b + t) % 2)
                 for sg in [1, -1]:
                     count = (dim + tr * sign * sg) // 2
                     if count:
@@ -237,7 +237,7 @@ def channels():
                     continue
                 t = 5 - x // 2 - s + b
                 v = 5 + 3 * t + 3 * s - 2 * b - z
-                sg = (-1) ** (15 - v - (e + k) // 2)
+                sg = (-1) ** ((15 - v - (e + k) // 2) % 2)
                 possible[g, v, sg].append((t, K, m, (e, k, m, x, z), dim))
     Vmin = min(v for g, v, sg in possible)
     groups = defaultdict(Counter)
@@ -284,7 +284,7 @@ def run_replay(folder):
             "".join(" ".join(map(str, v)) + "\n" for v in rows)
         )
         results = run(
-            [str(worker), name], check=False, cwd=folder, text=True, capture_output=True
+            [str(worker), name], cwd=folder, text=True, capture_output=True, check=False
         )
         if results.returncode:
             raise RuntimeError(results.stderr)
@@ -312,6 +312,7 @@ def run_replay(folder):
             tests[key] = (n, p)
     final = Counter()
     completed = set()
+    retained = {}
     for row in compute(
         "joint", [(*key, *values) for key, values in sorted(tests.items())]
     ):
@@ -320,6 +321,8 @@ def run_replay(folder):
         assert (n, p) == tests[key] and 0 <= n - a - b == r <= p
         assert key not in completed
         completed.add(key)
+        if r:
+            retained[key] = (r, weight[key])
         for h, w in weight[key].items():
             final[h] += w * r
     assert completed == tests.keys()
@@ -328,6 +331,7 @@ def run_replay(folder):
     for h in range(5):
         print(h, raw[h], first[h], final[h])
     print("upper bound", sum(final.values()))
+    return retained
 
 
 if __name__ == "__main__":

@@ -22,7 +22,7 @@ int n;
 int inv[P];
 pair<int, int> table[256][256];
 struct Word {
-    array<unsigned char, 16> w{};
+    array<unsigned char, 20> w{};
     bool operator==(const Word &o) const {
         return w == o.w;
     }
@@ -30,7 +30,7 @@ struct Word {
 struct Hash {
     size_t operator()(const Word &w) const {
         size_t h = 0x93b3324;
-        for (int i = 0; i < 16; i++)
+        for (int i = 0; i < 20; i++)
             h = (h ^ w.w[i]) * 1099511628211ull;
         return h;
     }
@@ -118,6 +118,11 @@ struct Elim {
     using M = unordered_map<int, int>;
     vector<M> col, row;
     long long total{};
+    // Optional right-hand sides and triangular equations for the nonlinear replay.
+    unsigned short *rhs = nullptr;
+    int width = 0;
+    vector<pair<int, Vec>> history;
+    vector<int> pr;
     Elim(int n, int m) : col(n), row(m) {}
     void add(int i, const Vec &v) {
         for (auto [j, x] : v) {
@@ -187,8 +192,10 @@ struct Elim {
                 sq.emplace(row[j].size(), -j - 1);
         int rank = 0;
         while (!sq.empty()) {
-            if ((total > 750000 && sq.begin()->first >= 18 && rank % 100 == 0) ||
-                (total > 4000000LL && rank % 100 == 0)) {
+            if (width && total > 3500000)
+                throw runtime_error("triangular fill limit");
+            if (!width && ((total > 750000 && sq.begin()->first >= 18 && rank % 100 == 0) ||
+                           (total > 4000000LL && rank % 100 == 0))) {
                 int d = dense();
                 if (d >= 0)
                     return rank + d;
@@ -231,6 +238,18 @@ struct Elim {
             for (auto [j, x] : col[a])
                 sq.erase({(int)row[j].size(), -j - 1});
             int invp = inv[col[a].at(b)];
+            if (width) {
+                history.push_back({a, Vec(row[b].begin(), row[b].end())});
+                pr.push_back(b);
+                for (auto [i, v] : col[a])
+                    if (i != b) {
+                        int s = (P - v) * invp % P;
+                        auto *__restrict dest = rhs + i * width;
+                        const auto *__restrict src = rhs + b * width;
+                        for (int j = 0; j < width; j++)
+                            dest[j] = (dest[j] + s * src[j]) % P;
+                    }
+            }
             for (auto [i, u] : row[b])
                 if (i != a) {
                     int s = (P - u) * invp % P;
@@ -361,8 +380,7 @@ int ce_rank(const Words &src, const Words &dst, int k, int m, int h = -1,
     }
     return h < 0 ? r : solver.solve();
 }
-int main(int argc, char **argv) {
-    assert(argc == 2);
+void load_jets() {
     ifstream in("jets.txt");
     in >> n;
     assert(n <= 256);
@@ -381,7 +399,11 @@ int main(int argc, char **argv) {
         for (int j = 1; j < P; j++)
             if (i * j % P == 1)
                 inv[i] = j;
-
+}
+#ifndef MIXED_LIBRARY
+int main(int argc, char **argv) {
+    assert(argc == 2);
+    load_jets();
     ifstream file("blocks");
     if (string(argv[1]) == "positive") {
         // Cache adjacent ranks shared by consecutive positive blocks.
@@ -420,7 +442,7 @@ int main(int argc, char **argv) {
     }
     assert(string(argv[1]) == "joint");
     vector<array<int, 8>> cases;
-    int g, mid, lo, h, m, N, prev;
+    int g, mid, lo, h, K, m, N, prev;
     while (file >> g >> mid >> lo >> h >> K >> m >> N >> prev) {
         cases.push_back({g, mid, lo, h, K, m, N, prev});
         for (int dr = -1; dr <= 1; dr++)
@@ -486,3 +508,4 @@ int main(int argc, char **argv) {
              << prev << " " << x << " " << y << " " << N - x - y << endl;
     }
 }
+#endif
