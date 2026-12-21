@@ -1,0 +1,47 @@
+# Sourced two-terminal ears: exact non-articulated simple-graph signed amplitude
+
+Use the original one-hol/one-real normalized inward Schwinger lower chain. Start with old K4 (0,1,2,3); add k distinct simple two-edge ears 0→s_i→1 with no leaves or other overlap. Attach the exterior triangle r→u→0 together with r→0, meeting the old graph only at 0; fix the real root r=A>0. Assume k is even. Take the real profile at x0 supported in [-δ,δ] for 0<δ<A; all old profiles (including the s_i) are bounded continuous even and equal one at zero; they need not otherwise be localized. The exterior profile g is arbitrary bounded continuous even. Assign no exterior u hol source. The quotient root-to-core hol strength is one; all fixed hol positions are zero and there are no antihol sources.
+
+For a fixed old native singly reflected 01 K4 reference channel, choose front ear images direct and allow either back image on each ear. Keep the *ordinary effective load* at active old vertices equal to ±F(α), where
+\[
+ F(\alpha)=1+\sum_i\gamma_i(\alpha_i-1/2),\qquad 0<\alpha_i<1 .
+\]
+Realize this by local hol sources λ0=−1−Σγ_i/2, λ1=1−Σγ_i/2, λ2=λ3=0, λ_(s_i)=γ_i, with fixed quotient hol injection at site 0 from the exterior triangle. Here α_i is front time divided by total time of ear i; it is an integration variable, not a source argument. For k=2 choose γ1=γ2=1/2. Then the old reference amplitude summed over all four ear back signs is exactly of magnitude 5/336. With the exterior N chord doubling its full finite-width broad-profile coefficient has magnitude
+\[
+ \frac{5A}{672}\left|\int_0^\infty\frac{g(A+y)-g(y)}{(A+y)^2}dy\right|.
+\]
+This is a simple rank-six 13-edge graph (old E=10,n=6,h=5), not a tree of articulated K4s. For the actually image-summed physical labels with both legs of each ear N and all exterior labels N, the formula is the Walsh projection of the eight allowed core label responses onto this fixed native K4 channel, up to its common tree-gauge orientation. In particular at least one actual fixed label has magnitude at least the displayed amount; at g=tent_A it exceeds zero with explicit lower bound 5(1−log2)/672. No individually named physical core label is identified. The fixed signed calculation does not rely on sign or size of the other core orbits.
+
+## Full cutoff-removed isolation and passive no-go
+
+The old graph shares only vertex 0 with the exterior and satisfies E_old=2n_old−2. A rooted low component reaching any old site must first reach x0, incompatible with its support δ<A. As in the exact odd and even articulated notes, all possible mixed low sets except singleton ru and u0 are therefore either unsupported or fail signed matroid join. The high full determinant of every proper old-only admissible prefix has square old high block: ordinary high cycle count h_old−(m−r_H)=n_old−r_R by the low degree equality m=r_H+r_R−1. Exterior four tangent columns use only its own four exterior rows. The projected old high wedge annihilates its own nonzero radial dilation, since all old real constraints are homogeneous and old ordinary currents depend on the quotient only through its fixed source injection at the shared vertex. This kills every proper old-only prefix irrespective of arbitrary old scalar profiles. Both singleton exterior faces vanish by the old spatial-reflection plus opposite-image high-time swap: n_old=4+k and E_old=6+2k are both even. Balanced full old images fail the degree rule; unbalanced full old pins every old real profile equal to one. Hence the analysis is exact for every fixed δ<A after joint cutoff removal.
+
+In particular if any γ_i=0, the whole complete response vanishes for all profiles in this scope, in every image channel. The following ear reduction proves that the passive deficiency is an exact split differential zero, not a localization estimate.
+
+## Sourced ear replacement in the full exterior wedge
+
+For one ear put total time s=t_front+t_back and α=t_front/s. At fixed s,α rotate its two normalized real residuals to (q,y), where q=(σ x1−x0)/sqrt(s) and y is a standardized independent passive real normal. The signed real form is, up to a fixed sign, -dq∧dy-q dq∧dφ-y dy∧dφ with α=sin²φ. The second term cannot fill dy because no other rows involve this ear's real position, and the third integrates to zero by y oddness, since all old profiles have evaluated to one. Thus only dq∧dy remains, and the ear split column must be filled by a hol row. In an ordinary cycle basis using the three old core cycles and one new ear cycle containing each ear, the old raw cycle rows C diag(I)dt have no support on any ear edge. The new raw row has coefficient ±sγ in its own dα column because the two oriented currents differ by the fixed divergence γ. Other new rows cannot fill this column. Thus one hol split factor s_i γ_i per ear is forced, and passive γ_i=0 kills the determinant. Integration over y changes π^(-1) to π^(-1/2), precisely the real normalization of one effective endpoint heat row; the number of original real time slots is unchanged (one real row and one variable removed per ear). An effective real row must supply its own d s_i, since remaining raw hol rows and old real rows have no such time columns. Restore its real time conversion once, giving the ordinary π^(-1/2) c_i^(1/2)(σ_i x1−x0) exp[-c_i(σ_i x1−x0)^2] dlog c_i coefficient, up to the single global order sign, c_i=1/s_i. No additional Jacobian for the split survives beyond dα_i and its raw coefficient.
+
+Ordinary elimination of ear vertices gives the conductance c_i across terminals and redistributes γ_i as ((1−α_i)γ_i,α_iγ_i). Put C the effective conductance of K4 deleting 01, a the old reflected-edge ordinary conductance, and T=a+C+Σc_i. Old hol voltages scale relative to reference by F(α)(a+C)/T, since only active terminal injections remain; passive old harmonic interpolation is unchanged. The ordinary augmented cycle Gram determinant divided by the core one is ∏s_i · T/(a+C), by determinant lemma or the effective ordinary spanning-tree polynomial. Its ∏s_i cancels the forced split factors. Thus the old unmarked core hol multiplier is (a+C)^4/T^4 times ∏γ_i F(α)^3, with exact uniform split integration on (0,1)^k. This reduction itself applies before Gaussian evaluation and also explains why no constant factor from passive split φ measure should be inserted after choosing hol dα.
+
+## Exact single-channel period and old normalization
+
+In the native lone 01 reference channel at fixed old times, conditional passive core Wick is independent of real endpoints (ordinary interpolation of passive positions agrees with the hol interpolation, so both determinant linear factors have zero conditional means). The two independent standard endpoint coordinates S=x0+x1 and Δ=x1−x0 have Gaussian exp(−a S²−C Δ²). The unmarked reflected-a integrand is C³ da/(a+C)^4, as in the standalone exact 1/9 reference. Direct effective ears weight by Δ, reflected ears by −S. For k=2, opposite images give odd S and odd Δ and hence zero; equal images contribute the same global sign. The ear heat factors replace the unmarked a-integrand denominator by T^4 and insert endpoint moments and ∏c_i^(-1/2) dc_i /π^(k/2).
+
+For general k=2m, in the all-direct channel the moment ratio is ((2m−1)!!/2^m) sqrt(C)/(C+Σc_i)^(m+1/2). Integrate a first and use the standard simplex density of Σc_i from ∏c_i^(-1/2)dc_i, namely π^m R^(m−1)dR/Γ(m). The remaining beta integral, compared to the baseline a integral 1/3, gives
+\[
+ R_\mathrm{dir}=\frac{\Gamma(m+1/2)\Gamma(7/2)}
+ {\sqrt\pi\,\Gamma(m+7/2)}
+ =\frac{15}{(2m+1)(2m+3)(2m+5)}.
+\]
+For all-reflected the moment ratio instead has sqrt(a)/(a+Σc_i)^(m+1/2). After the same simplex integral let R=a+Σc_i and integrate a on (0,R); this yields Beta(3/2,m), hence
+\[
+ R_\mathrm{ref}=\frac1{2m+1}.
+\]
+Both ratios multiply the original reference coefficient times ∏γ_i ∫F(α)^3 dα. For k=2, split average is 9/8 by symmetry and variance 1/24; ∏γ_i=1/4, and (R_dir,R_ref)=(1/7,1/3). Thus the separate magnitudes are 1/224 and 1/96, and sum to 5/336. Each restore factor has already been counted on the original wedges; no old common-coordinate gluing correction is involved (the old block is not assembled by independent integrated articulation products). The exterior slots add and its broad kernel is exactly the previous A/2 times the integral for N-doubled high chord.
+
+## Physical Fourier scope
+
+For every old parity-compatible core label, the all-N ear assignment is admissible: each standalone ear has outdegree one, pair label product +1; k is even so the terminal 0 parity remains unchanged. Choose the old star and ear fronts for tree gauge. Each ear back sign is summed with unit N weight. The eight independent old core character labels have finite Walsh inversion even with the new hol sources and time dependence. Projecting the native 01 core channel therefore yields (up to a constant sign) the displayed coefficient as the signed average of eight actual finite-width physical amplitudes; this does not identify any single winning label. The final factor r→0 N doubling is independent of the old images once the whole old data collapse to zero. All identities refer to joint cutoff removal, never equality at a finite rectangular cutoff.
+
+The [exact checker](check_simple_sourced_ears_nonarticulated_exact.py) independently verifies the ordinary Gram ratio, source transfer, final beta factors, and the physical parity constraints. The Walsh projection is not claimed to identify an individual label.
