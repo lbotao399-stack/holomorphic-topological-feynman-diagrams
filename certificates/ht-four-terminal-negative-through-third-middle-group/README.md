@@ -1,0 +1,7 @@
+# Nonpositive-phase exclusion through t=1/3 in the finite middle ratio group
+
+For 26/25≤b≤11/10 and 1/4≤t≤1/3, the corrected actual four-terminal source is strictly negative for every ξ≤0. With the [existing higher-ratio patch](../ht-four-terminal-negative-through-third-ratio-eleven-tenths/README.md) and [complete quarter-time theorem](../ht-four-terminal-complete-quarter-time-exclusion/README.md), the result holds on 26/25≤b≤6/5 for all 0<t≤1/3. Nothing here controls positive-phase roots beyond quarter time; there is no new global first finite real discriminant bound.
+
+An exact sign witness for the derivative of G=e^(-ξ)F at the negative origin uses the same polynomial moment and verified q-binomial error as the high-ratio patch. The signed angular density is then bounded by one positive envelope and a strictly larger negative weighted envelope on its left. At every ξ≤0 the monotone Laplace weight preserves domination, giving G''<0 and hence G(ξ)≤G(0)+ξG'(0)<0. Two initially inconclusive coarse height fences are treated as failures and bisected in the ratio coordinate only. The finite exact sweep certifies the entire rectangle from five full-time closed leaves with no positive-area overlap.
+
+Replay `bash runner.sh FRESH-LOG && python3 coverage.py FRESH-LOG`. The physical original input is computed by the two included mathematical workers. The optional resource wrapper pins CPU7. The second independent exact replay passed in 31 seconds, both guards and auditable cover. Printed diagnostics do not decide any inequality.
