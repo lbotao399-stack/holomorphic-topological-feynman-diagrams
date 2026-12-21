@@ -1,5 +1,7 @@
 # Actual full sixth fixed W6 endpoint: nonzero formal weight-four projection on the pinned slice
 
+> **Coproduct comparison under review (2026-12-21).** A direct moving-letter replay agrees on the endpoint words but does not currently reproduce the internal-cut contribution below. Do not cite the stated fixed-endpoint projection as established. The rational Laurent bounds, finite-field residue data and exact replay remain independent of this discrepancy.
+
 This concerns the complete signed six-variable slice x=t02, y=t12, z=t23, t=t03, u=t34, v=t04, with t01=1 and remaining fixed resistances one except t06=2. It does not evaluate the last five variables, establish numerical independence of constants, or identify an arithmetic zeta channel. Exact paired G3 proof and modular residue solver: period_w6_sixth_actual_paired_G3_projection.md.
 
 ## Only three paired top sixth kernels remain
