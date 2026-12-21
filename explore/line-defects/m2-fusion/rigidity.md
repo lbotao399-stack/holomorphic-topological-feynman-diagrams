@@ -139,7 +139,6 @@ determine that coproduct on the independent scalar generators.
 
 This proves uniqueness **if** a fusion prescription defines
 a homomorphism. Existence in the regular algebra follows from
-the GRZ coproduct. Direct evaluation of the mixed Wilson graphs
-was made through $z^2h(w)$ for every polynomial $h$. The
-argument does not assume convergence of position-space diagrams
-for arbitrarily many colliding quantum lines.
+the GRZ coproduct. The [separated heat calculation](separated.md)
+proves that the graph sum on arbitrary polynomial inputs is this
+homomorphism. Collision of the lines is excluded there.

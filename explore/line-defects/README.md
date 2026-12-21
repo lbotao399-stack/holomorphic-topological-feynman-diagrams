@@ -2,7 +2,7 @@
 
 The [cyclic propagator calculation](cycles.md) gives the precise rank criterion in five dimensions and a four-edge counterexample to Oh–Zhou (119).
 
-The [M2 line calculation](m2-fusion/) fixes the five-dimensional Wilson fusion through the second transverse mode with arbitrary polynomial separation profiles. The ordered ghost jump recovers the two-loop bulk parameter relation.
+The [M2 line calculation](m2-fusion/separated.md) derives five-dimensional Wilson fusion at all ranks and all transverse orders on polynomial jets for finitely many distinct lines. The ordered ghost jump recovers the two-loop bulk parameter relation.
 
 The [holomorphic curve calculation](curve-chain/README.md) gives the curved two-endpoint kernel, all-loop pole support and a finite series and parallel recursion.
 

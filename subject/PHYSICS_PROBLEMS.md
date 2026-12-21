@@ -10,12 +10,14 @@ Source links use PDF page numbers. The baseline records what was left open in th
 
 ### 1. Separated M2 line fusion at arbitrary rank
 
-**0/100** · [Costello §1.7](https://arxiv.org/pdf/1705.02500v1#page=10) explains the arbitrary-loop obstruction to computing structure constants. [Ishtiaque, Jeong and Zhou §6](https://arxiv.org/pdf/2408.15712v2#page=38) ask for a direct higher-rank treatment. [Ashwinkumar §3.1](https://arxiv.org/pdf/2408.15732v2#page=15) computes the leading term. At zero we have the [abstract coproduct](https://arxiv.org/abs/2309.16929v3), [direct transverse degrees through two](../explore/line-defects/m2-fusion/profiles.md) and [one-line endpoint identities](../explore/line-defects/m2-fusion/ordered.md).
+**100/100** · [Costello §1.7](https://arxiv.org/pdf/1705.02500v1#page=10) explains the arbitrary-loop obstruction to computing structure constants. [Ishtiaque, Jeong and Zhou §6](https://arxiv.org/pdf/2408.15712v2#page=38) ask for a direct higher-rank treatment. [Ashwinkumar §3.1](https://arxiv.org/pdf/2408.15732v2#page=15) computes the leading term. At zero we have the [abstract coproduct](https://arxiv.org/abs/2309.16929v3), [direct transverse degrees through two](../explore/line-defects/m2-fusion/profiles.md) and [one-line endpoint identities](../explore/line-defects/m2-fusion/ordered.md).
 
 - **20** Derive the separated Gaussian, orientation and convergence for arbitrary graphs.
 - **50** Derive the two-input Ward equation, including all collisions and infinite faces.
 - **75** Obtain every two-line polynomial mode including regular terms directly from the heat integrals.
 - **100** Prove the result for arbitrary finite collections of distinct parallel lines, all ranks, with compatible nested expansions and parameter specializations. The observable is the line fusion map on polynomial jets.
+
+[Heat derivation](../explore/line-defects/m2-fusion/separated.md) · [All boundary faces](../explore/line-defects/m2-fusion/separated_faces.md) · [Component replay](../explore/line-defects/m2-fusion/separated.log) · [Integral checks](../explore/line-defects/m2-fusion/separated_limits.log). The two-input equation at infinity substitutes the finite one-input sums into the coincident relation. The scalar quadratic input reduces it to the raising commutator (5). Translation and the inverse-square coefficient (6) give the iterated coproduct on every polynomial. Coincident positions are excluded.
 
 ### 2. Does every closed chain of five-dimensional propagators vanish?
 

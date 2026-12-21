@@ -124,5 +124,5 @@ For a traceless input the central summand of the mixed kernel
 acts trivially modulo $e$ and only the traceless coproduct remains.
 The two-line associativity identities in their prescribed expansion
 regions descend coefficient by coefficient from GRZ, Theorem 9.
-Nothing here identifies the uncomputed higher graph coefficients
-with (2). The direct comparison covers the first two transverse modes.
+The [separated heat calculation](separated.md) identifies the full graph
+sum with (2) before specialization.

@@ -1,6 +1,7 @@
 # M2 line fusion in five-dimensional holomorphic Chern–Simons theory
 
-Two real Wilson lines sit at $z=0$ and $w=0,\tilde w$.
+Take finitely many parallel Wilson lines at $z=0$ and distinct $w_i$.
+For a pair at $0,\tilde w$ use $\tilde w$ as the relative position.
 Use $dz\wedge dw$, the defining trace of rank $K$, and later
 times on the left. For the bulk loop parameter $\hbar$, Moyal
 parameter $e$ and traceless cubic coefficient $\alpha$, matching
@@ -17,6 +18,12 @@ fusion coefficient give the same $\epsilon_1$. The linear and
 scalar commutators then recover the two-loop bulk equation
 $\alpha^2-e^2/4=K^2\hbar^2/(256\pi^4)$ for $K\ge3$. In rank two
 the traceless symmetric tensor vanishes.
+
+The [separated heat calculation](separated.md) gives the complete
+fusion map on polynomial jets at every rank. The [two-input faces](separated_faces.md)
+derive the homomorphism identity. The translated longitudinal modes and the
+inverse-square interaction of the scalar quadratic mode then fix all
+transverse modes, including their regular parts.
 
 ## Direct integrals
 
@@ -68,9 +75,9 @@ For the [supported formal-disc model](formal.md), the
 determine the restricted line algebra from the first-order
 calculation. The hypotheses on the supported observable model
 are explicit. The algebraic fusion homomorphism is determined
-by the low modes over the torsion-free family. The direct
-integrals do not establish existence of analytic Wilson fusion
-at arbitrary multiplicity and transverse order.
+by the low modes over the torsion-free family. The separated calculation uses the
+heat prescription after spatial moments. Extending across coincident
+lines or to arbitrary supported observables is a separate problem.
 
 ## Line representations
 
@@ -95,7 +102,7 @@ including `deepen/moyal`, `deepen/deform/code` and `deepen/o3/code`.
 
 ```bash
 set -eo pipefail
-for t in kernels coproduct heat moments sites projection chain modules colours
+for t in separated separated_limits kernels coproduct heat moments sites projection chain modules colours
 do
   python3 -B "$t.py" | cmp - "$t.log"
 done
@@ -103,6 +110,8 @@ done
 
 | Check | Recorded output |
 |---|---|
+| Separated current determinants, both component choices and boundary permutations | [separated](separated.log) |
+| Short and long limits and integrated coefficients | [separated limits](separated_limits.log) |
 | Exterior products, beta moments and determinant derivatives | [kernels](kernels.log) |
 | Cyclic words, both orders, scalar shifts | [coproduct](coproduct.log) |
 | Heat normalization, Wick signs, colour units through rank four | [heat](heat.log) |
