@@ -1,6 +1,6 @@
 # Full mixed-K5 positive cube cutoff: the second term is log squared
 
-> **Scope correction.** This derivation applies only to the explicit anchor and moving-edge assignment in this note, in particular exponent-one edge \(yu\) with the stated \(A_3\) powers. Its identification with the physical mixed kernel `2244343341` is under review. Do not apply this subleading coefficient to that kernel unless the assignment is verified. The earlier leading coefficient alone is unchanged by exchanging the two sites of equal dominant-anchor power.
+> **Physical edge labels.** The [strict position reduction](K5_MIXED_CYCLE_STRICT_POSITION_EDGE_DELETION.md) identifies `2244343341` with `J[2122212422]` on finite labels `1,2,3,4,5` in lexicographic order after sending vertex `0` to infinity. Use `(x,y,u)=(2,1,3)` and `(A0,A3,A5)=(0,4,5)`, with `0` recovered by spherical compactification. The three moving powers are `2,2,1` on `xy,xu,yu`; the powers to `A3` are `1,2,4`. Thus the edge assignment in this asymptotic derivation is the physical one. The independent numerical lower replay is a separate checker audit.
 
 In physical \(P+Q\) units, let \(L_K\) be the full difference between the exact norm and the positive cube truncation of the three moving-edge binomial factors at \(K\). With the established conventions (moving doubled powers \(2,2,1\), moving sites \(x,y,u\), exponent-two edges \(xy,xu\)), the expansion is
 \[
