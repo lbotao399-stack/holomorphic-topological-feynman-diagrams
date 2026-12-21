@@ -91,6 +91,5 @@ equal the finite target discrepancy divided by 8A log 3.
 Then choose L0 sufficiently large: the sup of the added profile
 is at most |λ| max|b_i| ∥X∥∞/L0⁵, so can be made <1/2 on
 its disjoint support, keeping strictly positive retention.
-The δ⁴ regular coefficient can change; the construction does
-not match it or the entire Abel germ. A single λ is chosen for
+The δ⁴ coefficient is unchanged by this specific antisymmetric correction, because its leading tangent average E[X] vanishes. This is not a proof that it agrees with Abel's δ⁴ coefficient; see the [simultaneous matching obstruction](ht_mixed_K5_regular_fifth_simultaneous_obstruction_20261222.md). The construction does not match the entire Abel germ. A single λ is chosen for
 the one orbit under consideration.
