@@ -1,0 +1,15 @@
+# Strict physical t-monotonicity on the entire quantified endpoint branch
+
+For the already joined small-h ordinary minimum saddle, in its **entire** quantified interval 0<α=1−1/b≤.010, both physical pin derivatives of the normalized source at the double zero are positive: F_b>0 and F_t>0. Thus its projection is a strictly decreasing b(t) graph throughout this explicit endpoint interval, not merely eventually by asymptotics.
+
+Use Φ=sF_s(−s) at fixed s>0, with D=(1−2k)/α and β=αD fixed when t is fixed. The exact pin inverse and phase-envelope proofs give C_D<−1.5α² and Φ_D<0 throughout the endpoint fold fences. Because t_D<0 at fixed α, Φ_D<0 gives the physical t derivative positive. To get the other pin direction, commute the variable change exactly:
+(∂α Φ)_t=(∂α Φ)_D−(D/α) Φ_D.
+For the constant term C=P_C F, the replay gives exact Bernstein F_α>0 at fixed D,γ on the full pin box. At fixed D, γ_α≥0, F_γ>0, and (P_C)_α>0: its factor α² alone contributes 2/α to its logarithmic derivative, whereas K_e contributes at worst −1/(2α) since K_q/K_e≤1/(2ε) pointwise and −q_α≤ε/α. The factor (1−k)² increases, and (2−α) costs less than one. Since the endpoint pin rail has F≥0 we get C_α|D≥0. Hence
+(∂α C)_t ≥ −(D/α) C_D > (1/4)α,
+using D≥1/6.
+
+The exact localized single-integral decomposition bounds the correction uniformly by
+|(∂α(Φ−C))_t| < (1/5)α.
+For clarity, fixed t means fixed β here. In the left density, each degree-d monomial α^i β^j differentiates to i α^(i−1)β^j, retaining β=αD afterwards; this is not the derivative of the substituted polynomial at fixed D. The exact leading μ row has μ_α=α−2β, while ε_α=(1−β)/2. With the factored higher-row coefficient bounds, the left derivative obeys |A_α|≤3α x+100α² on x≤.6 (checked higher coefficient contribution <49.18α² plus the harmless leading tilt derivative). Its Laplace contribution is bounded by α[3/(2√π s^(3/2))+100α/(√π√s)], with s≥23.34. On [.6,.97] the same differentiated homogeneous coefficients give explicit interval sums after integrating the exponential; normalized by α the contribution is <2.17e−7 in the replay. The right exterior plus cut terms are bounded by 500/α times the established pre-normalization exterior envelope: each fixed-β monomial derivative changes the coefficient budget by at most its degree/α, and the new kernel derivative is bounded by 1/ε≤1/(.66α). The derivative of the finite cutoff traces uses the same rational majorants. Since s≥1.8/√α across the union of quantified phase fences, the exterior α-normalized bound is <.000402. Their sum is <.2 with explicit rational exp/log guards. The standalone replay checks the polynomial and numerical constant inequalities and exits successfully.
+
+Consequently (∂α Φ)_t>.05α>0 at the actual double root, and α_b>0. Common positive pin normalizations do not change these signs at F=0. At a double root (F_b b'(t)+F_t=0), so b'(t)<0. This adds geometry of the specific joined endpoint branch, not total real-root classification or a claim about other components.
