@@ -1,5 +1,7 @@
 # An exact noncollapsed simple-graph profile switch at fixed holomorphic source
 
+**Later exact result.** For this particular graph, [the full cutoff-removed finite-width response](SIMPLE_PROFILE_EXACT_FINITE_WIDTH.md) equals the localized kernel for every core width below the anchor height. The bounds below remain valid but are not the strongest result for this topology; the exact theorem does not apply at finite Schwinger cutoffs.
+
 Take a simple graph with detached low candidate K4 on 0,1,2,3, one further integrated site u, and one fixed root r at real height A>0. In edge order (01,02,03,12,13,23,r u,u0,r0) choose the fixed physical labels
 
     (D,D,N,D,D,N,N,N,N).
