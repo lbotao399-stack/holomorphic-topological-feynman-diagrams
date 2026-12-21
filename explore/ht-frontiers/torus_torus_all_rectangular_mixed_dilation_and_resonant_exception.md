@@ -1,14 +1,10 @@
-# All rectangular mixed orbits: exact dilation except for one resonant slope
+# All rectangular mixed orbits: exact dilation including repeated labels
 
-Let Q=diag(1,b), b>0, and consider the full four-vector rectangular orbit (±p,±n), p,n positive integers, at λ=√(p²+n²/b). Its first possible physical-minus-real-lateral-average shell contribution is π S_{p,n}(b)/(4√λ) times ρ^(5/2)e^(−2πλ/ρ). The leading ρ^(3/2) coefficient vanishes for every mixed orbit. The complete second-prefactor classification is:
+Let Q=diag(1,b), b>0, and consider the full four-vector rectangular orbit (±p,±n), p,n positive integers, at λ=√(p²+n²/b). Its first possible physical-minus-real-lateral-average shell contribution is π S_{p,n}(b)/(4√λ) times ρ^(5/2)e^(−2πλ/ρ). The leading ρ^(3/2) coefficient vanishes for every mixed orbit. The second prefactor is `S_{1,1}(p²b/n²)` for all positive integers p,n. The phase degeneracies must nevertheless be handled separately:
 
 - **If p≠2n**, including p=n with its zero-label pair,
   S_{p,n}(b)=S_{1,1}(p²b/n²)=4(15+110z−61z²)/[27z(z+1)], z=p²b/n².
-- **If p=2n**, let K=4π n (and keep b the original rectangle parameter). The exact coefficient is
-  S_{2n,n}(b) =
-  {−7/192+(2/9)b+(6935/432)b²−(3703/108)b³−(2/3)b⁴ − (K²/576)(4b+1)³(2b+1)}
-  /[b²(4b+1)] .
-  It is strictly negative for every b>0 and every integer n≥1. Thus this resonant slope is a genuine counterexample to a universal dilation identity, and its relative coefficient even depends on the common integer multiplier n.
+- **If p=2n**, the repeated opposite-label pair requires the corrected weighted Watson expression below. Its sum with the distinct-label pair gives the same dilation formula.
 
 These are per-orbit contributions. If other integer orbits have identical λ, their coefficients must be added before assigning the full shell sign. The formulas do not apply to axial p=0 or n=0 (previous different power results), or to higher powers at a zero of the displayed coefficient.
 
@@ -20,7 +16,8 @@ It is invariant as a **rational expression** under simultaneous scaling (p,n)→
 ## Zero-label exception p=n is removable in the coefficient formula
 The positive pair has labels (2n,n) and the negative pair (0,n). For the latter choose active nonzero-longitudinal source and transverse source as in the prior horizontal simplex calculation. Common n enters only via K=2πn. The Hessian moments are K^−2, shift/variance moments K^−3, and the variance-square moment of the group with nonzero H₀ is K^−4 exactly. These degree assertions hold for arbitrary transverse α,β: in the exact horizontal shear table the single-active group may have lower moments in variance square but its multiplier H₀ is zero; the other group's three V-components table has only K^−4. Since ξρ=K times the fixed orthonormal-frame inverse longitudinal scale, the coefficient is unchanged from n=1. This proves the same dilation value S_{1,1}(b) for p=n despite the distinct-label denominator singularity. The first phase cancellation in the zero-label case was proved separately earlier.
 
-## Opposite-label exception p=2n
-The positive pair has distinct labels (3n,n) and is scale-independent; the negative pair has opposite labels (−n,n). Align the signs of the shifted centers (but retain the original multiplier sign of source a), so the two signed triple groups have equal axial shift labels in absolute value. At first order their contributions cancel exactly, as proved by the source-sign selection rule. At second order use the universal weighted massive expression including individual linear V and center terms, since the two group moments do not vanish separately. In the negative-pair orthonormal frame, aligned a=(√b,2b+1)/√(4b+1), b_source=(√b,−2b)/√(4b+1), d=(-(2b+1)/√b,1)/√(4b+1). The exact rational phase-moment replay torus_torus_rectangular_p2n_opposite_replay.cjs keeps K=4πn symbolically; after factoring b²(4b+1) its opposite-pair K² polynomial is −(4b+1)³(2b+1)/576. The constant numerator there is −7/192−b/18+(29/144)b²−(29/36)b³−(2/3)b⁴. The m2 residue vanishes for this pair since (a+b_source)_x=0 in their original, unaligned source signs. The positive (3n,n) pair's distinct-label numerator including m2, from torus_torus_rectangular_p2n_distinct_replay.cjs, is (5/18)b+(428/27)b²−(904/27)b³. Their sum gives the displayed total. The replays certify the degree≤5 numerator pieces by six rational b nodes, with all higher terms zero in the exact certificate. Since K²>144, the negative quadratic-phase term bounds above by −(1/4)(4b+1)³(2b+1), making every total numerator coefficient strictly negative (e.g. b²: 6935/432−18<0). This proves strict sign for the entire resonant orbit, not just a check at one aspect.
+## Corrected opposite-label case p=2n
 
-Transfer to actual-minus-real-lateral-average is the established modewise contour proof, with exact angular-center identification. At repeated/opposite labels one uses the signed simplex moments rather than extrapolating the rational distinct formula through coalescing nodes. The surviving K² term demonstrates why “continuation in continuous labels” is not a valid substitute for the exact integer-degenerate phase computation.
+The two pair contributions must be combined with the full weighted Watson correction. The distinct (3n,n) pair contributes `[(5/18)b+(428/27)b²−(904/27)b³]/[b²(4b+1)]`. On the repeated (−n,n) pair, the corrected weighted saddle contributions give `(-576b²+96b+60)/(216b(4b+1))`; the large apparent phase terms cancel once the first Watson multiplier is crossed with the first variance term. The sum simplifies exactly to `(15+440b−976b²)/(27b(4b+1)) = S_{1,1}(4b)`, with no surviving term proportional to π²n². The earlier non-dilating formula is withdrawn.
+
+See the [correction register](torus_axis_and_zero_label_audit_notice.md).
