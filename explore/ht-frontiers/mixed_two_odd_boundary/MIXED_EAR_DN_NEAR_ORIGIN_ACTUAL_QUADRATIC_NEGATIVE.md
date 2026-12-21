@@ -17,11 +17,13 @@ Its unique eligible root lies in \(12/25<a<1/2\), with exact endpoint values \(1
 
 ## Exact shell-zero physical quadratic and normalization
 
-The complete shell-zero quadratic is the following exact polynomial in the original physical normalization:
+The complete **quadratic coefficient kernel at shell threshold zero** is the following exact polynomial in the original physical normalization:
 \[
 Q(a,0)=\frac{25a^4+2048a^3-1248a^2+8192a-5760}{1182720}.
 \]
-Throughout \([12/25,1/2]\) its value is strictly below \(-1/1000\): drop the negative square term and bound the positive terms at \(a=1/2\), obtaining at most \(-22503/18923520\). This is the coefficient of \(w^2\) in the **actual** \(xF(w)\) before any subsequent width or marker rescaling.
+Throughout \([12/25,1/2]\) its value is strictly below \(-1/1000\): drop the negative square term and bound the positive terms at \(a=1/2\), obtaining at most \(-22503/18923520\). Integrating this kernel at general threshold against a smooth derivative gives the coefficient of \(w^2\) in the **actual** \(xF(w)\), before any subsequent width or marker rescaling. The shell-zero value here is the continuous kernel at \(p=0\), not an assertion that a literal nonsmooth step concentrated exactly at zero has that Taylor coefficient: the latter can have a nonuniform angular endpoint layer. The physical theorem only uses smooth derivative profiles and the exact integral of the coefficient kernel over their threshold law.
+
+For each fixed smooth compact derivative \(H\), the first two mean derivatives of its Gaussian convolution are bounded by the supremum norms of the corresponding derivatives of \(H\); the bounded primitive obeys the analogous estimates. The full fair ear is even in \(w\) and has a second-derivative bound by a polynomial in the radial variable times \(e^{2wL}\). In the damped physical integral this bound is integrable on a fixed small right-neighborhood of zero. Thus expand the integral with the smooth marker first: the ear has no linear term, and the actual quadratic coefficient comes from the second shape coefficient. In that coefficient integral, the undifferentiated shell kernel is dominated uniformly by \(C\sqrt{R/d}\) in the stated beta-weighted variables. Fubini then gives its smooth-profile superposition. This order never differentiates the nonsmooth step at shell zero.
 
 Here is a separate algebraic proof. In [the shell Gamma kernel](MIXED_EAR_DN_LOG_FREE_DOUBLE_TUNING_DIAGNOSTIC.md) keep the global physical factor \(8/[189\pi B(1/2,5)]\), using the explicit \(R^{-1/2}\) weight. After \(q=1-R\), the derivative \(m^j\) integral for shape order \(n=1,2\) is \(2\mathcal K(j,e,0,N)\), with \(e=n+1,N=n+4\), where
 \[
