@@ -1,0 +1,23 @@
+# Exact early and middle physical real census down to b=36/25
+
+On the corrected separated physical four-terminal source for 36/25≤b≤149/100 and 0<t≤3/5, each fixed ratio has exactly one ordinary minimum fold at t∈(0,.34). There are three simple real roots before it, one double and one simple at it, and one simple afterwards. On .34≤t≤.6 the unique real root is strictly positive. This result is self-contained in the displayed t interval and does not invoke the earlier b≥1.49 root counts, the collision upper cap, or an extrapolation. All phase rails, including both tails, refer to actual real ξ.
+
+The public, still-valid density-only bridge to b=36/25 gives the one-turn slope of G=e^(−ξ)F_s once the all-ratio constant theorem supplies C>0. Thus G″ starts positive and has at most one change to negative, and G′ starts and ends negative. In particular each fixed pin has at most three real roots counted with multiplicity.
+
+## Direct one-root calibration across the whole new middle slab
+
+On .34≤t≤.60, the independent corrected exact middle replay gives DD>0 and D<0 at phase −8, so for ξ≤−8 the profile G is decreasing and remains above G(−8)>0. On [−8,0], F_s>0 identically (one exact Bernstein leaf; minimum margin >.00219348). On [0,6], D<0 identically (one exact leaf, margin >.00657099). At phase 6 the exact D<0 and DD<0 ensure that G′ remains negative on the entire remaining right ray. Thus G is strictly decreasing for all nonnegative ξ and crosses exactly once since its right tail is negative. That crossing is strict and strictly positive. The physical approximation error is below 1.023×10⁻¹³, not a numerical phase cut.
+
+## Unique earlier fold
+
+The checked five ratio slabs and respective initial pin cuts are [1.44,1.45]/.275, [1.45,1.46]/.25, [1.46,1.47]/.225, [1.47,1.48]/.20, [1.48,1.49]/.17. Up to each cut, the exact strict F_s(−6)<0 and F_s(2)>0 ensure three simple real roots by the far tail signs and the one-turn cap. Between the assigned cut and .34, phase −8 has DD>0 and D<0, the entire [−1.5,2] profile is positive, and phase 2 is both positive and strictly after the curvature switch. As in the elementary one-turn fold lemma, any stationary maximum has value at least G(2)>0, whether before or after phase 2; a stationary zero of multiplicity three would occur at the slope maximum before 2 and likewise have positive value. All possible physical joint zeros are ordinary minima in −8<ξ<−1.5. There the independently checked corrected physical pin derivative is positive (shared margin >.03209777; true point-value approximation error <7.337×10⁻¹³ before the pin derivative guard). Hence each fold removes two roots as t increases. The exact one-root calibration at t=.34 now forces exactly one fold. No other counts past t=.6 are inferred in this capsule.
+
+Replays: `left_b144_early_real_minimum_replay` and `left_b144_middle_positive_root_replay`, both exact author EXIT0, all coefficient comparisons integer/rational. The density-only predecessor is `explore/circuit-general/subdivided-bipartite/hepp_HT_mixed_four_terminal_density_bridge_to_144.md`; its result concerns signs of the pushed density, not a previously assumed finite phase theorem.
+
+## Independent extension through t=.94
+
+For the same ratio slab and .60≤t≤.94, a further fully exact corrected replay gives DD(−3)>0 and DD(6)<0 with normalized margins >.00155847 and >.02012257. The one-turn curvature switch therefore lies in [−3,6]. Throughout this entire bracket D<0 by one exact rational Bernstein chart with margin >.00182311, which bounds the actual global maximum of the slope. Consequently G is strictly decreasing on the whole real phase line, and the opposite far signs give exactly one simple real zero, with no phase sign claimed here. Thus the full root and fold count at the start of this note also holds through t=.94. The standalone replay `left_b144_late_midpin_real_no_fold_replay` author EXIT0; common analytic source/phase error <3.984×10⁻⁹.
+
+## Independent extension through t=.985
+
+The exact corrected .94–.985 chart checks strict DD>0 and D<0 at phase −3, strict DD<0 and D<0 at phase 6, and strict negative F_s+2D on the entire intervening phase bracket. The four fence margins exceed .00038378, .00038888, .01292662 and .02087704, and the central scalar cone margin exceeds .00065872. The common physical error is <9.996×10⁻⁹. Hence neither unbounded real tail nor the center can contain any finite multiple zero; the one-simple-root count propagates from the shared t=.94 boundary. Exact author EXIT0 replay `left_b144_late_t0985_real_no_fold_replay`. This extension independently proves the counts through .985; it does not make an unchecked assumption on .985<t<1.
