@@ -1,0 +1,17 @@
+# Square short series diverges: exact top-harmonic subsequence and no cancellation
+
+Write D=Σ_{N≥0}d_N ρ^(2N+2) formally. On odd positive J tending to infinity,
+d_{2J+1}/M_J → −cosh π,
+M_J=4(2J+1)!·8^J·2^(−2J−1)π^(−2J−1) Re[(-1−i)i^J].
+The normalization is nonzero and alternating since J is odd. Consequently the short series has zero radius of convergence, with factorial of order (2J+1)! on this subsequence, and cannot be analytic at ρ=0. The sharper upper bound |d_N|≤K^(N+1)(N+2)! follows from the same null-direction structure (Gevrey-1/2 in ρ, Gevrey-1 in ρ²). This is a formal-series statement and does not assert a specified resummation.
+
+Proof: write paired m=1 as G(u,w)/|w|², u=ρ². To extract the top degree ℓ=2j+2 harmonic of the homogeneous numerator, evaluate it at the complex null line w=(z,iz); all terms divisible by q vanish. On this line exactly
+G(u,(z,iz))=z² K(u,uz²),
+K(u,y)=−(1−i)[(1+2u)i+(1+u)(1+i)]/[2((1+2u)²−8iy)((1+u)²+4y)].
+Therefore the null numerator has [u^k z^(2j+2)] zero unless k≥j. The sharp upper bound follows immediately from the earlier Fourier factorial (2j+1)!, because k+j=N−1 forces 2j≤N−1; coefficients are geometrically bounded by holomorphic K near zero. For subsequence N=2J+1, only j≤J contributes. Symmetry of the square lattice kills top ℓ unless ℓ is divisible by 4 (j odd). The polynomial lower harmonics vanish for j≥1; at j=0 all possible constant terms are geometrically bounded from the genuinely analytic local G and hence negligible on this subsequence. The analytic continuum is negligible as well.
+
+Decompose K(u,y)=A(u)/(1-p(u)y)+B(u)/(1-q(u)y) with analytic A,B near zero, p=8i/(1+2u)² and q=−4/(1+u)². At u=0 partial fractions give A(0)=−1−i. Write r=J−j, which is even for surviving harmonics. Their null coefficient is [u^(2r)](A p^j+B q^j). The cosine (real) harmonic coefficient is 2^(1−ℓ) times the real part of that null coefficient: on the null line Re/Im harmonic polynomials are understood by complex continuation using (w₁+i w₂)^ℓ and (w₁−i w₂)^ℓ, of which the latter is (2z)^ℓ. Reflection kills the sine harmonic. By the exact Fourier stencil, its lattice multiplier is Γ(ℓ)/π^(ℓ−1) times the angular square-lattice sum, which tends to 4 as j→∞ because the four unit vectors each have cos(ℓθ)=1 and the remainder is bounded by Σ_{|k|>1}|k|^−ℓ=O(2^(−ℓ/2)).
+
+For each fixed even r, the p-branch coefficient has leading A(0)(8i)^j(4j)^(2r)/(2r)! as J→∞, because [u^l](1+2u)^−2j=(−2)^l binom(2j+l−1,l), while lower l and the q branch are negligible at this order. Dividing the full harmonic contribution by M_J and taking the limit gives (−2iπ²)^r/(2r)! (real for r even): the factors besides the Taylor coefficient are the factorial ratio asymptotic (2J)^−2r, π^(2r) and the essential harmonic normalization 2^(2r). To justify summing fixed-r limits, for 0≤l≤2r use
+[(2j+1)!/(2J+1)!] binom(2j+l−1,l)≤ binom(2r,l)/(2r)!.
+This follows by bounding the l rising factors with the last l factors of the 2r factorial-denominator factors, then bounding the remaining 2r−l positive factors by (2r−l)!. Together with analytic Taylor bounds on A,B this gives an absolute summable bound C^(r+1)/(2r)! on each normalized contribution; the uniformly bounded angular lattice multiplier and q-branch 2^−j only improve it. Therefore dominated convergence gives the exact sum over even r. It equals Re cosh(π(1−i))=−cosh π, proving no cancellation. In particular dropping the essential 2^(2r) from the complex-null normalization would incorrectly predict cancellation.
