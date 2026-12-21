@@ -1,5 +1,7 @@
 # Exact anisotropic K4 Gaussian coarea constant and one-conductance elimination
 
+**Physical parity correction.** In the even-block attached graph, the direct exterior chord `r0` is **D**, not N; both exterior ear legs are N. This supplies the shared-vertex switch sign and multiplies the two surviving singleton faces by the same sign. The magnitudes and the oriented Gram/tomography formulas are unchanged. The local detached one-block coarea calculations themselves do not use an exterior label.
+
 Use the same signed coarea and orientation conventions as [K4_GAUSSIAN_COAREA_NAMED_PARITY_REDUCTION.md](K4_GAUSSIAN_COAREA_NAMED_PARITY_REDUCTION.md). Keep local active source (-1,+1,0,0) in the native singly reflected 01 graph. Put Gaussian inverse-width vector (1,0,0) at the three sites other than articulation 0, so that the boundary weight is |x1| on x0=0. In the following formula E_unmarked is the signed ordinary detached native lone-01 coefficient, of magnitude 1/9:
 \[
  T_E(1,0,0)=\frac{15}{32}E_\mathrm{unmarked},\qquad |T_E(1,0,0)|=\frac5{96}.
