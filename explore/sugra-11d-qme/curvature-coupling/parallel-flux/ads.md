@@ -113,7 +113,7 @@ The $\mathrm{AdS}_3$ Breitenlohner–Freedman bound is met in this sector exactl
 $$
  12\min(m^2,n^2)\ge p^2 .
 $$
-For $p=65$ the fluxes $(16,63)$ fail with lightest eigenvalue $-5378/4225$. The pairs $(33,56)$ and $(39,52)$ pass with $4618/4225$ and $58/25$ respectively. The latter two have the same leading metric and distinct corrections since $20+132t-81t^2$ is strictly increasing for $0\le t=m^2n^2/p^4\le1/4$. All periods can be scaled by a common integer to reach arbitrarily large radius. The test does not settle nonconstant harmonics.
+For $p=65$ the fluxes $(16,63)$ fail with lightest eigenvalue $-5378/4225$. The pairs $(33,56)$ and $(39,52)$ pass with $4618/4225$ and $58/25$ respectively. The latter two have the same leading metric and distinct corrections since $20+132t-81t^2$ is strictly increasing for $0\le t=m^2n^2/p^4\le1/4$. All periods can be scaled by a common integer to reach arbitrarily large radius. The [single-sphere harmonic calculation](one_sphere.md) handles all positive degrees on one active factor.
 
 ~~~sh
 python3 -B ads.py | cmp - ads.log
