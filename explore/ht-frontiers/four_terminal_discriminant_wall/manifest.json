@@ -1,0 +1,42 @@
+{
+  "scope": "Corrected physical separated four-terminal real discriminant; no finite real multiple roots in 500/201 ≤ b ≤ 500/199, 0<t<1.",
+  "entry_point": "explore/ht-frontiers/four_terminal_discriminant_wall/POSITIVE_WIDTH_REAL_DISCRIMINANT_WALL.md",
+  "runtime": "Python 3, SymPy, NumPy; exact rational/integer Bernstein and coefficient checks; execute from repository root in listed order.",
+  "replays": [
+    {
+      "path": "explore/ht-frontiers/four_terminal_discriminant_wall/early_low_positive_constant_replay.py",
+      "checks": "C>0 on 1.53≤b≤3.5, 0≤t≤.60",
+      "expected_exit": 0
+    },
+    {
+      "path": "explore/ht-frontiers/four_terminal_discriminant_wall/early_b2_b3_no_fold_replay.py",
+      "checks": "exact low-middle separated rectangle b∈[2,3], t∈(0,.60]",
+      "expected_exit": 0
+    },
+    {
+      "path": "explore/ht-frontiers/four_terminal_discriminant_wall/mid_t_positive_width_cauchy_replay.py",
+      "checks": "all eight required middle signs on .60≤t≤.94",
+      "expected_exit": 0
+    },
+    {
+      "path": "explore/ht-frontiers/four_terminal_outer_exclusions/upper_b2_t094_high_Taylor_no_fold_replay.py",
+      "checks": "upper physical Taylor moments n≥5",
+      "expected_exit": 0
+    },
+    {
+      "path": "explore/ht-frontiers/four_terminal_outer_exclusions/upper_b2_t094_low_Taylor_no_fold_replay.py",
+      "checks": "upper low moments and slope",
+      "expected_exit": 0
+    }
+  ],
+  "proof_dependencies": [
+    "explore/ht-frontiers/four_terminal_outer_exclusions/upper_b2_t094_exact_root_count_no_fold.md",
+    "subject/foundations/nonlaman/ht_mixed_four_terminal_sharp_general_ratio_density_threshold.md",
+    "subject/foundations/nonlaman/mixed_four_terminal_all_ratio_constant_classification.md",
+    "docs/ht_mixed_four_terminal_older_minimum_fold_continuation_to_058.md",
+    "explore/circuit-general/subdivided-bipartite/hepp_ht_mixed_four_terminal_actual_finite_versal_triple_cusp.md",
+    "docs/ht_mixed_four_terminal_cusp_to_distant_maximum_fold_connection.md",
+    "explore/circuit-general/subdivided-bipartite/hepp_ht_mixed_four_terminal_distant_maximum_fold_continuation_to_4.md"
+  ],
+  "version_note": "Real ordered separated physical kernel; t=0 and t=1 limiting geometries are not included. Exact cold runs should be recorded separately from the source-author successful runs. If the upper proof is not already available at the listed location, include its three files atomically with the wall."
+}
