@@ -1,0 +1,4 @@
+const A=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);let a=n<0n?-n:n,b=d;while(b){let t=a%b;a=b;b=t}return[n/a,d/a]},S=(x,y)=>A(x[0]*y[1]+y[0]*x[1],x[1]*y[1]),N=x=>[-x[0],x[1]],D=(x,y)=>S(x,N(y)),M=(x,y)=>A(x[0]*y[0],x[1]*y[1]),Q=(x,y)=>A(x[0]*y[1],x[1]*y[0]),P=(x,n)=>A(x[0]**BigInt(n),x[1]**BigInt(n)),sum=x=>x.reduce(S,A(0)),fmt=x=>x.join("/"),eq=(a,b)=>D(a,b)[0]===0n,check=x=>{if(!x)throw Error("exact assertion")},parse=s=>{let [a,b]=s.split("/");if(b)return A(a,b);[a,b=""]=s.split(".");return A(BigInt(a+b),10n**BigInt(b.length))};
+const X=A(5921745486135612958707n,2500000000000000000000000n);
+const Bmax=A(360811622755924251n,10n**20n),W=A(170514976232270849n,10n**20n);
+for(const [name,err] of [["variation1",Q(Bmax,A(2))],["variation1.3",M(Bmax,A(13,20))],["lipschitz1.38",M(W,A(69,50))]]){const m=D(X,err);check(m[0]>0n);console.log([name,fmt(m),Number(m[0])/Number(m[1])]);}
