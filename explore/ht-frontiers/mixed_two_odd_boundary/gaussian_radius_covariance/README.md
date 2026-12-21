@@ -1,0 +1,23 @@
+# Minimal proof/replay closure for the normalized Gaussian J < .749 result
+
+All basenames below are in this directory. Each named JS entry point is standalone, no imports or production tables. Run with Node, optionally nice -n 19. Proof notes are sources, not invocations. This manifest documents the .749 upper, distinct from later improvements, total sign, or finite-width sign.
+
+## Main directed routine
+1. Read MIXED_EAR_DN_GAUSSIAN_J_FULL_RADIUS_COVARIANCE.md; run matching _REPLAY.js. Expected output “19 band guards PASS 254525 748410”. The physical R/B common radial identity is in that note. It uses the exact paired minus-ray primitive calculus in MIXED_EAR_DN_GAUSSIAN_J_EXACT_PAIRED_MINUS_AND_TAIL_UPPER.md and the Gaussian signs in MIXED_EAR_DN_GAUSSIAN_J_GAUSSIAN_PRODUCT.md. No separate Gaussian product replay is needed for .749; its formerly quantified .020 is not subtracted in the new all-channel contraction.
+
+## Shape carrier and large-b one-sided bounds
+2. Read MIXED_EAR_DN_GAUSSIAN_J_ABSOLUTE_RESIDUAL.md and run matching _REPLAY.js for actual shape mass ∫B<.991, via active mass 6/5 and directed correlated mixed Mellin s=1. It returns plus 148821433155,289461822931 over 1099511627776 and minus 20950936930494,84047073425829 over 281474976710656. The general exact physical shape decomposition and 0≤B′≤B/2 are in MIXED_EAR_DN_GAUSSIAN_J_SMALL_B_AND_SHAPE_DERIVATIVE.md and MIXED_EAR_DN_GAUSSIAN_BOUNDED_OBSERVATION_DERIVATIVE_REDUCTION.md.
+3. Run MIXED_EAR_DN_GAUSSIAN_J_ORIGIN_WEIGHTED_MASS_REPLAY.js for actual ∫₀¹B>.135 (only that guard, not the weighted directional mean, is needed here). Its proof is MIXED_EAR_DN_GAUSSIAN_J_ORIGIN_WEIGHTED_UPPER.md. The script independently embeds the exact covariance moment polynomials. The matching ORIGIN_WEIGHTED_EAR script is not needed for .749: main joint bands replace it.
+4. Shape tail upper \(T=.452b^{-3/2}+.28b^{-2}+.585b^{-5/2}+.11b^{-7/2}\) is explained in MIXED_EAR_DN_GAUSSIAN_J_ONE_TO_FOUR_EXACT_BUDGET.md, based on the active Beta endpoint and actual fair mixed low-rate bounds in MIXED_EAR_DN_GAUSSIAN_BOUNDED_OBSERVATION_DERIVATIVE_REDUCTION.md. No new table is needed here. Integrate T analytically at b=4,8,16,32,64 to use .573,.373,.250,.171,.119. For thresholds 1,2 use .991−.135=.856. These are the directed B mass caps in the main integer layer-cake computation.
+
+## Residual far cap and radial tails
+5. Read MIXED_EAR_DN_GAUSSIAN_J_SHARED_SIGNED_PRIMITIVE_PROFILE.md; run matching _REPLAY.js for global \(S_--G_+<.270\). Output 269102098,190554562,204154226 over 10^9. Only the global guard enters the post-b=64 fallback; local .191/.205 are not used by the new main proof. The Z definition and paired exact shape calculus carry into every ordinary band.
+6. Read MIXED_EAR_DN_GAUSSIAN_J_FAVORABLE_SPECTRAL_CHANNELS.md; run its matching _REPLAY.js for P plateau <.495, and for its explicit s-tail argument. Output 494950139,341877891,410486039 over 10^9. The last two values are auxiliary check outputs, not needed in .749. Thus R/B≤.270+.495/2<.518 for b>64 by dropping only the known nonpositive Gaussian terms. No tail-Q∞ or Gaussian-Spectral-Bound scripts are required.
+
+## Principal upper and final sum
+7. Read MIXED_EAR_DN_GAUSSIAN_J_EXACT_SHAPE_MELLIN_REDUCTION.md; it gives principal \(H_1K_0[-c(\gamma+6\log2-24/5)+\Gamma(3/2)(E_++E_-)]\) with exact normalization. Read MIXED_EAR_DN_GAUSSIAN_J_MELLIN_PLUS_RAY.md and _MINUS_RAY.md and run their respective _REPLAY.js routines; plus .0379… .312, minus .028… .245, hence combined <.557. Inputs for the exact original tilted U,Y,A/r geometry are in MIXED_EAR_DN_OLD_SHAPE_UNITY_TILT_FACTORIZATION.md; these ray replays already implement it directly.
+8. Elementary bounds −c(γ+6log2−24/5)<.037, H_1K_0<.93, Γ(3/2)<.887 are explained in MIXED_EAR_DN_GAUSSIAN_J_ABSOLUTE_RESIDUAL.md. Thus principal <.93(.037+.887×.557)=.49388487. Sum with main remainder upper .254525 to obtain .74840987<.749. The main integer guard rounds the principal upward to .493885. The exact cutoff convention for J is \(\chi_{b\ge1}\) in MIXED_EAR_DN_GAUSSIAN_MINUS_ONE_EXACT_RENORMALIZED_EQUALITY_SLOPE.md; it is already exhausted by the Mellin principal subtraction.
+
+Minimal numerical closure: seven short standalone JS replays (main, mass s=1, origin mass, joint primitive, favorable plateau, Mellin plus, Mellin minus). All remaining dependencies above are exact analytic input notes. No need to rerun old [1,4], [4,16], tail or pre-counterterm band scans for this particular normalized upper.
+
+An independent cold BigInt replay completed all seven numerical checks with the stated receipts. This is a strict upper certificate only; it does not assign the sign of J.
