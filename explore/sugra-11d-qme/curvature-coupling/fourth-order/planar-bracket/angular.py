@@ -1,8 +1,9 @@
-"""Sparse degree-62 angular contraction. Compiler and GMP required."""
+"""Sparse degree-62 and degree-70 angular contraction. Compiler and GMP required."""
 
 import ctypes as ct
 import os
 import sys
+from fractions import Fraction as F
 from functools import cache
 from itertools import islice
 from math import factorial, lcm, prod
@@ -40,7 +41,7 @@ def build():
     txt = ct.c_char_p
     ip = ct.POINTER(I)
     for name, res, args in [
-        ("new", ptr, [I]),
+        ("new", ptr, [I, I]),
         ("close", None, [ptr]),
         ("size", ct.c_long, [ptr]),
         ("add", ct.c_long, [ptr, I, ip, ip, I, I, txt, ct.c_long, txt]),
@@ -55,11 +56,11 @@ def build():
 
 
 @cache
-def row(k33, key):
-    p = (key >> 8 & 15, key >> 4 & 15, key & 15)
-    if key > 4095:
+def row(k33, key, total):
+    p = (key >> 10 & 31, key >> 5 & 31, key & 31)
+    if key > 32767:
         return [(tuple(2 * i for i in p), prod(factorial(i - 1) for i in p))], 1
-    s, d = star(k33, p)
+    s, d = star(k33, p, F(total, 4))
     return [(tuple(map(int, k)), int(w)) for k, w in s.terms()], d
 
 
@@ -70,7 +71,10 @@ class Collector:
     up to one extra block of 65536 terms. len(self) counts only resident bins.
     """
 
-    def __init__(self, k33, trace=False, batch_limit=None):
+    def __init__(self, k33, trace=False, batch_limit=None, *, total=62):
+        self.total = index(total)
+        if self.total not in (62, 70):
+            raise ValueError("expected total power 62 or 70")
         if batch_limit is not None and index(batch_limit) < 1:
             raise ValueError("positive batch limit required")
         self.lib = build()
@@ -90,7 +94,7 @@ class Collector:
         return self
 
     def _open(self):
-        self.obj = self.lib.angular_new(self.k33)
+        self.obj = self.lib.angular_new(self.k33, self.total)
         if not self.obj:
             raise MemoryError("angular_new")
 
@@ -156,7 +160,7 @@ class Collector:
             raise ValueError("invalid edge order")
         if (
             len(offset) != 9
-            or not all(0 <= v <= 15 for v in offset)
+            or not all(0 <= v <= self.total // 4 for v in offset)
             or not 1 <= width <= 1024
         ):
             raise ValueError("invalid offsets or coefficient width")
@@ -172,7 +176,7 @@ class Collector:
                 if k < 0:
                     reason = {
                         -1: "truncated record",
-                        -2: "power outside 1..15",
+                        -2: f"power outside 1..{self.total // 4}",
                         -3: "bad total power",
                         -4: "nonintegrable star",
                     }.get(k, "integer accumulation failed")
@@ -189,16 +193,16 @@ class Collector:
         return count
 
     def _flush(self):
-        req = (ct.c_int * 8192)()
+        req = (ct.c_int * 65536)()
         self.lib.angular_tables(self.obj, req)
-        rows = {i: row(self.k33, i) for i, b in enumerate(req) if b}
+        rows = {i: row(self.k33, i, self.total) for i, b in enumerate(req) if b}
         if not rows:
             self._close()
             return
         den = lcm(*(d for terms, d in rows.values()))
         self.info("star rows", len(rows))
         for key, (v, d) in rows.items():
-            scale = 1 if key >= 4096 else den // d
+            scale = 1 if key >= 32768 else den // d
             for e, c in v:
                 if self.lib.angular_star(self.obj, key, *e, str(c * scale).encode()):
                     raise ValueError("invalid shifted star")
@@ -210,7 +214,9 @@ class Collector:
             counts = {}
             for line in tmp.read_text().splitlines():
                 a, b, c, v = map(int, line.split())
-                powers = tuple(sorted(16 * stars - h for h in (a, b, c)))
+                powers = tuple(
+                    sorted((self.total // 4 + 1) * stars - h for h in (a, b, c))
+                )
                 counts[powers] = counts.get(powers, 0) + v
         common = den**stars
         for k, v in counts.items():
@@ -224,7 +230,9 @@ class Collector:
             raise RuntimeError("inactive collector")
         try:
             self._flush()
-            answer = angles({k: v for k, v in self.counts.items() if v})
+            answer = angles(
+                {k: v for k, v in self.counts.items() if v}, F(self.total, 4)
+            )
             self.info("done")
             return answer
         finally:

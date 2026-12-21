@@ -19,13 +19,13 @@ using Rows = std::array<Triple, 3>;
 
 constexpr int pack(int a, int b, int c) { return (a << 14) | (b << 7) | c; }
 constexpr int axis(int code, int i) { return (code >> (14 - 7 * i)) & 127; }
-constexpr int index(int a, int b, int c) { return (a << 8) | (b << 4) | c; }
+constexpr int index(int a, int b, int c) { return (a << 10) | (b << 5) | c; }
 
 int code(const Triple &r, const Triple &p) {
-  return ((r[0] + r[1] + r[2]) << 12) | index(r[p[0]], r[p[1]], r[p[2]]);
+  return ((r[0] + r[1] + r[2]) << 15) | index(r[p[0]], r[p[1]], r[p[2]]);
 }
 
-Key canonical(const int *a, bool k33) {
+Key canonical(const int *a, bool k33, int total) {
   Rows M;
   if (k33)
     M = {{{a[0], a[3], a[4]}, {a[1], a[5], a[7]}, {a[2], a[6], a[8]}}};
@@ -41,7 +41,7 @@ Key canonical(const int *a, bool k33) {
     int low = 100;
     for (int j = 0; j < 2 + int(k33); ++j) {
       int sum = M[j][0] + M[j][1] + M[j][2];
-      if (k33 ? sum >= 31 : sum <= 15)
+      if (k33 ? sum >= total / 2 : sum <= total / 4)
         throw std::domain_error("nonintegrable star");
       low = std::min(low, sum);
     }
@@ -58,9 +58,9 @@ Key canonical(const int *a, bool k33) {
         if (x > y)
           std::swap(x, y);
       }
-      // Six bits for the row sum (including sums above 31), then
-      // three four-bit powers. We never need the last row sum.
-      Key k = (Key(x) << 36) | (Key(y) << 18) | (z & 4095);
+      // Six bits for the row sum (at most 3 * 17), then
+      // three five-bit powers. We never need the last row sum.
+      Key k = (Key(x) << 42) | (Key(y) << 21) | (z & 32767);
       if (low > best || k < answer) {
         best = low;
         answer = k;
@@ -83,8 +83,8 @@ struct Star {
     terms.push_back({e, v});
   }
 };
-// Before adding packed indices we bound each axis by 16 * (number
-// of stars) + 30 <= 78. No carry can cross the seven-bit fields.
+// Before adding packed indices we bound each axis by 18 * (number
+// of stars) + 34 <= 88. No carry can cross the seven-bit fields.
 struct Sum {
   std::vector<mpz_class> vals;
   std::vector<unsigned char> used;
@@ -119,10 +119,11 @@ struct Sum {
 };
 struct Collector {
   bool k33;
+  int total;
   std::unordered_map<Key, mpz_class> bins;
-  std::array<Star, 4096> stars;
-  std::array<Star, 4096> direct;
-  explicit Collector(bool flag) : k33(flag) {}
+  std::array<Star, 32768> stars;
+  std::array<Star, 32768> direct;
+  Collector(bool flag, int powers) : k33(flag), total(powers) {}
   void integrate(const char *f) {
     std::vector<Key> order;
     for (auto &v : bins)
@@ -131,36 +132,37 @@ struct Collector {
     std::sort(order.begin(), order.end());
     Sum s, t, out;
     for (size_t i = 0; i < order.size();) {
-      auto a = order[i] >> 36;
-      auto &A = stars[a & 4095];
+      auto a = order[i] >> 42;
+      auto &A = stars[a & 32767];
       if (A.terms.empty())
         throw std::logic_error("missing star table");
       t.clear();
       do {
-        auto b = order[i] >> 18;
-        auto &B = stars[b & 4095];
+        auto b = order[i] >> 21;
+        auto &B = stars[b & 32767];
         if (B.terms.empty())
           throw std::logic_error("missing star table");
         s.clear();
         do {
           auto k = order[i++];
-          auto &C = (k33 ? stars : direct)[k & 4095];
+          auto &C = (k33 ? stars : direct)[k & 32767];
           if (C.terms.empty())
             throw std::logic_error("missing star table");
           for (int j = 0; j < 3; ++j)
-            if (A.high[j] + B.high[j] + C.high[j] > 16 * (2 + k33) + 30) {
+            if (A.high[j] + B.high[j] + C.high[j] >
+                (1 + total / 4) * (2 + k33) + total / 2 - 1) {
               std::fprintf(
                   stderr, "axis %d A=%03llx B=%03llx C=%03llx highs %d %d %d\n",
-                  j, (unsigned long long)(a & 4095),
-                  (unsigned long long)(b & 4095),
-                  (unsigned long long)(k & 4095), A.high[j], B.high[j],
+                  j, (unsigned long long)(a & 32767),
+                  (unsigned long long)(b & 32767),
+                  (unsigned long long)(k & 32767), A.high[j], B.high[j],
                   C.high[j]);
               throw std::domain_error("outside the angular convergence bound");
             }
           s.add(C, bins.at(k));
-        } while (i < order.size() && (order[i] >> 18) == b);
+        } while (i < order.size() && (order[i] >> 21) == b);
         t.add(B, s);
-      } while (i < order.size() && (order[i] >> 36) == a);
+      } while (i < order.size() && (order[i] >> 42) == a);
       out.add(A, t);
     }
     std::ofstream file(f);
@@ -182,9 +184,11 @@ mpz_class read_number(const unsigned char *buf, int bytes) {
 }
 } // namespace
 extern "C" {
-Collector *angular_new(int k33) noexcept {
+Collector *angular_new(int k33, int total) noexcept {
+  if (total != 62 && total != 70)
+    return nullptr;
   try {
-    return new Collector(k33);
+    return new Collector(k33, total);
   } catch (...) {
     return nullptr;
   }
@@ -204,14 +208,14 @@ long angular_add(Collector *obj, int n, const int *indices, const int *offsets,
     mask |= 1u << indices[j];
   }
   for (int j = 0; j < 9; ++j)
-    if (offsets[j] < 0 || offsets[j] > 15)
+    if (offsets[j] < 0 || offsets[j] > obj->total / 4)
       return -1;
   long stride = n + bytes;
   if (length % stride)
     return -1;
   mpz_class factor(scale);
   for (long pos = 0; pos < length; pos += stride) {
-    int a[9], h = 62;
+    int a[9], h = obj->total;
     std::copy_n(offsets, 9, a);
     for (int j = 0; j < n; ++j)
       a[indices[j]] += buf[pos + j];
@@ -219,14 +223,14 @@ long angular_add(Collector *obj, int n, const int *indices, const int *offsets,
       h -= a[j];
     a[missing] += h;
     for (int j = 0; j < 9; ++j)
-      if (a[j] < 1 || a[j] > 15)
+      if (a[j] < 1 || a[j] > obj->total / 4)
         return -2;
-    Key k = canonical(a, obj->k33);
+    Key k = canonical(a, obj->k33, obj->total);
     int sm = 0;
     for (int j = 0; j < 3; ++j)
       for (int h = 0; h < 3; ++h)
-        sm += (k >> (18 * j + 4 * h)) & 15;
-    if (sm != 62)
+        sm += (k >> (21 * j + 5 * h)) & 31;
+    if (sm != obj->total)
       return -3;
     mpz_class v = read_number(buf + pos + n, bytes);
     if (factor == 1)
@@ -244,16 +248,16 @@ void angular_tables(Collector *obj, int *flag) {
   for (auto &e : obj->bins)
     if (e.second != 0) {
       auto k = e.first;
-      flag[(k >> 36) & 4095] = flag[(k >> 18) & 4095] = 1;
-      flag[(k & 4095) + (obj->k33 ? 0 : 4096)] = 1;
+      flag[(k >> 42) & 32767] = flag[(k >> 21) & 32767] = 1;
+      flag[(k & 32767) + (obj->k33 ? 0 : 32768)] = 1;
     }
 }
 int angular_star(Collector *obj, int key, int a, int b, int c,
                  const char *coefficient) noexcept try {
-  if (key < 0 || key >= 8192 || a < 0 || b < 0 || c < 0 || a >= 128 ||
+  if (key < 0 || key >= 65536 || a < 0 || b < 0 || c < 0 || a >= 128 ||
       b >= 128 || c >= 128)
     return -1;
-  auto &star = (key < 4096 ? obj->stars : obj->direct)[key & 4095];
+  auto &star = (key < 32768 ? obj->stars : obj->direct)[key & 32767];
   star.append(pack(a, b, c), mpz_class(coefficient));
   return 0;
 } catch (...) {

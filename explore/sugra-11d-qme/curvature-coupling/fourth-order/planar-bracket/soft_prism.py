@@ -297,12 +297,13 @@ def triangle(powers, h):
     return tuple(s)
 
 
-def angles(d):
-    scal = fmpq(2) ** 30 / mod(gamma(pole)[0]) / mod(gamma(Fr(15))[0])
+def angles(d, pole=pole):
+    n = int(pole)
+    scal = fmpq(2) ** (2 * n) / mod(gamma(pole)[0]) / mod(gamma(Fr(n))[0])
     ans = [fmpq(), fmpq()]
     for k, v in d.items():
-        assert min(k) > -31
-        t = triangle(tuple(sorted(x + 1 for x in k)), 14)
+        assert min(k) > -2 * pole
+        t = triangle(tuple(sorted(x + 1 for x in k)), n - 1)
         for j in range(2):
             ans[j] += t[j] * v
     return tuple(x * scal for x in ans)

@@ -149,7 +149,7 @@ class Soft:
         assert 4 * self.U**5 * value.coeff == self.factors(self.flow(p))[0]
 
 
-def period(index, alpha):
+def period(index, alpha, pole=pole):
     """Multipliers of pi^2 and pi^4 of the nine-edge scalar."""
     assert 3 <= index <= 49
     core = tuple((p[0], p[-1]) for p in graphs[index]["chains"])

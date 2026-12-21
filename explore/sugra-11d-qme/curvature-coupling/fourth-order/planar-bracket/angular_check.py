@@ -1,6 +1,7 @@
 """Independent scalar, symmetry, signed-record and full polynomial controls."""
 
 import sys
+from fractions import Fraction as F
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -25,7 +26,10 @@ def orbit(i, alpha):
 
 def control(i, alpha):
     k33 = i == 42
-    scalar = tuple(fmpq(x.numerator, x.denominator) for x in period(i, alpha))
+    total = sum(alpha)
+    scalar = tuple(
+        fmpq(x.numerator, x.denominator) for x in period(i, alpha, F(total, 4))
+    )
     shifts = list(orbit(i, alpha))
     assert len(shifts) == (72 if k33 else 12)
     order = (3, 5, 8, 0, 1, 6, 7, 4)
@@ -38,16 +42,16 @@ def control(i, alpha):
         factor = 10**55 + 7
         weights = [-(1 << 127), (1 << 127) - 1] + list(range(2, len(shifts)))
         path.write_bytes(b"".join(record(a, w) for a, w in zip(shifts, weights)))
-        with Collector(k33) as c:
+        with Collector(k33, total=total) as c:
             assert c.add_file(path, order, [1] * 9, 2, scale=factor) == len(shifts)
             assert len(c) == 1
             assert c.integral() == tuple(x * sum(weights) * factor for x in scalar)
-        with Collector(k33, batch_limit=1) as c:
+        with Collector(k33, batch_limit=1, total=total) as c:
             c.add_file(path, order, [1] * 9, 2, scale=3)
             path.write_bytes(record(alpha, -3 * sum(weights) + 1))
             c.add_file(path, order, [1] * 9, 2)
             assert c.integral() == scalar
-        with Collector(k33) as c:
+        with Collector(k33, total=total) as c:
             c.add_file(path, order, [1] * 9, 2, scale=-1)
             c.add_file(path, order, [1] * 9, 2)
             assert c.integral() == (0, 0)
@@ -56,10 +60,16 @@ def control(i, alpha):
             if not k33
             else (12, 4, 4, 11, 11, 5, 5, 5, 5)
         )
-        assert sum(bad) == 62
+        if total == 70:
+            bad = (
+                (13, 1, 1, 12, 11, 2, 10, 10, 10)
+                if not k33
+                else (15, 5, 5, 12, 12, 5, 5, 5, 6)
+            )
+        assert sum(bad) == total
         for buf in (b"?", bytes([32]) * 24, record(bad, 1)):
             path.write_bytes(buf)
-            with Collector(k33) as c:
+            with Collector(k33, total=total) as c:
                 try:
                     c.add_file(path, order, [1] * 9, 2)
                 except ValueError:
@@ -107,5 +117,7 @@ if __name__ == "__main__":
         raise RuntimeError("enable assertions")
     control(32, (4, 10, 11, 7, 6, 11, 3, 3, 7))
     control(42, (5, 6, 8, 6, 8, 6, 7, 7, 9))
+    control(32, (6, 17, 9, 7, 6, 11, 3, 3, 8))
+    control(42, (17, 6, 7, 7, 6, 5, 7, 7, 8))
     polynomial(29)
     polynomial(16)

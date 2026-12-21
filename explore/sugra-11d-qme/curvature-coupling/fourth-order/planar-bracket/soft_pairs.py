@@ -366,7 +366,8 @@ shift = 16
 
 
 @cache
-def star(isK, b):
+def star(isK, b, pole=pole):
+    shift = int(pole) + 1
     t = tuple(pole - x for x in b) if isK else b
     rows = ot.star(t, pole)
     z = defaultdict(F)
