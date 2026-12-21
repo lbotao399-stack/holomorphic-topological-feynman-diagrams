@@ -32,3 +32,5 @@ This establishes the q=19/2 K5 scalar result under the stated normalization. It 
 ## Complete sorted artifact
 
 The root cold merge authenticated all seventeen disjoint strata and wrote one strictly ascending TSV with 571,982 rows and 42,580,575 bytes. Raw SHA-256: `b910e8db741fba7663cfb57d156430b15ed05ba480471356e87326222527f5e6`. Deterministic gzip (`mtime=0`, no embedded filename; 14,347,230 bytes) SHA-256: `0c6be3b50ac04bb9b723d127116b1b6b126a19d8afe6ac189cb702e35d1db686`. The hashes are different from the separately specified per-tier manifest hash. For the additional alternate-gauge control pass, supply `--controls k5_q19_extremal_negative_complete_110.tsv`.
+
+The independent union-find cut and row verifier also exited zero on the root-produced files: 124,348 deep labels, all 1,022 proper cuts per label, and 14,458 independently emitted exact unprojected position equations in both rational columns. The minimum strict doubled cut margin is one in each deep tier.
