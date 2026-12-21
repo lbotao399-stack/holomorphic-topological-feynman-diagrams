@@ -13,7 +13,7 @@ Exact rational replay `torus_rectangular_mixed_shell_sign_replay.cjs` scales out
 
 ## Exact ties with a short-axis multiple
 The first mixed length ties a short multiple at b=N²−1 or b=1/(N²−1), N≥2. For b=N²−1≥3, the tied vertical multiple is positive at lower ρ power (ρ^1.5), while the mixed coefficient is negative at ρ^2.5, so the combined leading sign is positive. For b=1/(N²−1)≤1/3, the tied horizontal multiple is negative at the same ρ^2.5 power, but the mixed contribution outweighs it. Indeed the relative combined coefficient equals
-S_mix−104/27 = [60+336b−348b²]/[27b(b+1)] >0 on 0<b≤1/3.
+S_mix−122/27 = [60+318b−366b²]/[27b(b+1)] >0 on 0<b≤1/3.
 No other reciprocal vectors share those radii: any nonunit mixed indices are strictly longer and the mixed length is below twice the long-axis unit length. The root b_* is not an axial tie, so at b=b_* it is a genuine first mixed-shell prefactor cancellation after exact subtraction of shorter shells, not interference with another mode.
 
 ## Controlled detuning near each tie (optional local consequence)
@@ -21,6 +21,8 @@ For a fixed upper tie B*=N²−1 retain the Nth vertical multiple and first mixe
 b_crit=B*−(N√B*/π)ρ[log(1/ρ)+log(C_v/C_m)]+O(ρ²log²(1/ρ)).
 Indeed λ_v−λ_mix=(N−√(b+1))/√b and its derivative at B* is −1/(2N√B*); the positive vertical mode has the lower algebraic power, explaining log detuning. Correction negative below and positive above for small ρ in a fixed local interval.
 
-For a fixed lower tie B*=1/(N²−1), retain horizontal N and mixed shell. Both have the same algebraic power. At the tie their magnitudes satisfy C_m/C_h=S_mix(B*)/(104/27)>1. The unique simple crossover is instead
+For a fixed lower tie B*=1/(N²−1), retain horizontal N and mixed shell. Both have the same algebraic power. At the tie their magnitudes satisfy C_m/C_h=S_mix(B*)/(122/27)>1. The unique simple crossover is instead
 b_crit=B*−(N B*²/π)ρ log(C_m/C_h)+O(ρ²),
 because λ_mix′(B*)=−1/(2B*²N) and one solves (2π/ρ)(λ_mix−N)=log(C_m/C_h). The correction is negative below and positive above. These are local results for each fixed N, not uniform as N→∞ or assertions about later mixed shells. At either tie any originally shorter pair is subtracted exactly (all its circle modes and thresholds), and the two retained saddle expansions have smooth factored O_C¹(ρ) errors, as in the earlier shell transition analysis.
+
+The corrected horizontal-axis relative constant is −122/27. The zero-label mixed pair is unchanged: its transverse source is a, so the potentially omitted term is proportional to d·a=0.
