@@ -101,7 +101,7 @@ B=F(21,40);Rmax=F(8);eta=F(1,50);kmax=F(47,97)
 cs=F(3,10);ds=1-cs
 ratio=zs/F(1,5)
 def tilt_disk(R):
- return max(cs,(1+zc)*kmax-cs+R*kmax+(1+zc+R)*eta)/ds
+ return max(cs+(1+zc+R)*eta,(1+zc)*kmax-cs+R*kmax+(1+zc+R)*eta)/ds
 assert zc-zs<F(40,177)<F(5,22)<zc+zs
 assert tilt_disk(zs)<B and (1-B)**3>F(1,16)
 assert tilt_disk(F(1,5))<F(13,20) and F(7,20)**3>F(1,25)
