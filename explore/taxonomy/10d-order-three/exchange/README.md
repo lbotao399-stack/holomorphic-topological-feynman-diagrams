@@ -2,6 +2,8 @@
 
 Use the [bare integrated ten-cochain](../ce/README.md) of holomorphic Chern–Simons theory and the primary disk map of [Costello–Li](https://arxiv.org/abs/1505.06703) in the flat open–closed model for [twisted type IIB](https://arxiv.org/abs/1606.00365). Keep the stripped conventions of the bare calculation. The [irrational part](zeta.md) of the 83-graph sum is a classical variation in formal matrix traces. The [explicit three-term counterterm](primitive.md) reproduces it for the cyclic three-dimensional colour algebra. On the rational part, insertion of the annulus exchange cancels one of the two lower Ward terms on a balanced stack. The other term is nonzero on the two-dimensional block below. A different [four-trace calculation](lift.md) gives a closed-field preimage on a whole family of momenta.
 
+The [coupled eight-open equation](primary/README.md) now fixes both mixed wheel coefficients and cancels the remaining $-82489/360$ on this test. Its [primary recursion](primary/recursion.md) and [descendant lift](primary/descendants.md) concern the local heat equation. The bare coefficients below retain their original meaning.
+
 ## The two-disk vertex
 
 Use ordinary matrices first. Write $\operatorname{tr}$ for the defining trace and $N=\operatorname{tr}(1)$. For a supermatrix replace these with the defining supertrace and superdimension. Even external matrices in a fixed even block may be held fixed as $N$ varies. Every empty matrix strand then has weight $N$. In particular $N=0$ computes $\mathfrak{gl}_{M|M}$ with the full inverse supertrace pairing, for $M$ large enough to hold that block.
@@ -45,7 +47,7 @@ $$
  Q_1O_2&=-\frac{82489}{360}.
 \end{aligned}
 $$
-The first line uses $Q_0O_3=-Q_1O_2-Q_2O_1$ in the **bare** theory. The cancellation in the second line holds root by root. The last line is the insertion of the bare order-two term. This isolates the summand that still needs the lower coupled equations on this probe.
+The first line uses $Q_0O_3=-Q_1O_2-Q_2O_1$ in the **bare** theory. The cancellation in the second line holds root by root. The last line is the insertion of the bare order-two term. The [resolved response](primary/README.md#the-missing-eleven-wave-response) separates the two mixed terms and the gauge variations on this probe.
 
 ### Why the rank reconstruction terminates
 

@@ -189,7 +189,7 @@ def expand1(s):
         for i in range(5):
             yield ([i] + [k + 3 for k in s if k != 0], i)
 
-def integrate(n, den, nz, t, p):
+def integrate(n, den, nz, t, p, *, expected_groups=567):
     """Integrate the remaining spoke by joint simplex tails, then alternate the eleven labels."""
     left = np.stack([remove(i // 256) for i in nz])
     right = np.stack([remove(i % 256) for i in nz])
@@ -231,7 +231,7 @@ def integrate(n, den, nz, t, p):
             np.add.at(sums, classes, weights)
             for idx in sums.nonzero()[0]:
                 grouped[int(unique[idx])] += int(sums[idx])
-    assert len(grouped) == 567
+    assert len(grouped) == expected_groups
     evaluate = ck.alternating(ins.waves())
     value = sum((c * evaluate(k) for k, c in grouped.items() if c))
     return F(value * (n - 2), int(den) * 42 * 120 * 2 * factorial(6))
