@@ -1,5 +1,8 @@
 # Endpoint-Christoffel positive lower: sharp global mode-zero improvement
 
+> **Physical edge assignment correction.** The pinned physical implementation uses the half edge on `y–u`, not `x–u`, with ordinary edges `x–y` and `x–u`. The old two-critical-pair constant below is not certified for that physical assignment. This file is preserved as provenance for its stated edge assignment; see [the correction and scope](PHYSICAL_EDGE_ASSIGNMENT_ERRATUM.md).
+
+
 Canonical real fixed mixed K5 2244343341, actual physical moving
 mode zero I in the same normalization as the Neumann and squared
 Fejer sharp global theorems. This is an exact convergence-order

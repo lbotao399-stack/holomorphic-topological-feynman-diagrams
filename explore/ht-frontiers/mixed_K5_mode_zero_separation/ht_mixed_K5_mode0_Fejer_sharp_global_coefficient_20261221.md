@@ -1,5 +1,8 @@
 # Sharp global error of the positive squared-Fejer physical mode-zero trace
 
+> **Physical edge assignment correction.** The pinned physical implementation uses the half edge on `y–u`, not `x–u`, with ordinary edges `x–y` and `x–u`. The old two-critical-pair constant below is not certified for that physical assignment. This file is preserved as provenance for its stated edge assignment; see [the correction and scope](PHYSICAL_EDGE_ASSIGNMENT_ERRATUM.md).
+
+
 Canonical fixed real mixed K5 at Schwinger label 2244343341. I is the
 same exact actual physical moving mode zero with projected prefactor
 8 pi sqrt(pi) as in the Neumann coefficient theorem

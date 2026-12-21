@@ -1,5 +1,8 @@
 # Closed elementary coefficient of global mode0 positive truncation
 
+> **Physical edge assignment correction.** The pinned physical implementation uses the half edge on `y–u`, not `x–u`, with ordinary edges `x–y` and `x–u`. The old two-critical-pair constant below is not certified for that physical assignment. This file is preserved as provenance for its stated edge assignment; see [the correction and scope](PHYSICAL_EDGE_ASSIGNMENT_ERRATUM.md).
+
+
 Same actual fixed mixed K5 2244343341 and sharp global positive degree
 error proved in ht_mixed_K5_mode0_positive_truncation_sharp_global_coefficient_20261221.md,
 with quantitative remainder proved separately. This evaluates its one

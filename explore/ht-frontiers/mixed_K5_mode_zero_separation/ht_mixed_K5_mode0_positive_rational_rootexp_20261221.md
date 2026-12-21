@@ -1,5 +1,8 @@
 # Positive rational root-exponential half edge in the full physical measure
 
+> **Physical edge assignment clarification.** The pinned physical implementation uses the half edge on `y–u`, not `x–u`, with ordinary edges `x–y` and `x–u`. The pointwise rational envelope is independent of these labels. See [the correction and scope](PHYSICAL_EDGE_ASSIGNMENT_ERRATUM.md) before using any physical integral constants.
+
+
 Canonical fixed real mixed K5 at Schwinger label 2244343341, actual
 moving physical mode zero I. This contrasts the established degree
 D^-2 minimax for positive polynomial resolvent lowers with a

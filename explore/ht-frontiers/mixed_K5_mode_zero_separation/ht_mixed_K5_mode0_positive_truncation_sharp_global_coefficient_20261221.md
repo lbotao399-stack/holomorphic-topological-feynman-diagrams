@@ -1,5 +1,8 @@
 # Sharp global rate of ordinary positive mode0 degree truncation
 
+> **Physical edge assignment correction.** The pinned physical implementation uses the half edge on `y–u`, not `x–u`, with ordinary edges `x–y` and `x–u`. The old two-critical-pair constant below is not certified for that physical assignment. This file is preserved as provenance for its stated edge assignment; see [the correction and scope](PHYSICAL_EDGE_ASSIGNMENT_ERRATUM.md).
+
+
 Canonical fixed real mixed K5 at Schwinger 2244343341, physical
 mode0 only. This is the actual leading error for the exact positive
 Neumann pair-degree truncation, not the generic weighted HS rate,

@@ -1,5 +1,8 @@
 # Cold Fejer audit, explicit finite physical error and hybrid lower
 
+> **Physical edge assignment correction.** The pinned physical implementation uses the half edge on `y–u`, not `x–u`, with ordinary edges `x–y` and `x–u`. The old two-critical-pair constant below is not certified for that physical assignment. This file is preserved as provenance for its stated edge assignment; see [the correction and scope](PHYSICAL_EDGE_ASSIGNMENT_ERRATUM.md).
+
+
 Canonical fixed real mixed K5 2244343341, exact positive physical
 moving mode zero. This audits the sharp Fejer theorem
 ht_mixed_K5_mode0_Fejer_sharp_global_coefficient_20261221.md
