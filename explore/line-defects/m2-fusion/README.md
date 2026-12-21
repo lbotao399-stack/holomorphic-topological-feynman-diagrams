@@ -31,6 +31,10 @@ transverse modes, including their regular parts.
   to $z,z^2$, with arbitrary line jets, and the single vertex
   at every determinant power. Each of the two time orders of
   a repeated line contributes half of the symmetrized result.
+* [Three distinct lines](three_lines.md) give a simplex average for the
+  full second transverse mode with arbitrary polynomial profiles and
+  longitudinal jets. The unbarred answer follows by Jacobi and an
+  explicit divergence on the simplex.
 * [Colour and coproduct](coproduct.md) derive the same answer
   from the first commutator. The identity matrix couples to
   $e\,t_{m,n}$. The [profile calculation](profiles.md)
@@ -102,7 +106,7 @@ including `deepen/moyal`, `deepen/deform/code` and `deepen/o3/code`.
 
 ```bash
 set -eo pipefail
-for t in separated separated_limits kernels coproduct heat moments sites projection chain modules colours
+for t in separated separated_limits three_lines kernels coproduct heat moments sites projection chain modules colours
 do
   python3 -B "$t.py" | cmp - "$t.log"
 done
@@ -111,6 +115,7 @@ done
 | Check | Recorded output |
 |---|---|
 | Separated current determinants, both component choices and boundary permutations | [separated](separated.log) |
+| Three-line divergence, trace words and 1,512 jets | [three lines](three_lines.log) |
 | Short and long limits and integrated coefficients | [separated limits](separated_limits.log) |
 | Exterior products, beta moments and determinant derivatives | [kernels](kernels.log) |
 | Cyclic words, both orders, scalar shifts | [coproduct](coproduct.log) |

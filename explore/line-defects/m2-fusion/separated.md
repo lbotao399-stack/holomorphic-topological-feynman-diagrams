@@ -117,6 +117,8 @@ $$
 $$
 For the four precisions $\alpha,\beta,\gamma,\delta=1/(4t_i)$ in edge order, the positive change of measure gives the density $-2\alpha\beta^2\gamma^2\delta/D^4$ of the position calculation. The exponential and all three longitudinal jet factors follow from (3).
 
+The independent [three-position calculation](three_lines.md) integrates the full second transverse mode with polynomial profile at three distinct positions. It uses a simplex divergence and the Jacobi relation between the three colour factors.
+
 The [component replay](separated.py) contracts the Wick masks and separately projects the folded currents at rational data. The [comparison](separated.log) tests both external components in 1,052 orders, including 30 where omitting the covariance fails. It also tests the derivative of a moving spatial frame and the permutations at both faces, including simultaneous finite runs. The [second replay](separated_limits.py) restricts the matrices of an actual short triangle and of two finite trees at infinity. It checks the single vertex on 4,508 choices of vertex and profile powers and the repeated-line tree on 343 jet triples. [Values](separated_limits.log).
 
 ~~~sh
