@@ -40,3 +40,31 @@ The triangular coordinates differ from Euclidean coordinates intrinsic to \(\sum
  +\frac{8\tau^3}{81D_*^2}=\frac{32\tau}{27}-1.
 \]
 On the symmetric neighborhood restrict first to \(|u|\le N^{-2/5}\); the dropped tails are exponentially small, and scaling \(u\mapsto u/\sqrt N\) permits termwise Gaussian integration. Odd Taylor terms integrate to zero, and the smooth analytic expansions through sixth order with Gaussian polynomial bounds give \(O(N^{-2})\) after this relative term. The [numerical check](period_bare_diagonal_large_star_asymptotic_numeric.py) gives \(N=400\) an estimated relative coefficient \(1.0857\), against \(32\tau/27-1\approx1.0834731\).
+
+
+## Strict moment inequalities across star counts
+
+Set \(R=(4D_*)^2\), \(x=(D/D_*)^2\), and \(a_q=|B(2q,1)|\). The finite positive measure \(\nu\) is the pushforward under \(x\) of \(x^2\,dx_{\rm Re}\,dy/(4\pi y^2)\) on the upper half-plane; the variable \(x_{\rm Re}\) is the real part of \(z\), distinct from the normalized squared dilogarithm \(x\). Its support is all of \([0,1]\) by continuity, connectedness, and the positive smooth planar density away from the boundary. Thus \(b_n=a_{n+2}/R^{n+2}=\int x^n\,d\nu\) and for every \(j,n\ge0\), \((-1)^j\Delta^j b_n=\int x^n(1-x)^j\,d\nu>0\). The unnormalized adjacent quotient \(a_{q+1}/a_q\) strictly increases to \(R\): strict Cauchy–Schwarz proves increase, and the asymptotic proves the limit. Every Hankel minor with strictly increasing nonnegative row and column indices is positive by the determinant integration identity and strict positivity of generalized Vandermonde determinants on ordered distinct positive \(x\)'s. The latter sign follows from the monomials with increasing integer exponent forming a Chebyshev system on \((0,1)\) (Descartes' rule of signs gives nonvanishing, and coalescing nodes gives a positive Wronskian sign). These strict constraints are also exact tests on the factorial-rescaled graph-sum sequence. They neither assert arithmetic independence nor constrain arbitrary combinations with signs.
+
+
+## The two ordinary pure graph-sum families
+
+The same Laplace proof applies to the degree-lift families with two or three unit hub edges. Write \(f_q=(2q-2)!\), and suppress the hub configuration in \(\mathscr G_{q,N}\). As \(N\to\infty\) along the corresponding parity,
+\[
+ f_q\mathscr G_{q,N}=\frac{(4D_*)^N}{N}
+ \begin{cases}
+ 8D_*/(3\sqrt3)\,[1+(32\tau/27-1)/N+O(N^{-2})],&N=2q,\ \text{no hub edges},\\
+ 8D_*/\sqrt3\,[1+(20\tau/27-1)/N+O(N^{-2})],&N=2q-2,\ \text{two unit hub edges},\\
+ 8D_*\,[1+(-4\tau/27-1)/N+O(N^{-2})],&N=2q-3,\ \text{three unit hub edges}.
+ \end{cases}
+\]
+Indeed in the same upper-half-plane convention the angularly projected kernels for \(f_q\mathscr G\) are respectively \(1/(2y^2)\), \(2/A\), and \(4y/(AB)\) against \((4D)^N dx\,dy/\pi\), where \(A=|z|^2,B=|1-z|^2\). This follows directly from the final factors \(s^{-2},A^{-1},s/(AB)\) in the degree-lift proof, with reflection doubling every positive upper-half-plane integral. In triangular coordinates their densities relative to the bare hyperbolic density before scalar prefactors are \(1,\sin^2\alpha,\sin\alpha\sin\beta\sin\gamma\). In particular the third family is an integral with exactly *uniform* density on the angle simplex. Integrability and exponential localization follow from the bare bound because these multipliers are bounded.
+
+For the second family's correction the extra amplitude factor normalized at the saddle is \(1+(2/\sqrt3)u_1-(2/3)u_1^2+O(|u_1|^3)\). Its quadratic Wick expectation contributes \(-4\tau/9\); its linear term paired with the cubic exponent contributes zero since \(E[u_i p_3]\) is independent of \(i\) and \(\sum_i u_i=0\). For the third family the density is constant, removing the bare contribution \(4\tau/3\). Evaluating the smooth multiplier and the Gaussian factor at the saddle gives the three prefactors displayed above.
+
+
+For any real \(N>1\), define \(H_N,A_N^{+},M_N^{+}\) by the three displayed **positive upper-plane kernels**, including the factors \(1/2,2,4\), irrespective of whether that \(N\) is in the corresponding graph family. Then the universal strict inequalities
+\[
+ 0<A_N^{+}<3H_N,\qquad 0<M_N^{+}<3\sqrt3\,H_N
+\]
+hold, and both upper constants are sharp as \(N\to\infty\). For the first, angular symmetry averages the multiplier \(4\sin^2\alpha\) to \(4(\sin^2\alpha+\sin^2\beta+\sin^2\gamma)/3\); this is at most 3. Indeed the sum of squared sines equals \(2+2\cos\alpha\cos\beta\cos\gamma\), and on acute triangles strict concavity of \(\log\cos\) bounds the latter product by \(1/8\), while obtuse and right triangles give nonpositive product. For the second, the relative multiplier \(8\sin\alpha\sin\beta\sin\gamma\) is bounded by \(3\sqrt3\) by strict concavity of \(\log\sin\). Equality could occur only at the equilateral point, a set of zero measure. The two-unit inequality compares genuine graph sums for every even \(N\ge4\), after multiplying by their different factorials. For the three-unit and no-edge families the physical graph counts have opposite parities; their same-\(N\) inequality is stated solely for the positive analytic continuation of the moments.
