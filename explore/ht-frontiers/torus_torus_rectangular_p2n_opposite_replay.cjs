@@ -25,7 +25,7 @@ function moments(z,A,B,mode,sgn){
  let y=new Map([[0,neg(wlab)],[10,add(mul(Q(sgn),slab),wlab)],[1,mul(Q(2),wlab)]]);
  let rawy=new Map([[0,pw(wlab,2)],[10,S(pw(slab,2),pw(wlab,2))]]);
  let V=plus(plus(poly([[0,0,1]]),pmul(x,x),Q(-1)),plus(rawy,pmul(y,y),Q(-1)),D(Q(1),z));
- let ex=P=>{let R=new Map();for(let[ab,c]of P)plus(R,moment(Math.floor(ab/10),ab%10,sgn+1,2),mul(Q(2),c));return R;};
+ let ex=P=>{let R=new Map();for(let[ab,c]of P)plus(R,moment(Math.floor(ab/10),ab%10,sgn+1,2),mul(Q(2),c));return new Map([...R].map(([j,c])=>[j,mul(Q(2n**BigInt(j)),c)]));};
  return {c:[x,y],V,ex};
 }
 function opp(z){
@@ -54,3 +54,5 @@ for(let j=1;j<=6;j++){
 }
 const result=models.map(m=>[...m].filter(([k,v])=>v[0]!==0n).map(([k,v])=>[k,v.map(String)]));
 console.log(JSON.stringify(result));
+
+if(JSON.stringify(result)!==JSON.stringify([[],[[0,["5","18"]]],[[0,["4","9"]]],[[0,["-8","3"]]],[],[]]))throw Error("Corrected Laurent replay mismatch");
