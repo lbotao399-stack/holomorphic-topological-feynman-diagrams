@@ -1,5 +1,7 @@
 # Exact absence of atoms and high-frequency instability at positive scaled width
 
+**Later exact result.** For this particular graph, [the full cutoff-removed finite-width response](SIMPLE_PROFILE_EXACT_FINITE_WIDTH.md) equals the localized kernel for every core width below the anchor height. The bounds below remain valid but are not the strongest result for this topology; the exact theorem does not apply at finite Schwinger cutoffs.
+
 Use the **simple** K4-plus-outer-triangle fixed labels, fixed sources, bounded continuous even low-core markers supported in [−δ,δ] with 0<δ<A, and arbitrary bounded continuous even broad profile at u, from [SIMPLE_K4_TRIANGLE_BROAD_PROFILE.md](SIMPLE_K4_TRIANGLE_BROAD_PROFILE.md). At a fixed scale ratio ρ=δ/A the complete joint-cutoff-removed physical response defines the finite signed measure μ_ρ on |u|/A from [SIMPLE_PROFILE_MELLIN_INVERSE.md](SIMPLE_PROFILE_MELLIN_INVERSE.md), with the same normalized orientation. The result here strengthens that construction:
 
     μ_ρ is absolutely continuous (including NO atom at 0 or 1).
