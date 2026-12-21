@@ -78,3 +78,7 @@ Furthermore, on the physical uncut branch space a rational horizontal functional
 
 
 [Run the exact characteristic-zero Tate replay](check_mixed_fixed_source_tate_concomitant.py).
+
+## Portable independent replay and pinned monodromy
+
+For the official compressed JSON-pair matrix, use the [direct-file chart audit](MIXED_FOUR_TERMINAL_PINNED_E11_INDEPENDENT_CHART_AUDIT.md) and its replay commands. The historical packed-expression checkers do not read this JSON-pair format as a filename; they remain unchanged for archived receipts. The [pinned four-arc proof](MIXED_FOUR_TERMINAL_PINNED_SP4_MONODROMY_AUDIT.md) establishes the required Sp4 result on the actual line rather than importing the full-moduli statement. Independent cold runs from the published payloads return wedge rank 55 at both primes (ordered determinants 18129 and 426996) and ambient order-17 ranks at two charts (determinants 53111 and 257484). This does not change the fixed 17/18 conclusion or extend its kinematic scope.
