@@ -25,7 +25,8 @@ function stats(tr){
  let xraw=poly([[0,0,w[0]**2],[1,0,u[0]**2-w[0]**2],[0,1,v[0]**2-w[0]**2]]);
  let X=plus(xraw,pmul(xx,xx),Q(-1)), Y=plus(poly([[0,0,w[1]**2],[1,0,u[1]**2-w[1]**2],[0,1,v[1]**2-w[1]**2]]),pmul(yy,yy),Q(-1));
  let p=xx, lin=u[0]-w[0],qa=v[0]-w[0];
- let ex=P=>{let R=new Map();for(let [ab,c] of P)plus(R,moment(Math.floor(ab/10),ab%10,lin,qa),mul(Q(2),c));return R};
+ let ex=P=>{let R=new Map();for(let [ab,c] of P)plus(R,moment(Math.floor(ab/10),ab%10,lin,qa),mul(Q(2),c));// moment() uses the harmonic unit 2π; the residue coefficient variables use 4π.
+ return new Map([...R].map(([j,c])=>[j,mul(Q(2n**BigInt(j)),c)]));};
  return [xx,yy,X,Y,pmul(xx,xx),pmul(xx,yy),pmul(yy,yy),pmul(X,xx),pmul(Y,xx),pmul(X,yy),pmul(Y,yy),pmul(X,X),pmul(X,Y),pmul(Y,Y)].map(ex);
 }
 
