@@ -1,5 +1,7 @@
 # Sixth fixed W6 endpoint: actual paired G3 channel and a finite residue certificate
 
+> **Coproduct comparison under review (2026-12-21).** A direct moving-letter replay agrees on the endpoint words but does not currently reproduce the internal-cut contribution below. Do not cite the stated fixed-endpoint projection as established. The rational Laurent bounds, finite-field residue data and exact replay remain independent of this discrepancy.
+
 Scope: actual frozen W6 signed numerator on the same pinned outside slice as the preceding fifth/sixth notes; x=t02, y=t12, z=t23, t=t03, u=t34, v=t04 are integrated, t01=1 and the other fixed resistances equal 1 except t06=2. This treats the sum of the G3g and G3b channels exactly, not the sum with G1 and G2. Numerical arithmetic independence is not asserted.
 
 ## Exact pairing of the two actual G3 coefficients
