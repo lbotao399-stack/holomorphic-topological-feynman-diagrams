@@ -1,0 +1,16 @@
+# Same-point endpoint: exact elementary y marginal with nonzero log residue
+
+At a=i, b=−(1+i)/2, T=0, use the actual 718 K=0 compact rows, numerator N and common factor 2π/1287. Write x=m+d,z=m−d and e=y−m, with 0<m<1 and |d|<min(m,1−m). The two stars are exactly
+U=dy+i(−me−d²), V=−d(1−y)+i((1−m)e−d²).
+For each nonzero d write U=A+B y, V=C+E y. Exact determinant Δ=EA−BC=2d². Neither star vanishes for 0≤y≤1 and nonzero d in the interior m-range. For d<0 the only principal branch crossing is U at y=m−d²/m; for d>0 it is V at y=m+d²/(1−m). Each breakpoint is strictly interior; the other star has positive real part on the open y interval. At y=0 or 1 the zero-real-part star is purely positive imaginary and nonzero.
+
+On both open segments use t=principal sqrt(U)/principal sqrt(V), tracking it separately on each side of the cut. Then
+y=(A−Ct²)/(Et²−B),  V=Δ/(Et²−B),
+N(y) dy/[U^(11/2)V^(11/2)] = −2Δ^(−10) t^(−10)(Et²−B)^9 N((A−Ct²)/(Et²−B)) dt .
+This is a rational differential, and each definite y segment is its exact integral along the specified t arc. In particular, the Möbius singularities t²=B/E and t=0 are not reached on either arc. A rational primitive plus logarithms gives the exact y marginal with continued logarithms along the arcs; subtracting principal logarithm endpoint values without checking windings is not justified.
+
+The logarithms are genuine already in the rational differential at x=1/5,z=3/5. There the replay reconstructs the actual degree-twelve N(y); set t=λr with λ²=B/E. The residue at r=1 after stripping the nonzero factor −2Δ^(−10)λ^(−9) is (−171184896+1004031072i)/931322574615478515625. Thus no rational primitive for that fibre differential. This does not claim its definite value, or integrated endpoint, is arithmetically logarithmic or not.
+
+The substitution is an exact dimensional reduction to (m,d), with Jacobian 2. It is not a uniformly conditioned cubature: the displayed common Δ^(−10) is proportional to d^(−20), and large cancelling partial fractions approach d=0. In the trimmed local strip m∈[σ,1−σ], |d|,|e|≤σ/2, put r=max(|d|,|e|). Both stars exceed σr/4 in modulus (use real parts if |d|≥r/2, and otherwise use the imaginary parts and d²≤σr/8). The verified normal order ten of the actual K=0 numerator gives an explicit |N|≤435 M r^10, where M=Σrow |c|2^(sum of its six split exponents)12^(p+q) bounds N on the complex unit (d,e) polydisc at each real m. Cauchy estimates and total degree ≤28 justify 435. Consequently |H|≤435 M(4/σ)^11/r; on |d|≤δ≤σ/2 this provides a rigorous O(δ[1+log(σ/(2δ))]) trimmed two-normal-coordinate mass bound (multiply 4[2δ+δ log(σ/(2δ))] by that constant). This crude bound does not control the remaining longitudinal endpoint sectors m→0,1 without scale-dependent bounds; nor does it produce a practically useful global enclosure by itself.
+
+Result: an exact two-dimensional elementary-arc reformulation and an explicit certified conditioning bottleneck, not determination of F_end(i), its phase, or cancellation with B(i). Use `python3 marginal_replay.py source_rows.tsv` to verify the determinant and the exact nonzero residue. The [stable series and the two longitudinal tails](STABLE_EVALUATION.md) address the conditioning noted above without assuming the endpoint integral is nonzero.

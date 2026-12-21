@@ -1,0 +1,23 @@
+# Stable split-segment y evaluation and quantitative longitudinal tails
+
+Work at the physical same-point limit a=i, b=−(1+i)/2, T=0 with H=N/(U^(11/2)V^(11/2)) as in the previous exact-y marginal. Drop the single positive factor 2π/1287 in all bounds below. Put x=m+d,z=m−d,e=y−m. All estimates are for absolute integrals, so they include both signs of the actual endpoint source.
+
+## Stable local y interval without the Möbius determinant
+
+On a real y segment contained on one side of the known principal cut, use y=y_c+h t, −1≤t≤1. Let U_c,V_c be the stars at the segment center, and u=hU'/U_c,v=hV'/V_c. Require max(|u|,|v|)≤1/2 (can subdivide). The exact principal product is U_c^(−11/2)V_c^(−11/2) times (1+ut)^(−11/2)(1+vt)^(−11/2) with *analytic disk* powers. This follows since the ratios are in the right half-plane and the products are obtained by continuation from t=0 without a branch crossing; at a segment endpoint that meets a cut use the corresponding one-sided limit. For n≥8, truncate each binomial at n. Its uniform absolute remainder is ≤E_n=4 binomial(n+6,5)2^(−n−1), by majorizing with (1−1/2)^−6 and using successive ratio ≤3/4 from order n+1. The product error is ≤128E_n because each exact or truncated series has modulus ≤64. Integrate the finite polynomial N(y_c+h t) times the two finite binomial series by monomial moments. The full segment error is ≤2h sup|N|·|U_c V_c|^(−11/2)·128E_n. This bound has no spurious d^(−20). Stable exact arithmetic uses complex-rational coefficients and outward square-root evaluation of the center factors, as in the preceding phase-obstruction replay. It applies for all separated cut segments with the displayed relative condition, not for one interval spanning a crossing.
+
+## Certified absolute longitudinal endpoint bounds
+
+Let M=12^28 sum|row coefficient| over the 718 exact K=0 rows. Their certified support satisfies weight i+j+k+l+n+m+2p+2q=28, bright scaling i+j+k+2p+q=18, i+k+p≥6, and min(i+j+p,j+k+p)≥5. The list is invariant, with coefficients, under complementing all coordinates and swapping the stars. Use 0<m<δ≤1/8; the endpoint m→1 follows by complement. Three regions cover it.
+
+1. In the tube r=max(|d|,|e|)≤m/2, |U|≥mr/4 and |V|≥r/4. If |d|≥r/2 use real parts; otherwise |e|=r and d²≤mr/8, so use imaginary parts. Complex rescaling d=mD,e=mF on |D|,|F|≤1 bounds |N| by M m^18 (split bright coordinates ≤2m, dark coordinates ≤2, stars ≤12m² and ≤3m). The previously exact normal order ten applies to every 0<m<1; Cauchy on this bidisc and degree ≤28 give |N|≤435 M m⁸r¹⁰. Thus |H|≤A m^(5/2)/r with A=435·4¹¹ M. Its d,e mass is ≤4A m^(7/2), since the integral of r⁻¹ over r≤m/2 is 4m.
+
+2. For y≤2m outside the tube, put D=d/m, Y=y/m, X=1+D, Z=1−D, R=XZ+Y. We have |V|≥m/8 and |U|≥m²R/9. Indeed if |D|≥1/4 then Y≤4|U|/m² and XZ≤5|U|/m², and the real part of V suffices; otherwise |Y−1|≥1/2 implies |XZ−Y|≥7/16 and the imaginary part of V suffices. Use |U|≤2m²R, |V|≤4m. If X≤Z then Z≥1, hence X≤R and the support exponent i+j+p≥5 governs; otherwise Z≤R and j+k+p≥5 governs. All other bounded factors can be absorbed by M: at R≤1 use the fifth power directly, and at R>1 use the uniform bright bound with R^5≥1. Consequently |N|≤M m^18 R⁵ and |H|≤B m^(3/2)R^(-1/2), B=72⁶M. The d,y Jacobian in D,Y is m², and the D,Y integral of this singular factor is <8 using R≥Y. The resulting d,y bound is 8B m^(7/2).
+
+3. For y≥2m use my/2≤|U|≤3my and y/4≤|V|≤3y. In a numerator row the m exponent is β=i+k+p≥6 and y exponent is 18−β. Since m≤y, this gives |N|≤M m⁶ y¹²; then |H|≤C m^(1/2)y with C=8⁶M. The d,y absolute mass is at most C m^(3/2).
+
+Including dx dz=2 dm dd, and adding both endpoint tails, their total unweighted absolute integral is at most
+4[(8A/9+16B/9)δ^(9/2)+(2C/5)δ^(5/2)].
+Multiply by 2π/1287 for the actual F_end. This is quantitative but deliberately coarse; it does not assert a usable complete enclosure at a moderate δ or noncancellation with B(i). In particular, a rigorous 2D directed algorithm still needs efficient signed accumulation on the compact remainder; the proof here supplies an interval-safe local y marginal and fully controlled m-endpoint tails.
+
+The exact replay verifies the complete source support, reflection, and rational arithmetic constants. The analytical star inequalities and Cauchy bound are given above. Run `python3 tails_replay.py source_rows.tsv` to replay the exact support and arithmetic guards.
