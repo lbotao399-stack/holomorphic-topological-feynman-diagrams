@@ -3,11 +3,11 @@
 Build K4(0,1,2,3) and add one simple two-edge ear 0→s→1, with no attached K4 leaf. Attach exterior triangle r→u→0 together with r→0, only at old vertex 0. Fix real root A>0, fixed holomorphic positions zero, no antiholomorphic sources. The old graph has five real sites and eight edges, and the entire diagram has 11 edges and ordinary loop rank five. Set local old sources λ0=−3/2, λ1=1/2, λ_s=1, λ2=λ3=0, plus an exterior quotient hol injection +1 at site 0 with fixed root compensation; u is passive. Both ear labels N. Exterior labels (ru,u0,r0)=(N,N,D). In particular the exterior chord is **D**, as required by full physical parity at old site 0 for a single ear.
 
 Take the shared old profile f0 even continuous supported in [-δ,δ], 0<δ<A, and all other old profiles identically one. Exterior g is bounded continuous even. For either of these old core labels
-$
+$$
  L_-=(D,D,N,D,D,N),\qquad L_+=(D,N,D,N,N,N),
 $$
 use the ordinary K4 edge order (01,02,03,12,13,23). The exact average of their two actual normalized finite-width physical responses has magnitude
-$
+$$
  \frac{5}{252A}
     \left|\int_{-\delta}^{\delta} f_0(x)[g(A)-g(x)]dx\right|.
 $$
@@ -24,19 +24,19 @@ At fixed x0=x≠0 in the remaining old graph, all other profiles are constant an
 Use the sourced ear normal/hol split argument of SIMPLE_SOURCED_EARS_EXACT_NONARTICULATED_BLOCK.md. The real sign(x0) mark is independent of the ear passive normal y, so the odd y split term still vanishes. The hol split dα comes from its own row and carries γ s; this cancels the new Gram s factor. The old effective ordinary terminal load is F(α)=1+(α−1/2), with γ=1, and ∫_0^1F(α)^3dα=5/4. Relative to the native lone-reflected 01 core unweighted a-integrand, the conductance denominator once extra ear conductance c is added is T⁴=(a+C+c)^4. Its effective real row supplies c^(-1/2)dc/√π times endpoint residual Δ=x1−x0 or −S=−(x1+x0), and that residual's extra Gaussian exponent. For native 01 the conditional core Wick is independent of the endpoints. The base independent Gaussian endpoint coordinates S,Δ have precisions a,C and sign(x0)=sgn(S−Δ).
 
 For the direct image the normalized signed Gaussian mark expectation with the extra exponent is
-$
+$$
  -\frac{\sqrt{aC}}{\sqrt\pi(C+c)\sqrt T};
 $$
 for the reflected image it is
-$
+$$
  -\frac{\sqrt{aC}}{\sqrt\pi(a+c)\sqrt T}.
 $$
 Indeed for any centered jointly Gaussian scalar pair X,Y, E[sgn(X)Y]=sqrt(2/π)Cov(X,Y)/sqrt(Var X); restore the modified endpoint Gaussian mass sqrt(C/(C+c)) or sqrt(a/(a+c)). Both have the same strict sign. Relative to the baseline reflected-a integral 1/3, their magnitudes are
-$
+$$
  R_d=\frac{3C^{7/2}}\pi\int
       \frac{a^{1/2} c^{-1/2}}{(C+c)(a+C+c)^{9/2}}\,da\,dc=\frac17,
 $$
-$
+$$
  R_r=\frac{3C^{7/2}}\pi\int
       \frac{a^{1/2} c^{-1/2}}{(a+c)(a+C+c)^{9/2}}\,da\,dc=\frac37.
 $$
