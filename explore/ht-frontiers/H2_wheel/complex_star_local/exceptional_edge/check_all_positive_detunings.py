@@ -32,4 +32,13 @@ assert S.cancel(ans[1]*30030-e**10*(e+i)**5*qs,extension=i)==0
 a=S.Poly(S.im(S.expand(-ps*S.conjugate((e+i)**4*qs))),e)
 assert a.degree()==9 and all(c<0 for c in a.all_coeffs())
 assert a.nth(0)==-7848096 and a.nth(9)==-463473850
-print("PASS: exact negative-edge source polynomials and all 10 ratio sign coefficients")
+z=(e+i)**4*qs
+h=S.Poly(S.expand(-25*S.re(ps*S.conjugate(z))-54*S.re(z*S.conjugate(z))),e)
+t=S.symbols("t")
+b=S.Poly(h.as_expr().subs(e,S.Rational(49,100)+t/50),t);n=b.degree()
+bc=[sum(b.nth(j)*S.Rational(comb(k,j),comb(n,j)) for j in range(k+1)) for k in range(n+1)]
+assert n==10 and all(v>0 for v in bc)
+E=F(51,100);N=200
+up=sum(E**2/(E**2+F(j,N)**4) for j in range(N))/N
+assert up<F(18,25)
+print("PASS: corrected angular branch, exact Gaussian source, nonzero Q and compact real-interval certificate")
