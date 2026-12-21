@@ -23,7 +23,8 @@ $$
 $$
 This corrects the assignment of the Laurent coefficient to $z'$
 in part (iv) of the linked corollary. The branch equation and
-the first two cubics are unchanged.
+the first two cubics are unchanged. The [single-line calculation](colours.md#bulk-coefficients)
+recovers this scalar coefficient from ordered Wilson graphs.
 
 ## Direct test with two scalar inputs
 

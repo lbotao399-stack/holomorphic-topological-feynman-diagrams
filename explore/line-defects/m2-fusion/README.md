@@ -38,6 +38,13 @@ the traceless symmetric tensor vanishes.
 
 ## All orders
 
+The [matrix two-ghost calculation](ordered.md) proves the ordered
+Wilson relation on holomorphic jets at every rank and every order.
+The [oscillator calculation](colours.md) reconstructs the bulk cubic
+one determinant power at a time. The triangle, three square placements
+and six ordered trees give the full quadratic coefficient and both
+scalar channels of the cubic at symbolic rank.
+
 The [bulk interaction](bulk.md) and [regular algebra](regular.md)
 are polynomial in each homogeneous degree on the same surface.
 At either $e=0$ specialization the scalar modes form a free
@@ -83,12 +90,12 @@ threshold at the determinant specialization.
 
 ## Replay
 
-Run with Python 3 and SymPy in this directory from a checkout
+Run with Python 3, python-flint and SymPy in this directory from a checkout
 including `deepen/moyal`, `deepen/deform/code` and `deepen/o3/code`.
 
 ```bash
 set -eo pipefail
-for t in kernels coproduct heat moments sites projection chain modules
+for t in kernels coproduct heat moments sites projection chain modules colours
 do
   python3 -B "$t.py" | cmp - "$t.log"
 done
@@ -102,6 +109,7 @@ done
 | Ordered triangle and Laurent coefficients | [moments](moments.log) |
 | Independent site representation and triple coefficients | [sites](sites.log) |
 | Two theta topologies before trace reduction | [projection](projection.log) |
+| Ordered interval moments and symbolic trace contractions | [colours](colours.log) |
 | Exterior assignments, differential, cubical signs | [chain](chain.log) |
 | Highest weights, matrix units, all-jet relations and rank two | [modules](modules.log) |
 

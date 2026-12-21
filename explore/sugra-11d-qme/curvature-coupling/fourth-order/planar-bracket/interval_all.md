@@ -9,7 +9,7 @@ $$
  \frac{\displaystyle\int_\Gamma T(k_1)\cdots T(k_L)}
  {|\operatorname{Aut}\Gamma|}.}                                      \tag{1}
 $$
-The integral uses the vertex factors $F$, the sign of [the folded kernel](interval_four.md#folded-kernel-including-time-order) and the indicated probes in decreasing time order. Sum over orders before using an automorphism group that permutes probes. Equivalently keep the order as part of the graph and divide only by order-preserving automorphisms. The equality holds coefficientwise in both parameters, before projecting the words. It concerns this endpoint operation. It requires no assertion about factorization at general transverse separations.
+The integral uses the vertex factors $F$, the sign of [the folded kernel](interval_four.md#folded-kernel-including-time-order) and the indicated probes in decreasing time order. Sum over orders before using an automorphism group that permutes probes. Equivalently keep the order as part of the graph and divide only by order-preserving automorphisms. The equality holds coefficientwise in both parameters, before projecting the words. The [matrix calculation](../../../../line-defects/m2-fusion/ordered.md) extends this endpoint relation to every rank. It requires no assertion about factorization at general transverse separations.
 
 For example $[s^6V^2]$ in the scalar multiplying $T(p+q)$ at $z=1$ has the [bulk value](soft_core.md#the-second-period-in-the-physical-bracket). Subtracting the [degree-thirteen symmetric line value](quantum.md) now computes the entire fourth-order interval contribution in terms of the two rational period coordinates $A,B$,
 $$
