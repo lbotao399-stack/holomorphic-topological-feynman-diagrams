@@ -1,8 +1,8 @@
 # Linear-in-ρ crossover at the vertical prefactor zero (not a reciprocal-shell tie)
 
 For Q_C=[[1,C],[C,4]], let C₀=−5/8, t(C)=√(4−C²), t₀=√231/8. For all sufficiently small positive ρ, the physical-minus-specified-real-Laplace-average correction has exactly one simple zero as a function of C in a fixed small interval about C₀. It has the expansion
-C_crit(ρ)=−5/8−[9t₀ S₀/(32π)]ρ+O(ρ²),
-S₀=137327/426888+(116/160083)(4π)²>0.
+C_crit(ρ)=−5/8−[5t₀/(16π)]ρ+O(ρ²),
+S₀=10/9>0.
 The correction is negative below C_crit and positive above, within that fixed interval. The physical amplitude itself is not asserted to vanish there. Unlike the earlier reciprocal-shell tie transition, this shift is O(ρ) with no logarithmic detuning: the same shortest shell survives on both sides and only its first algebraic coefficient changes sign.
 
 ## Uniform normalized expansion with one shape derivative
