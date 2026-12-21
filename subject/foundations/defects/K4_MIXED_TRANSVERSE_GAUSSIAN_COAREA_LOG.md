@@ -1,5 +1,7 @@
 # Mixed K4 transverse logarithm: exact contracted period and genuine native sign
 
+**Physical parity correction.** In the even-block attached graph, the direct exterior chord `r0` is **D**, not N; both exterior ear legs are N. This supplies the shared-vertex switch sign and multiplies the two surviving singleton faces by the same sign. The magnitudes and the oriented Gram/tomography formulas are unchanged. The local detached one-block coarea calculations themselves do not use an exterior label.
+
 This note supplies the transverse logarithmic coefficient for the native mixed term in the physical active-neighbor coarea. Use one reflected edge 01, ordinary source (-1,0,+1,0), real slice x2=0, baseline marked coordinate x0, and transverse inverse-width vector η on the other real coordinates X1,X3. All measures and global signs are as in [K4_GAUSSIAN_COAREA_NAMED_PARITY_REDUCTION.md](K4_GAUSSIAN_COAREA_NAMED_PARITY_REDUCTION.md). The named physical passive-symmetric combination remains signed and is not asserted nonzero.
 
 Write (a,b,c,d,e,f) for the conductances and put
