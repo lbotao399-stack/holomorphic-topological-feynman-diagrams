@@ -89,12 +89,14 @@ Source links use PDF page numbers. The baseline records what was left open in th
 
 ### 9. Quantum consistency of the minimal eleven-dimensional twist
 
-**0/100** · [Hahner, Paquette and Raghavendran §4.3.2](https://arxiv.org/pdf/2506.02246v3#page=25) leave the quantum higher brackets open. Use the [classical theory](https://arxiv.org/abs/2111.03049v1) on flat space. The starting point includes the [calibrated fourth equation](../explore/sugra-11d-qme/curvature-coupling/fourth-order/README.md), the [six balanced directions](../explore/sugra-11d-qme/curvature-coupling/fourth-order/rank-four/planar.md) and [shifted examples](../explore/sugra-11d-qme/curvature-coupling/fourth-order/rank-four/imbalance.md).
+**15/100** · [Hahner, Paquette and Raghavendran §4.3.2](https://arxiv.org/pdf/2506.02246v3#page=25) leave the quantum higher brackets open. Use the [classical theory](https://arxiv.org/abs/2111.03049v1) on flat space. The starting point includes the [calibrated fourth equation](../explore/sugra-11d-qme/curvature-coupling/fourth-order/README.md), the [six balanced directions](../explore/sugra-11d-qme/curvature-coupling/fourth-order/rank-four/planar.md) and [shifted examples](../explore/sugra-11d-qme/curvature-coupling/fourth-order/rank-four/imbalance.md).
 
 - **15** Solve the eight-plus-four family with arbitrary tangential polarizations and unrestricted first-plane shifts, with exact rank and image certificates.
 - **40** Solve the fourth Ward equation on general five-dimensional momenta and polarizations, including the derivative constraints.
 - **70** Construct a recursive local solution of the quantum master equation with control of all higher obstructions.
 - **100** Transfer the residual higher symmetries to that solution and verify their quantum identities, or prove the first unavoidable obstruction after allowing the admissible counterterms.
+
+[Eight-plus-four solution](../explore/sugra-11d-qme/curvature-coupling/fourth-order/rank-four/tangent.md) · [Eleven boundaries](../explore/sugra-11d-qme/curvature-coupling/fourth-order/rank-four/tangent.log) · [Independent polynomial checks](../explore/sugra-11d-qme/curvature-coupling/fourth-order/rank-four/tangent_identity.log). After the six balanced directions, the sectors with four and three low Hamiltonians have dimensions three and two. The eleven-column minor is $33$ modulo $127$. The projection uses seven vectors and five ordinary potentials. General momenta remain open.
 
 ### 10. The obstruction group of the exceptional Lie superalgebra
 

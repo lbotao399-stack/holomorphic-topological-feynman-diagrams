@@ -178,6 +178,8 @@ Nonlinear further-twisted local primitive of the two-loop density; does the mixe
 
 2026-12-21 — [Interval charge lattice](../explore/sugra-11d-qme/walls/lattice.md). With the specified separated tensor charges, 73 assignments admit a second unimodular completion with a characteristic gravitational vector. A level-one interval membrane selects a unique completion in all 196 cases. [Chiral two-point diagrams](../explore/sugra-11d-qme/walls/worldsheet.md) give the sum of squared jumps of the membrane multiplicities, including the adjacent link term. This tests local anomalies and leaves the bound-state index open.
 
+2026-12-21 — At the eleven-dimensional origin, the [eight-plus-four projection](../explore/sugra-11d-qme/curvature-coupling/fourth-order/rank-four/tangent.md) of the fourth Ward equation is solved for arbitrary high tangent vectors and first-plane shifts. The [eleven corrections](../explore/sugra-11d-qme/curvature-coupling/fourth-order/rank-four/tangent.log) preserve both the four-plane solution and the puncture class. The unrestricted fourth equation is open.
+
 **C5 (Defect families)** [partial] (Paper III)
 Higher couplings of the quantum line from ordered Ward integrals; other defect families admitting the construction.
 
