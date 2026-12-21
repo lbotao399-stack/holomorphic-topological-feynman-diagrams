@@ -1,5 +1,8 @@
 # A distant physical saddle graph at ratios 280 < b < 300
 
+> **Correction — phase normalization correction (2026-12-21).** The t=0 calculation is unchanged, but the finite-t perturbation and any t-slope/finite-pin saddle claim here are withdrawn pending a corrected replay. The shared phase replay used the same power of the common tilt for four different numerator weights; the required power in term \(j\) is \(1/2-p_j\), with \(p=(2,2,1,0)\). An exact replay of the wrong expression does not certify the original amplitude.
+
+
 For the original separated four-terminal middle source, put z=1/b. There is **exactly one finite-saddle graph** throughout the open physical strip 200<b<1000 and 0<t<10^(-14). At each such t its ratio b_*(t) is in (280,300) and its phase is in (-.217,-.214). The graph is real analytic, extends regularly to the algebraic t=0 endpoint, and is transverse in b. On its lower-ratio side there are three simple real roots; on its upper-ratio side there is one simple real root. At the saddle there is exactly one simple real root and one negative double root. In particular there is a genuinely distant finite saddle feature, not confined to the low-ratio prism around b=1.4. The proof does not establish whether the two graph pieces are globally connected in the two-dimensional parameter space.
 
 ## Exact static tests
