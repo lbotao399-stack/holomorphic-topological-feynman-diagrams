@@ -1,0 +1,249 @@
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <stdexcept>
+#include <vector>
+using u64=uint64_t;using i64=int64_t;
+constexpr double eps=0x1p-49,tiny=0x1p-1022;
+double D(double x){return x-std::abs(x)*eps-tiny;} double U(double x){return x+std::abs(x)*eps+tiny;}
+struct I{double l,h;};
+I num(double a){return {a,a};}
+I operator+(I a,I b){return {D(a.l+b.l),U(a.h+b.h)};}
+I operator-(I a,I b){return {D(a.l-b.h),U(a.h-b.l)};}
+I operator*(I a,I b){double t[]={a.l*b.l,a.l*b.h,a.h*b.l,a.h*b.h};return {D(*std::min_element(t,t+4)),U(*std::max_element(t,t+4))};}
+I inv(I a){if(a.l<=0)throw std::runtime_error("nonpositive inverse");return {D(1/a.h),U(1/a.l)};}
+I operator/(I a,I b){return a*inv(b);}
+I sq(I a){return a.l<=0&&a.h>=0 ? I{0,U(std::max(a.l*a.l,a.h*a.h))}:I{D(std::min(a.l*a.l,a.h*a.h)),U(std::max(a.l*a.l,a.h*a.h))};}
+I rt(I a){if(a.h<0)throw std::runtime_error("negative sqrt");return {a.l<=0?0:D(std::sqrt(a.l)),U(std::sqrt(a.h))};}
+constexpr int M=512,N=220,SCALE=100000000;
+constexpr unsigned P1=998244353,P2=1004535809;
+template<unsigned MOD> unsigned powmod(unsigned a,unsigned n){unsigned z=1;while(n){if(n&1)z=(u64)z*a%MOD;a=(u64)a*a%MOD;n>>=1;}return z;}
+template<unsigned MOD> struct NTT{
+  std::array<unsigned,M> fwd,rev;
+  NTT(){unsigned w=powmod<MOD>(3,(MOD-1)/M),v=powmod<MOD>(w,MOD-2);fwd[0]=rev[0]=1;
+    for(int j=1;j<M;j++){fwd[j]=(u64)fwd[j-1]*w%MOD;rev[j]=(u64)rev[j-1]*v%MOD;}}
+  void run(std::array<unsigned,M>&x,bool iv){
+   for(int i=1,j=0;i<M;i++){int b=M>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j)std::swap(x[i],x[j]);}
+   const auto&w=iv?rev:fwd;
+   for(int len=2;len<=M;len*=2)for(int i=0;i<M;i+=len)for(int j=0;j<len/2;j++){
+    unsigned a=x[i+j],b=(u64)x[i+j+len/2]*w[j*(M/len)]%MOD;
+    unsigned s=a+b, t=a+MOD-b;x[i+j]=s>=MOD?s-MOD:s;x[i+j+len/2]=t>=MOD?t-MOD:t;}
+   if(iv){const unsigned s=powmod<MOD>(M,MOD-2);for(auto&a:x)a=(u64)a*s%MOD;}
+  }
+};
+using V=std::array<unsigned,M>;
+std::array<V,N> X1,Y1,X2,Y2;
+int main(){
+ const I one=num(1),two=num(2),half=num(.5),pi={3.141592653589793,3.141592653589794},c=num(47)/num(48);
+ std::array<I,M+1> ct,st;
+ I cw=num(-1);for(int j=1;j<M/2;j*=2)cw=rt((one+cw)*half);
+ I sw=rt(one-sq(cw));
+ ct[0]=one;st[0]=num(0);
+ for(int j=0;j<M;j++){ct[j+1]=ct[j]*cw-st[j]*sw;st[j+1]=st[j]*cw+ct[j]*sw;if((j+1)%(M/4)==0){int k=(j+1)/(M/4);ct[j+1]=num(k==2?-1:(k==4?1:0));st[j+1]=num(k==1?1:(k==3?-1:0));}}
+ std::array<I,N+1> p,chor,shor;
+ p[0]=one;for(int i=1;i<=N;i++)p[i]=p[i-1]*c;
+ for(int i=0;i<=N;i++){I A=inv(p[i]);chor[i]=(A+p[i])*half;shor[i]=(A-p[i])*half;shor[i].l=std::max(0.,shor[i].l);}
+ // I(5/4)=2^(-3/2)*integral_0^1 (1-q^2)^(-1/4) dq.
+ constexpr int SQ=8192;
+ I uq=num(0);
+ for(int j=1;j<SQ;j++){const I q=num(j)/num(SQ);uq=uq+inv(rt(rt(one-sq(q))));}
+ uq=uq/num(SQ)+num(4)/(num(3)*num(SQ)*rt(rt(inv(num(SQ)))));
+ // Last summand above is 4/3 * (1/SQ)^(3/4), upper using (1-q)^(-1/4).
+
+ const I u0mass=uq/(two*rt(two));
+ constexpr int LQ=512;
+ I atten=num(0);
+ for(int i=0;i<LQ;i++){
+   const I pa=num(i)/num(LQ),pb=num(i+1)/num(LQ);
+   const I dp=(pb*pb*pb-pa*pa*pa)/num(3), gap=sq(one-pb); I z=num(0);
+   for(int j=0;j<LQ;j++){
+    const I va=num(j)/num(LQ),vb=num(j+1)/num(LQ);
+    const I a=num(4)*pb*sq(sq(vb)), weight=rt(rt(one-sq(sq(va))));
+    const I f=a/(gap+a);
+    z=z+num(std::min(1.,f.h))*weight/num(LQ);
+   }
+   atten=atten+dp*z;
+ }
+ const I u3mass=two*atten/pi;
+
+ // Exact transverse marginal for the balanced u profile:
+ // dMu = sqrt(cos theta) dtheta/(2 sqrt(2)), theta in [0,pi/2].
+ constexpr int TL=512,TC=1024;
+ I cw0=num(0);for(int j=1;j<TL;j*=2)cw0=rt((one+cw0)*half);
+ const I sw0=rt(one-sq(cw0)), angled=pi/(num(4*TL)*rt(two));
+ std::array<I,TL+1> cq;I sx=num(0);cq[0]=one;
+ for(int j=0;j<TL;j++){cq[j+1]=cq[j]*cw0-sx*sw0;sx=sx*cw0+cq[j]*sw0;}
+ cq[TL]=num(0);
+ std::array<double,TL> weights, attenWeights;
+ for(int j=0;j<TL;j++){
+   weights[j]=(angled*rt(cq[j])).h;
+   const I rl=num(std::max(0.,cq[j+1].l));
+   double v=0.;
+   for(int h=0;h<TL;h++){
+     const I x=rl*num(std::max(0.,cq[TL-h].l))/num(cq[h].h);
+     const I p=inv(rt(one+sq(x))+x);
+     v=U(v+(p*p*p).h);
+   }
+   attenWeights[j]=U(weights[j]*std::min(1.,U(v/TL)));
+ }
+ std::array<double,TC> mx,my,tx,ty;
+ double mixU=0.,mix3=0., ux=0.,uy=0.,vx=0.,vy=0.;
+ for(int i=0;i<TC;i++){
+   const I ra=num(i)/num(TC),rb=num(i+1)/num(TC);
+   double q=0.,q3=0.,ax=0.,ay=0.,bx=0.,by=0.;
+   for(int j=0;j<TL;j++){
+     double f=1.;bool upper=false,lower=false;
+     if(cq[j].h<ra.l){f=std::min(1.,(num(cq[j].h)/num(ra.l)).h);upper=true;}
+     else if(cq[j+1].l>rb.h){f=std::min(1.,(num(rb.h)/num(cq[j+1].l)).h);lower=true;}
+     double fx=1.,fy=1.;
+     if(upper||lower){
+        const I z=num(f),w=rt(rt(z)),v=rt(w), x9=z*v;
+        fx=std::min(1.,upper?(z*rt(z)*w*v).h:x9.h);
+        fy=std::min(1.,upper?(rt(z)*w).h:(sq(z)*w).h);
+     }
+     ax=U(ax+U(weights[j]*fx));ay=U(ay+U(weights[j]*fy));
+     bx=U(bx+U(attenWeights[j]*fx));by=U(by+U(attenWeights[j]*fy));
+     q=U(q+U(weights[j]*f));
+     q3=U(q3+U(attenWeights[j]*f));
+   }
+   mx[i]=ax;my[i]=ay;tx[i]=bx;ty[i]=by;
+   mixU=std::max(mixU,q); mix3=std::max(mix3,q3);
+   ux=std::max(ux,ax);uy=std::max(uy,ay);vx=std::max(vx,bx);vy=std::max(vy,by);
+ }
+ mixU=std::min(mixU,((two*num(ux)+num(uy))/num(3)).h);
+ mix3=std::min(mix3,((two*num(vx)+num(vy))/num(3)).h);
+ const I umass=(num(std::min(mixU,u0mass.h))+num(std::min(mix3,u3mass.h)))*half;
+ std::printf("transverseHolderSpareMassUpper=%.15g attenuatedTransverseUpper=%.15g\\n",mixU,mix3);
+ std::printf("spareMassUpper=%.15g attenuatedMassUpper=%.15g averagedMassUpper=%.15g\\n",u0mass.h,u3mass.h,umass.h);
+
+ constexpr int PC=80,LC=256,HT=192,HP=128;
+ std::array<I,2*PC+1> ps;ps[PC]=one;
+ const I cr=num(15)/num(16);
+ for(int i=1;i<=PC;i++){ps[PC-i]=ps[PC-i+1]*cr;ps[PC+i]=inv(ps[PC-i]);}
+ std::vector<double> Fxc((2*PC)*LC),Fyc((2*PC)*LC);
+ // HT and HP grids use rational subpanels of [0,pi/2], from a finer dyadic trig table.
+ auto cosRange=[&](int j,int n){const int a=j*TL/n,b=(j*TL+n-1)/n;return I{cq[b].l,cq[a].h};};
+ std::array<double,HT> wT,rloT,rhiT;
+ std::array<I,HP> tanL,tanH;
+ for(int j=0;j<HT;j++){rloT[j]=std::max(0.,cosRange(j+1,HT).l);rhiT[j]=std::min(1.,cosRange(j,HT).h);
+    wT[j]=(pi*rt(num(rhiT[j]))/(num(4*HT)*rt(two))).h;}
+ for(int k=0;k<HP;k++){
+   tanL[k]=num(std::max(0.,cosRange(HP-k,HP).l))/num(cosRange(k,HP).h);
+   if(k+1<HP)tanH[k]=num(cosRange(HP-k-1,HP).h)/num(cosRange(k+1,HP).l);
+ }
+ std::array<std::array<double,HT>,LC> loKernelX,loKernelY;
+ for(int l=0;l<LC;l++)for(int j=0;j<HT;j++){
+   const I ra=num(l)/num(LC),rb=num(l+1)/num(LC);
+   bool up=rhiT[j]<ra.l,dn=rloT[j]>rb.h;I z=one;
+   if(up)z=num(std::min(1.,(num(rhiT[j])/num(ra.l)).h));
+   if(dn)z=num(std::min(1.,(num(rb.h)/num(rloT[j])).h));
+   const I q=rt(rt(z)),v=rt(q);
+   loKernelX[l][j]=std::min(1.,up?(z*rt(z)*q*v).h:dn?(z*v).h:1.);
+   loKernelY[l][j]=std::min(1.,up?(rt(z)*q).h:dn?(sq(z)*q).h:1.);
+ }
+ auto euPos=[&](I v){return rt(one+sq(v))+v;};
+ auto pow3Cap=[&](I v){return std::min(1.,(v*v*v).h);};
+ for(int i=0;i<2*PC;i++){
+   const I pp0=num(ps[i].l);
+   std::array<double,HT> W;
+   for(int j=0;j<HT;j++){
+    double q0=0.;
+    for(int k=0;k<HP;k++){
+       const double Fp=k+1==HP?1.:pow3Cap(euPos(num(rhiT[j])*tanH[k])/pp0);
+       const double Fm=pow3Cap(inv(euPos(num(rloT[j])*tanL[k]))/pp0);
+       q0=U(q0+U(Fp+Fm));
+    }
+    W[j]=U(wT[j]*std::min(1.,U(q0/(2*HP))));
+   }
+   for(int l=0;l<LC;l++){
+      double ax=0.,ay=0.;for(int j=0;j<HT;j++){
+        ax=U(ax+U(W[j]*loKernelX[l][j]));
+        ay=U(ay+U(W[j]*loKernelY[l][j]));}
+      Fxc[i*LC+l]=ax;Fyc[i*LC+l]=ay;
+   }
+ }
+ auto contract=[&](int which){
+ NTT<P1> T1;NTT<P2>T2;
+ u64 sxmax=0,symax=0;
+ for(int i=0;i<N;i++){
+   I z=rt(p[i]*p[i+1]),r=two*z/(one+sq(z)),b=(one-sq(z))/(one+sq(z)),rad=chor[i+1]-chor[i],vol=rad*two*pi/num(M);
+   u64 sx=0,sy=0;
+   for(int j=0;j<M;j++){
+    const double C=std::min(1.,std::max({std::abs(ct[j].l),std::abs(ct[j].h),std::abs(ct[j+1].l),std::abs(ct[j+1].h)}));
+    const double S=std::min(1.,std::max(st[j].h,st[j+1].h));
+    const I A=one-sq(b*num(C)),B=one-b*num(S);
+    const I y0=vol*r*r*r/(num(4)*pi*A*B);
+
+    const I wy=y0*rt(rt(r/(two*rt(A))));
+    const I rl=two*p[i+1]/(one+sq(p[i+1])),rh=two*p[i]/(one+sq(p[i])),
+      bl=(one-sq(p[i]))/(one+sq(p[i])),bh=(one-sq(p[i+1]))/(one+sq(p[i+1]));
+    const double cmin=(j==M/4-1||j==M/4||j==3*M/4-1||j==3*M/4)?0:
+       std::max(0.,std::min({std::max(ct[j].l,-ct[j].h),std::max(ct[j+1].l,-ct[j+1].h)}));
+    const I Ahi=one-sq(bl*num(cmin)),Alo=one-sq(bh*num(C));
+    const double l=std::max(0.,(rl/rt(Ahi)).l),h=std::min(1.,(rh/rt(Alo)).h);
+    int ra=std::max(0,std::min(LC-1,(int)std::floor(D(l*LC)))),
+        rb=std::max(0,std::min(LC-1,(int)std::floor(U(h*LC))));
+
+    const double cosl=std::min(ct[j].l,ct[j+1].l);
+    const I pcl=bh*num(cosl),pcu=bl*num(cosl);
+    const double xx=cosl<0?pcl.l:pcu.l;
+    const double pl=(rt((one+num(xx))/(one-num(xx)))).l;
+    int pcidx=0;while(pcidx+1<2*PC && ps[pcidx+1].h<=pl)pcidx++;
+    if(ps[pcidx].l>pl)throw std::runtime_error("longitudinal grid misses a retained cell");
+    double ax=0.,ay=0.;
+    for(int k=ra;k<=rb;k++){ax=std::max(ax,Fxc[pcidx*LC+k]);ay=std::max(ay,Fyc[pcidx*LC+k]);}
+    auto cbrtUp=[](double v){double z=U(U(std::cbrt(v)));while(D(D(z*z)*z)<v)z=U(z);return z;};
+    const I x=wy*sq(num(cbrtUp(ax))),y=wy*num(cbrtUp(ay));
+    unsigned ix=(unsigned)std::ceil((x*num(SCALE)).h),iy=(unsigned)std::ceil((y*num(SCALE)).h);
+    sx+=ix;sy+=iy;X1[i][j]=ix%P1;Y1[i][j]=iy%P1;X2[i][j]=ix%P2;Y2[i][j]=iy%P2;
+   }
+   sxmax=std::max(sxmax,sx);symax=std::max(symax,sy);
+   T1.run(X1[i],false);T1.run(Y1[i],false);T2.run(X2[i],false);T2.run(Y2[i],false);
+ }
+ if((__uint128_t)sxmax*symax>=(u64)P1*P2 || (u64)P1*P2<=(u64)P1)throw std::runtime_error("CRT mass wrap");
+ unsigned g=powmod<P2>(P1,P2-2);
+ constexpr int JJ=1024,JJQ=128;
+ std::array<double,JJ+1> Jtab;
+ for(int i=0;i<JJ;i++){
+   const I n=num(i)/num(JJ);I z=num(0);
+   for(int k=0;k<JJQ;k++){
+    const I v=num(k)/num(JJQ),v2=sq(v);
+    z=z+rt((one-v2)*(one-sq(n)*v2))/(one-n*v2);
+   }
+   Jtab[i]=std::min(1.,(z/num(JJQ)).h);
+ }
+ Jtab[JJ]=1.;
+ double total=0.;
+ for(int i=0;i<N;i++)for(int j=0;j<N;j++){
+  V a,b;
+  for(int k=0;k<M;k++){int mk=(M-k)%M;a[k]=(u64)X1[i][k]*Y1[j][mk]%P1;b[k]=(u64)X2[i][k]*Y2[j][mk]%P2;}
+  T1.run(a,true);T2.run(b,true);
+  const I dh=chor[std::max(0,std::abs(i-j)-1)],rad=shor[i]*shor[j];
+  double sum=0.;
+  for(int k=0;k<M;k++){
+    int m=std::max(0,std::min(k,M-k)-1);
+    double H=std::max(1.,(dh+rad*(one-num(std::min(1.,ct[m].h)))).l);
+    double z=std::min(1.,inv(num(H)+rt(sq(num(H))-one)).h);
+    double J=std::min((pi/(two*(one+rt(one-sq(num(z)))))).h,
+       Jtab[std::min(JJ,(int)std::ceil((num(JJ)*sq(num(z))).h))]);
+    u64 C=(u64)P1*((u64)((b[k]+P2-a[k])%P2)*g%P2)+a[k];
+    if(C>sxmax*symax)throw std::runtime_error("CRT bounds");
+    sum=U(sum+U(U((double)C* z)*J));
+  }
+  total=U(total+sum);
+ }
+
+
+std::printf("conditionalTerm=%d rowSums=%llu,%llu\n",which,(unsigned long long)sxmax,(unsigned long long)symax);return total;};
+ const double total=contract(0);
+ I f=num(128)*rt(pi)*umass,E=inv(rt(c)),Et=rt(rt(E)),sd=(E-inv(E))*half;
+ auto ePowerQuarter=[&](int n){I a=one;for(int j=0;j<n;j++)a=a*Et;return a;};
+ const I lip=sq(half*((ePowerQuarter(17)-one)/num(4.25)+(ePowerQuarter(9)-one)/num(2.25))/sd);
+ double compact=(num(128)*rt(pi)*lip*num(total)/num((double)SCALE*SCALE)).h;
+ I eps=two*p[N]/(one+sq(p[N]));
+ double rim=(f/rt(two)*sq(eps)*(one+num(N)/num(47))).h;
+ double base=(num(4)*rt(pi)*(one+sq(pi)/num(6))).h;
+ std::printf("N=%d M=%d compact=%.15g rim=%.15g exactBaseUpper=%.15g upper=%.15g\n",N,M,compact,rim,base,U(U(compact+rim)+base));
+}
