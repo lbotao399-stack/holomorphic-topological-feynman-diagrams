@@ -1,0 +1,3 @@
+# Linked DN elasticity: positive fixed sources through lambda six
+
+This packet verifies the adjacent closed source strip `4 <= lambda <= 6` for the [fixed-source positive elasticity](ADDENDUM.md), not for the signed DN observable. Together with the preceding source strips this gives exactly one simple global maximum at each `0 < lambda <= 6` (`lambda = 2 b`). Run `python3 -IB check.py`. The independent replay matched all certified counts: 8,018 middle visits and 438 positive, 3,213 negative, and 1,126 downward-derivative accepted leaves. The exact final line is `PASS source strip [4,6], all p>0`.
