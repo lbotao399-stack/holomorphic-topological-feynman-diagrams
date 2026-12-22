@@ -29,7 +29,7 @@ With the **physical measure** $dW\,dZ=W\,dW\,dq$, every weighted ray integral in
 
 A separate [origin estimate](explore/ht-frontiers/protected_A7_endpoint_locked_chain/ASYMPTOTIC_LOGS/J0_EXPLICIT_UNIFORM_SMALL_WIDTH_NEGATIVE_RECTANGLE.md) proves conditional negativity for the much wider range $1/2\le q\le2$ only at extremely small width $0<W\le2^{-312}$.
 
-**Open:** the sign of total $J(0)$. The wedge ratio places no bound on positive mass in other $q$ sectors; the available absolute envelope is too coarse there.
+**Open:** the sign of total $J(0)$. The wedge ratio places no bound on positive mass in other $q$ sectors; the available absolute envelope is too coarse there. The [balanced global chart and complement budget](explore/ht-frontiers/protected_A7_endpoint_locked_chain/ASYMPTOTIC_LOGS/J0_BALANCED_COMPLEMENT_MASS_CRITERION.md) remove the extreme-ratio coordinate degeneration and give uniform radial and angular tail bounds without extrapolating wedge monotonicity. They specify a sufficient exact signed-mass threshold, not a new exterior sign.
 
 The statement about a [non-elementary generic positive fiber](explore/ht-frontiers/protected_A7_endpoint_locked_chain/ASYMPTOTIC_LOGS/J0_GENERIC_POSITIVE_ELLIPTIC_FIBERS_NON_ELEMENTARY.md) concerns the actual uncut integration differential, not its specialized numerical value.
 
