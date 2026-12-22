@@ -13,11 +13,11 @@ def K():
     for rows in combinations(range(7), 5):
         J = tuple(i for i in range(7) if i not in rows)
         H = sum(rows) - 10
-        for z0, z1 in combinations_with_replacement(range(12), 2):
-            for z2 in range(z1, 12):
+        for z0, z1 in combinations_with_replacement(range(17), 2):
+            for z2 in range(z1, 17):
                 z = (z2, z2, z1, z1, z0, z0, 0)
                 a = tuple(z[i] + r - i + 2 for r, i in enumerate(rows))
-                if a[0] > 11 or a[-1] < 0:
+                if a[0] > 16 or a[-1] < 0:
                     continue
                 D = sum(z[i] for i in rows) - z2 - z1 - z0
                 g = tuple(z[i] + 5 + r - i for r, i in enumerate(J))
