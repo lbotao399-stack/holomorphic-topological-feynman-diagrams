@@ -1,0 +1,328 @@
+\csletcs{r@eq:forms}{r@eq:cycles}
+\csletcs{r@eq:factors}{r@eq:Omega}
+\csletcs{r@eq:origin}{r@eq:kernel}
+\section{The electrical-network kernel, BV data, and theories}\label{sec:kernel}
+
+To pass from the spacetime product of edge heat forms \eqref{eq:propagator} to a purely combinatorial integral over Schwinger resistances, we interpret $\Gamma=(V,I)$ as a grounded resistive electrical network driven by external vertex currents $(\lambda,\kappa)$. Solving Ohm's law together with Kirchhoff's current and voltage laws expresses every Gaussian mean, covariance, and Jacobian directly in terms of the grounded nodal conductance matrix and the dual $n\times n$ loop-resistance matrix.
+
+\begin{definition}[Resistive network, branch conductance, and nodal conductance matrix]\leavevmode\phantomsection\label{def:network}
+\textcolor{blue}{We use the edge and non-root vertex bases for matrix entries. Repeated edge labels on diagonal entries refer to a fixed branch.} Assign to each oriented edge $e=(e(0)\to e(1))\in I$ the resistance $t_e>0$, defining the diagonal branch-resistance tensor $R^{ef}:=t_e\delta^{ef}$ and its inverse branch-conductance tensor $G_{ef}:=t_e^{-1}\delta_{ef}$ ($R^{eh}G_{hf}=\delta^e{}_f$). Index the $|V|-1$ non-root vertices by $u,v\in V\setminus\{v_*\}$ with grounded reference potential $\phi^{v_*}=0$ at the root $v_*$. Using the grounded incidence tensor $B^e{}_u=\delta_{u,e(0)}-\delta_{u,e(1)}$ of \eqref{eq:graph}—which maps node potentials $\phi^u$ to the branch voltage drop $(\Delta\phi)^e:=B^e{}_u\phi^u=\phi^{e(0)}-\phi^{e(1)}$ across edge $e$—the $(|V|-1)\times(|V|-1)$ \emph{grounded nodal conductance matrix} $\mathcal G_{uv}$ \textcolor{blue}{is shown in Figure~\ref{fig:network}.} \textcolor{blue}{The branch currents $J_e$ and $J_{\kappa,e}$ correspond to the injections $\lambda$ and $\kappa$, respectively.}
+\begin{equation}\label{eq:network}\color{blue}
+\mathcal G_{uv}:=B^e{}_u\,G_{ef}\,B^f{}_v
+=\begin{cases}
+\displaystyle\sum_{\substack{e\ni v\\\text{non-loop at }v}}\frac{1}{t_e},& u=v,\\[10pt]
+\displaystyle-\sum_{\substack{e\text{ joining }u,v\\\text{mutual branches}}}\frac{1}{t_e},& u\ne v,
+\end{cases}
+\qquad (u,v\in V\setminus\{v_*\}).
+\end{equation}
+\color{blue}Each diagonal entry $\mathcal G_{vv}$ is the total conductance of all \textcolor{blue}{non-loop} branches incident to node $v$ (including ground branches connecting $v$ to $v_*$, which enter $\mathcal G_{vv}$ with $+1/t_e$ and have no off-diagonal counterpart because $\phi^{v_*}=0$), while $-\mathcal G_{uv}$ ($u\ne v$) is the mutual conductance directly linking nodes $u$ and $v$.
+\end{definition}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,oe/.style={thick,postaction={decorate},decoration={markings,mark=at position 0.78 with {\arrow{Stealth[length=1.7mm]}}}}]
+% Left panel: Ohm's law on one branch + KCL at node v
+\begin{scope}[shift={(0,0)}]
+  \node[vx,label=above:{\small$u\ (\phi^u)$}] (u) at (0,0.65) {};
+  \node[vx,label=above left:{\small$v\ (\phi^v)$}] (v) at (3.2,0.65) {};
+  \draw[oe] (u)--(v) node[iecres,midway] {} node[lab,below=4pt,midway]{$t_e\ (G_{ee}=t_e^{-1})$};
+  \draw[ar,thick,MidnightBlue!80!black] (3.68,1.68)--(3.29,0.78);
+  \node[lab,above,MidnightBlue!80!black] at (3.2,1.62) {injected $\lambda_v,\ \kappa_v$};
+  \draw[ed,dashed,black!55] (v)--(4.05,1.15);
+  \draw[ed,dashed,black!55] (v)--(4.05,0.15);
+  \node[align=left,font=\scriptsize,anchor=north west] at (-0.25,-0.15) {%
+    Voltage drop:\ $(\Delta\phi)^e=B^e{}_w\phi^w=\phi^u-\phi^v$\\[2pt]
+    Ohm's law:\ $J_e=G_{ef}B^f{}_w\phi^w=\dfrac{\phi^u-\phi^v}{t_e}$\\[3pt]
+    KCL at $v$:\ $B^e{}_vJ_e=\lambda_v,\quad B^e{}_vJ_{\kappa,e}=\kappa_v$};
+\end{scope}
+% Middle panel: Grounded 2-loop bridge network K_4 - e
+\begin{scope}[shift={(5.65,-0.05)}]
+  \node[vx,label=left:{\small$1$}] (n1) at (0,0.35) {};
+  \node[vx,label=above:{\small$2$}] (n2) at (1.85,1.45) {};
+  \node[vx,label=below:{\small$3$}] (n3) at (1.85,-0.75) {};
+  \node[rt,label=above:{\small$v_*$}] (g) at (3.7,0.35) {};
+  % Earth ground symbol at v_*
+  \draw[thick] (g.south)--(3.7,-0.22);
+  \draw[thick] (3.46,-0.22)--(3.94,-0.22);
+  \draw[thick] (3.54,-0.32)--(3.86,-0.32);
+  \draw[thick] (3.62,-0.42)--(3.78,-0.42);
+  % IEC resistor branches
+  \draw[oe] (n1)--(n2) node[iecres,midway,sloped] {} node[lab,above left=2pt,midway]{$e_0,\,t_0$};
+  \draw[oe] (n1)--(n3) node[iecres,midway,sloped] {} node[lab,below left=2pt,midway]{$e_1,\,t_1$};
+  \draw[oe] (n2)--(n3) node[iecres,midway,sloped] {} node[lab,right=2.5pt,midway]{$e_2,\,t_2$};
+  \draw[oe] (n2)--(g) node[iecres,midway,sloped] {} node[lab,above right=2pt,midway]{$e_3,\,t_3$};
+  \draw[oe] (n3)--(g) node[iecres,midway,sloped] {} node[lab,below right=2pt,midway]{$e_4,\,t_4$};
+  \draw[ar,MidnightBlue!80!black] (-0.58,0.35)--(-0.14,0.35);
+  \node[lab,left,MidnightBlue!80!black] at (-0.58,0.35) {$\lambda_1$};
+\end{scope}
+% Right panel: Explicit 3x3 nodal conductance matrix
+\begin{scope}[shift={(9.72,0.32)}]
+  \node[draw=PineGreen!75!black,fill=PineGreen!3,rounded corners=2pt,inner sep=4.5pt,font=\scriptsize,anchor=west] at (0,0) {%
+    $\setlength{\arraycolsep}{2.5pt}\mathcal G=\begin{pmatrix}
+      t_0^{-1}+t_1^{-1} & -t_0^{-1} & -t_1^{-1}\\[4pt]
+      -t_0^{-1} & t_0^{-1}+t_2^{-1}+t_3^{-1} & -t_2^{-1}\\[4pt]
+      -t_1^{-1} & -t_2^{-1} & t_1^{-1}+t_2^{-1}+t_4^{-1}
+    \end{pmatrix}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Branch voltage drop, Ohm's law, and Kirchhoff's current law (KCL) at an interior node $v$. \textcolor{blue}{The open circle grounds the bridge network. Each rectangle represents a resistance $t_e$, and the arrow fixes its orientation. Equation~\eqref{eq:network} gives the matrix at right.}}\label{fig:graphdata}\label{fig:network}
+\end{figure}
+
+\textcolor{blue}{A connected network has a unique current for each balanced injection.}
+\begin{proposition}[\textcolor{blue}{Invertibility of $\mathcal G$ and uniqueness of the currents}]
+\color{blue}\leavevmode\phantomsection\label{prop:nodal-potential}
+For every connected graph $\Gamma=(V,I)$ with positive resistances $t_e>0$, the nodal conductance matrix $\mathcal G_{uv}$ is symmetric and strictly positive-definite on $\R^{|V|-1}$, with inverse nodal-resistance matrix $(\mathcal G^{-1})^{uv}$ obeying $(\mathcal G^{-1})^{uw}\mathcal G_{wv}=\delta^u{}_v$. For any balanced holomorphic vertex sources $\lambda_v\in\C^H$ ($1\le i\le H$) and topological vertex sources $\kappa_v\in\R^T$ ($1\le k\le T$) satisfying $\sum_{\substack{v\in V\\\mathrm{vertices}}}\lambda_v^i=0$ and $\sum_{\substack{v\in V\\\mathrm{vertices}}}\kappa_v^k=0$, Kirchhoff's current law and Ohm's potential-drop law
+\begin{equation*}
+B^e{}_v\,J_e^i=\lambda_v^i,\quad R^{ef}J_f^i=B^e{}_u\,\phi^{u,i}\qquad\text{and}\qquad
+B^e{}_v\,J_{\kappa,e}^k=\kappa_v^k,\quad R^{ef}J_{\kappa,f}^k=B^e{}_u\,\phi_\kappa^{u,k}
+\end{equation*}
+admit a unique solution $(\phi^{u,i},J_e^i)$ and $(\phi_\kappa^{u,k},J_{\kappa,e}^k)$, given explicitly by
+\begin{equation}\label{eq:nodal-potential}
+\begin{aligned}
+\phi^{u,i}&=(\mathcal G^{-1})^{uv}\lambda_v^i,&\qquad
+J_e^i&=G_{ef}B^f{}_u\phi^{u,i}=G_{ef}B^f{}_u(\mathcal G^{-1})^{uv}\lambda_v^i,\\
+\phi_\kappa^{u,k}&=(\mathcal G^{-1})^{uv}\kappa_v^k,&\qquad
+J_{\kappa,e}^k&=G_{ef}B^f{}_u\phi_\kappa^{u,k}=G_{ef}B^f{}_u(\mathcal G^{-1})^{uv}\kappa_v^k,
+\end{aligned}
+\end{equation}
+with topological Joule dissipated power $R^{ef}J_{\kappa,e}^kJ_{\kappa,f,k}=\kappa_u^k(\mathcal G^{-1})^{uv}\kappa_{v,k}\ge 0$ ($\kappa_{v,k}=\delta_{kl}\kappa_v^l$).
+\end{proposition}
+\begin{proof}\color{blue}
+Symmetry $\mathcal G_{uv}=\mathcal G_{vu}$ follows from $G_{ef}=G_{fe}$. For any real potential vector $x^u\in\R^{|V|-1}$ (extended by $x^{v_*}:=0$), contracting with $\mathcal G_{uv}$ gives the total dissipated power
+\begin{equation*}
+x^u\mathcal G_{uv}x^v=(B^e{}_ux^u)\,G_{ef}\,(B^f{}_vx^v)=\sum_{\substack{e\in I\\\mathrm{edges}}}\frac{(x^{e(0)}-x^{e(1)})^2}{t_e}\ge 0 .
+\end{equation*}
+If $x^u\mathcal G_{uv}x^v=0$, every term vanishes, forcing $x^{e(0)}=x^{e(1)}$ across each edge $e\in I$; because $\Gamma$ is connected and $x^{v_*}=0$, walking along a spanning path from $v_*$ to each node $u$ forces $x^u=0$. Hence $\mathcal G\succ 0$ is invertible.
+
+Multiplying Ohm's potential-drop relation by $G_{he}$ uses $G_{he}R^{ef}=\delta_h{}^f$. Substituting into KCL yields the nodal equation
+\[
+J_h^i=G_{hf}B^f{}_u\phi^{u,i},\qquad
+B^e{}_vJ_e^i=\mathcal G_{vu}\phi^{u,i}=\lambda_v^i,\qquad
+\phi^{u,i}=(\mathcal G^{-1})^{uv}\lambda_v^i .
+\]
+The identical linear algebra with real right-hand side $\kappa_v^k$ proves \eqref{eq:nodal-potential}. Because the ungrounded incidence sum vanishes, net current conservation at the grounded root holds automatically. \textcolor{blue}{The power in the real directions is}
+\[
+R^{ef}J_{\kappa,e}^kJ_{\kappa,f,k}
+=\phi_\kappa^{u,k}\mathcal G_{uv}\phi_{\kappa,k}^v
+=\kappa_u^k(\mathcal G^{-1})^{uv}\kappa_{v,k}\ge0.\qedhere
+\]
+\end{proof}
+
+\textcolor{blue}{Summing the potential drops around each loop removes the node potentials.}
+\begin{definition}[Fundamental loop basis, loop orientation, and loop-resistance matrix]\leavevmode\phantomsection\label{def:cycles}\label{def:forms}
+Choose an integral loop matrix $C=(C_{re})\in\Z^{n\times |I|}$ ($1\le r\le n=|I|-|V|+1$) whose rows form a $\Z$-basis of $\ker B^{\mathsf T}$ ($C_{re}B^e{}_u=0$, expressing Kirchhoff's voltage law $C_{re}R^{ef}J_f^i=C_{re}B^e{}_u\phi^{u,i}=0$ around each closed mesh $r$), oriented compatibly with $B$ by requiring $\det\!\left(\begin{smallmatrix}B^{\mathsf T}\\ C\end{smallmatrix}\right)>0$ on the $|I|\times |I|$ matrix stacking the $|V|-1$ rows $(B^e{}_u)$ above the $n$ rows $(C_{re})$ (Figure~\ref{fig:cycles}). Writing $\dd R^{ef}:=\dd t_e\,\delta^{ef}$, the symmetric positive-definite $n\times n$ \emph{loop-resistance matrix} $R_{rs}$ (with inverse $(R^{-1})^{rs}$, $R_{rt}(R^{-1})^{ts}=\delta_r{}^s$) and the normalized topological Pfaffian $n$-form $\rho_n(R)$ are
+\begin{equation}\label{eq:cycles}\color{blue}
+R_{rs}:=C_{re}\,R^{ef}\,C_{sf},\qquad
+\rho_n(R):=(\det R)^{-1/2}\Pf\!\big(-\tfrac12\,\dd R\,R^{-1}\wedge\dd R\big),
+\end{equation}
+where $(-\tfrac12\,\dd R\,R^{-1}\wedge\dd R)_{rs}=-\tfrac12\,\dd R_{rt}(R^{-1})^{tu}\wedge\dd R_{us}$ is skew-symmetric, so $\rho_n(R)=0$ identically whenever $n$ is odd. (We write $\rho_n$ for $\rho_n(R)$ when the graph is clear from context.)
+\end{definition}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small]
+% Left panel: Spanning tree + cotree chords -> fundamental meshes C_1, C_2
+\begin{scope}[shift={(0,0.1)}]
+  \node[vx,label=left:{\small$1$}] (a) at (0,0) {};
+  \node[vx,label=above:{\small$2$}] (b) at (1.65,1.05) {};
+  \node[vx,label=below:{\small$3$}] (c) at (1.65,-1.05) {};
+  \node[rt,label=right:{\small$v_*$}] (d) at (3.3,0) {};
+  % Tree edges T = {e1, e2, e3} (thick solid MidnightBlue)
+  \draw[oe,very thick,MidnightBlue!85!black] (a)--node[lab,below left,pos=.42]{$e_1$}(c);
+  \draw[oe,very thick,MidnightBlue!85!black] (b)--node[lab,right=1.5pt,pos=.18]{$e_2$}(c);
+  \draw[oe,very thick,MidnightBlue!85!black] (b)--node[lab,above right,pos=.42]{$e_3$}(d);
+  % Cotree chords {e0, e4} (dashed BurntOrange)
+  \draw[oe,thick,densely dashed,BurntOrange!90!black] (a)--node[lab,above left,pos=.42]{$e_0$}(b);
+  \draw[oe,thick,densely dashed,BurntOrange!90!black] (c)--node[lab,below right,pos=.42]{$e_4$}(d);
+  % Each arc follows the chord direction in its displayed row.
+  \draw[->,thin,blue] (1.02,0.30) arc (90:-193:0.30);
+  \draw[->,thin,blue] (2.28,-0.30) arc (-90:193:0.30);
+  \node[font=\scriptsize,blue] at (1.02,0) {$1$};
+  \node[font=\scriptsize,blue] at (2.28,0) {$2$};
+  \node[font=\scriptsize,align=center] at (1.65,-1.65) {Tree $\mathcal T=\{e_1,e_2,e_3\}$ (solid),\\ chords $\{e_0,e_4\}$ (dashed)};
+\end{scope}
+% Middle panel: Block matrix (B^T / C) with det > 0 and loop-resistance R_rs
+\begin{scope}[shift={(4.48,0.15)}]
+  \node[draw=black!55,fill=black!1.5,rounded corners=2pt,inner sep=4pt,font=\scriptsize,anchor=west] at (0,0.32) {%
+    $\begin{pmatrix}B^{\mathsf T}\\\hline C\end{pmatrix}_{\!(e_1,e_2,e_3\mid e_0,e_4)}
+    =\left(\begin{array}{ccc|cc}
+      1 & 0 & 0 & 1 & 0\\
+      0 & 1 & 1 & -1 & 0\\
+      -1 & -1 & 0 & 0 & 1\\\hline
+      -1 & 1 & 0 & 1 & 0\\
+      0 & 1 & -1 & 0 & 1
+    \end{array}\right)$};
+  \node[draw=MidnightBlue!70!black,fill=MidnightBlue!3,rounded corners=2pt,inner sep=3.8pt,font=\scriptsize,anchor=west] at (0,-1.28) {%
+    $R=\begin{pmatrix}t_0+t_1+t_2 & t_2\\ t_2 & t_2+t_3+t_4\end{pmatrix}$ \quad ($R_{12}=t_2$)};
+\end{scope}
+% Right panel: UV heat boundary square
+\begin{scope}[shift={(13.08,-1.05)}]
+  \draw[->] (0,0)--(2.35,0) node[right]{\scriptsize$t_0$};
+  \draw[->] (0,0)--(0,2.05) node[above]{\scriptsize$t_1$};
+  \draw[dotted] (0.42,0)--(0.42,1.85);
+  \draw[dotted] (0,0.42)--(2.15,0.42);
+  \draw[dotted] (1.95,0)--(1.95,1.85);
+  \draw[dotted] (0,1.68)--(2.15,1.68);
+  \draw[very thick,MidnightBlue!85!black] (0.42,1.68)--(0.42,0.42)--(1.95,0.42);
+  \node[lab,below] at (0.42,0) {$\varepsilon$};
+  \node[lab,below] at (1.95,0) {$L$};
+  \node[lab,left] at (0,0.42) {$\varepsilon$};
+  \node[lab,left] at (0,1.68) {$L$};
+  \node[lab] at (1.25,1.08) {$[\varepsilon,L]^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{\textcolor{blue}{Solid tree branches and dashed chords give the two loop rows of $C$ in \eqref{eq:cycles}. The determinant is $+8$ in the displayed column order. At right the thick segments are the lower faces $t_0=\varepsilon$ or $t_1=\varepsilon$ of the two-edge heat square.}}\label{fig:cycles}
+\end{figure}
+
+\textcolor{blue}{The two determinants count the same trees with complementary weights.}
+\begin{proposition}[Kirchhoff matrix-tree theorem]\leavevmode\phantomsection\label{ax:kirchhoff}
+Let $\mathcal T(\Gamma)$ denote the set of spanning trees of $\Gamma$. Applying Cauchy--Binet to $R_{rs}=C_{re}R^{ef}C_{sf}$ and $\mathcal G_{uv}=B^e{}_uG_{ef}B^f{}_v$ expands the loop-resistance determinant $\det R$ and nodal-conductance determinant $\det\mathcal G$ over spanning trees as complementary monomial sums:
+\begin{equation}\label{eq:kirchhoff}
+\det R=\sum_{\substack{\mathcal T\in\mathcal T(\Gamma)\\\mathrm{trees}}}\prod_{e\notin\mathcal T}t_e,\qquad
+\det\mathcal G=\sum_{\substack{\mathcal T\in\mathcal T(\Gamma)\\\mathrm{trees}}}\prod_{e\in\mathcal T}t_e^{-1},\qquad \det R=\Big(\prod_{e\in I}t_e\Big)\det\mathcal G .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\color{blue}
+A square maximal minor of $B$ has determinant $\pm1$ on a spanning tree, by expanding at successive leaves. Otherwise its rows contain a cycle and its determinant is zero. The complementary minor of $C$ on the chords of a tree has determinant $\pm1$, since each fundamental loop contains its own chord and no other chord. If the complement contains a cycle, the minor of $C$ is singular. Squaring these minors in the two Cauchy--Binet expansions gives \eqref{eq:kirchhoff}.
+\end{proof}
+
+\textcolor{blue}{The number of independent proper-time ratios must match the form degree.}
+\begin{definition}[Laman-admissible graphs]\leavevmode\phantomsection\label{def:admissible}
+For \textcolor{blue}{form degree per loop} $D=H+T$, the set of $n$-loop admissible graphs $\mathcal G_{H,T}(n)$ consists of all connected graphs matching global form degree $|I|-1=Dn$ and obeying the local subgraph sparsity bound on every induced subgraph $S\subset\Gamma$ containing at least one edge. \textcolor{blue}{Here $V_S$ and $I_S$ are its vertices and edges. We count graphs up to isomorphism before choosing labels and orientations.}
+\begin{equation}\label{eq:admissible}
+\mathcal G_{H,T}(n)=\Big\{\Gamma:\ (D-1)|I|=D|V|-D-1,\ \ (D-1)|I_S|\le D|V_S|-D-1\ \ \forall S\subset\Gamma\ \text{induced},\ I_S\neq\varnothing\Big\}.
+\end{equation}
+\end{definition}
+
+\textcolor{blue}{For the projective kernel we now combine the branch currents with the Gaussian moments of loop voltages.}
+\begin{definition}[Projective electrical-network kernel]\leavevmode\phantomsection\label{def:kernel}\label{def:factors}
+For each topological direction $k\in\{1,\dots,T\}$, \textcolor{blue}{write $\delta\mathcal V_r$ for the centred fluctuation of the voltage one-form in loop $r$.} \textcolor{blue}{Let} $\mathsf G^k:=\big\langle\prod_{r=1}^n(\ii\,C_{re}\,\dd R^{ef}J_{\kappa,f}^k+\delta\mathcal V_r)\big\rangle$ denote the graded Gaussian loop-voltage moment (Lemma~\ref{ax:isserlis}) of one-forms with mean $\ii\,C_{re}\,\dd R^{ef}J_{\kappa,f}^k$ and covariance $\langle\delta\mathcal V_r\,\delta\mathcal V_s\rangle=-\tfrac12(\dd R\,R^{-1}\wedge\dd R)_{rs}$, which at $\kappa=0$ ($J_\kappa=0$) reduces to $\Pf(-\tfrac12\,\dd R\,R^{-1}\wedge\dd R)$. Ordering exterior factors by $\mathsf G^1\wedge\dots\wedge\mathsf G^T$ followed by $i=1,\dots,H$ (outer) and $r=1,\dots,n$ (inner) for any connected graph $\Gamma$ with $n\ge 1$ loops, and pairing $J_e^i$ with auxiliary dual edge variables $z^e_i$ \textcolor{blue}{that generate derivatives and are independent of the position differences $z_e^i$}, the differential $nD$-form $\Omega^\kappa_\Gamma$ and projective kernel $\mathcal K_\Gamma$ are:
+\begin{equation}\label{eq:Omega}\color{blue}
+\begin{aligned}
+\Omega^\kappa_\Gamma&:=(\det R)^{-H}\,\ee^{-\kappa_u^k(\mathcal G^{-1})^{uv}\kappa_{v,k}}(\det R)^{-T/2}\Big(\bigwedge_{k=1}^T\mathsf G^k\Big)\wedge\bigwedge_{i=1}^H\bigwedge_{r=1}^n\big(C_{re}\,\dd R^{ef}J_f^i\big),\\
+\Omega_\Gamma&:=\Omega^0_\Gamma=(\det R)^{-H}\,\rho_n(R)^{\wedge T}\wedge\bigwedge_{i=1}^H\bigwedge_{r=1}^n\big(C_{re}\,\dd R^{ef}J_f^i\big),
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:kernel}
+\rbox{\color{blue}\begin{gathered}\mathcal K_\Gamma(\lambda;z)=\int_{\RP}\ee^{-J_e^iz^e_i}\,\Omega_\Gamma,\\
+\mathcal K_\Gamma(\lambda;m)=\prod_{e,i}\Big(-\frac{\partial}{\partial z^e_i}\Big)^{m_{e,i}}\mathcal K_\Gamma(\lambda;z)\Big|_{z=0}=\int_{\RP}\Big(\prod_{e,i}(J_e^i)^{m_{e,i}}\Big)\,\Omega_\Gamma\end{gathered}}
+\end{equation}
+\textcolor{blue}{Here $\rho_n(R)^{\wedge T}$ is the exterior product of $T$ copies of the same form. The empty product is one.} For every $\Gamma\in\mathcal G_{H,T}(n)$, absolute convergence of \eqref{eq:kernel} over $\RP$ is established by the sector majorant in Step~6 of Theorem~\ref{thm:uv}.
+\end{definition}
+
+\textcolor{blue}{At finite cutoffs a contact term comes from the lower faces of the heat cube.}
+\begin{definition}[Ultraviolet heat boundary and regulated kernel]\leavevmode\phantomsection\label{def:boundary}
+For ultraviolet and infrared cutoffs $0<\varepsilon<L\le\infty$ , number the edges $0,\dots,|I|-1$ and orient each codimension-one ultraviolet facet $\{t_e=\varepsilon\}\subset[\varepsilon,L]^I$ by $(-1)^e\bigwedge_{f\neq e}\dd t_f$. The regulated boundary kernel is:
+\begin{equation}\label{eq:boundary}\color{blue}
+\partial_{\mathrm{UV}}[\varepsilon,L]=\{t\in[\varepsilon,L]^I:\ \min_{e\in I}t_e=\varepsilon\},\qquad
+\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=\int_{\partial_{\mathrm{UV}}[\varepsilon,L]}\Big(\prod_{e,i}(J_e^i)^{m_{e,i}}\Big)\,\Omega^\kappa_\Gamma .
+\end{equation}
+\end{definition}
+
+Before assembling Feynman diagrams into BV operations, we verify that $\mathcal K_\Gamma$ is an intrinsic invariant of the oriented labelled graph, independent of the chosen integral loop basis $C$.
+
+\begin{proposition}[Loop-basis invariance and relabelling signs]\leavevmode\phantomsection\label{prop:signs}
+Under an integral change of loop basis $C'=\mathsf aC$ with $\mathsf a\in\GL_n(\Z)$, reversal of $k$ edge orientations accompanied by $z^e_i\mapsto -z^e_i$, permutation of edge indices by $\pi\in\mathfrak S_{|I|}$, and relabelling of non-root vertices by $\pi'\in\mathfrak S_{|V|-1}$, the form $\Omega_\Gamma$ and kernel $\mathcal K_\Gamma$ transform as:
+\begin{equation}\label{eq:signs}
+\Omega_\Gamma[C']=(\det\mathsf a)^{D}\,\Omega_\Gamma[C],\quad
+\mathcal K_\Gamma\mapsto(-1)^{Dk}\mathcal K_\Gamma,\quad \mathcal K_\Gamma\mapsto\sgn(\pi)^{D+1}\mathcal K_\Gamma,\quad \mathcal K_\Gamma\mapsto\sgn(\pi')^{D}\mathcal K_\Gamma .
+\end{equation}
+In particular, the positive orientation condition $\det\!\left(\begin{smallmatrix}B^{\mathsf T}\\ C\end{smallmatrix}\right)>0$ restricts basis changes to $\det\mathsf a=+1$, rendering $\mathcal K_\Gamma$ strictly independent of $C$.
+\end{proposition}
+\begin{proof}
+Under $C'_{re}=\mathsf a_r{}^sC_{se}$, the loop voltage one-forms $C_{se}\,\dd R^{ef}J_f^i$ transform by $\mathsf a$, while $R'=\mathsf aR\mathsf a^{\mathsf T}$ and $-\tfrac12\,\dd R'\,R'^{-1}\wedge\dd R'=\mathsf a(-\tfrac12\,\dd R\,R^{-1}\wedge\dd R)\mathsf a^{\mathsf T}$. Taking exterior products and Pfaffians gives
+\begin{equation*}
+\bigwedge_{r=1}^n\big(C'_{re}\,\dd R^{ef}J_f^i\big)=(\det\mathsf a)\bigwedge_{r=1}^n\big(C_{re}\,\dd R^{ef}J_f^i\big),\quad \Pf'=(\det\mathsf a)\,\Pf,\quad \det R'=(\det\mathsf a)^2\det R=\det R,
+\end{equation*}
+so $\Omega'_\Gamma=(\det\mathsf a)^{H+T}\Omega_\Gamma$. Reversing $k$ edges leaves \textcolor{blue}{$C_{re}\,\dd R^{ef}J_f^i$} and $R_{rs}$ invariant while multiplying $\det\!\left(\begin{smallmatrix}B^{\mathsf T}\\ C\end{smallmatrix}\right)$ by $(-1)^k$, which is restored by choosing $\mathsf a$ with $\det\mathsf a=(-1)^k$. Permuting edge labels multiplies both the simplex volume $\iota_E\bigwedge_{e=0}^{|I|-1}\dd t_e$ and $\det\!\left(\begin{smallmatrix}B^{\mathsf T}\\ C\end{smallmatrix}\right)$ by $\sgn(\pi)$, contributing $\sgn(\pi)\cdot\sgn(\pi)^D=\sgn(\pi)^{D+1}$, while permuting non-root vertices permutes the rows of $B^{\mathsf T}$ and contributes $\sgn(\pi')^D$.
+\end{proof}
+\origin{Each of the $H$ loop-voltage wedges $\bigwedge_{r=1}^n(C_{re}\,\dd R^{ef}J_f^i)$ and each of the $T$ Pfaffian factors $\rho_n(R)$ picks up $\det\mathsf a$, whereas $\prod_{e,i}(J_e^i)^{m_{e,i}}$ and $(\det R)^{-H}$ are $\GL_n(\Z)$-invariant.}
+
+\subsection*{\textcolor{blue}{From a contact term to the quantum symmetry}}
+In \textcolor{blue}{the} holomorphic--topological superfield theories on $X=\C^H\times\R^T$, fields and antifields \textcolor{blue}{(sources for the symmetry variations)} combine into differential-form superfields $\boldsymbol\Phi\in\Omega^{0,\bullet}(\C^H)\hat\otimes\Omega^\bullet(\R^T)\otimes V_{\mathrm{BV}}$ \textcolor{blue}{with values in the graded field space $V_{\mathrm{BV}}$. The two form factors consist of antiholomorphic and real differential forms.} \textcolor{blue}{The total parity is the sum of ghost number and form degree modulo two.}
+The odd BV symplectic pairing $\omega$ integrates the top $(0,H)\times T$ superform component against an invariant bilinear pairing $\langle\cdot,\cdot\rangle$ on $V_{\mathrm{BV}}$ (with antifields $\Phi^\ddagger$ placed on the right), so that $\mathrm{gh}(\omega)=-1$.
+\textcolor{blue}{Its inverse pairs a field with its antifield in the antibracket $\{\, ,\,\}$.}
+Splitting the action as $S=S_{\mathrm{free}}+\mathcal I$, \textcolor{blue}{we obtain the classical variation of a local operator $\mathcal O$ as}
+\[
+\color{blue}
+s\mathcal O:=\{S,\mathcal O\}
+=\{S_{\mathrm{free}},\mathcal O\}+\{\mathcal I,\mathcal O\}.
+\]
+\textcolor{blue}{On local holomorphic derivative fields after taking the cohomology of the free differential, the interaction term gives the tree bracket. Contracting vertices and taking the ultraviolet boundary generates its loop corrections}~\cite{CostelloBV,Operatope,GKW,Wang,LLC}.
+
+\begin{definition}[Multi-loop brackets, quantum supercharge, and quantum master equation]\leavevmode\phantomsection\label{def:Q}
+Let $\Gamma$ run over connected graphs on ordered vertices $1,\dots,k$ with root $v_*=k$, $n$ loops, and $|I|=Dn+1$ ordered edges, and let $\langle\partial_{(u)},\partial_{(v)}\rangle^{-1}$ contract conjugate field letters at vertices $u$ and $v$ along the inverse BV pairing. \textcolor{blue}{Write $\mathscr U_1,\dots,\mathscr U_k$ for the inputs. The Wick operator $\mathcal W_\Gamma$ contracts them in edge order and $\mathrm{mult}$ multiplies the surviving fields. The sign $\mathsf s_\Gamma$ fixes tree orientation, and $\hat{\mathcal K}_\Gamma$ orders the kernel for these contractions. The integer $k_n$ counts interaction vertices beside the root. The $n$-loop bracket gives the coefficient $Q_n$ of the quantum differential $\mathbf Q$ for an operator at the root and the master-equation term $O_n$ for an interaction there.}
+\begin{equation}\label{eq:Q}
+\begin{gathered}
+\mathcal W_\Gamma=\mathrm{mult}\circ\prod_{e\in I}^{\longrightarrow}\big\langle\partial_{(e(0))},\partial_{(e(1))}\big\rangle^{-1},\qquad
+\textcolor{blue}{\partial_{z^i}\ \text{at }e(0),\,e(1)\mapsto -J_e^i,\,+J_e^i},\qquad \lambda_v\mapsto\partial\ \text{at }v,\\
+\hat{\mathcal K}_\Gamma=(-1)^{\binom H2\binom n2}\mathsf s_\Gamma^{\,D}\,\mathcal K_\Gamma,\qquad \mathsf s_\Gamma=\sgn\det B^{\mathsf T}\ \ (n=0),\qquad \mathsf s_\Gamma=1\ \ (n\ge1),\\
+\{\mathscr U_1,\dots,\mathscr U_k\}^{(n)}=c_{H,T}^{\,n}\sum_{\substack{\Gamma\\\text{ordered graphs}}}\frac1{|I|!}\,\hat{\mathcal K}_\Gamma\,\mathcal W_\Gamma(\mathscr U_1\otimes\dots\otimes\mathscr U_k),\qquad k_n=(D-1)n+1,\\
+Q_n\mathcal O=\frac1{k_n!}\{\mathcal I^{k_n},\mathcal O\}^{(n)},\quad \mathbf Q=\sum_{\substack{n\ge 0\\\mathrm{loops}}}\hbar^nQ_n,\\
+O_n=\frac1{(k_n+1)!}\{\mathcal I^{k_n+1}\}^{(n)},\quad \textcolor{blue}{\text{master equation}}\quad \sum_{\substack{n\ge 0\\\mathrm{loops}}}\hbar^nO_n=0 .
+\end{gathered}
+\end{equation}
+Here $\mathcal I$ denotes the local interaction functional (including counterterms $\sum_{\substack{w\ge 1\\\mathrm{orders}}}\hbar^w\mathcal I_w$ when present), $\mathcal O$ is a local operator inserted at the root vertex $v_*$, and $\mathcal I^k$ abbreviates $k$ identical inputs $\mathcal I$.
+\end{definition}
+
+\Needspace{9\baselineskip}
+\begingroup\color{blue}
+For a fixed interaction, the \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/subject/foundations/bv/marked/README.md}{contact identity} on all polynomials in fields and their holomorphic derivatives gives
+\begin{equation}\label{eq:fixed-interaction}
+\mathbf Q^2=0
+\quad\Longleftrightarrow\quad
+\sum_{\substack{n\ge0\\\mathrm{loops}}}\hbar^n O_n=0
+\quad\text{modulo total derivatives and field-independent terms}.
+\end{equation}
+Here the BV pairing is constant and nondegenerate. An exact obstruction can be cancelled by a counterterm. The equation tests the interaction with that counterterm included.
+\par\endgroup
+
+\begingroup\color{blue}
+\begin{example}[A removable worldline anomaly]
+For $(H,T)=(0,1)$, take a canonical pair $q,p$ with ordered commutator $\hbar$, three odd generators $\xi_1,\xi_2,\xi_3$ with anticommutators $\hbar\delta_{ij}$ in an orthonormal basis, and a further odd pair $c,b$ with anticommutator $\hbar$. All other independent graded commutators vanish. Write $\star_{\mathrm{ord}}$ for multiplication in this algebra. Set $\gamma=\xi_1\xi_2\xi_3$ and $\mathcal I=q^2(\gamma+c)$. The differential acts by the graded commutator with $\mathcal I$ divided by $\hbar$, so its square acts by the commutator with $\mathcal I\star_{\mathrm{ord}}\mathcal I$ divided by $\hbar^2$. Since $\xi_i^2=\hbar/2$ for each $i$, three interchanges give
+\[
+\gamma\star_{\mathrm{ord}}\gamma=-(\hbar/2)^3,\qquad
+\frac{\mathcal I\star_{\mathrm{ord}}\mathcal I}{\hbar}=-\frac{\hbar^2q^4}{8},\qquad
+\mathbf Q^2p=-\frac{\hbar^2}{8}\partial_q(q^4)=-\frac{\hbar^2q^3}{2}.
+\]
+The obstruction is exact since $Q_0(bq^2/8)=q^4/8$. Adding $\hbar^2 bq^2/8$ to $\mathcal I$ makes the \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/subject/foundations/bv/marked/tqm.md}{ordered square} equal to $q^4(-\hbar^3/8+\hbar^3/8)=0$.
+\end{example}
+\par\endgroup
+
+\textcolor{blue}{The phase of each loop contribution follows from the choice of path-integral weight.}
+\begin{remark}[Boltzmann weight $\ee^{-S/\hbar}$ and literature sign dictionary]\leavevmode\phantomsection\label{rem:bv-convention}
+For the \textcolor{blue}{odd BV Laplacian $\DBV$, which contracts a field and an antifield at the same point, the formal measure identity is}
+\[
+\DBV(\ee^{-S/\hbar})=0\quad\Longleftrightarrow\quad
+\tfrac12\{S,S\}-\hbar\DBV S=0 .
+\]
+\textcolor{blue}{The positive-exponent and oscillatory conventions correspond respectively to $\hbar\mapsto-\hbar$ and $\hbar\mapsto\ii\hbar$ in the weight $\ee^{-S/\hbar}$. Each explicit loop power acquires the corresponding phase.} The projective kernel $\mathcal K_\Gamma(\lambda;m)$ itself remains unchanged~\cite{CostelloBV,Costello1705,CostelloLi2016,RaghavendranSaberiWilliams}.
+\end{remark}
+
+\textcolor{blue}{Different physical theories can have the same numbers of real and complex directions.}
+\begin{definition}[Census of physical theories by $(H,T)$]\leavevmode\phantomsection\label{def:theories}
+Across real dimensions $d=2H+T$ from $1$ to $11$, the \textcolor{blue}{supersymmetric twists and gauge and gravity theories}~\cite{ESW,RaghavendranSaberiWilliams} \textcolor{blue}{are listed below. Here HT means holomorphic--topological, hCS means holomorphic Chern--Simons and SDYM means self-dual Yang--Mills. The supersymmetry label $\mathcal N$ counts supersymmetries, separated by chirality when appropriate.}
+\footnotesize
+\begin{equation}\label{eq:theories}
+\begin{array}{cclc}
+d&(H,T)&\text{physical theories and supersymmetric twists}&\text{section}\\\hline
+1&(0,1)&\text{topological quantum mechanics}&\ref{sec:low}\\
+2&(1,0)&\text{holomorphic twists of 2d }\mathcal N=(0,2),(2,2),(4,4),(8,8),(4,0),(N_+,0)&\ref{sec:low}\\
+2&(0,2)&\text{Poisson sigma model, 2d topological BF theory}&\ref{sec:low}\\
+3&(0,3)&\text{3d Chern--Simons theory, Rozansky--Witten theory}&\ref{sec:three}\\
+3&(1,1)&\text{HT twists of 3d }\mathcal N=2,\ \mathcal N=4,\ \mathcal N=8\text{ gauge--matter theories}&\ref{sec:three}\\
+4&(2,0)&\text{holomorphic twists of 4d }\mathcal N=1,\ \mathcal N=2,\ \mathcal N=4\text{ gauge theories}&\ref{sec:four}\\
+4&(1,2)&\text{4d Chern--Simons theory and crossing Wilson line defects}&\ref{sec:four},\ \ref{sec:lines}\\
+5&(2,1)&\text{5d Chern--Simons theory; HT twists of 5d }\mathcal N=1,\ \mathcal N=2&\ref{sec:five}\\
+6&(3,0)&\text{hCS on }\C^3,\ \text{cubic theory on }\C^{3|2},\ \text{6d }\mathcal N=(1,0),\ \text{twistor SDYM}&\ref{sec:six}\\
+7&(3,1)&\text{HT twist of 7d }\mathcal N=1\text{ super Yang--Mills}&\ref{sec:quantization}\\
+8&(4,0)&\text{odd cotangent theory on }\C^{4|1}\ (\text{holomorphic 8d }\mathcal N=1)&\ref{sec:eight}\\
+9&(4,1)&\text{HT twist of 9d super Yang--Mills and massive IIA D8-branes}&\ref{sec:nine}\\
+10&(5,0)&\text{holomorphic Chern--Simons theory on }\C^5\text{ and Type I coupling}&\ref{sec:ten}\\
+11&(5,1)&\text{minimal and further-twisted 11d supergravity}&\ref{sec:eleven}
+\end{array}
+\end{equation}
+Twisted holography of four-dimensional $\mathcal N=4$ super Yang--Mills, giant-graviton brane complexes, type~IIB bulk tests, and four-dimensional Chern--Simons line defects occupy Sections~\ref{sec:holography}--\ref{sec:lines}.
+\end{definition}

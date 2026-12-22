@@ -1,0 +1,106 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{axiomatic}[2026/12/16 archival mathematical-physics research blocks, background cards, steps, and result frames]
+% Load after amsmath and amsthm; requires LaTeX 2021-06 or later.
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{longtable}
+
+% ------------------------------------------------------------------ numbered research environments, shared counter per section
+\theoremstyle{definition}
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{definition}[axiom]{Definition}
+\newtheorem{calculation}[axiom]{Calculation}
+\newtheorem{remark}[axiom]{Remark}
+\theoremstyle{plain}
+\newtheorem{proposition}[axiom]{Proposition}
+\newtheorem{theorem}[axiom]{Theorem}
+\newtheorem{lemma}[axiom]{Lemma}
+\newtheorem{corollary}[axiom]{Corollary}
+
+\tcbset{axblock/.style={breakable,enhanced,colback=white,boxrule=0pt,leftrule=1.7pt,arc=0pt,
+  left=7pt,right=5pt,top=3.2pt,bottom=3.2pt,before skip=6pt,after skip=6pt,parbox=false}}
+\tcolorboxenvironment{axiom}{axblock,colframe=MidnightBlue!80!black}
+\tcolorboxenvironment{definition}{axblock,colframe=PineGreen!80!black}
+\tcolorboxenvironment{calculation}{axblock,colframe=BurntOrange!90!black}
+\tcolorboxenvironment{remark}{axblock,colframe=RoyalBlue!65!black,leftrule=1.2pt}
+\tcolorboxenvironment{proposition}{axblock,colframe=black!72,colback=black!2}
+\tcolorboxenvironment{theorem}{axblock,colframe=black!88,colback=black!3}
+\tcolorboxenvironment{lemma}{axblock,colframe=black!62,colback=black!2}
+\tcolorboxenvironment{corollary}{axblock,colframe=black!62,colback=black!2}
+\tcolorboxenvironment{proof}{axblock,colframe=black!38,colback=black!1.5,leftrule=1.1pt}
+
+% ------------------------------------------------------------------ per-claim sub-proof block for multi-part theorems
+\newtcolorbox{proofpart}[1]{
+  breakable,enhanced,
+  colback=white,colframe=black!28,
+  boxrule=0.35pt,leftrule=1.6pt,sharp corners,
+  fonttitle=\bfseries\small,coltitle=black!85,colbacktitle=black!5,
+  title={#1},
+  top=3pt,bottom=3pt,left=6pt,right=5pt,
+  before skip=4pt,after skip=4pt,parbox=false
+}
+
+% ------------------------------------------------------------------ in-situ Zettelkasten Background Card (Background Proximity Principle)
+\definecolor{zkborder}{RGB}{24,78,138}
+\definecolor{zkbg}{RGB}{244,248,253}
+\newtcolorbox{zkmodule}[2]{
+  breakable,enhanced,
+  colback=zkbg,colframe=zkborder,
+  boxrule=0.45pt,leftrule=2.3pt,sharp corners,
+  fonttitle=\bfseries\small,coltitle=zkborder!95!black,colbacktitle=zkborder!10!white,
+  title={Background Card:\enspace #1\hfill\normalfont\scriptsize\textsf{[ZK:#2]}},
+  top=4pt,bottom=4pt,left=7pt,right=6pt,
+  before skip=7pt,after skip=7pt,parbox=false
+}
+
+% ------------------------------------------------------------------ keep block headers and section headings attached to following text
+\RequirePackage{needspace}
+\AddToHook{env/axiom/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/definition/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/calculation/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/remark/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/theorem/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/corollary/before}{\Needspace{5\baselineskip}}
+\AddToHook{cmd/section/before}{\Needspace{14\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{10\baselineskip}}
+
+% ------------------------------------------------------------------ structured calculation / proof steps
+\newcommand{\step}[2]{\par\smallskip\noindent{\small\bfseries\color{BurntOrange!75!black}Step #1\enspace\textperiodcentered\enspace #2.}\enspace\ignorespaces}
+
+% ------------------------------------------------------------------ section guiding question (suppressed in standard journal style)
+\newcommand{\storyline}[2]{}
+
+% ------------------------------------------------------------------ notation index row
+\newcommand{\notationrow}[3]{$\displaystyle #1$ & #2 & \pageref{#3}\\}
+
+% ------------------------------------------------------------------ four-factor origin annotation
+\newcommand{\origin}[1]{\par\noindent{\small\color{RoyalBlue!82!black}\textsf{\bfseries Network origin:}\enspace #1}\par}
+
+% ------------------------------------------------------------------ red frames for principal closed-form results
+\newcommand{\rbox}[1]{{\color{red!82!black}\fboxrule=0.85pt\fboxsep=4.2pt\boxed{\color{black}\displaystyle #1}}}
+\newtcolorbox{resultbox}{enhanced,breakable,colback=white,colframe=red!82!black,boxrule=0.85pt,sharp corners,
+  left=4pt,right=4pt,top=1pt,bottom=1.5pt,before skip=5pt,after skip=5pt,parbox=false}
+
+% ------------------------------------------------------------------ toggleable red author / Zettelkasten working-note block (set \draftrednotesfalse for journal submission)
+\newif\ifdraftrednotes \draftrednotestrue
+\newtcolorbox{zkredbox}[2]{
+  breakable,enhanced,
+  colback=red!2!white,colframe=red!78!black,
+  boxrule=0.55pt,leftrule=2.4pt,sharp corners,
+  fonttitle=\bfseries\small,coltitle=red!80!black,colbacktitle=red!9!white,
+  colupper=red!76!black,
+  title={Working Note (omit in journal version):\enspace #1\hfill\normalfont\scriptsize\textsf{[ZK:#2]}},
+  top=4pt,bottom=4pt,left=7pt,right=6pt,
+  before skip=7pt,after skip=7pt,parbox=false
+}
+\NewDocumentEnvironment{zkrednote}{m m +b}{%
+  \ifdraftrednotes\begin{zkredbox}{#1}{#2}#3\end{zkredbox}\fi
+}{}
+
+% ------------------------------------------------------------------ optional prose-length diagnostic (disabled in archival research prose)
+\newif\ifaxprosecheck \axprosecheckfalse
+\newenvironment{proseexempt}{\axprosecheckfalse}{}
+\endinput

@@ -145,6 +145,7 @@ CUSTOM_LANG_POLLUTION: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\\mathrm\{(?:S_[1-4]|S_r|S_\{[1-4r]F\}|A_[12]|B|C|H_[123]|D_[1-4])\}"), "Opaque alphanumeric diagram label ('\\mathrm{S}_1..\\mathrm{S}_4 / \\mathrm{A}_1..\\mathrm{C} / \\mathrm{H}_1..\\mathrm{H}_3 / \\mathrm{D}_1..\\mathrm{D}_4'); name diagrams by their physical/BV meaning (e.g. '\\Gamma^{\\mathrm{std}}_{\\mathcal{O},\\psi_+}', '\\Gamma_{\\mathrm{box},\\bar{\\lambda}}')."),
     (re.compile(r"\bA_1\s*:=\s*(?:\\ii\s*\\int|\(\\bar\{\\xi\})|_{0,A_1}|_\{A_1\}|\bBRST--\$?A_1\$?"), "Opaque mixing-vertex name ('A_1'); use a self-documenting physical symbol such as 'S_{\\lambda\\ghc\'}'."),
     (re.compile(r"\b(?:primitive|gauge\s+change)\s+\$?U_1\$?"), "Undefined opaque symbol ('U_1') for gauge-change primitive; state 'gauge-homotopy coboundary' directly."),
+    (re.compile(r"\\pi_\{\\mathrm\{coh\}\}\s*(?:\\!|\\big|\\Big|\\left)?\s*\(\s*\\(?:ee|mathrm\{e\})\^\{\\hbar"), "Ill-typed '\\pi_{\\mathrm{coh}}(\\mathrm{e}^{\\hbar\\partial_P}...)' on functionals; write explicit fiber evaluation '[...]_{\\Phi = \\Phi_0 \\in \\ker H}' and prove observable closure \\hat{s}\\mathcal{O} = 0 for slice independence (C133)."),
 ]
 
 # Prompt / Rubric / Skill Meta-Writing Leaks that must NEVER appear in manuscript text or titles (Gate B & Axis B1)
@@ -155,6 +156,8 @@ PROMPT_RUBRIC_LEAKS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bnon[- ]defensive\b", re.IGNORECASE), "Prompt/rubric meta-phrase leak ('non-defensive') in manuscript prose."),
     (re.compile(r"\bIn[- ]Situ\s+(?:Graphical|Interpolating|Background|Feynman)|\bsummarized\s+in\s+situ\b"), "Skill buzzword leak ('In-Situ ...' / 'summarized in situ'); present the rules directly without meta-labels."),
     (re.compile(r"\b(?:scoring\s+axis|hard\s+gate|rubric)\b", re.IGNORECASE), "Scoring-system meta-leak inside manuscript."),
+    (re.compile(r"\bWeinberg(?:--|–|-)\s*Srednicki\b|\bWeinberg\s+connection\s+matrix\b", re.IGNORECASE), "Prompt-coined notation-system name leak ('Weinberg-Srednicki' / 'Weinberg connection matrix'); cite Appendix conventions directly without inventing named notation systems (C107)."),
+    (re.compile(r"\bwithout\s+(?:invoking|resorting\s+to)\s+(?:a\s+)?1PI\b|opaque\s+point[- ]like\s+blob|(?:``|\"|')tree\s+minus\s+tree(?:''|\"|')", re.IGNORECASE), "Negative prompt-constraint echo leak ('without invoking a 1PI...' / 'opaque point-like blob' / 'tree minus tree'); never echo negative prompt instructions in prose (C113)."),
 ]
 
 # Defensive writing ("防御性写作") and Detail-Leak / Code-Name Pollution detectors in Main Content (Axis B1)
@@ -189,6 +192,12 @@ DEFENSIVE_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\\mathrm\{LIM\}"), "Zimmermann/script shorthand leak ('\\mathrm{LIM}'); write standard '\\lim_{\\eps\\to 0}' directly."),
     (re.compile(r"\bdefined\s+as\s+(?:they\s+are|it\s+is)\b|\bWhy\s+define\b[^?]{0,45}\bthis\s+way\b", re.IGNORECASE), "Premature epistemic presupposition leak ('defined as they are' / 'Why define ... this way?') before defining s_1, ..., s_n; explain how s_1, ..., s_n are defined and what consistency conditions they must satisfy (C106)."),
     (re.compile(r"\b(?:constant\s+)?algebraic\s+(?:retraction|backward\s+contraction|contact\s+propagator)\b", re.IGNORECASE), "Unexplained mathematical adjective 'algebraic' on retraction/contraction; clarify as 'algebraic (local, non-propagating)' (C105)."),
+    (re.compile(r"(?-i:\b1PI\b|1\\mathrm\{PI\}|\\mathrm\{1PI\}|\\Gamma\^\{\([12n]\)\}|\\cdot\s*\\Gamma\b)|(?<!\\substack)\{(?-i:\s*\\Gamma\s*,\s*(?:\\Gamma|\[))|\bone[- ]particle[- ]irreducible\b"), "Leaked 1PI / effective-action '\\Gamma' language ('1PI', '\\cdot\\Gamma', '\\Gamma^{(1)}', '{\\Gamma, ...}'); formulate all Ward identities and loop extractions directly in BV correlation-function / bridgeless ('\\mathrm{irr}') graph language (C129)."),
+    (re.compile(r"\bs_4\b|\bS_4\b|\bs_d\b"), "Dimension-vs.-loop subscript collision ('s_4', 'S_4', 's_d'); reserve integer subscripts n = 0, 1, 2, ... on s_n and S_n strictly for loop order (use s_0 := {S, -} and {S_d, -}_d) (C129)."),
+    (re.compile(r"\\mathcal\{O\}_d\b|\\mathcal\{O\}_\{[^}]*,d\}|\\fhat\{\}_\{?d|\(s_[04]\\mathcal\{O\}\)_d"), "Meaningless dimension subscript 'd' on composite operator ('\\mathcal{O}_d', '\\fhat{}_{d,A}'); once spinor projections are fixed, write '\\mathcal{O}' and '\\fhat{}_A' directly (C129)."),
+    (re.compile(r"\bE_\{\\(?:mathcal\{O\}|fhat|bar|hat|ghc)"), "Ad-hoc subtracted operator-defect symbol ('E_{\\mathcal{O}}'); define \\hat{s}\\mathcal{O} uniformly across all loop orders via {S_tot, [\\mathcal{O}]}_d - (1/\\hbar)(1/2){S_tot, S_tot}_d [\\mathcal{O}] and write {S_d, \\mathcal{O}}_d explicitly (C129)."),
+    (re.compile(r"\b(?:quantum\s+)?action[- ]principle\b", re.IGNORECASE), "Misapplied 'action principle' terminology (which refers specifically to equations of motion) for BV Ward identities; use sourced BV master equation / Ward identity language directly (C129)."),
+    (re.compile(r"\bat\s+zero\s+external\s+antifields\b", re.IGNORECASE), "Premature 'at zero external antifields' truncation in BV Ward theorem; keep all external fields and antifields nonzero throughout and set \\Phi^\\ddagger = \\ghc = 0 solely at the final physical Q_n readout (C129)."),
 ]
 
 # Chronological Forward-Definition Leak specifications:
@@ -206,6 +215,7 @@ FORWARD_DEF_SYMBOLS: list[tuple[str, re.Pattern[str], re.Pattern[str]]] = [
     ("\\pi_\\infty", re.compile(r"\\pi_\\infty\b"), re.compile(r"\\pi_\\infty\s*:=")),
     ("\\iota_\\infty", re.compile(r"\\iota_\\infty\b"), re.compile(r"\\iota_\\infty\s*:=")),
     ("P_{\\mathrm{ac},\\infty}", re.compile(r"P_\{\\mathrm\{ac\},\\infty\}"), re.compile(r"P_\{\\mathrm\{ac\},\\infty\}\s*:=")),
+    ("heat-kernel limit K_0", re.compile(r"\bK_0\s*(?:\(|=)"), re.compile(r"K_0\s*:=\s*\\lim_\{t\\to\s*0")),
     ("\\Xi_L", re.compile(r"\\Xi_L\b"), re.compile(r"\\Xi_L\s*:=")),
     ("\\Ttwist", re.compile(r"\\Ttwist\b"), re.compile(r"\\Ttwist\s*:")),
     ("\\Ehol", re.compile(r"\\Ehol\b"), re.compile(r"\\Ehol\s*:=")),
@@ -397,6 +407,18 @@ def check_gate_a(records: list[LineRec], signature: str, vault_dir: pathlib.Path
             violations.append(GateViolation("Gate A", loc, "Forbidden sign-flipped action '-S'; work purely in S (e^{-S/\\hbar}, s\\mathcal{O} := \\{S, \\mathcal{O}\\})."))
         if re.search(r"(?:\\QBV|Q_\{\\mathrm\{BV\}\})\s*\(\s*\\sigma\s*\)", c):
             violations.append(GateViolation("Gate A", loc, "Forbidden gauge-shifted '\\QBV(\\sigma)'; Q_BV := \\{S_free, -\\} is intrinsic and gauge-fixing independent."))
+        if re.search(r"\\Sigma\s*(?:\^|_)\s*\{?(?:\\mu\\nu|MN|\\rho\\tau|\\rho\\sigma)\b", c):
+            violations.append(GateViolation("Gate A", loc, "Forbidden '\\Sigma^{\\mu\\nu}' spin generator; always use S^{\\mu\\nu} := -(i/4)[\\gamma^\\mu, \\gamma^\\nu]_- (C108)."))
+        if re.search(r"\\(?:bar\{)?\\?sigma\}?\s*(?:\^|_)\s*\{(?:\\mu\\nu|\\rho\\tau|\\rho\\sigma|MN|mn)\}", c):
+            violations.append(GateViolation("Gate A", loc, "Forbidden two-index '\\sigma^{\\mu\\nu}' / '\\bar{\\sigma}^{\\mu\\nu}'; retain solely S^{\\mu\\nu} and its chiral/antichiral blocks (S_L^{\\mu\\nu})_a{}^b, (S_R^{\\mu\\nu})^{\\dot{a}}{}_{\\dot{b}} (C135)."))
+        if re.search(r"\\delta_\{\\mathrm\{gauge\}\}\\phi\^I\s*=\s*\+\s*\\(?:ii|mathrm\{i\})\s*g|\\partial_\\mu\s*\\phi\^I\s*\+\s*\\(?:ii|mathrm\{i\})\s*g\s*V_\\mu|s_\{\\mathrm\{BRST\}\}V_\\mu(?:\{\}\^A|\^A)\s*=\s*\+?\(\\nabla_\\mu\\ghc\)", c):
+            violations.append(GateViolation("Gate A", loc, "Mismatched gauge/covariant-derivative sign; pair \\nabla_\\mu = \\partial_\\mu - \\ii g V_\\mu uniformly with s_{\\mathrm{BRST}}V_\\mu{}^A = -(\\nabla_\\mu\\ghc)^A = -\\partial_\\mu\\ghc^A - g C^A{}_{BC}V_\\mu{}^B\\ghc^C and \\delta_{\\mathrm{gauge}}\\phi^I = -\\ii g\\ghc^A(t_A)^I{}_J\\phi^J (C135)."))
+        if re.search(r"\\(?:min|max)\s*\(\s*(?:2\s*t|1\s*-\s*2\s*t|2\s*-\s*2\s*t)|1\s*-\s*\|\s*2\s*t\s*-\s*1\s*\|", c):
+            violations.append(GateViolation("Gate A", loc, "Forbidden piecewise ramp function (min(2t,1) / max(2t-1,0) / max(1-2t,0) / 1-|2t-1|) in gauge homotopy; use sequential linear parameters (t, t', t'') in [0,1]^3 with zero piecewise functions (C136)."))
+        if re.search(r"\(\s*1\s*-\s*\\sigma\s*\)\s*\(?\\nabla_\{-\s*\\dot\{[a-z]\}\}\s*\\bar\{\\lambda\}", c):
+            violations.append(GateViolation("Gate A", loc, "Incorrect general-g cross-term '(1-\\sigma)\\nabla_{-\\dot{c}}\\bar{\\lambda}^{\\dot{c}}\\ghc'' in S_{gf,\\sigma}; V^{\\mu\\ddagger}=\\partial^\\mu\\ghc' gives ordinary \\partial_{-\\dot{c}}\\bar{\\lambda}^{\\dot{c}} while D^\\ddagger=-i\\sigma\\ghc' gives -\\sigma(\\nabla_{-\\dot{c}}\\bar{\\lambda}^{\\dot{c}} + i g [c,D]), leaving (1-\\sigma)(\\partial_{-\\dot{c}}\\bar{\\lambda}^{\\dot{c}A})\\ghc'_A - \\sigma g C^A{}_{BC}(V_{-\\dot{c}}{}^B\\bar{\\lambda}^{\\dot{c}C} + i\\ghc^B D^C)\\ghc'_A (C136)."))
+        if re.search(r"\\mathrm\{U\}\(2\)_\{\\mathrm\{tw\}\}\text\{-equivariant\}", c):
+            violations.append(GateViolation("Gate A", loc, "Overclaimed U(2)_tw-equivariance on SDR (W, Wbar or anomalies may break U(1)_R); state translation- and SU(2)_- -equivariance (C136)."))
 
     if vault_dir is not None and vault_dir.exists():
         twist_note = vault_dir / "notes" / "22-4d-holomorphic-twist.md"
@@ -408,6 +430,19 @@ def check_gate_a(records: list[LineRec], signature: str, vault_dir: pathlib.Path
                 violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Propagator '<V_mu V_nu>_t' not fed back into 22-4d-holomorphic-twist.md."))
             if r"S(\varphi; \xi_0)" not in vtxt or r"S_E" in vtxt:
                 violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Default '_E'-free action 'S(\\varphi; \\xi_0)' not synced into 22-4d-holomorphic-twist.md."))
+            if r"s_{\mathrm{BRST}}V_\mu{}^A = -(\nabla_\mu\ghc)^A" not in vtxt or (r"\delta_{\mathrm{gauge}}\phi^I = -\mathrm{i}g" not in vtxt and r"\delta_{\mathrm{gauge}}\phi^I = -\ii g" not in vtxt):
+                violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Standard gauge pairing 's_BRST V_mu^A = -(nabla_mu c)^A, delta_gauge phi^I = -i g c^A (t_A)^I_J phi^J' not synced into 22-4d-holomorphic-twist.md (C135)."))
+            if r"\sigma^{\mu\nu}" in vtxt or r"\bar{\sigma}^{\mu\nu}" in vtxt:
+                violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Stale '\\sigma^{\\mu\\nu}' in 22-4d-holomorphic-twist.md; use S_L^{\\mu\\nu}, S_R^{\\mu\\nu} (C135)."))
+            if r"\max(1 - 2t, 0)" in vtxt or r"\min(2t, 1)" in vtxt:
+                violations.append(GateViolation("Gate A (Z Sync)", twist_note.name, "Stale piecewise ramp '\\max(1-2t,0)' in 22-4d-holomorphic-twist.md; use linear (t, t', t'') homotopies (C136)."))
+        spin_note = vault_dir / "notes" / "20-spinors-twists.md"
+        if spin_note.exists():
+            stxt = spin_note.read_text(encoding="utf-8")
+            if "Weinberg–Srednicki" in stxt or "Weinberg--Srednicki" in stxt:
+                violations.append(GateViolation("Gate A (Z Sync)", spin_note.name, "Stale 'Weinberg-Srednicki' label in 20-spinors-twists.md (C107)."))
+            if r"\sigma^{\mu\nu}" in stxt or r"\bar{\sigma}^{\mu\nu}" in stxt:
+                violations.append(GateViolation("Gate A (Z Sync)", spin_note.name, "Stale '\\sigma^{\\mu\\nu}' in 20-spinors-twists.md; use S_L^{\\mu\\nu}, S_R^{\\mu\\nu} (C135)."))
     return violations
 
 
@@ -539,6 +574,9 @@ def mk_axis(code: str, cat: int, title: str, max_pts: float, deds: list[tuple[st
 # ============================================================================
 # 24 Specific Scored Axes (Categories I, II, III, IV)
 # ============================================================================
+
+PRIMER_FILES: set[str] = {"sec2_primer.tex"}
+
 
 def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_text: str = "") -> list[AxisScore]:
     out: list[AxisScore] = []
@@ -673,7 +711,7 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
         for pat, msg in DEFENSIVE_PATTERNS:
             if pat.search(r.clean):
                 d_b1.append((f"{r.file}:{r.lineno}", 2.0, msg))
-        if r.file == "sec2_primer.tex":
+        if r.file in PRIMER_FILES:
             for pat, msg in PRIMER_FORWARD_LEAKS:
                 if pat.search(r.clean):
                     d_b1.append((f"{r.file}:{r.lineno}", 2.0, msg))
@@ -752,11 +790,23 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
                 in_sec_open = False
             else:
                 sec_open_buf.append(r)
+    tree_def_idx = next((r.global_idx for r in records if r"\dP{P}^{\mathrm{tree}}(F, G)" in r.clean or r"\partial_P^{\mathrm{tree}}(F, G)" in r.clean), None)
+    polchinski_idx = next((r.global_idx for r in records if r"\label{eq:primer-polchinski-rg}" in r.clean), None)
+    if polchinski_idx is not None and (tree_def_idx is None or tree_def_idx > polchinski_idx):
+        d_b1.append(("Costello Primer", 1.5, "Bilinear tree-sewing bracket \\partial_{\\dot{P}_L}^{\\mathrm{tree}}(F, G) used in Polchinski RG equation without prior explicit functional-derivative definition (C134)."))
     out.append(mk_axis("B1", 2, "Zero-Leak Discipline (Forward, Prompt & Detail)", 6.0, d_b1))
 
     # B2: Explicit General-Momentum Operators, Schedules & In-Situ Propagators
     d_b2: list[tuple[str, float, str]] = []
-    has_4d_homotopy_props = (r"\langle V" in full_text and (r"\min(2t,1)" in full_text or r"\min(2t, 1)" in full_text))
+    has_4d_homotopy_props = (
+        r"\langle V" in full_text
+        and (
+            r"\QGF_{t,0}" in full_text
+            or r"\QGF_{1,t'}" in full_text
+            or r"\min(2t,1)" in full_text
+            or r"\min(2t, 1)" in full_text
+        )
+    )
     has_ht_network_props = (r"[K_t" in full_text and r"D^*" in full_text and r"\Omega_\Gamma" in full_text)
     if not (has_4d_homotopy_props or has_ht_network_props):
         if r"\langle V" not in full_text and r"[K_t" not in full_text:
@@ -788,6 +838,18 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
             d_b3.append(("Diagram Section", 1.5, "Missing first-principles higher-loop s_n O recursion and subtraction of lower-loop (s_m O)_eps[L] + (s_m O)^CT."))
         if r"\dbar\Ihol = 0" not in full_text and r"+\Khol_\eps" not in full_text:
             d_b3.append(("Diagram Section", 1.0, "Missing physical contrast explaining why the holomorphic twist has zero -K_0 (-1) subtraction (+K^hol_eps vs. \\check{K}_eps)."))
+        if r"\dbar X^{(0)} = 0" in full_text or r"\bar{\partial} X^{(0)} = 0" in full_text:
+            d_b3.append(("Diagram Section", 1.5, "False '\\dbar X^{(0)} = 0' claim in twist -K_0 explanation (C137): Q_BV^{hol} O^{(0)} = 0 holds as a BV variation, whereas exterior \\dbar X^{(0)} != 0."))
+        if r"fig:ct-trio-locking" not in full_text:
+            d_b3.append(("Section 4.3", 1.0, "Missing dedicated Feynman-diagram proof figure ('fig:ct-trio-locking') for the general 1-loop counterterm locking lemma (C137)."))
+        if r"\mathcal{O}_{\mathrm{Kon},I}{}^J" not in full_text or r"\Gamma^{\mathrm{std}}_{\mathcal{O},W\Wb}" not in full_text:
+            d_b3.append(("Section 6.1", 1.5, "Konishi benchmark restricted to colour-traced or W=\\Wb=0 specialization; compute colour-open O_{Kon,I}^J at general (W, \\Wb) explicitly (C137)."))
+        konishi_def_idx = next((r.global_idx for r in records if r.file == "sec4_diagrams" and r"\mathcal{O}_{\mathrm{Kon}" in r.clean), None)
+        if konishi_def_idx is not None:
+            for r in records:
+                if r.file == "sec4_diagrams" and r.global_idx < konishi_def_idx and (r"\check{K}_\eps" in r.clean or r"\tau_1" in r.clean):
+                    d_b3.append((f"{r.file}:{r.lineno}", 2.0, "Severe forward leak in diagram-chapter opening: '\\check{K}_eps' or '\\tau_{1,2,3}' discussed before introducing the Konishi benchmark operator (C137)."))
+                    break
     out.append(mk_axis("B3", 2, "All-Loop Diagram Content, Cut Physics & Amplitudes", 5.0, d_b3))
 
     # B4: Independent Multi-Regulator / Multi-Method Grounding
@@ -796,7 +858,26 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
     has_multimethod_check = bool(re.search(r"parametric\s+annihilator|Pfaffian", full_text, re.I) and re.search(r"ForestCubeExpansion|ExactBulkSeries|Markov|Dirichlet\s+contact|3-terminal", full_text, re.I))
     if "bmhv" in missing_bg:
         if not has_bmhv_check:
-            d_b4.append(("Section 2", 2.5, "Missing independent dimensional-regularization (BMHV) reproduction check."))
+            d_b4.append(("Section 3", 2.5, "Missing independent dimensional-regularization (BMHV) reproduction check."))
+        else:
+            if r"S_{1,\mathrm{sing}}^{\mathrm{CT}}" not in full_text or r"(s_0\mathcal{O})_{1,\mathrm{sing}}^{\mathrm{CT}}" not in full_text:
+                d_b4.append(("Section 3", 1.0, "Missing explicit singular-counterterm cancellation proof ({S_{1,sing}^CT, O}_d + {S_d, O_{1,sing}^CT}_d - (s_0 O)_{1,sing}^CT = 0) in DR (C130)."))
+            if r"\nabla_{+\dot{b}}\ghc" not in full_text or r"subsec:bmhv-gaugino-equiv" not in full_text:
+                d_b4.append(("Section 3", 1.0, "Missing dedicated non-abelian cohomology equivalence subsection (\\bar{\\lambda}_{\\dot{b}}{}^B \\equiv -\\frac{1}{2}(\\nabla_{+\\dot{b}}\\ghc)^B) in DR (C130)."))
+            if r"\mathcal{U}_{\mathrm{pt}}(x," not in full_text or r"\mathcal{B}_{\mathrm{glue}}^{(1)}" not in full_text:
+                d_b4.append(("Section 3", 1.0, "Missing full-g covariantization (g^2+g^3+g^4 glueball + parallel-transport Wilson lines \\mathcal{U}_{\\mathrm{pt}}(x,y)) in DR (C130)."))
+            if r"subsec:bmhv-nonbps" not in full_text or r"s_1(s_0\mathcal{W})" not in full_text:
+                d_b4.append(("Section 3", 1.0, "Missing DR subsection proving single-letter vanishing and automatic s_0-exactness on antiholomorphic \\nabla_{-\\dot{a}} and non-BPS letters (C130)."))
+            for r in records:
+                if "dr_oneloop" in r.file and re.search(r"\\mathcal\{[XY]\}\s*\(\s*x'", r.clean):
+                    d_b4.append((f"{r.file}:{r.lineno}", 1.0, "Generic script placeholder '\\mathcal{X}(x') / \\mathcal{Y}(x'')' in DR chapter; write concrete physical letters (\\ghc^A, \\fhat{}_B, \\bar{\\phi}_I, \\hat{\\psi}_+{}^I) directly (C130)."))
+                    break
+            for r in records:
+                if re.search(r"\bsterile[- ]partners?\b|BMHV_\{\\mathrm\{ster\}\}|fig:bmhv-sterile", r.clean, re.I):
+                    d_b4.append((f"{r.file}:{r.lineno}", 1.0, "Obsolete sterile-partner BMHV continuation; use unified single-Majorana spinors with chiral \\gamma_5 gauge coupling across all representations (C131)."))
+                    break
+            if r"fig_bmhv_matter_pure" not in full_text or r"fig_bmhv_matter_mixed" not in full_text or r"fig_bmhv_matter_fullg" not in full_text or r"prop:bmhv-matter-fullg" not in full_text:
+                d_b4.append(("Section 3.4", 1.0, "Missing staged diagram-by-diagram matter BMHV atlases (fig_bmhv_matter_pure, fig_bmhv_matter_mixed, fig_bmhv_matter_fullg) and full-g matter covariantization proposition (C131)."))
     elif not (has_bmhv_check or has_multimethod_check):
         d_b4.append(("Body", 2.5, "Missing independent multi-regulator or multi-method Feynman-integral cross-check."))
     out.append(mk_axis("B4", 2, "Independent Multi-Regulator Cross-Check", 4.0, d_b4))
@@ -813,9 +894,33 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
 
     # B6: Tight Deductive Logic & Single-Topic Paragraph Flow
     d_b6: list[tuple[str, float, str]] = []
-    pwords, pstart, in_env = 0, "", 0
+    pwords, pstart, in_env, fn_depth = 0, "", 0, 0
     e_open = re.compile(r"\\begin\{(?:equation|align|gather|tikzpicture|table|tabular|tabularx|figure|proof|center)\*?\}")
     e_close = re.compile(r"\\end\{(?:equation|align|gather|tikzpicture|table|tabular|tabularx|figure|proof|center)\*?\}")
+
+    def _strip_fn_line(line_s: str, depth: int) -> tuple[str, int]:
+        out_chars: list[str] = []
+        idx_c, n_c = 0, len(line_s)
+        while idx_c < n_c:
+            if depth > 0:
+                if line_s[idx_c] == "\\" and idx_c + 1 < n_c:
+                    idx_c += 2
+                    continue
+                if line_s[idx_c] == "{":
+                    depth += 1
+                elif line_s[idx_c] == "}":
+                    depth -= 1
+                idx_c += 1
+            else:
+                m_fn = re.match(r"\\footnote\s*\{", line_s[idx_c:])
+                if m_fn:
+                    depth = 1
+                    idx_c += m_fn.end()
+                else:
+                    out_chars.append(line_s[idx_c])
+                    idx_c += 1
+        return "".join(out_chars), depth
+
     for r in records:
         if e_open.search(r.clean):
             in_env += 1
@@ -823,15 +928,22 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
             in_env = max(0, in_env - 1)
         if in_env > 0:
             continue
-        st = r.clean.strip()
-        if not st or st.startswith(("\\section", "\\subsection", "\\subsubsection", "\\paragraph", "\\item")):
+        raw_st = r.clean.strip()
+        if not raw_st or raw_st.startswith(("\\section", "\\subsection", "\\subsubsection", "\\paragraph", "\\item")):
+            if not raw_st:
+                fn_depth = 0
             if pwords > 265:
                 d_b6.append((pstart, 1.5, f"Overlong prose paragraph ({pwords} words > 265); split by topic."))
             pwords, pstart = 0, ""
+            if raw_st:
+                st_clean, fn_depth = _strip_fn_line(raw_st, fn_depth)
+                pstart = f"{r.file}:{r.lineno}"
+                pwords = len(st_clean.split())
         else:
+            st_clean, fn_depth = _strip_fn_line(raw_st, fn_depth)
             if pwords == 0:
                 pstart = f"{r.file}:{r.lineno}"
-            pwords += len(st.split())
+            pwords += len(st_clean.split())
 
     # Check for cold back-to-back formal blocks without motivating transition prose (body sections only)
     formal_close = re.compile(r"\\end\{(?:proof|theorem|proposition|lemma|corollary|definition|inputthm|remark|example)\}")
@@ -884,8 +996,12 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
         d_b7.append(("Section Order", 1.5, "Abstract pAQFT / Kan-complex formalism placed BEFORE concrete Feynman-diagram section; put physics first and non-prerequisite math formalism behind."))
     costello_primer_idx = next((r.global_idx for r in records if r"\label{subsec:costello-primer}" in r.clean or r"\label{sec:costello-primer}" in r.clean), None)
     dr_comp_idx = next((r.global_idx for r in records if r"\label{subsec:bmhv-composite}" in r.clean or r"\label{sec:dr-oneloop}" in r.clean), None)
-    if costello_primer_idx is not None and dr_comp_idx is not None and dr_comp_idx > costello_primer_idx:
+    if costello_primer_idx is not None and dr_comp_idx is not None and costello_primer_idx < dr_comp_idx:
         d_b7.append(("Section Order", 1.5, "One-loop dimensional-regularization composite-operator recovery placed AFTER Costello's BV formalism; put all one-loop DR wholly in front of Costello's BV formalism."))
+    sn_workflow_idx = next((r.global_idx for r in records if r"\label{eq:sn-master-workflow}" in r.clean), None)
+    action_gauges_idx = next((r.global_idx for r in records if r"\label{sec:action-gauges}" in r.clean), None)
+    if costello_primer_idx is not None and sn_workflow_idx is not None and action_gauges_idx is not None and sn_workflow_idx > action_gauges_idx:
+        d_b7.append(("Section Order", 1.0, "Step-by-step proper-time BV computational definition of s_n O placed AFTER the twist action chapter instead of closing the Costello BV primer (C134)."))
     for r in records:
         if not r.file.startswith("appendix") and r"\label{prop:bmhv-s2}" in r.clean:
             d_b7.append((f"{r.file}:{r.lineno}", 1.0, "Higher-loop (>=2-loop) dimensional-regularization calculation placed in main body instead of an Appendix."))
@@ -905,6 +1021,9 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
             euc_locs.append(f"{r.file}:{r.lineno}")
     if len(euc_locs) > 3:
         d_c1.append((", ".join(euc_locs[:4]), 1.5, f"Over-repeated 'Euclidean' ({len(euc_locs)} times > 3 max); state default Euclidean signature once upfront (and in Appendix conventions) and omit redundant 'Euclidean' elsewhere."))
+    slavnov_locs = [f"{r.file}:{r.lineno}" for r in records if not r.clean.lstrip().startswith("\\bibitem") and re.search(r"\bSlavnov", r.clean, re.IGNORECASE)]
+    if len(slavnov_locs) > 1:
+        d_c1.append((", ".join(slavnov_locs[:4]), 2.0, f"Over-repeated 'Slavnov--Taylor' ({len(slavnov_locs)} times > 1 max); mention Slavnov--Taylor at most once when noting equivalence with the renormalized BV master equation, and use BV master-equation / Ward-identity language everywhere else (C129)."))
     out.append(mk_axis("C1", 3, "Custom Language & Anti-Pollution Hygiene", 3.0, d_c1))
 
     # C2: Problem-First Ward-Identity Motivation
@@ -919,8 +1038,8 @@ def evaluate_24_axes(records: list[LineRec], missing_bg: list[str], preamble_tex
             continue
         if in_scale_sub and r.clean.lstrip().startswith("\\subsection"):
             in_scale_sub = False
-        if in_scale_sub and re.search(r"\\Gamma\(\\vartheta\)|\\mathrm\{1PI\}", r.clean):
-            d_c2.append((f"{r.file}:{r.lineno}", 1.5, "Unnecessary 1PI ('\\Gamma(\\vartheta)' / '\\mathrm{1PI}') detour in scale-anomaly warm-up; derive directly via separated-point correlation functions (x_i != x_j)."))
+        if in_scale_sub and re.search(r"\\Gamma\(\\vartheta\)|\\mathrm\{1PI\}|\b1PI\b", r.clean):
+            d_c2.append((f"{r.file}:{r.lineno}", 1.5, "Unnecessary 1PI mention or detour ('\\Gamma(\\vartheta)' / '1PI') in scale-anomaly warm-up; derive directly via separated-point correlation functions without mentioning 1PI (C113)."))
             break
     out.append(mk_axis("C2", 3, "Problem-First Ward-Identity Motivation", 3.0, d_c2))
 
@@ -1105,6 +1224,10 @@ def main() -> int:
     ap.add_argument("--signature", choices=["euclidean", "lorentzian", "mixed"], default="euclidean")
     ap.add_argument("--missing-bg", default="bv,costello,paqft,twist,sdr,bmhv")
     ap.add_argument("--vault", type=pathlib.Path, default=pathlib.Path("/Users/libotao/.gemini/antigravity/scratch/knowledge-vault"))
+    ap.add_argument("--story", type=pathlib.Path, default=None, help="Optional story spec JSON for integrated Strict Reader Audit (auto-detected if omitted)")
+    ap.add_argument("--math-files", default=None, help="Comma-separated foundations file stems for Strict Reader Audit (auto-detected if omitted)")
+    ap.add_argument("--skip-files", default=None, help="Comma-separated conventions file stems for Strict Reader Audit (auto-detected if omitted)")
+    ap.add_argument("--primer-files", default="", help="Comma-separated file names of the pedagogical primer chapter (in addition to sec2_primer.tex) where the scale/dilatation warm-up vocabulary belongs")
     ap.add_argument("--json", type=pathlib.Path, default=None)
     args = ap.parse_args()
 
@@ -1120,7 +1243,62 @@ def main() -> int:
     gate_c = check_gate_c(args.main_tex, records, bib_lines)
     all_gates = gate_a + gate_b + gate_c
 
+    PRIMER_FILES.update(f.strip() for f in args.primer_files.split(",") if f.strip())
     axes = evaluate_24_axes(records, bg_tags, args.main_tex.read_text(encoding="utf-8", errors="replace"))
+
+    # Integrated Strict Reader Audit (migrated into 24-axis scorer per C112):
+    # Every finding in [L], [N], [M], [S], [J] feeds directly into the 24-axis score so
+    # 1000.0/1000.0 requires 100.0/100.0 (0 findings) on Strict Reader Audit as well.
+    strict_summary: dict | None = None
+    strict_script = pathlib.Path(__file__).with_name("strict_audit.py")
+    if strict_script.exists():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("strict_audit", strict_script)
+        if spec and spec.loader:
+            sa = importlib.util.module_from_spec(spec)
+            sys.modules["strict_audit"] = sa
+            spec.loader.exec_module(sa)  # type: ignore[union-attr]
+            base_dir = args.main_tex.parent
+            story_path = args.story
+            if story_path is None:
+                for cand_name in ("story_article.json", "story.json"):
+                    cp = base_dir / cand_name
+                    if cp.exists():
+                        story_path = cp
+                        break
+            story_data = json.loads(story_path.read_text(encoding="utf-8")) if (story_path and story_path.exists()) else None
+            if args.math_files is not None:
+                math_list = [x.strip() for x in args.math_files.split(",") if x.strip()]
+            else:
+                math_list = [s for s in ("sec5_paqft_transfer", "ch08_foundations", "appendix_def") if (base_dir / f"{s}.tex").exists()]
+            if args.skip_files is not None:
+                skip_list = [x.strip() for x in args.skip_files.split(",") if x.strip()]
+            else:
+                skip_list = [s for s in ("appendix_conventions", "appA") if (base_dir / f"{s}.tex").exists()]
+            s_res, s_rep = sa.audit(args.main_tex, story_data, math_list, skip_list, sa.DEFAULT_JARGON, set())
+            strict_summary = {**s_res, "items": [dataclasses.asdict(it) for it in s_rep.items]}
+            axis_by_code = {a.code: a for a in axes}
+            for it in s_rep.items:
+                if it.cat in ("L", "N"):
+                    target_code = "B1"
+                elif it.cat == "M" and it.sub == "pair":
+                    target_code = "D5"
+                elif it.cat == "M" and it.sub == "cover":
+                    target_code = "D3"
+                elif it.cat == "M":
+                    target_code = "B6"
+                elif it.cat == "S":
+                    target_code = "A6"
+                else:
+                    target_code = "C3"
+                ax = axis_by_code.get(target_code)
+                if ax is not None:
+                    ded_pts = round(it.pts * 2.0, 2)
+                    ax.deductions.append((it.where, ded_pts, f"[Strict {it.cat}] {it.msg}"))
+            for ax in axes:
+                tot_d = min(ax.max_pts, sum(p for _, p, _ in ax.deductions))
+                ax.earned = round(max(0.0, ax.max_pts - tot_d), 2)
+
     cat_meta = {
         1: ("Category I   (Abstract, Intro, Obstacles & Summary)", 300.0, 240.0),
         2: ("Category II  (Main Content, Zero-Leak & Diagrams)", 300.0, 240.0),
@@ -1130,10 +1308,16 @@ def main() -> int:
     cat_totals = {c: round(sum(a.earned for a in axes if a.category == c), 2) for c in cat_meta}
     total = round(sum(cat_totals.values()), 2)
 
+    strict_ok = True
+    if strict_summary is not None:
+        has_prov = any(it.get("cat") == "L" and it.get("sub") == "prov" for it in strict_summary["items"])
+        strict_ok = strict_summary["total"] >= 85.0 and not has_prov
+
     passed = (
         len(all_gates) == 0
         and total >= 920.0
         and all(cat_totals[c] >= cat_meta[c][2] for c in cat_meta)
+        and strict_ok
     )
 
     print("=" * 86)
@@ -1142,6 +1326,10 @@ def main() -> int:
     print(f"  [GATE A] Zettelkasten Bidirectional Notation: {'PASS (0)' if not gate_a else f'FAIL ({len(gate_a)})'}")
     print(f"  [GATE B] Clean Build & Direct Prose Hygiene:  {'PASS (0)' if not gate_b else f'FAIL ({len(gate_b)})'}")
     print(f"  [GATE C] Citation Integrity & Bibliography:   {'PASS (0)' if not gate_c else f'FAIL ({len(gate_c)})'}")
+    if strict_summary is not None:
+        sc = strict_summary["categories"]
+        s_parts = " ".join(f"[{k}] {v:.1f}" for k, v in sc.items() if v is not None)
+        print(f"  [STRICT] Integrated Strict Reader Audit:      {strict_summary['total']:.1f} / 100.0 ({strict_summary['n_items']} findings; {s_parts})")
     print("-" * 86)
     for c, (cname, cmax, cfloor) in cat_meta.items():
         print(f"  {cname}: {cat_totals[c]:6.1f} / {cmax:5.1f}  (floor {cfloor:.1f})")
@@ -1160,7 +1348,7 @@ def main() -> int:
             any_ded = True
             print(f"  [Axis {a.code} · -{pts:.1f} pt] {loc}: {msg}")
     if not all_gates and not any_ded:
-        print("All 3 Hard Gates PASSED and all 24 Axes achieved full marks (1000.0 / 1000.0)!")
+        print("All 3 Hard Gates PASSED, Integrated Strict Reader Audit = 100.0 / 100.0, and all 24 Axes achieved full marks (1000.0 / 1000.0)!")
 
     if args.json:
         args.json.write_text(
@@ -1174,6 +1362,7 @@ def main() -> int:
                         "gate_c": len(gate_c) == 0,
                         "violations": [dataclasses.asdict(v) for v in all_gates],
                     },
+                    "strict_audit": strict_summary,
                     "categories": cat_totals,
                     "axes": [dataclasses.asdict(a) for a in axes],
                 },
