@@ -1,3 +1,5 @@
+> **Normalization correction in progress (2026-12-22).** The 3:4:5 small-source exact matrix, determinant, and separate leading signatures quoted in the first section below use mass-normalized printed coefficients for two channels. The physical shape channels require an extra apex-dependent factor and must be recomputed. Do not use these numerical constants or the first section's resulting rank assertion pending the replacement calculation. The separate smooth-regulator identity in the second section and the independently checked true right-onset shell and wide-five results do not rely on this calculation.
+
 # Smooth symmetrization of signed K5 apex caps
 
 Two different statements, one directly data-only and one a geometry-prescribed regulator. Neither asserts that a raw equal-weight phase-coherent sum is full-rank at the actual right onset.
