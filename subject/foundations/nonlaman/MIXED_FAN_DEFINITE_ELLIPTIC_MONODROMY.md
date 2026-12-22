@@ -63,7 +63,7 @@ The obstruction also holds for \(J\) with any fixed nonzero nonnegative real pol
 
 ## Exact benchmark and independent check
 
-For \(m=k=j=1\) and \(B_0=B_1=1\), the cut density becomes
+For \(m=k=1,j=0\) and \(B_0=B_1=1\), the cut density becomes
 \[
 C(h)=\frac1{\sqrt h}\int_0^1\frac{\sqrt{t(1-t)}}{(1+h\,t(1-t))^{5/2}}\,dt
 =\frac{(1+\mu)E(\mu)-(1-\mu)K(\mu)}
@@ -127,4 +127,10 @@ The obstruction is certainly not a claim that every combination of these definit
 =\frac{\Gamma(m+1)\Gamma(k+1)\Gamma(j+1/2)}
        {\Gamma(m+k+j+5/2)}.
 \]
-Indeed their sum inserts \(Q\) and the resulting simplex integral is the Dirichlet beta integral. Each summand, as its own geometry-dependent function, has a positive elliptic cut, but the factors \(\ell,B_1,B_0\) combine to zero on the analytically continued cut \(Q=0\). This explicitly shows why the positivity statement in the theorem's polynomial-insertion extension assumes a geometry-independent insertion (or a separate positivity check after continuation, as in the phase symmetrization). Similarly the isosceles \((1,1,1)\) scalar integral at \(\ell=4\) has the known classical opposite-pin value \(17/48-G_{\rm Cat}/8\) despite its nonclassical dependence on \(\ell\). These examples sharply separate the function-level theorem from a claim about individual values or arbitrary combinations.
+Indeed their sum inserts \(Q\) and the resulting simplex integral is the Dirichlet beta integral. Each summand, as its own geometry-dependent function, has a positive elliptic cut, but the factors \(\ell,B_1,B_0\) combine to zero on the analytically continued cut \(Q=0\). This explicitly shows why the positivity statement in the theorem's polynomial-insertion extension assumes a geometry-independent insertion (or a separate positivity check after continuation, as in the phase symmetrization). Similarly the isosceles \((1,1,0)\) scalar integral at \(\ell=4\) has the known classical opposite-pin value \(17/48-G_{\rm Cat}/8\) despite its nonclassical dependence on \(\ell\). These examples sharply separate the function-level theorem from a claim about individual values or arbitrary combinations.
+
+## Explicit two-loop representative and distinction of benchmark labels
+
+The original mixed fan with fixed pins x,y,r and integrated vertices A,Bx,By,Br has edges x–A, y–A, x–Bx, Bx–A, y–By, By–A, A–Br, Br–r. It has E=8,V=7 and two loops. At equal real pin coordinates, one added length-two path on each arm gives effective shapes (2,2,1/2). In the canonical edge convention the leading coefficient of one holomorphic source per path is −3π² times (xbar−ybar) times J divided by 256, where J has numerator p q s^−1/2. The conditional paths carry shape 1/2 and the two original direct edges shape 3/2; the central real fourth Wick moment is nonzero. Thus the preceding complete elliptic cut is already a two-loop example. Within this connected, equal-real, bare scalar mixed-fan family, the zero-loop class is classical (all-three-half) and the one-loop class vanishes by its odd real moment. This is not a global minimum among other HT graphs or components.
+
+For opposite unit-distance pins, the normalized Euclidean value J(4)=17/48−G_Cat/8, also for j=0. This is distinct from the analytic discontinuity at ell=−4. For the genuine m=k=j=1 case, C(4)=K(−1)/30−E(−1)/80 and J(4)=127/1440−G_Cat/16. In the latter case the additional insertion is a factor s in the simplex, and hT/(1+hT) in the cut. The cut identities follow by the substitution t=(1−cos theta)/2 and the zero-boundary derivative recurrence for the integrals of (1+sin² theta)^(-n-1/2); the Euclidean identities follow by s=u² and opposite-pin t splitting. Both j values were independently checked against direct high-precision definite integration. The generic monodromy obstruction is compatible with these simpler special values.
