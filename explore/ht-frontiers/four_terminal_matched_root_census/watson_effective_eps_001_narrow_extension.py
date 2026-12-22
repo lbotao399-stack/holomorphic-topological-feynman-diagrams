@@ -1,0 +1,11 @@
+ti=I('.109','.111')
+assert result(ti,I('.3962788'))[1].b < -F('7e-8')
+assert result(ti,I('.3962790'))[1].a > F('1.3e-7')
+v0=I('.3962789')
+lo=result(I('.11029959'),v0)
+hi=result(I('.11029962'),v0)
+assert lo[0].b < -F('1e-8')
+assert hi[0].a>F('4e-9')
+assert max(abs(hi[1].a),abs(hi[1].b))<F('1e-6')
+assert hi[0].a-F('1e-6')*F('1e-7')>0
+print('PASS narrow exact fold localization .11029959 < Theta_f < .11029962, .3962788 < v_f < .3962790')
