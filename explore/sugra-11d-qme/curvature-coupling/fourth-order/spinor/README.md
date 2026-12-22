@@ -109,3 +109,19 @@ bash replay.sh 2>&1 | cmp - replay.log
 ~~~
 
 The [elimination](rank.py) reduces to centered residues after blocks of at most 256 terms. Every partial dot product including an initial entry is bounded in magnitude by $256\cdot125^2+125=4\,000\,125<2^{22}$. All integer products and sums are represented exactly. In reducing modulo 251 the quotient has magnitude below $2^{14}$. The division error is at most $2^{-11}$, strictly below $1/502$, the minimum distance of an integer divided by 251 from a half-integer. Each nearest-integer reduction is therefore exact. Use ordinary single precision without reduced-precision accelerators. The script checks the pivot identity matrix in each block.
+
+## Evaluating the equation
+
+[rows.py](rows.py) constructs actual conserving inputs in the coordinate frame and assembles the left hand side on any supplied eleven-input polarized symbol. In Python use `waves = tests(a, soft, p5, p6)`, with $a=0,1,2,3$ as in the table. Supply four pairs of covector and vector or potential, with soft vectors first. A wave has fields `vector, p, v`. The last component is a vector when the flag is true and a potential otherwise. The last hard slot is always a form. Its momentum absorbs the four independent soft variables exactly. `boundary(waves, C)` computes the coefficient of $t_0^2t_1^2t_2^2t_3^2$ in $QC$. The callback receives the ordered tuple and returns a polynomial over the supplied ring. `defect(waves, R4, C)` returns the corresponding coefficient of $R_4-QC$ when supplied with both evaluators. Use the same scaling for both. Conversion to unscaled homogeneous polynomial fields multiplies both sides by $2^a$.
+
+The [source fusion convention](../../third-order/uniqueness/brackets/jets.hpp) places the output of the ordered pair first. For momenta $p,q$ and polarizations $u,v$ the three cases are
+$$
+\begin{aligned}
+ (X,X)&\longmapsto p(v)u-q(u)v,\\
+ (X,F)&\longmapsto \big(v(u)q-q(u)v\big)\quad\text{as a potential},\\
+ (F,F)&\longmapsto(p\wedge u\wedge q\wedge v)^\sharp .
+\end{aligned}
+$$
+The fused momentum is $p+q$. For mixed slots the order is exchanged if necessary with no sign. The permutation sign counts the crossings of vector slots alone. There are $\binom72+7\cdot5=56$ terms evaluating $C_5$ and $\binom52=10$ evaluating $C_3$. Individual fusions can have lower soft powers, so recoil is retained until coefficient extraction. The [replay](rows.log) tests all 66 fusions and all 220 polarized Jacobi triples per family over the polynomial ring, testing the field strength in a form output. It does not supply an evaluator of the marked graph or the third primitive.
+
+A finite interpolation option is the nonnegative integer simplex of total coordinate sum at most the degree bound in the first table, for the ten hard parameters. The binomial basis indexed by this simplex has a unit triangular evaluation matrix by componentwise order. This applies separately for every soft tensor entry. The [span checks](../soft/check.py) allow the soft tests to be taken from finite lists as well. No enumeration of that entire grid is used in the rank proof.

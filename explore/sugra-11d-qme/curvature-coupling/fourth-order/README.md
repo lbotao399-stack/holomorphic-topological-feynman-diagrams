@@ -6,6 +6,16 @@ On momentum lists spanning a four-plane, the [fourth residual is nonzero](rank-f
 
 On a linear normal two-form background the [planar Hamiltonians](planar-bracket/) give a Moyal bracket when the normal matrix is singular. For a nonsingular matrix the [theta integrals](planar-bracket/#the-two-loop-correction-to-jacobi) cancel its Jacobiator. The [marked calculation](planar-bracket/marked.md) gives the fourth coefficient even off the singular locus. The [fifth coefficient](planar-bracket/fifth.md) and the [all-loop reduction](planar-bracket/reduction.md) lead to a [unique reduced solution](planar-bracket/all-orders.md) with [rank-one triality](planar-bracket/triality.md). The [strict quotient](planar-bracket/quotient.md) confines the residual to tenfold products at every order.
 
+## Full-space and origin calculations
+
+The fourth-order question is whether $R_4=QC$ for an eleven-input strict Ward symbol $C$. The following reductions preserve this question without assuming exactness.
+
+* **Full space.** The [four polynomial identities](spinor/) use only five forms and seven vectors at arbitrary rank. The [insertion argument](soft/) freezes four minimum jets, leaving eight hard waves. One prescribed polarization per family suffices by four independent rank-$8192$ certificates. There is a [second Ward calculation](ward/) and an [evaluator of the 66 fusions](spinor/rows.py).
+* **Origin at each order.** The [simple residue criterion](support/) computes the absolute zero test from a closed supported lift, with the one possible punctured ambiguity at order five. In the relative problem the [positive quotient comparison](support/refinement.md) at order four removes the kernel ambiguity for a closed seed. The [higher-order calculation](kernel/) gives isomorphisms through order nine starting at five and injections through sixteen. These compare cohomologies and do not force either side to vanish.
+* **Degenerate pencils.** The [mixed discriminant detector](pencils/discriminant/) and its [rank-one extension](pencils/discriminant/CROSSING.md) identify a specific component at $h=2,M=9$ on the action page. Higher arrows and the value of the physical class on this component remain open.
+
+What remains at order four is to evaluate the combined marked heat and tree terms on the unrestricted tests and determine membership in the boundary image, or equivalently compute the corresponding closed seed class. The ranks of the detecting maps alone do not decide this. Run `bash origin-checks.sh` here for the new certificates, with Python 3.10 or later, NumPy with CPU OpenBLAS, SymPy and GCC with C++17 and OpenMP. This leaves the existing eight-input replay unchanged.
+
 ## The fourth coefficient
 
 Let $u=\hbar^2$, $I$ be the tree action, $Q_g=\{I,-\}$, and $\mathcal O_g=\mathcal O_2(I)$ the unrooted two-loop contact. For the unit curvature vertex $J$, second correction $K$ and third primitive $B$, the input equations are
