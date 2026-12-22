@@ -1,0 +1,3 @@
+# Independent replay
+
+All 38 staged hashes matched. Fresh exact executions reproduced both enlarged high-chart object streams and all eight widened low-shard streams. The four limiting replacements from 180 and ten additional replacements for the 160 proof independently matched their exact records. All six signed rational transfer checks passed. The unchanged row 7–8 bound comes from its immutable finite-and-tail certificates, not from extension of the new high chart. The complete narrow transfer is for this fixed protected family only. Original raw input is not distributed here. No threshold below 160 is claimed.
