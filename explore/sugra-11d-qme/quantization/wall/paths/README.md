@@ -98,3 +98,13 @@ The [ninth kernel test](nine.md) removes relations on the external gauge argumen
 The [eight-factor test](spin-eight.md) extends the bulk equations through **seven vectors**. The scalar Clifford trace no longer suffices by itself. The [oriented differential-operator hexagon](oriented.md) cancels the Hessian of the fourth trace against the spinor insertion, modulo a total boundary. This step has $(n,h,w,m)=(9,7,8,11)$, where $n$ counts determinants, $h$ vectors, $w$ field strengths and $m$ the auxiliary power. The [seven-factor test](spin-seven.md) solves the physical component $(9,9,7,12)$ by retaining the last singleton sector and the quintuple path. This gives the [sixth-order equation through seven field strengths](../../sixth.md).
 
 Run `bash spin.sh` from this directory for the rank and filtration tests.
+
+The [six-factor test](spin-six.md) extends the ninth bulk equation to eleven vectors. The two exterior triples can join through a seventh skew letter. The Pfaffian of the two metric currents turns that letter into a scalar, giving a covariant primitive and a primitive for the change in the projected wheel.
+
+## Determinant order ten
+
+In total degree twenty-five the point gauge classes start at nineteen. The [six- and five-vector calculations](vectors/) remove the lowest two entries after integration. At six vectors the commuting quadratic fields give $33192-489-32703=0$. The [four-plane reduction](skew4/) proves the spatial bounds needed to remove the four- and three-vector entries. Run the extra tests with
+~~~sh
+(cd vectors && bash replay.sh | cmp - replay.log)
+~~~
+The six-current calculation is by the independent reviewer `mt_orbit_review` and the vector and four-plane calculations are by `mt_scale_review`.
