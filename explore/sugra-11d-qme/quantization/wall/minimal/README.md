@@ -57,4 +57,4 @@ The last column omits zero source and the tests already covered by the order-sev
 
 ## Further evaluation
 
-The [two-vector calculation](../two18/) now verifies the remaining 48 positive blocks at eighteen letters on the two-vector support. In particular all three cokernel steps hold. For the kernel calculation at eighteen the required vector degree is three. The degree-two result alone gives no such assertion.
+The [two-vector calculation](../two18/) now verifies the remaining 48 positive blocks at eighteen letters on the two-vector support. In particular all three cokernel steps hold. For the kernel calculation at eighteen the required vector degree is three. On the bracket span the [three-vector calculation](../bracket18/) proves it on all 288 types of height at most eight and excludes larger heights by the stabilizer of a single coordinate. The kernel tests at nineteen, twenty and twenty-one letters remain.

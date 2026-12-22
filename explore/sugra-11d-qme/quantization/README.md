@@ -69,6 +69,23 @@ Test 4 contributes at most 0.10. Split it into ten checks of 0.01 each. Use the 
 | 4 through 9 | [Eliminate the remaining scalar classes](wall/paths/higher/integrated.md#the-possible-representations) at each of the six costs $6-m=0,1,2,3,4,5$ in the filtered equations, keeping every incoming and outgoing condition used |
 | 10 | [Treat cost six and deduce the integrated trace comparison](wall/paths/higher/integrated.md#exact-rank-test), including products and vector transport |
 
+### Inside the joint insertion test
+
+Test 6 contributes at most 0.10. On the route through the [smaller exceptional model](wall/minimal/), each of the following checks contributes 0.01. Solve the equations with the same lower choices, including all induced changes. The last check requires the combined identity of [order ten](wall/ten.md), with no unlifted source. A direct closed lift of the joint insertion completes test 6 without duplicate credit.
+
+| Check | Requirement |
+|---|---|
+| 1 | [Remove the three-vector kernel obstruction](wall/bracket18/) in the span of bracket substitutions at eighteen gauge letters |
+| 2 | Remove the two-vector kernel obstruction at nineteen letters |
+| 3 | Remove the one-vector kernel obstruction at twenty letters |
+| 4 | Remove the scalar kernel obstruction at twenty-one letters |
+| 5 | Complete the exceptional lift and remove the eighth wall defect with the induced bulk and ninth-order changes |
+| 6 | Construct a closed formal lift of the reflection-even pure restriction at nine through the required vector range |
+| 7 | Lift the coupled two-spinor equation at nine through two vectors, in every grade used by the contact |
+| 8 | Extend the same lift through five vectors |
+| 9 | Extend it through six vectors |
+| 10 | Prove formal closure of the joint insertion through seven vectors, retaining every internal colour |
+
 ## The equation at registration
 
 Write $g$ for the cubic coupling, $\hbar$ for the loop parameter, $u=\hbar^2$ and $\lambda$ for the coefficient of the five-field curvature interaction $J$. Use the branch with zero one-loop correction. The [class comparison](../curvature-coupling/third-order/comparison.md) requires
@@ -93,7 +110,7 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 39.5/100. Last complete order 35/100.** Tests 1 through 5 of the [next equation](wall/ten.md) are proved. The [scalar calculation](wall/paths/higher/integrated.md) closes the trace comparison at determinant ten. The joint lower wall insertion is still required. The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
+**Current subscore 39.51/100. Last complete order 35/100.** Tests 1 through 5 of the [next equation](wall/ten.md) are proved. The [scalar calculation](wall/paths/higher/integrated.md) closes the trace comparison at determinant ten. The [eighteen-letter comparison](wall/bracket18/) proves the first check for the joint lower wall insertion. Its next kernel condition is at nineteen letters. The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
 
 | Score | Field strengths | Vectors in the defect | Evidence |
 |---:|---:|---:|---|
