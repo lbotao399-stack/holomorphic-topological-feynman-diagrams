@@ -33,6 +33,7 @@ python3 -IB four-spin/mixed.py 997 | cmp - four-spin/mixed.log
 python3 -IB four-spin/cap.py | cmp - four-spin/cap.log
 python3 -IB four-spin/plane.py | cmp - four-spin/plane.log
 python3 -IB four-spin/plane.py 997 | sed '1s/997/1009/' | cmp - four-spin/plane.log
+bash four-spin/bundle.sh
 bash spin-nine/replay.sh
 echo 'Marked point weights, ordered theta and four-spinor checks verified'
 if [[ ${1:-} == --odd ]]; then
