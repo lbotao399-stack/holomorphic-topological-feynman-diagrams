@@ -1,12 +1,9 @@
-#!/usr/bin/env bash
-# Run in this directory. The only Python dependency is NumPy.
-set -euo pipefail
-export OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
-tempdir="$(mktemp -d)"
-trap 'rm -rf "$tempdir"' EXIT
-g++ -std=c++17 -O3 -Wall -Wextra spin.cpp -o "$tempdir/spin"
-for count in 1 2 3 4
-do
-    "$tempdir/spin" "$count" 8192 > "$tempdir/rows"
-    python3 -IB rank.py < "$tempdir/rows"
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+for program in one seven; do
+    "${CXX:-c++}" -O3 -std=c++17 "$program.cpp" -o "$tmp/$program"
 done
+"${PYTHON:-python3}" -IB verify.py "$tmp/one" "$tmp/seven" "${WORKERS:-3}"
