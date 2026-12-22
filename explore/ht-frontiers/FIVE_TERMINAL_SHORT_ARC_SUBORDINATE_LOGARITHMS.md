@@ -77,3 +77,13 @@ Select degrees (2,1,0) for d=1, or (3,2,1) for d=2. The separated output is
 d=1: [−11073/512, 12591/512, −3711/1024], sum −675/1024;
 d=2: [87197/2304, −65893/1536, 45317/4608], sum 153/32.
 Thus the s^-1 residue R₀ is the indicated sum times the positive B√q_* λ^−β, exactly nonzero. The actual normalized expansion contains −R₀ log(1+σ q_*) below the pole part; restoring the chord and analytic nonzero ℓ and √σ factors cannot remove it. These are physical noncoincident rational-circle examples, not claims about closed definite special values or rank.
+
+## Both exposed pins subdivided (d=0), and all-three comparison
+
+Use the same four distinct rational pins, now assigning both exposed pins (3±4i)/5 subdivided and both interior pins (4±3i)/5 direct. Inactive shares have total A=3 and their individual shape is 3/2. The two active weights multiply to [(1−x)²−u²]^−1/2 up to the constant already included in B. Averaging y signs, the only linear-degree terms in (x,w) are 1+x+w/(2Q₀), independently of the inactive asymmetry moments. The inactive Jacobian x²dx has factor (v²/b³)[1−4ηv+O(v²)]dv. Thus the radial multiplier's linear term before the beta average is (1/b−4η)v+w/(2Q₀). The Dir(3,1/2) mean (v/s,w/s)=(6/7,1/7) gives
+ρ(q*−s)=B s^(5/2)[1+(125/96)s+O(s²)],
+because 1/b−4η=25/18. Upon s=D/λ and multiplication by √q/√q_*=(1−D)^1/2, the density row is [1,1/3].
+
+With β=7/2, select numerator degrees (1,0) from the D^-9/2 and D^-7/2 Wick terms; the D^-5/2 term is already integrable at leading s. The two residue contributions after stripping B√q_* λ^−7/2 are (175/12)L² and −(25/2)L²+(15/2)L, respectively. Their sum is (25/12)L²+(15/2)L=−3645/1024 at L=−9/16. There is a genuine subordinate logarithm after the leading simple pole, with the physical direct chord and ℓ factor both nonzero. The calculation is at distinct rational coordinates throughout.
+
+For the same four rational pins, all exposed endpoint assignments are now witnessed: d=0,1,2 have respectively leading pole orders 1,2,3 and exact log residues after stripping their respective positive B√q_* λ^−β of −3645/1024, −675/1024, 153/32. The coefficient of log itself is the negative of the stated residue. These exclude a locally meromorphic/algebraic cut in all three examples. They do not by themselves exclude elliptic representations, since elliptic periods can also have logarithms, or prove any rank classification.
