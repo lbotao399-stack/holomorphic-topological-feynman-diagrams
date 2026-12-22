@@ -1,0 +1,3 @@
+# Explicit eventual fixed-source theorem
+
+The [quantified closure](EFFECTIVE_GLOBAL_SOURCE.md) proves one simple global maximum of the positive even-Poisson linked fixed-source elasticity for every lambda at least 2 exp(50000). The threshold is deliberately enormous. It quantifies the former qualitative eventual statement by estimating the left mode profile on a fixed complex disk, proving derivative convergence, and closing both real endpoint overlaps. The compact-source certificate through lambda sixteen is separate; the interval between sixteen and this sufficient threshold is not established by joining these packets. No conclusion follows for the full signed boundary observable.
