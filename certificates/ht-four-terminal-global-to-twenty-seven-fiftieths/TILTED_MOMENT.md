@@ -1,0 +1,3 @@
+# Separate source and density controls
+
+The finite omission estimates retain both Wallis moments and use the bound 1/(n+j+1)<=1/(n+1) before summing all n in the omitted m-tail, as in the prior exact packet. The exponential n-tail and rounding terms keep their separately justified bounds. The late scaled source again uses the conditional xi E[1-x]<61/100 estimate on the unchanged signed raw polynomial, while its y derivative has the certified panel-specific tilted bound. The early source retains the prior common displacement bound. The exact signed corners and losses, and independently the density shapes and both masses, are recorded in the accompanying receipts.
