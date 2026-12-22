@@ -1,0 +1,62 @@
+{
+  "model": "four-terminal original signed phase",
+  "cells": 174,
+  "interfaceNodes": 175,
+  "groups": 29,
+  "movingLeaves": 215,
+  "leafCounts": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    10,
+    6,
+    12,
+    12,
+    6,
+    12,
+    6,
+    6,
+    6,
+    7,
+    12,
+    12,
+    12
+  ],
+  "literalSeamPolicy": "selected accepted adjacent tubes contain the same checked small exact wall box",
+  "etaClosed": [
+    "49/240",
+    "115921/500000"
+  ],
+  "endpointT": [
+    [
+      "0.991352127770",
+      "0.991352155352"
+    ],
+    [
+      "0.998541872505",
+      "0.998541896971"
+    ]
+  ],
+  "seedCompactExactStringJSONLF_SHA256": "5029e3f26370fcc6d3497d0150bcf67269753cea8fdb3acc1dde1eaa499bf33f",
+  "pinnedAngularInputSHA256": "c181f3112f6b8b165727214f51c9a0273bb06851f09cc71fb8117cb155aeb413",
+  "finalGroup21RawStdout_SHA256": "52ad802a895c8a9db495d5993a0ad18cbee674b1271bbe38c249e6e212e1d95d",
+  "provenanceNotes": [
+    "Groups 0–4 independently cold-replayed.",
+    "All selected group coverage has clean successful proof receipts, using successfully matched partial replays for groups 6, 17 and 20.",
+    "For late groups 22–28 use successful author receipts as primary coverage; cold corroboration of the last cell/direct identity is separate."
+  ],
+  "scope": "finite strict negative-phase fold branch ending at the actual deep fold at epsilon=0.0375; no global root census along the strip or asymptotic endpoint inference"
+}
