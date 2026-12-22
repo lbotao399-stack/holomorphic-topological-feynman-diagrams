@@ -1,0 +1,21 @@
+# Endpoint-locked continuation of the protected A7 sign
+
+For the same individual held edge (6,7) and all other fixed inputs, \(A_7(\theta)<0\) on every real raw held width **\(\theta\in[0,17/4]\)**. This extends the [certified interval \([0,2]\)](../protected_A7_closed_low_band/README.md) by three closed sign intervals:
+\[
+[2,5/2],\qquad [5/2,13/4],\qquad [13/4,17/4].
+\]
+The remaining interval to the separate [certified high-width region](../INDIVIDUAL_PROTECTED_WIDTH_SIGN_FROM_130.md) is not settled here.
+
+Changing only a constant offset in the earlier primitive was insufficient. Instead, fix the full left endpoint coefficient matrix, fit only the new right matrix, and interpolate the two. In each interval, the physical coefficient of the primitive at either endpoint is the corresponding manifest entry divided by \(50\cdot10^6\). Independent comparison of the integer arrays confirmed that the right packet of each interval is exactly the left packet of the next, including the join with the preceding certificate at raw width 2.
+
+Use the previous four directions and \(h_{j,i}\) decomposition. For each patch the first and second weights in the table multiply the left and right integer coefficient arrays, producing \(Q_j\); add total derivatives of \(Q_j/(2s a^{3/2}d^7)\). The common denominator is \(4s a^{5/2}d^8\). 
+
+| Patch | Left weight | Right weight | \(s\) |
+|:---|:---|:---|---:|
+| [2, 5/2](200_250/) | \(5-2\theta\) | \(2\theta-4\) | \(25\cdot10^6\) |
+| [5/2, 13/4](250_325/) | \(13-4\theta\) | \(4\theta-10\) | \(75\cdot10^6\) |
+| [13/4, 17/4](325_425/) | \(17-4\theta\) | \(4\theta-13\) | \(100\cdot10^6\) |
+
+The determinants have strictly positive Boolean coefficients on each interval by the exact endpoint checks. The [preceding product majorant and zero-boundary proof](../protected_A7_signed_IBP_theta075_125/README.md) yields the exact integrated identity. Independent cold replay verified all \(65,610\) signed Bernstein guards in each interval, in addition to the endpoint packet hashes. This is a coefficient certificate for the corrected integral, not quadrature or a pointwise bound on the unmodified signed integrand.
+
+Run each script in ordinary Python mode with Python 3 and SymPy: `python3 check.py AFFINE_JSON LAYER_MANIFEST_JSON coefficients.json < U_LAYER_STREAM`. The reproducible authenticated computation of the input layers is unchanged. Raw layers are not embedded here.

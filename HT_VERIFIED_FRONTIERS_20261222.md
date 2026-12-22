@@ -31,3 +31,10 @@ These certificates use a mixture of exact algebraic reductions, explicit analyti
 - The actual signed protected A7 is strictly negative on the full [1/10, 32/25] band by [overlapping four-axis IBP certificates](explore/ht-frontiers/protected_A7_low_width_repair_chain/README.md); a separate proof reaches [all raw widths at least 130](explore/ht-frontiers/INDIVIDUAL_PROTECTED_WIDTH_SIGN_FROM_130.md). These and the near-zero range are not claimed to connect.
 - The four-terminal joint corner has a [matched compact real-phase crossover](explore/ht-frontiers/FOUR_TERMINAL_JOINT_CORNER_MATCHED_FINITE_PHASE.md) and a distinct [true far-left tail threshold drift](explore/ht-frontiers/FOUR_TERMINAL_JOINT_CORNER_CRITICAL_TAIL_DRIFT.md), neither of which is a global real-root census.
 - Native signed Gaussian J now has additional exact compact bands [0,1](explore/ht-frontiers/native_J_two_signed_bands/LOW.md) and [80,81](explore/ht-frontiers/native_J_two_signed_bands/HIGH.md). They are signed integral bounds, not pointwise positivity or a total bound.
+
+### Complete scoped sign and root statements
+
+- Actual fixed Gaussian native unit-cutoff [J is strictly positive](explore/ht-frontiers/native_J_complete_sign/README.md), with exact full-integral bound `0.181409286156587927 < J < 0.533954463481739071`. This is not an unrenormalized or pointwise sign.
+- The [four-terminal physical census](explore/ht-frontiers/four_terminal_matched_root_census/README.md) covers the whole real phase axis on compact matched ratio sets separated from the tail threshold, and in each bounded refined Watson window around the corrected threshold. It does not cover every moving ratio outside those regimes.
+- The [endpoint-locked IBP chain](explore/ht-frontiers/protected_A7_endpoint_locked_chain/README.md) gives strict (A_7<0) on ([0,17/4]) for the same protected ray. Its gap to the separate ([130,infty)) proof remains open.
+- The [actual distinct-pin N47 three-moment tune](explore/ht-frontiers/odd_antipodal_three_moment_N47/README.md) retains a strictly nonzero seventh coefficient and an order-eight pole. It is not a leading logarithm.
