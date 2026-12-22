@@ -13,11 +13,11 @@ def K():
     for rows in combinations(range(7), 5):
         J = tuple(i for i in range(7) if i not in rows)
         H = sum(rows) - 10
-        for z0, z1 in combinations_with_replacement(range(11), 2):
-            for z2 in range(z1, 11):
+        for z0, z1 in combinations_with_replacement(range(12), 2):
+            for z2 in range(z1, 12):
                 z = (z2, z2, z1, z1, z0, z0, 0)
                 a = tuple(z[i] + r - i + 2 for r, i in enumerate(rows))
-                if a[0] > 10 or a[-1] < 0:
+                if a[0] > 11 or a[-1] < 0:
                     continue
                 D = sum(z[i] for i in rows) - z2 - z1 - z0
                 g = tuple(z[i] + 5 + r - i for r, i in enumerate(J))
@@ -25,7 +25,7 @@ def K():
     return out
 
 
-def profiles(beta, q, high, target=TARGET, qc=0, extra=0):
+def profiles(beta, q, high, target=TARGET, qc=0, extra=0, shift=0):
     """E includes the current degree qc. Use extra=None for independent Pieri tests."""
     for j in range(q - 13 + beta):
         for k2, k3 in product((0, 1), repeat=2):
@@ -35,8 +35,8 @@ def profiles(beta, q, high, target=TARGET, qc=0, extra=0):
                 if high and n > 5:
                     continue
                 m = 18 - 2 * beta + j - 2 * n
-                A = (m + 1) // 2
-                C = m // 2
+                A = (m + 1) // 2 + shift
+                C = m // 2 - shift
                 if A < k2 or C < k3:
                     continue
                 for E in range(qc, max(2 * (q - 16) - qc, e) + 1):
