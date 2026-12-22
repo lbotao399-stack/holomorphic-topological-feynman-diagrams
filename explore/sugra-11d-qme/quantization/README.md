@@ -117,6 +117,23 @@ Keep the eleven-field-strength endpoint fixed. Each of the following results con
 | 9 | Produce a simultaneous auxiliary bulk solution through determinant eleven and power twelve |
 | 10 | Match the common physical coefficients and solve the eleven-field-strength equation |
 
+### The four-spinor source from 40.4 to 40.5
+
+Test 5 contributes at most 0.1. The ten steps below divide it into hundredths. Each is a joint assertion for the same lower fields, allowing changes with their full induced terms. A direct proof of the source comparison completes the test. A restriction on test configurations or an unproved formal lift earns no credit.
+
+| Check | Required proof |
+|---|---|
+| 1 | Remove the pure and two-spinor coefficients at nine through four vectors, including the single-triple coupling and the terms with several paths |
+| 2 | Determine the order-one operation on four spinors, including the formal Jacobi and chirality terms in the two-spinor output |
+| 3 | Resolve the actual homogeneous four-spinor coefficient at zero vectors for this operation |
+| 4 | Extend the same comparison through one vector |
+| 5 | Extend through two vectors |
+| 6 | Extend through three vectors |
+| 7 | Extend through four vectors |
+| 8 | Control the source in vector degree five, with the bracket substitution on the lower pair |
+| 9 | Include the outgoing equation in vector degree six |
+| 10 | Construct the required formal source and verify both identities in [the two-spinor comparison](wall/eleven.md#the-two-spinor-comparison-and-the-missing-term) |
+
 ## The equation at registration
 
 Write $g$ for the cubic coupling, $\hbar$ for the loop parameter, $u=\hbar^2$ and $\lambda$ for the coefficient of the five-field curvature interaction $J$. Use the branch with zero one-loop correction. The [class comparison](../curvature-coupling/third-order/comparison.md) requires
@@ -141,7 +158,7 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 40/100. Last complete order 35/100.** The [joint colour calculation](wall/spin21/) and [eighth wall lift](wall/full-eight.md) remove both defects through determinant eight. For that choice the [ninth bulk equation and two projected insertions](wall/ten.md#reduction-to-the-eighth-wall-equation) give a simultaneous bulk solution through determinant ten and power twelve. The [physical comparison](sixth.md) gives five simultaneous four-loop equations on arbitrary strict jets. This completes the 39 to 40 interval, including all its intermediate tests.
+**Current subscore 40.4/100. Last complete order 35/100.** The [joint colour calculation](wall/spin21/) and [eighth wall lift](wall/full-eight.md) remove both defects through determinant eight. For that choice the [ninth bulk equation and two projected insertions](wall/ten.md#reduction-to-the-eighth-wall-equation) give a simultaneous bulk solution through determinant ten and power twelve. The [physical comparison](sixth.md) gives five simultaneous four-loop equations on arbitrary strict jets. This completes the 39 to 40 interval, including all its intermediate tests.
 
 | Score | Field strengths | Vectors in the defect | Evidence |
 |---:|---:|---:|---|
@@ -165,6 +182,8 @@ The [fifth-order construction](fifth.md) adds five points for a common solution 
 The wall equation is an auxiliary test. [Heat contact consistency](wall/heat.md#the-two-identities) and the [calibration](wall/initial.md) fix the bulk coefficients. The [first orthogonal relation](wall/projection.md) admits a direct detection test. The [exceptional colour comparison](wall/sixteen/) goes further and removes the complete wall defect through determinant order six. At order seven the [kernel and cokernel argument](wall/seven.md#the-kernel-and-the-cokernel) detects the last independent bulk component at fourth order. [Returning to the physical coefficients](fourth.md#seven-fields-of-form-type) gives one solution of all four equations.
 
 The [orthogonal trace lift](wall/kernel/transport.md#consequence-for-the-order-seven-bulk-equation) and [exceptional colour comparison](wall/full-seven.md) now solve the full bulk and wall system through determinant order seven. At determinant order eight the [eight-current test](wall/eight.md) and the [determinantal resolution of the trace kernel](wall/paths/) solve the full bulk equation. The [ninth trace kernel](wall/paths/nine.md) and [internal half-spinor calculation](wall/paths/fifth.md) solve the remaining nine-form equation at fifth curvature order. The [return to the physical branch](fifth.md#one-choice-of-the-lower-coefficients) chooses the fourth and fifth primitives together.
+
+The [eleventh-order reduction](wall/eleven.md) proves tests 1 through 3 for the next equation. The [two-spinor kernel comparison](wall/paths/spin-ten/comparison.md) proves test 4. The four-spinor source in test 5 remains open.
 
 The remaining independent equation at $u^2=\hbar^4$ has [eleven two-forms and five vectors](sixth.md#the-remaining-independent-test). Its seven contributions include a four-loop contact on 22 vertices and the bracket of the curvature vertex with the fifth-order correction. The all-order points for positive scales, gauge comparison and symmetry remain contingent on the full local series.
 
