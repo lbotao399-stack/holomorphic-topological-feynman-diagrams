@@ -1,0 +1,14 @@
+finite_gauge_portable.py: OK
+axis_exterior_portable.py: OK
+axis_exterior_portable.json: OK
+upper_axis_slope_drift.py: OK
+upper_axis_slope_r64.py: OK
+upper_axis_slope_rootelim.py: OK
+512 (3.631494140625, 3.884881591796875) (5.583233338432249, 332.75572551504524)
+256 512 73.24854508509864 208.2108147862304
+128 256 62.92899265719071 222.13688069989132
+64 128 24.635476912791002 250.87559789424407
+PASS: positive root-conditioned derivative through r=64
+32 64 82.19571778707684 166.5892888548903
+16 32 53.885028873016566 214.03333819766738
+PASS root elimination enclosure, sign only if interval positive
