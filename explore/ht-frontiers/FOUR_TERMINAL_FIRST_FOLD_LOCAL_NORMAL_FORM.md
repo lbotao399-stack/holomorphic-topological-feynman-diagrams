@@ -101,3 +101,102 @@ splitting coefficient lower 52550260 /1e6
 splitting coefficient upper 62096983 /1e6
 
 ```
+
+## Exact narrow enclosure of the first fold phase
+At b=6/5 and every t in [.8151297,.8151298], exact directed Hξ at phase −7.00526735 is ≤−422·10^−15 and at −7.00524526 is ≥455·10^−15. Since Hξξ is strictly positive on the existing wider phase tube, its unique stationary phase χ(t) lies strictly between these new faces. In particular ξ_e is in that open interval, width 2.209·10^−5 (previously .25). Original normalizer and coordinates. No recomputation of the center witness, density atlas or source signs.
+
+Proof replay is the previous pinned U compiler and conservative common derivative error verbatim, followed by coefficient differentiation and exact one-dimensional Bernstein enclosures in k on each phase face. Bisection only selects rational faces; the final strict signs at exact rational decimals are asserted independently, so no interpolation or numerical candidate is used as a proof. Requires Python3 and scaled_u.json with exact SHA pinned in script. Independent exact replay passed.
+```python
+from fractions import Fraction as F
+from itertools import product
+from math import comb,factorial,lcm
+from functools import lru_cache
+from pathlib import Path
+from hashlib import sha256
+import sys,json
+r=Path(sys.argv[1]).read_bytes()
+assert sha256(r).hexdigest()=='c181f3112f6b8b165727214f51c9a0273bb06851f09cc71fb8117cb155aeb413'
+U=json.loads(r)
+UN=sum(F(abs(n),d) for terms in U for _,n,d in terms);assert UN==65084
+N,M,D,L=52,320,10,16
+q0=F(823,1000);qmax=F(33,40);radV=F(3,20)
+z=F(5,6);t0,t1=map(F,['.8151297','.8151298']);k0,k1=t0/(1+t0),t1/(1+t1)
+v0,v1=map(F,['-.15','.10'])
+qa,qb=(1+z)*k0,(1+z)*k1;assert F(4,5)<qa<=qb<qmax and q0<qmax
+radQ=max(abs(qa-q0),abs(qb-q0))
+Nf=factorial(N)
+W=[comb(2*i,i) for i in range(M+N+L+20)]
+pow4=[4**i for i in range(len(W))]
+mu=[F(a,b) for a,b in zip(W,pow4)]
+alpha=[(2*m+1)*mu[m] for m in range(M+1)]
+@lru_cache(None)
+def rawmoment(d,i):
+ ell=lcm(*(d+n+1 for n in range(N+1)))
+ weights=[(-7)**n*(Nf//factorial(n))*(ell//(d+n+1))*pow4[N-n] for n in range(N+1)]
+ return [alpha[m]*F(sum(w*W[i+m+n] for n,w in enumerate(weights)),Nf*ell*pow4[N+i+m]) for m in range(M+1)]
+@lru_cache(None)
+def centered(d,i):
+ C=rawmoment(d,i)
+ return [sum(C[m]*comb(m,e)*q0**(m-e) for m in range(e,M+1)) for e in range(D+1)]
+@lru_cache(None)
+def Kraw(d,i):
+ B=centered(d,i)
+ return [sum(B[e]*comb(e,k)*(1+z)**k*(-q0)**(e-k) for e in range(k,D+1)) for k in range(D+1)]
+P={}
+for j,u in enumerate(U):
+ terms={}
+ for (ix,iz,ik),n,d in u:terms[ix,ik]=terms.get((ix,ik),0)+F(n,d)*z**iz
+ for (ix,ik),val in terms.items():
+  if not val:continue
+  for ell in range(L+1):
+   Wk=Kraw(j+ell,ix+ell)
+   for a in range(j+1):
+    c=val*F(comb(j,a)*(-7)**(j-a),factorial(ell))
+    for k,w in enumerate(Wk):
+     ij=ik+k,ell+a;P[ij]=P.get(ij,0)+c*w
+def bern(J):
+ deg=(max(i for i,j in J),max(j for i,j in J))
+ for axis,dd in enumerate(deg):
+  a,b=((k0,k1),(v0,v1))[axis]
+  C=[[sum(F(comb(g,c)*comb(h,c),comb(dd,c))*a**(g-c)*(b-a)**c for c in range(min(g,h)+1)) for g in range(dd+1)] for h in range(dd+1)]
+  J={ix:sum(J.get(ix[:axis]+(n,)+ix[axis+1:],0)*C[ix[axis]][n] for n in range(dd+1)) for ix in product(*(range(d+1) for d in deg))}
+ return min(J.values()),max(J.values())
+qR=sum(alpha[m]*m*comb(m-1,D)*qmax**(m-1-D) for m in range(D+1,M+1))*radQ**D
+qTail=F((2*M+3)*(M+2))*qmax**M/(1-F(84,100))
+assert F((2*M+5)*(M+3),(2*M+3)*(M+2))*qmax<F(84,100)
+eR=F(7**(N+1),factorial(N+1))
+vR=radV**(L-1)/factorial(L-1)/(1-radV/L)
+err=2**14*UN*(qR+qTail+(eR+vR)/(1-qmax)**4)
+
+# Monotonic H_xi in phase is already independently certified on the full tube.
+J={(i,j-1):j*w for (i,j),w in P.items() if j}
+def atv(v):
+ return {i:sum(w*v**j for (kk,j),w in J.items() if i==kk) for i in range(max(i for i,j in J)+1)}
+def kbern(poly):
+ d=max(poly)
+ return [sum(poly[g]*sum(F(comb(g,c)*comb(h,c),comb(d,c))*k0**(g-c)*(k1-k0)**c for c in range(min(g,h)+1)) for g in poly) for h in range(d+1)]
+def at(v):
+ C=kbern(atv(v))
+ return min(C)-err,max(C)+err
+# Conservative bisection twice: lower accepted negative and upper accepted positive.
+e=[]
+for high in (False,True):
+ l,r=v0,v1
+ for _ in range(23):
+  m=(l+r)/2
+  a,b=at(m)
+  if high:
+   if a>0:r=m
+   else:l=m
+  else:
+   if b<0:l=m
+   else:r=m
+ e.append(r if high else l)
+g=10**8
+lo=F((g*(e[0]-7)).__floor__(),g);hi=F((g*(e[1]-7)).__ceil__(),g)
+a,b=at(lo+7);c,d=at(hi+7)
+print('H_xi uniform phase bracket',lo,hi,float(lo),float(hi),flush=True)
+print('directed signed faces ×1e15',(10**15*b).__ceil__(),(10**15*c).__floor__(),flush=True)
+assert b<0<c
+```
+Output: H_xi uniform phase bracket -140105347/20000000 -350262263/50000000; directed signed faces ×1e15 -422 455.
