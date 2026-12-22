@@ -1,0 +1,17 @@
+# Explicit three fixed scalar cutoff levels for an actual scalene family
+
+Use the physical intrinsic cutoff a=exp(−2|h_0|), and the proved local physical endpoint coordinates (c1,c2,gamma), with 0<c1<c2 when both lobes are active. Existence of these coordinates follows from the nonzero 2×2 radial/e Jacobian; label consistently with upper branch. For each sufficiently small s>0 choose the genuine source by
+    (c1,c2,gamma)=(s/2,s,pi/4).
+The two cutoffs differ, so this actual triangle has unequal legs; e of the matching local source is nonzero. In the experiment at that source, hold these three cap levels FIXED while varying shape:
+    a_i=s z_i, z=(3/5,7/10,4/5).
+Each lies in the upper lobe's exclusive region with margins at least s/10 to either active endpoint. Use as responses log F(a_i), where F is the phase-free capped-to-uncapped positive scalar ratio. These three fixed, distinct, finite levels yield an invertible exact physical inverse for all sufficiently small s>0. There is no certified numerical cutoff s0 from this asymptotic argument.
+
+Proof. Let p=9/2 and b(z)=∫_z^1 T²(1−T)^(3/2)dT, with m(z)= [∫_z^1 T³(1−T)^(3/2)dT]/b(z). The exact numerator in the exclusive interval has the expansion
+    N_2(a)=G_2(0)c2^p b(z)[1+c2 K_2(0)m(z)+O(c2²)], z=a/c2,
+where K_2(0)=G_2'(0)/G_2(0) and all shape derivatives of the O term are uniformly controlled in endpoint coordinates before varying z. At fixed a, differentiation in c2 gives z'=-z/c2, with remaining terms elementary bounded near the selected z_i. The exact denominator is I_tot=G_1(0)c1^p b(0)+G_2(0)c2^p b(0)+O(s^(p+1)); the positive G_j are analytic and agree on the equal-leg line, so G_1-G_2=O(s) on the chosen family, also after partial gamma differentiation holding c1,c2. The two numerator factors log G_2(0)−log I_tot and p log c2 are common to the three responses. The logarithms themselves are defined because the three F values tend to strictly positive constants.
+
+Consider the log-response Jacobian with columns scaled by s,s,1/s (variables c1,c2,gamma). Subtract first row from rows 2 and 3. The first column tends to a nonzero common constant in the original matrix, namely −p(1/2)^(p−1)/(1+(1/2)^p), and zero in differenced rows. Its differenced entries before limit are O(s²). The second differenced column tends to d(z_i)−d(z_1), where d(z)=−z b'(z)/b(z). The third differenced column tends to (T K)[m(z_i)−m(z_1)] because ∂gamma at fixed endpoints tends to the common physical tangent T at the reference. K_2(0) and K_2(c2) have the same limiting gamma derivative. The un-differenced third column after scaling is bounded: G_1 and G_2 share their leading equal-leg gamma log derivative, exactly cancelling that of the denominator, and all other gamma terms are O(s). Hence the limit of the determinant is the above nonzero first-column constant times T K times the 2×2 determinant checked below. T K is already rigorously in (33.28,42.25). This proves a nonzero limiting determinant and thus invertibility for all sufficiently small positive s. In particular the scaled Jacobian and its inverse have bounded norms as s→0, giving linearized weighted control max(|dc1|/s,|dc2|/s,s|dgamma|)≤C||d log F||. The opening direction degrades like 1/s; this is a conditioning statement, not a noise threshold or a uniform radius claim.
+
+Exact rational cold guard for the universal shape comparison (independently replayed):
+
+Run `python 63-check-explicit-scalar-design.py` for the exact arithmetic check.
