@@ -48,7 +48,7 @@ Keep the nine-field-strength endpoint fixed. On the [determinant-ten route](wall
 |---|---|
 | 1 | [Eliminate three or more vector arguments](wall/paths/skew4/) in the degree-twenty-five trace obstruction, including [the six-vector entry](wall/paths/vectors/) |
 | 2 | [Eliminate two vectors and the remaining products of cycles](wall/paths/higher/cycles.md) |
-| 3 | Resolve the one-vector term |
+| 3 | [Resolve the one-vector term](wall/paths/higher/coupled.md) |
 | 4 | Resolve the scalar integral, giving the required trace comparison |
 | 5 | [Remove the one- and three-vector bulk terms at ten](wall/ten.md#the-first-two-components) with the common lower solution |
 | 6 | Lift the combined lower wall insertion as a closed formal cochain through seven vectors, or cancel it there |
@@ -81,7 +81,7 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 39.3/100. Last complete order 35/100.** Tests 1, 2 and 5 of the [next equation](wall/ten.md) are proved. The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
+**Current subscore 39.4/100. Last complete order 35/100.** Tests 1, 2, 3 and 5 of the [next equation](wall/ten.md) are proved. The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
 
 | Score | Field strengths | Vectors in the defect | Evidence |
 |---:|---:|---:|---|

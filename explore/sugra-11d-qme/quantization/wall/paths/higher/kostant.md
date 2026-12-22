@@ -61,7 +61,7 @@ $$
  24&11&(3)&3&2&7&(7,7,7,7,6),\ (8,7,7,6,6)
 \end{array}
 $$
-The third row vanishes also by the [five-omission argument](../skew4/#the-exceptional-exterior-degree-five). In the second row the spectator and $\Theta^2$ together contribute the exterior fourth power. Use the frame test at $(n,m,d,L)=(7,2,6,(4))$. Its slack is zero. The only colours are invariant, since $\Theta$ is a scalar. Adjoining the raising operator on weight zero to the differential and stabilizer equations gives rank $1620$ on $1620$ columns. Thus this row vanishes as well. The one-vector test still requires the last two rows.
+The third row vanishes also by the [five-omission argument](../skew4/#the-exceptional-exterior-degree-five). In the second row the spectator and $\Theta^2$ together contribute the exterior fourth power. Use the frame test at $(n,m,d,L)=(7,2,6,(4))$. Its slack is zero. The only colours are invariant, since $\Theta$ is a scalar. Adjoining the raising operator on weight zero to the differential and stabilizer equations gives rank $1620$ on $1620$ columns. Thus this row vanishes as well. The [mixed joining](coupled.md) resolves the last two rows.
 
 The [receipt](profiles.log) also lists the scalar candidates and checks the low-degree inequalities on the indicated profiles at determinant orders nine and eleven. At eleven the rectangular calculation here does not test omissions seven or eight. Run
 ~~~sh
