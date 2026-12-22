@@ -1,0 +1,24 @@
+# All-mode exact Bernstein right-end mask and last active entry
+
+Use physical Bernstein row of degree d=n+3, n=2j. The exact integer conversion is
+ G_j(i)=Σ_(k=0)^n binom(n,k)(−2)^k P(k,i+1)(d−i)_(descending n−k),
+ β_(j,r)=96(−1)^r Δ^r G_j(0)/(5 d!).
+We prove deg G_j=j+1 with an explicit nonzero leading coefficient. Therefore the last j+2 coefficients vanish identically and the last active coefficient has an exact positive value. No sign is inferred for the other coefficients.
+
+## Uniform top coefficient degree for the native P row
+
+Let L=k+1 and use the original Mellin summation over K+h+l+N=L, m=K+h+N. Before deletion, its subtraction-of-2s roots consist of H families with K and h+N entries, and I families with K+h and N entries; the l factors instead add 2s, with the original extra factor 2^l. The common deleted H roots 2,4,…,2d_h and I roots 3,5,…,2d_i+1 together are exactly the consecutive integers 2,…,m+1. Use the original denominator K+h+l+1=L−N+1. Extract from each product its leading monomial, including signs, and expand in 1/s. The product's p-th formal log coefficient is a signed sum of p-th root powers divided by −p·2^p. Each finite arithmetic-progression power sum is polynomial in the label lengths of total degree at most p+1, including the consecutive deleted block of length m. Hence the r-th reversed coefficient is polynomial in K,h,l,N of total degree at most 2r; its homogeneous degree-2r part is Q^r/r!, where Q is the degree-2 part of the first reversed log. Direct summation of the arithmetic progression top terms gives
+ Q=−[K²+(h+N)²+(K+h)²+N²−l²−m²/2]/2.
+All formal expansions are finite at each order and do not invoke a convergence or positivity assumption.
+
+After leading factor 2^(−L) s^L is extracted, leading multinomial weights on K,h,l,N are respectively −1,−1,+2,−1. Fix a=L−N. Expand a polynomial of total degree at most 2r in falling-factorial monomials (K)_u (h)_v (l)_w N^p, with u+v+w+p≤2r. The signed multinomial sum with variables K,h,l preserves only a=u+v+w: its factorial moment is (a)_(u+v+w)(−1)^u(−1)^v2^w(−1−1+2)^(a−u−v−w). After multiplying the outer selection binom(L,a), sign (−1)^(L−a), and denominator 1/(a+1), and dividing by (−1)^L, the resulting polynomial in L has degree ≤a+p≤2r. This also covers a>L by the vanishing binomial coefficient on nonnegative integers L<a. At r=0 only N=L survives and the normalized leading factor is (−1)^L2^(−L)s^L exactly. For homogeneous degree 2r, the same factorial argument acts by replacing K,h,l,N by λL,λL,−2λL,L and integrating λ from 0 to 1; indeed a! binom(L,a) has leading L^a, the signs yield (1,1,−2), and 1/(a+1)=∫λ^a. Under this substitution Q=−3L²/4 independent of λ. Thus the coefficient of k^(2r) in the r-th reversed P coefficient is (−3/4)^r/r!. Using L=k+1 does not change that leading k-degree.
+
+## Forming the physical row
+
+Replacing s by i+1 retains the degree≤2r property and highest degree coefficient: shift-induced binomial factors have degree at most the shift order, strictly smaller than twice that order for a nonzero shift. The other factor in G_j, (d−i)_(descending n−k), normalized with leading (−1)^(n−k)i^(n−k), has roots d,d−1,…,k+4. For fixed n the p-th power sum has k-degree ≤p+1. Its first log term is minus the sum of those roots, with quadratic highest term +k²/2. After multiplication, the r-th reversed coefficient is therefore polynomial with k-degree ≤2r and highest coefficient (−1/4)^r/r!: the homogeneous first-log combination is −3k²/4+k²/2. The normalized signed weights in G_j are −(−1)^k binom(n,k)/2, since n is even. The nth finite difference annihilates degrees <n. Thus all reversed coefficients with r<j vanish; at r=j, the finite difference equals n! times the leading coefficient because n is even. This yields
+ [i^(j+1)]G_j = (−1)^(j+1)(2j)!/[2·4^j·j!],
+ β_(j,j+1)=48(j+1)(2j)!/[5(2j+3)!4^j]>0,
+ β_(j,r)=0 for r≥j+2.
+The factoring statement is exactly ρ_j(X)=(1−X)^(j+2)g_j(X) with deg g_j≤j+1 and g_j(1)>0. It follows because β_(j,j+1)>0 multiplies a basis element with that lowest endpoint order, and terms with r<j+1 vanish to higher order. This does not establish the lower-index Bernstein signs or any whole-width stationary result.
+
+The last active coefficient formula was cross-multiplied against all 51 independently authenticated physical rows j=0…50, 51/51 exact matches. Run `node check_native_bernstein_bank.cjs`; it regenerates every mode through j=50 and independently compares the endpoint mask and exact coefficient in each row. Independent cold replay passed with 101 Mellin rows, 5454 entries, 8 direct anchors and 2754 physical Bernstein coefficients. All coefficients through j=50 are nonnegative, but no all-mode positivity is inferred. Earlier positive-ρ_j appendices may supply a separate positivity theorem; no such theorem is used here.
