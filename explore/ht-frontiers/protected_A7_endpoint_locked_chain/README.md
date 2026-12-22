@@ -39,3 +39,7 @@ Independent exact replay passed the frozen new patches [\(41/4\le\theta\le12\)](
 ### Raw widths fourteen to 33/2
 
 The next [endpoint-locked patch](1400_1650/) keeps the \(\theta=14\) endpoint vector unchanged entry by entry and uses weights \(33-2\theta,2\theta-28\) with \(s=125\cdot10^6\). Independent cold replay verified the determinant endpoint tests and every one of the 65,610 exact Bernstein guards on the full closed patch. Thus the strict negative physical sign holds on **\([0,33/2]\)**; the gap \((33/2,130)\) to the separate high-width proof remains open.
+
+### Endpoint lock through nineteen
+
+The [closed \([33/2,19]\) patch](1650_1900/) uses endpoint weights \(38-2\theta\), \(2\theta-33\) with \(s=125\cdot10^6\). Left endpoint continuity was checked entry by entry, and independent exact replay passed the determinant endpoint guards and all 65,610 sign gates. Strict negativity on this ray now holds throughout \([0,19]\); the unresolved middle gap is \((19,130)\).

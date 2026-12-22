@@ -32,3 +32,7 @@ The [adaptive nonpositive phase estimate](VANISHING_RATIO_NEGATIVE_BRIDGE.md) an
 ### Uniform two-parameter completion
 
 The [divergent-ratio proof](DIVERGENT_RATIO_AXIS.md) shows that when \(\lambda\to\infty\), \(\epsilon\to0^+\), and \(\delta\to0^+\), only the old simple positive root survives, without requiring \(\log(1/\delta)\sim1/\epsilon\). Together with the vanishing and compact ratio results, it gives the [complete six-row phase census in a common two-parameter rectangle](JOINT_RECTANGLE_CENSUS.md). There is no rate condition coupling \(\epsilon\) and \(\delta\) within this rectangle. Its cutoff is existential, not numerical; the theorem is for this graph and joint corner, not arbitrary paths with \(\eta\le1/6\) or nonreal roots.
+
+### Independent subcritical physical side
+
+For \(0<\eta\le1/6\) and sufficiently small \(\delta\), the [subcritical physical proof](SUBCRITICAL_AXIS.md) gives exactly one simple positive root on the whole real phase axis, uniformly in that \(\eta\) range. This includes the phase parameter \(\eta=1/6\) and does not use a supercritical limit argument. The \(\eta=0\) angular value is a limiting boundary, not a separately normalized physical claim.
