@@ -222,18 +222,19 @@ def paths(q, m, full):
                     for k in range(3):
                         zcount = 2 * m + 2 + j - k
                         for H in range(budget + 1):
-                            for ws in marks(budget - H):
-                                d0 = (
-                                    q
-                                    - ell
-                                    - j
-                                    - m
-                                    + k
-                                    - 2 * s
-                                    - 4 * r
-                                    - sum(t[0] - 1 for t in ws)
-                                )
-                                for zz in range(6 if full else 1):
+                            # A ZZ singleton has no head and costs one unit.
+                            for zz in range(min(5, budget - H) + 1 if full else 1):
+                                for ws in marks(budget - H - zz):
+                                    d0 = (
+                                        q
+                                        - ell
+                                        - j
+                                        - m
+                                        + k
+                                        - 2 * s
+                                        - 4 * r
+                                        - sum(t[0] - 1 for t in ws)
+                                    )
                                     y = zcount - sum(t[2] for t in ws) - 2 * zz
                                     if 0 <= y <= 10:
                                         yield ell, j, s, r, k, H, ws, d0, zz, y
