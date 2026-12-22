@@ -102,11 +102,11 @@ def filtrations():
             for j in range(6):
                 weight = (P + 2 * (h + 5) + w) // 2 + 4 * (h + j) + 2 * w + j
                 assert weight == 5 * (n + h + j) > 5 + 4 * (h + j)
-            if n <= 5:
+            if n <= 6:
                 terms.append(w)
             if m in (5, 6) and n > 5:
                 assert m + 9 - w <= 8
-        print("power", m, "auxiliary form counts, 2 <= n <= 5", terms)
+        print("power", m, "auxiliary form counts, 2 <= n <= 6", terms)
     # Order m=8, all potential numbers in the polynomial criterion.
     for w in (1, 3, 5, 7, 9, 11):
         n = order(8, w)

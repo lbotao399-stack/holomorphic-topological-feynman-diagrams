@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
-for name in heat branch extension
+for name in heat branch extension radial projection
 do
     python3 -IB "$name.py" | cmp - "$name.log"
     printf '%s passed\n' "$name"

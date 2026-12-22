@@ -45,16 +45,16 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 10/100.** The [one-wall construction](wall/) gives simultaneous polynomial solutions of the first two fourth-order equations on unrestricted momenta. Each earns five points. The calibrated interaction through third order has a positive-scale construction and an explicit residual symmetry action. Full-series credit remains contingent on the local equation.
+**Current subscore 15/100.** The [one-wall construction](wall/) gives simultaneous polynomial solutions of the first three fourth-order equations on unrestricted momenta. Each earns five points. The calibrated interaction through third order has a positive-scale construction and an explicit residual symmetry action. Full-series credit remains contingent on the local equation.
 
 | Fourth-order form count | Inverse determinant exponent | Status | Points |
 |---:|---:|---|---:|
 | 1 | 4 | [Solved on all jets](wall/branch.md#eighth-power) | 5 |
 | 3 | 5 | [Solved with the same one-form choice](wall/branch.md#eighth-power) | 5 |
-| 5 | 6 | Open | 0 |
+| 5 | 6 | [Solved by lifting the wall consistency equation](wall/projection.md) | 5 |
 | 7 | 7 | Open | 0 |
 
-The [wall consistency identity](wall/heat.md#the-two-identities) combines the bulk and wall defects. The [lower-order comparison](wall/branch.md#the-first-six-powers) removes auxiliary terms before reading off the bulk equations. The [extension argument](wall/extension.md) controls the low-vector-degree tail using a single resonance. The 15-gauge colour space has an extra summand, so continuing the wall calculation beyond the stated range requires another argument.
+The [wall consistency identity](wall/heat.md#the-two-identities) combines the bulk and wall defects. The [lower-order comparison](wall/branch.md#the-first-six-powers) removes auxiliary terms before reading off the bulk equations. The [extension argument](wall/extension.md) controls the low-vector-degree tail using a single resonance. The [sixth determinant equation](wall/projection.md) uses an exact projection of the consistency equation. The [seven-pair determinant](wall/radial.md) removes the first possible orthogonal trace relation. At the next order one must control the discarded part of the wall defect or solve the seven-form equation independently.
 
 * The [residual action](residual.md) is obtained by eliminating 22 pairs from the twisted super-Poincaré algebra. The ternary bracket on one residual supercharge and two rotations is required by a [four-input identity](residual.md#a-test-on-four-inputs). The membrane four-cocycle induces the central three-bracket with no further central terms. The coherent identities preserve any obstruction class at the origin by a split injection.
 * The [heat calculation](scales.md) treats arbitrary smooth compactly supported external fields, the full linear differential, changes of scale and continuous families of flat heat metrics. The calculation is coefficientwise and keeps the physical vacuum fixed.
