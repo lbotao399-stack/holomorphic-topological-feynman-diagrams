@@ -20,4 +20,13 @@ Replay `python check.py AFFINE_JSON LAYER_MANIFEST_JSON coefficients.json < U_LA
 
 ## What this resolves
 
-For this held width, four exact total derivatives turn the signed integrand into a strictly sign-definite integral without evaluating its period. This is an integrated certificate, not a pointwise sign assertion on the original integrand. The proof at one width does not close the gap to the existing high-width sign interval.
+For this held width, four exact total derivatives turn the signed integrand into a strictly sign-definite integral without evaluating its period. This is an integrated certificate, not a pointwise sign assertion on the original integrand. The neighboring interval proved below does not close the gap to the existing high-width sign interval.
+
+
+## Certified closed held-width interval
+
+The same integer weights define each Q_j using the active-coordinate coefficients of the full U(x, θ), so Q_j is now polynomial in θ. The boundary and integrability proofs continue to hold uniformly on the compact θ interval. The corrected P has held-width degree at most eight, since both determinants are affine in θ, U and all Q_j have held-width degree at most six, and the derivatives in P are active-width derivatives.
+
+The [interval replay](check_interval.py) forms P exactly at nine integer held widths and recovers its shifted θ polynomial using exact integer finite differences. At each of the 6,561 active monomials it verifies that all nine degree-eight Bernstein coefficients in θ on **[49/50, 51/50]** are strictly positive. The expansion is exact and includes both endpoints. Thus the full physically signed A7 is strictly negative at every real held width in this interval, without numerical quadrature. The independent cold replay passed the fixed-width and interval guards on the same pinned inputs. This is not a broader interval or a derivative certificate.
+
+Run `python check_interval.py AFFINE_JSON LAYER_MANIFEST_JSON coefficients.json < U_LAYER_STREAM` with the identical inputs used by the fixed-width checker.
