@@ -11,3 +11,5 @@ The [combined Gaussian/Radau dual](COMBINED_DUAL.md) minimizes the full cubic pr
 The [two-parameter all-scale N7 family](N7_LEADING_LOG_FAMILY.md) keeps the leading logarithm for every (x>0) and every separation ratio (2le Rle4). This is a distinct-pin family, not a first-existence or general-N claim.
 
 The [ratio-four N11 family](N11_RATIO_FOUR_LOG_FAMILY.md) has a different physical allocation from the known ratio-nine example. Exact cubic-scale monotonicity, atom splitting and a strict A=5 fifth coefficient produce a leading log after the two exact cancellations. Run `python3 check_n11.py` for independent arithmetic; the admissible nonzero splitting size is existential.
+
+For the ratio-four N11 family the [finite distinct splitting radius](N11_EXPLICIT_DISTINCT_RADIUS.md) makes the existence quantitative: for (0<etale1/3000), a unique (xin[1,6/5]) tunes the cubic and retains the strict fifth sign. Exact interval bounds replace the previous existential small-split step; no statement about arbitrary N11 is inferred.
