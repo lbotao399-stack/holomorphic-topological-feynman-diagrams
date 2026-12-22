@@ -27,3 +27,7 @@ The fourth patch [\(17/4\le\theta\le5\)](425_500/) uses weights \(20-4\theta\) a
 ### Raw widths five to seven
 
 Two additional frozen endpoint patches [\(5\le\theta\le6\)](500_600/) and [\(6\le\theta\le7\)](600_700/) pass independent exact replay of all 65,610 signs each. The two endpoint weights are \(6-\theta,\theta-5\) and \(7-\theta,\theta-6\), respectively, and both use \(s=25\cdot10^6\). The left-to-previous-right coefficient arrays again agree entry by entry at each seam. This gives strict negativity throughout \([0,7]\), leaving the separate \((7,130)\) gap open.
+
+### Raw widths seven to 41/4
+
+The next two closed endpoint-locked patches are [\(7\le\theta\le17/2\)](700_850/) and [\(17/2\le\theta\le41/4\)](850_1025/). Their weight pairs are \(17-2\theta,2\theta-14\) and \(41-4\theta,4\theta-34\), with \(s=75\cdot10^6\) and \(s=175\cdot10^6\), respectively. The physical primitive coefficient scaling at each seam is unchanged: the canonical shared endpoint vectors agree entry by entry. Independent exact checks passed all \(65,610\) Bernstein guards on each full interval, with explicit positivity tests for both determinants. This gives the connected physical sign certificate **\(A_7(\theta)<0\) on \([0,41/4]\)**. The gap between \(41/4\) and the separate high-width range starting at raw 130 remains open.
