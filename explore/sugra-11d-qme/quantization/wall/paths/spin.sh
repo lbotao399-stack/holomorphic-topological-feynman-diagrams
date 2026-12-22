@@ -9,3 +9,6 @@ python3 -IB spin-secondary.py 997 | sed '1s/997/1009/' | cmp - spin-secondary.lo
 echo 'Both secondary frame calculations verified'
 python3 -IB spin-count.py | cmp - spin-count.log
 echo 'Spinor filtration verified'
+python3 -IB spin-eight.py | cmp - spin-eight.log
+python3 -IB oriented.py | cmp - oriented.log
+echo 'Eight-current and oriented simplex tests verified'
