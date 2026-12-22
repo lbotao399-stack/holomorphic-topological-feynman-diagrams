@@ -31,3 +31,7 @@ Two additional frozen endpoint patches [\(5\le\theta\le6\)](500_600/) and [\(6\l
 ### Raw widths seven to 41/4
 
 The next two closed endpoint-locked patches are [\(7\le\theta\le17/2\)](700_850/) and [\(17/2\le\theta\le41/4\)](850_1025/). Their weight pairs are \(17-2\theta,2\theta-14\) and \(41-4\theta,4\theta-34\), with \(s=75\cdot10^6\) and \(s=175\cdot10^6\), respectively. The physical primitive coefficient scaling at each seam is unchanged: the canonical shared endpoint vectors agree entry by entry. Independent exact checks passed all \(65,610\) Bernstein guards on each full interval, with explicit positivity tests for both determinants. This gives the connected physical sign certificate **\(A_7(\theta)<0\) on \([0,41/4]\)**. The gap between \(41/4\) and the separate high-width range starting at raw 130 remains open.
+
+### Extension to raw width fourteen
+
+Independent exact replay passed the frozen new patches [\(41/4\le\theta\le12\)](1025_1200/) and [\(12\le\theta\le14\)](1200_1400/). The weight pairs are \(48-4\theta,4\theta-41\) and \(14-\theta,\theta-12\), with \(s=175\cdot10^6\) and \(s=50\cdot10^6\), respectively. Both left vectors match the previous right vectors exactly, and all \(65,610\) exact guards per patch pass. This gives the connected strict negative sign **\([0,14]\)**. The true gap to the separate high-width range beginning at 130 remains \((14,130)\).

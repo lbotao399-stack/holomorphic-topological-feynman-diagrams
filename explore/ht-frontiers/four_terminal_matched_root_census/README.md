@@ -24,3 +24,7 @@ python3 check_jet.py "$D"
 ### Adjacent regime \(\lambda\to0\)
 
 The [born positive root](VANISHING_RATIO_LOCAL.md) is uniquely simple on its fixed multiplicative window with \(\xi=\lambda^{-1}-1/2+o(1)\), without a restriction on the rate of vanishing. No root remains at bounded phase, and the other old positive root is separate. When \(\epsilon^2\le\lambda\to0\), the [real-axis extension](VANISHING_RATIO_FULL_AXIS.md) proves these are exactly the two real roots. The all-rate local result does not assert a global count for \(\lambda<\epsilon^2\).
+
+### Full adjacent census at arbitrary vanishing rate
+
+The [adaptive nonpositive phase estimate](VANISHING_RATIO_NEGATIVE_BRIDGE.md) and [relative-error positive phase bridge](VANISHING_RATIO_ARBITRARY_AXIS.md) remove the former rate restriction for the full-axis statement. For every \(\lambda\to0\) on the stated joint path, including super-exponentially small ratios, there are exactly two simple real roots and both are positive. The older polynomial-rate proof remains a simpler subcase. No conclusion for \(\lambda\to\infty\) is inferred here.

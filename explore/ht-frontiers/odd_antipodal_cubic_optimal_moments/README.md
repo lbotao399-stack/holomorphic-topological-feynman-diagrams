@@ -1,0 +1,5 @@
+# Finite cubic obstructions from positive-slope moments
+
+For the physical odd antipodal cut with exactly one exposed direct attachment, the exact finite \(K_3\) expression on \(K_1=0\) gives [a simple maximum-slope obstruction](../ODD_ANTIPODAL_CUBIC_SLOPE_RATIO_OBSTRUCTION.md). The [positive moment bound](FINITE_MOMENT_LOWER.md) strengthens it without clustering the negative levels. The [optimal positive envelope](OPTIMAL_POSITIVE_ENVELOPE.md) uses size-biased positive slopes; a quadratically Hermite-tangent bound, sharp at its auxiliary two-atom law, resolves a distinct actual N15 configuration the previous finite inequality cannot decide.
+
+The optimality is for the auxiliary moment problem on the stated support, not for arbitrary finite physical group constraints. A failing lower bound is only inconclusive; the new positive lower bound forces \(K_3\ne0\). The physical effect is a preceding order pole, not a leading logarithm. Run `python3 check.py` for the independent exact rational replay of the displayed distinct-pin example.
