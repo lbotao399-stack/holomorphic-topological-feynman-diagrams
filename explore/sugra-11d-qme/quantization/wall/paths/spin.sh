@@ -18,3 +18,9 @@ python3 -IB spin-six.py | cmp - spin-six.log
 echo 'Six-current and joined triple tests verified'
 python3 -IB spin-three.py | cmp - spin-three.log
 echo 'Three exterior triples verified'
+python3 -IB spin-lift.py | cmp - spin-lift.log
+echo 'Remaining two-spinor grades verified'
+if [[ ${1:-} == --odd ]]; then
+    bash odd-six/replay.sh | cmp - odd-six/replay.log
+    echo 'Reflection-odd term at six vectors verified'
+fi

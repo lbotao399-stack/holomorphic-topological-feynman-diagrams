@@ -97,9 +97,11 @@ The [ninth kernel test](nine.md) removes relations on the external gauge argumen
 
 The [eight-factor test](spin-eight.md) extends the bulk equations through **seven vectors**. The scalar Clifford trace no longer suffices by itself. The [oriented differential-operator hexagon](oriented.md) cancels the Hessian of the fourth trace against the spinor insertion, modulo a total boundary. This step has $(n,h,w,m)=(9,7,8,11)$, where $n$ counts determinants, $h$ vectors, $w$ field strengths and $m$ the auxiliary power. The [seven-factor test](spin-seven.md) solves the physical component $(9,9,7,12)$ by retaining the last singleton sector and the quintuple path. This gives the [sixth-order equation through seven field strengths](../../sixth.md).
 
-Run `bash spin.sh` from this directory for the rank and filtration tests.
+Run `bash spin.sh` from this directory for the rank and filtration tests. Use `bash spin.sh --odd` to include the reflection-odd ranks at two primes.
 
 The [three-triple transport calculation](spin-three.md) gives $6099=184+5915$. The [six-factor test](spin-six.md) extends the ninth bulk equation to eleven vectors. The two exterior triples can join through a seventh skew letter. The Pfaffian of the two metric currents turns that letter into a scalar, giving a covariant primitive and a primitive for the change in the projected wheel.
+
+The [reflection-odd calculation at six vectors](odd-six/) and the [remaining Clifford grades](spin-lift.md) remove the cutoff in the two-spinor equation. The [five-current calculation](spin-five-current.md) then gives the ninth bulk equation through **thirteen vectors**. It includes the two different cuts with all spectator four-forms retained. These three calculations are by the independent reviewer `mt_orbit_review`.
 
 ## Determinant order ten
 
