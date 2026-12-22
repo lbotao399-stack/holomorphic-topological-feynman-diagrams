@@ -1,0 +1,27 @@
+# Comparison of the two local vertical contact coefficients
+
+Use the fixed exact vertical slit and the constant Cartesian test from the local lateral-limit construction. The two contact coefficients are the spherical-exhaustion pairings of one half of the second derivative of the respective scaled models at tau=0. This second derivative includes the distributional derivatives coming from the moving slit in the exact V normal variable, not an off-cut replacement of those derivatives. Complement reflection relates the two joint points at the same sign of detuning; it does not interchange the two detuning signs.
+
+## Longitudinal zero with horizontal exhaustion
+
+Write p=Y_x+Y_z, h=Y_s, and let chi(p/L) be a smooth horizontal cutoff equal to one near zero and compactly supported. At either sign, the entire second scaled coefficient has zero pairing with this test and h unrestricted. Its terms are horizontal coefficients times h polynomials multiplying the fixed vertical distribution T(W)=W^(-11/2) or its first and second normal derivatives in real coordinates. The polynomial powers needed for T(W) are at most three: after radial degree eight is selected, horizontal order at least five leaves at most three powers of h, and the degree-seven and degree-six contributions multiplied by star corrections satisfy the same bound. In the terms with normal derivatives, first and second variations of the exact V star are affine in h, and the same degree bound holds. The affine variable W=X_normal+i(C h+D) has C=A+E>0.
+
+For each polynomial of degree through three, the h moment of T is zero, as a distribution in X_normal, by vertical tangent primitives, whose slowest decay at infinity is |h|^(-3/2). Normal real derivatives commute with this zero pushforward; normal imaginary derivatives are h derivatives and may be transferred to the h polynomial. This includes cut-supported terms rather than dropping them. First work with compact horizontal support on the side of the affine V line disjoint from the U axis. At its inward endpoint the domain is tangential to h and contributes no h boundary. At the U axis the affine V zero is separated and horizontal order five ensures the necessary ordinary vanishing. Exhaustion in h is justified by primitive decay on compact horizontal support. Thus horizontal exhaustion is identically zero, at any L, for either sign.
+
+## Comparison with spherical exhaustion
+
+Put a(omega)=omega_x+omega_z and let r denote the Euclidean norm of Y. The homogeneous degree minus-three density at infinity of the second model coefficient is the same for both signs: it is the undetuned quadratic radial angular coefficient, denoted J(omega), continued on the stipulated vertical slit. On a unit shell this follows by sending eta=sign(u)/R to zero in the second radial derivative of the normalized shell pairing. Away from the two U poles the continued shell densities converge uniformly on compact angular charts, including their regular slit graph and exact V normal transports.
+
+For the difference of cutoffs chi(p/L)-chi(r/L), away from the U poles only a bounded interval in r/L contributes. Passing to the common homogeneous tail in this difference therefore gives the angular pairing with
+```
+integral_0^infty [chi(a(omega) s)-chi(s)] ds/s = -log a(omega).
+```
+The identity follows by a linear rescaling on a finite annulus and passage to the two endpoint limits, or by differentiating with respect to log a. No derivative of the radial cutoff remains in this comparison.
+
+Here is the pole control needed to remove the angular restriction. In a unit outer shell use its inward coordinates p_shell=x+z and d_shell=x-z. For the second radial coefficient localized to p_shell<=delta, the smooth-density order p_shell^(-1/2) before dd_shell dp_shell gives O(delta^(3/2)). At the pole traversed by the slit, the cut-graph second-variation estimates add O(|eta| delta^(1/2)) and O(|eta|^(3/2)) terms, which only occur when |eta| is at most a fixed multiple of delta. Hence the same O(delta^(3/2)) bound holds uniformly. Horizontal and radial cutoffs are smooth in these shell coordinates, and their differentiated bounds in the cut-moving d direction are uniform after factoring p_shell; a horizontal cutoff depends on p_shell only. In the exhaustion difference at shell radius R of order L or larger, the horizontal piece restricts p_shell to O(L/R); in the region R/L up to 1/delta, use the restricted bound O(delta^(3/2)) and integrate over log scale, and thereafter use O((L/R)^(3/2)). The total pole error is O(delta^(3/2)(1+|log delta|)). The spherical piece contributes only on scales of order L or below and is also controlled by the same restricted bound; the two cutoffs coincide for uniformly small R/L. This justifies removal of the restriction and convergence of the angular logarithm pairing.
+
+Since the horizontal exhaustion contributes zero and the cutoff difference tends to the pairing with -log a, the spherical contact coefficient for either sign is
+```
+C_contact = < J(omega), log(omega_x+omega_z) > .
+```
+This uses the second coefficient, not the unhalved second derivative. Modifying the original physical cutoff away from the joint does not affect this contact coefficient; it changes the separate outer cutoff term. The formula proves equality of the two contact coefficients for this precise local vertical convention, without computing their common value, comparing the symmetric diagonal finite part, or identifying a physical contour.
