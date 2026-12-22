@@ -1,0 +1,1 @@
+Every integer mode j=49 through 64 separately has one ordinary maximum of its physical Gaussian-smoothed pin elasticity. A second cold replay matched the original exact coefficient and guard output, except the elapsed-time budget displays; the 32 generated native slices were independently byte-identical. This is an individual-mode result, not a result for mixtures.
