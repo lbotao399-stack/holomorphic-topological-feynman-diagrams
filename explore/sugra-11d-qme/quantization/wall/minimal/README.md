@@ -54,3 +54,7 @@ The table gives **virtual** source multiplicities, with the [diagonal actions](.
 |21|0|42|337296|337393|39|
 
 The last column omits zero source and the tests already covered by the order-seven scalar and one-vector comparisons, the two-row and tetrahedral comparisons including the result above, and the nineteen-letter one-vector and twenty-letter scalar comparisons. In the [receipt](replay.log), each remaining block is listed as its base-36 shape, a slash, the virtual multiplicity and the surplus of actual over virtual. For the last three rows only injectivity is needed. A surplus does not require a new cohomology generator. Run `bash replay.sh | cmp - replay.log` with Python 3 and NumPy.
+
+## Further evaluation
+
+The [two-vector calculation](../two18/) now verifies the remaining 48 positive blocks at eighteen letters on the two-vector support. In particular all three cokernel steps hold. For the kernel calculation at eighteen the required vector degree is three. The degree-two result alone gives no such assertion.

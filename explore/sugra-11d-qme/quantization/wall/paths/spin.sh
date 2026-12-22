@@ -16,3 +16,5 @@ python3 -IB spin-seven.py | cmp - spin-seven.log
 echo 'Seven-current test verified'
 python3 -IB spin-six.py | cmp - spin-six.log
 echo 'Six-current and joined triple tests verified'
+python3 -IB spin-three.py | cmp - spin-three.log
+echo 'Three exterior triples verified'

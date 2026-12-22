@@ -99,7 +99,7 @@ The [eight-factor test](spin-eight.md) extends the bulk equations through **seve
 
 Run `bash spin.sh` from this directory for the rank and filtration tests.
 
-The [six-factor test](spin-six.md) extends the ninth bulk equation to eleven vectors. The two exterior triples can join through a seventh skew letter. The Pfaffian of the two metric currents turns that letter into a scalar, giving a covariant primitive and a primitive for the change in the projected wheel.
+The [three-triple transport calculation](spin-three.md) gives $6099=184+5915$. The [six-factor test](spin-six.md) extends the ninth bulk equation to eleven vectors. The two exterior triples can join through a seventh skew letter. The Pfaffian of the two metric currents turns that letter into a scalar, giving a covariant primitive and a primitive for the change in the projected wheel.
 
 ## Determinant order ten
 
