@@ -1,3 +1,5 @@
+> **Withdrawn for re-verification (2026-12-22).** The joint width-transport checker computed the third width derivative of the radial primitive but did not accumulate its Leibniz contribution into the third-angular-jet sum. Thus the intervals quoted below do not enclose the full third derivative as asserted. The stated curvature sign and decreasing/stationary-point exclusion on this panel remain unverified; do not cite them. This defect does not affect the separately verified endpoint gradient signs or the independent terminal-only positivity certificate. The old calculation is retained below to document exactly which result is withdrawn.
+
 # Verified joint-width positive curvature on first right panel
 
 Physical scope: actual fixed compensated Gaussian, source a=−1, normalized F(w)=w² A(w) with the same normalization and native mode as the fixed-width independent receipt. W0=[25/16, 25/16+(500/313−25/16)/8]. Uniform genuine all-mode F″(w)>.02288 on W0. It follows only that F is strictly convex on this closed width panel. No claim that a minimum or stationary point lies on W0, or that any other panel is convex.

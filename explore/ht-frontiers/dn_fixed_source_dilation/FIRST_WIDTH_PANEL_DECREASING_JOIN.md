@@ -1,3 +1,5 @@
+> **Withdrawn for re-verification (2026-12-22).** The joint width-transport checker computed the third width derivative of the radial primitive but did not accumulate its Leibniz contribution into the third-angular-jet sum. Thus the intervals quoted below do not enclose the full third derivative as asserted. The stated curvature sign and decreasing/stationary-point exclusion on this panel remain unverified; do not cite them. This defect does not affect the separately verified endpoint gradient signs or the independent terminal-only positivity certificate. The old calculation is retained below to document exactly which result is withdrawn.
+
 # W0 terminal curvature upper and exclusion of stationary point
 Use exact W0 finite retained upper .19670302631617, absolute full matched native omitted mode budget .00561, and [independently verified original physical F′(25/16)<−.0009825](FULL_RIGHT_DERIVATIVE_25OVER16_NORMALIZED_TRANSPOSE.md) from normalized transpose at t=16/25. This join is conditional only on that existing gradient receipt, not on extrapolation from a numerical minimum. All widths use physical F, no reciprocal derivative confusion.
 
