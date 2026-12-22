@@ -1,0 +1,202 @@
+// Exact correlated shape masses and outward-padded directed fixed-b/L derivative quadrature.
+const A=x=>x<0n?-x:x, gcd=(x,y)=>y?gcd(y,x%y):A(x);
+function Q(x,y=1n){x=BigInt(x);y=BigInt(y);if(!y)throw Error('zero denominator');const g=gcd(x,y)*(y<0n?-1n:1n);return [x/g,y/g]}
+const add=(x,y)=>Q(x[0]*y[1]+y[0]*x[1],x[1]*y[1]),mul=(x,y)=>Q(x[0]*y[0],x[1]*y[1]),eq=(x,y)=>x[0]===y[0]&&x[1]===y[1],rat=(x,y)=>Q(x[0]*y[1],x[1]*y[0]);
+const choose=(n,k)=>{let a=1n;for(let j=1;j<=k;j++)a=a*BigInt(n-j+1)/BigInt(j);return a;};
+const ints=(n,f)=>Array.from({length:n},(_,j)=>f(j));
+const prepP=[];function PfastPlan(k){
+ let F=1n;for(let n=2;n<=k+2;n++)F*=BigInt(n);
+ let C=Array.from({length:k+2},(_,i)=>Array.from({length:i+1},(_,j)=>choose(i,j))),T=[];
+ for(let i=0;i<=k+1;i++)for(let l=0;l<=i;l++)for(let h=0;h<=i-l;h++){
+  const K=k+1-i,N=i-l-h,m=k+1-l;
+  const H1=ints(K,j=>2+2*j),H2=ints(i-l,j=>2+2*j),I1=ints(K+h,j=>3+2*j),I2=ints(N,j=>1+2*j);
+  const dh=Math.ceil(m/2),di=Math.floor(m/2);
+  (K>=i-l?H1:H2).splice(0,dh);
+  if(K+h>=di)I1.splice(0,di);else I2.splice(1,di);
+  T.push([C[k+1][i]*C[i][l]*C[i-l][h]*(F/BigInt(k+2+l-i+h))*2n**BigInt(l),
+     [...H1,...H2,...I1,...I2].map(BigInt),ints(l,j=>BigInt(1+2*j))]);
+ }
+ return [T,F*2n**BigInt(2*k+2)]
+}
+function P(k,s){
+ if(!prepP[k])prepP[k]=PfastPlan(k);
+ let [T,F]=prepP[k],sum=0n,S=2n*BigInt(s);
+ for(let [w,H,I] of T){for(let n of H){w*=n-S;if(!w)break;}if(w)for(let n of I)w*=n+S;sum+=w;}
+ return Q(sum,F);
+}
+function coeff(k,j){let d=1n;for(let l=1;l<=k+4;l++)if(l!==j)d*=BigInt(l-j);return mul(Q(96,5n*d),P(k,j))}
+function G(t){if(t===1||t===2)return [Q(1),t===1?1:0];if(t<1)throw Error('pole');let [v,p]=G(t-2);return [mul(Q(t-2,2),v),p]}
+function B(a,b){let [x,i]=G(a),[y,j]=G(b),[z,k]=G(a+b);return [rat(mul(x,y),z),i+j-k]}
+function native(k){let S=Q(0),deg=null;
+ for(let i=0;i<=k+1;i++)for(let l=0;l<=i;l++)for(let h=0;h<=i-l;h++){
+  let x=Q(choose(k+1,i)*choose(i,l)*choose(i-l,h),k+2+l-i+h),p=0;
+  for(let [u,v] of [[3,7+2*k],[3+2*i,4+2*k-2*i],[1+2*l,2+2*i-2*l],[5+2*k-2*i+2*h,1+2*i-2*l-2*h]]){const [w,e]=B(u,v);x=mul(x,w);p+=e}
+  if(deg===null)deg=p;if(deg!==p)throw Error('inconsistent pi power');S=add(S,x);
+ }
+ if(deg!==4)throw Error('wrong pi power');return S;
+}
+
+const sub=(a,b)=>add(a,mul(Q(-1),b));const V=(q)=>q.map(String).join('/');
+const mom=(k,j2)=>ints(k+4,j=>mul(coeff(k,j+1),Q(2,2*(j+1)+j2))).reduce(add,Q(0));
+const ex=mom(0,1), ex3=mom(0,3), xc=add(sub(ex,mul(Q(4),mom(1,1))),mul(Q(4),mom(2,1)));
+let k=mul(Q(4),ex),j=mul(Q(16,3),ex3),l=mul(Q(8),xc);
+
+
+const z=Q(0),one=Q(1),S0=Q(1,4),J0=22,K0=120;
+const gt=(x,y)=>sub(x,y)[0]>0n, aq=x=>Q(A(x[0]),x[1]), pw=(x,n)=>{let y=one;for(let i=0;i<n;i++)y=mul(y,x);return y;};
+const fac=[1n];for(let j=1;j<=K0*3;j++)fac.push(fac[j-1]*BigInt(j));
+const cCache=[],dCache=[];
+function cov(j){let a=[];for(let k=0;k<=2*j;k++){
+ if(!cCache[k]){cCache[k]=ints(k+4,i=>coeff(k,i+1));prepP[k]=null;}
+ for(let i=0;i<cCache[k].length;i++)a[i]=add(a[i]||z,mul(cCache[k][i],Q(choose(2*j,k)*(-2n)**BigInt(k))));
+}return a;}
+
+
+const mode=process.argv[2]||'eqnear';
+
+const fine=false, N=18,X=96,BINS=512,ANG=128;
+const BMAX=12,DS=384,NS=2048,guard=2e-11;
+// exp(-x) with alternating Taylor after range reduction; allowance covers arithmetic and tail.
+function em(x){if(x>=48)return 0;if(x<=0)return 1;let y=x/64,s=1,a=1;for(let i=1;i<=20;i++){a*=(-y)/i;s+=a}for(let i=0;i<6;i++)s*=s;return s;}
+const elo=x=>Math.max(0,em(x)-1e-11), ehi=x=>Math.min(1,em(x)+1e-11);
+const Iv=(x,y)=>{let pad=guard*(1+Math.max(Math.abs(x),Math.abs(y)));return [x-pad,y+pad]},A2=(a,b)=>Iv(a[0]+b[0],a[1]+b[1]),V2=(a,b)=>{let v=[a[0]*b[0],a[0]*b[1],a[1]*b[0],a[1]*b[1]];return Iv(Math.min(...v),Math.max(...v))};
+const S2=(a,b)=>Iv(a[0]-b[1],a[1]-b[0]),nc=x=>[x,x],sq=a=>a[0]>=0?Iv(a[0]**2,a[1]**2):a[1]<=0?Iv(a[1]**2,a[0]**2):[0,Math.max(a[0]**2,a[1]**2)+guard];
+const P2=(a,n)=>{let r=nc(1);for(let i=0;i<n;i++)r=V2(r,a);return r;};
+const sqt=(x)=>{let y=Math.sqrt(Math.max(0,x)),l=Math.max(0,y-2e-12),h=y+2e-12;if(l*l>x+1e-24||h*h<x)throw Error('sqrt rounding');return [l,h];};
+const rv=(a,b)=>V2(a,Iv(1/b[1],1/b[0]));
+const BIN_SCALE=10n**20n,cv=Array.from({length:N+1},(_,n)=>cov(n));
+const shapeMass=[],dl=[],dh=[],aa=[],bb=[];
+for(let n=0;n<=N;n++){
+ let d=cv[n],k=d.length-1;
+ let b=ints(k+1,i=>ints(i+1,j=>mul(d[j],Q(choose(i,j),choose(k,j)))).reduce(add,z));
+ if(b.some(x=>x[0]<0n))throw Error('cov density negativity');
+ let r=[z,...d.map((x,i)=>rat(x,Q(i+1)))],C=1n;for(const x of r)C=C/gcd(C,x[1])*x[1];
+ const co=r.map(x=>x[0]*(C/x[1])),M=co.length-1,XB=BigInt(X*X),PW=ints(M+1,k=>XB**BigInt(k)),den=C*PW[M];
+ const s=ints(X+1,i=>{let v=0n,j=BigInt(i*i);for(let k=M;k>=0;k--)v=v*j+co[k]*PW[M-k];return v});
+ let mm=ints(X,j=>s[j+1]-s[j]);if(mm.some(a=>a<0n))throw Error('pin bin');
+ shapeMass.push(mm.map(a=>{let h=Number(a*BIN_SCALE/den)/1e20;return [Math.max(0,h-1e-13),h+1e-13]}));
+ let cM=Q(s[X],den),cA=ints(2*n+1,j=>{let [v]=B(3+2*j,7),[q]=B(3,7);return mul(Q(choose(2*n,j)*(-2n)**BigInt(j)),rat(v,q));}).reduce(add,z);
+ const dd=sub(cA,cM);if(dd[0]<0n)throw Error('shape ordering');
+ const f=Number(dd[0]*BIN_SCALE/dd[1])/1e20;
+ dl.push(Math.max(0,f-1e-13));dh.push(f+1e-13);
+}
+// Positive T=tan^2(phi) Laplace bins, both rational halves. pi bounds 3.14159265358979..4.
+let PL=[],PH=[],coefL=4/3.14159265358980/DS,coefH=4/3.14159265358979/DS;
+for(let j=0;j<=NS;j++){let p=21*j/NS,l=0,h=0;
+ for(let k=0;k<DS;k++){
+  let x=k/DS,y=(k+1)/DS,x2=x*x,y2=y*y;
+  l+=coefL*(x2/(1+x2)**2*(1-ehi(p*x2))+(1/(1+y2)**2)*(1-ehi(p/y2)));
+  h+=coefH*(y2/(1+y2)**2*(1-elo(p*y2))+(1/(1+x2)**2)*(1-(x===0?(p===0?1:0):elo(p/x2))));
+ }PL.push(Math.max(0,l-1e-10));PH.push(Math.min(1,h+1e-10));
+}
+function bBounds(w,b0,b1){const v0=2*b0,v1=2*b1;let l=0,h=0;
+ for(let j=0;j<=N;j++){
+  let n=2*j,f=Number(fac[n]);
+  let p0=em(v0)*v0**n/f,p1=em(v1)*v1**n/f;
+  let a=Math.max(0,Math.min(p0,p1)-1e-10),b=Math.min(1,Math.max(p0,p1,n>v0&&n<v1?em(n)*n**n/f:0)+1e-10);
+  let c0=dl[j],c1=dh[j],m=shapeMass[j];
+  for(let i=0;i<X;i++){
+   let X0=(i/X)**2,X1=((i+1)/X)**2;
+   let q0=Math.max(0,Math.floor(w*b0*X0*NS/21-1e-11)),q1=Math.min(NS,Math.ceil(w*b1*X1*NS/21+1e-11));
+   c0+=m[i][0]*PL[q0];c1+=m[i][1]*PH[q1];
+  }
+  l+=a*c0;h+=b*c1;
+ }
+ const n=2*N+2;
+ // Poisson term e^-v v^n/n! increases up to v=n, v1<=28; geometric tail ratios <=v1/(n+1).
+ h+=2*(em(v1)*v1**n/Number(fac[n])+1e-10)/(1-v1/(n+1));
+ return [Math.max(0,l-1e-10),h+1e-10];
+}
+function psi(c){let t=1,s=1;for(let j=1;j<=40;j++){t*=(-c)/j;s+=t/(2*j+1);}return s;}
+
+function runBand(W0,W1){
+const LMAX=32768,BZ=LMAX;
+if(W0<.875||W1>.9||LMAX*(1-W1-2e-12)**2<320)throw Error('band/tail cutoff domain');
+const W=Iv(W0,W1),s0=1-W1,s1=1-W0,SS=Iv(s0,s1),wInv=Iv(1/W1,1/W0),alpha=Iv(s0*s0/W1,s1*s1/W0),mAP=Iv(W1**-2-1,W0**-2-1);
+const expI=x=>[elo(Math.max(0,x[1])),ehi(Math.max(0,x[0]))];
+const E4=(a,b)=>V2(Iv(-4*b,-4*a),nc(1)); 
+function ang(L0,L1){
+ let D=nc(0),P=nc(0),Dd=nc(0),Pd=nc(0),L=Iv(L0,L1),epL=expI(V2(V2(nc(4),W),L));
+ for(let j=0;j<ANG;j++){
+  const t0=j/ANG,t1=(j+1)/ANG, r0=t0/(1+t0*t0),r1=t1/(1+t1*t1);
+  const z0=r0===0?0:r0/sqt(r0*r0+L1)[1],z1=L0===0?1:Math.min(1,r1/sqt(r1*r1+L0)[0]);
+  const z0i=Iv(z0,z1), weight=V2(Iv(2/(1+t1*t1),2/(1+t0*t0)),z0i),q=[Math.max(0,1-z1*z1-guard),Math.min(1,1-z0*z0+guard)];
+  for(let c=0;c<2;c++){
+   let x=t0*t0/(1+t0*t0),y=t1*t1/(1+t1*t1),th=c?Iv(1-y,1-x):Iv(x,y),F=A2(nc(.5),th),F3=P2(F,3),F4=P2(F,4);
+   let mu=S2(nc(1),V2(SS,th)),mv=S2(nc(1),V2(A2(nc(1),W),th)),qp=V2(q,sq(mu)),qm=V2(q,sq(mv));
+   const Gp=expI(qp),Gm=expI(qm),Gme=V2(Gm,epL);
+   const hp=V2(mu,Iv(psi(Math.max(0,qp[1])),psi(Math.max(0,qp[0])))),hm=V2(mv,Iv(psi(Math.max(0,qm[1])),psi(Math.max(0,qm[0]))));
+   const dp=V2(nc(-2),V2(q,V2(mu,th))),dm=A2(V2(nc(2),V2(q,V2(mv,th))),E4(L0,L1));
+   D=A2(D,V2(weight,V2(V2(nc(.5),F4),A2(Gp,Gme))));
+   Dd=A2(Dd,V2(weight,V2(V2(nc(.5),F4),A2(V2(Gp,dp),V2(Gme,dm)))));
+   P=A2(P,V2(weight,V2(V2(nc(-1),F3),A2(V2(SS,hp),V2(A2(nc(1),W),V2(epL,hm))))));
+   const pd=S2(V2(SS,V2(th,Gp)),hp),md=A2(hm,V2(A2(nc(1),W),S2(V2(E4(L0,L1),hm),V2(th,Gm))));
+   Pd=A2(Pd,V2(weight,V2(V2(nc(-1),F3),A2(pd,V2(epL,md)))));
+  }
+ }
+ const damp=expI(V2(sq(SS),L));
+ return [D,P,Dd,Pd].map(v=>V2(damp,V2(nc(1/ANG),v)));
+}
+const Lg=[0],Nf=28;for(let j=0;j<=(16+Math.round(Math.log2(LMAX)))*Nf;j++)Lg.push(2**(-16+j/Nf));
+if(Lg[Lg.length-1]!==LMAX)throw Error("radial cutoff");
+const ear=[];
+for(let i=0;i+1<Lg.length;i++)ear.push(ang(Lg[i],Lg[i+1]));
+function scaledSlopeEar(x,y){
+ let v0=x/W1,v1=y/W0,result=nc(0);
+ const C=A2(Iv(1,1.5),V2(S2(wInv,W),Iv(x,y)));
+ for(let i=0;i<ear.length;i++){
+  const l=Lg[i],h=Lg[i+1], [D,P,Dd,Pd]=ear[i];
+  function F(v,k){
+    let a=Iv(v/(v+l),v/(v+l)),b=Iv(v/(v+h),v/(v+h));
+    let x=S2(P2(a,k),P2(b,k));x[0]=Math.max(0,x[0]);return x;
+  }
+  const D0=V2(Iv(v0/(4*v1),v0/(4*v1)),F(v0,4)),D1=V2(Iv(v1/(4*v0),v1/(4*v0)),F(v1,4));
+  const P0=V2(Iv(v0/3,v0/3),F(v0,3)),P1=V2(Iv(v1/3,v1/3),F(v1,3));
+  const kd=[Math.max(0,D0[0]),D1[1]],kp=[Math.max(0,P0[0]),P1[1]];
+  const g=Iv(v0/(v0+h),v1/(v1+l));
+  const rl=V2(nc(2),V2(W,V2(SS,Iv(l,h))));
+  const cd=A2(C,A2(rl,A2(nc(-4),V2(nc(5),g))));
+  const cp=A2(C,A2(rl,A2(nc(-4),V2(nc(4),g))));
+  result=A2(result,S2(V2(kd,A2(V2(W,Dd),V2(D,cd))),V2(kp,A2(V2(W,Pd),V2(P,cp)))));
+ }
+ return result;
+}
+function weightbox(x,y){
+ if(y<=BMAX){
+  const l=bBounds(W0,x,y)[0],h=bBounds(W1,x,y)[1];return Iv(l*(y-x),h*(y-x));
+ }
+
+ function invp(t,k){
+   const x=Iv(t,t), r=sqt(t);
+   if(k===1.5)return rv(nc(1),r);
+   if(k===2)return rv(nc(1),x);
+   if(k===2.25)return rv(nc(1),V2(x,[sqt(r[0])[0],sqt(r[1])[1]]));
+   if(k===2.5)return rv(nc(1),V2(x,r));
+   if(k===3.5)return rv(nc(1),V2(V2(x,x),r));
+   throw Error("tail exponent");
+ }
+ const mp=k=>V2(Iv(1/(k-1),1/(k-1)),S2(invp(x,k),invp(y,k)));
+ const pr=(k,c)=>V2(Iv(c,c),mp(k));
+ const low=Math.max(0,S2(S2(pr(1.5,.451),pr(2,.56)),pr(2.5,1.595))[0]);
+ const high=A2(A2(pr(1.5,.452),pr(3.5,.107)),A2(pr(2,.28),pr(2.5,.585)))[1];
+ return Iv(low,high);
+}
+const bf=[1/256];for(let j=1;j<=18*11;j++){let b=2**(-8+j/18);if(b<BMAX)bf.push(b)}
+bf.push(BMAX);
+for(let v=BMAX*2**(1/18);v<BZ;v*=2**(1/18))bf.push(v);bf.push(BZ);
+let score=nc(0), coord=[nc(0),nc(0),nc(0)];
+for(let j=0;j+1<bf.length;j++){
+ const x=bf[j],y=bf[j+1],q=scaledSlopeEar(x,y),scaled=V2(wInv,expI(V2(alpha,Iv(x,y)))),M=V2(scaled,weightbox(x,y));
+ M[0]=Math.max(0,M[0]);const qM=V2(q,M), k=y<=12?0:y<=200?1:2;
+ score=A2(score,qM);coord[k]=A2(coord[k],qM);
+}
+const full=A2(score,Iv(-.00701,.00701));
+console.log({W0,W1,compact:score,Q:full,coord,bins:bf.length});
+if(full[1]<0){console.log('STRICT_Q_SIGN','-');return full[1];}
+console.log('UNRESOLVED_NEGATIVE_GATE');throw Error('first fixed panel not strictly negative');
+}
+const denW=320, Wnodes=[280,281,282,283,284,285,286,287,288];
+if(Wnodes[0]*8!==2240||Wnodes[8]*8!==2304||Wnodes.some((x,i)=>i&&x!==Wnodes[i-1]+1))throw Error('fixed exact rational width partition');
+let maxUpper=-Infinity;
+for(let i=0;i+1<Wnodes.length;i++)maxUpper=Math.max(maxUpper,runBand(Wnodes[i]/denW,Wnodes[i+1]/denW));
+console.log('WHOLE_NEGATIVE_COMPACT_BAND',`${Wnodes[0]}/${denW}`,`${Wnodes[Wnodes.length-1]}/${denW}`,maxUpper);
