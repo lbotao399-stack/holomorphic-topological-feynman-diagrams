@@ -1,0 +1,9 @@
+# Exact completed 6/7 response strip at common s>=220
+
+One shared direct36 coefficient radius 10^-9 (and its established common physical max-radius 10^-1089) applies to both rows and the actual roots. All exact eight closed z cells on [3.63151,3.86287], δ in [0,7/1236], passed both physical face guards, both radial derivative signs and the strictly negative paired product. CENTRAL.log covers index 4, EDGE.log covers 0 and 7, and INTERIOR.log covers 1,2,3,5,6. Every independent authorized stage exited zero. The integrated polynomial bounds give d(Xi(7,z−δ)−Xi(6,z−δ))/dδ<27/5. Own-row source brackets are distinct; shared z,δ and perturbation affine directions are retained. No edge interpolation.
+
+The already verified diagonal high-axis tail through count 220 and the new early endpoint through y=3.9182 certify the common physical upper-positive domain. At y=2 high is strictly above either early row; at z it is below each because 15/s<.08 and the established low offsets exceed .08. The high signed slope <=−s and early slope >−2r make the signed difference strictly decreasing on the actual common positive domain, with unique transverse crossings below z. Using the separately established cap Xi(7,z)<A+7/6 and high Xi(s,z−δ)>A+sδ, the row-seven comparison target has δ<(7/6)/(s−14)<=7/1236 for integer s>=220. Thus the exact fixed-gauge gap and the completed paired response yield
+  Xi(6,y_(7,s))−Xi(7,y_(7,s)) > 3089/100000−(27/5)(7/1236)=3167/10300000.
+The signed high-minus-row-six slope magnitude is less than 7s/6 between crossings; the positive reciprocal product is <15 and high raw slope <=−s. Consequently
+  g6−g7>3167/(180250000s), U6−U7>9501/36050000.
+This is the single neighboring row-six/seven comparison under the same shared perturbation for integer s>=220. It does not join the full first-eight order at this threshold without the separate completed 7/8 comparison. No r78 run, retry or publication.
