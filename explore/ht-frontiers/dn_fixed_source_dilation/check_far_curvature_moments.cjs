@@ -1,0 +1,13 @@
+const text=console.log;
+const R=(a,b=1)=>[BigInt(a),BigInt(b)],M=(x,y)=>R(x[0]*y[0],x[1]*y[1]),A=(x,y)=>R(x[0]*y[1]+y[0]*x[1],x[1]*y[1]),sum=(...xs)=>xs.reduce(A,R(0)),lt=(x,y)=>x[0]*y[1]<y[0]*x[1];
+const fact=n=>{let f=1n;for(let i=2;i<=n;i++)f*=BigInt(i);return f;};
+const J=(s,q,j)=>R(fact(s+q+j)*(2n**BigInt(s+q+1+j))*fact(q)*fact(s+4),fact(s+q+5));
+const D=sum(...[1850,5818,2040,1056].map((a,q)=>M(R(a),J(0,q,0))));
+const P=sum(...[2056,4552,1984].map((a,q)=>M(R(a),J(0,q,1))));
+const Cj=(v,j)=>sum(...v.map((a,q)=>M(R(a),sum(J(1,q,j),M(R(2),J(2,q,j))))));
+const C=sum(Cj([96,106,57],0),Cj([288,448],1));
+const Zj=(a,j)=>M(R(a),sum(M(R(2),J(1,0,j)),M(R(25,4),J(2,0,j))));
+const Z=sum(Zj(6,0),Zj(9,1)), total=sum(D,P,C,Z);
+if(!lt(total,R(33000))||!lt(R(41000,2600000),R(16,1000))||!lt(R(37000,4700000),R(8,1000)))throw Error('curvature bounds');
+const gcd=(a,b)=>b?gcd(b,a%b):a,fmt=([a,b])=>{const g=gcd(a,b);return String(a/g)+'/'+String(b/g)};
+text([D,P,C,Z,total].map(fmt));
