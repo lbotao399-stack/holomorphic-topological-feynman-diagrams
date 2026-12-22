@@ -13,9 +13,9 @@ Here the adjoint acts on each of the $r$ slots in turn. The total letter count $
 |---|---|
 | Any two- or three-row shape | 1 through 4 |
 | Two or three rows, second row at least four | 5 |
-| $(6,6)$ | 6 |
+| $(6,6)$ | 6 and [7](marked/) |
 
-The second assertion uses at least four columns of height two or more. In particular the full ranges include $(6,6)$ through 18 letters, $(10,4)$ through 19 and $(5,5,5)$ through 20. They also give $(8,4,4)$ through 21.
+The second assertion uses at least four columns of height two or more. In particular the full ranges include $(6,6)$ through 19 letters, $(10,4)$ through 19 and $(5,5,5)$ through 20. They also give $(8,4,4)$ through 21.
 
 ## Small restrictions
 

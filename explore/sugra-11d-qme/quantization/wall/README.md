@@ -26,7 +26,9 @@ The proof constructs cochains by finite linear splittings. The individual coeffi
 
 The [orthogonal trace kernel](kernel/) has zero gauge cohomology at the first two relation lengths. Its [total cohomology vanishes at length nineteen](kernel/transport.md). Consequently the wall consistency identity lifts to formal vector traces and solves **all bulk components at determinant order seven**, including those with more vector slots than needed at fourth curvature order. This uses only the wall solution through six. The [diagonal action tests](action/) and the [cubic shear equations](cubic.md) bound the possible error in the lift.
 
-For the full exceptional wall one must also solve the wall equation itself. The [actual colour comparison at seventeen](seventeen/) has a single relation, whose [Lie substitutions](descents/) inject through nineteen. The [scalar](support/) and [one-vector](h1/) calculations test the next two lengths. The latter uses the [four-coordinate frame](scalar-one.md) and [compatibility of the cubic shears](descendant.md).
+The [full seventh wall equation](full-seven.md) is also solved. The [nineteen-letter diagonal action](action/marked/) removes the last unrestricted action kernel needed in the gauge comparison. The [actual colour comparison at seventeen](seventeen/) has a single relation, whose [Lie substitutions](descents/) inject through nineteen. The [scalar](support/) and [one-vector](h1/) calculations test the next two lengths. The latter uses the [four-coordinate frame](scalar-one.md) and [compatibility of the cubic shears](descendant.md).
+
+The [eight-current calculation](eight.md) then solves the three bulk equations with one, three and five vector arguments at determinant order eight.
 
 ## Replay
 

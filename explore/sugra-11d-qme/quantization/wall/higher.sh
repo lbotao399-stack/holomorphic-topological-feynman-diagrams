@@ -6,7 +6,7 @@ for name in cubic doubled; do
     python3 -IB "$name.py" | cmp - "$name.log"
     echo "$name passed"
 done
-for name in action/replay action/support kernel/replay kernel/transport; do
+for name in action/replay action/support action/marked/replay kernel/replay kernel/transport; do
     bash "$name.sh" | cmp - "$name.log"
     echo "$name passed"
 done
