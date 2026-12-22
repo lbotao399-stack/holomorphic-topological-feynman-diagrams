@@ -26,6 +26,8 @@ python3 -IB four-spin/check.py | cmp - four-spin/check.log
 python3 -IB four-spin/finite.py | cmp - four-spin/finite.log
 python3 -IB four-spin/three.py | cmp - four-spin/three.log
 python3 -IB four-spin/top.py | cmp - four-spin/top.log
+python3 -IB four-spin/axis.py | cmp - four-spin/axis.log
+python3 -IB four-spin/axis.py 997 | sed '1s/997/1009/' | cmp - four-spin/axis.log
 python3 -IB four-spin/cap.py | cmp - four-spin/cap.log
 python3 -IB four-spin/plane.py | cmp - four-spin/plane.log
 python3 -IB four-spin/plane.py 997 | sed '1s/997/1009/' | cmp - four-spin/plane.log
