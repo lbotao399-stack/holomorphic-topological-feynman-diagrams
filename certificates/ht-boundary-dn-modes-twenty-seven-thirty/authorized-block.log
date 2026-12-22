@@ -1,0 +1,70 @@
+README.md: OK
+ht-dn-j27-native-residue-high.js: OK
+ht-dn-j27-native-residue-low.js: OK
+ht-dn-j28-native-residue-high.js: OK
+ht-dn-j28-native-residue-low.js: OK
+ht-dn-j29-native-residue-high.js: OK
+ht-dn-j29-native-residue-low.js: OK
+ht-dn-j30-native-residue-high.js: OK
+ht-dn-j30-native-residue-low.js: OK
+ht-dn-native-three-table.js: OK
+parity-only.js: OK
+ht-dn-j27-regional-fence.py: OK
+ht-dn-j28-regional-fence.py: OK
+ht-dn-j29-regional-fence.py: OK
+ht-dn-j30-regional-fence.py: OK
+run-block-once.sh: OK
+parity.log: OK
+verified parity gate for current mode 27
+PASS eight exact parity points including P(0,1)=3/4
+mode 27 low native slice
+mode 27 high native slice
+native slice hashes
+e6ea553a1668faba760c799eb6bed078cf29b8093bf1cd73c82532af8407f94f  j27-low.json
+561ede2f9685611ca37008c392c26038601dc9aa786c7e2f89ed4da8e6a4ad01  j27-high.json
+mode 27 exact physical regional checker at X0=1/64
+native_active_mass 67735269426797/11258999068426240 native_mixed_mass 98107437649873963/329438312742151782400 native_deficit 1883826545778206257/329438312742151782400
+density_quotient subinterval 0 1 coefficients 29 nonpositive_indices [] minimum 1798281489207/1407374883553280
+negative_log_curvature subinterval 1/64 1 coefficients 57 nonpositive_indices [] minimum 93780673118311824067176621/1980704062856608439838598758400
+positive_radial_derivative subinterval 0 1/64 coefficients 30 nonpositive_indices [] minimum 27172839431547037/5882827013252710400
+PASS physical j=27 regional density, curvature, radial derivative and true positive deficit
+verified parity gate for current mode 28
+PASS eight exact parity points including P(0,1)=3/4
+mode 28 low native slice
+mode 28 high native slice
+native slice hashes
+23e4d7d2bae9b2e0644c1c48c90000fde7b0cbb885ecb45513d05eed8e59a45c  j28-low.json
+ed7337fc48468245ac987e42e1d7a67224ed55605d0eae9ca1ee4fe1fa2dae3f  j28-high.json
+mode 28 exact physical regional checker at X0=1/64
+native_active_mass 257154252956601/45035996273704960 native_mixed_mass 400071847501462533/1464075202861874544640 native_deficit 497484735116542461/91504700178867159040
+density_quotient subinterval 0 1 coefficients 30 nonpositive_indices [] minimum 6593698793759/5629499534213120
+negative_log_curvature subinterval 1/64 1 coefficients 59 nonpositive_indices [] minimum 130430591348456674852050243/3169126500570573503741758013440
+positive_radial_derivative subinterval 0 1/64 coefficients 31 nonpositive_indices [] minimum 54972080248501179/12621337955705815040
+PASS physical j=28 regional density, curvature, radial derivative and true positive deficit
+verified parity gate for current mode 29
+PASS eight exact parity points including P(0,1)=3/4
+mode 29 low native slice
+mode 29 high native slice
+native slice hashes
+ceead6aa85e737ccf4c53cf4d2fd8238945546f04804a72a16a6e49cc1ffa753  j29-low.json
+4179583a833171bece7f7c78f264a084f8eab491c266a96c9cd1cfe6f2c5ea16  j29-high.json
+mode 29 exact physical regional checker at X0=1/64
+native_active_mass 488997210543611/90071992547409920 native_mixed_mass 815165204354913513/3241691011781283020800 native_deficit 16783844403109646377/3241691011781283020800
+density_quotient subinterval 0 1 coefficients 31 nonpositive_indices [] minimum 12123897782073/11258999068426240
+negative_log_curvature subinterval 1/64 1 coefficients 61 nonpositive_indices [] minimum 4556655820334792866605497199/126765060022822940149670320537600
+positive_radial_derivative subinterval 0 1/64 coefficients 32 nonpositive_indices [] minimum 667056499329817987/162084550589064151040
+PASS physical j=29 regional density, curvature, radial derivative and true positive deficit
+verified parity gate for current mode 30
+PASS eight exact parity points including P(0,1)=3/4
+mode 30 low native slice
+mode 30 high native slice
+native slice hashes
+4dd7c95ef9a6207b310cb69698d7a202be8cc6667b08a87e28ae835d9b030c43  j30-low.json
+e4dd7736388ae37417082193f1afb801e5a9b8fc34415c76aea8acc7ab752ee2  j30-high.json
+mode 30 exact physical regional checker at X0=1/64
+native_active_mass 5960916409519225/1152921504606846976 native_mixed_mass 53115974421264213917/228918329347212501319680 native_deficit 565226891635412752979/114459164673606250659840
+density_quotient subinterval 0 1 coefficients 32 nonpositive_indices [] minimum 715309969142307/720575940379279360
+negative_log_curvature subinterval 1/64 1 coefficients 63 nonpositive_indices [] minimum 511668351954368192537217282249/16225927682921336339157801028812800
+positive_radial_derivative subinterval 0 1/64 coefficients 33 nonpositive_indices [] minimum 449552544899620961/115382222453232107520
+PASS physical j=30 regional density, curvature, radial derivative and true positive deficit
+PASS all native physical modes 27 to 30, separately
