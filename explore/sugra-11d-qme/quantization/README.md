@@ -63,9 +63,9 @@ The wall equation is an auxiliary test. [Heat contact consistency](wall/heat.md#
 The [orthogonal trace lift](wall/kernel/transport.md#consequence-for-the-order-seven-bulk-equation) and [exceptional colour comparison](wall/full-seven.md) now solve the full bulk and wall system through determinant order seven. At determinant order eight the [eight-current test](wall/eight.md) and the [determinantal resolution of the trace kernel](wall/paths/) solve the full bulk equation. This gives a common strict auxiliary solution through **seven forms** at fifth curvature order. The [ninth trace kernel](wall/paths/nine.md) also vanishes in the required total cohomology. The nine-form equation still depends on the [eighth-order wall insertion](wall/inserted.md#consistency-through-five-vectors). The [averaged wall insertion](wall/eight-full/) is reduced to an orthogonal current polynomial and a rank-twenty projection on matchings. The [mixed-current tests](wall/eight-full/multiple.md) and [eight-factor gauge calculation](wall/paths9/) remove part of the remaining problem.
 
 **Beyond fourth order.** The [simultaneous physical action](return/) on all fields includes the fifth equations at $w=1,3,5,7$ and the sixth at $w=1,3,5$. The [four-loop computation](return/four/) enumerates all candidate graph shapes after a column-rank filter and tests a nonplanar integrand in every form count. The [common quotient](return/quotient.md) gives a full effective action, including scale, gauge and residual Ward identities, modulo
-$
+$$
                  (g^5\lambda^2u,\ g^5u^2,\ g^2\lambda u^2).
-$
+$$
 This retains three four-loop coefficients. Specializing $g$ to a nonzero scalar in this quotient kills $u^2$. Run `bash return/check.sh` here for the new replays.
 
 The first incomplete local order multiplies $\lambda^2 u$. Its [residual](fourth.md#effective-interactions) involves both a single insertion of $K$ and a double insertion of $J$ in the two-loop contact. The all-order points for positive scales, gauge comparison and symmetry remain contingent on the full local series.
