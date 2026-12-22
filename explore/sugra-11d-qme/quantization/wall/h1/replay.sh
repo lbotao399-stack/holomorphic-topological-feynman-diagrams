@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+"${PYTHON:-python3}" -IB check.py
+"${CXX:-c++}" -std=c++17 -O3 cyclic.cpp -o "$tmp/cyclic"
+"$tmp/cyclic" < columns.txt

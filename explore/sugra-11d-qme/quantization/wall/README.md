@@ -22,8 +22,16 @@ The reason a boundary condition helps is that the boundary variation contains th
 
 The proof constructs cochains by finite linear splittings. The individual coefficients of the eleven-input primitive have not been tabulated. The wall is an auxiliary calculation on strict fields. No interacting boundary condition on all fields is asserted.
 
+## Beyond the fourth curvature order
+
+The [orthogonal trace kernel](kernel/) has zero gauge cohomology at the first two relation lengths. Its [total cohomology vanishes at length nineteen](kernel/transport.md). Consequently the wall consistency identity lifts to formal vector traces and solves **all bulk components at determinant order seven**, including those with more vector slots than needed at fourth curvature order. This uses only the wall solution through six. The [diagonal action tests](action/) and the [cubic shear equations](cubic.md) bound the possible error in the lift.
+
+For the full exceptional wall one must also solve the wall equation itself. The [actual colour comparison at seventeen](seventeen/) has a single relation, whose [Lie substitutions](descents/) inject through nineteen. The [scalar](support/) and [one-vector](h1/) calculations test the next two lengths. The latter uses the [four-coordinate frame](scalar-one.md) and [compatibility of the cubic shears](descendant.md).
+
 ## Replay
 
 Run `bash replay.sh` here for the [sector checks](heat.log), [orientation and branch checks](branch.log), [resonance tests](extension.log), [projection checks](projection.log) and [seven-pair inversion](radial.log). This also rebuilds the exceptional-colour matrices, the horizontal Hamiltonian matrices and the [order-eight frame test](isotropy8.md). Run `bash replay.sh --inputs` to include the hexagons, colour projections, two-field-strength rank calculation at both primes, the weight-ten matrices, support calculations and the degree-fourteen shear test. The [large degree-fourteen bracket certificates](../../curvature-coupling/third-order/uniqueness/ambiguity.md#checking-the-new-minors) have a separate replay.
 
 The half-space calculation, sixth-order projection and horizontal Hamiltonian calculations were carried out by the independent reviewer `mt_orbit_review`, the colour comparison by `mt_five_review` and the extension and scalar shear calculations by `mt_scale_review`. The initial data and the return to the calibrated branch were separately checked against them.
+
+Run `bash higher.sh` for the subsequent determinant-order-seven checks, with Python 3.11 or later. The trace kernel calculation is by `mt_orbit_review`, the exceptional colour comparison by `mt_five_review`, and the scalar and one-vector shear exclusions by `mt_scale_review`. The diagonal action and substitutions in the exceptional relation are checked separately.
