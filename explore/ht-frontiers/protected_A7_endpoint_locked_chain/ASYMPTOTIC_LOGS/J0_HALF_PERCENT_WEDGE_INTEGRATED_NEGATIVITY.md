@@ -1,0 +1,33 @@
+# Genuine weighted ray and practical q-wedge negativity
+
+Let S(W,Z) be the actual fixed-source angular conditional integral. For every q in [199/200,201/200],
+  ∫_0^∞ W S(W,qW) dW < 0.
+Consequently the integral of S over the practical wedge W>0, 199/200≤Z/W≤201/200, with the genuine remaining physical measure dW dZ, is strictly negative. The exact finite negative mass lower divided by the whole positive-tail upper is at least 2^15 in a common fixed scale. This is an integrated sign beyond individual fiber signs; it does not determine the sign of total J(0).
+
+## Physical measure and analytically controlled tail
+
+In the established Perron simplex expression the signed angular density is relative to the ordinary positive simplex measure, and on u=(1,T,W,Z)/(1+T+W+Z) the exact projective Jacobian is (1+T+W+Z)^(-4). The definition of S(W,Z) already includes this factor and integration in T. Its remaining measure is exactly dW dZ. Substituting Z=qW has absolute Jacobian W>0, giving W dW dq. This is not an unweighted angular area comparison.
+
+For W≥800 put ε=1/W and T=W y. The signed physical scaling is S(W,qW)=C λ sqrt(q) W^(-7/2) J_∞(ε,q), with C<0 the fixed original signed factor and λ>0 the fixed conversion to the integer numerator/geometric normalization described below. The already-proved normalized derivative property on the practical bracket [800,825] and [upper complement W≥825](J0_HALF_PERCENT_POSITIVE_UPPER_RAY_COMPLEMENT.md) means the physical normalized shape C λ J_∞ decreases with ε throughout [0,1/800]. Its value at ε=0 is positive. Therefore the whole positive part at W≥800 is bounded above by using that ε=0 shape, and positive contributions from W<800 are absent by the [independently certified practical ray sign theorem](J0_GLOBAL_HALF_PERCENT_POSITIVE_RAY_UNIQUE_ROOT.md). At any fixed q,
+ positive weighted mass ≤ |C| λ sqrt(q) |J_∞(0,q)| · (2/3)·800^(-3/2).
+This integral is exact because W times W^(-7/2) is W^(-5/2). It bounds even the positive part in the crossover interval without assuming where its zero lies.
+
+For a lower bound on negative weighted mass take η=W/(1+W), T=(1+W)y. There S=C λ W sqrt(q)(1+W)^(-9/2) H(η,q), with the very same fixed λ. Thus the negative weighted mass measure, after removing |C| λ sqrt(q), is exactly η² sqrt(1−η) H(η,q) dη. For a certified strip [a,b] with H≥H_l>0, it contributes at least a² sqrt(1−b)(b−a) H_l. A rational lower bound for the square root is used. Other negative regions may be omitted safely from the negative lower, not from the positive upper. Absolute convergence of both signs follows directly on the compact small-chart angular coordinates. After t compactification the nonnegative vector is ((1−η)(1−t),t,η(1−t),qη(1−t)); its first three entries sum to one. The positive shape matrix supplies a positive star square for each center in Ψ, a positive linear L, and positive diagonal terms in Q. Thus all three denominator polynomials have uniform positive lower bounds on the closed t,η chart and compact q band. The homogeneous numerator is bounded there, and the remaining t^(1/2)(1−t)^(7/2) weight is integrable. Uniform boundedness of H then gives |W S|=O(W²) near zero and O(W^(-5/2)) at infinity, justifying absolute integration and the change of variables without assuming one sign.
+
+## Exact shared scale and interval receipt
+
+Use the authenticated signed R_int and the same denominator-cleared geometric polynomials Ψ_int,L_int,Q_int in both homogeneous charts. Their fixed positive clearing factors introduce exactly one common λ converting each stripped integral to its original physical normalization. For example if R_int=c_R F6 and Ψ_int=c_Ψ Ψ, etc., then λ=c_Ψ^(39/2)c_L^15 c_Q^12/c_R; these constants are independent of W,q and all strip choices. The homogeneous transfers change only the explicit W or η scaling shown above. Thus λ and |C|sqrt(q) cancel from the lower-versus-upper comparison at each actual q. In particular the comparison does not use normalized signed point values as if they had a common panel scale.
+
+Inside a strip the checker adjusts the four Bernstein scales separately for interval conditioning. If the local scales are r_s,p_s,l_s,q_s, it restores the raw common-normalization value by multiplying the stripped interval by r_s/[p_s^(39/2)l_s^15 q_s^12], using exact dyadic square-root bounds on p_s. Both signs and magnitudes are thus compared only after undoing every local scale. The exact signed compound proof uses the same authenticated degree-36 q jets and coordinate-dependent weighted tails as the global practical ray theorem. The face ε=0 is evaluated as its exact homogeneous polynomial restriction, with a pole-free compact Jacobi denominator, not as data sampled at large W. Positive tails use the maximum absolute signed full face integral upper over four exact q subcells; finite negative bounds use complete signed t integrals on the stated η boxes, with rigorous Bernstein/Taylor and outward root bounds.
+
+Author receipt in the shared integer-normalized units:
+- uniform upper of all positive weighted ray mass <2^428;
+- η∈[1/9,2/9]: four accepted full-q cells, negative weighted lower ≥2^438;
+- η∈[2/9,4/9]: seven accepted full-q cells, lower ≥2^441;
+- η∈[4/9,8/9]: eight accepted full-q cells, lower ≥2^441;
+- exact summed negative lower / positive upper lower power of two: 15.
+Already the first finite box exceeds the whole tail upper by more than 1024. The final exact comparison yields at least 32768. Consequently each true weighted ray integral is strictly negative with a uniform gap after factoring the positive common |C|λ√q, and its positive-width q integral with the genuine measure is strictly negative. No inference about complementary q sectors is made.
+
+Replay AFFINE_JSON LAYER_MANIFEST_JSON SIGNED_GRID_CJS < PRIVATE_STREAM (no POINT or mode argument). One bounded author pass EXIT0, wall 555.636 s and peak RSS 1,289,484 KiB (~1.23 GiB), under 1900 s and 3 GiB address-space caps. It prints the exact powers-of-two bounds, ratio, and PASS; private signed coefficient data are not emitted. The previously established practical full ray signs and monotonic upper shape are explicit premises, not rerun by this packet.
+
+Independent cold replay also exited zero, 553.164 s and peak 1,292,496 KiB, with precisely the stated three finite-box bounds, signed tail upper, and exact ratio lower `15` on the base-two log scale. The comparison uses the exact rationals, not their rounded powers-of-two summary. The checker is supplied without protected signed input arrays; no outside-wedge positive-mass bound or total-amplitude sign is claimed.
