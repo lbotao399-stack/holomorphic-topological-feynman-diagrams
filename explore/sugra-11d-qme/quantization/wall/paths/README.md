@@ -84,3 +84,9 @@ More explicitly the insertion test is valid on integrated coefficients. Allow po
 ## The bulk consequence
 
 Take the wall identity at determinant order eight. Restrict to $\mathfrak{so}_{16}$ and average the reflection. Lift the twenty-input wall cochain to formal traces. As in the [degree-nineteen argument](../kernel/transport.md#consequence-for-the-order-seven-bulk-equation), the error is a total cocycle in $K$, now in degree twenty-one. Subtract the primitive proved above and project to the products of cyclic degree two. The [current comparison](../projection.md#returning-to-the-bulk) solves every bulk equation at this determinant order. This includes the seven-vector component with seven forms. No statement about arbitrary higher-order wall anomalies follows from the lifting step alone.
+
+## One order further
+
+At determinant order nine the [degree-twenty-three kernel also vanishes](nine.md). The calculation uses the [first nonzero point module](nineteen.md), the [degree-twenty bounds](twenty.md), a [quotient by symmetric lowerings](endpoint.md) and [54 frame calculations](frame.md). The cycle factors are included through a Koszul resolution. Thus once the order-eight wall insertion has been removed, the orthogonal trace comparison suffices for the ninth bulk equation.
+
+Run `bash replay.sh` here for the two determinant orders. The point calculations at nineteen and twenty and the original analysis of the symmetric lowerings are by the independent reviewer `mt_orbit_review`.
