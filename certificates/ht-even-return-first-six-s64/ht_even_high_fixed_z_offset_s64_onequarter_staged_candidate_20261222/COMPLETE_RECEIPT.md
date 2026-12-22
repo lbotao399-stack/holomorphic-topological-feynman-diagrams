@@ -1,0 +1,5 @@
+# Complete adjoining high fixed-z tail at s>=64
+
+The five exact stages covered all 64 z cells once, each on the entire t in [1/96,1/64] with shared direct36 error radius 10^-9. Common positive lower residual floor 557830819146570674833036145762981/1208925819614629174706176 at cell 0; common negative upper residual ceiling -8368615453711719165801399504999/1208925819614629174706176 at cell 0. The signs and actual tilted-root guards imply A<Xi(s,z)<A+1/4. Joined to the prior t<=1/96 high fixed-z certificate, the separately established high physical branch derivative Xi_y<=-s gives axis y_H<3.86287+(977/80+1/4)/64=4.0575965625. The early low y<=4.06 continuation remains to be checked.
+
+At each legacy target face y=z−δ, high Xi(s,y)>A+sδ>=A+64δ. The separately certified low outer-face residuals put rows 2–6 strictly below that trial. Once fixed-low signs give a negative mixed difference at z and the early domain proof is complete, those targets lie inside the old exact low-only comparison strips. Last-two same-source tails, fixed-low offsets, and early continuation remain separate. No full s64 ordering, public write, or lower extrapolation is claimed.
