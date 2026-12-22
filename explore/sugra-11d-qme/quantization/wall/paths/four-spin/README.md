@@ -76,7 +76,7 @@ At fixed spinor order the [positive skew-jet comparison](finite.md) includes bot
 
 ## Determinant nine
 
-At zero vectors the [top relative symbol](top.md) at order 27 is a boundary on the actual chiral coefficient, including both orthogonal branches. This uses the first-jet quotient and the next equation in momentum order. At [order 26](axis.md) the one-axis ranks are $66+372=438$, and restriction detects all 508 primitive coefficients. Consequently the three equations use one actual primitive.
+At zero vectors the [top relative symbol](top.md) at order 27 is a boundary on the actual chiral coefficient, including both orthogonal branches. This uses the first-jet quotient and the next equation in momentum order. At [order 26](axis.md) the one-axis ranks are $66+372=438$, and restriction detects all 508 primitive coefficients. Consequently the three equations use one actual primitive. The [mixed momentum calculation at 25](mixed.md) gives the common primitive for three pure and three mixed deficit patterns, using an actual gauge restriction for the final three-direction equation.
 
 On each layer of the [cycle resolution](../higher/cycles.md) the [first two rows](cap.md) and [plane stabilizer](plane.md) exclude every scalar transport invariant with a fourth-trace current. For two or more metric currents alone, only relative orders 26 and 27 are possible on the associated symbols. The inhomogeneous terms between layers still have to be included.
 
