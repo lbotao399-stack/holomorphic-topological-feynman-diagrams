@@ -12,3 +12,5 @@ echo 'Spinor filtration verified'
 python3 -IB spin-eight.py | cmp - spin-eight.log
 python3 -IB oriented.py | cmp - oriented.log
 echo 'Eight-current and oriented simplex tests verified'
+python3 -IB spin-seven.py | cmp - spin-seven.log
+echo 'Seven-current test verified'

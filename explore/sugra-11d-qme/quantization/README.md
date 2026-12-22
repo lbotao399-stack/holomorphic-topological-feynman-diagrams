@@ -64,7 +64,16 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 35/100.** The [fifth-order construction](fifth.md) adds five points for a common solution on all fields, including a thirteen-input correction and its density lift. The [fourth-order construction](fourth.md) solves the local quantum master equation on the full fields through order four in the calibrated ring, at the original vacuum. The strict new vertex has eleven inputs. The proof gives polynomial existence by finite splittings and a recursion for the density. It does not determine a unique representative.
+**Current subscore 39/100. Last complete order 35/100.** The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
+
+| Score | Field strengths | Vectors in the defect | Evidence |
+|---:|---:|---:|---|
+| 36 | 1 | 15 | [Full bulk at determinant order six](wall/sixteen/sixteen.md) |
+| 37 | 3 | 13 | [Full bulk at seven](wall/full-seven.md) |
+| 38 | 5 | 11 | [Full bulk at eight](wall/paths/) |
+| 39 | 7 | 9 | [Seven-current projection at nine](wall/paths/spin-seven.md) and [simultaneous matching](sixth.md#matching-the-two-higher-primitives) |
+
+The [fifth-order construction](fifth.md) adds five points for a common solution on all fields, including a thirteen-input correction and its density lift. The [fourth-order construction](fourth.md) solves the local quantum master equation on the full fields through order four in the calibrated ring, at the original vacuum. The strict new vertex has eleven inputs. The proof gives polynomial existence by finite splittings and a recursion for the density. It does not determine a unique representative.
 
 | Fourth-order requirement | Inverse determinant exponent | Result | Points |
 |---|---:|---|---:|
@@ -79,7 +88,7 @@ The wall equation is an auxiliary test. [Heat contact consistency](wall/heat.md#
 
 The [orthogonal trace lift](wall/kernel/transport.md#consequence-for-the-order-seven-bulk-equation) and [exceptional colour comparison](wall/full-seven.md) now solve the full bulk and wall system through determinant order seven. At determinant order eight the [eight-current test](wall/eight.md) and the [determinantal resolution of the trace kernel](wall/paths/) solve the full bulk equation. The [ninth trace kernel](wall/paths/nine.md) and [internal half-spinor calculation](wall/paths/fifth.md) solve the remaining nine-form equation at fifth curvature order. The [return to the physical branch](fifth.md#one-choice-of-the-lower-coefficients) chooses the fourth and fifth primitives together.
 
-The first open local coefficient multiplies $u^2=\hbar^4$. Its [seven contributions](fifth.md#the-sixth-equation) include a four-loop contact on 22 vertices and the bracket of the curvature vertex with the new fifth-order correction. The all-order points for positive scales, gauge comparison and symmetry remain contingent on the full local series.
+The first open local equation at $u^2=\hbar^4$ has [nine two-forms and seven vectors](sixth.md#the-two-remaining-independent-tests). Its seven contributions include a four-loop contact on 22 vertices and the bracket of the curvature vertex with the fifth-order correction. The all-order points for positive scales, gauge comparison and symmetry remain contingent on the full local series.
 
 * The [residual action](residual.md) is obtained by eliminating 22 pairs from the twisted super-Poincaré algebra. The ternary bracket on one residual supercharge and two rotations is required by a [four-input identity](residual.md#a-test-on-four-inputs). The membrane four-cocycle induces the central three-bracket with no further central terms. The coherent identities preserve any obstruction class at the origin by a split injection.
 * The [heat calculation](scales.md) treats arbitrary smooth compactly supported external fields, the full linear differential, changes of scale and continuous families of flat heat metrics. The calculation is coefficientwise and keeps the physical vacuum fixed.
@@ -88,4 +97,4 @@ The first open local coefficient multiplies $u^2=\hbar^4$. Its [seven contributi
 * With [eight planar momenta](transverse/low.md), the eleven known corrections give the required first derivative with at least three low Hamiltonians and arbitrary remaining tangent polarizations. [Two tests](transverse/last.md) suffice for the other tangent choices.
 * On the [nondegenerate Hessian orbit](hessian.md) the ordinary formal completion has vanishing obstruction in every order. With support on zero constant field strength the first possible class on that open stratum occurs at order nine. Neither result controls the excluded strata.
 
-Run `bash wall/paths/spin.sh` for the Clifford calculations and `python3 -IB fifth.py | cmp - fifth.log` for both coefficient tests. Run `bash replay.sh` here with Python 3.11 or later, NumPy, SymPy, python-flint and Clang C++17. The [wall replay](wall/#replay) has an additional option for the earlier input certificates. The residual transfer and heat comparison were computed by the independent reviewer `mt_scale_review`, the split currents by `mt_orbit_review`, and the transverse and orbit calculations by `mt_five_review`.
+Run `bash wall/paths/spin.sh` for the Clifford calculations and `python3 -IB fifth.py | cmp - fifth.log` for both coefficient tests. The [sixth-order replay](sixth.py) checks the simultaneous truncation and the two remaining independent counts. Run `bash replay.sh` here with Python 3.11 or later, NumPy, SymPy, python-flint and Clang C++17. The [wall replay](wall/#replay) has an additional option for the earlier input certificates. The residual transfer and heat comparison were computed by the independent reviewer `mt_scale_review`, the split currents by `mt_orbit_review`, and the transverse and orbit calculations by `mt_five_review`.

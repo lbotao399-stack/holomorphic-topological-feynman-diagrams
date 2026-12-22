@@ -1,0 +1,137 @@
+"""Double truncation, contacts and form-degree tests for sixth.md."""
+
+from collections import Counter
+from fractions import Fraction
+from itertools import combinations_with_replacement
+from math import comb, factorial, prod
+
+
+def truncation():
+    ninth = []
+    for m in range(13):
+        for arity in [3 + m, 4 + m]:
+            kept = []
+            for w in range(arity + 1):
+                h = arity - w
+                if (m + w - 1) % 2:
+                    continue
+                n = (m + w - 1) // 2
+                assert 0 <= n <= m + 1
+                if n > 9:
+                    assert m > 8
+                    continue
+                kept.append(w)
+                if n == 9:
+                    if arity == m + 4:
+                        ninth.append((m, h, w))
+                        assert h <= 9
+                    else:
+                        assert h <= 8
+            if m in (8, 10, 12):
+                assert kept == list(range(1, 20 - m, 2))
+    assert ninth == [(8, 1, 11), (9, 3, 10), (10, 5, 9), (11, 7, 8), (12, 9, 7)]
+    print("n=9 defects (m,h,w)", ninth)
+    for m in (8, 10):
+        assert m + 3 >= 8 and m - 1 >= 2
+        effects = set()
+        for loops in (0, 2, 4):
+            for other in range(0, 13, 2):
+                if m + 3 * loops + other <= 12:
+                    effects.add(m + 3 * loops + other)
+        assert effects == set(range(m, 13, 2))
+        print("Ward comparison", m + 3, 5 * (m - 1), "even powers", sorted(effects))
+
+
+def insertions():
+    # Distribute the auxiliary degree among *all* vertices before using parity.
+    signs = {0: 1, 2: 1, 4: 1, 6: -1, 8: -1, 10: 1}
+    names = {2: "J", 4: "K", 6: "B", 8: "C", 10: "I5"}
+    terms = {}
+    for loops in (0, 2, 4):
+        v, e = 5 * loops + 2, 6 * loops + 1
+        for slots in range(1 + min(v, (12 - 3 * loops) // 2)):
+            for marks in combinations_with_replacement(range(2, 12), slots):
+                if sum(marks) + 3 * loops != 12 or set(marks) & {3, 5}:
+                    continue
+                assert all(m % 2 == 0 for m in marks)
+                factors = (0,) * (v - slots) + marks
+                assert sum(m + 3 for m in factors) - 2 * e == 16
+                sym = prod(factorial(r) for r in Counter(marks).values())
+                coef = Fraction(prod(signs[m] for m in marks), sym)
+                power = sum(m // 2 % 3 for m in marks)
+                assert power in (0, 3)
+                triples = power // 3
+                assert triples + loops // 2 + sum(m // 6 for m in marks) == 2
+                term = (loops, tuple(names[m] for m in marks))
+                assert term not in terms
+                terms[term] = coef, triples
+                # Use every distribution of cubic and marked form counts.
+                ways = Counter({(0, 0, 0, 0): 1})
+                for m in factors:
+                    nxt = Counter()
+                    for (w, n, g, deriv), number in ways.items():
+                        for wi in range(1, m + 4, 2):
+                            ni = (m + wi - 1) // 2
+                            power = m // 6 + (wi - 1) // 2
+                            di = 5 * ni + m + 3 - 2 * wi
+                            nxt[w + wi, n + ni, g + power, deriv + di] += number
+                    ways = nxt
+                assert sum(ways.values()) == prod(m // 2 + 2 for m in factors)
+                for (w, n, g, deriv), number in ways.items():
+                    w -= e
+                    if not 1 <= w <= 16:
+                        continue
+                    n += loops
+                    assert w % 2 == 1 and 2 * n == 11 + w
+                    assert g + triples == 2 + (w - 1) // 2
+                    assert deriv + 5 * loops == 5 * n + 16 - 2 * w
+                    if n <= 9:
+                        assert w in (1, 3, 5, 7)
+                    if loops == 4:
+                        assert number == comb(22, (w + 3) // 2)
+                print(
+                    "vertices edges marks coefficient calibrations",
+                    v,
+                    e,
+                    term[1],
+                    coef,
+                    triples,
+                )
+    assert terms == {
+        (0, ("J", "I5")): (1, 1),
+        (0, ("K", "C")): (-1, 1),
+        (0, ("B", "B")): (Fraction(1, 2), 0),
+        (2, ("B",)): (-1, 0),
+        (2, ("J", "K")): (1, 1),
+        (2, ("J", "J", "J")): (Fraction(1, 6), 1),
+        (4, ()): (1, 0),
+    }
+
+
+def equations():
+    print("w input-h defect-h n derivatives g-power ordinary-vector-degree")
+    for w in range(1, 16, 2):
+        h = 15 - w
+        n = (2 * w + h - 4) // 2
+        deriv = 5 * n + h - w
+        g = 2 + (w - 1) // 2
+        assert deriv == 43 + (w - 1) // 2
+        assert 2 * deriv - 2 * (h + w) - w == 55
+        assert n <= 9 if w <= 7 else n > 9
+        if h:
+            assert 5 * (n + 1) + h - 1 - (w + 2) == deriv + 2
+        ordinary = h + 1 + 5
+        assert ordinary + w == 21
+        if w >= 13:
+            assert ordinary <= 7 or (ordinary == 8 and w <= 9 + 6 and w % 2 == 1)
+        else:
+            assert ordinary > 8
+        print(w, h, h + 1, n, deriv, g, ordinary)
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Enable assertions.")
+    truncation()
+    insertions()
+    equations()

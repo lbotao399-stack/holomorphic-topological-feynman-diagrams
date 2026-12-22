@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
-for script in residual scales hessian fifth; do
+for script in residual scales hessian fifth sixth; do
     python3 -B "$script.py" > "$out/$script.log"
     cmp "$script.log" "$out/$script.log"
     printf '%s verified\n' "$script"
