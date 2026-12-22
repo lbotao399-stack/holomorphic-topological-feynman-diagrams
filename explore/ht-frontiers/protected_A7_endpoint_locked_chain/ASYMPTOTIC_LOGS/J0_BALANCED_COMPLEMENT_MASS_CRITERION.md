@@ -53,3 +53,51 @@ Integrating in \(q\in[199/200,201/200]\) and using \(\sqrt q>99/100\) shows that
 Sharper signed accounting is possible. If on an exterior \(x\)-interval the signed shape has \(B(1,x)\le A\) and \(-\partial_h B\le D\) with \(D\ge0\), then its weighted signed radial integral is at most \((16/105)(A+D/3)\). This follows from \(B(h,x)\le A+D(1-h)\) and the exact radial weight's mean \(1-h=1/3\). Multiply by that interval's exact \(x\)-weight. When only positive mass is being budgeted, integrate \(\max(0,A+D(1-h))\) instead. Certified bounds on individual rectangles can likewise be summed with exact incomplete beta weights and retain the benefit of negative cells. Neither a signed exterior budget nor the global sign has yet been established.
 
 Independent algebra reviews checked the homogeneous scale, both Jacobians, all three beta constants, the sign in \(B=-H_b\), and the conservative wedge surplus arithmetic. No new signed coefficient data or unverified numerical estimates are used.
+
+
+## The angular endpoint cost is not an artifact of the bound
+
+For the fixed protected source, [the authenticated edge signs](J0_EDGE_SIGNS_AND_CANCELLATION_OBSTRUCTIONS.md) prove strict positivity of the physical stripped residue along all three \(u_0=0\) edges. In particular
+\[
+U(1,0,t)=(0,t,1-t,0),\qquad U(1,1,t)=(0,t,0,1-t).
+\]
+The positive Jacobi weight and the common sign normalization give \(B(1,0)>0\) and \(B(1,1)>0\). Thus the signed numerator cannot vanish identically on either associated angular face; in particular it does not have the corresponding coordinate as an overall factor.
+
+Set \(\rho(h)=h^2\sqrt{1-h}\). For \(e\in\{0,1\}\), let \(x_0(s)=s\), \(x_1(s)=1-s\). For \(G=B\), \(G=B_+\), or \(G=|B|\), the normalized contribution of the endpoint cap of width \(\delta\) is
+\[
+\begin{aligned}
+\int_0^\delta \sqrt{s(1-s)}\int_0^1 \rho(h)G(h,x_e(s))\,dh\,ds
+&=\frac{2}{3}\delta^{3/2}\int_0^1 \rho(h)G(h,e)\,dh+O(\delta^{5/2}).
+\end{aligned}
+\]
+Indeed the same denominator floors bound \(\partial_x B\) on the closed chart, as all \(|\partial_x U_i|\le1\). Both taking a positive part and taking an absolute value preserve a uniform Lipschitz bound. Replacing the inner integral by its endpoint value and \(\sqrt{1-s}\) by 1 therefore gives a remainder bounded by a constant times \(\int_0^\delta s^{3/2}ds\). The leading coefficient for \(B_+\) is strictly positive at each cap: continuity extends \(B(1,e)>0\) to a left neighborhood in \(h\), where \(\rho>0\) except at the endpoint. The same holds for \(|B|\). This proves that the \(\delta^{3/2}\) order cannot be improved for a positive-part or absolute angular-tail bound by factoring out a vanishing numerator. The signed coefficient itself could cancel; it has not been evaluated.
+
+For the signed coefficient only, an exact two-variable target follows by setting \(a=(1-h)(1-t),\,b=t,\,c=h(1-t)\). Then \(a+b+c=1\) and the normalized signed radial-face coefficient before the factor \(2/3\) is
+\[
+-\int_{a,b\ge0,\,a+b\le1} c^2\sqrt{ab}\,\Phi(a,b,c,0)\,da\,db
+\]
+for \(e=0\), with \(\Phi(a,b,0,c)\) for \(e=1\). The Jacobian for \((h,t)\mapsto (a,b)\) has absolute value \(1-t\), so the weight is exactly \(c^2\sqrt{ab}\), of total mass \(\pi/240\). This is a signed face integral, not inferred from signs on the boundary edge. It gives the appropriate test for a signed angular endpoint improvement.
+
+## A signed tile certificate that does not discard numerator cancellation
+
+Use the positive measure
+\[
+d\mu=t^{1/2}(1-t)^{7/2}h^2\sqrt{1-h}\sqrt{x(1-x)}\,dt\,dh\,dx.
+\]
+On a rectangular tile the physical density in the common scale has signed polynomial numerator \(P=-N(U)\) divided by \(\sqrt{G_0}\), where \(G_0=\Psi(U)^{39}L(U)^{30}Q(U)^{24}\). Suppose exact Bernstein enclosure gives \(0<a_0\le G_0\le b_0\) there. Set
+\[
+g=\frac{a_0+b_0}{2},\quad v=\frac{G_0}{g}-1,\quad r=\frac{b_0-a_0}{a_0+b_0}<1,\quad
+T_m(v)=\sum_{j=0}^m(-1)^j\binom{2j}{j}\frac{v^j}{4^j}.
+\]
+The binomial series gives \(|(1+v)^{-1/2}-T_m(v)|\le r^{m+1}/(1-r)\). If \(P=\sum_i p_i B_i\) in the tile tensor Bernstein basis, then \(A=\sum_i |p_i|\int B_i\,d\mu\) bounds \(\int |P|\,d\mu\) by nonnegativity of the basis. The certified signed enclosure is therefore
+\[
+\left|\sqrt g\int \frac{P}{\sqrt{G_0}}\,d\mu-\int P T_m(v)\,d\mu\right|
+\le A\,\frac{r^{m+1}}{1-r}.
+\]
+The central integral is signed, and the absolute error multiplies only the denominator approximation remainder. For \(m=0\) the signed polynomial is just \(P\); for \(m=1\) it is \(P(3/2-G_0/(2g))\), retaining numerator-denominator covariance. Another bound for the remainder is
+\[
+\frac{1}{1-r}\left(\int P^2\,d\mu\int v^{2m+2}\,d\mu\right)^{1/2},
+\]
+by Cauchy--Schwarz and the pointwise error \(|v|^{m+1}/(1-r)\). The smaller certified upper may be used.
+
+Each polynomial integral is a finite tensor sum of one-dimensional weighted polynomial moments. The \(t,x\) moments reduce to algebraic endpoint terms and inverse trigonometric differences via \(y=\sin^2\theta\), and the \(h\) moments reduce to polynomials via \(h=1-y^2\). Thus rational directed enclosure of each tile result can retain its sign. This is a transfer inequality, not a numerical certificate for any unevaluated tile. Degree and coefficient growth can be substantial: before restriction the separate polynomial degrees in each of \(t,h,x\) are at most 72 for \(P\) and 156 for \(G_0\), making \(m=0\) or small tiles natural first tests. Bounds are valid equally with tighter local denominator intervals obtained by separate factor bounds rather than expanding \(G_0\) just to bound it. The global sign still needs a sum of authenticated signed tile bounds in the common scale.
