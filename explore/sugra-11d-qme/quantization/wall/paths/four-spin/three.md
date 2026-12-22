@@ -1,8 +1,8 @@
 # Four spinors at three vector arguments
 
-**Scope.** Retain only the orthogonal covariants with first column of height at most eight. For a longer first column Hodge conversion introduces the determinant character, so the tests below alone do not prove surjectivity on every chiral coefficient.
+The [finite-rank gauge comparison](finite.md) at $h=3$, $q=13$ is proved here **only** for orthogonal covariants with first column of height at most eight. The same gauge degree corresponds to five vectors at determinant nine. The determinant twists with longer first column require separate tests. Hodge duality on the four spinors does not identify their coefficient spaces on the skew jets.
 
-The [finite-rank gauge comparison](finite.md) also holds with $h=3$. Here $q=13$ skew arguments accompany the four ordered spinors, and the kernel test is in degree fourteen. As before, this concerns $d_g$ at each fixed spinor order. We retain the first joining maps on both resolution families.
+The kernel test is in degree fourteen at each fixed spinor order. We retain the first joining maps on both resolution families.
 
 ## The degree-zero generator
 
@@ -55,6 +55,6 @@ At any given $B\ne0$ choose coordinates with just the first entry of $B$ nonzero
 
 At $t=0$ the map is to $(15,9)$ from $(18,9,3)$. It pairs three first heads with three third heads. More precisely test the third power of the alternating contraction on $1,3$ and then the highest projection on heads $1,2$. The three pairs have type $(3,3)$ on three heads. The two removed rows of three boxes have disjoint columns, and their skew Schur function is the product of two third symmetric powers. Hence this extraction has multiplicity one and the test is a scalar multiple of the true map. In the weight-three output let $R$ replace $2\to1$ and $L$ replace $1\to2$. On the weight-three space of spin $3+j$ the operator $LR$ has eigenvalue $j(7+j)$. The replay multiplies by $j(7+j)-LR$ successively for $1\le j\le9$ until the raising operator is zero. There are at most twelve output paths. This gives the highest projection up to a nonzero scalar.
 
-The spatial degree here is fifteen. On the balanced weight $(3,3,3,3,3)$ there are ten assignments of the three $X_{13}$ and two $X_{22}$ directions. The projected test has [rank ten](three.log), completing the tail calculation. Hence the degree-zero generator controls all possible kernel classes at degree fourteen, and its injectivity proved above gives the assertion by the [same exact sequence](finite.md#surjectivity-of-the-dual-map).
+The spatial degree here is fifteen. On the balanced weight $(3,3,3,3,3)$ there are ten assignments of the three $X_{13}$ and two $X_{22}$ directions. The projected test has [rank ten](three.log), completing the tail calculation. Hence the degree-zero generator controls all possible kernel classes at degree fourteen, and its injectivity proved above gives the assertion by the [same exact sequence](finite.md#the-comparison).
 
 Run `python3 -IB three.py | cmp - three.log`.

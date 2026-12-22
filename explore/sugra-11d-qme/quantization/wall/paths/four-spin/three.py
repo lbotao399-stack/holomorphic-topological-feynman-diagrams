@@ -1,4 +1,4 @@
-"""Three vector arguments in the finite four-spinor comparison."""
+"""Cap tests in the finite four-spinor comparison, including longer columns."""
 
 from collections import Counter, defaultdict
 from functools import cache
@@ -101,11 +101,11 @@ def join(i, j):
     word = tuple(sorted(x + y))
     k = len(word)
     coeff = 0
-    for a, b, l in orient(len(x), m):
+    for a, b, left_sign in orient(len(x), m):
         for c, d, r in orient(len(y), n):
             if b == c or (a == d and not k % 2):
                 continue
-            coeff += l * r * (c - b) * (-1 if a > d and not k % 2 else 1)
+            coeff += left_sign * r * (c - b) * (-1 if a > d and not k % 2 else 1)
     if coeff:
         return idx[(word, m + n, True)], s * coeff
     return None
@@ -293,3 +293,64 @@ def three_head():
 
 
 three_head()
+
+
+# The two-column types with u>8, in the range q<=11.
+def long_column_states(n, a, s, m, b):
+    assert m in (0, 1)
+    triples = [(z(t, w),) for t in Z for w in (-1, 0, 1)] if m else [()]
+    for zz in triples:
+        labels = sum((data[i][0] for i in zz), ())
+        for xs, u in pairs(n, b - sum(wt[i] for i in zz)):
+            for yy in combinations_with_replacement(Y, a):
+                for dd in combinations_with_replacement(Y, s):
+                    if not any(minus(u, sum(yy + dd, ()) + labels)):
+                        yield (
+                            xs + tuple(y(t) for t in yy) + zz + tuple(d(t) for t in dd)
+                        )
+
+
+def long_columns():
+    global mu
+    cases = [
+        (5, 11, 1, [(10, 1, 0, 0)], 1),
+        (5, 12, 2, [(10, 0, 1, 0), (8, 2, 0, 0), (9, 0, 0, 1)], 41),
+        (5, 13, 1, [(9, 0, 0, 1)], 3),
+        (5, 13, 3, [(8, 1, 1, 0), (6, 3, 0, 0), (7, 1, 0, 1)], 268),
+        (5, 14, 2, [(7, 1, 0, 1)], 31),
+        (6, 14, 2, [(8, 0, 0, 1)], 6),
+    ]
+    for h, u, v, types, count in cases:
+        mu = tuple((17 - h + 4 - i) // 5 for i in spatial)
+        b = (u - v) // 2
+        first = [st for form in types for st in long_column_states(*form, b)]
+        print("long column", h, u, v, mu, end=" ")
+        compute(first, 17 - u - v, 3, (count, count))
+
+
+def long_tails():
+    for u, v in [(12, 2), (13, 3)]:
+        total = 18 + 17 - u + v + 1
+        mu0 = tuple((total // 2 + 4 - i) // 5 for i in spatial)
+        table = {}
+        for x12 in combinations(spatial, 17 - u):
+            for x13 in combinations(spatial, v + 1):
+                if any(minus(mu0, tuple(spatial) + x12 + x13)):
+                    continue
+                inp = tuple(
+                    ((i,), 0, j)
+                    for i in spatial
+                    for j in range(3)
+                    if j == 0 or (j == 1 and i in x12) or (j == 2 and i in x13)
+                )
+                f = {inp: 1}
+                for _ in range(v + 1):
+                    f = apply(f, caps)
+                table[inp] = proj(f, (u - v) // 2)
+        r = rank(table)
+        assert r == len(table) == v - 1
+        print("long tail", u, v, mu0, "inputs", len(table), "rank", r)
+
+
+long_columns()
+long_tails()

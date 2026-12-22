@@ -28,7 +28,7 @@ def generators(u, v, subset):
 
 
 def tests():
-    pairs = [(u, v) for u in range(9) for v in range(u + 1) if (u + v) % 2 == 0]
+    pairs = [(p + b, p - b) for p in range(9) for b in range(p + 1)]
     count = 0
     for u, v in pairs:
         for mask in range(1, 1 << 9):
@@ -38,31 +38,45 @@ def tests():
                 assert a >= 17
             count += 1
     print("column types", len(pairs), "shift tests", count)
+    tails, caps = [], []
     for h in range(4, 17):
         checks = Counter()
         for u, v in pairs:
+            if h == 4 and u > 8:
+                continue
             p, b = (u + v) // 2, (u - v) // 2
-            if 17 - b <= 17 - h:
-                assert (h, u, v) == (4, 8, 0)
-                assert 15 + 1 < 18
-                checks["tail excluded"] += 1
+            if b >= h:
+                first = 10 + min(5, 17 - u) + min(5, v + 1) + b - h
+                if first < 18:
+                    checks["tail excluded"] += 1
+                else:
+                    assert first == 18 and b == h
+                    tails.append((h, u, v))
             if p < h:
                 continue
             d = 17 - 2 * p
             for m, a, s in product(range(5), range(9), range(5)):
-                if 2 * m + a + 2 * s > p - h:
+                remainder = p - h - (2 * m + a + 2 * s)
+                if remainder < 0 or remainder % 2:
                     continue
                 n = 17 - p - m - a
                 k = max(0, (n - max(3, b + m + 1) + 1) // 2)
                 assert 2 * k - 2 * s - d >= h + m - max(3, b + m + 1)
-                if 2 * k - 2 * s < d:
-                    assert (h, u, v, n) == (4, 8, 0, 13)
-                    assert b > 15 - n
+                if 2 * k - 2 * s >= d:
+                    checks["raising bound"] += 1
+                elif b > m + min(n, 5, 15 - n):
                     checks["exterior exclusion"] += 1
                 else:
-                    checks["raising bound"] += 1
+                    assert remainder == 0
+                    caps.append((h, u, v, n, a, s, m))
         if checks:
             print("h", h, dict(checks))
+    print("tails", tails)
+    assert tails == [(5, 12, 2), (5, 13, 3)]
+    print("cap cases h u v x Y D Z")
+    for row in caps:
+        print(*row)
+    return caps
 
 
 tests()
