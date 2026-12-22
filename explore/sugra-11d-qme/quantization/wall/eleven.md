@@ -50,6 +50,8 @@ $$
 $$
 The source remains in (3) before any trace projection.
 
+The [further reduction of the ninth pair](paths/lower-nine/) makes both $P$ and $Z$ zero through four vectors. It uses the full order-zero differential at every subtraction and therefore fixes the lower data for (3). In particular the four-spinor equation is homogeneous in these degrees.
+
 ## The two-spinor comparison and the missing term
 
 Let $J_2$ lift the actual two-spinor coefficient of $H_{10}$. For this paragraph use the quotient by $f\ge7$, where $f$ is half the Clifford degree minus the relative spinor momentum order. The [tenth-order comparison](paths/spin-ten/comparison.md#the-vector-cutoff) proves that a degree-twenty-five kernel error closed through six vectors is removable through five. Its [second family](paths/spin-ten/second.md) uses the same momentum action as the first, with the opposite Clifford multiplication on the indicated associated term.
