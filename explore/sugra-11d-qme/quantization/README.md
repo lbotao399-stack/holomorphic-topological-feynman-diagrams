@@ -42,3 +42,15 @@ R_4=\mathcal O'_2(I)J-\{J,B\}
        +\frac{g}{28\,311\,552\pi^{10}}\{K,K\}.
 $$
 Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fourth-order/) has twelve inputs. Its potential obstruction is a degree-seventeen continuous cohomology class of the exceptional Lie superalgebra $E(5|10)$ at principal weight 25. A nonzero value on a wave configuration alone cannot show that this class survives.
+
+## Results after registration
+
+**Current subscore 0/100.** The calibrated interaction through third order now has a positive-scale construction and an explicit residual symmetry action. The same constructions would apply to a full solution of the local equation in the specified branch. They earn no full-series credit while that equation remains open.
+
+* The [residual action](residual.md) is obtained by eliminating 22 pairs from the twisted super-Poincaré algebra. The ternary bracket on one residual supercharge and two rotations is required by a [four-input identity](residual.md#a-test-on-four-inputs). The membrane four-cocycle induces the central three-bracket with no further central terms. The coherent identities preserve any obstruction class at the origin by a split injection.
+* The [heat calculation](scales.md) treats arbitrary smooth compactly supported external fields, the full linear differential, changes of scale and continuous families of flat heat metrics. The calculation is coefficientwise and keeps the physical vacuum fixed.
+* For the [one-form current](triangular/) the fourth residual has a field-strength primitive on arbitrary separated two- and three-dimensional fields with one triangular perturbation. The last transverse cohomology dimension is $2109-1333-776=0$.
+* The [first transverse derivative](transverse/normal.md) of the full Ward equation is detected by seven tangent vectors and five ordinary potentials. The marked two-loop part makes no contribution to that derivative. The [polynomial bounds](transverse/characters.md) leave at most $72\,090$ source and $715\,667$ target coefficients before the remaining Ward identities.
+* On the [nondegenerate Hessian orbit](hessian.md) the ordinary formal completion has vanishing obstruction in every order. With support on zero constant field strength the first possible class on that open stratum occurs at order nine. Neither result controls the excluded strata.
+
+Run `bash replay.sh` here with Python 3.11 or later, NumPy, SymPy and Clang C++17. The residual transfer and heat comparison were computed by the independent reviewer `mt_scale_review`, the split currents by `mt_orbit_review`, and the transverse and orbit calculations by `mt_five_review`.
