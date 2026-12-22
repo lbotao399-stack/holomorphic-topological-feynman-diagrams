@@ -1,0 +1,307 @@
+\section{Five dimensions}\label{sec:five}
+
+Five-dimensional Chern--Simons theory on $\R_\tau\times\C^2$ at $(H,T)=(2,1)$~\cite{CostelloOmega,Costello1705,WangWilliams} combines the four circuit factors of \eqref{eq:kernel} with Lie-algebra representation theory. Because there is one real direction, the odd-loop bulk obstructions vanish at zero topological momentum. The theta graphs $\Theta_{133}$ and $\Theta_{223}$ therefore give the first test of quantum consistency.
+
+A nonzero bare two-loop anomaly still allows a counterterm at first order whose self-bracket cancels the anomaly class. We determine which simple factors admit such a correction and when it extends to all orders.
+
+\subsection{Action, local jet cohomology, and five-dimensional heat kernel}\label{sec:five-theory}
+
+\begin{definition}[Five-dimensional Chern--Simons theory on $\R\times\C^2$; imported~\cite{WangWilliams,CostelloOmega}; \status{S}]\leavevmode\phantomsection\label{ax:five-theory}
+On $\R_\tau\times\C^2$ with coordinates $(\tau,z^1,z^2)$, let $\fg$ be a finite-dimensional complex Lie algebra equipped with a nondegenerate invariant symmetric bilinear form $\kappa_\fg$ and alternating cubic tensor $f(X_0,X_1,X_2)=\kappa_\fg(X_0,[X_1,X_2])$. The classical BV superfield, kinetic operator $\mathcal D$, and action are:
+\begin{equation}\label{eq:five-action}
+\begin{gathered}
+A\in\Omega^\bullet(\R)\otimes\Omega^{0,\bullet}(\C^2)\otimes\fg[1],\qquad \mathcal DA=\dd\tau\,\partial_\tau A+\dbar A,\\
+S_{\mathrm{cl}}(A)=\int\dd z^1\wedge\dd z^2\wedge\Big(\tfrac12\kappa_\fg(A,\mathcal DA)+\tfrac16\kappa_\fg(A,[A,A])\Big),\\
+\mathcal I=\tfrac16\int\dd z^1\wedge\dd z^2\wedge\kappa_\fg(A,[A,A]),\qquad \text{BV pairing }\int\dd z^1\wedge\dd z^2\wedge\kappa_\fg(A,B).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+Translation invariance lets us test a local counterterm on plane waves. Total derivatives then vanish by momentum conservation.
+\begin{definition}[Local functional complex, Taylor cochains, and torus weights]\leavevmode\phantomsection\label{def:five-loc}
+Let $\mathscr X=\{\tau,\bar1,\bar2\}$ index the three odd form directions $(x_\tau,x_{\bar1},x_{\bar2})=(\tau,\bar z^1,\bar z^2)$ with jet contractions $\eta_v=\iota_{\partial/\partial x_v}$. Evaluating multilinear cochains on holomorphic plane waves $x_i=X_i\ee^{p_i\cdot z}$ ($X_i\in\fg$, $\sum_{\substack{i\\\mathrm{legs}}}p_i=0$) with symplectic momentum bracket $\fvb ij=p_i^1p_j^2-p_i^2p_j^1$ defines the Chevalley--Eilenberg jet complex $(\mathcal C^\bullet_\fg,\dCE,\{\cdot,\cdot\})$ and scaling torus $\mathbb G$:
+\begin{equation}\label{eq:five-loc}
+\begin{gathered}
+\mathrm{Loc}=\frac{\{\text{constant-coefficient local functionals}\}}{\{\text{constant-coefficient total derivatives}\}},\qquad \mathrm{Loc}^\eta=\{F\in\mathrm{Loc}:\ \eta_vF=0\ \ \forall v\in\mathscr X\},\\
+\mathrm{Loc}_{\mathrm{ht}}=\Big\{\int\dd z^1\wedge\dd z^2\wedge P(\partial^{(1)}_z,\dots,\partial^{(k)}_z)\,W(A,\dots,A)\Big\}\ \ (\text{top }(0,2)\times 1\text{ superform part}),\\
+\mathcal C^r_\fg=\Big\{w(x_1,\dots,x_r)\ \text{alternating, polynomial in }p_i\ \text{modulo }\sum_{\substack{1\le i\le r\\\mathrm{legs}}}p_i=0\Big\},\\
+(\dCE w)(x_0,\dots,x_r)=\sum_{\substack{0\le i<j\le r\\\mathrm{pairs}}}(-1)^{i+j}w\big([x_i,x_j],x_0,\dots,\widehat{x_i},\dots,\widehat{x_j},\dots,x_r\big),\\
+\{a,b\}=\frac{\fvAlt\big(a(x_1,\dots,x_{m-1},X_E)\,\kappa_\fg^{EE'}\,b(X_{E'},x_m,\dots,x_{m+n-2})\big)}{(m-1)!\,(n-1)!}\qquad(a\in\mathcal C^m_\fg,\ b\in\mathcal C^n_\fg),\\
+\mathbf F[w]=\frac1{r!}\int\dd z^1\wedge\dd z^2\wedge w(A,\dots,A),\qquad \mathrm u_k=\fvb01^kf,\qquad \{\mathrm u_0,w\}=-\dCE w,\\
+\mathbb G=\R_{>0}\times(\C^\times)^2\ni\gamma:\ (\tau,z^1,z^2)\mapsto(r\tau,l_1z^1,l_2z^2),\qquad F(\gamma^*A)=r^{w_\tau}l_1^{a-1}l_2^{b-1}\bar l_1^{\,w_{\bar1}}\bar l_2^{\,w_{\bar2}}F(A),\\
+\mathbb G_0=\{(r,ru_1,ru_2):\ |u_1|=|u_2|=1\},\qquad \det\big(\mathrm{diag}(ru_1,ru_2)\big)=r^2u_1u_2,\\ \fvAlt w=\sum_{\substack{\sigma\in\mathfrak S_r\\\mathrm{perms}}}\sgn(\sigma)\,w\circ\sigma .
+\end{gathered}
+\end{equation}
+Here $\mathrm{Loc}_{\mathbf w,(a,b)}$ denotes functionals of antiholomorphic/real weight $\mathbf w=(w_\tau,w_{\bar1},w_{\bar2})$ and holomorphic derivative bidegree $(a,b)$.
+The determinant character records the change of holomorphic volume. In the bracket the two contracted momenta are opposite, fixed by conservation at each vertex, and $\kappa_\fg^{EE'}$ denotes the inverse pairing in the chosen basis.
+\end{definition}
+
+Each power of the loop parameter compensates one power of the determinant character. This fixes the allowed derivative degrees.
+\begin{definition}[Equivariant local quantization and bracket/Wick signs]\leavevmode\phantomsection\label{def:five-quant}
+A holomorphic--topological local quantization is a formal counterterm series $S=S_{\mathrm{cl}}+\sum_{\substack{k\ge 1\\\mathrm{orders}}}\hbar^k\mathcal I_k$ with ghost-number-zero cubic counterterms $\mathcal I_k\in\mathrm{Loc}_{\mathrm{ht}}$ ($\mathcal I_1=\mathbf F[j]$, $\mathcal I_w=\mathbf F[i_w]$ for $w\ge 2$) whose heat-kernel effective interactions solve the quantum master equation at every scale:
+\begin{equation}\label{eq:five-quant}
+\begin{gathered}
+\Ugrp(2)\text{-equivariance}:\ \ S/\hbar\ \text{invariant under }(A,\hbar)\mapsto\big(\mathrm{rot}_g^*A,(\det g)^{-1}\hbar\big)\ \ \big(g\in\Ugrp(2)\big)\\
+\Longleftrightarrow\ \ \mathcal I_k(\mathrm{rot}_g^*A)=(\det g)^{k-1}\mathcal I_k(A)\ \ \Longleftrightarrow\ \ i_k\ \text{has bidegree }(k,k)\ \text{and }\SL_2(\C)\text{-invariance},\\
+\{\mathbf F[a],\mathbf F[b]\}=\varsigma_{\mathrm{br}}\,\mathbf F[\{a,b\}],\quad \varsigma_{\mathrm{br}}\in\{\pm1\},\qquad
+\varsigma_{\mathrm W}\in\{\pm1\}:\ \text{two-loop superfield Wick sign}.
+\end{gathered}
+\end{equation}
+We denote the order-$\hbar^n$ local quartic master-equation obstruction by $\mathfrak O_n$.
+\end{definition}
+
+To test whether more general local terms can remove an anomaly, we must first identify the cohomology before imposing the symmetry constraints.
+\begin{theorem}[Translation-Koszul decomposition of local cohomology; \status{P+C}]\leavevmode\phantomsection\label{thm:five-loccoh}
+For every finite-dimensional Lie algebra $\fg$, let $\psi_S(\zeta)=\int\dd z^1\wedge\dd z^2\wedge\dd x_{\mathscr X\setminus S}\wedge\zeta(A)$ for $S\subseteq\mathscr X$. At every ghost number $g$, $H^g(\mathrm{Loc})$ splits across subsets $S\subseteq\mathscr X$ into purely holomorphic-derivative Taylor classes:
+\begin{equation}\label{eq:five-loccoh}
+\rbox{\begin{gathered}
+H^g(\mathrm{Loc})=\bigoplus_{S\subseteq\mathscr X}\psi_S\,H^{g+|S|}(\mathcal C_\fg),\qquad \mathrm{Loc}^\eta\cap\mathrm{Loc}_{\mathbf w=0}=\mathrm{Loc}_{\mathrm{ht}},\\
+\psi_{\mathscr X},\ \mathbf F:\mathcal C_\fg\longrightarrow\mathrm{Loc}_{\mathrm{ht}}\ \text{bijective chain maps of degree }-3,\qquad H^g(\mathrm{Loc}^\eta)=H^{g+3}(\mathcal C_\fg),\\
+\fg\ \text{reductive}\ \Longrightarrow\ H(\mathcal C_\fg)=H\big((\mathcal C_\fg)^G\big)
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Resolve the three total translations on the jet complex by the translation Koszul complex~\cite{Williams,GW18}. Pairing each real or antiholomorphic derivative with its form generator leaves the holomorphic jets and an exterior factor indexed by $S\subseteq\mathscr X$. Its component $\psi_S$ shifts the degree by $-|S|$. The horizontal weight-zero part uses all three form directions, giving the shift by $-3$ (\Uref{thm:five-appA}--\Uref{thm:five-appC}). For reductive $\fg$ the adjoint action is null-homotopic by the Chevalley--Eilenberg contraction identity. Averaging over a compact form therefore preserves every cohomology class.
+\end{proof}
+\origin{Koszul resolution of the three odd translations $\mathscr X=\{\tau,\bar1,\bar2\}$ on the jet Chevalley--Eilenberg complex.}
+
+\begin{definition}[Five-dimensional heat kernel and propagator form; imported~\cite{WangWilliams}; \status{S}]\leavevmode\phantomsection\label{ax:five-heat}
+With gauge-fixing adjoint $\mathcal D^*=-\iota_{\partial_\tau}\partial_\tau-4\sum_{\substack{i\in\{1,2\}\\\mathrm{hol}}}\iota_{\partial_{\bar z^i}}\partial_{z^i}$ and edge differences $z_e=z_{e(0)}-z_{e(1)}$, $\tau_e=\tau_{e(0)}-\tau_{e(1)}$, the normalized heat kernel $\mathsf k_t$ and combined spacetime--Schwinger form $\Pi_e$ are:
+\begin{equation}\label{eq:five-heat}
+\begin{gathered}
+[\mathcal D,\mathcal D^*]=-\Delta_{\R^5},\qquad \mathsf k_t=\frac{\ee^{-(\tau^2+|z|^2)/(4t)}}{4\,(4\pi t)^{5/2}}\,\dd\tau\wedge\dd\bar z^1\wedge\dd\bar z^2,\qquad
+\int\dd z^1\wedge\dd z^2\wedge\mathsf k_t=1,\\
+\mathsf P^{\varepsilon,L}=\int_\varepsilon^L\mathcal D^*\mathsf k_t\,\dd t,\qquad
+\Pi_e=\mathsf k_{t_e}-\dd t_e\wedge\mathcal D^*\mathsf k_{t_e}=\frac{\ee^{-\eta_e^2-\xi_e\cdot z_e}}{4\pi^{5/2}}\,\dd\eta_e\wedge\dd\xi_{e,1}\wedge\dd\xi_{e,2},
+\end{gathered}
+\end{equation}
+where $\xi_{e,i}=\bar z_{e,i}/(4t_e)$ and $\eta_e=\tau_e/(2\sqrt{t_e})$.
+\end{definition}
+
+\subsection{The two-loop theta anomaly and Vogel's universal plane}\label{sec:five-anomaly}
+
+The four incoming waves in Figure~\ref{fig:five-theta} occupy different chains in the two graphs. Their momentum polynomial is the same, while their colour tensors differ.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.95cm]
+\begin{scope}
+\node[vx,label=left:{\small$v_+$}] (N) at (0,0) {};
+\node[rt,label=right:{\small$v_*$}] (R) at (4.2,0) {};
+\node[vx] (b1) at (1.4,1.1) {}; \node[vx] (b2) at (2.8,1.1) {};
+\node[vx] (c1) at (1.4,-1.1) {}; \node[vx] (c2) at (2.8,-1.1) {};
+\draw[oe] (N)--node[lab,above]{$e_0$}(R);
+\draw[oe] (N)--node[lab,above left]{$e_1$}(b1); \draw[oe] (b1)--node[lab,below]{$e_2$}(b2); \draw[oe] (b2)--node[lab,above right]{$e_3$}(R);
+\draw[oe] (N)--node[lab,below left]{$e_4$}(c1); \draw[oe] (c1)--node[lab,above]{$e_5$}(c2); \draw[oe] (c2)--node[lab,below right]{$e_6$}(R);
+\draw[densely dashed,thick,MidnightBlue!80!black] (b1)--++(0,0.48) node[lab,above]{$X_0\ee^{p_0\cdot z}$};
+\draw[densely dashed,thick,MidnightBlue!80!black] (b2)--++(0,0.48) node[lab,above]{$X_1\ee^{p_1\cdot z}$};
+\draw[densely dashed,thick,MidnightBlue!80!black] (c1)--++(0,-0.48) node[lab,below]{$X_2\ee^{p_2\cdot z}$};
+\draw[densely dashed,thick,MidnightBlue!80!black] (c2)--++(0,-0.48) node[lab,below]{$X_3\ee^{p_3\cdot z}$};
+\node[font=\small] at (2.1,-2.25) {$\Theta_{133}\ \ \big(\mathcal K=-\frac{\pi}{20}\fvb01\fvb23\big)$};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\node[vx,label=left:{\small$v_+$}] (N) at (0,0) {};
+\node[rt,label=right:{\small$v_*$}] (R) at (4.2,0) {};
+\node[vx] (a1) at (2.1,1.25) {}; \node[vx] (m1) at (2.1,0) {};
+\node[vx] (c1) at (1.4,-1.1) {}; \node[vx] (c2) at (2.8,-1.1) {};
+\draw[oe] (N)--node[lab,above left]{$e_0$}(a1); \draw[oe] (a1)--node[lab,above right]{$e_1$}(R);
+\draw[oe] (N)--node[lab,above]{$e_2$}(m1); \draw[oe] (m1)--node[lab,above]{$e_3$}(R);
+\draw[oe] (N)--node[lab,below left]{$e_4$}(c1); \draw[oe] (c1)--node[lab,above]{$e_5$}(c2); \draw[oe] (c2)--node[lab,below right]{$e_6$}(R);
+\draw[densely dashed,thick,MidnightBlue!80!black] (a1)--++(0,0.48) node[lab,above]{$X_0\ee^{p_0\cdot z}$};
+\draw[densely dashed,thick,MidnightBlue!80!black] (m1)--++(0,0.46) node[lab,above]{$X_1\ee^{p_1\cdot z}$};
+\draw[densely dashed,thick,MidnightBlue!80!black] (c1)--++(0,-0.48) node[lab,below]{$X_2\ee^{p_2\cdot z}$};
+\draw[densely dashed,thick,MidnightBlue!80!black] (c2)--++(0,-0.48) node[lab,below]{$X_3\ee^{p_3\cdot z}$};
+\node[font=\small] at (2.1,-2.25) {$\Theta_{223}\ \ \big(\mathcal K=+\frac{\pi}{30}\fvb01\fvb23\big)$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two admissible two-loop theta diagrams $\mathcal G_{2,1}(2)=\{\Theta_{133},\Theta_{223}\}$ of five-dimensional Chern--Simons theory ($|V|=6,|I|=7,|\Aut|=4$): chains run from $v_+$ to $v_*$, and the four external gauge waves attach at the bivalent interior vertices (heat factors in \eqref{eq:five-raw}).}\label{fig:five-theta}
+\end{figure}
+
+\begin{calculation}[Exact evaluation of the two-loop theta obstruction $o_2$; \status{P+C}]\leavevmode\phantomsection\label{calc:five-theta}
+\step{1}{Admissible graphs} By Proposition~\ref{prop:G2T1} and \Uref{lem:five-contacts}, two-loop UV contacts localize onto $\mathcal G_{2,1}(2)=\{\Theta_{133},\Theta_{223}\}$ ($|V|=6,|I|=7,|\Aut|=4$, Figure~\ref{fig:five-theta}).
+
+\step{2}{Heat-kernel conversion} Placing $\mathsf k_{t_j}$ on one edge $j$ and $\mathcal D^*\mathsf k_{t_e}$ on $e\neq j$ converts the raw five-dimensional UV contact integral $G_\Gamma(\lambda)$ into our projective kernel with prefactor $-\frac{1}{64\pi^5}$ (\Uref{prop:five-raw}, matching $N^{(1)}_2=-\frac{1}{64\pi^5}$ in Calculation~\ref{calc:quant-N2}; general $n$: \Uref{calc:five-heatn}):
+\begin{equation}\label{eq:five-raw}
+\rbox{G_\Gamma(\lambda)=-\frac1{64\pi^5}\,\mathcal K_\Gamma(\lambda;0)},\qquad \big(G_{\Theta_{133}},G_{\Theta_{223}}\big)=\Big(\frac1{1280\pi^4},\,-\frac1{1920\pi^4}\Big)\fvb01\fvb23 .
+\end{equation}
+
+\step{3}{Projective theta integrals and colour assembly} Theorem~\ref{thm:thetaT1} at $H=2$ evaluates $\mathcal K_{\Theta_{133}}=-\frac\pi{20}\fvb01\fvb23$ and $\mathcal K_{\Theta_{223}}=+\frac\pi{30}\fvb01\fvb23$. Denoting by $\mathsf W_\Theta$ the signed contraction of six structure tensors $f$ across the seven edges via $\kappa_\fg^{-1}$ and writing $F_\Theta=\fvAlt(\fvb01\fvb23\mathsf W_\Theta)$ gives the following sum, with the symmetry divisor $4$ of each graph included.
+\begin{equation}\label{eq:five-o2}
+\rbox{o_2=\frac{\varsigma_{\mathrm W}}{4\pi^4}\left(\frac{F_{133}}{1280}-\frac{F_{223}}{1920}\right)=-\frac{\varsigma_{\mathrm W}}{15360\,\pi^4}\big(-3F_{133}+2F_{223}\big).}
+\end{equation}
+Comparing with Theorem~\ref{thm:omega2T1} identifies $\mathfrak f_\Theta=-\mathsf W_\Theta$.
+\end{calculation}
+\origin{Half-integer Dirichlet factor $\pi$ from $\rho_2(R)$, momentum determinants $\fvb01\fvb23$ from $(\det R)^{-2}$ and the loop-voltage wedge, and Lie network contractions $\mathsf W_\Theta$.}
+
+\begin{corollary}[Master equation at orders $\hbar$ and $\hbar^2$]\leavevmode\phantomsection\label{cor:five-order2}
+Because all one-loop contacts vanish identically at $T=1$ even with derivative counterterm insertions (\Uref{lem:five-contacts}), expanding the quantum master equation through order $\hbar^2$ yields:
+\begin{equation}\label{eq:five-order2}
+\dCE j=0,\qquad \varsigma_{\mathrm{br}}\big(-\dCE i_2+\tfrac12\{j,j\}\big)+o_2=0,\qquad \dCE o_2=0 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use $\{S_{\mathrm{cl}},\mathbf F[w]\}=\varsigma_{\mathrm{br}}\mathbf F[\{\mathrm u_0,w\}]=-\varsigma_{\mathrm{br}}\mathbf F[\dCE w]$ together with $\dCE\{j,j\}=2\{\dCE j,j\}=0$.
+\end{proof}
+\origin{Competition between the tree antibracket $\frac12\{j,j\}$ of an order-$\hbar$ counterterm and the bare two-loop theta contact $o_2$.}
+
+In type $A$ the two possible cubic tensors are especially transparent in the defining representation.
+\begin{definition}[Formal cyclic trace complex for $\fsl_N$ and $\fgl_N$]\leavevmode\phantomsection\label{def:five-formal}
+For $\fg\in\{\fsl_N,\fgl_N\}$ with $\kappa_\fg=\tr$, let $\mathcal C_{\fsl_N}$ and $\mathcal C_{\fgl_N}$ denote the formal multi-trace complexes where distinct cyclic trace products are treated as independent generators (imposing $\tr X=0$ in $\mathcal C_{\fsl_N}$):
+\begin{equation}\label{eq:five-formal}
+\begin{gathered}
+\mathcal C_{\fsl_N}:\ \tr X=0;\qquad \dCE\ \text{preserves trace count};\\
+\text{arity }4:\ \mathcal C_{\fsl_N}=(\mathcal C_\fg)^G\ (N\ge5);\qquad \mathrm D_k=\fvb01^k\tr(X_0\{X_1,X_2\}).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+\begin{zkmodule}{Vogel's Universal Lie-Algebra Plane and Split-Casimir Contractions}{vogel-universal-plane}
+The adjoint tensor square separates into symmetric and alternating parts. On the symmetric part, Vogel's parameters $(\mathfrak v_1,\mathfrak v_2,\mathfrak v_3)$ describe the three possible nontrivial Casimir eigenvalues, with absent summands omitted and coincidences allowed~\cite{Vogel,LandsbergManivel,MSV}. The projective scale is fixed by the adjoint Casimir eigenvalue $2\mathfrak t$, where $\mathfrak t=\mathfrak v_1+\mathfrak v_2+\mathfrak v_3$. This reduces the colour test for a general simple algebra to a trace on the adjoint tensor square.
+\end{zkmodule}
+
+\begin{definition}[Split-Casimir cohomology detector $\mathfrak D$]\leavevmode\phantomsection\label{def:five-detector}
+For simple $\fg$ with Killing form $\kappa_\fg$, extract from any invariant quartic cochain $w\in(\mathcal C^4_\fg)^G$ of momentum degree $4$ the coefficient $[w]_{02}$ of $\fvb01\fvb02$, let $\mathsf t_i,\mathsf t^i$ be Killing-dual bases, let $\mathrm{Fl}$ swap factors on $\fg\otimes\fg$, and define the linear functional $\mathfrak D$:
+\begin{equation}\label{eq:five-detector}
+\begin{gathered}
+\mathfrak d_{\kappa\kappa}(w):=[w]_{02}\ \text{contracted with }\kappa_\fg(X_0,X_1)\kappa_\fg(X_2,X_3),\\
+\mathfrak d_{ff}(w):=[w]_{02}\ \text{contracted with }\kappa_\fg([X_0,X_1],[X_2,X_3]),\\
+\mathfrak D=(\dim\fg)\,\mathfrak d_{\kappa\kappa}-2(\dim\fg)\,\mathfrak d_{ff},\qquad \Cas=\ad(\mathsf t_i)\otimes\ad(\mathsf t^i),\qquad \mathfrak n_{4,\fg}=\Tr_{\fg\otimes\fg}\big(\mathrm{Fl}\,\Cas^4\big).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+The linear combination in \eqref{eq:five-detector} is chosen to kill the exact quartic variation while retaining the theta contribution.
+\begin{proposition}[Universal Vogel factorization of the detector; \status{P+C}]\leavevmode\phantomsection\label{prop:five-detector}
+In terms of Vogel parameters $(\mathfrak v_1,\mathfrak v_2,\mathfrak v_3)$ with $\mathfrak t=\mathfrak v_1+\mathfrak v_2+\mathfrak v_3$~\cite{Vogel,LandsbergManivel,MSV}, the functional $\mathfrak D$ annihilates all invariant coboundaries and evaluates on $F_{223}$ and $F_{133}$ to:
+\begin{equation}\label{eq:five-detval}
+\begin{gathered}
+\mathfrak D\big|_{\dCE(\mathcal C^3_\fg)^G}=0,\qquad \mathfrak d_{\kappa\kappa}(\dCE\mathrm u_2)=2\dim\fg,\qquad \mathfrak d_{ff}(\dCE\mathrm u_2)=\dim\fg,\qquad \mathfrak d_{\kappa\kappa}(F_{223})=-6\dim\fg,\\
+\mathfrak d_{ff}(F_{223})=-8\mathfrak n_{4,\fg},\qquad \mathfrak D(F_{223})=2\dim\fg\,(8\mathfrak n_{4,\fg}-3\dim\fg)=-\mathfrak D(F_{133}),
+\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:five-n4}
+\rbox{8\mathfrak n_{4,\fg}-3\dim\fg=-\frac{3\dim\fg\,(\mathfrak t+\mathfrak v_1)(\mathfrak t+\mathfrak v_2)(\mathfrak t+\mathfrak v_3)}{2\,\mathfrak t^3}}
+\end{equation}
+Substituting the standard Vogel triples across the Cartan--Killing classification confirms strict nonvanishing outside $\fsl_2$:
+\begin{gather}
+(\mathfrak v_1,\mathfrak v_2,\mathfrak v_3):\ \ \fsl_N\,(-2,2,N),\ \ \fso_N\,(-2,4,N-4),\ \ \fsp_N\,(-2,1,\tfrac{N+4}2),\notag\\
+G_2\,(-2,\tfrac{10}3,\tfrac83),\ \ F_4\,(-2,5,6),\ \ E_6\,(-2,6,8),\ \ E_7\,(-2,8,12),\ \ E_8\,(-2,12,20);\notag\\
+(8\mathfrak n_{4,\fg}-3\dim\fg)\big|_{\fsl_N}=-\frac{3(N^2-1)(N^2-4)}{N^2};\qquad 8\mathfrak n_{4,\fg}-3\dim\fg=0\ \text{on simple }\fg\iff\fg\cong\fsl_2\label{eq:five-vogel-table}
+\end{gather}
+\end{proposition}
+\begin{proof}
+Coboundary annihilation $\mathfrak D(\dCE\mathrm u_2)=2(\dim\fg)^2-2(\dim\fg)^2=0$ extends across $(\mathcal C^3_\fg)^G$ (\Uref{prop:five-detector}); expressing $\Tr_{\fg\otimes\fg}(\mathrm{Fl}\,\Cas^4)$ through the three Vogel eigenvalues on $\Sym^2\fg$ yields \eqref{eq:five-n4} (\Uref{lem:five-vogel}), and direct substitution of each triple proves $\mathfrak t+\mathfrak v_k\neq 0$ for all simple $\fg\not\cong\fsl_2$.
+\end{proof}
+\origin{Contraction of the theta colour networks $\mathsf W_\Theta$ into $\Cas^4$ projected onto $\Sym^2\fg$.}
+
+\begin{theorem}[Nontriviality of the bare two-loop anomaly; \status{P+C}]\leavevmode\phantomsection\label{thm:five-bare}
+The detector value below uses the Killing form. The criterion for the class holds for any nondegenerate invariant bilinear form on a complex simple Lie algebra.
+\begin{equation}\label{eq:five-bare}
+\rbox{\mathfrak D(o_2)=-\frac{\varsigma_{\mathrm W}}{1536\pi^4}\,\dim\fg\,(8\mathfrak n_{4,\fg}-3\dim\fg),\qquad [o_2]\ne0\in H^4(\mathcal C_\fg)\iff\fg\not\cong\fsl_2}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Combining \eqref{eq:five-o2} and \eqref{eq:five-detval} gives $\mathfrak D(o_2)=-\frac{\varsigma_{\mathrm W}}{15360\pi^4}(3+2)\mathfrak D(F_{223})=-\frac{\varsigma_{\mathrm W}}{1536\pi^4}\dim\fg(8\mathfrak n_{4,\fg}-3\dim\fg)$. The opposite signs of the scalar factors $-\pi/20$ and $+\pi/30$ combine constructively with $\mathfrak D(F_{133})=-\mathfrak D(F_{223})$ into $(3+2)=5\neq 0$. Because $\mathfrak D$ vanishes on $(\mathcal C^3_\fg)^G$-coboundaries and $H(\mathcal C_\fg)=H((\mathcal C_\fg)^G)$ (Theorem~\ref{thm:five-loccoh}), \eqref{eq:five-vogel-table} proves $[o_2]\neq 0$ for all $\fg\not\cong\fsl_2$. Conversely, on $\fsl_2$ with Killing form, $F_{133}=\frac72\dCE\mathrm u_2$ and $F_{223}=-3\dCE\mathrm u_2$, so $o_2$ is exact; rescaling $\kappa_\fg\mapsto c\,\kappa_\fg$ rescales the $6$-vertex, $7$-edge theta contact homogeneously by $c^{-1}$.
+\end{proof}
+\origin{Constructive reinforcement $(3+2)=5$ between the opposite signs of the two theta periods $-\frac\pi{20}$ and $+\frac\pi{30}$ ($\rho_2(R),(\det R)^{-2}$) and the opposite detector signs $\mathfrak D(F_{133})=-\mathfrak D(F_{223})$.}
+
+\subsection{\texorpdfstring{Gauge-algebra no-go theorems and all-order $\fsl_N$ quantization}{Gauge-algebra no-go theorems and all-order sl(N) quantization}}\label{sec:five-lie}
+
+For $\fg=\fsl_N$ ($N\ge 3$), the nonvanishing symmetric cubic tensor $\tr(X_0\{X_1,X_2\})$ supplies an order-$\hbar$ cocycle $\mathrm D_1=\fvb01\tr(X_0\{X_1,X_2\})$ whose tree self-bracket $\frac12\{j,j\}$ cancels $[o_2]$ in \eqref{eq:five-order2}. Outside type~$A$, no symmetric cubic invariant exists, triggering an unconditional two-loop obstruction.
+
+\begin{theorem}[Two-loop obstruction in $\mathrm{Loc}_{\mathrm{ht}}$ outside type $A$; \status{P+C}]\leavevmode\phantomsection\label{thm:five-nogo}
+Let $\fg$ be a complex simple Lie algebra with $\fg\notin\{\fsl_N\}_{N\ge 2}$ and nondegenerate invariant form $\kappa_\fg$. Even allowing arbitrary non-equivariant closed order-$\hbar$ counterterms $j\in\mathcal C^3_\fg$ ($\dCE j=0$), no cochain $i_2\in\mathcal C^3_\fg$ solves \eqref{eq:five-order2}:
+\begin{equation}\label{eq:five-nogo}
+\rbox{\text{no }(j,i_2)\in\mathcal C^3_\fg\times\mathcal C^3_\fg\ \text{solves \eqref{eq:five-order2}: the master equation admits no }\mathrm{Loc}_{\mathrm{ht}}\text{ solution through }\hbar^2}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For simple $\fg\notin\{\fsl_N\}_{N\ge 2}$, Weyl character theory gives $\dim(\fg^{*\otimes 3})^\fg=1$, spanned purely by the alternating tensor $f\in(\Lambda^3\fg^*)^\fg$ (\Uref{prop:five-cubic}). In the alternating channel, $H^3(\mathcal C_\fg)_{(0,0)}=\C[\mathrm u_0]$ while $H^3(\mathcal C_\fg)_{(a,b)}=0$ for every derivative bidegree $a+b>0$ (\Uref{lem:five-fchannel}). Hence every $\dCE$-cocycle takes the form $j=c\,\mathrm u_0+\dCE w$; since $\{\mathrm u_0,\mathrm u_0\}=0$ (Jacobi), $[\frac12\{j,j\}]=0$ in $H^4(\mathcal C_\fg)$, so \eqref{eq:five-order2} would force $[o_2]=0$, contradicting Theorem~\ref{thm:five-bare}.
+\end{proof}
+\origin{Absence of a third-order Casimir $d_{ABC}$ outside $\fsl_{N\ge 3}$ kills $[\{j,j\}]$, leaving $[o_2]\neq 0$ uncancelled.}
+
+\begin{theorem}[Unconditional no-go for arbitrary translation-invariant local counterterms; \status{P+C}]\leavevmode\phantomsection\label{thm:five-localnogo}
+Let $\fg$ be a complex simple Lie algebra with $\fg\notin\{\fsl_N\}_{N\ge 2}$ and nondegenerate invariant form $\kappa_\fg$. Dropping $\eta$-horizontality, adjoint invariance, $\Ugrp(2)$-equivariance, and scale homogeneity, let $\mathcal I_1,\mathcal I_2\in\mathrm{Loc}^0$ be arbitrary translation-invariant ghost-number-zero local functionals. Then:
+\begin{equation}\label{eq:five-localnogo}
+\rbox{S_{\mathrm{cl}}+\hbar\,\mathcal I_1+\hbar^2\mathcal I_2\ \text{fails to solve the QME through order }\hbar^2\ \text{for every }(\mathcal I_1,\mathcal I_2)\in(\mathrm{Loc}^0)^2}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Decomposing the order-$\hbar^2$ master equation under the scaling and rotation character $\det$ of $\mathbb G_0$ (\Uref{lem:five-sectors}--\Uref{lem:five-obsector}, \Uref{cor:five-obstr}, \Uref{thm:five-localnogo}) isolates the $\det^1$-sector cleanly from off-horizontal components of $\mathcal I_1$, projecting onto the nonvanishing local cohomology class $\psi_{\mathscr X}[o_2]\neq 0$ in $H^1(\mathrm{Loc})$ (Theorem~\ref{thm:five-loccoh}).
+\end{proof}
+\origin{Diagonal $\mathbb G_0$-character isolation of $\psi_{\mathscr X}[o_2]\neq 0$ from all non-$\mathrm{Loc}_{\mathrm{ht}}$ counterterm sectors.}
+
+For type $A$ the cubic correction removes the first obstruction. Higher orders probe the invariant part of quartic cohomology.
+\begin{theorem}[All-order $\Ugrp(2)$-equivariant quantization of $\fsl_N$; \status{P+C}]\leavevmode\phantomsection\label{thm:five-allorders}
+For $\fg=\fsl_N$ ($N\ge 2$) with fundamental trace $\kappa_\fg=\tr$ in the flat heat-kernel scheme ($\varsigma_{\mathrm{br}}\varsigma_{\mathrm W}=+1$, matching Table~\ref{tab:five-further}) and order-$\hbar$ counterterm $\mathcal I_1=a\,\mathbf F[\mathrm D_1]$, choosing $a^2=\frac{N^2}{256\pi^4}$ cancels $[o_2]$ and extends uniquely in the formal trace complex to an all-order $\Ugrp(2)$-equivariant local solution of the quantum master equation:
+\begin{equation}\label{eq:five-allorders}
+\rbox{\begin{gathered}
+a^2=\frac{N^2}{256\pi^4}:\qquad
+S=S_{\mathrm{cl}}+\hbar\,a\,\mathbf F[\mathrm D_1]+\sum_{\substack{w\ge 2\\\mathrm{orders}}}\hbar^w\mathbf F[i_w]\ \ \text{solves the QME to all orders in }\hbar,\\
+i_w\ \text{unique invariant cubic cochain of bidegree }(w,w)\in\C\,\fvb01^w\begin{cases}\tr(X_0[X_1,X_2]),&w\ \text{even},\\\tr(X_0\{X_1,X_2\}),&w\ \text{odd},\end{cases}\\
+\text{valid for every }N\ge2\quad(\text{at }N=2:\ \mathrm D_1=0,\ j=0,\ \text{giving all-order existence}).
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Explicit solution at orders $\hbar,\hbar^2$ fixes $a^2=\frac{N^2}{256\pi^4}$ and $i_2$ (\Uref{calc:five-i2i3}). By induction to order $w\ge 3$, the first unsolved effective obstruction is local and classically closed~\cite[Prop.~12.0.3(3)]{CostelloBV},~\cite[Prop.~3.22]{WangWilliams}, yielding a quartic $\SL_2$-invariant cocycle $\mathfrak O_w\in\mathrm{Loc}_{\mathrm{ht}}$ of total derivative degree $2w$ (\Uref{lem:five-contacts}, \Uref{lem:five-cov}). In the formal trace complex, cyclic cohomology evaluates to $H^4(\mathcal C_{\fsl_N})_{2w}\cong\Sym^{2w-4}(\C^2)$, which carries zero $\SL_2$-invariants for every $w\ge 3$, while $H^3(\mathcal C_{\fsl_N})_{2w}=0$ guarantees uniqueness of the primitive $i_w$ (\Uref{prop:five-h4}, \Uref{thm:five-allorders}).
+\end{proof}
+\origin{Vanishing of $\SL_2$-invariants inside $H^4(\mathcal C_{\fsl_N})_{2w}\cong\Sym^{2w-4}(\C^2)$ for all $w\ge 3$.}
+
+For a semisimple algebra, a final issue is whether distinct simple ideals can cancel each other’s anomalies.
+\begin{corollary}[Complete semisimple gauge-algebra classification; \status{P+C}]\leavevmode\phantomsection\label{cor:five-semisimple}
+Let $\fg=\bigoplus_{\substack{i\\\mathrm{ideals}}}\fg_i$ be a finite-dimensional complex semisimple Lie algebra with invariant form $\kappa_\fg$ split across its simple ideals. In the heat-kernel scheme of Theorem~\ref{thm:five-allorders}:
+\begin{equation}\label{eq:five-semisimple}
+\rbox{\begin{gathered}
+\text{all-order }\Ugrp(2)\text{-equivariant quantization in }\mathrm{Loc}_{\mathrm{ht}}\ \text{exists}\ \Longleftrightarrow\ \fg\cong\bigoplus_{\substack{i\\\mathrm{ideals}}}\fsl_{N_i}\ \ (N_i\ge2);\\
+\text{any non-type-}A\ \text{simple ideal obstructs the master equation at }\hbar^2\ \text{over all }\mathrm{Loc}^0\text{ counterterms}
+\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Orthogonality $\kappa_\fg(\fg_i,\fg_j)=0$ ($i\neq j$) and $[\fg_i,\fg_i]=\fg_i$ force $(\fg^{*\otimes 3})^\fg=\bigoplus_{\substack{i\\\mathrm{ideals}}}(\fg_i^{*\otimes 3})^{\fg_i}$ and block-diagonalize $\kappa_\fg^{-1}$, confining every bare theta graph to a single simple ideal. Projecting onto any non-type-$A$ ideal reproduces the $\hbar^2$ obstruction of Theorems~\ref{thm:five-nogo}--\ref{thm:five-localnogo}, whereas a direct sum of $\fsl_{N_i}$ ideals quantizes additively by rescaling $S(\hbar)\mapsto c_i\,S(\hbar/c_i)$ on each ideal with $\kappa_{\fg_i}=c_i\tr$.
+\end{proof}
+\origin{Block-diagonal decoupling of $\kappa_\fg^{-1}$ confines the colour tensor $\mathsf W_\Theta$ to individual simple ideals.}
+
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{0.72\textwidth}lp{0.17\textwidth}@{}}
+\caption{Exact higher-loop counterterms, Moyal branch curve, and central-extension results of Section~\ref{sec:five} established in $[\mathrm U]$.}\label{tab:five-further}\\
+\toprule
+established five-dimensional result&status&reference\\\midrule
+\endfirsthead
+\toprule
+established five-dimensional result&status&reference\\\midrule
+\endhead
+superfield sign identity $\varsigma_{\mathrm{br}}\varsigma_{\mathrm W}=+1$ ensuring real leading coupling $a\in\R$&\status{P+C}&\Uref{prop:five-sign}\\
+$\fsl_N$ two-loop class $[o_2]=-\frac{\varsigma_{\mathrm W}}{3072\pi^4}[F_{223}]$, with $[F_{223}]\neq 0\iff N\ge 3$&\status{C}&\Uref{calc:five-colour}\\
+$\fsl_N$ expansion ($\hbar'=\frac{\hbar}{8\pi^2}$): $S=S_{\mathrm{cl}}\pm\frac N2\hbar'\mathbf F[\mathrm D_1]+\frac{3N^2+10}{20}\hbar'^2\mathbf F[\mathrm u_2]\pm\frac{N(2N^2+5)}{60}\hbar'^3\mathbf F[\mathrm D_3]+O(\hbar'^4)$ (at $N=2$: $\mathcal I_1=\mathcal I_3=0$, $i_2=\frac{11}{640\pi^4}\mathrm u_2$)&\status{P+C}&\Uref{calc:five-i2i3}, \Uref{cor:five-S4}\\
+four-loop $\pi^2$ coefficient $i_4=\frac1{4096\pi^8}\big[\frac1{24}+N^2\big(\frac{1102559}{5443200}-\frac{35701\pi^2}{1935360}\big)+N^4\big(\frac{4216}{212625}-\frac{130727\pi^2}{92897280}\big)\big]\fvb01^4\tr(X_0[X_1,X_2])$ (both $N^2,N^4$ coefficients strictly positive)&\status{P+C}&\Uref{thm:five-i4}, \Uref{cor:five-i4pos}\\
+minimal HT twist of 5d $\mathcal N=2$ SYM~\cite{ESW,Yoo}: $\mathcal I_k=0$ solves the QME to all loop orders&\status{P}&\Uref{prop:five-twist}\\
+M-theory $\Omega$-background~\cite{CostelloOmega} for type $D,E$ at zero Moyal parameter: obstructed at $\hbar^2$&\status{P}&\Uref{cor:five-DE}\\
+reductive $\fgl_N$ ($N\ge 3$): closed-form $i_2,i_3$ with $[\mathfrak O_3]=0$; $j=0$ through $\hbar^3$ for $\fsl_2,\fgl_1,\fgl_2$&\status{P+C}&\Uref{prop:five-gl}\\
+two-parameter Moyal + quantum unification ($\mu$: Moyal parameter~\cite{CostelloOmega}, $\alpha$: $\mathrm D_1$ coupling): solved through bidegree $(3,3)\iff 4\alpha^2=\mu^2+(\frac{N\hbar}{8\pi^2})^2$, with $\lim_{\mu\to 0^\pm}\alpha=\pm\frac{N|\hbar|}{16\pi^2}$&\status{P+C}&\Uref{thm:five-twoparam}, \Uref{cor:five-branch}\\
+dictionary with~\cite{Costello1705}: loop-parameter factor $2^5\pi^2$; central couplings lie in $\ii\R$ for $\varsigma_{\mathrm{br}}\varsigma_{\mathrm W}=1$&\status{D}&\Uref{calc:five-costello}, \Uref{calc:five-reality}\\
+charge-conjugation $X\mapsto -X^{\mathsf T}$ for $N\ge 3$: no cc-invariant local quantization through $\hbar^2$&\status{P+C}&\Uref{thm:five-cc}\\
+abelian central extension $\fg\oplus\C\mathbf 1$: cures $\hbar^2$ for every simple $\fg$ (e.g.\ $\fso_5$ coupling $\pm\frac{\ii}{48\sqrt 3\,\pi^2}$; $G_2,\dots,E_8$ tabulated in \Uref{calc:five-centraltab})&\status{P+C}&\Uref{thm:five-central}, \Uref{cor:five-so5}\\
+\bottomrule
+\end{longtable}}
+
+\subsection{The bulk coupling from parallel membrane lines}\label{sec:five-m2}
+
+Return to $\fgl_N$ with the defining trace and to the line parameters of \eqref{eq:framework-line}. Write $(z,w)=(z^1,z^2)$. For parallel Wilson lines at $z=0$ and distinct $w_i$, let $T^{(i)}(f)$ denote the insertion of the matrix polynomial $f(z,w)$ on line $i$, with later times on the left. The coproduct $\Delta T(f)$ is its action on the tensor product of the lines~\cite{GRZ}. Longitudinal modes act by translation,
+\begin{equation}
+\Delta T(w^n X)=\sum_{\substack{i\\\mathrm{lines}}}T^{(i)}((w+w_i)^nX),\qquad X\in\fgl_N,\quad n\ge0.
+\end{equation}
+The quadratic transverse mode $z^2\mathbf 1$ also couples pairs of distinct lines. For separation $\tilde w=w_j-w_i$ and longitudinal displacements $u,v$, the two time orderings give equal halves. With $t$ the sum of the two heat times, their combined scalar factor is
+\begin{equation}\label{eq:five-m2}
+-2\mu\epsilon_1\int_0^\infty
+\frac{\overline{\tilde w}^{\,2}}{16t^3}
+\exp\!\left[-\frac{\overline{\tilde w}(\tilde w+v-u)}{4t}\right]\dd t
+=-\frac{2\mu\epsilon_1}{(\tilde w+v-u)^2},\qquad \epsilon_1=\frac{\hbar}{4\pi^2}.
+\end{equation}
+Indeed $\int_0^\infty t^{-3}\ee^{-b/t}\dd t=b^{-2}$ for $\Re b>0$ by substituting $1/t$. Taylor expansion at $u=v=0$ gives the jet coefficients. Contracting the two insertions with the trace-dual matrix units $E_{ij},E_{ji}$ and using the \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/line-defects/m2-fusion/separated.md}{ordered Ward identity} gives
+\begin{equation}
+[\Delta T(z^2\mathbf1),\Delta T(z^m w^{n+1}X)]
+=2\mu(n+1)\Delta T(z^{m+1}w^nX),\qquad m,n\ge0 .
+\end{equation}
+For $\mu\ne0$ this determines the higher transverse modes recursively. The same $\epsilon_1$ in \eqref{eq:five-m2} and in the endpoint commutator fixes the quantum term in \eqref{eq:framework-line}. At $N=2$ the symmetric traceless cubic tensor vanishes, so that comparison of cubic coefficients requires $N\ge3$.

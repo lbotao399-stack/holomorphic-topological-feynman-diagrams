@@ -1,0 +1,290 @@
+\section{Vanishing and locality}\label{sec:vanishing}
+
+Two foundational properties of holomorphic--topological perturbation theory emerge directly from the algebra of the loop-resistance matrix $R_{rs}=C_{re}R^{ef}C_{sf}$ and the nodal conductance matrix $\mathcal G_{uv}=B^e{}_uG_{ef}B^f{}_v$. First, the topological loop-curvature form $-\frac12\,\dd R\,R^{-1}\wedge\dd R$ has nilpotent Pfaffian $\rho_n(R)\wedge\rho_n(R)=0$, killing all positive-loop local bulk kernels with holomorphic insertions whenever $T\ge 2$ and all odd loops when $T=1$. Second, eliminating any internal vertex subset via the Schur complement of $\mathcal G$ (Kron reduction of the resistive network) factorizes both $\det R$ and the topological Gaussian measure without introducing nonlocal poles.
+
+\begin{lemma}[Vanishing of graded traces and determinant of $\mathsf Y$]\leavevmode\phantomsection\label{lem:traces}
+Let $\mathsf X=R^{-1}\dd R$ denote the $n\times n$ matrix of one-forms and $\mathsf Y=\mathsf X^2$ its square of two-forms. For every $n\ge 1$:
+\begin{equation}\label{eq:traces}
+\tr\mathsf X^{2j}=0\ \ (j\ge1),\qquad \tr\mathsf Y^j=0\ \ (j\ge1),\qquad \det\mathsf Y=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Cycling the leading matrix of odd one-forms in $\tr\mathsf X^{2j}$ past the remaining $2j-1$ odd factors introduces the Koszul sign $(-1)^{2j-1}=-1$:
+\begin{equation*}
+\tr\mathsf X^{2j}=(-1)^{2j-1}\tr\mathsf X^{2j}=-\tr\mathsf X^{2j}=0 .
+\end{equation*}
+Because the entries of $\mathsf Y=\mathsf X^2$ are two-forms in a commutative algebra, Newton's symmetric-polynomial recursion $k\,\sigma_k=\sum_{\substack{1\le i\le k\\\mathrm{traces}}}(-1)^{i-1}\sigma_{k-i}\tr\mathsf Y^i$ with $\sigma_0=1$ inductively forces every elementary symmetric function $\sigma_k(\mathsf Y)=0$ ($k\ge 1$), and in particular $\det\mathsf Y=\sigma_n(\mathsf Y)=0$.
+\end{proof}
+
+The real heat factors enter through a Pfaffian. Its square turns the trace identity into a vanishing result.
+\begin{theorem}[Exterior square and odd-loop vanishing of $\rho_n(R)$]\leavevmode\phantomsection\label{thm:square}
+For every connected graph with $n\ge 1$ loops, the normalized topological $n$-form $\rho_n(R)=(\det R)^{-1/2}\Pf(-\tfrac12\,\dd R\,R^{-1}\wedge\dd R)$ satisfies:
+\begin{equation}\label{eq:square}
+\rbox{\rho_n(R)\wedge\rho_n(R)=0,\qquad \rho_n(R)=0\ \ (n\ \text{odd})}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $(-\tfrac12\,\dd R\,R^{-1}\wedge\dd R)^{\mathsf T}=\tfrac12\,\dd R\,R^{-1}\wedge\dd R$, its Pfaffian vanishes whenever $n$ is odd. When $n$ is even, $\Pf(A)^2=\det A$ (Definition~\ref{ax:forms}) yields
+\begin{equation*}
+\rho_n(R)\wedge\rho_n(R)=(\det R)^{-1}\det\big(-\tfrac12\,\dd R\,R^{-1}\wedge\dd R\big)=\big(-\tfrac12\big)^n(\det R)^{-1}(\det R)\det\mathsf Y\overset{\eqref{eq:traces}}{=}0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Intrinsic exterior algebra of the topological loop Pfaffian $\rho_n(R)^{\wedge T}$.}
+
+\begin{corollary}[Bulk multi-loop vanishing {\cite{BaldufGaiotto,WangWilliams}}]\leavevmode\phantomsection\label{cor:vanishing}
+For every admissible graph $\Gamma\in\mathcal G_{H,T}(n)$ at loop order $n\ge 1$, and for all balanced momenta $(\lambda,\kappa)$ and derivative words $m$:
+\begin{equation}\label{eq:vanishing}
+\rbox{T\ge2:\ \ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=0;\qquad T=1,\ n\ \text{odd}:\ \ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=0}
+\end{equation}
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:uv} and \eqref{eq:Omega}, $\lim_{\varepsilon\downarrow 0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=\int_{\RP}(\prod_{e,i}(J_e^i)^{m_{e,i}})\,\Omega_\Gamma$ contains $\rho_n(R)^{\wedge T}$, which vanishes identically under either hypothesis by \eqref{eq:square}.
+\end{proof}
+\origin{Nilpotency of $\rho_n(R)^{\wedge T}$; compare~\cite[Theorem~2]{BaldufGaiotto} and~\cite[Propositions~3.23, 3.26]{WangWilliams}.}
+
+As an immediate check at $(H,T)=(0,2)$, the two-loop graph $\Gamma=K_4-e$ satisfies $\Omega_{K_4-e}=\rho_2\wedge\rho_2=0$ identically (\Uref{calc:K4e02}). Even at even loop orders with $T=1$, an additional cancellation occurs whenever one holomorphic momentum component forms a dipole across a single non-bridge edge.
+
+\begin{lemma}[Annihilation of the loop-curvature Pfaffian by $n-1$ column one-forms]\leavevmode\phantomsection\label{lem:column}
+Let $R$ be a smooth family of positive-definite symmetric $n\times n$ matrices ($n$ positive and even) and $\mathbf w=R^{-1}\mathbf e_c$ for any column index $c\in\{1,\dots,n\}$. Then:
+\begin{equation}\label{eq:column}
+\rbox{\Pf\!\big(-\tfrac12\,\dd R\,R^{-1}\wedge\dd R\big)\wedge\bigwedge_{r\ne c}(\dd R\,\mathbf w)_r=0}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Represent $\Pf(-\tfrac12\,\dd R\,R^{-1}\wedge\dd R)=(-\frac12)^{n/2}\,\mathbb E\big[\bigwedge_{r=1}^n(\dd R\,\xi)_r\big]$ for a centred Gaussian vector $\xi$ of covariance $R^{-1}$. Conditioning $\xi$ on its $c$-th coordinate decomposes $\xi=\frac{\xi_c}{\mathbf w_c}\mathbf w+\tilde\xi$, where $\tilde\xi_c=0$ and $\tilde\xi$ is independent of $\xi_c$. Modulo the exterior ideal generated by $(\dd R\,\mathbf w)_{r\ne c}$, symmetry gives
+\begin{equation}
+\mathbf w^{\mathsf T}\dd R\,\tilde\xi=(\dd R\,\mathbf w)^{\mathsf T}\tilde\xi=0 .
+\end{equation}
+Thus the wedge of all $n$ residual components vanishes. The term linear in $\xi_c$ has zero expectation and every higher term repeats a discarded one-form. Wedging with all the generators of the ideal gives \eqref{eq:column} (\Uref{lem:column}).
+\end{proof}
+
+A dipole across one edge produces exactly these column forms in the loop voltages.
+\begin{theorem}[Edge-dipole vanishing at $T=1$]\leavevmode\phantomsection\label{thm:dipole}
+Let $T=1$, $\kappa=0$, $H\ge 1$, and $n$ be positive and even. Suppose $e_0=(u_0\to v_0)\in I$ is a non-bridge edge, the first holomorphic momentum component satisfies $\lambda^1_{u_0}=-\lambda^1_{v_0}$ with $\lambda^1_v=0$ for all $v\notin\{u_0,v_0\}$, and the remaining components $\lambda^2,\dots,\lambda^H$ are arbitrary. Then:
+\begin{equation}\label{eq:dipole}
+\rbox{\Omega_\Gamma=0\quad\text{on }\R^I_{>0}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Because $e_0$ is non-bridge, we may choose a spanning tree excluding $e_0$, so that $e_0$ is a fundamental chord $c_0$ with $C_{c_0e_0}=1$ and $C_{re_0}=0$ for $r\neq c_0$. By \eqref{eq:nodal-potential}, the first current component takes the form $J^1=\lambda^1_{u_0}j$, where $B^e{}_vj_e=(\mathbf e_{u_0}-\mathbf e_{v_0})_v$ and $C_{re}R^{ef}j_f=0$. Decomposing $j_e=(\mathbf e_{e_0})_e+C_{re}\ell^r$ yields $\ell=-t_0R^{-1}\mathbf e_{c_0}$ and hence
+\begin{gather*}
+C_{re}\,\dd R^{ef}J_f^1=\lambda^1_{u_0}\big(\delta_{rc_0}\dd t_0+(\dd R\,\ell)_r\big)=\lambda^1_{u_0}\big(\delta_{rc_0}\dd t_0-t_0\,(\dd R\,R^{-1}\mathbf e_{c_0})_r\big),\\
+\Omega_\Gamma=\pm(\det R)^{-H-1/2}\big(-\lambda^1_{u_0}t_0\big)^{n-1}\Pf\!\big(-\tfrac12\,\dd R\,R^{-1}\wedge\dd R\big)\wedge\bigwedge_{r\ne c_0}(\dd R\,R^{-1}\mathbf e_{c_0})_r\wedge\cdots\overset{\eqref{eq:column}}{=}0 .\qedhere
+\end{gather*}
+\end{proof}
+\origin{Destructive interference between $\rho_n(R)$ and the $n-1$ off-chord loop-voltage one-forms driven by an edge dipole (Figure~\ref{fig:dipole}).}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\node[vx] (a) at (0,0) {}; \node[vx] (b) at (2.1,0) {};
+\node[vx] (c) at (1.05,1.25) {}; \node[vx] (d) at (1.05,-1.25) {}; \node[rt] (r) at (3.55,0) {};
+\draw[oe,very thick,red!75!black] (a)--node[lab,above=2pt,pos=.35]{$e_0$}(b);
+\draw[ed] (a)--(c)--(b); \draw[ed] (a)--(d)--(b); \draw[ed] (c)--(r); \draw[ed] (d)--(r);
+\node[font=\small,left] at (a.west) {$+\lambda^1$};
+\node[font=\small,right=1pt] at (b.east) {$-\lambda^1$};
+\node[font=\small,align=left,anchor=west] at (4.45,0) {$J^1=\lambda^1_{u_0}(\mathbf e_{e_0}-t_0C^{\mathsf T}R^{-1}\mathbf e_{c_0})$\\[4pt]$\ell=-t_0R^{-1}\mathbf e_{c_0}$};
+\end{tikzpicture}
+\caption{Edge-dipole vanishing (\eqref{eq:column}--\eqref{eq:dipole}): concentrating $\lambda^1$ across a non-bridge chord $e_0$ aligns $n-1$ loop-voltage forms with a single column of $\dd R\,R^{-1}$, killing $\rho_n(R)\wedge\bigwedge_{r=1}^n(C_{re}\,\dd R^{ef}J_f^1)$.}\label{fig:dipole}
+\end{figure}
+
+The Pfaffian and dipole mechanisms extend systematically to networks with position-fixed and half-space boundary vertices.
+
+\begin{corollary}[Fixed-vertex topological vanishing]\leavevmode\phantomsection\label{cor:fixedvanish}
+In the setting of Theorem~\ref{thm:fixed}, let $\mathcal D_0$ denote the set of real topological directions $\alpha$ satisfying $X^\alpha_f=\dd X^\alpha_f=0$ and $\mathsf j_\alpha=0$, with arbitrary holomorphic data and fixed $t\in\R^I_{>0}$. Then:
+\begin{equation}\label{eq:fixedvanish}
+\rbox{\exists\,\alpha\in\mathcal D_0:\ n_\alpha\ \text{odd},\quad\text{or}\quad \exists\,\alpha\ne\alpha'\in\mathcal D_0:\ V^\alpha_f=V^{\alpha'}_f,\ n_\alpha\ge1\quad\Longrightarrow\quad \text{\eqref{eq:fixed}}=0}
+\end{equation}
+\end{corollary}
+\begin{proof}
+For any $\alpha\in\mathcal D_0$, vanishing of $\mathsf j_\alpha$, $X^\alpha_f$, and $\dd X^\alpha_f$ implies $\bar J^\alpha=0$ and $\mathcal V^\alpha_r=0$, reducing $\mathsf G_\alpha=\Pf(-\tfrac12\,\dd R_\alpha\,R_\alpha^{-1}\wedge\dd R_\alpha)$, which vanishes whenever $n_\alpha$ is odd. If $\alpha\neq\alpha'\in\mathcal D_0$ share the same fixed set $V^\alpha_f=V^{\alpha'}_f$, then $B^\alpha_b=B^{\alpha'}_b$, so $C^{\alpha'}=\mathsf gC^\alpha$ for some $\mathsf g\in\GL_{n_\alpha}(\Z)$ and $R_{\alpha'}=\mathsf gR_\alpha\mathsf g^{\mathsf T}$; applying Lemma~\ref{lem:traces} to $\mathsf X=R_\alpha^{-1}\dd R_\alpha$ gives
+\begin{equation*}
+\mathsf G_\alpha\wedge\mathsf G_{\alpha'}=(\det\mathsf g)\,\Pf\!\big(-\tfrac12\,\dd R_\alpha\,R_\alpha^{-1}\wedge\dd R_\alpha\big)^2=(\det\mathsf g)\,\big(-\tfrac12\big)^{n_\alpha}(\det R_\alpha)\det\mathsf Y\overset{n_\alpha\ge 1}{=}0 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Relative loop Pfaffian $\Pf(-\tfrac12\,\dd R_\alpha\,R_\alpha^{-1}\wedge\dd R_\alpha)$; for instance, at $(H,T)=(1,2)$ with equal grounding $V^0_f=V^1_f$ at $X^0_f=X^1_f=0$ and $\kappa=0$, every diagram with $n_0\ge 1$ vanishes (leaving solely $n_0=0$ tree-relative graphs).}
+
+\begin{definition}[Fixed-set classes and internal source defect]\leavevmode\phantomsection\label{def:classes}
+In the mixed setting of Definition~\ref{def:mixed} with $X_f=0$ and $\dd X_f=0$, group non-boundary directions by their fixed vertex set $F\subset V$, identify $F$ to a single root $r_F$ in the quotient graph $\Gamma^F=\Gamma/(F\to r_F)$, and for each edge subset $S\subset I$ with $\Gamma^F$-components $S_j$ define the $S$-internal source rank $k_F(S)$ and binomial defect $\mathfrak d(k,s)$:
+\begin{equation}\label{eq:classes}
+\begin{gathered}
+\mathcal C_F=\{\alpha\notin\mathcal D_{\mathrm{bd}}:\ V^\alpha_f=F\},\quad D_F=|\mathcal C_F|=H_F+T_F,\quad B_F=B[:,V\setminus F],\quad n_F=|I|-|V\setminus F|,\\
+h_F(S)=|S|-\rank B_F[S,:],\\
+\operatorname{Int}_F(S)=\Big\{\mathbf n\in\C^{V\setminus F}:\ \operatorname{supp}\mathbf n\subset\bigcup_jV(S_j),\ \sum_{\substack{v\in V(S_j)\\\mathrm{vertices}}}\mathbf n_v=0\text{ if }r_F\notin V(S_j)\Big\},\\
+k_F(S)=\dim\big(\operatorname{span}\{\mathsf j_\alpha\}_{\alpha\in\mathcal C_F,\,w_\alpha=1}\cap\operatorname{Int}_F(S)\big)+\big|\{\alpha\in\mathcal C_F:\ w_\alpha=\tfrac12,\ \mathsf j_\alpha\in\operatorname{Int}_F(S)\}\big|,\\
+\mathfrak d(k,s)=\tbinom k2-\tbinom{(k-s)_+}2 .
+\end{gathered}
+\end{equation}
+\end{definition}
+
+A grounded component can absorb a net source at its root. The other components must balance separately. This distinction controls which voltage forms can be independent.
+\begin{theorem}[Unified six-clause mixed vanishing theorem]\leavevmode\phantomsection\label{thm:unifvanish}
+With the class data of Definition~\ref{def:classes}, arbitrary $(\lambda,\tilde\lambda,\kappa,m)$, and $t\in\R^I_{>0}$, consider the six conditions (evaluated for some direction $\alpha$, edge $e$, vertex $v$, or fixed set $F$):
+\begin{equation*}
+\begin{array}{ll}
+\text{(Z0)}&e\subset V^\alpha_f,\ \ \text{or}\ \ \big(\alpha\in\mathcal D_{\mathrm{bd}},\ |e\cap V^\alpha_f|=1,\ \eta^\alpha_e=(-1)^{[e(0)\in V^\alpha_b]}\big),\\
+&\quad\text{or}\ \ \big(\alpha\in\mathcal D_{\mathrm{bd}},\ v\in V^\alpha_b,\ \chi^\alpha_v=1,\ \kappa^\alpha_v=0\big);\\
+\text{(Z1)}&w_\alpha=\tfrac12\ (\alpha\in\mathcal D_{\mathrm{bd}}\ \text{included}),\ \ \kappa^\alpha=0,\ \ n_\alpha\in2\Z+1;\\
+\text{(Z2)}&\alpha\ne\alpha'\in\mathcal C_F,\ \ w_\alpha=w_{\alpha'}=\tfrac12,\ \ \kappa^\alpha=\kappa^{\alpha'}=0,\ \ n_F\ge1;\\
+\text{(Z3)}&\exists\,\varnothing\ne S\subset I:\ \ \sum_{\substack{0\le\alpha<D\\\mathrm{dirs}}}h^o_\alpha(S)+\sum_{\substack{F\subset V\\\mathrm{classes}}}\mathfrak d\big(k_F(S),\,n_F-h_F(S)\big)\ge|S|\ \ \forall o\in\mathcal S_{\mathrm{adm}};\\
+\text{(Z4)}&n_F\ge1,\ \ \rank\{\mathsf j_\alpha\}_{\alpha\in\mathcal C_F,\,w_\alpha=1}<H_F;\\
+\text{(Z5)}&T_F=1,\ \ \kappa^{\alpha_0}=0\ (\alpha_0\in\mathcal C_F,\ w_{\alpha_0}=\tfrac12),\ \ n_F\in2\Z_{>0},\ \ \mathsf j_\alpha=B_F^{\mathsf T}j\ \text{for one }\alpha\in\mathcal C_F\ \text{with}\ w_\alpha=1,\\
+&\text{and }\operatorname{supp}j\ \text{lies inside a single series class of }\Gamma^F\ \text{(\Uref{thm:phy-A8ser})}.
+\end{array}
+\end{equation*}
+Whenever at least one of \textup{(Z0)}--\textup{(Z5)} holds, the mixed fiber form and regulated boundary kernel vanish:
+\begin{equation}\label{eq:unifvanish}
+\rbox{\begin{gathered}
+\text{(Z0)}\vee\dots\vee\text{(Z5)}\ \Longrightarrow\ \Omega^{\mathrm{mix}}\equiv0\ \text{on }\R^I_{>0};\\
+\text{(MA)}\ \wedge\ \big(\text{(Z0)}\vee\dots\vee\text{(Z5)}\big)\big|_{\kappa=\tilde\lambda=0}\ \Longrightarrow\ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_{\mathrm{mix}}=0
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Direction factorization and boundary zeros (Z0)--(Z1)} Setting $\mathfrak f^o_\alpha=(D^o_\alpha)^{-w_\alpha}\ee^{\Phi^o_\alpha}\mathsf G^o_\alpha$ groups $\Omega^{\mathrm{mix}}$ into $\bigwedge_{\alpha\in\mathcal D_{\mathrm{bd}}}\mathfrak f^o_\alpha\wedge\bigwedge_F\bigwedge_{\alpha\in\mathcal C_F}\mathfrak f_\alpha$. Under \textup{(Z0)}, either $\dd X^\alpha_e-\frac{X^\alpha_e}{t_e}\dd t_e=0$ ($e\subset V^\alpha_f$), $\gamma^\alpha_v=\frac12(1-\chi^\alpha_v)=0$ ($\chi^\alpha_v=1,\kappa^\alpha_v=0$), or $p^\alpha_e=(\eta^\alpha_e-(-1)^{[e(0)\in V^\alpha_b]})\mathcal H_{t_e}(u^\alpha_v)=0$, killing $\mathcal X_{\mathrm{mix}}$ directly. Under \textup{(Z1)}, $\mathsf G^o_\alpha=\Pf(-\tfrac12\,\dd R^o_\alpha\,(R^o_\alpha)^{-1}\wedge\dd R^o_\alpha)=0$ for every $o\in\mathcal S_{\mathrm{adm}}$ because $n_\alpha$ is odd.
+
+\step{2}{Quotient classes and source rank (Z2), (Z4)} On each class $\mathcal C_F$, $B^\alpha_b=B_F$ coincides with the grounded incidence matrix of $\Gamma^F$, so $\bigwedge_{\alpha\in\mathcal C_F}\mathfrak f_\alpha=\pm\ee^{\sum_{\substack{\alpha\ \mathrm{hol}}}\tilde{\mathsf j}_\alpha^{\mathsf T}(\mathcal G^\alpha_{bb})^{-1}\mathsf j_\alpha}\Omega^\kappa_{\Gamma^F}|_{(H_F,T_F)}$. Clause \textup{(Z2)} then follows from Corollary~\ref{cor:fixedvanish}. Under \textup{(Z4)}, a $\GL_{H_F}(\C)$ rotation sets one holomorphic source vector $\mathsf j'_{\alpha_1}=0$ while multiplying $\bigwedge_{\alpha\ \mathrm{hol}}\bigwedge_{r=1}^{n_F}\mathcal V^\alpha_r$ by $(\det\mathsf g)^{n_F}$, and $\mathcal V^{\alpha_1}_r(0)=0$ kills the wedge product.
+
+\step{3}{Subnetwork form-degree saturation (Z3) and series dipole (Z5)} Choosing a loop basis $C'$ of $\Gamma^F$ whose first $h=h_F(S)$ rows lie inside $S$ and writing $S^{\mathrm c}=I\setminus S$, $s=n_F-h$, the $k=k_F(S)$ $S$-internal source directions are represented by currents supported on $S$ plus cycles. Here $R'=C'R C'^{\mathsf T}$ and $\mathbf z^j$ are the cycle coordinates of the remainder for source $j$, including the Gaussian cycle fluctuations in a real direction. Consequently the corresponding loop voltages $Z^j_r$ restricted to off-$S$ differentials satisfy
+\begin{equation}
+[Z^j_r]_{S^{\mathrm c}}=([\dd R']_{S^{\mathrm c}}\mathbf z^j)_r,\qquad
+\sum_{\substack{h<r\le n_F\\\text{cycles}}}\mathbf z^i_r[Z^j_r]_{S^{\mathrm c}}=
+\sum_{\substack{h<r\le n_F\\\text{cycles}}}\mathbf z^j_r[Z^i_r]_{S^{\mathrm c}} .
+\end{equation}
+The equality follows from symmetry. If $p$ of the off-$S$ coordinate vectors form a basis for their span, the $\binom p2$ symmetry constraints on these vectors are independent in a basis adapted to them. The other vectors add no independent voltages (\Uref{thm:phy-A8int}, Steps~3--4). Hence their off-$S$ span has dimension at most $ps-\binom p2\le ks-\mathfrak d(k,s)$, forcing the $\dd t_S$-degree of $\bigwedge_{\alpha\in\mathcal C_F}\mathfrak f_\alpha$ to be at least $D_Fh+\mathfrak d(k,s)$.
+
+Summing over all directions under \textup{(Z3)} produces total $\dd t_S$-degree $\ge|S|$, so $\Omega^{\mathrm{mix}}=(\bigwedge_{e\in S}\dd t_e)\wedge\omega_S$; contracting with the Euler vector field $\iota_E\Omega^{\mathrm{mix}}=0$ forces $\omega_S=0$. In \textup{(Z5)} the cycle columns of a series class agree up to sign, so its source excites a single cycle column and Theorem~\ref{thm:dipole} applies to $\Gamma^F$ (\Uref{thm:phy-A8ser}), and Theorem~\ref{thm:unified} carries vanishing of $\Omega^{\mathrm{mix}}|_{\kappa=\tilde\lambda=0}$ to $\lim_{\varepsilon\downarrow 0}\mathcal K^{\varepsilon,L}_{\mathrm{mix}}=0$.
+\end{proof}
+\origin{Clauses \textup{(Z1)}--\textup{(Z2)} reflect topological loop Pfaffians; \textup{(Z3)}--\textup{(Z5)} couple loop Pfaffians to loop-voltage wedges; \textup{(Z0)} reflects half-space image parity.}
+Boundary directions require a separate image sum. Even an identical choice of fixed vertices can give distinct signed incidence matrices (\Uref{prop:bdryclass}).
+
+\subsection{Locality: elimination of a subnetwork}\label{sec:locality}
+
+\begin{zkmodule}{Schur-Complement Ohm Law (Kron Reduction) and Polynomial Locality}{kernel-ohm-locality-dirichlet-segre}
+In electrical-network theory~\cite{Kron,DorflerBullo}, partition the non-root vertices as $V\setminus\{v_*\}=\circ\sqcup\bullet$, with $\circ$ internal and $\bullet$ retained. Eliminating the internal nodes from Kirchhoff's equation $\mathcal G\phi=\lambda$ gives
+\begin{equation}
+\big(\mathcal G_{\bullet\bullet}-\mathcal G_{\bullet\circ}\mathcal G_{\circ\circ}^{-1}\mathcal G_{\circ\bullet}\big)\phi^\bullet
+=\lambda_\bullet-\mathcal G_{\bullet\circ}\mathcal G_{\circ\circ}^{-1}\lambda_\circ .
+\end{equation}
+The harmonic extension matrix $\mathsf h=-\mathcal G_{\circ\circ}^{-1}\mathcal G_{\circ\bullet}$ has entries in $[0,1]$. Each is the probability that a walk starting at the internal node first hits the indicated terminal before the root or any other terminal. Since the matrix is source-independent, the reduced currents remain linear in the sources and their moments remain polynomial.
+\end{zkmodule}
+
+\begin{lemma}[Sourced Schur-complement elimination]\leavevmode\phantomsection\label{lem:elimination}
+Partition the non-root vertices as $V\setminus\{v_*\}=\circ\sqcup\bullet$. At fixed $t\in\R^I_{>0}$, with node potentials $\phi=\mathcal G^{-1}\lambda$ and column submatrices $(GB)_\circ,(GB)_\bullet$, the harmonic extension $\mathsf h$ and reduced nodal conductance matrix $\mathcal G'$ satisfy:
+\begin{equation}\label{eq:elimination}
+\begin{gathered}
+\mathsf h=-\mathcal G_{\circ\circ}^{-1}\mathcal G_{\circ\bullet},\qquad \mathcal G'=\mathcal G_{\bullet\bullet}-\mathcal G_{\bullet\circ}\mathcal G_{\circ\circ}^{-1}\mathcal G_{\circ\bullet},\qquad
+\lambda'=\lambda_\bullet+\mathsf h^{\mathsf T}\lambda_\circ,\qquad \kappa'=\kappa_\bullet+\mathsf h^{\mathsf T}\kappa_\circ,\\
+\det\mathcal G=\det\mathcal G_{\circ\circ}\det\mathcal G',\qquad
+\tr\big(\kappa^{\mathsf T}\mathcal G^{-1}\kappa\big)=\tr\big(\kappa_\circ^{\mathsf T}\mathcal G_{\circ\circ}^{-1}\kappa_\circ\big)+\tr\big(\kappa'^{\mathsf T}\mathcal G'^{-1}\kappa'\big),\\
+\phi^\bullet=\mathcal G'^{-1}\lambda',\qquad \phi^\circ=\mathsf h\phi^\bullet+\mathcal G_{\circ\circ}^{-1}\lambda_\circ,\qquad
+J=\big((GB)_\bullet+(GB)_\circ\mathsf h\big)\mathcal G'^{-1}\lambda'+(GB)_\circ\mathcal G_{\circ\circ}^{-1}\lambda_\circ .
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Because $\mathcal G$ is symmetric and $\mathcal G_{\circ\circ}\succ 0$, block LDU factorization gives
+\begin{gather*}
+\mathcal G=\begin{pmatrix}\mathbf 1&0\\-\mathsf h^{\mathsf T}&\mathbf 1\end{pmatrix}\begin{pmatrix}\mathcal G_{\circ\circ}&0\\0&\mathcal G'\end{pmatrix}\begin{pmatrix}\mathbf 1&-\mathsf h\\0&\mathbf 1\end{pmatrix},\qquad
+\mathcal G^{-1}=\begin{pmatrix}\mathbf 1&\mathsf h\\0&\mathbf 1\end{pmatrix}\begin{pmatrix}\mathcal G_{\circ\circ}^{-1}&0\\0&\mathcal G'^{-1}\end{pmatrix}\begin{pmatrix}\mathbf 1&0\\\mathsf h^{\mathsf T}&\mathbf 1\end{pmatrix}.
+\end{gather*}
+Applying $\mathcal G^{-1}$ to $\binom{\lambda_\circ}{\lambda_\bullet}$ and $\binom{\kappa_\circ}{\kappa_\bullet}$ and substituting $\phi$ into $J=GB\phi$ yields all identities of \eqref{eq:elimination}.
+\end{proof}
+\origin{Internal sources $\lambda_\circ$ transfer harmonically to $\bullet$ via $\mathsf h^{\mathsf T}$ (Figure~\ref{fig:loc-elim}), while $\det R=(\prod_{e\in I}t_e)\det\mathcal G_{\circ\circ}\det\mathcal G'$ by \eqref{eq:kirchhoff}.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.92]
+\node[vx] (v) at (0,0) {}; \node[lab] at (0.44,0.14) {$\lambda_v$};
+\node[vx,label=left:{\small$u_1$}] (a) at (-1.2,-0.9) {}; \node[vx,label=right:{\small$u_2$}] (b) at (1.2,-0.9) {}; \node[vx,label=above:{\small$u_3$}] (c) at (0,1.3) {};
+\draw[ed] (v)--node[lab,above left]{$\mathcal G_{vu_1}$}(a); \draw[ed] (v)--node[lab,above right,pos=0.72]{$\mathcal G_{vu_2}$}(b); \draw[ed] (v)--node[lab,left]{$\mathcal G_{vu_3}$}(c);
+\draw[ar,thick] (1.9,0.1)--(2.7,0.1);
+\begin{scope}[xshift=4.45cm]
+\node[vx,label=left:{\small$u_1$}] (a2) at (-1.2,-0.9) {}; \node[vx,label=right:{\small$u_2$}] (b2) at (1.2,-0.9) {}; \node[vx,label=above:{\small$u_3$}] (c2) at (0,1.3) {};
+\draw[ed,dashed] (a2)--(b2); \draw[ed,dashed] (a2)--(c2); \draw[ed,dashed] (b2)--(c2);
+\node[lab] at (0,-1.35) {$\mathcal G'_{u_iu_j}=\mathcal G_{u_iu_j}-\mathcal G_{u_iv}\mathcal G_{vv}^{-1}\mathcal G_{vu_j}$};
+\node[lab] at (0,-1.82) {$\lambda'_{u_i}=\lambda_{u_i}+\mathsf h^v{}_{u_i}\lambda_v$};
+\end{scope}
+\begin{scope}[xshift=9.5cm]
+\draw[fill=white] (0,0) ellipse (1.15 and 0.72);
+\node[vx] (p) at (-1.15,0) {}; \node[vx] (q) at (1.15,0) {};
+\node[vx] (i1) at (-0.35,0.3) {}; \node[vx] (i2) at (0.35,-0.25) {};
+\draw[ed] (p)--(i1)--(q); \draw[ed] (p)--(i2)--(q); \draw[ed] (i1)--(i2);
+\node[lab] at (0,-0.98) {$S$, interior $\circ$};
+\draw[ed] (p) to[bend left=75] (q);
+\draw[ar,thick] (1.95,0)--(2.75,0);
+\node[vx] (p2) at (3.55,0) {}; \node[vx] (q2) at (5.65,0) {};
+\draw[ed] (p2)--node[iecres,midway]{} node[lab,below=4pt,midway]{effective resistance of $S$}(q2);
+\draw[ed] (p2) to[bend left=60] (q2);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: star--triangle ($\mathrm Y$--$\Delta$) Kron elimination \eqref{eq:elimination} of a trivalent vertex $\circ=\{v\}$ with harmonic source transfer $\lambda'_{u_i}$. Right: a general two-terminal subnetwork $S$ collapsing onto a single IEC resistor carrying the effective resistance of $S$ (\Uref{cor:loc-twoterminal}).}\label{fig:loc-elim}
+\end{figure}
+
+\begin{theorem}[Subnetwork locality of the regulated heat form]\leavevmode\phantomsection\label{thm:locality}
+For any $(H,T)$, balanced $\lambda$, real $\kappa$, finite word $m$, eliminated vertex subset $\circ\subset V\setminus\{v_*\}$, and $0<\varepsilon<L<\infty$, define the shifted Gaussian expectation $\mathbb E_{\mathcal G,\kappa}[F]=\big(\int F(u)\,\ee^{-u^{\mathsf T}\mathcal G u+2\ii\kappa^{\mathsf T}u}\,\dd u\big)/\big(\int\ee^{-u^{\mathsf T}\mathcal G u+2\ii\kappa^{\mathsf T}u}\,\dd u\big)$, an independent centred Gaussian fluctuation $\xi$ of covariance $\langle\xi\xi^{\mathsf T}\rangle=\frac12\mathcal G_{\circ\circ}^{-1}$, and $(C\,\dd R\,G\,B\,u)_r:=C_{re}\,\dd R^{ef}G_{fh}B^h{}_vu^v$. Then:
+\begin{equation}\label{eq:locality}
+\rbox{\begin{aligned}
+&\mathsf G^k=\mathbb E_{\mathcal G,\kappa^k}\Big[\bigwedge_{r=1}^n\big(C\,\dd R\,G\,B\,u\big)_r\Big]
+=\mathbb E_{\mathcal G',\kappa'^k}\,\mathbb E_\xi\Big[\bigwedge_{r=1}^n\big(C\,\dd R\,G\,B\,u\big)_r\Big]_{u^\circ=\mathsf hu^\bullet+\ii\mathcal G_{\circ\circ}^{-1}\kappa^k_\circ+\xi},\\
+&\Big(\prod_{e,i}(J_e^i)^{m_{e,i}}\Big)\Omega^\kappa_\Gamma=\Big(\prod_{e,i}(J_e^i)^{m_{e,i}}\Big)\Big[\Big(\prod_{e\in I}t_e\Big)\det\mathcal G_{\circ\circ}\det\mathcal G'\Big]^{-H-\frac T2}\\
+&\qquad\qquad\qquad\qquad\times\ee^{-\tr(\kappa_\circ^{\mathsf T}\mathcal G_{\circ\circ}^{-1}\kappa_\circ)-\tr(\kappa'^{\mathsf T}\mathcal G'^{-1}\kappa')}\,
+\mathsf G^1\wedge\dots\wedge\mathsf G^T\wedge\bigwedge_{i=1}^H\bigwedge_{r=1}^n\big(C_{re}\,\dd R^{ef}J_f^i\big)
+\end{aligned}}
+\end{equation}
+where $J_e^i$ is evaluated via the decomposed current of \eqref{eq:elimination}. Every differential-form coefficient on $\R^I_{>0}$ and every cutoff integral $\mathcal K^{\varepsilon,L}_\Gamma$ is therefore determined locally by $(\mathcal G',\lambda',\kappa')$ together with the internal data $(\mathsf h,\mathcal G_{\circ\circ},\lambda_\circ,\kappa_\circ)$.
+\end{theorem}
+\begin{proof}
+\step{1}{Vertex-field representation of $\mathsf G^k$} Under $\mathbb E_{\mathcal G,\kappa^k}$, the real vertex field $u$ has mean $\ii\mathcal G^{-1}\kappa^k$ and covariance $\frac12\mathcal G^{-1}$, so $GBu$ has mean $\ii J_\kappa^k$ and covariance $\frac12(G-C^{\mathsf T}R^{-1}C)$, while $(C\,\dd R\,G\,B\,u)_r$ has pairwise covariance $-\tfrac12(\dd R\,R^{-1}\wedge\dd R)_{rs}$ (Steps~2--3 of Theorem~\ref{thm:fixed}). Isserlis' identity \eqref{eq:isserlis} identifies the first expectation in \eqref{eq:locality} with $\mathsf G^k$.
+
+\step{2}{Triangular Fubini factorization} Changing variables at fixed $t$ to $\check u^\circ=u^\circ-\mathsf hu^\bullet$ (unit Jacobian) diagonalizes both the quadratic form and the linear source pairing via Lemma~\ref{lem:elimination}:
+\begin{equation*}
+-u^{\mathsf T}\mathcal G u+2\ii\kappa^{\mathsf T}u=-\big(\check u^\circ-\ii\mathcal G_{\circ\circ}^{-1}\kappa_\circ\big)^{\mathsf T}\mathcal G_{\circ\circ}\big(\check u^\circ-\ii\mathcal G_{\circ\circ}^{-1}\kappa_\circ\big)-\kappa_\circ^{\mathsf T}\mathcal G_{\circ\circ}^{-1}\kappa_\circ-u^{\bullet\mathsf T}\mathcal G'u^\bullet+2\ii\kappa'^{\mathsf T}u^\bullet.
+\end{equation*}
+Integrating $\check u^\circ$ first for any polynomial observable $F(u^\circ,u^\bullet)$ yields $\mathbb E_{\mathcal G,\kappa}[F]=\mathbb E_{\mathcal G',\kappa'}\mathbb E_\xi[F(\mathsf hu^\bullet+\ii\mathcal G_{\circ\circ}^{-1}\kappa_\circ+\xi,u^\bullet)]$.
+
+\step{3}{Differential-form and cutoff assembly} Applying Step~2 to each monomial coefficient $\det C_{[:,e_1\dots e_n]}\prod_{j=1}^n(GBu)_{e_j}$ proves the first line of \eqref{eq:locality}, while substituting $\det R=(\prod_{e\in I}t_e)\det\mathcal G_{\circ\circ}\det\mathcal G'$ and the Joule power split from \eqref{eq:elimination} into \eqref{eq:Omega} yields the second line on $[\varepsilon,L]^I$ and hence on $\partial_{\mathrm{UV}}[\varepsilon,L]$.
+\end{proof}
+\origin{Exact factorization of $\det R$ via $\det\mathcal G_{\circ\circ}\det\mathcal G'$, of $\mathsf G^k$ via the internal contact fluctuation $\xi$, and of $J_e^i$ via \eqref{eq:elimination}.}
+The fluctuations $\xi$, the internal Joule energy and the transferred real momenta $\kappa'$ all contribute at nonzero topological momentum.
+
+\begin{lemma}[Resistance-variation derivatives of potentials and currents]\leavevmode\phantomsection\label{lem:loc-derivative}
+Denoting row $e$ of $B$ by $\mathbf b^e$ and holding the external momenta $\lambda$ fixed, the derivatives of the node potentials $\phi=\mathcal G^{-1}\lambda$ and branch currents $J_e=\mathbf b^e\phi/t_e$ with respect to $t_f$ are:
+\begin{equation}\label{eq:loc-derivative}
+\frac{\partial\phi}{\partial t_f}=\mathcal G^{-1}(\mathbf b^f)^{\mathsf T}\,\frac{J_f}{t_f},\qquad
+\frac{\partial J_e}{\partial t_f}=\Big(\frac{\mathbf b^e\mathcal G^{-1}(\mathbf b^f)^{\mathsf T}}{t_e}-\delta_{ef}\Big)\frac{J_f}{t_f}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Differentiating $\mathcal G=\sum_{\substack{e\in I\\\mathrm{edges}}}(\mathbf b^e)^{\mathsf T}\mathbf b^e\,t_e^{-1}$ gives $\partial_{t_f}\mathcal G=-(\mathbf b^f)^{\mathsf T}\mathbf b^f/t_f^2$, so $\partial_{t_f}\phi=-\mathcal G^{-1}(\partial_{t_f}\mathcal G)\phi=\mathcal G^{-1}(\mathbf b^f)^{\mathsf T}(J_f/t_f)$, and differentiating $J_e=\mathbf b^e\phi/t_e$ yields the second formula.
+\end{proof}
+\origin{Controls the $t$-differentials of all harmonically transferred sources inside the loop-voltage wedge.}
+
+\begin{corollary}[Chord-current area form in two complex dimensions]\leavevmode\phantomsection\label{cor:loc-area}
+At $(H,T)=(2,0)$, pick a spanning tree $\mathcal T$ with fundamental chords $c_1<\dots<c_n$, fundamental loop matrix $C_{\mathcal T}$, and tree flow $J^{\mathcal T}$ ($J^{\mathcal T}_{c_r}=0$). Writing $\langle a,b\rangle=a^1b^2-a^2b^1$ and $\dd^2J_e=\dd J^1_e\wedge\dd J^2_e$, the kernel form collapses to the wedge product of chord-current area forms:
+\begin{equation}\label{eq:loc-area}
+\begin{gathered}
+(C_{\mathcal T})_{rc_s}=\delta_{rs},\qquad B^e{}_vJ^{\mathcal T}_e=\lambda_v,\qquad
+\Omega_\Gamma[C_{\mathcal T}]=\Omega_\Gamma,\qquad J_e=J^{\mathcal T}_e+\sum_{\substack{1\le r\le n\\\mathrm{chords}}}(C_{\mathcal T})_{re}\,J_{c_r},\\
+\rbox{\Omega_\Gamma=(-1)^{\binom n2}\bigwedge_{r=1}^n\dd^2J_{c_r}},\qquad
+\Omega_\Gamma=\mathsf d\,\iota_E\bigwedge_{e=0}^{|I|-1}\dd t_e,\quad \mathsf d=\frac{(-1)^{f_0+\binom n2}}{t_{f_0}}\det\Big(\frac{\partial J^i_{c_r}}{\partial t_f}\Big)_{(r,i),\,f\ne f_0},\\
+\dd^2\Big(\sum_{\substack{v\in V\\\mathrm{vertices}}}\beta_v\lambda_v\Big)=\sum_{\substack{u<v\\\mathrm{pairs}}}\langle\lambda_u,\lambda_v\rangle\,\dd\beta_u\wedge\dd\beta_v ,
+\end{gathered}
+\end{equation}
+for any reference edge $f_0\in I$ and smooth scalar weights $\beta_v(t)$.
+\end{corollary}
+\begin{proof}
+Since $C_{\mathcal T}=\mathsf aC$ with $\det\mathsf a=\pm 1$ and $D=2$ is even, \eqref{eq:signs} gives $\Omega_\Gamma[C_{\mathcal T}]=\Omega_\Gamma$. Decomposing $J_e=J^{\mathcal T}_e+(C_{\mathcal T})_{re}\ell^r$ identifies the loop currents with the chord currents $\ell^r=J_{c_r}$, and Lemma~\ref{lem:loop} at $H=2,T=0$ ($\epsilon(n,2)=(-1)^{\binom n2}$) yields \eqref{eq:loc-area} (\Uref{cor:loc-area}).
+\end{proof}
+\origin{Exact cancellation of $(\det R)^{-2}$ against the chord-current Jacobian.}
+
+Iterating \eqref{eq:elimination} star by star on marked product forests retains at most three neighbours per step and expresses $(\det R)/\prod_{e\in I}t_e=\det\mathcal G$ as the product of elimination pivots (\Uref{prop:loc-kron}). Finally, to classify the transcendental constants generated when subnetworks reduce to irreducible skeletons, we define the scalar parametric period integral.
+
+\begin{definition}[Scalar loop-resistance period]\leavevmode\phantomsection\label{def:period}
+For any connected graph $G=(V_G,I_G)$ of loop order $h_G=|I_G|-|V_G|+1$ with loop-resistance matrix $R_G$ and positive edge exponents $\alpha=(\alpha_e)\in\R^{I_G}_{>0}$ obeying projective homogeneity $\sum_{\substack{e\in I_G\\\mathrm{edges}}}\alpha_e=h_G q$, the scalar period of pole order $q$ is:
+\begin{equation}\label{eq:period}
+I_q(G;\alpha)=\int_{\mathbb{RP}^{|I_G|-1}_{>0}}\Big(\prod_{e\in I_G}t_e^{\alpha_e-1}\Big)(\det R_G)^{-q}\,\iota_E\bigwedge_{e\in I_G}\dd t_e .
+\end{equation}
+\end{definition}
+
+When a two-terminal subnetwork $S$ is eliminated, its interior collapses to a single effective-resistance branch with $\det R_\Gamma$ factoring through $\det R_S$, integrating to an Euler Beta/Gamma ratio times the scalar period \eqref{eq:period} of $S$ closed by one terminal edge (\Uref{cor:loc-twoterminal}, \Uref{prop:dressed}).

@@ -7,7 +7,8 @@ An archive of exact Feynman-diagram calculations in holomorphic–topological fi
 | to | open |
 |---|---|
 | compare the results by physical importance | [Ranked results](subject/RESULTS.md) · [Searchable index](subject/ranked_results.tsv) · [Physics problems and individual scores](subject/PHYSICS_PROBLEMS.md) |
-| read the main results | [Exact Feynman diagrams of twisted supersymmetric theories, core version](papers/core/main.pdf) (102 pages): core contribution and physical results; computational steps link to the full version and to the repository |
+| read the revised paper | [Full 24-section manuscript](papers/core/improved/main.pdf) (150 pages) · [Changes in blue](papers/core/improved/deliverables/00_HT_Feynman_Core_Improved_Blue.pdf) · [Chapters and sources](papers/core/improved/) · [Writing audit](papers/core/improved/review/) |
+| read the original core edition | [Exact Feynman diagrams of twisted supersymmetric theories, core version](papers/core/main.pdf) (102 pages): core contribution and physical results; computational steps link to the full version and to the repository |
 | read the complete text | [Exact Feynman diagrams of twisted supersymmetric theories, full version](papers/unified/main.pdf) (314 pages): every result with its calculation |
 | look up a result | [`catalogue/results.tsv`](catalogue/results.tsv): 311 records with statement, scope, status and page |
 | browse by spacetime dimension | [`catalogue/by-dimension.md`](catalogue/by-dimension.md) |

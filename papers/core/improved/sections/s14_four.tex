@@ -1,0 +1,115 @@
+\section{Four dimensions}\label{sec:four}
+
+Four dimensions realize both purely holomorphic gauge theories on $\C^2$ at $(H,T)=(2,0)$ (twists of 4d $\mathcal N=1,\mathcal N=2,\mathcal N=4$ gauge theories~\cite{Operatope,LLC}) and holomorphic--topological Chern--Simons theory on $\C\times\R^2$ at $(H,T)=(1,2)$~\cite{CWY}. The chord-current area form in the purely holomorphic case gives a direct comparison with the operatope integrals. We use the beta-function lift and the previously established black-hole threshold class~\cite{ChangLin,BudzikMuraliVieira,LiQL} as normalization tests. For four-dimensional Chern--Simons theory, a topological boundary breaks translation invariance and produces a distance-dependent exchange between a line and a ray.
+
+\subsection{\texorpdfstring{$(H,T)=(2,0)$: operatope benchmarks in holomorphic 4d gauge theory}{(H,T)=(2,0): operatope benchmarks in holomorphic 4d gauge theory}}\label{sec:four-hol}
+
+\begin{calculation}[Comparison with published operatope integrals at $(H,T)=(2,0)$; \status{C}]\leavevmode\phantomsection\label{calc:four-operatope}
+Compare the lexicographically ordered kernels with the zero-shift graph forms in~\cite[eqs.~(75), (96), (119)]{Operatope}, taking the largest vertex label as root. With $\lambda_i\wedge\lambda_j=\lambda_i^1\lambda_j^2-\lambda_i^2\lambda_j^1$, the orientation conversion and the first two values are
+\begin{equation}\label{eq:four-operatope}
+\begin{gathered}
+I^{S1}_\Gamma=(-1)^{n(n+1)/2}\mathcal K_\Gamma(\lambda;0),\qquad
+I^{S1}_{\mathrm{tri}}=\tfrac12\lambda_1\wedge\lambda_2,\\
+I^{S1}_{\mathrm{bi}}=\tfrac1{24}\big[\lambda_1\wedge(\lambda_2+2\lambda_3)\big]\big[\lambda_2\wedge(\lambda_1+2\lambda_3)\big].
+\end{gathered}
+\end{equation}
+The tritriangle has $n=7-5+1=3$ loops. Its kernel has the opposite sign to the polynomial in~\cite[eq.~(119)]{Operatope}. For instance, setting $\lambda_3=\lambda_4=0$ gives $-(\lambda_1\wedge\lambda_2)^3/864$. The quadratic identity (51) and the equality of (137) and (150) are compared in \Uref{calc:four-operatope}.
+\end{calculation}
+\origin{Chord-current area form $\bigwedge_{r=1}^n\dd^2J_{c_r}$ from $(\det R)^{-2}$ and the loop-voltage wedge at $(2,0)$ (Corollary~\ref{cor:loc-area}); the sign diagnosis of~\cite[(119)]{Operatope} is given in \Uref{calc:phy-disagree}.}
+
+\subsection{\texorpdfstring{$\mathcal N=2$ beta-function lifts and the $\mathcal N=4$ $\SU(2)$ black-hole threshold class}{N=2 beta-function lifts and the N=4 SU(2) black-hole threshold class}}\label{sec:four-bps}
+
+\begin{calculation}[Four-dimensional $\mathcal N=2$ SQCD: one-loop lift and beta function]\leavevmode\phantomsection\label{calc:phy-n2}
+In the holomorphic twist of 4d $\mathcal N=2$ gauge theory on $\C^2$ with fields $(\ghc,\boldsymbol\xi,\boldsymbol\phi)$ and antifield partners $(\mathbf B,\mathbf a,\boldsymbol\psi)$, normalized Dynkin index $\ind(\text{fund})=\frac12$, and one-loop beta-function coefficient $b_0=2\ind(\mathrm{adj})-\ind(\mathsf U)$, evaluating the one-loop triangle $Q_1$ on the lowest gauge--matter singlet $\mathcal O_J$ for $\fg=\fsl_2$ with $N_f\in\{1,2,3,4\}$ fundamental hypermultiplets yields an image weighted directly by $b_0$:
+\begin{equation}\label{eq:phy-n2}
+\begin{gathered}
+\mathsf E=\partial_2\ghc^1\partial_1\ghc^2-\partial_1\ghc^1\partial_2\ghc^2+2\,\partial_2\ghc^3\partial_1\ghc^3,\qquad Q_1\tr(\boldsymbol\xi\mathbf a)=4\mathsf E,\qquad Q_1(\boldsymbol\phi_{\mathsf R}\boldsymbol\psi_{\mathsf R})=Q_1(\boldsymbol\phi_{\mathsf R^*}\boldsymbol\psi_{\mathsf R^*})=\mathsf E,\\
+\mathcal O_J=\tr(\boldsymbol\xi\mathbf a)-\sum_{\substack{1\le f\le N_f\\\mathrm{flavours}}}\boldsymbol\phi^f_{\mathsf R}\boldsymbol\psi_{f,\mathsf R},\qquad
+\rbox{\fsl_2,\ N_f=1,2,3,4:\qquad Q_1\mathcal O_J=(4-N_f)\,\mathsf E=b_0\,\mathsf E}
+\end{gathered}
+\end{equation}
+In particular, $Q_1\mathcal O_J=0$ at the superconformal point $N_f=4$ ($b_0=0$); for $\fsp_4$ with a half-hypermultiplet in $\mathbf 4$, the coefficient is $11=2b_0$ in its trace convention (\Uref{calc:phy-n2}).
+\end{calculation}
+\origin{Triangle kernel $\mathcal K_{C_3}=\frac12\det(\lambda_0,\lambda_1)$ \eqref{eq:val-polygon} from the loop-voltage form, mapping $\det(\lambda_0,\lambda_1)\mapsto\partial_2\ghc\,\partial_1\ghc-\partial_1\ghc\,\partial_2\ghc$, paired with the adjoint minus hypermultiplet supertrace.}
+
+The threshold calculation tests the relative normalization of diagrams at different loop orders. We retain the grading of the original quantum lift~\cite{LiQL}.
+\begin{definition}[Superfield fan complex of 4d $\mathcal N=4$ $\SU(2)$ super Yang--Mills]\leavevmode\phantomsection\label{def:phy-bps}
+On $\C^{2|3}$ at $(H,T)=(2,0)$, expand the fundamental chiral superfield of 4d $\mathcal N=4$ $\SU(2)$ SYM as $C^A(\theta)=\sum_{\substack{J\subseteq\{1,2,3\}\\\mathrm{subsets}}}\theta^Jx^A_J$ with $x_\varnothing=\ii g\,\ghc$, $x_i=\boldsymbol\gamma^i$, $x_{ij}=-\varepsilon^{ijk}\boldsymbol\beta_k$, $x_{123}=\mathbf B/(\ii g)$, and tree differential $\tilde Q_0C^A=f^A{}_{BC}C^BC^C$~\cite{LLC}. Rescaling the $n$-loop fan differentials of~\cite{LLC} (built from $\mathcal K_{\mathrm{Fan}_n}$ in \eqref{eq:val-fan}) and grading multi-trace words by $(\vartheta;\vartheta')_{[k]}$ ($\vartheta_i=\deg_{\theta^i}$, $\vartheta'_{\dot a}=\#\partial_{+\dot a}$, letter count $k$) defines the threshold complex $\mathscr T^\bullet$:
+\begin{gather*}
+Q_n=\frac{\ii}2\Big(\frac{-\ii}{32\pi^2}\Big)^n\tilde Q_n,\qquad \mathcal O_n=\Big(\frac{-\ii}{32\pi^2}\Big)^n\tilde{\mathcal O}_n,\\
+\mathscr T^j_{[k]}=(4-j,4-j,4-j;\,j,j)_{[k]},\qquad \tilde Q_n:\mathscr T^j_{[k]}\longrightarrow\mathscr T^{j+n}_{[k+1-n]},\\
+\mathscr E_1=H(\tilde Q_0),\qquad \mathrm d_1[z]=[\tilde Q_1z],\qquad \mathrm d_2[z]=[\tilde Q_2z+\tilde Q_1\tilde{\mathcal O}_1]\ \ (\tilde Q_0\tilde{\mathcal O}_1=-\tilde Q_1z),
+\end{gather*}
+where $(\cdot)^{\mathrm{inv}}$ denotes invariants under $\SU(2)_{\mathrm g}\times\SU(3)\times\SU(2)_R$.
+\end{definition}
+
+\begin{calculation}[The Chang--Lin black-hole threshold cocycle and singlet dimensions]\leavevmode\phantomsection\label{calc:phy-bps}
+\step{1}{Threshold representative} The lowest fortuitous black-hole cohomology class of $\mathcal N=4$ $\SU(2)$ SYM~\cite{ChangLin} sits at scaling dimension $\frac{19}{2}$ and Lorentz spins $(J_L,J_R)=(\frac52,0)$, represented by the $117$-monomial $\tilde Q_0$-cocycle
+\begin{equation*}
+\mathcal O_0=-\varepsilon^{ijk}(\boldsymbol\gamma^l\!\cdot\boldsymbol\beta_i)(\boldsymbol\gamma^m\!\cdot\boldsymbol\beta_j)(\boldsymbol\beta_l\!\cdot\boldsymbol\beta_m\!\times\boldsymbol\beta_k)\in\mathscr T^0_{[7]},\qquad \tilde Q_0\mathcal O_0=0 .
+\end{equation*}
+
+\step{2}{Exact singlet cohomology census} Because $[\tilde Q_n,\partial_{\mathrm{tot}}]=[\tilde Q_n,\fsu(2)_{\mathrm g}\oplus\fsu(3)\oplus\fsu(2)_R]=0$ ($n\le 4$), global singlets form an equivariant direct summand whose exact rational linear algebra yields:
+\begin{equation}\label{eq:phy-bpsdims}
+\rbox{\begin{array}{lcccc}
+\text{sector}&\text{colour weight zero}&\SU(2)_{\mathrm g}\text{-invariants}&\text{full singlets}&\dim H(\tilde Q_0)^{\mathrm{inv}}\\\hline
+\mathscr T^0_{[7]}&1{,}626&153&11&11-6-4=1\\
+\mathscr T^1_{[6]}&30{,}600&3{,}213&124&124-77-42=5\\
+\mathscr T^2_{[6]}&90{,}264&9{,}530&258&258-100-147=11
+\end{array}}
+\end{equation}
+\end{calculation}
+\origin{The last column subtracts the outgoing and incoming ranks of $\tilde Q_0$ from the singlet dimension. The class $[\mathcal O_0]$ spans the first row~\cite[Sec.~S8]{LiQL}.}
+
+\begin{proposition}[All-loop quantum completion of the $\SU(2)$ threshold class; reproduction of~\cite{LiQL}]\leavevmode\phantomsection\label{prop:phy-bps}
+In the threshold complex of Definition~\ref{def:phy-bps} and Calculation~\ref{calc:phy-bps}, there exist local quantum corrections $\tilde{\mathcal O}_n\in\mathscr T^n_{[7-n]}$ ($1\le n\le 4$) completing $\mathcal O_0$ to an exact all-order $\mathbf Q$-cocycle that survives to $\mathscr E_\infty$~\cite[Sec.~S8]{LiQL}:
+\begin{equation}\label{eq:phy-bps}
+\rbox{\begin{gathered}\tilde Q_0\tilde{\mathcal O}_1+\tilde Q_1\mathcal O_0=0,\qquad \tilde Q_0\tilde{\mathcal O}_2+\tilde Q_1\tilde{\mathcal O}_1+\tilde Q_2\mathcal O_0=0,\qquad \mathrm d_1[\mathcal O_0]=\mathrm d_2[\mathcal O_0]=0;\\
+\mathbf Q\Big(\sum_{\substack{0\le n\le 4\\\mathrm{orders}}}\hbar^n\mathcal O_n\Big)=0,\qquad [\mathcal O_0]\ne0\ \text{in }\mathscr E_\infty\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Finite $\theta$-degree cutoff} Since $\deg_\theta(\tilde Q_a\tilde{\mathcal O}_b)=12-3(a+b)$, every term of total order $a+b\ge 5$ vanishes identically~\cite[Sec.~S8]{LiQL}. At orders three and four, $\mathcal O_0$ contains no $x_{123}$, so at most three of its letters can have pairwise disjoint nonempty complements of their $\theta$-indices. Thus $\tilde Q_3\mathcal O_0=\tilde Q_4\mathcal O_0=0$.
+
+\step{2}{Nontrivial two-loop cancellation} Evaluating $\tilde Q_1,\tilde Q_2$ via our projective fan kernels $\mathcal K_{\mathrm{Fan}_n}$ over $\Q$ produces a $6{,}669$-monomial primitive $\tilde{\mathcal O}_1$ ($\mathrm d_1[\mathcal O_0]=0$,~\cite{BudzikMuraliVieira}). At order $\hbar^2$, neither $\tilde Q_2\mathcal O_0$ nor $\tilde Q_1\tilde{\mathcal O}_1$ is individually $\tilde Q_0$-exact:
+\begin{equation*}
+\tilde Q_2\mathcal O_0\notin\tilde Q_0(\mathscr T^2_{[5]})+\tilde Q_1\big(\ker\tilde Q_0|_{\mathscr T^1_{[6]}}\big),\qquad \tilde Q_1\tilde{\mathcal O}_1\notin\tilde Q_0(\mathscr T^2_{[5]}),
+\end{equation*}
+yet their sum cancels into $\tilde Q_0(\mathscr T^2_{[5]})$ at the exact ratio fixed by Theorem~\ref{thm:phy-Qall}, yielding a $29{,}513$-monomial $\tilde{\mathcal O}_2$~\cite[Sec.~S8]{LiQL}.
+
+\step{3}{Orders three and four and $\mathscr E_\infty$ non-exactness} The joint singlet system through order four has source dimension $124+223+77+3=427$ and target dimension $116+258+109+8=491$. A simultaneous choice of corrections~\cite[Sec.~S8]{LiQL} solves
+\begin{equation}
+\sum_{\substack{0\le a<m\\\mathrm{loop\ splits}}}\tilde Q_a\tilde{\mathcal O}_{m-a}
+=-\tilde Q_m\mathcal O_0,\qquad m=1,2,3,4 .
+\end{equation}
+Any differential targeting $\mathscr T^0_{[7]}$ would require negative derivative counts $(-n,-n)$ for $n\ge1$. Since $\mathcal O_0\notin\tilde Q_0(\mathscr T^0_{[6]})$, its class survives to $\mathscr E_\infty$.
+\end{proof}
+\origin{Exact balance between the two-loop fan kernel $\mathcal K_{\mathrm{Fan}_2}$ and iterated one-loop triangle $\mathcal K_{\mathrm{Fan}_1}^2$ ($(\det R)^{-2}$ and loop-voltage forms) enforced by $\mathbf Q^2=0$ (Theorem~\ref{thm:phy-Qall}).}
+
+\begin{calculation}[Level-24 nilpotency rigidity and Konishi anomaly normalization]\leavevmode\phantomsection\label{calc:phy-bpscontrols}
+Across the full level-$24$ singlet complex (grading of Definition~\ref{def:phy-bps}, census in~\cite[Sec.~S8]{LiQL}), introducing free trial multipliers $\mathsf x_n\tilde Q_n$ ($n=2,3,4$) and imposing $\mathbf Q^2=0$ uniquely forces $\mathsf x_2=\mathsf x_3=\mathsf x_4=1$ (\Uref{calc:phy-bpscontrols}), while the one-loop Konishi variation fixes the physical coupling normalization:
+The colour metric $\delta_{AB}$ is the one used in the dot product of the threshold representative.
+\begin{equation}\label{eq:phy-konishi}
+\rbox{Q_1(\boldsymbol\gamma^1\!\cdot\boldsymbol\beta_1)=\frac{g^2}{32\pi^2}\,\delta_{AB}(\partial_{+\dot a}\ghc^A)(\partial_+{}^{\dot a}\ghc^B)}
+\end{equation}
+\end{calculation}
+\origin{Nilpotency $\mathbf Q^2=0$ of Theorem~\ref{thm:phy-Qall} fixes all multi-loop fan ratios $\mathsf x_n=1$ simultaneously on graviton and fortuitous sectors.}
+
+\subsection{\texorpdfstring{$(H,T)=(1,2)$: four-dimensional Chern--Simons theory near a boundary}{(H,T)=(1,2): four-dimensional Chern-Simons theory near a boundary}}\label{sec:four-cs}
+
+\begin{calculation}[Half-space exchange $R$-matrix of 4d Chern--Simons theory]\leavevmode\phantomsection\label{calc:bdrycs}
+At $(H,T)=(1,2)$ on $\C_z\times\R\times\R_{\ge 0}$ (Definitions~\ref{def:bdry} and~\ref{def:phy-bdryphys}), split the gauge algebra into complementary isotropic/Lagrangian summands $\fg=\mathfrak l\oplus\mathfrak l'$ with boundary condition $A|_{u=0}\in\mathfrak l$ ($\eta=-1$ on $e(0)=A_{\mathfrak l}$). Take one line along the real tangential coordinate $s$ at height $h>0$ and spectral parameter $z\ne0$, and a normal ray $u\ge0$ at spectral parameter zero. The pullback of the propagator supplies the measure $\dd s\,\dd u$. For two parallel tangential lines it vanishes. Here direct and reflected paths instead give
+\begin{equation}
+\begin{aligned}
+&\frac{\bar z}{\pi}\int_{\R}\dd s\int_0^\infty\dd u\left[
+\frac{1}{(s^2+(h-u)^2+|z|^2)^2}-\frac{\eta}{(s^2+(h+u)^2+|z|^2)^2}\right]\\
+&\hspace{3em}=\frac1{2z}\left[(1-\eta)+(1+\eta)\frac h{\sqrt{h^2+|z|^2}}\right].
+\end{aligned}
+\end{equation}
+Indeed, the $s$ integral gives $\pi/(2b^3)$ for denominator $(s^2+b^2)^2$, $b>0$. The remaining primitive is $u/(|z|^2\sqrt{u^2+|z|^2})$ after translation. For bases $\mathsf t_i\in\mathfrak l$, $\mathsf t^i\in\mathfrak l'$ dual under the invariant pairing, the two signs give
+\begin{equation}\label{eq:bdrycs}
+\rbox{r_\partial(z,h)=\frac1z\left(\mathsf t_i\otimes\mathsf t^i+\frac h{\sqrt{h^2+|z|^2}}\,\mathsf t^i\otimes\mathsf t_i\right).}
+\end{equation}
+Sending $h\to\infty$ recovers the inverse pairing divided by $z$, whereas $h\downarrow0$ projects onto the chiral half $\mathsf t_i\otimes\mathsf t^i/z$ (\Uref{calc:bdrycs}).
+\end{calculation}
+\origin{Boundary reflection image in the topological heat fiber ($\eta=-1$) combined with the holomorphic pole $1/z$.}

@@ -1,0 +1,24 @@
+\section{One and two dimensions}\label{sec:low}
+
+The worldline example in Section~\ref{sec:kernel} illustrates the role of a local correction. In real dimensions $d=2H+T\le 2$, the projective circuit formula exhibits two immediate phenomena: purely holomorphic BF-type gauge--matter systems on $\C$ ($H=1,T=0$) truncate strictly at one loop by field-weight counting, whereas two-dimensional topological sigma models on the upper half-plane ($H=0,T=2$) acquire nonvanishing Kontsevich boundary amplitudes despite bulk loop vanishing.
+
+\begin{corollary}[One-loop exactness of two-dimensional holomorphic BF theories]\leavevmode\phantomsection\label{cor:low-weight}
+On $X=\C$ at $(H,T)=(1,0)$, consider holomorphic BF gauge fields $(B,A)$ coupled to bosonic $\beta\gamma$ and fermionic $\ghb\ghc$ matter multiplets with field weights $\mathrm{wt}(B,\beta,\ghb)=1$ and $\mathrm{wt}(A,\gamma,\ghc)=0$. For the cubic interaction $\mathcal I=\langle B,[A,A]\rangle+\beta A\gamma+\ghb A\ghc$, every higher-loop master-equation obstruction and interaction renormalization vanishes identically:
+\begin{equation}\label{eq:low-weight}
+\rbox{\mathcal I=\langle B,[A,A]\rangle+\beta A\gamma+\ghb A\ghc:\qquad O_n=0,\quad Q_n\mathcal I=0\qquad(n\ge2)}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Each propagator pair $\langle B,A\rangle$, $\langle\beta,\gamma\rangle$, and $\langle\ghb,\ghc\rangle$ has total weight $1+0=1$, and every cubic vertex monomial of $\mathcal I$ has weight $1$. Since all field letters satisfy $\mathrm{wt}\ge 0$, Lemma~\ref{lem:weight} gives $\mathrm{wt}(O_n)\le 1-n<0$ and $\mathrm{wt}(Q_n\mathcal I)\le 1-n<0$ for all $n\ge 2$, forcing $O_{n\ge 2}=0$ and $Q_{n\ge 2}\mathcal I=0$.
+\end{proof}
+\origin{Propagator-pair weight subtraction $\mathrm{wt}(O_n)\le 1-n$ inside $\prod_{e,i}(J_e^i)^{m_{e,i}}$ (Lemma~\ref{lem:weight}), independent of individual kernel periods.}
+
+Fixing endpoints on the boundary changes the range of the last real integral.
+\begin{calculation}[Half-plane Poisson sigma model: Kontsevich wedge graph]\leavevmode\phantomsection\label{calc:bdrypsm}
+At $(H,T)=(0,2)$ on the upper half-plane $\R\times[0,\infty)$ ($y\ge 0$, Definition~\ref{def:bdry}), consider Kontsevich's two-edge wedge graph with bulk vertex $v$ emitting edges $v\to L$ and $v\to R$ to boundary points $L=0$ and $R=1$, with Dirichlet boundary reflection $\eta=+1$ and vertex parity $\chi_v=+1$. The reflected density is odd in $y$, so its full-line integral at zero momentum vanishes. To recover the half-line, insert $\sgn y$ before unfolding. In the angular representation the two propagators contribute $\dd\alpha_L/\pi$ and $\dd\alpha_R/\pi$, with $0<\alpha_L<\alpha_R<\pi$. Thus
+\begin{equation}\label{eq:bdrypsm}
+\rbox{I_{\mathrm{wedge}}=-\frac{1}{\pi^2}\int_0^\pi\dd\alpha_R\int_0^{\alpha_R}\dd\alpha_L=-\frac12\qquad\text{in the fibre orientation of Theorem~\ref{thm:bdry}}.}
+\end{equation}
+The reflection parity check, angular propagator comparison, and Schwinger density appear in \Uref{calc:bdrypsm} (see \Uref{calc:low-rows} for further $d\le 2$ examples including topological quantum mechanics at $(0,1)$).
+\end{calculation}
+\origin{Half-space image Pfaffian factor with reflection sign $\eta=+1$ (Theorem~\ref{thm:bdry}), whereas bulk diagrams at $(0,2)$ vanish for all $n\ge 1$ by Corollary~\ref{cor:vanishing}.}

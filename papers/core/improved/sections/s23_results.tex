@@ -1,0 +1,200 @@
+\section{Results}\label{sec:results}
+
+Tables~\ref{tab:res-method} and~\ref{tab:res-dim} index the methodological and physical results of Parts~\ref{part:A}--\ref{part:D}. Each row gives the scope, the relevant factor in \eqref{eq:kernel}, the type of evidence in Remark~\ref{ax:status} and the location of the result.
+
+The two-loop rows illustrate how much of an anomaly calculation is fixed before the choice of fields. By \eqref{eq:smallgraphs}, subtracting each path length from $D$ gives a partition of $D-1$ into at most three parts,
+\begin{equation}\label{eq:res-paths}
+(D-a)+(D-b)+(D-c)=D-1,\qquad D-a\ge D-b\ge D-c\ge0 .
+\end{equation}
+Conversely each such partition has largest part at most $D-1$ and hence gives three positive path lengths. Figure~\ref{fig:paths} compares the resulting graphs for the two bulk anomalies. The two short paths form the shortest cycle, of length $a+b=2D+1-c\ge D+1$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.40cm,y=.63cm,font=\small]
+\foreach \x/\d/\ls in {0/3/{1/3/3/0,2/2/3/1},18/6/{1/6/6/0,2/5/6/1,3/4/6/2,3/5/5/3,4/4/5/4}}{
+\begin{scope}[shift={(\x,0)}]
+\node[anchor=west] at (-.2,1) {$D=\d$};
+\foreach \a/\b/\c/\y in \ls{
+ \node[left] at (0,-\y){$\Theta_{\a\b\c}$};
+ \foreach \i in {1,...,\a}{\filldraw[fill=black!80] (\i-1,-\y-.26) rectangle ++(.91,.52);}
+ \foreach \i in {1,...,\b}{\filldraw[fill=black!32] (\a+\i-1,-\y-.26) rectangle ++(.91,.52);}
+ \foreach \i in {1,...,\c}{\draw (\a+\b+\i-1,-\y-.26) rectangle ++(.91,.52);}
+}
+\end{scope}}
+\end{tikzpicture}
+\caption{Allowed two-loop path lengths in five and eleven dimensions from \eqref{eq:res-paths}. A square counts one propagator. The dark, grey and open segments give the lengths $a,b,c$ of the three paths between the trivalent vertices.}\label{fig:paths}
+\end{figure}
+
+\begin{landscape}
+{\footnotesize\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{4pt}
+
+\begin{center}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}l r@{}}
+\caption{Methodological results: Parts~\ref{part:A} and~\ref{part:B}.}\label{tab:res-method}\\
+\toprule
+result&statement&scope&origin&status&block\\\midrule\endfirsthead
+\toprule
+result&statement&scope&origin&status&block\\\midrule\endhead
+\multicolumn{6}{@{}l}{\textbf{\S{}2\enspace The kernel, BV data and theories}}\\*
+cycle-basis independence&$\Omega_\Gamma[\mathsf aC]=(\det\mathsf a)^D\Omega_\Gamma[C]$&all graphs&$C\,\dd R\,J$, $\rho_n(R)^{\wedge T}$&\status{P}&\ref{prop:signs}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}3\enspace Degree, scaling and admissible graphs}}\\*
+global count&$\mathcal K_\Gamma\not\equiv0\Rightarrow |I|=Dn+1$&all $(H,T)$&$(\det R)^{-H}$, $\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$&\status{P}&\ref{prop:count}\\
+loop orders one, two&$\mathcal G_{H,T}(1)=\{C_{D+1}\}$, $\mathcal G_{H,T}(2)=\{\Theta_{abc}\}$, $a+b+c=2D+1$, $1\le a\le b\le c\le D$&all $D$&$(\det R)^{-H}$, $\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$&\status{P}&\ref{prop:small}\\
+census&$17{,}236$ admissible graphs&$D\le6$, table&$(\det R)^{-H}$, $\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$&\status{C}&\ref{calc:census}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}4\enspace Unified Schwinger representation: bulk, fixed and boundary vertices}}\\*
+fixed vertices&\eqref{eq:fixed}&$t$ fixed, all $(H,T)$&$(\det R)^{-H}$, $\prod_k\mathsf G^k$, $C\,\dd R\,J$&\status{P}&\ref{thm:fixed}\\
+boundary vertices&\eqref{eq:bdry}: image sum over $\mathcal S_{\rm adm}$&real boundary directions&$\prod_k\mathsf G^k$&\status{P}&\ref{thm:bdry}\\
+loop currents&$(\det R)^{-H}\bigwedge_{i,r}C_{re}\,\dd R^{ef}J_f^i=\epsilon(n,H)\bigwedge_r\dd^H\ell_r$&all graphs&$(\det R)^{-H}$, $C\,\dd R\,J$&\status{P}&\ref{lem:loop}\\
+ultraviolet limit&\eqref{eq:uv}: $\mathcal K^{\varepsilon,L}_\Gamma\to\mathcal K_\Gamma$&every $\kappa$, $T\ge0$&$\prod_k\mathsf G^k\to\rho_n(R)^{\,T}$&\status{P}&\ref{thm:uv}\\
+unified representation&$\int_{X_b}\mathcal X_{\rm mix}=\Omega^{\rm mix}$; \eqref{eq:unified}&bulk, fixed, boundary vertices&$(\det R)^{-H}$, $\prod_k\mathsf G^k$, $\prod J^m$, $C\,\dd R\,J$&\status{P}&\ref{thm:unified}\\
+$\lambda$-bracket and kernel&$\mathscr B_\Gamma=-2\ii\pi^{3/2}\mathcal K^{\rm cl}_\Gamma$&$(H,T)=(1,1)$, $\operatorname{def}=0$, $5$ graphs&$(\det R)^{-H}$, $C\,\dd R\,J$, $\rho_n(R)^{\wedge T}$&\status{C}&\ref{calc:nl-dict0}\\
+position amplitudes&$\mathscr A^{(1)}_{\rm paw}=\frac\pi8\,\frac{\lambda_1\bar z}{|x|^2}$&$(H,T)=(1,1)$, $\operatorname{def}=1$, $|V|\le4$, $j\le3$&Theorem~\ref{thm:fixed}, $V_f=\{0,v_*\}$&\status{C}&\ref{calc:nl-delta1}\\
+homotopy relation&$\dd\mathscr A_{\rm path}=(\ee^{\lambda_1z}-1)\mathscr A_{\rm edge}$&path, $C_4^{\rm opp}$, paw, $j\le3$&faces $\Gamma_A$, $\Gamma/A$&\status{C}&\ref{calc:nl-homotopy}\\
+no bulk dictionary&$\mathscr A^{(j)}_\Gamma(\rho x)=\rho^{j-n-1}\mathscr A^{(j)}_\Gamma(x)$&$(H,T)=(1,1)$, $\operatorname{def}=1$; $n$ odd: $\Omega_\Gamma=0$&$\rho_n(R)$, $C\,\dd R\,J$&\status{P}&\ref{prop:nl-nodict}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}5\enspace Vanishing and locality}}\\*
+square of $\rho_n$&$\rho_n\wedge\rho_n=0$, $\rho_{2k+1}=0$&$n\ge1$&$\rho_n(R)^{\wedge T}$&\status{P}&\ref{thm:square}\\
+vanishing&$\mathcal K_\Gamma=0$&$T\ge2$; $T=1$, $n$ odd&$\rho_n(R)^{\wedge T}$&\status{P}&\ref{cor:vanishing}\\
+Pfaffian against one column&\eqref{eq:column}&all graphs&$\rho_n(R)^{\wedge T}$&\status{P}&\ref{lem:column}\\
+edge dipole&$\Omega_\Gamma=0$&$T=1$, $H\ge1$, $\kappa=0$, $n$ even, non-bridge dipole in $\lambda^1$&$\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$&\status{P}&\ref{thm:dipole}\\
+fixed-vertex vanishing&\eqref{eq:fixed}$\,=0$&$n_\alpha$ odd, or $V^a_f=V^{a'}_f$ with $n_\alpha\ge1$&$\prod_k\mathsf G^k$&\status{P}&\ref{cor:fixedvanish}\\
+unified vanishing&(Z0)$\vee\dots\vee$(Z5)$\Rightarrow\Omega^{\rm mix}\equiv0$&bulk, fixed, boundary vertices&$\prod_k\mathsf G^k$, $C\,\dd R\,J$&\status{P}&\ref{thm:unifvanish}\\
+locality&elimination keeps every coefficient of $\Omega^\kappa_\Gamma$&all $(H,T)$, $\kappa$, $m$&all four&\status{P}&\ref{thm:locality}\\
+current area&$\Omega_\Gamma=(-1)^{\binom n2}\bigwedge_r\dd^2J_{c_r}$&$(H,T)=(2,0)$&$(\det R)^{-H}$, $C\,\dd R\,J$&\status{P}&\ref{cor:loc-area}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}6\enspace Reduction moves and reach}}\\*
+tight chains&$\sum_{\substack{i\\\mathrm{chains}}}a_i=D(\nu-1)+1$&admissible graphs&$(\det R)^{-H}$, $\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$&\status{P}&\ref{prop:chain}\\
+series--parallel move&\eqref{eq:spmove}&all sources&$C\,\dd R\,J$&\status{P}&\ref{prop:spmove}\\
+series--parallel kernels&$\Q[\lambda]$ at $T=0$, $\sum_{\substack{k\ge 0\\\mathrm{powers}}}\Q[\lambda]\pi^k$ at $T=1$&series--parallel&$(\det R)^{-H}$, $\rho_n(R)^{\wedge T}$&\status{P}&\ref{cor:simplex}\\
+sourced ear&\eqref{eq:ear}, proved in Proposition~\ref{prop:series-ear}&$(H,T)=(2,0)$&$C\,\dd R\,J$&\status{P}&\ref{ax:ear}\\
+planar duality&$I_q(G^*;\alpha)=I_q(G;q-\alpha\circ\pi)$&planar, $2$-connected&$(\det R)^{-H}$&\status{P}&\ref{thm:duality}\\
+bivalent vertex&$\Omega_\Gamma\equiv0$ \eqref{eq:bivalent}&$\deg v=2$, $\lambda_v=0$, all $(H,T)$&$(\det R)^{-H}$, $\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$&\status{P}&\ref{cor:bivalent}\\
+normal form&\eqref{eq:per-nf}: unique, move counts&$2$-connected multigraphs&$(\det R)^{-H}$&\status{P}&\ref{thm:per-nf}\\
+reach&\eqref{eq:per-reach}: $\to^*\mathscr C\iff\mathrm{nf}\in\mathscr C$&$\mathscr C$ closed under $\mathrm S$, $\mathrm P$&$(\det R)^{-H}$&\status{P}&\ref{thm:per-reach}\\
+core reduction&\eqref{eq:per-nfkernel}&$T\le1$, $\mathrm{nf}(\Gamma)\ne C_2$&$(\det R)^{-H}$&\status{P}&\ref{cor:per-nfkernel}\\
+current-volume form&$\Omega_\Gamma=(-1)^{nH}\rho_n^T\wedge\prod_i\dd^n\ell^i$&all $(H,T)$&$(\det R)^{-H}$, $C\,\dd R\,J$&\status{P}&\ref{lem:reach-volume}\\
+moves as identities&\eqref{eq:reach-kernel}&$T=0$, composites of $\mathrm S$, $\mathrm P$, $\mathrm{Y0}$&$(\det R)^{-H}$, $C\,\dd R\,J$&\status{P}&\ref{prop:reach-identities}\\
+states&\eqref{eq:reach-states}&all source sets $W$&$C\,\dd R\,J$&\status{P}&\ref{lem:reach-states}\\
+reach at a source set&\eqref{eq:reach-w-main}: three equivalent criteria&all $W\subseteq V$&$C\,\dd R\,J$&\status{P}&\ref{thm:reach-w}\\
+source patterns, cores, rooted minors&\eqref{eq:reach-w-cor}; $\mathcal R(V)=\mathrm{SP}$&all $W$&$C\,\dd R\,J$&\status{P}&\ref{cor:reach-w}\\
+kernels at a source set&$\mathcal K_\Gamma(\lambda;0)\in\Q[\lambda]_{Hn}$&$T=0$, $\Gamma\in\mathcal R(\operatorname{supp}\lambda)$&$(\det R)^{-H}$, $C\,\dd R\,J$&\status{P}&\ref{cor:reach-w-kernel}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}7\enspace Sourced circuits and rational series}}\\*
+sourced ear&$\mathcal K_\Gamma=\pm\!\int(1-\tau)\langle\lambda_v,J\rangle\Omega'$&$(H,T)=(2,0)$, $\deg v=2$, $uw\in I$&$(\det R)^{-H}$, $C\,\dd R\,J$&\status{P}&\ref{prop:series-ear}\\
+rational series with a finite tail&$|\mathcal K_\Gamma-\mathcal S_{\bar k}|\le\mathcal B_{\bar k}$&bridgeless marked product forests, rational sources&$(\det R)^{-H}$, $\prod J^m$, $C\,\dd R\,J$&\status{P}&\ref{thm:ser-series}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}8\enspace Periods and the period ring}}\\*
+periods at fixed loop order&finite span of values at one of univariate $G$-functions&local bulk kernels, rational balanced sources, arbitrary derivative orders&current moments&\status{P}&\ref{thm:period-generators}\\
+period expansion&$[\lambda^\beta]\mathcal K_\Gamma\in\mathcal P_{q_\Gamma}(\Gamma)$&$T\le1$, all $n$, all words&$(\det R)^{-H}$, $\prod J^m$, $C\,\dd R\,J$, $\rho_n(R)^{\wedge T}$&\status{P}&\ref{thm:per-expansion}\\
+series--parallel periods&$I_q\in\Q_{>0}$ or $\Q_{>0}\pi^{\varpi(G)}$, \eqref{eq:sp}&$2$-connected series--parallel&$(\det R)^{-H}$, $\rho_n(R)^{\wedge T}$&\status{P}&\ref{thm:sp}\\
+series--parallel kernels&$\Q[\lambda]$ $(T=0)$, $\pi^{\varpi(\Gamma)}\Q[\lambda]$ $(T=1)$&series--parallel, all $n$&$(\det R)^{-H}$, $\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$&\status{P}&\ref{cor:spkernel}\\
+sharp wheel span&$\mathcal P_q(W_n)=\Q+\sum_{\substack{2\le j\le n-1\\\mathrm{zetas}}}\Q\,\zeta(2j-1)$ $(q\ge3)$&$W_n$, $q\in\Z$&$(\det R)^{-H}$&\status{P}&\ref{thm:wheels}\\
+value fields, $n\le3$&$\Q[\lambda]$, $\pi\Q[\lambda]$, $(\Q+\Q\zeta(3))[\lambda]$&$n\le3$, $T\le1$&$(\det R)^{-H}$, $\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$&\status{P}&\ref{cor:lowloop}\\
+periods through five loops&$R^{\rm F}_{H,0,n}\subseteq\mathcal Z_{\le w(H,n)}$&$T=0$, $n\le5$, $C\in\mathfrak C_{\rm F}$&$(\det R)^{-H}$&\status{P+C}&\ref{thm:ring}\\
+value ring&$R_{H,T,n}$ by $(H,T,n)$, status per row&local kernels&$(\det R)^{-H}$, $\rho_n(R)^{\wedge T}$, $\prod J^m$, $C\,\dd R\,J$&\status{C}&\ref{calc:ring}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}10\enspace Evaluation of local and regulated kernels}}\\*
+integration method&\eqref{eq:ev-dispatch}&every route&all four&\status{P}&\ref{prop:ev-dispatch}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}11\enspace Quantization}}\\*
+fixed interaction&$\mathbf Q^2=0$ iff the anomaly density vanishes modulo divergences and constants&all polynomial jets, nondegenerate constant BV pairing&marked product&\status{P}&\ref{prop:marked-converse}\\
+nilpotency&$[\hbar^n]\mathbf Q^2=0$&$T=0$, QME&$\mathbf Q$ of \eqref{eq:Q};~\cite{LLC}&\status{P}&\ref{prop:nilp}\\
+nilpotency for $T\le1$&$[\hbar^n]\mathbf Q^2=0$&$T\le1$, (P1), (P2), QME&$\rho_n(R)^{\wedge T}$&\status{P}&\ref{cor:phy-bv}\\
+selection&$T\ge2$: $\mathbf Q=Q_0$; $T=1$: $Q_{2k+1}=0$&all $H$&$\rho_n(R)^{\wedge T}$&\status{P}&\ref{cor:selection}\\
+parity hypotheses&$|\mathcal L|\equiv D$, $|a|+|b|\equiv D+1$&superspace theories&$\prod J^m$&\status{P}&\ref{lem:phy-parity}\\
+nilpotency for every $(H,T)$&$\mathbf Q^2=0$&superspace, QME&$\rho_n(R)^{\wedge T}$&\status{P}&\ref{thm:phy-Qall}\\
+one-loop obstruction&$\mathsf S_H=-\mathsf I_H$&fourteen twists, $T=0$&$C\,\dd R\,J$, $(\det R)^{-H}$&\status{C}&\ref{calc:phy-anomaly}\\
+anomaly selection&$\mathsf o_1=\Delta_p\mathsf S_H/(2\pi\ii)^H$; $T\ge2$: $O_n=0$ for $n>0$&all $(H,T)$&$\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$, $(\det R)^{-H}$&\status{P}&\ref{cor:phy-anom}\\
+two-loop graphs&$|\mathcal G_{H,0}(2)|=p_{\le3}(H-1)$&$T=0$&$(\det R)^{-H}$, $C\,\dd R\,J$&\status{P}&\ref{prop:G2}\\
+theta kernels&$\pm\frac{\prod_k(H-a_k)!}{(H+1)!\prod_k(a_k-1)!}\operatorname{Spl}$&$T=0$, $n=2$&$C\,\dd R\,J$&\status{P}&\ref{thm:theta}\\
+weight&$\mathrm{wt}\,O_n\le1-n$&all $(H,T)$&$\prod J^m$&\status{P}&\ref{lem:weight}\\
+two-loop anomaly&$\mathsf o_2=0$ ($H=2$; $H=3$, $\mathfrak g$ reductive)&$T=0$&$C\,\dd R\,J$, colour factor&\status{P}&\ref{thm:omega2}\\
+all loops&$\sum\hbar^nO_n=O_0+\hbar O_1$; $H=3$, $\g$ reductive: $\mathsf o_{2k}=0$&weight class; $T=0$, $H=3$&$\prod J^m$, $C\,\dd R\,J$&\status{P}&\ref{cor:anomall}\\
+two-loop graphs, $T=1$&$|\mathcal G_{H,1}(2)|=p_{\le3}(H)$&$T=1$&$(\det R)^{-H}$, $\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$&\status{P}&\ref{prop:G2T1}\\
+theta kernels, $T=1$&$\mathcal K_{\Theta_{abc}}\in\pi\,\Q^\times\operatorname{Spl}$&$T=1$, $\kappa=0$, $n=2$&$\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$&\status{P}&\ref{thm:thetaT1}\\
+two-loop anomaly, $T=1$&$H=1$: $\mathsf o_2=0$; $H=2$, $\g$ simple $\not\cong\fsl_2$: $[\mathsf o_2]\ne0$&$T=1$, $\kappa=0$, $N^{(1)}_2$ not fixed&$\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$, colour factor&\status{P+C}&\ref{thm:omega2T1}\\
+loop normalization $N^{(1)}_2$&$N^{(1)}_2=-1/(64\pi^5)$ $(H=2)$, $1/(1024\pi^9)$ $(H=4)$&$T=1$, $\mathfrak{sl}_3$&$\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$&\status{C}&\ref{calc:quant-N2}\\
+one-loop boundary polygon&$\mathsf o^\partial_1=\varsigma_H\frac{\eta_\partial}2\mathsf o_1$&$T=1$&$\rho_n(R)^{\wedge T}$&\status{P}&\ref{prop:phy-bdrypoly}\\
+\bottomrule\end{longtable}
+\end{center}}
+{\footnotesize\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{4pt}
+
+\begin{center}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}l r@{}}
+\caption{Physical and dimensional results: Parts~\ref{part:C} and~\ref{part:D}.}\label{tab:res-dim}\\
+\toprule
+result&statement&scope&origin&status&block\\\midrule\endfirsthead
+\toprule
+result&statement&scope&origin&status&block\\\midrule\endhead
+\multicolumn{6}{@{}l}{\textbf{\S{}12\enspace One and two dimensions}}\\*
+one-loop exactness, 2d holomorphic BF&$O_{n\ge2}=0$, $Q_{n\ge2}\mathcal I=0$&$(H,T)=(1,0)$, $\beta\gamma$ and $\ghb\ghc$ matter&$\prod J^m$, weight count&\status{P}&\ref{cor:low-weight}\\
+half-plane Poisson sigma model wedge&$I_{\rm wedge}=-\tfrac12$, \eqref{eq:bdrypsm}&$(H,T)=(0,2)$, upper half-plane&$\prod_k\mathsf G^k$, image sign&\status{C}&\ref{calc:bdrypsm}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}13\enspace Three dimensions}}\\*
+two tangential topological directions&$\mathcal K^{\varepsilon,L}_{\rm mix}=0$&$H=0$, (MA), equal fixed data on $a,a'$, $n_\alpha\ge1$&$\rho_{n_\alpha}(R_\alpha)$ of the tangential pair&\status{P}&\ref{prop:bdry03}\\
+boundary anomalies, Dirichlet level&$\mathsf S^\partial=\pm(h^\vee-\frac12\mathrm{ind}_{\mathbb V})$; $k_\partial=k_{\rm CS}-h^\vee$&$\C\times\R_{\ge0}$, $\mathrm{Tr}f^2$; Neumann $+$, Dirichlet $-$&boundary Pfaffian, $C\,\dd R\,J$, $(\det R)^{-H}$&\status{C}&\ref{calc:phy-bdry}\\
+ordered heat forms&$\hbar^{2r}Q_{2r}=(\hbar^2/16\pi^2)^r\widehat Q_{2r}$, $Q_{2r+1}=0$&3d $\mathcal N=2$, $\kappa=0$, every jet&$\rho_n(R)$, $(\det R)^{-H}$, $C\,\dd R\,J$&\status{P}&\ref{thm:three-signs}\\
+three ghosts at every spin&$\mathbf d_4[\partial^j\mathcal X]\ne0$, $j\ge0$&two flavours, real charges, $q_1^2\ne q_2^2$&loop voltages: two current laws&\status{P}&\ref{thm:three-allspin}\\
+$\mathrm{hs}\,\mathscr E_\infty$ against $\mathrm{hs}_{\mathsf k}$&equal for $\mathrm R\le2$ and for $J\le10$; differ at $J=11$&$\mathrm R\le2$ every $J$; real $q_1^2\ne q_2^2$&current moments of fans and cycles&\status{P+C}&\ref{thm:three-low}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}14\enspace Four dimensions}}\\*
+Operatope integrals&\eqref{eq:four-operatope}; three-loop tritriangle has the opposite sign to Eq.~(119) of~\cite{Operatope}&$(H,T)=(2,0)$, graphs of~\cite{Operatope}&$C\,\dd R\,J$, $(\det R)^{-H}$&\status{C}&\ref{calc:four-operatope}\\
+4d $\mathcal N=2$ lowest one-loop lift&\eqref{eq:phy-n2}: $Q_1\mathcal O_J=b_0\,\mathsf E$&$\fsl_2$, $N_f=1,\dots,4$; lowest lift sector&loop-voltage form of $C_3$&\status{P}&\ref{calc:phy-n2}\\
+black-hole class, reproduction of~\cite{LiQL}&$\mathrm d_1[\mathcal O_0]=\mathrm d_2[\mathcal O_0]=0$, $[\mathcal O_0]\ne0$ in $\mathscr E_\infty$, \eqref{eq:phy-bps}&$\mathcal N=4$, $\SU(2)$, $(2,0)$&$C\,\dd R\,J$, $(\det R)^{-H}$;~\cite{LiQL}&\status{P}&\ref{prop:phy-bps}\\
+Konishi normalization at level 24&\eqref{eq:phy-konishi}&$\mathcal N=4$, $\SU(2)$&\eqref{eq:Q}; census~\cite{LiQL}&\status{P}&\ref{calc:phy-bpscontrols}\\
+4d CS exchange&\eqref{eq:bdrycs} for a boundary-parallel line and a normal ray&$(H,T)=(1,2)$, $\mathfrak g=\mathfrak l\oplus\mathfrak l'$&$\prod_k\mathsf G^k$, image sign; $C\,\dd R\,J$&\status{C}&\ref{calc:bdrycs}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}15\enspace Five dimensions}}\\*
+local cohomology&$H^g(\mathrm{Loc})=\bigoplus_S\psi_SH^{g+|S|}(\mathcal C_\g)$&$\g$ finite-dimensional; invariants for $\g$ reductive&Koszul complex of translations on jets&\status{P+C}&\ref{thm:five-loccoh}\\
+two-loop anomaly&$o_2=-\frac{\varsigma_{\rm W}}{15360\pi^4}(-3F_{133}+2F_{223})$&$(H,T)=(2,1)$, any $\g$&$\rho_n(R)^{\wedge T}$, $(\det R)^{-H}$, $\mathsf W_\Theta$&\status{P+C}&\ref{calc:five-theta}\\
+detector in Vogel parameters&\eqref{eq:five-n4}: $8\mathfrak n_{4,\fg}-3\dim\g$ in Vogel parameters&$\g$ simple, Killing form&$\mathsf W_\Theta$ via $\mathrm{Cas}$&\status{P+C}&\ref{prop:five-detector}\\
+bare anomaly nontrivial&$[o_2]\ne0\in H^4(\mathcal C_\g)\iff\g\not\cong\fsl_2$&$\g$ complex simple&$\mathsf W_\Theta$, $\rho_n(R)^{\wedge T}$, $(\det R)^{-H}$&\status{P+C}&\ref{thm:five-bare}\\
+uniform two-loop obstruction&no $i_2\in\mathcal C^3_\g$ solves \eqref{eq:five-order2}&$\g$ simple, not $\fsl_N$&$\mathsf W_\Theta$ against $f$&\status{P+C}&\ref{thm:five-nogo}\\
+translation-invariant no-go&no $\mathcal I_1,\mathcal I_2\in\mathrm{Loc}^0$ through $\hbar^2$&$\g$ simple, not $\fsl_N$&$\mathbb G_0$-sectors, $\mathsf W_\Theta$&\status{P+C}&\ref{thm:five-localnogo}\\
+all-order $\fsl_N$ quantization&\eqref{eq:five-allorders}: $a^2=N^2/(256\pi^4)$, $i_w$ unique in the formal trace algebra&$\fsl_N$, $N\ge2$, flat heat-kernel scheme&$H^4_{\rm inv}$, contacts in $\mathrm{Loc}_{\rm ht}$&\status{P+C}&\ref{thm:five-allorders}\\
+semisimple classification&quantization in $\mathrm{Loc}_{\rm ht}\iff\g=\bigoplus_i\fsl_{N_i}$&$\g$ semisimple, split form&block-diagonal $\kappa_\g^{-1}$&\status{P+C}&\ref{cor:five-semisimple}\\
+parallel M2 lines&$4\alpha^2=\mu^2+(N\hbar/(8\pi^2))^2$&$\fgl_N$, $N\ge3$, defining trace&ordered contacts&\status{P+C}&\eqref{eq:framework-line}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}16\enspace Six dimensions}}\\*
+all-orders square on $\C^{3|2}$&$\sum_{\substack{a+b=n\\\mathrm{splits}}}Q_aQ_b=0$, \eqref{eq:six-all}&$(3,0)$, $\C^{3|2}$, $n\ge0$&$(\det R)^{-3}$; $C\,\dd R\,J$; odd diagonal&\status{P}&\ref{thm:six-all}\\
+hCS two-loop insertion&$Q_2O_1+Q_0O_3=0$, $(Q_2O_1)_{\fsl_2}=-\frac1{1728\pi^9}$&hCS on $\C^3$, $\fsl_2$, $\fso_8$&$(\det R)^{-H}$; $\prod J^m$; $C\,\dd R\,J$&\status{C}&\ref{calc:phy-hcs}\\
+hCS Ward identity, all algebras&$Q_2O_1+Q_0O_3=0$, \eqref{eq:six-hcsalg}&every metric $\g$, char.\ $0$&colour factor; $C\,\dd R\,J$&\status{C}&\ref{calc:six-hcsalg}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}17\enspace Eight, nine and ten dimensions}}\\*
+all-orders square on $\C^{4|1}$&$\sum_{\substack{a+b=n\\\mathrm{splits}}}Q_aQ_b=0$, weight $(-1)^{n(n-1)/2}/|\Aut|$&$(4,0)$, $\C^{4|1}$, $n\ge0$&$(\det R)^{-4}$; $C\,\dd R\,J$; odd diagonal&\status{P}&\ref{thm:high-eightall}\\
+polarization of $O_2$ at $(4,1)$&$\mathsf o_2=-\pi N^{(1)}_2o'=\varsigma_{\rm h}o'/(1024\pi^8)$&twisted 9d SYM, $\g$ reductive&$\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$; colour factor $\mathfrak f_\Theta$&\status{C}&\ref{calc:nine-o2}\\
+two-loop class, formal $\fsl_N$&$[o']=[F_{155}]/6912\ne0$ in $H^8_{\rm inv}$&formal $\fsl_N$, $N\ge9$, $\kappa_\g=\tr$&$\mathfrak f_\Theta$; $\rho_n(R)^{\wedge T}$, $C\,\dd R\,J$ in $\mathsf k_\Theta$&\status{C}&\ref{calc:nine-class}\\
+trace filtration of $H^8_{\rm inv}$&$[o']\in\mathcal F_3$, $[o']\notin\mathcal F_2$&formal $\fsl_N$&ribbon trace structures of the thetas&\status{C}&\ref{calc:nine-filtration}\\
+QME through $\hbar^2$&$a^2[\mathscr Q]=-\varsigma_{\rm b}\varsigma_{\rm h}[o']/(1024\pi^8)$&$\Ugrp(4)$-equivariant, $J_1=a_{\mathscr P}\mathbf F[j_{\mathscr P}]$&tree bracket against $\mathsf o_2$&\status{D}&\ref{prop:nine-qme}\\
+sign and coefficient for $\fsl_3$&$\varsigma_{\rm b}\varsigma_{\rm h}=+1$, $a_{23}=\pm1/(512\pi^4)\in\R$&$\fsl_3(\R)$, $\kappa_\g=\tr$, $\ee^{+S/\hbar}$&$\rho_n(R)^{\wedge T}$ (face constant, Berezin signs) vs tree bracket&\status{C}&\ref{calc:nine-sign}\\
+twisted Chern--Simons term $\omega_9$&$[\omega_9]_{d^4z}=J_1|_{a=1,\mathscr P=\mathscr P_5}$&locus $A^{1,0}=A_{10}=0$; class given $Q$-closed completion&$\mathbf A(\partial\mathbf A)^4$ term of $\omega_9$&\status{P+C}&\ref{thm:nine-omega9}\\
+twisted D8 counterterm&$|a_5|=|k_9|/(1920\pi^4)$&massive IIA D8, completion assumed&$m_{\rm R}\omega_9$ as tree vertex $J_1$&\status{D}&\ref{cor:nine-D8}\\
+consistency of the D8 term through $\hbar^2$&$\SU(2),\Sp(1),\SO(4),\Ugrp(1),\Ugrp(2),\SO(2)$ yes; $\SU(3)$ requires $|k_9|=9/2\notin\Z$&D8/O8 stacks, single trace, integral flux&$J_1^{\rm D8}$ tree bracket vs $\mathsf o_2$&\status{C}&\ref{thm:nine-consistency}\\
+mixed quintic&\eqref{eq:nine-mixed} extends through $\hbar^3$&$\fgl_N$, every rank, defining trace&central exchange&\status{P+C}&\ref{sec:nine}\\
+traceless D8 stack&both signs extend through $\hbar^4$, \eqref{eq:nine-fourth}&$\fsl_3$, invariant jets&local cohomology&\status{P+C}&\ref{sec:nine}\\
+curvature of bare hCS on $\C^5$&$(Q^2)_{\hbar^3}<-\frac{61138807}{7544275200000}<0$&$(5,0)$, $n=3$, $[\mathsf t_1,\mathsf t_2]=\mathsf t_3$&$(\det R)^{-5}$; $C\,\dd R\,J$&\status{C}&\ref{calc:high-ten}\\
+open--closed cancellation&\eqref{eq:high-closed}&type I and balanced type IIB on $\C^5$, higher vertices free&closed exchange&\status{P}&\ref{sec:ten}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}18\enspace Eleven dimensions: twisted supergravity}}\\*
+membrane charge&$X_8=-\mathrm c_4/24,\ \int\mathcal C_3\wedge X_8=-24\int\mathcal C_3$&$\R\times\mathcal E\times\mathrm{K3}_1\times\mathrm{K3}_2$&Chern--Weil classes of $\mathrm{K3}_1\times\mathrm{K3}_2$&\status{P}&\ref{prop:eleven-X8}\\
+fourth Chern symbol&$X_8\mapsto-\frac1{24}(\frac{\ii}{2\pi})^4\mathfrak C_{4,1}$&four vector waves, one potential&Chern--Weil $\mathrm c_4$ of $\mathfrak R_i$&\status{P+C}&\ref{prop:eleven-c4}\\
+closure of the five-field cocycle&$Q_{\rm tw}\mathfrak C=0$&strict quotient, every power of $\mathsf g$&tree differential $Q_{\rm tw}$&\status{P+C}&\ref{prop:eleven-closure}\\
+density lift&$\#\partial=8+s,\ \mathrm w=1+2s,\ \det^{-(1+s)}$&order $\mathsf g^s$, flat translation-invariant local potential theory&density homotopy, \Uref{lem:eleven-tensor}&\status{P}&\ref{prop:eleven-density}\\
+first physical correction&$\mathsf g=-\mathsf a^3,\ \beta_{\rm tw}=\mathsf a\beta_{\rm ph}/24$&first order in $\beta_{\rm ph}$, every field arity, formal flat jets&stationary descent of $\mathcal C_3\wedge X_8$, metric transfer&\status{P+C}&\ref{thm:eleven-physical}\\
+cubic cancellation on the conserving cycle&$-\tfrac{63\mathsf g\hbar^2}{256\pi^{10}}(1+\sigma_{\rm ph}^2)=0$&mixed bracket plus $O_2$ on the three-plus-six cycle, $\sigma_{\rm ph}=\ii$&$\{\mathcal J_8,\mathcal J_8^{(2)}\}$ against $O_2$ ($(\det R)^{-H}$, $\prod_k\mathsf G^k$, $C\,\dd R\,J$)&\status{P+C}&\ref{prop:eleven-cancel}\\
+flat local cancellation&$\beta_{\mathrm{tw}}^3=\mathsf g\hbar^2/(14\,155\,776\pi^{10})$&fixed lower vertices, zero one-loop branch, weighted degree six&mixed bracket and theta sum&\status{P+C}&\ref{prop:eleven-flat}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}19\enspace Twisted holography: boundary side}}\\*
+fan polynomials at all genera&$(N^2-1)P_n=(n+1)!\,(\Delta^{\rm f}_{n+3}-1)$, $n$ even&all $n\ge0$; odd $n$: \eqref{eq:holo-fanclosed}&hook characters, Weingarten functions&\status{P+C}&\ref{thm:holo-fanclosed}\\
+all-order determinant response&$\mathbf Q\det(\bar\mu\mathbf 1+\gamma^1+\cdots)$: \eqref{eq:holo-det}&all $n\ge2$, $N$&colour factor of the $Q_n$ fan; $Q_n$ solely&\status{P+C}&\ref{thm:holo-det}\\
+relative brane cycle&$\int\mathfrak Z=-\frac{2!}{16}\mathcal O'_0$&$N=2$, $k=1$, level $24$&giant-graviton complex~\cite{BudzikGaiotto2026}&\status{P+C}&\ref{thm:holo-chain}\\
+all flavour numbers&$\int\mathfrak Z_k=-\frac{(2!)^k}{16}\mathcal O'_0$&$N=2$, $k\ge1$&giant-graviton complex&\status{P+C}&\ref{cor:holo-allk}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}20\enspace Brane complexes}}\\*
+one-flavour relative cohomology&$H^{-2j-1}_\Delta=I_{(N+j+1)\times(j+1)}$ $(j\ge1)$&$k=1$, all $N\ge0$, all $q$&Akin--Weyman complex $\mathcal W^{(N+1)\times1}_\bullet$&\status{P+C}&\ref{thm:branes-one}\\
+first auxiliary kernel&$p=(k+1)(N+k+1)$, $g=1-(k+1)^2$, $\mu=((k+1)^{N+k+1})$&all $N\ge0$, $k\ge1$, $q\ge N+k+1$&first omitted strand $k+1$ of $\mathcal F_\bullet$&\status{P+C}&\ref{cor:branes-onset}\\
+quantum brane map&$D_\hbar^2=0$, $\int D_\hbar=\mathbf Q_{\rm ph}\int$&all $N\ge0$, $k\ge1$&fan spoke on the constant ghost $\ghc_\circ$&\status{P+C}&\ref{thm:branes-qmap}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}21\enspace Bulk side and type IIB tests}}\\*
+twice-derived flux bracket&$\{\{NF_{\rm D3},e^{p}\},e^{q}\}=\frac N4[pq]\,\ee^{p+q}/(w^1w^2w^3)$&plane waves $\ee^{p}=\ee^{-p_{+\dot a}x^{+\dot a}/2}$&bulk background $F_{\rm D3}$; loop voltage $[pq]$&\status{C}&\ref{prop:bulk-flux}\\
+donor cancellation&$\sum_{\substack{1\le j\le 3\\\mathrm{donors}}}\mathsf c_{\ell+\delta_j}=0$, $|\ell|=3$&level-four polarization&string-equation donors&\status{P+C}&\ref{prop:bulk-donor}\\
+first nonzero type IIB response&$(2\pi\ii)^{20}Q^{\rm B}_4\varphi_{\rm IIB}(0)=31/64012032000$&flat type IIB, periods of~\cite{LiWang2026}&planar genus-four periods&\status{D}&\ref{calc:bulk-genus4}\\
+period-free combinations&$7\mathbb J^{(2)}_4-162\mathbb J^{(1)}_4=-57600q_2^2$&genus $4,5,6$&cyclic Jacobiator of $\mathcal F$&\status{C}&\ref{prop:bulk-ward}\\
+strict Jacobi forces Moyal&$q_g=(6q_1)^g/(2g+1)!$&odd $\mathcal F$, $\mathcal F'(0)=1$&addition formula of $\sinh$&\status{P}&\ref{prop:bulk-moyal}\\
+routing rank, sharp support&$K_{166}=-\pi/158400=-\mathcal K_{\Theta_{166}}(\lambda;0)$&$(H,T)=(5,1)$, $\Theta_{166}$, $r$ compact directions&loop voltages: compact rank, $D_\theta$; $\rho_2(R)$&\status{P+C}&\ref{prop:bulk-compact}\\
+\multicolumn{6}{@{}l}{\textbf{\S{}22\enspace Line defects in four-dimensional Chern--Simons theory}}\\*
+one exchange&\eqref{eq:lines-one}: $[\hbar]\mathscr R=\mathsf C/z$&two lines, $0<\theta<\pi$&$\prod_k\mathsf G^k$, $(\det R)^{-H}$&\status{P+C}&\ref{prop:lines-one}\\
+two Wilson lines at $\hbar^2$&\eqref{eq:phy-wilson}: weights $\pi-\theta$, $\theta$ over $2\pi z^2$&two lines, $0<\theta<\pi$&$\prod_k\mathsf G^k$;~\cite{CWY}&\status{P+C}&\ref{calc:phy-wilson}\\
+ordinary cubic crossing&\eqref{eq:lines-bare}, \eqref{eq:lines-trace}&$\fsl_N$ on $\C^N$, order $\hbar^3$&$\prod_k\mathsf G^k$, $(\det R)^{-H}$, weighted Euler field of $\mathsf P$&\status{P+C}&\ref{thm:lines-bare}\\
+Yang--Baxter defect&nonzero for generic $u,v$, \eqref{eq:lines-ybe}&ordinary lines, order $\hbar^4$&remainder $\Delta_{\rm q}$&\status{P+C}&\ref{cor:lines-ybe}\\
+Ward variation&$c_{\rm W}=\frac{N^2}{72}+\frac{N^2}{24\pi^2}+\frac1{12}$&$\fsl_N$, span prescription&$(\det R)^{-H}$&\status{P+C}&\ref{calc:lines-ward}\\
+defining quantum line&\eqref{eq:lines-quantum}, \eqref{eq:lines-qcubic}&$\fsl_N$ defining, mod $\hbar^5$&$(\det R)^{-H}$, Ward chain&\status{P+C}&\ref{thm:lines-quantum}\\
+quantum crossing at all orders&\eqref{eq:lines-allorders}&defining lines, homogeneous jet prescription&ordered Ward equations&\status{P+C}&\ref{prop:lines-allorders}\\
+\bottomrule\end{longtable}
+\end{center}}
+\end{landscape}

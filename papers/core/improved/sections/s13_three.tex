@@ -1,0 +1,241 @@
+\section{Three dimensions}\label{sec:three}
+
+Three dimensions host two distinct twist signatures: purely topological theories at $(H,T)=(0,3)$ (Chern--Simons and Rozansky--Witten theories) and holomorphic--topological twists of 3d $\mathcal N=2$ gauge--matter theories on $\C\times\R$ at $(H,T)=(1,1)$~\cite{CDG,GKW}. At $(0,3)$, the square of the topological Pfaffian kills local bulk loops at zero momentum. It also controls a boundary with two equally grounded tangential directions. At $(1,1)$, odd loops vanish. We ask whether the surviving even orders act like a classical shift of the Chern--Simons level.
+
+\subsection{\texorpdfstring{$(H,T)=(0,3)$: Chern--Simons and Rozansky--Witten theories with boundaries}{(H,T)=(0,3): Chern-Simons and Rozansky-Witten theories with boundaries}}\label{sec:three-03}
+
+\begin{corollary}[Bulk loop termination at $(H,T)=(0,3)$]\leavevmode\phantomsection\label{cor:three-bulk03}
+For three-dimensional Chern--Simons and Rozansky--Witten theories in the heat-kernel gauge of Section~\ref{sec:kernel}, every admissible $n$-loop bulk graph $\Gamma\in\mathcal G_{0,3}(n)$ ($n\ge 1$) vanishes at zero external topological momentum:
+\begin{equation}\label{eq:three-bulk03}
+\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,0;0)=0,\qquad \mathbf Q=Q_0,\qquad O_n=0\ \ (n\ge1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The three identical real factors contain the vanishing square $\rho_n(R)\wedge\rho_n(R)$. The claim follows from \eqref{eq:vanishing}, \eqref{eq:selection}, and \eqref{eq:phy-anom} at $T=3\ge 2$.
+\end{proof}
+\origin{Nilpotency of the topological Pfaffian $\rho_n(R)^{\,3}=0$ via $\rho_n(R)\wedge\rho_n(R)=0$ \eqref{eq:square}.}
+
+Reflection changes the normal heat kernel but leaves the two tangential factors identical.
+\begin{proposition}[Vanishing with two tangential topological directions]\leavevmode\phantomsection\label{prop:bdry03}
+At $H=0$ in the mixed boundary framework of Definition~\ref{def:mixed} (allowing self-loops, half-space coordinates $u^\beta_f\ge 0$ for $\beta\in\mathcal D_{\mathrm{bd}}$, and bounded vertex factors $s_v\in\{1,\gamma^\beta_v,\ee^{2\ii\kappa^\beta_vu^\beta_v}\}$ from \eqref{eq:bdryprop}), suppose two tangential non-boundary directions $\alpha\neq\alpha'\notin\mathcal D_{\mathrm{bd}}$ share identical grounding and zero external momentum:
+\begin{equation}\label{eq:bdry03}
+\rbox{\begin{gathered}
+V^\alpha_f=V^{\alpha'}_f,\quad X^\alpha_f=X^{\alpha'}_f=0,\quad \dd X^\alpha_f=\dd X^{\alpha'}_f=0,\quad \kappa^\alpha=\kappa^{\alpha'}=0,\quad n_\alpha\ge1\\
+\Longrightarrow\quad \int_{X_b}\Big(\bigwedge_{e\in I}\mathsf P^{\mathrm{bd}}_e\Big)\prod_{v\in V}s_v=0\ \ \text{on }\R^I_{>0},\qquad \mathcal K^{\varepsilon,L}_{\mathrm{mix}}=0\ \ (0<\varepsilon<L\le\infty)
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Self-loops and Fubini factorization} Any self-loop $e=(v,v)$ satisfies $(B^\alpha X^\alpha)_e=0$ and $(B^\alpha\,\dd X^\alpha)_e=0$, giving $p^\alpha_e=0$. On loopless graphs, non-admissible images $o\notin\mathcal S_{\mathrm{adm}}$ have zero $[\dd X_b]$-component (Step~4 of Theorem~\ref{thm:bdry}), while for $o\in\mathcal S_{\mathrm{adm}}$ the Gaussian majorant of Theorem~\ref{thm:unified} ($|s_v|\le 1$) factors the fiber integral across the three real directions:
+\begin{equation*}
+\int_{X_b}\Big(\bigwedge_{e\in I}\mathsf P^{\mathrm{bd}}_e\Big)\prod_{v\in V}s_v=\varsigma\,\mathscr J_0\wedge\mathscr J_1\wedge\mathscr J_2,\qquad \mathscr J_\beta=\int_{X^\beta_b}\Big(\bigwedge_{e\in I}p^\beta_e\Big)\prod_{v\in V}s^\beta_v,\qquad \varsigma\in\{\pm1\}.
+\end{equation*}
+
+\step{2}{Tangential Pfaffian square} On the tangential pair $\{\alpha,\alpha'\}$, Corollary~\ref{cor:fixedvanish} and Theorem~\ref{thm:square} give $\bar J^\alpha=0$, $\mathcal V^\alpha_r=0$, $R_\alpha=R_{\alpha'}$, and
+\begin{gather*}
+\mathscr J_\alpha=\mathscr J_{\alpha'}=\rho_{n_\alpha}(R_\alpha)=(\det R_\alpha)^{-1/2}\Pf\big({-\tfrac12}\,\dd R_\alpha\,R_\alpha^{-1}\wedge\dd R_\alpha\big),\\ \mathscr J_\alpha\wedge\mathscr J_{\alpha'}=\rho_{n_\alpha}(R_\alpha)\wedge\rho_{n_\alpha}(R_\alpha)=0 ,
+\end{gather*}
+forcing $\mathcal K^{\varepsilon,L}_{\mathrm{mix}}=\int_{\partial_{\mathrm{UV}}[\varepsilon,L]}0=0$.
+\end{proof}
+\origin{Tangential-pair Pfaffian collision $\rho_{n_\alpha}(R_\alpha)\wedge\rho_{n_\alpha}(R_\alpha)=0$ (clause \textup{(Z2)} of Theorem~\ref{thm:unifvanish}), contrasting with the single tangential direction of Calculation~\ref{calc:bdrypsm}.}
+
+With a complex tangential plane, the same reflection instead leaves a half-integer boundary anomaly.
+\begin{calculation}[Boundary anomalies and Kac--Moody level shift of 3d $\mathcal N=2$ theories on $\C\times\R_{\ge 0}$; \status{C}]\leavevmode\phantomsection\label{calc:phy-bdry}
+Consider a 3d $\mathcal N=2$ gauge theory at $(H,T)=(1,1)$ on $\C\times\R_{\ge 0}$ with boundary data of Definition~\ref{def:phy-bdryphys}, normalized trace $\Tr$ on $\fg$, dual Coxeter number $h^\vee$, background boundary curvature $f$, and matter representation $\rho$ on $\mathbb V$. The Dynkin indices compare the two invariant pairings,
+\begin{equation}
+\tr_{\mathbb V}(\rho_A\rho_B)=\ind_{\mathbb V}\Tr(t_At_B),\qquad
+\ind_{\mathrm{adj}}=2h^\vee .
+\end{equation}
+\step{1}{Half-space bubble and supertraces} On the two-edge polygon $C_2$ with edges $(0,1),(1,0)$, grounded $z_0=0$, external wave $\ee^{\lambda z_1}$ and $\chi_0=\chi_1=-1$, the odd adjoint loop reverses the sign of the trace. In the convention where a two-dimensional $\beta\gamma$ pair carries anomaly $-\ind_{\mathbb V}\Tr f^2$~\cite{DGP}, the weights are
+\begin{equation}
+w_{\mathrm{chiral}}=+\tr_{\mathbb V}(\rho_A\rho_B),\qquad
+w_{\mathrm{gauge}}=-\tr_{\mathrm{adj}}(\ad_A\ad_B)=-2h^\vee\Tr(t_At_B).
+\end{equation}
+
+\step{2}{Boundary inflow factor} Proposition~\ref{prop:phy-bdrypoly} at $H=1$ ($\varsigma_1=-1$) gives $\mathsf o^\partial_1=-\frac{\eta_\partial}{2}\mathsf o_1$ and $\mathsf S^\partial=-\frac{\eta_\partial}{2}\mathsf S_1$ (matching $\int_{S^2}\dd z\wedge\mathsf P_e|_{(1,1)}=\oint_{S^1}\dd z\wedge\mathsf P_e|_{(1,0)}=-2\ii$). Combining with bulk Chern--Simons inflow $+k_{\mathrm{CS}}\Tr f^2$~\cite[\S2.4]{DGP} yields the exact Neumann/Dirichlet boundary anomalies and Dirichlet Kac--Moody level shift:
+\begin{equation}\label{eq:phy-bdry}
+\rbox{\begin{gathered}
+\begin{array}{l|cc}\mathsf S^\partial&\text{Neumann }(\eta_\partial=-1)&\text{Dirichlet }(\eta_\partial=+1)\\\hline \text{chiral matter }\mathbb V&-\tfrac12\ind_{\mathbb V}\Tr f^2&+\tfrac12\ind_{\mathbb V}\Tr f^2\\ \text{vector multiplet}&+h^\vee\Tr f^2&-h^\vee\Tr f^2\end{array}\\
+G_{k_{\mathrm{CS}}},\ \text{Dirichlet}:\quad k_\partial=k_{\mathrm{CS}}-h^\vee
+\end{gathered}}
+\end{equation}
+
+\step{3}{Slab interval $\C\times[0,\ell]$} For endpoint signs $(\eta_\partial,\eta'_\partial)$, translation by $2j\ell$ weights the image heat kernel by $(\eta_\partial\eta'_\partial)^{|j|}$, $j\in\Z$. In the ultraviolet the two endpoints each contribute half of the corresponding two-dimensional anomaly,
+\begin{equation}
+\tfrac12(\eta_\partial+\eta'_\partial)
+=\begin{cases}
+-1 & \text{Neumann at both ends, one $\beta\gamma$ system},\\
++1 & \text{Dirichlet at both ends, one $\ghb\ghc$ system},\\
+0 & \text{mixed boundary conditions}.
+\end{cases}
+\end{equation}
+The Neumann result agrees with the interval reduction of~\cite[\S4.2]{CDG}.
+\end{calculation}
+\origin{Half-space boundary Pfaffian factor $-\frac{\eta_\partial}{2}$ multiplying the one-loop polygon integral of $(\det R)^{-1}C_{1e}\,\dd R^{ef}J_f$ (matching~\cite[(47),(51),(72),(75)]{DGP} and $\mathrm{KM}[G_{k_{\mathrm{CS}}-h^\vee}]$ in~\cite[(11)]{CDG}).}
+
+\subsection{\texorpdfstring{$(H,T)=(1,1)$: quantum supercharges and spectral sequence of 3d $\mathcal N=2$ theories}{(H,T)=(1,1): quantum supercharges and spectral sequence of 3d N=2 theories}}\label{sec:three-11}
+
+In the bulk the relevant observable is the quantum variation of a local operator. We first fix the propagator in the abelian theory.
+\begin{definition}[Holomorphic--topological twist of 3d $\Ugrp(1)$ with one chiral multiplet; imported~\cite{CDG,GKW}]\leavevmode\phantomsection\label{ax:phy-3d}
+At $(H,T)=(1,1)$ in the zero-monopole sector with charge $+1$, level $0$, zero superpotential, $\partial=\partial_z$, odd fields $(\ghc,\boldsymbol\psi)$, and even fields $(\mathbf B,\boldsymbol\phi)$, the classical interaction, differential $Q_0$, and Gaiotto--Kulp--Wu propagator are:
+\begin{equation}\label{eq:phy-3d}
+\begin{gathered}
+\mathcal I=\boldsymbol\psi\ghc\boldsymbol\phi,\qquad \langle\ghc,\mathbf B\rangle=\langle\mathbf B,\ghc\rangle=\langle\boldsymbol\phi,\boldsymbol\psi\rangle=\langle\boldsymbol\psi,\boldsymbol\phi\rangle=1,\qquad [Q_0,\partial]=0,\\
+Q_0\ghc=0,\qquad Q_0\mathbf B=-\boldsymbol\psi\boldsymbol\phi,\qquad Q_0\boldsymbol\phi=\ghc\boldsymbol\phi,\qquad Q_0\boldsymbol\psi=-\ghc\boldsymbol\psi,\\
+\mathsf P^{\mathrm{GKW}}=\pi^{-1/2}\ee^{-u^2/t-z\bar z/t}\,\dd(\bar z/t)\wedge\dd(u/\sqrt t),\\
+\text{vertex measure }\frac{\dd z}{2\pi\ii},\qquad \text{loop parameter }\frac{\hbar}{2\pi\ii},\qquad \text{cubic bracket factor }\frac1{3!}.
+\end{gathered}
+\end{equation}
+\end{definition}
+\origin{Imported from~\cite[\S3.3, eqs.~(81),(83)]{CDG} and~\cite[\S3.4, eqs.~(3.13)--(3.14), (4.44), App.~B]{GKW}.}
+
+\begin{definition}[Twist of non-abelian 3d $\mathcal N=2$ gauge theory with chiral matter; imported~\cite{CDG,GKW}]\leavevmode\phantomsection\label{ax:three-gauge}
+For gauge Lie algebra $\fg$ with structure constants $f_{BC}{}^A$, invariant symmetric Chern--Simons level form $\mathsf k_{AB}$, chiral matter in $\mathbb V$ with representation matrices $\rho_A{}^i{}_j$, zero superpotential, and propagator $\mathsf P^{\mathrm{GKW}}$ of \eqref{eq:phy-3d}:
+\begin{equation}\label{eq:three-gauge}
+\begin{gathered}
+\mathcal I=\tfrac12\mathbf B_Af_{BC}{}^A\ghc^B\ghc^C+\boldsymbol\psi_i\ghc^A\rho_A{}^i{}_j\boldsymbol\phi^j+\tfrac12\mathsf k_{AB}\ghc^A\partial\ghc^B,\qquad \langle\ghc^A,\mathbf B_B\rangle=\delta_B{}^A,\quad \langle\boldsymbol\phi^i,\boldsymbol\psi_j\rangle=\delta_j{}^i,\\
+Q_0\ghc^A=\tfrac12f_{BC}{}^A\ghc^B\ghc^C,\qquad Q_0\boldsymbol\phi^i=\ghc^A\rho_A{}^i{}_j\boldsymbol\phi^j,\qquad Q_0\boldsymbol\psi_i=-\ghc^A\boldsymbol\psi_j\rho_A{}^j{}_i,\\
+Q_0\mathbf B_A=\mathsf k_{AB}\partial\ghc^B+f_{AB}{}^C\ghc^B\mathbf B_C-\boldsymbol\psi_i\rho_A{}^i{}_j\boldsymbol\phi^j,\qquad [Q_0,\partial]=0,\qquad Q_0^2=0.
+\end{gathered}
+\end{equation}
+We write $Q_0(\mathsf k)$ to display the classical level $\mathsf k$ explicitly; specializing $\fg=\fu(1),\rho=1,\mathsf k=0$ recovers \eqref{eq:phy-3d}.
+\end{definition}
+\origin{Classical nilpotency $Q_0^2=0$ combines the Jacobi identity, representation homomorphism of $\rho$, and $\fg$-invariance of $\mathsf k$ on all holomorphic jets $\partial^j(\ghc^A,\mathbf B_A,\boldsymbol\phi^i,\boldsymbol\psi_i)$~\cite[\S3.3]{CDG}.}
+
+\begin{theorem}[All-even-order GKW heat forms and loop normalization]\leavevmode\phantomsection\label{thm:three-signs}
+In the theories of Definitions~\ref{ax:phy-3d}--\ref{ax:three-gauge} at $\kappa=0$ across every finite holomorphic jet, let $\widehat Q_{2r}$ denote the ordered Wick graph sum weighted by $\mathcal K_\Gamma/\pi^r$ in the $\ee^{+S/\hbar}$ convention of~\cite{CDG} (Remark~\ref{rem:bv-convention}). At every loop order:
+\begin{equation}\label{eq:three-signs}
+\rbox{\Omega^{\mathrm{GKW}}_\Gamma=(-1)^r(4\pi)^{-r}\,\Omega_\Gamma,\qquad \hbar^{2r}Q_{2r}=\mathfrak n_{2r}\widehat Q_{2r},\qquad \mathfrak n_{2r}=\Big(\frac{\hbar^2}{16\pi^2}\Big)^r,\qquad Q_{2r+1}=0}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Gaussian fiber integration of the edge forms $\mathsf P^{\mathrm{GKW}}$ at $n=2r$ loops produces the shuffle sign $(-1)^{\binom{2r+1}{2}}=(-1)^r$ and Gaussian prefactor $(4\pi)^{-r}$, so $(\frac{\hbar}{2\pi\ii})^{2r}(-1)^r(4\pi)^{-r}\mathcal K_\Gamma=(\frac{\hbar^2}{16\pi^2})^r(\mathcal K_\Gamma/\pi^r)$, while odd loop orders vanish by Corollary~\ref{cor:selection} (\Uref{thm:three-signs}).
+\end{proof}
+\origin{Combination of $\rho_{2r}(R)$, $(\det R)^{-1}$, and the loop-voltage wedge; resolves the two-loop prefactor discrepancy in~\cite[(109)]{GKW} (\Uref{calc:phy-disagree}) and is confirmed independently by the nilpotency Ward identity $\mathfrak n_{2r}=\mathfrak n_2^{\,r}$ (\Uref{thm:three-ward}).}
+
+To compare the quantum and classical spectra we keep the spin fixed and count how many conjugate letters each contraction removes.
+\begin{definition}[Spin, $R$-charge, dual-letter filtration, and $\hbar$-adic spectral sequence]\leavevmode\phantomsection\label{def:three-ss}
+Assigning chiral $R$-charge $\frac12$, ghost jets $\ghc_j=\partial^j\ghc$, and $\deg\hbar=1$ (where the relative complex retains positive ghost jets $j\ge 1$ and constant gauge invariants~\cite[\S6.2.1]{CDG}, while the absolute complex retains $\ghc_0$), the gradings, Hilbert series, and spectral-sequence pages at bare level $\mathsf k=0$ ($Q_0=Q_0(0)$) are:
+\begin{equation}\label{eq:three-ss}
+\begin{gathered}
+\begin{array}{c|cccc}&\partial^j\ghc&\partial^j\mathbf B&\partial^j\boldsymbol\phi&\partial^j\boldsymbol\psi\\\hline 4J&4j&4+4j&1+4j&3+4j\\ 4\mathrm R&4&0&2&2\end{array}\qquad N_{\mathrm d}=\#\mathbf B+\#\boldsymbol\psi,\qquad \mathrm{hs}(V)=\sum_{\substack{\mathrm R\ge 0\\\text{R-charge}}}x^{\mathrm R}\dim V^{\mathrm R},\\
+\mathscr E_2=H(Q_0),\quad \mathbf d_2[\mathcal O]=[\widehat Q_2\mathcal O],\quad \mathscr E_3=\ker\mathbf d_2/\operatorname{im}\mathbf d_2,\quad \mathbf d_{2m}:\mathscr E^{\mathrm R,N_{\mathrm d}}_{2m}\to\mathscr E^{\mathrm R+1,N_{\mathrm d}-2m}_{2m},\quad \mathscr E_\infty,\\
+\rank\mathbf d_2\big|_{\mathscr E_2^{\mathrm R,N_{\mathrm d}}}=\rank\begin{pmatrix}Q_0|_{N_{\mathrm d}}&0\\\widehat Q_2&Q_0|_{N_{\mathrm d}-2}\end{pmatrix}-\rank Q_0|_{N_{\mathrm d}}-\rank Q_0|_{N_{\mathrm d}-2}.
+\end{gathered}
+\end{equation}
+The neutral subcomplex denotes the joint zero-eigenspace of gauge and flavour symmetries.
+\end{definition}
+
+Two charged flavours allow a neutral source whose descendants test the same quantum differential at arbitrarily high spin.
+\begin{definition}[Two-flavour abelian test family]\leavevmode\phantomsection\label{def:three-two}
+Specialize to $\fg=\fu(1)$ at bare level $\mathsf k=0$ and zero superpotential with two chiral multiplets $(\boldsymbol\phi_i,\boldsymbol\psi_i)$ ($i=1,2$) of nonzero gauge charges $q_1,q_2\neq 0$ and $R$-charge $\frac12$ in the flavour-neutral relative complex (omitting $\ghc_0$), and write $\mathrm{hs}_{\mathsf k}:=\mathrm{hs}\,H(Q_0(\mathsf k))$ for the classical cohomology Hilbert series at nonzero level $\mathsf k\neq 0$:
+\begin{equation}\label{eq:three-two}
+\begin{gathered}
+\mathfrak r=\frac{q_2}{q_1},\quad \mathbf m_i=\boldsymbol\phi_i\boldsymbol\psi_i,\quad \mathbf u_i=\partial\boldsymbol\phi_i\,\boldsymbol\psi_i,\\
+\mathcal X_k=\mathbf B^{k-2}\mathbf u_1\mathbf u_2+\frac{\mathbf B^{k-1}(\mathbf u_2-\mathbf u_1)\partial\ghc}{k-1}\ (k\ge3),\qquad \mathcal X:=\mathcal X_4,\\
+\boldsymbol\Upsilon:=\partial\ghc\,\partial^2\ghc\,\partial^3\ghc .
+\end{gathered}
+\end{equation}
+Since $Q_0\mathbf B=-\sum_{\substack{i\in\{1,2\}\\\mathrm{flavours}}}q_i\mathbf m_i$ and $Q_0\mathbf u_i=q_i\partial\ghc\mathbf m_i$, every $\mathcal X_k$ ($k\ge 3$) is a $Q_0$-cocycle.
+\end{definition}
+
+The target contains no dual letters. Since $\mathcal X$ has four, it can reach this target directly at four loops or through two successive two-loop operations.
+\begin{theorem}[Four-loop differential $\mathbf d_4$ into three-ghost classes at every spin]\leavevmode\phantomsection\label{thm:three-allspin}
+In any neutral relative $\fu(1)$ theory at $\mathsf k=0$ with zero superpotential and at least two charged chiral multiplets of $R$-charge $\frac12$, the two-loop operation $\widehat Q_2$ vanishes identically as a cochain on bidegree $(\mathrm R,N_{\mathrm d})=(2,2)$ cycles $Z^{2,2}(Q_0)$, whereas in the two-flavour model of Definition~\ref{def:three-two} the four-loop differential $\mathbf d_4$ maps into the three-ghost jet tower $[\partial^j\boldsymbol\Upsilon]$ at every spin $J=6+j$ ($j\ge 0$):
+\begin{equation}\label{eq:three-allspin}
+\rbox{\begin{gathered}\widehat Q_2\big|_{Z^{2,2}(Q_0)}=0\ \text{at the cochain level};\\
+\text{Definition~\ref{def:three-two}}:\ \ \mathbf d_4[\partial^j\mathcal X]=-\frac{(q_2^4-q_1^4)(q_2^3+q_1^3)}{6q_1q_2}\,[\partial^j\boldsymbol\Upsilon],\qquad [\partial^j\boldsymbol\Upsilon]\ne0\ \text{in }\mathscr E_3\ \ (j\ge0)\end{gathered}}
+\end{equation}
+Consequently, for real charges with $q_1^2\neq q_2^2$, $\rank\mathbf d_4\ge 1$ (relative) and $\rank\mathbf d_4\ge 2$ (absolute) at every spin $J\ge 6$.
+\end{theorem}
+\begin{proof}
+Two-loop cycle and fan contractions on $Z^{2,2}(Q_0)$ cancel by the symmetrized density law of \Uref{prop:three-ghost}. Thus a correction $\mathcal X'$ satisfying $Q_0\mathcal X'=-\widehat Q_2\mathcal X$ has a unique two-loop image, independent of the choice of correction. At spin six, the marked end spokes of the four-loop fan have weights $15/35$ and $1/35$. In the unit $\mathfrak n_4=\mathfrak n_2^2$, the two contributions in Figure~\ref{fig:three-switch} are obtained by the contractions in \Uref{thm:three-charge}. With $q_1=1$ and $q_2=\mathfrak r$, they are
+\begin{equation}\label{eq:three-split}
+\begin{aligned}
+\widehat Q_4\mathcal X
+&=\frac{\mathfrak r^5-1}{225}\boldsymbol\Upsilon,\\
+\widehat Q_2\mathcal X'
+&=-\frac{\mathfrak r-1}{450\mathfrak r}
+ (75\mathfrak r^6+77\mathfrak r^5+77\mathfrak r^4+152\mathfrak r^3+77\mathfrak r^2+77\mathfrak r+75)\boldsymbol\Upsilon,\\
+\widehat Q_4\mathcal X+\widehat Q_2\mathcal X'
+&=-\frac{(\mathfrak r^4-1)(\mathfrak r^3+1)}{6\mathfrak r}\boldsymbol\Upsilon .
+\end{aligned}
+\end{equation}
+Restoring the homogeneous factor $q_1^5$ gives \eqref{eq:three-allspin}. Translation invariance commutes with each graph operation. In $\partial^j\boldsymbol\Upsilon$ the monomial $\partial\ghc\,\partial^2\ghc\,\partial^{3+j}\ghc$ has coefficient one. At $N_{\mathrm d}=0$ these pure ghost words have zero classical differential and no classical boundaries. The two-loop vanishing on cycles excludes incoming $\mathbf d_2$. Adjoining the constant ghost gives the second copy in the absolute complex.
+\end{proof}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\node (a) at (0,0) {$\mathcal X$};
+\node (b) at (4,0) {$\widehat Q_2\mathcal X$};
+\node (c) at (4,-1.35) {$\mathcal X'$};
+\node (d) at (8,-1.35) {$\C\,\boldsymbol\Upsilon$};
+\draw[->] (a)--node[above]{$\widehat Q_2$}(b);
+\draw[->] (c)--node[right]{$-Q_0$}(b);
+\draw[->] (c)--node[below]{$\widehat Q_2$}(d);
+\draw[->] (a) to[out=-90,in=220] node[below]{$\widehat Q_4$} (d);
+\node[left] at (-0.5,0) {$\mathrm R=2$};
+\node[above] at (4,.3) {$\mathrm R=3$};
+\end{tikzpicture}
+\caption{The direct and iterated contributions to \eqref{eq:three-split}. The vertical arrow cancels the order-two variation of the source. The two arrows into the same ghost line must be added before taking cohomology.}\label{fig:three-switch}
+\end{figure}
+\origin{Current-conservation cancellation in the loop-voltage wedge at two loops versus nonvanishing four-loop fan current moments (contrast single-flavour $\fu(1)$, where $\widehat Q_2$ already hits $\boldsymbol\Upsilon$ via \Uref{eq:phy-assembly}).}
+
+The remaining question is whether a classical level shift reproduces all the surviving neutral classes.
+\begin{theorem}[Neutral quantum cohomology versus classical Chern--Simons level through spin eleven; \status{P+C}]\leavevmode\phantomsection\label{thm:three-low}
+For the two-flavour $\fu(1)$ theory of Definition~\ref{def:three-two} with real charges $q_1^2\neq q_2^2$ (with spin fugacity $\mathsf m$ and $R$-charge fugacity $x$; adjoining the exterior generator $\ghc_0$ passes to the absolute complex), quantum $\mathscr E_\infty$ cohomology agrees with nonzero-level classical cohomology $H(Q_0(\mathsf k))$ ($\mathsf k\neq 0$) for all $\mathrm R\le 2$ and for all spins $J\le 10$, then diverges strictly at spin $J=11$:
+\begin{equation}\label{eq:three-low}
+\rbox{\begin{gathered}
+\mathrm R\le2\ (\text{all }J):\ \ \mathrm{hs}\,\mathscr E_\infty=\mathrm{hs}_{\mathsf k};\qquad \sum_{\substack{J\ge 0\\\mathrm{spins}}}\mathsf m^J\dim\mathscr E_\infty^{\mathrm R}:\ \ \mathrm R=0:\ 1,\quad \mathrm R=1:\ \frac{2\mathsf m+\mathsf m^2}{1-\mathsf m},\\
+\mathrm R=2:\ \ \frac{\mathsf m^3(3+4\mathsf m+5\mathsf m^2-\mathsf m^3-2\mathsf m^4)}{(1-\mathsf m)^2(1+\mathsf m)};\\
+J=9:\ \ 3x+33x^2+46x^3,\qquad J=10:\ \ 3x+36x^2+82x^3+x^4\qquad(\mathrm{hs}\,\mathscr E_\infty=\mathrm{hs}_{\mathsf k});\\
+J=11:\ \ \mathrm{hs}\,\mathscr E_\infty=3x+42x^2+127x^3+2x^4\ \neq\ \mathrm{hs}_{\mathsf k}=3x+42x^2+128x^3+3x^4;\\
+\text{no classical level }\mathsf k\in\C\ \text{satisfies }\mathrm{hs}\,H(Q_0(\mathsf k))=\mathrm{hs}\,\mathscr E_\infty(\mathsf k=0)\ \text{across all spins }J
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Exactness through $\mathrm R=2$ and $J\le 10$} Localization at the two scalar zero-mode poles detects every relative $\mathrm R=2$ class with $N_{\mathrm d}\ge 4$, leaving $[\partial^{J-6}\mathcal X]$, which is eliminated at four loops by \eqref{eq:three-allspin} (\Uref{thm:three-neutral}). At $J=10$, of the three classical $\mathrm R=4$ lines ($N_{\mathrm d}=0,1,4$), one survives while two pair off under $\mathbf d_2$ and $\mathbf d_4$ (\Uref{thm:three-neutral-ten}).
+
+\step{2}{Spin-eleven extra differential} At spin eleven, an extra four-loop differential $\mathbf d_4:\mathscr E_4^{3,5}\to\mathscr E_4^{4,1}$ removes one pair relative to $H(Q_0(\mathsf k))$ (\Uref{thm:three-neutral-eleven}). Subtracting the two series gives
+\begin{equation}
+\left.(\mathrm{hs}\,\mathscr E_\infty-\mathrm{hs}_{\mathsf k})\right|_{J=11}
+=(127-128)x^3+(2-3)x^4=-x^3-x^4 .
+\end{equation}
+The classical level $\mathsf k=0$ already disagrees at $J=6$ (\Uref{thm:three-charge}). The discrepancy at spin eleven excludes every nonzero classical level.
+\end{proof}
+\origin{Four-loop fan and cycle current-moment factors $\prod_{e,i}(J_e^i)^{m_{e,i}}$ (\Uref{thm:three-charge}, \Uref{thm:three-cycle}) acting beyond classical scalar-pole localization.}
+
+\begin{calculation}[Further $(0,3)$ and $(1,1)$ results]\leavevmode\phantomsection\label{calc:three-rows}
+The following table records the companion non-abelian ($\fgl_2+\mathbf 2$), induced-level, six-loop ($\mathfrak n_6=\mathfrak n_2^{\,3}$), and closed-form bare-cycle evaluations proved in $[\mathrm U]$ (two-flavour rows refer to Definition~\ref{def:three-two}):
+{\scriptsize
+\begin{equation*}
+\renewcommand{\arraystretch}{1.1}
+\begin{array}{@{}l|l|l|l@{}}
+\text{established statement}&\text{theory and scope}&\text{tag}&\text{block}\\\hline
+\mathcal K^{\mathrm{mix}}(\Gamma;\eta)=0\ (\forall\eta),\ \ Q^\partial_1=Q^\partial_2=0&(0,3),\ X=\R^2\times[0,\infty),\ n=1,2&\status{C}&\Uref{calc:bdry03}\\
+Q^\partial_{n\le2}=0;\ \ k_\partial\overset{n=1}{=}k_{\mathrm{CS}}-h^\vee\ \ (n=2\ \text{at }(1,1)\ \text{open})&\text{CS, RW, 3d }\mathcal N=4\ \text{boundaries}&\status{D}&\Uref{calc:bdry03rows}\\
+\mathbf Q\big(-\tfrac12\mathbf B^2\partial\ghc+\mathbf B\,\partial\boldsymbol\phi\,\boldsymbol\psi\big)=\tfrac{\hbar^2}{32\pi^2}\,\partial\ghc\,\partial^2\ghc,\ \ [\partial\ghc\,\partial^2\ghc]\ne0&\Ugrp(1)+\boldsymbol\phi,\ \text{two loops}&\status{C}&\Uref{calc:phy-assembly}\\
+\mathcal K_{\Theta_{122}}(\lambda;m)\in\pi\,\Q[\lambda_0,\lambda_1,\lambda_2]&\Gamma=\Theta_{122},\ \text{every word }m&\status{P}&\Uref{prop:three-moment}\\
+\widehat Q^{\mathrm{tad}}_2(\mathbf B_A\mathbf B_B)=\tfrac23\,\tr_{\mathbb V}\rho_{(A}\rho_B\rho_{C)}\,\partial^2\ghc^C&\mathsf k=0,\ \text{matter }\mathbb V&\status{C}&\Uref{calc:three-color}\\
+\rank\mathbf d_2=16,\ \dim\mathscr E_3=32&\fgl_2+\mathbf 2,\ \mathsf k=0,\ J=5,\ \text{abs.}&\status{C}&\Uref{prop:three-spin5}\\
+\mathbf d_2\ne0\ \text{on product of spin-}2\text{ and spin-}3\text{ cocycles}&\fgl_2+\mathbf 2,\ \mathsf k=0,\ J=5&\status{C}&\Uref{calc:three-lift}\\
+\mathrm{hs}\,\mathscr E^{\mathrm{rel}}_3=2x+6x^2;\ \text{abs.}=\text{rel.}\otimes\Lambda(\tr\ghc,\tr\ghc^3)&\fgl_2+\mathbf 2,\ \mathsf k=0,\ J=5&\status{C}&\Uref{calc:three-relative}\\
+\mathscr E_3=\mathscr E_\infty,\ \dim_{\C((\hbar))}H(\mathbf Q)=8\ (\text{rel.}),\ 32\ (\text{abs.})&\fgl_2+\mathbf 2,\ \mathsf k=0,\ J=5&\status{P+C}&\Uref{prop:three-collapse}\\
+\mathrm{hs}\,H_{\mathrm{rel}}(Q_0(\mathsf k))=2x+6x^2=\mathrm{hs}\,\mathscr E_3^{\mathrm{rel}}(\mathsf k=0)&\fgl_2+\mathbf 2,\ J=5,\ \mathsf k\ne0&\status{P+C}&\Uref{calc:three-level}\\
+(Q_0,\widehat Q_2,\dots)_{(q,\mathsf k)}\cong(Q_0,\widehat Q_2,\dots)_{(q/s,\,\mathsf k/s^2)}&\fu(1),\ s\in\C^\times&\status{P}&\Uref{prop:three-rescale}\\
+\mathrm{hs}\,\mathscr E_\infty(\mathsf k=0)=3x+5x^2+2x^3\ne\mathrm{hs}\,H(Q_0(\mathsf k))=2x+3x^2+x^3&\Ugrp(1)\,(1,-1),\ J=\tfrac72&\status{C}&\Uref{prop:three-induced-data}\\
+\mathrm{hs}\,\mathscr E_\infty(\mathsf k=0)\ne\mathrm{hs}\,H\big(Q_0(\tfrac12\textstyle\sum_{\substack{f\\\mathrm{flav}}}\tr_{\mathbb V_f})\big)&\Ugrp(1)\,(1,\pm1),\ \GL_2+\mathbf2+\bar{\mathbf2}&\status{P+C}&\Uref{prop:three-induced}\\
+\mathrm{hs}\,\mathscr E_3(\Ugrp(1)_{1/2}+\boldsymbol\phi)=\mathrm{hs}\,H(Q_0(\tfrac12))=\mathrm{hs}\,\mathscr E_\infty(\Ugrp(1)_0+\boldsymbol\phi)&J\le6&\status{C}&\Uref{calc:three-spin6}\\
+\mathrm{hs}\,H(\mathbf Q)=2x+2x^2<\mathrm{hs}\,H(Q_0)=3x+4x^2+x^3\ (\text{non-formal})&\Ugrp(1)_0+\boldsymbol\phi,\ J=3&\status{P+C}&\Uref{prop:three-nonformal}\\
+\mathcal K_{\mathrm{tad}(5,0)}(\lambda;0)=\tfrac{\pi^2}{630}\lambda^4\ \ (\text{nilpotency and direct integration})&\text{four-loop five-cycle tadpole}&\status{C}&\Uref{calc:phy-tadpole}\\
+\mathbf d_4[\mathcal X]=-\tfrac{(q_2^4-q_1^4)(q_2^3+q_1^3)}{6q_1q_2}[\boldsymbol\Upsilon];\ \ \text{abs.\ ranks }(1,1)\ \text{for }q_1^2\ne q_2^2&\text{two flavours},\ J=6&\status{P+C}&\Uref{thm:three-charge}\\
+\mathrm{hs}\,\mathscr E_\infty=\mathrm{hs}_{\mathsf k}\iff|q_1|\ne|q_2|&\text{two flavours},\ J=6,\ q_i\in\Z\setminus\{0\}&\status{P+C}&\Uref{cor:three-charge-level}\\
+\mathfrak n_{2r}=\mathfrak n_2^{\,r}\ \ (\text{Ward identity of }\eqref{eq:nilp})&\fu(1)+\boldsymbol\phi,\ 2r\ge4&\status{P+C}&\Uref{thm:three-ward}\\
+\mathrm{hs}\,\mathscr E_\infty=\mathrm{hs}_{\mathsf k}\iff q_1^2\ne q_2^2&\text{two flavours},\ J=7,8,\ \text{real }q_i&\status{P+C}&\Uref{prop:three-derivatives}\\
+\mathscr E_\infty=\mathscr E_3\ \text{at roots of }(\mathfrak r^4-1)(\mathfrak r^2-\mathfrak r+1);\ \ \mathfrak n_6=\mathfrak n_2^{\,3}&\text{two flavours},\ J=7,8&\status{P+C}&\Uref{thm:three-exceptions}\\
+\widehat Q_n\big(\prod_i\partial^{m_i}\mathbf B\big)\ \text{closed form};\ \text{bare cycle }\mathsf T_n=\tfrac{2^{n-1}n}{(n-1)(2n)!}\binom nr&\text{abelian},\ \mathsf k=0,\ n=2r&\status{P}&\Uref{thm:three-cycle}
+\end{array}
+\end{equation*}}
+\end{calculation}
+\origin{Tangential Pfaffian $\rho_{n_\alpha}(R_\alpha)$ at $(0,3)$; two-, four-, and six-loop fan and tadpole integrals ($\rho_{2r}(R)$, loop-voltage forms, and current moments) at $(1,1)$.}

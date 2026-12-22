@@ -1,0 +1,226 @@
+\section{Twisted holography: boundary side}\label{sec:holography}
+
+In the holomorphic twist of four-dimensional $\mathcal N=4$ $\GL_N$ (or $\SU(N)$) super Yang--Mills on $\C^{2|3}$~\cite{CostelloGaiotto,LLC,BudzikGaiotto2026}, all multi-loop contributions to the quantum BRST supercharge $\mathbf Q=Q_0+\sum_{\substack{n\ge 1\\\mathrm{loops}}}\hbar^nQ_n$ collapse onto the single $n$-loop fan family $\mathrm{Fan}_n$ of \eqref{eq:val-fan}. At finite rank $N$ the fan gives closed-form handle polynomials $P_n(N)$ governing arbitrary-genus colour contractions, exact all-loop action of $\mathbf Q$ on determinant giant-graviton generating functions, and the starting point for relative BV brane cycles in the Budzik--Gaiotto complex lifting the $\SU(2)$ black-hole threshold cocycle across all auxiliary flavour numbers $k\ge 1$.
+
+\subsection{Boundary alphabet, fan supercharges, D3 background, and giant-graviton complex}\label{sec:holo-setup}
+
+The classical differential preserves the number of each holomorphic and odd coordinate. This grading selects the letters that can enter a given quantum correction.
+\begin{definition}[Superfield jet alphabet on $\C^{2|3}$]\leavevmode\phantomsection\label{def:holo-letters}
+Expand the $\fgl_N$-valued odd superfield $C$ on $\C^{2|3}$ in coordinates $(z^1,z^2;\theta^1,\theta^2,\theta^3)$, denoting by $X_{m,n,S}$ the jet coefficient of $(z^1)^m(z^2)^n\theta^S$ for increasing subsets $S\subseteq\{1,2,3\}$:
+\begin{equation}\label{eq:holo-letters}
+\begin{gathered}
+Q_0C=C^2,\qquad |X_{m,n,S}|\equiv|S|+1\pmod 2,\qquad \text{charge vector}\ (\mathbf 1_{1\in S},\mathbf 1_{2\in S},\mathbf 1_{3\in S};\,m,n),\\
+X=X_{0,0,\{1\}},\quad Y=X_{0,0,\{2\}},\quad Z=X_{0,0,\{3\}},\quad (X^{(1)},X^{(2)},X^{(3)})=(X,Y,Z),\\
+\beta_1=X_{0,0,\{2,3\}},\quad \beta_2=-X_{0,0,\{1,3\}},\quad \beta_3=X_{0,0,\{1,2\}},\quad f=X_{0,0,\{1,2,3\}},\quad \ghc=X_{0,0,\varnothing},\\
+Q_0\beta_1=[Y,Z],\quad Q_0\beta_2=[Z,X],\quad Q_0\beta_3=[X,Y],\quad Q_0f=-\sum_{\substack{1\le m\le 3\\\mathrm{scalars}}}[X^{(m)},\beta_m],\\
+\ell=\#\text{letters},\qquad Q_0:(q_1,q_2,q_3;n_+,n_-)_\ell\longrightarrow(q_1,q_2,q_3;n_+,n_-)_{\ell+1},\\
+(mX):=\tr(\beta_mX)-\tfrac12\tr\beta_m\tr X\ \ (\text{analogously for }Y,Z),\\
+\text{level }24:\ (4,4,4;0,0),\qquad \text{level }36:\ (6,6,6;0,0).
+\end{gathered}
+\end{equation}
+The component variations in the fourth line are relative to the constant ghost, which is set to zero there. We denote the five charges by $\lambda=(q_1,q_2,q_3;n_+,n_-)$.
+In the $\sigma_i/2$ basis of $\fsu(2)$, $(X^{(m)},\beta_m,f)$ match the BPS letter conventions of~\cite{ChoiKimLeePark2022,ChoiKimLeeLeePark2023} up to fermion factors of $\ii$.
+\end{definition}
+
+The quantum term can join several letters in a trace. In the fan, each incoming spoke carries a colour label $A_j$ and the two outgoing ghosts carry $E,F$.
+\begin{inputthm}[All-loop fan supercharges of 4d $\mathcal N=4$ SYM;~\cite{LLC}; \status{S}]\leavevmode\phantomsection\label{ax:holo-fan}
+In the component conventions of~\cite{LLC} (scalars $\gamma^I=X^{(I)}$, fermions $\beta_I$, antifield $b$ in the top component, ghost $\ghc$, gauge coupling $g$, bispinor derivatives $\partial_{+\dot a}$, and trace normalization $\tr(t_At_B)=\tau\delta_{AB}$), the $n$-loop supercharge $Q_n$ ($n\ge 1$) localizes onto the $(n+1)$-spoke fan kernel $\mathcal K_{\mathrm{Fan}_n}$ of \eqref{eq:val-fan} (Figure~\ref{fig:holo-fan}):
+\begin{equation}\label{eq:holo-fan}
+\begin{gathered}
+\mathbf Q=Q_0+\sum_{\substack{n\ge 1\\\mathrm{loops}}}\hbar^nQ_n,\qquad \sum_{\substack{0\le a\le n\\\mathrm{splits}}}Q_aQ_{n-a}=0,\qquad Q_n:\ n+1\ \text{spokes},\\
+\text{colour contraction}\ \tr\big([t_{A_{1}},[t_{A_{2}},\dots,[t_{A_{n+1}},t_F]\dots]]\,t_E\big),\qquad \text{prefactor}\ \frac1{(32\pi^2)^n(n!)^3(n+1)},\\
+\text{ghost outputs}\ (\partial_{+\dot a_1}\!\cdots\partial_{+\dot a_n}\ghc^F)(\partial_+{}^{\dot a_1}\!\cdots\partial_+{}^{\dot a_n}\ghc^E),\ \ Q_n:(\lambda)_\ell\to(\lambda-n\mathbf d)_{\ell+1-n},\ \ \mathbf d=(1,1,1;-1,-1),\\
+\mathrm{gh}(X_{m,n,S})=1-|S|,\qquad Q_nG=0\ \ \big(G\ \text{any component of }\tr(\dd C)^2\big),
+\end{gathered}
+\end{equation}
+under the composite-operator renormalization compatibility of~\cite[Appendix~B]{LLC}.
+\end{inputthm}
+
+The two holomorphic directions appearing in the ghost contraction are tangent to the D3-branes. Their bulk flux therefore supplies a natural test of the momentum dependence.
+\begin{definition}[Backreacted BCOV bulk background; imported {\cite[\S9.1]{CostelloLi2016}}; \status{S}]\leavevmode\phantomsection\label{ax:holo-bulk}
+In Bershadsky--Cecotti--Ooguri--Vafa (BCOV) gravity on the backreacted D3-brane complement $\C^5\setminus\C^2$ with brane-worldvolume coordinates $(z^1,z^2)$, transverse normal coordinates $(w^1,w^2,w^3)$, gravitational descendant parameter $t$, divergence $\partial_\Omega$, and Schouten--Nijenhuis polyvector bracket $\{\cdot,\cdot\}$:
+\begin{equation}\label{eq:holo-bulk}
+\pi_{12}=\partial_{z^1}\wedge\partial_{z^2},\qquad F_{\mathrm{D3}}=\frac{\pi_{12}}{w^1w^2w^3},\qquad D_{\mathrm B}=\dbar+t\,\partial_\Omega+N\{F_{\mathrm{D3}},-\} .
+\end{equation}
+The displayed fraction is a \v{C}ech representative on the triple overlap $w^1w^2w^3\ne0$. The operator $D_{\mathrm B}$ is the bulk differential, written with the Dolbeault resolution understood.
+\end{definition}
+
+To describe determinant operators on the boundary, we instead represent a giant graviton by a fermionic integral. Its auxiliary fields transform under the same gauge algebra as the physical letters.
+\begin{definition}[Budzik--Gaiotto relative giant-graviton complex; imported {\cite[\S4]{BudzikGaiotto2026}}; \status{S}]\leavevmode\phantomsection\label{ax:holo-bg}
+Adjoining $k$ flavours of auxiliary odd bifundamental hypermultiplets $(\chi,\bar\chi)$ and even antifields $(u,\bar u)$ to the trace algebra $C_N$ of $N\times N$ matrix words $W_w$ defines the relative giant-graviton complex $(R_N(k),Q_0+\DBV)$ and Berezin integration chain map $\int:R_N(k)\to C_N$~\cite[\S4.5]{BudzikGaiotto2026}:
+\begin{equation}\label{eq:holo-bg}
+\begin{gathered}
+\mathrm T_w=\tr W_w,\quad \mathrm M_w=\bar\chi W_w\chi,\quad \mathrm P_w=\bar\chi W_wu,\quad \mathrm{MM}_w=\bar uW_w\chi,\quad \mathrm R_w=\bar uW_wu,\\
+\DBV=\tr(\partial_{\bar\chi}\partial_u)+\tr(\partial_{\bar u}\partial_\chi),\qquad \mathrm D_r=\{\mathrm R_\varnothing,-\},\\
+R_N(k):\ \mathrm P_\varnothing=\mathrm{MM}_\varnothing=\mathrm R_\varnothing=0,\quad \#\mathrm M-\#\mathrm R=N\ \text{per flavour},\quad \text{quotiented by }\operatorname{im}\mathrm D_r,\\
+\int:\ u=\bar u=0,\qquad \int\ee^{\bar\chi A\chi}=(\det A)^N,\qquad \int(Q_0+\DBV)=Q_0\int .
+\end{gathered}
+\end{equation}
+In the Gaussian identity, $A$ acts on flavour indices and each colour gives one determinant. The empty word stands for the identity matrix.
+\end{definition}
+
+\subsection{Non-planar ribbon topology and all-genus fan polynomials}\label{sec:holo-ribbon}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[thick] (0,0) circle (0.88);
+\node[lab] at (0,0) {input trace};
+\foreach \i/\a in {1/140,2/105,3/70,4/35}{\node[vx] (s\i) at (\a:0.88) {};}
+\foreach \i/\x in {1/2.25,2/3.15,3/4.05,4/4.95}{\node[vx] (c\i) at (\x,1.55) {};}
+\draw[ed,BurntOrange!85!black] (s1) .. controls (-0.2,2.2) and (1.6,2.4) .. (c1);
+\draw[ed,BurntOrange!85!black] (s2) .. controls (0.2,2.0) and (2.4,2.3) .. (c2);
+\draw[ed,BurntOrange!85!black] (s3) .. controls (0.8,1.7) and (3.2,2.2) .. (c3);
+\draw[ed,BurntOrange!85!black] (s4) .. controls (1.2,1.0) and (4.0,2.1) .. (c4);
+\draw[ed] (1.35,1.55) node[left,fill=white,inner sep=1.5pt]{\small$t_E$}--(c1)--(c2)--(c3)--(c4)--(5.8,1.55) node[right]{\small$t_F$};
+\node[lab] at (3.6,2.52) {spokes $A_{1},\dots,A_{m}$ ($m=n+1$)};
+\node[lab] at (3.6,1.18) {$[t_{A_{1}},[\dots,[t_{A_{m}},t_F]\dots]]$};
+\end{tikzpicture}
+\caption{Ribbon-graph structure of the $n$-loop fan differential $Q_n$ in \eqref{eq:holo-fan} and \Uref{prop:holo-ribbon}. $m=n+1$ spokes leave the input traces and enter the nested adjoint commutator chain closed by the output ghost pair $(t_E,t_F)$, with $r_{\mathrm{in}},r_{\mathrm{out}}$ input and output traces, $\mathsf e$ closed colour loops and genus $h$. This gives $\hbar^nN^{\mathsf e}=(\hbar N)^nN^{2-r_{\mathrm{in}}-r_{\mathrm{out}}-2h}$.}\label{fig:holo-fan}
+\end{figure}
+
+In the single-trace sector, each closed index loop contributes a factor of $N$. Following the two sides of each ribbon converts this colour count into a permutation problem.
+\begin{definition}[Ribbon permutation model for fan handle polynomials]\leavevmode\phantomsection\label{def:holo-fanmodel}
+Set $m=n+1$, index cyclic gaps by $j\in\{0,\dots,m-1\}$ with shift $\varsigma(j)=j+1\bmod m$, and let $C_m\subset\mathfrak S_m$ denote the $(m-1)!$ cyclic permutations of length $m$. For each $\rho\in C_m$ with face permutation $\pi=\rho\varsigma$, orbit length $L_p=\#\{\pi^d(m-1)\}_{d\ge 0}$, and $k_d=m-1-\pi^d(m-1)$, define the signed commutator weight $\mathrm{sw}(\rho)$, handle polynomial $P_n(N)$, and genus-$h$ coefficient $B_{n,h}$:
+\begin{equation}\label{eq:holo-fanmodel}
+\begin{gathered}
+\mathrm{sw}(\rho)=L_p+\sum_{\substack{1\le d\le L_p-1\\\mathrm{orbit}}}d\,(-1)^{k_d}\binom m{k_d},\\
+P_n(N)=\sum_{\substack{\rho\in C_m\\\text{$m$-cycles}}}\mathrm{sw}(\rho)\,N^{\#\mathrm{cyc}(\pi)-1},\qquad
+B_{n,h}=\sum_{\substack{\rho\in C_m\\m-\#\mathrm{cyc}(\pi)=2h}}\mathrm{sw}(\rho).
+\end{gathered}
+\end{equation}
+Here $\#\mathrm{cyc}(\pi)$ counts all cycles, including fixed points.
+\end{definition}
+
+To check the signs in this face count we contract the same spokes with the trace-dual generators $t^A$ in the input word.
+\begin{lemma}[Gaussian matrix-moment representation of $P_n(N)$; \status{P+C}]\leavevmode\phantomsection\label{lem:holo-fanmodel}
+At $\tau=1$ and traceless test matrices $\mathbf D,\mathbf E,\mathbf F\in\fgl_N$, summing all $m!$ spoke attachings into a single-trace input defines $P_n(N)$ directly as the single-trace colour prefactor:
+\begin{equation}\label{eq:holo-G}
+\begin{gathered}
+G(\mathbf D,\mathbf E,\mathbf F):=\sum_{\substack{s\in\mathfrak S_m\\\mathrm{spokes}}}\tr\big(t^{A_{s(1)}}\cdots t^{A_{s(m)}}\mathbf F\big)\,\tr\big([t_{A_{1}},[t_{A_{2}},\dots,[t_{A_{m}},\mathbf D]\dots]]\mathbf E\big)\\
+=P_n(N)\big(\tr(\mathbf D\mathbf E\mathbf F)+(-1)^{n+1}\tr(\mathbf D\mathbf F\mathbf E)\big)+\big(\text{multi-trace terms containing }\tr\mathbf D,\ \tr\mathbf E,\ \text{or }\tr\mathbf F\big).
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\mathbb H$ be a complex Gaussian matrix and $\bar{\mathbb H}$ its Hermitian adjoint. Pair entries by $\langle\mathbb H^i{}_j\bar{\mathbb H}^k{}_l\rangle=\delta^i_l\delta^k_j$, with zero same-matrix covariance. Wick contraction of
+\begin{equation}\label{eq:holo-wick}
+G=\big\langle\tr(\mathbb H^m\mathbf F)\tr(\ad_{\bar{\mathbb H}}^m(\mathbf D)\mathbf E)\big\rangle
+\end{equation}
+attaches each spoke to a distinct position of the first trace. Choosing $k_d$ right multiplications in the commutator contributes $(-1)^{k_d}\binom m{k_d}$. Closing each ribbon follows a cycle of $\pi=\rho\varsigma$. The face containing the test matrices contributes a trace in place of one factor of $N$ (\Uref{lem:holo-fanmodel}). The resulting weights in \eqref{eq:holo-fanmodel} agree for each permutation through $n=8$.
+\end{proof}
+\origin{Non-planar ribbon-face contractions of the $(n+1)$-spoke fan colour network.}
+
+\begin{zkmodule}{Murnaghan--Nakayama Hook Characters and $\GL_N$ Weingarten Calculus}{young-gelfand-tsetlin}
+By the Murnaghan--Nakayama rule the symmetric-group character of an $m$-cycle vanishes outside the hook diagrams. Removing the entire hook as one rim strip of height $r+1$ gives
+\begin{equation}\label{eq:holo-hook-char}
+\chi^{(m-r,1^r)}(\rho)=(-1)^r,\qquad 0\le r\le m-1,\quad \rho\in C_m .
+\end{equation}
+Consequently the central sum of $m$-cycles in $\C[\mathfrak S_m]$ and Schur--Weyl duality reduce the ribbon sum to $m$ terms. In the hook formula below the numerator $A_r$ is the product of the factors $N+j-i$ over the boxes in row $i$, column $j$ of the hook.
+\end{zkmodule}
+
+\begin{theorem}[Closed-form all-genus fan handle polynomials; \status{P+C}]\leavevmode\phantomsection\label{thm:holo-fanclosed}
+Writing rising and falling factorials $N^{\overline k}=N(N+1)\cdots(N+k-1)$ and $N^{\underline k}=N(N-1)\cdots(N-k+1)$ with finite difference $\Delta^{\mathrm f}_k=(N^{\overline k}-N^{\underline k})/k!=\binom{N+k-1}{k}-\binom{N}{k}$, the handle polynomial $P_n(N)$ evaluates in closed form at every loop order $n\ge 0$:
+\begin{equation}\label{eq:holo-fanclosed}
+\rbox{\begin{aligned}
+n\ \text{even}:&\quad (N^2-1)\,P_n(N)=(n+1)!\,\big(\Delta^{\mathrm f}_{n+3}-1\big),\\
+n\ \text{odd}:&\quad (N^2-1)(N^2-4)\,P_n(N)=(n+1)!\,\big(N^2\Delta^{\mathrm f}_{n+3}-2N\Delta^{\mathrm f}_{n+2}-N(N^2-2)\big)
+\end{aligned}}
+\end{equation}
+Equivalently, in the $m=n+1$ hook basis $A_r=N^{\overline{m-r}}(N-1)^{\underline r}$ with $\epsilon^{(1)}_r=(-1)^r\binom{m-1}{r}$ and $\epsilon^{(2)}_r=(-1)^r\binom{m-2}{r}$:
+\begin{equation}\label{eq:holo-hook}
+\begin{gathered}
+P_n(N)=\sum_{\substack{0\le r\le m-1\\\mathrm{hooks}}}A_r\Psi_{m,r},\qquad m\ \text{odd}:\ \ \Psi_{m,r}=\frac{N^2+(m-1-2r)N-m\epsilon^{(1)}_r}{mN(N^2-1)},\\
+m\ \text{even}:\ \ \Psi_{m,r}=\frac{N^3+(m-1-2r-2\epsilon^{(1)}_r)N^2+\big(2\epsilon^{(2)}_r-2m-(m-2r)\epsilon^{(1)}_r\big)N+2m\epsilon^{(1)}_r}{m(N^2-1)(N^2-4)}.
+\end{gathered}
+\end{equation}
+At a zero of the displayed denominators one first cancels the polynomial factors, as follows from the finite sum \eqref{eq:holo-fanmodel}.
+\end{theorem}
+\begin{proof}
+Projecting Lemma~\ref{lem:holo-fanmodel} onto irreducible $\mathfrak S_m$-isotypic components restricts nonvanishing $m$-cycle characters to hooks $(m-r,1^r)$, producing \eqref{eq:holo-hook}, and closed binomial summation yields \eqref{eq:holo-fanclosed} (\Uref{calc:app-holo-fanclosed}).
+\end{proof}
+\origin{Hook central characters $\chi^{(m-r,1^r)}(C_m)$ of the fan spoke permutation sum (for instance $P_2(N)=N^2+6$ on $Q_2\tr(\beta_1\beta_2\beta_3\gamma^I)$ and genus-one coefficient $B_{n,1}=\binom{n+3}{4}+1-(1-(-1)^n)(n-1)$; see \Uref{calc:holo-handles}, \Uref{prop:holo-B1}, \Uref{cor:holo-fanclosed}, \Uref{calc:holo-six}, \Uref{prop:holo-gauge}).}
+
+\subsection{All-order determinant operator response}\label{sec:holo-det}
+
+In a determinant the antisymmetry of the columns constrains the available colour loops. Two off-diagonal ghost insertions let us select a particular pair of rows.
+\begin{definition}[Determinant giant-graviton probe configuration]\leavevmode\phantomsection\label{def:holo-detsrc}
+Normalize $\tr(t_At_B)=\frac12\delta_{AB}$ and $[pq]=p_{+\dot a}q_+{}^{\dot a}$, introduce auxiliary Grassmann probes $(\psi_1,\psi_2,\psi_3,\varepsilon_+,\varepsilon_-)$ and even parameter $v$, and evaluate on a diagonal scalar background with off-diagonal plane-wave ghosts ($a\neq b$, matrix units $\mathsf m_{ab}$):
+\begin{equation}\label{eq:holo-detsrc}
+\begin{gathered}
+\bar\mu\mathbf 1+\gamma^1=\operatorname{diag}(\mu_1,\dots,\mu_N),\qquad \bar\mu=\frac1N\sum_{\substack{1\le i\le N\\\mathrm{eigenvalues}}}\mu_i,\qquad \beta=b=0,\quad \gamma^2=\gamma^3=0,\\
+\ghc=\varepsilon_+\mathsf m_{ab}\big(\ee^{-p_{+\dot a}x^{+\dot a}/2}-1\big)+\varepsilon_-\mathsf m_{ba}\big(\ee^{-q_{+\dot a}x^{+\dot a}/2}-1\big),\\
+\mathrm e_j:\ \text{elementary symmetric polynomials of }\{\mu_i\}_{i\notin\{a,b\}}\ \ (\mathrm e_j=0\ \text{outside }0\le j\le N-2).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+The chosen monomial fixes the number of fermion and antifield derivatives. Berezin degree then fixes the number of spokes.
+\begin{theorem}[Exact all-loop quantum response of determinant operators; \status{P+C}]\leavevmode\phantomsection\label{thm:holo-det}
+For every loop order $n\ge 2$ and every gauge rank $N$, extracting the $[\psi_1\psi_2\psi_3v^{n-2}\varepsilon_+\varepsilon_-]$ probe component isolates $Q_n$ exclusively and evaluates $\mathbf Q\det(\bar\mu\mathbf 1+\gamma^1+\sum_{\substack{1\le I\le 3\\\mathrm{fermions}}}\psi_I\beta_I+vb)$ in closed form:
+\begin{equation}\label{eq:holo-det}
+\rbox{\begin{aligned}
+&[\psi_1\psi_2\psi_3v^{n-2}\varepsilon_+\varepsilon_-]\ \mathbf Q\det\Big(\bar\mu\mathbf 1+\gamma^1+\sum_{\substack{1\le I\le 3\\\mathrm{fermions}}}\psi_I\beta_I+vb\Big)=-\frac{(\ii g\hbar)^n[pq]^n}{(64\pi^2)^n(n!)^2(n-2)!}\\
+&\qquad\times\Big[n!\big((-1)^n\mu_b-\mu_a\big)\mathrm e_{N-n-2}-\big(1+(-1)^{n+1}\big)(n+1)(n-1)!\,\mathrm e_{N-n-1}\Big]
+\end{aligned}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Loop-order isolation} On the background \eqref{eq:holo-detsrc} the three $\beta_I$ and $n-2$ copies of $b$ must all be differentiated. A spoke on the component $\theta^S$ supplies the complementary Berezin degree $3-|S|$. Thus the three fermions contribute $3(3-2)=3$ in total and the antifields contribute zero. An extra scalar would add two, exceeding the available degree three. This leaves exactly $3+(n-2)=n+1$ spokes, hence $Q_n$.
+
+\step{2}{Principal-minor commutator sums} Differentiating a diagonal determinant $k=n+1$ times selects $k$ rows and matching columns; contracting column permutations against the $(n+1)$-fold nested commutator gives exact combinatorial weights depending on $\{a,b\}\cap\text{selected}$:
+\begin{equation*}
+\begin{array}{c|cccc}
+\{a,b\}\cap\text{selected}&\varnothing&\{a\}&\{b\}&\{a,b\}\\\hline
+\text{commutator weight}&0&(-1)^{k-1}(k-1)!&-(k-1)!&-\big(1+(-1)^k\big)k(k-2)!
+\end{array}\qquad (k=n+1).
+\end{equation*}
+
+\step{3}{Prefactor assembly} Combining $\frac{2(n+1)!}{2(32\pi^2)^n(n!)^3(n+1)}=\frac{1}{(32\pi^2)^n(n!)^2}$ with phase/trace factor $-(\frac{\ii g}{2})^n$ and $v^{n-2}$ multiplicity $1/(n-2)!$ yields \eqref{eq:holo-det}.
+\end{proof}
+\origin{Exact principal-minor contraction of the $Q_n$ fan kernel $\mathcal K_{\mathrm{Fan}_n}$ on $\det$, exhibiting sharp finite-$N$ onset at $N=n+2$ ($n$ even) and $N=n+1$ ($n$ odd) (\Uref{cor:holo-det}, \Uref{calc:holo-detscope}, \Uref{prop:holo-spin}; protected-product Bessel resummation: \Uref{prop:holo-detector}--\Uref{prop:holo-tree}).}
+
+\subsection{The black-hole threshold state and its relative giant-graviton brane lift}\label{sec:holo-threshold}
+
+Across the entire level-$24$ rank-two boundary complex ($\sum_{\substack{\ell\\\mathrm{lengths}}}\dim H(Q_0)_{\Ugrp(2)}=1{,}757$, reproducing~\cite[\S S8]{LiQL} in \Uref{calc:holo-bdry}), we now construct explicit relative giant-graviton cycles lifting the Chang--Lin black-hole cocycle.
+
+\begin{calculation}[Rank-two trace presentation of the threshold representative; \status{C}]\leavevmode\phantomsection\label{calc:holo-O0}
+Relating the rank-two threshold representative $\mathcal O'_0$ of~\cite[(2.3)]{ChoiKimLeePark2022} ($[\mathcal O'_0]\in\Q^\times[\mathcal O_0]$ of Calculation~\ref{calc:phy-bps}) to trace bilinears $(mX)$ of \eqref{eq:holo-letters} via Cayley--Hamilton identities ($\tr\beta_1^2=0$) gives:
+\begin{equation}\label{eq:holo-O0}
+\big((1X)-(2Y)\big)(3X)\,\tr(\beta_2\beta_1^2)+\text{cyclic}=-\frac1{16}\mathcal O'_0,\qquad Q_0\tr(\beta_2\beta_1^2)=-2\Big[(1Z)\big((1X)-(2Y)\big)+(1Y)(2Z)\Big],
+\end{equation}
+where ``cyclic'' sums over the three scalar--fermion flavours $(1,2,3)$.
+\end{calculation}
+
+We seek a relative cycle whose Berezin integral reproduces this specific trace combination. Each descent equation removes the previous variation by an antifield contraction.
+\begin{theorem}[Explicit one-flavour relative giant-graviton cycle; \status{P+C}]\leavevmode\phantomsection\label{thm:holo-chain}
+At rank $N=2$ and $k=1$ auxiliary flavour, set $\mathrm M_\varnothing=\bar\chi\chi$, $\mathfrak b_0=\mathrm M_\varnothing^2\tr(\beta_2\beta_1^2)$, and $\Pi=((1X)-(2Y))(3X)$. There exist rational chains $\mathfrak b_a$ of antifield number $a\in\{1,2,3\}$ ($3+a$ physical letters, $3-a$ fermions) and a relative gauge counterchain $\mathfrak b_{\mathrm{ctr}}$ solving the $(Q_0+\DBV)$ descent ladder modulo $\operatorname{im}\mathrm D_r$:
+\begin{equation}\label{eq:holo-chain}
+\begin{gathered}
+\#\{\text{nonzero rational coefficients in }\mathfrak b_0,\mathfrak b_1,\mathfrak b_2,\mathfrak b_3,\mathfrak b_{\mathrm{ctr}}\}=(1,\,61,\,184,\,118,\,144),\\
+Q_0\mathfrak b_0+\DBV\mathfrak b_1=-2\mathrm M_\varnothing^2\Big[(1Z)\big((1X)-(2Y)\big)+(1Y)(2Z)\Big],\qquad Q_0\mathfrak b_1+\DBV\mathfrak b_2=0,\\
+Q_0\mathfrak b_2+\DBV\mathfrak b_3+\mathrm D_r\mathfrak b_{\mathrm{ctr}}=0,\qquad Q_0\mathfrak b_3=0 .
+\end{gathered}
+\end{equation}
+Assembling $\mathfrak Z=\Pi(\mathfrak b_0+\mathfrak b_1+\mathfrak b_2+\mathfrak b_3)+\text{cyclic}$ ($24+1{,}374+4{,}380+2{,}832=8{,}610$ monomials) produces a closed relative giant-graviton cycle projecting onto $-\frac{1}{8}\mathcal O'_0$:
+\begin{equation}\label{eq:holo-cycle}
+\rbox{(Q_0+\DBV)\,\mathfrak Z=-\mathrm D_r\big(\Pi\,\mathfrak b_{\mathrm{ctr}}+\text{cyclic}\big),\qquad \int\mathfrak Z=-\frac{2!}{16}\,\mathcal O'_0}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Exact rational Gaussian elimination constructs $\mathfrak b_1,\mathfrak b_2,\mathfrak b_3,\mathfrak b_{\mathrm{ctr}}$ (\Uref{calc:app-holo-columns}), while $Q_0\Pi=0$ and $[\mathrm D_r,\Pi]=0$ close $\mathfrak Z$ modulo $\operatorname{im}\mathrm D_r$. Setting $u=\bar u=0$ annihilates $\mathfrak b_1,\mathfrak b_2,\mathfrak b_3$, and Berezin integration $\int\mathrm M_\varnothing^2=2!$ together with \eqref{eq:holo-O0} yields $\int\mathfrak Z=2!(\Pi\tr(\beta_2\beta_1^2)+\text{cyclic})=-\frac{2!}{16}\mathcal O'_0$.
+\end{proof}
+\origin{Four-step $(Q_0+\DBV)$ homological descent inside the Budzik--Gaiotto complex $R_2(1)$ (Definition~\ref{ax:holo-bg}).}
+
+Extra flavours can saturate their own Berezin measures without introducing new physical letters.
+\begin{corollary}[Nonvanishing relative brane lift for all flavour numbers $k\ge 1$; \status{P+C}]\leavevmode\phantomsection\label{cor:holo-allk}
+For every flavour count $k\ge 2$, dressing $\mathfrak Z$ by diagonal meson squares $\mathfrak Z_k=\mathfrak Z\cdot\prod_{r=2}^k(\mathrm M_\varnothing^{rr})^2$ yields a relative $(Q_0+\DBV)$-cycle in $R_2(k)$:
+\begin{equation}\label{eq:holo-allk}
+\rbox{\mathfrak Z_k\ \text{is a relative }(Q_0+\DBV)\text{-cycle},\quad \int\mathfrak Z_k=-\frac{(2!)^k}{16}\,\mathcal O'_0,\quad [\mathcal O'_0]\in\operatorname{im}\int,\quad [\mathfrak Z_k]\ne0\ (\forall k\ge1)}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Diagonal factors $\mathrm M_\varnothing^{rr}$ ($r\ge 2$) are $(Q_0+\DBV)$-closed and share zero flavour contractions with flavour $1$, while $\mathfrak b_{\mathrm{ctr}}\prod_{r=2}^k(\mathrm M_\varnothing^{rr})^2$ lifts the $\mathrm D_r$-boundary; since $\int$ vanishes on relative coboundaries and $[\mathcal O'_0]\neq 0$, $[\mathfrak Z_k]\neq 0$ for all $k\ge 1$.
+\end{proof}
+\origin{Factorized Berezin determinant $(\det\mathbf 1_k)^2$ multiplying $\int\mathfrak Z$ (level-$24$ surjectivity, quantum completion reproducing~\cite{LiQL}, level-$36$ stable surjectivity, and multilinear clean range: \Uref{cor:holo-surj24}--\Uref{calc:holo-onematrix}).}
+For $k=1,2,3$ the projection also follows by integrating the reduced cycles term by term.

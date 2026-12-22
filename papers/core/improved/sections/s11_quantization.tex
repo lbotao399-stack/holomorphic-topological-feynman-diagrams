@@ -1,0 +1,380 @@
+\section{Quantization}\label{sec:quantization}
+
+We now pass from individual Feynman integrals to perturbative quantization. After the local limit, Stokes' theorem on the space of resistance ratios converts subgraph collisions into quadratic $L_\infty$ relations among the multi-loop brackets \eqref{eq:Q}, proving $\mathbf Q^2=0$ across every $(H,T)$ whenever the quantum master equation $\sum_{\substack{n\ge 0\\\mathrm{loops}}}\hbar^nO_n=0$ is satisfied. Combining this structural nilpotency with our explicit polygon and theta kernels yields universal formulas for one-loop chiral anomalies ($T=0$), two-loop bulk anomalies ($T=0$ and $T=1$), and one-loop half-space boundary inflow.
+
+\subsection{Quantum supercharge and all-order nilpotency}\label{sec:phy-Q}
+
+Each nested bracket describes a collision inside a larger collision. Summing the oriented boundary contributions relates their possible orders.
+\begin{proposition}[Quadratic $L_\infty$ bracket identities at $T=0$; imported~\cite{Wang}; \status{S}]\leavevmode\phantomsection\label{ax:phy-linf}
+At $T=0$, the ultraviolet-limit brackets \eqref{eq:Q} (constructed by placing the heat kernel on one edge and regulated propagators $\int_\varepsilon^L\mathsf P_e$ on the remaining edges before sending $\varepsilon\downarrow 0$) satisfy the graded shuffle quadratic identity for all local inputs $\mathscr U_1,\dots,\mathscr U_k$:
+\begin{equation}\label{eq:phy-linf}
+\sum_{\substack{i+j=k+1\\\mathrm{splits}}}\ \sum_{\substack{\upsilon\in\mathrm{Sh}(i,k-i)\\\mathrm{shuffles}}}\pm\big\{\{\mathscr U_{\upsilon(1)},\dots,\mathscr U_{\upsilon(i)}\},\mathscr U_{\upsilon(i+1)},\dots,\mathscr U_{\upsilon(k)}\big\}=0 ,
+\end{equation}
+where $\pm$ denotes the Koszul sign of the $(i,k-i)$-unshuffle $\upsilon$.
+\end{proposition}
+\begin{proof}
+We give the geometric argument for the normalization in \eqref{eq:Q}. Joining two admissible graphs at a vertex gives a composite with $|I|=Hn+2$ and a form of degree $|I|-2$. Equation~\eqref{eq:reach-volume} writes the form as a product of current differentials. Any extra derivative of a current word wedges to zero, since $\dd J_e^i=C_{re}\dd\ell^{r,i}$. Thus the decorated form is closed. In each ordered sector the tree expansion makes the currents smooth functions of the ratios up to the faces, since the reduced determinant has a positive constant term.
+
+On a face where a proper edge set $A$ collapses, use a cycle basis beginning with its $h(A)$ internal cycles. The outer currents tend to those of the contracted graph $\Gamma/A$. The inner graph then sees the original vertex sources less the net current leaving through the exterior edges. The inner and outer form degrees must equal the respective face dimensions, so
+\begin{equation}
+Hh(A)=|A|-1,\qquad H(n-h(A))=|I\setminus A|-1 .
+\end{equation}
+Separate components of $A$ would each remove a scale and force a degree excess. An omitted internal edge would produce a self-loop on the quotient, with constant zero current. The surviving faces therefore give precisely the compositions in \eqref{eq:phy-linf}. Orienting a face by moving the inner edges and inner non-root vertices first supplies their shuffle signs to powers $H+1$ and $H$, respectively, with the cycle sign already in $\hat{\mathcal K}$. The factor $\binom{|I|}{|A|}/|I|!$ gives the two edge factorials in \eqref{eq:Q}. Stokes' theorem now gives the stated sum.
+\end{proof}
+\origin{Stokes' theorem on the Schwinger configuration space~\cite{Wang,Operatope,GKW}.}
+
+The placement of one marked operator distinguishes a repeated quantum variation from an insertion of the obstruction. In \eqref{eq:Q} the subscripts on $Q_a$ and $O_a$ count loops. If $\mathcal I=\sum_{\substack{w\ge0\\\mathrm{orders}}}\hbar^w\mathcal I_w$, each vertex also contributes its own power of $\hbar$. We write $[\hbar^n]$ for extraction of the coefficient of total order $n$.
+\begin{proposition}[Nilpotency from the quadratic $L_\infty$ identity~\cite{LLC}]\leavevmode\phantomsection\label{prop:nilp}
+Whenever the multi-loop brackets satisfy \eqref{eq:phy-linf} and the interaction $\mathcal I$ solves the quantum master equation $\sum_{\substack{n\ge 0\\\mathrm{loops}}}\hbar^nO_n=0$ of \eqref{eq:Q}, the quantum BRST differential $\mathbf Q=\sum_{\substack{n\ge 0\\\mathrm{loops}}}\hbar^nQ_n$ is nilpotent to all orders:
+\begin{equation}\label{eq:nilp}
+\rbox{[\hbar^n]\mathbf Q^2=\sum_{\substack{a,b\ge0,\ a+b\le n\\\mathrm{loop\ pairs}}}[\hbar^{n-a-b}](Q_aQ_b)=0\qquad(n\ge0)}
+\end{equation}
+For $\hbar$-independent vertices this reduces to $\sum_{\substack{a+b=n\\\mathrm{splits}}}Q_aQ_b=0$.
+\end{proposition}
+\begin{proof}
+Evaluate \eqref{eq:phy-linf} on $k_a+k_b$ copies of the interaction and one rooted operator $\mathcal O$ at loop orders $a,b$. If the operator belongs to the inner graph the shuffle multiplicity after division by $(k_a+k_b)!$ is $1/(k_a!k_b!)$. Otherwise it is $1/((k_a-1)!(k_b+1)!)$. In the ordered convention of \eqref{eq:Q}, moving the inner edge block first contributes $(-1)^{(Da+1)(Db+1)(D+1)}=(-1)^{D+1}$. The first case has the additional vertex sign $(-1)^{Dk_ak_b}=(-1)^D$. The second carries the obstruction. Thus, for a fixed interaction,
+\begin{equation}\label{eq:marked-square}
+\mathbf Q^2\mathcal O=(-1)^{D+1}
+\sum_{\substack{a,b\ge0\\\mathrm{loops}}}
+\frac{\hbar^{a+b}}{(k_a-1)!}
+\{\mathcal I^{k_a-1},O_b,\mathcal O\}^{(a)} .
+\end{equation}
+The master equation kills the sum over $b$. For a formal interaction series the identity is expanded coefficientwise, including each power of $\hbar$ carried by an inserted interaction (\Uref{prop:nilp})~\cite{LLC}.
+\end{proof}
+\origin{Splitting codimension-one collision faces into operator-bearing rooted subgraphs ($Q_aQ_b\mathcal O$) and bulk subgraphs ($O_b$).}
+
+A real direction adds the Pfaffian and leaves the permutation signs fixed by the parities of the paired fields.
+\begin{corollary}[Quadratic identities and nilpotency for $T\le 1$]\leavevmode\phantomsection\label{cor:phy-bv}
+Let $T\in\{0,1\}$, and assume the BV field alphabet satisfies \textup{(P1)} every propagator-contracted letter pair has total Grassmann parity $D+1\pmod 2$, and \textup{(P2)} every interaction vertex has parity $D\pmod 2$. If $\mathcal I$ solves the quantum master equation of \eqref{eq:Q}, then:
+\begin{equation}\label{eq:phy-nilp}
+\rbox{\eqref{eq:phy-linf}\ \text{holds for }T\in\{0,1\},\qquad [\hbar^n]\mathbf Q^2=0\qquad(n\ge0,\ H\ge0)}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Hypotheses \textup{(P1)}--\textup{(P2)} match the edge- and vertex-permutation signs $\sgn(\pi)^{D+1}$ and $\sgn(\pi')^D$ of Proposition~\ref{prop:signs}; summing the graph-level boundary factorization \Uref{eq:phy-bv} over composite graphs establishes \eqref{eq:phy-linf} at $T\le 1$, and Proposition~\ref{prop:nilp} gives $\mathbf Q^2=0$ (\Uref{cor:phy-bv}).
+\end{proof}
+\origin{Factorization of $\rho_n(R)^{\wedge T}$, $(\det R)^{-H}$, and the loop-voltage wedge across Laman-saturated subgraph faces (\Uref{thm:phy-bv}) paired with Wick factorization of $\mathcal W_\Gamma$.}
+
+The loop order of a graph and the order of an interaction correction must be distinguished when reading the selection rules.
+\begin{corollary}[Loop-order selection rules for $\mathbf Q$]\leavevmode\phantomsection\label{cor:selection}
+By Corollary~\ref{cor:vanishing}, for an $\hbar$-independent interaction the quantum supercharge $\mathbf Q=\sum_{\substack{n\ge 0\\\mathrm{loops}}}\hbar^nQ_n$ truncates according to the topological dimension $T$:
+\begin{equation}\label{eq:selection}
+\rbox{T\ge2:\ \mathbf Q=Q_0;\qquad T=1:\ Q_{2k+1}=0\ \ (k\ge0)}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Each $Q_n\mathcal O$ in \eqref{eq:Q} is a linear combination of $n$-loop kernels $\hat{\mathcal K}_\Gamma$, which vanish identically for $T\ge 2$ ($n\ge 1$) and for odd $n$ at $T=1$ by \eqref{eq:vanishing}.
+\end{proof}
+\origin{Nilpotency $\rho_n(R)\wedge\rho_n(R)=0$ and odd vanishing $\rho_{2k+1}(R)=0$ of $\rho_n(R)^{\wedge T}$.}
+
+The parity assumptions have a direct interpretation in terms of integration over the odd coordinates.
+\begin{lemma}[Automatic satisfaction of parity hypotheses in superspace]\leavevmode\phantomsection\label{lem:phy-parity}
+In any superfield BV theory whose fields are polynomials in the $D$ odd coordinate differentials $\dd\bar z^1,\dots,\dd\bar z^H,\dd u^1,\dots,\dd u^T$ integrated by the Berezin top-form projection $\int_{\mathrm B}$, an even BV action $S$ and an odd symplectic pairing $\omega$ automatically enforce \textup{(P1)} and \textup{(P2)}:
+\begin{equation}\label{eq:phy-parity}
+\begin{gathered}
+S=\int\dd^Hz\,\dd^H\bar z\,\dd^Tu\int_{\mathrm B}\mathcal L\ \ \text{even},\qquad \omega(a,b)=\int\dd^Hz\,\dd^H\bar z\,\dd^Tu\int_{\mathrm B}ab\ \ \text{odd}\quad\Longrightarrow\\
+\rbox{|\mathcal L|\equiv D\pmod 2\ \ \text{(P2)},\qquad |a|+|b|\equiv D+1\pmod 2\ \ \text{for every contracted pair }(a,b)\ \ \text{(P1)}}
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Because $\int_{\mathrm B}\dd\bar z^1\cdots\dd\bar z^H\,\dd u^1\cdots\dd u^T=\pm 1$ carries Grassmann parity $D\pmod 2$, evenness of $S$ gives $0\equiv|\mathcal L|+D$, and oddness of $\omega(a,b)\neq 0$ gives $1\equiv|a|+|b|+D$.
+\end{proof}
+\origin{Superform Berezin parity $D$ carried by edge-contracted field letters inside $\prod_{e,i}(J_e^i)^{m_{e,i}}$.}
+
+The parity and dimension arguments together cover every product spacetime of positive dimension.
+\begin{theorem}[All-order nilpotency $\mathbf Q^2=0$ from the QME {\cite{CostelloBV,GKW,Wang}}]\leavevmode\phantomsection\label{thm:phy-Qall}
+For every $H,T\ge 0$ with $D\ge1$ at $\kappa=0$, any superfield BV theory of Lemma~\ref{lem:phy-parity} whose polynomial local interaction $\mathcal I$ solves the quantum master equation $\sum_{\substack{n\ge 0\\\mathrm{loops}}}\hbar^nO_n=0$ of \eqref{eq:Q} satisfies:
+\begin{equation}\label{eq:phy-Qall}
+\rbox{\mathbf Q^2=0:\qquad [\hbar^n]\mathbf Q^2=0\quad(n\ge0)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+When $T\le 1$, Lemma~\ref{lem:phy-parity} supplies \textup{(P1)}--\textup{(P2)} and Corollary~\ref{cor:phy-bv} yields $[\hbar^n]\mathbf Q^2=0$. When $T\ge 2$, the vanishing of every positive-loop kernel in Corollary~\ref{cor:vanishing} reduces $\mathbf Q=Q_0=\{\mathcal I,\cdot\}^{(0)}$ to the classical BV antibracket, and the tree-level master equation $O_0=\frac12\{\mathcal I,\mathcal I\}^{(0)}=0$ together with the graded Jacobi identity gives $Q_0^2\mathcal O=\frac12\{\{\mathcal I,\mathcal I\}^{(0)},\mathcal O\}^{(0)}=0$.
+\end{proof}
+\origin{Combines the $T\le 1$ boundary factorization of $\rho_n(R)^{\wedge T}$ (\Uref{thm:phy-bv}) with the $T\ge 2$ vanishing of $\rho_n(R)^{\wedge T}$ and the tree-level BV Jacobi identity.}
+A vanishing obstruction class allows an interaction correction. Nilpotency tests the interaction already chosen, as in the worldline example after \eqref{eq:fixed-interaction}.
+
+\begin{proposition}[Converse for a fixed interaction]\leavevmode\phantomsection\label{prop:marked-converse}
+Under the assumptions on the fields in Theorem~\ref{thm:phy-Qall}, let the BV pairing be constant and nondegenerate. On the full algebra of polynomial holomorphic jets, including ghosts and antifields, the equivalence \eqref{eq:fixed-interaction} holds.
+\end{proposition}
+\begin{proof}
+A field-independent density has no letter to contract. A total derivative in an integrated slot has multiplier $\lambda_v^i-B^e{}_vJ_e^i=0$, by Kirchhoff's law. Both therefore give zero in \eqref{eq:marked-square}.
+
+Conversely let $\hbar^j F$ be the first nonzero coefficient of the master equation modulo these two kinds of densities. At that order the outer bracket in \eqref{eq:marked-square} is a tree. Inserting a single elementary letter at the root pairs its inverse BV tensor with the Euler derivatives of $F$. Nondegeneracy and $\mathbf Q^2=0$ force all these derivatives to vanish. For each part $F_k$ homogeneous of positive field degree $k$, Euler's identity and integration by parts give
+\begin{equation}
+kF_k\equiv
+\sum_{\substack{X\\\mathrm{letters}}}X
+\sum_{\substack{J\\\text{jet multi-indices}}}
+(-\partial)^J\frac{\partial_L F_k}{\partial(\partial^J X)}=0
+\quad\pmod{\text{total derivatives}}.
+\end{equation}
+Here $\partial_L$ denotes a left derivative and $\partial^J X$ a holomorphic jet. This contradicts the choice of $F$. Restriction to a smaller algebra of observables can lose the elementary probes needed for this argument.
+\end{proof}
+
+\subsection{One-loop anomaly of purely holomorphic twists}\label{sec:phy-anomaly}
+
+\begin{zkmodule}{Holomorphic Twist Taxonomy and One-Loop Supertrace Anomaly Polynomials}{esw-twist-taxonomy-oneloop-anomaly-table}
+Elliott, Safronov, and Williams~\cite{ESW} classify all supersymmetric twists of gauge theories in dimensions $2\le d\le 10$ into pairs $(H,T)$ with $2H+T=d$. Purely holomorphic twists ($T=0$, $d=2H$ even) reformulate the twisted vector multiplet $(\mathbf A,\mathbf B)$ and chiral/Fermi matter pairs $(\varphi,\varphi^\vee)$ (or self-conjugate fields $\varphi_\circ$, as in holomorphic Chern--Simons theory on $\C^3$ and $\C^5$) as a holomorphic BF/Chern--Simons action on $\C^H$. At one loop, Proposition~\ref{prop:small} leaves a single polygon. For incoming wave momenta $p_j$ its kernel is
+\begin{equation}
+\mathcal K_{C_{H+1}}=\frac{(-1)^H}{H!}\det(p_0,\dots,p_{H-1}).
+\end{equation}
+The kernel pairs against the $\Z/2$-graded BV supertrace $\mathsf S_H$ over circulating matter and ghost loops to reproduce minus the Alvarez-Gaum\'e--Witten physical chiral anomaly polynomial $\mathsf I_H$~\cite{AGW}.
+\end{zkmodule}
+
+\begin{calculation}[Universal one-loop obstruction across the fourteen holomorphic twists]\leavevmode\phantomsection\label{calc:phy-anomaly}
+Use odd parameters $\eta_j$ and Lie algebra elements $x_j$ to extract the multilinear coefficient of the gauge waves.
+Consider the fourteen purely holomorphic ($T=0$) gauge twists of~\cite{ESW} with gauge multiplet $(\mathbf A,\mathbf B)$, conjugate matter pairs $(\varphi,\varphi^\vee)$, and self-paired fields $\varphi_\circ$ in representations $\mathbb V$:
+\begin{equation*}
+\begin{gathered}
+\mathcal I\supset\tfrac12\langle\mathbf B,[\mathbf A,\mathbf A]\rangle+\sum_{\substack{\mathrm{pairs}}}\langle\varphi^\vee,\mathbf A\cdot\varphi\rangle+\sum_{\substack{\mathrm{self}}}\tfrac12\langle\varphi_\circ,\mathbf A\cdot\varphi_\circ\rangle,\\
+\mathbf A=\sum_{\substack{0\le j\le H\\\mathrm{legs}}}\eta_jx_j\ee^{p_j\cdot z},\qquad \mathsf o_1=[\eta_0\cdots\eta_H]\,O_1 .
+\end{gathered}
+\end{equation*}
+\step{1}{Unique one-loop polygon} By \eqref{eq:smallgraphs}, $\mathcal G_{H,0}(1)=\{C_{H+1}\}$ is a directed $\mathbb V$-loop attaching $H+1$ external gauge waves of conserved momenta $\sum_{\substack{0\le j\le H\\\mathrm{legs}}}p_j=0$ (Figure~\ref{fig:phy-polygon}), with momentum determinant $\Delta_p=\det(p_0,\dots,p_{H-1})$.
+
+\step{2}{Supertrace and polygon kernel} Summing permutations $s\in\mathfrak S_{H+1}$ weights each orientation by $\Str_{\mathbb V}(x_{s(0)}\cdots x_{s(H)})$ with $|\Aut C_{H+1}|=H+1$ for directed pairs and $2(H+1)$ for self-paired loops, while \eqref{eq:val-polygon} gives $\sgn(s)\mathcal K_{C_{H+1}}(p_s)=\frac{(-1)^H}{H!}\Delta_p$.
+
+\step{3}{Comparison with the physical chiral anomaly $\mathsf I_H$} Evaluating on diagonal Lie elements $x_j=x$ (writing $\Tr_{\mathbb V}:=\Tr_{\mathbb V}(x^{H+1})$) with loop prefactor $\varkappa_H=(-2\pi\ii)^{-H}$ ($H\le 5$) and comparing against the physical Weyl-fermion anomaly polynomial $\mathsf I_H=\frac12(\Tr_{\mathbb V_+}-\Tr_{\mathbb V_-})$~\cite{AGW} gives $\mathsf S_H=-\mathsf I_H$ identically across all fourteen twists:
+\begin{gather*}
+\mathsf o_1=(-1)^H\varkappa_H\Delta_p\,\mathsf S_H=\frac{\Delta_p\,\mathsf S_H}{(2\pi\ii)^H},\qquad
+\mathsf S_H=\sum_{\substack{\mathrm{pairs}}}\Str_{\mathbb V}+\frac12\sum_{\substack{\mathrm{self}}}\Str_{\mathbb V},\\
+\text{hCS on }\C^3:\quad \mathsf S_3=-\frac12\Tr_{\mathrm{adj}},\qquad \ii^{-3}\mathsf o_1=\frac{\Delta_p\,\Tr_{\mathrm{adj}}}{16\pi^3},
+\end{gather*}
+{\footnotesize
+\begin{equation}\label{eq:phy-anomaly}
+\begin{array}{lcll}
+\text{holomorphic twist~\cite{ESW}}&H&\text{BV supertrace }\mathsf S_H&\text{physical anomaly }\mathsf I_H\\\hline
+\text{2d }\mathcal N=(2,2);\ \mathcal N=(4,4);\ \mathcal N=(8,8)&1&0&0\\
+\text{2d }\mathcal N=(0,2),\ \text{chirals }\mathsf R,\ \text{Fermis }\mathsf R'&1&-\Tr_{\mathrm{adj}}+\Tr_{\mathsf R}-\Tr_{\mathsf R'}&\Tr_{\mathrm{adj}}-\Tr_{\mathsf R}+\Tr_{\mathsf R'}\\
+\text{2d }\mathcal N=(4,0),\ \text{hypers }\mathsf U&1&-2\Tr_{\mathrm{adj}}+\Tr_{\mathsf U}&2\Tr_{\mathrm{adj}}-\Tr_{\mathsf U}\\
+\text{2d }\mathcal N=(N_+,0)&1&-\tfrac{N_+}2\Tr_{\mathrm{adj}}&\tfrac{N_+}2\Tr_{\mathrm{adj}}\\
+\text{4d }\mathcal N=1,\ \text{chirals }\mathsf R&2&\Tr_{\mathsf R}-\Tr_{\mathrm{adj}}=\Tr_{\mathsf R}&-\Tr_{\mathsf R}\\
+\text{4d }\mathcal N=2,\ \text{hypers }\mathsf U;\ \ \text{4d }\mathcal N=4&2&\Tr_{\mathsf U}=0;\ \ 0&0\\
+\text{6d }\mathcal N=(1,0),\ \text{hypermultiplet }\mathsf U/\!\!/\fg&3&-\Tr_{\mathrm{adj}}+\tfrac12\Tr_{\mathsf U}&\Tr_{\mathrm{adj}}-\tfrac12\Tr_{\mathsf U}\\
+\text{6d }\mathcal N=(1,0),\ \text{BF presentation }\mathsf R/\fg&3&-\Tr_{\mathrm{adj}}+\Tr_{\mathsf R}&\Tr_{\mathrm{adj}}-\Tr_{\mathsf R}\\
+\text{6d }\mathcal N=(1,1)&3&0&0\\
+\text{8d }\mathcal N=1&4&-\Tr_{\mathrm{adj}}=0&0\\
+\text{10d},\ \text{hCS on }\C^5\ (\text{10d }\mathcal N=1)&5&-\tfrac12\Tr_{\mathrm{adj}}&\tfrac12\Tr_{\mathrm{adj}}
+\end{array}
+\qquad \rbox{\mathsf S_H=-\mathsf I_H}
+\end{equation}}
+\end{calculation}
+\origin{Momentum determinant $\Delta_p$ from the loop-voltage wedge and simplex volume $1/H!$ from $(\det R)^{-H}$ ($\det R=\sum_{\substack{0\le j\le H\\\mathrm{edges}}}t_{e_j}$), paired with the BV supertrace.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.86]
+\node[vx,label={[lab]above right:$0$}] (v0) at (0,0) {};
+\node[vx,label={[lab]above left:$1$}] (v1) at (1.95,0) {};
+\node[vx,label={[lab]below left:$2$}] (v2) at (1.95,1.75) {};
+\node[rt,label={[lab]below right:$3\ (v_*)$}] (v3) at (0,1.75) {};
+\draw[oe] (v0)--node[lab,below]{$e_0$}(v1);
+\draw[oe] (v1)--node[lab,right]{$e_1$}(v2);
+\draw[oe] (v2)--node[lab,above]{$e_2$}(v3);
+\draw[oe] (v3)--node[lab,left]{$e_3$}(v0);
+\draw[decorate,decoration={snake,amplitude=1.2pt,segment length=5pt},thick,MidnightBlue!80!black] (v0)--++(-0.65,-0.58) node[lab,anchor=north east]{$\eta_0x_0\ee^{p_0\cdot z}$};
+\draw[decorate,decoration={snake,amplitude=1.2pt,segment length=5pt},thick,MidnightBlue!80!black] (v1)--++(0.65,-0.58) node[lab,anchor=north west]{$\eta_1x_1\ee^{p_1\cdot z}$};
+\draw[decorate,decoration={snake,amplitude=1.2pt,segment length=5pt},thick,MidnightBlue!80!black] (v2)--++(0.65,0.58) node[lab,anchor=south west]{$\eta_2x_2\ee^{p_2\cdot z}$};
+\draw[decorate,decoration={snake,amplitude=1.2pt,segment length=5pt},thick,MidnightBlue!80!black] (v3)--++(-0.65,0.58) node[lab,anchor=south east]{$\eta_3x_3\ee^{p_3\cdot z}$};
+\node[font=\small,align=left,anchor=west] at (4.85,0.88) {$C_{H+1}$ illustrated at $H=3$ ($6\text{d}$, square $C_4$):\\[2pt]
+sources $\lambda_j=p_j$ ($j<H$), $\sum_{\substack{0\le j\le H\\\mathrm{legs}}}p_j=0$,\quad $\det R=\sum_{\substack{0\le j\le H\\\mathrm{edges}}}t_{e_j}$,\\[3pt]
+KCL: $J_{e_j}=\ell+\sum_{\substack{0\le r\le j\\\mathrm{prefix}}}p_r$ ($j<H$),\ $J_{e_H}=\ell$;\quad KVL: $\sum_{\substack{0\le j\le H\\\mathrm{edges}}}t_{e_j}J_{e_j}=0$.};
+\end{tikzpicture}
+\caption{The $(H+1)$-gon diagram $C_{H+1}\in\mathcal G_{H,0}(1)$ governing the one-loop BV master-equation obstruction $O_1$ across all purely holomorphic twists (\eqref{eq:phy-anomaly}).}\label{fig:phy-polygon}
+\end{figure}
+
+\begin{corollary}[Dimensional selection rules for master-equation anomalies]\leavevmode\phantomsection\label{cor:phy-anom}
+Across all $(H,T)$, the multi-loop BV obstructions $O_n$ of \eqref{eq:Q} satisfy:
+\begin{equation}\label{eq:phy-anom}
+\rbox{\begin{gathered}T\ge2:\ O_n=0\ \ (n\ge1);\qquad T=1:\ O_{2k+1}=0\ \ (k\ge0);\\
+T=0:\ \mathcal G_{H,0}(1)=\{C_{H+1}\},\quad \mathsf o_1=\frac{\Delta_p\,\mathsf S_H}{(2\pi\ii)^H},\quad \mathsf o_1=0\iff\mathsf I_H=0\ \ \text{(all $14$ twists)}\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Combine Corollary~\ref{cor:vanishing} ($T\ge 1$), Proposition~\ref{prop:small} ($T=0,n=1$), and $\mathsf S_H=-\mathsf I_H$ from Calculation~\ref{calc:phy-anomaly}.
+\end{proof}
+\origin{Vanishing of $\rho_n(R)^{\wedge T}$ for $T\ge 2$ and odd $n$ at $T=1$ (pushing the leading anomaly of $T=1$ theories such as 5d CS, 9d SYM, and 11d supergravity to two loops!), versus the polygon integral of $(\det R)^{-H}\bigwedge_{i=1}^H(C_{1e}\,\dd R^{ef}J_f^i)$ at $T=0$.}
+
+\subsection{\texorpdfstring{Two-loop theta kernels and two-loop anomalies ($T=0$ and $T=1$)}{Two-loop theta kernels and two-loop anomalies (T=0 and T=1)}}\label{sec:quant-two}
+
+\begin{proposition}[Enumeration of two-loop admissible graphs at $T=0$]\leavevmode\phantomsection\label{prop:G2}
+At $T=0$, let $p_{\le 3}(m)$ count partitions of $m$ into at most three non-negative parts. Then:
+\begin{equation}\label{eq:G2}
+\rbox{\begin{gathered}
+\mathcal G_{H,0}(2)=\big\{\Theta_{abc}:\ 1\le a\le b\le c\le H,\ \ a+b+c=2H+1\big\},\\
+|\mathcal G_{H,0}(2)|=p_{\le3}(H-1)=\Big\lfloor\frac{(H+2)^2}{12}+\frac12\Big\rfloor
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Substitute $D=H$ into \eqref{eq:smallgraphs} and map $(a,b,c)\mapsto(H-a,H-b,H-c)$, whose sum is $3H-(2H+1)=H-1$; the floor formula follows from partial fractions of $\prod_{j=1}^3(1-X^j)^{-1}$ (\Uref{prop:G2},~\cite{OEISp3}).
+\end{proof}
+\origin{Subgraph admissibility \eqref{eq:admissible} of $(\det R)^{-H}\bigwedge_{i,r}(C_{re}\,\dd R^{ef}J_f^i)$.}
+
+The chain lengths fix the number of interior momenta. To obtain the anomaly we still need the signed volume of their current map.
+\begin{theorem}[Closed-form theta-graph kernels at $T=0$]\leavevmode\phantomsection\label{thm:theta}
+For $\Theta_{abc}\in\mathcal G_{H,0}(2)$ with chain lengths $(a_1,a_2,a_3)=(a,b,c)$, orient each chain $k$ as $v_+\to(k,1)\to\dots\to(k,a_k-1)\to v_*$ with interior sources $\lambda_{k,j}$, list vertices as $(1,1),\dots,(3,c-1),v_+,v_*$, and order edges chain by chain. Define the mean vertex momentum $\bar\lambda_\star$ and determinant-splitting functional $\operatorname{Spl}$ (for vector tuples $\mathbf u,\mathbf v,\mathbf h$ in $\C^H$ with $|\mathbf u|+|\mathbf v|+|\mathbf h|=2H$):
+\begin{equation}\label{eq:theta-data}
+\begin{gathered}
+\bar\lambda_\star=\lambda_{v_+}+\sum_{\substack{1\le k\le 3,\,1\le j<a_k\\\mathrm{interior}}}\frac{a_k-j}{a_k}\,\lambda_{k,j},\\
+\operatorname{Spl}(\mathbf u;\mathbf v\,|\,\mathbf h)=\sum_{\substack{Y\subset\{1,\dots,|\mathbf h|\}\\|Y|=H-|\mathbf u|}}\sgn(Y,Y^{\mathrm c})\,\det(\mathbf u,\mathbf h_Y)\,\det(\mathbf v,\mathbf h_{Y^{\mathrm c}}).
+\end{gathered}
+\end{equation}
+Then the two-loop $T=0$ theta kernel evaluates to:
+\begin{equation}\label{eq:theta}
+\rbox{\mathcal K_{\Theta_{abc}}(\lambda;0)=(-1)^{\binom{H+1}2+ab}\,\frac{(H-a)!\,(H-b)!\,(H-c)!}{(H+1)!\,(a-1)!\,(b-1)!\,(c-1)!}\,\operatorname{Spl}\big(\bar\lambda_\star,\lambda_{1,\bullet};\,\bar\lambda_\star,\lambda_{2,\bullet}\,\big|\,\lambda_{3,\bullet}\big)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Parallel-chain currents and loop Jacobian} Applying \eqref{eq:spmove} between $v_+$ and $v_*$ expresses the entering chain currents as $J_k=\mathsf w_k\lambda_\star-\hat\lambda_k$ ($\lambda_\star=\lambda_{v_+}+\hat\lambda_1+\hat\lambda_2+\hat\lambda_3$, $\sum_{\substack{1\le k\le 3\\\mathrm{chains}}}\mathsf w_k=1$). Using cycle rows $(-1)^{b-1}(\mathbf 1_1-\mathbf 1_3)$ and $\mathbf 1_2-\mathbf 1_3$ in Lemma~\ref{lem:loop} gives $\Omega_{\Theta_{abc}}=(-1)^{(b-1)H+\binom H2}\dd^HJ_1\wedge\dd^HJ_2$, whose Jacobian in $(\mathsf w_1,\mathsf w_2,\sigma_{1,\bullet},\sigma_{2,\bullet},\sigma_{3,\bullet})$ factors as $(-1)^{a+b+H-1+(b-1)(H-a)}\mathsf w_1^{H-a}\mathsf w_2^{H-b}\mathsf w_3^{H-c}\operatorname{Spl}(\lambda_\star,\lambda_{1,\bullet};\lambda_\star,\lambda_{2,\bullet}\,|\,\lambda_{3,\bullet})$ (\Uref{thm:theta}, Steps~2--4).
+
+\step{2}{Simplex expectation and Dirichlet beta integral} Integrating uniformly over each chain simplex $1>\sigma_{k,1}>\dots>\sigma_{k,a_k-1}>0$ (volume $1/(a_k-1)!$, expectation $\mathbb E[\sigma_{k,j}]=\frac{a_k-j}{a_k}$) replaces $\lambda_\star$ by $\bar\lambda_\star$ via multilinearity (\Uref{thm:theta}, Step~5), while \eqref{eq:dirichlet} integrates $\mathsf w_1^{H-a}\mathsf w_2^{H-b}\mathsf w_3^{H-c}$ to $\frac{(H-a)!(H-b)!(H-c)!}{(H+1)!}$.
+\end{proof}
+\origin{Exact cancellation of $(\det R)^{-H}$ against the two-loop chain-current Jacobian of the loop-voltage wedge (note also $\SL_H$-covariance $\mathcal K_\Gamma(g\lambda;0)=(\det g)^n\mathcal K_\Gamma(\lambda;0)$, \Uref{lem:rank}).}
+
+\begin{lemma}[Antifield/matter weight bound and one-loop exactness criterion]\leavevmode\phantomsection\label{lem:weight}
+Suppose the BV field letters carry a non-negative grading $\mathrm{wt}\ge 0$ such that every propagator-paired couple $(a,b)$ satisfies $\mathrm{wt}(a)+\mathrm{wt}(b)=1$ and every monomial of $\mathcal I$ has $\mathrm{wt}\le 1$. Then for every $(H,T)$:
+\begin{equation}\label{eq:quant-weight}
+\rbox{\mathrm{wt}(O_n)\le1-n,\qquad \mathrm{wt}(Q_n\mathcal O)\le\mathrm{wt}(\mathcal O)-n;\qquad \mathrm{wt}\ge0\ \Longrightarrow\ O_n=0,\ \ Q_n\mathcal I=0\quad(n\ge2)}
+\end{equation}
+\end{lemma}
+\begin{proof}
+An $n$-loop connected graph with $k$ vertices and $|I|$ internal edges ($n=|I|-k+1$) removes weight $|I|$ while inserting weight at most $k$ on $O_n$ ($\mathrm{wt}(O_n)\le k-|I|=1-n$) and at most $\mathrm{wt}(\mathcal O)+k_n-|I|=\mathrm{wt}(\mathcal O)-n$ on $Q_n\mathcal O$; non-negativity $\mathrm{wt}\ge 0$ forces $O_n=0$ and $Q_n\mathcal I=0$ for all $n\ge 2$.
+\end{proof}
+\origin{Each contracted propagator edge inside $\prod_{e,i}(J_e^i)^{m_{e,i}}$ removes one unit of field weight (recovering one-loop exactness of holomorphic BF theories at $(1,0)$ and $(2,0)$,~\cite[Theorem~b-00465]{LLC}).}
+
+\begin{theorem}[Vanishing of two-loop $T=0$ cubic anomalies for $H\in\{2,3\}$]\leavevmode\phantomsection\label{thm:omega2}
+At $T=0$, let $\fg$ be a quadratic Lie superalgebra with invariant bilinear pairing $\langle\cdot,\cdot\rangle$, dual bases $\mathsf t_A,\mathsf t^A$, and cubic Chern--Simons-type interaction $\mathcal I=\frac16\int\langle\boldsymbol\Phi,[\boldsymbol\Phi,\boldsymbol\Phi]\rangle$ ($\boldsymbol\Phi$ odd). On external legs $x_i\in\fg$ of conserved momenta $\lambda_i$ ($1\le i\le 2H-2$, writing $\Delta_\lambda=\det(\lambda_1,\lambda_2,\lambda_3)$ at $H=3$ and $N_2=-(-1)^{\binom H2}(2\pi\ii)^{-2H}$), define the theta colour contraction $\mathfrak f_\Theta$ and polarized two-loop obstruction $\mathsf o_2$:
+\begin{equation}\label{eq:omega2-def}
+\begin{gathered}
+\ad_{x_{k,\bullet}}=\ad_{x_{k,1}}\cdots\ad_{x_{k,a_k-1}},\qquad \mathfrak f_\Theta(x)=\sum_{\substack{A,B,C\\\mathrm{basis}}}\langle\mathsf t^A,[\mathsf t^B,\mathsf t^C]\rangle\,\big\langle\ad_{x_{1,\bullet}}\mathsf t_A,[\ad_{x_{2,\bullet}}\mathsf t_B,\ad_{x_{3,\bullet}}\mathsf t_C]\big\rangle,\\
+\mathsf o_2=N_2\sum_{\substack{\Theta\in\mathcal G_{H,0}(2)\\\mathrm{shapes}}}\frac1{|\Aut\Theta|}\sum_{\substack{\tau\in\mathfrak S_{2H-2}\\\mathrm{legs}}}\sgn(\tau)\,\mathcal K_\Theta(\lambda_\tau;0)\,\mathfrak f_\Theta(x_\tau) .
+\end{gathered}
+\end{equation}
+Then the master-equation obstructions satisfy Wess--Zumino consistency $\sum_{\substack{a+b=n\\\mathrm{splits}}}Q_aO_b=0$, and at two loops:
+\begin{equation}\label{eq:omega2}
+\rbox{\begin{gathered}
+O_0=O_1=0\ \Longrightarrow\ Q_0O_2=0;\qquad H=1:\ \partial_x\mathsf o_2=0;\qquad H=2:\ \mathsf o_2=0;\\
+H=3:\ \ \mathsf o_2=-\frac{N_2}{1728}\,\Delta_\lambda^2\sum_{\substack{\tau\in\mathfrak{S}_{4}\\\mathrm{legs}}}\sgn(\tau)\,\mathfrak f_{\Theta_{133}}(x_\tau);\qquad \fg\ \text{reductive Lie algebra},\ H=3\ \Longrightarrow\ \mathsf o_2=0
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Wess--Zumino consistency and $H\le 2$} Evaluating \eqref{eq:phy-linf} on $K=(D-1)n+3$ copies of $\mathcal I$ yields $\sum_{\substack{a+b=n\\\mathrm{splits}}}Q_aO_b=0$ (\Uref{thm:omega2}, Step~2). At $H=1$, $\Theta_{111}$ carries zero external legs; at $H=2$, $\Theta_{122}$ carries two legs $\lambda,-\lambda$ of span rank $1<2$, so $\mathcal K_{\Theta_{122}}=0$ (\Uref{lem:rank}).
+
+\step{2}{Six-dimensional cancellation ($H=3$)} On $\mathcal G_{3,0}(2)=\{\Theta_{133},\Theta_{223}\}$, \eqref{eq:theta} gives $\operatorname{Spl}=0$ on $\Theta_{223}$ and $\mathcal K_{\Theta_{133}}=-\frac{1}{432}\Delta_\lambda^2$ ($|\Aut\Theta_{133}|=4$). The squared determinant is invariant under all four-leg permutations. Each cubic structure constant vanishes on a central input, so the antisymmetric colour tensor is supported on the semisimple part $\mathfrak s$ of $\fg$. Thus
+\begin{equation}
+\sum_{\substack{\tau\in\mathfrak{S}_{4}\\\mathrm{legs}}}\sgn(\tau)\mathfrak f_{\Theta_{133}}(x_\tau)
+\in (\Lambda^4\mathfrak s^*)^{\mathfrak s}\cong H^4_{\mathrm{CE}}(\mathfrak s)=0 .
+\end{equation}
+The last equality holds because all primitive Lie-algebra generators have odd degrees $2d_i-1\ge 3$~\cite{ChevalleyEilenberg}.
+\end{proof}
+\origin{Interplay between $\SL_3$-invariance of the loop-voltage wedge ($\Delta_\lambda^2$ even under $\mathfrak{S}_{4}$) and Chevalley--Eilenberg vanishing $H^4_{\mathrm{CE}}(\mathfrak s)=0$ of the colour factor.}
+
+\begin{corollary}[All-loop anomaly truncation in the weight class and even-loop vanishing on $\C^3$]\leavevmode\phantomsection\label{cor:anomall}
+(i) For every theory obeying Lemma~\ref{lem:weight} at any $(H,T)$, the master-equation obstruction terminates at one loop. (ii) For holomorphic Chern--Simons theory on $\C^3$ ($H=3,T=0$) with interaction \eqref{eq:omega2-def}:
+\begin{equation}\label{eq:anomall}
+\rbox{\begin{gathered}
+\text{(i)}\ \sum_{\substack{n\ge 0\\\mathrm{loops}}}\hbar^nO_n=O_0+\hbar\,O_1;\\
+\text{(ii)}\ \mathsf o_n=\Delta_\lambda^n\,\mathfrak c_n(x),\quad \mathfrak c_n(x_\tau)=\sgn(\tau)^{n+1}\mathfrak c_n(x),\quad \fg\ \text{reductive}\Longrightarrow\mathsf o_{2k}=0
+\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Part (i) is immediate from \eqref{eq:quant-weight}. For (ii), every $n$-loop graph in $\mathcal G_{3,0}(n)$ has $|V|=2n+2$, $|I|=3n+1$, and minimum degree $\ge 2$ (Step~1 of Proposition~\ref{prop:small}), forcing $|V_2|+ |V_3|=2n+2$ and $2|V_2|+3|V_3|=6n+2$, hence $|V_2|=4$ external legs at every loop order. Because $\C[(\C^3)^3]^{\SL_3}=\C[\Delta_\lambda]$, every $n$-loop kernel is a scalar multiple of $\Delta_\lambda^n$, which is even under $\mathfrak{S}_{4}$ whenever $n=2k$ is even, projecting $\mathfrak c_{2k}(x)$ into $(\Lambda^4\mathfrak s^*)^{\mathfrak s}=0$.
+\end{proof}
+\origin{Four-leg valence rigidity plus $\SL_3$-invariance of the loop-voltage wedge; at $n=3$, $O_0=O_2=0$ reduces Wess--Zumino consistency to the nonvanishing Ward relation $Q_2O_1+Q_0O_3=0$ evaluated in Section~\ref{sec:six}.}
+
+We now turn to $T=1$, where $O_1=0$ by \eqref{eq:phy-anom} so the two-loop theta graphs $\mathcal G_{H,1}(2)$ carry the primary quantum master-equation obstruction of 5d Chern--Simons theory ($H=2$), 9d twisted super Yang--Mills ($H=4$), and 11d twisted supergravity ($H=5$).
+
+\begin{proposition}[Enumeration of two-loop admissible graphs at $T=1$]\leavevmode\phantomsection\label{prop:G2T1}
+At $T=1$ ($D=H+1$), the admissible two-loop graphs coincide with $\mathcal G_{H+1,0}(2)$:
+\begin{equation}\label{eq:G2T1}
+\rbox{\begin{gathered}
+\mathcal G_{H,1}(2)=\mathcal G_{H+1,0}(2)=\big\{\Theta_{abc}:\ 1\le a\le b\le c\le H+1,\ \ a+b+c=2H+3\big\},\\
+|\mathcal G_{H,1}(2)|=p_{\le3}(H)=\Big\lfloor\frac{(H+3)^2}{12}+\frac12\Big\rfloor
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Replace $H$ by $D=H+1$ in Proposition~\ref{prop:G2}.
+\end{proof}
+\origin{Dependence of \eqref{eq:admissible} solely on total dimension $D=H+T$.}
+
+The real direction supplies the last two differentials through the Pfaffian. The remaining holomorphic determinant thus involves the interior sources alone.
+\begin{theorem}[Closed-form theta-graph kernels at $T=1$]\leavevmode\phantomsection\label{thm:thetaT1}
+For every $\Theta_{abc}\in\mathcal G_{H,1}(2)$ at $\kappa=0$ (retaining the chain labels and $\operatorname{Spl}$ functional of Theorem~\ref{thm:theta}, with $D=H+1$), the two-loop projective kernel evaluates to a rational multiple of $\pi\,\operatorname{Spl}(\lambda_{1,\bullet};\lambda_{2,\bullet}\,|\,\lambda_{3,\bullet})$:
+\begin{equation}\label{eq:thetaT1}
+\rbox{\begin{aligned}
+\mathcal K_{\Theta_{abc}}(\lambda;0)&=\frac{(-1)^{\binom H2+ab+1}}2\,\frac{\Gamma(H+\frac32-a)\,\Gamma(H+\frac32-b)\,\Gamma(H+\frac32-c)}{\Gamma(H+\frac32)\,(a-1)!\,(b-1)!\,(c-1)!}\,\operatorname{Spl}\big(\lambda_{1,\bullet};\lambda_{2,\bullet}\,\big|\,\lambda_{3,\bullet}\big)\\
+&=(-1)^{\binom H2+ab+1}\,\frac{2\pi\,(H+1)!}{(2H+2)!}\,\prod_{k=1}^3\frac{(2D-2a_k)!}{(D-a_k)!\,(a_k-1)!}\,\operatorname{Spl}\big(\lambda_{1,\bullet};\lambda_{2,\bullet}\,\big|\,\lambda_{3,\bullet}\big)
+\end{aligned}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Topological two-form $\rho_2(R)$ on the parallel simplex} In the parallel conductance weights $\mathsf w_k=t^{\mathrm{red}}/t^{\mathrm{ser}}_k$ ($\sum_{\substack{1\le k\le 3\\\mathrm{chains}}}\mathsf w_k=1$), the loop-resistance determinant is $\det R=(t^{\mathrm{red}})^2/(\mathsf w_1\mathsf w_2\mathsf w_3)$ and the normalized Pfaffian form evaluates to $\rho_2(R)=(\det R)^{-1/2}\Pf\big({-\tfrac12}\,\dd R\,R^{-1}\wedge\dd R\big)=\frac{\epsilon_\Theta\,\dd\mathsf w_1\wedge\dd\mathsf w_2}{2\sqrt{\mathsf w_1\mathsf w_2\mathsf w_3}}$ ($\epsilon_\Theta=(-1)^{b-1}$). Because $\rho_2(R)$ already saturates $\dd\mathsf w_1\wedge\dd\mathsf w_2$, $\Omega_{\Theta_{abc}}=(-1)^{(b-1)H+\binom H2}\rho_2(R)\wedge\dd^HJ_1\wedge\dd^HJ_2$ extracts solely the $\dd\sigma$-differentials of $J_1,J_2$, eliminating $\lambda_{v_+}$ and leaving the Jacobian $(-1)^{a+b+(b-1)(D-a)}\mathsf w_1^{D-a}\mathsf w_2^{D-b}\mathsf w_3^{D-c}\operatorname{Spl}(\lambda_{1,\bullet};\lambda_{2,\bullet}\,|\,\lambda_{3,\bullet})$ (\Uref{thm:thetaT1}, Steps~1--3).
+
+\step{2}{Half-integer Dirichlet integral} Integrating over the chain simplices gives $\prod_{k=1}^31/(a_k-1)!$, while \eqref{eq:dirichlet} integrates $\prod_{k=1}^3\mathsf w_k^{D-a_k-1/2}$ over $\{\mathsf w_1,\mathsf w_2>0,\mathsf w_1+\mathsf w_2<1\}$ to $\prod_{k=1}^3\Gamma(D-a_k+\frac12)/\Gamma(H+\frac32)$; Legendre's duplication formula $\Gamma(m+\frac12)=\frac{(2m)!\sqrt\pi}{4^m m!}$ extracts $\sqrt\pi^{\,3}/\sqrt\pi=\pi$ and yields the second line of \eqref{eq:thetaT1}.
+\end{proof}
+\origin{Half-integer beta exponents $(\mathsf w_1\mathsf w_2\mathsf w_3)^{-1/2}$ from $\rho_2(R)$ produce $\pi$, while interior chain differentials inside the loop-voltage wedge produce $\operatorname{Spl}$.}
+
+\begin{theorem}[Universal structure of the two-loop $T=1$ gauge anomaly; \status{P+C}]\leavevmode\phantomsection\label{thm:omega2T1}
+At $T=1$ and $\kappa=0$, for the cubic superfield interaction $\mathcal I$ of Theorem~\ref{thm:omega2} on $2H$ external legs $x_1,\dots,x_{2H}\in\fg$ of conserved momenta $\lambda_1,\dots,\lambda_{2H}$ and nonzero two-loop normalization $N^{(1)}_2\neq 0$ (determined explicitly at $H=2,4$ in Calculation~\ref{calc:quant-N2}):
+\begin{equation}\label{eq:omega2T1-def}
+\mathsf o_2=N^{(1)}_2\sum_{\substack{\Theta\in\mathcal G_{H,1}(2)\\\mathrm{shapes}}}\frac1{|\Aut\Theta|}\sum_{\substack{\tau\in\mathfrak S_{2H}\\\mathrm{legs}}}\sgn(\tau)\,\mathcal K_\Theta(\lambda_\tau;0)\,\mathfrak f_\Theta(x_\tau) ,
+\end{equation}
+the polarized two-loop obstruction satisfies:
+\begin{equation}\label{eq:omega2T1}
+\rbox{\begin{gathered}
+O_0=0\ \Longrightarrow\ Q_0O_2=0;\qquad \text{weight class of Lemma~\ref{lem:weight}}:\ O_2=0;\\
+H=0:\ \partial_x\mathsf o_2=0;\qquad \fg\ \text{Lie algebra},\ H=1\ \Longrightarrow\ \mathsf o_2=0;\\
+H=2:\ \ \mathsf o_2=\frac{\pi N^{(1)}_2}{240}\sum_{\substack{\tau\in\mathfrak{S}_{4}\\\mathrm{legs}}}\sgn(\tau)\,\det(\lambda_{\tau1},\lambda_{\tau2})\det(\lambda_{\tau3},\lambda_{\tau4})\,\big(2\,\mathfrak f_{\Theta_{223}}-3\,\mathfrak f_{\Theta_{133}}\big)(x_\tau);\\
+H=2,\ \fg\ \text{complex simple},\ \fg\not\cong\fsl_2\ \Longrightarrow\ [\mathsf o_2]\ne0\ \ (\text{proved in Theorem~\ref{thm:five-bare}})
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $O_1=0$ and $Q_1=0$ at $T=1$ (\eqref{eq:selection}, \eqref{eq:phy-anom}), Wess--Zumino consistency gives $Q_0O_2=-Q_2O_0=0$. At $H=1$, $\mathcal G_{1,1}(2)=\{\Theta_{122}\}$ has symmetric kernel $-\frac\pi3\lambda_{2,1}\lambda_{3,1}$ and symmetric colour contraction $\mathfrak f_{\Theta_{122}}(x_1,x_2)=\mathfrak f_{\Theta_{122}}(x_2,x_1)$, so $\mathfrak S_2$-antisymmetrization kills $\mathsf o_2$. At $H=2$, $\mathcal G_{2,1}(2)=\{\Theta_{133},\Theta_{223}\}$ ($|\Aut|=4$ each) has kernels $-\frac\pi{20}$ and $+\frac\pi{30}$ by \eqref{eq:thetaT1}, whose quotient by $|\Aut|=4$ gives $\frac\pi{240}(-3,2)$; nonvanishing in cohomology for every simple $\fg\not\cong\fsl_2$ is proved via Vogel's plane in Theorem~\ref{thm:five-bare}.
+\end{proof}
+\origin{Combination of the $\pi$-bearing theta kernels \eqref{eq:thetaT1} ($\rho_2(R)$ and loop-voltage forms) with the Lie colour contractions $\mathfrak f_{\Theta_{133}},\mathfrak f_{\Theta_{223}}$.}
+
+\begin{calculation}[Exact two-loop prefactor $N^{(1)}_2$ at $H=2$ and $H=4$; \status{C}]\leavevmode\phantomsection\label{calc:quant-N2}
+Evaluating the superfield Wick contractions on Cartan plane-wave test configurations for $\fg=\fsl_3$ at $T=1$ (with volume factor $v_H=(-1)^{\binom H2}(-2\ii)^H=2^H$, Berezin signs $(-1)_\xi=(-1)^{2H-1}$, $\sigma_W=-1$, and face constant $\tilde R=(-1)^{H/2}16^H$) fixes $N^{(1)}_2$:
+\begin{equation}\label{eq:quant-N2}
+\rbox{N^{(1)}_2=v_H^{-2}\,(-1)_\xi\,\sigma_W\,\tilde R\,(4\pi)^{-(2H+1)}=-\frac1{64\pi^5}\ \ (H=2,\ 5\text{d}),\qquad +\frac1{1024\pi^9}\ \ (H=4,\ 9\text{d})}
+\end{equation}
+\end{calculation}
+\origin{Calibration of the superfield heat-kernel normalization against $\rho_2(R)$ and the loop-voltage forms; reproduces $a^2=\frac{9}{256\pi^4}$ for 5d $\fsl_3$ CS (\S\ref{sec:five}) and fixes the 9d D8 coupling (\S\ref{sec:nine}).}
+
+\subsection{Half-space boundaries and one-loop anomaly inflow}\label{sec:phy-bdry}
+
+\begin{definition}[Neumann and Dirichlet reflection signs]\leavevmode\phantomsection\label{def:phy-bdryphys}
+For $T\ge 1$ with a single half-space boundary direction $\mathcal D_{\mathrm{bd}}=\{\alpha_\partial\}$ ($u=u^{\alpha_\partial}\ge 0$) and uniform reflection sign $\eta^{\alpha_\partial}_e\equiv\eta_\partial$ in Definition~\ref{def:bdry}, orienting matter edges from $e(0)=\varphi$ to $\varphi^\vee$ and gauge edges from $e(0)=\mathbf A$ to $\mathbf B$ matches the physical boundary conditions of~\cite{CDG}:
+\begin{equation}\label{eq:phy-bdryphys}
+\begin{array}{l|cc}
+\text{multiplet}&\text{Neumann }(\eta_\partial=-1)&\text{Dirichlet }(\eta_\partial=+1)\\\hline
+\text{matter pair }(\varphi,\varphi^\vee)&\varphi^\vee|_{u=0}=0&\varphi|_{u=0}=0\\
+\text{gauge multiplet }(\mathbf A,\mathbf B)&\mathbf B|_{u=0}=0&\mathbf A|_{u=0}=0
+\end{array}
+\end{equation}
+\end{definition}
+
+The polygon crosses the wall through its reflected images. Odd reflection parity fixes the factor multiplying the bulk amplitude.
+\begin{proposition}[Universal one-loop boundary polygon inflow]\leavevmode\phantomsection\label{prop:phy-bdrypoly}
+Let $T\ge 1$ with boundary data of Definition~\ref{def:phy-bdryphys}, $V_b^{\alpha_\partial}=V$ and one grounded vertex in every tangential direction, and $\kappa=0$. Writing $\Omega^{(H,T)}$ and $\Omega^{(H,T)}_\partial$ for the one-loop polygon forms without and with the boundary, and $\mathsf o^\partial_1$ for the resulting one-loop boundary anomaly (replacing $\Omega^{(H,0)}$ by $\Omega^{(H,1)}_\partial$ in Calculation~\ref{calc:phy-anomaly}):
+\begin{equation}\label{eq:phy-bdrypoly}
+\rbox{\begin{gathered}
+\Omega^{(H,T)}_\partial=\varsigma_H\,\frac{\eta_\partial}2\,\Omega^{(H,T-1)},\qquad \varsigma_H=(-1)^{H^2(H+1)/2};\\
+T=1:\ \ \mathsf o^\partial_1=\varsigma_H\,\frac{\eta_\partial}2\,\mathsf o_1;\qquad T\ge2:\ \ \Omega^{(H,T)}_\partial=0
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Along the boundary direction $\alpha_\partial$, summing the admissible odd-reflection cycle images of Theorem~\ref{thm:bdry} at uniform sign $\eta_e\equiv\eta_\partial$ gives
+\begin{equation}
+2^{-(H+1)}\,2^H\,\eta_\partial\,\frac{2}{\sqrt4}=\frac{\eta_\partial}{2}.
+\end{equation}
+Indeed, half of all image choices have odd parity, and for each the signed incidence determinant is $2$ (\Uref{prop:phy-bdrycycle}), while shuffling the boundary fiber past the $H$ holomorphic polygon directions contributes $(-1)^{\binom{H+1}{2}H+H(H+1)}=\varsigma_H$. At $T=1$ this multiplies Calculation~\ref{calc:phy-anomaly} by $\varsigma_H\eta_\partial/2$, whereas for $T\ge 2$ the remaining bulk real direction contributes $\rho_1=0$ by \eqref{eq:square}.
+\end{proof}
+\origin{Boundary image sum of the topological Pfaffian ($\to\frac{\eta_\partial}{2}$), explaining why $T=1$ bulk theories (whose bulk $O_1=0$) induce half-anomaly chiral algebras on $2H$-dimensional boundaries (whereas holomorphic directions admit no reflection boundary, \Uref{prop:phy-bdryhol}).}

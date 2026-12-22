@@ -1,0 +1,287 @@
+\section{Unified Schwinger representation: bulk, fixed and boundary vertices}\label{sec:representation}
+
+To treat bulk amplitudes, line/surface defect insertions, and boundary chiral algebras within a single theorem, we allow each coordinate direction $\alpha\in\{0,\dots,D-1\}$ to partition the vertex set independently into integrated bulk vertices $V^\alpha_b$ and position-fixed vertices $V^\alpha_f$, and allow real directions $\alpha\in\mathcal D_{\mathrm{bd}}$ to live on a half-line $[0,\infty)$ with Neumann or Dirichlet image reflections.
+
+\begin{definition}[Direction-wise fixed vertices and Schur-complement data]\leavevmode\phantomsection\label{def:fixed}
+Enumerate the $D=H+T$ fiber coordinates as $(X^0,\dots,X^{D-1}):=(u^1,\dots,u^T,\bar z_1,\dots,\bar z_H)$, assigning heat-kernel scaling weight $w_\alpha=\frac12$ to real slots $0\le\alpha<T$ ($\alpha=k-1$) and $w_\alpha=1$ to antiholomorphic slots $T\le\alpha<D$ ($\alpha=T+i-1$). Partition $V=V^\alpha_b\sqcup V^\alpha_f$ in each direction $\alpha\in\{0,\dots,D-1\}$, prescribe fixed positions $X^\alpha_f$, restore the root column in \eqref{eq:graph} before splitting $B=(B^\alpha_b\ B^\alpha_f)$, and decompose the nodal conductance matrix $\mathcal G^\alpha_{uv}=B^e{}_uG_{ef}B^f{}_v$ into blocks $(bb,bf,fb,ff)$. Allowing auxiliary antiholomorphic sources $\tilde\lambda_v\in\C^H$, define the source exponential, harmonic extension $\mathsf h_\alpha$, fixed-vertex Schur complement $\Sigma_\alpha$, relative loop matrix $C^\alpha$ (an integral basis of the kernel of $B_b^{\alpha\mathsf T}$), relative loop-resistance matrix $R_\alpha$, and relative Gaussian moment $\mathsf G_\alpha$ by:
+\begin{gather}
+\ee^{\mathrm{src}}=\prod_{\substack{\alpha\ \mathrm{hol}}}\ee^{\mathsf j_\alpha^{\mathsf T}z^\alpha_b+\tilde{\mathsf j}_\alpha^{\mathsf T}\bar z^\alpha_b}\prod_{\substack{\alpha\ \mathrm{real}}}\ee^{2\mathsf j_\alpha^{\mathsf T}u^\alpha_b},\notag\\
+\mathsf j_\alpha=(\lambda^i_v)_{v\in V^\alpha_b},\ \ \tilde{\mathsf j}_\alpha=(\tilde\lambda^i_v)_{v\in V^\alpha_b}\ \ (\alpha=T+i-1),\qquad \mathsf j_\alpha=(\ii\kappa^k_v)_{v\in V^\alpha_b}\ \ (\alpha=k-1),\notag\\
+\mathsf h_\alpha=-(\mathcal G^\alpha_{bb})^{-1}\mathcal G^\alpha_{bf},\qquad \Sigma_\alpha=\mathcal G^\alpha_{ff}-\mathcal G^\alpha_{fb}(\mathcal G^\alpha_{bb})^{-1}\mathcal G^\alpha_{bf},\qquad
+\bar J^\alpha=G\big(B_b(\mathcal G^\alpha_{bb})^{-1}\mathsf j_\alpha+(B_f+B_b\mathsf h_\alpha)X^\alpha_f\big),\notag\\
+C^\alpha B^\alpha_b=0,\qquad n_\alpha=|I|-|V^\alpha_b|,\qquad R_\alpha=C^\alpha R C^{\alpha\mathsf T},\notag\\
+\mathcal V^\alpha_r=C^\alpha_{re}\big((B_f\,\dd X^\alpha_f)^e-\dd R^{ef}\bar J^\alpha_f\big),\qquad
+\mathsf G_\alpha=\Big\langle\bigwedge_{r=1}^{n_\alpha}\big(\mathcal V^\alpha_r+\delta\mathcal V^\alpha_r\big)\Big\rangle,\notag\\
+\langle\delta\mathcal V^\alpha_r\,\delta\mathcal V^\alpha_s\rangle=-\tfrac12\big(\dd R_\alpha\,R_\alpha^{-1}\wedge\dd R_\alpha\big)_{rs}\ \ (\alpha\ \text{real}),\qquad \langle\delta\mathcal V^\alpha_r\,\delta\mathcal V^\alpha_s\rangle=0\ \ (\alpha\ \text{hol}),\notag\\
+\varsigma_{\mathrm{fix}}=(-1)^{\binom{|I|}2\binom D2+\sum_{\substack{\alpha<\alpha'\\\mathrm{pairs}}}n_\alpha|V^{\alpha'}_b|}\prod_{\alpha=0}^{D-1}\frac{\det(B_b^{\alpha\mathsf T}B^\alpha_b)}{\det\binom{B_b^{\alpha\mathsf T}}{C^\alpha}},\notag\\
+\Phi=\sum_{\substack{\alpha\ \mathrm{hol}}}\big[-z^{\alpha\mathsf T}_f\Sigma_\alpha\bar z^\alpha_f+\mathsf j_\alpha^{\mathsf T}\mathsf h_\alpha z^\alpha_f+\tilde{\mathsf j}_\alpha^{\mathsf T}(\mathcal G^\alpha_{bb})^{-1}\mathsf j_\alpha+\tilde{\mathsf j}_\alpha^{\mathsf T}\mathsf h_\alpha\bar z^\alpha_f\big]\notag\\
+\qquad+\sum_{\substack{\alpha\ \mathrm{real}}}\big[-u^{\alpha\mathsf T}_f\Sigma_\alpha u^\alpha_f+2\mathsf j_\alpha^{\mathsf T}\mathsf h_\alpha u^\alpha_f+\mathsf j_\alpha^{\mathsf T}(\mathcal G^\alpha_{bb})^{-1}\mathsf j_\alpha\big].\label{eq:fixedprop}
+\end{gather}
+Here $n_\alpha$ denotes the relative loop number in direction $\alpha$ when all vertices of $V^\alpha_f$ are grounded.
+\end{definition}
+
+The fixed vertices carry the boundary data. Integrating out the free potentials leaves one voltage form per relative loop.
+\begin{theorem}[Fixed-vertex fiber integration]\leavevmode\phantomsection\label{thm:fixed}
+Assume $\Gamma$ has no self-loops and every connected component of $\Gamma$ meets $V^\alpha_f$ for each $\alpha\in\{0,\dots,D-1\}$. At fixed Schwinger resistances $t\in\R^I_{>0}$, integrating the edge heat forms over the bulk fiber $X_b$ with unit-normalized Gaussian measures $\pi^{-1}\int_\C\ee^{-|z|^2}\,\dd^2z=\pi^{-1/2}\int_\R\ee^{-u^2}\,\dd u=1$ yields:
+\begin{equation}\label{eq:fixed}
+\rbox{\int_{X_b}\Big(\bigwedge_{e\in I}\mathsf P_e\Big)\ee^{\mathrm{src}}=\varsigma_{\mathrm{fix}}\prod_{\alpha=0}^{D-1}(\det R_\alpha)^{-w_\alpha}\;\ee^{\Phi}\;\mathsf G_0\wedge\mathsf G_1\wedge\dots\wedge\mathsf G_{D-1}}
+\end{equation}
+Specializing to pure bulk grounding $V^\alpha_f=\{v_*\}$ with $X_f=0$ and $\tilde\lambda=0$ recovers $\Omega^\kappa_\Gamma$ up to the universal exterior reordering sign $\varsigma^{\mathrm{ext}}$:
+\begin{equation*}
+\begin{gathered}
+V^\alpha_f=\{v_*\},\ X_f=0,\ \tilde\lambda=0:\quad \mathsf G_{k-1}=(-1)^n\mathsf G^k,\quad \mathsf G_{T+i-1}=(-1)^n\bigwedge_{r=1}^n\big(C_{re}\,\dd R^{ef}J_f^i\big),\\
+\text{\eqref{eq:fixed}}=\varsigma^{\mathrm{ext}}\,\Omega^\kappa_\Gamma,\qquad
+\varsigma^{\mathrm{ext}}=(-1)^{\binom{|I|}2\binom D2+nD+(|V|-1)\,n\binom D2}.
+\end{gathered}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+\step{1}{Top fiber differential} Fix a single coordinate direction, write $\theta^e=(B_b\,\dd X_b)^e+\varphi^e$ with $\varphi^e=(B_f\,\dd X_f)^e-\dd R^{ef}\bar J_f$, and set $Q=\binom{B_b^{\mathsf T}}{C}$. By the Kirchhoff forest identity $|\det Q|=\det(B_b^{\mathsf T}B_b)$, the top $\dd X_b$-component of $\bigwedge_{e\in I}\theta^e$ extracts as
+\begin{equation*}
+\Big(\bigwedge_{e\in I}\theta^e\Big)_{\mathrm{top}\ \dd X_b}=\frac{\det(B_b^{\mathsf T}B_b)}{\det Q}\,[\dd X_b]\wedge\bigwedge_{r=1}^{n_\alpha}(C\varphi)_r .
+\end{equation*}
+Shuffling $\bigwedge_{e\in I}\bigwedge_{\alpha=0}^{D-1}$ into $\bigwedge_{\alpha=0}^{D-1}\bigwedge_{e\in I}$ and moving all $[\dd X^\alpha_b]$ volume factors to the left produces the sign $(-1)^{\binom{|I|}2\binom D2+\sum_{\substack{\alpha<\alpha'\\\mathrm{pairs}}}n_\alpha|V^{\alpha'}_b|}$.
+
+\step{2}{Gaussian completion of the square} Since $\sum_{\substack{e\in I\\\mathrm{edges}}}|X_e|^2/t_e=X^{\mathsf T}\mathcal G\bar X$, completing the square in the bulk variables $X_b$ (writing $\mathcal G_{bb}=\mathcal G^\alpha_{bb}$, $\mathsf j=\mathsf j_\alpha$, $\tilde{\mathsf j}=\tilde{\mathsf j}_\alpha$) gives
+\begin{gather*}
+\int\ee^{-z_b^{\mathsf T}\mathcal G_{bb}\bar z_b+(\mathsf j-\mathcal G_{bf}\bar z_f)^{\mathsf T}z_b+(\tilde{\mathsf j}-\mathcal G_{bf}z_f)^{\mathsf T}\bar z_b}=\det\mathcal G_{bb}^{-1}\,\ee^{(\tilde{\mathsf j}-\mathcal G_{bf}z_f)^{\mathsf T}\mathcal G_{bb}^{-1}(\mathsf j-\mathcal G_{bf}\bar z_f)},\\
+\langle u_b\rangle=\mathcal G_{bb}^{-1}\mathsf j+\mathsf hu_f,\qquad \operatorname{Cov}(u_b)=\tfrac12\mathcal G_{bb}^{-1}.
+\end{gather*}
+In every holomorphic direction, the exponent is linear in $\tilde{\mathsf j}$, so antiholomorphic fluctuations have zero mutual covariance ($\langle\prod\bar z\rangle=\prod\langle\bar z\rangle$) and $\mathsf G^{\mathrm{hol}}_\alpha=\bigwedge_{r=1}^{n_\alpha}\mathcal V^\alpha_r$.
+
+\step{3}{Orthogonal cycle projector and real covariance} The symmetric projectors onto gradients and cycles, respectively, $\Pi_{\mathrm{grad}}=G^{1/2}B_b\mathcal G_{bb}^{-1}B_b^{\mathsf T}G^{1/2}$ and $\Pi_{\mathrm{cyc}}=R^{1/2}C^{\mathsf T}R_\alpha^{-1}CR^{1/2}$ satisfy $\Pi_{\mathrm{grad}}\Pi_{\mathrm{cyc}}=0$ by $CB_b=0$ and $\rk\Pi_{\mathrm{grad}}+\rk\Pi_{\mathrm{cyc}}=|I|$, so $\Pi_{\mathrm{grad}}+\Pi_{\mathrm{cyc}}=\mathbf 1_{|I|}$. Consequently, the fluctuating branch-current covariance projects onto $R_\alpha^{-1}$:
+\begin{equation*}
+\operatorname{Cov}(\bar J)=\tfrac12\big(G-C^{\mathsf T}R_\alpha^{-1}C\big),\qquad \langle\delta\mathcal V^\alpha_r\,\delta\mathcal V^\alpha_s\rangle=-\tfrac12\big(\dd R_\alpha\,R_\alpha^{-1}\wedge\dd R_\alpha\big)_{rs},
+\end{equation*}
+and Isserlis' identity \eqref{eq:isserlis} evaluates the real expectation to $\mathsf G_\alpha$.
+
+\step{4}{Determinant assembly and bulk specialization} Setting $K=(B_b,\ RC^{\mathsf T})$ yields $QK=\big(\begin{smallmatrix}B_b^{\mathsf T}B_b&*\\0&R_\alpha\end{smallmatrix}\big)$ and $K^{\mathsf T}GK=\operatorname{diag}(\mathcal G_{bb},R_\alpha)$, whence
+\begin{equation*}
+\det R_\alpha=\Big(\prod_{e\in I}t_e\Big)\det\mathcal G^\alpha_{bb},\qquad \Big(\prod_{e\in I}t_e^{-w_\alpha}\Big)(\det\mathcal G^\alpha_{bb})^{-w_\alpha}=(\det R_\alpha)^{-w_\alpha},
+\end{equation*}
+while the Gaussian exponents sum to $\Phi$. When $V^\alpha_f=\{v_*\}$, $X_f=0$, and $\tilde\lambda=0$, we obtain $\Phi=-\kappa_u^k(\mathcal G^{-1})^{uv}\kappa_{v,k}$, $R_\alpha=R$, and $\det Q=\det(B^{\mathsf T}B)>0$ by Definition~\ref{def:cycles}; matching this direction ordering gives
+\begin{equation*}
+\begin{gathered}
+\bar J^{T+i-1}=J^i,\quad \bar J^{k-1}=\ii J_\kappa^k,\quad \mathcal V^{T+i-1}_r=-C_{re}\,\dd R^{ef}J_f^i,\quad \mathcal V^{k-1}_r=-\ii C_{re}\,\dd R^{ef}J_{\kappa,f}^k,\\
+\varsigma_{\mathrm{fix}}=(-1)^{\binom{|I|}2\binom D2+(|V|-1)n\binom D2}=(-1)^{nD}\varsigma^{\mathrm{ext}},
+\end{gathered}
+\end{equation*}
+completing the proof.
+\end{proof}
+\origin{The product $\prod_{\alpha=0}^{D-1}(\det R_\alpha)^{-w_\alpha}$ produces $(\det R)^{-H-T/2}$, while $\mathsf G_\alpha$ supplies the loop-voltage wedge $\bigwedge_{r=1}^n(C_{re}\,\dd R^{ef}J_f^i)$ in holomorphic directions and $\mathsf G^k$ in topological directions.}
+The bulk specialization and the fixed chain in $\C^3$ illustrate how grounding changes the relative loop number (\Uref{calc:controls}, \Uref{cor:T2limit}, \Uref{calc:fixedcount}).
+
+\begin{definition}[Half-space boundary directions and reflected incidence matrices]\leavevmode\phantomsection\label{def:bdry}
+Select a subset $\mathcal D_{\mathrm{bd}}\subseteq\{\alpha:\ w_\alpha=\frac12\}$ of real directions constrained to the half-line $u^\alpha_v\in[0,\infty)$ for $v\in V^\alpha_b$, equipped with scalar reflection signs $\eta^\alpha\in\{\pm 1\}^I$ (for the oriented matter propagator from $\varphi$ to $\varphi^\vee$, $-1$ selects Neumann and $+1$ Dirichlet). For image-choice vectors $o=(o^\alpha)\in(\{\pm 1\}^I)^D$ with $o^\alpha\equiv 1$ whenever $\alpha\notin\mathcal D_{\mathrm{bd}}$, define the signed incidence matrix $B^o$, half-space heat propagator $\mathsf P^{\mathrm{bd}}_e$, and admissible image set $\mathcal S_{\mathrm{adm}}$ by:
+\begin{equation}\label{eq:bdryprop}
+\begin{gathered}
+(B^o)^e{}_v=\delta_{v,e(0)}-o_e\,\delta_{v,e(1)},\qquad \mathcal H_t(x)=t^{-1/2}\ee^{-x^2/t}\Big(\dd x-\frac xt\,\dd t\Big),\qquad \mathsf P^{\mathrm{bd}}_e=p^0_e\wedge\dots\wedge p^{D-1}_e,\\
+p^\alpha_e=\mathcal H_{t_e}\big((B^{+}u^\alpha)^e\big)+\eta^\alpha_e\,\mathcal H_{t_e}\big((B^{-}u^\alpha)^e\big)\ \ (\alpha\in\mathcal D_{\mathrm{bd}}),\qquad
+p^\alpha_e=\text{factor $\alpha$ of }\mathsf P_e\text{ in \eqref{eq:propagator}}\ \ (\alpha\notin\mathcal D_{\mathrm{bd}}),\\
+\chi^\alpha_v=(-1)^{|\{e:\,e(0)=v\}|}\prod_{\substack{e\ni v\\\mathrm{incident}}}\eta^\alpha_e,\qquad
+\gamma^\alpha_v=\tfrac12\big(\ee^{2\ii\kappa^\alpha_vu^\alpha_v}-\chi^\alpha_v\,\ee^{-2\ii\kappa^\alpha_vu^\alpha_v}\big),\\
+\ee^{\mathrm{src}}_{\mathrm{bd}}=\ee^{\mathrm{src}}\big|_{\ee^{2\ii\kappa^\alpha_vu^\alpha_v}\to\gamma^\alpha_v\ (\alpha\in\mathcal D_{\mathrm{bd}})},\qquad
+\eta(o)=\prod_{\alpha\in\mathcal D_{\mathrm{bd}}}\ \prod_{\substack{e\in I:\,o^\alpha_e=-1\\\mathrm{reflected}}}\eta^\alpha_e,\\
+\mathcal S_{\mathrm{adm}}=\big\{o:\ \mathcal G^o_{\alpha,bb}:=(B^{o^\alpha}_b)^{\mathsf T}G B^{o^\alpha}_b\succ0\ \ \forall\alpha\big\},\qquad
+\varsigma^o_{\mathrm{fix}},\ \Phi^o,\ \mathsf G^o_\alpha:\ \text{Definition~\ref{def:fixed} with }B\to B^{o^\alpha},\\
+D^o_\alpha:=\Big(\prod_{e\in I}t_e\Big)\det\mathcal G^o_{\alpha,bb}=(\mathsf e^o_\alpha)^2\det R^o_\alpha,\qquad
+\mathsf e^o_\alpha=\frac{\det(B^{o\mathsf T}_bB^o_b)}{\det\binom{B^{o\mathsf T}_b}{C^o_\alpha}}\in\Q^\times .
+\end{gathered}
+\end{equation}
+Here $B^\pm$ denotes $B^o$ at uniform $o\equiv\pm 1$, so $(B^+u)^e=u^{e(0)}-u^{e(1)}$ is the direct chord and $(B^-u)^e=u^{e(0)}+u^{e(1)}$ is the reflected chord to the mirror image across $u=0$.
+\end{definition}
+
+An image contributes precisely when the signed incidence matrix removes every free translation. The reflection parity then determines the integration factor.
+\begin{theorem}[Half-space boundary image representation]\leavevmode\phantomsection\label{thm:bdry}
+Assume $\Gamma$ has no self-loops, $t\in\R^I_{>0}$ is fixed, and $u^\alpha_f\in\R$. Integrating over $[0,\infty)^{V^\alpha_b}$ (for $\alpha\in\mathcal D_{\mathrm{bd}}$) and over the remaining bulk coordinates with normalized measure $\dd\mu=\prod_{v\in V^\alpha_b}\pi^{-1/2}\dd u^\alpha_v$ yields the finite admissible-image expansion:
+\begin{equation}\label{eq:bdry}
+\rbox{\int_{X_b}\Big(\bigwedge_{e\in I}\mathsf P^{\mathrm{bd}}_e\Big)\ee^{\mathrm{src}}_{\mathrm{bd}}=2^{-\sum_{\substack{\alpha\in\mathcal D_{\mathrm{bd}}\\\mathrm{bd\ dirs}}}|V^\alpha_b|}\sum_{\substack{o\in\mathcal S_{\mathrm{adm}}\\\mathrm{images}}}\eta(o)\,\varsigma^o_{\mathrm{fix}}\prod_{\alpha=0}^{D-1}(D^o_\alpha)^{-w_\alpha}\;\ee^{\Phi^o}\;\mathsf G^o_0\wedge\dots\wedge\mathsf G^o_{D-1}}
+\end{equation}
+An image assignment $o$ belongs to $\mathcal S_{\mathrm{adm}}$ precisely when, for every direction $\alpha$, each connected component of $\Gamma$ disjoint from $V^\alpha_f$ contains at least one cycle with $\prod_{e}o^\alpha_e=-1$. When $\mathcal D_{\mathrm{bd}}=\varnothing$, \eqref{eq:bdry} reduces directly to \eqref{eq:fixed}.
+\end{theorem}
+\begin{proof}
+\step{1}{Reflection parity of image terms} Expanding each boundary factor $p^\alpha_e$ splits $\bigwedge_{e\in I}\mathsf P^{\mathrm{bd}}_e=\sum_{\substack{o\\\mathrm{signs}}}\eta(o)\bigwedge_{e\in I}\mathsf P^o_e$, where $\mathsf P^o_e$ replaces $p^\alpha_e$ by $\mathcal H_{t_e}((B^{o^\alpha}u^\alpha)^e)$. Reflecting a single vertex $R_v:u^\alpha_v\mapsto -u^\alpha_v$ flips $o_e\mapsto o'_e=-o_e$ on edges incident to $v$; because $\mathcal H_t(-x)=-\mathcal H_t(x)$, we obtain
+\begin{equation*}
+R_v^*\mathcal H_{t_e}\big((B^ou)^e\big)=(-1)^{[v=e(0)]}\mathcal H_{t_e}\big((B^{o'}u)^e\big),\quad
+\eta(o')=\eta(o)\prod_{\substack{e\ni v\\\mathrm{incident}}}\eta^\alpha_e,\quad R_v^*\Big(\bigwedge_{e\in I}\mathsf P^{\mathrm{bd}}_e\Big)=\chi^\alpha_v\bigwedge_{e\in I}\mathsf P^{\mathrm{bd}}_e .
+\end{equation*}
+
+\step{2}{Even integrand on the unfolded line} Writing $\bigwedge_{e\in I}\mathsf P^{\mathrm{bd}}_e=\sum_{\substack{\omega\\\mathrm{forms}}}f_\omega\,[\dd X_b]\wedge\omega+(\text{lower degree in }\dd u^\alpha_b)$, the reflection pullbacks $R_v^*[\dd u^\alpha_b]=-[\dd u^\alpha_b]$ and $R_v^*\omega=\omega$ imply
+\begin{equation*}
+f_\omega\circ R_v=-\chi^\alpha_v\,f_\omega,\qquad \gamma^\alpha_v\circ R_v=-\chi^\alpha_v\,\gamma^\alpha_v\quad\Longrightarrow\quad f_\omega\,\gamma^\alpha_v\ \text{is even in }u^\alpha_v .
+\end{equation*}
+
+\step{3}{Unfolding the orthant $[0,\infty)^{V^\alpha_b}$ to $\R^{V^\alpha_b}$} Expanding the product of reflected source factors and substituting $u\mapsto\rho u$ unfolds the half-space integral onto the full real fiber:
+\begin{gather*}
+\prod_{v\in V^\alpha_b}\gamma^\alpha_v=2^{-|V^\alpha_b|}\sum_{\substack{\rho\in\{\pm 1\}^{V^\alpha_b}\\\mathrm{orthants}}}\prod_{v:\,\rho_v=-1}(-\chi^\alpha_v)\,\ee^{2\ii(\rho\kappa^\alpha)^{\mathsf T}u^\alpha_b},\\
+\int_{[0,\infty)^{V^\alpha_b}}f_\omega\prod_{v\in V^\alpha_b}\gamma^\alpha_v\,\dd\mu=2^{-|V^\alpha_b|}\int_{\R^{V^\alpha_b}}f_\omega\prod_{v\in V^\alpha_b}\gamma^\alpha_v\,\dd\mu=2^{-|V^\alpha_b|}\int_{\R^{V^\alpha_b}}f_\omega\,\ee^{2\ii\kappa^{\alpha\mathsf T}u^\alpha_b}\,\dd\mu .
+\end{gather*}
+
+\step{4}{Signed-incidence rank criterion} The kernel $\ker B^o_b=\{x:\ x^{e(0)}=o_ex^{e(1)},\ x|_{V_f}=0\}$ is nontrivial whenever a component disjoint from $V_f$ carries trivial $\Z/2$-holonomy ($o\notin\mathcal S_{\mathrm{adm}}$), forcing all maximal minors of $B^o_b$ and hence $f^o_\omega$ to vanish; conversely, $o\in\mathcal S_{\mathrm{adm}}$ implies $\ker B^o_b=0$ and $\mathcal G^o_{\alpha,bb}\succ 0$.
+
+\step{5}{2-adic determinant factor $\mathsf e^o_\alpha$ and assembly} Setting $Q=\binom{B^{o\mathsf T}_b}{C^o}$ and $K=(B^o_b,\ RC^{o\mathsf T})$ repeats Step~1 of Theorem~\ref{thm:fixed} with the rational index factor $\mathsf e^o_\alpha$ (which can carry powers of $2$ because $B^o_b$ need not be unimodular):
+\begin{equation*}
+\begin{gathered}
+\Big(\bigwedge_{e\in I}\theta^{o,e}\Big)_{\mathrm{top}\ \dd X_b}=\mathsf e^o\,[\dd X_b]\wedge\bigwedge_{r=1}^{n_\alpha}(C^o\varphi)_r,\\
+\det Q\det K=\det(B_b^{o\mathsf T}B^o_b)\det R^o_\alpha,\qquad (\det K)^2=\Big(\prod_{e\in I}t_e\Big)\det\mathcal G^o_{bb}\det R^o_\alpha .
+\end{gathered}
+\end{equation*}
+Thus $(\mathsf e^o_\alpha)^2\det R^o_\alpha=D^o_\alpha$, and applying Steps~2--4 of Theorem~\ref{thm:fixed} term by term over $o\in\mathcal S_{\mathrm{adm}}$ yields \eqref{eq:bdry}.
+\end{proof}
+\origin{The topological loop Pfaffian along half-space directions splits into an admissible image sum weighted by $\eta(o)\,(D^o_\alpha)^{-1/2}\mathsf G^o_\alpha$ (Figure~\ref{fig:bdry}).}
+For the directed bubble in Figure~\ref{fig:bdry}, take $\kappa=0$ and the same sign $\eta$ on both edges. The two opposite-sign image assignments give the real factor $2^{-2}(2\eta)\,2/\sqrt4=\eta/2$ in \eqref{eq:bdry} (\Uref{calc:bdry}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.02]
+
+\draw[thick] (0,-1.15)--(0,1.15);
+\node[lab,above] at (0,1.15) {$u=0$};
+\node[vx,label=above:{\small$0$}] (a) at (1.25,0.52) {};
+\node[vx,label=below:{\small$1$}] (b) at (2.85,-0.52) {};
+\draw[oe] (a) to[bend left=38] node[lab,above right]{$e_0$} (b);
+\draw[oe] (b) to[bend left=38] node[lab,below left]{$e_1$} (a);
+\node[circle,draw=black!70,densely dashed,inner sep=2.2pt,label=above:{\small$\bar 0$}] (ai) at (-1.25,0.52) {};
+\node[circle,draw=black!70,densely dashed,inner sep=2.2pt,label=below:{\small$\bar 1$}] (bi) at (-2.85,-0.52) {};
+\draw[dashed,BurntOrange!85!black,thick] (a)--(bi);
+\draw[dashed,MidnightBlue!80!black,thick] (b)--(ai);
+\node[font=\small,align=left,anchor=west] at (3.45,0) {$o=(+,-),\qquad \det B^o=2$\\[4pt]$(B^ou)^{e_0}=u_0-u_1$\\[3pt]$(B^ou)^{e_1}=u_1+u_0$};
+\end{tikzpicture}
+\caption{Method of images for the half-space bubble (\Uref{calc:bdry}, \eqref{eq:bdry}): reflecting vertices $0,1$ across the boundary $u=0$ produces mirror vertices $\bar 0,\bar 1$ at $-u_v$; an edge with $o_e=-1$ connects a bulk vertex to the mirror partner of its endpoint, rendering $\mathcal G^o_{bb}\succ 0$ when the cycle carries odd reflection holonomy $\prod_e o_e=-1$.}\label{fig:bdry}
+\end{figure}
+
+\begin{definition}[Physical graph weight; imported~\cite{LLC,GKW,WangWilliams}; \status{S}]\leavevmode\phantomsection\label{ax:weight}
+With regulated edge propagators $\int_\varepsilon^L\mathsf P_e$ and per-loop normalization constant $c_{H,T}$ from Definition~\ref{ax:propagator} \eqref{eq:cHT-def}, the physical $n$-loop amplitude weight of $\Gamma$ is related to the cutoff kernel $\mathcal K^{\varepsilon,L}_\Gamma$ by:
+\begin{equation}\label{eq:weight}
+\mathcal F^{\varepsilon,L}_\Gamma=(-1)^{\frac{n(n+1)}2}c_{H,T}^{\,n}\,\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m).
+\end{equation}
+\end{definition}
+\origin{Matches the superfield sign $(-1)^{n(n+1)/2}$ across four dimensions ($H=2$,~\cite{LLC}), six dimensions ($H=3$, \S\ref{sec:six}), and eleven dimensions ($H=5,T=1$,~\cite{RaghavendranSaberiWilliams}).}
+
+A decisive simplification occurs when we change coordinates from edge resistances $t_e$ to the holomorphic loop currents $\ell^{r,i}$: the Jacobian of the loop-voltage wedge produces $(\det R)^H$, cancelling $(\det R)^{-H}$ identically!
+
+\begin{lemma}[Cancellation of $(\det R)^{-H}$ against the loop-current Jacobian]\leavevmode\phantomsection\label{lem:loop}
+Decompose the ohmic branch current as $J_e^i=J_e^{0,i}+C_{re}\ell^{r,i}$, where $J_e^{0,i}$ is any $t$-independent flow satisfying $B^e{}_vJ_e^{0,i}=\lambda_v^i$ and $\ell^r\in\C^H$ ($1\le r\le n$) are the fundamental loop currents, with $\dd^H\ell^r=\dd\ell^{r,1}\wedge\dots\wedge\dd\ell^{r,H}$. Then:
+\begin{equation}\label{eq:loop}
+\rbox{\begin{gathered}(\det R)^{-H}\bigwedge_{i=1}^H\bigwedge_{r=1}^n\big(C_{re}\,\dd R^{ef}J_f^i\big)=\epsilon(n,H)\bigwedge_{r=1}^n\dd^H\ell^r,\\ \epsilon(n,H)=(-1)^{nH+\binom n2\binom H2},\quad \Omega_\Gamma=\epsilon(n,H)\,\rho_n(R)^{\wedge T}\wedge\bigwedge_{r=1}^n\dd^H\ell^r\end{gathered}}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Kirchhoff's voltage law $C_{re}R^{ef}J_f^i=C_{re}B^e{}_u(\mathcal G^{-1})^{uv}\lambda_v^i=0$ holds identically in $t$. Taking the exterior derivative in $t$ and using $\dd J_f^i=C_{sf}\,\dd\ell^{s,i}$ gives
+\begin{equation*}
+C_{re}\,\dd R^{ef}J_f^i=-C_{re}R^{ef}\dd J_f^i=-C_{re}R^{ef}C_{sf}\,\dd\ell^{s,i}=-R_{rs}\,\dd\ell^{s,i}.
+\end{equation*}
+Wedging over $r=1,\dots,n$ in each holomorphic coordinate $i=1,\dots,H$ extracts $\det(-R)=(-1)^n\det R$ per coordinate:
+\begin{equation*}
+\bigwedge_{i=1}^H\bigwedge_{r=1}^n\big(C_{re}\,\dd R^{ef}J_f^i\big)=\big((-1)^n\det R\big)^H\bigwedge_{i=1}^H\bigwedge_{r=1}^n\dd\ell^{r,i}=(-1)^{nH+\binom n2\binom H2}(\det R)^H\bigwedge_{r=1}^n\dd^H\ell^r ,
+\end{equation*}
+which cancels $(\det R)^{-H}$ and yields \eqref{eq:loop}.
+\end{proof}
+\origin{The loop-resistance determinant $(\det R)^{-H}$ cancels against the Jacobian of $\bigwedge_{i,r}(C_{re}\,\dd R^{ef}J_f^i)$; at $T=0$, $\Omega_\Gamma$ is the signed pullback of the loop-current volume $\bigwedge_{r=1}^n\dd^H\ell^r$ along $t\mapsto\ell(t)$, recovering the operatope picture~\cite{Operatope}.}
+
+We now prove that on every Laman-admissible graph, the regulated boundary integral $\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)$ converges as $\varepsilon\downarrow 0$ to an infrared-cutoff-independent limit in which all topological momenta $\kappa$ drop out.
+
+\begin{theorem}[Ultraviolet convergence and decoupling of topological momentum]\leavevmode\phantomsection\label{thm:uv}
+For every connected admissible graph $\Gamma\in\mathcal G_{H,T}(n)$ ($n\ge 1$, $T\ge 0$), balanced external momenta $\lambda,\kappa$, finite insertion word $m$, and infrared scale $0<L\le\infty$:
+\begin{equation}\label{eq:uv}
+\rbox{\lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m)=\mathcal K_\Gamma(\lambda;m)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Facet decomposition} Because $(\prod_{e,i}(J_e^i)^{m_{e,i}})\Omega^\kappa_\Gamma=\mathsf d(t)\,\iota_E\bigwedge_{e=0}^{|I|-1}\dd t_e$ is horizontal for every $\kappa$ (the voltage law annihilates the means under $\iota_E$, and the two contractions of the covariance cancel) and its $\dd t_e$-cofactor on the facet $\{t_e=\varepsilon\}$ is $(-1)^e\varepsilon\,\mathsf d(t)$ (Figure~\ref{fig:cycles}, right), the boundary integral decomposes as
+\begin{equation}\label{eq:face}
+\mathcal K^{\varepsilon,L}_\Gamma=\sum_{\substack{e\in I\\\mathrm{facets}}}\int_{\{t_e=\varepsilon\}\cap[\varepsilon,L]^I}\varepsilon\,\mathsf d(t)\prod_{f\neq e}\dd t_f .
+\end{equation}
+
+\step{2}{Radial scaling} Parametrize $t=rs$ with $\max_{e\in I}s_e=1$, so $r=\varepsilon/\min_{e\in I}s_e$, and write $P_{\mathrm J}(s):=\kappa_u^k(\mathcal G(s)^{-1})^{uv}\kappa_{v,k}$. In any Isserlis term of $\bigwedge_{k=1}^T\mathsf G^k$ containing $j$ unpaired topological slots (each carrying a mean $\ii\,C_{re}\,\dd R^{ef}J_{\kappa,f}^k$), homogeneity \eqref{eq:scaling} and $|I|-1=nD$ yield the radial factor
+\begin{equation}\label{eq:rscale}
+r^{|I|-1-n(H+T/2)-(nT-j)/2}\,\ee^{-rP_{\mathrm J}(s)}=r^{j/2}\,\ee^{-rP_{\mathrm J}(s)} .
+\end{equation}
+
+\step{3}{Hepp sector blow-up} Partition into the $|I|!$ sectors $s_{e_1}\le\dots\le s_{e_{|I|}}=1$ and introduce ratio coordinates $x_k=s_{e_k}/s_{e_{k+1}}\in(0,1]$ with nested edge prefixes $F_k=\{e_1,\dots,e_k\}$. Adding edges in increasing order whenever they connect distinct components produces a spanning tree whose complement meets each prefix in exactly $h(F_k)$ edges. Its cotree monomial bounds $\det R(s)$ from below:
+\begin{equation}\label{eq:sector}
+\det R(s)\ge\prod_{k=1}^{|I|-1}x_k^{h(F_k)},\qquad
+\Big|\frac{\partial(s_{e_1},\dots,s_{e_{|I|-1}})}{\partial(x_1,\dots,x_{|I|-1})}\Big|=\prod_{k=1}^{|I|-1}x_k^{k-1}.
+\end{equation}
+
+\step{4}{Uniform current and projector bounds} Expressing ohmic currents as spanning-tree convex combinations and using the orthogonal projector $\Pi=s^{1/2}C^{\mathsf T}R(s)^{-1}Cs^{1/2}$ ($\Pi^2=\Pi=\Pi^{\mathsf T}$) gives uniform bounds across the sector:
+\begin{equation}\label{eq:currentbound}
+\begin{gathered}|J^i_e|\le\sum_{\substack{v\neq v_*\\\mathrm{vertices}}}|\lambda^i_v|,\qquad |J^k_{\kappa,e}|\le\sum_{\substack{v\neq v_*\\\mathrm{vertices}}}|\kappa^k_v|,\qquad
+\big|(C^{\mathsf T}R(s)^{-1}C)_{ef}\big|\le\frac{1}{\sqrt{s_es_f}},\\
+r^{j/2}\ee^{-rP_{\mathrm J}(s)}\prod_{\substack{e\ \mathrm{unpaired}}}|J_{\kappa,e}|\le\Big\lceil\frac j2\Big\rceil!\prod_{\substack{e\ \mathrm{unpaired}}}s_e^{-1/2}.\end{gathered}
+\end{equation}
+
+\step{5}{Positivity of sector exponents} Any nonvanishing minor $\det C_{[:,S]}\neq 0$ corresponds to a cotree $S$, which intersects $F_k$ in at least $h(F_k)$ edges. Since the $H$ holomorphic blocks occupy disjoint edge sets, at most $k-H\,h(F_k)$ real topological slots lie in $F_k$. Invoking the local admissibility bound \eqref{eq:local} gives
+\begin{equation}\label{eq:exponent}
+\big(\text{exponent of }x_k\big)+1\ \ge\ k-\Big(H+\frac T2\Big)h(F_k)-\frac12\big(k-H\,h(F_k)\big)=\frac12\big(k-Dh(F_k)\big)\ \ge\ \frac12 .
+\end{equation}
+
+\step{6}{Dominated convergence} By \eqref{eq:exponent}, the integrable majorant $\mathrm{const}\cdot\prod_{k=1}^{|I|-1}x_k^{-1/2}$ dominates every sector uniformly in $\varepsilon$. As $\varepsilon\downarrow 0$ ($r\downarrow 0$), $r^{j/2}\ee^{-rP_{\mathrm J}(s)}\to\delta_{j0}$, killing every $j\ge 1$ topological-momentum term and leaving the $\kappa=0$ projective integral $\mathcal K_\Gamma(\lambda;m)$, while for finite $L<\infty$ the infrared complement vanishes as
+\begin{equation*}
+\int_{\prod_kx_k<\varepsilon/L}\prod_{k=1}^{|I|-1}x_k^{-1/2}\,\dd^{|I|-1}x\le\Big(\frac\varepsilon L\Big)^{1/4}\prod_{k=1}^{|I|-1}\int_0^1x_k^{-3/4}\,\dd x_k=4^{|I|-1}\Big(\frac\varepsilon L\Big)^{1/4}\longrightarrow 0.\qedhere
+\end{equation*}
+\end{proof}
+\origin{As $\varepsilon\downarrow 0$, both the Joule damping factor $\ee^{-\kappa_u^k(\mathcal G^{-1})^{uv}\kappa_{v,k}}$ and the topological loop-voltage means $\ii\,C_{re}\,\dd R^{ef}J_{\kappa,f}^k$ scale away, reducing the topological expectation directly to $\rho_n(R)^{\wedge T}$.}
+The examples $C_2$, $\Theta_{111}$, $K_4-e$ and $K_{3,3}$ illustrate this limit (\Uref{calc:uv}).
+
+Combining Theorems~\ref{thm:fixed}, \ref{thm:bdry}, and~\ref{thm:uv} produces the master representation covering mixed bulk, position-fixed, and boundary vertices with derivative words.
+
+\begin{definition}[Mixed integrand and mixed admissibility condition (MA)]\leavevmode\phantomsection\label{def:mixed}
+Combine the fixed-vertex and boundary data of Definitions~\ref{def:fixed} and~\ref{def:bdry} with a holomorphic derivative word $m=(m_{e,\alpha})$. For $o\in\mathcal S_{\mathrm{adm}}$ and $S\subset I$, define the pre-integration current $\mathsf J^\alpha_e$, mixed integrand $\mathcal X_{\mathrm{mix}}$, fiber-integrated form $\Omega^{\mathrm{mix}}$, and mixed admissibility hypothesis \textup{(MA)} by:
+\begin{equation}\label{eq:mixed}
+\begin{gathered}
+\mathsf J^\alpha_e=G_{ef}(BX^\alpha)^f,\qquad \mathcal X_{\mathrm{mix}}=\Big(\bigwedge_{e\in I}\mathsf P^{\mathrm{bd}}_e\Big)\ee^{\mathrm{src}}_{\mathrm{bd}}\prod_{\substack{e\in I,\,\alpha\ \mathrm{hol}}}(\mathsf J^\alpha_e)^{m_{e,\alpha}},\qquad h^o_\alpha(S)=|S|-\rank B^{o^\alpha}_b[S,:],\\
+\Omega^{\mathrm{mix}}=2^{-\sum_{\substack{\alpha\in\mathcal D_{\mathrm{bd}}\\\mathrm{bd\ dirs}}}|V^\alpha_b|}\sum_{\substack{o\in\mathcal S_{\mathrm{adm}}\\\mathrm{images}}}\eta(o)\,\varsigma^o_{\mathrm{fix}}\prod_{\alpha=0}^{D-1}(D^o_\alpha)^{-w_\alpha}\,\ee^{\Phi^o}\prod_{\substack{e\in I,\,\alpha\ \mathrm{hol}}}(\bar J^\alpha_e)^{m_{e,\alpha}}\;\mathsf G^o_0\wedge\dots\wedge\mathsf G^o_{D-1},\\
+\text{(MA)}:\quad X_f=0,\ \ \dd X_f=0,\ \ \sum_{\substack{0\le\alpha<D\\\mathrm{dirs}}}n_\alpha=|I|-1,\ \ \sum_{\substack{0\le\alpha<D\\\mathrm{dirs}}}h^o_\alpha(S)\le|S|-1\ \ (o\in\mathcal S_{\mathrm{adm}},\ \varnothing\ne S\subsetneq I),\\
+\text{(MA) at }L=\infty:\ \tilde\lambda=0;\qquad\mathcal K^{\varepsilon,L}_{\mathrm{mix}}=\int_{\partial_{\mathrm{UV}}[\varepsilon,L]}\int_{X_b}\mathcal X_{\mathrm{mix}},\qquad
+\mathcal K^{\mathrm{mix}}=\int_{\RP}\Omega^{\mathrm{mix}}\big|_{\kappa=0,\ \tilde\lambda=0}.
+\end{gathered}
+\end{equation}
+\end{definition}
+
+The degree constraint selects the ultraviolet face. The subset inequalities keep smaller collisions integrable uniformly as the face approaches the origin.
+\begin{theorem}[Unified mixed representation and ultraviolet limit]\leavevmode\phantomsection\label{thm:unified}
+For any loopless graph carrying the mixed data of Definition~\ref{def:mixed}, arbitrary sources $\lambda,\tilde\lambda,\kappa$, finite word $m$, and any compact subset $\mathcal U\subset\R^I_{>0}$:
+\begin{equation}\label{eq:unified}
+\rbox{\int_{X_b}\mathcal X_{\mathrm{mix}}=\Omega^{\mathrm{mix}}\ \ \text{on }\R^I_{>0};\qquad \text{(MA)}\ \Longrightarrow\ \lim_{\varepsilon\downarrow0}\mathcal K^{\varepsilon,L}_{\mathrm{mix}}=\mathcal K^{\mathrm{mix}}}
+\end{equation}
+Furthermore, every coefficient of the top fiber differential $[\mathcal X_{\mathrm{mix}}]_\omega$ is jointly integrable on $\mathcal U\times X_b$ (justifying Fubini exchange $\int_{\mathcal U}\int_{X_b}\mathcal X_{\mathrm{mix}}=\int_{X_b}\int_{\mathcal U}\mathcal X_{\mathrm{mix}}$), and pure bulk grounding ($\mathcal D_{\mathrm{bd}}=\varnothing$, $V^\alpha_f=\{v_*\}$, $X_f=0$, $\tilde\lambda=0$) satisfies \eqref{eq:local} $\Rightarrow$ \textup{(MA)} with $\mathcal K^{\mathrm{mix}}=\varsigma^{\mathrm{ext}}\mathcal K_\Gamma(\lambda;m)$.
+\end{theorem}
+\begin{proof}
+\step{1}{Holomorphic insertion words} In each holomorphic direction $\alpha$, any polynomial $\Pi_{\mathrm w}(\bar z_b)$ built from the one-forms $\dd X^\alpha_e-\frac{X^\alpha_e}{t_e}\dd t_e$ and currents $\mathsf J^\alpha_e$ acts under the shifted Gaussian ($\mathsf j'=\mathsf j_\alpha-\mathcal G_{bf}\bar z_f$, $\tilde{\mathsf j}'=\tilde{\mathsf j}_\alpha-\mathcal G_{bf}z_f$) by differentiation in $\tilde{\mathsf j}'$:
+\begin{gather*}
+\int\Pi_{\mathrm w}(\bar z_b)\,\ee^{-z_b^{\mathsf T}\mathcal G_{bb}\bar z_b+\mathsf j'^{\mathsf T}z_b+\tilde{\mathsf j}'^{\mathsf T}\bar z_b}=\Pi_{\mathrm w}(\partial_{\tilde{\mathsf j}'})\,\frac{\ee^{\tilde{\mathsf j}'^{\mathsf T}\mathcal G_{bb}^{-1}\mathsf j'}}{\det\mathcal G_{bb}}
+=\Pi_{\mathrm w}(\mathcal G_{bb}^{-1}\mathsf j')\,\frac{\ee^{\tilde{\mathsf j}'^{\mathsf T}\mathcal G_{bb}^{-1}\mathsf j'}}{\det\mathcal G_{bb}},
+\end{gather*}
+replacing every pre-integration current $\mathsf J^\alpha_e$ by its classical mean $\bar J^\alpha_e$ and reducing $\int_{X_b}\mathcal X_{\mathrm{mix}}=\Omega^{\mathrm{mix}}$ to Theorem~\ref{thm:bdry}.
+
+\step{2}{Joint Fubini--Tonelli majorant} Terms $o\notin\mathcal S_{\mathrm{adm}}$ have vanishing $[\dd X_b]$-component (Step~4 of Theorem~\ref{thm:bdry}). For $o\in\mathcal S_{\mathrm{adm}}$ and $\mathcal U\subset[c^{-1},c]^I$, positive definiteness $\epsilon_o=\min\operatorname{spec}(B^{o\mathsf T}_bB^o_b)>0$ bounds the quadratic form by $\sum_{\substack{e\in I\\\mathrm{edges}}}|(B^oX)_e|^2/t_e\ge c^{-1}(\frac{\epsilon_o}{2}|X_b|^2-\|B^o_f\|^2|X_f|^2)$, while $|\gamma^\alpha_v|\le 1$, so
+\begin{equation*}
+\big|[\mathcal X_{\mathrm{mix}}]_\omega\big|\le\mathrm{const}\cdot(1+|X_b|)^{|I|D+|m|}\,\ee^{\sum_{\substack{0\le\alpha<D\\\mathrm{dirs}}}(|\mathsf j_\alpha|+|\tilde{\mathsf j}_\alpha|)|X_b|-\epsilon_o|X_b|^2/(2c)},
+\end{equation*}
+which is integrable over $\mathcal U\times X_b$.
+
+\step{3}{Projective basicness under (MA)} When $X_f=0$ and $\dd X_f=0$, $C^o_\alpha B^{o^\alpha}_b=0$ and $\iota_E\dd R^o_\alpha=R^o_\alpha$ imply $\iota_E\mathcal V^\alpha_r=-(C^o_\alpha R\bar J^\alpha)_r=0$ and $\iota_E(\dd R^o_\alpha\,(R^o_\alpha)^{-1}\wedge\dd R^o_\alpha)=0$. The two scale factors cancel:
+\begin{equation}
+t\mapsto\tau t:\qquad (D^o_\alpha)^{-w_\alpha}\mapsto\tau^{-w_\alpha n_\alpha}(D^o_\alpha)^{-w_\alpha},\qquad
+\mathsf G^o_\alpha|_{\kappa=0}\mapsto\tau^{w_\alpha n_\alpha}\mathsf G^o_\alpha|_{\kappa=0}.
+\end{equation}
+This makes $\Omega^{\mathrm{mix}}|_{\kappa=\tilde\lambda=0}$ basic of scaling degree $0$ and form degree $\sum_{\substack{0\le\alpha<D\\\mathrm{dirs}}}n_\alpha=|I|-1$.
+
+\step{4}{Sector bounds and ultraviolet limit} On each Hepp sector, Cauchy--Binet applied to a greedy row basis $S_0$ of $B^{o^\alpha}_b$ gives $D^o_\alpha(s)\ge\prod_{k=1}^{|I|-1}x_k^{h^o_\alpha(F_k)}$, while every nonvanishing cotree minor $\det C^o_\alpha[:,S]\neq 0$ satisfies $|S\cap F_k|\ge h^o_\alpha(F_k)$. Each occupied holomorphic slot excludes one real slot. Thus
+\begin{equation}
+\#\{\text{real slots in }F_k\}\le k-\sum_{\substack{\alpha\ \mathrm{hol}}}h^o_\alpha(F_k).
+\end{equation}
+The same estimate as in \eqref{eq:currentbound} applies to each signed image, and \textup{(MA)} yields the positive sector margin
+\begin{equation*}
+\big(\text{exponent of }x_k\big)+1\ \ge\ k-\sum_{\substack{0\le\alpha<D\\\mathrm{dirs}}}w_\alpha h^o_\alpha(F_k)-\frac12\Big(k-\sum_{\substack{\alpha\ \mathrm{hol}}}h^o_\alpha(F_k)\Big)=\frac12\Big(k-\sum_{\substack{0\le\alpha<D\\\mathrm{dirs}}}h^o_\alpha(F_k)\Big)\ \ge\ \frac12 .
+\end{equation*}
+At finite $L$, the extra source factor is harmless since
+\begin{equation}
+\big|\ee^{\tilde{\mathsf j}_\alpha^{\mathsf T}(\mathcal G^\alpha_{bb})^{-1}\mathsf j_\alpha}\big|
+\le \exp\!\left(L\|(B_b^{\alpha\mathsf T}B_b^\alpha)^{-1}\|\,|\tilde{\mathsf j}_\alpha|\,|\mathsf j_\alpha|\right).
+\end{equation}
+It tends to one on each ray. At infinite $L$, (MA) sets $\tilde\lambda=0$.
+Dominated convergence as in Step~6 of Theorem~\ref{thm:uv} (\Uref{thm:unified}, Step~7) establishes $\lim_{\varepsilon\downarrow 0}\mathcal K^{\varepsilon,L}_{\mathrm{mix}}=\mathcal K^{\mathrm{mix}}$, and pure bulk grounding reduces directly to \eqref{eq:uv}.
+\end{proof}
+\origin{Each image term $o\in\mathcal S_{\mathrm{adm}}$ contributes $(D^o_\alpha)^{-w_\alpha}$ (loop-resistance determinant powers), $\mathsf G^o_\alpha$ (loop-voltage wedges and topological Pfaffians), and $(\bar J^\alpha_e)^{m_{e,\alpha}}$ (current words).}

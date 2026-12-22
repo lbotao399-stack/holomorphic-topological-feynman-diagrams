@@ -1,0 +1,259 @@
+\section{Line defects in four-dimensional Chern--Simons theory}\label{sec:lines}
+
+Four-dimensional Chern--Simons theory on $\R^2_{x,y}\times\C_z$ provides a gauge-theoretic origin for rational Yangian $R$-matrices via crossing straight Wilson lines~\cite{CWY}. Because there are two topological directions, the local bulk loop operations vanish at zero topological momentum by Corollary~\ref{cor:vanishing}. A line fixes part of the integration domain. The surviving exchanges test whether an ordinary path-ordered exponential defines a quantum line.
+
+\subsection{Setup, exterior propagator zeros, and crossing through order \texorpdfstring{$\hbar^2$}{hbar squared}}\label{sec:lines-setup}
+
+We orient the two lines by increasing parameters and choose the crossing with positive sine of the relative angle. The spectral separation regulates the exchange.
+\begin{definition}[Four-dimensional Chern--Simons propagator and crossing Wilson lines; \status{S}]\leavevmode\phantomsection\label{ax:lines-cs}
+Following~\cite[\S\S3.6, 4, 8, eqs.~(4.5), (8.26)]{CWY} on $\R^2_{x,y}\times\C_z$ at $(H,T)=(1,2)$ for a Lie algebra $\fg$ with invariant pairing $\langle\mathsf t_k,\mathsf t^l\rangle=\delta_k^l$, structure constants $[\mathsf t_k,\mathsf t_l]=\mathsf f^m{}_{kl}\mathsf t_m$, and split Casimir $\mathsf C=\mathsf t_k\otimes\mathsf t^k$, the flat-gauge propagator two-form $\mathsf P$ (in endpoint difference $(x,y,z)$), bulk vertex $\frac{\ii}{2\pi}\dd z\,\mathsf f^m{}_{kl}$, and straight Wilson-line crossing operator $\mathscr R(z,\theta)$ ($0<\theta<\pi$, $z=z_1-z_2\neq 0$) are:
+\begin{gather}
+\mathsf P=\frac{x\,\dd y\wedge\dd\bar z+y\,\dd\bar z\wedge\dd x+2\bar z\,\dd x\wedge\dd y}{2\pi\,(x^2+y^2+|z|^2)^2}\,\mathsf C,\label{eq:lines-prop}\\
+\text{bidegree }(1,1):\ \text{gauge--gauge},\qquad (0,2),(2,0):\ \text{gauge--ghost},\notag\\
+m\ \text{line legs},\ v\ \text{bulk vertices}\implies\hbar^{(m+v)/2},\notag\\
+L_1=\{(s,0)\}\times\{z_1\},\qquad L_2=\{(s'\cos\theta,s'\sin\theta)\}\times\{z_2\},\notag\\
+\mathscr R(z,\theta)=\frac{\big\langle\mathrm P\exp\!\int_{L_1}\!A\ \otimes\ \mathrm P\exp\!\int_{L_2}\!A\big\rangle}{\langle 1\rangle}\in\operatorname{End}(\mathbb V_1\otimes\mathbb V_2),\label{eq:lines-R}\\
+\fg=\fsl_N,\ \mathbb V_1=\mathbb V_2=\C^N,\ \kappa_\fg=\tr:\quad \mathsf C=\mathbb P-\frac1N\mathbf 1,\ \ \mathbb P(v\otimes v')=v'\otimes v,\ \ \mathbb P^2=\mathbf 1 ,\notag
+\end{gather}
+where $\mathrm P\exp$ denotes ordinary path-ordering along increasing line parameters $(s,s')$ without bare derivative couplings.
+\end{definition}
+
+Contracting $\mathsf P$ with the weighted Euler scaling field $x\partial_x+y\partial_y+2\bar z\partial_{\bar z}$ gives zero identically, immediately killing self-contractions on a single straight line and wedges of two propagators sharing a bulk vertex and an unbranched line (\Uref{lem:lines-zeros}).
+
+\begin{proposition}[Single-gluon exchange and rotation-invariant Cauchy-squared law; \status{P+C}]\leavevmode\phantomsection\label{prop:lines-one}
+We evaluate $\mathsf P$ on the two oriented tangents $\partial_x$ and $\cos\theta\,\partial_x+\sin\theta\,\partial_y$ in the common tangent space. This gives $+\sin\theta$ for $\dd x\wedge\dd y$, the negative of the pullback coefficient under endpoint subtraction. Changing variables from $(s,s')\in\R^2$ to the relative topological vector $\vec x=(s-s'\cos\theta,-s'\sin\theta)$ (Jacobian $|\partial\vec x/\partial(s,s')|=\sin\theta$) reduces the order-$\hbar$ single-propagator exchange to the angle-independent classical $r$-matrix $\mathsf C/z$ (and Bessel function $K_1$ at nonzero line-Fourier momentum $k_\theta^2=k^2+(k\cos\theta+\ell)^2/\sin^2\theta>0$):
+\begin{equation}\label{eq:lines-one}
+\rbox{\begin{gathered}
+[\hbar]\mathscr R=\frac{\bar z\sin\theta}{\pi}\int_{\R^2}\frac{\dd s\,\dd s'\ \mathsf C}{(s^2-2ss'\cos\theta+{s'}^2+|z|^2)^2}=\frac{\mathsf C}{z},\\
+\bar z\int_0^\infty\ee^{-|z|^2t_e-k_\theta^2/(4t_e)}\,\dd t_e=\frac{|z|\,k_\theta\,K_1(|z|k_\theta)}{z}
+\end{gathered}}
+\end{equation}
+In particular, $\frac{|z|^2\,\dd^2\vec x}{\pi(|\vec x|^2+|z|^2)^2}$ defines an exact rotation-invariant probability measure on $\R^2$.
+\end{proposition}
+\begin{proof}
+Substitute $s^2-2ss'\cos\theta+{s'}^2=|\vec x|^2$ and integrate radially via $2\bar z\int_0^\infty\frac{l\,\dd l}{(l^2+|z|^2)^2}=\frac{\bar z}{|z|^2}=\frac1z$, or introduce Schwinger parameter $t_e$ for the Fourier transform (\Uref{prop:lines-one}).
+\end{proof}
+\origin{Unit probability mass of the two-dimensional topological fiber times $\bar z/|z|^2=1/z$ from the holomorphic kernel.}
+
+\begin{calculation}[Order-$\hbar^2$ crossing and framing anomaly~\cite{CWY}; \status{P+C}]\leavevmode\phantomsection\label{calc:phy-wilson}
+The two possible orderings of the second line give the following products of trace-dual generators (Figure~\ref{fig:phy-wilson}).
+\begin{equation}\label{eq:lines-orders}
+\mathsf C^{\,2}=\mathsf t_k\mathsf t_l\otimes\mathsf t^k\mathsf t^l,\qquad
+\mathsf C^{\,2}_{\mathrm{op}}=\mathsf t_k\mathsf t_l\otimes\mathsf t^l\mathsf t^k .
+\end{equation}
+\step{1}{Surviving topologies and angular sectors} At $m+v=4$, bulk-vertex graphs $(m,v)=(3,1),(2,2)$ vanish by exterior degree (\Uref{lem:lines-zeros}), leaving two independent exchanged propagators $(4,0)$ at $\vec x_1,\vec x_2$. Sorting $s_1<s_2$ along $L_1$, rotational invariance of $\vec x_2-\vec x_1$ partitions the relative plane into the aligned sector $s'_1<s'_2$ of opening angle $\pi-\theta$ and the crossed sector $s'_2<s'_1$ of opening angle $\theta$ (\Uref{calc:phy-wilson}).
+
+\step{2}{Specialization to $\fsl_N$} On $\C^N\otimes\C^N$, $\mathsf C^{\,2}_{\mathrm{op}}-\mathsf C^{\,2}=N\mathbb P-\mathbf 1=N\mathsf C$, yielding the linear framing shift in $\theta/\pi$:
+\begin{equation}\label{eq:phy-wilson}
+\rbox{[\hbar^2]\mathscr R=\frac{(\pi-\theta)\,\mathsf C^{\,2}+\theta\,\mathsf C^{\,2}_{\mathrm{op}}}{2\pi z^2}}\qquad\Longrightarrow\qquad
+\fsl_N:\ \ [\hbar^2]\mathscr R=\frac{\mathsf C^{\,2}}{2z^2}+\frac{N\theta}{2\pi z^2}\,\mathsf C .
+\end{equation}
+\end{calculation}
+\origin{Conical opening probabilities $\frac{\pi-\theta}{2\pi}$ and $\frac{\theta}{2\pi}$ of the two-dimensional topological measure (for abelian $\fg$, $\mathsf C^{\,n}_{\mathrm{op}}=\mathsf C^{\,n}$ sums all chambers to $\mathscr R=\exp(\hbar\mathsf C/z)$, \Uref{prop:lines-abelian}).}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.78]
+\draw[thick,-{Stealth[length=2mm]}] (-2.2,0)--(2.7,0) node[right]{\small $L_1$ at $z_1$};
+\draw[thick,-{Stealth[length=2mm]},MidnightBlue!85!black] ({-1.9*cos(55)},{-1.9*sin(55)})--({2.15*cos(55)},{2.15*sin(55)}) node[above]{\small $L_2$ at $z_2$};
+\draw (0.58,0) arc (0:55:0.58); \node[lab] at (0.8,0.34) {$\theta$};
+\node[vx] (s1) at (-1.5,0) {}; \node[vx] (s2) at (1.6,0) {};
+\node[vx] (t1) at ({-1.2*cos(55)},{-1.2*sin(55)}) {}; \node[vx] (t2) at ({1.5*cos(55)},{1.5*sin(55)}) {};
+\draw[decorate,decoration={snake,amplitude=1.2pt,segment length=5pt},BurntOrange!90!black,thick] (s1)--(t1);
+\draw[decorate,decoration={snake,amplitude=1.2pt,segment length=5pt},BurntOrange!90!black,thick] (s2)--(t2);
+\node[lab,below=1pt] at (s1.south) {$s_1$}; \node[lab,below=1pt] at (s2.south) {$s_2$};
+\node[lab,left=1pt] at (t1.west) {$s'_1$}; \node[lab,left=1pt] at (t2.west) {$s'_2$};
+\begin{scope}[xshift=6.8cm]
+\fill[BurntOrange!20] (0,0)--(1.55,0) arc (0:55:1.55)--cycle;
+\fill[MidnightBlue!15] (0,0)--({1.55*cos(235)},{1.55*sin(235)}) arc (235:360:1.55)--cycle;
+\draw[ar] (0,0)--(1.85,0); \draw[ar] (0,0)--({1.85*cos(55)},{1.85*sin(55)}); \draw[ar] (0,0)--({1.85*cos(235)},{1.85*sin(235)});
+\node[lab] at (0.98,0.38) {$\theta$}; \node[lab] at (0.38,-0.82) {$\pi-\theta$};
+\node[font=\small,align=left,anchor=west] at (2.15,0.15) {$\vec x_2-\vec x_1,\quad s_1<s_2$\\ $s'_2<s'_1:\ \theta$\\ $s'_1<s'_2:\ \pi-\theta$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two straight Wilson lines crossing at topological angle $\theta$ and holomorphic separation $z=z_1-z_2$ at order $\hbar^2$ in \eqref{eq:phy-wilson}.}\label{fig:phy-wilson}
+\end{figure}
+
+\subsection{Order \texorpdfstring{$\hbar^3$}{hbar cubed}: exact evaluation of the ordinary crossing and Yang--Baxter defect}\label{sec:lines-cubic}
+
+At cubic order a third exchange correlates the ordering angles. The competing graph has two bulk vertices, one attached to each line at each vertex.
+\begin{definition}[Six path-ordered exchange chambers and the bulk H-graph]\leavevmode\phantomsection\label{def:lines-chambers}
+Draw $\vec x_1,\vec x_2,\vec x_3\in\R^2$ independently from the Cauchy-squared law of Proposition~\ref{prop:lines-one}, recover line coordinates via $s(\vec x)=\langle\vec x,(\sin\theta,-\cos\theta)\rangle/\sin\theta$ and $s'(\vec x)=\langle\vec x,(0,-1)\rangle/\sin\theta$, and condition on $s_1<s_2<s_3$ along the line $L_1$ (Figure~\ref{fig:lines-cubic}):
+\begin{gather}
+\Pch_{abc}(\theta)=\Pch\big(s'_a<s'_b<s'_c\ \big|\ s_1<s_2<s_3\big),\label{eq:lines-chambers}\\
+p_0(\theta)=\Pch_{123}(\theta),\qquad p_{\mathrm{odd}}(\theta)=\Pch_{132}+\Pch_{213}+\Pch_{321}.
+\end{gather}
+Denote by $I_{\mathrm H}(\theta)/z^3$ the stripped analytic integral (omitting symmetry factor and Lie colour) of the two-bulk-vertex H-graph joining bulk vertices $X,Y$ by one internal propagator and attaching each once to $L_1$ and once to $L_2$.
+\end{definition}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.78]
+\begin{scope}
+\draw[thick,-{Stealth[length=2mm]}] (0,-1.55)--(0,1.65) node[above]{\small $L_1$};
+\draw[thick,-{Stealth[length=2mm]},MidnightBlue!85!black] (3.0,-1.55)--(3.0,1.65) node[above]{\small $L_2$};
+\foreach \y/\i in {-0.95/1,0/2,0.95/3} {
+  \draw[decorate,decoration={snake,amplitude=1.1pt,segment length=5pt},BurntOrange!90!black,thick] (0,\y)--(3.0,\y);
+  \node[lab,left=1pt] at (0,\y) {$s_\i$};
+  \node[lab,right=1pt] at (3.0,\y) {$s'_\i$};
+}
+\node[font=\small] at (1.5,-2.1) {(a) exchange chamber $123$};
+\end{scope}
+\begin{scope}[xshift=5.65cm]
+\draw[thick,-{Stealth[length=2mm]}] (0,-1.55)--(0,1.65) node[above]{\small $L_1$};
+\draw[thick,-{Stealth[length=2mm]},MidnightBlue!85!black] (3.0,-1.55)--(3.0,1.65) node[above]{\small $L_2$};
+\node[vx,label={[lab]above:$X$}] (u) at (1.2,0.65) {};
+\node[vx,label={[lab]below:$Y$}] (v) at (1.8,-0.65) {};
+\draw[ed] (u)--(0,0.8); \draw[ed] (u)--(3.0,0.8); \draw[ed] (u)--(v); \draw[ed] (v)--(0,-0.8); \draw[ed] (v)--(3.0,-0.8);
+\node[font=\small] at (1.5,-2.1) {(b) H-graph, aligned order};
+\end{scope}
+\begin{scope}[xshift=11.3cm]
+\draw[thick,-{Stealth[length=2mm]}] (0,-1.55)--(0,1.65) node[above]{\small $L_1$};
+\draw[thick,-{Stealth[length=2mm]},MidnightBlue!85!black] (3.0,-1.55)--(3.0,1.65) node[above]{\small $L_2$};
+\node[vx,label={[lab]above:$X$}] (u) at (1.2,0.65) {};
+\node[vx,label={[lab]below:$Y$}] (v) at (1.8,-0.65) {};
+\draw[ed] (u)--(0,0.8); \draw[ed] (u)--(3.0,-0.8); \draw[ed] (u)--(v); \draw[ed] (v)--(0,-0.8); \draw[ed] (v)--(3.0,0.8);
+\node[font=\small] at (1.5,-2.1) {(c) H-graph, crossed order};
+\end{scope}
+\end{tikzpicture}
+\caption{Surviving order-$\hbar^3$ diagrams drawn as endpoint-ordering chambers ($0<\theta<\pi$): (a) one of the six ladder exchange chambers $\Pch_{abc}(\theta)$; (b)--(c) the two endpoint orderings of the two-bulk-vertex H-graph contributing $I_{\mathrm H}(\theta)/z^3$ (\eqref{eq:lines-chambers}, Theorem~\ref{thm:lines-bare}).}\label{fig:lines-cubic}
+\end{figure}
+
+Individually, both $p_0(\theta)$ and $I_{\mathrm H}(\theta)$ involve nontrivial correlated-Gaussian $\arcsin/\arccos$ integrals (\Uref{calc:lines-p0}, \Uref{prop:lines-six}, \Uref{calc:lines-bulk}), yet they satisfy the linear bridge $I_{\mathrm H}(\theta)=\frac12-\frac\theta\pi-\frac13(p_0(\theta)-p_0(\pi-\theta))$. When summed with $\fsl_N$ colour tensors, every inverse-trigonometric term cancels identically.
+
+\begin{theorem}[Exact cubic crossing matrix of ordinary defining Wilson lines; \status{P+C}]\leavevmode\phantomsection\label{thm:lines-bare}
+For $\fg=\fsl_N$ defining Wilson lines ($\mathbb V_1=\mathbb V_2=\C^N$, trace pairing, ordinary path-ordered exponentials of Definition~\ref{ax:lines-cs}) at any crossing angle $0<\theta<\pi$:
+\par\begin{resultbox}
+\begin{gather}
+\begin{aligned}
+z^3[\hbar^3]\mathscr R={}&\Big[\frac{N^2\theta^2}{4\pi^2}-\frac\theta\pi+\frac13+\frac1{2N^2}-\frac{N^2}{36}-\frac{N^2}{12\pi^2}\Big]\mathbb P\\
+&+\Big[-\frac{N\theta^2}{4\pi^2}+\frac{N\theta}{2\pi}+\frac\theta{2\pi N}-\frac1{2N}-\frac1{6N^3}-\frac{5N}{36}+\frac N{12\pi^2}\Big]\mathbf 1,
+\end{aligned}\label{eq:lines-bare}\\
+z^3[\hbar^3]\Tr\mathscr R=\frac{\Tr(\mathsf C^{\,3})}6+N(N^2-1)\Big(\frac{p_{\mathrm{odd}}(\theta)}6-I_{\mathrm H}(\theta)\Big)=-\frac{N^2-1}{3N}+N(N^2-1)\Big(\frac\theta{2\pi}-\frac16\Big)\label{eq:lines-trace}
+\end{gather}
+\end{resultbox}
+\end{theorem}
+\begin{proof}
+At $m+v=6$, exterior-form vanishing rules (\Uref{lem:lines-zeros}(a)--(g)) eliminate all topologies—including the three-vertex bulk triangle $(3,3)$ and two-loop $K_4-e$ $(2,4)$—except the six exchange chambers and the H-graph. Substituting the analytic bridge $p_{\mathrm{odd}}(\theta)=6I_{\mathrm H}(\theta)-1+\frac{3\theta}{\pi}$ (\Uref{eq:lines-H}, \Uref{eq:lines-p0}) cancels all non-polynomial functions of $\theta$ between the exchange sum (\Uref{eq:lines-ex}) and bulk H-graph (\Uref{eq:lines-bulk}), yielding \eqref{eq:lines-bare} and its trace \eqref{eq:lines-trace}.
+\end{proof}
+\origin{Exact cancellation of correlated-Gaussian $\arcsin$ chambers between topological ladder exchanges and the two-bulk-vertex H-graph, leaving a pure quadratic polynomial in $\theta/\pi$ plus rational and $\pi^{-2}$ constants.}
+
+A scalar factor cancels from the Yang--Baxter equation. The ratio of exchange to identity coefficients isolates the obstruction.
+\begin{corollary}[Order-$\hbar^4$ Yang--Baxter defect of ordinary Wilson lines; \status{P+C}]\leavevmode\phantomsection\label{cor:lines-ybe}
+Pass to the framing-shifted spectral parameter $u=z-\frac{N\theta}{2\pi}\hbar$, write $\mathscr R=r_{\mathbf 1}\mathbf 1+r_{\mathbb P}\mathbb P$ with normalized Yangian ratio $\mathcal Y_{\mathrm R}=r_{\mathbb P}/r_{\mathbf 1}$, and set $\Delta_{\mathrm q}=\frac{N^2}{36}+\frac{N^2}{12\pi^2}+\frac16$. Across three pairwise-crossing lines at spectral differences $(u,u+v,v)$, the ordinary Wilson line violates the Yang--Baxter equation at order $\hbar^4$ by an angle-independent defect scaled by $\Delta_{\mathrm q}$:
+\begin{gather}
+\mathscr D_{\mathrm{YB}}[\mathscr R](u,v):=\mathscr R_{12}(u)\mathscr R_{13}(u+v)\mathscr R_{23}(v)-\mathscr R_{23}(v)\mathscr R_{13}(u+v)\mathscr R_{12}(u),\notag\\
+\mathcal Y_{\mathrm R}(u)=\frac\hbar u-\Delta_{\mathrm q}\frac{\hbar^3}{u^3}\pmod{\hbar^4},\notag\\
+\rbox{[\hbar^4]\,\mathscr D_{\mathrm{YB}}[\mathscr R](u,v)=-\Delta_{\mathrm q}\,\frac{u^2+uv+v^2}{u^2v^2(u+v)^2}\,[\mathbb P_{12},\mathbb P_{23}]}\label{eq:lines-ybe}
+\end{gather}
+which is strictly nonzero for every $N\ge 2$ at generic spectral parameters $u,v$.
+\end{corollary}
+\begin{proof}
+Combining \eqref{eq:lines-one}, \eqref{eq:phy-wilson}, and \eqref{eq:lines-bare} gives $z^3[\hbar^3]\mathcal Y_{\mathrm R}=\frac{N^2\theta^2}{4\pi^2}-\Delta_{\mathrm q}$; substituting $z=u+\frac{N\theta}{2\pi}\hbar$ absorbs $\frac{N^2\theta^2}{4\pi^2}$ completely into $\frac{\hbar}{u}$ and leaves $\mathcal Y_{\mathrm R}(u)=\frac{\hbar}{u}-\Delta_{\mathrm q}\frac{\hbar^3}{u^3}+O(\hbar^4)$. Expanding $\mathscr D_{\mathrm{YB}}[\mathscr R]=r_{\mathbf 1}(u)r_{\mathbf 1}(u+v)r_{\mathbf 1}(v)\big[\mathcal Y_{\mathrm R}(u)\mathcal Y_{\mathrm R}(v)-\mathcal Y_{\mathrm R}(u+v)(\mathcal Y_{\mathrm R}(u)+\mathcal Y_{\mathrm R}(v))\big][\mathbb P_{12},\mathbb P_{23}]$ on $(\C^N)^{\otimes 3}$ (noting that $[\hbar^4]\mathcal Y_{\mathrm R}$ cancels at order $\hbar^4$ and first enters at $\hbar^5$) yields \eqref{eq:lines-ybe}.
+\end{proof}
+\origin{Angle-independent $\pi^{-2}$-bearing residual $\Delta_{\mathrm q}=\frac{N^2}{36}+\frac{N^2}{12\pi^2}+\frac16$ left behind after framing reparametrization $z\mapsto u$.}
+
+\subsection{Two-loop BRST Ward chain and Yang--Baxter restoration by the quantum line}\label{sec:lines-quantum}
+
+\begin{zkmodule}{Four-Dimensional Chern--Simons Span Prescription and Quantum Line Renormalization}{four-d-cs-yangian-quantum-line}
+As recognized conceptually by Costello, Witten, and Yamazaki~\cite[\S8.5]{CWY}, an ordinary Wilson line $\mathrm P\exp\int_L A$ in 4d Chern--Simons theory suffers short-distance BRST gauge anomalies at two loops when three bulk cubic vertices collapse onto the line, requiring a local higher-derivative counterterm $\hbar^2\gamma_{\mathrm q}\int_L\partial_z^2A$. Regulating coincident line attachments via the \emph{span prescription}—imposing minimum line-span $p_{\max}-p_{\min}\ge\epsilon>0$, sending Schwinger cutoffs to $(0,\infty)$ at fixed $\epsilon$, and then taking $\epsilon\downarrow 0$ with the scheme choice $[\hbar^1]\partial_zA=0$—allows an exact Feynman-parameter evaluation of the three-vertex bulk-to-line Ward chain $X_1X_2X_3$. The resulting BRST anomaly coefficient $c_{\mathrm W}=\frac{N^2}{72}+\frac{N^2}{24\pi^2}+\frac1{12}$ satisfies $4\gamma_{\mathrm q}=2c_{\mathrm W}=\Delta_{\mathrm q}$ identically, cancelling both rational and $\pi^{-2}$ pieces of the three-line Yang--Baxter defect \eqref{eq:lines-ybe}.
+\end{zkmodule}
+
+\begin{calculation}[Two-loop BRST Ward anomaly of the defining Wilson line; \status{P+C}]\leavevmode\phantomsection\label{calc:lines-ward}
+Evaluate the two-loop BRST gauge variation of the defining $\fsl_N$ Wilson line in the span prescription ($p_{\max}-p_{\min}\ge\epsilon>0$ sent to $\epsilon\downarrow 0$ after integrating Schwinger times over $\R_{>0}$, with $[\hbar]\partial_zA=0$):
+\step{1}{Unique surviving Ward chain} Tested against linear holomorphic inputs $\ghc=z\,\mathsf t_A$ and $A=z\,\delta_0(x)\,\dd x\,\mathsf t_B$~\cite[\S8.5.4]{CWY}, exterior-degree rules annihilate every two-loop diagram except the three-bulk-vertex chain $X_1X_2X_3$ attaching once per vertex to the line (Figure~\ref{fig:lines-ward}, \Uref{lem:lines-wardzeros}).
+
+\step{2}{Feynman-parameter evaluation of the three reflected pairs} Grouping the $3!=6$ line-attachment orders into three reflection-conjugate pairs gives $\epsilon$-independent scalar integrals $\frac{1}{36}+\frac{1}{12\pi^2}$ for the middle pair $(klm,mlk)$ and $\frac{1}{36}-\frac{1}{24\pi^2}$ for each outer pair $(kml,lmk)$ and $(lkm,mkl)$ (summing to $\frac{1}{12}$, \Uref{calc:lines-ward}, \Uref{calc:lines-wardint}).
+
+\step{3}{Colour contraction and Ward coefficient $c_{\mathrm W}$} Contracting $\tr([[\mathsf t_A,\mathsf t_k],\mathsf t_l][\mathsf t_B,\mathsf t_m])$ against the six orderings of the trace-dual generators $\mathsf t^k,\mathsf t^l,\mathsf t^m$ on $\C^N$ produces:
+\begin{gather}
+klm:\ (N^2+1)\mathsf t_A\mathsf t_B-\mathsf t_B\mathsf t_A,\qquad mlk:\ \mathsf t_A\mathsf t_B-(N^2+1)\mathsf t_B\mathsf t_A,\notag\\
+kml,\ lkm:\ [\mathsf t_A,\mathsf t_B]-N\tr(\mathsf t_A\mathsf t_B)\mathbf 1_N,\qquad lmk,\ mkl:\ [\mathsf t_A,\mathsf t_B]+N\tr(\mathsf t_A\mathsf t_B)\mathbf 1_N,\notag\\
+\rbox{c_{\mathrm W}=\frac{N^2+2}2\Big(\frac1{36}+\frac1{12\pi^2}\Big)+2\Big(\frac1{36}-\frac1{24\pi^2}\Big)=\frac{N^2}{72}+\frac{N^2}{24\pi^2}+\frac1{12}},\qquad \delta_{\mathrm{Ward}}=\hbar^2c_{\mathrm W}\,[\partial_z\ghc,\partial_zA].
+\label{eq:lines-ward-coeff}
+\end{gather}
+\end{calculation}
+\origin{Feynman-parameter integral $\frac{1}{\pi^2}\int_0^1a^2\,\dd a\int_0^{\pi/2}\arctan(a\tan\omega)\,\dd\omega=\frac{1}{36}+\frac{1}{12\pi^2}$ of $(\det R)^{-1}$ on the three-vertex Ward chain.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88]
+\draw[thick,-{Stealth[length=2mm]}] (-0.8,0)--(6.8,0) node[right]{\small Wilson line $L$};
+\node[vx,label={[lab]below:$0$}] (l0) at (0,0) {};
+\node[vx,label={[lab]below:$p$}] (lp) at (3.0,0) {};
+\node[vx,label={[lab]below:$\epsilon$}] (l1) at (6.0,0) {};
+\node[vx,label={[lab]above:$X_1$}] (x1) at (0.7,1.65) {};
+\node[vx,label={[lab]above:$X_2$}] (x2) at (3.0,1.65) {};
+\node[vx,label={[lab]above:$X_3$}] (x3) at (5.3,1.65) {};
+\draw[ed] (x1)--(x2)--(x3);
+\draw[ed,BurntOrange!90!black] (x1)--(l0);
+\draw[ed,BurntOrange!90!black] (x2)--(lp);
+\draw[ed,BurntOrange!90!black] (x3)--(l1);
+\draw[dashed,thick,MidnightBlue!80!black] (x1)--++(-1.0,0.58) node[left]{\small $\ghc=z\,\mathsf t_A$};
+\draw[dashed,thick,MidnightBlue!80!black] (x3)--++(1.0,0.58) node[right]{\small $A=z\,\delta_0(x)\,\dd x\,\mathsf t_B$};
+\end{tikzpicture}
+\caption{Two-loop bulk-to-line BRST Ward chain $X_1X_2X_3$ in the middle-attachment order $(0,p,\epsilon)$ in \eqref{eq:lines-ward-coeff}. Summing all six permutations of $(0,p,\epsilon)$ yields $\delta_{\mathrm{Ward}}=\hbar^2c_{\mathrm W}[\partial_z\ghc,\partial_zA]$ with $2c_{\mathrm W}=\Delta_{\mathrm q}$.}\label{fig:lines-ward}
+\end{figure}
+
+The same local term must cancel the gauge variation and repair the crossing. Its two derivatives can act on either endpoint of the exchanged propagator.
+\begin{theorem}[Restoration of the Yang--Baxter equation by the defining quantum Wilson line; \status{P+C}]\leavevmode\phantomsection\label{thm:lines-quantum}
+Dressing the defining $\fsl_N$ Wilson-line connection in \eqref{eq:lines-R} to $A+\hbar^2\gamma_{\mathrm q}\partial_z^2A$ (with its companion endpoint ghost term) cancels $\delta_{\mathrm{Ward}}$ uniquely at $\gamma_{\mathrm q}=\frac12c_{\mathrm W}$, shifts the crossing matrix to $\mathscr R^{\mathrm q}=r^{\mathrm q}_{\mathbf 1}\mathbf 1+r^{\mathrm q}_{\mathbb P}\mathbb P$, and restores both Yang's rational $R$-matrix ratio through $\hbar^3$ and the Yang--Baxter equation through $\hbar^4$:
+\par\begin{resultbox}
+\begin{gather}
+A+\hbar^2\gamma_{\mathrm q}\,\partial_z^2A,\quad \gamma_{\mathrm q}=\frac{N^2}{144}+\frac{N^2}{48\pi^2}+\frac1{24}\quad(\text{unique in this ansatz through }\hbar^2),\label{eq:lines-quantum}\\
+z^3[\hbar^3](\mathscr R^{\mathrm q}-\mathscr R)=\Delta_{\mathrm q}\,\mathsf C,\qquad \Delta_{\mathrm q}=4\gamma_{\mathrm q}=2c_{\mathrm W},\qquad [\hbar^n](\mathscr R^{\mathrm q}-\mathscr R)=0\ \ (n\le2),\label{eq:lines-residual}\\
+\begin{aligned}
+z^3[\hbar^3]\mathscr R^{\mathrm q}={}&\Big(\frac{N^2\theta^2}{4\pi^2}-\frac\theta\pi+\frac12+\frac1{2N^2}\Big)\mathbb P\\
+&+\Big(-\frac{N\theta^2}{4\pi^2}+\frac{N\theta}{2\pi}+\frac\theta{2\pi N}-\frac N6-\frac2{3N}-\frac1{6N^3}\Big)\mathbf 1,
+\end{aligned}\label{eq:lines-qcubic}\\
+\frac{r^{\mathrm q}_{\mathbb P}}{r^{\mathrm q}_{\mathbf 1}}=\frac\hbar u\pmod{\hbar^4},\qquad \mathscr D_{\mathrm{YB}}[\mathscr R^{\mathrm q}](u,v)=0\pmod{\hbar^5}.\notag
+\end{gather}
+\end{resultbox}
+\end{theorem}
+\begin{proof}
+Under $\delta_{\ghc}A=\dd\ghc+[A,\ghc]$, the classical gauge variation of $\hbar^2\gamma_{\mathrm q}\partial_z^2A$ (with endpoint integration by parts) produces $\hbar^2\gamma_{\mathrm q}\big(\partial_z^2[A,\ghc]-[\partial_z^2A,\ghc]-[A,\partial_z^2\ghc]\big)=-2\hbar^2\gamma_{\mathrm q}[\partial_z\ghc,\partial_zA]$, so BRST invariance $\delta_{\mathrm{cl}}+\delta_{\mathrm{Ward}}=0$ uniquely fixes $2\gamma_{\mathrm q}=c_{\mathrm W}$ \eqref{eq:lines-quantum}. Inserting $\hbar^2\gamma_{\mathrm q}\partial_z^2A$ on either endpoint of the single-gluon exchange \eqref{eq:lines-one} adds $\hbar^3\gamma_{\mathrm q}(\partial_{z_1}^2+\partial_{z_2}^2)\frac{\mathsf C}{z_1-z_2}=\frac{4\gamma_{\mathrm q}\hbar^3\mathsf C}{z^3}=\frac{\Delta_{\mathrm q}\hbar^3\mathsf C}{z^3}$, shifting \eqref{eq:lines-bare} into the $\pi^{-2}$-free matrix \eqref{eq:lines-qcubic}, collapsing $r^{\mathrm q}_{\mathbb P}/r^{\mathrm q}_{\mathbf 1}=\frac{\hbar}{u}+O(\hbar^4)$, and eliminating \eqref{eq:lines-ybe} identically modulo $\hbar^5$.
+\end{proof}
+\origin{Exact coincidence $4\gamma_{\mathrm q}=2c_{\mathrm W}=\frac{N^2}{36}+\frac{N^2}{12\pi^2}+\frac16=\Delta_{\mathrm q}$ between the two-loop bulk-to-line Ward chain and the three-gluon/H-graph crossing anomaly (also consistent with Yangian determinant-line fusion, parallel-line limits, and three-line crossings: \Uref{prop:lines-fusion}, \Uref{prop:lines-parallel}, \Uref{prop:lines-three}).}
+
+\subsection{The defining crossing at every order}\label{sec:lines-allorders}
+
+The cubic check fixes the first correction to the connection. To sum the crossing we must also control higher derivative couplings and the scalar factor, which drops out of the Yang--Baxter equation.
+
+For a holomorphic Lie-algebra test $X$ at the line, use a homogeneous linear coupling $\sum_{\substack{j\ge0\\\mathrm{derivatives}}}\hbar^j e_j\partial_z^j X(0)$ in the defining representation. Take $e_0=1$ and fix the translation freedom by $e_1=0$. At order $h\ge2$, with lower contacts removed, let $B_h(X,Y)$ denote the residual two-input contact before adding $e_h$. The \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/line-defects/4d-cs-crossing/fourth/variation/higher.md}{three-input Stokes identity} reads
+\begin{equation}\label{eq:lines-stokes}
+\sum_{\substack{(X,Y,Z)\\\mathrm{cyclic}}}
+\big([Z(0),B_h(X,Y)]-B_h([X,Y],Z)\big)=0 .
+\end{equation}
+The commutator comes from the two placements next to the contracted interval. A bulk vertex joining two inputs supplies the second term. Positive-loop bulk faces vanish by the horizontal Gaussian determinant identity, and lower contacts vanish by induction.
+
+Reflection of the line normal gives zero at odd $h$. At even $h$, equivariance and \eqref{eq:lines-stokes} with two constant inputs kill the contact with one constant input. On a positive split $z^i A,z^{h-i}B$, the available tensors are the commutator, the traceless anticommutator and the scalar trace. Taking two equal diagonal tests and a matrix unit in \eqref{eq:lines-stokes} equates the first two coefficients across positive splits. The anticommutator coefficient vanishes by reversal at $i=h/2$. The trace coefficient is additive in $i$ and antisymmetric under $i\mapsto h-i$, hence vanishes as well. Writing $p_h$ for the remaining commutator coefficient, the tree correction is $-h!e_h[A,B]$. Thus $e_h=p_h/h!$ is unique, in particular $e_2=\gamma_{\mathrm q}$.
+
+\begin{proposition}[Defining quantum crossing, \status{P+C}]\leavevmode\phantomsection\label{prop:lines-allorders}
+For separated defining lines with this coupling, $N\ge2$ and $0<\theta<\pi$, the crossing is the following formal series in $\hbar/u$, where $u=z-N\hbar\theta/(2\pi)$.
+\begin{equation}\label{eq:lines-allorders}
+\rbox{\begin{gathered}
+\mathscr R^{\mathrm q}(z,\theta)=r^{\mathrm q}_{\mathbf1}(u)
+  \left(\mathbf1+\frac{\hbar}{u}\mathbb P\right),\qquad r^{\mathrm q}_{\mathbf1}(\infty)=1,\\
+\prod_{j=0}^{N-1}r^{\mathrm q}_{\mathbf1}(u+j\hbar)=
+\frac{u+(N-1)\hbar}{u+N\hbar}.
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The angular insertion starts with the framing shift in \eqref{eq:phy-wilson}. A first discrepancy from spectral translation at degree $h\ge2$ would have tree contact $-h![A,B]$ times its coefficient on $zA,z^{h-1}B$, contradicting the linearized contact equation. Hence $\partial_\theta\mathscr R^{\mathrm q}=-(N\hbar/2\pi)\partial_z\mathscr R^{\mathrm q}$.
+
+After this shift, translate a \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/line-defects/4d-cs-crossing/bending/README.md}{smooth bend} across a straight line. With no intersections the normalized answer is the identity. With two widely separated intersections it factors into the two local crossings. Reversing the bend reverses the order in the second tensor factor and adds a full turn, shifting the separation by $-N\hbar$. Writing $t_2$ for transposition on the second factor and suppressing the angle yields
+\begin{equation}\label{eq:lines-bends}
+\mathscr R^{\mathrm q}(-u)\mathscr R^{\mathrm q}(u)=\mathbf1,\qquad
+\mathscr R^{\mathrm q}(u)^{t_2}\mathscr R^{\mathrm q}(-u-N\hbar)^{t_2}=\mathbf1.
+\end{equation}
+Since $\mathbb P^2=\mathbf1$ and $(\mathbb P^{t_2})^2=N\mathbb P^{t_2}$, the exchange ratio $\mathcal Y_{\mathrm R}^{\mathrm q}=r^{\mathrm q}_{\mathbb P}/r^{\mathrm q}_{\mathbf1}$ is odd and satisfies
+\begin{equation}
+\frac1{\mathcal Y_{\mathrm R}^{\mathrm q}(u+N\hbar)}-\frac1{\mathcal Y_{\mathrm R}^{\mathrm q}(u)}=N,\qquad
+\frac{r^{\mathrm q}_{\mathbf1}(u+N\hbar)}{r^{\mathrm q}_{\mathbf1}(u)}
+=\frac{(u+N\hbar)^2}{(u+(N-1)\hbar)(u+(N+1)\hbar)} .
+\end{equation}
+Indeed the first relation fixes the ratio to $\hbar/u$ before solving for the scalar. Subtracting $u/\hbar$ from the inverse ratio leaves an odd periodic Laurent series, hence zero. A first nonconstant term of degree $j$ in $\hbar/u$ would give a nonzero difference at degree $j+1$. The product in \eqref{eq:lines-allorders} and its stated value then have the same ratio under $u\mapsto u+\hbar$ and the same limit at infinity. Finally $1/(uv)=1/(u(u+v))+1/(v(u+v))$ proves the Yang--Baxter identity at all orders.
+\end{proof}
+
+The \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/line-defects/4d-cs-crossing/representations/README.md}{corresponding homogeneous jet equations} on a fixed finite-dimensional irreducible $\fsl_N$ module distinguish rectangle shapes from general Young diagrams. Remove full determinant columns. A nonempty rectangle has one solution modulo translation, and every other nonempty shape has two. The trivial line has zero coupling. The distinction is visible with a \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/line-defects/4d-cs-crossing/representations/crossing.md}{defining probe}. For example, in the adjoint at $N\ge3$, the two commuting diagonal tests $\operatorname{diag}(1,-1,0,\dots)$ and $\operatorname{diag}(1,1,-2,0,\dots)$ acting on the second matrix give an uncancelled contact equal to $3N/2$ times the first. A second derivative acting on their commutator vanishes. A first derivative beyond translation is therefore essential.

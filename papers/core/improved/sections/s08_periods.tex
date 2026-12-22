@@ -1,0 +1,204 @@
+\section{Periods and the period ring}\label{sec:periods}
+
+Clearing loop-resistance denominators in the ohmic currents $J_e^i=G_{ef}B^f{}_u(\mathcal G^{-1})^{uv}\lambda_v^i$ and loop-curvature form $-\tfrac12\,\dd R\,R^{-1}\wedge\dd R$ embeds every source coefficient $[\lambda^\beta]\mathcal K_\Gamma(\lambda;m)$ into a finite-dimensional $\Q$-vector space of scalar periods $\mathcal P_{q_\Gamma}(\Gamma)$ at pole order $q_\Gamma=(n+1)(H+\frac T2)+|m|$. In the low-loop examples, integer poles produce rational numbers and multiple zeta values (MZVs). Half-integer poles at $T=1$ also produce powers of $\pi$ through $\Gamma(\tfrac12)^2=\pi$. The general finite-span result requires a wider class of periods.
+
+\begin{definition}[Convergent Kirchhoff period spaces]\leavevmode\phantomsection\label{def:Pq}
+For a connected graph $G=(V_G,I_G)$ and half-integer pole order $q\in\frac12\Z_{>0}$, the scalar period $I_q(G;\alpha)$ of \eqref{eq:period} ($\sum_{\substack{e\in I_G\\\mathrm{edges}}}\alpha_e=h_G q$) converges absolutely precisely when every proper nonempty edge subset $S\subsetneq I_G$ of cycle rank $h(S)$ has positive superficial margin $\theta(S)>0$ (\Uref{prop:per-conv}). The level-$q$ and stable period spaces of $G$ are:
+\begin{equation}\label{eq:Pq}
+\begin{gathered}
+\theta(S):=\sum_{\substack{e\in S\\\mathrm{subset}}}\alpha_e-q\,h(S),\\
+\mathcal P_q(G)=\operatorname{span}_\Q\Big\{I_q(G;\alpha):\ \alpha\in\Z^{I_G}_{>0},\ \theta(S)>0\ \ \forall\,\varnothing\ne S\subsetneq I_G\Big\},\qquad \mathcal P_\infty(G)=\bigcup_{q\in\Z_{>0}}\mathcal P_q(G).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+Clearing denominators is useful if each resulting period converges separately. The sector bound supplies precisely this extra condition.
+\begin{theorem}[Convergent period expansion of every admissible kernel]\leavevmode\phantomsection\label{thm:per-expansion}
+Let $\Gamma\in\mathcal G_{H,T}(n)$ with $n\ge 1$, $T\le 1$, and finite derivative word $m$, and let $\lambda^\beta$ index monomials in $(\lambda^i_v)_{v\neq v_*}$. Then $(\prod_{e,i}(J_e^i)^{m_{e,i}})\Omega_\Gamma$ clears denominators at pole order $q_\Gamma$ with a polynomial numerator $\mathsf p\in\Q[t,\lambda]$ whose every nonzero monomial $[t^{\alpha-1}\lambda^\beta]\mathsf p\neq 0$ satisfies the convergence condition $\theta(S)>0$ of \eqref{eq:Pq}:
+\begin{equation}\label{eq:per-expansion}
+\rbox{\begin{gathered}
+q_\Gamma=(n+1)\Big(H+\frac T2\Big)+|m|,\qquad \Big(\prod_{e,i}(J_e^i)^{m_{e,i}}\Big)\Omega_\Gamma=\mathsf p(t,\lambda)\,(\det R)^{-q_\Gamma}\,\iota_E\bigwedge_{e=0}^{|I|-1}\dd t_e,\qquad \mathsf p\in\Q[t,\lambda],\\
+\deg_t\mathsf p=nq_\Gamma-|I|,\qquad \deg_\lambda\mathsf p=Hn+|m|\qquad(\mathsf p\ne0),\\
+[\lambda^\beta]\,\mathcal K_\Gamma(\lambda;m)=\sum_{\substack{\alpha\in\Z^I_{>0}\\\mathrm{convergent}}}\big[t^{\alpha-1}\lambda^\beta\big]\mathsf p\cdot I_{q_\Gamma}(\Gamma;\alpha)\in\mathcal P_{q_\Gamma}(\Gamma)
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+If $\mathsf p=0$, the expansion is empty, as for odd $n$ at $T=1$. Otherwise Cramer's rule expresses $(\det R)J_e^i$ and $(\det R)R^{-1}$ as polynomials in $t$, raising the denominator $(\det R)^{-H-T/2}$ by $|m|$ from the current word, $Hn$ from the loop-voltage wedge, and $\frac T2 n$ from $\Pf(-\tfrac12\,\dd R\,R^{-1}\wedge\dd R)$ (for even $n$), totaling $q_\Gamma=(n+1)(H+\frac T2)+|m|$; the remaining horizontal polynomial form has coefficients divisible by their respective $t_e$ because the cofactors obey $t_f p_e=t_e p_f$ after extracting the alternating signs. Here $p_e$ is the coefficient omitting $\dd t_e$. Homogeneity then gives the two degrees in \eqref{eq:per-expansion}.
+
+Scale the times in $S$ by a common small factor at fixed positive ratios. The leading part of the numerator in that factor is a nonzero polynomial, hence nonzero on an open set of ratios and source values. The radial density of a monomial has exponent $\theta(S)-1$ since $\det R$ has order $h(S)$. Thus the lowest exponent obeys \eqref{eq:exponent}, forcing all surviving monomials to have positive margin (\Uref{thm:per-expansion}).
+\end{proof}
+\origin{Pole accumulation on $(\det R)^{-H-T/2}$ from $\prod(J_e^i)^{m_{e,i}}$ ($+|m|$), $\bigwedge_{i,r}(C_{re}\,\dd R^{ef}J_f^i)$ ($+Hn$), and $\Pf(-\tfrac12\,\dd R\,R^{-1}\wedge\dd R)^{\wedge T}$ ($+\frac T2 n$), paired with polynomial numerators $\mathsf p\in\Q[t,\lambda]$.}
+
+\begin{definition}[Combinatorial $\pi$-exponent $\varpi(G)$ of series--parallel networks]\leavevmode\phantomsection\label{def:spindex}
+Build two-terminal series--parallel networks $\mathcal N$ inductively from single edges $e$ by series composition $\mathcal N_1\cdot\mathcal N_2$ and parallel composition $\mathcal N_1\Vert\mathcal N_2$. Using Iverson brackets $[\,\cdot\,]\in\{0,1\}$, define loop rank $h(\mathcal N)$ and the parity-collision index $\varpi(\mathcal N)$ by:
+\begin{equation}\label{eq:spindex}
+\begin{gathered}
+\varpi(e)=h(e)=0,\qquad h(\mathcal N_1\cdot\mathcal N_2)=h_1+h_2,\qquad h(\mathcal N_1\Vert\mathcal N_2)=h_1+h_2+1,\qquad \varpi(G):=\varpi(\mathcal N_1\Vert\mathcal N_2),\\
+\varpi(\mathcal N_1\cdot\mathcal N_2)=\varpi_1+\varpi_2+[h_1,h_2\ \text{both odd}],\qquad \varpi(\mathcal N_1\Vert\mathcal N_2)=\varpi_1+\varpi_2+[h_1,h_2\ \text{both even}].
+\end{gathered}
+\end{equation}
+\end{definition}
+
+At half-integral pole order the loop parity of a subnetwork determines the fractional part of its effective edge exponent.
+\begin{theorem}[One-dimensional period space of series--parallel graphs]\leavevmode\phantomsection\label{thm:sp}
+For every $2$-connected series--parallel graph $G=\mathcal N_1\Vert\mathcal N_2$, convergent integer exponent vector $\alpha\in\Z^{I_G}_{>0}$, and pole order $q\in\frac12\Z_{>0}$:
+\begin{equation}\label{eq:sp}
+\rbox{I_q(G;\alpha)\in\Q_{>0}\ \ (q\in\Z),\qquad I_q(G;\alpha)\in\Q_{>0}\,\pi^{\varpi(G)}\ \ \big(q\in\tfrac12+\Z\big),\qquad \dim_\Q\mathcal P_q(G)\le1}
+\end{equation}
+In particular, whenever $q\in\frac12+\Z$ and $I_q(G;\alpha)<\infty$, homogeneity $\sum_{\substack{e\in I_G\\\mathrm{edges}}}\alpha_e=qh(G)$ forces $h(G)$ to be even and renders $\varpi(G)$ independent of the series--parallel parse tree.
+\end{theorem}
+\begin{proof}
+The effective exponent is $\sum_{\substack{e\in\mathcal N\\\mathrm{edges}}}\alpha_e-qh(\mathcal N)$ by \eqref{eq:per-moves}. Tracking half-integer arguments in the Beta factors of \eqref{eq:reach-period} shows that $\Gamma(m_1+\frac12)\Gamma(m_2+\frac12)/\Gamma(m_1+m_2+1)\in\Q_{>0}\pi$ arises precisely at parallel joins of two even-loop networks and series joins of two odd-loop networks (\Uref{thm:sp}).
+In the final bigon the effective powers add to $q$. For strict half-integral $q$ one is integral and one half-integral, so its period is rational. Since the integral is positive and $\pi$ is transcendental, different decompositions must give the same exponent of $\pi$.
+\end{proof}
+\origin{Exact Beta-function evaluation of $(\det R_G)^{-q}$, with $\pi^{\varpi(G)}$ tracking half-integer poles induced by $\rho_n(R)$.}
+
+\begin{corollary}[Single-$\pi$-power purity of series--parallel kernels]\leavevmode\phantomsection\label{cor:spkernel}
+For every series--parallel graph $\Gamma\in\mathcal G_{H,T}(n)$ ($T\le 1$, $n\ge 1$) and finite word $m$:
+\begin{equation}\label{eq:spkernel}
+\rbox{\mathcal K_\Gamma(\lambda;m)\in\Q[\lambda]\ \ (T=0),\qquad \mathcal K_\Gamma(\lambda;m)\in\pi^{\varpi(\Gamma)}\,\Q[\lambda]\ \ (T=1)}
+\end{equation}
+\end{corollary}
+\begin{proof}
+For $T=1$ the odd orders vanish by \eqref{eq:vanishing}. In the remaining cases combine Theorem~\ref{thm:per-expansion} ($q_\Gamma\in\Z$ at $T=0$, $q_\Gamma\in\frac12+\Z$ for even $n$ at $T=1$) with Theorem~\ref{thm:sp} (\Uref{cor:spkernel}).
+\end{proof}
+\origin{Rationality from $(\det R)^{-q_\Gamma}$ at integer pole, pure monomial factor $\pi^{\varpi(\Gamma)}$ from $\rho_n(R)$ at half-integer pole, and polynomiality in $\lambda$ from ohmic currents.}
+
+\begin{theorem}[Sharp odd-zeta span of $n$-spoke wheel graphs]\leavevmode\phantomsection\label{thm:wheels}
+For $n\ge 3$, let $W_n$ denote the $n$-spoke wheel with central hub $0$, spokes $0i$, and rim edges $i(i+1)$ ($i\in\Z/n\Z$). At integer pole orders $q\in\Z$:
+\begin{equation}\label{eq:wheels}
+\rbox{\begin{gathered}\mathcal P_2(W_n)=\Q\,\zeta(2n-3),\qquad \mathcal P_2(W_n)\subsetneq\mathcal P_3(W_n),\\ \mathcal P_q(W_n)=\mathcal V_n=\Q+\sum_{\substack{2\le j\le n-1\\\mathrm{odd\ zetas}}}\Q\,\zeta(2j-1)\ \ (q\ge3)\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+At $q=2$, the $2n$ positive powers sum to $2n$ and hence all equal one. Broadhurst's wheel value $\binom{2n-2}{n-1}\zeta(2n-3)$ fixes $\mathcal P_2(W_n)=\Q\,\zeta(2n-3)$~\cite{broadhurst1985}; raising the pole to $q=3$ via integration-by-parts/Gegenbauer expansion populates every lower odd zeta $\zeta(3),\dots,\zeta(2n-3)$ plus $1$, and the span stabilizes for all $q\ge 3$ (\Uref{thm:wheels}).
+For the inclusion $\mathcal P_q\subseteq\mathcal P_{q+1}$ multiply the integrand by $\det R/\det R$. Every cotree monomial in the numerator contributes at least $h(S)$ edges on $S$, preserving positive margins. The span at $q=3$ contains $1$ and $\zeta(3)$, so its dimension is at least two by Ap\'ery's theorem. This proves strictness at $q=2$ without assuming independence of higher zeta values.
+\end{proof}
+\origin{Transcendental periods of $(\det R_{W_n})^{-q}$ on wheel skeletons: one extra pole unit above $q=2$ (supplied by a single current insertion $J_e^i$ or higher $H$) unlocks the full odd-zeta tower $\mathcal V_n$.}
+
+\begin{corollary}[Complete value rings up to three loops]\leavevmode\phantomsection\label{cor:lowloop}
+For every $\Gamma\in\mathcal G_{H,T}(n)$ with $n\le 3$, $D\ge 1$, and finite word $m$ (with $\mathcal K_\Gamma=0$ for $T\ge 2$ by \eqref{eq:vanishing}):
+\begin{equation}\label{eq:lowloop}
+\rbox{\begin{array}{c|cccc}
+&n=1&n=2&\multicolumn{2}{c}{n=3}\\\hline
+T=0&\Q[\lambda]&\Q[\lambda]&\Q[\lambda]\ \ (\text{series--parallel}),&\big(\Q+\Q\,\zeta(3)\big)[\lambda]\ \ (\text{subdivided }K_4)\\
+T=1&0&\pi\,\Q[\lambda]&\multicolumn{2}{c}{0}
+\end{array}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+At $n\le 2$, Proposition~\ref{prop:small} shows every admissible graph is a polygon or theta graph (hence series--parallel with $\varpi(\Theta_{abc})=1$). At $n=3$, every non-series--parallel core has $h_C=3$ and minimum degree $\ge 3$, forcing $C=K_4=W_3$, whose period span is $\Q+\Q\,\zeta(3)$ by Theorem~\ref{thm:wheels} and Corollary~\ref{cor:per-nfkernel} (\Uref{cor:lowloop}).
+\end{proof}
+\origin{Odd-loop vanishing and two-loop $\pi$ from $\rho_n(R)$; Ap\'ery's constant $\zeta(3)$ from $(\det R_{K_4})^{-q}$ on the tetrahedral core $K_4=W_3$.}
+
+Figure~\ref{fig:wheel-pivot} shows the separation of the two cotree contributions used in the first integration. For the three-edge banana, the spanning trees consist of single edges. The three complements give
+\begin{equation}\label{eq:banana-pivot}
+\det R_{\Theta_{111}}=t_0(t_1+t_2)+t_1 t_2,\qquad
+\frac12\int_0^\infty\frac{\dd t_0}{[t_0(t_1+1)+t_1]^{3/2}}
+=\frac1{\sqrt{t_1}(1+t_1)}.
+\end{equation}
+The second identity uses the projective slice $t_2=1$. Setting $t_1=u^2$ leaves $2\int_0^\infty(1+u^2)^{-1}\dd u=\pi$, the two-loop worldline period.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\foreach \i/\s/\t in {0/0/{t_1t_2},1/3.5/{t_0t_2},2/7/{t_0t_1}}{
+\begin{scope}[xshift=\s cm]
+\node[vx] (u) at (0,0) {};\node[vx] (v) at (2,0) {};
+\foreach \j/\b in {0/42,1/0,2/-42}{
+\ifnum\j=\i
+\draw[very thick] (u) to[bend left=\b] (v);
+\else
+\draw[dashed] (u) to[bend left=\b] (v);
+\fi}
+\node at (1,-1.03) {$\t$};
+\end{scope}}
+\end{tikzpicture}
+\caption{The spanning tree (solid) and its complementary edges (dashed) in \eqref{eq:banana-pivot}. From top to bottom the edges have times $t_0,t_1,t_2$. The last two monomials contain the integration variable $t_0$.}\label{fig:wheel-pivot}
+\end{figure}
+
+The wheel calculation uses the cyclic symmetry of the rim. A different bound for other cores follows by integrating one edge at a time. We use increasing summation indices for MZVs, so the last exponent must exceed one.
+\begin{theorem}[Multiple-zeta period bounds for $T=0$ kernels through five loops; \status{P+C}]\leavevmode\phantomsection\label{thm:ring}
+Among simple $2$-connected normal-form cores $C$ of minimum degree $\ge 3$ and loop order $h_C\le 5$ (with edge set $I_C$), let $\mathfrak C_{\mathrm F}$ denote the cores admitting unramified linear reduction of \Uref{eq:ring-cores}, leaving solely one four-loop and seven five-loop exceptions:
+\begin{equation*}
+\begin{gathered}
+\mathfrak C_{\mathrm U}=\{C:\ h_C\le5\}\setminus\mathfrak C_{\mathrm F}=\big\{K_{3,3},\ K_{3,3}+e,\ C_{5,8},\ C_{5,9},\ C_{5,10},\ C_{5,11},\ V_8^{(3)},\ V_8^{(4)}\big\},\\
+\mathcal Z_{\le w}=\operatorname{span}_\Q\Big\{1,\ \zeta(n_1,\dots,n_r):\ n_r\ge2,\ \sum_{\substack{1\le i\le r\\\mathrm{depth}}}n_i\le w\Big\},\\
+\mathcal Z=\bigcup_{w\ge 0}\mathcal Z_{\le w}\quad (\text{\Uref{calc:ring-cores}, \Uref{fig:per-ucores}, \Uref{ax:linred}}),
+\end{gathered}
+\end{equation*}
+where $V_8^{(3)}$ is the $3$-cube and $V_8^{(4)}$ is the non-planar Wagner M\"obius ladder. Then every core $C\in\mathfrak C_{\mathrm F}$ evaluates inside multiple zeta values of weight at most $|I_C|-2$:
+\begin{equation}\label{eq:ring-thm}
+\rbox{\begin{gathered}
+w(H,n)=\max\big(0,\ \min(2n-2,(H-1)n+2)+n-3\big),\\
+C\in\mathfrak C_{\mathrm F}:\quad\mathcal P_q(C)\subseteq\mathcal Z_{\le |I_C|-2}\ (q\in\Z),\quad
+[\lambda^\beta]\mathcal K_\Gamma(\lambda;m)\in\mathcal Z_{\le |I_C|-2}\ \big(\Gamma\in\mathcal G_{H,0}(n),\ \mathrm{nf}(\Gamma)=C\big),\\
+n\le5,\ H\ge1:\quad R^{\mathrm F}_{H,0,n}:=\operatorname{span}_\Q\big\{[\lambda^\beta]\mathcal K_\Gamma:\ \Gamma\in\mathcal G_{H,0}(n),\ \mathrm{nf}(\Gamma)\notin\mathfrak C_{\mathrm U}\big\}\subseteq\mathcal Z_{\le w(H,n)},\\
+R^{\mathrm F}_{H,0,n}=\operatorname{span}_\Q\big\{[\lambda^\beta]\mathcal K_\Gamma:\ \Gamma\in\mathcal G_{H,0}(n)\big\}\ (n\le3),\quad \Q\big[R^{\mathrm F}_{H,0,1},\dots,R^{\mathrm F}_{H,0,5}\big]\subseteq\mathcal Z
+\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+In an unramified order the singular factors are linear in the next time, and successive endpoint limits of their roots belong to $\{0,-1,\infty\}$. For the first integration fix a different time to one and write $\det R_C=t_e A+B$. Here $A$ and $B$ are the cotree sums containing and avoiding $e$, respectively, with $t_e$ removed from the first. For $0<\alpha_e<q$,
+\begin{equation}\label{eq:period-pivot}
+\int_0^\infty t_e^{\alpha_e-1}(t_e A+B)^{-q}\,\dd t_e
+=\frac{\Gamma(\alpha_e)\Gamma(q-\alpha_e)}{\Gamma(q)}
+A^{-\alpha_e}B^{\alpha_e-q}.
+\end{equation}
+This step is rational for positive integral $\alpha_e$. Each of the remaining $|I_C|-2$ integrations raises the weight by at most one by unramified hyperlogarithmic integration~\cite[Theorems~30 and~31]{Brown2009} (see also~\cite{Panzer2015}). Finally $|I_C|=|V_C|+h_C-1$, $|V_C|\le 2h_C-2$ by the degree sum and $|V_C|\le(H-1)n+2$ by the vertex count. The resulting bound is $w(H,n)$ (\Uref{thm:ring}).
+\end{proof}
+\origin{Hyperlogarithmic integration of $(\det R_C)^{-q}$ on irreducible normal-form cores $C\in\mathfrak C_{\mathrm F}$.}
+
+\begin{calculation}[Local kernel value spaces $R_{H,T,n}$]\leavevmode\phantomsection\label{calc:ring}
+Let $R_{H,T,n}$ denote the $\Q$-linear span of all source coefficients $[\lambda^\beta]\mathcal K_\Gamma(\lambda;m)$ across $\Gamma\in\mathcal G_{H,T}(n)$ and all finite words $m$. The following table concerns positive loop orders and distinguishes bounds for all words from values at specified sources.
+\setlength{\arraycolsep}{2.2pt}
+{\footnotesize
+\begin{equation}\label{eq:ring}
+\rbox{\begin{array}{llll}
+(H,T,n)&R_{H,T,n}&\text{source / proof}&\\\hline
+T\ge2;\ T=1,\ n\ \text{odd}&0&\eqref{eq:vanishing}&\status{P}\\
+T=0,\ n\le2&\subseteq\Q\ (=\Q\ \text{at }n=1,\ H\le6)&\eqref{eq:lowloop},\ \text{\Uref{calc:controls}}&\status{P}\\
+(1,0,n)&\subseteq\Q&\eqref{eq:count},\ \eqref{eq:spkernel}&\status{P}\\
+T=1,\ n=2&\subseteq\pi\Q\ (=\pi\Q,\ H\le5)&\eqref{eq:lowloop},\ \text{\Uref{calc:controls}}&\status{P}\\
+\text{series--parallel},\ T\le1&\subseteq\Q\ (T=0),\ \ \subseteq\Q\,\pi^{\varpi(\Gamma)}\ (T=1)&\eqref{eq:spkernel}&\status{P}\\
+T=0,\ n=3&\subseteq\Q+\Q\,\zeta(3)&\eqref{eq:lowloop}&\status{P}\\
+(2,0,3),\ |m|=0&\Q&\text{cancellation of }\zeta(3)&\status{C}\\
+T=0,\ n=4&\subseteq\Q+\Q\,\zeta(3)+\Q\,\zeta(5)&\Uref{eq:fourloop},\ \Uref{ax:per-three}&\status{D}\\
+T=1,\ n=4&\subseteq\Q\,\pi^2+\Q\,\pi^4&\Uref{eq:half},\ \Uref{eq:per-halfcores}&\status{D}\\
+T=0,\ n\le5&R^{\mathrm F}_{H,0,n}\subseteq\mathcal Z_{\le w(H,n)}&\eqref{eq:ring-thm}&\status{P+C}\\
+(2,0,5),\ \text{sampled values}&\subseteq\langle1,\zeta(3),\zeta(5),\zeta(7),\zeta(3)^2\rangle&70\ \text{admissible graphs, exact}&\status{C}\\
+T=0,\ \text{all }n&\dim_\Q R_{H,0,n}<\infty&\eqref{eq:per-expansion},\ \Uref{eq:per-finite}&\status{P}\\
+T\le1,\ n\ge6\ \text{surviving}&\text{classical reduction open}&\text{Section~\ref{sec:open}}&\status{O}
+\end{array}}
+\end{equation}}
+\end{calculation}
+\origin{Vanishing and $\pi^k$ parity from $\rho_n(R)^{\wedge T}$; odd zetas and MZVs from $(\det R)^{-H}$ at pole $q_\Gamma$ shifted by $\prod_{e,i}(J_e^i)^{m_{e,i}}$; polynomiality in $\lambda$ from the loop-voltage wedge $\bigwedge_{i,r}(C_{re}\,\dd R^{ef}J_f^i)$.}
+
+A derivative changes the numerator and raises the pole order. The next result explains why arbitrarily many derivatives still require finitely many periods. A rational $G$-function is a power series with rational coefficients, positive radius of convergence, a nonzero linear differential equation over $\Q(z)$ and at most exponential growth of the common denominator of its coefficients through degree $j$~\cite{FischlerRivoal}.
+
+\begin{theorem}[Finite generators at fixed loop order]\leavevmode\phantomsection\label{thm:period-generators}
+Fix $H,T,n$ and rational balanced sources. For the local bulk kernel with any finite word of holomorphic currents there is a finite list of rational $G$-functions of radius greater than one such that
+\begin{equation}\label{eq:period-generators}
+R_{H,T,n}=\operatorname{span}_{\Q}\{g_1(1),\ldots,g_r(1)\}.
+\end{equation}
+The statement concerns the local limit. Finite heat windows and defects have different integration domains.
+\end{theorem}
+\begin{proof}
+\step{1}{A finite set of current moments} The tree and polygon cases are rational. By \eqref{eq:vanishing} it remains to treat $T=0$ and even loop orders at $T=1$. Insert a formal displacement $sz$ in \eqref{eq:kernel}. Put $U=\det R$ and $P=-U J_e^iz^e_i$, a polynomial by the tree expression for the currents. For the bare pole order $q_\Gamma$ in \eqref{eq:per-expansion}, multiplying the Taylor coefficient of order $j$ by the rising factorial $(q_\Gamma)_j=\Gamma(q_\Gamma+j)/\Gamma(q_\Gamma)$ changes the integrand by
+\begin{equation}
+U^{-q_\Gamma}\sum_{\substack{j\ge0\\\text{Taylor orders}}}
+\frac{(q_\Gamma)_j}{j!}\left(\frac{sP}{U}\right)^j=(U-sP)^{-q_\Gamma}.
+\end{equation}
+The ratio $P/U$ is bounded in every ordered sector by \eqref{eq:currentbound}. After removing the leading cotree monomial, the remaining denominator is bounded away from zero for small $s$. Squaring the ratio coordinates clears the half-integer powers of the measure. This gives an algebraic period on a fixed cube with regular integrand, using the double cover of the complement of the denominator when the exponent is half-integral.
+
+The relative algebraic de Rham cohomology of this complement with the cube faces is finite-dimensional over the rational function field of the parameters. Parameter derivatives of the differential form therefore satisfy a linear dependence modulo relative exact forms, whose integrals vanish by Stokes' theorem. Clearing denominators yields a differential equation for the weighted series. In terms of its coefficients $f_j$ it reads
+\begin{equation}
+Q_0(j)f_j=-\sum_{\substack{1\le i\le\min(j,B)\\\text{shifts}}} Q_i(j-i) f_{j-i},
+\end{equation}
+where $Q_i$ are polynomials in the order, sources and displacement, $B$ is the largest shift, and the first nonzero shift has been moved to zero. The polynomial $Q_0(j)$ vanishes identically in the formal sources and displacement at finitely many orders. At every other order multiplication by it is injective on the finite-dimensional space of coefficient polynomials of the specified degrees. A rational left inverse thus recovers their coefficients from earlier ones. Retain all monomial coefficients at the exceptional orders. These are rational multiples of actual current moments, and at fixed $H,T,n$ there are finitely many graphs.
+
+\step{2}{One variable for each period} Apply \eqref{eq:period-pivot} to each retained scalar integral. Its numerical prefactor is rational even at half-integral $q$ since $\alpha_e$ is integral. In each ordered sector factor the lowest monomial from each of $A,B$, using greedy cotrees containing or avoiding $e$. The remaining polynomials have nonnegative integer coefficients and constant term one. Divide each by a positive integer square at least as large as its maximum on the cube. Each normalized polynomial has the form $1-V$ with $0\le V\le\rho<1$. Replace it by $1-zV$, using the same scalar $z$ for both factors. After squaring the sector variables the measure is polynomial by convergence. The resulting period has radius at least $1/\rho$ and satisfies a differential equation by the same finite-dimensional argument.
+
+At order $j$ the binomial coefficients have denominators dividing $4^j$ before the fixed rational rescalings. The polynomial degrees grow at most linearly in $j$. Integrating a monomial divides by one plus its degree in each variable. A fixed power of $\operatorname{lcm}(1,\dots,c(j+1))$ thus clears all integration denominators for some fixed integer $c$, and grows at most exponentially. The resulting series is a $G$-function. Its value at one restores the period, with the rational factors put back. Rational linear combinations give the generators in \eqref{eq:period-generators}.
+\end{proof}
+The distinction is physical. At fixed loop order a higher derivative changes the linear combination measured by the amplitude. The argument leaves open which of these constants reduce to multiple zeta values.

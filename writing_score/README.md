@@ -15,3 +15,19 @@ python3 writing_score/scripts/strict_audit.py \
   --math-files sec3_ward_bmhv_cs \
   --skip-files appendix_conventions,appendix_periods_errata,references_bib
 ```
+
+## Replay on the 24-section core paper
+
+The [paper](../papers/core/improved/main.pdf) uses the [core story](core/story.json). The general writing rubric and the strict audit both read the entire manuscript. Run from the repository root.
+
+~~~sh
+(
+  cd papers/core/improved
+  ./build.sh
+  python3 ../../../writing_score/scripts/score_article.py main.tex --profile general --story story.json
+  python3 ../../../writing_score/scripts/strict_audit.py main.tex --story story.json
+  python3 review/check_pdfs.py ../../..
+)
+~~~
+
+The last command uses PyMuPDF. The [review record](../papers/core/improved/review/) separates the automated score from the independent scientific checks and their limits.

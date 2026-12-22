@@ -1,0 +1,255 @@
+\section{Eleven dimensions: twisted supergravity}\label{sec:eleven}
+
+\begin{zkmodule}{Pure-Spinor $\Spin(11,\C)$ Supergravity Twist $E(5|10)$ and M-Theory $\mathcal C_3\wedge X_8$}{minimal-11d-sugra-e510-model}
+The minimal holomorphic--topological twist on $\C^5\times\R$ arises from the minimal nilpotent $\Spin(11,\C)$ orbit. Its strict field-strength algebra is the exceptional Lie superalgebra $E(5|10)$~\cite{RaghavendranSaberiWilliams,HahnerPaquetteRaghavendran2025}. At zero topological momentum, reflection of the real direction kills the one-loop bulk obstruction. The first quantum test therefore occurs at two loops.
+
+In M-theory the eight-derivative curvature coupling of the three-form potential $\mathcal C_3$ to the gravitational eight-form $X_8$ governs membrane charge~\cite{VafaWitten1995,SethiVafaWitten1996,HauptLukasStelle2008}. Can its twist cancel the two-loop contact term? A contraction of two five-field vertices leaves eight external fields. The anomaly has ten. This mismatch makes the next term in the classical deformation essential.
+\end{zkmodule}
+
+\subsection{Minimal-twist fields and the five-shape two-loop theta detector}\label{sec:eleven-fields}
+
+We first separate the gravitational and three-form degrees of freedom. Here $\mathrm{PV}^{j,\bullet}$ denotes Dolbeault forms valued in holomorphic $j$-vectors and $\Omega^{j,\bullet}$ forms of holomorphic degree $j$, each tensored with differential forms on the real line. The operator $\partial$ is the holomorphic exterior derivative.
+\begin{definition}[Minimal and further-twisted eleven-dimensional supergravity; \status{S}]\leavevmode\phantomsection\label{ax:eleven-sugra}
+On $\C^5\times\R$ at $(H,T)=(5,1)$ with holomorphic coordinates $(z^1,\dots,z^5)$, holomorphic volume form $\Omega_5=\dd z^1\wedge\cdots\wedge\dd z^5$ (defining $\iota_{\alpha^\sharp}\Omega_5=\alpha$ on holomorphic four-forms $\alpha$), and cubic coupling $\mathsf g$~\cite{RaghavendranSaberiWilliams,HahnerPaquetteRaghavendran2025}, the field content and further-twist background $\gamma_{\mathrm{ft}}$ are:
+\begin{equation}\label{eq:eleven-fields}
+\begin{gathered}
+\mu\in\mathrm{PV}^{1,\bullet},\ \mathsf n\in\mathrm{PV}^{0,\bullet},\ \beta\in\Omega^{0,\bullet},\ \gamma\in\Omega^{1,\bullet}\ \text{on }\C^5\times\R,\ \ \beta'=\beta+\mu^i\gamma_i,\ \ F_\gamma=\partial\gamma,\\
+\text{interaction}\ \frac{\mathsf g}{6}\int\gamma\wedge\partial\gamma\wedge\partial\gamma,\quad \text{further twist:}\ \partial\gamma_{\mathrm{ft}}=\dd z^1\wedge\dd z^2,\ \ \gamma_{\mathrm{ft}}=\tfrac12\big(z^1\dd z^2-z^2\dd z^1\big).
+\end{gathered}
+\end{equation}
+On the strict divergence-free quotient ($\mathsf n=0$, $\partial_i\mu^i=0$), the holomorphic part of the classical tree differential $Q_{\mathrm{tw}}$ acts by
+\begin{equation}\label{eq:eleven-Qtw}
+Q_{\mathrm{tw}}\mu^i=-\mu^j\partial_j\mu^i+\frac{\mathsf g}2\big(F_\gamma\wedge F_\gamma\big)^{\sharp i},\qquad Q_{\mathrm{tw}}\gamma=\partial\beta'-\mathrm{Lie}_\mu\gamma .
+\end{equation}
+\end{definition}
+
+We test the unrooted two-loop obstruction $O_2$ on a cycle annihilating exact terms. The pairing $\elcyc{\cdot}$ uses three planar Hamiltonian vectors, six transverse vectors and one potential. The sum of their momenta vanishes. We use the \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/sugra-11d-qme/curvature-coupling/third-order/comparison.md}{conserving cycle} normalized by the planar Taylor factor $-7\cdot 3!\,6!\,2!=-60{,}480$. A nonzero value detects an obstruction even before we know the dimension of the space of possible anomalies.
+\begin{proposition}[Two-loop five-theta anomaly detector $\elcyc{O_2}$; \status{S}]\leavevmode\phantomsection\label{ax:eleven-detector}
+The five admissible theta shapes $\mathcal G_{5,1}(2)=\{\Theta_{166},\Theta_{256},\Theta_{346},\Theta_{355},\Theta_{445}\}$ have $a+b+c=13$ and $1\le a\le b\le c\le6$ (Figure~\ref{fig:eleven-theta}). Their symmetry-weighted rational coefficients $\mathsf c^{\mathrm{11d}}_{abc}$ on the balanced $60$-polarization cycle sum to $1{,}008$.
+\begin{equation}\label{eq:eleven-detector}
+\begin{gathered}
+\sum_{\substack{1\le a\le b\le c\le 6\\a+b+c=13}}\mathsf c^{\mathrm{11d}}_{abc}=1008\ \ (\text{five shapes, \Uref{eq:eleven-detector}}),\qquad
+[\mathsf g^1]\,\elcyc{O_2}=-\frac{1008}{4096\pi^{10}}=-\frac{63}{256\pi^{10}},\\
+\elcyc{Q_2\mathcal I}=12\,\elcyc{O_2},
+\end{gathered}
+\end{equation}
+where $-\frac{1}{4096\pi^{10}}=\pi c_{5,1}^2$ from Definition~\ref{ax:propagator}, and restriction to purely planar Hamiltonian vectors vanishes.
+\end{proposition}
+\begin{proof}
+In the displayed order of shapes, inserting the rational weights of \Uref{eq:eleven-detector} gives
+\begin{equation}\label{eq:eleven-contributions}
+\frac{3568529267}{12168702}+
+\frac{390374345071}{1338557220}+
+\frac{130687286941}{514829700}+
+\frac{1673839750871}{20078358300}+
+\frac{344930551643}{4015671660}=1008 .
+\end{equation}
+The two heat normalizations and the real Gaussian period supply $\pi c_{5,1}^2$. Rooting the interaction $\mathcal I$ at any of the $13-2+1=12$ cubic vertices multiplies the unrooted coefficient by twelve. With planar vectors alone the transverse momentum columns have deficient rank in \eqref{eq:val-Dtheta}.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\node[vx] (L) at (0,0) {}; \node[rt] (R) at (5.0,0) {};
+\draw[ed] (L) to[bend left=46] node[lab,above]{$a=1$} (R);
+\foreach \k in {1,...,5} {\node[vx] (m\k) at ({5*\k/6},0) {}; \draw[thin,MidnightBlue!80!black] (m\k)--++(0,0.4);}
+\draw[ed] (L)--(m1)--(m2)--(m3)--(m4)--(m5)--(R);
+\node[lab] at (2.5,-0.24) {$b=6$};
+\foreach \k in {1,...,5} {\node[vx] (d\k) at ({\k-0.5},-1.12) {};}
+\draw[ed] (L)--(d1)--(d2)--(d3)--(d4)--(d5)--(R);
+\foreach \k in {1,2,4,5} {\draw[thin,MidnightBlue!80!black] (d\k)--++(0,-0.4);}
+\draw[thick,densely dashed,BurntOrange!90!black] (d3)--++(0,-0.42) node[lab,below]{$\gamma$};
+\node[lab] at (2.5,-0.82) {$c=6$};
+\node[font=\small,align=left,anchor=west] at (5.55,-0.3) {$\Theta_{166}\in\mathcal G_{5,1}(2)$\\ $|I|=13,\quad |V|=12$\\ $9\mu,\ 1\gamma$};
+\end{tikzpicture}
+\caption{Placement of the ten detector inputs on $\Theta_{166}\in\mathcal G_{5,1}(2)$; summing all five partitions $(1,6,6),(2,5,6),(3,4,6),(3,5,5),(4,4,5)$ of $13$ into parts $\le 6$ yields $[\mathsf g^1]\elcyc{O_2}=-\frac{63}{256\pi^{10}}$ in \eqref{eq:eleven-detector}.}\label{fig:eleven-theta}
+\end{figure}
+
+\subsection{The flat fourth Chern form \texorpdfstring{$X_8=-\mathrm c_4/24$}{X8 = -c4/24} and its five-field completion}\label{sec:eleven-chern}
+
+An integral over a compact test background fixes the sign of the curvature polynomial independently of the perturbative graph calculation.
+\begin{definition}[M-theory $\mathrm{K3}\times\mathrm{K3}$ background and $X_8$ polynomial; \status{S}]\leavevmode\phantomsection\label{ax:eleven-K3}
+On $\R\times\mathcal E\times\mathrm{K3}_1\times\mathrm{K3}_2$ ($\mathcal E$ an elliptic curve, with physical three-form $\mathcal C_3$ along $\R\times\mathcal E$ matching the twisted component $\gamma^{1;1}$~\cite{RaghavendranSaberiWilliams}), the Pontryagin classes $\mathrm p_1,\mathrm p_2$ of a complex fivefold tangent bundle and the M-theory anomaly eight-form $X_8$ satisfy:
+\begin{equation}\label{eq:eleven-classes}
+\mathrm p_1=\mathrm c_1^2-2\mathrm c_2,\qquad \mathrm p_2=\mathrm c_2^2-2\mathrm c_1\mathrm c_3+2\mathrm c_4,\qquad X_8=\frac{\mathrm p_1^2-4\mathrm p_2}{192},\qquad \int_{\mathrm{K3}_i}\mathrm c_2=24 .
+\end{equation}
+\end{definition}
+
+The trivial canonical bundle imposes $\mathrm c_1=0$. This removes the reducible curvature term and fixes the induced membrane charge.
+\begin{proposition}[Calabi--Yau reduction of $X_8$ and membrane tadpole; \status{P}]\leavevmode\phantomsection\label{prop:eleven-X8}
+Whenever $\mathrm c_1=0$, the $\mathrm c_2^2$ terms in $\mathrm p_1^2-4\mathrm p_2=4\mathrm c_2^2-4(\mathrm c_2^2+2\mathrm c_4)=-8\mathrm c_4$ cancel identically, reducing $X_8$ to $-\mathrm c_4/24$:
+\begin{equation}\label{eq:eleven-X8}
+\rbox{X_8=-\frac{\mathrm c_4}{24},\qquad \int_{\mathrm{K3}_1\times\mathrm{K3}_2}\big(\mathrm p_1^2,\ \mathrm p_2\big)=(4608,\ 2304),\qquad \int\mathcal C_3\wedge X_8=-24\int_{\R\times\mathcal E}\mathcal C_3}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Substitute $\mathrm c_1=0$ and $\int_{\mathrm{K3}_1\times\mathrm{K3}_2}\mathrm c_4=(\int_{\mathrm{K3}_1}\mathrm c_2)(\int_{\mathrm{K3}_2}\mathrm c_2)=24^2=576$ into \eqref{eq:eleven-classes} (\Uref{prop:eleven-X8}).
+\end{proof}
+\origin{Chern--Weil cancellation $\mathrm p_1^2-4\mathrm p_2=-8\mathrm c_4$ reproducing the Sethi--Vafa--Witten $-24$ M2-brane tadpole on $\mathrm{K3}\times\mathrm{K3}$~\cite{VafaWitten1995,SethiVafaWitten1996,HauptLukasStelle2008}.}
+
+For comparison with the local contact term, we now polarize the surviving invariant on flat space.
+
+\begin{definition}[Holomorphic plane waves and linear Atiyah curvature]\leavevmode\phantomsection\label{def:eleven-waves}
+On the strict divergence-free quotient with conserved momenta $\sum_{\substack{i\\\mathrm{legs}}}p_i=0$, divergence-free vector waves $\mu_i\ee^{p_i\cdot z}$ ($p_i(\mu_i)=0$), and potential waves $\gamma_i\ee^{p_i\cdot z}$, define the five-covector determinant and rank-one Atiyah curvature endomorphism $\mathfrak R_i$:
+\begin{equation}\label{eq:eleven-waves}
+\det(\alpha_1,\dots,\alpha_5)=\Omega_5^{-1}\big(\alpha_1\wedge\cdots\wedge\alpha_5\big),\qquad \mathfrak R_i=-(\mu_i\otimes p_i)\otimes p_i,\qquad (\mathfrak R_i)^j{}_k=-\mu_i^jp_{ik}\,p_i,
+\end{equation}
+representing the holomorphic exterior derivative of the tangent endomorphism $-\partial_k\mu^j$.
+\end{definition}
+
+Each curvature has rank one in the tangent indices. Antisymmetrization therefore gives a momentum determinant and a separate determinant of vector contractions.
+\begin{proposition}[Polarized fourth Chern symbol $\mathfrak C_{4,1}$; \status{P+C}]\leavevmode\phantomsection\label{prop:eleven-c4}
+On four vector waves $\mu_1,\dots,\mu_4$ and one marked potential wave $\gamma_5$, the polarized symbol of $\gamma_5\wedge\mathrm c_4$ and $\gamma_5\wedge X_8$ evaluates to:
+\begin{equation}\label{eq:eleven-c4}
+\rbox{\begin{gathered}\mathfrak C_{4,1}=\det(\gamma_5,p_1,p_2,p_3,p_4)\,\det\big(p_i(\mu_j)\big)_{1\le i,j\le4},\\
+\mathrm c_4\longmapsto\Big(\frac{\ii}{2\pi}\Big)^4\mathfrak C_{4,1},\qquad X_8\longmapsto-\frac1{24}\Big(\frac{\ii}{2\pi}\Big)^4\mathfrak C_{4,1}\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expanding $\mathrm c(\mathfrak R)=\det(\mathbf 1+\frac{\ii}{2\pi}\mathfrak R)$ extracts $\mathrm c_4=(\frac{\ii}{2\pi})^4\mathrm e_4(\mathfrak R)$, and Cauchy--Binet applied to the sum of rank-one matrices $-\mu_i\otimes p_i$ factors $\mathrm e_4$ into $\det(p_i(\mu_j))_{1\le i,j\le 4}$ wedged with $p_1\wedge p_2\wedge p_3\wedge p_4$ (\Uref{prop:eleven-c4}).
+\end{proof}
+\origin{Chern--Weil elementary symmetric invariant $\mathrm e_4$ of the linear Atiyah curvature $\mathfrak R$.}
+The factorization holds for degenerate frames by polynomial continuation from independent momenta.
+
+\begin{definition}[Nonlinear five-field $\mathsf g$-completion $\mathfrak C$]\leavevmode\phantomsection\label{def:eleven-completion}
+Because $Q_{\mathrm{tw}}\mu^i$ in \eqref{eq:eleven-Qtw} contains the nonlinear flux term $\frac{\mathsf g}{2}(F_\gamma\wedge F_\gamma)^{\sharp i}$, completing $\mathfrak C_{4,1}$ to a $Q_{\mathrm{tw}}$-cocycle adjoins a $(2\mu,3\gamma)$ coupling $\mathfrak C_{2,3}$ and a pure $5\gamma$ coupling $\mathfrak C_{0,5}$ ($30$ partitions into two distinguished pairs and a singleton):
+\begin{equation}\label{eq:eleven-V}
+\begin{gathered}
+\mathfrak C_{2,3}=\mathsf g\sum_{\substack{k\in\{3,4,5\}\\\mathrm{potentials}}}(p_k\wedge\gamma_k)(\mu_1,\mu_2)\prod_{i\in\{3,4,5\}\setminus\{k\}}\det(p_1,p_2,p_3,p_4,\gamma_i),\\
+\mathfrak C_{0,5}=\frac{\mathsf g^2}5\sum_{\substack{\{i,j\}\sqcup\{k,l\}\sqcup\{m\}=\{1,\dots,5\}\\\text{30 partitions}}}\det(p_1,p_2,p_3,p_4,\gamma_i)\det(p_1,p_2,p_3,p_4,\gamma_j)\det(p_k,\gamma_k,p_l,\gamma_l,\gamma_m),\\
+\mathfrak C=\mathfrak C_{4,1}+\mathfrak C_{2,3}+\mathfrak C_{0,5}.
+\end{gathered}
+\end{equation}
+\end{definition}
+
+The coefficients of the added terms are constrained by the variation of each vector into two field strengths.
+\begin{proposition}[Exact $Q_{\mathrm{tw}}$-closure of the five-field completion; \status{P+C}]\leavevmode\phantomsection\label{prop:eleven-closure}
+On the strict divergence-free quotient, $\mathfrak C$ is closed under the full interacting tree differential $Q_{\mathrm{tw}}$ identically in $\mathsf g$:
+\begin{equation}\label{eq:eleven-closure}
+\rbox{Q_{\mathrm{tw}}\,\mathfrak C=0\quad\text{at every power of }\mathsf g}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Pairwise wave fusions of \eqref{eq:eleven-Qtw} cancel order by order in $\mathsf g^0,\mathsf g^1,\mathsf g^2,\mathsf g^3$ across generic and degenerate five-momentum frames via six-input Pl\"ucker identities (\Uref{prop:eleven-closure}, \Uref{calc:eleven-frames}, \Uref{calc:eleven-frame}).
+\end{proof}
+\origin{Interacting tree differential $Q_{\mathrm{tw}}$ linking $\gamma\wedge\mathrm c_4(\mathfrak R)$ to $\gamma^3 F_\gamma^2$ and $\gamma^5$ Chern--Simons descendants.}
+
+To use the strict cocycle in the full theory we must restore the scalar density and control the derivative order of its corrections.
+\begin{proposition}[All-arity density lift $\mathcal J_8$ and vanishing of first- and second-order pairings; \status{P}]\leavevmode\phantomsection\label{prop:eleven-density}
+In the full flat translation-invariant local potential theory (restoring $\mathsf n$ and $\partial_i\mu^i\neq 0$), $\mathfrak C$ lifts via the divergence/density homotopy to an all-arity local $Q_{\mathrm{tw}}$-cocycle $\mathcal J_8$ ($\mathcal J_8|_{4\mu,1\gamma}=\mathfrak C_{4,1}$). Writing $\mathrm w=\#\gamma+\#\beta$, each $\mathsf g^s$-component of $\mathcal J_8$ carries fixed derivative count, potential weight, and $\GL_5(\C)$ determinant character, forcing both its one-loop insertion and its quadratic self-bracket $\{\mathcal J_8,\mathcal J_8\}$ to vanish on the two-loop detector $\elcyc{\cdot}$:
+\begin{equation}\label{eq:eleven-density}
+\rbox{\#\partial=8+s,\ \mathrm w=1+2s,\ \text{character }\det\nolimits^{-(1+s)};\ \ \elcyc{\text{one-loop insertion of }\mathcal J_8}=\elcyc{\{\mathcal J_8,\mathcal J_8\}}=0}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Recursive density homotopy constructs $\mathcal J_8$ with the stated quantum numbers (\Uref{lem:eleven-tensor}, \Uref{prop:eleven-recursion}, \Uref{eq:eleven-weight}). At $s=0$, $\mathcal J_8$ has $5$ legs and $\det^{-1}$, so its tree self-bracket $\{\mathcal J_8,\mathcal J_8\}$ has $5+5-2=8\neq 10$ legs and character $\det^{-2}\neq\det^{-3}$, while at $s=1$ adding one $\mathsf g$-vertex raises potential count $\mathrm w$ past the single-$\gamma$ detector (\Uref{prop:eleven-zeroproj}).
+\end{proof}
+\origin{Arity ($8\neq 10$) and $\GL_5$-determinant character ($\det^{-2}\neq\det^{-3}$) selection rules block $\{\mathcal J_8,\mathcal J_8\}$ from reaching $\elcyc{O_2}$.}
+
+\subsection{Supersymmetric twist of \texorpdfstring{$\mathcal C_3\wedge X_8$}{C3 wedge X8} and third-order mixed-bracket cancellation}\label{sec:eleven-physical}
+
+To compare with the physical coupling we keep track of both the normalization of the three-form and the phase of the path integral.
+\begin{definition}[Physical eleven-dimensional M-theory normalizations; \status{S}]\leavevmode\phantomsection\label{ax:eleven-physical}
+In standard eleven-dimensional supergravity units~\cite[(2.2), (2.9)--(2.11)]{HauptLukasStelle2008} with common gravitational prefactor $1/(2\kappa_{11}^2)$ factored into $\hbar=2\kappa_{11}^2/\sigma_{\mathrm{ph}}$ (linking physical path-integral weight $\exp(\sigma_{\mathrm{ph}}S_{11})$ at oscillatory phase $\sigma_{\mathrm{ph}}=\ii$ to twisted weight $\exp(\mathcal I/\hbar)$), the classical Chern--Simons term and one-loop M-theory $\mathcal C_3\wedge X_8$ coupling satisfy:
+\begin{equation}\label{eq:eleven-physical}
+-\frac16\int\mathcal C_3\wedge\dd\mathcal C_3\wedge\dd\mathcal C_3,\qquad -(2\pi)^4\beta_{\mathrm{ph}}\int\mathcal C_3\wedge X_8,\qquad \beta_{\mathrm{ph}}^3=\frac{\kappa_{11}^4}{256\pi^{10}},\qquad \hbar=\frac{2\kappa_{11}^2}{\sigma_{\mathrm{ph}}} ,
+\end{equation}
+with nonzero field-normalization bridge $\mathcal C_3=\mathsf a\gamma$ ($\mathsf a\neq 0$) on mixed metric/three-form test backgrounds.
+\end{definition}
+
+The cubic vertex measures the third power of the field conversion factor. A single curvature insertion measures its first power.
+\begin{theorem}[Exact twist transfer of the first physical curvature correction; \status{P+C}]\leavevmode\phantomsection\label{thm:eleven-physical}
+The physical M-theory coupling $-(2\pi)^4\beta_{\mathrm{ph}}\int\mathcal C_3\wedge X_8$ admits an all-arity local eleven-dimensional supersymmetric completion to first order in $\beta_{\mathrm{ph}}$ whose image in the minimal twist equals $\beta_{\mathrm{tw}}[\mathcal J_8]$, with exact coupling conversion:
+\begin{equation}\label{eq:eleven-phase}
+\rbox{\mathsf g=-\mathsf a^3,\qquad \beta_{\mathrm{tw}}=\frac{\mathsf a\,\beta_{\mathrm{ph}}}{24}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Pure-spinor eigenvalue constraint and stationary descent} On the $\Spin(11,\C)$ pure-spinor quadric cone, the curvature block $R$ has eigenvalues $0,\pm\zeta_{1},\pm\zeta_{2},\pm(\zeta_{1}+\zeta_{2})$ (\Uref{lem:eleven-spinor}). Pairing the opposite eigenvalues gives
+\begin{equation}
+\tr R^2=4(\zeta_{1}^2+\zeta_{1}\zeta_{2}+\zeta_{2}^2),\qquad
+\tr R^4=4(\zeta_{1}^2+\zeta_{1}\zeta_{2}+\zeta_{2}^2)^2=\tfrac14(\tr R^2)^2 .
+\end{equation}
+This permits superspace descent of the closed four-form to a local stationary density of coefficient $-\beta_{\mathrm{ph}}/192$ with antifield completion (\Uref{prop:eleven-stationary}, \Uref{prop:eleven-lift}).
+
+\step{2}{Uniqueness of mass-eight twist class and metric calibration} Homological tree transfer lands in the at-most-one-dimensional mass-eight twisted cohomology space spanned by $[\mathcal J_8]$ (\Uref{prop:eleven-trees}, \Uref{prop:eleven-massclass}). Evaluating on a flux-free mixed metric curvature block $\mathfrak F$ where $X_8=-\frac{\mathrm e_4(\mathfrak F)}{24(2\pi)^4}$ fixes $\beta_{\mathrm{tw}}=\frac{\mathsf a\beta_{\mathrm{ph}}}{24}$, while evaluating $-\frac16\int\mathcal C_3\wedge\dd\mathcal C_3\wedge\dd\mathcal C_3$ with one real leg among three potentials fixes $\mathsf g=-\mathsf a^3$ (\Uref{calc:eleven-conversion}, \Uref{calc:eleven-euler}).
+\end{proof}
+\origin{Pure-spinor superspace descent of $\mathcal C_3\wedge X_8$ calibrated directly against $X_8=-\mathrm c_4/24$.}
+
+At the next order the self-bracket must be removed before comparing the curvature deformation with the two-loop diagrams.
+\begin{proposition}[Third-order mixed-bracket cancellation of the two-loop 11d anomaly; \status{P+C}]\leavevmode\phantomsection\label{prop:eleven-cancel}
+Because $\{\mathcal J_8,\mathcal J_8\}$ is $Q_{\mathrm{tw}}$-exact in the twisted theory, there exists a local second-order primitive $\mathcal J_8^{(2)}$ ($7$ legs at $\mathsf g^0$, character $\det^{-2}$) solving $Q_{\mathrm{tw}}\mathcal J_8^{(2)}=-\frac12\{\mathcal J_8,\mathcal J_8\}$. At order $\beta_{\mathrm{tw}}^3$, the mixed tree bracket $\{\mathcal J_8,\mathcal J_8^{(2)}\}$ carries $5+7-2=10$ inputs and character $\det^{-3}$ (Figure~\ref{fig:eleven-brackets}), evaluating on $\elcyc{\cdot}$ to $252\cdot 24^3$ and cancelling the five-theta two-loop anomaly $[\mathsf g^1]\elcyc{O_2}=-\frac{63}{256\pi^{10}}$ identically at physical oscillatory phase $\sigma_{\mathrm{ph}}=\ii$:
+\begin{equation}\label{eq:eleven-cancel}
+\begin{gathered}
+\elcyc{\{\mathcal J_8,\mathcal J_8^{(2)}\}}=(-60480)\Big[-\Big(-128+\frac{928}5\Big)\Big]=3{,}483{,}648=252\cdot24^3,\\
+\rbox{252\cdot24^3\,\beta_{\mathrm{tw}}^3+\hbar^2\mathsf g\,[\mathsf g^1]\elcyc{O_2}=-\frac{63\,\mathsf g\,\hbar^2}{256\pi^{10}}\big(1+\sigma_{\mathrm{ph}}^2\big)=0\quad\text{at }\sigma_{\mathrm{ph}}=\ii}
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Constructing $\mathcal J_8^{(2)}$ explicitly and summing its planar/transverse insertion channels gives $(-7\cdot 3!\cdot 6!\cdot 2!)(-( -128+\frac{928}{5}))=3{,}483{,}648=252\cdot 24^3$ (\Uref{prop:eleven-second}, \Uref{calc:eleven-insertions}). Substituting $\mathsf g=-\mathsf a^3$, $\beta_{\mathrm{tw}}=\mathsf a\beta_{\mathrm{ph}}/24$, $\beta_{\mathrm{ph}}^3=\kappa_{11}^4/(256\pi^{10})$, and $\hbar=2\kappa_{11}^2/\sigma_{\mathrm{ph}}$ from \eqref{eq:eleven-physical}--\eqref{eq:eleven-phase} eliminates the field-normalization constant $\mathsf a$ completely:
+\begin{equation*}
+\frac{\beta_{\mathrm{tw}}^3}{\mathsf g\hbar^2}=\frac{\mathsf a^3\beta_{\mathrm{ph}}^3}{24^3(-\mathsf a^3)}\cdot\frac{\sigma_{\mathrm{ph}}^2}{4\kappa_{11}^4}=-\frac{\sigma_{\mathrm{ph}}^2}{1024\cdot24^3\pi^{10}}\quad\Longrightarrow\quad 252\cdot24^3\beta_{\mathrm{tw}}^3=-\frac{63\,\mathsf g\hbar^2}{256\pi^{10}}\,\sigma_{\mathrm{ph}}^2 .
+\end{equation*}
+Adding $\hbar^2\mathsf g[\mathsf g^1]\elcyc{O_2}=-\frac{63\mathsf g\hbar^2}{256\pi^{10}}$ from \eqref{eq:eleven-detector} produces $-\frac{63\mathsf g\hbar^2}{256\pi^{10}}(1+\sigma_{\mathrm{ph}}^2)$, which vanishes identically at $\sigma_{\mathrm{ph}}=\ii$.
+\end{proof}
+\origin{Exact match $252/1024=63/256$ between the third-order tree mixed bracket $\{\mathcal J_8,\mathcal J_8^{(2)}\}$ of M-theory's $\mathcal C_3\wedge X_8$ coupling and the five-theta two-loop integral $[\mathsf g^1]\elcyc{O_2}$ ($(\det R)^{-5},\rho_2(R)$, and loop-voltage forms).}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.92]
+\node[box,fill=white] (A) at (0,0) {$\mathcal J_8$}; \node[box,fill=white] (B) at (2.2,0) {$\mathcal J_8$};
+\draw[ed] (A)--node[lab,above]{BV}(B);
+\foreach \a in {115,152,208,245} \draw[thin,MidnightBlue!80!black] (A.center)++(\a:0.42)--++(\a:0.46);
+\foreach \a in {65,28,-28,-65} \draw[thin,MidnightBlue!80!black] (B.center)++(\a:0.42)--++(\a:0.46);
+\node[lab] at (1.1,-1.1) {$\{\mathcal J_8,\mathcal J_8\}$: $4+4=8$ legs, $\det\nolimits^{-2}$};
+\begin{scope}[xshift=6.05cm]
+\node[box,fill=white] (C) at (0,0) {$\mathcal J_8$}; \node[box,fill=white] (D) at (2.4,0) {$\mathcal J_8^{(2)}$};
+\draw[ed,thick] (C)--node[lab,above]{BV}(D);
+\foreach \a in {115,152,208,245} \draw[thin,MidnightBlue!80!black] (C.center)++(\a:0.42)--++(\a:0.46);
+\foreach \a in {78,48,18,-18,-48,-78} \draw[thin,BurntOrange!85!black] (D.center)++(\a:0.5)--++(\a:0.46);
+\node[lab] at (1.2,-1.1) {$\{\mathcal J_8,\mathcal J_8^{(2)}\}$: $4+6=10$ legs, $\det\nolimits^{-3}$};
+\end{scope}
+\node[font=\footnotesize,align=left,anchor=west] at (10.1,0) {Two-loop $\Theta_{abc}$ detector:\\ $10$ legs ($9\mu+1\gamma$), $\det\nolimits^{-3}$,\\ cancelled at $\beta_{\mathrm{tw}}^3$ ($\sigma_{\mathrm{ph}}=\ii$)};
+\end{tikzpicture}
+\caption{Arity and $\GL_5(\C)$-determinant character comparison in twisted 11d supergravity: the quadratic self-bracket $\{\mathcal J_8,\mathcal J_8\}$ carries $8$ inputs and $\det^{-2}$ (Proposition~\ref{prop:eleven-density}), whereas solving $Q_{\mathrm{tw}}\mathcal J_8^{(2)}=-\frac12\{\mathcal J_8,\mathcal J_8\}$ produces the third-order mixed bracket $\{\mathcal J_8,\mathcal J_8^{(2)}\}$ at $10$ inputs and $\det^{-3}$, matching and cancelling $[\mathsf g^1]\elcyc{O_2}=-\frac{63}{256\pi^{10}}$ in \eqref{eq:eleven-cancel}.}\label{fig:eleven-brackets}
+\end{figure}
+
+\subsection{Cancellation of the full local class}\label{sec:eleven-flat}
+
+A single cycle could miss an independent anomaly. To establish sufficiency, we compare the two closed functionals in the same space of local classes. We work modulo holomorphic total derivatives on flat, translation-invariant jets, with full exterior products at the vertices and zero topological momentum.
+
+\begin{proposition}[Local two-loop equation on flat jets, \status{P+C}]\leavevmode\phantomsection\label{prop:eleven-flat}
+Fix the lower vertices of Proposition~\ref{prop:eleven-cancel} and take zero one-loop correction. With square brackets denoting $Q_{\mathrm{tw}}$-cohomology, the obstruction satisfies
+\begin{equation}\label{eq:eleven-flat}
+\rbox{\begin{gathered}
+[O_2]=-\frac{\mathsf g}{1024\cdot24^3\pi^{10}}[\{\mathcal J_8,\mathcal J_8^{(2)}\}],\\
+[\hbar^2 O_2+\beta_{\mathrm{tw}}^3\{\mathcal J_8,\mathcal J_8^{(2)}\}]=0
+\quad\Longleftrightarrow\quad
+\beta_{\mathrm{tw}}^3=\frac{\mathsf g\hbar^2}{14\,155\,776\pi^{10}}.
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{The common cohomology group}
+First set $\mathsf g=1$ on the strict quotient. The tree equation and vanishing one-loop term imply $Q_{\mathrm{tw}}O_2=0$ by the consistency identity. The bracket is closed by \eqref{eq:eleven-closure}, the primitive equation and Jacobi. Both ten-input cochains vanish on constant vectors and on constant two-forms. For the graphs this follows from the ten interior momentum columns after extracting $F_\gamma$. For the bracket it follows from the \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/sugra-11d-qme/curvature-coupling/third-order/constant-forms/ward.md}{Euler derivatives of the seven-input primitive}. Commuting insertion of each constant two-form with $Q_{\mathrm{tw}}$ gives a linear Ward identity for each basis two-form $\dd z^i\wedge\dd z^j$ with $1\le i<j\le5$. Both cochains thus obey the same $\binom52=10$ constraints.
+
+Count the derivatives on the potentials, including one in each $F_\gamma$. The principal weight is twice the derivative count minus twice the field count minus the number of forms. At one form and $23$ derivatives this gives $46-20-1=25$. In the complex satisfying these Ward identities and vanishing on constant vectors, \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/sugra-11d-qme/curvature-coupling/third-order/constant-forms/tower/translation.md}{descent along the five translations} identifies the integrated ten-input group of weight $25$ with $H^{15}(E(5|10))_{15}$, where the subscript is the principal weight.
+
+\step{2}{Dimension and normalization}
+The \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/sugra-11d-qme/curvature-coupling/third-order/uniqueness/brackets/README.md}{invariant jet calculation} gives the following dimensions and lower bounds on the adjacent differential ranks.
+\begin{equation}\label{eq:eleven-ranks}
+431\xrightarrow{\ \mathrm{rank}\,\ge355\ }1055
+\xrightarrow{\ \mathrm{rank}\,\ge699\ }1442,
+\qquad
+1\le\dim H^{15}(E(5|10))_{15}\le1055-355-699=1 .
+\end{equation}
+Indeed, at the two targets, quotienting by the constant-form equations removes $16\,076$ and $10\,192$ dimensions. The combined integer matrices have minors of sizes $16\,431$ and $10\,891$ nonzero modulo $251$, so the rank gains over the rationals are at least $355$ and $699$. The lower bound follows from the nonzero bracket pairing in \eqref{eq:eleven-cancel}. That pairing is thus injective on this group. Dividing $-63/(256\pi^{10})$ by $252\cdot24^3$ gives the asserted ratio.
+
+\step{3}{Coupling dependence and density}
+In the component with $\mathrm w=1+2s$ forms, the graph has $s+1$ cubic form vertices, whereas the mixed bracket has $s$. Multiply that component of a nine-input primitive at unit coupling by $\mathsf g^{s+1}$. The two terms of $Q_{\mathrm{tw}}$ preserve $\mathrm w$ or increase it by two with one extra factor of $\mathsf g$. Hence the primitive extends polynomially even to $\mathsf g=0$.
+
+For the \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/sugra-11d-qme/curvature-coupling/third-order/comparison.md}{density lift}, the leading differential pairs $\mathsf n$ with the divergence of the vector. At momentum $p$ this is multiplication by $p$ from scalar coefficients to vector coefficients vanishing at $p=0$. Its cokernel is the transverse quotient. For the nine or more slots here, the five total momentum components form a regular sequence on these modules. Taking the corresponding Koszul homology before or after the divergence differential therefore gives the same strict quotient. The kernel of restriction is acyclic, so we can remove the lowest remaining error in field number successively. Replacing a divergence by a density lowers derivative order by one, keeping the corrections local. This lifts the equality of classes to the full potential theory.
+\end{proof}
+
+Assigning degree two to $\beta_{\mathrm{tw}}$ and degree three to $\hbar$ puts both contributions at degree six. Equation~\eqref{eq:eleven-flat} permits their sum to be removed by a local correction at that degree. The unrestricted fourth-order equation in the curvature coupling at zero field strength remains open.

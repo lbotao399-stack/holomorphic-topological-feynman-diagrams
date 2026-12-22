@@ -1,0 +1,221 @@
+\section{Degree, scaling and admissible graphs}\label{sec:counting}
+
+Integrating a differential form over the quotient $\RP=\R^I_{>0}/\R_{>0}$ requires two geometric properties. The form must be annihilated by contraction $\iota_E$ along the radial Euler field and invariant under positive rescalings $t\mapsto ct$ with $c>0$. These properties allow the form to descend to the quotient. For a nonzero integral its exterior degree $nD$ must match $\dim\RP=|I|-1$. We take $\kappa=0$ in the projective kernel. The Gaussian at nonzero topological momentum retains the overall time scale.
+
+\begin{proposition}[Projective basicness and form degree]\leavevmode\phantomsection\label{prop:basic}
+For every connected graph $\Gamma$ with $n\ge 1$ loops, the loop-voltage one-forms, loop-curvature matrix $-\tfrac12\,\dd R\,R^{-1}\wedge\dd R$, and kernel form satisfy:
+\begin{align}
+&\iota_E\big(C_{re}\,\dd R^{ef}J_f^i\big)=\iota_E\big(C_{re}\,\dd R^{ef}J_{\kappa,f}^k\big)=0,\qquad \iota_E\big(\dd R\,R^{-1}\wedge\dd R\big)=0,\label{eq:horizontal}\\
+&t\mapsto ct:\quad J,\ J_\kappa\mapsto J,\ J_\kappa,\quad R\mapsto cR,\quad \det R\mapsto c^n\det R,\quad \dd R\,R^{-1}\!\wedge\!\dd R\mapsto c\,\dd R\,R^{-1}\!\wedge\!\dd R,\label{eq:scaling}\\
+&\iota_E\Omega_\Gamma=0,\qquad \Omega_\Gamma(ct)=\Omega_\Gamma(t),\qquad \deg\Omega_\Gamma=nD .\label{eq:degree}
+\end{align}
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:nodal-potential} and Kirchhoff orthogonality $C_{re}B^e{}_u=0$, we have $R^{ef}J_f^i=B^e{}_u(\mathcal G^{-1})^{uv}\lambda_v^i$ and $\iota_E\dd R^{ef}=R^{ef}$, while linearity of $R_{rs}=C_{re}R^{ef}C_{sf}$ in $t$ yields $\iota_E\dd R=R$. Contracting each factor with $E$ therefore gives
+\begin{align*}
+\iota_E\big(C_{re}\,\dd R^{ef}J_f^i\big)&=C_{re}R^{ef}J_f^i=C_{re}B^e{}_u(\mathcal G^{-1})^{uv}\lambda_v^i=0,\\ \iota_E\big(C_{re}\,\dd R^{ef}J_{\kappa,f}^k\big)&=C_{re}B^e{}_u(\mathcal G^{-1})^{uv}\kappa_v^k=0,\\
+\iota_E\big(\dd R\,R^{-1}\wedge\dd R\big)&=(\iota_E\dd R)R^{-1}\dd R-\dd R\,R^{-1}(\iota_E\dd R)=\dd R-\dd R=0.
+\end{align*}
+Under uniform rescaling $t\mapsto ct$ ($c>0$), $\mathcal G(ct)=c^{-1}\mathcal G(t)$ implies $J(ct)=J(t)$ and $\kappa_u^k(\mathcal G(ct)^{-1})^{uv}\kappa_{v,k}=c\,\kappa_u^k(\mathcal G(t)^{-1})^{uv}\kappa_{v,k}$, and at $\kappa=0$ the scaling weights in $\Omega_\Gamma$ cancel identically:
+\begin{equation*}
+\Omega_\Gamma(ct)=c^{-nH}\,c^{-nT/2}c^{nT/2}\,c^{nH}\,\Omega_\Gamma(t)=\Omega_\Gamma(t),\quad
+n\ \text{even}:\quad \deg\Pf\!\big(-\tfrac12\,\dd R\,R^{-1}\wedge\dd R\big)=2\cdot\frac n2=n .\qedhere
+\end{equation*}
+\end{proof}
+\origin{For odd $n$ a real direction makes the Pfaffian vanish. The total exterior degree $nD$ receives $n$ units from each of the $T$ Pfaffian factors in $\rho_n(R)^{\wedge T}$ and $n$ units from each of the $H$ coordinate wedges $\bigwedge_{r=1}^n(C_{re}\,\dd R^{ef}J_f^i)$.}
+
+\begin{proposition}[Global edge-to-loop count]\leavevmode\phantomsection\label{prop:count}
+A projective kernel $\mathcal K_\Gamma$ vanishes unless the edge, vertex, and loop numbers obey the global Laman relation.
+\begin{equation}\label{eq:count}
+\rbox{\mathcal K_\Gamma\not\equiv0\ \Longrightarrow\ |I|=Dn+1\ \Longleftrightarrow\ |V|=(D-1)n+2\ \Longleftrightarrow\ (D-1)|I|=D|V|-D-1}
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:degree}, $\Omega_\Gamma$ is a basic form of exterior degree $nD$ on $\R^I_{>0}$, whereas integration over $\RP$ extracts the top degree $|I|-1$. Substituting $|V|=|I|-n+1$ into $|I|=Dn+1$ yields the equivalent vertex identity
+\begin{equation*}
+(D-1)(Dn+1)=D\big((D-1)n+2\big)-D-1 .\qedhere
+\end{equation*}
+\end{proof}
+\origin{Matching the exterior degree of $(\det R)^{-H}\rho_n(R)^{\wedge T}\wedge\bigwedge_{i,r}(C_{re}\,\dd R^{ef}J_f^i)$ to $\dim\RP$; the insertion word $\prod_{e,i}(J_e^i)^{m_{e,i}}$ is a zero-form.}
+
+A separate count applies when a subset of the vertices collides.
+\begin{proposition}[Local subgraph sparsity bound]\leavevmode\phantomsection\label{prop:local}
+For any edge subset $F\subset I$ with endpoint set $V_F$, component count $\#\mathrm{comp}(F)$, and cycle rank $h(F)=|F|-|V_F|+\#\mathrm{comp}(F)$ (writing $h(S):=h(I_S)$ for a connected induced subgraph $S$), the local admissibility inequality rewrites as:
+\begin{equation}\label{eq:local}
+\begin{gathered}
+(D-1)|I_S|\le D|V_S|-D-1\iff D\,h(S)\le|I_S|-1,\\
+\Gamma\in\mathcal G_{H,T}(n)\ \Longrightarrow\ D\,h(F)\le|F|-\#\mathrm{comp}(F)\ \ \forall F\subset I .
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a connected induced subgraph $S$ with at least one edge, substituting $|V_S|=|I_S|-h(S)+1$ gives
+\begin{align*}
+D|V_S|-D-1-(D-1)|I_S|&=D(|I_S|-h(S)+1)-D-1-(D-1)|I_S|=|I_S|-1-Dh(S).
+\end{align*}
+If $F\subset I$ is connected and $S$ is the subgraph induced on $V_F$, then $h(S)=h(F)+|I_S|-|F|$, whence
+\begin{equation*}
+Dh(F)\le|F|-1-(D-1)(|I_S|-|F|)\le|F|-1.
+\end{equation*}
+Summing this inequality across the connected components of an arbitrary $F\subset I$ establishes \eqref{eq:local}.
+\end{proof}
+Each independent cycle therefore requires room for $D$ forms on the shrinking edges. This determines every admissible shape at the first two loop orders.
+
+\begin{proposition}[Complete classification at one and two loops]\leavevmode\phantomsection\label{prop:small}
+Let $C_k$ denote the $k$-edge polygon and $\Theta_{abc}$ the theta graph consisting of two trivalent vertices joined by three internally disjoint chains of lengths $a,b,c\ge 1$. At one and two loops, admissibility reduces to:
+\begin{equation}\label{eq:smallgraphs}
+\rbox{\mathcal G_{H,T}(1)=\{C_{D+1}\},\qquad \mathcal G_{H,T}(2)=\{\Theta_{abc}:\ a+b+c=2D+1,\ \ 1\le a\le b\le c\le D\}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{1}{Absence of leaves} Suppose $v\in V$ had degree $1$, and set $S=\Gamma\setminus v$ so that $|I_S|=|I|-1$ and $|V_S|=|V|-1$. Using \eqref{eq:count} gives
+\begin{equation*}
+(D-1)(|I|-1)-\big(D(|V|-1)-D-1\big)=(D-1)|I|-D|V|+D+2=1>0 ,
+\end{equation*}
+violating \eqref{eq:admissible}. Hence every vertex of an admissible graph has degree at least $2$.
+
+\step{2}{One loop ($n=1$)} Any cycle $C_k\subset\Gamma$ has $h(C_k)=1$, so \eqref{eq:local} forces $k-1\ge D$, while \eqref{eq:count} fixes $|V|=D+1\ge k$. Thus $k=|V|=D+1$ and $\Gamma=C_{D+1}$.
+
+\step{3}{Two loops ($n=2$)} A connected two-loop graph of minimum degree $\ge 2$ is a theta graph $\Theta_{abc}$, a figure-eight, or a dumbbell joining cycles $C_{k_1},C_{k_2}$ by a path of length $p\ge 0$. Since each cycle must obey $k_1,k_2\ge D+1$, figure-eights and dumbbells require
+\begin{equation*}
+|I|=k_1+k_2+p\ge 2D+2>2D+1,
+\end{equation*}
+which is excluded by \eqref{eq:count}. On $\Theta_{abc}$ with $a+b+c=2D+1$, the three cycle lengths $a+b,a+c,b+c$ are each at least $D+1$ precisely when $c\le D$, and tree subgraphs ($h(S)=0$) satisfy \eqref{eq:local} automatically.
+\end{proof}
+\origin{Degree and subgraph counts of $\Omega_\Gamma$; in particular $\Theta_{122}=K_4-e$ (the complete four-vertex graph with one edge removed) is the unique two-loop admissible graph at $D=2$.}
+
+\Needspace{12\baselineskip}
+Figure~\ref{fig:small} illustrates how a short cycle can violate the local bound.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.96]
+\foreach \i in {0,...,3}{\node[vx] (c\i) at ({90*\i+45}:0.72) {};}
+\draw[ed] (c0)--(c1)--(c2)--(c3)--(c0);
+\node[font=\small] at (0,-1.18) {$C_4$ ($D=3$)};
+\begin{scope}[xshift=3.55cm]
+\node[vx] (l) at (-0.92,0) {}; \node[vx] (r) at (0.92,0) {};
+\node[vx] (u) at (0,0.62) {}; \node[vx] (d) at (0,-0.62) {};
+\draw[ed] (l)--(r); \draw[ed] (l)--(u)--(r); \draw[ed] (l)--(d)--(r);
+\node[font=\small] at (0,-1.18) {$\Theta_{122}$ ($D=2$)};
+\end{scope}
+\begin{scope}[xshift=7.0cm]
+\node[vx] (l) at (-1.05,0) {}; \node[vx] (r) at (1.05,0) {};
+\node[vx] (u1) at (-0.45,0.62) {}; \node[vx] (u2) at (0.45,0.62) {};
+\node[vx] (d) at (0,-0.62) {};
+\node[vx] (m) at (0,0) {};
+\draw[ed] (l)--(u1)--(u2)--(r); \draw[ed] (l)--(d)--(r); \draw[ed] (l)--(m)--(r);
+\node[font=\small] at (0,-1.18) {$\Theta_{223}$ ($D=3$)};
+\end{scope}
+\begin{scope}[xshift=10.65cm]
+\node[vx] (l) at (-1.0,0) {}; \node[vx] (r) at (1.0,0) {};
+\node[vx] (m) at (0,0) {};
+\draw[ed,red!70!black] (l) to[bend left=48] (r);
+\draw[ed,red!70!black] (l) to[bend right=48] (r);
+\draw[ed] (l)--(m)--(r);
+\node[font=\small] at (0,-1.18) {$\Theta_{112}$ (excluded)};
+\end{scope}
+\end{tikzpicture}
+\caption{Representative one- and two-loop graphs from Proposition~\ref{prop:small}: the square $C_4$ ($D=3,n=1$), $\Theta_{122}=K_4-e$ ($D=2,n=2$), and $\Theta_{223}$ ($D=3,n=2$) satisfy \eqref{eq:local} on every subgraph, whereas $\Theta_{112}$ contains a parallel bigon with $a+b=2<D+1$ for all $D\ge 2$.}\label{fig:small}
+\end{figure}
+
+At higher orders the same inequalities give the following finite enumeration.
+\begin{calculation}[Census of admissible graphs]\leavevmode\phantomsection\label{calc:census}
+Because the admissibility inequalities \eqref{eq:admissible} depend on $(H,T)$ solely through $D=H+T$, we enumerate $|\mathcal G_{H,T}(n)|$ (alongside the count $|\mathrm{SP}|$ of series--parallel members) across dimensions $2\le D\le 6$, obtaining $17{,}236$ admissible graphs over the displayed ranges.
+\begin{equation}\label{eq:census}
+\begin{gathered}
+|\mathcal G_{H,T}(n)|\ (|\mathrm{SP}|),\ n=1,2,\dots:\qquad D=2:\ 1(1),\,1(1),\,3(2),\,13(5),\,70(12),\,608(39),\,7222(136);\\
+D=3:\ 1(1),\,2(2),\,16(10),\,230(66),\,6856(618);\qquad D=4:\ 1(1),\,3(3),\,42(22),\,1798(317);\\
+D=5:\ 1(1),\,4(4),\,116(60);\qquad D=6:\ 1(1),\,5(5),\,242(111) .
+\end{gathered}
+\end{equation}
+\end{calculation}
+
+
+\begingroup
+\textbf{Computing $Q_n\mathcal O$ for $n\ge1$.}
+\textit{Step~1.} Keep the admissible graphs with $(D-1)n+2$ vertices and put $\mathcal O$ at the root.
+\textit{Step~2.} Contract the fields in edge order and solve \eqref{eq:nodal-potential}.
+\textit{Step~3.} Insert the signed currents for the derivatives, integrate \eqref{eq:kernel} and sum with the orientation and factorials in \eqref{eq:Q}.
+
+At fixed $H,T,n$, the number of derivatives on the edges remains unbounded. For rational balanced sources the \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/subject/foundations/periods/ALL_ORDERS.md}{period theorem} gives a finite spanning set over $\Q$ for all these local bulk kernels. Each generator is a convergent rational-coefficient series evaluated at one. This statement concerns the local limit of \eqref{eq:kernel}, with finite heat windows and defect amplitudes treated separately.
+
+\Needspace{27\baselineskip}
+\subsection{Two-loop contacts in five dimensions}
+\begin{example}[The two five-dimensional contact terms]
+For five-dimensional Chern--Simons theory, $(H,T)=(2,1)$. Equation~\eqref{eq:smallgraphs} gives $a+b+c=7$ and $c\le3$, hence $(a,b,c)=(1,3,3)$ or $(2,2,3)$. Let $p_0,\ldots,p_3$ be the four incoming holomorphic momenta, with $p_0+p_1+p_2+p_3=0$, and write $\langle p_i,p_j\rangle=p_i^1p_j^2-p_i^2p_j^1$. Figure~\ref{fig:framework-theta} gives the two projective integrals with the paths oriented as drawn. By \eqref{eq:cHT-def} their bulk contact factors $G_\Gamma$ are
+\begin{equation}\label{eq:theta-contact}
+\begin{aligned}
+G_{\Theta_{133}}&=-\frac{1}{64\pi^5}\left(-\frac{\pi}{20}\right)\langle p_0,p_1\rangle\langle p_2,p_3\rangle
+=\frac{\langle p_0,p_1\rangle\langle p_2,p_3\rangle}{1280\pi^4},\\
+G_{\Theta_{223}}&=-\frac{1}{64\pi^5}\left(\frac{\pi}{30}\right)\langle p_0,p_1\rangle\langle p_2,p_3\rangle
+=-\frac{\langle p_0,p_1\rangle\langle p_2,p_3\rangle}{1920\pi^4}.
+\end{aligned}
+\end{equation}
+\end{example}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.95cm]
+\begin{scope}
+\node[vx,label=left:{\small$v_+$}] (N) at (0,0) {};
+\node[rt,label=right:{\small$v_*$}] (R) at (4.2,0) {};
+\node[vx] (b1) at (1.4,1.1) {}; \node[vx] (b2) at (2.8,1.1) {};
+\node[vx] (c1) at (1.4,-1.1) {}; \node[vx] (c2) at (2.8,-1.1) {};
+\draw[oe] (N)--node[lab,above]{$e_0$}(R);
+\draw[oe] (N)--node[lab,above left]{$e_1$}(b1); \draw[oe] (b1)--node[lab,below]{$e_2$}(b2); \draw[oe] (b2)--node[lab,above right]{$e_3$}(R);
+\draw[oe] (N)--node[lab,below left]{$e_4$}(c1); \draw[oe] (c1)--node[lab,above]{$e_5$}(c2); \draw[oe] (c2)--node[lab,below right]{$e_6$}(R);
+\draw[densely dashed,thick,blue] (b1)--++(0,0.48) node[lab,above]{$p_0$};
+\draw[densely dashed,thick,blue] (b2)--++(0,0.48) node[lab,above]{$p_1$};
+\draw[densely dashed,thick,blue] (c1)--++(0,-0.48) node[lab,below]{$p_2$};
+\draw[densely dashed,thick,blue] (c2)--++(0,-0.48) node[lab,below]{$p_3$};
+\node[font=\small] at (2.1,-2.25) {$\Theta_{133}\ \ \big(\mathcal K=-\frac{\pi}{20}\langle p_0,p_1\rangle\langle p_2,p_3\rangle\big)$};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\node[vx,label=left:{\small$v_+$}] (N) at (0,0) {};
+\node[rt,label=right:{\small$v_*$}] (R) at (4.2,0) {};
+\node[vx] (a1) at (2.1,1.25) {}; \node[vx] (m1) at (2.1,0) {};
+\node[vx] (c1) at (1.4,-1.1) {}; \node[vx] (c2) at (2.8,-1.1) {};
+\draw[oe] (N)--node[lab,above left]{$e_0$}(a1); \draw[oe] (a1)--node[lab,above right]{$e_1$}(R);
+\draw[oe] (N)--node[lab,above]{$e_2$}(m1); \draw[oe] (m1)--node[lab,above]{$e_3$}(R);
+\draw[oe] (N)--node[lab,below left]{$e_4$}(c1); \draw[oe] (c1)--node[lab,above]{$e_5$}(c2); \draw[oe] (c2)--node[lab,below right]{$e_6$}(R);
+\draw[densely dashed,thick,blue] (a1)--++(0,0.48) node[lab,above]{$p_0$};
+\draw[densely dashed,thick,blue] (m1)--++(0,0.46) node[lab,above]{$p_1$};
+\draw[densely dashed,thick,blue] (c1)--++(0,-0.48) node[lab,below]{$p_2$};
+\draw[densely dashed,thick,blue] (c2)--++(0,-0.48) node[lab,below]{$p_3$};
+\node[font=\small] at (2.1,-2.25) {$\Theta_{223}\ \ \big(\mathcal K=+\frac{\pi}{30}\langle p_0,p_1\rangle\langle p_2,p_3\rangle\big)$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two kernels in \eqref{eq:theta-contact} before multiplication by the heat factor. Solid arrows run from $v_+$ to the open root $v_*$. Dashed legs carry the momenta.}\label{fig:framework-theta}
+\end{figure}
+\Needspace{6\baselineskip}
+The two graphs carry distinct colour contractions. The resulting anomaly obstructs every non-type-$A$ simple ideal even with translation-invariant local counterterms. For a semisimple algebra with a split invariant form, all-order local $\Ugrp(2)$-equivariant quantization is possible precisely for direct sums of $\fsl_N$, the traceless $N$-by-$N$ matrices with $N\ge2$. Here the unitary group $\Ugrp(2)$ acts on the two complex coordinates.
+
+For the algebra $\fgl_N$ of all $N$-by-$N$ matrices with the defining trace and $N\ge3$, let $\mu$ denote the Moyal deformation parameter and $\alpha$ the coefficient of the first traceless cubic correction. A parallel M2-brane appears here as a Wilson line along the real direction, at a point in the two complex planes. The \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/line-defects/m2-fusion/ordered.md}{ordered Wilson-line commutators} give the deformation parameters $\epsilon_1,\epsilon_2,\epsilon_3$ of the membrane algebra~\cite{GRZ} in the form
+\[
+\epsilon_1=\frac{\hbar}{4\pi^2},\qquad
+\epsilon_2+\epsilon_3=-N\epsilon_1,\qquad
+\epsilon_2\epsilon_3=-\mu^2,\qquad 4\alpha=\epsilon_2-\epsilon_3 .
+\]
+Eliminating the line parameters recovers the \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/line-defects/m2-fusion/bulk.md}{bulk equation} and both branches at $\mu=0$,
+\begin{equation}\label{eq:framework-line}
+4\alpha^2=\frac{(\epsilon_2+\epsilon_3)^2-4\epsilon_2\epsilon_3}{4}
+=\mu^2+\left(\frac{N\hbar}{8\pi^2}\right)^2,
+\qquad
+\left.\alpha\right|_{\mu=0}=\pm\frac{N\hbar}{16\pi^2}.
+\end{equation}
+For finitely many distinct parallel M2-brane lines, the \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/line-defects/m2-fusion/separated.md}{ordered integrals} give the action of a bulk insertion on their tensor product. For polynomial dependence on the holomorphic coordinates this reproduces the coproduct of~\cite{GRZ} at every rank, including the terms regular in the separations.
+
+\Needspace{16\baselineskip}
+\subsection{The curvature coupling in eleven dimensions}
+In minimally twisted eleven-dimensional supergravity, $(H,T)=(5,1)$. Now $a+b+c=13$ and $c\le6$ give
+\[
+\mathcal G_{5,1}(2)=\{\Theta_{166},\Theta_{256},\Theta_{346},\Theta_{355},\Theta_{445}\}.
+\]
+Write $\mathsf g$ for the cubic coupling and $\beta_{\mathrm{tw}}$ for the coefficient of the twisted curvature vertex coupling the three-form potential to the gravitational eight-form. In the oscillatory convention $S=-\ii S_{\mathrm{Lor}}$ with the minimal cubic interaction and vanishing one-loop correction, the five graphs contribute the first term below. The second comes from contracting the curvature vertex with its quadratic correction. The cancellation condition is
+\begin{equation}\label{eq:framework-gravity}
+-\frac{63\,\mathsf g\,\hbar^2}{256\pi^{10}}+
+252\cdot24^3\beta_{\mathrm{tw}}^3=0
+\quad\Longleftrightarrow\quad
+\beta_{\mathrm{tw}}^3=\frac{\mathsf g\,\hbar^2}{1024\cdot24^3\pi^{10}} .
+\end{equation}
+The \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/sugra-11d-qme/curvature-coupling/third-order/comparison.md}{local cohomology calculation} establishes necessity and sufficiency at this order for arbitrary flat-space jets, modulo total derivatives and exact terms. The independent \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/sugra-11d-qme/walls/physical.md}{anomaly inflow at the $E_8$ gauge boundary} gives the same coefficient and sign. The unrestricted fourth-order equation at zero field strength remains open.
+\par\endgroup

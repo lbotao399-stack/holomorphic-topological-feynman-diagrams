@@ -1,0 +1,171 @@
+\section{Bulk side and type IIB tests}\label{sec:bulk}
+
+Complementing the boundary gauge and giant-graviton results of Sections~\ref{sec:holography}--\ref{sec:branes}, we examine how the boundary momentum bracket arises in the bulk. We then test the genus dependence of scalar and binary operations in flat twisted type~IIB theory. For compactified theta graphs, the issue is whether the available momenta span the two loop spaces.
+
+\subsection{Derived flux brackets and curved linking in the D3 background}\label{sec:bulk-flux}
+
+The flux is a bivector along the brane, so two brackets with functions convert it into a scalar. We compare these symbols before passing to bulk cohomology.
+\begin{proposition}[Twice-derived Schouten flux bracket of $NF_{\mathrm{D3}}$; \status{C}]\leavevmode\phantomsection\label{prop:bulk-flux}
+In the BCOV D3-brane background of Definition~\ref{ax:holo-bulk} with worldvolume bispinor coordinates $z^1=x^{+\dot+}$, $z^2=x^{+\dot-}$ ($\epsilon^{\dot+\dot-}=-1$, $[pq]=p_{+\dot a}q_+{}^{\dot a}$) and transverse coordinates $(w^1,w^2,w^3)$ on $\C^5\setminus\C^2$, the double Schouten bracket of $NF_{\mathrm{D3}}$ on functions $h_1,h_2$ and on plane waves reproduces the exact planar determinant $[pq]$:
+\begin{equation}\label{eq:bulk-flux}
+\rbox{\begin{gathered}\{\{NF_{\mathrm{D3}},h_1\},h_2\}=-\frac N{w^1w^2w^3}\big(\partial_{z^1}h_1\,\partial_{z^2}h_2-\partial_{z^2}h_1\,\partial_{z^1}h_2\big),\\
+\big\{\big\{NF_{\mathrm{D3}},\ee^{-p_{+\dot a}x^{+\dot a}/2}\big\},\ee^{-q_{+\dot a}x^{+\dot a}/2}\big\}=\frac N4\,[pq]\,\frac{\ee^{-(p+q)_{+\dot a}x^{+\dot a}/2}}{w^1w^2w^3}\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Contracting the bivector $\pi_{12}=\partial_{z^1}\wedge\partial_{z^2}$ twice via the Schouten--Nijenhuis bracket yields the Poisson Jacobian on $(z^1,z^2)$; substituting $h=\ee^{-p_{+\dot a}x^{+\dot a}/2}$ ($\partial_{z^1}h=-\frac12p_{+\dot+}h$, $\partial_{z^2}h=-\frac12p_{+\dot-}h$, $q_+{}^{\dot+}=-q_{+\dot-}$, $q_+{}^{\dot-}=q_{+\dot+}$) gives $\frac14(p_{+\dot+}q_{+\dot-}-p_{+\dot-}q_{+\dot+})=-\frac14[pq]$.
+\end{proof}
+\origin{Bulk Poisson bivector $\pi_{12}$ inside $F_{\mathrm{D3}}$ reproducing the holomorphic momentum bracket $[pq]$ of the one-loop boundary fan loop-voltage form (\Uref{eq:holo-kappa}).}
+
+Curving the normal slice gives a different test. Write $\mathcal M_r$ for the genus-one linking measurement at level $r$, and $\Res$ for the coefficient of $(w^1w^2w^3)^{-1}$ after stripping the brane bivector.
+\begin{calculation}[Curved D3-brane genus-one linking residue; \status{D}]\leavevmode\phantomsection\label{calc:bulk-curved}
+For a curved D3 worldvolume cut out transversally by $\mathscr K_1(w)=\mathscr K_2(w)=0$ ($\mathscr K=z^1\mathscr K_1(w)+z^2\mathscr K_2(w)$, $\dd\mathscr K_1\wedge\dd\mathscr K_2|_0\neq 0$, volume vector $\iota_v(\dd w^1\wedge\dd w^2\wedge\dd w^3)=\dd\mathscr K_1\wedge\dd\mathscr K_2$ parametrizing $w(\tilde s)$), the genus-one linking difference between levels $2$ and $1$ against a test function $\mathsf q(w)$ evaluates to the second derivative along the transverse normal curve:
+\begin{equation}\label{eq:bulk-curved}
+\mathcal M_2(\mathscr K^4,\mathsf q;NF_{\mathrm{D3}})-\mathcal M_1(\mathscr K^4;N\mathsf qF_{\mathrm{D3}})=-\frac N{12}\Res\Big[v^iv^j(\partial_{w^i}\mathsf q)(\partial_{w^j}F_{\mathrm{D3}})\Big]=\frac N{12}\frac{\dd^2}{\dd\tilde s^2}\mathsf q\big(w(\tilde s)\big)\Big|_{\tilde s=0}.
+\end{equation}
+On the parabolic curve $\mathscr K_1=w^1-\frac12(w^3)^2,\mathscr K_2=w^2$ ($w(\tilde s)=(\frac12\tilde s^2,0,\tilde s)$, Koszul matrix factorization $D_{\tilde s}^2=\mathscr K\,\mathrm{id}_{\Lambda^\bullet\C^3}$) with $\mathsf q=w^1$, \eqref{eq:bulk-curved} gives $\frac{N}{12}$ (conditional on componentwise puncture matching; quantum defect counterterms remain open \status{O}).
+\end{calculation}
+\origin{Grothendieck residue of $F_{\mathrm{D3}}$ along curved normal tangents.}
+
+\subsection{Twisted type IIB: delayed scalar response beginning at genus four}\label{sec:bulk-iib}
+
+Away from the D3 background we can isolate a single coefficient of the flat scalar variation by varying the descendant levels.
+\begin{definition}[Flat type IIB vertices and genus-four planar periods; imported~\cite{LiWang2026}; \status{S}]\leavevmode\phantomsection\label{ax:bulk-iib}
+Denoting by $\varphi_{\mathrm{IIB}}$ the flat twisted type~IIB scalar, by $\mathscr D_k$ ($0\le k\le 4$) its minimal fivefold gravitational descendants, and by $Q^{\mathrm B}_g$ the genus-$g$ bulk operation, the four genus-four planar moduli periods $\mathrm V_{4;(k_1,k_2,k_3)}$ ($k_1+k_2+k_3=4$) are~\cite{LiWang2026}:
+\begin{equation}\label{eq:bulk-periods}
+\begin{gathered}
+\mathrm V_{4;(4,0,0)}=\frac{731}{1024192512000},\qquad \mathrm V_{4;(3,1,0)}=\frac{1493}{438939648000},\\
+\mathrm V_{4;(2,2,0)}=\frac{157}{29262643200},\qquad \mathrm V_{4;(2,1,1)}=\frac{433}{37623398400}.
+\end{gathered}
+\end{equation}
+\end{definition}
+
+The planar periods enter with multiplicities determined by the three distinguished external waves. We use $e_i$ for the $i$th coordinate momentum.
+\begin{definition}[Level-four three-hard-wave polarization]\leavevmode\phantomsection\label{def:bulk-polar}
+Extract the multilinear coefficient linear in three hard descendant waves $\mathscr D_{k_1},\mathscr D_{k_2},\mathscr D_{k_3}$ ($k_1+k_2+k_3=4$, planar momenta $e_1,e_2,-e_1-e_2$, hard momenta $e_1-4e_3-4e_4-4e_5,e_2,-e_1-e_2$) alongside primary scalars $\ee^{z^3}+\ee^{z^4}+\ee^{z^5}$ and primary vector $\ee^{z^4}\partial_{z^3}$:
+\begin{equation}\label{eq:bulk-polar}
+\begin{array}{c|rrrr}
+(k_1,k_2,k_3)&(4,0,0)&(3,1,0)&(2,2,0)&(2,1,1)\\\hline
+\text{polarization weight }\mathsf c_{k_1k_2k_3}&2&-1&1&0\\
+\text{distinct permutations}&3&6&3&3
+\end{array}
+\end{equation}
+\end{definition}
+
+The string equation moves one unit of descendant degree to one of the three marked waves. Summing over these possible donors removes all terms with a nonempty transfer.
+\begin{proposition}[String-equation donor cancellation; \status{P+C}]\leavevmode\phantomsection\label{prop:bulk-donor}
+The polarization weights $\mathsf c_{k_1k_2k_3}$ of \eqref{eq:bulk-polar} annihilate every string-equation donor orbit ($\ell_1+\ell_2+\ell_3=3$) as well as the multinomial-weighted total:
+\begin{equation}\label{eq:bulk-donor}
+\rbox{\begin{gathered}
+\mathsf c_{\ell_1+1,\ell_2,\ell_3}+\mathsf c_{\ell_1,\ell_2+1,\ell_3}+\mathsf c_{\ell_1,\ell_2,\ell_3+1}=0\qquad(\ell_1+\ell_2+\ell_3=3),\\
+3\cdot2\cdot\frac{4!}{4!}-6\cdot\frac{4!}{3!\,1!}+3\cdot\frac{4!}{2!\,2!}=6-24+18=0
+\end{gathered}}
+\end{equation}
+Across all total descendant levels $0\le k_j\le 4$, symmetric donor-cancelling polarizations exist at levels $0,2,3,4,6$ with dimension $1$ each (\status{C}).
+\end{proposition}
+\begin{proof}
+Evaluate directly on the three partition orbits $(3,0,0)$ ($2-1-1=0$), $(2,1,0)$ ($-1+1+0=0$), and $(1,1,1)$ ($3\cdot 0=0$).
+\end{proof}
+\origin{String-equation puncture-forgetting cancellation among flat type~IIB descendant vertices.}
+
+After this cancellation the remaining form must fill the fibre of the map forgetting the primary marks. A rank deficit forces its integral to vanish.
+\begin{calculation}[Vanishing for $g\le 3$ and exact rational response at genus four; \status{D}]\leavevmode\phantomsection\label{calc:bulk-genus4}
+\step{1}{Abel-map rank bound at $g\le 3$} At genus $g$ with three hard marks retained, donor cancellation \eqref{eq:bulk-donor} forgets $2g+4$ primary punctures whose momenta factor through three transverse Jacobian Abel maps of rank at most $3g$. Whenever $g\in\{1,2,3\}$, $(2g+4)-3g=4-g>0$, forcing the top-degree form coefficient to vanish for the polarization \eqref{eq:bulk-polar}.
+
+\step{2}{Genus-four threshold evaluation} At $g=4$, $2g+4=3g=12$ saturates the three four-dimensional Jacobians. Combining \eqref{eq:bulk-periods} and \eqref{eq:bulk-polar} gives $6\mathrm V_{4;(4,0,0)}-6\mathrm V_{4;(3,1,0)}+3\mathrm V_{4;(2,2,0)}=-\frac{31}{1024192512000}$; multiplying by $(4!)^3/(3!\,3!\,4!)=13{,}824/864=16$ with sign $-(-1)^4=-1$ yields:
+\begin{equation}\label{eq:bulk-genus4}
+\rbox{\begin{gathered}
+Q^{\mathrm B}_0\varphi_{\mathrm{IIB}}(0)=Q^{\mathrm B}_1\varphi_{\mathrm{IIB}}(0)=Q^{\mathrm B}_2\varphi_{\mathrm{IIB}}(0)=Q^{\mathrm B}_3\varphi_{\mathrm{IIB}}(0)=0,\\
+(2\pi\ii)^{20}\,Q^{\mathrm B}_4\varphi_{\mathrm{IIB}}(0)=\frac{31}{64012032000}
+\end{gathered}}
+\end{equation}
+for this polarization at primary scalar multiplicities $(3,3,4)$ (at level six, genera $g\le 5$ vanish similarly while the genus-six period and holographic boundary image remain open \status{O}).
+\end{calculation}
+\origin{Competition between $2g+4$ forgotten primary punctures and transverse Abel-map rank $3g$, first saturating at $g=4$.}
+
+\subsection{Period-free higher-genus Ward identities and Moyal rigidity}\label{sec:bulk-ward}
+
+For a binary bracket, the Jacobi identity tests whether higher operations must contribute. We keep the unknown higher-genus coefficients symbolic.
+\begin{definition}[Binary primary tangent operations; inherited; \status{S}]\leavevmode\phantomsection\label{ax:bulk-binary}
+Around a normal cubic background $\mathfrak n$ with quartic invariant $\mathrm s(\mathfrak n)$, the positive-genus binary primary tangent bracket takes the formal odd power-series form (with planar momentum determinant $a$ and genus parameter $\hbar$, stripping $(-1)^g(2\pi\ii)^{-5g}$):
+\begin{equation}\label{eq:bulk-binary}
+\mathcal F(a)=\sum_{\substack{g\ge 0\\\mathrm{genera}}}q_g\hbar^ga^{2g+1},\qquad q_0=1,\qquad q_1=0,\qquad q_2=\frac{\mathrm s(\mathfrak n)}{51840}.
+\end{equation}
+\end{definition}
+
+The top-genus term in a Jacobiator always pairs with the classical bracket. Two choices of momenta therefore suffice to eliminate its unknown coefficient.
+\begin{proposition}[Elimination of unknown top-genus periods from cyclic Jacobiators; \status{C}]\leavevmode\phantomsection\label{prop:bulk-ward}
+Let $\mathbb J^{(1)}_g,\mathbb J^{(2)}_g$ denote the genus-$g$ coefficients of the cyclic binary Jacobiator evaluated at the two planar momentum triples $((1,0),(0,1),(1,2))$ and $((1,0),(0,1),(2,3))$. Linearly eliminating the top-genus unknown $q_g$ at genera $g=4,5,6$ produces universal quadratic targets in lower-genus periods:
+\begin{equation}\label{eq:bulk-ward}
+\rbox{\begin{gathered}
+\mathbb J^{(1)}_4=17640q_4-780q_2^2,\qquad \mathbb J^{(2)}_4=408240q_4-26280q_2^2,\\
+7\mathbb J^{(2)}_4-162\mathbb J^{(1)}_4=-57600q_2^2=-\frac{\mathrm s(\mathfrak n)^2}{46656},\\
+32\mathbb J^{(2)}_5-1389\mathbb J^{(1)}_5=-5040000\,q_2q_3,\qquad 13\mathbb J^{(2)}_6-1038\mathbb J^{(1)}_6=4838400\,q_2q_4-20180160\,q_3^2
+\end{gathered}}
+\end{equation}
+In particular, even when $\mathrm s(\mathfrak n)=0$ ($q_2=0$), the genus-six target $-20{,}180{,}160\,q_3^2$ is completely free of $q_4,q_6$ and measures the mandatory ternary/higher-arity $L_\infty$ Ward completion whenever $q_3\neq 0$.
+\end{proposition}
+\begin{proof}
+Direct arithmetic gives $7\cdot 408{,}240-162\cdot 17{,}640=0$, $-7\cdot 26{,}280+162\cdot 780=-57{,}600$, and $57{,}600/51{,}840^2=1/46{,}656$; genera $5$ and $6$ follow identically.
+\end{proof}
+\origin{Determinant-polynomial Vandermonde elimination of $q_g$ from the cyclic Jacobiator of $\mathcal F(a)$.}
+
+If the binary operation itself is to close, every momentum triple must satisfy the functional equation, including degenerate triples by continuity.
+\begin{proposition}[Strict binary Jacobi identity forces the Moyal sine-hyperbolic series; \status{P}]\leavevmode\phantomsection\label{prop:bulk-moyal}
+For any odd formal power series $\mathcal F(a)$ normalized by $\mathcal F'(0)=1$, satisfaction of the strict binary Jacobi identity across all cyclic planar determinant triples $(a,b,c)$ formed by the three cyclic pairings of the incoming momenta characterizes the Moyal series uniquely:
+\begin{equation}\label{eq:bulk-moyal}
+\rbox{\begin{gathered}
+\mathcal F(a)\mathcal F(b-c)+\mathcal F(b)\mathcal F(c-a)+\mathcal F(c)\mathcal F(a-b)=0\\
+\Longleftrightarrow\ \ \mathcal F(a)=\sum_{\substack{g\ge 0\\\mathrm{genera}}}\frac{(6q_1\hbar)^g}{(2g+1)!}\,a^{2g+1},\qquad q_g=\frac{(6q_1)^g}{(2g+1)!}
+\end{gathered}}
+\end{equation}
+Consequently, when $q_1=0$ as in \eqref{eq:bulk-binary}, strict binary Jacobi forces $q_g=0$ for all $g\ge 1$, proving that nonvanishing $q_2$ or $q_3$ necessitates higher-arity bulk Ward completions measured by \eqref{eq:bulk-ward}.
+\end{proposition}
+\begin{proof}
+Differentiating with respect to $c$ at $c=0$ ($\mathcal F(0)=0,\mathcal F'(0)=1$) yields the functional differential equation $\mathcal F(a-b)=\mathcal F(a)\mathcal F'(b)-\mathcal F(b)\mathcal F'(a)$; differentiating twice more in $b$ at $b=0$ gives $\mathcal F''(a)=\mathcal F'''(0)\mathcal F(a)=6q_1\hbar\,\mathcal F(a)$, whose unique odd solution with $\mathcal F'(0)=1$ is $\sinh(\sqrt{6q_1\hbar}\,a)/\sqrt{6q_1\hbar}$, and conversely the $\sinh$ addition law satisfies the cyclic identity.
+\end{proof}
+\origin{Functional differential rigidity of pure-determinant binary Lie brackets.}
+
+\subsection{Compactified directions: momentum routing rank and sharp support}\label{sec:bulk-compact}
+
+For compactified directions the two independent loop currents require two copies of the compact momentum space. The middle chain contributes to both copies.
+\begin{definition}[Compact momentum subspaces on $(5,1)$ theta chains]\leavevmode\phantomsection\label{def:bulk-compact}
+On a two-loop theta graph $\Theta_{abc}\in\mathcal G_{5,1}(2)$ (\Uref{calc:val-thetaH}) with $r$ compactified holomorphic directions ($1\le r\le 5$), embed the three chain momenta into $(\C^5)^\vee\oplus(\C^5)^\vee$ via $(p_i,0)$ on chain $A$, $(p_i,p_i)$ on chain $B$, and $(0,p_i)$ on chain $C$, denoting by $\mathbb W_A,\mathbb W_B,\mathbb W_C\subseteq(\C^r)^\vee$ the spans of the compact momentum projections on chains $A,B,C$.
+\end{definition}
+
+The shared middle chain can create linear dependence even when the momenta on each individual chain are independent. Figure~\ref{fig:bulk-theta} shows a routing attaining the minimum support.
+\begin{proposition}[Compact routing rank and minimal $2r$-slot realization on $\Theta_{166}$; \status{P+C}]\leavevmode\phantomsection\label{prop:bulk-compact}
+(i) The compact column rank of the two-loop determinant matrix $\mathsf D_\theta$, (ii) the necessary compact support for $\mathsf D_\theta\neq 0$ in \eqref{eq:val-Dtheta}, and (iii) its explicit minimal realization on $\Theta_{166}$ at $(p_i)_B=(e_1,\dots,e_5)$, $(p_i)_C=(-e_1,\dots,-e_5)$ ($1\le r\le 5$) are:
+\begin{equation}\label{eq:bulk-compact}
+\rbox{\begin{gathered}
+\text{(i)}\ \ \rk_{\mathrm{comp}}=\dim\mathbb W_A+\dim\mathbb W_B+\dim\mathbb W_C-\dim(\mathbb W_A\cap\mathbb W_B\cap\mathbb W_C);\\
+\text{(ii)}\ \ \mathsf D_\theta\ne0\ \Longrightarrow\ \rk_{\mathrm{comp}}=2r,\quad \#\{\text{slots with nonzero compact projection}\}\ge2r;\\
+\text{(iii)}\ \ \mathsf D_\theta=\det\begin{pmatrix}\mathbf 1_5&0\\\mathbf 1_5&-\mathbf 1_5\end{pmatrix}=-1,\qquad K_{166}:=\frac{\mathsf D_\theta}2\,\frac{\Gamma(\frac{11}2)\Gamma(\frac12)^2}{\Gamma(\frac{13}2)(5!)^2}=-\frac\pi{158400}=-\mathcal K_{\Theta_{166}}(\lambda;0)
+\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The linear map $(a,b,c)\mapsto(a+b,b+c)$ on $\mathbb W_A\oplus\mathbb W_B\oplus\mathbb W_C$ has kernel $\{(-b,b,-b):\ b\in\mathbb W_A\cap\mathbb W_B\cap\mathbb W_C\}$, proving (i) by rank--nullity. Because the $5-r$ noncompact directions span at most $2(5-r)$ dimensions inside $(\C^5)^\vee\oplus(\C^5)^\vee$, nonvanishing of the $10\times 10$ determinant $\mathsf D_\theta$ requires $\rk_{\mathrm{comp}}=2r$, giving (ii). At equality in the support bound, the projected covectors must be independent on each chain and the triple intersection must vanish. These last two statements concern the minimal support case. On $\Theta_{166}$ ($a=1$, so $\mathbb W_A=0$), placing $(e_1,\dots,e_5)$ on $B$ and $(-e_1,\dots,-e_5)$ on $C$ saturates $2r$ compact slots for every $1\le r\le 5$ with $\mathsf D_\theta=-1$ and $\frac12\cdot\frac{2}{11}\cdot\frac{\pi}{14400}=\frac{\pi}{158400}$, matching \eqref{eq:val-thetaH} at $H=5,(a,b,c)=(1,6,6)$.
+The orientation sign in \eqref{eq:val-thetaH} is $(-1)^{15+42}=-1$, so the projective kernel is $+\pi/158400$.
+\end{proof}
+\origin{Block-determinant rank of $\mathsf D_\theta$ inside the loop-voltage wedge paired with the half-integer Beta value $\frac{\pi}{158400}$ of $\rho_2(R)$.}
+The rank identity also holds in $120$ rational momentum examples. Computing the full polarized supergravity contraction requires the vertex tensors in addition to this scalar factor.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[vx] (a) at (0,0) {};
+\node[rt] (b) at (7,0) {};
+\draw[oe] (a) to[bend left=40] node[lab,above] {$A:\ (p_i,0)$} (b);
+\draw[oe] (a)--(b);
+\draw[ed] (a)--(1.1,-1.25)--(5.9,-1.25)--(b);
+\foreach \i in {1,...,5}{
+ \node[vx] at ({1.2*\i-.1},0) {};
+ \node[vx] at ({1.2*\i-.1},-1.25) {};
+ \draw[thin] ({1.2*\i-.1},0)--++(0,0.38) node[lab,above] {$e_{\i}$};
+ \draw[thin] ({1.2*\i-.1},-1.25)--++(0,-0.38) node[lab,below] {$-e_{\i}$};
+}
+\node[lab,anchor=west] at (7.35,0) {$B:\ (p_i,p_i)$};
+\node[lab,anchor=west] at (7.35,-1.25) {$C:\ (0,p_i)$};
+\end{tikzpicture}
+\caption{Momentum routing in \eqref{eq:bulk-compact}. Choose any $r$ coordinate momenta as compact. Each enters once on $B$ and once with opposite sign on $C$, giving rank $2r$.}\label{fig:bulk-theta}
+\end{figure}

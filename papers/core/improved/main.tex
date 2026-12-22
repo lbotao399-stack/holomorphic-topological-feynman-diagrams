@@ -1,0 +1,54 @@
+\input{preamble}
+\title{\vspace{-3.25em}\textbf{\ArticleTitle}}
+\author{Botao Li\\[2pt]{\small School of Physics, Peking University}}
+\begin{document}
+\maketitle
+\input{sections/s00_abstract}
+\input{sections/s00_intro}
+\begin{proseexempt}\tableofcontents\end{proseexempt}
+
+\part{Framework}\label{part:A}
+\input{sections/s01_axioms}
+\input{sections/s02_kernel}
+\input{sections/s03_counting}
+
+\part{Methods}\label{part:B}
+\input{sections/s04_representation}
+\input{sections/s04n_nonlaman}
+\input{sections/s05_vanishing}
+\input{sections/s06_moves}
+\input{sections/s07_series}
+\input{sections/s08_periods}
+\input{sections/s09_values}
+\input{sections/s10_evaluator}
+\input{sections/s11_quantization}
+
+\part{Theories by dimension}\label{part:C}
+\input{sections/s12_low}
+\input{sections/s13_three}
+\input{sections/s14_four}
+\input{sections/s15_five}
+\input{sections/s16_six}
+\input{sections/s17_higher}
+\input{sections/s18_eleven}
+
+\part{Holography, branes and line defects}\label{part:D}
+\input{sections/s19_holography}
+\input{sections/s20_branes}
+\input{sections/s21_bulk}
+\input{sections/s22_lines}
+
+\part{Results and open problems}\label{part:E}
+\input{sections/s23_results}
+\input{sections/s24_open}
+
+\clearpage
+\appendix
+\input{appendix_notation}
+\clearpage
+\section*{Acknowledgments}
+The starting point was the calculation of the quantum BPS ring with Kangning Liu and Chi-Ming Chang~\cite{LLC}. The electrical interpretation of holomorphic graphs owes much to the work of Budzik, Gaiotto, Kulp, Wu and Yu~\cite{Operatope}. We have included the heat-kernel derivation for readers familiar with perturbative field theory who wish to apply these methods to other twists.
+
+\addcontentsline{toc}{section}{References}
+\input{bibliography_used}
+\end{document}

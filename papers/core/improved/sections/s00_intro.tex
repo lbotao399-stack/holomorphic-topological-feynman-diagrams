@@ -1,0 +1,44 @@
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}\label{sec:intro}\label{sec:map}
+Holomorphic--topological field theories on product spacetimes with $H$ complex directions and $T$ real directions, $X=\C^H\times\R^T$, arise as supersymmetric twists of gauge theories, sigma models, and supergravity in real dimensions $d=2H+T$ ranging from $1$ to $11$~\cite{ESW,CostelloLi,RaghavendranSaberiWilliams}.
+Can a local change of the action cancel the contact terms in a Ward identity when interaction vertices collide? If a local operator participates in the collision, the same diagrams determine its quantum variation.
+Within the Batalin--Vilkovisky (BV) formalism, these integrals govern the quantum master equation and the action of the supercharge on local operators~\cite{CostelloBV,Operatope,GKW,Wang,WangWilliams,LLC}.
+
+At tree level and one loop, holomorphic factorization algebras and operatope integrals determine chiral brackets and leading anomalies~\cite{CDG,Operatope,ESW}.
+For local bulk operations at zero topological momentum, positive-loop contributions vanish for $T\ge2$, and odd-loop contributions vanish for $T=1$~\cite{BaldufGaiotto,WangWilliams}.
+At higher orders, the surviving diagrams can still cancel among themselves.
+
+Treating each Schwinger parameter as a resistance and each external momentum as an injected current, we solve Kirchhoff's current and voltage laws.
+A derivative on a propagator then inserts the current in that branch. Changing the derivatives leaves the network in Figure~\ref{fig:overview} unchanged.
+Combining series--parallel moves, vertex elimination and planar duality reduces the remaining integrals to periods shared by many diagrams. Fixed vertices and boundaries require a separate treatment of the heat integrals.
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x in {0,4.7}{
+  \begin{scope}[shift={(\x,0)}]
+  \coordinate (a) at (-1,0); \coordinate (b) at (1,0); \coordinate (c) at (0,1.15);
+  \foreach \p/\q in {a/b,b/c,c/a}{
+    \ifdim\x pt=0pt \draw[thick] (\p)--(\q);
+    \else \draw[thick] (\p)--(\q) node[iecres,midway,sloped]{};
+    \fi
+    \node[vx] at (\p){};
+  }
+  \draw[ar] (-1.7,-.4)--(a); \draw[ar] (b)--(1.7,-.4); \draw[ar] (0,1.75)--(c);
+  \end{scope}}
+\node[below] at (0,-.48){propagators};
+\node[below] at (4.7,-.48){branch currents};
+\draw[ar] (1.9,.55)--(2.85,.55);
+\draw[ar] (6.65,.55)--(7.75,.55);
+\node[rt] (p) at (9.4,.4){};
+\draw[ar] (8.1,-.4)--(p); \draw[ar] (p)--(10.7,-.4); \draw[ar] (9.4,1.75)--(p);
+\node[below] at (9.4,-.48){local vertex};
+\end{tikzpicture}
+\caption{A triangle in two complex dimensions. Each internal line carries a resistance equal to its heat time. Shrinking all three times at fixed ratios brings the external fields to one point. The currents at these ratios determine which derivatives act on the fields.}\label{fig:overview}
+\end{figure}
+
+In five-dimensional Chern--Simons theory, the bare two-loop anomaly is nonzero for every complex simple Lie algebra except $\fsl_2$, the traceless two-by-two matrices. A local counterterm can nevertheless cancel it for every special linear algebra. Parallel membrane defects independently constrain the same coupling. In eleven dimensions the same graph reduction tests whether a curvature interaction cancels the gravitational anomaly.
+
+Part~\ref{part:A} gives a self-contained derivation of the network currents and identifies the admissible graphs. Part~\ref{part:B} develops the integration methods and the quantum consistency conditions.
+Parts~\ref{part:C} and~\ref{part:D} apply them to individual theories, twisted holography, branes and line defects.
+Part~\ref{part:E} indexes the results and open problems. We use $[\mathrm U]$ for the \href{\Uurl}{companion volume} and give the corresponding statement numbers.

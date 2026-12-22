@@ -1,0 +1,111 @@
+\subsection{Non-Laman graphs and position-space homotopy}\label{sec:nonlaman}
+
+When two vertices are pinned at distinct spacetime points $0$ and $x$—as in position-space OPEs and $\lambda$-bracket computations~\cite{OhYagi,CDG}—integrating over the full positive orthant $\R^I_{>0}$ probes graphs whose edge count falls below the Laman threshold \eqref{eq:admissible}. We now analyze how deficit-zero ($\operatorname{def}=0$) and deficit-one ($\operatorname{def}=1$) position amplitudes at $(H,T)=(1,1)$ relate to projective bulk forms.
+
+\begin{definition}[Laman deficit, closed propagator, and two-point position amplitude]\leavevmode\phantomsection\label{def:nl-amplitude}
+For a connected loopless graph $\Gamma=(V,I)$ with fixed vertex sets $V^\alpha_f\ni v_*$ and $\tilde\lambda=0$, define the Laman deficit by
+\begin{equation}\label{eq:nl-deficit}
+\operatorname{def}(\Gamma)=D|V|-D-1-(D-1)|I|,\qquad \operatorname{def}(\Gamma)=0\iff(D-1)|I|=D|V|-D-1\ \ (\text{Definition~\ref{def:admissible}}).
+\end{equation}
+Ordering coordinate directions $\alpha_1,\dots,\alpha_D$ with holomorphic directions first and setting $c_\alpha=1$ (holomorphic) and $c_\alpha=\frac12$ (real), the $\dd$-closed edge propagator $\mathsf P^{\mathrm{cl}}_e$ ($\dd=\dd_t+\dbar+\dd_u$) and integrated position form $\mathscr A_\Gamma$ (for uniform $V^\alpha_f=V_f$) are:
+\begin{equation}\label{eq:nl-pos}
+\begin{gathered}
+\mathsf P^{\mathrm{cl}}_e=t_e^{-\sum_{\substack{0\le\alpha<D\\\mathrm{dirs}}}w_\alpha}\ee^{-\sum_{\substack{0\le\alpha<D\\\mathrm{dirs}}}|X^\alpha_e|^2/t_e}\bigwedge_{\alpha\ \mathrm{hol}}\Big(\dd\bar z^\alpha_e-\frac{\bar z^\alpha_e}{t_e}\,\dd t_e\Big)\wedge\bigwedge_{\alpha\ \mathrm{real}}\Big(\dd u^\alpha_e-\frac{u^\alpha_e}{2t_e}\,\dd t_e\Big),\qquad \dd\mathsf P^{\mathrm{cl}}_e=0,\\
+\Omega^{\mathrm{pos}}_\Gamma=\int_{X_b}\Big(\bigwedge_{e\in I}\mathsf P^{\mathrm{cl}}_e\Big)\ee^{\mathrm{src}}=\varsigma_{\mathrm{fix}}\prod_{\alpha=0}^{D-1}(\det R_\alpha)^{-w_\alpha}\ee^{\Phi}\,\mathsf G^{\mathrm{cl}}_{\alpha_1}\wedge\dots\wedge\mathsf G^{\mathrm{cl}}_{\alpha_D},\qquad \mathsf G^{\mathrm{cl}}_\alpha=\mathsf G_\alpha\big|_{\dd t_e\mapsto c_\alpha\,\dd t_e},\\
+V^\alpha_f=V_f\ \forall\alpha:\qquad \mathscr A_\Gamma=\int_{\R^I_{>0}}\Omega^{\mathrm{pos}}_\Gamma\ \ \Big(\bigwedge_{e\in I}\dd t_e\ \text{moved to the left}\Big),
+\end{gathered}
+\end{equation}
+where $\mathscr A^{(j)}_\Gamma$ denotes the homogeneous component of degree $j$ in $(\lambda_v)_{v\in V_b}$. Specializing to $(H,T)=(1,1)$ with separation $x=(z,\bar z,u)\neq 0$ ($|x|^2=z\bar z+u^2$), outward-oriented unit sphere $S^2=\{|x|=1\}$ of area form $\omega_{S^2}$, poles $x_\pm=(0,0,\pm 1)$, and $X_{v_*}=0$, we compare two-point sphere pairings against bulk projective integrals:
+\begin{equation}\label{eq:nl-sites}
+\begin{gathered}
+\text{two-point }x:\ V^{\mathrm{hol}}_f=V^{\mathrm{real}}_f=\{0,v_*\},\ X_0=x\ \mapsto\ \mathscr A_\Gamma(x),\quad \mathscr B_\Gamma(\lambda_0,\lambda)=\Big[\int_{S^2}\dd z\,\ee^{\lambda_0z}\wedge\mathscr A_\Gamma\Big]_n,\\
+\text{bulk}:\ V_f=\{v_*\},\ \lambda_0\ \text{at }0\ \mapsto\ \mathcal K^{\mathrm{cl}}_\Gamma=\int_{\RP}\Omega^{\mathrm{pos}}_\Gamma,\qquad
+\mathscr I_\Gamma(u_0)=\Big[\oint_{u=u_0,\ |z|^2=1-u_0^2}\dd z\,\ee^{\lambda_0z}\,\mathscr A_\Gamma\Big]_n ,
+\end{gathered}
+\end{equation}
+where $[\cdot]_n$ extracts homogeneous degree $n$ in $(\lambda_v)_{v\neq v_*}$ and the latitude circle is oriented counterclockwise.
+\end{definition}
+
+To compare the two integrals we first match the real heat factors and their exterior orientation.
+\begin{lemma}[Closed-propagator bulk normalization; \status{D}]\leavevmode\phantomsection\label{lem:nl-conv}
+For $(H,T)\in\{(0,1),(1,1)\}$ with pure bulk grounding $V^\alpha_f=\{v_*\}$, $X_f=0$, and $\kappa=0$, the closed-propagator form and kernel differ from $\Omega_\Gamma$ and $\mathcal K_\Gamma(\lambda;0)$ by the factor $2^{-n}\varsigma^{\mathrm{ext}}$:
+\begin{equation}\label{eq:nl-conv}
+\Omega^{\mathrm{pos}}_\Gamma=2^{-n}\varsigma^{\mathrm{ext}}\,\Omega_\Gamma,\qquad \mathcal K^{\mathrm{cl}}_\Gamma=2^{-n}\varsigma^{\mathrm{ext}}\,\mathcal K_\Gamma(\lambda;0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Rescaling $\dd t_e\mapsto c_\alpha\,\dd t_e$ with $c_\alpha=\frac12$ in the single real topological direction multiplies $-\tfrac12\,\dd R\,R^{-1}\wedge\dd R$ by $c_\alpha^2=\frac14$ and its Pfaffian by $(\frac12)^n=2^{-n}$; full sign tracking appears in \Uref{lem:nl-conv}.
+\end{proof}
+\origin{Half-factor $c_\alpha=\frac12$ inside the topological loop Pfaffian $\rho_n(R)$.}
+
+\begin{calculation}[Deficit zero at $(H,T)=(1,1)$: exact $\lambda$-bracket dictionary; \status{C}]\leavevmode\phantomsection\label{calc:nl-dict0}
+Ordering $v_*$ last and edges lexicographically, the single-edge two-point form integrates over $S^2$, and across all five deficit-zero test graphs up to two loops the sphere $\lambda$-bracket $\mathscr B_\Gamma$ matches the projective bulk kernel $\mathcal K^{\mathrm{cl}}_\Gamma$:
+\begin{equation}\label{eq:nl-dict0}
+\begin{gathered}
+\mathscr A_{\mathrm{edge}}=\frac{\sqrt\pi}4\,\frac{u\,\dd\bar z-2\bar z\,\dd u}{|x|^3},\qquad (\dd z\wedge\mathscr A_{\mathrm{edge}})\big|_{S^2}=-\frac{\ii\sqrt\pi}2\,\omega_{S^2},\\
+\Gamma\in\{\text{edge},\text{triangle},K_4-(03),K_4-(12),K_4-(13)\}:\\
+\rbox{\mathscr B_\Gamma=-2\ii\pi^{3/2}\,\mathcal K^{\mathrm{cl}}_\Gamma=-2\ii\pi^{3/2}\,2^{-n}\varsigma^{\mathrm{ext}}\,\mathcal K_\Gamma(\lambda;0)}
+\end{gathered}
+\end{equation}
+Here $\dd z\,\ee^{\lambda_0 z}$ on $S^2$ is the two-point $\lambda$-bracket kernel of~\cite{OhYagi,CDG}; overall propagator-constant comparison with~\cite{OhYagi,CDG} is noted in Section~\ref{sec:open}.
+\end{calculation}
+\origin{Equivalence between integrating $(\det R)^{-1}\bigwedge_{r=1}^n(C_{re}\,\dd R^{ef}J_f)$ over $\RP$ and integrating $\dd z\,\ee^{\lambda_0 z}\wedge\mathscr A_\Gamma$ over $S^2$, weighted by $2^{-n}$ from $\rho_n(R)$.}
+The edge normalization follows by integrating the area form over $S^2$ of area $4\pi$ (\Uref{calc:nl-dict0}).
+
+\begin{calculation}[Deficit one at $(H,T)=(1,1)$: explicit position amplitudes; \status{C}]\leavevmode\phantomsection\label{calc:nl-delta1}
+For the three fundamental deficit-one graphs with $V_f=\{0,v_*\}$ ($v_*$ listed last)—namely the two-edge path $(01)(12)$, the four-cycle with opposite fixed vertices $C_4^{\mathrm{opp}}=(01)(13)(02)(23)$, and the paw $(01)(02)(12)(23)$—Theorem~\ref{thm:fixed} evaluates the position zero-forms (expanded to $\lambda$-degrees $j\le 4,3,3$) in closed form:
+\begin{equation}\label{eq:nl-delta1}
+\rbox{\begin{gathered}
+\mathscr A_{\mathrm{path}}(\lambda_1)=-\frac{\sqrt\pi}2\,\frac u{|x|}\,\frac{\ee^{\lambda_1z}-1}z,\qquad \mathscr A_{C_4^{\mathrm{opp}}}=-\mathscr A_{\mathrm{path}}(\lambda_1)\,\mathscr A_{\mathrm{path}}(\lambda_2),\\
+\mathscr A^{(0)}_{\mathrm{paw}}=0,\qquad \mathscr A^{(1)}_{\mathrm{paw}}=\frac\pi8\,\frac{\lambda_1\bar z}{|x|^2},\\
+|x|=1,\ j=n+1:\ \ \mathscr A^{(1)}_{\mathrm{path}}=-\tfrac{\sqrt\pi}2\lambda_1u,\ \ \mathscr A^{(2)}_{C_4^{\mathrm{opp}}}=-\tfrac\pi4\lambda_1\lambda_2u^2,\ \ \mathscr A^{(2)}_{\mathrm{paw}}=\tfrac\pi{48}\lambda_1^2(5-3u^2)+\tfrac\pi{12}\lambda_1\lambda_2
+\end{gathered}}
+\end{equation}
+\end{calculation}
+\origin{Fixed-vertex Schur complement $\Sigma_\alpha$ and harmonic extension $\mathsf h_\alpha$ in Theorem~\ref{thm:fixed} at $V_f=\{0,v_*\}$; the disconnected bulk fiber of $C_4^{\mathrm{opp}}\setminus V_f$ factorizes $\mathscr A_{C_4^{\mathrm{opp}}}$.}
+At the indicated orders these coefficients also give the collision terms in \Uref{calc:nl-delta1}.
+
+\begin{calculation}[Deficit one at $(H,T)=(1,1)$: configuration-space face homotopy; \status{C}]\leavevmode\phantomsection\label{calc:nl-homotopy}
+\step{1}{Codimension-one collision faces} For each deficit-one graph, the boundary faces of the configuration space correspond to vertex subsets $A\subset V$ (excluding $\{0,v_*\}\subset A$) for which both the colliding subgraph $\Gamma_A$ and the contracted quotient $\Gamma/A$ satisfy $\operatorname{def}(\Gamma_A)=\operatorname{def}(\Gamma/A)=0$.
+
+\step{2}{Quotient amplitudes and face vanishing} Each face $A$ contributes the quotient amplitude multiplied by $\ee^{\lambda_v z}$ ($v\in A\setminus\{0\}$ when $0\in A$). On the triangle $(01)(0v_*)(1v_*)$ with source $\lambda$ at vertex $1$, fiber integration yields $\mathscr A_{\mathrm{tri}}(\lambda)=-\mathscr A_{\mathrm{edge}}\,\mathscr A_{\mathrm{path}}(\lambda)$, whereas on the paw the faces $\{0,1\},\{0,2\},\{1,2\}$ vanish by $\mathscr A_{\mathrm{edge}}\wedge\mathscr A_{\mathrm{edge}}=0$ and $\{0,1,2\}$ vanishes because $\mathcal K_{\mathrm{triangle}}(\lambda;0)=0$ at $T=1$.
+
+\step{3}{Homotopy differential identities} With $\dd=\dbar+\dd_u$ on $\R^3\setminus\{0\}$, the unique consistent face-orientation signs yield the inhomogeneous Maurer--Cartan/homotopy relations (showing in particular that $\dd\mathscr A_{\mathrm{paw}}\neq 0$):
+\begin{equation}\label{eq:nl-homotopy}
+\rbox{\begin{gathered}
+\dd\mathscr A_{\mathrm{path}}=(\ee^{\lambda_1z}-1)\,\mathscr A_{\mathrm{edge}}\ \ (\text{all }j),\qquad
+\dd\mathscr A_{C_4^{\mathrm{opp}}}=(\ee^{\lambda_1z}-1)\,\mathscr A_{\mathrm{tri}}(\lambda_2)+(\ee^{\lambda_2z}-1)\,\mathscr A_{\mathrm{tri}}(\lambda_1)\ \ (j\le3),\\
+\dd\mathscr A_{\mathrm{paw}}=\mathscr A_{\mathrm{tri}}(\lambda_1)=-\mathscr A_{\mathrm{edge}}\,\mathscr A_{\mathrm{path}}(\lambda_1)\ \ (j\le3;\ \text{solely face }\{2,v_*\})
+\end{gathered}}
+\end{equation}
+In $\mathscr A^{(2)}_{\mathrm{paw}}$, the constant term $\frac\pi{12}\lambda_1\lambda_2$ is closed, while $\dd\big[\frac\pi{48}\lambda_1^2(5-3u^2)\big]$ matches the $\{2,v_*\}$ collision face on the cone over $S^2$.
+\end{calculation}
+\origin{Stokes' theorem for the closed propagator $\mathsf P^{\mathrm{cl}}_e$, localizing $\dd\mathscr A_\Gamma$ onto codimension-one collision faces $\Gamma_A\times(\Gamma/A)$.}
+
+\begin{proposition}[Absence of a codimension-one bulk dictionary at $\operatorname{def}(\Gamma)=1$]\leavevmode\phantomsection\label{prop:nl-nodict}
+Let $(H,T)=(1,1)$ and $\operatorname{def}(\Gamma)=1$, so that $\Omega_\Gamma$ in \eqref{eq:Omega} has form degree $|I|-2$ on the simplex $\Delta^{|I|-1}=\{t\in\R^I_{\ge 0}:\sum_{\substack{e\in I\\\mathrm{edges}}}t_e=1\}$. For a source-independent $(|I|-2)$-chain $Z\subset\Delta^{|I|-1}$ the following constraints preclude a universal identification of two-point amplitudes with convergent bulk integrals $\int_Z\Omega_\Gamma$:
+\begin{equation}\label{eq:nl-nodict}
+\rbox{\begin{gathered}
+\text{(O1)}\ \ n\ \text{odd}:\ \ \Omega_\Gamma=0,\ \int_Z\Omega_\Gamma=0;\quad n=1:\ \ \mathscr A^{(1)}_{\mathrm{paw}}\ne0,\ \mathscr A_{C_4^{\mathrm{opp}}}(x_+)\ne0,\ \mathscr I_{\mathrm{paw}}(0)=\tfrac{\ii\pi^2}4\lambda_1;\\
+\text{(O2)}\ \ \mathscr A^{(j)}_\Gamma(\rho x)=\rho^{\,j-n-1}\mathscr A^{(j)}_\Gamma(x),\qquad \int_Z\Omega_\Gamma\in\C[\lambda]_n,\qquad \mathscr A^{(n+1)}_\Gamma(x)\in\C[\lambda]_{n+1};\\
+\text{(O3)}\ \ \partial Z\subset\partial\Delta^{|I|-1}\ \Longrightarrow\ Z=\partial Z'+Z_\partial\ \ (Z_\partial\subset\partial\Delta^{|I|-1}),\ \ \int_Z\Omega_\Gamma=\int_{Z_\partial}\Omega_\Gamma .
+\end{gathered}}
+\end{equation}
+Here $\C[\lambda]_m$ denotes homogeneous polynomials of degree $m$ in $(\lambda_v)_{v\neq v_*}$, and \textup{(O3)} holds whenever $\Omega_\Gamma$ is integrable on $Z_\partial$ and smooth on the bounding $(|I|-1)$-chain $Z'$.
+\end{proposition}
+\begin{proof}
+\step{1}{Parity obstruction (O1)} By Definitions~\ref{def:cycles} and~\ref{def:kernel}, $\Omega_\Gamma=(\det R)^{-1}\rho_n(R)\wedge\bigwedge_{r=1}^n(C_{re}\,\dd R^{ef}J_f)$ vanishes identically whenever $n$ is odd ($\rho_n(R)=0$), whereas at $n=1$ the explicit evaluations \eqref{eq:nl-delta1} and \Uref{calc:nl-pairings} give nonvanishing position amplitudes and latitude contour integrals.
+
+\step{2}{Scaling-degree mismatch (O2)} Under the joint rescaling $\tau_\rho:(t,X,\lambda)\mapsto(\rho^2 t,\rho X,\lambda/\rho)$, each integrated vertex measure contributes $\dd z_v\mapsto\rho\,\dd z_v$ while $\tau_\rho^*\mathsf P^{\mathrm{cl}}_e=\rho^{-1}\mathsf P^{\mathrm{cl}}_e$, giving
+\begin{equation*}
+\mathscr A_\Gamma(\rho x;\lambda/\rho)=\rho^{|V_b|-|I|}\mathscr A_\Gamma(x;\lambda),\qquad |V_b|=|V|-2=n+1,\ \ |I|=2|V|-4=2n+2 .
+\end{equation*}
+Thus the scale-invariant part of $\mathscr A_\Gamma(x)$ sits in $\lambda$-degree $j=n+1$, whereas every loop-voltage factor $C_{re}\,\dd R^{ef}J_f$ of $\Omega_\Gamma$ is linear in $\lambda$, confining $\int_Z\Omega_\Gamma$ to $\C[\lambda]_n$.
+
+\step{3}{Boundary localization (O3)} By Lemma~\ref{lem:nl-conv}, $\dd\mathsf P^{\mathrm{cl}}_e=0$, and Theorem~\ref{thm:unified}, $\Omega_\Gamma$ is closed ($\dd\Omega_\Gamma=0$) on the interior of $\Delta^{|I|-1}$. Since $H_{|I|-2}(\Delta^{|I|-1},\partial\Delta^{|I|-1})\cong\tilde H_{|I|-3}(S^{|I|-2})=0$, every relative cycle $Z$ decomposes as $\partial Z'+Z_\partial$ with $Z_\partial\subset\partial\Delta^{|I|-1}$. Stokes' theorem now gives
+\begin{equation}
+\int_Z\Omega_\Gamma=\int_{Z'}\dd\Omega_\Gamma+\int_{Z_\partial}\Omega_\Gamma=\int_{Z_\partial}\Omega_\Gamma .
+\end{equation}
+\end{proof}
+\origin{The topological Pfaffian $\rho_n(R)$ forces \textup{(O1)}, while the $n$-loop voltage wedge fixes $\lambda$-degree $n$ against $|V_b|=n+1$ in \textup{(O2)}.}
+The bulk forms are $\Omega^{\mathrm{pos}}_{\mathrm{path}}=-1$ and $\Omega^{\mathrm{pos}}_\Gamma=0$ for $C_4^{\mathrm{opp}}$ and the paw. For the $(0,1)$ Moyal product see \Uref{calc:nl-moyal}.

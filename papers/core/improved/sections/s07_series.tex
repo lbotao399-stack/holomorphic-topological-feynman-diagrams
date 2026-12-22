@@ -1,0 +1,34 @@
+\section{Sourced circuits and rational series}\label{sec:series}
+
+Throughout this section we specialize to four-dimensional holomorphic theories at $(H,T)=(2,0)$ ($|I|=2n+1$), adopting the symplectic pairing $\langle a,b\rangle=a^1b^2-a^2b^1$, chord-current area form $\dd^2J_{c_r}$, and spanning-tree basis $C_{\mathcal T}$ of Corollary~\ref{cor:loc-area}. For graphs outside $\mathcal R(\operatorname{supp}\lambda)$—and in particular for arbitrary derivative-insertion words $\prod_{e,i}(J_e^i)^{m_{e,i}}$ on bridgeless marked product forests (\Uref{prop:loc-kron})—two complementary analytic tools evaluate $\mathcal K_\Gamma(\lambda;m)$: exact sourced-ear fiber peeling and geometric power-series expansion on chart cubes $[0,1]^{2n}$ with explicit rational tail bounds.
+
+\begin{proposition}[Word-insertion extension of the sourced ear rule]\leavevmode\phantomsection\label{prop:series-ear}
+Let $\Gamma\in\mathcal G_{2,0}(n)$ carry $t$-independent sources $\lambda$, and let $v\in V$ have degree $2$ along oriented ear edges $uv:u\to v$ and $vw:v\to w$ parallel to $uw:u\to w$ (\Uref{fig:series-ear}). Collapsing $\{uv,vw,uw\}$ to a single edge $uw$ of resistance $t_*$ in $\Gamma'=\Gamma\setminus v$ ($n'=n-1$, $|I'|=2n'+1$, ordered as $I'=(uw,I\setminus\{uw,uv,vw\})$) with current $J_*$ on $uw$, currents $J'_e$ on $e\in I'\setminus\{uw\}$ at transferred sources $\lambda^{\mathrm{red}}$, and sign $\varsigma_{\mathrm{ear}}$ of Lemma~\ref{ax:ear} yields:
+\begin{gather}
+t_{uv}=\frac{\varrho\,t_*}{\tau},\quad t_{vw}=\frac{(1-\varrho)\,t_*}{\tau},\quad t_{uw}=\frac{t_*}{1-\tau},\qquad \lambda^{\mathrm{red}}_u=\lambda_u+(1-\varrho)\lambda_v,\quad \lambda^{\mathrm{red}}_w=\lambda_w+\varrho\lambda_v,\notag\\
+J_{uv}=\tau J_*-(1-\varrho)\lambda_v,\ \ J_{vw}=\tau J_*+\varrho\lambda_v,\ \ J_{uw}=(1-\tau)J_*,\ \ J_e=J'_e\ (e\in I'\setminus\{uw\}),\ \ 0<\varrho,\tau<1,\notag\\
+\Omega_\Gamma=(-1)^{n-1}(1-\tau)\,\langle\lambda_v,J_*\rangle\,\dd\varrho\wedge\dd\tau\wedge\Omega_{\Gamma'},\qquad \int_0^1\tau^{\mathsf a}(1-\tau)^{\mathsf b+1}\,\dd\tau=\frac{\mathsf a!\,(\mathsf b+1)!}{(\mathsf a+\mathsf b+2)!},\notag\\
+\rbox{\mathcal K_\Gamma(\lambda;m)=(-1)^n\varsigma_{\mathrm{ear}}\int_0^1\!\!\int_0^1\dd\varrho\,\dd\tau\,(1-\tau)\int_{\mathbb{RP}^{|I|-3}_{>0}}\Big(\prod_{e,i}(J_e^i)^{m_{e,i}}\Big)\,\langle\lambda_v,J_*\rangle\,\Omega_{\Gamma'}}\label{eq:series-ear}
+\end{gather}
+where every branch current $J_e^i$ in the insertion word is substituted via the second line of \eqref{eq:series-ear}.
+\end{proposition}
+\begin{proof}
+Extend a spanning tree of $\Gamma'$ containing $uw$ by $uv$, so that $vw$ is the new chord. The determinant calculation in Lemma~\ref{ax:ear} gives the oriented area. Since the insertions are scalar polynomials, multiplying by the substituted branch currents leaves this Jacobian unchanged. For a term with $\mathsf a$ powers of $\tau$ and $\mathsf b$ powers of $1-\tau$, the area contributes one more power of $1-\tau$, giving exactly the factorial ratio in \eqref{eq:series-ear} (\Uref{prop:series-ear}).
+\end{proof}
+\origin{Differentiating the $\varrho$-dependent source transfer $\partial_\varrho\lambda^{\mathrm{red}}_w=\lambda_v$ inside $\dd^2J_{vw}$ produces $\langle\lambda_v,J_*\rangle$, while $\Omega_{\Gamma'}$ carries the loop-current volume of the reduced graph.}
+
+\begin{theorem}[Convergent rational series with explicit remainder bound]\leavevmode\phantomsection\label{thm:ser-series}
+Let $\Gamma$ be a bridgeless marked product forest with $\tau_\Gamma=|\mathcal T(\Gamma)|$ spanning trees, balanced rational sources $\lambda$, and an arbitrary finite derivative word $m$. Decomposing $\RP$ into spanning-tree cube charts $(\mathcal T,c)$ with coordinates $\mathbf x\in[0,1]^{2n}$ and reduced loop-resistance polynomial $D_\square=(\det R)/\prod_{r=1}^nt_{c_r}$ satisfying $1\le D_\square\le\tau_\Gamma$ (\Uref{prop:ser-atlas}) writes $\mathcal K_\Gamma(\lambda;m)$ as a finite sum over chart components $\gamma$ of integrals $\int_{[0,1]^{2n}}\mathsf p_\gamma\,D_\square^{-q_\gamma}\,\dd^{2n}\mathbf x$ (\Uref{lem:ser-augmented}). Writing $\mathsf p_\gamma=\sum_{\substack{\beta\\\mathrm{monomials}}}\mathsf p_{\gamma,\beta}\mathbf x^\beta$ and $\mathcal M_\gamma=\sum_{\substack{\beta\\\mathrm{monomials}}}|\mathsf p_{\gamma,\beta}|\prod_{j=1}^{2n}(\beta_j+1)^{-1}$, expanding $D_\square^{-q_\gamma}$ around the midpoint $\frac{\tau_\Gamma+1}{2}$ yields an unconditionally convergent rational series $\mathcal S_{\bar k}\in\Q$ with strict remainder bound $\mathcal B_{\bar k}$:
+\begin{resultbox}
+\begin{gather}
+\frac{\mathsf p_\gamma}{D_\square^{\,q_\gamma}}=\sum_{\substack{k\ge 0\\\mathrm{order}}}\frac{\binom{q_\gamma+k-1}{k}}{\big(\frac{\tau_\Gamma+1}2\big)^{q_\gamma+k}}\,\mathsf p_\gamma\Big(\frac{\tau_\Gamma+1}2-D_\square\Big)^k,\qquad
+\int_{[0,1]^{2n}}\mathbf x^\beta\,\dd^{2n}\mathbf x=\prod_{j=1}^{2n}\frac1{\beta_j+1},\label{eq:ser-series}\\
+\big|\mathcal K_\Gamma(\lambda;m)-\mathcal S_{\bar k}\big|\le\mathcal B_{\bar k}=\Big(\frac{\tau_\Gamma-1}{\tau_\Gamma+1}\Big)^{\bar k+1}\sum_{\substack{\gamma\\\mathrm{charts}}}\mathcal M_\gamma\sum_{\substack{0\le j\le q_\gamma-1\\\mathrm{poles}}}\binom{\bar k+j}{j}\Big(\frac2{\tau_\Gamma+1}\Big)^j\label{eq:ser-tail}
+\end{gather}
+\end{resultbox}
+In particular, choosing truncation order $\bar k$ with $2\mathcal B_{\bar k}\le\delta$ certifies $\mathcal K_\Gamma(\lambda;m)\in[\mathcal S_{\bar k}-\mathcal B_{\bar k},\mathcal S_{\bar k}+\mathcal B_{\bar k}]$ to arbitrary rational width $\delta>0$, both numerically and coefficientwise in $\lambda$.
+\end{theorem}
+\begin{proof}
+On $[0,1]^{2n}$, the tree-monomial bounds $1\le D_\square(\mathbf x)\le\tau_\Gamma$ confine $|\frac{\tau_\Gamma+1}{2}-D_\square|\le\frac{\tau_\Gamma-1}{2}$, ensuring uniform geometric decay rate $\frac{\tau_\Gamma-1}{\tau_\Gamma+1}<1$; term-by-term integration over $[0,1]^{2n}$ and binomial tail summation establish \eqref{eq:ser-series}--\eqref{eq:ser-tail} (\Uref{thm:ser-series}).
+\end{proof}
+\origin{Midpoint binomial expansion of $D_\square^{-q_\gamma}$ integrated against rational polynomial numerators $\mathsf p_\gamma$ from ohmic currents and insertion words.}

@@ -1,0 +1,56 @@
+\begin{landscape}
+\section{Open problems}\label{sec:open}
+Table~\ref{tab:open} records the questions left open by the indicated results. Each statement specifies the regime in which a further calculation is needed.
+
+{\footnotesize\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{4pt}
+
+\begin{center}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.62\linewidth}l r@{}}
+\caption{Open problems (status \status{O} of Remark~\ref{ax:status}), indexed by the block where each problem arises.}\label{tab:open}\\
+\toprule
+problem&precise mathematical or physical formulation&status&block\\\midrule\endfirsthead
+\toprule
+problem&precise mathematical or physical formulation&status&block\\\midrule\endhead
+\multicolumn{4}{@{}l}{\textbf{\S{}4\enspace Unified Schwinger representation: bulk, fixed and boundary vertices}}\\*
+Oh--Yagi/CDG constants&overall constants of~\cite{OhYagi,CDG} not compared with $\mathscr B_{\rm edge}=-2\ii\pi^{3/2}$&\status{O}&\ref{calc:nl-dict0}\\
+face signs&sign rule for $\epsilon_A$ (depends on edge and vertex order) for a general oriented graph&\status{O}&\ref{calc:nl-homotopy}\\
+$n=2$ bulk forms&$\int_C\Omega_\Gamma$ for $n=2$, $\operatorname{def}=1$ (nonzero bulk forms) against position pairings: not tested&\status{O}&\ref{prop:nl-nodict}\\
+\multicolumn{4}{@{}l}{\textbf{\S{}8\enspace Periods and the period ring}}\\*
+five-loop value ring&$R_{H,0,5}\subseteq\langle1,\zeta(3),\zeta(5),\zeta(7),\zeta(3)^2\rangle$ for $H\ge2$; checked on $70$ graphs at $H=2$&\status{O}&\ref{calc:ring}\\
+six-loop $T=1$ ring&$R_{H,1,6}\subseteq\pi^3(\Q+\Q\pi^2)$, $H\ge1$; checked on subdivided $K_{3,4}$, $H=1$&\status{O}&\ref{calc:ring}\\
+value rings beyond five loops&reduction to classical constants for $R_{H,0,n}$, $n\ge6$, and $R_{H,1,n}$, $n\ge6$ even&\status{O}&\ref{calc:ring}\\
+five-loop skeleton spans&stable spans of $Z_5$, $K_{3,3}+e$, $V_7$, $V_8$ of \Uref{calc:per-classical}: tables solely at $q\le5$ or $q\le4$, all with $\zeta(3)^2$&\status{O}&\ref{sec:periods}\\
+remaining five-loop cores&weights of $\mathcal P_q(C)$ for $C\in\mathfrak C_{\rm U}$; determine linear reducibility of $\{\det R_C\}$&\status{O}&\ref{thm:ring}\\
+\multicolumn{4}{@{}l}{\textbf{\S{}13\enspace Three dimensions}}\\*
+zeros of the fourth coefficient&nonvanishing of every source class $[\partial^j\mathcal X]$ at zeros of $(q_2^4-q_1^4)(q_2^3+q_1^3)$&\status{O}&\ref{thm:three-allspin}\\
+discrepancy beyond spin eleven&$\mathrm{hs}\,\mathscr E_\infty-\mathrm{hs}_{\mathsf k}$ for two abelian chirals at $J\ge12$&\status{O}&\ref{thm:three-low}\\
+flavour sectors and equal charges&$\mathscr E_\infty$ against $H(Q_0(\mathsf k))$ in nonzero flavour sectors and at $|q_1|=|q_2|$ beyond the tested spins&\status{O}&\ref{thm:three-low}\\
+\multicolumn{4}{@{}l}{\textbf{\S{}15\enspace Five dimensions}}\\*
+topological contact terms&contact distributions of a general $T=1$ theory beyond the holomorphic scalar theorem&\status{O}&\ref{sec:five}\\
+$\fsl_N$ at $N\le4$&intrinsic local cohomology of $\fsl_N$, $N\le4$ (extra trace relations): uniqueness beyond existence by specialization&\status{O}&\ref{thm:five-allorders}\\
+uniqueness off $\mathbf w=0$&uniqueness of $i_w$ for counterterms with components of weight $\mathbf w\ne0$, $w_\tau+2w_{\bar1}+2w_{\bar2}=0$&\status{O}&\ref{thm:five-allorders}\\
+\multicolumn{4}{@{}l}{\textbf{\S{}16\enspace Six dimensions}}\\*
+components of the classical differential&$\mathbf f_\alpha$, $\mathbf b$ components of $\widehat Q_0=\frac12R_0$: checked through the Ward fits, not rederived&\status{O}&\ref{lem:six-wick}\\
+\multicolumn{4}{@{}l}{\textbf{\S{}17\enspace Eight, nine and ten dimensions}}\\*
+$Q$-closed completion of $m_{\rm R}\omega_9$&existence of a $Q$-closed completion on the D8 ($\kappa$-symmetry of the massive IIA D8 action)&\status{O}&\ref{ax:nine-D8}\\
+real form of $a_{23}$&anti-Hermitian $\mathfrak{su}_3$ basis gives $a\in\ii\R$; $e^{\ii S/\hbar}$ flips $a^2$; which real structure and weight&\status{O}&\ref{calc:nine-sign}\\
+Romans flux as constant $\mathrm{PV}^{4,0}$&Romans flux $\leftrightarrow$ constant $\mathrm{PV}^{4,0}$ in twisted IIA: not checked against a source&\status{O}&\ref{cor:nine-D8}\\
+sign of $a_5$&$\operatorname{sign}(a_5)$ not fixed by the $\hbar^2$ data&\status{O}&\ref{cor:nine-D8}\\
+Stückelberg $\mathfrak u(1)$&is the D8 $\mathfrak u(1)$, Stückelberg-coupled to $B$, part of the twisted gauge algebra&\status{O}&\ref{thm:nine-consistency}\\
+\multicolumn{4}{@{}l}{\textbf{\S{}18\enspace Eleven dimensions: twisted supergravity}}\\*
+fourth-order Ward identity&At zero field strength, does the fourth-order obstruction vanish for unrestricted momenta in the minimal twist?&\status{O}&\ref{prop:eleven-flat}\\
+\multicolumn{4}{@{}l}{\textbf{\S{}20\enspace Brane complexes}}\\*
+quantum giant-graviton complex&derive $\mathcal J_A\mathfrak G^A$ of $D_\hbar$ from a bulk brane action, independently of the boundary fan&\status{O}&\ref{thm:branes-qmap}\\
+genus-one Ward coefficient at finite rank&$[Q_1\mathcal O^\sharp_n]$ ($\mathcal O^\sharp_n$: \Uref{def:holo-On}), $n\ge1$, at rank two; explicit representatives in the quantum brane complex&\status{O}&\ref{thm:branes-qmap}\\
+\multicolumn{4}{@{}l}{\textbf{\S{}21\enspace Bulk side and type IIB tests}}\\*
+curved-D3 counterterms&defect counterterms and quantum Ward completion of the curved genus-one linking $N/12$&\status{O}&\ref{calc:bulk-curved}\\
+transfer of the genus-four response&transport $Q^{\rm B}_4\varphi_{\rm IIB}(0)$ through the punctured D3 background; boundary image or cancellation&\status{O}&\ref{calc:bulk-genus4}\\
+genus-six period&genus-six period of the level-six polarization (lower genera vanish)&\status{O}&\ref{calc:bulk-genus4}\\
+full compact coefficient&supergravity coefficient at the compact inputs: polarizations, vertex contractions, five theta shapes&\status{O}&\ref{prop:bulk-compact}\\
+Ward completion&terms of the complete Ward identity cancelling $-20180160q_3^2$ beyond the isolated binary&\status{O}&\ref{prop:bulk-ward}\\
+\multicolumn{4}{@{}l}{\textbf{\S{}22\enspace Line defects in four-dimensional Chern--Simons theory}}\\*
+higher crossings&Evaluate the individual ordered chambers of the ordinary crossing from fifth order onwards.&\status{O}&\ref{prop:lines-allorders}\\
+other defect families&which other line-defect families admit the ordered Ward construction of the quantum line&\status{O}&\ref{thm:lines-quantum}\\
+\bottomrule\end{longtable}
+\end{center}}
+\end{landscape}

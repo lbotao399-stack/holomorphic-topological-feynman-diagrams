@@ -1,11 +1,11 @@
 # Canonical Fixed-Notation Ledger (Bidirectionally Synchronized with Ospero Zettelkasten Vault)
 
-Source of truth: `$HOME/.gemini/antigravity/scratch/knowledge-vault/notes/`
+Source of truth: `/Users/libotao/.gemini/antigravity/scratch/knowledge-vault/notes/`
 (`10-lie-roots.md`, `20-spinors-twists.md`, `21-bv-paqft.md`, `22-4d-holomorphic-twist.md`, `23-hol-feynman-bps.md`, `25-schwinger-circuits-periods.md`).
 
 > **Bidirectional Sync Rule (`Gate A`):**
 > 1. *Forward Lock (`Z -> Article`):* Every manuscript must adopt 100% of the self-consistent notations below without mid-paper drift.
-> 2. *Reverse Feedback (`Article -> Z`, 反哺):* Whenever an article establishes new canonical operator decompositions, propagators, or structural bridges, update the corresponding `knowledge-vault/notes/*.md` cards and this ledger, then run `ospero_build.py build $HOME/.gemini/antigravity/scratch/knowledge-vault --strict`.
+> 2. *Reverse Feedback (`Article -> Z`, 反哺):* Whenever an article establishes new canonical operator decompositions, propagators, or structural bridges, update the corresponding `knowledge-vault/notes/*.md` cards and this ledger, then run `ospero_build.py build /Users/libotao/.gemini/antigravity/scratch/knowledge-vault --strict`.
 
 ## 1. Spacetime Signature, Path-Integral Weight, and Differential Operators
 - **Default signature & zero `_E` subscript clutter:** State once upfront that we work by default in flat Euclidean $\mathbb{R}^4$ with metric $g_{\mu\nu} = \delta_{\mu\nu} = \operatorname{diag}(+1,+1,+1,+1)$ and $p^2 = \delta^{\mu\nu}p_\mu p_\nu \ge 0$ (no $-\mathrm{i}0$ in propagators), then **omit `_E` subscripts** on all actions, Lagrangians, currents, and effective actions ($S, S_d, S_4, S_{\mathrm{ct}}, \mathcal{L}, \Gamma, j^\mu$; write $\mathcal{W}(P,\mathcal{V})$ for connected-graph functionals and $\gamma_{\mathrm{EM}}$ for Euler–Mascheroni). Never insert `"Euclidean"` into universal QFT principles or coin `"Euclidean BV"` / `"Euclidean QME"`.

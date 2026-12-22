@@ -1,0 +1,357 @@
+\section{Reduction moves and reach}\label{sec:moves}
+
+Electrical-network transformations—series addition $\mathrm S$, parallel conductance addition $\mathrm P$, and unsourced star--triangle ($\mathrm Y$--$\Delta$) elimination $\mathrm{Y0}$—act directly on the projective integrand $\Omega_\Gamma$. Tracking how injected vertex momenta $\lambda_v$ migrate across eliminated nodes determines both the confluent normal-form core $\mathrm{nf}(G)$ of any $2$-connected multigraph and the exact tree-decomposition criterion for complete rational reduction at a prescribed source set $W\subseteq V$.
+
+\begin{proposition}[Tight chain-merging admissibility rule]\leavevmode\phantomsection\label{prop:chain}
+Replacing $\nu\ge 2$ internally disjoint chains $v_+\to v_-$ of edge lengths $a_1,\dots,a_\nu$ inside $\Gamma\in\mathcal G_{H,T}(n)$ by a single edge $v_+\to v_-$ produces a graph $\Gamma'$ satisfying the global Laman count \eqref{eq:count} at loop order $n'=n-\nu+1$ precisely when:
+\begin{equation}\label{eq:chain}
+\rbox{\sum_{\substack{1\le i\le\nu\\\mathrm{chains}}} a_i=D(\nu-1)+1}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Merging the $\nu$ chains reduces edge, vertex, and loop counts by $|I|-|I'|=\sum_{\substack{1\le i\le\nu\\\mathrm{chains}}}a_i-1$, $|V|-|V'|=\sum_{\substack{1\le i\le\nu\\\mathrm{chains}}}(a_i-1)$, and $n-n'=\nu-1$; comparing $|I|=Dn+1$ against $|I'|=Dn'+1$ yields $\sum_{\substack{1\le i\le\nu\\\mathrm{chains}}}a_i-1=D(\nu-1)$.
+\end{proof}
+\origin{Preservation of the projective form degree of $\Omega_\Gamma$ across merged parallel chains (Figure~\ref{fig:moves}).}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.96]
+\node[vx,label=left:{\small$v_+$}] (p) at (0,0) {}; \node[vx,label=right:{\small$v_-$}] (q) at (3.1,0) {};
+\node[vx] (a1) at (1.55,0.78) {};
+\node[vx] (b1) at (1.55,-0.78) {};
+\draw[ed] (p)--(a1)--(q); \draw[ed] (p)--(b1)--(q); \draw[ed] (p)--(q);
+\node[lab] at (1.55,1.08) {$a_1=2$}; \node[lab] at (1.55,-1.08) {$a_3=2$}; \node[lab] at (1.55,0.28) {$a_2=1$};
+\draw[ar,thick] (4.0,0)--(4.85,0);
+\node[vx,label=left:{\small$v_+$}] (p2) at (5.45,0) {}; \node[vx,label=right:{\small$v_-$}] (q2) at (7.25,0) {};
+\draw[ed] (p2)--node[iecres,midway]{}(q2);
+\node[font=\scriptsize] at (3.6,-1.45) {$D=2,\ \nu=3:\quad a_1+a_2+a_3=5=D(\nu-1)+1$};
+\end{tikzpicture}
+\caption{Tight series--parallel merge of $\nu=3$ parallel chains ($a_1=2,a_2=1,a_3=2$) into a single equivalent edge at $D=2$ (\eqref{eq:chain}).}\label{fig:moves}
+\end{figure}
+
+\begin{proposition}[Sourced series--parallel current and momentum transfer]\leavevmode\phantomsection\label{prop:spmove}
+Consider $\nu$ parallel chains $i=1,\dots,\nu$ from $v_+$ to $v_-$ with chain edges $j=1,\dots,a_i$ of resistances $t_{i,j}$ and interior injected momenta $\lambda_{i,k}$ ($1\le k<a_i$). Replacing the bundle by a single branch $v_+\to v_-$ of equivalent resistance $t^{\mathrm{red}}$ and current $J^{\mathrm{red}}$ determines every internal branch current $J_{i,j}$ and terminal source via barycentric resistance division:
+\begin{equation}\label{eq:spmove}
+\begin{gathered}
+t^{\mathrm{ser}}_i=\sum_{\substack{1\le j\le a_i\\\mathrm{chain\ edges}}}t_{i,j},\quad \frac1{t^{\mathrm{red}}}=\sum_{\substack{1\le i\le\nu\\\mathrm{chains}}}\frac1{t^{\mathrm{ser}}_i},\quad \mathsf w_i=\frac{t^{\mathrm{red}}}{t^{\mathrm{ser}}_i},\\
+\sigma_{i,k}=\frac1{t^{\mathrm{ser}}_i}\sum_{\substack{j>k\\\mathrm{downstream}}}t_{i,j},\quad \hat\lambda_i=\sum_{\substack{1\le k<a_i\\\mathrm{interior}}}\sigma_{i,k}\lambda_{i,k},\quad Q_{i,j}=\sum_{\substack{k<j\\\mathrm{upstream}}}\lambda_{i,k},\\
+\rbox{\begin{gathered}J_{i,j}=\mathsf w_i\,J^{\mathrm{red}}-\hat\lambda_i+Q_{i,j},\\ \lambda_{v_+}^{\mathrm{red}}=\lambda_{v_+}+\sum_{\substack{1\le i\le\nu\\\mathrm{chains}}}\hat\lambda_i,\qquad \lambda_{v_-}^{\mathrm{red}}=\lambda_{v_-}+\sum_{\substack{1\le i\le\nu,\,1\le k<a_i\\\mathrm{interior}}}(1-\sigma_{i,k})\lambda_{i,k}\end{gathered}}
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Along chain $i$, Kirchhoff's current law with entering current $J_{i,1}$ gives $J_{i,j}=J_{i,1}+Q_{i,j}$, while Kirchhoff's voltage law equates the potential drop $\Delta\phi$ across every chain:
+\begin{gather*}
+\sum_{\substack{1\le j\le a_i\\\mathrm{chain\ edges}}}t_{i,j}J_{i,j}=t^{\mathrm{ser}}_iJ_{i,1}+\sum_{\substack{1\le k<a_i\\\mathrm{interior}}}\lambda_{i,k}\sum_{\substack{j>k\\\mathrm{downstream}}}t_{i,j}=t^{\mathrm{ser}}_i\big(J_{i,1}+\hat\lambda_i\big)=\Delta\phi.
+\end{gather*}
+Setting $J^{\mathrm{red}}:=\Delta\phi/t^{\mathrm{red}}$ yields $J_{i,1}=\mathsf w_iJ^{\mathrm{red}}-\hat\lambda_i$ and $\sum_{\substack{1\le i\le\nu\\\mathrm{chains}}}J_{i,1}=J^{\mathrm{red}}-\sum_{\substack{1\le i\le\nu\\\mathrm{chains}}}\hat\lambda_i$; nodal current balance at $v_+$ and $v_-$ produces $\lambda^{\mathrm{red}}_{v_+}$ and $\lambda^{\mathrm{red}}_{v_-}$.
+\end{proof}
+\origin{Barycentric source transfer $(\sigma_{i,k},1-\sigma_{i,k})$ inside the ohmic branch currents $J_{i,j}$.}
+
+\begin{corollary}[Dirichlet simplex integration of series--parallel kernels]\leavevmode\phantomsection\label{cor:simplex}
+Under iterated series--parallel reduction \eqref{eq:spmove}, the relative resistance ratios $x_{i,j}=t_{i,j}/t^{\mathrm{ser}}_i$ and parallel conductance weights $\mathsf w_i$ decouple onto a product of open simplices $\Delta^{\mathsf k}$, where the Dirichlet beta integral
+\begin{equation}\label{eq:dirichlet}
+\begin{gathered}
+\int_{\Delta^{\mathsf k}}\Big(\prod_{j=0}^{\mathsf k}b_j^{\,\mathsf a_j}\Big)\dd^{\mathsf k}b=\frac{\prod_{j=0}^{\mathsf k}\Gamma(\mathsf a_j+1)}{\Gamma\big(\mathsf k+1+\sum_{\substack{0\le j\le\mathsf k\\\mathrm{vertices}}}\mathsf a_j\big)},\\
+\rbox{\Gamma\ \text{series--parallel}\ \Longrightarrow\ \mathcal K_\Gamma(\lambda;m)\in\Q[\lambda]\ (T=0),\qquad \mathcal K_\Gamma(\lambda;m)\in\sum_{\substack{k\in\Z_{\ge 0}\\\mathrm{powers}}}\Q[\lambda]\,\pi^k\ (T=1)}
+\end{gathered}
+\end{equation}
+evaluates every series--parallel kernel in closed rational or $\pi^k$-rational form.
+\end{corollary}
+\begin{proof}
+At $T=0$, iterating \eqref{eq:spmove} expresses every branch current $J_e$ and current word $\prod_{e,i}(J_e^i)^{m_{e,i}}$ as a polynomial in $\lambda$ and the simplex ratios $b=(x_{i,j},\mathsf w_i)$, so Lemma~\ref{lem:loop} gives $\Omega_\Gamma=\pm\bigwedge_{r=1}^n\dd^HJ_{c_r}\in\Q[b,\lambda]\,\dd^{|I|-1}b$ and \eqref{eq:dirichlet} integrates every monomial over $\Q$. At $T=1$ the odd loop orders vanish. At even orders, series contraction adds the two integer edge powers, and parallel contraction subtracts the half-integral pole order from their sum. The resulting Beta integrals have positive integer or half-integer arguments. A pair of strict half-integers contributes one factor of $\pi$ and the other pairs give rational numbers.
+\end{proof}
+\origin{At $T=0$, $(\det R)^{-H}$ cancels the loop-current Jacobian to leave a polynomial simplex density; at $T=1$, half-integer Beta arguments from $\rho_n(R)$ contribute powers of $\Gamma(\frac12)^2=\pi$.}
+
+\begin{lemma}[Four-dimensional sourced ear rule]\leavevmode\phantomsection\label{ax:ear}
+At $(H,T)=(2,0)$, let $v\in V$ have degree $2$ along a triangle ear $u\to v\to w$ parallel to an existing base edge $u\to w$ (Figure~\ref{fig:ear}), and let $t_*$ and $J_*$ denote the reduced resistance and current of $uw$ in $\Gamma'=\Gamma\setminus v$. Parametrizing $(t_{uv},t_{vw},t_{uw})$ by $(t_*,\varrho,\tau)$ with $0<\varrho,\tau<1$ gives:
+\begin{equation}\label{eq:ear}
+\begin{gathered}
+t_{uv}=\frac{\varrho t_*}{\tau},\qquad t_{vw}=\frac{(1-\varrho)t_*}{\tau},\qquad t_{uw}=\frac{t_*}{1-\tau},\\
+\lambda^{\mathrm{red}}_u=\lambda_u+(1-\varrho)\lambda_v,\qquad \lambda^{\mathrm{red}}_w=\lambda_w+\varrho\lambda_v,\\
+J_{uv}=\tau J_*-(1-\varrho)\lambda_v,\qquad J_{vw}=\tau J_*+\varrho\lambda_v,\qquad J_{uw}=(1-\tau)J_*,\\
+\text{edge ordering of }\Gamma':\ \big(uw,\ I\setminus\{uw,uv,vw\}\big),\qquad \varsigma_{\mathrm{ear}}=\sgn\big(uw,uv,vw,\ I\setminus\{uw,uv,vw\}\big),\\
+\text{ear density}:\ (-1)^n\varsigma_{\mathrm{ear}}\,(1-\tau)\,\langle\lambda_v,J_*\rangle\,\dd\varrho\,\dd\tau,\quad \int_0^1\tau^{\mathsf a}(1-\tau)^{\mathsf b+1}\,\dd\tau=\frac{\mathsf a!\,(\mathsf b+1)!}{(\mathsf a+\mathsf b+2)!}\ (\mathsf a,\mathsf b\in\Z_{\ge0}).
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+In \eqref{eq:spmove}, the two-edge chain has weight $\tau$ and its sole interior source splits in the ratio $(1-\varrho):\varrho$. Choose the base $uw$ in a spanning tree of the reduced graph. Modulo the old chord differentials, the transferred source varies along the tree edge $uw$, so
+\begin{equation}
+\dd J_*\equiv-\lambda_v\,\dd\varrho,\qquad
+\dd J_{vw}\equiv J_*\,\dd\tau+(1-\tau)\lambda_v\,\dd\varrho .
+\end{equation}
+The new chord area contributes $(1-\tau)\langle\lambda_v,J_*\rangle$. The area sign in \eqref{eq:loc-area} changes by $(-1)^{n-1}$. On the slice $t_*=1$ the map from $(\varrho,\tau)$ to $(t_{uv}/t_{uw},t_{vw}/t_{uw})$ has determinant $-(1-\tau)/\tau^3$, supplying the remaining minus sign. The last integral in \eqref{eq:ear} is \eqref{eq:dirichlet}.
+\end{proof}
+\origin{Symplectic pairing $\langle\lambda_v,J_*\rangle=\det(\lambda_v,J_*)$ generated by differentiating the transferred ear source inside $\dd^2J_{vw}$.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\node[vx,label=left:{\small$u$}] (u) at (0,0) {}; \node[vx,label=right:{\small$w$}] (w) at (2.8,0) {};
+\node[vx,label=above:{\small$v\ (\lambda_v)$}] (v) at (1.4,1.15) {};
+\draw[oe] (u)--node[lab,above left=1.5pt]{$\varrho t_*/\tau$}(v);
+\draw[oe] (v)--node[lab,above right=1.5pt]{$(1-\varrho)t_*/\tau$}(w);
+\draw[oe] (u)--node[lab,below=2pt]{$t_*/(1-\tau)$}(w);
+\end{tikzpicture}
+\caption{Sourced triangle ear at $(H,T)=(2,0)$ (\eqref{eq:ear}): simplex coordinates $(\varrho,\tau)\in(0,1)^2$ decouple the ear fiber while transferring $\lambda_v$ onto $(u,w)$.}\label{fig:ear}
+\end{figure}
+
+\begin{theorem}[Planar graph duality of scalar Kirchhoff periods]\leavevmode\phantomsection\label{thm:duality}
+Let $G$ be a planar $2$-connected graph and $G^*$ its planar dual under the edge bijection $\pi:I_{G^*}\to I_G$. Whenever the scalar period \eqref{eq:period} converges absolutely:
+\begin{equation}\label{eq:duality}
+\rbox{I_q(G^*;\alpha)=I_q\big(G;\,q-\alpha\circ\pi^{-1}\big)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Complements of spanning trees of $G$ correspond bijectively under $\pi$ to spanning trees of $G^*$, so \eqref{eq:kirchhoff} gives $\det R_{G^*}(t)=(\prod_{e\in I_G}t_e)\,\det R_G(t^{-1})$. Writing $\iota_E\bigwedge_{e\in I_G}\dd t_e=(\prod_{e\in I_G}t_e)\,\omega$ with projective log-volume $\omega=\iota_E\bigwedge_{e\in I_G}\dd\log t_e$ and inverting $s_e=t_e^{-1}$ yields
+\begin{equation*}
+I_q(G^*;\alpha)=\int\Big(\prod_{e\in I_G}t_e^{\alpha_e-q}\Big)\big(\det R_G(t^{-1})\big)^{-q}\,\omega=\int\Big(\prod_{e\in I_G}s_e^{q-\alpha_e}\Big)\big(\det R_G(s)\big)^{-q}\,\omega=I_q(G;\,q-\alpha),
+\end{equation*}
+matching $\sum_{\substack{e\in I_G\\\mathrm{edges}}}(q-\alpha_e)=(|I_G|-h_{G^*})q=h_Gq$.
+\end{proof}
+\origin{Tree--cotree inversion of $\det R_G$, interchanging series with parallel moves and $\mathrm Y$ with $\Delta$ moves (e.g.\ $C_3^*=\Theta_{111}$, \Uref{calc:dual}).}
+
+\begin{corollary}[Vanishing of unsourced bivalent vertices]\leavevmode\phantomsection\label{cor:bivalent}
+For every admissible graph at $(H,T)$ at $\kappa=0$, if a vertex $v\in V$ has degree $2$ and carries zero injected holomorphic momentum:
+\begin{equation}\label{eq:bivalent}
+\rbox{\deg v=2,\ \ \lambda_v=0\ \ \Longrightarrow\ \ \Omega_\Gamma\equiv0\quad\text{on }\R^I_{>0}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Orient the two incident edges $e_1,e_2$ consecutively through $v$, and let $\Gamma'$ merge $(e_1,e_2)$ into one edge by replacing the two resistances by $t_{e_1}+t_{e_2}$. Since $\lambda_v=0$ forces $J_{e_1}=J_{e_2}$ and $C_{re_1}=C_{re_2}$, \eqref{eq:loop} implies that $\Omega_\Gamma$ is the pullback of $\Omega_{\Gamma'}$ along this addition map. Because $\Omega_{\Gamma'}$ is horizontal ($\iota_E\Omega_{\Gamma'}=0$) of degree $|I|-1=|I_{\Gamma'}|$ on $\R^{I_{\Gamma'}}_{>0}$, $\Omega_{\Gamma'}=0$ identically.
+\end{proof}
+\origin{Dependence of $\Omega_\Gamma$ solely on the series sum $t_{e_1}+t_{e_2}$; consequently, every nonvanishing graph in the bivalent-source atlas census (\Uref{calc:reach}) carries nonzero sources on all degree-$2$ vertices.}
+
+\subsection{Normal form of series and parallel moves}\label{sec:per-nf}
+
+\begin{definition}[Graph reduction rewrite system]\leavevmode\phantomsection\label{def:per-moves}
+On the set $\mathscr G_{\mathrm{bc}}$ of isomorphism classes of $2$-connected loopless multigraphs with $|I|\ge 2$, equipped with edge exponents $\alpha$ at pole order $q$, define the series move $\mathrm S_v$, parallel move $\mathrm P_{ef}$, and unsourced trivalent star--triangle move $\mathrm{Y0}_v$ (writing $\mathrm{nb}(v)$ for the neighbour set of $v$):
+\begin{equation}\label{eq:per-moves}
+\begin{array}{lll}
+\mathrm S_v:&|V|\ge3,\ \deg v=2,\ \mathrm{nb}(v)=\{u,w\},\ u\ne w&G\mapsto G-v+uw,\quad \alpha_{uw}=\alpha_{uv}+\alpha_{vw},\\
+\mathrm P_{ef}:&|I|\ge3,\ e\parallel f&G\mapsto G-f,\quad \alpha_e\mapsto\alpha_e+\alpha_f-q,\\
+\mathrm{Y0}_v:&\deg v=3,\ \mathrm{nb}(v)=\{u,w,x\},\ \lambda_v=0&G\mapsto G-v+\{uw,wx,xu\}.
+\end{array}
+\end{equation}
+Write $G\to G'$ for a single $\mathrm S$ or $\mathrm P$ step, $\to^*$ for a finite sequence of $(\mathrm S,\mathrm P)$ steps, and $\mathrm{nf}(G)$ for any $(\mathrm S,\mathrm P)$-irreducible normal form reached from $G$.
+\end{definition}
+
+Two reductions can overlap on a chain or a bundle of parallel edges. Their order must leave the same underlying graph.
+\begin{lemma}[Local confluence of $(\mathrm S,\mathrm P)$ critical pairs]\leavevmode\phantomsection\label{lem:per-critical}
+Ignoring the exponents for the moment, every $(\mathrm S,\mathrm P)$ step $G\to G'$ preserves $2$-connectivity ($G'\in\mathscr G_{\mathrm{bc}}$) while decrementing $|I|$ by $1$, and every branching pair $G_1\leftarrow G\to G_2$ joins in at most one step ($G_1\to^{\le 1}G_3\leftarrow^{\le 1}G_2$):
+\begin{equation}\label{eq:per-critical}
+\begin{array}{lll}
+\text{critical pair}&\text{local configuration}&\text{common join}\\\hline
+\mathrm S_{v_1},\mathrm S_{v_2}&v_1,v_2\ \text{non-adjacent}&\mathrm S_{v_2}G_1=\mathrm S_{v_1}G_2\ \ (|V|\ge4)\\
+\mathrm S_{v_1},\mathrm S_{v_2}&\text{induced path }u\,v_1\,v_2\,w,\ u\ne w&G_1\cong G_2\\
+\mathrm S_{v_1},\mathrm S_{v_2}&u=w\ \ (\text{so }G=C_3)&G_1\cong G_2\cong C_2\\
+\mathrm S_v,\mathrm P_{ef}&v\notin\partial e&\mathrm P_{ef}G_1=\mathrm S_vG_2\ \ (|I|\ge4)\\
+\mathrm P_{ef},\mathrm P_{e'f'}&\{e,f\}\cap\{e',f'\}=\varnothing&\mathrm P_{e'f'}G_1=\mathrm P_{ef}G_2\ \ (|I|\ge4)\\
+\mathrm P_{ef},\mathrm P_{eg}&e\parallel f\parallel g&G_1\cong G_2
+\end{array}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Deleting a parallel duplicate preserves all vertex-cut connectivity, while $\mathrm S_v$ is inverse to edge subdivision; a degree-$2$ vertex cannot lie on a parallel edge ($|\mathrm{nb}(v)|=2$), and $u=w$ on $u\,v_1\,v_2\,u$ with $|V|\ge 4$ would make $u$ a cut vertex, contradicting $G\in\mathscr G_{\mathrm{bc}}$. Moves on disjoint edges commute directly.
+\end{proof}
+
+Each reduction removes one edge, so these local comparisons determine the final graph.
+\begin{theorem}[Confluent $(\mathrm S,\mathrm P)$ normal-form skeleton]\leavevmode\phantomsection\label{thm:per-nf}
+Every $G\in\mathscr G_{\mathrm{bc}}$ of loop order $h=|I|-|V|+1$ possesses a unique $(\mathrm S,\mathrm P)$ normal form $C=\mathrm{nf}(G)$:
+\begin{equation}\label{eq:per-nf}
+\rbox{\begin{gathered}
+\mathrm{nf}(G)\ \text{is unique},\qquad \mathrm{nf}(G)\in\{C_2\}\cup\{\text{simple }2\text{-connected graphs of minimum degree}\ge3\},\\
+\#\mathrm S=|V|-|V_C|,\qquad \#\mathrm P=h-h_C,\\
+C\ne C_2\ \Longrightarrow\ G=C[c\mapsto\mathcal N_c]\ \text{uniquely},\qquad \alpha_C(c)=\sum_{\substack{e\in\mathcal N_c\\\mathrm{subnetwork}}}\alpha_e-q\,h(\mathcal N_c)
+\end{gathered}}
+\end{equation}
+where each $\mathcal N_c$ ($c\in I_C$) is a two-terminal series--parallel network substituted across the terminals of $c$.
+\end{theorem}
+\begin{proof}
+\step{1}{Confluence and irreducible cores} Strict decrease of $|I|$ guarantees termination, so local confluence \eqref{eq:per-critical} implies global confluence by Newman's lemma~\cite{Newman}. Any $(\mathrm S,\mathrm P)$-irreducible graph in $\mathscr G_{\mathrm{bc}}$ either has $|V|=2$ and $|I|=2$ ($C_2$), or has $|V|\ge 3$, no parallel edges, and no degree-$2$ vertices.
+
+\step{2}{Uniqueness of core exponents} Along a chain the exponents add. In a parallel bundle they add with a subtraction of $q$ for each lost loop. Associativity therefore resolves overlapping pairs even with edge labels. The exceptions $C_3$ and $\Theta_{111}$ terminate at $C_2$ and can leave different final exponents.
+
+For $C\ne C_2$ record the original edges in each merged bundle. The same associativity argument applies to the unions of these sets, so the final partition into subnetworks $\mathcal N_c$ is unique up to core automorphisms. Since a series join adds the loop numbers and a parallel join contributes one extra loop, the exponent on each core edge is
+\begin{equation}
+\alpha_C(c)=\sum_{\substack{e\in\mathcal N_c\\\mathrm{edges}}}\alpha_e-q\,h(\mathcal N_c).
+\end{equation}
+\end{proof}
+\origin{Factorization of $(\det R_G)^{-q}$ into Beta/Gamma prefactors times the irreducible core period $I_q(C;\alpha_C)$; adjoining $\mathrm{Y0}$ breaks confluence because $\mathrm S$ and $\mathrm{Y0}$ need not commute on sourced theta graphs (Figure~\ref{fig:per-y0}, \Uref{prop:per-y0}).}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.86]
+\node[rt,label={[lab]left:$4$}] (a4) at (0,0) {};
+\node[rt,label={[lab]right:$5$}] (a5) at (3.0,0) {};
+\node[vx,label={[lab]above:$0$}] (a0) at (1.0,1.0) {};
+\node[vx,label={[lab]above:$1$}] (a1) at (2.0,1.0) {};
+\node[vx,label={[lab]above=1.5pt:$2$}] (a2) at (1.5,0) {};
+\node[vx,label={[lab]below:$3$}] (a3) at (1.5,-1.0) {};
+\draw[ed] (a4)--(a0)--(a1)--(a5); \draw[ed] (a4)--(a2)--(a5); \draw[ed] (a4)--(a3)--(a5);
+\node[vx] (b0) at (-4.5,0) {}; \node[vx] (b1) at (-3.1,0) {};
+\draw[ed] (b0) to[bend left=40] (b1); \draw[ed] (b0) to[bend right=40] (b1);
+\node[lab] at (-3.8,-0.82) {$C_2$ (SP)};
+\draw[ar,thick] (-0.55,0)--node[lab,above,align=center]{$\mathrm S_3$ first;\\ then $\mathrm S,\mathrm P$}(-2.55,0);
+\node[vx,label={[lab]left:$1$}] (c1) at (6.1,0.82) {}; \node[vx,label={[lab]right:$2$}] (c2) at (7.7,0.82) {};
+\node[vx,label={[lab]right:$3$}] (c3) at (7.7,-0.82) {}; \node[vx,label={[lab]left:$4$}] (c4) at (6.1,-0.82) {};
+\draw[ed] (c1)--(c2)--(c3)--(c4)--(c1); \draw[ed] (c1)--(c3); \draw[ed] (c2)--(c4);
+\node[lab] at (6.9,-1.35) {$K_4$ (blocked)};
+\draw[ar,thick] (3.55,0)--node[lab,above,align=center]{$\mathrm{Y0}_5$ first;\\ then $\mathrm S_0$}(5.5,0);
+\end{tikzpicture}
+\caption{Non-confluence when unsourced star--triangle elimination $\mathrm{Y0}$ is mixed blindly with sourced series moves on $\Theta_{223}$ (filled nodes $0,1,2,3$ carry external momenta; open trivalent nodes $4,5$ are unsourced): applying $\mathrm S_3$ first reaches $C_2$, whereas applying $\mathrm{Y0}_5$ first produces a fully sourced $K_4$ (\eqref{eq:per-moves}, \Uref{prop:per-y0}).}\label{fig:per-y0}
+\end{figure}
+
+\begin{theorem}[Series--parallel reachability and $K_4$-minor characterization]\leavevmode\phantomsection\label{thm:per-reach}
+Every admissible graph $\Gamma\in\mathcal G_{H,T}(n)$ ($n\ge 1,D\ge 2$) is simple and $2$-connected ($\Gamma\in\mathscr G_{\mathrm{bc}}$). For any $(\mathrm S,\mathrm P)$-closed target class $\mathscr C\subset\mathscr G_{\mathrm{bc}}$ and any $G\in\mathscr G_{\mathrm{bc}}$:
+\begin{equation}\label{eq:per-reach}
+\rbox{\begin{gathered}G\to^*\mathscr C\iff\mathrm{nf}(G)\in\mathscr C;\\ G\to^*C_2\iff\mathrm{nf}(G)=C_2\iff K_4\not\preceq G\iff G\ \text{is series--parallel}\end{gathered}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Confluence \eqref{eq:per-nf} immediately gives $G\to^*\mathscr C\iff\mathrm{nf}(G)\in\mathscr C$. Since $\mathrm S_v$ contracts an edge and $\mathrm P_{ef}$ deletes a parallel edge, $K_4\preceq G\iff K_4\preceq\mathrm{nf}(G)$; conversely, any simple graph of minimum degree $\ge 3$ contains a $K_4$ minor by Dirac's theorem~\cite{Dirac,duffin1965}. Finally, every $\Gamma\in\mathcal G_{H,T}(n)$ ($D\ge 2$) is $2$-connected (\Uref{cor:spkernel}, Step~1) and obeys $(D-1)|I_S|\le D-1$ on $2$-vertex induced subgraphs $S$, forcing $|I_S|\le 1$ (simplicity).
+\end{proof}
+\origin{Reduction to the bigon $C_2$ characterizes the series--parallel class. For the atlas in \Uref{calc:per-nfatlas}, \Uref{prop:per-nfcost}, the number of distinct irreducible cores, including the bigon, is $504$.}
+
+\begin{corollary}[Reduction of general kernels to normal-form core periods]\leavevmode\phantomsection\label{cor:per-nfkernel}
+For every $\Gamma\in\mathcal G_{H,T}(n)$ with $T\le 1$ and $C=\mathrm{nf}(\Gamma)\neq C_2$ at pole order $q=(n+1)(H+T/2)+|m|$, write $\lambda^\beta$ for a source monomial. The convergent scalar expansion obtained by clearing denominators factors out $|I|-|I_C|$ half-integer Beta ratios $\mathrm{Be}_\Gamma(\alpha)$ ($a'_j,a''_j\in\frac12\Z_{>0}$):
+\begin{equation}\label{eq:per-nfkernel}
+\rbox{\begin{gathered}[\lambda^\beta]\,\mathcal K_\Gamma(\lambda;m)=\sum_{\substack{\alpha\\\mathrm{exponents}}} c_{\beta\alpha}\,I_q(\Gamma;\alpha),\qquad I_q(\Gamma;\alpha)=\mathrm{Be}_\Gamma(\alpha)\,I_q(C;\alpha_C),\\
+\mathrm{Be}_\Gamma(\alpha)=\prod_{j=1}^{|I|-|I_C|}\frac{\Gamma(a'_j)\Gamma(a''_j)}{\Gamma(a'_j+a''_j)},\qquad
+[\lambda^\beta]\,\mathcal K_\Gamma(\lambda;m)=\sum_{\substack{\alpha_C\\\text{core exponents}}}\Big(\sum_{\substack{\alpha\mapsto\alpha_C\\\mathrm{fibers}}}c_{\beta\alpha}\,\mathrm{Be}_\Gamma(\alpha)\Big)\,I_q(C;\alpha_C)\end{gathered}}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Cramer's rule gives denominator $\det R$ for each current or inverse matrix. In the numerator, each surviving monomial has positive sector margin by \eqref{eq:exponent}: a nonzero leading monomial sum at a smaller margin would violate the bound on an open set of ratios. Thus its scalar integral converges. For a pair $e,f$ write the series times as $bx,(1-b)x$ or the parallel times as $x/b,x/(1-b)$ with $0<b<1$. In the second case the tree sum supplies the additional factor $[x/(b(1-b))]^{-q}$. The $b$-integral therefore has Beta arguments $(\alpha_e,\alpha_f)$ or $(q-\alpha_e,q-\alpha_f)$, respectively (\Uref{prop:spcost}, Step~1). Since $C$, $\alpha_C$, and $I_q>0$ are path-independent by Theorem~\ref{thm:per-nf}, $\mathrm{Be}_\Gamma(\alpha)=I_q(\Gamma;\alpha)/I_q(C;\alpha_C)$ is independent of the reduction path.
+\end{proof}
+\origin{Exact separation of the series--parallel limbs of $(\det R_\Gamma)^{-q}$ from the irreducible core $C=\mathrm{nf}(\Gamma)$ (matching the R-skeletons of the SPQR tree~\cite{DiBattistaTamassia}, \Uref{prop:reach-spqr}).}
+
+\subsection{Reach at a source set}\label{sec:reach}
+
+\begin{lemma}[Coordinate-grouped loop-current volume form]\leavevmode\phantomsection\label{lem:reach-volume}
+Decomposing $J_e^i=J_e^{0,i}+C_{re}\ell^{r,i}$ with $B^e{}_vJ_e^{0,i}=\lambda_v^i$ and grouping the loop currents $\ell^i=(\ell^{1,i},\dots,\ell^{n,i})$ coordinate by coordinate ($1\le i\le H$) in the factor ordering of \eqref{eq:Omega} yields:
+\begin{equation}\label{eq:reach-volume}
+\rbox{\Omega_\Gamma=(-1)^{nH}\,\rho_n(R)^{\wedge T}\wedge\prod_{i=1}^{H}\big(\dd\ell^{1,i}\wedge\cdots\wedge\dd\ell^{n,i}\big)}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Differentiating $C_{re}R^{ef}J_f^i=0$ at fixed $\lambda$ ($\dd J_f^i=C_{sf}\,\dd\ell^{s,i}$) gives $C_{re}\,\dd R^{ef}J_f^i=-R_{rs}\,\dd\ell^{s,i}$ and $\bigwedge_{r=1}^n(C_{re}\,\dd R^{ef}J_f^i)=(-1)^n(\det R)\,\dd^n\ell^i$; multiplying across $i=1,\dots,H$ cancels $(\det R)^{-H}$ in \eqref{eq:Omega} without cross-coordinate shuffle signs.
+\end{proof}
+
+The volume identity now lets us track derivative insertions through a sequence of reductions.
+\begin{proposition}[Network moves as integral kernel identities]\leavevmode\phantomsection\label{prop:reach-identities}
+For $T\le 1$ and $q=q_\Gamma=(n+1)(H+\frac T2)+|m|$ with convergent $\alpha$, the three local moves transform scalar periods by:
+\begin{equation}\label{eq:reach-period}
+\begin{gathered}
+I_q(G;\alpha)=\frac{\Gamma(\alpha_{uv})\Gamma(\alpha_{vw})}{\Gamma(\alpha_{uv}+\alpha_{vw})}\,I_q(\mathrm S_vG;\alpha'),\qquad
+I_q(G;\alpha)=\frac{\Gamma(q-\alpha_e)\Gamma(q-\alpha_f)}{\Gamma(2q-\alpha_e-\alpha_f)}\,I_q(\mathrm P_{ef}G;\alpha'),\\
+\mathrm{Y0}_v\ \ \Big(\sum_{\substack{e\ni v\\\mathrm{star}}}\alpha_e=q\Big):\quad I_q(G_\star;\alpha)=I_q\big(G_\triangle;\alpha'\big),\ \ \alpha'_{\mathrm{opp}\,e}=q-\alpha_e\ \ (\text{\Uref{prop:per-star}}).
+\end{gathered}
+\end{equation}
+At $T=0$, let $\Gamma\to\Gamma'$ be any composite of $\mathrm S$, $\mathrm P$, and $\mathrm{Y0}$ steps such that every $\mathrm{Y0}_v$ step acts on a vertex carrying zero accumulated source $\lambda_v=0$, with $|I|-1=Hn$ and $|I'|-1=Hn'$. Then $\mathcal K_\Gamma(\lambda;z)$ factors over a simplex fiber $\boldsymbol\theta\in\Delta_{\boldsymbol\theta}$ of dimension $|I|-|I'|$ with linear source-transfer map $\mathfrak t(\boldsymbol\theta)$ and linear covector shifts $\hat z_{v,i}(\boldsymbol\theta;z),z'_i(\boldsymbol\theta)$:
+\begin{equation}\label{eq:reach-kernel}
+\rbox{\begin{gathered}
+\mathcal K_\Gamma(\lambda;z)=\varsigma_{\mathrm{red}}\int_{\Delta_{\boldsymbol\theta}}\dd\boldsymbol\theta\;\ee^{-\sum_{\substack{v\in V\\\mathrm{vertices}}}\lambda^i_v\hat z_{v,i}(\boldsymbol\theta;z)}\,\mathrm{Jac}\big(\boldsymbol\theta;\lambda,-\partial_{z'}\big)\,\mathcal K_{\Gamma'}\big(\mathfrak t(\boldsymbol\theta)\lambda;\,z'(\boldsymbol\theta)\big),\\
+\mathrm{Jac}=\det\frac{\partial\ell_\Gamma}{\partial(\boldsymbol\theta,\ell')}
+\end{gathered}}
+\end{equation}
+By contrast, eliminating a sourced trivalent vertex ($\mathrm{Y1}$ with $\lambda_v\neq 0$) makes $\mathfrak t$ rational in the remaining resistances $t'$, while an odd number of $\mathrm P$ steps at $T=1$ hits $\rho_{n'}=0$.
+\end{proposition}
+\begin{proof}
+Step~1 follows from \Uref{thm:sp} (Steps~1--3) and uniqueness of the star--triangle integral \Uref{prop:per-star}. At $T=0$, both $(\mathrm S,\mathrm P)$ \eqref{eq:spmove} and $\mathrm{Y0}$ express $\ell_\Gamma$ affinely in $(\ell',\lambda)$ with polynomial coefficients in the fiber ratios $\boldsymbol\theta$; substituting $\dd^{Hn}\ell_\Gamma=\mathrm{Jac}\,\dd\boldsymbol\theta\wedge\dd^{Hn'}\ell'$ and $\ell'^i\ee^{-J'^jz'_j}=-\partial_{z'_i}\ee^{-J'^jz'_j}$ into \eqref{eq:reach-volume} yields \eqref{eq:reach-kernel} (\Uref{prop:reach-identities}).
+\end{proof}
+\origin{Loop-current volume factorization \eqref{eq:reach-volume}; in particular, the sourced ear \eqref{eq:ear} is the tight composite $\mathrm P\circ\mathrm S$ at $D=2$.}
+
+\begin{definition}[Sourced reachability, torsos, and eliminable components]\leavevmode\phantomsection\label{def:reach-w}
+For $G\in\mathscr G_{\mathrm{bc}}$ and initial source support $W\subseteq V$, track states $(G,\mathsf W)$ where $\mathrm S_v$ ($v\in\mathsf W$) spreads sources to $(\mathsf W\setminus\{v\})\cup\mathrm{nb}(v)$ whereas $\mathrm{Y0}_v$ applies solely when $v\notin\mathsf W$. For $X\subseteq V$, $v\notin X$, and connected $K\subseteq V$ (writing $\operatorname{Comp}(G_0)$ for connected-component vertex sets of $G_0$ and $\mathrm{nf}(K_2):=C_2$), define the reach class $\mathcal R(W)$, torso $G\langle X\rangle$, and recursive eliminability predicate $\mathrm{El}_W(K)$:
+\begin{equation}\label{eq:reach-w}
+\begin{gathered}
+\mathcal R(W)=\{G\in\mathscr G_{\mathrm{bc}}:\ (G,W)\to^*C_2\},\quad v\in K_X(v)\in\operatorname{Comp}(G[X\cup\{v\}]),\quad \mathrm{nb}_X(v)=\mathrm{nb}\big(K_X(v)\big),\\
+G\langle X\rangle=\big(V\setminus X,\ \{uw:\ u\in\mathrm{nb}_X(w)\}\big),\qquad \mathrm{nb}(K)=\bigcup_{v\in K}\mathrm{nb}(v)\setminus K,\\
+\mathrm{El}_W(K)\iff\big(|\mathrm{nb}(K)|\le2\ \ \text{or}\ \ (|\mathrm{nb}(K)|=3\ \wedge\ K\cap W=\varnothing)\big)\\
+\qquad\qquad\wedge\ \big(\exists\,v\in K\ \forall\,K'\in\operatorname{Comp}(G[K\setminus\{v\}]):\ \mathrm{El}_W(K')\big).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+To know whether the next star carries a source, it suffices to track the eliminated components touching its centre.
+\begin{lemma}[State-space invariant of eliminated vertex sets]\leavevmode\phantomsection\label{lem:reach-states}
+Whenever $(G,W)\to^*(G',\mathsf W)$ via $(\mathrm S,\mathrm P,\mathrm{Y0})$ eliminating $X\subset V$, the underlying simple graph $\overline{G'}$ and active source set $\mathsf W$ depend solely on $X$:
+\begin{equation}\label{eq:reach-states}
+\rbox{\begin{gathered}
+\overline{G'}=G\langle X\rangle,\qquad \mathsf W=\mathsf W(X):=(W\setminus X)\cup\bigcup\big\{\mathrm{nb}(K):\ K\in\operatorname{Comp}(G[X]),\ K\cap W\ne\varnothing\big\},\\
+\mathrm S_v\ \text{or}\ \mathrm{Y0}_v\ \text{applies after }\mathrm P\iff|\mathrm{nb}_X(v)|=2\ \ \text{or}\ \ \big(|\mathrm{nb}_X(v)|=3\ \wedge\ K_X(v)\cap W=\varnothing\big),\\
+|V\setminus X|\ge2:\quad X\ \text{is eliminable}\iff\mathrm{El}_W(K)\ \ \forall K\in\operatorname{Comp}(G[X])
+\end{gathered}}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Performing all available $\mathrm P$ moves eagerly removes parallel edges without altering neighbour sets, so $\deg_{\overline{G'}}v=|\mathrm{nb}_X(v)|$. Eliminating one additional vertex $v$ updates the torso by adding the clique $\binom{\mathrm{nb}_X(v)}{2}$ ($G\langle X\cup\{v\}\rangle=G\langle X\rangle-v+\binom{\mathrm{nb}_X(v)}{2}$) and merges $v$ with all components $K\in\operatorname{Comp}(G[X])$ adjacent to $v$ into $K_X(v)$, so $v\in\mathsf W(X)\iff K_X(v)\cap W\neq\varnothing$. Restricting any legal elimination order to each connected component $K$ of $G[X]$ and inducting on $|K|$ establishes equivalence with $\mathrm{El}_W(K)$.
+\end{proof}
+
+The last two surviving vertices can now be chosen without guessing the order of all earlier eliminations.
+\begin{theorem}[Characterization of sourced reachability]\leavevmode\phantomsection\label{thm:reach-w}
+For every $G\in\mathscr G_{\mathrm{bc}}$ and source support $W\subseteq V$, the following four conditions are equivalent (where $(\mathfrak D,\mathfrak b)$ denotes a tree decomposition of $G$ with bags $\mathfrak b_t$, and $\mathfrak D_0\subseteq\mathfrak D$ a connected subtree covering $\mathfrak b(\mathfrak D_0)=\bigcup_{t\in\mathfrak D_0}\mathfrak b_t$):
+\begin{equation}\label{eq:reach-w-main}
+\rbox{\begin{aligned}
+G\in\mathcal R(W)&\iff\exists\,u_1\ne u_2\in V\ \ \forall\,K\in\operatorname{Comp}(G-u_1-u_2):\ \mathrm{El}_W(K)\\
+&\iff\exists\,(\mathfrak D,\mathfrak b),\ \mathfrak D_0\subseteq\mathfrak D:\ \ |\mathfrak b_t|\le4\ (\forall t),\ \ |\mathfrak b_t|\le3\ (\forall t\in\mathfrak D_0),\ \ W\subseteq\mathfrak b(\mathfrak D_0)\\
+&\iff\exists\,Z\subseteq V\setminus W:\ \ \mathrm{El}_W(K)\ \ \forall K\in\operatorname{Comp}(G[Z])\ \ \text{and}\ \ \mathrm{nf}\big(G\langle Z\rangle\big)=C_2
+\end{aligned}}
+\end{equation}
+Moreover, the recursive criterion on the first line is decidable in polynomial time $O\big(|V|^5(|V|+|I|)\big)$.
+\end{theorem}
+\begin{proof}
+\step{1}{Terminal pair and tree decomposition} Applying Lemma~\ref{lem:reach-states} to $X=V\setminus\{u_1,u_2\}$ yields the first equivalence. Write $K(v)=K_X(v)$ for the component just as $v$ is eliminated, with $X$ the earlier vertices. Given a legal elimination order ending at $\{u_1,u_2\}$, assign to each eliminated vertex $v$ the bag $\mathfrak b_v=\{v\}\cup\mathrm{nb}(K(v))$ of size $\le 4$, attach $\mathfrak b_v$ to the earliest-eliminated neighbour in $\mathrm{nb}(K(v))$ (or to the root bag $\mathfrak b_r=\{u_1,u_2\}$), and set $\mathfrak D_0=\{r\}\cup\{v:\ K(v)\cap W\neq\varnothing\}$; Lemma~\ref{lem:reach-states} forces $|\mathrm{nb}(K(v))|=2$ ($|\mathfrak b_v|=3$) on $\mathfrak D_0$, and $\mathfrak D_0$ is connected.
+
+\step{2}{Post-order elimination and series--parallel torso} Conversely, rooting $\mathfrak D$ inside $\mathfrak D_0$ and eliminating vertices in post-order of their highest bag $\mathrm{top}(x)$ ensures $\mathrm{nb}(K(x))\subseteq\mathfrak b_t\setminus\{x\}$ and keeps the entire descendant subtree free of sources outside $\mathfrak D_0$, making every step a legal $\mathrm S_x$ or $\mathrm{Y0}_x$ move preserving $2$-connectivity down to $C_2$. Eliminating the unsourced complement $Z=V\setminus(\mathfrak b(\mathfrak D_0)\cup\{u_1,u_2\})$ first leaves a sourced torso $G\langle Z\rangle$ reducible purely by $(\mathrm S,\mathrm P)$ moves, establishing the third equivalence.
+
+\step{3}{Polynomial complexity} Memoizing $\mathrm{El}_W(K)$ over connected components $K\in\operatorname{Comp}(G-S)$ of separator size $|S|\le 3$ evaluates at most $|V|\sum_{\substack{0\le k\le 3\\\mathrm{separators}}}\binom{|V|}{k}$ states, testing at most $|V|$ last-eliminated vertices per state in $O(|V|+|I|)$ graph-traversal time, giving $O(|V|^5(|V|+|I|))$.
+\end{proof}
+\origin{Interaction between $\mathrm S_v$ source spreading and the $\lambda_v=0$ requirement of $\mathrm{Y0}_v$ on the loop-voltage wedge $\bigwedge_{i,r}(C_{re}\,\dd R^{ef}J_f^i)$ (Figure~\ref{fig:reach-obs}; compare \Uref{cor:reach-w-core}).}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.92]
+\foreach \i/\a in {0/90,1/162,2/234,3/306,4/18} {\coordinate (a\i) at (\a:1.12);}
+\foreach \i/\j in {0/1,0/2,0/3,0/4,1/2,1/3,1/4,2/3,2/4} {\draw[ed] (a\i)--(a\j);}
+\foreach \i in {0,1,2} {\node[rt] at (a\i) {};} \foreach \i in {3,4} {\node[vx] at (a\i) {};}
+\foreach \i/\a in {0/90,1/162,2/234,3/306,4/18} {\node[lab] at (\a:1.44) {$\i$};}
+\node[lab] at (0,-1.6) {$(K_5-34,\ W=\{3,4\})$};
+\begin{scope}[xshift=4.6cm]
+\foreach \i/\a in {0/90,1/162,2/234,3/306,4/18} {\coordinate (b\i) at (\a:1.12);}
+\coordinate (b5) at (1.48,1.55);
+\foreach \i/\j in {0/1,0/2,0/3,0/4,1/2,1/3,1/4,2/3,2/4,0/5,4/5} {\draw[ed] (b\i)--(b\j);}
+\foreach \i in {0,1,2,4} {\node[rt] at (b\i) {};} \foreach \i in {3,5} {\node[vx] at (b\i) {};}
+\foreach \i/\a in {0/90,1/162,2/234,3/306,4/18} {\node[lab] at (\a:1.44) {$\i$};}
+\node[lab,right=1pt] at (b5) {$5$};
+\node[lab] at (0,-1.6) {$(K_5-34+\{05,45\},\ W=\{3,5\})$};
+\end{scope}
+\end{tikzpicture}
+\caption{Minimal sourced obstructions outside $\mathcal R(W)$ (\eqref{eq:reach-w-main}, \Uref{prop:reach-w-obs}; sourced vertices filled, unsourced open): on the left, trivalent vertices $3,4$ carry sources (blocking $\mathrm{Y0}$) while $0,1,2$ have degree $4$; on the right, applying $\mathrm S_5$ spreads $\lambda_5$ onto trivalent vertex $4$.}\label{fig:reach-obs}
+\end{figure}
+
+\begin{corollary}[Treewidth endpoints and monotonicity of sourced reach]\leavevmode\phantomsection\label{cor:reach-w}
+Let $\operatorname{tw}(G)=\min_{(\mathfrak D,\mathfrak b)}\max_t|\mathfrak b_t|-1$ denote the treewidth of $G$. At the extremal source supports $W=\varnothing$ and $W=V$:
+\begin{equation}\label{eq:reach-w-cor}
+\rbox{\mathcal R(\varnothing)=\{\operatorname{tw}(G)\le3\},\ \ \mathcal R(V)=\{\operatorname{tw}(G)\le2\}=\{\mathrm{nf}(G)=C_2\},\ \ W\subseteq W_1\Rightarrow\mathcal R(W_1)\subseteq\mathcal R(W)}
+\end{equation}
+\end{corollary}
+\begin{proof}
+In the second line of \eqref{eq:reach-w-main}, $W=\varnothing$ allows $\mathfrak D_0=\varnothing$ ($|\mathfrak b_t|\le 4\iff\operatorname{tw}(G)\le 3$), whereas $W=V$ projects every edge onto $\mathfrak D_0$, giving a tree decomposition of bag size $\le 3$ ($\operatorname{tw}(G)\le 2\iff\mathrm{nf}(G)=C_2$ by Theorem~\ref{thm:per-reach}; see \Uref{cor:reach-w}, \Uref{prop:sourced-sp}). Monotonicity in $W$ is immediate.
+\end{proof}
+\origin{Treewidth-$\le 3$ forbidden minors $K_5,K_{2,2,2},V_8,C_5\times K_2$~\cite{APC} govern unsourced $\mathrm{Y0}$ reach (\Uref{prop:reach-w-obs}).}
+
+For the integral, the key question is whether the remaining simplex density is polynomial.
+\begin{corollary}[Rational polynomiality of kernels inside $\mathcal R(\operatorname{supp}\lambda)$]\leavevmode\phantomsection\label{cor:reach-w-kernel}
+At $T=0$, if $\Gamma\in\mathcal G_{H,0}(n)$ satisfies $\Gamma\in\mathcal R(W)$ for $\operatorname{supp}\lambda\subseteq W$, then reducing $\Gamma$ to a single edge ($n'=0$) expresses $\mathcal K_\Gamma(\lambda;0)$ as a rational simplex integral of a polynomial Jacobian:
+\begin{equation}\label{eq:reach-w-kernel}
+\rbox{\mathcal K_\Gamma(\lambda;0)=\varsigma_{\mathrm{red}}\int_{\Delta_{\boldsymbol\theta}}\mathrm{Jac}(\boldsymbol\theta;\lambda)\,\dd\boldsymbol\theta\ \in\ \Q[\lambda]_{Hn},\qquad \mathrm{Jac}=\det\frac{\partial\ell_\Gamma}{\partial\boldsymbol\theta}}
+\end{equation}
+where $\ell_\Gamma$ is linear in $\lambda$ and polynomial in $\boldsymbol\theta$. Contrapositively, any graph whose kernel involves irrational periods ($\mathcal K_\Gamma(\lambda;0)\notin\Q[\lambda]$) lies outside $\mathcal R(\operatorname{supp}\lambda)$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:reach-states}, every $\mathrm{Y0}_v$ step along the reduction sequence has zero accumulated source $\lambda^{\mathrm{acc}}_v=0$. Applying Proposition~\ref{prop:reach-identities} down to one edge ($|I'|=1,n'=0$) eliminates $\ell'$ completely and integrates a polynomial in $\boldsymbol\theta$ over $\Delta_{\boldsymbol\theta}$ with rational simplex moments.
+\end{proof}
+\origin{Complete cancellation of $(\det R)^{-H}$ against the loop-current Jacobian without residual irreducible cores.}

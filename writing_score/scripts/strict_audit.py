@@ -230,6 +230,13 @@ PROVENANCE = [
     (r"\bat\s+zero\s+external\s+antifields\b", "premature 'at zero external antifields' truncation; keep external antifields nonzero until final physical Q_n readout (C129)"),
     (r"\\(?:emph|textbf|textit)\{(?:Reader's\s+note|Comment\b[^}]*):", "inline 'Comment:' / 'Reader's note:' label in body text; use LaTeX page footnotes \\footnote{...} (^1 at page bottom) (C132)"),
     (r"\bwe\s+(?:multiply|rescale|divide)\b[^.!?]{0,95}?\bof\s+(?:Section|Chapter|Appendix)\b|\b(?:field|potential|ghost|action|superpotential|variable)s?\s+of\s+(?:Section|Chapter|Appendix)[^.!?]{0,35}?\bevaluated\s+at\b|\bIn\s+(?:Section|Chapter|Appendix)\b[^.!?]{0,35}?,\s*rescaling\b|\bpreserves\s+the\s+normalization\s+of\b[^.!?]{0,95}?\bunder\s+(?:the\s+|this\s+)?(?:rescaling|change\s+of\s+(?:fields|variables))\b", "cross-section convention-patch / rescaling bridge leak; adopt one field/coupling/symbol convention natively across the entire manuscript (C138)"),
+    (r"\bAntigravity\s+notation\b|\bComponent\s+dictionary,\s*chapter\s+\d+|\bchapter\s+\d+,\s*line\s+\d+", "internal workspace/note cross-reference leak ('Antigravity notation / chapter X, line Y') (C140)"),
+    (r"\badmissible\s+terminal\s+state\b|\boutgoing\s+weight\b|\bsuccessor\s+bound\b|\bdiscard\s+a\s+prefix\b|\btransport\s+prefixes\b|\bstarting\s+with\s+zero\s+at\s+an\s+admissible\b", "algorithmic DP/BFS search-script blood-trail leaked into physics prose; state the mathematical power-counting/grading theorem directly (C140)"),
+]
+FWD_CALC_DEPS = [
+    (r"\bderived\s+in\s+(?:Section|Appendix)\s+[\dA-Z\\]", "forward calculation dependency ('derived in Section/Appendix ...'); derive needed coefficients before plugging them into a calculation (C140)"),
+    (r"\bChoose\s+the\s+[^.;]{1,50}\s+in\s+the\s+appendix\b", "forward dependency dumping core definition to appendix ('Choose the ... in the appendix'); define the core construction in the main body where used (C140)"),
+    (r"\bIn\s+the\s+gauge\s+interpolation\s+below\b|\bin\s+the\s+construction\s+below\b", "forward calculation dependency ('... below'); introduce the interpolation/construction before computing with its formulas (C140)"),
 ]
 HEDGES = [r"\bwe (?:stress|emphasize|emphasise|remark|caution|warn)\b", r"\bit (?:is|should be) (?:important|worth) (?:to )?(?:note|stress|emphasi[sz]e)",
           r"\bnote that\b", r"\bof course\b", r"\bclearly\b", r"\bobviously\b", r"\btrivially\b", r"\bit should be noted\b",
@@ -301,6 +308,9 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
         for pat, lab in PROVENANCE:
             for m in re.finditer(pat, txt, re.I):
                 rep.add("L", 1.5, where, f"{lab}: '{m.group(0)}'", "prov")
+        for pat, lab in FWD_CALC_DEPS:
+            for m in re.finditer(pat, txt, re.I):
+                rep.add("L", 2.0, where, f"{lab}: '{m.group(0)}'", "fwd")
         plain = re.sub(r"\$(\d+)\$", r"\1", txt)
         plain = re.sub(r"\$[^$]*\$", " ", plain)
         plain = re.sub(r"\\(?:ref|eqref|cite)\{[^}]*\}", " ", plain)
@@ -419,11 +429,62 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
         for m in rdef_re.finditer(ln.text):
             defs_seen.append((idx, ln, m.group(2).strip(), m.group(1).strip(), "rev"))
 
-    distinct_defs = {re.split(r"\(", tok)[0] for _, _, tok, _, _ in defs_seen}
+    # Natural-language symbol introductions & multi-meaning collision detector (C140):
+    # Catches authors who evade ':=' / macro budgets by typing 'Write T for ...', 'Set r = ...',
+    # 'Let p be ...', 'Denote ... by s_0', 'Use z_i as ...', 'Put q = ...' and reusing bare letters.
+    nl_bind_pats = [
+        re.compile(r"\b(?:Write|Use)\s+\$([A-Za-z](?:_\{?[A-Za-z0-9\\]+\}?)?)\$\s+(?:for|as|to\s+denote)\s+([^.;\n]{4,70})", re.I),
+        re.compile(r"\b(?:Let)\s+\$([A-Za-z](?:_\{?[A-Za-z0-9\\]+\}?)?)\$\s+(?:be|denote)\s+([^.;\n]{4,70})", re.I),
+        re.compile(r"\b(?:Set|Put)\s+\$([A-Za-z](?:_\{?[A-Za-z0-9\\]+\}?)?)\s*=\s*([^$\n]{2,50})\$", re.I),
+        re.compile(r"\bDenote\s+([^.;\n]{4,60}?)\s+by\s+\$([A-Za-z](?:_\{?[A-Za-z0-9\\]+\}?)?)\$", re.I),
+    ]
+    nl_bindings: dict[str, list[tuple[str, str]]] = {}
+    nl_total_distinct: set[str] = set()
+    for ln in lines:
+        if any(ln.file.startswith(s) for s in skip_files) or (set(ln.env) & SKIP_ENVS) or (set(ln.env) & FIGURE):
+            continue
+        for pi, pat in enumerate(nl_bind_pats):
+            for m in pat.finditer(ln.text):
+                sym, desc = (m.group(2).strip(), m.group(1).strip()) if pi == 3 else (m.group(1).strip(), m.group(2).strip())
+                base = sym.split("_")[0]
+                nl_total_distinct.add(sym)
+                # Normalize description to detect genuinely distinct roles on the same bare letter
+                norm_desc = " ".join(re.findall(r"[a-z]{3,}", desc.lower())[:5])
+                if norm_desc:
+                    nl_bindings.setdefault(base, []).append((f"{ln.file}:{ln.no}", f"{sym} -> {desc[:45]}"))
+
+    def _roles_distinct(entries: list[tuple[str, str]]) -> list[tuple[str, str]]:
+        # Keep entries whose core content words have < 0.5 Jaccard overlap with previously kept roles
+        kept: list[tuple[str, str, set[str]]] = []
+        stop = {"the", "for", "and", "with", "that", "this", "from", "into", "over", "each", "two", "one"}
+        for loc, desc in entries:
+            rhs = desc.split("->", 1)[-1]
+            ws = {w for w in re.findall(r"[a-z]{3,}", rhs.lower()) if w not in stop}
+            if not ws:
+                continue
+            if all(len(ws & kws) / max(1, len(ws | kws)) < 0.35 for _, _, kws in kept):
+                kept.append((loc, desc, ws))
+        return [(loc, desc) for loc, desc, _ in kept]
+
+    for base, entries in sorted(nl_bindings.items()):
+        if len(base) != 1 or base in {"i", "j", "k", "n", "a", "b", "c"}:
+            continue
+        distinct_roles = _roles_distinct(entries)
+        if len(distinct_roles) >= 2:
+            sample = "; ".join(f"{loc} ({d})" for loc, d in distinct_roles[:3])
+            rep.add(
+                "N",
+                min(4.0, 1.5 * (len(distinct_roles) - 1)),
+                distinct_roles[0][0],
+                f"symbol collision: bare letter '{base}' assigned {len(distinct_roles)} distinct meanings across the paper: {sample} (C140)",
+                "coll",
+            )
+
+    distinct_defs = {re.split(r"\(", tok)[0] for _, _, tok, _, _ in defs_seen} | nl_total_distinct
     n_custom_defs = len(distinct_defs) + len(cand)
     if n_custom_defs > 145:
         rep.add("N", round(min(4.0, 0.12 * (n_custom_defs - 145)), 2), "global",
-                f"high total custom-notation count ({len(distinct_defs)} distinct ':=' symbols + {len(cand)} custom macros = {n_custom_defs}; target <= 145)", "budget")
+                f"high total custom-notation count ({len(distinct_defs)} distinct introduced symbols + {len(cand)} custom macros = {n_custom_defs}; target <= 145)", "budget")
 
     for idx, ln, tok, rhs, mode in defs_seen:
         where = f"{ln.file}:{ln.no}"
@@ -546,6 +607,33 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
         elif n >= 600 and ffig.get(fn, 0) < n // 400:
             rep.add("M", 1.0, fn, f"{n} source lines with {ffig.get(fn, 0)} figures (target one per 400 lines)", "cover")
 
+    # Telegraphic stub-heading fragmentation check & uncaptioned body tables (C140)
+    mini_head_re = re.compile(
+        r"^\s*(?:\\subsection\*|\\subsubsection\*|\\paragraph|\\subhead|\\topic|\\minisec|\\parhead|\\blockhead)\s*\{"
+        r"|^\s*\\noindent\s*(?:\\textcolor\{[^}]+\}\s*\{\s*\\textbf|\\textbf\{\\textcolor|\{\\color\{)"
+    )
+    mini_by_file: dict[str, list[int]] = {}
+    for ln in lines:
+        if any(ln.file.startswith(s) for s in skip_files) or (set(ln.env) & SKIP_ENVS):
+            continue
+        if mini_head_re.search(ln.text):
+            mini_by_file.setdefault(ln.file, []).append(ln.no)
+    for fn, lnos in mini_by_file.items():
+        if len(lnos) >= 6:
+            gaps = sorted(b - a for a, b in zip(lnos, lnos[1:]))
+            med_gap = gaps[len(gaps) // 2] if gaps else 999
+            if med_gap <= 18:
+                rep.add(
+                    "M",
+                    2.5,
+                    fn,
+                    f"telegraphic fragmentation: {len(lnos)} unnumbered/custom mini-headings (median gap {med_gap} lines); use standard arXiv numbered subsections with cohesive derivations (C140)",
+                    "frag",
+                )
+    for p in body:
+        if p.kind == "table" and "\\caption" not in p.text and not any(p.file.startswith(s) for s in ("app", "appendix")):
+            rep.add("M", 0.75, f"{p.file}:{p.start}", "uncaptioned/unnumbered tabular block in main body; wrap in a numbered table with \\caption and \\label (C140)", "pair")
+
     # ---------------- S: story
     story_score = None
     if story:
@@ -603,9 +691,9 @@ def audit(main: pathlib.Path, story: list[dict] | None, math_files: list[str], s
     return {"total": round(total, 1), "categories": scores, "n_items": len(rep.items)}, rep
 
 
-SUBCAPS = {("L", "prov"): 25.0, ("L", "count"): 6.0, ("L", "hedge"): 5.0, ("L", "aside"): 4.0, ("L", "fwd"): 10.0,
-           ("N", "coll"): 10.0, ("N", "alias"): 10.0, ("N", "dead"): 6.0, ("N", "scope"): 6.0, ("N", "budget"): 4.0,
-           ("M", "wall"): 10.0, ("M", "soup"): 6.5, ("M", "pair"): 5.0, ("M", "cover"): 3.5, ("J", ""): 15.0}
+SUBCAPS = {("L", "prov"): 25.0, ("L", "count"): 6.0, ("L", "hedge"): 5.0, ("L", "aside"): 4.0, ("L", "fwd"): 12.0,
+           ("N", "coll"): 12.0, ("N", "alias"): 10.0, ("N", "dead"): 6.0, ("N", "scope"): 6.0, ("N", "budget"): 4.0,
+           ("M", "wall"): 10.0, ("M", "soup"): 6.5, ("M", "pair"): 5.0, ("M", "cover"): 3.5, ("M", "frag"): 6.0, ("J", ""): 15.0}
 
 
 def main() -> int:

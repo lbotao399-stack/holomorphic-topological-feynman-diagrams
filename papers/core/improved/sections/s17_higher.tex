@@ -1,0 +1,89 @@
+\section{Eight, nine and ten dimensions}\label{sec:higher}
+
+In eight dimensions a single odd coordinate suffices to kill internal cycles away from the operator insertion. In nine dimensions the two-loop theta graphs instead constrain the D8-brane counterterms. In ten dimensions we distinguish the failure of nilpotency in bare holomorphic Chern--Simons theory from anomaly cancellation after coupling to closed strings.
+
+\subsection{Eight dimensions: the odd cotangent theory on \texorpdfstring{$\C^{4|1}$}{C(4|1)}}\label{sec:eight}
+
+\begin{definition}[Odd cotangent superfield theory on $\C^{4|1}$]\leavevmode\phantomsection\label{def:high-eight}
+At $(H,T)=(4,0)$ on $\C^{4|1}$ with one odd Grassmann coordinate $\theta$, let $\fg$ be a finite-dimensional complex metric Lie algebra ($\mathcal C^A=\ghc^A+\theta\mathbf f^A$ with $\ghc$ odd and $\mathbf f$ even). Writing $y=x-x'$ and $\Omega^{\mathrm{hol}}_v=\dd z^1_v\wedge\cdots\wedge\dd z^4_v$ ($\Omega^{\mathrm{hol}}_v\wedge\dd^4\bar x_v=c_{\mathrm{hol}}\,\dd^8x_v$ with $c_{\mathrm{hol}}=16$), the interaction, heat propagators, and chord-current kernel are:
+\begin{equation}\label{eq:high-eightdef}
+\begin{gathered}
+\mathcal I=\frac16\int_{\C^{4|1}}\Omega^{\mathrm{hol}}\,f_{ABC}\,\mathcal C^A\mathcal C^B\mathcal C^C,\qquad Q_0=\frac12R_0\ \ (\text{Definition~\ref{def:six-rooted}}),\\
+K_t=k_{\mathrm h}t^{-4}\ee^{-|y|^2/(4t)}\,\dd^4\bar y,\qquad P_t=k_{\mathrm h}t^{-5}\ee^{-|y|^2/(4t)}\,\iota_{\bar y}\dd^4\bar y,\qquad \mathrm a_0=k_{\mathrm h}c_{\mathrm{hol}}(4\pi)^4,\\
+P_t(\theta-\theta')\ \text{even},\quad K_t(\theta-\theta')\ \text{odd},\quad \int\dd\theta'\,(\theta'-\theta)F(\theta')=F(\theta),\\
+\text{degree match}:\ \ k_n=3n+1\ \text{vertices},\quad |I|=4n+1\ \text{edges},\quad
+\mathcal K^{(4)}_\Gamma(\lambda;\phi)=\int_{\RP}\phi(J)\bigwedge_{s=1}^n\dd^4J_{c_s}.
+\end{gathered}
+\end{equation}
+Let $\mathfrak R^{4|1}_n$ denote rooted graphs satisfying \eqref{eq:admissible} with nonvanishing single-$\theta$ Berezin diagonal, and set $\widehat Q^{4|1}_\Gamma=(\text{ordered Wick operator})\otimes(-1)^{n(n+1)/2}\mathcal K^{(4)}_\Gamma$ ($\widehat Q^{4|1}_0=Q_0$).
+\end{definition}
+
+The single odd coordinate constrains internal cycles even when derivatives act at the root. We can therefore test nilpotency on arbitrary holomorphic jets.
+\begin{theorem}[All-order nilpotency $\mathbf Q^2=0$ on $\C^{4|1}$]\leavevmode\phantomsection\label{thm:high-eightall}
+For every finite-dimensional complex metric Lie algebra $\fg$ and every local operator $\mathcal O$ polynomial in the holomorphic jets of $(\ghc,\mathbf f)$:
+\begin{equation}\label{eq:high-eightall}
+\rbox{Q_n=\sum_{\substack{\Gamma\in\mathfrak R^{4|1}_n\\\mathrm{classes}}}\frac{(-1)^{n(n-1)/2}}{|\Aut(\Gamma,v_*)|}\,\widehat Q^{4|1}_\Gamma,\qquad \sum_{\substack{a+b=n\\\mathrm{splits}}}Q_aQ_b\,\mathcal O=0\qquad(n\ge0)}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\step{1}{Marked determinant and orientation signs} Using Definition~\ref{def:six-tree} on $\C^4$, $\epsilon_{\mathcal T}^{16}(\det B_{\mathcal T})^4=+1$ eliminates tree-orientation signs, and the marked determinant evaluates to $\mathscr M_j=\det(-R\otimes\mathbf 1_4)\det\mathcal J^{(\hat\jmath)}=(\det R)^4\det\mathcal J^{(\hat\jmath)}$. Moving the odd edge derivatives past the degree-$3$ propagator forms produces $(-1)^{\sum_{\substack{e\neq j\\\mathrm{non-heat}}}e}=(-1)^{\binom{|I|}2-j}=(-1)^j$ ($|I|=4n+1$), while coordinate/cotree reordering gives $(-1)^{\binom 42\binom n2}=+1$, yielding $(-1)^j(\det R)^{-4}\mathscr M_j=t_jD(t)$ and $\bigwedge_{s=1}^n\dd^4J_{c_s}=D(t)\,\iota_E\bigwedge_{e=0}^{|I|-1}\dd t_e$.
+
+\step{2}{Gaussian assembly and symmetry factors} Integrating $\prod_{v=1}^{3n+1}\dd^8x_v\,\ee^{-\bar x^u\mathcal G_{uv}x^v/4+\lambda_v\cdot x^v}$ produces $(4\pi)^{4(3n+1)}(\det\mathcal G)^{-4}$, cancelling $(\det R)^4$ and extracting $\mathrm a_0(\mathrm a_0^4/(16\pi^4))^n$ ($c_{\mathrm{hol}}=16$). Because the cubic vertex on $\C^{4|1}$ is Grassmann-even, vertex permutations, propagator swaps, and edge reversals are all sign-free, giving $Q^{\mathrm{heat}}_n=\mathrm a_0(-\mathrm a_0^4/(16\pi^4))^nQ_n$.
+
+\step{3}{Unrooted bulk faces} For a colliding unrooted cluster of $k$ vertices, matching the antiholomorphic degree in Wang's Stokes identity~\cite{Wang} gives
+\begin{equation}
+3|I|=4k-5,\qquad k\equiv2\pmod 3,\qquad |I|-k+1=\frac{k-2}3 .
+\end{equation}
+At $k=2$ the single edge gives the tree-level Jacobi identity. For $k\ge5$ the cluster contains a cycle. The differences of $\theta$ around it sum to zero, so their exterior product vanishes. The remaining rooted faces give $\sum_{\substack{a+b=n\\\mathrm{splits}}}Q^{\mathrm{heat}}_aQ^{\mathrm{heat}}_b=0$. The common factor $\mathrm a_0^2(-\mathrm a_0^4/(16\pi^4))^n$ cancels, yielding \eqref{eq:high-eightall}.
+\end{proof}
+\origin{Arithmetic congruence $3|I|=4k-5\Rightarrow |I|\ge k$ ($k\ge 5$) forces every non-Jacobi bulk face to contain a cycle killed by the single $\theta$-diagonal, while $(\det R)^{-4}$ cancels $\det(-R\otimes\mathbf 1_4)$ in the chord-current Jacobian.}
+
+\input{sections/s17n_nine}
+
+\subsection{Ten dimensions: holomorphic Chern--Simons theory on \texorpdfstring{$\C^5$}{C5}}\label{sec:ten}
+
+\begin{calculation}[Three-loop failure of $\mathbf Q^2=0$ in bare 10d holomorphic Chern--Simons theory; \status{C}]\leavevmode\phantomsection\label{calc:high-ten}
+In bare holomorphic Chern--Simons theory on $\C^5$, the twist of ten-dimensional super Yang--Mills~\cite{CostelloLi}, there is no odd diagonal to annihilate cycles away from the root. At three loops, $k_3=4\cdot3+1=13$ and $|I|=5\cdot3+1=16$. The rooted graphs split into three families according to their number $h$ of internal cycles (\Uref{eq:high-tentable}),
+\begin{equation}
+\begin{array}{c|ccc}
+h&0&1&2\\\hline
+\text{spokes}&4&3&2\\
+\text{output ghosts}&11&10&9\\
+\text{rooted classes}&28&249&594
+\end{array}
+\end{equation}
+
+Each positive-loop graph through this order requires at least two input letters. Hence on a single ghost the surviving composition is $Q_3Q_0$, with $Q_0\ghc=-[\ghc,\ghc]/2$ in this convention. The two spoke orders cancel the factor $1/2$.
+
+Take orthonormal generators $\mathsf t_i$ of $\fsl_2$ with $[\mathsf t_1,\mathsf t_2]=\mathsf t_3$ and cyclic permutations. Pair the input with $\mathsf t_3$. For coordinate covectors $\boldsymbol\epsilon_i$, the ordered output data are
+\begin{equation}
+\begin{gathered}
+(\boldsymbol\epsilon_1^{\times3},\boldsymbol\epsilon_2^{\times3},\boldsymbol\epsilon_3,\boldsymbol\epsilon_4,\boldsymbol\epsilon_5),
+\qquad p_{\rm in}=(-3,-3,-1,-1,-1),\\
+(\mathsf t_1,\mathsf t_2,\mathsf t_3,\mathsf t_1,\mathsf t_2,\mathsf t_3,\mathsf t_3,\mathsf t_3,\mathsf t_3).
+\end{gathered}
+\end{equation}
+With the loop factor removed and the cotree sign $(-1)^{5n+\binom n2\binom 52}=(-1)^n$, the coefficient of the ordered product of the odd output parameters is
+\begin{equation}\label{eq:high-tencurv}
+\rbox{(Q^2)_{\hbar^3}=\frac{9251460773}{3017710080000}-\frac{60131}{23284800}\,\zeta(3)<-\frac{61138807}{7544275200000}<0}
+\end{equation}
+The strict bound follows from $\zeta(3)>\sum_{\substack{1\le k\le5\\\mathrm{series}}}k^{-3}+1/72>28567/24000$, using the integral from six to infinity for the tail. The surviving terms have two spokes and two cycles off the root (\Uref{calc:high-ten}).
+\end{calculation}
+\origin{The one-loop hexagon already obstructs the bare theory. Equation~\eqref{eq:high-tencurv} measures a higher-order component of this failure on a single ghost.}
+
+\begin{proposition}[Type I annulus cancellation on $\C^5$~\cite{CostelloLi}]\leavevmode\phantomsection\label{ax:high-typeI}
+For $\SO(N)$ with defining representation $V$, the single-trace coefficient of the reduced annulus vanishes at $N=32$. The double-trace term is cancelled by the type I closed-string exchange.
+\end{proposition}
+\begin{proof}
+For $X\in\fso_N$ the adjoint representation is $\Lambda^2V$. The coefficient of $t^6/6!$ in the character identity gives
+\begin{equation}\label{eq:high-closed}
+\begin{aligned}
+\Tr_{\Lambda^2V}\ee^{tX}
+&=\tfrac12\left((\tr_V\ee^{tX})^2-\tr_V\ee^{2tX}\right),\\
+\tfrac12\Tr_{\rm ad}(\ad X)^6
+&=\tfrac{N-32}{2}\tr_V X^6+\tfrac{15}{2}\tr_V X^2\,\tr_V X^4 .
+\end{aligned}
+\end{equation}
+Odd traces vanish by skew symmetry. The two even blocks have sizes two and four, giving $\binom62=15$ partitions. Sewing the corresponding disks gives $-1/2$ per partition in the annulus normalization~\cite[Sec.~III]{CostelloLi}, cancelling the second term. The remaining formal trace coefficient vanishes precisely at $N=32$.
+\end{proof}
+This calculation concerns orthogonal colour, distinct from the bare $\fsl_2$ test in \eqref{eq:high-tencurv}. On flat $\C^5$ the \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/type-i/orthogonal/README.md}{type I heat construction} for $\SO(32)$ and the \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/explore/taxonomy/10d-order-three/exchange/primary/recursion.md}{balanced type IIB construction} at vanishing open superdimension solve the integrated local equation at every string order. Both allow higher disks and closed vertices to vary.

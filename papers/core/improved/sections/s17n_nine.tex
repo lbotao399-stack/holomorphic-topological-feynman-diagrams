@@ -1,0 +1,286 @@
+\subsection{Nine dimensions: twisted SYM and D8-branes at \texorpdfstring{$(H,T)=(4,1)$}{(H,T)=(4,1)}}\label{sec:nine}
+
+\begin{definition}[Holomorphic--topological twist of nine-dimensional super Yang--Mills; imported~\cite{ESW,CostelloLi2016}; \status{S}]\leavevmode\phantomsection\label{ax:nine-theory}
+On $\C^4\times\R_u$ with coordinates $(z^1,z^2,z^3,z^4,u)$, volume normalization $\dd^4z\wedge\dd u\wedge\dd^4\bar z=v_4\,\dd^9x$ ($v_4=16$, Calculation~\ref{calc:quant-N2}), and reductive gauge Lie algebra $\fg$ carrying invariant pairing $\kappa_\fg$ (dual bases $\mathsf t_A,\mathsf t^A$), integrating out the $Q$-acyclic $(1,0)$-connection and gaugino pairs~\cite[Theorems~4.4, 5.1, 5.2]{ESW},~\cite{CostelloLi2016} leaves the $\Z/2$-graded superfield $\mathbf A$:
+\begin{equation}\label{eq:nine-theory}
+\begin{gathered}
+\mathbf A\in\Omega^{0,\bullet}(\C^4)\hat\otimes\Omega^\bullet(\R_u)\otimes\fg[1],\qquad \mathbf A^{(1)}=\sum_{\substack{1\le i\le 4\\\mathrm{hol}}}A_{\bar z^i}\,\dd\bar z^{\,i}+(A_u+\ii A_{10})\,\dd u,\\
+S_{\mathrm{cl}}=\int\dd^4z\wedge\Big(\tfrac12\kappa_\fg\big(\mathbf A,(\dbar+\dd_u)\mathbf A\big)+\tfrac16\kappa_\fg\big(\mathbf A,[\mathbf A,\mathbf A]\big)\Big),\qquad
+S=S_{\mathrm{cl}}+\sum_{\substack{k\ge 1\\\mathrm{orders}}}\hbar^kI_k\ \ (J_1:=I_1),
+\end{gathered}
+\end{equation}
+formulated in the $\ee^{+S/\hbar}$ weight convention of~\cite{CostelloLi2016} (Remark~\ref{rem:bv-convention}), where $A_{10}$ is the transverse D8-brane scalar and arity-$r$ functionals carry ghost number $r-5\pmod 2$.
+\end{definition}
+
+To distinguish a genuine obstruction from a local variation, we evaluate on commuting colours. Every classical coboundary then vanishes.
+\begin{definition}[Invariant plane-wave cochains, antibracket, and Cartan evaluation]\leavevmode\phantomsection\label{def:nine-cochains}
+On plane-wave legs $x_v=X_v\ee^{p_v\cdot z}$ ($X_v\in\fg$, $p_v\in\C^4$, $\sum_{\substack{v\\\mathrm{legs}}}p_v=0$) with $4\times 4$ momentum determinant $[ijkl]=\det(p_i,p_j,p_k,p_l)$, odd Grassmann parameters $\epsilon_1,\dots,\epsilon_7$, Cartan elements $X_m\in\fh\subset\fg$, and cutoff test bump $\chi\in C^\infty_c(\R^9)$, define the Chevalley--Eilenberg cochain complex $(\mathrm{CE}^\bullet,\delta_{\mathrm{CE}},\{\cdot,\cdot\})$ and evaluation functional $\mathrm{ev}$:
+\begin{equation}\label{eq:nine-cochains}
+\begin{gathered}
+\mathrm{CE}^r=\big\{w(x_1,\dots,x_r)\ \text{alternating, polynomial in }p_v\big\},\qquad \alt w=\sum_{\substack{\tau\in\mathfrak S_r\\\mathrm{perms}}}\sgn(\tau)\,w\circ\tau,\\
+(\delta_{\mathrm{CE}}w)(x_0,\dots,x_r)=\sum_{\substack{0\le i<j\le r\\\mathrm{pairs}}}(-1)^{i+j}w\big([x_i,x_j],x_0,\dots,\widehat{x_i},\dots,\widehat{x_j},\dots,x_r\big),\\
+\{a,b\}=\frac{\alt\big(a(x_1,\dots,x_{m-1},\mathsf t_A)\,b(\mathsf t^A,x_m,\dots,x_{m+n-2})\big)}{(m-1)!\,(n-1)!}\quad(a\in\mathrm{CE}^m,\ b\in\mathrm{CE}^n),\\
+\mathbf F[w]=\frac1{r!}\int\dd^4z\wedge w(\mathbf A,\dots,\mathbf A),\qquad \{\mathbf F[a],\mathbf F[b]\}=\varsigma_{\mathrm b}\,\mathbf F[\{a,b\}],\qquad \varsigma_{\mathrm b}\in\{\pm1\},\\
+\mathrm{CE}^r_{\mathrm{inv}}=(\mathrm{CE}^r)^{\fg\times\SL_4}\supset Z^r\ (\text{cocycles}),\qquad B^r=\delta_{\mathrm{CE}}\,\mathrm{CE}^{r-1}_{\mathrm{inv}},\qquad H^r_{\mathrm{inv}}=Z^r/B^r,\\
+\mathbf A_{\mathrm{test}}=\sum_{\substack{1\le m\le 7\\\mathrm{legs}}}\epsilon_mX_m\ee^{p_m\cdot z}+X_8\ee^{p_8\cdot z}\chi\,\dd u\wedge\dd\bar z^1\wedge\cdots\wedge\dd\bar z^4,\quad \mathrm{ev}(F)=\Big[\epsilon_1\cdots\epsilon_7\int\chi\,\dd^9x\Big]F[\mathbf A_{\mathrm{test}}],\\
+c|_C=c\big(X_1\ee^{p_1\cdot z},\dots,X_8\ee^{p_8\cdot z}\big),\qquad \mathrm{ev}\big(\mathbf F[c]\big)=v_4\,c|_C,\qquad \mathrm{ev}\big(\mathbf F[\delta_{\mathrm{CE}}w]\big)=0 .
+\end{gathered}
+\end{equation}
+We write $(k^4)$ for momentum multidegree $(k,k,k,k)$, $O_n=\mathbf F[\mathsf o_n]$, and $I_k=\mathbf F[i_k]$.
+\end{definition}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.96cm,y=0.96cm]
+\begin{scope}[xshift=0cm]
+\node[vx] (P) at (0,0) {}; \node[rt] (R) at (3.4,0) {};
+\draw[ed] (P)--(0.3,0.75)--(3.1,0.75)--(R); \draw[ed] (P)--(R); \draw[ed] (P)--(0.3,-0.75)--(3.1,-0.75)--(R);
+\foreach \x/\l in {0.86/1,1.42/2,1.98/3,2.54/4} \node[vx,label=above:{\scriptsize$\l$}] at (\x,0) {};
+\foreach \x/\l in {0.86/5,1.42/6,1.98/7,2.54/8} \node[vx,label=below:{\scriptsize$\l$}] at (\x,-0.75) {};
+\node at (1.7,-1.45) {\small$\Theta_{155}$};
+\end{scope}
+\begin{scope}[xshift=4.25cm]
+\node[vx] (P) at (0,0) {}; \node[rt] (R) at (3.4,0) {};
+\draw[ed] (P)--(0.3,0.75)--(3.1,0.75)--(R); \draw[ed] (P)--(R); \draw[ed] (P)--(0.3,-0.75)--(3.1,-0.75)--(R);
+\node[vx,label=above:{\scriptsize$1$}] at (1.7,0.75) {};
+\foreach \x/\l in {1.0/2,1.7/3,2.4/4} \node[vx,label=above:{\scriptsize$\l$}] at (\x,0) {};
+\foreach \x/\l in {0.86/5,1.42/6,1.98/7,2.54/8} \node[vx,label=below:{\scriptsize$\l$}] at (\x,-0.75) {};
+\node at (1.7,-1.45) {\small$\Theta_{245}$};
+\end{scope}
+\begin{scope}[xshift=8.5cm]
+\node[vx] (P) at (0,0) {}; \node[rt] (R) at (3.4,0) {};
+\draw[ed] (P)--(0.3,0.75)--(3.1,0.75)--(R); \draw[ed] (P)--(R); \draw[ed] (P)--(0.3,-0.75)--(3.1,-0.75)--(R);
+\foreach \x/\l in {1.233/1,2.167/2} \node[vx,label=above:{\scriptsize$\l$}] at (\x,0.75) {};
+\foreach \x/\l in {1.233/3,2.167/4} \node[vx,label=above:{\scriptsize$\l$}] at (\x,0) {};
+\foreach \x/\l in {0.86/5,1.42/6,1.98/7,2.54/8} \node[vx,label=below:{\scriptsize$\l$}] at (\x,-0.75) {};
+\node at (1.7,-1.45) {\small$\Theta_{335}$};
+\end{scope}
+\begin{scope}[xshift=12.75cm]
+\node[vx] (P) at (0,0) {}; \node[rt] (R) at (3.4,0) {};
+\draw[ed] (P)--(0.3,0.75)--(3.1,0.75)--(R); \draw[ed] (P)--(R); \draw[ed] (P)--(0.3,-0.75)--(3.1,-0.75)--(R);
+\foreach \x/\l in {1.233/1,2.167/2} \node[vx,label=above:{\scriptsize$\l$}] at (\x,0.75) {};
+\foreach \x/\l in {1.0/3,1.7/4,2.4/5} \node[vx,label=above:{\scriptsize$\l$}] at (\x,0) {};
+\foreach \x/\l in {1.0/6,1.7/7,2.4/8} \node[vx,label=below:{\scriptsize$\l$}] at (\x,-0.75) {};
+\node at (1.7,-1.45) {\small$\Theta_{344}$};
+\end{scope}
+\end{tikzpicture}
+\caption{The four admissible two-loop theta graphs $\mathcal G_{4,1}(2)=\{\Theta_{155},\Theta_{245},\Theta_{335},\Theta_{344}\}$ in nine dimensions ($|V|=10,|I|=11$, eight external gauge slots $1,\dots,8$ along chains $A,B,C$ from $v_+$ to $v_*$; kernels in \eqref{eq:nine-kernels}).}\label{fig:nine-theta}
+\end{figure}
+
+\begin{calculation}[Two-loop projective theta kernels at $(H,T)=(4,1)$; \status{P+C}]\leavevmode\phantomsection\label{calc:nine-kernels}
+Applying Proposition~\ref{prop:G2T1} and Theorem~\ref{thm:thetaT1} at $H=4$ (Figure~\ref{fig:nine-theta}, matching the $H=4$ row of Calculation~\ref{calc:val-fields} and \Uref{calc:nine-kernels}) gives:
+\begin{equation}\label{eq:nine-kernels}
+\begin{gathered}
+\mathcal G_{4,1}(2)=\{\Theta_{155},\Theta_{245},\Theta_{335},\Theta_{344}\},\quad |V|=10,\ \ |I|=11,\ \ \text{eight legs},\quad |\Aut\Theta|=(4,2,4,4),\\
+\mathsf D_\theta=[1234][5678]\ (\Theta_{155},\Theta_{245},\Theta_{335}),\ \ \mathsf D_\theta=[1234][5678]-[1235][4678]+[1245][3678]\ (\Theta_{344}),\\
+\mathcal K_\Theta(\lambda;0)=\pi\,\mathsf k_\Theta\,\mathsf D_\theta(\lambda),\quad (\mathsf k_{155},\mathsf k_{245},\mathsf k_{335},\mathsf k_{344})=\Big(\frac1{5184},\,-\frac1{9072},\,\frac1{10080},\,-\frac1{22680}\Big).
+\end{gathered}
+\end{equation}
+\end{calculation}
+\origin{Factor $\pi$ from $\rho_2(R)$ and $4\times 4$ momentum determinants $\mathsf D_\theta$ from the loop-voltage wedge.}
+
+\begin{definition}[Normalized two-loop cochain $o'$ and multi-trace basis $\mathcal T_\pi$]\leavevmode\phantomsection\label{def:nine-oprime}
+With colour contraction $\mathfrak f_\Theta$ of \eqref{eq:omega2-def} and two-loop prefactor $N^{(1)}_2$ of \eqref{eq:omega2T1-def} (mapping slots $1,\dots,8$ to external legs $x_0,\dots,x_7$), define:
+\begin{equation}\label{eq:nine-oprime}
+\begin{gathered}
+F_\Theta=-\alt\big(\mathsf D_\theta\,\mathfrak f_\Theta\big),\qquad o'=\sum_{\substack{\Theta\in\mathcal G_{4,1}(2)\\\mathrm{shapes}}}\frac{\mathsf k_\Theta}{|\Aut\Theta|}\,F_\Theta,\qquad \varsigma_{\mathrm h}=-1024\,\pi^9N^{(1)}_2,\\
+\mathcal T_\pi=\alt\Big([0123][4567]\prod_{\substack{(v_1\cdots v_m)\\\text{cycle of }\pi}}\tr(x_{v_1}\cdots x_{v_m})\Big)\qquad(\fg=\fsl_N,\ \fgl_N),
+\end{gathered}
+\end{equation}
+writing $\mathcal T_{44},\mathcal T_{224},\mathcal T_{233},\mathcal T_{2222}$ for cycle types $(0123)(4567)$, $(01)(23)(4567)$, $(01)(234)(567)$, $(01)(23)(45)(67)$.
+\end{definition}
+
+\begin{calculation}[Polarized two-loop anomaly $\mathsf o_2$; \status{C}]\leavevmode\phantomsection\label{calc:nine-o2}
+Summing $\sgn(\tau)\mathcal K_\Theta(\lambda_\tau;0)\mathfrak f_\Theta(x_\tau)$ over $\tau\in\mathfrak S_8$ and over the four shapes of $\mathcal G_{4,1}(2)$ via \eqref{eq:omega2T1-def} and \eqref{eq:nine-kernels} yields:
+\begin{equation}\label{eq:nine-o2}
+\rbox{\mathsf o_2=-\pi N^{(1)}_2\,o'=\frac{\varsigma_{\mathrm h}}{1024\,\pi^8}\,o'}
+\end{equation}
+\end{calculation}
+\origin{Assembly of $\rho_2(R)$ and the loop-voltage determinants \eqref{eq:nine-kernels} with the colour tensors on the external legs $\mathfrak f_\Theta$.}
+
+\begin{calculation}[Cohomology class of $o'$ in formal $\fsl_N$; \status{C}]\leavevmode\phantomsection\label{calc:nine-class}
+In the trace basis of $\fsl_N$ ($\kappa_\fg=\tr$, faithful for all $N\ge 9$), exact modular rank elimination modulo two large primes (\Uref{calc:nine-class}) establishes $H^7_{\mathrm{inv}}=0$, $\dim H^8_{\mathrm{inv}}=4$, and collinearity of all four theta classes $[F_\Theta]=r_\Theta[F_{155}]$ with $(r_{155},r_{245},r_{335},r_{344})=(1,-1,1,-\frac32)$—so every single shape contributes positively to $[o']$.
+\begin{gather}
+\rbox{\begin{gathered}[o']=\Big(\frac1{20736}+\frac1{18144}+\frac1{40320}+\frac1{60480}\Big)[F_{155}]=\frac{[F_{155}]}{6912},\\
+[o']=\frac N{1152}[\mathcal T_{44}]+\frac1{192}[\mathcal T_{224}]-\frac1{48}[\mathcal T_{233}]\ \ (N\ge 9),\qquad [\mathsf o_2]=\frac{\varsigma_{\mathrm h}}{7077888\,\pi^8}\,[F_{155}]\ne0\end{gathered}}\label{eq:nine-class}
+\end{gather}
+\end{calculation}
+\origin{Alternating signs of $(\mathsf k_{155},\mathsf k_{245},\mathsf k_{335},\mathsf k_{344})$ match the alternating cohomology ratios $(1,-1,1,-\frac32)$ to produce four strictly positive summands in $[o']$.}
+
+\begin{calculation}[Triple-trace residual in the trace-count filtration of $H^8_{\mathrm{inv}}$; \status{C}]\leavevmode\phantomsection\label{calc:nine-filtration}
+Filtering $H^8_{\mathrm{inv}}$ in formal $\fsl_N$ by the number of trace factors $S_k=\operatorname{span}\{\alt([I][J]T_\pi):\ \#\text{cycles}(\pi)\le k\}$ ($\mathcal F_k=(S_k\cap Z^8+B^8)/B^8$, \Uref{calc:nine-filtration}) reveals an $N$-independent triple-trace obstruction outside $\mathcal F_2$:
+\begin{equation}\label{eq:nine-filtration}
+\rbox{\begin{gathered}\mathcal F_1=0,\qquad \mathcal F_2=\langle[\mathcal T_{44}]\rangle,\qquad \mathcal F_3=\langle[\mathcal T_{44}],[\mathcal T_{224}],[\mathcal T_{233}]\rangle,\qquad \mathcal F_4=H^8_{\mathrm{inv}}\ni[\mathcal T_{2222}];\\
+[o']\in\mathcal F_3,\qquad [o']\bmod\mathcal F_2=\frac1{192}[\mathcal T_{224}]-\frac1{48}[\mathcal T_{233}]\ne0\end{gathered}}
+\end{equation}
+\end{calculation}
+\origin{Non-planar ribbon-graph cycles of the four two-loop theta networks populate three-trace invariants $\mathcal T_{224},\mathcal T_{233}$.}
+
+\begin{definition}[Quintic order-$\hbar$ Chern--Simons counterterms and Casimir brackets]\leavevmode\phantomsection\label{def:nine-J1}
+For any invariant quintic symmetric polynomial $\mathscr P\in(\Sym^5\fg^*)^\fg$, define the order-$\hbar$ counterterm $J_1=a_{\mathscr P}\mathbf F[j_{\mathscr P}]$ and tree self-bracket $\mathscr Q_{\mathscr P}$ (distinguishing $\fgl_N$ vs.\ traceless $\fsl_N$ Casimir contractions via matrix units $E_{ij}$):
+\begin{equation}\label{eq:nine-J1}
+\begin{gathered}
+J_1=a_{\mathscr P}\int\dd^4z\,\varepsilon^{ijkl}\,\mathscr P(\mathbf A,\partial_{z^i}\mathbf A,\partial_{z^j}\mathbf A,\partial_{z^k}\mathbf A,\partial_{z^l}\mathbf A)=a_{\mathscr P}\,\mathbf F[j_{\mathscr P}],\\
+j_{\mathscr P}=\alt\big([1234]\,\mathscr P\big)=120\,[1234]\,\mathscr P(x_0,\dots,x_4),\quad \mathscr P_5=\Sym\tr X^5,\quad \mathscr P_{23}=\Sym(\tr X^2\,\tr X^3),\\
+\mathscr Q_{\mathscr P}=\tfrac12\{j_{\mathscr P},j_{\mathscr P}\},\qquad \mathscr Q_{55}=\tfrac12\{j_5,j_5\},\qquad \mathscr Q_{5,23}=\{j_5,j_{23}\},\qquad \mathscr Q_{23,23}=\tfrac12\{j_{23},j_{23}\},\\
+\sum_{\substack{A\\\mathrm{basis}}}\mathsf t_A\otimes\mathsf t^A=\sum_{\substack{1\le i,j\le N\\\mathrm{entries}}}E_{ij}\otimes E_{ji}\ (\fgl_N),\qquad \sum_{\substack{1\le i,j\le N\\\mathrm{entries}}}E_{ij}\otimes E_{ji}-\frac1N\mathbf 1\otimes\mathbf 1\ (\fsl_N),\qquad \mathscr Q^{\mathrm g}=\mathscr Q^{\mathrm s}+\frac1N\mathscr Q^{\mathbf 1} .
+\end{gathered}
+\end{equation}
+Here an unadorned $\mathscr Q$ denotes the $\fsl_N$ bracket $\mathscr Q^{\mathrm s}$, and $(j_5,j_{23},a_5,a_{23})$ correspond to $(\mathscr P_5,\mathscr P_{23})$.
+\end{definition}
+
+The classical differential preserves trace count, but taking the tree bracket can change it. This is where the choice of gauge algebra enters.
+\begin{proposition}[Nine-dimensional quantum master equation through $\hbar^2$; \status{D}]\leavevmode\phantomsection\label{prop:nine-qme}
+In the setting of Definition~\ref{ax:nine-theory}, Definition~\ref{def:nine-J1}, and the nine-dimensional local cohomology isomorphism \Uref{prop:nine-loccoh}, solving $\sum_{\substack{n\ge 0\\\mathrm{loops}}}\hbar^nO_n=0$ through order $\hbar^2$ reduces to:
+\begin{equation}\label{eq:nine-qme}
+\hbar:\ \ \delta_{\mathrm{CE}}j_{\mathscr P}=0;\qquad \hbar^2:\ \ \varsigma_{\mathrm b}\big(-\delta_{\mathrm{CE}}i_2+a_{\mathscr P}^2\mathscr Q_{\mathscr P}\big)+\mathsf o_2=0\ \ \Longleftrightarrow\ \ \rbox{a_{\mathscr P}^2[\mathscr Q_{\mathscr P}]=-\frac{\varsigma_{\mathrm b}\varsigma_{\mathrm h}}{1024\,\pi^8}\,[o']\in H^8_{\mathrm{inv}}}
+\end{equation}
+with $i_2$ unique modulo $B^7$ in formal $\fsl_N$ ($H^7_{\mathrm{inv}}=0$).
+\end{proposition}
+\begin{proof}
+Since $T=1$ gives $O_1=0$ and $Q_1=0$ (\eqref{eq:selection}, \eqref{eq:phy-anom}), the $\hbar$ and $\hbar^2$ equations read $Q_0J_1=0$ and $Q_0I_2+\frac12\{J_1,J_1\}+O_2=0$; substituting \eqref{eq:nine-o2} and $\varsigma_{\mathrm b}^2=1$ yields \eqref{eq:nine-qme}.
+\end{proof}
+\origin{Tree antibracket $\frac12\{J_1,J_1\}$ competing against the two-loop theta class $[\mathsf o_2]$.}
+
+\begin{calculation}[Sign calibration $\varsigma_{\mathrm b}\varsigma_{\mathrm h}=+1$ and exact real coupling $a_{23}$ on $\fsl_3$; \status{C}]\leavevmode\phantomsection\label{calc:nine-sign}
+On $\fg=\fsl_3(\R)$ ($\kappa_\fg=\tr$, weight $\ee^{+S/\hbar}$), where $\tr X^5=\frac56\tr X^2\tr X^3$ collapses $\mathcal F_3=\mathcal F_2$, set $J_1=a_{23}\mathbf F[j_{23}]$ and evaluate $D_{\mathsf o}=\mathrm{ev}(O_2)$ and $D_{\mathscr Q}=\mathrm{ev}(\frac12\{\mathbf F[j_{23}],\mathbf F[j_{23}]\})$ on the Cartan test field $\mathbf A_{\mathrm{test}}$ ($\det=\det(h\otimes p)$):
+\step{1}{Direct superfield Wick evaluation} Berezin pair determinants match $2\times 2$ cycle minors across all $4{,}950/4{,}950$ pairs per theta with $113{,}400/113{,}400$ sign matches, face constant $\tilde R=65{,}536$, $o'|_C=81\det$, and $\frac12\{j_{23},j_{23}\}|_C=-20{,}736\det$ (matching Calculation~\ref{calc:quant-N2} at $(2,1)$ and $(4,1)$):
+\begin{gather}
+\begin{array}{c|ccc}
+(H,T)&D_{\mathsf o}/\det&D_{\mathscr Q}/\det&a^2\\\hline
+(2,1)&-\frac9{16}\pi^{-4}&16&\frac9{256\pi^4}\\[2pt]
+(4,1)&-\frac{81}{64}\pi^{-8}&331776&\frac1{2^{18}\pi^8}
+\end{array}\qquad
+\varsigma_{\mathrm h}=\frac{1024\pi^8D_{\mathsf o}}{v_4\,o'|_C}=-1,\qquad \varsigma_{\mathrm b}=\frac{D_{\mathscr Q}}{v_4\,\frac12\{j_{23},j_{23}\}|_C}=-1,\notag\\
+\rbox{\varsigma_{\mathrm b}\varsigma_{\mathrm h}=+1,\qquad a_{23}^2=\frac1{2^{18}\pi^8},\qquad a_{23}=\pm\frac1{512\,\pi^4}\in\R}\label{eq:nine-sign}
+\end{gather}
+Under $\hbar\mapsto\ii\hbar$, $a^2\mapsto -a^2$, while orientation flips, $\dd^4z\mapsto c\,\dd^4z$ ($c>0$), $\kappa_\fg\mapsto -\kappa_\fg$, and $\mathbf A\mapsto -\mathbf A$ leave $a^2$ invariant; the \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/subject/foundations/bv/heat/README.md}{ordered heat integral} has scalar factor $(-1)^{(n/2)\binom42}(32\pi^{9/2})^{-n}$ for even $n$ and vanishing real momentum. Thus $G_\Gamma=\mathcal K_\Gamma/(2^{20}\pi^{18})$ at four loops, before field contractions.
+\end{calculation}
+\origin{Exact sign alignment $\varsigma_{\mathrm b}\varsigma_{\mathrm h}=+1$ between $\rho_2(R)$ ($N^{(1)}_2=\frac{1}{1024\pi^9}$) and the tree antibracket of $J_1$.}
+
+\begin{calculation}[Master-equation structure at orders $\hbar^3$ and $\hbar^4$ for $\fsl_3$; \status{P+C}]\leavevmode\phantomsection\label{calc:nine-higher}
+With $J_1=\mathbf F[j]$ ($j=a_{23}j_{23}$), odd-loop bulk graphs vanish ($n=1,3$), so orders $\hbar^3$ (arity $10$, multidegree $(3^4)$) and $\hbar^4$ (arity $12$, multidegree $(4^4)$) couple counterterm-inserted two-loop thetas $\mathsf o_3^{(2,J)},\mathsf o_4^{(2,JJ)},\mathsf o_4^{(2,I_2)}$ to the $4{,}777$ bare four-loop graphs $\mathsf o_4^{(4)}$:
+\begin{gather}
+\hbar^3:\ \ \varsigma_{\mathrm b}\big(-\delta_{\mathrm{CE}}i_3+\{j,i_2\}\big)+\mathsf o_3^{(2,J)}=0,\notag\\
+\hbar^4:\ \ \varsigma_{\mathrm b}\big(-\delta_{\mathrm{CE}}i_4+\{j,i_3\}+\tfrac12\{i_2,i_2\}\big)+\mathsf o_4^{(2,JJ)}+\mathsf o_4^{(2,I_2)}+\mathsf o_4^{(4)}=0,\label{eq:nine-higher}
+\end{gather}
+where order $\hbar^3$ is solvable precisely when $[\varsigma_{\mathrm b}\{j,i_2\}+\mathsf o_3^{(2,J)}]\in\varsigma_{\mathrm b}\{j,H^7_{\mathrm{inv}}(\fsl_3)\}\subset H^{10}_{\mathrm{inv},(3^4)}(\fsl_3)$ (\Uref{calc:nine-higher}).
+
+The remaining freedom is fixed by the invariant integrated cohomology. In the positive-jet complex (every field differentiated), the dimensions of the cochain spaces minus the incoming and outgoing differential ranks give
+\begin{equation}\label{eq:nine-fourth}
+\begin{aligned}
+\dim H^7_{\mathrm{inv},(2^4)}&=3-0-3=0,&
+\dim H^9_{\mathrm{inv},(3^4)}&=131-70-60=1,\\
+\dim H^{10}_{\mathrm{inv},(3^4)}&=84-60-24=0,&
+\dim H^{12}_{\mathrm{inv},(4^4)}&=5215-3445-1770=0 .
+\end{aligned}
+\end{equation}
+Here $(k^4)$ means degree $k$ in each of the four holomorphic directions. The \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/subject/physics/d8/higher/three.md}{third-order} and \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/subject/physics/d8/higher/fourth.md}{fourth-order rank calculations} give the same groups when the constant ghost is included. Once the lower equations hold, the quadratic identity makes the next obstruction closed. The vanishing groups at arities ten and twelve therefore extend both signs in \eqref{eq:nine-sign} through order four, for any choice of the free third-order class. This argument determines exactness of the total contact without determining each four-loop integral.
+\end{calculation}
+\origin{Two-loop theta kernels with derivative-word counterterm insertions ($\prod_{e,i}(J_e^i)^{m_{e,i}}$ and loop-voltage forms) plus four-loop kernels.}
+
+\begin{zkmodule}{Massive Type IIA D8-Brane Romans-Mass $\omega_9$ Coupling and BCOV Polyvectors}{nined-ht-cs-sl3-cure-tend-hcs-gs}
+The Romans mass $m_{\mathrm R}$ induces a single-trace Chern--Simons term on the D8-brane worldvolume~\cite{GHT}. Its transgression form obeys $\dd\omega_9=\tr F^5$ before insertion of the string units. Four holomorphic differentials are needed to produce a top form on $\C^4$. This singles out the term with four derivatives of the connection. Its projection is a local calculation, whereas identifying the full supersymmetric coupling requires a completion of the D8 action.
+\end{zkmodule}
+
+\begin{theorem}[Descent of the Chern--Simons nine-form $\omega_9$ to $J_1(\mathscr P_5)$; \status{P+C}]\leavevmode\phantomsection\label{thm:nine-omega9}
+Here $q_v$ and $w_v$ are the antiholomorphic and real momenta, and $\beta_v$ is the one-form polarization in the $\dd\bar z^i,\dd u$ directions.
+Let $\mathscr P_5$ be the multilinear polarization of $\tr F^5$. On the twisted locus $A^{1,0}=0,A_{10}=0$ (fermions zero) and on odd one-form plane waves $\mathbf A=\sum_{\substack{v\\\mathrm{waves}}}X_v\ee^{p_v\cdot z+q_v\cdot\bar z+w_vu}\beta_v$, the transgression nine-form $\omega_9=5\int_0^1\dd t\,\mathscr P_5(\mathbf A,F_t,F_t,F_t,F_t)$ ($F_t=t\,\dd\mathbf A+t^2\mathbf A^2$, $\dd\omega_9=\tr F^5$) projects onto $J_1(\mathscr P_5)$:
+\begin{equation}\label{eq:nine-omega9}
+\rbox{\begin{gathered}
+\int [\omega_9]_{\dd^4z}=\int\dd^4z\wedge\varepsilon^{ijkl}\mathscr P_5(\mathbf A,\partial_{z^i}\mathbf A,\partial_{z^j}\mathbf A,\partial_{z^k}\mathbf A,\partial_{z^l}\mathbf A)=J_1\big|_{a_{\mathscr P}=1,\ \mathscr P=\mathscr P_5},\\
+[\omega_9]^{\mathrm{multilinear}}_{\dd^4z\,\dd^4\bar z\,\dd u}=j_5\det\beta
+\end{gathered}}
+\end{equation}
+Moreover, because $H^5_{\mathrm{inv},(1^4)}=(\Sym^5\fg^*)^\fg$, any $Q$-closed supersymmetric completion of $\omega_9$ off the locus shares the cohomology class of $J_1(\mathscr P_5)$.
+\end{theorem}
+\begin{proof}
+Expanding $\mathscr P_5(\mathbf A,F_t^{\otimes 4})$ into arity-$5+b$ monomials $\mathbf A(\dd\mathbf A)^{4-b}(\mathbf A^2)^b$ shows that each $\dd\mathbf A=\partial\mathbf A+(\dbar+\dd_u)\mathbf A$ supplies at most one holomorphic $\dd z^i$, so every $b\ge 1$ commutator term lacks a $\dd^4z$ top component, while $b=0$ integrates $5\int_0^1t^4\,\dd t=1$ to produce \eqref{eq:nine-omega9} (and fixes the cohomology class via $H^5_{\mathrm{inv},(1^4)}=(\Sym^5\fg^*)^\fg$, \Uref{eq:nine-arity5}).
+\end{proof}
+\origin{Abelian $\mathbf A(\partial\mathbf A)^4$ core of $\omega_9$ saturating $\dd^4z$.}
+
+To compare this projected vertex with the physical flux we restore the string length and brane tension.
+\begin{definition}[Massive type IIA D8-brane Wess--Zumino coupling; imported~\cite{GHT}; \status{S}]\leavevmode\phantomsection\label{ax:nine-D8}
+With Romans mass $m_{\mathrm R}$, D$p$-brane tension $\mu_p$, and worldvolume curvature $F$~\cite[\S1, \S4]{GHT}:
+\begin{equation}\label{eq:nine-D8}
+L_{\mathrm{WZ}}\ni m_{\mathrm R}\sum_{\substack{r\ge 0\\\mathrm{forms}}}\frac{(\alpha'/2\pi)^{r+1}}{(r+1)!}\,\omega_{2r+1},\qquad \dd\omega_{2r+1}=\tr F^{r+1},\qquad m_{\mathrm R}\,\mu_p\,(\alpha')^{1+p/2}=2\pi k_9,\quad k_9\in\Z .
+\end{equation}
+assuming $m_{\mathrm R}\omega_9$ admits a $Q$-closed $\kappa$-symmetric completion on the twisted D8 worldvolume.
+\end{definition}
+
+The descent fixes the local polynomial. Flux quantization now fixes its coefficient in the worldvolume action.
+\begin{corollary}[Quantized coefficient of the twisted D8 counterterm; \status{D}]\leavevmode\phantomsection\label{cor:nine-D8}
+Combining Theorem~\ref{thm:nine-omega9} and Definition~\ref{ax:nine-D8} at $p=8$ (with weight phase convention $\varsigma_{\mathrm{D8}}\in\{\pm 1,\pm\ii\}$) fixes the physical counterterm magnitude $|a_5|$ in terms of the integer Romans flux $k_9$:
+\begin{equation}\label{eq:nine-cor-D8}
+\rbox{J_1^{\mathrm{D8}}=\varsigma_{\mathrm{D8}}\,\frac{k_9}{1920\pi^4}\int\dd^4z\,\varepsilon^{ijkl}\mathscr P_5(\mathbf A,\partial_{z^i}\mathbf A,\partial_{z^j}\mathbf A,\partial_{z^k}\mathbf A,\partial_{z^l}\mathbf A),\qquad |a_5|=\frac{|k_9|}{1920\pi^4}}
+\end{equation}
+independently of the rescaling of $S_{\mathrm{cl}}$ and $\kappa_\fg$, with $k_9\ne0$ implying $a_5\in\R\iff\varsigma_{\mathrm{D8}}^2=1$ on $\fsl_3(\R)$ by \eqref{eq:nine-sign}.
+\end{corollary}
+\begin{proof}
+Combining $m_{\mathrm R}\mu_8(\alpha')^5=2\pi k_9$ with the five curvature factors gives $2\pi k_9/((2\pi)^5\,5!)=k_9/(1920\pi^4)$, before the weight phase.
+\end{proof}
+\origin{Quantized Romans flux $k_9$ fixing the order-$\hbar$ tree vertex $J_1^{\mathrm{D8}}$.}
+
+\begin{theorem}[Two-loop gauge-group classification of pure D8/O8 stacks; \status{C}]\leavevmode\phantomsection\label{thm:nine-consistency}
+For a D8/O8 worldvolume gauge algebra $\fg$ equipped solely with the open-string counterterm $J_1=J_1^{\mathrm{D8}}$ of \eqref{eq:nine-cor-D8}, consistency of the quantum master equation \eqref{eq:nine-qme} through order $\hbar^2$ classifies as follows:
+\begin{resultbox}\upshape
+{\small
+\begin{equation}\label{eq:nine-consistency}
+\begin{array}{llll}
+\text{D8/O8 gauge stack}&\mathscr P_5\ \text{on }\fg&\text{QME consistency through }\hbar^2&\text{tag}\\\hline
+\SU(2),\ \Sp(1)\ (\mathrm{O8}^+),\ \SO(4)&0&\text{consistent for every }m_{\mathrm R}\ ([\mathsf o_2]=0)&\status{C}\\
+\Ugrp(1),\ \SO(2)&\text{abelian}&\text{consistent for every }m_{\mathrm R}&\status{C}\\
+\SU(3)&\tfrac56\mathscr P_{23}&a_5^2=9/(1280\pi^4)^2&\status{C}\\
+\Ugrp(N),\ N\ge3&\text{on }\fgl_N&\text{obstructed: }[\mathscr Q^{\mathrm g}_{55}]=0\ne[o']&\status{P+C}\\
+\Ugrp(2)&\text{on }\fgl_2&\text{consistent including all central legs}&\status{P+C}\\
+\SU(N),\ N\ge4&\mathscr P_5&\text{obstructed by triple-trace residual in }\mathcal F_3\setminus\mathcal F_2&\status{C}\\
+\SO(2n)\ (\mathrm{O8}^-),\ n\ge3&\tr_VX^5\equiv0&\text{obstructed: }[\mathsf o_2]\ne0&\status{C}\\
+\Sp(n)\ (\mathrm{O8}^+),\ n\ge2&\tr_VX^5\equiv0&\text{obstructed: }[\mathsf o_2]\ne0&\status{C}\\
+E_7,\ E_8&\text{no quintic}&\text{obstructed: }[\mathsf o_2]\ne0&\status{C}\\
+E_6&\text{every }\mathscr P&\text{obstructed: }[\mathsf o_2]\ne0&\status{C}
+\end{array}
+\end{equation}}
+\end{resultbox}
+\end{theorem}
+\begin{proof}
+Abelian algebras and $\fsl_2,\fsp_2,\fso_4$ have $[\mathsf o_2]=0$ (\Uref{eq:nine-exact}). On $\SU(3)$, $[o']=-\frac{9}{1600}[\mathscr Q_{55}]$ (\Uref{eq:nine-brackets}), so \eqref{eq:nine-qme} with $\varsigma_{\mathrm b}\varsigma_{\mathrm h}=+1$ fixes $a_5^2=\frac{9}{1600\cdot 1024\pi^8}$ ($|a_5|=\frac{3}{1280\pi^4}$). The magnitude required for $\SU(3)$ would give $|k_9|=1920\cdot3/1280=9/2$, excluded by integral flux in \eqref{eq:nine-D8}. For $\Ugrp(2)$ both classes vanish, including central inputs, by the \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/subject/physics/d8/roots/README.md}{full matrix calculation}. On $\Ugrp(N)$ ($N\ge 3$), the $\fgl_N$ Casimir identity forces $[\mathscr Q^{\mathrm g}_{55}]=0$ (\Uref{prop:nine-gl}) while $[o']\neq 0$. On $\SU(N)$ ($N\ge 4$), cancelling the double-trace piece leaves $[o']+\frac{N^2}{14400}[\mathscr Q^{\mathrm s}_{55}]=\frac{1}{192}[\mathcal T_{224}]-\frac{1}{48}[\mathcal T_{233}]\neq 0$ in $\mathcal F_3\setminus\mathcal F_2$ \eqref{eq:nine-filtration} (\Uref{eq:nine-anyP}), and orthogonal, symplectic, and exceptional algebras lack any quintic invariant capable of cancelling $[\mathsf o_2]\neq 0$.
+\end{proof}
+\origin{Figure~\ref{fig:nine-exchange} distinguishes exchange between two traces from a closed cubic interaction meeting three traces.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.98cm,y=0.98cm]
+\begin{scope}
+\draw[black!45,line width=2.2pt] (-0.4,0)--(4.5,0); \node[lab,right] at (4.55,0) {D8};
+\node[fx] (a) at (0.85,0) {}; \node[fx] (b) at (3.25,0) {};
+\draw[ed,decorate,decoration={snake,amplitude=1.2pt,segment length=5pt},MidnightBlue!80!black] (a) .. controls (1.45,1.35) and (2.65,1.35) .. (b);
+\node[lab] at (2.05,1.32) {$(\partial\otimes\mathbf 1)\delta_{\mathrm{Diag}}$};
+\node[lab,below=2pt] at (a.south) {$\mathrm{PV}^k$ (arity $k+1$)};
+\node[lab,below=2pt] at (b.south) {$\mathrm{PV}^{3-k}$ (arity $4-k$)};
+\node[font=\small] at (2.05,-0.92) {double-trace $\mathcal F_2$ ($\mathcal T_{44}$)};
+\end{scope}
+\begin{scope}[xshift=7.3cm]
+\draw[black!45,line width=2.2pt] (-0.4,0)--(5.5,0); \node[lab,right] at (5.55,0) {D8};
+\node[fx] (a) at (0.45,0) {}; \node[fx] (b) at (2.55,0) {}; \node[fx] (c) at (4.65,0) {};
+\node[rt] (v) at (2.55,1.52) {}; \node[lab,above=1pt] at (v.north) {closed cubic $\int\alpha_0^3$};
+\foreach \p in {a,b,c} \draw[ed,decorate,decoration={snake,amplitude=1.2pt,segment length=5pt},BurntOrange!85!black] (\p)--(v);
+\node[lab,below=2pt] at (a.south) {$\mathrm{PV}^1$};
+\node[lab,below=2pt] at (b.south) {$\mathrm{PV}^1\,|\,\mathrm{PV}^2$};
+\node[lab,below=2pt] at (c.south) {$\mathrm{PV}^3\,|\,\mathrm{PV}^2$};
+\node[font=\small] at (2.55,-0.92) {triple-trace $\mathcal F_3\setminus\mathcal F_2$ ($\mathcal T_{224}\,|\,\mathcal T_{233}$)};
+\end{scope}
+\end{tikzpicture}
+\caption{Trace structures in \eqref{eq:nine-filtration}. Each square is a D8 disk with a polyvector insertion. A single closed propagator joins two disks. The closed cubic on the right joins three, allowing the partitions $2+2+4$ and $2+3+3$ of the external legs (\Uref{prop:nine-exchange}).}\label{fig:nine-exchange}
+\end{figure}
+
+The restriction to a single trace in \eqref{eq:nine-consistency} is essential. With the full $\fgl_N$ trace pairing and no closed background, allow also products of two traces. The \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/subject/physics/d8/roots/README.md}{mixed quintic} and its bracket give
+\begin{equation}\label{eq:nine-mixed}
+\begin{gathered}
+a_{\mathscr P}\mathscr P(X)=\frac{\pm1}{3840\pi^4}
+\left(N\tr X^5-5\tr X\,\tr X^4+10\tr X^2\,\tr X^3\right),\\
+\delta_{\mathrm{CE}}i_2=\frac{1}{1024\pi^8}
+\left(o'+\frac{\mathscr Q^{\mathrm g}_{\mathscr P}}{14400}\right),
+\qquad \frac{1024}{3840^2}=\frac1{14400}.
+\end{gathered}
+\end{equation}
+Here $\mathscr P$ polarizes the parenthesis in the first line. The double traces supply the missing triple-trace contribution upon sewing. Both signs \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/subject/physics/d8/higher/README.md}{extend through order three} at every unitary rank. A \href{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/subject/physics/d8/exchange/poisson.md}{nonzero constant closed bivector} changes the equation. Its linear variation on commuting waves forces a purely open quintic to be single-trace, incompatible with the two-loop condition at $N\ge3$. The coupled closed cubic supplies the missing six-field term.

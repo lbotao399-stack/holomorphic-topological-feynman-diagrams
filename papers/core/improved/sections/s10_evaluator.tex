@@ -1,0 +1,85 @@
+\section{Evaluation of local and regulated kernels}\label{sec:evaluator}
+
+The same graph can give a finite local amplitude and a singular contact term when a real derivative acts on a propagator. For this reason we distinguish the projective kernel from a coefficient of the heat form at fixed times and from an integral with finite cutoffs.
+
+\begin{definition}[Domain and forms of evaluation]\leavevmode\phantomsection\label{def:ev-entry}
+For a connected graph with rational balanced bulk sources and finite holomorphic insertion word $m$, write $\mathsf{Ev}$ for evaluation in the normalization of \eqref{eq:kernel}. In the mixed case use the ordered directions and sources of Definition~\ref{def:mixed}. The domain $\mathscr D_{\mathrm{ev}}$ consists of the following inputs:
+\begin{equation}\label{eq:ev-domain}
+\begin{aligned}
+\text{local bulk}:\quad &\Gamma\in\mathcal G_{H,T}(n),\quad n\ge1,\quad \lambda\in(\Q^H)^V,\quad\kappa\in(\Q^T)^V,\\
+\text{tree}:\quad &n=0,\quad |I|=1,\quad\text{oriented as in \eqref{eq:Q}},\\
+\text{local mixed}:\quad &\text{mixed data satisfying (MA) in \eqref{eq:mixed}},\\
+\text{regulated}:\quad &t\in\Q^I_{>0}\quad\text{or}\quad 0<\varepsilon<L<\infty,\quad\text{including real current insertions} .
+\end{aligned}
+\end{equation}
+For a local bulk graph, the finite value set $\mathscr V$ can be taken from \eqref{eq:period-generators}. An exact value is a rational linear combination of its elements. A convergent rational series with terms $\mathsf s_j$ yields an enclosure $[\underline K,\overline K]$ of width $\mathrm{wd}=\overline K-\underline K$ once twice the bound on the omitted tail is at most $\mathrm{wd}$.
+
+\end{definition}
+
+The choice of integral fixes which contractions survive and whether the result is a number or a form. Table~\ref{tab:ev-types} gives the distinction.
+\begin{table}[H]
+\centering\small
+\caption{The integration domain and the corresponding kernel.}\label{tab:ev-types}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Domain&Reduction&Result\\\midrule
+One edge&Oriented incidence determinant&$\hat{\mathcal K}_\Gamma$ in \eqref{eq:Q}\\
+Local bulk, $T\ge2$ or $T=1$ and odd $n$&Exterior vanishing&$0$ for $n\ge1$\\
+Series--parallel bulk, $T\le1$&Beta integrals&\eqref{eq:spkernel}\\
+General local bulk&Scalar periods&\eqref{eq:period-generators}\\
+Fixed times&Gaussian integral and images&\eqref{eq:unified}\\
+Mixed local limit, (MA)&Holomorphic current moments&$\mathcal K^{\mathrm{mix}}$\\
+Finite window&Gaussian moments with contacts&Regulated integral\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a scalar coefficient, an exact formula and a convergent enclosure must describe the same integral.
+
+\begin{proposition}[Exact expressions and enclosures]\leavevmode\phantomsection\label{prop:ev-dispatch}
+For $x\in\mathscr D_{\mathrm{ev}}$ let $\mathcal K$ be the indicated scalar coefficient. For an interval take a real component, for example $\mathrm{Re}\,\ii^{-nT}\mathcal K^{\varepsilon,L}_\Gamma$ on a regulated bulk face. For a series with tail bound $\operatorname{tail}_J$ the three forms of evaluation satisfy
+\begin{equation}\label{eq:ev-dispatch}
+\rbox{\begin{gathered}\text{exact}:\ \mathsf{Ev}(x)=\mathcal K\ \ (n=0:\ \hat{\mathcal K}_\Gamma);\\ \text{series}:\ \Big|\mathcal K-\sum_{\substack{0\le j\le J\\\mathrm{terms}}}\mathsf s_j\Big|\le\operatorname{tail}_J\longrightarrow 0;\qquad \text{interval}:\ \underline K\le\mathcal K\le\overline K\end{gathered}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The tree and vanishing cases follow from \eqref{eq:Q} and \eqref{eq:vanishing}. Series--parallel reduction \eqref{eq:reach-period} and the expansion \eqref{eq:per-expansion} are changes of variables and finite linear decompositions of absolutely convergent integrals. For a rational series, integrate each monomial as in \eqref{eq:ser-series}. The partial sum plus or minus the absolute remainder bound gives the two endpoints. At finite times the Gaussian expectation in \eqref{eq:fixed} includes contractions between real currents. Omitting such contractions changes the coefficient, as the following example shows.
+\end{proof}
+\origin{Exact vanishing and $\pi^k$ powers from $\rho_n(R)^{\wedge T}$; scalar periods and $\zeta$-values from $(\det R)^{-H}$; polynomial source dependence from the loop-voltage wedge; current-moment shifts from $\prod_{e,i}(J_e^i)^{m_{e,i}}$.}
+
+\begin{calculation}[A real-current contact term]\leavevmode\phantomsection\label{calc:mixed-contact}
+Take $0\to1\to2$ with one complex direction followed by one real direction. Fix both complex endpoints at zero, inject $\lambda_1=1$, and ground the real vertex $2$ with zero real momenta. The complex currents are $-t_1/(t_0+t_1)$ and $t_0/(t_0+t_1)$. With the indicated direction order the form and its local integral are
+\begin{equation}
+-\frac{t_0\,\dd t_1-t_1\,\dd t_0}{(t_0+t_1)^2},\qquad
+-2\int_0^1\frac{\dd x}{(1+x)^2}=-1.
+\end{equation}
+For the real direction, $u_0-u_1$ has variance $t_0/2$ and zero mean. Inserting the square of the first real current therefore multiplies the form by $1/(2t_0)$. On the lower faces, oriented radially, the result is
+\begin{equation}\label{eq:mixed-contact}
+-\frac12\int_\varepsilon^L\frac{1+\varepsilon/t}{(\varepsilon+t)^2}\,\dd t
+=-\frac{1}{2\varepsilon}\log\frac{2L}{L+\varepsilon}.
+\end{equation}
+At fixed $L$ this diverges as $\varepsilon\downarrow0$. The holomorphic-word hypothesis in \eqref{eq:unified} excludes this real covariance.
+\end{calculation}
+
+\begin{calculation}[Graph atlas and physical comparisons]\leavevmode\phantomsection\label{calc:phy-bench}
+The graph count refers to isomorphism classes. A given graph can contribute several values because the sources and current insertions vary (Table~\ref{tab:ev-comparison}).
+\end{calculation}
+\begin{table}[H]
+\centering\footnotesize\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{3.5pt}
+\caption{Scope of the graph atlas and independent comparisons.}\label{tab:ev-comparison}
+\begin{tabular}{@{}l p{10.2cm} l@{}}
+\toprule
+Quantity&Range or comparison&Reference\\
+\midrule
+Graph atlas&$17{,}236$ distinct admissible graphs, with $773$ values on $528$ graphs in the first collection&\Uref{calc:ev-atlas}\\
+Extended values&$1{,}911$ values on $902$ graphs after adding $1{,}138$ evaluations&\Uref{calc:ev-computed}\\
+
+Independent reductions&Agreement on $1{,}039$ values through four loops and $99$ at five loops&\Uref{calc:ev-fast}\\
+Physical amplitudes&The one-loop chiral anomaly, bulk vanishing~\cite{BaldufGaiotto} and the Konishi kernel~\cite{LLC}&\Uref{calc:phy-bench}\\
+Signs and factors&Comparison of orientation and normalization with~\cite{GKW,Operatope,OhZhou}&\Uref{calc:phy-disagree}\\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\origin{The one-loop anomaly probes the polygon determinant and loop voltages. Twistor defects probe the fixed-vertex Pfaffians of Theorem~\ref{thm:fixed}.}

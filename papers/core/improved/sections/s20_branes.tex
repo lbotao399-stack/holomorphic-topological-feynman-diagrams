@@ -1,0 +1,184 @@
+\section{Brane complexes}\label{sec:branes}
+
+To locate the first failure of the Budzik--Gaiotto Berezin integration map $\int:R_N(k)\to C_N$ to induce an isomorphism on cohomology, we polarize the physical matrix letters. Rank-one matrices distinguish relations due to finite colour rank from those imposed by the auxiliary flavours. At the quantum level the fan spoke differentiating the constant ghost mode determines the extra term in the brane differential.
+
+\subsection{The polarized endpoint complex and Lascoux determinantal strands}\label{sec:branes-polar}
+
+The endpoints of each word carry the flavour dependence. The internal contractions record which adjacent rank-one factors meet.
+\begin{definition}[Polarized endpoint complex $(\mathcal Q_{N,k}(q),\Delta)$]\leavevmode\phantomsection\label{def:branes-polarized}
+Polarizing $q$ physical matrix letters in $R_N(k)$ (Definition~\ref{ax:holo-bg}, Definition~\ref{def:holo-letters}) onto rank-one dyads $v_i\bar v_i$ ($1\le i\le q$) introduces the $q\times q$ indeterminate matrix $\mathbb X_{ij}=\bar v_iv_j$, endpoint variables $(u_{ia},\chi_{ia},\bar u_{aj},\bar\chi_{aj})$, and neutral meson matrix $\mathfrak m_{ad}$ ($1\le a,d\le k$):
+\begin{equation}\label{eq:branes-endpoints}
+\mathbb X_{ij}=\bar v_iv_j,\quad u_{ia}=\bar v_iu_a,\quad \chi_{ia}=\bar v_i\chi_a,\quad \bar u_{aj}=\bar u_av_j,\quad \bar\chi_{aj}=\bar\chi_av_j,\quad \mathfrak m_{ad}=\mathrm M^{ad}_\varnothing=\bar\chi_a\chi_d ,
+\end{equation}
+with $\mathbb X,u,\bar u,\mathfrak m$ even, $\chi,\bar\chi$ odd, ghost degree $g=-\deg u-\deg\bar u$, and left derivatives. Every matrix word $w=i_1\cdots i_s$ factors out $\prod_{r=1}^{s-1}\mathbb X_{i_ri_{r+1}}$ times the endpoint bilinear:
+\begin{equation}\label{eq:branes-dictionary}
+\mathrm T_w\mapsto\mathbb X_{i_si_1},\quad \mathrm M^{ad}_w\mapsto\bar\chi_{ai_1}\chi_{i_sd},\quad \mathrm P^{ad}_w\mapsto\bar\chi_{ai_1}u_{i_sd},\quad \mathrm{MM}^{ad}_w\mapsto\bar u_{ai_1}\chi_{i_sd},\quad \mathrm R^{ad}_w\mapsto\bar u_{ai_1}u_{i_sd}.
+\end{equation}
+Under this dictionary, $\DBV$ and $\mathrm D_r$ become $\Delta=\Delta_{\mathbb X}+\Delta_{\mathfrak m}$ and $\mathrm D_{ad}$ on the $\fgl_k$-weight-$N$ subspace:
+\begin{equation}\label{eq:branes-Delta}
+\begin{gathered}
+\Delta=\Delta_{\mathbb X}+\Delta_{\mathfrak m},\qquad \Delta_{\mathbb X}=\sum_{\substack{i,j,a\\\mathrm{slots}}}\mathbb X_{ij}\big(\partial_{\bar\chi_{aj}}\partial_{u_{ia}}+\partial_{\chi_{ia}}\partial_{\bar u_{aj}}\big),\\
+\Delta_{\mathfrak m}=\sum_{\substack{a,d\\\mathrm{flavours}}}\partial_{\mathfrak m_{ad}}\Big(\sum_{\substack{1\le i\le q\\\mathrm{left}}}\chi_{id}\partial_{u_{ia}}-\sum_{\substack{1\le j\le q\\\mathrm{right}}}\bar\chi_{aj}\partial_{\bar u_{dj}}\Big),\qquad
+\mathrm D_{ad}=\sum_{\substack{1\le i\le q\\\mathrm{left}}}u_{ia}\partial_{\chi_{id}}+\sum_{\substack{1\le j\le q\\\mathrm{right}}}\bar u_{dj}\partial_{\bar\chi_{aj}},
+\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:branes-char}
+\begin{gathered}
+\Big(\sum_{\substack{1\le j\le q\\\mathrm{right}}}\bar\chi_{aj}\partial_{\bar\chi_{bj}}-\sum_{\substack{1\le i\le q\\\mathrm{left}}}u_{ib}\partial_{u_{ia}}+\sum_{\substack{1\le d\le k\\\mathrm{flav}}}\mathfrak m_{ad}\partial_{\mathfrak m_{bd}}\Big)f=N\delta_{ab}f,\\
+\Big(\sum_{\substack{1\le i\le q\\\mathrm{left}}}\chi_{ic}\partial_{\chi_{id}}-\sum_{\substack{1\le j\le q\\\mathrm{right}}}\bar u_{dj}\partial_{\bar u_{cj}}+\sum_{\substack{1\le a\le k\\\mathrm{flav}}}\mathfrak m_{ac}\partial_{\mathfrak m_{ad}}\Big)f=N\delta_{cd}f.
+\end{gathered}
+\end{equation}
+Define $\mathcal Q_{N,k}(q)$ as the solution space of \eqref{eq:branes-char} modulo $\sum_{\substack{a,d\\\mathrm{flavours}}}\mathrm D_{ad}(\cdot)$ (dropping indices $a,d$ when $k=1$). By Schur--Weyl polarization, $(R_N(k),\DBV,\mathrm D_r)_{\mathrm{multilinear}}\cong(\mathcal Q_{N,k}(q),\Delta,\mathrm D_{ad})$ faithfully (\Uref{lem:branes-polarization}).
+\end{definition}
+
+A product of $q$ covectors with $q$ vectors of colour dimension $N$ has rank at most $N$. We organize the resulting relations by the shapes of their minors.
+\begin{definition}[Schur functors and rectangular determinantal ideals]\leavevmode\phantomsection\label{def:branes-ideals}
+Write $\mathbb S_\mu$ for the Schur functor of partition $\mu$ ($\mu'$ transpose), $(s^r)$ for the $r\times s$ rectangular Young diagram, $\mathrm{Sp}_\mu$ for the Specht module of $\mathfrak S_{|\mu|}$, and $(\mu^{\mathrm L},\mu^{\mathrm R})$ ($p=|\mu^{\mathrm L}|=|\mu^{\mathrm R}|$) for the $\GL_q\times\GL_q$ representation types of $(u,\chi)$ and $(\bar u,\bar\chi)$. For $r,s\ge 1$, let $I_{r\times s}$ denote the rectangular minor-power ideal:
+\begin{equation}\label{eq:branes-ideals}
+I_{r\times s}=\Q[\mathbb X]\cdot(\GL_q\times\GL_q)\big(\text{$r$-row minor of }\mathbb X\big)^s\subset\Q[\mathbb X] .
+\end{equation}
+\end{definition}
+
+\begin{zkmodule}{Determinantal Ideals, Akin--Weyman Linear Complexes, and the Lascoux Resolution}{weyl-processi-gram-nilpotent}
+By the Cauchy--Littlewood decomposition, the rank constraint removes every diagram with more than $N$ rows. The quotient is the coordinate ring of $q\times q$ matrices of rank at most $N$.
+\begin{equation}\label{eq:branes-rank}
+\Q[\mathbb X]/I_{(N+1)\times1}=
+\bigoplus_{\mu\,:\,\mu_{N+1}=0}\mathbb S_\mu\Q^q\otimes\mathbb S_\mu\Q^q.
+\end{equation}
+Lascoux's minimal free resolution of this ring organizes the relations and the relations among them into strands~\cite{AkinWeyman1997,RaicuWeyman2017}. Each strand starts with a rectangular Young diagram. Truncation to the first $k$ strands retains the rank constraint but can leave an uncancelled relation in negative ghost degree.
+\end{zkmodule}
+
+\begin{inputthm}[Akin--Weyman linear strands and the Lascoux resolution;~\cite{AkinWeyman1997,RaicuWeyman2017}]\leavevmode\phantomsection\label{ax:branes-rw}
+For $s\ge 1$, let $\gamma$ range over partitions with at most $s$ rows, $\rho$ over partitions with at most $s$ columns ($\gamma_1,\rho'_1\le q-N-s$), and $P(a,b;l)$ count partitions of $l$ fitting inside an $a\times b$ rectangle. The rectangular ideals $I_{r\times s}$ and Akin--Weyman linear strands $\mathcal W^{(N+s)\times s}_\bullet$ satisfy~\cite[Theorem~4.4]{AkinWeyman1997},~\cite[Theorem~2.1]{RaicuWeyman2017}:
+\begin{equation}\label{eq:branes-AW}
+\begin{gathered}
+I_{r\times s}=\bigoplus_{\mu\supseteq(s^r)}\mathbb S_\mu\Q^q\otimes\mathbb S_\mu\Q^q\quad(I_{r\times s}=0\ \text{for }r>q),\\
+\mathcal W^{(N+s)\times s}_i=\bigoplus_{|\gamma|+|\rho|=i}\mathbb S_{(s+\gamma_1,\dots,s+\gamma_s,s^N,\rho)}\Q^q\otimes\mathbb S_{(s+\rho'_1,\dots,s+\rho'_s,s^N,\gamma')}\Q^q\otimes\Q[\mathbb X],\\
+H_{2h}\big(\mathcal W^{(N+s)\times s}_\bullet\big)=\bigoplus_{a=0}^hI_{(N+s+a)\times(s+a)}^{\oplus P(a,s-1;h-a)},\qquad H_{2h+1}\big(\mathcal W^{(N+s)\times s}_\bullet\big)=0 .
+\end{gathered}
+\end{equation}
+For $N>0$, the minimal free $\Q[\mathbb X]$-resolution $\mathcal F_\bullet$ of $\Q[\mathbb X]/I_{(N+1)\times 1}$ places strand $0=\Q[\mathbb X]$ and strand $s=\mathcal W^{(N+s)\times s}_\bullet$ ($1\le s\le q-N$) with term $i$ in ghost degree $-s^2-i$ ($\mathcal F_{\le k}$ denoting strands $s\le k$), and every degree-zero equivariant chain endomorphism of a strand is scalar~\cite[\S2.3, Theorem~3.1, Lemma~3.3]{RaicuWeyman2017} (at $N=0$, $\mathcal F_\bullet$ reduces to the Koszul complex $\bigwedge^\bullet(\Q^q\otimes\Q^q)\otimes\Q[\mathbb X]$).
+\end{inputthm}
+
+\subsection{Complete relative cohomology for one auxiliary flavour}\label{sec:branes-one}
+
+For one flavour the first strand controls every negative ghost degree. Its augmentation implements the finite-rank trace relations in degree zero.
+\begin{theorem}[Exact relative giant-graviton cohomology at $k=1$; \status{P+C}]\leavevmode\phantomsection\label{thm:branes-one}
+For every gauge rank $N\ge 0$ and slot count $q$, the cohomology of $(\mathcal Q_{N,1}(q),\Delta)$ as a bigraded $(\GL_q\times\GL_q,\Q[\mathbb X])$-module is:
+\begin{equation}\label{eq:branes-one}
+\rbox{H^0_\Delta=\Q[\mathbb X]/I_{(N+1)\times1},\qquad H^{-2j-1}_\Delta=I_{(N+j+1)\times(j+1)}\ \ (j\ge1),\qquad H^g_\Delta=0\ \ \text{otherwise}}
+\end{equation}
+occurring with multiplicity one at $\mu^{\mathrm L}=\mu^{\mathrm R}=\mu$ for $\mu_{N+1}=0$ ($g=0$) and $\mu_{N+j+1}\ge j+1$ ($g=-2j-1$). Furthermore, Berezin integration $\int$ maps $H^0_\Delta$ isomorphically onto the rank-$N$ trace ring and annihilates $H^{<0}_\Delta$.
+\end{theorem}
+\begin{proof}
+\step{1}{$\mathbb X$-degree spectral sequence} For $N>0$, filtering by $\deg\mathbb X$ gives $E_1=H(\Delta_{\mathfrak m})$, which isolates the hook-pair endpoint modules (\Uref{lem:branes-hook}) and identifies $(E_1,d_1)$ with $\mathfrak m^N\Q[\mathbb X]\oplus\mathcal W^{(N+1)\times 1}_\bullet$ (\Uref{lem:branes-linear}). Since $P(a,0;h-a)=\delta_{ah}$ in \eqref{eq:branes-AW}, page two evaluates to
+\begin{equation*}
+E_2=\mathfrak m^N\Q[\mathbb X]\ (g=0)\ \oplus\ \bigoplus_{j\ge0}I_{(N+j+1)\times(j+1)}\ (g=-2j-1).
+\end{equation*}
+
+\step{2}{Collapse onto the delayed augmentation} A differential raises the ghost degree by one. All negative classes on $E_2$ have odd degree, so the remaining differential must go from degree $-1$ to zero. The minor generator needs $N+1$ factors of $\mathbb X$, one from each application of $\Delta_{\mathbb X}$. This gives the page-$(N+1)$ augmentation
+\begin{equation}\label{eq:branes-aug}
+I_{(N+1)\times 1}\hookrightarrow\mathfrak m^N\Q[\mathbb X] .
+\end{equation}
+For $N=0$ the augmentation already occurs on the first page, since $\Delta_{\mathbb X}(\chi_i\bar u_j)=\mathbb X_{ij}$ (\Uref{lem:branes-augment}). At fixed letter degree the endpoint relation $g=N-p$ on the hook modules fixes the filtration degree. This excludes extensions. Finally $\int\mathfrak m^N=N!$, while setting the antifields to zero annihilates every negative-degree generator.
+\end{proof}
+\origin{Akin--Weyman strand-one homology $\mathcal W^{(N+1)\times 1}_\bullet$ combined with the delayed page-$(N+1)$ augmentation of $\Delta_{\mathbb X}$ (\Uref{cor:branes-one-onset}, \Uref{calc:branes-onematrix}).}
+
+\subsection{General flavour count \texorpdfstring{$k\ge 1$}{k >= 1} and truncation of the Lascoux resolution}\label{sec:branes-general}
+
+For arbitrary flavour count $k\ge 1$, analyzing the endpoint Casimir Laplacian and $\fgl(k|k)$ Kac-module width (\Uref{lem:branes-laplacian}--\Uref{lem:branes-odd}) proves that the minimal free $\Q[\mathbb X]$-model of $(\mathcal Q_{N,k}(q),\Delta)$ is chain-isomorphic to the $k$-strand Lascoux truncation $\mathcal F_{\le k}$, intertwining $\int$ with the augmentation $\mathcal F_{\le k}\to\Q[\mathbb X]/I_{(N+1)\times 1}$ (\status{P+C}: \Uref{thm:branes-general}, Figure~\ref{fig:branes-strands}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[xscale=1.65,yscale=0.165]
+
+\foreach \s in {0,1,2,3} {
+  \pgfmathtruncatemacro{\t}{\s*\s}
+  \draw[thick,MidnightBlue!85!black] (\s,-\t) -- (\s,-\t-6);
+  \node[vx] at (\s,-\t) {};
+  \node[lab,above] at (\s,2.6) {$s=\s$};
+  \node[lab,left=3pt] at (\s,-\t) {$\ifnum\s=0 0\else-\t\fi$};
+}
+\node[lab,above] at (4.35,2.6) {omitted $s=k+1=4$};
+\draw[thick,dashed,BurntOrange!90!black] (4.35,-16) -- (4.35,-22);
+\node[fx] at (4.35,-16) {};
+\node[lab,right=3pt] at (4.4,-16) {$\big((k+1)^{N+k+1}\big),\ g=-(k+1)^2=-16$};
+\draw[ar,thick,black] (4.28,-15.8) -- (3.03,-15.0);
+\node[lab,fill=white,inner sep=1.2pt] at (4.45,-11.4) {$g+1=-15$};
+\node[font=\small] at (1.5,-20.5) {retained truncation $\mathcal F_{\le k}$ (illustrated at $k=3$)};
+\end{tikzpicture}
+\caption{Lascoux strand truncation $\mathcal F_{\le k}$ modeling the $k$-flavour relative giant-graviton complex (\Uref{thm:branes-general}, \eqref{eq:branes-onset}): strand $s$ starts in ghost degree $-s^2$, so omitting strand $s=k+1$ leaves its top rectangular generator $((k+1)^{N+k+1})$ uncancelled in $H^{1-(k+1)^2}(\mathcal F_{\le k})$ at letter count $p=(k+1)(N+k+1)$.}\label{fig:branes-strands}
+\end{figure}
+
+The first missing generator would have killed a class one ghost degree higher. Its rectangle therefore determines both the degree and the multiplicity of the new kernel.
+\begin{corollary}[Sharp onset of the first spurious negative-ghost kernel; \status{P+C}]\leavevmode\phantomsection\label{cor:branes-onset}
+For every rank $N\ge 0$ and flavour number $k\ge 1$, the lowest-letter-degree negative-ghost cohomology class of $(\mathcal Q_{N,k}(q),\Delta)$ (present precisely when $q\ge N+k+1$) sits on the rectangular Young diagram $\mu^{\mathrm L}=\mu^{\mathrm R}=((k+1)^{N+k+1})$:
+\begin{equation}\label{eq:branes-onset}
+\rbox{\begin{gathered}p=(k+1)(N+k+1),\qquad g=1-(k+1)^2,\qquad \mu^{\mathrm L}=\mu^{\mathrm R}=\big((k+1)^{N+k+1}\big),\\
+\dim_{\mathrm{ml}}=\Big(p!\prod_{j=0}^{N+k}\frac{j!}{(k+1+j)!}\Big)^2\end{gathered}}
+\end{equation}
+forming the multilinear module $\mathrm{Sp}_\mu\otimes\mathrm{Sp}_\mu$ (one-matrix multiplicity $1$), while across all letter degrees:
+\begin{equation*}
+\begin{gathered}
+H^0_\Delta=\Q[\mathbb X]/I_{(N+1)\times1},\ \ H^g_\Delta=0\ \big(1-(k+1)^2<g<0\big),\ \ q\le N+k\Longrightarrow\int\ \text{is a quasi-isomorphism};\\
+q=N+k+1:\ \ H^{1-(k+1)^2}_\Delta=(\det\mathbb X)^{k+1}\Q[\mathbb X],\qquad H^g_\Delta=0\ \ \big(g<0,\ g\ne1-(k+1)^2\big).
+\end{gathered}
+\end{equation*}
+Consequently, $\int:(R_N(k),Q_0+\DBV)\to(C_N,Q_0)$ is a quasi-isomorphism in every charge sector strictly below $(k+1)(N+k+1)$ physical letters.
+\end{corollary}
+\begin{proof}
+Since $H^\bullet(\mathcal Q_{N,k}(q),\Delta)\cong H^\bullet(\mathcal F_{\le k})$ (\Uref{thm:branes-general}) and $\mathcal F_\bullet$ is acyclic in $g<0$, the long exact sequence of $0\to\mathcal F_{\le k}\to\mathcal F_\bullet\to\mathcal F_\bullet/\mathcal F_{\le k}\to 0$ shifts the lowest generator $((k+1)^{N+k+1})$ of $\mathcal F_\bullet/\mathcal F_{\le k}$ from degree $-(k+1)^2$ to $H^{1-(k+1)^2}(\mathcal F_{\le k})$, and the hook-length formula evaluates $(\dim\mathrm{Sp}_\mu)^2=\dim_{\mathrm{ml}}$ (\Uref{cor:branes-onset}).
+\end{proof}
+\origin{First omitted strand $s=k+1$ of the Lascoux determinantal resolution $\mathcal F_\bullet$ (rank-two thresholds, stabilization, and higher negative groups: \Uref{calc:branes-ranktwo}, \Uref{prop:branes-stab}, \Uref{prop:branes-negative}).}
+
+\subsection{All-order quantum brane differential \texorpdfstring{$D_\hbar^2=0$}{D\_hbar\^2 = 0}}\label{sec:branes-quantum}
+
+Taking the constant ghost out of the fan differential leaves a gauge rotation in its square. We isolate that rotation before adjoining the auxiliary fields.
+\begin{lemma}[Constant-ghost spoke decomposition of $\mathbf Q$]\leavevmode\phantomsection\label{lem:branes-ghost}
+Let $\mathbf Q$ denote the absolute all-loop fan supercharge of Theorem~\ref{ax:holo-fan} ($\mathbf Q^2=0$), write $\ghc_\circ=\ghc_\circ^At_A$ for the constant zero-momentum ghost mode of $C$ (including $\ii g$), and let $\mathbf Q_{\mathrm{ph}}$ denote the component of $\mathbf Q$ that neither multiplies by nor differentiates with respect to $\ghc_\circ^A$. Then:
+\begin{equation}\label{eq:branes-contact}
+\mathbf Q=(\ghc_\circ^2)^A\partial_{\ghc_\circ^A}+\ghc_\circ^A\ad_A+\mathbf Q_{\mathrm{ph}}+\mathfrak G^A\partial_{\ghc_\circ^A},\qquad \mathbf Q_{\mathrm{ph}}^2=-\mathfrak G^A\ad_A,\qquad [\mathbf Q_{\mathrm{ph}},\mathfrak G^A]=0,
+\end{equation}
+where $\mathfrak G^A$ are pairwise-commuting Grassmann-even operators of loop order $\ge\hbar$.
+\end{lemma}
+\begin{proof}
+Because $\ghc_\circ$ carries zero $\theta$-degree, at most one spoke of an $(n+1)$-spoke fan can differentiate $\ghc_\circ$ because one such derivative already supplies all three complementary Berezin degrees; expanding $\mathbf Q^2=0$ in powers and derivatives of $\ghc_\circ^A$ extracts all three identities of \eqref{eq:branes-contact} (\Uref{lem:branes-ghost}).
+\end{proof}
+
+The relative complex is invariant under joint rotations of physical and auxiliary letters. We can therefore cancel the physical rotation with the auxiliary moment map.
+\begin{theorem}[All-order nilpotent quantum brane differential; \status{P+C}]\leavevmode\phantomsection\label{thm:branes-qmap}
+For every rank $N\ge 0$ and flavour count $k\ge 1$, coupling $\mathfrak G^A$ of \eqref{eq:branes-contact} to the auxiliary flavour gauge-moment current $\mathcal J_A$ defines a differential $D_\hbar$ on the relative giant-graviton complex $R_N(k)$ (Figure~\ref{fig:branes-qmap}):
+\begin{equation}\label{eq:branes-qmap}
+\rbox{\begin{gathered}\mathcal J_A=\sum_{\substack{1\le r\le k\\\mathrm{flavours}}}\big(\bar u_rt_A\chi_r-\bar\chi_rt_Au_r\big),\qquad D_\hbar=\mathbf Q_{\mathrm{ph}}+\DBV+\mathcal J_A\mathfrak G^A,\\
+D_\hbar^2=0\ \ \text{on }\GL_N\text{-invariants},\qquad \int D_\hbar=\mathbf Q_{\mathrm{ph}}\int\end{gathered}}
+\end{equation}
+Moreover, $\int:(R_N(k),D_\hbar)\to(C_N,\mathbf Q_{\mathrm{ph}})$ is a quasi-isomorphism on every quantum charge sector (indexed by the six conserved combinations $q_i+n_\pm$ of Definition~\ref{def:holo-letters}) strictly below $(k+1)(N+k+1)$ letters.
+\end{theorem}
+\begin{proof}
+\step{1}{Square zero via equivariant Cartan cancellation} Because $\mathcal J_A$ is odd and $\mathfrak G^A$ are even and mutually commuting, $(\mathcal J_A\mathfrak G^A)^2=0$. Meanwhile $\DBV\mathcal J_A=0$ (its two trace contractions cancel), while the anticommutator $\{\DBV,\mathcal J_A\}=-\ad^{\mathrm{aux}}_A$ generates minus the auxiliary $\fgl_N$-rotation on $(u,\bar u,\chi,\bar\chi)$. Combining with \eqref{eq:branes-contact} gives
+\begin{equation*}
+D_\hbar^2=\mathbf Q_{\mathrm{ph}}^2+\{\DBV,\mathcal J_A\}\mathfrak G^A=-\mathfrak G^A\big(\ad_A+\ad^{\mathrm{aux}}_A\big)=0
+\end{equation*}
+on joint $\GL_N$-invariants.
+
+\step{2}{Descent and filtration} Applying $\mathrm D_r$ to the two terms of $\mathcal J_A$ yields cancelling contributions $\pm\bar u_at_Au_d$, so $D_\hbar$ descends modulo $\operatorname{im}\mathrm D_r$. Setting both antifields to zero kills $\mathcal J_A$, while Berezin integration by parts gives $\int\DBV=0$. Hence the chain map intertwines the two differentials.
+
+At order $\hbar^a$ the sum of the three odd-coordinate charges falls by $3a$. The associated graded differential is therefore $Q_0+\DBV$. By Corollary~\ref{cor:branes-onset} the mapping cone of the integration map is acyclic below $(k+1)(N+k+1)$ letters. The charge filtration is finite in each such sector, so the same conclusion holds for the quantum differential over $\Q[\hbar]$ and $\Q[[\hbar]]$.
+\end{proof}
+\origin{The constant-ghost fan contribution in \eqref{eq:branes-contact} cancels against the auxiliary rotation. At rank two through level $24$, integration is an isomorphism in $606$ of $1{,}995$ quantum charge sectors for one flavour and in all $1{,}995$ sectors for at least two flavours (\Uref{prop:branes-charge}). For an explicit level-$36$ lift at $(N,k)=(2,18)$ see \Uref{thm:branes-seed} and \Uref{calc:branes-columns}.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\node[box,fill=white] (R) at (0,0) {$R_N(k),\quad D_\hbar=\mathbf Q_{\mathrm{ph}}+\DBV+\mathcal J_A\mathfrak G^A$};
+\node[box,fill=white] (C) at (6.8,0) {$C_N,\quad \mathbf Q_{\mathrm{ph}}$};
+\draw[ar,thick] (R) -- node[lab,above]{Berezin $\int$} (C);
+\node[vx] (c) at (-4.8,1.35) {};
+\node[vx] (s1) at (-5.6,0.55) {}; \node[vx] (s2) at (-4.8,0.38) {}; \node[vx] (s3) at (-4.0,0.55) {};
+\draw[ed,BurntOrange!85!black] (c)--(s1); \draw[ed,BurntOrange!85!black] (c)--(s2); \draw[ed,BurntOrange!85!black] (c)--(s3);
+\node[lab,above] at (c.north) {$\ghc_\circ^A$ spoke};
+\node[lab] at (-4.8,0.02) {curvature $\mathfrak G^A$};
+\draw[ar,dashed,thick,BurntOrange!85!black] (-3.8,0.85) -- (-2.85,0.35);
+\end{tikzpicture}
+\caption{All-order quantum brane map in \eqref{eq:branes-qmap}. fans differentiating the constant ghost $\ghc_\circ^A$ generate the relative gauge curvature $\mathbf Q_{\mathrm{ph}}^2=-\mathfrak G^A\ad_A$, which is cancelled identically on $\GL_N$-invariants by the auxiliary bifundamental moment contact $\mathcal J_A\mathfrak G^A$.}\label{fig:branes-qmap}
+\end{figure}

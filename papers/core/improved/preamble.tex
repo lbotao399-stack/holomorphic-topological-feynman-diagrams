@@ -1,0 +1,165 @@
+\ifdefined\pdfoutput\pdfoutput=1\fi
+\ifdefined\pdfsuppresswarningpagegroup\pdfsuppresswarningpagegroup=1\fi
+% Preamble: Exact Multi-Loop Feynman Diagrams of Twisted Supersymmetric and Holomorphic-Topological Theories
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{fix-cm}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,left=2.15cm,right=2.15cm,top=2.2cm,bottom=2.3cm,headheight=14.5pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\let\Bbbk\relax
+\IfFileExists{newpxtext.sty}{\usepackage{newpxtext}\usepackage{newpxmath}}{\usepackage{mathpazo}}
+\usepackage{mathrsfs}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx,multirow,longtable,pdflscape}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.markings,decorations.pathmorphing,decorations.pathreplacing,shapes.geometric,fit}
+\usepackage[most]{tcolorbox}
+\usepackage{axiomatic}
+\usepackage[hyphens]{url}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3.5pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf,aboveskip=5pt,belowskip=3pt}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\linespread{1.07}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.6pt plus 1.0pt minus 0.4pt}
+\setlength{\intextsep}{6.5pt plus 1.5pt minus 1.5pt}
+\setlength{\textfloatsep}{8.5pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\renewcommand{\thepart}{\Alph{part}}
+
+\makeatletter
+\renewcommand\part[1]{\par\Needspace{22\baselineskip}\addvspace{3.2ex}\refstepcounter{part}\addcontentsline{toc}{part}{Part~\thepart\texorpdfstring{\quad}{ }#1}{\centering\normalfont\LARGE\bfseries Part~\thepart\quad #1\par}\nobreak\addvspace{2ex}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex \@plus -0.8ex \@minus -0.2ex}{1.4ex \@plus 0.3ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -0.6ex \@minus -0.2ex}{1.0ex \@plus 0.2ex}{\normalfont\large\bfseries}}
+\makeatother
+
+% ---------------------------------------------------------------- canonical Zettelkasten knowledge-network macros
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\RP}{\mathbb{RP}^{|I|-1}_{>0}}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\fh}{\mathfrak{h}}
+\newcommand{\fsl}{\mathfrak{sl}}
+\newcommand{\fgl}{\mathfrak{gl}}
+\newcommand{\fso}{\mathfrak{so}}
+\newcommand{\fsp}{\mathfrak{sp}}
+\newcommand{\fsu}{\mathfrak{su}}
+\newcommand{\fu}{\mathfrak{u}}
+
+\newcommand{\ghc}{\mathfrak{c}}
+\newcommand{\ghb}{\mathfrak{b}}
+\newcommand{\QBV}{Q_{\mathrm{BV}}}
+\newcommand{\QGF}{Q_{\mathrm{GF}}}
+\newcommand{\DBV}{\Delta_{\mathrm{BV}}}
+\newcommand{\dCE}{d_{\mathrm{CE}}}
+
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Str}{Str}
+\DeclareMathOperator{\STr}{STr}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Ber}{Ber}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\alt}{alt}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Cas}{Cas}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\USp}{USp}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Spin}{Spin}
+\newcommand{\Ugrp}{\operatorname{U}}
+\newcommand{\dbar}{\bar\partial}
+\providecommand{\doi}[1]{doi:\nolinkurl{#1}}
+
+% status tag of a block (Remark ax:status): P, P+C, C, D, S, O
+\newcommand{\status}[1]{\textup{[\textsf{#1}]}}
+
+% ---------------------------------------------------------------- repository and companion-atlas pointers
+\providecommand{\CoreDir}{}
+\newcommand{\Uurl}{https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/main/papers/unified/main.pdf}
+\input{\CoreDir macros/u_refs}
+\newcommand{\Uref}[1]{\ifcsname U@#1\endcsname\mbox{\href{\Uurl}{[U,\,\csname U@#1\endcsname]}}\else\PackageWarning{core}{Unknown unified label #1}\mbox{\textbf{[U:??]}}\fi}
+
+% ---------------------------------------------------------------- TikZ styles for Feynman diagrams and IEC electrical networks
+\tikzset{
+  vx/.style={circle,fill=black,inner sep=0pt,minimum size=4.2pt},
+  rt/.style={circle,draw=black,thick,fill=white,inner sep=0pt,minimum size=5.2pt},
+  fx/.style={rectangle,fill=black!70,inner sep=0pt,minimum size=5.2pt},
+  ed/.style={thick},
+  oe/.style={thick,postaction={decorate},decoration={markings,mark=at position 0.58 with {\arrow{Stealth[length=1.9mm]}}}},
+  oeq/.style={thick,postaction={decorate},decoration={markings,mark=at position 0.3 with {\arrow{Stealth[length=1.7mm]}}}},
+  iecres/.style={draw=black,thick,fill=white,rectangle,minimum width=4.8mm,minimum height=1.9mm,inner sep=0pt},
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=3.4pt,font=\small},
+  ar/.style={-{Stealth[length=2mm]}},
+  lab/.style={font=\scriptsize,inner sep=1.2pt}
+}
+
+\renewenvironment{abstract}{%
+  \small
+  \begin{center}\bfseries\abstractname\vspace{-0.45em}\end{center}%
+  \list{}{\leftmargin=1.15em\rightmargin=1.15em\topsep=0pt\parsep=2pt}\item\relax
+}{\endlist}
+
+% ---------------------------------------------------------------- per-section macros
+\IfFileExists{\CoreDir macros/all.tex}{\input{\CoreDir macros/all}}{}
+
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+  \pdfglyphtounicode{braceex}{23AA}
+\fi
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{6}{6}{5}{5}
+\DeclareMathSizes{7}{7}{6}{5}
+\DeclareMathSizes{8}{8}{6.2}{5}
+\DeclareMathSizes{9}{9}{7.3}{5}
+\DeclareMathSizes{10}{10}{7.3}{5}
+
+\hypersetup{pdfauthor={Botao Li},pdftitle={Exact Multi-Loop Feynman Diagrams of Twisted Supersymmetric and Holomorphic-Topological Theories}}
+\author{Botao Li\\[-1pt]{\small School of Physics, Peking University}}
+\date{\vspace{-2em}}
+\newcommand{\ArticleTitle}{Exact Multi-Loop Feynman Diagrams of\\ Twisted Supersymmetric and\\ Holomorphic--Topological Theories}

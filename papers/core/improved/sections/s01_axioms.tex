@@ -1,0 +1,122 @@
+\ifcsname example\endcsname\else
+\theoremstyle{definition}
+\newtheorem{example}{Example}[section]
+\fi
+\section{Spacetime, graphs, and heat-kernel setup}\label{sec:axioms}
+
+Perturbative amplitudes of holomorphic--topological and twisted supersymmetric field theories live on a flat product of complex holomorphic planes and real topological lines. We begin by fixing the spacetime coordinates and metric pairings, oriented graph incidence matrices, projective Schwinger simplex volume form, constructive Pfaffian and Gaussian moment conventions, and the heat-kernel propagator together with its per-loop normalization constant. We use flat Euclidean signature and the weight $\ee^{-S/\hbar}$, with action $S=-\ii S_{\mathrm{Lor}}$ obtained from the Lorentzian action and loop parameter $\hbar$.
+
+\begin{definition}[Spacetime coordinates, flat pairings, and engineering dimensions]\leavevmode\phantomsection\label{ax:spacetime}
+Write $z^i$ for complex coordinates and $u^k$ for real coordinates. The background spacetime is the flat product manifold
+\begin{equation}\label{eq:spacetime}
+X=\C^H\times\R^T,\qquad D:=H+T,\qquad (z^1,\dots,z^H;\,u^1,\dots,u^T)\in X,\qquad H,T\in\Z_{\ge0},
+\end{equation}
+of real dimension $d=2H+T$ and form degree per loop $D=H+T$. Equip $\C^H$ with the flat Hermitian metric $\delta_{i\bar\jmath}$ ($1\le i,\bar\jmath\le H$) and $\R^T$ with the flat metric $\delta_{kl}$ ($1\le k,l\le T$), defining the metric-lowered coordinate covectors
+\begin{equation*}
+\bar z_i:=\delta_{i\bar\jmath}\bar z^{\bar\jmath}\quad (1\le i\le H),\qquad u_k:=\delta_{kl}u^l\quad (1\le k\le T),
+\end{equation*}
+with implicit Einstein summation over paired upper and lower component indices ($z^i\bar z_i=\delta_{i\bar\jmath}z^i\bar z^{\bar\jmath}$ and $u^ku_k=\delta_{kl}u^ku^l$). Under diffusive heat-kernel scaling where an edge Schwinger time $t_e>0$ carries length-squared weight $2$, all coordinates have length weight one. The Gaussian normalization contributes $t_e^{-1/2}$ per real line and $t_e^{-1}$ per complex plane, hence $t_e^{-H-T/2}$ per edge.
+\end{definition}
+
+Translation invariance lets us fix one vertex before integrating the others.
+\begin{definition}[Oriented graphs, external momenta, and current words]\leavevmode\phantomsection\label{ax:graph}
+A Feynman diagram is specified by a finite connected graph $\Gamma=(V,I)$ with vertex set $V$ and edge set $I$ of oriented edges $e=(e(0),e(1))\in I$, a distinguished root vertex $v_*\in V$ (fixing overall translation invariance), and grounded $|I|\times(|V|-1)$ incidence matrix $B$ obtained by deleting the $v_*$ column. Each edge points from its tail $e(0)$ to its head $e(1)$. The entries of $B$ use the indicator $\delta_{v,e(j)}$ of equality.
+\begin{equation}\label{eq:graph}
+\begin{gathered}
+\Gamma=(V,I),\qquad n=|I|-|V|+1,\qquad
+B^e{}_v:=\delta_{v,e(0)}-\delta_{v,e(1)}\ \ (v\ne v_*),\\
+\lambda_v\in\C^H,\qquad \kappa_v\in\R^T,\qquad \sum_{\substack{v\in V\\\mathrm{vertices}}}\lambda_v=0,\qquad \sum_{\substack{v\in V\\\mathrm{vertices}}}\kappa_v=0,\\
+m=(m_{e,i})\in\Z_{\ge0}^{I\times\{1,\dots,H\}},\qquad |m|=\sum_{\substack{e\in I,\,1\le i\le H\\\mathrm{edge\ slots}}}m_{e,i}.
+\end{gathered}
+\end{equation}
+Here $n$ is the first Betti number (loop order) of $\Gamma$, $\lambda_v=(\lambda^1_v,\dots,\lambda^H_v)$ is the holomorphic momentum injected at vertex $v$, $\kappa_v=(\kappa^1_v,\dots,\kappa^T_v)$ is the topological momentum injected at $v$, and $m$ records the word of holomorphic derivative insertions acting on the edges. Thus $m_{e,i}$ counts derivatives in direction $i$ on edge $e$ and $|m|$ is their total number.
+\end{definition}
+
+For a local contact term the ratios of edge times determine the shape of the collapsing graph.
+\begin{definition}[Projective Schwinger simplex, Leray volume form, and constructive Pfaffian]\leavevmode\phantomsection\label{ax:forms}
+Order the edges of $\Gamma$ as $I=\{e_0,e_1,\dots,e_{|I|-1}\}$. On the positive orthant $\R^I_{>0}$ of edge Schwinger parameters $t=(t_e)_{e\in I}$, simultaneous positive rescaling $t_e\mapsto \varrho t_e$ ($\varrho>0$) defines the projective Schwinger simplex $\RP:=\R^I_{>0}/\R_{>0}$, canonically identified with the open standard simplex $\Delta^{|I|-1}_{>0}=\{t\in\R^I_{>0}:\sum_{\substack{e\in I\\\mathrm{edges}}}t_e=1\}$. Contracting the radial Euler vector field $E=\sum_{\substack{e\in I\\\mathrm{edges}}}t_e\partial_{t_e}$ into the ambient volume form $\dd t_{e_0}\wedge\cdots\wedge\dd t_{e_{|I|-1}}$ defines the horizontal, homogeneous $(|I|-1)$-form
+\begin{equation}\label{eq:forms-ax}
+\omega_{\mathrm{proj}}:=\iota_E\Big(\bigwedge_{m=0}^{|I|-1}\dd t_{e_m}\Big)
+=\sum_{\substack{0\le m\le |I|-1\\\mathrm{edges}}}(-1)^m\,t_{e_m}\,\dd t_{e_0}\wedge\cdots\wedge\widehat{\dd t_{e_m}}\wedge\cdots\wedge\dd t_{e_{|I|-1}},
+\end{equation}
+Here contraction $\iota_E$ inserts $E$ in the first argument and $\widehat{\dd t_{e_m}}$ omits $\dd t_{e_m}$. The form scales by $\varrho^{|I|}$ under rescaling. Restricting $\omega_{\mathrm{proj}}$ to the simplex slice $t_{e_0}=1-\sum_{\substack{1\le m\le |I|-1\\\mathrm{coords}}}t_{e_m}$ yields the standard positive Lebesgue volume form $+\,\dd t_{e_1}\wedge\cdots\wedge\dd t_{e_{|I|-1}}$, which fixes the orientation of $\RP$.
+
+For an even integer $2m\ge 2$ and a skew-symmetric bilinear array $A=(A_{rs})_{1\le r,s\le 2m}$ with entries in a commutative algebra, for example even differential forms, its \emph{Pfaffian} is defined constructively over all permutations $\sigma\in\mathfrak S_{2m}$ (the permutation group, with sign $\sgn(\sigma)$)—equivalently over the $(2m-1)!!$ pairings in the order displayed below of $\{1,\dots,2m\}$—by
+\begin{equation}\label{eq:pfaffian-def}
+\begin{aligned}
+\Pf(A)&:=\frac{1}{2^m\,m!}\sum_{\substack{\sigma\in\mathfrak S_{2m}\\\mathrm{permutations}}}\sgn(\sigma)\,A_{\sigma(1)\sigma(2)}\cdots A_{\sigma(2m-1)\sigma(2m)}\\
+&\phantom{:}=\sum_{\substack{\{(r_1,s_1),\dots,(r_m,s_m)\}\\r_p<s_p,\ r_1<\dots<r_m}}\sgn(r_1,s_1,\dots,r_m,s_m)\prod_{p=1}^{m}A_{r_ps_p},
+\end{aligned}
+\end{equation}
+with $\Pf(0\text{-by-}0):=1$ and $\Pf(A)=0$ whenever the matrix size is odd. For any change of basis $\mathsf a$, $\Pf\big(\begin{smallmatrix}0&a\\-a&0\end{smallmatrix}\big)=a$, $\Pf(A)^2=\det A$, $\Pf(\mathsf aA\mathsf a^{\mathsf T})=(\det\mathsf a)\,\Pf(A)$, and expanding along the first row gives $\Pf(A)=\sum_{\substack{2\le s\le 2m\\\mathrm{columns}}}(-1)^sA_{1s}\Pf(A^{\{1,s\}})$, where $A^{\{1,s\}}$ denotes the $(2m-2)\times(2m-2)$ skew-symmetric submatrix obtained by deleting rows $1,s$ and columns $1,s$.
+\end{definition}
+
+The order of the factors matters when Gaussian fluctuations multiply differential one-forms.
+\begin{lemma}[Graded Gaussian moments and Isserlis' identity]\leavevmode\phantomsection\label{ax:isserlis}
+Let $\xi_1,\dots,\xi_m$ be centred Gaussian variables valued in the odd part of a graded-commutative algebra with covariance $\langle\xi_r\xi_s\rangle=c_{rs}$, shifted by odd deterministic means $\bar\xi_r$. Their joint expectation expands over all partial pairings $\mathcal Q$ of $\{1,\dots,m\}$ with paired indices $V(\mathcal Q)$. The sign is the parity of the permutation placing the unpaired factors first, in their original order, followed by the pairs ordered as in \eqref{eq:pfaffian-def}.
+\begin{equation}\label{eq:isserlis}
+\Big\langle\prod_{r=1}^{m}(\bar\xi_r+\xi_r)\Big\rangle=\sum_{\substack{\mathcal Q\\\mathrm{pairings}}}\pm\prod_{\substack{r\notin V(\mathcal Q)\\\mathrm{unpaired}}}\bar\xi_r\prod_{(r,s)\in\mathcal Q}c_{rs},\qquad m\ \text{even},\ \bar\xi=0:\ \ \Big\langle\prod_{r=1}^m\xi_r\Big\rangle=\Pf(c).
+\end{equation}
+\end{lemma}
+\begin{proof}
+
+Expand the ordered product by choosing a mean or a fluctuation at each position. Wick's rule pairs the fluctuations. Moving the odd entries into the indicated order gives the permutation sign. With zero means the surviving terms are exactly the perfect matchings of \eqref{eq:pfaffian-def}.
+\end{proof}
+
+We now separate the Gaussian on each edge from the normalization of the action.
+\begin{definition}[Heat-kernel propagator and per-loop normalization~\cite{LLC,GKW,WangWilliams}]\leavevmode\phantomsection\label{ax:propagator}
+For each oriented edge $e=(e(0),e(1))\in I$, write $z^i_e=z^i_{e(0)}-z^i_{e(1)}$ ($\bar z_{e,i}=\delta_{i\bar\jmath}\bar z^{\bar\jmath}_e$) and $u^k_e=u^k_{e(0)}-u^k_{e(1)}$ ($u_{e,k}=\delta_{kl}u^l_e$) for the coordinate differences across $e$, and write $\dd^{2H}x_{\mathrm E}$ for the real volume element on $\C^H$. We normalize the unit-mass Gaussian vertex measures on $\C^H$ and $\R^T$ by $\pi^{-H}\int_{\C^H}\ee^{-z^i\bar z_i}\,\dd^{2H}x_{\mathrm E}=1$ and $\pi^{-T/2}\int_{\R^T}\ee^{-u^ku_k}\,\dd^Tu=1$. The reduced edge form $\mathsf P_e$ has degree $D$. For lower and upper proper-time cutoffs $0<\varepsilon<L$, its expression on $t_e\in[\varepsilon,L]$ is
+\begin{equation}\label{eq:propagator}
+\mathsf P_e=t_e^{-H-T/2}\exp\!\Big(-\frac{z^i_e\bar z_{e,i}+u^k_e u_{e,k}}{t_e}\Big)
+\bigwedge_{k=1}^{T}\Big(\dd u^k_e-\frac{u^k_e}{t_e}\,\dd t_e\Big)\wedge
+\bigwedge_{i=1}^{H}\Big(\dd\bar z_{e,i}-\frac{\bar z_{e,i}}{t_e}\,\dd t_e\Big).
+\end{equation}
+We use the fixed coordinate frames to order the real differentials before the antiholomorphic ones. In a physical BV theory on $X=\C^H\times\R^T$ with action holomorphic volume form $\Omega_{\mathrm{src}}=w\,\dd z^1\wedge\cdots\wedge\dd z^H$ ($w\in\C^\times$) and kinetic operator $\mathcal D=\dbar+\dd_u$ (the antiholomorphic and real exterior derivatives), the regulated $n$-loop bulk contact amplitude $\mathcal F^{\varepsilon,L}_\Gamma$ across $|I|$ edges and $|V|-1$ integrated non-root vertices ($|I|-(|V|-1)=n$) is related to the cutoff kernel $\mathcal K^{\varepsilon,L}_\Gamma$ obtained by integrating the reduced form over the lower faces $t_e=\varepsilon$ of the heat cube by one factor of the \emph{per-loop normalization constant $c_{H,T}$} per loop:
+\begin{equation}\label{eq:cHT-def}
+\mathcal F^{\varepsilon,L}_\Gamma=(-1)^{\frac{n(n+1)}{2}}\,c_{H,T}^{\,n}\,\mathcal K^{\varepsilon,L}_\Gamma(\lambda,\kappa;m),\qquad
+c_{H,T}:=\frac{\varsigma_{\mathrm{src}}}{w\,\sigma_H\,2^T\,\pi^{H+T/2}},\qquad
+\sigma_H=(-1)^{\binom{H}{2}}(-2\ii)^H,
+\end{equation}
+where $\dd^H z\wedge\dd^H\bar z=\sigma_H\,\dd^{2H}x_{\mathrm E}$ ($|\sigma_H|=2^H$) and $\varsigma_{\mathrm{src}}\in\{\pm 1\}$ records the superfield volume-interleaving sign. The sign in front of $c_{H,T}^{\,n}$ refers to the ordered heat boundary.
+\end{definition}
+
+\subsection{From the heat equation to the loop normalization}
+Orient $X=\C^H\times\R^T$ ($z^i=x^i+\ii y^i$, $u^k\in\R$) by $\dd^{2H}x_{\mathrm E}\wedge\dd^T u$, where $\dd^{2H}x_{\mathrm E}=\bigwedge_{i=1}^H(\dd x^i\wedge\dd y^i)$. With the antiholomorphic volume form first, the identity heat kernel pairs with $\Omega_{\mathrm{src}}$ in this orientation.
+
+\textbf{Hodge adjoint and identity heat form.} Since $4\,\delta^{i\bar\jmath}\partial_{z^i}\partial_{\bar z^{\bar\jmath}}=\sum_{\substack{1\le i\le H\\\mathrm{planes}}}(\partial_{x^i}^2+\partial_{y^i}^2)$, the operator $\mathcal D=\dbar+\dd_u=\dd\bar z^{\bar\imath}\partial_{\bar z^{\bar\imath}}+\dd u^k\partial_{u^k}$ pairs with $\mathcal D^*:=-4\,\delta^{i\bar\jmath}\iota_{\partial_{\bar z^{\bar\jmath}}}\partial_{z^i}-\delta^{kl}\iota_{\partial_{u^k}}\partial_{u^l}$ to give $[\mathcal D,\mathcal D^*]=-\Delta_{\R^{2H+T}}$. The bracket here is the graded commutator, $\Delta_{\R^{2H+T}}$ the sum of second derivatives and $\varphi$ a smooth test function. At physical diffusion time $\tau_e>0$, the $(0,H)\times T$ heat form obeying $(\partial_{\tau_e}-\Delta_{\R^{2H+T}})\mathsf k_{\tau_e}=0$ and $\lim_{\tau_e\downarrow 0}\int_X\Omega_{\mathrm{src}}\wedge\mathsf k_{\tau_e}\,\varphi=\varphi(0)$ is
+\[
+\mathsf k_{\tau_e}=\frac{1}{w\,\sigma_H}\,(4\pi\tau_e)^{-H-T/2}\exp\!\Big(-\frac{z^i_e\bar z_{e,i}+u^k_e u_{e,k}}{4\tau_e}\Big)\,\dd^H\bar z_e\wedge\dd^T u_e.
+\]
+\textbf{Closedness.} The combined form $\Pi_e$ includes the differential of the diffusion time. Because $\mathcal D\mathsf k_{\tau_e}=0$, applying $\mathcal D+\dd_{\tau_e}$ to $\Pi_e:=\mathsf k_{\tau_e}-\dd\tau_e\wedge\mathcal D^*\mathsf k_{\tau_e}$ yields $\dd\tau_e\wedge(\partial_{\tau_e}-\Delta_{\R^{2H+T}})\mathsf k_{\tau_e}=0$, fixing the minus sign uniquely. Acting on the Gaussian, $-4\partial_{z_e^i}$ gives $\bar z_{e,i}/\tau_e$, whereas $-\partial_{u_e^k}$ gives $u_{e,k}/(2\tau_e)$. Rescaling $t_e=4\tau_e$ ($\dd\tau_e=\frac14\,\dd t_e$) gives
+\[
+\begin{aligned}\Pi_e={}&\frac{1}{w\,\sigma_H\,\pi^{H+T/2}}\,t_e^{-H-T/2}\exp\!\Big(-\frac{z^i_e\bar z_{e,i}+u^k_e u_{e,k}}{t_e}\Big)\\[-2pt]&{}\times\bigwedge_{i=1}^H\Big(\dd\bar z_{e,i}-\frac{\bar z_{e,i}}{t_e}\,\dd t_e\Big)\wedge\bigwedge_{k=1}^T\Big(\dd u^k_e-\frac{u^k_e}{2t_e}\,\dd t_e\Big).\end{aligned}
+\]
+\textbf{Euler cancellation.} Across a connected $n$-loop graph $\Gamma=(V,I)$, $|I|$ edges contribute $(w\,\sigma_H\,\pi^{H+T/2})^{-|I|}$, while the $|V|-1$ integrated non-root vertices wedge $\Omega_{\mathrm{src}}(z_v)\wedge\dd^H\bar z_v\wedge\dd^T u_v=w\,\sigma_H\,\pi^{H+T/2}\,\dd\mu_{\mathrm{norm}}(v)$ ($\int\ee^{-(z^i\bar z_i+u^ku_k)}\dd\mu_{\mathrm{norm}}=1$), leaving $(w\,\sigma_H\,\pi^{H+T/2})^{-n}$. In each real direction $k$, vertex integration consumes $|V|-1$ tree factors $\dd u^k_e$, forcing the remaining $|I|-(|V|-1)=n$ cycle factors to select $-\frac12\frac{u^k_e}{t_e}\dd t_e$ and contributing $(\frac12)^{nT}=2^{-nT}$ relative to the uniform $-\frac{u^k_e}{t_e}\dd t_e$ in $\mathsf P_e$ above. Reordering $\dd^H\bar z\wedge\dd^T u$ into the $(\dd^T u\wedge\dd^H\bar z)$ order of $\mathsf P_e$ across $|I|$ edges and $|V|-1$ vertices contributes $(-1)^{HT(|I|-|V|+1)}=(-1)^{nHT}$ into $\varsigma_{\mathrm{src}}^n$, yielding $c_{H,T}=\varsigma_{\mathrm{src}}/(w\,\sigma_H\,2^T\,\pi^{H+T/2})$.
+
+\begin{example}[Position-space propagators] At $(H,T)=(1,0)$ ($w=1,\sigma_1=-2\ii$), integrating the $\dd t_e$-part of $-\Pi_e$ gives $-\frac{1}{2\pi\ii\,z_e}$. At $(H,T)=(1,2)$ let $x,y$ denote the two real displacements and $z$ the complex displacement. For $w=\frac{\ii}{2\pi}$, $w\sigma_1=\frac1\pi$ and $R^2=|z|^2+x^2+y^2$, integrating $-\Pi_e$ reproduces the four-dimensional Chern--Simons propagator
+\[
+\int_0^\infty t_e^{-3}\ee^{-R^2/t_e}\,\dd t_e=R^{-4},\qquad
+\mathsf P=\frac{x\,\dd y\wedge\dd\bar z+y\,\dd\bar z\wedge\dd x+2\bar z\,\dd x\wedge\dd y}{2\pi R^4}.
+\]
+The factor of two comes from the different real and complex derivatives in the heat form. In five dimensions set $w=1$ and use \eqref{eq:cHT-def} to obtain
+\[
+\sigma_2=(-1)(-2\ii)^2=4,\qquad |c_{2,1}|=\frac{1}{4\cdot 2\pi^{5/2}}=\frac{1}{8\pi^{5/2}} .
+\]
+
+\end{example}
+
+The graph counts below require finite checks in addition to the general proofs.
+\begin{remark}[Scope of the results]\leavevmode\phantomsection\label{ax:status}
+The tables distinguish the following types of evidence. Untagged results have an analytic proof.
+\footnotesize
+\begin{equation}\label{eq:status}
+\begin{array}{ll}
+\status{P}&\text{analytic proof given in full here or in the cited block }[\mathrm U,\,\cdot]\\
+\status{P+C}&\text{analytic proof supplemented by exact finite calculations over the rationals or finite fields}\\
+\status{C}&\text{exact finite algebraic or symbolic computation with a reproducible check}\\
+\status{D}&\text{analytic derivation conditional on stated normalization conventions or imported structural inputs}\\
+\status{S}&\text{imported statement from the cited publication or companion volume}\\
+\status{O}&\text{open problem catalogued in Section~\ref{sec:open}}
+\end{array}
+\end{equation}
+\end{remark}
