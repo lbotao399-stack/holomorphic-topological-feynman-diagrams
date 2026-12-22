@@ -35,3 +35,7 @@ The next two closed endpoint-locked patches are [\(7\le\theta\le17/2\)](700_850/
 ### Extension to raw width fourteen
 
 Independent exact replay passed the frozen new patches [\(41/4\le\theta\le12\)](1025_1200/) and [\(12\le\theta\le14\)](1200_1400/). The weight pairs are \(48-4\theta,4\theta-41\) and \(14-\theta,\theta-12\), with \(s=175\cdot10^6\) and \(s=50\cdot10^6\), respectively. Both left vectors match the previous right vectors exactly, and all \(65,610\) exact guards per patch pass. This gives the connected strict negative sign **\([0,14]\)**. The true gap to the separate high-width range beginning at 130 remains \((14,130)\).
+
+### Raw widths fourteen to 33/2
+
+The next [endpoint-locked patch](1400_1650/) keeps the \(\theta=14\) endpoint vector unchanged entry by entry and uses weights \(33-2\theta,2\theta-28\) with \(s=125\cdot10^6\). Independent cold replay verified the determinant endpoint tests and every one of the 65,610 exact Bernstein guards on the full closed patch. Thus the strict negative physical sign holds on **\([0,33/2]\)**; the gap \((33/2,130)\) to the separate high-width proof remains open.

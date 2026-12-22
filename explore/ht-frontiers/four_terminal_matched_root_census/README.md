@@ -28,3 +28,7 @@ The [born positive root](VANISHING_RATIO_LOCAL.md) is uniquely simple on its fix
 ### Full adjacent census at arbitrary vanishing rate
 
 The [adaptive nonpositive phase estimate](VANISHING_RATIO_NEGATIVE_BRIDGE.md) and [relative-error positive phase bridge](VANISHING_RATIO_ARBITRARY_AXIS.md) remove the former rate restriction for the full-axis statement. For every \(\lambda\to0\) on the stated joint path, including super-exponentially small ratios, there are exactly two simple real roots and both are positive. The older polynomial-rate proof remains a simpler subcase. No conclusion for \(\lambda\to\infty\) is inferred here.
+
+### Uniform two-parameter completion
+
+The [divergent-ratio proof](DIVERGENT_RATIO_AXIS.md) shows that when \(\lambda\to\infty\), \(\epsilon\to0^+\), and \(\delta\to0^+\), only the old simple positive root survives, without requiring \(\log(1/\delta)\sim1/\epsilon\). Together with the vanishing and compact ratio results, it gives the [complete six-row phase census in a common two-parameter rectangle](JOINT_RECTANGLE_CENSUS.md). There is no rate condition coupling \(\epsilon\) and \(\delta\) within this rectangle. Its cutoff is existential, not numerical; the theorem is for this graph and joint corner, not arbitrary paths with \(\eta\le1/6\) or nonreal roots.
