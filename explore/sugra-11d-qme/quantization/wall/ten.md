@@ -33,3 +33,39 @@ The relation at order nine contains $T H_8$. Thus it does not generally make $H_
 ## What the integrated trace comparison gives
 
 If the joint insertion admits a closed lift to formal skew traces through seven vector arguments, lift the reflection-even restriction of $H_{10}$ as a cochain in that range. The current substitution on the two remaining $d_0$-closed bulk terms has a closed formal representative by the current identity. The error in the lifted equation is a cocycle of degree twenty-five in the kernel of evaluation. By the [integrated calculation](paths/higher/integrated.md) it has a primitive in that kernel. Subtracting the primitive gives the formal equation with the prescribed joint insertion. This step therefore adds no further ambiguity to the ten- and nine-current projection tests. It does not by itself provide the closed lift of the insertion.
+
+## Reduction to the eighth wall equation
+
+Suppose we have a joint solution through determinant eight in the [strict wall complex](heat.md). This suffices to solve the nine-field-strength equation at sixth order. The proof requires no ninth wall counterterm on all exceptional colours.
+
+**Choosing the ninth bulk term.** Compute the ninth defects for this choice at eight. Since $H_8=R_8=0$, the equation is $dH_9+\Phi(R_9)=0$ without an earlier insertion. Use the [degree-twenty-three kernel comparison](paths/nine.md#consequence-for-the-bulk) to remove the entire bulk defect. Recompute $H_9$. It is now an actual exceptional cocycle of degree twenty-two.
+
+On the reflection-even skew restriction, the discrepancy of any trace lift lies in the same degree-twenty-three kernel. Subtract a kernel primitive to obtain a closed formal lift. Use the [cyclic comparison](paths/fifth.md#the-change-of-the-eighth-bulk-input) to write it up to a boundary in the two closed currents $D,C_4$ and the vectors. Each pair of multiplicities is separately transport closed. Invert the current substitution on the part containing only metric two-forms and vectors. As in the [seventh-order calculation](full-seven.md#a-closed-change-of-the-bulk-input), this uses the shift by the gravitational two-form, now with
+$$
+                   t^{h+w-3}t^w=t^{19},\qquad h+2w=22 .
+$$
+Add the cancelling closed bulk term at nine. It leaves $R_9=0$. Recompute higher defects with this change.
+
+**Both internal blocks.** As in the [eighth-order construction](paths/fifth.md#keeping-the-internal-spinors), extend the evaluated pure primitive by projection onto the skew gauge slots and subtract its full order-zero differential from $H_9$. In the consistency equation this just changes $H_{10}$ by a cochain, by $dT+Td=0$ with the sign of the [left insertion](inserted.md#consistency-through-five-vectors). Retain the changed spinor Hessian. The resulting reflection-even restriction has a formal representative $P$ with a fourth trace in each monomial. The [two-spinor comparison](paths/spin-nine/#passing-to-actual-spinor-coefficients) supplies its partner $Z$ with
+$$
+                    dP=0,\qquad d_S Z+\beta P=0\pmod{f\ge7}.
+$$
+In particular the outgoing vector equation at eight is available. Set $V=T(P,Z)$. It includes the full even half-spinor trace. By the [formal identity](paths/spin-contact.md) and the [two projections](paths/spin-nine/contact.md),
+$$
+               dV=0,\qquad \pi_{10}V=dU_{10},\qquad \pi_9V=dU_9
+$$
+through seven vectors. The primitives here are formal traces. The closed lift is obtained before taking either projection. There is no second-order insertion since $H_8=0$.
+
+**Two successive bulk changes.** Reapply the [first two components](#the-first-two-components) with this ninth-order choice. In the quotient through seven vectors the lift of the remaining equation has a closed trace error of degree twenty-five. Remove it by the [integrated trace comparison](paths/higher/integrated.md#return-to-the-trace-kernel). At five vectors only $R_{10,5}$ with ten gauge currents enters. In fact the projection to ten cyclic factors throughout the quotient gives
+$$
+            d(\pi_{10}\widetilde H+U_{10})=-\Phi_D(R_{10,5}),
+$$
+where $\widetilde H$ is the corrected lift and $\Phi_D$ retains the gauge parts of all currents. The gravitational replacement in this bulk term gives just nine gauge currents and does not enter this projection. By the [free-current comparison](projection.md#returning-to-the-bulk) there is a polynomial primitive with four vectors on ten arbitrary closed two-forms. Change the tenth bulk term with the cancelling sign, so $R_{10,5}=0$.
+
+Recompute $H_{10}$, including the gravitational change at seven vectors, and repeat the lift. The lower pair has not changed. Now the nine-factor equation has only $-\Phi_D(R_{10,7})$ on the right and the same $U_9$ on the left. Its six-vector primitive removes $R_{10,7}$. Both transport equations at their specified vector degrees are unrestricted, since the transport differential increases vector degree by one. This solves the simultaneous truncation through power twelve and determinant order ten.
+
+**Physical coefficients.** Apply the [matching of the two higher primitives](../sixth.md#matching-the-two-higher-primitives) on this larger quotient. At power eight all counts are present. At power ten the available counts are $1,3,5,7,9,11$, so only the last count thirteen needs the extension at ordinary vector degree six. Include the changes induced by both generator flows at power twelve. After division by the coefficient of $u^2$ the counts there are $1,3,5,7,9$. In particular the ninth component is
+$$
+                 d_0(I_6)_9=-(R_6)_9-d_2(I_6)_7 ,
+$$
+where $R_6$ is the physical [sum of seven insertions](../sixth.md). The assumption throughout this reduction is the joint eighth-order solution.

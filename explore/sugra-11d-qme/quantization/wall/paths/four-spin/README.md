@@ -71,3 +71,5 @@ $$
 $$
 
 Run `python3 -IB check.py | cmp - check.log` for the three-column minors and the decomposition.
+
+The fixed-order comparison on actual spinors holds for [four or more vectors](finite.md) and [three vectors](three.md) before including the operations that lower spinor order. Run the respective checks with the [spinor replay](../spin.sh).

@@ -23,6 +23,9 @@ echo 'Remaining two-spinor grades verified'
 python3 -IB marked-three/weights.py | cmp - marked-three/weights.log
 python3 -IB theta-contact.py | cmp - theta-contact.log
 python3 -IB four-spin/check.py | cmp - four-spin/check.log
+python3 -IB four-spin/finite.py | cmp - four-spin/finite.log
+python3 -IB four-spin/three.py | cmp - four-spin/three.log
+bash spin-nine/replay.sh
 echo 'Marked point weights, ordered theta and four-spinor checks verified'
 if [[ ${1:-} == --odd ]]; then
     bash odd-six/replay.sh | cmp - odd-six/replay.log

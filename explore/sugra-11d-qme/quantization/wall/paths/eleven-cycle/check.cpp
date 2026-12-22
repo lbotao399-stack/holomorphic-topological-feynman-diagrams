@@ -17,12 +17,12 @@ static_assert(P == 1009 || P == 1013);
 #ifndef TYPE
 #define TYPE 1
 #endif
-static_assert(0 <= TYPE && TYPE <= 5);
-constexpr int K = TYPE == 0 ? 4 : TYPE;
-constexpr int L = TYPE == 0 ? 2 : 0;
+static_assert(0 <= TYPE && TYPE <= 6);
+constexpr int K = TYPE == 0 ? 4 : (TYPE == 6 ? 2 : TYPE);
+constexpr int L = (TYPE == 0 || TYPE == 6) ? 2 : 0;
 constexpr int N = TYPE == 0 ? 8 : 7;
 constexpr int A =
-    TYPE == 0 ? 50 : (TYPE == 5 ? 1 : (TYPE == 2 || TYPE == 3 ? 10 : 5));
+    TYPE == 6 ? 55 : TYPE == 0 ? 50 : (TYPE == 5 ? 1 : (TYPE == 2 || TYPE == 3 ? 10 : 5));
 using Row = vector<pair<int, int>>;
 
 int inv[P];
@@ -135,6 +135,8 @@ struct Table {
     int a = mask(0, K), b = mask(K, K + L);
     if (a < 0 || b < 0)
       return -1;
+    if (TYPE == 6 && a > b)
+      swap(a, b);
     int z = pairid[a][b];
     int q = 0;
     if (t.q[0] >= 0) {
@@ -196,7 +198,7 @@ void tables() {
   for (int a = 0; a < 32; a++)
     if (__builtin_popcount(a) == K)
       for (int b = 0; b < 32; b++)
-        if (__builtin_popcount(b) == L) {
+        if (__builtin_popcount(b) == L && (TYPE != 6 || b >= a)) {
           array<int, K + L> d;
           int h = 0;
           for (int bits : {a, b})
@@ -315,11 +317,11 @@ void record(Row &r, const Table &tab, const Data &t, int k) {
 // substitution.
 struct Residual {
   vector<vector<uint16_t>> pivots, expansion;
-  vector<int32_t> col;
+  vector<int64_t> col;
   int rank = 0, m;
   void build(const Elim &a) {
     m = a.A.size() - a.rank;
-    assert(m * a.A.size() < 300000000 && m < 2000);
+    assert(m * a.A.size() < 500000000 && m < 3000);
     pivots.resize(m);
     expansion.resize(a.A.size());
     col.resize(m);
