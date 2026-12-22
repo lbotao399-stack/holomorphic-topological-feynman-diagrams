@@ -74,14 +74,30 @@ $$
 
 Indeed $P=5(m-3)$. For $w=m+1$ one has $w=(m-3)+4$ with the required parity and ordinary vector degree eight. For $w=m+3$ only the degree-six bound is needed. The next quadratic substitution has no vector left. Thus a common auxiliary bulk solution through determinant order nine suffices for order five, and through eleven for order six. Within the two-index truncation, the last determinant order in either assertion only needs the five-vector test at the target power, along with the lower powers. Equivalently one can solve the displayed tests directly on the calibrated branch without further wall equations. When a fifth solution extends the one through $w=7$, its new components cannot disturb the retained sixth equations. If lower choices are changed, the tests must be made on the new right sides. Before order five is solved there is no assertion that the entire sixth residual is closed.
 
-### A smaller test for the fifth equation
+The two tests at $n=9$ are independent for fixed choices through $n=8$. In fact, even before solving order five, the only possible contribution from the fifth defect to the sixth Bianchi identity is its tree bracket with $J$. It starts at $n=9+1=10$. Consequently $(R_6)_7-d_2 C^{(6)}_5$ is already $d_0$-closed. The fifth solution at $w=9$ first enters the sixth residual at $w=9$, through the bracket with $J_1$.
 
-For the fixed lower choices put the class of
+### Allowing the earlier primitives to move
+
+There is an exact test even if the particular fifth-order choice through seven forms fails to extend. Keep $C$ and the earlier orders fixed and use ordinary cochains at weight $35$. The test for this choice is the class
 $$
- (R_5)_9-d_2 C^{(5)}_7
- \quad\text{in}\quad H^{10}(d_0)_{35,9}
+ [(R_5)_9-d_2 C^{(5)}_7]\in H^{10}(d_0)_{35,9}
 $$
-by the translation comparison. It suffices to test it on the open where the constant form $f$ has rank two or four, deleting from rank two the following loci, with $D,B$ as in the [support calculation](../../curvature-coupling/fourth-order/affine/GLOBAL.md).
+under the translation comparison. It lies in the kernel of $d_2$ to $H^9(d_0)_{35,11}$, since applying $d_2$ gives $-d_0(R_5)_{11}$. One may first take the quotient by
+$$
+ d_2 H^{11}(d_0)_{35,7}.
+$$
+Indeed adding a closed seven-form component to the primitive leaves all equations through seven forms unchanged. If the quotient class vanishes, use that change and then solve at nine forms and apply the extension theorem. At order six the contributions of this change first occur in $\{J,C^{(5)}\}$ at $n\ge 1+8=9$, above the simultaneous cut.
+
+To allow **all** fifth-order changes, replace the last image by the image of the connecting map
+$$
+ H^{18}(Q_1,\ 1\le w\le7)_{35}\ \longrightarrow\ H^{10}(d_0)_{35,9},
+ \qquad [Z]\longmapsto [d_2 Z_7].
+$$
+Use the complex of odd counts modulo the higher counts. This is the exact sequence obtained by adjoining just count nine. Concretely $d_0Z_7=-d_2Z_5$ implies $d_0d_2Z_7=0$, and a change $Z\mapsto Z+Q_1Y$ changes the image by $-d_0d_2Y_7$. Any other simultaneous solution through seven differs by such a truncated cocycle. Thus **vanishing modulo this full image is necessary and sufficient** for fifth-order existence with the specified lower orders, irrespective of any higher wall equation. Changes below count seven may require recomputing the partial sixth-order primitive.
+
+### Testing on the regular part of the rank-two locus
+
+For any fixed choice it suffices to test the nine-form class on the open where the constant form $f$ has rank two or four, deleting from rank two the following loci, with $D,B$ as in the [support calculation](../../curvature-coupling/fourth-order/affine/GLOBAL.md).
 
 1. The rank of $(dD)_0$ is at most two.
 2. At rank three, $\det B$ and its derivative along the singular surface both vanish.
