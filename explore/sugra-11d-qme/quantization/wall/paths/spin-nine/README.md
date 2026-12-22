@@ -2,7 +2,7 @@
 
 In the [Clifford evaluation kernel](../clifford.md), take total degree twenty-three and derivative weight $45+h$ with $h$ positive vector arguments. In the associated graded for $f=m-l$, the Clifford degree is $2m$ and $l$ is the order in the second spinor momentum. Only odd $f\le5$ enter the scalar spin trace of the one-loop derivative. The effective gauge degree after the two spinor slots is $21-h$.
 
-The kernel of evaluation modulo $f\ge7$ has zero cohomology in total degree twenty-three. This holds on the full vector complex. To solve through seven vectors by this argument keep the outgoing equation through eight. The [first resolution family](../spin-kernel.md#resolving-the-covariants) at seven vectors reduces to the following point coefficients, where $E$ is the space of the five first-jet directions:
+The evaluation kernel has zero cohomology in total degree twenty-three. We prove this first modulo $f\ge7$. The [two highest Clifford grades](high.md) complete the kernel calculation. The kernel statement holds on the full vector complex. A reflection-odd pure input still requires a separate check before using the full conclusion in the coupled equation. To solve through seven vectors by this argument keep the outgoing equation through eight. The [first resolution family](../spin-kernel.md#resolving-the-covariants) at seven vectors reduces to the following point coefficients, where $E$ is the space of the five first-jet directions:
 $$
          (\det E)^2\otimes\operatorname{Sym}^2(\Lambda^2 E),
                 \qquad (\det E)^3 .                                  \tag{1}

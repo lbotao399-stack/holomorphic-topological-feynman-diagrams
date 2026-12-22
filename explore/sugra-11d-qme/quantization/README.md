@@ -86,6 +86,20 @@ Test 6 contributes at most 0.10. On the route through the [smaller exceptional m
 | 9 | Extend it through six vectors |
 | 10 | Prove formal closure of the joint insertion through seven vectors, retaining every internal colour |
 
+### The twenty- and twenty-one-letter kernel tests
+
+Keep the endpoints 39.52, 39.53 and 39.54. For each of the last two letter counts the following five tests together contribute 0.01, in steps of 0.002. Use the [additional positive types](wall/minimal/README.md#relation-quotients-and-remaining-tests) after removing the earlier comparisons, 57 at twenty letters and 39 at twenty-one. Each calculation must cover the entire indicated support. A joint proof may establish several tests at once. Finish the twenty-letter test before adding credit for twenty-one.
+
+| Test | Requirement on the specified support |
+|---|---|
+| 1 | Prove the action bounds and injectivity on the bare $(5,5,5)$ factor by the [three-row projection](wall/three21/) |
+| 2 | Separate both bare two-row factors $(6,6),(10,4)$ by formal cyclic projections, including all substitutions and the action quotients |
+| 3 | In an actual relation remove all contributions with at least eighteen initial slots modulo the nineteen-letter relation |
+| 4 | Remove the mixed tetrahedron and double octic modulo the seventeen-letter relation and show that the remaining formal restriction vanishes |
+| 5 | Separate the remaining products, including external metrics and any overlaps of lower signatures, and prove the integrated kernel vanishing on the full support |
+
+At twenty-one the [twenty-slot test](wall/first21/) forms part of test 3. The nonzero [lower projection](wall/lower66/) is available in test 2. Neither gives credit for an incomplete test.
+
 ## The equation at registration
 
 Write $g$ for the cubic coupling, $\hbar$ for the loop parameter, $u=\hbar^2$ and $\lambda$ for the coefficient of the five-field curvature interaction $J$. Use the branch with zero one-loop correction. The [class comparison](../curvature-coupling/third-order/comparison.md) requires
@@ -110,7 +124,7 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 39.52/100. Last complete order 35/100.** Tests 1 through 5 of the [next equation](wall/ten.md) are proved. The [scalar calculation](wall/paths/higher/integrated.md) closes the trace comparison at determinant ten. The [eighteen-letter comparison](wall/bracket18/) proves the first check for the joint lower wall insertion. The [nineteen-letter comparison](wall/lower19/) proves the second check on 137 types. Its next kernel condition is at twenty letters. The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
+**Current subscore 39.522/100. Last complete order 35/100.** Tests 1 through 5 of the [next equation](wall/ten.md) are proved. The [scalar calculation](wall/paths/higher/integrated.md) closes the trace comparison at determinant ten. The [eighteen-letter comparison](wall/bracket18/) proves the first check for the joint lower wall insertion. The [nineteen-letter comparison](wall/lower19/) proves the second check on 137 types. The [three-row calculation](wall/three21/) proves the first of the five tests at twenty letters. The other four remain open. The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
 
 | Score | Field strengths | Vectors in the defect | Evidence |
 |---:|---:|---:|---|

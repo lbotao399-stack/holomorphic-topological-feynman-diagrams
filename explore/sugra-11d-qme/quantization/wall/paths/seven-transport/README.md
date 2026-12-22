@@ -10,7 +10,7 @@ $$
        \qquad\text{or}\qquad
        \lambda=(7,7,7,5,5).                                      \tag{1}
 $$
-The proof uses the action on just one momentum at a time. An extra unrestricted momentum in the final contraction requires a polynomial extension argument.
+The [two-row argument](two.md) extends (1) to the full range $5\le n\le\lambda_1\le12$. The proof of (1) uses the action on just one momentum at a time. An extra unrestricted momentum in the final contraction requires a polynomial extension argument.
 
 ## Relative representatives and the contraction equations
 

@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 -IB first.py | cmp - first.log
+python3 -IB high.py | cmp - high.log
 python3 -IB contact.py | cmp - contact.log
 if [[ ${1:-} == --current ]]; then
     work=$(mktemp -d)
