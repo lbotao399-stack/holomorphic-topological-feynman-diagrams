@@ -32,3 +32,28 @@ The [interpolation](table.py) solves the square system at each weight, checks tw
 In the [table](high.txt) each row gives the initial shape, sorted trace lengths and one exponent triple for each trace, in base 36, followed by the decimal coefficient modulo $1009$. Thus the row beginning **b52 864 521 501 130** uses blocks of lengths eight, six and four with exponent triples $(5,2,1),(5,0,1),(1,3,0)$.
 
 Run `bash replay.sh | cmp - high.txt` with Python 3, NumPy, python-flint and a C++17 compiler.
+
+## Mixed tetrahedron at degree sixteen
+
+For the [sixteen-slot tetrahedron](../seventeen/mixed.md#the-polynomial) take the fourth power of the same determinant times the first root evaluated twice on $X$ and each other root once on $X$. The total length is sixteen, so the trace products have at most eight blocks and no lift choice enters at this degree. With the same doubled roots and suppressed common factor, the [mixed table](mixed.txt) has 1849 nonzero coefficients out of 2481 before discarding metrics. The remaining signatures and counts are
+$$
+           (8,4,4):63,\qquad (6,6,4):63,\qquad (4,4,4,4):42 .
+$$
+The single coefficient on three pure blocks is $578$. For the coefficient of $t^2$ after $X\mapsto X+tY$, the blocks $(6,0,0),(2,4,0),(0,0,4)$ give $725$ on three disjoint supports. No other blocks of that length give three pure supports in this coefficient. Including the trace factor two on each gives
+$$
+          8\cdot578=588,\qquad 8\cdot725=755\quad\bmod 1009 ,
+$$
+in agreement with the [first](../old18/README.md#the-tetrahedron-coefficient) and [second](../bracket18/README.md#the-second-tetrahedron-signature) disjoint-support calculations.
+
+Run **bash replay.sh --mixed | cmp - mixed.txt** for all three signatures with their relative coefficients.
+
+## Two initial colours at degree fourteen
+
+For the symmetric adjoint trace use the fourteenth power of each doubled root. For the [octic pairing](../../../../type-i/exceptional/pair104.md) take the [two-root formula](../pairs18/) with both initial trace lengths eight and four skew pairs. In terms of roots $\alpha,\beta$, with doubled evaluations $x_\alpha=2\alpha(X)$ and $y_\alpha=2\alpha(Y)$, its summand is
+$$
+       (\alpha,\beta)(x_\alpha y_\beta-y_\alpha x_\beta)^4
+                              x_\alpha^3 x_\beta^3 .
+$$
+This has the required two-row weight by the four alternating pairs. The [fourteen-letter table](fourteen.txt) keeps the same averaging and trace convention as above. The symmetric trace has 15 nonzero entries in a basis of size 15 and the octic pairing has 112 in a basis of size 117. After discarding metrics the respective counts are four and nineteen. The coefficient of the pure fourteenth trace is $458$ and that of the pure ten and four blocks on the highest two-row input is $339$ modulo $1009$.
+
+Run **bash replay.sh --fourteen | cmp - fourteen.txt** to check both sets.

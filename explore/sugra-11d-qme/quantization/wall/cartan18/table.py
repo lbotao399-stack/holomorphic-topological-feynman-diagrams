@@ -9,7 +9,16 @@ from subprocess import check_output
 import numpy as np
 from flint import nmod_mat
 
-WEIGHTS = ((18, 0, 0), (15, 3, 0), (13, 5, 0), (12, 6, 0), (11, 5, 2))
+WEIGHTS = (
+    (18, 0, 0),
+    (15, 3, 0),
+    (13, 5, 0),
+    (12, 6, 0),
+    (11, 5, 2),
+    (8, 4, 4),
+    (14, 0, 0),
+    (10, 4, 0),
+)
 P = 1009
 
 
@@ -65,7 +74,7 @@ def solve(w, exe):
     rng = Random(201826)
     N = n + 12
     pts = [tuple(rng.randrange(P) for _ in range(24)) for _ in range(N)]
-    power = 7 if w[-1] else w[1]
+    power = (0, 3, 5, 6, 7, 8, 14, 4)[WEIGHTS.index(w)]
     inp = "\n".join(" ".join(map(str, (power,) + row)) for row in pts)
     y = list(map(int, check_output([exe], input=inp.encode()).split()))
     assert len(y) == N
@@ -85,9 +94,15 @@ def solve(w, exe):
     answer = [int(v) for v in system.solve(nmod_mat(n, 1, y[:n], P)).entries()]
     assert (mat.T @ np.array(answer) % P == y).all()
     coeff = dict(zip(basis, answer))
-    assert n == (29, 220, 438, 556, 2863)[WEIGHTS.index(w)]
+    assert n == (29, 220, 438, 556, 2863, 2481, 15, 117)[WEIGHTS.index(w)]
     for j in (1, 2):
         raise_label(coeff, j)
+    if w == (8, 4, 4):
+        assert 8 * coeff[((8, 0, 0), (0, 4, 0), (0, 0, 4))] % P == 588
+        assert 8 * coeff[((6, 0, 0), (2, 4, 0), (0, 0, 4))] % P == 755
+        assert Counter(
+            tuple(map(sum, B)) for B, num in coeff.items() if num and sum(B[-1]) > 2
+        ) == {(8, 4, 4): 63, (6, 6, 4): 63, (4, 4, 4, 4): 42}
     print(
         labels(w), len(basis), sum(a != 0 for a in answer), file=sys.stderr, flush=True
     )
@@ -98,5 +113,7 @@ def solve(w, exe):
 
 if __name__ == "__main__":
     assert __debug__
-    for weight in WEIGHTS:
+    options = {"--mixed": WEIGHTS[5:6], "--fourteen": WEIGHTS[6:]}
+    assert len(sys.argv) in (2, 3)
+    for weight in options[sys.argv[2]] if len(sys.argv) == 3 else WEIGHTS[:5]:
         solve(weight, sys.argv[1])

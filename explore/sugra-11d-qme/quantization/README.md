@@ -88,7 +88,7 @@ Test 6 contributes at most 0.10. On the route through the [smaller exceptional m
 
 ### The twenty- and twenty-one-letter kernel tests
 
-Keep the endpoints 39.52, 39.53 and 39.54. For each of the last two letter counts the following five tests together contribute 0.01, in steps of 0.002. Use the [additional positive types](wall/minimal/README.md#relation-quotients-and-remaining-tests) after removing the earlier comparisons, 57 at twenty letters and 39 at twenty-one. Each calculation must cover the entire indicated support. A joint proof may establish several tests at once. Finish the twenty-letter test before adding credit for twenty-one.
+Keep the endpoints 39.52, 39.53 and 39.54. For each of the last two letter counts the following five tests together contribute 0.01, in steps of 0.002. Use the [additional positive types](wall/minimal/README.md#relation-quotients-and-remaining-tests) after removing the earlier comparisons, 57 at twenty letters and 39 at twenty-one. Each calculation must cover the entire indicated support. The [one-vector shear proof](wall/sixshear/) handles five of the 57 independently of colour multiplicity, leaving 52 for the cyclic calculations. A joint proof may establish several tests at once. Finish the twenty-letter test before adding credit for twenty-one.
 
 | Test | Requirement on the specified support |
 |---|---|
@@ -124,7 +124,7 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 39.522/100. Last complete order 35/100.** Tests 1 through 5 of the [next equation](wall/ten.md) are proved. The [scalar calculation](wall/paths/higher/integrated.md) closes the trace comparison at determinant ten. The [eighteen-letter comparison](wall/bracket18/) proves the first check for the joint lower wall insertion. The [nineteen-letter comparison](wall/lower19/) proves the second check on 137 types. The [three-row calculation](wall/three21/) proves the first of the five tests at twenty letters. The other four remain open. The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
+**Current subscore 39.524/100. Last complete order 35/100.** Tests 1 through 5 of the [next equation](wall/ten.md) are proved. The [scalar calculation](wall/paths/higher/integrated.md) closes the trace comparison at determinant ten. The [eighteen-letter comparison](wall/bracket18/) proves the first check for the joint lower wall insertion. The [nineteen-letter comparison](wall/lower19/) proves the second check on 137 types. The [three-row calculation](wall/three21/) and [both two-row projections](wall/lower21/) prove the first two tests at twenty letters. The [external-metric calculation](wall/products21/) separates the remaining products once the full formal trace identity is obtained. The last three tests await the actual relation calculation. The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
 
 | Score | Field strengths | Vectors in the defect | Evidence |
 |---:|---:|---:|---|

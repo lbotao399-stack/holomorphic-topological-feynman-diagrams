@@ -62,9 +62,9 @@ int eval(int t, const array<Root, 3> &xyz) {
     y[i] = dot(roots[i], xyz[1]) % p;
     z[i] = dot(roots[i], xyz[2]) % p;
   }
-  if (t == 0) {
+  if (t == 0 || t == 14) {
     for (auto &row : x)
-      out += row[18];
+      out += row[t == 14 ? 14 : 18];
   } else if (t <= 6) {
     for (int i = 0; i < 240; i++)
       for (int j = 0; j < 240; j++) {
@@ -72,13 +72,13 @@ int eval(int t, const array<Root, 3> &xyz) {
         if (!w)
           continue;
         int c = (x[i][1] * y[j] - y[i] * x[j][1]) % p;
-        int v = mul(x[i][7 - t], x[j][11 - t]);
+        int v = mul(x[i][7 - t], x[j][(t == 4 ? 7 : 11) - t]);
         for (int h = 0; h < t; h++)
           v = mul(v, c);
         out += w * v;
       }
   } else {
-    assert(t == 7);
+    assert(t == 7 || t == 8);
     int c[240][240], a[240][240];
     for (int i = 0; i < 240; i++)
       for (int j = 0; j < 240; j++)
@@ -89,7 +89,12 @@ int eval(int t, const array<Root, 3> &xyz) {
         }
     for (auto [i, j, k] : chains) {
       int d = (c[i][j] * z[k] + c[j][k] * z[i] + c[k][i] * z[j]) % p;
-      out += mul(d, d) * mul(a[i][j], x[k][5]);
+      if (t == 7) {
+        out += mul(d, d) * mul(a[i][j], x[k][5]);
+      } else {
+        int square = mul(d, d);
+        out += mul(square, square) * mul(x[i][2], mul(x[j][1], x[k][1]));
+      }
     }
   }
   return int(out % p);
