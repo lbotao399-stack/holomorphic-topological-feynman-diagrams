@@ -117,3 +117,5 @@ $$
 Subtract the full pair boundary including the metric completion. The remaining triple is closed with the same spectator counts, so the test with $p=3$ removes it. This works with all variations of the primitive on its intact factors.
 
 Run the [replay](replay.sh) for the [rank record](replay.log). The finite linear maps on the constant and first-order slots use the same scaled divergence-free monomials as the [eight-vector calculation](../eight-transport/brackets.hpp). The integer and modular rank conventions are those of the [four-momentum replay](../pure-nine/#replay).
+
+The next [sourced doubleton equation](secondary.md#the-sourced-coefficient) has a degree-five transport test with six two-form currents. The [first polarization](low.md) and [second polarization](two-current.md) solve that test on the subcomplex with at most two differentiated currents. Their Taylor orders are unrestricted at the given weight.

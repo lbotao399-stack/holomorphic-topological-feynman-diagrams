@@ -17,7 +17,11 @@ constexpr int p0 = FOUR_FORM_MARK == 0 ? 0 : 1;
 constexpr bool symmetric_rows = false, upper_pair = false;
 constexpr int p0 = TYPE == 0 ? 3 : TYPE == 1 ? 2 : 0;
 #endif
-#ifdef FOUR_FORM_MARK
+#ifdef SINGLE_ACTIVE_DOUBLE
+static_assert(K == 2 || K == 3);
+constexpr bool passive = true;
+constexpr int n = 0, pot = 0;
+#elif defined(FOUR_FORM_MARK)
 constexpr int n = upper_pair ? 5 : 6, pot = FOUR_FORM_MARK == 0 ? 2 : 1;
 constexpr bool passive = false;
 #elif defined(TWO_PASSIVE_CURRENTS)
@@ -39,6 +43,13 @@ using Aux = array<int, 6>;
 using Fp = array<int, 4>;
 using Quads = array<Q, K + 1>;
 constexpr int max_ch = 10;
+#ifdef SINGLE_ACTIVE_DOUBLE
+constexpr bool single_row = true;
+constexpr int min_charge = 2;
+#else
+constexpr bool single_row = K == 4;
+constexpr int min_charge = K + 1;
+#endif
 
 struct Frame {
   Fp f{};
@@ -91,7 +102,7 @@ void init() {
             }
           }
   assert(qb.size() == 70 && cb.size() == 160);
-#if K == 4
+#if K == 4 || defined(SINGLE_ACTIVE_DOUBLE)
   permutations.emplace_back(Perm{0, 1, 2, 3, 4}, 1);
 }
 int d, sym;
@@ -252,13 +263,13 @@ struct Table {
       : mode(m), nq(K - m), offs(256 * aux.size(), -1),
         ix(binom[70][nq] * (mode == 2 ? 160 : 1), -1) {
     tuples({}, 0, 0, 0);
-    for (int i = K + 1; i <= 2 * K; ++i)
+    for (int i = min_charge; i <= 2 * K; ++i)
       for (auto &f : frames[i]) {
         int s = 1, b = basekey(f, s);
         offs[b] = ids.size();
         ids.resize(ids.size() + labels[i].size());
       }
-    for (int i = K + 1; i <= 2 * K; i++)
+    for (int i = min_charge; i <= 2 * K; i++)
       for (auto &f : sub[i])
         for (auto q : labels[i])
           orbit(make(f, q));
@@ -274,7 +285,7 @@ struct Table {
       for (int z = 0; z < (mode == 2 ? 160 : 1); z++) {
         t.c = z;
         int g = w + (mode == 2 ? cw[z] : 0);
-        if (g < K + 1)
+        if (g < min_charge)
           continue;
         assert(g <= 2 * K);
         int b = code(t);
@@ -378,7 +389,7 @@ struct Table {
 };
 template <class F>
 void action(const Data &t, int nq, bool cubic, int i, int j, int w, F emit) {
-#if K == 4
+#if K == 4 || defined(SINGLE_ACTIVE_DOUBLE)
   int r = t.a[0];
   assert(i >= 3);
   if (i == j)
@@ -450,16 +461,16 @@ void action(const Data &t, int nq, bool cubic, int i, int j, int w, F emit) {
       }
   }
 }
-// For K=4 only row four moves, and directions four and five form the GL2 pair.
+// The single-row calculation retains the GL2 action on labels four and five.
 template <class F> void low(const Data &t, int nq, Q q, int w, F emit) {
   int a = q[0], b = q[1], c = q[2];
-  if (a < (passive ? nv : 4) && (K != 4 || a == 3)) {
+  if (a < (passive ? nv : 4) && (!single_row || a == 3)) {
     action(t, nq, false, a, c, w,
            [&](auto &v, int z) { action(v, nq, false, a, b, z, emit); });
     if (a == b)
       action(t, nq, false, a, c, -w, emit);
   }
-  for (int r = (K == 4 ? 3 : 0); r < nv; r++) {
+  for (int r = (single_row ? 3 : 0); r < nv; r++) {
     auto u = t;
     u.f[r] = a;
     if (t.f[r] == b)
@@ -543,7 +554,7 @@ void bracket(const Table &G, Data t, Row &r) {
 }
 template <class F> void shear(const Table &A, F emit) {
   bool cub = A.mode == 2;
-  for (int g = K + 1; g < 2 * K; g++)
+  for (int g = min_charge; g < 2 * K; g++)
     for (auto &f : sub[g])
       for (auto &u : A.labels[g + 1])
         for (int j = 0; j < 4; j++) {
@@ -556,17 +567,18 @@ template <class F> void shear(const Table &A, F emit) {
             emit(r);
         }
 }
-// The only second-order shear relations needed are the commutator
-// relations at the top charge in the K=4 calculation.
+// Alternating sums of the shear cochain dimensions in positive degrees.
 int expected(const Table &A) {
-  int n1 = 0, n2 = 0;
-  for (int g = K + 1; g < 2 * K; g++)
+  int n1 = 0, n2 = 0, n3 = 0;
+  for (int g = min_charge; g < 2 * K; g++)
     for (unsigned i = 0; i < sub[g].size(); ++i) {
       n1 += 4 * A.labels[g + 1].size();
       n2 += 6 * A.labels[g + 2].size();
+      if constexpr (K == 3 && single_row)
+        n3 += 4 * A.labels[g + 3].size();
     }
 
-  return n1 - n2;
+  return n1 - n2 + n3;
 }
 void prep(const Table &H, const Table &F, const Table &G, Sparse &el,
           ofstream *out = nullptr) {
@@ -591,7 +603,7 @@ void prep(const Table &H, const Table &F, const Table &G, Sparse &el,
   });
   cout << " H " << H.vars << " F " << F.vars << " G " << G.vars << " shear "
        << inc.rank;
-  if (K == 4)
+  if (single_row)
     assert(inc.rank == expected(F) + expected(G));
   // Handle cubic exchange after subtracting F.
 

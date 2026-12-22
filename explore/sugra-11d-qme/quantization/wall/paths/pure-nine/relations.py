@@ -71,13 +71,13 @@ def blocks(n, h):
         yield [x for _, x in sorted(g)]
 
 
-def kernel(T):
+def kernel(T, cap=45):
     pivots = {}
     for t in T:
         B = relation(t)
         H = Counter({t: 1})
         while B:
-            if len(B) > 45 or len(H) > 45:
+            if len(B) > cap or len(H) > cap:
                 break
             e = min(B)
             if e not in pivots:
@@ -99,8 +99,10 @@ def kernel(T):
             yield sorted((t, x // g) for t, x in H.items())
 
 
-def main(n):
-    for h in range(2 * n, n - 1, -1):
+def main(n, min_charge=None):
+    if min_charge is None:
+        min_charge = n
+    for h in range(2 * n, min_charge - 1, -1):
         total = Counter()
         for group in blocks(n, h):
             total["inputs"] += len(group)
@@ -122,4 +124,4 @@ if __name__ == "__main__":
     assert __debug__
     n = int(sys.argv[1])
     assert n in (3, 4)
-    main(n)
+    main(n, int(sys.argv[2]) if len(sys.argv) == 3 else None)

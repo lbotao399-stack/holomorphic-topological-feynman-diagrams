@@ -8,10 +8,17 @@ constexpr int minCharge = 6;
 #endif
 int qw[70], cw[160];
 void charge() {
+#ifdef TWO_VERTICAL
+  for (int i = 0; i < 70; i++)
+    qw[i] = Q.v[i].p[3] + Q.v[i].p[4] - (Q.v[i].out >= 3);
+  for (int i = 0; i < 160; i++)
+    cw[i] = C.v[i].p[3] + C.v[i].p[4] - (C.v[i].out >= 3);
+#else
   for (int i = 0; i < 70; i++)
     qw[i] = Q.v[i].p[4] - (Q.v[i].out == 4);
   for (int i = 0; i < 160; i++)
     cw[i] = C.v[i].p[4] - (C.v[i].out == 4);
+#endif
 }
 int eta[916895], sigma[70][12880], eps[70][160][70];
 int sym(int i, int j) {
@@ -98,8 +105,12 @@ void etaTest() {
             g.add(r);
             rows++;
           }
+#ifdef TWO_VERTICAL
+  assert(g.rank == n && b.rank == 78 && a.rank == 135);
+#else
   assert(g.rank == n && b.rank == (minCharge == 5 ? 74 : 10) &&
          a.rank == (minCharge == 5 ? 144 : 16));
+#endif
   cout << "eta vars " << n - n0 << " + " << n0 << " tests " << rows
        << " jacobi " << a.rank << " in " << b.rank << " residual " << n - g.rank
        << endl;
@@ -157,7 +168,11 @@ void symtest() {
               g.add(r);
               rows++;
             }
+#ifdef TWO_VERTICAL
+  assert(g.rank == n && a.rank == 1164);
+#else
   assert(g.rank == n && a.rank == (minCharge == 5 ? 720 : 144));
+#endif
   cout << "sym vars " << n << " tests " << rows << " in " << a.rank
        << " residual " << n - g.rank << endl;
 }
