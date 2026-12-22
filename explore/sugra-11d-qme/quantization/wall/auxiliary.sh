@@ -33,5 +33,7 @@ PY
 if [[ "$*" == "--large" ]]; then
     bash support20/replay.sh | cmp - support20/replay.log
     echo 'scalar comparison passed'
+    bash h119/replay.sh | cmp - h119/replay.log
+    echo 'one-vector comparison passed'
     bash compatible.sh
 fi

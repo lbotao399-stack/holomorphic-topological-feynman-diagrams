@@ -2,6 +2,7 @@
 #include <array>
 #include <cassert>
 #include <cstdint>
+#include <limits>
 #include <numeric>
 #include <string>
 #include <unordered_map>
@@ -67,6 +68,7 @@ struct Hash {
   }
 };
 using Word = unsigned;
+static_assert(numeric_limits<Word>::digits >= 32);
 using Block = array<Word, 10>;
 using Position = array<Block, 2>;
 
@@ -99,6 +101,7 @@ struct Plan {
 struct Young {
   vector<int> lab, base, ht;
   Young(string s) {
+    assert(!s.empty() && s.size() <= 8);
     for (int j = 0; j < digit(s[0]); ++j) {
       base.push_back(lab.size());
       int h = 0;
@@ -107,7 +110,15 @@ struct Young {
           lab.push_back(++h);
       ht.push_back(h);
     }
-    assert(s.size() <= 3 && lab.size() >= 12 && lab.size() <= 19);
+    assert(lab.size() >= 12 && lab.size() <= 19);
+    // The longest allowed word still occupies eight nibbles. Bound the
+    // column permutations times at most 32 masks before signed addition.
+    int count = 32;
+    for (int h : ht)
+      for (int j = 2; j <= h; j++) {
+        assert(count <= numeric_limits<int>::max() / j);
+        count *= j;
+      }
   }
 
   using Key = array<Word, 16>;
@@ -490,6 +501,7 @@ struct Rank {
   }
 };
 
+#ifndef CYCLIC19_LIBRARY
 int main() {
   int m, target;
   string shape;
@@ -523,3 +535,4 @@ int main() {
   }
   assert(cin.eof());
 }
+#endif

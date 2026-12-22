@@ -57,3 +57,10 @@ for q, test, t in [
         sum(d.values()),
     )
 assert not rows
+
+from two8 import two
+
+for q, test in [(20, two), (21, one), (22, scalar)]:
+    a = [v for v in partitions(q) if test(v)]
+    assert max(map(len, a)) <= 8
+    print(q, "support", len(a), "maximum height", max(map(len, a)))
