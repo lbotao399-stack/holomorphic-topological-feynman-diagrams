@@ -28,7 +28,7 @@ The [orthogonal trace kernel](kernel/) has zero gauge cohomology at the first tw
 
 The [full seventh wall equation](full-seven.md) is also solved. The [nineteen-letter diagonal action](action/marked/) removes the last unrestricted action kernel needed in the gauge comparison. The [actual colour comparison at seventeen](seventeen/) has a single relation, whose [Lie substitutions](descents/) inject through nineteen. The [scalar](support/) and [one-vector](h1/) calculations test the next two lengths. The latter uses the [four-coordinate frame](scalar-one.md) and [compatibility of the cubic shears](descendant.md).
 
-The [eight-current calculation](eight.md) then solves the three bulk equations with one, three and five vector arguments at determinant order eight.
+The [eight-current calculation](eight.md) solves the three bulk equations with one, three and five vector arguments at determinant order eight. The [resolution by paths](paths/) now solves **all bulk components at determinant order eight**. At the point the first possible cohomology of the trace kernel occurs in gauge degree nineteen. After integration and vector transport the required degree-twenty-one group vanishes. The [last scalar differential](paths/determinant.md) is injective on twenty candidates. The new component with seven vectors and seven forms is needed at fifth curvature order. The eighth wall equation itself is a further condition.
 
 ## Replay
 
@@ -37,3 +37,5 @@ Run `bash replay.sh` here for the [sector checks](heat.log), [orientation and br
 The half-space calculation, sixth-order projection and horizontal Hamiltonian calculations were carried out by the independent reviewer `mt_orbit_review`, the colour comparison by `mt_five_review` and the extension and scalar shear calculations by `mt_scale_review`. The initial data and the return to the calibrated branch were separately checked against them.
 
 Run `bash higher.sh` for the subsequent determinant-order-seven checks, with Python 3.11 or later. The trace kernel calculation is by `mt_orbit_review`, the exceptional colour comparison by `mt_five_review`, and the scalar and one-vector shear exclusions by `mt_scale_review`. The diagonal action and substitutions in the exceptional relation are checked separately.
+
+Run `bash paths/replay.sh` to reproduce the determinant-order-eight scalar test.
