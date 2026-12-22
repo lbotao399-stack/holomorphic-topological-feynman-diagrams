@@ -14,6 +14,7 @@ for part in pair both; do
     (cd "triangular/$part" && sh replay.sh > "$out/$part.log" && cmp verify.log "$out/$part.log")
 done
 printf 'triangular current including mixed pairs verified\n'
+bash wall/replay.sh
 cd transverse
 clang++ -std=c++17 -O3 normal.cpp -o "$out/normal"
 "$out/normal" > "$out/normal.log"
