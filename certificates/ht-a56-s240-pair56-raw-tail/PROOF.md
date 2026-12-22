@@ -1,0 +1,13 @@
+# Signed transfer for pair 5–6
+
+Put t=1/s, E=7/800, y=1/g and z the limiting pure first-entry root, fixed by the shared primitives and errors. Let h be the simple physical upper height, Xi=(h-y)/t, A=h_t(0,z), L_r the true early fixed-row source, ell_r=-L_r', and Delta_r=L_r(z)-A. The high moving height entering the proof follows from 41/4<A<62/5, axial 0<h_tt(t,z)<29, and the broad high chart 0<-h_y/t<16/5. For y in [z-E,z] this gives 10<(h-z)/t<62/5+(29/2)/240+(16/5)E<13 and correlation 0<=(h-z)/t-A<.09. The narrow high chart can now be applied without circularity: 0<k=-h_y/t<3, -3.6<h_ty<0, 0<k_y<1. The two physical mixed roots have opposite endpoint residuals: at y=z high-minus-low <(29/2)/240-.81<0; at y=z-E it is >240E-1.12-7.26E>0. The derivative is -1/t-k+ell_r<0. The pinned pointwise low comparison at actual y6 gives y5<y6; no integer interpolation is needed.
+
+Checked entry/strip bounds: Delta5 in (.90,1.12), Delta6 in (.81,1.01), slope bounds (m5,M5)=(6.10,6.171), (m6,M6)=(7.18,7.26); G=L5(z)-L6(z)<.119. Curvatures are bounded by .62. Shared fixed-entry guard plus a shift of at most 2(.62)E gives 1.06<ell6-ell5<1.12, both at common positions and at the actual distinct crossing positions. Row6 bounds are independently transferred from the identical protected common family.
+
+Write delta_r=z-y_r, T_r=delta_r/t, P_r=delta_r', eta=y6-y5>0, D_r=1+t(k_r-ell_r), W=(h-z)/t-h_t, J_r=L_r(y_r)-L_r(z), F_r=h_t(t,y_r)-A. Implicit differentiation gives
+  D_r P_r=T_r+W_r=Delta_r+J_r-F_r.
+Thus 0<P_r, T5<1.150, P5<1.180, .736<T6<1.042, .665<P6<1.075. The shared high-source difference and 0<D5-D6<=1.12t, |W_y|<3.6 imply eta/t<.128 and -.006<eta_t<.139. All rational comparisons are independently checked in arithmetic.cjs; the lower bound on eta_t does not assume its sign.
+
+For S56=ell5(y5)P5-ell6(y6)P6 subtract its exact fixed-entry limit. Expand P_r-Delta_r=J_r-F_r+t(ell_r-k_r)P_r. The common-position slope gap integrated over [y6,z] and the distinct-position squared slope gap give negative contribution -lambda(m5+m6)(T6+P6)t. Their excess terms contribute at most M5^2(eta/t+positive_part(eta_t))t. Since F5>=F6>=0, the heating part is at most L(29+3.6T6)t. Signed k contribution is at most [3LP6+E M5 P6+3M5 positive_part(-eta_t)]t. The entry-slope shifts are bounded above by .62(T5*1.12+T6*1.01)t. The exact directed sum is 129970715663/4000000000<32.5.
+
+At t=0 the verified paired upper bound across all 58 active leaves is -1288518146692756351807390983/2^92 < -.26. It uses physical true low roots, identical shared affine primitives, signed u6-u5=-1/30 and exact divided differences; the limiting root equality P0(z)=0 is projected before interval bounding. Therefore S56(t)<-.26+32.5/240=-299/2400, and dt/ds=-1/s^2 gives the result.
