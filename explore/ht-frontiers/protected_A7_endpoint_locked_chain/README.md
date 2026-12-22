@@ -43,3 +43,7 @@ The next [endpoint-locked patch](1400_1650/) keeps the \(\theta=14\) endpoint ve
 ### Endpoint lock through nineteen
 
 The [closed \([33/2,19]\) patch](1650_1900/) uses endpoint weights \(38-2\theta\), \(2\theta-33\) with \(s=125\cdot10^6\). Left endpoint continuity was checked entry by entry, and independent exact replay passed the determinant endpoint guards and all 65,610 sign gates. Strict negativity on this ray now holds throughout \([0,19]\); the unresolved middle gap is \((19,130)\).
+
+### Raw widths nineteen to twenty-six
+
+Independent exact replay passed both [\(19\le\theta\le22\)](1900_2200/) and [\(22\le\theta\le26\)](2200_2600/). The endpoint weights are \(22-\theta,\theta-19\) and \(26-\theta,\theta-22\); \(s=75\cdot10^6\) and \(s=100\cdot10^6\), respectively. Left endpoint vectors match the preceding right vectors entry by entry, with all determinant tests and 65,610 strict Bernstein guards checked per patch. The connected strict-negative interval is now **\([0,26]\)**. The gap \((26,130)\) to the independent right-tail proof is not covered.

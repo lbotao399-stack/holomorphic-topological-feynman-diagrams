@@ -36,3 +36,5 @@ The [divergent-ratio proof](DIVERGENT_RATIO_AXIS.md) shows that when \(\lambda\t
 ### Independent subcritical physical side
 
 For \(0<\eta\le1/6\) and sufficiently small \(\delta\), the [subcritical physical proof](SUBCRITICAL_AXIS.md) gives exactly one simple positive root on the whole real phase axis, uniformly in that \(\eta\) range. This includes the phase parameter \(\eta=1/6\) and does not use a supercritical limit argument. The \(\eta=0\) angular value is a limiting boundary, not a separately normalized physical claim.
+
+The [two-sided rectangle and signed old-root shift](TWO_SIDED_RECTANGLE.md) combine the independent physical proofs across \(\eta=1/6\). In addition to the count, the first physical phase correction of the old branch is strictly negative throughout \(|\eta-1/6|\le1/100\). The exact four-gate replay uses the pinned angular input and a compact root interval \((2,9/4)\), not a guessed root.
