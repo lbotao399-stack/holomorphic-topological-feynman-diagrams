@@ -375,15 +375,24 @@ struct System {
       finish();
     }
   }
-  void mixed(const Space &s, const Space &z) {
+  void mixed(const Space &s, const Space &z, bool wedge) {
     int slot = (int)s.L.size();
     for (size_t k = 0; k < s.terms.size(); ++k) {
       Term f = s.terms[k];
 
       for (int i = 0; i < 5; i++) {
         Term a = f;
-        a.T |= I(1) << (5 * slot + i);
-        addH(a, i, 1, 1, [&](Term t, int c) { put(k, 0, t, c); });
+        int c = 1;
+        if (wedge) {
+          int j = first(f.word(0));
+          if (i == j)
+            continue;
+          a.T |= I(1) << i;
+          c = sign(i > j);
+        } else {
+          a.T |= I(1) << (5 * slot + i);
+        }
+        addH(a, i, 1, c, [&](Term t, int c) { put(k, 0, t, c); });
       }
     }
     for (size_t k = 0; k < z.terms.size(); ++k)
@@ -397,7 +406,7 @@ struct System {
 int incoming(int p, Space x) {
   x.d--;
   x.m--;
-  assert(x.slack() == 0 && x.terms.empty());
+  assert(x.slack() <= 0 && x.terms.empty());
   x.fill();
   int width = x.terms.size();
   System test{p};
@@ -416,17 +425,25 @@ int incoming(int p, Space x) {
        << '\n';
   return highest;
 }
-void coupled(int p, int m, vector<int> L, int expected) {
-  Space s{8, m, 7, 0, L}, z{8, m, 6, 1, L};
-  z.L.push_back(1);
-  cout << "m " << m << " lengths " << L[0] << ' ' << L[1] << "\n";
+void coupled(int p, int m, vector<int> L, int expected, int n = 8,
+             bool wedge = false) {
+  Space s{n, m, 7, 0, L}, z{n, m, 6, 1, L};
+  if (wedge) {
+    assert(L[0] == 1);
+    z.L[0] = 2;
+  } else
+    z.L.push_back(1);
+  cout << "m " << m << " lengths";
+  for (int k : L)
+    cout << ' ' << k;
+  cout << "\n";
   int a = incoming(p, s), b = incoming(p, z);
   s.fill();
   z.fill();
   System sys{p};
   sys.equations(s, "usd");
   sys.equations(z, "us", s.terms.size());
-  sys.mixed(s, z);
+  sys.mixed(s, z, wedge);
   Sparse r(s.terms.size() + z.terms.size(), p);
   r.reduce(sys.rows, 16);
   assert(r.rank <= r.n - a - b);
@@ -437,10 +454,16 @@ void coupled(int p, int m, vector<int> L, int expected) {
        << endl;
   assert(r.rank == expected && r.n - a - b == r.rank);
 }
-int main() {
+int main(int argc, char **argv) {
   init();
   for (int p : {1009, 997}) {
     cout << "prime " << p << '\n';
+    if (argc == 2 && string(argv[1]) == "scalar") {
+      coupled(p, 3, {1}, 15204, 7, true);
+      coupled(p, 2, {2}, 29820, 7);
+      continue;
+    }
+    assert(argc == 1);
     coupled(p, 2, {2, 4}, 119962);
     coupled(p, 3, {1, 4}, 93418);
   }

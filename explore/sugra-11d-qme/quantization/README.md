@@ -57,6 +57,18 @@ Keep the nine-field-strength endpoint fixed. On the [determinant-ten route](wall
 | 9 | Obtain a simultaneous auxiliary bulk solution through determinant ten and auxiliary power twelve |
 | 10 | Match the physical corrections through fifth order and prove the nine-field-strength equation for that choice |
 
+### Inside the scalar test
+
+Test 4 contributes at most 0.10. Split it into ten checks of 0.01 each. Use the [no-cycle resolution](wall/paths/higher/cycles.md), with $\ell$ the endpoint excess and $m$ the number of omitted even-even singletons. Here $m$ is unrelated to the power of the auxiliary parameter. The end result required is the vanishing of the scalar obstruction after integration. Direct proof of that result completes the test, with no further credit for intermediate steps.
+
+| Check | Requirement |
+|---|---|
+| 1 | [Remove all higher endpoint terms before integration](wall/paths/higher/scalar.md) |
+| 2 | Compare the joining and translation operators simultaneously with the determinantal resolution |
+| 3 | Reduce the scalar integral to the endpoint equations with the translation variables eliminated |
+| 4 through 9 | Eliminate the remaining scalar classes at each of the six costs $6-m=0,1,2,3,4,5$ in the filtered equations, keeping every incoming and outgoing condition used |
+| 10 | Treat cost six and deduce the integrated trace comparison, including products and vector transport |
+
 ## The equation at registration
 
 Write $g$ for the cubic coupling, $\hbar$ for the loop parameter, $u=\hbar^2$ and $\lambda$ for the coefficient of the five-field curvature interaction $J$. Use the branch with zero one-loop correction. The [class comparison](../curvature-coupling/third-order/comparison.md) requires
@@ -81,7 +93,7 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 39.4/100. Last complete order 35/100.** Tests 1, 2, 3 and 5 of the [next equation](wall/ten.md) are proved. The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
+**Current subscore 39.41/100. Last complete order 35/100.** Tests 1, 2, 3 and 5 of the [next equation](wall/ten.md) and the first [scalar check](wall/paths/higher/scalar.md) are proved. The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
 
 | Score | Field strengths | Vectors in the defect | Evidence |
 |---:|---:|---:|---|
