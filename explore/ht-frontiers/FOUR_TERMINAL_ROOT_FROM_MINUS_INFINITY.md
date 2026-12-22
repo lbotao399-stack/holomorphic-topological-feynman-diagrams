@@ -78,3 +78,125 @@ The normalized equation is F(v,b,t)=s exp(−s) G(−s)=0 with s=v^−2. Use the
 In the cutoff contribution, write D(x)=D0+sqrt(x)W(x) near zero, where W analytic in x and the parameters, with W(0)=d. With x=v²y², the normalized equation contribution is ∫_0^(sqrt(η)/v)2y exp(−y²) [D0+v y W(v²y²)]dy. Choose a smooth even cutoff χ(z), equal to 1 for |z|≤sqrt(η)/2 and supported within |z|<sqrt(η); supply the D0 term over the whole half-line, and replace v y W(v²y²) by χ(vy) v y W(v²y²) integrated on y≥0. On v>0 the difference is flat with all relevant derivatives: integrals and moving-face terms have Gaussian suppressions already for y≥sqrt(η)/(2v), and every derivative costs at most polynomial powers of y and 1/v. This extended integral is manifestly smooth for positive or negative v by dominated differentiation: differentiating the smooth compact profile in vy costs polynomial powers of y times the fixed Gaussian. Its odd term is odd in v. Consequently F has smooth extension with F(0,b,t)=D0 and F_v(0,b,t)=a(b,t). The exact v-root on v>0 is unique by stationary sign/variation and matches the implicit branch. No analyticity in v through zero is asserted: a smooth Laplace asymptotic need not converge; the cutoff errors can have flat terms.
 
 At b=b_C(t), F=0 and F_v=a_C strictly negative uniformly; F_b=κ strictly positive uniformly. The smooth implicit function theorem gives v(δ,t), and compactness glues local branches with a common δ width (the exact root uniqueness also glues them). Taylor of v and v_b gives the displayed formulas; use ∂_bξ=2v^−3v_b. Equivalently, the compactified phase variable v crosses the boundary v=0 transversely, with exact slope −κ/a_C. This is a monotonicity result only for the incoming far-left root close to b_C, not for any other root or distant b.
+
+## Distinct inward motion of the two four-terminal phase transitions
+Independent rational replay; no density or center rerun. For t∈[.815,.81513], independently certified b_C(t)∈(47/40,19/16) is the point where D(0)=0 and the third root enters from ξ=−∞. The exact checker below gives
+−0.881294 ≤ b_C′(t) ≤ −0.405128.
+On the parameter rectangle containing b_C, the checker bounds C_t between −1.752119 and −.903623, C_b between −2.230464 and −1.988121, where C=AC+BC·m(q), and b_C′=−C_t/C_b. It uses angular moment coefficient positivity: 100 terms plus e=q^100/(1−q) bound D,N; e′ bounds their positive derivative tails. For m_q=(N′−m D′)/D use upper N′ at q_hi, lower m,D,D′ at q_lo; m_q≥0 by the previously proved covariance. Rational Bernstein treats AC_t,BC_t,AC_b,BC_b,BC on the actual rectangle. The directed upper m_q is .350089084. No assertion about analyticity of the entering phase at infinity follows from this time slope.
+
+By contrast b_f(t) is the finite double phase graph, defined locally from the pinned stationary value H(z,t,χ)=0; it starts at b_f(T*)=6/5 and moves inward near T* by b_f′=−H_t/H_b<0 (the pinned H_z<0 implies H_b>0). Within the certified overlap, the two transitions are separated by more than 60000/50003−19/16 > .0124 in b. No ordering of their speed magnitudes is inferred. Same direction in parameter space, different mathematical events: first is transverse passage through compactified ξ=−∞, second is real pair annihilation at finite ξ.
+
+Exact Python3/SymPy replay, no inputs:
+```python
+import sympy as s
+from fractions import Fraction as F
+from math import comb
+from itertools import product
+b,t,u,v=s.symbols('b t u v')
+bl,bh,tl,th=map(F,['1.175','1.1875','.815','.81513'])
+A=b*(b-1)*((b+5)*t*t+(10*b-2)*t-7*b-7)
+B=-b**3*(1+t)**2+b*b*(-12*t*t+10*t+6)+b*(15*t*t-18*t+7)+10*t*t-14*t
+def bern(P):
+ l,h,a,c=map(s.Rational,(bl,bh,tl,th))
+ Q=s.Poly(P.subs({b:l+(h-l)*u,t:a+(c-a)*v},simultaneous=True),u,v);d=Q.degree_list(); a=Q.as_dict()
+ vals=[sum(a.get((i,j),0)*s.Rational(comb(k,i),comb(d[0],i))*s.Rational(comb(m,j),comb(d[1],j)) for i in range(k+1) for j in range(m+1)) for k,m in product(*(range(j+1) for j in d))]
+ return F(min(vals)),F(max(vals))
+qlo=(1+1/bh)*tl/(1+tl);qhi=(1+1/bl)*th/(1+th)
+def moments(q):
+ w=[F(comb(2*j,j),4**j)**2 for j in range(100)]
+ def sums(A):
+  d=sum(a*q**j for j,a in enumerate(A));dp=sum(j*a*q**(j-1) for j,a in enumerate(A) if j)
+  return d,dp
+ D,Dp=sums(w);N,Np=sums([a*F(2*j+1,2*j+2) for j,a in enumerate(w)])
+ E=q**100/(1-q);Ep=100*q**99/(1-q)+q**100/(1-q)**2
+ return D,Dp,N,Np,E,Ep
+D,Dp,N,Np,E,Ep=moments(qlo); DD,DDp,NN,NNp,EE,EEp=moments(qhi)
+ml=N/(D+E); mh=(NN+EE)/DD
+mP=(NNp+EEp-ml*Dp)/D
+at,bt,B0=(bern(P) for P in (s.diff(A,t),s.diff(B,t),B));Ab,Bb=(bern(P) for P in (s.diff(A,b),s.diff(B,b)))
+assert at[1]<F('4.45') and bt[1]<F('-9.2') and B0[0]>0 and B0[1]<F('1.16')
+assert F('.60')<ml<mh<F('.61') and 0<mP<F('.40')
+assert (1+1/bl)/(1+tl)**2<F('.57')
+CT=F('4.45')-F('9.2')*F('.60')+F('1.16')*F('.40')*F('.57')
+assert CT==F('-.80552')
+print('directed m upper / derivative upper', (10**9*mh).__ceil__(),(10**9*mP).__ceil__(),'C_t upper',CT)
+
+# Signed intervals; m' >=0 by covariance, with m′ <= mP.
+qlt=(1+1/bh)/(1+th)**2; qht=(1+1/bl)/(1+tl)**2
+qbh=th/(1+th)/bl**2
+assert bt[1]<0 and Bb[0]>0
+Ctt=(at[0]+bt[0]*mh, at[1]+bt[1]*ml+B0[1]*mP*qht)
+Cbb=(Ab[0]+Bb[0]*ml-B0[1]*mP*qbh, Ab[1]+Bb[1]*mh)
+assert Ctt[1]<0 and Cbb[1]<0
+slo=-Ctt[0]/Cbb[1];shi=-Ctt[1]/Cbb[0]
+print('directed C_t,C_b,b_Cprime, 1e6',*[(int((10**6*l).__floor__()),int((10**6*h).__ceil__())) for l,h in (Ctt,Cbb,(slo,shi))])
+```
+Expected directed intervals ×10^6: C_t (-1752119,-903623), C_b (-2230464,-1988121), b_C′ (-881294,-405128).
+## Exact numerical envelope for inverse-square escape coefficient
+Independent exact scalar arithmetic; no density atlas, source or center replay. For every t∈[.815,.81513], the earlier uniform C_t<0 and the new directed signs at the b faces give 1.18556<b_C(t)<1.18565. The coefficient in ξ_esc=−Λ(t)(b−b_C)^−2(1+O(b−b_C)) satisfies
+0.002046968 ≤ Λ(t) ≤ 0.002070264.
+
+At x=0 the pinned finite-engine numerator and denominator reduce algebraically to Z(0)=32 b⁴(b−1)(1−t)(1+t)² and den(0)=−96 b²(b−1)(1+t)². Reproduce only this symbolic substitution by executing the prefix before Cbar= of the pinned `finite_base.py` in the [0.80 certificate](FOUR_TERMINAL_DISCRIMINANT_EIGHT_TENTHS.md) (SHA f7686fd499667cdf9eae6ce928e9a6827640f5d1cf21c1986a636956e1010998), and factor Z.subs(x,0) and den.subs(x,0); no checker dispatch involved. Thus d=2Z(0)/(den(0)√L(0))=−2b²(1−t)/(3√L(0)). Let W(q)=Σ μ_j²q^j, then I0=πW(q)/√L(0). In κ=−(b+1)I0 C_b/[96(b−t)(b−1)], the same √L cancels from (d Γ(3/2)/κ)², yielding
+Λ = [32 b² (b−1)(1−t)(b−t) / ((b+1) W(q) C_b)]² / π
+evaluated at b=b_C(t). C_b here is the derivative of AC+BC·m(q), not that of D0.
+
+The two selected b faces use monotonic t from the previous exact slope certificate; the directed left face is positive at the largest t, right face negative at smallest t. For the narrow correlated q range, Wallis100 controls W(q) and m(q), and termwise-positive derivative series with explicit geometric derivative errors control m_q. The last bound uses only rational product bounds; arctan Machin bounds are verified inside this checker. At those constants the Λ interval width is 0.000023296 (about 1.13% of its midpoint). Numerical values are exact rational outward enclosures, not measured uncertainty.
+
+```python
+import sympy as s
+from fractions import Fraction as F
+from math import comb
+from itertools import product
+b,t,u,v=s.symbols('b t u v')
+bl,bh,tl,th=map(F,['1.18556','1.18565','.815','.81513'])
+A=b*(b-1)*((b+5)*t*t+(10*b-2)*t-7*b-7)
+B=-b**3*(1+t)**2+b*b*(-12*t*t+10*t+6)+b*(15*t*t-18*t+7)+10*t*t-14*t
+def bern(P):
+ l,h,a,c=map(s.Rational,(bl,bh,tl,th))
+ Q=s.Poly(P.subs({b:l+(h-l)*u,t:a+(c-a)*v},simultaneous=True),u,v);d=Q.degree_list(); a=Q.as_dict()
+ vals=[sum(a.get((i,j),0)*s.Rational(comb(k,i),comb(d[0],i))*s.Rational(comb(m,j),comb(d[1],j)) for i in range(k+1) for j in range(m+1)) for k,m in product(*(range(j+1) for j in d))]
+ return F(min(vals)),F(max(vals))
+def moments(q):
+ w=[F(comb(2*j,j),4**j)**2 for j in range(100)]
+ def sums(A):
+  d=sum(a*q**j for j,a in enumerate(A));dp=sum(j*a*q**(j-1) for j,a in enumerate(A) if j)
+  return d,dp
+ D,Dp=sums(w);N,Np=sums([a*F(2*j+1,2*j+2) for j,a in enumerate(w)])
+ E=q**100/(1-q);Ep=100*q**99/(1-q)+q**100/(1-q)**2
+ return D,Dp,N,Np,E,Ep
+
+q=lambda b,t:(1+1/b)*t/(1+t)
+def cbfit(b,t):
+ D,P,N,Q,E,Ep=moments(q(b,t))
+ AA,BB=(F(p.subs({globals()['b']:s.Rational(b),globals()['t']:s.Rational(t)})) for p in (A,B))
+ assert BB>0
+ return AA+BB*N/(D+E),AA+BB*(N+E)/D
+L=cbfit(bl,th)[0];H=cbfit(bh,tl)[1]
+assert L>0>H
+print('C edge floors and ceilings ×1e9',(10**9*L).__floor__(),(10**9*H).__ceil__())
+D,Dp,N,Np,E,Ep=moments(q(bh,tl));DD,DDp,NN,NNp,EE,EEp=moments(q(bl,th))
+ml=N/(D+E); mh=(NN+EE)/DD
+pl=(Np-mh*(DDp+EEp))/(DD+EE)
+ph=(NNp+EEp-ml*Dp)/D
+assert 0<pl<ph and ml<mh
+Ab,Bb,B0=(bern(P) for P in (s.diff(A,b),s.diff(B,b),B))
+assert Bb[0]>0 and B0[0]>0
+ql=tl/(1+tl)/bh**2;qh=th/(1+th)/bl**2
+cblo=Ab[0]+Bb[0]*ml-B0[1]*ph*qh
+cbhi=Ab[1]+Bb[1]*mh-B0[0]*pl*ql
+assert cblo<cbhi<0
+numerlo=32*bl**2*(bl-1)*(1-th)*(bl-th)
+numerhi=32*bh**2*(bh-1)*(1-tl)*(bh-tl)
+Wlo,Whi=D,DD+EE
+# Verify 333/106 < pi < 355/113 by Machin plus alternating arctan.
+def arc(x,n):
+ return sum((-1)**j*x**(2*j+1)/(2*j+1) for j in range(n))
+pilo=16*arc(F(1,5),12)-4*arc(F(1,239),13)
+pihi=16*arc(F(1,5),13)-4*arc(F(1,239),12)
+assert F(333,106)<pilo<pihi<F(355,113)
+clo=(numerlo/((1+bh)*Whi*(-cblo)))**2/F(355,113)
+chi=(numerhi/((1+bl)*Wlo*(-cbhi)))**2/F(333,106)
+for l,h in ((Wlo,Whi),(pl,ph),(cblo,cbhi),(clo,chi)):
+ print('endpoints ×1e9',(10**9*l).__floor__(),(10**9*h).__ceil__())
+assert F('.002')<clo<chi<F('.004')
+```
