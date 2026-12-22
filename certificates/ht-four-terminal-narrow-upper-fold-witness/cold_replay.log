@@ -1,0 +1,10 @@
+verify.py: OK
+explicit abs errors F,Fxi,Fxixi,Fk 2.409326493274678e-18 2.4093289870863436e-18 2.409784332940114e-18 2.416183968905931e-18
+left actual F_xi face strict lower diagnostic 1.571601834009508e-06
+right actual F_xi face strict lower diagnostic 1.3487000579552511e-06
+actual positive curvature throughout strict lower diagnostic 1.3481919834134766e-05
+actual positive pin derivative throughout strict lower diagnostic 0.08320987871277968
+negative earlier sample of stationary box strict lower diagnostic 3.3517490280728813e-06
+positive entire later stationary box strict lower diagnostic 4.372639552027633e-06
+all six exact directed predicates pass: actual transverse negative-phase fold in (.8150,.8153)
+EXIT 0 TEE 0 WALL_S 18
