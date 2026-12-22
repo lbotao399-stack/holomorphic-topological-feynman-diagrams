@@ -10,11 +10,16 @@ for script in residual scales hessian; do
     printf '%s verified\n' "$script"
 done
 (cd triangular && sh replay.sh > "$out/triangular.log" && cmp verify.log "$out/triangular.log")
-printf 'triangular current verified\n'
+for part in pair both; do
+    (cd "triangular/$part" && sh replay.sh > "$out/$part.log" && cmp verify.log "$out/$part.log")
+done
+printf 'triangular current including mixed pairs verified\n'
 cd transverse
 clang++ -std=c++17 -O3 normal.cpp -o "$out/normal"
 "$out/normal" > "$out/normal.log"
 cmp normal.log "$out/normal.log"
 python3 -B characters.py > "$out/characters.log"
 cmp characters.log "$out/characters.log"
-printf 'transverse tests and characters verified\n'
+python3 -IB low.py > "$out/low.log"
+cmp low.log "$out/low.log"
+printf 'transverse tests, low polarizations and characters verified\n'
