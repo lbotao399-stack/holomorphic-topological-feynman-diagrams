@@ -1,0 +1,3 @@
+# Replay
+
+Run `bash replay.sh` in a clean packet. The driver checks the manifest, extracts two pinned immutable source arrays, and runs each worker once within fixed limits. It fails on any nonzero worker exit or byte difference from its raw receipt. The three full cover audits then run against the fresh raw logs. No historical wrapper EXIT lines are synthesized. The retained finite exact source is recentered at k=12/37 with maximum positive displacement 1/111. Actual finite Q is at most 17/26 < beta=131/200, with verified independent normalized omitted error below .229080 and .050205, respectively, in phases 18 and 12. Each retained bound exceeds one. The geometric finite c cap is 17/9.
