@@ -14,3 +14,19 @@ The fourth order awards points for each successive unrestricted equation. The ne
 | Sixth, completion | Complete sixth order on all fields over the original ring once fifth order also holds. | 1 |
 
 The three extra tests measure control of the new contact and its use in a quantum action. They may be earned only after the first sixth-order full-field equation. Complete solutions still earn the original 5 and 10 by equivalence, without requiring graph enumeration. All other lines, including the 55 points beyond sixth order, are unchanged. In particular there is no credit against those 55 for a quotient construction. At either completed endpoint replace partial credit by the line total, never add it again.
+
+## Evidence on this branch
+
+| Requirement | Earned | Evidence |
+|---|---:|---|
+| Registered fourth-order solution | 30 | [Main construction](../fourth.md) |
+| Fifth through seven forms | 4 | [Simultaneous return](README.md#a-common-choice-of-lower-coefficients) and [full density](README.md#coupling-and-full-density) |
+| Sixth through five forms | 3 | [All lower insertions](README.md#coefficients) and the same full-field lift |
+| Four-loop enumeration | 1 | [Five cores and 22,834 candidate orbits](four/#graphs-and-weights) |
+| Four-loop integrand | 1 | [Nonplanar check](four/#nonplanar-check) with 16 flows at each form count |
+| Positive scales over the common quotient | 1 | [Exact coefficient ring and scale theorem](quotient.md) |
+| Remaining fifth and sixth requirements | 0 | [Four open tests](README.md#what-is-still-needed) |
+
+The companion total is **40/100**. The original total remains **30/100**. The difference is partial credit under a new breakdown. No completeness threshold has been passed on the original ring since fourth order. In particular the independent wall reductions earn no additional points.
+
+Run `bash check.sh` in this directory to replay the new calculations. The tests check arithmetic, dimensions, finite ranks and graph examples. The cohomology and heat arguments also require the written proofs.

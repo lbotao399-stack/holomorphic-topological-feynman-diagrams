@@ -128,3 +128,7 @@ Lift successively in $k$, using all available odd counts at that power. Extend a
 The resulting local coefficients are formal in density, polynomial at $F=0$ and regular at $g=0$. For any fully solved power the [scale comparison](../scales.md) applies through that power, and through the following odd degree by reflection. Partial form counts alone do not give that conclusion.
 
 Run `python3 replay.py` here for the unrooted coefficients, the odd-power exclusion, both filtrations and the coupling and derivative checks.
+
+## Further results
+
+The [unrooted four-loop formula](four/) includes an exact nonplanar test at all odd form counts. The [common quotient](quotient.md) keeps precisely the simultaneous local range above and gives a finite-scale quantum action on that ring. The [companion breakdown](score.md) records the distinction between these results and a solution on the original ring. Run `bash check.sh` for the complete set of new checks.
