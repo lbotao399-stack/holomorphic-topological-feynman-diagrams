@@ -1,0 +1,12 @@
+m 10 shift -1 [((3, 12, 0, 7, 0), 1)]
+m 11 shift -1 [((4, 12, 0, 7, 0), 2)]
+m 12 shift -1 [((3, 9, 5, 4, 4), 1), ((5, 12, 0, 7, 0), 2)]
+m 13 shift -1 [((3, 9, 6, 4, 3), 1), ((4, 9, 5, 4, 4), 6), ((6, 12, 0, 7, 0), 4)]
+planar outgoing ranks {3: 1, 4: 1, 5: 1, 6: 3, 7: 0}
+bounds: kernel 3 mod incoming 2 closed mod incoming 1
+full highest-weight-seven [((5, 4, 4), 1), ((5, 3, 4), 0), ((4, 4, 5), 0), ((6, 4, 3), 0), ((6, 3, 3), 0)]
+trace connecting scalar 3
+m 12 shift -2 [((3, 8, 7, 2, 5), 1), ((4, 8, 6, 2, 6), 2), ((6, 12, 0, 6, 0), 8)]
+m 13 shift -2 [((3, 8, 8, 2, 4), 1), ((4, 8, 7, 2, 5), 6), ((5, 8, 6, 2, 6), 3), ((7, 12, 0, 6, 0), 6)]
+extra survives 0 dimension 2 incoming 1 outgoing 1 cohomology 0
+extra survives 1 dimension 3 incoming 1 outgoing 2 cohomology 0
