@@ -1,0 +1,17 @@
+# Cone-local fixed-fibre finite part and its scaling ambiguity
+
+Fix one positive ε and one physical imaginary detuning v as in the moving-edge theorem. Let p=(0,y0,0), and use z=r, x=rX, y=y0+rY. Work on a compact angular sector with X>0 where the two linear stars are nonzero and lie away from their chosen cut rays, and multiply by a fixed smooth angular cutoff χ(X,Y) supported there. On this sector the signed density including the coordinate Jacobian is exactly r^(-3) A(r,X,Y) dX dY dr on a sufficiently small interval 0<r<R, with A real-analytic in r and smooth in angular variables. Indeed the source begins in order six, the two factors have powers 11/2 each, and the Jacobian is r². All constants and the allowable R can depend on the chosen detuning, sector and sheet. The statement is entirely local to a pole-free angular sector, not to the whole blown-up cap.
+
+For a smooth Cartesian test φ, let L=(X,Y,1), A_j=[r^j]A and
+  b0=A0 φ(p),
+  b1=A1 φ(p)+A0 ∂_L φ(p),
+  b2=A2 φ(p)+A1 ∂_L φ(p)+(A0/2) ∂_L² φ(p).
+The raywise Taylor remainder A(r)φ(p+rL)−b0−rb1−r²b2 is O(r³) uniformly on the angular compact. The finite part at lower radial cutoff η is thus obtained by subtracting
+  ∫ χ [ b0/(2η²)+b1/η+b2 log(1/η) ] dX dY
+from the truncated signed integral. Equivalently subtract the Cartesian test jet through degree two under the singular measure and define its values on those jet components by the displayed finite-part rule. The subtraction order is genuinely minimal for the localized test family: by the exact nonzero degree-six jet there is a smaller inward angular patch where A0 has a strict nonzero fixed complex projection. Choose χ≥0 supported there and take φ=z² at the tip (times a cutoff equal to one near it). Then b0=b1=0 and ∫χ b2=∫χ A0≠0. Subtraction through only degree one leaves the logarithmic divergence in this admissible tested sector. This does not assert that every fixed angular averaging has a nonzero log residue.
+
+Now use lower cutoff η λ(X,Y), with λ smooth and strictly positive on the compact support. Subtract the corresponding power terms b0/[2(η λ)²], b1/(η λ) but the same log counterterm b2 log(1/η). Direct radial integration yields the exact scheme comparison
+  FP_λ(φ)−FP_1(φ)=−∫ χ b2 log λ dX dY.
+The error in this comparison before taking the limit is O(η) by uniform Taylor remainder and bounded λ. In particular constant origin scale λ changes the finite part by minus log λ times the full quadratic-jet residue. If the log is likewise normalized at η λ, the two prescriptions instead agree. This formula includes the lower-jet derivatives contributed by A1,A2; replacing b2 by A0∂_L²φ/2 would only apply to the strictly homogeneous leading term. Alternative finite choices through this jet can differ by point-supported distributions of derivative order at most two (provided the same scaling-degree bound and no change away from the tip). None of these cone-local statements settles extension across angular linear-star zeros, a full angular cancellation, or any ε-uniform/direct matched asymptotic.
+
+This is a conditional angular-sector result following the exact [fixed-fibre divergence](FIXED_FIBRE_ABSOLUTE_DIVERGENCE.md). It does not analytically continue the actual real matched surface through its unresolved angular zero directions.
