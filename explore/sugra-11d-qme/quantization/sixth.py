@@ -8,6 +8,7 @@ from math import comb, factorial, prod
 
 def truncation():
     ninth = []
+    tenth = []
     for m in range(13):
         for arity in [3 + m, 4 + m]:
             kept = []
@@ -17,10 +18,16 @@ def truncation():
                     continue
                 n = (m + w - 1) // 2
                 assert 0 <= n <= m + 1
-                if n > 9:
-                    assert m > 8
+                if n > 10:
+                    assert m > 9
                     continue
                 kept.append(w)
+                if n == 10:
+                    if arity == m + 4:
+                        tenth.append((m, h, w))
+                        assert h <= 7
+                    else:
+                        assert h <= 6
                 if n == 9:
                     if arity == m + 4:
                         ninth.append((m, h, w))
@@ -28,9 +35,11 @@ def truncation():
                     else:
                         assert h <= 8
             if m in (8, 10, 12):
-                assert kept == list(range(1, 20 - m, 2))
+                assert kept == list(range(1, min(arity + 1, 22 - m), 2))
     assert ninth == [(8, 1, 11), (9, 3, 10), (10, 5, 9), (11, 7, 8), (12, 9, 7)]
+    assert tenth == [(9, 1, 12), (10, 3, 11), (11, 5, 10), (12, 7, 9)]
     print("n=9 defects (m,h,w)", ninth)
+    print("n=10 defects (m,h,w)", tenth)
     for m in (8, 10):
         assert m + 3 >= 8 and m - 1 >= 2
         effects = set()
@@ -85,8 +94,8 @@ def insertions():
                     assert w % 2 == 1 and 2 * n == 11 + w
                     assert g + triples == 2 + (w - 1) // 2
                     assert deriv + 5 * loops == 5 * n + 16 - 2 * w
-                    if n <= 9:
-                        assert w in (1, 3, 5, 7)
+                    if n <= 10:
+                        assert w in (1, 3, 5, 7, 9)
                     if loops == 4:
                         assert number == comb(22, (w + 3) // 2)
                 print(
@@ -117,7 +126,7 @@ def equations():
         g = 2 + (w - 1) // 2
         assert deriv == 43 + (w - 1) // 2
         assert 2 * deriv - 2 * (h + w) - w == 55
-        assert n <= 9 if w <= 7 else n > 9
+        assert n <= 10 if w <= 9 else n > 10
         if h:
             assert 5 * (n + 1) + h - 1 - (w + 2) == deriv + 2
         ordinary = h + 1 + 5

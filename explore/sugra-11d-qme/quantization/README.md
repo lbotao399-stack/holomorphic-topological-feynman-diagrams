@@ -100,6 +100,23 @@ Keep the endpoints 39.52, 39.53 and 39.54. For each of the last two letter count
 
 At twenty-one the [twenty-slot test](wall/first21/) forms part of test 3. The nonzero [lower projection](wall/lower66/) is available in test 2. Neither gives credit for an incomplete test.
 
+### Intermediate progress from 40 to 41
+
+Keep the eleven-field-strength endpoint fixed. Each of the following results contributes 0.1 toward the same simultaneous equation. Use one choice of the lower terms throughout, carrying all induced changes. A direct solution earns the remaining balance without counting the auxiliary steps twice.
+
+| Test | Required proof |
+|---|---|
+| 1 | Reduce the eleventh bulk and wall identities through six vectors, remove the one- and three-vector bulk terms, and exclude all unretained bulk inputs there |
+| 2 | Remove the actual reflection-odd pure restriction at nine and obtain a compatible closed formal pair in every Clifford grade |
+| 3 | Lift the inhomogeneous tenth pure equation for that pair through seven vectors, retaining its formal source |
+| 4 | Establish the tenth two-spinor kernel comparison in the grades seen by the hexagon, including the outgoing equation through six vectors |
+| 5 | Control the four-spinor coefficient at nine in the tenth-order source, including compatibility with the spinor bracket |
+| 6 | Obtain a closed formal lift of the combined lower insertion at eleven through six vectors with the same lower data |
+| 7 | Remove the degree-twenty-seven trace error for this lift through five vectors |
+| 8 | Prove exactness of its eleven-metric projection in that range |
+| 9 | Produce a simultaneous auxiliary bulk solution through determinant eleven and power twelve |
+| 10 | Match the common physical coefficients and solve the eleven-field-strength equation |
+
 ## The equation at registration
 
 Write $g$ for the cubic coupling, $\hbar$ for the loop parameter, $u=\hbar^2$ and $\lambda$ for the coefficient of the five-field curvature interaction $J$. Use the branch with zero one-loop correction. The [class comparison](../curvature-coupling/third-order/comparison.md) requires
@@ -124,7 +141,7 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 39.524/100. Last complete order 35/100.** Tests 1 through 5 of the [next equation](wall/ten.md) are proved. The [scalar calculation](wall/paths/higher/integrated.md) closes the trace comparison at determinant ten. The [eighteen-letter comparison](wall/bracket18/) proves the first check for the joint lower wall insertion. The [nineteen-letter comparison](wall/lower19/) proves the second check on 137 types. The [three-row calculation](wall/three21/) and [both two-row projections](wall/lower21/) prove the first two tests at twenty letters. The [external-metric calculation](wall/products21/) separates the remaining products once the full formal trace identity is obtained. The last three tests await the actual relation calculation. The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
+**Current subscore 40/100. Last complete order 35/100.** The [joint colour calculation](wall/spin21/) and [eighth wall lift](wall/full-eight.md) remove both defects through determinant eight. For that choice the [ninth bulk equation and two projected insertions](wall/ten.md#reduction-to-the-eighth-wall-equation) give a simultaneous bulk solution through determinant ten and power twelve. The [physical comparison](sixth.md) gives five simultaneous four-loop equations on arbitrary strict jets. This completes the 39 to 40 interval, including all its intermediate tests.
 
 | Score | Field strengths | Vectors in the defect | Evidence |
 |---:|---:|---:|---|
@@ -132,6 +149,7 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 | 37 | 3 | 13 | [Full bulk at seven](wall/full-seven.md) |
 | 38 | 5 | 11 | [Full bulk at eight](wall/paths/) |
 | 39 | 7 | 9 | [Seven-current projection at nine](wall/paths/spin-seven.md) and [simultaneous matching](sixth.md#matching-the-two-higher-primitives) |
+| 40 | 9 | 7 | [Full eighth wall](wall/full-eight.md), [both metric projections](wall/paths/spin-nine/contact.md) and [the tenth bulk equation](wall/ten.md#reduction-to-the-eighth-wall-equation) |
 
 The [fifth-order construction](fifth.md) adds five points for a common solution on all fields, including a thirteen-input correction and its density lift. The [fourth-order construction](fourth.md) solves the local quantum master equation on the full fields through order four in the calibrated ring, at the original vacuum. The strict new vertex has eleven inputs. The proof gives polynomial existence by finite splittings and a recursion for the density. It does not determine a unique representative.
 
@@ -148,7 +166,7 @@ The wall equation is an auxiliary test. [Heat contact consistency](wall/heat.md#
 
 The [orthogonal trace lift](wall/kernel/transport.md#consequence-for-the-order-seven-bulk-equation) and [exceptional colour comparison](wall/full-seven.md) now solve the full bulk and wall system through determinant order seven. At determinant order eight the [eight-current test](wall/eight.md) and the [determinantal resolution of the trace kernel](wall/paths/) solve the full bulk equation. The [ninth trace kernel](wall/paths/nine.md) and [internal half-spinor calculation](wall/paths/fifth.md) solve the remaining nine-form equation at fifth curvature order. The [return to the physical branch](fifth.md#one-choice-of-the-lower-coefficients) chooses the fourth and fifth primitives together.
 
-The first open local equation at $u^2=\hbar^4$ has [nine two-forms and seven vectors](sixth.md#the-two-remaining-independent-tests). Its seven contributions include a four-loop contact on 22 vertices and the bracket of the curvature vertex with the fifth-order correction. The all-order points for positive scales, gauge comparison and symmetry remain contingent on the full local series.
+The remaining independent equation at $u^2=\hbar^4$ has [eleven two-forms and five vectors](sixth.md#the-remaining-independent-test). Its seven contributions include a four-loop contact on 22 vertices and the bracket of the curvature vertex with the fifth-order correction. The all-order points for positive scales, gauge comparison and symmetry remain contingent on the full local series.
 
 * The [residual action](residual.md) is obtained by eliminating 22 pairs from the twisted super-Poincaré algebra. The ternary bracket on one residual supercharge and two rotations is required by a [four-input identity](residual.md#a-test-on-four-inputs). The membrane four-cocycle induces the central three-bracket with no further central terms. The coherent identities preserve any obstruction class at the origin by a split injection.
 * The [heat calculation](scales.md) treats arbitrary smooth compactly supported external fields, the full linear differential, changes of scale and continuous families of flat heat metrics. The calculation is coefficientwise and keeps the physical vacuum fixed.
@@ -157,4 +175,4 @@ The first open local equation at $u^2=\hbar^4$ has [nine two-forms and seven vec
 * With [eight planar momenta](transverse/low.md), the eleven known corrections give the required first derivative with at least three low Hamiltonians and arbitrary remaining tangent polarizations. [Two tests](transverse/last.md) suffice for the other tangent choices.
 * On the [nondegenerate Hessian orbit](hessian.md) the ordinary formal completion has vanishing obstruction in every order. With support on zero constant field strength the first possible class on that open stratum occurs at order nine. Neither result controls the excluded strata.
 
-Run `bash wall/paths/spin.sh` for the Clifford calculations and `python3 -IB fifth.py | cmp - fifth.log` for both coefficient tests. The [sixth-order replay](sixth.py) checks the simultaneous truncation and the two remaining independent counts. Run `bash replay.sh` here with Python 3.11 or later, NumPy, SymPy, python-flint and Clang C++17. The [wall replay](wall/#replay) has an additional option for the earlier input certificates. The residual transfer and heat comparison were computed by the independent reviewer `mt_scale_review`, the split currents by `mt_orbit_review`, and the transverse and orbit calculations by `mt_five_review`.
+Run `bash wall/paths/spin.sh` for the Clifford calculations and `python3 -IB fifth.py | cmp - fifth.log` for both coefficient tests. The [sixth-order replay](sixth.py) checks the simultaneous truncation and the remaining independent count. Run `bash replay.sh` here with Python 3.11 or later, NumPy, SymPy, python-flint and Clang C++17. The [wall replay](wall/#replay) has an additional option for the earlier input certificates. The residual transfer and heat comparison were computed by the independent reviewer `mt_scale_review`, the split currents by `mt_orbit_review`, and the transverse and orbit calculations by `mt_five_review`.

@@ -36,7 +36,7 @@ If the joint insertion admits a closed lift to formal skew traces through seven 
 
 ## Reduction to the eighth wall equation
 
-Suppose we have a joint solution through determinant eight in the [strict wall complex](heat.md). This suffices to solve the nine-field-strength equation at sixth order. The proof requires no ninth wall counterterm on all exceptional colours.
+Use the [joint solution through determinant eight](full-eight.md) in the [strict wall complex](heat.md). This solves the nine-field-strength equation at sixth order as follows. The proof requires no ninth wall counterterm on all exceptional colours.
 
 **Choosing the ninth bulk term.** Compute the ninth defects for this choice at eight. Since $H_8=R_8=0$, the equation is $dH_9+\Phi(R_9)=0$ without an earlier insertion. Use the [degree-twenty-three kernel comparison](paths/nine.md#consequence-for-the-bulk) to remove the entire bulk defect. Recompute $H_9$. It is now an actual exceptional cocycle of degree twenty-two.
 
@@ -68,4 +68,4 @@ Recompute $H_{10}$, including the gravitational change at seven vectors, and rep
 $$
                  d_0(I_6)_9=-(R_6)_9-d_2(I_6)_7 ,
 $$
-where $R_6$ is the physical [sum of seven insertions](../sixth.md). The assumption throughout this reduction is the joint eighth-order solution.
+where $R_6$ is the physical [sum of seven insertions](../sixth.md). All changes from order eight onwards use this one solution. In particular the ninth-order wall defect in the insertion is computed after the eighth-order bulk change.
