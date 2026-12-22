@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+python3 -IB spin-rank.py | cmp - spin-rank.log
+echo 'Kernels and both vector ranks verified'
+python3 -IB spin-secondary.py | cmp - spin-secondary.log
+python3 -IB spin-secondary.py 997 | sed '1s/997/1009/' | cmp - spin-secondary.log
+echo 'Both secondary frame calculations verified'
+python3 -IB spin-count.py | cmp - spin-count.log
+echo 'Spinor filtration verified'

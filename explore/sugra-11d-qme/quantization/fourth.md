@@ -88,7 +88,7 @@ The linear primitive trades one vector for one density and removes one derivativ
 
 Here and in [the scale comparison](scales.md) give $\lambda,\hbar$ integer degrees two and three. The local solution has zero defect through degree eight. Degree nine would require an odd loop count with these inputs and vanishes by real reflection. The scale construction, including the full free differential, therefore gives the renormalized master equation and scale composition modulo degrees at least ten at every positive scale, on arbitrary compactly supported fields. The [coherent residual action](residual.md) applies through this same degree. This assertion is in the calibrated ring. It makes no extension of the action in integral powers of $\hbar$ alone at fixed nonzero $g$.
 
-The first unproved local equation now occurs in degree ten. In the coefficient of $\lambda^2 u$ the known residual is
+The next local equation occurs in degree ten and is solved by the [fifth-order construction](fifth.md). In the coefficient of $\lambda^2 u$ the known residual is
 $$
  \mathcal O'_2(I)K+\tfrac12\mathcal O''_2(I)(J,J)
            -\{J,C\}-\{K,B\}.

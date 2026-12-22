@@ -90,3 +90,9 @@ Take the wall identity at determinant order eight. Restrict to $\mathfrak{so}_{1
 At determinant order nine the [degree-twenty-three kernel also vanishes](nine.md). The calculation uses the [first nonzero point module](nineteen.md), the [degree-twenty bounds](twenty.md), a [quotient by symmetric lowerings](endpoint.md) and [54 frame calculations](frame.md). The cycle factors are included through a Koszul resolution. Thus once the order-eight wall insertion has been removed, the orthogonal trace comparison suffices for the ninth bulk equation.
 
 Run `bash replay.sh` here for the two determinant orders. The point calculations at nineteen and twenty and the original analysis of the symmetric lowerings are by the independent reviewer `mt_orbit_review`.
+
+## The marked eighth-order defect
+
+The [ninth kernel test](nine.md) removes relations on the external gauge arguments. To keep the internal spinor sum, the [Clifford description](clifford.md) gives a second kernel. Its [first family](spin-kernel.md) uses the spinor momentum symbol and its [second family](spin-secondary.md) uses seven additional frame tests. The [formal heat identity](spin-contact.md) and [two filtrations](spin-reduction.md) yield a closed lift of the insertion whose nine-current projection is exact. This proves the [ninth bulk equation through five vectors](fifth.md). The proof needs no solution of the full eighth wall equation.
+
+Run `bash spin.sh` from this directory for the rank and filtration tests.
