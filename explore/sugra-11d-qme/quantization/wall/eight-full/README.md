@@ -112,3 +112,7 @@ $$
 All restrictions, averages and subtractions in this equation precede projection to seven or eight active factors. The calculation does not assert vanishing of the four-form terms, exactness of the remaining bracket, or the [marked-pair compatibility](../compatibility.md).
 
 Run `python3 -IB replay.py | cmp - replay.log` in this directory. The [replay](replay.py) checks the root supports, the affine frame permutations, all support incidences, the exact pair projector and the active-factor bounds.
+
+The [several-current calculation](multiple.md) removes every four-form term in vector degree zero and the degree-two terms with one, two or four four-form arguments. The [two-block calculation](triality.md) factors the remaining anomaly by triality.
+
+The [single-factor comparison](../paths9/) determines the eight-active gauge page through nineteen letters. These are partial constraints on the last equation above.
