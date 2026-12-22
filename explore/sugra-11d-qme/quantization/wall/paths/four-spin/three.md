@@ -1,5 +1,7 @@
 # Four spinors at three vector arguments
 
+**Scope.** Retain only the orthogonal covariants with first column of height at most eight. For a longer first column Hodge conversion introduces the determinant character, so the tests below alone do not prove surjectivity on every chiral coefficient.
+
 The [finite-rank gauge comparison](finite.md) also holds with $h=3$. Here $q=13$ skew arguments accompany the four ordered spinors, and the kernel test is in degree fourteen. As before, this concerns $d_g$ at each fixed spinor order. We retain the first joining maps on both resolution families.
 
 ## The degree-zero generator

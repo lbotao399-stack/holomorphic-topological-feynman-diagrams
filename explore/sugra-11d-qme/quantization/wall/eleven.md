@@ -67,4 +67,6 @@ $$
 $$
 The odd pure part of $H_{10}$ contributes only in $f=7$ by [chirality](paths/clifford.md#which-grades-enter-the-hexagon). Thus the displayed error would be a kernel cocycle in the required range. The source includes a hexagon on the **four-spinor** part of $H_9$. Neither the pure equation nor (2) determines this part. A [second-derivative identity](paths/second-contact.md) with higher coefficients set to zero does not justify deleting the term.
 
+The [formal Jacobi calculation](paths/four-spin/jacobi.md) reduces the source problem to matching the differential of the four-to-two hexagon to its value on the spinor bracket. The apparent Jacobi correction vanishes in the required Clifford grades. This still requires control of the actual four-spinor coefficient.
+
 For the final bulk test one needs a closed formal representative of the joint insertion in (1) through six vectors. The [degree-twenty-seven result](paths/eleven-gluing.md#closure-through-six-gives-exactness-through-five) would then remove the trace error through five. Only after that step does exactness of the eleven-metric projection imply the desired transport primitive on eleven free closed two-forms.

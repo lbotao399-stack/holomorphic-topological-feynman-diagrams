@@ -72,4 +72,8 @@ $$
 
 Run `python3 -IB check.py | cmp - check.log` for the three-column minors and the decomposition.
 
-The fixed-order comparison on actual spinors holds for [four or more vectors](finite.md) and [three vectors](three.md) before including the operations that lower spinor order. Run the respective checks with the [spinor replay](../spin.sh).
+The fixed-order calculations for [four or more vectors](finite.md) and [three vectors](three.md) cover the indicated orthogonal tensor types with first column of height at most eight. The associated types with a longer first column require a separate test. Hodge duality identifies restrictions to the special orthogonal group, but changes the orthogonal determinant character. No full finite-rank comparison is used here. Run the respective checks with the [spinor replay](../spin.sh).
+
+## Determinant nine
+
+The [Jacobi calculation](jacobi.md) gives the two-spinor contact identity including the crossed contractions. On an arbitrary actual four-spinor coefficient the two successive contractions admit a formal lift with zero composite. The compatibility with the differential in [equation (3)](jacobi.md#an-arbitrary-four-spinor-input) remains to be proved. The [free tensor calculation](free.md) handles the secondary projection for homogeneous undifferentiated representatives. The [sourced doubleton](../coupled-nine/secondary.md) has a corresponding reduction conditional on the additional transport equation for its three-form. These secondary calculations are by the independent reviewers `mt_five_review` and `mt_orbit_review`.
