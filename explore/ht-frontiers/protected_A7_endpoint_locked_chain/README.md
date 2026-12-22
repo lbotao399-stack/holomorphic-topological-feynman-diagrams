@@ -23,3 +23,7 @@ Run each script in ordinary Python mode with Python 3 and SymPy: `python3 check.
 ## Further endpoint lock
 
 The fourth patch [\(17/4\le\theta\le5\)](425_500/) uses weights \(20-4\theta\) and \(4\theta-17\), with \(s=75\cdot10^6\). The left matrix matches the previous right matrix entry by entry. Independent exact replay passed the strict endpoint and all 65,610 Bernstein gates on the full patch. Thus the connected interval is now **\([0,5]\)**, with a separate high-width result from 130; the gap \((5,130)\) is not resolved by these patches.
+
+### Raw widths five to seven
+
+Two additional frozen endpoint patches [\(5\le\theta\le6\)](500_600/) and [\(6\le\theta\le7\)](600_700/) pass independent exact replay of all 65,610 signs each. The two endpoint weights are \(6-\theta,\theta-5\) and \(7-\theta,\theta-6\), respectively, and both use \(s=25\cdot10^6\). The left-to-previous-right coefficient arrays again agree entry by entry at each seam. This gives strict negativity throughout \([0,7]\), leaving the separate \((7,130)\) gap open.

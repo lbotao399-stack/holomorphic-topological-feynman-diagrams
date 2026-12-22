@@ -20,3 +20,7 @@ python3 check_zero.py "$U"
 python3 check_watson.py "$D" "$U"
 python3 check_jet.py "$D"
 ```
+
+### Adjacent regime \(\lambda\to0\)
+
+The [born positive root](VANISHING_RATIO_LOCAL.md) is uniquely simple on its fixed multiplicative window with \(\xi=\lambda^{-1}-1/2+o(1)\), without a restriction on the rate of vanishing. No root remains at bounded phase, and the other old positive root is separate. When \(\epsilon^2\le\lambda\to0\), the [real-axis extension](VANISHING_RATIO_FULL_AXIS.md) proves these are exactly the two real roots. The all-rate local result does not assert a global count for \(\lambda<\epsilon^2\).
