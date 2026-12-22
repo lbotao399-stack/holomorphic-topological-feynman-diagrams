@@ -41,13 +41,13 @@ ASCII LF with no final newline. Both numeric runs passed all reported positive m
 
 ### Near portion
 
-SHA-256 `627bb9ded69148361968d0777ec5b2aade8f5123c93f38703f275b1250703687`, 14196 ASCII bytes.
+SHA-256 `849f60765a1b7e6ca16076f67f959f0a8f99fb13459dab593954e6f572f2c92a`, 14197 ASCII bytes.
 
 See [`check_N4_low_bridge_overlap.cjs`](check_N4_low_bridge_overlap.cjs).
 
 ### Far portion and overlap check
 
-SHA-256 `026e215435082816779954f07cf4cc4ad0676ddd850de54d2e6c8652cbd15a97`, 14413 ASCII bytes.
+SHA-256 `4bb43b7182f5eaf092ee19d7496659ebf020d83ca706b1241550a9e386cd3006`, 14414 ASCII bytes.
 
 See [`check_N4_low_bridge_main.cjs`](check_N4_low_bridge_main.cjs).
 
