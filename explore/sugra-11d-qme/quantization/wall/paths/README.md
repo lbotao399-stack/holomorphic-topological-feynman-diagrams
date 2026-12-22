@@ -108,3 +108,5 @@ In total degree twenty-five the point gauge classes start at nineteen. The [six-
 (cd vectors && bash replay.sh | cmp - replay.log)
 ~~~
 The six-current calculation is by the independent reviewer `mt_orbit_review` and the vector and four-plane calculations are by `mt_scale_review`.
+
+The [two-pole test](higher/low.md) and [rectangular nilradical](higher/kostant.md) exclude all no-cycle terms in the two-vector insertion. In the [resolution with a second copy of the traces](higher/cycles.md) one may move all derivatives off one cycle even for an extension class. This eliminates the remaining products in the scalar and one-vector calculations and all terms with two vectors. The unresolved contributions are the no-cycle scalar and two one-vector rows. The nilradical and cycle constructions were independently checked by `mt_scale_review`.

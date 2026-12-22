@@ -40,6 +40,23 @@ The original ten points for sixth order are divided as follows. Keep the full fi
 
 If a different construction solves the same equations it receives the same points. The other milestones and the 100-point target are unchanged.
 
+### Intermediate progress from 39 to 40
+
+Keep the nine-field-strength endpoint fixed. On the [determinant-ten route](wall/ten.md), each completed test below contributes one tenth of that point. The entries can be checked independently. The last entry requires all the others or a direct proof of the physical equation. A different route proving it earns the full point without duplicate credit.
+
+| Test | Requirement |
+|---|---|
+| 1 | [Eliminate three or more vector arguments](wall/paths/skew4/) in the degree-twenty-five trace obstruction, including [the six-vector entry](wall/paths/vectors/) |
+| 2 | [Eliminate two vectors and the remaining products of cycles](wall/paths/higher/cycles.md) |
+| 3 | Resolve the one-vector term |
+| 4 | Resolve the scalar integral, giving the required trace comparison |
+| 5 | [Remove the one- and three-vector bulk terms at ten](wall/ten.md#the-first-two-components) with the common lower solution |
+| 6 | Lift the combined lower wall insertion as a closed formal cochain through seven vectors, or cancel it there |
+| 7 | Prove exactness of its ten-current projection through five vectors |
+| 8 | Remove the five-vector bulk term and prove exactness of the resulting nine-current insertion through seven vectors |
+| 9 | Obtain a simultaneous auxiliary bulk solution through determinant ten and auxiliary power twelve |
+| 10 | Match the physical corrections through fifth order and prove the nine-field-strength equation for that choice |
+
 ## The equation at registration
 
 Write $g$ for the cubic coupling, $\hbar$ for the loop parameter, $u=\hbar^2$ and $\lambda$ for the coefficient of the five-field curvature interaction $J$. Use the branch with zero one-loop correction. The [class comparison](../curvature-coupling/third-order/comparison.md) requires
@@ -64,7 +81,7 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 39/100. Last complete order 35/100.** The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
+**Current subscore 39.3/100. Last complete order 35/100.** Tests 1, 2 and 5 of the [next equation](wall/ten.md) are proved. The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
 
 | Score | Field strengths | Vectors in the defect | Evidence |
 |---:|---:|---:|---|
