@@ -1,3 +1,5 @@
+> **Stationary-rectangle implication withdrawn pending a corrected replay (2026-12-22).** An audit found that the complex near-fan majorant omitted the parameter radius of the constant barycentric coefficient `t_2^0` in one multiplication. With parameters held fixed the missing radius is zero; the fixed point checks are a separate result. However the present text does not certify the whole-face parameter Cauchy interpolation remainder. The inference that there is a stationary zero in this particular narrow rectangle must not be cited until the repaired full-face audit is available. The exact mathematical implication from verified face signs is unchanged; this omission is not evidence against the proposed zero.
+
 # A narrow intermediate-aspect critical rectangle: analytic and topological certificate
 
 For actual N4 F=9J₅−J₃, consider
