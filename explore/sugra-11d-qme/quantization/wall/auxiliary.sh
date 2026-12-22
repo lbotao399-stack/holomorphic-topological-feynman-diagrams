@@ -12,7 +12,7 @@ bash pairs18/replay.sh | cmp - pairs18/replay.log
 echo 'binary colours passed'
 bash tetra18/replay.sh | cmp - tetra18/replay.log
 echo 'tetrahedron colour tests passed'
-for model in cyclic19 old18 marked19 marked22; do
+for model in cyclic19 old18 marked19 marked22 action22; do
     bash "$model/replay.sh" | cmp - "$model/replay.log"
     echo "$model passed"
 done
