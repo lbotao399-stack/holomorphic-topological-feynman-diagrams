@@ -1,38 +1,38 @@
 # Signed individual (6,7) width: negativity from 554 and increasing amplitude from 686
 
-Keep the actual signed protected A7 coefficient and fix all other source, gauge, and width inputs. For real raw held width θ,
-[
- A_7(	heta)<0quad(	hetage554),qquad
- partial_	heta A_7(	heta)>0quad(	hetage686).
-]
-No sign or monotonicity is asserted below the corresponding cutoff. The bounds include the indicated endpoints; these are sufficient cutoffs, not sharp thresholds. No new signed width grid or quadrature is needed.
+Keep the actual signed protected A7 coefficient and fix all other source, gauge, and width inputs. For real raw held width $\theta$,
+$$
+ A_7(\theta)<0\quad(\theta\ge554),\qquad
+ \partial_\theta A_7(\theta)>0\quad(\theta\ge686).
+$$
+No sign or monotonicity is asserted below the corresponding cutoff. These are sufficient cutoffs, not sharp thresholds. No new signed width grid or quadrature is needed.
 
 ## Checked inputs
 
-Put (v=1000/	heta), (F(v)=v^{-5/2}A_7(1000/v)), and (G=(5/2)F+vF'). The actual raw derivative is (-v^{7/2}G/1000). The [center and derivative certificate](INDIVIDUAL_PROTECTED_WIDTH_CENTER_AND_INTERVAL.md) gives
-(F(1)in(-2.910158408,-2.910091538)) and (F'(1)in(0.021187195,0.02146678)) since (F'(1)=-B'(0)). The [two-anchor bridge](INDIVIDUAL_PROTECTED_WIDTH_SIGN_FROM_625.md) independently verified (F(4/3)<-2.9030183926898) using the directed θ=750 receipt; it also identifies the signed θ=2000 enclosure. The [signed bridge through 5000](INDIVIDUAL_PROTECTED_WIDTH_SIGN_THROUGH_5000.md) supplies the θ=5000 enclosure. All these refer to the same actual signed fixed-source ray.
+Put $v=1000/\theta$, $F(v)=v^{-5/2}A_7(1000/v)$, and $G=(5/2)F+vF'$. The actual raw derivative is $-v^{7/2}G/1000$. The [center and derivative certificate](INDIVIDUAL_PROTECTED_WIDTH_CENTER_AND_INTERVAL.md) gives $F(1)\in(-2.910158408,-2.910091538)$ and $F'(1)\in(0.021187195,0.02146678)$ since $F'(1)=-B'(0)$. The [two-anchor bridge](INDIVIDUAL_PROTECTED_WIDTH_SIGN_FROM_625.md) independently verified $F(4/3)<-2.9030183926898$ using the directed $\theta=750$ receipt; it also identifies the signed $\theta=2000$ enclosure. The [signed bridge through 5000](INDIVIDUAL_PROTECTED_WIDTH_SIGN_THROUGH_5000.md) supplies the signed $\theta=5000$ enclosure. All these refer to the same actual signed fixed-source ray.
 
-In the [all-layer signed curvature checker](INDIVIDUAL_PROTECTED_WIDTH_PRACTICAL_RIGHT_TAIL.md) extend the permitted cap in `bound(h)` to (hle2). At (h=8/5), an independent cold replay compared the exact Fraction outputs and passed:
+In the [all-layer signed curvature checker](INDIVIDUAL_PROTECTED_WIDTH_PRACTICAL_RIGHT_TAIL.md) extend the permitted cap in bound(h) to $h\le2$. At $h=8/5$, an independent cold replay compared the exact Fraction outputs and passed:
 ```python
 M0, Mlog, _, _ = bound(F(8,5))
 assert M0 + Mlog < F('16.173')
 ```
-As (vge1/2), (log(1/v)<1) bounds the logarithmic curvature term. For (h>8/5) only positive increasing powers of (h) contribute to the growth of the envelope. Their increase is bounded coefficientwise by the difference of two coarser envelopes with the common rational sector caps in the [two-anchor bridge](INDIVIDUAL_PROTECTED_WIDTH_SIGN_FROM_625.md). In particular ( |F''|<16.256) on ([1/2,500/277]), and ( |F''|<16.173) on ([1/2,8/5]). The purely algebraic curvature check consumes saved exact coefficient layers, not the θ=750 signed point array.
+
+Since $v\ge1/2$, $\log(1/v)<1$ bounds the logarithmic curvature term. For $h>8/5$ only positive increasing powers of $h$ contribute to the growth of the envelope. Their increase is bounded coefficientwise by the difference of two coarser envelopes with the common rational sector caps in the [two-anchor bridge](INDIVIDUAL_PROTECTED_WIDTH_SIGN_FROM_625.md). In particular $|F''|<16.256$ on $[1/2,500/277]$, and $|F''|<16.173$ on $[1/2,8/5]$. The purely algebraic curvature check consumes saved exact coefficient layers, not the $\theta=750$ signed point array.
 
 ## Forward signed value and slope bounds
 
-With (a=1,b=4/3,L=b-a,alpha=7/5), the interpolating derivative identity is
-[
- F'(b)=alpha,rac{F(b)-F(a)}{L}+(1-alpha)F'(a)
- + int_0^L [1-alpha(1-s/L)]F''(a+s),ds .
-]
-The affine kernel has (L^1) mass (L(alpha/2-1+1/alpha)). This uses the lower signed center derivative in the term with negative coefficient (1-alpha); replacing it by the upper derivative would not give a valid bound. Combining the signed upper θ=750 anchor with this derivative upper bound, the upper Taylor quadratic proves (F<-0.025) all the way to (v=500/277). It gives the same strict raw upper bound on ([554,750]). Join the preceding signed proof for θ≥625.
+With $a=1,b=4/3,L=b-a,\alpha=7/5$, integration by parts gives the endpoint derivative identity
+$$
+ F'(b)=\alpha\,\frac{F(b)-F(a)}{L}+(1-\alpha)F'(a)
+ + \int_0^L [1-\alpha(1-s/L)]F''(a+s)\,ds .
+$$
+The affine kernel has $L^1$ mass $L(\alpha/2-1+1/\alpha)$. This uses the lower signed center derivative in the term with negative coefficient $1-\alpha$; replacing it by the upper derivative would not give a valid bound. Combining the signed upper $\theta=750$ anchor with this derivative upper bound, the upper Taylor quadratic proves $F<-0.025$ to $v=500/277$. It gives the same strict raw upper bound on $[554,750]$. Join the preceding signed proof for $\theta\ge625$.
 
-To bound the derivative on θ∈[686,1000], use the same identity on ([1,4/3]) with curvature cap 16.173. Green's formula bounds (F) from above by the maximum of the two endpoint upper bounds plus (ML^2/8). A Lipschitz tent from the two upper bounds on (F') gives (F'le(F'(a)_{m up}+F'(b)_{m up}+ML)/2). On (vin[4/3,500/343]), use the upper Taylor value and slope from (b). The resulting exact inequalities give (G<-0.023) throughout (vin[1,500/343]), and hence (partial_	heta A_7>0.000023) on θ∈[686,1000]. On (vin[1/5,1/2]) and ([1/2,1]), the signed endpoint values and (|F''|<20) suffice: Green bounds the value and a secant with the curvature correction bounds (F') uniformly. The exact upper bounds on (G) are (-4.8625) and below (-0.52268), respectively. Join the [public tail derivative bound](INDIVIDUAL_PROTECTED_WIDTH_PRACTICAL_RIGHT_TAIL.md) for θ≥5000.
+To bound the derivative on $\theta\in[686,1000]$, use the same identity on $[1,4/3]$ with curvature cap 16.173. Green's formula bounds $F$ from above by the maximum of the two endpoint upper bounds plus $ML^2/8$. A Lipschitz tent from the two upper bounds on $F'$ gives $F'\le(F'(a)_{\rm up}+F'(b)_{\rm up}+ML)/2$. On $v\in[4/3,500/343]$, use the upper Taylor value and slope from $b$. The resulting exact inequalities give $G<-0.023$ throughout $v\in[1,500/343]$, and hence $\partial_\theta A_7>0.000023$ on $\theta\in[686,1000]$. On $v\in[1/5,1/2]$ and $[1/2,1]$, the signed endpoint values and $|F''|<20$ suffice: Green's formula bounds the value and a secant with the curvature correction bounds $F'$ uniformly. The exact upper bounds on $G$ are $-4.8625$ and below $-0.52268$, respectively. Join the [public tail derivative bound](INDIVIDUAL_PROTECTED_WIDTH_PRACTICAL_RIGHT_TAIL.md) for $\theta\ge5000$.
 
 ## Exact scalar checks
 
-The following scalar replay reads a JSON object with `F43_upper` from the signed θ=750 directed receipt and assumes the separate exact cap assertion displayed above. It reads no raw coefficient arrays and uses no quadrature. The directed θ=750 replay and guarded layer proof are linked above.
+The following scalar replay reads a JSON object with F43_upper from the signed $\theta=750$ directed receipt and assumes the separate exact cap assertion displayed above. It reads no raw coefficient arrays and uses no quadrature. The directed $\theta=750$ replay and guarded layer proof are linked above.
 
 ```python
 #!/usr/bin/env python3
