@@ -76,7 +76,7 @@ Test 6 contributes at most 0.10. On the route through the [smaller exceptional m
 | Check | Requirement |
 |---|---|
 | 1 | [Remove the three-vector kernel obstruction](wall/bracket18/) in the span of bracket substitutions at eighteen gauge letters |
-| 2 | Remove the two-vector kernel obstruction at nineteen letters |
+| 2 | [Remove the two-vector kernel obstruction](wall/lower19/) at nineteen letters |
 | 3 | Remove the one-vector kernel obstruction at twenty letters |
 | 4 | Remove the scalar kernel obstruction at twenty-one letters |
 | 5 | Complete the exceptional lift and remove the eighth wall defect with the induced bulk and ninth-order changes |
@@ -110,7 +110,7 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 39.51/100. Last complete order 35/100.** Tests 1 through 5 of the [next equation](wall/ten.md) are proved. The [scalar calculation](wall/paths/higher/integrated.md) closes the trace comparison at determinant ten. The [eighteen-letter comparison](wall/bracket18/) proves the first check for the joint lower wall insertion. Its next kernel condition is at nineteen letters. The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
+**Current subscore 39.52/100. Last complete order 35/100.** Tests 1 through 5 of the [next equation](wall/ten.md) are proved. The [scalar calculation](wall/paths/higher/integrated.md) closes the trace comparison at determinant ten. The [eighteen-letter comparison](wall/bracket18/) proves the first check for the joint lower wall insertion. The [nineteen-letter comparison](wall/lower19/) proves the second check on 137 types. Its next kernel condition is at twenty letters. The [sixth-order calculation](sixth.md) solves the four-loop equation on arbitrary strict fields through seven field strengths. It uses the same lower coefficients in all four components.
 
 | Score | Field strengths | Vectors in the defect | Evidence |
 |---:|---:|---:|---|
