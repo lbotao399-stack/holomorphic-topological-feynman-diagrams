@@ -53,7 +53,7 @@ int augmultiplicity(W w, int n, bool full) {
       b[f]--;
       T t = weight(b, n - 1);
       sort(t.begin(), t.end());
-      assert(t[0] <= -2);
+      assert(all_triple || t[0] <= -2);
       auto it = base[n].find(t);
       if (it != base[n].end())
         h += s * (full ? int(it->second.rows[0].size()) : it->second.dim);
@@ -170,13 +170,13 @@ void auget() {
         a[0] = f;
         a[1] = i;
         a[7] = c;
-        if (first(w) && w[0] <= -2)
+        if (first(w) && (all_triple || w[0] <= -2))
           bands[1][w].v.push_back(a);
         for (int j = i + 1; j < 70; j++) {
           auto v = w + Q.weight[j];
           A b = a;
           b[2] = j;
-          if (first(v) && v[0] <= -2)
+          if (first(v) && (all_triple || v[0] <= -2))
             bands[2][v].v.push_back(b);
         }
       }
@@ -189,8 +189,11 @@ void augrun() {
     for (auto &[w, L] : bands[n]) {
       int dim = augmultiplicity(w, n, true),
           target = augmultiplicity(w, n, false);
-      if (n == 2)
-        target -= augmultiplicity(w, 1, false);
+      int k0 = (w == W{0, 0, 0, 1} || w == W{0, 0, 0, 2} || w == W{0, 0, 1, 1});
+      if (n == 1)
+        target -= k0;
+      else
+        target -= augmultiplicity(w, 1, false) - k0;
       assert(dim >= target && target >= 0);
       if (!target)
         continue;
@@ -204,7 +207,9 @@ void augrun() {
         if (base[n + 1].count(u))
           ts.emplace_back(t, f, n + 1);
       }
-      int lo = max({n, 7 + w[0], 4 + accumulate(w.begin(), w.end(), 0)});
+      int lo = all_triple
+                   ? max({2, -w[0], 4 + accumulate(w.begin(), w.end(), 0)})
+                   : max({n, 7 + w[0], 4 + accumulate(w.begin(), w.end(), 0)});
       for (int d = lo; d <= 12; d++) {
         ck++;
         int N = size(L);
@@ -236,7 +241,7 @@ void augrun() {
         }
       }
     }
-  assert(ck == 496);
+  assert(ck == (all_triple ? 865 : 496));
   cout << "Constant tests " << ck << endl;
 }
 } // namespace five

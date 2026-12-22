@@ -22,9 +22,9 @@ struct Block {
 map<T, Block> blocks5;
 int tricode[160 * 160 * 160];
 void rows(A a, int n, W w, int k, int l) {
-  if (n == 6 && chi(w) + 2 * k < 7)
+  if (!all_triple && n == 6 && chi(w) + 2 * k < 7)
     return;
-  if (n == 5 && -w[0] + 2 * k < 2)
+  if (!all_triple && n == 5 && -w[0] + 2 * k < 2)
     return;
   if (!k) {
     auto t = weight(w, n);
@@ -51,7 +51,7 @@ void setup() {
         for (int l = k + 1; l < 70; l++) {
           auto t =
               weight(Q.weight[i] + Q.weight[j] + Q.weight[k] + Q.weight[l], 4);
-          if (t[0] > -2 || !is_sorted(t.begin(), t.end()))
+          if ((!all_triple && t[0] > -2) || !is_sorted(t.begin(), t.end()))
             continue;
           blocks5[t].eta.push_back({i, j, k, l});
         }
@@ -60,19 +60,19 @@ void setup() {
       W w = C.weight[i] + C.weight[j];
       for (int k = 0; k < 70; k++) {
         auto t = weight(w + Q.weight[k], 5);
-        if (t[0] > -2 || !is_sorted(t.begin(), t.end()))
+        if ((!all_triple && t[0] > -2) || !is_sorted(t.begin(), t.end()))
           continue;
         blocks5[t].sym.push_back({k, i, j});
       }
       for (int k = j; k < 160; k++) {
         auto t = weight(w + C.weight[k], 6);
-        if (charge(t) < 7 || !is_sorted(t.begin(), t.end()))
+        if ((!all_triple && charge(t) < 7) || !is_sorted(t.begin(), t.end()))
           continue;
         blocks5[t].cubic.push_back({i, j, k});
       }
       for (int k = 0; k < 315; k++) {
         auto t = weight(w + D.weight[k], 7);
-        if (charge(t) < 7 || !is_sorted(t.begin(), t.end()))
+        if ((!all_triple && charge(t) < 7) || !is_sorted(t.begin(), t.end()))
           continue;
         blocks5[t].r.push_back({k, i, j});
       }
@@ -169,7 +169,8 @@ void eta() {
       m += inc.rank;
       b++;
     }
-  assert(b == 76 && n == 25852 && m == 413);
+  assert(all_triple ? (b == 77 && n == 31226 && m == 517)
+                    : (b == 76 && n == 25852 && m == 413));
   cout << "eta blocks " << b << " inputs " << n << " incoming " << m << endl;
 }
 void products() {
@@ -177,7 +178,7 @@ void products() {
   for (auto &[t, G] : blocks5)
     if (!G.sym.empty()) {
       Sparse g(G.sym.size(), 256), inc(315 * 160, 315 * 160);
-      bool aa = charge(t) >= 7;
+      bool aa = all_triple || charge(t) >= 7;
       Sparse h(aa ? G.sym.size() : 0, 99999);
       int u = 0;
       Row r;
@@ -248,7 +249,8 @@ void products() {
       if (aa)
         alt += u;
     }
-  assert(b == 64 && n == 26182 && m == 1559 && alt == 894);
+  assert(all_triple ? (b == 65 && n == 31452 && m == 1879 && alt == 31452)
+                    : (b == 64 && n == 26182 && m == 1559 && alt == 894));
   cout << "symmetric blocks " << b << " inputs " << n << " incoming " << m
        << " alternating " << alt << endl;
 }
@@ -259,7 +261,7 @@ void cube() {
       int u = 0;
       for (auto [i, j, k] : G.cubic)
         tricode[code3(i, j, k)] = u++;
-      Sparse g(u, u);
+      Sparse g(u, 64);
       Row r;
       for (auto &a : G.six) {
         r.clear();
@@ -281,42 +283,49 @@ void cube() {
       n += u;
       b++;
     }
-  assert(b == 50 && n == 1800);
+  assert(all_triple ? (b == 81 && n == 21676) : (b == 50 && n == 1800));
   cout << "cube blocks " << b << " inputs " << n << endl;
 }
 void sym3() {
+  // Group the output rows once when all weights are needed.
+  map<T, vector<I4>> rows3;
+  for (int i = 0; i < 70; i++)
+    for (int j = 0; j < 160; j++)
+      for (int k = j; k < 160; k++) {
+        auto w = Q.weight[i] + C.weight[j] + C.weight[k];
+        if (!all_triple && chi(w) < 4)
+          continue;
+        for (int l = k; l < 160; l++) {
+          auto t = weight(w + C.weight[l], 7);
+          if ((all_triple || charge(t) >= 7) && is_sorted(t.begin(), t.end()))
+            rows3[t].push_back({i, j, k, l});
+        }
+      }
   int n = 0, b = 0;
   for (auto &[t, G] : blocks5)
     if (!G.r.empty()) {
       int q = 0;
       for (auto [i, j, k] : G.r)
         theta[i][symc(j, k)] = q++;
-      Sparse g(q, q);
+      Sparse g(q, 64);
       Row r;
-      for (int i = 0; i < 70 && g.rank < q; i++)
-        for (int j = 0; j < 160 && g.rank < q; j++)
-          for (int k = j; k < 160 && g.rank < q; k++) {
-            auto w = Q.weight[i] + C.weight[j] + C.weight[k];
-            if (chi(w) < 4)
-              continue;
-            for (int l = k; l < 160; l++) {
-              if (weight(w + C.weight[l], 7) != t)
-                continue;
-              r.clear();
-              for (auto [d, z] : CQ[j][i])
-                r.emplace_back(theta[d][symc(k, l)], z);
-              for (auto [d, z] : CQ[k][i])
-                r.emplace_back(theta[d][symc(l, j)], z);
-              for (auto [d, z] : CQ[l][i])
-                r.emplace_back(theta[d][symc(j, k)], z);
-              g.add(r);
-            }
-          }
+      for (auto [i, j, k, l] : rows3[t]) {
+        r.clear();
+        for (auto [d, z] : CQ[j][i])
+          r.emplace_back(theta[d][symc(k, l)], z);
+        for (auto [d, z] : CQ[k][i])
+          r.emplace_back(theta[d][symc(l, j)], z);
+        for (auto [d, z] : CQ[l][i])
+          r.emplace_back(theta[d][symc(j, k)], z);
+        g.add(r);
+        if (g.rank == q)
+          break;
+      }
       assert(g.rank == q);
       n += q;
       b++;
     }
-  assert(b == 77 && n == 23479);
+  assert(all_triple ? (b == 101 && n == 118692) : (b == 77 && n == 23479));
   cout << "three blocks " << b << " inputs " << n << endl;
 }
 using Triple = array<int, 3>;
@@ -350,7 +359,7 @@ void linearinit() {
     for (int j = i + 1; j < 70; j++)
       for (int k = 0; k < 70; k++) {
         auto t = weight(Q.weight[i] + Q.weight[j] + Q.weight[k], 3);
-        if (t[0] > -2 || !is_sorted(t.begin(), t.end()))
+        if ((!all_triple && t[0] > -2) || !is_sorted(t.begin(), t.end()))
           continue;
         in[t].push_back({i, j, k});
       }
@@ -418,7 +427,8 @@ void lin() {
     nw++;
     assert(g.rank == g.n);
   }
-  assert(nw == 36 && tot == 4422 && inc == 628);
+  assert(all_triple ? (nw == 38 && tot == 6714 && inc == 979)
+                    : (nw == 36 && tot == 4422 && inc == 628));
   cout << "linear weights " << nw << " total " << tot << " incoming " << inc
        << endl;
 }

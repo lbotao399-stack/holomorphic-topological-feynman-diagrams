@@ -1,6 +1,11 @@
 #pragma once
 #include "five.hpp"
 namespace five {
+#ifdef ALL_TRIPLE
+constexpr bool all_triple = true;
+#else
+constexpr bool all_triple = false;
+#endif
 using Label0 = pair<int, int>;
 using Ch = vector<Label0>;
 struct Extra {
@@ -111,7 +116,7 @@ map<T, Aug> base[4];
 void auggen(int n, vector<int> sig, int i, Ch z, W w) {
   if (i == int(sig.size())) {
     T t = weight(w, n - 1);
-    if (t[0] <= -2 && is_sorted(t.begin(), t.end()))
+    if ((all_triple || t[0] <= -2) && is_sorted(t.begin(), t.end()))
       base[n][t].rows[n + 1 - sig.size()].push_back(z);
     return;
   }
