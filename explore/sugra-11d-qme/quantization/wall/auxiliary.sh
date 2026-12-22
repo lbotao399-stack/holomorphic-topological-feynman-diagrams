@@ -12,6 +12,10 @@ bash pairs18/replay.sh | cmp - pairs18/replay.log
 echo 'binary colours passed'
 bash tetra18/replay.sh | cmp - tetra18/replay.log
 echo 'tetrahedron colour tests passed'
+for model in cyclic19 old18 marked19 marked22; do
+    bash "$model/replay.sh" | cmp - "$model/replay.log"
+    echo "$model passed"
+done
 python3 -IB - <<'PY'
 import os
 from pathlib import Path

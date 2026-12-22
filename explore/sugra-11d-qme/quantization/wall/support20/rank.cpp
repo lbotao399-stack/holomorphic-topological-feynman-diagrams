@@ -184,14 +184,14 @@ void read(Shape &sh, Col &c, const string &rec, EvalPlan &ep) {
     }
     (slash ? perm : lengths).push_back(dig(t));
   }
-  assert(perm.size() == 20 &&
-         accumulate(lengths.begin(), lengths.end(), 0) == 20 &&
+  assert(perm.size() == sh.q &&
+         accumulate(lengths.begin(), lengths.end(), 0) == sh.q &&
          lengths.size() <= 9);
   for (int k : lengths)
     assert(k >= 2);
   auto v = perm;
   sort(v.begin(), v.end());
-  for (int i = 0; i < 20; i++)
+  for (int i = 0; i < sh.q; i++)
     assert(v[i] == i);
   if (c.marked) {
     assert(lengths.size() >= 2 && 7 <= lengths[1] && lengths[1] <= lengths[0] &&
@@ -221,7 +221,7 @@ void read(Shape &sh, Col &c, const string &rec, EvalPlan &ep) {
 
 void check(string name, int raw, int marked) {
   Shape sh(name);
-  assert(sh.q == 20 && name.size() <= 6);
+  assert((sh.q == 19 || sh.q == 20) && name.size() <= 6);
   EvalPlan ep;
   vector<Col> cols(raw + marked);
   for (int i = 0; i < cols.size(); i++) {
