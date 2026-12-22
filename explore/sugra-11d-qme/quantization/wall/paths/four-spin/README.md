@@ -1,0 +1,73 @@
+# Four ordered spinor arguments
+
+At determinant eight the order-one derivative can turn a four-spinor coefficient into a two-spinor coefficient. This term then enters the equation for the ninth-order insertion. We describe the gauge comparison in the **formal metric complex** and the spinor loop on its undifferentiated representatives. Finite-rank evaluation is a separate step.
+
+## A polarization using all three relative momenta
+
+Temporarily use four ordered Dirac factors. Let $V$ be an even-dimensional quadratic space, with dimension a multiple of eight. The tensor of four Dirac spaces is a spin module for $V\otimes\mathbb C^4$ with the product form, using the graded tensor product of the four Clifford actions. The four individual skew actions are even and do not depend on the ordering signs of this construction. Use the exterior model on $V\otimes\mathbb C^2$. The projection of the four orthogonal axes onto the creation space can be taken to be the columns
+$$
+       L=\begin{pmatrix}
+            1&0&3\mathrm i/5&-4\mathrm i/5\\
+            0&1&4\mathrm i/5&3\mathrm i/5
+          \end{pmatrix}.
+$$
+Indeed $LL^{\mathsf T}=0$ and its rows are independent, so a dual isotropic complement supplies the annihilation parts by the Witt decomposition. The simultaneous skew action is the ordinary induced action on the exterior space. For the individual action on slot $i$ the part raising exterior degree by two has coefficient, up to the common nonzero Clifford scalar,
+$$
+                   L_{\alpha i} L_{\beta i}.
+$$
+Here $\alpha,\beta$ enumerate the two creation species. The four symmetric squares sum to zero and any three form a basis of the symmetric square. This is the useful difference from the polarization which pairs axes one and two, and axes three and four, separately.
+
+Eliminate the fourth spinor momentum by parts. The other three momenta are unrestricted. The order-preserving part of the positive gauge differential is $d_g$ on the skew jets. At fixed spinor order $l$ and exterior degree $k$, filter first by $k+2l$. In addition to $d_g$, the part preserving this filtration is the insertion of a first gauge jet and differentiation in one of the three spinor momenta, with precisely the creation coefficient just computed. Indeed a positive gauge jet of order $a$ lowers $l$ by $a$ and can raise $k$ by at most two. Simultaneous constant actions cancel by covariance. The point transport at this filtration acts on the three momenta by the linear vector action and on the other coefficient slots as usual. Nonlinear vector terms on the spinors lower $l$.
+
+## The formal comparison
+
+Use all ordinary metric contractions without finite-rank relations. A coefficient has closed traces, and paths ending at creation labels. An empty path is permitted between the two different species. Products of the empty path are permitted in this formal calculation. The identifications at each fixed number of endpoints can be checked in sufficiently large dimension. No negative chirality or permutation projection is imposed before the calculation.
+
+At fixed exterior degree and momentum order take $d_g$ cohomology first. By the [open path calculation](../README.md#the-open-paths), closed traces give the jets of $D,C_4$. A nonempty path of length $r$ gives an exterior $r$-fold first-jet word, with $1\le r\le5$. Its colour product is completely symmetric. Interchanging its end species gives sign $(-1)^{r+1}$, since reversing the skew word contributes $(-1)^r$ and the creation variables anticommute. In particular the three singleton species $11,12,22$ are odd independent exterior generators in each of the five spatial directions.
+
+These representatives give a subcomplex also for the first-jet creation term. Filtering by the spinor order gives its comparison with the full associated graded. Denote the singleton variables by $x_{\alpha\beta,j}$ for $1\le\alpha\le\beta\le2$ and spatial directions $j$. Change basis on the three independent spinor momenta by the three independent symmetric squares and absorb their common scalar. Call the resulting momentum coordinates $z_{\alpha\beta,j}$. The extra differential is then
+$$
+          \sum_{\substack{1\le\alpha\le\beta\le2\\
+                              1\le j\le5\ \mathrm{directions}}}
+                 x_{\alpha\beta,j}
+                 \frac{\partial}{\partial z_{\alpha\beta,j}} .
+$$
+The reverse operation has anticommutator equal to the sum of momentum and singleton degrees. Dividing by this sum on positive degrees contracts all fifteen pairs. No mixed singleton survives. This step uses all three independent spinor momenta.
+
+The surviving cochains have no spinor derivatives and no singleton paths. They are actual gauge cocycles before passing to any associated graded. Transport is exactly the point differential on the closed currents and the exterior factors. Thus their inclusion computes formal semidirect cohomology. For detail, take the gauge comparison first at fixed vector degree and then the vector filtration. In the filtration by $k+2l$ the same representatives at $l=0$ already realize every surviving gauge class and have no correction to their gauge differential. The filtrations are bounded on every fixed upper bound on $k+2l$ and at fixed spatial weight. Taking their union gives the formal result. This argument also allows an inhomogeneous equation whose source lies in the displayed subcomplex, by applying the comparison to its quotient.
+
+For example the single triple of the [oriented insertion](../oriented.md#the-two-tangent-operators) gives a source of this type after completing the metric currents. The two-spinor coefficient is one spinor bracket paired with three skew first jets in a symmetric fourth trace. Substitution of a second spinor bracket for one skew letter gives the exterior derivative on that bracket. Interchanging the two even brackets leaves the symmetric trace unchanged. Averaging puts half the derivative on their product. Exterior derivatives on the remaining first jets vanish. Integration by parts leaves only the derivative of the coefficient, with both brackets undifferentiated. The same argument works on a quintuple with the symmetric sixth trace.
+
+## Vector degrees zero through two
+
+For a homogeneous four-spinor cocycle of total degree twenty, subtract formal boundaries to reach the representatives just described. Write $s,r$ for the counts of $D,C_4$, and $n_j$ for the counts of nonempty paths of length $j$. With $h$ vectors the degree condition is
+$$
+                 2s+4r+\sum_{j=2}^5 j n_j=16-h .
+$$
+If there is no fourth trace, the point cohomology in vector degrees zero through two vanishes.
+
+Indeed for $s=0$ the width before the $h$ horizontal vector strips is at most $\sum n_j+h$, whereas it must reach $8+h$ in all five rows. This forces $h=0$ and eight doubletons, which supply only sixteen of the forty derivatives. For $s>0$ there are at most seven exterior marks. In the [point scaling](../marked-scaling.md#point-assertion) each contributes at most one vertical index. The required count of vertical indices is $8+v$ for $v$ vertical ghosts. Thus the open rank-four calculation is zero. The complement has codimension three, proving the claim. Empty paths carry no spatial indices in either argument.
+
+## The first spinor loop
+
+With undifferentiated spinors at the four-spinor mark, only a hexagon with two internal spinor flags can reduce the spinor number to two. Both remaining spinor arguments are on the mark. No derivative falls on them. The orders of the other five vertices sum as in the [circle computation](../../../../../type-i/gravity/#integrating-the-currents). In fact choose the marked phase as the origin. Each scalar transport insertion chooses an arrow to another momentum with the mean-zero circle kernel. A transport with no incoming arrow integrates to zero. Thus the transports consist of cycles of even lengths, with independent uniform ordering of the gauge actions. The momentum determinant uses the five unmarked arguments. The result contracts the marked spin pair against the symmetric product of five, three or one skew actions on the spin representation, with the remaining slots filled by the corresponding polarized tangent traces. All unmarked skew inputs have one derivative. This is an identity before using any cohomology comparison.
+
+In particular this loop preserves every spectator fourth trace. In the ordinary scalar contraction an original nonempty word is never split. In the paired polarization a contraction can join or close words. The same is true after changing the creation plane within its component, since a change of basis, creation of empty pairs and contraction of pairs of free ends generate this action. For a term without fourth traces put $u=n_3+n_5+2(n_2+n_4)$. If the resulting second spinor pair has $a$ closed traces and $m$ nonempty paths then
+$$
+                          2a+m\le 2s+u+5 .
+$$
+A closed nonempty trace needs two matrix factors, except for a single even-length path, counted twice for precisely this reason. Empty paths between the two remaining end species do not survive because the final coefficient has just one pair of spinors and its Clifford indices are alternating.
+
+## Finite dimension
+
+The four chiral projectors commute with the actual semidirect differential, and one can alternate the ordered spinor arguments at the end. The particular symbol filtration above need not commute with these projectors. More importantly, at dimension sixteen the metric evaluation has a kernel. In the enlarged determinant resolution the two creation species are two additional alternating sets of endpoints. Some of the seventeen alternating indices can now be creation slots. Thus the formal comparison alone does not prove the corresponding assertion on the actual four-spinor coefficient. Nor does the scalar contraction formula account for a chiral volume term in an uncontrolled lift.
+
+For a direct finite-rank restriction on an undifferentiated term, the spinor coefficient after alternation lies in $\Lambda^4 S^+$. The [weight computation](check.py) gives [nine summands](check.log), each with multiplicity one. In particular there is no scalar or adjoint summand. Thus a term without nonempty paths or with just one skew path vanishes after actual alternation. One symmetric traceless path is allowed.
+
+The calculation uses the $D_8$ weight coordinates with positive half-spin weights $(\pm1/2,\ldots,\pm1/2)$ with evenly many minus signs. For four ordered tuples exclude repeated weights by the set-partition coefficients $1,-6,3,8,-6$ on block sizes $1111,211,22,31,4$ and divide by $24$. Each column of the sign patterns can be summed independently while tracking parity along the four rows. A dominant weight has entries of absolute value at most two, integral with even sum. Apply Weyl denominator alternation with $\rho=(7,6,5,4,3,2,1,0)$ to obtain the multiplicity. The sign of the image of the zero entry is forced by even sign parity. The dimension formula then gives
+$$
+       135+5304+1820+60060+3638544+716040+162162+6435+6077500
+        =10668000=\binom{128}{4}.
+$$
+
+Run `python3 -IB check.py | cmp - check.log` for the three-column minors and the decomposition.

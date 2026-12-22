@@ -20,6 +20,10 @@ python3 -IB spin-three.py | cmp - spin-three.log
 echo 'Three exterior triples verified'
 python3 -IB spin-lift.py | cmp - spin-lift.log
 echo 'Remaining two-spinor grades verified'
+python3 -IB marked-three/weights.py | cmp - marked-three/weights.log
+python3 -IB theta-contact.py | cmp - theta-contact.log
+python3 -IB four-spin/check.py | cmp - four-spin/check.log
+echo 'Marked point weights, ordered theta and four-spinor checks verified'
 if [[ ${1:-} == --odd ]]; then
     bash odd-six/replay.sh | cmp - odd-six/replay.log
     echo 'Reflection-odd term at six vectors verified'
