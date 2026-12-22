@@ -1,0 +1,7 @@
+# One simple fixed-source peak through lambda thirty
+
+On [28,30], retain modes j <= 61 (degree-124 directed Bernstein fields and exact degree-248 products). The first omitted term is bounded by 30^124 * 128^5 / 124!, with successive ratio at most 900/(125*126)*(130/128)^5 < 1/15. Include the resulting signed omitted-product error before subdivision. A test with j <= 58 met the nominal 10^-9 field error budget but did not establish the right endpoint curvature sign, even after narrower source slices. The stronger retention recomputes all signed cells; the previous directed nonpass is not a physical sign reversal.
+
+Run `python3 -IB check.py > replay.log`. The independent clean replay matched the complete exact log byte for byte (SHA-256 `4b7d68f779c3e5a9840536c97938b185073d2407fb4194074e36d18f5a1239f2`). The check used 1,152 visits, 128 strict V-positive leaves and 512 strict curvature-negative leaves. All closed source slices check the two endpoint derivative signs.
+
+The [strict confluent transfer](../ht-dn-linked-native-source-ten-to-twelve/TP3-audit.md) now yields one simple global maximum for every 0<lambda<=30 in the positive linked fixed-source response. The [independent analytic eventual theorem](../ht-dn-linked-eventual-native-curvature/EFFECTIVE_GLOBAL_WEIGHTED_1E12.md) applies for lambda>=10^12; the finite corridor remains open. Neither statement covers arbitrary positive mixtures or the full signed response.
