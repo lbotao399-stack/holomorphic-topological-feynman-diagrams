@@ -44,7 +44,7 @@ $$
    14166+15749-29820&=31+64 .
  \end{aligned}
 $$
-The joint kernels are exhausted by the incoming spaces. Each leading coefficient can therefore be removed by its full boundary. The other terms at that cost have zero diagonal cohomology by the list, so the filtered calculation removes them as well. Iterating the exact sequence proves the claim. It leaves the $\ell=17$ scalar calculation open.
+The joint kernels are exhausted by the incoming spaces. Each leading coefficient can therefore be removed by its full boundary. The other terms at that cost have zero diagonal cohomology by the list, so the filtered calculation removes them as well. Iterating the exact sequence proves the claim. The [integrated calculation](integrated.md) treats the remaining endpoint term.
 
 ~~~sh
 bash coupled.sh scalar | cmp - scalar.log
