@@ -1,0 +1,3 @@
+# Strict negative leading axial coefficient at the pinned shape
+
+The independent exact replay completed with exit zero and matched the frozen run. With common positive constants and the fixed positive true phase removed, the k=1 axial endpoint coefficient lies in `[-14.1387385208776344939231, -14.1374364837287684768394]`. The exact leading-term calculation and controlled O(v^5) remainder imply an eventually negative original signed double-circle mean as v tends to zero. They do not supply a numerical boost threshold, the sign on the unfixed radial interval, or the sign of a whole placement or graph integral.
