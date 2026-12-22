@@ -21,7 +21,7 @@ Use the [minimal eleven-dimensional theory](https://arxiv.org/abs/2111.03049) on
 
 Equivalent proofs earn the corresponding points. A general theorem may subsume successive equations. A rank bound, a restricted family or a conditional comparison does not by itself earn the corresponding points. Require exact evidence for finite claims. A genuine uncancellable anomaly would settle a negative existence question, and will be recorded separately. **100 requires the construction.** No uniqueness claim or removal of the twist is required.
 
-## First missing coefficient
+## The equation at registration
 
 Write $g$ for the cubic coupling, $\hbar$ for the loop parameter, $u=\hbar^2$ and $\lambda$ for the coefficient of the five-field curvature interaction $J$. Use the branch with zero one-loop correction. The [class comparison](../curvature-coupling/third-order/comparison.md) requires
 $$
@@ -45,16 +45,20 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 15/100.** The [one-wall construction](wall/) gives simultaneous polynomial solutions of the first three fourth-order equations on unrestricted momenta. Each earns five points. The calibrated interaction through third order has a positive-scale construction and an explicit residual symmetry action. Full-series credit remains contingent on the local equation.
+**Current subscore 30/100.** The [fourth-order construction](fourth.md) solves the local quantum master equation on the full fields through order four in the calibrated ring, at the original vacuum. The strict new vertex has eleven inputs. The proof gives polynomial existence by finite splittings and a recursion for the density. It does not determine a unique representative.
 
-| Fourth-order form count | Inverse determinant exponent | Status | Points |
-|---:|---:|---|---:|
-| 1 | 4 | [Solved on all jets](wall/branch.md#eighth-power) | 5 |
-| 3 | 5 | [Solved with the same one-form choice](wall/branch.md#eighth-power) | 5 |
-| 5 | 6 | [Solved by lifting the wall consistency equation](wall/projection.md) | 5 |
-| 7 | 7 | Open | 0 |
+| Fourth-order requirement | Inverse determinant exponent | Result | Points |
+|---|---:|---|---:|
+| One form | 4 | [All jets](wall/branch.md#eighth-power) | 5 |
+| Three forms | 5 | [Same lower coefficient](wall/branch.md#eighth-power) | 5 |
+| Five forms | 6 | [Trace projection](wall/projection.md) and [full wall comparison](wall/sixteen/sixteen.md) | 5 |
+| Seven forms | 7 | [Seven commuting root factors](wall/seven.md) | 5 |
+| Simultaneous Ward primitive | 4 through 9 | [All ten actions, differentiated jets and regular coupling](fourth.md#simultaneous-ward-conditions) | 5 |
+| Full fields | 4 through 9 | [Density and potential lift](fourth.md#lift-to-the-full-potential-theory) | 5 |
 
-The [wall consistency identity](wall/heat.md#the-two-identities) combines the bulk and wall defects. The [lower-order comparison](wall/branch.md#the-first-six-powers) removes auxiliary terms before reading off the bulk equations. The [extension argument](wall/extension.md) controls the low-vector-degree tail using a single resonance. The [sixth determinant equation](wall/projection.md) uses an exact projection of the consistency equation. The [seven-pair determinant](wall/radial.md) removes the first possible orthogonal trace relation. At the next order one must control the discarded part of the wall defect or solve the seven-form equation independently.
+The wall equation is an auxiliary test. [Heat contact consistency](wall/heat.md#the-two-identities) and the [calibration](wall/initial.md) fix the bulk coefficients. The [first orthogonal relation](wall/projection.md) admits a direct detection test. The [exceptional colour comparison](wall/sixteen/) goes further and removes the complete wall defect through determinant order six. At order seven the [kernel and cokernel argument](wall/seven.md#the-kernel-and-the-cokernel) detects the last independent bulk component at fourth order. [Returning to the physical coefficients](fourth.md#seven-fields-of-form-type) gives one solution of all four equations.
+
+The first open local coefficient multiplies $\lambda^2 u$. Its [residual](fourth.md#effective-interactions) involves both a single insertion of $K$ and a double insertion of $J$ in the two-loop contact. The all-order points for positive scales, gauge comparison and symmetry remain contingent on the full local series.
 
 * The [residual action](residual.md) is obtained by eliminating 22 pairs from the twisted super-Poincaré algebra. The ternary bracket on one residual supercharge and two rotations is required by a [four-input identity](residual.md#a-test-on-four-inputs). The membrane four-cocycle induces the central three-bracket with no further central terms. The coherent identities preserve any obstruction class at the origin by a split injection.
 * The [heat calculation](scales.md) treats arbitrary smooth compactly supported external fields, the full linear differential, changes of scale and continuous families of flat heat metrics. The calculation is coefficientwise and keeps the physical vacuum fixed.
@@ -63,4 +67,4 @@ The [wall consistency identity](wall/heat.md#the-two-identities) combines the bu
 * With [eight planar momenta](transverse/low.md), the eleven known corrections give the required first derivative with at least three low Hamiltonians and arbitrary remaining tangent polarizations. [Two tests](transverse/last.md) suffice for the other tangent choices.
 * On the [nondegenerate Hessian orbit](hessian.md) the ordinary formal completion has vanishing obstruction in every order. With support on zero constant field strength the first possible class on that open stratum occurs at order nine. Neither result controls the excluded strata.
 
-Run `bash replay.sh` here with Python 3.11 or later, NumPy, SymPy and Clang C++17. The residual transfer and heat comparison were computed by the independent reviewer `mt_scale_review`, the split currents by `mt_orbit_review`, and the transverse and orbit calculations by `mt_five_review`.
+Run `bash replay.sh` here with Python 3.11 or later, NumPy, SymPy, python-flint and Clang C++17. The [wall replay](wall/#replay) has an additional option for the earlier input certificates. The residual transfer and heat comparison were computed by the independent reviewer `mt_scale_review`, the split currents by `mt_orbit_review`, and the transverse and orbit calculations by `mt_five_review`.

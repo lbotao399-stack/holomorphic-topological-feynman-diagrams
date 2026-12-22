@@ -23,7 +23,7 @@ In particular no independent condition at nine or more forms remains on the corr
 $$
  \mathcal O'_2(I)J-\{J,B\}+\frac{g}{2048\cdot24^3\pi^{10}}\{K,K\}.
 $$
-Here $I$ is the tree action, $J$ the curvature vertex, $K$ the second-order correction, $B$ the calibrated third primitive and $g$ the cubic coupling, set to one in the calculation. The [order formula](../README.md#orders-and-the-remaining-group) restores the powers of $g$ without negative powers. Solvability of the displayed four equations for this residual is open.
+Here $I$ is the tree action, $J$ the curvature vertex, $K$ the second-order correction, $B$ the calibrated third primitive and $g$ the cubic coupling, set to one in the calculation. The [order formula](../README.md#orders-and-the-remaining-group) restores the powers of $g$ without negative powers. The [subsequent wall construction](../../../quantization/fourth.md) solves all four equations for this residual.
 
 ## Why the tail has no obstruction
 

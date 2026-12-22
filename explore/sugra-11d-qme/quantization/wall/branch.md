@@ -58,6 +58,6 @@ $$
  R_4=\mathcal O'_2(I)J-\{J,B\}+
            \frac{\{K,K\}}{28\,311\,552\pi^{10}} .
 $$
-Each lower coefficient is shared by the adjacent equations. This is a polynomial existence proof via finite-dimensional splittings at each determinant order. It does not evaluate every coefficient of the three symbols. Restore $g$ on $C_w$ by $g^{1+(w-1)/2}$ and on the last term of $R_4$ by the coefficient in the [fourth-order equation](../../curvature-coupling/fourth-order/). This has no pole in $g$. These three steps do not yet impose all ten constant two-form actions on a common completed primitive.
+Each lower coefficient is shared by the adjacent equations. This is a polynomial existence proof via finite-dimensional splittings at each determinant order. It does not evaluate every coefficient of the three symbols. Restore $g$ on $C_w$ by $g^{1+(w-1)/2}$ and on the last term of $R_4$ by the coefficient in the [fourth-order equation](../../curvature-coupling/fourth-order/). This has no pole in $g$. For the simultaneous Ward primitive use the [seventh determinant equation and relative comparison](../fourth.md).
 
-The same comparison through $m=6$ applies at any higher determinant cutoff. At $m=8$ the next count is $w=7$ at $n=7$. After this, the [affine tail](../../curvature-coupling/fourth-order/affine/) and [Ward comparison](../../curvature-coupling/third-order/constant-forms/tower/translation.md) would apply.
+The same comparison through $m=6$ applies at any higher determinant cutoff. At $m=8$ the next count is $w=7$ at $n=7$. The [seven-factor argument](seven.md) supplies this equation. The [fourth-order construction](../fourth.md) applies the affine tail and the Ward comparison.

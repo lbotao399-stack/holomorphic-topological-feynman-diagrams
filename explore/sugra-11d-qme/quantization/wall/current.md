@@ -60,3 +60,24 @@ $$
  p_1\wedge p_2=P'\wedge p_2.
 $$
 The relative momenta $p_2$ of the pairs are independent after imposing total translation. Thus this evaluation is exactly the free-potential test for each current. The integrated gradient injection above proves faithfulness. For the Bianchi image $2w=2n+5-h$ any nonzero current term has odd $h\ge1$, whence $w\le n+2$. This gives injectivity through $n=6$. At $n=6$ the anomaly itself can have fifteen or sixteen gauge slots and its surjectivity requires a separate argument.
+
+### Ninth current at order seven
+
+The only remaining Bianchi case at $n=7$ is $h=1,w=9$. Map the vector to a potential by writing the dual four-form as $P_X\wedge t_X$, with vector momentum $P_X$ and independent three-form $t_X$. Its faithfulness follows from the same sequence $0\to S_4\to P\otimes\Lambda^3\to S_3\to0$. Write the nine closed two-forms as $P_i\wedge t_i$, where $P_i$ is the momentum of current $i$ and $t_i$ its potential.
+
+Take the Cartan test with seven colours occurring twice each and the eighth colour occurring four times. After fixing the seven separate pairs, the value on the last four momenta $p,q,r,s$ is the sum of their three signed pairings. In their sum keep $K=p+q+r+s$ fixed and use independent coordinates
+$$
+ u=p+q,\qquad v=p+r,\qquad z=p+s,\qquad p=(u+v+z-K)/2.
+$$
+In the $v$-pairing the momenta of the two currents are $v,K-v$, independent of $u$, and the two potentials are affine in $u$. Thus its degree in $u$ is at most two. The same holds in the $z$-pairing. If the test vanishes identically, the remaining pairing has degree at most two in $u$ too. Its two forms are
+$$
+ p\wedge q=\tfrac12(v+z-K)\wedge u,\qquad
+ r\wedge s=\tfrac12(v-z)\wedge(K-u).
+$$
+The two potential arguments are independent as $v,z$ vary. Hence with total momentum of an arbitrary pair fixed, the polarized current symbol has degree at most two in the relative momentum. This applies to each pair $(P_i,P_9)$ with $1\le i\le8$, keeping $P_X$ fixed and eliminating $P_9$ by conservation.
+
+The total momentum degree after the potential substitutions is
+$$
+       5n+h-w+h=35+1-9+1=28.
+$$
+At most $2\cdot8=16$ occurrences can belong to $P_1,\ldots,P_8$. At least twelve must be $P_X$, but the determinant power after dualizing $X$ is $n+h=8$. Each factor of a five-dimensional determinant can contain $P_X$ at most once. Equivalently, the symmetric twelfth power is outside the rectangle of width eight. There is no such symbol, proving injectivity also through $n=7$.
