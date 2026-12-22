@@ -19,3 +19,7 @@ Use the previous four directions and \(h_{j,i}\) decomposition. For each patch t
 The determinants have strictly positive Boolean coefficients on each interval by the exact endpoint checks. The [preceding product majorant and zero-boundary proof](../protected_A7_signed_IBP_theta075_125/README.md) yields the exact integrated identity. Independent cold replay verified all \(65,610\) signed Bernstein guards in each interval, in addition to the endpoint packet hashes. This is a coefficient certificate for the corrected integral, not quadrature or a pointwise bound on the unmodified signed integrand.
 
 Run each script in ordinary Python mode with Python 3 and SymPy: `python3 check.py AFFINE_JSON LAYER_MANIFEST_JSON coefficients.json < U_LAYER_STREAM`. The reproducible authenticated computation of the input layers is unchanged. Raw layers are not embedded here.
+
+## Further endpoint lock
+
+The fourth patch [\(17/4\le\theta\le5\)](425_500/) uses weights \(20-4\theta\) and \(4\theta-17\), with \(s=75\cdot10^6\). The left matrix matches the previous right matrix entry by entry. Independent exact replay passed the strict endpoint and all 65,610 Bernstein gates on the full patch. Thus the connected interval is now **\([0,5]\)**, with a separate high-width result from 130; the gap \((5,130)\) is not resolved by these patches.
