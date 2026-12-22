@@ -1,0 +1,24 @@
+# Nonzero smooth signed-Haar imbalance Hessian at the right onset
+
+For actual a_±=(r±e)e^(±iπ/4), a_0=0, in the exact prephase full radial-Haar normalization (all compact angular measures and source radial powers included, external source-only phase excluded), the signed mass I_s(r,e) is analytic and even in e. At every r in the pinned exact onset interval [.5315728300,.5315728301],
+    −.000391899992 < ∂_e² I_s(r,0) < −.000391803536,
+    I_s(r,0) ∈ (−1.58723854e−5, −1.58723601e−5),  ∂_e I_s(r,0)=0 exactly.
+This is the actual signed integral, not the positive part, an unsigned DC surrogate, or a finite difference. At r=r_* the signed mass thus decreases quadratically under unequal legs in this prephase convention, even though the positive-part mass is positive of order |e|^(9/2). The negative-part mass has the same leading nonanalytic |e|^(9/2) term as the positive part, because I_−=I_+−I_s; these nonanalytic terms cancel from the analytic signed integral. Nothing here assumes the signed curvature sign survives a separately multiplied shape-dependent phase.
+
+## Integral and differentiation
+
+Use the already exact J2 triangular folding for unequal tips. With radii r_M=r−e, r_F=r+e, the prefactor is [(1−r_M²)(1−r_F²)]^(7/2)/512 (each tip carries the common 5/4+5/4+1 Poisson degrees; the marked 1/2 defect is retained in B_i). The θ average is normalized, α integral is unnormalized. For every signed axial row the spectator coefficient is
+    K(α,θ)=Σ_(s,t=-1)^1 c_s c_t F_(s−t) exp(i[(s−t)θ+(s+t)α]),
+    c_0=1/2,c_±1=−1/4.
+The actual unequal-tip F_n are complex, not replaced by equal-leg real cosines. The exact partial-fraction formula is F_n=Σ_jk C_j conj(C_k) a_j^n/(1−a_j conj(a_k)), C_j=a_j/(a_j−a_other), n≥0. Here conjugation in analytic e means coefficient-wise conjugation of the phase data; negative frequency uses that same involution on real-axis Taylor jets. Vertex half-distance betas use C_M=cosh R_M, C_F=cosh R_F, C_H=C_M C_F, with opposite markers [β(C_H),β(C_F)/√(1−r_M²),β(C_M)/√(1−r_F²)]. All original positive and negative axial row coefficients are retained.
+
+For axial PATS p,q, monomials D^(−p_i/4),D^(−q_i/4), let their angular Fourier coefficients be f_p,k and f_q,k. θ-average with spectator indices s,t imposes moments f_p,n−s f_q,−n+t and α mode 2n. The complex sign convention here matches DFT with negative exponential. Normalized sine³ coefficients are cs_n=12/[π(1−4n²)(9−4n²)]. After truncation and doubling nonzero modes by real-part pairing, multiply π because α integration in the compact Haar formula is unnormalized. Differentiation is by exact Taylor e-jets (value, derivative, and second Taylor coefficient), not arithmetic finite differences. Conjugation exchanges the two tips and e↔−e exactly, so the first derivative vanishes analytically; the enclosing first jet containing zero is a consistency check.
+
+## All truncation errors and analytic parameter control
+
+Use complex |e|≤.01. Then |r_i|<.542, |C_i−C_0|<.05 by bounding |dC/dr|<5 on the disk, so tip and hyp cosh arguments have real parts >1.7 and moduli <4 (checked scalar bounds). The analytic e^(−d)=1/(C+√(C²−1)) has modulus <1/1.7 and its squared modulus <.35. The beta series tail after 32 exact Catalan terms is bounded by .35^33/(1−.35); coefficient j gains at most 100^j by Cauchy in e. On this domain each marked B has modulus <1 (bound β by 3/[16(1−.35)] and source radius square root below denominator bounded away from 0). Spectator |F_k|<25 follows from the unit-circle bound on Q5 and the same two actual tip radii.
+
+For axial angular annulus .8≤|z|≤1/.8, both complex linear factors in every D_i have modulus >1/4. The sum of the p_i/4 in each PATS is at most 4; therefore each Fourier coefficient is bounded by 4^8(.8)^|n| uniformly on the complex e disk. For L=512 discrete roots of unity, a directed retained mode |n|≤81 has alias at most 2·4^8(.8)^(L−|n|)/(1−(.8)^L), with Cauchy coefficient factor 100^j. The omitted sine n tail past N=80 is bounded before Haar scalar normalization by 600·4^16(.8)^(2N)/[(N+1)^4(1−(.8)^2)]: 6 is sum of absolute signed row multiplicities, ≤25 is summed spectator coefficient bound, factor 2 pairs ±n, |cs_n|≤2/n^4, and each shifted product has exponential power at least 2n−2. Finally the common analytic source factor has modulus <7 and Haar scalar π/512; apply 7(22/7)/512 before taking the e coefficient Cauchy guard. Hence both the integral and its Hessian are certified. No numerical high-loop or onset assumption enters differentiation.
+
+
+Run `python 38-check-signed-prephase-hessian.py` for the actual signed jet and analytic truncation guards. The [shape cusp](33-UNEQUAL_LEG_ONSET_CUSP.md) concerns a different operation, taking the positive part before integrating. No external shape-dependent phase is included in this Hessian.
