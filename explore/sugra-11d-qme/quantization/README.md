@@ -149,7 +149,24 @@ Keep the zero-vector endpoint of check 3. Eliminate the fourth spinor momentum b
 | 7 | [14 through 10](wall/paths/four-spin/bundle.md) |
 | 8 | [9 through 5](wall/paths/four-spin/descent.md) |
 | 9 | [4 through 1](wall/paths/four-spin/descent.md) |
-| 10 | 0 and the joint scalar comparison |
+| 10 | [0 and the joint scalar comparison](wall/paths/four-spin/lattice.md#the-actual-scalar) |
+
+### The one-vector coefficient from 40.43 to 40.44
+
+Keep check 4 of the four-spinor source fixed. The following ten tests contribute 0.001 each. For the middle tests use the [gauge cohomology sheaves](wall/paths/four-spin/descent.md#the-section-of-the-gauge-cohomology-sheaf) on the projective line and the [separated current calculation](wall/paths/four-spin/axis-local.md). Work on arbitrary jets, including classes supported at a root. A direct proof for one vector with all induced terms earns the balance once.
+
+| Test | Required proof |
+|---:|---|
+| 1 | Lift the one-vector cocycle with its bracket compatibility on quadratics after removing the scalar |
+| 2 | On the degree-eighteen sheaf, remove one-vector transport with at most one kind of current |
+| 3 | Remove the mixed terms with one fourth trace on that sheaf |
+| 4 | Remove the mixed terms with two fourth traces |
+| 5 | Remove the mixed terms with at least three fourth traces |
+| 6 | Obtain a global primitive on its sections, including at the six exceptional lines |
+| 7 | Determine the actual cycle filtration of the degree-seventeen first sheaf cohomology through the outgoing equation |
+| 8 | Lift bracket compatibility through any extra relations in that filtration |
+| 9 | Solve the resulting one-vector equation in the first sheaf cohomology |
+| 10 | Return to the physical one-vector coefficient with the lower restrictions fixed and verify the induced contact equations at this degree |
 
 ## The equation at registration
 
@@ -175,7 +192,7 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 40.429/100. Last complete order 35/100.** The [joint colour calculation](wall/spin21/) and [eighth wall lift](wall/full-eight.md) remove both defects through determinant eight. For that choice the [ninth bulk equation and two projected insertions](wall/ten.md#reduction-to-the-eighth-wall-equation) give a simultaneous bulk solution through determinant ten and power twelve. The [physical comparison](sixth.md) gives five simultaneous four-loop equations on arbitrary strict jets. This completes the 39 to 40 interval, including all its intermediate tests.
+**Current subscore 40.430/100. Last complete order 35/100.** The [joint colour calculation](wall/spin21/) and [eighth wall lift](wall/full-eight.md) remove both defects through determinant eight. For that choice the [ninth bulk equation and two projected insertions](wall/ten.md#reduction-to-the-eighth-wall-equation) give a simultaneous bulk solution through determinant ten and power twelve. The [physical comparison](sixth.md) gives five simultaneous four-loop equations on arbitrary strict jets. This completes the 39 to 40 interval, including all its intermediate tests.
 
 | Score | Field strengths | Vectors in the defect | Evidence |
 |---:|---:|---:|---|
@@ -200,7 +217,7 @@ The wall equation is an auxiliary test. [Heat contact consistency](wall/heat.md#
 
 The [orthogonal trace lift](wall/kernel/transport.md#consequence-for-the-order-seven-bulk-equation) and [exceptional colour comparison](wall/full-seven.md) now solve the full bulk and wall system through determinant order seven. At determinant order eight the [eight-current test](wall/eight.md) and the [determinantal resolution of the trace kernel](wall/paths/) solve the full bulk equation. The [ninth trace kernel](wall/paths/nine.md) and [internal half-spinor calculation](wall/paths/fifth.md) solve the remaining nine-form equation at fifth curvature order. The [return to the physical branch](fifth.md#one-choice-of-the-lower-coefficients) chooses the fourth and fifth primitives together.
 
-The [eleventh-order reduction](wall/eleven.md) proves tests 1 through 3 for the next equation. The [two-spinor kernel comparison](wall/paths/spin-ten/comparison.md) proves test 4. At nine the [lower pair through four vectors](wall/paths/lower-nine/) vanishes after joint changes. Together with the [Jacobi and chirality calculation](wall/paths/four-spin/jacobi.md) this completes the first two checks of test 5. The [order-27 restriction](wall/paths/four-spin/top.md) removes the top scalar symbol in the actual chiral theory. The [common primitive at 26](wall/paths/four-spin/axis.md) lowers the relative order to at most 25, including the first differentiated metric current. The [mixed momentum test at 25](wall/paths/four-spin/mixed.md) includes two additional current derivatives and lowers the relative order to at most 24. The [two-row comparison on the projective line](wall/paths/four-spin/bundle.md) gives order at most nine with all derivatives on both currents. It proves steps 4 through 7 of the scalar calculation. The [outgoing quadratic equation](wall/paths/four-spin/descent.md) removes all remaining spinor derivatives, proving steps 8 and 9. The scalar at order zero and the joint source identity remain open.
+The [eleventh-order reduction](wall/eleven.md) proves tests 1 through 3 for the next equation. The [two-spinor kernel comparison](wall/paths/spin-ten/comparison.md) proves test 4. At nine the [lower pair through four vectors](wall/paths/lower-nine/) vanishes after joint changes. Together with the [Jacobi and chirality calculation](wall/paths/four-spin/jacobi.md) this completes the first two checks of test 5. The [order-27 restriction](wall/paths/four-spin/top.md) removes the top scalar symbol in the actual chiral theory. The [common primitive at 26](wall/paths/four-spin/axis.md) lowers the relative order to at most 25, including the first differentiated metric current. The [mixed momentum test at 25](wall/paths/four-spin/mixed.md) includes two additional current derivatives and lowers the relative order to at most 24. The [two-row comparison on the projective line](wall/paths/four-spin/bundle.md) gives order at most nine with all derivatives on both currents. It proves steps 4 through 7 of the scalar calculation. The [outgoing quadratic equation](wall/paths/four-spin/descent.md) removes all remaining spinor derivatives, proving steps 8 and 9. The [exact lattice calculation](wall/paths/four-spin/lattice.md) and [four-current test](wall/paths/four-spin/four-currents.md) remove the scalar itself, including the induced changes of the wall source. This proves check 3. The one-vector equation is next.
 
 The remaining independent equation at $u^2=\hbar^4$ has [eleven two-forms and five vectors](sixth.md#the-remaining-independent-test). Its seven contributions include a four-loop contact on 22 vertices and the bracket of the curvature vertex with the fifth-order correction. The all-order points for positive scales, gauge comparison and symmetry remain contingent on the full local series.
 

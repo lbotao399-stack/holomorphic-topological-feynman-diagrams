@@ -6,6 +6,7 @@ python3 -IB bundle.py | cmp - bundle.log
 python3 -IB descent.py | cmp - descent.log
 python3 -IB saturation.py | cmp - saturation.log
 python3 -IB pairs.py | cmp - pairs.log
+python3 -IB lattice.py | cmp - lattice.log
 python3 -IB vector.py | cmp - vector.log
 python3 -IB derivative.py | cmp - derivative.log
 for prime in 1009 1013; do
