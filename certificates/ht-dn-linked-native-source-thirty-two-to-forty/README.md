@@ -1,0 +1,7 @@
+# One simple fixed-source peak through lambda forty
+
+The closed source band [32,40] is partitioned into [32,34], [34,36], [36,38], [38,40]. On each band retain j<=80 with radial degree 162 and exact retained product degree 324. Each omitted field has first majorant 40^162 * 166^5 / 162! and ratio at most 1600/(163*164)*(168/166)^5 < 1/15. The shared geometric error is below 10^-17, propagated through every signed product before subdivision.
+
+Every closed slice checks opposite signs of the endpoint derivatives and the same native activating-branch criterion. The first three panels respectively have 1,152 visits with 128 strict V-positive and 512 strictly curvature-negative leaves. The last has 1,198 visits with 128 strict V-positive and 535 strictly curvature-negative leaves. All four directed logs match the clean independent replays byte for byte. Run `bash replay.sh` on a fresh checkout.
+
+The [verified compact chain](../ht-dn-linked-native-source-thirty-to-thirty-two/README.md) and [physical confluent transfer](../ht-dn-linked-native-source-ten-to-twelve/TP3-audit.md) thus prove a unique simple maximum for the positive linked fixed-source elasticity throughout 0<lambda<=40. The [separate analytic eventual band](../ht-dn-linked-eventual-native-curvature/EFFECTIVE_GLOBAL_WEIGHTED_1E9.md) applies from lambda=10^9. This does not prove the finite intervening corridor, arbitrary mixtures, or the full signed carrier.
