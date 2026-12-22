@@ -1,6 +1,6 @@
 # First two logarithms of the protected fixed-source A7 ray
 
-Let v=1/θ and F(v)=θ^(5/2)A7(θ). With y_j=(1+x_j)^(-1), define N(v,y)=v^6 U(x,1/v)∏y_j^6, a(v,y)=v a_raw(x,1/v)∏y_j, and d analogously. Then F(v)=-720·10^28 ∫_[0,1]^4 N/(a^(3/2)d^7) ∏sqrt(y_j) dy. Exact signed-layer transport checks the known canonical affine JSON SHA and compressed/decompressed private layer hashes; no path is hardcoded. The replayers accept AFFINE_JSON LAYER_MANIFEST_JSON and the exact U layer packet on stdin. The authenticated layer stream is supplied separately and is not embedded in this packet.
+Let v=1/θ and F(v)=θ^(5/2)A7(θ). With y_j=(1+x_j)^(-1), define N(v,y)=v^6 U(x,1/v)∏y_j^6, a(v,y)=v a_raw(x,1/v)∏y_j, and d analogously. Then F(v)=-720·10^28 ∫_[0,1]^4 N/(a^(3/2)d^7) ∏sqrt(y_j) dy. Exact signed-layer transport checks the known canonical affine JSON SHA and compressed/decompressed private layer hashes; no path is hardcoded. The replayers accept AFFINE_JSON LAYER_MANIFEST_JSON and the exact U layer packet on stdin. The exact authenticated layer stream is supplied locally; it is not contained in this package.
 
 The exact corner orders in N are at least three jointly in v,y (layer i active reverse orders 0,0,0,0,1,2,3). Write homogeneous parts N3,N4, a=a_*+a_lin+O((v+r)^2), d=D1+D2+O((v+r)^3) with r=Σy and D1=b0 v+Σb_j y_j. All b and a_* are strictly positive. The one missing d1 determinant vertex is the simultaneous y=0 vertex; no other boundary is singular. In a small fixed radial simplex r≤δ, the integrand before ∏sqrt(y) has homogeneous pieces
 G3=a_*^(-3/2) N3 / D1^7,
@@ -14,7 +14,9 @@ c(-1)^j binom(p+j−1,j)b0^j × Γ(3/2)^4 / Γ(p+j) × ∏[(3/2)_{e_i} b_i^(-3/2
 Here p+j=Σ(3/2+e_i), by homogeneous degree, so this is the exact simplex Dirichlet identity (derive by integrating a product Gamma density after separating common scale). The common positive factor before the overall −720·10^28 is π²/(16 a_*^(3/2)∏b_i^(3/2)); the rest is rational. In the second checker, N4 includes contributions from expanding (1−y)^active_power on the degree-three terms, not just bare reverse order four. The a and d terms use exact finite differences of multilinear vertex values, including the mixed v y contribution to D2.
 
 Exact checker receipts:
-- first log: [check-first-log.py](check-first-log.py), SHA 4f2152d2ffa08ecb3cd1a6a083f80ea0a7587c9814b03e483deff36aab62b2ba; 502840 < L2/π² < 502841.
-- second log: [check-second-log.py](check-second-log.py), SHA 129a7b5ff5340dd7dd2d69cfbe7338e6508a6701a88a4e7767221c02e95018f9; 1742006326 < −L3/π² < 1742006327.
+- first log: [check-first-log.py](check-first-log.py), SHA e4d5ebc014d9f55a6bc6b7cb260452d4fba63059c044936896b313922478c09f; 502840 < L2/π² < 502841.
+- second log: [check-second-log.py](check-second-log.py), SHA 19a9f54f47dae4ddce534ea33dac1d3dca87d13e4e5c6c9ad30350a0a1dcf95a; 1742006326 < −L3/π² < 1742006327.
 Signs are exact rational checks, magnitudes compared by squaring positive quantities. Both logs are for the single protected (6,7) ray and this fixed source; they do not establish the full mid-band sign.
-Replay either Python file with arguments `AFFINE_JSON LAYER_MANIFEST_JSON` and the authenticated U layer packet on standard input, in the same format used by the protected ray checks. The replay extracts exact corner orders and moments; no asymptotic coefficient is obtained by fitting a width grid.
+The checkers explicitly start every rising-factorial product with a `Fraction(1)`; this also keeps the empty product and every ensuing division exact. Both strict inequalities were replayed with these fully rational files.
+
+For the all-order result see [the convergent logarithmic germ](CONVERGENT_LOG_GERM.md) and [the certified log-coefficient Taylor bound](LOG_COEFFICIENT_RADIUS.md).

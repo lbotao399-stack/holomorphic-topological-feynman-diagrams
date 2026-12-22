@@ -59,7 +59,7 @@ from math import comb,factorial
 a=int(v['a'][31]); b0=int(v['d'][15])
 bs=[int(v['d'][16+15-(1<<j)]) for j in range(4)]
 assert int(v['d'][31])==0 and min(bs)>0 and a>0 and b0>0
-def poch(k):return prod(F(2*j+3,2) for j in range(k))
+def poch(k):return prod((F(2*j+3,2) for j in range(k)), start=F(1))
 
 from collections import defaultdict
 def add(A,B,fac=1):
