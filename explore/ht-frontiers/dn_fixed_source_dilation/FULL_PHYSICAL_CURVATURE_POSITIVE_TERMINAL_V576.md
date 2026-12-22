@@ -1,0 +1,13 @@
+# Combined physical terminal source is positive for v≥576
+
+Same fixed Gaussian physical W=[25/16,500/313] with b eliminated and fixed positive v source coordinate. Improves initial v≥16384 analytic proof. Pointwise in this chart, every actual native mode contributes positive width curvature for v≥576. Finite v≤576 remains signed.
+
+Extended head jet gate at L∈[0,1/64], θ∈[0,1], original angular s∈[0,1] gives exact directed θ and L derivative caps for A(w,r) with r≤1/8. Gate uses exact Gaussian derivative expressions, elementary binary64 directed intervals and exp/Φ Taylor residual as in earlier compact method. Closure from fixed θ and original s to radial head uses two θ branches and ∫_0^1 |θ(s,L)−θ(s,0)| ds=2r(√(r²+1/4)−r)≤r. Direct numeric cap outputs R< [31.166,112.154,550.470], L<[305.553,386.197,934.167]; use integers R=[32,113,551], L=[306,387,935]. Author EXIT0 .126s. Independently replayed with `joint_width_far576_head.cjs`. Retain existing global active bounds [44,205,3140] outside r=1/8.
+
+A0 and derivatives bounded by [77/10,114/25,51/100] using Φ≤.9, w≤8/5, e^−1<3/8 and exp(−w²)<1/10 (e^(625/256)>10 by positive truncated sum). ∫e^(−v r²)dr < (.9)/24, ∫r e^(-v r²)dr≤1/1152, ∫r²e^(−v r²)dr<1/27648. Far radius r≥1/8 has ∫e^(−v r²)dr ≤4e^(−v/64)/v <4/(576·8000), since e^9>8000. Combine exact rationals to get |C−C_D|<.328, |C′|<.284, |C″|<.535, where C_D=227π/512>1.39, hence C>1.06.
+
+Write K=P_n H and z=w²/(1+w²+v), so 0<z<1/192 and 0<K'/K≤(n+3)/w. Use source jet α,β in far16384 note. For n≥2, β−10(1−z)^2≥0 since (1−z)[4n−(8n+38)z]≥0, and α≥(97/100)(n+1)^2: subtract the latter; its lower polynomial has coefficients (.03−2/96,1.06−15/96,1.03−25/96), all positive. Thus curvature density divided by K is at least 1.06*.97*(n+1)^2*25/64 − .568*(n+3)*16/25−.535, positive and increasing for n≥2.
+
+For n=0, m=5 and Δ_0=0. For s=√(zX)≤73/1000, exact numerator of 5*[5D_(5,1)−(2/5)B_5] over common positive denominator 384(1+s)^7 has coefficients [0,945,−10665,−24885,−26595,−16128,−5376,−768]. Dividing by s and bounding all negative monomials at 73/1000 leaves a positive rational (>22). Exact numerator of D_(5,1)−6D_(5,2) over 512(1+s)^8 is [0,126,−528,−444,−144,−18], with same certificate. Thus M=5D1bar≥(2/5)H and N=30D2bar≤M. Since β−4(1−z)^2=(1−z)(6−44z)>0, w²K″/K≥ (2−50/192)+(2/5)(1−1/192)(6−44/192)>4.03. Hence normalized curvature density exceeds 1.06*4.03*25/64−.568*3*16/25−.535>.043. Every mode physical K>0, so no zero exception.
+
+This is a lower-sign result, not an absolute upper-tail smallness claim. The positive v≥576 tail can be discarded when seeking a lower bound for total F″, but v≤576 still requires a sign-aware numerical or analytic enclosure. 
