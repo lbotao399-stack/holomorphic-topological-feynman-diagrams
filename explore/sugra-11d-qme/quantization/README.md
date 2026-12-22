@@ -21,6 +21,25 @@ Use the [minimal eleven-dimensional theory](https://arxiv.org/abs/2111.03049) on
 
 Equivalent proofs earn the corresponding points. A general theorem may subsume successive equations. A rank bound, a restricted family or a conditional comparison does not by itself earn the corresponding points. Require exact evidence for finite claims. A genuine uncancellable anomaly would settle a negative existence question, and will be recorded separately. **100 requires the construction.** No uniqueness claim or removal of the twist is required.
 
+### Intermediate progress from 35 to 45
+
+The original ten points for sixth order are divided as follows. Keep the full fifth-order solution fixed across every simultaneous test, allowing a joint change of representatives with its induced terms. Count only unrestricted polynomial equations. The score at the last complete curvature order is reported separately.
+
+| Score reached | Additional requirement at sixth order |
+|---:|---|
+| 36 | Solve the one-form equation with the four-loop term included |
+| 37 | Extend the same solution to three forms |
+| 38 | Extend it to five forms |
+| 39 | Extend it to seven forms |
+| 40 | Extend it to nine forms |
+| 41 | Extend it to eleven forms |
+| 42 | Complete the thirteen- and fifteen-form equations |
+| 43 | Obtain one primitive annihilated by the ten constant two-form actions |
+| 44 | Restore the cubic coupling regularly, including the zero-coupling equations |
+| 45 | Lift to all density arities and potential gauge transformations and verify the full sixth-order equation |
+
+If a different construction solves the same equations it receives the same points. The other milestones and the 100-point target are unchanged.
+
 ## The equation at registration
 
 Write $g$ for the cubic coupling, $\hbar$ for the loop parameter, $u=\hbar^2$ and $\lambda$ for the coefficient of the five-field curvature interaction $J$. Use the branch with zero one-loop correction. The [class comparison](../curvature-coupling/third-order/comparison.md) requires
