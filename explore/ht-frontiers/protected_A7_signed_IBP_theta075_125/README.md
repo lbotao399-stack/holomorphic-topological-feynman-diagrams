@@ -19,3 +19,7 @@ The degree of \(P\) is at most eight in each active variable and at most nine in
 Run without Python optimization:
 `python3 check.py AFFINE_JSON LAYER_MANIFEST_JSON coefficients.json < U_LAYER_STREAM`.
 Use the same recomputable authenticated input layers as the [preceding certificate](../protected_A7_signed_IBP_theta1/README.md); the signed arrays are not included. SHA-256 of the exact coefficient file: `61bbd5a88059dcb0ca00975424d925c5a3d7f0a56322f52b4703091da62c8454`.
+
+## Extensions without new primitives
+
+The same numerator and exactly the same two integer packets also pass all 65,610 positivity tests on each of the two strips \([18/25,3/4]\) and \([5/4,32/25]\). The determinant endpoint check now uses the wider endpoints. Thus the full negative-sign interval certified by the three overlapping-at-endpoint Bernstein expansions is **\([18/25,32/25]\)**. This extension also passed independent cold replay. No change to the private signed inputs or to the public coefficient manifest is needed.

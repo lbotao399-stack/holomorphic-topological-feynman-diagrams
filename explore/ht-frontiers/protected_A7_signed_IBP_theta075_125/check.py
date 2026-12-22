@@ -7,7 +7,7 @@ if not __debug__:
 for key in ("a", "d"):
  a = list(map(int, v[key]))
  assert len(a) == 32
- assert all(4*a[i]+m*a[16+i] > 0 for i in range(16) for m in (3, 5))
+ assert all(25*a[i]+m*a[16+i] > 0 for i in range(16) for m in (18, 32))
 def inds(i,s):return tuple(i//s**(3-k)%s for k in range(4))
 
 def getlayers():
@@ -81,3 +81,7 @@ def bern(a,b,den):
 
 assert bern(-1,1,4)
 print("PASS 10×6561 exact positive parameter/active Bernstein coefficients on [3/4,5/4].")
+
+assert bern(-28, -25, 100)
+assert bern(25, 28, 100)
+print("PASS both extensions, for a union of [18/25,32/25].")
