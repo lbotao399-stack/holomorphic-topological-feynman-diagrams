@@ -1,0 +1,5 @@
+# Sharper omitted tail and moving source
+
+The old coefficient arrays are unchanged. In the omitted m-tail keep both positive Wallis moments, so (2m+1) mu_m mu_{m+ix+n}<2. Additionally keep 1/(n+j+1) <= 1/(n+1). Then summing all n gives (exp(R)-1)/R, and j<=3 implies the remaining R^j prefactor costs at most R^2 exp(R). The existing conservative prefactor 16(R+1)^4 can therefore be divided by R^2 in this omitted-m term only. The omitted n-tail still sums over all m, now with positive angular envelope 6 justified by (1-beta)^3>1/36. The exact floor budget is unchanged; a union bound covers simultaneous omissions.
+
+The late scaled source again uses separate displacement bounds xi E[1-x]<61/100 and xi E[1-Y] bounded by the certified panel factor. They act on derivative bounds for the unchanged signed raw polynomial. The early scaled source uses the old common factor for both displacements. Read the exact margins in the source receipts. No source sign is used as a substitute for standalone density shape and mass checks.

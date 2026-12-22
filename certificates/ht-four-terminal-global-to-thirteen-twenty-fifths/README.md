@@ -1,0 +1,5 @@
+# Four-terminal exact discriminant exclusion through thirteen twenty-fifths
+
+The closed time band [1/2,13/25] joins the [previous complete physical cover](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/b167bc3d37affcd8cc6e3e435c8b02f6ba3a8d9f/certificates/ht-four-terminal-global-to-one-half/README.md) at one half. All signs beyond the join are freshly checked. Compact attainment and the [separate fixed-ratio upper witness](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/664c4456fd96ab52c50c72ce0b2d898b4242a2d4/certificates/ht-four-terminal-upper-witness-81525/README.md) give strict 13/25 < T_* < 3261/4000, without determining the first fold location or multiplicity.
+
+The scaled chart has seven density leaves and five moving positive source panels. The adjoining finite chart b in [26/25,6/5] has twelve signed density and mass checks and twelve finite source leaves with matched phase crossover. The zero delta edge is only an analytic seam.
