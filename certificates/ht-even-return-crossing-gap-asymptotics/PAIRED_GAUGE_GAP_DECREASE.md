@@ -1,0 +1,19 @@
+# Strict decrease of the gauge gaps on the continuous high-count tail
+
+On the protected common O5 intersection of the [first-eight crossing theorem](../ht-even-return-first-eight-s48/README.md), all adjacent **gauge** gaps g_a−g_b strictly decrease with real continuous high-count parameter s>=94100. The last two adjacent pairs (6,7) and (7,8) are covered already from s=1060 and s=1250, respectively. Integer counts alone represent physical graphs; the derivative concerns the unique continuous analytic interpolation of their common upper crossing branch. The cutoffs are sufficient, not onsets. No corresponding monotonicity of the raw-source gap is asserted.
+
+Write t=1/s, y_a=z−delta_a and L_a(y) for the low-row source, h(t,y) for the common high height. Differentiating h−z+delta_a=t L_a(y_a) gives delta_a'=N_a/D_a, where N_a=L_a(y_a)−h_t(t,y_a) and D_a=1−h_y(t,y_a)+t L_a'(y_a). The common ratio certificate gives −Kt<=h_y<=0, K=320/3. The common shifted normalized curvature bound gives h_yy<−2h_y/y<60t on this branch for y>18/5. This is a one-sided bound, not a bound on |h_yy|.
+
+Let eta=delta_a−delta_b=y_b−y_a>0. At a crossing N_r=delta_r/t+W(t,y_r) with W=(h−z)/t−h_t; the common high term has |W_y|<=2K. Also D_a−D_b<=t(60eta+2b). For the positive delta_b'<5 in the ranges considered, subtraction gives
+`D_a eta' > eta(s−2K−300/s)−2b delta_b'/s`.
+The actual low gap G=L_a(y_b)−L_b(y_b) satisfies eta>=G/(s+K) by the mean value bound on the high-minus-low slope. Then eta'>0 implies
+`g_a'−g_b'=eta'/y_a^2+delta_b'(1/y_a^2−1/y_b^2)>0`.
+Since dt/ds<0, this is the required decrease with s. Nonadjacent gauge gaps sum adjacent positive gaps.
+
+For pairs ending at b=2,...,6 the old local contrast certificates are valid throughout the actual detuning delta_b<1/1600. The archived contrast is compared to the exact slope upper along the segment of low raw roots at that detuning, using h caps (19,12,9,7.3,6.6) that explicitly leave the detuning slack. Combining each affine coefficient in t before taking its absolute interval gives G>373563/10^9 uniformly. The fixed-z target excesses Delta_b=L_b(z)−A are bounded by (3.39794,3.22794,3.12794,2.99794,2.91794), respectively, from the older target brackets. The ratio high-side and decreasing low slope give delta_b<Delta_b/(s−2b) and delta_b'<Delta_b/(1−2b/s)^2. Consequently 2b delta_b'<35.025 and the ratio (s−2K−300/s)/(s+K)>.9966 throughout s>=94100. The displayed inequality then gives eta'>0.
+
+For (6,7) and (7,8), use the [fixed-entry and detuning slope guards from the count-250 packet](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/blob/7a19d638aef1202cc81bcbb4a552630538472d88/certificates/ht-first-eight-s250/README.md): respective gap floors .03089,.02709 and loss-slope caps 23/4,5. The high cap Delta_b<7/6 bounds delta_b<9/8000,19/20000 at s=1060,1250; these detunings lie inside the exact loss-slope boxes. At fixed y=z and then toward y_b, positive local h_tt and |h_ty|<=K give
+`.25−29/s−K delta_b < N_b < 7/6+(2b+K) delta_b`.
+This bounds delta_b' in (0,33/25) and (0,13/10), respectively. The same exact pair inequality holds with the stated fixed-entry floors reduced by loss-slope times detuning.
+
+The exact constants are independently reproduced by `python3 -IB check_paired_threshold.py`, using the inputs pinned from [the quantitative overlap certificate](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/tree/48f814dfd11c47401e56006f31d0c5fc4a0899c6/certificates/ht-even-return-quantitative-crossing-separation) and the two original directed contrast logs at `15919167442e6ebe074949e9b1aca49c270deb8a`. The high curvature bound is the [real reciprocal-count bridge](../ht-even-return-all-count-gauge-curvature/UPPER_SHIFTED_JOINT_R64.md). The three scalar cutoff inequalities are monotone in s once their stated starting point is reached.
