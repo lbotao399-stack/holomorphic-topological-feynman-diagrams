@@ -39,6 +39,9 @@ python3 -IB odd/slab/relative/seven/replay.py > "$out/seven-relative.log"
 cmp odd/slab/relative/seven/verify.log "$out/seven-relative.log"
 python3 -IB odd/slab/relative/six/replay.py > "$out/six-relative.log"
 cmp odd/slab/relative/six/verify.log "$out/six-relative.log"
+python3 -IB odd/slab/relative/four/secondary.py | cmp - odd/slab/relative/four/secondary
+python3 -IB odd/slab/relative/five/primary.py | cmp - odd/slab/relative/five/primary.log
+python3 -IB odd/slab/relative/five/high/replay.py | cmp - odd/slab/relative/five/high/verify.log
 printf 'degree-six and degree-seven relative transport verified\n'
 (cd odd/slab/relative/marked && python3 -IB dimensions.py && python3 -IB resonance.py) > "$out/marked.log"
 cmp odd/slab/relative/marked/verify.log "$out/marked.log"

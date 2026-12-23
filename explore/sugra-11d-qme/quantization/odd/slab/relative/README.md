@@ -104,6 +104,8 @@ $$
 $$
 The new term in $Y''$ starts at three field strengths. Thus $Y''_1=Y'_1$ and the second residual is exactly $3\{A''_2,A''_2\}/(2^{32}\pi^{20})$ after including $d_0Y''_3+d_2Y'_1$. Only the relative momentum degree of $A''_2$ has been bounded.
 
+In degree five, the [pairing filtration](pairings.md) and [separate dimensions](five/) remove every independent closed term supported on at least four nonzero pairings. This leaves the quotient through three pairings, including the changes required in lower degrees.
+
 ## Ward tests at fixed momenta
 
 The linear Ward equations alone at generic balanced momenta do not determine the two-form-count coefficient from its pure-vector part at nine or ten inputs. Use the [single-slot operators](../../../../curvature-coupling/third-order/constant-forms/endpoint.md#operators) at unit coupling. In a covector basis $e^1,\ldots,e^5$ take $W=\langle e^1,e^2,e^3\rangle$ and $h_i=(p_i\wedge e^1\wedge e^2\wedge e^3)^\sharp$. The product of form functionals $\alpha_i(h_i)$ is killed by the three operators with two-forms in $\Lambda^2 W$. Apply the other seven basis operators in lexicographic product order. This gives a singlet at nine inputs. At ten inputs append to that product one further odd operator acting with two-forms
