@@ -9,6 +9,7 @@ from math import comb, factorial, prod
 def truncation():
     ninth = []
     tenth = []
+    eleventh = []
     for m in range(13):
         for arity in [3 + m, 4 + m]:
             kept = []
@@ -18,10 +19,16 @@ def truncation():
                     continue
                 n = (m + w - 1) // 2
                 assert 0 <= n <= m + 1
-                if n > 10:
-                    assert m > 9
+                if n > 11:
+                    assert m > 10
                     continue
                 kept.append(w)
+                if n == 11:
+                    if arity == m + 4:
+                        eleventh.append((m, h, w))
+                        assert h <= 5
+                    else:
+                        assert h <= 4
                 if n == 10:
                     if arity == m + 4:
                         tenth.append((m, h, w))
@@ -35,12 +42,14 @@ def truncation():
                     else:
                         assert h <= 8
             if m in (8, 10, 12):
-                assert kept == list(range(1, min(arity + 1, 22 - m), 2))
+                assert kept == list(range(1, min(arity + 1, 24 - m), 2))
     assert ninth == [(8, 1, 11), (9, 3, 10), (10, 5, 9), (11, 7, 8), (12, 9, 7)]
     assert tenth == [(9, 1, 12), (10, 3, 11), (11, 5, 10), (12, 7, 9)]
+    assert eleventh == [(10, 1, 13), (11, 3, 12), (12, 5, 11)]
     print("n=9 defects (m,h,w)", ninth)
     print("n=10 defects (m,h,w)", tenth)
-    for m in (8, 10):
+    print("n=11 defects (m,h,w)", eleventh)
+    for m in (8, 10, 12):
         assert m + 3 >= 8 and m - 1 >= 2
         effects = set()
         for loops in (0, 2, 4):
@@ -94,8 +103,7 @@ def insertions():
                     assert w % 2 == 1 and 2 * n == 11 + w
                     assert g + triples == 2 + (w - 1) // 2
                     assert deriv + 5 * loops == 5 * n + 16 - 2 * w
-                    if n <= 10:
-                        assert w in (1, 3, 5, 7, 9)
+                    assert (n <= 11) == (w in (1, 3, 5, 7, 9, 11))
                     if loops == 4:
                         assert number == comb(22, (w + 3) // 2)
                 print(
@@ -126,7 +134,10 @@ def equations():
         g = 2 + (w - 1) // 2
         assert deriv == 43 + (w - 1) // 2
         assert 2 * deriv - 2 * (h + w) - w == 55
-        assert n <= 10 if w <= 9 else n > 10
+        assert (n <= 11) == (w <= 11)
+        # A form-raising Ward variation carries one extra cubic coupling.
+        if w < 15:
+            assert g + 1 == 2 + (w + 1) // 2
         if h:
             assert 5 * (n + 1) + h - 1 - (w + 2) == deriv + 2
         ordinary = h + 1 + 5
@@ -144,3 +155,10 @@ if __name__ == "__main__":
     truncation()
     insertions()
     equations()
+    assert comb(5, 2) == 10
+    assert 55 // 5 == 11 and 16 + 5 == 21 and 55 - 10 == 45
+    print("constant two-form actions", comb(5, 2), "comparison", (16, 55), (21, 45))
+    for loops in (2, 4):
+        v, e = 5 * loops + 2, 6 * loops + 1
+        assert 2 * e > 2 * v and 5 * (e - 1) == 6 * (v - 2)
+        print("loop number, bivalent product degree", loops, 5 * (e - 1))
