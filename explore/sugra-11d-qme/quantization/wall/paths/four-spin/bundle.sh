@@ -10,6 +10,7 @@ python3 -IB lattice.py | cmp - lattice.log
 python3 -IB sections.py | cmp - sections.log
 python3 -IB lattice-odd.py | cmp - lattice-odd.log
 python3 -IB lattice-triples.py | cmp - lattice-triples.log
+python3 -IB lattice-pair.py | cmp - lattice-pair.log
 python3 -IB transport.py | cmp - transport.log
 python3 -IB seven.py | cmp - seven.log
 python3 -IB vector.py | cmp - vector.log
