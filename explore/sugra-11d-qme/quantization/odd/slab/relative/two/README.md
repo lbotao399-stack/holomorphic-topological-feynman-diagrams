@@ -2,6 +2,8 @@
 
 Take the [quadratic symbol](../#relative-symbols) with the two potential polarizations equal to $u$. Its momentum $k$ enters through the square of the decomposable two-form $k\wedge u$ on the five-dimensional tangent space $V$. Write $W=\ker k\cap\ker u$ for a three-plane. Independent $k,u$ suffice by polynomiality. The [transport formula](../four/lift.md#relative-degrees-two-and-one) splits the degree-two bracket from the marked-vector bracket. Here $b$ denotes the strict bracket on the vector slots. In slot $i$ the momentum $q_i$ and polarization $X_i$ satisfy $q_i(X_i)=0$, and $a_i\ge1$ is the momentum order minus one. The total excess is sixteen.
 
+The [joint three-plane calculation](planes/) proves that every closed eight-slot symbol restricts to a boundary on $W$. Its dimension identity is $155542=32166+123376$. The following independent calculation detects the last sixteen coordinates of that restriction.
+
 ## Detection on a three-plane
 
 Restrict all $X_i$ to $W$. Use an ordered basis $(e_i)^a$ with dual $(e^i)_a$ such that $k=e^4,u=e^5$. In the following test a mark means a nonzero third component. At eight slots the space of restrictions vanishing on tests with at most two marks has dimension **sixteen**. The outgoing bracket is injective on it. Hence for a closed coefficient on this three-plane two marks suffice, even though they do not detect arbitrary coefficients.

@@ -110,7 +110,7 @@ The new term in $Y''$ starts at three field strengths. Thus $Y''_1=Y'_1$ and the
 
 At [degree three](three/) the last primary subcomplex and the two-pairing quotient are exact at eight slots. The six-active tests supply $4136$ outgoing ranks invisible on the five-active rows. The joint one-direction constraint at two pairings adds $3534-3526=8$. Fix a section from the projection of cycles modulo $F_2$ back to cycles and add the lift of the primitive for the difference to $Z_2$ above. This leaves only the zero- and one-pairing projections to determine the degree-three class. Terms forced at higher pairing counts remain in the representative.
 
-At [degree two](two/), restricting the polarizations to the common three-plane gives $155542$ coordinates at eight slots. The tests with at most two nonzero third components miss $16$ of these. Their outgoing bracket is injective by the [alternating determinant](two/#outgoing-bracket). Consequently they contribute no independent class on that restriction.
+At [degree two](two/), restricting the polarizations to the common three-plane gives $155542$ coordinates at eight slots. The tests with at most two nonzero third components miss $16$ of these. Their outgoing bracket is injective by the [alternating determinant](two/#outgoing-bracket). The [joint computation](two/planes/) now gives $155542-32166-123376=0$ on the entire three-plane, including these sixteen coordinates. The primitive there lifts by the same combination of unrestricted polynomials. This does not yet give a primitive with arbitrary polarizations.
 
 ## Ward tests at fixed momenta
 
