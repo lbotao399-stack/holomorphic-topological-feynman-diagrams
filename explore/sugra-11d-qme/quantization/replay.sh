@@ -25,12 +25,19 @@ for script in triangle triangle-nonlinear; do
     "${CXX:-c++}" -std=c++20 -O3 "odd/$script.cpp" -o "$out/$script"
     "$out/$script" | cmp - "odd/$script.log"
 done
-for name in one-penta one-first; do
+for name in one-penta one-first one-leading; do
     for p in 1009 1013; do
         "${CXX:-c++}" -std=c++20 -O3 -ftrapv -DPENTA_PRIME="$p" "odd/$name.cpp" -o "$out/$name"
         "$out/$name"
     done | cmp - "odd/$name.log"
 done
+{
+    python3 -IB odd/one-last.py
+    for p in 1009 1013; do
+        "${CXX:-c++}" -std=c++20 -O3 -ftrapv -DPENTA_PRIME="$p" odd/one-last.cpp -o "$out/one-last"
+        "$out/one-last"
+    done
+} | cmp - odd/one-last.log
 printf 'rank-one auxiliary triangle and overlap tests verified\n'
 
 python3 -IB odd/type-i/replay.py
