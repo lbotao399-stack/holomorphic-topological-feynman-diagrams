@@ -5,10 +5,13 @@
 // coefficients and bound both ranks. Optional last argument +1 or -1 selects
 // only one side for the additional ranks. Prefix --from-pole p with p>1
 // in the one-exterior Laurent test to use mixed-closed.py and omit lower poles.
-// Prefix --leading-pole p or --linear-pole p at n >= 9 to keep just the
+// Prefix --leading-pole p or --linear-pole p to keep just the
 // indicated pole in the exterior test. The latter also fixes length.
 // In these modes set the last filtration argument to 2 for the ordering
-// of mixed-tail.md and keep the highest pole argument equal to p.
+// of mixed-tail.md and 3 for mixed-zero.md. Keep the pole argument equal to p.
+#ifdef MIXED_PANEL
+#include "mixed-panel.hpp"
+#endif
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -95,6 +98,13 @@ struct Term {
   int a, coeff;
 };
 using Degree = array<int, 2>;
+// Lower bound on total excess for k distinct exterior letters other
+// than x. Additional letters beyond the first six all cost at least 5.
+int least(int k) {
+  constexpr int bounds[] = {0, -1, 0, 1, 4, 7, 12};
+  require(k >= 0);
+  return bounds[min(k, 6)];
+}
 struct Table {
   vector<Letter> letters[2];
   vector<Degree> cap[4];
@@ -105,17 +115,21 @@ struct Table {
       : T(T), n(n), h(h), lo(lo), hi(hi), P(P), e(4 * T + h), method(method) {
     // The one-exterior Laurent test has no incoming map. Its signed
     // upper bound gives a bound on the sum of all commuting j indices.
-    // For the tail tests each word has at least n-2 >= 6 odd
-    // letters. The five smallest odd excesses sum to 7, the six to 12.
-    int margin = leading ? (n >= 9 ? 12 : 7) : -1;
+    // In a leading-pole test a word contains at least n-2 odd letters.
+    // After omitting any one there remain at least n-3.
+    int margin = leading ? least(n - 3) : -1;
+    int whole = leading ? least(n - 2) : -1;
+    int scaling = 5 * T + 3 + 2 * cut;
     int index_limit = n == 1 ? (T + 3 * h / 2 - 3) / 2 + hi : e + 2;
     for (int j = 0; 4 * j <= e + 2 && j <= index_limit; j++)
-      for (int r = 2; 4 * j + 2 * r - 4 <= e + 1 - margin; r++)
+      for (int r = 2; 4 * j + 2 * r - 4 <= e + 1 - whole; r++)
         if (j || r > 2)
           letters[0].push_back({4 * j + 2 * r - 4, 4 * j + 3 * r - 4, j, r, 0});
     for (int p = 2; 2 * p - 7 <= e + 2; p++)
       for (int s = 0; 2 * p + 4 * s - 7 <= e + 1 - margin; s++)
-        if ((p > 2 || s) && (n != 1 || p + s <= index_limit + 2))
+        if ((p > 2 || s) && (n != 1 || p + s <= index_limit + 2) &&
+            (!leading || 3 * (2 * p + 4 * s - 7) + 2 * p <=
+                             5 * (e + 1) - 3 * margin - 2 * scaling + 4))
           letters[1].push_back({2 * p + 4 * s - 7, p + 4 * s - 5, p, s, 0});
     for (int odd = 0; odd < 2; odd++) {
       auto &ls = letters[odd];
@@ -188,6 +202,15 @@ struct Row {
   int grade(W const &w) const {
     int g = (signed_degree(w) - t.lo) * 32 + t.P - int(w[0]);
     if (leading) {
+      if (t.method == 3) {
+        // The length-preserving variation never increases this sum.
+        // A term changing j=1 to j=0 stays on the diagonal.
+        int sum = 0;
+        for (size_t i = q + 1; i < w.size(); i++)
+          sum += max(0, t.letters[0][w[i]].j - 1);
+        require(sum < 32);
+        return 256 * g + 32 - sum;
+      }
       // At fixed length the b-variation strictly lowers the total j.
       // The odd variation preserves it and cannot remove c_{3,0}.
       int sum = 0;
@@ -222,7 +245,7 @@ struct Row {
         ev[e * 256 + s].push_back(curr);
       for (int i = start; i < int(t.letters[0].size()); i++) {
         auto &g = t.letters[0][i];
-        if (e + g.e > E - (leading ? 12 : -1))
+        if (e + g.e > E - (leading ? least(q) : -1))
           break;
         curr.push_back(i);
         self(self, i, e + g.e, s + g.s);
@@ -276,7 +299,7 @@ struct Row {
     main = normal.size();
     words.reserve(main + extra.size());
     if (leading) {
-      // Equal grades can only mix words with the same commuting part.
+      // Group equal commuting words together in each grade.
       sort(normal.begin(), normal.end(), [&](auto const &a, auto const &b) {
         if (a.first != b.first)
           return a.first < b.first;
@@ -629,7 +652,8 @@ struct System {
   // through all retained degrees, then rank the responses on other columns.
   using Tiny = vector<int16_t>;
   using Wide = vector<uint32_t>;
-  void transfer_tile(VI const &free, int offset, vector<Tiny> &resid) {
+  template <class Matrix>
+  void transfer_tile(VI const &free, int offset, Matrix &resid) {
     int width = free.size();
     vector<Tiny> values(level.size() + auxiliary.size());
     auto relevant = [&](int l) {
@@ -775,13 +799,30 @@ struct System {
     int n = free.size();
     if (!n)
       return 0;
+#ifdef MIXED_PANEL
+    require(peak() + 2LL * n * (n + 64) / (1 << 20) < 2300);
+    vector<uint16_t> storage(int64_t(n + 64) * n);
+    vector<uint16_t *> matrix(n + 64);
+    for (int i = 0; i < n + 64; i++)
+      matrix[i] = storage.data() + int64_t(i) * n;
+#else
     vector<Tiny> matrix(n + 64, Tiny(n));
+#endif
     for (int j = 0; j < n; j += tile_size) {
       VI part(free.begin() + j, free.begin() + min(n, j + tile_size));
       transfer_tile(part, j, matrix);
       cerr << "tile " << direction << " " << j << " " << n << " " << peak()
            << " " << elapsed() << endl;
     }
+#ifdef MIXED_PANEL
+    if (direction < 0)
+      for (auto row : matrix)
+        reverse(row, row + n);
+    auto indices = mixed_panel::pivots<prime>(storage, n + 64, n);
+    for (int j : indices)
+      counts[level[free[direction > 0 ? j : n - 1 - j]] / stride]++;
+    int rank = indices.size();
+#else
     if (direction < 0)
       for (auto &row : matrix)
         reverse(row.begin(), row.end());
@@ -814,6 +855,7 @@ struct System {
           v[k] += (prime - a) * src[k - j];
       }
     }
+#endif
     cerr << "rank " << direction << " " << rank << " " << peak() << " "
          << elapsed() << endl;
     return rank;
@@ -839,7 +881,8 @@ int main(int argc, char **argv) {
           stoi(argv[6]) < 32);
   require(cut >= 1 && cut <= stoi(argv[6]));
   if (leading)
-    require(n >= 8 && method == 2 && cut == stoi(argv[6]));
+    require(((n >= 8 && method == 2) || (n >= 5 && method == 3)) &&
+            cut == stoi(argv[6]));
   else
     require(cut == 1 || n == 1);
   Table table(T, n, stoi(argv[3]), lo, stoi(argv[5]), stoi(argv[6]), method);
@@ -852,7 +895,7 @@ int main(int argc, char **argv) {
   projection = argc > 9 ? stoi(argv[9]) : 8;
   require(tile_size > 0 && projection > 0 && projection <= 16);
   int stride = 32;
-  for (int i = 0; i < method; i++)
+  for (int i = 0; i < (leading ? 2 : method); i++)
     stride *= 16;
   table.read();
   Arrow P(A, B, false);
@@ -883,7 +926,12 @@ int main(int argc, char **argv) {
        << flush;
   cerr << "unpaired " << free.size() << " peak " << peak() << " " << elapsed()
        << endl;
-  if (peak() > 2450 || free.size() > 11500)
+#ifdef MIXED_PANEL
+  constexpr int transfer_limit = 25000;
+#else
+  constexpr int transfer_limit = 11500;
+#endif
+  if (peak() > 2450 || free.size() > transfer_limit)
     throw runtime_error("transfer too large for this replay");
   map<int, int> dim, inc, out;
   for (int v : degrees[1])
