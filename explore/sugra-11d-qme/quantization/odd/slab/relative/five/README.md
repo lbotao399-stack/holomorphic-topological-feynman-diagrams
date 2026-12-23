@@ -54,4 +54,15 @@ For an actual representative take a linear section from the image of the degree-
 
 Lift each primitive to both transverse potentials by the [relative symbol formula](../#relative-symbols). Add the lifts to $Z_2$ in the [power-seven generator](../#ranks) and keep the full changes to $A''_2,A''_4,Y''$. Lower relative degrees can change. The power-fourteen change starts at three field strengths, so $Y''_1$ remains fixed. A primitive on the remaining quotient is still required.
 
+## Two pairings
+
+The [two-pairing block](low/#refining-the-outgoing-test) gives
+$$
+ \dim(F_2/F_3)^8=399143=92622+306521 .
+$$
+Thus $H^8(F_2/F_3)=0$. With $H^8(F_3)=0$ this gives $H^8(F_2)=0$. Together the four exact levels remove $262143+399143=661286$ independent coordinates from the test.
+
+For the actual degree-five cycle choose a section of the projection to its one-pairing image on cycles, fixing pivots over the rationals. Its difference from that section is closed in $F_2$. Lift a primitive of the difference modulo $F_3$, subtract its bracket and apply the preceding three steps to the closed remainder. Lift the resulting sum by [formula (1)](../four/lift.md) with $d=5$ and include it in $Z_2$. This preserves the one-pairing projection with all forced higher terms. The [simultaneous change](../#ranks) includes $-d_2Z_2$ at four forms and both terms at power fourteen. The one-field-strength equation remains fixed.
+
 Run `python3 -IB primary.py | cmp - primary.log` and `python3 -IB high/replay.py | cmp - high/verify.log` from this directory. For the three-pairing test use `python3 -IB low/replay.py --pair 7 3` and `python3 -IB low/replay.py --pair 8 3`.
+For two pairings use the same two commands with final argument `2`.

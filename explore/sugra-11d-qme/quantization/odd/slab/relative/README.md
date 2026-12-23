@@ -104,7 +104,7 @@ $$
 $$
 The new term in $Y''$ starts at three field strengths. Thus $Y''_1=Y'_1$ and the second residual is exactly $3\{A''_2,A''_2\}/(2^{32}\pi^{20})$ after including $d_0Y''_3+d_2Y'_1$. Only the relative momentum degree of $A''_2$ has been bounded.
 
-In degree five, the [pairing filtration](pairings.md) and [separate dimensions](five/) remove every independent closed term supported on at least three nonzero pairings. This leaves the quotient through two pairings, including the changes required in lower degrees.
+In degree five, the [pairing filtration](pairings.md) and [separate dimensions](five/) remove every independent closed term supported on at least two nonzero pairings. This leaves the one-pairing quotient, including the changes required in lower degrees.
 
 At [degree four](four/#the-coupled-bracket) the bracket cohomology has dimension at most one, with the only possible class at one primary and one secondary pairing. This calculation becomes applicable after the degree-five reduction. The [two-form lift](four/lift.md) gives the full transport terms, including the first drop for even degrees.
 
