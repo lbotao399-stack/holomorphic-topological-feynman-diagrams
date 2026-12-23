@@ -60,7 +60,10 @@ python3 -IB odd/slab/relative/five/primary.py | cmp - odd/slab/relative/five/pri
 python3 -IB odd/slab/relative/five/high/replay.py | cmp - odd/slab/relative/five/high/verify.log
 python3 -IB odd/slab/relative/five/low/replay.py > "$out/five-low.log"
 cmp odd/slab/relative/five/low/verify.log "$out/five-low.log"
-printf 'degree-six and degree-seven relative transport verified\n'
+python3 -IB odd/slab/relative/four/lift.py
+python3 -IB odd/slab/relative/four/bracket/replay.py
+python3 -IB odd/slab/relative/four/tail/replay.py
+printf 'relative transport through the degree-four bracket verified\n'
 (cd odd/slab/relative/marked && python3 -IB dimensions.py && python3 -IB resonance.py) > "$out/marked.log"
 cmp odd/slab/relative/marked/verify.log "$out/marked.log"
 (

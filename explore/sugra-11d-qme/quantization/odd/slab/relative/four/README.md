@@ -70,3 +70,37 @@ The [table](secondary) has columns $r,s,h$, then three increasing strings of exc
 | 2 | 3 | 0 | 3492 | 51852 |
 
 Run `python3 -IB secondary.py | diff - secondary` to [recompute these counts](secondary.py). At $h=8$ the three primary dimensions are $239020,1129960,1046364$, leaving $187436$ in the primary subspace $r\ge3$ out of $2602780$. For the primary remainder the [symmetric generators](../pairings.md) use two direct $k(v_i)$ factors, a crossed pairing of $k,u$ on two more vectors and a contraction of $k\wedge u$ with a bivector. The dimension calculation uses no rank assumptions about the bracket.
+
+The [explicit lift and transport formula](lift.md) determines the lower relative degrees when a bracket primitive is subtracted. At degree two the bracket summand splits off from the marked-vector complex.
+
+## Rank bounds before coupling the quotients
+
+Add the [bracket ranks at fixed $r,s$](bracket/) down the secondary filtration, then include the [remaining primary subcomplex](tail/). Each rank is a lower bound. The incoming and outgoing maps compose to zero.
+
+| Primary count | Middle dimension | Incoming | Outgoing | Upper bound on cohomology |
+|---|---:|---:|---:|---:|
+| $0$ | 239020 | 70380 | 168628 | 12 |
+| $1$ | 1129960 | 242298 | 887661 | 1 |
+| $2$ | 1046364 | 162942 | 883422 | 0 |
+| at least $3$ | 187436 | 17743 | 169693 | 0 |
+
+Thus the primary subcomplex with at least two pairings has zero cohomology at eight vector slots. In the quotient with one primary pairing, a possible class can occur only at $s=1$. Before including the maps between quotients the full bound is
+$$
+              2602780-493363-2109404=13 .
+$$
+
+## The coupled bracket
+
+Use the [joint test at primary zero](bracket/#coupling-the-three-lowest-secondary-counts). It replaces $168628$ by $161001+7639=168640$. The full upper bound becomes
+$$
+                      2602780-493363-2109416=1 .
+$$
+Here $493363$ is the sum of the four incoming bounds. No joint increase of the incoming ranks has been assumed.
+
+For a closed degree-four symbol first solve the primary-zero equation and subtract the bracket of a lift of its primitive. In the primary-one quotient solve the secondary-zero equation by the same operation. Project the remainder to secondary count one. Its class belongs to a space of dimension at most
+$$
+                     550962-126411-424550=1 .
+$$
+Fix a section from the image of such classes to closed symbols with these first two projections zero, using rational elimination. After subtracting the section, remove secondary counts one, two and three in order. Remove primary count two by the four secondary steps, then solve on the [last primary subcomplex](tail/). In each case the remainder lies in the next filtered complex and is closed, since the bracket squares to zero. Choices of the first two primitives can further identify classes in the one-dimensional bound.
+
+For the [physical reduction](../#ranks) this applies once relative degree five has been removed. Add the lifts (1) in the [transport calculation](lift.md) of the primitives to $Z_2$ and use the full change of generator, retaining every induced term. The calculation does not assume that a nonzero degree-four class exists or that the degree-five equation has been solved.

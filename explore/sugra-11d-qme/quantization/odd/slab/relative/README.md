@@ -106,6 +106,8 @@ The new term in $Y''$ starts at three field strengths. Thus $Y''_1=Y'_1$ and the
 
 In degree five, the [pairing filtration](pairings.md) and [separate dimensions](five/) remove every independent closed term supported on at least three nonzero pairings. This leaves the quotient through two pairings, including the changes required in lower degrees.
 
+At [degree four](four/#the-coupled-bracket) the bracket cohomology has dimension at most one, with the only possible class at one primary and one secondary pairing. This calculation becomes applicable after the degree-five reduction. The [two-form lift](four/lift.md) gives the full transport terms, including the first drop for even degrees.
+
 ## Ward tests at fixed momenta
 
 The linear Ward equations alone at generic balanced momenta do not determine the two-form-count coefficient from its pure-vector part at nine or ten inputs. Use the [single-slot operators](../../../../curvature-coupling/third-order/constant-forms/endpoint.md#operators) at unit coupling. In a covector basis $e^1,\ldots,e^5$ take $W=\langle e^1,e^2,e^3\rangle$ and $h_i=(p_i\wedge e^1\wedge e^2\wedge e^3)^\sharp$. The product of form functionals $\alpha_i(h_i)$ is killed by the three operators with two-forms in $\Lambda^2 W$. Apply the other seven basis operators in lexicographic product order. This gives a singlet at nine inputs. At ten inputs append to that product one further odd operator acting with two-forms
