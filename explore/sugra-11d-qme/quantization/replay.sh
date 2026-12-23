@@ -4,11 +4,14 @@ cd "$(dirname "$0")"
 out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
-for script in residual scales hessian fifth sixth uniform filtered; do
+for script in residual scales hessian hessian-transgression fifth sixth uniform filtered; do
     python3 -B "$script.py" > "$out/$script.log"
     cmp "$script.log" "$out/$script.log"
     printf '%s verified\n' "$script"
 done
+python3 -IB origin/puncture.py > "$out/puncture.log"
+cmp origin/puncture.log "$out/puncture.log"
+printf 'punctured comparison verified\n'
 (cd triangular && sh replay.sh > "$out/triangular.log" && cmp verify.log "$out/triangular.log")
 for part in pair both; do
     (cd "triangular/$part" && sh replay.sh > "$out/$part.log" && cmp verify.log "$out/$part.log")
