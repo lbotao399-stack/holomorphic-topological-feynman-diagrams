@@ -5,6 +5,7 @@ import shlex
 import subprocess
 import tempfile
 from collections import Counter
+from fractions import Fraction
 from functools import cache
 from itertools import combinations, product
 from math import comb, prod
@@ -84,6 +85,21 @@ def systems(m, b, t):
 p = 251
 
 
+# Loading with runpy and rational=True computes the transfer over Q.
+if globals().get("rational", False):
+    def residue(x):
+        return x
+
+    def inverse(x):
+        return Fraction(1, x)
+else:
+    def residue(x):
+        return x % p
+
+    def inverse(x):
+        return pow(x, -1, p)
+
+
 @cache
 def words(q, k, lo=1):
     if q == 0:
@@ -96,7 +112,7 @@ def words(q, k, lo=1):
 
 
 def insert(v, a, c):
-    m = (v.get(a, 0) + c) % p
+    m = residue(v.get(a, 0) + c)
     if m:
         v[a] = m
     elif a in v:
@@ -131,10 +147,10 @@ def gauss(seq):
             k = min(y)
             f = y[k]
             if k not in piv:
-                u = pow(f, -1, p)
+                u = inverse(f)
                 piv[k] = (
-                    {a: b * u % p for a, b in y.items()},
-                    {a: b * u % p for a, b in g.items()},
+                    {a: residue(b * u) for a, b in y.items()},
+                    {a: residue(b * u) for a, b in g.items()},
                 )
                 break
             z, h = piv[k]
@@ -162,8 +178,8 @@ def hom(q, k):
             t = min(y)
             f = y[t]
             if t not in piv:
-                u = pow(f, -1, p)
-                cys.append({a: b * u % p for a, b in y.items()})
+                u = inverse(f)
+                cys.append({a: residue(b * u) for a, b in y.items()})
                 piv[t] = (cys[-1], {None: 1})
                 break
             sub(y, piv[t][0], -f)

@@ -249,7 +249,8 @@ int main(int argc, char **argv) {
   assert(argc == 6);
   int h = stoi(argv[1]), weight = stoi(argv[2]), dim = stoi(argv[3]),
       goal = stoi(argv[4]), seed = stoi(argv[5]);
-  assert(3 <= h && h <= 6 && weight >= 26 && weight <= 64 && weight % 2 == 0);
+  assert(3 <= h && h <= 6 && weight >= 2 && weight + 2 >= h &&
+         weight <= 64 && weight % 2 == 0);
   assert(0 < goal && goal <= dim && dim <= 40000);
   mt19937 rng(seed);
   int n = (dim / 16 + 3) * 16;
