@@ -22,7 +22,7 @@ for script in odd/normal odd/pencil odd/rank-three odd/regular odd/regular-check
     cmp "$script.log" "$out/extra.log"
 done
 printf 'odd relative support, low planar degrees, mixed scalar action and curvature verified\n'
-for script in frame-insertion eight-frame origin/{scalar-normal,physical-pencil,eight-pencil} mixed-poles mixed-period mixed-frame-image origin/{companion,toric,generic,resonances,doubles,two-cycles} quadratic/{quadratic,image,common,eight,transverse}; do
+for script in frame-insertion eight-frame planar-chains origin/{scalar-normal,physical-pencil,eight-pencil,vertical,nine-pencil,ten-pencil,paired-pencil} mixed-poles mixed-period mixed-frame-image origin/{companion,toric,generic,resonances,doubles,two-cycles} quadratic/{quadratic,image,common,eight,transverse}; do
     python3 -IB "$script.py" > "$out/extra.log"
     cmp "$script.log" "$out/extra.log"
     printf '%s verified\n' "$script"
