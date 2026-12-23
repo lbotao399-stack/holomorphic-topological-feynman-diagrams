@@ -17,7 +17,7 @@ for script in projection apex deep vertical; do
     cmp "zero-first/$script.log" "$out/$script.log"
 done
 printf 'first-jet supports, connecting operators and higher vanishing verified\n'
-for script in odd/retained odd/slab/transfer odd/slab/four odd/slab/current odd/normal odd/pencil odd/rank-three odd/zero-regular odd/zero-transverse odd/one-cubic odd/one-points odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-strata; do
+for script in odd/retained odd/slab/transfer odd/slab/four odd/slab/current odd/normal odd/pencil odd/rank-three odd/zero-regular odd/zero-transverse odd/one-cubic odd/one-points odd/one-overlap odd/one-image odd/one-traces odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-strata; do
     python3 -IB "$script.py" > "$out/extra.log"
     cmp "$script.log" "$out/extra.log"
 done
@@ -25,7 +25,14 @@ for script in triangle triangle-nonlinear; do
     "${CXX:-c++}" -std=c++20 -O3 "odd/$script.cpp" -o "$out/$script"
     "$out/$script" | cmp - "odd/$script.log"
 done
-printf 'rank-one auxiliary triangle ranks verified\n'
+for name in one-penta one-first; do
+    for p in 1009 1013; do
+        "${CXX:-c++}" -std=c++20 -O3 -ftrapv -DPENTA_PRIME="$p" "odd/$name.cpp" -o "$out/$name"
+        "$out/$name"
+    done | cmp - "odd/$name.log"
+done
+printf 'rank-one auxiliary triangle and overlap tests verified\n'
+
 python3 -IB odd/type-i/replay.py
 python3 -IB odd/type-i/high/replay.py > "$out/linked.log"
 cmp odd/type-i/high/verify.log "$out/linked.log"
