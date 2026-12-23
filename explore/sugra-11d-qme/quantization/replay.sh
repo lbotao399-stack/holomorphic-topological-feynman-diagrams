@@ -33,6 +33,12 @@ printf 'absolute two-exterior Laurent comparison verified\n'
 bash mixed-insertion.sh > "$out/mixed-insertion.log"
 cmp mixed-insertion.log "$out/mixed-insertion.log"
 printf 'degree-seven frame input verified at two and ten exterior letters\n'
+bash mixed-four.sh > "$out/mixed-four.log"
+cmp mixed-four.log "$out/mixed-four.log"
+printf 'coupled lower interactions verified at four exterior letters\n'
+bash mixed-six.sh > "$out/mixed-six.log"
+cmp mixed-six.log "$out/mixed-six.log"
+printf 'degree-seven frame input verified at six exterior letters\n'
 bash mixed-exterior.sh > "$out/mixed-exterior.log"
 cmp mixed-exterior.log "$out/mixed-exterior.log"
 printf 'order seven exterior tests in frame degrees zero and seven verified\n'

@@ -1,6 +1,6 @@
 # The lower interactions on the mixed pencil
 
-For the [common solution through six](frame-insertion.md), consider the image of the physical residual $R_7$ on the [open of map rank at least four](mixed-gluing.md). The frame-degree-seven coefficient is given by a **single derivation** on closed scalar cochains. Its component of scalar exterior count three vanishes. We give the test for count seven and the two-step test for frame degree five with the same lower choices.
+For the [common solution through six](frame-insertion.md), consider the image of the physical residual $R_7$ on the [open of map rank at least four](mixed-gluing.md). The frame-degree-seven coefficient is given by a **single derivation** on closed scalar cochains. All its components vanish. The two-step calculation below removes exterior count five in frame degree five for the same lower choices.
 
 ## Passage to the regular frame
 
@@ -48,7 +48,55 @@ On every scalar monomial $2S-e$ is the exterior count modulo four. Hence $D_1,D_
 
 In the regular scalar complex at ordinary degree $d$ and weight $5T$ with no remaining group factors one has $S=5T$, $e=5T-d+8$. Write $H^n(C;e)$ for its cohomology in exterior count $n$ at this scaling and excess. The incoming excess is $e+1$.
 
-* For $h=7$ there is just a closed second term at $(S,e)=(45,40)$, with possible counts $2,6,10$. The [two-exterior calculation](mixed-insertion.md#two-exterior-letters) gives $H^2(C;40)=0$. Subtract its ordinary scalar primitive under $D_0$. By (2) the residual changes by a boundary, and the remaining terms start at count six. The count-three component of the degree-seven residual is therefore zero. Removing $H^6(C;40)$ or its image for this input would remove count seven as well.
-* For $h=5$ the first and second terms have $(S,e)=(35,30),(45,38)$. Both have count zero modulo four. The first count-zero term vanishes because localization on the ordinary commuting coefficients is injective and the [punctured group](mixed-tower.md#exterior-degree-one-of-the-ordinary-scalar-complex) is empty in count zero. The second count-zero term is closed for the same reason, since $D_1$ raises count and the first term starts at four. It too vanishes. To remove count five from the residual it suffices to remove the first count-four class, subtracting its primitive with the induced second term in (2), and then remove the second count-four class. The latter is closed after the first removal. All higher terms give at least nine exterior factors.
+* For $h=7$ there is just a closed second term at $(S,e)=(45,40)$, with possible counts $2,6,10$. The [two-exterior calculation](mixed-insertion.md#two-exterior-letters) gives $H^2(C;40)=0$. Subtract its ordinary scalar primitive under $D_0$. By (2) the residual changes by a boundary, and the remaining terms start at count six. The count-three component of the degree-seven residual is therefore zero. The [six-exterior calculation](mixed-six.md) and [ten-exterior calculation](mixed-insertion.md#ten-exterior-letters) give $H^6(C;40)=H^{10}(C;40)=0$. Thus $B=D_0 e$ for a regular scalar primitive and $D_1 B=-D_0D_1 e$. In particular count seven vanishes.
+* For $h=5$ the first and second terms have $(S,e)=(35,30),(45,38)$. Both have count zero modulo four. The first count-zero term vanishes because localization on the ordinary commuting coefficients is injective and the [punctured group](mixed-tower.md#exterior-degree-one-of-the-ordinary-scalar-complex) is empty in count zero. The second count-zero term is closed for the same reason, since $D_1$ raises count and the first term starts at four. It too vanishes. The [two normalized ranks](#four-exterior-letters) give $H^4(C;30)=H^4(C;38)=0$ at these respective scalings.
+
+## Four exterior letters
+
+For these two groups $T=7,9$ and $e=4T+2$. The [punctured calculation](mixed-tower.md#exterior-degree-one-of-the-ordinary-scalar-complex) has excess at most $4T$. The localization sequence therefore reduces the two vanishings to count three at excess $4T+3$ in the Laurent quotient. Use the [normalized differential](mixed-normal.md). After extracting $x$ the middle count is two, the excess $4T+6$ and the scaling $5T+3+2p$ at pole $p$.
+
+Use $i=-1,0,1$ for the incoming, middle and outgoing spaces. The coefficients have $2+i$ distinct exterior letters $c_{u,v}\ne x$ and $L$ commuting letters $b_{j,r}\ne A$. At $p>1$ there is no $b_{0,3}$. Each letter then satisfies $S-2e\le0$, by the [weight table](mixed-support.md). Hence
+$$
+       5T+3+2p\le 2(4T+6-i),\qquad 2p\le 3T+11.
+$$
+The same pole bound holds at $p=1$. From $3e/2-S$ and $S-e$ respectively,
+$$
+\begin{aligned}
+ L-p
+ &=\sum_{\mathrm{commuting\ factors}}j
+  +\sum_{\mathrm{exterior\ factors}}(u+v)-\frac{T+17+4i}{2},\\
+ \sum_{\mathrm{commuting\ factors}} r
+ &= T-7+2p-i+\sum_{\mathrm{exterior\ factors}}u .
+\end{aligned}
+$$
+Each $u+v\ge3$ and $j+r\ge3$. The first inequality bounds $L-p$ from below, the second bounds $3L$ by the sum of $j+r$. Combining the identities gives
+$$
+       -\frac{T+5}{2}+i\le L-p,\qquad
+       2(L-p)\le \frac{3T+3}{2}+i-p .
+$$
+Thus the signed intervals $[-8,6],[-8,7]$ and poles through $16,19$ suffice. Negative excess occurs only for $c_{3,0}$ with excess $-1$. No individual letter costs more than $4T+8$. Auxiliary substitutions only decrease the pole and never decrease the signed degree.
+
+The [two maps](mixed-four.sh) give the following [ranks modulo $1009$](mixed-four.log).
+
+| $T$ | Incoming space | Middle | Outgoing space | Incoming rank at least | Outgoing rank at least |
+|---:|---:|---:|---:|---:|---:|
+| 7 | 20395 | 45768 | 45925 | $15702+1230$ | $27341+1495$ |
+| 9 | 105954 | 268547 | 318738 | $85366+4283$ | $172949+5949$ |
+
+The sums are $16932+28836=45768$ and $89649+178898=268547$. All moment and pole denominators here are units modulo $1009$. Since the rational maps compose to zero these lower bounds prove both vanishings in characteristic zero.
+
+Return to (2), now using $A,B$ for the two lower scalar cochains. A subscript on a cochain denotes exterior count. Choose $D_0 e=A_4$ and subtract the full differential of $e$. The first term begins at eight. The second is $B'=B-D_1e$ and $D_0 B'=-D_1(A-A_4)$, so $B'_4$ is closed. Choose $D_0 f=B'_4$ and subtract the full differential of $tf$. The projected residual changes by
+$$
+       -D_1^2e-D_2D_0e-D_1D_0f=D_0(D_2e+D_1 f).
+$$
+Both remaining inputs start at eight and both variations increase the count. This removes the physical count-five class in frame degree five.
+
+## Restriction at seventh order
+
+The [global projection and the higher counts](mixed-frame-image.md) left only the pairs of frame degree and exterior count $(5,5),(7,3),(7,7),(9,5)$. The [degree-nine insertion](frame-insertion.md) removes the last, and the preceding two calculations remove the other three for the same bulk solution. By the [injection into the regular frame](mixed-gluing.md#gluing-and-the-relative-image),
+$$
+          [R_7]\big|_{\operatorname{rank}(F_1)\ge4}=0
+$$
+with support at $F_0=0$. The invertible three-space pencils are disjoint from the map-rank-four locus inside the integrable support. Their [two physical pairings](origin/physical-pencil.md) vanish for the same choice. On the union of these two opens the supported group splits, since the [contraction](mixed-gluing.md#the-two-restrictions-at-the-mixed-orbit) removes the nonintegrable intersection. The support sequence places the remaining obstruction over pencils of map rank at most three outside the invertible three-space locus, including $F_1=0$.
 
 These are tests on restrictions of a fixed physical residual. None of the local primitives used to compute a restriction needs to be added to the global bulk interaction.
