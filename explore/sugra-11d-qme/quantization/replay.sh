@@ -21,6 +21,11 @@ for script in odd/retained odd/slab/transfer odd/slab/four odd/slab/current odd/
     python3 -IB "$script.py" > "$out/extra.log"
     cmp "$script.log" "$out/extra.log"
 done
+for script in triangle triangle-nonlinear; do
+    "${CXX:-c++}" -std=c++20 -O3 "odd/$script.cpp" -o "$out/$script"
+    "$out/$script" | cmp - "odd/$script.log"
+done
+printf 'rank-one auxiliary triangle ranks verified\n'
 python3 -IB odd/type-i/replay.py
 python3 -IB odd/type-i/high/replay.py > "$out/linked.log"
 cmp odd/type-i/high/verify.log "$out/linked.log"

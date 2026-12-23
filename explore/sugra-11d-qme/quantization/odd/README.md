@@ -100,3 +100,5 @@ If a relative lift is supported at $F_0=F_1=0$, its [two regular quadratic restr
 
 
 On the support of map rank one the [smooth cubic calculation](one-cubic.md) leaves a single profile before the incoming map of coefficient $15/11$. It is therefore exact. The [eight-point calculation](one-points.md) admits nodal ternary cubics. Both restrictions vanish separately. Neither computation supplies a primitive on their union. These calculations are due to `mt_scale_review`.
+
+The [triangle slice](triangle.md) and [higher variations](triangle-nonlinear.md) give zero in the formal completion at the triangle. On the nonzero-quartic affine chart the [degree-fourteen correction](one-quartic.md) descends this result, including all singular cubics on that chart. On the overlap with the smooth-cubic calculation the degree-fourteen classes still require comparison to obtain one lift off the union. This calculation by `mt_scale_review` concerns the auxiliary relative group.
