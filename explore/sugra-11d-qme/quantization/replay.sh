@@ -101,6 +101,7 @@ done
 (
     cd quadratic
     python3 -IB mixed-rotation.py | cmp - mixed-rotation.log
+    python3 -IB mixed-rotation-source.py | cmp - mixed-rotation-source.log
     "${CXX:-c++}" -std=c++20 -O3 mixed-trace.cpp -o "$out/trace"
     python3 -IB mixed-trace.py > "$out/rows"
     python3 -IB mixed-trace-next.py > "$out/variation"
