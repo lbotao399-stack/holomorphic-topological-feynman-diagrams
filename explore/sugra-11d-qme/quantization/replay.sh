@@ -12,6 +12,11 @@ done
 python3 -IB origin/puncture.py > "$out/puncture.log"
 cmp origin/puncture.log "$out/puncture.log"
 printf 'punctured comparison verified\n'
+for script in projection apex deep; do
+    python3 -IB "zero-first/$script.py" > "$out/$script.log"
+    cmp "zero-first/$script.log" "$out/$script.log"
+done
+printf 'first-jet supports, connecting operators and higher vanishing verified\n'
 python3 -IB origin/frame.py > "$out/frame.log"
 cmp origin/frame.log "$out/frame.log"
 python3 -IB odd/dimensions.py > "$out/odd.log"
