@@ -33,9 +33,12 @@ cmp odd/slab/relative/verify.log "$out/relative.log"
 python3 -IB odd/slab/relative/seven/replay.py > "$out/seven-relative.log"
 cmp odd/slab/relative/seven/verify.log "$out/seven-relative.log"
 printf 'degree-seven relative transport verified\n'
+(cd odd/slab/relative/marked && python3 -IB dimensions.py && python3 -IB resonance.py) > "$out/marked.log"
+cmp odd/slab/relative/marked/verify.log "$out/marked.log"
+printf 'marked vector dimensions and resonance bounds verified\n'
 printf 'two-end transfer and order-two gauge comparison verified\n'
 printf 'odd relative support, low planar degrees, mixed scalar action and curvature verified\n'
-for script in frame-insertion eight-frame mixed-trace mixed-jacobian mixed-symbol mixed-seven-input planar-chains origin/{scalar-normal,physical-pencil,eight-pencil,vertical,nine-pencil,ten-pencil,paired-pencil,physical-higher,plane-transfer} mixed-poles mixed-period mixed-frame-image origin/{companion,toric,generic,resonances,doubles,two-cycles} quadratic/{quadratic,image,common,eight,transverse,adjacent,three-chart,distinguished,mixed-two,mixed-simple,singular-transition}; do
+for script in frame-insertion eight-frame mixed-trace mixed-jacobian mixed-symbol mixed-seven-input planar-chains origin/{scalar-normal,physical-pencil,eight-pencil,vertical,nine-pencil,ten-pencil,paired-pencil,physical-higher,plane-transfer} mixed-poles mixed-period mixed-frame-image origin/{companion,toric,generic,resonances,doubles,two-cycles} quadratic/{quadratic,image,common,eight,transverse,adjacent,three-chart,distinguished,mixed-two,mixed-simple,singular-transition,passive-products,mixed-relative}; do
     python3 -IB "$script.py" > "$out/extra.log"
     cmp "$script.log" "$out/extra.log"
     printf '%s verified\n' "$script"
@@ -45,18 +48,24 @@ for option in higher large later; do
     cmp "planar-$option.log" "$out/extra.log"
     printf 'planar-%s verified\n' "$option"
 done
-for script in plane-pair scalar-multiplicity scalar-residue cyclic-leading eleven-pencil physical-eleven prefix-eleven scalar-thirty twelve-pencil physical-twelve generic-fourteen generic-seventeen cyclic-cutoff cyclic-line cyclic-unique planar-ceiling polynomial-plane; do
+for script in plane-pair scalar-multiplicity scalar-residue cyclic-leading eleven-pencil physical-eleven prefix-eleven scalar-thirty plane-thirty-two twelve-pencil physical-twelve generic-fourteen generic-seventeen cyclic-cutoff cyclic-line cyclic-unique planar-ceiling polynomial-plane; do
     python3 -IB "origin/$script.py" > "$out/extra.log"
     cmp "origin/$script.log" "$out/extra.log"
     printf 'origin/%s verified\n' "$script"
 done
+bash quadratic/mixed-levels.sh > "$out/mixed-levels.log"
+cmp quadratic/mixed-levels.log "$out/mixed-levels.log"
+"${CXX:-c++}" -std=c++20 -Wall -Wextra -O3 quadratic/mixed-96.cpp -o "$out/mixed-96"
+for order in '' reverse; do "$out/mixed-96" $order < quadratic/mixed-96.in; done > "$out/mixed-96.log"
+cmp quadratic/mixed-96.log "$out/mixed-96.log"
+printf 'relative fifth insertion and higher-rank comparison verified\n'
 bash quadratic/cone.sh > "$out/cone.log"
 cmp quadratic/cone.log "$out/cone.log"
 bash quadratic/cusp.sh
 printf 'seventh-order repeated root and both Laurent eliminations verified\n'
 (
     cd quadratic/regular
-    for script in cube variation second grounded-weight; do
+    for script in cube multiplier variation second grounded-weight; do
         python3 -IB "$script.py" > "$out/regular.log"
         cmp "$script.log" "$out/regular.log"
     done
