@@ -202,6 +202,27 @@ Keep check 7 fixed. Use a single solution of the lower equations throughout. Eac
 | 9 | Remove the remaining higher Taylor orders with the source present |
 | 10 | Return to actual four-spinor fields, retain all changes and establish the two contact identities through four vectors |
 
+### Intermediate progress from 45 to 65
+
+Keep the original twenty points for uniform control of all higher obstructions. At order $k\ge7$ use the absolute obstruction in degree $2k+9$ and principal weight $10k-15$ of $E(5|10)$. It concerns the sum of the insertions. No credit is assigned for merely writing a linear test or counting possible dimensions.
+
+Four points pay for unrestricted solutions through orders seven, eight, nine and ten, one per additional order. Each requires the full fields with one common lower solution. Within an order use the [finite-cutoff criterion](uniform.md). Each simultaneous positive-jet equation at the successive independent odd counts $1,3,\ldots,2k-1$ earns $1/(k+1)$ of the point. The remaining $1/(k+1)$ requires extension through the last two counts, all Ward identities, regular coupling and the density lift. The lower solution can move if all its equations and induced terms are kept. Direct constructions earn the same total.
+
+Fifteen further points test a uniform proof on the full obstruction at **every** $k\ge7$. On the support route use the constant two-form $f=F_0$ and its first Taylor coefficient $A=F_1$. The [pencil classification](../curvature-coupling/fourth-order/pencils/#the-filtration) distinguishes the common-factor type $A=dz\wedge dR$, with transverse rank the rank of the quadratic $R$ on $z=0$. The map rank counts independent values of $A$. The tests concern removal in the absolute complex with support, including all higher Taylor jets. Vanishing only on the ordinary completion at a point, on a single fibre or on a restricted family of inputs does not suffice.
+
+| Points | Uniform requirement |
+|---:|---|
+| 1 | Remove the whole complement of $f=0$ in the obstruction degree and the preceding degree, so the supported group maps isomorphically onto the absolute obstruction group |
+| 1 | Remove the open nondegenerate common-factor stratum, including the supported classes and the linear-field differential |
+| 1 | Remove the invertible three-space pencils |
+| 2 | Remove both transverse-rank-three strata, one point each for map ranks four and three |
+| 2 | Remove the mixed transverse-rank-two stratum, of map rank three |
+| 2 | Remove the remaining transverse-rank-two stratum, of map rank two |
+| 1 | Remove all remaining nonzero first jets, including any intersections of the two pencil descriptions |
+| 5 | Resolve the full contribution at $f=A=0$, including higher jets and connecting morphisms |
+
+The support tests are additive when the corresponding strata are removed by exact support sequences or a common filtration. A class-specific argument must account for any choices where it passes between strata. The final point requires a proof that the full obstruction vanishes with compatible lower choices at every order, including any extension problems. A uniform solution by a different method earns the balance of the twenty points once. No point from the subsequent formal construction, scale or symmetry requirements is included here.
+
 ## The equation at registration
 
 Write $g$ for the cubic coupling, $\hbar$ for the loop parameter, $u=\hbar^2$ and $\lambda$ for the coefficient of the five-field curvature interaction $J$. Use the branch with zero one-loop correction. The [class comparison](../curvature-coupling/third-order/comparison.md) requires
@@ -264,7 +285,7 @@ The [three-vector solution](wall/paths/four-spin/three-vectors.md) completes che
 
 The [five-vector classification](wall/paths/four-spin/multi-five.md) removes all terms with several odd paths and one of the three quintuple terms. The [actual bracket calculation](wall/paths/four-spin/five-source.md) retains all six remaining inputs, including derivatives on the fourth traces. These prove tests 1 and 2 for the four-vector coefficient. The [simultaneous source lift](wall/paths/four-spin/four-vectors.md) completes check 7, including the two contacts. The [five-vector calculation](wall/paths/four-spin/five-vectors.md) completes check 8 by the first metric variation. The [paired residue at six](wall/paths/four-spin/six-residue.md) resolves the remaining gauge cocycle with its seven-vector equation. The [assembled source](wall/paths/four-spin/source.md) satisfies both contact identities. These prove checks 9 and 10 and finish test 5. The last two-spinor error is supported at six vectors. The [image of the hexagon](wall/paths/spin-ten/endpoint.md) supplies a correction preserving the eleven-current projection, by the calculation of the independent reviewer `mt_orbit_review`. This [closes the joint insertion](wall/eleven.md#closing-the-joint-insertion) and [removes the degree-twenty-seven error](wall/eleven.md#removing-the-degree-twenty-seven-error), completing tests 6 and 7. The [eleven-metric calculation](wall/paths/four-spin/next-projection.md) proves test 8. The [resulting bulk primitive](wall/eleven.md#the-eleven-current-projection-and-the-bulk-term) completes test 9. Matching the full fourth and fifth coefficients with both induced changes at power twelve gives test 10.
 
-The [finite-cutoff criterion](uniform.md) reduces the all-order problem to polynomial existence at every finite order. It includes compatibility of choices across cutoffs over the complex numbers. The argument does not supply existence at order seven or above. The all-order points for positive scales, gauge comparison and symmetry remain contingent on the full local series.
+The [finite-cutoff criterion](uniform.md) reduces the all-order problem to polynomial existence at every finite order. It includes compatibility of choices across cutoffs over the complex numbers. The [seventh-order equation](filtered.md#the-seventh-order-class) has nine terms. The [linear obstruction test](filtered.md#the-linear-equations) retains simultaneous changes in the previous three orders. Existence at order seven is still open. The all-order points for positive scales, gauge comparison and symmetry remain contingent on the full local series.
 
 * The [residual action](residual.md) is obtained by eliminating 22 pairs from the twisted super-Poincaré algebra. The ternary bracket on one residual supercharge and two rotations is required by a [four-input identity](residual.md#a-test-on-four-inputs). The membrane four-cocycle induces the central three-bracket with no further central terms. The coherent identities preserve any obstruction class at the origin by a split injection.
 * The [heat calculation](scales.md) treats arbitrary smooth compactly supported external fields, the full linear differential, changes of scale and continuous families of flat heat metrics. The calculation is coefficientwise and keeps the physical vacuum fixed.

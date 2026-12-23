@@ -1,0 +1,22 @@
+residual (0, ('B', 'C'), 0) 1
+residual (0, ('J', 'I6'), 0) 1
+residual (0, ('K', 'I5'), 1) 1
+residual (2, ('C',), 0) -1
+residual (2, ('J', 'B'), 0) -1
+residual (2, ('J', 'J', 'J', 'J'), 1) 1/24
+residual (2, ('J', 'J', 'K'), 1) 1/2
+residual (2, ('K', 'K'), 1) 1/2
+residual (4, ('J',), 0) 1
+change 4 (4, 0, (), 0) 1
+change 5 (4, 0, ('J',), 0) 1
+change 5 (5, 0, (), 0) 1
+change 6 (4, 0, ('K',), 1) 1
+change 6 (5, 0, ('J',), 1) 1
+change 6 (6, 0, (), 0) 1
+change 7 (4, 0, ('B',), 0) -1
+change 7 (4, 2, (), 0) 1
+change 7 (5, 0, ('K',), 1) 1
+change 7 (6, 0, ('J',), 0) 1
+change 7 (7, 0, (), 0) 1
+odd pairs [(0, 7, 7, 0)] omitted odd counts [(13, 16)] self coefficient times pi^20 3/4294967296
+linear ranges through order 200 9894
