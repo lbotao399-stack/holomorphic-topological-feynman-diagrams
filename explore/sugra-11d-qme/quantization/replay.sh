@@ -29,6 +29,18 @@ for script in frame-insertion eight-frame mixed-trace mixed-jacobian mixed-symbo
 done
 bash quadratic/cusp.sh
 printf 'seventh-order repeated root and both Laurent eliminations verified\n'
+(
+    cd quadratic/regular
+    for script in cube variation; do
+        python3 -IB "$script.py" > "$out/regular.log"
+        cmp "$script.log" "$out/regular.log"
+    done
+    for test in stage physical all rotation; do
+        bash "test_$test.sh" > "$out/regular.log"
+        cmp "test_$test.log" "$out/regular.log"
+    done
+)
+printf 'two-parameter regular frame, group transgression and radial tests verified\n'
 bash mixed-laurent.sh > "$out/mixed-laurent.log"
 cmp mixed-laurent.log "$out/mixed-laurent.log"
 printf 'absolute two-exterior Laurent comparison verified\n'
