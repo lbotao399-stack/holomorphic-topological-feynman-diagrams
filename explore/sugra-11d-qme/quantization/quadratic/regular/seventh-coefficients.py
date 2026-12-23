@@ -46,3 +46,14 @@ if __name__ == "__main__":
     print("n=11, h=8: signed length, dimension, incoming, outgoing")
     cases, total = combine("seventh-eleven")
     assert len(cases) == 7 and total == [3556401, 3001739, 554662]
+    print("n=7, h=8: signed length, dimension, incoming, outgoing")
+    cases, total = combine("seventh-seven")
+    assert len(cases) == 4 and total == [7216319, 3042824, 4173495]
+    forward, back, fifth, last = cases
+    assert set(forward) == set(range(-1, 5)) and set(back) == set(range(-7, 1))
+    assert set(fifth) == {5} and set(last) == {6, 7}
+    assert forward[0] == (815671, 380165, 435307)
+    assert back[0] == (815671, 380364, 434771)
+    assert forward[-1] == (576879, 317111, 259282)
+    assert back[-1] == (576879, 317597, 259259)
+    assert forward[1][-1] == 635906 and forward[2][-1] == 969116
