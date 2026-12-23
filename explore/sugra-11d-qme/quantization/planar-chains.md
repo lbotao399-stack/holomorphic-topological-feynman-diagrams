@@ -11,6 +11,8 @@ In the [planar convention](../further-twist/coherence/translations/area.md) a Ha
 
 These results apply to the [ninth](origin/nine-pencil.md) and [tenth](origin/ten-pencil.md) obstruction groups. In particular the class at 28 must be included at order ten. At $T=15$ the [absolute puncture](origin/frame.md) has one class in each of the degrees $12-15+\{0,7,9,16\}=\{-3,4,6,13\}$ and no others.
 
+For every positive weight, the [collinear argument](planar-six.md) removes all degrees through six without a rank calculation.
+
 ## Keeping both translations
 
 At fixed weight $r$ filter by the number $h$ of positive inputs, namely Hamiltonians of degree at least three. On cochains the preserving part is the Koszul differential of the two components of total momentum. In one positive slot the polynomial module is the third power of the ideal of the origin in its two momentum coordinates. Indeed differentiation of a Hamiltonian by a translation becomes multiplication by the corresponding linear form on symbols. The cubic-to-quadratic bracket vanishes in the relative quotient, as required by the cutoff.
