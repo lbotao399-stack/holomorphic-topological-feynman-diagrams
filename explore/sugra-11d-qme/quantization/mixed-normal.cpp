@@ -5,6 +5,10 @@
 // coefficients and bound both ranks. Optional last argument +1 or -1 selects
 // only one side for the additional ranks. Prefix --from-pole p with p>1
 // in the one-exterior Laurent test to use mixed-closed.py and omit lower poles.
+// Prefix --leading-pole p or --linear-pole p at n >= 9 to keep just the
+// indicated pole in the exterior test. The latter also fixes length.
+// In these modes set the last filtration argument to 2 for the ordering
+// of mixed-tail.md and keep the highest pole argument equal to p.
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -34,6 +38,7 @@ long peak() {
 }
 double elapsed() { return double(clock()) / CLOCKS_PER_SEC; }
 int cut = 1;
+bool leading = false, linear = false;
 int tile_size = 256;
 int projection = 4;
 
@@ -100,13 +105,16 @@ struct Table {
       : T(T), n(n), h(h), lo(lo), hi(hi), P(P), e(4 * T + h), method(method) {
     // The one-exterior Laurent test has no incoming map. Its signed
     // upper bound gives a bound on the sum of all commuting j indices.
+    // For the tail tests each word has at least n-2 >= 6 odd
+    // letters. The five smallest odd excesses sum to 7, the six to 12.
+    int margin = leading ? (n >= 9 ? 12 : 7) : -1;
     int index_limit = n == 1 ? (T + 3 * h / 2 - 3) / 2 + hi : e + 2;
     for (int j = 0; 4 * j <= e + 2 && j <= index_limit; j++)
-      for (int r = 2; 4 * j + 2 * r - 4 <= e + 2; r++)
+      for (int r = 2; 4 * j + 2 * r - 4 <= e + 1 - margin; r++)
         if (j || r > 2)
           letters[0].push_back({4 * j + 2 * r - 4, 4 * j + 3 * r - 4, j, r, 0});
     for (int p = 2; 2 * p - 7 <= e + 2; p++)
-      for (int s = 0; 2 * p + 4 * s - 7 <= e + 2; s++)
+      for (int s = 0; 2 * p + 4 * s - 7 <= e + 1 - margin; s++)
         if ((p > 2 || s) && (n != 1 || p + s <= index_limit + 2))
           letters[1].push_back({2 * p + 4 * s - 7, p + 4 * s - 5, p, s, 0});
     for (int odd = 0; odd < 2; odd++) {
@@ -136,7 +144,7 @@ struct Table {
     r[1] = max(r[1], maxa);
   }
   void output() {
-    cout << (cut > 1 ? 5 : 4) << '\n';
+    cout << (cut > 1 && !leading ? 5 : 4) << '\n';
     for (int t = 0; t < 4; t++) {
       cout << t << " " << terms[t].size() << '\n';
       for (auto const &g : letters[t % 2]) {
@@ -179,6 +187,15 @@ struct Row {
   }
   int grade(W const &w) const {
     int g = (signed_degree(w) - t.lo) * 32 + t.P - int(w[0]);
+    if (leading) {
+      // At fixed length the b-variation strictly lowers the total j.
+      // The odd variation preserves it and cannot remove c_{3,0}.
+      int sum = 0;
+      for (size_t i = q + 1; i < w.size(); i++)
+        sum += t.letters[0][w[i]].j;
+      require(sum < 32);
+      return 256 * g + 4 * (32 - sum) + int(w[1] == t.idC);
+    }
     for (int r = 3; r < 3 + t.method; r++) {
       int k = 0;
       for (size_t i = q + 1; i < w.size(); i++) {
@@ -205,14 +222,14 @@ struct Row {
         ev[e * 256 + s].push_back(curr);
       for (int i = start; i < int(t.letters[0].size()); i++) {
         auto &g = t.letters[0][i];
-        if (e + g.e > E + 1)
+        if (e + g.e > E - (leading ? 12 : -1))
           break;
         curr.push_back(i);
         self(self, i, e + g.e, s + g.s);
         curr.pop_back();
       }
     };
-    even(even, 0, 0, 0);
+    even(even, int(leading && cut > 1), 0, 0);
     curr.push_back(0);
     vector<pair<int, W>> normal;
     vector<W> extra;
@@ -246,7 +263,9 @@ struct Row {
       int need = q + 1 - int(curr.size());
       for (int i = start; i < int(t.letters[1].size()); i++) {
         auto &g = t.letters[1][i];
-        if (e + need * g.e > E)
+        if (e + need * g.e +
+                (leading ? (cut > 1 ? 4 : 2) * max(0, t.lo + cut) : 0) >
+            E)
           break;
         curr.push_back(i);
         self(self, i + 1, e + g.e, s + g.s);
@@ -256,7 +275,16 @@ struct Row {
     exterior(exterior, 0, 0, 0);
     main = normal.size();
     words.reserve(main + extra.size());
-    sort(normal.begin(), normal.end());
+    if (leading) {
+      // Equal grades can only mix words with the same commuting part.
+      sort(normal.begin(), normal.end(), [&](auto const &a, auto const &b) {
+        if (a.first != b.first)
+          return a.first < b.first;
+        int k = a.second.compare(q + 1, W::npos, b.second, q + 1, W::npos);
+        return k != 0 ? k < 0 : a.second < b.second;
+      });
+    } else
+      sort(normal.begin(), normal.end());
     for (auto &[g, w] : normal) {
       degree.push_back(g);
       words.push_back(std::move(w));
@@ -277,7 +305,7 @@ struct Row {
       bool aux = i >= main;
       if (index == 2 && !aux)
         continue;
-      int step = t.hi - signed_degree(w);
+      int step = linear ? 0 : t.hi - signed_degree(w);
       int cap = w[0] - cut - int(aux);
       for (int j = 1; j < int(w.size()); j++) {
         if (aux && j == q + 1)
@@ -318,7 +346,7 @@ struct Arrow {
       W const &raw = domain.words[col];
       W w = raw;
       int q = domain.q;
-      int step = t.hi - domain.signed_degree(w);
+      int step = linear ? 0 : t.hi - domain.signed_degree(w);
       int den = 1;
       if (aux) {
         require(int(w.size()) >= q + 2 && w[q + 1] == t.idB && w[0] > 1);
@@ -795,7 +823,11 @@ struct System {
 int main(int argc, char **argv) {
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
-  if (argc >= 3 && string(argv[1]) == "--from-pole") {
+  if (argc >= 3) {
+    linear = string(argv[1]) == "--linear-pole";
+    leading = linear || string(argv[1]) == "--leading-pole";
+  }
+  if (leading || (argc >= 3 && string(argv[1]) == "--from-pole")) {
     cut = stoi(argv[2]);
     argc -= 2;
     argv += 2;
@@ -805,7 +837,11 @@ int main(int argc, char **argv) {
       method = stoi(argv[7]);
   require(0 <= method && method <= 3 && 1 <= stoi(argv[6]) &&
           stoi(argv[6]) < 32);
-  require(cut >= 1 && cut <= stoi(argv[6]) && (cut == 1 || n == 1));
+  require(cut >= 1 && cut <= stoi(argv[6]));
+  if (leading)
+    require(n >= 8 && method == 2 && cut == stoi(argv[6]));
+  else
+    require(cut == 1 || n == 1);
   Table table(T, n, stoi(argv[3]), lo, stoi(argv[5]), stoi(argv[6]), method);
   Row A(table, 0), B(table, 1), C(table, 2);
   if (argc == 8) {

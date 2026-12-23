@@ -53,6 +53,9 @@ printf 'order seven exterior tests in frame degrees zero and seven verified\n'
 bash mixed-nine.sh > "$out/mixed-nine.log"
 cmp mixed-nine.log "$out/mixed-nine.log"
 printf 'seventh-order scalar tail verified\n'
+bash mixed-tail.sh > "$out/mixed-tail.log"
+cmp mixed-tail.log "$out/mixed-tail.log"
+printf 'eighth-order scalar tail verified\n'
 bash mixed-regular.sh > "$out/mixed-regular.log"
 cmp mixed-regular.log "$out/mixed-regular.log"
 printf 'regular scalar ranks through weight 45 verified\n'
