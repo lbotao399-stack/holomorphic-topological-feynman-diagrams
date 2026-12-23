@@ -847,7 +847,7 @@ int main(int argc, char **argv) {
        << flush;
   cerr << "unpaired " << free.size() << " peak " << peak() << " " << elapsed()
        << endl;
-  if (peak() > 2450 || free.size() > 10500)
+  if (peak() > 2450 || free.size() > 11500)
     throw runtime_error("transfer too large for this replay");
   map<int, int> dim, inc, out;
   for (int v : degrees[1])

@@ -33,6 +33,9 @@ printf 'absolute two-exterior Laurent comparison verified\n'
 bash mixed-eight.sh > "$out/mixed-eight.log"
 cmp mixed-eight.log "$out/mixed-eight.log"
 printf 'eighth-order two-exterior tests verified\n'
+bash mixed-higher.sh > "$out/mixed-higher.log"
+cmp mixed-higher.log "$out/mixed-higher.log"
+printf 'ninth- and tenth-order two-exterior tests in degree zero verified\n'
 bash mixed-insertion.sh > "$out/mixed-insertion.log"
 cmp mixed-insertion.log "$out/mixed-insertion.log"
 printf 'degree-seven frame input verified at two and ten exterior letters\n'
