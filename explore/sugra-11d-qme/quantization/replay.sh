@@ -118,6 +118,9 @@ done
     python3 -IB mixed-rotation.py | cmp - mixed-rotation.log
     python3 -IB mixed-rotation-source.py | cmp - mixed-rotation-source.log
     python3 -IB mixed-rotation-five.py | cmp - mixed-rotation-five.log
+    for script in mixed-rotation-joint mixed-rotation-translation mixed-rotation-edge mixed-rotation-doubles; do
+        python3 -IB "$script.py" | cmp - "$script.log"
+    done
     "${CXX:-c++}" -std=c++20 -O3 mixed-trace.cpp -o "$out/trace"
     python3 -IB mixed-trace.py > "$out/rows"
     python3 -IB mixed-trace-next.py > "$out/variation"
