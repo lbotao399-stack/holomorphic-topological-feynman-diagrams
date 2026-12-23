@@ -27,6 +27,8 @@ for script in frame-insertion eight-frame planar-chains origin/{scalar-normal,ph
     cmp "$script.log" "$out/extra.log"
     printf '%s verified\n' "$script"
 done
+bash quadratic/cusp.sh
+printf 'seventh-order repeated root and both Laurent eliminations verified\n'
 bash mixed-laurent.sh > "$out/mixed-laurent.log"
 cmp mixed-laurent.log "$out/mixed-laurent.log"
 printf 'absolute two-exterior Laurent comparison verified\n'
