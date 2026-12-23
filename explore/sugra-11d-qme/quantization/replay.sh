@@ -32,7 +32,7 @@ for option in higher large; do
     cmp "planar-$option.log" "$out/extra.log"
     printf 'planar-%s verified\n' "$option"
 done
-for script in scalar-multiplicity cyclic-leading eleven-pencil physical-eleven prefix-eleven generic-fourteen planar-ceiling polynomial-plane; do
+for script in scalar-multiplicity scalar-residue cyclic-leading eleven-pencil physical-eleven prefix-eleven generic-fourteen planar-ceiling polynomial-plane; do
     python3 -IB "origin/$script.py" > "$out/extra.log"
     cmp "origin/$script.log" "$out/extra.log"
     printf 'origin/%s verified\n' "$script"
@@ -41,7 +41,7 @@ bash quadratic/cusp.sh
 printf 'seventh-order repeated root and both Laurent eliminations verified\n'
 (
     cd quadratic/regular
-    for script in cube variation second; do
+    for script in cube variation second grounded-weight; do
         python3 -IB "$script.py" > "$out/regular.log"
         cmp "$script.log" "$out/regular.log"
     done
@@ -55,6 +55,10 @@ printf 'seventh-order repeated root and both Laurent eliminations verified\n'
     cmp seventh-counts.log "$out/regular.log"
     python3 -IB seventh-coefficients.py > "$out/regular.log"
     cmp seventh-coefficients.log "$out/regular.log"
+    for script in zfifth axis; do
+        bash "$script.sh" > "$out/regular.log"
+        cmp "$script.log" "$out/regular.log"
+    done
     for test in stage physical all rotation insertion lower bianchi; do
         bash "test_$test.sh" > "$out/regular.log"
         cmp "test_$test.log" "$out/regular.log"
