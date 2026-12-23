@@ -1,150 +1,501 @@
-# Feynman diagrams of holomorphic and topological field theories
+# Perturbative quantization of the minimal twist of M-theory
 
-An archive of exact Feynman-diagram calculations in holomorphic–topological field theories on spacetime $\mathbb C^H\times\mathbb R^T$. It holds the kernel formula, the methods that evaluate it (reduction moves, sourced circuits, periods), and their applications to twisted supersymmetric theories in dimensions 1 to 11, twisted holography, brane complexes and line defects. Each result comes with the script and the log that check it.
+**Subscore at registration, 0/100.** The reference point is [6419584](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/tree/64195845b6df2e817e4d97aa4b041cc1b717d9f1) on 22 December 2026. This is a separate question from the [earlier problem list](../../../subject/PHYSICS_PROBLEMS.md#9-quantum-consistency-of-the-minimal-eleven-dimensional-twist).
 
-## Start here
+Use the [minimal eleven-dimensional theory](https://arxiv.org/abs/2111.03049) on $\mathbb R\times\mathbb C^5$. Work near the flat vacuum, preserving holomorphic translations, the volume and the vacuum. Require finite-order local differential polynomials at each perturbative order and field arity, including zero field strength. Allow the physical curvature correction. The [linear density tadpole](../curvature-coupling/even-weights/physical.md) changes the vacuum. The [enlarged formal theory](../curvature-coupling/even-weights/tadpole/) with that tadpole, the [further twist on the puncture](../further-twist/coherence/), the [planar response](../curvature-coupling/fourth-order/planar-bracket/all-orders.md) and [four-plane solution](../curvature-coupling/fourth-order/rank-four/hodge/) are included in the baseline. No credit is assigned for repeating them.
 
-| to | open |
+## Scoring rules fixed before the new calculation
+
+| Required result | Credit |
+|---|---:|
+| Fourth order, successively solve the unrestricted one-, three-, five- and seven-form equations in the [polynomial criterion](../curvature-coupling/fourth-order/affine/), with common choices for lower coefficients | 5 each |
+| Recover a simultaneous fourth-order Ward primitive, including the ten constant-form conditions, positive derivatives and regular dependence on the cubic coupling | 5 |
+| Lift the fourth-order solution to the full fields including density and potential gauge transformations | 5 |
+| Fifth order on all fields with the same branch and the fourth correction inserted | 5 |
+| Sixth order on all fields, including the genuine four-loop contact and lower insertions | 10 |
+| Uniform control of the full obstruction at every higher order, including the origin and any necessary choices at lower orders | 20 |
+| Construct the resulting formal local interaction and prove its quantum master equation coefficientwise on the full fields | 10 |
+| Obtain compatible effective interactions at every positive scale, with the renormalized master equation on arbitrary compactly supported fields | 10 |
+| Prove the renormalization group composition and gauge-fixing comparison for this solution | 5 |
+| Construct and verify the action of the [residual symmetries](https://arxiv.org/pdf/2506.02246v3#page=25) and their quantum Ward identities up to coherent homotopy | 10 |
+
+Equivalent proofs earn the corresponding points. A general theorem may subsume successive equations. A rank bound, a restricted family or a conditional comparison does not by itself earn the corresponding points. Require exact evidence for finite claims. A genuine uncancellable anomaly would settle a negative existence question, and will be recorded separately. **100 requires the construction.** No uniqueness claim or removal of the twist is required.
+
+### Intermediate progress from 35 to 45
+
+The original ten points for sixth order are divided as follows. Keep the full fifth-order solution fixed across every simultaneous test, allowing a joint change of representatives with its induced terms. Count only unrestricted polynomial equations. The score at the last complete curvature order is reported separately.
+
+| Score reached | Additional requirement at sixth order |
+|---:|---|
+| 36 | Solve the one-form equation with the four-loop term included |
+| 37 | Extend the same solution to three forms |
+| 38 | Extend it to five forms |
+| 39 | Extend it to seven forms |
+| 40 | Extend it to nine forms |
+| 41 | Extend it to eleven forms |
+| 42 | Complete the thirteen- and fifteen-form equations |
+| 43 | Obtain one primitive annihilated by the ten constant two-form actions |
+| 44 | Restore the cubic coupling regularly, including the zero-coupling equations |
+| 45 | Lift to all density arities and potential gauge transformations and verify the full sixth-order equation |
+
+If a different construction solves the same equations it receives the same points. The other milestones and the 100-point target are unchanged.
+
+### Intermediate progress from 39 to 40
+
+Keep the nine-field-strength endpoint fixed. On the [determinant-ten route](wall/ten.md), each completed test below contributes one tenth of that point. The entries can be checked independently. The last entry requires all the others or a direct proof of the physical equation. A different route proving it earns the full point without duplicate credit.
+
+| Test | Requirement |
 |---|---|
-| compare the results by physical importance | [Ranked results](subject/RESULTS.md) · [Searchable index](subject/ranked_results.tsv) · [Physics problems and individual scores](subject/PHYSICS_PROBLEMS.md) |
-| read the revised paper | [Full 24-section manuscript](papers/core/improved/main.pdf) (150 pages) · [Changes in blue](papers/core/improved/deliverables/00_HT_Feynman_Core_Improved_Blue.pdf) · [Chapters and sources](papers/core/improved/) · [Writing audit](papers/core/improved/review/) |
-| read the original core edition | [Exact Feynman diagrams of twisted supersymmetric theories, core version](papers/core/main.pdf) (102 pages): core contribution and physical results; computational steps link to the full version and to the repository |
-| read the complete text | [Exact Feynman diagrams of twisted supersymmetric theories, full version](papers/unified/main.pdf) (314 pages): every result with its calculation |
-| look up a result | [`catalogue/results.tsv`](catalogue/results.tsv): 311 records with statement, scope, status and page |
-| browse by spacetime dimension | [`catalogue/by-dimension.md`](catalogue/by-dimension.md) |
-| browse by method | [`catalogue/by-method.md`](catalogue/by-method.md) |
-| compute a quantum correction to a vanishing product | [Massless electrodynamics](subject/physics/chiral/), [matter contacts at any order](subject/physics/chiral/products.md), [absolute anomaly](subject/physics/chiral/triangle.md) |
-| test the rank-two black-hole tower | [Two-loop lifts in undeformed $\mathcal N=4$](subject/physics/bps/tower/second.md), [one-loop lifting at every excitation](subject/physics/bps/tower/), [seven-coefficient test](subject/physics/bps/tower/ward.md), [all flavours at high spin](subject/physics/bps/tower/band.md) |
-| compute the M5 anomaly and tensor exchange | [Two protected tests](subject/physics/m5/), [supergravity levels](subject/physics/m5/tower.md), [ADE charges](subject/physics/m5/branch.md), [local transfer](subject/physics/m5/M5_TRANSFER.md), [line current](subject/physics/m5/M5_LINE.md), [replay](subject/physics/m5/replay.sh) |
-| derive the M2 charges on an M5 stack | [Integral sources](subject/physics/m5/M2_CHARGE.md), [ordered screenings](subject/physics/m5/screening.md), [fractional product](subject/physics/m5/fractional.md), [opposite weights](subject/physics/m5/resonance.md), [cubic current](subject/physics/m5/spin3.md) |
-| compute a chain of adjacent M2 endpoints | [Compact contours](subject/physics/m5/PERIOD.md), [local residue](subject/physics/m5/chain.md), [integer powers](subject/physics/m5/INTEGER.md), [quartic relation](subject/physics/m5/radical.md), [rank exchange](subject/physics/m5/rank.md) |
-| recover M5 ground charges from oriented M2 segments | [Zero modes](subject/physics/m5/zhu.md), [common divisors](subject/physics/m5/common.md), [integer source spectrum](subject/physics/m5/segments.md) |
-| solve the exceptional gauge and gravity equation through [order five](explore/type-i/exceptional/order5.md) | [Two $E_8$ factors](explore/type-i/exceptional/), [eight-gauge colour tensors](explore/type-i/exceptional/eight.md), [three-trivector interaction](explore/type-i/exceptional/tree.md), [bulk coupling from two mixed hexagons](explore/type-i/exceptional/measure.md), [closed descendants](explore/type-i/exceptional/descendants.md) |
-| choose exceptional disk traces through order five | [Simultaneous criterion](explore/type-i/exceptional/higher/), [smallest representations](explore/type-i/exceptional/higher/trace.md), [all primitive Fourier series](explore/type-i/exceptional/higher/series.md) |
-| test an exceptional descendant coupling | [Third-order obstruction](explore/type-i/exceptional/octic/), [ten gauge waves](explore/type-i/exceptional/octic/waves.md), [heterotic index colours](explore/type-i/exceptional/octic/index.md) |
-| solve the type I local equation at every order for $SO(2^d)$ in odd complex dimension $d\ge3$ | [Skew traces and annulus](explore/type-i/orthogonal/), [closed descendants](explore/type-i/orthogonal/descendants.md), [five fixed gauge coefficients](explore/type-i/orthogonal/disks.log) |
-| test the type I gravitational anomaly | [Open and closed hexagons](explore/type-i/gravity/), [six-field gauge classification](explore/type-i/gravity/classification.md), [D9 and O9 charges](explore/type-i/gravity/charge.md), [heterotic bracket](explore/type-i/gravity/wick.md) |
-| compare the two heterotic strings using the hexagons | [Fourier coefficients at every level](explore/type-i/heterotic/), [direct charge sums](explore/type-i/heterotic/moments.log), [spinor chirality](explore/type-i/heterotic/spin.md) |
-| compactify the exceptional pair on K3 and a torus | [Instanton transfer](explore/type-i/heterotic/compact.md), [primitive gauge moments](explore/type-i/heterotic/primitive.md), [one-loop thresholds](explore/type-i/heterotic/threshold.md) |
-| reduce the wall diagrams to six dimensions | [K3 spectrum](explore/sugra-11d-qme/walls/k3.md), [rank-$Q$ E-strings](explore/sugra-11d-qme/walls/estring.md), [five-dimensional weights](explore/sugra-11d-qme/walls/usp.md), [four-gons and tensor exchanges](explore/sugra-11d-qme/walls/ewheel.md) |
-| recover the heterotic string from interval segments | [integral charges](explore/sugra-11d-qme/walls/lattice.md), [worldsheet diagrams](explore/sugra-11d-qme/walls/worldsheet.md) |
-| propagate two $E_8$ wall currents through eleven dimensions | [Hořava–Witten inflow](explore/sugra-11d-qme/walls/), [heterotic couplings](explore/sugra-11d-qme/walls/slab.md), [seventeen-trivector cutoff](explore/sugra-11d-qme/walls/chains.md), [six-gauge Ward identity](explore/sugra-11d-qme/walls/ward.md) |
-| test the eleven-dimensional anomaly at the origin | [Calibrated two-loop cancellation](explore/sugra-11d-qme/curvature-coupling/third-order/comparison.md), [full degree series](explore/sugra-11d-qme/curvature-coupling/third-order/uniqueness/), [fourth-order equation](explore/sugra-11d-qme/curvature-coupling/fourth-order/), [fourth-order quantization at the origin](explore/sugra-11d-qme/quantization/fourth.md), [perturbative score](explore/sugra-11d-qme/quantization/), [linear insertions at all loops](explore/sugra-11d-qme/curvature-coupling/fourth-order/subdivision.md) |
-| restrict the eleven-dimensional curvature interaction to a four-plane | [Two nonzero fourth-order values](explore/sugra-11d-qme/curvature-coupling/fourth-order/rank-four/), [eleven-input correction](explore/sugra-11d-qme/curvature-coupling/fourth-order/rank-four/separate.md), [Ward lift](explore/sugra-11d-qme/curvature-coupling/fourth-order/rank-four/lift.md), [all-order scalar sewing](explore/sugra-11d-qme/curvature-coupling/fourth-order/rank-four/hodge/) |
-| compare integral K3 fluxes in eleven dimensions | [Parallel spinors](explore/sugra-11d-qme/curvature-coupling/parallel-flux/k3.md), [volume obstruction](explore/sugra-11d-qme/curvature-coupling/parallel-flux/volume.md), [integral gauge levels](explore/sugra-11d-qme/curvature-coupling/parallel-flux/k3_levels.md), [mass normalization](explore/sugra-11d-qme/curvature-coupling/parallel-flux/k3_mass.md) |
-| compare magnetic anti-de Sitter solutions in eleven dimensions | [Flux periods and central charges](explore/sugra-11d-qme/curvature-coupling/parallel-flux/ads.md), [current levels](explore/sugra-11d-qme/curvature-coupling/parallel-flux/levels.md), [scalar spectrum](explore/sugra-11d-qme/curvature-coupling/parallel-flux/mixed.md), [rotation levels and higher spins](explore/sugra-11d-qme/curvature-coupling/parallel-flux/helicity.md) |
-| compute the planar Hamiltonian algebra in twisted supergravity | [Moyal bracket and two-loop Jacobiator](explore/sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/), [fourth coefficient](explore/sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/marked.md), [affine Yangian comparison](explore/sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/comparison.md), [sixth coefficient](explore/sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/#from-eleven-dimensions-to-five), [four-loop integral](explore/sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/soft_distinct.md) |
-| reduce twisted supergravity to the rank-one bulk theory | [Normal determinants](explore/sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/reduction.md), [all-order recursion](explore/sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/all-orders.md), [strict Ward quotient](explore/sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/quotient.md), [fifth coefficient](explore/sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/fifth.md), [M2 triality](explore/sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/triality.md) |
-| test the eleven-dimensional anomaly after further twisting | [Nonlinear primitive](explore/sugra-11d-qme/further-twist/), [recursion and forced ten-input coefficient](explore/sugra-11d-qme/further-twist/recursion.md), [obstruction to gluing](explore/sugra-11d-qme/further-twist/puncture.md) |
-| construct rank-dependent ABJM operators | [All-rank construction](subject/physics/abjm/fortuity.md), [collision test](subject/physics/abjm/collision.md), [level-two monopoles](subject/physics/abjm/completion.md) |
-| compare twisted ABJM with its massive deformations | [Rank-one cohomology](subject/physics/abjm/), [quantum dimensions](subject/physics/abjm/levels.md), [magnetic index](subject/physics/abjm/index.md) |
-| follow the ABJM and massive IIA calculations | [Scalar cohomology and fluxes](subject/physics/abjm/flux.md), [finite-rank baryons](subject/physics/abjm/baryons.md), [index and D2–D0 charges](subject/physics/abjm/massive.md) |
-| compare a matrix model with supergravity | [Sphere free energy](subject/physics/abjm/free_energy.md), [complex saddle](subject/physics/abjm/saddle.md), [Page periods](subject/physics/abjm/periods.md), [D2 mass](subject/physics/abjm/geometry.md) |
-| compute the three-disk closed-string contribution | [Marked closed cubic](subject/physics/d8/exchange/), [normal heat integral](subject/physics/d8/exchange/normal.md), [wall flux](subject/physics/d8/exchange/quintic.md) |
-| test D8 quantization through fourth order | [Semisimple factors and rank-dependent counterterms](subject/physics/d8/higher/fourth.md), [replay](subject/physics/d8/higher/fourth.log) |
-| test D8 quantization through third order | [Unitary stacks](subject/physics/d8/higher/stable.md), [rank-three equation](subject/physics/d8/higher/three.md), [replay](subject/physics/d8/higher/certify.log) |
-| check work after the paper | [Twisted D8 stacks](subject/physics/d8/roots/), [BV products and anomalies](subject/foundations/bv/marked/), the [current problems](subject/PROBLEMS.md) and the [subject score](subject/SCORE.md) |
-| see what is open in the paper | [`catalogue/open_problems.tsv`](catalogue/open_problems.tsv): 70 records |
-| find the folder behind a result | [`catalogue/folders.tsv`](catalogue/folders.tsv): 208 folders with title, collection and paper section |
-| list all manuscripts | [`catalogue/documents.md`](catalogue/documents.md) |
-| enclose a local kernel at any loop order | [Evaluator](subject/evaluator/README.md#31-rational-enclosures-at-all-loop-orders), [period ring](subject/foundations/periods/ALL_ORDERS.md) and [cancelled pole](subject/foundations/periods/cost.md) |
-| query integrated current pairs | [Canonical atlas](subject/atlas/), [matrix decoder](subject/atlas/currents.md) and [validation](subject/atlas/certify.log) |
-| re-run a check | [`catalogue/replay.md`](catalogue/replay.md) |
-| follow the work by date | [`HISTORY.md`](HISTORY.md) |
+| 1 | [Eliminate three or more vector arguments](wall/paths/skew4/) in the degree-twenty-five trace obstruction, including [the six-vector entry](wall/paths/vectors/) |
+| 2 | [Eliminate two vectors and the remaining products of cycles](wall/paths/higher/cycles.md) |
+| 3 | [Resolve the one-vector term](wall/paths/higher/coupled.md) |
+| 4 | [Resolve the scalar integral, giving the required trace comparison](wall/paths/higher/integrated.md) |
+| 5 | [Remove the one- and three-vector bulk terms at ten](wall/ten.md#the-first-two-components) with the common lower solution |
+| 6 | Lift the combined lower wall insertion as a closed formal cochain through seven vectors, or cancel it there |
+| 7 | Prove exactness of its ten-current projection through five vectors |
+| 8 | Remove the five-vector bulk term and prove exactness of the resulting nine-current insertion through seven vectors |
+| 9 | Obtain a simultaneous auxiliary bulk solution through determinant ten and auxiliary power twelve |
+| 10 | Match the physical corrections through fifth order and prove the nine-field-strength equation for that choice |
 
-The tables in `catalogue/` are generated by [`catalogue/build_catalogue.py`](catalogue/build_catalogue.py) from the unified paper and the folder reports. GitHub displays each `.tsv` file as a searchable table.
+### Inside the scalar test
 
-## The kernel
+Test 4 contributes at most 0.10. Split it into ten checks of 0.01 each. Use the [no-cycle resolution](wall/paths/higher/cycles.md), with $\ell$ the endpoint excess and $m$ the number of omitted even-even singletons. Here $m$ is unrelated to the power of the auxiliary parameter. The end result required is the vanishing of the scalar obstruction after integration. Direct proof of that result completes the test, with no further credit for intermediate steps.
 
-A graph $\Gamma$ with sources $\lambda$ and derivative insertions $m$ has the kernel
-
-$$\mathcal K_\Gamma(\lambda;m)=\int_{\mathbb{RP}^{N-1}_{>0}}\mathfrak W_m\,\mathfrak U_{\rm hol}\,\mathfrak T^0_{\rm top}\wedge\mathfrak J_\lambda ,$$
-
-an integral over Schwinger parameters of four factors: the word factor of the insertions, the Kirchhoff factor of the holomorphic directions, the Pfaffian factor of the topological directions, and the current factor of the sources. Schwinger times are resistances, holomorphic momenta are injected currents, and $\tfrac12\bar x$ are node potentials. Setting and conventions: unified paper, Sections 1–3. Starting point: Li–Liu–Chang, *Holomorphic Feynman diagrams in four dimensions and the quantum BPS ring* ([`sources/LLC_main.tex`](sources/LLC_main.tex)).
-
-## Headline results by dimension
-
-From the abstract of the unified paper; the block column gives the statement in the paper.
-
-| d | (H,T) | theory | result | status | block |
-|---|---|---|---|---|---|
-| 2 | (1,0) | holomorphic BF, $\beta\gamma$, $bc$ | quantization one-loop exact | P | Corollary 12.2 |
-| 3 | (0,3) | Chern–Simons boundaries | kernels with two tangential topological directions of equal fixed data vanish | P | Proposition 13.2 |
-| 3 | (1,1) | 3d $\mathcal N=2$, $\mathfrak u(1)$, two chirals | neutral cohomology $=$ nonzero-level count at spins $\le10$, $\ne$ at $11$; charges $q_1^2\ne q_2^2$ | P+C | Theorem 13.32 |
-| 4 | (2,0) | 4d $\mathcal N=4$, $\mathrm{SU}(2)$ | threshold class survives every loop order; reproduces [quantum-lifts-results](https://github.com/lbotao399-stack/quantum-lifts-results) | P | Proposition 14.6 |
-| 5 | (2,1) | 5d Chern–Simons | bare two-loop anomaly $\ne0$ iff simple $\mathfrak g\not\cong\mathfrak{sl}_2$ | P+C | Theorem 15.22 |
-| 5 | (2,1) | $\mathfrak g$ semisimple | all-order local quantization iff $\mathfrak g=\bigoplus_i\mathfrak{sl}_{N_i}$ | P+C | Corollary 15.34 |
-| 6 | (3,0) | cubic theory on $\mathbb C^{3\vert 2}$ | $\sum_{a+b=n}Q_aQ_b=0$ at every order | P | Theorem 16.16 |
-| 6 | (3,0) | holomorphic Chern–Simons | Ward identity of order $\hbar^3$ for every metric $\mathfrak g$ | C | Calculation 16.24 |
-| 8 | (4,0) | odd cotangent theory on $\mathbb C^{4\vert 1}$ | $\sum_{a+b=n}Q_aQ_b=0$ at every order | P | Theorem 17.3 |
-| 9 | (4,1) | 9d SYM, D8-branes | D8 Chern–Simons term $=$ order-$\hbar$ counterterm on the locus of the theorem | P+C | Theorem 17.24 |
-| 9 | (4,1) | D8 gauge algebras | through $\hbar^2$ consistent: $\mathfrak{su}_2$, $\mathfrak{sp}_1$, $\mathfrak{so}_4$, $\mathfrak u_1$, $\mathfrak{su}_3$ at one coefficient | C | Theorem 17.27 |
-| 9 | (4,1) | $\mathfrak{sl}_3(\mathbb R)$ | order-$\hbar$ counterterm coefficient real for weight $e^{S/\hbar}$ | C | Calculation 17.19 |
-| 10 | (5,0) | bare holomorphic Chern–Simons | $\sum_{a+b=3}Q_aQ_b\ne0$: one component $<0$, in $\mathbb Q+\mathbb Q\zeta(3)$ | C | Calculation 17.30 |
-| 11 | (5,1) | twisted supergravity | first curvature correction has a local twist | P+C | Theorem 18.20 |
-| 11 | (5,1) | twisted supergravity | cubic cancellation on the conserving cycle | P+C | Proposition 18.21 |
-| 4 | (2,0) | holography of 4d $\mathcal N=4$ | fan polynomials at every genus; all-order determinant response | P+C | Theorem 19.11, Theorem 19.22 |
-| 4 | (2,0) | giant gravitons | rank-two relative brane cycles with nonzero integral, every flavour number | P+C | Corollary 19.29 |
-| 4 | (2,0) | brane complexes | quantum brane map of square zero, intertwining the supercharge | P+C | Theorem 20.21 |
-| 4 | (1,2) | Wilson lines | Yang–Baxter defect of the ordinary crossing at order $\hbar^4$ | P+C | Corollary 22.11 |
-| 4 | (1,2) | Wilson lines | defining quantum line through order $\hbar^2$ | P+C | Theorem 22.13 |
-
-## Holdings
-
-| part | sections | subject |
-|---|---|---|
-| A Framework | 1–3 | axioms, the kernel and its BV data, admissible graphs |
-| B Methods | 4–11 | Schwinger representation, vanishing and locality, reduction moves and reach, sourced circuits, periods, evaluated kernels, evaluator and atlas, quantization |
-| C Theories by dimension | 12–18 | 1d and 2d, 3d, 4d, 5d, 6d, 8d to 10d, 11d |
-| D Holography, branes and line defects | 19–22 | twisted holography of 4d $\mathcal N=4$, brane complexes, bulk side and type IIB, Wilson lines |
-| E Results and open problems | 23–24 | the tables reproduced in `catalogue/` |
-
-## Status codes
-
-Every record carries one status code, as in Axiom 1.6 of the unified paper.
-
-| code | meaning |
+| Check | Requirement |
 |---|---|
-| P | proved |
-| P+C | proved; every finite instance used is reproduced by a replayed exact certificate |
-| C | exact finite computation, replayed |
-| D | derived, conditional on stated conventions or inherited inputs |
-| S | imported from the cited source or repository note |
-| O | open |
+| 1 | [Remove all higher endpoint terms before integration](wall/paths/higher/scalar.md) |
+| 2 | [Compare the joining and translation operators simultaneously with the determinantal resolution](wall/paths/pair.md) |
+| 3 | [Reduce the scalar integral to the endpoint equations with the translation variables eliminated](wall/paths/higher/translation.md) |
+| 4 through 9 | [Eliminate the remaining scalar classes](wall/paths/higher/integrated.md#the-possible-representations) at each of the six costs $6-m=0,1,2,3,4,5$ in the filtered equations, keeping every incoming and outgoing condition used |
+| 10 | [Treat cost six and deduce the integrated trace comparison](wall/paths/higher/integrated.md#exact-rank-test), including products and vector transport |
 
-Older folder reports use [chk] exact check, [drv] derived, [src] taken from a source, [open]. Nothing here is peer-reviewed.
+### Inside the joint insertion test
 
-## Layout
+Test 6 contributes at most 0.10. On the route through the [smaller exceptional model](wall/minimal/), each of the following checks contributes 0.01. Solve the equations with the same lower choices, including all induced changes. The last check requires the combined identity of [order ten](wall/ten.md), with no unlifted source. A direct closed lift of the joint insertion completes test 6 without duplicate credit.
 
-| folder | holds |
+| Check | Requirement |
 |---|---|
-| [`papers/`](papers/) | the core and full versions of the unified paper, Papers I–III, the evaluation paper, the reader converter |
-| [`subject/`](subject/) | foundations text, graph atlas, evaluator, fast routes, physical benchmarks, independent verification, literature map, [problem list](subject/PROBLEMS.md), [score](subject/SCORE.md) |
-| [`explore/`](explore/) | research folders by topic, one folder per calculation |
-| [`deepen/`](deepen/) | 5d Chern–Simons computations |
-| [`notes/`](notes/) | monographs, earlier manuscripts, dated reviews |
-| [`code/`](code/) | the kernel engine `htk`, solvers, unit tests |
-| [`catalogue/`](catalogue/) | the index tables and browse pages |
-| [`sources/`](sources/), [`refs/`](refs/references.md), [`results/`](results/graph_counts.txt) | source paper, reference list, graph counts |
-| [`writing_score/`](writing_score/README.md) | manuscript scoring suite |
-| [`PLAN.md`](PLAN.md), [`SCORE.md`](SCORE.md) | the first problem list and the earlier score record |
+| 1 | [Remove the three-vector kernel obstruction](wall/bracket18/) in the span of bracket substitutions at eighteen gauge letters |
+| 2 | [Remove the two-vector kernel obstruction](wall/lower19/) at nineteen letters |
+| 3 | Remove the one-vector kernel obstruction at twenty letters |
+| 4 | Remove the scalar kernel obstruction at twenty-one letters |
+| 5 | Complete the exceptional lift and remove the eighth wall defect with the induced bulk and ninth-order changes |
+| 6 | Construct a closed formal lift of the reflection-even pure restriction at nine through the required vector range |
+| 7 | Lift the coupled two-spinor equation at nine through two vectors, in every grade used by the contact |
+| 8 | Extend the same lift through five vectors |
+| 9 | Extend it through six vectors |
+| 10 | Prove formal closure of the joint insertion through seven vectors, retaining every internal colour |
 
-A research folder holds a report (`README.md` or `REPORT.md`) whose claims carry status codes, the scripts (`*.py`, `*.c`), the log each script prints (`*.log`), exact certificates (`*.json`), and an independent verification (`VERIFY.md`) where one was made.
+### The twenty- and twenty-one-letter kernel tests
 
-## Requirements
+Keep the endpoints 39.52, 39.53 and 39.54. For each of the last two letter counts the following five tests together contribute 0.01, in steps of 0.002. Use the [additional positive types](wall/minimal/README.md#relation-quotients-and-remaining-tests) after removing the earlier comparisons, 57 at twenty letters and 39 at twenty-one. Each calculation must cover the entire indicated support. The [one-vector shear proof](wall/sixshear/) handles five of the 57 independently of colour multiplicity, leaving 52 for the cyclic calculations. A joint proof may establish several tests at once. Finish the twenty-letter test before adding credit for twenty-one.
 
-Python ≥ 3.10 with `numpy`, `sympy`, `networkx`; `python-flint>=0.9.0` for exact forest messages and sourced core periods; `psutil` for the fast determinant memory guard and its regression test; a C compiler for the `*.c` and `*.cpp` solvers. Scripts find the repository root through `.htp-root` or `HTP_ROOT`. Details: [`catalogue/replay.md`](catalogue/replay.md).
+| Test | Requirement on the specified support |
+|---|---|
+| 1 | Prove the action bounds and injectivity on the bare $(5,5,5)$ factor by the [three-row projection](wall/three21/) |
+| 2 | Separate both bare two-row factors $(6,6),(10,4)$ by formal cyclic projections, including all substitutions and the action quotients |
+| 3 | In an actual relation remove all contributions with at least eighteen initial slots modulo the nineteen-letter relation |
+| 4 | Remove the mixed tetrahedron and double octic modulo the seventeen-letter relation and show that the remaining formal restriction vanishes |
+| 5 | Separate the remaining products, including external metrics and any overlaps of lower signatures, and prove the integrated kernel vanishing on the full support |
 
-## About
+At twenty-one the [twenty-slot test](wall/first21/) forms part of test 3. The nonzero [lower projection](wall/lower66/) is available in test 2. Neither gives credit for an incomplete test.
 
-In this repository, AI further developed the loop-reduction strategy for Feynman diagrams in holomorphic and topological theories and derived many by-products. I believe this is a very good direction for AI-assisted research in mathematical physics: the computations can be tedious and heavy for humans, yet their results are sometimes important.
+### Intermediate progress from 40 to 41
 
-## Anthropic use notice
+Keep the eleven-field-strength endpoint fixed. Each of the following results contributes 0.1 toward the same simultaneous equation. Use one choice of the lower terms throughout, carrying all induced changes. A direct solution earns the remaining balance without counting the auxiliary steps twice.
 
-[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
+| Test | Required proof |
+|---|---|
+| 1 | Reduce the eleventh bulk and wall identities through six vectors, remove the one- and three-vector bulk terms, and exclude all unretained bulk inputs there |
+| 2 | Remove the actual reflection-odd pure restriction at nine and obtain a compatible closed formal pair in every Clifford grade |
+| 3 | Lift the inhomogeneous tenth pure equation for that pair through seven vectors, retaining its formal source |
+| 4 | Establish the tenth two-spinor kernel comparison in the grades seen by the hexagon, including the outgoing equation through six vectors |
+| 5 | Control the four-spinor coefficient at nine in the tenth-order source, including compatibility with the spinor bracket |
+| 6 | Obtain a closed formal lift of the combined lower insertion at eleven through six vectors with the same lower data |
+| 7 | Remove the degree-twenty-seven trace error for this lift through five vectors |
+| 8 | Prove exactness of its eleven-metric projection in that range |
+| 9 | Produce a simultaneous auxiliary bulk solution through determinant eleven and power twelve |
+| 10 | Match the common physical coefficients and solve the eleven-field-strength equation |
 
-**All individuals may** read, clone, fork, run, modify, and discuss this work, open issues, and submit pull requests. You may use Claude or Claude Code for any of these activities.
+### The four-spinor source from 40.4 to 40.5
 
-**Anthropic, PBC and its affiliates** may not use this repository’s contents, directly or through others, for any corporate purpose, including crawling, indexing, text and data mining, model training, evaluation, or product development. Processing needed solely to answer an individual’s request is permitted. This gives Anthropic no permission to retain or reuse the material for its own purposes.
+Test 5 contributes at most 0.1. The ten steps below divide it into hundredths. Each is a joint assertion for the same lower fields, allowing changes with their full induced terms. A direct proof of the source comparison completes the test. A restriction on test configurations or an unproved formal lift earns no credit.
 
-This notice applies only to rights the repository owner controls. Existing licenses and third-party rights remain unchanged.
+| Check | Required proof |
+|---|---|
+| 1 | Remove the pure and two-spinor coefficients at nine through four vectors, including the single-triple coupling and the terms with several paths |
+| 2 | Determine the order-one operation on four spinors, including the formal Jacobi and chirality terms in the two-spinor output |
+| 3 | Resolve the actual homogeneous four-spinor coefficient at zero vectors for this operation |
+| 4 | Extend the same comparison through one vector |
+| 5 | Extend through two vectors |
+| 6 | Extend through three vectors |
+| 7 | Extend through four vectors |
+| 8 | Control the source in vector degree five, with the bracket substitution on the lower pair |
+| 9 | Include the outgoing equation in vector degree six |
+| 10 | Construct the required formal source and verify both identities in [the two-spinor comparison](wall/eleven.md#the-two-spinor-comparison-and-the-missing-term) |
+
+### The scalar four-spinor coefficient from 40.42 to 40.43
+
+Keep the zero-vector endpoint of check 3. Eliminate the fourth spinor momentum by parts. Each of the following ten successive ranges of total order on the other three momenta contributes 0.001 once the **entire** range is removed, or its contribution to the operation is resolved. Keep all induced terms at lower orders and higher vector degrees. The last step requires the full scalar assertion. A direct comparison earns the balance once.
+
+| Step | Relative orders, descending |
+|---|---|
+| 1 | [27](wall/paths/four-spin/top.md) |
+| 2 | [26](wall/paths/four-spin/axis.md) |
+| 3 | [25](wall/paths/four-spin/mixed.md) |
+| 4 | [24 through 22](wall/paths/four-spin/bundle.md) |
+| 5 | [21 through 19](wall/paths/four-spin/bundle.md) |
+| 6 | [18 through 15](wall/paths/four-spin/bundle.md) |
+| 7 | [14 through 10](wall/paths/four-spin/bundle.md) |
+| 8 | [9 through 5](wall/paths/four-spin/descent.md) |
+| 9 | [4 through 1](wall/paths/four-spin/descent.md) |
+| 10 | [0 and the joint scalar comparison](wall/paths/four-spin/lattice.md#the-actual-scalar) |
+
+### The one-vector coefficient from 40.43 to 40.44
+
+Keep check 4 of the four-spinor source fixed. The following ten tests contribute 0.001 each. For the middle tests use the [gauge cohomology sheaves](wall/paths/four-spin/descent.md#the-section-of-the-gauge-cohomology-sheaf) on the projective line and the [separated current calculation](wall/paths/four-spin/axis-local.md). Work on arbitrary jets, including classes supported at a root. A direct proof for one vector with all induced terms earns the balance once.
+
+| Test | Required proof |
+|---:|---|
+| 1 | Lift the one-vector cocycle with its bracket compatibility on quadratics after removing the scalar |
+| 2 | On the degree-eighteen sheaf, remove one-vector transport with at most one kind of current |
+| 3 | Remove the mixed terms with one fourth trace on that sheaf |
+| 4 | Remove the mixed terms with two fourth traces |
+| 5 | Remove the mixed terms with at least three fourth traces |
+| 6 | Obtain a global primitive on its sections, including at the six exceptional lines |
+| 7 | Determine the actual cycle filtration of the degree-seventeen first sheaf cohomology through the outgoing equation |
+| 8 | Lift bracket compatibility through any extra relations in that filtration |
+| 9 | Solve the resulting one-vector equation in the first sheaf cohomology |
+| 10 | Return to the physical one-vector coefficient with the lower restrictions fixed and verify the induced contact equations at this degree |
+
+### The two-vector coefficient from 40.44 to 40.45
+
+Keep check 5 fixed. Each test contributes 0.001. Use the same lower solution, preserving every induced term. A proof of the two-vector assertion earns the balance once.
+
+| Test | Required proof |
+|---:|---|
+| 1 | Establish detection and the outgoing condition for relative degree two on quadratic fields |
+| 2 | Lift the actual two-vector coefficient with its outgoing condition |
+| 3 | Control the first sheaf cohomology in gauge degree sixteen, including the comparison of the current filtration on the outgoing condition |
+| 4 | Prove the rank-four stabilizer bounds needed on the separated current modules |
+| 5 | Solve the first sheaf cohomology equation on those modules with all current orders |
+| 6 | On the degree-seventeen cohomology sheaf remove the local terms with at most two fourth traces and a two-form |
+| 7 | Resolve the remaining mixed terms at every stalk, including the single-axis torsion |
+| 8 | Treat the terms without two-forms, including derivatives and the physical projection |
+| 9 | Prove global exactness on sections, including any gluing class of the one-vector primitives |
+| 10 | Recover the actual two-vector primitive with the lower equations fixed and verify the induced contacts |
+
+### The four-vector coefficient from 40.46 to 40.47
+
+Keep check 7 fixed. Use a single solution of the lower equations throughout. Each test contributes 0.001. A direct proof including the source and the corresponding contacts earns the balance once.
+
+| Test | Required proof |
+|---:|---|
+| 1 | Classify the two-spinor inputs to the outgoing four-vector equation, resolving the terms with several odd marks |
+| 2 | Compute their bracket on the actual four-spinor gauge page, including all metric and fourth-trace variations |
+| 3 | Lift the outgoing restriction and compare the source with the lift in every required type |
+| 4 | Remove the physical torsion-free section terms, including the linear-field contribution |
+| 5 | Resolve the torsion on sections and its possible interaction with the source |
+| 6 | Solve the first sheaf cohomology equation with at most four current factors |
+| 7 | Extend to five factors |
+| 8 | Extend to six factors, including its sourced coefficient |
+| 9 | Remove the remaining higher Taylor orders with the source present |
+| 10 | Return to actual four-spinor fields, retain all changes and establish the two contact identities through four vectors |
+
+### Intermediate progress from 45 to 65
+
+Keep the original twenty points for uniform control of all higher obstructions. At order $k\ge7$ use the absolute obstruction in degree $2k+9$ and principal weight $10k-15$ of $E(5|10)$. It concerns the sum of the insertions. No credit is assigned for merely writing a linear test or counting possible dimensions.
+
+Four points pay for unrestricted solutions through orders seven, eight, nine and ten, one per additional order. Each requires the full fields with one common lower solution. Within an order use the [finite-cutoff criterion](uniform.md). Each simultaneous positive-jet equation at the successive independent odd counts $1,3,\ldots,2k-1$ earns $1/(k+1)$ of the point. The remaining $1/(k+1)$ requires extension through the last two counts, all Ward identities, regular coupling and the density lift. The lower solution can move if all its equations and induced terms are kept. Direct constructions earn the same total.
+
+Fifteen further points test a uniform proof on the full obstruction at **every** $k\ge7$. On the support route use the constant two-form $f=F_0$ and its first Taylor coefficient $A=F_1$. The [pencil classification](../curvature-coupling/fourth-order/pencils/#the-filtration) distinguishes the common-factor type $A=dz\wedge dR$, with transverse rank the rank of the quadratic $R$ on $z=0$. The map rank counts independent values of $A$. The tests concern removal in the absolute complex with support, including all higher Taylor jets. Vanishing only on the ordinary completion at a point, on a single fibre or on a restricted family of inputs does not suffice.
+
+| Points | Uniform requirement |
+|---:|---|
+| 1 | Remove the whole complement of $f=0$ in the obstruction degree and the preceding degree, so the supported group maps isomorphically onto the absolute obstruction group |
+| 1 | Remove the open nondegenerate common-factor stratum, including the supported classes and the linear-field differential |
+| 1 | Remove the invertible three-space pencils |
+| 2 | Remove both transverse-rank-three strata, one point each for map ranks four and three |
+| 2 | Remove the mixed transverse-rank-two stratum, of map rank three |
+| 2 | Remove the remaining transverse-rank-two stratum, of map rank two |
+| 1 | Remove all remaining nonzero first jets, including any intersections of the two pencil descriptions |
+| 5 | Resolve the full contribution at $f=A=0$, including higher jets and connecting morphisms |
+
+The support tests are additive when the corresponding strata are removed by exact support sequences or a common filtration. A class-specific argument must account for any choices where it passes between strata. The final point requires a proof that the full obstruction vanishes with compatible lower choices at every order, including any extension problems. A uniform solution by a different method earns the balance of the twenty points once. No point from the subsequent formal construction, scale or symmetry requirements is included here.
+
+### Inside the point for transverse rank three and map rank four
+
+Keep the one point and the original uniform endpoint. After the nondegenerate calculation use [the injection into the regular frame](mixed-gluing.md), in absolute degree $T+12$ for every $T=2k-3$ with $k\ge7$. The number $n$ of scalar exterior coordinates is counted **after** passing to frame cohomology. It is distinct from the determinant order and the number of field strengths. The scalar differential preserves the sum of exterior count and excess. Thus one can test one count at a time in all the frame degrees in the [table](mixed-low.md).
+
+Each of $n=0,1,2,3,4,5,6,7,8$ contributes 0.1 for elimination at every order, and the last 0.1 requires all larger counts and the full assertion on the open. Vanishing on the image from global absolute support suffices, since it covers every possible physical class with the same lower choices. An argument for an individual class must cover the physical class with common lower choices. A relative-image calculation alone earns no credit here. Any direct proof earns the same point once.
+
+### Inside the five points at the zero pencil
+
+Keep the five-point endpoint. Let $Z_r$ impose $F_0=\cdots=F_r=0$ and $I_r$ be the image of its supported cohomology in the absolute obstruction group, at the same degree and weight as above. The images are decreasing. On passing from $Z_{r-1}$ to $Z_r$ the test is the image in $I_{r-1}/I_r$. Thus the incoming maps in the [support sequence](origin/) are allowed. A nonzero class on a stratum alone does not establish a nonzero obstruction.
+
+At each order let $r(k)$ be the first jet order for which the common-factor family in [the commuting calculation](zero-first/deep.md) has at least $3(2k+4)-2$ directions. This is the point where the action count permits at most one form and leaves at most one unused action on the remaining slots. Use these five tests of one point each, all uniform over $k\ge7$.
+
+| Test | Required vanishing in the ordinary obstruction group |
+|---|---|
+| Terminal support | $I_{r(k)}=0$, including the possible last one-form term |
+| First nonzero quadratic jet | The obstruction in $I_1/I_2$ |
+| First nonzero cubic jet | The obstruction in $I_2/I_3$ where $r(k)\ge3$ |
+| First nonzero quartic jet | The obstruction in $I_3/I_4$ where $r(k)\ge4$ |
+| All intervening higher jets | The obstructions in $I_{r-1}/I_r$ for every $5\le r\le r(k)$ |
+
+One may prove a whole quotient zero or remove the actual class with simultaneous choices. For a class-specific test one must have placed the class in its numerator. These tests telescope to removal of the contribution from $Z_1$. No credit is assigned here for reducing the size of a complex, exhibiting a finite test or changing the order of the supports.
+
+### Finer tests on the higher obstruction
+
+Keep each interval above fixed. For the invertible three-space pencils, for each scalar exterior count on the rank-four open, and for the first nonzero quadratic jet, reserve a tenth of the corresponding credit for each of $k=7,8,9,10$ and the remaining six tenths for every $k\ge11$ together. This subdivides only the corresponding open tests. The one-point tests for complete orders seven through ten still require the actual positive-jet equations, their extensions and the full lifts. Any direct proof earns each endpoint once.
+
+* For each order range on the invertible open use the three successive restrictions to the nonresonant distinct spectra (40 percent), the remaining distinct spectra (30 percent) and the entire open including repeated eigenvalues (30 percent). Use the finite resonance cutoff in the [comparison](origin/generic.md), with scale and ordering immaterial. The second test requires every distinct spectrum. Each restriction concerns the image of the absolute class, with support, gluing, and all Taylor jets.
+* For each exterior count through eight on the rank-four open, use the [frame degrees](mixed-low.md). When there are three degrees, assign 40 percent to the smallest and 30 percent to each other degree. Test the entire absolute kernel of regular-to-punctured restriction in that component, its image from global support, or the physical class with the same choices. Use [the intrinsic frame projections](mixed-frame-image.md). The final group of counts requires the whole tail.
+* For the quadratic jet split the test equally between the two regular loci together and their complement. One quarter is for [regular common factors](quadratic/common.md), one quarter for [regular pencils of quadrics](quadratic/adjoint.md), and one half for the full remaining image. On either regular locus the test is zero restriction from global simultaneous support at $F_0=F_1=0$. A relative calculation or a generic fibre does not suffice. The two opens are disjoint. In the diagonal coordinates of the second the coefficient of $x_i x_j$ for $i<j$ is $(\lambda_j-\lambda_i)\,dx_i\wedge dx_j$ with distinct eigenvalues $\lambda_i$, giving all ten two-form directions. A common linear factor permits at most four. The last half requires the entire quotient $I_1/I_2$.
+
+### Finer tests on invertible pencils from order eleven
+
+Keep the remaining $0.6$ and the uniform endpoint. Assign $0.06$ at each of $k=11,12,13,14$ and $0.36$ for every $k\ge15$ together. Keep the same successive tests of the global supported image. For a single order these give $0.024$ for all nonresonant distinct spectra, $0.018$ for completing every distinct spectrum and $0.018$ for the entire open including collisions. At $k\ge15$ the corresponding amounts are $0.144,0.108,0.108$. The lower-coefficient and gluing requirements are unchanged.
+
+### Invertible pencils from order fifteen
+
+Keep the last $0.36$ of the point. As before assign a tenth to each of the next four orders and six tenths to the uniform tail. Each of $k=15,16,17,18$ now has $0.036$, split into $0.0144,0.0108,0.0108$ for the same three successive restrictions. The last $0.216$ requires the corresponding restrictions for every $k\ge19$. Proving a bound on resonant spectra alone gives no credit for the second restriction.
+
+Within the $0.0144$ for the nonresonant open at order eighteen keep four tests of $0.0036$ each on the [toric components](origin/toric.md) of the global image. Test every $h\ge2$ together, $h=1$, the kernel of the $R=1$ projection on the scalar image, and the full scalar image with the joint conclusion on the open. Here $h$ counts nonlinear normal vector ghosts and $R$ is the total normal index. In the $h=1$ test divide the credit equally between vanishing of the kernel of its $R=3$ projection and vanishing of the whole component. Kernel vanishing requires injectivity on every global input in all frames. The last scalar test requires all the preceding tests. A full proof earns this balance once.
+
+### The first physical equation at seventh order
+
+Keep the $1/8$ point for the first unrestricted equation. On the [two-gauge route](odd/retained.md#the-remaining-comparison-at-the-two-ends) use the same pair of interactions and quotient by alternating currents. Let $r$ count the remaining two-form slots. There are two subspaces to test. One is the quotient by **all** currents. The other is the image of currents modulo the alternating ones. At fixed $r$ the leading differential is Lie transport. The gravitational substitution decreases $r$ by one.
+
+Reserve $0.05$ for each subspace. Within either one, $0.01$ is for removing every term down through $r=4$, $0.01$ each for $r=3,2,1$ and $0.01$ for the full corresponding test including $r=0$. The current quotient at zero is empty, so the last current step requires the full simultaneous comparison. Each step requires a solution for the actual difference with every induced change, or exactness for all inputs to that step. In the current subspace one can first remove the terms above the largest remaining noncurrent count. To descend further one must account for the mixed source. The remaining $0.025$ requires a vector primitive with the right defect, returning to the bulk and solving the first equation. A direct solution earns $0.125$ once. No other seventh-order equation is credited by this subdivision.
+
+### The second physical equation at seventh order
+
+Keep $1/8$ for the three-field-strength equation, with the first equation fixed up to simultaneous changes. Write $p_\pm$ for the two potential momenta in the [changed quadratic coefficient](odd/retained.md#the-first-physical-equation) and $d$ for the degree in $(p_+-p_-)/2$ after imposing total momentum conservation. Use ten descending steps of $0.010$ each. The first removes all $d\ge10$, the following nine remove $d=9,8,\ldots,1$ in succession. Each step requires an actual representative of the closed quadratic coefficient by a $d_0$ boundary change, with the pure-vector coefficient still zero and all induced higher changes retained. A simultaneous reduction can remove several degrees at once. The last $0.025$ requires the second physical equation with the same first primitive or its induced change. A direct solution receives the balance of $0.125$ once. The five-field-strength equation is separate.
+
+For $d=5$ keep $0.010$ and use the [pairing filtration](odd/slab/relative/five/) of the degree-five symbol. Give $0.002$ at each successive $r=5,4,3,2$ for reducing the same closed coefficient to its projection modulo $F_r$ with a prescribed lift, allowing no further independent class in $F_r$. Each step requires retaining all terms forced by the lower counts and the full generator change. Reserve $0.002$ for $r=1$ and the full reduction to $d\le4$. A direct degree-five primitive earns this balance once.
+
+Within the final $0.002$ at $d=5$, reserve $0.0005$ for a reduction to five specified scalar wave evaluations or fewer, with a choice of boundary eliminating every independent term outside their joint image. The reduction must give a representative for the actual closed coefficient including all lower terms. A dimension estimate alone earns nothing. For a joint image detected by five evaluations, assign $0.0003$ for each successive decrease of its upper dimension from five to zero, by lifting the same coefficient through the remaining pairing equations, the lower relative degrees or the Ward equations. At zero require the full reduction to $d\le4$. This keeps $0.0005+5\cdot0.0003=0.002$. A direct primitive earns the same balance once.
+
+For $d=4$ keep $0.010$. After the preceding degrees have been removed, assign $0.002$ each for eliminating all independent ambiguity at primary count at least three, then at two, and at zero after fixing or bounding the one-pairing class. Require an actual representative with the same lower solution, allowing a prescribed lift of any unresolved projection. Reserve $0.002$ for eliminating the last one-pairing class and $0.002$ for the joint primitive and reduction to $d\le3$. If a class at zero can couple into a nonzero one-pairing group, an argument at zero must include the connecting map or prove exactness of that whole quotient. The last two steps may be simultaneous. These steps do not credit isolated ranks before the degree-five reduction.
+
+For $d=3$ keep $0.010$. After removing degree four, use the counts of nonzero $k(v_i)$ from [the pairing filtration](odd/slab/relative/pairings.md). Reserve $0.001$ for the entire last subcomplex at three or more pairings, $0.002$ for two pairings, $0.003$ for one, $0.002$ for zero, and $0.002$ for lifting the resulting primitive and reducing to $d\le2$. As at degree five, use a section on the image of cycles to retain the forced terms. If a component survives a quotient, its coupling to later equations must be included. No separate rank estimate earns credit. A direct solution earns $0.010$ once.
+
+### Inside the two points for transverse rank two and map rank three
+
+Keep the same order split as for transverse rank three. Each of $k=7,8,9,10$ carries $0.2$ and the uniform tail $k\ge11$ carries $1.2$. On the [mixed orbit](../curvature-coupling/fourth-order/pencils/TWO-MIXED.md#the-orbit) take the two radical coordinates $y,t$ so the mixed term is $zy$. The distinguished direction in this plane is the kernel of the mixed functional, spanned by $\partial_t$. After removing the first-jet tangent variations, let $P_3$ be the binary cubic in the potential, homogeneous in $y,t$. The rank of the quadratic $\partial_t P_3$ is intrinsic under the remaining linear changes.
+
+Divide each amount into four equal successive tests. Each requires a single supported lift off the union tested so far, allowing changes of representatives with their induced corrections. Include all higher jets and all connecting maps. When $k=7$ each step is worth $0.05$.
+
+| Test | Additional cases of the same restriction |
+|---|---|
+| 1 | $\partial_t P_3$ of rank two |
+| 2 | $\partial_t P_3$ of rank one |
+| 3 | $\partial_t P_3=0$, $P_3\ne0$ |
+| 4 | $P_3=0$ and completion on the whole orbit |
+
+An argument for the entire image suffices. A proof independent of this decomposition receives the same total once.
+
+### The rank-one binary derivative at seventh order
+
+Preserve the $0.05$ of test 2. With $P_3=ay^3+by^2t+cyt^2+dt^3$ write $I=c^2-3bd$ and $J=2c^3-9bcd+27ad^2$ for this binary calculation. Give $0.025$ for a common supported lift excluding the **union** of $I\ne0$ and $J\ne0$. Give $0.025$ for the whole second test including $c=d=0,b\ne0$. For $I=0,d\ne0$ the excluded cubics with $J=0$ are cubes of a linear polynomial. Their derivative still has rank one, so that last step includes these nonzero cubes as well. Separate affine results earn no credit without the common lift.
+
+### The common lift across the two cubic charts
+
+Keep the first $0.025$ of test 2 for a single class on $I\ne0$ or $J\ne0$, with the inclusive meaning of or. The [two affine restrictions](quadratic/mixed-simple.md) have no separate credit. Use the connecting class in degree one of the cover, in the absolute complex. Reserve $0.005$ for removing every component involving the degree-nine generator by a single change of the supported lift, $0.005$ for removing the remaining degree-seven component with that lift, and $0.015$ for the last component and the resulting support off the union. A calculation on one chart or a leading-symbol test alone does not count. A direct common lift receives the balance once. The second $0.025$ and the other endpoints are unchanged.
+
+### The remaining rank-one derivative at seventh order
+
+Keep the remaining $0.025$ of test 2. Reserve $0.0125$ for removing the entire noncube locus with the same support lift, including $c=d=0$, $b\ne0$ and all connecting maps. Reserve the last $0.0125$ for the nonzero cubes with $d\ne0$ and the full restriction to rank at least one. The cases $P_3=ay^3$ belong to the next two tests. As before the criterion concerns the actual obstruction, including all Taylor jets and common choices. A direct solution receives the same balance.
+
+### The noncube locus at seventh order
+
+Keep $0.0125$ for this part of the rank-one derivative. Use the [remaining scalar class](quadratic/mixed-four.md) on the noncubes, including both rotation poles. At the residual support $c=d=0$, $b\ne0$, the [degree equations](quadratic/mixed-trace.md#supported-coefficients) give $1\le k\le25$ higher factors and signed deviation degree $k-r-s-u\ge-7$. Here $k$ counts higher factors, independently of perturbative order. Indeed at $k=0$ the equations would require $2r+s+3u=31$, impossible for $r+s+u\le7$ and $u\le2$.
+
+Use $0.0004$ for each of the first five successive degrees $-7,-6,-5,-4,-3$. After those five reductions use $0.0004$ for each successive higher-factor count $1,\ldots,25$ in the remaining class. Each step requires a representative with the preceding terms still removed. In particular a count must include all remaining degrees, both rotation poles and changes from all earlier eliminations. Reserve $0.0005$ for the resulting single absolute lift off the entire noncube locus. This totals $0.002+0.010+0.0005=0.0125$. A direct lift earns the balance once. The other $0.0125$ still requires the nonzero cubes with $d\ne0$ and the joint result.
+
+For three factors the remaining deviation degrees are $-2,-1,0$, since $r,s,u$ are positive. Retain the $0.0004$ endpoint. Give $0.0001$ for removing degree $-2$ at both poles, $0.0001$ for each rotation pole at degree $-1$ in descending pole order, then $0.0001$ for degree zero and the entire three-factor test. The changes to every higher factor count must be retained throughout.
+
+### Inside the point for transverse rank three and map rank three
+
+As on the invertible pencil open, reserve $0.1$ at each of $k=7,8,9,10$ and $0.6$ for all higher orders together. In the frame $F_1=dz\wedge dq$, with $q$ half the sum of the squares of the three transverse coordinates, restrict $F_2$ to the kernel of $F_1$. Use $y,z$ there, with $dz$ the common factor. Write the restriction as $(a y^2+bzy+c z^2)\,dz\wedge dy$. The allowed changes preserve the $y$ axis and hence the successive opens below.
+
+At each order range use four successive tests of equal credit. Each requires a supported lift of the same absolute class from the complement of the indicated union, including the connecting maps from the preceding opens. A proof for every global input also suffices. The last test requires removal of the entire stratum.
+
+| Test | Open included so far |
+|---|---|
+| 1 | $b^2-4ac\ne0$ |
+| 2 | The preceding open together with $a\ne0$ |
+| 3 | $(a,b,c)\ne(0,0,0)$ |
+| 4 | Every quadratic jet, including zero |
+
+### Inside the third test at seventh order
+
+Keep the third test worth $0.025$ and the fourth worth a further $0.025$. On the [regular frame](quadratic/regular/puncture.md) the restriction of the same physical residual to the whole transverse-rank-three open is detected with both parameters regular. Use the [closed generators](quadratic/regular/cube.md) in descending degree. The degree-nine projection is already zero and receives no new credit. For test 3 reserve $0.005$ for eliminating the entire degree-seven component in this frame, and $0.005$ for eliminating the degree-five component after projection off the degree-seven and degree-nine generators. These two components may be checked independently with the same lower choice. Each includes every exterior count and every higher jet. The last $0.015$ requires completion of test 3, including the compatible supported lift for the union of opens. A direct proof of test 3 receives its balance once. A proof of vanishing on the whole regular frame with compatible descent completes both tests.
+
+### The last part of the third test at seventh order
+
+Keep $0.015$ for the distinguished double root and its joint lift. After projecting off the three group generators on the same global class, use the fixed complex with $c$ nonzero. Its differential raises scalar exterior count by one. Reserve $0.003$ for eliminating every projected count from ten on, $0.006$ for count two and $0.006$ for count six. Each requires the actual supported restriction or a proof on its whole group. The final increment requires simultaneous choices, descent and the full lift off $c\ne0$. The fourth test and all endpoints are unchanged.
+
+## The equation at registration
+
+Write $g$ for the cubic coupling, $\hbar$ for the loop parameter, $u=\hbar^2$ and $\lambda$ for the coefficient of the five-field curvature interaction $J$. Use the branch with zero one-loop correction. The [class comparison](../curvature-coupling/third-order/comparison.md) requires
+$$
+\lambda^3=\frac{gu}{14\,155\,776\pi^{10}} .
+$$
+The action is a series in this calibrated ring. At fixed nonzero $g$ the curvature term has fractional order in $\hbar$. Ordinary integral powers of $\hbar$ with the original classical action have a [separate two-loop obstruction](../curvature-coupling/even-weights/).
+
+With $I$ the tree action, $Q_g=\{I,-\}$ its Batalin–Vilkovisky differential and $\mathcal O_2$ the unrooted two-loop contact, the previous corrections $K,B$ obey
+$$
+Q_gJ=0,\qquad Q_gK=-\tfrac12\{J,J\},\qquad
+Q_gB=\mathcal O_2(I)+\frac{g}{14\,155\,776\pi^{10}}\{J,K\}.
+$$
+
+Assign orders one and three to $\lambda$ and $u$. For $I+\lambda J+\lambda^2K-uB-\lambda u C$ the order-four condition is
+$$
+Q_gC=R_4,\qquad
+R_4=\mathcal O'_2(I)J-\{J,B\}
+       +\frac{g}{28\,311\,552\pi^{10}}\{K,K\}.
+$$
+Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fourth-order/) has twelve inputs. Its potential obstruction is a degree-seventeen continuous cohomology class of the exceptional Lie superalgebra $E(5|10)$ at principal weight 25. A nonzero value on a wave configuration alone cannot show that this class survives.
+
+## Results after registration
+
+**Current subscore 49.2041/100. Last complete order 45/100.** Three full uniform tests and two parts of the map-rank-four test hold at every order $k\ge7$. The [terminal support theorem](zero-first/deep.md) removes the ordinary image from all jets through $r(k)$ vanishing together. In particular at order seven it removes $F_0=F_1=F_2=0$. It leaves $F_2\ne0$ on the zero pencil to be tested. The other two tests concern [the first two strata](origin/). The [punctured calculation](origin/puncture.md) removes the complement of $F_0=0$ in both necessary degrees. The [quadratic curvature transgression](hessian-transgression.md) removes the nondegenerate transverse Hessian in absolute obstruction degree, including the relative candidates starting at order nine. The [first unrestricted equation at seventh order](odd/retained.md#the-first-physical-equation) holds at unit coupling. Completion of this order is open.
+
+The [absolute calculation at map rank four](mixed-gluing.md) gives the [first two exterior degrees](mixed-low.md) of that uniform test. It uses the [mixed adjoint classes](mixed-three.md), their [nonlinear action](mixed-moment.md) and the [supported frame](mixed-support.md). The [rotation correction](mixed-curvature.md) and [exact lifting criterion](mixed-rotation.md) prevent dropping the curvature in the relative problem. The [radial calculation](mixed-tower.md) removes exterior count two for the relative image. The [successive singular strata](mixed-strata.md) concentrate in one degree each. In count two the resulting boundary can be tested by [one cubic residue](mixed-cubic.md). These reductions and the [eighth-order ranks](mixed-eight.md) are due to `mt_five_review`. The [earlier regular ranks](mixed-regular.md) cover weights through 45. The [two-root trace](mixed-trace.md) and [cubic Jacobian](mixed-jacobian.md) give a [finite coefficient test](mixed-symbol.md) that closes exterior count two through tenth order. The [three lower inputs](mixed-seven-input.md) would remove count three at eighth order given a seventh-order extension of the indicated choice. The [degree-zero calculation](mixed-zero.md) is unconditional. The [double frame insertion](mixed-double.md) would remove degree twelve at count six under the same extension hypothesis. The conditional implications earn no credit until the required extension exists. These calculations are due to `mt_five_review`.
+
+For **every** $k\ge7$ and every solution through $k-1$ with those first four representatives, the [two successive frame variations](mixed-uniform.md) by `mt_orbit_review` eliminate scalar exterior count two at frame degrees twelve and sixteen for the same physical residual. On the union $h_{0,2}\ne0$ or $h_{0,3}\ne0$ the four lower inputs have excess $4T_i-3+b>4T_i$ and exterior count including the cover degree equal to $1-b$ modulo four, with $b=5,9,12,16$. This makes all four inputs exact there. The argument includes the positive-loop terms. It leaves the frame-zero coefficient open at higher orders and receives no further credit pending the required lower solutions.
+
+| Further verified restriction | Credit | Proof |
+|---|---:|---|
+| Seventh order, all invertible three-space pencils | 0.100 | [All jets and descent](origin/generic.md) using the [normal comparison](origin/companion.md) and [moving frame](origin/toric.md), then [both physical pairings](origin/physical-pencil.md) |
+| Seventh order, map rank four, exterior counts two, four, six and eight | 0.040 | [Global frame degrees](mixed-frame-image.md), [pole bounds](mixed-poles.md), [period](mixed-period.md), [two-exterior comparison](mixed-laurent.md) and [higher counts](mixed-exterior.md) |
+| Seventh order, map rank four, exterior count five | 0.010 | [Frame insertions](frame-insertion.md), [lower supported groups](mixed-frame-image.md#the-order-of-restriction) and [the two coupled lower equations](mixed-physical.md#four-exterior-letters) |
+| Seventh order, map rank four, every exterior count from nine on | 0.010 | [All remaining pole tests](mixed-frame-image.md#all-higher-scalar-exterior-counts-at-order-seven) |
+| Seventh order, map rank four, exterior count three | 0.010 | [Transfer of the lower variations](mixed-physical.md) and [the two-exterior input](mixed-insertion.md) |
+| Seventh order, map rank four, exterior count seven | 0.010 | [All six-exterior inputs](mixed-six.md) and [the single variation](mixed-physical.md#restriction-at-seventh-order) |
+| Seventh order, transverse rank three and map rank three, first quadratic-jet test | 0.025 | [Two-root calculation](quadratic/three-chart.md) and [joint supported lift](quadratic/three-physical.md), including descent |
+| Seventh order, transverse rank three and map rank three, second quadratic-jet test | 0.025 | [Repeated root off the distinguished line](quadratic/cusp.md), both Laurent eliminations and the compatible support change |
+| Seventh order, regular transverse-rank-three frame, degree seven | 0.005 | [All four counts and the single variation](quadratic/regular/seventh-seven.md) with [independent dimensions](quadratic/regular/seventh-counts.log) |
+| Seventh order, regular transverse-rank-three frame, degree five after removing the two higher generators | 0.005 | [The coupled primitive and all exterior counts](quadratic/regular/seventh-nine.md) using [signed lengths](quadratic/regular/seventh-stream.md) |
+| Seventh order, distinguished double root, exterior counts ten and higher | 0.003 | [Compatible projected lift, rank 58 and the exterior bound](quadratic/distinguished.md) |
+| Seventh order, transverse rank three and map rank three, completion of the third and fourth tests | 0.037 | [Two compatible changes of lift and global support](quadratic/regular/overlap.md), including $0.006+0.006$ at the distinguished root and $0.025$ for arbitrary $F_2$ |
+| Seventh order, mixed transverse rank two and map rank three, first test | 0.050 | [Common supported equations](quadratic/cone.md) and [rank-two binary derivative with compatible lift](quadratic/mixed-two.md#one-supported-lift-on-the-entire-first-jet) |
+| Seventh order, mixed transverse rank two, joint lift off the two cubic charts | 0.025 | [Ninth insertion](quadratic/mixed-cone.md), [relative fifth insertion](quadratic/mixed-relative.md), [single change of primitive](quadratic/mixed-pair.md) and [the last overlap](quadratic/mixed-noncube.md#the-fifth-generator-and-the-scalar-test) |
+| Seventh order, noncube locus, deviation degrees $-7$ through $-4$ | 0.0016 | [Overlap residues at all higher-factor counts](quadratic/mixed-trace.md), with $1111+14383+73427+240968=329889$ |
+| Seventh order, noncube locus, deviation degree $-3$ | 0.0004 | [Coupled overlap including the change at degree $-4$](quadratic/mixed-trace-next.md), with $596291+383+5964=602638$ |
+| Seventh order, noncube locus, one and two higher factors at all remaining degrees | 0.0008 | [Full Laurent transition](quadratic/mixed-trace-pair.md) with ranks $196+105+10036+4772=15109$, retaining the first five reductions |
+| Seventh order, noncube locus, three higher factors at deviation degree $-2$ | 0.0001 | [Joint transition for three factors](quadratic/mixed-trace-three.md), leaving only degrees $-1,0$ in this sector |
+| Seventh order, first physical equation, noncurrent terms at $r\ge4$ | 0.010 | [Simultaneous interval and orthogonal comparison](odd/type-i/high/) including the induced change from order two |
+| Seventh order, first physical equation, noncurrent terms at $r=3,2,1,0$ | 0.040 | [Joint gravitational test and both lower counts](odd/type-i/noncurrent/), including the linear-vector rows |
+| Seventh order, first physical equation, remaining currents through $r=4,3,2$ | 0.030 | [Transport in the marked quotient](odd/type-i/current/) with the gravitational change at each lower count |
+| Seventh order, first physical equation, last current at $r=1$ and simultaneous comparison | 0.020 | [Two ranks at one unmarked form and descent to zero](odd/type-i/current/#exact-rows) |
+| Seventh order, one field strength with arbitrary vector jets | 0.025 | [Pure-vector primitive and induced bulk flow](odd/retained.md#the-first-physical-equation) |
+| Seventh order, second physical equation, quadratic coefficient reduced through $d\ge10,9,8$ | 0.030 | [Strict representatives and first change in relative degree](odd/slab/relative/), with the full induced generator |
+| Seventh order, second physical equation, relative degree seven | 0.010 | [Coupled vector brackets](odd/slab/relative/seven/) with $36833=12174+24659$ |
+| Seventh order, second physical equation, relative degree six | 0.010 | [The full quadratic symbol](odd/slab/relative/six/) with $292135=80918+211217$ and the induced power-fourteen change |
+| Seventh order, second physical equation, $d=5$ through $r=5,4$ | 0.004 | [Distinguished quotients and simultaneous representative](odd/slab/relative/five/) with $3+168=171$ and $4747+34766=39513$ |
+| Seventh order, second physical equation, $d=5$ at $r=3$ | 0.002 | [Three pairings and the induced change](odd/slab/relative/five/#three-pairings) with $37597+184862=222459$ |
+| Seventh order, second physical equation, $d=5$ at $r=2$ | 0.002 | [Two pairings and the same power-seven change](odd/slab/relative/five/#two-pairings) with $92622+306521=399143$ |
+| Seventh order, second physical equation, completion of $d=5$ | 0.002 | [Joint primitive](odd/slab/relative/five/#one-pairing-and-the-full-primitive) with $80468-80463=5$ additional constraints |
+| Seventh order, second physical equation, $d=4$ | 0.010 | [Full bracket](odd/slab/relative/four/#the-coupled-bracket) with $2602780=493363+2109417$ and [successive lifts](odd/slab/relative/four/lift.md) |
+| Seventh order, second physical equation, $d=3$ at three or more pairings | 0.001 | [Last subcomplex](odd/slab/relative/three/) with $26537=1326+21075+4136$ |
+| Seventh order, second physical equation, $d=3$ at two pairings | 0.002 | [Joint constraint](odd/slab/relative/three/#coupled-tests-at-two-pairings) with $862378=95035+767335+8$ and the induced changes |
+| Eighth order, all invertible three-space pencils | 0.100 | [Uniform normal range, scalar normal ranks and gluing](origin/eight-pencil.md) |
+| Eighth order, map rank four, counts four and eight, count five in degree 21 and counts two and six in degree 16 | 0.029 | [Weight 26 and frame products](eight-frame.md) |
+| Eighth order, map rank four, count two in degrees zero and twelve | 0.007 | [Two simultaneous pole bounds](mixed-eight.md) and [closed coefficients of all moments](mixed-closed.md) |
+| Eighth order, map rank four, count six in degree zero | 0.004 | [All fourteen poles](mixed-zero.md) including the length-thirteen output |
+| Eighth order, map rank four, every exterior count from nine on | 0.010 | [All 41 pole tests](mixed-tail.md) with 7,384,115 middle coefficients |
+| Ninth order, nonresonant invertible three-space pencils | 0.040 | [Plane class of weight 22 and the two remaining spectra](origin/nine-pencil.md) |
+| Tenth order, nonresonant invertible three-space pencils | 0.040 | [Two rank-two limits](origin/vertical.md) and [the three remaining spectra](origin/ten-pencil.md) |
+| Ninth and tenth orders, map rank four, count two in degree zero | 0.008 | [Uniform period and the two remaining finite kernels](mixed-higher.md) |
+| Ninth and tenth orders, map rank four, count two in degrees twelve and sixteen | 0.012 | [Jacobian coefficients](mixed-jacobian.md) and [polarized equations through third degree](mixed-symbol.md), with uniform reduction of higher degrees |
+| Eleventh through fourteenth orders, nonresonant invertible three-space pencils | 0.096 | [Scalar multiplicities](origin/scalar-multiplicity.md), [cyclic charts](origin/cyclic-leading.md), [vertical ranks and descent](origin/generic-fourteen.md) and [plane ranks](planar-chains.md) |
+| Fifteenth order, nonresonant invertible three-space pencils | 0.0144 | [Repeated-root derivatives and all positive counts](origin/generic-seventeen.md) with [weight 52](planar-later.log) |
+| Sixteenth order, nonresonant invertible three-space pencils | 0.0144 | [All positive counts](origin/generic-seventeen.md) and the [weight 56 scalar test](planar-later.log) |
+| Seventeenth order, nonresonant invertible three-space pencils | 0.0144 | [Vertical restriction](origin/generic-seventeen.md) with the [weight 60 plane test](planar-later.log) |
+| Eighteenth order, nonresonant invertible pencils, all $h\ge2$ and the kernel at $h=1,R=3$ | 0.0054 | [Vertical translation ranks, repeated roots and descent](origin/generic-eighteen.md) |
+| Eighteenth order, same open, kernel at $h=0,R=1$ | 0.0036 | [Both Euler variations and the axis restriction](origin/scalar-axis.md) |
+| Seventh and eighth orders, regular common-factor quadratic jet | 0.050 | [Cubic test](quadratic/common.md), [global restriction](quadratic/common-image.md) and [eighth order](quadratic/eight.md) |
+
+On invertible three-space pencils the [planar theorem](origin/planar-low.md) holds uniformly on the linear normal family. At seventh order the [resonant comparison](origin/resonances.md) and [double-root calculation](origin/doubles.md) leave exactly [two tests on the global image](origin/two-cycles.md), one for each spectrum $(1,1,-2)$ and $(2,1,-3)$ up to permutation and scale. The pairings on the respective open generators are $224,56$. On the [same physical residual](origin/physical-pencil.md) they are both zero. The [scalar normal comparison](origin/scalar-normal.md) eliminates the fifth-order contribution locally with the induced change at sixth order. A single Hamiltonian variation of the resulting sixth-order term misses both cycles. This calculation is due to the independent reviewer `mt_scale_review`. The same [choice through order six](frame-insertion.md) also removes the degree-nine frame coefficient. At map rank four the [lower interaction test](mixed-physical.md) removes counts three, five and seven. Thus the physical restriction vanishes on the entire map-rank-four open. The [joint restriction](mixed-physical.md#restriction-at-seventh-order) leaves map rank at most three outside the invertible three-space locus. On the transverse-rank-three orbit of map rank three the [mixed coefficient](quadratic/nearby.md) determines an open containing every possible meeting with a regular pencil of quadrics. The [weighted adjoint calculation](quadratic/adjacent.md) and [root cover](quadratic/three-chart.md) leave frame degree seven on the chart and fourteen on its overlap. The [two frame transgressions](quadratic/three-physical.md) remove both with the same solution through six. This calculation by `mt_orbit_review` leaves $b^2=4ac$ on this orbit. The [repeated-root calculation](quadratic/cusp.md) uses two simultaneous weights and a supported translation pair to exclude $a\ne0$ as well. The remaining binary quadratic is $cz^2$, including zero. On $c\ne0$ the [distinguished-root calculation](quadratic/distinguished.md) by `mt_scale_review` gives incoming rank 58 on 58 coordinates at count ten and excludes all larger counts. The [two tests](quadratic/distinguished.md#two-refinements-of-the-tests) at counts two and six are both covered by the regular-frame proof below. The [separate two-insertion identity](quadratic/frame.md) at zero first jet would require compatible lower support there.
+
+A second test at transverse rank three keeps both first-jet parameters regular. The [support comparison](quadratic/regular/puncture.md) injects the entire restriction on this open into the [absolute frame](quadratic/regular/frame.md). The [polynomial curvature primitive](quadratic/regular/cube.md) splits off the degree-five generator. The [translation quotient](quadratic/regular/pairs.md) and [scalar ranks](quadratic/regular/ranks.md) leave at most 167 scalar classes, all at exterior count seven. For the [physical quotient](quadratic/regular/physical.md) the [coupled rotation calculation](quadratic/regular/rotation.md) reduces this bound to 20, including at most ten from [relative classes](quadratic/regular/radial.md). These comparisons and rank calculations are due to `mt_orbit_review`. With the [first curvature variation](quadratic/regular/variation.md), the [simultaneous insertion](quadratic/regular/insertion.md) by `mt_orbit_review` further reduces the bound to eleven. The [second curvature variation](quadratic/regular/second.md) gives the coefficient $3/10$ of the fifth derivative and both terms differentiating the Hessian in the vector symbol. The [lower frame equations](quadratic/regular/lower.md) and the [next Bianchi equation](quadratic/regular/bianchi.md) reduce the scalar bound to **two**, at most one from the fifth input and one in its kernel. The Bianchi argument is due to `mt_orbit_review` and the [two successive matrix reductions](quadratic/regular/seventh-transfer.md) to `mt_five_review`. These dimension bounds carry no credit. The [joint degree-five primitive](quadratic/regular/seventh-nine.md) uses $4818836=3331352+1487484$ at the last exterior count. This eliminates the degree-five component after projecting off degrees seven and nine. For the degree-seven input, the [eleven-letter calculation](quadratic/regular/seventh-eleven.md) and the [last seven-letter calculation](quadratic/regular/seventh-seven.md) finish all four exterior counts. The latter gives $7216319=3042824+4173495$. The [transfer by signed length](quadratic/regular/seventh-stream.md) and the incoming calculation are due to `mt_five_review`. This leaves the scalar projection.
+
+The [first functional](quadratic/regular/zfifth.md) tests the connecting class of the fifth input by a polynomial in seven exterior letters with at most three derivatives in $z$. With that input zero in the regular quotient, the [second functional](quadratic/regular/axis.md) tests the remaining positive-level class on ordinary quintics of Taylor order eighteen. The two augmented ranks are $132273+174558=306831$ and $159472+265980=425452$. The first test and the [loop bound on the scalar differential](quadratic/regular/grounded-weight.md) are due to `mt_orbit_review`, the second test to `mt_scale_review`. The [Darboux overlap](quadratic/regular/overlap.md) of two planar charts gives nonzero changes of these values, $110$ and $220$ modulo $251$, using the Metoki class and the [lifted area cocycle](quadratic/regular/area22.md). The later change leaves the first input fixed. The proof by `mt_orbit_review` removes the scalar output and hence the entire open, even at $F_2=0$. The [seventh obstruction now has a global lift](quadratic/regular/overlap.md#returning-to-the-full-first-jet) to common-factor first jets of transverse rank at most two.
+
+On the remaining map-rank-three orbit write $F_1=dz\wedge d(q+zy)$ with $q$ nondegenerate in two variables. The [joint support calculation](quadratic/cone.md) retains the two lower insertions with the obstruction. For the cubic $P_3=a y^3+b y^2t+c yt^2+d t^3$ on the kernel plane the [two simple roots of $\partial_t P_3$](quadratic/mixed-two.md) give $2zu_n'+(n+1)u_n=0$ on each possible leading vector coefficient. Polynomiality forces $u_n=0$. The three remaining Laurent coordinates and the rotation transgression remove the absolute obstruction for $c^2-3bd\ne0$, including $d=0$. This calculation by `mt_orbit_review` leaves a single supported lift on the complementary mixed locus together with map rank at most two. The [double-root calculation](quadratic/mixed-simple.md) gives exactness on vectors precisely for cubics that are not cubes. It proves vanishing on each affine open $\alpha I^3+\beta J^2\ne0$ separately and a further assertion with two extra supports. The [fourth-root character](quadratic/mixed-sign.md) excludes the individual degree-seven generator on the overlap. The [binary gauge calculation](quadratic/singular-transition.md) identifies the first variation with the first Moyal correction and eliminates its first filtered transition on products. These calculations by `mt_orbit_review` leave higher transitions and the common lift to be tested.
+
+The [higher passive calculation](quadratic/passive-products.md) by `mt_orbit_review` removes the first curvature transition at a single filtered step. To settle the joint lift, the [seven-input minor](quadratic/mixed-96.md) instead gives $96$ independent columns and zero relative kernel at principal weight 45. The [relative comparison on the two higher ranks](quadratic/mixed-levels.md) uses a change of sign on the three-dimensional fibre and the full radial ranks. Together with the [varied fifth generator](quadratic/regular/multiplier.md) this gives [two insertions on one lift](quadratic/mixed-pair.md). The [noncube calculation](quadratic/mixed-noncube.md) by `mt_orbit_review` now removes the last overlap for $I\ne0$ or $J\ne0$. This completes the three checks $0.005+0.005+0.015$ for that union. On the remaining noncubes the obstruction reduces to one scalar image with support at $c=d=0$, $b\ne0$. The joint lift is independent of the filtered transition calculation.
+
+The [binary Hamiltonian action](quadratic/mixed-anchor.md) keeps the rotation curvature and all jets. It gives a [four-exterior test](quadratic/mixed-four.md) on the mixed orbit. The [length filtration](quadratic/mixed-length.md) and [degree-one calculation](quadratic/mixed-one.md) reduce the three inputs to signed lengths $-5,-4,-3$. The [leading lengths](quadratic/mixed-zero.md) have nonzero cohomology before coupling. The [next length](quadratic/mixed-lift.md) and [highest pole equations](quadratic/mixed-top.md) constrain their lifts. The [simultaneous pole calculation](quadratic/mixed-poles.md) bounds the first leading coefficient at each of the two lower weights by $674+3-45-631=1$. The [first rotation transition](quadratic/mixed-rotation.md) by `mt_orbit_review` vanishes on the simple passive poles with three higher factors by $81$ rational identities. On the same simple poles the [coupled higher trace](quadratic/mixed-rotation-source.md) has rank $1145$ out of $1145$ in the quotient at poles five through eight. At pole four the [five remaining images](quadratic/mixed-rotation-five.md) are independent on simple passive targets. Allowing passive primitives through $1/(f^3h)$ gives $33$ independent relations, still of rank $33$ after adjoining those images. The integer identity holds on all $2117$ columns. This settles this input at pole two. Both rotation equations still have to be solved with the same lift. For the last noncube restriction the [two affine opens](quadratic/mixed-shear.md) give an explicit shear equation. The [linear residue calculation](quadratic/mixed-trace.md) and [first nonlinear change](quadratic/mixed-trace-next.md) by `mt_orbit_review` remove the first five degrees on this locus. The [full change of the passive variables](quadratic/mixed-trace-pair.md) gives a simultaneous representative starting at deviation degree $-2$ with at least three factors of Taylor order four or higher in the binary potential. At a nonzero cube the [count-five test](quadratic/cube-support.md) is exact, but count one and support of the lower inputs remain open. The [first curvature action](quadratic/cube-curvature.md) there is nontrivial on fluctuations. The binary action and shear calculation are due to `mt_orbit_review`, and the pole, prolongation and cube tests to `mt_scale_review`.
+
+For the [odd auxiliary interaction](odd/), the [same mixed first jet](odd/mixed/) leaves at most fourteen relative classes at weight twenty. This estimate is on the whole orbit, including the zero cubic. It gives no lower bound or additional score. For a lift to the zero pencil, the [quadratic-vector identity](odd/zero-regular.md) eliminates the two regular quadratic restrictions at this auxiliary weight.
+
+At map rank one the same auxiliary coefficient has two vanishing restrictions by `mt_scale_review`, for a [smooth transverse ternary cubic](odd/one-cubic.md) and on the [reduced intersection chart](odd/one-points.md). The [formal triangle calculation](odd/triangle-nonlinear.md) and [descent at nonzero quartic](odd/one-quartic.md) remove the whole nonzero-quartic chart in this relative group. On its union with the smooth open, the [overlap calculation](odd/one-overlap.md) gives at least $1516$ dimensions in the first three lengths. The restriction from the [larger cubic open](odd/one-image.md) to those lengths [vanishes](odd/one-last.md) after testing the extension through the next length. The [fourth length](odd/one-fifth.md), the [two-quartic test](odd/one-double.md) and the [single-slot equations](odd/one-single.md) by the same reviewer extend this zero projection through the fifth length. The [remaining pairs](odd/one-pair.md), [last eight profiles](odd/one-many.md) and [higher exterior calculation](odd/one-restriction.md) by `mt_scale_review` show that the full restriction from the larger open vanishes. Thus on the rank-one stratum a possible class lifts to support on $\Delta=I_4=0$. On the essential-cubic open the [cusp calculation](odd/one-cusp.md) removes one of the two remaining orbits. For the [conic and its tangent line](odd/one-tangent.md), the two higher counts vanish. At the remaining count, the lengths at infinity are three and four on the two mixed-cubic opens. The graded support reduces to $A=B=0$, with one residual exterior letter. For this support the [normal-pole calculation](odd/one-depth.md) and the [marked potential](odd/one-marker.md) extend the vanishing through [length six](odd/one-sixth.md), keeping all six mixed coefficients regular. The [two-quintic test](odd/one-more.md), [five-slot calculation](odd/one-five-slots.md) and [sextic projections](odd/one-sextic.md) reduce length seven to $11123$. The [current from $1223$](odd/one-current.md) removes that projection, leaving at most $27$ leading profiles in lengths eight through twelve. This leaves the ordinary image and the nonessential cubics open.
+
+The [eighth-order comparison](origin/eight-pencil.md) by `mt_scale_review` treats the whole global image at invertible pencils. It requires no choice of a seventh-order interaction. The [new planar ranks](planar-chains.md) give a single class at weight $28$, in degree eleven. At ninth and tenth order the calculations by `mt_scale_review` leave at most two and five dimensions respectively on the invertible open. The [two preceding choices](origin/paired-pencil.md) cannot change these tests when earlier terms agree. With the first four corrections in the common relative representatives, the [grounded contact](grounded-contact.md) has jet derivative order at most three at two loops. This suffices to [exclude every remaining physical projection](origin/physical-higher.md) for any lower solution through eight or nine respectively. These two conditional results by `mt_scale_review` carry no additional score here pending the lower solutions. At tenth order the spectrum $(2,1,-3)$ requires a first derivative as well as a value. The [regular pencils of quadrics](quadratic/adjoint.md), their [supported comparison](quadratic/comparison.md) and [absolute image bounds](quadratic/image.md) also require more work. The [vertical action](zero-first/vertical.md) gives additional bounds at the zero pencil.
+
+At order eleven the [whole invertible open](origin/eleven-pencil.md) has at most five independent tests on the global image. Three have a [positive frame degree](origin/physical-eleven.md) and vanish on the residual of any solved prefix through ten with the specified first four coefficients. The [two frame-free tests](origin/prefix-eleven.md) pair a weight-thirty plane class with the same normal cycles used at order seven. The [two-point Hamiltonian calculation](origin/plane-pair.md) and [remaining comparison](origin/prefix-cubic.md) by `mt_scale_review` show that both frame-free values are independent of the solution through ten when its first four coefficients agree. Neither value follows from that independence. The tests at orders twelve through fourteen exclude every nonresonant spectrum. Their degree-eight plane dimensions are $3686,5853,8971$. The [fixed-degree estimate](origin/planar-ceiling.md) and [polynomial improvement](origin/polynomial-plane.md) give finite weight bounds at fixed normal index. They leave a range of weights and unbounded normal indices. The [shift residue](origin/scalar-residue.md) detects the full scalar normal group. At the first nonlinear index the radial kernel has a basis indexed by $2i+3j=T-19$ with nonnegative integers $i,j$. Extension to the ambient algebra and the value of the physical input remain separate tests. These normal and vertical comparisons are due to `mt_scale_review`. The credit uses only the unconditional vanishing on the nonresonant open at four orders, $4\cdot0.024=0.096$.
+
+At twelfth order the [scalar normal rank](origin/scalar-thirty.md) is $9244=147+9097$, excluding the possible line at normal index ten with two vector letters. The [spectral lengths](origin/twelve-pencil.md) leave four rows. For a solved prefix through eleven with the prescribed lower representatives, the [positive frame calculation](origin/physical-twelve.md) leaves at most $2b_{12,34}+b_{14,32}$ independent components, where $b_{n,w}$ is the relative plane dimension in degree $n$ and weight $w$. The [degree-fourteen rank at weight 32](origin/plane-thirty-two.md) gives $3786=3108+678$, reducing this bound to $2b_{12,34}$. The prefix remains a hypothesis. These tests by `mt_scale_review` receive no additional credit.
+
+The [first spectral derivatives](origin/generic-seventeen.md) remove every positive nonlinear exterior count generically through order seventeen. At order eighteen [weight 64](planar-eighteen.log) gives $37601=1578+36023$, so [only the one-ghost term](origin/generic-eighteen.md) in frame degree zero and plane degree eleven remains on the nonresonant open. At normal index three the [remaining tensor](origin/normal-eighteen.md) survives in normal cohomology. The cube of the first nonlinear scalar removes the gluing obstruction with coefficient $1934917632$. On the plane at weight $60$, the [Witt calculation](origin/plane-witt.md) leaves only three or four Hamiltonians of $q$-degree at least two in the associated layers. The [alternating transverse inputs](origin/plane-witt-blocks.md) reduce the dimension bound from $366+12473$ to $61+481=542$. The [first transverse differential on a quadratic argument](origin/plane-witt-mark.md) removes $43+438$ further dimensions, leaving at most $18+43=61$. The remaining layers, extension to mixed jets and the physical projection remain to be tested. At orders fifteen through seventeen the last scalar tests vanish by $13315=786+12529$, $19235=1008+18227$ and $27173=1272+25901$ at [weights 52, 56 and 60](planar-chains.md). The [charge filtration](origin/cyclic-cutoff.md) also excludes spectral torsion for normal index $R<2N-2$ at a distinct spectrum $(N-l,-N,l)$ in coprime integers. Thus at all orders $k$ with zero generic image the same restriction is zero for $N>k/2$. At $R=2N-2$ the [explicit three-cochain](origin/cyclic-line.md) pairs to $(N-1)(N+2)$ on an integral cycle. The [second differential of the charge filtration](origin/cyclic-unique.md) proves this is the sole torsion line, of length one. These calculations by `mt_scale_review` describe local targets. Their global images still require testing.
+
+For one common choice through six, the [three retained seventh-order equations](odd/retained.md) reduce to the first three counts of a single auxiliary self-bracket. In the first equation only the bracket of its pure-vector and two-form-count components occurs. The [interval transfer](odd/slab/transfer.md) converts the pure-vector coefficient into a ten-dimensional gravitational defect. The [comparison with the orthogonal theory](odd/type-i/comparison.md) matches the lower sources through two gauge fields. Use [the two-gauge quotient](odd/retained.md#the-remaining-comparison-at-the-two-ends) for the resulting difference. The [interval coefficients](odd/type-i/high/) reduce the noncurrent part to $r\le3$. The ratio $15120/360=42$ is required by the 126 coupled integer equations. At the next two counts the [coupled gravitational substitution](odd/type-i/noncurrent/) gives $1579+10432-679-3257-8075=0$. At one and zero the deficits are $27295-6290-21005=0$ and $23014-3924-19090=0$. The calculation by `mt_five_review` leaves only currents modulo alternating currents at $r\le4$. The [marked-current calculation](odd/type-i/current/) gives $405=160+245$, $3094=872+2222$, $10143=2009+8134$ and $12083=1666+10417$. Thus $A_0=d_0Z$ and the [induced change at power fourteen](odd/retained.md#the-first-physical-equation) solves the first equation. The remaining source at three field strengths is the self-bracket of $A_2-d_2Z$ with coefficient $3/(2^{32}\pi^{20})$.
+
+At the [fourth interval order](odd/slab/four.md), after removing the first pure-vector term, the part quadratic in the difference of the currents measures the next coefficient. The [injection through order nine](odd/slab/current.md) by `mt_five_review` detects the free-current classes on the actual gauge algebras. A contraction of two quartic tensors on a null Cartan plane gives $125/16$ on the exceptional pair and zero on the orthogonal side. This prevents a direct identification of individual colour factors. The full contact class remains to be tested. Independently, the [relative momentum calculation](odd/slab/relative/) by `mt_five_review` removes every relative momentum degree above three in the quadratic coefficient. At degrees nine and eight together the rank equality is $4738=104+1811+2823$. At [degree seven](odd/slab/relative/seven/) by the same reviewer, the joint test of three and four distinguished slots adds five to the outgoing rank and exhausts the remaining dimension at this degree. At [degree six](odd/slab/relative/six/) the two- and three-slot calculations propagate the kernel of each higher weight to the next. The shared elimination and the three-slot calculation are due to `mt_five_review`. The two-, three-, four- and remaining-slot tests contribute $115739+133198+40788+2410=292135$. The [degree-five calculation](odd/slab/relative/five/) uses the [coupled bracket](odd/slab/relative/five/low/#coupling-the-first-two-counts) to eliminate all five possible classes at one pairing. This change leaves the first physical primitive fixed. At [degree four](odd/slab/relative/four/#the-coupled-bracket) the separate counts leave thirteen possibilities. A joint outgoing rank of $161001$ at primary zero removes twelve. The [last primary-one test](odd/slab/relative/four/bracket/#the-final-one-pairing-constraint) raises the projected rank from $2060$ to $2061$, giving $2602780-493363-2109417=0$. The diagonal calculations, the primary tail and the [transport lift](odd/slab/relative/four/lift.md) are due to `mt_five_review`. The [degree-three calculation](odd/slab/relative/three/) now removes all independent contributions at two or more pairings. At zero pairings the quotient has dimension at most $33$ in cohomology. The zero- and one-pairing equations must still be solved together. If the lower relative degrees through two can be removed, the [last symbol](odd/slab/relative/marked/) becomes linear in a divergence-free vector determined by the wedge of two field strengths. The calculation by `mt_five_review` excludes the low matrix ranks and bounds the exceptional spectra on the simple invertible chart. The [highest Laurent degrees](odd/slab/relative/marked/top.md) now reduce to at most five, with at least four positive jets at degree five. The insertion at degree six has a factor $-5/2$ after the four-translation contribution. The last three-jet derivative at degree five vanishes by eight equations. This result requires reaching relative degree one.
+
+The [sixth-order construction](sixth.md) solves the local quantum master equation at $u^2=\hbar^4$, including the genuine four-loop contact. This is a polynomial existence result for a common choice of coefficients on the calibrated branch at the flat vacuum. The next term is $\lambda u^2$. The [joint colour calculation](wall/spin21/) and [eighth wall lift](wall/full-eight.md) remove both defects through determinant eight. For that choice the [ninth bulk equation and two projected insertions](wall/ten.md#reduction-to-the-eighth-wall-equation) give a simultaneous bulk solution through determinant ten and power twelve. The resulting nine-form equation completes the 39 to 40 interval, including all its intermediate tests.
+
+| Score | Field strengths | Vectors in the defect | Evidence |
+|---:|---:|---:|---|
+| 36 | 1 | 15 | [Full bulk at determinant order six](wall/sixteen/sixteen.md) |
+| 37 | 3 | 13 | [Full bulk at seven](wall/full-seven.md) |
+| 38 | 5 | 11 | [Full bulk at eight](wall/paths/) |
+| 39 | 7 | 9 | [Seven-current projection at nine](wall/paths/spin-seven.md) and [simultaneous matching](sixth.md#matching-the-two-higher-primitives) |
+| 40 | 9 | 7 | [Full eighth wall](wall/full-eight.md), [both metric projections](wall/paths/spin-nine/contact.md) and [the tenth bulk equation](wall/ten.md#reduction-to-the-eighth-wall-equation) |
+| 41 | 11 | 5 | [Eleven-current calculation](wall/eleven.md#the-eleven-current-projection-and-the-bulk-term) and [physical matching](sixth.md#matching-the-two-higher-primitives) |
+| 42 | 13, 15 | 3, 1 | [Two terminal equations](sixth.md#eleven-field-strengths-and-the-two-final-equations) |
+| 43 | All | All | [One primitive satisfying the ten constant two-form equations](sixth.md#ten-constant-two-form-equations) |
+| 44 | All | All | [Regular powers of the cubic coupling](sixth.md#restoring-the-coupling-and-all-fields) |
+| 45 | All | All | [Density recursion and potential gauge invariance](sixth.md#restoring-the-coupling-and-all-fields) |
+
+The [fifth-order construction](fifth.md) adds five points for a common solution on all fields, including a thirteen-input correction and its density lift. The [fourth-order construction](fourth.md) solves the local quantum master equation on the full fields through order four in the calibrated ring, at the original vacuum. The strict new vertex has eleven inputs. The proof gives polynomial existence by finite splittings and a recursion for the density. It does not determine a unique representative.
+
+| Fourth-order requirement | Inverse determinant exponent | Result | Points |
+|---|---:|---|---:|
+| One form | 4 | [All jets](wall/branch.md#eighth-power) | 5 |
+| Three forms | 5 | [Same lower coefficient](wall/branch.md#eighth-power) | 5 |
+| Five forms | 6 | [Trace projection](wall/projection.md) and [full wall comparison](wall/sixteen/sixteen.md) | 5 |
+| Seven forms | 7 | [Seven commuting root factors](wall/seven.md) | 5 |
+| Simultaneous Ward primitive | 4 through 9 | [All ten actions, differentiated jets and regular coupling](fourth.md#simultaneous-ward-conditions) | 5 |
+| Full fields | 4 through 9 | [Density and potential lift](fourth.md#lift-to-the-full-potential-theory) | 5 |
+
+The wall equation is an auxiliary test. [Heat contact consistency](wall/heat.md#the-two-identities) and the [calibration](wall/initial.md) fix the bulk coefficients. The [first orthogonal relation](wall/projection.md) admits a direct detection test. The [exceptional colour comparison](wall/sixteen/) goes further and removes the complete wall defect through determinant order six. At order seven the [kernel and cokernel argument](wall/seven.md#the-kernel-and-the-cokernel) detects the last independent bulk component at fourth order. [Returning to the physical coefficients](fourth.md#seven-fields-of-form-type) gives one solution of all four equations.
+
+The [orthogonal trace lift](wall/kernel/transport.md#consequence-for-the-order-seven-bulk-equation) and [exceptional colour comparison](wall/full-seven.md) now solve the full bulk and wall system through determinant order seven. At determinant order eight the [eight-current test](wall/eight.md) and the [determinantal resolution of the trace kernel](wall/paths/) solve the full bulk equation. The [ninth trace kernel](wall/paths/nine.md) and [internal half-spinor calculation](wall/paths/fifth.md) solve the remaining nine-form equation at fifth curvature order. The [return to the physical branch](fifth.md#one-choice-of-the-lower-coefficients) chooses the fourth and fifth primitives together.
+
+The [eleventh-order reduction](wall/eleven.md) proves tests 1 through 3 for the next equation. The [two-spinor kernel comparison](wall/paths/spin-ten/comparison.md) proves test 4. At nine the [lower pair through four vectors](wall/paths/lower-nine/) vanishes after joint changes. Together with the [Jacobi and chirality calculation](wall/paths/four-spin/jacobi.md) this completes the first two checks of test 5. The [order-27 restriction](wall/paths/four-spin/top.md) removes the top scalar symbol in the actual chiral theory. The [common primitive at 26](wall/paths/four-spin/axis.md) lowers the relative order to at most 25, including the first differentiated metric current. The [mixed momentum test at 25](wall/paths/four-spin/mixed.md) includes two additional current derivatives and lowers the relative order to at most 24. The [two-row comparison on the projective line](wall/paths/four-spin/bundle.md) gives order at most nine with all derivatives on both currents. It proves steps 4 through 7 of the scalar calculation. The [outgoing quadratic equation](wall/paths/four-spin/descent.md) removes all remaining spinor derivatives, proving steps 8 and 9. The [exact lattice calculation](wall/paths/four-spin/lattice.md) and [four-current test](wall/paths/four-spin/four-currents.md) remove the scalar itself, including the induced changes of the wall source. This proves check 3. The [one-vector proof](wall/paths/four-spin/one-vector.md) completes check 4. It treats both sheaf degrees, including the [extra three relations](wall/paths/four-spin/lattice-odd.md#the-only-additional-relation).
+
+The [two-vector solution](wall/paths/four-spin/two-vectors.md) completes check 5. Its [three-to-four-input bracket calculation](wall/paths/four-spin/third-bracket.md) covers the higher Taylor weights, and the [independent fourth-trace calculation](wall/paths/four-spin/fourth-trace.md) applies before spinor projection.
+
+The [three-vector solution](wall/paths/four-spin/three-vectors.md) completes check 6. In particular the [local calculation](wall/paths/four-spin/root-torsion.md) removes all even open-count torsion in the physical sign. At four vectors the outgoing equation has the spinor bracket of the five-vector coefficient, so homogeneous transport alone would not complete check 7.
+
+The [five-vector classification](wall/paths/four-spin/multi-five.md) removes all terms with several odd paths and one of the three quintuple terms. The [actual bracket calculation](wall/paths/four-spin/five-source.md) retains all six remaining inputs, including derivatives on the fourth traces. These prove tests 1 and 2 for the four-vector coefficient. The [simultaneous source lift](wall/paths/four-spin/four-vectors.md) completes check 7, including the two contacts. The [five-vector calculation](wall/paths/four-spin/five-vectors.md) completes check 8 by the first metric variation. The [paired residue at six](wall/paths/four-spin/six-residue.md) resolves the remaining gauge cocycle with its seven-vector equation. The [assembled source](wall/paths/four-spin/source.md) satisfies both contact identities. These prove checks 9 and 10 and finish test 5. The last two-spinor error is supported at six vectors. The [image of the hexagon](wall/paths/spin-ten/endpoint.md) supplies a correction preserving the eleven-current projection, by the calculation of the independent reviewer `mt_orbit_review`. This [closes the joint insertion](wall/eleven.md#closing-the-joint-insertion) and [removes the degree-twenty-seven error](wall/eleven.md#removing-the-degree-twenty-seven-error), completing tests 6 and 7. The [eleven-metric calculation](wall/paths/four-spin/next-projection.md) proves test 8. The [resulting bulk primitive](wall/eleven.md#the-eleven-current-projection-and-the-bulk-term) completes test 9. Matching the full fourth and fifth coefficients with both induced changes at power twelve gives test 10.
+
+At the zero pencil the [connecting map](zero-first/origin.md) can be computed using [two families of commuting directions](zero-first/projection.md). The [supported puncture](zero-first/shifted.md) has a degree shift of 52. Only orders fourteen through twenty-two can require the extra restriction when reversing the supports. These support calculations, including the terminal vanishing, are due to `mt_orbit_review`.
+
+For every solved Ward prefix the [planar binary response](unrestricted-plane.md) obeys the same five-dimensional recursion even with undifferentiated field strengths and linear vector jets in higher vertices. The [grounded operator](origin/plane-transfer.md) preserves the filtration by normal Taylor order. At a fixed normal index and zero normal linear ghost the same plane operator acts on every normal coefficient. The calculations by `mt_scale_review` leave the equations between different normal indices open.
+
+The [finite-cutoff criterion](uniform.md) reduces the all-order problem to polynomial existence at every finite order. It includes compatibility of choices across cutoffs over the complex numbers. The [seventh-order equation](filtered.md#the-seventh-order-class) has nine terms. The [absolute positive-jet comparison](origin/positive.md) rewrites all four rows of its linear test on the quotient by the ten constant-form actions. The [planar frame theorem](origin/frame.md) bounds the positive-weight puncture by degree nineteen. At the [first possible odd auxiliary power](odd/) the difference group reduces to the middle cohomology of dimensions $3815,20880,69374$. Its [possible support](odd/#support-after-the-rank-three-calculation) now has transverse rank at most two. The [linear obstruction test](filtered.md#the-linear-equations) retains simultaneous changes in the previous three orders. Existence at order seven is still open. The all-order points for positive scales, gauge comparison and symmetry remain contingent on the full local series.
+
+* The [residual action](residual.md) is obtained by eliminating 22 pairs from the twisted super-Poincaré algebra. The ternary bracket on one residual supercharge and two rotations is required by a [four-input identity](residual.md#a-test-on-four-inputs). The membrane four-cocycle induces the central three-bracket with no further central terms. The coherent identities preserve any obstruction class at the origin by a split injection.
+* The [heat calculation](scales.md) treats arbitrary smooth compactly supported external fields, the full linear differential, changes of scale and continuous families of flat heat metrics. The calculation is coefficientwise and keeps the physical vacuum fixed.
+* For the [one-form current](triangular/) the fourth residual has a field-strength primitive on arbitrary separated two- and three-dimensional fields through two independent triangular perturbations. The [symmetric function pair](triangular/pair/) gives $2670-1578-1092=0$. For the [alternating pair](triangular/both/) the transverse divergence has an injective degree-five map on cohomology by the joint rank $2317$.
+* The [first transverse derivative](transverse/normal.md) of the full Ward equation is detected by seven tangent vectors and five ordinary potentials. The marked two-loop part makes no contribution to that derivative. The [polynomial bounds](transverse/characters.md) leave at most $72\,090$ source and $715\,667$ target coefficients before the remaining Ward identities.
+* With [eight planar momenta](transverse/low.md), the eleven known corrections give the required first derivative with at least three low Hamiltonians and arbitrary remaining tangent polarizations. [Two tests](transverse/last.md) suffice for the other tangent choices.
+* On the [nondegenerate Hessian orbit](hessian.md) the ordinary formal completion has vanishing obstruction in every order. With support on zero constant field strength the first **relative** class on that open stratum occurs at order nine. Its absolute image vanishes. The excluded strata require separate tests.
+
+The weight-forty-five input at frame degree seven and the new pole, period, Laurent and normalized differential calculations are due to `mt_five_review`, the spectral and two-cycle calculations to `mt_scale_review`, and the quadratic jet calculations to `mt_orbit_review`. The regular rank-three test at weight twenty and the low planar theorem are due to the independent reviewer `mt_scale_review`. The radial calculation is due to `mt_five_review`. The punctured comparison is due to `mt_orbit_review` and the Hessian transgression to `mt_five_review`. Run `bash wall/paths/spin.sh` for the Clifford calculations and `python3 -IB fifth.py | cmp - fifth.log` for both coefficient tests. The [sixth-order replay](sixth.py) checks the double truncation, the seven insertions and all eight form counts. The [uniform calculation](uniform.py) checks the extension degrees and coupling identity. Run `bash replay.sh` here with Python 3.11 or later, NumPy, SymPy, python-flint and a C++20 compiler with Accelerate or CBLAS. The [wall replay](wall/#replay) has an additional option for the earlier input certificates. The residual transfer and heat comparison were computed by the independent reviewer `mt_scale_review`, the split currents by `mt_orbit_review`, and the transverse and orbit calculations by `mt_five_review`.

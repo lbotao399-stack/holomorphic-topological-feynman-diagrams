@@ -229,7 +229,7 @@ int main() {
           z.c[t][s] = z.c[s][t];
         }
       assert(cin);
-      assert(z.space(q) < 4000);
+      assert(z.space(q) < 7000);
       mx = max(mx, z.space(q));
       int u = z.rank(q + 1), v = z.rank(q);
       int defect = z.space(q) - u - v;
