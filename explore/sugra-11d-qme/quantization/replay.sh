@@ -17,7 +17,7 @@ for script in projection apex deep vertical; do
     cmp "zero-first/$script.log" "$out/$script.log"
 done
 printf 'first-jet supports, connecting operators and higher vanishing verified\n'
-for script in odd/retained odd/slab/transfer odd/slab/four odd/slab/current odd/normal odd/pencil odd/rank-three odd/zero-regular odd/zero-transverse odd/one-cubic odd/one-points odd/one-overlap odd/one-image odd/one-traces odd/one-cusp odd/one-tangent odd/one-{depth,fourth,marker,block,sixth,three,repeat} odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-strata; do
+for script in odd/retained odd/slab/transfer odd/slab/four odd/slab/current odd/normal odd/pencil odd/rank-three odd/zero-regular odd/zero-transverse odd/one-cubic odd/one-points odd/one-overlap odd/one-image odd/one-traces odd/one-cusp odd/one-tangent odd/one-{depth,fourth,marker,block,sixth,three,repeat,more,five-slots,sextic,current} odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-strata; do
     python3 -IB "$script.py" > "$out/extra.log"
     cmp "$script.log" "$out/extra.log"
 done

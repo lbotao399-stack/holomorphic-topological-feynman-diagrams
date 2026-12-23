@@ -1,9 +1,10 @@
 """Exact polynomial reductions and modular top maps for the tangent-conic test."""
 
-from sympy import Matrix, symbols, expand, integrate, Poly
 from fractions import Fraction
-from itertools import product, combinations
 from functools import cache
+from itertools import combinations, product
+
+from sympy import Matrix, Poly, expand, integrate, symbols
 
 u, v, w, z = symbols("u v w z")
 a, b, c, A, B, C, L, P, J = pars = symbols("a b c A B C L P J")
@@ -225,22 +226,34 @@ def build(cs, partial=False):
                 continue
             for x, h, w in factors(c):
                 if (
-                    partial
+                    partial in (1, 2, 3)
                     and c == 2
                     and x[0] == (1,)
                     and x[1] == (2,)
                     and x[2][0] in (2, 3)
                 ):
                     continue
-                # At h=10 omit every lift of a cusp value as well.
+                # For partial = 2 or 3 also omit the chosen cusp rows.
                 if (
-                    partial == 2
+                    partial in (2, 3)
                     and c == 2
-                    and j == 1
+                    and j < partial
                     and x[1][0] in (0, 2)
                     and x[2][0] in (0, 2)
                 ):
                     continue
+                # For the 1233 profile omit values only modulo the indicated ideals.
+                transverse = partial == 5 and all(
+                    min(group, default=4) >= threshold
+                    for group, threshold in zip(x, (1, 2, 2))
+                )
+                cusp = (
+                    partial == 5
+                    and c == 3
+                    and j <= 2
+                    and x[1][0] in (0, 2)
+                    and x[2][0] in (0, 2)
+                )
                 out = []
                 for slot, m, k in row:
                     if slot in x[idx]:
@@ -250,7 +263,7 @@ def build(cs, partial=False):
                         k = prime - k
                     out.append((g, m, k))
                 if out:
-                    funcs.append((h + c + 3 - j, w - 4 + i % 3, out))
+                    funcs.append((h + c + 3 - j, w - 4 + i % 3, out, transverse, cusp))
     return slots, sorted(funcs, key=lambda s: len(s[2]))
 
 
@@ -270,11 +283,16 @@ def rank(x, H, W, cut=0, show=True, partial=False):
     piv = [None] * n
     got = 0
     mask = sum(31 << (5 * j) for j in range(9) if cut >> j & 1)
-    for h, w, out in funcs:
+    nonneutral = sum(31 << (5 * i) for i in (0, 1, 3, 4, 6, 7))
+    for h, w, out, transverse, cusp in funcs:
         active = [(ids[g], s, k) for g, s, k in out if not s & mask]
         if not active:
             continue
         for m in mons(H - h, W + w, cut):
+            if transverse and not m & nonneutral:
+                continue
+            if cusp and m < 32**3:
+                continue
             col = {lookup[m + s]: k for lookup, s, k in active}
             while col:
                 i = min(col)
@@ -300,7 +318,19 @@ def rank(x, H, W, cut=0, show=True, partial=False):
         assert not cut
         only_neutral = 0b011011011  # leave c,C,J
         for g, (h, w) in slots.items():
-            if g[0] == (1,) and 2 in g[1] and g[2][0] in (2, 3):
+            if partial in (4, 5):
+                count = sum(
+                    sum(i >= threshold for i in group)
+                    for group, threshold in zip(g, (1, 2, 2))
+                )
+                if count == 4 or (count == 3 and partial == 5):
+                    expected += len(mons(H - h, W + w, only_neutral))
+                if count == 4 and partial == 5:
+                    for i in (0, 1, 3, 4, 6, 7):
+                        expected += len(
+                            mons(H - h - i // 3, W + w - 4 + i % 3, only_neutral)
+                        )
+            elif g[0] == (1,) and 2 in g[1] and g[2][0] in (2, 3):
                 expected += len(mons(H - h, W + w, only_neutral))
     if show:
         print(H, W, n, got, n - got, flush=True)
