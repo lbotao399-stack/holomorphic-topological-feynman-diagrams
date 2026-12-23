@@ -61,3 +61,23 @@ $$
  \end{array}
 $$
 The [arithmetic replay](mixed-frame-image.py) checks the support degrees, scalar excess bounds and list.
+
+## All higher scalar exterior counts at order seven
+
+At count nine, the two outstanding frame degrees $h=5,9$ have no punctured class. In the [leading-pole comparison](mixed-exterior.md#a-pole-test-at-arbitrary-exterior-count) one needs seven exterior letters other than $x$. The seven largest values of $S-2e$ have sum $-26$. At $p>1$ the commuting letters have $S-2e\le0$, so
+$$
+ 58+2p\le 2(44+h)-26,\qquad p\le h+2 .
+$$
+The coefficient at $p=1$ includes all powers of $B$. At each allowed pole the part of the differential preserving commuting degree suffices. Summing the ranks over $p$ in the [replay](mixed-nine.log) gives
+
+| $h$ | Poles | Middle dimension | Incoming rank | Outgoing rank |
+|---:|---:|---:|---:|---:|
+| 5 | 1 through 7 | 43,907 | 42,883 | 1,024 |
+| 9 | 1 through 11 | 442,742 | 420,108 | 22,634 |
+
+For example at $(h,p)=(9,1)$ the three spaces have dimensions $1846799,361774,22033$. The two ranks are $339969,21805$. Their sum is $361774$. Each pole is exact separately over the rationals by the modular lower bounds and zero composition. The descending pole argument now removes count nine. The entire tail from nine on has zero global image. The remaining tests are
+$$
+  (h,n)=(5,5),\ (7,3),\ (7,7),\ (9,5).
+$$
+
+Run `bash mixed-nine.sh | cmp - mixed-nine.log` with the same moment generator and rank routine as in the preceding pole comparison.
