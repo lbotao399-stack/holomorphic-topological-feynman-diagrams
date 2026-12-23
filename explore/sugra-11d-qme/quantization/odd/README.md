@@ -89,3 +89,11 @@ $$
       \xrightarrow{\ \cong\ } H^{15}(E)_{20}.
 $$
 Indeed [the two normal extension tests](support.md) give the relative lift at zero constant form and remove the invertible three-space piece. The [regular calculation](regular.md) excludes the one possible Hessian coefficient from that lift. Hence the relative class comes from support on the common-factor locus of transverse rank at most three. The two components outside this support are disjoint on the integrable locus, and the nonintegrable locus is acyclic. On the difference of the two nested supports the relative group vanishes by the [Laurent calculation](rank-three.md), including both map ranks. Exactness gives the displayed surjection. This controls the possible odd coefficient in the [seventh-order self-bracket](../filtered.md#the-first-possible-odd-auxiliary-contribution). It does not establish that its self-bracket or the physical residual vanishes.
+
+On the [mixed orbit](mixed/) the relative supported calculation, including the nonlinear change of the cubic and higher jets, gives the bound
+$$
+                79079-40376-38689=14
+$$
+in exterior count four. The other counts vanish. The connecting maps to the smaller support and the image in ordinary cohomology still have to be tested.
+
+If a relative lift is supported at $F_0=F_1=0$, its [two regular quadratic restrictions](zero-regular.md) vanish. For the pencil the last possible determinant coefficient $c$ satisfies $324c=0$ at a double eigenvalue. This calculation by `mt_scale_review` leaves the singular quadratic jets open.

@@ -17,7 +17,7 @@ for script in projection apex deep vertical; do
     cmp "zero-first/$script.log" "$out/$script.log"
 done
 printf 'first-jet supports, connecting operators and higher vanishing verified\n'
-for script in odd/retained odd/slab/transfer odd/slab/four odd/slab/current odd/normal odd/pencil odd/rank-three odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-strata; do
+for script in odd/retained odd/slab/transfer odd/slab/four odd/slab/current odd/normal odd/pencil odd/rank-three odd/zero-regular odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-strata; do
     python3 -IB "$script.py" > "$out/extra.log"
     cmp "$script.log" "$out/extra.log"
 done
@@ -32,7 +32,9 @@ python3 -IB odd/slab/relative/replay.py > "$out/relative.log"
 cmp odd/slab/relative/verify.log "$out/relative.log"
 python3 -IB odd/slab/relative/seven/replay.py > "$out/seven-relative.log"
 cmp odd/slab/relative/seven/verify.log "$out/seven-relative.log"
-printf 'degree-seven relative transport verified\n'
+python3 -IB odd/slab/relative/six/replay.py > "$out/six-relative.log"
+cmp odd/slab/relative/six/verify.log "$out/six-relative.log"
+printf 'degree-six and degree-seven relative transport verified\n'
 (cd odd/slab/relative/marked && python3 -IB dimensions.py && python3 -IB resonance.py) > "$out/marked.log"
 cmp odd/slab/relative/marked/verify.log "$out/marked.log"
 printf 'marked vector dimensions and resonance bounds verified\n'
@@ -59,6 +61,16 @@ cmp quadratic/mixed-levels.log "$out/mixed-levels.log"
 for order in '' reverse; do "$out/mixed-96" $order < quadratic/mixed-96.in; done > "$out/mixed-96.log"
 cmp quadratic/mixed-96.log "$out/mixed-96.log"
 printf 'relative fifth insertion and higher-rank comparison verified\n'
+for script in mixed-translations mixed-anchor mixed-length mixed-one mixed-zero mixed-lift mixed-top mixed-shear cube-curvature; do
+    python3 -IB "quadratic/$script.py" > "$out/extra.log"
+    cmp "quadratic/$script.log" "$out/extra.log"
+    printf 'quadratic/%s verified\n' "$script"
+done
+bash quadratic/cube-support.sh > "$out/cube-support.log"
+cmp quadratic/cube-support.log "$out/cube-support.log"
+bash odd/mixed/replay.sh > "$out/odd-mixed.log"
+cmp odd/mixed/verify.log "$out/odd-mixed.log"
+printf 'mixed auxiliary group and supported cube ranks verified\n'
 bash quadratic/cone.sh > "$out/cone.log"
 cmp quadratic/cone.log "$out/cone.log"
 bash quadratic/cusp.sh
