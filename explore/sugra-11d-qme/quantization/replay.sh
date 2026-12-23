@@ -31,13 +31,15 @@ for name in one-penta one-first one-leading; do
         "$out/$name"
     done | cmp - "odd/$name.log"
 done
-{
-    python3 -IB odd/one-last.py
-    for p in 1009 1013; do
-        "${CXX:-c++}" -std=c++20 -O3 -ftrapv -DPENTA_PRIME="$p" odd/one-last.cpp -o "$out/one-last"
-        "$out/one-last"
-    done
-} | cmp - odd/one-last.log
+for name in one-last one-fifth one-double one-single; do
+    {
+        python3 -IB "odd/$name.py"
+        for p in 1009 1013; do
+            "${CXX:-c++}" -std=c++20 -O3 -ftrapv -DPENTA_PRIME="$p" "odd/$name.cpp" -o "$out/$name"
+            "$out/$name"
+        done
+    } | cmp - "odd/$name.log"
+done
 printf 'rank-one auxiliary triangle and overlap tests verified\n'
 
 python3 -IB odd/type-i/replay.py

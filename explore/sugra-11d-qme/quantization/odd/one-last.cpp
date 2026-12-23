@@ -227,6 +227,7 @@ void h2f() {
       }
   deriv.add(v);
 }
+#ifndef RANK_ONE_LAST_SHARED
 int main() {
   first_rank();
   traces();
@@ -246,3 +247,4 @@ int main() {
   cout << "quadratic_derivative_graphs 30 joint_gain " << deriv.rank - start
        << endl;
 }
+#endif
