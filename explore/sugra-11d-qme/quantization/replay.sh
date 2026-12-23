@@ -82,7 +82,7 @@ for script in frame-insertion eight-frame mixed-trace mixed-jacobian mixed-symbo
     cmp "$script.log" "$out/extra.log"
     printf '%s verified\n' "$script"
 done
-for option in higher large later; do
+for option in higher large later eighteen; do
     python3 -IB planar-chains.py "--$option" > "$out/extra.log"
     cmp "planar-$option.log" "$out/extra.log"
     printf 'planar-%s verified\n' "$option"

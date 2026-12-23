@@ -1,12 +1,12 @@
-# Two detecting coefficients at order eighteen
+# One remaining coefficient at order eighteen
 
 Take the [absolute supported class](README.md) at $T=2k-3=33$, degree $45$, principal weight $165$. On the full [nonresonant open](generic.md) of invertible three-space pencils the following restrictions of every global class vanish.
 
 * Every component with at least two nonlinear normal vector ghosts.
-* The scalar component if its index-one coefficient vanishes.
+* The entire scalar component, including index one.
 * The one-ghost component if its index-three coefficient vanishes.
 
-Here $h$ counts these ghosts, $R$ is the sum of the nonlinear indices and $m$ the nonlinear length, in the [toric restriction](toric.md). The conditional statements are injectivity statements on the corresponding projected global images. They do not imply zero at the two detecting coefficients.
+Here $h$ counts these ghosts, $R$ is the sum of the nonlinear indices and $m$ the nonlinear length, in the [toric restriction](toric.md). At one ghost this is injectivity of the index-three projection on the global image. The detecting coefficient itself remains open.
 
 ## Possible indices
 
@@ -58,10 +58,16 @@ $$
 $$
 The columns use the exterior signs and all symmetric multiplicities of the [vertical differential](vertical.py). The ranks are lower bounds at prime $251$. The pivot divisors are positive integers below $64$. The [sparse stage](../quadratic/regular/pivot.hpp) uses modular operations and the [dense panels](../odd/mixed/panels.hpp) reduce between products with $L\cdot250^2<2^{24}$ for panel width $L=160$. The rank sums equal the rational dimensions. This excludes every first index at $h\ge2$ and every first index $R>3$ at $h=1$.
 
-## What the two coefficients test
+## Removing the scalar and isolating the one-ghost coefficient
 
-The [normal projection](eight-pencil.md#the-normal-projection-at-arbitrary-weight) gives plane weight $2(T-R)$ and degree $6+2R-a-h$ at ambient frame degree $a$. Thus $h=0,R=1$ has weight $64$ and degree at most eight. For $h=1,R=3$ the weight is $60$ and the degree is $11-a$. At positive frame degree $a\ge3$, the [plane calculation](../planar-later.log) removes it, including the absolute linear-field contribution. The remaining test in that sector is frame degree zero and plane degree eleven. Its first length must be two. The only symmetric count left is four, since $s=3$ has odd $R+T-2R-s$ under the [axis interchange](scalar-axis.md#keep-the-horizontal-difference-field), also for an exterior nonlinear slot.
+The [normal projection](eight-pencil.md#the-normal-projection-at-arbitrary-weight) gives plane weight $2(T-R)$ and degree $6+2R-a-h$ at ambient frame degree $a$. Thus $h=0,R=1$ has weight $64$ and degree at most eight. The [conserving wave ranks](../planar-chains.md#conserving-waves) give the exact relative dimension differences in degrees five through eight,
+$$
+ 0,\qquad 31-31=0,\qquad1609-31-1578=0,\qquad37601-1578-36023=0.
+$$
+Lower degrees have no translation-row invariants. Taking cohomology of the linear fields first adds possible terms from three degrees lower, which also vanish. Hence the index-one projection is zero in every frame. Its kernel is zero by the scalar calculation above.
+
+For $h=1,R=3$ the weight is $60$ and the degree is $11-a$. At positive frame degree $a\ge3$, the [plane calculation](../planar-later.log) removes it, including the absolute linear-field contribution. The remaining test in that sector is frame degree zero and plane degree eleven. Its first length must be two. The only symmetric count left is four, since $s=3$ has odd $R+T-2R-s$ under the [axis interchange](scalar-axis.md#keep-the-horizontal-difference-field), also for an exterior nonlinear slot.
 
 These assertions hold on the whole nonresonant open. As in [the descent through seventeen](generic-seventeen.md#degree-and-descent), on the normalized ordered cover the plane and frame differentials are independent of the spectrum. Every tested coefficient is torsion-free there, and trace descends zero from the cover. The [finite cutoff](generic.md) is $5T+50=215$. No assertion on the special spectra is needed.
 
-Run `bash generic-eighteen.sh | cmp - generic-eighteen.log` and `python3 -IB scalar-axis.py | cmp - scalar-axis.log` here.
+Run `bash generic-eighteen.sh | cmp - generic-eighteen.log` and `python3 -IB scalar-axis.py | cmp - scalar-axis.log` here. For the scalar rank run `python3 -IB planar-chains.py --eighteen | cmp - planar-eighteen.log` in the parent directory.

@@ -249,8 +249,8 @@ int main(int argc, char **argv) {
   assert(argc == 6);
   int h = stoi(argv[1]), weight = stoi(argv[2]), dim = stoi(argv[3]),
       goal = stoi(argv[4]), seed = stoi(argv[5]);
-  assert(3 <= h && h <= 6 && weight >= 26 && weight <= 60 && weight % 2 == 0);
-  assert(0 < goal && goal <= dim && dim <= 30000);
+  assert(3 <= h && h <= 6 && weight >= 26 && weight <= 64 && weight % 2 == 0);
+  assert(0 < goal && goal <= dim && dim <= 40000);
   mt19937 rng(seed);
   int n = (dim / 16 + 3) * 16;
   Samples plain(h, n, false, rng), fused(h, (goal / 16 + 5) * 16, true, rng);
@@ -258,7 +258,7 @@ int main(int argc, char **argv) {
   int draws = 0;
   while (source.rank < dim && draws < dim * 20 && target.rank < goal) {
     ++draws;
-    if (draws % 1000 == 0)
+    if (draws % 80 == 0)
       cerr << "weight " << weight << " draws " << draws << " pivots "
            << target.rank << endl;
     Symbol s(h, weight / 2 + h + 1, rng);
