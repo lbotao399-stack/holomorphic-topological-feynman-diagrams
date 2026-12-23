@@ -24,9 +24,11 @@ done
 python3 -IB odd/type-i/replay.py
 python3 -IB odd/type-i/high/replay.py > "$out/linked.log"
 cmp odd/type-i/high/verify.log "$out/linked.log"
+python3 -IB odd/type-i/noncurrent/replay.py > "$out/noncurrent.log"
+cmp odd/type-i/noncurrent/verify.log "$out/noncurrent.log"
 printf 'two-end transfer and order-two gauge comparison verified\n'
 printf 'odd relative support, low planar degrees, mixed scalar action and curvature verified\n'
-for script in frame-insertion eight-frame mixed-trace mixed-jacobian mixed-symbol mixed-seven-input planar-chains origin/{scalar-normal,physical-pencil,eight-pencil,vertical,nine-pencil,ten-pencil,paired-pencil,physical-higher,plane-transfer} mixed-poles mixed-period mixed-frame-image origin/{companion,toric,generic,resonances,doubles,two-cycles} quadratic/{quadratic,image,common,eight,transverse,adjacent,three-chart,distinguished}; do
+for script in frame-insertion eight-frame mixed-trace mixed-jacobian mixed-symbol mixed-seven-input planar-chains origin/{scalar-normal,physical-pencil,eight-pencil,vertical,nine-pencil,ten-pencil,paired-pencil,physical-higher,plane-transfer} mixed-poles mixed-period mixed-frame-image origin/{companion,toric,generic,resonances,doubles,two-cycles} quadratic/{quadratic,image,common,eight,transverse,adjacent,three-chart,distinguished,mixed-two}; do
     python3 -IB "$script.py" > "$out/extra.log"
     cmp "$script.log" "$out/extra.log"
     printf '%s verified\n' "$script"
@@ -41,6 +43,8 @@ for script in scalar-multiplicity scalar-residue cyclic-leading eleven-pencil ph
     cmp "origin/$script.log" "$out/extra.log"
     printf 'origin/%s verified\n' "$script"
 done
+bash quadratic/cone.sh > "$out/cone.log"
+cmp quadratic/cone.log "$out/cone.log"
 bash quadratic/cusp.sh
 printf 'seventh-order repeated root and both Laurent eliminations verified\n'
 (
