@@ -1,4 +1,4 @@
-# Relative Hamiltonian cohomology through weight 56
+# Relative Hamiltonian cohomology through weight 60
 
 In the [planar convention](../further-twist/coherence/translations/area.md) a Hamiltonian of degree $j$ has weight $j-2$. Use cohomology of formal Hamiltonian vector fields relative to the quadratics $\mathfrak{sl}_2$. The new ranks give
 
@@ -7,7 +7,7 @@ In the [planar convention](../further-twist/coherence/translations/area.md) a Ha
 | 26 | All | None |
 | 28 | All | Degree 11, dimension one |
 | 30 | All | Degree 12, dimension one |
-| 32, 34, 36, 40, 44, 48, 52, 56 | Through 8 | None |
+| 32, 34, 36, 40, 44, 48, 52, 56, 60 | Through 8 | None |
 
 These results apply to the [ninth](origin/nine-pencil.md) and [tenth](origin/ten-pencil.md) obstruction groups. In particular the class at 28 must be included at order ten. At $T=15$ the [absolute puncture](origin/frame.md) has one class in each of the degrees $12-15+\{0,7,9,16\}=\{-3,4,6,13\}$ and no others.
 
@@ -49,6 +49,8 @@ In the next table entries start at $n=5$. All earlier $M_n$ vanish. The last row
 | | Rank | 0, 22, 786, 12529 |
 | 56 | $M_n$ | 0, 25, 1033, 19235 |
 | | Rank | 0, 25, 1008, 18227 |
+| 60 | $M_n$ | 0, 28, 1300, 27173 |
+| | Rank | 0, 28, 1272, 25901 |
 
 Consecutive lower bounds exhaust the middle dimension except for
 $$
@@ -64,7 +66,7 @@ $$
 $$
 Sum over the pairs. This computes the positive bracket after conservation. Indeed a constant Hamiltonian has zero bracket. Inserting a linear Hamiltonian acts by the total momentum of the other slots, paired by the determinant with the momentum of the chosen slot, hence zero. A quadratic acts by a traceless linear field, annihilating the invariant symbol. Subtractions in two different slots give zero since the bracket of two terms of degree at most two is still of degree at most two. Total derivative terms vanish on all conserving evaluations.
 
-The preliminary evaluations on $h$ waves only select columns. The ranks are taken on the **fused** outputs at prime $31$ through weight $36$ and $61$ at weights $40,44,48,52,56$. For the latter samples omit zero momenta and repetitions before fusion. Lift the first $h$ momenta to integers and take minus their sum for the last. Every modular minor of the evaluated symbols is then the reduction of an integral minor. Neither generation of all symbols nor injectivity of evaluation is required. The exponent tables use $3$ of order $30$ and $2$ of order $60$, respectively, with $255$ for zero. The vector instructions add exponents modulo the respective order with zero absorbing. Each permutation sum is bounded by $720\cdot60=43200<2^{16}$ and summing at most $21$ fusions fits a signed 32-bit integer. Elimination adds fewer than $30100$ terms of size at most $60^2$ per entry.
+The preliminary evaluations on $h$ waves only select columns. The ranks are taken on the **fused** outputs at prime $31$ through weight $36$ and $61$ at weights $40,44,48,52,56,60$. For the latter samples omit zero momenta and repetitions before fusion. Lift the first $h$ momenta to integers and take minus their sum for the last. Every modular minor of the evaluated symbols is then the reduction of an integral minor. Neither generation of all symbols nor injectivity of evaluation is required. The exponent tables use $3$ of order $30$ and $2$ of order $60$, respectively, with $255$ for zero. The vector instructions add exponents modulo the respective order with zero absorbing. Each permutation sum is bounded by $720\cdot60=43200<2^{16}$ and summing at most $21$ fusions fits a signed 32-bit integer. Elimination adds fewer than $30100$ terms of size at most $60^2$ per entry.
 
 ## The higher boundaries
 
@@ -91,4 +93,4 @@ Run `python3 -IB planar-chains.py | cmp - planar-chains.log` for the [replay](pl
 
 Run `python3 -IB planar-chains.py --higher | cmp - planar-higher.log` at [weights 34 and 36](planar-higher.log), and `python3 -IB planar-chains.py --large | cmp - planar-large.log` at [weights 40, 44 and 48](planar-large.log). On the [nonresonant open](origin/generic-fourteen.md) these give the final scalar tests at orders eleven through fourteen.
 
-Run `python3 -IB planar-chains.py --later | cmp - planar-later.log` for [weights 52 and 56](planar-later.log). At orders fifteen and sixteen the [normal calculation](origin/generic-seventeen.md) leaves index one with the corresponding weight and degree at most eight. Thus the nonresonant restriction vanishes there as well.
+Run `python3 -IB planar-chains.py --later | cmp - planar-later.log` for [weights 52, 56 and 60](planar-later.log). At orders fifteen through seventeen the [normal calculation](origin/generic-seventeen.md) leaves index one with the corresponding weight and degree at most eight. Thus the nonresonant restriction vanishes there as well.

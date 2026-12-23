@@ -112,7 +112,7 @@ if __name__ == "__main__":
                 check(large, None, weight)
         elif sys.argv[1:] == ["--later"]:
             large = build(tmp, "planar-waves", large=True)
-            for weight in (52, 56):
+            for weight in (52, 56, 60):
                 check(large, None, weight)
         elif len(sys.argv) == 1:
             waves = build(tmp, "planar-waves")
