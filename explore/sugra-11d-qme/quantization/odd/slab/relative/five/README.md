@@ -68,15 +68,15 @@ For the actual degree-five cycle choose a section of the projection to its one-p
 
 The [joint bracket](low/#coupling-the-first-two-counts) has five ranks beyond the separate bounds. In the two-pairing block keep the larger distinguished excess at least three. Its diagonal outgoing rank is at most $121496-41033=80463$. In the presence of the one-pairing kernel the same rows give $80468$. Thus
 $$
-egin{aligned}
- dim H^8(F_1/F_3)
- &le 189543+399143-60342-92622\
- &qquad{}-129196-306521-(80468-80463)=0.
-end{aligned}
+\begin{aligned}
+ \dim H^8(F_1/F_3)
+ &\le 189543+399143-60342-92622\\
+ &\qquad{}-129196-306521-(80468-80463)=0.
+\end{aligned}
 $$
 Since $H^8(F_3)=0$ and the zero-pairing quotient is empty, the full degree-five symbol is exact at eight vector slots. Equivalently, the [five normalized evaluations](low/detect.md) vanish on every cycle that lifts to both pairing counts.
 
-For the changed physical coefficient solve the joint bracket for a seven-slot primitive modulo $F_3$. Lift it, subtract its bracket and solve the remainder successively at three, four and five pairings. On each image fix a rational right inverse by independent columns. Apply the [two-form lift](../four/lift.md) to the sum, with $d=5$. The denominator of (1) there is $4cdot7=28$. Subtract the entire $d_0$ differential of that lift. The result is closed and has degree at most four in $k$. Include the lift in the [same generator](../#ranks), retaining its four-field-strength term and the full change at power fourteen.
+For the changed physical coefficient solve the joint bracket for a seven-slot primitive modulo $F_3$. Lift it, subtract its bracket and solve the remainder successively at three, four and five pairings. On each image fix a rational right inverse by independent columns. Apply the [two-form lift](../four/lift.md) to the sum, with $d=5$. The denominator of (1) there is $4\cdot7=28$. Subtract the entire $d_0$ differential of that lift. The result is closed and has degree at most four in $k$. Include the lift in the [same generator](../#ranks), retaining its four-field-strength term and the full change at power fourteen.
 
 Run `python3 -IB primary.py | cmp - primary.log` and `python3 -IB high/replay.py | cmp - high/verify.log` from this directory. For the three-pairing test use `python3 -IB low/replay.py --pair 7 3` and `python3 -IB low/replay.py --pair 8 3`.
 For two pairings use the same two commands with final argument `2`.
