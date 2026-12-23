@@ -12,7 +12,7 @@ The [rank witnesses](verify.log) give lower bounds for the two maps at eight vec
 | 2 | 92622 | 306521 | 399143 | 0 |
 | 3 | 37597 | 184862 | 222459 | 0 |
 
-Together with the [two higher counts](../high/) this proves $H^8(F_2)=0$. Every class therefore injects into $H^8(F_1/F_2)$. The difference $5$ gives no lower bound on the dimension of that image.
+Together with the [two higher counts](../high/) this proves $H^8(F_2)=0$. Every class therefore injects into $H^8(F_1/F_2)$. The difference $5$ gives no lower bound on the dimension of that image. The [five wave evaluations](detect.md) detect this possible image. The [joint test below](#coupling-the-first-two-counts) forces all five to vanish.
 
 ## Refining the outgoing test
 
@@ -40,6 +40,38 @@ The [sampler](coupled.hpp) uses the [shared trial sizes](../high/d5) and the add
 
 Each contraction uses four determinants, ordinary vector pairings, and the product of the nonzero $g_i$. Repeated products are tabulated in four groups. A zero logarithm argument is represented by the byte 255, preserved by saturated addition. Nonzero logarithms, including the coefficient, add to at most $12\cdot15<255$. The [panel elimination](null.hpp) and kernel propagation use integer products exact in binary32. Reduction uses inner dimensions at most $60000$, with $60000\cdot16^2<2^{24}$. The [small comparison](check.cpp) checks scalar ranks, independent rows, annihilation, and factored versus expanded propagation. The finite-field rank lower bound on the original uncompressed matrix lifts by a nonzero minor, as in [degree seven](../../seven/#rank-witnesses).
 
+## Coupling the first two counts
+
+Use one nonzero pairing on the first block of tests. In the two-pairing block retain only targets on which the larger of the two distinguished excesses is at least three. On the two-pairing quotient the projection to these excesses commutes with the bracket, in the sense that a term discarded at the source has zero projection at the target. Indeed the only change in the distinguished orders splits one of their excesses. The [dimensions](../high/d5) and [incoming test](verify.log) in this projection give
+$$
+\begin{aligned}
+\dim C^8&=13169+16900+29197+34480+27750=121496,\\
+\operatorname{rank} b_7&\ge7740+6056+10918+16319=41033,\\
+\operatorname{rank} b_8&\le121496-41033=80463.
+\end{aligned}
+$$
+Here $C^8$ denotes the projected two-pairing space with eight vector slots and $b_h$ is the strict bracket out of $h$ vector slots. The last inequality uses $b_8 b_7=0$.
+
+For the [joint test](joint.log) keep the last 64 kernel rows of the one-pairing calculation. Apply the full bracket to their original symbols, with the signs for all ways to select one distinguished slot. In the [substitution](crossed.hpp) a fused slot retains the second slot of its pair and has the sum of the two excesses. Its polarization includes both terms of the vector bracket, also when the result is an ordinary slot. For the last three groups take both distinguished polarizations to be the fifth basis vector, $k$ the fifth coordinate covector, and set only one ordinary momentum's fifth coordinate to one, the others to zero. This preserves transversality. The bracket of the two distinguished vectors then vanishes. If the remaining ordinary slot carrying a distinguished polarization has not fused with the exceptional momentum, its pairing must use that momentum or the slot it enters. Indeed all $k,u,v$ are already used by the four determinants and the one distinguished pairing. If they fuse, keep the full contraction. The [scalar comparison](crossed.cpp) checks the signs, coefficient extractions and restricted products by explicit summation.
+
+Let $I$ be the full image of $b_8$ on $F_1/F_3$, $J$ the image on $F_2/F_3$, and $T$ the collection of these one- and two-pairing tests. Kernel propagation gives
+$$
+ \dim T(I)\ge129196+5170+10951+18403+18603+27341
+             =129196+80468.
+$$
+This is a lower bound on the rank of the original tests by a minor modulo seventeen. Only the two-pairing block detects $J$, so $\dim T(J)\le80463$ in characteristic zero. Since $J\subset I$, the kernel of $T$ in $I$ contains its kernel in $J$. Consequently
+$$
+ \dim I\ge\dim T(I)+\dim J-\dim T(J)
+ \ge129196+306521+5.
+$$
+Including the incoming maps, the remaining bound is
+$$
+ 189543+399143-60342-92622-129196-306521-5=0.
+$$
+The higher counts are already exact in degree eight. Thus every closed degree-five symbol in eight vector slots is a bracket boundary.
+
+The joint calculation is due to `mt_five_review`. Run `python3 -IB replay.py --joint` to recompute it.
+
 ## Replay
 
-Run `python3 -IB replay.py` to rebuild all six tests against the [rank transcript](verify.log). This requires C++20 and Accelerate or CBLAS. The command runs the blocks sequentially without cached matrices. Use `python3 -IB replay.py --check` for the small comparisons and layout checks, or `python3 -IB replay.py --pair 7 3` to replay a single incoming block. The two arguments specify the source vector count and the number of distinguished slots.
+Run `python3 -IB replay.py` to rebuild all six tests against the [rank transcript](verify.log) and the [joint transcript](joint.log). Only the former is printed in the full run. This requires C++20 and Accelerate or CBLAS. The command runs the blocks sequentially without cached matrices. Use `python3 -IB replay.py --check` for the small comparisons and layout checks, or `python3 -IB replay.py --pair 7 3` to replay a single incoming block. The two arguments specify the source vector count and the number of distinguished slots.

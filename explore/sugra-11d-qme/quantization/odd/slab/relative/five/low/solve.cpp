@@ -1,4 +1,5 @@
 #include "stage.hpp"
+#include "detect.hpp"
 vector<Group> incoming(int r) {
   vector<Group> plan;
   switch (r) {
@@ -76,4 +77,20 @@ int main(int argc, char **argv) {
                        : plan3();
   for (auto g : plan)
     s.push(g, argc == 4);
+  if (h == 8 && r == 1 && argc == 3) {
+    detect(s);
+    gen.seed(128409311);
+    Stream two(8, 2);
+    two.connect(s);
+    two.initial();
+    for (auto g : plan2()) {
+      assert(!g.cut);
+      two.push(g);
+      if (g.name() == "13_1111122") {
+        assert(two.got == 80468);
+        return 0;
+      }
+    }
+    abort();
+  }
 }

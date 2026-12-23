@@ -1,6 +1,6 @@
 # The high relative derivatives of the quadratic term
 
-Consider any $d_0$-closed coefficient at determinant four with eight positive vector slots and two even closed two-forms. Modulo a $d_0$ boundary it admits a representative with **strict vector orders at least two and relative degree at most five** in the two potential momenta. In particular this applies to the [fourth interval test](../four.md) after removing $A_0$. The calculation does not use the source of that test. It leaves the lower relative degrees open.
+Consider any $d_0$-closed coefficient at determinant four with eight positive vector slots and two even closed two-forms. Modulo a $d_0$ boundary it admits a representative with **strict vector orders at least two and relative degree at most three** in the two potential momenta. In particular this applies to the [fourth interval test](../four.md) after removing $A_0$. The calculation does not use the source of that test. It leaves the lower relative degrees open.
 
 ## Relative symbols
 
@@ -96,7 +96,11 @@ The joint incoming bound follows by triangularity. For the outgoing rank include
 $$
                       4738-104-1811-2823=0 .
 $$
-Lift a primitive from this two-degree quotient and subtract its full differential. The remaining representative has $d\le7$. The [degree-seven calculation](seven/) then gives $36833-12174-24659=0$. Lift the additional primitive by the same transverse formula and subtract its full differential, leaving $d\le6$. At [degree six](six/) the full bracket ranks give $292135-80918-211217=0$. Repeat the same lifting and subtraction to leave $d\le5$. Apply this to the [changed coefficient](../../retained.md#the-first-physical-equation) $A'_2$. Write $Z_2$ for the sum of the lifts including the reduction to the strict complex. Use the full generator $-t^7 Z_2$. Denoting its outputs by double primes gives
+Lift a primitive from this two-degree quotient and subtract its full differential. The remaining representative has $d\le7$. The [degree-seven calculation](seven/) then gives $36833-12174-24659=0$. Lift the additional primitive by the same transverse formula and subtract its full differential, leaving $d\le6$. At [degree six](six/) the full bracket ranks give $292135-80918-211217=0$. Repeat the same lifting and subtraction to leave $d\le5$.
+
+At [degree five](five/#one-pairing-and-the-full-primitive) the joint map out of the first two pairing counts gains $80468-80463=5$ over the separate bounds. Together with exactness of the three higher counts this gives a primitive for the full symbol. At [degree four](four/#the-coupled-bracket) the bracket is exact at eight slots since $2602780=493363+2109417$. In descending order lift each primitive by [formula (1)](four/lift.md), subtract the entire differential and take the next symbol of the changed coefficient. The lift denominators at five and four are $28,20$. Formula (3) retains all transport terms. Thus the resulting representative has $d\le3$.
+
+Apply this to the [changed coefficient](../../retained.md#the-first-physical-equation) $A'_2$. Write $Z_2$ for the sum of the lifts including the reduction to the strict complex. Use the full generator $-t^7 Z_2$. Denoting its outputs by double primes gives
 $$
  A''_0=0,\quad A''_2=A'_2-d_0Z_2,\quad A''_4=A_4-d_2Z_2,\quad
  Y''=Y'+\frac{6}{2^{32}\pi^{20}}
@@ -104,11 +108,7 @@ $$
 $$
 The new term in $Y''$ starts at three field strengths. Thus $Y''_1=Y'_1$ and the second residual is exactly $3\{A''_2,A''_2\}/(2^{32}\pi^{20})$ after including $d_0Y''_3+d_2Y'_1$. Only the relative momentum degree of $A''_2$ has been bounded.
 
-In degree five, the [pairing filtration](pairings.md) and [separate dimensions](five/) remove every independent closed term supported on at least two nonzero pairings. This leaves the one-pairing quotient, including the changes required in lower degrees.
-
-At [degree four](four/#the-coupled-bracket) the bracket is exact at eight slots since $2602780=493363+2109417$. This calculation becomes applicable after the degree-five reduction. The [two-form lift](four/lift.md) gives the full transport terms, including the first drop for even degrees.
-
-At [degree three](three/) the last primary subcomplex is exact on eight slots. The six-active tests supply $4136$ outgoing ranks invisible on the five-active rows.
+At [degree three](three/) the last primary subcomplex and the two-pairing quotient are exact at eight slots. The six-active tests supply $4136$ outgoing ranks invisible on the five-active rows. The joint one-direction constraint at two pairings adds $3534-3526=8$. Fix a section from the projection of cycles modulo $F_2$ back to cycles and add the lift of the primitive for the difference to $Z_2$ above. This leaves only the zero- and one-pairing projections to determine the degree-three class. Terms forced at higher pairing counts remain in the representative.
 
 At [degree two](two/), restricting the polarizations to the common three-plane gives $155542$ coordinates at eight slots. The tests with at most two nonzero third components miss $16$ of these. Their outgoing bracket is injective by the [alternating determinant](two/#outgoing-bracket). Consequently they contribute no independent class on that restriction.
 

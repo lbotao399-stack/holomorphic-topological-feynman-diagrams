@@ -16,7 +16,7 @@ The [five- and six-slot projections](tail/) give
 $$
                   26537=1326+21075+4136.
 $$
-Thus the cohomology of $F_3$ at eight slots is zero. For any closed degree-three symbol take a rational section of the image of the projection from cycles to $F_0/F_3$, fixing pivots once. The difference from that section is a closed symbol in $F_3$ and is the bracket of a seven-slot symbol there. Lift the latter by [formula (1)](../four/lift.md) with $d=3$ and add the lift to the [power-seven generator](../#ranks). This prescription retains the forced terms in $F_3$, including both lower relative degrees from transport, the change to $A''_4$ and both terms in $Y''$. It applies to the physical coefficient once the earlier degrees have been removed.
+Thus the cohomology of $F_3$ at eight slots is zero. For any closed degree-three symbol take a rational section of the image of the projection from cycles to $F_0/F_3$, fixing pivots once. The difference from that section is a closed symbol in $F_3$ and is the bracket of a seven-slot symbol there. Lift the latter by [formula (1)](../four/lift.md) with $d=3$ and add the lift to the [power-seven generator](../#ranks). This prescription retains the forced terms in $F_3$, including both lower relative degrees from transport, the change to $A''_4$ and both terms in $Y''$. Apply this to the physical coefficient after the [degree-five reduction](../five/#one-pairing-and-the-full-primitive) and the [degree-four primitive](../four/#the-coupled-bracket).
 
 Run `python3 -IB primary.py | cmp - primary.log` and `python3 -IB tail/replay.py`.
 

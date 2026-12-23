@@ -64,5 +64,20 @@ Thus $H^8(F_2/F_3)=0$. With $H^8(F_3)=0$ this gives $H^8(F_2)=0$. Together the f
 
 For the actual degree-five cycle choose a section of the projection to its one-pairing image on cycles, fixing pivots over the rationals. Its difference from that section is closed in $F_2$. Lift a primitive of the difference modulo $F_3$, subtract its bracket and apply the preceding three steps to the closed remainder. Lift the resulting sum by [formula (1)](../four/lift.md) with $d=5$ and include it in $Z_2$. This preserves the one-pairing projection with all forced higher terms. The [simultaneous change](../#ranks) includes $-d_2Z_2$ at four forms and both terms at power fourteen. The one-field-strength equation remains fixed.
 
+## One pairing and the full primitive
+
+The [joint bracket](low/#coupling-the-first-two-counts) has five ranks beyond the separate bounds. In the two-pairing block keep the larger distinguished excess at least three. Its diagonal outgoing rank is at most $121496-41033=80463$. In the presence of the one-pairing kernel the same rows give $80468$. Thus
+$$
+egin{aligned}
+ dim H^8(F_1/F_3)
+ &le 189543+399143-60342-92622\
+ &qquad{}-129196-306521-(80468-80463)=0.
+end{aligned}
+$$
+Since $H^8(F_3)=0$ and the zero-pairing quotient is empty, the full degree-five symbol is exact at eight vector slots. Equivalently, the [five normalized evaluations](low/detect.md) vanish on every cycle that lifts to both pairing counts.
+
+For the changed physical coefficient solve the joint bracket for a seven-slot primitive modulo $F_3$. Lift it, subtract its bracket and solve the remainder successively at three, four and five pairings. On each image fix a rational right inverse by independent columns. Apply the [two-form lift](../four/lift.md) to the sum, with $d=5$. The denominator of (1) there is $4cdot7=28$. Subtract the entire $d_0$ differential of that lift. The result is closed and has degree at most four in $k$. Include the lift in the [same generator](../#ranks), retaining its four-field-strength term and the full change at power fourteen.
+
 Run `python3 -IB primary.py | cmp - primary.log` and `python3 -IB high/replay.py | cmp - high/verify.log` from this directory. For the three-pairing test use `python3 -IB low/replay.py --pair 7 3` and `python3 -IB low/replay.py --pair 8 3`.
 For two pairings use the same two commands with final argument `2`.
+For one pairing use `python3 -IB low/replay.py --pair 7 1` and `python3 -IB low/replay.py --joint`.

@@ -121,6 +121,8 @@ struct History {
   }
 };
 
+#include "crossed.hpp"
+
 struct Stream {
   int h, dist, got = 0, total = 0;
   Dims all;
@@ -132,8 +134,75 @@ struct Stream {
     high = 12;
     all = dims(5, d, h == 8);
   }
+  Stream *one = nullptr;
+  void connect(Stream &single) {
+    assert(h == 8 && dist == 2 && single.h == 8 && single.dist == 1);
+    assert(single.K.rows() == 64 && single.K.first == 0 &&
+           single.total == 189543 && single.got == 129196);
+    single.K.merge();
+    one = &single;
+  }
+  void initial() {
+    assert(one && K.layers.empty() && total == 0);
+    int n = one->K.rows();
+    Matrix identity(n, n);
+    for (int j = 0; j < n; j++)
+      identity.a[j][j] = 1;
+    K.append(0, std::move(identity));
+    total = n;
+  }
+  map<Shape, Restricted> cache;
+  Matrix cross(const Shape &s, const Plans &actions, const vector<Waves> &waves,
+               int d) {
+    assert(one && s.r == 2);
+    int n = waves.size();
+    Matrix R(one->K.rows(), n);
+    Shape target = s;
+    // Always evaluate the full polarization of the fused slot.
+    // The second marked slot can now be among ordinary source slots.
+    target.r = 0;
+    for (auto &b : one->bases) {
+      Shape src = b;
+      src.flag = -1;
+      if (!actions.count(src))
+        continue;
+      Matrix X(b.cols.size(), n);
+      Families cases;
+      if (d < 0)
+        cases[{-1, -1}] = actions.at(src);
+      else
+        cases = restrict_plan(s, actions.at(src), d);
+      for (auto &[tag, seq] : cases) {
+        auto [active, source] = tag;
+        if (active != source)
+          cache[b].enter(b, active, source);
+        if (s.flag < 0 || s.flag == 2)
+          diff(b, target, seq, X, 0, 0, n, waves);
+        else
+          for (int z = 1; z >= (s.flag == 1 ? -1 : 1); z -= 2) {
+            auto terms = seq;
+            auto v = waves;
+            for (auto &w : v)
+              w = shifted(s, w, z);
+            if (s.flag == 1)
+              for (auto &t : terms)
+                t.s = md(t.s * z * inv(2));
+            diff(b, target, terms, X, 0, 0, n, v);
+          }
+        if (active != source)
+          cache[b].leave(b, active, source);
+      }
+      add_product(R, one->K.layers.front().L, one->start.at(b), X, 0);
+    }
+    return R;
+  }
+
   map<Shape, vector<Shape>> earlier;
   void push(Group g, bool layoutOnly = false) {
+    if (one) {
+      assert(!g.cut && K.first == 0 && K.rows() && g.keep);
+      assert(K.layers.front().begin == 0 && K.layers.front().prev == 0);
+    }
     if (g.cut)
       K.clear(total);
     int before = total;
@@ -195,12 +264,31 @@ struct Stream {
       Matrix T(cols, rows);
       int cursor = 0;
       for (auto [s, num] : tests) {
+        cache.clear();
         auto p = plans(s);
+        auto plan1 = one ? crossed(s) : Plans{};
         for (int t = 0; t < num; t += TILE) {
           int len = min(TILE, num - t);
           vector<Waves> waves(len);
           for (auto &w : waves)
             w = sample(s);
+          Matrix side(0, len);
+          if (one) {
+            int d = 0;
+            int ones = count_if(s.x.begin(), s.x.begin() + s.l(),
+                                [](int j) { return j == 1; });
+            if (ones < 5) {
+              bool vary = (t / TILE) % 4 == 1;
+              if (vary == (ones >= 4))
+                d = s.l() - 1;
+            }
+            if (g.name() == "6to8" || g.name() == "14")
+              d = -1;
+            if (d >= 0)
+              for (auto &w : waves)
+                singleton(w, s, d);
+            side = cross(s, plan1, waves, d);
+          }
           Matrix reduced(0, len);
           auto apply = [&](const Layer *layer, Matrix &partial) {
             for (auto &b : bases) {
@@ -242,6 +330,10 @@ struct Stream {
             Matrix partial(layer.L.rows(), len);
             if (layer.prev)
               add_product(partial, layer.L, 0, reduced, 0);
+            else if (one) {
+              assert(layer.begin == 0);
+              add_product(partial, layer.L, 0, side, 0);
+            }
             apply(&layer, partial);
             reduced = std::move(partial);
           }
@@ -255,6 +347,7 @@ struct Stream {
         }
         cursor += num;
       }
+      cache.clear();
       assert(cursor == cols);
       rk = T.rank(g.keep ? &next : nullptr).size();
     }

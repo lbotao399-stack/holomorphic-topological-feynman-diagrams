@@ -399,6 +399,10 @@ struct Basis : Shape {
     assert(h() == H);
     prepare();
     for (auto const &c : cols) {
+      if (c.empty()) {
+        offset++;
+        continue;
+      }
       alignas(16) unsigned short sums[W]{};
       for (size_t u = 0; u < c.size(); u += 4095) {
         size_t e = min(c.size(), u + 4095);
