@@ -19,7 +19,13 @@ using I = uint64_t;
 using C = uint32_t;
 using V = vector<C>;
 using M = vector<V>;
+#ifdef MIXED_TRACE_THREE
+constexpr C p = 251;
+constexpr int last_degree = 26;
+#else
 constexpr C p = 1000003;
+constexpr int last_degree = 28;
+#endif
 C prod(I a, I b) { return a * b % p; }
 C power(C a, int n) {
   C v = 1;
@@ -45,7 +51,7 @@ void initialize() {
   C x;
   cin >> x;
   assert(x == p);
-  for (int n = 4; n <= 28; n++) {
+  for (int n = 4; n <= last_degree; n++) {
     int m, b;
     cin >> m >> b;
     assert(n == m && b == (n + 1) / 2);
@@ -76,7 +82,7 @@ void initialize() {
         z.d = prod(c2 + p - 1, inv(3));
         z.disc = prod(c2 + p - 4, inv(3)); // Delta in mixed-top.md
         z.trace = inv(prod(c2 + p - 1, 3));
-        for (int n = 4; n <= 28; n++) {
+        for (int n = 4; n <= last_degree; n++) {
           int m = phi[n].size();
           z.f[n].resize(m, V(m));
           for (int a = 0; a < m; a++)
@@ -209,6 +215,9 @@ struct Profile {
 };
 #include "mixed-trace-next.hpp"
 #include "mixed-trace-pair.hpp"
+#ifdef MIXED_TRACE_THREE
+#include "mixed-trace-three.hpp"
+#else
 int main(int argc, char **argv) {
   assert(argc == 1 || argc == 2 || (argc == 3 && string(argv[1]) == "--pairs"));
   ios_base::sync_with_stdio(false);
@@ -259,3 +268,4 @@ int main(int argc, char **argv) {
   if (argc == 2)
     first_transition(argv[1]);
 }
+#endif

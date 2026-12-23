@@ -15,8 +15,8 @@ void readall(const char *path) {
   depth = read();
   upper = read();
   int nt = read();
-  assert(depth == 6 && upper == 27);
-  assert(nt == 28);
+  assert(depth == (p == 251 ? 5 : 6) && upper == (p == 251 ? 26 : 27));
+  assert(nt == (depth + 1) * (depth + 2) / 2);
   for (int i = 0; i < nt; i++) {
     int a = read(), b = read();
     assert(a >= 0 && b >= 0 && a + b <= depth);

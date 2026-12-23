@@ -76,6 +76,10 @@ done
     python3 -IB mixed-trace.py --pairs > "$out/paired"
     python3 -IB mixed-trace-pair.py > "$out/passive"
     "$out/trace" --pairs "$out/passive" < "$out/paired" | cmp - mixed-trace-pair.log
+    "${CXX:-c++}" -std=c++20 -O3 -DMIXED_TRACE_THREE mixed-trace.cpp -o "$out/trace3"
+    python3 -IB mixed-trace.py --three > "$out/rows3"
+    python3 -IB mixed-trace-pair.py --three > "$out/passive3"
+    "$out/trace3" "$out/passive3" < "$out/rows3" | cmp - mixed-trace-three.log
 )
 printf 'first five signed degrees on the noncubes verified\n'
 bash quadratic/cube-support.sh > "$out/cube-support.log"

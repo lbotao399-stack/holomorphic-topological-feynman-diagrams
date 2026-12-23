@@ -8,7 +8,8 @@ from runpy import run_path
 from flint import fmpq, nmod_poly
 
 kg = run_path(str(Path(__file__).with_name("singular-transition.py")))["KG"]
-prime = 1000003
+three = sys.argv[1:] == ["--three"]
+prime = 251 if three else 1000003
 assert all(prime % i for i in range(2, isqrt(prime) + 1))
 
 
@@ -51,10 +52,10 @@ def profiles(excess, smallest=1):
             yield (i + 3,) + tail
 
 
-assert sys.argv[1:] in ([], ["--pairs"])
+assert sys.argv[1:] in ([], ["--pairs"], ["--three"])
 pairs = len(sys.argv) == 2
 print(prime)
-for n in range(4, 29):
+for n in range(4, 27 if three else 29):
     covariants(n)
 for u in (1, 2):
     for r in range(1, 16):
@@ -63,6 +64,8 @@ for u in (1, 2):
             for profile in profiles(excess):
                 k = len(profile)
                 level = 17 + 2 * (k - r - s - u)
-                if level >= 3 and (k <= 2 if pairs else level <= 11):
+                if level >= 3 and (
+                    k == 3 if three else (k <= 2 if pairs else level <= 11)
+                ):
                     assert 1 <= k <= 25 and max(profile) <= 28
                     print(k, *profile, r, s, u, level)

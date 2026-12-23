@@ -9,7 +9,12 @@ from runpy import run_path
 
 from flint import nmod_mat
 
-binary_rows = run_path(str(Path(__file__).with_name("mixed-trace-next.py")))
+assert sys.argv[1:] in ([], ["--three"])
+three = sys.argv[1:] == ["--three"]
+binary_rows = run_path(
+    str(Path(__file__).with_name("mixed-trace-next.py")),
+    init_globals={"trace_prime": 251 if three else 1000003},
+)
 P = binary_rows["P"]
 Y = binary_rows["Y"]
 binary = binary_rows["binary"]
@@ -19,8 +24,8 @@ bracket = binary_rows["bracket"]
 integral = binary_rows["integral"]
 evaluate = binary_rows["evaluate"]
 
-depth = 6
-upper = 27
+depth = 5 if three else 6
+upper = 26 if three else 27
 terms = [
     (a, b)
     for m in range(2 * depth + 1)
@@ -171,7 +176,7 @@ def main_full():
     roots = defaultdict(list)
     for c in range(P):
         j = c * (3 - c * c) % P
-        if 2 < j < 1000:
+        if 2 < j < min(P - 2, 1000):
             roots[j].append(c)
     values = sorted(j for j, v in roots.items() if len(v) == 3)[:37]
     assert len(values) == 37

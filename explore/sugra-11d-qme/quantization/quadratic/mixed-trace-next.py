@@ -8,7 +8,7 @@ from runpy import run_path
 from flint import fmpq, nmod_mat, nmod_poly
 
 binary = run_path(str(Path(__file__).with_name("singular-transition.py")))
-P = 1000003
+P = globals().get("trace_prime", 1000003)
 Y = nmod_poly([0, 1], P)
 
 
