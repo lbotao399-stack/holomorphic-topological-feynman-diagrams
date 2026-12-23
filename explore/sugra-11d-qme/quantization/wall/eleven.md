@@ -112,3 +112,20 @@ $$
                               \qquad(h\le5).
 $$
 In particular the next test needs the projection of $W$ itself through five. The calculation above does not require the projection to descend through arbitrary finite-rank relations.
+
+## The eleven-current projection and the bulk term
+
+Use the [eleven-current calculation](paths/four-spin/next-projection.md). Make its closed tenth bulk change first, including the spin metric completion, and recompute the eleventh defects. The change removes precisely the metric classes with nine or more factors from the pure tenth coefficient. It leaves the ninth pair, the four-spinor source and the solved tenth bulk equation unchanged. The last outgoing condition for the nine-factor change is at seven vectors, within (3). Apply the one- and three-vector reduction and the two preceding sections to these new defects.
+
+Let $U_{11}$ be a formal primitive for the projection of $W$ onto eleven metric factors through five vectors. Its existence uses the independent operator calculation with both special loops. The six-vector correction gives $\pi_{11}W'=\pi_{11}W$ through five. Projecting the corrected equation gives
+$$
+           d\big(\pi_{11}\widetilde H+U_{11}\big)
+                              =-\Phi_D(R_{11,5}).
+$$
+There are no further vector degrees in this identity. In fact a product of eleven cyclic Lie-degree-two factors has at least twenty-two skew arguments, so a degree-twenty-seven output has at most five vectors.
+
+By the [free-current comparison](projection.md#returning-to-the-bulk) the image of the bulk term on eleven independent closed two-forms is exact. The current normalization is fixed by the wall pairing. The map retains the full closed-form jets, including constants. It follows that the eleventh bulk correction has a component on four positive vector jets and eleven closed two-forms whose $d_0$ is $-R_{11,5}$. Add it with that sign. The operation $d_2$ raises determinant order by one and every higher insertion raises it as well. Together with the first two components this solves the simultaneous bulk truncation
+$$
+                      n\le11,\qquad m\le12 .
+$$
+No eleventh wall counterterm on unrestricted exceptional gauge fields is required for this conclusion. The [physical matching](../sixth.md#matching-the-two-higher-primitives) is performed on this same truncation.

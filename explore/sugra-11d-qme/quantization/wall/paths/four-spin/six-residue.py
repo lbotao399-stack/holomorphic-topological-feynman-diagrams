@@ -35,7 +35,14 @@ for p in range(14):
                 if i <= 10 and k % 4 == 2:
                     assert k >= 14
                     traces.add(k)
-print("tail from", threshold, "finite assignments", checked, "uncut degrees", sorted(traces))
+print(
+    "tail from",
+    threshold,
+    "finite assignments",
+    checked,
+    "uncut degrees",
+    sorted(traces),
+)
 # At least one positive current leaves at most eleven skew letters.
 # Count active singletons, perpendicular odd words, other open paths.
 profiles = set()
