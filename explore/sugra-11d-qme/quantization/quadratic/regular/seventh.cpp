@@ -3,8 +3,9 @@
 #define REGULAR_LIBRARY
 #include "regular.cpp"
 struct Seventh : Transfer {
-  bool nested, shortRows = false;
-  int cutoff, positive, partitioned, blockLimit = 0;
+  bool nested, shortRows = false, byLength = false;
+  int cutoff, positive, partitioned, blockLimit = 0, fullSide = 0;
+  bool finalSide(int u) const { return !fullSide || (u == 0 ? fullSide > 0 : fullSide < 0); }
   int64_t cap;
   map<array<int, 3>, array<int, 3>> details;
   auto &cell(Cell &c) { return details[{c.L, -c.p, c.b}]; }
@@ -60,11 +61,14 @@ struct Seventh : Transfer {
   Seventh(Profile p, int direct, int depth, int64_t limit, int cut, int pos, int parts,
           int first, int last)
       : nested(depth), cutoff(cut), positive(pos), partitioned(parts), cap(limit) {
+    byLength = depth == 2;
     rf = p;
-    side = direct;
+    fullSide = direct;
+    side = byLength ? 0 : direct;
     lowerD = first;
     upperD = last;
-    ck(p.basic && p.mode == 0 && abs(direct) <= 1 && (depth == 0 || depth == 1));
+    ck(p.basic && p.mode == 0 && abs(direct) <= 1 &&
+       (depth == 0 || depth == 1 || depth == 2));
     ck(cut >= 0 && pos >= 0 && pos <= 1 && parts >= 0 && parts <= 1);
     ck(first >= 0 && first <= last && last <= 20);
     ck((first == 0 && last == 20) || (p.lo == p.hi && p.pmin == p.pmax));
@@ -119,6 +123,7 @@ struct Seventh : Transfer {
     cout << "dims " << N[0] << " " << N[1] << " " << N[2] << endl;
   }
 #include "seventh-nested.hpp"
+#include "seventh-length.hpp"
   int flatGain(int u, int width) {
     int n = free.size();
     if (!n)
@@ -162,29 +167,47 @@ struct Seventh : Transfer {
       for (int u = 0; u < 2; u++)
         if (want(u)) {
           all[u].resize(N[2 * u]);
-          generate(u);
+          generate(u, byLength && !finalSide(u));
         }
-      if (!side)
+      if (!fullSide)
         probes();
       for (auto &z : basis)
         Basis{}.swap(z);
       if (nested)
         prepareBlocks(width);
     }
+    if (byLength && !free.empty())
+      prepareLengths(width);
+    if (byLength && fullSide) {
+      for (int u = 0; u < 2; u++)
+        if (!finalSide(u)) {
+          Packed{}.swap(all[u]);
+          Packed{}.swap(aux[u]);
+          V{}.swap(chosen[u]);
+          for (auto &c : cells)
+            vector<Step>{}.swap(c.steps[u]);
+          for (auto &r : blocks)
+            r.sub[u] = Border{};
+          for (auto &r : lengths)
+            r.sub[u] = Border{};
+        }
+    }
     int q[2] = {0, 0};
     for (int u = 0; u < 2; u++)
-      if (want(u))
-        q[u] = nested ? nestedGain(u, width) : flatGain(u, width);
+      if (finalSide(u))
+        q[u] = byLength ? lengthGain(u, width)
+                        : (nested ? nestedGain(u, width) : flatGain(u, width));
     cout << "extra " << q[0] << " " << q[1] << " remain " << int(free.size()) - q[0] - q[1]
          << endl;
-    for (auto &[a, c] : details)
-      if (c[0]) {
-        int left = c[0] - c[1] - c[2];
-        ck(left >= 0);
-        if (left)
-          cout << "part " << a[0] << " " << -a[1] << " " << a[2] << " " << c[0] << " " << c[1]
-               << " " << c[2] << " " << left << endl;
-      }
+    if (!byLength)
+      for (auto &[a, c] : details)
+        if (c[0]) {
+          int left = c[0] - c[1] - c[2];
+          ck(left >= 0);
+          if (left)
+            cout << "part " << a[0] << " " << -a[1] << " " << a[2] << " " << c[0] << " "
+                 << c[1] << " " << c[2] << " " << left << endl;
+        }
     for (auto &[l, c] : counts) {
       int left = c[0] - c[1] - c[2];
       ck(left >= 0);
@@ -193,6 +216,7 @@ struct Seventh : Transfer {
     }
   }
 };
+#ifndef SEVENTH_LIBRARY
 int main(int argc, char **argv) {
   ck(argc >= 6 && argc <= 19);
   auto arg = [&](int i, int d) { return argc > i ? stoi(argv[i]) : d; };
@@ -212,3 +236,4 @@ int main(int argc, char **argv) {
   d.compute(width);
   cerr << "end " << peak() << " " << elapsed() << endl;
 }
+#endif

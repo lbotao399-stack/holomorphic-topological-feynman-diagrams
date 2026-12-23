@@ -9,7 +9,7 @@ case "$(uname)" in
   *) if [ -n "${CBLAS_LIBS:-}" ]; then flags=(-DMIXED_PANEL_CBLAS $CBLAS_LIBS); fi;;
 esac
 export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-for target in seventh-test seventh; do
+for target in seventh-test seventh seventh-stream; do
   "${CXX:-c++}" -std=c++20 -O3 -Wall -Wextra "$target.cpp" "${flags[@]}" -o "$dir/$target"
 done
 "$dir/seventh-test"
@@ -20,3 +20,5 @@ for opt in '0 60000000' '1 60000000' '1 0' '1 60000000 0 1 1 0 20 300 1'; do
   cmp "$dir/ref" "$dir/current"
 done
 cat "$dir/ref"
+python3 -IB seventh-stream-test.py "$dir/seventh" "$dir/seventh-stream" > "$dir/compare"
+cmp seventh-stream-test.log "$dir/compare"

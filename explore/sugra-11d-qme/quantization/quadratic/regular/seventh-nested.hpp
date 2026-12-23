@@ -8,7 +8,7 @@ struct Region {
 };
 vector<Region> blocks;
 struct SolveWork {
-  vector<Tiny> x, rhs;
+  vector<Tiny> x, rhs, force;
   Tiny done, empty;
   vector<Batch> stack;
   int n, mid;
@@ -49,6 +49,8 @@ void solveSteps(int u, Region const &r, SolveWork &w, bool local) {
       for (auto e : all[u][t.j])
         if (int(e.i) >= N[1] || levels[1][e.i] != h)
           b.add(e.a, w.value(e.i, 0, local));
+      if (!w.force.empty())
+        b.add(1, w.force[t.j]);
       for (auto e : t.lower)
         b.add(e.a, w.rhs[e.i]);
       b.emit(w.rhs[t.j]);
@@ -93,6 +95,8 @@ bool project(int u, int first, int past, SolveWork &w, bool local, int rows, V c
       continue;
     for (auto e : all[u][j])
       b.add(e.a, w.value(e.i, 0, local));
+    if (!w.force.empty())
+      b.add(1, w.force[j]);
     if (!b.finish())
       continue;
     ck(!chosen[u][j]);

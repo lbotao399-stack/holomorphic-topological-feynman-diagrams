@@ -47,6 +47,12 @@ printf 'seventh-order repeated root and both Laurent eliminations verified\n'
     done
     bash seventh-test.sh > "$out/regular.log"
     cmp seventh-test.log "$out/regular.log"
+    for script in seventh-nine seventh-eleven; do
+        bash "$script.sh" > "$out/regular.log"
+        cmp "$script.log" "$out/regular.log"
+    done
+    python3 -IB seventh-coefficients.py > "$out/regular.log"
+    cmp seventh-coefficients.log "$out/regular.log"
     for test in stage physical all rotation insertion lower bianchi; do
         bash "test_$test.sh" > "$out/regular.log"
         cmp "test_$test.log" "$out/regular.log"

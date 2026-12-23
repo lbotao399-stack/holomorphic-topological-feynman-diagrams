@@ -85,6 +85,7 @@ struct Batch {
   }
 };
 struct Transfer {
+  bool landing = false;
   Profile rf;
   array<Basis, 3> basis;
   V levels[3];
@@ -207,7 +208,7 @@ struct Transfer {
     cout << "diagonal " << rc[0] << " " << rc[1] << " remain " << free.size() << endl;
   }
 
-  void generate(int u) {
+  void generate(int u, bool sameLength = false) {
     unordered_map<u16string_view, int> ids;
     unordered_map<Word, int, Hash> extra[2];
     ids.reserve(N[u + 1]);
@@ -222,6 +223,12 @@ struct Transfer {
     vector<Node> work;
     int64_t nz = 0;
     auto expand = [&](int origin, Word const &w, bool source, bool y, int radial) {
+      if (sameLength) {
+        // The exterior second-index sum equals L+M on a terminal or
+        // auxiliary word. Impose zero budget at every node.
+        d.r.hi -= d.budget(w);
+        ck(!d.budget(w));
+      }
       int dest = radial;
       Col col;
       auto add = [&](Word t, bool yy, int c) {
@@ -253,13 +260,22 @@ struct Transfer {
         }
         if ((lowerD || upperD < 20) && (db(t) < lowerD || db(t) > upperD))
           return;
+        if (landing) {
+          int len = signedlen(t, rf.n + u);
+          if (u ? len != rf.hi : len <= rf.lo)
+            return;
+        }
         auto f = ids.find(t);
+        if (landing && !u && f == ids.end())
+          return; // zero row in the active kernel
         if (f == ids.end()) {
           cerr << show(w) << " -> " << show(t) << " " << c << endl;
           ck(false);
         }
         int k = f->second;
         ck(cells[levels[u + 1][k]].radial == dest);
+        if (sameLength)
+          ck(cells[levels[u + 1][k]].L == d.r.hi);
         if (source)
           ck(levels[u][origin] <= levels[u + 1][k]);
         col.emplace_back(k, c);
