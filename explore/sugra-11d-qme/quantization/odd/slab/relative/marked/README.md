@@ -60,6 +60,8 @@ $$
 $$
 Under the indicated substitution $D$ is the quadratic vector replacement $d_2$. This implements the [simultaneous generator change](../../../retained.md) while preserving the zero pure-vector coefficient. Higher relative-degree primitives could give further identifications. For an extendible coefficient the next equation $d_0 A_4=-d_2 A_2$ forces the image of $[DK]$ after the substitution into four forms to vanish. Injectivity of this particular substitution on cohomology is not assumed.
 
+The [two-term translation lift](connecting.md) splits off the scalar classes detected by integration. If the four-index strict group at eight slots vanishes, the remaining quotient by pure-vector changes is the simultaneous kernel of integration and the total gradient on the five-index strict group at nine slots. The induced [change at fourteen](connecting.md#return-to-the-physical-coefficient) includes the term at a single field strength.
+
 ## Support of the marked-vector test
 
 Write $Y_0$ for the constant vector and $B$ for the matrix of its first Taylor derivative, with trace zero. For $W=10$ and $m=1,2$ the absolute and relative cohomologies are supported at $Y_0=0$. The locus there with $\operatorname{rank} B\le3$ contributes no support below degree fourteen, counting all support shifts in $p$. Thus restricting the supported calculation to $\operatorname{rank} B\ge4$ gives an isomorphism in degree twelve and an injection in degree thirteen.
