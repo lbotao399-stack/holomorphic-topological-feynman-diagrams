@@ -38,6 +38,7 @@ struct Step {
 };
 struct Cell {
   int radial, L, p, b, offset[3], size[3];
+  int gp = 0, ranks[2] = {};
   vector<Step> steps[2];
   vector<int> free;
 };
@@ -94,6 +95,9 @@ struct Transfer {
   Packed all[2], aux[2];
   array<V, 2> chosen;
   map<int, array<int, 3>> counts;
+  int lowerD = 0, upperD = 20;
+  bool partial = false;
+  Transfer() = default;
   Transfer(Profile p, int side) : rf(p), side(side) {
     ck(p.basic && p.mode == 0);
     map<array<int, 5>, array<Basis, 3>> data;
@@ -139,7 +143,8 @@ struct Transfer {
     auto a = basis[i].begin() + c.offset[i];
     return Basis(a, a + c.size[i]);
   }
-  void factor() {
+  void factor() { factorWith(matrix, INT64_MAX); }
+  template <class Make> void factorWith(Make make, int64_t cap) {
     method = 1;
     dbmode = 1;
     for (auto &c : cells) {
@@ -147,7 +152,7 @@ struct Transfer {
       if (!n)
         continue;
       auto l = slice(0, c), m = slice(1, c), t = slice(2, c);
-      Mat a = matrix(l, m, rf), q = matrix(m, t, rf);
+      Mat a = make(l, m, rf), q = make(m, t, rf);
       product(a, q, c.size[2]);
       Mat b = transpose(q, c.size[2]);
       Mat().swap(q);
@@ -161,6 +166,10 @@ struct Transfer {
         auto x = u.choice(), y = v.choice();
         if (x == INT64_MAX && y == INT64_MAX)
           break;
+        if (u.cost + v.cost + min(x, y) > cap) {
+          partial = true;
+          break;
+        }
         if (x < y || (x == y && u.lc < v.lc)) {
           v.remove_row(u.pi);
           u.step(used, want(0) ? &pair[0] : nullptr);
@@ -179,6 +188,7 @@ struct Transfer {
         int rank = i ? v.rank : u.rank;
         if (want(i))
           ck(rank == int(c.steps[i].size()));
+        c.ranks[i] = rank;
         rc[i] += rank;
         counts[c.L][1 + i] += rank;
       }
@@ -190,15 +200,16 @@ struct Transfer {
       counts[c.L][0] += n;
       ck(u.rank + v.rank + int(c.free.size()) == n);
       if (n > 16000)
-        cerr << "factor " << c.L << " " << c.p << " " << c.b << " " << n << " " << c.free.size()
-             << " " << peak() << " " << elapsed() << endl;
+        cerr << "factor " << c.L << " " << c.p << " " << c.b << " " << n << " "
+             << c.free.size() << " " << peak() << " " << elapsed() << endl;
       ck(peak() < 2400);
     }
     cout << "diagonal " << rc[0] << " " << rc[1] << " remain " << free.size() << endl;
   }
 
   void generate(int u) {
-    unordered_map<Word, int, Hash> ids, extra[2];
+    unordered_map<u16string_view, int> ids;
+    unordered_map<Word, int, Hash> extra[2];
     ids.reserve(N[u + 1]);
     for (int i = 0; i < N[u + 1]; i++)
       ck(ids.emplace(basis[u + 1][i], i).second);
@@ -240,6 +251,8 @@ struct Transfer {
           t.erase(l);
           t[0] = 0;
         }
+        if ((lowerD || upperD < 20) && (db(t) < lowerD || db(t) > upperD))
+          return;
         auto f = ids.find(t);
         if (f == ids.end()) {
           cerr << show(w) << " -> " << show(t) << " " << c << endl;
@@ -296,8 +309,8 @@ struct Transfer {
       }
     }
     ck(work.size() == aux[u].size());
-    cerr << "maps " << u << " " << nz << " " << work.size() << " " << peak() << " " << elapsed()
-         << endl;
+    cerr << "maps " << u << " " << nz << " " << work.size() << " " << peak() << " "
+         << elapsed() << endl;
   }
   V probe(int u, mt19937 &rng) const {
     V x(N[1] + aux[u].size()), a(aux[u].size());
@@ -336,7 +349,7 @@ struct Transfer {
       ck(!c);
     }
   }
-  void tile(int u, int start, int n, vector<Tiny> &r) {
+  template <class Box> void tile(int u, int start, int n, Box &r) {
     vector<Tiny> values(N[1] + aux[u].size()), rhs(N[2 * u]);
     int top = levels[1][free[start + n - 1]], bottom = levels[1][free[start]];
     for (int k = 0; k < n; k++) {
@@ -412,7 +425,8 @@ struct Transfer {
       ck(!chosen[u][j]);
       for (int k = 0; k < n; k++)
         if (b.buf[k])
-          ck(u ? h > levels[1][free[start + k]] : h < levels[1][free[start + k]]);
+          ck((partial && h == levels[1][free[start + k]]) ||
+             (u ? h > levels[1][free[start + k]] : h < levels[1][free[start + k]]));
       for (int k = 0; k < 5; k++) {
         auto &g = p[i[k]];
         if (times[i[k]]++ == 32000) {
@@ -435,7 +449,8 @@ struct Transfer {
     vector<Tiny> r(n + 64, Tiny(n));
     for (int i = 0; i < n; i += width) {
       tile(u, i, min(width, n - i), r);
-      cerr << "tile " << u << " " << i << " " << n << " " << peak() << " " << elapsed() << endl;
+      cerr << "tile " << u << " " << i << " " << n << " " << peak() << " " << elapsed()
+           << endl;
       ck(peak() < 2500);
     }
     vector<Tiny> piv(n);
@@ -488,7 +503,8 @@ struct Transfer {
     for (auto &[l, c] : counts) {
       int left = c[0] - c[1] - c[2];
       ck(left >= 0);
-      cout << "level " << l << " " << c[0] << " " << c[1] << " " << c[2] << " " << left << endl;
+      cout << "level " << l << " " << c[0] << " " << c[1] << " " << c[2] << " " << left
+           << endl;
     }
   }
 };
@@ -510,6 +526,7 @@ void coeffs(int limit) {
           }
       }
 }
+#ifndef REGULAR_LIBRARY
 int main(int argc, char **argv) {
   if (argc == 3 && string(argv[1]) == "--coefficients") {
     coeffs(stoi(argv[2]));
@@ -530,9 +547,11 @@ int main(int argc, char **argv) {
   }
   if (argc > 13) {
     variation_count = stoi(argv[13]);
-    ck(variation_count == 1 && p.n == 6 && p.T == 7 && p.h == 1 && p.hi >= 30);
+    ck(variation_count == 1 && p.n == 6 && p.hi >= 30 &&
+       ((p.T == 7 && p.h == 1) || (p.T == 11 && p.h == -3)));
   }
   Transfer tc(p, side);
   tc.run(width);
   cerr << "end " << peak() << " " << elapsed() << endl;
 }
+#endif
