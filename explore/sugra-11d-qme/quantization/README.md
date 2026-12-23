@@ -270,6 +270,10 @@ At each order range use four successive tests of equal credit. Each requires a s
 | 3 | $(a,b,c)\ne(0,0,0)$ |
 | 4 | Every quadratic jet, including zero |
 
+### Inside the third test at seventh order
+
+Keep the third test worth $0.025$ and the fourth worth a further $0.025$. On the [regular frame](quadratic/regular/puncture.md) the restriction of the same physical residual to the whole transverse-rank-three open is detected with both parameters regular. Use the [closed generators](quadratic/regular/cube.md) in descending degree. The degree-nine projection is already zero and receives no new credit. For test 3 reserve $0.005$ for eliminating the entire degree-seven component in this frame, and $0.005$ for eliminating the degree-five component after projection off the degree-seven and degree-nine generators. These two components may be checked independently with the same lower choice. Each includes every exterior count and every higher jet. The last $0.015$ requires completion of test 3, including the compatible supported lift for the union of opens. A direct proof of test 3 receives its balance once. A proof of vanishing on the whole regular frame with compatible descent completes both tests.
+
 ## The equation at registration
 
 Write $g$ for the cubic coupling, $\hbar$ for the loop parameter, $u=\hbar^2$ and $\lambda$ for the coefficient of the five-field curvature interaction $J$. Use the branch with zero one-loop correction. The [class comparison](../curvature-coupling/third-order/comparison.md) requires
