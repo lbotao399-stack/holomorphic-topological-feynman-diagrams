@@ -1,4 +1,4 @@
-"""Highest mixed pole blocks at weight 55, degree 23, count three.
+"""Highest mixed pole blocks for the three count-three inputs.
 
 Use the Rees embedding with the common parameter suppressed. Every F power
 fixes the Hessian derivative degree in the source and in each target.
@@ -170,22 +170,22 @@ def specs(e, mu, k, s):
                         yield a, b, j, p // 4, h, l, f, (l + h - mu) // 2
 
 
-def allspec(incoming=False):
+def allspec(P, cap, incoming=False):
     for r in range(1, cap + int(incoming) + 2):
         s = P - 3 - r
-        k = P
+        k = P - 4 * joint
         e = cap + 1 - r + int(incoming)
         if s < 0:
             continue
         for step in range(1 if incoming else 2):
-            mu = r + 1 - int(incoming) + 2 * step
+            mu = r + 1 + 2 * joint - int(incoming) + 2 * step
             for item in specs(e, mu, k, s):
                 yield r, step, *item
 
 
 def columns(sp):
     for r, step, a_, b_, j, k, h, l, f, m in sp:
-        g = d**a_ * I**b_ * J**j * Delta ** (k - df)
+        g = d**a_ * I**b_ * J**j * Delta**k
         z = trans(g, h, f, l, m) * F ** (r - 1)
         if step:
             z = R(z)
@@ -198,29 +198,49 @@ def restrict(p):
     return p.subs(sub) + c * S(p).subs(sub)
 
 
-def reduce_basis():
+def restricted_matrix(zlist):
+    # Each column consists of one or two restricted polynomials.
     prime = 1000003
     mon = {}
+    for pair in zlist:
+        for j, z in enumerate(pair):
+            for t in z.monoms():
+                mon.setdefault((j, t), len(mon))
+    a = nmod_mat(len(mon), len(zlist), prime)
+    for i, pair in enumerate(zlist):
+        for j, z in enumerate(pair):
+            for t, v in z.terms():
+                a[mon[j, t], i] = int(v.p) * pow(int(v.q), -1, prime) % prime
+    return a
+
+
+def reduce_basis(chi, phi, ws):
     zlist = []
     for z in columns(phi):
         assert not S(z)
-        zlist.append(restrict(U(z)))
-    inputs = list(columns(chi))
-    for z in inputs:
+        p = U(z)
+        # Coordinates (x(U), w minus the particular solution for x).
+        w = V(z).subs({"F": 0}) - w0(qs(p)) if joint else zero
+        assert not S(w)
+        zlist.append((restrict(p), restrict(w)))
+    inputs = []
+    for z in columns(chi):
         assert not S(S(z))
-        zlist.append(restrict(z))
-    for z in zlist:
-        for t in z.monoms():
-            mon.setdefault(t, len(mon))
-    a = nmod_mat(len(mon), len(zlist), prime)
-    for i, z in enumerate(zlist):
-        for t, v in z.terms():
-            a[mon[t], i] = int(v.p) * pow(int(v.q), -1, prime) % prime
-    a, rank = a.rref()
-    assert rank == len(chi)
+        inputs.append((z, zero))
+        zlist.append((restrict(z), zero))
+    for z in columns(ws):
+        assert not S(z)
+        inputs.append((zero, z))
+        zlist.append((zero, restrict(z)))
+    projected = None
+    if joint and cap == 4:
+        projected = restricted_matrix([(p,) for p, _ in zlist[: len(phi)]]).rank()
+        assert restricted_matrix(zlist[-len(ws) :]).rank() == len(ws)
+    a, rank = restricted_matrix(zlist).rref()
+    assert rank == len(chi) + len(ws)
     pivs = [next(j for j in range(len(zlist)) if a[i, j]) for i in range(rank)]
     remain = [inputs[j - len(phi)] for j in pivs if j >= len(phi)]
-    return remain, rank - len(remain)
+    return remain, rank - len(remain), projected
 
 
 def kernel(xs, results):
@@ -237,10 +257,10 @@ def kernel(xs, results):
             key = (j, f.monomial(0))
             c = f.leading_coefficient()
             if key not in pivots:
-                pivots[key] = (x / c, [f / c for f in row])
+                pivots[key] = (tuple(g / c for g in x), [f / c for f in row])
                 break
             v, b = pivots[key]
-            x = x - c * v
+            x = tuple(g - c * h for g, h in zip(x, v))
             row = [p - c * q for p, q in zip(row, b)]
     return out
 
@@ -258,7 +278,7 @@ def adj(p):
 
 
 def w0(L):
-    # Inverse of shear from weight +1 to -1 in equation (4).
+    # Particular solution of the shear equation at weight +1 or -1.
     z = zero
     for i in range(3, len(L) + 1):
         p = L[i - 1].subs({"F": 0})
@@ -266,12 +286,12 @@ def w0(L):
             continue
         assert not S(p)
         p = R(p)
-        f = Q(i)
+        f = Q(i * (i + 1), i + 1 + 2 * joint)
         for j in range(i + 1):
             z += f * K[i - j, j] * p
             p = R(p)
             if j < i:
-                f *= Q(j + 1, (j + 2) * (i - j))
+                f *= Q(j + 1, (j + 2) * (i + 2 * joint - j))
     assert S(z) == sum(
         (i * (i + 1) * K[i, 0] * L[i - 1].subs({"F": 0}) for i in range(3, len(L) + 1)),
         zero,
@@ -279,10 +299,10 @@ def w0(L):
     return z
 
 
-def prolong(p, second=False):
+def prolong(p, extra, second=False):
     # Equation (4) of mixed-lift.md, including every polynomial remainder.
     L = qs(p)
-    w = w0(L)
+    w = w0(L) + extra
 
     def M(l):
         return (
@@ -372,40 +392,84 @@ def prolong(p, second=False):
             n = i + j
             z += (n - 1) * (i * j + i * (i + 1)) * K[i, 0] * K[j, 0] * L[n - 2]
     yield z
+    # The next two planar brackets, then the (V,C_2) test at F=0.
+    v2p = (Cj(V(p), 0) - V(Cj(p, 0))) / 4
+    d0p = V(Cj(p, 1)) - Cj(V(p), 1)
+    d0 = v2p - U(d2)
+    yield (3 * (V(c2) - Cj(w, 2)) - U(d0) + d0p).subs({"F": 0})
 
 
-def second_constraints(p):
-    row = list(prolong(p, True))
-    assert not any(row[:-2])
-    return row[-2:]
+def second_constraints(pair):
+    row = list(prolong(*pair, True))
+    assert not any(row[:-3])
+    return row[-3:]
 
 
-def run(block, dimensions):
-    global P, cap, df, chi, phi
-    P = block
-    cap = 22 - P
-    chi = list(allspec())
-    phi = list(allspec(True))
-    assert len(chi) == dimensions["shear"]
-    assert len(phi) == dimensions["incoming"]
-    df = min(x[5] for x in chi + phi)
-    candidates, incoming = reduce_basis()
-    res = [P, df, len(chi), incoming]
-    candidates = kernel(candidates, map(adj, candidates))
+def ranks(chi, phi, ws):
+    candidates, incoming, projected = reduce_basis(chi, phi, ws)
+    candidates = kernel(candidates, (adj(p) for p, _ in candidates))
+    res = [incoming, len(candidates)]
+    candidates = kernel(candidates, (list(prolong(*pair)) for pair in candidates))
     res.append(len(candidates))
-    candidates = kernel(candidates, (list(prolong(p)) for p in candidates))
+    candidates = kernel(candidates, (second_constraints(x)[:2] for x in candidates))
     res.append(len(candidates))
     candidates = kernel(candidates, map(second_constraints, candidates))
     res.append(len(candidates))
-    print(*res, flush=True)
+    if projected is not None:
+        # Exact kernel in the p=0 fibre, before dividing by incoming rows.
+        fibre = [(zero, w) for w in columns(ws)]
+        fibre = kernel(fibre, (list(prolong(*pair)) for pair in fibre))
+        fibre = kernel(fibre, map(second_constraints, fibre))
+        leading = incoming + len(candidates) - len(fibre) - projected
+        assert leading >= 0
+        res.extend([projected, len(fibre), leading])
+    return res
+
+
+def weight_one(P, e):
+    # Weight -1 kernel of S with F exponent zero, k=P-3, s=P-4.
+    return sum(
+        n * (forms[e, P - 3 - j, -1 - v] - forms[e, P - 3 - j, -3 - v])
+        for (j, v), n in chars["hessian"](P - 4).items()
+    )
+
+
+def run(t, P, dimensions, previous):
+    global cap
+    cap = 2 * t + 6 * joint - P
+    chi = list(allspec(P, cap))
+    phi = list(allspec(P, cap, True))
+    ws = [(1, 0, *x) for x in specs(cap, 1, P - 3, P - 4)] if joint else []
+    assert len(chi) == dimensions["shear"]
+    assert len(phi) == dimensions["incoming"]
+    assert len(ws) == (weight_one(P, cap) if joint else 0)
+    df = min(x[5] for x in chi + phi + ws)
+    # Reuse ranks only for identical lists after removing common Delta factors.
+    groups = [
+        [(*entry[:5], entry[5] - df, *entry[6:]) for entry in group]
+        for group in (chi, phi, ws)
+    ]
+    if cap not in previous or previous[cap][0] != groups:
+        previous[cap] = groups, ranks(*groups)
+    result = previous[cap][1]
+    print(t, P, df, len(chi), len(ws), *result[:5], flush=True)
+    if len(result) > 5:
+        print("projected_incoming p_zero_fibre leading_bound", *result[5:], flush=True)
 
 
 if __name__ == "__main__":
     chars = run_path(str(Path(__file__).resolve().with_name("mixed-zero.py")))
-    dimensions = chars["blocks"](11, 4, chars["potentials"]())
-    assert all(k <= 22 or v["shear"] == 0 for k, v in dimensions.items())
-    print(
-        "P Delta_power shear incoming_rank_lower after_adjacent after_grade_one after_grade_two_test"
-    )
-    for block in (22, 21, 20, 19, 18):
-        run(block, dimensions[block])
+    forms = chars["potentials"]()
+    for joint in (0, 1):
+        print("D-T", 12 - 4 * joint)
+        print(
+            "T P Delta_power shear free_w incoming_rank_lower "
+            "after_adjacent after_grade_one after_V2 after_C2"
+        )
+        previous = {}
+        for t in [7, 9] if joint else [7, 9, 11]:
+            dimensions = chars["blocks"](t, 4 - 4 * joint, forms)
+            top = 2 * t + 6 * joint
+            assert all(k <= top or v["shear"] == 0 for k, v in dimensions.items())
+            for P in range(top, top - 5, -1):
+                run(t, P, dimensions[P], previous)

@@ -2,15 +2,15 @@
 
 Take $T=11,D=23$ at exterior count three, as after multiplication by $\gamma^2$ in the [joint output test](mixed-one.md#the-cutoff-for-the-joint-output). The [first signed length](mixed-zero.md) is $-1$. For the full classical differential $\partial_0$, the first length can be taken with $P\le20$, where $P$ excludes the rotation pole. At $P=20$ at most **one** leading coefficient remains up to boundaries.
 
-Here are upper bounds at the first nonzero pole after descending from the highest ones. The incoming column is a lower bound on boundary rank. The last three columns are successive dimensions left by the tests, with the incoming pivots removed.
+Here are upper bounds at the first nonzero pole after descending from the highest ones. The incoming column is a lower bound on boundary rank. The last four columns are successive dimensions left by the tests, with the incoming pivots removed. The [joint calculation](mixed-poles.md) specifies the range in which this table also applies to the inhomogeneous input.
 $$
-\begin{array}{c|r|r|r|r|r}
- P&\ker S^2&\text{incoming}&\text{adjacent}&\text{grade one}&\text{grade two test}\\ \hline
-22&1&1&0&0&0\\
-21&9&9&0&0&0\\
-20&38&33&3&2&1\\
-19&142&125&7&3&3\\
-18&478&385&48&25&19
+\begin{array}{c|r|r|r|r|r|r}
+ P&\ker S^2&\text{incoming}&\text{adjacent}&\text{grade one}&V_2&C_2\\ \hline
+22&1&1&0&0&0&0\\
+21&9&9&0&0&0&0\\
+20&38&33&3&2&1&1\\
+19&142&125&7&3&3&3\\
+18&478&385&48&25&19&18
 \end{array}
 $$
 For example the last line concerns a class whose first length has already been reduced below $P=19$. The calculation imposes necessary conditions and does not assert that any remaining coefficient lifts.
@@ -56,6 +56,29 @@ In the second line use $x(S)=0$ and $\ell(S)=\ell(V_2)=0$.
 
 For clarity, one can normalize the first three lengths successively at the same upper pole $P$. At each new length a pole strictly above $P$ has no inhomogeneous source. The regular potential action at $\gamma=0$ cannot send regular jets into the supported linear or quadratic coefficients except for the two translations. For the first two grade increments this follows directly from (1) of the [grade-one calculation](mixed-lift.md#the-binary-actions) and the binary recursion, since a bracket with a regular $H$ followed by integration in $t$ increases binary degree by at least two. For terms using $\gamma$, the only potential actions needed from one length lower in this argument would raise pole order. In fact a coefficient $\gamma^u$ times $m$ regular potentials with a vector of grade $h$ has $m=h+1-2u$ by $e-E$, and effective weight at least $4h-5-6u$. The supported output requires weight at most $-5$. For $u=1$ this allows only $h=1,m=0$, the homogeneous pole term. For $u\ge2$ only $u=2,h=3,m=0$ remains. That term kills both simple and double rotation poles. At the initial length there is only a simple rotation pole and at the next at most a double. Thus the higher poles are removable by the homogeneous vanishing at [grade one](mixed-one.md) and [higher grades](mixed-length.md). At $P$ itself this same argument permits the leading Koszul normalization. The equations with two translations at $P$ then have only the stated correction from $P-1$, since a translation multiplier projects to zero. This justifies (2) without imposing a higher-pole vanishing assumption on the original cocycle.
 
+## The planar equation at $F=0$
+
+Let the grade-two coefficient be evaluated on $H_{3,0}$ and $H_{2,1}$ in the [plane Hamiltonian notation](mixed-anchor.md#normalization-and-the-binary-anchor). Their Hamiltonians are $z^3R$ and $z^2R^2/2$. All the fields in the next four brackets have zero binary integration constant at $t=0$. Thus their brackets there have no vertical component. The planar formula $G_{i,R}G_{j,z}-G_{i,z}G_{j,R}$ gives
+$$
+ [U,V_2]=-H_{3,0},\qquad [V,C_1]=H_{3,0},\qquad
+ [U,H_{3,0}]=6H_{2,1},\qquad [V,C_2]=2H_{2,1}.
+$$
+The translation trace is zero on both new fields. The bracket with $\partial_y$ has no $\partial_y$ component by grade. For $\partial_t$ the binary constant is the $t$ derivative of the field's binary Hamiltonian at zero. With $H_0$ of order at least three in $y$, give $z$ weight two and $y,t$ weight one. For a gauge output of degree $n$ this derivative has weight at least $n-2$ by the [binary recursion](singular-transition.md#the-binary-gauge-action). Normalizing the powers of $z$ preserves this lower bound. Here $n=7,8$, excluding the weight-one constant of $\partial_t$.
+
+Write $\psi$ for this grade-two coefficient, so $\psi(V_2)=v$. The first and third brackets involve no pole correction, since $\ell$ vanishes on both arguments. Thus
+$$
+\begin{aligned}
+ \psi(H_{3,0})&=V_2p-Uv,\\
+ 6\psi(H_{2,1})&=U(V_2p-Uv)-H_{3,0}p .
+\end{aligned}
+$$
+The last bracket has $\ell(C_2)=0$ and $\ell(V)=F$. Eliminating $\psi(H_{2,1})$ and taking the constant term in the independent derivative $F=D_f$ gives
+$$
+ \left[3\big(V\chi(C_2)-C_2w\big)
+              -U(V_2p-Uv)+H_{3,0}p\right]_{F=0}=0 .                \tag{3}
+$$
+The replay uses $4V_2p=C_0(Vp)-V(C_0p)$ and $H_{3,0}p=V(C_1p)-C_1(Vp)$, including the action on $F$ before evaluating (3). This removes one further candidate at $P=18$.
+
 ## Rank calculation
 
 Use the [Rees embedding](mixed-four.md#two-translations-on-all-cubics), writing the images of the derivative variables without their common parameter as
@@ -83,6 +106,6 @@ $$
  \sum_{j=0}^i \frac{(i-j)!}{(j+1)(i-1)!}\,
            K_{i-j,j}R^{j+1}\!\left(q_{i-1}\big|_{F=0}\right).
 $$
-Lowering telescopes and gives $i(i+1)K_{i,0}q_{i-1}|_{F=0}$. The remaining steps are the adjacent equations, [polynomial elimination](mixed-lift.md#polynomial-elimination) and (2).
+Lowering telescopes and gives $i(i+1)K_{i,0}q_{i-1}|_{F=0}$. The remaining steps are the adjacent equations, [polynomial elimination](mixed-lift.md#polynomial-elimination), (2) and (3).
 
 Run `python3 -IB mixed-top.py | cmp - mixed-top.log` with Python FLINT.
