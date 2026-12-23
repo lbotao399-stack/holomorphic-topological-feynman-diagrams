@@ -67,7 +67,15 @@ python3 -IB odd/slab/relative/three/primary.py | cmp - odd/slab/relative/three/p
 python3 -IB odd/slab/relative/three/tail/replay.py
 python3 -IB odd/slab/relative/three/branch/replay.py
 python3 -IB odd/slab/relative/three/low/replay.py
-printf 'relative transport and the recorded degree-three tests verified\n'
+(
+    cd odd/slab/relative/two
+    "${CXX:-c++}" -std=c++20 -O3 -ftrapv threechar.cpp -o "$out/threechar"
+    "$out/threechar" | cmp - threechar.log
+    for test in three-plane checkplanes checkthree; do
+        python3 -IB "$test.py" | cmp - "$test.log"
+    done
+)
+printf 'relative transport, degree three and the three-plane determinant verified\n'
 (cd odd/slab/relative/marked && python3 -IB dimensions.py && python3 -IB resonance.py) > "$out/marked.log"
 cmp odd/slab/relative/marked/verify.log "$out/marked.log"
 (

@@ -110,6 +110,8 @@ At [degree four](four/#the-coupled-bracket) the bracket is exact at eight slots 
 
 At [degree three](three/) the last primary subcomplex is exact on eight slots. The six-active tests supply $4136$ outgoing ranks invisible on the five-active rows.
 
+At [degree two](two/), restricting the polarizations to the common three-plane gives $155542$ coordinates at eight slots. The tests with at most two nonzero third components miss $16$ of these. Their outgoing bracket is injective by the [alternating determinant](two/#outgoing-bracket). Consequently they contribute no independent class on that restriction.
+
 ## Ward tests at fixed momenta
 
 The linear Ward equations alone at generic balanced momenta do not determine the two-form-count coefficient from its pure-vector part at nine or ten inputs. Use the [single-slot operators](../../../../curvature-coupling/third-order/constant-forms/endpoint.md#operators) at unit coupling. In a covector basis $e^1,\ldots,e^5$ take $W=\langle e^1,e^2,e^3\rangle$ and $h_i=(p_i\wedge e^1\wedge e^2\wedge e^3)^\sharp$. The product of form functionals $\alpha_i(h_i)$ is killed by the three operators with two-forms in $\Lambda^2 W$. Apply the other seven basis operators in lexicographic product order. This gives a singlet at nine inputs. At ten inputs append to that product one further odd operator acting with two-forms
