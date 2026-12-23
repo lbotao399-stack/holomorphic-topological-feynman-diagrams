@@ -1,6 +1,6 @@
 # The fourth interval order and the difference of the two currents
 
-This calculation is conditional on having removed the pure-vector coefficient $A_0$ by the [power-seven change](../retained.md). Use the full joint flow on the lower wall and the bulk through determinant four, keeping the induced changes. Denote the resulting two-form coefficient by $A_2$, so this includes $-d_2Z$ if $A_0=d_0Z$. Use $g=1$ and set $t=1$ after separating orders.
+The [power-seven change](../retained.md#the-first-physical-equation) removes the pure-vector coefficient $A_0$. Use the full joint flow on the lower wall and the bulk through determinant four, keeping the induced changes. Denote the resulting two-form coefficient by $A_2$, including $-d_2Z$ from the primitive of $A_0$. Use $g=1$ and set $t=1$ after separating orders.
 
 ## Omission on the two ends
 

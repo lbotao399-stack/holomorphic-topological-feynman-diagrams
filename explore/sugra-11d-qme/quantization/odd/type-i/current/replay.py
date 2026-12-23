@@ -59,7 +59,7 @@ def main():
             ranks[r, h] = rank
             print(line, flush=True)
     # Linear-field degrees through seven are 0,3,5,7.
-    for r in (4, 3, 2):
+    for r in (4, 3, 2, 1):
         for degree in (0, 3, 5, 7):
             h = 7 - r - degree
             if h >= 0:

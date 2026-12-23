@@ -12,7 +12,7 @@ $$
    &=\frac{6}{2^{32}\pi^{20}}\big(\{A_0,A_6\}+\{A_2,A_4\}\big).
 \end{aligned}                                                     \tag{1}
 $$
-Here the bracket is the integrated bulk tree sewing. The identities include the four-loop contact with one curvature insertion. No solution through determinant thirteen is assumed. In particular $A_0=d_0 Z$ would suffice for the first physical equation, whereas deleting $A_0$ alone would leave the self-pair of $A_2$ in the second.
+Here the bracket is the integrated bulk tree sewing. The identities include the four-loop contact with one curvature insertion. No solution through determinant thirteen is assumed. The [first physical equation](#the-first-physical-equation) follows below by removing $A_0$ and retaining the change in $A_2$.
 
 ## Retaining the fourteenth power
 
@@ -50,6 +50,43 @@ $$
 $$
 The $b$ slots are the odd harmonic two-forms on the fivefold. In (2) the two-gauge term may have arbitrary positive gauge jets, with its colour metric removed. The first identity alone allows the gravitational substitution in a term linear in $b$. Thus it does not say that $A_0$ is a vector boundary.
 
-One sufficient test uses the two-gauge quotient by the image $P\partial_b$ of the zero-gauge terms. Its differential is $\delta$ since it anticommutes with $P\partial_b$. If the class of $U_2$ is zero there, write $U_2=\delta W_2+P\partial_b W_0$. Then $P\partial_b(U_0-\delta W_0)=0$ by (2). A gauge pair with momentum sum fixed supplies an arbitrary potential for one closed two-form. Polarizing the alternating $b$ slots therefore forces $U_0-\delta W_0$ to have no $b$ dependence. Its vector differential is $-2A_0$. This is a sufficient criterion, without any assumption that the quotient cohomology vanishes.
+## The first physical equation
+
+Take the two-gauge quotient by the image of $P\partial_b$. In this quotient (2) is closed since $\delta$ anticommutes with $P\partial_b$. The [high terms](type-i/high/), the [terms modulo currents](type-i/noncurrent/) and the [last marked current](type-i/current/) give $U_2=\delta W_2+P\partial_b W_0$ with all gravitational substitutions included. Hence
+$$
+ 0=\delta U_2+P\partial_b U_0
+   =P\partial_b(U_0-\delta W_0).
+$$
+For any nonzero total momentum $L$, a pair of gauge waves at $L-v,v$ gives $L\wedge v$ after removal of the colour metric. The potential $v$ is arbitrary. Polarize the alternating $b$ slots and apply the [integrated gradient test](../wall/current.md#integration-and-gradient-shifts). The identity holds polynomially, including at zero momentum. Thus $U_0-\delta W_0$ can be taken pure in vectors. Set
+$$
+ Z=-\tfrac12(U_0-\delta W_0),\qquad d_0 Z=-\tfrac12\delta U_0=A_0 .
+$$
+In the [bulk flow](../wall/branch.md#changing-the-representative) by $-t^7 Z$ write the changed power-seven coefficient as $A'=A-QZ$. Then
+$$
+ A'_0=0,\qquad A'_2=A_2-d_2Z,\qquad d_0 A'_2=0,\qquad
+ A'_w=A_w\quad(w\ge4).
+$$
+At power fourteen the flow integrates $-\{A-sQZ,Z\}$ over the flow parameter $0\le s\le1$. The only other possible partner with a loop would have power at most one and odd parity in $t$, hence is absent. Dividing by $\lambda u^2/t^{14}=-2^{32}\pi^{20}/6$ gives the simultaneous change on the retained counts,
+$$
+ Y'=Y+\frac{6}{2^{32}\pi^{20}}
+          \left(\{A,Z\}-\tfrac12\{QZ,Z\}\right).
+$$
+Indeed $QA=0$, $A$ is even and $Z$ odd, so
+$$
+ Q\left(\{A,Z\}-\tfrac12\{QZ,Z\}\right)
+   =-\{A,QZ\}+\tfrac12\{QZ,QZ\}
+   =\tfrac12\left(\{A',A'\}-\{A,A\}\right).
+$$
+Substituting in (1) yields
+$$
+ \begin{aligned}
+ \boxed{d_0Y'_1+(R_7)_1=0}\qquad &\\
+ d_0Y'_3+d_2Y'_1+(R_7)_3
+     &=\frac{3}{2^{32}\pi^{20}}\{A'_2,A'_2\},\\
+ d_0Y'_5+d_2Y'_3+(R_7)_5
+     &=\frac{6}{2^{32}\pi^{20}}\{A'_2,A_4\}.
+ \end{aligned}
+$$
+The first equation holds for arbitrary positive vector jets and a closed field strength at unit coupling, with the same physical solution through order six. Its defect has seventeen vector slots. The other two right sides still need to be removed.
 
 [Coefficient checks](retained.py) · [Output](retained.log)

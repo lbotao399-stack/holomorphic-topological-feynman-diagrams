@@ -45,6 +45,7 @@ The [rank witnesses](verify.log) work over the field with seventeen elements. Li
 | 4 | 3 | 405 | 160 | 245 |
 | 3 | 4 | 3094 | 872 | 2222 |
 | 2 | 5 | 10143 | 2009 | 8134 |
+| 1 | 6 | 12083 | 1666 | 10417 |
 
 For positive vectors use the five-translation comparison in the ordinary absolute and linear-relative complexes, retaining the same permutation quotient. In the Hochschild–Serre filtration for the linear $\mathfrak{sl}_5$ the integrated strict vector number is reduced by the linear-field degree. The positive degrees through six are three and five. At degree three the rows are
 
@@ -57,6 +58,14 @@ For positive vectors use the five-translation comparison in the ordinary absolut
 
 All rows reduced by five have negative vector count or zero dimension. At each tested middle space the ranks exhaust the dimension. Since the transport differential squares to zero, its cohomology vanishes there over the rationals, hence also in the positive-vector complex after the linear-field comparison.
 
-Start at the greatest remaining $r$. Lift a primitive of its transport term and subtract the **full** $\delta$ boundary. Its gravitational component enters the next equation. Descending from four through two therefore leaves at most one unmarked form. At $r=0$ the current quotient is zero.
+Start at the greatest remaining $r$. Lift a primitive of its transport term and subtract the **full** $\delta$ boundary. Its gravitational component enters the next equation. At one unmarked form the last rank equality is
+$$
+                         12083-1666-10417=0 .
+$$
+Descend from four through one. At $r=0$ the current quotient is zero. Sum these lifts with the earlier lifts modulo currents. The remainder is alternating at every count. For polynomial integrated terms $W_2,W_0$ with respectively two and zero gauge slots this gives one identity
+$$
+                   U_2=\delta W_2+P\partial_b W_0 .
+$$
+The [bulk change of generators](../../retained.md#the-first-physical-equation) now applies with this same $W_0$.
 
 Run `python3 -IB replay.py` with C++20 and Accelerate or CBLAS. The replay computes the dimensions before the rank tests and compares all rows with the recorded output.
