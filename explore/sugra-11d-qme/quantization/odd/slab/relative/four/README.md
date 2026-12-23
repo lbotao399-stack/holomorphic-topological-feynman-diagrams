@@ -97,10 +97,10 @@ $$
 $$
 Here $493363$ is the sum of the four incoming bounds. No joint increase of the incoming ranks has been assumed.
 
-For a closed degree-four symbol first solve the primary-zero equation and subtract the bracket of a lift of its primitive. In the primary-one quotient solve the secondary-zero equation by the same operation. Project the remainder to secondary count one. Its class belongs to a space of dimension at most
+The [primary-one augmentation](bracket/#the-final-one-pairing-constraint) increases the rank from $424550+326857$ to $751408$ on secondary counts one and two together. Therefore
 $$
-                     550962-126411-424550=1 .
+                 2602780-493363-2109417=0 .
 $$
-Fix a section from the image of such classes to closed symbols with these first two projections zero, using rational elimination. After subtracting the section, remove secondary counts one, two and three in order. Remove primary count two by the four secondary steps, then solve on the [last primary subcomplex](tail/). In each case the remainder lies in the next filtered complex and is closed, since the bracket squares to zero. Choices of the first two primitives can further identify classes in the one-dimensional bound.
+Every closed degree-four symbol is a bracket boundary. For a given symbol first solve the primary-zero equation. Subtract the bracket of a lift of that primitive. In the primary-one quotient solve secondary zero, then one and two together, then the last secondary subcomplex. Remove primary count two by the four secondary steps and finish in the [last primary subcomplex](tail/). At each step the difference after lifting is closed in the next subcomplex. A right inverse on boundaries is fixed by choosing independent columns over the rationals.
 
-For the [physical reduction](../#ranks) this applies once relative degree five has been removed. Add the lifts (1) in the [transport calculation](lift.md) of the primitives to $Z_2$ and use the full change of generator, retaining every induced term. The calculation does not assume that a nonzero degree-four class exists or that the degree-five equation has been solved.
+For the [physical change](../#ranks) after removal of relative degree five, add the lifts (1) of the resulting primitives in the [transport calculation](lift.md) to $Z_2$. Equations (2) and (3) there specify every induced lower relative degree. The full flow retains $-d_2Z_2$ at four field strengths and both terms at power fourteen. It preserves $A''_0=0$ and $Y''_1=Y'_1$ and leaves relative degree at most three in $A''_2$.

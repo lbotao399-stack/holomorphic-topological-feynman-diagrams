@@ -106,7 +106,7 @@ The new term in $Y''$ starts at three field strengths. Thus $Y''_1=Y'_1$ and the
 
 In degree five, the [pairing filtration](pairings.md) and [separate dimensions](five/) remove every independent closed term supported on at least two nonzero pairings. This leaves the one-pairing quotient, including the changes required in lower degrees.
 
-At [degree four](four/#the-coupled-bracket) the bracket cohomology has dimension at most one, with the only possible class at one primary and one secondary pairing. This calculation becomes applicable after the degree-five reduction. The [two-form lift](four/lift.md) gives the full transport terms, including the first drop for even degrees.
+At [degree four](four/#the-coupled-bracket) the bracket is exact at eight slots since $2602780=493363+2109417$. This calculation becomes applicable after the degree-five reduction. The [two-form lift](four/lift.md) gives the full transport terms, including the first drop for even degrees.
 
 At [degree three](three/) the last primary subcomplex is exact on eight slots. The six-active tests supply $4136$ outgoing ranks invisible on the five-active rows.
 

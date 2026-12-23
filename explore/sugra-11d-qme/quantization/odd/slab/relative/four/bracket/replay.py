@@ -141,6 +141,42 @@ def audit_joint(totals):
     return rows
 
 
+def audit_extra(totals, ranks):
+    extra = (here / "extra.log").read_text().splitlines(keepends=True)
+    first, last = (s.split() for s in extra)
+    assert first[:8] == ["h", "7", "r", "1", "s", "2", "group", "7to13.2"]
+    assert int(first[11]) == int(first[13]) == 1086
+    assert last[:6] == ["primary", "one,", "primary", "excess", ">=", "5"]
+    assert last[6::2] == ["rows", "columns", "rank", "augmented"]
+    rows, size, direct, augmented = map(int, last[7::2])
+    middle = sum(
+        int(u[-1])
+        for u in (
+            s.split() for s in (here.parent / "secondary").read_text().splitlines()
+        )
+        if u[:3] == ["1", "2", "8"] and int(u[5], 16) >= 5
+    )
+    assert (
+        middle == size == 3146
+        and rows == 2962
+        and size - int(first[11]) == direct == 2060
+    )
+    assert augmented == direct + 1
+    total = (
+        totals[8, 1, 1]
+        + augmented
+        + ranks[1, 1]
+        + totals[8, 1, 2]
+        + ranks[1, 2]
+        - direct
+    )
+    assert (
+        total == 751408 and total + totals[7, 1, 1] + totals[7, 1, 2] == 550962 + 390522
+    )
+    print("Primary one", "coupled rank", total, "gain", augmented - direct, flush=True)
+    return extra
+
+
 def replay(check_only=False, block=None, joint_only=False):
     ranks = runpy.run_path(str(here / "multiplicities.py"))["audit"]()
     shape_table = {}
@@ -156,6 +192,7 @@ def replay(check_only=False, block=None, joint_only=False):
         blocks.setdefault(tag, []).append(row)
     totals = audit_transcript(blocks, ranks)
     joint = audit_joint(totals)
+    extra = audit_extra(totals, ranks)
     if block and tuple(block) not in blocks:
         raise ValueError(f"Choose from {sorted(blocks)}")
     with TemporaryDirectory() as tmp:
@@ -190,7 +227,8 @@ def replay(check_only=False, block=None, joint_only=False):
         for tag in [tuple(block)] if block else blocks:
             result = run(exe, *tag)
             print(result, end="", flush=True)
-            if result != "".join(blocks[tag]):
+            target = blocks[tag] + (extra if tag == (8, 1, 1) else [])
+            if result != "".join(target):
                 raise RuntimeError(f"Rank transcript differs for {tag}")
             h, r, s = tag
             if h == 8 and (r, s) in shape_table:

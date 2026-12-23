@@ -86,6 +86,27 @@ $$
 $$
 This proves exactness at eight slots for the entire primary-zero quotient.
 
+## The final one-pairing constraint
+
+Fix one primary pairing. For the two-secondary quotient project to primary excess at least five. This is a quotient complex. The marked order can only stay fixed or decrease when passing from a source to a target. In eight slots the [character table](../secondary) gives $3146$ dimensions in this projection. The [incoming calculation](extra.log) gives rank $1086$, hence the projected outgoing rank is at most
+$$
+                         3146-1086=2060.
+$$
+Now retain the last $160$ kernel rows from the direct one-secondary block. On the same two-secondary probes apply the [assignment rule](joint.hpp) to these columns, keeping the primary slot last. Two primary slots cannot be produced. A secondary pairing on the fused slot contributes both terms in the bracket. The lift of $u(v_i)D(k)$ has correction $-k(v_i)D(u)$, which vanishes after alternation on the one-primary projection because there is already one other explicit primary pairing. The [scalar check](project.cpp) compares the assignments with the full alternating expansion.
+
+The [extra matrix](extra.hpp) on $2962$ rows has rank $2060$ on the two-secondary columns and rank $2061$ with the retained rows. The ordinary one-secondary block and this augmentation give a single lower bound $125453+2061$ by a minor modulo seventeen. Every one-secondary source meeting the extra probes has total marked excess at least six, since it retains the primary excess and at least one positive secondary excess. The one-secondary scalar columns below five, excluding profile $22$, vanish on the extra probes and on the direct tests. Hence the scalar bound $299097$ adds by triangularity.
+
+Let $I$ be the outgoing image on secondary counts one and two together, $J$ the image on count two alone. Let $T$ use the full one-secondary target and the projection just tested in the two-secondary target. In characteristic zero,
+$$
+\begin{aligned}
+ \dim T(I)&\ge125453+2061+299097,\\
+ \dim T(J)&\le2060,\qquad \dim J\ge326857,\\
+ \dim I&\ge\dim T(I)+\dim J-\dim T(J)\ge751408,\\
+ 550962+390522&=126411+63665+751408.
+\end{aligned}
+$$
+This proves exactness of the two counts together. No retained finite-field kernel vector is asserted to lift to a cycle.
+
 ## Replay
 
-Run `python3 -IB replay.py` here with C++20 and Accelerate or CBLAS. It compiles into a temporary directory and checks both [direct](verify.log) and [scalar](schur.log) transcripts. Use `--joint` for the primary-zero calculation alone. Use `--check` for the scalar arithmetic, projection, support and multiplicity checks or `--block 8 1 2` to replay a single block including its scalar terms. The three arguments give the source vector count, primary count and secondary index.
+Run `python3 -IB replay.py` here with C++20 and Accelerate or CBLAS. It compiles into a temporary directory and checks both [direct](verify.log) and [scalar](schur.log) transcripts. Use `--joint` for the primary-zero calculation alone. The command `python3 -IB replay.py --block 8 1 1` also recomputes [the last constraint](extra.log). Use `--check` for the scalar arithmetic, projection, support and multiplicity checks or `--block 8 1 2` to replay a single block including its scalar terms. The three arguments give the source vector count, primary count and secondary index.

@@ -1,4 +1,4 @@
-#include "stage.hpp"
+#include "extra.hpp"
 vector<Group> schedule(int h, int s) {
   if (s == 3)
     return {{0, 0, "-", 64, h == 7 ? 1500 : 10100, "", s}};
@@ -288,4 +288,6 @@ int main(int argc, char **argv) {
   Stream runner(h, 10 * r + s);
   for (auto g : plan(h, 10 * r + s))
     runner.push(g, argc == 5);
+  if (argc == 4 && h == 8 && r == 1 && s == 1)
+    joint_extra(runner);
 }

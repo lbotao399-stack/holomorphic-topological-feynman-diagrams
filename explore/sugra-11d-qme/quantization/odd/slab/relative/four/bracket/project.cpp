@@ -210,12 +210,12 @@ void scalar_comparison(int code, const string &part) {
 
 // Check all off-diagonal types on literal alternating contractions.
 // The comparison sums over all possible active assignments after fusion.
-void joint_comparison(int from, int to) {
+void joint_comparison(int from, int to, int primary = 0) {
   assert(0 <= from && from < to && to <= 2);
-  auto table = dims(0);
+  auto table = dims(primary);
   int tested = 0, nonzero = 0;
   for (auto &[g, n] : table) {
-    if (g.h() != 9 || g.flag == 3 || g.r != to)
+    if (g.h() != 9 || g.flag == 3 || g.r != to || (primary && g.x.back() < 5))
       continue;
     auto u = g;
     u.r = 0;
@@ -231,7 +231,7 @@ void joint_comparison(int from, int to) {
         continue;
       Scalar direct(b);
       vector<Waves> w{sample(g), sample(g)};
-      if (to == 2) {
+      if (to == 2 && !primary) {
         ProbeSec rnd(to_string(32 + tested));
         w.push_back(rnd.next());
       }
@@ -302,4 +302,5 @@ int main() {
   joint_comparison(0, 1);
   joint_comparison(0, 2);
   joint_comparison(1, 2);
+  joint_comparison(1, 2, 1);
 }

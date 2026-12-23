@@ -1,14 +1,14 @@
 #pragma once
 #include "maps.hpp"
 // Full alternating expansion of a source carrying one explicit u(v_i).
-// The input consists of seven horizontal waves and two active waves.
+// The last two nonprimary waves are active for u. A primary wave stays last.
 Plans secondaryPlans(const Shape &g) {
   Plans out;
   int h = g.h();
-  assert(h == 9 && g.r == 2 && g.primary == 0);
+  assert(h == 9 && g.r == 2 && (g.primary == 0 || g.primary == 1));
   for (int i = 0; i < h; i++)
     for (int j = i + 1; j < h; j++)
-      for (int m = 7; m < h; m++) {
+      for (int m = 7 - g.primary; m < h - g.primary; m++) {
         // Both marked inputs fuse into a single vector. Use it exactly once.
         if (i == m)
           continue;
@@ -17,7 +17,8 @@ Plans secondaryPlans(const Shape &g) {
           if (k != i && k != j)
             order.push_back(k);
         auto key = [&](int u) {
-          return pair(u == m, g.x[u] + (u == j ? g.x[i] : 0));
+          return pair((u == m) + 2 * (u >= h - g.primary),
+                      g.x[u] + (u == j ? g.x[i] : 0));
         };
         int sg = sign(i + j);
         for (int q = 1; q < h - 1; q++)
@@ -25,8 +26,10 @@ Plans secondaryPlans(const Shape &g) {
             swap(order[t], order[t - 1]);
             sg = -sg;
           }
-        assert(order.back() == m);
-        Shape src{4, {}, 1};
+        assert(order[7 - g.primary] == m);
+        if (g.primary)
+          assert(order.back() == h - 1);
+        Shape src{4, {}, 1, -1, g.primary};
         for (int u : order)
           src.x.push_back(key(u).second);
         int pos = find(order.begin(), order.end(), j) - order.begin();
