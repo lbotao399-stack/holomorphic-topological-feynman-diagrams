@@ -1,6 +1,6 @@
 # Dependence of the eleventh residual on the preceding choices
 
-Compare two [strict Ward solutions](../uniform.md) through order ten at unit cubic coupling with the same [relative first four coefficients](../frame-insertion.md#one-choice-at-order-four). Their order-eleven residuals have equal value on the **frame-free repeated-root cycle** $C_2$. On the other frame-free cycle $C_3$ only two scalar input rows remain, both of normal index two. In particular agreement through order eight suffices for equality on the whole invertible three-space pencil open, using [vanishing of the three positive-frame coefficients](physical-eleven.md).
+Compare two [strict Ward solutions](../uniform.md) through order ten at unit cubic coupling with the same [relative first four coefficients](../frame-insertion.md#one-choice-at-order-four). Their order-eleven residuals have equal value on the **frame-free repeated-root cycle** $C_2$. On the other frame-free cycle $C_3$ the argument below leaves two scalar input rows, both of normal index two. The [two-output calculation](prefix-cubic.md) removes their combined contribution as well. In particular agreement through order eight suffices for equality on the whole invertible three-space pencil open, using [vanishing of the three positive-frame coefficients](physical-eleven.md).
 
 This presupposes solved prefixes and does not determine the common value at the repeated root.
 

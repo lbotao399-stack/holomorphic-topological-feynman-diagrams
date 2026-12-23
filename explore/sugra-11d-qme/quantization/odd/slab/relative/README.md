@@ -1,6 +1,6 @@
 # The high relative derivatives of the quadratic term
 
-Consider any $d_0$-closed coefficient at determinant four with eight positive vector slots and two even closed two-forms. Modulo a $d_0$ boundary it admits a representative with **strict vector orders at least two and relative degree at most seven** in the two potential momenta. In particular this applies to the [fourth interval test](../four.md) after removing $A_0$. The calculation does not use the source of that test. It leaves the lower relative degrees open.
+Consider any $d_0$-closed coefficient at determinant four with eight positive vector slots and two even closed two-forms. Modulo a $d_0$ boundary it admits a representative with **strict vector orders at least two and relative degree at most six** in the two potential momenta. In particular this applies to the [fourth interval test](../four.md) after removing $A_0$. The calculation does not use the source of that test. It leaves the lower relative degrees open.
 
 ## Relative symbols
 
@@ -96,7 +96,7 @@ The joint incoming bound follows by triangularity. For the outgoing rank include
 $$
                       4738-104-1811-2823=0 .
 $$
-Lift a primitive from this two-degree quotient and subtract its full differential. The remaining representative has $d\le7$. Apply this to the [changed coefficient](../../retained.md#the-first-physical-equation) $A'_2$. Write $Z_2$ for the sum of the lifts including the reduction to the strict complex. Use the full generator $-t^7 Z_2$. Denoting its outputs by double primes gives
+Lift a primitive from this two-degree quotient and subtract its full differential. The remaining representative has $d\le7$. The [degree-seven calculation](seven/) then gives $36833-12174-24659=0$. Lift the additional primitive by the same transverse formula and subtract its full differential, leaving $d\le6$. Apply this to the [changed coefficient](../../retained.md#the-first-physical-equation) $A'_2$. Write $Z_2$ for the sum of the lifts including the reduction to the strict complex. Use the full generator $-t^7 Z_2$. Denoting its outputs by double primes gives
 $$
  A''_0=0,\quad A''_2=A'_2-d_0Z_2,\quad A''_4=A_4-d_2Z_2,\quad
  Y''=Y'+\frac{6}{2^{32}\pi^{20}}

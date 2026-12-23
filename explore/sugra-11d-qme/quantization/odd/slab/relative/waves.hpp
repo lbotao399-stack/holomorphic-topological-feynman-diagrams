@@ -21,14 +21,19 @@ using Waves = array<Wave, 16>;
 struct Shape {
   int d;
   Row x;
+  int r = 0; // Distinguished last slots, used at degree seven.
+  int l() const { return h() - r; }
   int h() const { return int(x.size()); }
   int k() const { return h(); }
   int m() const { return h() + 3; }
   auto operator<=>(const Shape &) const = default;
   friend ostream &operator<<(ostream &o, const Shape &g) {
     o << g.d << " ";
-    for (auto a : g.x)
-      o << a;
+    for (int i = 0; i < g.h(); i++) {
+      if (i == g.l())
+        o << "/";
+      o << g.x[i];
+    }
     return o;
   }
 };
@@ -41,14 +46,27 @@ Waves sample(const Shape &g) {
       auto &x = w[i];
       for (int &v : x.u)
         v = gen() % P;
-      for (int j = 0; j < 5; j++)
-        if (x.p[j]) {
-          x.u[j] = md(x.u[j] - dot(x.p, x.u) * inv(x.p[j]));
-          break;
+      if (g.r) {
+        x.u[4] = i < g.l() ? 0 : 1;
+        int at = 0;
+        while (at < 4 && !x.p[at])
+          at++;
+        if (at == 4) {
+          x.p[0] = 1;
+          at = 0;
         }
+        x.u[at] = md(x.u[at] - dot(x.p, x.u) * inv(x.p[at]));
+      } else
+        for (int j = 0; j < 5; j++)
+          if (x.p[j]) {
+            x.u[j] = md(x.u[j] - dot(x.p, x.u) * inv(x.p[j]));
+            break;
+          }
       assert(!dot(x.p, x.u));
     }
   }
+  if (g.r)
+    w[g.k()].p = {0, 0, 0, 0, 1};
   if (g.d % 2 == 0)
     w[g.k() + 2] = w[g.k() + 1];
   return w;
@@ -121,7 +139,7 @@ struct Basis : Shape {
         return;
       }
       int end = t + 1;
-      while (end < h() && x[t] == x[end])
+      while (end < h() && end != l() && x[t] == x[end])
         end++;
       do {
         recurse(recurse, end);
@@ -169,8 +187,16 @@ struct Basis : Shape {
       labels[(j < 4 ? 5 * j : 16 + j) + fill[j]++] = i;
       u[i]--;
     };
-    bool simple = gen() % 4 || h() >= 7;
-    if (simple) {
+    bool simple = r || gen() % 4 || h() >= 7;
+    if (r) {
+      assert(d % 2 && d > r && d <= r + 4);
+      for (int i = l(); i < h(); i++)
+        put(k(), 4 + i);
+      for (int i = 0; i < d - r; i++)
+        put(k(), i);
+      put(k() + 1, 0);
+      put(k() + 2, 0);
+    } else if (simple) {
       put(k(), 0);
       put(k() + 1, 0);
       if (d % 2)
@@ -363,7 +389,7 @@ struct Basis : Shape {
 #undef CASE
   }
   void build(int dim) {
-    int tests = h() < 7 ? dim * 7 / 5 + 12 : dim + 16;
+    int tests = r ? dim + 20 : (h() < 7 ? dim * 7 / 5 + 12 : dim + 16);
     int aim = dim * 11 / 10 + 12, prev = -1, attempt = 0;
     while (int(cols.size()) < dim) {
       assert(++attempt < 100);
