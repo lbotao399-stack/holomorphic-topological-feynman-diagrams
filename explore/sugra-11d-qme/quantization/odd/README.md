@@ -73,3 +73,13 @@ trap 'rm -rf "$out"' EXIT
 c++ -std=c++17 -O3 seven.cpp -o "$out/ward"
 for arg in '' reverse 257; do "$out/ward" $arg < seven.in; done | cmp - seven.log
 ```
+
+## Support after the rank-three calculation
+
+With $f=F_0$, $A=F_1$ let $Z_2$ be the [common-factor pencils of transverse rank at most two](../../curvature-coupling/fourth-order/pencils/#the-filtration). Then
+$$
+ H^{15}_{f=0,\,A\in Z_2}(E,\mathfrak h)_{20}
+      \twoheadrightarrow H^{15}(E,\mathfrak h)_{20}
+      \xrightarrow{\ \cong\ } H^{15}(E)_{20}.
+$$
+Indeed [the two normal extension tests](support.md) give the relative lift at zero constant form and remove the invertible three-space piece. The [regular calculation](regular.md) excludes the one possible Hessian coefficient from that lift. Hence the relative class comes from support on the common-factor locus of transverse rank at most three. The two components outside this support are disjoint on the integrable locus, and the nonintegrable locus is acyclic. On the difference of the two nested supports the relative group vanishes by the [Laurent calculation](rank-three.md), including both map ranks. Exactness gives the displayed surjection. This controls the possible odd coefficient in the [seventh-order self-bracket](../filtered.md#the-first-possible-odd-auxiliary-contribution). It does not establish that its self-bracket or the physical residual vanishes.

@@ -17,6 +17,14 @@ for script in projection apex deep; do
     cmp "zero-first/$script.log" "$out/$script.log"
 done
 printf 'first-jet supports, connecting operators and higher vanishing verified\n'
+for script in odd/normal odd/pencil odd/rank-three odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low; do
+    python3 -IB "$script.py" > "$out/extra.log"
+    cmp "$script.log" "$out/extra.log"
+done
+printf 'odd relative support, low planar degrees, mixed scalar action and curvature verified\n'
+bash mixed-regular.sh > "$out/mixed-regular.log"
+cmp mixed-regular.log "$out/mixed-regular.log"
+printf 'regular scalar ranks through weight 45 verified\n'
 python3 -IB origin/frame.py > "$out/frame.log"
 cmp origin/frame.log "$out/frame.log"
 python3 -IB odd/dimensions.py > "$out/odd.log"
