@@ -185,6 +185,23 @@ Keep check 5 fixed. Each test contributes 0.001. Use the same lower solution, pr
 | 9 | Prove global exactness on sections, including any gluing class of the one-vector primitives |
 | 10 | Recover the actual two-vector primitive with the lower equations fixed and verify the induced contacts |
 
+### The four-vector coefficient from 40.46 to 40.47
+
+Keep check 7 fixed. Use a single solution of the lower equations throughout. Each test contributes 0.001. A direct proof including the source and the corresponding contacts earns the balance once.
+
+| Test | Required proof |
+|---:|---|
+| 1 | Classify the two-spinor inputs to the outgoing four-vector equation, resolving the terms with several odd marks |
+| 2 | Compute their bracket on the actual four-spinor gauge page, including all metric and fourth-trace variations |
+| 3 | Lift the outgoing restriction and compare the source with the lift in every required type |
+| 4 | Remove the physical torsion-free section terms, including the linear-field contribution |
+| 5 | Resolve the torsion on sections and its possible interaction with the source |
+| 6 | Solve the first sheaf cohomology equation with at most four current factors |
+| 7 | Extend to five factors |
+| 8 | Extend to six factors, including its sourced coefficient |
+| 9 | Remove the remaining higher Taylor orders with the source present |
+| 10 | Return to actual four-spinor fields, retain all changes and establish the two contact identities through four vectors |
+
 ## The equation at registration
 
 Write $g$ for the cubic coupling, $\hbar$ for the loop parameter, $u=\hbar^2$ and $\lambda$ for the coefficient of the five-field curvature interaction $J$. Use the branch with zero one-loop correction. The [class comparison](../curvature-coupling/third-order/comparison.md) requires
@@ -209,7 +226,7 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 40.450/100. Last complete order 35/100.** The [joint colour calculation](wall/spin21/) and [eighth wall lift](wall/full-eight.md) remove both defects through determinant eight. For that choice the [ninth bulk equation and two projected insertions](wall/ten.md#reduction-to-the-eighth-wall-equation) give a simultaneous bulk solution through determinant ten and power twelve. The [physical comparison](sixth.md) gives five simultaneous four-loop equations on arbitrary strict jets. This completes the 39 to 40 interval, including all its intermediate tests.
+**Current subscore 40.460/100. Last complete order 35/100.** The [joint colour calculation](wall/spin21/) and [eighth wall lift](wall/full-eight.md) remove both defects through determinant eight. For that choice the [ninth bulk equation and two projected insertions](wall/ten.md#reduction-to-the-eighth-wall-equation) give a simultaneous bulk solution through determinant ten and power twelve. The [physical comparison](sixth.md) gives five simultaneous four-loop equations on arbitrary strict jets. This completes the 39 to 40 interval, including all its intermediate tests.
 
 | Score | Field strengths | Vectors in the defect | Evidence |
 |---:|---:|---:|---|
@@ -237,6 +254,8 @@ The [orthogonal trace lift](wall/kernel/transport.md#consequence-for-the-order-s
 The [eleventh-order reduction](wall/eleven.md) proves tests 1 through 3 for the next equation. The [two-spinor kernel comparison](wall/paths/spin-ten/comparison.md) proves test 4. At nine the [lower pair through four vectors](wall/paths/lower-nine/) vanishes after joint changes. Together with the [Jacobi and chirality calculation](wall/paths/four-spin/jacobi.md) this completes the first two checks of test 5. The [order-27 restriction](wall/paths/four-spin/top.md) removes the top scalar symbol in the actual chiral theory. The [common primitive at 26](wall/paths/four-spin/axis.md) lowers the relative order to at most 25, including the first differentiated metric current. The [mixed momentum test at 25](wall/paths/four-spin/mixed.md) includes two additional current derivatives and lowers the relative order to at most 24. The [two-row comparison on the projective line](wall/paths/four-spin/bundle.md) gives order at most nine with all derivatives on both currents. It proves steps 4 through 7 of the scalar calculation. The [outgoing quadratic equation](wall/paths/four-spin/descent.md) removes all remaining spinor derivatives, proving steps 8 and 9. The [exact lattice calculation](wall/paths/four-spin/lattice.md) and [four-current test](wall/paths/four-spin/four-currents.md) remove the scalar itself, including the induced changes of the wall source. This proves check 3. The [one-vector proof](wall/paths/four-spin/one-vector.md) completes check 4. It treats both sheaf degrees, including the [extra three relations](wall/paths/four-spin/lattice-odd.md#the-only-additional-relation).
 
 The [two-vector solution](wall/paths/four-spin/two-vectors.md) completes check 5. Its [three-to-four-input bracket calculation](wall/paths/four-spin/third-bracket.md) covers the higher Taylor weights, and the [independent fourth-trace calculation](wall/paths/four-spin/fourth-trace.md) applies before spinor projection.
+
+The [three-vector solution](wall/paths/four-spin/three-vectors.md) completes check 6. In particular the [local calculation](wall/paths/four-spin/root-torsion.md) removes all even open-count torsion in the physical sign. At four vectors the outgoing equation has the spinor bracket of the five-vector coefficient, so homogeneous transport alone would not complete check 7.
 
 The remaining independent equation at $u^2=\hbar^4$ has [eleven two-forms and five vectors](sixth.md#the-remaining-independent-test). Its seven contributions include a four-loop contact on 22 vertices and the bracket of the curvature vertex with the fifth-order correction. The all-order points for positive scales, gauge comparison and symmetry remain contingent on the full local series.
 
