@@ -123,6 +123,7 @@ void crossdiff(Basis &b, int hidden, const Shape &g,
   }
 }
 struct Cross {
+  bool alternating = false;
   struct Job {
     unique_ptr<Basis> b;
     int hidden, offset;
@@ -156,6 +157,16 @@ struct Cross {
     for (auto &j : jobs) {
       Matrix v(j.b->cols.size(), w.size());
       crossdiff(*j.b, j.hidden, g, j.actions, v, w);
+      if (alternating && g.p == 1 && g.q == 1) {
+        vector<Waves> swapped = w;
+        for (auto &x : swapped)
+          for (int slot = 0; slot < g.h(); slot++)
+            swap(x[slot][2], x[slot][3]);
+        crossdiff(*j.b, j.hidden, g, j.actions, v, swapped);
+        for (auto &row : v.a)
+          for (auto &value : row)
+            value = md(value * inv(2));
+      }
       add_product(out, K, j.offset - first, v, 0);
     }
     return out;

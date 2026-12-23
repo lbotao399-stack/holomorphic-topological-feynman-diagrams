@@ -19,6 +19,7 @@ string tag(const Level &z, int r, int p, int q) {
   return a.substr(0, a.size() - 1);
 }
 #include "crossing.hpp"
+#include "free.hpp"
 struct Stream {
   int h, sector, got = 0, total = 0, keep, extra;
   int r, p, q;
@@ -26,6 +27,76 @@ struct Stream {
   int target = 0, dim = 0;
   Stream *outer = nullptr;
   int lowerU = 0, lowerV = 0, reserve = 0;
+  Stream *probe = nullptr;
+  Matrix projection{0, 0}, carry{0, 0}, active{0, 0};
+  void watch(Stream &old) {
+    assert(!outer && !old.outer && old.K.rows() > 0);
+    probe = &old;
+    int n = old.K.rows();
+    old.K.merge();
+    projection = Matrix(n, n);
+    carry = Matrix(n, 0);
+    for (int i = 0; i < n; i++)
+      projection.a[i][i] = 1;
+    auto &B = old.K.layers.front().L;
+    active = Matrix(n, B.n);
+    for (int i = 0; i < n; i++)
+      copy(B.a[i].begin(), B.a[i].end(), active.a[i].begin());
+  }
+  int extend(Matrix &T, Matrix &next, int debt, int pad, int side, int before) {
+    int old = K.rows(), base = old + total - before;
+    assert(!outer && !K.first && projection.rows() == side &&
+           T.n == pad + side);
+    Matrix joint(0, 0);
+    auto piv = T.rank(&joint);
+    int rank =
+        count_if(piv.begin(), piv.end(), [&](int v) { return v < base; });
+    for (int v : piv)
+      assert(v < base || v >= pad);
+    int rem = side - (int(piv.size()) - rank);
+    int pure = joint.rows() - rem;
+    assert(rem >= 0 && pure == pad - rank);
+    take_free_rows(joint, next, base, rank, debt, margin);
+    Matrix V(rem, side), C(rem, total), B(rem, old);
+    for (int i = 0; i < rem; i++) {
+      auto row = joint.a[pure + i];
+      copy_n(row.begin() + pad, side, V.a[i].begin());
+      copy_n(row.begin() + old, total - before, C.a[i].begin() + before);
+      copy_n(row.begin(), old, B.a[i].begin());
+    }
+    if (rem) {
+      if (before)
+        add_product(C, V, 0, carry, 0);
+      for (auto it = K.layers.rbegin(); it != K.layers.rend(); it++) {
+        Matrix P(rem, it->L.n);
+        add_product(P, B, 0, it->L, 0);
+        for (int i = 0; i < rem; i++)
+          for (int k = it->prev; k < it->L.n; k++) {
+            auto &x = C.a[i][it->begin + k - it->prev];
+            x = md(x + P.a[i][k]);
+          }
+        B = Matrix(rem, it->prev);
+        for (int i = 0; i < rem; i++)
+          copy_n(P.a[i].begin(), it->prev, B.a[i].begin());
+      }
+      if (rem < side) {
+        Matrix X(rem, projection.n), A(rem, active.n);
+        add_product(X, V, 0, projection, 0);
+        add_product(A, V, 0, active, 0);
+        projection = std::move(X);
+        active = std::move(A);
+      } else {
+        for (int i = 0; i < rem; i++)
+          for (int j = 0; j < side; j++)
+            assert(V.a[i][j] == (i == j));
+      }
+    } else {
+      projection = Matrix(0, projection.n);
+      active = Matrix(0, active.n);
+    }
+    carry = std::move(C);
+    return rank;
+  }
   void attach(Stream &last) {
     assert(last.h == h && last.r == r && p + q == last.p + last.q + 1);
     assert(last.K.rows());
@@ -97,7 +168,9 @@ struct Stream {
     Matrix next = h == 7 ? Matrix(keep, rows) : Matrix(0, 0);
     int rank = 0;
     {
-      Matrix T(cols, rows);
+      int side = projection.rows(),
+          pad = side ? (rows + 159) / 160 * 160 : rows;
+      Matrix T(cols, pad + side);
       int cursor = 0;
       for (auto &[g, n] : tests) {
         auto a = plans(g);
@@ -136,6 +209,14 @@ struct Stream {
           cross->enter(g, o->bases, o->start);
           prefix.emplace_back(std::move(cross), o);
         }
+        Cross cross_probe;
+        if (side) {
+          assert(probe && !outer && !K.first);
+          cross_probe.alternating = true;
+          cross_probe.enter(g, probe->bases, probe->start);
+          if (n && !jobs.size())
+            assert(cross_probe.jobs.empty());
+        }
         if (outer || !jobs.empty())
           for (int at = 0; at < n; at += TILE) {
             int len = min(n - at, TILE);
@@ -143,6 +224,9 @@ struct Stream {
             for (auto &v : w)
               v = sample(g);
             Matrix reduced(0, len);
+            Matrix rhs =
+                side ? cross_probe.evaluate(g, w, active, probe->K.first)
+                     : Matrix(0, len);
             auto apply = [&](const Layer *layer, Matrix &partial) {
               for (auto &job : jobs) {
                 int off = job.off;
@@ -151,6 +235,8 @@ struct Stream {
                   continue;
                 Matrix value(job.b->cols.size(), len);
                 diff(*job.b, *job.actions, value, w);
+                if (layer && side)
+                  add_product(rhs, carry, off, value, 0);
                 if (layer)
                   add_product(partial, layer->L,
                               layer->prev + off - layer->begin, value, 0);
@@ -186,6 +272,9 @@ struct Stream {
               reduced = std::move(part);
             }
             apply(nullptr, reduced);
+            for (int i = 0; i < side; i++)
+              for (int j = 0; j < len; j++)
+                T.a[cursor + at + j][pad + i] = rhs.a[i][j];
             for (int i = 0; i < reduced.rows(); i++)
               for (int j = 0; j < len; j++)
                 T.a[cursor + at + j][i] = reduced.a[i][j];
@@ -195,7 +284,13 @@ struct Stream {
           }
         cursor += n;
       }
-      rank = T.rank(&next, nullptr, h == 7 ? -1 : debt, margin).size();
+      if (side)
+        rank = extend(T, next, debt, pad, side, before);
+      else
+        rank = T.rank(&next, nullptr, h == 7 ? -1 : debt, margin).size();
+      if (probe)
+        cerr << "projection " << projection.rows() << "/" << projection.n
+             << " after " << group << endl;
     }
     got += rank;
     cout << "h " << h << " r " << sector << " group " << group << " fresh "
@@ -269,7 +364,7 @@ struct Stream {
   void run() {
     set<Level, greater<Level>> order;
     if (lowerV) {
-      assert(p == 2 && q == 1);
+      assert((p == 1 || p == 2) && q == 1);
       erase_if(all,
                [&](auto &v) { return v.first.x[v.first.n() + p] < lowerV; });
     }

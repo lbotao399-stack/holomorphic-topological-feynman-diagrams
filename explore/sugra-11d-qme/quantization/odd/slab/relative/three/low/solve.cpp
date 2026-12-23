@@ -27,7 +27,32 @@ void joint_incoming() {
   two.run();
 }
 
-void joint_outgoing(const string &path, int r, int lower) {
+// Remove the coefficients multiplying the previous sector. The resulting
+// linear combinations still vanish on every preceding test row.
+int remove_first(Stream &current) {
+  assert(current.outer && !current.K.first);
+  current.K.merge();
+  Matrix &history = current.K.layers.front().L;
+  int n = history.rows(), count = current.outer->K.rows();
+  Matrix selected(count, n);
+  for (int i = 0; i < count; i++)
+    for (int j = 0; j < n; j++)
+      selected.a[i][j] = history.a[j][i];
+  Matrix kernel(0, 0);
+  int used = selected.rank(&kernel).size();
+  assert(kernel.rows() + used == n);
+  Matrix restricted(kernel.rows(), history.n);
+  add_product(restricted, kernel, 0, history, 0);
+  for (int i = 0; i < restricted.rows(); i++)
+    for (int j = 0; j < count; j++)
+      assert(!restricted.a[i][j]);
+  history = std::move(restricted);
+  current.outer = nullptr;
+  return used;
+}
+
+void joint_outgoing(const string &path, int r, int lower,
+                    const string &report = "") {
   Stream zero(8, 100 * r, 0, 320), one(8, 100 * r + 10, 0, 440);
   zero.read(path + "/s" + to_string(zero.sector) + ".log");
   one.read(path + "/s" + to_string(one.sector) + ".log");
@@ -35,9 +60,45 @@ void joint_outgoing(const string &path, int r, int lower) {
   one.limitrow = 16400;
   zero.run();
   one.attach(zero);
+  if (r == 1) {
+    one.reserve = 1;
+    one.margin = 72;
+  }
   one.lowerU = lower;
   gen.seed(721997);
   one.run();
+  if (report.empty())
+    return;
+  assert(r == 0 && lower == 1);
+  assert(zero.K.rows() == 32 && one.K.rows() == 125);
+  int rank = remove_first(one);
+  assert(rank == 16 && one.K.rows() == 109);
+  Stream alt(8, 11, 0, 410), low(7, 21, 1100, 400), two(8, 21, 0, 460);
+  alt.read(path + "/s11.log");
+  two.read(path + "/s21.log");
+  alt.limitrow = 17300;
+  two.limitrow = 16800;
+  low.lowerV = two.lowerV = 5;
+  alt.watch(one);
+  gen.seed(128409311);
+  alt.run();
+  ofstream out(report);
+  auto &P = alt.projection;
+  out << P.rows() << " " << P.n << endl;
+  for (auto &row : P.a) {
+    for (int j = 0; j < P.n; j++) {
+      if (j)
+        out << " ";
+      out << int(row[j]);
+    }
+    out << endl;
+  }
+  assert(out);
+  gen.seed(71938);
+  low.run();
+  two.attach(alt);
+  gen.seed(381615);
+  two.run();
 }
 
 void mixed(const string &path, int r, int cut) {
@@ -61,6 +122,11 @@ int main(int argc, char **argv) {
   string mode = argv[1];
   if (mode == "incoming") {
     joint_incoming();
+    return 0;
+  }
+  if (mode == "alternating") {
+    assert(argc == 4);
+    joint_outgoing(argv[2], 0, 1, argv[3]);
     return 0;
   }
   assert(argc == 5);

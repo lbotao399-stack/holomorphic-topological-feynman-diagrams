@@ -62,6 +62,26 @@ def check(result, expected):
     print(result, end="", flush=True)
 
 
+def check_subspace(text):
+    lines = text.splitlines()
+    m, n = map(int, lines[0].split())
+    assert (m, n) == (24, 109) and len(lines) == m + 1
+    pivots = {}
+    for line in lines[1:]:
+        row = list(map(int, line.split()))
+        assert len(row) == n and all(0 <= x < 17 for x in row)
+        for j in range(n):
+            x = row[j]
+            if not x:
+                continue
+            if j not in pivots:
+                pivots[j] = [y * pow(x, -1, 17) % 17 for y in row]
+                break
+            row = [(a - x * b) % 17 for a, b in zip(row, pivots[j])]
+    assert len(pivots) == m
+    return n - m
+
+
 def run(single=None, joint=None, check_only=False):
     with TemporaryDirectory() as tmp:
         tests, rank = load(here / "diagonal.log")
@@ -88,13 +108,30 @@ def run(single=None, joint=None, check_only=False):
             for r in [0, 1]
         ]
         assert incoming_total == [138349, 241821]
+        outgoing_zero = (
+            sum(counts.values())
+            + mixed_rank
+            + sum(rank[8, s] for s in (20, 30, 31, 22))
+        )
+        assert outgoing_zero == 551136
+        assert 689605 - (incoming_total[0] + 2) - outgoing_zero == 118
         assert sum(rank[7, s] for s in (0, 10, 20)) == 73183
         for (h, s), rows in tests.items():
             if h == 7:
                 (Path(tmp) / f"s{s}.log").write_text("".join(rows))
+        directions = (here / "coefficients.log").read_text()
+        gain = check_subspace(directions)
+        assert gain == 85 and outgoing_zero + gain == 551221
+        assert 689605 - 138351 - outgoing_zero - gain == 33
+        unit = build("free_check", tmp)
+        result = subprocess.check_output([unit], cwd=branch, env=env, text=True)
+        check(result, "matched 50 mixed 7\n")
         literal = build("literal", tmp)
         result = subprocess.check_output([literal], cwd=branch, env=env, text=True)
-        check(result, "crossed 318 nonzero 281\ncrossed 310 nonzero 282\n")
+        check(
+            result,
+            "crossed 318 nonzero 281\ncrossed 310 nonzero 282\ncrossed 316 nonzero 273\n",
+        )
         if check_only:
             return
         exe = build("solve", tmp)
@@ -117,6 +154,18 @@ def run(single=None, joint=None, check_only=False):
                 [exe, "incoming"], cwd=branch, env=env, text=True
             )
             check(result, "".join("".join(rows) for rows in incoming.values()))
+        if joint in (None, "alternating"):
+            report = Path(tmp) / "directions"
+            result = subprocess.check_output(
+                [exe, "alternating", tmp, str(report)], cwd=branch, env=env, text=True
+            )
+            check(
+                result,
+                "".join("".join(rows) for rows in outgoing.values())
+                + "".join("".join(rows) for rows in mixed.values()),
+            )
+            if directions != report.read_text():
+                raise RuntimeError("Different alternating directions")
         if joint in (None, "mixed"):
             result = subprocess.check_output(
                 [exe, "mixed", tmp, "0", "5"], cwd=branch, env=env, text=True
@@ -134,6 +183,8 @@ if __name__ == "__main__":
     options = parser.add_mutually_exclusive_group()
     options.add_argument("--check", action="store_true")
     options.add_argument("--single", nargs=2, type=int, metavar=("H", "S"))
-    options.add_argument("--joint", choices=["incoming", "outgoing", "mixed"])
+    options.add_argument(
+        "--joint", choices=["incoming", "outgoing", "mixed", "alternating"]
+    )
     args = parser.parse_args()
     run(args.single, args.joint, args.check)

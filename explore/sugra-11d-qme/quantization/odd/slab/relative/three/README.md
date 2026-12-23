@@ -30,6 +30,10 @@ The exact sequence with $F_3$ therefore gives $H^8(F_2)=0$.
 
 For the actual closed symbol choose a rational section on its projection modulo $F_2$ as above. The difference from its chosen lift is closed in $F_2$. First solve its seven-slot primitive modulo $F_3$, lift and subtract the whole bracket. Apply the preceding $F_3$ primitive to the remainder. Lift both terms to the two potential momenta by the [transport formula](../four/lift.md) and add them to the same [power-seven generator](../#ranks). Thus no independent class supported at two or more pairings remains. This preserves the one-field-strength primitive, the terms forced by the projection and the induced changes at power fourteen.
 
-The [tests at zero and one pairing](low/) give incoming ranks at least $138351$ and $241821$, respectively. At zero pairings the mixed test for sectors $011$ and $021$ adds twenty outgoing conditions. These partial tests leave the lower primary quotients open.
+The [tests at zero and one pairing](low/) give incoming ranks at least $138351$ and $241821$, respectively. At zero pairings the mixed test for sectors $011$ and $021$ adds twenty outgoing conditions. The [alternating two-mark test](low/#combining-the-two-extensions) adds a further $85$ conditions, giving
+$$
+            \dim H^8(F_0/F_1)\le689605-138351-551221=33 .
+$$
+The [ordered sectors](branch/) $000,010,020$ detect every class in this quotient. Both lower primary quotients remain open.
 
 Run `python3 -IB branch/replay.py` and `python3 -IB low/replay.py`. Both accept `--check` for their shorter tests.

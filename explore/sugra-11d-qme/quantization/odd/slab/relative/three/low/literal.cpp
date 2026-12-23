@@ -106,8 +106,16 @@ int literal(const Basis &b, const Descriptor &d, const Row &orders,
   walk(walk, 0, 0);
   return total;
 }
-int direct(const Basis &b, const Shape &g, const Waves &w) {
+int direct(const Basis &b, const Shape &g, const Waves &w, bool other = false) {
   Waves x = vectors(g, w);
+  if (other) {
+    for (int i = g.n(); i < g.n() + 2; i++) {
+      x[i] = unit(i == g.n() ? 3 : 2);
+      int j = w[i][0] ? 0 : 1;
+      x[i][j] = md(-pair5(x[i], w[i]) * inv(w[i][j]));
+      assert(!pair5(x[i], w[i]));
+    }
+  }
   int sum = 0;
   for (int i = 0; i < g.h(); i++)
     for (int j = i + 1; j < g.h(); j++) {
@@ -134,7 +142,7 @@ int direct(const Basis &b, const Shape &g, const Waves &w) {
   return md(sum * inv(P - 1));
 }
 
-void verify(bool both) {
+void verify(bool both, bool alternating = false) {
   int checks = 0, hits = 0;
   for (int r : {0, 1})
     for (int sec : (both ? Row{11} : Row{0, 10}))
@@ -174,12 +182,15 @@ void verify(bool both) {
                 for (int i = 0; i < I.n; i++)
                   I.a[i][i] = 1;
                 Cross cross;
+                cross.alternating = alternating;
                 cross.enter(g, basis, start);
                 vector<Waves> w{sample(g), sample(g)};
                 auto val = cross.evaluate(g, w, I);
                 for (int i = 0; i < I.n; i++)
                   for (int j = 0; j < 2; j++) {
                     int v = direct(basis[i], g, w[j]);
+                    if (alternating && g.p == 1 && g.q == 1)
+                      v = md((v - direct(basis[i], g, w[j], true)) * inv(2));
                     if (v != val.a[i][j]) {
                       cerr << basis[i] << " -> " << g << " " << v << " vs "
                            << int(val.a[i][j]) << endl;
@@ -201,4 +212,6 @@ int main() {
   verify(false);
   gen.seed(128409311);
   verify(true);
+  gen.seed(128409311);
+  verify(false, true);
 }
