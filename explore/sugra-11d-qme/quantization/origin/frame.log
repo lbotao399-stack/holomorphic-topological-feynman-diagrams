@@ -1,0 +1,17 @@
+prime 1009
+T 1 from n 3 dimensions 1 0 1 1 ranks from next n 0 0 1 left {}
+T 2 from n 4 dimensions 4 2 0 0 ranks from next n 2 0 0 left {}
+T 3 from n 5 dimensions 8 6 1 0 ranks from next n 5 1 0 left {}
+T 4 from n 1 dimensions 0 0 5 13 17 18 14 4 0 ranks from next n 0 0 5 8 9 9 4 0 left {7: 1}
+T 5 from n 7 dimensions 35 15 5 0 ranks from next n 10 5 0 left {}
+T 6 from n 5 dimensions 80 126 134 74 16 2 1 ranks from next n 51 75 59 15 1 1 left {}
+T 7 from n 9 dimensions 113 25 0 ranks from next n 25 0 left {}
+T 8 from n 9 dimensions 363 110 21 1 ranks from next n 90 20 1 left {}
+T 9 from n 11 dimensions 101 9 1 ranks from next n 8 1 left {}
+T 10 from n 12 dimensions 85 3 ranks from next n 3 left {}
+T 11 from n 13 dimensions 49 1 ranks from next n 1 left {}
+T 12 from n 14 dimensions 19 1 ranks from next n 1 left {}
+puncture T=4 degrees 3 10 12 19
+T 6 tested degrees 16 17 planar degrees 22 15 13 6 23 16 14 7
+T 8 tested degrees 18 19 planar degrees 26 19 17 10 27 20 18 11
+positive weight maximum 19, attained only for T=4

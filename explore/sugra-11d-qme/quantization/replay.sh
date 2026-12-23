@@ -12,6 +12,14 @@ done
 python3 -IB origin/puncture.py > "$out/puncture.log"
 cmp origin/puncture.log "$out/puncture.log"
 printf 'punctured comparison verified\n'
+python3 -IB origin/frame.py > "$out/frame.log"
+cmp origin/frame.log "$out/frame.log"
+python3 -IB odd/dimensions.py > "$out/odd.log"
+cmp odd/dimensions.log "$out/odd.log"
+clang++ -std=c++17 -O3 odd/seven.cpp -o "$out/odd-seven"
+for arg in '' reverse 257; do "$out/odd-seven" $arg < odd/seven.in; done > "$out/odd-seven.log"
+cmp odd/seven.log "$out/odd-seven.log"
+printf 'planar frame, odd dimensions and seven-input differential verified\n'
 (cd triangular && sh replay.sh > "$out/triangular.log" && cmp verify.log "$out/triangular.log")
 for part in pair both; do
     (cd "triangular/$part" && sh replay.sh > "$out/$part.log" && cmp verify.log "$out/$part.log")

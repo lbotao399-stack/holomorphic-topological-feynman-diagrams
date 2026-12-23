@@ -10,6 +10,8 @@ $$
 $$
 Indeed the complementary groups vanish in degrees $d-1,d$. In the supported complex, ordinary cochain degree includes the shift by ten on the all-negative Laurent row. No regularity of an individual primitive at the puncture is presumed.
 
+For positive $T$ the [planar frame theorem](frame.md) improves the upper degree bound on the puncture to nineteen. It also applies at the [first possible odd auxiliary power](../odd/). The [positive-jet comparison](positive.md) identifies the absolute test at every $T\ge5$ in degrees $d\ge13$ with a quotient on differentiated vectors and field strengths. It keeps the linear vector fields. The two comparisons were obtained independently by `mt_scale_review` and `mt_orbit_review`, respectively.
+
 ## Restriction in the first Taylor coefficient
 
 For a closed subset $Z$ of the affine space of $A$, take the augmented localization complex in a finite homogeneous set of equations defining $Z$, in addition to support at $f=0$. Denote the cohomology by $H^\bullet_{f=0,A\in Z}$. The differential acts on the localizations by the quotient rule. Even when it differentiates coefficients, the restriction maps commute with it. The exact sequence of supports gives

@@ -1,0 +1,75 @@
+# The first possible odd auxiliary term
+
+For the [power-seven coefficient](../filtered.md#the-first-possible-odd-auxiliary-contribution) take the ordinary algebra $E=E(5|10)$ with unit coupling and linear fields $\mathfrak h=\mathfrak{sl}_5$. Let $S$ be the [positive integrated complex](../../curvature-coupling/fourth-order/STRONG.md) with vector Taylor orders at least two, closed two-form Taylor orders at least one and all ten Ward equations. Then
+$$
+ H^d(E,\mathfrak h)_{20}=H^d(E)_{20}=0\quad(d\le12),\qquad
+ H^{15}(E)_{20}\cong H^{15}(E,\mathfrak h)_{20}\cong H^{10}(S)_{30}.
+$$
+The last group is the middle cohomology of
+$$
+ 3815 \xrightarrow{\ Q\ }20880\xrightarrow{\ Q\ }69374 .
+$$
+The entries are dimensions. The linear fields contribute no further terms or transgressions. Every ten-input representative can be taken to be the product of the ten constant-form operators applied to a seed of weight twenty. The result gives no vanishing assertion for this middle group.
+
+## The even character
+
+Filter relative cochains by the number $m$ of positive letters. At fixed $m$, use the [support sequence](../../curvature-coupling/fourth-order/endpoint.md#fixed-positive-length) and shift the degree by $-(m+5)$. The ordinary polynomial term is supported in nonnegative degrees. Indeed the momentum argument in [the two filtrations](../../curvature-coupling/fourth-order/STRONG.md#the-two-filtrations) applies at weight twenty. For $m\ge5$ depth gives the top translation row. With at most four positive letters any lower row would have positive principal weight at most eight. The supported term has only nonpositive degrees since the all-negative Laurent row has degree $s-5-b$ at translation count $s$ and total pole $10+b$.
+
+At shifted degree $-1-b$ on the puncture let $n,r$ be the length and weight of the positive planar Hamiltonians. Let $u,c$ count shear and normal traceless letters, $2-j$ be the remaining translation count and $6-a$ be the shear cohomology degree. The [orbit calculation](../../curvature-coupling/fourth-order/STRONG.md#localization-below-the-diagonal) gives
+$$
+ m=n+u+c,\qquad r=4+b+c-2j,\qquad a=u+3c-12-3j+3b .
+$$
+Equivalently the last two equations are
+$$
+ m+2r+u+c-(2-j)+6-a=m+4-b+20,\qquad
+ 3(r-2+j)+u+6-a=24 .
+$$
+For $m\le11$ and $b\ge-2$ the possibilities $n=r=0$ and $n=r=j=1$ violate $0\le a\le6$. Only $j=0$ remains by planar momentum depth, so $b\le6$. The [trace calculation](../../curvature-coupling/third-order/uniqueness/weight25/#stabilizer-cohomology-by-trace-removal) gives the following dimensions $h_{m,b}$ on the sheaf cohomology page. At $b=-1,-2$ all contributions have $u=0,a=6,r=10$. Thus no higher differential enters or leaves shifted degree zero, since its shear degree is zero and any outgoing target also has shear degree zero.
+
+For ordinary degree $d\le16$ an off-diagonal term would have $b\le-2$, $m\le10$. At $b=-2$ the preceding calculation leaves $c=8$ and $n\le2$, with zero planar invariants at $r=10$. For $b\le-3$ put $\ell=-b$ and $D=d-8-2\ell-n-j$. Then $a=3D-2u$ and $r=8+D-u-j$. Thus $0\le D\le2-n-j$ and $r\ge8-D/2-j>1$. The planar depth test again forces $n\ge2$, $j=0$, so $n=2$, $D=u=0$ and $r=8$. The balanced two-slot representation embeds in $\operatorname{Sym}^{12}P^*$ for the planar doublet $P$, and the normal factor is planar trivial. This excludes all off-diagonal terms through degree sixteen without using an odd-weight condition. As in the relative comparison, the differential on the diagonal is the full integrated $Q$. Later differentials out of it would have negative shifted degree, and all possible earlier sources in the indicated range have vanished.
+
+Let $\chi_m$ be the Euler characteristic of the supported term with positive sign at shifted degree zero. The [ordered product and support sequence](../../curvature-coupling/fourth-order/endpoint.md#computing-the-missing-dimensions) give
+$$
+ \dim S^m_{30}=\chi_m-\sum_{\substack{0\le b\le6\\\mathrm{punctured\ degrees}}}(-1)^b h_{m,b}+h_{m,-1}.
+$$
+All differentials internal to the negative shifted degrees cancel from this sum. The [character calculation](dimensions.py) uses the same Laurent characters with root grid seventeen, valid since $4+3\cdot20/5=16<17$.
+
+| $m$ | $\chi_m$ | $h_{m,0},\ldots,h_{m,6}$ | $h_{m,-1}$ | $\dim S^m_{30}$ |
+|---:|---:|---|---:|---:|
+| 0 through 2 | 0 | 0,0,0,0,0,0,0 | 0 | 0 |
+| 3 | 0 | 0,0,0,0,1,1,0 | 0 | 0 |
+| 4 | $-2$ | 0,0,0,0,2,5,1 | 0 | 0 |
+| 5 | $-2$ | 0,0,0,0,3,9,4 | 0 | 0 |
+| 6 | 0 | 0,0,0,1,6,7,2 | 0 | 0 |
+| 7 | 15 | 0,0,0,6,8,2,0 | 0 | 15 |
+| 8 | 367 | 0,0,3,10,3,0,0 | 0 | 371 |
+| 9 | 3818 | 0,2,9,4,0,0,0 | 0 | 3815 |
+| 10 | 20879 | 2,9,6,0,0,0,0 | 0 | 20880 |
+| 11 | 69373 | 9,10,1,0,0,0,0 | 1 | 69374 |
+
+## A seven-input differential
+
+Use the [volume and polarization convention](../../curvature-coupling/fourth-order/SEVEN.md) on seven waves with momenta $p_i$, indexed from zero. Vector polarizations are $u_i$ and potential polarizations are $\alpha_i$, representing $p_i\wedge\alpha_i$. For a bit mask $A$ let $p_A$ list the covectors in increasing order of its set bits. A row $A,B,K,f_0,\ldots,f_4$ in the first half of [the certificate](seven.in) denotes the seed
+$$
+ \det(p_A)\det(p_B)\det(p_5,\alpha_5,p_6,\alpha_6,p_K)
+ \prod_{\substack{0\le i\le4\\\mathrm{vector\ slots}}}p_{f_i}(u_i).
+$$
+Alternate in the five vectors and symmetrize in the two forms without factorial division. Each momentum appears at least twice. The principal weight is $2\cdot18-2\cdot7-2=20$. Apply the ordered product of the ten constant-form actions. Its output lies in $S^7_{30}$.
+
+Test its differential on eight vectors. The second half of the certificate gives the eight conserved momenta followed by the eight coordinate polarization labels, all transverse. For each pair $i<j$ put the sum of their momenta first with vector
+$$
+ (-1)^{i+j-1}\big(p_i(u_j)u_i-p_j(u_i)u_j\big)
+$$
+and keep the other six waves in order. Apply the ten actions to this test in lexicographic order. The operator for a coordinate two-form $f$ sends $u$ to $-\iota_u f$ and $\alpha$ to $(f\wedge p\wedge\alpha)^\sharp$, with the sign of all preceding vector slots. Here $\sharp$ uses the inverse volume. The [replay](seven.cpp) expands in coordinate directions, discarding only states unable to reach two forms. It stores the coefficient of the last covector in the paired determinant at the base-seven address of the five momentum labels paired with the vectors. The final permutation sum supplies both five-momentum determinants and the last covector. All determinant entries have size at most twenty, so $5!\,20^5<2^{31}$. In one action at most $7\cdot25$ terms of magnitude bounded by $256\cdot20$ reach a direction word. Pairings and elimination reduce after each multiplication or dot product.
+
+The determinant of the fifteen columns on the fifteen tests is $99$ modulo $251$ and $219$ modulo $257$. Reversing the ten actions gives $152$ modulo $251$, as required by the odd sign of their reversal. Hence the full seven-slot differential is injective over characteristic zero. Together with the zeros in the table this proves relative vanishing through degree twelve.
+
+Finally the linear-field spectral sequence uses scalar $\mathfrak{sl}_5$ cohomology exterior in degrees $3,5,7,9$. In total degrees fourteen and fifteen there are only entries of scalar degree zero. This excludes any incoming higher differential to relative degree fifteen or outgoing one from it, proving the absolute comparison.
+
+```sh
+python3 -IB dimensions.py | cmp - dimensions.log
+out="$(mktemp -d)"
+trap 'rm -rf "$out"' EXIT
+c++ -std=c++17 -O3 seven.cpp -o "$out/ward"
+for arg in '' reverse 257; do "$out/ward" $arg < seven.in; done | cmp - seven.log
+```
