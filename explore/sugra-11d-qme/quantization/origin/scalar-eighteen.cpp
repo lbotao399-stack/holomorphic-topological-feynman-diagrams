@@ -15,6 +15,13 @@
 #endif
 using namespace std;
 static constexpr int p = 17;
+#ifdef SCALAR_THIRTY
+static constexpr int factors = 11;
+static constexpr int seed = 306901, five = 148, six = 9244;
+#else
+static constexpr int factors = 7;
+static constexpr int seed = 186901, five = 53, six = 1233;
+#endif
 using V = array<int, 3>;
 static int mod(int x) {
   x %= p;
@@ -59,21 +66,38 @@ struct Wave {
 struct Symbol {
   int h;
   array<int, 6> graph{};
-  array<array<int, 3>, 7> triangles{};
-  Symbol(int size, mt19937 &rng) : h(size) {
+  array<array<int, 3>, factors> triangles{};
+  Symbol(int size, mt19937 &rng, bool varied) : h(size) {
+    // Repeated low momentum degrees occur rarely under uniform sampling.
+    // Preassign some of the first labels to test these columns as well.
+    int low = varied ? rng() % 4 : 0;
     while (true) {
       array<int, 6> degree{};
       for (int i = 0; i < h; i++) {
         int k = graph[i] = (i + 1 + rng() % (h - 1)) % h;
         degree[k]++;
       }
-      for (auto &t : triangles) {
+      array<int, factors> filled{};
+      for (int i = 0; i < low; i++) {
+        int count = 2 + int(rng() % 3);
+        while (degree[i] < count) {
+          int j = rng() % factors;
+          auto &t = triangles[j];
+          auto end = t.begin() + filled[j];
+          if (filled[j] == 3 || find(t.begin(), end, i) != end)
+            continue;
+          t[filled[j]++] = i;
+          degree[i]++;
+        }
+      }
+      for (int j = 0; j < factors; j++) {
+        auto &t = triangles[j];
         do {
-          for (int &k : t)
-            k = rng() % h;
+          for (int k = filled[j]; k < 3; k++)
+            t[k] = low + rng() % (h - low);
         } while (t[0] == t[1] || t[0] == t[2] || t[2] == t[1]);
-        for (int k : t)
-          degree[k]++;
+        for (int k = filled[j]; k < 3; k++)
+          degree[t[k]]++;
       }
       if (*min_element(degree.begin(), degree.begin() + h) >= 2)
         break;
@@ -131,6 +155,11 @@ struct Samples {
         raw[i] = {a, cross(a, b)};
       }
       assert(sum == V{});
+      if (factors == 11 && any_of(raw.begin(), raw.end(),
+                                  [](const Wave &a) { return a.u == V{}; })) {
+        row--;
+        continue;
+      }
       int step = 0;
       auto record = [&](const vector<Wave> &data, int s) {
         int k = step++ * rows + row;
@@ -166,24 +195,29 @@ struct Samples {
     vector<uint16_t> sums(d);
     array<int, 6> q{0, 1, 2, 3, 4, 5};
     do {
-      const Byte *t[13];
+      const Byte *t[6 + factors];
       int parity = 0;
       for (int i = 0; i < h; i++) {
         for (int j = 0; j < i; j++)
           parity ^= q[j] > q[i];
         t[i] = table.data() + (q[col.graph[i]] * 6 + q[i]) * d;
       }
-      for (int i = 0; i < 7; i++) {
+      for (int i = 0; i < factors; i++) {
         auto [a, b, c] = col.triangles[i];
         t[i + h] = table.data() + triple(q[a], q[b], q[c]) * d;
       }
       // Each field value is a log base 3, with 255 denoting zero.
-      // At most 13 factors and two signs give a sum at most 211.
+      // At most 17 factors and two signs. Reduce after ten factors.
 #if defined(__ARM_NEON)
       const auto powers = vld1q_u8(tab.power.data());
       for (int k = 0; k < d; k += 16) {
         auto z = vaddq_u8(vdupq_n_u8(8 * parity), vld1q_u8(sign.data() + k));
-        for (int i = 0; i < h + 7; i++)
+        for (int i = 0; i < 10; i++)
+          z = vqaddq_u8(z, vld1q_u8(t[i] + k));
+        auto reduce = vbslq_u8(vceqq_u8(z, vdupq_n_u8(255)), z,
+                               vandq_u8(z, vdupq_n_u8(15)));
+        z = reduce;
+        for (int i = 10; i < h + factors; i++)
           z = vqaddq_u8(z, vld1q_u8(t[i] + k));
         auto v = vqtbl1q_u8(powers, vandq_u8(z, vdupq_n_u8(15)));
         v = vbicq_u8(v, vceqq_u8(z, vdupq_n_u8(255)));
@@ -195,8 +229,11 @@ struct Samples {
 #else
       for (int k = 0; k < d; k++) {
         int z = 8 * parity + sign[k];
-        for (int i = 0; i < h + 7; i++)
+        for (int i = 0; i < h + factors; i++) {
           z += t[i][k];
+          if (i == 9 && z < 255)
+            z %= 16;
+        }
         if (z < 255)
           sums[k] += tab.power[z % 16];
       }
@@ -209,19 +246,24 @@ struct Samples {
   }
 };
 int main() {
-  mt19937 rng(186901);
+  mt19937 rng(seed);
   for (int h : {4, 5, 6}) {
-    const int dim = h == 4 ? 1 : h == 5 ? 53 : 1233;
+    const int dim = h == 4 ? 1 : h == 5 ? five : six;
     const int n = (dim / 16 + 2) * 16;
-    const int goal = h == 4 ? 1 : h == 5 ? 52 : 1181;
+    const int goal = h == 4 ? 1 : h == 5 ? five - 1 : six - five + 1;
     Samples plain(h, n, false, rng);
     Samples fused(h, n, true, rng);
     ColumnSpace source(n), target(n);
     int draws = 0;
     for (; draws < dim * 15 &&
            (h < 6 ? source.rank < dim : target.rank < goal);) {
-      Symbol col(h, rng);
+      Symbol col(h, rng, factors == 11 && h == 6 && draws >= 6200);
       draws++;
+#ifdef SHOW_STEPS
+      if (draws % 500 == 0)
+        cerr << h << " draws " << draws << " retained " << source.rank
+             << " target " << target.rank << endl;
+#endif
       if (!source.add(plain.evaluate(col)))
         continue;
       target.add(fused.evaluate(col));
