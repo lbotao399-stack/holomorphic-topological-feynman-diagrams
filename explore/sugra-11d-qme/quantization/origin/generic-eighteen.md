@@ -68,6 +68,8 @@ Lower degrees have no translation-row invariants. Taking cohomology of the linea
 
 For $h=1,R=3$ the weight is $60$ and the degree is $11-a$. At positive frame degree $a\ge3$, the [plane calculation](../planar-later.log) removes it, including the absolute linear-field contribution. The remaining test in that sector is frame degree zero and plane degree eleven. Its first length must be two. The only symmetric count left is four, since $s=3$ has odd $R+T-2R-s$ under the [axis interchange](scalar-axis.md#keep-the-horizontal-difference-field), also for an exterior nonlinear slot.
 
+The [remaining normal tensor](normal-eighteen.md) is nonzero in normal cohomology. It has a global lift, including the nilpotent spectral locus, with $[b^{11}cx^8y]I^3=1934917632$ in the gluing test. A further vanishing proof must use the plane, extension to mixed jets or the actual residual.
+
 These assertions hold on the whole nonresonant open. As in [the descent through seventeen](generic-seventeen.md#degree-and-descent), on the normalized ordered cover the plane and frame differentials are independent of the spectrum. Every tested coefficient is torsion-free there, and trace descends zero from the cover. The [finite cutoff](generic.md) is $5T+50=215$. No assertion on the special spectra is needed.
 
 Run `bash generic-eighteen.sh | cmp - generic-eighteen.log` and `python3 -IB scalar-axis.py | cmp - scalar-axis.log` here. For the scalar rank run `python3 -IB planar-chains.py --eighteen | cmp - planar-eighteen.log` in the parent directory.
