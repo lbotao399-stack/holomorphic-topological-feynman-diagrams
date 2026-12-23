@@ -19,3 +19,17 @@ $$
 Thus the cohomology of $F_3$ at eight slots is zero. For any closed degree-three symbol take a rational section of the image of the projection from cycles to $F_0/F_3$, fixing pivots once. The difference from that section is a closed symbol in $F_3$ and is the bracket of a seven-slot symbol there. Lift the latter by [formula (1)](../four/lift.md) with $d=3$ and add the lift to the [power-seven generator](../#ranks). This prescription retains the forced terms in $F_3$, including both lower relative degrees from transport, the change to $A''_4$ and both terms in $Y''$. It applies to the physical coefficient once the earlier degrees have been removed.
 
 Run `python3 -IB primary.py | cmp - primary.log` and `python3 -IB tail/replay.py`.
+
+## Coupled tests at two pairings
+
+The [ordered tests](branch/) separate the horizontal and two potential directions. On $F_2/F_3$ the individual incoming and outgoing ranks leave at most eight classes. A projection onto one active potential direction of excess at least five gives the [joint constraint](branch/#two-primary-pairings)
+$$
+             862378-95035-767335-(3534-3526)=0 .
+$$
+The exact sequence with $F_3$ therefore gives $H^8(F_2)=0$.
+
+For the actual closed symbol choose a rational section on its projection modulo $F_2$ as above. The difference from its chosen lift is closed in $F_2$. First solve its seven-slot primitive modulo $F_3$, lift and subtract the whole bracket. Apply the preceding $F_3$ primitive to the remainder. Lift both terms to the two potential momenta by the [transport formula](../four/lift.md) and add them to the same [power-seven generator](../#ranks). Thus no independent class supported at two or more pairings remains. This preserves the one-field-strength primitive, the terms forced by the projection and the induced changes at power fourteen.
+
+The [tests at zero and one pairing](low/) give incoming ranks at least $138351$ and $241821$, respectively. At zero pairings the mixed test for sectors $011$ and $021$ adds twenty outgoing conditions. These partial tests leave the lower primary quotients open.
+
+Run `python3 -IB branch/replay.py` and `python3 -IB low/replay.py`. Both accept `--check` for their shorter tests.
