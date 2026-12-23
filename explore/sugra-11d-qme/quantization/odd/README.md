@@ -97,3 +97,6 @@ $$
 in exterior count four. The other counts vanish. The connecting maps to the smaller support and the image in ordinary cohomology still have to be tested.
 
 If a relative lift is supported at $F_0=F_1=0$, its [two regular quadratic restrictions](zero-regular.md) vanish. For the pencil the last possible determinant coefficient $c$ satisfies $324c=0$ at a double eigenvalue. This calculation by `mt_scale_review` leaves the singular quadratic jets open.
+
+
+On the support of map rank one the [smooth cubic calculation](one-cubic.md) leaves a single profile before the incoming map of coefficient $15/11$. It is therefore exact. The [eight-point calculation](one-points.md) admits nodal ternary cubics. Both restrictions vanish separately. Neither computation supplies a primitive on their union. These calculations are due to `mt_scale_review`.

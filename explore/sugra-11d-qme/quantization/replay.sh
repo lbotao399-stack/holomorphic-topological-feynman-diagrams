@@ -17,7 +17,7 @@ for script in projection apex deep vertical; do
     cmp "zero-first/$script.log" "$out/$script.log"
 done
 printf 'first-jet supports, connecting operators and higher vanishing verified\n'
-for script in odd/retained odd/slab/transfer odd/slab/four odd/slab/current odd/normal odd/pencil odd/rank-three odd/zero-regular odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-strata; do
+for script in odd/retained odd/slab/transfer odd/slab/four odd/slab/current odd/normal odd/pencil odd/rank-three odd/zero-regular odd/one-cubic odd/one-points odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-strata; do
     python3 -IB "$script.py" > "$out/extra.log"
     cmp "$script.log" "$out/extra.log"
 done
@@ -66,6 +66,15 @@ for script in mixed-translations mixed-anchor mixed-length mixed-one mixed-zero 
     cmp "quadratic/$script.log" "$out/extra.log"
     printf 'quadratic/%s verified\n' "$script"
 done
+(
+    cd quadratic
+    "${CXX:-c++}" -std=c++20 -O3 mixed-trace.cpp -o "$out/trace"
+    python3 -IB mixed-trace.py > "$out/rows"
+    python3 -IB mixed-trace-next.py > "$out/variation"
+    "$out/trace" < "$out/rows" | cmp - mixed-trace.log
+    "$out/trace" "$out/variation" < "$out/rows" | cmp - mixed-trace-next.log
+)
+printf 'first five signed degrees on the noncubes verified\n'
 bash quadratic/cube-support.sh > "$out/cube-support.log"
 cmp quadratic/cube-support.log "$out/cube-support.log"
 bash odd/mixed/replay.sh > "$out/odd-mixed.log"
