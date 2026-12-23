@@ -110,10 +110,14 @@ if __name__ == "__main__":
             large = build(tmp, "planar-waves", large=True)
             for weight in (40, 44, 48):
                 check(large, None, weight)
+        elif sys.argv[1:] == ["--later"]:
+            large = build(tmp, "planar-waves", large=True)
+            for weight in (52,):
+                check(large, None, weight)
         elif len(sys.argv) == 1:
             waves = build(tmp, "planar-waves")
             chains = build(tmp, "planar-chains")
             for weight in (26, 28, 30, 32):
                 check(waves, chains, weight)
         else:
-            raise SystemExit("usage: planar-chains.py [--higher | --large]")
+            raise SystemExit("usage: planar-chains.py [--higher | --large | --later]")

@@ -31,12 +31,12 @@ for script in frame-insertion eight-frame mixed-trace mixed-jacobian mixed-symbo
     cmp "$script.log" "$out/extra.log"
     printf '%s verified\n' "$script"
 done
-for option in higher large; do
+for option in higher large later; do
     python3 -IB planar-chains.py "--$option" > "$out/extra.log"
     cmp "planar-$option.log" "$out/extra.log"
     printf 'planar-%s verified\n' "$option"
 done
-for script in scalar-multiplicity scalar-residue cyclic-leading eleven-pencil physical-eleven prefix-eleven generic-fourteen planar-ceiling polynomial-plane; do
+for script in scalar-multiplicity scalar-residue cyclic-leading eleven-pencil physical-eleven prefix-eleven generic-fourteen generic-seventeen cyclic-cutoff planar-ceiling polynomial-plane; do
     python3 -IB "origin/$script.py" > "$out/extra.log"
     cmp "origin/$script.log" "$out/extra.log"
     printf 'origin/%s verified\n' "$script"

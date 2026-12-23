@@ -137,7 +137,7 @@ struct Samples {
   vector<Byte> sign;
   Samples(int h, int n, bool boundary, mt19937 &rng)
       : h(h), rows(n), fusions(boundary ? h * (h + 1) / 2 : 1),
-        d(rows * fusions), table(7 * 7 * order * d), sign(d) {
+        d(rows * fusions), table(int64_t(7) * 7 * order * d), sign(d) {
     for (int row = 0; row < rows; row++) {
       int inputs = h + int(boundary);
       vector<V> raw(inputs);
@@ -168,7 +168,7 @@ struct Samples {
           for (int j = 0; j < h; j++) {
             int x = bracket(data[i], data[j]);
             for (int m = 1; m <= order; m++)
-              table[index_of(i, j, m) * d + k] =
+              table[int64_t(index_of(i, j, m)) * d + k] =
                   x ? (m * tab.log[x]) % order : 255;
           }
       };
@@ -199,7 +199,7 @@ struct Samples {
           parity ^= q[j] > q[i];
       for (int i = 0; i < zlen; i++) {
         auto [a, b, m] = col.edge[i];
-        t[i] = table.data() + index_of(q[a], q[b], m) * d;
+        t[i] = table.data() + int64_t(index_of(q[a], q[b], m)) * d;
       }
 #if defined(__ARM_NEON)
 #ifdef PLANAR_LARGE_FIELD
@@ -249,8 +249,8 @@ int main(int argc, char **argv) {
   assert(argc == 6);
   int h = stoi(argv[1]), weight = stoi(argv[2]), dim = stoi(argv[3]),
       goal = stoi(argv[4]), seed = stoi(argv[5]);
-  assert(3 <= h && h <= 6 && weight >= 26 && weight <= 48 && weight % 2 == 0);
-  assert(0 < goal && goal <= dim && dim <= 9500);
+  assert(3 <= h && h <= 6 && weight >= 26 && weight <= 60 && weight % 2 == 0);
+  assert(0 < goal && goal <= dim && dim <= 30000);
   mt19937 rng(seed);
   int n = (dim / 16 + 3) * 16;
   Samples plain(h, n, false, rng), fused(h, (goal / 16 + 5) * 16, true, rng);
