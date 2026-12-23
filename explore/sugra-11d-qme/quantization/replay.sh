@@ -73,6 +73,9 @@ done
     python3 -IB mixed-trace-next.py > "$out/variation"
     "$out/trace" < "$out/rows" | cmp - mixed-trace.log
     "$out/trace" "$out/variation" < "$out/rows" | cmp - mixed-trace-next.log
+    python3 -IB mixed-trace.py --pairs > "$out/paired"
+    python3 -IB mixed-trace-pair.py > "$out/passive"
+    "$out/trace" --pairs "$out/passive" < "$out/paired" | cmp - mixed-trace-pair.log
 )
 printf 'first five signed degrees on the noncubes verified\n'
 bash quadratic/cube-support.sh > "$out/cube-support.log"

@@ -1,6 +1,7 @@
 """Generate homogeneous gauge covariants and all support profiles through -3."""
 
 from math import comb, isqrt
+import sys
 from pathlib import Path
 from runpy import run_path
 
@@ -50,6 +51,8 @@ def profiles(excess, smallest=1):
             yield (i + 3,) + tail
 
 
+assert sys.argv[1:] in ([], ["--pairs"])
+pairs = len(sys.argv) == 2
 print(prime)
 for n in range(4, 29):
     covariants(n)
@@ -60,6 +63,6 @@ for u in (1, 2):
             for profile in profiles(excess):
                 k = len(profile)
                 level = 17 + 2 * (k - r - s - u)
-                if 3 <= level <= 11:
+                if level >= 3 and (k <= 2 if pairs else level <= 11):
                     assert 1 <= k <= 25 and max(profile) <= 28
                     print(k, *profile, r, s, u, level)

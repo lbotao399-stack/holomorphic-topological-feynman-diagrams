@@ -7,6 +7,7 @@
 #include <iostream>
 #include <map>
 #include <random>
+#include <string>
 #include <tuple>
 #include <utility>
 #include <vector>
@@ -35,6 +36,7 @@ struct Point {
   C c, d, disc, trace;
   array<M, 29> f;
   array<array<M, 3>, 19> delta;
+  M passive[28][7][7];
 };
 array<vector<M>, 29> phi;
 using Triple = array<Point, 3>;
@@ -206,11 +208,16 @@ struct Profile {
   }
 };
 #include "mixed-trace-next.hpp"
+#include "mixed-trace-pair.hpp"
 int main(int argc, char **argv) {
-  assert(argc == 1 || argc == 2);
+  assert(argc == 1 || argc == 2 || (argc == 3 && string(argv[1]) == "--pairs"));
   ios_base::sync_with_stdio(false);
   cin.tie(nullptr);
   initialize();
+  if (argc == 3) {
+    pair_test(argv[2]);
+    return 0;
+  }
   map<int, array<I, 5>> summary;
   for (Profile x; cin >> x.k; x = Profile()) {
     assert(x.k > 0 && x.k <= 25);
