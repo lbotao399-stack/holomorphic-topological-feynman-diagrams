@@ -76,6 +76,8 @@ For passage to relative supports use the [invariant Cartan comparison](../../../
 
 Use the [support shift and incidence bound](../../../../../curvature-coupling/fourth-order/affine/GLOBAL.md#support-shift). At rank $r>0$ the rank conditions in traceless matrices have codimension $(5-r)^2$ by trace transversality. Rank zero has codimension 24. The five equations $Y_0=0$ have spatial rank $r$. Hence ranks at most two already have shift at least fourteen. At rank three the codimension is nine. Restrict the spatial derivatives of the four independent matrix equations to the two-dimensional kernel of $B$. At rank two of this derivative matrix the shift is $9+3+2=14$. At rank $k<2$ the extra codimension is at least $4-k$ by the incidence bound, since differentiating the next divergence-free jet in any fixed nonzero direction is onto by the same antiderivative argument. This proves the support claim.
 
+The [Laurent calculation](top.md) removes all additional pole degrees above five and the shortest length at degree five, after the allowed pure-vector change. It includes the four-translation contribution to the insertion and a derivative at a repeated eigenvalue. This argument does not require an invertible matrix.
+
 ## The regular invertible chart
 
 For the relative group of $K$ at degree thirteen, assume $B$ invertible with five distinct eigenvalues $\lambda_i$ and no opposite pair. On the ordered spectrum the cohomology module is zero locally away from the following finite union, up to permutations and common rescaling.

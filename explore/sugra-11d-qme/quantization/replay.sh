@@ -63,6 +63,10 @@ cmp odd/slab/relative/five/low/verify.log "$out/five-low.log"
 printf 'degree-six and degree-seven relative transport verified\n'
 (cd odd/slab/relative/marked && python3 -IB dimensions.py && python3 -IB resonance.py) > "$out/marked.log"
 cmp odd/slab/relative/marked/verify.log "$out/marked.log"
+(
+    cd odd/slab/relative/marked
+    (python3 -IB top.py 1009 && python3 -IB top.py 1013 && python3 -IB derivative.py) | cmp - top.log
+)
 printf 'marked vector dimensions and resonance bounds verified\n'
 printf 'two-end transfer and order-two gauge comparison verified\n'
 printf 'odd relative support, low planar degrees, mixed scalar action and curvature verified\n'
