@@ -17,7 +17,7 @@ for script in projection apex deep vertical; do
     cmp "zero-first/$script.log" "$out/$script.log"
 done
 printf 'first-jet supports, connecting operators and higher vanishing verified\n'
-for script in odd/retained odd/slab/transfer odd/normal odd/pencil odd/rank-three odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-strata; do
+for script in odd/retained odd/slab/transfer odd/slab/four odd/slab/current odd/normal odd/pencil odd/rank-three odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-strata; do
     python3 -IB "$script.py" > "$out/extra.log"
     cmp "$script.log" "$out/extra.log"
 done
@@ -26,6 +26,8 @@ python3 -IB odd/type-i/high/replay.py > "$out/linked.log"
 cmp odd/type-i/high/verify.log "$out/linked.log"
 python3 -IB odd/type-i/noncurrent/replay.py > "$out/noncurrent.log"
 cmp odd/type-i/noncurrent/verify.log "$out/noncurrent.log"
+python3 -IB odd/type-i/current/replay.py > "$out/current.log"
+cmp odd/type-i/current/verify.log "$out/current.log"
 printf 'two-end transfer and order-two gauge comparison verified\n'
 printf 'odd relative support, low planar degrees, mixed scalar action and curvature verified\n'
 for script in frame-insertion eight-frame mixed-trace mixed-jacobian mixed-symbol mixed-seven-input planar-chains origin/{scalar-normal,physical-pencil,eight-pencil,vertical,nine-pencil,ten-pencil,paired-pencil,physical-higher,plane-transfer} mixed-poles mixed-period mixed-frame-image origin/{companion,toric,generic,resonances,doubles,two-cycles} quadratic/{quadratic,image,common,eight,transverse,adjacent,three-chart,distinguished,mixed-two}; do
