@@ -1,4 +1,4 @@
-"""Distinguished-vector filtrations in relative degrees four and five."""
+"""Distinguished-vector filtrations in relative degrees three through five."""
 
 import sys
 from collections import Counter
@@ -20,10 +20,10 @@ def parts(n, h, least=1):
 
 
 def profiles(dim, degree):
-    assert degree == 4 or (degree == 5 and dim == 4)
+    assert degree == 4 or (degree in (3, 5) and dim == 4)
     total = 18 - degree
     for h in (7, 8, 9):
-        for r in range(3) if degree == 4 else range(1, 5):
+        for r in range(3) if degree in (3, 4) else range(1, 5):
             for s in range(3 if dim == 3 else 1):
                 for i in range(total + 1):
                     for y in parts(i, r):
@@ -101,10 +101,10 @@ def counts(dim, n=19, degree=4):
                     out = add(out, mul(left, slots(labels[1:], x - i, y - j)))
             return out
 
-        sy = mul(den, E[2] if degree == 5 else H[2] if dim == 4 else H[0])
+        sy = mul(den, E[2] if degree in (3, 5) else H[2] if dim == 4 else H[0])
         target = [
             [dual(mul(sy, mul(dual(E[i]), dual(E[j])))) for j in range(4)]
-            for i in range(4 if degree == 5 else 3)
+            for i in range(4 if degree in (3, 5) else 3)
         ]
         for x, z, y in profiles(dim, degree):
             labels = tuple(

@@ -63,7 +63,9 @@ cmp odd/slab/relative/five/low/verify.log "$out/five-low.log"
 python3 -IB odd/slab/relative/four/lift.py
 python3 -IB odd/slab/relative/four/bracket/replay.py
 python3 -IB odd/slab/relative/four/tail/replay.py
-printf 'relative transport through the degree-four bracket verified\n'
+python3 -IB odd/slab/relative/three/primary.py | cmp - odd/slab/relative/three/primary.log
+python3 -IB odd/slab/relative/three/tail/replay.py
+printf 'relative transport and the last degree-three subcomplex verified\n'
 (cd odd/slab/relative/marked && python3 -IB dimensions.py && python3 -IB resonance.py) > "$out/marked.log"
 cmp odd/slab/relative/marked/verify.log "$out/marked.log"
 (
