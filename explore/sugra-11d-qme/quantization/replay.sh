@@ -96,6 +96,7 @@ for script in mixed-translations mixed-anchor mixed-length mixed-one mixed-zero 
 done
 (
     cd quadratic
+    python3 -IB mixed-rotation.py | cmp - mixed-rotation.log
     "${CXX:-c++}" -std=c++20 -O3 mixed-trace.cpp -o "$out/trace"
     python3 -IB mixed-trace.py > "$out/rows"
     python3 -IB mixed-trace-next.py > "$out/variation"
