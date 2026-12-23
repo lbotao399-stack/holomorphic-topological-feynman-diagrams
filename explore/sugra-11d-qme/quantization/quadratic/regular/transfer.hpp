@@ -1,4 +1,6 @@
 #include "rotation.hpp"
+#include "insertion.hpp"
+int variation_count = 0;
 #include <random>
 #include <sys/resource.h>
 static_assert(P == 251);
@@ -94,22 +96,24 @@ struct Transfer {
   map<int, array<int, 3>> counts;
   Transfer(Profile p, int side) : rf(p), side(side) {
     ck(p.basic && p.mode == 0);
-    map<array<int, 4>, array<Basis, 3>> data;
-    for (int radial = 0; radial <= radial_height; radial++)
-      for (int i = 0; i < 3; i++) {
-        Profile z = rf;
-        z.n += i - 1;
-        z.h -= i - 1 + 4 * radial;
-        auto b = make_unique<Builder>(z);
-        for (auto &w : b->words)
-          data[{-radial, signedlen(w, z.n), -max(1, int(w[0])), db(w)}][i].push_back(
-              std::move(w));
-      }
+    map<array<int, 5>, array<Basis, 3>> data;
+    for (int power = 0; power <= variation_count; power++)
+      for (int radial = 0; radial <= radial_height; radial++)
+        for (int i = 0; i < 3; i++) {
+          Profile z = rf;
+          z.T += 2 * power;
+          z.n += i - 1;
+          z.h -= i - 1 + 4 * radial;
+          auto b = make_unique<Builder>(z);
+          for (auto &w : b->words)
+            data[{power, -radial, signedlen(w, z.n), -max(1, int(w[0])), db(w)}][i].push_back(
+                std::move(w));
+        }
     for (auto &[deg, rows] : data) {
-      auto [rad, L, p0, b] = deg;
+      auto [power, rad, L, p0, b] = deg;
       Cell c;
-      c.radial = -rad;
-      c.L = L + 100 * rad;
+      c.radial = -rad + 10 * power;
+      c.L = L + 100 * rad + 1000 * power;
       c.p = -p0;
       c.b = b;
       for (int i = 0; i < 3; i++) {
@@ -251,8 +255,11 @@ struct Transfer {
         d.direct(w, add);
       else
         d.expand(w, y, add);
-      for (dest = radial - 1; dest >= 0; dest--)
+      for (dest = radial - 1; dest >= radial / 10 * 10; dest--)
         rotation(w, source, y, radial - dest, add);
+      if (variation_count && radial < 10)
+        for (dest = radial + 10; dest >= 10; dest--)
+          jrotation(w, source, y, radial + 10 - dest, add);
       combine(col);
       nz += col.size();
       if (!u) {
@@ -518,8 +525,12 @@ int main(int argc, char **argv) {
   if (argc > 12) {
     radial_height = stoi(argv[12]);
     ck(radial_height >= 0 && radial_height <= 3 &&
-       (p.n == 6 && p.lo <= -20 && p.hi >= 20 && p.T <= 11 && p.T >= 7 &&
-        (p.h == 1 || p.h == -3) && p.pmin == 1 && p.pmax >= 40));
+       ((p.n == 6 || p.n == 7) && p.lo <= -20 && p.hi >= 20 && p.T <= 11 && p.T >= 7 &&
+        (p.h + p.n == 7 || p.h + p.n == 3) && p.pmin == 1 && p.pmax >= 40));
+  }
+  if (argc > 13) {
+    variation_count = stoi(argv[13]);
+    ck(variation_count == 1 && p.n == 6 && p.T == 7 && p.h == 1 && p.hi >= 30);
   }
   Transfer tc(p, side);
   tc.run(width);

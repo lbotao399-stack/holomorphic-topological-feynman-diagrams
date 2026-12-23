@@ -31,11 +31,11 @@ bash quadratic/cusp.sh
 printf 'seventh-order repeated root and both Laurent eliminations verified\n'
 (
     cd quadratic/regular
-    for script in cube variation; do
+    for script in cube variation second; do
         python3 -IB "$script.py" > "$out/regular.log"
         cmp "$script.log" "$out/regular.log"
     done
-    for test in stage physical all rotation; do
+    for test in stage physical all rotation insertion; do
         bash "test_$test.sh" > "$out/regular.log"
         cmp "test_$test.log" "$out/regular.log"
     done
