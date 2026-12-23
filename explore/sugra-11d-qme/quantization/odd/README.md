@@ -11,6 +11,12 @@ $$
 $$
 The entries are dimensions. The linear fields contribute no further terms or transgressions. Every ten-input representative can be taken to be the product of the ten constant-form operators applied to a seed of weight twenty. The result gives no vanishing assertion for this middle group.
 
+## Seventh order and the two ends
+
+The [retained equations](retained.md) identify the first three form counts of the seventh-order residual, modulo one simultaneous primitive, with the corresponding counts of the self-bracket of one closed auxiliary term. The [heat transfer on the interval](slab/transfer.md) sends the omission of its pure-vector part $t^7 A_0$ to the [ten-vector defect](slab/order.md) $-2t^6 A_0$. This keeps all graphs at the indicated order, including both boundary errors.
+
+For the comparison use the [orthogonal cubic and quintic](type-i/initial.md), the [positive-vector representatives](type-i/positivity.md) and the [order-two adjustment](type-i/comparison.md). The last adjustment and the first two orthogonal orders are due to `mt_five_review`. At order three the source terms agree at zero and two external gauge fields for arbitrary harmonic two-form slots. The [remaining condition on the two-gauge difference](retained.md#the-remaining-comparison-at-the-two-ends) would suffice for $A_0$ to be a vector boundary. Agreement of the sources leaves that condition open.
+
 ## The even character
 
 Filter relative cochains by the number $m$ of positive letters. At fixed $m$, use the [support sequence](../../curvature-coupling/fourth-order/endpoint.md#fixed-positive-length) and shift the degree by $-(m+5)$. The ordinary polynomial term is supported in nonnegative degrees. Indeed the momentum argument in [the two filtrations](../../curvature-coupling/fourth-order/STRONG.md#the-two-filtrations) applies at weight twenty. For $m\ge5$ depth gives the top translation row. With at most four positive letters any lower row would have positive principal weight at most eight. The supported term has only nonpositive degrees since the all-negative Laurent row has degree $s-5-b$ at translation count $s$ and total pole $10+b$.

@@ -17,10 +17,12 @@ for script in projection apex deep vertical; do
     cmp "zero-first/$script.log" "$out/$script.log"
 done
 printf 'first-jet supports, connecting operators and higher vanishing verified\n'
-for script in odd/normal odd/pencil odd/rank-three odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-strata; do
+for script in odd/retained odd/slab/transfer odd/normal odd/pencil odd/rank-three odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-strata; do
     python3 -IB "$script.py" > "$out/extra.log"
     cmp "$script.log" "$out/extra.log"
 done
+python3 -IB odd/type-i/replay.py
+printf 'two-end transfer and order-two gauge comparison verified\n'
 printf 'odd relative support, low planar degrees, mixed scalar action and curvature verified\n'
 for script in frame-insertion eight-frame mixed-trace mixed-jacobian mixed-symbol mixed-seven-input planar-chains origin/{scalar-normal,physical-pencil,eight-pencil,vertical,nine-pencil,ten-pencil,paired-pencil,physical-higher,plane-transfer} mixed-poles mixed-period mixed-frame-image origin/{companion,toric,generic,resonances,doubles,two-cycles} quadratic/{quadratic,image,common,eight,transverse,adjacent,three-chart}; do
     python3 -IB "$script.py" > "$out/extra.log"
