@@ -3,7 +3,8 @@
 // highest pole, and number of counted b_{0,r}. Without further arguments emit
 // generator requests. With a batch width and projection count read the
 // coefficients and bound both ranks. Optional last argument +1 or -1 selects
-// only one side for the additional ranks.
+// only one side for the additional ranks. Prefix --from-pole p with p>1
+// in the one-exterior Laurent test to use mixed-closed.py and omit lower poles.
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -32,6 +33,7 @@ long peak() {
 #endif
 }
 double elapsed() { return double(clock()) / CLOCKS_PER_SEC; }
+int cut = 1;
 int tile_size = 256;
 int projection = 4;
 
@@ -96,13 +98,16 @@ struct Table {
   int idB = -1, idC = -1;
   Table(int T, int n, int h, int lo, int hi, int P, int method)
       : T(T), n(n), h(h), lo(lo), hi(hi), P(P), e(4 * T + h), method(method) {
-    for (int j = 0; 4 * j <= e + 2; j++)
+    // The one-exterior Laurent test has no incoming map. Its signed
+    // upper bound gives a bound on the sum of all commuting j indices.
+    int index_limit = n == 1 ? (T + 3 * h / 2 - 3) / 2 + hi : e + 2;
+    for (int j = 0; 4 * j <= e + 2 && j <= index_limit; j++)
       for (int r = 2; 4 * j + 2 * r - 4 <= e + 2; r++)
         if (j || r > 2)
           letters[0].push_back({4 * j + 2 * r - 4, 4 * j + 3 * r - 4, j, r, 0});
     for (int p = 2; 2 * p - 7 <= e + 2; p++)
       for (int s = 0; 2 * p + 4 * s - 7 <= e + 2; s++)
-        if (p > 2 || s)
+        if ((p > 2 || s) && (n != 1 || p + s <= index_limit + 2))
           letters[1].push_back({2 * p + 4 * s - 7, p + 4 * s - 5, p, s, 0});
     for (int odd = 0; odd < 2; odd++) {
       auto &ls = letters[odd];
@@ -131,7 +136,7 @@ struct Table {
     r[1] = max(r[1], maxa);
   }
   void output() {
-    cout << 4 << '\n';
+    cout << (cut > 1 ? 5 : 4) << '\n';
     for (int t = 0; t < 4; t++) {
       cout << t << " " << terms[t].size() << '\n';
       for (auto const &g : letters[t % 2]) {
@@ -187,6 +192,8 @@ struct Row {
   }
   Row(Table &table, int index)
       : t(table), q(t.n + index - 2), E(t.e + 1 - index) {
+    if (q < 0)
+      return;
     int maxs = 5 * t.T + 3 + 2 * t.P + 6;
     require(maxs < 256);
     vector<vector<W>> ev((E + 2) * 256);
@@ -213,7 +220,7 @@ struct Row {
       if (int(curr.size()) == q + 1) {
         if (e > E || e < -1)
           return;
-        for (int p = 1; p <= t.P; p++) {
+        for (int p = cut; p <= t.P; p++) {
           int want = 5 * t.T + 3 + 2 * p - s;
           if (want < 0 || want > maxs)
             continue;
@@ -223,7 +230,9 @@ struct Row {
             if (a < t.lo || a > t.hi)
               continue;
             bool aux = p > 1 && !m.empty() && m[0] == t.idB;
-            if (aux && !index)
+            if (aux && (!index || (t.n == 1 && index == 1)))
+              continue;
+            if (cut > 1 && count(m.begin(), m.end(), t.idB) > 2 * (p - cut))
               continue;
             W w = curr + m;
             if (aux)
@@ -269,11 +278,19 @@ struct Row {
       if (index == 2 && !aux)
         continue;
       int step = t.hi - signed_degree(w);
-      int cap = w[0] - 1 - int(aux);
+      int cap = w[0] - cut - int(aux);
       for (int j = 1; j < int(w.size()); j++) {
         if (aux && j == q + 1)
           continue;
-        t.ask((j <= q) + 2 * int(aux), w[j], step, cap);
+        if (cut > 1) {
+          // A pole drop can remove at most two B factors. Account for
+          // the one just canceled and the possible B being differentiated.
+          int bs = count(w.begin() + q + 1, w.end(), t.idB);
+          int budget = 2 * cap - bs + int(aux) + int(j > q && w[j] == t.idB);
+          if (budget >= 0)
+            t.ask((j <= q) + 2 * int(aux), w[j], step, budget);
+        } else
+          t.ask((j <= q) + 2 * int(aux), w[j], step, cap);
       }
     }
   }
@@ -311,6 +328,10 @@ struct Arrow {
       }
       vector<pair<int, int>> data;
       auto add = [&](W const &u, int coeff) {
+        if (u[0] < cut || (cut > 1 && count(u.begin() + dst.q + 1, u.end(),
+                                            t.idB) > 2 * (int(u[0]) - cut)))
+          return;
+
         auto it = dst.ids.find(u);
         if (it == dst.ids.end()) {
           cerr << "missing output " << q << " " << step << " " << int(w[0])
@@ -774,11 +795,17 @@ struct System {
 int main(int argc, char **argv) {
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
+  if (argc >= 3 && string(argv[1]) == "--from-pole") {
+    cut = stoi(argv[2]);
+    argc -= 2;
+    argv += 2;
+  }
   require(argc >= 8);
   int T = stoi(argv[1]), n = stoi(argv[2]), lo = stoi(argv[4]),
       method = stoi(argv[7]);
   require(0 <= method && method <= 3 && 1 <= stoi(argv[6]) &&
           stoi(argv[6]) < 32);
+  require(cut >= 1 && cut <= stoi(argv[6]) && (cut == 1 || n == 1));
   Table table(T, n, stoi(argv[3]), lo, stoi(argv[5]), stoi(argv[6]), method);
   Row A(table, 0), B(table, 1), C(table, 2);
   if (argc == 8) {

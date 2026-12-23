@@ -17,7 +17,7 @@ for script in projection apex deep vertical; do
     cmp "zero-first/$script.log" "$out/$script.log"
 done
 printf 'first-jet supports, connecting operators and higher vanishing verified\n'
-for script in odd/normal odd/pencil odd/rank-three odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low; do
+for script in odd/normal odd/pencil odd/rank-three odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-strata; do
     python3 -IB "$script.py" > "$out/extra.log"
     cmp "$script.log" "$out/extra.log"
 done
@@ -30,6 +30,9 @@ done
 bash mixed-laurent.sh > "$out/mixed-laurent.log"
 cmp mixed-laurent.log "$out/mixed-laurent.log"
 printf 'absolute two-exterior Laurent comparison verified\n'
+bash mixed-eight.sh > "$out/mixed-eight.log"
+cmp mixed-eight.log "$out/mixed-eight.log"
+printf 'eighth-order two-exterior tests verified\n'
 bash mixed-insertion.sh > "$out/mixed-insertion.log"
 cmp mixed-insertion.log "$out/mixed-insertion.log"
 printf 'degree-seven frame input verified at two and ten exterior letters\n'

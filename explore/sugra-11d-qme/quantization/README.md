@@ -253,6 +253,19 @@ Keep each interval above fixed. For the invertible three-space pencils, for each
 * For each exterior count through eight on the rank-four open, use the [frame degrees](mixed-low.md). When there are three degrees, assign 40 percent to the smallest and 30 percent to each other degree. Test the entire absolute kernel of regular-to-punctured restriction in that component, its image from global support, or the physical class with the same choices. Use [the intrinsic frame projections](mixed-frame-image.md). The final group of counts requires the whole tail.
 * For the quadratic jet split the test equally between the two regular loci together and their complement. One quarter is for [regular common factors](quadratic/common.md), one quarter for [regular pencils of quadrics](quadratic/adjoint.md), and one half for the full remaining image. On either regular locus the test is zero restriction from global simultaneous support at $F_0=F_1=0$. A relative calculation or a generic fibre does not suffice. The two opens are disjoint. In the diagonal coordinates of the second the coefficient of $x_i x_j$ for $i<j$ is $(\lambda_j-\lambda_i)\,dx_i\wedge dx_j$ with distinct eigenvalues $\lambda_i$, giving all ten two-form directions. A common linear factor permits at most four. The last half requires the entire quotient $I_1/I_2$.
 
+### Inside the point for transverse rank three and map rank three
+
+As on the invertible pencil open, reserve $0.1$ at each of $k=7,8,9,10$ and $0.6$ for all higher orders together. In the frame $F_1=dz\wedge dq$, with $q$ half the sum of the squares of the three transverse coordinates, restrict $F_2$ to the kernel of $F_1$. Use $y,z$ there, with $dz$ the common factor. Write the restriction as $(a y^2+bzy+c z^2)\,dz\wedge dy$. The allowed changes preserve the $y$ axis and hence the successive opens below.
+
+At each order range use four successive tests of equal credit. Each requires a supported lift of the same absolute class from the complement of the indicated union, including the connecting maps from the preceding opens. A proof for every global input also suffices. The last test requires removal of the entire stratum.
+
+| Test | Open included so far |
+|---|---|
+| 1 | $b^2-4ac\ne0$ |
+| 2 | The preceding open together with $a\ne0$ |
+| 3 | $(a,b,c)\ne(0,0,0)$ |
+| 4 | Every quadratic jet, including zero |
+
 ## The equation at registration
 
 Write $g$ for the cubic coupling, $\hbar$ for the loop parameter, $u=\hbar^2$ and $\lambda$ for the coefficient of the five-field curvature interaction $J$. Use the branch with zero one-loop correction. The [class comparison](../curvature-coupling/third-order/comparison.md) requires
@@ -277,9 +290,9 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 48.639/100. Last complete order 45/100.** Three full uniform tests and two parts of the map-rank-four test hold at every order $k\ge7$. The [terminal support theorem](zero-first/deep.md) removes the ordinary image from all jets through $r(k)$ vanishing together. In particular at order seven it removes $F_0=F_1=F_2=0$. It leaves $F_2\ne0$ on the zero pencil to be tested. The other two tests concern [the first two strata](origin/). The [punctured calculation](origin/puncture.md) removes the complement of $F_0=0$ in both necessary degrees. The [quadratic curvature transgression](hessian-transgression.md) removes the nondegenerate transverse Hessian in absolute obstruction degree, including the relative candidates starting at order nine. The seventh-order equation is still open.
+**Current subscore 48.646/100. Last complete order 45/100.** Three full uniform tests and two parts of the map-rank-four test hold at every order $k\ge7$. The [terminal support theorem](zero-first/deep.md) removes the ordinary image from all jets through $r(k)$ vanishing together. In particular at order seven it removes $F_0=F_1=F_2=0$. It leaves $F_2\ne0$ on the zero pencil to be tested. The other two tests concern [the first two strata](origin/). The [punctured calculation](origin/puncture.md) removes the complement of $F_0=0$ in both necessary degrees. The [quadratic curvature transgression](hessian-transgression.md) removes the nondegenerate transverse Hessian in absolute obstruction degree, including the relative candidates starting at order nine. The seventh-order equation is still open.
 
-The [absolute calculation at map rank four](mixed-gluing.md) gives the [first two exterior degrees](mixed-low.md) of that uniform test. It uses the [mixed adjoint classes](mixed-three.md), their [nonlinear action](mixed-moment.md) and the [supported frame](mixed-support.md). The [rotation correction](mixed-curvature.md) and [exact lifting criterion](mixed-rotation.md) prevent dropping the curvature in the relative problem. The [radial calculation](mixed-tower.md) removes exterior count two for the relative image. The [earlier regular ranks](mixed-regular.md) cover weights through 45.
+The [absolute calculation at map rank four](mixed-gluing.md) gives the [first two exterior degrees](mixed-low.md) of that uniform test. It uses the [mixed adjoint classes](mixed-three.md), their [nonlinear action](mixed-moment.md) and the [supported frame](mixed-support.md). The [rotation correction](mixed-curvature.md) and [exact lifting criterion](mixed-rotation.md) prevent dropping the curvature in the relative problem. The [radial calculation](mixed-tower.md) removes exterior count two for the relative image. The [successive singular strata](mixed-strata.md) concentrate in one degree each. In count two the resulting boundary can be tested by [one cubic residue](mixed-cubic.md). These reductions and the [eighth-order ranks](mixed-eight.md) are due to `mt_five_review`. The [earlier regular ranks](mixed-regular.md) cover weights through 45.
 
 | Further verified restriction | Credit | Proof |
 |---|---:|---|
@@ -291,6 +304,7 @@ The [absolute calculation at map rank four](mixed-gluing.md) gives the [first tw
 | Seventh order, map rank four, exterior count seven | 0.010 | [All six-exterior inputs](mixed-six.md) and [the single variation](mixed-physical.md#restriction-at-seventh-order) |
 | Eighth order, all invertible three-space pencils | 0.100 | [Uniform normal range, scalar normal ranks and gluing](origin/eight-pencil.md) |
 | Eighth order, map rank four, counts four and eight, count five in degree 21 and counts two and six in degree 16 | 0.029 | [Weight 26 and frame products](eight-frame.md) |
+| Eighth order, map rank four, count two in degrees zero and twelve | 0.007 | [Two simultaneous pole bounds](mixed-eight.md) and [closed coefficients of all moments](mixed-closed.md) |
 | Ninth order, nonresonant invertible three-space pencils | 0.040 | [Plane class of weight 22 and the two remaining spectra](origin/nine-pencil.md) |
 | Tenth order, nonresonant invertible three-space pencils | 0.040 | [Two rank-two limits](origin/vertical.md) and [the three remaining spectra](origin/ten-pencil.md) |
 | Seventh and eighth orders, regular common-factor quadratic jet | 0.050 | [Cubic test](quadratic/common.md), [global restriction](quadratic/common-image.md) and [eighth order](quadratic/eight.md) |
