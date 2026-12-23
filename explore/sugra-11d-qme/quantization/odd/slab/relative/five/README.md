@@ -37,8 +37,21 @@ $$
 $$
 Thus the supported high counts have no independent closed contribution. Terms forced by the lower counts must still be kept.
 
-For an actual representative take a linear section from the image of the degree-eight cycles in $F_1/F_4$ back to cycles in $F_1$. This is a splitting of finite-dimensional vector spaces, obtainable by ordered elimination on the closed equations. Subtract the section of the projection of the actual cycle from that cycle. The difference is closed in $F_4$. Solve first modulo $F_5$ and then on $F_5$ for its primitive. Subtract the whole $b$-boundary, retaining the forced terms specified by the section. If the projected cycle is a boundary, lift its primitive first and the remaining closed term in $F_4$ is removed by the same two steps.
+## Three pairings
+
+The [three-pairing test](low/) gives the additional equality
+$$
+                  37597+184862=222459.
+$$
+Here the incoming and outgoing maps act on $F_3/F_4$. Since the bracket squares to zero and the sum of the lower bounds is the full dimension, the quotient is exact at eight slots. Using $H^8(F_4)=0$ above gives
+$$
+                  H^8(F_3)=0,\qquad
+                  H^8(F_1)\hookrightarrow H^8(F_1/F_3).
+$$
+The total dimension removed from the independent leading test is $171+39513+222459=262143$.
+
+For an actual representative take a linear section from the image of the degree-eight cycles in $F_1/F_3$ back to cycles in $F_1$. A fixed choice of pivots on the finite closed equations gives such a section. Subtract from the actual cycle the section applied to its projection. The difference is closed in $F_3$. Solve first modulo $F_4$, subtract the boundary of a lift of this primitive, and use the previous two tests in $F_4$. This retains every term forced by the lower counts. If the projected class vanishes, first lift a primitive of its projection and apply the same three steps to the remainder.
 
 Lift each primitive to both transverse potentials by the [relative symbol formula](../#relative-symbols). Add the lifts to $Z_2$ in the [power-seven generator](../#ranks) and keep the full changes to $A''_2,A''_4,Y''$. Lower relative degrees can change. The power-fourteen change starts at three field strengths, so $Y''_1$ remains fixed. A primitive on the remaining quotient is still required.
 
-Run `python3 -IB primary.py | cmp - primary.log` and `python3 -IB high/replay.py | cmp - high/verify.log` from this directory.
+Run `python3 -IB primary.py | cmp - primary.log` and `python3 -IB high/replay.py | cmp - high/verify.log` from this directory. For the three-pairing test use `python3 -IB low/replay.py --pair 7 3` and `python3 -IB low/replay.py --pair 8 3`.
