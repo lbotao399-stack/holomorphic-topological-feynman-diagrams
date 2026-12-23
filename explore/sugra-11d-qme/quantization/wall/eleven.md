@@ -70,3 +70,45 @@ The odd pure part of $H_{10}$ contributes only in $f=7$ by [chirality](paths/cli
 The [formal Jacobi calculation](paths/four-spin/jacobi.md) reduces the source problem to matching the differential of the four-to-two hexagon to its value on the spinor bracket. The apparent Jacobi correction vanishes in the required Clifford grades. The [four-spinor construction](paths/four-spin/source.md) now controls the actual coefficient through six and gives both source equations. It removes the two-spinor error through five. At six the pure hexagon of the residual still enters the closure test.
 
 For the final bulk test one needs a closed formal representative of the joint insertion in (1) through six vectors. The [degree-twenty-seven result](paths/eleven-gluing.md#closure-through-six-gives-exactness-through-five) would then remove the trace error through five. Only after that step does exactness of the eleven-metric projection imply the desired transport primitive on eleven free closed two-forms.
+
+## Closing the joint insertion
+
+Use $S$ from [the assembled four-spinor calculation](paths/four-spin/source.md), $J_0$ from (3) and the corrected $J_2$ from that source calculation. Let $B$ denote the two-to-zero hexagon with no additional vector argument, and $\pi_{11}$ the projection onto exactly eleven cyclic Lie-degree-two factors. In this paragraph the formal two-spinor error and the formal pure insertion are
+$$
+ \begin{aligned}
+         E&=d_SJ_2+\beta J_0+S,\\
+         W&=T^{[0]}(J_0,J_2)+T_2^{[0]}(P,Z).
+ \end{aligned}
+$$
+The first vanishes through five vectors and its six-vector coefficient $E_6$ is a gauge cocycle in the Clifford evaluation kernel modulo $m-l\ge7$, with $2m$ Clifford ends and relative order $l$. Here the symbol $m$ is local to that filtration. The [first](paths/spin-contact.md) and [second](paths/second-contact.md) contact identities give, through six vectors,
+$$
+\begin{aligned}
+ d W
+   &=-T^{[0]}(dJ_0,d_SJ_2+\beta J_0)
+               -T^{[0]}\big(V,T^{[2]}(P,Z)\big)\\
+   &=-T^{[0]}(0,E)+T^{[0]}(0,G(C))=-B(E_6).
+\end{aligned}
+$$
+Indeed a tree on the pure component may reduce vector count by one, so (3) is used through seven. A spinor loop cannot reduce vector count. The discarded Clifford grades cannot close against five skew actions. The last equality uses the zero composite, with the sign of the first derivative identity.
+
+Choose any formal trace lift $\widetilde H$ of the reflection-even skew restriction of $H_{11}$. With $K$ the pure trace kernel put
+$$
+                  R=d\widetilde H+W+\Phi_D(R_{11,5}).
+$$
+By (1) it belongs to $K$ through six vectors. The use of the actual wall equation here includes every internal colour. The pure tenth odd part has no reflection-even output, and the two-spinor and second-contact scalar traces give precisely the reflection averages. The initial substitution is closed since $D$ is gauge closed, transforms as a two-form and $d_0R_{11,5}=0$. Hence $dR=dW$ in this range.
+
+Apply [the six-vector correction](paths/spin-ten/endpoint.md#removing-the-endpoint) with $U=-E_6$. It gives a correction $B(Y)$ at five and a gauge primitive at six, denoted here by $Z'$ to distinguish it from the ninth two-spinor coefficient. Both terms belong to $K$ and $\pi_{11}B(Y)=0$ as a cochain. Thus
+$$
+                  W'=W-B(Y)-Z',\qquad
+                  dW'=0\quad\text{through six vectors}.
+$$
+This is a closed formal lift of the actual joint insertion, with its original projection through five. The correction requires only the transport primitive in the image of the contact. It makes no assumption of a seventh-vector equation for $E$.
+
+## Removing the degree-twenty-seven error
+
+Now $d\widetilde H+W'+\Phi_D(R_{11,5})$ is a closed kernel cochain through six, of total degree twenty-seven and spatial derivative count $55+h$. The [integrated trace comparison](paths/eleven-gluing.md#closure-through-six-gives-exactness-through-five) gives a degree-twenty-six kernel primitive through five. Subtract it from $\widetilde H$, so with the new lift
+$$
+                       d\widetilde H+W'+\Phi_D(R_{11,5})=0
+                              \qquad(h\le5).
+$$
+In particular the next test needs the projection of $W$ itself through five. The calculation above does not require the projection to descend through arbitrary finite-rank relations.
