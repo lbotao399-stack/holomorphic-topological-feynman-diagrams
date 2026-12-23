@@ -12,7 +12,7 @@ done
 python3 -IB origin/puncture.py > "$out/puncture.log"
 cmp origin/puncture.log "$out/puncture.log"
 printf 'punctured comparison verified\n'
-for script in projection apex deep; do
+for script in projection apex deep vertical; do
     python3 -IB "zero-first/$script.py" > "$out/$script.log"
     cmp "zero-first/$script.log" "$out/$script.log"
 done
@@ -22,6 +22,17 @@ for script in odd/normal odd/pencil odd/rank-three odd/regular odd/regular-check
     cmp "$script.log" "$out/extra.log"
 done
 printf 'odd relative support, low planar degrees, mixed scalar action and curvature verified\n'
+for script in mixed-poles mixed-period mixed-frame-image origin/{companion,toric,generic,resonances,doubles,two-cycles} quadratic/{quadratic,image,common,eight,transverse}; do
+    python3 -IB "$script.py" > "$out/extra.log"
+    cmp "$script.log" "$out/extra.log"
+    printf '%s verified\n' "$script"
+done
+bash mixed-laurent.sh > "$out/mixed-laurent.log"
+cmp mixed-laurent.log "$out/mixed-laurent.log"
+printf 'absolute two-exterior Laurent comparison verified\n'
+bash mixed-exterior.sh > "$out/mixed-exterior.log"
+cmp mixed-exterior.log "$out/mixed-exterior.log"
+printf 'order seven exterior tests in frame degrees zero and seven verified\n'
 bash mixed-regular.sh > "$out/mixed-regular.log"
 cmp mixed-regular.log "$out/mixed-regular.log"
 printf 'regular scalar ranks through weight 45 verified\n'
