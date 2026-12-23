@@ -226,7 +226,7 @@ Here the prime inserts $J$ once. The [closed residual](../curvature-coupling/fou
 
 ## Results after registration
 
-**Current subscore 40.460/100. Last complete order 35/100.** The [joint colour calculation](wall/spin21/) and [eighth wall lift](wall/full-eight.md) remove both defects through determinant eight. For that choice the [ninth bulk equation and two projected insertions](wall/ten.md#reduction-to-the-eighth-wall-equation) give a simultaneous bulk solution through determinant ten and power twelve. The [physical comparison](sixth.md) gives five simultaneous four-loop equations on arbitrary strict jets. This completes the 39 to 40 interval, including all its intermediate tests.
+**Current subscore 40.462/100. Last complete order 35/100.** The [joint colour calculation](wall/spin21/) and [eighth wall lift](wall/full-eight.md) remove both defects through determinant eight. For that choice the [ninth bulk equation and two projected insertions](wall/ten.md#reduction-to-the-eighth-wall-equation) give a simultaneous bulk solution through determinant ten and power twelve. The [physical comparison](sixth.md) gives five simultaneous four-loop equations on arbitrary strict jets. This completes the 39 to 40 interval, including all its intermediate tests.
 
 | Score | Field strengths | Vectors in the defect | Evidence |
 |---:|---:|---:|---|
@@ -256,6 +256,8 @@ The [eleventh-order reduction](wall/eleven.md) proves tests 1 through 3 for the 
 The [two-vector solution](wall/paths/four-spin/two-vectors.md) completes check 5. Its [three-to-four-input bracket calculation](wall/paths/four-spin/third-bracket.md) covers the higher Taylor weights, and the [independent fourth-trace calculation](wall/paths/four-spin/fourth-trace.md) applies before spinor projection.
 
 The [three-vector solution](wall/paths/four-spin/three-vectors.md) completes check 6. In particular the [local calculation](wall/paths/four-spin/root-torsion.md) removes all even open-count torsion in the physical sign. At four vectors the outgoing equation has the spinor bracket of the five-vector coefficient, so homogeneous transport alone would not complete check 7.
+
+The [five-vector classification](wall/paths/four-spin/multi-five.md) removes all terms with several odd paths and one of the three quintuple terms. The [actual bracket calculation](wall/paths/four-spin/five-source.md) retains all six remaining inputs, including derivatives on the fourth traces. These prove tests 1 and 2 for the four-vector coefficient. Lifting the resulting sourced equation is a separate test.
 
 The remaining independent equation at $u^2=\hbar^4$ has [eleven two-forms and five vectors](sixth.md#the-remaining-independent-test). Its seven contributions include a four-loop contact on 22 vertices and the bracket of the curvature vertex with the fifth-order correction. The all-order points for positive scales, gauge comparison and symmetry remain contingent on the full local series.
 
