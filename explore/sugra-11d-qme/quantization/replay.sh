@@ -31,7 +31,7 @@ for name in one-penta one-first one-leading; do
         "$out/$name"
     done | cmp - "odd/$name.log"
 done
-for name in one-last one-fifth one-double one-single; do
+for name in one-last one-fifth one-double one-single one-pair one-many; do
     {
         python3 -IB "odd/$name.py"
         for p in 1009 1013; do
