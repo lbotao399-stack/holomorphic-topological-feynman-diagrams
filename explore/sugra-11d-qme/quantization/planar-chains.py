@@ -13,9 +13,11 @@ PLANAR = HERE.parent / "further-twist" / "coherence" / "translations"
 dimensions = runpy.run_path(str(PLANAR / "verify.py"))["dimensions"]
 
 
-def build(directory, name):
-    exe = Path(directory) / name
+def build(directory, name, large=False):
+    exe = Path(directory) / (name + ("-large" if large else ""))
     cmd = [os.environ.get("CXX", "c++"), "-std=c++20", "-O3", "-ffp-contract=off"]
+    if large:
+        cmd.append("-DPLANAR_LARGE_FIELD")
     cmd.extend([str(HERE / (name + ".cpp")), "-o", str(exe)])
     if name == "planar-chains":
         cmd.extend(
@@ -48,7 +50,7 @@ def integrated(weight):
 
 def check(waves, chains, weight):
     columns, middle = integrated(weight)
-    last = max(middle) if weight in (26, 28) else 8
+    last = max(middle) if weight in (26, 28, 30) else 8
     out = Counter()
     for n in range(5, 9):
         goal = middle[n] - out[n]
@@ -58,7 +60,7 @@ def check(waves, chains, weight):
         assert (report["weight"], report["h"], report["mod"], report["target"]) == (
             weight,
             n - 2,
-            31,
+            61 if weight >= 38 else 31,
             goal,
         )
         out[n + 1] = report["target"]
@@ -85,10 +87,10 @@ def check(waves, chains, weight):
             "remaining",
             remaining,
         )
-        assert remaining == int((weight, n) == (28, 11))
+        assert remaining == int((weight, n) in ((28, 11), (30, 12)))
     if last == max(middle):
         chi = sum((-1) ** n * d for n, d in middle.items())
-        assert chi == -int(weight == 28)
+        assert chi == int(weight == 30) - int(weight == 28)
         print("weight", weight, "Euler", chi, "all degrees checked", flush=True)
     else:
         print("weight", weight, "exact through", last, flush=True)
@@ -100,7 +102,18 @@ if __name__ == "__main__":
     os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "2")
     os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
     with TemporaryDirectory() as tmp:
-        waves = build(tmp, "planar-waves")
-        chains = build(tmp, "planar-chains")
-        for weight in (26, 28, 30, 32):
-            check(waves, chains, weight)
+        if sys.argv[1:] == ["--higher"]:
+            waves = build(tmp, "planar-waves")
+            for weight in (34, 36):
+                check(waves, None, weight)
+        elif sys.argv[1:] == ["--large"]:
+            large = build(tmp, "planar-waves", large=True)
+            for weight in (40, 44, 48):
+                check(large, None, weight)
+        elif len(sys.argv) == 1:
+            waves = build(tmp, "planar-waves")
+            chains = build(tmp, "planar-chains")
+            for weight in (26, 28, 30, 32):
+                check(waves, chains, weight)
+        else:
+            raise SystemExit("usage: planar-chains.py [--higher | --large]")

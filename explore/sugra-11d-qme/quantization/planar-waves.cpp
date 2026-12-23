@@ -15,7 +15,12 @@
 #error Enable assertions
 #endif
 using namespace std;
-static constexpr int p = 31;
+#ifdef PLANAR_LARGE_FIELD
+static constexpr int p = 61, generator = 2;
+#else
+static constexpr int p = 31, generator = 3;
+#endif
+static constexpr int order = p - 1;
 using V = array<int, 2>;
 static int mod(int x) {
   x %= p;
@@ -29,17 +34,17 @@ static V combine(V a, int s, V b, int t) {
 }
 static int bracket(V a, V b) { return mod(a[0] * b[1] - a[1] * b[0]); }
 using Byte = uint8_t;
-// Nonzero residues are powers of 3. The sentinel 255 denotes zero.
+// Nonzero residues are powers of generator. The sentinel 255 denotes zero.
 struct Logs {
-  array<Byte, 31> log{};
-  array<Byte, 32> power{};
+  array<Byte, p> log{};
+  array<Byte, p == 31 ? 32 : 64> power{};
   Logs() {
     int v = 1;
     log[0] = 255;
-    for (int i = 0; i < 30; i++) {
+    for (int i = 0; i < order; i++) {
       log[v] = i;
       power[i] = v;
-      v = v * 3 % p;
+      v = v * generator % p;
     }
     for (int i = 1; i < p; i++)
       assert(power[log[i]] == i);
@@ -106,7 +111,7 @@ struct ColumnSpace {
       if (!v)
         continue;
       if (pivots[i].empty()) {
-        int inv = tab.power[(30 - tab.log[v]) % 30];
+        int inv = tab.power[(order - tab.log[v]) % order];
         pivots[i].resize(dim);
         for (int j = i; j < dim; j++)
           pivots[i][j] = Byte((work[j] % p) * inv % p);
@@ -123,7 +128,7 @@ struct ColumnSpace {
 };
 
 static int index_of(int i, int j, int m) {
-  return ((i * 7 + j) * 30 + (m % 30));
+  return ((i * 7 + j) * order + (m % order));
 }
 // Alternating determinant symbols on conserving waves, optionally after fusion.
 struct Samples {
@@ -132,7 +137,7 @@ struct Samples {
   vector<Byte> sign;
   Samples(int h, int n, bool boundary, mt19937 &rng)
       : h(h), rows(n), fusions(boundary ? h * (h + 1) / 2 : 1),
-        d(rows * fusions), table(7 * 7 * 30 * d), sign(d) {
+        d(rows * fusions), table(7 * 7 * order * d), sign(d) {
     for (int row = 0; row < rows; row++) {
       int inputs = h + int(boundary);
       vector<V> raw(inputs);
@@ -145,6 +150,16 @@ struct Samples {
         raw[i] = a;
       }
       assert(sum == V{});
+#ifdef PLANAR_LARGE_FIELD
+      // An alternating differentiated symbol vanishes on either configuration.
+      auto sorted = raw;
+      sort(sorted.begin(), sorted.end());
+      if (sorted.front() == V{} ||
+          adjacent_find(sorted.begin(), sorted.end()) != sorted.end()) {
+        --row;
+        continue;
+      }
+#endif
       int step = 0;
       auto record = [&](vector<V> const &data, int s) {
         int k = step++ * rows + row;
@@ -152,9 +167,9 @@ struct Samples {
         for (int i = 0; i < h; i++)
           for (int j = 0; j < h; j++) {
             int x = bracket(data[i], data[j]);
-            for (int m = 1; m <= 30; m++)
+            for (int m = 1; m <= order; m++)
               table[index_of(i, j, m) * d + k] =
-                  x ? (m * tab.log[x]) % 30 : 255;
+                  x ? (m * tab.log[x]) % order : 255;
           }
       };
       if (!boundary)
@@ -187,18 +202,27 @@ struct Samples {
         t[i] = table.data() + index_of(q[a], q[b], m) * d;
       }
 #if defined(__ARM_NEON)
+#ifdef PLANAR_LARGE_FIELD
+      const auto powers = vld1q_u8_x4(tab.power.data());
+#else
       const auto powers = vld1q_u8_x2(tab.power.data());
+#endif
       for (int k = 0; k < d; k += 16) {
         auto add = [](uint8x16_t s, uint8x16_t t) {
           auto a = vqaddq_u8(s, t);
-          auto r = vdupq_n_u8(30);
+          auto r = vdupq_n_u8(order);
           auto mask = vbicq_u8(vcgeq_u8(a, r), vceqq_u8(a, vdupq_n_u8(255)));
           return vsubq_u8(a, vandq_u8(mask, r));
         };
-        auto z = add(vdupq_n_u8(15 * parity), vld1q_u8(sign.data() + k));
+        auto z =
+            add(vdupq_n_u8((order / 2) * parity), vld1q_u8(sign.data() + k));
         for (int i = 0; i < zlen; i++)
           z = add(z, vld1q_u8(t[i] + k));
+#ifdef PLANAR_LARGE_FIELD
+        auto v = vqtbl4q_u8(powers, z);
+#else
         auto v = vqtbl2q_u8(powers, z);
+#endif
         vst1q_u16(sums.data() + k,
                   vaddw_u8(vld1q_u16(sums.data() + k), vget_low_u8(v)));
         vst1q_u16(sums.data() + k + 8,
@@ -206,11 +230,11 @@ struct Samples {
       }
 #else
       for (int k = 0; k < d; k++) {
-        int z = sign[k] == 255 ? 255 : (15 * parity + sign[k]) % 30;
+        int z = sign[k] == 255 ? 255 : ((order / 2) * parity + sign[k]) % order;
         for (int i = 0; i < zlen; i++)
-          z = z == 255 || t[i][k] == 255 ? 255 : (z + t[i][k]) % 30;
+          z = z == 255 || t[i][k] == 255 ? 255 : (z + t[i][k]) % order;
         if (z < 255)
-          sums[k] += tab.power[z % 30];
+          sums[k] += tab.power[z % order];
       }
 #endif
     } while (next_permutation(q.begin(), q.begin() + h));
@@ -225,20 +249,26 @@ int main(int argc, char **argv) {
   assert(argc == 6);
   int h = stoi(argv[1]), weight = stoi(argv[2]), dim = stoi(argv[3]),
       goal = stoi(argv[4]), seed = stoi(argv[5]);
-  assert(3 <= h && h <= 6 && weight >= 26 && weight <= 32 && weight % 2 == 0);
-  assert(0 < goal && goal <= dim && dim <= 1300);
+  assert(3 <= h && h <= 6 && weight >= 26 && weight <= 48 && weight % 2 == 0);
+  assert(0 < goal && goal <= dim && dim <= 9500);
   mt19937 rng(seed);
   int n = (dim / 16 + 3) * 16;
   Samples plain(h, n, false, rng), fused(h, (goal / 16 + 5) * 16, true, rng);
   ColumnSpace source(n), target(fused.rows);
   int draws = 0;
-  while (draws < dim * 100 && target.rank < goal) {
+  while (source.rank < dim && draws < dim * 20 && target.rank < goal) {
     ++draws;
+    if (draws % 1000 == 0)
+      cerr << "weight " << weight << " draws " << draws << " pivots "
+           << target.rank << endl;
     Symbol s(h, weight / 2 + h + 1, rng);
     if (!source.add(plain.evaluate(s)))
       continue;
     target.add(fused.evaluate(s));
   }
+  if (target.rank != goal)
+    cerr << "weight " << weight << " pivots " << target.rank << " goal " << goal
+         << endl;
   assert(target.rank == goal);
   cout << "weight " << weight << " h " << h << " seed " << seed << " mod " << p
        << " attempts " << draws << " selected " << source.rank << " target "

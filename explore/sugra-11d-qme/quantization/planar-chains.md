@@ -1,4 +1,4 @@
-# Relative Hamiltonian cohomology at weights 26 to 32
+# Relative Hamiltonian cohomology through weight 48
 
 In the [planar convention](../further-twist/coherence/translations/area.md) a Hamiltonian of degree $j$ has weight $j-2$. Use cohomology of formal Hamiltonian vector fields relative to the quadratics $\mathfrak{sl}_2$. The new ranks give
 
@@ -6,9 +6,10 @@ In the [planar convention](../further-twist/coherence/translations/area.md) a Ha
 |---:|---:|---|
 | 26 | All | None |
 | 28 | All | Degree 11, dimension one |
-| 30 and 32 | Through 8 | None |
+| 30 | All | Degree 12, dimension one |
+| 32, 34, 36, 40, 44, 48 | Through 8 | None |
 
-These results apply to the [ninth](origin/nine-pencil.md) and [tenth](origin/ten-pencil.md) obstruction groups. In particular the class at 28 must be included at order ten.
+These results apply to the [ninth](origin/nine-pencil.md) and [tenth](origin/ten-pencil.md) obstruction groups. In particular the class at 28 must be included at order ten. At $T=15$ the [absolute puncture](origin/frame.md) has one class in each of the degrees $12-15+\{0,7,9,16\}=\{-3,4,6,13\}$ and no others.
 
 ## Keeping both translations
 
@@ -30,16 +31,26 @@ In the next table entries start at $n=5$. All earlier $M_n$ vanish. The last row
 | | Rank | 1, 6, 70, 406, 1011, 1284, 923, 359, 56, 1, 0 |
 | 28 | $M_n$ | 0, 8, 116, 670, 2192, 4293, 4984, 3374, 1311, 288, 31 |
 | | Rank | 0, 8, 108, 562, 1630, 2663, 2320, 1054, 257, 31, 0 |
-| 30 | $M_n$ | 1, 8, 123, 940 |
-| | Rank | 1, 7, 116, 824 |
+| 30 | $M_n$ | 1, 8, 123, 940, 3538, 7593, 10008, 8229, 4073, 1107, 140, 8, 1 |
+| | Rank | 1, 7, 116, 824, 2714, 4879, 5129, 3099, 974, 133, 7, 1, 0 |
 | 32 | $M_n$ | 0, 10, 175, 1260 |
 | | Rank | 0, 10, 165, 1095 |
+| 34 | $M_n$ | 1, 10, 183, 1704 |
+| | Rank | 1, 9, 174, 1530 |
+| 36 | $M_n$ | 0, 12, 252, 2218 |
+| | Rank | 0, 12, 240, 1978 |
+| 40 | $M_n$ | 0, 14, 348, 3686 |
+| | Rank | 0, 14, 334, 3352 |
+| 44 | $M_n$ | 0, 17, 472, 5853 |
+| | Rank | 0, 17, 455, 5398 |
+| 48 | $M_n$ | 0, 19, 626, 8971 |
+| | Rank | 0, 19, 607, 8364 |
 
 Consecutive lower bounds exhaust the middle dimension except for
 $$
-                4984-2663-2320=1 .
+                4984-2663-2320=1,\qquad 8229-5129-3099=1 .
 $$
-At weight 28 the alternating sum of all dimensions is $-1$, forcing equality there. In particular all indicated vanishings hold in characteristic zero.
+At weights 28 and 30 the alternating sums are $-1$ and $1$, respectively, forcing equality in both cases. In particular all indicated vanishings hold in characteristic zero.
 
 ## Conserving waves
 
@@ -49,7 +60,7 @@ $$
 $$
 Sum over the pairs. This computes the positive bracket after conservation. Indeed a constant Hamiltonian has zero bracket. Inserting a linear Hamiltonian acts by the total momentum of the other slots, paired by the determinant with the momentum of the chosen slot, hence zero. A quadratic acts by a traceless linear field, annihilating the invariant symbol. Subtractions in two different slots give zero since the bracket of two terms of degree at most two is still of degree at most two. Total derivative terms vanish on all conserving evaluations.
 
-The preliminary evaluations on $h$ waves only select columns. The ranks are taken on the **fused** outputs at prime $31$. Lift the first $h$ momenta to integers and take minus their sum for the last. Every modular minor of the evaluated symbols is then the reduction of an integral minor. Neither generation of all symbols nor injectivity of evaluation is required. The exponent table uses $3$ of order $30$ and the sentinel $255$ for zero. The optional vector instructions add exponents modulo $30$ with zero absorbing. Each permutation sum is bounded by $720\cdot30=21600$ and summing at most $21$ fusions fits a signed 32-bit integer. Elimination adds fewer than $1400$ terms of size at most $30^2$ per entry.
+The preliminary evaluations on $h$ waves only select columns. The ranks are taken on the **fused** outputs at prime $31$ through weight $36$ and $61$ at weights $40,44,48$. For the latter samples omit zero momenta and repetitions before fusion. Lift the first $h$ momenta to integers and take minus their sum for the last. Every modular minor of the evaluated symbols is then the reduction of an integral minor. Neither generation of all symbols nor injectivity of evaluation is required. The exponent tables use $3$ of order $30$ and $2$ of order $60$, respectively, with $255$ for zero. The vector instructions add exponents modulo the respective order with zero absorbing. Each permutation sum is bounded by $720\cdot60=43200<2^{16}$ and summing at most $21$ fusions fits a signed 32-bit integer. Elimination adds fewer than $9600$ terms of size at most $60^2$ per entry.
 
 ## The higher boundaries
 
@@ -61,6 +72,10 @@ This is the dimension formula for the kernel of a projection restricted to the i
 $$
  33665-35986+4984=2663,\qquad 17403-18457+3374=2320 .
 $$
+For weight 30 the adjacent ranks at $n=12,13$ give
+$$
+ 48234-51334+8229=5129,\qquad 18220-19194+4073=3099 .
+$$
 
 The elimination uses centered residues from $-125$ through $125$. Each panel normalizes up to 192 independent rows, checks the identity on the pivot positions and subtracts the corresponding multiples of the pivot rows from every later row. Only the remaining columns need to be stored. Each update, including the initial entry, is bounded in absolute sum by $193\cdot125^2<2^{22}$. Thus ordinary binary32 matrix products and additions on these integers are exact, in any summation order. With nearest rounding, the reciprocal and multiplication errors in dividing by $251$ are bounded together by
 $$
@@ -69,3 +84,5 @@ $$
 An integer divided by $251$ is at least $1/502$ from a half-integer. Rounding and subtracting the multiple of $251$ therefore gives the exact centered residue. Use a single-precision BLAS implementing these products, with reduced-precision acceleration disabled. The input accumulator before centering is at most $\binom{18}{2}250^2$.
 
 Run `python3 -IB planar-chains.py | cmp - planar-chains.log` for the [replay](planar-chains.py) with a C++20 compiler and Accelerate on macOS or CBLAS on Linux. It regenerates the [ranks](planar-chains.log), dimensions and Euler checks. The [earlier direct computation](eight-frame.md) independently checks three of the weight-26 degrees.
+
+Run `python3 -IB planar-chains.py --higher | cmp - planar-higher.log` at [weights 34 and 36](planar-higher.log), and `python3 -IB planar-chains.py --large | cmp - planar-large.log` at [weights 40, 44 and 48](planar-large.log). On the [nonresonant open](origin/generic-fourteen.md) these give the final scalar tests at orders eleven through fourteen.

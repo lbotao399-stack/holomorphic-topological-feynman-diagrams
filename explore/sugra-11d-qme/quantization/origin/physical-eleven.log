@@ -1,0 +1,23 @@
+T, frame projection, R ceiling, then rows (R,n,w,h+a)
+7 3 5 [(3, 7, 8, 1)]
+9 3 5 [(5, 7, 8, 5), (5, 10, 8, 2)]
+11 3 5 [(4, 9, 14, 1)]
+13 3 5 []
+15 3 5 [(4, 9, 22, 1)]
+17 3 5 []
+9 7 8 [(5, 7, 8, 1)]
+11 7 8 [(7, 7, 8, 5), (7, 10, 8, 2)]
+13 7 8 [(6, 9, 14, 1)]
+15 7 8 [(8, 9, 14, 5), (8, 12, 14, 2)]
+17 7 8 [(6, 9, 22, 1)]
+13 10 8 []
+15 10 8 [(8, 9, 14, 2)]
+17 10 8 []
+Both degree-three antecedent lists are empty below the required ceilings
+Collision R=4: exterior degree J dimension incoming outgoing
+1 1 0 0 0
+1 2 1 0 1
+1 3 0 0 0
+2 2 0 0 0
+2 3 2 1 1
+Single index increase forces strictly positive normal count increase
