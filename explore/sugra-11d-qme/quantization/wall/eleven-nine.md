@@ -86,4 +86,6 @@ $$
 $$
 A primitive of the second projection gives the bulk change at eight vectors and nine forms. The last possible output vector counts of these projections are $27-20=7$ and $27-18=9$ respectively. The cutoff retains both. The [single-mark descent](paths/four-spin/one-mark-descent.md) permits a further [closed change at ten](paths/four-spin/ten-pure.md#the-closed-adjustment). This makes the direct second contact zero in the ten-current projection and leaves the [coupled pure cut](paths/four-spin/ten-pure.md#the-coupled-cut) with the inhomogeneous spinor equation. In the two displayed identities use the recomputed $R_{11}$ after that change.
 
+The [independent spinor primitive](paths/four-spin/ten-spin.md) and [coupled cut](paths/four-spin/ten-bulk.md) now prove the first projected identity with $\pi_{10} W=dU_{10}$. The second identity uses the resulting bulk change at six vectors, with one gravitational replacement in each of the ten positions.
+
 Run `python3 -IB eleven-nine.py | cmp - eleven-nine.log` to check the cutoffs and substitution multiplicities.

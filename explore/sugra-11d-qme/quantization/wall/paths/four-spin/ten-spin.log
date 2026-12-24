@@ -1,0 +1,16 @@
+free operator rows (assigned, skew, remaining vectors, outgoing)
+5 18 2 3
+6 17 1 2
+7 16 0 1
+ordered high h m order x b c s L [(5, 7, 0, 5, 2, 0, 4, 15)]
+actual high above 15 h m order x b c s L
+(0, 7, 0, 4, 3, 0, 5, 17)
+(0, 7, 0, 5, 1, 1, 5, 17)
+(0, 7, 0, 5, 2, 0, 6, 19)
+(1, 8, 1, 5, 3, 0, 4, 17)
+(2, 7, 0, 5, 2, 0, 5, 17)
+last 25 h x s [(8, 1, 7), (8, 3, 6), (8, 5, 5)]
+higher exterior 25 h b c s []
+last 24 h x s [(7, 1, 7), (7, 3, 6), (7, 5, 5)]
+higher exterior 24 h b c s [(1, 0, 1, 8), (1, 1, 0, 9), (3, 1, 0, 8)]
+singleton anticommutator 1682
