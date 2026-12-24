@@ -115,7 +115,9 @@ The [two-pole test](higher/low.md) and [rectangular nilradical](higher/kostant.m
 
 ## Determinant orders eleven and twelve
 
-At eleven the [degree-twenty-seven calculation](eleven-gluing.md) removes the kernel error through nine vectors in the [joint insertion](../eleven-nine.md). At twelve the [degree-twenty-nine comparison](twelve/) by `mt_five_review` takes a closed kernel error through eight to a primitive through seven. It includes 54 transport positions. The last rectangular test has
+At eleven the [degree-twenty-seven calculation](eleven-gluing.md) removes the kernel error through nine vectors in the [joint insertion](../eleven-nine.md). For the two-spinor part of the next equation, [the Clifford calculation](spin-eleven/) by `mt_five_review` takes a degree-twenty-seven kernel error closed through eight to a primitive through seven. It includes the [first three-row term](spin-eleven/third.md) and the [cost-one scalar](spin-eleven/creation.md). This step presupposes the indicated closed lift.
+
+At twelve the [degree-twenty-nine comparison](twelve/) by `mt_five_review` takes a closed kernel error through eight to a primitive through seven. It includes 54 transport positions. The last rectangular test has
 $$
                351+4520+131+203+32+1=5238
 $$
