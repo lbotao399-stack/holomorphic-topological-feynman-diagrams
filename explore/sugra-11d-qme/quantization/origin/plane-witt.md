@@ -1,5 +1,7 @@
 # Two remaining planar layers at order eighteen
 
+The [final marked calculation](plane-witt-six/) removes the remaining weight-sixty plane cohomology in degree eleven.
+
 Let $L$ be the Lie algebra of formal Hamiltonians on $p,q$, modulo constants, with bracket $\{f,g\}=f_p g_q-f_qg_p$. A degree-$i$ Hamiltonian has weight $i-2$. For the [order-eighteen coefficient](generic-eighteen.md) the plane group is in ordinary degree eleven and weight sixty. Its absolute cohomology is a quotient of the cohomology relative to the quadratics $\mathfrak{sl}_2$, since the other possible row uses [relative degree eight](../planar-chains.md), which vanishes.
 
 Work relative to $E=-pq$ and filter cochains by at least $m$ inputs $p^i q^j$ with $j\ge2$. This is a filtration by subcomplexes since the other inputs form a subalgebra. In degree eleven and weight sixty **only $m=3,4$ can contribute**. The calculation gives

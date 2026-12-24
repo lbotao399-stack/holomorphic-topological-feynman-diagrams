@@ -1,5 +1,7 @@
 # The incoming transverse differential leaves at most six dimensions
 
+The [final marked calculation](plane-witt-six/) removes the remaining weight-sixty plane cohomology in degree eleven.
+
 In the [two remaining plane layers](plane-witt-pair.md) the first transverse differential has the following bounds at weight sixty:
 $$
  \begin{array}{c|rrr}

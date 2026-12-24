@@ -1,12 +1,12 @@
-# One remaining coefficient at order eighteen
+# Vanishing on the nonresonant open at order eighteen
 
 Take the [absolute supported class](README.md) at $T=2k-3=33$, degree $45$, principal weight $165$. On the full [nonresonant open](generic.md) of invertible three-space pencils the following restrictions of every global class vanish.
 
 * Every component with at least two nonlinear normal vector ghosts.
 * The entire scalar component, including index one.
-* The one-ghost component if its index-three coefficient vanishes.
+* Every one-ghost component, including index three.
 
-Here $h$ counts these ghosts, $R$ is the sum of the nonlinear indices and $m$ the nonlinear length, in the [toric restriction](toric.md). At one ghost this is injectivity of the index-three projection on the global image. The detecting coefficient itself remains open.
+Here $h$ counts these ghosts, $R$ is the sum of the nonlinear indices and $m$ the nonlinear length, in the [toric restriction](toric.md). At one ghost we first prove injectivity of the index-three projection on the global image, then remove its plane factor.
 
 ## Possible indices
 
@@ -68,8 +68,12 @@ Lower degrees have no translation-row invariants. Taking cohomology of the linea
 
 For $h=1,R=3$ the weight is $60$ and the degree is $11-a$. At positive frame degree $a\ge3$, the [plane calculation](../planar-later.log) removes it, including the absolute linear-field contribution. The remaining test in that sector is frame degree zero and plane degree eleven. Its first length must be two. The only symmetric count left is four, since $s=3$ has odd $R+T-2R-s$ under the [axis interchange](scalar-axis.md#keep-the-horizontal-difference-field), also for an exterior nonlinear slot.
 
-The [remaining normal tensor](normal-eighteen.md) is nonzero in normal cohomology. It has a global lift, including the nilpotent spectral locus, with $[b^{11}cx^8y]I^3=1934917632$ in the gluing test. In the [planar filtration](plane-witt.md) the degree-eleven group is detected by at most four inputs of $q$-degree at least two. The [alternating calculation](plane-witt-blocks.md) bounds its dimension by $61+481=542$. The [quadratic transverse argument](plane-witt-mark.md) excludes the single-position components of positive Witt degree after translation, reducing the bound to $(61-43)+(481-438)=61$. The [two-position map](plane-witt-pair.md) includes exchange at a singleton and reduces the bound to $(18-9)+(43-22)=30$. The [incoming transverse differential](plane-witt-incoming.md) has ranks three and twenty-one. This leaves at most six dimensions, all at one position with six tails. Further tests must address the remaining plane classes, extension to mixed jets or the actual residual.
+The [remaining normal tensor](normal-eighteen.md) is nonzero in normal cohomology. It has a global lift, including the nilpotent spectral locus, with $[b^{11}cx^8y]I^3=1934917632$ in the gluing test. In the [planar filtration](plane-witt.md) the degree-eleven group is detected by at most four inputs of $q$-degree at least two. The [alternating calculation](plane-witt-blocks.md) bounds its dimension by $61+481=542$. The [quadratic transverse argument](plane-witt-mark.md) excludes the single-position components of positive Witt degree after translation, reducing the bound to $(61-43)+(481-438)=61$. The [two-position map](plane-witt-pair.md) includes exchange at a singleton and reduces the bound to $(18-9)+(43-22)=30$. The [incoming transverse differential](plane-witt-incoming.md) has ranks three and twenty-one. This leaves at most six dimensions, all at one position with six tails. The [marked map on four or more tails](plane-witt-six/) gives
+$$
+    (18-1)+24-38=3 .
+$$
+The three incoming classes exhaust this bound. Thus the degree-eleven plane cohomology is zero in weight sixty. This kills the product with the normal tensor even where that tensor itself survives.
 
-These assertions hold on the whole nonresonant open. As in [the descent through seventeen](generic-seventeen.md#degree-and-descent), on the normalized ordered cover the plane and frame differentials are independent of the spectrum. Every tested coefficient is torsion-free there, and trace descends zero from the cover. The [finite cutoff](generic.md) is $5T+50=215$. No assertion on the special spectra is needed.
+These assertions hold on the whole nonresonant open. As in [the descent through seventeen](generic-seventeen.md#degree-and-descent), on the normalized ordered cover the plane and frame differentials are independent of the spectrum. Every tested coefficient is torsion-free there, and trace descends zero from the cover. The [finite cutoff](generic.md) is $5T+50=215$. The restriction at special spectra remains open.
 
-Run `bash generic-eighteen.sh | cmp - generic-eighteen.log` and `python3 -IB scalar-axis.py | cmp - scalar-axis.log` here. For the scalar rank run `python3 -IB planar-chains.py --eighteen | cmp - planar-eighteen.log` in the parent directory.
+Run `bash generic-eighteen.sh | cmp - generic-eighteen.log` and `python3 -IB scalar-axis.py | cmp - scalar-axis.log` here. Run `python3 -IB plane-witt-six/replay.py | cmp - plane-witt-six/replay.log` here for the last one-ghost coefficient. For the scalar rank run `python3 -IB planar-chains.py --eighteen | cmp - planar-eighteen.log` in the parent directory.
