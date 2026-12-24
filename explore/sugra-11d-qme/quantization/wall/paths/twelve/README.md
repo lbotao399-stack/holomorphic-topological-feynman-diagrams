@@ -14,6 +14,8 @@ $$
 $$
 The eleven-metric projection has at least twenty-two gauge inputs, so this includes its whole degree-twenty-nine equation. Lifting the joint insertion and calculating its projection are separate requirements.
 
+With a two-spinor source the [joint correction](joint.md) uses closure through seven and a separate outgoing equation on the eleven-current projection. An [eight-vector endpoint](../four-spin/endpoint-twelve.md) also suffices when the exceptional term is a single hexagon on a spinor gauge cocycle. Both reductions require the indicated identities on the source.
+
 ## The 54 transport tests
 
 Use the [two copies of the cycles](../higher/cycles.md#a-resolution-with-two-copies-of-the-cycles), with $G$ the first complex and $V$ the cyclic complex. Filter first by the number of factors in the second copy and then by vector count, as in the [determinant-eleven comparison](../eleven-gluing.md#order-of-the-filtrations). At count $b_2+b_4$ the gauge cohomology terms have coefficient
