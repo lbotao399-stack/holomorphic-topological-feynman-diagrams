@@ -1,0 +1,22 @@
+ninth input, flags, assigned count, maximum added metric pairs
+P8 1 7 2
+P8 2 6 1
+Z7 0 7 2
+Z7 1 6 1
+Z7 2 5 0
+Z9 2 7 0
+C6 0 6 1
+C6 1 5 0
+M8 1 7 0
+Delta8 1 7 0
+Y5 0 5 0
+Y7 0 7 0
+i=4 before metric projection: J pairs, h, r, input, old flags, cut
+0 6 2 P8 3 tree
+0 6 2 Z7 2 loop
+1 5 1 C6 1 loop
+1 5 1 Z7 2 tree
+2 4 0 C6 1 tree
+2 4 0 Y5 0 loop
+i<=4 direct T2 on H in K, T3 on H in pure: empty
+two shifts: 20 Taylor coefficients; derivative commutes through 3

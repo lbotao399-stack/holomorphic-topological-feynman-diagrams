@@ -1,11 +1,73 @@
-# The two metric projections at determinant twelve
+# The eleventh field strength at seventh order
 
-Keep the [common solution through nine field strengths](through-nine.md)
-before the final bulk flows. At determinant twelve take the
-[one- and three-vector corrections](../wall/twelve.md#all-lower-bulk-insertions).
-Write $R_{12,h}$ for the resulting interior defect on $h$ vectors.
-The remaining two tests for the physical eleven-form component
-can be combined into **one** cohomology class.
+At unit cubic coupling the [five physical equations](through-nine.md)
+extend on the same polynomial jets to
+$$
+  d_0Y_w+d_2Y_{w-2}+(R_7)_w=0,\qquad
+  w=1,3,5,7,9,11,\qquad Y_{-1}=0 .
+$$
+Here $Y$ is the seventeen-input coefficient after the bulk flows,
+$w$ counts closed field strengths, $d_0$ is vector transport,
+$d_2$ replaces a vector by two field strengths and $R_7$ is the
+[normalized physical residual](../filtered.md#the-seventh-order-class).
+The two projections below also solve the auxiliary equation
+with twelve field strengths at power thirteen.
+
+## Simultaneous lower changes
+
+Work before the flows. Write $n$ for determinant order, $m$ for
+the power of $t$ and $h$ for vector count. For a bulk input
+$I_{n,h}$ and defect $R_{n,h}$ the respective counts are
+$h+w=m+3,m+4$, with $m+w=2n+1$ on both.
+Use the [tenth and eleventh lifts](../wall/paths/four-spin/twelve-joint.md#common-representatives)
+including the [first variation of the ninth projection](../wall/paths/four-spin/nine-variation.md#the-first-variation).
+A subtraction at nine changes the four successive wall defects
+by $-dU,-TU,-T_2U,-T_3U$ in the
+[actual identity](../wall/twelve.md#the-actual-identity-and-simultaneous-changes).
+Use the corresponding first three or two terms at ten or eleven.
+Recompute after each closed bulk change as well.
+
+At ten include both [closed changes and their effect at eleven](through-nine.md#the-bulk-term).
+The changed terms on seven or eight metric factors start at
+eight vectors. At twelve a direct tree on one of them through
+seven vectors would require zero vectors at determinant two.
+That input would have $(w,m)=(4,1)$, absent by the
+[power-one calculation](../wall/branch.md#the-first-six-powers).
+A two-loop contact on the change has at least
+$8+2\cdot11-13=17$ vectors. The induced changes of the eleventh
+solution are still required.
+
+At eleven use the [higher projections](../wall/paths/four-spin/twelve-pure.md#the-pure-adjustment)
+and the [prescribed ninth primitive](../wall/paths/four-spin/nine-variation.md#a-common-metric-choice).
+For $j=9,\ldots,13$ metric slots use every inverse replacement
+of $i$ slots by half the gravitational two-form, with
+$$
+    (h,w,m)=(26-2j+2i,j-i,23-j+i),\qquad 0\le i\le j .
+$$
+These closed changes preserve the eleventh equation.
+For $k$ final gravitational slots the inverse followed by forward
+substitution has coefficient
+$$
+ 2^{-k}\sum_{\substack{0\le i\le k\\\text{inverse slots}}}
+ (-1)^{k-i}\binom ji\binom{j-i}{k-i}
+    =2^{-k}\binom jk(1-1)^k .
+$$
+The coefficient is one at $k=0$. In the interior use the changed
+input **before** forward substitution. Write $\Delta I_{11,h}$
+for the total change at eleven, including the recomputed primitives.
+The two determinant-one partners are the three-potential cubic
+and the one-potential term $(\lambda J)_1$ of the curvature
+interaction. Hence their contribution to the change at twelve is
+$$
+ d_2\Delta I_{11,h+1}+
+       \{(\lambda J)_1,\Delta I_{11,h-3}\},\qquad h=1,3,5,7 .
+$$
+The braces denote tree sewing with powers included. Omit a negative
+input count. The two input counts are respectively $2,4,6,8$
+and absent, $0,2,4$. Use the changed interior and wall defects
+throughout. In particular at twelve solve the
+[one- and three-vector equations](../wall/twelve.md#all-lower-bulk-insertions)
+on these data.
 
 ## The two projected equations
 
@@ -111,18 +173,46 @@ Only the **free-current representatives** of the cohomology
 classes are evaluated at $G$. No operation replacing one
 arbitrary cyclic Lie word by a gravitational tensor is needed.
 
-Two conclusions follow.
+## Solving both equations
+
+The [twelfth projection](../wall/paths/four-spin/twelve-source.md#projected-exactness)
+gives $[\pi_{12}W]=0$. At eleven the
+[corrected source identity](../wall/paths/four-spin/twelve-joint.md#agreement-with-the-actual-lift)
+uses the positive constrained residual $D_7$.
+Thus $E_7-J_0D=E_7+J_0D_7$ and $+Z_0D=-Z_0D_7$ here.
+For the [lowest assignments](../wall/paths/four-spin/twelve-low.md#the-leading-projected-contact)
+write $U_0$ for the oriented derivative, $w_5$ for the triple
+coefficient and $\eta_4$ for the two-bracket coefficient.
+Let $A$ insert the tree vector $R$ in an old slot and $\iota_R$
+contract an exterior form. The three terms are
+$$
+ \pi_{11}U_0[Aw_5-\iota_R\eta_4]
+ +\pi_{11}U_0[\iota_R\eta_4]
+ -\pi_{11}U_0[Aw_5]=0 .
+$$
+The last term differentiates the prescribed ninth primitive.
+The [higher assignments](../wall/paths/four-spin/twelve-joint.md#lifting-through-eight)
+give boundaries. The twelfth projection allows the ordered
+coefficient to begin at three, so the common choice beginning
+at four is admissible there. Its calculation changes only
+the representative used to test the class. Thus the same
+actual inputs give $[\pi_{11}W]=0$ as well.
+
+The two conclusions use the following comparison.
 
 * For both auxiliary equations use $dU_j=\pi_j W$ for
   $j=12,11$. First reduce $\pi_{12}\widetilde H+U_{12}$
   to its four-vector current representative. Pull it back to
-  the bulk. Its $d_0$ is $-R_{12,5}$. Add it and recompute
-  $\widetilde H$ with all twelve single gravitational replacements
-  at six vectors. The pure insertion $W$ uses only lower
+  the bulk with the cancelling sign, so
+  $d_0\Delta I_{12,4}=-R_{12,5}$. Add it and recompute
+  $\widetilde H$. The [lower wall star](../wall/heat.md#the-two-identities)
+  adds the substitution of the interaction with positive sign.
+  This includes all twelve single gravitational replacements
+  at six vectors, with total multiplier $12(-1/2)=-6$. The pure insertion $W$ uses only lower
   determinant orders and stays fixed. Then the new
   $\pi_{11}\widetilde H-L+U_{11}$ gives a six-vector primitive
-  of $-R_{12,7}$. Each change at determinant twelve acts
-  there only by $d_0$.
+  with $d_0\Delta I_{12,6}=-R_{12,7}$. Each change at
+  determinant twelve acts there only by $d_0$.
 * For the **physical** eleven-form equation it suffices that
   $[\pi_{11} W]\,(F^{11})+6[\pi_{12} W]\,(F^{11},G)=0$. Take a
   primitive of $-R_{12,7}$ directly. A test of $\pi_{11}W$
@@ -210,16 +300,22 @@ in these units is $\{A-\tfrac12(d_0+d_2)Z,Z\}$, integrating
 the velocity over the unit interval. After the first two
 flows the source at eleven is $3\{A''_6,A''_6\}/(2^{32}\pi^{20})$.
 The last change starts precisely at eleven and has
-$d_0\{A''_6,Z_6\}=-\{A''_6,A''_6\}$. It follows if the joint contact class above vanishes that
+$d_0\{A''_6,Z_6\}=-\{A''_6,A''_6\}$. Consequently
 $$
-             d_0(Y+\Delta Y)_{11}
-              +d_2(Y+\Delta Y)_9+(R_7)_{11}=0
+    \boxed{d_0(Y+\Delta Y)_{11}
+              +d_2(Y+\Delta Y)_9+(R_7)_{11}=0}.
 $$
-with the five preceding equations unchanged.
+This proves the six equations in the opening statement with
+$Y+\Delta Y$ as the physical coefficient. Existence uses
+finite linear splittings on unrestricted polynomial jets,
+including constant field strengths. Individual graph integrals
+are not required to construct those splittings. The
+thirteen-field equation and the simultaneous Ward lift are
+separate tests.
 
 The [coefficient check](through-eleven.py) verifies the
 two projections, determinant counts, and the signed flows.
-It assumes no values for the wall insertion.
+It includes the inverse substitutions and the two determinant-one partners.
 
 ~~~sh
 python3 -IB through-eleven.py | cmp - through-eleven.log
