@@ -24,6 +24,8 @@ For the comparison use the [orthogonal cubic and quintic](type-i/initial.md), th
 
 The [extension at determinant ten](through-seven.md) retains seven field strengths in the same equation. After this change the only contribution through this count is the self-bracket of its changed four-form-count component. The induced fifth component includes the bracket of the original six-form-count term with the pure generator. The [four-field-strength primitive](quartic/) eliminates this last square by a second flow, leaving the common solution unchanged through five. The [six-field-strength primitive and extension](sextic/#the-physical-interaction) remove the whole coefficient at power seven by a third flow. Its change at power fourteen begins at eleven field strengths.
 
+The [determinant-eleven calculation](through-nine.md) gives the actual even coefficient at nine field strengths, with the lower interactions fixed up to the indicated closed changes and all three induced terms at power fourteen.
+
 ## The even character
 
 Filter relative cochains by the number $m$ of positive letters. At fixed $m$, use the [support sequence](../../curvature-coupling/fourth-order/endpoint.md#fixed-positive-length) and shift the degree by $-(m+5)$. The ordinary polynomial term is supported in nonnegative degrees. Indeed the momentum argument in [the two filtrations](../../curvature-coupling/fourth-order/STRONG.md#the-two-filtrations) applies at weight twenty. For $m\ge5$ depth gives the top translation row. With at most four positive letters any lower row would have positive principal weight at most eight. The supported term has only nonpositive degrees since the all-negative Laurent row has degree $s-5-b$ at translation count $s$ and total pole $10+b$.

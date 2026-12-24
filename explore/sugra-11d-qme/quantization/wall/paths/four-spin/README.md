@@ -98,4 +98,6 @@ The [gradient commutator](weil-mark.md) and [two marked factors](two-mark.md) tr
 
 The [seven-vector equations](seven-low.md), [Cartan identity](seven-cartan.md) and [spatial derivative on the rank-two support](seven-support.md) cancel the two theta contributions against the [sourced triple](seven-old.md). The [other marks](seven-rest.md) permit a closed seven-metric adjustment. These arguments are by `mt_orbit_review`. The independent [last-level replay](last-level.py) by `mt_five_review` tests all positive momentum orders as well. Run `bash higher.sh` for the short checks and `bash higher.sh --full` to include the two lower point tests over both primes.
 
+The [higher paired source](nine-high.md) by `mt_orbit_review`, with the last-level correction suggested by `mt_five_review`, completes the [simultaneous nine-current argument](nine-joint.md). The [bulk and physical calculation](../../../odd/through-nine.md) includes the third generator as well.
+
 The [eleven-current calculation](next-projection.md) uses the closed tenth-order change and an independent operator for each of the single triple and quintuple. The [six-vector correction](../spin-ten/endpoint.md) leaves the projection unchanged. The calculation is by the independent reviewer `mt_scale_review`, with [separate counts](next-projection-review.py) by `mt_five_review`.

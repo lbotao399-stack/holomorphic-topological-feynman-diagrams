@@ -123,7 +123,7 @@ $$
  d_0Y''_7+d_2Y''_5+(R_7)_7&=0 .
 \end{aligned}
 $$
-Thus all four equations hold simultaneously. The [two successive changes](quartic/#the-change-of-the-physical-equation) remove the odd square also at nine. That algebraic cancellation alone gives no $Y_9$.
+Thus all four equations hold simultaneously. The [two successive changes](quartic/#the-change-of-the-physical-equation) remove the odd square also at nine. The [determinant-eleven projection](through-nine.md) supplies $Y_9$ with these changes.
 
 [Projection and coefficient checks](through-seven.py) · [Output](through-seven.log)
 

@@ -1,0 +1,22 @@
+pure h, (s,r) 6 [(4, 2), (2, 3), (0, 4)]
+pure h, (s,r) 8 [(5, 1), (3, 2), (1, 3)]
+pure h, (s,r) 10 [(4, 1), (2, 2), (0, 3)]
+spin h and source counts 5 [('several', 4)]
+spin h and source counts 7 [('quintuple', 1), ('several', 4), ('single', 1)]
+spin h and source counts 9 [('paired', 7)]
+induced d2, j i multiplicity h w m 7 0 1 9 9 14
+induced d2, j i multiplicity h w m 8 0 1 7 10 13
+induced d2, j i multiplicity h w m 8 1 8 9 9 14
+projection w h coefficient 9 9 1
+projection w h coefficient 10 7 -5
+projection w h coefficient 11 5 55/4
+projection w h coefficient 12 3 -55/2
+projection w h coefficient 13 1 715/16
+eleventh input h w m, projected multiplicity 6 10 13 10
+eleventh input h w m, projected multiplicity 8 9 14 1
+power 14 derivatives at count nine 54 55
+pair coefficient times pi^20 3/2147483648 [(9, 'A0', 'A10'), (9, 'A2', 'A8'), (9, 'A4', 'A6')]
+flow (0, 2) first changed count 1 remaining pairs at nine [((9, 'A4', 'A6'), '2'), ((9, 'A6', 'D'), '-2')]
+flow (4,) first changed count 7 remaining pairs at nine []
+flow (6, 8) first changed count 11 remaining pairs at nine []
+ninth correction [((9, 'A10', 'Z0'), '1'), ((9, 'A6', 'Z4'), '1'), ((9, 'A8', 'Z2'), '1'), ((9, 'E', 'Z4'), '-1/2')]

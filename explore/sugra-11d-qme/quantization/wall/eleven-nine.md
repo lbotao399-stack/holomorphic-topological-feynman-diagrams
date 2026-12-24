@@ -88,4 +88,6 @@ A primitive of the second projection gives the bulk change at eight vectors and 
 
 The [independent spinor primitive](paths/four-spin/ten-spin.md) and [coupled cut](paths/four-spin/ten-bulk.md) now prove the first projected identity with $\pi_{10} W=dU_{10}$. The second identity uses the resulting bulk change at six vectors, with one gravitational replacement in each of the ten positions.
 
+The [higher paired source](paths/four-spin/nine-high.md) and [joint ninth projection](paths/four-spin/nine-joint.md) give $\pi_9W=dU_9$ after the further closed adjustment at seven metric factors. With $\Delta R_{11,9}=d_2\Delta I_{10,10}$ included, the [bulk calculation](../odd/through-nine.md#the-bulk-term) solves this equation as well.
+
 Run `python3 -IB eleven-nine.py | cmp - eleven-nine.log` to check the cutoffs and substitution multiplicities.
