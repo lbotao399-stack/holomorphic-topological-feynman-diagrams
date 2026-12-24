@@ -1,0 +1,76 @@
+quadratic 2 5 5 6
+quadratic 3 19 21 62
+quadratic 4 55 90 443
+quadratic 5 109 283 1521
+targets 1 145
+stage 1 2 2 2 0 2 0
+stage 1 3 5 6 1 5 0
+stage 1 4 9 11 1 10 0
+stage 1 5 11 13 1 12 0
+stage 1 6 11 13 1 12 0
+stage 1 7 11 13 1 12 0
+stage 1 8 9 11 1 10 0
+stage 1 9 6 7 0 7 0
+stage 1 10 2 2 0 2 0
+done 1
+targets 4 145
+stage 4 1 83 455 201 0 254
+module 4 1 0 0 6 50 254 797
+stage 4 1,2 18 62 6 56 0
+stage 4 1,3 36 422 55 367 0
+stage 4 1,4 59 1557 215 1342 0
+stage 4 1,5 85 3755 490 3265 0
+stage 4 1,6 110 6430 740 5690 0
+stage 4 1,7 129 8127 777 7350 0
+stage 4 1,8 136 7714 571 7143 0
+stage 4 1,9 126 5469 280 5189 0
+stage 4 1,10 105 2815 79 2736 0
+stage 4 1,11 70 980 10 970 0
+stage 4 1,12 34 204 0 204 0
+stage 4 1,13 11 20 0 20 0
+stage 4 2 119 1517 436 1079 2
+module 4 2 0 0 0 0 2 13
+stage 4 2,6 1 2 0 2 0
+stage 4 2,7 2 4 0 4 0
+stage 4 2,8 2 4 0 4 0
+stage 4 2,9 1 2 0 2 0
+stage 4 3 151 3045 677 2368 0
+stage 4 4 180 4553 827 3726 0
+stage 4 5 199 5579 866 4713 0
+stage 4 6 208 5877 807 5070 0
+stage 4 7 205 5375 646 4729 0
+stage 4 8 186 4172 410 3762 0
+stage 4 9 149 2592 177 2415 0
+stage 4 10 105 1212 44 1168 0
+stage 4 11 60 380 5 375 0
+stage 4 12 27 71 0 71 0
+stage 4 13 6 6 0 6 0
+symmetric pair
+reduced 1 0 0 0
+reduced 1 1 0 0
+reduced 1 2 8 6
+reduced 1 3 74 50
+reduced 1 4 455 254
+reduced 1 5 1876 797
+action 1 0 0
+action 1 1 0
+action 1 2 125
+action 1 3 887
+action 1 4 2638
+reduced 2 0 0 0
+reduced 2 1 0 0
+reduced 2 2 0 0
+reduced 2 3 0 0
+reduced 2 4 3 3
+reduced 2 5 203 104
+action 2 0 0
+action 2 1 0
+action 2 2 0
+action 2 3 0
+action 2 4 78
+stage 4 1,1,8 2 2 0 2 0
+stage 4 1,1,9 4 6 0 6 0
+stage 4 1,1,10 4 8 0 8 0
+stage 4 1,1,11 3 5 0 5 0
+stage 4 1,1,12 1 1 0 1 0
+done 4

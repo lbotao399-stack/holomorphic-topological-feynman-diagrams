@@ -1,4 +1,4 @@
-"""Seven-vector passive test with three triples and two metric currents."""
+"""Seven-vector passive test with third row four, also at width ten."""
 
 from collections import Counter
 from contextlib import chdir
@@ -9,6 +9,9 @@ import json
 import sys
 
 assert __debug__
+wide = "--ten" in sys.argv
+if wide:
+    sys.argv.remove("--ten")
 root = (
     Path(sys.argv[1]).resolve()
     if len(sys.argv) == 2
@@ -22,9 +25,9 @@ def wanted(j, w):
     if sum(w) <= j:
         return False
     if j == 6:
-        return 6 <= w[0] <= 10 and w[1] == 4
+        return (w[0] == 11 if wide else 6 <= w[0] <= 10) and w[1] == 4
     assert j == 7
-    return w[0] <= 9 and w[1] >= 6 and w[2] == 4
+    return (w[0] == 10 if wide else w[0] <= 9) and w[1] >= 6 and w[2] == 4
 
 
 def candidates(j, types):
@@ -32,7 +35,7 @@ def candidates(j, types):
 
     weights = Counter()
     for v, n in types.items():
-        for m in range(2, 13 - v[-1]):
+        for m in range(2, 13 + wide - v[-1]):
             for w, k in productL(v, m).items():
                 if wanted(j, w):
                     weights[w] += n * k
@@ -87,7 +90,7 @@ def classes(fifth, kk, mm):
     for j in range(2, 5):
         pi = descend(E[j], matrices(f"K{j}.json"), pi)
     for w, n in sorted(fifth.items()):
-        if w[0] < 4 or w[0] > 11:
+        if w[0] < 4 or w[0] > 11 + wide:
             continue
         a, b, c = (marked(w, j, kk, mm) for j in (3, 4, 5))
         assert a.rank() + b.rank() == b.ncols()
@@ -122,7 +125,7 @@ def second(fifth, kk, mm):
             w
             for v in B
             for w in channels(v)
-            if 4 <= w[0] <= 11
+            if 4 <= w[0] <= 11 + wide
             and any(sum(u) > s + 1 and u in productL(w, sum(u) - s) for u in U)
         }
         C = {}
@@ -163,12 +166,12 @@ def second(fifth, kk, mm):
             tested += r
             if r == n:
                 continue
-            assert s == 6 and r + 1 == n and w == (10, 4, -1, -1, -1)
+            assert s == 6 and r + 1 == n and w == (10 + wide, 4, -1, -1, -1)
             start, d = offsets(B, w)
             k = start[pivot, 0]
             assert d == n and all(A[i, k] == 0 for i in range(A.nrows()))
             coeff = [c for u, v, a, b, c in project(pivot, w) if u == 0 and v == output]
-            assert coeff == [10]
+            assert coeff == ([809, 897] if wide else [10])
             print("detected", *w, *coeff)
             extra += 1
         print(
@@ -192,6 +195,8 @@ def run():
         (11, 1, -1, -1, -1),
     ]:
         fifth[w] = 1
+    if wide:
+        fifth[12, 1, -1, -1, -1] = 1
     for mode in ("K", "Q", "E"):
         products(mode, fifth)
     a.EXTERIOR = False
