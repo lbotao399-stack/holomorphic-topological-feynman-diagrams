@@ -5,7 +5,7 @@ The [unit curvature vertex](../curvature-coupling/#closing-the-vertex-under-the-
 * The classical differential $Q$ plus the curvature variation $\lambda V_J$ restricts to the family below, with arbitrary profiles of the three odd functions.
 * Modulo products of two Taylor coefficients of the third odd function, **every higher term** of the [grounded operator](grounded-contact.md) restricts to zero, at each order at which the strict interaction is defined. This includes the two-loop term of order three. The assertion applies to the linearization on functions of jets.
 
-These restrictions and the Bianchi calculation at the end do not assume a solution at any subsequent order.
+The [unrestricted profile calculation](mixed-kdv-lift.md) below removes the quotient on the odd function and gives all-order lifts on the two-ghost subfamily. Neither argument assumes a solution at any subsequent order.
 
 ## Scalar restriction
 

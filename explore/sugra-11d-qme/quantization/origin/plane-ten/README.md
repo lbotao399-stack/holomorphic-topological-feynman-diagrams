@@ -7,6 +7,8 @@ $$
 $$
 The [Cartan comparison](../plane-witt.md) gives the relative implication. For the absolute assertion the other possible row uses [relative degree seven](../plane-seven.md), zero at these weights. Odd weights have no Cartan-invariant cochains by parity.
 
+The [remaining finite calculation](../plane-ten-middle/) extends this vanishing to every weight at least 46.
+
 ## The coefficient systems
 
 Put $w=2T$ and take $T\ge34$. Use the [position calculation](../plane-witt.md) with $m$ transverse inputs, $b$ blocks and $s$ horizontal tails. As in [degree nine](../plane-nine/), at $m\le4$ take the [alternating transverse blocks](../plane-witt-blocks.md), with $d$ the sum of their internal position degrees. At larger $m$ the ordered calculation suffices, with $d$ the number of canceled pairs. The moment degree is $T+s$. Write $q$ for positive Witt degree after translation and $D-k$ for polynomial degree at Witt weight $k$. Then
