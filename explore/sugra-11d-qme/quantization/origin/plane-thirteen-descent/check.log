@@ -1,0 +1,63 @@
+kernel 5 0 (53, 53)
+matrix 5 37 1 113 321
+kernel 5 1 (321, 208)
+matrix 5 37 2 732 1020
+kernel 5 2 (1020, 348)
+matrix 5 37 3 2544 2481
+kernel 5 3 (2481, 411)
+matrix 5 37 4 6699 5082
+kernel 5 4 (5082, 324)
+matrix 5 37 5 14815 9317
+kernel 5 5 (9317, 152)
+matrix 5 37 6 29144 15733
+kernel 5 6 (15733, 50)
+kernel 6 0 (60, 60)
+matrix 6 37 1 123 480
+kernel 6 1 (480, 357)
+matrix 6 37 2 1083 1929
+kernel 6 2 (1929, 909)
+matrix 6 37 3 4668 5556
+kernel 6 3 (5556, 1569)
+matrix 6 37 4 14499 13242
+kernel 6 4 (13242, 2085)
+d2 4 0
+d2 3 0
+d2 2 0
+d2 1 0
+d2 0 0
+setup 6 0 1 0 1 0
+setup 5 0 1 0 2 0
+setup 4 1 0 1 5 0
+setup 3 1 0 2 11 11
+setup 2 2 0 5 24 24
+setup 1 2 0 12 53 53
+setup 0 3 0 29 116 116
+total 2208
+res 4 (324, 2208) 0
+res 3 (1233, 2208) 426876
+res 2 (2436, 2208) 1357114
+res 1 (2496, 2208) 1789458
+res 0 (1060, 2208) 802444
+residual ranks from singleton primitive and five-label collision
+ordinary 202 1682
+step 6 50 (6, 7) 1 0
+step 5 152 (11, 12) 1 0
+step 4 324 (19, 18) 0 1
+step 3 411 (30, 27) 0 3
+step 2 348 (45, 38) 0 7
+step 1 208 (65, 53) 0 12
+step 0 53 (91, 71) 0 20
+primitive and tail differential 1265 1063
+joint before two-transverse bracket 1943
+input 0 3319
+input 1 3319
+input 2 3319
+input 3 3319
+input 4 391
+divide 4 [0, 0, 0, 0, 391]
+divide 3 [3178, 3178, 3319]
+divide 2 [14057, 14057]
+divide 1 [41935]
+rem 101905
+joint 7575 4293 1969 2324
+upper bound 7077
