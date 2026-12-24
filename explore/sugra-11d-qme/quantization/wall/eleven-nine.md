@@ -84,6 +84,6 @@ By the [free-current comparison](projection.md#returning-to-the-bulk), this give
 $$
                 d\pi_9\widetilde H+\pi_9 W=-\Phi_D(R_{11,9}) .
 $$
-A primitive of the second projection gives the bulk change at eight vectors and nine forms. The last possible output vector counts of these projections are $27-20=7$ and $27-18=9$ respectively. The cutoff retains both. The lift alone does not prove either projected class zero.
+A primitive of the second projection gives the bulk change at eight vectors and nine forms. The last possible output vector counts of these projections are $27-20=7$ and $27-18=9$ respectively. The cutoff retains both. The [single-mark descent](paths/four-spin/one-mark-descent.md) permits a further [closed change at ten](paths/four-spin/ten-pure.md#the-closed-adjustment). This makes the direct second contact zero in the ten-current projection and leaves the [coupled pure cut](paths/four-spin/ten-pure.md#the-coupled-cut) with the inhomogeneous spinor equation. In the two displayed identities use the recomputed $R_{11}$ after that change.
 
 Run `python3 -IB eleven-nine.py | cmp - eleven-nine.log` to check the cutoffs and substitution multiplicities.
