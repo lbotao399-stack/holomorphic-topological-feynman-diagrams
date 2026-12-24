@@ -1,6 +1,6 @@
 # The high relative derivatives of the quadratic term
 
-Consider any $d_0$-closed coefficient at determinant four with eight positive vector slots and two even closed two-forms. Modulo a $d_0$ boundary it admits a representative with **strict vector orders at least two and relative degree at most two** in the two potential momenta. In particular this applies to the [fourth interval test](../four.md) after removing $A_0$. The calculation does not use the source of that test. The leading degree-two part can also be removed on the common three-plane.
+Consider any $d_0$-closed coefficient at determinant four with eight positive vector slots and two even closed two-forms. Modulo a $d_0$ boundary it admits a representative with **strict vector orders at least two and relative degree at most one** in the two potential momenta. In particular this applies to the [fourth interval test](../four.md) after removing $A_0$. The calculation does not use the source of that test. Allowing the additional $d_2$ variation of a $d_0$-closed pure-vector generator removes the remaining term.
 
 ## Relative symbols
 
@@ -110,13 +110,21 @@ The new term in $Y''$ starts at three field strengths. Thus $Y''_1=Y'_1$ and the
 
 At [degree three](three/) the last primary subcomplex and the two-pairing quotient are exact at eight slots. The six-active tests supply $4136$ outgoing ranks invisible on the five-active rows. The joint one-direction constraint at two pairings adds $3534-3526=8$. At one pairing the [last extension](three/low/#two-slots-in-the-same-direction-at-one-pairing) adds $53$ pivots and exhausts the primary quotient. The [crossing with zero pairings](three/low/#from-zero-pairings-to-one) contributes one more to the joint test, giving $2295837=380172+1915665$. The [lift at degree three](three/#one-primitive-and-its-lower-terms) has denominator ten. Subtract its full differential and update the total $Z_2$, including the induced term with four alternating form indices. This gives $d\le2$.
 
-At [degree two](two/), restricting the polarizations to the common three-plane gives $155542$ coordinates at eight slots. The tests with at most two nonzero third components miss $16$ of these. Their outgoing bracket is injective by the [alternating determinant](two/#outgoing-bracket). The [joint computation](two/planes/) now gives $155542-32166-123376=0$ on the entire three-plane, including these sixteen coordinates. The primitive there lifts by the same combination of unrestricted polynomials. Add its lift with denominator six to $Z_2$ and apply the displayed change to $A_2,A_4,Y$. The degree-two representative vanishes for all polarizations in the common three-plane. The complementary polarizations remain to be tested.
+At [degree two](two/), restricting the polarizations to the common three-plane gives $155542$ coordinates at eight slots. The tests with at most two nonzero third components miss $16$ of these. Their outgoing bracket is injective by the [alternating determinant](two/#outgoing-bracket). The [joint computation](two/planes/) now gives $155542-32166-123376=0$ on the entire three-plane, including these sixteen coordinates. The primitive there lifts by the same combination of unrestricted polynomials. Add its lift with denominator six to $Z_2$ and apply the displayed change to $A_2,A_4,Y$. The degree-two representative vanishes for all polarizations in the common three-plane. On the [complementary polarizations](two/normal/) the two joint outgoing calculations supply the missing $34+2$ directions. The full strict bracket is exact since $2972197=359727+2612470$. Add the remaining lift with denominator six to $Z_2$. All terms of (3) in the transport calculation vanish at this degree, so the changed coefficient has relative degree at most one.
 
 At [degree one](marked/) the coefficient pairs with the divergence-free vector $Y$ defined by $\iota_Y\Omega=F\wedge F/2$ for the volume $\Omega$. The [two-term translation lift](marked/connecting.md) produces a scalar $S$ on nine strict vector slots. Use the closed pure-vector generator $Z=-S/2$ before solving for the primitive with two field strengths. The [joint bracket, gradient and integration calculation](marked/bracket/) gives
 $$
                  662943-101877-561066=0 .
 $$
-Thus if the degree-two reduction is completed, the last symbol can always be removed. Apply the [simultaneous change](marked/connecting.md#return-to-the-physical-coefficient) to the updated interaction. In this step the correction to the power-fourteen primitive can start at one field strength.
+This removes the last symbol of the changed coefficient. Apply the [simultaneous change](marked/connecting.md#return-to-the-physical-coefficient) to the updated interaction. In this step the correction to the power-fourteen primitive can start at one field strength.
+
+## Simultaneous primitive
+
+Let $Z_0$ be the [first pure-vector primitive](../../retained.md#the-first-physical-equation) plus the closed change $-S/2$ above. Let $Z_2$ include the positive-to-strict change, the higher relative lifts and the marked primitive. With $A$ denoting the original power-seven interaction the construction gives
+$$
+           d_0Z_0=A_0,\qquad d_2Z_0+d_0Z_2=A_2.
+$$
+Indeed the change by $-S/2$ does not affect $A_0$ and its $d_2$ variation is included before taking the final two-form-count primitive. The power-seven change is linear in the generators at this power. One can therefore use a single flow generated by $-t^7(Z_0+Z_2)$ on the original interaction, using the [integrated change at power fourteen](../../through-seven.md#the-physical-equations). This uses the quadratic term of the flow for the sum of the generators. It does not identify the power-fourteen coefficients of different paths of flows.
 
 ## Ward tests at fixed momenta
 

@@ -2,7 +2,7 @@
 
 Take the [quadratic symbol](../#relative-symbols) with the two potential polarizations equal to $u$. Its momentum $k$ enters through the square of the decomposable two-form $k\wedge u$ on the five-dimensional tangent space $V$. Write $W=\ker k\cap\ker u$ for a three-plane. Independent $k,u$ suffice by polynomiality. The [transport formula](../four/lift.md#relative-degrees-two-and-one) splits the degree-two bracket from the marked-vector bracket. Here $b$ denotes the strict bracket on the vector slots. In slot $i$ the momentum $q_i$ and polarization $X_i$ satisfy $q_i(X_i)=0$, and $a_i\ge1$ is the momentum order minus one. The total excess is sixteen.
 
-The [joint three-plane calculation](planes/) proves that every closed eight-slot symbol restricts to a boundary on $W$. Its dimension identity is $155542=32166+123376$. The following independent calculation detects the last sixteen coordinates of that restriction.
+The [joint three-plane calculation](planes/) proves that every closed eight-slot symbol restricts to a boundary on $W$. Its dimension identity is $155542=32166+123376$. The [full calculation](normal/) gives $2972197=359727+2612470$ on all polarizations. The following independent calculation detects the last sixteen coordinates of the three-plane restriction.
 
 ## Detection on a three-plane
 

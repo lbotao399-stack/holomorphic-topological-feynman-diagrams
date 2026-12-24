@@ -57,7 +57,7 @@ struct Matrix {
   int rows() const { return int(a.size()); }
   int cols() const { return n; }
   Row rank(Matrix *kernel = nullptr, Row *chosen = nullptr, int budget = -1,
-           int margin = 12) {
+           int margin = 12, bool keep_spare = false) {
     struct Panel {
       int m, first;
       Row piv;
@@ -166,11 +166,11 @@ struct Matrix {
     if (kernel) {
       if (budget >= 0) {
         int need = budget - int(result.size());
-        if (need <= 0) {
+        if (need <= 0 && !keep_spare) {
           *kernel = Matrix(0, n);
           return result;
         }
-        *kernel = Matrix(min(n - int(result.size()), need + margin), n);
+        *kernel = Matrix(min(n - int(result.size()), max(0, need) + margin), n);
       }
       if (!kernel->n)
         *kernel = Matrix(n - int(result.size()), n);

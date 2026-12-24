@@ -1,6 +1,6 @@
 # The last relative symbol as a marked vector
 
-Assume the [quadratic coefficient](../) has been reduced to relative degree at most one. The [joint bracket and gradient](bracket/) prove exactness modulo the closed pure-vector change. The preceding reduction to this degree still requires the complementary polarizations at degree two.
+Assume the [quadratic coefficient](../) has been reduced to relative degree at most one. The [joint bracket and gradient](bracket/) prove exactness modulo the closed pure-vector change. The preceding reduction uses the [full bracket at degree two](../two/normal/).
 
 ## Identification
 

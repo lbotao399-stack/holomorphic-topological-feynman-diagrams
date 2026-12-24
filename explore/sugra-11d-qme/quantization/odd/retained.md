@@ -87,6 +87,6 @@ $$
      &=\frac{6}{2^{32}\pi^{20}}\{A'_2,A_4\}.
  \end{aligned}
 $$
-The first equation holds for arbitrary positive vector jets and a closed field strength at unit coupling, with the same physical solution through order six. Its defect has seventeen vector slots. The other two right sides still need to be removed.
+The first equation holds for arbitrary positive vector jets and a closed field strength at unit coupling, with the same physical solution through order six. Its defect has seventeen vector slots. The [simultaneous primitive](slab/relative/#simultaneous-primitive) also removes the two-form-count term, including the further closed pure-vector change. Its [joint application](through-seven.md#the-physical-equations) gives zero right sides at three and five field strengths.
 
 [Coefficient checks](retained.py) · [Output](retained.log)

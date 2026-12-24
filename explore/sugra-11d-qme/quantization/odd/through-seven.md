@@ -80,7 +80,7 @@ $$
 $$
 Indeed the only odd contribution is the tree at powers seven and seven. Each contraction removes one form slot and one vector slot.
 
-Suppose now that the same power-seven generator $Z_0+Z_2$ satisfies
+The [simultaneous primitive](slab/relative/#simultaneous-primitive) supplies a single power-seven generator $Z_0+Z_2$ satisfying
 $$
             A_0=d_0 Z_0,\qquad A_2=d_2 Z_0+d_0 Z_2 .
 $$
@@ -113,7 +113,7 @@ $$
       &=\frac{3}{2^{32}\pi^{20}}\{A'_4,A'_4\}.
 \end{aligned}
 $$
-The first three equalities, conditional on the displayed generator, need only the [earlier truncation](retained.md). The extension to seven field strengths above is an identification of the source. It does not establish its vanishing.
+The first three equalities hold for the same lower solution on arbitrary positive vector jets and closed field strengths, including constants, at unit cubic coupling. They need only the [earlier truncation](retained.md). The seven-field-strength source is now the square of the closed $A'_4$.
 
 [Projection and coefficient checks](through-seven.py) · [Output](through-seven.log)
 
