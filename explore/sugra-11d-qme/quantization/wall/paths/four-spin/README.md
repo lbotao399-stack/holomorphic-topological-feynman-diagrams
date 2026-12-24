@@ -94,4 +94,6 @@ The [additional seven-vector test](seven-three.md) and [free six-vector lift](si
 
 At nine currents the [homogeneous calculation](nine-spin.md) also gives the sign of the remaining sourced triple. At the last level the higher open Lie degrees can be discarded even beside arbitrary cyclic factors.
 
+The [gradient commutator](weil-mark.md) and [two marked factors](two-mark.md) treat both products of bilinears. The [auxiliary Hessian calculation](operator-chain.md) keeps the two adjoint labels independent until the last projection. These calculations are by `mt_orbit_review`, with the formal incidence projection checked by `mt_five_review`.
+
 The [eleven-current calculation](next-projection.md) uses the closed tenth-order change and an independent operator for each of the single triple and quintuple. The [six-vector correction](../spin-ten/endpoint.md) leaves the projection unchanged. The calculation is by the independent reviewer `mt_scale_review`, with [separate counts](next-projection-review.py) by `mt_five_review`.

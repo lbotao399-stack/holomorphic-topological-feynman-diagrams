@@ -90,3 +90,36 @@ $$
 Here $R,R_S$ are the two initial tangent blocks, $J_w$ the skew variation defined by the triple and $M_w$ its derivative on the three explicit letters. The variation of the total wheel has an intact fourth trace. The last term has a **plus** sign because the coefficient derivative in $dU_0[w]$ is $U_0[\nabla w]$. Thus the full projected contact modulo boundaries is exactly $\pi_9 U_0[\omega^\#]$. For the homogeneous difference it vanishes.
 
 Run `python3 -IB nine-spin.py | cmp - nine-spin.log`.
+
+## The whole last level
+
+The same quotient in fact removes **all** order symbols at thirteen.
+This is useful with an ordered source and independent transported
+coefficient jets. At fixed cycle count filter by relative order $l$
+and take positive gauge splitting cohomology first. After the Lie
+projections the only open generators are the five singleton directions,
+and the cycles give metric jets. This follows from the open exterior
+calculation by the Lie-degree-one projection, and from the cyclic
+degree-two comparison, both at fixed order. In particular $m=x\le5$,
+so no part of this page is removed by the $f\ge7$ cutoff. Filter
+the level by cycle count so same-path closures, which increase it,
+are taken after the momentum differential.
+
+With $s$ cycles the anticommutator of insertion and its inverse
+replacement is multiplication by
+$$
+                       x+l=13-2s\in\{1,3,5,7,9,11,13\}.
+$$
+Every summand is therefore contractible. In detail the insertion
+wedges a singleton and differentiates in the corresponding momentum
+direction. Its reverse contracts that singleton and multiplies by
+the same momentum coordinate, with reciprocal insertion coefficient.
+The cross terms cancel by exterior anticommutation, leaving the two
+Euler operators. These replacements preserve the total derivative
+count and use the same tensor type. The remaining level-preserving
+operations are the closures already filtered out and transport.
+Take vector count and any assigned labels as the outer finite
+filtrations. This proves vanishing with the indicated vector cutoff,
+both for ordered operators and after negative transpose. Unlike a
+test of the contact at order zero, it also supplies a primitive
+for every positive order in this quotient.
