@@ -28,6 +28,8 @@ The [determinant-eleven calculation](through-nine.md) gives the actual even coef
 
 The [determinant-twelve calculation](through-eleven.md) gives the same solution through eleven field strengths. Both projected classes vanish with the first variation of the nine-current primitive included. The two new bulk corrections have four and six vectors. At power fourteen the last generator contributes $\tfrac12\{A''_6,Z_6\}$ in the units of the [flow calculation](through-eleven.md#the-odd-interaction-at-power-fourteen).
 
+The [test at determinant thirteen](through-thirteen.md) accounts for both lower replacements at power twelve and the three generator changes at power fourteen. With the solution through nine fixed, the remaining class at thirteen field strengths is taken modulo the quadratic substitution on the closed eleven-field corrections. The [wall equation](../wall/thirteen.md) includes all four lower insertions through six vectors.
+
 ## The even character
 
 Filter relative cochains by the number $m$ of positive letters. At fixed $m$, use the [support sequence](../../curvature-coupling/fourth-order/endpoint.md#fixed-positive-length) and shift the degree by $-(m+5)$. The ordinary polynomial term is supported in nonnegative degrees. Indeed the momentum argument in [the two filtrations](../../curvature-coupling/fourth-order/STRONG.md#the-two-filtrations) applies at weight twenty. For $m\ge5$ depth gives the top translation row. With at most four positive letters any lower row would have positive principal weight at most eight. The supported term has only nonpositive degrees since the all-negative Laurent row has degree $s-5-b$ at translation count $s$ and total pole $10+b$.

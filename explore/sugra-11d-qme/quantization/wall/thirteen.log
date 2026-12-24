@@ -1,0 +1,36 @@
+lower bulk 10 0 17
+lower bulk 10 1 14
+lower bulk 10 2 14
+lower bulk 10 3 14
+lower bulk 11 0 11
+lower bulk 11 1 9
+lower bulk 11 2 9
+lower bulk 12 0 absent
+lower bulk 12 1 8
+T 1 pairs 0 loss by loop [1, 0]
+T 1 pairs 1 loss by loop [None, 0]
+T 1 pairs 2 loss by loop [None, None]
+T 1 pairs 3 loss by loop [None, None]
+H 12 input limits 7 6 None None
+T 2 pairs 0 loss by loop [1, 1, 0]
+T 2 pairs 1 loss by loop [None, None, 0]
+T 2 pairs 2 loss by loop [None, None, None]
+T 2 pairs 3 loss by loop [None, None, None]
+H 11 input limits 7 6 None None
+T 3 pairs 0 loss by loop [1, 2, 1, 0]
+T 3 pairs 1 loss by loop [None, 0, 1, 0]
+T 3 pairs 2 loss by loop [None, None, None, 0]
+T 3 pairs 3 loss by loop [None, None, None, None]
+H 10 input limits 8 7 6 None
+T 4 pairs 0 loss by loop [1, 2, 2, 1, 0]
+T 4 pairs 1 loss by loop [None, 0, 1, 1, 0]
+T 4 pairs 2 loss by loop [None, None, None, 0, 0]
+T 4 pairs 3 loss by loop [None, None, None, None, None]
+H 9 input limits 8 7 6 None
+T4 pairs input loop [(0, 8, 1), (0, 8, 2), (1, 7, 2), (1, 7, 3), (2, 6, 3), (2, 6, 4)]
+metric projection h w m multiplier 5 13 14 1
+metric projection h w m multiplier 3 14 13 -7
+metric projection h w m multiplier 1 15 12 105/4
+twelfth inputs at 1 [2]
+twelfth inputs at 3 [4, 0]
+twelfth inputs at 5 [6, 2]
