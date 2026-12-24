@@ -129,3 +129,5 @@ $$
                       n\le11,\qquad m\le12 .
 $$
 No eleventh wall counterterm on unrestricted exceptional gauge fields is required for this conclusion. The [physical matching](../sixth.md#matching-the-two-higher-primitives) is performed on this same truncation.
+
+The [higher cutoff](eleven-nine.md) extends the formal eleventh identity to nine vectors with the full source. Its two further metric projections concern seventh order.

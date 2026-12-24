@@ -47,6 +47,9 @@ printf 'rank-one auxiliary triangle and overlap tests verified\n'
 
 python3 -IB odd/quartic/flow.py | cmp - odd/quartic/flow.log
 python3 -IB odd/quartic/replay.py
+python3 -IB wall/paths/spin-ten/upper/replay.py
+python3 -IB wall/paths/four-spin/all-source.py | cmp - wall/paths/four-spin/all-source.log
+python3 -IB wall/eleven-nine.py | cmp - wall/eleven-nine.log
 python3 -IB odd/type-i/replay.py
 python3 -IB odd/type-i/high/replay.py > "$out/linked.log"
 cmp odd/type-i/high/verify.log "$out/linked.log"
