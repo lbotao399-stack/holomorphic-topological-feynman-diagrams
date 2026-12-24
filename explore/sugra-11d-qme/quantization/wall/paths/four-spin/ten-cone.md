@@ -105,9 +105,14 @@ $$
                   \ \le\ 10+q'-16+2\beta+2 .
 $$
 Here $y\le5$, $M\le E$ and $W\ge0$. Thus $\beta>0$ in this
-case and the [negative-difference bound](vector.md#the-remaining-labels)
-gives $j\le q'-16$, $E\le2(q'-16)$ and first paired length
-at most five. Otherwise $j\le q'-14+\beta$ by nonnegative
+case. In the [negative-difference bound](vector.md#the-remaining-labels)
+only $E-q_c$ is available to the marks. For first paired length
+$z_1$, as in the [two-current test](currents.md#two-two-forms),
+$$
+  -d_0\le z_1\le-\beta-k+(E-q_c)/2,\qquad
+  d_0=q'-16+\beta+k-j-E .
+$$
+Thus $E+q_c\le2(q'-16-j)$, $j\le q'-16$ and $z_1\le5$. Otherwise $j\le q'-14+\beta$ by nonnegative
 doubleton difference. The first selected position is zero
 or one. The first spatial row is at most $10+h$, so first
 paired length at most sixteen suffices in this calculation.
