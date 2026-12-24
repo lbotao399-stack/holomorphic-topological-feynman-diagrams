@@ -210,6 +210,12 @@ $d_S Y_U=Y_A$, and both evaluations are preserved. It suffices
 that the original $Y_A$ and $W_A$ be in the low grades through
 the required counts, since $d_S$ cannot raise either grade.
 More generally the test applies to the resulting $Y_A$.
+Use the full permutation sign before moving the pole. The local
+changes can be averaged over the pure second rotations. On the
+formal residues impose even degrees, the two negative transposes
+and pair exchange. These preserve evaluation, and the bounds are
+invariant under exchanging the two grades. No averaging over other
+roots is required after the move.
 The formal contraction of the resulting source must be checked
 after any move. Apply the preceding local correction by another
 $\mathbb D(0,W)$ with $W$ regular at infinity.

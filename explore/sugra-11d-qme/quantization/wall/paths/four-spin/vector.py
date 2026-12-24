@@ -17,7 +17,7 @@ def K():
             for z2 in range(z1, 17):
                 z = (z2, z2, z1, z1, z0, z0, 0)
                 a = tuple(z[i] + r - i + 2 for r, i in enumerate(rows))
-                if a[0] > 16 or a[-1] < 0:
+                if a[0] > 17 or a[-1] < 0:
                     continue
                 D = sum(z[i] for i in rows) - z2 - z1 - z0
                 g = tuple(z[i] + 5 + r - i for r, i in enumerate(J))
