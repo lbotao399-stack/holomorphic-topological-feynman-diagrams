@@ -21,6 +21,7 @@ for script in mixed-kdv mixed-kdv-lift mixed-vector-order odd/retained odd/throu
     python3 -IB "$script.py" > "$out/extra.log"
     cmp "$script.log" "$out/extra.log"
 done
+bash mixed-unary.sh | cmp - mixed-unary.log
 for script in triangle triangle-nonlinear; do
     "${CXX:-c++}" -std=c++20 -O3 "odd/$script.cpp" -o "$out/$script"
     "$out/$script" | cmp - "odd/$script.log"
