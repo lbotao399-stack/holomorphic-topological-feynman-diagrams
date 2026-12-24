@@ -158,3 +158,16 @@ $$
 This holds at $j=1,2,3,4$ directly and thereafter follows from $\varphi(N)\ge4$ for $N\ge7$, by the prime-power formula. Summing gives (1). No existence of a global class at the lower bound is asserted.
 
 Run `python3 -IB scalar-multiplicity.py | cmp - scalar-multiplicity.log` for the [coefficient, eigenframe and degree checks](scalar-multiplicity.log).
+
+## Scalar vanishing through order twenty
+
+On the [nonresonant invertible open](generic.md) the scalar restriction vanishes for every $7\le k\le20$. In particular the two new orders have the following parameters. The Taylor cutoff is $5T+50$.
+
+| $k$ | $T$ | Cutoff | Plane weight at $R=1$ |
+|---:|---:|---:|---:|
+| 19 | 35 | 225 | 68 |
+| 20 | 37 | 235 | 72 |
+
+In every frame, index zero vanishes by the [linear test](planar-low.md) and index one by [degree eight](plane-eight.md) and the lower plane degrees. If the first nonzero index were two, the [coupled axis equations](scalar-axis.md) would give $T\ge39$. For $R\ge3$ the minimum of $12R+9+(R\bmod 2)$ is $46$. Both contradict $T\le37$.
+
+This computation tests the global supported class. On the ordered determinant-normalized affine cover the [positive-index comparison](generic.md#forgetting-the-plane-support-in-positive-index) identifies the detecting groups at zero plane constant with constant diagonal complexes tensored with regular functions of the spectrum. There is no torsion on this open. Vanishing over the fraction field therefore eliminates the entire scalar image there, including all jets in the cutoff. The normalized trace over the finite cover descends this vanishing. The argument leaves the special spectra at positive exterior count open.
