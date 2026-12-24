@@ -7,7 +7,7 @@ $$
  k&\ge23&\ge20&\ge19 .
 \end{array}
 $$
-This concerns the image of all global classes. We prove vanishing on $I$ in degree six through frequency degree $16-b$ whenever $m\ge22$ and $m+b\ge24$. Here $m$ is the total ideal index and $b$ the number of $B$ fields. The lower degrees are already covered at $m\ge22$. The [induction on $b$](mixed-unary.md#the-remaining-four-slots) thus proves the statement on $I^+$ for all $m\ge24$. The two-translation reduction gives the displayed bounds since $m\ge k+(1+c)/2$ for $c=1+h/2$.
+The [positive shears](mixed-six-shear.md) lower the first threshold further to $17$. This concerns the image of all global classes. We prove vanishing on $I$ in degree six through frequency degree $16-b$ whenever $m\ge22$ and $m+b\ge24$. Here $m$ is the total ideal index and $b$ the number of $B$ fields. The lower degrees are already covered at $m\ge22$. The [induction on $b$](mixed-unary.md#the-remaining-four-slots) thus proves the statement on $I^+$ for all $m\ge24$. The two-translation reduction gives the displayed bounds since $m\ge k+(1+c)/2$ for $c=1+h/2$.
 
 ## Two bounds on the powers
 

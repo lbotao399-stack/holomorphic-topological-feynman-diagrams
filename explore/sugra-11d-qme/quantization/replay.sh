@@ -24,6 +24,7 @@ done
 bash mixed-unary.sh | cmp - mixed-unary.log
 python3 -IB mixed-six-bound.py | cmp - mixed-six-bound.log
 sh mixed-six-split.sh | cmp - mixed-six-split.log
+python3 -IB mixed-six-shear.py | cmp - mixed-six-shear.log
 for script in triangle triangle-nonlinear; do
     "${CXX:-c++}" -std=c++20 -O3 "odd/$script.cpp" -o "$out/$script"
     "$out/$script" | cmp - "odd/$script.log"
