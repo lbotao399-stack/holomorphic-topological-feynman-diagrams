@@ -96,7 +96,7 @@ for option in higher large later eighteen; do
     cmp "planar-$option.log" "$out/extra.log"
     printf 'planar-%s verified\n' "$option"
 done
-for script in plane-seven plane-eight plane-pair scalar-multiplicity scalar-residue cyclic-leading eleven-pencil physical-eleven prefix-eleven scalar-thirty plane-thirty-two twelve-pencil physical-twelve generic-fourteen generic-seventeen scalar-axis normal-eighteen plane-witt plane-witt-blocks plane-witt-mark plane-witt-pair plane-witt-incoming plane-witt-six/replay cyclic-cutoff cyclic-line cyclic-unique planar-ceiling polynomial-plane; do
+for script in plane-seven plane-eight plane-pair scalar-multiplicity scalar-residue cyclic-leading eleven-pencil physical-eleven prefix-eleven scalar-thirty plane-thirty-two twelve-pencil physical-twelve generic-fourteen generic-seventeen scalar-axis normal-eighteen plane-witt plane-witt-blocks plane-witt-mark plane-witt-pair plane-witt-incoming plane-witt-six/replay cyclic-cutoff cyclic-line cyclic-unique spectral-size planar-ceiling polynomial-plane; do
     python3 -IB "origin/$script.py" > "$out/extra.log"
     cmp "origin/$script.log" "$out/extra.log"
     printf 'origin/%s verified\n' "$script"
