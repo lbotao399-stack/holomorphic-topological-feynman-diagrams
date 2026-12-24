@@ -122,3 +122,38 @@ equations hold. The source calculation does not yet establish
 those equations. In particular a zero evaluation of the
 eighteen-label terms in the consistency equation does not imply
 a zero formal trace.
+
+## The projected equation with the earlier sources
+
+For the two eighteen-label cuts the
+[exterior-power lift](bridge.md) kills the next spinor hexagon on
+formal traces. The [reflection-odd input](odd-input.md) also admits
+such a lift. The [metric contraction](channels.md) eliminates the
+six-vector pole correction in the thirteen-current projection.
+
+The [ordered Jacobi calculation](jacobi-triple.md) keeps the higher
+Clifford terms in the [three differentiated equations](coupled.md).
+The [homogeneous fifth equation](tail.md) and its
+[inhomogeneous version](forced.md) determine the ambient pair
+through five modulo boundaries from the inputs through four
+and a point inverse on its image. In particular both lowering
+terms on the old sixth source survive at five.
+
+For the pure kernel the [projected outgoing condition](endpoint.md)
+reduces (2) to
+$$
+ C\in K^{31},\qquad dC=dW\quad(0\le h\le5),\qquad
+           d_X\pi_{13} C_5=d_X\pi_{13} W_5 .
+$$
+This retains the outgoing equation without choosing sixth
+coefficients of either lift. Passing the ambient corrections to
+the required evaluation kernel and evaluating the resulting
+class in (3) remain separate tests.
+
+These calculations are due to the independent reviewer
+`mt_orbit_review`. Run the following sign, grade and contraction
+checks here with Python 3.11 or later.
+
+~~~sh
+sh projected.sh
+~~~
