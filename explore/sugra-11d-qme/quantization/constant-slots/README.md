@@ -110,6 +110,29 @@ $d_0^2=0$ preserves the sixth. The changed $Y_{11}$ has at most
 ten constant slots. The changed $C_{13}$ has at most eleven.
 These statements concern arbitrary polynomial jets, including $F=0$.
 
+## Removing the next coefficient
+
+Use the [normal transport primitive](normal/) at eleven constants.
+On the rank-two locus the five-vector coefficient has two active
+field strengths. Denote the vector on the normal three-space
+corresponding to a restricted field strength by $W$.
+For a constant normal vector $b$, the primitive is killed by both
+replacements $X\mapsto W$ and $W\mapsto[b,X]$. These conditions
+reduce the lift to relations on four normal momenta. They lift
+polynomially by contraction of a six-form in five dimensions.
+The [linear vector insertions](normal/#actual-changes-and-the-extra-linear-tests)
+and [detection calculation](normal/detection.md) give a positive
+coefficient $T(f)$ with $I_{11} C_{13}=D_f^-T(f)$ for this choice
+of $Y_{11}$. Replacing the ten explicit copies of $f$ by $F$ gives
+$B_{13}$ with
+$$
+  I_{10}B_{13}=T(f),\qquad I_{11}B_{13}=0,\qquad
+  I_{12}(C_{13}-d_0B_{13})=I_{11}(C_{13}-d_0B_{13})=0.
+$$
+Take the partial thirteen-field input $-B_{13}$. The first six
+equations still hold. The [four-vector extension](normal/extension.md)
+concerns the next lowering test alone.
+
 ## Remaining coefficients
 
 The [three-constant calculation](ward-three.md) gives a sufficient
@@ -117,11 +140,11 @@ endpoint. If $I_4 C_{13}=0$, the closed $C_{13}$ is $d_0$-exact.
 In particular $I_3Y_{11}=0$ would suffice. The argument uses the
 [common lowering kernel](lowering.md), [linear lift](ward-tail.md)
 and [quadratic lift](ward-two.md). It leaves the coefficients with
-four through eleven constants to be removed, modulo the same
+four through ten constants in this representative to be removed, modulo the same
 physical changes. No Ward condition on $Y$ at seventh order has
 been imposed.
 
-The lowering and normal-wave calculations are due to the independent
+The lowering, normal transport and normal-wave calculations are due to the independent
 reviewer mt_five_review. Run the following command with Python 3.11
 or later, NumPy, python-flint and a C++20 compiler.
 ~~~sh
