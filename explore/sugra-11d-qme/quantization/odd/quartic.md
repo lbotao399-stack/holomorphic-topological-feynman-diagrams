@@ -4,7 +4,7 @@ After removing the first two components of the [power-seven interaction](through
 $$
                  d_0 A'_4=0,\qquad d_2 A'_4=-d_0 A'_6 .
 $$
-If $A'_4=d_0Z_4$ one can apply the same flow with $Z_4$, changing $A'_6$ by $-d_2Z_4$. It preserves the physical primitive through five field strengths, since the first possible bracket with $Z_4$ has count $4+4-1=7$.
+The [transport calculation](quartic/) gives $A'_4=d_0Z_4$. Apply the same flow with $Z_4$, changing $A'_6$ by $-d_2Z_4$. It preserves the physical primitive through five field strengths, since the first possible bracket with $Z_4$ has count $4+4-1=7$.
 
 ## Strict vector orders
 
@@ -46,7 +46,7 @@ $$
 $$
 At excess seven the fifth-degree contribution is zero. Taking the signed difference of the seventh and sixth bracket cohomologies in each type separately gives a positive part of 13291 and a negative part of 118 after pairing. These are lower bounds on the respective dimensions.
 
-For $A'_4$ the leading class on $K_6$ must vanish after the alternating quadratic action on $K_7$, modulo the same action on $K_5$ for changes of representative. The action is induced by lifting the symbol to an integrated expression and taking the next filtration component of $d_0$. It is independent of the lift modulo the strict bracket. In particular the 7862 coordinates are measured **before** this action and before higher transport conditions.
+For $A'_4$ the leading class on $K_6$ must vanish after the alternating quadratic action on $K_7$, modulo the same action on $K_5$ for changes of representative. The [action](quartic/transport.md) is induced by lifting the symbol to an integrated expression and taking the next filtration component of $d_0$. It is independent of the lift modulo the strict bracket. In particular the 7862 coordinates are measured **before** this action and before higher transport conditions.
 
 ~~~sh
 python3 -IB quartic.py | cmp - quartic.log

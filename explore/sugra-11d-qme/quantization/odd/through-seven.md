@@ -115,6 +115,16 @@ $$
 $$
 The first three equalities hold for the same lower solution on arbitrary positive vector jets and closed field strengths, including constants, at unit cubic coupling. They need only the [earlier truncation](retained.md). The seven-field-strength source is now the square of the closed $A'_4$.
 
+The [strict bracket and quadratic transport](quartic/) give $A'_4=d_0Z_4$. Flow by $-t^7 Z_4$ after the first change. Since $A'_0=A'_2=0$, nothing changes through five field strengths. At seven,
+$$
+\begin{aligned}
+ Y''_7&=Y'_7+\frac{3}{2^{32}\pi^{20}}\{A'_4,Z_4\},\\
+ d_0\{A'_4,Z_4\}&=\{d_0 A'_4,Z_4\}-\{A'_4,d_0 Z_4\}=-\{A'_4,A'_4\},\\
+ d_0Y''_7+d_2Y''_5+(R_7)_7&=0 .
+\end{aligned}
+$$
+Thus all four equations hold simultaneously. The [two successive changes](quartic/#the-change-of-the-physical-equation) remove the odd square also at nine. That algebraic cancellation alone gives no $Y_9$.
+
 [Projection and coefficient checks](through-seven.py) · [Output](through-seven.log)
 
 ~~~sh

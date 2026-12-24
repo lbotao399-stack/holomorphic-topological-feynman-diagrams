@@ -43,6 +43,8 @@ for name in one-last one-fifth one-double one-single one-pair one-many; do
 done
 printf 'rank-one auxiliary triangle and overlap tests verified\n'
 
+python3 -IB odd/quartic/flow.py | cmp - odd/quartic/flow.log
+python3 -IB odd/quartic/replay.py
 python3 -IB odd/type-i/replay.py
 python3 -IB odd/type-i/high/replay.py > "$out/linked.log"
 cmp odd/type-i/high/verify.log "$out/linked.log"
