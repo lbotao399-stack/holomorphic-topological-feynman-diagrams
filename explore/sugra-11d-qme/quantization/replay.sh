@@ -48,6 +48,8 @@ printf 'rank-one auxiliary triangle and overlap tests verified\n'
 
 python3 -IB odd/quartic/flow.py | cmp - odd/quartic/flow.log
 python3 -IB odd/quartic/replay.py
+python3 -IB odd/sextic/replay.py
+python3 -IB odd/sextic/replay.py --prime 1013
 python3 -IB wall/paths/spin-ten/upper/replay.py
 python3 -IB wall/paths/four-spin/all-source.py | cmp - wall/paths/four-spin/all-source.log
 python3 -IB wall/eleven-nine.py | cmp - wall/eleven-nine.log

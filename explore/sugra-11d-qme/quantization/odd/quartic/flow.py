@@ -1,4 +1,4 @@
-"""Check both power-seven flows and the full induced self-bracket at fourteen."""
+"""Check all three power-seven flows and the full induced self-bracket at fourteen."""
 
 from collections import defaultdict
 from fractions import Fraction
@@ -27,11 +27,13 @@ def bracket(left, right):
 
 
 def differential(letter):
-    # Q on Z0+Z2 and Z4 separately. D = d2 Z2, E = d2 Z4.
+    # Q on the three successive generators. D, E, F are d2 of Z2, Z4, Z6.
     return {
         "Z0": {(0, "A0"): 1, (2, "d2Z0"): 1},
         "Z2": {(2, "A2"): 1, (2, "d2Z0"): -1, (4, "D"): 1},
         "Z4": {(4, "A4"): 1, (4, "D"): -1, (6, "E"): 1},
+        "Z6": {(6, "A6"): 1, (6, "E"): -1, (8, "F"): 1},
+        "Z8": {(8, "A8"): 1, (8, "F"): -1, (10, "A10"): 1},
     }[letter]
 
 
@@ -75,6 +77,22 @@ def check():
         (9, "A6", "Z4"): 1,
         (9, "E", "Z4"): -Fraction(1, 2),
     }
+
+    z = {(6, "Z6"): 1, (8, "Z8"): 1}
+    end, third, dt = flow(c, z)
+    assert end == {}
+    assert third == add((Fraction(1, 2), bracket(c, z)))
+    assert {k[0] for k in third} == {11, 13, 15, 17}
+    assert add((1, direct), (2, dt)) == {}
+    assert add((1, bracket(a, a)), (2, df), (2, ds), (2, dt)) == {}
+    assert {k: v for k, v in third.items() if k[0] == 11} == {
+        (11, "A6", "Z6"): Fraction(1, 2),
+        (11, "E", "Z6"): Fraction(-1, 2),
+    }
+    for w in range(11, 18, 2):
+        terms = [(x, y, str(v)) for (i, x, y), v in sorted(third.items()) if i == w]
+        print("third change", w, terms)
+    print("Power seven removed, no self-bracket at fourteen")
 
 
 if __name__ == "__main__":

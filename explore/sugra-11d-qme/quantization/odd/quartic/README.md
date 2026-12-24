@@ -82,11 +82,11 @@ $$
  d_0\{A_6-\tfrac12d_2Z_4,Z_4\}
  +\tfrac12d_2\{A'_4,Z_4\}=-\{A'_4,A_6\}.
 $$
-Thus the earliest remaining square is $\{A''_6,A''_6\}$ at count eleven. Obtaining $Y_9$ itself requires the determinant-eleven equation at power fourteen. No ninth-count existence follows from the pair calculation.
+At this stage the earliest remaining square is $\{A''_6,A''_6\}$ at count eleven. The [next primitive](../sextic/#the-physical-interaction) removes it and every higher square. Obtaining $Y_9$ itself requires the determinant-eleven equation at power fourteen. No ninth-count existence follows from the pair calculation.
 
 ## Replay
 
-Use Python with NumPy and python-flint, and a C++20 compiler. The [coefficient test](flow.py) checks the power-fourteen terms by integrating the two velocities separately. The [driver](replay.py) compares the generated calculations with the recorded ranks. The shorter command verifies the transcript arithmetic without recomputing the matrices.
+Use Python with NumPy and python-flint, and a C++20 compiler. The [coefficient test](flow.py) checks the power-fourteen terms by integrating the three velocities separately. The [driver](replay.py) compares the generated calculations with the recorded ranks. The shorter command verifies the transcript arithmetic without recomputing the matrices.
 
 ~~~sh
 python3 -IB flow.py | cmp - flow.log
