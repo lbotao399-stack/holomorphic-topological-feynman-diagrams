@@ -17,7 +17,7 @@ for script in projection apex deep vertical; do
     cmp "zero-first/$script.log" "$out/$script.log"
 done
 printf 'first-jet supports, connecting operators and higher vanishing verified\n'
-for script in odd/retained odd/slab/transfer odd/slab/four odd/slab/current odd/normal odd/pencil odd/rank-three odd/zero-regular odd/zero-transverse odd/one-cubic odd/one-points odd/one-overlap odd/one-image odd/one-traces odd/one-cusp odd/one-tangent odd/one-{depth,fourth,marker,block,sixth,three,repeat,more,five-slots,sextic,current} odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-three-square mixed-positive-witt mixed-fourth-count mixed-strata; do
+for script in odd/retained odd/slab/transfer odd/slab/four odd/slab/current odd/normal odd/pencil odd/rank-three odd/zero-regular odd/zero-transverse odd/one-cubic odd/one-points odd/one-overlap odd/one-image odd/one-traces odd/one-cusp odd/one-tangent odd/one-{depth,fourth,marker,block,sixth,three,repeat,more,five-slots,sextic,current} odd/regular odd/regular-check origin/planar-low mixed-three mixed-moment mixed-curvature mixed-rotation mixed-tower mixed-low mixed-three-square mixed-positive-witt mixed-fourth-count mixed-top-frame mixed-strata; do
     python3 -IB "$script.py" > "$out/extra.log"
     cmp "$script.log" "$out/extra.log"
 done
@@ -96,7 +96,7 @@ for option in higher large later eighteen; do
     cmp "planar-$option.log" "$out/extra.log"
     printf 'planar-%s verified\n' "$option"
 done
-for script in plane-seven plane-eight plane-pair scalar-multiplicity scalar-residue cyclic-leading eleven-pencil physical-eleven prefix-eleven scalar-thirty plane-thirty-two twelve-pencil physical-twelve generic-fourteen generic-seventeen scalar-axis normal-eighteen plane-witt plane-witt-blocks plane-witt-mark plane-witt-pair plane-witt-incoming plane-witt-six/replay plane-witt-64-68/check plane-witt-72-76/check cyclic-cutoff cyclic-line cyclic-unique spectral-size planar-ceiling polynomial-plane; do
+for script in plane-seven plane-eight plane-pair scalar-multiplicity scalar-residue cyclic-leading eleven-pencil physical-eleven prefix-eleven scalar-thirty plane-thirty-two twelve-pencil physical-twelve generic-fourteen generic-seventeen scalar-axis normal-eighteen plane-witt plane-witt-blocks plane-witt-mark plane-witt-pair plane-witt-incoming plane-witt-six/replay plane-witt-64-68/check plane-witt-72-76/check plane-nine/rational plane-nine/finite plane-nine/weight34 cyclic-cutoff cyclic-line cyclic-unique spectral-size planar-ceiling polynomial-plane; do
     python3 -IB "origin/$script.py" > "$out/extra.log"
     cmp "origin/$script.log" "$out/extra.log"
     printf 'origin/%s verified\n' "$script"
