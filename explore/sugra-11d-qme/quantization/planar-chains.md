@@ -11,7 +11,7 @@ In the [planar convention](../further-twist/coherence/translations/area.md) a Ha
 
 These results apply to the [ninth](origin/nine-pencil.md) and [tenth](origin/ten-pencil.md) obstruction groups. In particular the class at 28 must be included at order ten. At $T=15$ the [absolute puncture](origin/frame.md) has one class in each of the degrees $12-15+\{0,7,9,16\}=\{-3,4,6,13\}$ and no others.
 
-For every positive weight, the [collinear argument](planar-six.md) removes all degrees through six without a rank calculation. At [degree seven](origin/plane-seven.md) exactly one class survives, at weight eight. The [cubic test](planar-soft.md) gives a uniform criterion for injectivity of the lowest Taylor coefficient in one momentum.
+For every positive weight, the [collinear argument](planar-six.md) removes all degrees through six without a rank calculation. At [degree seven](origin/plane-seven.md) exactly one class survives, at weight eight. The [degree-eight calculation](origin/plane-eight.md) gives vanishing at every positive weight, including the weights outside the table. The [cubic test](planar-soft.md) gives a uniform criterion for injectivity of the lowest Taylor coefficient in one momentum.
 
 ## Keeping both translations
 

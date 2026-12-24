@@ -9,6 +9,10 @@ $$
 $$
 In particular the entire scalar restriction at orders eleven through seventeen is detected at index one. This assertion uses the first nonzero index only. It does not give vanishing of later coefficients in a class with nonzero index one.
 
+## Elimination of index one
+
+At index one the weight is $2(T-1)\ge20$ and the plane degree is $8-a$. At frame degree $a=0$ the [degree-eight theorem](plane-eight.md) removes both absolute rows. Every positive frame degree is at least three. The relative plane groups then vanish by the [low-degree calculation](../planar-six.md), including any row shifted by three. Thus index one vanishes for every global input. The calculation uses the [frame projection](toric.md#two-consequences-of-the-moving-frame) before specializing the spectrum. The remaining scalar image on the nonresonant open can only start at index at least two.
+
 ## Eigenvalue divisors
 
 Take a first nonzero pair $(R,m)$ ordered by index and then by nonlinear length. Project the vector-valued coefficient onto any scalar component. In the notation of [the two limits](vertical.md#the-leading-scalar) write its value on traceless diagonal directions $B_i$ of positive indices $j_i$ as
