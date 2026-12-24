@@ -92,4 +92,6 @@ For ten metric currents the [point calculation](labelled/) uses exchange of the 
 
 The [additional seven-vector test](seven-three.md) and [free six-vector lift](six-free.md) by `mt_orbit_review` give the input for the [operator differential](ten-source.md). The [ordered primitive](ten-spin.md) and [two remaining cuts](ten-bulk.md) solve the bulk equation at seven vectors. The operator differential, outgoing comparison and point weights were separately reviewed by `mt_five_review`. Run `bash higher.sh --full` to include the seven-vector reconstruction.
 
+At nine currents the [homogeneous calculation](nine-spin.md) also gives the sign of the remaining sourced triple. At the last level the higher open Lie degrees can be discarded even beside arbitrary cyclic factors.
+
 The [eleven-current calculation](next-projection.md) uses the closed tenth-order change and an independent operator for each of the single triple and quintuple. The [six-vector correction](../spin-ten/endpoint.md) leaves the projection unchanged. The calculation is by the independent reviewer `mt_scale_review`, with [separate counts](next-projection-review.py) by `mt_five_review`.
