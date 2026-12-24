@@ -1,0 +1,187 @@
+# Parallel spin paths in the second and third contacts
+
+Fix the heat ratios on the unmarked graph as in the
+[ordered theta](../theta-contact.md). Use a core with oriented
+arms between its vertices and subdivide each arm by bivalent
+sites. Two arms $A,C$ have the same ordered endpoints and carry
+spinor edges. The first and second contacts below use the three
+cores
+$$
+  \begin{array}{c|c|c|c}
+   \text{core edges}&\text{loops}&\text{sites}&
+       \text{ordered length choices}\\\hline
+   01,01,01&2&8&45\\
+   01,01,01,01&3&12&455\\
+   02,02,12,12,01&3&11&1365
+  \end{array}
+$$
+Here $ij$ denotes the arm from vertex $i$ to vertex $j$.
+
+After summing assignments of ordinary gauge and transport
+sites between $A,C$, the two arms with a matrix joining their
+ends amount to its spin conjugate and at most **four** further
+Lie factors. The assertion holds before taking any spin trace.
+An extra polynomial of degree $l$ in the relative current
+on these arms costs at most $l$ further factors. A polynomial
+in their sum at one end is free. At a fixed interior insertion
+one may conjugate the parts of the path separately as below.
+
+## The heat determinant
+
+Let $u_i$ be the cycle column for arm $i$, $R_i$ its total
+time, and $\sigma_j$ the fraction of that time after an
+interior site $j$. Use the projective slice $\sum_i R_i=1$
+with the sum over core arms. If the voltage drop along the arm
+is $V_i$, its incoming current at site $j$ is
+$$
+      V_i/R_i+
+      \sum_{k\ \mathrm{on}\ i}
+       \bigl(\mathbf1_{\sigma_k>\sigma_j}-\sigma_k\bigr)p_k ,
+$$
+where $p_k$ denotes its inserted momentum. Indeed the current
+jumps by $p_k$ at $k$ and its time average is $V_i/R_i$.
+At the core vertices the source correction due to $p_k$ has
+weights $\sigma_k,1-\sigma_k$ at the two ends. Thus redistributing
+sites between $A,C$ while retaining their fractions changes no
+voltage and no current on the other arms. This applies also at
+arbitrary external core momenta.
+
+In the [cycle rows](../../heat.md#bounds-for-ordered-heat-times-on-the-half-space)
+the arm-time columns before slicing are
+$u_i\otimes V_i/R_i$ and the interior columns are
+$R_i u_i\otimes p_j$. This follows by varying the total time
+at fixed fractions or moving one fraction at fixed total and
+using the current jump. The only denominator is
+$\det(\sum_i R_i u_i u_i^{\mathsf T})^5$. There is one
+dependence among arm-time columns, with coefficients $R_i$
+by the voltage equations. If the determinant is nonzero they
+span the same space after slicing.
+
+For $k$ parallel arms from one vertex to another choose the
+first $k-1$ cycle columns to be the unit columns and the last
+to be minus their sum. When there is no momentum at the first
+vertex write
+$$
+    L=\sum_{j\ \mathrm{interior}}\sigma_j p_j,\qquad
+    D=\left(\prod_i R_i\right)\sum_i R_i^{-1},\qquad
+    s_i=\frac{R_i^{-1}}{\sum_j R_j^{-1}},
+$$
+where totals, products and reciprocal sums run over the $k$ arms.
+Then $V_i/R_i=s_iL$. The reduced scalar determinant of the time
+columns is
+$$
+      \det(s_i u_i-s_k u_k)_{1\le i<k}
+       =\left(\prod_i s_i\right)\sum_i s_i^{-1}
+       =\frac{(\prod_i R_i)^{k-2}}{D^{k-1}} .
+$$
+Thus after extracting one copy of $L$ per cycle, the common
+density multiplying the remaining columns is
+$\prod_iR_i/D^7$ for three arms and $(\prod_iR_i)^2/D^8$
+for four arms, up to a common orientation.
+
+For fixed core and edge totals the sign is independent of the
+subdivision when the time columns are placed first. To see it,
+replace the edge coordinates on each arm by its first coordinate
+and the successive jumps. This triangular change has determinant
+one. Move the first coordinates ahead of all jumps. The sign
+is $(-1)^{\sum_i (r-i)n_i}$ for $r$ arms numbered from one
+and $n_i$ sites on arm $i$. In the stacked incidence and cycle
+determinant the interior incidence rows now select exactly the
+jumps with a common minus. The remaining determinant uses the
+core incidence and cycle rows with positive arm lengths, hence
+has fixed sign. Moving the arm-time columns ahead of the
+fraction columns gives the same shuffle sign. The Wick sign
+uses the two consecutive flags at a subdividing site and one
+external odd argument, exactly as on the ordered theta.
+The [replay](four-arms.py) checks both signs for all labelled
+compositions above, and the parallel currents and scalar
+determinants over the rationals. In the bivalent even-length
+insertion include its odd auxiliary parameter in the external
+block. With fixed core flags, reordering the remaining odd
+blocks cancels reordering of their determinant columns. Labelling
+all arms before division by their symmetry factors therefore
+fills the cube of fractions, as in the theta proof.
+
+## The relative action
+
+Compute the determinant in the exterior algebra on the sum of
+the cycle momentum spaces, attaching one odd letter per
+interior site to make each labelled column even and square-zero.
+The exterior ideal generated by
+$$
+                    (R_Au_A-R_Cu_C)\otimes \mathbb C^5
+$$
+has at most four independent directions after including the
+time columns. Indeed $V_A=V_C$ and the corresponding vector
+with this voltage in the last display lies in their span.
+If the voltage is zero the determinant is zero already. The
+two core columns in this difference are distinct in the three
+cores under consideration.
+
+Expand each transport pairing as the common voltage term or by
+choosing a site on its own arm in the current formula. In the
+second case join the two sites. Each connected set lies on one
+arm and contains at most one gauge action, since only transports
+can choose a site and a set of size $p$ needs at least $p-1$
+choices. A set containing a gauge action has no voltage choice,
+so its scalar weight is identical on the two arms apart from
+the labelled columns. Sum transport-only sets separately.
+
+Let $U_A,U_C$ be the two path-ordered products built as in the
+[theta calculation](../theta-contact.md#the-two-spinor-arms)
+from factors $1+z_j^P A_j$ for $P=A,C$. Here $z_j^P$ is the
+labelled weight of the connected set containing the gauge action
+$A_j$. The all-letter coefficient assigns each set once. The
+products agree modulo the displayed ideal. Their relative
+logarithm $\log(U_AU_C^{-1})$ is Lie-valued and its fifth power
+vanishes in the determinant. For a matrix $N$ at the initial end
+one has
+$$
+ U_A N U_C^{-1}=(U_A N U_A^{-1})
+                        \exp\log(U_A U_C^{-1}).
+$$
+The transposed path gives the inverse by skewness of the gauge
+action. Spin conjugation preserves each exterior Clifford
+degree. Expanding a relative current factor distinguishes at
+most one site, by the current formula, and thus one connected
+set. Any gauge action of such a set can be extracted from its
+ordered product as a separate conjugated Lie factor, leaving
+the two products over the nondistinguished sets. This follows
+by moving the factor across the adjacent partial product by
+conjugation, retaining its position by the original fraction.
+The bound increases by at most one per factor.
+
+For an insertion $I$ inside $A$ factor $U_A=U_R U_L$ before
+putting $I$ between its parts. At endpoint matrices $M,N$ the
+cyclic spin trace is the trace of
+$$
+  (U_R^{-1}M U_R)\, I\,(U_L N U_L^{-1})\,
+                   (U_R^{-1} U_A U_C^{-1} U_R).
+$$
+The insertion itself has fixed arm and fraction. Its momentum
+is included at that site, so the voltage and all other-arm
+currents are still independent of the remaining assignments.
+A transport choosing that site forces its set onto that arm,
+and such a set has no gauge action. Derivatives on the marked
+flags reduce to the sum momentum and the relative current.
+
+## The two-loop cutoff
+
+In the pure output of $T_2$ a pair of spinor flags can occur only
+on a [theta spin cycle](../second-contact.md#which-graphs-can-consume-spinors).
+A bivalent mark in that cycle sees at most $4+2+l$ Lie actions
+against its exterior Clifford component, counting the two
+ordinary endpoints and relative momentum order $l$. A trivalent
+mark sees at most $4+1+l$, since its third flag lies on the
+fixed skew arm. The scalar Clifford trace on an exterior
+component of degree $2m$ needs at least $m$ actions. Thus
+$$
+                     T_2^{[0]}(0,Z)=0\qquad (m-l\ge7).
+$$
+This uses the formal scalar spin trace. On actual orthogonally
+equivariant pair coefficients its value is the simultaneous
+reflection average. Mixed graphs and trees cannot consume
+the spinor pair. In particular the [tenth lifted equation](../../eleven-nine.md#a-common-two-spinor-lift)
+may be used in this pure contact with its existing cutoff.
+
+Run `python3 -IB four-arms.py | cmp - four-arms.log` here.
