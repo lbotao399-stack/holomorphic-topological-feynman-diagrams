@@ -27,6 +27,16 @@ using Column = vector<Term>;
 struct Minor {
   int msk, order, slot[5], cut[5];
 };
+// Index the 56 possible triples at eight slots in colexicographic order.
+int triple(int mask) {
+  assert(__builtin_popcount(mask) == 3);
+  int i = __builtin_ctz(mask);
+  mask &= mask - 1;
+  int j = __builtin_ctz(mask);
+  mask &= mask - 1;
+  int k = __builtin_ctz(mask);
+  return i + j * (j - 1) / 2 + k * (k - 1) * (k - 2) / 6;
+}
 struct Basis : Shape {
   vector<Column> cols;
   vector<Bundle> bundles;
@@ -109,7 +119,7 @@ struct Basis : Shape {
     }
   }
   Column expand(const Descriptor &d, const vector<Perm> &moves,
-                uint64_t *hash = nullptr, int active = -1) {
+                uint64_t *hash = nullptr, int active = -1, bool mixed = false) {
     if (moves.empty())
       return {};
     const WedgePattern &t = forms[d.pat];
@@ -126,6 +136,12 @@ struct Basis : Shape {
             sg *= sign(__builtin_popcount(next >> (k + 1)));
             next |= 1 << k;
           }
+          if (mixed && at >= 3) {
+            // Each triple needs its own selected transverse vector.
+            int t = v.role[n() + at - 3] - n();
+            assert(t >= 0 && t < p && !q);
+            next |= (3 + t) << h();
+          }
           term.masks[at++] = next;
         }
       auto pair = [&](int i, int j) {
@@ -134,8 +150,37 @@ struct Basis : Shape {
           sg = -sg;
         term.masks[at++] = (1 << i) | (1 << j);
       };
-      for (auto [i, j] : t.pairs)
-        pair(v.role[i], v.role[j]);
+      for (auto [i, j] : t.pairs) {
+        int a = v.role[i], b = v.role[j];
+        if (active >= 0 && ((active >> a & 1) || (active >> b & 1))) {
+          // Use the horizontal determinant when the unchosen active vector
+          // occupies one of the two horizontal slots of a wedge.
+          if (active >> b & 1) {
+            swap(a, b);
+            sg = -sg;
+          }
+          assert((active >> a & 1) && !(active >> b & 1));
+          if (mixed) {
+            assert(p == 2 && !q);
+            // Two transverse components in the same triple are possible.
+            // Their contribution and the horizontal pair form one factor.
+            int product = -1;
+            for (int j = 0; j < 2; j++)
+              for (int k : t.groups[j])
+                if (v.role[k] == a)
+                  product = j;
+            assert(product >= 0);
+            int code = term.masks[3 + product];
+            int index = (code >> h()) - 3;
+            assert(index >= 0 && index < 2);
+            term.masks[3 + product] = (6 << h()) + ((8 * index + b) << 6) +
+                                      triple(code & ((1 << h()) - 1));
+            term.masks[at++] = 0;
+          } else
+            term.masks[at++] = (2 << h()) | (a << 3) | b;
+        } else
+          pair(a, b);
+      }
       for (int i : t.free) {
         int label = v.momentum[d.pairs[i]];
         if (active >= 0 && (active >> v.role[i] & 1))

@@ -53,7 +53,7 @@ int literal(const Basis &b, const Descriptor &d, const Row &orders,
     if (i < b.h()) {
       for (int j = 0; j < b.h(); j++)
         if (!(used >> j & 1) && orders[j] == b.x[i]) {
-          if ((b.group(i) == 3) != bool(x[j][4]))
+          if (b.r && (b.group(i) == 3) != bool(x[j][4]))
             continue;
           perm[i] = j;
           self(self, i + 1, used | (1 << j));
@@ -142,11 +142,12 @@ int direct(const Basis &b, const Shape &g, const Waves &w, bool other = false) {
   return md(sum * inv(P - 1));
 }
 
-void verify(bool both, bool alternating = false) {
+void verify(bool both, bool alternating = false, bool third = false) {
   int checks = 0, hits = 0;
   for (int r : {0, 1})
-    for (int sec : (both ? Row{11} : Row{0, 10}))
-      for (int tar : (both ? Row{21} : Row{10, 11, 20}))
+    for (int sec :
+         third ? (both ? Row{20} : Row{10}) : (both ? Row{11} : Row{0, 10}))
+      for (int tar : third ? Row{30} : (both ? Row{21} : Row{10, 11, 20}))
         for (int h : {7, 8})
           if (sec < tar) {
             auto src = dims(100 * r + sec), tgt = dims(100 * r + tar);
@@ -154,18 +155,21 @@ void verify(bool both, bool alternating = false) {
             for (auto &[g, n] : tgt)
               if (g.h() == h + 1) {
                 set<Shape> a;
-                for (auto &[k, seq] : crossed(g, sec / 10 + sec % 10))
+                for (auto &[k, seq] : crossed(g, sec / 10 + sec % 10, sec % 10))
                   a.insert(k.first);
                 vector<Basis> basis;
                 map<Shape, int> start;
                 for (auto &[s, v] : src)
-                  if (s.h() == h && a.count(s)) {
+                  if (s.h() == h &&
+                      (third ? any_of(a.begin(), a.end(),
+                                      [&](auto &t) { return possible(s, t); })
+                             : a.count(s) != 0)) {
                     int run = 1, prod = 1;
                     for (int i = 1; i < s.h(); i++) {
                       run = s.x[i] == s.x[i - 1] ? run + 1 : 1;
                       prod *= run;
                     }
-                    if (prod > (both ? 72 : 24) &&
+                    if (prod > (third ? (both ? 96 : 36) : (both ? 72 : 24)) &&
                         !(h == 8 && r == 0 && sec == 0 && prod <= 72))
                       continue;
                     Basis b(s);
@@ -200,11 +204,76 @@ void verify(bool both, bool alternating = false) {
                     hits += !!v;
                     local += !!v;
                   }
-                if (local >= (both ? 64 : 12))
+                if (local >= (third ? (both ? 66 : 18) : (both ? 64 : 12)))
                   break;
               }
             assert(local > 0);
           }
+  cout << "crossed " << checks << " nonzero " << hits << endl;
+}
+
+void verify_mixed(int sec, int tar) {
+  int checks = 0, hits = 0;
+  const bool primary = tar == 100;
+  for (int r : primary ? Row{0} : Row{0, 1})
+    for (int h : primary ? Row{8} : Row{7, 8})
+      if (sec != tar) {
+        auto src = dims(100 * r + sec), tgt = dims(100 * r + tar);
+        int local = 0;
+        for (auto &[g, n] : tgt)
+          if (g.h() == h + 1) {
+            set<Shape> a;
+            Shape active = primary ? Shape{0, 1, 0, g.x} : g;
+            for (auto &[k, seq] :
+                 crossed(active, sec / 10 + sec % 10, sec % 10))
+              a.insert(k.first);
+            vector<Basis> basis;
+            map<Shape, int> start;
+            for (auto &[s, v] : src)
+              if (s.h() == h && any_of(a.begin(), a.end(), [&](auto &t) {
+                    return possible(s, t);
+                  })) {
+                int run = 1, prod = 1;
+                for (int i = 1; i < s.h(); i++) {
+                  run = s.x[i] == s.x[i - 1] ? run + 1 : 1;
+                  prod *= run;
+                }
+                if (prod > (primary ? 72 : 96))
+                  continue;
+                Basis b(s);
+                for (int i = 0; i < 100 && b.cols.empty(); i++)
+                  b.generate();
+                if (b.cols.empty())
+                  continue;
+                start[s] = basis.size();
+                basis.push_back(std::move(b));
+              }
+            if (basis.empty())
+              continue;
+            Matrix I(basis.size(), basis.size());
+            for (int i = 0; i < I.n; i++)
+              I.a[i][i] = 1;
+            Cross cross;
+            cross.enter(g, basis, start);
+            vector<Waves> w{sample(g), sample(g)};
+            auto val = cross.evaluate(g, w, I);
+            for (int i = 0; i < I.n; i++)
+              for (int j = 0; j < 2; j++) {
+                int v = direct(basis[i], g, w[j]);
+                if (v != val.a[i][j]) {
+                  cerr << basis[i] << " -> " << g << " " << v << " vs "
+                       << int(val.a[i][j]) << endl;
+                  exit(1);
+                }
+                checks++;
+                hits += !!v;
+                local += !!v;
+              }
+            if (local >= (primary ? 32 : 66))
+              break;
+          }
+        assert(local > 0 || (sec == 30 && r == 1 && h == 7));
+      }
   cout << "crossed " << checks << " nonzero " << hits << endl;
 }
 
@@ -214,4 +283,18 @@ int main() {
   verify(true);
   gen.seed(128409311);
   verify(false, true);
+  gen.seed(128409311);
+  verify(false, false, true);
+  gen.seed(128409311);
+  verify(true, false, true);
+  for (auto [sec, tar] : vector<pair<int, int>>{{20, 11},
+                                                {20, 21},
+                                                {30, 21},
+                                                {10, 21},
+                                                {11, 21},
+                                                {0, 100},
+                                                {10, 100}}) {
+    gen.seed(128409311);
+    verify_mixed(sec, tar);
+  }
 }

@@ -28,9 +28,12 @@ struct Stream {
   Stream *outer = nullptr;
   int lowerU = 0, lowerV = 0, reserve = 0;
   Stream *probe = nullptr;
+
   Matrix projection{0, 0}, carry{0, 0}, active{0, 0};
   void watch(Stream &old) {
-    assert(!outer && !old.outer && old.K.rows() > 0);
+    assert(!outer && old.K.rows() > 0);
+    if (old.outer)
+      assert(sector == 100 && old.sector == 10 && old.outer->sector == 0);
     probe = &old;
     int n = old.K.rows();
     old.K.merge();
@@ -45,8 +48,7 @@ struct Stream {
   }
   int extend(Matrix &T, Matrix &next, int debt, int pad, int side, int before) {
     int old = K.rows(), base = old + total - before;
-    assert(!outer && !K.first && projection.rows() == side &&
-           T.n == pad + side);
+    assert(!outer && projection.rows() == side && T.n == pad + side);
     Matrix joint(0, 0);
     auto piv = T.rank(&joint);
     int rank =
@@ -160,7 +162,7 @@ struct Stream {
       n = min(n + 12, int(double(n) * limit / cnt) + 24);
       cols += n;
     }
-    if (!rows)
+    if (!rows && !(projection.rows() && sector == 100))
       return;
     cerr << "start " << sector << " " << group << " " << before << "+" << fresh
          << " compressed " << rows << "x" << cols << " " << timer() << endl;
@@ -171,6 +173,21 @@ struct Stream {
       int side = projection.rows(),
           pad = side ? (rows + 159) / 160 * 160 : rows;
       Matrix T(cols, pad + side);
+      // The appended directions at 100 can contain both 000 and 010.
+      Matrix previous(0, 0);
+      if (side && probe->outer) {
+        Stream &old = *probe->outer;
+        assert(!probe->K.first && !old.outer && old.K.layers.size() == 1);
+        auto &earlier = old.K.layers.front().L;
+        bool need = false;
+        for (int i = 0; i < side; i++)
+          for (int j = 0; j < earlier.rows(); j++)
+            need |= active.a[i][j] != 0;
+        if (need) {
+          previous = Matrix(side, earlier.n);
+          add_product(previous, active, 0, earlier, 0);
+        }
+      }
       int cursor = 0;
       for (auto &[g, n] : tests) {
         auto a = plans(g);
@@ -187,7 +204,7 @@ struct Stream {
               int off = start.at(b);
               if (off >= before)
                 assert(b == t);
-              if (off < before && !K.rows())
+              if (off < before && !K.rows() && !side)
                 continue;
               if (b == t)
                 jobs.push_back({&b, off, &seq});
@@ -209,15 +226,17 @@ struct Stream {
           cross->enter(g, o->bases, o->start);
           prefix.emplace_back(std::move(cross), o);
         }
-        Cross cross_probe;
+        Cross cross_probe, prior;
+        if (previous.rows())
+          prior.enter(g, probe->outer->bases, probe->outer->start);
         if (side) {
-          assert(probe && !outer && !K.first);
+          assert(probe && !outer);
           cross_probe.alternating = true;
           cross_probe.enter(g, probe->bases, probe->start);
-          if (n && !jobs.size())
+          if (sector != 100 && n && !jobs.size())
             assert(cross_probe.jobs.empty());
         }
-        if (outer || !jobs.empty())
+        if (outer || !jobs.empty() || (side && sector == 100))
           for (int at = 0; at < n; at += TILE) {
             int len = min(n - at, TILE);
             vector<Waves> w(len);
@@ -227,6 +246,13 @@ struct Stream {
             Matrix rhs =
                 side ? cross_probe.evaluate(g, w, active, probe->K.first)
                      : Matrix(0, len);
+            if (previous.rows()) {
+              Matrix tmp =
+                  prior.evaluate(g, w, previous, probe->outer->K.first);
+              for (int i = 0; i < side; i++)
+                for (int j = 0; j < len; j++)
+                  rhs.a[i][j] = md(rhs.a[i][j] + tmp.a[i][j]);
+            }
             auto apply = [&](const Layer *layer, Matrix &partial) {
               for (auto &job : jobs) {
                 int off = job.off;
@@ -271,6 +297,14 @@ struct Stream {
               apply(&layer, part);
               reduced = std::move(part);
             }
+            // A discarded ordinary kernel can still occur in a correction.
+            if (side && K.first)
+              for (auto &job : jobs)
+                if (job.off < K.first) {
+                  Matrix value(job.b->cols.size(), len);
+                  diff(*job.b, *job.actions, value, w);
+                  add_product(rhs, carry, job.off, value, 0);
+                }
             apply(nullptr, reduced);
             for (int i = 0; i < side; i++)
               for (int j = 0; j < len; j++)
@@ -299,8 +333,10 @@ struct Stream {
       K.append(before, std::move(next));
     } else {
       K.clear(total);
-      start.clear();
-      bases.clear();
+      if (!projection.rows()) {
+        start.clear();
+        bases.clear();
+      }
       outer = nullptr;
     }
     cerr << "result " << group << " rank " << rank << " target " << goal
