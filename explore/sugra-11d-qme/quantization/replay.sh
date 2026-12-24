@@ -51,6 +51,7 @@ python3 -IB odd/quartic/replay.py
 python3 -IB odd/sextic/replay.py
 python3 -IB odd/sextic/replay.py --prime 1013
 python3 -IB wall/paths/spin-ten/upper/replay.py
+python3 -IB wall/paths/twelve/replay.py
 python3 -IB wall/paths/four-spin/all-source.py | cmp - wall/paths/four-spin/all-source.log
 python3 -IB wall/eleven-nine.py | cmp - wall/eleven-nine.log
 python3 -IB odd/type-i/replay.py
@@ -116,6 +117,11 @@ for script in plane-seven plane-eight plane-pair scalar-multiplicity scalar-resi
     python3 -IB "origin/$script.py" > "$out/extra.log"
     cmp "origin/$script.log" "$out/extra.log"
     printf 'origin/%s verified\n' "$script"
+done
+for test in 74/{layers,moments} four/four five/{singletons,split} six/{support,maps,low} jet/check tail/{one,later,comparison} bound/{split,five,bracket,check}; do
+    (cd "origin/plane-thirteen-${test%/*}" && python3 -IB "${test#*/}.py") > "$out/extra.log"
+    cmp "origin/plane-thirteen-$test.log" "$out/extra.log"
+    printf 'plane degree thirteen %s verified\n' "$test"
 done
 bash origin/generic-eighteen.sh > "$out/eighteen.log"
 cmp origin/generic-eighteen.log "$out/eighteen.log"

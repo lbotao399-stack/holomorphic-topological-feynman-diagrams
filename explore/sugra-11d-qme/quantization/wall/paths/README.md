@@ -112,3 +112,11 @@ In total degree twenty-five the point gauge classes start at nineteen. The [six-
 The six-current calculation is by the independent reviewer `mt_orbit_review` and the vector and four-plane calculations are by `mt_scale_review`.
 
 The [two-pole test](higher/low.md) and [rectangular nilradical](higher/kostant.md) exclude all no-cycle terms in the two-vector insertion. In the [resolution with a second copy of the traces](higher/cycles.md) one may move all derivatives off one cycle even for an extension class. This eliminates the remaining products in the scalar and one-vector calculations and all terms with two vectors. The [mixed joining](higher/coupled.md) removes both one-vector rows. The [scalar endpoint calculation](higher/scalar.md) removes all excesses $\ell\ge18$ before integration. The [simultaneous comparison of both odd operators](pair.md) gives [translation on the open-path resolution](higher/translation.md). After integration the three remaining columns fit in an exterior square on eight directions. The [nine resulting systems](higher/integrated.md) remove the scalar no-cycle integral. Thus the full integrated trace kernel has zero cohomology in degree twenty-five. The nilradical and cycle constructions were independently checked by `mt_scale_review`.
+
+## Determinant orders eleven and twelve
+
+At eleven the [degree-twenty-seven calculation](eleven-gluing.md) removes the kernel error through nine vectors in the [joint insertion](../eleven-nine.md). At twelve the [degree-twenty-nine comparison](twelve/) by `mt_five_review` takes a closed kernel error through eight to a primitive through seven. It includes 54 transport positions. The last rectangular test has
+$$
+               351+4520+131+203+32+1=5238
+$$
+with the last direction detected by the [creation map](twelve/creation.md). At twelve this comparison still requires a closed formal lift of the joint insertion and the calculation of its projected class.
