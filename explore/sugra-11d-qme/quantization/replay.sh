@@ -84,7 +84,11 @@ cmp odd/slab/relative/marked/verify.log "$out/marked.log"
     cd odd/slab/relative/marked
     (python3 -IB top.py 1009 && python3 -IB top.py 1013 && python3 -IB derivative.py) | cmp - top.log
 )
-printf 'marked vector dimensions and resonance bounds verified\n'
+python3 -IB odd/slab/relative/marked/bracket/replay.py
+for script in replay transverse pair; do
+    python3 -IB "odd/slab/relative/marked/gradient/$script.py"
+done
+printf 'marked vector dimensions, resonance bounds and joint bracket verified\n'
 printf 'two-end transfer and order-two gauge comparison verified\n'
 printf 'odd relative support, low planar degrees, mixed scalar action and curvature verified\n'
 for script in frame-insertion eight-frame mixed-trace mixed-jacobian mixed-symbol mixed-cubic-slots mixed-cubic-next mixed-seven-input planar-chains planar-six planar-soft origin/{scalar-normal,physical-pencil,eight-pencil,vertical,nine-pencil,ten-pencil,paired-pencil,physical-higher,plane-transfer} mixed-poles mixed-period mixed-frame-image origin/{companion,toric,generic,resonances,doubles,two-cycles} quadratic/{quadratic,image,common,eight,transverse,adjacent,three-chart,distinguished,mixed-two,mixed-simple,singular-transition,passive-products,mixed-relative}; do

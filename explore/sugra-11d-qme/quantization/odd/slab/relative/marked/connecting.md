@@ -59,4 +59,4 @@ $$
 $$
 Here $A$ is the interaction just before this change. When $Z$ is present, the correction to the [first three equations](../../../retained.md) may already start at one field strength. Keep that component as well. For successive changes apply the formula to the updated interaction each time.
 
-The two-term lift and the splitting are due to `mt_orbit_review`. The calculation leaves the four-index class at eight slots and the indicated scalar intersection at nine slots open.
+The two-term lift and the splitting are due to `mt_orbit_review`. The [joint rank calculation](bracket/) proves that the four-index class at eight slots and the scalar intersection at nine slots both vanish.

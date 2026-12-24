@@ -1,6 +1,6 @@
 # The last relative symbol as a marked vector
 
-Assume the [quadratic coefficient](../) has been reduced to relative degree at most one. This section gives an exact test in that subcomplex and restricts its support. It leaves both the reduction to this degree and the remaining support calculation open.
+Assume the [quadratic coefficient](../) has been reduced to relative degree at most one. The [joint bracket and gradient](bracket/) prove exactness modulo the closed pure-vector change. The preceding reduction to this degree still requires the complementary polarizations at degree two.
 
 ## Identification
 
@@ -60,7 +60,12 @@ $$
 $$
 Under the indicated substitution $D$ is the quadratic vector replacement $d_2$. This implements the [simultaneous generator change](../../../retained.md) while preserving the zero pure-vector coefficient. Higher relative-degree primitives could give further identifications. For an extendible coefficient the next equation $d_0 A_4=-d_2 A_2$ forces the image of $[DK]$ after the substitution into four forms to vanish. Injectivity of this particular substitution on cohomology is not assumed.
 
-The [two-term translation lift](connecting.md) splits off the scalar classes detected by integration. If the four-index strict group at eight slots vanishes, the remaining quotient by pure-vector changes is the simultaneous kernel of integration and the total gradient on the five-index strict group at nine slots. The induced [change at fourteen](connecting.md#return-to-the-physical-coefficient) includes the term at a single field strength.
+The [two-term translation lift](connecting.md) splits off the scalar classes detected by integration. The [joint calculation](bracket/) gives
+$$
+             465380=54158+411220+2,\qquad
+             662943=101877+561066 .
+$$
+The first equality removes the four-index class at eight slots. The second removes the simultaneous kernel of integration and the total gradient on the five-index strict group at nine slots. The gain of two from the first equality is omitted from the second calculation. The induced [change at fourteen](connecting.md#return-to-the-physical-coefficient) includes the term at a single field strength.
 
 ## Support of the marked-vector test
 

@@ -112,6 +112,12 @@ At [degree three](three/) the last primary subcomplex and the two-pairing quotie
 
 At [degree two](two/), restricting the polarizations to the common three-plane gives $155542$ coordinates at eight slots. The tests with at most two nonzero third components miss $16$ of these. Their outgoing bracket is injective by the [alternating determinant](two/#outgoing-bracket). The [joint computation](two/planes/) now gives $155542-32166-123376=0$ on the entire three-plane, including these sixteen coordinates. The primitive there lifts by the same combination of unrestricted polynomials. Add its lift with denominator six to $Z_2$ and apply the displayed change to $A_2,A_4,Y$. The degree-two representative vanishes for all polarizations in the common three-plane. The complementary polarizations remain to be tested.
 
+At [degree one](marked/) the coefficient pairs with the divergence-free vector $Y$ defined by $\iota_Y\Omega=F\wedge F/2$ for the volume $\Omega$. The [two-term translation lift](marked/connecting.md) produces a scalar $S$ on nine strict vector slots. Use the closed pure-vector generator $Z=-S/2$ before solving for the primitive with two field strengths. The [joint bracket, gradient and integration calculation](marked/bracket/) gives
+$$
+                 662943-101877-561066=0 .
+$$
+Thus if the degree-two reduction is completed, the last symbol can always be removed. Apply the [simultaneous change](marked/connecting.md#return-to-the-physical-coefficient) to the updated interaction. In this step the correction to the power-fourteen primitive can start at one field strength.
+
 ## Ward tests at fixed momenta
 
 The linear Ward equations alone at generic balanced momenta do not determine the two-form-count coefficient from its pure-vector part at nine or ten inputs. Use the [single-slot operators](../../../../curvature-coupling/third-order/constant-forms/endpoint.md#operators) at unit coupling. In a covector basis $e^1,\ldots,e^5$ take $W=\langle e^1,e^2,e^3\rangle$ and $h_i=(p_i\wedge e^1\wedge e^2\wedge e^3)^\sharp$. The product of form functionals $\alpha_i(h_i)$ is killed by the three operators with two-forms in $\Lambda^2 W$. Apply the other seven basis operators in lexicographic product order. This gives a singlet at nine inputs. At ten inputs append to that product one further odd operator acting with two-forms
