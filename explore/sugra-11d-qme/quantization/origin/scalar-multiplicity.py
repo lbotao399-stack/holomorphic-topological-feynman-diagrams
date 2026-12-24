@@ -113,6 +113,15 @@ def multiplicity():
         assert lower == (19 if r == 1 else 12 * r + 9 + r % 2)
         if r <= 10:
             print(r, lower)
+        if r >= 3:
+            assert lower + 3 * (r % 2) == 12 * r + 9 + 4 * (r % 2) >= 49
+    for indices, expected in [((3,), 53), ((2, 1), 49), ((1, 1, 1), 51)]:
+        assert 15 + 12 + sum(2 + 3 * sum(values[:j]) for j in indices) == expected
+    print("Order, T, Taylor cutoff, index-two plane weight")
+    for order in range(21, 26):
+        t = 2 * order - 3
+        assert t < 49 and 2 * (t - 2) >= 68
+        print(order, t, 5 * t + 50, 2 * (t - 2))
 
 
 if __name__ == "__main__":

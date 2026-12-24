@@ -171,3 +171,23 @@ On the [nonresonant invertible open](generic.md) the scalar restriction vanishes
 In every frame, index zero vanishes by the [linear test](planar-low.md) and index one by [degree eight](plane-eight.md) and the lower plane degrees. If the first nonzero index were two, the [coupled axis equations](scalar-axis.md) would give $T\ge39$. For $R\ge3$ the minimum of $12R+9+(R\bmod 2)$ is $46$. Both contradict $T\le37$.
 
 This computation tests the global supported class. On the ordered determinant-normalized affine cover the [positive-index comparison](generic.md#forgetting-the-plane-support-in-positive-index) identifies the detecting groups at zero plane constant with constant diagonal complexes tensored with regular functions of the spectrum. There is no torsion on this open. Vanishing over the fraction field therefore eliminates the entire scalar image there, including all jets in the cutoff. The normalized trace over the finite cover descends this vanishing. The argument leaves the special spectra at positive exterior count open.
+
+## Scalar vanishing through order twenty-five
+
+On the same open, index two cannot be the first nonzero scalar index at **any** order. Indeed the [two-axis calculation](scalar-axis.md) first requires $T\ge39$. The plane weight is then $2(T-2)\ge74$ and its degree is $10-a$, where $a$ is the ambient frame degree. At $a=0$ apply the [degree-ten theorem](plane-ten/) of the independent reviewer. At $a>0$ the degree is at most seven, so the [degree-seven calculation](plane-seven.md) and [lower degrees](../planar-six.md) apply, including the absolute rows.
+
+At $R\ge3$ let $s=m-q$ for the pole of order $q$ on the vertical axis, with $m$ the length of the first coefficient. Under the determinant-one interchange of the horizontal directions the sign is $(-1)^{R+T-2R-s}$ by the [axis action](scalar-axis.md#keep-the-horizontal-difference-field). For odd $R$, $s$ must be even. Thus the bound $s\ge3$ improves to $s\ge4$ there. Substitution in the [degree inequality](#degree-bound) yields
+$$
+ T\ge 12R+9+4(R\bmod 2)\ge 49,\qquad R\ge3.
+$$
+In particular, at $R=3$ the partitions $3$, $2+1$, $1+1+1$ require $T\ge53,49,51$ respectively. The even indices start at $R=4$, requiring $T\ge57$.
+
+| Order $k$ | $T=2k-3$ | Cutoff $5T+50$ | Plane weight at index two |
+|---:|---:|---:|---:|
+| 21 | 39 | 245 | 74 |
+| 22 | 41 | 255 | 78 |
+| 23 | 43 | 265 | 82 |
+| 24 | 45 | 275 | 86 |
+| 25 | 47 | 285 | 90 |
+
+No scalar coefficient remains in any frame. As [above](#scalar-vanishing-through-order-twenty) the ordered comparison is torsion-free on the nonresonant open. The normalized trace removes the ordering and determinant normalization. This conclusion leaves the resonant fibres and positive ghost counts to their own tests.
