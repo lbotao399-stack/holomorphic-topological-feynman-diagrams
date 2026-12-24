@@ -96,13 +96,15 @@ for option in higher large later eighteen; do
     cmp "planar-$option.log" "$out/extra.log"
     printf 'planar-%s verified\n' "$option"
 done
-for script in plane-seven plane-eight plane-pair scalar-multiplicity scalar-residue cyclic-leading eleven-pencil physical-eleven prefix-eleven scalar-thirty plane-thirty-two twelve-pencil physical-twelve generic-fourteen generic-seventeen scalar-axis normal-eighteen plane-witt plane-witt-blocks plane-witt-mark plane-witt-pair plane-witt-incoming plane-witt-six/replay cyclic-cutoff cyclic-line cyclic-unique spectral-size planar-ceiling polynomial-plane; do
+for script in plane-seven plane-eight plane-pair scalar-multiplicity scalar-residue cyclic-leading eleven-pencil physical-eleven prefix-eleven scalar-thirty plane-thirty-two twelve-pencil physical-twelve generic-fourteen generic-seventeen scalar-axis normal-eighteen plane-witt plane-witt-blocks plane-witt-mark plane-witt-pair plane-witt-incoming plane-witt-six/replay plane-witt-64-68/check plane-witt-72-76/check cyclic-cutoff cyclic-line cyclic-unique spectral-size planar-ceiling polynomial-plane; do
     python3 -IB "origin/$script.py" > "$out/extra.log"
     cmp "origin/$script.log" "$out/extra.log"
     printf 'origin/%s verified\n' "$script"
 done
 bash origin/generic-eighteen.sh > "$out/eighteen.log"
 cmp origin/generic-eighteen.log "$out/eighteen.log"
+bash origin/generic-nineteen.sh > "$out/nineteen.log"
+cmp origin/generic-nineteen.log "$out/nineteen.log"
 bash quadratic/mixed-levels.sh > "$out/mixed-levels.log"
 cmp quadratic/mixed-levels.log "$out/mixed-levels.log"
 "${CXX:-c++}" -std=c++20 -Wall -Wextra -O3 quadratic/mixed-96.cpp -o "$out/mixed-96"

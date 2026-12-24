@@ -188,6 +188,7 @@ void verify(int h, int r, int s) {
        << dim - a - b << endl;
   check(dim == a + b);
 }
+#ifndef VERTICAL_LIBRARY
 int main() {
   for (auto [h, r, s] : vector<array<int, 3>>{{1, 5, 1},
                                               {1, 5, 2},
@@ -201,3 +202,4 @@ int main() {
                                               {2, 13, 0}})
     verify(h, r, s);
 }
+#endif
