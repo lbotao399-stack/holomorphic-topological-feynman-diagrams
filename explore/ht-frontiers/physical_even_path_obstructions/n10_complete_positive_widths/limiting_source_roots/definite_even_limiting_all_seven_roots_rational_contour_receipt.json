@@ -1,0 +1,61 @@
+{
+  "real": [
+    {
+      "interval": [
+        "-7/250",
+        "-3/200"
+      ],
+      "endpoint_signs": [
+        1,
+        -1
+      ]
+    },
+    {
+      "interval": [
+        "3/1000",
+        "11/2000"
+      ],
+      "endpoint_signs": [
+        -1,
+        1
+      ]
+    },
+    {
+      "interval": [
+        "181/50",
+        "387/100"
+      ],
+      "endpoint_signs": [
+        1,
+        -1
+      ]
+    }
+  ],
+  "nonreal_upper": [
+    {
+      "box": [
+        "19/100",
+        "27/100",
+        "39/100",
+        "47/100"
+      ],
+      "winding": 1,
+      "segments": 10
+    },
+    {
+      "box": [
+        "-71/250",
+        "-51/250",
+        "3/25",
+        "1/5"
+      ],
+      "winding": 1,
+      "segments": 13
+    }
+  ],
+  "nonreal_lower": "complex conjugate rectangles",
+  "all_simple": true,
+  "eventually_uniform_cauchy_bound": "5",
+  "sourceReceiptSHA256": "830e41ce23f2285156c3564f9f365fe45aac788ecede323c78eec5c1127be8d9",
+  "rootVariable": "raw z = xi/r + 1/g"
+}

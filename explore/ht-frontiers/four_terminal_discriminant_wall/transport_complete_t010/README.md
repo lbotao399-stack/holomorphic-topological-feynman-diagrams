@@ -1,0 +1,10 @@
+# Final doubled small-t bridge to b=11/10
+
+For the corrected separated physical source, every pin 859/800≤b≤11/10 and 0<t≤1/100 has exactly two real roots, both positive and simple; no finite fold or C=0 occurs. The new portable arithmetic proof covers only the added closed layer 1/200≤t≤1/100; the old t≤1/200 receipts are not rerun. Since the adjacent exact doubled lower collar reaches b=859/800 and the independent upper collar starts at 11/10 with t≤1/50, this bridge yields the entire connected physical rectangle 1<b≤6/5, 0<t≤1/100. Neither b=1 nor t=0 is included.
+
+The exact negative-C check, the already established physical density two-turn bound, the opposite slope fences and strict negative densities at .915 and .97 confine the positive density support to [.915,.97] on all six b panels. The exact interval transport comparison uses opposing negative weighted masses on [.85,.90] and [.977,.989]. They each exceed the complete positive weighted mass of (1−x)^2ρ, as checked on every closed parameter panel. For either sign of ξ the appropriate negative side has weight no smaller than every point of the positive support, so the convergent endpoint-subtracted G″ is strictly negative for all ξ. No assumption of pointwise negative density is needed.
+
+The independent corrected angular source check covers the identical enlarged physical box and gives strict negative origin and positive source at ξ=12. The physical tails are strictly negative, so strict concavity forces the two positive simple roots, one in (0,12) and one above 12, throughout this bridge. Different pins in the joined lower scaled band may use a different phase witness.
+
+
+Independent cold replays `python source.py` and `python transport.py` completed exactly, with SymPy and NumPy. The bundled .ok logs are the independent transcripts. The full doubled strip follows by joining the [left proof](../transport_extended_t010_b107375/README.md) and [upper box](../finite_physical_collar/README.md) at their closed common ratio faces; the degenerate physical pin b=1 is excluded.

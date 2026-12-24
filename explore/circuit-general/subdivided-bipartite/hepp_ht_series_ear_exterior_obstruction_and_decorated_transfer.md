@@ -1,0 +1,23 @@
+# Signed exterior test for actual HT derivative-marked ears
+
+## Operator and conventions
+
+On the flat constant-coefficient holomorphic-topological complex on C^H × R^T, take the standard gauge fixing with Q* the formal adjoint of the free Dolbeault plus real de Rham differential. Write H_t=exp(-tΔ), where Δ=[Q,Q*], and P_t=Q* H_t. In the oriented kernel convention K_1(x,y)K_2(y,z), integrate the intermediate fiber by graded kernel composition; retain the existing diagram's other orientation signs. The holomorphic derivative current ∂_{z_i} is a scalar differential operator and commutes with Q*, Δ, H_t. A mark on the source rather than target of a translation-invariant oriented edge changes sign for each such derivative.
+
+In this setting [Δ,Q*]=0 and (Q*)²=0. This proves a precise obstruction to transferring a scalar ear calculation to the physical HT numerator: replacing an ordinary or holomorphically derivative-marked edge by two serial propagators with identity insertion gives identically zero, for every a,b>0:
+P_a P_b=0.
+Any constant-coefficient derivative marks on either segment still give zero. This is stronger than an integrated odd cancellation and does not rely on flat ratio measure, Schwinger cutoffs, or any other graph edge. It applies to any existing ordinary/holomorphically derivative-marked bulk net where the new bivalent joining is this identity pairing. If the vertex has a nontrivial exterior or algebraic factor, that factor must be checked; the theorem does not assert all two-valent interaction insertions vanish.
+
+## Decorated nonzero version
+
+Take a constant exterior-degree-one form χ compatible with the HT complex and insert M_χ=χ∧ at the bivalent join. In the conventions Q*=−g^{i\bar j} i_(d\bar z_j) ∂_{z_i}−g^{ab} i_(dx_b) ∂_{x_a}, set D_χ={Q*,M_χ}=−g^{i\bar j}χ_{\bar j}∂_{z_i}−g^{ab}χ_b∂_{x_a}. It is a scalar even derivation. Because χ is constant, M_χ commutes with H_t. Consequently
+P_a M_χ P_b=Q* M_χ Q* H_(a+b)=D_χ P_(a+b).
+Choose χ with −g^{i\bar j}χ_{\bar j}∂_{z_i}=∂_{z_k} if the desired original diagram edge has one holomorphic current mark in the k direction. Higher current marks remain available on either arm as constant derivatives. This is an operator identity of actual HT kernels, and not an identity inferred from scalar means. It can be nonzero as an edge kernel: for a nonzero Fourier covector on which D_χ does not vanish, Q* acts nontrivially on some degree-one input and the heat symbol is nonzero. Equivalently its position-space derivatives of the nonconstant Gaussian do not vanish identically.
+
+Apply this to two distinct oriented edges of the existing flat derivative-marked bulk graph (for example the K3,4 marked-word graph, replacing two incident retained edges if an adjacent test is required). Decorating both new ears by the constant one-forms specified by the two replaced derivative directions gives exactly the same exterior/color external tensor as the marked retained integrand if the internal two-valent algebra contraction is the identity. At fixed total times R1,R2 the two kernel identities hold independently even for adjacent edges and before doing any other vertex integral. Thus the ratio-dependent part is exactly trivial and has no hidden residual odd terms. Dropping either form kills the entire diagram in this family. This is a precise graph transfer for the known marked insertion, not an assertion that the background χ is a vertex of the undeformed SYM/HT action, or that every original marked graph yields a nonzero integrated coefficient.
+
+## Cutoff and weight certificate
+
+For a common finite length interval [ε,L] on both arms, kernel composition gives the retained edge with time density
+w_(ε,L)(R)=max(0,min(L,R−ε)−max(ε,R−L)).
+It is supported on [2ε,2L] and the factor for two ears is exactly the product of the corresponding densities. On the full positive quadrant the factor is R. With separate Schwinger powers a^α b^β, α,β>−1, the full quadrant yields R^(α+β+1)B(α+1,β+1) multiplying the retained derivative-marked kernel. If the contraction's exterior routing introduces any ratio factors, the pointwise operator identity must first be checked, rather than assuming this formula. At finite cutoff with monomial arm weights the exact pushforward is instead an incomplete beta difference. These factors shift the remaining Schwinger problem: replacing them by the ordinary retained cutoff, or claiming unchanged exact amplitudes from unweighted K3,4 data, is not justified. The straightforward next computation is only this shifted existing K3,4 marked master, if it is present in the retained weighted family. No new physical mode run was performed.

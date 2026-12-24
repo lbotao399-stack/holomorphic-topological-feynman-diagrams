@@ -1,0 +1,66 @@
+{
+  "version": "p1000003-72-rows-39-rhs",
+  "codec": "A single compact canonical JSON artifact contains p, pars, rows. To reassemble optional shards, merge their row arrays, sort by numeric z, check rows z=1..72 exactly once with common p and pars; encode keys in the canonical order p,pars,rows and row keys P,z,le,UL,F,ms,utc without whitespace. Timing and timestamp fields are included in the stored data hash; on a cold rerun compare exact numerical fields and treat timings as execution receipts.",
+  "artifacts": [
+    {
+      "file": "variable_r_return_source_bivariate_actual_rows_p1000003.json",
+      "sha256": "e6e0624d08b490642110c9fbfbe43cbce96c179943cf8840c377580ec5b08535"
+    },
+    {
+      "file": "variable_r_return_source_bivariate_rows.cjs",
+      "sha256": "7ddb6c489fd311661e4d183fee3dce9737cbae810dc9569c9c898324337224b3"
+    },
+    {
+      "file": "variable_r_return_source_bivariate_solver.cjs",
+      "sha256": "7112ef0e3b3e9f51217cdc7a0295389a08786142273cc6c9293436d61ff38305"
+    },
+    {
+      "file": "variable_r_return_source_bivariate_independent.py",
+      "sha256": "51d35f617bc83dfa0bf39e225ee2565cf08a6f64d940af85acc4f088ea233c44"
+    },
+    {
+      "file": "variable_r_return_source_bivariate_reciprocal.cjs",
+      "sha256": "06ef0c78980ef0fcf77f913a26a458951d7c6452b92436f0d34c7c415ccbd739"
+    },
+    {
+      "file": "variable_r_return_source_bivariate_p1000003_final_receipt.json",
+      "sha256": "ddda1ea554e3d6ad78e924aa4e4b5b7dab0f10cedae942d08efce9ad58b22687"
+    },
+    {
+      "file": "variable_r_return_source_bivariate_two_resultants_gcd.py",
+      "sha256": "e89c560a9f96cd37ceff1908fa5c88383279cb2439e0d8ecde925130f1048bd4"
+    },
+    {
+      "file": "variable_r_return_source_bivariate_two_resultants_gcd_receipt.json",
+      "sha256": "d1d4a0a0b07b4a911c150f0bbfd9b3db003ede33ef3e335ea0574f677c021110"
+    },
+    {
+      "file": "variable_r_return_source_bivariate_protocol.md",
+      "sha256": "73b3d8719a8a643abf0eaa8894e1af411ba114a77cad7f01b2ddcb45e71060a0"
+    },
+    {
+      "file": "variable_r_return_source_xi7_direct_old_rows.cjs",
+      "sha256": "bce8e75de0aa5ce86bf20c930bf14c0523261f4fc7f83cb674ae6a8d003b92e9"
+    },
+    {
+      "file": "variable_r_direct_r2_physical_source_p2_xi997_anchor.py",
+      "sha256": "4d5633ebfe692800f30bc2f52ffe4f00b7cf95803bc8711a85708ba93611c080"
+    },
+    {
+      "file": "variable_r_direct_r2_grouped_p2_xi997_bridge.cjs",
+      "sha256": "dccbd3d519a00c4ae9ceb740a0a5c0184c3240c210edb69d6210ecfb7f5978d1"
+    }
+  ],
+  "commands": [
+    "CHECK=1 OMP_NUM_THREADS=1 node variable_r_return_source_bivariate_rows.cjs 1000003 1 36 > p1-a.jsonl",
+    "CHECK=1 OMP_NUM_THREADS=1 node variable_r_return_source_bivariate_rows.cjs 1000003 37 72 > p1-b.jsonl",
+    "node -e 'const f=require(\"fs\");const d=JSON.parse(f.readFileSync(process.argv[1],\"utf8\"));const rows=process.argv.slice(2).flatMap(n=>f.readFileSync(n,\"utf8\").trim().split(/\\n/).map(JSON.parse)).sort((a,b)=>a.z-b.z);if(rows.length!==72||rows.some((r,i)=>r.z!==i+1||r.P!==d.p||r.F.length!==d.pars.length))throw Error(\"bad row join\");process.stdout.write(JSON.stringify({p:d.p,pars:d.pars,rows}));' variable_r_return_source_bivariate_actual_rows_p1000003.json p1-a.jsonl p1-b.jsonl > cold-rows.json",
+    "{ printf 'const DATA='; cat variable_r_return_source_bivariate_actual_rows_p1000003.json; printf ';\\n'; cat variable_r_return_source_bivariate_solver.cjs; } | node > solve.json",
+    "python variable_r_return_source_bivariate_independent.py variable_r_return_source_bivariate_actual_rows_p1000003.json",
+    "{ printf 'const DATA='; cat solve.json; printf ';\\n'; cat variable_r_return_source_bivariate_reciprocal.cjs; } | node > reciprocal.json",
+    "python variable_r_return_source_bivariate_two_resultants_gcd.py variable_r_return_source_bivariate_p1000003_final_receipt.json",
+    "node variable_r_return_source_xi7_direct_old_rows.cjs 1000003 (z=1 check gives the xi^7 row value 350972 via direct old deletion only)",
+    "Run the independent Python solve redirecting stdout to independent.log; follow the two JS solve commands to create solve.json and reciprocal.json; then python variable_r_verify_two_projections.py"
+  ],
+  "note": "SHA256 applies to the listed staged computational artifacts; the two edited proof notes add publication links and cold-audit evidence and are not in the bytewise hash list."
+}

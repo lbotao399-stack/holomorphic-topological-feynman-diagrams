@@ -1,0 +1,17 @@
+# Certified critical points and complete real level-set topology
+
+The exact interval script `hepp_w5_physical_critical_points_interval_certificate.py` uses the six physical coefficient vectors in the original U/V source coordinates. The optional plane receipt argument checks their exact identity. It encloses pi independently by alternating arctangent intervals, brackets the unique real cubic-null slope, encloses all normalizing radicals by integer nth roots, and checks the stationary equations, level value, and Hessian signs directly in the original coordinates. Output boxes are in `hepp_w5_physical_critical_points_interval_boxes.json`.
+
+The maximum occurs at (2.942063429722444…,0.190284286969338…) with level between 0.642448375055463 and 0.642448375055464. The antipode is the minimum with negative level. The negative saddle occurs at (2.614844857210880…,−1.037839934136181…), with level between -0.072491294667620 and -0.072491294667619, and the antipode is the positive saddle. Coordinate suffixes in this paragraph are indicative; use the outward JSON boxes as precise bounds. The original-coordinate Hessian determinant is rigorously positive of magnitude in [0.290846450608318,0.290846450608319] at extrema and negative of the same magnitude at saddles.
+
+## Signed level topology
+
+In the established real linear coordinates, K=y(x^2+y^2)+p*x+q*y, with p nonzero and q<−sqrt(3)*abs(p). For y≠0 complete the square:
+`K = y (x+p/(2y))^2 + f(y),   f(y)=y^3+q y-p^2/(4y)`.
+For positive y a level k is possible exactly when f(y)<=k; on negative y the inequality reverses. The function is odd. On y>0 it goes from -infinity to +infinity, first increasing, then decreasing, then increasing; the two turning points are at y=sqrt(u_-) (local maximum f=-saddle magnitude), and y=sqrt(u_+) (local minimum f=-extremum magnitude). This follows by differentiating f and using the exact positive roots of 12u^2+4qu+p^2.
+
+For a negative level strictly between the minimum and the negative saddle, the allowed positive-y set is a near-zero interval and one separate bounded interval. The two x-roots over the bounded interval join at both endpoints, yielding a compact oval. Below the minimum or above the negative saddle this bounded interval is absent (with the single unbounded component already accounted for). At the minimum it is a single isolated point. At the saddle its topological merger with the near-zero branch gives a real node and one attached loop in the unbounded component. On the opposite half-plane the antipodal positive level is above both negative turning levels, so no second oval can occur. By central inversion the same analysis covers positive levels.
+
+The near-zero branches on opposite sides of y=0 glue into one unbounded component at (x,y)=(k/p,0): implicit regularity follows from dK/dx=p there. On either side, one root approaches k/p and the other diverges, as seen from the exact quadratic in x. There are no other unbounded components. Thus every regular level has one unbounded smooth component, with one additional compact oval exactly when |k| is strictly between the saddle and extremum magnitudes. At each extremum level there is one isolated point plus the unbounded component. At each saddle level there is one unbounded nodal component with an attached loop. The zero level is regular and has just one unbounded smooth curve; the saddle and extremum data are not points on it.
+
+No new physical mode or archive evaluation was needed for these deductions.

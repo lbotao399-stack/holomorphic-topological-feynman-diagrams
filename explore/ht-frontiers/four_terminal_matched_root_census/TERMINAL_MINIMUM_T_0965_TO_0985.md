@@ -1,0 +1,11 @@
+# Exact finite-side continuation through t=.985
+All eight directed author groups EXIT0. Sixteen closed slabs [t_j,t_{j+1}], t_j=.965+.00125 j, continue the same previous .965 strict terminal minimum to .985. Initial fixed-time Krawczyk contraction uses exactly the old .965 terminal isolating box; all internal seams contract within both adjacent boxes. At t=.985 the resulting physical root satisfies z∈(.96974697030,.96975697030), ξ∈(−14.5144244246,−14.5134244246). Last seam normalized residual and contraction factors are approximately .0042505 and .44341; exact sum <1. This proves strict minima along a local analytic branch, not a whole real-axis census or matching to the deep Watson branch.
+
+## Exact recurrence and inherited proof
+Use previously verified local rectangular logic: H_z<0, opposite ratio faces, conditional sign −J−σ H_zH>0 with J=H_z Hξξ−HξzHξ, and opposed phase faces Hξ−λ_face H. On H=0 this means ∂ξ Hξ=J/H_z>0; the unique zero is a strict minimum and all seams are matched. For the high q angular compiler, the new positive-moment recurrence eliminates large intermediate rationals without any approximation: T_n=(α+a)_n q0^n μ_(n+i)/n!, T_0=μ_i, T_(n+1)/T_n=q0(2n+3+2a)(2(n+i)+1)/(4(n+1)(n+i+1)), α=3/2. Enclose every recurrence update outward at 2^140 and sum positive terms. At n=N+1 and after, coefficient ratio is <199/200 by the directed explicit guard, so upper tail ≤200 times the first omitted upper term, lower tail ≥0. Outer q/phase expansions and derivatives follow the earlier .965 proof with updated stated constants. Numerical center and slope suggestions merely propose rational boxes; every guard and seam is accepted only by exact integers and fractions.
+
+## Replay
+Pinned scaled_u.json. Groups 0,…,7, two slabs each.
+See [`terminal_finite_t0965_t0985.py`](terminal_finite_t0965_t0985.py).
+
+Cold replay passed all 8 exact worker groups. Use the [pinned angular polynomial](TERMINAL_MINIMUM_THROUGH_T_0_95_AND_WATSON_SCOPE.md) and run `python terminal_finite_t0965_t0985.py scaled_u.json GROUP` for GROUP=0 through 7. This continues the same finite strict fold via overlapping contraction boxes without claiming an all-real census or Watson identification.

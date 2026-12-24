@@ -1,0 +1,11 @@
+mode 24 low native slice
+mode 24 high native slice
+native slice hashes
+d99ec04a5c33bf0a854f6196e9069d6f47d8e0e7f44770e51dd52a00259ec026  j24-low.json
+86d241e59852b2cea8fc376d751579b8e7dd7ad5ed5b85f62087c64c5ded6d57  j24-high.json
+mode 24 exact physical regional checker at X0=1/64
+native_active_mass 2505390747687/351843720888320 native_mixed_mass 2880005670833507/7327145487499264000 native_deficit 12323689162437067/1831786371874816000
+density_quotient subinterval 0 1 coefficients 26 nonpositive_indices [] minimum 74417546961/43980465111040
+negative_log_curvature subinterval 1/64 1 coefficients 51 nonpositive_indices [] minimum 71993626844004324361773/967140655691703339764940800
+positive_radial_derivative subinterval 0 1/64 coefficients 27 nonpositive_indices [] minimum 409360027035551/73271454874992640
+PASS physical j=24 regional density, curvature, radial derivative and true positive deficit

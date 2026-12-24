@@ -1,0 +1,9 @@
+# Arithmetic of exact original-domain cuts in a sourced HT family
+
+[Exact beta chart and numerical results](PROOF.md): at each fixed even path count and the certified common nonzero source, split two original path totals at rational thresholds. The normalized shares are explicit angles, and disjoint finite partitions can give arbitrarily many rationally independent actual signed integrals. Ratios of two independent rational combinations of these integrals are transcendental. This does not assign an arithmetic nature to the uncut amplitude. Run `python replay.py` for exact Gaussian-valuation and partition fixtures.
+
+[Relative Kummer factor](KUMMER_FACTOR.md) describes the separate motivic ramification. [Joint cuts](JOINT_CUTS.md) proves factorization for disjoint path pairs and strict dependence when two nontrivial pair cuts share a path. These are original real integration-domain restrictions, not cuts of an arithmetical expression.
+
+[Baker-law strengthening](ALGEBRAIC_LINEAR_INDEPENDENCE.md): the same chosen physical bands are linearly independent over the algebraic numbers; at most one band value can be algebraic, even without deciding the arithmetic class of the uncut graph.
+
+**The physical source detects finitely many cut moments.** [Exact cube-slice coordinates](CUBE_SLICE_CDF.md) separate every split-fraction direction except the sum. The [rational polytope criteria](NEUTRAL_POLYTOPES.md) include a convex cut of constant 3/4 share and an exact support-three counterexample, [replayed symbolically](NEUTRAL_CONVEX_FIXTURES.md). [Non-neutral moment cuts](SOURCE_MOMENT_CUTS.md) instead have varying conditional share but multiply the actual signed source polynomial exactly. The optimal half cut has eight switches for the fully definite degree-seven family and is unique up to complement. Use `python check_source_moment_cuts.py` for exact fixtures.

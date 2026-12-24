@@ -1,0 +1,7 @@
+# Strict gauge concavity for the physical even-return upper source
+
+The prescribed physical family now has strictly negative raw upper-source gauge curvature for every positive integer count, above first onset and inside the verified exterior box. See [the theorem](R1_AND_ALL_PHYSICAL_COUNTS_CURVATURE.md) and [the portable replay manifest](R1_CURVATURE_PORTABLE_MANIFEST.md). An independent cold replay passed both high-gauge entry points and both exact checks in all 34 retained fixed-count cells. The previous certificate for counts at least two is [linked here](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/commit/0a309522f84c92bd78a568e50f23d7fefb7c1411). The [large-gauge comparison](LARGE_GAUGE_CURVATURE_SHARPNESS.md) distinguishes physical branches from clipping at onset.
+
+**Sharp global normalization.** The normalized physical upper-source curvature \(g^3\xi_{gg}/(2r)\) is strictly below -1 for **every positive integer count** and all finite gauges above first onset in the verified exterior box. The [remaining 13 through 31 packet](r13-r31/README.md) completes the count cover. The limiting value at infinite gauge is -1; there is no assertion about the clipped curve or noninteger counts.
+
+The [sharp large-gauge expansion and explicit excess](QUANTITATIVE_EXCESS.md) give the linear small-reciprocal-gauge term and the all-physical-gauge margin 39/(500rg) for r at least 4138.

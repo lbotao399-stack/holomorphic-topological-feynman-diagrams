@@ -1,0 +1,7 @@
+# Upward shoulder of the signed-density collar
+
+For the corrected physical source on 861/800≤b≤217/200 and 0<t≤1/200, there are exactly two positive simple real phase roots, one in (0,12) and one above 12; no finite fold. This is immediately adjacent to the certified b=43/40 neighborhood at b=861/800.
+
+The exact finite-part check gives C<0. Opposite strict density derivative signs, the all-pin two-turn theorem, and strict negative edge witnesses confine any positive pushed density to [.93,.97]. In each of the two ratio cells, rounded Bernstein integral bounds show that the positive mass of (1−x)^2ρ(x) is <7.225e−6, whereas its negative mass on each of the left [.85,.90] and right [.977,.989] test intervals exceeds 2.21e−5. Compare the Laplace weights on the nearer side appropriate to the sign of the phase: this makes the endpoint-regularized G″ strictly negative for every real phase without asserting pointwise ρ<0. The exact angular checker separately supplies F_s(0)<−5.10 and F_s(12)>45029. The negative separated tails and strict concavity therefore give the two simple roots. The t=0 face of the check is an algebraic boundary and is not counted as physical here. Neither wider t coverage nor closure to b=1.10 follows from this packet alone.
+
+Both exact standalone author checks EXIT0 in one serial execution. Dependencies are the corrected density finite-part identity and the exact two-turn theorem, as for the neighboring mass certificate.

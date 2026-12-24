@@ -1,0 +1,73 @@
+
+import re,json,sympy as P,sys
+import hashlib
+f=open(sys.argv[1]).read()
+assert hashlib.sha256(f.encode()).hexdigest()=='f4cc83763ca8d5dae11f86e8370c02f803ff8eb0b0a8cf563ffb606bb63a7761'
+j=json.loads(re.search(r'const input=(\{.*?\});',f).group(1))
+C=P.Matrix(j['C']); I=j['I']; E=0;J=14;active=[2,3,7,12]; th=P.symbols('t')
+Z=P.Matrix.hstack(*C[:,E].T.nullspace())
+F=P.zeros(8)
+for i in range(17):
+ if i in [E,J]: continue
+ wt=-1 if i in active else (1000 if i in I or i==16 else 1)
+ F+=wt*C[:,i]*C[:,i].T
+A=Z.T*F*Z; u=Z.T*C[:,J]; W=Z.T*C[:,active]
+
+from sympy import factor
+Sig=P.diag(1,-1,1,-1)
+def reduced(A,W,u):
+ S=W.T*A.inv()*W; K=S.inv(); V=W.T*A.inv()*u
+ I=K*V
+ d=(u.T*A.inv()*u)[0]-(V.T*K*V)[0]
+ return K,I,P.factor(d),P.factor(A.det()/K.det())
+
+W0=C[:,active];u0=C[:,J];E0=C[:,E]
+XX=W0.row_join(E0)
+p=XX.gauss_jordan_solve(u0)[0]
+K5=(XX.T*F.inv()*XX).inv()
+T=P.diag(1,-1,1,-1,1)
+print('p',T*p)
+
+from fractions import Fraction
+from itertools import permutations
+K5=T*K5*T;D=K5[:4,:4]
+lam={(i,j):P.factor(D[i,j]**2/(D[i,i]*D[j,j])) for i in range(4) for j in range(i+1,4)}
+assert len(set(lam.values()))==6
+
+
+from itertools import combinations
+u=P.symbols('u0:4')
+def tree(E):
+ seen={0}
+ while True:
+  out=seen|{b for a,b in E if a in seen}|{a for a,b in E if b in seen}
+  if out==seen:return len(seen)==4
+  seen=out
+ed=list(combinations(range(4),2))
+S=P.expand(sum(P.prod(D[i,j]*u[i]*u[j] for i,j in E) for E in combinations(ed,3) if tree(E))/P.prod(u))
+
+z,w=P.symbols('z w')
+u0=P.Matrix([1,z,w,w])
+A=P.Poly(S.subs({u[i]:u0[i] for i in range(4)}),z)
+B=P.Poly((u0.T*D*u0)[0],z)
+L=P.Poly((u0.T*K5[:4,4])[0],z)
+
+a,b,c=A.all_coeffs()
+rho=P.cancel(b*b/(a*c))
+j=P.cancel(256*(rho-3)**3/(rho-4))
+
+aa=P.Poly(a,w,domain=P.QQ);bb=P.Poly(b,w,domain=P.QQ);cc=P.Poly(c,w,domain=P.QQ)
+D=P.Poly(b*b-4*a*c,w,domain=P.QQ)
+c4=P.Poly(b*b-3*a*c,w,domain=P.QQ)
+assert (aa.degree(),bb.degree(),cc.degree(),D.degree(),c4.degree())==(0,1,2,2,2)
+assert cc.discriminant()!=0 and D.discriminant()!=0 and cc.gcd(D).degree()==0
+assert cc.gcd(c4).degree()==0 and D.gcd(c4).degree()==0
+assert min(cc.all_coeffs())>0 and min(D.all_coeffs())>0
+
+assert cc.discriminant()>0 and D.discriminant()>0
+ci=[(-4008,8017,-4007,8015),(-573,1720,-572,1717)]
+di=[(-1719,1717,-860,859),(-1203,1205,-1804,1807)]
+for q,ints in ((cc,ci),(D,di)):
+ assert all(q.count_roots(P.Rational(a,b),P.Rational(c,d))==1 for a,b,c,d in ints)
+assert c4.LC()!=0 and aa.LC()*cc.LC()!=0 and D.LC()!=0
+print('PASS four distinct negative finite compact degeneration points and nondegenerate quadratic-twist limit')

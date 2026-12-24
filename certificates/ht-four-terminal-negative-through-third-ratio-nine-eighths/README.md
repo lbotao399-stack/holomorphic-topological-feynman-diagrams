@@ -1,0 +1,7 @@
+# Adjacent nonpositive-phase exclusion from ratio 9/8
+
+The fixed physical ordered four-terminal source is strictly negative for every ξ≤0 throughout 9/8≤b≤23/20 and 1/4≤t≤1/3. Combining this single closed tile with the [existing high-ratio patch](../ht-four-terminal-nonpositive-phase-through-third/README.md) and the [earlier complete quarter-time theorem](../ht-four-terminal-complete-quarter-time-exclusion/README.md), the result holds for 9/8≤b≤6/5 and 0<t≤1/3. It makes no assertion about positive phases beyond quarter time and does not tighten the global first finite real discriminant enclosure.
+
+The root exclusion uses the same analytic mechanism as the high-ratio proof. With G=e^(-ξ)F, exact directed source arithmetic at zero gives G'(0)>0. The prior signed angular pushforward gives G''(ξ)<0 on ξ≤0: negative weighted density strictly outweighs the entire possibly positive contribution to its right on the exact single tile. The known negative origin and concavity then prove negativity on the whole nonpositive half-line, without phase sampling.
+
+`bash runner.sh FRESH-LOG && python3 coverage.py FRESH-LOG` independently replayed both workers and the exact coverage audit in 22 seconds. The resource wrapper pins CPU7; equivalent independent serial worker runs are sufficient to reproduce the mathematics. Printed decimals are diagnostics of exact inequalities.

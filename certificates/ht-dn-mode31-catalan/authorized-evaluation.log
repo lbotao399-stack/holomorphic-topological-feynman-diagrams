@@ -1,0 +1,16 @@
+README.md: OK
+ht-dn-j31-Catalan-native.py: OK
+ht-dn-j31-regional-fence.py: OK
+run-once.sh: OK
+mode 31 independently matched Catalan native generation
+PASS native positive Catalan row and all independent signed differences
+PASS exact direct density and independent Mellin mass, cM = 108092340015909542467/503596113212270759116800
+native slice hashes
+9cebb86a5dd2d5e492b6f333f6cda2751c7d8320448f8f9b56867c8bfae36004  j31-low.json
+6802e1af7ad2bc981b5256bccc69d3925703b65e5cd70c27186804c323c58d6c  j31-high.json
+mode 31 exact physical regional checker at X0=1/64
+native_active_mass 56856304516977917/11529215046068469760 native_mixed_mass 108092340015909542467/503596113212270759116800 native_deficit 2375391041285685872093/503596113212270759116800
+density_quotient subinterval 0 1 coefficients 33 nonpositive_indices [] minimum 1322239639929719/1441151880758558720
+negative_log_curvature subinterval 1/64 1 coefficients 65 nonpositive_indices [] minimum 57694482958248607406999560825713/2076918743413931051412198531688038400
+positive_radial_derivative subinterval 0 1/64 coefficients 34 nonpositive_indices [] minimum 29076800230399506593/7868689268941730611200
+PASS physical j=31 regional density, curvature, radial derivative and true positive deficit

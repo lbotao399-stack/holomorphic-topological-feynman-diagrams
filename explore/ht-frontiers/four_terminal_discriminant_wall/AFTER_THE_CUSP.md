@@ -1,0 +1,3 @@
+# Exact post-cusp census and its limitations
+
+The physical separated four-terminal profile has exactly two ordinary fold pins over each (b_c<b≤13/4), by the [whole-fiber census](whole_fiber_two_fold_census.md) and independent replays [through 3](verify_two_fold_census_to_3.py) and [through 13/4](verify_two_fold_census_to_13_over_4.py). The [identified minimum branch turns](three_fold_fibers_larger_ratio.md), so at larger ratios in the stated interval there are at least three physical folds; no global component count follows. The [intermediate stationary gate tangency](stationary_gate_tangency_is_not_a_fold.md) is separately a one-simple-real-root region, not a physical fold onset.

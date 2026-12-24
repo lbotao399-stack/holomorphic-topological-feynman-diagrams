@@ -1,0 +1,31 @@
+# Exact actual real-phase census to the excluded separated b=1 endpoint
+
+Fix q=162/215, z=1/b, t=q/(1+z−q). On **183/200≤z<1**, the corrected physical normalized four-terminal source has exactly two simple positive-phase roots, and no other real roots. The result is uniform up to, but does not include, the degenerate physical pin z=1. It joins the prior closed finite chart at z=.915 and supplies a literal endpoint overlap, rather than assuming that the unquantified small-ratio asymptotic theorem already covers such an interval.
+
+Let α=1−z, G(ξ)=exp(−ξ)F_s(ξ), S=(1+z)^5. In the corrected angular source after setting k=q/(1+z), its four numerators multiplied by S are α^j B_j(x,z,q), j=0,…,3, with exact polynomials B_j reconstructed by the replay. Write H_n for the nth Taylor derivative at zero of S G(−s), R_n for the nth Taylor derivative at zero of S exp(ξ)G″(ξ). The following separate exact checks close both infinite rays.
+
+## Negative ray, including all reflected high coefficients
+
+The finite coefficient checker proves H_n<0 for 0≤n<150, and R_n<0 for 0≤n<120. Its only final subdivision is four z subintervals when a whole-box Bernstein coefficient is inconclusive. All actual accepted bounds are exact.
+
+For the reflected high derivatives, write the true signed density as μ=Sκ(1−u)²rho(u)du/π. The factor Sκ is `96 (1−z) z²(1+z−q)^3(1+z)^2 √(1−q)`. Multiply the raw incomplete-master coefficients by this rational factor without √(1−q); their apparent 1−z poles cancel algebraically. In the rational term its numerator is divisible by u, making the residual endpoint factor √u/[√((1−u)L(u))]. Exact complementary incomplete-elliptic bounds and tensor rational Bernstein inequalities then give a strict negative scaled density on 0≤u≤.19, with upper margin stronger than −1 even after omitting the positive fixed factor √(1−q)/π. Scaled physical total variation is below 119; allow 10000. The strictly negative mass on [.025,.05] contributes in absolute value at least `(1/2000)(.95)^(n−2)` to H_n, while all possible positive support lies after .19 and contributes at most `10000(.81)^(n−2)`. The explicit comparison is strict at n=150 and strengthens thereafter. Thus H_n<0 for all n≥150. No assumption of a one-sign-change density near z=1 is made.
+
+## Strict positive-ray concavity, including all high curvature moments
+
+The angular expression is an arcsine/tilted x integral, and a v integral over [0,1]. Differentiating G twice gives three kernels indexed by k=2,1,0, carrying (1−xv)^k, derivatives of ξ^j of order δ=2−k, and coefficients 1, −2j, j(j−1). A term is absent if j<δ. For n≥120, in the nth right-curvature Taylor derivative the remaining falling factor is `n_(j−δ)` and the v power is n+δ. Expand (1−xv)^k as a sum of p powers of (1−x) and ell=k−p powers of x(1−v). The v integral is exactly `ell!/[(n+δ+1)⋯(n+δ+ell+1)]`. Then the x power outside (1−x)^p is n−j+2−p. Factor the common strictly positive untilted arcsine moment of x^(n−3), and factor r³ with r=1/n, w=nα. The remaining finite sum has weights w^j times exact rational T_{j,p,k}(r), times averages of
+`f_(j,p)(x,z)=x^(5−j−p) B_j(x,z,q)[(1−q)/(1−qx)]^(3/2)`
+against a beta law proportional to x^(n−3−1/2)(1−x)^(p−1/2). The extra beta scalar moment is `(1/2)_p / (n−2)_p`, whose power of r combines with the exact v denominator and the falling factors to give the stated r³. Only the fixed positive tilt scale was omitted.
+
+For each beta expectation use the exact first-order model at x=1, with mean of 1−x equal to (p+1/2)/(n+p−2); the absolute error is at most half the uniform second derivative norm times the exact beta second moment. Bounds on this norm come from exact Bernstein coefficients of x^(5−j−p)B_j and its first two x derivatives, and the normalized tilt derivatives are bounded by 1, 3q/[2(1−q)], and 15q²/[4(1−q)²]. The rational factors have explicitly positive denominators; after common-denominator multiplication the script checks a homogeneous Bernstein polynomial in Y=w/(1+w), r, z including the positive upper error. Crucially on 0≤w≤4, the physical relation forces z≥1−4/120; on w≥4 one uses the complete z∈[.915,1] strip. Every alternative chart has strictly negative upper bound, with worst printed upper margin less than −1.27×10¹¹ in the exact rational common-denominator normalization. This proves R_n<0 for **every integer n≥120**. It is not a numerical moment extrapolation.
+
+## Uniform positive witness and exact root count
+
+The fourth checker proves the actual phase F_s(1/α)>0 for every 0<α≤17/200. In the angular substitution y=xv, let u=1−y, u=αP², and let (1−x)/u=W². Up to the strictly positive outer factor α^(3/2)/[π(1−q)^(3/2)], the witness is the real integral with differential 4P² exp(−P²)dP dW, and remaining integrand
+`[∑_(j=0)^3 v^j B_j(x,z,q)]/[x(1+c(1−x))]^(3/2)`,
+where x=1−αP²W², v=(1−αP²)/x, c=q/(1−q), and 0≤W≤1. The exact interval Riemann lower sum on 0≤P≤14/5, 0≤W≤1 uses 12 α charts, 40 P panels, and 24 W panels. Integrate P² exactly, bound the exponential by reciprocal positive Taylor sums with a certified remainder, and bound square roots by exact integer comparison. Every contribution is rounded outward.
+
+On the omitted scaled P tail while u≤4/5, x≥1/5, so the dimensionless absolute amplitude is bounded by 40×12 times the regular positive pushed kernel; integrating the inner factor 2 and then exp(−P²) gives the stated explicit majorant. For the singular remainder u>4/5 use the whole angular arcsine mass, the checked sum of absolute polynomial bounds below 40, and monotonicity of α^−3/2 exp(−(4/5)/α) up to 17/200. The combined exact tail majorant is below 1.548. All 12 lower net values remain strictly positive, worst >0.752 in this common normalization.
+
+Thus the reflected ray is strictly negative by its entire coefficient sequence, the right ray is strictly concave by the whole R sequence, and the actual positive witness with negative origin and the established physical strictly negative right tail gives exactly two simple positive real roots. No complex-phase conclusion is made.
+
+All four replays are standalone exact author EXIT0. Python/SymPy; NumPy imported only in the density scaffold. No precision-sensitive floating-point comparison enters an accepted bound.

@@ -1,0 +1,7 @@
+# Nonpositive phase remains excluded through t=1/3 down to b=11/10
+
+For every 11/10≤b≤9/8 and 1/4≤t≤1/3 the actual corrected source is strictly negative at every nonpositive phase ξ. This single closed tile joins the [already verified interval from 9/8 to 6/5](../ht-four-terminal-negative-through-third-ratio-nine-eighths/README.md) and the [full early quarter-time theorem](../ht-four-terminal-complete-quarter-time-exclusion/README.md), giving the same nonpositive-phase exclusion for 11/10≤b≤6/5 and 0<t≤1/3.
+
+The workers use the corrected angular source and the same one-sided density argument as the neighboring certificate. At zero, exact directed source arithmetic proves positivity of G'(0) for G=e^(-ξ)F. A left negative weighted mass dominates all possible positive weighted density to its right, so a Laplace weight nonincreasing in x preserves the strict sign and G''(ξ)<0 for ξ≤0. Since G(0)<0, concavity proves negativity on the full half-line. The independent root replay passed both exact guards and rational coverage of the one full tile in 21 seconds.
+
+Replay: `bash runner.sh FRESH-LOG && python3 coverage.py FRESH-LOG`. Use compatible CPU affinity or execute the two mathematical workers serially with the same log markers. No statement about positive-phase zeros after quarter time, the first positive-phase event, or an improvement of the global earliest-discriminant bracket follows.

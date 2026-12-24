@@ -1,0 +1,25 @@
+# Return-source bivariate finite-field control: exact protocol
+
+This is a computational strengthening of variable_r_return_source_resultant_degree49.md, not another integration of a definite w period. The only varied source is the actual fixed old return reference ξ, taken separately for each evaluation; g0=1. Joint degree≤7 of the normalized compact coordinates is proved before interpolation. The previous 63-column primitive-plus-compact space and its geometric support are unchanged.
+
+## Triangular source/count grid
+
+Use 36 pairs (r,ξ)=(1+i,1000+j), where i,j≥0 and i+j≤7. Keep separately three exact parameter rows (2,999),(7,999),(8,1003). At each geometric z row the old signed Hafnian/mixed-stack calculation is done once; the r/ξ dependence enters only through its fixed finite list of moments and falling factorials. The s,b inverse factor, old x/y Taylor residues, old pole support, and exact degree caps are the same as in the scalar certificate. The scorer checks all eight ξ=1000 values against the original finished normalized row of that prime, at every available z=1,…,72. It also retains the older independently staged r=1 comparator.
+
+The geometric Hermite solve uses 63 columns and at least 64 actual rows as before. Then use the triangular Newton basis
+    binom(r−1,i) binom(ξ−1000,j),  i+j≤7.
+The coefficient at (i,j) is the signed tensor finite difference on the rectangle 0≤u≤i,0≤v≤j; every required point is inside the triangle. Every factor i!,j! and all difference denominators are units modulo the good prime. The three parameter holdouts and nine extra geometric rows at final72 are checked against their calculated compact and total basis values, respectively. An independent denominator-cleared Python solver checks the same compact coordinates.
+
+## What a modular root test can and cannot prove
+
+After solving with a p-unit old minor, the characteristic-zero polynomial coefficients in the Newton basis are p-integral: each exact triangular sampled RHS is p-integral by the source-independent allowed old denominators, and the signed finite difference formula contains no nonunits (conversion to monomials uses factorials below p). Thus evaluating r∈Z and ξ∈Z_(p) commutes with reducing the rational compact class, including the previously covered Q_r-zero residues. No arbitrary-r division by Q_r occurs.
+
+Compute the source resultant Res_r(c0,c1), of degree≤49 established analytically. The r-leading coefficients are constant units in the certified field, so at each source residue a nonzero resultant is exactly a guarantee of no common root in the algebraic closure, while a zero requires checking gcd with r^p−r. Use 50 exact Sylvester determinant values, then several independent determinant/Euclidean resultant holdouts. Enumerate every source root and, at each, every common r field root. Independently repeat by polynomial resultant and factoring after gcd with X^p−X. A field pair obstructs this prime's exclusion but does not assert any actual characteristic-zero exception.
+
+If no common field pair exists, all p-integral rational positive ξ are covered for all integer r. If at least one coefficient of ξ^7 is a p-unit, the same field also covers non-p-integral rational ξ: at v_p(ξ)<0, that monic-unit highest term in the corresponding coordinate is strictly lower valuation than every lower ξ power (r integer), so no cancellation is possible. If both ξ-leading coefficients are units, the reciprocal resultant Res_ξ similarly rules out all common **complex ξ** for integer r in every r residue where that determinant is nonzero. This latter conclusion is stronger for fixed r and does not claim rational integrality for arbitrary complex references.
+
+A degree-49 and squarefree reduction of the source resultant, if observed, would show exactly 49 distinct possible complex source references (possibly zero are positive), because the degree bound is characteristic zero and the discriminant would be a p-unit. It would not show any actual positive integer count failure. No such conclusions are drawn before production rows and exact independent replay complete.
+
+## Reproduction commands
+
+Node variable_r_return_source_bivariate_rows.cjs PRIME ZMIN ZMAX, with CHECK=1 and optional comma-separated SKIP_Z for already checkpointed nodes. Store JSON lines together with p and the ordered parameter grid (the compact solver expects const DATA=...; prepended to variable_r_return_source_bivariate_solver.cjs). Independently run python variable_r_return_source_bivariate_independent.py rows.json. Reciprocal info is computed by prepending the primary solver JSON output as const DATA=...; to variable_r_return_source_bivariate_reciprocal.cjs. The z=1 checked p1 profile used all 39 RHS and took about 14 s on one thread. The two production shards use one Node calculation thread apiece and append checkpoints each time a row completes; no disk-intensive arrays are involved. Synthetic fixture with known nonconstant source resultant of degree 14 was run through both JS and Python methods and produced the same two field pairs.

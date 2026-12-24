@@ -1,0 +1,3 @@
+# Independent replay
+
+Both private source files and the independent row-3 predecessor receipt matched the pinned SHA-256 values. All 12 staged file hashes and the structural verifier's stdout matched. Four exact curvature jobs reproduced all 64 stored row-2 receipts; independent invocation of the exact entry verifier on all 64 origin cells reproduced every numeric record. The separate rational transfer yields a strict margin `7169/(12000 s^2)` for real `s>=240`, with the shared positive low-row comparison proved by the entry and slope guards in this packet. No raw protected inputs are included.

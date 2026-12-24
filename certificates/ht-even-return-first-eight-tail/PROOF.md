@@ -1,0 +1,12 @@
+# Explicit finite-count ordering tail for fixed rows six through eight
+
+Use the same direct36 shared triangular monomial errors of radius 10^-9 and corresponding physical shared perturbation radius 10^-1089. The fixed-gauge exact replay strengthens both adjacent upper raw-source gaps at the shared limiting entry y=z to greater than 1/40. It checks the earlier-count signed polynomial is negative at v=13; the later-count root bracket and positive contrast locate both roots inside v in [11,13]. Divide the exact positive contrast floor, evaluated at the later root, by a Bernstein upper bound for the earlier polynomial's absolute v derivative on this whole interval. Each of four directed z cells for each pair passes. This tests only the compactified common gauge y=z, not the full mixed-crossing strip.
+
+For a,b=(6,7),(7,8), at the count-b/high-s crossing write delta=z-y_bs>0. The high branch is above s delta since h(1/s,y)>z in the certified chart; the early branch is below 15+16 delta by its limiting raw value <15 and slope in (-2b,0). Consequently delta<15/(s-16). The raw low-row difference Xi(a,y_bs)-Xi(b,y_bs) exceeds 1/40-16 delta, and therefore is positive for s>=9616. Indeed Xi(a,y_bs) is at least its limiting value and Xi(b,y_bs) can increase by at most 16 delta. Thus at y_bs the high-minus-a difference is negative. The common positive branches have certified unique transverse mixed crossings for s>=400, and the high-minus-a difference strictly decreases over the common positive interval, so y_as<y_bs. This yields g_as>g_bs and also U_as>U_bs on the same decreasing high branch. Together with the existing first-six chain, this is complete order for the first eight at every common integer s>=9616.
+
+If s>=12016 the early raw gap at y_bs exceeds 1/200. The magnitude of the high-minus-a slope is less than 7s/6, so the reciprocal-gauge separation exceeds 3/(700s); inversion (positive y below z with z^2<15) gives the gauge separation greater than 1/(3500s). The high raw branch has slope at most -s, so common raw-source separation exceeds 3/700. No conclusion is asserted for the full intermediate finite band 400<=s<9616.
+
+Replay: python3 -B gap.py 1/1000000000 | cmp gap.log -
+Dependencies: first-six transverse crossing and finite order (15919167442e6ebe074949e9b1aca49c270deb8a), the count-seven/eight endpoint/gap supplement, and its common high-chart slope and offset controls. The pinned affine JSON is identical. No new Feynman integration.
+
+See the [row-seven/eight baseline](../ht-even-return-rows-seven-eight/PROOF.md).

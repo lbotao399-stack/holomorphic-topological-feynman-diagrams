@@ -1,0 +1,3 @@
+# Linked DN elasticity: positive fixed sources through lambda eight
+
+The [adjacent closed strip proof](ADDENDUM.md) applies at fixed source and actual positive shape; it does not claim monotonicity of the radial density or a peak of the signed DN observable. Together with the preceding source strips this proves exactly one simple global maximum for every `0 < lambda <= 8`, with `lambda = 2 b`. Run `python3 -IB check.py`. A second cold replay matched all 10,782 middle visits and 6,159 accepted leaves: 735 positive, 4,511 negative, and 913 downward-derivative. The exact final line is `PASS source strip [6,8], all p>0`.

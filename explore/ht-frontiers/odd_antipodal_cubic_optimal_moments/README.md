@@ -1,0 +1,15 @@
+# Finite cubic obstructions from positive-slope moments
+
+For the physical odd antipodal cut with exactly one exposed direct attachment, the exact finite \(K_3\) expression on \(K_1=0\) gives [a simple maximum-slope obstruction](../ODD_ANTIPODAL_CUBIC_SLOPE_RATIO_OBSTRUCTION.md). The [positive moment bound](FINITE_MOMENT_LOWER.md) strengthens it without clustering the negative levels. The [optimal positive envelope](OPTIMAL_POSITIVE_ENVELOPE.md) uses size-biased positive slopes; a quadratically Hermite-tangent bound, sharp at its auxiliary two-atom law, resolves a distinct actual N15 configuration the previous finite inequality cannot decide.
+
+The optimality is for the auxiliary moment problem on the stated support, not for arbitrary finite physical group constraints. A failing lower bound is only inconclusive; the new positive lower bound forces \(K_3\ne0\). The physical effect is a preceding order pole, not a leading logarithm. Run `python3 check.py` for the independent exact rational replay of the displayed distinct-pin example.
+
+The [negative finite-moment envelope](OPTIMAL_NEGATIVE_ENVELOPE.md) uses a different two-point extremizer, simultaneously sharp for the two negative kernels at fixed mean, variance, and support floor. It gives a second exact distinct N15 example beyond the earlier variance estimate. Run `python3 check_negative.py` (Python 3 with SymPy) for the independent rational and symbolic replay.
+
+The [combined Gaussian/Radau dual](COMBINED_DUAL.md) minimizes the full cubic product-plus-sum in a specified moment-relaxed class, preserving both sign-group masses. The [support-dependent derivative extension and exact distinct N7 witness](N7_LEADING_LOG.md) reach beyond the convenient fixed derivative range. In that witness the physical weights realize the relaxed nodes; balance removes the preceding odd row and the finite cubic survives exactly at resonance. This is a new explicit radical coefficient for an already known possible N7 leading-log geometry, not a first-existence claim. Run `python3 check_combined.py` (SymPy) and `python3 check_n7.py` for the independent exact arithmetic.
+
+The [two-parameter all-scale N7 family](N7_LEADING_LOG_FAMILY.md) keeps the leading logarithm for every (x>0) and every separation ratio (2le Rle4). This is a distinct-pin family, not a first-existence or general-N claim.
+
+The [ratio-four N11 family](N11_RATIO_FOUR_LOG_FAMILY.md) has a different physical allocation from the known ratio-nine example. Exact cubic-scale monotonicity, atom splitting and a strict A=5 fifth coefficient produce a leading log after the two exact cancellations. Run `python3 check_n11.py` for independent arithmetic; the admissible nonzero splitting size is existential.
+
+For the ratio-four N11 family the [finite distinct splitting radius](N11_EXPLICIT_DISTINCT_RADIUS.md) makes the existence quantitative: for (0<etale1/3000), a unique (xin[1,6/5]) tunes the cubic and retains the strict fifth sign. Exact interval bounds replace the previous existential small-split step; no statement about arbitrary N11 is inferred.

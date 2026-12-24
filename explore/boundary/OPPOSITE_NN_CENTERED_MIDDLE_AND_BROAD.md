@@ -1,0 +1,34 @@
+# Explicit broad and middle centered NN intervals
+
+For original NN ears with N,N,D exterior in the audited opposite-chord orientation:
+* The negative-cubic core (N,D,D,D,N,N), actual combination −E−2K at γ=+, has strictly negative centered physical Gaussian response for every L/A≥3/50.
+* Both opposite NN cores, including the cubic-cancellation (N,N,N,N,D,N), have strictly negative centered Gaussian response for every L/A≥33.
+
+These are actual marker signs in full physical geometry and extend the earlier qualitative broad result. The first assertion exploits the sign distinction: it is not transferred to the opposite Fourier branch. The tiny explicit narrow shifted/captured intervals remain independently valid; no all-width or all-center claim is made here.
+
+## One-sided pure Wick domination gives a larger interval for the negative-cubic branch
+
+Let d=L/A. In the swapped NN chart old0=X, old1=Y, the actual sign-compensated ear gives a nonnegative sum in w=|Y/X|≤1 and a nonnegative difference in the reciprocal wedge. Thus at any nonnegative attenuation ≤1 the mixed physical ratio contribution is a nonnegative bare piece minus a nonnegative Wick piece. Only the pure Wick total bounds the adverse negative direction in −E−2K. To upper bound pure Wick before all native averaging, use the symmetric Gaussian noise contraction for odd concave f_Λ from OPPOSITE_NN_BROAD_MARKER_NEGATIVE.md. With ell=lα and B=5α/(16√R), it gives
+   pure Wick ≤ ell min(2,2B).
+Here the extra factor two in the linear ear cap is because E|Z|³=2 E|Z| for standard real Gaussian Z. No covariance-with-Wick cancellation is used in this inequality, so it is valid with attenuation as well. The exact native recipe on z,y with α/√R=√[t/(y(1−ty))] and ell=z²/(1−ty) at 96×192 boxes/16-step positive phase gives 12784510648720/1105920000000000<.01157. The corner fallback ≤2 native upper covers zero denominators. The exact positive native factor and phase bounds are the same as in the earlier standalone broad NN replay.
+
+For active, use the known normalized direct density ≥(10/189)(1−v²/2) and reciprocal density ≥(80/2079) v/(1+(11/13)v²)^(3/2), with v=w or v=1/w respectively. Multiply by the original exterior physical Gaussian attenuation H_d(w)=(24/5)∫₀^(1/2) p_tent(x)exp[−(wx/d)²]dx. This is nondecreasing in d, so compute lower at d=3/50. Use 1024 positive angle boxes and 32 exterior boxes, with exact tent mass on each x cell and worst exponent therein. Lower exp(−X) by (1−X/256)^256 if X≤256, otherwise by 0 (fixed point rational round-down). This gives 244518688788/10240000000000>.0238. After subtracting twice the adverse .01157, the signed ratio amplitude −E−2K is <−.00066 for every d≥3/50. The physical factor 5/48 preserves sign. This does not apply to a shifted Gaussian active lower.
+
+## Quantitative centered broad bound for both Fourier signs
+
+A direct first absolute ratio moment suffices to compare a centered Gaussian to the verified negative constant-marker mass. In the native swapped NN geometry, on the direct wedge w·ear≤2 since w≤1 and ear≤2. On the reciprocal wedge w·ear≤1 by the established exact NN scalar bound for the difference divided by reciprocal angle (the same bound used in NN_RANK5_OPPOSITE_CHORD_FAR_COEFFICIENT.md). Thus the unsigned mixed ratio moment, bare plus Wick, is bounded by 2∫K(1+ell)<.125 using ∫K<.05 and ∫K ell<.01236 as previously certified. For active use its exact paired bare angle marginal B(v)=5(5+v²)/384 on either wedge (NN_RANK5_THIRD_NAMED_POSITIVE_RATIO_DENSITY.md). In direct angle integrate 2v B(v), and in reciprocal integrate B(v), giving exact upper 325/2304. Thus ∫w|f(w)|dw<.392 for either signed combination. The physical broad difference obeys
+   |K_physical(L,0)−K_physical(∞,0)| ≤ [.392/(64d)],
+because 1−exp(−u²)≤|u| and ∫₀^(1/2)x p_tent(x)dx=1/32 in the exterior transfer with factor 1/2. At d≥33 this is <.0001875, the independent strict negative physical constant-marker margin of OPPOSITE_NN_BROAD_MARKER_NEGATIVE.md. This proves the second statement for both branches without assuming positive covariance orientation or sign of a weighted mixed integral. The comparison is centered only; no claim is made for arbitrary marker centers in these width intervals.
+
+## Sharper cancellation-partner broad endpoint: L/A≥3
+
+The centered broad interval for both labels can be strengthened from 33 to 3 by retaining one-sided attenuation. For the −E+2K branch write K_d=B_d−W_d, with nonnegative bare and Wick measures as above. Since the normalized Gaussian attenuation H_d≤1, bare loss cannot hurt the upper bound:
+   K_d ≤ K_∞ + ∫(1−H_d) dW.
+The exact centered tent attenuation satisfies 1−H_d(w)≤(3/20)w/d by the same first exterior moment. The pure Wick positive first ratio moment is ≤2∫K_native ell<.02472 (independent exact native rational in OPPOSITE_NN_BROAD_MARKER_NEGATIVE.md); this uses the same direct/reciprocal scalar caps as for the absolute first-moment proof. The exact mixed broad upper from that replay is .026538151...<.02654, so K_d<.02654+.003708/d. The active 1024-angle/32-exterior directed lower from the same portable active(d) code is >.05565 at d=3, and is nondecreasing for d≥3. At d=3, twice the upper is .055552<.05565 and decreases thereafter. Hence the cancellation branch is strictly negative for centered d≥3. The other branch already has a stronger interval. This one-sided comparison does not assume the finite-width K_d itself has a sign or monotone response.
+
+
+## Using the full active direct Jensen inequality: sharper endpoints 1/20 and 23/25
+
+The first interval can be strengthened to d≥1/20, and the cancellation partner interval to d≥23/25. Nothing is changed in the mixed proofs above. Instead for the active direct positive ratio retain the stronger established lower from NN_RANK5_THIRD_NAMED_POSITIVE_RATIO_DENSITY.md:
+   [5(5+v²)/384] (128/315) Σ_{s=1±v} s / √[(3/11)s² + 40/(11(5+v²))].
+Use its larger value or the previous simpler lower on each angle box. For the positive denominators put the large s endpoint and the small v endpoint into the two positive terms separately; for the numerator use the small s endpoint and small v endpoint. The same exact tent integration (32 exterior boxes, 1024 angle boxes) in OPPOSITE_NN_CENTERED_STRONGER_INTERVAL_REPLAY.js then gives active >.02327 at d=1/20, above the earlier pure Wick twice upper .02314, and active >.06117 at d=23/25. The cancellation upper still satisfies K_d<.02654+.003708/d, so at d=23/25 twice its upper is .061140869565...<.06117. The latter comparison is rational after inserting d=23/25. Monotonicity of the active lower and the inverse-width mixed error term certifies every larger centered width separately for the two branches. The quantitative intervals concern the actual original Gaussian, and neither is extended to shifted centers.

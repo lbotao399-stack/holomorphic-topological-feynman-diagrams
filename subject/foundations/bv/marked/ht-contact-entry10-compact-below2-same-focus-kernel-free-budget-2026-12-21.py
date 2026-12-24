@@ -1,0 +1,148 @@
+import sys,time,math,functools,json
+from collections import defaultdict
+from sympy.polys.rings import ring
+from sympy.polys.domains import QQ
+S,zu,zv,zp,bu,bv,bp,tu,tv,tp,a,b,P,c,d,Q=ring('zu,zv,zp,bu,bv,bp,tu,tv,tp,a,b,P,c,d,Q',QQ)
+def star(z,bz,t,A,B,R):
+ l=(t,-2*bz);p=(tp,-2*bp);K=-2*bp*t+2*tp*bz
+ LB=(-2*bp,0);Le=(0,-4);Be=4*tp
+ E=[LB[i]*A**2*B**2*R-K*((l[i]-p[i])*A**2*(B+R)+l[i]*B**2*(A+R)) for i in range(2)]
+ F=[K*(-A*(l[i]-p[i])*(z+A*zp)+B*l[i]*(zp*R-z-A*zp))+A*B*R*(Le[i]*K+Be*(l[i]+A*p[i]-R*l[i])) for i in range(2)]
+ return l,E,F
+lu,Eu,Fu=star(zu,bu,tu,a,b,P);lv,Ev,Fv=star(zv,bv,tv,c,d,Q)
+det=lambda l,r:l[0]*r[1]-l[1]*r[0]
+U=det(Fu,Eu)
+V=-((zv+c*zp)*det(Ev,lv)+c*d*det(Fv,lv))
+# U denominator a^5 b^5 P^5, V denominator c^6 d^3 Q^3.
+raw=U*V*zu*zp*(zu+zv)*(tu-tv)
+print('raw terms',len(raw),flush=True)
+H,aa,cc,p0,G,H0,W0,R,AA,BB,PP,CC,DD,QQ0=ring('aa,cc,p0,g,h,w,R,A,B,P,C,D,Q',QQ)
+# Dot variables for vectors u,v,p: p0=u·v, G=u·p, H0=v·p, W0=u·(v×p).
+dot=[[aa,p0,G],[p0,cc,H0],[G,H0,H.one]]
+cross=[(0,1),(0,2),(1,2)]
+def sgn(a,b,c):
+ if len({a,b,c})<3:return 0
+ return (-1)**((a>b)+(b>c)+(a>c))
+gram=[[H.zero for i in range(6)] for j in range(6)]
+for i in range(3):
+ for j in range(3):gram[i][j]=dot[i][j]
+ for j,(k,l) in enumerate(cross):
+  gram[i][j+3]=gram[j+3][i]=sgn(i,k,l)*W0
+for i,(a1,b1) in enumerate(cross):
+ for j,(c1,d1) in enumerate(cross):gram[i+3][j+3]=dot[a1][c1]*dot[b1][d1]-dot[a1][d1]*dot[b1][c1]
+@functools.cache
+def wick(ex):
+ total=sum(ex)
+ if total==0:return H.one
+ if total%2:return H.zero
+ i=next(k for k in range(6) if ex[k]);s=list(ex);s[i]-=1
+ r=H.zero
+ for j,c1 in enumerate(s):
+  if c1 and gram[i][j]:
+   s[j]-=1;r+=c1*gram[i][j]*wick(tuple(s));s[j]+=1
+ return r/QQ(total+1)
+K,k0,k1,k2,l0,l1,l2=ring('k0,k1,k2,l0,l1,l2',QQ)
+# Even real orientation average under reflection. Encode imaginary coefficient by two polynomials.
+@functools.cache
+def av(m):
+ left=[i for i in range(3) for j in range(m[i])]
+ right=[i for i in range(3) for j in range(m[i+3])]
+ assert len(left)==len(right)
+ o={(m[6],m[7],m[8],0,0,0):H.one}
+ for i,j in zip(left,right):
+  nex=defaultdict(lambda:H.zero)
+  for e,val in o.items():
+   nex[e]+=val*dot[i][j]
+   ee=list(e);ee[i]+=1;ee[j]+=1;nex[tuple(ee)]-=val
+   if i!=j:
+    l=cross.index(tuple(sorted((i,j))))
+    ee=list(e);ee[l+3]+=1;nex[tuple(ee)]+=val*(1 if i<j else -1)
+  # Must keep the power of imaginary by the total cross exponents. At each multiplication, cross terms contribute one i.
+  o=nex
+ out=sum((c1*(-1)**(sum(e[3:])//2)*wick(e) for e,c1 in o.items() if sum(e[3:])%2==0),H.zero)
+ W2=aa*cc+2*p0*G*H0-aa*H0**2-cc*G**2-p0**2
+ return sum((H.term_new(k[:5]+(0,)+k[6:],c1)*W2**(k[5]//2)
+             for k,c1 in out.items() if k[5]%2==0),H.zero)
+
+from fractions import Fraction as F
+# Complex conjugation exchanges the two transverse coordinates and
+# leaves the real top coordinate fixed.
+def conj(p):
+ return S.from_dict({e[3:6]+e[:3]+e[6:]:v for e,v in p.items()})
+Y,x,y=ring('x,y',QQ)
+g=(x*x+1-y*y)/2;P0=1+x+y
+def coherent(p,side,zord,tord):
+ val=H.zero
+ weight=(zu*bu)**zord*tu**(2*tord) if side=="u" else (zv*bv)**zord*tv**(2*tord)
+ for e,v in (p*conj(p)*weight).items():val+=v*av(e[:9])*H.term_new((0,)*7+e[9:],QQ(1))
+ if side=='u':
+  assert all(not any(k[j] for j in (1,2,4,5,10,11,12)) for k in val)
+  return sum((v*x**(2*k[0]+k[7])*y**k[8]*P0**k[9]*g**k[3] for k,v in val.items()),Y.zero)
+ assert all(not any(k[j] for j in (0,2,3,5,7,8,9)) for k in val)
+ return sum((v*x**(2*k[1]+k[10])*y**k[11]*P0**k[12]*g**k[4] for k,v in val.items()),Y.zero)
+PU=[coherent(U,'u',z,t) for z,t in [(2,0),(1,0)]]
+PV=[coherent(V,'v',z,t) for z,t in [(0,0),(1,0)]]
+focus=sys.argv[1]
+if focus=='p':
+ PU=[p.compose([(x,y),(y,x)]) for p in PU];PV=[p.compose([(x,y),(y,x)]) for p in PV]
+print('exact coherent weighted polynomials',[len(p) for p in PU],[len(p) for p in PV],flush=True)
+def ichart(p,X,B):
+ xx=[Y.one];rr=[Y.zero for _ in range(1+max(j for i,j in p))]
+ for _ in range(max(i for i,j in p)):xx.append(xx[-1]*X)
+ for (i,j),v in p.items():rr[j]+=v*xx[i]
+ z=Y.zero
+ for d in reversed(rr):z=z*B+d
+ return z
+def prim(p,M):
+ d={(i+1,j+1):v/QQ((i+1)*(j+1)) for (i,j),v in p.items()}
+ I=max(i for i,j in d);J=max(j for i,j in d)
+ D0=math.lcm(*(int(v.denominator) for v in d.values()))
+ cc=[[0]*(J+1) for _ in range(I+1)]
+ for (i,j),v in d.items():cc[i][j]=int(v*D0)*M**(I+J-i-j)
+ def ev(c,x):
+  t=0
+  for v in reversed(c):t=t*x+v
+  return t
+ ps=[]
+ for x in range(M+1):
+  q=[ev([row[j] for row in cc],x) for j in range(J+1)]
+  ps.append([ev(q,y) for y in range(M+1)])
+ return ps,D0*M**(I+J)
+def normtable(sub,Ny):
+ # Whole both-radii<2 region, each vertex focal distance max(h,|1−a|) through 1+a.
+ hs=[QQ(i,16) for i in range(2,9)]
+ out=[]
+ for l,u in zip(hs,hs[1:]):
+  for i in range(sub):
+   a=l+(u-l)*i/sub;A=l+(u-l)*(i+1)/sub
+   X=a+(A-a)*x
+   B0=1-X
+   B1=1+X;B=B0+(B1-B0)*y
+   JAC=(A-a)*(B1-B0)*B/2
+   norm=[]
+   for poly,ep in [(p,(9,10,10)) for p in PU]+[(p,(5,12,6) if focus=="p" else (11,6,6)) for p in PV]:
+    G=ichart(poly,X,B)*JAC
+    M,dd=prim(G,Ny);z=QQ(0)
+    for k in range(Ny):
+     a0=a+(A-a)*k/Ny;b0=a+(A-a)*(k+1)/Ny
+     for j in range(Ny):
+      im=M[k+1][j+1]-M[k][j+1]-M[k+1][j]+M[k][j]
+      assert im>=0, (a,A,k,j,ep,float(QQ(im,dd)))
+      p0=min((1-r)+(2*r)*QQ(s,Ny) for r in [a0,b0] for s in [j,j+1])
+      de=a0**ep[0]*p0**ep[1]*(1+a0+p0)**ep[2]
+      z+=QQ(im,dd)/de
+    norm.append(z)
+   out.append((a,A,norm[:2],norm[2:]))
+  print('exact L2 norm atlas through',u,'panels',len(out),flush=True)
+ return out
+def up_sqrt(x):
+ assert x>=0
+ q=2**80
+ return QQ(math.isqrt(int(x*q*q))+1,q)
+
+T=normtable(int(sys.argv[2]),int(sys.argv[3])); u=[QQ(0),QQ(0)];v=[QQ(0),QQ(0)]
+for a,A,NU,NV in T:
+ mass=(A**3-a**3)/3
+ for k in range(2):
+  u[k]+=up_sqrt(mass*NU[k]);v[k]+=up_sqrt(mass*NV[k])
+print("kernel-free whole same-focus absolute bound",focus,math.nextafter(float(sum(x*y for x,y in zip(u,v))/32),math.inf))

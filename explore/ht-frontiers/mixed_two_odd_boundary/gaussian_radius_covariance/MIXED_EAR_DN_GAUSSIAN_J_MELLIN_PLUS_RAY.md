@@ -1,0 +1,15 @@
+# Directed sign of the actual plus-ray mixed Mellin scalar
+
+Use the exact mixed expectation from MIXED_EAR_DN_GAUSSIAN_J_EXACT_SHAPE_MELLIN_REDUCTION.md. In the *fair signed mixed expectation*, the actual plus-ray contribution (including its original fair factor) satisfies
+\[
+.0379 < E_{\rm tilt}\left[U\frac{r_+-2u}{(r_++u)^{5/2}}\right]<.312.
+\]
+This verifies the sign of one physical ray in the common counterterm reduction. It does not determine the minus ray, the residual J, or the finite observation-width derivative. There is no replacement by an uncoupled pin law.
+
+The native inverse conductance tilt is essential: the physical native law has extra weight 2U, and ray fairness gives a factor 1/2, leaving exactly U. Keep r_+=4YU and u=YA, \(A=4p(1-p)(1-q)(1-j)/q\). Then the Y expectation is elementary \(\mathrm{Beta}(2,3/2)/\mathrm{Beta}(7/2,3/2)=512/(75\pi)\), because the test scales as Y^−3/2. The complete plus ray is \(64/(75\pi)\) times the remaining expectation of \(U^{-1/2} F(A/(4U))\), \(F(z)=(1-2z)/(1+z)^{5/2}\). Its only interior extremum is the minimum at z=3/2, greater than −.203, with F(∞)=0 and |F|≤1.
+
+Use the exact transformed independent variables p=1−t², q=v², j=s². The t-density is \(4\sqrt p/\pi\), v is uniform, and s-density is 3s². For fixed shape p,q,j the original x∈[0,1] is uniform and U is affine decreasing in x. On each x-bin its exact mean inverse square root is \(2/(\sqrt{U_{\rm left}}+\sqrt{U_{\rm right}})\). Pull out only the bounds of the *correlated* F(A/(4U)) on that rectangle, using monotonic q and the exact multi-affine p,j corner bounds for U at both x endpoints. A bounds use min/max of p(1−p) including p=1/2 if inside the bin. At q=0 the upper of A is +∞ only; at the last x box a zero lower of U gives a +∞ bound of A/(4U), not a failure of the x average. No interval requires a division by zero.
+
+Run adjacent MIXED_EAR_DN_GAUSSIAN_J_MELLIN_PLUS_RAY_REPLAY.js (Node). It uses 16 dyadic cells in each dimension with the t≥15/16 strip omitted and covered below. The dyadic scale 2^40 is exact for U corners and polynomial v/s/x bin weights. Non-dyadic square roots take integer floor and floor+1; other signed divisions and products are rounded in the correct directions, including when F changes sign. The t masses use endpoint density lower/upper. Observed directed totals were 41779529537,342834731141 over 1099511627776, an exact guard against the displayed outer decimal bounds.
+
+The omitted t strip is handled before testing sign: complete x-averaged U^−1/2≤2/√p because its upper endpoint \(U_H=(1-j)p+j\ge p\). Against the physical t-density 4√p/π this is ≤8/π uniformly, with q,j probability total 1 and |F|≤1. After the outside factor its absolute cost is at most \(512/(75\pi^2\cdot16)\), already included in both fixed-point totals. This treatment is uniform at the endpoint p=0, and uses no guessed rate-power tail.

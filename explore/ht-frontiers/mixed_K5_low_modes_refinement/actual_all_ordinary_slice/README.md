@@ -1,0 +1,7 @@
+# Actual neighboring all-ordinary mixed K5 periods
+
+- [Exact angular elimination](ht_mixed_K5_adjacent_all_ordinary_20261222.md): a strict admissible adjacent orbit replaces the one half angular kernel by an ordinary one, yielding the exact normalized transverse factor `-log(1-n)/n`. This does not evaluate the remaining shape integral.
+- [Pinned physical slice](ht_mixed_K5_all_ordinary_slice_classification_20261222.md): exactly seven labeled inputs and two original/completed orbits. In original Schwinger units the noncentered period is strictly larger than pi²/4 times the centered one.
+- [Leading collision tail](ht_mixed_K5_3243333342_positive_tail_20261222.md): the physical original noncentered positive tail has coefficient `pi^4/56` at `K^-4`; [upper](ht_mixed_K5_3243333342_finite_centered_upper_20261222.md) and [lower](ht_mixed_K5_3243333342_finite_centered_lower_20261222.md) give explicit matched finite bounds on the whole shape domain. Its [whole upper](ht_mixed_K5_3243333342_whole_upper_truncation_20261222.md) is `I<35.102`; truncation at modes 0–11 costs less than `0.000142` in that normalization. The [independent centered whole bound](ht_mixed_K5_center_3333333333_HS_20261222.md) is `I<4.431`.
+
+All adjacent Python checks were cold replayed as exact arithmetic. No claim is made that the remaining shape integrals are elementary or that the retained modes have been numerically evaluated.

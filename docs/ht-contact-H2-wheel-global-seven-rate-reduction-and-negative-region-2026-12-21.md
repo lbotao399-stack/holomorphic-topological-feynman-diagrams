@@ -1,0 +1,35 @@
+# Global seven-rate reduction and certified negative wheel region
+
+Use exactly the stripped, signed H2 wheel and source from ht-contact-irreducible-H2-wheel-rank-two-auxiliary-rate-master-2026-12-21.md. This is an unweighted exterior sum with two specified off-diagonal scalar attachments, not independent marks. The fixed-rate master alone does not determine the sign of the full period.
+
+## Global reduction with no remaining auxiliary integration
+
+Pin the (1,4) short effective rate to 1. The eight base weights are x_e=h_e+1/2, summing to 15. Joint integration of both auxiliary rates gives a Gaussian mass × Wick function homogeneous of degree -15 in the base rates: at homogeneous rescaling all ten rates jointly, the base Gaussian mass contributes -10, J times the cubic core source contributes -5, and each angular numerator cancels its auxiliary measure. Thus the usual projective measure in this chart is exactly the product of the seven other rate weights alpha_e^(x_e-1) d alpha_e, with no factor depending on the total chart rate. Let W(alpha;t,s) be the degree-four-by-four polynomial formed by replacing the base inverse in the published cofactor replay by S(alpha)^(-1), with all factors of the updated determinant cleared. Write W=sum w_mn t^m s^n, A=p^T S^(-1)p, B=q^T S^(-1)q, C=p^T S^(-1)q, gamma=C^2/(AB). The exact stripped density is
+
+    [45/det S(alpha)]^(5/2) sum_mn w_mn A^(-m-1) B^(-n-1)
+      B(m+1,19/2-m-1) B(n+1,19/2-n-1)
+      * 2F1(m+1,n+1;19/2;gamma).
+
+This normalizes the base Gaussian by its mass at alpha=1, not its changing mass. Its integral is the original grouped ten-rate projective master up to the original common normalization suppressed by that convention. All angular rates are removed. No new special-function class is needed at fixed alpha: integrate the first auxiliary rate by Beta, write Bs=v/(1-v), then v=1-z². Every term is an even rational function of z with denominator (1-gamma+gamma z²)^(m+1) and a polynomial numerator. Polynomial division and Euclidean reduction give only algebraic functions of A,B,gamma and a single arctan(sqrt(gamma/(1-gamma))) (use the continuous branch at gamma=0). This does not reduce the seven remaining projective shape variables or bound their total signed result. Absolute convergence applies to the combined density, not necessarily to each of the expanded hypergeometric entries separately at the projective faces.
+
+## Rationally certified regional negativity
+
+Take delta=10^(-24) and the chart cube alpha_e in [1-delta,1+delta] for the seven free rates. Set R=X^T(S(1) tensor I_5)X in real coordinates. S(1) >= I from the four equal-rate spokes. The integrand at fixed X has angle product at most 1/4, independently of alpha. For the stripped cofactor J the l1 sum of polynomial coefficients is bounded by 2*24^3*8^5 < 10^9: each bare primitive has at most three terms in its slot expansion, each product of two incidences has coefficient sum at most 4, and each linear Euler factor has at most two unit-magnitude terms. Each short primitive has two such one-slot products, each with coefficient sum at most 4. Taking the designated exterior cofactor does not increase the bound; exact polynomial division by the last linear real coordinate costs the factor 2 in the replay convention. Multiplication by z_(1,2)^3 does not increase this polynomial coefficient sum in complex and real position variables. Hence |J z_(1,2)^3| <= 10^9 R^5.
+
+Write F(alpha) for the stripped density above, before multiplying the seven chart weights. Its integral-in-X convention divides by the mass at alpha=1, namely pi^10/45^(5/2); therefore |F(alpha)-F(1)| is bounded by
+
+    (10^9/4) delta E_1[R^6 exp(delta R)]
+      = (10^9/4) delta (10)_6 (1-delta)^(-16)
+      < (10^9/4) delta 10^8 = 1/(4*10^7),
+
+because |X^T(S(alpha)-S(1))X| <= delta R and R under normalized base Gaussian is Gamma(shape 10,rate 1). The inequalities follow from (10)_6=3603600 and (1-delta)^16 >= 1-16 delta > 1/2. The exact fixed-rate upper bound is -191/555984000, so the whole cube has F(alpha) < -191/(2*555984000). The projective weights on the cube product are >=(1-delta)^7>1/2 (their exponent sum is 13/2). The cube's signed normalized contribution is consequently strictly smaller than
+
+    -191*(2 delta)^7/(4*555984000).
+
+This number bounds a concrete positive-measure signed sector rather than a point value or asymptotic. It certifies neither the global sign nor a physically normalized amplitude without restoration of the original fixed phase/constants. The certificate uses intentionally conservative elementary bounds, not numerical cubature.
+
+## Augmented sorted-rate audit
+
+The sufficient class is finite homogeneous polynomial numerators in a *single incidence difference* apiece, exactly degree 2k_j with denominator |p_j|^(2k_j), k_j positive integer, plus positive auxiliary Schwinger weights. Degree and charge conditions must hold for every constituent monomial and separately on every high cut where the estimate is invoked. Individual phase neutrality is a clean sufficient assumption: all slots in a high auxiliary factor are internal to the high augmented forest and add exactly zero net holomorphic charge even if its incidence is not in the high physical span. In physical high primitives, the original anti-differential count h can leave at most H r_ph internal anti slots, so at least h-Hr_ph internal antiholomorphic polynomial slots are forced; division by an external Euler variable preserves this. Low-supported factors which expand into internal slots can change that deficit by at most their extra internal degree delta_d. Thus each Wick term needs at least (h-Hr_ph-delta_d)_+ high-low pairs. Together with the common high numerator degree 2sum k_j and min/max covariance, this reproduces the exponent [(H+1)r_ph-h+d(r-r_ph)]/2 or better. It applies also to linearly dependent and repeated added differences; only the separate fixed-rate product-beta sharp indexing statement needed independence.
+
+A useful broader criterion explicitly tracks non-neutral monomials. If q(S) is the number of holomorphic minus antiholomorphic slots in all high auxiliary numerators at a given cut S, the pair deficit is at least (h-Hr_ph-q(S)-delta_d)_+. Consequently the sorted exponent is at least [(H+1)r_ph-h+d(r-r_ph)-q(S)]/2. In particular, strict positivity of this revised margin for every nontrivial rank-deficient augmented cut is sufficient for post-Wick absolute convergence even for individually charged factors. Mere total phase neutrality of the product is not the same hypothesis, since a rate cut can separate opposite charges on different edges. If a numerator instead depends on unrelated differences, its slots need not be in the high span; or if its degree is not degree-neutral with its denominator, the angular scale and ray exponents need not cancel. Neither variant is covered by the preceding general result. Smooth angular functions beyond finite sums of these polynomials need a separate uniform angular/harmonic estimate. These are analytic convergence conditions, not a proof that arbitrary cutoff realizations have the same contact.

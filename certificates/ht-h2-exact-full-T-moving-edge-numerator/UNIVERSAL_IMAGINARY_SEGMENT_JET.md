@@ -1,0 +1,14 @@
+# Universal closed compact moving-edge z^6 coefficient
+
+In the complete finite-T compact source, put C=1+a, b=(T−a)/C and y0=−T/(a−T), with a−T and C nonzero. At x=0,y=y0, the lowest possible order in z is six by the full archived support. This edge is physically real on a=i(1+v), T=−iε(1−v²) with ε>0 and −1<v<1, where y0=ε(1−v)/(1+ε(1−v)). The computation of the coefficient is a rational source identity in a and T, but the geometric and local-order application is restricted to this real physical edge family.
+
+The full digest-pinned projection contains 48 degree-six rows; precisely six have i=0 and hence contribute in the specified direction. In the row order (i,j,k,l,m,n,p,q,r,s,c) they are (0,4,2+s,3,m,7−m,4−s,0,4,s,6 binom(2,s)), s=0,1,2 and m=2,3. At z=0, b y0=T/C and b(1−y0)=−a/C. The U linear coefficient is b y0, so the six rows sum before angular evaluation to the three angular groups with multipliers 6 binom(2,s) (a^5/C³) (T/C)^(8−s), since a³[(-a/C)^2+(-a/C)^3]=a^5/C³. The V factor has exponent q=0 in all six rows. All other rows are either identically zero on this x=0 direction or higher degree in z.
+
+In the established two-channel Euler evaluation A_rs+B_rs I_1 use I_j=∫₀¹(1+t²/T)^(-j)dt, whose exact recurrence is in the previous fixed-ray proof. For r=4 the common angular factor before its j and h sum is (1+b)^(s+1) C^5 T^(4+s+h). Use (1+b)C=1+T; both rational and shared-master pieces then have common factor a^5/C^7. If an I_j rational term is α T^i (1+T)^m, the remaining contribution is proportional to α T^(12+h+i)(1+T)^(s+1+m), and the I_1 term uses the same rule with i=m=0. The exact small finite sum of these rational terms is 256 T^11(1+T)/15015; its I_1 coefficient is exactly zero. Thus the compact source coefficient is
+  [z^6]N(0,y0,z)=256 a^5 T^11(1+T)/(15015 (1+a)^7).
+No branch shortcut enters because the shared master cancels exactly.
+
+For a=i(1+v), T=−iε(1−v²), −1<v<1, every factor other than T remains nonzero, and T itself is nonzero at ε>0. The fixed-center v=0 case is not exceptional; the formula specializes to (16/15015)(−1+i) ε^11(ε+i). The source has exact local order six at each fixed positive ε on this entire imaginary segment, and the compact coefficient has exact ε order eleven for each fixed v there, uniformly in magnitude on compact subsegments bounded away from v=±1. This is not the singularity order of the star quotient, a matched ε coefficient, or a claim about integrated noncancellation.
+
+
+Run `python3 universal_edge_coefficient_replay.py degree_six_rows.tsv` using the physically complete source projection archived with this certificate. To re-authenticate the projection use the full gzipped source and the exact projection builder in [the original moving-edge packet](README.md). The independent short replay reconstructs the symbolic rational factor and its identically vanishing Euler-master coefficient.

@@ -1,0 +1,5 @@
+# Same-support four-strata mode-zero upper
+
+For the same fixed real mixed K5 integral and the frozen four refined direct caps, the independently replayed result improves the strict upper to **20.118122254330680248**. The lower endpoint 19.79223735751650 is unchanged. This modifies only the restricted archive mode-zero upper; no partial integral or numerical diagnostic is added.
+
+The parent source and previously accepted caps are inherited from the preceding fixed-K5 archive receipts in this draft. A separate fresh compile and full frozen-mask run gave the same four exact raw binary64 terms and row maxima; its directed no-wrap guards exited successfully. Exact rational recomposition gives 20.118122254330680247 from the outward mode-zero ceiling 1.23339212139861. With the separate older direct caps, the alternative upper is 20.118239380262654193; the two sets of caps are not mixed. See the adjacent author and independent cold logs.

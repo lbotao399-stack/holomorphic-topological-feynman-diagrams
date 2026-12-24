@@ -1,0 +1,45 @@
+almost 5 3
+almost 7 60
+all n5 edge-sign chain equations passed
+unknown projected variables 347
+with diamond driving 18
+rank round 0 47
+rank round 1 94
+rank round 2 141
+rank round 3 187
+rank round 4 231
+rank round 5 273
+rank round 6 315
+rank round 7 342
+rank round 8 342
+rank round 9 342
+rank round 10 342
+rank round 11 342
+rank round 12 342
+rank round 13 342
+rank round 14 342
+free 5
+prism ((0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (2, 5), (3, 4), (3, 5), (4, 5)) offset 342 dims 5
+free generators with nonzero prism 2
+free actual [330, 331, 332, 342, 346] prism range [342, 343, 344, 345, 346]
+0 unknown 0 denoms [1, 3, 5, 6, 9, 10, 15, 18, 20, 30, 36, 42, 45, 63, 90, 105, 180, 252, 315] maxnum 11
+1 unknown 0 denoms [1, 2, 4, 8] maxnum 3
+2 unknown 0 denoms [1, 2, 4] maxnum 1
+3 unknown 0 denoms [1, 2, 3, 4, 6, 8, 12, 24] maxnum 2
+4 unknown 0 denoms [1, 2, 6] maxnum 1
+5 unknown 0 denoms [1, 3, 6] maxnum 1
+exact coefficientwise polynomial identity checks: 360
+exact determined ((0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5)) degree (3, 3, 3, 3, 3, 3) 0
+exact determined ((0, 2), (0, 4), (1, 3), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)) degree (2, 2, 3, 3, 4, 4) x0*x1*(10*x0**2 + x0*x1 + 18*x0*x2 + 2*x0*x3 + 22*x0*x4 + 2*x1*x4 + 8*x2**2 + 20*x2*x4 + 4*x3*x4 + 12*x4**2)/90
+exact determined ((0, 2), (0, 5), (1, 3), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)) degree (2, 2, 3, 3, 3, 5) x0*x1*(x0*x1 + 2*x0*x3 + 2*x0*x4 + 2*x1*x2 + 2*x1*x4 + 4*x2*x3 + 4*x2*x4 + 4*x3*x4 + 12*x4**2)/90
+exact determined ((0, 3), (0, 4), (1, 3), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)) degree (2, 2, 2, 4, 4, 4) 0
+exact determined ((0, 3), (0, 5), (1, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)) degree (2, 2, 2, 3, 4, 5) x0*x1*x2*(2*x0 - 3*x1 - 3*x2 + 4*x3 - 6*x4)/45
+exact determined ((0, 4), (0, 5), (1, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)) degree (2, 2, 2, 2, 5, 5) 2*x0*x1*x2*x3/5
+exact free coordinates: [(((0, 4), (0, 5), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5)), (np.int64(0), np.int64(1), np.int64(2), np.int64(2))), (((0, 4), (0, 5), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5)), (np.int64(0), np.int64(1), np.int64(2), np.int64(3))), (((0, 4), (0, 5), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5)), (np.int64(0), np.int64(1), np.int64(4), np.int64(4))), (((0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (2, 5), (3, 4), (3, 5), (4, 5)), (np.int64(0), np.int64(0), np.int64(0), np.int64(1))), (((0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (2, 5), (3, 4), (3, 5), (4, 5)), (np.int64(0), np.int64(0), np.int64(3), np.int64(4)))]
+exact nonzero prism directions: [4, 5]
+ordinary master jets [(((0, 4), (0, 5), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5)), (0, 1, 2, 2)), (((0, 4), (0, 5), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5)), (0, 1, 2, 3)), (((0, 4), (0, 5), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5)), (0, 1, 4, 4)), (((0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (2, 5), (3, 4), (3, 5), (4, 5)), (0, 0, 0, 1)), (((0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (2, 5), (3, 4), (3, 5), (4, 5)), (0, 0, 3, 4))]
+particular and null jet matrix [[0, 1/2, 0, 1/2, 0, 0], [0, 0, 1, 1, 0, 0], [0, 0, 0, 1, 0, 0], [1/30, 0, 0, 0, 1/12, 0], [0, 0, 0, 0, 0, 1/3]]
+prism old jet affine matrix: [[-1/30, -1/12, 0], [-1/18, 1/12, 0], [1/45, -1/4, -1/4], [-1/10, 1/4, 1/6], [0, 0, -1/3]]
+nonzero affine prism identity coefficients, RHS: [1, 1, 0, 0, 0] -4/45
+nonzero affine prism identity coefficients, RHS: [1, 0, 2/3, 1, 0] -16/135
+nonzero affine prism identity coefficients, RHS: [4, 0, -4/3, 0, 1] -22/135

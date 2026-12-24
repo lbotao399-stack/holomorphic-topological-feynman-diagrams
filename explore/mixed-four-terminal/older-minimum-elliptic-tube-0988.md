@@ -1,0 +1,5 @@
+# The older physical minimum fold through t=.988
+
+A new curved elliptic-centered tube continues .982–.988. Use the affine K∈[-1,1] coordinate of k=t/(1+t), and z-center endpoints .96472,.97500 plus −.00012(1−K²), phase endpoints −13.431,−16.05 plus .228(1−K²)+.054 K(1−K²). Transverse halfwidths are .000055 in z and .11 in ξ. The phase weight is exp(−λ(K)ξ), λ=(13647−1167 K−124 K²)/200000. At t=.982 the new section is wholly nested in the old endpoint section, with unchanged centers and smaller widths; this identifies its double zero with the previously named one.
+
+Exact checker EXIT 0. The elliptic-centered scalar recurrence is the already independently validated complementary master method, and the weighted Taylor/Horner trim error was <7.84e−33. All strict fences establish one ordinary phase minimum double zero for each t in the tube, decreasing ratio derivative b'(t)<0, and C>0 as before. The smallest phase-derivative margin was >7.22e−11 against 1e−12 guard. No total-real-root counts or overlapping identification with the now quantified α≤.010 endpoint follow. The new finite terminal section has α≈.025.

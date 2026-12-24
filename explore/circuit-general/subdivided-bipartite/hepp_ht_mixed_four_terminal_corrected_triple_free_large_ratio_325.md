@@ -1,0 +1,12 @@
+# All-pin no-triple region extends down to b=13/4
+
+The correct physical source has no finite real zero of multiplicity ≥3 for **every b≥13/4 and every 0<t<1**. This improves the independently corrected b≥4 bound by five continuous ratio slabs. The isolated actual triple near b=2.969772 falls outside this bound.
+
+Use b slabs [3.25,3.30], [3.30,3.40], [3.40,3.50], [3.50,3.75], [3.75,4], with corresponding t seams .735, .722, .705, .672, .600. Each entire high-pin chart above its seam has G'(-3/2)>0. Each entire low-pin chart below its seam has G(-1/2)>0>G''(-1/2). These are exact polynomial Bernstein signs on the continuous charts, not phase samples used to infer a sign between phases; no such inference is needed. The ratio slabs overlap at their edges and each seam is included on both sides.
+
+The replay derives the physical raw numerator directly from the finite rectangular V_j, multiplies its common sqrt(1−qx) into the denominator (1−qx)^(-3/2) with a compensating (1−qx)^2 factor, and asserts the symbolic identity with the independently shifted p_j formulation. It evaluates the degree-32 phase and degree-96 tilt series via their exact rational arcsine/uniform moments, including the required (2m+1) tilt multiplier. Since q≤17/26, all tests have an explicit combined absolute Taylor error smaller than 10^(-6). The signed truncated expressions are certified by integer tensor Bernstein arithmetic after separate affine transformations of the reciprocal ratio z=1/b and k=t/(1+t). The replay passes all fifteen tests.
+
+In this range the density is strictly decreasing. At C≤0 strict concavity is enough. At C>0 the signed Laplace curvature transform has one positive-to-negative change, and G' is negative at both separated tails. Thus a positive G' sample forces two simple stationary points and excludes a triple. The low-pin curvature/value sample excludes a triple differently: a stationary inflection would maximize G' at zero and force G to decrease through its triple zero; negative curvature places the test phase after the putative triple, where G would have to be strictly negative, a contradiction. This covers the entire finite pin axis on each slab. The earlier b≥4 result covers larger ratios; nothing here claims uniqueness or global connectedness of ordinary finite folds.
+
+
+[Exact replay](hepp_ht_mixed_four_terminal_corrected_triple_free_large_ratio_325_replay.py).

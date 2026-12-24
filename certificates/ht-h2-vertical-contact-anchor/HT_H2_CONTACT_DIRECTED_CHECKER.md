@@ -1,0 +1,11 @@
+# Directed checker design for the one-dimensional anchor contact
+
+The checker accepts the exact polynomial packet with SHA-256 88fa23e3a7b1ed79c2473fe654c2c3f868749552e98a4922ae66eb69260b3136. It prints both channels, the Euler master, and their combined complex interval, all as integer dyadic endpoints with denominator 2^80. No floating-point arithmetic is used. This version is staged, not yet run.
+
+    python ht-h2-contact-anchor-directed.py ht-h2-contact-anchor-packet-v2.json 1024
+
+On each cell of q in [0,1/2] and [1/2,1], propagate an outward dyadic rectangle through the one-dimensional formula with sign +1 and -1 respectively. At the anchor s=2q-1, U_1=s/4-i/4 and W_res=-s/2+sign*(3/2)*sqrt((1+s²)/2)-i/2. Their imaginary parts are strictly negative on the chosen branches. The principal square root therefore gives the same root as the vertical transported branch at those evaluation points; the compiler coefficient s^n W^k uses W_res at the pole, not the slit-crossing coordinate. The V denominator is W_res^6 sqrt(W_res) and the U denominator is U_1^7 sqrt(U_1). The factor -sign*pi/[(3/2)*(k-13/2)] is included directly and dq remains the variable. The common contact is one joint, with no extra reflection factor.
+
+The master is separately integrated on u in [0,1] as 1/sqrt(1+2 i u²) using the germ whose value at zero is one. The only irrational arithmetic otherwise is square root, enclosed by integer square-root rounding, and pi, enclosed via Machin's formula with two exact alternating arctangent brackets. Interval widths include both dependency and arithmetic rounding.
+
+For each cell the output box encloses the value pointwise throughout the cell. Its width multiplied by cell length is therefore an explicit enclosure for the integral error relative to any chosen representative in that cell; equivalently the midpoint of the final integral box has error bounded by half its width in each component. There is no untracked quadrature or interpolation remainder. If both component boxes contain zero, no nonzero conclusion is recorded, even when approximate values suggest one. A runtime assertion failure (for example an interval denominator losing separation at a coarse grid) is a failed run, not an inferred sign. Increasing cells or using tighter directed Taylor rules would require a separately authorized run.

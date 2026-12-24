@@ -1,0 +1,20 @@
+# One actual opposite DD label has no centered Gaussian sign reversal at any width
+
+With DD ears, exterior N,N,D and γ=+ calibrated original orientations, the actual core **(D,N,N,N,D,N)** has a strictly negative original physical centered Gaussian response for **every L/A>0**. For the other core (D,D,D,D,N,N), this proof also extends the certified broad endpoint to L/A≥19/50; its centered gap after the previous narrow certificate is (1/9,19/50). No off-center claim is made.
+
+The label-specific step is essential: let H be the canonical swapped DD mixed term with sign(b) sign folds calibrated as in OPPOSITE_CHORD_BROAD_MIXED_NATIVE_SIGN_OBSTRUCTION.md. Its far coefficient is +2/231, by the positive weighted coarea computation in DD_RANK5_OPPOSITE_CHORD_EXACT_FAR_COEFFICIENTS.md. The already oriented γ=+ physical label (D,N,N,N,D,N) has far coefficient −52/693, so its full Fourier expression is exactly −E−2H (the two possibilities differ by 8/231 at that endpoint; the audited direction supplies the same coefficient signs for all widths). The other is −E+2H. For −E−2H only the negative adverse covariance-sector cap for H applies. The physical scale factor always has positive sign.
+
+## Three ingredients for the full centered screen
+
+Let d=L/A. In the previous inverse normalization, active at d≤.15 is at least its lower positive integral with p_tent(9/(100w)), replacing the old p_tent(1/(15w)); this follows by the same tent Jensen, because (3/5)d≤9/100. The 1024-cell exact bound is .01926, larger than twice the already directed negative adverse inverse cap .00781. This covers all 0<d≤.15 for the named −E−2H label, without extrapolation from a small-ratio sign.
+
+For the middle, normalize instead by original exterior mass 5/48 and use the exact attenuation H_d(w)=(24/5)∫ p_tent(x) exp(−(wx/d)²)dx. Pointwise
+   0≤H_d(w)≤min(1,(108/25)d/w),
+using the already established inverse Gaussian expression H_d= (12√π/5)(d/w) E[p_tent(d|Z|/w)] and the bound √π<9/5. At each native shape keep only the appropriate bare or Wick adverse sector; each term's weighted contribution is bounded by the smaller of its own broad cap and (108/25)d times its own inverse cap. The separate formulas are those of OPPOSITE_DD_CENTRAL_TO_BROAD_MARKER_NEGATIVE.md and OPPOSITE_DD_NARROW_MARKER_NEGATIVE.md. This new pointwise minimum is applied before native averaging. For all d in each of the following intervals, use the mixed cap at the larger d and active lower at the smaller d:
+   [.15,.17]: active >.01206, negative mixed <.00591;
+   [.17,.19]: active >.01329, negative mixed <.00651;
+   [.19,.21]: active >.01442, negative mixed <.00700;
+   [.21,.23]: active >.01546, negative mixed <.00740.
+Every comparison active >2 mixed is strict.
+
+Finally, active for d≥.23 exceeds .01642, while the earlier width-independent negative mixed cap is <.008. This covers all remaining widths for −E−2H. For the other sign, active for d≥.38 exceeds .02167, while the width-independent positive mixed cap <.01076 now suffices. Its d≤1/9 range was proved independently. These active and middle-region attenuations are integrated by positive rectangular bounds, not a single global Gaussian Jensen: split the exterior variable x∈[0,1/2] into 32 boxes, use the exact mass of p_tent and the worst exponential argument in the box, and obtain a lower exp(−X) via the rational value (1−X/256)^256 for 0≤X≤256 or zero otherwise (fixed-point multiplication rounded down). This lower is placed inside the exact 1024 positive active angle boxes. The mixed replay uses the same existing native upper at 96×192 cells with 16-step phase interval. All raw directed comparisons above are checked by the companion standalone BigInt replay. The proof concerns the original complete centered amplitude, not a moment, an endpoint, or a broad-limit-subtracted signal.

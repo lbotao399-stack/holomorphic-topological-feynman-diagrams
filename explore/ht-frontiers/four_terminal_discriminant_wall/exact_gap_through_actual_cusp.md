@@ -1,0 +1,23 @@
+# The all-t finite discriminant gap ends exactly at the actual cusp
+
+**The closed-on-the-left ratio corridor 500/201 ≤ b < b_c contains no physical finite real multiple root for any 0<t<1. At b=b_c, the only parameter t with a finite real multiple root is the actual t_c, and that root is the certified triple.** At ratios immediately above b_c ordinary minima and maxima issue from the actual cusp. The global t-fiber restriction, rather than only a local cusp statement, makes b_c the first ratio at which the finite real discriminant is met from this proven gap. No statement is implied for unrelated ratio regions to the left of 500/201.
+
+The earlier exact gap reached b=50/17. The new shorter coupled cone replay covers 50/17≤b≤2.965, .60≤t≤.94, and the existing endpoint sectors cover the remaining t values. Its right phase fence has strictly negative G′ and G″. The left fence uses verified strict alternatives (curvature positive and slope negative; or value negative with positive slope or curvature), which exclude any multiple zero at lower phase by the one-turn slope shape. On the central compact phase interval the exact boxes exclude simultaneous F_s and D=F_s,xi−F_s zero by the signs of the two functions or a rational cone combination. The common physical raw kernel is checked symbolically; the individual uniform enclosure error is <5.932×10⁻¹⁴, verified with exact rational arithmetic. The shorter run closes using 46 left and 52 central boxes. An independent longer range [50/17,2.969] also replayed successfully (46 left, 112 central boxes), but is unnecessary for the package.
+
+The rest of the proof uses the exact gate and near-cusp exterior-t replays, as follows.
+
+
+Let the actual physical finite triple have pins (b_c,t_c) and phase xi_c; its independently certified max-norm radius-10⁻⁸ center is (2.96977201305827,.778816949895499,−1.47889027682819). For every 2.965 ≤ b < b_c and 0<t<1 the corrected physical profile has no finite real multiple root. At b=b_c the only pin with a finite real multiple root is t=t_c, and that root is the unique exact triple. Both ordinary local folds issue toward larger b. This assertion classifies the complete t fiber in this range; it is not merely a local prepared-cubic claim.
+
+Use the published proof of the stationary-inflection gate on b∈[2.965,3.015], t∈[.768,.782] and its continuation in t through .8. For each fixed b in this interval denote the inflection phase of G by I(b,t), its unique maximal slope by A(b,t)=G′(I), and the threshold A(b,t_g(b))=0 by t_g(b). Throughout the gate fence, A_t>0. Its height H_g(b)=G(b,t_g(b),I(b,t_g(b))) is strictly increasing in b and equals zero at b_c; below b_c it is therefore strictly negative.
+
+* In .768≤t<t_g(b), the maximal G′ is strictly negative, so there are no stationary roots.
+* At t=t_g(b), the only stationary phase is I and the profile value there is H_g(b). For b<b_c it is nonzero; for b=b_c, the unique threshold point coincides with the certified actual triple.
+* For t_g(b)<t≤.8, the published phase fences place the unique strict local maximum at phase in (−1.68,0). Its height strictly decreases with t, because the motion of its phase drops out at stationarity and the exact published G_t bound is negative there. The height tends to H_g(b) as t decreases to the gate (the two stationary phases coalesce at I with positive/negative phase-slope fences). Therefore the maximum height is strictly negative for every b≤b_c in this chart. Any other stationary point is the local minimum and lies strictly below that maximum, so neither can be a multiple root.
+
+A new exact exterior-t replay verifies no multiple roots for 2.965≤b≤2.971 on .60≤t≤.768 and .8≤t≤.94, with all phases included by the one-turn derivative and exterior fences. Existing low/upper proofs handle 0<t≤.60 and .94≤t<1. These overlapping strips cover the complete t domain at the stated ratios. The positive determinant and b″>0 from the local cusp orientation give two actual ordinary folds with b>b_c arbitrarily close to b_c. The certified bridge above joins this [2.965,b_c] result to the existing lower gap.
+
+Dependency proofs are the actual finite versal triple and orientation, the cusp-to-distant-maximum gate proof and its two exact sign replays, the low-middle/upper no-fold predecessor sectors, and the new exterior-t replay.
+
+
+Exact new replays: [ratio bridge](verify_exact_cusp_ratio_bridge.py) and [exterior phase fences](verify_actual_cusp_exterior_t_fences.py). See also the [previous wide gap](wide_real_discriminant_gap_to_50_over_17.md) and [quantitative opening](actual_cusp_quantitative_onset.md).

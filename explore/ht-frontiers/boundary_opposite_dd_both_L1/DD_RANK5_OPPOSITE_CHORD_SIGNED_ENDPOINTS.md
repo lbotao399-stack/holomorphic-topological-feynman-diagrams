@@ -1,0 +1,28 @@
+# Both actual opposite-chord DD branches have negative leading ratio endpoints
+
+Take opposite core chord bits α≠β with both DD ears, original exterior N,N,D and positive active calibration. For example γ=+ gives cores (D,N,N,N,D,N) and (D,D,D,D,N,N), in the standard core order. Both have strictly negative leading folded-ratio density coefficients at small and large physical w=|old1/old0|:
+  f(w)=C_- w²+o(w²) as w↓0 with C_-<−.007,
+  f(w)=C_+ w^−3+o(w^−3) as w→∞ with C_+<−5/231.
+No intermediate density sign, signed inverse-tail sign, or general old marker sign is claimed. In particular negative small-ratio density does not decide the sign of the finite total inverse moment because its integral near zero is finite. As a physical corollary at fixed A,L and sufficiently displaced centered coordinate ξ, the original tents have negative Gaussian response with the established far-displacement asymptotic (7√π/3840) C_+ A²L/|ξ|³.
+
+## Opposite chart and direct small endpoint
+
+The physical Fourier formula is −E_DD±2K_DD. The doublet old image {12,23} is switched at passive old2 to a native reflection on 02, then relabeled with native x=old0,y=old1 as audited for the opposite NN endpoints. Canonical K carries the same positive native time density and Wick 1−l x², but the computational folded sign is old0, so the DD ear in the swapped canonical radial convention is sign(x)[f(x+y)−f(x−y)] up to the known common orientation. In this proof the absolute of K endpoint coefficients is bounded, so no assignment depends on that global sign. The two physical e=−1 cores follow exactly from the rank-five parity formula.
+
+For physical w=|y/x|↓0 put d_g=√(Var x/Var y), Δ=1−q², q=d_g c with c=|1−2y_native|, and ell=l Var x. The swapped DD folded Gaussian sign difference is linear in w and the derivative ear is linear in w, giving the actual conditional coefficient
+  sgn(b)·[4 q d_g² sqrt(Δ)/π] [M_2(a)−4 ell Δ M_3(a)] ,
+where a=P/α=d_g^−2≥1 and M_m(a)=2 E[a p sqrt(Z)/(Z+a p)^(3/2)] for Z~Gamma(m,1),p~Gamma(4,1). The coefficient formula follows from the same two real Gaussian sign folds as the already proved ratio endpoints: the radial interpolation supplies Gamma shape 2 bare, 3 Wick; the quotient W/w is uniformly bounded and its pointwise derivative tends to the stated M. Native domination uses the reciprocally paired precision bounded below by c(1+1/R) and the finite time mass; no conductance cutoffs are imposed.
+
+At m=2, M_2(a)≤M_2(1)=(16/13)F_2(1) for a≥1. Indeed U=ap/(Z+ap) has increasing density likelihood ratio in a; after weighting by U sqrt(1−U) its mean at a=1 is exactly 2/3, and the derivative of M has the sign of the subsequent weighted 1−3U/2 average. Also M_3(a)≤(5/4)M_2(a) by comparing the Γ(2) derivative-ear weighting divided by sqrt(Z) (which decreases with Z) to the sqrt(Z)-tilted Gamma(5/2), whose squared-radius mean is 5/2; the extra Gamma normalization ratio is 1/2. Consequently the absolute bracket is at most M_2(1) max(1,5 ell−1). An exact 128×256 positive native shape calculation, using the same directed conditional phase bounds and simple monotone d_g and ell corners, gives
+  ∫K c d_g³ max(1,5 ell−1)<.016015
+(the strict directed upper rational is 31484937481680/1966080000000000). Dropping sqrtΔ from the prefactor gives the mixed upper needed. The pure active small-ratio coefficient is exactly (5/96)·M_2(1)=320/9009, using its exact bare marginal 5w/96 and precision a=1 at the pin. Use π>25/8 in the mixed prefactor. Subtract twice the absolute mixed bound from that active positive coefficient: the rational result exceeds .007, which proves the required negative signed endpoint for either opposite-chord label.
+
+## Exact coarea pin law bounds the other ratio endpoint
+
+For physical w=|y/x|→∞, the mixed chart pin is x=0 and the DD swapped ear has positive limiting sum 2f(|y|) on one sign branch. The two Gaussian sign branches have opposite signs, so their conditional density difference has a linear ratio coefficient proportional to b. At x=0 the Wick factor is one, native radial rate k=α/R and ear argument a=1; hence the absolute far coefficient is
+  |K_C+|=(16 F_2(1)/π)·|∫K (√R/α)(b/α)|.
+Normalize the coarea positive mass I_N=∫K√R/α=25π/3072 from the exact NN pin identity (same canonical positive weights). If u∈[0,1] is the auxiliary radial fraction obtained by integrating R at fixed t and deletion conductance variable, its law is Beta(5/2,5/2); explicitly u=(W+t²)R/(1+t²R), W≥tl. Then b/α=1−2t u/(W+t²). Write v=tl/W∈(0,1); the conditional u average is c(v)=l(1−v)/(l+t v)≥0. The remaining conditional v law at fixed t is proportional to
+  v²(l+t v)^−5/2 G_0(t+l v),  G_0(s)=Φ(s)/s^(3/2),
+with the independent factor dt/sqrt(tl). This follows by the same Beta substitution in the native coarea integral. Since c(v) decreases and G_0(t+l v) increases, the c-average is no greater than the average under g(v)=v²(l+t v)^−5/2 alone (two-copy covariance identity). Now
+  [v(1−v)g(v)]'/g(v) = 1/2−3v/2+5c(v)/2.
+Total derivative integrates to zero, so E_g c=(3 E_g v−1)/5. Relative to Beta(3,1), the weight (l+t v)^−5/2 is decreasing, whence E_g v≤3/4 and E_g c≤1/4. Thus 0≤∫K (sqrt R/α)(b/α)≤I_N/4. This proves |K_C+|≤25/1386. The active exact far coefficient 40/693 leaves strictly more than 5/231 after subtracting twice the mixed absolute cap (strict as t>0). Uniform native endpoint domination is the same as the direct small-x/y sign-fold estimate previously proved: coarea precision at x=0 is α/R, paired Gaussian difference scales with the covariance, and the absolute majorant is C sqrt(R) with integrable native K moment. This completes both opposite DD far signs without calculating the signed mixed coefficient exactly.

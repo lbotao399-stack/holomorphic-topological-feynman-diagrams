@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "theorem": "Both calibrated opposite NN absolute ratio densities are pointwise strictly negative for all w>0. Uniform w|f(w)|<=4 gives finite strict old1 density at every u!=0 under any nonnegative nonzero L1 scalar old0 exterior.",
+  "commonDirectCoverage": [
+    [
+      "0",
+      "1/5",
+      "direct near"
+    ],
+    [
+      "3/16",
+      "1",
+      "independent signed joint radical"
+    ]
+  ],
+  "cubicReciprocalVCoverage": [
+    [
+      "0",
+      "1/2"
+    ],
+    [
+      "1/2",
+      "81/100"
+    ],
+    [
+      "25/32",
+      "1"
+    ]
+  ],
+  "quarticReciprocalVCoverage": [
+    [
+      "0",
+      "1/8"
+    ],
+    [
+      "1/8",
+      "1/2"
+    ],
+    [
+      "29/64",
+      "5/8"
+    ],
+    [
+      "39/64",
+      "3/4"
+    ],
+    [
+      "3/4",
+      "25/32"
+    ],
+    [
+      "25/32",
+      "1"
+    ]
+  ],
+  "dependencies": [
+    {
+      "basename": "OPPOSITE_NN_ALL_RATIO_DIRECT_JOINT.md",
+      "kind": "result",
+      "scope": "Main theorem, direct formula and uniform transformed-kernel proof."
+    },
+    {
+      "basename": "OPPOSITE_NN_SMALL_RATIO_DIRECT_REPLAY.js",
+      "kind": "code",
+      "scope": "Prior direct negative ratio below .2; overlapping near proof.",
+      "execute": "node OPPOSITE_NN_SMALL_RATIO_DIRECT_REPLAY.js"
+    },
+    {
+      "basename": "OPPOSITE_NN_SHIFTED_DENSITY_AND_NEGATIVE_NEIGHBORHOODS.md",
+      "kind": "result",
+      "scope": "Historical audit of pointwise f(w)<−.0134 on 0<w≤1/5, and exact ratio pushforward normalization."
+    },
+    {
+      "basename": "OPPOSITE_NN_ALL_RATIO_DIRECT_JOINT_QUARTIC_REPLAY.js",
+      "kind": "code",
+      "scope": "26 fully outward direct cells [3/16,1], no Gaussian masks.",
+      "execute": "node OPPOSITE_NN_ALL_RATIO_DIRECT_JOINT_QUARTIC_REPLAY.js"
+    },
+    {
+      "basename": "OPPOSITE_NN_CANCELLATION_ANALYTIC_FAR_35_OVER_8_REPLAY.js",
+      "kind": "code",
+      "scope": "Quartic reciprocal v≤1/8, latest exact addendum.",
+      "execute": "node OPPOSITE_NN_CANCELLATION_ANALYTIC_FAR_35_OVER_8_REPLAY.js"
+    },
+    {
+      "basename": "OPPOSITE_NN_CANCELLATION_ANALYTIC_FAR_8_REPLAY.js",
+      "kind": "code",
+      "scope": "Reused native c² moment only.",
+      "execute": "node OPPOSITE_NN_CANCELLATION_ANALYTIC_FAR_8_REPLAY.js"
+    },
+    {
+      "basename": "OPPOSITE_NN_CANCELLATION_POINTWISE_RECIPROCAL.md",
+      "kind": "result",
+      "scope": "Intermediate reciprocal pointwise comparisons."
+    },
+    {
+      "basename": "OPPOSITE_NN_CANCELLATION_POINTWISE_RECIPROCAL_REPLAY.js",
+      "kind": "code",
+      "scope": "Quartic v∈[1/8,1/2].",
+      "execute": "node OPPOSITE_NN_CANCELLATION_POINTWISE_RECIPROCAL_REPLAY.js"
+    },
+    {
+      "basename": "OPPOSITE_NN_CANCELLATION_POINTWISE_RECIPROCAL_TO_FIVE_EIGHTHS_REPLAY.js",
+      "kind": "code",
+      "scope": "Quartic v∈[29/64,5/8].",
+      "execute": "node OPPOSITE_NN_CANCELLATION_POINTWISE_RECIPROCAL_TO_FIVE_EIGHTHS_REPLAY.js"
+    },
+    {
+      "basename": "OPPOSITE_NN_CANCELLATION_POINTWISE_RECIPROCAL_TO_THREE_QUARTERS_REPLAY.js",
+      "kind": "code",
+      "scope": "Quartic v∈[39/64,3/4].",
+      "execute": "node OPPOSITE_NN_CANCELLATION_POINTWISE_RECIPROCAL_TO_THREE_QUARTERS_REPLAY.js"
+    },
+    {
+      "basename": "OPPOSITE_NN_CANCELLATION_POINTWISE_RECIPROCAL_TO_TWENTY_FIVE_THIRTY_SECONDS_REPLAY.js",
+      "kind": "code",
+      "scope": "Quartic v∈[3/4,25/32].",
+      "execute": "node OPPOSITE_NN_CANCELLATION_POINTWISE_RECIPROCAL_TO_TWENTY_FIVE_THIRTY_SECONDS_REPLAY.js"
+    },
+    {
+      "basename": "OPPOSITE_NN_CANCELLATION_POINTWISE_RECIPROCAL_ENDPOINT_RADIAL.md",
+      "kind": "result",
+      "scope": "High-v radial method, pointwise strip proof and endpoint calibration."
+    },
+    {
+      "basename": "OPPOSITE_NN_CANCELLATION_POINTWISE_RECIPROCAL_ENDPOINT_RADIAL_REPLAY.js",
+      "kind": "code",
+      "scope": "Quartic v∈[25/32,1].",
+      "execute": "node OPPOSITE_NN_CANCELLATION_POINTWISE_RECIPROCAL_ENDPOINT_RADIAL_REPLAY.js"
+    },
+    {
+      "basename": "OPPOSITE_NN_EXTERIOR_POSITIVE_TAPER_CONE_NATIVE_TV_REPLAY.js",
+      "kind": "auxiliary code",
+      "scope": "Only its first exact ratio-TV proof is used for the L¹ bound (later Gaussian scalar assertions irrelevant).",
+      "execute": "node OPPOSITE_NN_EXTERIOR_POSITIVE_TAPER_CONE_NATIVE_TV_REPLAY.js"
+    },
+    {
+      "basename": "README.md",
+      "kind": "result",
+      "scope": "Combined all-ratio theorem, pointwise L¹ exterior consequence and exact interval overlap."
+    },
+    {
+      "basename": "OPPOSITE_NN_ALL_RATIO_DIRECT_JOINT_CUBIC_REPLAY.js",
+      "kind": "code",
+      "scope": "Cubic fully outward w∈[3/16,1], opposing mixed sign.",
+      "execute": "node OPPOSITE_NN_ALL_RATIO_DIRECT_JOINT_CUBIC_REPLAY.js"
+    },
+    {
+      "basename": "OPPOSITE_NN_CUBIC_GLOBAL_DENSITY_REPLAY.js",
+      "kind": "code",
+      "scope": "Cubic reciprocal v≤1/2.",
+      "execute": "node OPPOSITE_NN_CUBIC_GLOBAL_DENSITY_REPLAY.js"
+    },
+    {
+      "basename": "OPPOSITE_NN_CUBIC_POINTWISE_RECIPROCAL_EXTENSION_REPLAY.js",
+      "kind": "code",
+      "scope": "Cubic v∈[1/2,.81].",
+      "execute": "node OPPOSITE_NN_CUBIC_POINTWISE_RECIPROCAL_EXTENSION_REPLAY.js"
+    },
+    {
+      "basename": "OPPOSITE_NN_CUBIC_POINTWISE_RECIPROCAL_ENDPOINT_RADIAL_REPLAY.js",
+      "kind": "code",
+      "scope": "Cubic v∈[25/32,1], fully outward negative mixed endpoint.",
+      "execute": "node OPPOSITE_NN_CUBIC_POINTWISE_RECIPROCAL_ENDPOINT_RADIAL_REPLAY.js"
+    }
+  ],
+  "notes": "Run each mapped code entry locally with Node.js. The native and image calibration is unchanged from the original opposite-NN global-sign proof."
+}

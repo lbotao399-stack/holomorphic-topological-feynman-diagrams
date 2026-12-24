@@ -1,0 +1,11 @@
+# Adaptive reciprocal triangle bridge: tail and scope
+
+The label is the physical quartic-cancellation opposite NN branch (N,N,N,N,D,N) with NN ears and the original N,N,D exterior tents. This note concerns centered displacement density at s=|u|/A (not Gaussian smearing). All bridge slabs below s=1 remain reciprocal only: support of the test enforces w≥2s≥339/250>1. The retained native integration uses the signed exact radial primitive, independent geometry per shape box, and exact signed endpoint selection for the positive decreasing physical tent factor on each displacement slab.
+
+For s≥339/500 support is v≤250/339<3/4, so the coarea ray quadratic obeys Q≥(1−v)²≥1/16 and |F|≤2Q^(−3/2)≤128. The last geometric native cell is refined in z to 1−2⁻⁴⁸. This leaves t=1−z²<2⁻⁴⁷. The existing exact native estimate ∫ K_native sqrt(G)≤(5/2)sqrt(2⁻⁴⁷)<1/4,000,000 makes the mixed omitted strip strictly <3×10⁻⁷, since 4 rays-and-lengths × 128 × .1 × 7/[960(339/500)^3] < 1.2. The mixed term carries physical multiplicity 2, so the final subtraction loses at most 6×10⁻⁷.
+
+The refined shape bounds use the monotone range t=1−z² rather than the product of two separately bounded factors, and 4y(1−y)=1−(1−2y)² as the correlated exact square. The final clean replay uses only the global bare fallback 2 and omits the optional shape-scaled fallback. No monotonicity of the actual amplitude is asserted. 
+
+## Bridged interval certified
+
+All 32 slabs in the connected rational partition [0.678,0.680] plus the consecutive width-.01 slabs through 0.99 passed. The standalone sibling replay regenerates all 32 exact active and retained-mixed rational bounds and checks the strict inequalities by integer cross-products; the clean rerun confirmed every slab. The smallest observed pre-tail gap is at [0.98,0.99], where the exact active lower is 2935399302/10240000000000 and the retained mixed upper is 1300439874722951479201916720062136320/9507379501711720511225274040320000000000. The proved uniform result is **4Aρ < −10⁻⁵ for 0.678≤|u|/A≤0.99**. This joins the prior inner and reciprocal pocket certificates, yielding pointwise strict negativity for all **0<|u|/A≤1.12** (and separately for |u|/A≥50). Neither the unresolved (1.12,50) region nor any general off-center Gaussian claim is filled by the new bridge.

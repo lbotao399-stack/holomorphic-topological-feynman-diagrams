@@ -1,0 +1,10 @@
+# Explicit inward fold comparison and continuation at the four-terminal endpoint
+
+Write z=1/b. The certified time-phase box is [0.8150,0.8153] times [-7.15,-6.90]. The two following statements concern only this box and the same identifiable stationary branch as the [endpoint witness](../ht-four-terminal-endpoint-fold-8151298/README.md).
+
+- On z in [5/6,50003/60000], equivalently b in [60000/50003,6/5], each ratio has exactly one transverse fold in the box. Its time is strictly decreasing in b, and its endpoint value at b=6/5 is enclosed by (0.8151297,0.8151298).
+- On the wider z interval [5/6,10001/12000], equivalently b in [12000/10001,6/5], no ratio strictly inward has a fold earlier than the endpoint fold in this box. Existence of a later fold inside the wider box is not claimed.
+
+The closed z,k,xi coefficient enclosure verifies strict phase curvature and opposite boundary phase slopes, so a unique stationary phase minimum is defined throughout the time-ratio domain. At this minimum the time and z derivatives are simply H_t>0 and H_z<0. The former follows from H_k>0 and dk/dt>0. The latter uses (1+z)H_z=kH_k+J, with J compiled from the differentiated numerator combination described in the endpoint certificate, so no change of the angular exponent or moment representation is needed. The earlier reference sample is strictly negative over both strips. On the narrower strip the entire later face is strictly positive, proving existence, uniqueness and transversality at every ratio. On the wider strip monotonicity in z alone gives the exclusion up to the endpoint's first fold in this box. None of these facts excludes a different earlier branch, or an event outside the certified time-phase box.
+
+Run `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -u check.py` with Python, NumPy and SymPy. The audit uses only the six successful larger-strip predicates; it requires all seven narrower-strip predicates. The isolated replay and its exact lower floors are in [check.log](check.log).

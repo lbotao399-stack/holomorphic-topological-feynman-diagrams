@@ -1,0 +1,17 @@
+# An explicit short-wall overlap with the actual two cap boundaries
+
+Fix the single-star ordinary wall, one open-edge coordinate z0>0, and incoming/outgoing fiber faces x=0 and x=X=sigma z0, with fixed small sigma>0. Use the same compatible signed holomorphic density from the short-detour construction, and parameters close to the simple wall. For r=y>0 with r/z0 sufficiently small, put c=b/z0 and b/a=-kappa+i eta. The normal coordinate and its exact boundary values are
+```
+D=(1+c r)x+(b/a)r,
+D_in=(b/a)r,
+D_out=(1+c r)X+(b/a)r.
+```
+The zero x_*=-(b/a)r/(1+c r) obeys |x_*-kappa r|<=C(|eta|+r/z0)r. Since kappa stays in a fixed compact positive interval, shrink the parameter and scale ranges so Re x_*>kappa_min r/2 and Re x_*<X/2. Also 1/2<|1+c r|<2. Then for a fixed sufficiently small d>0 the normal disk |D|<d r lies entirely within the vertical strip 0<Re x<X of the physical fiber. It is a legitimate puncture chart without moving either cap boundary.
+
+The signed density is holomorphic in a larger normal disk |D|<R sigma z0, with R chosen to cover both cap values and the smaller disk; this follows by taking the edge neighborhood and sigma small so the complementary star stays nonzero. The short chart and larger cap transport chart can both use their exact odd Laurent primitive about D=0. Their overlap contains the full punctured disk 0<|D|<d r. Its lift under z²=D is 0<|z|<sqrt(d r), connected and invariant under z->-z. More generally for a connected base overlap in D!=0, the lifted overlap is connected if and only if a loop in the base overlap has odd winding around zero: lift that loop and check whether it exchanges the two sheets. In the present disk the circle about zero has that property.
+
+The two positive-r primitive forms have the same dTheta, the same r projection, and are odd on this connected lifted overlap. Their difference f dr is closed, so f is constant on the lifted fiber, and oddness forces f=0. Thus the constants vanish exactly on this short-to-larger overlap. Both actual cap values can be reached along the respective paths in the larger chart on their prescribed lifts, so this agreement introduces no extra constant into the endpoint formula. It does not declare those two cap primitive values equal or force their difference to vanish.
+
+By contrast, a small outgoing cap chart |D-D_out|<c X lies in Re D>0 when r/z0 is sufficiently small and c is fixed sufficiently small. Every loop in it has zero winding; its lift splits into two copies. If a primitive is obtained there only by integrating from the outgoing cap and setting its value at that cap to zero, its difference from the continued odd primitive is the exact constant -P(r,z_out) on that sheet, and the opposite constant on the opposite sheet. It vanishes only if that endpoint value is zero, which is not established for the actual signed sum. If instead the cap chart inherits the odd primitive by continuation from the connected overlap, the constants are already fixed and no new term is allowed. This comparison shows precisely what cap normalization would have to be matched; it is not a proof of a jump in a global integral.
+
+All statements concern positive r and a single-star open-edge chart, with the previously verified small-cap bounds when taking specified endpoint limits. They do not cover a changed tangential projection, a doubled-star target chart, a nonholomorphic regulator, or an identification of the physical Gaussian contour. No computation or publication is involved.

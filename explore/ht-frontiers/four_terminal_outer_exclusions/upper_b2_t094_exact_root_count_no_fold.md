@@ -1,0 +1,17 @@
+# Exact upper-sector root count: no finite fold for b≥2, .94≤t<1
+
+For every separated finite physical pin with b≥2 and .94≤t<1, the corrected original four-terminal source has exactly one strictly negative simple real phase zero if C>0, and no real phase zero if C≤0. Thus this entire high-pin sector contains no finite fold of any kind. This extends the prior zero-free b≥2,.97≤t<1 result, resolves the finite source count even through the C=0 escape curve in the new upper strip, and is disjoint from the previously identified fold projections. It does not make a claim for b<2 or t<.94.
+
+## Exact Taylor sign across all positive real phases
+
+Use the same normalized physical U_j as the corrected raw kernel identity and q=(1+1/b)t/(1+t). For n≥0, the Taylor coefficient of ξ^n is the exact tilted arcsine integral of x^n B_n(x), divided by n!(n+1), where B_n=Σ_{j≤min(n,3)}(n)_j U_j/x^j and (n)_j is falling factorial. The common tilted kernel is positive. Separate each U_j/x^j into its collision row plus ε times its regular difference, ε=1−2t/(1+t). At n=5+m each B_n component is an exact finite falling-factorial expansion in m. The high Taylor replay proves all collision coefficient polynomials are nonpositive (the zero row is exact), and all four perturbation coefficient polynomials nonpositive pointwise after stripping nonnegative x factors, with strict tested upper bounds; this stronger check covers even 0≤ε≤1/19, so includes .94≤t<1. The expansion uses only nonnegative (m)_r, so the bound applies to all n≥5, not just finite order.
+
+The independent low Taylor replay proves all first five exact integrated moment coefficients strictly negative, and M1−2M0> .00507134 in the fixed positive source normalization on the entire box z=1/b∈[0,1/2], k=t/(1+t)∈[47/97,1/2]. Its binomial moment order is 164 and uniform absolute guard is <2.130×10^−10 (including the doubled derivative combination in the comparison guard). Both high and low replays EXIT 0. Therefore F_s(ξ)<0 for every ξ≥0 and G′(0)>0 for G=e^(−ξ)F_s; G(0)<0 strictly. No positive-phase or t→1 cutoff is hidden in this argument.
+
+## Exact negative-phase topology
+
+The sharp all-pin monotone-density theorem applies throughout b≥2. If C≤0, the density is strictly negative in the open interval and G″<0 globally. Since G′(0)>0, G increases throughout ξ<0 and is below its negative value at 0. Thus there are no real zeros.
+
+If C>0, the density has exactly one positive-to-negative signed change. The regularized curvature integral G″ has exactly one simple positive-to-negative crossing by its opposite end signs and variation diminution. Hence G′ increases to one maximum and then decreases; it starts negative at far-left phase because G∼e^(−ξ)C/|ξ| there, whereas G′(0)>0. Thus exactly one stationary minimum lies in ξ<0. The minimum is negative since G increases from it to the negative origin; before that minimum G is strictly decreasing from a positive far-left tail, so crosses zero exactly once, transversely. There are no other ξ≤0 zeros and no ξ≥0 zeros by the Taylor proof. The count can change by a root escaping to negative infinite phase at C=0, not by a finite fold in this region.
+
+Portable replays: upper_b2_t094_high_Taylor_no_fold_replay.py and upper_b2_t094_low_Taylor_no_fold_replay.py. The known density theorem and opposite far tails come from the corrected physical repository prerequisites. This is not a global component classification.

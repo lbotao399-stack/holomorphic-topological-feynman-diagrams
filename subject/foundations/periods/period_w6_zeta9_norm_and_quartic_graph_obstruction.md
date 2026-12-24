@@ -1,0 +1,25 @@
+# ζ(9) in a genuine wheel scalar table; scoped obstruction to literal quartic plane multipliers
+
+## Actual scalar wheel and positive tower identity
+
+Use the repository lbotao399-stack/holomorphic-topological-feynman-diagrams branch research/ht-kernel-frontiers-20261220. In papers/I_circuits/sections/periods.tex, equation (periods:classical-values), the exact wheel value is I₂(W_n;1)=binom(2n−2,n−1)ζ(2n−3), in the positive logarithmic projective normalization. At n=6, take vertices 0,...,6 with 0 the hub, spokes (0,i) i=1,...,6, and rims (1,2),(2,3),(3,4),(4,5),(5,6),(6,1). This genuine graph has 12 edges and 6 loops, all indices one at q=2; strict positive proper-subgraph margins follow from the primitive wheel test. Independent direct subset enumeration checks all 4094 nonempty proper subsets, minimum margin |F|−2h(F)=1 (48 minimizers), and 320 spanning trees.
+
+The earlier positive single-valued norm at polylog weight 4 has constant C₄=7/2 (B₃=0, same Fourier polynomial as L₃, now sine rather than cosine). Therefore the exact literal wheel period satisfies
+I₂(W₆;1)=252ζ(9)=72∫_ℂ L₄(z)^2 |z|^(−2) d²z/π.
+This uses an actual graph scalar row, unlike a synthetic norm alone; neither a pointwise transformation nor a new wheel-period evaluation is claimed.
+
+For the same scalar core at any q=2+k, multiplication by U^k/U^k gives a genuine positive graph-period tower identity:
+∫ [∏_e t_e] U^k/U^(2+k) d log t
+= Σ_(T₁,...,T_k) I_(2+k)(W₆; 1+Σ_i 1_(E\T_i))
+=252ζ(9).
+Each term is absolutely convergent without regulator: for any edge subset F, a tree uses at most the rank of F edges, so its cotree uses at least h(F) edges of F. Hence the new proper margin is at least the old strict margin one. This avoids expanding an enormous sum. At k=4 it gives a positive quartic in cotree monomials at pole q=6; at k=6 it gives q=8, matching the bare scalar pole level n+2 for six loops in networks.tex. These are scalar wheel periods in the repository's HT reduction framework, not a verified **single physical source coefficient**. The repository explicitly warns that source-support/word restrictions may span less than the full scalar wheel space (periods.tex near the sharp wheel span and networks.tex scalar numerators). A compatible unsubstituted product-forest topology can be made by subdividing the rim edge 23 and marking spoke 01: the resulting 8 vertices/13 edges have six loops, and removing 0,1 leaves one six-vertex interaction tree with seven spokes. But that topological fact does not prove that its source numerator realizes the displayed U^6 polynomial. No such source identity is asserted.
+
+## Obstruction for the literal quartic multiplier in the actual three-star F² sector
+
+Repository source explore/circuit-general/three-by-three-join/EXTRA_HUB_EDGES_ZETA7.md gives the K₃,₃ with two or three extra hub edges triangle-product reduction. After the exact star contractions, a fixed ordinary sector F^n X^pY^r has a globally rational coefficient in z,b (b=z̄), possibly with allowed rational diagonal poles before their reduction. In particular the raw multiplier of a fixed F² log sector is rational; extra hub edges shift ordinary powers of A=zb and B=(z−1)(b−1) and do not introduce a piecewise cutoff |z|=1.
+
+The earlier positive quartic weighted norm uses a nonconstant polynomial W evaluated at x=min(A,A⁻¹). This cannot literally be the rational multiplier of the same F² sector in that actual graph family (or any finite linear combination of such rational plane multipliers). Suppose R(z,b) agrees pointwise with W(min(A,A⁻¹)) on a dense open part of the real plane away from poles. On the unit disk it agrees with the polynomial W(zb), forcing equality as rational functions: under z=x+iy, b=x−iy, a polynomial vanishing on an open real set vanishes identically. On the exterior the same equality now requires W(A)=W(A⁻¹) for all A>1. A nonconstant polynomial cannot satisfy that identity (let A→∞ versus A⁻¹→0). Likewise inversion-pairing any rational R by one-half[R(z,b)+R(1/z,1/b)] stays rational and cannot produce this folded pointwise multiplier.
+
+One might try the globally rational symmetric polynomial extension one-half[W(A)+W(A⁻¹)] instead. This fails as an *absolutely convergent* D²-weighted integral for every nonconstant polynomial W: its magnitude for large A is comparable to A^d, where d≥1 is the degree, while the exact n=1 Bloch–Wigner Fourier mode supplies an angular mean of D² bounded below by a positive constant times A⁻¹(1+log A)². The radial projective measure contributes dA/A, so the absolute integral dominates ∫large A^(d−2)(log A)² dA and diverges, including at d=1. The leading sign of W at infinity may be negative; absolute divergence is the relevant obstruction.
+
+These are precise obstruction statements about a literal folded radial multiplier in the rational F² sector of a named actual graph family and about the naive rational symmetric extension. They do not rule out value-level equalities after angular integration, other polylog sectors or topologies, signed combinations with cancellations, or regulated transformations. No numerical arithmetic or priority claim is made.

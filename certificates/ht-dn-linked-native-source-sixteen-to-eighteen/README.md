@@ -1,0 +1,5 @@
+# Native curvature and one simple peak on the fixed-source interval sixteen to eighteen
+
+At lambda in [16,18] keep the authenticated modes j<=42. For all four required radial fields the omitted absolute bound follows from the first term 18^86*90^5/86! and successive ratio at most (324/(87*88))*(92/90)^5<1/16, giving a bound below 10^-9. The product polynomial uses exact directed Bernstein antidiagonal weights; the omitted-product guard is the tail times the sum of the retained field bounds plus twice the squared tail. At each cell either V is strictly positive or C is strictly negative, which is the needed conditional rather than global log-concavity test.
+
+An independent cold `python3 -IB check.py` matched the exact worker log byte for byte with exit zero: 1,124 visits, 128 positive V leaves and 498 negative C leaves. Thus the [strict confluent physical transfer](../ht-dn-linked-native-source-ten-to-twelve/TP3-audit.md) gives exactly one simple global maximum for every fixed source in this strip. The joined compact range is now 0<lambda<=18, separate from the explicit enormous eventual threshold and with no finite-corridor or signed-observable claim.

@@ -1,0 +1,11 @@
+# Strict negative signed angular mean throughout the quarter-boost band
+
+For the pinned true K5 shape and k=1, the original signed double-circle mean is strictly negative throughout tau in [23/100,27/100]. The exact certified full-band prephase interval is `[-2584260954867709972739034,-2199110834745337327204403]/2^96`. Including the fixed positive true phase gives `[-388852873280808281,-330899464755275023]/2^96`; common positive folded constants remain removed. No sign is inferred between this band and the distinct certified midpoint band or at general shapes.
+
+At these real boosts the displaced disk radius is less than .849, so every normalized anchor Poisson factor is <7. The boundary pair-product identity bounds each vertex row product by one (for the unmarked vertex the largest possible product when its maximum factor M exceeds one is sqrt(M)/2^(3/2)<1). The signed absolute weighted sum is therefore at most six. Separate z and w annuli with outer radii 9/8 and 5/4 give the directed alias cap on the 384×256 grid
+`12[(1208/359)^20/((9/8)^384−1)+(996/245)^20/((5/4)^256−1)]<2·10^-8`.
+It is added outward at each exact algebraic Chebyshev node.
+
+For the centered complex tau disk of radius 7/100, the relative affine denominator slope has magnitude <10: use at the center |L|≥(3/4)(249/1000) and |L'|≤1751/1000. Thus the paired denominator multiplier is at most (10/3)^20; the numerator ratio per power is <17/16. The complex mean is bounded in magnitude by `6(17/16)^10(10/3)^20<4·10^11`. Cauchy interpolation with the 32 exact first-kind nodes on radius .02 then gives remainder at most `(14/5)·4·10^11/5^32 < 5·10^-11`. The DCT normalization and complete 256-panel enclosure use the [same rigorous between-node construction](../half-boost-band/DIRECTED_DESIGN.md) with this altered remainder. The strict sign is the sign of the uniform interval after both error contributions, not an inference from sampled values.
+
+Build with `g++ -O2 -std=c++17 band.cpp -lgmpxx -lgmp -o check`, run `./check --smoke` and then `./check` with a longer runtime budget. The [recorded complete run](band.log) exited cleanly. No conclusion follows for the full fixed-shape radial placement integral or the full graph.

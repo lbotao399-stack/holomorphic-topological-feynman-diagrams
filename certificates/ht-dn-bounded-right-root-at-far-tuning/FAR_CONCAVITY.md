@@ -1,0 +1,31 @@
+# Far-end strict concavity of the terminal source graph
+
+The original fixed compensated Gaussian and source convention are unchanged. Let B(w) be the terminal physical source-zero graph, b_infinity its far limit, t=1/w, and U(b,t)=A(−b,1/t)/t². Write L(b),D(b) as in [the established matched far-layer expansion](https://github.com/lbotao399-stack/holomorphic-topological-feynman-diagrams/commit/16c9c5376dfe8ad30e8a097d4cf4c5df5cf6a8a8). Then for all sufficiently large w the terminal graph is strictly increasing AND strictly concave, with
+`B''(w)= [2D(b_infinity)/L'(b_infinity)] w^(-3)+o(w^(-3))<0.`
+Also the physical partial A_ww at the far roots, with source held fixed for differentiation, is −6D(b_infinity)w^(-5)+o(w^(-5))<0. These statements strengthen the far collar but give no extra finite compact width threshold.
+
+## Complex local form of the matched expansion
+
+To justify a second derivative, use the original reciprocal integral, not differentiation of a real o(t). Put t=r zeta with r>0 real and zeta in the fixed closed disc |zeta−1|<=1/5. All underlying physical integrations stay on their original positive real domains. Use the analytic square-root branch of E=d+t² y in the right half-plane. Re t²>=c r² and |E| is comparable to d+r² y, uniformly on this disc; explicitly Re t² >= ((4/5)^2−(1/5)^2)r²=3r²/5. All positive-to-complex continuation is restricted to r small. The even native Poisson series retains the same pin argument and has shape bounds e^(2|t|z_native), and passive/active ray phases are controlled by e^(2|t|y). The common Gaussian exp(−(1+t²)(y+z_native)) thus leaves radial exponential exp(−(y+z_native)/2).
+
+For the angular Gaussian, with theta real and m=theta+s t(1−theta) for real |s|<=1, the same sector and completing a square give
+Re(y m²/E)>=c_1 y theta²/(d+r²y)−C_1 y r²/(d+r²y).
+Indeed decompose m² into theta², its cross term and the t² term, use Re(1/E)>=c_2/(d+r²y), and absorb the cross by 2theta r<=c_3 theta²+C_3 r². The second negative term is uniformly bounded. Thus all Gaussian and mean/variance derivative envelopes from the real difference proof persist up to universal factors: powers of y m²/E are absorbed by the positive Gaussian bound. For J_E(m), bounds on the straight path from 0 to m follow by scaling m by a real parameter in [0,1], so the same sector inequality controls its primitive; variance variations at real theta are along E=d+s t² y, s∈[0,1], where the Gaussian is never growing. This proves local holomorphy by dominated integration. Angular division at d=0 occurs on a null set and uses the same integrable d^(-1/2) majorants or the scaled difference bounds.
+
+The real matched proof now applies with scaling theta=r² y u near the lower endpoint. The variance-change difference is bounded by C[d^(-1/2)−(d+r²y)^(-1/2)] by differentiating E along the straight segment; the symmetric-mean difference is bounded by C r² y(1−theta)^2(d+r²y)^(-3/2). These give in the layer, after division by r and the angular Jacobian, the common integrable envelope C sqrt(y) min(u^(-1/2),u^(-3/2)), plus C sqrt(y)(1+u)^(-3/2). The upper layer goes to zero by the sector Gaussian inequality (its positive theta≈1 term diverges), while the lower layer integral is
+`I(zeta)=integral_0^infty [(u+zeta²)^(-1/2) exp(−zeta²/(u+zeta²))−u^(-1/2)]du.`
+This is holomorphic on the open right sector |arg zeta|<pi/4 by local compact domination (u large uses the cancellation). For positive real zeta, u=zeta² v proves I(zeta)=zeta I(1), so that identity holds throughout the disc by analyticity. The primitive and explicit phase differences in the real matched proof are still o(r): straight-segment mean differentiation has the same integrable d^(-1/2) majorant; its variance change is O(r²(1+y)); the symmetrized phase coefficients are analytic even/odd combinations with the same radial allowances. The even native shape and common damping changes are also O(r²) times integrable polynomial factors. All convergence is uniform on the closed zeta disc and bounded real source b, using these common envelopes. We obtain
+`U(b,r zeta)=L(b)−r zeta D(b)+o(r)`
+uniformly there. Since source dependence is polynomial of degree at most four, finite coefficient extraction at fixed distinct b values gives the same uniform remainder statements after source derivatives on compact source intervals.
+
+## Cauchy and exact physical curvature
+
+On the real center t=r, Cauchy estimates on the above disc give U_t=−D+o(1), U_tt=o(1/t), U_tb=−D_b+o(1), U_b=L'+O(t), U_bb=L''+O(t). Let Bhat(t)=B(1/t). At the actual terminal far graph root, Bhat'=−U_t/U_b tends to D(b_infinity)/L'(b_infinity)<0, and twice differentiating the implicit equation gives Bhat''=o(1/t) (L' is bounded away from zero there). The real width derivative is B''(w)=2t³ Bhat'(t)+t^4 Bhat''(t), proving strict tail concavity. Separately A=t²U, so at its root with source held fixed the exact second width derivative is 6t^5 U_t+t^6 U_tt, giving the stated partial curvature.
+
+## A localized root-count certificate in the passive threshold formulation
+
+Write the unique passive threshold near this graph as lambda=Lambda(w,b), with Lambda_b>0. Along the actual graph B'' is the sign of
+`2 − Lambda_ww − 2 Lambda_wb B' − Lambda_bb (B')²`
+since the positive divisor is Lambda_b. Thus an exact certificate that this scalar has at most one change from positive to negative on the remaining compact terminal interval, with no other sign regions and strict nonflatness, would yield a unique terminal minimum: B' is negative at the left endpoint and positive on the far tail, where B'' is strictly negative. On any interval of the compact graph certifying strict positive or strict negative scalar suffices to allow at most one stationary point there. This is a sufficient curvature test, not a certified compact sign. The exact tail rules out terminal inflection oscillations at sufficiently large width, but does not improve the previously proved finite compact contact list or numerical root count.
+
+The companion [sector audit](FAR_CONCAVITY_COMPLEX_AUDIT.md) records the angular and radial majorants. Run `node far_concavity_replay.js` for exact scalar margins. No physical contour deformation is used.

@@ -1,0 +1,10 @@
+# Native physical modes 27 through 30: unrun exact sequential block
+
+The j=26 pilot passed separately. Nothing here has been executed for modes 27 through 30. This block uses the same byte-identical validated three-table module and witnessed eight-point parity. The runner authenticates the whole manifest and gates each individual mode again on exact module and parity receipt hashes. At the mode checker it independently compares native quotient-to-Bernstein and low-residue tilted transforms. There is no fresh parity execution on the unchanged cache; the optional parity-only program is included for later authorized independent replay. The kernel's exact endpoints remain inside the ≤64 allocation, since k≤60 and every segment endpoint is ≤k+2≤62. This proves compiler coverage; it does not prove geometric signs or runtime.
+
+Each mode gets its own low slice (a0 through a(j+1)), high slice (a(j+2) through a(2j+3), preceded by j+2 explicit zeros), exact divisibility by (1-X)^(j+2), degree j+1, and three strict native regional Bernstein checks at the same candidate cutoff X0=1/64. Actual active/mixed masses and their strictly positive deficit must pass. A passed mode implies the physical Gaussian-smoothed elasticity has a single nondegenerate maximum with strict slopes before and after, by the previous integrating-factor and confluent TP3 proof. Nothing is inferred for any later mode.
+
+After a separate Go, one invocation only:
+    bash run-block-once.sh /path/to/new-empty-output-directory
+
+The directory must exist and initially have no j27, j28, j29 or j30 child. Modes run in order with no task overlap; each native slice and each checker is capped at five seconds, at most 60 seconds total plus negligible shell I/O. Successful modes have immediate authentic per-mode receipts and signed JSONs saved. Any native timeout, invariant mismatch, failed exact sign or mass condition stops the block at that first mode; later modes are not run. A first-failure receipt is kept separately. No rerun, favorable-subset extrapolation, cutoff adjustment or interpretation of runtime as a physical counterexample.

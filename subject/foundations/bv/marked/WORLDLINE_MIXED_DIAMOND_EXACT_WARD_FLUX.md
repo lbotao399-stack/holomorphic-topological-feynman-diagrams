@@ -1,0 +1,38 @@
+# Diamond exterior Ward flux, ratio independence and exact value
+
+Notation and orientation are exactly those of the oriented all-mark diamond packet: H=T=1, vertices A=0, C=x, B=y, D=w, ordered unmarked separations x, y, y−x, w, y−w. Write B for the ordered wedge of all five unmarked primitives P_t and Ω for the three holomorphic top factors in (x,y,w) order. The all-mark form is Ω∧d'B, with the Leibniz signs already included. Its scalar coefficient is +iπ^(7/2)/2 times Δ(x,y)Δ(w,y) and the sum of the five radial products, each with one normalized Gaussian and four primitives. Fix the smooth germ F=z_x z_w. The claim is for this exterior sum, not an externally weighted graph sum or entry 10.
+
+## Exact Ward identity and limiting flux
+
+Choose a smooth compact radial bump χ equal to 1 for norm≤1 and 0 for norm≥2 in R⁹, and set χ_R(q)=χ(q/R). Since F is holomorphic, d'F=0; d'Ω=0 and deg Ω=3. At positive widths ordinary compactly supported Stokes applied to d'(χ_R F Ω∧B) gives
+     
+    ∫ χ_R F Ω∧d'B = ∫ F d'χ_R∧Ω∧B .
+
+The part of d not in d' vanishes after wedging the saturated holomorphic slots. For each fixed positive width tuple the left side converges by absolute integrability of the marked terms, established in the all-mark packet. It also equals the critical simultaneous-shrinking-width limit against χF by exact homogeneity at degree two. Now change variables on the right by q=RQ. In real coefficients the powers are R^9 from measure, R² from F, R^−1 from d'χ, R^−10 from the five propagators. Hence only χ at unit scale and the five widths t_j/R² remain. These are integrated on the compact annulus 1≤|Q|≤2. We prove convergence to a finite, profile-independent symmetrized massless flux.
+
+For each edge p the primitive coefficient is bounded by C|p|^−2 and is odd as a coefficient under p→−p (the exterior coordinate differential is held fixed); at fixed nonzero p it converges to the massless coefficient. Its first derivatives away from p=0 are uniformly bounded as t_j/R²→0, by the primitive formula and the uniform exponential bound on s^(3/2)e^−s in the derivative of the incomplete gamma. Potential failures of absolute domination on the annulus are precisely the triangle cluster collars. To see this, near each configuration consider the graph of edges that vanish at that configuration. If it is a forest, its vanishing edge differences can be completed to linear relative coordinates by adding edges of a spanning tree, with unit absolute determinant per scalar coordinate. All nonvanishing edge kernels are locally uniformly bounded, and each vanishing edge contributes a locally integrable |p|^−2 in its independent R³ block. Any vanishing cycle contains a triangle or forces the entire four-cycle's vertices to coincide; the latter is excluded on the annulus. The two possible triangles ABC, ABD cannot both vanish on the annulus.
+
+Take disjoint smooth cluster collars using cutoffs in |x|²+|y|² and |w|²+|y|², respectively, equal to one sufficiently near these zero loci. The remaining compact region has a finite forest chart cover as above. In the ABC collar use (x,y) as internal and w as external, and pair (x,y,w) with (−x,−y,w). The collar and annulus are invariant. On the collar the two external lengths |w|,|y−w| are bounded below by a positive constant, even along the segment of reversal. The three internal primitive coefficients all change sign, in the same fixed exterior basis. Thus replace the smooth external part of the coefficient (external propagators and F d'χ times the constant exterior factors) by half its difference at the two points. This is O(ρ) uniformly in widths, ρ²=|x|²+|y|². The remaining majorant is Cρ |x|^−2 |y|^−2 |y−x|^−2, integrable near the internal collision. One check: on 1≤ρ≤2 at most one of these three internal edge lengths can be arbitrarily small; the independent R³ inverse-square bound is integrable in each such chart. Rescaling to dyadic internal shells gives O(1) per shell for the three inverse squares and O(ρ) after the difference. Repeat for ABD using (w,y) as internal and x as external. This establishes a genuine dominated-convergence proof on every annulus piece. It also shows why dropping triangle collars without subtraction would not have justified the result. The massless limiting flux is independent of every fixed positive starting width. The primitive sum is therefore regulator-ratio independent even though each marked term is not. The nonzero value is a critical infinity flux of the rescaled holomorphic test, not a failure of compactly supported Stokes.
+
+## Evaluation by a large shared width, after proving invariance
+
+Send only the width b of e₁=y to infinity, keeping the four others fixed (they may all be 1). Each outer-mark term contains R_b(|y|), which decreases to zero and is bounded by its value at any positive baseline; the verified absolute marked integral permits dominated convergence. In the remaining shared-mark term the conditional x and w second moments give
+     
+    I_shared(b)=∫ G_b(y) u_y² A_1(|y|) A_2(|y|) d³y
+     
+after taking out iπ^(7/2)/2. For either primitive pair A_j(r) is the unnormalized second moment of any perpendicular component with respect to the pair R_s(|v|)R_t(|y−v|) at fixed |y|=r. Axial invariance makes this independent of perpendicular unit direction. Under v=rV, the product of the radials costs r^−6, the measure contributes r³ and the square contributes r². Therefore rA_j(r) tends monotonically to the massless perpendicular second moment at unit separation, and is bounded by that moment. For e unit and e_⊥ a perpendicular unit vector, this moment is
+
+    J=∫ (V·e_⊥)² [|V|³ |V−e|³]^(−1) d³V = 2π.
+
+For explicit evaluation use the beta/Feynman representation with weight Γ(3)/Γ(3/2)² [u(1−u)]^(1/2), u∈(0,1), and denominator [(V−(1−u)e)²+u(1−u)]³. The Euclidean integral of one perpendicular component squared against (V²+M²)^−3 equals π²/(4M) by a one-variable Schwinger integral. Substituting M=√(u(1−u)) cancels the beta weight; Γ(3)/Γ(3/2)²=8/π gives J=2π. As a normalization check the same inner integral equals (4π/3)∫₀^∞ r⁴(r²+M²)^−3 dr = (4π/3)·(3π/16M)=π²/(4M).
+
+Finally y=√b Y in I_shared and y's total norm r gives u_y² A_1(r)A_2(r)=(u_y²/r²)(rA_1(r))(rA_2(r)), bounded by 4π² and converging almost everywhere to 4π² u_Y²/|Y|². The normalized G_1 radial Gaussian averages that direction cosine squared to 1/3. Thus every fixed positive width tuple gives the identical sum
+     
+    (+iπ^(7/2)/2) · 4π²/3 = 2iπ^(11/2)/3 .
+     
+There is no assertion of individual profile independence, of noncancellation after other graphs/vertex weights are supplied, or of identification with any entry-10 ear chart.
+## Arbitrarily divergent ratios
+
+The same proof gives the actual smooth compact test χF limit whenever all five widths tend to zero by any path, without even fixed positive ratios. Apply the compact Ward identity directly with R=1 and let the five widths tend independently to zero; the very same forest and symmetrized triangle domination is uniform. Its massless flux is the constant evaluated above. The conclusion also holds with any smooth compact bump equal to one near the corner: the difference of bumps has derivative supported on a compact set away from the full corner, where the same cluster analysis works after a finite annular cover. For fixed ratios this independence also follows from the prior absolute scaled marked formula, so the independently obtained massless-flux constants must agree.
+
+See [the orientation and positivity check](WORLDLINE_MIXED_DIAMOND_ALL_MARK_CONTACT.md) for the finite-width Leibniz terms.

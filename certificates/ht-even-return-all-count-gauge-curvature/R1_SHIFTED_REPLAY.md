@@ -1,0 +1,3 @@
+# Independent complete fixed count one replay
+
+`sh replay_r1_full_shifted_upper_curvature.sh` independently passed two archived same-root checks, one old seam guard, and both exact checks in 49 stronger-sign cells. The normalized upper curvature is strictly below -1 at every finite physical above-onset gauge for count one; the sharp infinite-gauge limit is -1. The original wider enclosure straddled, so only its strict root/seam guard is used. Two narrower exact root boxes certify the missing shifted sign. This adds count one to the separate count-at-least-32 theorem, not all counts from two through 31.

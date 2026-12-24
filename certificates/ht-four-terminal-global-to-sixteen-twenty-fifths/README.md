@@ -1,0 +1,9 @@
+# Strict global four-terminal finite-discriminant exclusion through sixteen twenty-fifths
+
+The closed extension [31/50,16/25] excludes a finite real multiple root for every physical 1 < b <= 6/5. Joining the [preceding strip](../ht-four-terminal-global-to-thirty-one-fiftieths/README.md), the attained-first-event proof and the independent fixed-ratio fold witness give the strict bracket **16/25 < T_* < 3261/4000**. This is not a two-positive-root assertion. The separate simple origin crossing remains allowed, and the attaining ratio, exact time and multiplicity of the first discriminant are undetermined.
+
+The exact audit covers eight scaled density cells, 24 finite density rectangles, five scaled source cells, and twelve finite source cells. Scaled and finite charts join at delta=1/26, b=26/25. The phase=12 and phase=18 finite source parts meet at b=23/20. The larger source boxes use actual coefficient polynomial Bernstein bounds with the same pinned phase arrays, giving normalized omission errors below 34161/10^9 and 73/10^9 in phases 18 and 12, respectively.
+
+The high-ratio density chart uses correlated x and denominator endpoints. Since x(1−x) and L(x)>0 are both decreasing for x>=1/2, their positive product is decreasing. For the primitive xL=x[1+c(1−x)], use its two exact endpoints for the lower and upper fences, including the concave quadratic's vertex only for the upper fence when the vertex is inside the cell. All accepted new rectangles redo the signed heights, slopes, primitive and both strict masses. In the last high cell, time and ratio are separately subdivided where the original left endpoint enclosure was inconclusive; an inconclusive wide enclosure is not a physical sign reversal.
+
+Run `bash replay.sh` in a fresh directory with Python, NumPy and SymPy. An independent cold replay regenerated all 15 accepted logs byte for byte and completed the exact closed-cover and directed-margin audit; see [driver.log](driver.log).

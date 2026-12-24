@@ -1,0 +1,21 @@
+# Ordinary Fourier evaluator for both canonical simple-pole cell types
+
+Let A(z)=1/(z\bar z), M(z)=1/[z(\bar z−1)], and use area d²z/π. Write F=P01−P10=4i D(z) for the Bloch–Wigner convention, X=log|z|², Y=log|z−1|². For n,p,q nonnegative integers, consider the cells A F^n X^pY^q and M F^n X^pY^q on the plane. Use a circular finite part of radius ε at 0 and radius 1/ε at infinity when n=0 yields pure radial endpoint logarithms. No finite part at 1 is needed for these two pole types, because the mixed pole there is only integrable 1/|z−1| times logarithms.
+
+## Exact disk fold
+
+Write I for (X,Y)↦(−X,Y−X), and σ=(−1)^n. Under z↦1/z, F↦−F. Including the area Jacobian, A↦A, while M↦A−M: indeed the transformed expression is 1/[z\bar z(1−\bar z)]=A−M. Thus for a polynomial P in X,Y the same-pole integrand folds to A F^n[P+σ P∘I], while the mixed-pole one folds to F^n{Aσ P∘I+M[P−σ P∘I]}. This fold preserves the circular prescription at zero and infinity exactly (the integrable behavior at 1 is unaffected).
+
+## Ordinary words and radial weight
+
+On 0<r<1 let L=−log r and t±=r e^{±iφ}. Use F=2[G(t+)−G(t−)], with G(t)=Li₂(t)+L Li₁(t), and Y=−H(t+)−H(t−), H=Li₁. Also X=−2L. The same-pole area becomes 2 dr/r times normalized angular measure. Mixed-pole contributions insert M/A=−t−/(1−t−), exclusively in the negative-frequency group. Expand each group by ordinary polylog shuffle (Li₁ word 1, Li₂ word 01). In the mixed case the extra t/(1−t)=Σ_{k≥1}t^k replaces Li_b(t) by Li_{0,b}(t) at the grouped coefficient level, or 1 by Li_0(t): summing convolution over k gives strictly N>m rather than N≥m.
+
+For the angular average, the leading N on the positive and negative groups must coincide. Their interior descending multiple harmonic sums are multiplied using the ordinary stuffle, with positive merges; this is unrelated to the alternating Euler alphabet. The radial moment integrates L^j r^{2N−1} to j!/(2N)^{j+1}. The resulting leading MZV exponent is the sum of the two group-leading exponents plus j+1. The resulting words are homogeneous of weight 2n+p+q+1, before cancellation. In the mixed case the negative-leading exponent can be zero, but the positive-leading exponent is at least one on every nonzero matched contribution, so the MZV is still convergent.
+
+At fixed r<1 the Fourier expansions are absolutely convergent. After angular averaging, a grouped positive-frequency coefficient is bounded in absolute value by C(1+log N)^d/N, because a₁≥1 and each finite harmonic denominator is at least its first power. The negative coefficient obeys the same bound without the mixed kernel, and the bound C(1+log N)^{d+1} with it. The radial extra factor 1/N makes the absolute sum finite even in the latter case. At r=0 the only angular constant with no positive N has both groups empty in a same-pole cell; its integral in the cut-off radial variable is a pure positive power of −log ε with zero finite constant. It is therefore discarded, as prescribed. These facts justify termwise radial integration and cover n=0 as well as n≥1.
+
+The exact stdlib evaluator `period_ordinary_simple_pole_Fourier.py` outputs descending ordinary MZV tuples and rational coefficients, with no graphical-function associator or external tables. Data Mine tables are used only to change the resulting ordinary coordinates for selected weights. The theorem concerns the two canonical simple-pole cell types, not unresolved universal s^{-2} terms or unprocessed higher pole/remainder classes.
+
+## Two-dimensional quadratic same-/mixed-pole reduction for even F powers
+
+For fixed even n≥2, all six ordinary cells with homogeneous quadratic P are absolutely convergent. Denote their values by A[P],M[P]. Inversion gives A[XY]=A[X²]/2 and M[P]+M[P∘I]=A[P]. Reflection z↦1−z exchanges X and Y, takes M to its complex conjugate, and does not change F^n. Conjugation also does not change F^n, so M[X²]=M[Y²]. Substitution yields M[X²]=M[Y²]=A[X²]/2 and M[XY]=3A[X²]/4−A[Y²]/2. Thus there are just two numerical ordinary masters in this even quadratic sector. At n=6 their primitive weight-15 coordinate vectors have rank two: A[X²]=2A[XY] and A[X²]/2−A[Y²] have linearly independent BBV projections on ζ(9,3,3), ζ(7,3,5), ζ(6,4,3,1,1). This is a statement about the two canonical masters, not yet an occurrence claim for two independent strict scalar graphs.

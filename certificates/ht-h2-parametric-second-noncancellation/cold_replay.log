@@ -1,0 +1,60 @@
+exact sparse truncation sizes 903 903 903 903 903 903
+b65b0f134a90090e998ced2fa57cf86cf8c029cfb7ccfa04405bbd06e9a7d6b5  low345.tsv
+core D -1 49524689 /1e12
+core D 1 42904670 /1e12
+core E -1 7187433 /1e12
+core E 1 5680244 /1e12
+core TOTAL 105297036 /1e12 rims 0
+off D -1 3827327897 /1e12
+off D 1 2752980012 /1e12
+off E -1 7055067040 /1e12
+off E 1 3513768434 /1e12
+off TOTAL 17149143383 /1e12 rims 36
+exact folded upper raw envelope 60502888718 /1e8 from 4096 cells
+core D -1 108920337714627
+core D 1 95884659454998
+core E -1 73842404798810
+core E 1 62690089887535
+TOTAL core 341337491855970 /1e8 6
+off D -1 34167857505926
+off D 1 43590739457015
+off E -1 69104933506337
+off E 1 444926503691111
+TOTAL off 591790034160389 /1e8 6
+PASS: whole frozen negative budget <733964/10^6 and certified positive side up to 39/10000
+PASS: complete coefficient noncancellation on [-.006,+.0041], strict exact sided margins
+LOW ORDERS
+lower 0 903
+lower 1 903
+lower 2 903
+upper 0 1362
+upper 1 1365
+upper 2 1365
+shape (7, 19, 25, 2) cells 4096 rim 2
+rim uppers scaled 1e8 [15783709, 25567045]
+TOTAL upper scaled 1e8 1822492966
+D -1 (7, 15, 13, 2) 465709636
+D 1 (7, 15, 13, 2) 377863155
+E -1 (7, 15, 25, 2) 33408481
+E 1 (7, 15, 25, 2) 27844151
+TOTAL upper scaled 1e8 904825421
+upper/S 4478772487296036 leaves 2048 top1/10/100 [846667131387169, 3297004040625928, 4391245623479704] top box (((Fraction(7, 16), Fraction(1, 2)), (Fraction(7, 8), Fraction(15, 16)), (Fraction(3, 4), Fraction(1, 1))), 'D', -1)
+upper/S 99069831678654 leaves 2448 top1/10/100 [232817366141, 2291507437436, 20074678646530] top box (((Fraction(7, 16), Fraction(1, 2)), (Fraction(11, 16), Fraction(3, 4)), (Fraction(0, 1), Fraction(1, 4))), 'D', -1)
+upper/S 92878060041696 leaves 2498 top1/10/100 [198975834819, 1969903199358, 17626037875921] top box (((Fraction(7, 16), Fraction(1, 2)), (Fraction(7, 8), Fraction(15, 16)), (Fraction(0, 1), Fraction(1, 4))), 'D', -1)
+upper/S 88001575821386 leaves 2548 top1/10/100 [172124467706, 1711765383834, 15770617214176] top box (((Fraction(13, 32), Fraction(7, 16)), (Fraction(15, 16), Fraction(1, 1)), (Fraction(3, 4), Fraction(1, 1))), 'D', -1)
+upper/S 83466572589426 leaves 2598 top1/10/100 [158689478894, 1571272221499, 14117868522245] top box (((Fraction(3, 8), Fraction(7, 16)), (Fraction(7, 8), Fraction(15, 16)), (Fraction(-3, 4), Fraction(-1, 2))), 'E', -1)
+upper/S 79906925568387 leaves 2648 top1/10/100 [140677055091, 1395505831631, 12603020463848] top box (((Fraction(5, 16), Fraction(3, 8)), (Fraction(9, 16), Fraction(5, 8)), (Fraction(-1, 2), Fraction(-1, 4))), 'D', -1)
+upper/S 73309565366449 leaves 2748 top1/10/100 [113664329489, 1126064564301, 10486275034442] top box (((Fraction(3, 8), Fraction(7, 16)), (Fraction(27, 32), Fraction(7, 8)), (Fraction(-1, 1), Fraction(-7, 8))), 'D', -1)
+STOP 700 73309565366449
+shape (7, 19, 25, 2) cells 4096 rim 2
+rim uppers scaled 1e8 [73025250, 180206048]
+TOTAL upper scaled 1e8 11304976758
+D -1 (7, 15, 13, 2) 3234123970
+D 1 (7, 15, 13, 2) 2624618643
+E -1 (7, 15, 25, 2) 229621003
+E 1 (7, 15, 25, 2) 177681486
+TOTAL upper scaled 1e8 6266045101
+upper/S 30945807016319883 leaves 2048 top1/10/100 [4631180620756262, 22663697230747750, 30361673866082001] top box (((Fraction(7, 16), Fraction(1, 2)), (Fraction(7, 8), Fraction(15, 16)), (Fraction(3, 4), Fraction(1, 1))), 'D', -1)
+upper/S 1520062053138239 leaves 2148 top1/10/100 [17735717609741, 164552656273038, 789354654667419] top box (((Fraction(1, 16), Fraction(1, 8)), (Fraction(15, 16), Fraction(1, 1)), (Fraction(-1, 1), Fraction(-3, 4))), 'E', -1)
+upper/S 1520062053138239 leaves 2148 top1/10/100 [17735717609741, 164552656273038, 789354654667419] top box (((Fraction(1, 16), Fraction(1, 8)), (Fraction(15, 16), Fraction(1, 1)), (Fraction(-1, 1), Fraction(-3, 4))), 'E', -1)
+STOP 100 1520062053138239

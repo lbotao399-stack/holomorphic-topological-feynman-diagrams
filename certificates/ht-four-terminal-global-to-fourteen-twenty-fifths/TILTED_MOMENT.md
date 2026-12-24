@@ -1,0 +1,5 @@
+# Direct omitted m-tail bound and separate tilted-source losses
+
+The normalized pinned source compiler contracts the exact polynomial coefficients against (2m+1) mu_m Q^m R^j sum_n R^n mu_{i+m+n}/(n!(n+j+1)). The two Wallis moments bound (2m+1) mu_m mu_{i+m+n}<2, and 1/(n+j+1)<=1/(n+1) retains the exponential average (exp(R)-1)/R. Taking the absolute coefficient sum UN on the actual unit coordinate box yields the direct omitted-m envelope UN R^2 10^8 tilt, since j<=3. This term is separate from the old conservative exponential n-tail and floor bounds. The n-tail sums over all m using angular cap 7 justified by (1-beta)^3>1/49, and the union bound covers the intersection. No omitted signs are discarded after signed contraction.
+
+The late scaled source uses the existing xi E[1-x]<61/100 conditional estimate with its separate certified Y moment factors. The early source retains the old common factor. Their exact corner, loss, and strict residual values are in the raw receipts; none is a substitute for a density or mass check.

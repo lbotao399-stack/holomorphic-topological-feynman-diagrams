@@ -1,0 +1,8 @@
+# Refined D4-region sign using the exact tree-square quotient
+This is a replacement/enlargement of the 14,208-order packet, not an additive packet. Same fixed oriented and projected HT wheel; stripped exterior phase. Learn which prefixes close under exact beta transport after W=Δ²Q; subdivide any failed prefix by next-largest rate up to depth five. Tie sets have measure zero. Transport can be applied because D is the common factored tree polynomial, is nondecreasing in each coordinate and is bounded above by 45. Exact reconstruction and reproducibility are in the companion replay.
+
+The recursive partition yields 129 passing orbit representatives (18816 full order cells) and 448 failed depth-five representatives (21504 full order cells). All orbit-expanded prefixes are pairwise interior-disjoint. The orbit-multiplicity-weighted sum of the leftover negative beta masses equals 209036586567526167080629471563528703/525332534935377282205476384000000. Each unmatched negative row's true denominator expectation is at least 45^(-15/2). After multiplying by the exact exterior-stripped normalization and orbit-average factor, the strict upper bound on this union is −[2/(25·45^5)] times the indicated mass, below −1.7×10^-7. This is not the entire rate domain; in particular the proof makes no sign statement about any individually failed prefix or about the 21504-cell remainder.
+
+Replay: ht-contact-H2-wheel-factored-D4-18816-region-sign-replay-2026-12-21.py.
+
+Independent cold replay matched all 129 passing prefix representatives and the exact normalized rational upper. It overlaps earlier selected regions, so bounds are not added.

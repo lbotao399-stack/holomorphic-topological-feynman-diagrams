@@ -1,0 +1,15 @@
+# Exact self-contained all-physical-pin real census on 36/25≤b≤149/100
+
+For the corrected physically separated four-terminal source on 36/25≤b≤149/100 and every 0<t<1, each fixed ratio has exactly one ordinary upward minimum fold before t=.34. There are three simple real roots before it, one double plus one simple at it, and exactly one simple after it. In lifted real phase and in the pin projection the discriminant of this ratio slab is a single analytic graph. This census does not use any previously claimed global phase classification outside the slab.
+
+The proved exact early and middle capsule directly establishes all real counts through t=.94. In brief, its five early cut charts give three roots at all sufficiently early pins; possible later early folds are only strict upward minima. The exact .34–.60 chart directly shows F_s>0 for all nonpositive phases and strictly decreasing G=e^(−ξ)F_s for nonnegative phases, hence exactly one positive root and the existence/uniqueness of the earlier fold. On .60–.94 the strict negative maximum of the one-turn slope rules out any additional stationary root.
+
+On .94≤t≤.985, write D=(∂ξ−1)F_s and DD=(∂ξ−1)D. Both DD>0,D<0 at phase −3 and DD<0,D<0 at phase 6 are exact. The corrected scalar combination F_s+2D is strictly negative on [−3,6]. Thus both real tails and the entire compact phase interval contain no joint zero. The exact one-root count continues from the shared t=.94 boundary, since C>0 throughout and no root can escape on a compact pin chart.
+
+For .985≤t<1 the exact Taylor signs show F_s<0 for every nonnegative phase: all nine raw low moments are strictly negative, and from n=9 the two pointwise exact high numerator checks control every further coefficient through the falling-factorial binomial expansion. An independent single origin cone 2P_2−3P_1=6(G″(0)+G′(0))>0 provides positive slope or curvature at zero (the actual angular normalization is F_s^(n)(0)=P_n/(n+1)). The exact one-change pushed density then implies that any negative stationary point is a minimum below G(0)<0, so there is no negative fold. The positive left tail and negative origin/right profile give exactly one simple root, strictly negative.
+
+All elementary tail arguments use the actual corrected physical source on real phase, not finite numerical truncation. The only shape input is the separate density-only bridge down to b=36/25, combined with the authenticated all-ratio C-positive classification on this strip. Every adjacent chart boundary is included on both sides. No direct coalesced graph or complex phase statement follows.
+
+Exact author verification: early, middle, late-middle and .94–.985 compact charts all EXIT0. Upper high n≥9, low n=0,…,8, and origin cone all independent EXIT0. The last low-order sign margins at n=7 and n=8 exceed .02581634 and .02769846. None of these is an inferred or numerical condition.
+
+Independent cold runs on the same seven exact chart scripts all passed. These certify the entire displayed physical pin interval without substituting any unverified finite-ratio phase count.

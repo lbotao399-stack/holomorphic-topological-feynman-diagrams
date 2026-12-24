@@ -1,0 +1,20 @@
+# All-rate divergent matched ratio: one simple physical root
+Let ε=η−1/6→0+, r=r_ε exact born small limiting root, and δ=λr→0 with arbitrary λ→∞. The entire finite-real phase axis then has exactly **one** simple physical root, the persistent old positive root ξ=ρ_+(η)/δ+O(1). There is no bounded phase zero or other diverging real zero. The conclusion does not require log(1/δ)∼1/ε; e.g. δ may decrease only polynomially in ε. It does assume this specific joint path ε→0+, δ→0, not other η limits or nonreal phases.
+
+## Rate-independent log comparison and matched sign
+Write N=log(1/δ)→∞ and m=ε log λ>0. Since log(1/r)∼1/(6ε), m≤1/6+o(1). For every fixed n, δ(1+N)^n=o(m), and (1+N)^−2=o(m). Indeed, if log λ≤(1/2)log(1/r), then N≥c/ε, δ≤√r is exponentially small and m≥ε eventually; δ log^n(1/δ) is increasing for all sufficiently small δ and can be bounded at √r. The inverse-square error is O(ε²). Otherwise m is bounded below away from zero while N→∞, which proves both. These same cases give m^-1=O(1+N).
+
+The exact finite-part formula after positive F normalization is πG/(δ²F)=6η(1−2η)+B[log(1/(aδ))+log4−2+K_match(ξ)]+error, a=η+1/2, B=−6aε. Calibration from exact r cancels the constant and replaces the bracket by γ−log λ+K_match(ξ) plus O(r/ε²). On each fixed compact real ξ, this yields πG/(δ²F)=6a m+o(m)>0. More uniformly use adaptive T=(1+N)^2. For |ξ|≤T the finite-part estimate has error O(δ poly(1+T)(1+N)) in the positive-normalized amplitude, using the bounded G kernel for ξ≥0 and bounded raw H kernel for ξ≤0 with the corresponding positive F. This error is o(m) by the log comparison. Throughout all real ξ, K_match(ξ)≤K_-; hence the main normalized term is uniformly positive throughout |ξ|≤T by −B log λ=6a m, regardless of large negative K at positive ξ. No use of a compact convergence claim on moving phases.
+
+## Uniform deep negative sign
+Use physical endpoint M=Q/δ². The exact polynomial and elliptic expansions give
+M=48aε log(16/(aδ))−2 V(0)+O(δ(1+N)),
+V(0)=24a(g+4ε), g=η(1−2η)/a.
+Calibrating log to the exact limiting root as in the prior tail drift yields M=−48a m+o(m); constant O(ε), exponentially small r corrections and the O(δ(1+N)) term are negligible by log comparison. This direct value estimate is used instead of integrating a derivative which may no longer dominate its error when δ itself is large compared to ε. Consequently D(0)∼(√a/2)√δ m>0 in the physical density gauge. For S=−ξ≥T, the known homogeneous origin derivative and left Watson cutoff give
+|S e^−S G_phys(−S)−D(0)| ≤ C√δ(ε S^−3/2+δ S^−1/2)+poly(δ^-1,S)e^−S/2=o(√δ m).
+Here ε/m→0, δ=o(m), and the adaptive quadratic cutoff kills polynomial gauge losses because m^-1=O(1+N). Thus strict positive sign on the whole deep negative side.
+
+## Small scaled positive bridge and old root
+At ξ=T write ρ_min=δ T→0; ρ_min/r=λT→∞. The exact paired moment equation for I=πρJ yields uniformly for 0<ρ≤√r,
+∂_(logρ) I=6aε+O(ρ(1+|log ρ|)^2)≥c ε.
+This is the same derivative computation as for vanishing λ: m0 is 2/a plus O(ρ log), ρm0′=−ρm1, ρh′=−a/2+O(ρ log²), B=6ε+O(ρ), so the displayed bound is valid throughout that small range. At √r the correction is still exponentially small relative to ε. Integrating from I(r)=0 gives I≥c ε log(ρ/r)≥c m on [ρ_min,√r] whenever nonempty. At √r the margin is bounded below by a fixed positive constant, and persists on [√r,ρ0] for a small fixed ρ0: A<0 and A′,B′,h′<0, so A+2Bh decreases while B>0 and is at most A once B≤0. If ρ_min is already beyond √r use just this latter margin. Thus I≥c′m on all [ρ_min,ρ0]. The actual finite-δ comparison error is O(δ/ρ)=O(1/T)=o(m) plus poly(ρ/δ)e^−ρ/(2δ)(1+log(1/ρ)); the latter is negligible relative to m because ρ/δ≥T, log(1/ρ)≤N and m^-1=O(1+N). This establishes strict positive sign throughout the bridge. The already validated compact scaled positivity on [ρ0,1] and the uniform far-right/old-root theorem on ρ≥1 leave precisely one simple positive zero. The phases covered by this argument meet the moderate sign window at ξ=T, with no use of compact matched-ratio census extrapolation.

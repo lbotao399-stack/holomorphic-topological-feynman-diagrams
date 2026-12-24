@@ -1,0 +1,19 @@
+# Exact fully integrated original six-loop HT W5-derived graph
+
+The ordered edges are (01,02,03,04,05,12,23,34,45,56,61,07,73) with source (-3,2,0,1,-2,0,1,1), zero real source and no added ordinary mark. The signed amplitude convention is the original positive projective integral oriented by this edge list; see [the signed orientation check](hepp_w5_ear_orientation_global.py) and [the physical boundary reduction](hepp_w5_global_boundary.md). In particular with lambda_7=1 the sign is K=-Q23+Q34+Q56-Q61, and each Q includes the positive ear beta pi/2. This is not a shape-local or unsmeared residue claim: the complete original graph integral is evaluated.
+
+The actual W5 finite difference is
+  Q56-Q61 = pi^3 [ 87823/113400 -(670943/285120) zeta(2)+(117199/39424) zeta(4) ].
+The easy signed four-rim contribution is -(353207/102060) pi^3 +(2047/6048) pi^5. Combining gives
+  K = -(2741663/1020600) pi^3 -(643541/11975040) pi^5 +(117199/3548160) pi^7.
+A rational alternating-series Machin interval verifies
+  0.024588090167182648679 <= K <= 0.024588090167182648680.
+The signed value is positive and nonzero. There is no zeta(6), odd zeta, log 2, or unexplained higher period. This exact completed result and the independently nonexact elliptic azimuth concern the same original source and edge ordering. The latter is intermediate and does not imply a genuinely elliptic final value.
+
+## Independently generated data and cold replay
+
+The common contour denominator has degree 58 in y=(2n+15)^2. Its normalized physical numerator degree is 55; the two independent sparse inverse-mode evaluations give 4199/2688 and 7934495/7168 for x^-6 and x^-8 with x=n+15/2. The exact disk-backed pole-only calculation returns 15 physical numerator values; 14 are nonzero, exactly P(196)=0 and P'(196)=0. These are obtained from contour residues and gamma weights, not fitted to the physical interval-DP modes. The archives supply forty-one separately measured actual interval-DP mode fractions for n=0,...,39 and n=41. The mixed polynomial fit uses n=0,...,37, leaving n=38, n=39, and n=41 as independent held-outs: all pass exactly. After cancellation the rational mode has degree 52/55; because all other pole-node values are nonzero this means exactly three factors y-196 cancel. Pole-summing the recovered exact rational function in y and independently in n yields identical rational, zeta(2), zeta(4), and zero zeta(6) channels, with exact first-order/log and odd zeta cancellation. The two sums verify one another and must not be conflated with numeric fitting or assuming the final basis.
+
+The portable input hepp_w5_final_actual_receipt.json includes all forty-one exact physical modes, fifteen pole-only integer values, one derivative, two asymptotic rational coefficients, raw graph/source and certified result. hepp_w5_final_actual_replay.py loads it, checks all three held-outs, both rational sums and the Machin positivity bracket. Its dependencies are hepp_w5_full_mode_certificate.py, hepp_w5_independent_mode_partial_fraction.py, hepp_w5_global_exact_pi_bracket.py, hepp_wheel_exact_harmonic_quadrature.py and the pinned core's halfq.py/gutil.py. Python/SymPy suffice; run from the pinned checkout with explore/circuit-general/cores on PYTHONPATH. Actual standalone combined replay (using only the archived physical data and those functions) exited 0. Replaying the expensive interval-DP extraction or top-node aggregation is not required to cold-check the certificate, but their write-once exact source code and packing census are supplied separately.
+
+Generation replays: [physical exact interval-DP modes](hepp_w5_full_aggregate_exact_spill.py), [pole-only exact extraction](hepp_w5_full_aggregate_top_pole_augmented_spill.py), and [second large-mode coefficient](hepp_w5_global_second_asymptotic.py).

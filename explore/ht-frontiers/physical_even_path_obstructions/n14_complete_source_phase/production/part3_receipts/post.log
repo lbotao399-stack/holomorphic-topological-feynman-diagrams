@@ -1,0 +1,41 @@
+candidate.cjs: OK
+suffix.cjs: OK
+pilot.log: OK
+merge_r3.cjs: OK
+run_grid.sh: OK
+full_anchor_closure_r3.py: OK
+POST_DAG.md: OK
+high_signs.py: OK
+high_signs.log: OK
+synthetic_r2_gate_config.json: OK
+synthetic_gates.log: OK
+GAUGE_GATES.md: OK
+high_input_digests.json: OK
+verify_high_inputs.py: OK
+HIGH_PORTABILITY.md: OK
+heldout_r3.cjs: OK
+POST_RECOVERY.md: OK
+run_post3.sh: OK
+cold_post_box.py: OK
+gauge_gates.py: OK
+synthetic_relaxed_r2_config.json: OK
+synthetic_relaxed.log: OK
+GATE_SEARCH.md: OK
+try_gate_configs.py: OK
+{"all_verified": true, "n": 13, "manifest_sha": "56c3201f8bf6b163e823acdd9a0d631ae6baa318aab1b79ed721f70315617b5b"}
+{"k":0,"sha":"ea5f0f7703893c8cd08894e172e81f6b25dc1b75b1b553de5c8c8dc505ef3d2c","size":15448038,"file":"./production/newtonR3C0.json"}
+{"k":1,"sha":"b2325f6916d477b75e890c9d848bc6c3236ec8b8a0603ef5a098f8b231ffdaa6","size":15480134,"file":"./production/newtonR3C1.json"}
+{"k":2,"sha":"b2c17f2a8d9500f0cecb0f9a63588fe9cb81b40efcda406755ae476adf11fea0","size":15572184,"file":"./production/newtonR3C2.json"}
+{"k":3,"sha":"578863e4ed0c990d1d66a49c6099223bfbf201ed6c3e6f4fb04a0b40d5ee60f8","size":15514915,"file":"./production/newtonR3C3.json"}
+{"kind":"off-grid-passed","channel":0,"prime":1000003,"rawPoints":[["10","2","3","1"],["11","12","13","14"],["161","17","12","0"]]}
+{"kind":"off-grid-passed","channel":1,"prime":1000003,"rawPoints":[["10","2","3","1"],["11","12","13","14"],["161","17","12","0"]]}
+{"kind":"off-grid-passed","channel":2,"prime":1000003,"rawPoints":[["10","2","3","1"],["11","12","13","14"],["161","17","12","0"]]}
+{"kind":"off-grid-passed","channel":3,"prime":1000003,"rawPoints":[["10","2","3","1"],["11","12","13","14"],["161","17","12","0"]]}
+{"kind":"off-grid-passed","channel":0,"prime":1000033,"rawPoints":[["10","2","3","1"],["11","12","13","14"],["161","17","12","0"]]}
+{"kind":"off-grid-passed","channel":1,"prime":1000033,"rawPoints":[["10","2","3","1"],["11","12","13","14"],["161","17","12","0"]]}
+{"kind":"off-grid-passed","channel":2,"prime":1000033,"rawPoints":[["10","2","3","1"],["11","12","13","14"],["161","17","12","0"]]}
+{"kind":"off-grid-passed","channel":3,"prime":1000033,"rawPoints":[["10","2","3","1"],["11","12","13","14"],["161","17","12","0"]]}
+{"k": "R3C0", "orders": [90, 95, 95, 110], "center": -0.0034947564691643297, "radius": 6.109209289218327e-07, "lower": -0.0034953673900932516, "upper": -0.0034941455482354077}
+{"k": "R3C1", "orders": [90, 95, 95, 110], "center": 1.4543895592477536, "radius": 0.0009374334153388567, "lower": 1.4534521258324147, "upper": 1.4553269926630925}
+{"k": "R3C2", "orders": [90, 95, 95, 110], "center": 22.148031301446093, "radius": 0.0014397856086979862, "lower": 22.146591515837393, "upper": 22.149471087054792}
+{"k": "R3C3", "orders": [90, 95, 95, 110], "center": 42.67884088734053, "radius": 0.001780328939471784, "lower": 42.67706055840105, "upper": 42.68062121628}

@@ -1,0 +1,3 @@
+# Independent count-three stronger-sign replay
+
+The portable replay completed cleanly: the standalone high-gauge overlap and both exact stages in all twenty compact cells passed. The auxiliary shifted sign remains strict at p=0, where the physical normalized curvature itself has the infinite-gauge limit -1. At finite upper-branch gauges it is strictly below -1. The last guard rechecks the exact first-onset bracket and proves the strict limit on the physical side. This joins the stronger results for counts one and two and counts at least 32, without claiming the stronger inequality for counts 4 through 31.

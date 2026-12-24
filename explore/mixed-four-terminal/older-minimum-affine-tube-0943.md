@@ -1,0 +1,5 @@
+# The older physical minimum fold through t=.943
+
+Continuation of the verified .892–.920 moving affine tube. Use exactly the same phase weight J=e^(−(.615−1.052k)ξ)F_s and normalized affine k coordinate. On t∈[.920,.943], z-center endpoints (.89510,.91555), phase-center endpoints (−8.52,−9.285), z halfwidth .00165, phase halfwidth .26. At .920 this tube contains the entire endpoint section of the previous tube (identical centers, slightly bigger transverse widths), so the exact ordinary minimum double zero agrees. All seven strict Bernstein signs passed; the smallest normalized sign margin was 1.5085e−8 > 1e−9 guard. Physical F_{s,k}>.03834 and F_{s,z}<−.01060 throughout. Thus b'(t)<0 on this extension and C remains positive by the complete constant-curve classification. No additional real-root claims.
+
+The centered Taylor plus integer tensor method is as in the .920 note. It uses one larger sheared tube rather than rectangular subdivisions. The rationally bounded tilt and phase radii are <.144 and .645; the actual truncation error bound was 6.562e−18. Higher Q and total tensor degrees (47,127,33) are still finite and exact. The independent replay EXIT 0.

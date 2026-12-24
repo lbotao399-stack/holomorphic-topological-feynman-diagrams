@@ -1,0 +1,16 @@
+# Minimal-loop cone-path slices through genus four
+
+Take the cone over the path on d peripheral vertices 0,…,d−1, with a single source-free hub d. Use odd d and orient each spoke toward the hub. The raw H=T=1 graph has n=d−1 loops and 2d−1 edges. It is Laman: a peripheral subset induces a forest, and a subset including the hub has at most k−1 path edges and k spokes for k≥1 peripherals. The replay also checks every induced subset. The gauge edge is the peripheral edge 01, resistance one. At seed 8321, choose integer resistances in [1,5] for the remaining original links, φ_i=i² on the peripherals, and the unique weighted-mean hub potential imposing zero source. Every edge current is nonzero and all resistances are positive.
+
+Let q=φ_d vary in the genuine fixed-current fiber and r=d−2 be its determinant degree. At the displayed rational samples the original positive definite metric pencil has derivative rank r and square-free determinant U of degree r. The proof in the degree-five/degree-seven notes generalizes: one q differential forces O(q⁻¹) on adjacent inverse-matrix factors, so the complete normalized coefficient is P(q)dq/U(q)^((n+1)/2), with deg P≤(n/2)r−1. Finite branch points have zero residues and maximal pole order n. At infinity the differential is O(w^(r−1))dw. Exactness forces an anti-invariant primitive G/U^((n−1)/2) with G polynomial of degree at most (n/2−1)r. Thus the codomain dimension minus the coefficient-map column count equals r−1, the dimension of the second-kind de Rham space. The exact finite-field augmented rank is higher by one in every displayed example. For each example the replay also performs one independent direct exterior-algebra Pfaffian evaluation to check the original signed forest expansion.
+
+| d | Loops | Genus of U | Original signed forest terms | Base → augmented rank, p=10007 |
+|---|---:|---:|---:|---:|
+| 5 | 4 | 1 | 16 | 4→5 |
+| 7 | 6 | 2 | 64 | 11→12 |
+| 9 | 8 | 3 | 256 | 22→23 |
+| 11 | 10 | 4 | 1024 | 37→38 |
+
+Absolute simplicity of the supporting Jacobian is independently certified in genera 2,3,4. For genus 2 the mod-11 point counts are 10,150; for genus 3 the mod-43 counts are 51,1907,80064; for genus 4 the mod-13 counts are 14,184,2162,29024. The replay reconstructs the determinant exactly over Q, derives the Frobenius polynomial from these counts by Newton identities, and factors its characteristic root-ratio resultant. In each case the Frobenius quartic, sextic or octic is irreducible with no cyclotomic ratio except 1. Thus each remainder is a nonzero class on a hyperelliptic Jacobian that does not split into elliptic factors. The point-counting routines are the norm-based quadratic-character sums over F_p^k, using quadratic, cubic and quartic extensions; cubic and quartic prime choices satisfy the corresponding binomial extension criteria.
+
+Replay: python hepp_cone_path_hyperelliptic.py 5 (or 7, 9, 11). This is a four-example exact result; the loop/genus bounds for the construction are general, but nonvanishing of the residual and geometric simplicity are not asserted here in all degrees. The graphs are special cones over paths and may admit quite different global integration coordinates. No higher-genus global graph value or obstruction to final simplification follows from these witnesses alone.

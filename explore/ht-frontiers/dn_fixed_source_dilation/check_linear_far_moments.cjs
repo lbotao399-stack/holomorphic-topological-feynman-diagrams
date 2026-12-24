@@ -1,0 +1,13 @@
+const text=console.log;
+const R=(a,b=1)=>[BigInt(a),BigInt(b)],M=(x,y)=>R(x[0]*y[0],x[1]*y[1]),A=(x,y)=>R(x[0]*y[1]+y[0]*x[1],x[1]*y[1]),sum=(...xs)=>xs.reduce(A,R(0)),lt=(x,y)=>x[0]*y[1]<y[0]*x[1];
+const fact=n=>{let p=1n;for(let i=2;i<=n;i++)p*=BigInt(i);return p;};
+const J=(s,q,j)=>R(fact(s+q+j)*(2n**BigInt(s+q+1+j))*fact(q)*fact(s+4),fact(s+q+5));
+const D=sum(...[230,676,390,96].map((a,q)=>M(R(a),J(0,q,0))));
+const P=sum(...[880,2320,1216].map((a,q)=>M(R(a),J(0,q,1))));
+const Z=sum(M(R(6),sum(M(R(2),J(1,0,0)),M(R(4),J(2,0,0)))),M(R(9),sum(M(R(2),J(1,0,1)),M(R(4),J(2,0,1)))));
+const W=M(R(1,4),sum(J(1,0,0),M(R(2),J(2,0,0))));
+const total=sum(D,P,Z,W);
+if(!lt(total,R(4000)))throw Error('linear derivative remainder constant');
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const show=([a,b])=>{let g=gcd(a,b);return String(a/g)+'/'+String(b/g)};
+text([D,P,Z,W,total].map(show));

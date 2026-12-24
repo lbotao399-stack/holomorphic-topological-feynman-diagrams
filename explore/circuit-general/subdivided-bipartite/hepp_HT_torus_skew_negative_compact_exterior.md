@@ -1,0 +1,12 @@
+# Rigorous no-root certificate on [1/2,3/2]
+For the reversal skew Gram [[9/400,3/40],[3/40,1]], the orientation-odd bulk remains strictly negative throughout ρ∈[1/2,3/2]. More precisely the earlier raw T(ρ)=ρ⁴ D_Q(ρ)/√detQ satisfies
+T(ρ) ≤ −0.001043634641466748
+on the whole interval. This excludes further roots there only; the two simple roots in the narrow intervals established before lie outside this range. The replay [hepp_HT_torus_skew_negative_compact_exterior_replay.cjs](hepp_HT_torus_skew_negative_compact_exterior_replay.cjs) checks the analytic cover with exact BigInt outward rounding (no approximate sample values are used to prove any signs).
+
+Cover ξ=ρ⁻² ∈[4/9,4] by 45 dyadic closed cells with exact rational endpoints [(4·2^d+32i)/(9·2^d),(4·2^d+32(i+1))/(9·2^d)]. The script explicitly verifies their ordered union covers the entire interval with no gaps. At every cell use M=20 positive circle modes and physical ellipse q(l)≤32²; the 12333 spatial inversion reps use the exact folded terms g=N(ξ)/D(ξ), N affine, D product of six positive q_j+w_j ξ. At the exact rational midpoint c, sum both g(c) and g′(c) with outward integer rounding. With a the lower cell endpoint and h its half-width, bound the second derivative of the finite sum by
+U₂=Σ [12|N′|/a+42 max(|N(a)|,|N(b)|)/a²]/D(a).
+Indeed for f=1/D one has f′=−Sf and f″=(S²+S₂)f, where 0≤S≤6/a and S₂≤6/a². Thus a rigorous cell upper bound is T_finite(c)+h |T′_finite(c)|+h²U₂/2 plus both absolute tails.
+
+The same lattice inversion fold as in the narrow brackets is essential for efficient tails. In this particular range h_m=(m−1)/ρ≥20/(3/2)>13.3 in the omitted circle tail. In the previous physical-cell proof use d=1.65, δ=.55, η=1+d/h_m+d²/h_m². The integrated factor bounded there by 200 for h_m≥16 is now bounded by 250 for h_m≥13.3, because
+302.4(1+d/h_m+d²/h_m²)^5(m/(m−1))²[π/12+(δ+d)5π²/(128h_m)+δdπ/(4h_m²)]<250
+for m≥21. Thus circle tail ≤250 ρ_max⁶/[3(M−1)³], evaluated exactly as ρ_max⁶=a^−3 per cell. The omitted spatial cells have physical r≥31; (r−d)^2≥.89r² and (r+δ)(r+d)≤1.072r². The same inversion derivative tail with these constants is ≤650Σ_{m≤M}m²/31⁶. These positive tails are added to every cell upper bound. Scale is 10^18 and the worst cell is (i,d)=(31,5) with signed integer upper −1043634641466748. Thus neither zeros nor a sign change can hide between the sampled midpoint values on this compact interval.

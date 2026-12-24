@@ -1,0 +1,152 @@
+{
+  "coefficient_basis": [
+    "pi^3",
+    "pi^5",
+    "pi^7"
+  ],
+  "coefficients": {
+    "s^0t^1": [
+      "26734157/11226600",
+      "-1408013/59875200",
+      "-77347/3548160"
+    ],
+    "s^0t^3": [
+      "-70243/42525",
+      "29263/415800",
+      "811/84480"
+    ],
+    "s^1t^0": [
+      "-25061117/5613300",
+      "379021/2993760",
+      "58717/1774080"
+    ],
+    "s^1t^2": [
+      "5353451/1403325",
+      "-474137/1871100",
+      "-4019/295680"
+    ],
+    "s^2t^1": [
+      "-18383/5775",
+      "632/14175",
+      "3329/118272"
+    ],
+    "s^3t^0": [
+      "4336/10395",
+      "-2549/138600",
+      "-179/73920"
+    ]
+  },
+  "coordinate_basis": "K(s,t) with lambda=base+s*U+t*V on original vertices 0..7",
+  "previous_exact_anchors": {
+    "D_at_one": [
+      "-2741663/1020600",
+      "-643541/11975040",
+      "117199/3548160"
+    ],
+    "D_cubic": [
+      "-846277/1403325",
+      "-293441/1871100",
+      "153/7040"
+    ],
+    "D_linear": [
+      "-23388077/11226600",
+      "685823/6652800",
+      "40087/3548160"
+    ],
+    "O_cubic": [
+      "12723899/1403325",
+      "-180914/467775",
+      "-1987/36960"
+    ]
+  },
+  "quantity": "full_physical_reflection_odd_source_plane_linear_plus_cubic",
+  "signed_orientation": {
+    "edges_in_order": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "12",
+      "23",
+      "34",
+      "45",
+      "56",
+      "61",
+      "07",
+      "73"
+    ],
+    "lambda7_fixed": 1,
+    "original_faces": "-Q23+Q34+Q56-Q61"
+  },
+  "source": {
+    "U": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "V": [
+      0,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      0,
+      0
+    ],
+    "base": [
+      -3,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      1,
+      1
+    ]
+  },
+  "verified_direction_receipts": {
+    "O_linear": {
+      "det_mod65537": 34322,
+      "fit": 22,
+      "heldouts": [
+        22,
+        23
+      ],
+      "rank": 54,
+      "receipt_sha256": "c909f8bfdbb8686ebd205de93fd61d66c72a75680c5c45bde4e04caa3ec70cda",
+      "source_tag": "linear-S-plus-tA-orthogonal-1-minus1-ear-simpson-pack-div48-20261221",
+      "state_sha256": "d80fc622a3e8e84a41ad43fa3f002d835c8184aee5ff0afbe853fc08603094ea"
+    },
+    "U_cubic": {
+      "det_mod65537": 14249,
+      "fit": 21,
+      "heldouts": [
+        21,
+        22
+      ],
+      "rank": 53,
+      "receipt_sha256": "ac5039cb6ea84f589d7dfae5727f5519456e7f31375df7a2d1caf2f82cd56983",
+      "source_tag": "cubic-S-plus-tA-reflection-odd-u-outer-source-20261221",
+      "state_sha256": "e3eb998fe98f12aa6e3a29e86ddcb89c9772107a0c5490c236cd46eca253751b"
+    },
+    "V_cubic": {
+      "det_mod65537": 14249,
+      "fit": 21,
+      "heldouts": [
+        21,
+        22
+      ],
+      "rank": 53,
+      "receipt_sha256": "7b4d64ed3aae423fbe24c5a10dc7fe40923eef5128f58a1b7cdfd38db763277d",
+      "source_tag": "cubic-S-plus-tA-reflection-odd-v-inner-source-20261221",
+      "state_sha256": "933618db2c7aa864debc5795af1d458b5796f3f25caa8c0f1cc7dbdc8c626045"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Independent replay
+
+All 45 staged SHA-256 values matched. The fresh cold replay independently reproduced all four axial heating panels, both enlarged high charts, every widened low-strip batch and the 18 targeted limiting repairs. Six individual signed rational transfers and the separate uniform arithmetic check passed. Their scope is only the original shared protected family, for real high count at least 144. The strict common margin is 1/(18647 s²), using the original exact finite 7–8 raw-gap numerator with the finite proof's branch and denominator guards. No raw input bytes and no lower-count extension are supplied.

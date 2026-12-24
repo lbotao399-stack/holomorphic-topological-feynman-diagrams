@@ -1,0 +1,124 @@
+
+from fractions import Fraction as F
+import json,hashlib,base64,lzma,sys
+from math import prod,isqrt
+v=json.load(open(sys.argv[1]))
+assert hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':')).encode()).hexdigest()=='e0c19f627cfe9cfad3f45506bf401ee4d0518b16a60e3b9ed2d5a092999123e8'
+A,D=[[int(v[k][int(f'{i:04b}'[::-1],2)]) for i in range(16)] for k in ('a','d')]
+assert min(A+D)>0
+def inds(i,s):return tuple(i//s**(3-k)%s for k in range(4))
+def idx(x,s):return ((x[0]*s+x[1])*s+x[2])*s+x[3]
+def conv(P,n,Q): 
+ m=n+1;R=[0]*m**4; o=[idx(inds(i,2),m) for i in range(16)]
+ for i,v in enumerate(P):
+  if v:
+   p=idx(inds(i,n),m)
+   for k,w in enumerate(Q):R[p+o[k]]+=v*w
+ return R
+def envelope(P,deg,aexp,dexp,mult):
+ assert aexp+dexp==deg+2
+ den=[1];s=1
+ for i in range(aexp+dexp):
+  den=conv(den,s,A if i<aexp else D);s+=1
+ assert min(den)>0 and len(den)==(deg+3)**4
+ dims=[deg+1]*4;num=list(map(abs,P));pw=[81,18,1]
+ for axis in range(4):
+  sd=prod(dims[axis+1:]);f=sd*dims[axis];g=f+2*sd
+  out=[0]*(len(num)//f*g)
+  for i in range(len(num)//f):
+   for j in range(f):
+    v=num[i*f+j]
+    if v:
+     for k,c in enumerate(pw):out[i*g+j+k*sd]+=c*v
+  num=out;dims[axis]+=2
+ m=max((F(v,w) for v,w in zip(num,den)))
+ astar=min(a*9**sum(inds(i,2)) for i,a in enumerate(A))
+ return m*abs(mult)/ (9**8*isqrt(astar))
+
+
+
+
+from math import floor
+def getlayers():
+ for i in range(7):
+  assert sys.stdin.readline().strip()==f'U{i}'
+  e=[]
+  for row in sys.stdin:
+   if row.strip()=='END':break
+   e.append(row.strip())
+  m=manifest[f'U{i}']; xz=base64.b64decode(''.join(e),validate=True);raw=lzma.decompress(xz)
+  assert hashlib.sha256(xz).hexdigest()==m['xz_sha256'] and hashlib.sha256(raw).hexdigest()==m['raw_sha256']
+  j=json.loads(raw);assert j['theta_power']==i and j['active_degree']==6 and len(j['T'])==2401
+  yield list(map(int,j['T']))
+manifest=json.load(open(sys.argv[2]))['files']
+U=list(getlayers())
+
+
+
+import re
+from pathlib import Path
+import sympy as P
+raw=Path(sys.argv[3]).read_bytes()
+assert hashlib.sha256(raw).hexdigest()=="f4cc83763ca8d5dae11f86e8370c02f803ff8eb0b0a8cf563ffb606bb63a7761"
+src=json.loads(re.search(r"const input=(\{.*?\});",raw.decode()).group(1))
+C=P.Matrix(src['C']); IE=set(src['I']); E=0;J=14;active=[2,3,7,12]
+G=P.zeros(8)
+for j in range(17):
+ if j in (E,J):continue
+ wt=-1 if j in active else (1000 if j in IE or j==16 else 1)
+ G+=wt*C[:,j]*C[:,j].T
+X=C[:,active+[E]]*P.diag(1,-1,1,-1,1);K=(X.T*G.inv()*X).inv()
+assert min(K)>0
+D=[[F(int(K[i,j].p),int(K[i,j].q)) for j in range(4)] for i in range(4)]
+from math import comb
+def conv(A,B,n):
+ R=[F(0)]*(n+1)
+ for i,c in enumerate(A):
+  for j,d in enumerate(B):
+   if i+j<=n:R[i+j]+=c*d
+ return R
+def shift(A,t,n):
+ return [sum(c*comb(j,i)*t**(j-i) for j,c in enumerate(A) if j>=i) for i in range(n+1)]
+def binpoly(A,p,n=6):
+ assert A[0]>0
+ E=[F(0)]+[x/A[0] for x in A[1:]];L=[F(1)]+[F(0)]*n;R=L[:];b=F(1)
+ for k in range(1,n+1):
+  L=conv(L,E,n);b*= (p-(k-1))/k
+  R=[x+b*y for x,y in zip(R,L)]
+ return R
+def ad(key,s):
+ out=[F(0)]*5
+ for j in range(16):
+  n=j.bit_count()
+  coef=sum((-1)**(j^k).bit_count()*int(v[key][15-k]) for k in range(16) if k&~j==0)
+  out[n]+=coef*prod(s[i] for i in range(4) if j>>i&1)
+ return out
+
+from math import lcm
+def rawnum(s):
+ B=lcm(*(v.denominator for v in s)); AA=[int(v*B) for v in s]
+ bases=[[[comb(e,i)*(-1)**i*x**(6-e+i) for i in range(e+1)] for e in range(7)] for x in AA]
+ out=[0]*30
+ def cint(a,b):
+  R=[0]*(len(a)+len(b)-1)
+  for j,u in enumerate(a):
+   for k,v in enumerate(b):R[j+k]+=u*v
+  return R
+ for n,z in enumerate(U[0]):
+  if not z:continue
+  e=inds(n,7);offset=29-sum(e)
+  p=[z]
+  for j,k in enumerate(e):p=cint(p,bases[j][k])
+  for j,v in enumerate(p):out[offset+j]+=v
+ return [F(x,B**max(0,k-5)) for k,x in enumerate(out)]
+for uu in ((1,1,1,1),(1,100,1,1),(1,1,100,1),(1,1,1,100),(1,1000,1,1)):
+ u=[F(x,sum(uu)) for x in uu]
+ pp=[x/sum(z*y for z,y in zip(row,u)) for x,row in zip(u,D)]
+ q=sum(pp);s=[p/q for p in pp]
+ AA=shift(ad('a',s),-q,6);DD=shift(ad('d',s),-q,7)
+ assert AA[0]>0 and DD[0]==0 and DD[1]>0
+ R=conv(shift(rawnum(s),-q,6),binpoly(AA,-F(3,2)),6)
+ Z=conv(R,binpoly(DD[1:],-F(7)),6)[6]
+ assert Z!=0 and type(Z) is F
+ assert (-1 if Z>0 else 1)==(1 if uu==(1,1000,1,1) else -1)
+ print(uu,-1 if Z>0 else 1)

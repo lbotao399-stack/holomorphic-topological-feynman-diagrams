@@ -1,0 +1,31 @@
+# A second exact full-scale integration using the two K2,3 branches
+
+This continues the complete six-loop radial Beta reduction in ../physical_six_loop_K43_radial_beta_reduction.md. It integrates one further whole relative scale from (0,∞), leaving only the two internal five-simplex shapes. It does not evaluate the final signed ten-dimensional period or establish a full multivariable residue-class result.
+
+**Branch geometry and exact denominator.** In the strict graph G, remove the chart edge b=34. The remaining graph consists of two K2,3 pieces A (stars at 0,7, ports 1,6,4) and B (stars at 2,5, ports 1,6,3) sharing ports 1,6 only. Contracting b instead identifies the third ports, so G/b is K4,3 viewed as the gluing of these same pieces along all three ports. With normalized positive branch shapes ρ_A,ρ_B, write t_A=r s ρ_A, t_B=r ρ_B, chart t_b=1. Each branch has six edges; the positive time volume is r^11 s^5 dr ds dρ_A dρ_B with the usual simplex measures (or equivalently use an affine unit-last-coordinate gauge on each branch). Thus r is the already-integrated scale and s is genuinely independent positive relative scale.
+
+In each branch let Z_i be its positive definite 2×2 impedance matrix of three-port terminal currents, with first coordinate injection from shared port 1 to shared port 6, second from its third port to 6. It is the grounded Laplacian inverse principal block at the two nongrounded ports. Choose integral branch cycle bases plus linking integer paths for these two terminal currents. For G/b the full cycle energy splits into the two local cycle blocks and one common terminal injection with opposite signs in the two branches. Completing the local cycle squares gives Schur complement s Z_A+Z_B. The branch local cycle determinants are s² U_A and U_B (each branch cycle rank is 2), so the normalized full polynomial is
+U0(s)=s² U_A U_B Q(s),   Q(s)=det(s Z_A+Z_B).
+There is no additional determinant factor: the tree plus port paths yield an integer unimodular parametrization of all circulations, the Schur shear has determinant one. In G−b the third ports are no longer shared, so only the first terminal-current coordinate remains. Thus the extra deletion polynomial is
+K(s)=s² U_A U_B(s R_A+R_B),   R_i=(Z_i)_(11),
+again with the same integral normalization. Equivalently a tree of the two-port union consists of one branch tree and the other branch's port-separating two-forest. Hence κ(s)=K/U0=(s R_A+R_B)/Q(s).
+
+**Elementary definite relative scale.** In the exactly radially integrated formula, every bare or finite original-current mark term is a rational function of the two shape sets and s, times U0(s)^(-3/2), κ(s)^(-j), and the rational Beta weight B(3/2,j). Including s^5 from the shape change, it is therefore rational in s and √Q(s) (√s²=s on s>0). The quadratic Q(s) has roots −λ_1,−λ_2 where λ_i>0 are eigenvalues of the positive definite matrix Z_A^(-1/2) Z_B Z_A^(-1/2). If they are distinct, sqrt((s+λ_1)/(s+λ_2)) rationalizes the root; if they coincide, the radical is already rational. The extra K letter −R_B/R_A lies between the two negative roots by the Rayleigh quotient of this matrix on Z_A^(1/2)e_1. It is harmless for the physical positive ray, while relevant to the signed algebraic integrand. Thus the full s integral of each term is exactly an elementary rational primitive (logs/arctangents at algebraic letters). Endpoint cancellations are taken within the primitive of each term as needed. Fubini is justified by the prior absolute convergence after r integration for every individual Beta term; hence for a.e. remaining pair of branch shapes, each s integral is absolutely convergent. This is a complete two-scale analytic reduction, not a claim that the remaining shape integrations stay elementary.
+
+**Nondegenerate exact branch fixture.** With A edge ratios (1,2,3,4,5,6)/21 and B ratios (2,3,5,7,11,13)/41 in port-major order across their two leaves, the exact three-port matrices are
+Z_A=[[314/2751,32/393],[32/393,194/917]], Z_B=[[47/468,341/4797],[341/4797,1039/4797]].
+The Q coefficient tuple for s²,s,1 is (1012/57771,33619/977522,4379/262236), while s0=−R_B/R_A=−43099/48984, and Q(s0)=−175561/567203290641<0. Thus the additional negative letter lies strictly between the two distinct radical roots on this actual branch shape. The replay uses exact grounded Laplacian arithmetic; the same theorem applies to the genuine signed numerator.
+
+Standalone replay: [`unequal_branch_conic_replay.py`](unequal_branch_conic_replay.py).
+
+## Exact actual signed two-scale fibre with uniform internal branch shapes
+
+Use unit-last-coordinate branch gauges, and set the other five ratios in each branch to 1. Then t_e=r s on all six edges of A, t_e=r on all six edges of B and chart t_b=1; the exact ambient Jacobian for the two scales relative to these branch-shape coordinates is r^11 s^5. For the actual fixed reduced λ (same as the radial pole test), the cycle and deletion polynomials are U0=108 s²(s+1)² and K=144 s²(s+1). Compute the signed numerator using source scaled by 1000 to obtain integer coefficient polynomials P_j(s)=U0^(9+j)c_j(s) from the Wick expansion before the universal Pf factor. After summing the five r-Beta terms and including s^5, one gets
+Σ s^5 B(3/2,j) P_j(s)/K^j = −102829456126771200000·s^22(s+1)^13 P4(s)/77,
+where P4 has ascending coefficients (25759052259783919,182837103333135676,135956102146703514,182837103333135676,25759052259783919), all positive. Multiply by U0^(-21/2), source normalization 1000^(-6), and the universal (-1/2)^3. The residual scale integrand is now a positive constant times s P4(s)/(1+s)^8. Using B(k+2,6−k) for each monomial gives the exact normalized signed two-scale fibre
+238574617830087433 √3 / 977738065920000000000000.
+The positivity is coefficientwise exact; its approximate value 4.226319644098318·10^(-7) is only illustrative. This is two complete integrated positive scales of the actual strict graph with ten shape ratios held fixed, not a complete signed graph period or a claim of sign on all shapes.
+
+Exact full signed replay, including source scale and final result:
+
+Standalone replay: [`uniform_physical_period_replay.py`](uniform_physical_period_replay.py).

@@ -1,0 +1,10 @@
+# Native physical modes 32–48: unrun direct Catalan regional block
+
+The only authorized individual predecessor j=31 passed separately. This entire block is frozen but unexecuted. It tests the same actual Gaussian modes separately, at one predeclared native cutoff X0=1/64; it does not test mixtures.
+
+Each native generator obtains its exact positive Catalan Bernstein row by a short integer recurrence. All entries must match the independent signed rising-factorial Newton differences computed from the original closed Lagrange formula. The expanded polynomial is then checked against independently substituted exact Mellin moments at n=0,1,3,j. Only after strict agreement do both authentic native signed residue slices reach the physical checker. That checker requires the exact native factor (1-X)^(j+2), quotient degree j+1, independent Bernstein transform parity, active/mixed masses and true positive deficit, and every strict density, negative log-X curvature, and positive radial derivative Bernstein guard on the prescribed regions. Only a strict pass transfers via the established integrating-factor and confluent TP3 proof to one ordinary maximum for that actual single smoothed mode.
+
+After a separate Go, use a fresh empty existing output directory and one block invocation:
+    bash run-block-once.sh /path/to/existing-empty-output-directory
+
+Capture terminal output outside the output directory; the runner verifies that the supplied directory starts empty. It checks the entire recorded manifest, applies a 768 MiB virtual memory cap per process, and proceeds sequentially in order j=32 through j=48. There is a five-second cap on each exact generator and checker and a 90-second combined work cap. At the first timeout, invariant mismatch, or failed strict sign, no later mode runs and the first-failure receipt is archived separately. Earlier exact passes keep individual authentic signed JSONs and logs. There is no automatic alternate cutoff, retry, continuation past failure, or inference of a physical counterexample from a numerical or operational guard.

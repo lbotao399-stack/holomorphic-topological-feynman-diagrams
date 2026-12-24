@@ -1,0 +1,22 @@
+# Vanishing first separated-edge variation for a smooth vertical slit family
+
+This is a local result, with the same affine separated-edge scaling and inward cube faces as the leading model. Fix a detuning sign, put tau=|u|, and require a C¹-compatible family of pulled-back exact-normal slit charts in the scaled variables, with uniform annular derivative bounds. In the exact complex V normal variable the slit stays vertical; phase and test data are transported, not reset. The ordinary cutoff and Cartesian test in the original variables are smooth and fixed. This is stronger than just convergence of the cuts to a limiting vertical slit.
+
+Let G(tau) be tau² times the localized, continued pairing. Its zeroth coefficient is the affine pairing, which vanishes for this slit. On a compact scaled domain differentiate the exact-normal representation at tau=0. The first variation includes ordinary smooth variations of numerator, U factor, cutoff and test, and the distributional variation of the pullback of the V normal factor. Away from the U axis the first class is a finite sum of coefficients depending only on the horizontal variables times polynomials in h=Y_s times T(W), where
+```
+T(W)=W^(-11/2) on the transported vertical slit,
+W=X_normal+i((A+E)h+D).
+```
+The polynomial powers of h are at most two. Indeed the leading numerator is independent of h; one additional expansion of any leading row introduces at most one h. The initial degree-seven rows have V exponent at most two, and at leading order the remaining width factors are either constant or horizontal. The first U-star variation and the first Cartesian test/cutoff variation are affine in h. The first V-star variation is affine in h since V is linear in y; its contribution is the same type of coefficient multiplying the real or imaginary normal derivative of T, with affine h weight. These are real distributional derivatives of the transported branch, and in particular the real derivative must not be replaced by its off-slit holomorphic formula.
+
+For each h polynomial of degree at most two the normal pushforward
+```
+integral over h of h^j T(X_normal+i((A+E)h+D)),  0<=j<=2,
+```
+vanishes as a distribution in X_normal. To prove this, use the affine relation between h and W and expand the polynomial. The terms are the tangent derivatives of half-integer powers with primitives decaying at both ends of the h line. Across the slit the h derivative is tangent; at the normal origin homogeneous extension has no point-supported derivative error because its degree is noninteger. An h cutoff and exhaustion justify the pushforward on compact horizontal support. Real normal derivatives commute with this zero pushforward, with coefficients multiplying only after its computation; imaginary normal derivatives reduce to h derivatives and integration by parts against the h polynomial. Thus they also vanish, including the slit-jump distributions. The inward face is tangential at the affine V zero, so no extra h boundary occurs. Near the U axis the horizontal order-five support and separation from the V zero give ordinary bounds needed to remove auxiliary axis cutoffs.
+
+The interchange with the noncompact scaled limit uses the annular estimates. On a scaled shell of radius R with tau R in the fixed original chart, one tau derivative in scaled variables adds at most one power of R to the existing O(R^-2) bound. To see this, scale that shell again to unit radius: the exact polynomial stars, width factors, and derivatives in tau there are uniformly smooth after dividing by their earlier radial orders, with the parameter entering as tau R or tau/R. The same normal-chart and tangent boundary clearance applies uniformly. Differentiation either acts on the smooth pulled-back test or on the fixed homogeneous normal distribution through the coordinate derivative, requiring only finitely many additional test derivatives. A derivative of the fixed original cutoff evaluated at tau Y costs at most R and is restricted to the same annulus regime. Thus the first derivative shell bound is O(R^-1), yielding uniform first-variation tails O(M^-1) outside radius M. The model tail in removing the far cutoff itself is O(tau²). Compact chart differentiability and these uniform tails imply
+```
+G(tau)=G(0)+tau G'(0)+o(tau),  G(0)=G'(0)=0.
+```
+The localized pairing is therefore o(tau^-1) for this family. This argument does not imply cancellation for merely converging or mismatched slit charts, determine lower orders, or identify the physical Gaussian contour.

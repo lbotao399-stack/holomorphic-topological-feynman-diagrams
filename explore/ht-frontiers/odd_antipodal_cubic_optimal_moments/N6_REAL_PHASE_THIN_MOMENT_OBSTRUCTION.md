@@ -1,0 +1,14 @@
+# Exact first obstruction for fourth cancellation in the N6 real-phase thin strip
+
+This concerns the leading transverse moment model, not arbitrary actual N6 geometries. For the chart with one direct pin in the rear, the four forward shapes are 3/2,1/2,1/2,1/2. If the positive-side mass is integer and the forward knots have both signs, normalize the heavy reciprocal positive and equal to 1 (reflect and scale if necessary). Then exactly one of the path reciprocals is positive and the other two negative: positive mass must be 2, since 3 would place everything forward on one sign. The exact thin limiting moment equations for four cancellations are h₃=h₅=h₇=h₉=0 under this sign pattern.
+
+Use the exact recurrence and elimination of h₃ from [the N6 triple tune](N6_TRIPLE_HALF_POWER_TUNE.md). The resultant Res_y(h₅,h₇) is x² times a degree-15 polynomial whose coefficients are all strictly positive. Consequently no x>0 can solve the equations. At x=0, h₅=−12−4y forces y=−3, giving physical cubic C(t)=(1+t)^3 and three coincident negative path reciprocals, also incompatible with the required integer positive-side phase. For the degree-15 quotient, exact Sturm sequence degrees are 15,14,…,0; at negative infinity the variation is 9, and at 0 it is 6. Thus exactly three negative roots. Exact rational intervals with one root each are
+[−2.396889,−2.396886], [−1.103000,−1.102996], [−.2313354,−.2313345].
+At each of the first two, the h₅ quadratic has two real candidate y values. The physical cubic discriminants are negative for both candidates by the directed interval checks below (upper bounds <−340 and <−655 at the first interval, <−383 and <−460 at the second interval). Hence neither can have three real path reciprocals. At the third, the unique common candidate was proved admissible in the triple-tune note, but its h₉ is strictly negative (upper bound <−12338). This excludes a fourth leading transverse cancellation in the specified rear-direct real-phase chart, while the triple solution is attained there.
+
+If the N6 rear pin is instead a path, the forward shape total is 4. With integer positive-side mass, the first even transverse coefficient is h₂ of the weighted reciprocals, strictly positive since it is a positive multiple of the second moment of the nonconstant real weighted independent-gamma sum. Thus that real-phase chart cannot cancel its leading transverse coefficient at all. With noninteger positive-side mass (necessarily half-integer) the leading even transverse finite parts vanish identically by the imaginary phase, and subleading angular corrections are required; the present obstruction does not apply. Nor does it preclude alternate scaling limits or actual non-thin N6 quadruple tunes.
+
+## Exact Sturm replay
+
+
+Run `node check_n6_real_phase_thin_obstruction.cjs` for the exact Sturm and directed algebraic comparisons.

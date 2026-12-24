@@ -1,0 +1,35 @@
+# Explicit theta (2,2,3) quartic and exact ordered Ward flux
+
+Use H=2,T=1 and the same theta with arm lengths (2,2,3). Orient the ordered edges as (a,y−a,b,y−b,c,d,y−c−d), where y is the hub separation, a,b are the short-arm internal positions, and c,d are the first two long-arm increments (the original intermediate positions are c,c+d; change of variables has determinant one). Relative block order is (y,a,b,c,d), and real block orientation is (Re z₁,Im z₁,Re z₂,Im z₂,u). Prepend Ω consisting of the five holomorphic top forms in that order. The all-mark insertion is exactly Ω∧d'B, B the ordered wedge of the seven primitives, before graph or color factors. The holomorphic polynomial is
+     
+    F = z_(a,1) z_(b,2) z_(c,1) z_(d,2).
+     
+For this test the Ward flux with the four internal positions uncut and a radial cutoff in the hub, then with the hub uncut, is exactly +128π^(27/2)/15. This is an iterated uncut result with explicitly defined order; no arbitrary exhaustion or independence of all compact cutoff shapes is claimed.
+
+## Justification of internal cutoff removal
+
+Insert compact hub χ(|y|), equal to one near zero, and a product of radial cuts in a,b and the pair (c,d), each equal to one inside size R. At finite positive widths Stokes gives minus the integral of F d' of the cutoff wedged with Ω∧B. Work in real coefficients bounded by |p|^−4 for each primitive. For fixed s=|y|>0 the weighted two-edge absolute integral on a short arm is ≤C s^−2: in the shell of maximum edge length ρ≥s/2 choose a maximal edge, bound its coefficient by Cρ^−4, integrate the other edge coefficient in its independent five-vector ball for O(ρ), and use that the linear insertion is O(ρ). Dyadic shell bound Cρ^−2. Its large-radius tail is O(R^−2) for bounded y. For the long arm, when no derivative is on its internal cutoff, all six internal anti/top slots must be furnished by its three primitives, reducing to the determinant Δ_path=det rows v(c),v(d),v(y−c−d). Replacing the maximal row by v(y) gives |Δ_path|≤Cs times the product of the other two edge lengths. With three radial r^−5 factors and the long-arm quadratic insertion O(ρ²), shell mass is O(s/ρ) and total O(1), with tail C s/R. These estimates are uniform over primitive widths. If the derivative is on the long cutoff itself, the determinant constraint is not needed: raw shell mass is O(1), using maximal raw bound ρ^−4, two independent integrations O(ρ) each, and the quadratic insertion O(ρ²); then the cutoff derivative yields O(R^−1). Integrating over bounded y is harmless, as even the two-short-arm bound s^−4 is integrable in dimension five. Terms differentiated on short internal cutoffs use their own tail estimate, one short bound s^−2 and the determinant estimate on the long arm. Thus every internally differentiated term vanishes and the undifferentiated internal cuts can be dropped on the hub Ward side. All bounds also apply to truncated approximants uniformly as widths shrink. The remaining compact hub derivative is supported away from y=0, and dominated convergence lets us replace all primitives by massless ones. Rescaling a hub radius L to unit radius changes the widths to t/L² (total homogeneous degree zero), so at fixed positive starting widths the internal-first, hub-second uncut flux is this same massless answer.
+
+## Exact conditional short-arm integrals
+
+Put Y₁=dbar z_(y,1), Y₂=dbar z_(y,2), Y₃=du_y, ω_y=Y₁Y₂Y₃, v=(bar z_(y,1),bar z_(y,2),u_y/2), with adjacent form symbols denoting wedges. Strip primitive constants −Γ(5/2) until the final assembly. Extracting the short-arm internal ω_a first, the bilinear residual for contracted vectors e₁ and v is v₂Y₃−v₃Y₂; for e₂ and v it is v₃Y₁−v₁Y₃. Directly, e₁ gives A₂A₃, and the second form restricted to terms containing A₁ gives v₂A₁Y₃−v₃A₁Y₂. Interchanging the vectors changes sign by the pullback a→y−a, whose internal anti-top determinant is −1. This also proves the bilinear residual vanishes on parallel vectors.
+
+In an unnormalized two-edge Gaussian mixture, conditional mean increments are parallel to y, and the complex conditional covariance against a linear holomorphic test provides e_j times a positive scalar. The residual integral is therefore exactly k₂(v₂Y₃−v₃Y₂) and k₂(v₃Y₁−v₁Y₃) for the a and b arms, respectively. Here k₂ is twice the perpendicular real second moment of |a|^−5|y−a|^−5. To evaluate, Feynman-combine at u∈(0,1), weight Γ(5)/Γ(5/2)² [u(1−u)]^(3/2), and shift along y. The perpendicular second moment against (|a|²+M²)^−5 in R⁵ is π^(5/2)Γ(3/2)/(2Γ(5)) M^−3. With M²=u(1−u)|y|² the weight cancels; doubling gives k₂=8π²/(9|y|³). Their residual wedge is k₂² v₃ i_vω_y, as is checked by multiplication of the displayed one-forms.
+
+## Exact conditional long-arm integral
+
+The all-internal wedge of the three ordered contractions has coefficient +det rows(v(c),v(d),v(y−c−d)) in internal ω_cω_d, the same m=3 path wedge checked in the square. Add the first two rows to the last, giving v(y). Represent each massless radial by Γ(5/2)^−1 ∫₀^∞ s_j^(−7/2) exp(−|p_j|²/s_j) ds_j. Put S=s₁+s₂+s₃. Integration in the two real five-dimensional internal vectors gives conditional mass π⁵(s₁s₂s₃/S)^(5/2)e^(−|y|²/S). The complex centered increment covariance is s_i δ_ij−s_i s_j/S; its 2×2 principal determinant for increments 1,2 is s₁s₂s₃/S. By Gaussian pairing, the insertion z_(c,1)z_(d,2) yields precisely this positive determinant times v₃, since paired anti-holomorphic fluctuation directions are e₁,e₂ with the alternating subtraction; conditional means are parallel to y and terms with two equal means vanish. Therefore the remaining three-time integrand is π⁵ Γ(5/2)^−3 S^(−7/2)e^(−|y|²/S). Constant simplex density at fixed S contributes S²/2, and the S integral is √π/|y|. The long residual is k₃ v₃ with k₃=32π⁴/(27|y|).
+
+## Final orientation and period
+
+With all internal blocks extracted the order before conversion is d'χ ω_a β₁ ω_b β₂ ω_c ω_d, where β₁,β₂ are the displayed short residual one-forms. Moving β₁ across ω_a gives a minus and moving β₂ across both ω_a,ω_b gives plus. The seven primitive signs give minus and cancel this reordering minus. All five hol/anti paired blocks give (+4)^5=1024; moving hol tops across anti coordinates has even sign. The Ward identity contributes its initial minus, because deg Ω=10. Pointwise coefficient for the hub flux is consequently
+     
+    −1024 Γ(5/2)^7 k₂² k₃ v₃² d'χ(v).
+     
+Here v₃=u_y/2 and d'χ(v)=|y|χ'(|y|)/2 with the stated d' and Euclidean norm. The integral of u_y²/|y|² over the unit sphere is |S⁴|/5=8π²/15, and ∫₀^∞χ'(r)dr=−1. Using the exact k₂,k₃ gives
+     
+    1024 Γ(5/2)^7 (8π²/9)² (32π⁴/27) (1/8) (8π²/15)
+       = 128π^(27/2)/15.
+     
+The sign is fixed by the declared edge/vertex forms, and the magnitude is positive. No identification with externally weighted graph sums or entry 10 is implied.
+See the [portable exterior and rational prefactor check](theta223_period_exterior_rational_check.js). This does not test equality for all compact exhaustions.

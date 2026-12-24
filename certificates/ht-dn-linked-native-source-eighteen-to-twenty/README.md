@@ -1,0 +1,5 @@
+# Native curvature and one simple fixed-source peak on eighteen to twenty
+
+Retain the authenticated native modes j<=43. The four omitted radial fields have a common absolute bound below 10^-9 by the exact factorial first term 20^88·92^5/88! and successive ratio 400/(89·90)(94/92)^5<1/16. The signed product is enclosed by exact directed Bernstein multiplication, with the independent error for all omitted products included before subdivision. Only the conditional native activating-branch curvature criterion is used.
+
+`python3 -IB check.py` independently cold-replayed with exit zero and matched the exact log: 1,152 visits, 128 strict V-positive leaves, and 512 strict C-negative leaves. The previously audited [strict confluent physical transfer](../ht-dn-linked-native-source-ten-to-twelve/TP3-audit.md) gives a unique simple global maximum for every fixed source on [18,20]. The connected compact range is now 0<lambda<=20. The separate eventual theorem still leaves a large finite unproved interval, and this is not a statement about the full signed boundary observable.

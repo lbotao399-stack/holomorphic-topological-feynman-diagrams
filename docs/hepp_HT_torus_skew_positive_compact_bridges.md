@@ -1,0 +1,8 @@
+# Positive compact bridges .3–.4 and 2–3
+For the reversal Gram, the raw sign proxy T=ρ⁴D_Q/√detQ satisfies T≥0.0002516512955190705 on [.3,.4] and T≥4.5051122473970710631 on [2,3]. Consequently the skew shape has exactly the two previously certified simple roots on [.3,3], with positive outer portions and negative interval between the roots. Far exterior gaps are not addressed by this certificate. Combined with the quantitative endpoint support, any further roots must lie in (10⁻⁴,.3) or (3,24).
+
+Use exact fixed-point replay hepp_HT_torus_skew_positive_compact_bridges_replay.cjs and .json. It verifies contiguous rational radius cells: 16 on [.3,.4] and 12 on [2,3]. Each cell transforms exactly to ξ=ρ⁻², then obtains a lower bound by the finite midpoint value minus the midpoint derivative absolute bound times the half-width minus U₂ times half-width squared/2, and subtracts both absolute omitted sums. U₂ is the same affine-numerator/six-denominator second-derivative majorant from the earlier compact-negative cover. Rounding is outward at scale 10^19. The worst lower cells are [.393,.400] and [2.00,2.06], respectively.
+
+For [.3,.4], circle cutoff M=16 and physical lattice ellipse R₀=60. Omitted circle m≥17 have h_m=(m−1)/ρ≥40, giving the inversion-fold tail 200ρ_max⁶/[3(M−1)^3]; spatial tail uses 600Σm²/59⁶. For [2,3], M=32,R₀=32. Here h_m≥32/3, and the earlier explicit ellipse-cell bound
+302.4(1+d/h_m+d²/h_m²)^5(m/(m−1))²[π/12+(δ+d)5π²/(128h_m)+δdπ/(4h_m²)]
+is <300 for m≥33, with δ=.55,d=1.65. Thus circle tail ≤300ρ_max⁶/[3(M−1)^3], and spatial tail ≤650Σm²/31⁶ as before for R=31. These are rigorous upper tails per cell, with no assumption about larger-radius root count.

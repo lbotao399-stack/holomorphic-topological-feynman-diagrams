@@ -1,0 +1,22 @@
+# Whole balanced response: exact bridge for the fourth marginal
+Scope: the fixed oriented/strip-phase Q/8 wheel; set effective terminal triangle to (1,1,1), integrate both opposite spokes and the split variables y,z, retaining x∈(0,1). Companion standalone hard replay exited 0: strict negativity for every x, with upper −1/100000 in the previously defined reduced units. There is no sign inference for the full two-dimensional outer triangle integration.
+
+## Analytic tails
+The exact endpoint limit and half-order coefficient are independently reconstructed in the negative-endpoint-limits and half-order-endpoint-expansion notes, with F(0+)<−49/100 and C_half<0. The explicit endpoint-neighbourhood note audits the absolute Mellin remainder ≤2^86 x^(3/4), yielding F<−2/5 for x≤2^-120. The identity 2^86*(2^-120)^(3/4)=1/16 is included. Star exchange yields the mirrored tail. The direct x=0 trace is not substituted for the true endpoint limit: the finite corner layer is essential.
+
+## Finite bridge algorithm
+Retain the exact two-channel polynomial on the simplex of split fractions, factored against D(y,z;x)^(13/2) where D=S(y,z;x)S(1−y,1−z;1−x), S(a,b;t)=ab+t(a+b), with rational one-sided π and 1/√3 bounds. On each x-band, de Casteljau in x yields a coefficientwise upper by taking the maximum normalized Bernstein coefficient over that band. The remaining integrand is therefore at most the resulting signed Bernstein polynomial in y,z times D^(−13/2). Dyadic anisotropic subdivisions preserve exact control arrays, and leaf rectangle volumes are tracked to sum to one after every refinement.
+
+Three independent comparison improvements:
+1. On boxes y,z≤1/4 and x≤1/16, D is coordinate-increasing. With p=x+z,q=xz, ∂D/∂y=3p−2p²−2q+2pq−2p(2−p)y≥p(3−(5/2)p−4y)>0; exchange y,z similarly. Equal-degree normalized Bernstein terms are Beta order-statistics, so one may transport capacity from a negative row at both index coordinates smaller or equal to a positive row, via shared ordered uniforms. This reduces the upper signed integral and never adds a positive row.
+2. In any nonsingular rectangle, D is concave separately in x,y,z, so inverse power is separately convex. For uniform x it is enough to take the maximum at the two x-band vertices, and for y,z bilinear secants at their corners dominate. Each positive row integrates the secant exactly by its product-Beta means. At an origin/opposite-origin singular corner, instead use the existing ordered exact Beta tail bounds using D≥constant·(y+z) in its reflected variables, with the uniform x endpoint factor.
+3. For every residual negative mixture Jensen gives a **lower** absolute weighted mass from the pooled upper mean of D. Bound x in the two opposite factors separately as S(y,z;x_H)S(1−y,1−z;1−x_L). In each product Beta law these two functions are coordinate-increasing and coordinate-decreasing respectively, so their covariance is nonpositive (one-dimensional opposite covariance, then conditioning and iterating). Each expected factor is its multiaffine value at the Beta means. These finite rational moments, pooled by remaining coefficient mass, give a rigorous upper mean and hence Jensen lower inverse-power mass. Use the minimum with the valid pointwise maximum if beneficial.
+
+All square roots are outward integer approximations. Each rectangular upper is rounded up to a multiple of 2^-90, then replaced only by its exact-integer child upper totals on refinement. Heap order and which axis to split affect efficiency only. The script asserts every retained band's total upper is below −1/100000 and checks volume preservation.
+
+The 116 bands [2^-j,2^(1-j)] for j=5,...,120 exactly cover [2^-120,1/16], and seven width-1/16 central bands cover [1/16,1/2]. The finite cover, the analytic tail, and x↔1−x exhaust the open interval. The replay separately checks the rational hand-off arithmetic to the explicit analytic tail bound. Nothing in this conditional certificate integrates or signs the generic outer-triangle shape dependence.
+
+Replay: balanced-all-split-marginal-strict-negativity-bridge-replay.py. Analytic-tail proof: balanced-explicit-negative-endpoint-neighbourhood.md.
+
+## Completed independent replay
+All 123 bands passed every integer sign and leaf-volume assertion with 12,773 total refinements. Its weakest certified uniform box upper is exactly −42084254165851321342139/154742504910672534362390528, in the stated reduced units. The analytic tail comfortably lies below this upper as well. Thus the balanced all-x result is no longer provisional.

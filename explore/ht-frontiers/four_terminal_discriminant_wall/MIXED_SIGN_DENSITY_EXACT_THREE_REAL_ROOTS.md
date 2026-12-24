@@ -1,0 +1,34 @@
+# Three actual real roots at a genuine three-sign pushed-density pin
+
+At the fixed original physically separated named four-terminal coefficient at b=5/4, t=18/25, the actual normalized real phase F_s(ξ) has **exactly two simple negative roots and one simple positive root**. The same count holds in some open physical pin neighborhood. This occurs although the actual pushed curvature density rho has exactly three sign changes, as in the companion exact density witness. It is thus an independent exact phase result in the genuinely mixed-sign region; the earlier one-turn density lemma is not assumed. It asserts neither the count at every neighboring specified coordinate nor a global cap sharper than the previously proved bound.
+
+## Corrected density moments on the two phase rays
+
+Let z=1/b, k=t/(1+t), q=(1+z)k, and let L(x)=L_0(1−qx) with L_0=b(1+t)/(b−t). Work in precisely the corrected regular normalized source F_s and set G=e^(−ξ)F_s. Write g(x)=(1−x)²rho(x), an integrable signed function. For the genuine raw density normalization used in the exact sign witness,
+
+`G″(ξ) = (κ/π)e^(−ξ)∫₀¹ g(x)e^(ξx)dx,`
+`κ=96(1−z)z²/[(1+t)^3√L_0]>0.`
+
+Indeed the normalized Gaussian-first angular formula, after y=xv, has inner weight x^(−3/2)A_j(x) exactly κ times the raw v_j(x)/Y(x) used in the density proof, where v_j contains L(x) instead of √(1−qx). Integrating by parts at most three times produces the same rho. For the curvature weighted test (1−y)²e^(ξy), all boundary terms vanish: toward y=1 the initial integral behaves as O((1−y)^(1/2)), its first and second derivatives as O((1−y)^(−1/2)) and O((1−y)^(−3/2)), and the zero of order two in the test controls them; toward y=0 the j-th inner integral times y^j is O(y^(j−1/2)), so derivatives through j−1 vanish. This proves the moment identity without treating the unweighted singular right-endpoint density as an ordinary L¹ function.
+
+The exact global raw mass of the normalized signed curvature density is bounded above by a rational `B_tot`:
+`(κ/π)∫|g| ≤ [96(1−z)z²/(1+t)^3] [M_A+M_B]=B_tot,`
+where M_A bounds |x A(x)|, and M_B bounds |(1−x)²B(x)| on [0,1]. They are valid finite rational Bernstein ratio bounds checked in the replay. For the integral portion of rho, applying Tonelli to its absolute majorant gives the factor ∫₀ˣ(1−u)²du≤x; the other term is weighted directly. Then Y(x)≥√[x(1−x)] gives π times the two norms and cancels the outer π. This bound is independent of every moment number; at the chosen pin B_tot<4.352.
+
+## Tail sign separation, turning finitely many checks into infinite coefficient signs
+
+Write H_n=(d/ds)^n G(−s)|_{s=0}. For n≥2 the exact identity gives H_n=(κ/π)∫ (1−u)^n rho(u) du. The density sign witness and global derivative bound give exactly the order of signs +,−,+,−. The later positive interval begins strictly after u=1/3. At n=N=80, existing exact coefficient algebra gives H_N>5.9856×10⁻⁵, while the possible later positive mass in this moment is at most B_tot (2/3)^(N−2)<8.008×10⁻¹⁴. Thus the early positive interval already outweighs **all** negative parts at moment N, even after discarding the later positive interval. For subsequent n, the factor (1−u)^(n−N) decreases with u; compare at the first density sign transition. Every early-positive contribution is attenuated no faster than that comparison factor, and every negative contribution at least as fast. Hence H_n>0 for all n≥N with no need to stop the phase expansion.
+
+Likewise the Taylor row R_n of e^ξG″(ξ) is (κ/π)∫ u^n g(u)du. The earlier negative interval ends before u=4/5. At N=80, exact −R_N>6.0181×10⁻⁵, exceeding the bound B_tot(4/5)^N<7.689×10⁻⁸ on the earlier negative part. Consequently the final negative interval alone outweighs all positive parts at moment N; increasing n preserves that strict dominance because u^(n−N) increases with u. This proves R_n<0 for every n≥N. This two-sided argument uses sign-separated intervals but no one-turn assumption, and it remains valid in other multi-change situations when the discarded signs can be quantitatively bounded.
+
+## Exact finite rows and actual root count
+
+The replay reduces all finite coefficients algebraically to two complete elliptic masters K=E_arc[(1−qx)^−1/2] and E=E_arc[(1−qx)^(1/2)], then bounds the single positive ratio E/K by the convergent exact rational mean series. In detail use M_j=E_arc[x^j(1−qx)^−3/2]. Elementary integration by parts yields (j+1/2)M_j−[1+j(1+q)]M_(j+1)+q(j+1/2)M_(j+2)=0, M_0=E/(1−q), M_1=(M_0−K)/q. The exact actual F_s derivatives use the common angular factor 1/(n+1) in addition to the falling factorials of the source insertions. The reflected G(−s) rows are the binomial transform of these derivatives; the positive-direction curvature rows are F_s^(n+2)(0)−2F_s^(n+1)(0)+F_s^(n)(0). These are exact coefficient identities and not measured differentiation.
+
+The strict exact signs of H_n are +,+ at n=0,1, negative for n=2,…,12, and positive for 13≤n<80; the signed-tail proof covers all later n. This gives at most two positive-s zeros of G(−s) counted with multiplicity: divide the series by s^12 and differentiate. The derivative's negative terms are its first two powers, followed only by positive ones. Dividing that derivative by s^(−11) makes a strictly increasing function of s>0, so it has at most one zero there. Rolle's theorem then gives the two-root cap with multiplicity. All derivative and series manipulations are legitimate on compact s intervals because the original amplitude is entire and the higher coefficients have a common finite density mass bound. An independent exact bound gives G(−13)<−7.49, using Taylor truncation and analytic remainder ≤B_tot exp(13)13^100/100!. Since G(0)>0 and the strict far-left sign is positive from C>0, there must be exactly two, both simple.
+
+The finite R_n for 0≤n<80 are each strictly negative, so every Taylor coefficient of e^ξG″ is negative. Consequently G is strictly concave on ξ≥0. Its positive origin value and strictly negative right tail force one and only one positive simple crossing. This completes the actual all-axis count. Both regular tail signs and properness for finite multiple roots persist near this physical pin, so the three simple roots persist and no extra roots escape into this neighborhood from infinity; C is strictly positive there.
+
+The standalone rational replay uses the already separately exact order of rho's three sign changes. It verifies the corrected physical source identity, high-moment dominance cutoffs, all required finite signs, and the strictly negative finite phase witness. No numerical quad, arbitrary-precision floating-point sign or finite real-axis truncation is a proof input.
+
+The [separate exact density prerequisite](EXACT_THREE_SIGN_DENSITY_COUNTEREXAMPLE.md) and [all-real coefficient replay](verify_mixed_sign_density_exact_three_real_roots.py) were independently run from the physical rational pin. Both completed all assertions.

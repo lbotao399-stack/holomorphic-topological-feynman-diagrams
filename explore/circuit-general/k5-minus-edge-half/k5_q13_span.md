@@ -1,0 +1,24 @@
+# Sharp \(K_5\) scalar span at \(q=13/2\)
+
+**Result (20 December 2026).** In the projective Schwinger normalization pinned below, the convergent scalar \(K_5\) integrals with positive integer Schwinger indices at \(q=13/2\) span exactly \(\mathbb Q\pi^5+\mathbb Q\pi^7\). There are 17,979 automorphism orbits and 2,061,390 labeled inputs. This argument proves span membership and sharpness. The subsequent [complete exact sparse reconstruction](k5_q13_sparse_full.md) supplies all individual coefficient pairs.
+
+## Rank certificate and algebra
+
+With six loops, \(\sum_i\alpha_i=6q\); strict single-edge/complement power counting restricts the indices to \(1,\ldots,6\). The script enumerates the color subsets of the ten lexicographically ordered edges, quotienting by the stabilizer in \(S_5\) after each color. Its representatives are then canonically ordered as full ten-tuples. It applies every strict proper-subset power-counting test; each label's count is \(120/|\operatorname{Stab}|\).
+
+For each orbit at the lower \(q=11/2\), multiply its integrand by \(U/U\), where \(U=\sum_C\prod_{i\in C} t_i\) is the cotree polynomial. At upper \(q=13/2\), the sum over all shifts \(\alpha+\mathbf 1_C\) has RHS the original lower period. For each marked edge \(m\) the otherwise identical sum runs over \(C\ni m\), with RHS \(\alpha_m/(11/2)\) times the lower period, by projective integration by parts. Each shifted term is strictly convergent: its integrand is the original one multiplied by a nonnegative cotree monomial divided by \(U\), with this factor at most one. All RHS belong to the lower two-dimensional span by the exact \(q=11/2\) calculation in [k5_q11.md](k5_q11.md).
+
+Eliminate columns for which one of the established direct conformal contexts applies. The [direct replay](k5_q13_direct.py) evaluates these, rather than merely counting them: 5,866 cases by an absent inter-star edge and two independent positive stars, and 4,032 by the quadratic distance numerator and moment identity in [k5_q7.md](k5_q7.md). Both exact evaluators are unchanged. This leaves 8,081 columns and 43,216 nonempty shifted/marked equation rows. Their remaining left-hand coefficients are ordinary integer cotree multiplicities.
+
+The [rank replay](k5_q13_span_rank.py) performs elementary sparse row elimination over the prime field \(\mathbb F_{1009}\), with deterministic increasing-support/lexicographic row order and smallest-column pivots. The prime is independently tested by trial division to its square-root bound. A nonzero row uses the multiplicative inverse of its pivot to normalize; zero rows neither pass nor invent a pivot. The exact result is 8,081 pivots on 8,081 columns. Hence the corresponding pivot-selected square subsystem of the *integer* matrix has determinant nonzero modulo 1009 and therefore is invertible over \(\mathbb Q\). Its RHS belong to \(\mathbb Q\pi^5+\mathbb Q\pi^7\); rational inversion gives the claimed upper bound without numerically reconstructing an individual coefficient. Conversely, the unmarked cotree shifts express all lower-pole periods as sums of upper ones, including two lower values spanning the two rational channels. Thus the upper bound is sharp.
+
+## Replay and pinned inputs
+
+The original repository dependency commit is
+\(\texttt{a2a2f09724735498075b8050a9ec0b02d33f87c7}\), including the odd-dimensional position star evaluator, angular/perimeter moments, and exact gamma factors. The local auxiliary sources are the unchanged \(\texttt{k5\_q7.py}\), the checked lower-pole packages \(\texttt{k5\_q9.py}\) and \(\texttt{k5\_q11.py}\), and \(\texttt{k5\_orderly\_enum.py}\). No higher-numerator experiments, same-pole position IBP, contracted rows, or arithmetical identification from a decimal approximation enter this result. From this directory run:
+```
+python3 k5_q13_direct.py
+python3 k5_q13_span_rank.py
+```
+
+The original cold sparse rank replay took several minutes. The [faster alternative](k5_q13_span_rank_fast.py) uses a GF(2) pivot preselection only to order the integer rows, then recomputes all actual pivots in GF(1009), with the same full-rank result. Its `--witness` flag prints the ordered integer row indices of its nonsingular minor and checks their comma-separated SHA-256 digest `4a26d53530262b675c28067b6e4a3935f6e14ffa625a614670e5c43ce48a7b97`. The [rank receipts](k5-q13-span.log) records the nonempty row and full pivot counts. The rank is an independently checkable finite-field proof, not a probabilistic assumption about a rational solve. The shift-only matrix loses rank at some small primes, which does not undermine the GF(1009) certificate. For an exact individual example not admitted by the direct evaluator, the [single contracted-boundary replay](k5_q13_singleton.py) evaluates orbit `1236466416` as \((78607/6488064000)\pi^5-(177729/236223201280)\pi^7\). No full individual table is claimed. This settles the fifth nonempty pole order, not arbitrary pole order.

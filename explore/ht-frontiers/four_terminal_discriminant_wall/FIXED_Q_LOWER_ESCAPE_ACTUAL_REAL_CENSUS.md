@@ -1,0 +1,23 @@
+# Exact bounded and escaping real roots across the lower C transition
+
+Fix q=162/215 and use z=1/b, t=q/(1+z−q). For the actual corrected physical normalized source on the whole pin interval 161/200≤z≤203/250, let d∈(.8112,.8113) be the exact lower C=0 crossing from the separate fixed-q quartic theorem. There is exactly one simple positive-phase root at every pin, and no origin root. For z<d there are exactly two simple negative-phase roots. At and above z=d there is exactly one simple negative root. Thus the phase census joins directly to the verified old-fold atlas at z=.805 and traverses the actual escape seam; the lost negative root runs to −∞, not into a finite multiplicity event. This theorem is confined to the literal interval.
+
+## A tail comparison that remains valid as C tends to zero
+
+Set G(ξ)=exp(−ξ)F_s(ξ), S=(1+z)^5, H_n=∂_s^n[S G(−s)]|_0 and R_n=∂_ξ^n[S exp(ξ)G″(ξ)]|_0. The corrected curvature distribution is `dμ=Sκ(1−u)^2 rho(u)du/π` on (0,1), with total variation <10000 by the exact proof. Then `H_n=∫(1-u)^(n−2) dμ` for n≥2.
+
+The density replay proves `rho(1/25)<0, rho(1/3)<0, rho(4/5)>0`, and `rho<−1/100` on [.10,.15]. It also checks the strictly negative leading derivative near u=0, via (P B′−P′B/2−P A)/u at zero; that denominator-free numerator has strict negative sign. The normalized finite left density value has sign C and the right-density corner is strictly negative. With the previously proved at-most-two zeros of rho′, these signs imply for C>0 the exact sign order +,−,+,−, first transition η<1/25, and for C≤0 the exact order −,+,− with no incoming positive interval. At C=0 use the just-checked strict negative derivative near zero. Set η=0 for the latter case.
+
+Now compute
+`H_(n+1)−(1−η)H_n=∫(1-u)^(n−2)(η−u) dμ.`
+The early positive interval (if present), middle negative interval and last negative interval all contribute nonnegatively. The only possible negative contribution is late positive, supported after 1/3, and bounded by 10000(2/3)^(n−2). On [.10,.15], the strictly positive gain is at least `10^(-6)(17/20)^(n−2)`, because η≤.04, `1-u≥17/20`, the density has the checked negative margin, and Sκ/π>1/10 there. Exact rational comparison at n=120 shows the positive gain strictly exceeds the possible loss there; its ratio grows thereafter. Thus the damped finite difference is **strictly positive for every n≥120**, uniformly on both sides of C=0. In particular the sequence H_n/(1−η)^n can switch sign at most once, upward, in that entire range. This argument is essential here: H_120 itself cannot be uniformly positive across C=0.
+
+The replay bounds all master expressions by exact rational intervals. For small u it writes the incomplete masters as complete minus the complementary near-zero integral, uses x=u v² and a positive binomial double series in u and qu, and bounds its omitted tail geometrically. This avoids a nonuniform direct incomplete expansion near the left endpoint. For larger u use the earlier centered incomplete series, while rational coefficients are bounded jointly in common-degree tensor Bernstein form.
+
+## Exact count
+
+The independent finite coefficient replay checks H_0>0, H_n<0 for 1≤n≤12, and (n+1)H_(n+1)−nH_n>0 for 12≤n<120. It uses exact arithmetic recurrence into the two complete masters and a bounded interval for E/K. Combining with the damped tail shows at most two sign changes in the entire reflected Taylor series, hence at most two negative roots counted with multiplicity. The rigorous bounded-phase witness gives G(−13)<0 throughout the strip after the entire-series remainder. For C>0 the far-left tail is positive, forcing exactly two negative simple zeros. For C<0 it is negative; at C=0 the next left coefficient gives the same strict negative tail. In either case the sign change from H_0>0 to the negative far tail has odd total multiplicity, thus exactly one simple negative root. The physical escape asymptotic on the C>0 side already proved in the corrected normalization identifies the second root as the escaping branch.
+
+The same source replay checks all R_n<0 for n<80 and −R_80>10000(4/5)^80. In either density sign case the last negative interval alone outweighs all positive contributions at n=80: discard all earlier negative support before 4/5 using the mass bound and the positive rho(4/5) marker. Extra powers of u preserve that strict dominance. Thus all R_n<0, strict concavity holds on the entire positive ray, and positive origin with negative right tail gives exactly one positive simple zero.
+
+Both replays are exact author EXIT0. No root count beyond the interval is asserted.

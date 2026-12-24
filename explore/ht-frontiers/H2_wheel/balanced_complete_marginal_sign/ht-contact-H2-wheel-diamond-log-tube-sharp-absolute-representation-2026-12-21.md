@@ -1,0 +1,17 @@
+# A larger diamond log tube and the precise obstruction to the original absolute angular representation
+
+For the phase-stripped complete physical H=2 wheel \(G(u,v)=F(e^u,e^v)\), holomorphy holds throughout the larger tube
+\[
+ |\Im u|+|\Im v|<\pi .
+\]
+Let \(x=\Im u,\ y=\Im v\). The four lifted phases of \(1,a,b,ab\) are \(0,x,y,x+y\); their range has width \(|x|+|y|\) and midpoint \((x+y)/2\). Rotate by the negative midpoint. Each nonzero positive linear combination of the four corresponding complex terms has strictly positive real part after rotation, uniformly on a compact smaller tube relative to its positive center. Because the original lifted interval contains zero and has width \(<\pi\), its endpoints lie strictly inside \((-\pi,\pi)\), and the corresponding sector omits the negative real axis. Hence the principal powers in both split stars, \(T\), \(1+a\), \(1+b\) are analytic. The same rotation covers every \(T+s^2\) in the exact positive angular resolvent for \(0\le s\le1\), since it is another such positive combination. Absolute domination of the split integral follows from the already exact raw-monomial exponent margins. This proves joint holomorphy on the full open diamond tube, not only local holomorphy along its real slice.
+
+The diamond restriction is a real obstruction to a *uniform claim that the original unresolved real angular integrals remain absolutely convergent outside it*. Indeed take any \(\vartheta\in(\pi/2,\pi)\), \(r=-\cos\vartheta\in(0,1)\), \(a=r e^{i\vartheta}, b=r e^{-i\vartheta}\). Their log phases have width \(2\vartheta>\pi\), and \(T=ab+a+b=-r^2\). The exact angular resolvent integrand contains \((s^2-r^2)^{-(6-k)}\) times a numerator positive at \(s=r\). Since \(6-k\ge1\), the real integration interval has a nonintegrable absolute pole there. There is also a finite-coordinate boundary approach: let \(b=e^{-i\epsilon}\), \(a=-(b+1/4)/(1+b)\) with \(\epsilon>0\) small. Then \(T=-1/4\) identically, \(a(0)=-5/8\), and \(a'(0)=3i/16\). The continuous principal phase of \(a\) is therefore \(\pi-(3/10)\epsilon+O(\epsilon^2)\), while \(\arg b=-\epsilon\); their phase width exceeds \(\pi\) for small positive \(\epsilon\). The angular pole is always at \(s=1/2\) and the log-rate real parts remain finite. It does **not** prove a singularity of the fully signed analytic continuation after contour choice or cancellation, and the diamond is not claimed as that continuation's maximal domain.
+
+## Improved explicit log-line multiplicity count
+
+For every unit straight log direction and complex parameter \(|\Im t|<2\), \((|\Im u|+|\Im v|)/2<\sqrt2\). The common rotation then gives relative lower factor \(\cos\sqrt2\ge7/45>1/8\) for all the same linear combinations, so the exact global absolute \(2^{120}L e^{66(|\Re u|+|\Re v|)}\) domination from the earlier strip argument is unchanged on this doubled strip. Its Gaussian-multiplied bound uses \(2^{120}L e^{132R+2504}\) rather than the old \(+2501\), which does not change \(\log(M/\delta)<2\cdot10^{10}\) for the now effective \(R=70000\). The same all-survivor \(b\ge100\) anchor and its reflection are valid. With \(\sigma=2\), the conformal parameter is \(X=\pi(2\sqrt2R+t_*)/8<150000\) and \(\log(1/\tanh X)>2e^{-300000}\). Therefore the total number of real zeros on any straight log-line, **counting multiplicity**, is strictly less than
+\[
+ 10^{10}e^{300000}<2^{500000}.
+\]
+This bound is intentionally coarse. As before, no outer integrated sign and no absence of positive islands are established.

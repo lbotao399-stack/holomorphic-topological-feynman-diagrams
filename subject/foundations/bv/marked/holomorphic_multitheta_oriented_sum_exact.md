@@ -1,0 +1,25 @@
+# Exact evaluated holomorphic central multitheta distribution
+
+Use the conventions and the [profile-independence theorem](holomorphic_multitheta_oriented_sum.md) of the preceding calculation.
+
+In fact the limiting distribution is completely evaluable. Let \(c_0\) be the Taylor coefficient of \(z_x\prod_i z_{y_i}\) at total coincidence, and \(c_j\) the coefficient of \(z_{y_j}^2\prod_{i\ne j}z_{y_i}\). For odd \(m\) the rate-independent oriented sum is zero. For even \(m\) its pairing is
+\[
+\frac{6i^{m+1}\pi^{2m+3/2}}{(m+1)(m+3)}
+\left(c_0+\sum_{j=1}^m c_j\right).
+\]
+Here the sum is exactly \(d'\) of the ordered primitive including the holomorphic volume at its left. If instead one applies \(d'\) only to the propagator product and wedges the holomorphic volume afterwards, multiply this formula by \((-1)^{m+1}\).
+
+By the now-proved rate independence we may choose all side times \(b=a^3\) and the central time \(a\). Each side heat mark vanishes on this path. To see this for the heat mark on \(y_j\), its volume at \(y_j\) forces the central holomorphic derivative and the remaining side propagator to wedge at \(x\). Up to the fixed orientation and constants they give the scalar \((\partial_{z_x}R_a(|x|))R_b(|x-y_j|)(u_{y_j}\bar z_x-u_x\bar z_{y_j})\); the differentiated numerator is zero. Multiply by the side heat density \(G_b(y_j)\). Its action on constants in \(y_j\) vanishes exactly, because the vector moment of the rotationally invariant scalar factors is parallel to \(x\) and the alternating factor kills it. Other branch functionals are uniformly bounded and can be applied first, leaving a bounded first derivative of the test in \(y_j\). The absolute \(y_j\) linear remainder estimate is
+\[
+\int G_b(y) R_b(|x-y|)|u_y\bar z_x-u_x\bar z_y|\,|y|dy
+\le C\min(r/\sqrt b,b/r^2),\qquad r=|x|.
+\]
+After rescaling by \(\sqrt b\), for \(r\le\sqrt b\) use the alternating factor bound \(C r|x-y|\) near \(y=x\). For \(r\ge\sqrt b\), on \(|y|\le r/2\) use \(R_b(|x-y|)\le C r^{-3}\) and a heat second moment, and on its complement use the first estimate's locally integrable majorant times Gaussian tail. The mark on the opposite side edge has the same bound after \(y_j\mapsto x-y_j\). The central radial derivative is bounded by \(C\min(r^{-4},r a^{-5/2})\). Radial integration, split at \(\sqrt b\) and \(\sqrt a\), gives \(O(b/a^{3/2})\) for \(b\le a\), tending to zero on the chosen path. No jet or extra factor of \(r\) has been assumed in the remaining test.
+
+For the surviving central mark, \(\partial_{z_x}G_a=-\bar z_x G_a/(4a)\), and the side factors are the \(I_i\) above. Expand the test through first order in \(x\) and each branch as \(L+Q+T+E\). The all-\(L\) term at \(x=0\) and the terms with one \(T\) have negative angular weight, so vanish. The terms with one first-order \(x\) jet or one \(Q\) can survive angular integration only for \(z_x\) with every branch's first holomorphic jet, or a single twice-holomorphic jet and every other branch's first holomorphic jet. These are exactly \(c_0,c_j\). All other terms integrate to \(O(\sqrt a(1+|\log a|))\) against \(\partial_{z_x}G_a\), by the uniform estimates. Thus support is total diagonal, and combined reflection in all real \(u\)-coordinates kills the pairing for odd \(m\) because the alternating factors have parity \((-1)^m\), while every surviving jet and the differentiated heat factor are invariant.
+
+For even \(m\), evaluate the \(m+1\) coefficients on the corresponding monomials times the Gaussian over all vertices. Condition on \(x\) in each Schwinger Gaussian as in the real central mark. If \(V_x=1/(2\mu)\) is one real central variance and \(S_j=1/(2A_j)\) a branch residual variance, the Wick expectation for \(c_0=1\) is \((m-1)!! V_x^{m/2}(2V_x)\prod_j(2S_j)\). For \(c_j=1\) it is \(2\alpha_j\) times the same expression, with \(\alpha_j\) the conditional mean ratio of \(z_{y_j}\) to \(z_x\). The additional factor follows by expanding \(z_{y_j}^2\) and keeping exactly one residual complex coordinate for pairing on that branch. In the side-first limit the shifted simplex variables of the real-mark proof give \(\alpha_j=1-r_j\) with a full uniform auxiliary interval \(0<r_j<1\). Thus \(2\alpha_j\) averages to 1 and all coefficients agree. The scalar integral is \(\pi^{m/2}\Gamma(5/2)/\Gamma((m+5)/2)\); this is the \(J_{m,(m+5)/2}\) integral at zero profile from the real-mark note. The remaining constant is \(i^{m+1}2^{1-m/2}(m-1)!!\pi^{3(m+1)/2}\), including \(d'\)'s passage across the \(m+1\) holomorphic volume forms. Simplification of the gamma factors gives the displayed result. For example, the signed diamond gives \(-2i\pi^{11/2}/5\) on each of \(z_xz_yz_z,z_y^2z_z,z_yz_z^2\) as Gaussian test monomials, and zero on the other cubic jets.
+
+## Replay
+
+Run `python -B subject/foundations/bv/marked/verify_holomorphic_multitheta_contact.py` for 15 exact real and complex Wick pairings (without conditioning on the central vertex), and three exact checks of the normalized gamma factors. These finite tests complement, rather than replace, the arbitrary-m proof.

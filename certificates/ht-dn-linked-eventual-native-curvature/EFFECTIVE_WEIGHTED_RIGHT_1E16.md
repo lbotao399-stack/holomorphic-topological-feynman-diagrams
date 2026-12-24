@@ -1,0 +1,12 @@
+# Weighted right-half native curvature at lambda >= 10^16
+
+The previous effective right-moving argument obtained an enormous t≥10^16 by bounding bare D_X log g_j near X=1. That is unnecessary: the physical curvature uses (1−X)^2, and the modal variance uses the weighted slopes. Let κ=X/(2−X), u=1−X, W=1−κ, v=log κ, and let D_X=X∂_X (the Euler derivative). Exactly
+  u D_X = W ∂_v,
+  u² D_X² f = W² ∂_v² f + [κ W/(1+κ)](W ∂_v f).
+Work on the normalized positive mode formula g_j=C_j(1+κ)^2 Σ a_r L_(4−r). The positive Gamma law tilted by decreasing K_j gives −m≤∂_v log L_m≤0. Moreover ∂_v² log L_m≤0 by the already established Laplace log-concavity (or directly, log L_m integrates exp(ms−exp(v+s)) K_j(exp s) in s; its logarithm is jointly concave since K_j is decreasing log-concave; apply Prékopa). The endpoint factors in a_r are (1−κ), (1−κ²), and positive polynomials of degree ≤2. Their W-weighted logarithmic slopes are respectively in [−1,0], [−1,0], and [0,2]. Hence each summand a_r L_m has weighted slope in [−6,2]. The common (1+κ)^2 factor adds at most 1, so W∂_v log g_j ∈[−6,3] uniformly all j and 0<κ<1.
+
+The endpoint factors have nonpositive v log-curvature, the positive polynomials have log-curvature at most 1 by degree variance, and L_m contributes nonpositively. Thus the W²-weighted curvature of each summand is ≤1, and mixing summands adds at most 16 by range [−6,2]. The outside factor adds ≤1/2 and the coordinate-change term adds at most 3/4 (κW/(1+κ)≤1/4). Consequently u²D_X² log g_j<19, uniformly, without a large bare derivative. For m_j=Xu^(j+2)g_j, the weighted slope is −jX plus a common geometric term and a residual of range ≤9; weighted curvature ≤−jX+19.
+
+Now use the previously certified right-half posterior moment bounds for t=λ√u≥10^8: E j≥t/2−3 and Var j≤t/4+120. Mode mixing gives
+ u² D_X² log(Xρ) ≤ −t X(2−X)/4 +163+9√t.
+For X≥1/2, t≥10^8 gives strictly negative margin even below −t/10: X(2−X)≥3/4 and 163/t+9/√t<1/100. Thus the moving-right t threshold drops from 10^16 to 10^8. Combine with the [established bounded-right estimate](EFFECTIVE_BOUNDED_RIGHT.md) λ²≥32·700000·Y^(3/2) at Y=t²=10^16, and λ≥10^16 now suffices to cover the *entire right half* (previously 10^28). This right-half result combines with the [improved relative left disk estimate](EFFECTIVE_GLOBAL_WEIGHTED_1E16.md) and the moving-left guard. The posterior moment bounds are taken from the [unchanged reference and tilt comparison](EFFECTIVE_MOVING_RIGHT.md).

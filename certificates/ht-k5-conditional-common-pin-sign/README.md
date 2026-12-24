@@ -1,0 +1,7 @@
+# Signed height average at comparable axial pins in the actual K5 regular mode
+
+The [exact conditional cusp limit](ht_mixed_K5_EA_exact_common_pin_cusp_limit.md) is strictly negative at leading order along every comparable nondegenerate axial pin ray, after integrating all heights with the actual moving half-edge coefficients. Its scale is δ² divided by the three axial pin logarithms. The scale is sharp for the positive part at individual height configurations, so the signed result is a permutation-integrated cancellation, not pointwise positivity or negativity. The [permutation identity](ht_mixed_K5_EA_permutation_Jensen_covariance.md) fixes the actual centered score and distinguished-mark weights.
+
+For mode 1 on the compact ray family 1/8≤|ξ_i|≤1 with axial span at least 1/2, the [refined explicit radius](ht_mixed_K5_EA_refined_signed_common_pin_radius.md) gives strict negative regular conditional average for all 0<δ≤2^(-31) and s_i=δξ_i. It replaces the earlier, more conservative [radius 2^(-180)](ht_mixed_K5_EA_explicit_signed_common_pin_radius.md). These are conditional statements; the [whole K5 regular interval](../ht-k5-regular-true-side-directed-recomposition/README.md) is unchanged and still straddles zero.
+
+Run `python3 ht_mixed_K5_EA_refined_signed_common_pin_radius.py` for the exact scalar audit, including checks of the pinned analytical inputs. No numerical integration is performed by this verifier.

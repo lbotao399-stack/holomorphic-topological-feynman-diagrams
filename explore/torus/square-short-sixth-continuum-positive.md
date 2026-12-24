@@ -1,0 +1,9 @@
+# Strict positive square sixth coefficient, with an exact radial reduction
+
+The complete square ρ⁶ coefficient is strictly greater than 1+π/8. The lattice contributes exactly 1 (proved in the all-orders no-log note), and the remaining continuum is
+π Σ_{m≥1} m² ∫₀∞ [11s−48s²/J+42s³/J²]/(J⁵J_-J_+) ds,   J=s+m², J_±=s+(m±1)².
+Equivalently its m-link divided by π is m⁻⁸∫₀¹ x(1−x)^4 P(x)/(h_-h_+) dx, with P(x)=11−48x+42x², h_±=1+(1±2m)(1−x)/m². Thus this is an elementary one-dimensional signed series, not assumed termwise positive.
+
+Angular proof. Set A=w·a, B=w·b, d=(1,−1), a=(1,1), b=(0,1). In the fourth Taylor numerator of the earlier note, P_1²−P_2=23/J²−(40A²+32B²)/J³+16(A⁴+A²B²+B⁴)/J⁴. After multiplying N_0 and subtracting P_1 N_2, the degree-two, degree-four, and degree-six angular means (including d·w) are respectively −11s/2, 24s², −21s³, with the respective J divisors J,J²,J³. Insertion of the outside −2 gives the displayed radial polynomial. The exact replay hepp_HT_torus_square_short_sixth_continuum_replay.cjs expands in the two Cartesian coordinates and evaluates the angular moments using degree-four weights (3,1,3)/8 and degree-six weights (5,1,1,5)/16 on even monomials.
+
+Strict bound. In m=1, h_-=x cancels. Set y=1−x: the remaining link is ∫₀¹ y⁴(5−36y+42y²)/(1+3y)dy =133/972+(65/729)log4, by the elementary recurrence I_n=1/(3n)−I_{n−1}/3, I_0=log4/3. For all m≥2, h_-≥1/4, h_+≥1, and |P(x)|≤11 on [0,1] (its minimum is −19/7 and endpoints are 11,5). Thus the magnitude of each such link is at most (22/15)m⁻⁸, using ∫x(1−x)^4dx=1/30. The total omitted signed correction has magnitude at most (22/15)(1/256+1/896), even if every mode had the unfavorable sign. Subtracting it from 133/972 alone already yields >1/8 by rational arithmetic; the dropped log4 term is positive. Both elementary coefficients and the final tail inequality are verified in the same exact replay.

@@ -1,0 +1,11 @@
+# Corrected full-phase upper cap below the monotone-density threshold
+
+On the corrected physical source for 149/100 ≤ b ≤ 76311/50000 and 197/200 ≤ t <1, the whole real phase profile has precisely one simple real zero, and it is negative.
+
+The exact all-ratio constant classification yields C>0 throughout this ratio range. The fully checked density-only one-sign-change lemma gives that G=e^(−ξ)F_s has initially negative slope, with G″ positive first and negative after at most one switch. This is solely a shape assertion about G and uses the corrected kernel; no old phase normalization is used.
+
+For all ξ≥0, exact Taylor signs give F_s(ξ)<0. Write the raw moment rows as P_n; they omit the common angular average ∫₀¹ vⁿdv=1/(n+1). Thus F_s^(n)(0)=P_n/(n+1) in the common positive gauge. The exact low replay gives P_n<0 for 0≤n≤7. For n≥8, write n=8+ℓ and expand each falling factorial by the binomial identity in ℓ in the actual integral numerator. The two exact high checks, at the collision and after the first analytic pin difference, show each resulting row nonpositive. Their measures are positive; every low coefficient is strict, so the entire sum is negative for every ξ≥0.
+
+The exact separate origin cone is 2P_2−3P_1>0. Since 6(G″(0)+G′(0))=2P_2−3P_1, at least one of G″(0),G′(0) is positive. If G″(0)>0, the one-turn lemma makes G′ strictly increasing on the negative half-line. Otherwise G′(0)>0; a stationary maximum at any negative phase would force G′≤0 from there to zero, also impossible. In both alternatives every negative stationary value, if one exists, is a single minimum below the already negative G(0), and is therefore not a root. The left tail is positive from C>0, and the entire nonnegative ray is strictly negative. Thus exactly one negative simple root exists, uniformly over this rectangle and without truncating phase. No direct coalesced graph or complex continuation is being identified.
+
+Independent replays: upper cap t0985 high numerator sign (n≥8), low Taylor moments (n=0,…,7), and origin slope-plus-curvature cone. The latter has rigorous margin >.001567062 versus an error <3.261×10⁻¹⁰. The smallest low-order magnitude margin exceeds .00462688. Every inequality uses exact rationals, not decimal numeric sampling.

@@ -1,0 +1,14 @@
+# Any two complete wheel rate integrals reduce to a single elementary kernel
+Scope: fixed projected oriented H2/T1 wheel, stripped exterior phase, and either original factored J or its D4-symmetrized version Q. $N=\Delta^2 J$, $W=\Delta^2 Q$. This is a conditional two-rate marginal with all six retained rates positive and one retained rate pinned; it does not integrate the remaining five shape parameters.
+
+For any pair of rates $u,v$ the tree polynomial is $A+Bu+Cv+Duv$; all four coefficients are positive at positive retained rates. Positivity of A follows because the wheel remains connected after deleting two edges. Standard tree Rayleigh identity also follows from the rank-two determinant lemma applied to the graph matrix at $u=v=0$: $BC-AD=A^2 (b_u^T L^{-1}b_v)^2$. Thus $z=1-AD/(BC)$ lies in $[0,1)$. For every quotient monomial write $\alpha=w_u+k$, $\beta=w_v+l$, $\nu=15/2$. All proper-cut margins were checked, and $0<\alpha,\beta<\nu$; the $\{u,v\}$ cut gives the corresponding simultaneous large-rate control. The exact marginal of this monomial is
+`A^(alpha+beta-nu) B^(-alpha) C^(-beta) Beta(alpha,nu-alpha) Beta(beta,nu-beta) 2F1(alpha,beta;nu;z)`.
+Proof: first use the complete u beta integral, then $v=(A/C)t/(1-t)$ in the remaining integral. No variable-dependent cutoff was interchanged, and each monomial is absolutely integrable.
+
+Because $\alpha,\beta$ are positive half-integers and $\nu-\beta$ is a positive integer, the Euler factor is elementary on positive shapes. After $t=y^2$ and $U=\sqrt z\,y/\sqrt{1-zy^2}$ for $z>0$, its integrand is an even rational function with denominator only a power of $1+U^2$, times a positive constant; the upper limit is $\sqrt{z/(1-z)}$. Thus the exact basis is algebraic terms plus an algebraic coefficient times $\arctan\sqrt{z/(1-z)}$ (equivalently $\arcsin\sqrt z$). At $z=0$ use the ordinary beta value. The finite sum over monomials does not introduce any additional angular transcendental function in this two-rate conditional calculation.
+
+For the genuine nonparallel opposite-spoke pair indices (3,5) and all retained rates one, $(A,B,C,D)=(12,12,12,9)$ and $z=1/4$, giving $U=1/\sqrt3$. For the original J marginal the exact normalized answer, after omitting the positive common $12^{-15/2}$ and using J=32 times the factored raw numerator, is
+`2076491776/(15015 sqrt(3)) - 11575296 pi/455`.
+It is strictly between −79 and −78 by exact rational brackets, and its pi channel is nonzero. For Q the coefficient is exactly eight times this result, so the actual D4 average Q/8 has the same value at this benchmark. Replay independently reconciles elementary exact reduction and a high-precision hypergeometric evaluation, while the sign proof itself uses exact arithmetic. This is not a full-period arithmetic claim.
+
+Independent cold replay reproduced the two complete opposite-spoke marginal coefficients, excluding their common algebraic scale.

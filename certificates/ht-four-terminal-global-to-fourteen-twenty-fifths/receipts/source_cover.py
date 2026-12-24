@@ -1,0 +1,31 @@
+from pathlib import Path
+from fractions import Fraction as F
+from itertools import pairwise
+from hashlib import sha256
+pins={
+ 'phase18.log':'594fd2be58f252c855d7d096ae96c71d312b0db488c3a44e789cff39fd77cde4',
+ 'phase12.log':'af6c55557e9e0cd25b88b1fa7c480b29f8a663b745cc6c7daa64e9d2c61c7cf9',
+ 'beta_guard.log':'d9d426c22ed9f847cc4fe22ba8ed4fde5e0d3875e341b95ae4c1531c9e3a87b6',
+}
+for name,want in pins.items(): assert sha256(Path(name).read_bytes()).hexdigest()==want
+assert Path('beta_guard.log').read_text().splitlines()==['phase 18 exact error budget 50Err<1 passed; exact strict upper numerator 305549 over 1000000','phase 12 exact error budget 50Err<1 passed; exact strict upper numerator 135800 over 1000000']
+cover=[]
+for ph,n,end in [(18,10,'PASS: all ten finite phase-18 source leaves'),(12,2,'PASS: both remaining high phase-12 source leaves')]:
+ s=Path(f'phase{ph}.log').read_text().splitlines()
+ assert s[-1]==end
+ p=[]
+ for line in s:
+  w=line.split()
+  if w[:3]==[f'phase{ph}','b','leaf']:
+   assert w[5:8]==['normalized','source','lower']
+   p.append((F(w[3]),F(w[4]),F(w[8])))
+ assert len(p)==n and all(v>F(1) for _,_,v in p)
+ if ph==18:assert max(b for a,b,v in p)==F(23,20)
+ else:assert min(a for a,b,v in p)==F(23,20)
+ cover+=p
+edges=list(map(F,['26/25','209/200','21/20','211/200','53/50','107/100',
+                '27/25','109/100','11/10','9/8','23/20','47/40','6/5']))
+assert sorted((a,b) for a,b,v in cover)==list(pairwise(edges))
+assert min(v for a,b,v in cover)>1
+assert (1+F(25,26))*F(14,39)==F(119,169)<F(141,200)
+print('PASS exact finite source cover at 14/25: twelve closed leaves, both-phase beta guard, shared phase crossover.')
