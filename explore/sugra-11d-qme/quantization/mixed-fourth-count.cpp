@@ -1,6 +1,6 @@
-// Positive ideal. Each exterior letter encodes 512*species + 16*index
+// Positive ideal. Each exterior letter encodes 1024*species + 32*index
 // + z degree. All sums of indices are at most 27 and all z sums at most
-// 14, so bracket addition never carries to the next digit.
+// 18, so bracket addition never carries to the next digit.
 #ifdef NDEBUG
 #error Assertions are required
 #endif
@@ -22,9 +22,10 @@ using Word = array<int, 6>;
 using Entry = pair<int, int>;
 using Col = vector<Entry>;
 uint64_t key(Word w, int n) {
+  assert(n <= 5); // Keys index the middle and lower rows only.
   uint64_t h = 0;
   for (int i = 0; i < n; i++)
-    h = (h << 10) | w[i];
+    h = (h << 11) | w[i];
   return h;
 }
 // Sparse elimination over F_251. A nonzero packed entry stores index and
@@ -115,7 +116,7 @@ struct Setup {
     int a = b;
     bool mark = false;
     for (int i = 0; i < len - b; ++i) {
-      int t = w[i] % 16;
+      int t = w[i] % 32;
       a += t >= 2;
       mark |= t == 2;
     }
@@ -135,7 +136,7 @@ struct Setup {
     int prev = pos ? w[pos - 1] + 1 : 0;
     for (int i = r == 1 ? index : 1 - s; i <= index; ++i) {
       for (int t = r == 1 ? deg : 0; t <= deg; ++t) {
-        int a = 512 * s + 16 * i + t;
+        int a = 1024 * s + 32 * i + t;
         if (a < prev)
           continue;
         w[pos] = a;
@@ -163,7 +164,7 @@ struct Basis {
     assert(arr.size() == idx.size());
     auto degree = [&](const Word &w) {
       return count_if(w.begin(), w.begin() + n,
-                      [](int v) { return v % 16 >= 2; });
+                      [](int v) { return v % 32 >= 2; });
     };
     stable_sort(arr.begin(), arr.end(), [&](const Word &x, const Word &y) {
       return degree(x) < degree(y);
@@ -175,12 +176,12 @@ struct Basis {
     y.clear();
     for (int i = 0; i <= n; i++) {
       int a = w[i];
-      if (a >= 512)
+      if (a >= 1024)
         break;
       for (int j = i + 1; j <= n; j++) {
         int b = w[j];
-        int v = 2 * ((a >> 4) + 1) * (b % 16) -
-                (2 * ((b >> 4) % 32) + 2 - (b >> 9)) * (a % 16);
+        int v = 2 * ((a >> 5) + 1) * (b % 32) -
+                (2 * ((b >> 5) % 32) + 2 - (b >> 10)) * (a % 32);
         if (!v)
           continue;
         int t = a + b - 1; // add indices and subtract one z derivative
@@ -404,7 +405,7 @@ int main(int argc, char **argv) {
   Setup s;
   int lower;
   while (cin >> s.n >> s.m >> s.b >> s.d >> s.maxa >> s.cost >> lower) {
-    assert((s.n == 4 || s.n == 5) && s.m <= 27 && s.d <= 13 && s.b <= s.maxa);
+    assert((s.n == 4 || s.n == 5) && s.m <= 27 && s.d <= 17 && s.b <= s.maxa);
     if (s.cost == 2) {
       assert(argc == 2);
       solve(s, 40, argv[1]);
