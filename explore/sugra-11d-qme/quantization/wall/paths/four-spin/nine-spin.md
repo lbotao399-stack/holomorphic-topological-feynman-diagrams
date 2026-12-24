@@ -123,3 +123,9 @@ filtrations. This proves vanishing with the indicated vector cutoff,
 both for ordered operators and after negative transpose. Unlike a
 test of the contact at order zero, it also supplies a primitive
 for every positive order in this quotient.
+
+The [full replay](last-level.py) checks both compositions and the cutoff on
+$$
+       39210+20330+9290+3530+1002+170+10=73542
+$$
+[monomials](last-level.log), in increasing cycle count. Run `python3 -IB last-level.py | cmp - last-level.log`.
