@@ -103,3 +103,22 @@ Here $F$ is the bulk closed two-form, replacing the free current.
 The internal spinor terms must still be compared on the chosen
 representatives to calculate this class. Pure exactness alone gives
 no vanishing of the right hand side.
+
+## Internal spinors
+
+The [twelfth spinor source](source.md) uses a lift in all Clifford
+degrees before the derivative. The [ordered contact](ordered.md)
+and the [formal derivative](variation.md) keep the Jacobi Hessian
+on the ordered coefficient. With the [two independent skew
+labels](dvol.md) the product of the two volume traces cancels in
+the consistency equation. Its value in the original four-loop
+insertion is retained.
+
+The [homogeneous spinor calculation](../spin-twelve/) removes
+a closed two-spinor error through five. For a coupled source
+the [seventh-vector inflow](inflow.md) specifies the correction
+in the thirteen-current projection if the remaining formal
+equations hold. The source calculation does not yet establish
+those equations. In particular a zero evaluation of the
+eighteen-label terms in the consistency equation does not imply
+a zero formal trace.

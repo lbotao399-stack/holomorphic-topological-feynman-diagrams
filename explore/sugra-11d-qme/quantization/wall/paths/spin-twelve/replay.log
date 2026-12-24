@@ -1,0 +1,261 @@
+K 2 5 5 6
+K 3 19 21 62
+K 4 55 90 443
+K 5 109 283 1521
+K 6 168 654 3352
+K 7 55 135 825
+Q 2 5 5 6
+Q 3 19 21 62
+Q 4 55 90 443
+Q 5 109 283 1521
+Q 6 168 654 3352
+Q 7 55 135 825
+third 0 9 7 85 0
+third 0 10 6 84 0
+third 1 9 33 456 0
+passive 5 artificial -1 1 0 70
+passive 5 artificial -1 2 0 4
+passive 5 first 5 2 0 12
+passive 5 first 5 3 0 10
+passive 5 first 5 4 0 3
+test 5 5 5 (1, 70) (2, 16) (3, 10) (4, 3)
+test 5 5 6 (4, 3)
+test 5 5 8 (4, 2)
+retain 160 168
+exterior 2 6 6 8
+exterior 3 24 33 90
+exterior 4 63 197 536
+exterior 5 125 1101 1713
+exterior 6 9 247 157
+omit 6 9 1 -1 -1 -1
+maps 6 12 94 85 262
+late 6 533 2053 2053
+maps 8 1 8 7 9
+late 8 30 30 30
+out later 112 0
+passive 6 first 5 3 0 3
+out quadratic 160 1
+witness open 5 3 0 0 0 () 0 0 1 0 (5, 5, 2, 2, 1)
+witness open 5 3 0 0 0 (2,) 1 0 0 0 (5, 4, 3, 2, 2)
+witness open 5 3 0 0 0 (2,) 1 0 0 0 (5, 5, 2, 2, 2)
+step 5 5 4 8 0 8 0
+step 5 6 11 44 0 44 0
+step 5 7 20 105 0 105 0
+step 5 8 30 168 0 168 0
+step 5 9 41 209 0 209 0
+step 5 10 48 267 2 265 0
+step 5 11 44 310 4 306 0
+step 5 12 36 294 4 290 0
+step 5 13 25 178 1 177 0
+step 5 14 15 72 0 72 0
+step 5 15 6 15 0 15 0
+step 5 16 2 2 0 2 0
+step 5 2 6 7 0 0 7
+step 5 2,10 2 3 0 3 0
+step 5 2,11 4 13 0 13 0
+step 5 2,12 4 13 0 13 0
+step 5 2,13 4 6 0 6 0
+step 5 3 20 84 10 69 5
+step 5 3,9 3 3 0 3 0
+step 5 3,10 7 12 0 12 0
+step 5 3,11 8 22 0 22 0
+step 5 3,12 8 18 0 18 0
+step 5 3,13 3 3 0 3 0
+step 5 4 45 446 70 374 2
+step 5 4,10 3 3 0 3 0
+step 5 4,11 5 8 0 8 0
+step 5 4,12 2 2 0 2 0
+step 5 5 75 1476 239 1237 0
+step 5 6 108 3416 529 2887 0
+step 5 7 138 5816 815 5001 0
+step 5 8 159 7514 908 6606 0
+step 5 9 168 7460 734 6726 0
+step 5 10 160 5675 421 5254 0
+step 5 11 135 3250 153 3097 0
+step 5 12 93 1334 32 1302 0
+step 5 13 53 361 3 358 0
+step 5 14 21 57 0 57 0
+step 5 15 4 4 0 4 0
+passive 4 free 9 3 0 135
+passive 4 artificial -1 1 0 202
+passive 4 artificial -1 2 0 295
+passive 4 first 5 2 0 31
+passive 4 first 5 3 0 19
+passive 4 first 5 4 0 10
+passive 4 second 1 2 0 8
+passive 4 second 3 2 0 15
+test 4 4 4 (1, 202) (2, 328) (3, 154) (4, 10)
+step 4 2 6 7 0 7 0
+step 4 3 20 77 8 69 0
+step 4 4 42 344 45 299 0
+step 4 5 76 948 121 827 0
+step 4 6 112 1795 205 1590 0
+step 4 7 145 2556 256 2300 0
+step 4 8 165 2939 267 2672 0
+step 4 9 171 2905 244 2661 0
+step 4 10 157 2466 180 2286 0
+step 4 11 124 1699 92 1607 0
+step 4 12 86 875 27 848 0
+step 4 13 50 302 4 298 0
+step 4 14 23 61 0 61 0
+step 4 15 6 6 0 6 0
+passive 3 odd 7 3 0 84
+passive 3 artificial -2 1 0 7
+passive 3 artificial -2 2 0 6
+passive 3 artificial -1 1 0 216
+passive 3 artificial -1 2 0 770
+passive 3 artificial -1 3 0 110
+passive 3 first 5 2 0 56
+passive 3 first 5 3 0 45
+passive 3 first 5 3 1 3
+passive 3 first 5 4 0 39
+passive 3 first 5 5 0 3
+passive 3 second 1 2 0 19
+passive 3 second 3 2 0 29
+test 3 3 3 (1, 216) (2, 818) (3, 237) (4, 39) (5, 3)
+step 3 1 31 74 24 0 50
+step 3 1,4 5 8 0 8 0
+step 3 1,5 14 69 3 66 0
+step 3 1,6 30 257 16 241 0
+step 3 1,7 47 555 34 521 0
+step 3 1,8 63 801 42 759 0
+step 3 1,9 68 815 33 782 0
+step 3 1,10 58 585 14 571 0
+step 3 1,11 42 284 2 282 0
+step 3 1,12 21 83 0 83 0
+step 3 1,13 7 12 0 12 0
+step 3 1,14 1 1 0 1 0
+step 3 2 52 257 56 201 0
+step 3 3 73 527 91 436 0
+step 3 4 97 789 110 679 0
+step 3 5 116 947 114 833 0
+step 3 6 130 1005 112 893 0
+step 3 7 133 996 106 890 0
+step 3 8 125 927 91 836 0
+step 3 9 110 794 67 727 0
+step 3 10 93 602 39 563 0
+step 3 11 68 371 15 356 0
+step 3 12 43 164 3 161 0
+step 3 13 20 46 0 46 0
+step 3 14 6 7 0 7 0
+step 3 15 1 1 0 1 0
+passive 2 free 9 2 1 34
+passive 2 free 9 3 0 127
+passive 2 free 9 4 0 130
+passive 2 artificial -2 1 0 27
+passive 2 artificial -2 2 0 149
+passive 2 artificial -1 1 0 121
+passive 2 artificial -1 1 1 22
+passive 2 artificial -1 2 0 1009
+passive 2 artificial -1 3 0 556
+passive 2 low -1 1 0 7
+passive 2 low -1 2 0 62
+passive 2 first 3 4 0 3
+passive 2 first 5 2 0 43
+passive 2 first 5 3 0 102
+passive 2 first 5 3 1 9
+passive 2 first 5 4 0 104
+passive 2 first 5 5 0 10
+passive 2 second 1 2 0 32
+passive 2 second 3 2 0 44
+passive 2 second 5 2 0 11
+passive 2 second 1 3 0 158
+passive 2 second 3 3 0 203
+test 2 2 2 (1, 123) (2, 933) (3, 514) (4, 44)
+step 2 1 8 9 2 0 7
+step 2 1,5 3 3 0 3 0
+step 2 1,6 8 16 0 16 0
+step 2 1,7 15 34 0 34 0
+step 2 1,8 18 44 0 44 0
+step 2 1,9 20 46 0 46 0
+step 2 1,10 18 44 0 44 0
+step 2 1,11 16 35 0 35 0
+step 2 1,12 8 16 0 16 0
+step 2 1,13 3 3 0 3 0
+step 2 2 19 34 6 28 0
+step 2 3 32 75 11 64 0
+step 2 4 43 109 12 97 0
+step 2 5 51 124 12 112 0
+step 2 6 53 126 12 114 0
+step 2 7 53 126 12 114 0
+step 2 8 51 124 12 112 0
+step 2 9 45 116 10 106 0
+step 2 10 37 95 7 88 0
+step 2 11 29 64 2 62 0
+step 2 12 20 36 0 36 0
+step 2 13 9 15 0 15 0
+step 2 14 3 3 0 3 0
+passive 1 odd 7 4 0 113
+passive 1 artificial -3 2 0 3
+passive 1 artificial -2 1 0 8
+passive 1 artificial -2 2 0 203
+passive 1 artificial -2 3 0 123
+passive 1 artificial -1 1 0 34
+passive 1 artificial -1 1 1 49
+passive 1 artificial -1 2 0 595
+passive 1 artificial -1 2 1 7
+passive 1 artificial -1 3 0 1008
+passive 1 artificial -1 4 0 139
+passive 1 low -1 1 0 6
+passive 1 low -1 2 0 87
+passive 1 first 3 4 0 11
+passive 1 first 5 2 0 29
+passive 1 first 5 2 1 3
+passive 1 first 5 3 0 146
+passive 1 first 5 3 1 12
+passive 1 first 5 4 0 226
+passive 1 first 5 4 1 3
+passive 1 first 5 5 0 39
+passive 1 first 5 6 0 3
+passive 1 second 1 2 0 34
+passive 1 second 3 2 0 36
+passive 1 second 5 2 0 12
+passive 1 second 1 3 0 274
+passive 1 second 3 3 0 310
+passive 1 second 5 3 0 18
+test 1 1 1 (1, 38) (2, 552) (3, 731) (4, 158)
+step 1 1 4 4 1 0 3
+step 1 1,3 2 2 0 2 0
+step 1 1,4 6 11 0 11 0
+step 1 1,5 10 20 0 20 0
+step 1 1,6 12 23 0 23 0
+step 1 1,7 12 23 0 23 0
+step 1 1,8 12 23 0 23 0
+step 1 1,9 12 23 0 23 0
+step 1 1,10 11 22 0 22 0
+step 1 1,11 8 15 0 15 0
+step 1 1,12 3 4 0 4 0
+step 1 2 8 9 1 8 0
+step 1 3 10 12 1 11 0
+step 1 4 11 13 1 12 0
+step 1 5 11 13 1 12 0
+step 1 6 11 13 1 12 0
+step 1 7 11 13 1 12 0
+step 1 8 11 13 1 12 0
+step 1 9 11 13 1 12 0
+step 1 10 9 11 1 10 0
+step 1 11 7 8 0 8 0
+step 1 12 5 6 0 6 0
+step 1 13 2 2 0 2 0
+passive 0 free 9 3 1 76
+passive 0 free 9 4 0 198
+passive 0 free 9 5 0 98
+passive 0 artificial -3 2 0 7
+passive 0 artificial -2 2 0 101
+passive 0 artificial -2 3 0 239
+passive 0 artificial -1 1 0 6
+passive 0 artificial -1 1 1 42
+passive 0 artificial -1 2 0 168
+passive 0 artificial -1 2 1 98
+passive 0 artificial -1 3 0 794
+passive 0 artificial -1 4 0 505
+passive 0 low -1 2 0 65
+passive 0 low -1 3 0 140
+passive 0 first 3 4 0 9
+passive 0 first 3 5 0 3
+passive 0 first 5 2 0 13
+passive 0 first 5 3 0 80
+passive 0 first 5 4 0 295
+passive 0 first 5 4 1 10
+passive 0 first 5 5 0 104
+passive 0 first 5 6 0 10

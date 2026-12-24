@@ -1,0 +1,18 @@
+new spinors 0 order 1 old vector limits (7, 6, None, None, None)
+new spinors 0 order 2 old vector limits (7, 6, None, None, None)
+new spinors 0 order 3 old vector limits (8, 7, 6, None, None)
+new spinors 0 order 4 old vector limits (8, 7, 6, None, None)
+H9 at 5 new spinors 0 by input and loop [{}, {}, {}, {}, {}]
+H9 at 6 new spinors 0 by input and loop [{8: [1, 2]}, {7: [2, 3]}, {6: [3, 4]}, {}, {}]
+new spinors 2 order 1 old vector limits (7, 7, 6, None, None)
+new spinors 2 order 2 old vector limits (7, 7, 6, None, None)
+new spinors 2 order 3 old vector limits (8, 8, 7, 6, None)
+H9 at 5 new spinors 2 by input and loop [{}, {7: [1]}, {6: [2]}, {5: [3]}, {}]
+H9 at 6 new spinors 2 by input and loop [{8: [1]}, {7: [0, 1, 2], 8: [1]}, {6: [1, 2, 3], 7: [2]}, {5: [3], 6: [3]}, {}]
+new spinors 4 order 1 old vector limits (7, 7, 7, 6, None)
+new spinors 4 order 2 old vector limits (7, 7, 7, 6, None)
+H9 at 5 new spinors 4 by input and loop [{}, {}, {6: [0, 1]}, {5: [2]}, {}]
+H9 at 6 new spinors 4 by input and loop [{}, {7: [0, 1]}, {6: [0, 1, 2], 7: [0, 1]}, {5: [2], 6: [2]}, {}]
+possible double volume site counts on two returns and their links [(5, 5, 3), (5, 6, 2), (5, 7, 1), (5, 8, 0), (6, 5, 2), (6, 6, 1), (6, 7, 0), (7, 5, 1), (7, 6, 0), (8, 5, 0)]
+through six {'B odd': 1, 'omegaJ': 1, 'omegaH': 1, 'C a': 1, 'Jacobi': -1, 'Q2 V': -1}
+through five {'Jacobi': -1, 'B odd': 1}
