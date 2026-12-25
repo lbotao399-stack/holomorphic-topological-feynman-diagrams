@@ -278,8 +278,8 @@ def encode(p):
     return rec.tobytes(), len(cs), int(np.abs(vals).sum()), peak
 
 
-def run_native(segments, points, den):
-    cmd = [str(args.binary), str(args.threads), str(den)]
+def run_native(segments, points, den, pair=False):
+    cmd = [str(args.binary), f"{args.threads}{'p' if pair else ''}", str(den)]
     cmd += [str(c) for t in points for c in t]
     proc = subprocess.Popen(
         cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE
@@ -375,10 +375,10 @@ def part(i, tag, group, weights, do, Z, C, Fv):
     factors = []
     for kind, j, _ in variants:
         if kind == "v" and marked:
-            M = {k: v + 0 for k, v in mark.items()}
+            G = {k: v + 0 for k, v in mark.items()}
             for k, v in square(Z[j]).items():
-                M[k] = M[k] + 2 * v if k in M else 2 * v
-            factors.append(M)
+                G[k] = G[k] + 2 * v if k in G else 2 * v
+            factors.append(G)
         else:
             factors.append(mark)
     # Fixed transform ranges for every chunk of a variant.
@@ -475,7 +475,7 @@ def part(i, tag, group, weights, do, Z, C, Fv):
         if not count:
             return
         segments.insert(0, pack("<q", count))
-        proc, tw, te, err = run_native(segments, coords, den)
+        proc, tw, te, err = run_native(segments, coords, den, M is pc)
         got = collector._collect(stream_blocks(proc), K[:-1], offsets, K[-1], 1, 16)
         tw.join()
         te.join()
@@ -492,12 +492,13 @@ def part(i, tag, group, weights, do, Z, C, Fv):
     pending = []
     size = 0
     with Collector(i >= 28, batch_limit=4_000_000, total=62 if args.unmarked else 70) as collector:
-        for n in rows_out:
+        for done, n in enumerate(rows_out, 1):
             row = [row_product(A, Bf, n) for Bf in Bs]
             pending.append(row)
             size += sum(len(p) for Pv in row for p in Pv.values())
             if size >= args.chunk:
                 process(pending, collector)
+                log(tag, "rows", done, "of", len(rows_out))
                 pending = []
                 size = 0
         if pending:

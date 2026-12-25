@@ -442,7 +442,10 @@ def sample(i, n):
 
 
 def oracle_integral(i, T, raw):
-    """Integral of one monomial over 0<X0<T_e, 0<X2<X1<T_f."""
+    """Fraction integral of one monomial, X0=s0 T_e, X1=s T_f, X2=s t T_f.
+
+    The measure ds0 ds (s dt) omits the lengths T_e T_f^2 carried by the offsets.
+    """
     e, f, _ = marks[i]
     a, b, c = map(int, raw[9:])
-    return F(T[e] ** (a + 1), a + 1) * F(T[f] ** (b + c + 2), (c + 1) * (b + c + 2))
+    return F(T[e] ** a, a + 1) * F(T[f] ** (b + c), (c + 1) * (b + c + 2))

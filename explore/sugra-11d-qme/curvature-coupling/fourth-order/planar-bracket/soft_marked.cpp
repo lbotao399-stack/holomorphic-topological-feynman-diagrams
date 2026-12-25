@@ -225,6 +225,7 @@ template <class Num> U64 run(vector<Pair> &pairs, int h, Num *dst) {
   return work;
 }
 W common;
+bool pairchart = false;
 // An odd divisor common to the whole output slice, as in soft_distinct.cpp:
 // every cleared coefficient is divisible by D/gcd(D,d), with d the product of
 // lcm(1..k+1) over the three marked powers k. Zero requests 128-bit sums.
@@ -239,10 +240,17 @@ W factor(const vector<Pair> &pairs, int h) {
         continue;
       bound += min(a.one * b.peak, b.one * a.peak);
     }
+  // In the pair chart the three fractions belong to T_e, T_f and T_f, and
+  // the Jacobian raises the middle fraction power by one.
+  int top[3] = {1 + hx(h, 0), 1 + hx(h, 1), 1 + hx(h, 2)};
+  if (pairchart) {
+    top[1] = 2 + hx(h, 1);
+    top[2] = 1 + hx(h, 1);
+  }
   LL d = 1;
   for (int j = 0; j < 3; ++j) {
     LL n = 1;
-    for (LL k = 2; k <= 1 + hx(h, j); ++k)
+    for (LL k = 2; k <= top[j]; ++k)
       n = lcm(n, k);
     d *= n;
   }
@@ -255,7 +263,9 @@ W factor(const vector<Pair> &pairs, int h) {
 int main(int argc, char **argv) {
   // argv: threads, common denominator, then 8*m integers for m points.
   assert(argc >= 3 && (argc - 3) % 8 == 0);
+  // A thread count followed by "p" selects the pair chart.
   int jobs = atoi(argv[1]);
+  pairchart = strchr(argv[1], 'p') != nullptr;
   for (const char *p = argv[2]; *p; ++p)
     common = common * 10 + (*p - '0');
   assert(common > 0);
