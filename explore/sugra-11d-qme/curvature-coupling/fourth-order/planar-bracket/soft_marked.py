@@ -278,8 +278,9 @@ def encode(p):
     return rec.tobytes(), len(cs), int(np.abs(vals).sum()), peak
 
 
-def run_native(segments, points, den, pair=False):
-    cmd = [str(args.binary), f"{args.threads}{'p' if pair else ''}", str(den)]
+def run_native(segments, points, den, pair=False, partial=False):
+    flags = ("p" if pair else "") + ("s" if partial else "")
+    cmd = [str(args.binary), f"{args.threads}{flags}", str(den)]
     cmd += [str(c) for t in points for c in t]
     proc = subprocess.Popen(
         cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE
@@ -431,51 +432,32 @@ def part(i, tag, group, weights, do, Z, C, Fv):
                     out[r][v][beta] = sd.sm.from_dict(d)
         return [out[r] for r in sorted(out)]
 
-    def process(rows, collector, depth=0):
+    LIMIT = 2 ** int(os.environ.get("SOFT_MARKED_BITS", 127))
+    halved = [False]
+
+    def segment(p, w, q, out):
+        """Encode one product, halving the left polynomial while too large."""
+        pb, pn, pa, pp = encode(p)
+        qb, qn, qa, qp = q
+        b = min(pa * qp, qa * pp) * w
+        if b >= LIMIT:
+            assert len(p) > 1, "single product exceeds the 128-bit bound"
+            halved[0] = True
+            terms = list(zip(p.monoms(), p.coeffs()))
+            h = len(terms) // 2
+            for half in (terms[:h], terms[h:]):
+                segment(sd.sm.from_dict(dict(half)), w, q, out)
+            return
+        out.append((b, int(w).to_bytes(16, "little") + pack("<qq", pn, qn), pb, qb))
+
+    def native(segs, collector, partial=False):
         nonlocal residues, records, work, chunks
-        merged = [dict() for _ in variants]
-        for row in rows:
-            for v, Pv in enumerate(row):
-                for k, p in Pv.items():
-                    if k in merged[v]:
-                        merged[v][k] = merged[v][k] + p
-                    else:
-                        merged[v][k] = p + 0
-        segments = []
-        count = 0
-        bound = 0
-        for v, Pv in enumerate(merged):
-            transform(Pv, pdeg, hmax[v])
-            for k, p in Pv.items():
-                if k not in qbytes[v]:
-                    continue
-                w = weights_v[v][k] * den
-                assert w.denominator == 1 and 0 < w.numerator < 2**127
-                pb, pn, pa, pp = encode(p)
-                qb, qn, qa, qp = qbytes[v][k]
-                bound += min(pa * qp, qa * pp) * int(w)
-                segments.append(int(w).to_bytes(16, "little") + pack("<qq", pn, qn))
-                segments.append(pb)
-                segments.append(qb)
-                count += 1
-        del merged
-        if bound >= 2**127:
-            del segments
-            log(tag, "split", depth, "rows", len(rows), "bound bits", bound.bit_length())
-            if len(rows) > 1:
-                h = len(rows) // 2
-                process(rows[:h], collector, depth + 1)
-                process(rows[h:], collector, depth + 1)
-            else:
-                parts = subrows(rows[0])
-                assert len(parts) > 1, "single row exceeds the 128-bit bound"
-                for r in parts:
-                    process([r], collector, depth + 1)
-            return
-        if not count:
-            return
-        segments.insert(0, pack("<q", count))
-        proc, tw, te, err = run_native(segments, coords, den, M is pc)
+        bound = sum(s[0] for s in segs)
+        assert bound < LIMIT
+        data = [pack("<q", len(segs))]
+        for _, hdr, pb, qb in segs:
+            data.extend((hdr, pb, qb))
+        proc, tw, te, err = run_native(data, coords, den, M is pc, partial)
         got = collector._collect(stream_blocks(proc), K[:-1], offsets, K[-1], 1, 16)
         tw.join()
         te.join()
@@ -486,8 +468,57 @@ def part(i, tag, group, weights, do, Z, C, Fv):
         work += todo
         chunks += 1
         residues = [(a + b) % PRIME for a, b in zip(residues, res)]
-        log(tag, "chunk", chunks, "pairs", count, "records", n, "products", todo,
+        log(tag, "chunk", chunks, "pairs", len(segs), "records", n, "products", todo,
             "bound bits", bound.bit_length())
+
+    def process(rows, collector, depth=0):
+        merged = [dict() for _ in variants]
+        for row in rows:
+            for v, Pv in enumerate(row):
+                for k, p in Pv.items():
+                    if k in merged[v]:
+                        merged[v][k] = merged[v][k] + p
+                    else:
+                        merged[v][k] = p + 0
+        segs = []
+        halved[0] = False
+        for v, Pv in enumerate(merged):
+            transform(Pv, pdeg, hmax[v])
+            for k, p in Pv.items():
+                if k not in qbytes[v]:
+                    continue
+                w = weights_v[v][k] * den
+                assert w.denominator == 1 and 0 < w.numerator < LIMIT
+                segment(p, int(w), qbytes[v][k], segs)
+        del merged
+        bound = sum(s[0] for s in segs)
+        if bound >= LIMIT:
+            log(tag, "split", depth, "rows", len(rows), "bound bits", bound.bit_length())
+            if len(rows) > 1:
+                del segs
+                h = len(rows) // 2
+                process(rows[:h], collector, depth + 1)
+                process(rows[h:], collector, depth + 1)
+                return
+            parts = subrows(rows[0])
+            if len(parts) > 1:
+                del segs
+                for r in parts:
+                    process([r], collector, depth + 1)
+                return
+            # One row with one third power: pack the products into batches.
+            batch, total = [], 0
+            for s in sorted(segs, key=lambda s: -s[0]):
+                if batch and total + s[0] >= LIMIT:
+                    native(batch, collector, True)
+                    batch, total = [], 0
+                batch.append(s)
+                total += s[0]
+            if batch:
+                native(batch, collector, True)
+            return
+        if segs:
+            native(segs, collector, halved[0])
 
     pending = []
     size = 0

@@ -225,7 +225,7 @@ template <class Num> U64 run(vector<Pair> &pairs, int h, Num *dst) {
   return work;
 }
 W common;
-bool pairchart = false;
+bool pairchart = false, partial = false;
 // An odd divisor common to the whole output slice, as in soft_distinct.cpp:
 // every cleared coefficient is divisible by D/gcd(D,d), with d the product of
 // lcm(1..k+1) over the three marked powers k. Zero requests 128-bit sums.
@@ -263,9 +263,11 @@ W factor(const vector<Pair> &pairs, int h) {
 int main(int argc, char **argv) {
   // argv: threads, common denominator, then 8*m integers for m points.
   assert(argc >= 3 && (argc - 3) % 8 == 0);
-  // A thread count followed by "p" selects the pair chart.
+  // A thread count followed by "p" selects the pair chart, by "s" plain
+  // 128-bit sums for a partial set of Legendre keys.
   int jobs = atoi(argv[1]);
   pairchart = strchr(argv[1], 'p') != nullptr;
+  partial = strchr(argv[1], 's') != nullptr;
   for (const char *p = argv[2]; *p; ++p)
     common = common * 10 + (*p - '0');
   assert(common > 0);
@@ -324,7 +326,7 @@ int main(int argc, char **argv) {
         break;
       int h = order[step];
       U64 todo;
-      W f = factor(pairs, h);
+      W f = partial ? W(0) : factor(pairs, h);
       if (f) {
         fill(fast.begin(), fast.end(), 0);
         todo = run(pairs, h, fast.data());
