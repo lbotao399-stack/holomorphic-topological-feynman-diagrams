@@ -62,6 +62,33 @@ At either $e=0$ specialization the scalar modes form a free
 central polynomial factor. Setting $e=0$ directly in the larger
 algebra would lose those observables.
 
+## Symmetries at the two commutative ends
+
+The [first scalar response](scalar-response.md) is exactly the
+Moyal bracket at $\epsilon_1$ for every $K$. For $K\ge2$ it gives
+[all derivations modulo inner ones](derivations.md) of the
+traceless line algebra. Classically every polynomial vector field
+acts. The [one-loop test](anomaly.md) at a point $p$ gives
+$-K(\partial_zP+\partial_wQ)(p)C_2$ for the field
+$P\partial_z+Q\partial_w$ and constant colour Casimir $C_2$.
+Every field of zero divergence lifts to all orders. The same
+test identifies the full loop-parameter torsion in degree-two
+Hochschild cohomology.
+
+There is [no filtered Lie lift](no-lift.md) of the outer symmetry.
+The [ordered triangle](outer-action.md) separates two exchanged
+colour channels by a factor $-6\epsilon_1$ on the indicated block.
+A [six-loop test](line-response.md) on a defining or dual line
+isolates $-2835(K^6-1)\epsilon_1^6 T_{0,0}(X)$ on the linear
+current $T_{1,0}(X)$. No lower-loop term enters this test.
+
+On two defining lines the [cubic and quintic singlets](pair-spectrum.md)
+generate all rotation and colour invariant polynomial Dunkl operators.
+The [full Weyl expansion](singlet-symbol.md) has strictly opposite
+interaction signs in the two exchange channels for $\epsilon_1>0$.
+
+## Rank one and the supported model
+
 At rank one the [normalized bulk cubic](../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/triality.md)
 is invariant under all permutations of $\epsilon_1,\epsilon_2,\epsilon_3$.
 The same cubic solves the planar restriction of the eleven-dimensional
@@ -106,7 +133,7 @@ including `deepen/moyal`, `deepen/deform/code` and `deepen/o3/code`.
 
 ```bash
 set -eo pipefail
-for t in separated separated_limits three_lines kernels coproduct heat moments sites projection chain modules colours
+for t in separated separated_limits three_lines kernels coproduct heat moments sites projection chain modules colours scalar_response no-lift pair_spectrum singlet_symbol
 do
   python3 -B "$t.py" | cmp - "$t.log"
 done
@@ -126,10 +153,16 @@ done
 | Ordered interval moments and symbolic trace contractions | [colours](colours.log) |
 | Exterior assignments, differential, cubical signs | [chain](chain.log) |
 | Highest weights, matrix units, all-jet relations and rank two | [modules](modules.log) |
+| Scalar response, translations and single-line oscillator | [scalar response](scalar_response.log) |
+| All rotation shifts at ranks two through eight | [filtered obstruction](no-lift.log) |
+| Both exchange channels at symbolic rank | [pair spectrum](pair_spectrum.log) |
+| Arbitrary-degree Weyl formula and signs | [singlets](singlet_symbol.log) |
 
 Independent AI checks supplied the time-order, matrix-unit and
 site tests, the separate fourth-order contraction and the
 interval comparison. An independent representation check extended
 the finite-colour argument to complex highest weights.
-Each executable check above was replayed
-after integration.
+Independent checks of the rotation shifts, the symmetry
+classification, the one-loop test and the two-line Weyl calculation
+were supplied by `six_recheck` and `ten_check`.
+Each executable check above was replayed after integration.

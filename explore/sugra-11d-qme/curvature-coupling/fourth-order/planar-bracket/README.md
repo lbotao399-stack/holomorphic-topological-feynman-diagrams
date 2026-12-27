@@ -53,6 +53,10 @@ $$
 $$
 Thus the coefficient of $V^2$ at area power thirteen is positive and irrational. The [Wilson interval sum](interval_all.md#the-degree-thirteen-coefficient) accounts for its difference from the rational symmetric line projection. The marked four-loop scalar at order seven remains open.
 
+At $d=0$ two [six-loop contact coefficients](sixth_contact.md) of the positive-loop sum are fixed in the ratio $26/7$. The determinant of the corresponding four-, six- and eight-loop coefficients is zero. These statements include corrected vertices. They leave the unmarked six-loop integral and $[V^3]c_9$ open.
+
+The [M2 line computation](line_six.md) fixes the linear projection through area power nineteen in two independent recursions. On the real $d=1$ family the two bulk zeros at area power thirteen are transcendental, while the line zeros are algebraic. At a third positive value of $V$ the total Wilson interval correction vanishes and both coefficients are strictly negative.
+
 The [period reduction](soft_core.md) confines the sector quadratic in $V$ to $\mathbb Q+\mathbb Q\pi^2$. [Summing the soft vertices](soft_sites.md) leaves 34 integrands at four loops and [1,972 at six](soft_support.md). The [series-parallel](soft_core.md), [tetrahedral](soft_k4.md), [prism](soft_prism.md), [paired](soft_pairs.md), [double-edge](soft_double.md) and [common-vertex](soft_common.md) contributions cover 109 of 200 choices of graph and soft input. The [nine remaining classes](soft_distinct.md) cover the other 91 using the [two angular channels](angular.md).
 
 The [positive-weight vanishing](vanishing.md) and [strict Ward quotient](quotient.md) place this scalar solution in the eleven-dimensional complex. Every coefficient lifts to a strict action symbol. The remaining equations are in the image of the product of all ten constant-form operations. Their exactness in the full complex is open.
