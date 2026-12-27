@@ -1,0 +1,13 @@
+inverse power 2 -sigma2/24
+inverse power 4 sigma2**2/1440
+inverse power 6 -sigma2**3/60480 - 323*sigma3_squared/345945600
+scale independent 8/35 + 323*sigma3_squared/(25025*sigma2**3)
+relative shifts over (pi n)^ 2 1/80 tracked 1/40
+relative shifts over (pi n)^ 4 0 tracked 0
+relative shifts over (pi n)^ 6 -323/32432400 tracked -323/5405400
+Bernoulli calculation and logarithm agree 41 orders
+profile pair power 2 1/40
+profile pair power 4 times 10^20 20408924512196519 20408924512196520
+profile pair power 6 times 10^20 211088415169325 370174730966618
+zero-free radius 1/3 tail at degree 8 42180533641/100877736960
+radius 29 sixth tail below 26019/13127135360 < 21/10000000

@@ -9,6 +9,8 @@ $$
 $$
 In particular the leading rank coefficients give an entire function. The last estimate follows from the second at $z$ and $-z$. The [limiting response of the reduced supergravity bracket](../../../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/planar-rank.md) is $A(2t)$, with $t$ the scaled determinant of the normal field strength. This function has a zero at a complex argument $|t|<39/2$.
 
+The [inverse sixth moment at a finite radius](../../../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/escaping.md#profile-zeros-and-a-zero-free-disk) sharpens this to a zero $\zeta$ of $A$ with $1/3<|\zeta|<29$ and $\operatorname{Re}\zeta>|\zeta|/4$. The proof also transfers its multiplicity to the reduced bracket at small nonzero normal determinant.
+
 ## Counting embeddings
 
 In the [fixed-position estimate](static.md#fixed-position-estimate) take the column of ones used by the joined formula. The proof applies verbatim, since positive rescaling makes this a unit column, the complementary equation rows have full rank, and the sign weight has absolute value at most one. The integral on each disk is bounded by the volume of its positive straight-line embeddings in the unit triangle. Such a placement gives a triangulation. Indeed every regular interior point has signed covering number one by the oriented exterior boundary, and each preimage in an open face contributes $+1$. Degenerate configurations of the prescribed points have zero volume.

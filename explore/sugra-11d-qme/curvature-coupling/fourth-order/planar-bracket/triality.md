@@ -51,6 +51,8 @@ $$
 $$
 This also fixes the common scaling used to [test the Yangian projections](comparison.md) at the level of the selected bulk and line parameters. The [ordered Wilson calculation](endpoint.md) tests the relation to nonlinear line operators separately.
 
+Conversely the [zero pairs of the normalized cubic](zero-sums.md) determine the unordered triple of line parameters up to simultaneous sign. Two inverse power sums suffice, including at $\sigma_2=0$.
+
 ## Independent ribbon check
 
 At determinant power $2k+1$ let $C_{2k-1}$ denote the rank-one coefficient of $\delta^2 e^{2k-1}x^{2k+1}$ in the unnormalized $J$, divided by $-1/(64\pi^4)$. The [four trace channels](../../../../../deepen/moyal/boundary_coefficients.py) contribute twice the disk and twice the genus-one single trace, three times the double trace and once the triple trace. These multiplicities count the cyclic, singleton-pair and singleton assignments of the three scalar inputs.

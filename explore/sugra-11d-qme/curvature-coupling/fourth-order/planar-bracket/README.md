@@ -40,6 +40,14 @@ $$
 $$
 Consequently no nonconstant central Fourier mode of a rational Moyal lattice continues to first order, even if the lattice area varies. This tests the binary bulk action.
 
+Counting one of each opposite pair of nonzero commuting areas $x_*$, with multiplicities, the [inverse power sums](zero-sums.md) determine both triality invariants,
+$$
+ \sum_{\substack{x_*\\\mathrm{pairs}}}x_*^{-2}=-\frac{\sigma_2}{24},\qquad
+ \sum_{\substack{x_*\\\mathrm{pairs}}}x_*^{-6}=
+ -\frac{\sigma_2^3}{60480}-\frac{323\sigma_3^2}{345945600}.
+$$
+At fixed $\sigma_2$ the complete inverse-square sum is constant. Tracking the finite Moyal zeros alone gives a derivative of $1/40$ in the dimensionless coordinate $w=ax$ per unit $\sigma_3^2/\sigma_2^3$. [Additional zeros](escaping.md) supply the difference. For $s,d>0$ and $t=|\det M|/d^{3/2}$ sufficiently small and positive, the nearest zero off the imaginary $w$ axis has $1/3<t|w|<29$. The count at a moving cutoff is fixed by the planar matrix zeros.
+
 ## Large planar momenta
 
 The [large-area limit](planar-rank.md) of this scalar bracket recovers the **highest power of matrix rank at every order** in the original 5D Chern–Simons cubic after removing its common exponential. For curvature order $k$ on the [real normal family](line_six.md#real-normal-backgrounds) with $d=1$ and $\det M=t/k$ the relative coefficient tends, [locally uniformly in complex $t$](analytic-profile.md), to
