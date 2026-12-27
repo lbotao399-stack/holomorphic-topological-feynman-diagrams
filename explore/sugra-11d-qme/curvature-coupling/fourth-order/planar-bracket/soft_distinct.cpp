@@ -24,7 +24,7 @@ using Wide = __int128;
 constexpr int width = 81;
 using Row = array<LL, width>;
 struct Node {
-  int edge, slot, n, x[6], y[6], basis[6][6];
+  int edge, slot, n, x[10], y[10], y2[10], basis[10][10];
 };
 struct Term {
   int h[4], p[4], sign;
@@ -148,15 +148,18 @@ void interpolate() {
   fill(T, T + 9, 1);
   for (Node &r : nodes) {
     cin >> r.edge >> r.slot >> r.n;
-    assert(r.n == 3 || r.n == 6);
+    assert(r.n == 3 || r.n == 6 || (r.n == 10 && r.slot == 0 && m[0] == m[1]));
     size *= r.n;
-    for (int i = 0; i < r.n; ++i)
+    for (int i = 0; i < r.n; ++i) {
       cin >> r.x[i] >> r.y[i];
+      if (r.n == 10)
+        cin >> r.y2[i];
+    }
     for (int i = 0; i < r.n; ++i)
       for (int j = 0; j < r.n; ++j)
         cin >> r.basis[i][j];
   }
-  assert(size == 52488);
+  assert(size == 52488 || size == 43740);
   int count;
   cin >> count;
   assert(count > 0 && count <= 70);
@@ -182,6 +185,8 @@ void interpolate() {
       T[r.edge] = r.x[j];
       if (r.slot >= 0)
         X[r.slot] = r.y[j];
+      if (r.n == 10)
+        X[1] = r.y2[j];
       code /= r.n;
     }
     compute(grid[w]);
@@ -191,7 +196,7 @@ void interpolate() {
   for (const auto &r : nodes) {
     for (int base = 0; base < size; base += r.n * stride)
       for (int t = 0; t < stride; ++t) {
-        Row next[6] = {};
+        Row next[10] = {};
         for (int i = 0; i < r.n; ++i)
           for (int j = 0; j < r.n; ++j) {
             int c = r.basis[i][j];

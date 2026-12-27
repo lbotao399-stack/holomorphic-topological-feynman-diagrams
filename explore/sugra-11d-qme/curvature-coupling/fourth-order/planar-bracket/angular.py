@@ -1,4 +1,4 @@
-"""Sparse degree-62 and degree-70 angular contraction. Compiler and GMP required."""
+"""Sparse angular contraction at degrees 30, 38, 62 and 70. Compiler and GMP required."""
 
 import ctypes as ct
 import os
@@ -73,8 +73,8 @@ class Collector:
 
     def __init__(self, k33, trace=False, batch_limit=None, *, total=62):
         self.total = index(total)
-        if self.total not in (62, 70):
-            raise ValueError("expected total power 62 or 70")
+        if self.total not in (30, 38, 62, 70):
+            raise ValueError("expected total power 30, 38, 62 or 70")
         if batch_limit is not None and index(batch_limit) < 1:
             raise ValueError("positive batch limit required")
         self.lib = build()

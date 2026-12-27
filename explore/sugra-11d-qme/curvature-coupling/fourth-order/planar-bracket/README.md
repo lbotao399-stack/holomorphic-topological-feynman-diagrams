@@ -27,6 +27,16 @@ These two heat coefficients [test the one-shifted affine Yangian](comparison.md)
 
 ## Large planar momenta
 
+The [large-area limit](planar-rank.md) of this scalar bracket recovers the **highest power of matrix rank at every order** in the original 5D Chern–Simons cubic after removing its common exponential. For curvature order $k$ on the [real normal family](line_six.md#real-normal-backgrounds) with $d=1$ and $\det M=t/k$ the relative coefficient tends, power by power in $t$, to
+$$
+ \lim_{k\to\infty}\frac{c_k(1,9t^2/k^2)}{c_k(1,0)}
+ =A(2t)
+ =1-\frac{t^2}{10}
+ +\left(\frac{383723}{1701000}-\frac{130727\pi^2}{5806080}\right)t^4
+ \pmod{t^6}.
+$$
+The fourth coefficient is strictly less than half the square of the second. [Direct endpoint integrals](edge-four.md) reproduce it and fix a strictly negative transcendental combination of two bare six-loop integrals.
+
 At every fixed power of $\sigma_3^2$ the [resummed interaction](edge-support.md) has Fourier support in the classical Moyal interval at fixed $\sigma_2$. Only graphs whose three hard legs admit a planar completion can enter the leading large-degree limit. Combining this with the vertex condition leaves five candidates at four loops and 47 at six.
 
 For the [five-dimensional parameters](triality.md) take real $e\ne0$, determinant $x$ and $m_e(x)=2\sinh(ex/2)/e$. The [two-loop limit](large-degree.md) is

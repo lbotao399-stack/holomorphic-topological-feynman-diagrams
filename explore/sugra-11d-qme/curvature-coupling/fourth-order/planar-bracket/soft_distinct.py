@@ -153,9 +153,9 @@ def plan(i):
     return data
 
 
-def grid(i):
-    """Degree at most two in each length or pair of length and position."""
-    m = marks[i]
+def position_grid(m):
+    """Total degree at most two in a length and its zero, one or two positions."""
+    assert len(set(m)) == 3 or m[0] == m[1] != m[2]
     anchor = max(j for j in range(9) if j not in m)
     blocks = []
     for e in range(9):
@@ -164,21 +164,31 @@ def grid(i):
         slot = m.index(e) if e in m else -1
         pts = [(t, x) for t in (1, 2, 3) for x in range(t if slot >= 0 else 1)]
         basis = [(d - j, j) for d in range(3) for j in range(d + 1 if slot >= 0 else 1)]
-        mat = fmpz_mat([[t**a * x**b for a, b in basis] for t, x in pts])
+        if m.count(e) == 2:
+            pts = [(t, x, y) for t, x in pts for y in range(x + 1)]
+            basis = [(a, b - c, c) for a, b in basis for c in range(b + 1)]
+        mat = fmpz_mat(
+            [
+                [prod(x**b for x, b in zip(pt, key, strict=True)) for key in basis]
+                for pt in pts
+            ]
+        )
         inverse = mat.inv() * 2
         assert all(z.denominator == 1 for row in inverse.tolist() for z in row)
         blocks.append((e, slot, pts, basis, inverse.tolist()))
     return anchor, blocks
 
 
-def source(i):
+def source_data(m, E, C, blocks):
     """Prepare both cycle minors in each monomial of the eight-column determinant."""
-    m = marks[i]
-    E, C = setup(i)[:2]
 
     def route(s, t):
         path = set(pairwise(nx.shortest_path(nx.Graph(E), E[s][1], E[t][1])))
-        return [int(v in path) - int(v[::-1] in path) for v in E]
+        # Route on one copy of a parallel edge.
+        return [
+            int(E.index(v) == j) * (int(v in path) - int(v[::-1] in path))
+            for j, v in enumerate(E)
+        ]
 
     data = []
 
@@ -192,7 +202,6 @@ def source(i):
         put(route(g, m[0]))
     for qr in q0:
         put(qr)
-    _, blocks = grid(i)
     for e, slot, pts, _basis, matrix in blocks:
         put([e, slot, len(pts)])
         for pt in pts:
@@ -238,19 +247,24 @@ def source(i):
 @cache
 def get(i):
     """Interpolate 9 placements times 3 velocities times 3 bare coefficients."""
-    data = source(i)
-    raw = subprocess.check_output([binary, "jets"], input=data, text=True)
-    anchor, blocks = grid(i)
+    return position_jets(marks[i], *setup(i)[:2], binary)
+
+
+def position_jets(m, E, C, worker):
+    anchor, blocks = position_grid(m)
+    data = source_data(m, E, C, blocks)
+    raw = subprocess.check_output([worker, "jets"], input=data, text=True)
+    size = prod(len(block[2]) for block in blocks)
     rows = [{} for k in range(81)]
     for line in raw.splitlines():
         w, *v = map(int, line.split())
-        assert 0 <= w < 52488 and len(v) == 81
+        assert 0 <= w < size and len(v) == 81
         k = [0] * 12
         for e, slot, pts, basis, _ in blocks:
             w, j = divmod(w, len(pts))
-            k[e], x = basis[j]
+            k[e], *xs = basis[j]
             if slot >= 0:
-                k[9 + slot] = x
+                k[9 + slot : 9 + slot + len(xs)] = xs
         k[anchor] = 9 - sum(k)
         assert 0 <= k[anchor] <= 2 and sum(k[9:]) <= 4
         key = tuple(k)

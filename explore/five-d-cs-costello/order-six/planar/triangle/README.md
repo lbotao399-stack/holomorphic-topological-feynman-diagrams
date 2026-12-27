@@ -13,6 +13,8 @@ equation. We give a recursion using **only trivalent external data**.
 In particular there is no unknown weighted four-point sum in the
 right side of (1) below.
 
+The whole series $A$ also governs the [large-area limit of the rank-one interaction](../../../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/planar-rank.md) and the response of the reduced eleven-dimensional bracket near a singular normal endomorphism. An [independent four-loop soft calculation](../../../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/edge-four.md) fixes one linear combination of the two bare six-loop integrals while leaving $T_6(1)$ itself open.
+
 The [fixed-triangle primitive](static.md) gives the
 [joined integral for each rank coefficient](join.md).
 The [single marked face](marked.md) and the

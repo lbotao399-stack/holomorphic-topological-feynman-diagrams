@@ -185,7 +185,7 @@ mpz_class read_number(const unsigned char *buf, int bytes) {
 } // namespace
 extern "C" {
 Collector *angular_new(int k33, int total) noexcept {
-  if (total != 62 && total != 70)
+  if (total != 30 && total != 38 && total != 62 && total != 70)
     return nullptr;
   try {
     return new Collector(k33, total);
