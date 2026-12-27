@@ -151,13 +151,27 @@ $$
 The first six equations are unchanged. Include the resulting
 $d_2Y_{13}$ at fifteen field strengths.
 
+## Nine constant slots
+
+The [normal transport calculation](nine/) treats four active forms.
+The last all-vertical restrictions have [three](nine/three/),
+[four](nine/four/) and [five](nine/five/) strict arguments at the point.
+Their vanishing, [positive insertion](nine/positive.md) and the
+[eight-slot lift](nine/#eight-slot-lift) give a new $Y_{13}$ with
+$$
+ A=C_{13}+d_0Y_{13},\qquad d_0A=0,\qquad I_j A=0\quad (9\le j\le13).
+$$
+All changes are polynomial at unit coupling. Only $Y_{13}$ is
+changed at this step. Its full $d_2Y_{13}$ remains in the next
+equation.
+
 ## Remaining coefficients
 
 The [three-constant calculation](ward-three.md) gives a sufficient
 endpoint. Once $I_4 A=0$, the closed $A$ is $d_0$-exact.
 The argument uses the [common lowering kernel](lowering.md),
 [linear lift](ward-tail.md) and [quadratic lift](ward-two.md).
-The coefficients with four through nine constants remain to be
+The coefficients with four through eight constants remain to be
 removed on this representative. No Ward condition on $Y$ at
 seventh order has been imposed.
 
@@ -167,4 +181,5 @@ or later, NumPy, python-flint and a C++20 compiler.
 ~~~sh
 sh replay.sh
 sh ten/replay.sh
+sh nine/replay.sh
 ~~~
