@@ -56,6 +56,10 @@ $$
 $$
 At fixed $\sigma_2$ the complete inverse-square sum is constant. Tracking the finite Moyal zeros alone gives a derivative of $1/40$ in the dimensionless coordinate $w=ax$ per unit $\sigma_3^2/\sigma_2^3$. [Additional zeros](escaping.md) supply the difference. For $s,d>0$ and $t=|\det M|/d^{3/2}$ sufficiently small and positive, the nearest zero off the imaginary $w$ axis has $1/3<t|w|<29$. The count at a moving cutoff is fixed by the planar matrix zeros.
 
+## M2 orientations from the diagrams
+
+The [ordered triangle and the cubic](m2-rigidity.md) force the three allowed kinetic coefficients and the pair interaction in a local scalar differential representation with longitudinal modes acting by multiplication. A multiple root of the moment polynomial would produce an uncancelled higher derivative from the diagonal triangle. For positions of weights $h_i,h_j$ the inverse-square coefficient is $2\sigma_3/(h_i h_j)$, as in the [separated-line integral](../../../../line-defects/m2-fusion/separated.md#raising-the-transverse-degree).
+
 ## Two M2 branes ending on an M5
 
 In the [right endpoint representation](m2-endpoint.md), four relative coefficients detect the commutator of transverse and longitudinal exponential modes at **every nonzero complex area** $pq$ for $\sigma_3\ne0$. At a bulk zero the same combination of ordered Wilson integrals is exactly $-2\sigma_3(pq)^2/(15\epsilon_1^3)$. A direct triangle calculation separates the contributions with both probes on one brane from those on different branes.

@@ -36,11 +36,16 @@ $$
  Q(p,q)=z\int_{0<u<v<1}m(uz)m((1-v)z)
  \,T(up+vq)\odot T((1-u)p+(1-v)q)\,du\,dv. \tag{1}
 $$
-Interchanging $p,q$ and replacing $(u,v)$ by $(1-v,1-u)$ gives skew symmetry. The expression starts at third degree in each input. For the $t_{3,0}$ relation only $z^3 u(1-v)$ contributes. The ordered coefficient for the split $j,n-3-j$ is
+Interchanging $p,q$ and replacing $(u,v)$ by $(1-v,1-u)$ gives skew symmetry. The expression starts at third degree in each input. For the $t_{3,0}$ relation only $z^3 u(1-v)$ contributes. Let $k=n-3-j$. For the ordered assignment of $j,k$ to the two outputs the integral is
 $$
- \frac{3!n!}{j!(n-3-j)!}
- \int_0^1 \frac{v^{j+2}(1-v)^{n-2-j}}{2}\,dv
- =\frac32(j+1)(n-2-j).
+ \frac{3!n!}{j!k!}
+ \int_0^1 \frac{v^{j+2}(1-v)^{k+1}}2\,dv
+ =\frac{3(j+1)(j+2)(k+1)}{n+1}.
+$$
+The longitudinal outputs commute. Averaging the two assignments gives
+$$
+ \frac{3(j+1)(k+1)}{2(n+1)}
+ \big((j+2)+(k+2)\big)=\frac32(j+1)(k+1).
 $$
 
 To check Jacobi at first order, let $P=p+q+r$, $b=P-a$ and write $m(a,r)=m([a,r])$ in this calculation. Denote by $[x,y,z]$ the oriented triangle of integration in $a$ with those vertices. All integrands share the factor $T(a)\odot T(b)$. Formula (1) uses $-[0,q,p+q]$ because $[q,p+q]=-[p,q]$. The three contributions to $[[T(p),T(q)],T(r)]$ after removing the common minus sign are
