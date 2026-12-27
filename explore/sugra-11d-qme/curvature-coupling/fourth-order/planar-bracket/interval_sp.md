@@ -2,11 +2,11 @@
 
 Among the [44 pair integrals](interval_four.md#two-probes-at-four-loops), two have series-parallel cores. Their shifts at $\eta^4 z^{13}$ from the symmetric line projection to the bulk multiplier are
 $$
- \frac{14635619}{42478531859812411883520000}
- +\frac{864991544099}{19258998464086097092850073600000}
- =\frac{48753358106311}{125183490016559631103525478400000}.
+ \frac{53539651723}{31540309905910715823513600000}
+ +\frac{283691034129211}{1283933230939073139523338240000000}
+ =\frac{1392224658064841}{725701391400345687556669440000000}.
 $$
-This gives $195013432425244/212238718696695338106834375$ in $s^6 V^2$ units.
+This gives $1392224658064841/307592345937239620444687500$ in $s^6 V^2$ units.
 
 ## Chart and currents
 
@@ -67,7 +67,7 @@ $$
 $$
 Indeed let $I_j$ integrate $v^j/(v+\kappa(1-v))$ in the normalized arcsine measure. The substitution $v=x^2/(1+x^2)$ gives $I_0=1/\sqrt\kappa$ and $(1-\kappa)I_{j+1}=\binom{2j}j/4^j-\kappa I_j$. Apply $-\partial_\kappa$ to $I_4-2I_5+I_6$.
 
-Use ordinary beta moments in $a,x,s,m,n,r,t$. A power $a^d$ leaves $(1-b)^{d+9/2}$. Every power $y^j$ beyond the initial square root satisfies $j\le d+3$, since every $\beta$ in the four $D$ factors carries $a$, the explicit $\beta(\beta-1)$ adds degree two, and integration in $t$ adds one. Changing to $\kappa$ leaves
+Use ordinary beta moments in $a,x,s,m,n,r,t$. The expanded polynomial already includes $r(1-r)$. A monomial $r^j$ in this expansion integrates to $1/(j+1)$. Equivalently, before expanding the weight, integrate $r^j$ against $r(1-r)$ to obtain $1/((j+2)(j+3))$. The [single-insertion calculation](line7.md#two-series-parallel-pairs) checks the latter route independently at zero insertion. A power $a^d$ leaves $(1-b)^{d+9/2}$. Every power $y^j$ beyond the initial square root satisfies $j\le d+3$, since every $\beta$ in the four $D$ factors carries $a$, the explicit $\beta(\beta-1)$ adds degree two, and integration in $t$ adds one. Changing to $\kappa$ leaves
 $$
  \int_\kappa^1 X^{3+d-j}(1-X)^5 dX,\qquad X=1-b.
 $$

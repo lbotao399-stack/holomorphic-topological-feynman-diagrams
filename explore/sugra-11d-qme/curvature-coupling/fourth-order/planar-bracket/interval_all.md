@@ -27,8 +27,8 @@ The conversion uses $\sigma_3^2=-1536s^3V$. The interval sum is positive and irr
 Subtract the [two-cycle terms and 44 four-cycle pairs](interval_four.md), the [six three-cycle triples](interval_collision.md) and the [two four-cycle triples](interval_angles.md), including both radial boundaries. For the remaining tree at three cycles and $35+13+1$ graphs at four cycles, the sum in the same units is
 $$
  \begin{aligned}
- &-\frac{181150980733860069383485787040830740280666047207}
- {774739301700511207480187144272896000000000}\\
+ &-\frac{3079566672475621227030246308131991791477518463319}
+ {13170568128908690527163181452639232000000000}\\
  &+\frac{235563537795289587300322940408178839011215727}
  {9943120012603049361092183605641216000000}\pi^2\\
  &-\frac{6012292765473653}{1999045830253215744}

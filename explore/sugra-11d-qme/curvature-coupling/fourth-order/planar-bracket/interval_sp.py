@@ -155,7 +155,7 @@ def coefficient(shape, indices):
         beta(F(9, 2), i) * F(comb(2 * j, j), 4**j) * beta(F(17, 2) + k, s + 1) / (s + 1)
     )
     coef /= (n + 1) * (m + 1 if shape else m + n + 2)
-    coef *= beta(F(r + 2), 1) / (t + 1)
+    coef /= (r + 1) * (t + 1)  # r(1-r) is included in the polynomial.
     return coef
 
 
@@ -244,4 +244,4 @@ if __name__ == "__main__":
             assert verify(i, tuple(F(a, b) for a, b in at)) == 1
     val = sum(integrate(i) for i in range(2))
     print("sum eta^4", val, "s6V2", val * 1536**2)
-    assert val == F(48753358106311, 125183490016559631103525478400000)
+    assert val == F(1392224658064841, 725701391400345687556669440000000)
