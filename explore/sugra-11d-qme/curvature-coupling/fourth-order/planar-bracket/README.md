@@ -98,6 +98,8 @@ Under ordinary operator commutation the [actions of $z,z^2,w^7$](closure.md) gen
 
 On a real normal family one [polynomial test](contact-modes.md) isolates the bare four-loop contact by cancelling the dressed two-loop contribution. A second value makes the two graph contributions nonzero and opposite. Balanced wave derivatives measure two independent six-loop entries and one eight-loop entry of the full positive-loop sum.
 
+For [real four-wave momenta](real-channels.md) at second order in $V$, the four-loop term divided by the alternating factor is strictly negative at $d=0$. The dressed two-loop term and the binary Jacobiator each have a single zero as the largest pair-sum square varies. On one real family the first zero is algebraic and isolates the four-loop signal. The second is transcendental and gives opposite nonzero two- and four-loop terms. Both zeros persist at small nonzero Moyal deformation.
+
 ## From eleven dimensions to five
 
 Set $s=\lambda g$ and write $c_k$ for the coefficient of $s^kx^{2k+1}$ in $F(x)$. The [fifth-order integrals](fifth.md) give
