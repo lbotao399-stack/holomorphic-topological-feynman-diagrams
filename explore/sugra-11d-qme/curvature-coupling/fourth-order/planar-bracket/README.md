@@ -25,6 +25,19 @@ $$
 $$
 These two heat coefficients [test the one-shifted affine Yangian](comparison.md). The symmetric projection fails their ratio. The first nonlinear term admits a triangle integral and gives explicit shifts that account for the discrepancy.
 
+## Strict symmetries and polynomial probes
+
+For a polynomial Hamiltonian $H$ the [cyclic left-nested bracket](symmetry.md) satisfies
+$$
+ \operatorname{Jac}(w^3,z^6,H)=
+ \frac{31008}{715}(\lambda g)^3V\,\partial_w^5\partial_z^2 H .
+$$
+For invertible $M$ at nonzero coupling this reaches every planar mode. Exactly the two translations and three trace-free linear transformations survive as strict infinitesimal symmetries of the binary operation. Its complete strict invariant is $d^3/V$. Even an unrestricted linear change of polynomial labels cannot identify it with the symmetric length-one Yangian projection. The [ordered Wilson relation](interval_all.md) supplies the additional terms.
+
+Under ordinary operator commutation the [actions of $z,z^2,w^7$](closure.md) generate every skew polynomial differential operator annihilating constants for $sV\ne0$. Degree seven is sharp. For $d=0$ the highest derivative orders at two, four and six loops are exactly $7,13,19$. This describes nested transformations, independently of the unknown primitive six-loop integral.
+
+On a real normal family one [polynomial test](contact-modes.md) isolates the bare four-loop contact by cancelling the dressed two-loop contribution. A second value makes the two graph contributions nonzero and opposite. Balanced wave derivatives measure two independent six-loop entries and one eight-loop entry of the full positive-loop sum.
+
 ## From eleven dimensions to five
 
 Set $s=\lambda g$ and write $c_k$ for the coefficient of $s^kx^{2k+1}$ in $F(x)$. The [fifth-order integrals](fifth.md) give
@@ -186,6 +199,8 @@ Run here with Python 3.10 or later, SymPy, python-flint and Clang. The [coeffici
 ```sh
 python3 -IB ward.py | cmp - ward.log
 python3 -IB bracket.py | cmp - bracket.log
+python3 -IB symmetry.py | cmp - symmetry.log
+python3 -IB closure.py | cmp - closure.log
 ```
 
 For the checks through the fifth-order integrals, the ribbon comparison and the four-loop projections run `./replay.sh` with GMP and its C++ headers installed. Set `GMP_PREFIX` for a nonstandard installation. The [four-loop coefficient](soft_distinct.md#replay) and [ordered interval sum](interval_all.md#the-degree-thirteen-coefficient) have separate replays.
