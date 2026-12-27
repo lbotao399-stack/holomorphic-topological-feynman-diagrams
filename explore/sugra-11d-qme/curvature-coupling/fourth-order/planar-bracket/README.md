@@ -34,6 +34,8 @@ $$
 $$
 For invertible $M$ at nonzero coupling this reaches every planar mode. Exactly the two translations and three trace-free linear transformations survive as strict infinitesimal symmetries of the binary operation. Its complete strict invariant is $d^3/V$. Even an unrestricted linear change of polynomial labels cannot identify it with the symmetric length-one Yangian projection. The [ordered Wilson relation](interval_all.md) supplies the additional terms.
 
+On two generators a [unique projection mixing symmetric pairs](quadratic-projection.md) reproduces the entire bulk series if all longer symmetric words are set to zero. The four-loop heat value forces a transcendental coefficient multiplying $\sigma_3^3P^{10}$ in this projection. Even arbitrarily long words with algebraic coefficients cannot reproduce the bulk universally.
+
 Under ordinary operator commutation the [actions of $z,z^2,w^7$](closure.md) generate every skew polynomial differential operator annihilating constants for $sV\ne0$. Degree seven is sharp. For $d=0$ the highest derivative orders at two, four and six loops are exactly $7,13,19$. This describes nested transformations, independently of the unknown primitive six-loop integral.
 
 On a real normal family one [polynomial test](contact-modes.md) isolates the bare four-loop contact by cancelling the dressed two-loop contribution. A second value makes the two graph contributions nonzero and opposite. Balanced wave derivatives measure two independent six-loop entries and one eight-loop entry of the full positive-loop sum.
