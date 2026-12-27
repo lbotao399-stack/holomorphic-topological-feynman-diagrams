@@ -123,6 +123,48 @@ $$
 $$
 The [bounds for the unmarked bulk value](soft_distinct.md) put this difference strictly between $4060211758/10^{20}$ and $4060211759/10^{20}$. It is transcendental. Thus the remaining ordered intervals and the new effective pair coefficient cannot both be algebraic, independently of the value of $u_7$. This is a constraint on two descriptions of a line response. It imposes no new relation on the couplings.
 
+## The complete interval sum
+
+The [marked bulk calculation](marked-four.md) now fixes $u_7$.
+The coefficient of $dV^2$ in (1), the effective pair in (2) and
+the sum of the other 100 entries after (3) and (4) are all positive
+and transcendental. The [exact values](marked_line.log) obey
+$$
+ \begin{aligned}
+ 30421780470&<10^{20}\left(u_7-\frac{3246181927}{25191752483475703125}\right)<30421780471,\\
+ 1062343056911&<10^{25}u_{1,2}<1062343056912,\\
+ 17831539917&<10^{20}\left(u_7-
+ \frac{15355053755813524661829695699}{60272311510906298069271323061180937500}
+ \right)<17831539918 .
+ \end{aligned}
+$$
+The last value is inferred from the ordered identity for the sum.
+It does not give the 100 individual integrals.
+
+On the [real normal family](line_six.md#real-normal-backgrounds)
+$d=1$, $V=9t^2$, the positive root of (1) is
+$$
+ V_*=\frac{2555923942591}{99602576238911996250}
+       \left(u_7-\frac{3246181927}{25191752483475703125}\right)^{-1},
+ \qquad 843514837979<10^{10}V_*<843514837980 .
+$$
+It is transcendental. The two bulk zeros lie in $(4,5)$ and $(108,109)$
+and are transcendental since the coefficient of $\pi^2$ in $c_7$ is
+nonzero at algebraic $V\ne0$. The symmetric single-mode zeros are
+algebraic and lie in $(9,10)$ and $(172,173)$. At $V_*$ both coefficients
+are strictly negative and equal. The [degree-thirteen](line_six.md#real-normal-backgrounds)
+Wilson term changes sign in $(304,305)$, so on $85\le V\le304$ the
+degree-fifteen term is positive and the degree-thirteen term negative.
+
+Omitting only the new soft term in the recursion replaces $u_7$ by
+$u_7+[\tau^3]K_7/210$. The degree-fifteen bulk coefficient at $V=109$
+and Wilson coefficient at $V=100$ would both be negative. With the
+full contact both are positive. These examples use real $M$ and
+allow complex line parameters. For three real nonzero $\epsilon_i$
+with sum zero, $\sigma_2>0$ and $V/d^3=-9\sigma_3^2/\sigma_2^3<0$.
+In this case both interval corrections divided by $d^6,d^7$ respectively
+are strictly positive by their two coefficient signs.
+
 ## Replay
 
 Use python-flint, SymPy and NetworkX with the existing [line](line_six.log), [two-loop](reduced.log), [pair](quadratic_projection.log), [bulk](soft_distinct.log) and [soft-frame](projections.log) records.
@@ -133,4 +175,5 @@ python3 -IB interval_balance.py | cmp - interval_balance.log
 python3 -IB marked_interval.py | cmp - marked_interval.log
 python3 -IB marked_interval_sp.py | cmp - marked_interval_sp.log
 python3 -IB line7.py | cmp - line7.log
+python3 -IB marked_line.py | cmp - marked_line.log
 ~~~

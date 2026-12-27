@@ -120,7 +120,7 @@ Under ordinary operator commutation the [actions of $z,z^2,w^7$](closure.md) gen
 
 On a real normal family one [polynomial test](contact-modes.md) isolates the bare four-loop contact by cancelling the dressed two-loop contribution. A second value makes the two graph contributions nonzero and opposite. Balanced wave derivatives measure two independent six-loop entries and one eight-loop entry of the full positive-loop sum.
 
-For [real four-wave momenta](real-channels.md) at second order in $V$, the four-loop term divided by the alternating factor is strictly negative at $d=0$. The dressed two-loop term and the binary Jacobiator each have a single zero as the largest pair-sum square varies. On one real family the first zero is algebraic and isolates the four-loop signal. The second is transcendental and gives opposite nonzero two- and four-loop terms. Both zeros persist at small nonzero Moyal deformation.
+For [real four-wave momenta](real-channels.md) at second order in $V$, the four-loop term divided by the alternating factor is strictly negative at $d=0$. The dressed two-loop term and the binary Jacobiator each have a single zero as the largest pair-sum square varies. On one real family the first zero is algebraic and isolates the four-loop signal. The second is transcendental and gives opposite nonzero two- and four-loop terms. Both zeros persist at small nonzero Moyal deformation. The [first marked four-loop integral](marked-angles.md) reverses the direction of the binary zero relative to the calculation with that soft term omitted. The binary zero moves more than twelve times as fast as the two-loop zero at every real shape.
 
 The [large-area theta moments](ray-theta.md) determine both four-wave channels at order $\sigma_3^4$. On [four real configurations](four-wave-probe.md), a signed sum of Jacobiators cancels through four loops and starts with $60(7L_3-L_1L_2)v^3$. Its sign reverses if only the bare six-loop soft contact is omitted. Three lower coefficients suffice to adjust the weights for exact cancellation at large finite area.
 
@@ -154,7 +154,17 @@ $$
  \right)V^2 .
  \end{aligned}
 $$
-Thus the coefficient of $V^2$ at area power thirteen is positive and irrational. The [Wilson interval sum](interval_all.md#the-degree-thirteen-coefficient) accounts for its difference from the rational symmetric line projection. The marked four-loop scalar at order seven remains open.
+Thus the coefficient of $V^2$ at area power thirteen is positive and irrational. The [Wilson interval sum](interval_all.md#the-degree-thirteen-coefficient) accounts for its difference from the rational symmetric line projection. The [marked integral](marked-four.md) fixes the ninth coordinate and gives
+$$
+ \begin{aligned}
+ c_7={}&\frac{3d^7}{14014000}-\frac{97767466371161}{1992051524778239925000}d^4V\\
+ &+\left(
+ \frac{178354833681247665295712626003051363}{29313682516861043823323349484264453125}
+ -\frac{887721272454600733052656331863}{1439998034570336305774854144000000}\pi^2
+ \right)dV^2.
+ \end{aligned}
+$$
+At degree fifteen the [ordered Wilson terms](line7.md#the-complete-interval-sum) supply strictly between $70.24$ and $70.25$ percent of the $dV^2$ coefficient. On the real $d=1$ family they have opposite signs at degrees thirteen and fifteen throughout $85\le V\le304$.
 
 At $d=0$ two [six-loop contact coefficients](sixth_contact.md) of the positive-loop sum are fixed in the ratio $26/7$. The determinant of the corresponding four-, six- and eight-loop coefficients is zero. These statements include corrected vertices. They leave the unmarked six-loop integral and $[V^3]c_9$ open.
 
