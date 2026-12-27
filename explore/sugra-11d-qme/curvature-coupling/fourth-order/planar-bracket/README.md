@@ -102,6 +102,10 @@ For [real four-wave momenta](real-channels.md) at second order in $V$, the four-
 
 The [large-area theta moments](ray-theta.md) determine both four-wave channels at order $\sigma_3^4$. On [four real configurations](four-wave-probe.md), a signed sum of Jacobiators cancels through four loops and starts with $60(7L_3-L_1L_2)v^3$. Its sign reverses if only the bare six-loop soft contact is omitted. Three lower coefficients suffice to adjust the weights for exact cancellation at large finite area.
 
+A [four-term subtraction](loop-weights.md) cancels **every** product of two cubic vertices at each scale. It leaves a nonzero four-loop moment at area degree fourteen and a nonzero six-loop moment at large area, independent of the six-loop soft integral. With the tree normalization fixed, a constant multiplier $t$ of the two-loop kernel therefore forces the four- and six-loop multipliers to equal $t^2$ and $t^3$. This fixes the relative graph weights in the scalar equation.
+
+The [six-loop angular bound](ray-six.md) fixes the sign of the leading bare term throughout the real chamber. Six real configurations isolate it from all lower geometric terms at sufficiently large finite area.
+
 ## From eleven dimensions to five
 
 Set $s=\lambda g$ and write $c_k$ for the coefficient of $s^kx^{2k+1}$ in $F(x)$. The [fifth-order integrals](fifth.md) give
