@@ -31,7 +31,7 @@ For $s=\lambda g$ the [full reduced master equation](convergence.md) converges a
 $$
  |c_k(d,V)|\le\frac{\max(2|d|,100|V|^{1/3})^k}{(k!)^{2/3}} .
 $$
-The proof takes absolute values before the graph sum. This controls the normalized rank-one 5D interaction as well. Extending the reduced symbols to a simultaneous eleven-dimensional quantization remains open.
+The proof takes absolute values before the graph sum. The sharper [area concentration estimate](area-concentration.md) bounds the order of $F(x)$ in $x$ by $6/5$. The [split-current coordinates](flow-volume.md) and [directed tree count](chord-count.md) control the two scalar flows jointly. This controls the normalized rank-one 5D interaction as well. Extending the reduced symbols to a simultaneous eleven-dimensional quantization remains open.
 
 For $\sigma_2=24sd\ne0$ and $a^2=\sigma_2/4$ the [Moyal zeros](resonance.md) at $x=i n\pi/a$ move when $\sigma_3^2=-1536s^3V$ is turned on. At fixed $\sigma_2$ the first two fractional displacements have opposite signs. At large harmonic number $n$ the fractional displacement per unit $\sigma_3^2/\sigma_2^3$ is
 $$
@@ -42,7 +42,7 @@ Consequently no nonconstant central Fourier mode of a rational Moyal lattice con
 
 ## Large planar momenta
 
-The [large-area limit](planar-rank.md) of this scalar bracket recovers the **highest power of matrix rank at every order** in the original 5D Chern–Simons cubic after removing its common exponential. For curvature order $k$ on the [real normal family](line_six.md#real-normal-backgrounds) with $d=1$ and $\det M=t/k$ the relative coefficient tends, power by power in $t$, to
+The [large-area limit](planar-rank.md) of this scalar bracket recovers the **highest power of matrix rank at every order** in the original 5D Chern–Simons cubic after removing its common exponential. For curvature order $k$ on the [real normal family](line_six.md#real-normal-backgrounds) with $d=1$ and $\det M=t/k$ the relative coefficient tends, [locally uniformly in complex $t$](analytic-profile.md), to
 $$
  \lim_{k\to\infty}\frac{c_k(1,9t^2/k^2)}{c_k(1,0)}
  =A(2t)
@@ -54,7 +54,12 @@ The fourth coefficient is strictly less than half the square of the second. [Dir
 
 At every fixed power of $\sigma_3^2$ the [resummed interaction](edge-support.md) has Fourier support in the classical Moyal interval at fixed $\sigma_2$. Only graphs whose three hard legs admit a planar completion can enter the leading large-degree limit. Combining this with the vertex condition leaves five candidates at four loops and 47 at six.
 
-For the [five-dimensional parameters](triality.md) take real $e\ne0$, determinant $x$ and $m_e(x)=2\sinh(ex/2)/e$. The [two-loop limit](large-degree.md) is
+For the [five-dimensional parameters](triality.md) take real $e\ne0$, determinant $x$ and $m_e(x)=2\sinh(ex/2)/e$. The full [analytic limit](analytic-profile.md) is
+$$
+ \lim_{x\to+\infty}
+ \frac{(J(x)/e)|_{\epsilon_1=t/x}}{m_e(x)}=A(it/2).
+$$
+Setting $e=0$ first after polynomial cancellation gives $2\sinh(t/2)/t$. The [complex estimate](complex-profile.md) also controls the multiplier and its derivative at imaginary $ax$, including every Moyal zero. The [two-loop limit](large-degree.md) is
 $$
  \lim_{x\to+\infty}\frac{[\epsilon_1^2]\,J(x)/e}{x^2m_e(x)}
  =\frac1{160}=\frac1{288}+\frac1{360}.

@@ -82,7 +82,7 @@ $$
  |F(x)|\le 2^{1/3}|x|\,
  \exp\!\left(\frac{2\sqrt2}{3}(|s|R)^{3/2}|x|^3\right).          \tag{3}
 $$
-In particular $F(x)/x$ is entire of order at most $3/2$ in $x^2$, with the value one at zero.
+This first estimate gives order at most $3/2$ for $F(x)/x$ in $x^2$, with the value one at zero. The [joint chord estimate](flow-volume.md) and [area concentration](area-concentration.md) improve that order to at most $3/5$, so the product over opposite pairs of zeros has genus zero.
 
 Now take arbitrary complex balanced external waves $p_i$ on a compact set. The tree argument before (2) gives
 $$

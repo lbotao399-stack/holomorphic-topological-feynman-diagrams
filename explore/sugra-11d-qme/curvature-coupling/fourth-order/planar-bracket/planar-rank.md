@@ -2,7 +2,7 @@
 
 Consider the [planar Hamiltonian bracket](README.md) in the linear normal background of the minimal eleven-dimensional twist. Use $s=\lambda g$, $d=-\operatorname{tr}M^2/2$ and $V=(\operatorname{tr}M^3)^2$. Write $c_k(d,V)$ for its [reduced coefficient](all-orders.md) multiplying $s^k x^{2k+1}$, with $x$ the determinant of the two planar wave covectors.
 
-On the [real family](line_six.md#real-normal-backgrounds) with $d=1$ and $\det M=t$, the response at order $k$ has the following scaling limit as a formal series in $t$,
+On the [real family](line_six.md#real-normal-backgrounds) with $d=1$ and $\det M=t$, the response at order $k$ has the following scaling limit locally uniformly for complex $t$,
 $$
 \boxed{\displaystyle
  \lim_{k\to\infty}\frac{c_k(1,9t^2/k^2)}{c_k(1,0)}
@@ -12,7 +12,7 @@ $$
  -\frac{130727\pi^2}{5806080}\right)t^4
  \pmod {t^6}.}                                                 \tag{1}
 $$
-Here $A$ is the [planar series of the original matrix 5D Chern–Simons theory](../../../../five-d-cs-costello/order-six/planar/triangle/). The first equality holds in **every degree**. To obtain $A$ take the highest rank power of the cubic multiplying one cyclic trace word and remove its common exponential as in the [matrix phase calculation](../../../../five-d-cs-costello/order-six/planar/). In particular $A_2=-1/40$ while the original $k_2^{\rm top}$ is $-3/20$. The rank-one calculation retains no matrix labels.
+Here $A$ is the [planar series of the original matrix 5D Chern–Simons theory](../../../../five-d-cs-costello/order-six/planar/triangle/). The argument below identifies the first equality in **every degree**. The [analytic estimates](analytic-profile.md) justify summation and differentiation on compact sets. To obtain $A$ take the highest rank power of the cubic multiplying one cyclic trace word and remove its common exponential as in the [matrix phase calculation](../../../../five-d-cs-costello/order-six/planar/). In particular $A_2=-1/40$ while the original $k_2^{\rm top}$ is $-3/20$. The rank-one calculation retains no matrix labels.
 
 The background in (1) approaches a singular one. At fixed $k$ the exact singular answer is $c_k(1,0)=6^k/(2k+1)!$. The determinant perturbation of size $t/k$ has an order-one effect on the relative response in each fixed power of $t$. The ratio of the fourth-order response to the square of the second is
 $$
@@ -109,7 +109,7 @@ $$
  \frac{383723}{435456000}-\frac{130727\pi^2}{1486356480},
  \qquad \frac1{1920}.
 $$
-All these limits are at fixed coefficient. They require no convergence in the loop expansion and concern the reduced cubic only.
+These fixed-coefficient arguments suffice to identify the matrix series. The [analytic limits](analytic-profile.md) sum it at fixed scaled determinant or fixed $\epsilon_1 x$. The [oscillatory-axis proof](complex-profile.md) includes the zeros of the Moyal factor. These results concern the reduced cubic only.
 
 The [electrical check](planar_rank.py) solves a grounded Laplacian at unit and consecutive conductances with base waves $(1,0),(0,1),(-2,3),(1,-4)$. It recovers every highest-rank trace word and sign in the [archived matrix tensors](../../../../five-d-cs-costello/order-six/census/) by saturation alone. Of 50 and 4,420 graphs, respectively 6 and 68 contribute, with 12 and 136 oriented words. The [separate soft calculation](edge-four.md) evaluates (1) without the four-loop matrix periods and fixes a six-loop combination.
 

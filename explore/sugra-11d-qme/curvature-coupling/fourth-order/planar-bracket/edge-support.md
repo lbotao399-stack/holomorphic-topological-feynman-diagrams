@@ -6,7 +6,7 @@ $$
  =\sum_{\substack{0\le l\le2j\\\mathrm{polynomial\ degrees}}}
  x^l\int_{-1}^{1}\exp(a x u)\,d\mu_{j,l}(u),                 \tag{1}
 $$
-with finite complex measures independent of $x$. On $ax$ imaginary the Fourier support in the variable $\operatorname{Im}(ax)$ is contained in $[-1,1]$. At $j=0$ the two endpoints give $\sinh(ax)/a$. Differentiated endpoint masses can occur at higher orders. When $\sigma_2=0$, homogeneity leaves just the power $x^{6j+1}$. These statements concern the resummation in area for fixed $j$. The [compact convergence estimate](convergence.md) separately controls the sum over $j$ at bounded momenta.
+with finite complex measures independent of $x$. On $ax$ imaginary the Fourier support in the variable $\operatorname{Im}(ax)$ is contained in $[-1,1]$. At $j=0$ the two endpoints give $\sinh(ax)/a$. Differentiated endpoint masses can occur at higher orders. When $\sigma_2=0$, homogeneity leaves just the power $x^{6j+1}$. These statements concern the resummation in area for fixed $j$. The [compact convergence estimate](convergence.md) separately controls the sum over $j$ at bounded momenta. The [complex profile](complex-profile.md) controls the full sum with $Vx^2$ bounded even at unbounded momenta.
 
 In particular the following limit exists for every $j$,
 $$

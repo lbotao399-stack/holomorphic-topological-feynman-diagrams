@@ -59,4 +59,4 @@ $$
  \sum_{\substack{\zeta\\\mathrm{opposite\ zero\ pairs}}}\zeta^{-4}
  =\frac1{1600}-2A_4>0 .
 $$
-The zero bound concerns the limiting function itself. It does not prove a real-axis zero or justify exchanging the infinite sum with the momentum limit. The [finite-background bracket](../../../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/convergence.md) has a separate convergence proof.
+The zero bound concerns the limiting function itself. It does not prove a real-axis zero. The [joint-volume argument](../../../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/analytic-profile.md) separately justifies exchanging the infinite sum with the momentum limit, including the [oscillatory axis](../../../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/complex-profile.md). The [finite-background bracket](../../../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/convergence.md) has a separate convergence proof.
