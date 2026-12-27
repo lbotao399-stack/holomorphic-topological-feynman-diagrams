@@ -1,0 +1,22 @@
+heat (1, 3, 3) 0 phase 6 1 moments -1/280 1/40
+heat (1, 3, 3) 1 phase 6 -1 moments -1/280 1/40
+heat (1, 3, 3) 2 phase 2 -1 moments -1/280 1/40
+heat (1, 3, 3) 3 phase 2 1 moments -1/280 1/40
+heat (2, 2, 3) 0 phase 6 1 moments -1/140 0
+heat (2, 2, 3) 1 phase 8 1 moments -1/140 0
+heat constant and limit 0 1/10
+ordered (1, 3, 2) (0, 1) [[1]] moment 1/480
+ordered (1, 3, 2) (1, 0) [[-1]] moment 1/480
+ordered (2, 2, 2) (0, 1) [[]] moment 0
+ordered (2, 2, 1) (0, 1, 2) [[1], []] moment -1/960
+ordered (2, 2, 1) (0, 2, 1) [[-1], [-1]] moment 1/360
+ordered (2, 2, 1) (1, 0, 2) [[1], []] moment -1/960
+ordered (2, 2, 1) (1, 2, 0) [[], [1]] moment -1/960
+ordered (2, 2, 1) (2, 0, 1) [[-1], [-1]] moment 1/360
+ordered (2, 2, 1) (2, 1, 0) [[], [1]] moment -1/960
+square 132, square 222, tree 221 1/15 0 1/45
+linear and Wilson fractions 5/9 4/9
+fixed e nonzero large area bulk 1/160
+fixed e nonzero large area line 1/288
+fixed e nonzero large area Wilson 1/360
+e zero first 1/24

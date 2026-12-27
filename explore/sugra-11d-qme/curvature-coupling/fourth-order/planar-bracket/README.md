@@ -25,6 +25,17 @@ $$
 $$
 These two heat coefficients [test the one-shifted affine Yangian](comparison.md). The symmetric projection fails their ratio. The first nonlinear term admits a triangle integral and gives explicit shifts that account for the discrepancy.
 
+## Large planar momenta
+
+At every fixed power of $\sigma_3^2$ the [resummed interaction](edge-support.md) has Fourier support in the classical Moyal interval at fixed $\sigma_2$. Only graphs whose three hard legs admit a planar completion can enter the leading large-degree limit. Combining this with the vertex condition leaves five candidates at four loops and 47 at six.
+
+For the [five-dimensional parameters](triality.md) take real $e\ne0$, determinant $x$ and $m_e(x)=2\sinh(ex/2)/e$. The [two-loop limit](large-degree.md) is
+$$
+ \lim_{x\to+\infty}\frac{[\epsilon_1^2]\,J(x)/e}{x^2m_e(x)}
+ =\frac1{160}=\frac1{288}+\frac1{360}.
+$$
+The [symmetric M2 commutator](line-moments.md) supplies five ninths and the ordered Wilson integrals four ninths. Taking $e\to0$ first gives $1/24$ in the normalized family.
+
 ## Strict symmetries and polynomial probes
 
 For a polynomial Hamiltonian $H$ the [cyclic left-nested bracket](symmetry.md) satisfies
