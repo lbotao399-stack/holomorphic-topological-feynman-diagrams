@@ -74,6 +74,14 @@ $$
 $$
 The [symmetric M2 commutator](line-moments.md) supplies five ninths and the ordered Wilson integrals four ninths. Taking $e\to0$ first gives $1/24$ in the normalized family.
 
+## Testing a positive average of Moyal brackets
+
+At nonzero $\sigma_3$ the rank-one cubic [cannot be a positive average](positive-average.md) of normalized associative translation-invariant phases. In particular on the oscillatory slice at real M2 parameters,
+$$
+ 1+F'(2ix)-2F'(ix)^2=-\frac{323}{2471040}\sigma_3^2x^6\pmod{x^8},
+$$
+where every such average requires a nonnegative result. In the large-area limit the coefficients through $t^6$ *can* be represented by four positive weights on scales between $\epsilon_2$ and $-\epsilon_3$. Four is minimal. The bare four-loop contribution forces the slopes beyond $1/\sqrt{10}$ in magnitude somewhere in the distribution. The bare six-loop contribution changes the sign of the required moment determinant from negative to positive.
+
 ## Separating the loop orders with real wave packets
 
 At the critical Gaussian width with quartic damping, [two real probes](packet-probe.md) of the same cubic agree at two and four loops. For fixed real $e\ne0$ and $\epsilon_1=t/R$ at large area scale $R$, their normalized limits satisfy
