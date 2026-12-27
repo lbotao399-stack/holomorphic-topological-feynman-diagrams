@@ -133,20 +133,38 @@ Take the partial thirteen-field input $-B_{13}$. The first six
 equations still hold. The [four-vector extension](normal/extension.md)
 concerns the next lowering test alone.
 
+## Ten constant slots
+
+For the [ten-constant calculation](ten/) take the partial input
+$Y_{13}=-B_{13}$ from the preceding step. On the rank-two orbit
+there are now three active normal fields. The
+[two-wave calculation](ten/two-waves.md) on five strict vectors
+leaves one possible class among seventy directions. The
+incoming polynomial at Taylor orders $(14,14)$ removes it.
+The [constant insertion argument](ten/positive.md) turns the
+transport primitive into a positive one. The polynomial changes
+to $Y_{13}$ give
+$$
+   A=C_{13}+d_0Y_{13},\qquad d_0 A=0,\qquad
+   I_{10} A=I_{11} A=I_{12} A=0 .
+$$
+The first six equations are unchanged. Include the resulting
+$d_2Y_{13}$ at fifteen field strengths.
+
 ## Remaining coefficients
 
 The [three-constant calculation](ward-three.md) gives a sufficient
-endpoint. If $I_4 C_{13}=0$, the closed $C_{13}$ is $d_0$-exact.
-In particular $I_3Y_{11}=0$ would suffice. The argument uses the
-[common lowering kernel](lowering.md), [linear lift](ward-tail.md)
-and [quadratic lift](ward-two.md). It leaves the coefficients with
-four through ten constants in this representative to be removed, modulo the same
-physical changes. No Ward condition on $Y$ at seventh order has
-been imposed.
+endpoint. Once $I_4 A=0$, the closed $A$ is $d_0$-exact.
+The argument uses the [common lowering kernel](lowering.md),
+[linear lift](ward-tail.md) and [quadratic lift](ward-two.md).
+The coefficients with four through nine constants remain to be
+removed on this representative. No Ward condition on $Y$ at
+seventh order has been imposed.
 
 The lowering, normal transport and normal-wave calculations are due to the independent
 reviewer mt_five_review. Run the following command with Python 3.11
 or later, NumPy, python-flint and a C++20 compiler.
 ~~~sh
 sh replay.sh
+sh ten/replay.sh
 ~~~
