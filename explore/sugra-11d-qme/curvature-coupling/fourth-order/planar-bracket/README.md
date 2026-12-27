@@ -33,6 +33,13 @@ $$
 $$
 The proof takes absolute values before the graph sum. This controls the normalized rank-one 5D interaction as well. Extending the reduced symbols to a simultaneous eleven-dimensional quantization remains open.
 
+For $\sigma_2=24sd\ne0$ and $a^2=\sigma_2/4$ the [Moyal zeros](resonance.md) at $x=i n\pi/a$ move when $\sigma_3^2=-1536s^3V$ is turned on. At fixed $\sigma_2$ the first two fractional displacements have opposite signs. At large harmonic number $n$ the fractional displacement per unit $\sigma_3^2/\sigma_2^3$ is
+$$
+ \frac38+\frac{3}{16\sqrt n}+O_\eta(n^{-1+\eta})
+ \qquad(0<\eta<1/2).
+$$
+Consequently no nonconstant central Fourier mode of a rational Moyal lattice continues to first order, even if the lattice area varies. This tests the binary bulk action.
+
 ## Large planar momenta
 
 The [large-area limit](planar-rank.md) of this scalar bracket recovers the **highest power of matrix rank at every order** in the original 5D Chern–Simons cubic after removing its common exponential. For curvature order $k$ on the [real normal family](line_six.md#real-normal-backgrounds) with $d=1$ and $\det M=t/k$ the relative coefficient tends, power by power in $t$, to
