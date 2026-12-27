@@ -101,6 +101,8 @@ The [two-ghost relation](../../sugra-11d-qme/curvature-coupling/fourth-order/pla
 holds at every order with arbitrary time-independent holomorphic
 jets, before projecting to a fixed word length.
 
+For [two parallel M2 endpoints](../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/m2-endpoint.md), the Wilson terms cancel the commutator at each bulk zero. Four coefficients of the regular part after stripping the endpoint power already detect a nonzero commutator for $\epsilon_1\epsilon_2\epsilon_3\ne0$ at every nonzero area of the two axial modes. The [collision zeros](../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/m2-zeros.md) measure the choice of M5 orientation.
+
 For the [supported formal-disc model](formal.md), the
 [filtration](filtered.md) and [rotation argument](rigidity.md)
 determine the restricted line algebra from the first-order

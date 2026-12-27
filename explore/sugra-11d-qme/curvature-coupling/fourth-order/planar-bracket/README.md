@@ -56,6 +56,12 @@ $$
 $$
 At fixed $\sigma_2$ the complete inverse-square sum is constant. Tracking the finite Moyal zeros alone gives a derivative of $1/40$ in the dimensionless coordinate $w=ax$ per unit $\sigma_3^2/\sigma_2^3$. [Additional zeros](escaping.md) supply the difference. For $s,d>0$ and $t=|\det M|/d^{3/2}$ sufficiently small and positive, the nearest zero off the imaginary $w$ axis has $1/3<t|w|<29$. The count at a moving cutoff is fixed by the planar matrix zeros.
 
+## Two M2 branes ending on an M5
+
+In the [right endpoint representation](m2-endpoint.md), four relative coefficients detect the commutator of transverse and longitudinal exponential modes at **every nonzero complex area** $pq$ for $\sigma_3\ne0$. At a bulk zero the same combination of ordered Wilson integrals is exactly $-2\sigma_3(pq)^2/(15\epsilon_1^3)$. A direct triangle calculation separates the contributions with both probes on one brane from those on different branes.
+
+The [collision coefficient](m2-zeros.md) distinguishes which M5 the pair ends on. Take $0<-\epsilon_2/\epsilon_1<1$ and $t=\epsilon_1pq/2$. All its nonzero zeros lie in the right half-plane, one on the positive real axis and one in each upper strip $n\pi<\operatorname{Im}t<(n+1/2)\pi$ for $n\ge1$, together with their conjugates. The sum of the real parts of the reciprocal zeros is $-\epsilon_2/\epsilon_1$ for $S_{0,0,1}$ and $-\epsilon_3/\epsilon_1$ for $S_{0,1,0}$. The bulk cubic is identical in the two cases.
+
 ## Large planar momenta
 
 The [large-area limit](planar-rank.md) of this scalar bracket recovers the **highest power of matrix rank at every order** in the original 5D Chern–Simons cubic after removing its common exponential. For curvature order $k$ on the [real normal family](line_six.md#real-normal-backgrounds) with $d=1$ and $\det M=t/k$ the relative coefficient tends, [locally uniformly in complex $t$](analytic-profile.md), to
