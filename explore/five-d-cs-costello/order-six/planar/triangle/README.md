@@ -13,6 +13,8 @@ equation. We give a recursion using **only trivalent external data**.
 In particular there is no unknown weighted four-point sum in the
 right side of (1) below.
 
+The [joined coefficient estimate](entire.md) makes both series entire, with $|A(z)|\le\exp(59|z|/2)$ and a complex zero inside $|z|<39$. The [signed 97-disk estimate](../../cartan/loop_split.md#sharper-leading-and-phase-intervals) gives $A_6<0$ after the lower insertions.
+
 The whole series $A$ also governs the [large-area limit of the rank-one interaction](../../../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/planar-rank.md) and the response of the reduced eleven-dimensional bracket near a singular normal endomorphism. An [independent four-loop soft calculation](../../../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/edge-four.md) fixes one linear combination of the two bare six-loop integrals while leaving $T_6(1)$ itself open.
 
 The [fixed-triangle primitive](static.md) gives the

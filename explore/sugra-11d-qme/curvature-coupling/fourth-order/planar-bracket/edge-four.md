@@ -9,7 +9,7 @@ $$
  -333&<10^{10}\big(E_6(1)+2T_6(1)\big)<-332 .
 \end{aligned}}                                                 \tag{1}
 $$
-Here $T_h$ is the [corner integral](../../../../five-d-cs-costello/order-six/planar/triangle/) with $h$ interior vertices. The bulk integral $E_h$ is specified below. At least one of these normalized six-loop integrals is transcendental and at least one is strictly negative. Equation (1) leaves one linear combination undetermined. In particular it does not evaluate $A_6$, the matrix coefficient $k_6^{\rm top}$ or the finite-degree normal coefficient $[V^3]c_9$.
+Here $T_h$ is the [corner integral](../../../../five-d-cs-costello/order-six/planar/triangle/) with $h$ interior vertices. The bulk integral $E_h$ is specified below. At least one of these normalized six-loop integrals is transcendental and at least one is strictly negative. The [signed matrix bounds](edge-six.md) further give $E_6(1)>0$ and $T_6(1)<0$. Equation (1) leaves one linear combination undetermined. In particular it does not evaluate $A_6$, the matrix coefficient $k_6^{\rm top}$ or the finite-degree normal coefficient $[V^3]c_9$.
 
 ## The bulk soft integral
 

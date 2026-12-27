@@ -25,6 +25,14 @@ $$
 $$
 These two heat coefficients [test the one-shifted affine Yangian](comparison.md). The symmetric projection fails their ratio. The first nonlinear term admits a triangle integral and gives explicit shifts that account for the discrepancy.
 
+## Convergence on plane waves
+
+For $s=\lambda g$ the [full reduced master equation](convergence.md) converges absolutely and locally uniformly in the complex couplings, background parameters and four wave covectors. In particular
+$$
+ |c_k(d,V)|\le\frac{\max(2|d|,100|V|^{1/3})^k}{(k!)^{2/3}} .
+$$
+The proof takes absolute values before the graph sum. This controls the normalized rank-one 5D interaction as well. Extending the reduced symbols to a simultaneous eleven-dimensional quantization remains open.
+
 ## Large planar momenta
 
 The [large-area limit](planar-rank.md) of this scalar bracket recovers the **highest power of matrix rank at every order** in the original 5D Chern–Simons cubic after removing its common exponential. For curvature order $k$ on the [real normal family](line_six.md#real-normal-backgrounds) with $d=1$ and $\det M=t/k$ the relative coefficient tends, power by power in $t$, to
@@ -35,7 +43,7 @@ $$
  +\left(\frac{383723}{1701000}-\frac{130727\pi^2}{5806080}\right)t^4
  \pmod{t^6}.
 $$
-The fourth coefficient is strictly less than half the square of the second. [Direct endpoint integrals](edge-four.md) reproduce it and fix a strictly negative transcendental combination of two bare six-loop integrals.
+The fourth coefficient is strictly less than half the square of the second. [Direct endpoint integrals](edge-four.md) reproduce it and fix a strictly negative transcendental combination of two bare six-loop integrals. The [sixth coefficient](edge-six.md) is negative, with between $9\%$ and $47\%$ of its magnitude from the bare six-loop term. The rest comes from insertions on two- and four-loop diagrams. The [limiting series](../../../../five-d-cs-costello/order-six/planar/triangle/entire.md) itself is entire.
 
 At every fixed power of $\sigma_3^2$ the [resummed interaction](edge-support.md) has Fourier support in the classical Moyal interval at fixed $\sigma_2$. Only graphs whose three hard legs admit a planar completion can enter the leading large-degree limit. Combining this with the vertex condition leaves five candidates at four loops and 47 at six.
 
