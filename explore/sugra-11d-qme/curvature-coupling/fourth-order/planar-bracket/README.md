@@ -100,6 +100,8 @@ On a real normal family one [polynomial test](contact-modes.md) isolates the bar
 
 For [real four-wave momenta](real-channels.md) at second order in $V$, the four-loop term divided by the alternating factor is strictly negative at $d=0$. The dressed two-loop term and the binary Jacobiator each have a single zero as the largest pair-sum square varies. On one real family the first zero is algebraic and isolates the four-loop signal. The second is transcendental and gives opposite nonzero two- and four-loop terms. Both zeros persist at small nonzero Moyal deformation.
 
+The [large-area theta moments](ray-theta.md) determine both four-wave channels at order $\sigma_3^4$. On [four real configurations](four-wave-probe.md), a signed sum of Jacobiators cancels through four loops and starts with $60(7L_3-L_1L_2)v^3$. Its sign reverses if only the bare six-loop soft contact is omitted. Three lower coefficients suffice to adjust the weights for exact cancellation at large finite area.
+
 ## From eleven dimensions to five
 
 Set $s=\lambda g$ and write $c_k$ for the coefficient of $s^kx^{2k+1}$ in $F(x)$. The [fifth-order integrals](fifth.md) give

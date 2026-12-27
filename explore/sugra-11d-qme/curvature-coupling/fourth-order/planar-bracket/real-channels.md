@@ -22,7 +22,7 @@ On this frame the **entire dressed two-loop term at $s^6V^2$ is zero**. The bina
 $$
     \frac{48843}{10000}<Z^2<\frac{48844}{10000}
 $$
-gives zero binary Jacobiator and two nonzero opposite loop contributions. At $d=0$ one can vary $V$ on real traceless matrices, for instance with the only nonzero entries in positions $(1,2),(2,3),(3,1)$ equal to $1,1,t$ respectively, giving $V=9t^2$. The first-order response in $V$ is excluded by the extraction. These tests concern the local four-wave Ward identity.
+gives zero binary Jacobiator and two nonzero opposite loop contributions. At $d=0$ the five-dimensional coefficient is an analytic extraction at $\sigma_2=0$, where the only real triple of $\epsilon_i$ is zero. The normal background still permits variation of $V$ on real traceless matrices, for instance with the only nonzero entries in positions $(1,2),(2,3),(3,1)$ equal to $1,1,t$ respectively, giving $V=9t^2$. The first-order response in $V$ is excluded by the extraction. These tests concern the local four-wave Ward identity.
 
 ## All real shapes
 
@@ -97,7 +97,7 @@ $$
  -\frac{T_7}{(R+1+\rho)\partial_R T_6}
  \quad\text{at }R=R_2(\rho).
 $$
-For $k=1/500,3/500$ eliminate $R$ between $T_6$ and $T_7+k(R+1+\rho)\partial_R T_6$. Each resultant has degree twenty and no root on $[0,1]$ by exact real-root counting. At $\rho=0$ the second expression has signs $-,+$ respectively throughout the isolating interval above. This proves the bounds. With $\sigma_2=24sd$ the same signs apply at small positive $\sigma_2 P$ in the normalized five-dimensional cubic. The result fixes a momentum dependence at fixed couplings.
+For $k=1/500,3/500$ eliminate $R$ between $T_6$ and $T_7+k(R+1+\rho)\partial_R T_6$. Each resultant has degree twenty and no root on $[0,1]$ by exact real-root counting. At $\rho=0$ the second expression has signs $-,+$ respectively throughout the isolating interval above. This proves the bounds. With $\sigma_2=24sd$ the same signs apply at small positive $\sigma_2 P$ in the normalized five-dimensional cubic. The [large-area calculation](four-wave-probe.md#a-change-of-sign-with-momentum-scale) gives a finite positive scale at which each of two second-order responses changes sign.
 
 ~~~sh
 python3 -IB real_channels.py | cmp - real_channels.log
