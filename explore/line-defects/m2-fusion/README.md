@@ -101,6 +101,8 @@ The [two-ghost relation](../../sugra-11d-qme/curvature-coupling/fourth-order/pla
 holds at every order with arbitrary time-independent holomorphic
 jets, before projecting to a fixed word length.
 
+For [three M2 orientations on a fused M5 pair](../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/m2-tripled.md), the mixed inverse-square potential agrees with the separated heat integral. The full current product is a determinant. Its lowest nonzero level detects an [integer-ratio selection rule](../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/m2-screening.md).
+
 For [two parallel M2 endpoints](../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/m2-endpoint.md), the Wilson terms cancel the commutator at each bulk zero. Four coefficients of the regular part after stripping the endpoint power already detect a nonzero commutator for $\epsilon_1\epsilon_2\epsilon_3\ne0$ at every nonzero area of the two axial modes. The [collision zeros](../../sugra-11d-qme/curvature-coupling/fourth-order/planar-bracket/m2-zeros.md) measure the choice of M5 orientation.
 
 For the [supported formal-disc model](formal.md), the

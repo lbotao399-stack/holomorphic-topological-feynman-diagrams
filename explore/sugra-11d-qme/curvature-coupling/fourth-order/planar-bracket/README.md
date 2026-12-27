@@ -60,6 +60,15 @@ At fixed $\sigma_2$ the complete inverse-square sum is constant. Tracking the fi
 
 The [ordered triangle and the cubic](m2-rigidity.md) force the three allowed kinetic coefficients and the pair interaction in a local scalar differential representation with longitudinal modes acting by multiplication. A multiple root of the moment polynomial would produce an uncancelled higher derivative from the diagonal triangle. For positions of weights $h_i,h_j$ the inverse-square coefficient is $2\sigma_3/(h_i h_j)$, as in the [separated-line integral](../../../../line-defects/m2-fusion/separated.md#raising-the-transverse-degree).
 
+## Three M2 orientations on the fused M5 pair
+
+The [charged junction](m2-tripled.md) on $S_{0,1,1}$ intertwines every line mode. For one M2 of each kind the coefficient at oscillator level zero is
+$$
+ \frac{\epsilon_1 z_1+\epsilon_2 z_2+\epsilon_3 z_3}
+ {(z_1-z_2)(z_1-z_3)(z_2-z_3)} .
+$$
+For any three stack sizes $n_1,n_2,n_3$ with $n_1>0$ and $\epsilon_2/\epsilon_1=d$ a positive integer the first nonzero oscillator level is $\max(0,n_3-dn_1-n_2)$. The [screening kernel](m2-screening.md) gives the same bound and fixes the first state. For generic ratio the [lowest homogeneous wavefunction](m2-minimum.md) in the stated branches is unique up to scale. All the lowering modes annihilate it.
+
 ## Two M2 branes ending on an M5
 
 In the [right endpoint representation](m2-endpoint.md), four relative coefficients detect the commutator of transverse and longitudinal exponential modes at **every nonzero complex area** $pq$ for $\sigma_3\ne0$. At a bulk zero the same combination of ordered Wilson integrals is exactly $-2\sigma_3(pq)^2/(15\epsilon_1^3)$. A direct triangle calculation separates the contributions with both probes on one brane from those on different branes.
