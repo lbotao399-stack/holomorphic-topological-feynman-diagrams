@@ -74,6 +74,15 @@ $$
 $$
 The [symmetric M2 commutator](line-moments.md) supplies five ninths and the ordered Wilson integrals four ninths. Taking $e\to0$ first gives $1/24$ in the normalized family.
 
+## Separating the loop orders with real wave packets
+
+At the critical Gaussian width with quartic damping, [two real probes](packet-probe.md) of the same cubic agree at two and four loops. For fixed real $e\ne0$ and $\epsilon_1=t/R$ at large area scale $R$, their normalized limits satisfy
+$$
+ \frac{P_{D_1}(-t^2/16)}{P_{D_0}(-t^2/16)}
+ =1+\frac{6L_3}{4096}t^6\pmod{t^8}.
+$$
+The six-loop coefficient in the second response is $5/4$ times the first. In the logarithm of the second response both the fourth and sixth coefficients in $t$ are positive. Omitting the bare contact at the respective order makes each negative. The [Laguerre calculation](packet-probe.md#selecting-any-even-loop-order) gives a real test canceling every order below a selected even loop number.
+
 ## Strict symmetries and polynomial probes
 
 For a polynomial Hamiltonian $H$ the [cyclic left-nested bracket](symmetry.md) satisfies

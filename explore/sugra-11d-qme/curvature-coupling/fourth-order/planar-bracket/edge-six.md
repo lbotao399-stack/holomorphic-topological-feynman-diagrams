@@ -20,6 +20,8 @@ $$
  [t^6]\log A(2t)=-L_3+\frac{L_2}{10}-\frac1{3000}<0 .
 $$
 
+The [real packet calculation](packet-probe.md) gives a test where the bare six-loop contribution changes the sign of the logarithmic coefficient even after keeping all lower-loop insertions. A second packet with the same response through four loops isolates $L_3$ by division.
+
 ## Which terms enter
 
 For the [endpoint moments](edge-four.md) write $S_m$ for the sum of $m$th powers of nonsoft areas and $S_{22}$ for the sum of pairwise products of squared areas. The third coefficient of the soft equation is

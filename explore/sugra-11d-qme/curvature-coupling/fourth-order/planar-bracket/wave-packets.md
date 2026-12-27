@@ -83,6 +83,8 @@ $$
 $$
 Indeed integrate (4) in polar coordinates and integrate by parts on the error function. The boundary terms vanish because its value at zero is zero and the Gaussian decays at infinity. All widths are positive. The conditions give sufficient bounds for all packets with the corresponding envelopes. At a common width $a/(2\sqrt3)<b\le a/2$ the cubic is absolutely integrable while the separate tree channels fail this test, even though their pointwise Jacobi sum is zero. For $\nu<2$ each radial packet $\exp(-b|p|^\nu)$ dominates a positive constant times a Gaussian of arbitrarily small width. Thus the power $2$ cannot be reduced in a result uniform over all these backgrounds. No Gaussian sufficiency for general $V\ne0$ is assumed.
 
+At the critical cubic width, adding a fourth-power damping to each external packet gives a [large-area probe](packet-probe.md) that separates the two-, four- and six-loop terms.
+
 The [symbolic checks](wave_packets.py) verify the interpolation domain, the homogeneous bound and the independent Gaussian formulas in (3)–(4).
 
 ~~~sh
