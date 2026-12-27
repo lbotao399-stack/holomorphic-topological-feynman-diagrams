@@ -40,6 +40,14 @@ $$
 $$
 Consequently no nonconstant central Fourier mode of a rational Moyal lattice continues to first order, even if the lattice area varies. This tests the binary bulk action.
 
+The [symmetric single-mode M2 projection](line-spacing.md) alone gives strictly increasing fractional displacements. The ordered Wilson integrals reverse the change in relative spacing at high harmonics. For $\delta_n$ the displacement per unit $\sigma_3^2/\sigma_2^3$ and $\delta_n^{\rm line}$ its symmetric part,
+$$
+ \lim_{n\to\infty}\frac{n^2}{\log n}
+  (\delta_{n+1}^{\rm line}-\delta_n^{\rm line})=\frac14,\qquad
+ \lim_{n\to\infty}n^{3/2}(\delta_{n+1}-\delta_n)=-\frac3{32}.
+$$
+The same two limits hold for the relative spacings at fixed bare Moyal parameter.
+
 Counting one of each opposite pair of nonzero commuting areas $x_*$, with multiplicities, the [inverse power sums](zero-sums.md) determine both triality invariants,
 $$
  \sum_{\substack{x_*\\\mathrm{pairs}}}x_*^{-2}=-\frac{\sigma_2}{24},\qquad
