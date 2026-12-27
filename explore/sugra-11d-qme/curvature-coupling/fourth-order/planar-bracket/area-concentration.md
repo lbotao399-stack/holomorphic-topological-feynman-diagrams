@@ -6,7 +6,7 @@ $$
  |Q_{k,j}|\le \frac{T^j\Lambda_j^{2j}}{j!},
  \qquad Q_{k,j}=\frac{(2k+1-2j)!}{6^k}[d^{k-3j}V^j]c_k.}        \tag{1}
 $$
-This gives an entire summable majorant for [both scaling limits](analytic-profile.md). As a function of the area $x$, the full reduced multiplier has order at most $6/5$.
+This gives an entire summable majorant for [both scaling limits](analytic-profile.md). As a function of the area $x$, the full reduced multiplier has order at most $6/5$ by this estimate. The [crossing argument](crossing-volume.md) sharpens this to order at most one.
 
 ## Restricting the length integral
 

@@ -14,7 +14,7 @@ $$
 $$
 is entire in all four variables. Its four-wave master equation converges absolutely and locally uniformly, including the sum over geometric loops and the projective length integrals. In particular the formal equation is an identity of analytic functions. This applies also to the [normalized rank-one 5D cubic](triality.md) $J/e$ after polynomial cancellation.
 
-These statements concern the reduced symbols on finite momenta. They assert neither convergence on arbitrary fields with unbounded Fourier support nor a solution of the remaining eleven-dimensional Ward equations.
+These estimates concern the reduced symbols on finite momenta. The [crossing estimate](crossing-volume.md) and [four-input bound](wave-packets.md) also give absolute convergence for a class of packets of unbounded momentum support. The unrestricted eleven-dimensional Ward equations are a separate problem.
 
 ## Number of graphs and size of the heat kernel
 
@@ -82,7 +82,7 @@ $$
  |F(x)|\le 2^{1/3}|x|\,
  \exp\!\left(\frac{2\sqrt2}{3}(|s|R)^{3/2}|x|^3\right).          \tag{3}
 $$
-This first estimate gives order at most $3/2$ for $F(x)/x$ in $x^2$, with the value one at zero. The [joint chord estimate](flow-volume.md) and [area concentration](area-concentration.md) improve that order to at most $3/5$, so the product over opposite pairs of zeros has genus zero.
+This first estimate gives order at most $3/2$ for $F(x)/x$ in $x^2$, with the value one at zero. The [joint chord estimate](flow-volume.md) and [area concentration](area-concentration.md) improve that order to at most $3/5$, so the product over opposite pairs of zeros has genus zero. The [crossing argument](crossing-volume.md) improves the bound further to $1/2$ in $x^2$.
 
 Now take arbitrary complex balanced external waves $p_i$ on a compact set. The tree argument before (2) gives
 $$
@@ -98,7 +98,7 @@ The integral of the supremum of the bare density on the compact set is bounded b
 
 After including the heat factors and graph count the resulting majorant is a constant to power $r$ times $(2r)!/(4r+2)^{4r+2}$. This is summable on every compact set. All Taylor coefficients of the four-wave equation vanish by the [local recursion](all-orders.md), hence its analytic sum vanishes identically.
 
-The [exact checks](convergence.py) verify the combinatorics, derivative constants, majorants and known coefficient rows. See the [log](convergence.log). The [large-area profile](../../../../five-d-cs-costello/order-six/planar/triangle/entire.md) admits a separate exponential-type estimate. Neither argument exchanges an unbounded area limit with a sum over all orders.
+The [exact checks](convergence.py) verify the combinatorics, derivative constants, majorants and known coefficient rows. See the [log](convergence.log). The [large-area profile](../../../../five-d-cs-costello/order-six/planar/triangle/entire.md) admits a separate exponential-type estimate. The [joint estimate](complex-profile.md) justifies the exchange of limits at bounded $Vx^2$.
 
 ~~~sh
 python3 -IB convergence.py | cmp - convergence.log

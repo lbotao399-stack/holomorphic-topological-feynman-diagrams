@@ -23,7 +23,7 @@ $$
 $$
 The second ratio measures the [strict isomorphism invariant](symmetry.md) for invertible $M$. When $\sigma_2=0$ use (1) directly. These tests refer to the binary output, for which the master equation includes higher contacts.
 
-Indeed $F(x)/x$ is entire in $x^2$ of order [at most $3/5$](area-concentration.md), with value one at zero. Hadamard factorization gives absolute convergence and
+Indeed $F(x)/x$ is entire in $x^2$ of order [at most $1/2$](crossing-volume.md), with value one at zero. Hadamard factorization gives absolute convergence and
 $$
  \frac{F(x)}x=\prod_{\substack{x_*\\\mathrm{opposite\ zero\ pairs}}}
        \left(1-\frac{x^2}{x_*^2}\right),\qquad

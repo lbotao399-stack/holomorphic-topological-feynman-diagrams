@@ -31,7 +31,7 @@ For $s=\lambda g$ the [full reduced master equation](convergence.md) converges a
 $$
  |c_k(d,V)|\le\frac{\max(2|d|,100|V|^{1/3})^k}{(k!)^{2/3}} .
 $$
-The proof takes absolute values before the graph sum. The sharper [area concentration estimate](area-concentration.md) bounds the order of $F(x)$ in $x$ by $6/5$. The [split-current coordinates](flow-volume.md) and [directed tree count](chord-count.md) control the two scalar flows jointly. This controls the normalized rank-one 5D interaction as well. Extending the reduced symbols to a simultaneous eleven-dimensional quantization remains open.
+The proof takes absolute values before the graph sum. The [split currents](flow-volume.md), [directed trees](chord-count.md) and [area concentration](area-concentration.md) give order at most $6/5$ in area. Counting [crossings and separators](crossing-volume.md) sharpens the bound to **order at most one**. The [full four-input estimate](wave-packets.md) permits integration against packets with momentum decay $\exp(-b|p|^\nu)$, $b>0$, $\nu>2$. For $V=0$ and $a=\sqrt{6sd}>0$ on the real plane, the sharp common Gaussian widths for absolute convergence are $b>a/(2\sqrt3)$ for the cubic and $b>a/2$ for the separate tree channels. This controls the normalized rank-one 5D interaction as well. Extending the reduced symbols to a simultaneous eleven-dimensional quantization remains open.
 
 For $\sigma_2=24sd\ne0$ and $a^2=\sigma_2/4$ the [Moyal zeros](resonance.md) at $x=i n\pi/a$ move when $\sigma_3^2=-1536s^3V$ is turned on. At fixed $\sigma_2$ the first two fractional displacements have opposite signs. At large harmonic number $n$ the fractional displacement per unit $\sigma_3^2/\sigma_2^3$ is
 $$
