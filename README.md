@@ -139,6 +139,16 @@ Python ≥ 3.10 with `numpy`, `sympy`, `networkx`; `python-flint>=0.9.0` for exa
 
 In this repository, AI further developed the loop-reduction strategy for Feynman diagrams in holomorphic and topological theories and derived many by-products. I believe this is a very good direction for AI-assisted research in mathematical physics: the computations can be tedious and heavy for humans, yet their results are sometimes important.
 
+## Related repositories
+
+Look here before starting a calculation, and link the existing result instead of repeating it.
+
+| Repository | Question it answers | Where to look |
+|---|---|---|
+| [quantum-lifts-results](https://github.com/lbotao399-stack/quantum-lifts-results) | which BPS classes of $\mathcal N=4$ super Yang–Mills pair up, at which order and rank | [differentials and ranks by gauge group](https://github.com/lbotao399-stack/quantum-lifts-results/blob/main/guide/README.md), [every calculation](https://github.com/lbotao399-stack/quantum-lifts-results/blob/main/algorithms/README.md), [instantons](https://github.com/lbotao399-stack/quantum-lifts-results/blob/main/nonperturbative-lift/README.md) |
+| [holomorphic-twist-quantization](https://github.com/lbotao399-stack/holomorphic-twist-quantization) | whether a twisted result holds for the physical supercharge, and with which normalization | [one-loop charge for general $\mathcal N=1$ matter](https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/main/stage26/chiral/README.md), [scheme changes and the Konishi normalization](https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/main/stage27/README.md), [superconformal generators at one loop](https://github.com/lbotao399-stack/holomorphic-twist-quantization/blob/main/n4/README.md) |
+| [AI-attempts-on-constructing-SUSY-gauge-theory](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory) | the lattice construction of $\mathcal N=1$ super Yang–Mills | [research index](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/blob/main/n1/research/INDEX.md), [milestones](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/blob/main/n1/milestones/README.md), [higher supercharges from nilpotence](https://github.com/lbotao399-stack/AI-attempts-on-constructing-SUSY-gauge-theory/pull/1573) (open pull request, not yet reviewed) |
+
 ## Anthropic use notice
 
 [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
